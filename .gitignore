@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 logs/
 sim/reports/
+.pytest_cache/
