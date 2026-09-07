@@ -1,0 +1,45 @@
+[workspace]
+name = "ethz-course-2026"
+version = "0.1.0"
+description = "Shared Pixi environment for ETHZ course 2026 homeworks (PyTorch, Robot Control/MDPs, Imitation Learning, Reinforcement Learning)."
+channels = ["conda-forge"]
+platforms = ["linux-64", "win-64", "osx-arm64"]  # osx-64 dropped: torch>=2.3 (needed by sb3 2.7.1) ships no Intel-Mac wheels
+
+[dependencies]
+python = "3.12.*"
+pip = "*"
+
+[pypi-dependencies]
+torch = ">=2.0"
+torchvision = "*"            # resolved to match the selected torch
+numpy = "==2.4.2"           # hw2 pin; also satisfies hw4's numpy>=1.24
+matplotlib = ">=3.7"        # hw4
+mujoco = "==3.5.0"                # hw2 (used by hw3 & hw4 too)
+gymnasium = "==1.2.3"            # hw2 pin; satisfies hw4's gymnasium>=0.29
+stable-baselines3 = "==2.7.1"    # hw2 (PPO)
+dm-control = "*"                 # hw3
+pyquaternion = "*"               # hw3
+zarr = "*"
+opencv-python = "*"              # imported as cv2
+tensorboard = "==2.20.0"         # hw2 & hw4
+tqdm = "*"                       # hw4
+moviepy = "*"                    # hw4 (video recording during eval)
+pygame = "*"                     # hw4 (CartPole rendering / interactive eval)
+pytest = "*"                     # sim/ coding-exercise tests
+
+# --- Notebooks (hw1) ---
+jupyter = "*"
+jupyterlab = "*"
+ipykernel = "*"
+
+[tasks]
+# hw1: open the tutorial notebooks
+lab = { cmd = "jupyter lab", cwd = "hw1_pytorch_tutorial/src" }
+
+# hw4: installation smoke tests straight from its README
+hw4-smoke-a = { cmd = "python -c \"from envs.grid_world import CliffWalkingEnv; from envs.cartpole_wrapper import CartPoleWrapper; g=CliffWalkingEnv(); c=CartPoleWrapper(seed=0); s=c.reset(); ns,r,d,i=c.step(c.sample_action()); c.close(); print('OK ex1/ex2:', g.n_states, s.shape, type(r).__name__)\"", cwd = "hw4_reinforcement_learning" }
+hw4-smoke-b = { cmd = "python -c \"from pathlib import Path; import numpy as np; from envs.so100_rl_env import SO100RLEnv; env=SO100RLEnv(xml_path=Path('assets/mujoco/so100_pos_ctrl.xml').resolve(), render_mode=None); obs,_=env.reset(seed=0); obs2,reward,term,trunc,info=env.step(np.zeros(env.action_dim, dtype=np.float32)); env.close(); print('OK ex3/ex4:', obs.shape, float(reward))\"", cwd = "hw4_reinforcement_learning" }
+
+# sim/: interview simulation (private `sim` branch)
+sim = { cmd = "python run_sim.py", cwd = "sim" }
+sim-test = { cmd = "python -m pytest -q 03_coding_exercises", cwd = "sim" }
