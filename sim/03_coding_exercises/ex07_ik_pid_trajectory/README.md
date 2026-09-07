@@ -326,12 +326,16 @@ Two independent failure modes, and a strong answer separates them:
 `a` (at `t=0`), so once `width > sum(link_lengths)` (here `0.30 m`) points
 on the curve are geometrically outside the arm's workspace -- no joint
 configuration reaches them, full stop, regardless of the IK algorithm.
-(b) **Joint limits and conditioning**: even for `width` values that are
-technically reachable, some configurations that satisfy the FK equation
-require joint angles outside the arm's mechanical range, or lie near
-kinematic singularities (e.g. two links folded back on each other), so DLS
-converges slowly or gets damped into a locally-bounded but non-converging
-oscillation. In practice you'd check both: compute the workspace boundary
+(b) **Conditioning near singularities**: even for `width` values that are
+technically reachable, some configurations that satisfy the FK equation lie
+near kinematic singularities (e.g. two links folded back on each other),
+where the Jacobian becomes ill-conditioned, so DLS converges slowly or gets
+damped into a locally-bounded but non-converging oscillation. (Note: this
+exercise's `forward_kinematics` / `jacobian` / `ik_dls` never define or
+enforce joint limits -- `q` is free to take any real value here, so
+mechanical-range violations are out of scope for the code as written; on
+real hardware you would add joint limits as an extra failure mode on top of
+this.) In practice you'd check both: compute the workspace boundary
 analytically (or via sampling) *before* committing to a trajectory, and log
 IK-convergence failures per-keypoint during data collection rather than
 silently keeping a bad demonstration.

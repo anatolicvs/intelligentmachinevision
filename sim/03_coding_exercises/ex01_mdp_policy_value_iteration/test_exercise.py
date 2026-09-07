@@ -214,6 +214,85 @@ def test_gamma_near_zero_is_myopic_gamma_near_one_is_farsighted():
     assert abs(v_low_gamma[start]) < 5.0
 
 
+class _TerminalBootstrapEnv:
+    """Minimal 3-state, 2-action MDP used to directly regression-test the
+    `done` bootstrap guard, independent of the CliffWalkingEnv/convergence
+    machinery.
+
+    State 0 is a decision state whose two actions each transition
+    deterministically into a DIFFERENT terminal (self-looping, done=True)
+    state, both with the SAME immediate reward (0.0):
+
+        state 0 --action 0--> state 1 (terminal), reward 0.0, done=True
+        state 0 --action 1--> state 2 (terminal), reward 0.0, done=True
+
+    A correctly done-guarded Q(s, a) = sum_{s',r} P(s',r|s,a)[r + gamma *
+    (0 if done else v[s'])] must therefore give Q(0, 0) == Q(0, 1) == 0.0
+    REGARDLESS of v[1] and v[2] -- a terminal transition never bootstraps.
+    We seed v[1] and v[2] to different, large values (bypassing normal
+    convergence entirely) and check that the greedy action at state 0 stays
+    a tie. If the done guard is missing (bootstrap = v[next_state]
+    unconditionally), Q(0, 0) and Q(0, 1) instead diverge sharply toward
+    whichever terminal state was seeded higher, breaking the tie.
+    """
+
+    def __init__(self):
+        self.n_states = 3
+        self.n_actions = 2
+        self.P = [
+            [
+                [(1.0, 1, 0.0, True)],  # state 0, action 0 -> terminal state 1
+                [(1.0, 2, 0.0, True)],  # state 0, action 1 -> terminal state 2
+            ],
+            [
+                [(1.0, 1, 0.0, True)],  # state 1 (terminal): self-loop, either action
+                [(1.0, 1, 0.0, True)],
+            ],
+            [
+                [(1.0, 2, 0.0, True)],  # state 2 (terminal): self-loop, either action
+                [(1.0, 2, 0.0, True)],
+            ],
+        ]
+
+
+def test_done_guard_prevents_bootstrapping_through_terminal_state():
+    """Direct regression test for the 'done' bootstrap guard (see README
+    'Common mistakes' item 1).
+
+    This is NOT redundant with test_policy_evaluation_matches_bellman_expectation
+    or test_policy_iteration_and_value_iteration_agree: on CliffWalkingEnv,
+    v is always zero-initialized and terminal states are zero-reward
+    self-loops, so a missing done guard converges to the SAME fixed point as
+    a correct one (v[terminal] = 0 either way) and those tests cannot
+    distinguish the two implementations. Here we bypass convergence by
+    directly seeding self.v with deliberately non-zero terminal values
+    before calling the method under test, which exposes the bug immediately.
+    """
+    env = _TerminalBootstrapEnv()
+
+    # --- ValueIteration.get_policy: single, direct Q(s, a) computation ---
+    vi = ValueIteration(env, theta=1e-3, gamma=0.9)
+    vi.v = np.array([0.0, 50.0, -50.0])
+    pi = vi.get_policy()
+    assert np.allclose(pi[0], [0.5, 0.5]), (
+        f"get_policy()'s greedy action at state 0 depends on the seeded "
+        f"value of terminal successor states (pi[0] = {pi[0]}, expected "
+        f"[0.5, 0.5]); this means Q(0, a) bootstrapped through "
+        f"v[next_state] despite done=True. The done guard "
+        f"(bootstrap = 0.0 if done else v[next_state]) is missing or broken."
+    )
+
+    # --- PolicyIteration.policy_improvement: same computation, other class ---
+    pol = PolicyIteration(env, theta=1e-3, gamma=0.9)
+    pol.v = np.array([0.0, 50.0, -50.0])
+    pi2 = pol.policy_improvement()
+    assert np.allclose(pi2[0], [0.5, 0.5]), (
+        f"policy_improvement()'s greedy action at state 0 depends on the "
+        f"seeded value of terminal successor states (pi[0] = {pi2[0]}, "
+        f"expected [0.5, 0.5]); the done guard is missing or broken."
+    )
+
+
 def test_transition_probabilities_are_well_formed():
     """Sanity-check the given CliffWalkingEnv transition model itself:
     outcome probabilities for each (s, a) must sum to 1."""

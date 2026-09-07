@@ -269,13 +269,23 @@ def temporal_ensemble(chunks_so_far: np.ndarray, k: float) -> tuple[np.ndarray, 
     every ``chunk_size`` steps) produces several *different* predictions for the
     same target timestep -- one from each recent inference call, each seeing a
     slightly different (more recent) observation. ACT (Zhao et al., 2023) blends
-    them with exponentially decaying weight on older predictions instead of
-    picking just one, trading a bit of latency for a much smoother trajectory.
+    them with exponentially decaying weight instead of picking just one,
+    trading a bit of latency for a much smoother trajectory.
+
+    NOTE on indexing convention: this exercise puts the NEWEST prediction at
+    index 0 (so k -> inf collapses onto the newest one) -- the intuitive
+    reading of "trust recent information more." ACT's actual released
+    reference implementation uses the OPPOSITE convention: index 0 is the
+    OLDEST buffered prediction (w_0 = weight on the oldest prediction), so
+    smaller decay rates there mean *faster* incorporation of new
+    observations, not slower. Don't assume this exercise's indexing
+    transfers to the paper's code as-is.
 
     Args:
         chunks_so_far: (N, action_dim) array of N candidate actions for the
             SAME target timestep, ordered from newest (index 0, computed from the
-            most recent observation) to oldest (index N-1).
+            most recent observation) to oldest (index N-1). [This exercise's
+            convention -- see NOTE above for how ACT's released code differs.]
         k: decay rate (>= 0). weight_i = exp(-k * i), then normalized to sum to 1.
             k = 0 -> uniform average over all N predictions.
             k -> inf -> all weight collapses onto the newest prediction (index 0).

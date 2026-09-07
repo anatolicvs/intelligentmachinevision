@@ -14,7 +14,7 @@ For a Senior Robotic Learning Engineer, data collection is where systems thinkin
 
 **What is being probed:** Matching device properties to task properties, not defaulting to a familiar tool.
 
-**Strong answer:** I'd use a joint-space leader-follower device in the GELLO family — under $300 BOM, ~30 min to build, no IK, no singularities. A 12-participant study found it consistently faster than VR and spacemouse on 5 bimanual tasks. That matters for contact-rich insertion specifically: task-space devices route through differential IK, `Δq = J^T(JJ^T+λ²I)^-1 Δx`, which degrades near singularities exactly where precision insertion happens; spacemouse rate control is measurably worse on rotation-heavy tasks (UMI reports zero successful tosses in 15 min of spacemouse teleop on an easier task).
+**Strong answer:** I'd use a joint-space leader-follower device in the GELLO family — under $300 BOM, ~30 min to build, no IK, no singularities. A 12-participant study found it consistently faster than VR and spacemouse on 5 bimanual tasks. That matters for contact-rich insertion specifically: task-space devices route through differential IK, `Δq = J^T(JJ^T+λ²I)^-1 Δx`, which degrades near singularities exactly where precision insertion happens; spacemouse rate control is measurably worse on rotation-heavy tasks (UMI reports zero successful tossing demos in 15 min of spacemouse teleop).
 
 On logging: both state and command are needed. hw3's lesson is exact — gripper action is taken from the ctrl command, not the joint state, because the state saturates ("closed") once the jaw contacts an object while the command keeps encoding squeeze force; state-only logging loses the force-intent signal entirely. For assembly I'd add wrist F/T (separates "touching" from "successful insertion"), per-stream camera timestamps in a named clock, and I'd measure device-to-robot latency on day one rather than assume it — a 20 ms stale state paired with a fresh action is a full step at 50 Hz.
 
@@ -37,7 +37,7 @@ On logging: both state and command are needed. hw3's lesson is exact — gripper
 
 **What is being probed:** Realistic throughput numbers and a cost model that accounts for QA rejection.
 
-**Strong answer:** `cost/episode = (wage + amortized station + QA overhead) / (rate × (1−rejection))`. Trained operators: ~25–40 usable episodes/h on tabletop tasks, 10–20/h multi-step, 2–4/h hard bimanual — novices ramp from 8–12/h to 25–40/h over 2–3 weeks; 45-min session limits; 10–30% QA rejection [industry estimate, vendor blogs]. At $40/h and 30 usable/h that's ~$1.33/episode → 50k episodes ≈ $67k; the same wage at 4/h bimanual gives $10/episode, a 7.5x swing from task difficulty alone. ALOHA-class stations are <$20k and amortize across thousands of episodes.
+**Strong answer:** `cost/episode = (wage + amortized station + QA overhead) / (rate × (1−rejection))`. Trained operators: ~20–40 usable episodes/h on tabletop tasks, 10–20/h multi-step, 2–4/h hard bimanual — novices ramp from 8–12/h to 20–40/h over 2–3 weeks; 45-min session limits; 10–30% QA rejection [industry estimate, vendor blogs]. At $40/h and 30 usable/h that's ~$1.33/episode → 50k episodes ≈ $67k; the same wage at 4/h bimanual gives $10/episode, a 7.5x swing from task difficulty alone. ALOHA-class stations are <$20k and amortize across thousands of episodes.
 
 Academic calibration: ALOHA got 50 demos/task in 10–20 min usable data (30–60 min wall clock incl. resets); UMI hit ~117 episodes/person-hour because a hand-held device removes the robot-reset bottleneck entirely — the single biggest throughput lever after device choice, when the task tolerates it.
 
@@ -217,7 +217,7 @@ Filter: mark step t idle if `||a_t||<ε` for ≥k consecutive steps, ε relative
 
 **Teach yourself:** MSE under multimodal/ambiguous targets converges to `argmin_a E[||a−a*||²] = E[a*|s]`; a large idle mass at s pulls that conditional mean toward zero even where live behavior should keep moving.
 
-**Difficulty:** junior/senior
+**Difficulty:** senior
 
 ---
 
@@ -245,6 +245,8 @@ The trade-off to actively manage is consistency vs. richness: a task-conditioned
 ---
 
 ## Q11. Failure modes of using autonomous rollouts as training data, and RaC as a mitigation
+
+*(The third JD-named collection mode, scripted/procedural policies, gets its own treatment in Q15 — different risk profile from the self-imitation risk below.)*
 
 **Question:** "You want to bootstrap training data from the policy's own rollouts. What can go wrong, and how does RaC address it?"
 
@@ -323,7 +325,7 @@ On sync: every sample needs the sensor's own capture timestamp in a shared clock
 
 **What is being probed:** Traceability/debuggability thinking, not just modeling-relevant fields.
 
-**Strong answer:** Task string + stable task id (task-conditioned training, filtering); success flag (BC-view vs. failure-view, Q8); operator id (per-operator quality drift, Q25-style debugging); scene id (measuring/enforcing diversity — DROID's diverse-20-scene-beats-more-volume finding is only actionable with this field); calibration id (any 3D augmentation, point-cloud policy, sim replay, eval reproducibility — without it you can't tell which calibration a given episode's pixels correspond to); hardware/firmware version (a silent firmware update can shift the action-to-motion mapping — without this field a later regression can't be traced to a specific change date); retake reason (hardware fault vs. task failure vs. operator error); fps and clock source (Q13's sync checks); normalization stats, versioned (a policy trained on one normalization and evaluated under another silently breaks with no error).
+**Strong answer:** Task string + stable task id (task-conditioned training, filtering); success flag (BC-view vs. failure-view, Q8); operator id (per-operator quality drift, Q25-style debugging); scene id (measuring/enforcing diversity — DROID's diverse-scenes-beat-a-fixed-20-scene-subset-at-equal-size finding is only actionable with this field); calibration id (any 3D augmentation, point-cloud policy, sim replay, eval reproducibility — without it you can't tell which calibration a given episode's pixels correspond to); hardware/firmware version (a silent firmware update can shift the action-to-motion mapping — without this field a later regression can't be traced to a specific change date); retake reason (hardware fault vs. task failure vs. operator error); fps and clock source (Q13's sync checks); normalization stats, versioned (a policy trained on one normalization and evaluated under another silently breaks with no error).
 
 Design principle: every field exists because a specific downstream consumer needs to query on it — cut anything I can't name a consumer for, since unused metadata still costs schema-maintenance burden and tends to rot. Store as a separate catalog table (Parquet/Iceberg) so metadata queries never touch bulk data, and version dataset *snapshots* (immutable, content-hash-addressed) so a registry links model → snapshot → episode → raw file, and a bad episode traces to every model ever trained on it.
 
@@ -340,10 +342,33 @@ Design principle: every field exists because a specific downstream consumer need
 
 ---
 
+## Q15. When are scripted/procedural demonstrations worth collecting, and what do they cost you?
+
+**Question:** "Besides teleop and autonomous rollouts, the JD calls out scripted policies as a third collection mode. When would you actually use motion-planner or state-machine-generated demos, and what's the catch?"
+
+**What is being probed:** Whether the candidate treats scripted data as a real, distinct lever in the coverage/cost trade-off rather than an afterthought to teleop, and understands its narrowness cost precisely.
+
+**Strong answer:** Scripted policies — a motion planner or hand-written state machine executing a known task in sim (or MimicGen-style transformation of a handful of human demos into many procedurally-varied ones) — are the cheapest way to fill coverage: near-zero marginal cost per episode once the script/transform exists, so they're the right tool for driving up scene/object/pose *count* rather than behavioral *richness*. I'd reach for them specifically to pad the long tail of a distribution — many easy variations of a task teleop already covers well — freeing operator hours for the hard, contact-rich, or genuinely novel cases only a human can demonstrate.
+
+The catch is narrowness: a script encodes one (or a small parameterized family of) motion strategy, so it doesn't capture the natural variability — hesitations, recovery micro-adjustments, varied approach angles — that makes human data generalize. robomimic's finding is the concrete evidence: machine-generated demonstrations behave differently from human demonstrations depending on the downstream algorithm — offline RL and BC don't rank data sources the same way, so "more scripted data" doesn't uniformly help the way more good human data does. It's also the sharpest instance of the real-to-sim-to-real problem: a scripted-in-sim demo is only as good as the sim's fidelity to the deployment scene and dynamics, so I'd treat scripted/sim volume as a coverage multiplier layered on top of a human-demo core, validated by held-out real-world eval, never as a substitute for it.
+
+**Follow-ups:**
+- How much of a dataset should be scripted? → Task-dependent; I'd budget it against a marginal-value ablation like Q6's, watching real-eval success rate, not just training loss, since scripted-data gains can look good offline and fail to transfer.
+- Scripted data for a real (non-sim) robot? → Same idea via a state machine driving the real arm through known waypoints, cheaper than teleop for one repeated primitive but riskier — no human safety judgment mid-execution.
+- How does this interact with autonomous rollouts (Q11)? → Different risk profile: scripted data doesn't self-imitate a learned policy's biases, but it can bake in the scripter's own narrow strategy just as durably; both need a diversity check against the human-demo distribution before being trusted as a large fraction of training data.
+
+**Red flags:** Treating scripted data as strictly worse or strictly interchangeable with teleop data; no mention of the offline-RL-vs-BC sensitivity; missing the sim-fidelity dependency for sim-scripted data.
+
+**Teach yourself:** Coverage vs. richness is the organizing axis for all three JD-named collection modes: teleop (Q1–Q6) buys richness/behavioral fidelity at high per-episode cost; autonomous rollouts (Q11) buy scale but risk self-imitation; scripted policies buy coverage at near-zero marginal cost but risk narrowness and algorithm-dependent transfer (robomimic).
+
+**Difficulty:** senior
+
+---
+
 ## 60-second cheat sheet
 
 1. Four teleop families: joint-space leader-follower (GELLO <$300, ALOHA <$20k), task-space (VR/spacemouse via `Δq=J^T(JJ^T+λ²I)^-1Δx`), hand-held end-effector (UMI, SLAM-tracked, no robot), vision/VR hand retargeting. Leader arms and VR beat spacemouse on contact-rich/rotation-heavy tasks.
-2. Throughput [industry estimate]: 25–40 usable episodes/h simple, 10–20/h multi-step, 2–4/h hard bimanual; UMI ~117/h in the wild (no robot-reset step); 10–30% QA rejection.
+2. Throughput [industry estimate]: 20–40 usable episodes/h simple, 10–20/h multi-step, 2–4/h hard bimanual; UMI ~117/h in the wild (no robot-reset step); 10–30% QA rejection.
 3. hw3's `a_t=s_{t+1}−s_t`: centers/decouples the action distribution from absolute position; rotation via `q_rel=q_{t+1}⊗q_t*`; gripper action always from the *command*, never the state, since state saturates under contact.
 4. Action chunking (ACT): 1%→44% success (k=1→100); temporal ensembling `w_i=exp(−m·i)`; short episodes get dropped entirely by chunk-window logic (hw3's `build_valid_indices`), so episode-length policy must account for chunk size.
 5. Egocentric human data complements, doesn't replace, robot hours: EgoMimic's 1 h human + 2 h robot beats 3 h robot alone (+34–228%); bridge via masking, wrist-relative frames, matched camera placement, MANO/HaMeR or on-device retargeting.
@@ -352,6 +377,7 @@ Design principle: every field exists because a specific downstream consumer need
 8. Autonomous rollouts risk self-imitation and verifier false positives; mitigate with a human gate, tracked verifier precision, a mixing ratio, and a fixed eval set per iteration; RaC's recovery-then-correction pairing is the sharpest fix for long-horizon compounding.
 9. Format split: MCAP (append-only, crash-safe, no random access) at the edge; zarr/HDF5/LeRobot v3/RLDS (chunked, random-access, compressed) for training. LeRobot v3 fixed v2's one-file-per-episode filesystem problem.
 10. Sync/timestamping is load-bearing: mid-exposure timestamps, PTP across hosts, `tolerance_s=1e-4` (LeRobot); label error ≈ `ṡ·δ` (20 ms skew = a full step at 50 Hz). Video: ~100 GB/h/camera raw, ~0.9 GB/h/camera compressed (~110x); AV1/libsvtav1 is LeRobot's default.
+11. Scripted policies (motion planner/state machine in sim, MimicGen-style demo transformation) are the cheapest coverage lever — near-zero marginal cost per episode — but narrow: robomimic shows machine-generated data behaves differently from human data under offline RL vs BC, so scripted volume layers on top of a human-demo core, not in place of it.
 
 ## Sources
 

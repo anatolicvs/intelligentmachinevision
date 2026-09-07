@@ -15,7 +15,7 @@ Control questions rarely stand alone — they filter for systems thinking. Expec
 Two uses follow from one object. First, differential IK: `f` is nonlinear and rarely invertible in closed form for redundant arms, so we linearize and solve `qdot ≈ J⁺(x_target − x)`, then integrate. Second, force mapping via virtual work: `τ = J(q)ᵀF` — exactly the term in Agile's Cartesian impedance law `τ = Jᵀ[K(x_d−x) − Dẋ] + g(q) + C(q,q̇)q̇`, converting a task-space spring-damper force into joint torques. Same matrix bridges "where do my joints go" and "what torque do I apply to feel a force," which is why torque sensing and Cartesian control are architecturally coupled in a DLR/Franka-style arm.
 
 **Follow-ups:**
-- *Is J square?* Only for a 6-DoF non-redundant arm; a 7-DoF arm (Diana 7, FR3, SO-101) has a 6×7 J with a 1-D null space.
+- *Is J square?* Only for a 6-DoF non-redundant arm; a 7-DoF arm (Diana 7, FR3) has a 6×7 J with a 1-D null space. hw2's SO-101/SO-100 arm is not an example of this — it has 5 arm joints plus a 1-DoF gripper (`so_arm100_torque.xml`: Rotation, Pitch, Elbow, Wrist_Pitch, Wrist_Roll, Jaw; `action_space = Box(shape=(6,))` in `so100_tracking_env.py`), so its arm Jacobian is 6×5 — non-redundant, no null space.
 - *Geometric vs analytical Jacobian?* Geometric maps to angular velocity directly; analytical maps to the derivative of a specific orientation parameterization (Euler angles), introducing representation singularities.
 
 **Red flags:** Can't state J's dimensions; confuses J with the mass matrix; can't derive `τ = Jᵀ F` when asked how force control relates to IK's matrix.

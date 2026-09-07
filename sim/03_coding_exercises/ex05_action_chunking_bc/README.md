@@ -74,7 +74,7 @@ practice:
 execution is a closed-loop rollout. Any small per-step error nudges the
 agent slightly off the training-data distribution; the policy has never seen
 that state, so its error there is larger; that pushes it further off
-distribution; and so on. This is the classic Ross & Bagnett (2010) DAgger
+distribution; and so on. This is the classic Ross & Bagnell (2010) DAgger
 motivation — error compounds as roughly `O(T²ε)` over a horizon `T` for
 per-step error `ε`, instead of `O(Tε)` for an "always in-distribution"
 oracle.
@@ -167,6 +167,23 @@ This trades a bit of latency in adapting to new information for a much
 smoother, lower-jitter trajectory — important on real hardware where jerky
 per-step-replanned actions can excite the arm's compliant joints or the
 force/torque sensors used for precision assembly.
+
+> **Indexing convention — read this before an interview.** This exercise
+> deliberately indexes `i = 0` as the *newest* prediction, so `k → ∞`
+> collapses weight onto the newest chunk — the intuitive reading of "trust
+> recent information more" and the version worth deriving from first
+> principles under interview pressure. **This is the opposite of ACT's
+> actual released reference implementation**, which indexes `i = 0` as the
+> *oldest* buffered prediction (weight `w_i = exp(-m·i)`, `w_0` = weight on
+> the oldest prediction; smaller `m` means faster incorporation of new
+> observations) — see
+> `sim/research_notes/07_evaluation_deployment_mlops.md` (Latency hiding and
+> inference architecture), `02_interview_questions_harvested.md` line
+> ~176-177, and `04_data_collection_teleop_egocentric.md` line ~207, all
+> independently confirming the oldest-first convention in the shipped code.
+> If an interviewer asks "which index does ACT's code treat as newest?",
+> the correct answer is **the highest index, not `i = 0`** — don't let
+> having just built this exercise talk you into the opposite answer.
 
 ---
 
@@ -423,4 +440,10 @@ Agile Robots role is scoped around, so a strong answer connects it upward:
   course repo; the exponential-decay weighting scheme reproduced here
   matches the paper's description (label: **verified against arXiv
   abstract/description of the method**, not against the paper's released
-  code, which was not consulted).
+  code, which was not consulted). Note the exercise's `i = 0 = newest`
+  indexing is therefore *not* verified against, and in fact contradicts,
+  ACT's actual released reference implementation (`i = 0 = oldest`) — see
+  the callout in the "ACT-style temporal ensembling" section above and
+  `sim/research_notes/07_evaluation_deployment_mlops.md`,
+  `02_interview_questions_harvested.md`, and
+  `04_data_collection_teleop_egocentric.md`.

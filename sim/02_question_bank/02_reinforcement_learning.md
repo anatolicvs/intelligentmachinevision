@@ -58,6 +58,12 @@ Junior
 
 ---
 
+> **Pairs with:** `03_coding_exercises/ex02_dqn_core` implements exactly what
+> Q3/Q4 below ask about (replay buffer, target network, Double DQN target).
+> Use this Q&A to set up the mental model first, then do the coding
+> exercise to prove you can implement it under time pressure -- not as two
+> independent drills on the same material.
+
 ## Q3. Why does DQN need a replay buffer and a target network? What breaks if you remove each one?
 
 ### What is being probed

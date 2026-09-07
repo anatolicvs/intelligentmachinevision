@@ -12,6 +12,10 @@ expensive rollout-grounded signals only where they change a decision, always val
 random-subset baseline." Expect at least one system-design question layered on top of the
 definitional ones.
 
+**Hands-on practice:** `03_coding_exercises/ex08_data_valuation_curation` drills the Vendi score,
+k-center greedy coreset selection, near-dup detection, TracIn-style influence, and active-learning
+acquisition — almost every formula referenced below.
+
 ---
 
 ## Q1. Write the influence function of a training point on a test loss and explain each term.
@@ -299,7 +303,9 @@ once a domain is exhausted).
 **Strong answer:** Two passes, since a single visual embedding misses sequential/action structure.
 **Pass 1 — frame-level SemDeDup**: embed frames (CLIP/DINO), k-means with cluster count scaling
 ~sqrt(dataset size) (SemDeDup used 50k clusters for LAION-440M), within each cluster compute
-pairwise cosine similarity, above threshold (ε≈0.03 aggressive, ≈0.1 looser) keep the
+pairwise cosine similarity, above threshold (similarity ≥ 1−ε; larger ε is more aggressive since it
+admits more pairs as duplicates — on LAION-440M ε=0.03 already flags 50% of images as having a
+near-duplicate vs. only 30% at the tighter ε=0.00095) keep the
 *least*-prototypical member (lowest similarity to centroid — counterintuitive but correct, since the
 most-prototypical member is the most redundant), drop the rest. LAION prior: 50% removed for
 ~0.47pp ImageNet loss and 2× training speed; robot camera streams from a fixed workcell likely have a

@@ -570,7 +570,9 @@ one side changes alone.
 
 ## Live-Coding Questions (10, with solutions)
 
-Standard library, NumPy, and (where noted) PyTorch only.
+Standard library, NumPy, and (where noted) PyTorch only. These are inline reference solutions for
+live-coding prompts — unlike `03_coding_exercises/ex01-ex10`, they are not backed by a separate
+`exercise.py` / `solution.py` / `test_exercise.py` harness.
 
 ### LC1. Sliding-window valid chunk-start indices
 
@@ -718,7 +720,9 @@ def temporal_ensemble(candidate_actions: np.ndarray, m: float = 0.01) -> np.ndar
     weights /= weights.sum()
     return (weights[:, None] * candidate_actions).sum(axis=0)
 ```
-Smaller `m` weights predictions more evenly; larger `m` trusts the newest chunk more. Extra
+Smaller `m` weights all `K` predictions more evenly (faster incorporation of new observations);
+larger `m` concentrates weight on `w_0`, i.e. trusts the OLDEST chunk more — matches the note's
+"w_0 on the oldest prediction, smaller m = faster incorporation of new observations." Extra
 inference compute, no retraining; the note flags it can trigger protective stops at high inference
 delay since it averages across possibly different behavioral modes.
 
@@ -733,11 +737,17 @@ import numpy as np
 def sanitize_action(raw_action, prev_action, joint_low, joint_high, max_rate):
     if not np.all(np.isfinite(raw_action)):
         return prev_action.copy()
-    delta = np.clip(raw_action - prev_action, -max_rate, max_rate)
-    return np.clip(prev_action + delta, joint_low, joint_high)
+    clamped = np.clip(raw_action, joint_low, joint_high)
+    delta = np.clip(clamped - prev_action, -max_rate, max_rate)
+    return prev_action + delta
 ```
-Layer 1 of the deployment note's safety stack (NaN check, rate limit, position clamp), run before
-any CBF-QP filter — a NaN in a chunk must never reach hardware.
+Layer 1 of the deployment note's safety stack (NaN check, clamp to joint position limits, rate
+limit between consecutive actions), run before any CBF-QP filter — a NaN in a chunk must never
+reach hardware. Order matters: clamping before rate-limiting means an out-of-range raw action gets
+pulled to the joint boundary first, and the rate limit then bounds how fast the commanded position
+can move toward that boundary — clamping after rate-limiting could let a rate-limited-but-still
+out-of-range value slip through and only clamps in the same step, changing the trajectory near
+joint limits.
 
 ### LC8. Vectorized Wilson score CI, batched over tasks
 

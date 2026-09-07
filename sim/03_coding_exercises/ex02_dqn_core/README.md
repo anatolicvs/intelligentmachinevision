@@ -202,12 +202,19 @@ See `solution.py` for the full reference implementation. Key points:
   the fact that the regression target must be treated as a constant, not
   something the optimizer can push around directly. A common mistake is
   computing the target with a network that still has `requires_grad=True`
-  parameters without the `no_grad()` guard -- the loss still trains
-  correctly (because only `q_net`'s parameters get gradients from the
-  online forward pass, not `target_q_net`'s), but it wastes compute
-  building an unused graph and is a red flag in an interview because it
-  suggests the candidate doesn't understand *why* the target is meant to
-  be constant.
+  parameters without the `no_grad()` guard -- `q_net` still trains
+  correctly, because only `q_net`'s parameters are registered with the
+  optimizer (`torch.optim.Adam(self.q_net.parameters(), ...)`), but
+  `target_q_net`'s parameters silently accumulate a nonzero `.grad` after
+  `loss.backward()` too (autograd has no way to know they're meant to be
+  constant -- gradients flow to every leaf tensor with
+  `requires_grad=True` that participated in the graph, not just the ones
+  an optimizer happens to step). Those unused gradients are wasted
+  compute and memory -- building and backpropagating through a graph
+  branch nobody will ever use -- and forgetting the guard is a red flag in
+  an interview because it suggests the candidate doesn't understand *why*
+  the target is meant to be constant, not merely that training still
+  "works" without it.
 - `compute_double_dqn_target` reuses `next_states` for both networks in one
   pass; a common bug is running only one forward pass and trying to reuse
   its `argmax` against a *different* network's raw values, which silently
@@ -333,3 +340,9 @@ for the systems connections to the pipeline this role owns:
   lecture-grounded derivation of the DQN loop and the Double DQN target
   (van Hasselt, Guez & Silver, 2016), including the overestimation-bias
   argument used above.
+- `02_question_bank/02_reinforcement_learning.md` Q3/Q4 -- the conceptual
+  companion to this exercise, covering the same replay-buffer / target-
+  network / Double DQN material as Q&A rather than code. Do Q3/Q4 first to
+  build the mental model, then this exercise to prove you can implement it
+  under time pressure; they're deliberately meant to be read together, not
+  as two independent drills on the same material.

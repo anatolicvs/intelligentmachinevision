@@ -155,6 +155,13 @@ def test_build_keypoints_shape_and_values():
     # First keypoint corresponds to t=0.
     assert np.isclose(kp[0, 1], width, atol=1e-8)
     assert np.isclose(kp[0, 2], z_off, atol=1e-8)
+    # endpoint=False: the last keypoint must NOT duplicate the first (t=0)
+    # keypoint, and must instead correspond to t = 2*pi*(count-1)/count.
+    assert not np.allclose(kp[0], kp[-1], atol=1e-6)
+    t_last = 2.0 * np.pi * (count - 1) / count
+    y_last, z_last = get_lemniscate_keypoint(t_last, a=width)
+    assert np.isclose(kp[-1, 1], y_last, atol=1e-8)
+    assert np.isclose(kp[-1, 2], z_last + z_off, atol=1e-8)
 
 
 # ---------------------------------------------------------------------------
@@ -230,6 +237,25 @@ def test_pid_control_single_error_zero_derivative():
     # D-term must be exactly zero with only one sample in history, so Kd
     # (even a very large one) contributes nothing.
     assert np.isclose(out, 5.0, atol=1e-8)
+
+
+def test_pid_control_vector_errors():
+    # Vector-shaped error history, shape (T, d): each dimension's I-term
+    # must be summed independently (axis=0), not flattened across
+    # dimensions -- catches an errors.sum() instead of errors.sum(axis=0)
+    # bug that scalar-only tests cannot detect.
+    dt = 0.1
+    errors = np.array([[1.0, 10.0], [2.0, 20.0], [3.0, 30.0]])
+    out = pid_control(errors, dt, Kp=2.0, Ki=0.5, Kd=1.0)
+    # Per-dimension: P = last row, I = dt * column sum, D = (last - prev)/dt.
+    expected = np.array(
+        [
+            2.0 * 3.0 + 0.5 * (0.1 * 6.0) + 1.0 * 10.0,
+            2.0 * 30.0 + 0.5 * (0.1 * 60.0) + 1.0 * 100.0,
+        ]
+    )
+    assert out.shape == (2,)
+    assert np.allclose(out, expected, atol=1e-8)
 
 
 # ---------------------------------------------------------------------------
