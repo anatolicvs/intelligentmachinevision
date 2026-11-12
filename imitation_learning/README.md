@@ -9,7 +9,7 @@ This homework will guide you through the important parts of a modern imitation l
 You may use any package manager. We demonstrate the setup with uv as before:
 
 ```bash
-cd hw3_imitation_learning
+cd imitation_learning
 uv venv --python 3.12
 source .venv/bin/activate
 uv pip install -e .

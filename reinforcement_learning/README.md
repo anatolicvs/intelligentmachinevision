@@ -14,14 +14,14 @@ From the repository root:
 
 **Linux / macOS**
 ```bash
-cd hw4_reinforcement_learning
+cd reinforcement_learning
 python3.12 -m venv .venv
 source .venv/bin/activate
 ```
 
 **Windows (PowerShell)**
 ```powershell
-cd hw4_reinforcement_learning
+cd reinforcement_learning
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
