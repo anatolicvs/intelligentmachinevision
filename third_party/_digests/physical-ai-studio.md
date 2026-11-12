@@ -17,7 +17,10 @@ The training library runs on the cluster with `uv`. The Slurm script is `slurms/
 | Install | `pixi exec uv sync --extra cu128 --extra loggers --frozen --managed-python --python 3.12` in `library/`. 9.7 GB. |
 | Versions | torch 2.11.0+cu128, lerobot 0.6.0, physicalai 0.4.1.dev5, physicalai-train 0.3.0. |
 | Dataset | `lerobot/pusht`: 206 episodes, 25,650 frames, 10 fps, 96 x 96 image, 2-D state and action. |
-| Training | ACT ran 300 steps on an H200 node (Slurm 25766142). |
+| Training | ACT ran 300 steps on an H200 node (Slurm 25766180) and wrote `last.ckpt`. |
+| Benchmark | `physicalai benchmark` ran 3 PushT episodes: success 0.0, mean reward 48.8. Expected after 300 steps. |
+| Export | `physicalai export --backend onnx` wrote `act.onnx`, `act.onnx.data` and `manifest.json`, 134 MB. |
+| Full run | Slurm 25766181, 70,000 steps. Result not available at the time of writing. |
 
 | Failure met | Cause | Fix in the script |
 |---|---|---|

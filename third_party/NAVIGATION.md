@@ -416,7 +416,7 @@ Do not buy a legged robot now. The G1 repositories need a robot above this budge
 | Recordings page | Headless browser on the login node | The page, the file list and the viewer Wasm load. Rendering failed: the test browser has no WebGL2. |
 | Sim-to-sim | `tools/sim2sim_eval.py`, CPU MuJoCo | 3 of 3 episodes succeeded. |
 | RoboDojo protocol | Policy server and `so101_client.py` on the login node | 5 of 5 episodes, `success_rate` 1.0, 2.1 ms mean inference latency. |
-| `physical-ai-studio` | Slurm 25766142 on an H200 node | ACT trained 300 steps on `lerobot/pusht`. Benchmark and export: see the next jobs. |
+| `physical-ai-studio` | `slurms/physicalai_fit.sh` on an H200 node | Slurm 25766180: 300 ACT steps on `lerobot/pusht`, checkpoint, 3-episode benchmark, ONNX export (134 MB). Success 0 of 3, as expected after 300 steps. |
 | Web viewer | Job 25765345, `curl http://max-hpcgwg001.desy.de:8080/` | HTTP 200 with the trained SO-101 policy. Not opened in a real browser. |
 | V100 limit | Cart-pole run on `the cluster login node` | Fails: `no kernel image is available`. |
 | Slurm smoke job | `sacct -j 25764774 --format=JobID,State,Elapsed,NodeList` | COMPLETED in 2 min 13 s on an H100 node. `CartpoleBalance`, 200 iterations, mean reward 994.52. |
@@ -429,6 +429,7 @@ Do not buy a legged robot now. The G1 repositories need a robot above this budge
 |---|---|
 | `slurms/course_rl.sh` | Syntax checked. Not submitted. |
 | Seeed reBot blog | HTTP 403. The facts come from search results. |
+| ACT on PushT, full run | Slurm 25766181, 70,000 steps, was in progress at the time of writing. No success number yet. |
 | `SO101PickCubeVision` training | Job 25764967 was in progress at the time of writing. 3000 iterations, about 2.5 s each. |
 | `MODE=record` of `playground_view.sh` | Not tested. It needs the finished vision run. |
 | Off-screen rendering | EGL failed on the login node. Not tested on a compute node. Training does not render. |
