@@ -90,3 +90,7 @@
 	path = third_party/xsoma
 	url = https://github.com/nico-bohlinger/xsoma.git
 	branch = main
+[submodule "third_party/splat_analyzer"]
+	path = third_party/splat_analyzer
+	url = https://github.com/nigelhartman/splat_analyzer.git
+	branch = main
