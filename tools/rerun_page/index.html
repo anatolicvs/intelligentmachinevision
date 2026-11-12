@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Recordings</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#ffffff; --text:#1b1f24; --muted:#5b6470; --line:#d9dde3; --accent:#1f6feb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#8b949e; --line:#30363d; --accent:#58a6ff; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; display: flex; }
+  nav { width: 300px; min-width: 300px; background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 12px; }
+  nav h1 { font-size: 15px; margin: 0 0 4px; }
+  nav p { color: var(--muted); margin: 0 0 10px; font-size: 12px; }
+  nav input { width: 100%; padding: 6px 8px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
+  nav button { display: block; width: 100%; text-align: left; padding: 6px 8px; margin: 2px 0; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--text); cursor: pointer; font: inherit; word-break: break-all; }
+  nav button:hover { border-color: var(--line); }
+  nav button.active { border-color: var(--accent); color: var(--accent); }
+  nav button small { display: block; color: var(--muted); }
+  main { flex: 1; min-width: 0; position: relative; }
+  #viewer { position: absolute; inset: 0; }
+  #status { position: absolute; left: 12px; bottom: 10px; color: var(--muted); font-size: 12px; pointer-events: none; }
+  @media (max-width: 700px) { body { flex-direction: column; } nav { width: 100%; min-width: 0; max-height: 35%; border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<nav>
+  <h1>Robot Recordings</h1>
+  <p id="root"></p>
+  <p id="version"></p>
+  <input id="filter" type="search" placeholder="Filter by path" aria-label="Filter recordings by path">
+  <div id="list"></div>
+</nav>
+<main>
+  <div id="viewer"></div>
+  <div id="status">Loading the viewer…</div>
+</main>
+<script type="module">
+// The package version must match the SDK that wrote the .rrd files.
+// serve_recordings.py fills VIEWER_VERSION and serves that package at ./viewer/.
+const VIEWER_VERSION = "__RERUN_VERSION__";
+const status = document.getElementById("status");
+const list = document.getElementById("list");
+const filter = document.getElementById("filter");
+let viewer = null, current = null, recordings = [];
+
+function show(text) { status.textContent = text; }
+
+function render() {
+  const needle = filter.value.toLowerCase();
+  list.replaceChildren();
+  for (const rec of recordings) {
+    if (!rec.path.toLowerCase().includes(needle)) continue;
+    const button = document.createElement("button");
+    button.textContent = rec.path;
+    const small = document.createElement("small");
+    small.textContent = `${(rec.bytes / 1e6).toFixed(1)} MB · ${rec.modified}`;
+    button.append(small);
+    if (rec.path === current) button.classList.add("active");
+    button.addEventListener("click", () => openRecording(rec.path));
+    list.append(button);
+  }
+  if (!list.children.length) list.textContent = recordings.length ? "No path matches the filter." : "No .rrd file under the root.";
+}
+
+async function openRecording(path) {
+  const url = new URL("rrd/" + path.split("/").map(encodeURIComponent).join("/"), location.href).href;
+  try {
+    if (current) viewer.close(new URL("rrd/" + current.split("/").map(encodeURIComponent).join("/"), location.href).href);
+    viewer.open(url);
+    current = path;
+    history.replaceState(null, "", "?rrd=" + encodeURIComponent(path));
+    show(path);
+  } catch (err) { show("Cannot open " + path + ": " + err); }
+  render();
+}
+
+try {
+  const response = await fetch("list.json");
+  const data = await response.json();
+  recordings = data.recordings;
+  document.getElementById("root").textContent = data.root;
+  document.getElementById("version").textContent = "Rerun web viewer " + VIEWER_VERSION;
+  render();
+  const { WebViewer } = await import("./viewer/index.js");
+  viewer = new WebViewer();
+  await viewer.start(null, document.getElementById("viewer"), { width: "100%", height: "100%", hide_welcome_screen: true, hideWelcomeScreen: true });
+  show("Select a recording.");
+  const wanted = new URLSearchParams(location.search).get("rrd");
+  const first = recordings.find(r => r.path === wanted) || recordings[0];
+  if (first) await openRecording(first.path);
+} catch (err) {
+  show("The viewer did not start: " + err);
+}
+filter.addEventListener("input", render);
+</script>
+</body>
+</html>
