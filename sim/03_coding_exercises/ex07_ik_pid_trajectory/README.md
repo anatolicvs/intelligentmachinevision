@@ -399,14 +399,14 @@ in the Agile Robots pipeline described in the JD:
 
 ## Course files this mirrors
 
-- `hw2_robot_control_mdps/exercises/ex1.py` -- `get_lemniscate_keypoint`,
+- `robot_control_mdps/exercises/ex1.py` -- `get_lemniscate_keypoint`,
   `build_keypoints`, `ik_track` (the MuJoCo-based version of `ik_dls`, same
   damped-least-squares recipe with `np.linalg.solve`).
-- `hw2_robot_control_mdps/exercises/ex2.py` -- `generate_quintic_spline_waypoints`,
+- `robot_control_mdps/exercises/ex2.py` -- `generate_quintic_spline_waypoints`,
   `pid_control` (identical spec, reproduced here verbatim).
-- `hw2_robot_control_mdps/scripts/inverse_kinematics.py`,
-  `hw2_robot_control_mdps/scripts/pid_control.py`,
-  `hw2_robot_control_mdps/scripts/quintic_splines.py` -- reference scripts
+- `robot_control_mdps/scripts/inverse_kinematics.py`,
+  `robot_control_mdps/scripts/pid_control.py`,
+  `robot_control_mdps/scripts/quintic_splines.py` -- reference scripts
   in the same homework.
 - `sim/materials` lecture `L13_Optimal_Control` (digested in
   `sim/research_notes/lecture_L13_optimal_control.md`) covers the classical-

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 632 204" width="632" height="204" role="img" aria-label="Number line of friction from 0 to 1.2 with a training range from 0.5 to 1.0; a real value of 0.8 is inside the range and ice at 0.1 is outside.">
+<style>
+text{fill:#101920;font-family:"Atkinson Hyperlegible","Segoe UI",Helvetica,Arial,sans-serif;font-size:12px}
+text.sm,tspan.sm{font-size:11px} text.h{font-size:13px;font-weight:700} .b{font-weight:700}
+.tmut,tspan.tmut{fill:#5F6B77}
+.ln{fill:none;stroke:#101920;stroke-width:1.5} .ln.thin{stroke-width:1} .ln.w2{stroke-width:2.25}
+.dash{stroke-dasharray:5 4} .dot{stroke-dasharray:1.5 3}
+.ln.mut{stroke:#66727E} .ln.grid{stroke:#D3DAE0} .ln.acc{stroke:#D9480F}
+.accf{fill:#D9480F} .accf.op{opacity:.72} .inkf{fill:#101920} .ring{stroke:#F8FAFB;stroke-width:2}
+.tint{fill:#FBE2D4} .box{fill:#EFF2F5;stroke:#A7B2BC;stroke-width:1} .boxa{fill:#FBE2D4;stroke:#D9480F;stroke-width:1.5}
+.dashbox{stroke-dasharray:5 4} .mk{fill:#101920} .mka{fill:#D9480F} .onacc{fill:#1A0E06;font-weight:700} .hit{fill:transparent}
+</style>
+<rect x="0" y="0" width="632" height="204" rx="10" fill="#F8FAFB" stroke="#D3DAE0"/>
+<g transform="translate(16,16)">
+<rect x="265" y="70" width="225" height="40" class="tint"/><line x1="265" y1="70" x2="265" y2="110" class="ln acc"/><line x1="490" y1="70" x2="490" y2="110" class="ln acc"/>
+<text x="377" y="62" class="sm b" text-anchor="middle">training range p(μ): 0.5 to 1.0</text>
+<line x1="40" y1="110" x2="580" y2="110" class="ln"/>
+<line x1="40" y1="110" x2="40" y2="115" class="ln thin"/><line x1="130" y1="110" x2="130" y2="115" class="ln thin"/><line x1="220" y1="110" x2="220" y2="115" class="ln thin"/><line x1="310" y1="110" x2="310" y2="115" class="ln thin"/><line x1="400" y1="110" x2="400" y2="115" class="ln thin"/><line x1="490" y1="110" x2="490" y2="115" class="ln thin"/><line x1="580" y1="110" x2="580" y2="115" class="ln thin"/>
+<text x="40" y="128" class="sm tmut" text-anchor="middle">0</text><text x="130" y="128" class="sm tmut" text-anchor="middle">0.2</text><text x="220" y="128" class="sm tmut" text-anchor="middle">0.4</text><text x="310" y="128" class="sm tmut" text-anchor="middle">0.6</text><text x="400" y="128" class="sm tmut" text-anchor="middle">0.8</text><text x="490" y="128" class="sm tmut" text-anchor="middle">1.0</text><text x="580" y="128" class="sm tmut" text-anchor="middle">1.2</text>
+<circle cx="400" cy="110" r="6" class="inkf ring"/><text x="400" y="148" class="sm b" text-anchor="middle">real part 0.8: covered</text>
+<circle cx="85" cy="110" r="6" class="accf ring"/><text x="85" y="148" class="sm b" text-anchor="middle">ice 0.1: outside</text>
+<text x="310" y="168" class="sm tmut" text-anchor="middle">friction coefficient μ</text></g>
+</svg>

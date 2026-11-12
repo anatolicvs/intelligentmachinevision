@@ -1,414 +1,490 @@
-# Reinforcement Learning for Robotics — Question Bank
+# Reinforcement Learning for Robotics
 
-## How interviewers probe this area
+*Simplified and re-ordered by how often each question is asked (updated 2026-09-10). Question numbers are stable IDs: the interview script's references (e.g. "QB01 Q2") still point to the same questions. The full technical answers, with every source, are preserved in [detailed/02_reinforcement_learning.md](detailed/02_reinforcement_learning.md).*
 
-RL questions rarely stay abstract for long. Interviewers open with a textbook check — write the Bellman equation, explain PPO's clip, derive the SAC temperature update — then pivot immediately to "put a number on it" and "what breaks downstream." The strongest signal they want is systems-level reasoning: why PPO dominates massively-parallel sim-to-real work despite being the least sample-efficient algorithm on the taxonomy (sample efficiency vs wall-clock efficiency), why SAC's automatic temperature matters more on a real robot than in sim, and why a reward-function choice made at collection time becomes an evaluation-time artifact stages later. Expect follow-ups that probe whether the candidate has actually implemented these algorithms (buffer management, target-network staleness, the tanh log-prob correction, GAE's backward recursion) rather than only read about them, and expect at least one question that forces a classical-control-vs-RL decision under a hardware-time budget, because that trade-off is the spine of this job.
+**How interviewers probe this area.** Expect a textbook check first (Bellman, PPO's clip, SAC's temperature), then "put a number on it" and "what breaks downstream". Interviewers want signs you've actually implemented these (buffers, target networks, the tanh correction, GAE) and can choose between classical control and RL under a hardware-time budget.
 
----
+**Legend:** 🔥🔥🔥 asked constantly · 🔥🔥 common · 🔥 deep cut · 🆕 added in the 2026-09-10 update. Answer shape: say the answer in one sentence, explain why, put a number on it, name the trade-off. See [00_most_asked_index.md](00_most_asked_index.md) for the cross-topic study order.
 
-## Q1. Walk me through policy iteration and value iteration on a tabular MDP. When would you prefer one over the other?
+## Study order (most asked first)
 
-### What is being probed
-The MDP formalism (Bellman expectation vs optimality), the convergence argument, and whether the candidate reasons about compute trade-offs rather than reciting pseudocode.
-
-### Strong answer
-An MDP is `(S,A,P,r,gamma)`. Policy iteration alternates: policy evaluation solves `V^pi(s) = sum_a pi(a|s) sum_{s',r} p(s',r|s,a)[r + gamma V^pi(s')]` to a fixed point, then policy improvement sets `pi'(s) = argmax_a Q^pi(s,a)`. Value iteration instead applies the Bellman *optimality* backup directly, `V_{k+1}(s) = max_a sum_{s',r} p(s',r|s,a)[r+gamma V_k(s')]`, and extracts the greedy policy only at the end. Both converge because the Bellman operator is a `gamma`-contraction in sup-norm (Banach fixed point); policy iteration's policy sequence is monotone non-decreasing and terminates in finitely many steps since there are finitely many deterministic policies.
-
-Trade-off: each policy-iteration outer step is expensive (full evaluation) but few outer steps are usually needed; value iteration is cheap per sweep but needs more sweeps, and is what you use once `|S|` is large or you only need the optimal policy once. `hw4_reinforcement_learning/exercises/ex1_mdp.py` implements both on `envs/grid_world.py`'s stochastic `CliffWalkingEnv` (`n_states=48`, `n_actions=4`, `env.P[s][a]=[(prob,next_state,reward,done),...]`), default `gamma=0.9`, `theta=1e-3`. I'd use value iteration for large state spaces or a one-shot optimal policy; policy iteration when I need well-calibrated intermediate value estimates, e.g. as a warm-started terminal cost for an MPC horizon.
-
-### Follow-ups
-- **Why does policy iteration terminate finitely but value iteration doesn't in general?** Finitely many deterministic policies exist; each improvement step strictly increases `V^pi` somewhere or the policy is already optimal. Value iteration only guarantees convergence in the limit.
-- **What if `gamma=1`?** The contraction breaks; value iteration may not converge without an absorbing/episodic structure.
-- **Continuous state space?** Function approximation — the jump to DQN (Q3) and policy gradients (Q5).
-
-### Red flags
-Conflating policy evaluation with value iteration; not knowing both need `gamma<1` for the contraction guarantee.
-
-### Teach yourself
-`V^pi(s)=sum_a pi(a|s) sum_{s',r} p(s',r|s,a)[r+gamma V^pi(s')]` (evaluation). `V*(s)=max_a sum_{s',r} p(s',r|s,a)[r+gamma V*(s')]` (optimality). Both operators are `gamma`-contractions, guaranteeing a unique fixed point and geometric convergence at rate `gamma`.
-
-### Difficulty
-Junior
+| How often | Question | Level |
+|---|---|---|
+| 🔥🔥🔥 | [Q3. Why does DQN need a replay buffer and a target network? What breaks without each? What's the deadly triad?](#q3) | Junior |
+| 🔥🔥🔥 | [Q5. Derive the policy gradient. How do you reduce its variance?](#q5) | Senior |
+| 🔥🔥🔥 | [Q7. Write PPO's clipped objective. Why does it need both min and clip?](#q7) | Senior |
+| 🔥🔥🔥 | [Q9. Explain SAC end to end. Why learn the temperature, and what target entropy for a 6-DoF arm?](#q9) | Senior |
+| 🔥🔥🔥 | [Q11. On-policy vs off-policy: what's the real trade-off? SAC or PPO for a real robot?](#q11) | Senior |
+| 🔥🔥🔥 | [Q13. Train a manipulation policy from scratch in a GPU-parallel simulator. Algorithm, reward, randomization, validation?](#q13) | Staff |
+| 🔥🔥🔥 | [Q16. The reward is sparse and the robot never stumbles into success. What do you try before reward shaping?](#q16) | Senior |
+| 🔥🔥 | [Q1. Walk me through policy iteration and value iteration. When would you use each?](#q1) | Junior |
+| 🔥🔥 | [Q2. Why discount future reward, and how does γ interact with reward scale?](#q2) | Junior |
+| 🔥🔥 | [Q4. Vanilla DQN overestimates Q-values. Why, and what's the one-line fix?](#q4) | Senior |
+| 🔥🔥 | [Q6. Explain GAE's bias-variance trade-off. How would you set λ for insertion vs free-space reaching?](#q6) | Senior |
+| 🔥🔥 | [Q12. How do you design a reward? What is potential-based shaping and reward hacking?](#q12) | Senior |
+| 🔥🔥 | [Q14. RL fine-tuning of an imitation policy collapses in the first ~1,000 steps. Why, and how do RLPD / HIL-SERL avoid it?](#q14) | Staff |
+| 🔥🔥 | [Q15. When is model-based RL or classical control/MPC better than model-free RL for manipulation?](#q15) | Staff |
+| 🔥 | [Q8. hw4's PPO has a clip, a KL-adaptive learning rate, and value-loss clipping. Why all three?](#q8) | Senior |
+| 🔥 | [Q10. SAC squashes actions through tanh. What breaks if you forget the log-probability correction?](#q10) | Senior |
 
 ---
 
-## Q2. Why does RL discount future reward, and how does `gamma` interact with reward *scale*, not just reward shape?
+## 🔥🔥🔥 Asked constantly
 
-### What is being probed
-`gamma` as more than a default value — the finite-return/contraction role, the effective-horizon heuristic, and the systems trap where a reward redesign silently invalidates hyperparameters tuned for the old scale.
+*Shows up in most robotics/ML loops or was reported verbatim at robot-learning companies.*
 
-### Strong answer
-Discounting keeps `sum_t gamma^t r_t` finite for long-horizon tasks, encodes "sooner is better," and gives the Bellman operator its contraction property (`gamma<1`). Effective horizon `~1/(1-gamma)`: at `gamma=0.99` roughly 100 steps matter. hw4 uses `gamma=0.99` for PPO/SAC/DQN against ~30-100-step episodes on the SO-100 tracking env, so nearly the whole episode's future reward matters at every step — appropriate when you want early, not just eventual, convergence to the target.
+<a id="q3"></a>
 
-The scale interaction is the part candidates miss: value magnitude scales roughly as `reward_magnitude/(1-gamma)`. hw2 ex3's spec reward (`exp(-2*err)+sparse(0.005)`, bounded near `[0,2]`) versus hw4's actual `so100_mdp_utils.py` reward (four stacked threshold bonuses plus `exp(-10*err)` minus a velocity penalty, achievable total near 2.4) changes the achievable per-step reward, which at `gamma=0.99` inflates value targets by roughly the same factor. In PPO this shifts the balance between `value_loss_coeff` (hw4 uses a deliberately small `0.01`) and the policy surrogate; in DQN/SAC it inflates TD targets outside the network's well-initialized range. Any reward redesign should come with a re-check of loss coefficients and value-network scale, not just a redesign of the reward shape.
+### Q3. Why does DQN need a replay buffer and a target network? What breaks without each? What's the deadly triad?
 
-### Follow-ups
-- **Genuinely infinite-horizon task needing urgency?** Average-reward formulation, or a small per-step living-cost penalty rather than discounting.
-- **Does `gamma` change the optimal policy?** Yes — different `gamma` can induce genuinely different optimal policies, so it's a task-design choice, not just a stabilizer.
-- **Relation to GAE's `lambda`?** Separate knob — `gamma` discounts the objective, `lambda` trades bias/variance in the advantage estimator (Q6).
+**🔥🔥🔥 Asked constantly** · Junior · Reported: RL engineer lists
 
-### Red flags
-"`gamma` is just for stability" with no finite-return/contraction argument; treating reward redesign as independent of tuned value-scale hyperparameters.
+> [!TIP]
+> **30-second answer.** The replay buffer breaks the correlation between consecutive transitions and lets you reuse data. The target network freezes the training target for a while so you're not chasing a target that moves every step. The deadly triad (function approximation + bootstrapping + off-policy data) is why value learning can diverge; these two tricks are cheap defenses against it.
 
-### Teach yourself
-`G_t=sum_k gamma^k r_{t+k+1}`. Effective horizon `~1/(1-gamma)`. `|V|~r_max/(1-gamma)`. Contraction: `||T(V1)-T(V2)||_inf <= gamma||V1-V2||_inf`.
+> [!NOTE]
+> **Picture it.** Studying from shuffled flashcards instead of reading one chapter over and over, and grading against last week's answer key instead of one that changes as you write.
 
-### Difficulty
-Junior
+**Key points**
 
----
+- No buffer: correlated, single-use gradients.
+- No target net: loss oscillates or Q-values blow up.
+- Production extras: Huber loss, gradient clipping, watch the TD-error histogram.
+- Soft (Polyak) updates, as in SAC's τ, smooth target staleness.
 
-> **Pairs with:** `03_coding_exercises/ex02_dqn_core` implements exactly what
-> Q3/Q4 below ask about (replay buffer, target network, Double DQN target).
-> Use this Q&A to set up the mental model first, then do the coding
-> exercise to prove you can implement it under time pressure -- not as two
-> independent drills on the same material.
+**Formula**
 
-## Q3. Why does DQN need a replay buffer and a target network? What breaks if you remove each one?
+```text
+y = r + γ·(1−done)·max_a' Q_target(s', a')
+```
 
-### What is being probed
-Mechanistic understanding of the deadly triad (function approximation + bootstrapping + off-policy data), not just naming the two stabilizers.
+> [!CAUTION]
+> **Don't say:** "The target network prevents overfitting." Wrong mechanism.
 
-### Strong answer
-Naive fitted Q on the online stream has two failure modes: consecutive transitions are correlated, biasing minibatch gradients; and the regression target `r+gamma*max_{a'}Q_phi(s',a')` depends on the same parameters being updated, so it's a moving target — combined with bootstrapping and off-policy data this is the deadly triad, with no general convergence guarantee.
+**Follow-ups**
 
-`ex2_dqn.py`'s `ReplayBuffer` (a `collections.deque`) decorrelates updates and enables reuse; remove it and you get correlated, single-use gradients. The target network — copied from `q_net` every `target_update` steps (default 10) — freezes the bootstrap target for a block of updates, turning each block into an ordinary regression problem; remove it and the target moves every step, typically showing up as a loss that oscillates around a constant or Q-values diverging. Both are cheap fixes for a fundamentally hard theoretical problem; in production I'd add gradient clipping, a Huber loss (hw4 uses plain MSE, more outlier-sensitive), and track the TD-error histogram, not just the mean loss.
-
-### Follow-ups
-- **`target_update` trade-off?** Small = less staleness but more instability; large = stable but slower to reflect improvement; Polyak averaging (SAC's `tau`) smooths this continuously.
-- **Why sample uniformly?** Approximates i.i.d.-ness with equal reuse; prioritized replay (`prop to |TD error|^alpha`, importance-weight corrected) focuses compute on informative transitions.
-- **`minimal_size` too low?** Sampling from a near-empty buffer reintroduces correlation.
-
-### Red flags
-"Target network prevents overfitting" (wrong mechanism); missing that the replay buffer's main job is decorrelation, not just reuse.
-
-### Teach yourself
-Target: `y_i = r_i + gamma*max_{a'}Q_{phi^-}(s'_i,a')*(1-done_i)`. Loss: `mean_i(Q_phi(s_i,a_i)-y_i)^2` (semi-gradient — no grad through `phi^-`). Every `C` steps: `phi^- <- phi`. Deadly triad = {function approximation, bootstrapping, off-policy data}.
-
-### Difficulty
-Junior/senior
+- *Why sample uniformly?* → Approximately i.i.d. with equal reuse. Prioritized replay samples by |TD error| with importance weights.
 
 ---
 
-## Q4. `ex2_dqn.py`'s target is `r + gamma*max_a' Q_target(s',a')` — vanilla DQN, not Double DQN. What failure mode does that cause, and how do you fix it?
+<a id="q5"></a>
 
-### What is being probed
-Precise understanding of overestimation bias (not just "DQN overestimates"), the one-line Double DQN fix, and judgment about when it matters.
+### Q5. Derive the policy gradient. How do you reduce its variance?
 
-### Strong answer
-Using the same network to select `argmax_a' Q(s',a')` and evaluate it means noisy overestimates get selected preferentially (`E[max_i Q_i] >= max_i E[Q_i]` for noisy `Q_i`). Because DQN bootstraps, this overestimated target becomes the next training target, compounding over horizon length; symptoms are unstable training or a policy overconfident about barely-sampled actions. Double DQN (van Hasselt et al. 2016) decouples selection from evaluation: `y_i = r_i + gamma*Q_{phi^-}(s'_i, argmax_{a'}Q_phi(s'_i,a'))`. Since `phi` and `phi^-` make somewhat independent errors, this largely removes the systematic bias. The fix in `ex2_dqn.py` is one line inside `update()`'s no-grad block: compute `next_actions = q_net(next_states).argmax(dim=1,keepdim=True)`, then gather from `target_q_net` at those indices instead of taking `target_q_net(...).max(1)[0]`.
+**🔥🔥🔥 Asked constantly** · Senior
 
-Whether it matters here depends on action-space size: CartPole's 2 actions give the `max` little room to exploit noise, so the bug may be nearly invisible in this exercise's own evaluation. It matters far more on any larger discrete action space (discretized joint torques, a hybrid discrete/continuous controller) — exactly the case I'd flag before it costs a week of "why won't this converge" debugging on a harder task.
+> [!TIP]
+> **30-second answer.** Write the return as an expectation over trajectories and use ∇p = p·∇log p. The dynamics terms don't depend on θ and drop out, leaving: increase log-probability of actions in proportion to their return. Variance fixes: use only future rewards (reward-to-go) and subtract a baseline like V(s). Both are exact: they don't add bias.
 
-### Follow-ups
-- **How to verify the bias empirically?** Compare predicted `Q(s,a)` to Monte-Carlo returns from eval rollouts; a persistent positive gap is the signature.
-- **Does Double DQN fully solve it?** No — reduces, doesn't eliminate, since `phi^-` is a delayed copy of `phi`.
-- **Combine with other extensions?** Prioritized replay and dueling networks are the next cheapest additions for a discrete-action production system.
+> [!NOTE]
+> **Picture it.** Replay a match and give credit only for moves after the goal was set up, compared to how the team usually plays.
 
-### Red flags
-Can't write the one-line fix; claims the fix always matters regardless of action-space size.
+**Key points**
 
-### Teach yourself
-Vanilla: `y=r+gamma*max_{a'}Q_target(s',a')`. Double DQN: `y=r+gamma*Q_target(s',argmax_{a'}Q_online(s',a'))`.
+- Model-free: no dynamics model needed.
+- Baseline is unbiased because E[∇log π(a|s)] = 0 for any state-only b(s).
+- In practice: GAE, per-batch advantage normalization, many parallel rollouts.
 
-### Difficulty
-Senior
+**Formula**
 
----
+```text
+∇J = E[ Σ_t ∇log π_θ(a_t|s_t) · (Q̂_t − b(s_t)) ]
+```
 
-## Q5. Derive the policy gradient theorem, and explain how you'd reduce its variance for a robot-arm reaching task.
-
-### What is being probed
-Can the candidate re-derive `grad J` from the log-derivative trick, and do they know why reward-to-go and a learned baseline are *exact*, not approximate, variance reductions.
-
-### Strong answer
-`J(theta)=E_{tau~p_theta}[R(tau)]`, `p_theta(tau)=p(s_1)prod_t pi_theta(a_t|s_t)p(s_{t+1}|s_t,a_t)`. Using `grad p = p*grad log p`: `grad J = E_tau[R(tau)*grad log p_theta(tau)]`. Only `sum_t log pi_theta(a_t|s_t)` in `log p_theta(tau)` depends on `theta` — dynamics and the initial-state distribution drop out — giving `grad J = E[R(tau)*sum_t grad log pi_theta(a_t|s_t)]`, model-free since no dynamics model is needed.
-
-REINFORCE's raw estimator is high-variance because `R(tau)` weights every log-prob term, including actions taken before rewards they can't have caused. Two exact, unbiased fixes: reward-to-go `Q_hat(s_t,a_t)=sum_{t'>=t}r_{t'}` (causality — dropping past-reward terms is exact, not approximate); and a baseline `b(s_t)` (usually a learned `V_phi`), since `E_{a~pi}[grad log pi(a|s)]=0` for any state-only `b(s)`, so subtracting it changes only variance. For the SO-100 arm, the dense reward already helps variance a lot versus a sparse-only signal. On top I'd use GAE (Q6) as the practical advantage estimator, normalize advantages per batch, and rely on enough parallel rollouts per update (hw4 PPO: `n_steps=2048`) that the Monte-Carlo estimate is low-variance before any further tricks.
-
-### Follow-ups
-- **Why is baseline subtraction unbiased?** `E_{a~pi}[b(s)*grad log pi(a|s)] = b(s)*grad_theta(1) = 0`.
-- **Why `V_phi` over a constant baseline?** Adapts to states with inherently higher-variance returns.
-- **Link to actor-critic?** Actor-critic swaps the Monte-Carlo `Q_hat` for a lower-variance, biased TD estimate — exactly what GAE's `lambda` parameterizes continuously.
-
-### Red flags
-Cannot derive the log-derivative trick; calls baseline subtraction "approximate."
-
-### Teach yourself
-`grad_theta J = E_tau[R(tau)*sum_t grad_theta log pi_theta(a_t|s_t)]`. Reward-to-go + baseline form: `grad J ~ (1/N)sum_i sum_t grad log pi_theta(a_t^i|s_t^i)*(Q_hat(s_t^i,a_t^i)-b(s_t^i))`.
-
-### Difficulty
-Junior/senior
+> [!CAUTION]
+> **Don't say:** Can't do the log-derivative trick, or calls the baseline "approximate".
 
 ---
 
-## Q6. Explain GAE's bias-variance trade-off. How would you tune `lambda` differently for contact-rich insertion vs free-space reach?
+<a id="q7"></a>
 
-### What is being probed
-GAE as an interpolation family, and the senior differentiator: reasoning about how task dynamics should change the tuning.
+### Q7. Write PPO's clipped objective. Why does it need both min and clip?
 
-### Strong answer
-`delta_t = r_t+gamma*V(s_{t+1})-V(s_t)`. One-step advantage (`lambda=0`) has low variance but is biased by `V`'s current error; Monte-Carlo advantage (`lambda=1`) is unbiased but accumulates variance from every future reward. GAE interpolates: `A_t^GAE = sum_l (gamma*lambda)^l * delta_{t+l}`.
+**🔥🔥🔥 Asked constantly** · Senior · Reported: RL engineer lists
 
-hw4's `ex3_ppo_config.py` uses `gae_lambda=0.95`, the PPO-paper default. For **free-space reach** (smooth dynamics, dense reward, `V` should fit well) I'd push `lambda` higher (0.97-0.99) — leaning on Monte-Carlo-like returns costs little bias and buys lower variance from early, noisy value bootstraps. For **contact-rich insertion** (discontinuous dynamics at contact onset, reward that can jump under domain randomization) I'd push `lambda` lower (0.85-0.9), accepting more bias to damp the variance a single stochastic contact event injects into the summed return. The empirical proxy either way: value-function explained variance on held-out rollouts — low explained variance argues for lower `lambda` until the critic catches up, regardless of task type.
+> [!TIP]
+> **30-second answer.** The ratio r = π_new/π_old measures how far the policy moved. Clipping it to [1−ε, 1+ε] removes the incentive to move further. The min makes the objective a pessimistic bound: if an update made a good action much less likely, the unclipped term is smaller, min picks it, and the gradient pulls back. Clip alone would give zero gradient exactly there.
 
-### Follow-ups
-- **`lambda` vs `gamma`?** `gamma` discounts the objective; `lambda` is purely an estimator-design choice, tunable independently.
-- **Badly mis-scaled value function (e.g. after a reward redesign)?** Low `lambda` amplifies the resulting bias.
-- **Efficient computation?** Backward recursion `A_t = delta_t + gamma*lambda*(1-done_t)*A_{t+1}`, `O(T)`.
+> [!NOTE]
+> **Picture it.** A speed limiter that stops you from accelerating too far, but still lets you brake if you went the wrong way.
 
-### Red flags
-Doesn't know `lambda=0`/`lambda=1` are the named special cases; treats `lambda` as a fixed universal constant.
+**Key points**
 
-### Teach yourself
-`A_t^GAE = sum_{l=0}^inf (gamma*lambda)^l*delta_{t+l}`, backward form `A_t=delta_t+(gamma*lambda)(1-done_t)A_{t+1}`, `A_T=0`.
+- Default ε = 0.2.
+- Lets you run several SGD epochs on the same batch.
+- Monitor clip fraction: a few % to ~30%, never 0% or ~100%.
+- Importance sampling is where the ratio comes from: E_p[f] = E_q[f·p/q].
 
-### Difficulty
-Senior
+**Formula**
 
----
+```text
+L = E[ min( r_t·A_t , clip(r_t, 1−ε, 1+ε)·A_t ) ]
+```
 
-## Q7. Write PPO's clipped surrogate objective and explain why it needs both `min` and `clip`.
+> [!CAUTION]
+> **Don't say:** Only mentioning the clip, not the min.
 
-### What is being probed
-Deep understanding: most candidates can recite "clip the ratio" but can't explain why clip-only is a broken objective.
+![PPO's clipped objective, plotted](diagrams/ppo.svg)
 
-### Strong answer
-`r_t(theta')=pi_theta'(a_t|s_t)/pi_theta(a_t|s_t)`. `L_t^CLIP = min(r_t*A_t, clip(r_t,1-eps,1+eps)*A_t)`, `eps=0.2`. This comes from the performance-difference identity `J(theta')-J(theta)=E_{tau~p_theta'}[sum_t gamma^t A^{pi_theta}]`, approximated by importance-sampling the action distribution (exact) and swapping the state distribution from `p_theta'` to `p_theta` (valid only when the policies are close — the trust region TRPO enforces with a hard KL constraint).
-
-Clip-only is broken: if `A_t>0` but `r_t<<1-eps` (a good action made much less likely), the clipped branch is a flat constant with zero gradient — no signal to correct exactly the harmful direction. The `min` fixes this: in that regime the unclipped `r_t*A_t` is smaller, so `min` selects it, giving a nonzero gradient pulling `r_t` back toward 1. Symmetrically for `A_t<0`. Clip alone only "wins" (zeros the gradient) in the direction that would over-reward an already-improving ratio past the trust region; the `min` guarantees bad-direction ratios are never silently ignored, making `L^CLIP<=r_t*A_t` a pessimistic lower bound. `ex3_ppo.py`'s `compute_surrogate_loss` implements exactly this with `clip_ratio=0.2`.
-
-### Follow-ups
-- **Monitoring signal?** Clip fraction should be a few percent to ~20-30%, not 0% or ~100%.
-- **What does PPO tolerate that vanilla PG can't?** Multiple epochs of minibatch SGD on the same batch, since the clip keeps `r_t` near 1.
-- **PPO-Penalty vs PPO-Clip?** Adaptive-KL penalty vs hard clip; clip performs at least as well with fewer moving parts, though hw4 actually blends both ideas (Q8).
-
-### Red flags
-Only mentions the clip, can't explain the `min`'s role via the sign-of-advantage case analysis.
-
-### Teach yourself
-`L_t^CLIP = min(r_t*A_t, clip(r_t,1-eps,1+eps)*A_t)`. Property: `L^CLIP <= r_t*A_t`.
-
-### Difficulty
-Senior
+*The objective as a function of the probability ratio r. For a good action (A > 0) it stops rewarding increases past 1+ε; for a bad action (A < 0) it stops rewarding decreases below 1−ε. Dashed: the unclipped objective. The flat parts are what keep updates small.*
 
 ---
 
-## Q8. `ex3_ppo.py` combines a hard clip, a KL-based adaptive learning rate, and value-loss clipping. Why all three?
+<a id="q9"></a>
 
-### What is being probed
-Familiarity with practical, beyond-the-paper PPO stabilizers.
+### Q9. Explain SAC end to end. Why learn the temperature, and what target entropy for a 6-DoF arm?
 
-### Strong answer
-Three mechanisms, three failure modes. The **clipped surrogate** (Q7) bounds per-sample ratio drift. **KL-adaptive LR**: `compute_kl_mean` computes closed-form Gaussian KL per action dim, `KL=log(std/old_std)+(old_std^2+(old_mu-mu)^2)/(2*std^2)-0.5`, and `adjust_learning_rate` shrinks LR (`/1.5`) if `kl>2*target_kl`, grows it (`*1.5`) if `kl<target_kl/1.5`. This is a batch-level trust-region signal on top of the per-sample clip: it throttles the whole epoch's update if the aggregate policy drifts too fast, which the per-sample clip alone doesn't constrain. hw4's `target_kl=0.01` is tight, appropriate for a lower-dimensional, physically-constrained continuous-control task where large jumps risk infeasible joint targets. **Value-loss clipping**: `max((V-ret)^2, (V_clipped-ret)^2)` with `V_clipped = old_V + clamp(V-old_V, -clip_ratio, clip_ratio)`, mirroring the policy clip's pessimistic-bound logic to stop the critic taking one destabilizing step on an outlier minibatch.
+**🔥🔥🔥 Asked constantly** · Senior
 
-Together they protect three different things: individual sample contributions (clip), the aggregate step across epoch reuse (adaptive LR), and the critic's own stability (value clip) — the vanilla paper's clip-only recipe is tuned for large, noisy locomotion batches, not necessarily a small single-arm reaching setup.
+> [!TIP]
+> **30-second answer.** SAC maximizes reward plus entropy, so the policy stays as random as it can while doing well. It learns two Q-critics (takes the min to avoid overestimation), an actor through the reparameterization trick, and a temperature α that's tuned automatically to hit a target entropy. The default target is −dim(A), so −6 for 6 actions.
 
-### Follow-ups
-- **Entropy bonus's separate role?** Prevents `log_std` collapsing prematurely; hw4's `entropy_coeff=0.005` is small but nonzero.
-- **Clip-only with fixed LR and no early stopping?** Multi-epoch reuse can still push the aggregate policy far even with per-sample clipping active each epoch.
-- **Standard PPO or a variant?** A hybrid of PPO-Clip and PPO-Penalty's adaptive-`beta` idea, plus OpenAI-baselines-style value clipping — worth naming explicitly.
+> [!NOTE]
+> **Picture it.** A curious student who tries different approaches while they're equally good, and gets more decisive as the right answer becomes clear.
 
-### Red flags
-Only discusses the ratio clip, unaware of value clipping or KL-adaptive LR.
+**Key points**
 
-### Teach yourself
-Gaussian KL (per-dim, summed): `KL=log(sigma_q/sigma_p)+(sigma_p^2+(mu_p-mu_q)^2)/(2sigma_q^2)-0.5`. Value clip as above.
+- Critic target samples a' from the current actor, not from the buffer.
+- α should fall over training; stuck high → try a less negative target (−4 to −5).
+- At deployment use the deterministic mean action.
 
-### Difficulty
-Senior
+**Formula**
 
----
+```text
+y = r + γ(1−d)[ min_i Q_i'(s',a') − α·log π(a'|s') ]
+```
 
-## Q9. Explain SAC's max-entropy objective end to end, why temperature is learned, and what target entropy you'd set for a 6-DoF arm.
-
-### What is being probed
-Derivation-level fluency plus concrete judgment on a target-entropy choice.
-
-### Strong answer
-`J(pi)=sum_t E[r(s_t,a_t)+alpha*H(pi(.|s_t))]`, soft value `V(s)=E_{a~pi}[Q(s,a)-alpha*log pi(a|s)]`, critic target `y=r+gamma*(1-done)*[min_i Q_{phi_i'}(s',a')-alpha*log pi(a'|s')]` with `a'` freshly sampled from the current actor (not from the buffer — the target needs the on-policy value of `s'` under the *current* policy). Actor minimizes `E[alpha*log pi_theta(a|s)-min_i Q_{phi_i}(s,a)]` via reparameterization. Entropy keeps exploration alive without external noise and biases the policy toward staying stochastic where actions are near-equally good.
-
-Fixed `alpha` is hard to get right since the correct weight depends on reward scale and changes over training. Automatic tuning treats `alpha` as a dual variable: `J(alpha)=E[-log_alpha*(log pi_theta(a|s)+H_target)]` — below-target entropy pushes `log_alpha` up, above-target pushes it down. Default `H_target=-dim(A)`; for the SO-100 arm's `action_dim=6` that's `-6` (hw4's `ex4_sac_config.py` falls back to exactly this). I'd start there and watch `alpha`'s trajectory: it should decrease over training as the policy sharpens; if it plateaus high, the target may be too ambitious for a task this constrained (single reachable region, joint limits), and I'd try a less negative target (`-4` to `-5`).
-
-### Follow-ups
-- **Why resample `a'` from the current actor?** The target needs `Q^pi(s',a')` under the current policy, not whatever the old behavior policy did when the transition was collected.
-- **Why twin critics + `min`?** Same overestimation-bias motivation as Double DQN.
-- **At deployment?** Use the deterministic mean action (`predict_action`), not the stochastic training-time sample.
-
-### Red flags
-Can't state the soft Bellman backup; doesn't know automatic temperature tuning exists or the `-dim(A)` heuristic.
-
-### Teach yourself
-Critic target: `y=r+gamma*(1-done)*[min_i Q_i'(s',a')-alpha*log pi(a'|s')]`. Actor loss: `E[alpha*log pi_theta(a|s)-min_i Q_{phi_i}(s,a)]`. Temperature loss: `E[-log_alpha*(log pi_theta(a|s)+H_target)]`, `H_target=-dim(A)`.
-
-### Difficulty
-Senior
+> [!CAUTION]
+> **Don't say:** Can't write the soft Bellman target or doesn't know about auto-tuning.
 
 ---
 
-## Q10. SAC squashes samples through tanh. Why, and what breaks if you forget the log-probability correction?
+<a id="q11"></a>
 
-### What is being probed
-A subtle, common bug: the change-of-variables correction for a bounded action space.
+### Q11. On-policy vs off-policy: what's the real trade-off? SAC or PPO for a real robot?
 
-### Strong answer
-Actions are bounded (`[-1,1]`), but a Gaussian has unbounded support. `SquashedGaussianActor` samples `u~N(mu,sigma)` then `a=tanh(u)`. Change of variables gives `log pi(a|s) = log N(u;mu,sigma) - sum_j log(1-tanh(u_j)^2)`, since `d(tanh u)/du=1-tanh(u)^2`. `ex4_sac.py` implements this exactly (with a `1e-6` guard against `log(0)`).
+**🔥🔥🔥 Asked constantly** · Senior · Reported: RL engineer lists
 
-Skip it and two things break silently. First, the entropy term `alpha*log pi(a|s)` — used in both the critic target and the actor loss — now measures the unsquashed distribution's entropy, not the true bounded-action policy's; near saturation (`|a|` close to 1) the true squashed density diverges while the raw Gaussian density stays finite, so the missing correction under-penalizes exactly the saturating actions, biasing the policy toward joint-range extremes and corrupting the automatic-temperature loop (Q9), which is now chasing the wrong entropy estimate. Second, the critic's Bellman target is directly corrupted by the same error — a training-dynamics bug, not just a monitoring inaccuracy.
+> [!TIP]
+> **30-second answer.** On-policy (PPO) needs fresh data from the current policy and throws it away after a few epochs: sample-hungry but simple and extremely parallel. Off-policy (SAC, DQN) reuses a replay buffer: far more sample-efficient, but less stable. With thousands of GPU sim environments, PPO wins on wall-clock. On a real robot where every sample costs time, SAC-style methods win.
 
-### Follow-ups
-- **Why not clip instead of squash?** Clipping creates a discontinuous density with a probability atom at the boundary; reparameterized gradients handle this poorly, and tanh gives a smooth, everywhere-differentiable bijection.
-- **Deterministic eval action?** `act_inference` squashes the mean directly: `tanh(mu)`.
-- **Does PPO's `GaussianActor` need this too?** No — hw4's PPO actor samples raw and only clips post-hoc for execution, using the unclipped log-prob in the surrogate, a different (and slightly inconsistent) design than SAC's squashing.
+> [!NOTE]
+> **Picture it.** PPO cooks fresh every meal (needs a big kitchen); SAC reheats leftovers efficiently.
 
-### Red flags
-Can't state the change-of-variables formula; misses that the missing correction corrupts both actor loss and critic target.
+**Key points**
 
-### Teach yourself
-`u~N(mu(s),sigma(s))`, `a=tanh(u)`. `log pi(a|s) = log N(u;mu,sigma) - sum_j log(1-a_j^2)`.
+- Sample efficiency ≠ wall-clock efficiency.
+- Off-policy is valid because the target re-evaluates the next action under the current policy.
+- UTD ratio in hw4 SAC: 200 / 500 = 0.4. RLPD-style real-robot setups go much higher.
 
-### Difficulty
-Senior
+> [!CAUTION]
+> **Don't say:** Can't explain why reusing old data is valid.
 
----
+![On-policy vs off-policy data flow](diagrams/onoff.svg)
 
-## Q11. On-policy vs off-policy — give the real trade-off, then compute the UTD ratio implied by the hw4 SAC config.
-
-### What is being probed
-The mechanistic reason behind the trade-off, plus the ability to read a config and compute a systems-relevant derived quantity.
-
-### Strong answer
-On-policy (PPO) needs data from (approximately) the current policy, because once `theta'` drifts too far the trust-region approximation (Q7) breaks; batches are reused for a bounded number of epochs then discarded. This costs sample efficiency but buys simplicity and massive parallelism, which is why PPO dominates GPU-parallel sim-to-real work despite sitting at the least sample-efficient end of the spectrum (model-based > off-policy Q > actor-critic > on-policy PG > evolutionary, per CMU L11) — sample efficiency and wall-clock efficiency are different axes.
-
-Off-policy (SAC/DQN) trains on any buffered transition because the Bellman regression target is valid regardless of behavior policy, as long as the next-action term is re-evaluated under the current policy. This buys sample efficiency at the cost of deadly-triad risk and staleness management — the right regime when samples are expensive (real robot hours).
-
-UTD ratio = gradient updates per environment step. hw4's `ex4_sac_config.py`: `train_freq=500`, `gradient_steps=200`, so `UTD=200/500=0.4`. That's conservative relative to RLPD-style setups (UTD up to ~20) that deliberately over-fit a small buffer of expensive real-robot transitions using LayerNorm critics and ensembles to stay stable (Q14) — reasonable here since MuJoCo env-steps are cheap and pushing UTD higher would mostly cost wall-clock time for little gain. On a real robot I'd raise UTD substantially and add those stabilizers.
-
-### Follow-ups
-- **Failure mode of high UTD without RLPD-style fixes?** Critic overfits the small current buffer ("primacy bias"), corrupting the actor.
-- **PPO analogue of UTD?** `n_epochs*(n_steps/mini_batch_size)`, bounded by clip tolerance rather than staleness.
-- **Default for the SO-100 task?** PPO, given cheap GPU sim and dense reward; SAC if moving to expensive real-hardware fine-tuning.
-
-### Red flags
-Cannot state why off-policy reuse is valid (re-evaluated next action); can't compute UTD from the config.
-
-### Teach yourself
-UTD `= gradient_steps / env_steps_between_updates`. Off-policy validity: the Bellman target for `s'` uses the action the *current* policy would take, not the one the buffer's behavior policy took.
-
-### Difficulty
-Senior
+*PPO collects a fresh batch, trains on it for a few epochs, and throws it away. SAC and DQN keep every transition in a replay buffer and keep re-sampling it, which is why they need far fewer robot steps.*
 
 ---
 
-## Q12. `hw4`'s actual reward (`so100_mdp_utils.py`) differs from `hw2` ex3's spec docstring. Compare them against reward-design principles.
+<a id="q13"></a>
 
-### What is being probed
-Careful reading of the actual code vs the docstring, and applied knowledge of potential-based shaping and reward hacking.
+### Q13. Train a manipulation policy from scratch in a GPU-parallel simulator. Algorithm, reward, randomization, validation?
 
-### Strong answer
-hw2's spec: `dense=exp(-2*err)`, `sparse=1.0 if err<0.005 else 0`, summed — clean dense-plus-sparse-bonus, gradient everywhere plus a crisp bonus for the tight tolerance. hw4's actual `compute_reward` is materially different: `exp(-10*err)` (much sharper, nearly saturated by `err~0.3-0.4`, versus the spec's usable gradient out to `err~1-2`), four stacked threshold bonuses (`+0.2/+0.2/+0.5/+0.5` at decreasing thresholds, total near-perfect reward `~2.4`), minus a velocity penalty `-0.01*max(qvel)^2` that the hw2 spec explicitly excludes.
+**🔥🔥🔥 Asked constantly** · Staff
 
-The staged bonuses act as an implicit curriculum (sub-goals at 10cm/5cm/2cm/5mm), easing credit assignment from scratch, but are *not* strictly potential-based in Ng et al.'s (1999) sense (`F(s,s')=gamma*Phi(s')-Phi(s)`, the only shaping form provably preserving the optimal policy) — a threshold function of current error isn't a state-potential difference, though the risk here is low since all terms are monotonically aligned with lower error. The velocity penalty is a genuine reward-hacking risk: if weighted too high relative to tracking terms, the policy could learn to barely move rather than track accurately; at `-0.01` against dense rewards of order 1-2 it's currently minor, but I'd log the two components separately, not just the summed scalar, to catch that trade-off drifting.
+> [!TIP]
+> **30-second answer.** PPO, because thousands of parallel environments make fresh data cheap and it's stable under randomization. Dense reward plus staged bonuses, with components logged separately. Randomize friction, mass, motor gains, latency, poses, and sensor noise. Before hardware: success with a confidence interval on held-out conditions, check that the randomization ranges cover system-identified real values, and paired sim/real ranking checks. Keep a classical controller as a fallback.
 
-### Follow-ups
-- **Why staged bonuses over a single sparse threshold from scratch?** Sparse-only can leave near-zero signal if the policy never reaches the tight tolerance by chance; staged thresholds guarantee some signal progressively.
-- **Failure mode of the sharper `exp(-10*err)`?** Vanishing gradient for large early-training errors, relying on the staged bonuses or exploration to bootstrap.
-- **Validating no reward hacking?** Track tracking-error and joint-velocity distributions separately across checkpoints; low peak velocity paired with plateauing accuracy is the signature.
+> [!NOTE]
+> **Picture it.** Flight-simulator training with random weather, then a checkride before real passengers.
 
-### Red flags
-Assumes the two files implement the same reward; doesn't know potential-based shaping's optimal-policy-invariance guarantee.
+**Key points**
 
-### Teach yourself
-Potential-based shaping: `F(s,s')=gamma*Phi(s')-Phi(s)` preserves the optimal policy for any `Phi`; any other shaping form can change it.
+- Sim breaks first at contact, compliance, actuator delay, sensor noise: randomize those.
+- A friction range that misses reality is invisible in every sim metric.
+- Hard contact? Consider residual RL on an impedance controller.
 
-### Difficulty
-Senior
+**Formula**
 
----
+```text
+max_θ E_{ξ~p(ξ)} E_τ[R(τ)]
+```
 
-## Q13. You have a GPU-parallel MuJoCo simulator and need to train a manipulation policy for the SO-100 arm from scratch. Algorithm, reward, randomization, and validation before touching hardware.
-
-### What is being probed
-System-design fluency: pulling algorithm choice, reward design, domain randomization, and evaluation into one coherent pipeline decision.
-
-### Strong answer
-Algorithm: PPO by default — not for sample efficiency (it's the worst on the L11 spectrum) but because thousands of parallel envs make its fresh-batch requirement cheap, and its lack of a replay buffer and stability under domain-randomization non-stationarity outweigh SAC's per-sample efficiency, mirroring "Agile But Safe" and RMA's PPO-in-sim-then-deploy pattern. I'd reconsider SAC only with a handful of parallel environments or an expensive simulator.
-
-Reward: dense-plus-staged-bonus as in hw4's actual `compute_reward` (Q12), with components logged separately to catch reward hacking, and the dense term's sharpness tuned to give usable gradient at the error magnitudes seen from a random initialization.
-
-Domain randomization: `max_theta E_{xi~p(xi)} E_tau[R]` over friction, mass/inertia, motor gains and delay, target/initial-pose ranges (already present via `reset_target_position`/`reset_robot`'s uniform noise), and sensor noise — sim breaks first at contact, compliance, actuation delay, and sensor noise, so randomizing exactly those forces robustness rather than exploiting idealized physics.
-
-Validation before hardware: report success rate with a Wilson confidence interval on held-out target/pose distributions, not a point estimate; system-identify the real robot and check whether trained randomization ranges actually cover the identified real parameters; run paired sim/real trials on matched configurations and check ranking agreement (a SIMPLER-style sanity check) before trusting sim as the evaluator; keep a classical PID/impedance fallback (hw2's IK/PID stack) so a hardware regression doesn't take the cell offline. The systems point: a randomization range that misses the real robot's actual friction is invisible in every sim metric and only surfaces as a hardware failure stages later.
-
-### Follow-ups
-- **Significant contact dynamics sim doesn't model well?** Deviate from end-to-end RL toward residual RL on an impedance controller or MPC with an identified contact model (Q15).
-- **When to stop investing in sim fidelity vs switch to real-world RL fine-tuning?** When paired-trial ranking agreement stops improving relative to the cost of collecting modest real teleop/rollout data (Q14).
-- **What breaks first scaling to a fleet of simulated envs?** Reset/randomization correctness bugs, invisible until aggregate statistics look off.
-
-### Red flags
-Picks an algorithm without the sample-efficiency-vs-wall-clock argument; no domain randomization plan; no sim-to-real validation step.
-
-### Teach yourself
-Domain randomization: `max_theta E_{xi~p(xi)} E_{tau~pi_theta,xi}[R(tau)]`. "More sample-efficient" (model-based>off-policy>actor-critic>on-policy>evolutionary) is a different axis from "faster wall-clock" — GPU-parallel sim collapses the sample-efficiency penalty of on-policy methods.
-
-### Difficulty
-Staff
+> [!CAUTION]
+> **Don't say:** No sample-efficiency vs wall-clock argument, no randomization plan, no sim-to-real validation.
 
 ---
 
-## Q14. RL fine-tuning of an IL policy tends to collapse in the first ~1,000 steps. Why, and how do RLPD and HIL-SERL avoid it?
+<a id="q16"></a>
 
-### What is being probed
-Understanding the specific critic-cold-start failure mode, and the concrete architectural fixes — not just "RL fine-tuning is hard."
+### Q16. The reward is sparse and the robot never stumbles into success. What do you try before reward shaping?
 
-### Strong answer
-A behavior-cloned policy starts in a good region of action space; initializing off-policy RL (SAC) with a randomly-initialized critic means early actor updates, driven by an uninformative critic, can push the good policy toward actions the (wrongly) optimistic critic favors, degrading performance before the critic has learned anything real — a bootstrapping death spiral visible as a success-rate crash in the first few hundred to few thousand steps.
+**🔥🔥🔥 Asked constantly** · Senior · Reported: Skild AI · 🆕 added 2026-09-10
 
-RLPD's four ingredients counter this directly: **50/50 offline/online sampling** anchors every minibatch to known-good demonstration data so the critic never trains on a batch dominated by poor early exploration; **LayerNorm critics** stabilize values against the offline-to-online distribution shift; **large critic ensembles** reduce overestimation risk (same mechanism as Double DQN/twin-Q); and **high UTD with no offline pretraining phase** — training critic and actor jointly online from step one rather than pretraining offline first, which risks extrapolation error on unseen actions.
+> [!TIP]
+> **30-second answer.** Give it a way to see success: start from demonstrations (BC init or RLPD's half-demo batches), use hindsight relabeling (count the goal you did reach), use a curriculum that starts close to the goal via resets, add exploration bonuses, or break the task into subgoals. Only then add shaping, and use potential-based shaping so the optimum doesn't change.
 
-HIL-SERL specializes RLPD for real-robot manipulation: ImageNet-pretrained ResNet-10 features (critic isn't learning vision from scratch on a tiny dataset), a learned binary success classifier as reward (replacing hand-engineered dense rewards for contact-rich tasks), and human SpaceMouse interventions stored in *both* buffers — so corrections shape the value function directly rather than being imitated verbatim. Reported (third-party-summarized) results: ~100% success in 1-2.5 hours across 13 real tasks vs 49.7% for HG-DAgger, with faster cycle times (5.4s vs 9.6s) — unverified in precise per-task detail here.
+> [!NOTE]
+> **Picture it.** Teaching someone to sink a basketball shot: start them under the hoop, then step back.
 
-### Follow-ups
-- **Without adopting full RLPD?** Warm up the critic on offline data before any actor update (with a small BC/KL regularizer to limit extrapolation risk), start with a small actor LR relative to the critic, cap early exploration noise.
-- **Why interventions in both buffers vs pure DAgger relabeling?** DAgger only supervises "what the expert would do here"; putting it in the RL buffers additionally propagates credit backward through the Bellman backup to states before the correction was needed.
-- **Link to VLA-scale post-training (RECAP, RIPT-VLA)?** Same demos/rollouts/interventions pattern, generalized to offline advantage-conditioned training or PPO-clipped updates on VLA action log-probs.
+**Key points**
 
-### Red flags
-Calls this "just SAC with a warm start"; can't name any of RLPD's four ingredients; conflates HIL-SERL with plain DAgger.
+- Demos + RL (RLPD / HIL-SERL) is the practical default for robots.
+- HER: relabel failed episodes with the goal actually reached.
+- Reverse curriculum: reset near success, move the start state back over time.
 
-### Teach yourself
-RLPD (`arXiv:2302.02948`): SAC + 50/50 offline/online sampling + LayerNorm critics + large ensembles + high UTD, no offline pretraining. HIL-SERL (`arXiv:2410.21845`): RLPD + pretrained vision features + learned classifier reward + human interventions in both buffers.
-
-### Difficulty
-Staff
+> [!CAUTION]
+> **Don't say:** Jumping straight to a hand-tuned dense reward.
 
 ---
 
-## Q15. When is model-based RL or classical control/MPC actually worth it over model-free RL for manipulation? Decide for the SO-100 arm specifically.
+## 🔥🔥 Common
 
-### What is being probed
-Applying the "which of {model, value, policy} is easiest to learn here" framing concretely, not a memorized ranking.
+*Regularly asked for robot-learning roles; expect several of these.*
 
-### Strong answer
-MBRL and optimal control solve the same problem (`min sum_t c_t(x_t,u_t)` s.t. `x_{t+1}=f_t(x_t,u_t)` and constraints); the only difference is whether `f` is known or learned. The right question is which of {the dynamics model, the value function, the policy} is easiest to get right for *this* sub-task. For SO-100 free-space reaching, rigid-body dynamics are essentially known, so classical IK+PID/LQR (hw2's `scripts/inverse_kinematics.py`, `pid_control.py`) is more reliable than training RL from scratch — analytic stability guarantees, no exploration cost, no training time; RL here is arguably unnecessary unless a downstream reason (unifying with a learned VLA-style policy) demands it.
+<a id="q1"></a>
 
-Where this breaks down is contact-rich precision assembly — Agile Robots' stated domain. Contact introduces discontinuous dynamics (stick-slip friction, compliance, complementarity) that are hard to model or differentiate through, and small model errors compound badly. My default here is residual RL: a classical impedance controller `pi_H(s)` provides the nominal action, a learned `pi_theta(s)` adds a bounded residual `u=pi_theta(s)+pi_H(s)` trained off-policy (SAC-style, since real contact-phase samples are expensive), with only the residual stored in the buffer. This confines exploration to a small neighborhood of an already-reasonable controller instead of asking end-to-end RL to discover contact-safe behavior from scratch.
+### Q1. Walk me through policy iteration and value iteration. When would you use each?
 
-Concretely for SO-100: classical IK+PID for free-space transport, RL (residual, or PPO-in-sim with heavy contact-parameter randomization) reserved for the contact-approach-and-insert phase. Where I'd add model-based RL/MPC rather than pure model-free: sampling-based MPC (MPPI/CEM) over a learned residual dynamics model for the contact phase, if simulator fidelity is decent and real time is scarce — accepting the model-exploitation risk that requires ensemble-disagreement penalties or short horizons to manage.
+**🔥🔥 Common** · Junior
 
-### Follow-ups
-- **Downstream ripple of choosing residual RL?** Log the residual and base-controller nominal action separately; evaluate both in-distribution-for-the-base-controller and edge cases where the base controller alone fails.
-- **Failure mode of trusting a learned dynamics model too much in MPC?** Model exploitation — the optimizer finds action sequences the model rates as low-cost specifically because it's wrong there; mitigate with ensemble-disagreement penalties or a learned terminal value plus short horizons.
-- **Is PPO-in-parallel-sim itself "model-based"?** Not in the taxonomy sense (no planning through the simulator), but philosophically the simulator is a model — this is the "learn a simulator, do MFRL" (real-to-sim-to-real) pattern from L12.
+> [!TIP]
+> **30-second answer.** Policy iteration alternates two steps: fully evaluate the current policy, then act greedily with respect to that value. Value iteration skips full evaluation and applies the Bellman optimality update once per sweep. Both converge because the Bellman update is a contraction when γ < 1. Policy iteration needs few, expensive rounds; value iteration needs many cheap sweeps.
 
-### Red flags
-Generic "model-based is more sample-efficient" without the free-space-vs-contact-rich distinction; doesn't know residual RL; can't name model exploitation as an MPC-over-learned-model failure mode.
+> [!NOTE]
+> **Picture it.** Policy iteration: grade the whole essay, then rewrite. Value iteration: fix a bit every pass until it stops changing.
 
-### Teach yourself
-Unified problem: `min_{x,u} sum_t c_t(x_t,u_t)` s.t. `x_{t+1}=f_t(x_t,u_t)`, `x_t in X_t`, `u_t in U_t`; MBRL = unknown, learned `f`. Residual RL: `u'=pi_theta(s)+pi_H(s)`, buffer stores the residual `u_t`, not `u'_t`.
+**Key points**
 
-### Difficulty
-Staff
+- Policy iteration ends in finitely many steps (finitely many deterministic policies).
+- Value iteration only converges in the limit, geometrically at rate γ.
+- With γ = 1 the contraction guarantee breaks unless episodes terminate.
+- hw4 `ex1_mdp.py`: CliffWalking, 48 states, 4 actions, γ = 0.9.
+
+**Formula**
+
+```text
+V_{k+1}(s) = max_a Σ p(s',r|s,a) [ r + γ·V_k(s') ]
+```
+
+> [!CAUTION]
+> **Don't say:** Mixing up policy evaluation and value iteration, or not knowing both need γ < 1.
+
+---
+
+<a id="q2"></a>
+
+### Q2. Why discount future reward, and how does γ interact with reward scale?
+
+**🔥🔥 Common** · Junior
+
+> [!TIP]
+> **30-second answer.** Discounting keeps long-horizon returns finite, prefers sooner rewards, and makes the Bellman update a contraction. γ sets an effective horizon of about 1/(1−γ): at 0.99, roughly the next 100 steps matter. Values scale like reward/(1−γ), so if you redesign the reward, re-check value-loss weights and critic scale too.
+
+> [!NOTE]
+> **Picture it.** Money now is worth more than money later. γ is your interest rate.
+
+**Key points**
+
+- γ changes which policy is optimal. It's a task-design choice, not only a stabilizer.
+- hw4 uses γ = 0.99 on ~30-100-step episodes.
+- γ discounts the objective; GAE's λ is a separate knob for the estimator.
+
+**Formula**
+
+```text
+horizon ≈ 1/(1−γ)     |V| ≈ r_max/(1−γ)
+```
+
+> [!CAUTION]
+> **Don't say:** "γ is just for stability."
+
+---
+
+<a id="q4"></a>
+
+### Q4. Vanilla DQN overestimates Q-values. Why, and what's the one-line fix?
+
+**🔥🔥 Common** · Senior
+
+> [!TIP]
+> **30-second answer.** Taking the max over noisy estimates picks the lucky overestimates, and bootstrapping feeds them back as targets. Double DQN picks the best next action with the online network but scores it with the target network, which removes most of the bias.
+
+> [!NOTE]
+> **Picture it.** If five people guess a jar's weight and you always trust the highest guess, you'll overestimate every time.
+
+**Key points**
+
+- E[max Q_i] ≥ max E[Q_i] for noisy Q_i.
+- Barely matters with 2 actions (CartPole); matters a lot with big discrete action spaces.
+- Check it: compare predicted Q to Monte-Carlo returns; a persistent positive gap is the signature.
+
+**Formula**
+
+```text
+y = r + γ·Q_target(s', argmax_a' Q_online(s', a'))
+```
+
+> [!CAUTION]
+> **Don't say:** Can't write the fix, or claims it always matters.
+
+---
+
+<a id="q6"></a>
+
+### Q6. Explain GAE's bias-variance trade-off. How would you set λ for insertion vs free-space reaching?
+
+**🔥🔥 Common** · Senior
+
+> [!TIP]
+> **30-second answer.** λ = 0 uses one-step TD errors: low variance, biased by the critic. λ = 1 uses full Monte-Carlo returns: unbiased, high variance. GAE blends them. Smooth free-space reaching can use a higher λ (0.97-0.99). Contact-rich insertion, where one contact event makes returns jumpy, often wants a lower λ (0.85-0.9).
+
+> [!NOTE]
+> **Picture it.** Trusting your coach's quick estimate (fast, maybe off) vs waiting for the final score (true, but noisy).
+
+**Key points**
+
+- Default λ = 0.95 (hw4, PPO paper).
+- Guide: low critic explained-variance → lower λ until the critic catches up.
+- Compute backward in O(T).
+
+**Formula**
+
+```text
+δ_t = r_t + γV(s_{t+1}) − V(s_t)     A_t = δ_t + γλ(1−done)·A_{t+1}
+```
+
+> [!CAUTION]
+> **Don't say:** Treating λ as a universal constant.
+
+---
+
+<a id="q12"></a>
+
+### Q12. How do you design a reward? What is potential-based shaping and reward hacking?
+
+**🔥🔥 Common** · Senior
+
+> [!TIP]
+> **30-second answer.** Dense rewards give a signal everywhere but can change what the agent optimizes. Sparse rewards are honest but can starve learning. Shaping of the form F = γΦ(s') − Φ(s) provably keeps the same optimal policy; anything else might not. Reward hacking is the agent exploiting a loophole, like staying still to avoid a velocity penalty. Log reward components separately to catch it.
+
+> [!NOTE]
+> **Picture it.** Pay a kid per toy picked up and they'll dump the box to pick them up again.
+
+**Key points**
+
+- Staged bonuses (10 cm / 5 cm / 2 cm / 5 mm) act as a curriculum.
+- A sharp exp(−10·err) has vanishing gradient at large errors.
+- hw4's real reward differs from hw2's docstring: read the code, not the docstring.
+
+**Formula**
+
+```text
+F(s, s') = γ·Φ(s') − Φ(s)
+```
+
+> [!CAUTION]
+> **Don't say:** Not knowing that only potential-based shaping keeps the optimal policy.
+
+---
+
+<a id="q14"></a>
+
+### Q14. RL fine-tuning of an imitation policy collapses in the first ~1,000 steps. Why, and how do RLPD / HIL-SERL avoid it?
+
+**🔥🔥 Common** · Staff
+
+> [!TIP]
+> **30-second answer.** A fresh critic knows nothing, but the actor follows it anyway, so a good cloned policy gets pushed toward actions the critic wrongly likes. RLPD keeps half of every batch from demos, uses LayerNorm critics and ensembles, and trains online from step one. HIL-SERL adds pretrained vision features, a success classifier as reward, and human corrections stored in both buffers.
+
+> [!NOTE]
+> **Picture it.** A skilled apprentice who starts obeying a brand-new manager's random guesses.
+
+**Key points**
+
+- Lighter fix: warm up the critic on offline data first, small actor LR, BC/KL regularizer.
+- Interventions in the RL buffer also propagate credit to earlier states, unlike DAgger labels.
+
+> [!CAUTION]
+> **Don't say:** "It's just SAC with a warm start."
+
+---
+
+<a id="q15"></a>
+
+### Q15. When is model-based RL or classical control/MPC better than model-free RL for manipulation?
+
+**🔥🔥 Common** · Staff
+
+> [!TIP]
+> **30-second answer.** Ask what's easiest to get right: the dynamics model, the value function, or the policy. Free-space motion has known rigid-body dynamics, so IK + PID/LQR is more reliable than learning. Contact-rich assembly is hard to model, so use residual RL: a classical impedance controller does the nominal work and a learned policy adds a small bounded correction.
+
+> [!NOTE]
+> **Picture it.** Use a map for highways you know (model-based), and learn by driving for the muddy back roads (learning), with cruise control underneath.
+
+**Key points**
+
+- Residual: u = π_θ(s) + π_H(s); store only the residual in the buffer.
+- MPC over a learned model risks model exploitation: use ensembles and short horizons.
+- A GPU simulator is itself a model: "learn a simulator, then model-free RL".
+
+> [!CAUTION]
+> **Don't say:** Generic "model-based is more sample-efficient" without the free-space vs contact distinction.
+
+---
+
+## 🔥 Deep cut
+
+*Role-specific or senior/staff depth. Rarer, but it's what separates strong candidates.*
+
+<a id="q8"></a>
+
+### Q8. hw4's PPO has a clip, a KL-adaptive learning rate, and value-loss clipping. Why all three?
+
+**🔥 Deep cut** · Senior
+
+> [!TIP]
+> **30-second answer.** Each protects something different. The clip limits each sample's ratio. The KL-adaptive learning rate watches the whole batch and slows down if the policy as a whole moved too far across epochs. Value clipping stops the critic from taking one huge step on an outlier batch.
+
+> [!NOTE]
+> **Picture it.** Speed limiter per wheel, cruise control for the car, and a separate limiter on the steering.
+
+**Key points**
+
+- LR ÷1.5 if KL > 2×target; ×1.5 if KL < target/1.5; target_kl = 0.01.
+- Entropy bonus (0.005) keeps log_std from collapsing early.
+- It's a hybrid of PPO-Clip and PPO-Penalty; say so.
+
+> [!CAUTION]
+> **Don't say:** Only knowing the ratio clip.
+
+---
+
+<a id="q10"></a>
+
+### Q10. SAC squashes actions through tanh. What breaks if you forget the log-probability correction?
+
+**🔥 Deep cut** · Senior
+
+> [!TIP]
+> **30-second answer.** tanh changes the density, so log π needs a change-of-variables term. Without it the entropy is measured on the wrong distribution. Near the action limits the true density blows up but the uncorrected one doesn't, so the policy isn't penalized for slamming to joint extremes. The temperature loop and critic targets are then silently wrong.
+
+> [!NOTE]
+> **Picture it.** Converting Celsius to Fahrenheit but forgetting that one degree now means something different.
+
+**Key points**
+
+- Add a 1e-6 guard inside the log.
+- Why not clip? Clipping piles probability onto the boundary and breaks smooth gradients.
+
+**Formula**
+
+```text
+log π(a|s) = log N(u; μ, σ) − Σ_j log(1 − tanh(u_j)²)
+```
+
+> [!CAUTION]
+> **Don't say:** Missing that both the actor loss and the critic target are affected.
 
 ---
 
@@ -427,10 +503,10 @@ Staff
 
 ## Sources
 
-- `hw2_robot_control_mdps/env/so100_tracking_env.py`, `hw2_robot_control_mdps/exercises/ex3.py` (ETH course repo)
-- `hw4_reinforcement_learning/envs/so100_rl_env.py`, `hw4_reinforcement_learning/envs/so100_mdp_utils.py`, `hw4_reinforcement_learning/envs/grid_world.py` (ETH course repo)
-- `hw4_reinforcement_learning/exercises/ex1_mdp.py`, `ex2_dqn.py`, `ex2_dqn_config.py`, `ex3_ppo.py`, `ex3_ppo_config.py`, `ex4_sac.py`, `ex4_sac_config.py` (ETH course repo)
-- `hw4_reinforcement_learning/rl/networks.py`, `hw4_reinforcement_learning/rl/buffers.py` (ETH course repo)
+- `robot_control_mdps/env/so100_tracking_env.py`, `robot_control_mdps/exercises/ex3.py` (ETH course repo)
+- `reinforcement_learning/envs/so100_rl_env.py`, `reinforcement_learning/envs/so100_mdp_utils.py`, `reinforcement_learning/envs/grid_world.py` (ETH course repo)
+- `reinforcement_learning/exercises/ex1_mdp.py`, `ex2_dqn.py`, `ex2_dqn_config.py`, `ex3_ppo.py`, `ex3_ppo_config.py`, `ex4_sac.py`, `ex4_sac_config.py` (ETH course repo)
+- `reinforcement_learning/rl/networks.py`, `reinforcement_learning/rl/buffers.py` (ETH course repo)
 - `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L11_advanced_rl.md`
 - `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L12_mbrl_intro.md`
 - `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L13_optimal_control.md`

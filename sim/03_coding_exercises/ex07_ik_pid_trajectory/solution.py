@@ -2,7 +2,7 @@
 Reference solution for ex07: planar-arm IK (damped least squares), lemniscate
 keypoints, quintic time-scaling, and PID control of a second-order joint.
 
-Mirrors the API and math of hw2_robot_control_mdps/exercises/ex1.py (IK,
+Mirrors the API and math of robot_control_mdps/exercises/ex1.py (IK,
 lemniscate keypoints) and ex2.py (quintic spline waypoints, PID control),
 generalized from MuJoCo-specific FK/Jacobian calls to an analytic planar
 3-link arm so the whole exercise runs on numpy alone (no mujoco dependency).

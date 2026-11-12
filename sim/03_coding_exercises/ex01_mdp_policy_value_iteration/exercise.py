@@ -41,9 +41,9 @@ WHAT A STRONG SOLUTION SHOWS
   robotics data pipeline.
 
 Mirrors the class/method structure of
-`hw4_reinforcement_learning/exercises/ex1_mdp.py` from the ETH Zurich
+`reinforcement_learning/exercises/ex1_mdp.py` from the ETH Zurich
 robot-learning course repo, applied to a self-contained copy of
-`hw4_reinforcement_learning/envs/grid_world.py::CliffWalkingEnv`.
+`reinforcement_learning/envs/grid_world.py::CliffWalkingEnv`.
 
 Dependencies allowed: Python stdlib, numpy, torch only.
 """
@@ -59,7 +59,7 @@ import torch  # noqa: F401  (dependency policy: numpy + torch only, torch unused
 
 # --------------------------------------------------------------------------
 # Environment: a self-contained numpy copy of CliffWalkingEnv
-# (hw4_reinforcement_learning/envs/grid_world.py), including slip_chance.
+# (reinforcement_learning/envs/grid_world.py), including slip_chance.
 # This part is given -- you do not need to modify it.
 # --------------------------------------------------------------------------
 class CliffWalkingEnv:

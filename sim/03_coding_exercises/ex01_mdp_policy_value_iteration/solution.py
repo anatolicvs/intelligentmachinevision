@@ -2,9 +2,9 @@
 Reference solution: tabular MDP dynamic programming on Cliff Walking.
 
 Mirrors the class/method structure of
-`hw4_reinforcement_learning/exercises/ex1_mdp.py` from the ETH Zurich
+`reinforcement_learning/exercises/ex1_mdp.py` from the ETH Zurich
 robot-learning course repo, applied to a self-contained copy of
-`hw4_reinforcement_learning/envs/grid_world.py::CliffWalkingEnv`.
+`reinforcement_learning/envs/grid_world.py::CliffWalkingEnv`.
 
 Dependencies: Python stdlib, numpy, torch only (torch is imported to satisfy
 the "numpy + torch only" constraint of the simulation but is not required by
@@ -22,7 +22,7 @@ import torch  # noqa: F401  (imported to satisfy the numpy+torch-only dependency
 
 # --------------------------------------------------------------------------
 # Environment: a self-contained numpy copy of CliffWalkingEnv
-# (hw4_reinforcement_learning/envs/grid_world.py), including slip_chance.
+# (reinforcement_learning/envs/grid_world.py), including slip_chance.
 # --------------------------------------------------------------------------
 class CliffWalkingEnv:
     """

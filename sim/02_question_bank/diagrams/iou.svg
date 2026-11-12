@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672 242" width="672" height="242" role="img" aria-label="Two overlapping boxes with the intersection shaded, and three detections of one object where only the highest-scoring box is kept.">
+<style>
+text{fill:#101920;font-family:"Atkinson Hyperlegible","Segoe UI",Helvetica,Arial,sans-serif;font-size:12px}
+text.sm,tspan.sm{font-size:11px} text.h{font-size:13px;font-weight:700} .b{font-weight:700}
+.tmut,tspan.tmut{fill:#5F6B77}
+.ln{fill:none;stroke:#101920;stroke-width:1.5} .ln.thin{stroke-width:1} .ln.w2{stroke-width:2.25}
+.dash{stroke-dasharray:5 4} .dot{stroke-dasharray:1.5 3}
+.ln.mut{stroke:#66727E} .ln.grid{stroke:#D3DAE0} .ln.acc{stroke:#D9480F}
+.accf{fill:#D9480F} .accf.op{opacity:.72} .inkf{fill:#101920} .ring{stroke:#F8FAFB;stroke-width:2}
+.tint{fill:#FBE2D4} .box{fill:#EFF2F5;stroke:#A7B2BC;stroke-width:1} .boxa{fill:#FBE2D4;stroke:#D9480F;stroke-width:1.5}
+.dashbox{stroke-dasharray:5 4} .mk{fill:#101920} .mka{fill:#D9480F} .onacc{fill:#1A0E06;font-weight:700} .hit{fill:transparent}
+</style>
+<rect x="0" y="0" width="672" height="242" rx="10" fill="#F8FAFB" stroke="#D3DAE0"/>
+<g transform="translate(16,16)">
+<text x="40" y="24" class="h">IoU</text>
+<rect x="120" y="80" width="80" height="70" class="tint"/>
+<rect x="40" y="40" width="160" height="110" class="ln"/><rect x="120" y="80" width="160" height="110" class="ln acc"/>
+<text x="48" y="58">A</text><text x="272" y="182" text-anchor="end">B</text><text x="160" y="120" text-anchor="middle" class="sm b">overlap</text>
+<text x="296" y="100">IoU = overlap / union</text><text x="296" y="120" class="sm tmut">= 5,600 / 29,600 ≈ 0.19</text>
+<text x="420" y="24" class="h">NMS</text>
+<rect x="430" y="40" width="96" height="118" class="ln mut dash"/><rect x="446" y="62" width="96" height="96" class="ln mut dash"/><rect x="438" y="50" width="96" height="100" class="ln acc w2"/>
+<text x="556" y="64" class="sm b">0.92 · keep</text><text x="556" y="84" class="sm tmut">0.81 · drop</text><text x="556" y="104" class="sm tmut">0.64 · drop</text>
+<text x="420" y="190" class="sm tmut">drop boxes with IoU &gt; 0.5 vs a kept box</text></g>
+</svg>

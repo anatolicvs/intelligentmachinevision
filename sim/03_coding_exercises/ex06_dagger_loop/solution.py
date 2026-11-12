@@ -1,8 +1,8 @@
 """Reference solution: DAgger on a 2-D obstacle-navigation toy task.
 
-Mirrors the DAgger / HG-DAgger loop in `hw3_imitation_learning/scripts/dagger_eval.py`
+Mirrors the DAgger / HG-DAgger loop in `imitation_learning/scripts/dagger_eval.py`
 and `scripts/compute_actions.py` (see the course-repo digest at
-`sim/research_notes/repo_hw3_imitation_learning.md`), but at toy scale so it runs on
+`sim/research_notes/repo_imitation_learning.md`), but at toy scale so it runs on
 CPU in a few seconds with only numpy/torch, no MuJoCo/zarr.
 
 Task: an agent starts near (0, 0) and must reach a goal near (1, 1) while avoiding a

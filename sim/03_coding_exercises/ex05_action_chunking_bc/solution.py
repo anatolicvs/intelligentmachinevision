@@ -1,6 +1,6 @@
 """Reference solution: action-chunking behaviour cloning on a 2-D point-mass reach task.
 
-Mirrors the structure of the ETH robot-learning course's hw3_imitation_learning:
+Mirrors the structure of the ETH robot-learning course's imitation_learning:
     hw3/dataset.py    -> Normalizer, build_valid_indices, ChunkDataset
     hw3/model.py       -> ObstaclePolicy
     scripts/train.py   -> train_one_epoch, evaluate

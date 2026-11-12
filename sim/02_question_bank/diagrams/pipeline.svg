@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 732 282" width="732" height="282" role="img" aria-label="Loop of seven stages: collect, ingest, QA and valuation, train, evaluate, deploy, fleet feedback, and back to collect.">
+<style>
+text{fill:#101920;font-family:"Atkinson Hyperlegible","Segoe UI",Helvetica,Arial,sans-serif;font-size:12px}
+text.sm,tspan.sm{font-size:11px} text.h{font-size:13px;font-weight:700} .b{font-weight:700}
+.tmut,tspan.tmut{fill:#5F6B77}
+.ln{fill:none;stroke:#101920;stroke-width:1.5} .ln.thin{stroke-width:1} .ln.w2{stroke-width:2.25}
+.dash{stroke-dasharray:5 4} .dot{stroke-dasharray:1.5 3}
+.ln.mut{stroke:#66727E} .ln.grid{stroke:#D3DAE0} .ln.acc{stroke:#D9480F}
+.accf{fill:#D9480F} .accf.op{opacity:.72} .inkf{fill:#101920} .ring{stroke:#F8FAFB;stroke-width:2}
+.tint{fill:#FBE2D4} .box{fill:#EFF2F5;stroke:#A7B2BC;stroke-width:1} .boxa{fill:#FBE2D4;stroke:#D9480F;stroke-width:1.5}
+.dashbox{stroke-dasharray:5 4} .mk{fill:#101920} .mka{fill:#D9480F} .onacc{fill:#1A0E06;font-weight:700} .hit{fill:transparent}
+</style>
+<rect x="0" y="0" width="732" height="282" rx="10" fill="#F8FAFB" stroke="#D3DAE0"/>
+<g transform="translate(16,16)"><defs><marker id="a-pl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker></defs>
+<rect x="20" y="40" width="120" height="56" class="box"/><text x="80" y="64" text-anchor="middle" class="b">Collect</text><text x="80" y="82" text-anchor="middle" class="sm tmut">teleop · sim · rollouts</text>
+<rect x="200" y="40" width="120" height="56" class="box"/><text x="260" y="64" text-anchor="middle" class="b">Ingest</text><text x="260" y="82" text-anchor="middle" class="sm tmut">schema · sync · calib</text>
+<rect x="380" y="40" width="120" height="56" class="box"/><text x="440" y="64" text-anchor="middle" class="b">QA + value</text><text x="440" y="82" text-anchor="middle" class="sm tmut">scores as columns</text>
+<rect x="560" y="40" width="120" height="56" class="box"/><text x="620" y="64" text-anchor="middle" class="b">Train</text><text x="620" y="82" text-anchor="middle" class="sm tmut">data mix → VLA</text>
+<rect x="560" y="170" width="120" height="56" class="boxa"/><text x="620" y="194" text-anchor="middle" class="b">Evaluate</text><text x="620" y="212" text-anchor="middle" class="sm tmut">sim twin + real A/B</text>
+<rect x="380" y="170" width="120" height="56" class="box"/><text x="440" y="194" text-anchor="middle" class="b">Deploy</text><text x="440" y="212" text-anchor="middle" class="sm tmut">shadow → canary</text>
+<rect x="200" y="170" width="120" height="56" class="box"/><text x="260" y="194" text-anchor="middle" class="b">Fleet</text><text x="260" y="212" text-anchor="middle" class="sm tmut">telemetry · failures</text>
+<line x1="140" y1="68" x2="200" y2="68" class="ln" marker-end="url(#a-pl)"/><text x="170" y="60" class="sm" text-anchor="middle">MCAP</text>
+<line x1="320" y1="68" x2="380" y2="68" class="ln" marker-end="url(#a-pl)"/><text x="350" y="60" class="sm" text-anchor="middle">shards</text>
+<line x1="500" y1="68" x2="560" y2="68" class="ln" marker-end="url(#a-pl)"/><text x="530" y="60" class="sm" text-anchor="middle">mix</text>
+<line x1="620" y1="96" x2="620" y2="170" class="ln" marker-end="url(#a-pl)"/><text x="628" y="138" class="sm">checkpoint</text>
+<line x1="560" y1="198" x2="500" y2="198" class="ln" marker-end="url(#a-pl)"/><text x="530" y="190" class="sm" text-anchor="middle">gated</text>
+<line x1="380" y1="198" x2="320" y2="198" class="ln" marker-end="url(#a-pl)"/><text x="350" y="190" class="sm" text-anchor="middle">engine</text>
+<path d="M200,198 L80,198 L80,96" class="ln" marker-end="url(#a-pl)"/><text x="140" y="216" class="sm" text-anchor="middle">labeled</text><text x="140" y="230" class="sm" text-anchor="middle">episodes</text></g>
+</svg>

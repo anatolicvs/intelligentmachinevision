@@ -1,825 +1,968 @@
-# Production Python and Software Engineering for ML/Robotics Pipelines
+# Production Python and Software Engineering
 
-Interviewers probe this area to see whether a candidate can turn research code into a system
-other engineers can operate: typing/packaging show whether interfaces are treated as contracts;
-testing shows whether data pipelines and policies are verified like normal software, not just
-"the loss went down"; numpy/torch performance and profiling show whether a candidate can find and
-fix a real bottleneck instead of guessing; concurrency and streaming show understanding of the
-GIL, backpressure, and why a multi-terabyte dataset can't be loaded into RAM; reproducibility,
-config, logging, and C++ interop show whether the candidate has actually operated a
-training-to-deployment pipeline under someone else's SLA. The strongest signal at senior/staff
-level is systems thinking: does a choice at one layer (chunk indexing, config validation, RPC
-serialization) create a failure mode two layers away? Questions below are anchored in this
-repo's own code (`hw3_imitation_learning`, `hw4_reinforcement_learning`) and the
-evaluation/deployment/MLOps research note wherever possible.
+*Simplified and re-ordered by how often each question is asked (updated 2026-09-10). Question numbers are stable IDs: the interview script's references (e.g. "QB01 Q2") still point to the same questions. The full technical answers, with every source, are preserved in [detailed/09_python_and_software_engineering.md](detailed/09_python_and_software_engineering.md).*
 
----
+**How interviewers probe this area.** Can you turn research code into something other engineers can run? Typing and packaging show whether you treat interfaces as contracts; testing, profiling, and concurrency show whether you can find a real bottleneck; reproducibility, config, logging, and C++ interop show whether you've operated a training-to-deployment pipeline. Live coding is NumPy-first.
 
-## Question 1 — Typing and dataclasses for a data pipeline
+**Legend:** 🔥🔥🔥 asked constantly · 🔥🔥 common · 🔥 deep cut · 🆕 added in the 2026-09-10 update. Answer shape: say the answer in one sentence, explain why, put a number on it, name the trade-off. See [00_most_asked_index.md](00_most_asked_index.md) for the cross-topic study order.
 
-**Question:** "How would you type a function that loads a robot-arm dataset from zarr and
-returns normalized state/action tensors? What do you enforce with types versus runtime checks?"
+## Study order (most asked first)
 
-**What is being probed:** Whether the candidate knows what a static type checker can verify
-versus what only a runtime assertion catches.
+| How often | Question | Level |
+|---|---|---|
+| 🔥🔥 | [Q1. How would you type a function that loads a robot dataset and returns normalized tensors? What do types catch vs runtime checks?](#q1) | Junior |
+| 🔥🔥 | [Q2. Other teams need to import your research repo. What would you change to package it for production?](#q2) | Senior |
+| 🔥🔥 | [Q3. What's your test pyramid for a data pipeline and a policy training script?](#q3) | Senior |
+| 🔥🔥 | [Q4. A Python loop computes mean/std over 100k transitions. How do you speed it up, and when doesn't vectorizing help?](#q4) | Senior |
+| 🔥🔥 | [Q5. Your DataLoader loads everything into RAM. How does that change for 10M transitions with multi-camera video?](#q5) | Senior |
+| 🔥🔥 | [Q6. A teammate says training is slow. Walk me through finding out why.](#q6) | Senior |
+| 🔥🔥 | [Q7. asyncio, threads, or multiprocessing for a robot client that captures camera frames and calls a policy server?](#q7) | Senior |
+| 🔥🔥 | [Q8. Why did LeRobot move from one Parquet file per episode to chunked shards? What changes at millions of episodes?](#q8) | Senior |
+| 🔥🔥 | [Q9. What's your full reproducibility checklist, and where does it break down?](#q9) | Senior |
+| 🔥🔥 | [Q10. Dozens of training configs are growing into unmaintainable argparse. How do you manage config?](#q10) | Senior |
+| 🔥🔥 | [Q11. What do you log across collection, training, and deployment so a field failure can be debugged weeks later?](#q11) | Senior |
+| 🔥 | [Q12. A 1 kHz control loop is too slow in Python. How do you move it to C++, and what does the Python interface look like?](#q12) | Staff |
+| 🔥 | [Q13. You're reviewing a PR that adds a new policy variant, new dataset keys, and a training flag. What do you look for, in order?](#q13) | Senior |
 
-**Strong answer:** `hw3/dataset.py` already shows the right pattern: a frozen dataclass
-`Normalizer` (`state_mean`, `state_std`, `action_mean`, `action_std` as `np.ndarray`) with a
-`from_data` classmethod. Frozen is correct — the normalizer is serialized into the checkpoint and
-must never mutate, since train-time and deploy-time denormalization must agree bit-for-bit. I'd
-type public functions precisely, e.g. `load_zarr(path: Path, state_keys: Sequence[str] | None =
-None) -> tuple[np.ndarray, np.ndarray, np.ndarray]` with shapes in the docstring, since shape
-correctness is exactly what mypy/pyright cannot check — that's a runtime assertion's job, placed
-at the load boundary so a bug surfaces there, not three frames later inside a broadcasting error.
-For anything crossing a serialization boundary (the checkpoint dict with `model_state_dict`,
-`normalizer`, `chunk_size`, `policy_type`, `state_keys`, `action_keys`) I'd use Pydantic or a
-validated dataclass instead of a bare dict, so a renamed field fails loudly at load time instead
-of breaking `eval_utils.load_checkpoint` on someone else's machine days later. I'd run strict
-mypy/pyright on library modules (`hw3/dataset.py`, `model.py`, `eval_utils.py`), not on one-off
-scripts.
-
-**Follow-ups:**
-- *Type NumPy shapes/dtypes?* jaxtyping/`NDArray[np.float32]` cover dtype; shape typing isn't
-  reliably checked today (unverified for current tooling) — still rely on runtime asserts.
-- *Dataclass vs Pydantic?* Dataclasses for internal value objects (`Normalizer`); Pydantic at
-  config boundaries where you parse and validate from YAML/JSON.
-- *Why `frozen=True`?* Prevents in-place mutation of a checkpoint's normalizer during debugging
-  from silently desyncing train/eval.
-
-**Red flags:** Claiming type hints alone prevent shape bugs; `Any`/bare `dict` for checkpoint
-schemas "for flexibility."
-
-**Teach yourself:** Type hints are static-only by default — `def f(x: int)` accepts a string at
-runtime. Use `TypedDict`/`Protocol`/`Literal` for structural contracts (e.g.
-`Literal["ee","ee_full","joints"]` turns an invalid action-space string into a static error
-instead of a runtime `KeyError`, exactly the class of bug `select_action_space` in
-`compute_actions.py` is exposed to). Runtime validation is the independent second line of defense
-for shapes, ranges, and invariants types can't express.
-
-**Difficulty:** junior/senior.
+Live coding: see [Live coding](#live-coding) below (16 exercises).
 
 ---
 
-## Question 2 — Packaging a research repo for production
+## 🔥🔥 Common
 
-**Question:** "`hw3_imitation_learning` has `hw3/`, `scripts/`, `student_eval/`, and a compiled
-`eval_harness`. If other teams had to import this, what would you change?"
+*Regularly asked for robot-learning roles; expect several of these.*
 
-**What is being probed:** Separating library from scripts, dependency pinning, and awareness that
-robotics stacks also pin CUDA/TRT ABI, not just Python packages.
+<a id="q1"></a>
 
-**Strong answer:** Draw a hard boundary between `hw3/` (importable library — zero argparse, zero
-side effects on import) and `scripts/` (thin CLIs). Add a `pyproject.toml` as the single source of
-truth with a committed lockfile (uv per the notes' 2026 tooling survey), and split optional
-dependency groups (`sim` for mujoco, `dev` for pytest/ruff/mypy, `student` for the platform-specific
-compiled `eval_harness`, gated behind an explicit platform check rather than a bare import).
-Console-script entry points replace `python scripts/foo.py` so behavior is identical whether
-installed editable or as a wheel in CI. Keep `datasets/` and `checkpoints/` entirely out of the
-package — those are versioned runtime artifacts (dataset snapshot hash, model registry), not code.
-For the robotics-specific pain, per the deployment note: TensorRT engines are tied to a specific
-GPU architecture *and* TRT version, so pinning the Python wheel isn't enough — the build matrix
-needs one engine artifact per Jetson generation, documented alongside the package.
+### Q1. How would you type a function that loads a robot dataset and returns normalized tensors? What do types catch vs runtime checks?
 
-**Follow-ups:**
-- *Why `pip install -e .` over `PYTHONPATH` hacks?* Editable installs exercise real dependency
-  resolution and entry points; raw path hacks silently diverge across dev machines.
-- *Compiled artifact like `eval_harness.so`?* Ship as platform-classified package data or a
-  separate per-platform wheel, not runtime `platform.system()` branching.
-- *uv vs poetry?* Either; the material point is a committed lockfile for reproducible resolution.
+**🔥🔥 Common** · Junior
 
-**Red flags:** Unpinned `requirements.txt` treated as sufficient; no library/script separation.
+> [!TIP]
+> **30-second answer.** Type the public signature precisely (paths, sequences, return tuple) and use a frozen dataclass for the normalizer so it can't be mutated after it's saved into a checkpoint. Type checkers can't verify array shapes, so assert shapes and dtypes at the loading boundary. Use Pydantic or a validated dataclass for anything crossing serialization (checkpoint schema, configs).
 
-**Teach yourself:** `pyproject.toml` (PEP 621) is the single metadata/dependency/build-backend
-file. A lockfile pins the exact resolved dependency graph (versions and hashes), which is what
-makes a build reproducible months later — direct pins alone don't. Editable installs symlink the
-package so source edits are picked up while still exercising real import machinery.
+> [!NOTE]
+> **Picture it.** Labels on boxes say what's inside; you still open one to check it's not broken.
 
-**Difficulty:** senior.
+**Key points**
+
+- `Literal["ee","ee_full","joints"]` turns a typo into a static error.
+- Strict mypy/pyright on library modules, not throwaway scripts.
+- Frozen = train-time and deploy-time normalization can't silently diverge.
+
+> [!CAUTION]
+> **Don't say:** Claiming type hints prevent shape bugs.
 
 ---
 
-## Question 3 — Testing strategy for a data pipeline and a policy
+<a id="q2"></a>
 
-**Question:** "What's your test pyramid for `compute_actions.py` and `train.py`, from unit tests
-up to full training runs?"
+### Q2. Other teams need to import your research repo. What would you change to package it for production?
 
-**What is being probed:** A layered strategy for stochastic numerical ML code, not just "I write
-pytest tests."
+**🔥🔥 Common** · Senior
 
-**Strong answer:** Bottom: exact-value unit tests for pure transforms. `compute_actions_for_episodes`
-has a crisp contract (`a_t = s_{t+1}-s_t`, episodes with `L<2` dropped, `keep_idx` aligns
-auxiliary arrays) — test with a synthetic `[5,1,4]`-length episode array and assert the length-1
-episode vanishes. `build_valid_indices([5,8,30], H=4) -> [0,1,8,...,26]` is a golden-value test
-with no randomness. Next: property tests (Hypothesis) for invariants — every returned chunk start
-satisfies `i+H <= episode_end`, and the count equals `sum(max(0, L-H+1))`. Next: round-trip
-tests — `denormalize(normalize(a)) == a`, and the `Normalizer`'s `1e-6` std floor actually prevents
-divide-by-zero on a constant feature. Next: a fast deterministic mini-training smoke test (tiny
-synthetic dataset, 50 steps, assert finite and decreasing loss) that catches NaNs/shape mismatches
-in `ObstaclePolicy`/`MultiTaskPolicy` in seconds, on every PR. Top: fixed-seed behavioral
-regression — 10-20 sim episodes checked into CI, failing if success rate on a frozen checkpoint
-drops, since a bug in `apply_action`/`obs_to_state` only shows up in closed-loop rollout, not a
-unit test. Full 100-episode statistical eval with a Wilson-CI regression gate is a nightly job, not
-a merge gate — too slow for CI.
+> [!TIP]
+> **30-second answer.** Separate the importable library (no argparse, no side effects on import) from thin CLI scripts. One `pyproject.toml` with a committed lockfile (uv), optional dependency groups (sim, dev), console entry points instead of `python scripts/foo.py`, and datasets/checkpoints kept out of the package. For robotics, also version TensorRT engines per GPU generation.
 
-**Follow-ups:**
-- *Testing stochastic DAgger recording?* Seed the env's RNG, assert exact behavior for
-  deterministic parts, statistical bounds only where randomness is genuine.
-- *Highest-value single test here?* Shape/index alignment across `state_ee_full` renaming and
-  `keep_idx` trimming — the note flags a real 6-dim-vs-5-dim `state_joints` footgun there.
-- *Mock MuJoCo?* No — for eval-loop tests use the real tiny headless sim with a fixed seed; a mock
-  can't catch a wrong sign convention in `apply_action`.
+> [!NOTE]
+> **Picture it.** Turning a home kitchen into a restaurant: labeled stations, a fixed menu, and recipes anyone can follow.
 
-**Red flags:** "I just watch the loss curve"; no boundary between deterministic and statistical
-tests.
+**Key points**
 
-**Teach yourself:** ML pipeline test pyramids have more layers than typical software: exact unit
-tests → property tests → tolerance/round-trip tests → fast NaN/loss-decreasing smoke tests →
-fixed-seed behavioral regression → scheduled full statistical eval with a CI gate. Put the
-deterministic/statistical boundary exactly where randomness genuinely enters.
+- A lockfile pins the whole resolved dependency graph, not just direct pins.
+- Editable installs exercise real imports; PYTHONPATH hacks drift.
+- Ship compiled bits as per-platform wheels.
 
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** An unpinned requirements.txt called "good enough".
 
 ---
 
-## Question 4 — NumPy/PyTorch vectorization
+<a id="q3"></a>
 
-**Question:** "A Python `for` loop computes per-dimension mean/std over 100k transitions. How do
-you speed it up, and when does vectorizing *not* help?"
+### Q3. What's your test pyramid for a data pipeline and a policy training script?
 
-**What is being probed:** Concrete vectorization intuition and its limits (memory bandwidth,
-sequential recurrences).
+**🔥🔥 Common** · Senior
 
-**Strong answer:** `Normalizer.from_data` already does this right — `states.mean(axis=0)` over
-the whole `(N,S)` array in one call instead of a Python accumulation loop. A vectorized NumPy
-reduction dispatches once into compiled C/BLAS instead of paying CPython's per-iteration overhead
-N times — easily 50-200x for a reduction like this. General pattern: broadcasting instead of
-nested loops, `np.where` instead of per-element branching, `np.cumsum`/`reduceat` where the
-recurrence allows. Vectorization stops helping in three cases: (1) genuine sequential
-dependency — GAE's backward recurrence in `hw4/rl/buffers.py` (`advantage_t` depends on
-`advantage_{t+1}`) can't collapse into one reduction, though you can still vectorize across the
-parallel-env dimension (Live-Coding Q4); (2) arrays small enough that Python overhead is
-negligible; (3) memory-bandwidth-bound work, where the array doesn't fit in cache and no amount of
-"more vectorized" beats the hardware limit — dtype (float32 halves bandwidth vs float64) and
-chunking matter more there. On GPU, never call `.item()`/index a CUDA tensor inside a Python loop:
-each call forces a device-to-host sync, serializing what should be async kernel launches.
+> [!TIP]
+> **30-second answer.** Bottom: exact-value unit tests for pure transforms (action deltas, valid chunk indices). Then property tests (every chunk stays inside its episode), round-trip tests (denormalize(normalize(a)) == a), a fast smoke training run (loss finite and decreasing), and a fixed-seed closed-loop regression in CI. Full statistical evaluation runs nightly, not per merge.
 
-**Follow-ups:**
-- *GAE loop concretely?* Vectorize across the batch/env dimension per timestep; keep only the time
-  axis sequential (Live-Coding Q4).
-- *float32 vs float64?* Training tensors stay float32; a running normalization stat accumulated
-  over millions of samples in float32 can lose precision — use a float64 accumulator or Welford's
-  algorithm (Live-Coding Q5).
-- *How do you know it's overhead-bound vs bandwidth-bound?* Profile; if wall time tracks the
-  memory-bandwidth bound, restructuring the loop won't help further.
+> [!NOTE]
+> **Picture it.** Check each ingredient, then the dough, then bake one test cookie, then the full batch.
 
-**Red flags:** "Just numba/vectorize everything" without profiling first; unaware of GPU sync
-cost from `.item()` in a hot loop.
+**Key points**
 
-**Teach yourself:** Vectorized ops dispatch once into SIMD/cache-aware compiled code instead of N
-interpreter round-trips. Broadcasting combines shapes like `(N,1)` and `(1,M)` without explicit
-loops. Once you're bandwidth- or compute-bound at the kernel level, no further vectorization
-helps — the fix becomes algorithmic (less data movement, lower precision) or moves hardware unit.
+- Put the deterministic/statistical boundary exactly where randomness enters.
+- Use a real tiny headless sim, not a mock: a mock can't catch a sign error.
+- Highest-value test: state-key alignment between loader and deployment.
 
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** "I watch the loss curve."
 
 ---
 
-## Question 5 — DataLoaders and memory for large robot datasets
+<a id="q4"></a>
 
-**Question:** "`train.py` uses `DataLoader(num_workers=0)` on an in-RAM dataset. How does this
-change for 10M transitions with multi-camera video that doesn't fit in RAM?"
+### Q4. A Python loop computes mean/std over 100k transitions. How do you speed it up, and when doesn't vectorizing help?
 
-**What is being probed:** The `Dataset`/`DataLoader` contract, worker parallelism, and streaming
-formats for video-heavy robot data (the LeRobotDataset v3 problem).
+**🔥🔥 Common** · Senior
 
-**Strong answer:** `SO100ChunkDataset` loads the whole zarr store eagerly into RAM;
-`num_workers=0` is fine because `__getitem__` is cheap (per-sample normalization only). At 10M
-transitions with video: stop loading eagerly — use lazy chunked zarr reads or LeRobotDataset v3's
-per-camera concatenated MP4 shards, so reading one episode doesn't decode the whole store. Set
-`num_workers>0` so video decode/augmentation runs in worker processes parallel to the GPU step,
-with `worker_init_fn` opening per-worker file handles (zarr/MP4 readers aren't reliably fork-safe
-shared across workers). Use `pin_memory=True`, `persistent_workers=True`, and tune
-`prefetch_factor` against measured GPU utilization, not guesswork. For scale beyond one machine's
-storage, switch to an `IterableDataset` over sharded Parquet (Ray Data / `StreamingLeRobotDataset`),
-shuffling at shard level with a bounded buffer rather than a global shuffle. Trade-off: eager
-in-RAM loading is simpler and faster per step but caps dataset size at host memory; streaming
-trades some throughput and shuffle quality for unbounded scale.
+> [!TIP]
+> **30-second answer.** Replace the loop with one NumPy reduction along an axis: it runs in compiled code instead of paying interpreter overhead per element, often 50-200× faster. It won't help with true sequential dependencies (GAE's backward recursion: vectorize across environments instead), tiny arrays, or memory-bandwidth-bound work, where dtype and chunking matter more.
 
-**Follow-ups:**
-- *Why can workers be slower?* If per-sample work is cheap, IPC/pickling batches costs more than
-  it saves — profile before adding workers.
-- *Shuffling an unbounded stream?* Shard-level shuffle plus a bounded in-memory reservoir buffer;
-  document buffer size since it sets shuffle quality.
-- *`worker_init_fn` purpose?* Opens per-process file handles/decoders after fork/spawn so workers
-  don't share a single reader object.
+> [!NOTE]
+> **Picture it.** Paying for 100k groceries in one transaction instead of 100k separate trips to the register.
 
-**Red flags:** No map-style/iterable distinction; "more workers is always faster"; no plan for
-data outgrowing RAM.
+**Key points**
 
-**Teach yourself:** Map-style `Dataset` suits cheap random access; `IterableDataset` suits streams
-where random access is expensive. `num_workers>0` forks/spawns processes running `__getitem__`
-calls, sidestepping the GIL for I/O/decode-heavy work at the cost of process/IPC overhead.
+- float32 halves bandwidth; accumulate long running stats in float64 or with Welford.
+- On GPU, `.item()` in a loop forces a sync every call.
+- Profile before rewriting.
 
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** "Vectorize everything" without profiling.
 
 ---
 
-## Question 6 — Profiling a slow training loop
+<a id="q5"></a>
 
-**Question:** "A teammate says training is 'slow.' Walk me through finding out why, from first
-command to root cause."
+### Q5. Your DataLoader loads everything into RAM. How does that change for 10M transitions with multi-camera video?
 
-**What is being probed:** A real profiling methodology — hypothesis-and-measure, not
-guess-and-check tool-name-dropping.
+**🔥🔥 Common** · Senior
 
-**Strong answer:** First, a baseline number (steps/sec) and GPU utilization (`nvidia-smi
-dmon`/`nvtop`) during a step. Low utilization means the bottleneck is upstream — data loading,
-host-to-device transfer, CPU preprocessing — not the model. I reach for `py-spy` first (sampling,
-safe to attach externally, low overhead) to see if time is stuck in `DataLoader.__next__`, a
-`.item()` sync point, or a naive Python-level normalization loop. If it's CPU-side Python, switch
-to `cProfile` on a short reproducer (20 steps — it has real overhead) or `line_profiler` once a
-specific function is suspected. If GPU utilization is high but throughput is still low, switch to
-`torch.profiler` with CUDA activity recording to see the forward/backward/optimizer split and spot
-excessive small kernel launches (a fusion opportunity). For custom-kernel or TensorRT-export
-mismatches, `nsys` gives the full CPU/GPU timeline. On `hw3/train.py` specifically I'd suspect:
-`num_workers=0` starving the GPU once real decode work exists, or synchronous checkpoint saves
-(full `model_state_dict` + normalizer + metadata) blocking the loop on every new-best epoch.
-Discipline: change one thing, remeasure the same metric, don't stack speculative fixes.
+> [!TIP]
+> **30-second answer.** Stop loading eagerly: use lazy chunked zarr reads or sharded Parquet + MP4 (LeRobot v3). Set num_workers > 0 so video decoding runs in parallel with the GPU, open file handles per worker in worker_init_fn, and use pin_memory and persistent workers. Beyond one machine, stream shards with an IterableDataset and a bounded shuffle buffer.
 
-**Follow-ups:**
-- *py-spy vs cProfile?* py-spy for production/long-running/uninstrumented code; cProfile for a
-  short controlled reproducer needing exact call counts.
-- *Profiling GPU-bound torch code?* `torch.profiler` with `ProfilerActivity.CUDA`; look at kernel
-  time vs launch overhead.
-- *Common false lead?* Blaming the architecture when the real cause is `.item()`/`.cpu()` syncs or
-  an unbatched Python normalization step.
+> [!NOTE]
+> **Picture it.** Streaming a movie instead of downloading the whole library first.
 
-**Red flags:** Rewriting the model or adding `torch.compile` before measuring; no
-sampling-vs-deterministic distinction.
+**Key points**
 
-**Teach yourself:** Sampling profilers (py-spy) snapshot the call stack periodically — low
-overhead, statistically approximate. Deterministic profilers (cProfile) instrument every call —
-exact but higher overhead. GPU work is asynchronous relative to the host; wall-clock timers around
-a CUDA call without `torch.cuda.synchronize()` measure launch time, not execution.
+- More workers isn't always faster: IPC can cost more than cheap per-sample work.
+- Shuffle quality = shard shuffle + buffer size; document it.
+- Tune prefetch against measured GPU utilization.
 
-**Difficulty:** senior/staff.
+> [!CAUTION]
+> **Don't say:** No plan for data outgrowing RAM.
 
 ---
 
-## Question 7 — Concurrency: asyncio, multiprocessing, and the GIL
+<a id="q6"></a>
 
-**Question:** "Building the client side of async policy serving (LeRobot's PolicyServer/RobotClient
-over gRPC) — where do you use asyncio, where multiprocessing, and why?"
+### Q6. A teammate says training is slow. Walk me through finding out why.
 
-**What is being probed:** Correct GIL mental model — I/O-bound vs CPU-bound work, a common senior
-gap (threads for CPU work, processes for I/O work — both wrong).
+**🔥🔥 Common** · Senior
 
-**Strong answer:** The GIL means one thread executes Python bytecode at a time per process;
-threads and asyncio don't parallelize CPU-bound Python, but I/O calls release the GIL while
-waiting, so they're right for I/O-bound work. On the robot client (camera read, gRPC round-trip,
-disk logging — all I/O-bound), I'd use `asyncio` with an `asyncio.Queue` between capture and send
-coroutines: full concurrency, no thread overhead, natural fit for gRPC's async stubs. For
-CPU-bound heavy-per-call work — video decode/resize before sending frames, or the 1 kHz
-interpolation/F-T filtering loop the deployment note flags as needing to run independently — use a
-separate process or, for genuinely hot numeric loops, a C++ extension (Question 12) so it never
-fights the GIL. Anti-pattern: putting `.item()`-heavy post-processing inside the event loop —
-CPU-bound conversion blocks the whole loop, stalling the capture coroutine too; offload via
-`loop.run_in_executor`. Safety-critical detail from the notes: LeRobot's async gRPC transport
-pickles Python objects, which produced a real CVE (CVE-2026-25874, RCE via unsafe deserialization)
-— never use raw `pickle` across a network-reachable RPC boundary; use a schema'd serializer
-instead.
+> [!TIP]
+> **30-second answer.** Get a baseline (steps/s) and GPU utilization. Low utilization means the bottleneck is upstream: data loading, CPU preprocessing, host-to-device copies. Attach py-spy to see where Python time goes, then cProfile or line_profiler on a short repro. If the GPU is busy but slow, use torch.profiler or nsys for kernel-level detail. Change one thing at a time and re-measure.
 
-**Follow-ups:**
-- *Why doesn't asyncio speed up CPU-bound work?* Cooperative single-threaded concurrency — a
-  coroutine only yields at `await`; no `await` means it monopolizes the loop.
-- *Why processes, not threads, for CPU-bound Python?* Each process has its own GIL, giving real
-  parallelism; NumPy/PyTorch kernels are an exception since they release the GIL internally.
-- *Avoiding pickling overhead for big arrays across processes?* Shared memory
-  (`multiprocessing.shared_memory` or Arrow) for zero-copy views.
+> [!NOTE]
+> **Picture it.** A doctor takes your temperature before prescribing surgery.
 
-**Red flags:** "asyncio speeds up CPU-bound code"; unaware pickle-over-RPC is a security risk.
+**Key points**
 
-**Teach yourself:** CPython's GIL serializes bytecode execution per process. I/O-bound work
-releases the GIL while waiting, so threads/asyncio give real concurrency there; CPU-bound
-pure-Python work doesn't, so only separate processes or GIL-releasing native code parallelize it.
+- Usual suspects: num_workers = 0, `.item()` syncs, synchronous checkpoint saves.
+- CUDA is async: time with `torch.cuda.synchronize()`.
+- py-spy is sampling (low overhead); cProfile instruments everything.
 
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** Rewriting the model or adding torch.compile before measuring.
 
 ---
 
-## Question 8 — Streaming large datasets: zarr, parquet, memory mapping
+<a id="q7"></a>
 
-**Question:** "`hw3` stores raw teleop as zarr (12-step chunks, Blosc-zstd). At fleet scale —
-millions of episodes — what changes, and why did LeRobot move from one Parquet file per episode
-to chunked shards (v2 to v3)?"
+### Q7. asyncio, threads, or multiprocessing for a robot client that captures camera frames and calls a policy server?
 
-**What is being probed:** Understanding chunked array/columnar formats and why file-per-record
-schemes break at scale independent of total bytes.
+**🔥🔥 Common** · Senior
 
-**Strong answer:** `ZarrEpisodeWriter` chunks each field at `(12, dim)` with Blosc-zstd
-(level 3, shuffle 2), flushing every 12 steps, with a cumulative `meta/episode_ends` boundary
-array so an episode can be discarded by truncation — good up to thousands of episodes across a
-handful of stores. At millions of episodes, the LeRobot v3 migration's real driver is filesystem
-and Hub limits from *one file per episode* — listing latency and per-request overhead degrade
-regardless of total data volume. v3 packs many episodes into chunked Parquet files and concatenates
-video into per-chunk MP4 (`videos/<camera>/<chunk>/file.mp4`), with `meta/` holding offset
-bookkeeping so a single episode stays addressable by a byte/frame range. General lesson: access
-pattern should drive file layout, and file count is a resource like disk space; Parquet's
-row-group chunking also lets readers skip unused columns without touching video bytes. For memory
-mapping: `np.load(path, mmap_mode='r')` or zarr's lazy reads give an array-like object over a
-multi-terabyte store where only accessed chunks page in from disk — essential once the dataset
-exceeds RAM, and the mechanism `StreamingLeRobotDataset` builds on.
+> [!TIP]
+> **30-second answer.** The GIL lets only one thread run Python bytecode per process, but I/O releases it. Camera reads, gRPC calls, and disk logging are I/O-bound: use asyncio with queues. CPU-heavy work (video decoding, a 1 kHz filter) goes to a separate process or a C++ extension that releases the GIL. Never pickle across a network-reachable RPC boundary.
 
-**Follow-ups:**
-- *Why Blosc/zstd over gzip?* Blosc is array-aware with a shuffle filter tuned for similar
-  consecutive float values, fast enough (multi-GB/s) not to bottleneck I/O.
-- *Why chunk size 12?* Flush granularity — a crash loses ~1.2s of data at 10 Hz; too small and
-  per-chunk overhead dominates.
-- *MCAP vs Parquet?* MCAP for raw time-indexed multimodal fleet logs (fast seeking); Parquet/v3
-  for curated columnar training shards (column pruning, Arrow interop).
+> [!NOTE]
+> **Picture it.** One chef (the GIL) can juggle many orders waiting on ovens (I/O), but chopping needs more chefs (processes).
 
-**Red flags:** Not knowing "millions of small files" is a real problem independent of disk space;
-no raw-log vs curated-format distinction.
+**Key points**
 
-**Teach yourself:** Zarr stores N-D arrays as independently compressed, addressable chunks for
-out-of-core access. Parquet stores tabular data column-wise in row groups, independently
-compressed and statistics-indexed, so readers skip whole groups/columns. `mmap` maps a file into
-virtual memory; the OS pages in on access — array-like random access without an explicit load.
+- CPU-bound work inside the event loop blocks everything: use `run_in_executor`.
+- NumPy/PyTorch kernels release the GIL internally.
+- Shared memory for big arrays between processes.
 
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** "asyncio speeds up CPU-bound code."
 
 ---
 
-## Question 9 — Reproducibility and seeding
+<a id="q8"></a>
 
-**Question:** "`train.py` seeds a `random_split` generator; hw4's PPO seeds environments. What's
-your full reproducibility checklist, and where does it actually break down?"
+### Q8. Why did LeRobot move from one Parquet file per episode to chunked shards? What changes at millions of episodes?
 
-**What is being probed:** Full enumeration of nondeterminism sources in a torch/numpy/sim loop,
-plus honesty about the limits of reproducibility.
+**🔥🔥 Common** · Senior
 
-**Strong answer:** Seed, in pipeline order: Python `random`, `numpy.random` (prefer an explicit
-`np.random.Generator` instance over global state — hw3's DAgger `reset` key restores
-`env.rng.bit_generator.state` to replay a scenario, exactly the right controllable-RNG pattern),
-`torch.manual_seed`/`cuda.manual_seed_all`; the simulator's own RNG separately (MuJoCo's
-`_apply_scene_reset_randomization` uses `np.random` through the env, not a global seed); the
-DataLoader's split/shuffle generator and, if `num_workers>0`, each worker's seed via
-`worker_init_fn`. Set `cudnn.deterministic=True`/`use_deterministic_algorithms(True)` only when
-debugging a specific discrepancy — it costs real throughput. Pin library versions in the lockfile,
-since numerics shift across versions even with identical seeds. Log git commit, resolved config,
-and dataset snapshot hash into every checkpoint (the model-registry pattern). Breaks down at:
-multi-GPU all-reduce ordering nondeterminism; non-associative floating-point atomic-add kernels
-not fully fixed by deterministic flags; simulator sensitivity to platform-level BLAS/compiler
-differences even with an identical seed. Pragmatically I aim for statistical reproducibility plus
-explainability (logged seeds/versions), not bit-exact guarantees across hardware generations.
+> [!TIP]
+> **30-second answer.** Millions of small files break filesystems and dataset hubs (listing and per-request overhead), no matter the total size. v3 packs many episodes per Parquet shard and per MP4 file, with a metadata table of offsets so each episode is still addressable. Access pattern should drive file layout; file count is a resource like disk space.
 
-**Follow-ups:**
-- *Why an explicit `Generator` over global `np.random.seed`?* Global state is shared/mutated by
-  every call site including third-party code, making order matter; an explicit instance is a
-  controllable value, as hw3's DAgger replay shows.
-- *Does `cudnn.deterministic=True` change results or just repeat them?* Can pick a different
-  (often slower) kernel algorithm, so the trajectory may differ slightly from the non-deterministic
-  run with "the same" seed.
-- *Reproducing an old unlogged bug report?* Often can't — argument for non-optional
-  seed/version/config logging from day one.
+> [!NOTE]
+> **Picture it.** A library shelves books in volumes, not one page per shelf.
 
-**Red flags:** "`torch.manual_seed(42)` is enough"; claiming multi-GPU bit-reproducibility without
-qualification.
+**Key points**
 
-**Teach yourself:** Reproducibility needs every independent RNG source seeded: language, framework,
-env/simulator, and data-loading order. GPU determinism is separate and weaker than seeding — some
-kernels choose algorithms non-deterministically for speed even with all seeds fixed.
+- Zarr: independently compressed chunks for out-of-core arrays.
+- Parquet: column pruning; readers skip whole columns and row groups.
+- Memory-map large arrays so only touched chunks are read.
 
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** Not knowing that many small files is a real problem on its own.
 
 ---
 
-## Question 10 — Config management at scale
+<a id="q9"></a>
 
-**Question:** "Dozens of training configs vary by action space, policy type, chunk size, dataset —
-like `hw3/scripts/train.py`'s CLI flags. How do you manage config so it doesn't become
-unmaintainable argparse?"
+### Q9. What's your full reproducibility checklist, and where does it break down?
 
-**What is being probed:** Composability, validation, and traceability requirements for a
-production ML config system, tied to the registry pattern in the notes.
+**🔥🔥 Common** · Senior
 
-**Strong answer:** argparse is fine for ten flags; it stops scaling once hyperparameters vary
-per-policy-type and flags only make sense in combination (e.g. obstacle-mode only applies to the
-single-cube env). Move to hierarchical structured config — Hydra (compose from YAML groups,
-override any leaf from CLI) or typed dataclasses/Pydantic models with explicit constructors,
-owned by one `TrainConfig`. The concrete wins over raw argparse: validation at parse time (reject
-`chunk_size=0` before touching a GPU, not after 20 minutes); composability (a new experiment is a
-new YAML file, not new `if args.policy == ...` branches in `train.py`); traceability — the exact
-resolved config gets serialized into the checkpoint alongside the dataset snapshot hash and git
-commit, exactly what the registry pattern requires, without which a failing canary can't be traced
-to what produced it. Concretely, the note's flagged `hw3` bug — `main()` reads `args.extra_zarr`
-but the parser never defines `--extra-zarr` — is exactly what a schema with a required field and a
-default-construction test catches in CI instead of an `AttributeError` at someone's first run.
+> [!TIP]
+> **30-second answer.** Seed Python, NumPy (preferably an explicit Generator), torch and CUDA, the simulator's own RNG, and each DataLoader worker. Pin library versions with a lockfile. Log git commit, resolved config, and dataset snapshot hash into every checkpoint. It still breaks with multi-GPU reduction order, non-deterministic GPU kernels, and platform BLAS differences. Aim for statistical reproducibility plus full traceability.
 
-**Follow-ups:**
-- *Hydra vs plain dataclass+YAML?* Hydra earns its complexity for multirun sweeps and
-  plugin-based launchers; a validated dataclass hierarchy is simpler for a smaller team.
-- *Keeping secrets out of committed configs?* Env vars or a secrets manager referenced by name,
-  never a literal value in a committed YAML.
-- *Failure mode of "config as a dict"?* Silent typos ignored instead of erroring; a schema turns
-  them into load-time errors.
+> [!NOTE]
+> **Picture it.** A lab notebook good enough that a colleague could redo your experiment.
 
-**Red flags:** No opinion beyond "argparse is fine"; no link between config and reproducibility.
+**Key points**
 
-**Teach yourself:** A config system needs composability (build from reusable pieces), validation
-(catch bad values before an expensive job), and traceability (resolved config recoverable from any
-trained artifact) — independent concerns regardless of tool choice.
+- Deterministic cuDNN only when chasing a specific discrepancy: it's slower.
+- hw3's DAgger replay restores the env RNG state: the right pattern.
 
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** "`torch.manual_seed(42)` is enough."
 
 ---
 
-## Question 11 — Logging and observability
+<a id="q10"></a>
 
-**Question:** "Running DAgger across many episodes (`dagger_eval.py`), then training on the
-aggregated data. What do you log, at what granularity, and how does it connect to debugging a
-field failure weeks later?"
+### Q10. Dozens of training configs are growing into unmaintainable argparse. How do you manage config?
 
-**What is being probed:** Structured logging with consistent IDs threading collection, training,
-and deployment — not "I use `logging.info`."
+**🔥🔥 Common** · Senior
 
-**Strong answer:** Three granularities, one ID scheme. Episode-level: an explicit id (or
-`(session_timestamp, episode_index)`) plus source (teleop vs DAgger takeover) — the repo already
-tracks `num_dagger_episodes` into the checkpoint filename, the right instinct generalized.
-Step-level during DAgger: human- vs policy-controlled flag, key events, and which chunk
-index/timestep an action came from, so a bad action traces to a specific inference call. Training:
-structured (JSON) logs keyed by run id, epoch, dataset snapshot hash — loss components, gradient
-norm, LR, and periodically a cheap mini-eval success rate so a regression shows up before the
-nightly full eval. Deployment: per-episode records (policy id, dataset id, IC id, success,
-completion time), latency histograms (p50/p95/p99), queue depth, safety-filter activations, peak
-force — all tagged with the policy's registry id (per the deployment note's telemetry list). The
-connective tissue: episode id → dataset snapshot hash → registry entry → deployed policy id →
-field telemetry, so a bad field action traces back to the training episodes that most influenced
-it. `structlog`/JSON-formatted `logging` with bound context, not string-formatted lines.
+> [!TIP]
+> **30-second answer.** Use hierarchical, typed config (Hydra, or dataclasses/Pydantic with one TrainConfig). You get validation before an expensive job starts (reject chunk_size = 0), composition (a new experiment is a new YAML file, not a new if-branch), and traceability (the resolved config is saved into the checkpoint with the data hash and commit).
 
-**Follow-ups:**
-- *print vs logging?* Levels, structured/JSON output, routing — none of which `print` gives, and
-  what you'd otherwise grep a 10 GB file for.
-- *Minimum viable telemetry, single cell vs fleet?* Single cell: per-episode success + video link.
-  Fleet: full registry-joined schema (general practice, not vendor-verified for Agile Robots).
-- *Avoiding logging as its own bottleneck at 200 Hz?* Route high-rate sensor streams to MCAP, keep
-  the structured logger for per-episode/per-decision events only.
+> [!NOTE]
+> **Picture it.** A recipe card system instead of sticky notes on the fridge.
 
-**Red flags:** Free-text `print()` as the only strategy; no ID linking training to field failures.
+**Key points**
 
-**Teach yourself:** Observability needs three connected layers: data lineage (raw episodes →
-dataset snapshot), training telemetry (metrics tagged by run/config), and production telemetry
-(per-decision records tagged by deployed policy id). Structured logging with correlation IDs makes
-all three queryable after the fact.
+- Hydra earns its weight for sweeps; plain dataclasses are fine for small teams.
+- Secrets via env vars or a secrets manager, never in YAML.
+- A default-construction test catches missing flags (hw3's `--extra-zarr` bug).
 
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** No link between config and reproducibility.
 
 ---
 
-## Question 12 — C++ interop: pybind11 and torch extensions
+<a id="q11"></a>
 
-**Question:** "The 1 kHz joint-interpolation/force-torque loop the deployment note mentions can't
-run fast enough in pure Python. How do you move it to C++, and what does the Python interface
-look like?"
+### Q11. What do you log across collection, training, and deployment so a field failure can be debugged weeks later?
 
-**What is being probed:** Practical pybind11/nanobind knowledge, zero-copy NumPy interop, and
-judgment about what to move to C++ versus keep in Python.
+**🔥🔥 Common** · Senior
 
-**Strong answer:** First confirm via profiling (Q6) the loop is genuinely CPU-bound
-Python-interpreter overhead, not I/O that C++ wouldn't fix either. Write the interpolation/filter
-core as a small C++ class (`JointInterpolator`) exposed via pybind11 or nanobind (smaller
-binary, faster compile, per the notes' production-Python survey). Keep the Python interface
-NumPy-native: `py::array_t<float>` with `c_style | forcecast` buffer requests so C++ gets a
-zero-copy view into the array's own memory rather than a silent copy — cheap for small action
-vectors, not for full observation frames. Release the GIL inside the C++ call
-(`py::gil_scoped_release`) for anything not touching Python objects, so the interpolation loop
-doesn't block an asyncio event loop handling network I/O elsewhere (Q7). Build with
-`scikit-build-core`/CMake into a wheel alongside the rest of the package (Q2), with compiler/ABI
-pinned the same way CUDA/TRT versions are pinned — an ABI mismatch between a prebuilt `.so` and
-the interpreter loading it is a classic hard-to-debug production failure. Deliberately not moved
-to C++: training code, config parsing, orchestration — anything easier to get right in Python that
-isn't the actual bottleneck.
+> [!TIP]
+> **30-second answer.** Three levels, one ID scheme. Episodes: id and source (teleop, DAgger takeover). Steps: who was in control, which chunk and timestep produced each action. Training: structured JSON logs with run id, dataset hash, loss parts, gradient norm, a periodic mini-eval. Deployment: per-episode records tagged with the registry policy id, latency histograms, safety-filter activations, peak force.
 
-**Follow-ups:**
-- *pybind11 vs nanobind?* nanobind: newer, C++17+, faster compile, smaller binaries — pick for a
-  new hot-path extension; pybind11 for broader compatibility/existing codebases.
-- *Testing a pybind11 extension?* pytest calling in directly, plus a numerical cross-check against
-  a reference NumPy implementation on fixed inputs; C++-level unit tests for edge cases.
-- *torch C++ extensions vs plain pybind11?* `torch.utils.cpp_extension` is for ops needing
-  autograd inside the training graph; plain pybind11 is for non-differentiable control-loop code.
+> [!NOTE]
+> **Picture it.** A package tracking number that works from the warehouse to your doorstep.
 
-**Red flags:** Proposing to rewrite the whole pipeline in C++ without localizing the bottleneck;
-unaware pybind11 can silently copy arrays; no GIL-release awareness.
+**Key points**
 
-**Teach yourself:** pybind11/nanobind generate glue for Python to call C++ with NumPy arrays as
-typed buffers; zero-copy means the C++ side gets a pointer into the array's own memory (via the
-buffer protocol) — request it explicitly. GIL must be held for Python objects but released around
-long pure-C++ work. Torch's separate extension mechanism exists specifically for autograd-graph
-ops.
+- High-rate sensor streams go to MCAP, not the logger.
+- Structured logging (structlog, JSON), not print.
+- Chain: episode → dataset snapshot → registry entry → deployed policy → field telemetry.
 
-**Difficulty:** staff.
+> [!CAUTION]
+> **Don't say:** Free-text prints with no linking IDs.
 
 ---
 
-## Question 13 — Code review habits
+## 🔥 Deep cut
 
-**Question:** "Reviewing a PR that adds a new obstacle-avoidance policy variant to a repo
-structured like `hw3` — new dataset keys, a new policy class, a training flag. What do you look
-for, in order?"
+*Role-specific or senior/staff depth. Rarer, but it's what separates strong candidates.*
 
-**What is being probed:** Review priorities ordered by cost-to-fix-later, and systems-level
-thinking about cross-stage pipeline consequences applied to review.
+<a id="q12"></a>
 
-**Strong answer:** First, correctness of numerically load-bearing pieces: does the new action
-space's delta match `compute_actions.py`'s convention — a sign/ordering mismatch here doesn't
-crash, it silently trains on wrong labels and surfaces as "the policy doesn't work" three stages
-later. Second, contract consistency across the pipeline: does a new state key get sliced
-identically in `obs_to_state` as in the training loader (the note flags a real historical
-6-dim-vs-5-dim `state_joints` bug in exactly this spot); does `apply_action` handle the new
-action's semantics correctly (delta-to-command vs absolute); does `build_policy` still accept
-whatever `load_checkpoint` passes so old checkpoints load. Third, reproducibility: any new unseeded
-`np.random` call, versus the one accepted existing discrepancy the note documents. Fourth, test
-coverage: a unit test with a hand-checkable expected value for the new delta/normalization logic,
-plus a smoke-eval NaN check. Fifth, evaluation rigor: fixed-seed comparison against baseline, not
-"I ran it once" — tying to the evaluation note's insistence on paired trials and CIs over point
-estimates. Style/naming comes last — cheap to fix in a follow-up. Meta-habit: ask what the change
-assumes is true elsewhere in the pipeline and whether that's documented or only implicit, since
-most real bugs live at exactly those cross-stage assumptions.
+### Q12. A 1 kHz control loop is too slow in Python. How do you move it to C++, and what does the Python interface look like?
 
-**Follow-ups:**
-- *Reviewing numerically subtle math (a new quaternion convention)?* Require a unit test with a
-  hand-computed example (e.g. a 90° rotation) so review verifies the test's intent, not mental
-  Hamilton-product derivation.
-- *Block on missing tests vs follow-up ticket?* Block for anything touching label-generation or
-  normalization (silently wrong); follow-up ticket fine for additive low-blast-radius features.
-- *A diff detail that makes you slow down?* Any change to an existing normalization/slicing/sign
-  convention without a test or explicit PR callout.
+**🔥 Deep cut** · Staff
 
-**Red flags:** Reviewing only style; not checking cross-stage key/flag consistency; approving a
-policy-affecting change without asking how it was evaluated.
+> [!TIP]
+> **30-second answer.** First confirm by profiling that it's interpreter overhead. Write the hot core as a small C++ class exposed with pybind11 or nanobind, take NumPy arrays zero-copy (`py::array_t` with c_style | forcecast), release the GIL during the C++ work, build with scikit-build-core into a wheel, and pin the compiler/ABI. Keep training, config, and orchestration in Python.
 
-**Teach yourself:** Prioritize silent numerical/label bugs (wrong sign, wrong slice, unseeded
-randomness) over missing tests over style — silent bugs are the expensive-to-detect category. In
-multi-stage pipelines, watch for implicit contracts between stages (e.g. state-key ordering must
-match between loader and `obs_to_state`) that no type system enforces and that break silently when
-one side changes alone.
+> [!NOTE]
+> **Picture it.** Moving only the engine to the race car, not the whole garage.
 
-**Difficulty:** senior/staff.
+**Key points**
+
+- nanobind: smaller binaries, faster builds; pybind11: broader compatibility.
+- Test against a NumPy reference on fixed inputs.
+- torch C++ extensions only for ops that need autograd.
+
+> [!CAUTION]
+> **Don't say:** Rewriting the whole pipeline in C++.
 
 ---
 
-## Live-Coding Questions (10, with solutions)
+<a id="q13"></a>
 
-Standard library, NumPy, and (where noted) PyTorch only. These are inline reference solutions for
-live-coding prompts — unlike `03_coding_exercises/ex01-ex10`, they are not backed by a separate
-`exercise.py` / `solution.py` / `test_exercise.py` harness.
+### Q13. You're reviewing a PR that adds a new policy variant, new dataset keys, and a training flag. What do you look for, in order?
 
-### LC1. Sliding-window valid chunk-start indices
+**🔥 Deep cut** · Senior
 
-**Prompt:** Given `episode_ends` (cumulative boundaries, like zarr's `meta/episode_ends`) and
-chunk size `H`, return every valid start `i` such that `[i, i+H)` stays inside one episode — the
-contract of `build_valid_indices` in `hw3/dataset.py`.
+> [!TIP]
+> **30-second answer.** Order by cost to fix later. 1) Numerically load-bearing code: does the new action delta match the existing convention (sign, order, frame)? 2) Cross-stage contracts: is the new state key sliced identically in training and deployment; do old checkpoints still load? 3) Unseeded randomness. 4) Tests with hand-checkable values. 5) How it was evaluated (paired, fixed seeds). Style last.
+
+> [!NOTE]
+> **Picture it.** Check the foundation and wiring before the paint color.
+
+**Key points**
+
+- Silent label bugs are the most expensive category.
+- Block on missing tests for label or normalization changes; follow-up tickets for low-risk additions.
+- Ask: what does this change assume is true elsewhere?
+
+> [!CAUTION]
+> **Don't say:** Reviewing only style.
+
+---
+
+<a id="live-coding"></a>
+
+## Live coding
+
+NumPy/PyTorch exercises with short reference solutions. LC1-LC10 are the originals; LC11-LC16 are the tasks most often reported in real loops (Skild AI, Waymo, Apple, Tesla, Meta, top-10 ML lists).
+
+| How often | Question | Level |
+|---|---|---|
+| 🔥🔥🔥 | [LC11. Compute discounted returns for a reward sequence in one reverse pass, O(n).](#lc11) | Junior |
+| 🔥🔥🔥 | [LC12. Implement batch normalization (forward, train and eval mode) in NumPy.](#lc12) | Junior |
+| 🔥🔥🔥 | [LC13. Implement a vectorized 2D convolution in NumPy, and count its parameters.](#lc13) | Senior |
+| 🔥🔥🔥 | [LC14. Implement scaled dot-product attention, with the backward pass.](#lc14) | Senior |
+| 🔥🔥🔥 | [LC15. Implement IoU and non-maximum suppression for boxes [x1, y1, x2, y2].](#lc15) | Junior |
+| 🔥🔥🔥 | [LC16. Implement k-means clustering.](#lc16) | Junior |
+| 🔥🔥 | [LC1. Given cumulative episode_ends and chunk size H, return every valid chunk start that stays inside one episode.](#lc1) | Senior |
+| 🔥🔥 | [LC2. Implement a fixed-capacity ring buffer: O(1) push, read the last k in order.](#lc2) | Junior |
+| 🔥🔥 | [LC3. Compute the relative rotation between two quaternions (w, x, y, z).](#lc3) | Senior |
+| 🔥🔥 | [LC4. Compute GAE for (T, num_envs) arrays, vectorized over environments.](#lc4) | Senior |
+| 🔥🔥 | [LC5. 10M transitions don't fit in RAM. Compute a running mean and std in one pass, numerically stable.](#lc5) | Senior |
+| 🔥🔥 | [LC7. Sanitize a raw policy action: NaN check, joint-limit clamp, and a per-step rate limit.](#lc7) | Senior |
+| 🔥🔥 | [LC8. Vectorized Wilson 95% confidence intervals for many tasks at once.](#lc8) | Junior |
+| 🔥 | [LC6. Blend the last K predicted chunks for the current timestep with ACT-style weights w_i = exp(−m·i).](#lc6) | Senior |
+| 🔥 | [LC9. Greedy farthest-point coreset: pick k embeddings that maximize the minimum distance to the chosen set.](#lc9) | Senior |
+| 🔥 | [LC10. Sketch an asyncio producer (camera) and consumer (inference) with backpressure.](#lc10) | Senior |
+
+## Live coding: 🔥🔥🔥 Asked constantly
+
+*Shows up in most robotics/ML loops or was reported verbatim at robot-learning companies.*
+
+<a id="lc11"></a>
+
+### LC11. Compute discounted returns for a reward sequence in one reverse pass, O(n).
+
+**🔥🔥🔥 Asked constantly** · Junior · Reported: Skild AI · 🆕 added 2026-09-10
+
+> [!TIP]
+> **30-second answer.** Walk backward keeping a running return: G_t = r_t + γ·G_{t+1}. Reset at episode ends so returns don't leak across episodes.
+
+**Key points**
+
+- O(n) time, O(n) output.
+- The same backward pattern gives GAE.
+- Common bug: forgetting the done reset.
+
+**Solution**
 
 ```python
 import numpy as np
 
-def build_valid_indices(episode_ends: np.ndarray, chunk_size: int) -> np.ndarray:
-    starts = np.concatenate(([0], episode_ends[:-1]))
-    valid = []
-    for start, end in zip(starts, episode_ends):
-        length = end - start
-        if length >= chunk_size:
-            valid.append(np.arange(start, end - chunk_size + 1))
-        # episodes shorter than chunk_size contribute nothing
-    return np.concatenate(valid) if valid else np.empty(0, dtype=np.int64)
+def discounted_returns(rewards, gamma, dones=None):
+    rewards = np.asarray(rewards, dtype=np.float64)
+    dones = np.zeros_like(rewards) if dones is None else np.asarray(dones, dtype=np.float64)
+    out = np.empty_like(rewards)
+    running = 0.0
+    for t in range(len(rewards) - 1, -1, -1):
+        running = rewards[t] + gamma * running * (1.0 - dones[t])
+        out[t] = running
+    return out
 
-# build_valid_indices([5, 8, 30], H=4): episode [0,5) -> [0,1]; [5,8) length 3<4 -> dropped; [8,30) -> [8..26]
+# discounted_returns([1, 1, 1], 0.5) -> [1.75, 1.5, 1.0]
 ```
-Each episode of length `L` contributes `max(0, L-H+1)` samples; short episodes drop silently —
-this matches the note's measured behavior exactly.
 
-### LC2. Fixed-capacity ring buffer
+> [!CAUTION]
+> **Don't say:** An O(n²) double loop, or returns leaking across episode boundaries.
 
-**Prompt:** Store the last `N` observations, overwriting the oldest when full, O(1) push, read the
-last `k` in order.
+---
+
+<a id="lc12"></a>
+
+### LC12. Implement batch normalization (forward, train and eval mode) in NumPy.
+
+**🔥🔥🔥 Asked constantly** · Junior · Reported: Waymo · Apple · 🆕 added 2026-09-10
+
+> [!TIP]
+> **30-second answer.** In training, normalize with the batch mean and variance and update running averages. In eval, use the running averages. Then scale and shift with learned γ and β.
+
+**Key points**
+
+- Normalize per feature: axis 0 for (N, D); axes (0, 2, 3) for (N, C, H, W).
+- eps inside the sqrt.
+- PyTorch's running variance uses the unbiased estimate; mention it.
+
+**Solution**
+
+```python
+import numpy as np
+
+def batchnorm_forward(x, gamma, beta, run_mean, run_var,
+                      training=True, momentum=0.1, eps=1e-5):
+    if training:
+        mu, var = x.mean(axis=0), x.var(axis=0)
+        run_mean[:] = (1 - momentum) * run_mean + momentum * mu
+        run_var[:]  = (1 - momentum) * run_var  + momentum * var
+    else:
+        mu, var = run_mean, run_var
+    x_hat = (x - mu) / np.sqrt(var + eps)
+    return gamma * x_hat + beta
+```
+
+> [!CAUTION]
+> **Don't say:** Using batch statistics at eval time.
+
+---
+
+<a id="lc13"></a>
+
+### LC13. Implement a vectorized 2D convolution in NumPy, and count its parameters.
+
+**🔥🔥🔥 Asked constantly** · Senior · Reported: Tesla · Meta · 🆕 added 2026-09-10
+
+> [!TIP]
+> **30-second answer.** Pad, build a strided view of every K×K patch (im2col without copying), then contract channels and kernel dimensions with the filters in one einsum. Parameters: F·C·KH·KW weights + F biases.
+
+**Key points**
+
+- Output: (H + 2P − K)//S + 1.
+- Naive version: 6 nested loops. Say that first, then vectorize.
+- Deep-learning "convolution" is actually cross-correlation (no kernel flip).
+
+**Solution**
+
+```python
+import numpy as np
+from numpy.lib.stride_tricks import as_strided
+
+def conv2d(x, w, b, stride=1, pad=0):
+    # x: (N, C, H, W)   w: (F, C, KH, KW)   b: (F,)
+    N, C, H, W = x.shape
+    F, _, KH, KW = w.shape
+    xp = np.pad(x, ((0, 0), (0, 0), (pad, pad), (pad, pad)))
+    Ho = (H + 2 * pad - KH) // stride + 1
+    Wo = (W + 2 * pad - KW) // stride + 1
+    s0, s1, s2, s3 = xp.strides
+    patches = as_strided(xp, shape=(N, C, Ho, Wo, KH, KW),
+                         strides=(s0, s1, s2 * stride, s3 * stride, s2, s3))
+    return np.einsum("nchwij,fcij->nfhw", patches, w) + b[None, :, None, None]
+
+# params = F*C*KH*KW + F
+```
+
+> [!CAUTION]
+> **Don't say:** Getting the output size or parameter count wrong.
+
+---
+
+<a id="lc14"></a>
+
+### LC14. Implement scaled dot-product attention, with the backward pass.
+
+**🔥🔥🔥 Asked constantly** · Senior · Reported: Tesla · 🆕 added 2026-09-10
+
+> [!TIP]
+> **30-second answer.** Scores = QKᵀ/√d, row-wise softmax (subtract the max for stability), multiply by V. Backward: dV = Aᵀ·dO; dA = dO·Vᵀ; softmax backward dS = A ⊙ (dA − rowsum(dA ⊙ A)); then dQ = dS·K/√d and dK = dSᵀ·Q/√d.
+
+**Key points**
+
+- Masking: set masked scores to −inf (or −1e9) before softmax.
+- Cost O(n²·d) time and O(n²) memory for the attention matrix.
+- Check gradients numerically with finite differences.
+
+**Solution**
+
+```python
+import numpy as np
+
+def softmax(z):
+    z = z - z.max(axis=-1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(axis=-1, keepdims=True)
+
+def attention(Q, K, V, mask=None):
+    d = Q.shape[-1]
+    S = Q @ K.swapaxes(-1, -2) / np.sqrt(d)
+    if mask is not None:
+        S = np.where(mask, S, -1e9)
+    A = softmax(S)
+    return A @ V, A
+
+def attention_backward(dO, Q, K, V, A):
+    d = Q.shape[-1]
+    dV = A.swapaxes(-1, -2) @ dO
+    dA = dO @ V.swapaxes(-1, -2)
+    dS = A * (dA - (dA * A).sum(axis=-1, keepdims=True))
+    dQ = dS @ K / np.sqrt(d)
+    dK = dS.swapaxes(-1, -2) @ Q / np.sqrt(d)
+    return dQ, dK, dV
+```
+
+> [!CAUTION]
+> **Don't say:** Forgetting the max-subtraction or the √d scaling.
+
+---
+
+<a id="lc15"></a>
+
+### LC15. Implement IoU and non-maximum suppression for boxes [x1, y1, x2, y2].
+
+**🔥🔥🔥 Asked constantly** · Junior · Reported: CV FAQ lists · 🆕 added 2026-09-10
+
+> [!TIP]
+> **30-second answer.** IoU: clip the intersection width and height at zero, divide by the sum of areas minus the intersection. NMS: sort by score, keep the best, drop every remaining box with IoU above the threshold, repeat.
+
+**Key points**
+
+- O(n²) worst case; fine for hundreds of boxes.
+- Run per class (or offset boxes by class id).
+- Add a tiny eps to avoid dividing by zero on empty boxes.
+
+**Solution**
+
+```python
+import numpy as np
+
+def iou(box, boxes):
+    x1 = np.maximum(box[0], boxes[:, 0]); y1 = np.maximum(box[1], boxes[:, 1])
+    x2 = np.minimum(box[2], boxes[:, 2]); y2 = np.minimum(box[3], boxes[:, 3])
+    inter = np.clip(x2 - x1, 0, None) * np.clip(y2 - y1, 0, None)
+    area = lambda b: (b[..., 2] - b[..., 0]) * (b[..., 3] - b[..., 1])
+    return inter / (area(box) + area(boxes) - inter + 1e-9)
+
+def nms(boxes, scores, thr=0.5):
+    order = np.argsort(scores)[::-1]
+    keep = []
+    while order.size:
+        i, rest = order[0], order[1:]
+        keep.append(int(i))
+        order = rest[iou(boxes[i], boxes[rest]) <= thr]
+    return keep
+```
+
+> [!CAUTION]
+> **Don't say:** Negative intersections when boxes don't overlap (forgetting to clip).
+
+---
+
+<a id="lc16"></a>
+
+### LC16. Implement k-means clustering.
+
+**🔥🔥🔥 Asked constantly** · Junior · Reported: Top-10 ML question · 🆕 added 2026-09-10
+
+> [!TIP]
+> **30-second answer.** Pick k starting centers, then alternate: assign each point to its nearest center, move each center to the mean of its points. Stop when centers stop moving. Use k-means++ seeding for better starts; handle empty clusters.
+
+**Key points**
+
+- Each iteration O(N·k·D).
+- Converges to a local minimum: run several seeds.
+- Choose k with the elbow method or silhouette score.
+
+**Solution**
+
+```python
+import numpy as np
+
+def kmeans(X, k, iters=100, seed=0):
+    rng = np.random.default_rng(seed)
+    C = X[rng.choice(len(X), k, replace=False)]
+    for _ in range(iters):
+        d = ((X[:, None, :] - C[None, :, :]) ** 2).sum(-1)   # (N, k)
+        labels = d.argmin(axis=1)
+        new_C = np.array([X[labels == j].mean(0) if np.any(labels == j) else C[j]
+                          for j in range(k)])
+        if np.allclose(new_C, C):
+            break
+        C = new_C
+    return C, labels
+```
+
+> [!CAUTION]
+> **Don't say:** No handling of empty clusters or convergence.
+
+---
+
+## Live coding: 🔥🔥 Common
+
+*Regularly asked for robot-learning roles; expect several of these.*
+
+<a id="lc1"></a>
+
+### LC1. Given cumulative episode_ends and chunk size H, return every valid chunk start that stays inside one episode.
+
+**🔥🔥 Common** · Senior
+
+> [!TIP]
+> **30-second answer.** For each episode [start, end), starts run from start to end − H. Episodes shorter than H contribute nothing. Each episode of length L gives max(0, L − H + 1) samples.
+
+**Key points**
+
+- This is hw3's `build_valid_indices`.
+- Test: ends [5, 8, 30], H = 4 → [0, 1, 8 … 26]; the length-3 episode is dropped.
+
+**Solution**
+
+```python
+import numpy as np
+
+def build_valid_indices(episode_ends, H):
+    starts = np.concatenate(([0], episode_ends[:-1]))
+    valid = [np.arange(s, e - H + 1) for s, e in zip(starts, episode_ends) if e - s >= H]
+    return np.concatenate(valid) if valid else np.empty(0, dtype=np.int64)
+```
+
+> [!CAUTION]
+> **Don't say:** Off-by-one at the episode end.
+
+---
+
+<a id="lc2"></a>
+
+### LC2. Implement a fixed-capacity ring buffer: O(1) push, read the last k in order.
+
+**🔥🔥 Common** · Junior · Reported: RL engineer lists
+
+> [!TIP]
+> **30-second answer.** Preallocate an array, keep a write pointer and a size. Push writes at the pointer and wraps with modulo. Read the last k with modular indexing instead of shifting data.
+
+**Key points**
+
+- No reallocation, no Python list growth.
+- A replay buffer is the same idea plus random sampling.
+
+**Solution**
 
 ```python
 import numpy as np
 
 class RingBuffer:
-    def __init__(self, capacity: int, dim: int, dtype=np.float32):
-        self.capacity, self.buf = capacity, np.zeros((capacity, dim), dtype=dtype)
-        self.ptr, self.size = 0, 0
+    def __init__(self, capacity, dim, dtype=np.float32):
+        self.buf = np.zeros((capacity, dim), dtype=dtype)
+        self.cap, self.ptr, self.size = capacity, 0, 0
 
-    def push(self, x: np.ndarray) -> None:
+    def push(self, x):
         self.buf[self.ptr] = x
-        self.ptr = (self.ptr + 1) % self.capacity
-        self.size = min(self.size + 1, self.capacity)
+        self.ptr = (self.ptr + 1) % self.cap
+        self.size = min(self.size + 1, self.cap)
 
-    def last(self, k: int) -> np.ndarray:
+    def last(self, k):
         k = min(k, self.size)
-        idx = (self.ptr - np.arange(k, 0, -1)) % self.capacity
-        return self.buf[idx]
+        return self.buf[(self.ptr - np.arange(k, 0, -1)) % self.cap]
 ```
-O(1) push, no reallocation; `last(k)` uses modular indexing instead of shifting the array.
 
-### LC3. Quaternion normalization and relative rotation
+> [!CAUTION]
+> **Don't say:** Shifting the whole array on every push.
 
-**Prompt:** Given `q_t`, `q_{t+1}` as `(w,x,y,z)`, compute `q_rel = q_{t+1} * conj(q_t)`,
-normalized — matches `_ee_full_delta` in `compute_actions.py`.
+---
+
+<a id="lc3"></a>
+
+### LC3. Compute the relative rotation between two quaternions (w, x, y, z).
+
+**🔥🔥 Common** · Senior
+
+> [!TIP]
+> **30-second answer.** Normalize both, compute q_rel = q_{t+1} ⊗ conj(q_t) with the Hamilton product, and normalize the result. q and −q are the same rotation; pick w ≥ 0 for consistency.
+
+**Key points**
+
+- Order matters: quaternion multiplication doesn't commute.
+- Matches hw3's `_ee_full_delta`.
+
+**Solution**
 
 ```python
 import numpy as np
 
-def normalize_quat(q, eps=1e-8):
-    return q / np.maximum(np.linalg.norm(q, axis=-1, keepdims=True), eps)
+def qnorm(q):  return q / np.maximum(np.linalg.norm(q, axis=-1, keepdims=True), 1e-8)
+def qconj(q):  return q * np.array([1, -1, -1, -1])
 
-def quat_conj(q):
-    w, x, y, z = q[...,0], q[...,1], q[...,2], q[...,3]
-    return np.stack([w, -x, -y, -z], axis=-1)
-
-def quat_mul(q1, q2):
-    w1,x1,y1,z1 = q1[...,0],q1[...,1],q1[...,2],q1[...,3]
-    w2,x2,y2,z2 = q2[...,0],q2[...,1],q2[...,2],q2[...,3]
-    w = w1*w2 - x1*x2 - y1*y2 - z1*z2
-    x = w1*x2 + x1*w2 + y1*z2 - z1*y2
-    y = w1*y2 - x1*z2 + y1*w2 + z1*x2
-    z = w1*z2 + x1*y2 - y1*x2 + z1*w2
-    return np.stack([w, x, y, z], axis=-1)
+def qmul(a, b):
+    w1, x1, y1, z1 = np.moveaxis(a, -1, 0)
+    w2, x2, y2, z2 = np.moveaxis(b, -1, 0)
+    return np.stack([w1*w2 - x1*x2 - y1*y2 - z1*z2,
+                     w1*x2 + x1*w2 + y1*z2 - z1*y2,
+                     w1*y2 - x1*z2 + y1*w2 + z1*x2,
+                     w1*z2 + x1*y2 - y1*x2 + z1*w2], axis=-1)
 
 def relative_rotation(q_t, q_t1):
-    q_t, q_t1 = normalize_quat(q_t), normalize_quat(q_t1)
-    return normalize_quat(quat_mul(q_t1, quat_conj(q_t)))
+    return qnorm(qmul(qnorm(q_t1), qconj(qnorm(q_t))))
 ```
-Normalize inputs to guard against composition/interpolation drift; normalize `q_rel` to guard the
-downstream Euler conversion. `q` and `-q` represent the same rotation — pick the `w>=0` sign for
-consistency.
 
-### LC4. Vectorized (batched-over-envs) GAE
+> [!CAUTION]
+> **Don't say:** Subtracting Euler angles.
 
-**Prompt:** GAE's time recurrence can't fully vectorize. Given `rewards`, `values`, `dones` of
-shape `(T, num_envs)` and `last_val` `(num_envs,)`, compute advantages vectorized over envs —
-matches `hw4_reinforcement_learning/rl/buffers.py`.
+---
+
+<a id="lc4"></a>
+
+### LC4. Compute GAE for (T, num_envs) arrays, vectorized over environments.
+
+**🔥🔥 Common** · Senior
+
+> [!TIP]
+> **30-second answer.** Keep the time loop (each step depends on the next), but do all environments at once inside it: δ = r + γ·V_next·(1 − done) − V, then A = δ + γλ·(1 − done)·A_next.
+
+**Key points**
+
+- Never a nested Python loop over environments.
+- Matches hw4's `buffers.py`.
+
+**Solution**
 
 ```python
 import numpy as np
 
 def compute_gae(rewards, values, dones, last_val, gamma, lam):
-    T, num_envs = rewards.shape
-    advantages = np.zeros((T, num_envs), dtype=np.float32)
-    next_adv, next_val = np.zeros(num_envs, dtype=np.float32), last_val
+    T, E = rewards.shape
+    adv = np.zeros((T, E), dtype=np.float32)
+    next_adv, next_val = np.zeros(E, dtype=np.float32), last_val
     for t in reversed(range(T)):
-        not_done = 1.0 - dones[t]
-        delta = rewards[t] + gamma * next_val * not_done - values[t]
-        next_adv = delta + gamma * lam * next_adv * not_done
-        advantages[t] = next_adv
-        next_val = values[t]
-    return advantages
+        nd = 1.0 - dones[t]
+        delta = rewards[t] + gamma * next_val * nd - values[t]
+        next_adv = delta + gamma * lam * next_adv * nd
+        adv[t], next_val = next_adv, values[t]
+    return adv
 ```
-The time axis stays a sequential loop; every op inside is vectorized across `num_envs` — you never
-write a nested Python loop over environments. Matches `buffers.py`'s
-`delta = r + gamma*next_val*not_terminal - v`, `advantage = delta + gamma*lam*advantage*not_terminal`.
 
-### LC5. Welford's online mean/std
+> [!CAUTION]
+> **Don't say:** Trying to vectorize over time.
 
-**Prompt:** 10M transitions don't fit in RAM like `Normalizer.from_data` assumes. Compute a
-running mean/std in one pass, numerically stably.
+---
+
+<a id="lc5"></a>
+
+### LC5. 10M transitions don't fit in RAM. Compute a running mean and std in one pass, numerically stable.
+
+**🔥🔥 Common** · Senior
+
+> [!TIP]
+> **30-second answer.** Welford's algorithm: update the mean with each new value, and accumulate squared deviations using both the old and new mean. Memory stays O(dim), and it avoids the cancellation of E[x²] − E[x]².
+
+**Key points**
+
+- Accumulate in float64.
+- Batched/parallel version: Chan's merge formula.
+
+**Solution**
 
 ```python
 import numpy as np
 
-class WelfordNormalizer:
+class Welford:
     def __init__(self, dim):
-        self.n, self.mean, self.m2 = 0, np.zeros(dim, np.float64), np.zeros(dim, np.float64)
+        self.n, self.mean, self.m2 = 0, np.zeros(dim), np.zeros(dim)
 
     def update(self, batch):
         for x in batch:
             self.n += 1
-            delta = x - self.mean
-            self.mean += delta / self.n
-            self.m2 += delta * (x - self.mean)
+            d = x - self.mean
+            self.mean += d / self.n
+            self.m2 += d * (x - self.mean)
 
     @property
     def std(self):
         return np.sqrt(self.m2 / max(self.n - 1, 1))
 ```
-Avoids the catastrophic cancellation of `E[x^2]-E[x]^2`, O(dim) memory regardless of stream
-length — the single-pass analogue of `Normalizer.from_data`'s one-shot batched call.
 
-### LC6. ACT-style temporal ensembling across overlapping chunks
+> [!CAUTION]
+> **Don't say:** Computing E[x²] − E[x]² in float32.
 
-**Prompt:** Combine the last `K` predicted action chunks covering the current timestep with
-exponential weights `w_i = exp(-m*i)`, `i=0` oldest — the deployment note's ACT formula.
+---
 
-```python
-import numpy as np
+<a id="lc7"></a>
 
-def temporal_ensemble(candidate_actions: np.ndarray, m: float = 0.01) -> np.ndarray:
-    K = candidate_actions.shape[0]
-    weights = np.exp(-m * np.arange(K))
-    weights /= weights.sum()
-    return (weights[:, None] * candidate_actions).sum(axis=0)
-```
-Smaller `m` weights all `K` predictions more evenly (faster incorporation of new observations);
-larger `m` concentrates weight on `w_0`, i.e. trusts the OLDEST chunk more — matches the note's
-"w_0 on the oldest prediction, smaller m = faster incorporation of new observations." Extra
-inference compute, no retraining; the note flags it can trigger protective stops at high inference
-delay since it averages across possibly different behavioral modes.
+### LC7. Sanitize a raw policy action: NaN check, joint-limit clamp, and a per-step rate limit.
 
-### LC7. Action safety clamp and rate limiter
+**🔥🔥 Common** · Senior
 
-**Prompt:** Sanitize a raw policy action given the previous action, joint limits, and a max
-per-step delta before sending to hardware.
+> [!TIP]
+> **30-second answer.** If anything is non-finite, hold the previous action. Clamp to joint limits first, then limit the change from the previous action. That order keeps the command inside limits and moving at a safe rate.
+
+**Key points**
+
+- Layer 1 of the safety stack, before any CBF filter.
+- A NaN must never reach hardware.
+
+**Solution**
 
 ```python
 import numpy as np
 
-def sanitize_action(raw_action, prev_action, joint_low, joint_high, max_rate):
-    if not np.all(np.isfinite(raw_action)):
-        return prev_action.copy()
-    clamped = np.clip(raw_action, joint_low, joint_high)
-    delta = np.clip(clamped - prev_action, -max_rate, max_rate)
-    return prev_action + delta
+def sanitize(raw, prev, low, high, max_rate):
+    if not np.all(np.isfinite(raw)):
+        return prev.copy()
+    clamped = np.clip(raw, low, high)
+    return prev + np.clip(clamped - prev, -max_rate, max_rate)
 ```
-Layer 1 of the deployment note's safety stack (NaN check, clamp to joint position limits, rate
-limit between consecutive actions), run before any CBF-QP filter — a NaN in a chunk must never
-reach hardware. Order matters: clamping before rate-limiting means an out-of-range raw action gets
-pulled to the joint boundary first, and the rate limit then bounds how fast the commanded position
-can move toward that boundary — clamping after rate-limiting could let a rate-limited-but-still
-out-of-range value slip through and only clamps in the same step, changing the trajectory near
-joint limits.
 
-### LC8. Vectorized Wilson score CI, batched over tasks
+> [!CAUTION]
+> **Don't say:** Letting a NaN through, or no rate limit.
 
-**Prompt:** Given arrays of successes `k` and trials `n` for many tasks, return the Wilson 95% CI
-for each, vectorized — matches the evaluation note's formula.
+---
+
+<a id="lc8"></a>
+
+### LC8. Vectorized Wilson 95% confidence intervals for many tasks at once.
+
+**🔥🔥 Common** · Junior
+
+> [!TIP]
+> **30-second answer.** Apply the Wilson formula elementwise on arrays of successes k and trials n.
+
+**Key points**
+
+- wilson_ci([16, 40], [20, 50]) → lower [0.58, 0.67], upper [0.92, 0.89].
+- This is the per-task gate a nightly eval job runs.
+
+**Solution**
 
 ```python
 import numpy as np
 
 def wilson_ci(k, n, z=1.96):
+    k, n = np.asarray(k, float), np.asarray(n, float)
     p = k / n
-    denom = 1.0 + z**2 / n
-    center = (p + z**2 / (2*n)) / denom
-    half = z * np.sqrt(p*(1-p)/n + z**2/(4*n**2)) / denom
+    denom = 1 + z**2 / n
+    center = (p + z**2 / (2 * n)) / denom
+    half = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / denom
     return center - half, center + half
-
-# wilson_ci([16,40],[20,50]) -> ([0.58,0.67],[0.92,0.89]), matches the note
 ```
-Vectorized across an arbitrary number of tasks/policies — the per-task regression-gate computation
-a nightly eval job would run.
 
-### LC9. Greedy farthest-point coreset selection
+> [!CAUTION]
+> **Don't say:** Using the Wald formula.
 
-**Prompt:** Given `N` embeddings, greedily select `k` maximizing minimum distance to the selected
-set, without an O(N²k) Python double loop.
+---
+
+## Live coding: 🔥 Deep cut
+
+*Role-specific or senior/staff depth. Rarer, but it's what separates strong candidates.*
+
+<a id="lc6"></a>
+
+### LC6. Blend the last K predicted chunks for the current timestep with ACT-style weights w_i = exp(−m·i).
+
+**🔥 Deep cut** · Senior
+
+> [!TIP]
+> **30-second answer.** Stack the K candidate actions for this timestep (i = 0 oldest), build the exponential weights, normalize, and take the weighted sum.
+
+**Key points**
+
+- Larger m trusts the oldest prediction more; smaller m blends evenly.
+- Costs K× inference; can average across modes at high latency.
+
+**Solution**
 
 ```python
 import numpy as np
 
-def farthest_point_coreset(embeddings, k, seed=0):
-    rng = np.random.default_rng(seed)
-    n = embeddings.shape[0]
-    selected = [rng.integers(n)]
-    min_dist = np.full(n, np.inf)
-    for _ in range(k - 1):
-        dist = np.linalg.norm(embeddings - embeddings[selected[-1]], axis=1)
-        min_dist = np.minimum(min_dist, dist)
-        selected.append(int(np.argmax(min_dist)))
-    return np.array(selected)
+def temporal_ensemble(candidates, m=0.01):
+    w = np.exp(-m * np.arange(len(candidates)))
+    w /= w.sum()
+    return (w[:, None] * candidates).sum(axis=0)
 ```
-Each iteration is O(N) vectorized work, giving O(Nk) total instead of an O(N²) all-pairs matrix —
-the practical version of diversity/coverage coreset metrics for data curation.
 
-### LC10. Async producer/consumer with backpressure
+> [!CAUTION]
+> **Don't say:** Forgetting to normalize the weights.
 
-**Prompt:** Sketch an asyncio producer (camera frames) and consumer (inference) linked by a
-bounded queue so a slow consumer applies backpressure.
+---
+
+<a id="lc9"></a>
+
+### LC9. Greedy farthest-point coreset: pick k embeddings that maximize the minimum distance to the chosen set.
+
+**🔥 Deep cut** · Senior
+
+> [!TIP]
+> **30-second answer.** Start from a random point. Keep each point's distance to its nearest chosen point; after each pick, update with the new point's distances and choose the argmax. O(N·k) instead of an O(N²) distance matrix.
+
+**Key points**
+
+- k-center greedy is a 2-approximation.
+- Visual embeddings can drop rare actions; consider state-action embeddings.
+
+**Solution**
+
+```python
+import numpy as np
+
+def farthest_point_coreset(X, k, seed=0):
+    rng = np.random.default_rng(seed)
+    chosen = [int(rng.integers(len(X)))]
+    min_d = np.full(len(X), np.inf)
+    for _ in range(k - 1):
+        min_d = np.minimum(min_d, np.linalg.norm(X - X[chosen[-1]], axis=1))
+        chosen.append(int(np.argmax(min_d)))
+    return np.array(chosen)
+```
+
+> [!CAUTION]
+> **Don't say:** Building the full N×N matrix.
+
+---
+
+<a id="lc10"></a>
+
+### LC10. Sketch an asyncio producer (camera) and consumer (inference) with backpressure.
+
+**🔥 Deep cut** · Senior
+
+> [!TIP]
+> **30-second answer.** Link them with a bounded asyncio.Queue. When inference is slow, the queue fills and `put` blocks the camera coroutine: that's backpressure. An unbounded queue just hides the slowness until memory runs out.
+
+**Key points**
+
+- maxsize = how many frames you tolerate in flight (latency budget).
+- Use a sentinel (None) to stop the consumer.
+
+**Solution**
 
 ```python
 import asyncio
 
-async def capture_frames(queue, num_frames):
-    for i in range(num_frames):
-        frame = await get_camera_frame_async(i)
-        await queue.put(frame)          # blocks if full: backpressure
+async def capture(queue, n):
+    for i in range(n):
+        await queue.put(await get_frame(i))   # blocks when full
     await queue.put(None)
 
-async def run_inference(queue):
-    while True:
-        frame = await queue.get()
-        if frame is None:
-            break
-        action = await infer_async(frame)
-        await apply_action_async(action)
+async def infer(queue):
+    while (frame := await queue.get()) is not None:
+        await apply_action(await run_policy(frame))
 
-async def main(num_frames):
-    queue = asyncio.Queue(maxsize=4)     # bounded -> real backpressure
-    await asyncio.gather(capture_frames(queue, num_frames), run_inference(queue))
+async def main(n):
+    q = asyncio.Queue(maxsize=4)
+    await asyncio.gather(capture(q, n), infer(q))
 ```
-A bounded queue is what makes this backpressure rather than an unbounded buffer hiding a slow
-consumer until memory blows up; `maxsize` should follow the latency budget — how many frames you
-tolerate in flight before capture stalls waiting on inference.
+
+> [!CAUTION]
+> **Don't say:** An unbounded queue.
 
 ---
 
@@ -869,10 +1012,10 @@ tolerate in flight before capture stalls waiting on inference.
 - https://arxiv.org/abs/2607.14488 (CBF-QP safety filter)
 - https://arxiv.org/html/2603.22703 (safe-stoppability envelopes)
 - https://www.jetson-ai-lab.com/tutorials/openpi_on_thor/ and https://nvidia-isaac-gr00t.mintlify.app/deployment/tensorrt (export/deployment, TRT ABI constraints)
-- Local: `hw3_imitation_learning/hw3/dataset.py`, `model.py`, `eval_utils.py`, `teleop_utils.py`,
+- Local: `imitation_learning/hw3/dataset.py`, `model.py`, `eval_utils.py`, `teleop_utils.py`,
   `scripts/compute_actions.py`, `scripts/train.py`, `scripts/dagger_eval.py` (read directly for
-  this note; see also `sim/research_notes/repo_hw3_imitation_learning.md`)
-- Local: `hw4_reinforcement_learning/rl/buffers.py` (GAE recurrence, read directly for LC4)
+  this note; see also `sim/research_notes/repo_imitation_learning.md`)
+- Local: `reinforcement_learning/rl/buffers.py` (GAE recurrence, read directly for LC4)
 - `sim/research_notes/07_evaluation_deployment_mlops.md` (statistics, deployment latency budgets,
   MLOps canary/registry, data infrastructure, production-Python expectations)
 

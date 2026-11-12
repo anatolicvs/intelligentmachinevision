@@ -6,6 +6,8 @@
 
 ## 1. How to use this script
 
+**Where the answers live (updated 2026-09-10).** The question banks in `02_question_bank/` are now plain-language and ordered most-asked first, with the same IDs used below (QB01 Q2, QB07 Case 1, and so on). The full long-form model answers and rubrics are unchanged in `02_question_bank/detailed/`. Start from `02_question_bank/00_most_asked_index.md`, or open `05_interview_field_guide.html` in a browser for flashcards and diagrams.
+
 **Solo, with a timer (first pass, no notes).** Print the agenda table. Start a 60-minute countdown. Read each interviewer line aloud, then answer *aloud* — full sentences, at the pace you would use in the room — before opening any `<details>` block. Do not read the model answer first; the point of the first pass is to discover which answers you can produce under pressure and which you only recognize. Record yourself (phone audio is enough). For the live-coding segment, open `03_coding_exercises/ex09_evaluation_statistics/exercise.py` in an editor with the README closed, and type.
 
 **With a friend playing interviewer (second pass).** Give the friend this file; they read the interviewer lines, follow the branch points ("if the candidate says X, probe with Y"), keep time strictly, and fill in the scoring anchors at the end of each segment without discussing them mid-interview. They do not need robotics background: the branch points and the "what the interviewer is listening for" lines tell them exactly what to probe. Ask them to interrupt you at the stated timestamps even mid-sentence — real panels do.

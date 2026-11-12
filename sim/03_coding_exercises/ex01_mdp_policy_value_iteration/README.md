@@ -395,11 +395,11 @@ problem to the actual job:
 
 ## Course files this exercise mirrors
 
-- `hw4_reinforcement_learning/exercises/ex1_mdp.py` — the `PolicyIteration`
+- `reinforcement_learning/exercises/ex1_mdp.py` — the `PolicyIteration`
   / `ValueIteration` class and method structure (attribute names, method
   signatures, docstrings, and the provided tie-breaking code) is taken
   directly from this file.
-- `hw4_reinforcement_learning/envs/grid_world.py` — `CliffWalkingEnv` is a
+- `reinforcement_learning/envs/grid_world.py` — `CliffWalkingEnv` is a
   self-contained numpy copy of this environment, including the
   `slip_chance` stochastic-transition mechanism.
 - `sim/materials` lecture `L13-Optimal_Control` (digested in

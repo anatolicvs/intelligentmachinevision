@@ -1,7 +1,7 @@
 """
 Reference solution for Exercise 2: DQN core building blocks.
 
-Mirrors the API of hw4_reinforcement_learning/exercises/ex2_dqn.py from the
+Mirrors the API of reinforcement_learning/exercises/ex2_dqn.py from the
 ETH robot-learning course, stripped down to the five pieces that are worth
 testing in isolation: the replay buffer, the Q-network forward pass,
 epsilon-greedy action selection, the vanilla DQN TD target, and the

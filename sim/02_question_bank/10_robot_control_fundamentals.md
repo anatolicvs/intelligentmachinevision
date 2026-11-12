@@ -1,295 +1,483 @@
 # Robot Control Fundamentals
 
-## How interviewers probe this area
+*Simplified and re-ordered by how often each question is asked (updated 2026-09-10). Question numbers are stable IDs: the interview script's references (e.g. "QB01 Q2") still point to the same questions. The full technical answers, with every source, are preserved in [detailed/10_robot_control_fundamentals.md](detailed/10_robot_control_fundamentals.md).*
 
-Control questions rarely stand alone — they filter for systems thinking. Expect an interviewer to open with a textbook ask (derive the Jacobian, write the PID law, explain damped least squares) then pivot to "what happens to the learned policy above this loop if it's 10x slower / noisier / miscalibrated?" This mirrors the JD's "systems-level thinking" pillar and the shape of ETH hw2 (`/data/dust/user/oezkanay/src/ethz-course-2026/hw2_robot_control_mdps`), which chains IK → quintic trajectory → PID → MuJoCo physics → an RL policy at 10 Hz over 500 Hz physics. A strong candidate derives the classical law, states failure modes with numbers (singularities, overshoot, steady-state error), and explains where a learned component should sit relative to it — inner loop model-based, outer loop learned — precisely Agile Robots' own architecture (force-moment sensing + image processing feeding Cartesian impedance control, per the company notes).
+**How interviewers probe this area.** Expect a textbook ask (derive the Jacobian, write the PID law, explain damped least squares), then a pivot: "what happens to the learned policy above this loop if it's slower, noisier, or miscalibrated?" Derive the classical law, give failure modes with numbers, and put learning above a model-based inner loop.
 
----
+**Legend:** 🔥🔥🔥 asked constantly · 🔥🔥 common · 🔥 deep cut · 🆕 added in the 2026-09-10 update. Answer shape: say the answer in one sentence, explain why, put a number on it, name the trade-off. See [00_most_asked_index.md](00_most_asked_index.md) for the cross-topic study order.
 
-### Q1. Derive the manipulator Jacobian and explain why we need it for both control and IK.
+## Study order (most asked first)
 
-**What is being probed:** Whether the candidate understands the joint-space/task-space linear map, not "Jacobian = magic IK matrix."
-
-**Strong answer:** Forward kinematics `x = f(q)` gives end-effector pose from joints `q ∈ R^n`. Differentiating, `ẋ = J(q)q̇`, `J = ∂f/∂q ∈ R^{6×n}` — top three rows map to linear velocity, bottom three to angular. This is exactly what MuJoCo's `mj_jacSite` returns as `jacp`/`jacr`, stacked in hw2's `ik_track` as `J = np.vstack([jacp, jacr])` (`exercises/ex1.py`).
-
-Two uses follow from one object. First, differential IK: `f` is nonlinear and rarely invertible in closed form for redundant arms, so we linearize and solve `qdot ≈ J⁺(x_target − x)`, then integrate. Second, force mapping via virtual work: `τ = J(q)ᵀF` — exactly the term in Agile's Cartesian impedance law `τ = Jᵀ[K(x_d−x) − Dẋ] + g(q) + C(q,q̇)q̇`, converting a task-space spring-damper force into joint torques. Same matrix bridges "where do my joints go" and "what torque do I apply to feel a force," which is why torque sensing and Cartesian control are architecturally coupled in a DLR/Franka-style arm.
-
-**Follow-ups:**
-- *Is J square?* Only for a 6-DoF non-redundant arm; a 7-DoF arm (Diana 7, FR3) has a 6×7 J with a 1-D null space. hw2's SO-101/SO-100 arm is not an example of this — it has 5 arm joints plus a 1-DoF gripper (`so_arm100_torque.xml`: Rotation, Pitch, Elbow, Wrist_Pitch, Wrist_Roll, Jaw; `action_space = Box(shape=(6,))` in `so100_tracking_env.py`), so its arm Jacobian is 6×5 — non-redundant, no null space.
-- *Geometric vs analytical Jacobian?* Geometric maps to angular velocity directly; analytical maps to the derivative of a specific orientation parameterization (Euler angles), introducing representation singularities.
-
-**Red flags:** Can't state J's dimensions; confuses J with the mass matrix; can't derive `τ = Jᵀ F` when asked how force control relates to IK's matrix.
-
-**Teach yourself:** `ẋ = J(q)q̇` is J's definition as the local linearization of `f`. Its rank determines instantaneously reachable directions — rank-deficiency is a singularity (Q2). Virtual work: `τᵀq̇ = Fᵀẋ = FᵀJq̇` for all `q̇` ⟹ `τ = Jᵀ F`.
-
-**Difficulty:** junior/senior boundary.
-
----
-
-### Q2. Walk me through damped least squares IK — what problem does the damping term actually solve?
-
-**What is being probed:** hw2 exercise 1's centerpiece; whether the candidate understands *why* the plain pseudoinverse fails, not just recites the formula.
-
-**Strong answer:** Plain numerical IK: `qdot = J⁺·err`, `J⁺ = Jᵀ(JJᵀ)⁻¹`. Near a singular configuration `JJᵀ` becomes ill-conditioned (smallest singular value → 0) and `J⁺` blows up — a tiny task error yields a huge joint-velocity command. DLS (Levenberg–Marquardt) regularizes: `min_qdot ||J·qdot − err||² + λ²||qdot||²`, closed form `qdot = Jᵀ(JJᵀ + λ²I)⁻¹·err`. `λ²I` keeps the solve invertible at rank deficiency, trading exact tracking for boundedness.
-
-hw2's `ik_track` implements this: forward kinematics via `mj_kinematics`, `err_pos = target − site.xpos`, break at `‖err_pos‖<1e-3`, `J` from `mj_jacSite`, solve `(JJᵀ + damping·I)x = weighted_err` via `np.linalg.solve` (not `inv` — more stable and cheaper, especially exactly where near-singular `J` needs it most), `qdot = Jᵀx`, clipped to `[-2,2]`, integrated `qpos += qdot·dt`.
-
-Systems consequence: any teleop or Cartesian-action policy routed through DLS IK inherits this damping bias as a small, configuration-dependent tracking-error floor — relevant when setting success-rate tolerances for downstream evaluation.
-
-**Follow-ups:**
-- *λ too large/small?* Too large → sluggish, biased even far from singularities; too small → reverts to unstable pseudoinverse near them.
-- *Name a singularity for a 6-DoF arm.* Wrist (axes 4,6 aligned), shoulder (wrist center over shoulder axis), elbow fully extended.
-
-**Red flags:** "I add a small number to the diagonal" with no link to `JJᵀ` conditioning; doesn't know what a kinematic singularity physically is; suggests more iterations to fix divergence near a singularity.
-
-**Teach yourself:** SVD view: `J=UΣVᵀ`, `J⁺=VΣ⁺Uᵀ`, `Σ⁺_{ii}=1/σ_i → ∞` as `σ_i→0`. DLS instead uses `σ_i/(σ_i²+λ²)`, bounded by `1/(2λ)` — the whole trick in one line.
-
-**Difficulty:** senior.
+| How often | Question | Level |
+|---|---|---|
+| 🔥🔥🔥 | [Q1. What is the manipulator Jacobian, and why do you need it for both IK and force control?](#q1) | Junior |
+| 🔥🔥🔥 | [Q2. How does damped least squares IK work, and what does the damping term solve?](#q2) | Senior |
+| 🔥🔥🔥 | [Q7. Explain PID control. What happens as you keep increasing Kp? What do Kd and Ki add?](#q7) | Junior |
+| 🔥🔥🔥 | [Q10. Explain Cartesian impedance control and hybrid force/position control. Why do they matter for precision assembly?](#q10) | Senior |
+| 🔥🔥🔥 | [Q14. What safety limits does a robot control stack need, and where do they live?](#q14) | Senior |
+| 🔥🔥 | [Q3. Analytical vs numerical IK: what's the trade-off?](#q3) | Junior |
+| 🔥🔥 | [Q6. Why use quintic time-scaling instead of linear interpolation between waypoints?](#q6) | Junior |
+| 🔥🔥 | [Q8. How does Kd reduce the overshoot a high Kp causes?](#q8) | Junior |
+| 🔥🔥 | [Q9. When do you need a non-zero Ki, and what is integral windup?](#q9) | Junior |
+| 🔥🔥 | [Q11. Position control vs torque control, and how does that interact with control frequency?](#q11) | Senior |
+| 🔥🔥 | [Q12. Why express observations in the robot base frame, and how do you transform rotations correctly?](#q12) | Senior |
+| 🔥🔥 | [Q13. MPC vs a learned policy: when would you use which, and how would you combine them?](#q13) | Senior |
+| 🔥🔥 | [Q15. A motor gets swapped for an uncalibrated one. What breaks, and what do you do?](#q15) | Senior |
+| 🔥🔥 | [Q16. How do motion planners work? A* vs RRT vs trajectory optimization?](#q16) | Junior |
+| 🔥🔥 | [Q17. What is ROS 2, and how have you used it?](#q17) | Junior |
+| 🔥 | [Q4. What does hw2's simple IK solver miss compared to a production solver?](#q4) | Senior |
+| 🔥 | [Q5. If you widen the target trajectory or increase IK's step size dt, what breaks?](#q5) | Junior |
 
 ---
 
-### Q3. Analytical vs. numerical IK — what's the trade-off?
+## 🔥🔥🔥 Asked constantly
 
-**What is being probed:** hw2 ex.1 theoretical Q3 verbatim — reasoning about a design choice, not reciting pros/cons.
+*Shows up in most robotics/ML loops or was reported verbatim at robot-learning companies.*
 
-**Strong answer:** Analytical IK (e.g. Pieper's solution for a spherical-wrist 6-DoF arm) computes *all* solutions algebraically, in constant time, no local minima. Cost: arm-specific, needs re-derivation per kinematic structure, and doesn't generalize cleanly to redundant (7+ DoF) arms without an explicit null-space rule.
+<a id="q1"></a>
 
-Numerical IK (DLS, as in hw2) is general — works for any URDF/MJCF chain, handles redundancy and multiple objectives (position + orientation + collision, as weighted/prioritized terms) naturally. Cost: iterative, no convergence guarantee, can hit local minima or fail near singularities or unreachable targets, slower per query.
+### Q1. What is the manipulator Jacobian, and why do you need it for both IK and force control?
 
-For a data pipeline: high-throughput procedural generation (real-to-sim-to-real) favors a one-time analytical investment since you'll call it millions of times; multi-embodiment prototyping or orientation+collision needs favors a numerical solver (`mink`, `pinocchio`, both in the hw2 README). Production teams often ship both — analytical on the hot path, numerical as fallback.
+**🔥🔥🔥 Asked constantly** · Junior · Reported: Robotics FAQ lists
 
-**Follow-ups:**
-- *7-DoF arm change the pick?* Redundancy favors numerical solvers — the null-space projector `(I−J⁺J)` gives a natural secondary-objective handle without re-deriving geometry.
+> [!TIP]
+> **30-second answer.** The Jacobian J(q) maps joint velocities to end-effector velocity: ẋ = J·q̇. For IK you invert that relationship to find joint moves that reduce a task-space error. Transposed, it maps a desired end-effector force to joint torques: τ = Jᵀ·F. One matrix connects "where do my joints go" and "what torque makes me feel this force".
 
-**Red flags:** "Numerical IK is just worse" with no redundancy/generality trade-off named.
+> [!NOTE]
+> **Picture it.** A gear table: how much each joint's turn moves the hand, and in reverse, how hard each joint must push to press with the hand.
 
-**Teach yourself:** Analytical solves `f(q)=x_target` symbolically via arm-specific geometry. Numerical linearizes and iterates: `q_{k+1}=q_k+J⁺(q_k)(x_target−f(q_k))·dt`.
+**Key points**
 
-**Difficulty:** junior/senior.
+- 6×n: top rows linear velocity, bottom rows angular.
+- 7-DoF arm (Diana 7, FR3): 6×7, one-dimensional null space.
+- τ = JᵀF follows from virtual work: τᵀq̇ = Fᵀẋ.
+- Rank drop = singularity.
 
----
+**Formula**
 
-### Q4. What are the limits of hw2's simple IK solver versus a state-of-the-art one?
+```text
+ẋ = J(q)·q̇      τ = J(q)ᵀ·F
+```
 
-**What is being probed:** hw2 ex.1 theoretical Q4 — can the candidate audit their own code against production tooling?
-
-**Strong answer:** hw2's `ik_track` (1) ignores orientation entirely — weighted error is `[pos_gain·err_pos, 0]`; (2) has no joint-limit awareness — `qpos` integrates freely, only `qdot` is clipped in velocity space, so it can reach infeasible or self-colliding configurations; a real solver enforces limits as QP inequality constraints; (3) has no collision avoidance; (4) resolves redundancy implicitly rather than via explicit secondary objectives (e.g. elbow clearance, the reason for the 7th DoF); (5) cold-starts every call rather than warm-starting from the previous solution, so it needs up to 2000 iterations instead of 1–2.
-
-Systems consequence: if this class of solver is used to generate IK-derived joint-space demonstrations from Cartesian keypoints (e.g. retargeted human trajectories), undetected joint-limit violations or self-collisions silently degrade downstream training data — the "what breaks in the data we generate" question this role should proactively ask.
-
-**Follow-ups:**
-- *Add orientation tracking?* Compute a rotation error (quaternion log map, or skew-symmetric part of `R_d Rᵀ`), stack into the 6-D weighted error with `rot_gain` — currently zeroed in hw2's TODO.
-- *Add joint limits?* Clip `qpos` post-integration (crude), or pose the DLS step as a box-constrained QP.
-
-**Red flags:** Claims hw2's solver "already does everything real solvers do."
-
-**Teach yourself:** Production task-space IK is typically a per-tick QP: `min ‖Jqdot−err‖² + reg` s.t. position/velocity/torque limits and collision constraints — DLS is the unconstrained special case.
-
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** Can't state J's dimensions or derive τ = JᵀF.
 
 ---
 
-### Q5. Widening the Lemniscate keypoints, or changing IK's `dt` — what breaks?
+<a id="q2"></a>
 
-**What is being probed:** hw2 ex.1 theoretical Q1–2 combined; connects a data-generation parameter to a specific control failure mode.
+### Q2. How does damped least squares IK work, and what does the damping term solve?
 
-**Strong answer:** Increasing scale `a` increases required reach: the target may leave the reachable workspace (no solution — hits `max_iters`, prints the warning), or approach the workspace boundary near full extension — an elbow/wrist singularity, where `J` is near rank-deficient and, without well-tuned damping, DLS either destabilizes or stalls within budget.
+**🔥🔥🔥 Asked constantly** · Senior · Reported: Robotics FAQ lists
 
-`dt` sets the integration step size for `qpos += qdot·dt` (this solver only teleports `qpos`, no physics stepped, per the README). Larger `dt` converges faster when the local linearization holds but risks overshoot — since `J` is only a local linear approximation, a large step can exit its valid region, causing oscillation especially near the lemniscate's high-curvature self-crossing. Smaller `dt` is always locally stable but may not converge within `max_iters` for large initial errors — a direct learning-rate analogy, since DLS iteration is structurally a Gauss-Newton step.
+> [!TIP]
+> **30-second answer.** Near a singularity JJᵀ is almost non-invertible, so the plain pseudoinverse turns a tiny error into huge joint velocities. Damped least squares adds λ²I before inverting, which trades a little tracking accuracy for bounded, safe joint motion everywhere.
 
-**Follow-ups:**
-- *Detect unreachable vs. slow-to-converge?* Track error norm across iterations; a plateau above threshold near `max_iters` (rather than monotone decrease) signals unreachable/singular.
+> [!NOTE]
+> **Picture it.** Power steering with a limiter: near the extreme, it refuses to spin the wheel wildly for a tiny correction.
 
-**Red flags:** "It just gets slower" with no workspace-boundary/singularity/linearization-validity explanation.
+**Key points**
 
-**Teach yourself:** DLS IK is Gauss-Newton on `min_q ‖f(q)−x_target‖²`; `dt` is the step size on `qpos += qdot·dt`. Too large overshoots the linear model's valid region; too small under-converges within budget — same as a learning-rate trade-off.
+- SVD view: gain becomes σ/(σ² + λ²), capped at 1/(2λ).
+- Solve the linear system with `np.linalg.solve`, don't invert.
+- λ too big: sluggish everywhere; too small: unstable near singularities.
+- Singularities: wrist axes aligned, elbow fully stretched, wrist over shoulder.
 
-**Difficulty:** junior.
+**Formula**
 
----
+```text
+q̇ = Jᵀ(JJᵀ + λ²I)⁻¹·e
+```
 
-### Q6. Explain quintic time-scaling — why not just linearly interpolate waypoints?
-
-**What is being probed:** hw2 ex.2's core implementation; understanding *why* smoothness matters physically.
-
-**Strong answer:** Linear interpolation is position-continuous but has *discontinuous velocity* at segment boundaries — an instantaneous jump from zero to constant velocity, impossible for a real actuator and a source of vibration/torque spikes under torque control. Quintic (5th-order) time scaling imposes six boundary conditions — `s(0)=0, s(1)=1, ṡ(0)=ṡ(1)=0, s̈(0)=s̈(1)=0` — solved by a degree-5 polynomial, `s(τ)=10τ³−15τ⁴+6τ⁵` for `τ∈[0,1]`: an S-curve at rest (zero velocity and acceleration) at both endpoints.
-
-hw2's `generate_quintic_spline_waypoints(start, end, num_points)` (`exercises/ex2.py`) samples `num_points` linear `s∈[0,1]`, maps each through the polynomial to `f_s`, and interpolates `start + (end−start)*f_s`. Fed through IK then PID, this produces a smoother commanded trajectory than linear interpolation, directly cutting torque spikes at PID's D-term, since D amplifies any velocity discontinuity in the reference.
-
-**Follow-ups:**
-- *Want continuous jerk too?* Use a 7th-order polynomial with jerk boundary conditions — common for human-comfort/cobot trajectories.
-- *Use this for a reactive controller?* No — it's offline waypoint shaping for a known start/goal; dynamic/contact settings need online replanning or MPC-style receding horizon instead.
-
-**Red flags:** Can't explain why velocity/acceleration boundary conditions matter physically (jerk, vibration, actuator saturation).
-
-**Teach yourself:** Solving the six boundary conditions for `s(τ)=a₀+…+a₅τ⁵` gives `s(τ)=10τ³−15τ⁴+6τ⁵`; `ṡ(τ)=30τ²(1−τ)²` is a bell curve peaking at `τ=0.5`, confirming zero endpoint velocity.
-
-**Difficulty:** junior/senior.
+> [!CAUTION]
+> **Don't say:** "Add a small number to the diagonal" with no link to conditioning.
 
 ---
 
-### Q7. Keep increasing Kp — what happens and why?
+<a id="q7"></a>
 
-**What is being probed:** hw2 ex.2 theoretical Q1 — fundamental gain intuition.
+### Q7. Explain PID control. What happens as you keep increasing Kp? What do Kd and Ki add?
 
-**Strong answer:** `u_P=Kp·e` — higher `Kp` gives faster response and lower steady-state error under a static load. But the closed-loop natural frequency rises while the damping ratio (for fixed physical damping) falls: the system starts to overshoot, then oscillate with sustained or growing amplitude, and eventually a discrete-time loop can go unstable — especially relevant when `data.ctrl[:]` is applied directly as torque every physics step, as in hw2's torque-actuated MJCF. Physically: a small error produces enough torque to fling the joint past the target, and correcting that overshoot flings it back the other way.
+**🔥🔥🔥 Asked constantly** · Junior · Reported: Robotics FAQ lists
 
-hw2's tuned defaults (`Kp=150, Ki=0, Kd=0.01`) balance responsive tracking against the SO-101's inertia/gravity load without inducing oscillation, given the small damping present. The systems point: if a learned policy outputs joint-position targets tracked by PID underneath, `Kp/Kd` sets the effective "reachability" of commanded positions and directly shapes the sim-to-real gap — PD/impedance gain mismatch is one of the explicit domain-randomization ranges in the sim2real notes.
+> [!TIP]
+> **30-second answer.** PID computes the command from the error (P), its accumulated sum (I), and its rate of change (D). Raising Kp makes the response faster with less steady-state error, but lowers damping, so it overshoots, oscillates, and eventually goes unstable. Kd adds braking to restore damping but amplifies sensor noise. Ki removes a persistent offset (like gravity) but adds lag and windup.
 
-**Follow-ups:**
-- *P-only control with a gravity load?* Nonzero steady-state error — `u=Kp·e` needs `e≠0` at equilibrium to counter a constant disturbance, absent explicit gravity compensation.
-- *Diagnose "Kp too high" from a tracking-error plot?* Growing/sustained oscillation around setpoint, or fast rise time with overshoot before settling.
+> [!NOTE]
+> **Picture it.** Steering a boat: P turns toward the target, D eases off as you swing in, I corrects for a steady current pushing you sideways.
 
-**Red flags:** "Higher Kp is always better" with no overshoot/instability mention.
+**Key points**
 
-**Teach yourself:** For `m ẍ + b ẋ = u`, PD control gives `m ẍ + (b+Kd) ẋ + Kp x = Kp x_d` — `ω_n=√(Kp/m)`, `ζ=(b+Kd)/(2√(Kp·m))`. Raising `Kp` alone raises `ω_n` but lowers `ζ` unless `Kd` compensates.
+- Closed-loop (feedback) vs open-loop: feedback corrects disturbances, open-loop just plays commands.
+- Tuning order: Kp for speed, then Kd to remove ringing, then Ki only if there's a persistent offset.
+- hw2 defaults: Kp = 150, Ki = 0, Kd = 0.01.
 
-**Difficulty:** junior.
+**Formula**
 
----
+```text
+u = Kp·e + Ki·∫e dt + Kd·ė      ω_n = √(Kp/m),  ζ = (b + Kd)/(2√(Kp·m))
+```
 
-### Q8. How does Kd mitigate the overshoot from a high Kp?
+> [!CAUTION]
+> **Don't say:** "Higher Kp is always better" or "always use all three terms".
 
-**What is being probed:** hw2 ex.2 theoretical Q2 — the P/D interaction, not each term in isolation.
+![Two nested loops: learned outer, model-based inner](diagrams/loops.svg)
 
-**Strong answer:** `u_D=Kd·ė` (hw2: discrete `(e_t−e_{t-1})/timestep`) adds torque proportional to how fast error is *changing*. As the arm approaches under high `Kp`, error shrinks fast (large negative `ė`), so D produces a braking torque before P's restoring torque causes overshoot. From Q7's model, `Kd` directly raises the effective damping (`ζ∝(b+Kd)`), restoring a well-damped response.
-
-Trade-off: `Kd` differentiates a possibly noisy error signal, so too-high `Kd` injects high-frequency noise into torque — why hw2's default `Kd=0.01` is tiny relative to `Kp=150` (mostly trimming residual overshoot, not doing heavy lifting). Standard tuning order: set `Kp` for responsiveness first, then add just enough `Kd` to remove ringing without amplifying noise into torque chatter — the same order applies to a Cartesian impedance controller's `(K,D)` pair.
-
-**Follow-ups:**
-- *Noisy error signal (e.g. vision-based pose)?* Low-pass filter `ė`, or use a direct velocity sensor instead of finite-differencing.
-- *Same physical quantity as impedance damping D?* Conceptually yes — both add velocity-proportional restoring force; `Kd` in joint space, `D` in task space via `JᵀDẋ`.
-
-**Red flags:** "Kd just slows the response" with no noise-amplification caveat.
-
-**Teach yourself:** Critical damping (`ζ=1`, fastest, no overshoot): `Kd = 2√(Kp·m) − b`. A starting point; real tuning also accounts for noise, saturation, and discretization the continuous formula ignores.
-
-**Difficulty:** junior.
+*The learned policy updates targets slowly from camera images. The impedance/PID controller closes a fast loop on joint angles and torques every millisecond, so disturbances between policy updates are handled, and safety doesn't depend on the network.*
 
 ---
 
-### Q9. When do you actually need non-zero Ki?
+<a id="q10"></a>
 
-**What is being probed:** hw2 ex.2 theoretical Q3 — *when*, not "always use all three terms."
+### Q10. Explain Cartesian impedance control and hybrid force/position control. Why do they matter for precision assembly?
 
-**Strong answer:** `Ki` is needed for a persistent disturbance P/D can't fully cancel, leaving steady-state error. Canonical case: gravity — without compensation, holding position against gravity needs nonzero torque, but `u=Kp·e=0` at `e=0`, so the arm settles at a small permanent offset that produces just enough P-torque to counter gravity. `u_I=Ki·Σe·dt` accumulates any persistent error until it alone supplies the needed torque, at which point the integral stops growing (equilibrium).
+**🔥🔥🔥 Asked constantly** · Senior
 
-hw2 defaults `Ki=0` because the residual steady-state error is apparently small enough given `Kp=150` and the ~5e-3 tracking tolerance, and because integral action has costs: added phase lag that can destabilize a marginal loop, and *integral windup* — if the arm is blocked/saturated, the accumulator grows unbounded, causing large overshoot once unblocked, absent anti-windup clamping. Turn `Ki` on for a known persistent bias: holding a heavy payload against gravity, Coulomb-friction offset, or an assembly task requiring zero-drift dwell at a target.
+> [!TIP]
+> **30-second answer.** Impedance control makes the arm act like a programmable spring-damper around a target pose. Stiff along the insertion axis so it pushes in, soft sideways so the peg slides into the hole. Hybrid control position-controls some directions and force-controls others. Vision gets to ~0.5-1 mm; assembly needs 0.01-0.1 mm; compliant contact closes that gap.
 
-**Follow-ups:**
-- *Integral windup, and the fix?* Accumulator grows unbounded while output is saturated, causing post-saturation overshoot; fix with clamping, back-calculation, or conditional integration.
-- *Ki equivalent to gravity compensation g(q)?* No — `g(q)` feedforward cancels the known analytic torque directly, no error needed; `Ki` is reactive and model-free, nulling *any* persistent disturbance.
+> [!NOTE]
+> **Picture it.** Threading a key: you push forward firmly but let your wrist wiggle until it finds the slot.
 
-**Red flags:** "Always use nonzero Ki"; doesn't know what windup is.
+**Key points**
 
-**Teach yourself:** At steady state `ė=0`; with a constant load `τ_load`, equilibrium needs `Kp·e_ss + Ki·∫e = τ_load`. With `Ki=0`, `e_ss=τ_load/Kp` persists forever; with `Ki>0`, the integral eventually supplies `τ_load` alone, letting `e_ss→0`.
+- External torque τ_ext = τ_measured − τ_model feeds collision detection at 1 kHz.
+- Impedance: position error → force. Admittance: force → position (for stiff, high-gear robots).
+- Architecture: learned policy at 10-50 Hz commands targets/stiffness; impedance loop at 1 kHz below it.
 
-**Difficulty:** junior/senior.
+**Formula**
 
----
+```text
+τ = Jᵀ[ K(x_d − x) − D·ẋ ] + g(q) + C(q, q̇)q̇
+```
 
-### Q10. Explain Cartesian impedance control and hybrid force/position control — why do they matter for precision assembly?
-
-**What is being probed:** The most job-relevant question here — connects classical control to Agile Robots' core pitch (force-moment sensing + image processing).
-
-**Strong answer:** Vision localizes parts to ~0.5–1 mm; precision assembly (connectors, bearings, PCB components) needs 0.01–0.1 mm — a gap closed *by contact*, not better cameras. Joint-torque sensors let the robot estimate the external wrench and comply rather than fight it, turning contact into an alignment resource. Cartesian impedance control: `τ = Jᵀ[K(x_d−x) − Dẋ] + g(q) + C(q,q̇)q̇` — the arm behaves like a programmable spring-damper in task space, `K` set anisotropically (stiff along the insertion axis so the peg makes progress, soft laterally so it "finds" the hole under pose or CAD-tolerance error). `g(q)` and `C(q,q̇)q̇` (gravity/Coriolis compensation) keep the law exact rather than dynamics-biased.
-
-Hybrid force/position control splits task-space directions via selection matrix `S`: position-control laterally, force-control the insertion push to a target contact force (~0.5 N closed-loop accuracy — enough to feel a connector snap). `τ_ext = τ_measured − τ_model` (or a momentum observer) doubles as force-control feedback and 1 kHz collision detection.
-
-For a learning pipeline this is architectural: force is a first-class input modality and label (log 1 kHz wrench alongside images/actions; condition policies on wrench history; include force limits in evaluation, not just success rate). It also fixes where learning belongs: keep the impedance/force loop model-based at kHz for safety and precision; put learned components above it commanding pose/wrench targets or gain schedules at 10–50 Hz — the CAJun-style layering in the sim2real notes.
-
-**Follow-ups:**
-- *Impedance vs. admittance?* Impedance: position error → force output (robot "feels" like a spring). Admittance: force error → position/velocity output — inverted causality, preferred on stiff/high-gear-ratio robots where torque control is imprecise; impedance is natural on direct-drive/torque-sensed arms.
-- *Why a 7th DoF here?* 1-D null space, `q̇=J⁺ẋ+(I−J⁺J)q̇₀`, keeps the elbow clear of fixtures without disturbing task-space impedance behavior.
-
-**Red flags:** Confuses impedance control with pure force control; can't explain why vision alone is insufficient for tight tolerances; omits gravity/Coriolis terms.
-
-**Teach yourself:** Impedance control renders a virtual mechanical impedance `Z(s)=M_d s²+Ds+K` between commanded and actual task-space trajectory — the closed loop behaves like a mass-spring-damper around `x_d`.
-
-**Difficulty:** senior/staff.
+> [!CAUTION]
+> **Don't say:** Confusing impedance control with pure force control, or not explaining why vision isn't enough.
 
 ---
 
-### Q11. Position control vs. torque control — how does that interact with control frequency in a deployment pipeline?
-
-**What is being probed:** hw2's two MJCF variants (`so100_pos_ctrl.xml` vs. `so100_torque_ctrl.xml`) and the exercise-3 frequency stack.
-
-**Strong answer:** Position control: a low-level actuator or PD servo closes an inner loop converting a commanded position to torque via its own internal gains — the higher-level policy just says "go here." Torque control: the higher-level loop is fully responsible for the commanded torque itself (hw2's `ik_track` pipeline writes explicit PID output to `data.ctrl[:]`) — full control authority, needed for impedance/force control, but full stability burden too.
-
-hw2 ex.3 makes the frequency stack explicit: policy predicts a normalized action at **10 Hz**; env converts to joint-position targets; MuJoCo steps physics at **500 Hz** with `ctrl_decimation=50` — the target is held while physics steps 50 times before a new action. This mirrors real hardware: a high-level (learned or planned) policy runs slow because it's compute/perception-bound (10–50 Hz typical for a VLA; ~1.5 s per action-chunk denoise on Jetson AGX Thor), while a low-level position/impedance controller runs fast (100 Hz–1 kHz) to reject disturbances between updates. Consequence: whatever the high-level policy outputs must stay valid across the decimation window — `H·Δt ≥ T_inf` for chunked-action policies, else the low-level loop stalls on a stale target.
-
-**Follow-ups:**
-- *Why not run the policy at 500 Hz too?* Compute cost, no benefit if task dynamics don't require faster reaction — decimation lets the policy reason at task timescale while safety lives below it.
-- *`ctrl_decimation` too high?* Held setpoint goes stale relative to fast dynamics (contact transients), causing overshoot or instability.
-
-**Red flags:** Conflates torque control with "no feedback control" (opposite — the higher level owns the feedback law entirely); can't state the 10 Hz/500 Hz/decimation-50 numbers.
-
-**Teach yourself:** Decimation `= f_sim/f_policy`; hw2: `500/10=50`. General pattern: fast model-based inner loop (kHz, safety-critical) holds a fixed setpoint for `decimation` steps between slower outer-loop updates.
-
-**Difficulty:** senior.
-
----
-
-### Q12. Why base-frame observations instead of raw world-frame states, and how do you handle the rotation transform correctly?
-
-**What is being probed:** hw2 ex.3's `get_obs`; policy generalization via frame invariance plus quaternion mechanics.
-
-**Strong answer:** MuJoCo exposes state in the world frame, but a policy trained on raw world coordinates implicitly memorizes one absolute base placement — it won't generalize to a different mount, cell layout, or randomized base pose. Expressing observations relative to the base frame (`ee_pos_base`, `ee_quat_base`, `target_pos_base`) makes the policy invariant to the robot's world placement: the same relative geometry produces the same observation regardless of where the cell places the arm — essential for multi-station deployment and sim-to-real transfer.
-
-Concretely: `pos_base = R_base_w^T(pos_w − base_pos_w)`; for orientation, `quat_base = quat_conjugate(base_quat_w) ⊗ quat_ee_w` (hw2's `quat_mul`/`quat_conjugate` in `scripts/utils.py`), then renormalize (`quat_normalize`) — floating-point composition drifts off the unit-norm manifold. `rot_mat_to_quat` (via `mju_mat2Quat`) converts sim rotation matrices for this composition. Quaternion multiplication is non-commutative — `q_base⁻¹⊗q_ee` and `q_ee⊗q_base⁻¹` give different, generally wrong, results, a classic bug.
-
-**Follow-ups:**
-- *Why quaternions over Euler angles or a rotation matrix?* Continuous, non-singular (no gimbal lock) and more compact than a 9-element matrix, at the cost of periodic renormalization and the `q ≡ −q` double cover.
-- *What else goes in the base frame for a multi-embodiment fleet?* Any Cartesian velocity, wrench, or camera-derived pose — joint velocities/torques are already frame-agnostic.
-
-**Red flags:** Doesn't know quaternion multiplication is non-commutative; forgets renormalization; treats base-frame observations as an arbitrary detail rather than a deliberate invariance choice.
-
-**Teach yourself:** Unit quaternion `q=(w,x,y,z)` represents a rotation; composition is the Hamilton product `q_1⊗q_2` (non-commutative); `q^{-1}=q^*=(w,-x,-y,-z)` inverts it. `q_ee_base = q_base_w^{-1} ⊗ q_ee_w`; `p_base = R(q_base_w)^T(p_w−p_base_w)`.
-
-**Difficulty:** senior.
-
----
-
-### Q13. MPC vs. a learned policy — when would you use which, and how would you combine them?
-
-**What is being probed:** CMU L13's central topic; the classical-control-vs-learning trade-off with numbers, not platitudes.
-
-**Strong answer:** MPC solves an `H`-step (`H≪T`) trajectory-optimization problem from the current measured state every tick — minimize stage costs plus terminal cost-to-go `V(x_{t+H})` subject to dynamics and constraints — executes only `u*_{t|t}`, and re-solves at `t+1`. This turns an open-loop plan into closed-loop feedback: model error or disturbance in the executed step is corrected at the next solve, bounding error accumulation to one step. MPC gives checkable behavior and native hard-constraint handling, and needs no training data; its weakness is needing an accurate model, and being too slow for high-dimensional, contact-rich, non-differentiable dynamics unless sampling-based (MPPI/CEM — L13 cites 8192 samples, `H=40`, ~80 Hz on a laptop GTX 1660 Ti).
-
-Learned policies (IL/VLA, RL) excel where MPC struggles — implicit capture of hard-to-model dynamics from data, single-forward-pass inference — but behavior is only as good as training coverage and safety isn't guaranteed beyond what training data/reward encoded.
-
-The systems answer, matching Agile Robots' architecture per the notes: layer them. Innermost loop model-based (Cartesian impedance, or short-horizon MPC, closed on F/T sensing at kHz) for safety/precision; learned component above it commanding pose/wrench targets or gain schedules at 10–50 Hz. A better terminal `V` — potentially a learned value function, e.g. from hw4's DQN/SAC — lets MPC use a shorter, cheaper horizon: a direct link between learning-role outputs and classical-control compute budget.
-
-**Follow-ups:**
-- *Concrete instance of RL on a model-based low level?* CAJun — centroidal RL plus QP-based MPC for ground reaction forces; ~20 min training, little DR needed, because the model-based low level absorbs sim-to-real gap.
-- *Would you deploy end-to-end torque policies for assembly?* Treat as a research bet, not the production baseline — the low-level controller should enforce force limits regardless of network output.
-- *Complexity of dense QP vs. LQR/iLQR vs. sampling MPC as horizon/state grow?* Dense QP: roughly cubic in `T` and `dim([x;u])`. LQR/iLQR/DDP (DP-structured): linear in `T`, cubic in `(n+m)`, no easy constraints. Sampling MPC: `O(N·H)` model evals, GPU-parallel, constraint/differentiability-agnostic, but sample complexity grows with `m·H`.
-
-**Red flags:** Presents MPC and learned policies as mutually exclusive; can't explain why executing only the first MPC action matters; doesn't know what a terminal cost-to-go is.
-
-**Teach yourself:** `min_{u_{t:t+H-1}} Σ c(x,u) + V(x_{t+H})` s.t. dynamics/constraints; execute `u*_{t|t}` only, re-solve. If `V` is the true optimal cost-to-go, any `H≥1` (even `H=1`) gives the optimal policy — why a good learned `V` shortens the needed horizon.
-
-**Difficulty:** senior/staff.
-
----
+<a id="q14"></a>
 
 ### Q14. What safety limits does a robot control stack need, and where do they live?
 
-**What is being probed:** Whether safety is treated as a first-class systems requirement, matching "own the path to reliable, automatic deployment."
+**🔥🔥🔥 Asked constantly** · Senior · Reported: Robotics FAQ lists
 
-**Strong answer:** Safety limits exist at multiple, deliberately redundant layers so no single failure (a policy bug, a bad IK solution, a sensor glitch) propagates into damage or injury. Joint level: position limits (hw2's `process_action` clips normalized actions into `jnt_range`), velocity and torque/current limits — ideally enforced in firmware, not just software. Task/Cartesian level: workspace bounds and force limits — the impedance/hybrid-force loop from Q10 is itself a safety mechanism, since compliance absorbs excess contact force by yielding. Collision detection via `τ_ext = τ_measured − τ_model` at up to 1 kHz reacts to unexpected contact faster than any perception system. Trajectory-generation level: quintic (or higher-order) time-scaling and velocity/acceleration limits prevent commanding infeasible motions in the first place, rather than relying on the low level to reject them after.
+> [!TIP]
+> **30-second answer.** Several independent layers, so no single bug hurts anyone. Firmware joint position/velocity/torque limits. Force limits and compliance in the controller. Collision detection from torque residuals at ~1 kHz. Smooth, limited trajectories. Then action clipping for the policy and constraint-violation checks in evaluation. Never let a network's output be the final authority.
 
-For a learning role specifically: safety limits must be enforced independently of what the learned policy outputs — never trust a network's output as the final authority on a safety-critical bound. This has an evaluation-pipeline implication too: force/torque and joint-limit violations should be logged and gated in the automatic evaluation/regression suite, so a regression in constraint-violation rate blocks deployment even when raw task success looks fine.
+> [!NOTE]
+> **Picture it.** A car has seatbelts, airbags, ABS, and brakes. None assumes the driver is perfect.
 
-**Follow-ups:**
-- *Where should limits be enforced — in the policy's action space, or below it?* Both, defense in depth — shape the action space to reduce how often limits are approached, but enforce hard limits in the lower-level controller/firmware that no upstream output can override.
-- *How would you evaluate whether a checkpoint is safe to deploy, beyond success rate?* Track constraint-violation rate and near-limit frequency as a leading indicator; gate promotion on parity with the currently deployed checkpoint.
+**Key points**
 
-**Red flags:** Relies only on "the policy is trained to avoid bad states"; no hardware/firmware backstop mentioned.
+- Enforce hard limits below the policy, where no upstream output can override them.
+- Track near-limit frequency as a leading indicator before deploying.
+- ISO 10218 / TS 15066 are the collaborative-robot safety standards to name.
 
-**Teach yourself:** Defense-in-depth: (1) firmware hard limits, (2) low-level force/torque-based collision reaction (ms-scale), (3) trajectory-level smoothness/velocity/acceleration limits, (4) action-space shaping, (5) evaluation-time constraint gating before deployment. Each layer assumes the one above it can fail.
+> [!CAUTION]
+> **Don't say:** "The policy is trained to avoid bad states."
 
-**Difficulty:** senior/staff.
+![Safety layers between a policy and the robot](diagrams/safety.svg)
+
+*Commands flow down through independent layers; each catches a failure the one above it missed. The policy is the least trusted part, and the last layer lives in hardware, outside software.*
+
+---
+
+## 🔥🔥 Common
+
+*Regularly asked for robot-learning roles; expect several of these.*
+
+<a id="q3"></a>
+
+### Q3. Analytical vs numerical IK: what's the trade-off?
+
+**🔥🔥 Common** · Junior
+
+> [!TIP]
+> **30-second answer.** Analytical IK solves the geometry in closed form: every solution, constant time, no local minima, but it's specific to one arm design and awkward for redundant arms. Numerical IK iterates with the Jacobian: works on any robot, handles redundancy and extra objectives, but can be slow, stuck, or fail near singularities.
+
+> [!NOTE]
+> **Picture it.** A formula you memorized for one exact triangle vs a method that works for any shape but takes a few tries.
+
+**Key points**
+
+- Hot paths called millions of times (data generation): analytical.
+- Multi-embodiment prototyping, orientation + collision objectives: numerical (mink, pinocchio).
+- Many products ship both: analytical first, numerical fallback.
+
+> [!CAUTION]
+> **Don't say:** "Numerical is just worse."
+
+---
+
+<a id="q6"></a>
+
+### Q6. Why use quintic time-scaling instead of linear interpolation between waypoints?
+
+**🔥🔥 Common** · Junior
+
+> [!TIP]
+> **30-second answer.** Linear interpolation jumps from zero to full velocity instantly, which a motor can't do and which causes torque spikes and vibration (the D-term amplifies it). A quintic polynomial starts and ends with zero velocity and zero acceleration, giving a smooth S-curve.
+
+> [!NOTE]
+> **Picture it.** Easing a car into motion and to a stop, instead of teleporting to 50 km/h.
+
+**Key points**
+
+- s(τ) = 10τ³ − 15τ⁴ + 6τ⁵, τ ∈ [0,1].
+- Velocity 30τ²(1−τ)² peaks at τ = 0.5.
+- Want continuous jerk too? Use a 7th-order polynomial.
+
+**Formula**
+
+```text
+s(τ) = 10τ³ − 15τ⁴ + 6τ⁵
+```
+
+> [!CAUTION]
+> **Don't say:** Can't explain why velocity/acceleration boundary conditions matter physically.
+
+---
+
+<a id="q8"></a>
+
+### Q8. How does Kd reduce the overshoot a high Kp causes?
+
+**🔥🔥 Common** · Junior
+
+> [!TIP]
+> **30-second answer.** As the arm rushes toward the target the error shrinks fast, so the D-term produces a braking torque before P overshoots. It raises the effective damping ratio. Too much Kd amplifies noise into jittery torque, which is why it's usually small; filter the derivative or use a velocity sensor.
+
+> [!NOTE]
+> **Picture it.** Braking before the stop sign instead of after it.
+
+**Key points**
+
+- Critical damping: Kd = 2√(Kp·m) − b.
+- Same role as the damping matrix D in impedance control.
+
+> [!CAUTION]
+> **Don't say:** "Kd just slows the response" with no noise caveat.
+
+---
+
+<a id="q9"></a>
+
+### Q9. When do you need a non-zero Ki, and what is integral windup?
+
+**🔥🔥 Common** · Junior
+
+> [!TIP]
+> **30-second answer.** When a constant disturbance, like gravity or friction, leaves a steady-state error that P can't remove on its own. The integral keeps growing until it supplies that torque. Windup: if the actuator saturates or the arm is blocked, the integral keeps growing and causes a big overshoot once released. Fix with clamping or conditional integration.
+
+> [!NOTE]
+> **Picture it.** A running tab: good for paying off a steady debt, dangerous if it keeps growing while you can't pay.
+
+**Key points**
+
+- Gravity compensation g(q) is feedforward from a model; Ki is reactive and model-free.
+- Steady state with P only: e_ss = τ_load / Kp.
+
+> [!CAUTION]
+> **Don't say:** Not knowing what windup is.
+
+---
+
+<a id="q11"></a>
+
+### Q11. Position control vs torque control, and how does that interact with control frequency?
+
+**🔥🔥 Common** · Senior
+
+> [!TIP]
+> **30-second answer.** With position control, a low-level servo turns your target into torque. With torque control you own the whole feedback law: full authority (needed for impedance/force control), full stability burden. Real stacks run a slow policy (10-50 Hz) over a fast inner loop (100 Hz-1 kHz). Whatever the policy outputs must stay valid until its next update.
+
+> [!NOTE]
+> **Picture it.** A GPS gives turns every few seconds; your hands correct the wheel continuously in between.
+
+**Key points**
+
+- hw2: policy 10 Hz, physics 500 Hz, decimation 50.
+- Decimation too high → stale target during fast contact transients.
+- For chunked policies: H·Δt ≥ inference time.
+
+> [!CAUTION]
+> **Don't say:** Can't state the frequency stack.
+
+---
+
+<a id="q12"></a>
+
+### Q12. Why express observations in the robot base frame, and how do you transform rotations correctly?
+
+**🔥🔥 Common** · Senior · Reported: Figure, 1X, BD guides
+
+> [!TIP]
+> **30-second answer.** World-frame observations make the policy memorize where the robot is mounted. Base-frame observations are the same wherever the cell puts the arm, which helps multi-station deployment and sim-to-real. Position: rotate and translate into the base frame. Orientation: left-multiply by the inverse base quaternion, then renormalize.
+
+> [!NOTE]
+> **Picture it.** "The cup is 30 cm in front of me" works in any kitchen; GPS coordinates only work in one.
+
+**Key points**
+
+- p_base = R_baseᵀ(p_w − p_base_w).
+- q_ee_base = q_base⁻¹ ⊗ q_ee_w. Order matters: quaternion multiplication doesn't commute.
+- q and −q are the same rotation; pick a sign convention.
+
+**Formula**
+
+```text
+p_b = Rᵀ(p_w − t)      q_b = q_base* ⊗ q_w
+```
+
+> [!CAUTION]
+> **Don't say:** Getting the multiplication order wrong or forgetting to renormalize.
+
+---
+
+<a id="q13"></a>
+
+### Q13. MPC vs a learned policy: when would you use which, and how would you combine them?
+
+**🔥🔥 Common** · Senior
+
+> [!TIP]
+> **30-second answer.** MPC plans a short horizon with a model every tick and executes only the first action, so it handles constraints and corrects errors naturally, but it needs a good model and can be slow. Learned policies capture hard-to-model dynamics and run in one forward pass, with no built-in guarantees. Combine them: model-based inner loop for safety and precision, learned outer loop for goals and strategy.
+
+> [!NOTE]
+> **Picture it.** Chess: think a few moves ahead every turn (MPC) vs play by intuition (policy). The best players do both.
+
+**Key points**
+
+- A good terminal value V (maybe learned) lets MPC use a shorter horizon.
+- Sampling MPC (MPPI/CEM): GPU-parallel, e.g. 8192 samples, H = 40, ~80 Hz.
+- LQR / iLQR: linear in horizon, no easy constraints.
+
+**Formula**
+
+```text
+min Σ c(x_t, u_t) + V(x_{t+H})   s.t. x_{t+1} = f(x_t, u_t)
+```
+
+> [!CAUTION]
+> **Don't say:** Treating MPC and learning as mutually exclusive.
+
+---
+
+<a id="q15"></a>
+
+### Q15. A motor gets swapped for an uncalibrated one. What breaks, and what do you do?
+
+**🔥🔥 Common** · Senior · Reported: Figure AI · 🆕 added 2026-09-10
+
+> [!TIP]
+> **30-second answer.** Joint zero offsets, gear or torque constants, and friction may change. The same commanded action now produces different motion, so the policy sees data drift, IK and forward kinematics are off, and torque-based collision detection can false-trigger. Recalibrate (zero offset, torque constant), re-identify friction, re-run a replay check against logged trajectories, and version the hardware change in episode metadata.
+
+> [!NOTE]
+> **Picture it.** Replacing a piano key: if it's not tuned, every song you play is slightly wrong.
+
+**Key points**
+
+- Tag episodes with hardware/firmware version so regressions can be traced.
+- Quick check: replay a known trajectory and compare tracking error.
+- Talk to the hardware team before collecting more data.
+
+> [!CAUTION]
+> **Don't say:** Only retraining the model.
+
+---
+
+<a id="q16"></a>
+
+### Q16. How do motion planners work? A* vs RRT vs trajectory optimization?
+
+**🔥🔥 Common** · Junior · Reported: Robotics FAQ lists · 🆕 added 2026-09-10
+
+> [!TIP]
+> **30-second answer.** A* searches a grid or graph with a heuristic and is optimal if the heuristic never overestimates; good in low dimensions. RRT/RRT* sample random configurations and grow a tree; good for high-dimensional arms, but paths are jagged and need smoothing. Trajectory optimization (CHOMP, TrajOpt) refines a path to be smooth and collision-free and can get stuck in local minima.
+
+> [!NOTE]
+> **Picture it.** A*: a map app with good street data. RRT: exploring a forest by trying random paths and keeping the ones that work.
+
+**Key points**
+
+- Configuration space: plan in joint space, where obstacles become complex shapes.
+- RRT* is asymptotically optimal; RRT-Connect grows from both ends.
+- MoveIt wraps these (OMPL) for ROS arms.
+
+> [!CAUTION]
+> **Don't say:** Using grid A* for a 7-DoF arm.
+
+---
+
+<a id="q17"></a>
+
+### Q17. What is ROS 2, and how have you used it?
+
+**🔥🔥 Common** · Junior · Reported: Robotics FAQ lists · 🆕 added 2026-09-10
+
+> [!TIP]
+> **30-second answer.** ROS 2 is middleware: processes (nodes) talk through topics (publish/subscribe), services (request/response), and actions (long-running goals with feedback), over DDS. It gives drivers, TF coordinate frames, bag recording, and tools like RViz and MoveIt. For real-time control loops you keep the hard 1 kHz loop outside ROS or use real-time executors.
+
+> [!NOTE]
+> **Picture it.** A shared radio system where each device broadcasts on its own channel and anyone can tune in.
+
+**Key points**
+
+- QoS settings (reliable vs best-effort) matter for camera streams.
+- rosbag2 records to MCAP by default since Iron.
+- Isaac ROS / NITROS for GPU-accelerated pipelines on Jetson.
+
+> [!CAUTION]
+> **Don't say:** Being vague: name topics, TF, and how you recorded and replayed data.
+
+---
+
+## 🔥 Deep cut
+
+*Role-specific or senior/staff depth. Rarer, but it's what separates strong candidates.*
+
+<a id="q4"></a>
+
+### Q4. What does hw2's simple IK solver miss compared to a production solver?
+
+**🔥 Deep cut** · Senior
+
+> [!TIP]
+> **30-second answer.** It ignores orientation, doesn't enforce joint limits (only clips velocity), has no collision avoidance, resolves redundancy implicitly, and cold-starts every call. Production solvers solve a small QP every tick with position, velocity, and collision constraints and warm-start from the last solution.
+
+> [!NOTE]
+> **Picture it.** A sketch vs an engineering drawing: same idea, missing the constraints that keep it buildable.
+
+**Key points**
+
+- Risk for data pipelines: IK-generated demos can silently violate joint limits or self-collide.
+- Add orientation: rotation error via quaternion log, stacked into a 6D error.
+
+> [!CAUTION]
+> **Don't say:** Claiming the homework solver is production-ready.
+
+---
+
+<a id="q5"></a>
+
+### Q5. If you widen the target trajectory or increase IK's step size dt, what breaks?
+
+**🔥 Deep cut** · Junior
+
+> [!TIP]
+> **30-second answer.** Wider targets may leave the reachable workspace (no solution) or approach full extension, a singularity. A larger dt converges faster when the linear approximation holds but can overshoot and oscillate where it doesn't. A smaller dt is stable but may not converge in the iteration budget. It's exactly a learning-rate trade-off.
+
+> [!NOTE]
+> **Picture it.** Taking bigger strides in the dark: faster, until you step past the edge.
+
+**Key points**
+
+- DLS IK is Gauss-Newton on ‖f(q) − x*‖².
+- Error plateau near max_iters signals unreachable or singular, not slow.
+
+> [!CAUTION]
+> **Don't say:** "It just gets slower."
 
 ---
 
@@ -308,13 +496,13 @@ For a learning role specifically: safety limits must be enforced independently o
 
 ## Sources
 
-- `/data/dust/user/oezkanay/src/ethz-course-2026/hw2_robot_control_mdps/README.md`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/hw2_robot_control_mdps/exercises/ex1.py`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/hw2_robot_control_mdps/exercises/ex2.py`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/hw2_robot_control_mdps/exercises/ex3.py`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/hw2_robot_control_mdps/scripts/inverse_kinematics.py`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/hw2_robot_control_mdps/scripts/quintic_splines.py`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/hw2_robot_control_mdps/scripts/utils.py`
+- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/README.md`
+- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/exercises/ex1.py`
+- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/exercises/ex2.py`
+- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/exercises/ex3.py`
+- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/scripts/inverse_kinematics.py`
+- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/scripts/quintic_splines.py`
+- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/scripts/utils.py`
 - `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L13_optimal_control.md` (CMU 16-831 L13, "Optimal Control," Guanya Shi, LeCAR Lab — MPC, LQR, iLQR/DDP, SQP/SCP, sampling-based MPC)
 - `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L21_sim2real.md` (sim-to-real gap, CAJun, DR ranges, impedance-vs-MPC-vs-learning layering)
 - `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/06_simulation_synthetic_data_sim2real.md` (RL-over-impedance-controller pattern, contact-rich manipulation)

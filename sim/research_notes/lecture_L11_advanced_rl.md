@@ -7,7 +7,7 @@ Reading notes on provenance:
 - Everything in Sections 1, 2 and 4 that is attributed to a slide number was read directly from the deck.
 - Equations in Section 3 were re-typed from the slides and cross-checked against my own knowledge; where the deck only *names* an algorithm (DQN extensions, DDPG, SAC are listed as "algorithms we have introduced" in earlier lectures and are not derived in this deck) the equations are **reconstructed from my own knowledge** and are marked `[reconstructed]`.
 - Where I add material that is not on the slides (paper details, practical implementation notes) it is marked `[not on slides]`.
-- Cross-references to the ETH course homework use the actual files in `hw4_reinforcement_learning/exercises/` (`ex2_dqn_config.py`, `ex3_ppo_config.py`, `ex4_sac_config.py`, `ex4_sac.py`).
+- Cross-references to the ETH course homework use the actual files in `reinforcement_learning/exercises/` (`ex2_dqn_config.py`, `ex3_ppo_config.py`, `ex4_sac_config.py`, `ex4_sac.py`).
 - No teammate research notes on Agile Robots existed when this digest was written, so Section 6 uses only the job posting and general robotics knowledge; anything company-specific beyond the posting is labelled "unverified".
 
 ---

@@ -56,7 +56,7 @@ Implement, in `exercise.py`:
 
 All six signatures already exist in the stub with full docstrings; only the
 bodies (marked `raise NotImplementedError("TODO")`) need filling in. This
-mirrors `hw3_imitation_learning/hw3/teleop_utils.py::ZarrEpisodeWriter`,
+mirrors `imitation_learning/hw3/teleop_utils.py::ZarrEpisodeWriter`,
 `scripts/compute_actions.py`, and `hw3/dataset.py` from the ETH
 robot-learning course, reduced to plain numpy so the whole pipeline runs
 without MuJoCo, zarr, or a GPU, and the test suite executes in well under a
@@ -468,20 +468,20 @@ simplification, not what you'd ship.
 
 ## Course files this mirrors
 
-- `hw3_imitation_learning/hw3/teleop_utils.py::ZarrEpisodeWriter` -- the
+- `imitation_learning/hw3/teleop_utils.py::ZarrEpisodeWriter` -- the
   append/flush/`end_episode`/`discard_episode` incremental-write pattern
   `EpisodeStore.append_episode` is a numpy-only simplification of.
-- `hw3_imitation_learning/scripts/compute_actions.py` -- `_ee_full_delta`,
+- `imitation_learning/scripts/compute_actions.py` -- `_ee_full_delta`,
   `compute_actions_for_episodes`, `get_episode_ranges`, `select_action_space`,
   and the quaternion helpers (`quat_conjugate`, `quat_multiply`,
   `quat_to_euler`) this exercise's `compute_actions` and quaternion helpers
   are directly derived from, including the "last step of every episode is
   dropped" convention.
-- `hw3_imitation_learning/hw3/dataset.py` -- `load_zarr`,
+- `imitation_learning/hw3/dataset.py` -- `load_zarr`,
   `load_and_merge_zarrs`, `build_valid_indices`, and `Normalizer`: the
   loading/merging/statistics side of the same pipeline this exercise's
   `merge_stores` and `dataset_statistics` mirror in numpy-only form.
-- `sim/research_notes/repo_hw3_imitation_learning.md`, sections 2.2-2.4 --
+- `sim/research_notes/repo_imitation_learning.md`, sections 2.2-2.4 --
   the researched digest of the real `ZarrEpisodeWriter`/`compute_actions.py`/
   `dataset.py` behavior (measured against the actual course zarr/mujoco
   environment) this exercise's design decisions are grounded in.

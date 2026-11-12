@@ -31,7 +31,7 @@ What a strong solution shows:
     target or a jerky trajectory makes the PID loop's job harder regardless
     of how well it's tuned.
 
-This mirrors hw2_robot_control_mdps/exercises/ex1.py (`get_lemniscate_keypoint`,
+This mirrors robot_control_mdps/exercises/ex1.py (`get_lemniscate_keypoint`,
 `build_keypoints`, `ik_track`) and ex2.py (`generate_quintic_spline_waypoints`,
 `pid_control`), generalized off MuJoCo onto a plain analytic planar 3-link arm
 so it runs with numpy alone.

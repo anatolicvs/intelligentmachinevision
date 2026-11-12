@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 692 312" width="692" height="312" role="img" aria-label="Two plots of the PPO objective versus probability ratio: flat above 1 plus epsilon when advantage is positive, flat below 1 minus epsilon when advantage is negative.">
+<style>
+text{fill:#101920;font-family:"Atkinson Hyperlegible","Segoe UI",Helvetica,Arial,sans-serif;font-size:12px}
+text.sm,tspan.sm{font-size:11px} text.h{font-size:13px;font-weight:700} .b{font-weight:700}
+.tmut,tspan.tmut{fill:#5F6B77}
+.ln{fill:none;stroke:#101920;stroke-width:1.5} .ln.thin{stroke-width:1} .ln.w2{stroke-width:2.25}
+.dash{stroke-dasharray:5 4} .dot{stroke-dasharray:1.5 3}
+.ln.mut{stroke:#66727E} .ln.grid{stroke:#D3DAE0} .ln.acc{stroke:#D9480F}
+.accf{fill:#D9480F} .accf.op{opacity:.72} .inkf{fill:#101920} .ring{stroke:#F8FAFB;stroke-width:2}
+.tint{fill:#FBE2D4} .box{fill:#EFF2F5;stroke:#A7B2BC;stroke-width:1} .boxa{fill:#FBE2D4;stroke:#D9480F;stroke-width:1.5}
+.dashbox{stroke-dasharray:5 4} .mk{fill:#101920} .mka{fill:#D9480F} .onacc{fill:#1A0E06;font-weight:700} .hit{fill:transparent}
+</style>
+<rect x="0" y="0" width="692" height="312" rx="10" fill="#F8FAFB" stroke="#D3DAE0"/>
+<g transform="translate(16,16)">
+<text x="50" y="14" class="h">A &gt; 0 (good action)</text><text x="390" y="14" class="h">A &lt; 0 (bad action)</text>
+<line x1="138" y1="20" x2="138" y2="190" class="ln thin mut dot"/><line x1="160" y1="20" x2="160" y2="190" class="ln thin mut dot"/><line x1="182" y1="20" x2="182" y2="190" class="ln thin mut dot"/>
+<line x1="50" y1="190" x2="280" y2="190" class="ln thin"/><line x1="50" y1="20" x2="50" y2="190" class="ln thin"/>
+<path d="M182,82 L270,10" class="ln mut dash"/><path d="M50,190 L182,82 L270,82" class="ln acc w2"/>
+<text x="56" y="32" class="sm tmut">objective</text><text x="286" y="194" class="sm tmut">r</text>
+<text x="50" y="206" class="sm tmut" text-anchor="middle">0</text><text x="134" y="206" class="sm tmut" text-anchor="end">1−ε</text><text x="160" y="206" class="sm tmut" text-anchor="middle">1</text><text x="186" y="206" class="sm tmut">1+ε</text><text x="270" y="206" class="sm tmut" text-anchor="middle">2</text>
+<text x="50" y="268" class="sm">flat: no gain for pushing r above 1+ε</text>
+<line x1="478" y1="40" x2="478" y2="230" class="ln thin mut dot"/><line x1="500" y1="40" x2="500" y2="230" class="ln thin mut dot"/><line x1="522" y1="40" x2="522" y2="230" class="ln thin mut dot"/>
+<line x1="390" y1="40" x2="620" y2="40" class="ln thin"/><line x1="390" y1="40" x2="390" y2="230" class="ln thin"/>
+<path d="M390,40 L478,112" class="ln mut dash"/><path d="M390,112 L478,112 L610,220" class="ln acc w2"/>
+<text x="396" y="30" class="sm tmut">objective (0 at top)</text><text x="626" y="44" class="sm tmut">r</text>
+<text x="390" y="246" class="sm tmut" text-anchor="middle">0</text><text x="474" y="246" class="sm tmut" text-anchor="end">1−ε</text><text x="500" y="246" class="sm tmut" text-anchor="middle">1</text><text x="526" y="246" class="sm tmut">1+ε</text><text x="610" y="246" class="sm tmut" text-anchor="middle">2</text>
+<text x="390" y="268" class="sm">flat: no gain for pushing r below 1−ε</text></g>
+</svg>

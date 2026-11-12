@@ -530,8 +530,8 @@ this role owns end-to-end across the pipeline:
   about published methods/papers here are drawn from that note; anything
   about Agile Robots' own internal practices is explicitly out of scope --
   the note states none are claimed anywhere.
-- `hw3_imitation_learning` (digested in
-  `sim/research_notes/repo_hw3_imitation_learning.md`) -- the demonstration
+- `imitation_learning` (digested in
+  `sim/research_notes/repo_imitation_learning.md`) -- the demonstration
   episodes this exercise's synthetic dataset stands in for; the `Normalizer`
   / closed-form-fit pattern in `ridge_fit` mirrors the `Normalizer.from_data`
   mean/std closed-form fit used throughout that homework's dataset pipeline.

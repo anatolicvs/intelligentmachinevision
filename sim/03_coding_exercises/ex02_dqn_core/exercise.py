@@ -30,7 +30,7 @@ WHAT A STRONG SOLUTION SHOWS
   network?" or "what does this cost me on a real robot where samples are
   expensive?" is operating at the systems level this role needs.
 
-This mirrors hw4_reinforcement_learning/exercises/ex2_dqn.py from the ETH
+This mirrors reinforcement_learning/exercises/ex2_dqn.py from the ETH
 robot-learning course (CartPole), reduced to a tiny 1-D toy MDP so unit
 tests run in well under a second and the fix for each TODO is unambiguous.
 

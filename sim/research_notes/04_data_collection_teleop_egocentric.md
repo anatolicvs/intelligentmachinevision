@@ -281,7 +281,7 @@ Industry / press (secondary; numbers labelled as estimates)
 - Helix press: https://www.therobotreport.com/figure-humanoid-robots-demonstrate-helix-model-household-chores/
 
 Local sources
-- hw3 code: `hw3_imitation_learning/scripts/record_teleop_demos.py`, `scripts/compute_actions.py`, `scripts/dagger_eval.py`, `hw3/teleop_utils.py` (`ZarrEpisodeWriter`), `hw3/dataset.py` (`SO100ChunkDataset`, `build_valid_indices`, `Normalizer`), `README.md`.
+- hw3 code: `imitation_learning/scripts/record_teleop_demos.py`, `scripts/compute_actions.py`, `scripts/dagger_eval.py`, `hw3/teleop_utils.py` (`ZarrEpisodeWriter`), `hw3/dataset.py` (`SO100ChunkDataset`, `build_valid_indices`, `Normalizer`), `README.md`.
 
 ---
 

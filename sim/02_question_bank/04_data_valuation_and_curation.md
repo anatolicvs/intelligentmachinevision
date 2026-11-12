@@ -1,556 +1,422 @@
 # Data Valuation and Curation
 
-**How interviewers probe this area.** This is the JD's "develop methods and metrics to assess data
-quality and value... and use them to guide what gets collected, kept, or discarded" made concrete.
-Interviewers ask you to (a) write the core formula for at least one valuation method and explain
-each term, (b) reason about cost under a fixed budget — every method here trades statistical
-fidelity for compute, (c) connect an offline metric (loss, influence, diversity score) to what
-actually matters for a robot: closed-loop success under distribution shift, and (d) show you know
-these methods can mislead — non-convex Hessians, visual dedup deleting rare actions, coresets losing
-to random sampling. A weak candidate recites method names; a strong one says "cheap signals first,
-expensive rollout-grounded signals only where they change a decision, always validate against a
-random-subset baseline." Expect at least one system-design question layered on top of the
-definitional ones.
+*Simplified and re-ordered by how often each question is asked (updated 2026-09-10). Question numbers are stable IDs: the interview script's references (e.g. "QB01 Q2") still point to the same questions. The full technical answers, with every source, are preserved in [detailed/04_data_valuation_and_curation.md](detailed/04_data_valuation_and_curation.md).*
 
-**Hands-on practice:** `03_coding_exercises/ex08_data_valuation_curation` drills the Vendi score,
-k-center greedy coreset selection, near-dup detection, TracIn-style influence, and active-learning
-acquisition — almost every formula referenced below.
+**How interviewers probe this area.** Be ready to write one valuation formula and explain every term, reason about cost under a fixed budget, connect an offline score to closed-loop success, and say when these methods mislead. The winning pattern: cheap signals first, expensive rollout-based signals only where they change a decision, always compared against a random subset of the same size.
 
----
+**Legend:** 🔥🔥🔥 asked constantly · 🔥🔥 common · 🔥 deep cut · 🆕 added in the 2026-09-10 update. Answer shape: say the answer in one sentence, explain why, put a number on it, name the trade-off. See [00_most_asked_index.md](00_most_asked_index.md) for the cross-topic study order.
 
-## Q1. Write the influence function of a training point on a test loss and explain each term.
+## Study order (most asked first)
 
-**Probed:** whether you understand the math, not just the name.
-
-**Strong answer:** θ̂ = argmin_θ (1/n)Σᵢ L(zᵢ,θ). Up-weighting z by ε and Taylor-expanding gives
-parameter influence I_up,params(z) = −H⁻¹∇_θL(z,θ̂), H = (1/n)Σᵢ∇²_θL(zᵢ,θ̂). Loss influence:
-I_up,loss(z,z_test) = −∇L(z_test)ᵀH⁻¹∇L(z). Read right-to-left: ∇L(z) is the direction up-weighting z
-would push θ; H⁻¹ turns that gradient into an actual step (curvature-aware); the dot product with
-the test gradient projects the step onto test loss. Removing z (ε=−1/n): ΔL(z_test) ≈ −(1/n)I_up,loss.
-Never form H — solve Hv=∇L(z_test) with CG or LiSSA (Hessian-vector products only), add damping λI
-because H is indefinite for non-convex nets. Cost ≈ (#queries)×(IHVP solves), roughly one extra
-training run for a robot-scale dataset — the budget CUPID (Q7) targets.
-
-**Follow-ups:** Why damping? — H not PSD off a convex minimum. Cheaper alternative? — TracIn/TRAK
-(Q3). What does "ε=−1/n" assume? — linearity; breaks for correlated groups (Q2).
-
-**Red flags:** can't state the formula; confuses IF with a gradient dot product (that's TracIn);
-says "retrain n times" (that's leave-one-out).
-
-**Teach yourself:** first-order sensitivity of an optimization solution to its data (implicit
-function theorem); classical analogue is Cook's distance. Koh & Liang (2017) generalized to deep
-nets. Basu et al. (2021): fragile in deep nets. Bae et al. (2022): what you compute approximates the
-*proximal Bregman response function*, not true leave-one-out retraining — fine for ranking, not for
-predicting exact retraining outcomes.
-
-**Difficulty:** senior.
+| How often | Question | Level |
+|---|---|---|
+| 🔥🔥🔥 | [Q10. "Diversity beats volume": state the data scaling law for imitation learning, with numbers.](#q10) | Senior |
+| 🔥🔥 | [Q1. Write the influence function of a training point on a test loss, and explain each term.](#q1) | Senior |
+| 🔥🔥 | [Q2. Why can influence functions mislead for a deep robot policy? What would you trust them for?](#q2) | Senior |
+| 🔥🔥 | [Q5. You can afford ~2 extra training runs and have 5,000 teleop demos. How do you value them?](#q5) | Senior |
+| 🔥🔥 | [Q9. Design a dedup stage for a 2M-episode robot dataset.](#q9) | Senior |
+| 🔥🔥 | [Q11. Define diversity, coverage, redundancy, and task relevance metrics for a robot dataset.](#q11) | Senior |
+| 🔥🔥 | [Q12. "A 5% coreset recovers 85-90% of performance." When does a coreset lose to random sampling?](#q12) | Senior |
+| 🔥🔥 | [Q13. You can afford 500 new teleop episodes next week. How do you decide what to collect?](#q13) | Senior |
+| 🔥🔥 | [Q15. Physical Intelligence's RECAP keeps failed rollouts. How does it work, and how is it different from filtering?](#q15) | Staff |
+| 🔥 | [Q3. TracIn vs TRAK vs EK-FAC influence: what does each approximate, and when do you use which?](#q3) | Senior |
+| 🔥 | [Q4. What is Data Shapley? Why can't you compute it exactly, and what does Beta Shapley change?](#q4) | Staff |
+| 🔥 | [Q6. Explain DemInf's mutual-information score and its failure modes.](#q6) | Senior |
+| 🔥 | [Q7. How does CUPID connect one demonstration to the policy's closed-loop return?](#q7) | Staff |
+| 🔥 | [Q8. Re-Mix learns mixture weights for robot datasets. Why normalize and discretize actions per domain first?](#q8) | Staff |
+| 🔥 | [Q14. 0.31% of corrupted episodes can give a 98-99% backdoor. How do you defend the curation pipeline?](#q14) | Staff |
 
 ---
 
-## Q2. Why can influence functions mislead for a deep robot policy, and what would you trust them for?
+## 🔥🔥🔥 Asked constantly
 
-**Probed:** responsible use of the tool, plus the loss-vs-closed-loop-success gap.
+*Shows up in most robotics/ML loops or was reported verbatim at robot-learning companies.*
 
-**Strong answer:** Four general failure modes: (1) non-convex H needs damping and is sensitive to
-weight decay and choice of test point (Basu 2021). (2) IF approximates the PBRF, not leave-one-out
-(Bae 2022). (3) single-point influences don't sum linearly for groups — removing correlated
-near-duplicates has diminishing joint effect vs. the naive sum. (4) cost scales with query count ×
-IHVP solves; LLM-scale work needed EK-FAC + TF-IDF pre-filtering (Grosse et al. 2023) to reach 52B
-params. The robotics-specific issue matters most: **BC-loss influence says nothing about closed-loop
-success** — a demo can reduce held-out action MSE while hurting rollout success, because BC loss
-doesn't see the distribution shift the policy meets at test time. Robomimic (arXiv 2108.03298) shows
-exactly this gap: best-validation-loss checkpoints were 50–100% worse than best-rollout checkpoints
-— the course's hw3 checkpoint-selection setup shows the same pattern on the SO-100 arm. Practical
-rule: use plain IF only for cheap triage (mislabel/outlier detection); pair any curation decision
-touching policy quality with a rollout-grounded signal (CUPID's performance influence, or
-Demo-SCORE).
+<a id="q10"></a>
 
-**Follow-ups:** Sanity-check before trusting a ranking? — retrain on top-k vs bottom-k, compare to
-actual rollout gap. Cheapest robotics alternative with zero gradients? — DemInf (Q6). Does weight
-decay help? — yes, per Basu et al.
+### Q10. "Diversity beats volume": state the data scaling law for imitation learning, with numbers.
 
-**Red flags:** treats IF output as ground truth; no PBRF caveat; removes a large bottom-tail with no
-retrain-and-verify step.
+**🔥🔥🔥 Asked constantly** · Senior
 
-**Teach yourself:** the recurring pattern in this whole topic — a cheap proxy (BC loss, visual
-similarity, validation perplexity) correlates with but isn't identical to the expensive ground truth
-(rollout success, action similarity, downstream accuracy). Always name the ground truth your metric
-proxies for and check the correlation periodically.
+> [!TIP]
+> **30-second answer.** Generalization to new objects and environments grows roughly as a power law in the number of distinct environments and objects, not total demos. Within one environment-object pair, performance saturates around 50 demos. Recipe from the paper: 32 environments × 1 object × ~50 demos gave 85-92.5% success in unseen places with unseen objects, collected by 4 people in an afternoon.
 
-**Difficulty:** senior/staff.
+> [!NOTE]
+> **Picture it.** You learn a city faster by walking 30 different streets once than one street 30 times.
+
+**Key points**
+
+- Budget by distinct configurations, not hours.
+- Re-estimate the knee per task with a small sweep (10/25/50/100).
+- Consistent with pi0.5 saturating around ~100 training environments.
+
+> [!CAUTION]
+> **Don't say:** "More diverse is better" with no numbers.
 
 ---
 
-## Q3. Compare TracIn, TRAK, and EK-FAC influence: what each approximates, cost, when to use which.
+## 🔥🔥 Common
 
-**Probed:** breadth across gradient-based attribution and cost-aware judgment.
+*Regularly asked for robot-learning roles; expect several of these.*
 
-**Strong answer:** **TracIn** (Pruthi et al. 2020): H≈identity, sums learning-rate-weighted gradient
-dot products over saved checkpoints — TracInCP(z,z′)=Σᵢηᵢ∇L(θ_{tᵢ},z)·∇L(θ_{tᵢ},z′). Cheapest
-(gradients only), needs checkpoints, sensitive to which ones were kept; self-influence is a strong
-mislabel detector. **TRAK** (Park et al. 2023): linearize the model output and randomly project
-gradients (Johnson–Lindenstrauss), φ(z)=Pᵀ∇_θf(z;θ*); attribution is a kernel-regression-style
-one-step-Newton expression averaged over a few independently trained models. ~100× cheaper than
-retraining-based methods at comparable accuracy (17h vs 125 GPU-days for BERT attribution); best
-accuracy/cost point for curation — CUPID and ATHENA build on it. **EK-FAC influence** (Grosse et al.
-2023, Anthropic): keeps the Hessian but factorizes it block-diagonally per layer (Gᵢ≈Aᵢ⊗Sᵢ), refits
-eigenvalues, then (G+λI)⁻¹v is a cheap eigenspace rescaling; with TF-IDF pre-filtering and batched
-queries, scales to 52B params — best when you need per-layer structure and many queries against one
-model.
+<a id="q1"></a>
 
-**Follow-ups:** Why does TRAK need multiple models? — averages out linearization error from a single
-trajectory (measured by the linear datamodeling score). What's DataInf? — closed-form Sherman–
-Morrison swap for LoRA gradients, cheaper still, error grows with layer width — good for LoRA, bad
-for full fine-tuning. What does "influence gets sparse at scale" mean? — a handful of sequences
-dominate at 52B, but influence still collapses when key-phrase word order flips.
+### Q1. Write the influence function of a training point on a test loss, and explain each term.
 
-**Red flags:** treats the three as interchangeable; can't say what each drops from full influence
-functions.
+**🔥🔥 Common** · Senior
 
-**Teach yourself:** all three approximate H⁻¹∇L differently — identity (TracIn) → Kronecker-factored
-(EK-FAC) → randomly-projected linearization (TRAK) → closed-form rank-one (DataInf) — a spectrum
-from cheapest/crudest to most structured/expensive.
+> [!TIP]
+> **30-second answer.** It estimates how the test loss would change if you up-weighted one training example, without retraining. ∇L(z) is the direction that example pushes the weights; the inverse Hessian turns that push into an actual step given the loss curvature; the dot product with the test gradient projects that step onto the test loss. In practice you never form H; you solve Hv = ∇L(test) with conjugate gradients or LiSSA, plus damping.
 
-**Difficulty:** senior.
+> [!NOTE]
+> **Picture it.** Asking "how much would my exam score change if I'd studied this one flashcard a bit more?" without re-studying.
 
----
+**Key points**
 
-## Q4. Define the Data Shapley value. Why is exact computation impossible, and what does Beta Shapley change?
+- Removing z changes test loss by about −(1/n)·I.
+- Damping λI because H isn't positive-definite for deep nets.
+- Cost ≈ roughly one extra training run at robot-dataset scale.
 
-**Probed:** game-theoretic literacy and cost/variance trade-off judgment.
+**Formula**
 
-**Strong answer:** Utility U(S) = model quality trained on subset S (rollout success rate for
-robots). Marginal contribution at cardinality j: Δⱼ(z*) = average of U(S∪{z*})−U(S) over random
-size-(j−1) subsets S. **Data Shapley** (Ghorbani & Zou, ICML 2019): ψ_shap(z*)=(1/n)Σⱼ Δⱼ(z*) —
-equal weight per cardinality; the unique value satisfying linearity, null player, symmetry,
-efficiency (Σψ=U(D)). Exact needs 2ⁿ trainings; Monte-Carlo needs hundreds–thousands. Only feasible
-with a cheap surrogate utility (KNN-Shapley is exact in O(n log n)) or tiny datasets — for robot
-demos, utility requires rollouts, so exact/MC Shapley is impractical beyond toy scale, which is why
-CUPID's influence-on-return exists as the tractable substitute. **Beta Shapley** (Kwon & Zou, AISTATS
-2022) drops efficiency for a semivalue with Beta(α,β)-shaped cardinality weights;
-(α,β)=(1,1)=Data Shapley. Motivation: Var(Δⱼ)~O(j²ζ₁/n), so large-j marginal contributions are noisy
-— clean vs. noisy points become indistinguishable past roughly j≈150/200 in the paper's experiments.
-Beta(16,1) concentrates on small cardinalities (highest signal-to-noise), wins on noisy-label
-detection; Beta(1,β) large β → leave-one-out. Practical framing: theoretically clean but
-computationally out of reach with rollouts — use on a cheap offline surrogate utility, cross-validate
-against real retrains.
+```text
+I(z, z_test) = −∇L(z_test)ᵀ · H⁻¹ · ∇L(z)
+```
 
-**Follow-ups:** LOO vs Shapley? — LOO is just Δₙ, cheap but samples one cardinality, ignores
-interactions. When does Beta(16,1) hurt? — if you care about large-subset behavior. How does
-KNN-Shapley get O(n log n)? — recursive closed form from bounded k-NN-set changes, a model-specific
-trick.
-
-**Red flags:** confuses Shapley with influence functions; claims exact computation is feasible.
-
-**Teach yourself:** cooperative game theory — treat each point as a "player," model utility as
-"value." Efficiency is the fairness axiom forcing the average over all cardinalities (hence the
-cost); Beta Shapley buys lower variance by giving up that guarantee, usually the right trade for a
-ranking task.
-
-**Difficulty:** senior/staff.
+> [!CAUTION]
+> **Don't say:** Confusing it with a plain gradient dot product (that's TracIn).
 
 ---
 
-## Q5. Budget: ~2 extra training runs, 5,000 teleop demos for a diffusion policy. How do you value them?
+<a id="q2"></a>
 
-**Probed:** translating theory into a budget-constrained plan (JD: "prioritize engineering
-investment").
+### Q2. Why can influence functions mislead for a deep robot policy? What would you trust them for?
 
-**Strong answer:** Two runs = exactly one CUPID pass. (1) Train once on all 5,000 demos (run #1,
-also the production candidate). (2) Roll out m≈100 sim / 25 real, record R(τ)∈{−1,+1}. (3) Compute
-CUPID performance influence Ψ_π-inf per demo with a TRAK backend (≈ one training run's worth of
-gradient work, not a second full run) — ranks demos by contribution to closed-loop success, not BC
-loss. (4) Drop the negative-influence tail (CUPID reports SOTA diffusion policies with <33% of
-RoboMimic data this way), use run #2 to retrain and verify on fresh rollouts — never trust the
-ranking without this step, since influence estimates are noisy with only ~25–100 rollouts. If even
-one CUPID pass is unaffordable, substitute DemInf's mutual-information score (no training run at
-all, +5–10% reported on RoboMimic) as a policy-free first pass, and spend the freed run-budget on an
-A/B against random subsampling at the same size — that comparison is what actually proves the
-curation step was worth it. Cheap telemetry/smoothness checks (spectral arc length, joint-limit
-saturation) go first, free, before any run-budget is spent.
+**🔥🔥 Common** · Senior
 
-**Follow-ups:** Rollouts are noisy (m=25)? — only the ranking matters, not absolute values; average
-over batches if possible. 10 runs instead of 2? — small ablation grid (drop bottom 10/20/30%), pick
-the empirical elbow. Failure mode of skipping retrain-and-verify? — ships a dataset that looks
-better by the proxy but is equal/worse on held-out rollouts.
+> [!TIP]
+> **30-second answer.** For deep nets the Hessian needs damping and results are fragile; they approximate a local fine-tuning response, not true leave-one-out; group effects don't add up; and it's expensive. The robot-specific catch: a demo can lower action MSE while hurting closed-loop success, because training loss never sees test-time drift. Use plain influence for cheap triage (mislabels, outliers); for decisions, use rollout-grounded signals.
 
-**Red flags:** proposes retraining 5,000 times; stays in BC-loss land with no rollouts; no
-verification step.
+> [!NOTE]
+> **Picture it.** A practice test that doesn't cover the real exam's hardest section.
 
-**Teach yourself:** general budgeting heuristic — cheap policy-free signals first (near-free),
-expensive rollout-grounded signals last (spent only where they change what ships), every decision
-validated against a random-subset baseline at the same size.
+**Key points**
 
-**Difficulty:** senior.
+- robomimic: best-validation-loss checkpoints were 50-100% worse than best-rollout ones.
+- Sanity check: retrain on top-k vs bottom-k and compare real rollouts.
+- Always name what your cheap metric is a proxy for, and check the correlation.
+
+> [!CAUTION]
+> **Don't say:** Treating influence scores as ground truth and deleting a big bottom tail.
 
 ---
 
-## Q6. Explain DemInf's mutual-information demonstration score and its failure modes.
+<a id="q5"></a>
 
-**Probed:** a lightweight, policy-free quality metric plus honest limitation-awareness.
+### Q5. You can afford ~2 extra training runs and have 5,000 teleop demos. How do you value them?
 
-**Strong answer:** DemInf (Hejna et al., RSS 2025): I(S;A)=H(A)−H(A|S). H(A) rewards action
-diversity; H(A|S) penalizes state-conditioned unpredictability (noise, hesitation). High MI = varied
-but state-consistent behavior — exactly what BC wants to learn. Estimated with the KSG k-NN
-estimator on VAE latents of (state,action) pairs, k averaged over {5,6,7} (InfoNCE/MINE need orders
-of magnitude more samples than a 50–300-demo dataset provides). Trajectory score:
-S(τ)=(1/T)Σₜ î(sₜ,aₜ). Reported: +5–10% on RoboMimic, wins on real ALOHA/Franka when used to filter
-low scorers. Failure modes to flag unprompted: (1) assumes every demo is a success — run only on
-pre-filtered successes; (2) greedy — pruning changes the distribution the next score is computed
-against; (3) VAE embedding quality caps the estimate; (4) can reward "predictable but useless" —
-e.g. a long consistent pause has low H(A|S) but no task value. Pair with a success filter and a
-smoothness check; reserve rollout-grounded methods (CUPID, Demo-SCORE) for the final pass.
+**🔥🔥 Common** · Senior
 
-**Follow-ups:** Why VAE latents not raw states? — KSG's sample complexity scales badly with raw
-dimensionality. Detecting the "useless pause" case? — cross-check against a static-fraction metric.
-Cost vs CUPID? — much cheaper, no gradients/Hessian/training run at all.
+> [!TIP]
+> **30-second answer.** Run 1: train on everything (also your production candidate) and roll it out (~100 sim / 25 real). Compute CUPID-style influence of each demo on closed-loop success with a TRAK backend. Drop the negative-influence tail. Run 2: retrain and verify with fresh rollouts, and compare against a random subset of the same size. Free checks (jerk, saturation) go first.
 
-**Red flags:** confuses MI with correlation; no success pre-filter mentioned; misses the greedy
-drift issue.
+> [!NOTE]
+> **Picture it.** Test a recipe, taste it, figure out which ingredient ruined it, then cook again to confirm.
 
-**Teach yourself:** I(X;Y)=H(X)−H(X|Y), symmetric, captures nonlinear dependence unlike correlation.
-A constant-action demo also gets I(S;A)=0 (H(A)=0), which is why the score rewards useful diversity,
-not just consistency.
+**Key points**
 
-**Difficulty:** senior.
+- CUPID: SOTA diffusion policies with <33% of RoboMimic data.
+- If even that's too expensive: DemInf (no training at all).
+- Never trust the ranking without the retrain-and-verify step.
+
+> [!CAUTION]
+> **Don't say:** Retraining 5,000 times, or staying in BC-loss land with no rollouts.
 
 ---
 
-## Q7. How does CUPID connect one demonstration to a policy's closed-loop return?
+<a id="q9"></a>
 
-**Probed:** the deepest synthesis question — chaining policy gradients and influence functions,
-mirroring the JD's cross-stage systems reasoning.
+### Q9. Design a dedup stage for a 2M-episode robot dataset.
 
-**Strong answer:** CUPID (Agia et al., CoRL 2025) starts from: BC-loss influence doesn't measure
-what matters — effect on rollout return J(π_θ). Define
-Ψ_π-inf(ξ) = dJ(π_θ)/dε = −∇_θJᵀH_bc⁻¹∇_θℓ_traj(ξ) — same H_bc⁻¹∇ℓ_traj(ξ) object as Q1, computed
-with a TRAK backend. The new piece is ∇_θJ, expanded via the REINFORCE/policy-gradient identity over
-m rollouts τ with binary return R(τ)∈{−1,+1}: ∇_θJ ≈ E_τ[R(τ)∇_θ log π_θ(τ)]. Substituting gives a
-return-weighted sum of pointwise **action influences** between rollout state-actions (s′,a′) and
-demo state-actions (s,a):
+**🔥🔥 Common** · Senior
 
-Ψ_π-inf(ξ) = E_τ[(R(τ)/H) Σ_{(s′,a′)∈τ} Σ_{(s,a)∈ξ} Ψ_a-inf((s′,a′),(s,a))],
+> [!TIP]
+> **30-second answer.** Two passes. Frame-level: embed frames (CLIP/DINO), cluster, and within clusters drop near-duplicates, keeping the least typical member. Trajectory-level: embed (state, action-chunk) windows, because two visually identical episodes can contain different recovery behavior you must keep. Log dedup rate per source, and A/B the deduped set against a random subset of the same size.
 
-with Ψ_a-inf = −∇_θ log π_θ(a′|s′)ᵀH_bc⁻¹∇_θℓ(s,a;π_θ) — literally Q1's influence formula, with the
-"test point" swapped for a rollout state-action. A demo pushing toward actions from successful
-rollouts and away from failed ones gets positive influence. Practically: filter negative-Ψ_π-inf
-demos; prioritize new collection toward high-positive-influence behaviors given observed failure
-modes. Cost ≈ one training run + m=100 (sim)/25 (real) rollouts; CUPID reports SOTA diffusion
-policies with <33% of RoboMimic data, +38% on a Figure-8 rope task.
+> [!NOTE]
+> **Picture it.** Clearing duplicate photos without deleting the one where someone actually did something different.
 
-**Follow-ups:** Why binary return? — robot tasks are naturally success/failure at episode level, no
-reward shaping needed. Variance with 25 real rollouts? — high on absolute values, ranking usually
-stable enough to act on. How does ATHENA scale this to VLAs? — Kronecker-structured projections +
-rank-r truncated Hessian inverse, ~313× faster, 50%/66.7% (sim/real) of demos match full-data
-fine-tuning over 50 tasks.
+**Key points**
 
-**Red flags:** can't connect the policy-gradient term to the influence term; thinks CUPID retrains
-per demo; treats it as purely offline (no rollouts).
+- LAION: removing 50% cost ~0.5 pp accuracy and halved training time.
+- Fixed workcells likely have even higher duplication.
+- A high dedup rate from one source flags a collection problem.
 
-**Teach yourself:** the influence machinery answers "how does up-weighting z change any
-differentiable scalar of θ" — plug in held-out loss (plain IF), a single log-probability
-(TracIn-style), or expected rollout return via the policy-gradient identity (CUPID). The
-policy-gradient identity is the same REINFORCE estimator from RL (hw4's PPO material); CUPID's move
-is chaining it onto influence functions instead of directly updating θ.
-
-**Difficulty:** staff.
+> [!CAUTION]
+> **Don't say:** Frame-level dedup only, or keeping the most typical member.
 
 ---
 
-## Q8. Why does Re-Mix normalize actions per domain and discretize them before Group-DRO, and what did the learned weights reveal about OpenX?
+<a id="q11"></a>
 
-**Probed:** practical engineering judgment scaling an LLM-data technique (DoReMi) to heterogeneous
-robot data.
+### Q11. Define diversity, coverage, redundancy, and task relevance metrics for a robot dataset.
 
-**Strong answer:** DoReMi (Xie et al. 2023): train a small reference model on the uniform mixture,
-then a proxy with Group-DRO maximizing worst-domain *excess loss* (proxy − reference); excess loss
-measures "learnable headroom," up-weighting domains still improvable, down-weighting both trivial
-and hopeless ones. Re-Mix (Hejna, Bhateja, Jiang, Pertsch, Sadigh, 2024) applies the same objective —
-min_θ max_{α∈Δᵏ} Σᵢαᵢ[(1/|Dᵢ|)Σ_{(s,a)∈Dᵢ}(−log π_θ(a|s)+log π_ref(a|s))] — but needed three fixes
-for robot data. (1) **Per-domain Gaussian action normalization**: raw action scales differ (inches
-vs. meters); unnormalized loss magnitude lets one domain dominate — the paper's toy experiment: a
-noise domain gets α=0.943 with bounds normalization vs. correctly α=0.158 with Gaussian. (2)
-**Discretize actions, use cross-entropy** instead of continuous L2/diffusion loss — continuous
-losses are upper bounds not comparable in scale across domains; binned cross-entropy is directly
-comparable. (3) **Aggressive early stopping on the reference model** — 10–100k-demo datasets are
-memorized fast, which would zero out excess loss and destroy the DRO signal. Results: +38% over
-uniform, +32% over hand-tuned human RT-X weights (human weights only beat uniform by 6%). Learned
-weights: Toto (multi-modal pouring) up-weighted >4×; Kuka (autonomous, success-filtered, lower
-action quality) down-weighted, along with trivially easy domains; a 25% Re-Mix subset trains
-competitive policies.
+**🔥🔥 Common** · Senior
 
-**Follow-ups:** Kuka result implication? — visual diversity and action quality are separate axes;
-Re-Mix caught this by operating on BC loss, not visual embeddings. Why not just normalize and keep
-continuous loss? — diffusion losses still aren't comparable across domains on a likelihood scale
-even after magnitude normalization. Validation before shipping a mixture? — train on
-learned/uniform/hand-tuned, evaluate all three with the same rollout protocol.
+> [!TIP]
+> **30-second answer.** Diversity: Vendi score, the "effective number of distinct samples" from a similarity kernel. Coverage: precision/recall between distributions (does your data cover the real deployment modes?). Redundancy: fraction of samples with a near-duplicate. Relevance: cheap text-retrieval similarity, a VLM progress classifier, or influence on target-task rollouts.
 
-**Red flags:** "just weight by dataset size"; no idea why normalization/discretization/early
-stopping matter.
+> [!NOTE]
+> **Picture it.** A playlist: how many different songs (diversity), does it include your favorite genres (coverage), how many repeats (redundancy), does it fit the party (relevance)?
 
-**Teach yourself:** Group-DRO optimizes worst-case group loss; the excess-loss trick turns "worst
-absolute loss" (would fixate on the hardest domain forever) into "worst remaining headroom" (stops
-once a domain is exhausted).
+**Key points**
 
-**Difficulty:** staff.
+- Dashboard continuously: redundancy + per-source Vendi (catches a stuck scripted policy fast).
+- Batch before training: coverage vs real data, relevance.
+- Sim data with low precision, high recall = covers real modes but looks unrealistic.
+
+**Formula**
+
+```text
+Vendi = exp(−Σ λ_i log λ_i),  λ = eigenvalues of K/n
+```
+
+> [!CAUTION]
+> **Don't say:** Using "diversity" and "coverage" interchangeably.
 
 ---
 
-## Q9. Design a dedup stage for a 2M-episode robot dataset: embedding, threshold, what to keep.
+<a id="q12"></a>
 
-**Probed:** systems design applied to a concrete curation problem.
+### Q12. "A 5% coreset recovers 85-90% of performance." When does a coreset lose to random sampling?
 
-**Strong answer:** Two passes, since a single visual embedding misses sequential/action structure.
-**Pass 1 — frame-level SemDeDup**: embed frames (CLIP/DINO), k-means with cluster count scaling
-~sqrt(dataset size) (SemDeDup used 50k clusters for LAION-440M), within each cluster compute
-pairwise cosine similarity, above threshold (similarity ≥ 1−ε; larger ε is more aggressive since it
-admits more pairs as duplicates — on LAION-440M ε=0.03 already flags 50% of images as having a
-near-duplicate vs. only 30% at the tighter ε=0.00095) keep the
-*least*-prototypical member (lowest similarity to centroid — counterintuitive but correct, since the
-most-prototypical member is the most redundant), drop the rest. LAION prior: 50% removed for
-~0.47pp ImageNet loss and 2× training speed; robot camera streams from a fixed workcell likely have a
-*higher* duplicate rate. **Pass 2 — trajectory-level dedup on (state, action-chunk) VAE embeddings**
-(same latent as DemInf): the Re-Mix authors' key caveat — two episodes can be visual near-duplicates
-while containing different recovery behaviors, so frame-level dedup alone would delete the
-informative recovery episode as a "duplicate." Log dedup rate per source (operator/scripted
-policy/autonomous rollout) — an unexpectedly high rate flags a collection-process problem, not just
-a curation win. Never ship without validation: A/B "deduped set" vs. "random subset of the same
-size" on a fixed rollout protocol.
+**🔥🔥 Common** · Senior
 
-**Follow-ups:** Why keep the least-, not most-, prototypical member? — most-prototypical is by
-definition most redundant. What's D4 and would you add it? — MinHash → SemDeDup → SSL-prototype
-removal for further diversification; ~20% efficiency, up to +2% at 6.7B scale — worth a third pass
-if compute allows. Interaction with Re-Mix weighting? — dedup first, then compute mixture weights on
-deduped data so excess-loss isn't distorted by near-duplicate over-representation.
+> [!TIP]
+> **30-second answer.** Ask: compared to random at the same 5%? At moderate pruning many selectors barely beat random; at aggressive pruning, hard-example selectors can do worse than random because they over-pick outliers and mislabels. Geometry methods (k-center, facility location) hold up better but are slow. Always run the random control.
 
-**Red flags:** only frame-level dedup; keeps the centroid/most-typical member instead; no A/B
-validation.
+> [!NOTE]
+> **Picture it.** A "smart" shortlist that's no better than drawing names from a hat unless you check.
 
-**Teach yourself:** cluster in embedding space, keep the least-central member — a general
-diversification trick that works only when "similar embedding" correlates with "redundant training
-signal," which fails exactly at the visual/action gap in robot data.
+**Key points**
 
-**Difficulty:** senior.
+- Submodular greedy guarantee: (1 − 1/e) ≈ 0.63.
+- First try for robot demos: a cheap, moderate coreset.
+- Visual coresets can drop rare actions.
+
+> [!CAUTION]
+> **Don't say:** Repeating the headline number uncritically.
 
 ---
 
-## Q10. State the "diversity beats volume" recipe from the IL data scaling laws paper, with numbers.
+<a id="q13"></a>
 
-**Probed:** retention of a landmark quantitative result that shapes collection budgeting.
+### Q13. You can afford 500 new teleop episodes next week. How do you decide what to collect?
 
-**Strong answer:** Lin/Hu et al. (ICLR 2025 oral): UMI gripper + Diffusion Policy, sweeps of 1–32
-objects (fixed env) and 1–32 environments (fixed object), 120 demos/pair in the sweeps, >40k demos
-and >15k rollouts total. Generalization to new objects/environments follows approximately a power
-law in the *number of distinct* environments/objects, not total demo count; within one
-environment-object pair, performance saturates past ~50 demos. Recipe: 32 environments, one unique
-object per environment, ~50 demos per pair — 4 people, one afternoon, UMI. Result: 85.0/92.5/87.5/
-90.0% success (Pour Water/Mouse Arrangement/Fold Towels/Unplug Charger) in *unseen* environments with
-*unseen* objects. Systems implication: budget collection by number of distinct
-environments/objects, not hours; per-configuration demo cap (~50 as a prior, re-estimate per task);
-redirect freed budget to new configurations, not more demos of an existing scene. Directly answers
-the JD's "prioritize engineering investment": new scenes >> more demos of an existing scene once
-past ~50.
+**🔥🔥 Common** · Senior
 
-**Follow-ups:** Re-deriving the ~50-demo saturation for a new task? — small internal sweep (10/25/
-50/100 demos), find the knee. Does this say anything about demo *quality*? — no, it's a coverage
-result; combine with DemInf/smoothness filtering within each bucket. Consistency with π0.5? — yes,
-π0.5's mobile-manipulation coverage saturates around ~100 distinct training environments, same
-breadth-over-depth direction.
+> [!TIP]
+> **30-second answer.** Combine uncertainty and diversity. Uncertainty: where an ensemble of policies or value heads disagrees (the model hasn't seen enough there). Diversity: cover gaps in scene/object embedding space (k-center, BADGE). And follow the scaling law: new environments and objects are worth far more than more of what you have.
 
-**Red flags:** cites "more diverse is better" with no numbers; confuses this with a quality-scoring
-method.
+> [!NOTE]
+> **Picture it.** Study the topics you're unsure about, spread across the whole syllabus, not ten versions of one question.
 
-**Teach yourself:** the IL analogue of compute-optimal (Chinchilla-style) scaling laws — here the
-split is between breadth (environments/objects) and depth (demos per setting); depth saturates fast,
-breadth keeps paying off in the studied regime.
+**Key points**
 
-**Difficulty:** senior.
+- BALD isolates model uncertainty from inherent task ambiguity.
+- Cheaper disagreement: MC-dropout or a bootstrapped success head.
+- Fixed cells only? Vary objects, fixtures, lighting instead.
+
+**Formula**
+
+```text
+BALD: H[y|x,D] − E_θ H[y|x,θ]
+```
+
+> [!CAUTION]
+> **Don't say:** Pure uncertainty sampling that picks near-duplicate hard scenes.
 
 ---
 
-## Q11. Define diversity, coverage, and redundancy metrics for a robot dataset — which would you dashboard?
+<a id="q15"></a>
 
-**Probed:** operationalizing the JD's "diversity, coverage, redundancy, task relevance" into
-computable numbers.
+### Q15. Physical Intelligence's RECAP keeps failed rollouts. How does it work, and how is it different from filtering?
 
-**Strong answer:** **Diversity** (reference-free): Vendi Score (Friedman & Dieng, TMLR 2023) —
-kernel matrix K (Kᵢᵢ=1, CLIP/DINO/VAE-latent kernel), eigenvalues λᵢ of K/n,
-VS=exp(−Σᵢλᵢlogλᵢ) — "effective number of distinct samples," 1≤VS≤n. O(n³) naively; use Nyström or
-per-cluster at scale. **Coverage** (reference-based): improved precision/recall (Kynkäänniemi et al.
-2019) via k-NN manifold balls — precision = fraction of candidate samples inside the reference
-manifold (fidelity), recall = fraction of reference samples inside the candidate manifold (coverage).
-Right tool for comparing sim data (candidate) to real deployment data (reference): low recall =
-missing real modes, low precision = unrealistic sim samples. **Redundancy**: fraction with a
-near-duplicate at cosine ≥1−ε (SemDeDup's own statistic), or VS/n. **Task relevance**: cheapest —
-retrieval similarity against a language task description; mid-cost — VLM-based per-episode subtask-
-progress/anomaly classifier (Siemens DQAF: subtask index, completion %, rationale, anomaly flag);
-most accurate and expensive — influence against target-task rollouts (CUPID/ATHENA). Dashboard
-choice: redundancy rate + per-source Vendi score continuously (cheap, catches collection-process
-regressions like a stuck scripted policy immediately); precision/recall vs. real data and
-task-relevance scoring as periodic batch jobs (before each training run).
+**🔥🔥 Common** · Staff
 
-**Follow-ups:** Why is embedding diversity alone insufficient for robot data? — dominated by nuisance
-visual factors unless task-aware, ignores action structure. Low precision, high recall on sim data
-tells you what? — sim covers real modes but generates unrealistic samples — fix simulator fidelity,
-don't just collect more real data.
+> [!TIP]
+> **30-second answer.** Log everything: demos, successful and failed rollouts, and human interventions. Train a value function on all of it, label each action with its advantage (better or worse than expected), and condition the policy on advantage, asking for high-advantage actions at run time. Filtering is simpler but throws away what failures teach and depends on the filter being right.
 
-**Red flags:** uses "diversity" and "coverage" interchangeably; no redundancy or relevance metric
-proposed.
+> [!NOTE]
+> **Picture it.** Instead of hiding bad game tape, the coach labels every play good or bad and trains on all of it.
 
-**Teach yourself:** the precision/recall-for-distributions decomposition (fidelity vs. coverage)
-recurs in GAN evaluation, dataset-shift detection, and sim-to-real validation (course L21 material's
-SIMPLER-style paired sim/real checks).
+**Key points**
 
-**Difficulty:** junior/senior.
+- pi*0.6: espresso 5 → 18+ successes/hour, failures cut ≥2×.
+- Needs fleet-scale deployment and a maintained value function.
+- Early program: filter with cheap proxies. Fleet scale: advantage-conditioning.
+
+> [!CAUTION]
+> **Don't say:** "It just uses more data" with no advantage mechanism.
 
 ---
 
-## Q12. When does a coreset selector lose to random sampling, and what's the catch in "5% coreset recovers 85–90% of performance"?
+## 🔥 Deep cut
 
-**Probed:** benchmark skepticism — this exact figure circulates on the interview circuit (cited via
-a Label Studio blog on VLA data problems) and tests whether you'll push on methodology.
+*Role-specific or senior/staff depth. Rarer, but it's what separates strong candidates.*
 
-**Strong answer:** k-center greedy, CRAIG (submodular facility location on gradients), GLISTER
-(bilevel on validation likelihood), Moderate coreset (distance to class centroid), GraNd/Forgetting
-(hard-example) all approximate the full dataset's training signal with a subset. Benchmark evidence
-(DeepCore, 2025 coreset survey) shows two patterns: at *moderate* pruning (50–70% kept), many
-selectors barely beat random; at *aggressive* pruning (5–10%), hard-example selectors can
-*underperform* random because they over-sample outliers/mislabeled points. Geometry methods
-(k-center, CRAIG) hold up better at aggressive ratios but are slower — k-center greedy costs
-O(|D|·k) distance evaluations (slowest in DeepCore benchmarks); GraNd's own selection cost is
-substantial (~125 min CIFAR-scale, ~1.5 GPU-days ImageNet-1K on one A6000). On the 85–90% figure: I'd
-want the methodology — which selector, upper-bound reference, and crucially whether it was
-benchmarked against random at the *same* 5% budget. If random gets close too, the coreset framing is
-doing less work than it sounds like. I'd cite it as a plausible headline but always run the random
-control, and expect the gap to scale with how redundant the original dataset was — highly redundant
-data (Q9) is exactly where an intelligent selector should beat random by a wide margin.
+<a id="q3"></a>
 
-**Follow-ups:** First coreset method to try for robot demos? — Moderate coreset: cheap,
-architecture-agnostic, avoids both failure modes. Submodular greedy guarantee? — (1−1/e)≈0.63;
-CRAIG and BatchBALD both qualify. Embedding choice risk for CRAIG/k-center on robot data? — visual
-coreset can silently discard rare actions, same as Q9.
+### Q3. TracIn vs TRAK vs EK-FAC influence: what does each approximate, and when do you use which?
 
-**Red flags:** repeats 85–90% uncritically; can't name a method beyond "k-means"; unaware
-hard-example selection can underperform random.
+**🔥 Deep cut** · Senior
 
-**Teach yourself:** always ask "compared to what baseline, at what budget, does it include plain
-random at the same size?" — random is a genuinely strong baseline because smart selectors introduce
-their own biases that sometimes cost more than they gain.
+> [!TIP]
+> **30-second answer.** All approximate H⁻¹∇L differently. TracIn assumes H = identity and sums gradient dot products over saved checkpoints: cheapest, good for spotting mislabels. TRAK linearizes the model and randomly projects gradients, averaged over a few models: best accuracy per cost for curation. EK-FAC keeps a Kronecker-factored Hessian per layer: scales to huge models with many queries.
 
-**Difficulty:** senior.
+> [!NOTE]
+> **Picture it.** Three ways to estimate a route: straight-line distance, a rough map, a detailed map.
+
+**Key points**
+
+- TRAK: ~100× cheaper than retraining-based methods at comparable accuracy.
+- CUPID and ATHENA build on TRAK.
+- DataInf: closed form for LoRA gradients.
+
+> [!CAUTION]
+> **Don't say:** Treating the three as interchangeable.
 
 ---
 
-## Q13. You can afford 500 new teleop episodes next week. How do you decide what to collect?
+<a id="q4"></a>
 
-**Probed:** translating active-learning theory into a concrete collection decision (JD: "design
-scalable systems for collecting robot-generated data").
+### Q4. What is Data Shapley? Why can't you compute it exactly, and what does Beta Shapley change?
 
-**Strong answer:** "Label" = an expensive demo/rollout; the decision is which environment/object/
-scenario the next session should cover, not which existing unlabeled point to label. Combine two
-signals (BADGE's insight — want both). **Uncertainty/disagreement**: ensemble/bootstrapped-value-
-function disagreement on candidate scenes — the robotics analogue of BALD,
-a(x)=H[y|x,D]−E_θH[y|x,θ], isolating epistemic uncertainty (model hasn't seen enough there) from
-aleatoric (task is inherently ambiguous, e.g. multi-modal grasps) — spend budget closing epistemic
-gaps. **Diversity/coverage**: k-center over scene embeddings, or BADGE directly — hallucinated
-last-layer gradient gₓ=(p−e_ŷ)⊗h(x), norm encodes uncertainty, direction encodes content; seed
-k-means++ on {gₓ} for a diverse, uncertain 500 with no extra hyperparameters. Weight against the Q10
-scaling-law finding: new environments have far higher marginal value than more demos in an existing
-one, so "cover a new environment/object" should dominate the acquisition function over "add to a
-scene we already have" even before scoring uncertainty — coverage gaps are close to a free lunch.
+**🔥 Deep cut** · Staff
 
-**Follow-ups:** Disagreement without a full ensemble? — MC-dropout or a bootstrapped value/success
-head, cheaper. Fixed workcells only, can't add new scenes? — shift target to
-new object/fixture/lighting configs, diversity term does more work. Avoiding noise-chasing? —
-cross-check disagreement against telemetry/smoothness red flags.
+> [!TIP]
+> **30-second answer.** Shapley gives each data point its average marginal contribution to model quality across all subsets: the unique "fair" value. Exact needs 2ⁿ trainings, and for robots each "quality" means rollouts, so it's impractical beyond toys. Beta Shapley re-weights toward small subsets, where contributions are less noisy, giving up exact fairness for lower variance.
 
-**Red flags:** pure uncertainty sampling with no diversity term (picks near-duplicate "hard"
-scenes); ignores the scaling-law steer toward new environments.
+> [!NOTE]
+> **Picture it.** Splitting a team bonus by how much each person adds to every possible team.
 
-**Teach yourself:** active learning's central tension is exploitation-of-uncertainty vs.
-exploration-of-diversity; nearly every modern method (BADGE, BatchBALD) combines both, since either
-alone collapses to a degenerate strategy.
+**Key points**
 
-**Difficulty:** senior.
+- KNN-Shapley is exact in O(n log n) but only for a k-NN surrogate.
+- Leave-one-out is one cardinality only; ignores interactions.
+- Beta(16,1) is good at spotting noisy labels.
+
+**Formula**
+
+```text
+ψ(z) = (1/n) Σ_j E_{|S|=j−1}[ U(S ∪ {z}) − U(S) ]
+```
+
+> [!CAUTION]
+> **Don't say:** Confusing Shapley with influence functions, or claiming exact is feasible.
 
 ---
 
-## Q14. 0.31% corrupted episodes yield 98–99% backdoor success. How do you defend a curation pipeline?
+<a id="q6"></a>
 
-**Probed:** security/robustness awareness on curation pipelines ingesting multi-operator or
-external teleop data.
+### Q6. Explain DemInf's mutual-information score and its failure modes.
 
-**Strong answer:** This figure (from a VLA data survey, cited via a secondary Label Studio summary —
-direction plausible, exact number not independently re-verified) illustrates a general property:
-gradient descent will happily fit a rare but perfectly consistent trigger→wrong-action pattern, and
-aggregate BC loss on the clean 99.69% looks completely normal throughout training — corruption is
-invisible to loss curves. Layered defense: **provenance/integrity** — every episode signed with
-operator ID, session, hardware/firmware version, timestamp, so a compromised batch can be traced and
-quarantined wholesale rather than searched for after the fact. **Statistical anomaly detection** —
-self-influence (TracIn's own-gradient dot product, or Q1's IF applied to itself) flags corrupted
-episodes, since an artificial trigger pattern tends to be unusually easy for the model to memorize;
-DemInf-style MI can flag anomalously "too consistent" trigger-response pairs. **Slice-wise
-evaluation** — track rollout success by operator/session/time window, not just an aggregate, so a
-bad batch shows up as an anomalous slice instead of being averaged away. **Redundant collection** —
-more than one operator/method per high-stakes scenario so no single source dominates. This connects
-to the JD's cross-stage ownership: provenance has to be designed into *collection*, not bolted on at
-curation time, since you can't retroactively attribute an episode that was never tagged.
+**🔥 Deep cut** · Senior
 
-**Follow-ups:** Would embedding dedup (Q9) catch this? — only incidentally, if poisoned episodes are
-near-duplicates of each other; not a designed-for-purpose defense. Would self-influence catch it
-before rollout eval? — often yes, corrupted episodes show up as self-influence outliers early.
-Cost of mandatory signed provenance? — key-management overhead, can't accept anonymous crowdsourced
-data — a reasonable trade for a company running its own fleet.
+> [!TIP]
+> **30-second answer.** It scores demos by I(S;A) = H(A) − H(A|S): high when actions are diverse overall but predictable from the state, which is exactly what BC can learn from. It's estimated with a k-NN estimator on VAE latents, needs no policy, and adds +5-10% on RoboMimic. Watch out: it assumes demos succeeded, pruning is greedy, the VAE limits it, and a long consistent pause can score well while being useless.
 
-**Red flags:** dismisses the risk as unrealistic; proposes only aggregate-metric monitoring (exactly
-what the attack evades).
+> [!NOTE]
+> **Picture it.** A good teacher is consistent (same situation, same move) but covers lots of situations.
 
-**Teach yourself:** any signal built on aggregate statistics is blind to a small, consistent
-adversarial subset by construction — you need outlier-consistency detectors (self-influence) or
-fine-grained slicing (per-operator) that a concentrated bad batch can't hide inside.
+**Key points**
 
-**Difficulty:** staff.
+- Run only on success-filtered demos.
+- Pair with a stall/static-fraction check.
+- Much cheaper than CUPID: no gradients or training.
+
+**Formula**
+
+```text
+I(S; A) = H(A) − H(A | S)
+```
+
+> [!CAUTION]
+> **Don't say:** Confusing mutual information with correlation.
 
 ---
 
-## Q15. Physical Intelligence's RECAP keeps failed rollouts instead of discarding them. Walk through the mechanism and contrast it with hard filtering.
+<a id="q7"></a>
 
-**Probed:** understanding the industry alternative to filter-based curation — using all experience
-via a value function.
+### Q7. How does CUPID connect one demonstration to the policy's closed-loop return?
 
-**Strong answer:** π*0.6/RECAP (Nov 2025): collect demos, deploy, log *everything* — autonomous
-rollouts (success and failure) and expert interventions — train a **value function** over the
-combined pool estimating expected future return per state-action, label every action with its
-**advantage**, condition the VLA on advantage and ask for high-advantage actions at inference.
-Explicit philosophy: "models generalize best when provided with a lot of data" — failures are kept
-and labeled, not deleted, because a failure plus its correction is informative about what *not* to
-do, which a successes-only hard-filtered dataset never sees. Results: espresso throughput 5→18+
-successes/hour (3.5×), >90% success over 18h across 59 factory boxes, failure rate cut ≥2×. Contrast
-with hard filtering (Demo-SCORE's classifier drop, CUPID's negative-influence filter): simpler and
-cheaper (smaller dataset), but discards recovery information and requires the filter itself to be
-trustworthy (Q2's proxy concern) — a wrong filtering call deletes data permanently. RECAP keeps
-everything and changes *how* the model uses it, more robust to individual valuation errors, but
-needs a live deployment loop and a maintained value function — heavier infrastructure, realistic
-only once fleet-scale deployment exists. Maturity framing: early program (mostly teleop demos) → hard
-filtering with cheap proxies is right; once a fleet generates deployment experience at scale →
-advantage-conditioning becomes viable and strictly more data-efficient, since it stops discarding
-the informative half of experience.
+**🔥 Deep cut** · Staff
 
-**Follow-ups:** What must the value function train on? — demos + rollouts + interventions together;
-demos-only gives no failure signal. Relation to π0.5's ~100-environment finding? — different axis:
-π0.5 is collection-time breadth for OOD generalization; RECAP is post-deployment use of experience —
-a mature pipeline needs both. Risk of a miscalibrated value function early on? — the VLA could chase
-a biased advantage signal; validate the value function against real rollout outcomes continuously.
+> [!TIP]
+> **30-second answer.** It replaces "effect on test loss" with "effect on expected return". The return gradient comes from the policy-gradient identity over real rollouts with success/failure labels. Plugging that into the influence formula gives, for each demo, whether it pushes the policy toward the actions of successful rollouts or failed ones.
 
-**Red flags:** "just uses more data" with no advantage mechanism explained; doesn't recognize this
-needs fleet-scale infrastructure.
+> [!NOTE]
+> **Picture it.** Crediting each practice drill by whether it made you do the moves you did in games you won.
 
-**Teach yourself:** the curation-side echo of on-policy RL / DAgger-style aggregation (hw3's
-HG-DAgger): train on the distribution the policy actually visits, including mistakes, using a value
-estimate to say which of its own actions were good — richer supervision than a binary keep/discard
-decision.
+**Key points**
 
-**Difficulty:** staff.
+- Cost ≈ one training run + ~100 sim / 25 real rollouts.
+- Filter negative-influence demos; collect more of what has positive influence.
+- ATHENA scales it to VLAs: ~313× faster.
+
+**Formula**
+
+```text
+Ψ(ξ) = −∇_θJᵀ · H⁻¹ · ∇_θ ℓ(ξ),   ∇_θJ ≈ E_τ[ R(τ)·∇_θ log π_θ(τ) ]
+```
+
+> [!CAUTION]
+> **Don't say:** Thinking CUPID retrains per demo, or that it's purely offline.
+
+---
+
+<a id="q8"></a>
+
+### Q8. Re-Mix learns mixture weights for robot datasets. Why normalize and discretize actions per domain first?
+
+**🔥 Deep cut** · Staff
+
+> [!TIP]
+> **30-second answer.** It up-weights domains where the model still has learnable headroom (excess loss over a reference model). Robot datasets use different units and scales, so without per-domain normalization one dataset dominates the loss. Continuous losses aren't comparable across domains; binned cross-entropy is. And the reference model must be stopped early or it memorizes and zeroes the signal.
+
+> [!NOTE]
+> **Picture it.** Comparing students' improvement, not their raw scores, and making sure all tests are graded on the same scale.
+
+**Key points**
+
+- +38% over uniform weights, +32% over hand-tuned RT-X weights.
+- Learned weights down-weighted Kuka (success-filtered, lower action quality).
+- A 25% Re-Mix subset trained competitive policies.
+
+> [!CAUTION]
+> **Don't say:** "Just weight by dataset size."
+
+---
+
+<a id="q14"></a>
+
+### Q14. 0.31% of corrupted episodes can give a 98-99% backdoor. How do you defend the curation pipeline?
+
+**🔥 Deep cut** · Staff
+
+> [!TIP]
+> **30-second answer.** Training loss looks normal, so aggregate metrics won't catch it. Layers: signed provenance per episode (operator, session, hardware, time) so a bad batch can be quarantined; outlier detection with self-influence (planted triggers are unusually easy to memorize); per-operator and per-session evaluation slices; and more than one source for high-stakes scenarios.
+
+> [!NOTE]
+> **Picture it.** One poisoned ingredient in a huge batch: you need to trace where every ingredient came from.
+
+**Key points**
+
+- The 0.31% figure comes via a survey summary: direction plausible, number approximate.
+- Provenance has to be designed into collection, not added later.
+
+> [!CAUTION]
+> **Don't say:** Dismissing the risk, or only watching aggregate metrics.
 
 ---
 

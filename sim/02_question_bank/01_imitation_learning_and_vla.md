@@ -1,563 +1,425 @@
-# Imitation Learning and Vision-Language-Action Models
+# Imitation Learning & Vision-Language-Action Models
 
-Interviewers in this area probe three things at once: whether you can derive the failure mode of
-behaviour cloning from first principles (covariate shift, the O(eps T^2) bound, what DAgger fixes
-and what it doesn't), whether you can place an architecture choice (action chunking, diffusion vs
-flow matching vs discrete tokens, VLM backbone + action expert) on the cost/latency/generalization
-curve with real numbers, and whether you can reason across pipeline stages — how a decision at
-collection (chunk size, delta-action convention, which demonstrations you keep) shows up stages
-later as a success-rate number or a specific evaluation failure. Expect at least one question
-anchored in a codebase you've actually touched (here, ETH hw3's SO-100 pipeline) to test whether
-your fluency is genuine or memorized, and pressure on "what actually moves the number" over
-architecture trivia — citing an ablation (OpenVLA-OFT's 76.5% -> 97.1%, ACT's 1% -> 44% chunking
-result) beats naming a model.
+*Simplified and re-ordered by how often each question is asked (updated 2026-09-10). Question numbers are stable IDs: the interview script's references (e.g. "QB01 Q2") still point to the same questions. The full technical answers, with every source, are preserved in [detailed/01_imitation_learning_and_vla.md](detailed/01_imitation_learning_and_vla.md).*
 
----
+**How interviewers probe this area.** Interviewers check three things here: can you explain *why* copying demonstrations drifts and what DAgger does about it; can you place an architecture choice (chunking, diffusion vs flow vs tokens, VLM + action expert) on the speed/quality trade-off with real numbers; and can you connect a data-collection decision to a result several stages later. Citing an ablation beats naming a model.
 
-### Question 1
+**Legend:** 🔥🔥🔥 asked constantly · 🔥🔥 common · 🔥 deep cut · 🆕 added in the 2026-09-10 update. Answer shape: say the answer in one sentence, explain why, put a number on it, name the trade-off. See [00_most_asked_index.md](00_most_asked_index.md) for the cross-topic study order.
 
-**Question:** "Behavior cloning compounds errors at test time — walk me through why, give me the
-bound, and tell me exactly what DAgger fixes and what it doesn't."
+## Study order (most asked first)
 
-**What is being probed:** whether covariate shift is understood mathematically, not just as a
-buzzword, and whether the candidate knows DAgger's real limitations (a common follow-up trap).
-
-**Strong answer:** BC minimizes a supervised loss on expert state-action pairs,
-`min_theta E_{(s,a)~D}[-log pi_theta(a|s)]` (L2/L1 for continuous actions), over the *expert's*
-state distribution `d_pi*`. At test time the policy's own small per-step error `eps` pushes it into
-states the expert never visited, where it errs more, pushing it further off-manifold — a positive
-feedback loop. Ross & Bagnell (2010) bound BC's cost at `O(eps*T^2)` over horizon `T`: an error at
-step `t` can compound over the remaining `T-t` steps, integrated across `T` steps gives a quadratic
-term. DAgger breaks the loop by training on the policy's own visited states: roll out
-`pi_i = beta_i*pi* + (1-beta_i)*pi_hat_i`, query the expert for the correct action at every visited
-state, aggregate `D <- D U {(s,pi*(s))}`, retrain — cost drops to `O(eps*T)`. It fixes state-
-distribution mismatch specifically. It does not fix a suboptimal/inconsistent expert (it just
-imitates that expert more faithfully everywhere), multimodal demonstrations (one visited state, one
-relabeled action, still assumes unimodality), the cost of an on-call expert, or safety — you're
-deliberately rolling out an under-trained policy on hardware. Production teams use HG-DAgger (Kelly
-et al. 2019) instead: a human intervenes only when the policy is about to fail, not on every
-visited state — exactly what `hw3/scripts/dagger_eval.py` implements (`human_control` toggle, only
-takeover steps recorded, merged back via `compute_actions.py`), trading full coverage for safety.
-
-**Follow-ups:**
-- "Why is HG-DAgger's data biased?" -> skewed toward recovery behaviour from wherever the human
-  intervened, not a uniform sample of the visited distribution.
-- "Cold start, no hardware yet?" -> broader initial teleop coverage, cheap-to-query scripted/sim
-  experts, or more demos + augmentation before DAgger is viable.
-
-**Red flags:** describing DAgger as "just collecting more data"; not being able to state the
-O(eps*T) vs O(eps*T^2) bound or explain qualitatively why T^2 arises; claiming DAgger "solves"
-imitation learning with no caveats about safety or multimodality.
-
-**Teach yourself:** `eps` = per-step action-mismatch probability vs the expert. BC cost <=
-`O(eps*T^2)` (drift compounds); DAgger cost <= `O(eps*T)` (on-policy relabeling removes the
-mismatch by construction).
-
-**Difficulty:** senior.
+| How often | Question | Level |
+|---|---|---|
+| 🔥🔥🔥 | [Q1. Behavior cloning drifts at test time. Why, and what does DAgger fix (and not fix)?](#q1) | Senior |
+| 🔥🔥🔥 | [Q2. What does action chunking buy you, what does it cost, and is open-loop chunk execution realistic?](#q2) | Senior |
+| 🔥🔥🔥 | [Q4. Draw a pi0 / GR00T-style VLA. Where do the parameters live, and why is it split that way?](#q4) | Senior |
+| 🔥🔥🔥 | [Q13. You have 10,000 hours of teleop data and 100 hours of real autonomous rollouts. How do you train one policy?](#q13) | Senior |
+| 🔥🔥 | [Q3. Diffusion policy vs flow matching vs FAST tokens: when would you pick each?](#q3) | Senior |
+| 🔥🔥 | [Q6. Your goal-conditioned policy may be ignoring the goal. What makes goal conditioning hard and how do you check?](#q6) | Senior |
+| 🔥🔥 | [Q7. Why does mixing web data into robot training help a robot policy? What's the modern version?](#q7) | Senior |
+| 🔥🔥 | [Q8. A 7B VLA is at 60% on an insertion task. Design RL fine-tuning on the real robot. Why does naive RL fail?](#q8) | Staff |
+| 🔥🔥 | [Q9. The brake light predicts braking better than the road does. What is causal confusion and how do you prevent it?](#q9) | Senior |
+| 🔥🔥 | [Q10. Why use delta actions (a_t = s_{t+1} − s_t) instead of absolute targets, and why is the gripper different?](#q10) | Senior |
+| 🔥🔥 | [Q11. Budget: 500 more demos in your 3 environments, or 100 each in 5 new ones?](#q11) | Staff |
+| 🔥🔥 | [Q14. When would you learn a world model instead of a policy directly?](#q14) | Senior |
+| 🔥 | [Q5. OpenVLA-OFT went from 76.5% to 97.1% on LIBERO without changing the backbone. What changed?](#q5) | Staff |
+| 🔥 | [Q12. Design the post-training loop for a VLA on a new assembly task with only 50 demos.](#q12) | Staff |
 
 ---
 
-### Question 2
+## 🔥🔥🔥 Asked constantly
 
-**Question:** "hw3 uses a chunk size of 16 at 10 Hz and evaluates open-loop, re-planning every 16
-steps with no temporal ensembling. Explain what action chunking buys you, what it costs you, and
-whether hw3's evaluation setup is realistic for a production deployment."
+*Shows up in most robotics/ML loops or was reported verbatim at robot-learning companies.*
 
-**What is being probed:** whether the candidate can connect a specific repo detail
-(`SO100ChunkDataset`, `eval.py`'s "push all H actions, pop one, re-plan when empty") to the general
-chunking/temporal-ensembling literature, and reason about the reactivity trade-off with numbers.
+<a id="q1"></a>
 
-**Strong answer:** Chunking predicts `a_{t:t+k}` from a single observation `o_t` instead of one
-action at a time. Two benefits: it shrinks the *effective* decision horizon by a factor of k,
-directly attacking the O(eps*T^2) compounding bound (fewer independent decision points, fewer
-chances to drift), and it lets the policy represent non-Markovian, temporally extended behaviour
-(a human pause mid-demo) that a single-step Markov policy can't. ACT's ablation is the number to
-cite: 1% (k=1) to 44% (k=100) in sim, everything else held fixed. The cost is reactivity: hw3's
-`eval.py` pushes all `H=16` actions into a queue and executes them fully open-loop before
-re-planning — 1.6 s at 10 Hz where the policy is blind to the obstacle's actual position under the
-adversarial distribution once the chunk has started. Production systems (ACT, pi0) instead use
-*temporal ensembling*: re-query every step, keep a window of overlapping chunk predictions for the
-same timestep, blend with `a_hat_t = sum_i w_i a_t^(i) / sum_i w_i`, `w_i = exp(-m*i)` — restoring
-per-step reactivity while keeping chunking's stability. hw3's setup is a reasonable *pedagogical*
-simplification (isolates the effect of chunk size cleanly) but not representative of a deployed
-system: with the adversarial obstacle shifting +-8 cm, a mid-chunk shift the policy hasn't seen
-since its last observation is exactly the failure mode DAgger's takeover data patches, and larger
-`H` makes that patch less effective because the policy commits further before it can react. The
-right lever in hw3 is `--chunk-size`: smaller chunks trade compounding-error protection for
-reactivity to the adversarial wall.
+### Q1. Behavior cloning drifts at test time. Why, and what does DAgger fix (and not fix)?
 
-**Follow-ups:**
-- "Chunk size for DAgger collection vs deployment?" -> checkpoint fixes it, but expect DAgger
-  takeover episodes to be shorter and more frequent than autonomous rollouts.
-- "Add temporal ensembling to hw3's eval loop?" -> buffer of chunk predictions per absolute
-  timestep, infer every step, weight and average — costs k x more forward passes.
+**🔥🔥🔥 Asked constantly** · Senior · Reported: Skild AI
 
-**Red flags:** describing chunking only as "predicting multiple actions" without the horizon/
-compounding-error argument; not knowing there's a reactivity cost at all; treating hw3's open-loop
-eval as if it were how real systems are deployed.
+> [!TIP]
+> **30-second answer.** Behavior cloning only ever sees states the expert visited. At test time the robot makes a small mistake, lands somewhere new, makes a bigger mistake, and snowballs. DAgger fixes this by letting the robot drive, asking the expert to label the states the robot actually reached, and retraining on those.
 
-**Teach yourself:** `a_{t:t+k} = pi_theta(o_t)`; execute `h<=k`, replan. Ensembling:
-`a_hat_t = sum_i w_i a_t^(i) / sum_i w_i`, `w_i = exp(-m*i)`. Typical K: OFT 8 (LIBERO)/25 (ALOHA);
-pi0 50 steps at 50 Hz.
+> [!NOTE]
+> **Picture it.** Learning to drive only from videos of perfect driving. The first time you drift toward the curb you've never seen what recovery looks like, so you drift more.
 
-**Difficulty:** senior.
+**Key points**
+
+- Error bound: BC grows like **O(εT²)** over horizon T; DAgger brings it to **O(εT)**.
+- DAgger fixes one thing: the mismatch between training states and test states.
+- It does **not** fix a bad or inconsistent expert, multimodal demos, the cost of an on-call expert, or the safety of running a half-trained policy on hardware.
+- In practice teams use **HG-DAgger**: the human only takes over when the robot is about to fail (what hw3's `dagger_eval.py` does).
+
+**Formula**
+
+```text
+BC cost ≤ O(ε·T²)    DAgger cost ≤ O(ε·T)
+```
+
+> [!CAUTION]
+> **Don't say:** Calling DAgger "just collecting more data", or saying it solves imitation learning with no caveats.
+
+**Follow-ups**
+
+- *Why is HG-DAgger data biased?* → It's mostly recovery behavior from wherever the human chose to step in, not a uniform sample of states.
+- *No robot yet, cold start?* → Broader first teleop pass, a scripted or sim expert, or augmentation before DAgger is practical.
+
+![Why behavior cloning drifts, and what DAgger adds](diagrams/dagger.svg)
+
+*Left: trained only on the expert's states, each small error lands the policy somewhere new, and the error snowballs (∝ T²). Right: DAgger lets the policy drive, asks the expert for the right action in the states it actually reached, and retrains, keeping error ∝ T.*
 
 ---
 
-### Question 3
+<a id="q2"></a>
 
-**Question:** "Compare diffusion policies, flow-matching action experts, and FAST-style discrete
-tokens. When would you actually pick each for a new robot program?"
+### Q2. What does action chunking buy you, what does it cost, and is open-loop chunk execution realistic?
 
-**What is being probed:** depth beyond name-dropping — understanding the training/inference
-mechanics of each and being able to make a defensible engineering trade-off.
+**🔥🔥🔥 Asked constantly** · Senior · Reported: Figure AI
 
-**Strong answer:** All three solve the same problem — the action distribution given an observation
-is multimodal, and plain MSE regression averages across modes into a useless "average" action —
-at different costs. Diffusion Policy trains a denoiser `eps_theta(o,A^k,k)` with DDPM loss
-`||eps - eps_theta(o, A^0+eps_k, k)||^2`, samples by iterative denoising; 100 training steps but
-only 10-step DDIM at inference (~95% of full performance). Flow matching (pi0, GR00T, SmolVLA)
-trains a velocity field `v_theta(A^tau,o,tau)` to match `u = eps-A` along a straight interpolation
-`A^tau = tau*A + (1-tau)*eps`, then integrates an ODE with as few as 4 (GR00T) to 10 (pi0) Euler
-steps — fewer steps than diffusion because the target is a straight-line field, not a curved score
-— making it the default for high-frequency dexterous control where you need multimodality and low
-latency. FAST takes the opposite bet: quantile-normalize, DCT per action dimension, quantize, BPE
-— compressing a 50-step chunk to ~30-60 tokens (vs ~350 for naive binning) — decoded
-autoregressively through the VLM's existing LLM head. Pick FAST to reuse LLM infra and get ~5x
-cheaper pretraining (pi0-FAST vs diffusion pi0), or for a single tokenizer that generalizes
-zero-shot (FAST+, 1M sequences); you pay with slower autoregressive decoding. Knowledge Insulation
-is the 2025-2026 hybrid: train the backbone on FAST tokens (representation-friendly) while
-stopping the flow expert's gradients from corrupting it, deploy only the continuous head at
-inference — 7.5x fewer training steps than pi0 for comparable or better performance.
+> [!TIP]
+> **30-second answer.** Chunking predicts the next k actions from one observation. Fewer decisions means fewer chances to drift, and it can copy human pauses a one-step policy can't. The cost is reactivity: while a chunk plays out, the robot is blind. Real systems re-predict every step and blend overlapping chunks (temporal ensembling), unlike hw3's play-16-then-replan setup.
 
-**Follow-ups:**
-- "Why does 256-bin discretization fail at high frequency?" -> 7 tokens/timestep, autoregressive,
-  350 sequential tokens for a 50-step chunk; consecutive binned tokens are near-duplicates, weak
-  learning signal.
-- "Why fewer integration steps for flow vs diffusion?" -> straight-line target field is smoother
-  than the diffusion score, so a coarse Euler solver tracks it well.
+> [!NOTE]
+> **Picture it.** Reading a whole phrase ahead when you speak instead of one word at a time: smoother, but you can't react mid-phrase if someone interrupts.
 
-**Red flags:** conflating diffusion and flow matching as "the same thing"; not knowing FAST is a
-tokenizer, not a model; claiming discrete tokens are strictly worse without acknowledging the
-5x training-cost and infra-reuse argument.
+**Key points**
 
-**Teach yourself:** Flow matching: `A^tau=tau*A+(1-tau)*eps`, loss `||v_theta(A^tau,o,tau)-u||^2`,
-`u=eps-A`; inference `A^{tau+delta}=A^tau+delta*v_theta`. FAST: quantile-normalize -> per-dim DCT
--> quantize -> BPE -> ~30-60 tokens/chunk.
+- **ACT ablation:** 1% success with k=1 → 44% with k=100, all else equal.
+- hw3 plays all 16 actions open-loop at 10 Hz: **1.6 s blind** to an obstacle that moves.
+- Temporal ensembling: query every step, weight older predictions with w_i = exp(−m·i).
+- Typical chunk sizes: OFT 8 (LIBERO) / 25 (ALOHA); pi0 50 steps at 50 Hz.
 
-**Difficulty:** senior.
+**Formula**
+
+```text
+a_{t:t+k} = π(o_t)     â_t = Σ w_i·a_t^(i) / Σ w_i,  w_i = exp(−m·i)
+```
+
+> [!CAUTION]
+> **Don't say:** Describing chunking only as "predicting several actions" without the compounding-error reason, or not knowing it costs reactivity.
+
+**Follow-ups**
+
+- *Add ensembling to hw3?* → Keep a buffer of predictions per timestep, infer every step, weighted average: k× more forward passes.
+
+![Open-loop chunks vs temporal ensembling](diagrams/chunk.svg)
+
+*Top: hw3 plays each 8-step chunk blind, then re-plans. Bottom: ACT predicts a chunk every step; at any timestep (here t = 10) several overlapping predictions exist and are blended with weights exp(−m·i), keeping chunking's smoothness without going blind.*
 
 ---
 
-### Question 4
+<a id="q4"></a>
 
-**Question:** "Draw me the architecture of a pi0- or GR00T-style VLA. Where do the parameters live
-and why is it split that way?"
+### Q4. Draw a pi0 / GR00T-style VLA. Where do the parameters live, and why is it split that way?
 
-**What is being probed:** systems-level understanding of the now-standard VLA template, including
-*why* the split exists (not just that it does).
+**🔥🔥🔥 Asked constantly** · Senior
 
-**Strong answer:** The converged recipe is a pretrained VLM backbone (PaliGemma 3B for pi0,
-Eagle/Cosmos ~2B for GR00T, Llama-2 7B for OpenVLA) doing perception and language grounding, plus a
-small, separate action expert — 100-300M params, typically a flow-matching or diffusion head —
-attending to the VLM's KV cache ("mixture of transformers") and emitting an 8-50-step action chunk.
-Two clocks run at different rates: a slow "System 2" semantic loop (VLM, ~7-10 Hz: GR00T's VLM ~10
-Hz, Helix's S2 7-9 Hz) and a fast "System 1" control loop (DiT/expert, 50-200 Hz: GR00T's DiT 120
-Hz with K=4 denoising steps, Helix's S1 200 Hz). Two reasons for the split. First, latency: a 2-7B
-VLM forward pass can't run at control rate, so "what should I be doing" (slow, semantic) is
-decoupled from "execute this now" (fast, low-level), and the fast loop consumes the latest
-proprioception against a stale-but-recent semantic latent. Second, training dynamics: gradients
-from the action expert corrupt the VLM's representations if unconstrained — pi0.5's Knowledge
-Insulation stops those gradients, trains the backbone on discrete FAST tokens, and reserves the
-continuous expert as an inference-only add-on, needing 7.5x fewer training steps for the same or
-better outcome. Embodiment-specific projectors (MLP encoders/decoders per robot's state/action
-dimensionality) sit at the boundary so the shared backbone stays embodiment-agnostic. This is why a
-VLA reasons and acts simultaneously: "which cup is dirty" doesn't need to run at 50 Hz, but the
-wrist correction that avoids the counter does.
+> [!TIP]
+> **30-second answer.** A big pretrained vision-language model (2-7B) understands the scene and instruction. A small action expert (100-300M, flow or diffusion) reads the VLM's features and emits an action chunk. They're split because a 3B model can't run at control rate, and because gradients from the action head can damage the VLM's knowledge.
 
-**Follow-ups:**
-- "S2 lags one control cycle?" -> S1 keeps executing the last latent with fresh proprioception; a
-  watchdog on latent age plus async inference hides 100-500 ms of VLM latency.
-- "Why not run the whole model at control rate?" -> a model small enough for 50-200 Hz loses most
-  of the semantic/language grounding that gives VLAs their generalization edge.
+> [!NOTE]
+> **Picture it.** A manager who decides "pick up the red cup" a few times a second, and a fast hand that makes the tiny corrections 100 times a second.
 
-**Red flags:** describing a VLA as "just a bigger BC policy"; not knowing why the action expert is
-kept separate from the backbone; unable to name the two different operating frequencies.
+**Key points**
 
-**Teach yourself:** VLA = VLM backbone (2-3B) + action expert (100-300M, flow/diffusion) reading the
-VLM's KV cache, emitting an 8-50-step chunk. System-2 (semantic, ~10 Hz) / System-1 (control,
-50-200 Hz) split.
+- **Two clocks:** slow "System 2" (~7-10 Hz) and fast "System 1" (50-200 Hz).
+- The fast loop uses fresh joint readings with a slightly stale semantic latent.
+- Per-robot projector layers at the edges keep the shared backbone embodiment-agnostic.
+- pi0.5 Knowledge Insulation stops action-head gradients from corrupting the backbone.
 
-**Difficulty:** senior/staff.
+> [!CAUTION]
+> **Don't say:** Calling a VLA "just a bigger BC policy", or not knowing why the action expert is separate.
+
+**Follow-ups**
+
+- *Why not run the whole model at control rate?* → A model small enough for 200 Hz loses the language grounding that makes VLAs generalize.
+
+![Anatomy of a pi0 / GR00T-style VLA](diagrams/vla.svg)
+
+*A big vision-language backbone runs slowly and decides what to do; a small action expert reads its features plus fresh joint readings and emits action chunks fast; a 1 kHz impedance controller below turns targets into torques.*
 
 ---
 
-### Question 5
+<a id="q13"></a>
 
-**Question:** "OpenVLA-OFT jumped from 76.5% to 97.1% on the LIBERO 4-suite average without
-changing the backbone at all. What actually changed, and why does each change matter?"
+### Q13. You have 10,000 hours of teleop data and 100 hours of real autonomous rollouts. How do you train one policy?
 
-**What is being probed:** whether the candidate can dissect an ablation into its component causes
-rather than citing the headline number, and whether "action representation > model scale" is
-understood as a general principle.
+**🔥🔥🔥 Asked constantly** · Senior · Reported: Skild AI · 🆕 added 2026-09-10
 
-**Strong answer:** Three changes, stacked. First, parallel decoding: standard OpenVLA generates
-actions autoregressively, one binned token per action dimension per timestep; bidirectional
-attention over empty "action" embedding slots instead predicts the whole chunk in one forward
-pass, giving 26x throughput and 3x lower latency alone. Second, continuous actions with an L1 loss
-replace 256-bin-per-dimension discretization: binning is lossy and gives weak training signal
-because consecutive binned tokens in a smooth trajectory are near-duplicates. Third, action
-chunking (K=8 LIBERO, K=25 ALOHA) attacks the same compounding-error problem as in Question 2. An
-ablation shows dropping the OpenVLA pretrained init costs only ~5 points — the backbone matters,
-but far less than the action-representation changes; 76.5% to ~92% comes from decoding+chunking+
-continuous-loss, the last points from pretraining and FiLM conditioning (OFT+). The general lesson
-— the answer to "what actually improves success rate" across this literature — is that action
-representation and control-loop engineering have moved success rates more than backbone scale has
-(ACT's 1%->44% chunking result, this 76.5%->97.1% result, FAST's 5x-cheaper-training result). A
-senior engineer audits the action head and inference pipeline before reaching for a bigger backbone.
+> [!TIP]
+> **30-second answer.** Pretrain on the big teleop set for broad skills, then post-train on the rollouts, which match the deployment distribution. Filter rollouts by success, or better, weight them by advantage so failures still teach something. First make sure both sources share the same action space, controller, and normalization. Hold out real rollout episodes as the eval set.
 
-**Follow-ups:**
-- "Why does 26x throughput matter beyond speed?" -> it's what makes 25-50 Hz bimanual control on
-  ALOHA feasible; slow action generation caps max control frequency regardless of chunk size.
-- "Transfers to hw3's MLP policy?" -> chunking/continuous regression already apply; parallel-vs-
-  autoregressive is moot since hw3 has no discrete tokenization.
+> [!NOTE]
+> **Picture it.** Years of textbook practice, then a few weeks of on-the-job experience that you study most closely.
 
-**Red flags:** citing the 76.5% -> 97.1% number without being able to name what changed; assuming
-the gain came from a bigger or better backbone; not connecting this to the general
-"representation > scale" pattern the interviewer is fishing for.
+**Key points**
 
-**Teach yourself:** OpenVLA-OFT = parallel bidirectional decoding + continuous L1 regression +
-chunking (K=8/25) + optional FiLM conditioning. Net: 97.1% vs 76.5% LIBERO, 26x throughput, 3x
-lower latency; pretrained-init ablation costs ~5 points.
+- Rollouts are on-policy: they show what the robot actually does, including its mistakes.
+- Options: success-filtered BC, advantage-weighted regression / IQL, or a value-conditioned policy (RECAP-style).
+- Watch for controller or firmware differences between the two sources: relabel or normalize per source.
+- Tune the mixture ratio by ablation on the held-out real set.
 
-**Difficulty:** staff.
+> [!CAUTION]
+> **Don't say:** Throwing everything into one pot with no weighting, or no check that the action spaces match.
 
 ---
 
-### Question 6
+## 🔥🔥 Common
 
-**Question:** "hw3's multicube exercise adds a goal one-hot and bin position to the state, and the
-policy has to map the *same* observation prefix to different actions depending on the goal. What
-makes goal-conditioned imitation learning hard, and how would you diagnose a policy that's ignoring
-the goal signal?"
+*Regularly asked for robot-learning roles; expect several of these.*
 
-**What is being probed:** hands-on understanding of goal/language conditioning, negative transfer,
-and a concrete diagnostic method — anchored directly in `SO100MulticubeSimEnv` / `MultiTaskPolicy`.
+<a id="q3"></a>
 
-**Strong answer:** In hw3's multicube env, three cubes sit in fixed slots and the bin slot is
-randomized; the state includes a 3-dim one-hot goal and the bin position, and `MultiTaskPolicy`
-must map an identical observation prefix to different action chunks depending purely on that
-one-hot. Hard for two reasons. First, if the goal is a small fraction of the input dimensionality,
-a policy trained with plain MSE can find a lower-loss solution that mostly ignores it and predicts
-close to the *average* action across goals — negative transfer via mode-averaging, structurally the
-same failure as unimodal-loss heads averaging multimodal demonstrations. Second, correctness-vs-
-loss mismatch: a policy that predicts the population-average trajectory when the goal token is
-noisy can still get a good MSE while being functionally goal-blind at critical decision points
-(right after grasp). To diagnose: corrupt or permute the goal one-hot at eval time and see whether
-success rate changes — if it doesn't, the policy learned a goal-independent policy that got lucky
-on averaging, the same check Label-Studio's VLA survey recommends for testing whether a model
-attends to language at all. Concretely for hw3: run `eval.py --multicube --goal-cube red/green/blue`
-on the same seeds and compare per-goal success and, more diagnostically, which cube actually ends
-up in the bin (`check_wrong_cube_in_bin`) — a policy that puts the wrong cube in the bin at a high
-rate while reporting "success" is goal-blind and the aggregate metric hides it. Fixes: up-weight or
-repeat the goal signal, condition earlier layers more strongly (FiLM-style), and balance the
-per-goal sampling ratio so no goal dominates the loss.
+### Q3. Diffusion policy vs flow matching vs FAST tokens: when would you pick each?
 
-**Follow-ups:**
-- "Why does larger chunk size worsen goal-conditioning?" -> commits further before the next
-  goal-related observation is consulted, so a wrong decision compounds over more steps.
-- "'Red' is 3x more common than 'blue' in demos?" -> resample per-goal or add a per-goal loss
-  weight; otherwise the policy overfits the majority goal and blue transfers worse.
+**🔥🔥 Common** · Senior
 
-**Red flags:** treating goal conditioning as "just concatenate the goal to the input" with no
-awareness of the averaging failure mode; not proposing a concrete corruption/ablation diagnostic;
-confusing "success rate" (cube ends up in *a* bin) with "correct goal achieved" (the *right* cube).
+> [!TIP]
+> **30-second answer.** All three exist because good actions are often multimodal and plain regression averages the modes into a bad action. Diffusion denoises in many small steps (accurate, slow). Flow matching learns a straight-line path from noise to action, so 4-10 steps are enough; it's the default for fast dexterous control. FAST turns action chunks into a few discrete tokens so an LLM head can emit them; training is about 5× cheaper, decoding is slower.
 
-**Teach yourself:** Goal-conditioned BC: `pi_theta(a|s,g)`; failure mode is learning `E[a|s]`
-(goal-marginal average) when `g` is weak/under-weighted. Diagnostic: corrupt/permute `g` at eval
-and check per-goal, not just aggregate, correctness.
+> [!NOTE]
+> **Picture it.** Three ways to draw a curve: sculpt it slowly from noise (diffusion), slide straight to it (flow), or spell it out in shorthand letters (tokens).
 
-**Difficulty:** senior.
+**Key points**
+
+- **Diffusion Policy:** 100 training steps, ~10 DDIM steps at inference.
+- **Flow matching** (pi0, GR00T, SmolVLA): 4 (GR00T) to 10 (pi0) Euler steps.
+- **FAST:** normalize → DCT per dimension → quantize → BPE: a 50-step chunk becomes ~30-60 tokens instead of ~350.
+- **Knowledge Insulation (pi0.5):** train the backbone on FAST tokens, keep a flow head for inference: 7.5× fewer training steps.
+
+**Formula**
+
+```text
+flow: A^τ = τ·A + (1−τ)·ε,   loss ‖v_θ(A^τ, o, τ) − (ε − A)‖²
+```
+
+> [!CAUTION]
+> **Don't say:** Treating diffusion and flow matching as the same thing, or not knowing FAST is a tokenizer, not a model.
+
+**Follow-ups**
+
+- *Why does 256-bin tokenization fail at high frequency?* → 7 tokens per step × 50 steps = 350 sequential tokens, and consecutive tokens are near-duplicates, so the learning signal is weak.
 
 ---
 
-### Question 7
+<a id="q6"></a>
 
-**Question:** "RT-2's co-fine-tuning on web VQA data gave roughly 2x generalization and 3x
-emergent-skill improvement over RT-1. Why does mixing in non-robot data help a *robot* policy, and
-what's the modern equivalent of this trick?"
+### Q6. Your goal-conditioned policy may be ignoring the goal. What makes goal conditioning hard and how do you check?
 
-**What is being probed:** understanding of why co-training works mechanistically, and awareness
-that the technique has evolved (Knowledge Insulation, pi0.5's data mixture) rather than staying
-static.
+**🔥🔥 Common** · Senior
 
-**Strong answer:** A VLM's language and visual-semantic representations are built from web-scale
-data; naive fine-tuning purely on ~100k robot episodes tends to overwrite or "catastrophically
-narrow" those representations toward the robot task's distribution — better at demo-vocabulary
-pick-and-place, worse at general grounding ("dog" -> the actual dog in frame; "on" vs "near"). RT-2
-kept web VQA examples *in the fine-tuning batch itself* rather than a separate robot-only phase:
-~2x generalization on average, ~3x on emergent skills, 90% vs 77% on Language-Table. The mechanism
-is regularization toward the pretraining manifold — every gradient step still sees examples
-requiring the general representation, so it can't collapse onto robot-specific shortcuts. The
-modern equivalent is richer but the same idea: pi0.5's mixture combines web VLM data, other-robot
-cross-embodiment data, multi-environment static-robot data, verbal instructions and subtask labels;
-their ablation is the number worth citing — removing web data hurts OOD-*object* generalization
-most, removing cross-embodiment/multi-environment robot data hurts *everywhere* — the components
-are compensatory, each protecting a different axis. Knowledge Insulation adds a training-dynamics
-fix on top: keep the co-training benefit but stop the action-expert's gradients from corrupting the
-backbone, needing 7.5x fewer training steps than pi0 for equal-or-better performance. The modern
-answer isn't "add web data" as one lever — it's designing a compensatory mixture and protecting the
-backbone's gradients, a systems decision, not a collection one.
+> [!TIP]
+> **30-second answer.** If the goal signal is a small part of the input, plain MSE training can win by predicting the average action across all goals, which is goal-blind. To check, corrupt or shuffle the goal at eval time. If success doesn't change, the policy isn't using it. Also check which cube actually went in the bin, not just whether one did.
 
-**Follow-ups:**
-- "How to decide the mixture ratio?" -> ablate by removing one component at a time on a fixed
-  held-out eval (pi0.5's method), start from published ratios (pi0's OXE ~9.1%) as a prior.
-- "Risk of too much web data?" -> dilutes robot-specific learning and slows convergence if
-  over-weighted; it's a regularizer, not the primary objective.
+> [!NOTE]
+> **Picture it.** A waiter who brings the most popular dish no matter what you order. He's right often enough to look fine on average.
 
-**Red flags:** describing co-training as simply "more data helps"; not being able to name which
-specific generalization axis each mixture component protects; unaware that this is now a
-compensatory *mixture design* problem rather than a single on/off lever.
+**Key points**
 
-**Teach yourself:** Co-fine-tuning keeps source-domain (web) examples in every training batch
-alongside target-domain (robot) examples, regularizing toward general representations. pi0.5
-ablation: web -> OOD-object generalization; cross-embodiment/multi-env -> generalization broadly.
+- Failure mode: learning E[a|s] (the goal-average) instead of π(a|s,g).
+- Test: permute the one-hot goal (or instruction) and watch per-goal success.
+- Fixes: stronger conditioning (FiLM), balance per-goal sampling, weight the goal signal.
+- Larger chunks make it worse: the policy commits longer before rechecking the goal.
 
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** "Just concatenate the goal" with no awareness of averaging, or treating any cube in the bin as success.
 
 ---
 
-### Question 8
+<a id="q7"></a>
 
-**Question:** "You've SFT'd a 7B VLA to 60% success on a contact-rich insertion task. The team
-wants to close the gap with RL post-training on the real robot. Design the loop, and tell me why
-naive RL on a 7B model usually fails."
+### Q7. Why does mixing web data into robot training help a robot policy? What's the modern version?
 
-**What is being probed:** practical RL-post-training knowledge (HIL-SERL, RIPT-VLA, RLPD
-ingredients) and understanding of *why* RL is unstable on large pretrained policies specifically.
+**🔥🔥 Common** · Senior
 
-**Strong answer:** Naive on-policy RL on a full 7B VLA fails for two compounding reasons: sample
-inefficiency (RL needs orders of magnitude more interaction than SFT, and rollouts cost wall-clock
-time and wear), and catastrophic forgetting (unconstrained gradients from a sparse reward can
-destroy the representations behind the 60% SFT baseline). Following HIL-SERL: RLPD-style SAC
-(`J = E[Q(s,a) - alpha*log pi(a|s)]`) with symmetric 50/50 sampling from an offline buffer (demos +
-interventions) and an online buffer, keeping demo signal dense without separate pretraining;
-LayerNorm critics plus an ensemble for off-policy stability; a learned binary reward classifier
-(~200 positive/1000 negative frames) rather than hand-shaped reward, since insertion success is
-easy to label but hard to shape analytically; bounded EE-space actions with impedance control.
-Human interventions go into *both* buffers, so corrections shape the value function rather than
-being imitated verbatim. HIL-SERL reports ~100% success on contact-rich tasks in 1-2.5 h of
-on-robot training vs 49.7% for HG-DAgger, 1.8x faster cycle time — the target number to cite. For
-the VLA-specific stability problem — updating 7B without destroying it — either restrict RL to a
-small action head/LoRA (iRe-VLA alternates online RL of the head with periodic SFT) or use a
-sparse-reward leave-one-out estimator like RIPT-VLA: `A_i = r_i - mean_{j!=i}(r_j)`, drop
-zero-advantage contexts, PPO-clip — took OpenVLA-OFT to 97.5% LIBERO and a 1-demo SFT model from
-4% to 97% in 15 iterations. RL4VLA: PPO beats GRPO/DPO for VLAs.
+> [!TIP]
+> **30-second answer.** Fine-tuning a VLM only on robot episodes narrows its general knowledge. Keeping web image-text examples in every batch acts as a regularizer, so the model still knows what a "dog" or "on top of" means. RT-2 did this and roughly doubled generalization. Today it's a designed data mixture (pi0.5) plus protecting the backbone's gradients.
 
-**Follow-ups:**
-- "Reward classifier without a simulator?" -> label a few hundred positive/negative frames from
-  real/teleop rollouts, retrain periodically as failure modes shift.
-- "Safety guardrails for real-hardware RL?" -> EE-space bounds, impedance control, force-spike
-  hard-stop, small exploration noise near the SFT policy.
+> [!NOTE]
+> **Picture it.** A new hire who keeps reading the news while learning the job, so they don't forget how the wider world works.
 
-**Red flags:** proposing vanilla PPO on the full model with a hand-written dense reward; not
-mentioning safety bounds for real-hardware RL; being unaware that RL post-training is now a
-standard, working step (treating it as speculative) rather than citing the HIL-SERL/RIPT-VLA
-results.
+**Key points**
 
-**Teach yourself:** SAC: `J = E[r + alpha*H(pi)]`. HIL-SERL: 50/50 offline/online sampling,
-LayerNorm critics, ensembles, reward classifier, EE-bounded actions. RIPT-VLA advantage:
-`A_i = r_i - mean_{j!=i}(r_j)`; drop zero-advantage groups; PPO clip.
+- **RT-2:** ~2× generalization, ~3× emergent skills vs RT-1.
+- **pi0.5 ablation:** removing web data hurts new-object generalization; removing other-robot data hurts everywhere.
+- Pick ratios by removing one component at a time on a fixed held-out eval.
+- Too much web data dilutes robot learning; it's a regularizer, not the goal.
 
-**Difficulty:** staff.
+> [!CAUTION]
+> **Don't say:** "More data helps" with no mechanism, or treating it as one on/off switch.
 
 ---
 
-### Question 9
+<a id="q8"></a>
 
-**Question:** "A demonstrator's brake light predicts braking better than the road ahead does — the
-policy learns to key off the brake light instead of the actual driving-relevant cues. How does this
-happen in imitation learning, and how do you prevent it?"
+### Q8. A 7B VLA is at 60% on an insertion task. Design RL fine-tuning on the real robot. Why does naive RL fail?
 
-**What is being probed:** understanding of causal confusion in IL (Causal Confusion in Imitation
-Learning, de Haan et al. 2019) beyond the standard covariate-shift story — a different, subtler
-failure mode interviewers use to check depth.
+**🔥🔥 Common** · Staff
 
-**Strong answer:** Plain BC is purely correlational: it fits `p(a|s)` with no notion of which parts
-of `s` causally determine `a` versus which are merely correlated because both are downstream of the
-expert's decision. The brake light is the classic case: the expert's decision to brake causes both
-the light and the braking action, so in training data the light is a near-perfect, low-noise
-predictor of the action — better than the causally relevant obstacle. A policy trained with more
-state can shortcut on this confound, then fail catastrophically exactly where confound and true
-cause diverge (the light is broken; in a robotic analogue, a state variable informative only
-because it's derived from the expert's own prior action). De Haan et al. show that *more history*
-often makes this worse, since it hands the model more confounded signal to shortcut on. Fixes:
-history/feature dropout (mask information the policy shouldn't causally depend on); DAgger-style
-interventional data, since querying the expert at states the policy actually visits breaks the
-artificial correlation; targeted feature ablation before training; auditing what the model attends
-to rather than trusting a high training-set fit. In a VLA context this maps onto "why VLAs ignore
-language" — a visual shortcut can correlate with the correct action without language being
-causally used, why Label Studio's audit (corrupt the instruction, check if output changes) is a
-causal-confusion test in disguise.
+> [!TIP]
+> **30-second answer.** Naive RL needs far too many real rollouts and its noisy gradients can wreck what SFT learned. Use the HIL-SERL recipe: off-policy SAC with half the batch from demos and interventions and half from online data, stable critics, a learned success classifier as reward, bounded end-effector actions over impedance control, and human corrections. Only update a small head or LoRA adapters on the 7B model.
 
-**Follow-ups:**
-- "Different from covariate shift?" -> covariate shift is distribution mismatch (right features,
-  wrong test-time states); causal confusion is feature selection (wrong features, even in-dist).
-- "Test hw3's `ObstaclePolicy` for it?" -> zero `state_obstacle` at eval; if success rate doesn't
-  collapse, the policy may key off a spuriously correlated feature instead.
+> [!NOTE]
+> **Picture it.** You don't retrain a surgeon from scratch. You coach the last 40% with supervised practice and guardrails.
 
-**Red flags:** conflating causal confusion with covariate shift; no concrete mitigation beyond
-"collect more data"; not recognizing the analogy to VLA language-grounding failures.
+**Key points**
 
-**Teach yourself:** BC fits `p(a|s)` correlationally; features that are *effects* of the expert's
-decision (not causes) can be spuriously predictive in-distribution, catastrophic OOD. Mitigations:
-history/feature dropout, interventional (DAgger) data, feature-ablation audits.
+- **HIL-SERL:** ~100% on contact-rich tasks in 1-2.5 h of robot time vs 49.7% for HG-DAgger; 1.8× faster cycles.
+- Reward: binary classifier from ~200 positive / 1,000 negative frames.
+- **RIPT-VLA:** leave-one-out advantage, PPO clip: 1-demo SFT from 4% to 97%.
+- Safety: EE-space bounds, impedance control, force-spike stop, small exploration noise.
 
-**Difficulty:** senior.
+**Formula**
+
+```text
+RIPT advantage: A_i = r_i − mean_{j≠i}(r_j)
+```
+
+> [!CAUTION]
+> **Don't say:** Vanilla PPO on the full model with a hand-written dense reward, and no safety bounds.
 
 ---
 
-### Question 10
+<a id="q9"></a>
 
-**Question:** "hw3 derives actions offline as `a_t = s_{t+1} - s_t` (with a relative-rotation
-variant for `ee_full`) rather than using the raw absolute commanded action. Why design the action
-space this way, and what breaks if you get it wrong?"
+### Q9. The brake light predicts braking better than the road does. What is causal confusion and how do you prevent it?
 
-**What is being probed:** whether the candidate understands action-space design as a first-order
-engineering decision (not an afterthought), grounded in the exact hw3 code path.
+**🔥🔥 Common** · Senior
 
-**Strong answer:** hw3's `compute_actions.py` computes delta actions from consecutive *achieved*
-states rather than logging the raw commanded signal, for `ee`/`ee_full` (`dpos = p_{t+1}-p_t`,
-rotation `q_rel = q_{t+1} (x) conj(q_t)` converted to Euler) and `joints` (raw joint delta). Three
-reasons this matters. First, normalization: a delta-action distribution is naturally zero-centered
-and roughly unimodal per dimension, which plays well with `Normalizer`'s mean/std standardization
-and an MSE objective — absolute positions have a much wider, task-position-dependent range that's
-harder to normalize consistently across episodes with different start poses. Second, compounding-
-error robustness: a small delta prediction perturbs the trajectory by a bounded amount rather than
-teleporting the end-effector to a wrong absolute location, directly reducing the practical impact
-of `eps` in the O(eps*T^2) bound from Question 1. Third, a subtle bug class: `apply_action` in
-`hw3/eval_utils.py` applies deltas to the *command* (`mocap_pos += d`), not the achieved state — if
-training-time delta computation and eval-time application don't share a reference frame, you get
-silent drift that shows up only as a lower success rate, not a crash. The repo documents exactly
-this kind of gotcha: raw teleop resets shift only the lower obstacle wall while eval-time
-randomization shifts both walls together, immaterial at 1 cm std but the general shape of bugs
-action-space/randomization mismatches produce. This is also why hw3 keeps `action_gripper`
-*absolute* rather than delta: mixing it into the delta convention would let the gripper target
-drift with accumulated normalization error instead of tracking a clean open/close signal.
+> [!TIP]
+> **30-second answer.** Behavior cloning learns correlations, not causes. A signal caused by the expert's decision (the brake light) predicts the action perfectly in training, so the policy keys off it and fails when it breaks. Fixes: drop out suspicious features or history, collect interventional (DAgger) data, and ablate inputs to see what the policy relies on.
 
-**Follow-ups:**
-- "Why is the gripper action absolute?" -> naturally bimodal (open/closed); an absolute target
-  avoids drift across a long episode and is easier to imitate than deltas toward a binary goal.
-- "Deltas from commanded vs achieved states?" -> under tracking error (contact, controller lag)
-  the recorded action wouldn't reflect physical reality, mismatching inference-time observations.
+> [!NOTE]
+> **Picture it.** Learning that umbrellas cause rain because they always appear together.
 
-**Red flags:** treating action-space choice as a minor implementation detail; not recognizing that
-absolute vs delta interacts with normalization and compounding error; missing why the gripper is a
-deliberate exception to the delta convention.
+**Key points**
 
-**Teach yourself:** `a_t = s_{t+1}-s_t` (achieved-state difference), applied at inference as
-`command_{t+1} = command_t + a_hat_t` — training and inference must share the reference frame.
-Rotation deltas compose via `q_rel = q_{t+1}*conj(q_t)`, not Euler subtraction.
+- Different from covariate shift: that's wrong states; this is wrong features even in-distribution.
+- More history can make it worse: more confounded signal to shortcut on.
+- Same test as "does the VLA ignore language?": corrupt the input, see if behavior changes.
 
-**Difficulty:** senior (junior candidates often haven't thought about action-space design at all).
+> [!CAUTION]
+> **Don't say:** Confusing it with covariate shift, or only proposing more data.
 
 ---
 
-### Question 11
+<a id="q10"></a>
 
-**Question:** "You have a fixed budget: either collect 500 more demonstrations in your existing 3
-environments, or collect 100 demonstrations each in 5 new environments. Which do you pick, and
-what's your evidence?"
+### Q10. Why use delta actions (a_t = s_{t+1} − s_t) instead of absolute targets, and why is the gripper different?
 
-**What is being probed:** the "diversity beats volume" data-scaling finding and whether the
-candidate can reason about a collection-budget trade-off with a cited empirical result rather than
-intuition alone — this is the "what actually improves success rate" question in disguise.
+**🔥🔥 Common** · Senior
 
-**Strong answer:** Take the 5-new-environments option; the evidence is the empirical data-scaling
-law from "Data Scaling Laws in Imitation Learning" (>40k demos, >15k rollouts): success rate
-follows a rough power law in the *number of environments and objects*, not raw demo count, and
-demos *per* environment saturate quickly — the 500th demo in an already-seen environment is worth
-far less than the first demo in a new one. 4 collectors working one afternoon across diverse
-settings got ~90% success in unseen environments/objects, a result you can't get by piling more
-demos into existing cells. Corroborated elsewhere: DROID's 564 scenes beat OXE-trained policies by
-17 points OOD; pi0.5 needed only ~100 distinct training environments to approach a policy trained
-directly in the test home. Concretely: if the existing 3 environments are near their per-
-environment saturation point (check a learning curve — success vs demos/environment, look for the
-knee, commonly cited around 500-1,000 demos/task), the 500-in-3 option is nearly wasted spend,
-while 100-in-5 buys coverage on the axis the power law says matters. Caveat: if the deployment
-target is *only* those 3 environments (a fixed cell, not a generalist policy), the calculus flips —
-in-distribution volume is the right lever. The real answer is conditional: generalist deployment
-favors diversity by the power law; fixed-cell deployment needs the saturation curve checked first.
+> [!TIP]
+> **30-second answer.** Deltas are centered near zero and don't depend on where the episode started, so they normalize well. A small error nudges the arm instead of teleporting it somewhere wrong. The gripper stays absolute because it's basically open or closed, and its state saturates on contact while the command still says "squeeze".
 
-**Follow-ups:**
-- "Measure the saturation point?" -> plot success vs demos/environment on held-out eval; find
-  where marginal slope drops near zero.
-- "Does this generalize to a fixed Agile Robots-style assembly cell?" -> unverified for Agile
-  Robots specifically; the general pattern (diversity within the cell beats repeat count past the
-  knee) should transfer but needs validating with the team's own learning curves.
+> [!NOTE]
+> **Picture it.** Giving directions as "two steps left" rather than GPS coordinates: easier to learn, and a small mistake stays small.
 
-**Red flags:** picking "more demos, more data is always better" without citing evidence; not being
-able to state the power-law finding or a concrete number (DROID's 17-point OOD gap, the ~90%
-one-afternoon result); failing to note the fixed-cell exception.
+**Key points**
 
-**Teach yourself:** Success ~ power law in number of environments/objects; demos per environment
-saturate after tens-to-low-hundreds. For generalist policies, spend budget on scene/object/lighting
-diversity and cross-site collection over repeat volume in one cell.
+- Rotation deltas compose with quaternions: q_rel = q_{t+1} ⊗ conj(q_t), never Euler subtraction.
+- Training and inference must share the same reference frame, or you get silent drift.
+- Delta from achieved state vs commanded state matters under contact or controller lag.
 
-**Difficulty:** staff.
+> [!CAUTION]
+> **Don't say:** Treating the action space as a minor detail.
 
 ---
 
-### Question 12
+<a id="q11"></a>
 
-**Question:** "Design the post-training loop for a VLA that will be fine-tuned on a new precision-
-assembly task with only 50 initial demonstrations. Walk me through the stages, and tell me what data
-each stage produces for the next."
+### Q11. Budget: 500 more demos in your 3 environments, or 100 each in 5 new ones?
 
-**What is being probed:** end-to-end systems thinking across the whole data-to-model pipeline —
-the core competency the JD calls out — using the concrete building blocks covered above rather than
-abstract description.
+**🔥🔥 Common** · Staff
 
-**Strong answer:** Stage 1, seed SFT: 50 teleop demos is in the same ballpark as ACT's per-task
-demo count (50/task) and Gemini On-Device's fine-tuning regime (50-100), so a first SFT pass on a
-pretrained VLA (frozen or LoRA'd backbone, action head fine-tuned) with chunking and continuous
-regression is the right start — expect 30-70% success, not production-ready. Stage 2, evaluate and
-characterize failures: run enough seeded episodes for a Wilson CI (at n=20, 16/20 is only a 58-92%
-CI; need ~50+ for a tight enough interval to compare checkpoints), and build a failure taxonomy,
-not just a scalar — this decides whether the next stage is more data, DAgger, or RL. Stage 3a, if
-failures cluster near a specific state region (approach-to-contact): run HG-DAgger exactly like
-`hw3/scripts/dagger_eval.py` — policy drives, human intervenes at the failure region, only takeover
-segments recorded and merged via `compute_actions.py`-style aggregation, retrain. Stage 3b, if
-failures are diffuse or contact-rich (assembly insertion): move to RL post-training per Question 8
-— HIL-SERL-style RLPD with a learned reward classifier and EE-bounded actions, since success/
-failure is easy to label from images but hard to shape analytically. Both feed the same loop: more
-data -> retrain -> re-evaluate. Stage 4, before deployment: sim-to-real correlation check if a
-simulator exists (SimplerEnv-style paired rollouts, rank correlation via MMRV/Pearson) so future
-iterations can be partially validated in sim; otherwise rely on the Stage 2 real-hardware suite as
-the gate. Stage 5, deploy with monitoring: log every production episode back into the training
-schema, closing the loop so autonomous rollouts become the next round's DAgger/RL data. The key
-systems point: the *type* of data collected next (more demos vs takeover vs RL rollouts) is chosen
-from the Stage 2 failure taxonomy, not decided up front — collecting more of the same data for a
-distribution-shift failure wastes budget, and running RL for a simple coverage gap wastes
-engineering time a data-diversity fix would have solved more cheaply.
+> [!TIP]
+> **30-second answer.** Five new environments, for a generalist policy. Success follows roughly a power law in the number of distinct environments and objects, and demos per environment saturate fast (around 50). The exception: if you only ever deploy in those 3 cells, check the saturation curve first; more in-distribution data may be right.
 
-**Follow-ups:**
-- "DAgger vs RL budget split?" -> DAgger for narrow, identifiable failure states a human can
-  safely intervene on; RL for continuous failure regions or where success is easier to verify than
-  to demonstrate precisely.
-- "Skip Stage 2's CI, eyeball 5 rollouts?" -> at n=5 one lucky/unlucky episode swings the observed
-  rate by 20 points — can't tell a real regression from noise.
+> [!NOTE]
+> **Picture it.** Learning a language: 5 conversations with 5 different people beats 500 with the same friend.
 
-**Red flags:** listing pipeline stages with no data flow between them; jumping straight to "add RL"
-without a failure taxonomy; ignoring statistical uncertainty in the evaluation numbers; no mention
-of feeding production data back into collection.
+**Key points**
 
-**Teach yourself:** Loop: collect -> derive actions/schema -> curate -> train (SFT, then DAgger or
-RL based on a failure taxonomy) -> evaluate (sim + real gate with CIs) -> deploy with production
-logging -> feed back into collection. Stage-3 choice is set by *what kind* of failure Stage 2
-reveals, not fixed in advance.
+- "Data Scaling Laws in IL": 4 people, one afternoon, 32 environments → ~90% in unseen scenes.
+- **DROID:** 564 scenes beat OXE-trained policies by 17 points out-of-distribution.
+- Measure it: plot success vs demos-per-environment and find the knee.
 
-**Difficulty:** staff.
+> [!CAUTION]
+> **Don't say:** "More data is always better" with no evidence, or missing the fixed-cell exception.
+
+---
+
+<a id="q14"></a>
+
+### Q14. When would you learn a world model instead of a policy directly?
+
+**🔥🔥 Common** · Senior · Reported: Skild AI · 🆕 added 2026-09-10
+
+> [!TIP]
+> **30-second answer.** When you want to plan, evaluate policies "in imagination", or use lots of action-free video. A world model predicts what happens next given an action, so one model can serve many tasks. The price is model error: a planner will exploit its mistakes, so you need short horizons, uncertainty penalties, or real checks.
+
+> [!NOTE]
+> **Picture it.** Learning how the world reacts (physics) versus memorizing one route. Physics transfers to new routes; a route doesn't.
+
+**Key points**
+
+- Good fit: sample-expensive tasks, planning, evaluation (e.g. Cosmos-style neural simulators).
+- Policies are faster at run time: one forward pass, no planning.
+- Model exploitation: the optimizer finds actions the model wrongly rates as great.
+
+> [!CAUTION]
+> **Don't say:** Saying world models are strictly better, without the model-bias cost.
+
+---
+
+## 🔥 Deep cut
+
+*Role-specific or senior/staff depth. Rarer, but it's what separates strong candidates.*
+
+<a id="q5"></a>
+
+### Q5. OpenVLA-OFT went from 76.5% to 97.1% on LIBERO without changing the backbone. What changed?
+
+**🔥 Deep cut** · Staff
+
+> [!TIP]
+> **30-second answer.** Three changes to how actions are produced: predict the whole chunk in one parallel pass instead of token by token, output continuous actions with an L1 loss instead of 256 bins, and chunking. The lesson: action representation and control-loop engineering moved success more than model size.
+
+> [!NOTE]
+> **Picture it.** Same brain, better hands: the upgrade was the output format, not the thinking.
+
+**Key points**
+
+- Parallel decoding alone: **26× throughput, 3× lower latency**.
+- Dropping the pretrained init costs only ~5 points: the backbone matters less than the action head.
+- Same pattern elsewhere: ACT chunking 1%→44%, FAST ~5× cheaper training.
+- Senior move: audit the action head and inference pipeline before buying a bigger backbone.
+
+> [!CAUTION]
+> **Don't say:** Quoting the number without knowing what changed, or assuming a bigger backbone did it.
+
+---
+
+<a id="q12"></a>
+
+### Q12. Design the post-training loop for a VLA on a new assembly task with only 50 demos.
+
+**🔥 Deep cut** · Staff
+
+> [!TIP]
+> **30-second answer.** 1) SFT with chunking (expect 30-70%). 2) Evaluate with enough trials for a real interval and build a failure taxonomy. 3a) Failures clustered in one state region → HG-DAgger there. 3b) Diffuse, contact-rich failures → RL fine-tuning (HIL-SERL). 4) Sim-vs-real check if you have a sim. 5) Deploy with logging so every episode becomes next round's data.
+
+> [!NOTE]
+> **Picture it.** A doctor doesn't order every test. The diagnosis (failure taxonomy) decides the treatment (DAgger vs RL vs more data).
+
+**Key points**
+
+- The type of data you collect next comes from the failure taxonomy, not a fixed plan.
+- n=5 rollouts: one lucky episode swings the rate 20 points.
+- DAgger for narrow, human-safe failure states; RL when success is easier to check than to demonstrate.
+
+> [!CAUTION]
+> **Don't say:** Stages with no data flowing between them, or jumping to RL without diagnosing.
 
 ---
 
@@ -607,7 +469,7 @@ reveals, not fixed in advance.
 - Causal Confusion in Imitation Learning: https://arxiv.org/pdf/1905.11979
 - Ross & Bagnell / DAgger cost bounds: research note 02 (Ross & Bagnell 2010/2011)
 - VLA data survey (LIBERO-PRO, coreset, language-ignoring): https://labelstud.io/blog/vla-robot-data-problem/
-- hw3 code (this repo): `hw3_imitation_learning/scripts/record_teleop_demos.py`,
+- hw3 code (this repo): `imitation_learning/scripts/record_teleop_demos.py`,
   `scripts/compute_actions.py`, `scripts/dagger_eval.py`, `scripts/train.py`, `scripts/eval.py`,
   `hw3/dataset.py`, `hw3/model.py`, `hw3/eval_utils.py`, `hw3/sim_env.py`, `README.md`
 
@@ -615,4 +477,4 @@ reveals, not fixed in advance.
 to Agile Robots' precision-assembly cells (Question 11) is an extrapolation from general-purpose
 manipulation results, not an Agile-Robots-specific finding, flagged as such in that answer. All
 other numeric claims trace to the sources above and to
-`research_notes/03_vla_and_robot_foundation_models.md` and `research_notes/repo_hw3_imitation_learning.md`.
+`research_notes/03_vla_and_robot_foundation_models.md` and `research_notes/repo_imitation_learning.md`.

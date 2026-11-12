@@ -2,8 +2,8 @@
 Reference solution for ex04_sac_losses.
 
 Implements the core loss functions and update mechanics of Soft Actor-Critic
-(SAC), mirroring hw4_reinforcement_learning/exercises/ex4_sac.py and
-hw4_reinforcement_learning/rl/networks.py from the ETH robot-learning course.
+(SAC), mirroring reinforcement_learning/exercises/ex4_sac.py and
+reinforcement_learning/rl/networks.py from the ETH robot-learning course.
 
 Dependencies: Python standard library, numpy, torch only.
 """

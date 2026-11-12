@@ -1,8 +1,8 @@
 """Reference solution: PPO core math (GAE, KL, clipped losses, adaptive LR).
 
 This mirrors the on-policy update math used in
-``hw4_reinforcement_learning/exercises/ex3_ppo.py`` (PPOAgent) and
-``hw4_reinforcement_learning/rl/buffers.py`` (RolloutBuffer.compute_returns),
+``reinforcement_learning/exercises/ex3_ppo.py`` (PPOAgent) and
+``reinforcement_learning/rl/buffers.py`` (RolloutBuffer.compute_returns),
 factored into small, independently testable functions. Dependencies: Python
 stdlib, numpy, torch only.
 """

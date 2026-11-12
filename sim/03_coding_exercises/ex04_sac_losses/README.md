@@ -393,15 +393,15 @@ SAC's mechanics to the rest of the data-to-model pipeline:
 
 ## Course files this mirrors
 
-- `hw4_reinforcement_learning/exercises/ex4_sac.py` — `SACAgent` class:
+- `reinforcement_learning/exercises/ex4_sac.py` — `SACAgent` class:
   `compute_critic_loss`, `compute_actor_loss`, `compute_alpha_loss`,
   `soft_update_targets`, `update`.
-- `hw4_reinforcement_learning/rl/networks.py` — `QNet`, `DoubleQNet`,
+- `reinforcement_learning/rl/networks.py` — `QNet`, `DoubleQNet`,
   `SquashedGaussianActor` (tanh-squashed sampling with the log-prob
   correction lives in `SquashedGaussianActor.act`).
-- `hw4_reinforcement_learning/exercises/ex4_sac_config.py` — reference
+- `reinforcement_learning/exercises/ex4_sac_config.py` — reference
   hyperparameters (`gamma=0.99`, `tau=0.005`, `init_alpha=0.2`,
   `target_entropy=None` → `-act_dim`, all three learning rates `3e-4`,
   MLP `[256, 128, 128]`).
-- `hw4_reinforcement_learning/rl/buffers.py` — `ReplayBuffer` /
+- `reinforcement_learning/rl/buffers.py` — `ReplayBuffer` /
   `ReplayBatch`, the off-policy data source SAC trains from.

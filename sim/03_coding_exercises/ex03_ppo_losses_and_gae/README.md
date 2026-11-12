@@ -434,16 +434,16 @@ the equations, connects the math back to the rest of the stack unprompted:
 
 ## Course files this exercise mirrors
 
-- `/data/dust/user/oezkanay/src/ethz-course-2026/hw4_reinforcement_learning/exercises/ex3_ppo.py`
+- `/data/dust/user/oezkanay/src/ethz-course-2026/reinforcement_learning/exercises/ex3_ppo.py`
   -- `PPOAgent.compute_kl_mean`, `.compute_surrogate_loss`,
   `.compute_value_loss`, `.compute_entropy_loss`, `.adjust_learning_rate`,
   and the `.update()` loop that assembles them.
-- `/data/dust/user/oezkanay/src/ethz-course-2026/hw4_reinforcement_learning/rl/buffers.py`
+- `/data/dust/user/oezkanay/src/ethz-course-2026/reinforcement_learning/rl/buffers.py`
   -- `RolloutBuffer.compute_returns`, the exact GAE-lambda backward
   recursion this exercise's `compute_gae` mirrors (note: advantage
   normalization is applied there as a separate step *after* the raw GAE
   computation, and is intentionally out of scope for `compute_gae` here).
-- `/data/dust/user/oezkanay/src/ethz-course-2026/hw4_reinforcement_learning/exercises/ex3_ppo_config.py`
+- `/data/dust/user/oezkanay/src/ethz-course-2026/reinforcement_learning/exercises/ex3_ppo_config.py`
   -- default hyperparameters (`gamma=0.99`, `gae_lambda=0.95`,
   `clip_ratio=0.2`, `target_kl=0.01`) used as realistic defaults in the
   tests and background section above.

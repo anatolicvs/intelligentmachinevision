@@ -1,307 +1,406 @@
 # Simulation, Synthetic Data & Sim-to-Real
 
-*Question bank 05 of the Senior Robotic Learning Engineer (Agile Robots SE) interview simulation.*
+*Simplified and re-ordered by how often each question is asked (updated 2026-09-10). Question numbers are stable IDs: the interview script's references (e.g. "QB01 Q2") still point to the same questions. The full technical answers, with every source, are preserved in [detailed/05_simulation_and_synthetic_data.md](detailed/05_simulation_and_synthetic_data.md).*
 
-**How interviewers probe this area.** For a role that owns "collection through post-training to on-robot deployment," these questions test whether you treat simulation as one lever in a data-to-model pipeline, not a hobby. Expect a simulator-selection warm-up (Isaac Sim/Lab vs MuJoCo/MJX vs Genesis vs ManiSkill3) that checks whether you've actually profiled a simulator rather than quoted a marketing FPS number; a demo-augmentation question (MimicGen-style) that checks whether you understand the mechanism, not "AI generates demos"; a domain-randomization question wanting the formal objective and its honest cost; a real-to-sim question (twin vs cousin, Gaussian splatting) that probes when photorealism matters and when it doesn't; a sim-evaluation question wanting a named metric (MMRV) instead of "we ran it in sim and it looked fine"; and, given the company's precision-assembly mission, a contact-rich manipulation question where locomotion-style DR doesn't simply transfer. The strongest signal throughout is systems thinking: can you say concretely how a decision at collection/generation time (camera pose, contact model, randomization range) propagates into a training- or evaluation-stage number, with real figures instead of vague confidence.
+**How interviewers probe this area.** Simulation is one lever in the data-to-model pipeline, not a hobby. Expect simulator choice, demonstration augmentation, domain randomization, twins vs cousins, sim-based evaluation, and (for this company) contact-rich assembly, always with real figures rather than vague confidence.
 
----
+**Legend:** 🔥🔥🔥 asked constantly · 🔥🔥 common · 🔥 deep cut · 🆕 added in the 2026-09-10 update. Answer shape: say the answer in one sentence, explain why, put a number on it, name the trade-off. See [00_most_asked_index.md](00_most_asked_index.md) for the cross-topic study order.
 
-## Q1. Simulator selection for a synthetic-data pipeline
+## Study order (most asked first)
 
-**Question:** "We need a synthetic-data pipeline for a bimanual assembly cell. Isaac Sim/Lab, MuJoCo/MJX, or ManiSkill3/Genesis — how do you actually decide, rather than picking the biggest FPS number?"
-
-**What is being probed:** Real trade-offs (rendering fidelity, contact solver quality, throughput, asset pipeline) vs vendor marketing; awareness that published benchmarks mislead.
-
-**Strong answer:** Isaac Sim/Lab wins when I need RTX sensors, USD assets, Omniverse Replicator for structured DR, and Cosmos Transfer for photoreal video; Isaac Lab 2.2 also ships a joint-friction actuator model built with Hexagon/maxon specifically for sim-to-real parity, which matters for a precision cell. Classic MuJoCo is right for real-time MPC/teleop (mature contact solver, low latency); MJX (JAX port) gives autodiff for gradient-based work; MJWarp gives maximum GPU-parallel throughput (its README claims up to 152x over MJX on locomotion, 313x on manipulation, unverified independently) and now backs Newton (NVIDIA/DeepMind/Disney). ManiSkill3 is strong for vision-based RL specifically: 4.4 GB vs 14.1 GB memory at 128 cartpole envs vs Isaac Lab, 30K+ FPS RGBD on an RTX 4090, and it ships the SIMPLER real-to-sim eval envs directly.
-
-The cautionary tale is Genesis: its "43M FPS" headline came from a minimal Franka scene that took one action then idled >90% of the episode, self-collision off, one substep. An independent corrected benchmark found ~0.29M FPS (150x lower), 3-10x slower than ManiSkill3 on real cube-picking, and ~10x real time with cameras vs ~1,000x for Isaac Lab/ManiSkill3. Lesson: never trust a simulator throughput number not measured in your own scene, with your contacts and rendering on.
-
-**Follow-ups:**
-- *Contact-rich insertion instead of pick-and-place?* → Prioritize contact-solver quality and substep count over FPS; IndustReal used Isaac Gym with SDF rewards specifically because naive contact rewards don't shape tight-tolerance insertion.
-- *Run two simulators in one pipeline?* → Common (MJX for scale RL, Isaac Sim for photoreal eval), risk is two asset/parameter sources of truth drifting apart.
-- *Validate a simulator's contact model?* → System ID against real replay trajectories, then check sim-real rank correlation (SRCC) holds across 2-3 known-different policies before trusting it at scale.
-
-**Red flags:** Quoting vendor FPS unqualified; "Isaac Sim is always better"; not distinguishing MJX (autodiff) from MJWarp (throughput); never run a simulator at scale.
-
-**Teach yourself:** Isaac Sim/Lab = GPU-parallel physics + photoreal RTX rendering + USD assets + sensor sim — bottleneck is perception fidelity/asset diversity. MuJoCo family: mature validated contact solver; MJX trades speed for differentiability; MJWarp trades autodiff for throughput (non-deterministic on GPU). ManiSkill3 (SAPIEN): memory-efficient GPU-parallel vision RL. Throughput depends on scene complexity, substeps, whether contact/rendering are on — reproduce in your own task before trusting a number.
-
-**Difficulty:** senior.
+| How often | Question | Level |
+|---|---|---|
+| 🔥🔥🔥 | [Q3. Define domain randomization mathematically. What does it approximate, and what does it cost?](#q3) | Senior |
+| 🔥🔥🔥 | [Q10. Locomotion sim-to-real is largely solved. Why is contact-rich precision assembly so much harder?](#q10) | Staff |
+| 🔥🔥🔥 | [Q14. Your sim-trained policy fails on the real robot (e.g. a quadruped on ice it never saw). Where does sim-to-real break first, and what do you change?](#q14) | Senior |
+| 🔥🔥 | [Q1. Isaac Sim/Lab vs MuJoCo/MJX vs ManiSkill3: how do you pick a simulator?](#q1) | Senior |
+| 🔥🔥 | [Q2. You have 200 peg-in-hole teleop demos and can't afford 20,000 more. How do you get there? (MimicGen)](#q2) | Senior |
+| 🔥🔥 | [Q5. Digital twin or digital cousin? Why does the answer differ for evaluation vs training?](#q5) | Senior |
+| 🔥🔥 | [Q7. Explain teacher-student training for sim-to-real. Where does imitation learning show up inside RL?](#q7) | Staff |
+| 🔥🔥 | [Q11. What does system identification mean concretely, and where does it stop helping?](#q11) | Senior |
+| 🔥🔥 | [Q13. Adding generated sim data raised the sim benchmark but lowered real success. Diagnose it.](#q13) | Staff |
+| 🔥 | [Q4. How does Automatic Domain Randomization (ADR) work?](#q4) | Staff |
+| 🔥 | [Q6. Would you use Gaussian splatting in the sim-to-real pipeline? For what?](#q6) | Senior |
+| 🔥 | [Q8. Build a sim evaluation suite that predicts which of two checkpoints is better on the real robot. How do you know it's trustworthy?](#q8) | Staff |
+| 🔥 | [Q9. Could a video generation model replace teleoperation for new behaviors?](#q9) | Staff |
+| 🔥 | [Q12. LLMs procedurally generating robot tasks and scenes: what has actually been delivered?](#q12) | Senior |
 
 ---
 
-## Q2. MimicGen-style demonstration augmentation
+## 🔥🔥🔥 Asked constantly
 
-**Question:** "You have 200 teleop demos of a peg-in-hole task and can't afford 20,000 more teleop episodes. How do you get there?"
+*Shows up in most robotics/ML loops or was reported verbatim at robot-learning companies.*
 
-**What is being probed:** Understanding the actual mechanism — object-centric SE(3) retargeting, replay, success filtering — not "AI makes more demos."
+<a id="q3"></a>
 
-**Strong answer:** This is MimicGen: <200 human demos → 50K+ demos across 18 tasks. Split each source demo into object-centric subtask segments; express each segment's end-effector poses relative to the object pose `T_obj_src`; in a new scene with object pose `T_obj_new`, apply the rigid transform `T_obj_new · (T_obj_src)^-1`, splice a short interpolation to the transformed segment start, execute through the real controller in sim, and keep the episode only if it succeeds. This is re-execution through physics, not dataset editing — a bad transform simply fails and is filtered. DexMimicGen extends this to bimanual/dexterous manipulation with synchronized dual-arm transforms: 60 source demos → 21K across 9 tasks/3 embodiments, real can-sorting 0% (4 demos) → 90% (40 generated) on a GR-1.
+### Q3. Define domain randomization mathematically. What does it approximate, and what does it cost?
 
-For peg-in-hole: build/reuse a twin with known object poses; sample the initial-state distribution I actually need at deployment (pose ranges, distractors) rather than a training-convenient one — RoboCasa shows generated-data diversity is bounded by the sampled initial-state distribution; track generation success rate as a data-quality metric; be careful that kinematic retargeting may not respect force/compliance for the insertion segment specifically — validate it separately, possibly with force-aware replay. Finally co-train generated with the 200 real demos rather than training on generated data alone (co-training mixes best around 99% sim).
+**🔥🔥🔥 Asked constantly** · Senior · Reported: Skild AI
 
-**Follow-ups:**
-- *Non-rigid target object?* → Breaks the transform assumption; deformables/liquids are a flagged limitation across RoboCasa, RialTo, and the co-training paper.
-- *How do you know generated data helps the real policy, not just sim?* → Track held-out real validation, not sim success rate — camera misalignment can improve sim metrics while degrading real.
-- *What does a collapsing generation success rate signal?* → Widening the pose range past the physically valid regime for the transform assumption.
+> [!TIP]
+> **30-second answer.** Train one policy to maximize the expected return over a distribution of simulator parameters (friction, mass, gains, delays, textures). It approximates robust control, which optimizes the worst case, but only in expectation: no guarantee for a parameter outside the range. Wider ranges make a more conservative, often lower-peak policy.
 
-**Red flags:** "Generative model hallucinates demos"; not knowing failed episodes are filtered; assuming this works for deformables; no real-data validation.
+> [!NOTE]
+> **Picture it.** Practicing free throws in wind, rain, and noise so a quiet gym feels easy, but you may lose a bit of peak form.
 
-**Teach yourself:** Segment poses relative to `T_obj^src`; retarget by `T_obj^new · (T_obj^src)^-1`; interpolate, execute, filter by success. Requires known rigid object poses; generated diversity = sampled initial-state diversity.
+**Key points**
 
-**Difficulty:** senior.
+- Typical ranges: mass ×0.7-1.3, PD gains ×0.75-1.25, delay 20-60 ms.
+- Domain randomization changes the MDP; augmentation edits a fixed dataset.
+- Too wide: stalled training, or much worse nominal performance.
 
----
+**Formula**
 
-## Q3. Domain randomization: formal objective and its cost
+```text
+θ* = argmax_θ E_{e~p(e)} E_τ[ Σ γᵗ r_t ]
+```
 
-**Question:** "Define domain randomization mathematically, say what it approximates, and what it costs."
+> [!CAUTION]
+> **Don't say:** "Randomize everything as much as possible."
 
-**What is being probed:** Rigor — the objective, the connection to robust control, the real trade-off (conservatism vs coverage), and DR vs augmentation.
+![Domain randomization only covers what's in range](diagrams/dr.svg)
 
-**Strong answer:** DR trains a policy blind to simulator parameters `e` (friction, mass, gains, delays, textures) by maximizing *expected* return over `p(e)`: `theta* = argmax_theta E_{e~p(e)} E_{tau~p(tau|theta,e)}[sum_t gamma^t r_t]`. This approximates robust control, not equals it — classical robust control optimizes worst case, `max_theta min_e J`. Consequence: DR gives good average performance across `p(e)`'s support but no guarantee on a tail-event `e_real`, and wider `p(e)` means more conservative (often lower-peak) policies, since the policy hedges across a distribution.
-
-Distinguish DR from augmentation: augmentation perturbs a *fixed labeled dataset*, `(o,y) -> (T(o),y)`, labels unchanged (ROSIE, GenAug, CACTI); DR perturbs the *generating process* — the MDP's transitions/observations change with `e`, so trajectories and rewards genuinely differ. MimicGen is neither: it re-executes transformed trajectories through real physics and filters by success. Typical ranges: friction roughly U(0.2,1.1)×nominal (illustrative range; source note states this ambiguously), link mass ×U(0.7,1.3), P/D gains ×U(0.75,1.25), delay U(20,60) ms, periodic pushes; sample physical parameters per-episode, observation noise per-step. I'd always validate `e_real` is inside the support of `p(e)` — DR outside its support is not a safety net.
-
-**Follow-ups:**
-- *Concrete DR failure from a support mismatch?* → Friction randomized only in [0.5,1.0] fails on an unexpectedly icy/oily real surface.
-- *How do you know a DR range is too wide?* → Stalled training curves, or a nominal-environment success rate much lower than a specialized policy's — the conservatism tax.
-- *Why per-episode vs per-step matters?* → Physical parameters are constant within a real episode; sensor noise varies per timestep — mismatching teaches a wrong noise model.
-
-**Red flags:** Can't write the objective; conflates DR with augmentation; "randomize everything as much as possible" with no cost acknowledgment.
-
-**Teach yourself:** DR = expected-case optimization over a randomization distribution, distinct from minimax robust control. Wider `p(e)` → better worst-case coverage, worse average/peak performance, higher-variance gradients. This tension motivates ADR (Q4).
-
-**Difficulty:** senior.
+*Training randomizes friction over the shaded range. A real part at μ = 0.8 is inside it, so the policy has effectively seen it. Ice at μ = 0.1 is outside, and randomization gives no protection there: check real values against the range.*
 
 ---
 
-## Q4. Automatic Domain Randomization (ADR)
+<a id="q10"></a>
 
-**Question:** "Manual DR failed on the hardest real cases. How does automatic DR fix that, mechanically?"
+### Q10. Locomotion sim-to-real is largely solved. Why is contact-rich precision assembly so much harder?
 
-**What is being probed:** The actual algorithm (boundary sampling, performance buffers, thresholded expansion), not the buzzword.
+**🔥🔥🔥 Asked constantly** · Staff
 
-**Strong answer:** ADR (OpenAI 2019) maintains per-parameter bounds `phi_i^L <= lambda_i <= phi_i^H` for `d` dimensions, grown automatically. Loop: with probability `p_b`, clamp one dimension to a boundary while sampling the rest normally (generates boundary-difficulty episodes); otherwise sample all dimensions uniformly. Store episode performance in a buffer keyed by (dimension, boundary); once a buffer reaches size `m`, compute mean performance: if above threshold `t_H`, push that boundary outward by `Delta` (harder); if below `t_L`, pull inward. Track difficulty by entropy `H(phi) = (1/d) sum_i log(phi_i^H - phi_i^L)`.
+> [!TIP]
+> **30-second answer.** Legged robots mostly sense themselves (small perception gap) and touch simple ground. Assembly depends on RGB perception (biggest gap), simulated contact force magnitudes are unreliable, tolerances are tighter than asset accuracy, and cables are deformable. Architect around it: the policy commands impedance targets to a 1 kHz force controller, uses depth/keypoints and force direction, RL with SDF-based rewards for insertion, residual human corrections for what sim misses.
 
-Why it beats manual DR: ranges only grow where the policy already copes, so training never stalls on an impossible distribution, and the final range is wider than a human would dare set. Result: OpenAI's Rubik's cube policy (~13,000 simulated years) solved a full scramble 20% of the time and half-scrambles 60%, robust to a rubber glove, tied fingers, a blanket, pen pokes — none trained on explicitly. Manual DR got 0% on the full scramble. Bonus: because the policy was recurrent, its hidden state implicitly adapted online to the unknown `e` within an episode — "learning to adapt" (Q7) emerging for free.
+> [!NOTE]
+> **Picture it.** Walking on a floor vs threading a needle with gloves on.
 
-**Follow-ups:**
-- *What does ADR entropy tell you operationally?* → A curriculum-difficulty dashboard metric; plateauing entropy with continued reward gains can mean the current randomization has saturated.
-- *Would ADR discover correlated-parameter difficulty?* → No — factorized/independent per dimension, can't find a jointly-hard region that looks fine on each marginal.
-- *Cost vs manual DR?* → Meaningfully more compute (13,000 sim-years) but a better final policy.
+**Key points**
 
-**Red flags:** "ADR = arbitrary randomization"; can't describe boundary sampling; doesn't know the Rubik's cube result.
+- ANYmal flat-terrain policy trains in <4 minutes.
+- IndustReal: 80% pegs, 97.5% gears, 100% connectors on real hardware.
+- Force direction transfers better than magnitude: it's set by geometry.
 
-**Teach yourself:** ADR is a curriculum over `p(e)` using boundary-conditioned rollouts as the probe and a threshold rule to grow/shrink each range independently — "add difficulty only once mastered," applied to a randomization-range hyperparameter.
-
-**Difficulty:** staff.
-
----
-
-## Q5. Digital twins vs digital cousins for real-to-sim
-
-**Question:** "Twin or cousin for our cell — and why would the answer differ between 'evaluate my policy' and 'train a robust policy'?"
-
-**What is being probed:** Real-to-sim serves two purposes with opposite fidelity requirements.
-
-**Strong answer:** A twin reproduces one specific real scene exactly — RialTo: a Polycam/ARCode/NeRFStudio scan plus ~15 minutes of GUI work to separate objects and add joints. A cousin preserves geometric/semantic affordances without the exact instance — ACDC builds these from one RGB image: caption with GPT-4o, segment with GroundedSAM-v2, lift to point clouds with DepthAnything-v2, match to BEHAVIOR-1K assets by CLIP category then DINOv2 similarity, place/rescale/de-penetrate.
-
-For *evaluation*, use the twin: SimplerEnv matches the real scene as closely as possible (green-screen, baked textures, PD system ID) because any extra mismatch is just evaluation noise; RialTo needs the same scene to distill teacher into student. For *training robustness*, use the cousin — training on one twin gives a point estimate the policy can overfit to; a cousin (or family of cousins) is DR in asset space, giving a neighborhood around the real scene. ACDC's number: cousin-trained 90% zero-shot real success on cabinet opening vs 25% for twin-trained, and cousin policies degrade gracefully with DINOv2 distance to the real object while twin policies collapse sharply outside their exact instance. Rule: twins for evaluation and scene-specific RL (RialTo); cousins — plural — for the bulk of IL training data.
-
-**Follow-ups:**
-- *Cost of building a cousin?* → Off-the-shelf perception models chained together; cheap relative to a physics-RL run; bottleneck is asset-library coverage.
-- *What breaks a twin fastest?* → Any change to the real cell (arrangement, lighting, moved fixture) — it's a point estimate.
-- *Cousins for evaluation too?* → Not for trusted rankings (loses SimplerEnv's fidelity); fine as a robustness stress-test suite, separate from the primary oracle.
-
-**Red flags:** Treats twin/cousin as synonyms; assumes photorealism (not affordance match) is what makes cousins work.
-
-**Teach yourself:** Twin = point estimate (evaluation, scene-specific RL). Cousin = affordance-matched, instance-different (IL training robustness) — DR applied to asset generation, same logic as Q3/Q4 one level up.
-
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** "Manipulation has more DOF" with no named mechanism.
 
 ---
 
-## Q6. Gaussian splatting in the data pipeline
+<a id="q14"></a>
 
-**Question:** "Would you use Gaussian splatting in the sim-to-real pipeline, and for what specifically?"
+### Q14. Your sim-trained policy fails on the real robot (e.g. a quadruped on ice it never saw). Where does sim-to-real break first, and what do you change?
 
-**What is being probed:** Currency and a realistic (not hype-driven) sense of what 3DGS buys and where it breaks.
+**🔥🔥🔥 Asked constantly** · Senior · Reported: Skild AI · Figure · 1X · BD · 🆕 added 2026-09-10
 
-**Strong answer:** Yes, for RGB rendering fidelity in evaluation and vision-policy training, layered on top of physics, not instead of it. 3DGS represents a scene as anisotropic Gaussians with opacity and view-dependent color, rasterized in real time; scan the cell once, attach robot/object splats to physics-driven poses, so contacts still come from physics while rendering is photoreal. SplatSim does this: 86.25% zero-shot real success for a splat-trained policy vs 97.5% for real-trained — a smaller visual gap than texture-randomized rendering, at a fraction of real-data cost. Isaac Sim 5.0's NuRec/3DGUT and MJWarp's batch renderer now support splat rendering natively.
+> [!TIP]
+> **30-second answer.** It breaks where the simulator is least accurate: contact and friction, actuator dynamics and delay, sensor noise, and visuals. Fixes, in order: identify the real parameters (system ID), randomize training around them (domain randomization, especially friction), train a teacher with privileged info and distill a student that adapts from recent history (RMA), and fine-tune with a little real data.
 
-Caveats: lighting is baked in at capture time — no correct shadows/specular when you introduce a new object or move a light; deformables need extra machinery beyond vanilla 3DGS; splats are a rendering primitive, not a contact primitive, so system ID still matters as much as ever. For a contact-rich assembly cell, the dynamics gap is usually the harder one, so I'd budget splatting effort proportional to how vision-gated the task is.
+> [!NOTE]
+> **Picture it.** Practicing on a clean track, then racing in the rain: the tires (contact) are what fail first.
 
-**Follow-ups:**
-- *Vs heavier visual randomization?* → For evaluation, SimplerEnv shows matched/baked textures beat heavy randomization (MMRV 0.056 vs 0.143); for training-time robustness, randomization/cousins still win.
-- *Novel object not in the scan?* → No cast-shadow interaction with existing geometry, no splat representation unless scanned/inserted separately.
-- *Robustness to lighting changes?* → No — lighting is baked; needs a re-scan or a different renderer with parametrized lights.
+**Key points**
 
-**Red flags:** Thinks splatting replaces the physics engine; no awareness of baked lighting.
+- Randomize physical parameters per episode, sensor noise per step.
+- Check the real value is inside the randomization range; outside it, DR doesn't help.
+- Adaptation modules infer the environment online from recent state history.
 
-**Teach yourself:** Scene = `{mu_k, Sigma_k, alpha_k, c_k(theta)}` per Gaussian, splatted and alpha-composited — fast, unlike NeRF's per-ray MLP. In the pipeline it replaces the *renderer* only; poses still come from rigid/articulated-body simulation.
+> [!CAUTION]
+> **Don't say:** "Add more domain randomization" with no idea which gap failed.
 
-**Difficulty:** senior.
+![Domain randomization only covers what's in range](diagrams/dr.svg)
 
----
-
-## Q7. Learning to adapt: RMA and privileged teacher-student
-
-**Question:** "Walk me through teacher-student for sim-to-real, and where imitation learning shows up inside an otherwise-RL pipeline."
-
-**What is being probed:** The "learning to adapt" (adaptive-control) branch of sim-to-real, and recognizing IL as the distillation step nested inside RL.
-
-**Strong answer:** Train a privileged teacher `pi(x, e)` via PPO in sim, with direct access to ground-truth `e` (mass, friction, contact state) unavailable on the real robot. Distill into a deployable student `pi_s(x, H_t)` using only real-observable history `H_t`, via imitation learning (supervised regression or DAgger-style online distillation against the teacher). This is exactly where IL enters an RL-centric pipeline: RL provides the training signal (privileged exploration finds good behavior), IL produces the deployment artifact (student imitates, no reward at deployment).
-
-RMA (2021) is a specific instance: the student learns an adaptation module regressing a latent `z_hat = phi(H_t)` matching the teacher's `z = mu(e)`, base policy frozen — so the student infers the environment online rather than learning new control from scratch. RialTo applies the same pattern to manipulation: PPO privileged-state teacher under pose/distractor/disturbance randomization, distilled into a point-cloud student, lifting BC 10-40% → 91%/77%/75% success under those perturbations, ~2 GPU-days per task. This decouples what the policy needs to know (privileged, sim-only) from what it can observe at deployment, pushing the gap-closing burden onto a supervised step that's easier to debug than end-to-end robustness under partial observation.
-
-**Follow-ups:**
-- *Why not train the student directly with RL under partial observation?* → POMDP credit assignment/exploration is much harder; teacher-student decomposes it into RL-with-privilege + supervised distillation, generally more sample-efficient.
-- *What breaks distillation specifically?* → Covariate shift between teacher-rollout and student-rollout states (classic IL problem, cf. DAgger in `hw3_imitation_learning/`); fix with on-policy relabeling.
-- *Must modalities match between teacher and student?* → No — RMA teacher uses full state, student uses proprioceptive history; RialTo teacher uses privileged state, student uses point clouds.
-
-**Red flags:** Confuses teacher-student with plain DR; doesn't know RialTo/RMA or gets the information-flow direction backwards.
-
-**Teach yourself:** Teacher `pi(x,e)` (RL, privileged); student `pi_s(x,H_t)` (IL, deployable). RMA: `min_phi E[||phi(H_t) - mu(e)||^2]`, base policy frozen. This is the "learning to adapt" branch of sim-to-real, combinable with domain randomization.
-
-**Difficulty:** staff.
+*Training randomizes friction over the shaded range. A real part at μ = 0.8 is inside it, so the policy has effectively seen it. Ice at μ = 0.1 is outside, and randomization gives no protection there: check real values against the range.*
 
 ---
 
-## Q8. Sim-based evaluation and MMRV
+## 🔥🔥 Common
 
-**Question:** "Build a sim-based evaluation suite that reliably predicts which of two VLA checkpoints does better on the real robot. How, and how do you know it's trustworthy?"
+*Regularly asked for robot-learning roles; expect several of these.*
 
-**What is being probed:** A real evaluation-correlation metric, and the counterintuitive rule that evaluation wants fidelity while training wants diversity.
+<a id="q1"></a>
 
-**Strong answer:** SimplerEnv's approach: *match*, don't randomize. Green-screen the real background, bake real textures, average arm color, run PD-gain system ID (simulated annealing, 3 rounds) against real trajectories. Across >1,500 paired sim/real evals (RT-1, RT-1-X, RT-2-X, Octo on Google-Robot/WidowX), this gives MMRV 0.056 / Pearson r 0.924 (Google-Robot average) vs 0.143/0.778 for heavy visual randomization.
+### Q1. Isaac Sim/Lab vs MuJoCo/MJX vs ManiSkill3: how do you pick a simulator?
 
-The metric is MMRV (mean maximum rank violation), not raw correlation: `RankViolation(i,j) = |R_i - R_j| * 1[(R_{S,i}<R_{S,j}) != (R_i<R_j)]`; `MMRV = (1/N) sum_i max_j RankViolation(i,j)`, in [0,1], lower better. It's invariant to a constant sim-real offset (sim uniformly harder is fine) but heavily penalizes sim telling you to ship the wrong checkpoint. Pearson is scale-blind and outlier-dominated; report both, trust MMRV for go/no-go. Operationally: a nightly SimplerEnv-style regression suite against a matched twin, tracking MMRV over checkpoint history, with periodic real spot-checks to catch drift as the sim environment silently decorrelates from a changing real cell.
+**🔥🔥 Common** · Senior
 
-**Follow-ups:**
-- *Why not just track sim success rate over time?* → Can trend up while real stagnates if sim has drifted from real; MMRV against real spot-checks catches that.
-- *What real regime does this fail to predict?* → Rigid objects only, fixed cameras, no shadows — deformables, novel camera poses, lighting robustness are out of scope.
-- *Catching novel distribution shift before it happens?* → SimplerEnv's own texture-perturbation test correctly predicted Octo-Base's higher texture-sensitivity vs RT-1-X; build a probe-perturbation library as a standing check.
+> [!TIP]
+> **30-second answer.** Decide by what the task needs, not the biggest FPS number. Isaac Sim/Lab: photoreal RTX sensors, USD assets, structured randomization, NVIDIA stack. MuJoCo: mature contact solver, fast iteration, MJX for differentiable JAX, MJWarp for GPU throughput. ManiSkill3: memory-efficient GPU-parallel vision RL. Benchmark in your own scene with contacts and rendering on.
 
-**Red flags:** "Just run more sim episodes and average"; doesn't distinguish eval-time matching from train-time randomization; can't write the MMRV formula.
+> [!NOTE]
+> **Picture it.** Choosing a car by the job (truck, race car, city car), not the top speed on the brochure.
 
-**Teach yourself:** Formula above. Design principle: randomize for training coverage, match for evaluation fidelity — you're measuring a ranking, not building robustness.
+**Key points**
 
-**Difficulty:** staff.
+- Genesis claimed 43M FPS; a corrected benchmark found ~0.29M (150× lower).
+- Contact-rich insertion: prioritize solver quality and substeps.
+- Two simulators in one pipeline risks two drifting sources of truth.
 
----
-
-## Q9. Generative video / world models as a data source
-
-**Question:** "Could a video generation model replace teleoperation for new behaviors? Where does it work, where does it break?"
-
-**What is being probed:** Currency on "neural trajectory" generation (DreamGen/GR00T-Dreams, Cosmos), with a critical eye on the real weak point.
-
-**Strong answer:** It's a real source for behavior/environment generalization, with a known weak point: physics fidelity. DreamGen's pipeline: (1) LoRA-fine-tune a video model (WAN 2.1 14B, rank-4) on the robot's own teleop video (2,884 GR1 trajectories); (2) prompt with an initial frame + new instruction to synthesize video of a new behavior/environment never teleoperated; (3) label pseudo-actions via an inverse dynamics model, `a_t = IDM(o_t, o_{t+1})`; (4) train the policy on these "neural trajectories," optionally mixed with real. Result: real GR1 success on new behaviors went 0% → 43.2% (seen env) / 28.5% (unseen), 22 new verbs, 10 environments; NVIDIA's GR00T-Dreams retrained N1→N1.5 in 36 hours vs an estimated ~3 months of collection (press claim, unverified).
-
-The weak point: DreamGen Bench's physics-alignment score is only ~55-65% (vs 77% instruction-following) — a real fraction of generated trajectories violate physical plausibility, so VLM/IDM-confidence filtering is load-bearing, not optional. I would not use this for contact-precision tasks where exact contact dynamics is the thing being learned; use it for behavioral/environmental coverage, relying on real or physics-accurate sim data for contact-critical segments. Cost is real too: 54 hours on 1,500 L40 GPUs for 240K samples — order 10^5 GPU-hours, the expensive tier of the data-generation stack. Cosmos Transfer is a different tool: converts a simulator's own segmentation/depth/pose renders into photoreal video while keeping the simulator's exact ground-truth actions — sim-to-photoreal rendering, not action synthesis, and it composes with MimicGen-style generation rather than competing.
-
-**Follow-ups:**
-- *Catching a bad pseudo-action before it poisons training?* → IDM confidence thresholds, physics-alignment VLM scoring, held-out real-only baseline comparison.
-- *Does log-linear scaling hold forever?* → Only tested to 240K samples; re-validate past that, especially once the fine-tuned video model's novelty saturates.
-- *When is Cosmos Transfer the wrong tool?* → When you need new behavior coverage, not just better rendering of behavior the simulator can already execute.
-
-**Red flags:** Treats video generation as a drop-in teleoperation replacement; unaware pseudo-actions come from an IDM, not the video model; no mention of the physics-alignment weak point.
-
-**Teach yourself:** Neural trajectory = generated video + IDM/LAM pseudo-actions. Chain of trust: video plausibility → action-labeling accuracy → filtering; DreamGen's own benchmark shows plausibility (~55-65%) is the current bottleneck.
-
-**Difficulty:** staff.
+> [!CAUTION]
+> **Don't say:** Quoting vendor FPS unqualified.
 
 ---
 
-## Q10. Contact-rich assembly sim-to-real (the company-relevant case)
+<a id="q2"></a>
 
-**Question:** "Locomotion sim-to-real is largely solved — ANYmal trains in minutes and transfers reliably. Why is contact-rich precision assembly so much harder, and how would you architect around it?"
+### Q2. You have 200 peg-in-hole teleop demos and can't afford 20,000 more. How do you get there? (MimicGen)
 
-**What is being probed:** The specific mechanisms that make manipulation harder than locomotion, tied directly to Agile Robots' force-sensing precision-assembly mission.
+**🔥🔥 Common** · Senior
 
-**Strong answer:** Locomotion transfers well because proprioception has a small perception gap (measured directly), contacts are with simple ground geometry, and massively parallel RL + DR + terrain curricula are mature — Rudin et al. trained a flat-terrain ANYmal policy in <4 minutes, rough terrain in ~20. None of that holds for precision assembly. The perception gap is on RGB specifically — the highest-gap modality; the 2026 reality-gap survey (arXiv 2510.20808) recommends depth/keypoints and velocity-based over position-based control. Simulated contact *force magnitudes* are unreliable, so a 2026 paper ("Direction Matters") argues force *direction* is a more dynamics-invariant feature — directly actionable for a force-torque pipeline. Tight tolerances often sit below simulated asset geometric accuracy and naive contact-solver precision, so reward shaping needs care — IndustReal uses simulation-aware updates and SDF-based rewards with sampling-based curricula, reporting real success 80%/97.5%/100% (pegs/gears/connectors), transferring end-to-end without further real adaptation. Deformables and liquids remain largely unsolved across RoboCasa, the co-training paper, and RialTo alike.
+> [!TIP]
+> **30-second answer.** Split each demo into object-centric segments, express the gripper poses relative to the object, and in a new scene transform them to the new object pose. Then execute in simulation through the real controller and keep only the successes. It's re-execution through physics, not a model hallucinating demos. Co-train the generated data with the real demos.
 
-Architecturally: (1) have the policy command impedance/admittance set-points to a fast (1 kHz) low-level force controller rather than raw torque end-to-end, so contact-stiffness mismatch is absorbed by the controller — the "learning higher-level policies" pattern (e.g. CAJun for locomotion); (2) prefer depth/keypoints and force-direction features over RGB/force-magnitude; (3) reserve RL-in-sim with SDF rewards (IndustReal) for the core insertion behavior, human-correction residual policies (TRANSIC, FurnitureBench) for what sim gets wrong; (4) treat deformable subtasks as real-data-only until real-to-sim tooling matures.
+> [!NOTE]
+> **Picture it.** Tracing a dance routine relative to your partner, so it still works when they stand somewhere else.
 
-**Follow-ups:**
-- *Why does force direction transfer better than magnitude?* → Simulated stiffness/friction coefficients are approximate, so magnitude is unreliable, but direction is mostly determined by contact geometry, which sim gets right.
-- *A concrete reward-shaping mistake that breaks insertion RL?* → Sparse binary success gives no gradient near-but-not-quite-inserted; SDF-based dense rewards fix it (IndustReal's key contribution).
-- *TRANSIC's human-correction residual in a full pipeline?* → A bridge: sim handles the bulk, a human corrects online where sim fails, correction becomes training signal; residual magnitude diagnoses where the sim model is worst.
+**Key points**
 
-**Red flags:** "Manipulation is just harder, more DOF" with no named mechanism; no awareness this is the company's core technical mission; no mention of impedance/force control.
+- MimicGen: <200 human demos → 50K+ across 18 tasks.
+- DexMimicGen: 60 → 21K; real can-sorting 0% → 90%.
+- Needs known rigid object poses; deformables break it.
+- Validate insertion segments with force-aware replay.
 
-**Teach yourself:** 2026 reality-gap survey checklist: model every task-relevant variable; *reduce* the gap (sysID, residual models, real-to-sim, low-gap modalities); *overcome* the rest (DR over an estimated range, adaptation, asymmetric actor-critic + distillation, co-training); train at scale; monitor SRCC continuously, watching for high sim performance with low SRCC — the sign the policy is exploiting a sim artifact.
+**Formula**
 
-**Difficulty:** staff.
+```text
+T_new_segment = T_obj_new · (T_obj_src)⁻¹ · T_src_segment
+```
 
----
-
-## Q11. System identification and its limits
-
-**Question:** "What does system identification mean concretely in a sim-to-real pipeline, and where does it stop being useful?"
-
-**What is being probed:** Precision — the objective being minimized, and the parametric/non-parametric mismatch distinction (the limit of sysID).
-
-**Strong answer:** SysID fits simulator parameters `e` to minimize discrepancy between simulated and real rollouts of the *same* executed action sequence — offline replay error: `e* = argmin_e sum_t ||x_real_t - x_sim_t(e)||^2`. SimplerEnv applies this narrowly to the arm controller (PD gains via simulated annealing over 3 rounds, `L_sysid = L_transl + L_rot`); Isaac Sim 5.0 adds a joint-friction actuator model developed with Hexagon/maxon specifically for parity.
-
-The limit: sysID only closes the *parametric* gap (some `e*` makes `P_sim(.|e*) ~ P_real`), nothing for *non-parametric* mismatch — phenomena the model class can't represent at all (cable drag, unmodeled deformables, backlash beyond the actuator model). No parameter fitting fixes a model-class problem; you need a residual model, adaptation (Q7), or real fine-tuning. Second pitfall: fitting a *mean* parameter isn't enough — real friction varies across workspace and wear, so the right target is often a *range* consistent with observed variability, then randomize training within that measured range. SysID and DR compose (evidence-based `p(e)`), they don't substitute.
-
-**Follow-ups:**
-- *Detecting non-parametric mismatch vs needing better sysID?* → Replay error plateaus and stays large after convergence, especially concentrated in specific regimes (e.g. fast contact transitions) — a missing model term, not a wrong value.
-- *Overfitting sysID to a small trajectory set?* → Fits idiosyncrasies rather than true dynamics; mitigate with a diverse fitting set and held-out validation.
-- *Online sysID during deployment?* → Yes for slowly varying parameters (wear, thermal drift) via periodic recalibration; RMA-style adaptation is the fast-timescale analogue.
-
-**Red flags:** Conflates sysID with DR; can't state what's minimized or over what data; no parametric/non-parametric distinction.
-
-**Teach yourself:** `e* = argmin_e sum_t ||x_real_t - x_sim_t(e)||^2` over matched real/sim rollouts. Reduces parametric mismatch only. Right combination: sysID → credible range for `p(e)`, then randomize within it.
-
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** "A generative model makes up demos", or not knowing failures are filtered.
 
 ---
 
-## Q12. Procedural task and scene generation with LLMs — hype vs delivered results
+<a id="q5"></a>
 
-**Question:** "LLMs procedurally generating robot tasks and scenes — what has it actually delivered, and where's the bottleneck?"
+### Q5. Digital twin or digital cousin? Why does the answer differ for evaluation vs training?
 
-**What is being probed:** Calibration — separating genuine results from unscaled demos, and correctly identifying the bottleneck (verification, not generation).
+**🔥🔥 Common** · Senior
 
-**Strong answer:** GenSim (ICLR 2024): ~10 seed Ravens/CLIPort tasks → 100+ LLM-written tasks; multitask policies pretrained on them transfer better to unseen long-horizon real tasks, +25% over baselines — real, measured, but scoped to pick-and-place. RoboGen (ICML 2024): full propose-generate-learn cycle, but simulation-only, no real deployment reported. RoboCasa's own LLM-guided composite tasks are still at 0-12% success even in sim, vs much higher on atomic tasks — telling you the bottleneck isn't generating task *descriptions*, it's generating and verifying tasks that are actually solvable at the proposed difficulty.
+> [!TIP]
+> **30-second answer.** A twin copies one real scene exactly: use it for evaluation, where any mismatch is just noise. A cousin keeps the same kind of objects and layout but not the exact instance: use many cousins for training, which acts like domain randomization over assets, so the policy doesn't overfit one scene.
 
-The pattern: LLM generation is good at breadth (many plausible task/scene combinations, cheaply), weak at guaranteeing quality/solvability without a downstream verification loop. Infinigen-Sim (procedural articulated assets across 12 categories with correct physics) is a more mature, complementary piece — asset generation is a narrower, more checkable problem than full task generation. URDFormer/Real2Code predict URDF/articulation code from a single image, useful for fast sim population but limited by single-view ambiguity. My take: use LLM task generation for breadth in low-stakes pretraining-scale RL, not unverified for tasks that gate a production evaluation suite.
+> [!NOTE]
+> **Picture it.** Rehearse the final exam in the actual exam room (twin), but study in many different rooms (cousins).
 
-**Follow-ups:**
-- *How would you verify generated tasks?* → Attempt with a strong policy or scripted/motion-planning baselines; keep only tasks solved at some non-trivial rate — mirrors MimicGen's filtering, one level up at the task-definition level.
-- *What does RoboCasa's 0-12% composite success tell you?* → Either genuinely too-hard tasks or subtly unsolvable ones (wrong preconditions) — needs per-task diagnosis, which is the argument for verification.
-- *Asset generation vs task generation maturity?* → Asset generation is more mature — geometric/physical validity is more checkable than semantic task solvability.
+**Key points**
 
-**Red flags:** Cites GenSim/RoboGen as production-ready without caveats; unaware of RoboCasa's 0-12% number; doesn't identify verification as the bottleneck.
+- ACDC: cousin-trained 90% zero-shot vs 25% twin-trained on cabinet opening.
+- RialTo: a twin from a ~15 min scan.
+- A twin breaks as soon as the real cell changes.
 
-**Teach yourself:** Pipeline: propose (LLM writes descriptions) → generate (populate assets, write success criteria) → learn/verify (run a policy, check success). Bottleneck is generate→verify, addressed by success-based filtering analogous to MimicGen.
-
-**Difficulty:** senior.
+> [!CAUTION]
+> **Don't say:** Treating twin and cousin as synonyms.
 
 ---
 
-## Q13. Diagnosing sim data that helps sim but hurts real
+<a id="q7"></a>
 
-**Question:** "Sim-augmented policy's sim benchmark went up; real success went down after adding the generated data. Diagnose it."
+### Q7. Explain teacher-student training for sim-to-real. Where does imitation learning show up inside RL?
 
-**What is being probed:** Systems-level debugging — enumerating concrete, checkable hypotheses in priority order, not "check the data quality."
+**🔥🔥 Common** · Staff
 
-**Strong answer:** In the order I'd actually test: (1) Camera-pose misalignment — the co-training paper's largest documented effect, costing 10-25 points (67%→56%, 95%→70% in their ablations); cheapest to verify, so first. (2) Sampling-ratio miscalibration — best mixing was ~99% sim/1% real in that paper, but pushing further (99.5-99.9%) degraded performance, so I'd sweep the ratio rather than assume more sim is strictly better. (3) Task/scene misalignment — generic prior sim data helps less than task-aware cousins matched to the real object set/layout. (4) Controller/dynamics gap — unidentified PD gains or actuator models in the generation pipeline teach action distributions that don't match real dynamics; check whether generation did any system ID at all. (5) Privileged-information leakage — if MimicGen-style success filtering relied on privileged sim state (exact pose) not recoverable from real observations, the dataset is biased toward trajectories a real-observation-only policy can't execute; look for suspiciously precise blind actions with no visible correction behavior.
+> [!TIP]
+> **30-second answer.** Train a teacher with RL in sim using privileged information the real robot won't have (true friction, mass, exact poses). Then train a student that only sees real sensors and recent history to imitate the teacher. RL finds the behavior; imitation produces the deployable policy. RMA's student learns to infer the hidden parameters from history.
 
-I'd triage in that order because camera pose and mixing ratio are fast, high-effect-size checks; the rest need deeper investigation. The meta-lesson: a decision at collection/generation time is invisible in the sim benchmark but fully visible in real success, which is why the pipeline needs real-validation gates, not just sim-metric gates, before a generation-pipeline change ships.
+> [!NOTE]
+> **Picture it.** A coach with X-ray vision shows the moves; the player learns to make them with normal eyes.
 
-**Follow-ups:**
-- *Which of these are offline checks, before touching hardware?* → Camera-pose and controller/PD-gain comparisons are config-level, offline; task-distribution alignment partially offline (compare object/scene statistics); real validation is still ultimately required.
-- *One automated gate to add?* → A mandatory small real-robot validation batch before any generation-pipeline change is promoted to the full training set.
-- *How would privileged leakage show up in the data?* → Suspiciously precise blind insertions with no search/correction behavior visible.
+**Key points**
 
-**Red flags:** Jumps to "add more real data" without structured diagnosis; skips camera-pose misalignment (the largest documented effect); "more sim data is unambiguously good."
+- RialTo: BC 10-40% → 75-91% under perturbations, ~2 GPU-days per task.
+- Distillation has covariate shift too: use DAgger-style on-policy relabeling.
+- Teacher and student can use different inputs (state vs point clouds).
 
-**Teach yourself:** Enumerate pipeline stages between generation and deployment (camera calibration, controller match, scene/task distribution, success-labeling validity, mixing ratio); check each independently, prioritized by known effect size and check cost. The instance of "systems-level thinking": a data-generation-stage change is only validated by its deployment-stage effect.
+**Formula**
 
-**Difficulty:** staff.
+```text
+RMA: min_φ E‖φ(H_t) − μ(e)‖²
+```
+
+> [!CAUTION]
+> **Don't say:** Confusing it with plain domain randomization.
+
+---
+
+<a id="q11"></a>
+
+### Q11. What does system identification mean concretely, and where does it stop helping?
+
+**🔥🔥 Common** · Senior
+
+> [!TIP]
+> **30-second answer.** Replay the same action sequence in sim and real, then fit simulator parameters (friction, gains, masses) to minimize the difference in trajectories. It only fixes parametric mismatch: if the simulator can't represent something at all (cable drag, backlash), no parameter will fix it. Fit a range, not a single value, then randomize within it.
+
+> [!NOTE]
+> **Picture it.** Tuning a guitar fixes out-of-tune strings, not a missing string.
+
+**Key points**
+
+- Replay error that plateaus high in specific regimes = missing physics.
+- Use diverse trajectories and a held-out validation set.
+- Slow drift (wear, heat): periodic recalibration.
+
+**Formula**
+
+```text
+e* = argmin_e Σ_t ‖x_real(t) − x_sim(t; e)‖²
+```
+
+> [!CAUTION]
+> **Don't say:** Conflating system ID with domain randomization.
+
+---
+
+<a id="q13"></a>
+
+### Q13. Adding generated sim data raised the sim benchmark but lowered real success. Diagnose it.
+
+**🔥🔥 Common** · Staff
+
+> [!TIP]
+> **30-second answer.** Check in order of effect size and cost: 1) camera pose mismatch between sim and real (documented 10-25 point cost), 2) the sim-to-real mixing ratio (~99% sim was best; more hurt), 3) task or scene mismatch, 4) controller/dynamics gap (was there any system ID?), 5) privileged information leaking into sim success labels.
+
+> [!NOTE]
+> **Picture it.** A flight simulator with the cockpit camera in the wrong spot: great sim scores, confused pilot.
+
+**Key points**
+
+- Camera and PD-gain comparisons are offline config checks.
+- Add a mandatory small real-robot gate before promoting any generation change.
+
+> [!CAUTION]
+> **Don't say:** Jumping to "add more real data" with no structured diagnosis.
+
+---
+
+## 🔥 Deep cut
+
+*Role-specific or senior/staff depth. Rarer, but it's what separates strong candidates.*
+
+<a id="q4"></a>
+
+### Q4. How does Automatic Domain Randomization (ADR) work?
+
+**🔥 Deep cut** · Staff
+
+> [!TIP]
+> **30-second answer.** Each randomization parameter has a range that starts narrow. Sometimes one parameter is pinned at its boundary; if the policy does well there (above a threshold), that boundary widens; if badly, it shrinks. Ranges only grow where the policy already copes, so training never stalls and ends wider than a human would dare.
+
+> [!NOTE]
+> **Picture it.** A treadmill that speeds up only when you're comfortably keeping pace.
+
+**Key points**
+
+- OpenAI Rubik's cube: 20% full scrambles vs 0% with manual DR, ~13,000 simulated years.
+- Robust to a rubber glove and tied fingers without training on them.
+- Independent per parameter: misses combinations that are jointly hard.
+
+**Formula**
+
+```text
+H(φ) = (1/d) Σ log(φ_i^high − φ_i^low)
+```
+
+> [!CAUTION]
+> **Don't say:** "ADR is just random randomization."
+
+---
+
+<a id="q6"></a>
+
+### Q6. Would you use Gaussian splatting in the sim-to-real pipeline? For what?
+
+**🔥 Deep cut** · Senior
+
+> [!TIP]
+> **30-second answer.** Yes, for realistic RGB rendering in evaluation and vision-policy training, layered on top of physics. Scan the cell once, attach object splats to physics-driven poses: contacts still come from physics, pixels look real. Lighting is baked in at capture, so moved lights or new objects render wrong.
+
+> [!NOTE]
+> **Picture it.** A photoreal skin stretched over the physics skeleton.
+
+**Key points**
+
+- SplatSim: 86.25% zero-shot real success vs 97.5% for real-trained.
+- Isaac Sim 5.0 and MJWarp support splat rendering.
+- For contact-rich cells the dynamics gap is usually the harder one.
+
+> [!CAUTION]
+> **Don't say:** Thinking splatting replaces the physics engine.
+
+---
+
+<a id="q8"></a>
+
+### Q8. Build a sim evaluation suite that predicts which of two checkpoints is better on the real robot. How do you know it's trustworthy?
+
+**🔥 Deep cut** · Staff
+
+> [!TIP]
+> **30-second answer.** Match the real scene rather than randomizing it: green-screen backgrounds, baked textures, system-identified controller gains. Then validate: run several policies in both sim and real and measure ranking agreement with MMRV (penalizes sim picking the wrong winner) alongside Pearson correlation. Re-validate whenever the real cell changes.
+
+> [!NOTE]
+> **Picture it.** A weather model is only useful if it predicted the past weeks correctly.
+
+**Key points**
+
+- SimplerEnv: MMRV 0.056 / Pearson 0.924 with visual matching vs 0.143 / 0.778 with randomization.
+- Randomize for training, match for evaluation.
+- Blind spots: deformables, new camera poses, shadows.
+
+**Formula**
+
+```text
+MMRV = (1/N) Σ_i max_j |R_i − R_j| · 1[sim and real disagree on i vs j]
+```
+
+> [!CAUTION]
+> **Don't say:** "We ran it in sim and it looked fine."
+
+---
+
+<a id="q9"></a>
+
+### Q9. Could a video generation model replace teleoperation for new behaviors?
+
+**🔥 Deep cut** · Staff
+
+> [!TIP]
+> **30-second answer.** Partly. DreamGen fine-tunes a video model on the robot's own videos, prompts it to imagine new behaviors, and labels pseudo-actions with an inverse dynamics model. It got real success on new behaviors from 0% to ~43%. The weak point is physics: only ~55-65% of generated clips are physically plausible, so filtering is essential. Don't use it for precise contact.
+
+> [!NOTE]
+> **Picture it.** Learning a dance from AI-generated videos: great for new moves, but some videos have people walking through walls.
+
+**Key points**
+
+- Cost: ~54 h on 1,500 GPUs for 240K samples: the expensive tier.
+- Cosmos Transfer is different: photoreal rendering of sim, keeping sim's exact actions.
+- Filter with inverse-dynamics confidence and physics checks.
+
+> [!CAUTION]
+> **Don't say:** Treating video generation as a drop-in teleop replacement.
+
+---
+
+<a id="q12"></a>
+
+### Q12. LLMs procedurally generating robot tasks and scenes: what has actually been delivered?
+
+**🔥 Deep cut** · Senior
+
+> [!TIP]
+> **30-second answer.** Breadth is real: GenSim went from ~10 seed tasks to 100+ LLM-written tasks and improved transfer by ~25%, but only for pick-and-place. RoboGen stayed sim-only. The bottleneck isn't writing task descriptions, it's generating tasks that are actually solvable and verifiable; RoboCasa's LLM-composed tasks are still at 0-12% success in sim.
+
+> [!NOTE]
+> **Picture it.** Brainstorming a thousand recipes is easy; knowing which ones can actually be cooked is the hard part.
+
+**Key points**
+
+- Verify by attempting each task with a strong policy or planner; keep solvable ones.
+- Asset generation (Infinigen-Sim) is more mature than task generation.
+
+> [!CAUTION]
+> **Don't say:** Citing GenSim/RoboGen as production-ready.
 
 ---
 

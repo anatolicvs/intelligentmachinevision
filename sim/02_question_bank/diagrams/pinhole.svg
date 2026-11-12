@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 652 272" width="652" height="272" role="img" aria-label="Side view of a pinhole camera: a 3D point projects through the camera center onto the image plane at height f times X over Z.">
+<style>
+text{fill:#101920;font-family:"Atkinson Hyperlegible","Segoe UI",Helvetica,Arial,sans-serif;font-size:12px}
+text.sm,tspan.sm{font-size:11px} text.h{font-size:13px;font-weight:700} .b{font-weight:700}
+.tmut,tspan.tmut{fill:#5F6B77}
+.ln{fill:none;stroke:#101920;stroke-width:1.5} .ln.thin{stroke-width:1} .ln.w2{stroke-width:2.25}
+.dash{stroke-dasharray:5 4} .dot{stroke-dasharray:1.5 3}
+.ln.mut{stroke:#66727E} .ln.grid{stroke:#D3DAE0} .ln.acc{stroke:#D9480F}
+.accf{fill:#D9480F} .accf.op{opacity:.72} .inkf{fill:#101920} .ring{stroke:#F8FAFB;stroke-width:2}
+.tint{fill:#FBE2D4} .box{fill:#EFF2F5;stroke:#A7B2BC;stroke-width:1} .boxa{fill:#FBE2D4;stroke:#D9480F;stroke-width:1.5}
+.dashbox{stroke-dasharray:5 4} .mk{fill:#101920} .mka{fill:#D9480F} .onacc{fill:#1A0E06;font-weight:700} .hit{fill:transparent}
+</style>
+<rect x="0" y="0" width="652" height="272" rx="10" fill="#F8FAFB" stroke="#D3DAE0"/>
+<g transform="translate(16,16)">
+<line x1="60" y1="120" x2="600" y2="120" class="ln mut dash"/><text x="596" y="136" class="sm tmut" text-anchor="end">optical axis</text>
+<line x1="280" y1="40" x2="280" y2="190" class="ln w2"/><text x="286" y="50" class="sm">image plane</text>
+<line x1="560" y1="40" x2="200" y2="120" class="ln acc"/>
+<circle cx="200" cy="120" r="4" class="inkf"/><text x="192" y="142" class="sm" text-anchor="end">camera center</text>
+<circle cx="560" cy="40" r="5" class="accf"/><text x="548" y="30" class="sm b" text-anchor="end">3D point P = (X, Y, Z)</text>
+<circle cx="280" cy="102" r="4" class="accf"/><text x="288" y="98" class="sm b">p (pixel)</text>
+<line x1="560" y1="46" x2="560" y2="120" class="ln thin mut dash"/><text x="568" y="86" class="sm">X</text>
+<line x1="200" y1="196" x2="560" y2="196" class="ln thin"/><line x1="200" y1="191" x2="200" y2="201" class="ln thin"/><line x1="560" y1="191" x2="560" y2="201" class="ln thin"/><text x="380" y="190" class="sm" text-anchor="middle">depth Z</text>
+<line x1="200" y1="218" x2="280" y2="218" class="ln thin"/><line x1="200" y1="213" x2="200" y2="223" class="ln thin"/><line x1="280" y1="213" x2="280" y2="223" class="ln thin"/><text x="240" y="234" class="sm" text-anchor="middle">f</text>
+<text x="330" y="158" class="b">u = f·X / Z + cₓ</text></g>
+</svg>

@@ -1,7 +1,7 @@
 # Exercise 05 — Action-Chunking Behaviour Cloning
 
 **Time budget: 15–25 minutes.** This exercise is a stripped-down version of
-the imitation-learning pipeline from the course's `hw3_imitation_learning`
+the imitation-learning pipeline from the course's `imitation_learning`
 (SO-100 arm in MuJoCo), rebuilt on a toy 2-D point-mass so it trains to
 >90% closed-loop success in a couple of seconds on CPU. It mirrors:
 
@@ -421,19 +421,19 @@ Agile Robots role is scoped around, so a strong answer connects it upward:
 ## Source material
 
 * `hw3/dataset.py` (Normalizer, build_valid_indices, SO100ChunkDataset) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/hw3_imitation_learning/hw3/dataset.py`
+  `/data/dust/user/oezkanay/src/ethz-course-2026/imitation_learning/hw3/dataset.py`
 * `hw3/model.py` (BasePolicy, ObstaclePolicy TODO) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/hw3_imitation_learning/hw3/model.py`
+  `/data/dust/user/oezkanay/src/ethz-course-2026/imitation_learning/hw3/model.py`
 * `scripts/train.py` (train_one_epoch/evaluate TODOs) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/hw3_imitation_learning/scripts/train.py`
+  `/data/dust/user/oezkanay/src/ethz-course-2026/imitation_learning/scripts/train.py`
 * `scripts/compute_actions.py` (delta-action computation) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/hw3_imitation_learning/scripts/compute_actions.py`
+  `/data/dust/user/oezkanay/src/ethz-course-2026/imitation_learning/scripts/compute_actions.py`
 * `hw3/eval_utils.py`, `scripts/eval.py` (closed-loop chunk execution, no
   temporal ensembling in the course repo — noted explicitly as a gap this
   exercise's `temporal_ensemble` addresses) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/hw3_imitation_learning/hw3/eval_utils.py`
+  `/data/dust/user/oezkanay/src/ethz-course-2026/imitation_learning/hw3/eval_utils.py`
 * Research note digest (verified against the running code) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/repo_hw3_imitation_learning.md`
+  `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/repo_imitation_learning.md`
 * ACT paper (temporal ensembling formula, [Zhao et al. 2023, "Learning
   Fine-Grained Bimanual Manipulation with Low-Cost Hardware"](https://arxiv.org/abs/2304.13705))
   — external reference for the `temporal_ensemble` follow-up, not part of the

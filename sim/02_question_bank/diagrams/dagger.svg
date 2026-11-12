@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672 262" width="672" height="262" role="img" aria-label="Behavior cloning path drifts away from the expert path; DAgger path stays close because the expert labels visited states.">
+<style>
+text{fill:#101920;font-family:"Atkinson Hyperlegible","Segoe UI",Helvetica,Arial,sans-serif;font-size:12px}
+text.sm,tspan.sm{font-size:11px} text.h{font-size:13px;font-weight:700} .b{font-weight:700}
+.tmut,tspan.tmut{fill:#5F6B77}
+.ln{fill:none;stroke:#101920;stroke-width:1.5} .ln.thin{stroke-width:1} .ln.w2{stroke-width:2.25}
+.dash{stroke-dasharray:5 4} .dot{stroke-dasharray:1.5 3}
+.ln.mut{stroke:#66727E} .ln.grid{stroke:#D3DAE0} .ln.acc{stroke:#D9480F}
+.accf{fill:#D9480F} .accf.op{opacity:.72} .inkf{fill:#101920} .ring{stroke:#F8FAFB;stroke-width:2}
+.tint{fill:#FBE2D4} .box{fill:#EFF2F5;stroke:#A7B2BC;stroke-width:1} .boxa{fill:#FBE2D4;stroke:#D9480F;stroke-width:1.5}
+.dashbox{stroke-dasharray:5 4} .mk{fill:#101920} .mka{fill:#D9480F} .onacc{fill:#1A0E06;font-weight:700} .hit{fill:transparent}
+</style>
+<rect x="0" y="0" width="672" height="262" rx="10" fill="#F8FAFB" stroke="#D3DAE0"/>
+<g transform="translate(16,16)"><defs><marker id="a-dg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mka"/></marker></defs>
+<text x="30" y="24" class="h">Behavior cloning</text><text x="350" y="24" class="h">DAgger</text>
+<line x1="30" y1="170" x2="300" y2="170" class="ln mut dash"/><text x="30" y="190" class="sm tmut">expert path</text>
+<path d="M30,170 C110,170 170,160 215,135 S280,70 300,48" class="ln acc w2"/>
+<circle cx="80" cy="169" r="3" class="accf"/><circle cx="150" cy="163" r="3" class="accf"/><circle cx="215" cy="135" r="3" class="accf"/><circle cx="268" cy="86" r="3" class="accf"/>
+<text x="36" y="100">small error → unseen state</text><text x="36" y="117">→ bigger error</text><text x="36" y="140" class="b">error ∝ T²</text>
+<text x="30" y="212" class="sm tmut">trains only on states the expert visited</text>
+<line x1="350" y1="170" x2="620" y2="170" class="ln mut dash"/>
+<path d="M350,170 Q392,136 435,138 T515,150 T585,134 T620,150" class="ln w2"/>
+<circle cx="435" cy="138" r="3.5" class="inkf"/><circle cx="515" cy="150" r="3.5" class="inkf"/><circle cx="585" cy="134" r="3.5" class="inkf"/>
+<line x1="435" y1="143" x2="435" y2="166" class="ln acc" marker-end="url(#a-dg)"/><line x1="515" y1="155" x2="515" y2="166" class="ln acc" marker-end="url(#a-dg)"/><line x1="585" y1="139" x2="585" y2="166" class="ln acc" marker-end="url(#a-dg)"/>
+<text x="400" y="100">expert labels the states</text><text x="400" y="117">the policy reached</text><text x="400" y="200" class="b">error ∝ T</text>
+<text x="350" y="220" class="sm tmut">aggregate those labels, retrain, repeat</text></g>
+</svg>

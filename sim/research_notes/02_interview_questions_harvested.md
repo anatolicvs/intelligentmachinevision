@@ -542,3 +542,63 @@ of a page that could not be fetched; [D] derived by us from the JD and course ma
   but European mid-size robotics companies often run shorter loops (Agile Robots reports point to
   2-4 weeks and a direct technical first round); the simulation should not assume a FAANG-length
   process.
+
+---
+
+## 8. Addendum (2026-09-10): frequency sweep and question-bank update
+
+Method: 10 web searches and 7 full-page fetches on 2026-09-10 covering generic robotics-engineer lists,
+computer-vision lists, ML and deep-learning lists, a 2026 guide to AI-robotics company loops, and
+robotics-perception prep material. Purpose: rank the existing question banks by how often each topic
+is asked, and find frequently asked topics the banks were missing.
+
+**Findings**
+
+- **Generic robotics lists** (MentorCruise, 40 questions): the most frequent topics are sensors and sensing (9),
+  path planning and navigation (7), control incl. PID and feedback loops (7), ML/AI in robotics (7), ROS and
+  hardware-software integration (6), arms, end-effectors and kinematics (6), testing and validation (5), sensor
+  fusion and Kalman filters (4). Final Round AI's 25 add project deep-dives, safety and reliability, debugging,
+  simulation, and kinematics/dynamics. Counts are topic tallies inside one list, not cross-company statistics.
+- **Computer-vision lists** (MentorCruise, 40): neural networks and CNNs (8), evaluation and optimization (6),
+  fundamentals (6), feature extraction and matching (5), image processing (5). One- vs two-stage detection, IoU,
+  NMS, mAP, augmentation, transfer learning, and inference optimization recur across 365 Data Science,
+  Codefinity, and GeeksforGeeks.
+- **ML lists** (Exponent "top 10 most often"): gradient descent (OpenAI), linear vs logistic regression (Google),
+  overfitting (Pinterest), bias-variance, an evaluation framework (Meta), a recommender (Spotify), inference
+  batching (Anthropic), LLM evaluation (Snap), k-means, CNN architecture (Nvidia). Deep-learning list: batch norm
+  in NumPy (Apple), a 2D convolution (Meta), mini-batch vs SGD (Snap).
+- **AI-robotics companies, 2026** (techinterview.org on Figure, 1X, Boston Dynamics): loop = recruiter screen,
+  Python/NumPy/PyTorch coding, a domain round (control, perception, planning, or learning), robotics system
+  design, a project walkthrough, behavioral. Recurring probes: sim-to-real and domain randomization, safety
+  architecture, coordinate transforms and perception, motion/task planning, hardware-software integration.
+  Design prompts: "your sim-to-real workflow", "a humanoid that picks an item off a shelf", "a teleoperation
+  data-collection system for behavior cloning", "safety architecture for a home humanoid", "over-the-air updates
+  for a robot fleet".
+- **Robot-learning data sizes** (SVRC practical guide, single source): minimum viable dataset per task roughly 50
+  demos for ACT, 100-200 for Diffusion Policy, 20-50 for VLA fine-tuning.
+
+**What changed in `02_question_bank/`**
+
+- Every question simplified into one shape (30-second answer, an everyday picture, key points, formula, what not
+  to say, follow-ups) and tagged 🔥🔥🔥 asked constantly / 🔥🔥 common / 🔥 deep cut. Each bank is ordered
+  most-asked first; original question numbers are kept as IDs. Originals preserved in `02_question_bank/detailed/`.
+- 44 questions added for gaps: new banks `11_ml_and_deep_learning_basics.md` (13) and
+  `12_computer_vision_and_perception.md` (16, incl. Kalman filters and SLAM); IL Q13 (10,000 h teleop + 100 h
+  rollouts, Skild) and Q14 (world model vs policy, Skild); RL Q16 (sparse reward, Skild); Sim Q14 (where
+  sim-to-real breaks first, Skild/Figure/1X/BD); Eval Q14 (drift monitoring and retraining triggers, DataCamp);
+  Behavioral Q15 (tech debt vs deadline, DataCamp); Control Q15 (uncalibrated motor swap, Figure AI), Q16
+  (motion planning), Q17 (ROS 2); live coding LC11-LC16 (discounted returns, batch norm, conv2d, attention with
+  backward pass, IoU + NMS, k-means).
+- Tier assignment: 🔥🔥🔥 if harvested verbatim at a robot-learning company (section 5, [H]) or present in the
+  generic lists' most frequent topics; 🔥🔥 if typical for the role; 🔥 for senior/staff depth. A judgment call
+  from these sources, not a measured frequency.
+
+**Sources (2026-09-10)**
+
+- https://mentorcruise.com/questions/robotics/ ; https://mentorcruise.com/questions/computervision/
+- https://www.finalroundai.com/blog/robotics-engineer-interview-questions
+- https://www.tryexponent.com/blog/top-machine-learning-interview-questions ; https://www.tryexponent.com/blog/top-deep-learning-interview-questions
+- https://www.techinterview.org/post/3233475397/interviewing-ai-robotics-companies-2026-figure-1x-boston-dynamics/
+- https://github.com/BarisYazici/ml_robotics_interview_prep
+- https://365datascience.com/career-advice/job-interview-tips/computer-vision-interview-questions/ ; https://codefinity.com/blog/Top-25-Questions-and-Answers-for-Computer-Vision-Engineer-Interview ; https://www.geeksforgeeks.org/computer-vision/what-is-non-maximum-suppression/
+- https://www.roboticscenter.ai/en/blog/imitation-learning-robots (demo counts; single source)

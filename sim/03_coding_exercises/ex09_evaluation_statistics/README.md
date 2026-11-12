@@ -411,13 +411,13 @@ built to catch.
 
 ## Course files this mirrors
 
-- `hw3_imitation_learning/hw3/eval_utils.py`, `hw3_imitation_learning/scripts/eval.py`,
-  `hw3_imitation_learning/scripts/dagger_eval.py`, and
-  `hw3_imitation_learning/student_eval/run_eval.py` -- the course's own
+- `imitation_learning/hw3/eval_utils.py`, `imitation_learning/scripts/eval.py`,
+  `imitation_learning/scripts/dagger_eval.py`, and
+  `imitation_learning/student_eval/run_eval.py` -- the course's own
   policy-evaluation loops that this exercise generalizes into a
   statistics layer sitting on top of raw success/failure counts.
-- `hw2_robot_control_mdps/scripts/evaluate_trajectory.py`,
-  `hw2_robot_control_mdps/scripts/evaluate_rand_targets.py` -- earlier,
+- `robot_control_mdps/scripts/evaluate_trajectory.py`,
+  `robot_control_mdps/scripts/evaluate_rand_targets.py` -- earlier,
   simpler evaluation scripts in the same course, over randomized target
   conditions (the conceptual ancestor of `EvalHarness`'s stratified
   conditions).

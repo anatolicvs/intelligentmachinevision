@@ -41,7 +41,7 @@ Implement, in `exercise.py`:
 
 All five signatures already exist in the stub with full docstrings; only the
 bodies (marked `raise NotImplementedError("TODO")`) need filling in. This
-mirrors `hw4_reinforcement_learning/exercises/ex2_dqn.py` from the ETH
+mirrors `reinforcement_learning/exercises/ex2_dqn.py` from the ETH
 robot-learning course (there implemented for CartPole); here it runs against
 a tiny, deterministic 1-D toy MDP so the test suite executes in well under a
 second and every target value can be checked by hand.
@@ -328,11 +328,11 @@ for the systems connections to the pipeline this role owns:
 
 ## Course files this mirrors
 
-- `hw4_reinforcement_learning/exercises/ex2_dqn.py` -- the ReplayBuffer,
+- `reinforcement_learning/exercises/ex2_dqn.py` -- the ReplayBuffer,
   QNet, and DQN class (`take_action`, TD target inside `update`) this
   exercise is directly derived from (CartPole, not the toy 1-D MDP used
   here).
-- `hw4_reinforcement_learning/exercises/ex2_dqn_config.py` -- reference
+- `reinforcement_learning/exercises/ex2_dqn_config.py` -- reference
   hyperparameters (`gamma=0.99`, `buffer_size=10000`, `minimal_size=500`,
   `batch_size=64`, tunable `lr`, `epsilon`, `target_update`,
   `hidden_dim`).
