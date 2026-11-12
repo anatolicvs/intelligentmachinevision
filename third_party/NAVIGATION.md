@@ -2,7 +2,7 @@
 
 ## Overview
 
-This folder holds 23 repositories and the digests of 19 web sources.
+This folder holds 24 repositories and the digests of 19 web sources.
 The goal is one loop: read a chapter, run the code, train a policy, run it on a real arm.
 The three course directories in the repository root are the base. This folder adds current tools on top.
 
@@ -49,11 +49,12 @@ The repositories fall into six groups. Each row links the digest. Read the diges
 | RL in simulation | [xmimic](_digests/xmimic.md) | G1 whole-body motion tracking in JAX, world model. | Yes. Needs a data download. |
 | RL in simulation | [isaaclab-microduck](_digests/isaaclab-microduck.md) | Microduck biped on Isaac Lab with Newton. | Hard. Full Isaac Sim, conda. |
 | RL in simulation | [ml-halo](_digests/ml-halo.md) | Apple HALO: perceptive humanoid motion for G1. | Hard. No weights, needs `sudo`. |
-| Imitation and VLA | [physical-ai-studio](_digests/physical-ai-studio.md) | Record, train, export, deploy ACT, Pi0.5, SmolVLA. Drivers for SO-101, WidowX AI, reBot B601. | Library: yes. Studio app: workstation. |
+| Imitation and VLA | [physical-ai-studio](_digests/physical-ai-studio.md) | Record, train, export, deploy ACT, Pi0.5, SmolVLA. Drivers for SO-101, WidowX AI, reBot B601. | Library: yes, installed, ACT training runs. Studio app: workstation. |
 | Imitation and VLA | [RoboLab](_digests/RoboLab.md) | 120 evaluation tasks on Isaac Lab for VLA policies. | Hard. RTX rendering, 48 GB GPU. |
-| Imitation and VLA | [RoboDojo](_digests/RoboDojo.md) | Manipulation benchmark with a policy-server protocol. 70 policy adapters in `XPolicyLab`. | Policy server and training: yes. Simulator: no, Isaac Sim 5.1 needs glibc 2.35. |
+| Imitation and VLA | [RoboDojo](_digests/RoboDojo.md) | Manipulation benchmark with a policy-server protocol. 70 policy adapters in `XPolicyLab`. | Policy server: yes, tested with our SO-101 policy. Simulator: no, Isaac Sim 5.1 needs glibc 2.35. |
 | Perception | [VLSplat](_digests/VLSplat.md) | Open-vocabulary 3D segmentation on Gaussian splats. | Yes. 24 GB GPU, gcc-12. |
 | Perception | [examples-monorepo](_digests/examples-monorepo.md) | 44 Rerun packages: depth, segmentation, SLAM, hand pose, TensorRT export. | Uncertain. Needs glibc 2.35; the nodes have 2.34. |
+| Perception | [splat_analyzer](_digests/splat_analyzer.md) | 3D object boxes in a Gaussian splat from a text prompt. OWLv2, no training. | Yes, in its own venv. Not installed. |
 | Data | [trossen-oss](_digests/trossen-oss.md) | Rerun pipeline: MCAP to recordings, query, train. Native pixi. | Yes, CPU. Viewer needs a tunnel. |
 | Optimal control | [TinySDP](_digests/TinySDP.md) | ADMM MPC with a semidefinite obstacle constraint. | Yes, CPU. Built and run. |
 | Optimal control | [GLASS](_digests/GLASS.md) | CUDA linear-algebra primitives for robot solvers. | Yes. Use CUDA 12 on V100. |
@@ -154,6 +155,28 @@ cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/mujoco_playground
 
 Run the play command on a node with a supported GPU. Forward port 8080 or 6006 with `ssh -L` to your laptop.
 
+### 4b. Check the policy in a second simulator
+
+Training uses MuJoCo Warp on the GPU. This check runs the same policy in plain C MuJoCo on the CPU:
+
+```bash
+cd /data/dust/user/oezkanay/src/ethz-course-2026
+third_party/mujoco_playground/.venv/bin/python tools/sim2sim_eval.py --env SO101PickCube \
+    --run /data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_25764966 --episodes 20
+```
+
+The script writes `sim2sim_cpp.json` with the success rate into the run directory. It needs no GPU.
+
+### 4c. Train an imitation policy
+
+```bash
+cd /data/dust/user/oezkanay/src/ethz-course-2026
+sbatch --job-name=act_pusht slurms/physicalai_fit.sh
+```
+
+The job trains ACT on `lerobot/pusht` with `physical-ai-studio`, then runs the 50-episode benchmark and an ONNX export.
+The run directory is `/data/dust/user/oezkanay/physicalai_runs/JOBNAME_JOBID/`.
+
 ### 5. Train the SO-101 arm and watch it in a browser
 
 ```mermaid
@@ -227,6 +250,7 @@ The Rerun DROID semantic search example can index these episodes later. See [web
 |---|---|---|---|
 | `slurms/course_rl.sh` | Your own DQN, PPO, SAC from `reinforcement_learning`. | `ALGO` | `reinforcement_learning/logs/$ALGO/` |
 | `slurms/playground_rl.sh` | PPO in `mujoco_playground`. | `ENV_NAME`, `SEED`, `OVERRIDES`, `LOG_ROOT`, `EXTRA_ARGS` | `$LOG_ROOT/$ENV_NAME/seed$SEED_$JOBID/` |
+| `slurms/physicalai_fit.sh` | ACT, SmolVLA or Pi0.5 with `physical-ai-studio`. | `CONFIG`, `POLICY`, `MAX_STEPS`, `BENCH_EPISODES`, `EXPORT_BACKEND`, `CKPT_EVERY`, `VIDEO_BACKEND` | `/data/dust/user/oezkanay/physicalai_runs/NAME_JOBID/` |
 | `slurms/playground_view.sh` | Nothing. It shows or records a trained policy. | `MODE`, `ENV_NAME`, `RUN`, `PORT`, `NUM_EPISODES` | Web viewer on `PORT`, or `RUN/episodes/*.rrd` |
 
 Both scripts follow `fragflow.sh`: submit from the course root, activate without a re-solve, run a preflight, then start.
@@ -291,6 +315,29 @@ flowchart LR
 | ACT or SmolVLA trained on RoboDojo data | Yes, with adapter | Train on the `lerobot_v3.0` export, 120 GB. |
 | SO-101 as a RoboDojo robot | No | USD asset, cuRobo config, robot class, scene layouts. Low feasibility. |
 | MCAP and Rerun episodes | No | Our own converter to LeRobot v3. |
+
+The bridge is in `integrations/robodojo/`. It uses RoboDojo's own WebSocket server and client classes.
+
+| File | Role |
+|---|---|
+| `playground_ppo_model.py` | Policy adapter with the XPolicyLab contract: `update_obs`, `get_action`, `reset`. It loads a playground PPO checkpoint. |
+| `serve_policy.py` | Starts XPolicyLab's `PolicyServer` with that adapter. |
+| `so101_client.py` | Simulator client: the SO-101 task in plain CPU MuJoCo. It writes `_result.json` with `success_rate`, `score` and latency. |
+
+Run both processes on one node. No GPU is necessary:
+
+```bash
+cd /data/dust/user/oezkanay/src/ethz-course-2026
+PY=third_party/mujoco_playground/.venv/bin/python
+RUN=/data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_25764966
+$PY integrations/robodojo/serve_policy.py --run "$RUN" --port 19000 &
+$PY integrations/robodojo/so101_client.py --url ws://127.0.0.1:19000 --episodes 20 --out /data/dust/user/oezkanay/eval_result/so101
+kill %1
+```
+
+The observation uses the RoboDojo single-arm keys plus one extension, `additional_info.policy_obs`.
+The extension carries the actor input. The state policy reads the cube position, and RoboDojo has no key for object state.
+The action is a joint position increment, not an absolute target as in RoboDojo's `joint` mode.
 
 What RoboDojo gives the pipeline now, without its simulator:
 
@@ -367,6 +414,9 @@ Do not buy a legged robot now. The G1 repositories need a robot above this budge
 | `SO101PickCube` training | Job 25764966 on an H200 node | 1000 iterations in 20 min. `Metrics/success` 0.997. |
 | `tools/tb_to_rrd.py` | Run on the `SO101PickCube` run | 60 tags, 60,000 points, `training.rrd` of 1.5 MB. Not opened in a viewer. |
 | Recordings page | Headless browser on the login node | The page, the file list and the viewer Wasm load. Rendering failed: the test browser has no WebGL2. |
+| Sim-to-sim | `tools/sim2sim_eval.py`, CPU MuJoCo | 3 of 3 episodes succeeded. |
+| RoboDojo protocol | Policy server and `so101_client.py` on the login node | 5 of 5 episodes, `success_rate` 1.0, 2.1 ms mean inference latency. |
+| `physical-ai-studio` | Slurm 25766142 on an H200 node | ACT trained 300 steps on `lerobot/pusht`. Benchmark and export: see the next jobs. |
 | Web viewer | Job 25765345, `curl http://max-hpcgwg001.desy.de:8080/` | HTTP 200 with the trained SO-101 policy. Not opened in a real browser. |
 | V100 limit | Cart-pole run on `the cluster login node` | Fails: `no kernel image is available`. |
 | Slurm smoke job | `sacct -j 25764774 --format=JobID,State,Elapsed,NodeList` | COMPLETED in 2 min 13 s on an H100 node. `CartpoleBalance`, 200 iterations, mean reward 994.52. |
@@ -384,7 +434,7 @@ Do not buy a legged robot now. The G1 repositories need a robot above this budge
 | Off-screen rendering | EGL failed on the login node. Not tested on a compute node. Training does not render. |
 | `MPCGPU` | Run `git submodule update --init --recursive` before a build. |
 | `RoboDojo` simulator | Not installable here: the nodes have glibc 2.34 and the Isaac Sim 5.1 wheel needs 2.35. A container is the only route. That breaks the pixi and uv rule, thus it needs your decision. |
-| `RoboDojo` policy server | The Tier A steps in the digest are not run. |
+| `RoboDojo` policy server | Works with our PPO policy through `integrations/robodojo/`. The ACT adapter is not written. |
 | `RoboLab` | 9.7 GB clone. Needs Isaac Sim and an RTX GPU with 48 GB. |
 | Isaac Sim repositories | They need conda or Docker in their own instructions. A pixi or uv route is not written yet. |
 | `uv.lock` in `mujoco_playground` | Unchanged. The install used `--frozen` and left out the `dev` group. |

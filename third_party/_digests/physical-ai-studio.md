@@ -8,6 +8,26 @@ License: Apache-2.0. A paper for the repo itself is not found in repo.
 The repo has two parts: the `physicalai-train` library and the Studio web application.
 A separate Runtime package (`openvinotoolkit/physicalai`) owns the `physicalai` CLI host and robot deployment.
 
+## Verified in This Project (2026-11-12)
+
+The training library runs on the cluster with `uv`. The Slurm script is `slurms/physicalai_fit.sh`.
+
+| Step | Result |
+|---|---|
+| Install | `pixi exec uv sync --extra cu128 --extra loggers --frozen --managed-python --python 3.12` in `library/`. 9.7 GB. |
+| Versions | torch 2.11.0+cu128, lerobot 0.6.0, physicalai 0.4.1.dev5, physicalai-train 0.3.0. |
+| Dataset | `lerobot/pusht`: 206 episodes, 25,650 frames, 10 fps, 96 x 96 image, 2-D state and action. |
+| Training | ACT ran 300 steps on an H200 node (Slurm 25766142). |
+
+| Failure met | Cause | Fix in the script |
+|---|---|---|
+| `Cannot reach https://huggingface.co/... offline mode is enabled` | LeRobot asks the Hub for the dataset version, also with a full local cache. | Do not set `HF_HUB_OFFLINE=1`. |
+| `OSError: libavutil.so.56` | `torchcodec` needs a system FFmpeg. The nodes have none. | `--data.init_args.video_backend pyav`. |
+| No checkpoint after a short run | Lightning saves at the end of an epoch, about 800 steps. | A `ModelCheckpoint` with `every_n_train_steps`. |
+| 3.5 minutes before the first step | The datamodule computes quantile statistics for all 206 episodes at each start. | None. Expect the delay. |
+
+The V100 limit applies here too: the cu128 wheel lists `sm_75` as its oldest architecture.
+
 ## Core Architecture
 
 ```mermaid

@@ -26,7 +26,9 @@ flowchart LR
 | `reinforcement_learning/` | Course part: DQN, PPO, SAC, written by hand. |
 | `slurms/` | Slurm scripts for the cluster: RL training, imitation learning, browser views. |
 | `tools/` | Sim-to-sim evaluation, TensorBoard to Rerun converter, recordings page. |
-| `third_party/` | 23 upstream repositories as git submodules. |
+| `integrations/robodojo/` | RoboDojo policy server for our policies and an SO-101 MuJoCo client. |
+| `third_party/` | 24 upstream repositories as git submodules. |
+| `PORTFOLIO.md` | The portfolio plan: claims, proofs, interactive views, state. |
 | `third_party/NAVIGATION.md` | The guide: repository map, quickstart, learning path, robot recommendation. |
 | `third_party/_digests/` | One digest for each repository, each web source and each book chapter. |
 | `third_party/REFERENCES.md` | Every source with link, commit and license. |
@@ -58,6 +60,7 @@ Then follow the Quickstart of [third_party/NAVIGATION.md](third_party/NAVIGATION
 |---|---|
 | SO-101 pick-cube policy, PPO, 1000 iterations | Success metric 0.997 in the training simulator. |
 | The same policy in plain CPU MuJoCo | 3 of 3 episodes succeeded (`tools/sim2sim_eval.py`). |
+| The same policy behind the RoboDojo policy protocol | 5 of 5 episodes, 2.1 ms inference latency (`integrations/robodojo/`). |
 | Browser view of the trained policy | The web viewer answered from the cluster node. |
 
 The full list of checks and open items is in the Verification section of the guide.

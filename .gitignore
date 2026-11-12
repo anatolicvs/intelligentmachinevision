@@ -11,3 +11,4 @@ third_party/*
 !third_party/NAVIGATION.md
 !third_party/_digests/
 !third_party/REFERENCES.md
+MUJOCO_LOG.TXT

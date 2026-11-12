@@ -25,6 +25,12 @@
 #   BENCH_EPISODES  benchmark episodes. Default 50 (the Diffusion Policy protocol).
 #   MAX_STEPS       optimizer steps. Default: the value in CONFIG (70000 for ACT).
 #   EXPORT_BACKEND  onnx, openvino or torch. Default onnx. "none" skips the export.
+#   CKPT_EVERY      optimizer steps between checkpoints. Default 2000. Lightning
+#                   saves only at the end of an epoch (about 800 steps for
+#                   lerobot/pusht): a 300-step run wrote none (Slurm 25766142).
+#   VIDEO_BACKEND   LeRobot video decoder. Default pyav: it has its own FFmpeg.
+#                   torchcodec needs libavutil.so of a system FFmpeg, which the
+#                   compute nodes do not have (Slurm 25766132).
 #   OUT_ROOT        parent of the run directories
 #   EXTRA_ARGS      more `physicalai fit` options, added last
 #
@@ -54,6 +60,8 @@ BENCH_EPISODES=${BENCH_EPISODES:-50}
 MAX_STEPS=${MAX_STEPS:-}
 EXPORT_BACKEND=${EXPORT_BACKEND:-onnx}
 EXTRA_ARGS=${EXTRA_ARGS:-}
+VIDEO_BACKEND=${VIDEO_BACKEND:-pyav}
+CKPT_EVERY=${CKPT_EVERY:-2000}
 OUT_ROOT=${OUT_ROOT:-/data/dust/user/oezkanay/physicalai_runs}
 RUN_DIR=$OUT_ROOT/${SLURM_JOB_NAME:-physicalai_fit}_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}
 read -r -a EXTRA <<< "$EXTRA_ARGS"
@@ -65,8 +73,10 @@ set -u
 [[ -f $LIB/$CONFIG ]] || { echo "[physicalai] no config $LIB/$CONFIG" >&2; exit 2; }
 mkdir -p "$RUN_DIR"
 
-# A compute node has no display and may have no internet.
-export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
+# A compute node has no display. LeRobot asks the Hugging Face Hub for the
+# dataset version at start, also when the dataset is in the local cache:
+# HF_HUB_OFFLINE=1 stopped Slurm 25766012 ("Cannot reach ... offline mode").
+# Thus the Hub stays reachable; set HF_HUB_OFFLINE=1 yourself to forbid it.
 export SDL_VIDEODRIVER=${SDL_VIDEODRIVER:-dummy}
 export MUJOCO_GL=${MUJOCO_GL:-egl}
 export PATH=$LIB/.venv/bin:$PATH
@@ -85,6 +95,8 @@ cd "$LIB" || exit 1
 echo "[physicalai] fit config=$CONFIG run=$RUN_DIR"
 physicalai fit --config "$CONFIG" \
     --trainer.default_root_dir "$RUN_DIR" \
+    --data.init_args.video_backend "$VIDEO_BACKEND" \
+    --trainer.callbacks "[{\"class_path\": \"lightning.pytorch.callbacks.ModelCheckpoint\", \"init_args\": {\"save_last\": true, \"every_n_train_steps\": $CKPT_EVERY}}]" \
     "${STEPS[@]}" "${EXTRA[@]}" || exit 1
 
 CKPT=$(ls -t "$RUN_DIR"/lightning_logs/version_*/checkpoints/*.ckpt 2>/dev/null | head -1)

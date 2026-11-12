@@ -20,6 +20,29 @@ AI MMLab Club operates RoboDojo with academic partners. MMLab@HKU and THU lead X
 
 "Client" means the simulator process. "Server" means the policy process. "Adapter" means one `XPolicyLab/policy/NAME/` directory.
 
+## Verified in This Project (2026-11-12)
+
+The policy-server protocol runs on the cluster without Isaac Sim. The code is in `integrations/robodojo/`.
+
+| Step | Result |
+|---|---|
+| Missing dependency | `msgpack-numpy` 0.4.8, added to the playground venv with `uv pip install`. |
+| Policy server | `serve_policy.py` starts XPolicyLab's `PolicyServer` with `playground_ppo_model.Model`. |
+| Client | `so101_client.py` uses XPolicyLab's `WsModelClient` and the episode loop of `demo_policy/deploy.py`. |
+| Run | 5 episodes of `SO101PickCube` in CPU MuJoCo: `success_rate` 1.0, `score` 1.0. |
+| Latency | 2.1 ms mean for one `get_action` call on the login node. |
+| Result file | `/data/dust/user/oezkanay/eval_result/so101/SO101PickCube/20261112_193634/_result.json` |
+
+| Difference from a RoboDojo task | Detail |
+|---|---|
+| Robot | One SO-101 arm, 5 arm joints and 1 gripper joint. RoboDojo uses two 6-joint arms. |
+| Observation | RoboDojo single-arm keys plus `additional_info.policy_obs`, the actor input. No images for the state policy. |
+| Action | Joint position increments from the policy. RoboDojo `joint` mode sends absolute targets. |
+| Control rate | The playground task rate, not 25 Hz. |
+| Score | `0.5 * cube_lifted + 0.5 * success`. RoboDojo defines its staged score for each task. |
+
+Not done: an ACT or SmolVLA adapter, the RoboDojo simulator, training on the RoboDojo dataset.
+
 ## Core Architecture
 
 ```mermaid
