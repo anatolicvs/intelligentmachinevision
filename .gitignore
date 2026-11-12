@@ -5,3 +5,9 @@ __pycache__/
 logs/
 sim/reports/
 .pytest_cache/
+
+# third_party/: cloned repositories stay out of git; keep the guide and the digests
+third_party/*
+!third_party/NAVIGATION.md
+!third_party/_digests/
+!third_party/REFERENCES.md
