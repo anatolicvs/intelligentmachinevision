@@ -94,3 +94,7 @@
 	path = third_party/splat_analyzer
 	url = https://github.com/nigelhartman/splat_analyzer.git
 	branch = main
+[submodule "third_party/VABAR"]
+	path = third_party/VABAR
+	url = https://github.com/BerkeleyAutomation/VABAR.git
+	branch = main

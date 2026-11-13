@@ -2,7 +2,7 @@
 
 ## Overview
 
-This folder holds 24 repositories and the digests of 19 web sources.
+This folder holds 25 repositories and the digests of 19 web sources.
 The goal is one loop: read a chapter, run the code, train a policy, run it on a real arm.
 The three course directories in the repository root are the base. This folder adds current tools on top.
 
@@ -52,6 +52,7 @@ The repositories fall into six groups. Each row links the digest. Read the diges
 | Imitation and VLA | [physical-ai-studio](_digests/physical-ai-studio.md) | Record, train, export, deploy ACT, Pi0.5, SmolVLA. Drivers for SO-101, WidowX AI, reBot B601. | Library: yes, installed, ACT training runs. Studio app: workstation. |
 | Imitation and VLA | [RoboLab](_digests/RoboLab.md) | 120 evaluation tasks on Isaac Lab for VLA policies. | Hard. RTX rendering, 48 GB GPU. |
 | Imitation and VLA | [RoboDojo](_digests/RoboDojo.md) | Manipulation benchmark with a policy-server protocol. 70 policy adapters in `XPolicyLab`. | Policy server: yes, tested with our SO-101 policy. Simulator: no, Isaac Sim 5.1 needs glibc 2.35. |
+| Imitation and VLA | [VABAR](_digests/VABAR.md) | 12 benchmark cells for agentic manipulation on Newton. Scripted routines and Graph-as-Policy graphs. | Uncertain. Not installed. The RTX renderer needs glibc 2.35. |
 | Perception | [VLSplat](_digests/VLSplat.md) | Open-vocabulary 3D segmentation on Gaussian splats. | Yes. 24 GB GPU, gcc-12. |
 | Perception | [examples-monorepo](_digests/examples-monorepo.md) | 44 Rerun packages: depth, segmentation, SLAM, hand pose, TensorRT export. | Uncertain. Needs glibc 2.35; the nodes have 2.34. |
 | Perception | [splat_analyzer](_digests/splat_analyzer.md) | 3D object boxes in a Gaussian splat from a text prompt. OWLv2, no training. | Yes, in its own venv. Not installed. |
@@ -438,6 +439,7 @@ Do not buy a legged robot now. The G1 repositories need a robot above this budge
 | `MPCGPU` | Run `git submodule update --init --recursive` before a build. |
 | `RoboDojo` simulator | Not installable here: the nodes have glibc 2.34 and the Isaac Sim 5.1 wheel needs 2.35. A container is the only route. That breaks the pixi and uv rule, thus it needs your decision. |
 | `RoboDojo` policy server | Works with our PPO policy through `integrations/robodojo/`. The ACT adapter is not written. |
+| `VABAR` | Not installed. The `ovrtx` wheel needs glibc 2.35. The graphs need a VLM key and the gated SAM 3 model. |
 | `RoboLab` | 9.7 GB clone. Needs Isaac Sim and an RTX GPU with 48 GB. |
 | Isaac Sim repositories | They need conda or Docker in their own instructions. A pixi or uv route is not written yet. |
 | `uv.lock` in `mujoco_playground` | Unchanged. The install used `--frozen` and left out the `dev` group. |

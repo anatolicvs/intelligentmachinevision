@@ -27,7 +27,7 @@ flowchart LR
 | `slurms/` | Slurm scripts for the cluster: RL training, imitation learning, browser views. |
 | `tools/` | Sim-to-sim evaluation, TensorBoard to Rerun converter, recordings page. |
 | `integrations/robodojo/` | RoboDojo policy server for our policies and an SO-101 MuJoCo client. |
-| `third_party/` | 24 upstream repositories as git submodules. |
+| `third_party/` | 25 upstream repositories as git submodules. |
 | `PORTFOLIO.md` | The portfolio plan: claims, proofs, interactive views, state. |
 | `third_party/NAVIGATION.md` | The guide: repository map, quickstart, learning path, robot recommendation. |
 | `third_party/_digests/` | One digest for each repository, each web source and each book chapter. |
@@ -74,6 +74,6 @@ The complete reference list is in [third_party/REFERENCES.md](third_party/REFERE
 | Course base | [mees-robot-learning-course/ethz-course-2026](https://github.com/mees-robot-learning-course/ethz-course-2026) |
 | Books | [Principles of Robot Autonomy](https://porabook.com/book/), [Introduction to Robotics and Perception](https://www.roboticsbook.org) |
 | Simulation and RL | [mujoco_playground](https://github.com/google-deepmind/mujoco_playground), [mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie), [Stable-Baselines3 PPO](https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html) |
-| Imitation learning and evaluation | [physical-ai-studio](https://github.com/open-edge-platform/physical-ai-studio), [RoboDojo](https://github.com/RoboDojo-Benchmark/RoboDojo), [RoboLab](https://github.com/NVlabs/RoboLab) |
+| Imitation learning and evaluation | [physical-ai-studio](https://github.com/open-edge-platform/physical-ai-studio), [RoboDojo](https://github.com/RoboDojo-Benchmark/RoboDojo), [RoboLab](https://github.com/NVlabs/RoboLab), [VABAR](https://github.com/BerkeleyAutomation/VABAR) |
 | Data and visualization | [Rerun](https://rerun.io/learn/what-is-rerun), [trossen-oss](https://github.com/rerun-io/trossen-oss), [examples-monorepo](https://github.com/rerun-io/examples-monorepo), [MuJoCo live viewer](https://live.mujoco.org/) |
 | Optimal control | [TinySDP](https://github.com/A2R-Lab/TinySDP), [GLASS](https://github.com/A2R-Lab/GLASS), [MPCGPU](https://github.com/A2R-Lab/MPCGPU), [arXiv 2610.29187](https://arxiv.org/abs/2610.29187) |
