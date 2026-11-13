@@ -52,7 +52,7 @@ The repositories fall into six groups. Each row links the digest. Read the diges
 | Imitation and VLA | [physical-ai-studio](_digests/physical-ai-studio.md) | Record, train, export, deploy ACT, Pi0.5, SmolVLA. Drivers for SO-101, WidowX AI, reBot B601. | Library: yes, installed, ACT training runs. Studio app: workstation. |
 | Imitation and VLA | [RoboLab](_digests/RoboLab.md) | 120 evaluation tasks on Isaac Lab for VLA policies. | Hard. RTX rendering, 48 GB GPU. |
 | Imitation and VLA | [RoboDojo](_digests/RoboDojo.md) | Manipulation benchmark with a policy-server protocol. 70 policy adapters in `XPolicyLab`. | Policy server: yes, tested with our SO-101 policy. Simulator: no, Isaac Sim 5.1 needs glibc 2.35. |
-| Imitation and VLA | [VABAR](_digests/VABAR.md) | 12 benchmark cells for agentic manipulation on Newton. Scripted routines and Graph-as-Policy graphs. | Uncertain. Not installed. The RTX renderer needs glibc 2.35. |
+| Imitation and VLA | [VABAR](_digests/VABAR.md) | 12 benchmark cells for agentic manipulation on Newton. Scripted routines and Graph-as-Policy graphs. | Yes, without the RTX renderer. Installed. All 6 suites build. Routines and graphs not run. |
 | Perception | [VLSplat](_digests/VLSplat.md) | Open-vocabulary 3D segmentation on Gaussian splats. | Yes. 24 GB GPU, gcc-12. |
 | Perception | [examples-monorepo](_digests/examples-monorepo.md) | 44 Rerun packages: depth, segmentation, SLAM, hand pose, TensorRT export. | Uncertain. Needs glibc 2.35; the nodes have 2.34. |
 | Perception | [splat_analyzer](_digests/splat_analyzer.md) | 3D object boxes in a Gaussian splat from a text prompt. OWLv2, no training. | Yes, in its own venv. Not installed. |
@@ -420,6 +420,7 @@ Do not buy a legged robot now. The G1 repositories need a robot above this budge
 | RoboDojo protocol | Policy server and `so101_client.py` on the login node | 5 of 5 episodes, `success_rate` 1.0, 2.1 ms mean inference latency. |
 | `physical-ai-studio` | `slurms/physicalai_fit.sh` on an H200 node | Slurm 25766180: 300 ACT steps on `lerobot/pusht`, checkpoint, 3-episode benchmark, ONNX export (134 MB). Success 0 of 3, as expected after 300 steps. |
 | `mjlab-agility` | `slurms/mjlab_rl.sh` on an H200 node | Slurm 25766449: 256 worlds, 60 PPO iterations in 3 min 38 s. The job wrote 3 checkpoints and an ONNX file. Mean reward -6.24, as expected after 60 iterations. Full run: Slurm 25768273. |
+| `VABAR` | `vabar probe` on an A100 node | 5 of 6 suites passed. `syringe_packing` failed in the probe only; a benchmark variant of it ran 20 steps with `vabar run`. |
 | Web viewer | Job 25765345, `curl http://max-hpcgwg001.desy.de:8080/` | HTTP 200 with the trained SO-101 policy. Not opened in a real browser. |
 | V100 limit | Cart-pole run on `the cluster login node` | Fails: `no kernel image is available`. |
 | Slurm smoke job | `sacct -j 25764774 --format=JobID,State,Elapsed,NodeList` | COMPLETED in 2 min 13 s on an H100 node. `CartpoleBalance`, 200 iterations, mean reward 994.52. |
@@ -439,7 +440,7 @@ Do not buy a legged robot now. The G1 repositories need a robot above this budge
 | `MPCGPU` | Run `git submodule update --init --recursive` before a build. |
 | `RoboDojo` simulator | Not installable here: the nodes have glibc 2.34 and the Isaac Sim 5.1 wheel needs 2.35. A container is the only route. That breaks the pixi and uv rule, thus it needs your decision. |
 | `RoboDojo` policy server | Works with our PPO policy through `integrations/robodojo/`. The ACT adapter is not written. |
-| `VABAR` | Not installed. The `ovrtx` wheel needs glibc 2.35. The graphs need a VLM key and the gated SAM 3 model. |
+| `VABAR` | Installed without `ovrtx` (it needs glibc 2.35). No routine or graph was run. The graphs need a VLM key and the gated SAM 3 model. |
 | `RoboLab` | 9.7 GB clone. Needs Isaac Sim and an RTX GPU with 48 GB. |
 | Isaac Sim repositories | They need conda or Docker in their own instructions. A pixi or uv route is not written yet. |
 | `uv.lock` in `mujoco_playground` | Unchanged. The install used `--frozen` and left out the `dev` group. |

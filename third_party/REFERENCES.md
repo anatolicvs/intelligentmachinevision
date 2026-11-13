@@ -23,7 +23,7 @@ The digest of each source is in `third_party/_digests/`.
 | isaaclab-microduck | <https://github.com/kabilankb/isaaclab-microduck> | `4310fe0` | Apache-2.0 | Biped on Isaac Lab. Reference only. |
 | ml-halo | <https://github.com/apple-aiml-research/ml-halo> | `35d8334` | Apple sample code license | Perceptive humanoid motion. Reference only. |
 | VLSplat | <https://github.com/yuntaeJ/VLSplat> | `e70b805` | No root license. 3DGS non-commercial terms apply. | Open-vocabulary 3D segmentation on Gaussian splats. |
-| VABAR | <https://github.com/BerkeleyAutomation/VABAR> | `64b594e` | Apache-2.0 | Benchmark for agentic manipulation: 6 task classes on Newton. Not run. |
+| VABAR | <https://github.com/BerkeleyAutomation/VABAR> | `64b594e` | Apache-2.0 | Benchmark for agentic manipulation: 6 task classes on Newton. Installed without RTX; suites build. |
 | splat_analyzer | <https://github.com/nigelhartman/splat_analyzer> | `a3cd884` | MIT | 3D object boxes in a Gaussian splat. Real-to-sim layout. |
 | TinySDP | <https://github.com/A2R-Lab/TinySDP> | `3acf0f9` | MIT | MPC with a semidefinite obstacle constraint. |
 | GLASS | <https://github.com/A2R-Lab/GLASS> | `faf2c7a` | MIT | CUDA linear-algebra primitives for solvers. |

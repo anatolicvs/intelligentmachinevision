@@ -136,14 +136,14 @@ A 48 GB GPU runs the full worker count for each cell but tool sorting (6 workers
 ## Quickstart
 
 Run all commands from `/data/dust/user/oezkanay/src/ethz-course-2026/third_party/VABAR`.
-Not installed in this project. No command below ran here.
+Installed in this project without the RTX renderer. See "Verified in This Project".
 
 Install without the RTX renderer (source: `README.md`, `pyproject.toml` group `rtx`):
 
 ```bash
 cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/VABAR
 module load maxwell pixi
-UV_NO_GROUP=rtx pixi exec uv sync
+UV_NO_GROUP=rtx pixi exec uv sync --managed-python --python 3.12
 ```
 
 List the variants (source: `README.md`):
@@ -223,9 +223,9 @@ The `gt` graphs read the simulator state. They help you debug. The benchmark doe
 
 | Question | Answer |
 |---|---|
-| Does it install on the Maxwell cluster? | Uncertain. Not tested. |
+| Does it install on the Maxwell cluster? | Yes, without the RTX renderer. |
 | RTX renderer | No. The `ovrtx` wheel has the tag `manylinux_2_35`. The nodes have glibc 2.34. |
-| Without RTX | `UV_NO_GROUP=rtx` leaves `ovrtx` out. The `tiled` renderer stays. Not tested here. |
+| Without RTX | `UV_NO_GROUP=rtx` leaves `ovrtx` out. The `tiled` renderer stays. Each suite builds and resets. |
 | Cable cells | Their recipes set `--renderer rtx`. Expect that they do not run on the cluster. |
 | Other cells | The default config sets `renderer = "rtx"`. The perception thresholds come from RTX images. Scores can change with `tiled`. |
 | GPU memory | An H200 has more memory than each cell needs but tool sorting (90 GB peak). |
@@ -233,7 +233,31 @@ The `gt` graphs read the simulator state. They help you debug. The benchmark doe
 | Isaac Lab Arena path | No. It needs Isaac Sim, about 100 GB of disk and Ubuntu 24.04. |
 | Relation to `RoboDojo` and `RoboLab` | All three are manipulation benchmarks. VABAR scores programs (graphs). The other two score learned policies. |
 | Relation to `mujoco_menagerie` | VABAR takes the Robotiq 2F-85 model from it. |
-| First useful step | Install without RTX. Run `vabar probe`. Run one scripted routine with `--record`. |
+| Next step | Run one scripted routine with `--record` on the `tiled` renderer. |
+
+## Verified in This Project (2026-11-13)
+
+All checks ran on `max-wng067` (NVIDIA A100 80 GB, glibc 2.34).
+
+| Item | Result |
+|---|---|
+| Install | `UV_NO_GROUP=rtx pixi exec uv sync --managed-python --python 3.12` passed. `.venv` is 11 GB. |
+| Versions | torch 2.10.0+cu128, warp 1.18.0, newton 1.7.0, mujoco 3.15.0. CUDA is available. |
+| `vabar probe` | Exit status 1. 5 of 6 suites passed. All 6 suites loaded: 374 variants. |
+| `cable_route/weave3` | ok, 195.2 s |
+| `gear_mesh/pair` | ok, 84.3 s |
+| `tool_hanging/wrenches` | ok, 30.0 s |
+| `tool_sort/sort_all` | ok, 61.2 s |
+| `usbc_insert/bulkhead` | ok, 86.5 s |
+| `syringe_packing/tray_clutter_base` | Failed: `KeyError: "unknown cell 'robosuite_bench'; ..."` |
+| Cause of the failure | The probe loads one suite for each process. `tasks/tool_sort/scenes.py` registers the cell `robosuite_bench`. |
+| Second cause | `tray_clutter_base` has a binding for `panda` only. The config asks for `panda_robotiq`. The probe takes the first variant. |
+| Benchmark variant of that suite | `vabar run --task syringe_packing/tray_pair_both_t00 --solve idle --episodes 0 --max-steps 20` built the scene and ran 20 steps. |
+| Step rate of that run | 31 control steps per second, CUDA graph captured. |
+| Not tested | A scripted routine, a graph, video recording, the Studio, `vabar bench`, MPS. |
+
+The probe failure is thus a property of the probe and of one base document. It is not a cluster limit.
+The idle policy scores 0 of 1. Thus that `vabar run` command has exit status 1.
 
 ## Practitioner Notes
 
