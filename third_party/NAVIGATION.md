@@ -44,7 +44,7 @@ The repositories fall into six groups. Each row links the digest. Read the diges
 | Teaching | [survey-physics-embedded-robot-learning](_digests/survey-physics-embedded-robot-learning.md) | 375 references on physics in robot learning. | Reading only. |
 | Teaching | [awesome-robotics-projects](_digests/awesome-robotics-projects.md) | A link list of open robot projects. | Reading only. |
 | RL in simulation | [mujoco_playground](_digests/mujoco_playground.md) | GPU MuJoCo Warp, PPO, SO-101, Trossen, G1. Real SO-101 deploy code. | Yes. Installed and tested. |
-| RL in simulation | [mjlab-agility](_digests/mjlab-agility.md) | Digit V3 velocity locomotion, ONNX export. | Yes, with `uv`. Not installed. |
+| RL in simulation | [mjlab-agility](_digests/mjlab-agility.md) | Digit V3 velocity locomotion, ONNX export. | Yes. Installed, smoke run passed, full run submitted. |
 | RL in simulation | [xsoma](_digests/xsoma.md) | G1 rough-terrain locomotion in JAX, 15-minute runs. | Yes. Not installed. |
 | RL in simulation | [xmimic](_digests/xmimic.md) | G1 whole-body motion tracking in JAX, world model. | Yes. Needs a data download. |
 | RL in simulation | [isaaclab-microduck](_digests/isaaclab-microduck.md) | Microduck biped on Isaac Lab with Newton. | Hard. Full Isaac Sim, conda. |
@@ -250,6 +250,7 @@ The Rerun DROID semantic search example can index these episodes later. See [web
 |---|---|---|---|
 | `slurms/course_rl.sh` | Your own DQN, PPO, SAC from `reinforcement_learning`. | `ALGO` | `reinforcement_learning/logs/$ALGO/` |
 | `slurms/playground_rl.sh` | PPO in `mujoco_playground`. | `ENV_NAME`, `SEED`, `OVERRIDES`, `LOG_ROOT`, `EXTRA_ARGS` | `$LOG_ROOT/$ENV_NAME/seed$SEED_$JOBID/` |
+| `slurms/mjlab_rl.sh` | PPO for Digit V3 locomotion in `mjlab-agility`. | `TASK`, `NUM_ENVS`, `MAX_ITERATIONS`, `SEED`, `LOG_ROOT`, `EXTRA_ARGS` | `$LOG_ROOT/logs/rsl_rl/digit_velocity_flat/TIMESTAMP/` |
 | `slurms/physicalai_fit.sh` | ACT, SmolVLA or Pi0.5 with `physical-ai-studio`. | `CONFIG`, `POLICY`, `MAX_STEPS`, `BENCH_EPISODES`, `EXPORT_BACKEND`, `CKPT_EVERY`, `VIDEO_BACKEND` | `/data/dust/user/oezkanay/physicalai_runs/NAME_JOBID/` |
 | `slurms/playground_view.sh` | Nothing. It shows or records a trained policy. | `MODE`, `ENV_NAME`, `RUN`, `PORT`, `NUM_EPISODES` | Web viewer on `PORT`, or `RUN/episodes/*.rrd` |
 
@@ -417,6 +418,7 @@ Do not buy a legged robot now. The G1 repositories need a robot above this budge
 | Sim-to-sim | `tools/sim2sim_eval.py`, CPU MuJoCo | 3 of 3 episodes succeeded. |
 | RoboDojo protocol | Policy server and `so101_client.py` on the login node | 5 of 5 episodes, `success_rate` 1.0, 2.1 ms mean inference latency. |
 | `physical-ai-studio` | `slurms/physicalai_fit.sh` on an H200 node | Slurm 25766180: 300 ACT steps on `lerobot/pusht`, checkpoint, 3-episode benchmark, ONNX export (134 MB). Success 0 of 3, as expected after 300 steps. |
+| `mjlab-agility` | `slurms/mjlab_rl.sh` on an H200 node | Slurm 25766449: 256 worlds, 60 PPO iterations in 3 min 38 s. The job wrote 3 checkpoints and an ONNX file. Mean reward -6.24, as expected after 60 iterations. Full run: Slurm 25768273. |
 | Web viewer | Job 25765345, `curl http://max-hpcgwg001.desy.de:8080/` | HTTP 200 with the trained SO-101 policy. Not opened in a real browser. |
 | V100 limit | Cart-pole run on `the cluster login node` | Fails: `no kernel image is available`. |
 | Slurm smoke job | `sacct -j 25764774 --format=JobID,State,Elapsed,NodeList` | COMPLETED in 2 min 13 s on an H100 node. `CartpoleBalance`, 200 iterations, mean reward 994.52. |

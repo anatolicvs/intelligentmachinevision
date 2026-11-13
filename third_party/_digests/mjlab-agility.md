@@ -10,6 +10,20 @@ License: Apache-2.0. `src/mjlab/utils/lab_api/` keeps the Isaac Lab BSD-3-Clause
 The package name is `mjlab`, version 1.1.1.
 The fork ships one trained Digit V3 run in `logs/` and `wandb/`.
 
+## Verified in This Project (2026-11-12)
+
+| Item | Value |
+|---|---|
+| Install | `uv` environment in `third_party/mjlab-agility/.venv`: torch 2.9.0+cu128, mujoco 3.5.0, warp-lang 1.12.0. |
+| Lock file | `uv.lock` names a MuJoCo development build. `py.mujoco.org` returns HTTP 404 for this build. |
+| MuJoCo 4.0.0 | Fails: `mjtEnableBit` has no attribute `mjENBL_MULTICCD`. Thus the install pins mujoco 3.5.0. |
+| Install commands | The header of `slurms/mjlab_rl.sh` gives them. |
+| Tasks found | `Mjlab-Velocity-Flat-Digit-V3`, `Mjlab-Velocity-Flat-Digit-V3-Load`, `Mjlab-Velocity-Rough-Digit-V3`. |
+| Smoke run | Slurm 25766449 on one H200: 256 worlds, 60 PPO iterations, 3 min 38 s. |
+| Smoke result | `model_0.pt`, `model_50.pt`, `model_59.pt` and one ONNX file. Mean reward -6.24. |
+| Full run | Slurm 25768273 on `hpcgwgpu`: 2048 worlds, 12,000 iterations. Not finished on 2026-11-13. |
+| Run directory | `/data/dust/user/oezkanay/mjlab_runs/logs/rsl_rl/digit_velocity_flat/` |
+
 ## Core Architecture
 
 ```mermaid
