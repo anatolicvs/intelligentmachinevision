@@ -1,6 +1,6 @@
 # Data Collection Systems and Pipelines
 
-Research note references: `research_notes/04_data_collection_teleop_egocentric.md`, `research_notes/07_evaluation_deployment_mlops.md`, `research_notes/repo_imitation_learning.md`, `research_notes/02_interview_questions_harvested.md`.
+Research note references: `research_notes/04_data_collection_teleop_egocentric.md`, `research_notes/07_evaluation_deployment_mlops.md`, `research_notes/repo_hw3_imitation_learning.md`, `research_notes/02_interview_questions_harvested.md`.
 
 ## How interviewers probe this area
 

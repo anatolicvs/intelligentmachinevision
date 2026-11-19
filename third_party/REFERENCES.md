@@ -29,6 +29,8 @@ The digest of each source is in `third_party/_digests/`.
 | GLASS | <https://github.com/A2R-Lab/GLASS> | `faf2c7a` | MIT | CUDA linear-algebra primitives for solvers. |
 | MPCGPU | <https://github.com/A2R-Lab/MPCGPU> | `3a55f78` | MIT | GPU nonlinear MPC. |
 | survey-physics-embedded-robot-learning | <https://github.com/TUM-AVS/survey-physics-embedded-robot-learning> | `1c59576` | Apache-2.0 | Literature catalog, 375 references. |
+| ros2_ros2 | <https://github.com/ros2/ros2> (branch `rolling`) | `f6edfcd` | No license file in the repository | The list `ros2.repos` of the ROS 2 core repositories. Reading only. |
+| ros2_examples | <https://github.com/ros2/examples> (branch `rolling`) | `74deefc` | Apache-2.0 | 23 minimal ROS 2 packages. Templates for the lab in `integrations/ros2/`. |
 | ros2srrc | <https://github.com/IFRA-Cranfield/ros2srrc> (branch `humble`) | `84e20d9` | Apache-2.0 | ROS 2 sim-to-real control. Reference only. |
 | ros_k8s | <https://github.com/fujitatomoya/ros_k8s> | `53a607c` | CC BY 4.0 | ROS 2 on Kubernetes. Reference only. |
 | awesome-robotics-projects | <https://github.com/mjyc/awesome-robotics-projects> | `9943f0e` | CC0-1.0 | Link list of open robot projects. |

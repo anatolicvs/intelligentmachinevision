@@ -37,7 +37,7 @@ The policy-server protocol runs on the cluster without Isaac Sim. The code is in
 |---|---|
 | Robot | One SO-101 arm, 5 arm joints and 1 gripper joint. RoboDojo uses two 6-joint arms. |
 | Observation | RoboDojo single-arm keys plus `additional_info.policy_obs`, the actor input. No images for the state policy. |
-| Action | Joint position increments from the policy. RoboDojo `joint` mode sends absolute targets. |
+| Action | The raw policy output. The state task maps it to `hover pose + scale * action`. RoboDojo `joint` mode sends targets in rad. |
 | Control rate | The playground task rate, not 25 Hz. |
 | Score | `0.5 * cube_lifted + 0.5 * success`. RoboDojo defines its staged score for each task. |
 
@@ -191,13 +191,13 @@ Robot dimensions come from `env_cfg/robot/_robot_info.json` at run time and from
 
 ## Quickstart
 
-Run all commands from `/data/dust/user/oezkanay/src/ethz-course-2026/third_party/RoboDojo`.
+Run all commands from `repository root/third_party/RoboDojo`.
 These commands are the upstream path. They need conda, `apt-get` and Isaac Sim. They do not run on our cluster (see Tier B).
 
 Each comment gives the step number and the source file.
 
 ```bash
-R=/data/dust/user/oezkanay/src/ethz-course-2026/third_party/RoboDojo
+R=repository root/third_party/RoboDojo
 cd $R && bash scripts/install.sh -i                               # 1 install: scripts/install.sh
 cd $R && bash scripts/init_assets.sh                              # 2 assets: scripts/init_assets.sh
 cd $R && bash scripts/RoboDojo/download_data.sh huggingface demo  # 3 demo data 1.5 GB: download_data.sh
@@ -286,7 +286,7 @@ Steps 1 to 6 are in the code block. Each comment gives the step number.
 | 12 | Reuse the metric rule in our reports: `success_rate` and a staged `score` (`eval_env.py`, lines 771 to 832). |
 
 ```bash
-R=/data/dust/user/oezkanay/src/ethz-course-2026/third_party/RoboDojo
+R=repository root/third_party/RoboDojo
 V=/data/dust/user/oezkanay/venvs/xpl
 module load maxwell pixi                                                    # 1 load pixi
 pixi exec uv venv --python 3.11 $V                                          # 2 create the environment
@@ -326,7 +326,7 @@ Proposed uv-only install for a host with glibc 2.35 or newer, for example an Ubu
 Each comment gives the step number and the `scripts/install.sh` line. Start a policy server (Tier A step 4) before step 9.
 
 ```bash
-R=/data/dust/user/oezkanay/src/ethz-course-2026/third_party/RoboDojo
+R=repository root/third_party/RoboDojo
 cd $R && pixi exec uv venv --seed --python 3.11 .venv-sim                   # 1 replaces conda, lines 88-114
 source $R/.venv-sim/bin/activate                                            # 2
 pip install torch==2.7.0 torchvision==0.22.0 torchaudio==2.7.0 \

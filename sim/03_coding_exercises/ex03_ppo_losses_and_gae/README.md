@@ -224,7 +224,7 @@ produced no change) should not be read as "safe to speed up."
 ## How to run
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/sim/03_coding_exercises/ex03_ppo_losses_and_gae
+cd repository root/sim/03_coding_exercises/ex03_ppo_losses_and_gae
 python test_exercise.py            # tests the reference solution.py
 SIM_IMPL=exercise python test_exercise.py   # tests YOUR attempt in exercise.py
 ```
@@ -434,22 +434,22 @@ the equations, connects the math back to the rest of the stack unprompted:
 
 ## Course files this exercise mirrors
 
-- `/data/dust/user/oezkanay/src/ethz-course-2026/reinforcement_learning/exercises/ex3_ppo.py`
+- `reinforcement_learning/exercises/ex3_ppo.py`
   -- `PPOAgent.compute_kl_mean`, `.compute_surrogate_loss`,
   `.compute_value_loss`, `.compute_entropy_loss`, `.adjust_learning_rate`,
   and the `.update()` loop that assembles them.
-- `/data/dust/user/oezkanay/src/ethz-course-2026/reinforcement_learning/rl/buffers.py`
+- `reinforcement_learning/rl/buffers.py`
   -- `RolloutBuffer.compute_returns`, the exact GAE-lambda backward
   recursion this exercise's `compute_gae` mirrors (note: advantage
   normalization is applied there as a separate step *after* the raw GAE
   computation, and is intentionally out of scope for `compute_gae` here).
-- `/data/dust/user/oezkanay/src/ethz-course-2026/reinforcement_learning/exercises/ex3_ppo_config.py`
+- `reinforcement_learning/exercises/ex3_ppo_config.py`
   -- default hyperparameters (`gamma=0.99`, `gae_lambda=0.95`,
   `clip_ratio=0.2`, `target_kl=0.01`) used as realistic defaults in the
   tests and background section above.
-- `/data/dust/user/oezkanay/src/ethz-course-2026/sim/materials` (lecture
+- `repository root/sim/materials` (lecture
   L11, "Advanced RL Algorithms") and its digest at
-  `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L11_advanced_rl.md`
+  `repository root/sim/research_notes/lecture_L11_advanced_rl.md`
   -- the TRPO -> PPO derivation (performance-difference identity,
   importance sampling, the clipped surrogate) this exercise's background
   section is built on.

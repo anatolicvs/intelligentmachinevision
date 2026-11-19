@@ -102,17 +102,20 @@ Type E is an exercise with `YOUR CODE` blocks. Type X is a complete example.
 
 ## Quickstart
 
-Source for all three commands: `README.md`.
+The upstream `README.md` asks for conda and `sudo apt install swig ffmpeg xvfb`. Neither is possible on the cluster.
+This repository replaces both with the pixi environment `pora`. Tested on 2026-11-13.
 
 ```bash
-sudo apt install swig ffmpeg xvfb
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/pora-exercises
-conda env create -f environment.yml
-conda activate pora
+cd repository root
+module load maxwell pixi
+pixi install -e pora
+pixi run -e pora pora-init
+pixi run -e pora pora-run
 ```
 
-The README gives no start command. It links to the Jupyter docs page "Running Jupyter notebooks".
-A pixi path and a batch-run script are not found in repo.
+`pora-init` copies the notebooks to the work copy `pora_work/`. Do not edit the submodule.
+`pora-run` runs the 14 example notebooks without a browser and writes `pora_work/STATUS.md`.
+The full workflow, the learning order and the check for each notebook are in [`../TEACHING.md`](../TEACHING.md).
 
 ## How to Use It for Learning
 
@@ -139,10 +142,12 @@ A pixi path and a batch-run script are not found in repo.
 
 | Risk or edge case | What to do |
 |---|---|
-| The README requires `sudo apt install swig ffmpeg xvfb`. The cluster gives no root. | Check if the cluster has these programs. If not, get `swig` and `ffmpeg` from a user-level package manager (untested). |
-| `gymnasium[box2d]` builds Box2D with `swig`. | Put `swig` on `PATH` before you create the environment. |
-| `Xvfb` is absent on many compute nodes. | Do the A2C exercise on a desktop, or remove the `Display(...)` call and keep `render_mode="rgb_array"` (untested). |
-| `ch09/exercises/cnn.ipynb` downloads CIFAR-10 (`download=True`). | Run the download cell on a node with internet. |
+| `open3d` 0.18 with `numpy` 2 stops the kernel in `ch08/exercises/icp.ipynb`. | The pixi environment `pora` pins `open3d >= 0.19`. |
+| 9 notebooks name a kernel `python2`. | `tools/pora_check.py` starts each notebook with the kernel `python3`. In JupyterLab, select the Python 3 kernel. |
+| The README requires `sudo apt install swig ffmpeg xvfb`. The cluster gives no root. | Use the pixi environment `pora`. It takes `swig` and `ffmpeg` from conda-forge. Tested. |
+| `gymnasium[box2d]` builds Box2D with `swig`. | The pixi environment `pora` has `swig`. The build passed. |
+| `ch18/exercises/advantage_actor_critic.ipynb` needs the `Xvfb` program. | The Maxwell node `max-wng016` has `/usr/bin/Xvfb`. Check other nodes with `which Xvfb`. |
+| `ch09/exercises/cnn.ipynb` downloads CIFAR-10 (170 MB). The download is slow from the cluster. | Run the download cell one time without a time limit. |
 | `ch10` uses YOLOv5. `yolov5s.pt` is in the repo; other model sizes are not. | Keep the `yolov5s` model, or allow a download. |
 | Some exercises keep the `YOUR CODE` blocks in a `.py` file, not in the notebook. | Edit `rrt.py`, `a_star.py`, `camera_calibration.py`, `q_learning.py`, `reinforce.py`. |
 | The notebook imports use local module names (`utils`, `dynamics`). | Start Jupyter with the notebook directory as the working directory. |

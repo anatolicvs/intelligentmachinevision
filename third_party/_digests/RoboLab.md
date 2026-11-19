@@ -66,28 +66,28 @@ Run all commands from the repo root.
 1. Create the environment (source: `README.md`, "Installation").
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/RoboLab
+cd repository root/third_party/RoboLab
 uv venv --python 3.11
 ```
 
 2. Install the default Isaac Sim 5.0 stack (source: `README.md`).
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/RoboLab
+cd repository root/third_party/RoboLab
 uv sync --extra isaac50
 ```
 
 3. Verify the installation (source: `README.md`).
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/RoboLab
+cd repository root/third_party/RoboLab
 uv run pytest tests/
 ```
 
 4. Run one episode with random actions and no policy (source: `README.md`).
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/RoboLab
+cd repository root/third_party/RoboLab
 OMNI_KIT_ACCEPT_EULA=Y uv run python examples/run_empty.py --headless
 ```
 
@@ -102,14 +102,14 @@ XLA_PYTHON_CLIENT_MEM_FRACTION=0.5 uv run scripts/serve_policy.py policy:checkpo
 6. Evaluate π0.5 on one task with 10 parallel envs (source: `README.md`).
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/RoboLab
+cd repository root/third_party/RoboLab
 uv run python policies/pi0_family/run.py --policy pi05 --task BananaInBowlTask --num-envs 10 --headless
 ```
 
 7. Summarize a run (source: `docs/analysis.md`; `my_previous_run` is the example name from `README.md`).
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/RoboLab
+cd repository root/third_party/RoboLab
 uv run python analysis/read_results.py my_previous_run
 ```
 

@@ -477,4 +477,4 @@ RIPT advantage: A_i = r_i − mean_{j≠i}(r_j)
 to Agile Robots' precision-assembly cells (Question 11) is an extrapolation from general-purpose
 manipulation results, not an Agile-Robots-specific finding, flagged as such in that answer. All
 other numeric claims trace to the sources above and to
-`research_notes/03_vla_and_robot_foundation_models.md` and `research_notes/repo_imitation_learning.md`.
+`research_notes/03_vla_and_robot_foundation_models.md` and `research_notes/repo_hw3_imitation_learning.md`.

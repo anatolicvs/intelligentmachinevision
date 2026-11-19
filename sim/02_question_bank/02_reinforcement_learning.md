@@ -507,11 +507,11 @@ log π(a|s) = log N(u; μ, σ) − Σ_j log(1 − tanh(u_j)²)
 - `reinforcement_learning/envs/so100_rl_env.py`, `reinforcement_learning/envs/so100_mdp_utils.py`, `reinforcement_learning/envs/grid_world.py` (ETH course repo)
 - `reinforcement_learning/exercises/ex1_mdp.py`, `ex2_dqn.py`, `ex2_dqn_config.py`, `ex3_ppo.py`, `ex3_ppo_config.py`, `ex4_sac.py`, `ex4_sac_config.py` (ETH course repo)
 - `reinforcement_learning/rl/networks.py`, `reinforcement_learning/rl/buffers.py` (ETH course repo)
-- `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L11_advanced_rl.md`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L12_mbrl_intro.md`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L13_optimal_control.md`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/02_interview_questions_harvested.md`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/03_vla_and_robot_foundation_models.md`
+- `repository root/sim/research_notes/lecture_L11_advanced_rl.md`
+- `repository root/sim/research_notes/lecture_L12_mbrl_intro.md`
+- `repository root/sim/research_notes/lecture_L13_optimal_control.md`
+- `repository root/sim/research_notes/02_interview_questions_harvested.md`
+- `repository root/sim/research_notes/03_vla_and_robot_foundation_models.md`
 - https://arxiv.org/abs/2302.02948 (RLPD, Ball, Smith, Kostrikov, Levine 2023)
 - https://arxiv.org/abs/2410.21845 (HIL-SERL, Luo et al. 2024)
 - https://arxiv.org/abs/2505.17016 (RIPT-VLA)

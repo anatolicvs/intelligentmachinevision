@@ -66,7 +66,7 @@ Source: `examples/README.md` and `examples/Makefile`. The Makefile reads the arc
 The Makefile writes binaries into `examples/`. The `.gitignore` in `examples/` hides them.
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/GLASS/examples
+cd repository root/third_party/GLASS/examples
 make -j
 make run
 ```
@@ -77,7 +77,7 @@ Out-of-tree build of one example (flags from the header comment of `examples/07_
 This digest ran the same compile line on a Tesla V100 (`sm_70`) node, with a different `OUT` directory.
 
 ```bash
-GLASS=/data/dust/user/oezkanay/src/ethz-course-2026/third_party/GLASS
+GLASS=repository root/third_party/GLASS
 CUDA=/software/cuda/cuda-12.8
 OUT=$HOME/glass-build
 mkdir -p $OUT
@@ -91,7 +91,7 @@ Examples `11_riccati_gain` and `16_mppi_weights` printed `PASS` with the same fl
 Test suite (source: `README.md`, section "Build & test"):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/GLASS
+cd repository root/third_party/GLASS
 pip install -r test/requirements.txt
 pytest test/
 ```

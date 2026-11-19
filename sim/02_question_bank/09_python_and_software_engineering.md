@@ -1014,7 +1014,7 @@ async def main(n):
 - https://www.jetson-ai-lab.com/tutorials/openpi_on_thor/ and https://nvidia-isaac-gr00t.mintlify.app/deployment/tensorrt (export/deployment, TRT ABI constraints)
 - Local: `imitation_learning/hw3/dataset.py`, `model.py`, `eval_utils.py`, `teleop_utils.py`,
   `scripts/compute_actions.py`, `scripts/train.py`, `scripts/dagger_eval.py` (read directly for
-  this note; see also `sim/research_notes/repo_imitation_learning.md`)
+  this note; see also `sim/research_notes/repo_hw3_imitation_learning.md`)
 - Local: `reinforcement_learning/rl/buffers.py` (GAE recurrence, read directly for LC4)
 - `sim/research_notes/07_evaluation_deployment_mlops.md` (statistics, deployment latency budgets,
   MLOps canary/registry, data infrastructure, production-Python expectations)

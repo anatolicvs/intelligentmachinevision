@@ -440,7 +440,7 @@ MMRV = (1/N) Σ_i max_j |R_i − R_j| · 1[sim and real disagree on i vs j]
 - DreamGen / GR00T-Dreams: https://arxiv.org/abs/2505.12705 ; https://research.nvidia.com/labs/gear/dreamgen ; GR00T N1 blueprint (press claim, unverified): https://nvidianews.nvidia.com/news/nvidia-isaac-gr00t-n1-open-humanoid-robot-foundation-model-simulation-frameworks ; N1.5 (press coverage, unverified): https://www.therobotreport.com/nvidia-cloud-robot-computing-platforms-physical-ai-humanoid-development/
 - IndustReal: https://arxiv.org/abs/2305.17110 ; TRANSIC: https://arxiv.org/abs/2405.10315 ; Direction Matters: https://arxiv.org/abs/2602.14174
 - ROSIE: https://arxiv.org/abs/2302.11550 ; GenAug: https://arxiv.org/abs/2302.06671 ; CACTI: https://arxiv.org/abs/2212.05711
-- Companion note (CMU 16-831 L21 digest): `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L21_sim2real.md`
-- Full source detail and uncertainty log: `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/06_simulation_synthetic_data_sim2real.md` (section 7)
+- Companion note (CMU 16-831 L21 digest): `repository root/sim/research_notes/lecture_L21_sim2real.md`
+- Full source detail and uncertainty log: `repository root/sim/research_notes/06_simulation_synthetic_data_sim2real.md` (section 7)
 
 **Unverified claims used above:** MJWarp's 152x/313x speedup over MJX (vendor README only, no independent benchmark found; Q1); N1.5's "36 hours vs 3 months" retraining claim (NVIDIA press statement, not independently measured or peer-reviewed; Q9).

@@ -77,7 +77,7 @@ Step 1 changes the clone, because it fills the four submodule directories.
 Replace `sm_120` with the compute capability of your GPU.
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/MPCGPU
+cd repository root/third_party/MPCGPU
 git submodule update --init --recursive
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
@@ -94,7 +94,7 @@ The values are L2 end-effector position errors in meters.
 ICRA 2024 pick-and-place task (source: `README.md` and `docs/icra-replication.md`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/MPCGPU
+cd repository root/third_party/MPCGPU
 make icra ARCH=sm_120 BACKEND=pcg KNOT_POINTS=64
 ```
 
@@ -103,7 +103,7 @@ Output: `tmp/icra/pcg-N64/` holds `summary.json`, `samples.csv`, `updates.csv`, 
 Validation (source: `README.md`, section "Validation and configuration"):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/MPCGPU
+cd repository root/third_party/MPCGPU
 .venv/bin/python -m pytest test/test_host.py -q
 tools/run_gates.sh
 make check-codegen

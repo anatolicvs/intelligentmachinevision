@@ -194,7 +194,7 @@ some residual error under constant load, because at the point where
 ## How to run
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/sim/03_coding_exercises/ex07_ik_pid_trajectory
+cd repository root/sim/03_coding_exercises/ex07_ik_pid_trajectory
 python test_exercise.py            # tests the reference solution.py
 SIM_IMPL=exercise python test_exercise.py   # tests your attempt in exercise.py
 ```

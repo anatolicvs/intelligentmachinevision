@@ -223,7 +223,7 @@ Locomotion transfers well because proprioception has a small perception gap, con
 - UniSim: https://arxiv.org/abs/2310.06114 ; Genie 3: https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/
 - ROSIE: https://arxiv.org/abs/2302.11550 ; GenAug: https://arxiv.org/abs/2302.06671 ; https://genaug.github.io/ ; CACTI: https://arxiv.org/abs/2212.05711
 - IndustReal: https://arxiv.org/abs/2305.17110 ; TRANSIC: https://arxiv.org/abs/2405.10315 ; Direction Matters: https://arxiv.org/abs/2602.14174 ; NVIDIA assembly blog: https://developer.nvidia.com/blog/bridging-the-sim-to-real-gap-for-industrial-robotic-assembly-applications-using-nvidia-isaac-lab/
-- CMU 16-831 L21 digest: `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L21_sim2real.md`
+- CMU 16-831 L21 digest: `repository root/sim/research_notes/lecture_L21_sim2real.md`
 
 ---
 

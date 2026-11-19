@@ -92,7 +92,7 @@ roll out π_i, ask the expert to relabel visited states: D ← D ∪ {(s, π*(s)
 retrain on the aggregated D
 ```
 
-hw3's Exercise 2 implements **HG-DAgger** (Kelly et al. 2019): a human-gated variant where the learner drives and the human takes over only when it judges the policy unsafe; only the takeover steps are recorded (with a grace period so the last chunk isn't truncated), then merged with the base dataset for retraining (`repo_imitation_learning.md` §2.8). This differs from Ross et al.'s β-mixture DAgger: no expert label is needed on every visited state (cheaper), but the aggregated data is biased toward *recovery* behavior from wherever the human intervened (narrower coverage than uniform relabeling).
+hw3's Exercise 2 implements **HG-DAgger** (Kelly et al. 2019): a human-gated variant where the learner drives and the human takes over only when it judges the policy unsafe; only the takeover steps are recorded (with a grace period so the last chunk isn't truncated), then merged with the base dataset for retraining (`repo_hw3_imitation_learning.md` §2.8). This differs from Ross et al.'s β-mixture DAgger: no expert label is needed on every visited state (cheaper), but the aggregated data is biased toward *recovery* behavior from wherever the human intervened (narrower coverage than uniform relabeling).
 
 **What DAgger fixes:** the state-distribution mismatch between training and rollout.
 **What it does not fix:** a sub-optimal or inconsistent expert, multimodal demonstrations (still averaged by an L2/L1 loss unless the head is generative), the operational cost of an on-call expert, or the safety risk of rolling out a bad policy on real hardware (`02_interview_questions_harvested.md` §3.1).
@@ -101,7 +101,7 @@ hw3's Exercise 2 implements **HG-DAgger** (Kelly et al. 2019): a human-gated var
 
 Instead of predicting one action per observation, predict a **chunk** `a_{t:t+H}` from `o_t` and execute several steps open-loop before replanning. This divides the effective number of independent decisions by H, which is why it reduces compounding error — but it also reduces reactivity (the chunk executes "blind" to new observations for H steps).
 
-ACT's own chunking ablation is the number to remember: **1% success at H=1 → 44% at H=100** on a real insertion task (`03_vla_and_robot_foundation_models.md` §2.7). hw3's `SO100ChunkDataset.build_valid_indices` keeps only start indices `t ∈ [start, end−H]` so every training sample has a full chunk — a direct instantiation of the same idea (`repo_imitation_learning.md` §2.4).
+ACT's own chunking ablation is the number to remember: **1% success at H=1 → 44% at H=100** on a real insertion task (`03_vla_and_robot_foundation_models.md` §2.7). hw3's `SO100ChunkDataset.build_valid_indices` keeps only start indices `t ∈ [start, end−H]` so every training sample has a full chunk — a direct instantiation of the same idea (`repo_hw3_imitation_learning.md` §2.4).
 
 **Temporal ensembling** (ACT) re-queries the policy every step and blends overlapping chunk predictions for the same timestep:
 
@@ -366,7 +366,7 @@ Per-episode telemetry: action-limit saturation rate, log-dimensionless jerk (LDL
 
 ### 6.7 Idle segments and the "do nothing" bias
 
-If an operator pauses for 3 s at 50 Hz, that's 150 near-zero-action frames at nearly the same state; under an MSE loss the policy at that state regresses toward zero velocity, which can manifest as *stalling in deployment* (a mode-averaging failure, not a bug). hw3's README warns of exactly this. Practical filter: flag `t` idle if `‖a_t‖<ε` for ≥k consecutive steps, then down-weight or drop — but keep the first/last few frames of each run so intentional pauses (e.g., right before a grasp) survive (`repo_imitation_learning.md`, `04_data_collection...md` §3.4).
+If an operator pauses for 3 s at 50 Hz, that's 150 near-zero-action frames at nearly the same state; under an MSE loss the policy at that state regresses toward zero velocity, which can manifest as *stalling in deployment* (a mode-averaging failure, not a bug). hw3's README warns of exactly this. Practical filter: flag `t` idle if `‖a_t‖<ε` for ≥k consecutive steps, then down-weight or drop — but keep the first/last few frames of each run so intentional pauses (e.g., right before a grasp) survive (`repo_hw3_imitation_learning.md`, `04_data_collection...md` §3.4).
 
 ### 6.8 Should failed episodes be kept?
 
@@ -661,6 +661,6 @@ The chains an interviewer wants unprompted. Each links a decision at one pipelin
 
 ## Appendix: source map
 
-§1 synthesized across all notes · §2 `repo_imitation_learning.md`, `02_interview_questions_harvested.md` §3, `04_data_collection...md` · §3 `03_vla_and_robot_foundation_models.md` · §4 `lecture_L11_advanced_rl.md` (+ hw4 configs) · §5 `lecture_L12_mbrl_intro.md`, `lecture_L13_optimal_control.md` · §6 `04_data_collection_teleop_egocentric.md` · §7 `05_data_valuation_curation.md` · §8 `06_simulation_synthetic_data_sim2real.md`, `lecture_L21_sim2real.md` · §9–10 `07_evaluation_deployment_mlops.md` · §11 hw2 `exercises/ex1–3.py`, `01_agile_robots_company.md` §3.1, `lecture_L12_mbrl_intro.md` §5 · §12 synthesis, sources cited inline.
+§1 synthesized across all notes · §2 `repo_hw3_imitation_learning.md`, `02_interview_questions_harvested.md` §3, `04_data_collection...md` · §3 `03_vla_and_robot_foundation_models.md` · §4 `lecture_L11_advanced_rl.md` (+ hw4 configs) · §5 `lecture_L12_mbrl_intro.md`, `lecture_L13_optimal_control.md` · §6 `04_data_collection_teleop_egocentric.md` · §7 `05_data_valuation_curation.md` · §8 `06_simulation_synthetic_data_sim2real.md`, `lecture_L21_sim2real.md` · §9–10 `07_evaluation_deployment_mlops.md` · §11 hw2 `exercises/ex1–3.py`, `01_agile_robots_company.md` §3.1, `lecture_L12_mbrl_intro.md` §5 · §12 synthesis, sources cited inline.
 
 **Company facts** (Agile Robots mission, arm specs, impedance-control framing) come exclusively from `01_agile_robots_company.md`, itself sourced to company pages and press releases; anything marked "unverified" there is not restated here as fact. No claim about Agile Robots' *internal* engineering stack is made — only public job description and company materials are used, per the ground rules.

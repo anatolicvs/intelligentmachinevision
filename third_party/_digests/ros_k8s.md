@@ -57,7 +57,7 @@ Run all commands from the repo root. The docs show a `>` prompt; the blocks belo
 1. Install Docker, kubectl and kind. Source: `docs/Install_Kubernetes_Packages.md`.
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/ros_k8s
+cd repository root/third_party/ros_k8s
 sudo ./scripts/install_k8s_packages.sh
 ```
 

@@ -1,6 +1,6 @@
 # Lecture digest: CMU 16-831 Lecture 11, "Advanced RL Algorithms" (Spring 2024, instructor Guanya Shi)
 
-Source: `/data/dust/user/oezkanay/src/ethz-course-2026/sim/materials/Lecture_11-Advanced_RL.pdf` (26 slides).
+Source: `repository root/sim/materials/Lecture_11-Advanced_RL.pdf` (26 slides).
 Slide credits stated on the deck: some slides from 16-831 22F/23F, Berkeley CS 285 (Levine), CMU 10-703.
 
 Reading notes on provenance:

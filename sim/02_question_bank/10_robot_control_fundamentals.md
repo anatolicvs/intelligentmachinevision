@@ -496,17 +496,17 @@ min Σ c(x_t, u_t) + V(x_{t+H})   s.t. x_{t+1} = f(x_t, u_t)
 
 ## Sources
 
-- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/README.md`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/exercises/ex1.py`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/exercises/ex2.py`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/exercises/ex3.py`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/scripts/inverse_kinematics.py`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/scripts/quintic_splines.py`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/robot_control_mdps/scripts/utils.py`
-- `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L13_optimal_control.md` (CMU 16-831 L13, "Optimal Control," Guanya Shi, LeCAR Lab — MPC, LQR, iLQR/DDP, SQP/SCP, sampling-based MPC)
-- `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/lecture_L21_sim2real.md` (sim-to-real gap, CAJun, DR ranges, impedance-vs-MPC-vs-learning layering)
-- `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/06_simulation_synthetic_data_sim2real.md` (RL-over-impedance-controller pattern, contact-rich manipulation)
-- `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/01_agile_robots_company.md` §3.1 (force-moment sensing + image processing → Cartesian impedance law, hybrid force/position control, 0.5 N force accuracy, 7-axis rationale) — company facts as stated in the notes; anything about Agile Robots' actual internal controller stack beyond this is unverified.
+- `repository root/robot_control_mdps/README.md`
+- `repository root/robot_control_mdps/exercises/ex1.py`
+- `repository root/robot_control_mdps/exercises/ex2.py`
+- `repository root/robot_control_mdps/exercises/ex3.py`
+- `repository root/robot_control_mdps/scripts/inverse_kinematics.py`
+- `repository root/robot_control_mdps/scripts/quintic_splines.py`
+- `repository root/robot_control_mdps/scripts/utils.py`
+- `repository root/sim/research_notes/lecture_L13_optimal_control.md` (CMU 16-831 L13, "Optimal Control," Guanya Shi, LeCAR Lab — MPC, LQR, iLQR/DDP, SQP/SCP, sampling-based MPC)
+- `repository root/sim/research_notes/lecture_L21_sim2real.md` (sim-to-real gap, CAJun, DR ranges, impedance-vs-MPC-vs-learning layering)
+- `repository root/sim/research_notes/06_simulation_synthetic_data_sim2real.md` (RL-over-impedance-controller pattern, contact-rich manipulation)
+- `repository root/sim/research_notes/01_agile_robots_company.md` §3.1 (force-moment sensing + image processing → Cartesian impedance law, hybrid force/position control, 0.5 N force accuracy, 7-axis rationale) — company facts as stated in the notes; anything about Agile Robots' actual internal controller stack beyond this is unverified.
 - https://en.wikipedia.org/wiki/Lemniscate_of_Bernoulli (hw2 ex.1 reference)
 - https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm (hw2 ex.1 reference, DLS)
 - https://github.com/stack-of-tasks/pinocchio (hw2 README, off-the-shelf IK solver)

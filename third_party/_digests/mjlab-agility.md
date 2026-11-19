@@ -69,27 +69,27 @@ flowchart LR
 
 ## Quickstart
 
-Run all commands from `/data/dust/user/oezkanay/src/ethz-course-2026/third_party/mjlab-agility`.
+Run all commands from `repository root/third_party/mjlab-agility`.
 The repo uses `uv`. A pixi recipe is not found in repo.
 
 Install (source: `docs/source/installation.rst` Method 2, `Makefile`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/mjlab-agility
+cd repository root/third_party/mjlab-agility
 uv sync
 ```
 
 List the tasks (source: `pyproject.toml` `[project.scripts]`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/mjlab-agility
+cd repository root/third_party/mjlab-agility
 uv run list_envs
 ```
 
 Train the simplest task (source: `README.md`; the logger field is in `src/mjlab/rl/config.py`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/mjlab-agility
+cd repository root/third_party/mjlab-agility
 uv run train Mjlab-Velocity-Flat-Digit-V3 \
   --env.scene.num-envs 2048 \
   --agent.max-iterations 12000 \
@@ -101,7 +101,7 @@ The README command has no `--agent.logger` flag. The default logger is `wandb`.
 Play the shipped checkpoint (source: `src/mjlab/scripts/play.py`, field `checkpoint_file`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/mjlab-agility
+cd repository root/third_party/mjlab-agility
 uv run play Mjlab-Velocity-Flat-Digit-V3 \
   --checkpoint-file logs/rsl_rl/digit_velocity_flat/2026-03-16_11-29-21/model_11999.pt \
   --viewer viser
@@ -110,7 +110,7 @@ uv run play Mjlab-Velocity-Flat-Digit-V3 \
 Check the task without a policy (source: `README.md`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/mjlab-agility
+cd repository root/third_party/mjlab-agility
 uv run play Mjlab-Velocity-Flat-Digit-V3 --agent zero
 ```
 

@@ -117,7 +117,7 @@ Most code notebooks start with `%pip install -U -q gtbook`. "none" means the not
 1. Create the conda environment. Source: `environment.yml` (env name `gtbook`) and `.github/workflows/book.yml`. The repo gives no explicit `conda` command.
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/robotics
+cd repository root/third_party/robotics
 conda env create -f environment.yml
 conda activate gtbook
 ```

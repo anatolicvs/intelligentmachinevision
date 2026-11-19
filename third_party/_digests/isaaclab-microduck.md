@@ -72,14 +72,14 @@ cd IsaacLab && git checkout v3.0.0-beta2
 export ISAACLAB_PATH=$PWD
 pip install newton==1.2.1 mujoco-warp==3.8.0.3 warp-lang==1.13.0
 pip install "better-actuator-models @ git+https://github.com/Rhoban/bam@mjlab_frictionloss"
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/isaaclab-microduck
+cd repository root/third_party/isaaclab-microduck
 pip install -e . --no-deps
 ```
 
 Build the USD assets (source: `SETUP.md` section 6). Do this before the first training run:
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/isaaclab-microduck
+cd repository root/third_party/isaaclab-microduck
 python scripts/dump_mjcf_reference.py
 python scripts/convert_assets.py --force
 python scripts/check_asset_parity.py --model walk
@@ -88,7 +88,7 @@ python scripts/check_asset_parity.py --model walk
 Run the smoke test, then train (source: `README.md` "Usage" section 2):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/isaaclab-microduck
+cd repository root/third_party/isaaclab-microduck
 python scripts/train.py --task=Isaac-BallKick-Flat-MicroDuck-v0 \
       --num_envs=64 --max_iterations=5 --headless
 python scripts/train.py --task=Isaac-BallKick-Flat-MicroDuck-v0 \
@@ -98,7 +98,7 @@ python scripts/train.py --task=Isaac-BallKick-Flat-MicroDuck-v0 \
 Play and export (source: `README.md` "Usage" section 3; set `RUN` to the timestamp directory):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/isaaclab-microduck
+cd repository root/third_party/isaaclab-microduck
 RUN=$(ls -1 logs/rsl_rl/microduck_ball_kick | tail -n 1)
 python scripts/play.py --task=Isaac-BallKick-Flat-MicroDuck-Play-v0 \
       --checkpoint $PWD/logs/rsl_rl/microduck_ball_kick/$RUN/model_5999.pt \

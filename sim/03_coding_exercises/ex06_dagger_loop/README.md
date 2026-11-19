@@ -138,7 +138,7 @@ faithful sample of the deployment distribution).
 ## How to run
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/sim/03_coding_exercises/ex06_dagger_loop
+cd repository root/sim/03_coding_exercises/ex06_dagger_loop
 python test_exercise.py              # tests solution.py (should all pass, ~20-25s)
 SIM_IMPL=exercise python test_exercise.py   # tests your attempt in exercise.py
 ```
@@ -355,7 +355,7 @@ not just the algorithm in isolation:
 - `imitation_learning/hw3/dataset.py`, `imitation_learning/hw3/model.py` --
   the real `Normalizer`/`SO100ChunkDataset`/`ObstaclePolicy` this exercise's
   `train_bc`/`BCPolicy` are a minimal, unchunked, un-normalized stand-in for.
-- Research note: `sim/research_notes/repo_imitation_learning.md` (section 2.8,
+- Research note: `sim/research_notes/repo_hw3_imitation_learning.md` (section 2.8,
   "DAgger loop") -- the digest this exercise's design and follow-up answers draw
   from; unverified claims from that note (e.g. how the compiled autograder scores
   `check_wrong_cube_in_bin`) are not relied on here.

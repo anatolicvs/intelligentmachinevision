@@ -54,7 +54,7 @@ The README installs with `pip` in a venv. These commands use `uv` in its place. 
 Set `TORCH_CUDA_ARCH_LIST` for the GPU: `8.0` for A100, `8.9` for L40S, `9.0` for H100.
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/splat_analyzer
+cd repository root/third_party/splat_analyzer
 module load maxwell pixi
 pixi exec uv venv --python 3.11 .venv
 pixi exec uv pip install --python .venv/bin/python torch torchvision --index-url https://download.pytorch.org/whl/cu121

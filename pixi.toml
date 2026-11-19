@@ -43,3 +43,180 @@ rl-smoke-b = { cmd = "python -c \"from pathlib import Path; import numpy as np; 
 # sim/: interview simulation (private `sim` branch)
 sim = { cmd = "python run_sim.py", cwd = "sim" }
 sim-test = { cmd = "python -m pytest -q 03_coding_exercises", cwd = "sim" }
+
+# --- PoRA exercises (third_party/pora-exercises): its own environment ---
+# Replaces upstream environment.yml (conda) and `sudo apt install swig ffmpeg xvfb`.
+# Guide: third_party/TEACHING.md
+[feature.pora]
+platforms = ["linux-64"]
+
+# open3d 0.19 ships manylinux_2_31 wheels. The Maxwell nodes have glibc 2.34.
+[feature.pora.system-requirements]
+libc = "2.34"
+
+[feature.pora.dependencies]
+python = "3.11.*"
+pip = "*"
+swig = "*"                   # builds box2d-py for gymnasium[box2d]
+ffmpeg = "*"                 # video output of the ch18 notebooks
+
+[feature.pora.pypi-dependencies]
+jupyter = "*"
+jupyterlab = "*"
+ipykernel = "*"
+ipywidgets = "*"
+nbclient = "*"               # tools/pora_check.py runs the notebooks with it
+nbformat = "*"
+numpy = "*"
+scipy = "*"
+matplotlib = "*"
+seaborn = "*"
+shapely = "*"
+tqdm = "*"
+cvxpy = "*"
+jax = "*"
+equinox = "*"
+optax = "*"
+torch = "*"
+torchvision = "*"
+gymnasium = { version = "*", extras = ["box2d"] }
+opencv-python = "*"
+pyvirtualdisplay = "*"
+ultralytics = "*"
+open3d = ">=0.19"            # 0.18 crashes with numpy 2 (segmentation fault in PointCloud.transform)
+scikit-learn = "*"           # imported by ch08 icp and ch09 cnn; absent from environment.yml
+mujoco = ">=3.5.0"           # fundamentals/: the chapter algorithms on the SO-101 model
+pytest = "*"                 # fundamentals/ tests
+
+[feature.pora.tasks]
+pora-init = "python tools/pora_check.py init"
+pora-status = "python tools/pora_check.py status"
+pora-run = "python tools/pora_check.py run"
+pora-lab = "jupyter lab --no-browser --port 8890 --notebook-dir pora_work"
+# Solutions: pora_solutions/ holds a solved copy of each exercise. Try first, then compare.
+pora-solution = "python tools/pora_check.py solution"          # add a notebook path, and --block N or --apply
+pora-sol-status = "python tools/pora_check.py --work pora_solutions status"
+pora-sol-run = "python tools/pora_check.py --work pora_solutions run"
+fund-test = "python -m pytest -q fundamentals"
+
+# --- ROS 2 Jazzy from RoboStack: no sudo, no Docker, no apt ---
+# Guide: third_party/_digests/ros2.md. Lab: integrations/ros2/.
+[feature.ros]
+platforms = ["linux-64"]
+channels = ["robostack-jazzy", "conda-forge"]
+
+[feature.ros.dependencies]
+python = "3.12.*"
+ros-jazzy-desktop = "*"                 # rclpy, rclcpp, ros2cli, launch, tf2, rviz2, rosbag2, demos
+ros-jazzy-rosbag2-storage-mcap = "*"    # bags in MCAP, the format of the SO-101 episode logs
+ros-jazzy-ros2-control = "*"
+ros-jazzy-ros2-controllers = "*"
+ros-jazzy-xacro = "*"
+colcon-common-extensions = "*"
+# third_party/plain_slam_ros2 (LiDAR SLAM). Its README installs these with sudo.
+sophus = "*"
+nanoflann = ">=1.6"
+yaml-cpp = "*"
+eigen = "*"
+ros-jazzy-tf2-eigen = "*"
+compilers = "*"
+cmake = "*"
+ninja = "*"
+
+[feature.ros.pypi-dependencies]
+mujoco = ">=3.5.0"                      # the simulated SO-101 behind the ROS topics
+
+[feature.ros.tasks]
+ros-smoke = "bash integrations/ros2/smoke_test.sh"
+
+# --- GPU simulation and 3D mapping lessons: Warp, MuJoCo Warp, Newton ---
+# Guide: third_party/TEACHING.md. Lessons: fundamentals/gpu_physics/, fundamentals/tsdf_mapping/.
+# No torch in this environment. The lessons run on the CPU device of Warp and on any CUDA GPU.
+# Newton is not here: Newton 1.8.0 pins MuJoCo 3.17. It has the environment `newton` below.
+[feature.gpusim]
+platforms = ["linux-64"]
+
+[feature.gpusim.system-requirements]
+libc = "2.34"
+
+[feature.gpusim.dependencies]
+python = "3.12.*"
+pip = "*"
+
+[feature.gpusim.pypi-dependencies]
+# The CUDA 12 build of Warp. The default PyPI wheel is a CUDA 13 build: it stops on a V100 with
+# "CUDA 13.4 requires sm_75 or higher". The CUDA 12 build runs on V100, A100, L40S, H100 and H200.
+warp-lang = { url = "https://github.com/NVIDIA/warp/releases/download/v1.19.0/warp_lang-1.19.0+cu12-py3-none-manylinux_2_28_x86_64.whl" }
+mujoco = ">=4.0.1"           # the C library: the reference for each sim-to-sim comparison
+mujoco-warp = "==4.0.1"      # same version as the submodule third_party/mujoco_warp (tag v4.0.1)
+numpy = "*"
+scipy = "*"                  # distance transform for the ESDF lesson
+scikit-image = "*"           # marching cubes for the mesh lesson
+matplotlib = "*"
+pytest = "*"
+
+[feature.gpusim.tasks]
+gpu-test = "python -m pytest -q fundamentals/gpu_physics/tests/test_gpu_physics.py fundamentals/tsdf_mapping"
+gpu-demo = "python -m fundamentals.gpu_physics.demo"
+map-demo = "python -m fundamentals.tsdf_mapping.demo"
+
+# --- Newton lessons: the Newton physics engine with the MuJoCo versions that it pins ---
+# Newton 1.8.0 pins mujoco and mujoco-warp to 3.17 (its extra "sim"). MuJoCo Warp alone is at 4.0.1.
+# Thus Newton has its own environment. Lesson: fundamentals/gpu_physics/ (the Newton part).
+[feature.newton]
+platforms = ["linux-64"]
+
+[feature.newton.system-requirements]
+libc = "2.34"
+
+[feature.newton.dependencies]
+python = "3.12.*"
+pip = "*"
+
+[feature.newton.pypi-dependencies]
+warp-lang = { url = "https://github.com/NVIDIA/warp/releases/download/v1.19.0/warp_lang-1.19.0+cu12-py3-none-manylinux_2_28_x86_64.whl" }
+newton = { version = "==1.8.0", extras = ["sim"] }   # sim: mujoco and mujoco-warp 3.17
+# The extra "importers" needs open3d >= 0.20. That wheel needs a newer glibc than the 2.34 of the Maxwell nodes.
+# These are the packages of "importers" without open3d: MJCF, URDF, USD and mesh import work.
+trimesh = ">=4.6.8"
+pycollada = ">=0.9"
+meshio = ">=5.3.5"
+requests = "*"
+scipy = "*"
+pillow = "*"
+resolve-robotics-uri-py = ">=0.5.1"
+usd-core = ">=25.5,<26.9"
+newton-usd-schemas = ">=0.6.0"
+viser = "*"                  # the browser viewer of Newton: works on a cluster node through a port forward
+numpy = "*"
+matplotlib = "*"
+pytest = "*"
+
+[feature.newton.tasks]
+newton-lab = "python -m fundamentals.gpu_physics.newton_lab"
+newton-test = "python -m pytest -q fundamentals/gpu_physics/tests/test_newton.py"
+
+# --- Media tools: video download, frame sheets, speech-to-text for the course videos ---
+# Tool: tools/video_extract.py. The outputs stay in third_party/_web/ (not in git).
+[feature.media]
+platforms = ["linux-64"]
+
+[feature.media.system-requirements]
+libc = "2.34"
+
+[feature.media.dependencies]
+python = "3.12.*"
+pip = "*"
+ffmpeg = "*"
+yt-dlp = "*"
+
+[feature.media.pypi-dependencies]
+faster-whisper = "*"         # CTranslate2 Whisper. It runs on the CPU.
+pillow = "*"
+
+[environments]
+pora = { features = ["pora"], no-default-feature = true }
+ros = { features = ["ros"], no-default-feature = true }
+gpusim = { features = ["gpusim"], no-default-feature = true }
+newton = { features = ["newton"], no-default-feature = true }
+media = { features = ["media"], no-default-feature = true }

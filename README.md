@@ -25,11 +25,16 @@ flowchart LR
 | `imitation_learning/` | Course part: behavior cloning, DAgger, teleoperation. |
 | `reinforcement_learning/` | Course part: DQN, PPO, SAC, written by hand. |
 | `slurms/` | Slurm scripts for the cluster: RL training, imitation learning, browser views. |
-| `tools/` | Sim-to-sim evaluation, TensorBoard to Rerun converter, recordings page. |
+| `tools/` | Sim-to-sim evaluation, TensorBoard to Rerun converter, recordings page, PoRA notebook checker. |
+| `fundamentals/` | Book chapters as tested code. First lesson: closed-loop control, `fundamentals/closed_loop/README.md`. |
+| `pora_work/` | Your work copy of the PoRA exercise notebooks, with `STATUS.md`. |
 | `integrations/robodojo/` | RoboDojo policy server for our policies and an SO-101 MuJoCo client. |
-| `third_party/` | 25 upstream repositories as git submodules. |
+| `integrations/ros2/` | ROS 2 lab: the simulated SO-101 behind ROS topics. |
+| `third_party/` | 27 upstream repositories as git submodules. |
 | `PORTFOLIO.md` | The portfolio plan: claims, proofs, interactive views, state. |
-| `third_party/NAVIGATION.md` | The guide: repository map, quickstart, learning path, robot recommendation. |
+| `third_party/NAVIGATION.md` | The map: repositories, quickstart, robot recommendation. |
+| `third_party/TEACHING.md` | The learning path: notebooks, lessons, ROS 2, with a progress tool. Start here to learn. |
+| `third_party/SIM2REAL.md` | The SO-101 pipeline from training to the real arm, stage by stage. Start here to build. |
 | `third_party/_digests/` | One digest for each repository, each web source and each book chapter. |
 | `third_party/REFERENCES.md` | Every source with link, commit and license. |
 | `sim/` | Private interview preparation material. |

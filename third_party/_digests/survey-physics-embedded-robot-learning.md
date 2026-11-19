@@ -63,7 +63,7 @@ The validator only reads the catalog. The `-B` option stops Python from writing 
 This digest ran the command on this node with Python 3.9.25.
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/survey-physics-embedded-robot-learning
+cd repository root/third_party/survey-physics-embedded-robot-learning
 python3 -B scripts/validate.py
 ```
 
@@ -73,7 +73,7 @@ Regeneration (source: same sections). These commands overwrite `README.md`, `CON
 This digest did not run them.
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/survey-physics-embedded-robot-learning
+cd repository root/third_party/survey-physics-embedded-robot-learning
 python3 scripts/build.py
 python3 scripts/build.py --figures
 ```
@@ -81,7 +81,7 @@ python3 scripts/build.py --figures
 Query of the CSV (written for this digest, not from the repo; tested here). Output: one line per paper with the label `control` and "Predictive" in the title.
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/survey-physics-embedded-robot-learning
+cd repository root/third_party/survey-physics-embedded-robot-learning
 python3 -c "import csv; [print(r['year'], r['family'], r['title'], r['link']) for r in csv.DictReader(open('exports/papers.csv')) if 'control' in r['applications'] and 'Predictive' in r['title']]"
 ```
 

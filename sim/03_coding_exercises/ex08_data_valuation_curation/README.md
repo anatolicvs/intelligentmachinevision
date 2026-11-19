@@ -262,7 +262,7 @@ ignored entirely).
 ## How to run
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/sim/03_coding_exercises/ex08_data_valuation_curation
+cd repository root/sim/03_coding_exercises/ex08_data_valuation_curation
 python test_exercise.py            # tests the reference solution.py
 SIM_IMPL=exercise python test_exercise.py   # tests your attempt in exercise.py
 ```
@@ -531,7 +531,7 @@ this role owns end-to-end across the pipeline:
   about Agile Robots' own internal practices is explicitly out of scope --
   the note states none are claimed anywhere.
 - `imitation_learning` (digested in
-  `sim/research_notes/repo_imitation_learning.md`) -- the demonstration
+  `sim/research_notes/repo_hw3_imitation_learning.md`) -- the demonstration
   episodes this exercise's synthetic dataset stands in for; the `Normalizer`
   / closed-form-fit pattern in `ridge_fit` mirrors the `Normalizer.from_data`
   mean/std closed-form fit used throughout that homework's dataset pipeline.

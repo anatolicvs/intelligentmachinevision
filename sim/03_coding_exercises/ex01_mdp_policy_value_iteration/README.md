@@ -170,7 +170,7 @@ dangerous than a slip from row 0 (which just costs an extra -1 step or two).
 ## How to run
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/sim/03_coding_exercises/ex01_mdp_policy_value_iteration
+cd repository root/sim/03_coding_exercises/ex01_mdp_policy_value_iteration
 python test_exercise.py                 # tests the reference solution.py
 SIM_IMPL=exercise python test_exercise.py   # tests YOUR attempt in exercise.py
 ```

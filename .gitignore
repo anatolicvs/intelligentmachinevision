@@ -12,3 +12,24 @@ third_party/*
 !third_party/_digests/
 !third_party/REFERENCES.md
 MUJOCO_LOG.TXT
+!third_party/TEACHING.md
+!third_party/SIM2REAL.md
+
+# pora_work/: the work copy of third_party/pora-exercises (tools/pora_check.py).
+# `pora-init` copies the large upstream files again; keep them out of git.
+pora_work/_executed/
+pora_work/**/*.pt
+pora_work/**/*.ply
+pora_work/**/*cifar*
+pora_work/**/lunar_lander_outputs/
+pora_work/**/cartpole_outputs/
+
+# pora_solutions/: solved copies of the exercises. Same rule as pora_work/ for large files.
+pora_solutions/_executed/
+pora_solutions/_notes/_review/
+pora_solutions/**/*.pt
+pora_solutions/**/*.ply
+pora_solutions/**/*cifar*
+pora_solutions/**/data
+pora_solutions/**/lunar_lander_outputs/
+pora_solutions/**/cartpole_outputs/

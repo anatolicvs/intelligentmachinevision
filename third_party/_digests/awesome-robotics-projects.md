@@ -77,8 +77,8 @@ The repo has no install command and no run command.
 The two commands below come from this digest, not from the repo. They only read the file.
 
 ```bash
-grep -n '^##' /data/dust/user/oezkanay/src/ethz-course-2026/third_party/awesome-robotics-projects/README.md
-grep -n -i 'low-cost\|affordable\|3d print' /data/dust/user/oezkanay/src/ethz-course-2026/third_party/awesome-robotics-projects/README.md
+grep -n '^##' repository root/third_party/awesome-robotics-projects/README.md
+grep -n -i 'low-cost\|affordable\|3d print' repository root/third_party/awesome-robotics-projects/README.md
 ```
 
 ## How to Use It for Learning

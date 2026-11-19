@@ -190,7 +190,7 @@ force/torque sensors used for precision assembly.
 ## How to run
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/sim/03_coding_exercises/ex05_action_chunking_bc
+cd repository root/sim/03_coding_exercises/ex05_action_chunking_bc
 python test_exercise.py               # tests solution.py — should be all green
 SIM_IMPL=exercise python test_exercise.py   # tests YOUR attempt in exercise.py
 ```
@@ -201,7 +201,7 @@ solution, dominated by the end-to-end training + closed-loop-eval test).
 
 If running via the course's pixi environment:
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026 && \
+cd repository root && \
   (source /etc/profile.d/modules.sh 2>/dev/null; module load maxwell pixi 2>/dev/null; \
    pixi run python sim/03_coding_exercises/ex05_action_chunking_bc/test_exercise.py)
 ```
@@ -421,19 +421,19 @@ Agile Robots role is scoped around, so a strong answer connects it upward:
 ## Source material
 
 * `hw3/dataset.py` (Normalizer, build_valid_indices, SO100ChunkDataset) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/imitation_learning/hw3/dataset.py`
+  `imitation_learning/hw3/dataset.py`
 * `hw3/model.py` (BasePolicy, ObstaclePolicy TODO) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/imitation_learning/hw3/model.py`
+  `imitation_learning/hw3/model.py`
 * `scripts/train.py` (train_one_epoch/evaluate TODOs) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/imitation_learning/scripts/train.py`
+  `imitation_learning/scripts/train.py`
 * `scripts/compute_actions.py` (delta-action computation) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/imitation_learning/scripts/compute_actions.py`
+  `imitation_learning/scripts/compute_actions.py`
 * `hw3/eval_utils.py`, `scripts/eval.py` (closed-loop chunk execution, no
   temporal ensembling in the course repo — noted explicitly as a gap this
   exercise's `temporal_ensemble` addresses) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/imitation_learning/hw3/eval_utils.py`
+  `imitation_learning/hw3/eval_utils.py`
 * Research note digest (verified against the running code) —
-  `/data/dust/user/oezkanay/src/ethz-course-2026/sim/research_notes/repo_imitation_learning.md`
+  `repository root/sim/research_notes/repo_hw3_imitation_learning.md`
 * ACT paper (temporal ensembling formula, [Zhao et al. 2023, "Learning
   Fine-Grained Bimanual Manipulation with Low-Cost Hardware"](https://arxiv.org/abs/2304.13705))
   — external reference for the `temporal_ensemble` follow-up, not part of the

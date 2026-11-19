@@ -80,7 +80,7 @@ Pixi workspace organisation (`pixi.toml`, `AGENTS.md`):
 Run a package task from the repo root:
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/examples-monorepo
+cd repository root/third_party/examples-monorepo
 pixi task list -e monoprior
 pixi install -e monoprior --frozen
 pixi run -e monoprior --frozen monoprior-relative-depth
@@ -253,21 +253,21 @@ First 5 steps:
 3. Install the `monoprior` environment.
 
    ```bash
-   cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/examples-monorepo
+   cd repository root/third_party/examples-monorepo
    pixi install -e monoprior --frozen
    ```
 
 4. Run metric depth without a display.
 
    ```bash
-   cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/examples-monorepo
+   cd repository root/third_party/examples-monorepo
    pixi run -e monoprior --frozen monoprior-metric-depth --rr-config.headless --rr-config.save /tmp/metric_depth.rrd
    ```
 
 5. Build a TensorRT engine from a policy ONNX file.
 
    ```bash
-   cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/examples-monorepo
+   cd repository root/third_party/examples-monorepo
    ONNX=/tmp/policy.onnx
    pixi run -e trtkit --frozen python -c "from pathlib import Path; from trtkit import TrtBuildConfig, ensure_engine; print(ensure_engine(Path('$ONNX'), TrtBuildConfig(max_batch_size=1, opt_batch_size=1, precision='fp16')))"
    ```

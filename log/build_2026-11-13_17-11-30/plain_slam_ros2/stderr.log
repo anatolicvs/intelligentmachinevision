@@ -1,0 +1,18 @@
+CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+In file included from /data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2/src/lidar_lidar_calibration_node.cpp:28:
+/data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2/include/plain_slam/types.hpp:31:10: fatal error: Eigen/Core: No such file or directory
+   31 | #include <Eigen/Core>
+      |          ^~~~~~~~~~~~
+compilation terminated.
+gmake[2]: *** [CMakeFiles/lidar_lidar_calibration_node.dir/build.make:82: CMakeFiles/lidar_lidar_calibration_node.dir/src/lidar_lidar_calibration_node.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:261: CMakeFiles/lidar_lidar_calibration_node.dir/all] Error 2
+gmake: *** [Makefile:149: all] Error 2

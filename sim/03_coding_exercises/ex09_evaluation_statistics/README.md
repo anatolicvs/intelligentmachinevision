@@ -205,7 +205,7 @@ reproducible, and reports both the per-condition and pooled rates.
 ## How to run
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/sim/03_coding_exercises/ex09_evaluation_statistics
+cd repository root/sim/03_coding_exercises/ex09_evaluation_statistics
 python test_exercise.py            # tests the reference solution.py
 SIM_IMPL=exercise python test_exercise.py   # tests YOUR exercise.py attempt
 ```

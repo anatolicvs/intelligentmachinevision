@@ -135,13 +135,13 @@ A 48 GB GPU runs the full worker count for each cell but tool sorting (6 workers
 
 ## Quickstart
 
-Run all commands from `/data/dust/user/oezkanay/src/ethz-course-2026/third_party/VABAR`.
+Run all commands from `repository root/third_party/VABAR`.
 Installed in this project without the RTX renderer. See "Verified in This Project".
 
 Install without the RTX renderer (source: `README.md`, `pyproject.toml` group `rtx`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/VABAR
+cd repository root/third_party/VABAR
 module load maxwell pixi
 UV_NO_GROUP=rtx pixi exec uv sync --managed-python --python 3.12
 ```
@@ -149,35 +149,35 @@ UV_NO_GROUP=rtx pixi exec uv sync --managed-python --python 3.12
 List the variants (source: `README.md`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/VABAR
+cd repository root/third_party/VABAR
 pixi exec uv run python -m vabar list
 ```
 
 Check that each suite loads (source: `vabar/cli.py`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/VABAR
+cd repository root/third_party/VABAR
 pixi exec uv run python -m vabar probe
 ```
 
 Run the scripted routine with a video (source: `README.md`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/VABAR
+cd repository root/third_party/VABAR
 pixi exec uv run python -m vabar run --task tool_hanging/wrenches_level1 --solve routine --record
 ```
 
 Open the Studio in a browser (source: `README.md`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/VABAR
+cd repository root/third_party/VABAR
 pixi exec uv run python -m vabar studio --task gear_mesh/gearmesh-easy-pair-01 --port 8080
 ```
 
 Print the commands of one cell, without a run (source: `README.md`):
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/VABAR
+cd repository root/third_party/VABAR
 pixi exec uv run python -m vabar bench --cell tool_hanging/L1 --print
 ```
 

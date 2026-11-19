@@ -2,9 +2,17 @@
 
 ## Overview
 
-This folder holds 25 repositories and the digests of 19 web sources.
+This folder holds 27 repositories and the digests of 19 web sources.
 The goal is one loop: read a chapter, run the code, train a policy, run it on a real arm.
 The three course directories in the repository root are the base. This folder adds current tools on top.
+
+Start with these three documents. This file is the map of all the rest.
+
+| Document | Read it for |
+|---|---|
+| [TEACHING.md](TEACHING.md) | The learning path: 40 PoRA notebooks, the lessons, the ROS 2 lab, with a progress tool. |
+| [SIM2REAL.md](SIM2REAL.md) | The SO-101 pipeline from training to the real arm, stage by stage, with code references. |
+| [../fundamentals/closed_loop/README.md](../fundamentals/closed_loop/README.md) | Closed-loop control (PoRA chapter 3) as tested code, on the SO-101 model too. |
 
 | Course directory | Old name | Topic |
 |---|---|---|
@@ -14,7 +22,7 @@ The three course directories in the repository root are the base. This folder ad
 
 | Term | Meaning in this document |
 |---|---|
-| course root | `/data/dust/user/oezkanay/src/ethz-course-2026` |
+| course root | `repository root` |
 | digest | One file in `third_party/_digests/` that explains one repository or the web sources. |
 | PoRA | The book "Principles of Robot Autonomy", <https://porabook.com/>. |
 | policy | A trained network that maps observations to actions. |
@@ -39,7 +47,7 @@ The repositories fall into six groups. Each row links the digest. Read the diges
 
 | Group | Repository | What it gives | Runs on the cluster |
 |---|---|---|---|
-| Teaching | [pora-exercises](_digests/pora-exercises.md) | 40 notebooks for PoRA, 15 chapters. | Yes, CPU. |
+| Teaching | [pora-exercises](_digests/pora-exercises.md) | 40 notebooks for PoRA, 15 chapters. Work copy and progress tool: [TEACHING.md](TEACHING.md). | Yes. pixi environment `pora`. All 14 examples pass. |
 | Teaching | [robotics](_digests/robotics.md) | The Dellaert and Hutchinson book, 53 notebooks, gtsam. | Yes, CPU. |
 | Teaching | [survey-physics-embedded-robot-learning](_digests/survey-physics-embedded-robot-learning.md) | 375 references on physics in robot learning. | Reading only. |
 | Teaching | [awesome-robotics-projects](_digests/awesome-robotics-projects.md) | A link list of open robot projects. | Reading only. |
@@ -60,6 +68,7 @@ The repositories fall into six groups. Each row links the digest. Read the diges
 | Optimal control | [TinySDP](_digests/TinySDP.md) | ADMM MPC with a semidefinite obstacle constraint. | Yes, CPU. Built and run. |
 | Optimal control | [GLASS](_digests/GLASS.md) | CUDA linear-algebra primitives for robot solvers. | Yes. Use CUDA 12 on V100. |
 | Optimal control | [MPCGPU](_digests/MPCGPU.md) | GPU nonlinear MPC for an iiwa14 arm. | Not yet. Submodules are empty. |
+| ROS | [ros2](_digests/ros2.md) (`ros2_ros2`, `ros2_examples`) | The ROS 2 core: repository map and 23 minimal example packages. Lab with the SO-101 in `integrations/ros2/`. | Yes. pixi environment `ros` (Jazzy). Smoke test passed. |
 | ROS | [ros2srrc](_digests/ros2srrc.md) | ROS 2 Humble and MoveIt 2 for ABB, UR, KUKA, AR4. | No. Needs an Ubuntu 22.04 desktop. |
 | ROS | [ros_k8s](_digests/ros_k8s.md) | ROS 2 on Kubernetes tutorials. | No. Needs `sudo` and Docker. |
 | Assets | `mujoco_menagerie` | Robot models. The playground and the live viewer read them. | Yes. |
@@ -98,7 +107,7 @@ To watch a trained policy, use the playground web viewer in step 4.
 ### 2. Train a homework agent on the cluster
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026
+cd repository root
 sbatch --export=ALL,ALGO=ppo slurms/course_rl.sh
 ```
 
@@ -111,7 +120,7 @@ The playground environment is installed in `third_party/mujoco_playground/.venv`
 Run this block only if that directory is missing:
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/mujoco_playground
+cd repository root/third_party/mujoco_playground
 module load maxwell pixi
 pixi exec uv sync --extra rl --frozen --managed-python --python 3.12
 ```
@@ -119,7 +128,7 @@ pixi exec uv sync --extra rl --frozen --managed-python --python 3.12
 Submit the cart-pole task, then the SO-101 pick task with five seeds:
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026
+cd repository root
 sbatch slurms/playground_rl.sh
 sbatch --array=0-4 --export=ALL,ENV_NAME=SO101PickCube slurms/playground_rl.sh
 ```
@@ -130,7 +139,7 @@ The partition `hpcgwgpu` started a test job at once on 2026-11-12. Add `--partit
 ### 4. Inspect the result
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026
+cd repository root
 module load maxwell pixi
 pixi run tensorboard --logdir /data/dust/user/oezkanay/rslrl_logs --port 6006
 ```
@@ -138,7 +147,7 @@ pixi run tensorboard --logdir /data/dust/user/oezkanay/rslrl_logs --port 6006
 Convert the training curves of one run to a Rerun recording. Then open it in the Rerun web viewer:
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026
+cd repository root
 RUN=$(ls -d /data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_* | tail -1)
 third_party/mujoco_playground/.venv/bin/python tools/tb_to_rrd.py "$RUN"
 third_party/mujoco_playground/.venv/bin/rerun "$RUN/training.rrd" --web-viewer
@@ -150,7 +159,7 @@ Play a checkpoint in the playground web viewer. Set `RUN` to one run directory f
 
 ```bash
 RUN=$(ls -d /data/dust/user/oezkanay/rslrl_logs/CartpoleBalance/seed0_* | tail -1)
-cd /data/dust/user/oezkanay/src/ethz-course-2026/third_party/mujoco_playground
+cd repository root/third_party/mujoco_playground
 .venv/bin/python -m mujoco_playground.rl.rsl_rl.play --env=CartpoleBalance --resume_path="$RUN" --port=8080
 ```
 
@@ -158,10 +167,11 @@ Run the play command on a node with a supported GPU. Forward port 8080 or 6006 w
 
 ### 4b. Check the policy in a second simulator
 
-Training uses MuJoCo Warp on the GPU. This check runs the same policy in plain C MuJoCo on the CPU:
+Training uses MuJoCo Warp on the GPU. This check runs the same policy in plain C MuJoCo on the CPU.
+[SIM2REAL.md](SIM2REAL.md), section 10, explains the method and the results of both policies:
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026
+cd repository root
 third_party/mujoco_playground/.venv/bin/python tools/sim2sim_eval.py --env SO101PickCube \
     --run /data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_25764966 --episodes 20
 ```
@@ -171,7 +181,7 @@ The script writes `sim2sim_cpp.json` with the success rate into the run director
 ### 4c. Train an imitation policy
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026
+cd repository root
 sbatch --job-name=act_pusht slurms/physicalai_fit.sh
 ```
 
@@ -193,7 +203,7 @@ flowchart LR
 Train the state policy and the wrist-camera policy:
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026
+cd repository root
 sbatch --partition=hpcgwgpu --time=0-06:00:00 --export=ALL,ENV_NAME=SO101PickCube slurms/playground_rl.sh
 sbatch --partition=hpcgwgpu --time=1-00:00:00 --export=ALL,ENV_NAME=SO101PickCubeVision slurms/playground_rl.sh
 ```
@@ -201,7 +211,7 @@ sbatch --partition=hpcgwgpu --time=1-00:00:00 --export=ALL,ENV_NAME=SO101PickCub
 Serve the live web viewer for the newest state run:
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026
+cd repository root
 sbatch --export=ALL,ENV_NAME=SO101PickCube slurms/playground_view.sh
 ```
 
@@ -210,7 +220,7 @@ The job log prints the `ssh -L` command and the address `http://localhost:8080`.
 Record episodes of the wrist-camera policy as Rerun recordings:
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026
+cd repository root
 sbatch --export=ALL,MODE=record,NUM_EPISODES=5 slurms/playground_view.sh
 ```
 
@@ -218,13 +228,13 @@ Open one recording in a browser. Set `FILE` to a `.rrd` file that the job printe
 
 ```bash
 FILE=$(find /data/dust/user/oezkanay/rslrl_logs/SO101PickCubeVision -name '*.rrd' | head -1)
-/data/dust/user/oezkanay/src/ethz-course-2026/third_party/mujoco_playground/.venv/bin/rerun "$FILE" --web-viewer
+repository root/third_party/mujoco_playground/.venv/bin/rerun "$FILE" --web-viewer
 ```
 
 Browse all recordings in one page with the embedded Rerun web viewer:
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026
+cd repository root
 third_party/mujoco_playground/.venv/bin/python tools/serve_recordings.py /data/dust/user/oezkanay/rslrl_logs --port 9100
 ```
 
@@ -287,6 +297,7 @@ Do the stages in order. Each stage names the reading, the code and the proof tha
 | 8. Imitation and VLA | [imitation-learning](https://porabook.com/book/imitation-learning/) | AA203 lecture 15, `physical-ai-studio` digest. ACT and action chunking are not in the book. | `imitation_learning`, `physicalai fit` with ACT | ACT trains on your own recorded episodes. |
 | 9. Data layer | none | Rerun course, `trossen-oss` digest | `pixi run download` to `pixi run train` in `trossen-oss` | You query episodes by a quality metric. |
 | 10. Sim-to-real | none (the book has no method) | `mujoco_playground/docs/sim2real.rst`, `sysid.rst`, deploy README | `so101/deploy/run.py --mode=sim`, then `--mode=real` | The simulation policy picks a real cube. |
+| 9b. ROS 2 | [software](_digests/pora/software.md) digest | [ros2](_digests/ros2.md) digest, stages R1 to R8 | `integrations/ros2/`, `pixi run -e ros ros-smoke` | Your own node reads `/joint_states`. The commander works as an action server. |
 | 10b. Supervisor | [finite-state-machines](https://porabook.com/book/finite-state-machines/) | none | A state machine (Idle, Homing, Running, Stopped) around `deploy/run.py` | The arm stops safely on each fault that you inject. |
 | 11. Frontier | none | `xsoma`, `xmimic`, `mjlab-agility`, `ml-halo`, `VLSplat`, `RoboLab` digests | One repository of your choice | You reproduce one published number. |
 
@@ -329,7 +340,7 @@ The bridge is in `integrations/robodojo/`. It uses RoboDojo's own WebSocket serv
 Run both processes on one node. No GPU is necessary:
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026
+cd repository root
 PY=third_party/mujoco_playground/.venv/bin/python
 RUN=/data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_25764966
 $PY integrations/robodojo/serve_policy.py --run "$RUN" --port 19000 &
@@ -339,7 +350,7 @@ kill %1
 
 The observation uses the RoboDojo single-arm keys plus one extension, `additional_info.policy_obs`.
 The extension carries the actor input. The state policy reads the cube position, and RoboDojo has no key for object state.
-The action is a joint position increment, not an absolute target as in RoboDojo's `joint` mode.
+The action is the raw policy output. The task scales it and adds it to the hover pose. RoboDojo's `joint` mode sends targets in rad.
 
 What RoboDojo gives the pipeline now, without its simulator:
 
@@ -409,14 +420,17 @@ Do not buy a legged robot now. The G1 repositories need a robot above this budge
 
 | Check | Command or evidence | Result on 2026-11-12 |
 |---|---|---|
-| Repositories present | `ls /data/dust/user/oezkanay/src/ethz-course-2026/third_party` | 22 repositories, `_digests/`, `_web/`. |
+| Repositories present | `ls repository root/third_party` | 22 repositories, `_digests/`, `_web/`. |
 | Old paths still work | `ls -l /data/dust/user/oezkanay/src/mujoco_playground` | Symlink into `third_party/`. |
 | Digests pass the linter | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py third_party/_digests/*.md` | See the linter run. |
 | Playground install | `third_party/mujoco_playground/.venv/bin/python -c "import torch, mujoco, warp"` | torch 2.11.0+cu130, mujoco 4.0.1, warp 1.18.0. |
 | `SO101PickCube` training | Job 25764966 on an H200 node | 1000 iterations in 20 min. `Metrics/success` 0.997. |
 | `tools/tb_to_rrd.py` | Run on the `SO101PickCube` run | 60 tags, 60,000 points, `training.rrd` of 1.5 MB. Not opened in a viewer. |
 | Recordings page | Headless browser on the login node | The page, the file list and the viewer Wasm load. Rendering failed: the test browser has no WebGL2. |
-| Sim-to-sim | `tools/sim2sim_eval.py`, CPU MuJoCo | 3 of 3 episodes succeeded. |
+| Sim-to-sim | `tools/sim2sim_eval.py`, CPU MuJoCo | State policy: 99 of 100 episodes. Vision policy: 87 of 100. Both on 2026-11-13. |
+| PoRA notebooks | `python tools/pora_check.py run --all` on 2026-11-13 | 14 of 14 examples pass. 26 exercises are open, as expected. |
+| Closed-loop lesson | `pixi run -e pora fund-test` on 2026-11-13 | 21 tests passed. |
+| ROS 2 | `pixi run -e ros ros-smoke` on 2026-11-13 | Passed. The arm reaches the hover pose over ROS topics, error 0.0004 rad. |
 | RoboDojo protocol | Policy server and `so101_client.py` on the login node | 5 of 5 episodes, `success_rate` 1.0, 2.1 ms mean inference latency. |
 | `physical-ai-studio` | `slurms/physicalai_fit.sh` on an H200 node | Slurm 25766180: 300 ACT steps on `lerobot/pusht`, checkpoint, 3-episode benchmark, ONNX export (134 MB). Success 0 of 3, as expected after 300 steps. |
 | `mjlab-agility` | `slurms/mjlab_rl.sh` on an H200 node | Slurm 25766449: 256 worlds, 60 PPO iterations in 3 min 38 s. The job wrote 3 checkpoints and an ONNX file. Mean reward -6.24, as expected after 60 iterations. Full run: Slurm 25768273. |
@@ -433,8 +447,8 @@ Do not buy a legged robot now. The G1 repositories need a robot above this budge
 |---|---|
 | `slurms/course_rl.sh` | Syntax checked. Not submitted. |
 | Seeed reBot blog | HTTP 403. The facts come from search results. |
-| ACT on PushT, full run | Slurm 25766181, 70,000 steps, was in progress at the time of writing. No success number yet. |
-| `SO101PickCubeVision` training | Job 25764967 was in progress at the time of writing. 3000 iterations, about 2.5 s each. |
+| ACT on PushT, full run | Slurm 25766181 completed in 1 h 13 min. The success number is not read yet. |
+| `SO101PickCubeVision` training | Job 25764967 completed: 3000 iterations in 2 h 38 min, `Metrics/success` 0.953. |
 | `MODE=record` of `playground_view.sh` | Not tested. It needs the finished vision run. |
 | Off-screen rendering | EGL failed on the login node. Not tested on a compute node. Training does not render. |
 | `MPCGPU` | Run `git submodule update --init --recursive` before a build. |

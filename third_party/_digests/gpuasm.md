@@ -58,7 +58,7 @@ Make a `.cubin` file and its SASS text from a GLASS example. `OUT` is a director
 ```bash
 OUT=/data/dust/user/oezkanay/gpuasm_demo
 CUDA=/software/cuda/cuda-12.8
-GLASS=/data/dust/user/oezkanay/src/ethz-course-2026/third_party/GLASS
+GLASS=repository root/third_party/GLASS
 mkdir -p "$OUT"
 "$CUDA/bin/nvcc" -std=c++17 -arch=sm_90 -cubin -I"$GLASS" "$GLASS/examples/07_pcg_solve.cu" -o "$OUT/pcg_sm90.cubin"
 "$CUDA/bin/cuobjdump" -sass "$OUT/pcg_sm90.cubin" > "$OUT/pcg_sm90.sass"

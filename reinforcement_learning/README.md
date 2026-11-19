@@ -1,205 +1,328 @@
-# Homework 4: Reinforcement Learning
+# Reinforcement Learning
 
-- **Due Date: 16.04.26 23:59 CET**  
-- **Needs to be solved individually. Plagiarism checks will be performed.**   
+## Overview
 
+This directory holds four exercises. You write each algorithm by hand in PyTorch.
+The exercise files contain open `TODO` blocks. A script stops with an error until you complete its blocks.
+The directory `third_party/` adds the reading, the notebooks and the GPU-scale code for each exercise.
+The source is Homework 4 of the ETH Zurich robot learning course 2026. Its deadline, grading and submission rules are not in this document.
 
-### Installation
+| Exercise | Algorithm | Environment | File |
+|---|---|---|---|
+| 1 | Policy iteration, value iteration | Cliff Walking, 48 states | `exercises/ex1_mdp.py` |
+| 2 | DQN | CartPole, 4-D state, 2 actions | `exercises/ex2_dqn.py`, `exercises/ex2_dqn_config.py` |
+| 3 | PPO | SO-100 arm, end-effector tracking | `exercises/ex3_ppo.py`, `exercises/ex3_ppo_config.py` |
+| 4 | SAC | SO-100 arm, end-effector tracking | `exercises/ex4_sac.py`, `exercises/ex4_sac_config.py` |
 
-Use one clean virtual environment for all exercises. The setup was tested on Linux distributions and Windows with Python 3.12. You can also use the Linux computers in CAB H 56 / CAB H 57.
+| Term | Meaning in this document |
+|---|---|
+| course root | `repository root` |
+| RL directory | `reinforcement_learning` |
+| agent | The class that you complete in one exercise file. |
+| policy | The network that maps an observation to an action. |
+| checkpoint | One saved agent: `iter_N.pt` or `dqn_cartpole.pth`. |
+| run directory | `logs/ppo/YY_MM_DD_HH_MM_SS_model` or `logs/sac/YY_MM_DD_HH_MM_SS_model`. |
+| digest | One file in `third_party/_digests/` that explains one repository or one book chapter. |
+| PoRA | The book "Principles of Robot Autonomy", <https://porabook.com/book/>. |
+| playground | The repository `third_party/mujoco_playground`. |
 
-### 1) Create and activate a virtual environment
+## Core Architecture
 
-From the repository root:
+```mermaid
+flowchart LR
+    subgraph Read [Read: third_party]
+        R1[PoRA chapters 17 and 18]
+        R2[pora-exercises ch17, ch18]
+    end
+    subgraph Write [Write: this directory]
+        E1[ex1: policy and value iteration]
+        E2[ex2: DQN]
+        E3[ex3: PPO]
+        E4[ex4: SAC]
+    end
+    subgraph Check [Check: pixi environment]
+        S[Stable-Baselines3 PPO and SAC]
+    end
+    subgraph Scale [Scale: third_party]
+        P[playground: PPO, SO101PickCube]
+        M[mjlab-agility: PPO, Digit V3]
+    end
+    R1 --> E1
+    R2 --> E1
+    R2 --> E2
+    E1 --> E2 --> E3 --> E4
+    E3 --> S
+    E4 --> S
+    E3 --> P --> M
+```
 
-**Linux / macOS**
+| Path | Content |
+|---|---|
+| `exercises/` | The four agents with `TODO` blocks, and one config file for exercises 2, 3 and 4. |
+| `envs/` | `grid_world.py`, `cartpole_wrapper.py`, `so100_rl_env.py`, `so100_mdp_utils.py`. |
+| `rl/` | Given code: networks, buffers, common functions. |
+| `scripts/` | One script to train and one script to evaluate each agent. |
+| `assets/mujoco/` | The SO-100 model: `so100_pos_ctrl.xml`, `so100_torque_ctrl.xml`. |
+| `logs/` | Output of the scripts. The first run creates it. |
+| `../slurms/course_rl.sh` | The Slurm script that trains one agent on a GPU node. |
+| `../pixi.toml` | The environment of all course directories. |
+
+### Third-party map
+
+Each row links one exercise to its material in `third_party/`. Read the digest before you open the repository.
+
+| Exercise | Read | Practice first | Compare or scale |
+|---|---|---|---|
+| 1 | [decision-making](../third_party/_digests/pora/decision-making.md), [reinforcement-learning](../third_party/_digests/pora/reinforcement-learning.md) sections 18.1 and 18.2 | `pora-exercises/ch18/policy_iteration.ipynb`, `ch17/exercises/markovian_drone.ipynb` | none |
+| 2 | [reinforcement-learning](../third_party/_digests/pora/reinforcement-learning.md) section 18.5.1 | `pora-exercises/ch18/exercises/widget_sales.ipynb`, `cartpole_balance.ipynb` | `CartpoleBalance` in the [playground](../third_party/_digests/mujoco_playground.md) |
+| 3 | [reinforcement-learning](../third_party/_digests/pora/reinforcement-learning.md) section 18.5.2, the PPO and GAE papers | `pora-exercises/ch18/exercises/advantage_actor_critic.ipynb` | Stable-Baselines3 PPO, `SO101PickCube` in the playground, [mjlab-agility](../third_party/_digests/mjlab-agility.md) |
+| 4 | The SAC paper | none | Stable-Baselines3 SAC |
+
+| Fact | Consequence |
+|---|---|
+| PoRA chapter 18 stops at A2C and Dyna-Q. | Read the papers for PPO, GAE and SAC. |
+| The DQN in PoRA has no target network. | Exercise 2 adds one. Theoretical question 2 asks why. |
+| The playground trains PPO with `rsl-rl-lib` on thousands of GPU worlds. | Exercise 3 trains one CPU MuJoCo world. The loss terms are the same. |
+| The playground has the SO-101 arm. This directory has the SO-100 arm. | A checkpoint of one arm does not run on the other arm. |
+| `mujoco_menagerie/trs_so_arm100` is the upstream SO-100 model. | The live viewer shows it without an install. See the Quickstart. |
+
+The guide for all repositories is [third_party/NAVIGATION.md](../third_party/NAVIGATION.md). Exercises 1 to 4 are stage 6 of its learning path. The playground is stage 7.
+
+## Prerequisites
+
+| Item | Value |
+|---|---|
+| Environment tool | `pixi`. Do not create a `venv`. Do not use `pip install -r requirements.txt`. |
+| pixi on Maxwell | `module load maxwell pixi` |
+| Environment file | `pixi.toml` |
+| Python | 3.12 |
+| Packages | torch 2.14.0+cu130, mujoco 3.5.0, gymnasium 1.2.3, stable-baselines3 2.9.0 |
+| GPU | A100, L40S, H100 or H200. Not necessary for exercises 1 and 2. |
+| GPU to avoid | V100. This torch build has no kernels for it. |
+| Notebooks | `git submodule update --init --depth 1 third_party/pora-exercises` from the course root. |
+
+`requirements.txt` stays in the directory as a record of the original course setup. The pixi environment contains each of its packages.
+
+The login node `the cluster login node` has V100 GPUs. A training script there stops with `CUDA error: CUBLAS_STATUS_ARCH_MISMATCH`.
+Set `CUDA_VISIBLE_DEVICES=""` on that node. The script then uses the CPU.
+
+## Quickstart
+
+### 1. Activate pixi
+
 ```bash
+module load maxwell pixi
 cd reinforcement_learning
-python3.12 -m venv .venv
-source .venv/bin/activate
+pixi run python --version
 ```
 
-**Windows (PowerShell)**
-```powershell
+`pixi run` finds `pixi.toml` in the course root. It keeps the RL directory as the working directory.
+Start each later command with `pixi run`.
+
+### 2. Run the smoke tests
+
+```bash
+module load maxwell pixi
+cd repository root
+pixi run rl-smoke-a
+pixi run rl-smoke-b
+```
+
+| Task | Checks | Expected output |
+|---|---|---|
+| `rl-smoke-a` | Cliff Walking and CartPole (exercises 1 and 2) | `OK ex1/ex2: 48 (4,) float` |
+| `rl-smoke-b` | MuJoCo and the SO-100 environment (exercises 3 and 4) | `OK ex3/ex4: (19,)` and one reward. The reward changes with each run. |
+
+### 3. Look at the arm in the browser
+
+Open the SO-100 model in the MuJoCo live viewer:
+
+<https://live.mujoco.org/?model=github:google-deepmind/mujoco_menagerie/main/trs_so_arm100/scene.xml>
+
+The live viewer runs physics only. It cannot run a policy.
+
+### 4. Complete and run one exercise
+
+1. Read the digest in the "Read" column of the third-party map.
+2. Do the notebook in the "Practice first" column.
+3. Complete the `TODO` blocks of the exercise file. The section API/Interface lists them.
+4. Run the commands of the exercise.
+
+```bash
+module load maxwell pixi
 cd reinforcement_learning
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+export CUDA_VISIBLE_DEVICES=""
+pixi run python scripts/run_policy_iteration.py --slip_chance 0.01
+pixi run python scripts/run_value_iteration.py --slip_chance 0.01
+pixi run python scripts/train_dqn.py
+pixi run python scripts/eval_dqn.py
 ```
 
-### 2) Install dependencies
+### 5. Train PPO or SAC on a GPU node
 
 ```bash
-pip install -r requirements.txt
+cd repository root
+sbatch --export=ALL,ALGO=ppo slurms/course_rl.sh
+sbatch --export=ALL,ALGO=sac slurms/course_rl.sh
 ```
 
-### 3) Run smoke tests
-**Smoke test A (ex1/ex2 stack: GridWorld + CartPole)**
+`ALGO` is `dqn`, `ppo` or `sac`. The job writes to `reinforcement_learning/logs/$ALGO/`.
+The job log is `logs/course_rl_JOBID.out`.
+Add `--partition=hpcgwgpu` when the partition `maxgpu` is full.
+
+### 6. Inspect and evaluate
+
 ```bash
-python -c "from envs.grid_world import CliffWalkingEnv; from envs.cartpole_wrapper import CartPoleWrapper; g=CliffWalkingEnv(); c=CartPoleWrapper(seed=0); s=c.reset(); ns,r,d,i=c.step(c.sample_action()); c.close(); print('OK ex1/ex2:', g.n_states, s.shape, type(r).__name__)"
+module load maxwell pixi
+cd reinforcement_learning
+pixi run tensorboard --logdir logs --port 6006
 ```
 
-**Smoke test B (ex3/ex4 stack: MuJoCo + SO100)**
+Forward port 6006 with `ssh -L 6006:localhost:6006`. Then open `http://localhost:6006`.
+
 ```bash
-python -c "from pathlib import Path; import numpy as np; from envs.so100_rl_env import SO100RLEnv; env=SO100RLEnv(xml_path=Path('assets/mujoco/so100_pos_ctrl.xml').resolve(), render_mode=None); obs,_=env.reset(seed=0); obs2,reward,term,trunc,info=env.step(np.zeros(env.action_dim, dtype=np.float32)); env.close(); print('OK ex3/ex4:', obs.shape, float(reward))"
+module load maxwell pixi
+cd reinforcement_learning
+pixi run python scripts/eval_ppo.py
+pixi run python scripts/eval_sac.py
 ```
 
-If both commands print `OK ...`, the installation is working.
+Each script loads the newest checkpoint of the newest run directory.
 
-### General Guidelines
+### 7. Go to GPU-scale PPO
 
-- Complete the **TODOs** in the provided code.
-- Do **not modify function signatures** unless explicitly stated.
-- Use the scripts in the `scripts/` folder to train and test your implementation.
-- Results (plots, logs) will be saved in the `logs/` directory.
+Do this step after exercise 3. It trains the playground PPO on the SO-101 pick task with five seeds:
 
-Keep your code clean and readable. Make sure everything runs before submission.
+```bash
+cd repository root
+sbatch --array=0-4 --export=ALL,ENV_NAME=SO101PickCube slurms/playground_rl.sh
+```
 
-### Video Guidelines
+The Quickstart of [third_party/NAVIGATION.md](../third_party/NAVIGATION.md) has the install, the viewers and the sim-to-sim check.
 
-The purpose of the video is to demonstrate your understanding of the implemented algorithms.
+## API/Interface
 
-- Keep explanations **clear and concise**
-- Focus on **key ideas and results**
-- Exceeding the time limit (5 min) may result in a grade penalty.
+### Scripts
 
-### Grading
+Run each script from the RL directory with `pixi run python`.
 
-The maximum number of points that can be achieved per exercise:
-- **Exercise 1: MDP**: 10 points
-- **Exercise 2: DQN**: 10 points
-- **Exercise 3: PPO**: 15 points
-- **Exercise 4: SAC**: 15 points
-- **Video Submission**: 50 points
+| Script | Options | Output |
+|---|---|---|
+| `scripts/run_policy_iteration.py` | `--slip_chance` (default 0.0) | `logs/mdp/policy_iteration_values_slip_*.png`, `policy_iteration_policy_slip_*.png` |
+| `scripts/run_value_iteration.py` | `--slip_chance` (default 0.0) | `logs/mdp/value_iteration_values_slip_*.png`, `value_iteration_policy_slip_*.png` |
+| `scripts/train_dqn.py` | none | `logs/dqn/models/dqn_cartpole.pth`, `logs/dqn/results/dqn_training_curve.png` |
+| `scripts/eval_dqn.py` | `--model_path`, `--num_eval_episodes` (50), `--success_threshold` (475.0), `--play`, `--record_video` | Evaluation summary on the terminal. |
+| `scripts/train_ppo.py` | none | Run directory in `logs/ppo/` with `iter_N.pt` and TensorBoard events. |
+| `scripts/eval_ppo.py` | `--model_path`, `--num_eval_episodes` (20), `--play` | Evaluation summary on the terminal. |
+| `scripts/train_sac.py` | none | Run directory in `logs/sac/` with `iter_N.pt` and TensorBoard events. |
+| `scripts/eval_sac.py` | `--model_path`, `--num_eval_episodes` (20), `--play` | Evaluation summary on the terminal. |
 
-## Exercise 1: Dynamic Programming in GridWorld
+The training scripts take no options. Set hyperparameters in the config file of the exercise.
+`--play` opens a window, thus it needs a display. `--play` and `--record_video` cannot run together.
+On macOS, run `--play` with `mjpython` in place of `python`.
 
-In this exercise, you will implement **policy iteration** and **value iteration** on a tabular MDP using the **Cliff Walking** environment.
+### Configuration
 
-### Cliff Walking Environment
-The Cliff Walking environment is a 2D gridworld where the agent starts at the bottom-left corner and must reach the goal at the bottom-right while avoiding the cliff. The environment is **stochastic**: when the agent selects an action (up, down, left, right), it is executed as intended with probability `1 - slip_chance` and with probability `slip_chance`, a different action is executed uniformly at random (i.e., the agent may "slip"). Moving beyond the grid boundary leaves the agent in the same state. Each step yields a reward of -1, falling into the cliff gives -100 and terminates the episode, and reaching the goal also ends the episode.
+| File | Key | Value | Note |
+|---|---|---|---|
+| `exercises/ex2_dqn_config.py` | `lr` | `1e-3` | Tune. |
+| `exercises/ex2_dqn_config.py` | `epsilon` | `0.03` | Tune. |
+| `exercises/ex2_dqn_config.py` | `target_update` | `10` | Tune. |
+| `exercises/ex2_dqn_config.py` | `hidden_dim` | `128` | Tune. |
+| `exercises/ex2_dqn_config.py` | `num_episodes` | `500` | Fixed. |
+| `exercises/ex3_ppo_config.py` | `total_iterations` | `500` | One iteration is `n_steps` = 2048 environment steps. |
+| `exercises/ex3_ppo_config.py` | `clip_ratio` | `0.2` | |
+| `exercises/ex3_ppo_config.py` | `gae_lambda` | `0.95` | |
+| `exercises/ex3_ppo_config.py` | `target_kl` | `0.01` | The agent adapts the learning rate to this value. |
+| `exercises/ex4_sac_config.py` | `learning_start_steps` | `1000` | Uniform random actions fill the replay buffer first. |
+| `exercises/ex4_sac_config.py` | `train_freq`, `gradient_steps` | `500`, `200` | 200 gradient steps after each 500 environment steps. |
+| `exercises/ex4_sac_config.py` | `target_entropy` | `None` | The agent sets the default. |
+| all three | `seed` | `0`, `42`, `42` | Change it for each run of a seed comparison. |
+
+### Exercise 1: dynamic programming in Cliff Walking
+
+The agent starts at the bottom-left cell. The goal is the bottom-right cell. The cliff is between them.
+The environment executes the selected action with probability `1 - slip_chance`.
+With probability `slip_chance` it executes a different action, selected uniformly at random.
+A move beyond the grid border keeps the agent in its state.
+
+| Event | Reward | Episode ends |
+|---|---|---|
+| Each step | -1 | No |
+| Fall into the cliff | -100 | Yes |
+| Reach the goal | -1 | Yes |
 
 <p align="center">
   <img src="assets/imgs/CliffWalking.png" width="500"/>
 </p>
 <p align="center">
-  <em>Figure 1-1: Cliff Walking Environment (AI-generated)</em>
+  <em>Figure 1-1: Cliff Walking environment (AI-generated)</em>
 </p>
-
-### Algorithms
-
-In this exercise, you will implement two classical dynamic programming algorithms: **Policy Iteration** and **Value Iteration**.
-
-We provide the pseudocode for both algorithms below.
 
 <p align="center">
   <img src="assets/imgs/policy_iteration.png" width="500"/>
 </p>
 <p align="center">
-  <em>Figure 1-2: Policy Iteration</em>
+  <em>Figure 1-2: Policy iteration</em>
 </p>
 
 <p align="center">
   <img src="assets/imgs/value_iteration.png" width="500"/>
 </p>
 <p align="center">
-  <em>Figure 1-3: Value Iteration</em>
+  <em>Figure 1-3: Value iteration</em>
 </p>
 
-Both methods should converge to the optimal policy.
+| Class in `exercises/ex1_mdp.py` | Method with a `TODO` block | Task |
+|---|---|---|
+| `PolicyIteration` | `policy_evaluation` | The value update for each state, and the convergence check. |
+| `PolicyIteration` | `policy_improvement` | The Q-values of all actions in each state. |
+| `PolicyIteration` | `policy_iteration` | The main loop. |
+| `ValueIteration` | `value_iteration` | The value update, and the convergence check. |
+| `ValueIteration` | `get_policy` | The greedy policy from the Q-values. |
 
-## TODOs
-### Code Implementation
-Fill in the TODOs in `exercises/ex1_mdp.py`:
+Both methods must converge to the same optimal policy.
+Run both scripts with `--slip_chance` 0.0, 0.01 and 0.2. Compare the six policy images.
 
-1. **Policy Iteration:** Implement **policy evaluation**, **policy improvement** and **policy iteration loop**.
-2. **Value Iteration:** Implement **value iteration update** and **greedy policy extraction**.
+Theoretical questions:
 
-For a detailed implementation and explanation of the GridWorld environment, see `envs/grid_world.py`.
-After implementing the TODOs, you can test the results of your algorithms by running the following:
+1. What is the difference between the update procedures of policy iteration and value iteration?
+2. What occurs if the discount factor `gamma` is near 0 or near 1?
+3. How does a larger `slip_chance` change the optimal policy?
+4. Why does the agent behave more conservatively when the slip probability increases?
 
-```bash
-python scripts/run_policy_iteration.py
-```
+The digest [reinforcement-learning](../third_party/_digests/pora/reinforcement-learning.md) gives both update equations in results 6 to 9.
 
-```bash
-python scripts/run_value_iteration.py
-```
+### Exercise 2: DQN on CartPole
 
-Results will be saved in `logs/mdp/`
-
-You should see **state value** visualization and **optimal policy** visualization.
-
-### Effects of Stochasticity
-In this environment, actions may not always be executed as intended due to slipping. To study its effect, run experiments with different values of `slip_chance` by setting the argument `--slip_chance`.
-
-### Theoretical Questions
-1. What is the difference between policy iteration and value iteration in terms of their update procedures?
-2. What happens if the discount factor `gamma` is close to 0 or 1?
-3. How does increasing the slip probability (`slip_chance`) affect the optimal policy? 
-   - Compare the cases `slip_chance = 0.0`, `0.01`, and `0.2`.
-   - Why does the agent tend to behave more conservatively as stochasticity increases?
-
-### Deliverables
-1. **Code:** Your code with filled in TODOs in `exercises/ex1_mdp.py`.
-2. **Theoretical questions:** The video must include your answers to the theoretical questions.
-3. **Images:** Visualization of the state value function and optimal policy obtained by running `scripts/run_policy_iteration.py` and `scripts/run_value_iteration.py` with `slip_chance` set to `0`, `0.01`, and `0.2`.
-
-
-## Exercise 2: Deep Q-Network (DQN) on CartPole
-
-In this exercise, you will implement **Deep Q-Network (DQN)** to solve a control problem with **continuous state space**.
-
-### Why DQN?
-
-In previous exercises, we used tabular RL, where a table stores the value of each state-action pair. However, this approach becomes infeasible when the state space is large or continuous.  
-
-To address this, we use **function approximation** to estimate the Q-values. DQN replaces the table with a neural network, allowing us to handle **continuous state spaces with discrete actions**.
-
-### CartPole Environment
-
-The CartPole environment is a classic control problem where a pole is attached to a cart moving along a track. The goal is to keep the pole upright by applying forces to the cart.
+A table cannot store a continuous state space. DQN replaces the table with a network.
 
 <p align="center">
   <img src="assets/gifs/cartpole.gif" width="500"/>
 </p>
 <p align="center">
-  <em>Figure 2-1: CartPole Environment</em>
+  <em>Figure 2-1: CartPole environment</em>
 </p>
 
-At each timestep, the agent receives a **4-dimensional continuous state** and selects a **discrete action**.
+| State index | Description | Range |
+|---|---|---|
+| 0 | Cart position | [-2.4, 2.4] |
+| 1 | Cart velocity | (-inf, inf) |
+| 2 | Pole angle | About [-41.8°, 41.8°] |
+| 3 | Pole angular velocity | (-inf, inf) |
 
-#### State Space
+| Action | Description |
+|---|---|
+| 0 | Push the cart to the left. |
+| 1 | Push the cart to the right. |
 
-| Index | Description           | Range            |
-| ----- | --------------------- | ---------------- |
-| 0     | Cart position         | [-2.4, 2.4]      |
-| 1     | Cart velocity         | (-inf, inf)      |
-| 2     | Pole angle            | ~[-41.8°, 41.8°] |
-| 3     | Pole angular velocity | (-inf, inf)      |
+The reward is +1 at each step. The episode ends when the pole falls, the cart leaves the track or the step limit comes.
 
-#### Action Space
-
-| Action | Description        |
-| ------ | ------------------ |
-| 0      | Push cart to left  |
-| 1      | Push cart to right |
-
-The agent receives a reward of **+1 at every timestep**. The episode ends when:
-- the pole falls beyond a threshold angle,
-- the cart moves too far from the center,
-- or the maximum episode length is reached.
-
-### DQN Algorithm
-
-DQN extends Q-learning by using a neural network to approximate the Q-function.
-
-Key components of DQN include:
-
-- **Q-learning update:** learning from Bellman equation  
-- **Experience Replay:** sampling random mini-batches to break correlation  
-- **Target Network:** stabilizing training by using a slowly updated network  
-
-For more details, see the original paper: https://arxiv.org/abs/1312.5602. We provide the pseudocode below.
+| DQN component | Function |
+|---|---|
+| Q-learning update | It learns from the Bellman equation. |
+| Experience replay | Random mini-batches break the correlation between samples. |
+| Target network | A slowly updated copy of the network makes the target stable. |
 
 <p align="center">
   <img src="assets/imgs/DQN.png" width="500"/>
@@ -208,170 +331,50 @@ For more details, see the original paper: https://arxiv.org/abs/1312.5602. We pr
   <em>Figure 2-2: Deep Q-Network (DQN)</em>
 </p>
 
-## TODOs
+| Class in `exercises/ex2_dqn.py` | Method with a `TODO` block | Task |
+|---|---|---|
+| `ReplayBuffer` | `add` | Append one transition. |
+| `QNet` | `forward` | The forward pass. |
+| `DQN` | `take_action` | Epsilon-greedy action selection. |
+| `DQN` | `update` | The TD target `q_targets`. |
 
-### Code Implementation & Hyperparameter Tuning
+Then tune `lr`, `epsilon`, `target_update` and `hidden_dim` in `exercises/ex2_dqn_config.py`.
+The default success threshold of `eval_dqn.py` is a mean return of 475.
 
-Fill in the TODOs in `exercises/ex2_dqn.py` and `exercises/ex2_dqn_config.py`:
+Theoretical questions:
 
-1. **Implement DQN:** complete the core components of DQN, including storing transitions in the replay buffer, implementing the Q-network forward pass, selecting actions using an epsilon-greedy policy, and computing the TD target for training.
-2. **Hyperparameter Tuning:** tune key hyperparameters (`lr`, `epsilon`, `target_update`, `hidden_dim`) in `exercises/ex2_dqn_config.py` to improve performance. 
-
-### Training
-
-After implementing the TODOs, you can train your agent using:
-
-```bash
-python scripts/train_dqn.py
-```
-
-Training results (model and curves) will be saved in:
-
-```bash
-python logs/dqn
-```
-
-### Evaluation
-
-To evaluate your trained model:
-
-```bash
-python scripts/eval_dqn.py
-```
-
-You can also visualize the learned policy in a GUI window:
-
-```bash
-python scripts/eval_dqn.py --play
-```
-
-This will open an interactive window where you can directly observe the agent's behavior.
-
-You can optionally record a video of the agent by running:
-
-```bash
-python scripts/eval_dqn.py --record_video
-```
-
-Note: The options `--play` and `--record_video` cannot be used at the same time, as they require different rendering modes.
-
-### Theoretical Questions
 1. Why is experience replay important in DQN?
-2. What is the role of the target network in DQN? How does it improve stability?
-3. What is Double DQN, and how does it reduce overestimation bias compared to standard DQN? (See: [Deep Reinforcement Learning with Double Q-learning](https://arxiv.org/abs/1509.06461))
+2. What is the function of the target network? How does it make training more stable?
+3. What is Double DQN? How does it decrease the overestimation bias of DQN?
 
-### Deliverables
-1. **Code:** Your implementation with completed TODOs in `exercises/ex2_dqn.py` and `exercises/ex2_dqn_config.py`.
-2. **Results:** The training curve and the printed evaluation summary generated by running the provided scripts. Place all figures in a single PDF file.
-3. **Theoretical Questions:** The video must include your answers to the theoretical questions.
+Sources: the [DQN paper](https://arxiv.org/abs/1312.5602) and the [Double DQN paper](https://arxiv.org/abs/1509.06461).
 
-## Exercise 3: Proximal Policy Optimization (PPO) on SO100
+### Exercises 3 and 4: the SO-100 tracking task
 
-In this exercise, you will implement PPO for a continuous-control end-effector tracking task with the SO100 robot. We revisit the SO100 MuJoCo environment introduced in Homework 2, now from the RL perspective.
+PPO is on-policy. SAC is off-policy. Both agents use the same environment, reward and evaluation.
+The policy moves the end-effector to a target position. One episode is 3 s long.
 
-### Introduction
+| Observation index | Dimension | Description |
+|---|---|---|
+| 0–5 | 6 | Joint positions (`qpos`) |
+| 6–8 | 3 | End-effector position, base frame |
+| 9–12 | 4 | End-effector orientation quaternion, base frame |
+| 13–15 | 3 | Target position, base frame |
+| 16–18 | 3 | Position error: target minus end-effector, base frame |
 
-Exercises 1 and 2 focus on low-dimensional toy domains (tabular gridworld and CartPole), which are great for learning core RL ideas but far from real robot control. In Exercises 3 and 4, we move to a MuJoCo-based SO100 tracking task where the policy must output continuous actions (in the joint space) and handle richer dynamics.
+The action is a 6-D vector in the range [-1, 1].
+`process_action` in `envs/so100_mdp_utils.py` maps each component linearly to the position range of its joint.
 
-The structure is intentionally shared between PPO (on-policy) and SAC (off-policy). You will compare the two major RL paradigms under the same environment, reward structure, and evaluation protocol. The goal is not only to implement each algorithm, but also to understand the stability-sample-efficiency tradeoff in continuous control.
+| Joint index | Joint name | Axis | Range (rad) |
+|---|---|---|---|
+| 0 | Rotation | Y | [−1.92, 1.92] |
+| 1 | Pitch | X | [−3.32, 0.174] |
+| 2 | Elbow | X | [−0.174, 3.14] |
+| 3 | Wrist_Pitch | X | [−1.66, 1.66] |
+| 4 | Wrist_Roll | Y | [−2.79, 2.79] |
+| 5 | Jaw | Z | [−0.174, 1.75] |
 
-We recommend you read the two selected papers on the topic before starting the implementation. Our proposed implementation has slight deviations from the papers. You can find the pseudocode of the implementation we used in our own solution below.
-
-### State Space
-
-The observation is a 19-dimensional vector constructed in the robot base frame:
-
-| Index | Dimension | Description                                  |
-| ----- | --------- | -------------------------------------------- |
-| 0–5   | 6         | Joint positions (`qpos`)                     |
-| 6–8   | 3         | End-effector position (base frame)           |
-| 9–12  | 4         | End-effector orientation quaternion (base frame) |
-| 13–15 | 3         | Target position (base frame)                 |
-| 16–18 | 3         | Position error: target − end-effector (base frame) |
-
-### Action Space
-
-The policy outputs a **6-dimensional continuous action** in \([-1, 1]^6\). Each component is linearly mapped to the corresponding joint's physical position range via `process_action`.
-
-### Joint Space
-
-The SO100 arm has 6 revolute joints (position-controlled):
-
-| Index | Joint Name   | Axis  | Range (rad)         |
-| ----- | ------------ | ----- | ------------------- |
-| 0     | Rotation     | Y     | [−1.92, 1.92]       |
-| 1     | Pitch        | X     | [−3.32, 0.174]      |
-| 2     | Elbow        | X     | [−0.174, 3.14]      |
-| 3     | Wrist_Pitch  | X     | [−1.66, 1.66]       |
-| 4     | Wrist_Roll   | Y     | [−2.79, 2.79]       |
-| 5     | Jaw          | Z     | [−0.174, 1.75]      |
-
-### Suggested Reading
-
-- PPO paper: https://arxiv.org/abs/1707.06347
-- Generalized Advantage Estimation (used in PPO): https://arxiv.org/abs/1506.02438
-
-<!-- ### Implementation Pseudocode (This Homework)
-
-<p align="center">
-  <img src="assets/imgs/ppo_pseudocode.png" width="650"/>
-</p>
-<p align="center">
-  <em>Figure 3-1: PPO (Actor-Critic, this homework)</em>
-</p> -->
-
-## TODOs
-
-### Code Implementation
-
-Fill in the TODOs in `exercises/ex3_ppo_student.py`:
-
-1. **Action/value/log-prob computation:** implement policy action sampling, action clipping, log-probability retrieval, and action mean and std retrieval in `select_action`.
-2. **KL divergence:** compute KL divergence between the old and new Gaussian policy distributions in `compute_kl_mean`.
-3. **Surrogate loss:** implement PPO surrogate loss terms in `compute_surrogate_loss`.
-4. **Value loss:** implement PPO value loss in `compute_value_loss`.
-5. **Entropy loss:** implement PPO entropy loss in `compute_entropy_loss`.
-6. **Optimization steps:** complete one step of actor and critic update loops in `update`.
-
-### Training
-
-After implementing the TODOs, you can train your agent using:
-
-```bash
-python scripts/train_ppo.py
-```
-
-Training artifacts are saved to:
-
-- `logs/ppo/YY_MM_DD_HH_MM_SS_model` (checkpoints and tensorboard event log)
-
-Training curves are saved in Tensorboard. Run the following command to view them:
-
-```bash
-tensorboard --logdir="your tensorboard event file path"
-```
-
-### Evaluation
-
-To evaluate your trained model:
-
-```bash
-python scripts/eval_ppo.py
-```
-
-To run policy playback in a GUI window:
-
-```bash
-python scripts/eval_ppo.py --play
-```
-
-On macOS, if MuJoCo/OpenGL rendering issues occur, run evaluation with:
-
-```bash
-.venv/bin/mjpython scripts/eval_ppo.py --play
-```
-
-Evaluation summary is printed on terminal screen. An example is shown below:
+The evaluation scripts print this summary. The numbers are an example from the course text:
 
 ```
 ===== Evaluation Summary =====
@@ -389,131 +392,82 @@ Min tracking error   : 0.003123
 Max tracking error   : 0.064921
 ```
 
+### Exercise 3: PPO
 
-### Theoretical Questions
-1. Why does PPO clip the probability ratio instead of directly constraining the KL divergence like TRPO? What goes wrong if you remove clipping entirely?
-2. PPO throws away all collected data after each update. Why can't you simply reuse old rollouts for more gradient steps?
-3. What does the GAE parameter \(\lambda\) control? What happens at the extremes \(\lambda = 0\) and \(\lambda = 1\)?
+Sources: the [PPO paper](https://arxiv.org/abs/1707.06347) and the [GAE paper](https://arxiv.org/abs/1506.02438).
 
-### Deliverables
-1. **Code:** Your implementation with completed TODOs in `exercises/ex3_ppo_student.py`.
-2. **Results:** All training curves from tensorboard and the printed evaluation summary generated by running the provided scripts. Place all figures in a single PDF file.
-3. **Theoretical Questions:** The video must include your answers to the theoretical questions.
+| Method of `PPOAgent` in `exercises/ex3_ppo.py` | Task |
+|---|---|
+| `select_action` | Sample the action, clip it, get the log-probability, the mean, the std and the value. |
+| `compute_kl_mean` | The KL divergence between the old and the new Gaussian policy. |
+| `compute_surrogate_loss` | The clipped surrogate objective. |
+| `compute_value_loss` | The value loss with clipping. |
+| `compute_entropy_loss` | The entropy loss. |
+| `update` | One update step of the actor and the critic. |
 
+Theoretical questions:
 
-## Exercise 4: Soft Actor-Critic (SAC) on SO100
+1. Why does PPO clip the probability ratio and not constrain the KL divergence directly, as TRPO does?
+2. What goes wrong without the clipping?
+3. PPO discards the collected data after each update. Why can it not use old rollouts for more gradient steps?
+4. What does the GAE parameter λ control? What occurs at λ = 0 and at λ = 1?
 
-In this exercise, you will implement SAC for the same continuous-control SO100 tracking task.
-As in Exercise 3, this revisits the SO100 MuJoCo environment from Homework 2.
+Third-party steps after your PPO trains:
 
-### Suggested Reading
+1. Train the Stable-Baselines3 PPO on `SO100RLEnv` with the same step budget. The pixi environment contains the package.
+2. Compare the two agents over 5 seeds. One seed proves nothing.
+3. Read `rsl_rl` in the playground digest. Find your six methods in its PPO.
+4. Train `SO101PickCube` with step 7 of the Quickstart.
 
-- SAC paper: https://arxiv.org/abs/1812.05905
+### Exercise 4: SAC
 
-<!-- ### Implementation Pseudocode (This Homework)
+Source: the [SAC paper](https://arxiv.org/abs/1812.05905). This implementation adds two items to the paper:
 
-<p align="center">
-  <img src="assets/imgs/sac_pseudocode.png" width="700"/>
-</p>
-<p align="center">
-  <em>Figure 4-1: SAC (this homework)</em>
-</p> -->
+1. Automatic temperature tuning is on by default.
+2. The first `learning_start_steps` = 1000 environment steps use uniform random actions.
 
-### Adjustments vs. the SAC Paper
+| Method of `SACAgent` in `exercises/ex4_sac.py` | Task |
+|---|---|
+| `sample_action` | Sample an action from the actor. |
+| `compute_critic_loss` | The Bellman target and the critic loss. |
+| `compute_actor_loss` | The actor objective. |
+| `compute_alpha_loss` | The temperature loss. |
+| `soft_update_targets` | The soft update of the target critics. |
+| `update` | One update step of the actor, the critics and the temperature. |
 
-Our implementation follows the core SAC algorithm (Haarnoja et al., 2018) but adds two features.
+Theoretical questions:
 
-1. **Automatic temperature tuning** is included by default.
+1. SAC adds an entropy bonus to the reward. What are the benefits?
+2. SAC squashes actions through tanh. Why does this make a log-probability correction necessary?
+3. What occurs when the policy entropy is above the target? What occurs when it is below?
+4. Compare the update-to-data ratio of SAC and PPO. The ratio is gradient steps divided by environment steps.
+5. What are the advantages and disadvantages of on-policy and off-policy algorithms?
 
-2. Our implementation uses **uniform random actions** for the first `start_steps = 1000` environment steps to populate the replay buffer with diverse initial data before learning begins.
+## Verification
 
-## TODOs
+| Check | Command or evidence | Result on 2026-11-13 |
+|---|---|---|
+| pixi | `pixi --version` after `module load maxwell pixi` | 0.63.2 |
+| Packages | `pixi run python -c "import torch, mujoco, gymnasium, stable_baselines3"` | torch 2.14.0+cu130, mujoco 3.5.0, gymnasium 1.2.3, stable-baselines3 2.9.0 |
+| Smoke test A | `pixi run rl-smoke-a` | `OK ex1/ex2: 48 (4,) float` |
+| Smoke test B | `pixi run rl-smoke-b` | `OK ex3/ex4: (19,)` and one reward. The reward changes with each run. |
+| Working directory of `pixi run` | `pixi run python -c "import os; print(os.getcwd())"` in the RL directory | The RL directory. |
+| Exercise 1 with open `TODO` blocks | `pixi run python scripts/run_value_iteration.py` | `NotImplementedError: TODO: implement value iteration update`, as expected. |
+| V100 limit | `pixi run python scripts/train_dqn.py` on `the cluster login node` | `CUDA error: CUBLAS_STATUS_ARCH_MISMATCH` |
 
-### Code Implementation
+| Open item | State |
+|---|---|
+| The four exercises | The `TODO` blocks are open. No agent trained. |
+| `slurms/course_rl.sh` | Syntax checked. Not submitted. |
+| Stable-Baselines3 comparison | No script exists. |
+| `pora-exercises` notebooks | Not run in the pixi environment. `advantage_actor_critic.ipynb` needs jax and the `Xvfb` program. |
+| `--play` and `--record_video` | Not tested. Off-screen rendering failed on the login node. |
 
-Fill in the TODOs in `exercises/ex4_sac_student.py`:
+An exercise is complete when its row is true:
 
-1. **Policy action sampling:** implement action sample in `select_action`.
-2. **Critic loss:** implement SAC Bellman target and critic loss in `compute_critic_loss`.
-3. **Actor loss:** implement actor objective in `compute_actor_loss`.
-4. **Entropy loss:** implement alpha loss in `compute_actor_loss`.
-5. **Target updates:** implement soft target-network updates in `soft_update_targets`.
-6. **Optimization steps:** complete one step of actor, critic, and alpha update loops in `update`.
-
-### Training
-
-After implementing the TODOs, you can train your agent using:
-
-```bash
-python scripts/train_sac.py
-```
-
-Training artifacts are saved to:
-
-- `logs/sac/YY_MM_DD_HH_MM_SS_model` (checkpoints and tensorboard event log)
-
-Training curves are saved in Tensorboard. Run the following command to view them:
-
-```bash
-tensorboard --logdir="your tensorboard event file path"
-```
-
-### Evaluation
-
-To evaluate your trained model:
-
-```bash
-python scripts/eval_sac.py
-```
-
-To run policy playback in a GUI window:
-
-```bash
-python scripts/eval_sac.py --play
-```
-
-Same as in ex3, evaluation summary is printed on terminal screen.
-
-### Theoretical Questions
-1. SAC adds an entropy bonus to the reward. What are the benefits of this?
-2. SAC squashes actions through tanh. Why does this require a log-probability correction?
-3. The temperature \(\alpha\) is tuned automatically. What happens when the policy's entropy is above vs. below the target?
-4. How does SAC compare with PPO in terms of update-to-data (UTD) ratio? (UTD = gradient update steps / environment steps)
-5. Briefly discuss about the advantages and disadvantages of on-policy vs. off-policy algorithms.
-
-
-### Deliverables
-1. **Code:** Your implementation with completed TODOs in `exercises/ex4_sac_student.py`.
-2. **Results:** All training curves from tensorboard and the printed evaluation summary generated by running the provided scripts. Place all figures in a single PDF file.
-3. **Theoretical Questions:** The video must include your answers to the theoretical questions.
-
-## Submission
-
-### Code Submission
-
-Submit the following files to the **Homework 4** assignment on Gradescope:
-
-- `exercises/ex1_mdp_student.py`
-- `exercises/ex2_dqn_student.py`
-- `exercises/ex2_dqn_config.py`
-- `exercises/ex3_ppo_student.py`
-- `exercises/ex4_sac_student.py`
-
-Do **not** rename any files or modify function signatures. The autograder will verify your implementation upon upload.
-
-### Video Submission
-
-Submit a single video file (`.mp4`) covering all exercises. If the file is too large for submission, you can split them into multiple files, but clearly indicate their order.
-
-- **Maximum duration: 5 minutes.** Exceeding the time limit will result in a grade deduction. No speedup (e.g. 1.5x, 2x playback) is allowed.
-- As a rough guideline, aim for approximately 1 minute per exercise 1-3, and 2 minutes for exercise 4.
-- You may use slides, plots, or screen recordings to support your explanations.
-- Results must be **visible on screen** while you are explaining them.
-- Before submitting check the video and audio.
-
-### PDF Submission
-Submit a pdf files for exercises 2, 3, 4. For exercise 1, you are supposed to visualize all images in your video submission to answer theoretical questions, so pdf file is not necessary.
-
-
-
-
+| Exercise | Done when |
+|---|---|
+| 1 | Policy iteration and value iteration give the same policy for `slip_chance` 0.0, 0.01 and 0.2. |
+| 2 | `eval_dqn.py` reports a mean return of 475 or more. |
+| 3 | Your PPO matches Stable-Baselines3 PPO on the SO-100 task over 5 seeds. |
+| 4 | Your SAC gets the tracking error of your PPO with fewer environment steps. |

@@ -128,7 +128,7 @@ computation and nothing else about DQN changes.
 ## How to run
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/sim/03_coding_exercises/ex02_dqn_core
+cd repository root/sim/03_coding_exercises/ex02_dqn_core
 python test_exercise.py                    # tests the reference solution
 SIM_IMPL=exercise python test_exercise.py   # tests your own attempt in exercise.py
 ```

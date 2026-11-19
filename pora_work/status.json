@@ -1,0 +1,568 @@
+{
+ "ch01/exercises/double_integrator_dynamics.ipynb": {
+  "files": [
+   "ch01/exercises/double_integrator_dynamics.ipynb"
+  ],
+  "blocks": 2,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 3,
+   "seconds": 6.7,
+   "date": "2026-11-13"
+  }
+ },
+ "ch01/exercises/nonholonomic_wheeled_robot_dynamics.ipynb": {
+  "files": [
+   "ch01/exercises/nonholonomic_wheeled_robot_dynamics.ipynb"
+  ],
+  "blocks": 2,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 4,
+   "seconds": 2.0,
+   "date": "2026-11-13"
+  }
+ },
+ "ch01/exercises/simulation.ipynb": {
+  "files": [
+   "ch01/exercises/simulation.ipynb"
+  ],
+  "blocks": 4,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 3,
+   "seconds": 2.2,
+   "date": "2026-11-13"
+  }
+ },
+ "ch01/numerical_integration.ipynb": {
+  "files": [
+   "ch01/numerical_integration.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 1.6,
+   "date": "2026-11-13"
+  }
+ },
+ "ch02/differentially_flat_planar_quadrotor.ipynb": {
+  "files": [
+   "ch02/differentially_flat_planar_quadrotor.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 8.0,
+   "date": "2026-11-13"
+  }
+ },
+ "ch02/exercises/unicycle_optimal_control.ipynb": {
+  "files": [
+   "ch02/exercises/unicycle_optimal_control.ipynb"
+  ],
+  "blocks": 6,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 8,
+   "seconds": 3.0,
+   "date": "2026-11-13"
+  }
+ },
+ "ch02/free_final_time_optimal_control.ipynb": {
+  "files": [
+   "ch02/free_final_time_optimal_control.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 2.1,
+   "date": "2026-11-13"
+  }
+ },
+ "ch02/tpbvp.ipynb": {
+  "files": [
+   "ch02/tpbvp.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 2.1,
+   "date": "2026-11-13"
+  }
+ },
+ "ch02/zermelos_problem.ipynb": {
+  "files": [
+   "ch02/zermelos_problem.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 3.2,
+   "date": "2026-11-13"
+  }
+ },
+ "ch03/exercises/cartpole_iterative_lqr.ipynb": {
+  "files": [
+   "ch03/exercises/cartpole_iterative_lqr.ipynb"
+  ],
+  "blocks": 3,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 4,
+   "seconds": 3.5,
+   "date": "2026-11-13"
+  }
+ },
+ "ch03/exercises/cartpole_lqr_control.ipynb": {
+  "files": [
+   "ch03/exercises/cartpole_lqr_control.ipynb"
+  ],
+  "blocks": 3,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 4,
+   "seconds": 3.1,
+   "date": "2026-11-13"
+  }
+ },
+ "ch03/exercises/linear_mpc.ipynb": {
+  "files": [
+   "ch03/exercises/linear_mpc.ipynb"
+  ],
+  "blocks": 1,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 3,
+   "seconds": 16.3,
+   "date": "2026-11-13"
+  }
+ },
+ "ch03/exercises/pid_control.ipynb": {
+  "files": [
+   "ch03/exercises/pid_control.ipynb"
+  ],
+  "blocks": 3,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 4,
+   "seconds": 3.9,
+   "date": "2026-11-13"
+  }
+ },
+ "ch03/exercises/unicycle_trajectory_tracking.ipynb": {
+  "files": [
+   "ch03/exercises/unicycle_trajectory_tracking.ipynb"
+  ],
+  "blocks": 4,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 3,
+   "seconds": 2.9,
+   "date": "2026-11-13"
+  }
+ },
+ "ch03/jax_linearization.ipynb": {
+  "files": [
+   "ch03/jax_linearization.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 3.6,
+   "date": "2026-11-13"
+  }
+ },
+ "ch03/lqr.ipynb": {
+  "files": [
+   "ch03/lqr.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 2.9,
+   "date": "2026-11-13"
+  }
+ },
+ "ch04/exercises/a_star.ipynb": {
+  "files": [
+   "ch04/exercises/a_star.ipynb",
+   "ch04/exercises/a_star.py"
+  ],
+  "blocks": 5,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 3,
+   "seconds": 5.0,
+   "date": "2026-11-13"
+  }
+ },
+ "ch04/exercises/rrt.ipynb": {
+  "files": [
+   "ch04/exercises/rrt.ipynb",
+   "ch04/exercises/rrt.py"
+  ],
+  "blocks": 4,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 3,
+   "seconds": 2.2,
+   "date": "2026-11-13"
+  }
+ },
+ "ch04/prm_star.ipynb": {
+  "files": [
+   "ch04/prm_star.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 3.6,
+   "date": "2026-11-13"
+  }
+ },
+ "ch06/exercises/camera_extrinsics.ipynb": {
+  "files": [
+   "ch06/exercises/camera_extrinsics.ipynb",
+   "ch06/exercises/camera_calibration.py"
+  ],
+  "blocks": 6,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 4,
+   "seconds": 7.7,
+   "date": "2026-11-13"
+  }
+ },
+ "ch06/exercises/camera_intrinsics.ipynb": {
+  "files": [
+   "ch06/exercises/camera_intrinsics.ipynb",
+   "ch06/exercises/camera_calibration.py"
+  ],
+  "blocks": 6,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 2,
+   "seconds": 3.3,
+   "date": "2026-11-13"
+  }
+ },
+ "ch06/sift_feature_matching.ipynb": {
+  "files": [
+   "ch06/sift_feature_matching.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 8.9,
+   "date": "2026-11-13"
+  }
+ },
+ "ch08/exercises/correlation_filter.ipynb": {
+  "files": [
+   "ch08/exercises/correlation_filter.ipynb"
+  ],
+  "blocks": 2,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 3,
+   "seconds": 17.2,
+   "date": "2026-11-13"
+  }
+ },
+ "ch08/exercises/icp.ipynb": {
+  "files": [
+   "ch08/exercises/icp.ipynb"
+  ],
+  "blocks": 3,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 11,
+   "seconds": 5.8,
+   "date": "2026-11-13"
+  }
+ },
+ "ch09/exercises/cnn.ipynb": {
+  "files": [
+   "ch09/exercises/cnn.ipynb"
+  ],
+  "blocks": 3,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 4,
+   "seconds": 87.1,
+   "date": "2026-11-13"
+  }
+ },
+ "ch10/exercises/object_detection.ipynb": {
+  "files": [
+   "ch10/exercises/object_detection.ipynb"
+  ],
+  "blocks": 2,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 5,
+   "seconds": 40.1,
+   "date": "2026-11-13"
+  }
+ },
+ "ch11/discrete_bayes.ipynb": {
+  "files": [
+   "ch11/discrete_bayes.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 9.0,
+   "date": "2026-11-13"
+  }
+ },
+ "ch12/ekf_ukf_range_bearing.ipynb": {
+  "files": [
+   "ch12/ekf_ukf_range_bearing.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 1.9,
+   "date": "2026-11-13"
+  }
+ },
+ "ch12/exercises/kalman_filter.ipynb": {
+  "files": [
+   "ch12/exercises/kalman_filter.ipynb"
+  ],
+  "blocks": 2,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 3,
+   "seconds": 1.9,
+   "date": "2026-11-13"
+  }
+ },
+ "ch13/exercises/ekf_localization.ipynb": {
+  "files": [
+   "ch13/exercises/ekf_localization.ipynb"
+  ],
+  "blocks": 5,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 5,
+   "seconds": 1.8,
+   "date": "2026-11-13"
+  }
+ },
+ "ch13/exercises/particle_filter_localization.ipynb": {
+  "files": [
+   "ch13/exercises/particle_filter_localization.ipynb"
+  ],
+  "blocks": 3,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 5,
+   "seconds": 2.0,
+   "date": "2026-11-13"
+  }
+ },
+ "ch14/exercises/ekf_slam.ipynb": {
+  "files": [
+   "ch14/exercises/ekf_slam.ipynb"
+  ],
+  "blocks": 6,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 5,
+   "seconds": 1.7,
+   "date": "2026-11-13"
+  }
+ },
+ "ch14/pose_graph_slam.ipynb": {
+  "files": [
+   "ch14/pose_graph_slam.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 7.3,
+   "date": "2026-11-13"
+  }
+ },
+ "ch14/range_bearing_ekf_slam.ipynb": {
+  "files": [
+   "ch14/range_bearing_ekf_slam.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 2.8,
+   "date": "2026-11-13"
+  }
+ },
+ "ch15/exercises/kalman_sensor_fusion.ipynb": {
+  "files": [
+   "ch15/exercises/kalman_sensor_fusion.ipynb"
+  ],
+  "blocks": 6,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 3,
+   "seconds": 1.9,
+   "date": "2026-11-13"
+  }
+ },
+ "ch17/exercises/markovian_drone.ipynb": {
+  "files": [
+   "ch17/exercises/markovian_drone.ipynb"
+  ],
+  "blocks": 3,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 3,
+   "seconds": 1.8,
+   "date": "2026-11-13"
+  }
+ },
+ "ch18/exercises/advantage_actor_critic.ipynb": {
+  "files": [
+   "ch18/exercises/advantage_actor_critic.ipynb"
+  ],
+  "blocks": 3,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 4,
+   "seconds": 14.7,
+   "date": "2026-11-13"
+  }
+ },
+ "ch18/exercises/cartpole_balance.ipynb": {
+  "files": [
+   "ch18/exercises/cartpole_balance.ipynb",
+   "ch18/exercises/q_learning.py",
+   "ch18/exercises/reinforce.py"
+  ],
+  "blocks": 11,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 3,
+   "seconds": 8.9,
+   "date": "2026-11-13"
+  }
+ },
+ "ch18/exercises/widget_sales.ipynb": {
+  "files": [
+   "ch18/exercises/widget_sales.ipynb"
+  ],
+  "blocks": 3,
+  "filled": 0,
+  "run": {
+   "ok": false,
+   "error": "NotImplementedError: Need to implement code here.",
+   "cell": 5,
+   "seconds": 1.8,
+   "date": "2026-11-13"
+  }
+ },
+ "ch18/policy_iteration.ipynb": {
+  "files": [
+   "ch18/policy_iteration.ipynb"
+  ],
+  "blocks": 0,
+  "filled": 0,
+  "run": {
+   "ok": true,
+   "error": "",
+   "cell": null,
+   "seconds": 8.3,
+   "date": "2026-11-13"
+  }
+ }
+}

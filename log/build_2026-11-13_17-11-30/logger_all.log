@@ -1,0 +1,68 @@
+[15.270s] colcon DEBUG Command line arguments: ['/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/colcon', 'build', '--base-paths', 'third_party/plain_slam_ros2', '--build-base', '/data/dust/user/oezkanay/ros2_ws/build', '--install-base', '/data/dust/user/oezkanay/ros2_ws/install', '--cmake-args', '-DCMAKE_BUILD_TYPE=Release']
+[15.270s] colcon DEBUG Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='/data/dust/user/oezkanay/ros2_ws/build', install_base='/data/dust/user/oezkanay/ros2_ws/install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=40, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['third_party/plain_slam_ros2'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, cmake_args=['-DCMAKE_BUILD_TYPE=Release'], cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x15122834f080>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x1512285e7050>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x1512285e7050>>)
+[18.196s] colcon.colcon_core.package_discovery Level 1 discover_packages(colcon_meta) check parameters
+[18.197s] colcon.colcon_core.package_discovery Level 1 discover_packages(recursive) check parameters
+[18.198s] colcon.colcon_core.package_discovery Level 1 discover_packages(ignore) check parameters
+[18.198s] colcon.colcon_core.package_discovery Level 1 discover_packages(path) check parameters
+[18.198s] colcon.colcon_core.package_discovery Level 1 discover_packages(recursive) discover
+[18.198s] colcon.colcon_core.package_discovery INFO Crawling recursively for packages in '/data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2'
+[18.208s] colcon.colcon_core.package_identification Level 1 _identify(third_party/plain_slam_ros2) by extensions ['ignore', 'ignore_ament_install']
+[18.209s] colcon.colcon_core.package_identification Level 1 _identify(third_party/plain_slam_ros2) by extension 'ignore'
+[18.209s] colcon.colcon_core.package_identification Level 1 _identify(third_party/plain_slam_ros2) by extension 'ignore_ament_install'
+[18.209s] colcon.colcon_core.package_identification Level 1 _identify(third_party/plain_slam_ros2) by extensions ['colcon_pkg']
+[18.209s] colcon.colcon_core.package_identification Level 1 _identify(third_party/plain_slam_ros2) by extension 'colcon_pkg'
+[18.209s] colcon.colcon_core.package_identification Level 1 _identify(third_party/plain_slam_ros2) by extensions ['colcon_meta']
+[18.210s] colcon.colcon_core.package_identification Level 1 _identify(third_party/plain_slam_ros2) by extension 'colcon_meta'
+[18.210s] colcon.colcon_core.package_identification Level 1 _identify(third_party/plain_slam_ros2) by extensions ['ros']
+[18.210s] colcon.colcon_core.package_identification Level 1 _identify(third_party/plain_slam_ros2) by extension 'ros'
+[20.173s] colcon.colcon_core.package_identification DEBUG Package 'third_party/plain_slam_ros2' with type 'ros.ament_cmake' and name 'plain_slam_ros2'
+[20.174s] colcon.colcon_core.package_discovery Level 1 discover_packages(recursive) using defaults
+[21.025s] colcon.colcon_core.verb Level 5 set package 'plain_slam_ros2' build argument 'cmake_args' from command line to '['-DCMAKE_BUILD_TYPE=Release']'
+[21.025s] colcon.colcon_core.verb Level 5 set package 'plain_slam_ros2' build argument 'cmake_target' from command line to 'None'
+[21.026s] colcon.colcon_core.verb Level 5 set package 'plain_slam_ros2' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[21.026s] colcon.colcon_core.verb Level 5 set package 'plain_slam_ros2' build argument 'cmake_clean_cache' from command line to 'False'
+[21.026s] colcon.colcon_core.verb Level 5 set package 'plain_slam_ros2' build argument 'cmake_clean_first' from command line to 'False'
+[21.026s] colcon.colcon_core.verb Level 5 set package 'plain_slam_ros2' build argument 'cmake_force_configure' from command line to 'False'
+[21.026s] colcon.colcon_core.verb Level 5 set package 'plain_slam_ros2' build argument 'ament_cmake_args' from command line to 'None'
+[21.026s] colcon.colcon_core.verb Level 5 set package 'plain_slam_ros2' build argument 'catkin_cmake_args' from command line to 'None'
+[21.026s] colcon.colcon_core.verb Level 5 set package 'plain_slam_ros2' build argument 'catkin_skip_building_tests' from command line to 'False'
+[21.026s] colcon.colcon_core.verb DEBUG Building package 'plain_slam_ros2' with the following arguments: {'ament_cmake_args': None, 'build_base': '/data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': ['-DCMAKE_BUILD_TYPE=Release'], 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2', 'merge_install': False, 'path': '/data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2', 'symlink_install': False, 'test_result_base': None}
+[21.026s] colcon.colcon_core.executor INFO Executing jobs using 'parallel' executor
+[21.028s] colcon.colcon_parallel_executor.executor.parallel DEBUG run_until_complete
+[21.028s] colcon.colcon_ros.task.ament_cmake.build INFO Building ROS package in '/data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2' with build type 'ament_cmake'
+[21.029s] colcon.colcon_cmake.task.cmake.build INFO Building CMake package in '/data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2'
+[21.201s] colcon.colcon_core.plugin_system INFO Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[21.201s] colcon.colcon_core.shell INFO Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[21.201s] colcon.colcon_core.shell DEBUG Skip shell extension 'dsv' for command environment
+[21.337s] colcon.colcon_core.event_handler.log_command DEBUG Invoking command in '/data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2': CMAKE_PREFIX_PATH=/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros PIXI_PROMPT=(ethz-course-2026:ros) _=/usr/bin/env /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/cmake /data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2
+[53.103s] colcon.colcon_core.event_handler.log_command DEBUG Invoked command in '/data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2' returned '0': CMAKE_PREFIX_PATH=/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros PIXI_PROMPT=(ethz-course-2026:ros) _=/usr/bin/env /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/cmake /data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2
+[53.105s] colcon.colcon_core.event_handler.log_command DEBUG Invoking command in '/data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2': CMAKE_PREFIX_PATH=/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros PIXI_PROMPT=(ethz-course-2026:ros) _=/usr/bin/env /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/cmake --build /data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2 -- -j40 -l40
+[289.457s] colcon.colcon_core.event_handler.log_command DEBUG Invoked command in '/data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2' returned '2': CMAKE_PREFIX_PATH=/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros PIXI_PROMPT=(ethz-course-2026:ros) _=/usr/bin/env /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/cmake --build /data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2 -- -j40 -l40
+[289.544s] colcon.colcon_core.environment Level 1 create_environment_scripts_only(plain_slam_ros2)
+[289.843s] colcon.colcon_core.environment Level 1 checking '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2' for CMake module files
+[289.859s] colcon.colcon_core.environment Level 1 checking '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2' for CMake config files
+[289.860s] colcon.colcon_core.environment Level 1 checking '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2/bin'
+[289.860s] colcon.colcon_core.environment Level 1 checking '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2/lib/pkgconfig/plain_slam_ros2.pc'
+[289.929s] colcon.colcon_core.environment Level 1 checking '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2/lib/python3.12/site-packages'
+[289.930s] colcon.colcon_core.environment Level 1 checking '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2/bin'
+[289.931s] colcon.colcon_core.shell INFO Creating package script '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2/share/plain_slam_ros2/package.ps1'
+[289.969s] colcon.colcon_core.shell INFO Creating package descriptor '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2/share/plain_slam_ros2/package.dsv'
+[289.994s] colcon.colcon_core.shell INFO Creating package script '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2/share/plain_slam_ros2/package.sh'
+[290.011s] colcon.colcon_core.shell INFO Creating package script '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2/share/plain_slam_ros2/package.bash'
+[290.081s] colcon.colcon_core.shell INFO Creating package script '/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2/share/plain_slam_ros2/package.zsh'
+[290.133s] colcon.colcon_core.environment Level 1 create_file_with_runtime_dependencies(/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2/share/colcon-core/packages/plain_slam_ros2)
+[290.135s] colcon.colcon_parallel_executor.executor.parallel DEBUG closing loop
+[290.135s] colcon.colcon_parallel_executor.executor.parallel DEBUG loop closed
+[290.135s] colcon.colcon_parallel_executor.executor.parallel DEBUG run_until_complete finished with '2'
+[290.136s] colcon.colcon_core.event_reactor DEBUG joining thread
+[290.137s] colcon.colcon_core.event_reactor DEBUG joined thread
+[290.138s] colcon.colcon_core.shell INFO Creating prefix script '/data/dust/user/oezkanay/ros2_ws/install/local_setup.ps1'
+[290.151s] colcon.colcon_core.shell INFO Creating prefix util module '/data/dust/user/oezkanay/ros2_ws/install/_local_setup_util_ps1.py'
+[290.179s] colcon.colcon_core.shell INFO Creating prefix chain script '/data/dust/user/oezkanay/ros2_ws/install/setup.ps1'
+[290.183s] colcon.colcon_core.shell INFO Creating prefix script '/data/dust/user/oezkanay/ros2_ws/install/local_setup.sh'
+[290.201s] colcon.colcon_core.shell INFO Creating prefix util module '/data/dust/user/oezkanay/ros2_ws/install/_local_setup_util_sh.py'
+[290.203s] colcon.colcon_core.shell INFO Creating prefix chain script '/data/dust/user/oezkanay/ros2_ws/install/setup.sh'
+[290.208s] colcon.colcon_core.shell INFO Creating prefix script '/data/dust/user/oezkanay/ros2_ws/install/local_setup.bash'
+[290.226s] colcon.colcon_core.shell INFO Creating prefix chain script '/data/dust/user/oezkanay/ros2_ws/install/setup.bash'
+[290.237s] colcon.colcon_core.shell INFO Creating prefix script '/data/dust/user/oezkanay/ros2_ws/install/local_setup.zsh'
+[290.277s] colcon.colcon_core.shell INFO Creating prefix chain script '/data/dust/user/oezkanay/ros2_ws/install/setup.zsh'

@@ -1,0 +1,83 @@
+[0.308s] Invoking command in '/data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2': CMAKE_PREFIX_PATH=/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros PIXI_PROMPT=(ethz-course-2026:ros) _=/usr/bin/env /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/cmake /data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2
+[1.157s] CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+[1.157s]   Compatibility with CMake < 3.10 will be removed from a future version of
+[1.157s]   CMake.
+[1.157s] 
+[1.158s]   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1.158s]   to tell CMake that the project requires at least <min> but has been updated
+[1.158s]   to work with policies introduced by <max> or earlier.
+[1.158s] This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1.159s] to suppress it.
+[1.159s] 
+[4.212s] -- The C compiler identification is GNU 15.3.0
+[5.557s] -- The CXX compiler identification is GNU 15.3.0
+[5.930s] -- Detecting C compiler ABI info
+[6.383s] -- Detecting C compiler ABI info - done
+[6.475s] -- Check for working C compiler: /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/cc - skipped
+[6.505s] -- Detecting C compile features
+[6.518s] -- Detecting C compile features - done
+[6.787s] -- Detecting CXX compiler ABI info
+[7.248s] -- Detecting CXX compiler ABI info - done
+[7.319s] -- Check for working CXX compiler: /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/c++ - skipped
+[7.322s] -- Detecting CXX compile features
+[7.325s] -- Detecting CXX compile features - done
+[7.725s] -- Found ament_cmake: 2.5.6 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/ament_cmake/cmake)
+[8.836s] -- Found Python3: /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/python3 (found version "3.12.16") found components: Interpreter
+[10.548s] -- Found rclcpp: 28.1.22 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/rclcpp/cmake)
+[11.935s] -- Found rosidl_generator_c: 4.6.9 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/rosidl_generator_c/cmake)
+[12.366s] -- Found rosidl_generator_cpp: 4.6.9 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/rosidl_generator_cpp/cmake)
+[12.950s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[13.479s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[15.727s] -- Found rmw_implementation_cmake: 7.3.4 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/rmw_implementation_cmake/cmake)
+[15.847s] -- Found rmw_fastrtps_cpp: 8.4.4 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/rmw_fastrtps_cpp/cmake)
+[17.983s] -- Found OpenSSL: /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/lib/libcrypto.so (found version "3.6.5")
+[18.359s] -- Found FastRTPS: /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/include (Required is at least version "2.13")
+[18.600s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[21.168s] -- Found rclpy: 7.1.12 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/rclpy/cmake)
+[21.195s] -- Found std_msgs: 5.3.8 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/std_msgs/cmake)
+[21.770s] -- Found sensor_msgs: 5.3.8 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/sensor_msgs/cmake)
+[23.071s] -- Found nav_msgs: 5.3.8 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/nav_msgs/cmake)
+[23.732s] -- Found tf2_msgs: 0.36.23 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/tf2_msgs/cmake)
+[25.525s] -- Found tf2_ros: 0.36.23 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/tf2_ros/cmake)
+[27.740s] -- Found tf2_eigen: 0.36.23 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/tf2_eigen/cmake)
+[27.967s] -- Found visualization_msgs: 5.3.8 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/visualization_msgs/cmake)
+[29.117s] -- Found ament_lint_auto: 0.17.5 (/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/share/ament_lint_auto/cmake)
+[30.132s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[30.140s] -- Configured cppcheck include dirs: $<BUILD_INTERFACE:/data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2/include>
+[30.140s] -- Configured cppcheck exclude dirs and/or files: 
+[30.160s] -- Added test 'flake8' to check Python code syntax and style conventions
+[30.160s] -- Configured 'flake8' exclude dirs and/or files: 
+[30.171s] -- Added test 'lint_cmake' to check CMake code style
+[30.194s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[30.263s] -- Added test 'uncrustify' to check C / C++ code style
+[30.264s] -- Configured uncrustify additional arguments: 
+[30.294s] -- Added test 'xmllint' to check XML markup files
+[30.339s] -- Configuring done (29.2s)
+[30.759s] -- Generating done (0.4s)
+[32.035s] -- Build files have been written to: /data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2
+[32.074s] Invoked command in '/data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2' returned '0': CMAKE_PREFIX_PATH=/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros PIXI_PROMPT=(ethz-course-2026:ros) _=/usr/bin/env /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/cmake /data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/data/dust/user/oezkanay/ros2_ws/install/plain_slam_ros2
+[32.077s] Invoking command in '/data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2': CMAKE_PREFIX_PATH=/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros PIXI_PROMPT=(ethz-course-2026:ros) _=/usr/bin/env /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/cmake --build /data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2 -- -j40 -l40
+[32.274s] [  2%] Building CXX object CMakeFiles/lio_3d_node.dir/src/lio_3d_node.cpp.o
+[112.453s] [  5%] Building CXX object CMakeFiles/lio_3d_node.dir/src/joint_optimizer.cpp.o
+[141.346s] [  8%] Building CXX object CMakeFiles/lio_3d_node.dir/src/hierarchical_geometric_observer.cpp.o
+[156.575s] [ 11%] Building CXX object CMakeFiles/lio_3d_node.dir/src/normal_map.cpp.o
+[168.374s] [ 14%] Building CXX object CMakeFiles/lio_3d_node.dir/src/voxel_grid_filter.cpp.o
+[174.308s] [ 17%] Building CXX object CMakeFiles/lio_3d_node.dir/src/keyframe_detector.cpp.o
+[178.974s] [ 20%] Building CXX object CMakeFiles/lio_3d_node.dir/src/gravity_direc_estimator.cpp.o
+[184.653s] [ 23%] Building CXX object CMakeFiles/lio_3d_node.dir/src/imu_preintegrator.cpp.o
+[201.999s] [ 26%] Building CXX object CMakeFiles/lio_3d_node.dir/src/lio_3d_interface.cpp.o
+[220.377s] [ 29%] Building CXX object CMakeFiles/lio_3d_node.dir/src/lie_algebra.cpp.o
+[225.459s] [ 32%] Building CXX object CMakeFiles/lio_3d_node.dir/src/io.cpp.o
+[230.444s] [ 35%] Building CXX object CMakeFiles/lio_3d_node.dir/src/ros_utils.cpp.o
+[259.982s] [ 38%] Linking CXX executable lio_3d_node
+[265.142s] [ 38%] Built target lio_3d_node
+[265.259s] [ 41%] Building CXX object CMakeFiles/lidar_lidar_calibration_node.dir/src/lidar_lidar_calibration_node.cpp.o
+[268.420s] In file included from /data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2/src/lidar_lidar_calibration_node.cpp:28:
+[268.420s] /data/dust/user/oezkanay/src/intelligentmachinevision/third_party/plain_slam_ros2/include/plain_slam/types.hpp:31:10: fatal error: Eigen/Core: No such file or directory
+[268.420s]    31 | #include <Eigen/Core>
+[268.420s]       |          ^~~~~~~~~~~~
+[268.421s] compilation terminated.
+[268.422s] gmake[2]: *** [CMakeFiles/lidar_lidar_calibration_node.dir/build.make:82: CMakeFiles/lidar_lidar_calibration_node.dir/src/lidar_lidar_calibration_node.cpp.o] Error 1
+[268.423s] gmake[1]: *** [CMakeFiles/Makefile2:261: CMakeFiles/lidar_lidar_calibration_node.dir/all] Error 2
+[268.424s] gmake: *** [Makefile:149: all] Error 2
+[268.428s] Invoked command in '/data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2' returned '2': CMAKE_PREFIX_PATH=/data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros PIXI_PROMPT=(ethz-course-2026:ros) _=/usr/bin/env /data/dust/user/oezkanay/src/intelligentmachinevision/.pixi/envs/ros/bin/cmake --build /data/dust/user/oezkanay/ros2_ws/build/plain_slam_ros2 -- -j40 -l40

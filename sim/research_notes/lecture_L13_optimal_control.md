@@ -1,6 +1,6 @@
 # Lecture digest: CMU 16-831 L13 "Optimal Control" (Spring 2024, instructor Guanya Shi, LeCAR Lab)
 
-Source: `/data/dust/user/oezkanay/src/ethz-course-2026/sim/materials/Lecture_13-Optimal_Control.pdf` (40 slides; slide 40 is "Thank You").
+Source: `repository root/sim/materials/Lecture_13-Optimal_Control.pdf` (40 slides; slide 40 is "Thank You").
 Position in the course: Topic group 5 "Model-based RL", Part 2 "how can we make decisions if we *know* the dynamics". L12 covered control-theory basics (Lyapunov, robust/adaptive control, continuous-time LQR, linearization); the lecture after this one covers *unknown* dynamics (model learning, Dreamer, MBRL+MFRL).
 
 How this digest was produced. All 40 slides were read as page images. Equations were transcribed from the slides and, where the rendering was ambiguous, reconstructed from standard references (Bertsekas; Tassa/Erez/Todorov 2012 for iLQR/DDP; Williams et al. 2017 for MPPI; Boyd EE364b for SCP). Every reconstructed formula is marked "[reconstructed]". The general LQR recursion (Section 3.6), the DARE fixed point, and the MPPI weights were verified numerically with a numpy/torch script (Riccati optimal cost = V_1(x_1) = direct Newton solution to 1e-15); the script is in the session scratchpad (`verify_lqr.py`) and depends only on numpy + torch.

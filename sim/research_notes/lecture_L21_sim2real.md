@@ -1,6 +1,6 @@
 # Lecture digest: CMU 16-831 L21 "Robot Simulation and Sim2Real"
 
-- Source: `/data/dust/user/oezkanay/src/ethz-course-2026/sim/materials/Lecture_21-Simulation_and_Sim2Real.pdf`
+- Source: `repository root/sim/materials/Lecture_21-Simulation_and_Sim2Real.pdf`
 - Course: 16-831 Introduction to Robot Learning, Spring 2024, CMU Robotics Institute, instructor Guanya Shi (LeCAR lab). Topic group 8 "Specialized topics".
 - Deck length: 42 slides (slide 42 is "Thank You"). Slide credits: "some slides are from 22F, 23F, Berkeley CS 285, and CMU 10-703".
 - Reading method: all 42 slides were rendered as images and read; text was legible. Where an equation on a slide is only a figure fragment (RMA, DATT, CAJun) or where I add material that is not on the slide, the reconstruction is marked **[reconstructed]** or **[beyond deck]**. Facts about papers that go beyond what the slide shows are marked **[from memory of the paper, verify before quoting]**.

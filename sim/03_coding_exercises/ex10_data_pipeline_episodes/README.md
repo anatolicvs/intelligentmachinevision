@@ -189,7 +189,7 @@ trained checkpoint X on?" with a single string comparison, and it's what
 ## How to run
 
 ```bash
-cd /data/dust/user/oezkanay/src/ethz-course-2026/sim/03_coding_exercises/ex10_data_pipeline_episodes
+cd repository root/sim/03_coding_exercises/ex10_data_pipeline_episodes
 python test_exercise.py                    # tests the reference solution
 SIM_IMPL=exercise python test_exercise.py   # tests your own attempt in exercise.py
 ```
@@ -481,7 +481,7 @@ simplification, not what you'd ship.
   `load_and_merge_zarrs`, `build_valid_indices`, and `Normalizer`: the
   loading/merging/statistics side of the same pipeline this exercise's
   `merge_stores` and `dataset_statistics` mirror in numpy-only form.
-- `sim/research_notes/repo_imitation_learning.md`, sections 2.2-2.4 --
+- `sim/research_notes/repo_hw3_imitation_learning.md`, sections 2.2-2.4 --
   the researched digest of the real `ZarrEpisodeWriter`/`compute_actions.py`/
   `dataset.py` behavior (measured against the actual course zarr/mujoco
   environment) this exercise's design decisions are grounded in.

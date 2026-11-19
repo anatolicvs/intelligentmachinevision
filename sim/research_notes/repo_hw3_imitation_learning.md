@@ -1,7 +1,7 @@
 # Repository digest: imitation_learning (ETH robot-learning course, SO-100/SO-101 arm in MuJoCo)
 
 Research note for the Agile Robots "Senior Robotic Learning Engineer" interview simulation.
-Source: `/data/dust/user/oezkanay/src/ethz-course-2026/imitation_learning` (README.md, `hw3/*.py`,
+Source: `imitation_learning` (README.md, `hw3/*.py`,
 `scripts/*.py`, `student_eval/run_eval.py`, `so101_gym/assets/*.xml`). Every statement about the code below
 was checked against the source; numbers marked "(measured)" were obtained by running the actual MuJoCo
 environment from the repo (`mujoco 3.5.0`, `torch 2.14`, `zarr 3.3`) in the course's pixi environment.

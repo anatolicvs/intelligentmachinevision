@@ -15,8 +15,10 @@ RoboDojo schema has no key for object state.
 Action schema: get_action returns a chunk (list) of length 1 with
   arm_joint_state  5 values
   ee_joint_state   1 value
-The values are the raw policy output: joint position increments
-(processors.DeltaActions in pick_cube/so101/task.py), not absolute targets.
+The values are the raw policy output, not joint targets in rad. The task
+converts them (pick_cube/so101/task.py):
+  SO101PickCube        target = hover pose + scale * action   (TransformActions, line 129)
+  SO101PickCubeVision  target += smooth(scale * action)       (DeltaActions, line 319)
 """
 
 import copy
