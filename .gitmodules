@@ -98,3 +98,45 @@
 	path = third_party/VABAR
 	url = https://github.com/BerkeleyAutomation/VABAR.git
 	branch = main
+[submodule "third_party/ros2_ros2"]
+	path = third_party/ros2_ros2
+	url = https://github.com/ros2/ros2.git
+	branch = rolling
+[submodule "third_party/ros2_examples"]
+	path = third_party/ros2_examples
+	url = https://github.com/ros2/examples.git
+	branch = rolling
+[submodule "third_party/plain_slam_ros2"]
+	path = third_party/plain_slam_ros2
+	url = https://github.com/NaokiAkai/plain_slam_ros2.git
+[submodule "third_party/cosmos-framework"]
+	path = third_party/cosmos-framework
+	url = https://github.com/NVIDIA/cosmos-framework.git
+[submodule "third_party/mujoco_warp"]
+	path = third_party/mujoco_warp
+	url = https://github.com/google-deepmind/mujoco_warp.git
+	branch = main
+[submodule "third_party/newton"]
+	path = third_party/newton
+	url = https://github.com/newton-physics/newton.git
+	branch = main
+[submodule "third_party/nvblox"]
+	path = third_party/nvblox
+	url = https://github.com/nvidia-isaac/nvblox.git
+	branch = public
+[submodule "third_party/isaac_ros_nvblox"]
+	path = third_party/isaac_ros_nvblox
+	url = https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_nvblox.git
+	branch = main
+[submodule "third_party/microduck-simulator"]
+	path = third_party/microduck-simulator
+	url = https://huggingface.co/spaces/pollen-robotics/microduck-simulator
+[submodule "third_party/exploy"]
+	path = third_party/exploy
+	url = https://github.com/rai-opensource/exploy.git
+[submodule "third_party/Awesome-RL-VLA"]
+	path = third_party/Awesome-RL-VLA
+	url = https://github.com/Denghaoyuan123/Awesome-RL-VLA.git
+[submodule "third_party/SmallRobotArm"]
+	path = third_party/SmallRobotArm
+	url = https://github.com/SkyentificGit/SmallRobotArm.git
