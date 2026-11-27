@@ -140,3 +140,11 @@
 [submodule "third_party/SmallRobotArm"]
 	path = third_party/SmallRobotArm
 	url = https://github.com/SkyentificGit/SmallRobotArm.git
+[submodule "third_party/turtlebot3-lime-isaac-sim"]
+	path = third_party/turtlebot3-lime-isaac-sim
+	url = https://github.com/an-robotics/turtlebot3-lime-isaac-sim.git
+	branch = main
+[submodule "third_party/urdf2vla"]
+	path = third_party/urdf2vla
+	url = /data/dust/user/oezkanay/src/urdf2vla
+	branch = main
