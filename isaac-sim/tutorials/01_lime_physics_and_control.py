@@ -12,7 +12,7 @@ Transfers:
 Run locally on CPU twin (pixi):
     pixi run python isaac-sim/tutorials/01_lime_physics_and_control.py --test
 
-Run inside Isaac Sim 6.2 Singularity on Maxwell RTX GPU:
+Run inside Isaac Sim 6.2 Singularity on an RTX GPU node:
     isaac-sim/singularity/run_isaac.sh isaac-sim/tutorials/01_lime_physics_and_control.py --backend isaac --headless --test
 """
 

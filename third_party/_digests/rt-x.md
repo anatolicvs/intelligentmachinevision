@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: RT-2 is a vision-language model that answers "what should the robot do?" with a string of numbers.
+RT-2 is a vision-language model that answers "what should the robot do?" with a string of numbers.
 Each number is one bin of one action dimension. The robot action is just text. So the model keeps what it learned from web images and text.
 It uses that knowledge for robot tasks it never saw.
 RT-X trains the same models on Open X-Embodiment (OXE): one million robot episodes from many labs and robots.
@@ -17,7 +17,7 @@ per joint direction. The translator's world knowledge carries over into the new 
 | RT-X / OXE paper | Open X-Embodiment Collaboration 2023, arXiv 2310.08864, [`research/open_x_embodiment_2310.08864.pdf`](../../research/open_x_embodiment_2310.08864.pdf) | page |
 | RT-X project page | <https://robotics-transformer-x.github.io/> | page |
 | RT-2 weights and code | **Not released.** The paper and page name no release (checked 2026-11-28). `kyegomez/RT-2` is an unofficial re-implementation. | GitHub API |
-| RT-1 code (official) | [`third_party/robotics_transformer`](../robotics_transformer): a real directory, registered as a git submodule (Apache-2.0, TensorFlow, 3 checkpoints; 4.2 GB). `/data/dust/group/it/crystalsfirst/aytac/robotics_transformer` is a link back to it. | repo, `.gitmodules`, `ls -ld` |
+| RT-1 code (official) | [`third_party/robotics_transformer`](../robotics_transformer): a real directory, registered as a git submodule (Apache-2.0, TensorFlow, 3 checkpoints; 4.2 GB). `$IMV_DATA/robotics_transformer` is a link back to it. | repo, `.gitmodules`, `ls -ld` |
 | OXE code (official) | [`third_party/open_x_embodiment`](../open_x_embodiment) (Apache-2.0 code, CC-BY-4.0 data): 3 colabs, Flax RT-1-X in `models/rt1.py` | repo |
 | Ours | [`vla/vla_lab/rt_action_tokens.py`](../../vla/vla_lab/rt_action_tokens.py), [`vla/tools/oxe_action_tokens.py`](../../vla/tools/oxe_action_tokens.py), tests | ours |
 
@@ -78,11 +78,12 @@ For the same 55B model, Table 6 gives 63 % and Table 4 gives 62 %.
 
 ## How this repository uses it
 
-Plain words: we cannot run RT-2, but its two key ideas run here: the action tokens and the OXE data.
+We cannot run RT-2, but its two key ideas run here: the action tokens and the OXE data.
+`$IMV_DATA` is the data folder, default `~/imv_data`. Run `source tools/env.sh` first to set it.
 
 | Step | Command (from the repository root) | Result on 2026-11-28 |
 |---|---|---|
-| 1. Get one OXE dataset (LeRobot port) | `python3 -I tools/hf_dataset_mirror.py lerobot/utokyo_xarm_pick_and_place /data/dust/group/it/crystalsfirst/aytac/oxe/utokyo_xarm_pick_and_place` | 102 episodes, 7490 frames, 10 Hz, 0.12 GB, Apache-2.0 |
+| 1. Get one OXE dataset (LeRobot port) | `python3 -I tools/hf_dataset_mirror.py lerobot/utokyo_xarm_pick_and_place "$IMV_DATA/oxe/utokyo_xarm_pick_and_place"` | 102 episodes, 7490 frames, 10 Hz, 0.12 GB, Apache-2.0 |
 | 2. Tokenize its actions like RT-1/RT-2 | `third_party/mujoco_playground/.venv/bin/python vla/tools/oxe_action_tokens.py` | [`vla/figures/oxe/oxe_action_tokens.json`](../../vla/figures/oxe/oxe_action_tokens.json) |
 | 3. Test the tokenizer | `third_party/mujoco_playground/.venv/bin/python -m pytest -q vla/tests/test_rt_action_tokens.py` | 8 passed |
 

@@ -16,7 +16,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
-ROS2SRRC_WS=${ROS2SRRC_WS:-/data/dust/group/it/crystalsfirst/aytac/ros2srrc_ws}
+ROS2SRRC_WS=${ROS2SRRC_WS:-${IMV_DATA:-$HOME/imv_data}/ros2srrc_ws}
 SRC=$REPO/third_party/ros2srrc
 PREFIX=$ROS2SRRC_WS/env/.pixi/envs/default
 HEADER=$PREFIX/include/moveit_ros_planning_interface/moveit/move_group_interface/move_group_interface.hpp

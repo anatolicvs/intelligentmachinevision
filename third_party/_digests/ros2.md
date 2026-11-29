@@ -11,7 +11,7 @@ Source: the GitHub organization <https://github.com/ros2>, read on 2026-11-13.
 | Why do robots use it? | A robot has many parts: motor driver, camera, planner, logger. ROS 2 gives them one common language. |
 | Does our SO-101 pipeline need it? | No. `mujoco_playground` and LeRobot talk to the servos directly. |
 | Why learn it then? | Most industrial arms, mobile robots and research labs use it. MoveIt 2, Nav2 and `ros2_control` need it. |
-| Does it run on the Maxwell cluster? | Yes. pixi installs it from RoboStack. No `sudo`, no Docker. Tested. |
+| Does it run on our Slurm cluster? | Yes. pixi installs it from RoboStack. No `sudo`, no Docker. Tested. |
 | What is in this repository? | A pixi environment `ros`, a lab in `integrations/ros2/`, and two submodules. |
 
 | Term | Meaning |
@@ -86,11 +86,11 @@ Other distributions exist on RoboStack too: `humble` (0.10.0) and `kilted` (0.12
 
 ## Quickstart
 
+Install pixi (<https://pixi.sh>). Run each block from the repository root.
+
 ### 1. Install
 
 ```bash
-cd repository root
-module load maxwell pixi
 pixi install -e ros
 ```
 
@@ -110,7 +110,6 @@ export ROS_DOMAIN_ID=$(( $(id -u) % 100 + 1 ))
 Shell 1:
 
 ```bash
-cd repository root
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export ROS_DOMAIN_ID=$(( $(id -u) % 100 + 1 ))
 pixi run -e ros ros2 run demo_nodes_cpp talker
@@ -119,7 +118,6 @@ pixi run -e ros ros2 run demo_nodes_cpp talker
 Shell 2:
 
 ```bash
-cd repository root
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export ROS_DOMAIN_ID=$(( $(id -u) % 100 + 1 ))
 pixi run -e ros ros2 run demo_nodes_py listener
@@ -130,7 +128,6 @@ Shell 2 prints `I heard: [Hello World: N]` two times each second.
 ### 4. Run the SO-101 lab
 
 ```bash
-cd repository root
 pixi run -e ros ros-smoke
 ```
 

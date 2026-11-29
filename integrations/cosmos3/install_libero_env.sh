@@ -1,6 +1,6 @@
 #!/bin/bash
 # Create the Python 3.10 environment of the LIBERO simulator client (ours). No Docker, no sudo.
-# Run one time on a node with internet (login node or max-wng*).
+# Run one time on a node with internet access, for example the login node.
 #
 #   bash integrations/cosmos3/install_libero_env.sh
 #
@@ -21,8 +21,7 @@
 
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-source /etc/profile.d/modules.sh
-module load maxwell pixi
+# env.sh sources tools/env.sh first: the site settings, pixi and IMV_DATA.
 # shellcheck source=integrations/cosmos3/env.sh
 source "$HERE/env.sh"
 LIBERO_SHA=f78abd68ee283de9f9be3c8f7e2a9ad60246e95c
@@ -40,7 +39,7 @@ echo "[cosmos3_libero_env] LIBERO at $(git -C "$LIBERO_DIR" rev-parse HEAD)"
 if [[ ! -x $VENV/bin/python ]]; then
     cosmos_uv venv --python 3.10 "$VENV"   # env.sh sets UV_PYTHON_PREFERENCE=only-managed
 fi
-# egl-probe 1.0.2 is a dependency of robomimic 0.2.0 and has no wheel. Its build fails on Maxwell
+# egl-probe 1.0.2 is a dependency of robomimic 0.2.0 and has no wheel. Its build fails on our cluster
 # ("-- Configuring incomplete, errors occurred!", then "Command 'cmake ..; make -j' returned non-zero exit status 2").
 # The client does not import it, and the environment of vla/libero_eval has none. The override removes it.
 OVERRIDES=$(mktemp)

@@ -1,6 +1,6 @@
 """Robot application: the TurtleBot3 Lime searches its room for one hidden object.
 
-Plain words. Somebody lost an object in the room. A belief map says where it probably is. The robot has a
+Somebody lost an object in the room. A belief map says where it probably is. The robot has a
 sensor that sees a disc around it; walls block the view. The robot drives until the sensor detects the object.
 Question: which driving strategy finds the object soonest?
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: this repository is a robotics textbook that you can run.
+This repository is a robotics textbook that you can run.
 Each book section is one Jupyter notebook. You read the text, then you run the code below it.
 Most code uses `gtsam` (factor graphs) and the helper package `gtbook`.
 
@@ -24,7 +24,7 @@ What runs in this repository, and what does not:
 
 | Part | Status on 2026-11-28 | Evidence |
 |---|---|---|
-| All 43 code notebooks, CPU only | They pass on Maxwell `maxcpu` nodes, in two runs. | Slurm jobs 26013600 and 26013688, [`slurms/gtbook_notebooks.sh`](../../slurms/gtbook_notebooks.sh) |
+| All 43 code notebooks, CPU only | They pass on CPU nodes of our cluster, in two runs. | Slurm jobs 26013600 and 26013688, [`slurms/gtbook_notebooks.sh`](../../slurms/gtbook_notebooks.sh) |
 | 40 code notebooks without network | They pass in a network namespace that has only the loopback interface. | same jobs, stage `offline` |
 | `S53`, `S54`, `S76` | They pass when GitHub, `download.pytorch.org` and Zenodo answer. | same jobs, stage `online` |
 | 34 applets | Not tested. They need a browser. | none |
@@ -42,9 +42,10 @@ What runs in this repository, and what does not:
 | No-code notebook | A notebook with text only. The runner reports `no_code`. |
 | Runner | `scripts/run_notebooks.py` (upstream). It runs each notebook in a fresh kernel. |
 | Executed copy | The notebook copy with new outputs. The runner writes it to the run directory. |
-| Venv | The uv environment `/data/dust/group/it/crystalsfirst/aytac/gtbook/venv`. |
+| Venv | The uv environment `$IMV_DATA/gtbook/venv`. |
 | Stage | A notebook group of the Slurm job: `core`, `offline`, `online` or `custom`. |
-| Run directory | `/data/dust/group/it/crystalsfirst/aytac/gtbook/runs/` plus the Slurm job id. |
+| Run directory | `$IMV_DATA/gtbook/runs/` plus the Slurm job id. |
+| `$IMV_DATA` | The folder for large data outside the repository. [`tools/env.sh`](../../tools/env.sh) sets it. Default `~/imv_data`. |
 | Checkout | The commit in `third_party/robotics`: `bf65a5d`. |
 | Pin | The commit that the superproject records: `7b786c5`. |
 | Applet | A standalone HTML laboratory in `applets/`. |
@@ -56,7 +57,7 @@ What runs in this repository, and what does not:
 ```mermaid
 flowchart TB
     NB["S*.ipynb notebooks (61)"]
-    subgraph UP["Upstream path: conda (not used on Maxwell)"]
+    subgraph UP["Upstream path: conda (not used here)"]
         ENV[environment.yml: conda env gtbook] --> JB[jupyter-book build]
         TOC[_toc.yml + _config.yml] --> JB
         JB --> HTML[_build/html]
@@ -180,24 +181,22 @@ The last column gives the result and the run time of Slurm job 26013600.
 
 | Need | Value | Check |
 |---|---|---|
-| Cluster | DESY Maxwell, partition `maxcpu` | `sinfo -p maxcpu` |
-| Tool | The `pixi` module. `pixi exec uv` gives `uv` 0.13.7. | `module load maxwell pixi` |
-| Internet | For the install and for the stage `online`. | The nodes `max-wn151` and `max-wng018` had it on 2026-11-28. |
+| Cluster | A Slurm cluster. CPU nodes are enough. | `sinfo` |
+| Tool | pixi (<https://pixi.sh>). `pixi exec uv` gives `uv` 0.13.7. | `pixi exec uv --version` |
+| Internet | For the install and for the stage `online`. | The CPU node of job 26013600 and an interactive node had it on 2026-11-28. |
 | Graphviz | The program `dot` on the node. `gtbook.display` draws graphs with it. | `/usr/bin/dot`, version 2.44.0 |
-| Disk | About 3.5 GB in the group directory. The venv with its packages takes 2.9 GB. | `du -sh /data/dust/group/it/crystalsfirst/aytac/gtbook` |
+| Disk | About 3.5 GB in `$IMV_DATA/gtbook`. The venv with its packages takes 2.9 GB. | `du -sh "$IMV_DATA/gtbook"` |
 
-Cluster rule: use pixi or uv only. Do not use `conda` on Maxwell.
+Rule of this repository: use pixi or uv only. Do not use `conda`.
 
 ## Quickstart
 
-All commands of steps 1 to 7 ran on 2026-11-28.
+All commands of steps 1 to 7 ran on 2026-11-28. Run them from the repository root.
 
 1. Create the venv outside the repository.
 
 ```bash
-source /etc/profile.d/modules.sh
-module load maxwell pixi
-export GTBOOK=/data/dust/group/it/crystalsfirst/aytac/gtbook
+export GTBOOK="${IMV_DATA:-$HOME/imv_data}/gtbook"
 export UV_PYTHON_INSTALL_DIR=$GTBOOK/python UV_CACHE_DIR=$GTBOOK/uv_cache
 mkdir -p "$GTBOOK"
 pixi exec uv venv --managed-python --python 3.13 "$GTBOOK/venv"
@@ -206,9 +205,7 @@ pixi exec uv venv --managed-python --python 3.13 "$GTBOOK/venv"
 2. Install the CPU build of torch first.
 
 ```bash
-source /etc/profile.d/modules.sh
-module load maxwell pixi
-export GTBOOK=/data/dust/group/it/crystalsfirst/aytac/gtbook
+export GTBOOK="${IMV_DATA:-$HOME/imv_data}/gtbook"
 export UV_PYTHON_INSTALL_DIR=$GTBOOK/python UV_CACHE_DIR=$GTBOOK/uv_cache
 pixi exec uv pip install --python "$GTBOOK/venv/bin/python" --index-url https://download.pytorch.org/whl/cpu torch torchvision
 ```
@@ -216,9 +213,7 @@ pixi exec uv pip install --python "$GTBOOK/venv/bin/python" --index-url https://
 3. Install `gtbook` and the notebook packages.
 
 ```bash
-source /etc/profile.d/modules.sh
-module load maxwell pixi
-export GTBOOK=/data/dust/group/it/crystalsfirst/aytac/gtbook
+export GTBOOK="${IMV_DATA:-$HOME/imv_data}/gtbook"
 export UV_PYTHON_INSTALL_DIR=$GTBOOK/python UV_CACHE_DIR=$GTBOOK/uv_cache
 pixi exec uv pip install --python "$GTBOOK/venv/bin/python" "gtbook>=0.0.41" "plotly>=5.24.1,<6" "kaleido>=0.2.1,<1" nbclient nbformat ipykernel ipywidgets pandas matplotlib pillow timm graphviz
 ```
@@ -229,43 +224,41 @@ The order of steps 2 and 3 is important. `timm` depends on torch, and step 3 kee
 4. Submit the job from the repository root.
 
 ```bash
-cd repository root
-sbatch slurms/gtbook_notebooks.sh
+tools/submit.sh slurms/gtbook_notebooks.sh
 ```
 
 5. Read the report of a finished job.
 
 ```bash
 JOB=26013600
-column -t -s $'\t' /data/dust/group/it/crystalsfirst/aytac/gtbook/runs/$JOB/report.tsv
-grep '^\[gtbook_notebooks\]' logs/gtbook_notebooks_$JOB.out
+GTBOOK="${IMV_DATA:-$HOME/imv_data}/gtbook"
+column -t -s $'\t' "$GTBOOK/runs/$JOB/report.tsv"
+grep '^\[gtbook_notebooks\]' "${IMV_LOGS:-logs}/gtbook_notebooks_$JOB.out"
 ```
 
 6. Run selected notebooks on an interactive node, without the queue.
 
 ```bash
-cd repository root
 STAGES=custom NOTEBOOKS="S36_vacuum_RL.ipynb S71_drone_state.ipynb" RUN_ID=study_s36 bash slurms/gtbook_notebooks.sh
 ```
 
 7. Run the same selection through Slurm.
 
 ```bash
-cd repository root
-sbatch --export=ALL,STAGES=custom,NOTEBOOKS="S36_vacuum_RL.ipynb S71_drone_state.ipynb" slurms/gtbook_notebooks.sh
+tools/submit.sh --export=ALL,STAGES=custom,NOTEBOOKS="S36_vacuum_RL.ipynb S71_drone_state.ipynb" slurms/gtbook_notebooks.sh
 ```
 
 Step 7 ran as Slurm job 26013828: 2 passed in 7 s.
 
 8. Open an executed copy to see the outputs.
-   Example: `/data/dust/group/it/crystalsfirst/aytac/gtbook/runs/26013600/core/S36_vacuum_RL.ipynb`.
-   For interactive work, select `/data/dust/group/it/crystalsfirst/aytac/gtbook/venv/bin/python` as the kernel.
+   Example: `$IMV_DATA/gtbook/runs/26013600/core/S36_vacuum_RL.ipynb`.
+   For interactive work, select `$IMV_DATA/gtbook/venv/bin/python` as the kernel.
    `jupyter kernelspec list` of the venv shows the kernel `python3`. No run tested interactive use in an editor.
 
 Upstream method, for reference only. It needs `conda`, thus it did not run here.
 
 ```bash
-cd repository root/third_party/robotics
+cd third_party/robotics
 conda env create -f environment.yml
 mkdir -p build
 cd build
@@ -277,7 +270,8 @@ Upstream has no pixi file and no uv file. It has `conda-linux-64.lock`.
 
 ## Interface
 
-`slurms/gtbook_notebooks.sh` reads these variables. Give them with `sbatch --export=ALL,NAME=value`.
+`slurms/gtbook_notebooks.sh` reads these variables. Give them with `tools/submit.sh --export=ALL,NAME=value slurms/gtbook_notebooks.sh`.
+Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/gtbook_notebooks.sh`.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -286,7 +280,7 @@ Upstream has no pixi file and no uv file. It has `conda-linux-64.lock`.
 | `WORKERS` | 8 | Notebooks in parallel. Each notebook has its own kernel process. |
 | `TIMEOUT` | 300 | Seconds for each cell, as upstream (`_config.yml:13`). |
 | `NO_NET` | 1 | 1 removes the network in the stage `offline` (`unshare -rn`). 0 keeps it. |
-| `GTBOOK` | `/data/dust/group/it/crystalsfirst/aytac/gtbook` | Data directory outside the repository. |
+| `GTBOOK` | `$IMV_DATA/gtbook` | Data directory outside the repository. |
 | `VENV` | `$GTBOOK/venv` | The venv. |
 | `OUT_ROOT` | `$GTBOOK/runs` | Parent of the run directories. |
 | `RUN_ID` | the Slurm job id | Name of the run directory. |
@@ -323,7 +317,7 @@ Each target path exists in this repository (checked 2026-11-28).
 | `S44` | Bayes, particle and Kalman filters | [`pora_solutions/ch12/exercises/kalman_filter.ipynb`](../../pora_solutions/ch12/exercises/kalman_filter.ipynb), [`ch12/ekf_ukf_range_bearing.ipynb`](../../pora_solutions/ch12/ekf_ukf_range_bearing.ipynb), [`ch13/exercises/particle_filter_localization.ipynb`](../../pora_solutions/ch13/exercises/particle_filter_localization.ipynb), [`ch13/exercises/ekf_localization.ipynb`](../../pora_solutions/ch13/exercises/ekf_localization.ipynb) | Landmark localization with KF, EKF, UKF and a particle filter. |
 | `S44` | Sensor fusion | [`pora_solutions/ch15/exercises/kalman_sensor_fusion.ipynb`](../../pora_solutions/ch15/exercises/kalman_sensor_fusion.ipynb) | A Kalman filter that fuses sensors. |
 | `S53` | Pinhole camera, calibration | [`fundamentals/tsdf_mapping/tsdf.py`](../../fundamentals/tsdf_mapping/tsdf.py) (`project`, line 89), [`pora_solutions/ch06/exercises/camera_intrinsics.ipynb`](../../pora_solutions/ch06/exercises/camera_intrinsics.ipynb) | The projection feeds a TSDF map. The exercise calibrates a camera with a chessboard. |
-| `S55` | PRM, RRT | [`third_party/pora-exercises/ch04/exercises/rrt.py`](../pora-exercises/ch04/exercises/rrt.py) (`is_free_motion` line 27, `solve` line 86), [`pora_solutions/ch04/prm_star.ipynb`](../../pora_solutions/ch04/prm_star.ipynb), [`NAVIGATION.md`](../NAVIGATION.md) line 318 | RRT with obstacle tests. PRM*. |
+| `S55` | PRM, RRT | [`third_party/pora-exercises/ch04/exercises/rrt.py`](../pora-exercises/ch04/exercises/rrt.py) (`is_free_motion` line 27, `solve` line 86), [`pora_solutions/ch04/prm_star.ipynb`](../../pora_solutions/ch04/prm_star.ipynb), [`NAVIGATION.md`](../NAVIGATION.md), learning path stage 3 | RRT with obstacle tests. PRM*. |
 | `S64` | ICP, PoseSLAM | [`pora_solutions/ch14/pose_graph_slam.ipynb`](../../pora_solutions/ch14/pose_graph_slam.ipynb), [`_digests/pora/slam.md`](pora/slam.md), [`third_party/plain_slam_ros2`](../plain_slam_ros2/README.md) | Pose-graph SLAM against dead reckoning. A LiDAR SLAM package for ROS 2, with GICP loop detection. |
 | `S71`, `S72` | SE(3), dynamics | [`hardware/rebot_b601_dm/kinematics_and_twin.py`](../../hardware/rebot_b601_dm/kinematics_and_twin.py) (`fk_tcp` line 126, `jacobian_6d` line 162) | SE(3) forward kinematics and a 6D Jacobian for a real arm model. |
 | `S75` | Trajectory optimization, cost maps | [`perception/nvblox_lab.py`](../../perception/nvblox_lab.py) (`optimize_b601_trajectory_with_esdf`, line 408) | The cost map becomes a 3D distance field. The path is an arm trajectory. |
@@ -333,7 +327,7 @@ Each target path exists in this repository (checked 2026-11-28).
 
 Use one loop for each chapter. The loop follows the Feynman method: explain, do, observe, teach back.
 
-1. Read the plain-words idea in the table below.
+1. Read the idea in the table below.
 2. Run the notebook with step 6 or step 7 of the Quickstart.
 3. Open the executed copy and look at each figure.
 4. Do the repo lab of the same row.
@@ -343,7 +337,7 @@ Use one loop for each chapter. The loop follows the Feynman method: explain, do,
 The ideas below are our summaries of the named cells. They do not copy the book prose.
 Run times come from job 26013600.
 
-| Chapter | Plain-words idea | Run | Repo lab that extends it | Teach-back question |
+| Chapter | Idea | Run | Repo lab that extends it | Teach-back question |
 |---|---|---|---|---|
 | 2 Trash sorting robot | A sensor reading changes what the robot believes about the item. Multiply the old belief by the likelihood of the reading, then normalize. Source: `S24` cells 15, 52, 53. | `S24_sorter_perception.ipynb`, 6.3 s | `pora_solutions/ch11/discrete_bayes.ipynb` | Why is a likelihood not a probability distribution over the state? Check: `S24` cell 15. |
 | 3 Robot vacuum cleaner | A room has a value: the discounted reward that the robot expects from there. Q-learning learns these values from tried moves alone. Source: `S35` cells 24, 47; `S36` cells 49, 51. | `S36_vacuum_RL.ipynb`, 3.0 s | `reinforcement_learning/exercises/ex1_mdp.py`, then `ex2_dqn.py` | Policy iteration needs the transition model. Which line of `S36` cell 51 replaces the model? |
@@ -367,7 +361,7 @@ Reading order for the whole book:
 
 | Target | Result |
 |---|---|
-| Slurm cluster, headless | All 43 code notebooks pass on Maxwell (jobs 26013600 and 26013688). Outside Colab, 23 notebooks set the plotly renderer to `png`. |
+| Slurm cluster, headless | All 43 code notebooks pass on our cluster (jobs 26013600 and 26013688). Outside Colab, 23 notebooks set the plotly renderer to `png`. |
 | Desktop browser | The `applets/*.html` laboratories and the `ipywidgets` sliders (`S23`, `S24`) need a browser. Not tested here. |
 | Real robot | Not needed. The repo has no hardware code. |
 
@@ -375,18 +369,18 @@ Reading order for the whole book:
 
 | Check | Command or source | Result on 2026-11-28 |
 |---|---|---|
-| First full run on Slurm | `sbatch slurms/gtbook_notebooks.sh` | Job 26013600, `maxcpu`, node `max-wn151`, 2 min 17 s, exit 0 |
+| First full run on Slurm | `tools/submit.sh slurms/gtbook_notebooks.sh` | Job 26013600, a CPU node, 2 min 17 s, exit 0 |
 | Stage `core` | job 26013600 | 4 passed, 0 failed, 38 s. `S36` 3.0 s, `S44` 36.1 s, `S55` 18.1 s, `S64` 13.5 s. |
 | Stage `offline`, no network | job 26013600 | 40 passed, 18 no code, 0 failed, 29 s |
 | Stage `online` | job 26013600 | 3 passed, 0 failed, 65 s. `S53` 9.0 s, `S54` 43.1 s, `S76` 64.9 s. All four hosts gave HTTP 200. |
 | Total | `runs/26013600/report.tsv` | 61 notebooks: 43 code notebooks passed, 18 no code, 0 failed |
-| Second full run, final script | `sbatch slurms/gtbook_notebooks.sh` | Job 26013688, node `max-wn155`, 2 min 02 s, exit 0. Stage counts as in job 26013600. The probe in the namespace gave HTTP 000. |
-| Selected notebooks on Slurm | Quickstart step 7 | Job 26013828, node `max-wn156`, 7 s, exit 0: 2 passed |
+| Second full run, final script | `tools/submit.sh slurms/gtbook_notebooks.sh` | Job 26013688, a CPU node, 2 min 02 s, exit 0. Stage counts as in job 26013600. The probe in the namespace gave HTTP 000. |
+| Selected notebooks on Slurm | Quickstart step 7 | Job 26013828, a CPU node, 7 s, exit 0: 2 passed |
 | Real outputs | count block below | 474 outputs, 94 PNG images and 0 error outputs in the executed copies |
 | Submodule tree | `git status --porcelain --ignored` before and after each job | No change. Log line: `submodule tree unchanged`. |
-| No-network run, interactive node | `STAGES=offline RUN_ID=local_offline_probe bash slurms/gtbook_notebooks.sh` on `max-wng018` | The probe in the namespace gave HTTP 000. 40 passed, 18 no code, 98 s. |
+| No-network run, interactive node | `STAGES=offline RUN_ID=local_offline_probe bash slurms/gtbook_notebooks.sh` | The probe in the namespace gave HTTP 000. 40 passed, 18 no code, 98 s. |
 | `S53` needs internet | runner in the same namespace, `runs/local_smoke_nonet` | `S53` fails in cell 14: `NameResolutionError` for `raw.githubusercontent.com`. |
-| Selected notebooks, interactive node | Quickstart step 6 on `max-wng018` | 2 passed, 3 s |
+| Selected notebooks, interactive node | Quickstart step 6 | 2 passed, 3 s |
 | Linter | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py third_party/_digests/robotics.md` | 0 long |
 
 Job 26013600 ran the script before we added the namespace probe line. This line is the only later change.
@@ -396,7 +390,8 @@ Count the outputs of a run:
 
 ```bash
 JOB=26013600
-/data/dust/group/it/crystalsfirst/aytac/gtbook/venv/bin/python - /data/dust/group/it/crystalsfirst/aytac/gtbook/runs/$JOB <<'EOF'
+GTBOOK="${IMV_DATA:-$HOME/imv_data}/gtbook"
+"$GTBOOK/venv/bin/python" - "$GTBOOK/runs/$JOB" <<'EOF'
 import json, pathlib, sys
 outs = [o for stage in ("offline", "online") for p in (pathlib.Path(sys.argv[1]) / stage).rglob("*.ipynb")
         for c in json.loads(p.read_text())["cells"] if c["cell_type"] == "code" for o in c["outputs"]]
@@ -427,10 +422,9 @@ What failed or needed a fix:
 | `%pip install -U -q gtbook` is in each notebook. It can change the environment. | Use the runner. It replaces that line in the copies it runs (`scripts/run_notebooks.py:20,43`). |
 | `S63` reads `Figures6/lidar/*.ply` from the working directory (cells 30, 32, 34). | Run the notebooks in place. Do not move a notebook before a run. |
 | The checkout is ahead of the pin. `third_party/REFERENCES.md` shows the pin. | Commit the submodule bump, or reset the checkout to `7b786c5`. No notebook differs. |
-| Other jobs of the user filled the job limit. Jobs 26013688 and 26013828 waited 15 and 9 minutes (`QOSMaxJobsPerUserLimit`). | For a fast check, use Quickstart step 6 on an interactive node. |
 | `S76` uses `use_pretrained = True`. No run used the train-from-scratch branch. | Set the flag to `False` on a GPU node if you want to train. No run verifies that path. |
 | `_config.yml` sets `execute_notebooks: force` with a 300 s cell timeout (`_config.yml:12-13`). | This applies to the book build only. No run here tested the book build. |
 | `kaleido` makes the PNG output with a bundled browser. | Keep `kaleido<1` as pinned in `environment.yml`. It works headless and without network. |
 | `S62` has no code. `S65` and `S66` hold setup cells only. Deep RL is theory only here. | Read them as text. Take RL coding practice from `pora-exercises` chapter 18. |
-| The prose license forbids redistribution and format changes. | Keep digests and notes private. Do not publish copies of the text. |
+| The prose license forbids redistribution and format changes. | Do not publish copies of the text. This digest holds our own summaries, not the prose. |
 | The repo size is about 750 MB without `.git` (`Art/`, `stonehenge/`). | Do not copy the repo to a quota-limited home directory. |

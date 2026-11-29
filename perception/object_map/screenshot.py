@@ -1,9 +1,9 @@
 """Optional: save a picture of the Viewer for one frame of a recording, with no display.
 
-Plain words. A headless Viewer opens the .rrd file, moves the time cursor to a frame and saves a PNG.
+A headless Viewer opens the .rrd file, moves the time cursor to a frame and saves a PNG.
 It uses `rerun.experimental.ViewerClient`. That API is experimental and can change
 (third_party/rerun/docs/content/viewer/extend/export-screenshots.md:16-27).
-The Viewer needs a GPU or a software renderer. A node of the partition maxcpu may have none.
+The Viewer needs a GPU or a software renderer. A CPU node may have none.
 
 Usage (from the repository root, with the python of the Rerun venv):
     python -m perception.object_map.screenshot RECORDING.rrd --frame 88 --out figures/05_viewer_frame088.png

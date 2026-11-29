@@ -30,7 +30,7 @@ def write_system(directory: Path, **libraries: bytes) -> ga.SystemLibraries:
 
 @pytest.fixture
 def node_234(tmp_path: Path) -> ga.SystemLibraries:
-    """A node like Maxwell: glibc 2.34 with a few GLIBC_2.35 symbols, libstdc++ up to GLIBCXX_3.4.29."""
+    """A RHEL 9 node like ours: glibc 2.34 with a few GLIBC_2.35 symbols, libstdc++ up to GLIBCXX_3.4.29."""
     return write_system(
         tmp_path / "lib64",
         **{

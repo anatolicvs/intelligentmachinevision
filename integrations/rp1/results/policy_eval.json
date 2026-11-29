@@ -1,6 +1,6 @@
 {
  "generated_by": "integrations/rp1/eval_policy.py",
- "host": "max-cssbg012.desy.de",
+ "host": "node-037b",
  "inference_commit": "fd7dfc9",
  "description_commit": "7b7d807",
  "licenses": {"rp1_description": "none (no LICENSE file, GitHub API license: null). Local evaluation only.", "roboparty_inference": "GPL-3.0 (LICENSE file). Config and ONNX files are read at run time, not copied.", "robolab": "BSD-3-Clause (LICENSE file). Read for the analysis only."},

@@ -8,7 +8,7 @@
  "policies": [
   {
    "config": "pi05_droid",
-   "checkpoint_dir": "/data/dust/group/it/crystalsfirst/aytac/openpi/checkpoints/pi05_droid",
+   "checkpoint_dir": "$IMV_DATA/openpi/checkpoints/pi05_droid",
    "model_class": "Pi0Config",
    "action_horizon": 15,
    "action_dim": 32,
@@ -61,7 +61,7 @@
   },
   {
    "config": "pi0_fast_droid",
-   "checkpoint_dir": "/data/dust/group/it/crystalsfirst/aytac/openpi/checkpoints/pi0_fast_droid",
+   "checkpoint_dir": "$IMV_DATA/openpi/checkpoints/pi0_fast_droid",
    "model_class": "Pi0FASTConfig",
    "action_horizon": 10,
    "action_dim": 8,

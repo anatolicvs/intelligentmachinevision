@@ -27,7 +27,7 @@ flowchart LR
 ```
 
 ### Key Engineering Details Verified in Source
-1. **Exact $K=0$ Identity Preservation (`correspondence_adapter.py:247-259`):** During batch inference without host-CPU sync, unprompted samples (`valid_mask = False`) execute fused SDPA with non-empty dummy masks (preventing `NaN` softmax rows) and select original `image_tokens` via `torch.where(prompted, updated, image_tokens)`.
+1. **Exact $`K=0`$ Identity Preservation (`correspondence_adapter.py:247-259`):** During batch inference without host-CPU sync, unprompted samples (`valid_mask = False`) execute fused SDPA with non-empty dummy masks (preventing `NaN` softmax rows) and select original `image_tokens` via `torch.where(prompted, updated, image_tokens)`.
 2. **Parameter Footprint:** Base `DUSt3R (retrained)` is `532.3M` parameters; Click3R is `566.6M` parameters — the entire `CorrespondenceEncoder` + 2-layer `TwoWayTransformer` adds only **`34.3M` parameters (+6.4% overhead)** and **zero iterative optimization steps**.
 3. **Batched Autocast Linear Cache (`_cast_linear_weights`):** Casts all `nn.Linear` weights once per forward via `torch._foreach_copy_` so `bfloat16` evaluation avoids repeated per-layer casting overhead.
 
@@ -35,7 +35,7 @@ flowchart LR
 
 ### Table 1: Standard 2-View Benchmarks (1,000 Held-Out Pairs Each)
 
-| Method | CO3D `mAA@30` $\uparrow$ | ScanNet++ `mAA@30` $\uparrow$ | ARKitScenes `mAA@30` $\uparrow$ | ScanNet++ Med. Loss $\downarrow$ |
+| Method | CO3D `mAA@30` $`\uparrow`$ | ScanNet++ `mAA@30` $`\uparrow`$ | ARKitScenes `mAA@30` $`\uparrow`$ | ScanNet++ Med. Loss $`\downarrow`$ |
 |---|---:|---:|---:|---:|
 | `DUSt3R (pretrained)` | `79.20%` | `82.57%` | `86.02%` | `0.190` |
 | `DUSt3R (retrained)` | `84.33%` | `90.81%` | `82.71%` | `0.174` |
@@ -45,7 +45,7 @@ flowchart LR
 
 ### Table 2: `Hard3DBench` Diagnostic Failure Suite (404 ID + 300 OOD Pairs/Tuples)
 
-| Model / Prompt Budget | 2-View ID `mAA@30` $\uparrow$ | 2-View ID Pointmap $\downarrow$ | 2-View OOD `mAA@30` $\uparrow$ | 5-View ID `mAA@30` $\uparrow$ | 5-View OOD `mAA@30` $\uparrow$ |
+| Model / Prompt Budget | 2-View ID `mAA@30` $`\uparrow`$ | 2-View ID Pointmap $`\downarrow`$ | 2-View OOD `mAA@30` $`\uparrow`$ | 5-View ID `mAA@30` $`\uparrow`$ | 5-View OOD `mAA@30` $`\uparrow`$ |
 |---|---:|---:|---:|---:|---:|
 | `DUSt3R (pretrained)` | `39.24%` | `0.502` | `45.27%` | `21.12%` | `54.69%` |
 | `Click3R (0 prompts)` | `55.29%` | `0.244` | `50.79%` | `38.76%` | `54.75%` |

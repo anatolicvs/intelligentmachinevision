@@ -1,6 +1,6 @@
 """Step 3 of the map: a triangle mesh of the surface, for the eyes.
 
-Plain words. The surface is where the TSDF changes sign. Marching cubes looks at each
+The surface is where the TSDF changes sign. Marching cubes looks at each
 cube of 8 neighbor voxels. If some corners are positive and some negative, the surface
 passes through the cube, and the algorithm puts triangles there.
 nvblox does this per block on the GPU (third_party/nvblox/nvblox/include/nvblox/mesh/mesh_integrator.h).

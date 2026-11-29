@@ -1,6 +1,6 @@
 """Stage 3: a 2D world with ground truth. Occupancy grid, distance field, ray casting, laser scanner, paths.
 
-Plain words. The map is a grid of cells: occupied (wall) or free. A laser scanner sends beams from the robot.
+The map is a grid of cells: occupied (wall) or free. A laser scanner sends beams from the robot.
 Each beam stops at the first occupied cell. The range is the length of the beam (L04 p11, L07 p5).
 Ray casting computes that range for a pose in the map: the "expected range" z_exp of the beam model (L07 p23).
 The distance field stores, for each cell, the distance to the nearest occupied cell (L07 p26).

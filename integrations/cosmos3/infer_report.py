@@ -1,6 +1,6 @@
 """Measure what one inference job of slurms/cosmos3_infer.sh produced (ours).
 
-Plain words: the job runs Cosmos 3 in four modes on one robot clip. Each mode writes files.
+The job runs Cosmos 3 in four modes on one robot clip. Each mode writes files.
 This tool reads them and answers four questions with numbers:
 
 | Question | Source | Number |
@@ -12,8 +12,8 @@ This tool reads them and answers four questions with numbers:
 
 It also writes two pictures, so a person can look at the result.
 
-    python integrations/cosmos3/infer_report.py --run /data/dust/group/it/crystalsfirst/aytac/cosmos/outputs/infer_JOB \
-        --assets /data/dust/group/it/crystalsfirst/aytac/cosmos/inputs/assets --job JOB
+    python integrations/cosmos3/infer_report.py --run $IMV_DATA/cosmos/outputs/infer_JOB \
+        --assets $IMV_DATA/cosmos/inputs/assets --job JOB
 
 PSNR (peak signal-to-noise ratio) compares two images: ``10 * log10(255^2 / mean squared error)``.
 Equal images give infinity. 30 dB and more looks equal to the eye. 20 dB is visibly different.

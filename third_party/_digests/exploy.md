@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: a trained robot policy is a function from one list of numbers to another list of numbers.
+A trained robot policy is a function from one list of numbers to another list of numbers.
 The robot does not give the first list. Code must build it from joint angles, the IMU and the command.
 The robot cannot use the second list. Code must scale it into joint targets.
 In training, this code is Python inside the simulator environment.
@@ -104,7 +104,7 @@ flowchart LR
 
 ## How the export finds the inputs
 
-Plain words: the exporter does not parse the environment code.
+The exporter does not parse the environment code.
 It runs the code one time and records which tensors the code reads.
 
 | Rule | Detail | Source |
@@ -152,7 +152,7 @@ The policy-only file that mjlab wrote during training has one input, `obs [1, 84
 
 ## C++ controller
 
-Plain words: the controller is a loop with three plugs.
+The controller is a loop with three plugs.
 One plug reads the robot and writes joint targets. One plug reads the operator command. One plug logs data.
 The tensor names in the file tell the controller which plug each number comes from.
 
@@ -195,7 +195,7 @@ The tensor names are the contract between the exporter and the controller:
 | GPU | The README example "assumes you have an NVIDIA GPU". The mjlab example sets the device `cpu`. | `E:README.md:138`, `E:examples/exporter_scripts/mjlab/export_mjlab.py:95` |
 | Upstream CI | Ubuntu 22.04: core tests, C++ build and tests. The framework exports are not in CI. | `E:.github/workflows/test.yml:26-53` |
 
-What we used on Maxwell (glibc 2.34, no Docker), 2026-11-28:
+What we used on our cluster (glibc 2.34, no Docker), 2026-11-28:
 
 | Question | Result | Evidence |
 |---|---|---|
@@ -235,7 +235,7 @@ What we used on Maxwell (glibc 2.34, no Docker), 2026-11-28:
 
 ## Connection to this repository
 
-Plain words: before this step, the repository had trained policies and policy-only files.
+Before this step, the repository had trained policies and policy-only files.
 The deploy code had to repeat the observation and action code by hand.
 
 | Repo part | Connection | Status |
@@ -252,7 +252,7 @@ The deploy code had to repeat the observation and action code by hand.
 
 | Step | Content |
 |---|---|
-| Plain words | The policy alone is half of the controller. The other half is the code that makes its inputs and uses its outputs. Exploy saves both halves in one file. It then checks the file against the simulator. |
+| Summary | The policy alone is half of the controller. The other half is the code that makes its inputs and uses its outputs. Exploy saves both halves in one file. It then checks the file against the simulator. |
 | Analogy | The letter with the translator in the envelope (Overview). The tensor names are the address labels: the C++ controller reads a label and knows which sensor belongs to it. |
 | Teach-back question | The Digit V3 file has 8 state and memory inputs. The policy network has 84 inputs. Where do the other numbers come from, and what breaks if the robot code builds them by hand? |
 | Answer to check | The graph computes them. It rotates gravity with the torso quaternion. It subtracts the default pose from the joint positions. It reads the last action from memory. Hand-built code can use another joint order, another default pose or another scale. The policy then gets wrong inputs without an error. |
@@ -262,9 +262,10 @@ The deploy code had to repeat the observation and action code by hand.
 
 ## Verification
 
-All rows: 2026-11-28, DESY Maxwell, partition `maxcpu`, CPU only, glibc 2.34.
-Main run: Slurm 26014560 on `max-wn151` (AMD EPYC 9554), 5 min 33 s, exit code 0.
-Command: `sbatch slurms/exploy_export.sh`. Log: `logs/exploy_export_26014560.out`.
+All rows: 2026-11-28, our Slurm cluster, CPU only, glibc 2.34.
+Main run: Slurm 26014560 on a CPU node (AMD EPYC 9554), 5 min 33 s, exit code 0.
+Command: `tools/submit.sh slurms/exploy_export.sh`. Log: the log of Slurm job 26014560.
+Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/exploy_export.sh`.
 
 | Step | Check | Result |
 |---|---|---|
@@ -290,11 +291,11 @@ Other runs on the same day:
 
 | Run | Node | Result |
 |---|---|---|
-| Slurm 26014388, same command | `max-wn151` | Exit code 0. Same parity, return and loopback numbers as the main run. |
-| Slurm 26014261, `QUICK=1` | `max-wn056` (Intel Xeon E5-2640 v4) | Exit code 0 in 6 min. Latency of one call: mean 0.110 ms, p99 0.137 ms. |
-| `pixi run --frozen -e cpp build-cpp` and `test-cpp` in the copy | `max-wng018` | Build 2 min 28 s. 154 tests passed. No glibc override necessary. |
-| exploy mjlab framework tests, unchanged | `max-wng018` | 2 passed, 2 errors: `KeyError: 'Mjlab-Velocity-Flat-Unitree-G1'` |
-| `bash integrations/exploy/install_env.sh` into an empty directory | `max-wng018` | Exit code 0 in 1 min 35 s |
+| Slurm 26014388, same command | The same CPU node | Exit code 0. Same parity, return and loopback numbers as the main run. |
+| Slurm 26014261, `QUICK=1` | A second CPU node (Intel Xeon E5-2640 v4) | Exit code 0 in 6 min. Latency of one call: mean 0.110 ms, p99 0.137 ms. |
+| `pixi run --frozen -e cpp build-cpp` and `test-cpp` in the copy | An interactive node | Build 2 min 28 s. 154 tests passed. No glibc override necessary. |
+| exploy mjlab framework tests, unchanged | The interactive node | 2 passed, 2 errors: `KeyError: 'Mjlab-Velocity-Flat-Unitree-G1'` |
+| `bash integrations/exploy/install_env.sh` into an empty directory | The interactive node | Exit code 0 in 1 min 35 s |
 | Linter | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py third_party/_digests/exploy.md` | 0 long |
 
 How to read the rollout row: the actions differ by 1e-5 or less at each step.

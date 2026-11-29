@@ -4,13 +4,13 @@
 #
 # Do not run pixi in this directory: pixi writes .pixi/ next to the manifest.
 # install_env.sh copies pixi.toml and pixi.lock to $ROS2SRRC_WS/env and installs there.
-#   ROS2SRRC_WS default: /data/dust/group/it/crystalsfirst/aytac/ros2srrc_ws
+#   ROS2SRRC_WS default: $IMV_DATA/ros2srrc_ws
 [workspace]
 name = "ros2srrc"
 version = "0.1.0"
 description = "ROS 2 Jazzy, MoveIt 2, ros2_control and Gz Harmonic for third_party/ros2srrc (branch jazzy)."
 channels = ["robostack-jazzy", "conda-forge"]
-platforms = ["linux-64"]              # pixi default: glibc 2.28 or newer. The Maxwell nodes have 2.34.
+platforms = ["linux-64"]              # pixi default: glibc 2.28 or newer. Our cluster nodes have 2.34.
 
 [dependencies]
 python = "3.12.*"

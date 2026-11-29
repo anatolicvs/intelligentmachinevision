@@ -9,7 +9,7 @@
 | Upstream repository | `https://github.com/NVlabs/RoboLab.git` (`third_party/RoboLab`, commit `9cce00c`) |
 | Paper | [`research/robolab_2604.09860.pdf`](../../research/robolab_2604.09860.pdf) (RSS 2026, arXiv:2604.09860) |
 | License | Apache-2.0 (`LICENSE`) |
-| Evaluated VLA Families Upstream | $\pi_0$, $\pi_0$-FAST, $\pi_{0.5}$, GR00T N1.7, Cosmos3, DreamZero, VoLo, PaliGemma |
+| Evaluated VLA Families Upstream | $`\pi_0`$, $`\pi_0`$-FAST, $`\pi_{0.5}`$, GR00T N1.7, Cosmos3, DreamZero, VoLo, PaliGemma |
 | Default Robot Embodiment | **DROID** (Franka Panda + Robotiq 2F-85 + 720p stereo/wrist intrinsics), plus `franka`, `kinova_gen3`, and BYO-URDF |
 | Repo Testbed Integration | [`benchmarks/unified_policy_benchmark.py`](../../benchmarks/unified_policy_benchmark.py) (imports `robolab/core/metrics/trajectory_metrics.py` directly + runs RoboLab's 4-axis OOD perturbation protocol across our RL & VLA models!) |
 
@@ -51,13 +51,13 @@ A policy that achieves 80% success in simulation by chattering joints at 20 Hz *
    ```
    Lower ISJ indicates minimum-jerk trajectories (matching quintic splines from PoRA Ch. 2 / `robot_control_mdps/`).
 2. **Spectral Arc Length (`SPARC`, Balasubramanian et al., IEEE TBME 2012):**
-   Measures the negative arc length of the normalized Fourier magnitude spectrum $\hat{V}(\omega)$ of speed $\|\mathbf{v}(t)\|$ up to adaptive cutoff $\omega_c \le 2\pi f_c$:
+   Measures the negative arc length of the normalized Fourier magnitude spectrum $`\hat{V}(\omega)`$ of speed $`\|\mathbf{v}(t)\|`$ up to adaptive cutoff $`\omega_c \le 2\pi f_c`$:
    ```math
    \operatorname{SPARC} = -\int_0^{\omega_c} \sqrt{\left(\frac{1}{\omega_c}\right)^2 + \left(\frac{d\hat{V}(\omega)}{d\omega}\right)^2}\, d\omega
    ```
-   **Less negative (closer to $-1.5$, vs $-6.0$ for jerky chattering) = smoother single-peaked bell-shaped velocity profile.**
-   *Subtle Upstream Bug Guard (`trajectory_metrics.py:250-256`):* A completely stuck/frozen policy ($\max_t \|\mathbf{v}(t)\| < 10^{-6}$) produces a fake constant arc length $\approx -0.75$ that would look "artificially smoother" than a moving arm! RoboLab explicitly gates stationary trajectories to `NaN` so failed episodes never corrupt smoothness averages.
-3. **Cartesian Path Length & Geodesic Ratio:** $L = \sum_{k=0}^{T-2} \|\mathbf{p}_{k+1} - \mathbf{p}_k\|_2$ compared against straight-line displacement $\|\mathbf{p}_{T-1} - \mathbf{p}_0\|_2$.
+   **Less negative (closer to $`-1.5`$, vs $`-6.0`$ for jerky chattering) = smoother single-peaked bell-shaped velocity profile.**
+   *Subtle Upstream Bug Guard (`trajectory_metrics.py:250-256`):* A completely stuck/frozen policy ($`\max_t \|\mathbf{v}(t)\| \lt10^{-6}`$) produces a fake constant arc length $`\approx -0.75`$ that would look "artificially smoother" than a moving arm! RoboLab explicitly gates stationary trajectories to `NaN` so failed episodes never corrupt smoothness averages.
+3. **Cartesian Path Length & Geodesic Ratio:** $`L = \sum_{k=0}^{T-2} \|\mathbf{p}_{k+1} - \mathbf{p}_k\|_2`$ compared against straight-line displacement $`\|\mathbf{p}_{T-1} - \mathbf{p}_0\|_2`$.
 
 ### 3. Running RoboLab on DESY Maxwell Cluster (Dual-Mode Strategy)
 

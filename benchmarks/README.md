@@ -4,7 +4,7 @@ This suite answers three central engineering questions in modern robot learning 
 
 1. **RL vs. VLA (`RoboDojo` Protocol):** How do on-policy/off-policy RL (`PPO`, `SAC`) compare against action-chunking VLAs (`ACT`, `FlowMatchingVLA` / `GR00T`) when evaluated behind the **exact same `XPolicyLab` wire contract** (`integrations/robodojo/unified_policy_adapter.py`)?
 2. **Nemotron-Labs-Sigma Continuous Block Distillation (`SigmaDistilledVLA`):** Can continuous block diffusion trajectory distillation (`NFE = 1, 2, 4, 8, 16`) + **self-speculative consistency gating (`-spec`)** eliminate multi-step VLA denoising latency while preserving grasp accuracy?
-3. **RoboLab Competency & Equivariance (`BispectrumActVLA`):** Beyond binary task success, how smooth are policy trajectories (`EE-ISJ`, `Joint-ISJ`, `SPARC` imported directly from `third_party/RoboLab/robolab/core/metrics/trajectory_metrics.py`), and how does **Selective $G$-Bispectrum (`SO2onDisk`)** handle unseen `±135°` wrist-camera roll OOD shifts?
+3. **RoboLab Competency & Equivariance (`BispectrumActVLA`):** Beyond binary task success, how smooth are policy trajectories (`EE-ISJ`, `Joint-ISJ`, `SPARC` imported directly from `third_party/RoboLab/robolab/core/metrics/trajectory_metrics.py`), and how does **Selective $`G`$-Bispectrum (`SO2onDisk`)** handle unseen `±135°` wrist-camera roll OOD shifts?
 
 ## Run Full Training & Evaluation Suite
 

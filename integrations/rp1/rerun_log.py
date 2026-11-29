@@ -5,8 +5,8 @@ Output: one .rrd file. The URDF meshes go into the file one time. Each step adds
         for the base and one for each joint, plus time series of the command and the base velocity.
 
 Usage (from the repository root):
-  PY=/data/dust/group/it/crystalsfirst/aytac/rp1/venv/bin/python
-  REC=/data/dust/group/it/crystalsfirst/aytac/rp1/recordings
+  PY=$IMV_DATA/rp1/venv/bin/python
+  REC=$IMV_DATA/rp1/recordings
   $PY integrations/rp1/eval_policy.py --robot rp1_24dof --config default --episodes 2 --seconds 12 \
       --trace $REC/rp1_24dof_walk_trace.npz
   $PY integrations/rp1/rerun_log.py --trace $REC/rp1_24dof_walk_trace.npz --out $REC/rp1_24dof_walk.rrd

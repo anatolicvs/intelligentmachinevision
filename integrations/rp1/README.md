@@ -2,8 +2,8 @@
 
 ## Overview
 
-Plain words: RP1 is an open-source humanoid robot of RoboParty. Its files are in many repositories.
-This directory answers three questions with code that runs on the DESY Maxwell cluster:
+RP1 is an open-source humanoid robot of RoboParty. Its files are in many repositories.
+This directory answers three questions with code that runs on our Slurm cluster:
 
 1. Are the robot model files correct, and does MuJoCo load them?
 2. Do the policy files that RoboParty ships make the simulated robot walk?
@@ -23,7 +23,7 @@ Our code reads their files at run time.
 | File set that we read | Where | License | Use |
 |---|---|---|---|
 | Model files (MJCF, URDF, STL) | [`third_party/rp1_description`](../../third_party/rp1_description), commit `7b7d807` | None. No LICENSE file, API license `null`. | Local evaluation only. |
-| Deploy configs and ONNX policies | `roboparty_inference`, commit `fd7dfc9`, in the group directory | GPL-3.0 | Read at run time. Not copied. |
+| Deploy configs and ONNX policies | `roboparty_inference`, commit `fd7dfc9`, in the data directory | GPL-3.0 | Read at run time. Not copied. |
 | Training code | `roboparty_train` `1d7fa2f`, `robolab` `5be2222`, `rsl_rl` `9fb0cc6`, Isaac Lab `v3.0.0` | `roboparty_train`: none. The other three: BSD-3-Clause. | Called as programs. |
 
 The figures in [`figures/`](figures) show the model files, which have no license. Keep them inside this private repository.
@@ -111,13 +111,14 @@ Source of the `train` values: `robolab/robolab/tasks/direct/base/base_config.py:
 
 | Item | Value |
 |---|---|
-| Cluster | DESY Maxwell, glibc 2.34, Slurm. No container. |
-| Tools | `module load maxwell pixi`. pixi gives `uv`. |
+| Cluster | Slurm, glibc 2.34. No container. |
+| Tools | pixi (https://pixi.sh). pixi gives `uv`. |
+| Site settings | Optional file `~/.config/imv/site.sh`, from the template `tools/site.example.sh`. It sets `IMV_DATA` and the Slurm values. |
 | Model files | `third_party/rp1_description` at `7b7d807` (273 MB with its `.git`). |
-| RP1 environment | `/data/dust/group/it/crystalsfirst/aytac/rp1/venv`: Python 3.12, MuJoCo 4.0.1, ONNX Runtime 1.32.0, rerun-sdk 0.44.0. 1.5 GB. |
+| RP1 environment | `$IMV_DATA/rp1/venv`: Python 3.12, MuJoCo 4.0.1, ONNX Runtime 1.32.0, rerun-sdk 0.44.0. 1.5 GB. |
 | pixi environments | `pora` runs the audit and 64 of the 67 tests. `gpusim` runs the MuJoCo Warp check. |
-| Training environment (optional) | `/data/dust/group/it/crystalsfirst/aytac/rp1/train_ws/roboparty_train/.venv`: torch 2.11.0, Isaac Lab 3.0.0, Newton 1.6.1, MuJoCo 3.12.0. 13 GB. |
-| Browser check (optional) | `/data/dust/group/it/crystalsfirst/aytac/web_viewer_check/venv` with Playwright, and the Chrome of the iris skill. |
+| Training environment (optional) | `$IMV_DATA/rp1/train_ws/roboparty_train/.venv`: torch 2.11.0, Isaac Lab 3.0.0, Newton 1.6.1, MuJoCo 3.12.0. 13 GB. |
+| Browser check (optional) | `$IMV_DATA/web_viewer_check/venv` with Playwright, and a Chrome build for the option `--chrome` of `check_recording_view.py`. |
 | GPU | A100, L40S, H100 or H200 for the renders (EGL), the MuJoCo Warp check and the training. The physics of the audit runs on CPU. |
 | Internet | Only for the two install scripts. |
 
@@ -125,31 +126,32 @@ The scripts change no pixi file and no existing environment of the repository.
 
 ## Quickstart
 
-Each block sets its own directory and variables.
+Run each block from the repository root. Each block sets its own variables.
+Install pixi (https://pixi.sh). `source tools/env.sh` loads your site file and sets `IMV_DATA`.
+`tools/submit.sh` adds the partition, the GPU constraint and the log folder from your site file.
+Plain `sbatch` works too with your own options, for example `sbatch -p gpu --gres=gpu:1 slurms/NAME.sh`.
 
 Install one time, on a node with internet:
 
 ```bash
-cd repository root
 bash integrations/rp1/install_env.sh
 ```
 
 Run the audit with a pixi environment, on any node:
 
 ```bash
-cd repository root
-source /etc/profile.d/modules.sh && module load maxwell pixi
+source tools/env.sh
 pixi run --frozen -e pora python integrations/rp1/audit_models.py \
-    --out /data/dust/group/it/crystalsfirst/aytac/rp1/quick/model_audit.json
+    --out "$IMV_DATA/rp1/quick/model_audit.json"
 pixi run --frozen -e pora python -m pytest integrations/rp1/tests -q -p no:cacheprovider
 ```
 
 Evaluate one shipped policy and write the recording:
 
 ```bash
-cd repository root
-PY=/data/dust/group/it/crystalsfirst/aytac/rp1/venv/bin/python
-REC=/data/dust/group/it/crystalsfirst/aytac/rp1/recordings
+source tools/env.sh
+PY=$IMV_DATA/rp1/venv/bin/python
+REC=$IMV_DATA/rp1/recordings
 $PY integrations/rp1/eval_policy.py --robot rp1_24dof --config default --episodes 20
 $PY integrations/rp1/eval_policy.py --robot rp1_24dof --config default --episodes 2 --seconds 12 \
     --trace $REC/rp1_24dof_walk_trace.npz
@@ -159,9 +161,9 @@ $PY integrations/rp1/rerun_log.py --trace $REC/rp1_24dof_walk_trace.npz --out $R
 View the recording from your laptop:
 
 ```bash
-cd repository root
-PY=/data/dust/group/it/crystalsfirst/aytac/rp1/venv/bin/python
-$PY tools/serve_recordings.py /data/dust/group/it/crystalsfirst/aytac/rp1/recordings --port 9100
+source tools/env.sh
+PY=$IMV_DATA/rp1/venv/bin/python
+$PY tools/serve_recordings.py "$IMV_DATA/rp1/recordings" --port 9100
 # on the laptop: forward port 9100 with `ssh -L 9100:localhost:9100`
 # then open http://localhost:9100/?rrd=rp1_24dof_walk.rrd
 ```
@@ -169,26 +171,23 @@ $PY tools/serve_recordings.py /data/dust/group/it/crystalsfirst/aytac/rp1/record
 Run all checks in one Slurm job:
 
 ```bash
-cd repository root
-sbatch slurms/rp1_audit.sh
-sbatch --partition=allgpu slurms/rp1_audit.sh      # if maxgpu is at its limit of 9 jobs
+tools/submit.sh slurms/rp1_audit.sh
 ```
 
 Install the upstream training code and run the proof run:
 
 ```bash
-cd repository root
+source tools/env.sh
 bash integrations/rp1/install_upstream_train.sh
-sbatch slurms/rp1_train.sh
-# smoke test, 3 minutes. The report goes to the group directory, so the proof files here stay:
-sbatch --export=ALL,NUM_ENVS=1024,MAX_ITERATIONS=20,REPORT_DIR=/data/dust/group/it/crystalsfirst/aytac/rp1/quick slurms/rp1_train.sh
+tools/submit.sh slurms/rp1_train.sh
+# smoke test, 3 minutes. The report goes to the data directory, so the proof files here stay:
+tools/submit.sh --export=ALL,NUM_ENVS=1024,MAX_ITERATIONS=20,REPORT_DIR=$IMV_DATA/rp1/quick slurms/rp1_train.sh
 ```
 
 Print the tables of this page again from the result files:
 
 ```bash
-cd repository root
-source /etc/profile.d/modules.sh && module load maxwell pixi
+source tools/env.sh
 pixi run --frozen -e pora python integrations/rp1/report_tables.py variants policies train
 ```
 
@@ -208,7 +207,7 @@ Environment variables of all scripts:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `RP1_ROOT` | `/data/dust/group/it/crystalsfirst/aytac/rp1` | Root of the environment, the clones, the runs and the recordings. |
+| `RP1_ROOT` | `$IMV_DATA/rp1` | Root of the environment, the clones, the runs and the recordings. |
 | `RP1_DESCRIPTION_DIR` | `third_party/rp1_description` | The model files. |
 | `RP1_INFERENCE_DIR` | `$RP1_ROOT/clones/roboparty_inference` | The deploy configs and the ONNX files. |
 | `RP1_FIGURES_DIR` | `integrations/rp1/figures` | Target of the renders. |
@@ -254,11 +253,11 @@ The values of scale, default pose and gains stay in the config file.
 
 ## Verification
 
-All rows: 2026-11-29, DESY Maxwell, glibc 2.34, no container.
-Audit run: Slurm 26017571 on `max-cssbg012` (AMD EPYC 75F3, NVIDIA A100 40 GB), 2 min 51 s, exit code 0.
-Command: `sbatch --partition=allgpu slurms/rp1_audit.sh`. Log: `logs/rp1_audit_26017571.out`.
-Training run: Slurm 26017044 on `max-cssbg012` (NVIDIA A100 40 GB), 23 min 54 s, exit code 0.
-Command: `sbatch --partition=allgpu --export=ALL,SIM2SIM=0 slurms/rp1_train.sh`. Step 5 ran after the job with the same command.
+All rows: 2026-11-29, our Slurm cluster, glibc 2.34, no container.
+Audit run: Slurm 26017571 on `node-037b` (AMD EPYC 75F3, NVIDIA A100 40 GB), 2 min 51 s, exit code 0.
+Command: `tools/submit.sh slurms/rp1_audit.sh`. Evidence: the log of Slurm job 26017571.
+Training run: Slurm 26017044 on the same GPU node (NVIDIA A100 40 GB), 23 min 54 s, exit code 0.
+Command: `tools/submit.sh --export=ALL,SIM2SIM=0 slurms/rp1_train.sh`. Step 5 ran after the job with the same command.
 
 | Check | Command | Result |
 |---|---|---|
@@ -275,10 +274,26 @@ Command: `sbatch --partition=allgpu --export=ALL,SIM2SIM=0 slurms/rp1_train.sh`.
 | ONNX export | Step 3 of `slurms/rp1_train.sh` | `policy.onnx` with 243 inputs and 24 outputs, written by the upstream play script. |
 | New policy in plain MuJoCo | Step 5 of `slurms/rp1_train.sh` | 0 falls in 20 episodes. Forward speed error 0.18 m/s: it stands and steps, it does not track yet. |
 | Whole training script | Slurm 26017778, 1,024 worlds, 20 iterations | All 5 steps ran in 2 min 02 s. The policy of 20 iterations fell in 20 of 20 episodes, as expected. |
+| Full training run | Slurm 26017925, 4,096 worlds, 9,001 iterations | 18,913 s on one A100. Mean reward: first tenth 1.95, last tenth 26.21. |
+| Full-run policy in plain MuJoCo | Step 5 of the same job | 0 falls in 20 episodes. Forward speed error 0.034 m/s. Shipped policy: 0.022 m/s. Not distinguishable (table below). |
 
-The result of the training run is "training path verified". It is not a trained policy.
-The upstream run length is 9,001 iterations (`robolab/robolab/tasks/direct/base/agents/rp1_agent_cfg.py:19`).
-At 2.3 s for each iteration, that is about 6 hours on one A100. We did not run it.
+The proof run of 600 iterations is "training path verified". It is not a trained policy.
+The full run has the upstream length of 9,001 iterations (`robolab/robolab/tasks/direct/base/agents/rp1_agent_cfg.py:19`).
+It took 5 h 15 min on one A100. Its policy tracks the commands as well as the shipped policy, within the noise of 20 episodes.
+
+Paired test on the same 20 seeded commands. Difference of the mean velocity error, with a 95 % t interval.
+Command: `pixi run --frozen -e pora python integrations/rp1/report_tables.py paired`.
+
+| Axis | Full run minus shipped policy | Full run minus proof run |
+|---|---|---|
+| Forward speed vx [m/s] | +0.012 (-0.007 to +0.031), worse in 12 of 20 | -0.146 (-0.224 to -0.067), worse in 4 of 20 |
+| Side speed vy [m/s] | +0.005 (-0.007 to +0.018), worse in 13 of 20 | -0.078 (-0.127 to -0.029), worse in 4 of 20 |
+| Yaw rate [rad/s] | +0.000 (-0.009 to +0.009), worse in 9 of 20 | -0.013 (-0.045 to +0.018), worse in 7 of 20 |
+
+One difference shows in single episodes. For a slow backward command (vx = -0.18 m/s, seed 1019) our policy stands still.
+The shipped policy walks back. We trained with one seed only. We did not run a second training seed.
+
+![Reward, episode length and two reward terms of the full run of 9,001 iterations.](figures/rp1_train_reward_9001.png)
 
 ### Models
 
@@ -394,13 +409,13 @@ How the install differs from the upstream README:
 | Check | `isaaclab list_envs --keyword RP` | Works. 17 tasks. |
 | Train | `python robolab/scripts/rsl_rl/train.py --task=RP1-Flat --viz=none --logger=tensorboard --num_envs=4096` | Works on an A100 node. |
 
-The install log is `logs/rp1_isaaclab_native_probe.log`.
+The install log is `${IMV_LOGS:-logs}/rp1_isaaclab_native_probe.log`.
 
 ### Limits and what we did not test
 
 | Item | State |
 |---|---|
-| Full training run of 9,001 iterations | Not run. |
+| A second training seed of the full run | Not run. One full run of `RP1-Flat` with seed 1. |
 | Tasks `RP1-Rough`, `RP1-AMP`, `RP1-BeyondMimic`, `RP1-Parkour`, `RP1-Interrupt` | Listed by the program. Not run. They can need one of the three absent packages. |
 | Pushes, slopes, friction changes in the evaluation | Not tested. |
 | DC motor limit of the training (torque falls with speed) | Not in our runner. We clip at the peak torque. Source: `robolab/robolab/assets/robots/roboparty_actuators.py:83-89`. |

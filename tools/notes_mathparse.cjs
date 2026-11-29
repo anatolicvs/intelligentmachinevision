@@ -67,14 +67,30 @@ function loadMathjax() {
   const { SVG } = req('output/svg.js');
   const { liteAdaptor } = req('adaptors/liteAdaptor.js');
   const { RegisterHTMLHandler } = req('handlers/html.js');
-  req('input/tex/base/BaseConfiguration.js');
-  req('input/tex/ams/AmsConfiguration.js');
-  req('input/tex/newcommand/NewcommandConfiguration.js');
-  req('input/tex/boldsymbol/BoldsymbolConfiguration.js');
+  // The TeX extensions that GitHub enables (community test of github.com, 2022-2023): no bbox, html,
+  // require or autoload, so \bbox, \class, \style and \require fail here as they fail on GitHub.
+  // noundefined is left out on purpose: an unknown macro must stay an error in this check.
+  const PACKAGES = [
+    ['base', 'base/BaseConfiguration.js'], ['ams', 'ams/AmsConfiguration.js'],
+    ['newcommand', 'newcommand/NewcommandConfiguration.js'], ['amscd', 'amscd/AmsCdConfiguration.js'],
+    ['boldsymbol', 'boldsymbol/BoldsymbolConfiguration.js'], ['braket', 'braket/BraketConfiguration.js'],
+    ['bussproofs', 'bussproofs/BussproofsConfiguration.js'], ['cancel', 'cancel/CancelConfiguration.js'],
+    ['cases', 'cases/CasesConfiguration.js'], ['centernot', 'centernot/CenternotConfiguration.js'],
+    ['color', 'color/ColorConfiguration.js'], ['empheq', 'empheq/EmpheqConfiguration.js'],
+    ['enclose', 'enclose/EncloseConfiguration.js'], ['gensymb', 'gensymb/GensymbConfiguration.js'],
+    ['mathtools', 'mathtools/MathtoolsConfiguration.js'], ['mhchem', 'mhchem/MhchemConfiguration.js'],
+    ['textcomp', 'textcomp/TextcompConfiguration.js'], ['textmacros', 'textmacros/TextMacrosConfiguration.js'],
+    ['unicode', 'unicode/UnicodeConfiguration.js'], ['upgreek', 'upgreek/UpgreekConfiguration.js'],
+    ['verb', 'verb/VerbConfiguration.js'],
+  ];
+  const packages = [];
+  for (const [name, file] of PACKAGES) {
+    try { req('input/tex/' + file); packages.push(name); } catch (e) { /* older MathJax: skip this one */ }
+  }
   const adaptor = liteAdaptor();
   RegisterHTMLHandler(adaptor);
   const tex = new TeX({
-    packages: ['base', 'ams', 'newcommand', 'boldsymbol'],
+    packages,
     formatError: (jax, err) => { throw err; },
   });
   const svg = new SVG({ fontCache: 'none' });

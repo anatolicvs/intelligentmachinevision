@@ -12,7 +12,7 @@ Transfers:
 Run locally on CPU twin (pixi):
     pixi run python isaac-sim/tutorials/02_sensor_fusion_ekf.py --test
 
-Run inside Isaac Sim 6.2 Singularity on Maxwell RTX GPU:
+Run inside Isaac Sim 6.2 Singularity on an RTX GPU node:
     isaac-sim/singularity/run_isaac.sh isaac-sim/tutorials/02_sensor_fusion_ekf.py --backend isaac --headless --test
 """
 

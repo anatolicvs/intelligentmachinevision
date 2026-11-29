@@ -1,11 +1,11 @@
 #!/bin/bash
-# Install the upstream RoboParty training workspace on Maxwell, without a container (ours).
-# Run one time on a node with internet (login node or max-wng*). About 14 GB, 10 minutes.
+# Install the upstream RoboParty training workspace without a container (ours).
+# Run one time on a node with internet access, for example the login node. About 14 GB, 10 minutes.
 #
 #   bash integrations/rp1/install_upstream_train.sh
 #
 # Variables:
-#   RP1_ROOT   target root. Default /data/dust/group/it/crystalsfirst/aytac/rp1
+#   RP1_ROOT   target root. Default $IMV_DATA/rp1
 #
 # What it does:
 #   1. Clones Isaac Lab v3.0.0 and Roboparty/roboparty_train (with robolab, rsl_rl and the two
@@ -13,8 +13,8 @@
 #   2. Runs the locked `uv sync` of roboparty_train, without three packages.
 #
 # Why three packages stay out: omniverseclient 2.74.0, ovstage 0.2.1 and usd-optimize 1.3.1 ship
-# only manylinux_2_35 wheels. The Maxwell nodes have glibc 2.34, so `uv sync --locked` stops there
-# (log: /data/dust/user/oezkanay/logs/rp1_isaaclab_native_probe.log). The MJWarp training path of
+# only manylinux_2_35 wheels. Our nodes have glibc 2.34, so `uv sync --locked` stops there
+# (log: ${IMV_LOGS:-logs}/rp1_isaaclab_native_probe.log). The MJWarp training path of
 # RP1-Flat did not import them (Slurm job 26016936). The PhysX path (extra `physx`, Isaac Sim 6.2)
 # needs glibc 2.35 and does not install here.
 #
@@ -23,14 +23,16 @@
 # rp1_description no license file.
 
 set -euo pipefail
-RP1_ROOT=${RP1_ROOT:-/data/dust/group/it/crystalsfirst/aytac/rp1}
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+REPO=$(cd "$HERE/../.." && pwd)
+# shellcheck source=tools/env.sh
+source "$REPO/tools/env.sh"
+RP1_ROOT=${RP1_ROOT:-$IMV_DATA/rp1}
 WS=$RP1_ROOT/train_ws
 ISAACLAB_TAG=v3.0.0
 ISAACLAB_SHA=e3f7d9ff1f5d7f8280de3ece9000b7117f66bcf4
 TRAIN_SHA=1d7fa2fbbd806d6fd38f808f647e5709a097808a
 
-source /etc/profile.d/modules.sh
-module load maxwell pixi
 export UV_CACHE_DIR=$RP1_ROOT/uv_cache
 export UV_PYTHON_INSTALL_DIR=$RP1_ROOT/uv_python
 mkdir -p "$WS"

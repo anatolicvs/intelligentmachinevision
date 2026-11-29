@@ -3,7 +3,7 @@
 Source: `plain_slam_ros2` by Naoki Akai, commit `0c4b610`, in [`third_party/plain_slam_ros2`](../../third_party/plain_slam_ros2).
 The digest with each equation and each source line is [`third_party/_digests/plain_slam_ros2.md`](../../third_party/_digests/plain_slam_ros2.md).
 `P:` means `third_party/plain_slam_ros2/`. "Ours" marks a statement, a number or a check that the repository does not make.
-"Measured" numbers come from Slurm job 26017718 (max-wn046, 2026-11-29) or from the tests.
+"Measured" numbers come from Slurm job 26017718 (node-ddca, 2026-11-29) or from the tests.
 The file [`figures/plain_slam_results.json`](figures/plain_slam_results.json) holds each number of the tables.
 
 ---
@@ -24,7 +24,6 @@ The file [`figures/plain_slam_results.json`](figures/plain_slam_results.json) ho
 **The one idea.** The IMU guesses the motion between two scans. The scan corrects the guess against the walls of the last scans.
 The corrected poses drift slowly. A pose graph removes the drift when the sensor sees an old place again.
 
-**Plain words for each part.**
 Odometry is a step count with a correction: quick, smooth, and wrong by a little more after each metre.
 SLAM is odometry plus a memory of places. Localization is the correction against a finished map: no drift, but you need the map.
 
@@ -65,10 +64,10 @@ What we found (measured, details in the section Verification):
 
 ### Quick reference
 
-Run each command from `repository root`.
-`ROS` means `pixi run --frozen -e ros`, after `source /etc/profile.d/modules.sh && module load maxwell pixi`.
+Run each command from the repository root.
+`ROS` means `pixi run --frozen -e ros`.
 
-| Stage | Plain words | Source | Test | Our code |
+| Stage | Idea | Source | Test | Our code |
 |---|---|---|---|---|
 | 1. Scene | One floor of a building with rooms, pillars and a loop corridor. | ours | `test_scene_has_only_static_geoms` | [`scene.py`](scene.py) |
 | 2. True motion | A rig goes two times around the loop. It rests 3 s first. | ours | `test_the_rig_is_still_during_the_rest_at_the_start_and_at_the_end` | [`rig.py`](rig.py) `pose_at` |
@@ -84,7 +83,7 @@ Run each command from `repository root`.
 | Build the nodes (47 to 73 s, one time) | `ROS bash integrations/plain_slam/build_ws.sh` |
 | Run the 40 tests (4 to 8 s) | `ROS python -m pytest -q -p no:cacheprovider integrations/plain_slam/tests` |
 | One run with your own values | `ROS python -m integrations.plain_slam.replay --help` |
-| All experiments on Slurm | `sbatch slurms/plain_slam.sh` |
+| All experiments on Slurm | `tools/submit.sh slurms/plain_slam.sh` |
 | Print the tables of this file | `python3 integrations/plain_slam/tables.py integrations/plain_slam/figures/plain_slam_results.json` |
 
 ### Terms
@@ -143,7 +142,7 @@ flowchart TD
 
 ### The simulated rig
 
-Plain words: we need the truth, so we make the world ourselves.
+We need the truth, so we make the world ourselves.
 The building is a box of 32 m by 20 m with an island in the middle. The corridor around the island is the loop.
 Six walls with door openings cut the corridor into rooms. Pillars and furniture break the symmetry.
 
@@ -170,7 +169,7 @@ The scan has the skew of a real sensor. The ray casting uses the pose of each co
 
 ### One scan in the node
 
-Plain words, in the order of the code (`P:src/lio_3d_interface.cpp:119-267`):
+In the order of the code (`P:src/lio_3d_interface.cpp:119-267`):
 
 1. Take the IMU samples of this scan. Add them up: this is the predicted pose.
 2. Move each point into the frame of the pose at the end of the scan.
@@ -221,11 +220,11 @@ A run with `ros2 bag play` (mode `realtime`) is in the study as a check.
 
 | Item | Value |
 |---|---|
-| Machine | A DESY Maxwell node. CPU only. The study used 10 runs at the same time. |
-| Environment | pixi environment `ros` of the root `pixi.toml` (ROS 2 Jazzy, colcon, MuJoCo 4.0.1). No change to `pixi.toml`. |
+| Machine | A node of a Slurm cluster. CPU only. The study used 10 runs at the same time. |
+| Environment | pixi environment `ros` of the root `pixi.toml` (ROS 2 Jazzy, colcon, MuJoCo 4.0.1). No change to `pixi.toml`. Install pixi (https://pixi.sh). |
 | Submodule | `third_party/plain_slam_ros2` at `0c4b610`. The build and the runs write nothing into it. |
-| Workspace | `/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws`: `src/` (a link), `build/`, `install/`, `log/`, `data/`, `runs/`, `recordings/` |
-| Rerun (optional) | The venv `/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv` with rerun-sdk 0.44.0. Install note: `slurms/object_map_rerun.sh`. |
+| Workspace | `$IMV_DATA/plain_slam_ws`: `src/` (a link), `build/`, `install/`, `log/`, `data/`, `runs/`, `recordings/`. `IMV_DATA` is the data folder, default `~/imv_data` ([`tools/env.sh`](../../tools/env.sh)). |
+| Rerun (optional) | The venv `$IMV_DATA/rerun_env/venv` with rerun-sdk 0.44.0. Install note: `slurms/object_map_rerun.sh`. |
 | Disk | 0.5 GB for the base bag and the cache. The full study writes 19 GB of bags and removes them at its end. |
 | ROS domain | Each run sets `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` and its own `ROS_DOMAIN_ID`. Never the default 0. |
 
@@ -238,25 +237,20 @@ Each block sets its own variables. Run from the repository root.
 1. Build the nodes.
 
 ```bash
-cd repository root
-source /etc/profile.d/modules.sh && module load maxwell pixi
 pixi run --frozen -e ros bash integrations/plain_slam/build_ws.sh
 ```
 
 2. Run the tests.
 
 ```bash
-cd repository root
-source /etc/profile.d/modules.sh && module load maxwell pixi
 pixi run --frozen -e ros python -m pytest -q -p no:cacheprovider integrations/plain_slam/tests
 ```
 
 3. Make one bag (seed 7). The first call ray-casts 18 million rays: 6 s with 12 processes. Later calls read a cache.
 
 ```bash
-cd repository root
-source /etc/profile.d/modules.sh && module load maxwell pixi
-BAG=/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/data/bags/base_seed7
+source tools/env.sh
+BAG=$IMV_DATA/plain_slam_ws/data/bags/base_seed7
 pixi run --frozen -e ros python -m integrations.plain_slam.make_bag --out $BAG --seed 7 --workers 8
 pixi run --frozen -e ros ros2 bag info $BAG
 ```
@@ -264,20 +258,18 @@ pixi run --frozen -e ros ros2 bag info $BAG
 4. Play it into the LIO node. The command prints the errors. Use a free domain number from 1 to 101.
 
 ```bash
-cd repository root
-source /etc/profile.d/modules.sh && module load maxwell pixi
-BAG=/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/data/bags/base_seed7
-OUT=/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/runs/manual/base_seed7
+source tools/env.sh
+BAG=$IMV_DATA/plain_slam_ws/data/bags/base_seed7
+OUT=$IMV_DATA/plain_slam_ws/runs/manual/base_seed7
 pixi run --frozen -e ros python -m integrations.plain_slam.replay --bag $BAG --out $OUT --domain 87
 ```
 
 5. Change one thing and run again. Three examples:
 
 ```bash
-cd repository root
-source /etc/profile.d/modules.sh && module load maxwell pixi
-BAG=/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/data/bags/base_seed7
-RUNS=/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/runs/manual
+source tools/env.sh
+BAG=$IMV_DATA/plain_slam_ws/data/bags/base_seed7
+RUNS=$IMV_DATA/plain_slam_ws/runs/manual
 export PLAIN_SLAM_SCRATCH=/dev/shm
 # a coarser scan filter
 pixi run --frozen -e ros python -m integrations.plain_slam.replay --bag $BAG --out $RUNS/voxel02 --domain 87 \
@@ -292,10 +284,9 @@ pixi run --frozen -e ros python -m integrations.plain_slam.replay --bag $BAG --o
 6. Localize in the map of step 5.
 
 ```bash
-cd repository root
-source /etc/profile.d/modules.sh && module load maxwell pixi
-BAG=/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/data/bags/base_seed7
-RUNS=/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/runs/manual
+source tools/env.sh
+BAG=$IMV_DATA/plain_slam_ws/data/bags/base_seed7
+RUNS=$IMV_DATA/plain_slam_ws/runs/manual
 pixi run --frozen -e ros python -m integrations.plain_slam.replay --bag $BAG --out $RUNS/localize --domain 87 \
     --localizer-map $RUNS/slam02/slam_data
 ```
@@ -303,24 +294,26 @@ pixi run --frozen -e ros python -m integrations.plain_slam.replay --bag $BAG --o
 7. Run the full study on Slurm (24 minutes), or the smoke test (3 minutes).
 
 ```bash
-cd repository root
-sbatch slurms/plain_slam.sh
-sbatch --export=ALL,QUICK=1 slurms/plain_slam.sh
+tools/submit.sh slurms/plain_slam.sh
+tools/submit.sh --export=ALL,QUICK=1 slurms/plain_slam.sh
 ```
+
+Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/plain_slam.sh`.
 
 8. Look at the map and the paths in Rerun. The study writes one recording.
 
 ```bash
-RRD=/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/recordings/plain_slam_26017718.rrd
-/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/rerun $RRD
+source tools/env.sh
+RRD=$IMV_DATA/plain_slam_ws/recordings/plain_slam_26017718.rrd
+$IMV_DATA/rerun_env/venv/bin/rerun $RRD
 ```
 
 Without a display, serve the directory and open the page through an SSH tunnel:
 
 ```bash
-cd repository root
+source tools/env.sh
 third_party/mujoco_playground/.venv/bin/python tools/serve_recordings.py \
-    /data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/recordings --port 9100
+    $IMV_DATA/plain_slam_ws/recordings --port 9100
 # on your laptop: ssh -L 9100:localhost:9100 LOGIN_NODE, then open http://localhost:9100
 ```
 
@@ -384,18 +377,18 @@ Keys of `run.json` (one run):
 
 ## Verification
 
-All rows: 2026-11-29, DESY Maxwell, CPU only.
+All rows: 2026-11-29, our Slurm cluster, CPU only.
 
 | Check | Command | Result |
 |---|---|---|
-| Build from an empty workspace | `pixi run --frozen -e ros bash integrations/plain_slam/build_ws.sh` | 4 executables, no source change. 73 s on max-wng012 and 47 s in job 26018196 on max-wn155, each from an empty workspace. |
+| Build from an empty workspace | `pixi run --frozen -e ros bash integrations/plain_slam/build_ws.sh` | 4 executables, no source change. 73 s on an interactive node and 47 s in job 26018196 on node-9f83, each from an empty workspace. |
 | Submodule stays clean | `git -C third_party/plain_slam_ros2 status --short` | No output. No `build/`, `install/` or `log/` in the repository from this lesson. |
 | Tests | `pixi run --frozen -e ros python -m pytest -q -p no:cacheprovider integrations/plain_slam/tests` | 40 passed in 7 s. |
-| Smoke test on Slurm, new workspace | `sbatch --export=ALL,QUICK=1,PLAIN_SLAM_WS=... slurms/plain_slam.sh` | Job 26018196 on max-wn155 (AMD EPYC 9554): build in 47 s, 40 tests passed, ray casting in the job. 22 runs, 7 figures, 1 recording. 2 min 22 s, exit code 0. |
-| Full study on Slurm | `sbatch slurms/plain_slam.sh` | Job 26017718 on max-wn046: 40 tests passed, 116 runs, 7 figures, 1 recording. 23 min 28 s, exit code 0. |
-| The same study a second time | `sbatch --export=ALL,STEPS="build test study" slurms/plain_slam.sh` | Job 26017351, 21 min 55 s: 98 of 100 runs give the same ATE as in job 26017718. Two SLAM runs differ. |
+| Smoke test on Slurm, new workspace | `tools/submit.sh --export=ALL,QUICK=1,PLAIN_SLAM_WS=... slurms/plain_slam.sh` | Job 26018196 on node-9f83 (AMD EPYC 9554): build in 47 s, 40 tests passed, ray casting in the job. 22 runs, 7 figures, 1 recording. 2 min 22 s, exit code 0. |
+| Full study on Slurm | `tools/submit.sh slurms/plain_slam.sh` | Job 26017718 on node-ddca: 40 tests passed, 116 runs, 7 figures, 1 recording. 23 min 28 s, exit code 0. |
+| The same study a second time | `tools/submit.sh --export=ALL,STEPS="build test study" slurms/plain_slam.sh` | Job 26017351, 21 min 55 s: 98 of 100 runs give the same ATE as in job 26017718. Two SLAM runs differ. |
 | Repeat of one run | Two serial runs of the base bag | 1117 poses, largest difference 0.0 m. |
-| Other ROS nodes on the machine | `replay.py` looks at its domain before it starts | The three jobs used the domains 78 to 87, 56 to 65 and 67 to 76. No run found another node. Another ROS job used domain 41 on max-wng012 during our tests there (domains 87 to 99). |
+| Other ROS nodes on the machine | `replay.py` looks at its domain before it starts | The three jobs used the domains 78 to 87, 56 to 65 and 67 to 76. No run found another node. Another ROS job used domain 41 on the interactive node during our tests there (domains 87 to 99). |
 | Real recording | `python -m integrations.plain_slam.replay --bag .../newer_college/06_dynamic_spinning/ros2_compact ...` | ATE 9.3 cm against the reference of the data set. |
 | Rerun recording | `rerun rrd stats FILE.rrd` | 99 chunks, 33 entity paths, 7,924 rows; 418,168 map points. No viewer opened the file. |
 | Style of this file | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py integrations/plain_slam/README.md` | 0 `long`. |
@@ -404,7 +397,7 @@ The smoke test wrote `figures/quick/`. This file does not use those files.
 
 ### Measured results
 
-Job 26017718 ran on max-wn046 (Intel Xeon E5-2640 v4, 2.40 GHz).
+Job 26017718 ran on node-ddca (Intel Xeon E5-2640 v4, 2.40 GHz).
 It made 110 pool runs, 5 serial runs and 1 mapping run in 23 minutes.
 A cell with "±" holds the mean over 5 seeds and the half width of the 95 % Student t interval.
 The range of the seeds follows in brackets.
@@ -583,9 +576,9 @@ One run, no seeds: this is a check that the node works on real data, not a bench
 | Item | Value |
 |---|---|
 | Bags | 46 bags, 18.8 GB, written in 30 s and removed at the end. `data/bags/base_seed0` stays (455 MB). |
-| Ray casting | 18,464,768 rays (1,127 scans) in 5.5 s with 12 processes on max-wng012. The two studies read them from the cache. Job 26018196 cast the 578,816 rays of the smoke test in 0.8 s. |
+| Ray casting | 18,464,768 rays (1,127 scans) in 5.5 s with 12 processes on the interactive node. The two studies read them from the cache. Job 26018196 cast the 578,816 rays of the smoke test in 0.8 s. |
 | Study | 23 minutes for 116 runs with 10 workers. Whole job: 23 min 28 s. |
-| Rerun recording | `/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/recordings/plain_slam_26017718.rrd`, 6.5 MB |
+| Rerun recording | `$IMV_DATA/plain_slam_ws/recordings/plain_slam_26017718.rrd`, 6.5 MB |
 
 ### Not tested
 

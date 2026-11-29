@@ -13,7 +13,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
-from hw3.eval_utils import (
+from so100_imitation.eval_utils import (
     apply_action,
     check_cube_out_of_bounds,
     check_success,
@@ -21,12 +21,12 @@ from hw3.eval_utils import (
     infer_action_chunk,
     load_checkpoint,
 )
-from hw3.sim_env import (
+from so100_imitation.sim_env import (
     CUBE_COLORS,
     SO100MulticubeSimEnv,
     SO100SimEnv,
 )
-from hw3.teleop_utils import CAMERA_NAMES, compose_camera_views
+from so100_imitation.teleop_utils import CAMERA_NAMES, compose_camera_views
 from so101_gym.constants import ASSETS_DIR
 
 XML_PATH = ASSETS_DIR / "so100_transfer_cube_obstacle_ee.xml"

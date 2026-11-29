@@ -1,6 +1,6 @@
 """Action-chunk tokenizers in NumPy: a frequency tokenizer in the style of FAST and a B-spline tokenizer in the style of BEAST.
 
-Plain words. `rt_action_tokens.py` turns ONE action into 7 integers. A robot that runs at 10 to 50 Hz needs a CHUNK
+`rt_action_tokens.py` turns ONE action into 7 integers. A robot that runs at 10 to 50 Hz needs a CHUNK
 of actions, for example the next second. One token per value is long and repetitive, because neighbouring actions
 are almost equal. Both tokenizers below first describe the whole chunk as a smooth curve, then store the curve:
 

@@ -1,6 +1,6 @@
 {
   "job": "26019137",
-  "run": "/data/dust/group/it/crystalsfirst/aytac/cosmos/outputs/infer_26019137",
+  "run": "$IMV_DATA/cosmos/outputs/infer_26019137",
   "modes": {
     "forward_dynamics": {
       "status": "success",
@@ -178,7 +178,7 @@
       "reasoner_text": "A pair of robotic arms are positioned on a table with a wooden box in the middle."
     }
   },
-  "host": "max-wng052.desy.de",
+  "host": "node-5452",
   "glibc": "2.34",
   "gpu": "NVIDIA A100-SXM4-80GB",
   "gpu_memory_gb": 85.1,

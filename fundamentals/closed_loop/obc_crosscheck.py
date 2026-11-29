@@ -12,10 +12,10 @@ Four checks:
   d. Gain scheduling    OBC Example 2.1 on the unicycle law of isaac-sim/lime_lab/control.py.
 
 Run (from the repository root):
-  VENV=/data/dust/group/it/crystalsfirst/aytac/obc/venv
+  VENV="${IMV_DATA:-$HOME/imv_data}/obc/venv"
   $VENV/bin/python -m fundamentals.closed_loop.obc_crosscheck          # JSON and figures
   $VENV/bin/python -m fundamentals.closed_loop.obc_crosscheck --notebooks third_party/_web/obc
-  sbatch slurms/obc_check.sh                                           # all of it on Slurm
+  tools/submit.sh slurms/obc_check.sh                                  # all of it on Slurm
 
 Checks a and d need no python-control. Checks b and c report "skipped" without it.
 """

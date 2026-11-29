@@ -63,7 +63,7 @@ From: osrf/ros:jazzy-desktop
     pip3 uninstall -y --break-system-packages opencv-python || true
     pip3 install --no-cache-dir --break-system-packages "opencv-python-headless<4.12" "numpy<2"
 
-    mkdir -p /lime /workspace /ros_overlay /data/dust
+    mkdir -p /lime /workspace /ros_overlay
 
 %environment
     export LANG=C.UTF-8

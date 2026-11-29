@@ -1,6 +1,6 @@
 """Stage 4: two models of p(z | x, m) for a laser scan (L07).
 
-Plain words. A particle is a guess of the pose. The sensor model answers: "if the robot stood at this guess,
+A particle is a guess of the pose. The sensor model answers: "if the robot stood at this guess,
 how likely is the scan that we got?" The scan has K beams. Both models treat the beams as independent
 (L07 p5-6): p(z | x, m) = prod_k p(z_k | x, m). We add logarithms instead of multiplying.
 

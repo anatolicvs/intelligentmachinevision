@@ -6,7 +6,7 @@ file side by side (``third_party/exploy/python/exploy/exporter/core/evaluator.py
 
 Run (CPU, no GPU necessary):
 
-    /data/dust/group/it/crystalsfirst/aytac/exploy/venv/bin/python \
+    $IMV_DATA/exploy/venv/bin/python \
         integrations/exploy/export_trained_policy.py
 
 Outputs in ``--out``: the ONNX file, ``debug/`` (exploy writes three more graphs there) and

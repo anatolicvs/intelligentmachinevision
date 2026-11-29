@@ -59,30 +59,84 @@ flowchart TD
 
 ### Dynamic range
 
-$$\text{DR} = 10 \log_{10}(r) \; [\text{dB}]$$
+The dynamic range compares the upper and the lower input limit of a sensor in normal operation.
+A robot needs a sensor whose input span covers all values of its task.
 
-$r$ is the ratio between the upper limit and the lower limit of the sensor input.
+```math
+\text{DR} = \textcolor{#7d6cc4}{10 \log_{10}}(\textcolor{#7d6cc4}{r}) \; [\text{dB}]
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{10 \log_{10}} &\quad \textcolor{#7d6cc4}{\textbf{decibel scale}\text{: ten times the ratio adds 10 dB}}
+\\ \textcolor{#7d6cc4}{r} &\quad \textcolor{#7d6cc4}{\textbf{input ratio}\text{: upper input limit over lower input limit}}
+\end{aligned}
+```
+
+$`r`$ is the ratio between the upper limit and the lower limit of the sensor input.
 Use it to compare the usable input span of two sensors. Check the absolute minimum range too.
 
 ### Error
 
-$$e := m - v$$
+The error compares one measurement of a sensor with the true value.
+Error analysis uses it to decide how much to trust a sensor.
 
-$m$ is the measured value. $v$ is the true value.
+```math
+\textcolor{#bd601c}{e} := \textcolor{#168874}{m} - \textcolor{#3078db}{v}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#bd601c}{e} &\quad \textcolor{#bd601c}{\textbf{error}\text{: positive when the sensor reads too high}}
+\\ \textcolor{#168874}{m} &\quad \textcolor{#168874}{\textbf{measured value}\text{: the output of the sensor}}
+\\ \textcolor{#3078db}{v} &\quad \textcolor{#3078db}{\textbf{true value}\text{: the real quantity, often hard to get}}
+\end{aligned}
+```
+
+$`m`$ is the measured value. $`v`$ is the true value.
 Use it to quantify one measurement in one operating context.
 
 ### Accuracy
 
-$$a := 1 - \frac{|m - v|}{v}$$
+The accuracy rates how close a measurement comes to the true value, as a proportion.
+A robot designer uses it to compare sensors.
 
-A small error gives a high accuracy. The true value $v$ is often hard or impossible to get.
+```math
+a := 1 - \frac{\textcolor{#bd601c}{|m - v|}}{\textcolor{#3078db}{v}}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#bd601c}{|m - v|} &\quad \textcolor{#bd601c}{\textbf{absolute error}\text{: the error without its sign}}
+\\ \textcolor{#3078db}{v} &\quad \textcolor{#3078db}{\textbf{true value}\text{: scales the error to a proportion}}
+\end{aligned}
+```
+
+A small error gives a high accuracy. The true value $`v`$ is often hard or impossible to get.
 Use it to state conformity as a proportion, for example 97.5 %.
 
 ### Time-of-flight range
 
-$$d = \frac{c\,t}{2}$$
+A time-of-flight sensor emits a wave and measures the time until the reflection returns.
+A robot uses these direct distances for localization and for maps of the environment.
 
-$d$ is the distance to the target. $c$ is the wave propagation speed. $t$ is the round-trip time.
+```math
+d = \frac{\textcolor{#7d6cc4}{c}\,\textcolor{#168874}{t}}{\textcolor{#7d6cc4}{2}}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{c} &\quad \textcolor{#7d6cc4}{\textbf{wave speed}\text{: speed of sound or of light}}
+\\ \textcolor{#168874}{t} &\quad \textcolor{#168874}{\textbf{round-trip time}\text{: measured from emission to return}}
+\\ \textcolor{#7d6cc4}{2} &\quad \textcolor{#7d6cc4}{\textbf{two-way path}\text{: the wave covers the distance twice}}
+\end{aligned}
+```
+
+$`d`$ is the distance to the target. $`c`$ is the wave propagation speed. $`t`$ is the round-trip time.
 Use it for ultrasonic sensors, lidar and time-of-flight depth cameras.
 
 ### IMU integration (Figure 5.1)

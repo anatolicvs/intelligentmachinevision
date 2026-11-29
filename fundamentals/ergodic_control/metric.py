@@ -1,6 +1,6 @@
 """The Fourier ergodic metric. Paper section 4.3.1, equations (4.1) to (4.7), pages 44-45.
 
-Plain words. A trajectory is "ergodic" for a target density q when the share of time it spends in each
+A trajectory is "ergodic" for a target density q when the share of time it spends in each
 region equals the share of q in that region. The metric measures the mismatch. It compares two lists of
 numbers: the cosine (Fourier) coefficients of q, and the time average of the same cosines along the trajectory.
 

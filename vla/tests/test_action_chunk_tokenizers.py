@@ -4,7 +4,7 @@ Run from the repository root:
   pixi run --frozen python -m pytest -q vla/tests/test_action_chunk_tokenizers.py
 The two tests against the official FAST code need `transformers` and the files of Hugging Face
 `physical-intelligence/fast`. They run in the openpi environment and skip elsewhere:
-  /data/dust/group/it/crystalsfirst/aytac/openpi/venv/bin/python -m pytest -q vla/tests/test_action_chunk_tokenizers.py
+  $IMV_DATA/openpi/venv/bin/python -m pytest -q vla/tests/test_action_chunk_tokenizers.py
 """
 
 import os
@@ -17,7 +17,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from vla_lab import action_chunk_tokenizers as act  # noqa: E402
 
-FAST_DIR = Path(os.environ.get("FAST_TOKENIZER_DIR", "/data/dust/group/it/crystalsfirst/aytac/openpi/hf_fast"))
+IMV_DATA = Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser()
+FAST_DIR = Path(os.environ.get("FAST_TOKENIZER_DIR", IMV_DATA / "openpi" / "hf_fast"))
 
 
 def smooth_chunks(n=64, horizon=10, dim=7, seed=0):

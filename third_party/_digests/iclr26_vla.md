@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: a vision-language-action model (VLA) is a robot policy.
+A vision-language-action model (VLA) is a robot policy.
 Its base is a model that learned from web images and text.
 The post is one researcher's map of the VLA papers that authors sent to ICLR 2026.
 It sorts the papers into 9 trends. It tells you how to read their benchmark numbers.
@@ -18,7 +18,8 @@ This digest reads the guide. Then it goes into four halls and measures.
 | Local copy | `third_party/_web/iclr26_vla/post.md` (5,976 words) and `post.html`. The text belongs to the author. The copy is not in git. | `wc -w` |
 | Code that the post links | One repository: <https://github.com/Physical-Intelligence/openpi> | post, Gap |
 | openpi clone | [`third_party/openpi`](../openpi): a real directory, registered as a git submodule. Commit `215abfb`, Apache-2.0. | `git rev-parse HEAD`, `LICENSE`, `.gitmodules` |
-| Back-link | `/data/dust/group/it/crystalsfirst/aytac/openpi/repo` is a link to `third_party/openpi`. The Slurm script reads the code through it. | `ls -ld` |
+| Back-link | `$IMV_DATA/openpi/repo` is a link to `third_party/openpi`. The Slurm script reads the code through it. | `ls -ld` |
+| `$IMV_DATA` | The folder for large data outside the repository. [`tools/env.sh`](../../tools/env.sh) sets it. Default `~/imv_data`. | `tools/env.sh` |
 | Papers and sources that the post names | 58: 26 ICLR 2026 submissions and 32 other sources. 48 have public code. 10 have none. | [Papers and code](#papers-and-code) |
 | Ours | 5 lessons in [`vla/`](../../vla/README.md): code, tests, figures and 5 Slurm scripts | [How this repository uses it](#how-this-repository-uses-it) |
 | Tests | Lessons A to C: 71 passed and 2 skipped in the pixi environment, 30 passed in the openpi environment. Real frames: 26 passed in the openpi environment. openpi's own tests: 58 passed with FFmpeg. Its short training test is not stable here. | [Verification](#verification) |
@@ -139,7 +140,7 @@ Findings in the source (ours, from the local copy):
 
 ## Papers and code
 
-Plain words: the post names 58 papers, benchmarks and datasets. For each one we looked for public code and read its license.
+The post names 58 papers, benchmarks and datasets. For each one we looked for public code and read its license.
 
 | Group | Rows | With public code | No code found | Not checked |
 |---|---:|---:|---:|---:|
@@ -245,7 +246,7 @@ Read the tables with these rules:
 
 ## How this repository uses it
 
-Plain words: we cannot train a 7B model here. But four claims of the post are small enough to test.
+We cannot train a 7B model here. But four claims of the post are small enough to test.
 
 | Lesson | Question | Section of the post | Code (ours) | Tests | Run |
 |---|---|---|---|---|---|
@@ -256,21 +257,22 @@ Plain words: we cannot train a 7B model here. But four claims of the post are sm
 | D, part 2 | What does `pi05_droid` predict on real robot frames? | Gap | [`open_loop_eval.py`](../../vla/vla_lab/open_loop_eval.py), [`openpi_real_frames.py`](../../vla/tools/openpi_real_frames.py) | 26 | A100, job 26016177 |
 | E | Does the official pi0.5 checkpoint reach its published LIBERO rate here? | Guide | [`libero_eval_client.py`](../../vla/tools/libero_eval_client.py), [`libero_eval_report.py`](../../vla/tools/libero_eval_report.py) | 37 | A100, jobs 26016086 and 26016088 to 26016090 |
 
-Run lessons A, B and C with one command. Run lesson D and its part 2 with the second command. Run lesson E with the third command.
+Run lessons A, B and C with one command. Run lesson D and its part 2 with the second command. Run lesson E with the third command. Run the commands from the repository root.
 
 ```bash
-cd repository root
-sbatch slurms/vla_iclr26_lessons.sh
-sbatch slurms/vla_openpi_check.sh
-sbatch --array=0-3 slurms/vla_libero_eval.sh
+tools/submit.sh slurms/vla_iclr26_lessons.sh
+tools/submit.sh slurms/vla_openpi_check.sh
+tools/submit.sh --array=0-3 slurms/vla_libero_eval.sh
 ```
 
-Each lesson follows the same loop: plain words, analogy, do, observe, teach back.
+Plain `sbatch` works too with your own options, for example `sbatch -p gpu --gres=gpu:1 slurms/vla_openpi_check.sh`.
+
+Each lesson follows the same loop: explanation, analogy, do, observe, teach back.
 All numbers below are ours, from the JSON files in [`vla/figures/iclr26/`](../../vla/figures/iclr26/), measured on 2026-11-28.
 
 ### Lesson A: a success rate is a count, and a count has an error bar
 
-Plain words: "98 % on LIBERO" means 490 successes in 500 trials.
+"98 % on LIBERO" means 490 successes in 500 trials.
 With 500 trials, the true rate can be between 96.4 % and 98.9 %.
 Thus 99 % against 98 % is no evidence that one policy is better.
 
@@ -396,7 +398,7 @@ Trials inside one task are alike, so the true interval is wider than ours.
 
 ### Lesson B: three ways to write one second of robot motion as integers
 
-Plain words: a VLA that speaks in tokens must write an action chunk as integers.
+A VLA that speaks in tokens must write an action chunk as integers.
 One integer for each value is long: 10 steps x 7 dimensions = 70 tokens.
 Neighbouring actions are almost equal. So a tokenizer can describe the chunk as a smooth curve and store the curve.
 
@@ -430,7 +432,7 @@ Episodes 0 to 80 train the byte-pair merges and the control-point bounds. Episod
 A chunk of 10 steps gives 1085 training chunks and 273 test chunks.
 Normalization: the 1st and 99th percentile of each dimension map to -1 and 1 (FAST Sec. V-B). The clip to that range is ours.
 
-Do: `sbatch --export=ALL,LESSONS=B slurms/vla_iclr26_lessons.sh` (CPU work; the script still asks for a GPU node).
+Do: `tools/submit.sh --export=ALL,LESSONS=B slurms/vla_iclr26_lessons.sh` (CPU work; the script still asks for a GPU node).
 
 Observe:
 
@@ -515,7 +517,7 @@ The papers claim better policies, and this lesson does not test that claim.
 
 ### Lesson C: fill a chunk in a few parallel passes, or token by token
 
-Plain words: an autoregressive decoder writes 32 tokens in 32 forward passes.
+An autoregressive decoder writes 32 tokens in 32 forward passes.
 A masked diffusion decoder starts with 32 `[MASK]` tokens. Each pass predicts all of them and keeps some.
 The catch: tokens that the decoder fixes in the same pass cannot see each other. If they depend on each other, they can disagree.
 
@@ -548,7 +550,7 @@ Ours: the toy task, the small model and the validity test. Not implemented: the 
 | Evaluation | 1024 goals for each seed. A chunk is valid if every token is within 1 bin of a possible chunk. |
 | Order rules for the masked decoder | "Surest tokens first" (the paper's rule) and random order. Both use the cosine schedule of the paper. |
 
-Do: `sbatch --export=ALL,LESSONS=C slurms/vla_iclr26_lessons.sh`.
+Do: `tools/submit.sh --export=ALL,LESSONS=C slurms/vla_iclr26_lessons.sh`.
 
 Observe:
 
@@ -619,7 +621,7 @@ Does longer training remove the plateau? No. We trained with 20,000 steps in pla
 | The other decoders gain less than 1 point (3 seeds). | AR: 98.2 to 98.8 %. Random order with 12 passes: 98.1 to 98.9 %. |
 | Longer training costs time. | 159 to 180 s for each model with 20,000 steps, on an A100. 12,000 steps took about 100 s. |
 
-Do: `sbatch --export=ALL,LESSONS=C,STEPS=20000,SEEDS=1,TAG=tune20k slurms/vla_iclr26_lessons.sh` (job 26015965, 6 min 20 s).
+Do: `tools/submit.sh --export=ALL,LESSONS=C,STEPS=20000,SEEDS=1,TAG=tune20k slurms/vla_iclr26_lessons.sh` (job 26015965, 6 min 20 s).
 The run with 3 seeds adds `SEEDS=3,TAG=tune20k_3seeds` (job 26015966, 17 min 25 s).
 So the plateau comes from the order rule on this task. It does not come from a short training run.
 
@@ -633,7 +635,7 @@ We did not test why the plateau exists: the reason above is still a guess.
 
 ### Lesson D: openpi on a Slurm GPU
 
-Plain words: openpi is the public code of the pi0 model family.
+openpi is the public code of the pi0 model family.
 Two of its checkpoints solve the same robot setup (DROID) in the two ways that the post compares.
 `pi05_droid` denoises a continuous action chunk with flow matching.
 `pi0_fast_droid` writes FAST action tokens one by one.
@@ -657,7 +659,7 @@ Paths in the next table are relative to `third_party/openpi/`.
 | Stated needs | Inference: more than 8 GB of GPU memory. LoRA fine-tuning: more than 22.5 GB. Full fine-tuning: more than 70 GB. | `README.md:26-30`, not checked beyond inference |
 | Stated system | Tested with Ubuntu 22.04 only | `README.md:32` |
 
-What we installed (all below `/data/dust/group/it/crystalsfirst/aytac/openpi/`):
+What we installed (all below `$IMV_DATA/openpi/`):
 
 | Item | Value | Source |
 |---|---|---|
@@ -670,12 +672,12 @@ What we installed (all below `/data/dust/group/it/crystalsfirst/aytac/openpi/`):
 | DROID sample | `droid_sample/`: 40 episodes of `cadene/droid_1.0.1`, 133 files, 95.5 MB, checksum of each file checked | `droid_sample/_fetch_manifest.json` |
 | Download tools (ours) | `vla/tools/openpi_fetch_ffmpeg.py` and `vla/tools/openpi_real_frames.py --fetch` | files |
 
-Do: `sbatch slurms/vla_openpi_check.sh`. The header of that script has the install commands.
+Do: `tools/submit.sh slurms/vla_openpi_check.sh`. The header of that script has the install commands.
 The script has three switches: `RUN_TESTS`, `RUN_CHECK` and `RUN_REAL`. Each is 1 by default.
 
 Observe 1, openpi's own tests. The first job had no FFmpeg libraries. The second job has them.
 
-| Test run | Job 26014788, no FFmpeg (`max-wng047`, A100) | Job 26016179, FFmpeg 7 (`max-wng056`, A100) |
+| Test run | Job 26014788, no FFmpeg (A100 node) | Job 26016179, FFmpeg 7 (A100 node) |
 |---|---|---|
 | `src` and `packages`, without the tests marked `manual`: 61 collected, 3 deselected | 57 passed, 1 failed in 290.72 s | 58 passed in 238.43 s |
 | `scripts` (`train_test.py`, a short debug training on the CPU) | 1 passed in 105.42 s | Aborted. The test is not stable here: see below. |
@@ -746,7 +748,7 @@ It is not a clean comparison: the two models differ in size, chunk length and tr
 Two findings in the openpi README (ours):
 
 - The inference example says "here our π0-FAST-DROID model", but its code loads `pi05_droid` (`README.md:91-97`).
-- openpi says that it supports Ubuntu 22.04 only. It ran here on a Maxwell node. The login node reports Red Hat Enterprise Linux 9.8.
+- openpi says that it supports Ubuntu 22.04 only. It ran here on a node of our cluster. The login node reports Red Hat Enterprise Linux 9.8.
 
 Teach-back question: "The images were random noise. What does this run prove, and what not?"
 Gap check: it proves that the code, the weights and the GPU work together, and it gives the speed.
@@ -754,7 +756,7 @@ It proves nothing about the quality of the actions. Part 2 gives the policy real
 
 ### Lesson D, part 2: pi05_droid on real robot frames
 
-Plain words: a DROID episode stores what the cameras saw and what the human operator did.
+A DROID episode stores what the cameras saw and what the human operator did.
 We give one stored frame to `pi05_droid`. It predicts the next 15 actions.
 We compare them with the 15 actions that the operator sent. The robot does not move.
 This is open-loop prediction. Its result is an error, not a success rate.
@@ -788,7 +790,7 @@ flowchart LR
 | Interval | 95 % bootstrap interval over the 40 episodes, 10,000 resamples | `vla/vla_lab/open_loop_eval.py` |
 | Speed | 82.3 ms for each call, the mean of 1279 calls | lesson D JSON |
 
-Paths in this table that start with `droid_sample/` are below `/data/dust/group/it/crystalsfirst/aytac/openpi/`.
+Paths in this table that start with `droid_sample/` are below `$IMV_DATA/openpi/`.
 
 Two traps in the data (ours):
 
@@ -810,7 +812,7 @@ The controls give the number a scale:
 The first two controls use the same start noise as the real input. So only the input differs.
 The baseline "repeat the last recorded action" reads an action of the operator. The policy never sees that action.
 
-Do: `sbatch --export=ALL,RUN_TESTS=0,RUN_CHECK=0 slurms/vla_openpi_check.sh` (job 26016177, node `max-wng051`, A100 with 40 GB, 2 min 39 s).
+Do: `tools/submit.sh --export=ALL,RUN_TESTS=0,RUN_CHECK=0 slurms/vla_openpi_check.sh` (job 26016177, an A100 node with 40 GB, 2 min 39 s).
 
 Observe:
 
@@ -919,8 +921,8 @@ We did not run `pi0_fast_droid` on these frames. We have no DROID frames that th
 
 ### Lesson E: pi0.5 on LIBERO, measured with error bars
 
-Plain words: lessons A to D ran no real benchmark. Lesson E runs the official checkpoint `pi05_libero` on the 4 LIBERO task suites.
-Full lesson: [`vla/libero_eval/README.md`](../../vla/libero_eval/README.md). Do: `sbatch --array=0-3 slurms/vla_libero_eval.sh`.
+Lessons A to D ran no real benchmark. Lesson E runs the official checkpoint `pi05_libero` on the 4 LIBERO task suites.
+Full lesson: [`vla/libero_eval/README.md`](../../vla/libero_eval/README.md). Do: `tools/submit.sh --array=0-3 slurms/vla_libero_eval.sh`.
 A run is not deterministic: the renderer changes a few pixel values. Training path verified with 1,000 LoRA steps (job 26018133): no trained policy.
 
 | Run (2,000 trials, A100 nodes) | Successes | Rate (95 % Wilson interval) | Against the published 96.85 % |
@@ -962,50 +964,52 @@ The openpi README gives rates, not counts. The comparison assumes 500 trials for
 | Re-masking in lesson C (arXiv 2508.20072, Sec. 3.5) | Not implemented. |
 | The reason for the plateau of "surest tokens first" | A guess only. Longer training does not remove the plateau. No other experiment. |
 | Lesson C with more than 20,000 steps, or with more than 3 seeds | Not run. |
-| The full lessons A to C on `hpcgwgpu` | Not run. A smoke run of lesson C with 300 steps passed there (job 26015967). |
+| The full lessons A to C on an H200 node | Not run. A smoke run of lesson C with 300 steps passed on an H200 node (job 26015967). |
 | Clustered trials in lesson A | The formulas assume independent trials. |
 | media-memory ingest of the 4 figures | Not run. The data directory `~/media-memory` does not exist on this machine. |
 
 ## Verification
 
+The commands with `$IMV_DATA` need `source tools/env.sh` first.
+
 | Check | Command (from the repository root) | Result on 2026-11-28 |
 |---|---|---|
 | Tests of lessons A to C and of the RT tokens | `pixi run --frozen python -m pytest -q -p no:cacheprovider vla/tests/test_benchmark_stats.py vla/tests/test_action_chunk_tokenizers.py vla/tests/test_discrete_diffusion.py vla/tests/test_rt_action_tokens.py` | 71 passed, 2 skipped (login node and job 26014806) |
 | The 2 skipped tests | They need `transformers`: the comparison with the official FAST code. | They pass in the openpi environment (next row). |
-| Tokenizer tests with the official FAST code | `/data/dust/group/it/crystalsfirst/aytac/openpi/venv/bin/python -m pytest -q -p no:cacheprovider vla/tests/test_action_chunk_tokenizers.py` | 30 passed (login node and job 26014806) |
+| Tokenizer tests with the official FAST code | `$IMV_DATA/openpi/venv/bin/python -m pytest -q -p no:cacheprovider vla/tests/test_action_chunk_tokenizers.py` | 30 passed (login node and job 26014806) |
 | Tests of lesson D, part 2, without data | `pixi run --frozen python -m pytest -q -p no:cacheprovider vla/tests/test_open_loop_eval.py vla/tests/test_openpi_real_frames.py` | 22 passed, 4 skipped (login node). The 4 need the openpi environment. |
-| The same tests with the DROID sample and the FFmpeg directory | `/data/dust/group/it/crystalsfirst/aytac/openpi/venv/bin/python -m pytest -q -p no:cacheprovider vla/tests/test_open_loop_eval.py vla/tests/test_openpi_real_frames.py` | 26 passed (login node) |
+| The same tests with the DROID sample and the FFmpeg directory | `$IMV_DATA/openpi/venv/bin/python -m pytest -q -p no:cacheprovider vla/tests/test_open_loop_eval.py vla/tests/test_openpi_real_frames.py` | 26 passed (login node) |
 | All tests in `vla/tests` | `pixi run --frozen python -m pytest -q -p no:cacheprovider vla/tests` | 147 passed, 6 skipped. The count includes 2 test files that do not belong to this digest. |
-| Lessons A, B, C | `sbatch slurms/vla_iclr26_lessons.sh` | Job 26014806, `max-wng043`, A100, COMPLETED in 11 min 25 s |
-| Lesson D, first run | `sbatch slurms/vla_openpi_check.sh` | Job 26014788, `max-wng047`, A100, COMPLETED in 7 min 45 s |
-| openpi's tests with FFmpeg | `sbatch --export=ALL,RUN_CHECK=0,RUN_REAL=0 slurms/vla_openpi_check.sh` | Job 26016179, `max-wng056`, A100: 58 passed. The training test aborted. Job time 5 min 43 s. |
-| The same command on a node with 4 GPUs | `sbatch --partition=hpcgwgpu --export=ALL,RUN_CHECK=0,RUN_REAL=0 slurms/vla_openpi_check.sh` | Job 26016408, `max-hpcgwg001`, H200: 57 passed, 1 failed (`test_with_fake_dataset`). The training test aborted. |
-| Lesson D, part 2 | `sbatch --export=ALL,RUN_TESTS=0,RUN_CHECK=0 slurms/vla_openpi_check.sh` | Job 26016177, `max-wng051`, A100, COMPLETED in 2 min 39 s |
-| The full script with its defaults, on one GPU of an H200 node | `sbatch --partition=hpcgwgpu --export=ALL,TEST_TIMEOUT=600,CUDA_VISIBLE_DEVICES=0 slurms/vla_openpi_check.sh` | Job 26016704, `max-hpcgwg003`, COMPLETED in 5 min 0 s: 58 passed. The training test aborted. Joint error on real frames: 0.1194 (A100: 0.1193). |
+| Lessons A, B, C | `tools/submit.sh slurms/vla_iclr26_lessons.sh` | Job 26014806, A100 node, COMPLETED in 11 min 25 s |
+| Lesson D, first run | `tools/submit.sh slurms/vla_openpi_check.sh` | Job 26014788, A100 node, COMPLETED in 7 min 45 s |
+| openpi's tests with FFmpeg | `tools/submit.sh --export=ALL,RUN_CHECK=0,RUN_REAL=0 slurms/vla_openpi_check.sh` | Job 26016179, A100 node: 58 passed. The training test aborted. Job time 5 min 43 s. |
+| The same command on an H200 node with 4 GPUs | `tools/submit.sh --export=ALL,RUN_CHECK=0,RUN_REAL=0 slurms/vla_openpi_check.sh` | Job 26016408, H200: 57 passed, 1 failed (`test_with_fake_dataset`). The training test aborted. |
+| Lesson D, part 2 | `tools/submit.sh --export=ALL,RUN_TESTS=0,RUN_CHECK=0 slurms/vla_openpi_check.sh` | Job 26016177, A100 node, COMPLETED in 2 min 39 s |
+| The full script with its defaults, on one GPU of an H200 node | `tools/submit.sh --export=ALL,TEST_TIMEOUT=600,CUDA_VISIBLE_DEVICES=0 slurms/vla_openpi_check.sh` | Job 26016704, COMPLETED in 5 min 0 s: 58 passed. The training test aborted. Joint error on real frames: 0.1194 (A100: 0.1193). |
 | Result files after that job | We put the files of the A100 jobs back, so each number in this digest keeps its job. | `vla/figures/iclr26/lesson_d_openpi.json` is from job 26014788, `lesson_d_real_frames.json` from job 26016177. |
-| The script after its last change (timeout and cleanup of the pytest files) | `sbatch --partition=hpcgwgpu --export=ALL,RUN_CHECK=0,RUN_REAL=0,TEST_TIMEOUT=300,CUDA_VISIBLE_DEVICES=0 slurms/vla_openpi_check.sh` | Job 26016804, `max-hpcgwg003`, COMPLETED in 3 min 9 s: 58 passed. The training test aborted. No pytest directory stays in `work/`. |
+| The script after its last change (timeout and cleanup of the pytest files) | `tools/submit.sh --export=ALL,RUN_CHECK=0,RUN_REAL=0,TEST_TIMEOUT=300,CUDA_VISIBLE_DEVICES=0 slurms/vla_openpi_check.sh` | Job 26016804, the same H200 node, COMPLETED in 3 min 9 s: 58 passed. The training test aborted. No pytest directory stays in `work/`. |
 | FFmpeg directory | `python3 -I vla/tools/openpi_fetch_ffmpeg.py --check` | `complete`, exit status 0 |
-| Tuning run of lesson C (6000 steps, 1 seed) | `sbatch --export=ALL,LESSONS=C,STEPS=6000,SEEDS=1,TAG=tune6k slurms/vla_iclr26_lessons.sh` | Job 26014743, COMPLETED in 2 min 19 s. Its tagged output files are not on disk any more. The job log has its numbers. |
-| Lesson C with 20,000 steps, 1 seed | `sbatch --export=ALL,LESSONS=C,STEPS=20000,SEEDS=1,TAG=tune20k slurms/vla_iclr26_lessons.sh` | Job 26015965, `max-wng043`, A100, COMPLETED in 6 min 20 s |
-| Lesson C with 20,000 steps, 3 seeds | `sbatch --export=ALL,LESSONS=C,STEPS=20000,SEEDS=3,TAG=tune20k_3seeds slurms/vla_iclr26_lessons.sh` | Job 26015966, `max-wng047`, A100, COMPLETED in 17 min 25 s |
-| The first try of that run, on `hpcgwgpu` | The command of the row above with `--partition=hpcgwgpu` and 1 seed | Job 26014744, FAILED after 4 s: pixi 0.56.0 cannot read `pixi.lock` version 7. |
-| Which pixi each partition has | Two probe jobs: 26015903 on `max-hpcgwg001`, 26015904 on `max-wng043` | `/software/pixi/bin/pixi` is 0.56.0 on `hpcgwgpu` and 0.83.0 on `maxgpu`. `/software` is a different file system on each. |
-| The lessons script on `hpcgwgpu`, with the pixi copy in the group directory | `sbatch --partition=hpcgwgpu --export=ALL,LESSONS=C,STEPS=300,SEEDS=1,TAG=smoke_hpcgw slurms/vla_iclr26_lessons.sh` | Job 26015967, H200, COMPLETED in 41 s. It used pixi 0.83.0. |
-| The lessons script on `hpcgwgpu`, with no pixi that reads the lock file | The same command with `PIXI_FALLBACK=/nonexistent/pixi` | Job 26015968, FAILED after 4 s with exit code 3 and a list of what it tried |
+| Tuning run of lesson C (6000 steps, 1 seed) | `tools/submit.sh --export=ALL,LESSONS=C,STEPS=6000,SEEDS=1,TAG=tune6k slurms/vla_iclr26_lessons.sh` | Job 26014743, COMPLETED in 2 min 19 s. Its tagged output files are not on disk any more. The job log has its numbers. |
+| Lesson C with 20,000 steps, 1 seed | `tools/submit.sh --export=ALL,LESSONS=C,STEPS=20000,SEEDS=1,TAG=tune20k slurms/vla_iclr26_lessons.sh` | Job 26015965, A100 node, COMPLETED in 6 min 20 s |
+| Lesson C with 20,000 steps, 3 seeds | `tools/submit.sh --export=ALL,LESSONS=C,STEPS=20000,SEEDS=3,TAG=tune20k_3seeds slurms/vla_iclr26_lessons.sh` | Job 26015966, A100 node, COMPLETED in 17 min 25 s |
+| The first try of that run, on an H200 node | The command of the row above, with 1 seed | Job 26014744, FAILED after 4 s: the pixi 0.56.0 of that node cannot read `pixi.lock` version 7. |
+| Which pixi each node class has | Two probe jobs: 26015903 on an H200 node, 26015904 on an A100 node | The site pixi is 0.56.0 on the H200 node and 0.83.0 on the A100 node. The two nodes mount different software file systems. |
+| The lessons script on an H200 node, with the pixi copy in `$IMV_DATA` | `tools/submit.sh --export=ALL,LESSONS=C,STEPS=300,SEEDS=1,TAG=smoke_hpcgw slurms/vla_iclr26_lessons.sh` | Job 26015967, H200, COMPLETED in 41 s. It used pixi 0.83.0. |
+| The lessons script on an H200 node, with no pixi that reads the lock file | The same command with `PIXI_FALLBACK=/nonexistent/pixi` | Job 26015968, FAILED after 4 s with exit code 3 and a list of what it tried |
 | Paper tables | `python3 -I third_party/_web/iclr26_vla/build/recheck_arxiv.py third_party/_web/iclr26_vla` and `recheck_repos.py` with the argument `third_party/_web/iclr26_vla/papers` | 57 of 57 arXiv ids, 48 of 48 pages, 40 license files |
 
-Job logs: `logs/vla_iclr26_lessons_26014806.out` and `vla_openpi_check_26014788.out`.
-Logs of the second run, in the same directory: `vla_iclr26_lessons_26015965.out`, `vla_openpi_check_26016177.out` and `vla_openpi_check_26016179.out`.
-openpi test logs: `/data/dust/group/it/crystalsfirst/aytac/openpi/logs/pytest_26014788_src.log` and `pytest_26014788_scripts.log`.
+Job logs: the logs of Slurm jobs 26014806 and 26014788.
+Logs of the second run: the logs of Slurm jobs 26015965, 26016177 and 26016179.
+openpi test logs: `$IMV_DATA/openpi/logs/pytest_26014788_src.log` and `pytest_26014788_scripts.log`.
 With FFmpeg: `pytest_26016179_src.log` and `pytest_26016179_scripts.log` in the same directory.
 
-Why job 26014744 failed, in plain words: `module load maxwell pixi` only puts `/software/pixi/bin` first in `PATH`.
-On `hpcgwgpu`, that directory has an older pixi. The module was not missing.
+Why job 26014744 failed: the pixi module of the site only puts its own directory first in `PATH`.
+On the H200 node, that directory has an older pixi. The module was not missing.
 `slurms/vla_iclr26_lessons.sh` now tests each pixi that it finds and takes the first one that reads the lock file.
 
 | pixi binary | Version | Reads `pixi.lock` version 7 | Source |
 |---|---|---|---|
-| `/software/pixi/bin/pixi` on `maxgpu` and on the login node | 0.83.0 | yes | job 26015904 |
-| `/software/pixi/bin/pixi` on `hpcgwgpu` | 0.56.0 | no | job 26015903 |
+| The site pixi on the A100 node and on the login node | 0.83.0 | yes | job 26015904 |
+| The site pixi on the H200 node | 0.56.0 | no | job 26015903 |
 | `~/.pixi/bin/pixi`, the first pixi in `PATH` without the module | 0.63.2 | no | jobs 26015903 and 26015904, login node |
-| `/data/dust/group/it/crystalsfirst/aytac/pixi/0.83.0/bin/pixi`, our copy of the first row | 0.83.0 | yes, on both partitions | job 26015967 |
+| `$IMV_DATA/pixi/0.83.0/bin/pixi`, our copy of the first row | 0.83.0 | yes, on both node classes | job 26015967 |

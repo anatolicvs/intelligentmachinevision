@@ -3,7 +3,7 @@
 
 Concepts taught (connecting ``imitation_learning/``, ``third_party/urdf2vla``, and
 ``sim/research_notes/03_vla_and_robot_foundation_models.md``):
-  1. **GPU-First Maxwell Execution:** Automatically runs CUDA kernel preflight
+  1. **GPU-First Execution:** Automatically runs CUDA kernel preflight
      (rejecting V100 ``sm_70`` safely on login nodes, accelerating on A100/L40S/H100/H200).
   2. **Two Modern VLA Action Heads Side-by-Side:**
        - **FlowMatchingVLA** (GR00T N1.7 / pi0 / SmolVLA rectified-flow DiT velocity
@@ -16,9 +16,9 @@ Concepts taught (connecting ``imitation_learning/``, ``third_party/urdf2vla``, a
      window) alongside the **hold_tail-padded** Flow-Matching & ACT policies, then runs
      ``urdf2vla``'s offline ``release_check`` on all three checkpoints!
 
-Run on CPU/login node or Maxwell GPU (`A100|L40S|H100|H200`):
+Run on CPU/login node or GPU node (`A100|L40S|H100|H200`):
     third_party/mujoco_playground/.venv/bin/python vla/tutorials/05_train_vla_flow_matching_vs_act.py --test
-    sbatch --export=ALL,ENGINE=vla_lab,EPOCHS=60 slurms/vla_train_groot.sh
+    tools/submit.sh --export=ALL,ENGINE=vla_lab,EPOCHS=60 slurms/vla_train_groot.sh
 """
 
 from __future__ import annotations

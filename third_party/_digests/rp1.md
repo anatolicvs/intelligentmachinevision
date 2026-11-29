@@ -2,13 +2,13 @@
 
 ## Overview
 
-Plain words: RP1 is a humanoid robot, 1.35 m tall, about 39 kg, with 24 to 42 driven joints.
+RP1 is a humanoid robot, 1.35 m tall, about 39 kg, with 24 to 42 driven joints.
 RoboParty publishes all of it: the mechanical drawings, the boards and the motor modules.
 It also publishes the robot models, the training code and the robot code.
 The repository `Roboparty/RP1` holds no code. It is a table of contents: its tables link 16 other repositories.
 
 We have no RP1. Thus the question for this repository is: which parts run on a cluster without the robot?
-Three parts do, and we ran them on DESY Maxwell on 2026-11-29:
+Three parts do, and we ran them on our Slurm cluster on 2026-11-29:
 
 1. The robot model loads in MuJoCo. All 8 model files pass our checks.
 2. RoboParty ships trained walking policies as ONNX files. Six of them walk in plain MuJoCo: 0 falls in 240 episodes.
@@ -32,9 +32,11 @@ We cannot drive the car, but we can test the driver and the school in a simulato
 
 Citation keys:
 `H:` = `third_party/RP1/`. `D:` = `third_party/rp1_description/`.
-`C:` = `/data/dust/group/it/crystalsfirst/aytac/rp1/clones/`. `I:` = `C:roboparty_inference/`. `L:` = `C:robolab/robolab/`. `T:` = `C:roboparty_train/`.
+`C:` = `$IMV_DATA/rp1/clones/`. `I:` = `C:roboparty_inference/`. `L:` = `C:robolab/robolab/`. `T:` = `C:roboparty_train/`.
+`$IMV_DATA` = the folder for large data outside the repository ([`tools/env.sh`](../../tools/env.sh), default `~/imv_data`).
+`$IMV_LOGS` = the log folder of [`tools/submit.sh`](../../tools/submit.sh), default `logs/`.
 `P:` = the product page, read with defuddle on 2026-11-29. The page is in Chinese; the English terms are ours.
-`API` = `gh api repos/Roboparty/NAME` on 2026-11-28. `[audit]` = Slurm 26017571. `[train]` = Slurm 26017044.
+`API` = `gh api repos/Roboparty/NAME` on 2026-11-28. `[audit]` = Slurm 26017571. `[train]` = Slurm 26017044. `[full]` = Slurm 26017925.
 
 What runs in this repository, and what does not:
 
@@ -43,7 +45,7 @@ What runs in this repository, and what does not:
 | Model files in MuJoCo 4.0.1 | Runs. 8 of 8 files load and pass the checks. | `integrations/rp1/audit_models.py`, `[audit]` |
 | Shipped ONNX policies in plain MuJoCo | Runs. 6 velocity policies, 0 falls in 240 episodes. | `integrations/rp1/eval_policy.py`, `[audit]` |
 | Model in MuJoCo Warp | Runs. 4,096 worlds, 656,485 world steps per second on one A100. | `integrations/rp1/mjwarp_check.py`, `[audit]` |
-| Upstream training, task `RP1-Flat` | Runs without a container, after one change of the install command. | `slurms/rp1_train.sh`, `[train]` |
+| Upstream training, task `RP1-Flat` | Runs without a container, after one change of the install command. The full run of 9,001 iterations gives a policy that tracks like the shipped one. | `slurms/rp1_train.sh`, `[train]`, `[full]` |
 | ONNX export of our checkpoint, then our evaluation | Runs. 0 falls in 20 episodes. The policy does not track the command yet. | `[train]` |
 | Isaac Sim (PhysX) path of the training | Not tried. Its 24 `isaacsim` wheels carry only the tag `manylinux_2_35`. | `T:uv.lock` |
 | Deploy code on a robot computer | Not built. It needs ROS 2, CAN-FD motors and an IMU. | `C:roboparty_deploy/README.md:4`, `I:robots/rp1/robot.yaml:1-17` |
@@ -189,7 +191,7 @@ Findings of the inventory:
 
 ## The robot model
 
-Plain words: a model file tells the simulator the shape, the mass and the motors of each body part.
+A model file tells the simulator the shape, the mass and the motors of each body part.
 A wrong value there gives a policy that works in simulation and fails on the robot. Thus we check the files first.
 
 All numbers: `[audit]`, `integrations/rp1/results/model_audit.json`, MuJoCo 4.0.1, one core of an AMD EPYC 75F3.
@@ -262,7 +264,7 @@ Findings of the audit:
 
 ## The shipped policies
 
-Plain words: a policy file is a function. 243 numbers go in, 24 numbers come out, 50 times each second.
+A policy file is a function. 243 numbers go in, 24 numbers come out, 50 times each second.
 The robot code must build the 243 numbers in the exact order of the training.
 RoboParty ships no simulator script that does this. Our runner does it from the deploy config.
 
@@ -303,21 +305,21 @@ Errors: |mean speed - command| over the last 8 s, mean over the episodes.
 
 ![The recording in the Rerun web Viewer: the URDF model at the end of a 12 s walk, the path, the speed and the torque ratio.](../../integrations/rp1/figures/rp1_rerun_viewer.png)
 
-The recording is `/data/dust/group/it/crystalsfirst/aytac/rp1/recordings/rp1_24dof_walk.rrd` (39 MB).
+The recording is `$IMV_DATA/rp1/recordings/rp1_24dof_walk.rrd` (39 MB).
 The command to view it is in the [integration README](../../integrations/rp1/README.md#quickstart).
 
 ## Training on this cluster
 
-Plain words: the training code is an extension of Isaac Lab. Isaac Lab once needed Isaac Sim, and Isaac Sim needs glibc 2.35.
+The training code is an extension of Isaac Lab. Isaac Lab once needed Isaac Sim, and Isaac Sim needs glibc 2.35.
 Isaac Lab 3.0.0 has a second physics engine, Newton with the MuJoCo Warp solver. `roboparty_train` uses it by default.
 That path needs no Isaac Sim. So the question was: does it install on glibc 2.34?
 
 | Step | Command | Result here | Evidence |
 |---|---|---|---|
-| 1 | `uv sync --locked` (upstream) | Stops. `omniverseclient` 2.74.0 has only a `manylinux_2_35` wheel. | `logs/rp1_isaaclab_native_probe.log` |
+| 1 | `uv sync --locked` (upstream) | Stops. `omniverseclient` 2.74.0 has only a `manylinux_2_35` wheel. | `$IMV_LOGS/rp1_isaaclab_native_probe.log` |
 | 2 | The same, without `omniverseclient` and `ovstage` | Stops at `usd-optimize` 1.3.1, same reason. | same log |
 | 3 | The same, without the three packages | Installs 200 packages, 13 GB. | same log |
-| 4 | `isaaclab list_envs --keyword RP` | 17 tasks, 8 of them `RP1-`. | our run on `max-wng012` |
+| 4 | `isaaclab list_envs --keyword RP` | 17 tasks, 8 of them `RP1-`. | our run on `node-6360` |
 | 5 | `train.py --task=RP1-Flat`, 1,024 worlds, 20 iterations | Exit 0, 63 s of training. | Slurm 26016936 |
 | 6 | `slurms/rp1_train.sh`: 4,096 worlds, 600 iterations, export | Exit 0. The reward rises. | `[train]` |
 
@@ -332,7 +334,7 @@ The three options that we had to judge, and the one that we found:
 
 Sources for the table: `T:README.md:32`, `94-99`, `157`; `T:uv.lock`; `L:tasks/direct/base/rp1_env_cfg.py:43-213`;
 `L:assets/robots/roboparty_actuators.py:83-89`; `L:tasks/direct/base/agents/rp1_agent_cfg.py:54-59`;
-[`mujoco_playground.md`](mujoco_playground.md); `ls isaac-sim/singularity/`, `ls /data/dust/user/oezkanay/containers/`.
+[`mujoco_playground.md`](mujoco_playground.md); `ls isaac-sim/singularity/`, `ls ~/containers/`.
 
 Verdict: option (a2) is the best one, and it runs. We did not build (b) or (c).
 
@@ -348,9 +350,19 @@ The proof run `[train]`: task `RP1-Flat`, 4,096 worlds, 600 iterations, seed 1, 
 
 ![Reward and episode length of the proof run.](../../integrations/rp1/figures/rp1_train_reward.png)
 
-The status is "training path verified". It is not a trained policy.
+The proof run alone is "training path verified". It is not a trained policy.
 The upstream run length is 9,001 iterations (`L:tasks/direct/base/agents/rp1_agent_cfg.py:19`).
-That is about 6 hours on one A100 at the measured 2.3 s for each iteration.
+The full run `[full]` has that length. It used 4,096 worlds, seed 1 and one A100 40 GB.
+Training took 18,913 s, 2.1 s for each iteration.
+
+| Series, full run `[full]` | Mean of the first tenth | Mean of the last tenth |
+|---|---|---|
+| Mean reward of one episode | 1.95 | 26.21 |
+| Mean episode length [steps of 20 ms] | 437 | 870 |
+| Reward term: linear velocity tracking | 0.214 | 0.687 |
+| Reward term: yaw rate tracking | 0.226 | 0.641 |
+
+![Reward, episode length and two reward terms of the full run.](../../integrations/rp1/figures/rp1_train_reward_9001.png)
 
 The same job exported the checkpoint with the upstream play script. Our runner then tested the file:
 
@@ -358,10 +370,25 @@ The same job exported the checkpoint with the upstream play script. Our runner t
 |---|---|---|---|---|
 | Ours, smoke run | 20 | 20 | no episode reached the end | Slurm 26017778 |
 | Ours, proof run | 600 | 0 | 0.180 | `[train]`, `integrations/rp1/results/train_proof_sim2sim.json` |
+| Ours, full run | 9,001 | 0 | 0.034 | `[full]`, `integrations/rp1/results/train_full_9001_sim2sim.json` |
 | Shipped `rp1_24dof/models/policy.onnx` | not stated | 0 | 0.022 | `[audit]` |
 
-This row of three is the best check of our runner. A policy with more training falls less and tracks better.
+These four rows are the best check of our runner. A policy with more training falls less and tracks better.
 If our observation order was wrong, the shipped policy would fall too.
+
+Paired test: each policy ran the same 20 seeded commands (seeds 1000 to 1019).
+The table gives the difference of the mean velocity error, with a 95 % t interval.
+Command: `pixi run --frozen -e pora python integrations/rp1/report_tables.py paired`.
+
+| Axis | Full run minus shipped policy | Full run minus proof run |
+|---|---|---|
+| Forward speed vx [m/s] | +0.012 (-0.007 to +0.031), worse in 12 of 20 | -0.146 (-0.224 to -0.067), worse in 4 of 20 |
+| Side speed vy [m/s] | +0.005 (-0.007 to +0.018), worse in 13 of 20 | -0.078 (-0.127 to -0.029), worse in 4 of 20 |
+| Yaw rate [rad/s] | +0.000 (-0.009 to +0.009), worse in 9 of 20 | -0.013 (-0.045 to +0.018), worse in 7 of 20 |
+
+Result: the full run is not distinguishable from the shipped policy on these 20 commands. It is better than the proof run in vx and vy.
+Single episodes show one difference. For a slow backward command (vx = -0.18 m/s, seed 1019) our policy stands still.
+The shipped policy walks back with an error of 0.011 m/s. We did not find the cause.
 
 ## Sim-to-real row for RP1
 
@@ -393,8 +420,8 @@ Ranked by value for this repository against effort. "Runs here" names what we ra
 | # | Option | What we gain | Evidence that it runs here | Effort | Risk | License effect |
 |---|---|---|---|---|---|---|
 | 1 | Sim-to-sim test bed: model and shipped policies in plain MuJoCo | A humanoid that walks on CPU. A second robot for our export, Rerun and ROS tools. | `[audit]`: 240 episodes, 0 falls, 67 tests. | Done | The model has no license. The policies are in a GPL repository. | Our code is ours. Do not copy or publish their files. |
-| 2 | Upstream training without a container | The full RoboParty pipeline on Maxwell. The first working Isaac Lab 3.0.0 here. | `[train]`: 600 iterations, reward -4.72 to 3.94, export. | Done for `RP1-Flat` | Three packages are absent. Other tasks can need them. | `robolab`, `rsl_rl`, Isaac Lab: BSD-3-Clause. `roboparty_train`: none. |
-| 3 | Full training run, then our evaluation against the shipped policy | A lesson for `SIM2REAL.md`: train, export, test in a second simulator, compare. | Steps 1 to 5 of `slurms/rp1_train.sh` ran, Slurm 26017778. | 1 job of about 6 h, then 2 h | Low. | Same as 2. |
+| 2 | Upstream training without a container | The full RoboParty pipeline on our cluster. The first working Isaac Lab 3.0.0 here. | `[train]`: 600 iterations, reward -4.72 to 3.94, export. `[full]`: 9,001 iterations. | Done for `RP1-Flat` | Three packages are absent. Other tasks can need them. | `robolab`, `rsl_rl`, Isaac Lab: BSD-3-Clause. `roboparty_train`: none. |
+| 3 | Full training run, then our evaluation against the shipped policy | A lesson for `SIM2REAL.md`: train, export, test in a second simulator, compare. | `[full]`: 9,001 iterations, 0 falls in 20 episodes, not distinguishable from the shipped policy. | Done for `RP1-Flat`, one training seed | Low. | Same as 2. |
 | 4 | `PartyMimic`: motion tracking for RP1 on mjlab | A tracking policy under MIT. It ships `rp1_mlp.pt`. It fits the `xmimic` lessons. | Not installed. Its lock file has no wheel that needs glibc above 2.34. | 4 to 8 h (estimate) | Its evaluator needs a patched outside repository. Some motion data needs a signed request. | MIT. The motion data has its own terms. |
 | 5 | Our own RP1 task in `mjlab-agility`, then a whole-step ONNX file with `exploy` | The observation code inside the policy file, as for Digit V3. | The model runs in MuJoCo Warp, `[audit]`. The task does not exist. | 8 to 16 h (estimate) | Reward tuning for a new robot. It repeats upstream work. | Ours. Take gains from `robolab` (BSD-3-Clause), not from the GPL config. |
 | 6 | The deploy node as a pattern for real robot code | Layout strings in a config, policy switch with a smooth start, three safety checks. | Read only. | 2 h to write the pattern down | None. | GPL-3.0: learn from it, copy nothing. |
@@ -405,7 +432,7 @@ Ranked by value for this repository against effort. "Runs here" names what we ra
 
 Recommendation:
 
-1. Keep options 1 and 2. They exist and they have tests: `sbatch slurms/rp1_audit.sh` takes 3 minutes.
+1. Keep options 1 and 2. They exist and they have tests: `tools/submit.sh slurms/rp1_audit.sh` takes 3 minutes.
 2. Do option 3 next. It costs one GPU job and gives the repository its first full humanoid sim-to-sim lesson.
 3. Do option 4 after that, if motion tracking is a goal. It is the only RP1 learning code with an MIT license.
 4. Do option 5 only if a whole-step ONNX file for a humanoid is necessary.
@@ -417,7 +444,7 @@ They need the robot. `legged_lab`, `GMR` and `MimicLite` hold no RP1 code.
 
 ## Hardware facts
 
-Source of all rows: `P:` (saved copy: `/data/dust/group/it/crystalsfirst/aytac/rp1/web/rp1_product.md`). We did not check them.
+Source of all rows: `P:` (saved copy: `$IMV_DATA/rp1/web/rp1_product.md`). We did not check them.
 
 | Item | RP1 open-source edition | RP1 open-source edition PRO |
 |---|---|---|
@@ -455,12 +482,11 @@ The model uses 140 N m for the large joints and 32 N m for the arm joints. Both 
 | The upstream install command stops on glibc 2.34. | Use `integrations/rp1/install_upstream_train.sh`. It leaves three packages out. | install log, `T:uv.lock` |
 | The upstream play script never ends. | Stop it after the export. `slurms/rp1_train.sh` does this. | `IsaacLab-3.0.0/source/isaaclab_rl/isaaclab_rl/entrypoints/common.py:1154-1175` |
 | The upstream default logger is wandb. | Pass `--logger=tensorboard` and set `WANDB_MODE=disabled`. | `L:tasks/direct/base/agents/rp1_agent_cfg.py:22` |
-| The training writes generated USD files into the `robolab` clone. | Keep the workspace outside of `third_party/`. Ours is in the group directory. | `L:assets/robots/roboparty.py:228-232` |
+| The training writes generated USD files into the `robolab` clone. | Keep the workspace outside of `third_party/`. Ours is in `$IMV_DATA`. | `L:assets/robots/roboparty.py:228-232` |
 | MuJoCo loads a URDF with a fixed base and armature 0. | Use `rp1_common.load_urdf_floating`, or the MJCF file. | `integrations/rp1/tests/test_models.py` |
 | A NumPy integer does not equal a MuJoCo enum inside `in (...)`. | Convert with `int()` first. Our height helper had this bug. | `integrations/rp1/rp1_common.py`, `geom_z_extent` |
 | A Rerun URDF root frame is not the world. | Log the base pose as a transform from the root link frame to a named world frame. | `integrations/rp1/rerun_log.py`, Viewer error text of our first file |
 | The 28-DoF and 24-DoF configs use other periods and low-pass factors. | Read them from the config. Never hard-code 500 Hz. | `I:robots/rp1/configs/default.yaml:8-12`, `I:robots/rp1_24dof/configs/default.yaml:8-12` |
-| `maxgpu` allows 9 jobs for each user. | Submit with `--partition=allgpu`. | `sacctmgr show qos maxgpu.joblim` |
 
 ## Connection to this repository
 
@@ -480,7 +506,7 @@ The model uses 140 N m for the large joints and 32 N m for the arm joints. Both 
 
 | Step | Content |
 |---|---|
-| Plain words | RP1 is a robot that you can read from the screw to the policy. We read it, and we ran the parts that need no robot. The model is sound, the shipped policies walk, the training runs. |
+| Summary | RP1 is a robot that you can read from the screw to the policy. We read it, and we ran the parts that need no robot. The model is sound, the shipped policies walk, the training runs. |
 | Analogy | The service manual (Overview). We tested the driver and the driving school in our own simulator. |
 | Teach-back question | The robot falls in 1.4 s under the PD law alone, but it walks with the policy. The gains are the same. Why? |
 | Answer to check | A standing body tips with 237 N m for each radian. The ankle gains give 50 N m for each radian. The policy moves the joint targets all the time, so the feet push the body back. The PD law holds one fixed pose. |
@@ -496,7 +522,8 @@ The model uses 140 N m for the large joints and 32 N m for the arm joints. Both 
 | License of `rp1_description` and `roboparty_train` | No LICENSE file. The README badge of `roboparty_train` says BSD-3, which is no grant. |
 | Which training config made the shipped policies | No file states it. `rp1_24dof/models/policy.onnx` names PyTorch 2.7.0; the workspace pins 2.11.0. |
 | Do the other `RP1-` tasks run here | We ran `RP1-Flat` only. |
-| Does a policy of ours walk after 9,001 iterations | Not run. |
+| How much the training seed changes the full-run policy | One training seed only. |
+| Why our policy stands still for a slow backward command | Seed 1019 of the paired test. Not investigated. |
 | Behavior on a real RP1, with pushes or on slopes | No robot. Our evaluation is clean. |
 | The 29 mm between the model height and the product page | Not found. |
 | Models for the head joints (30 and 42 DoF) | Not in `rp1_description` at `7b7d807`. |
@@ -505,20 +532,24 @@ The model uses 140 N m for the large joints and 32 N m for the arm joints. Both 
 
 ## Verification
 
-All rows: DESY Maxwell, glibc 2.34, no container. Dates: 2026-11-28 and 2026-11-29.
+All rows: our Slurm cluster, glibc 2.34, no container. Dates: 2026-11-28 and 2026-11-29.
+Run the commands from the repository root, after `source tools/env.sh`: it sets `$IMV_DATA`.
+Plain `sbatch` works too with your own options, for example `sbatch -p gpu --gres=gpu:1 slurms/rp1_audit.sh`.
 
 | Check | Command or evidence | Result |
 |---|---|---|
-| Audit job | `sbatch --partition=allgpu slurms/rp1_audit.sh` | Slurm 26017571, `max-cssbg012`, A100 40 GB, 2 min 51 s, status 0. |
+| Audit job | `tools/submit.sh slurms/rp1_audit.sh` | Slurm 26017571, `node-037b`, A100 40 GB, 2 min 51 s, status 0. |
 | Tests | Step 1 of that job; and `pixi run --frozen -e pora python -m pytest integrations/rp1/tests -q` | 67 passed. In `pora`: 64 passed, 3 skipped. |
 | Models | Step 2 | 8 files, tables above. |
 | Shipped policies | Step 3 | 240 episodes, 0 falls. |
 | Recording | Step 4 | `rerun rrd verify`: no error. Chrome 155 drew it with WebGL2 on the A100; we looked at the picture. |
 | MuJoCo Warp | Step 5 | 4,096 worlds. Largest difference to CPU MuJoCo after 20 steps: 1.1e-7. |
-| Upstream install | `bash integrations/rp1/install_upstream_train.sh` steps, run by hand first | 200 packages, 13 GB. Log: `logs/rp1_isaaclab_native_probe.log`. |
+| Upstream install | `bash integrations/rp1/install_upstream_train.sh` steps, run by hand first | 200 packages, 13 GB. Log: `$IMV_LOGS/rp1_isaaclab_native_probe.log`. |
 | Upstream smoke run | `sbatch` of a first script | Slurm 26016936, A100, 1,024 worlds, 20 iterations, exit 0. |
-| Proof run | `sbatch --partition=allgpu --export=ALL,SIM2SIM=0 slurms/rp1_train.sh` | Slurm 26017044, `max-cssbg012`, 23 min 54 s, exit 0. |
-| Whole training script | `sbatch --partition=allgpu --export=ALL,NUM_ENVS=1024,MAX_ITERATIONS=20,REPORT_DIR=/data/dust/group/it/crystalsfirst/aytac/rp1/quick slurms/rp1_train.sh` | Slurm 26017778, 2 min 02 s, all 5 steps. |
+| Proof run | `tools/submit.sh --export=ALL,SIM2SIM=0 slurms/rp1_train.sh` | Slurm 26017044, `node-037b`, 23 min 54 s, exit 0. |
+| Whole training script | `tools/submit.sh --export=ALL,NUM_ENVS=1024,MAX_ITERATIONS=20,REPORT_DIR=$IMV_DATA/rp1/quick slurms/rp1_train.sh` | Slurm 26017778, 2 min 02 s, all 5 steps. |
+| Full run | `tools/submit.sh --export=ALL,MAX_ITERATIONS=9001,REPORT_DIR=$IMV_DATA/rp1/full_9001 slurms/rp1_train.sh` | Slurm 26017925, `node-2880`, A100 40 GB, 5 h 17 min, all 5 steps. Its report and its sim-to-sim file are in `integrations/rp1/results/train_full_9001*.json`. |
+| Paired test | `pixi run --frozen -e pora python integrations/rp1/report_tables.py paired` | The table above. `test_full_run_files` asserts its statements: 69 tests pass in `pora`, 3 skipped. |
 | Linter | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py third_party/_digests/rp1.md integrations/rp1/README.md` | Exit status 0. |
 
 Both install scripts ran as files on the installed state: exit status 0, 8 `RP1-` tasks listed.

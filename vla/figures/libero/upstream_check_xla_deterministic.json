@@ -1,6 +1,6 @@
 {
  "job": "26017221",
- "host": "max-wng047.desy.de",
+ "host": "node-9961",
  "seed": 7,
  "pythonhashseed": "random",
  "xla_gpu_deterministic_ops": true,

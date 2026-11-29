@@ -620,7 +620,7 @@
    "jobs": [
     {
      "job": "26016088",
-     "host": "max-wng043.desy.de",
+     "host": "node-7edb",
      "gpu": "NVIDIA A100-PCIE-40GB",
      "task_ids": "all",
      "trials_per_task": 50,
@@ -644,7 +644,7 @@
    "jobs": [
     {
      "job": "26016089",
-     "host": "max-wng048.desy.de",
+     "host": "node-552a",
      "gpu": "NVIDIA A100-PCIE-40GB",
      "task_ids": "all",
      "trials_per_task": 50,
@@ -668,7 +668,7 @@
    "jobs": [
     {
      "job": "26016090",
-     "host": "max-wng049.desy.de",
+     "host": "node-41d1",
      "gpu": "NVIDIA A100-PCIE-40GB",
      "task_ids": "all",
      "trials_per_task": 50,
@@ -692,7 +692,7 @@
    "jobs": [
     {
      "job": "26016086",
-     "host": "max-wng050.desy.de",
+     "host": "node-529c",
      "gpu": "NVIDIA A100-PCIE-40GB",
      "task_ids": "all",
      "trials_per_task": 50,
@@ -824,7 +824,7 @@
     "jobs": [
      {
       "job": "26016213",
-      "host": "max-wng053.desy.de",
+      "host": "node-8b47",
       "gpu": "NVIDIA A100-SXM4-80GB",
       "task_ids": "all",
       "trials_per_task": 50,
@@ -848,7 +848,7 @@
     "jobs": [
      {
       "job": "26016230",
-      "host": "max-wng051.desy.de",
+      "host": "node-874b",
       "gpu": "NVIDIA A100-PCIE-40GB",
       "task_ids": "all",
       "trials_per_task": 50,
@@ -872,7 +872,7 @@
     "jobs": [
      {
       "job": "26016260",
-      "host": "max-wng047.desy.de",
+      "host": "node-9961",
       "gpu": "NVIDIA A100-PCIE-40GB",
       "task_ids": "all",
       "trials_per_task": 50,
@@ -896,7 +896,7 @@
     "jobs": [
      {
       "job": "26016212",
-      "host": "max-wng056.desy.de",
+      "host": "node-b77d",
       "gpu": "NVIDIA A100 80GB PCIe",
       "task_ids": "all",
       "trials_per_task": 50,

@@ -1,20 +1,19 @@
 #!/bin/bash
 #SBATCH --time=0-01:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxcpu
 #SBATCH --job-name=landmark_slam
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=32
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # FastSLAM 1.0 against EKF-SLAM (Freiburg Robotics SS23, sheet 09, lectures 13-14), headless, CPU only:
 # tests, the sheet 09 demo on the course data, then the experiments (about 5,000 runs, 200 seeds per main variant).
 # Lesson: fundamentals/landmark_slam/README.md. Submit from the repository root:
 #
-#   sbatch slurms/landmark_slam.sh
-#   sbatch --export=ALL,QUICK=1 slurms/landmark_slam.sh               # smoke test: 4 seeds per variant
-#   sbatch --export=ALL,ONLY=main,particles slurms/landmark_slam.sh   # some experiments only (merged into the JSON)
+#   tools/submit.sh slurms/landmark_slam.sh
+#   tools/submit.sh --export=ALL,QUICK=1 slurms/landmark_slam.sh               # smoke test: 4 seeds per variant
+#   tools/submit.sh --export=ALL,ONLY=main,particles slurms/landmark_slam.sh   # some experiments only (merged into the JSON)
 #
 # Variables:
 #   QUICK     1 runs the smoke test only. Default 0.
@@ -24,7 +23,8 @@
 # The course data is private (third_party/_web/freiburg_ss23/, gitignored). Without it the course parts skip.
 
 set -euo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel)
+source "$REPO/tools/env.sh"
 QUICK=${QUICK:-0}
 ONLY=${ONLY:-course,main,noise,particles,degeneracy,unknown_da,scaling}
 WORKERS=${WORKERS:-${SLURM_CPUS_PER_TASK:-8}}
@@ -32,8 +32,6 @@ export MPLCONFIGDIR=${TMPDIR:-/tmp}/mpl_landmark_slam
 export MPLBACKEND=Agg
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1   # one core per worker; also fair timing
 
-source /etc/profile.d/modules.sh
-module load maxwell pixi
 cd "$REPO"
 echo "[landmark_slam] host $(hostname), job ${SLURM_JOB_ID:-local}, workers $WORKERS, quick $QUICK, only $ONLY"
 lscpu | grep -E "Model name|^CPU\(s\)" || true

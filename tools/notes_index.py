@@ -5,6 +5,7 @@ Usage (from the repository root):
   python3 tools/notes_index.py            # write the tables into README.md
   python3 tools/notes_index.py --check    # exit status 1 if README.md is not up to date
 
+Each note starts with a one-line block quote below its title: the question that the note answers.
 Each note has a header table (Topic, Read this when, Search words) and the tables `### Words`,
 `### Abbreviations` below `## Words and symbols`. This script reads these tables from every note.
 It writes three tables between the marker lines of README.md:
@@ -61,7 +62,8 @@ def read_note(path):
     title = next((l[2:].strip() for l in lines if l.startswith("# ")), path.stem)
     sentence = ""
     for l in lines[:40]:
-        m = re.match(r"^>\s*\*\*In one sentence\.\*\*\s*(.*)$", l)
+        # The first block-quote line. Older notes started it with the label "**In one sentence.**".
+        m = re.match(r"^>\s*(?:\*\*In one sentence\.\*\*\s*)?(\S.*)$", l)
         if m:
             sentence = m.group(1).strip()
             break
@@ -92,7 +94,7 @@ def short_name(file_name):
 
 
 def build(notes):
-    rows = ["| Note | In one sentence | Read this when |", "|---|---|---|"]
+    rows = ["| Note | Question it answers | Read this when |", "|---|---|---|"]
     for n in notes:
         # A cell copied from a note can link to a section of that note: point the link into the note file.
         sentence = n["sentence"].replace("](#", f"]({n['file']}#")

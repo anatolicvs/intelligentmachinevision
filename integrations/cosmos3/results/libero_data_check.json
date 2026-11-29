@@ -1,5 +1,5 @@
 {
-  "root": "/data/dust/group/it/crystalsfirst/aytac/cosmos/data/LIBERO_LeRobot_v3/libero_10",
+  "root": "$IMV_DATA/cosmos/data/LIBERO_LeRobot_v3/libero_10",
   "dataset": {
     "episodes": 379,
     "frames": 101469,
@@ -323,7 +323,7 @@
       -0.0827,
       1.0
     ],
-    "figure": "/data/dust/user/oezkanay/src/intelligentmachinevision/integrations/cosmos3/figures/libero_sample_0.png",
+    "figure": "integrations/cosmos3/figures/libero_sample_0.png",
     "frame_size": [
       256,
       512

@@ -152,7 +152,7 @@ Use SB3 as the control experiment for `reinforcement_learning/exercises/ex3_ppo.
 | Output | Each run writes `progress.txt`, `config.json` and the saved policy. |
 
 Spinning Up is archived and needs old Python. Take the method, not the package.
-A Slurm job array gives the same grid over seeds. See `slurms/` in the course root.
+A Slurm job array gives the same grid over seeds. See `slurms/` in the repository root.
 
 ## Rerun
 

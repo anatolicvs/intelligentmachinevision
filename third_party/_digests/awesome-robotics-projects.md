@@ -75,10 +75,11 @@ The list gives no prices. The "Price hint" column quotes the cost words of the l
 
 The repo has no install command and no run command.
 The two commands below come from this digest, not from the repo. They only read the file.
+Run them from the repository root.
 
 ```bash
-grep -n '^##' repository root/third_party/awesome-robotics-projects/README.md
-grep -n -i 'low-cost\|affordable\|3d print' repository root/third_party/awesome-robotics-projects/README.md
+grep -n '^##' third_party/awesome-robotics-projects/README.md
+grep -n -i 'low-cost\|affordable\|3d print' third_party/awesome-robotics-projects/README.md
 ```
 
 ## How to Use It for Learning

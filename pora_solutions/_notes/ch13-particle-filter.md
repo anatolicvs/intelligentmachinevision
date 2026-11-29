@@ -4,7 +4,7 @@ Notebook: `pora_solutions/ch13/exercises/particle_filter_localization.ipynb` (Pr
 Chapter files: `third_party/_digests/pora/robot-localization.md` and `third_party/_web/pora/robot-localization.md`.
 The particle filter itself is in Section 12.4.2 of `third_party/_web/pora/approximate-filters.md`.
 
-## The idea in plain words
+## The idea
 
 The robot does not know its pose, so the filter keeps 1000 guesses of the pose. Each guess is a particle.
 When the robot moves, the filter moves each particle with the same command and adds a small random error.
@@ -16,8 +16,8 @@ Good guesses get many copies, bad guesses disappear, and the cloud of particles 
 | Term | Meaning in this note |
 |---|---|
 | particle | One guess of the pose `[x, y, theta]`. One column of the array `particles`, shape `(3, 1000)`. |
-| predicted set | The particles after the move and before the measurement. The book writes $\bar{\mathcal{P}}_t$. |
-| weight | The number $w^{[k]}$ that says how well particle `k` explains the measurement. |
+| predicted set | The particles after the move and before the measurement. The book writes $`\bar{\mathcal{P}}_t`$. |
+| weight | The number $`w^{[k]}`$ that says how well particle `k` explains the measurement. |
 | resampling | The draw of 1000 particles from the predicted set, with replacement, by weight. |
 | belief | What the filter knows about the pose. Here: the mean and the covariance of the particles. |
 
@@ -40,9 +40,11 @@ flowchart LR
 | Key formula | The discrete-time unicycle model below. |
 | Chapter section | Section 13.8, Problem 1 (Problem 2 uses the same setup). The notebook repeats it in Exercise 2.1. |
 
-$$x_{t+1} = x_t + V_t\cos(\theta_t)\,\Delta t, \qquad y_{t+1} = y_t + V_t\sin(\theta_t)\,\Delta t, \qquad \theta_{t+1} = \theta_t + \omega_t\,\Delta t$$
+```math
+x_{t+1} = x_t + V_t\cos(\theta_t)\,\Delta t, \qquad y_{t+1} = y_t + V_t\sin(\theta_t)\,\Delta t, \qquad \theta_{t+1} = \theta_t + \omega_t\,\Delta t
+```
 
-The noise $\boldsymbol{\epsilon}_t \sim \mathcal{N}(\boldsymbol{0}, Q)$ of the book is not in this function.
+The noise $`\boldsymbol{\epsilon}_t \sim\mathcal{N}(\boldsymbol{0}, Q)`$ of the book is not in this function.
 Cell 8 adds `w_noise` to the true robot. The filter adds `W_particles` to the particles.
 
 Common mistakes:
@@ -50,7 +52,7 @@ Common mistakes:
 | Mistake | Effect |
 |---|---|
 | The function adds noise. | The simulation and the filter add the noise a second time. |
-| The position uses the new heading $\theta_{t+1}$. | This is a different integration scheme. The formula of the book uses $\theta_t$. |
+| The position uses the new heading $`\theta_{t+1}`$. | This is a different integration scheme. The formula of the book uses $`\theta_t`$. |
 | The factor `dt` is missing. | The robot moves 10 times too far in each step. |
 
 ### Block 1: `robot_measurement` (Exercise 2.1)
@@ -58,22 +60,24 @@ Common mistakes:
 | Item | Content |
 |---|---|
 | What the exercise asks | Return the positions of the 4 landmarks relative to the robot, as one vector of size 8, without noise. |
-| Approach | Reshape `m` to `(4, 2)`. Subtract the robot position. Rotate each row by $-\theta$ into the robot frame. Flatten to `(8,)`. |
-| Key formula | The measurement model $h(\boldsymbol{x}_t, i, \boldsymbol{m})$ below. |
+| Approach | Reshape `m` to `(4, 2)`. Subtract the robot position. Rotate each row by $`-\theta`$ into the robot frame. Flatten to `(8,)`. |
+| Key formula | The measurement model $`h(\boldsymbol{x}_t, i, \boldsymbol{m})`$ below. |
 | Chapter section | Section 13.8, Problem 1. The notebook repeats it in Exercise 2.1. |
 
-$$\boldsymbol{z}_t^{i} = \begin{bmatrix} \cos\theta_t & \sin\theta_t \\ -\sin\theta_t & \cos\theta_t \end{bmatrix} \left( \begin{bmatrix} m_{i,x} \\ m_{i,y} \end{bmatrix} - \begin{bmatrix} x_t \\ y_t \end{bmatrix} \right)$$
+```math
+\boldsymbol{z}_t^{i} = \begin{bmatrix} \cos\theta_t & \sin\theta_t \\ -\sin\theta_t & \cos\theta_t \end{bmatrix} \left( \begin{bmatrix} m_{i,x} \\ m_{i,y} \end{bmatrix} - \begin{bmatrix} x_t \\ y_t \end{bmatrix} \right)
+```
 
 The matrix turns a world-frame vector into the robot frame.
 Example: the robot is at `(1, 1)` and looks along the world y axis (heading 90 degrees).
-The landmark `(2, 8)` is then 7 m ahead and 1 m to the right: $\boldsymbol{z} = (7, -1)$.
+The landmark `(2, 8)` is then 7 m ahead and 1 m to the right: $`\boldsymbol{z} = (7, -1)`$.
 The code writes `diff @ rot.T`, which applies `rot` to each row of `diff`.
 
 Common mistakes:
 
 | Mistake | Effect | Seen in |
 |---|---|---|
-| The rotation has the sign of $+\theta$ (the transpose of the matrix). | The distance to each landmark stays correct, so a distance check does not find it. The hand value is wrong by 18 m. | Mutant in check G |
+| The rotation has the sign of $`+\theta`$ (the transpose of the matrix). | The distance to each landmark stays correct, so a distance check does not find it. The hand value is wrong by 18 m. | Mutant in check G |
 | The difference is robot minus landmark. | All measurements have the opposite sign. | Hand value A4 |
 | The result has the shape `(4, 2)`. | `gaussian_pdf` fails, because `R_inv` has the shape `(8, 8)`. | Shape check A4 |
 | The rotation matrix has the name `R`. | The name hides the global `R`, the measurement noise covariance. The code is hard to read. | Review |
@@ -85,24 +89,28 @@ Common mistakes:
 | What the exercise asks | Update the particle set with one command `u` and one measurement `z`. |
 | Approach | Loop over the particles. Predict each particle, then compute its weight. Normalize the weights. Resample with `np.random.choice`. |
 | Key formula | The three steps of Algorithm 4 below. |
-| Chapter section | Section 13.6, Algorithm 4 (Monte Carlo Localization). It equals Algorithm 5 of Section 12.4.2 plus the map $\boldsymbol{m}$. |
+| Chapter section | Section 13.6, Algorithm 4 (Monte Carlo Localization). It equals Algorithm 5 of Section 12.4.2 plus the map $`\boldsymbol{m}`$. |
 
 Step 1, predict. Draw a sample from the state transition model for each particle:
 
-$$\bar{\boldsymbol{x}}_t^{[k]} \sim p(\boldsymbol{x}_t \mid \boldsymbol{x}_{t-1}^{[k]}, \boldsymbol{u}_t, \boldsymbol{m}) \quad\Rightarrow\quad \bar{\boldsymbol{x}}_t^{[k]} = f(\boldsymbol{x}_{t-1}^{[k]}, \boldsymbol{u}_t) + \boldsymbol{\epsilon}^{[k]}, \qquad \boldsymbol{\epsilon}^{[k]} \sim \mathcal{N}(\boldsymbol{0}, Q)$$
+```math
+\bar{\boldsymbol{x}}_t^{[k]} \sim p(\boldsymbol{x}_t \mid \boldsymbol{x}_{t-1}^{[k]}, \boldsymbol{u}_t, \boldsymbol{m}) \quad\Rightarrow\quad \bar{\boldsymbol{x}}_t^{[k]} = f(\boldsymbol{x}_{t-1}^{[k]}, \boldsymbol{u}_t) + \boldsymbol{\epsilon}^{[k]}, \qquad \boldsymbol{\epsilon}^{[k]} \sim \mathcal{N}(\boldsymbol{0}, Q)
+```
 
 Step 2, weight. Evaluate the measurement model at the real measurement:
 
-$$w_t^{[k]} = p(\boldsymbol{z}_t \mid \bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m}) \propto \exp\left(-\tfrac{1}{2}\,(\boldsymbol{z}_t - h(\bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m}))^{\top} R^{-1} (\boldsymbol{z}_t - h(\bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m}))\right)$$
+```math
+w_t^{[k]} = p(\boldsymbol{z}_t \mid \bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m}) \propto \exp\left(-\tfrac{1}{2}\,(\boldsymbol{z}_t - h(\bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m}))^{\top} R^{-1} (\boldsymbol{z}_t - h(\bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m}))\right)
+```
 
-Step 3, resample. Draw $K$ indices $i$ with replacement, each with probability $w_t^{[i]} / \sum_j w_t^{[j]}$.
+Step 3, resample. Draw $`K`$ indices $`i`$ with replacement, each with probability $`w_t^{[i]} / \sum_j w_t^{[j]}`$.
 The new set holds the predicted particles with these indices.
 
 Four facts that the notebook text leaves open:
 
-- The column `W_particles[:, k]` already is the sample $\boldsymbol{\epsilon}^{[k]}$. The given code draws it with the Cholesky factor of `Q`.
+- The column `W_particles[:, k]` already is the sample $`\boldsymbol{\epsilon}^{[k]}`$. The given code draws it with the Cholesky factor of `Q`.
 - `gaussian_pdf` has no normalization factor. This is correct, because step 3 divides by the sum of the weights.
-- The map of this exercise has only point landmarks and no walls. Thus the plain model $f$ is the map-aware model (my reading of Section 13.3).
+- The map of this exercise has only point landmarks and no walls. Thus the plain model $`f`$ is the map-aware model (my reading of Section 13.3).
 - `mean_pf[:, i]` is the belief after the measurement of the state `x[:, i]`. Cell 8 stores it before the next update.
 
 Section 12.4.2 explains why step 3 is necessary: without resampling, the weight collects on few particles (particle degeneracy).
@@ -137,8 +145,8 @@ The references share no code with the solution:
 
 | Reference | Used in |
 |---|---|
-| Hand values, a complex-number formula $(m_i - p)\,e^{-i\theta}$, `scipy.spatial.transform.Rotation`, the exact arc of the unicycle | A |
-| The exact Kalman posterior for a case where the model is linear (all particles have one heading, $Q \approx 0$) | B |
+| Hand values, a complex-number formula $`(m_i - p)\,e^{-i\theta}`$, `scipy.spatial.transform.Rotation`, the exact arc of the unicycle | A |
+| The exact Kalman posterior for a case where the model is linear (all particles have one heading, $`Q \approx 0`$) | B |
 | An importance sampler with 4 000 000 weighted samples and log weights | C |
 | An EKF (Algorithm 2 of Section 13.5.1) on the same measurements | E, F |
 | A vectorized reference particle filter with 400 000 particles. Its mean is the near-exact posterior mean. | E |
@@ -149,7 +157,7 @@ The references share no code with the solution:
 | The notebook runs (`run-one`) | `"ok": true`, 3 of 3 blocks filled | `"ok": true`, 3 of 3, 6.4 to 18.1 s in 4 runs | yes |
 | A1 dynamics, two hand values | max error < 1e-12 | 0.0 | yes |
 | A2 dynamics, 200 random states against the complex-number Euler step | < 1e-12 | 4.4e-16 | yes |
-| A3 dynamics against the exact arc, $v = 1$, $\omega = 1$ | position error near $v\omega\Delta t^2/2 = 0.0050$ (Euler), heading exact | 0.0050, heading error 0.0 | yes |
+| A3 dynamics against the exact arc, $`v = 1`$, $`\omega = 1`$ | position error near $`v\omega\Delta t^2/2 = 0.0050`$ (Euler), heading exact | 0.0050, heading error 0.0 | yes |
 | A4 measurement at pose (1, 1, 90 deg) | `[-1 1 7 -1 1 -7 9 -9]`, shape `(8,)` | max error 4.4e-16, shape `(8,)` | yes |
 | A5 measurement, 200 random poses, complex-number formula and scipy `Rotation` | < 1e-12 | 3.6e-15 for both | yes |
 | B1 posterior mean (x, y), 100 000 particles, against the Kalman update | `[2.4758 2.9194]`, error < 4 standard errors | `[2.4758 2.9189]`, 0.20 standard errors | yes |
@@ -184,8 +192,8 @@ Three honest remarks:
 - The NEES of the particle filter is 3.76, above the value 3 of a consistent filter. The EKF has 3.16.
   The reason: the particle covariance does not contain the Monte Carlo noise of the particle mean.
 
-NEES is the normalized estimation error squared, $(\hat{\boldsymbol{x}} - \boldsymbol{x})^{\top} \Sigma^{-1} (\hat{\boldsymbol{x}} - \boldsymbol{x})$.
-Its mean is the number of states (here 3) when the covariance $\Sigma$ of the filter describes the real error.
+NEES is the normalized estimation error squared, $`(\hat{\boldsymbol{x}} - \boldsymbol{x})^{\top} \Sigma^{-1} (\hat{\boldsymbol{x}} - \boldsymbol{x})`$.
+Its mean is the number of states (here 3) when the covariance $`\Sigma`$ of the filter describes the real error.
 
 ## What to look at in the output
 
@@ -196,16 +204,16 @@ The headless run uses the Agg backend, so the executed copy has no image.
 |---|---|
 | Plot 1, "X Position", "Y Position" | The orange dots (particle mean) follow the blue line (truth). The path ends near x = 5.3 m and y = 10.9 m. |
 | Plot 1, "Orientation" | The first dot is at -0.48 rad, the truth is 0. The second dot is 0.127 rad from the truth. Then the dots follow the two waves up to 2.3 rad. |
-| Plot 2, first ellipse | A circle with a radius near 2.5 m around (1.1, 0.9). It shows the start belief `init_cov = I` ($2.4477 \cdot 1.0$). |
-| Plot 2, other ellipses | Small ellipses with a radius near 0.21 m ($2.4477 \cdot 0.087$). The blue line passes through most of them. |
+| Plot 2, first ellipse | A circle with a radius near 2.5 m around (1.1, 0.9). It shows the start belief `init_cov = I` ($`2.4477 \cdot 1.0`$). |
+| Plot 2, other ellipses | Small ellipses with a radius near 0.21 m ($`2.4477 \cdot 0.087`$). The blue line passes through most of them. |
 | RMSE from step 5 on | x 0.119 m, y 0.081 m, heading 0.026 rad. The largest errors are 0.287 m, 0.303 m and 0.074 rad. |
 | Standard deviation of the particles from step 5 on | x 0.087 m, y 0.085 m, heading 0.028 rad. A steady-state scalar Kalman filter gives 0.086 m for a position axis. |
 
-The value 0.086 m comes from $P^2 + qP - qr = 0$ with $q = 0.001$ and $r = 0.25 / 4$ (4 landmarks).
+The value 0.086 m comes from $`P^2 + qP - qr = 0`$ with $`q = 0.001`$ and $`r = 0.25 / 4`$ (4 landmarks).
 The heading stays between -0.02 and 2.31 rad. Thus the plain mean of the heading needs no angle wrapping here.
 
 The first update shows a weak point of the filter. The start cloud is wide (standard deviation 1 in each state).
-The effective sample size $1 / \sum_k (w^{[k]})^2$ of that step is 2.8 to 10.5 of 1000 (100 reference runs).
+The effective sample size $`1 / \sum_k (w^{[k]})^2`$ of that step is 2.8 to 10.5 of 1000 (100 reference runs).
 In the later steps it is 513 on average.
 The filter recovers because the process noise separates the copies again in the next steps.
 

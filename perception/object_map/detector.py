@@ -1,6 +1,6 @@
 """Stage 2, what the robot SAW: an object detector that makes the mistakes of a real one.
 
-Plain words. A real detector is never perfect. This one starts from the perfect segmentation of the simulator.
+A real detector is never perfect. This one starts from the perfect segmentation of the simulator.
 Then it makes five kinds of error on purpose:
 1. the position is noisy, and more so for a far object;
 2. it sometimes does not report an object that is in view (a miss);

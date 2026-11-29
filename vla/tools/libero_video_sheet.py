@@ -1,11 +1,11 @@
 """Lesson E: turn one trial video of the LIBERO client into one image with evenly spaced frames.
 
-Plain words. vla/tools/libero_eval_client.py writes a video for each failure. A document cannot play a video.
+vla/tools/libero_eval_client.py writes a video for each failure. A document cannot play a video.
 This tool takes 8 frames, first to last, and puts them side by side: one look shows what the arm did.
 The frames are the images that the policy got (224 x 224 pixels, the third-person camera).
 
 Run with the Python of the LIBERO environment (it has imageio and an FFmpeg program), from the repository root:
-  D=/data/dust/group/it/crystalsfirst/aytac/openpi
+  D="${IMV_DATA:-$HOME/imv_data}/openpi"
   $D/libero_venv/bin/python -I vla/tools/libero_video_sheet.py \
       $D/libero_eval/videos/26016090/libero_goal_task00_trial01_failure.mp4 \
       --out vla/figures/libero/failure_goal_task00_trial01.png

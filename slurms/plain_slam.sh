@@ -1,12 +1,11 @@
 #!/bin/bash
 #SBATCH --time=0-02:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxcpu
 #SBATCH --job-name=plain_slam
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=32
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # plain_slam_ros2 (Naoki Akai): LiDAR-inertial odometry, SLAM with loop closure and localization, headless.
 # The job builds the ROS 2 nodes with colcon, makes a simulated run with ground truth (MuJoCo ray casting,
@@ -14,10 +13,11 @@
 # Lesson: integrations/plain_slam/README.md. Digest: third_party/_digests/plain_slam_ros2.md.
 # Submit from the repository root:
 #
-#   sbatch slurms/plain_slam.sh
-#   sbatch --export=ALL,QUICK=1 slurms/plain_slam.sh                 # smoke test: 13 s bag, 2 seeds, 3 minutes
-#   sbatch --export=ALL,STEPS="figures rerun",OUT=/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/runs/26016999 slurms/plain_slam.sh
-#   sbatch --partition=allcpu slurms/plain_slam.sh                   # when maxcpu is full
+#   tools/submit.sh slurms/plain_slam.sh
+#   tools/submit.sh --export=ALL,QUICK=1 slurms/plain_slam.sh                 # smoke test: 13 s bag, 2 seeds, 3 minutes
+#   tools/submit.sh --export=ALL,STEPS="figures rerun",OUT=$IMV_DATA/plain_slam_ws/runs/26016999 slurms/plain_slam.sh
+#
+# The third example reads IMV_DATA: run "source tools/env.sh" in your shell first.
 #
 # Variables:
 #   QUICK          1 runs the smoke test. Default 0.
@@ -26,9 +26,9 @@
 #   SEEDS          seeds of the sensor noise. Default "0 1 2 3 4".
 #   OUT            directory of this study. Default $PLAIN_SLAM_WS/runs/JOBID.
 #   KEEP_BAGS      1 keeps the bags of the study (16 GB). Default 0: the job removes them at the end.
-#   PLAIN_SLAM_WS  colcon workspace and data root. Default /data/dust/group/it/crystalsfirst/aytac/plain_slam_ws.
+#   PLAIN_SLAM_WS  colcon workspace and data root. Default $IMV_DATA/plain_slam_ws.
 #   VENV           uv venv with rerun-sdk 0.44.0 for the step "rerun".
-#                  Default /data/dust/group/it/crystalsfirst/aytac/rerun_env/venv (install: slurms/object_map_rerun.sh).
+#                  Default $IMV_DATA/rerun_env/venv (install: slurms/object_map_rerun.sh).
 #
 # Steps:
 #   build    colcon build of third_party/plain_slam_ros2 in $PLAIN_SLAM_WS (skipped if the commit is built)
@@ -40,13 +40,15 @@
 #   integrations/plain_slam/figures/plain_slam_results.json and 0*.png   (QUICK=1: figures/quick/)
 #   $OUT/runs/NAME/{run.json, run.npz, lio_3d_node.log, slam_3d_node.log, lio_3d_params.yaml, slam_3d_params.yaml}
 #   $PLAIN_SLAM_WS/recordings/plain_slam_JOBID.rrd
+#   $IMV_LOGS/ros/ (default logs/ros/ in the repository): the ROS log files
 # ROS: each run sets ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST and its own ROS_DOMAIN_ID.
 #   The first domain comes from the job id: 1 + 11 * (JOBID mod 9). Worker k uses the first domain + k.
 #   A run stops with exit code 3 if other nodes answer on its domain; the study then takes another domain.
 
 set -euo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
-WS=${PLAIN_SLAM_WS:-/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel)
+source "$REPO/tools/env.sh"
+WS=${PLAIN_SLAM_WS:-$IMV_DATA/plain_slam_ws}
 QUICK=${QUICK:-0}
 STEPS=${STEPS:-build test study figures rerun}
 WORKERS=${WORKERS:-10}
@@ -54,7 +56,7 @@ SEEDS=${SEEDS:-0 1 2 3 4}
 KEEP_BAGS=${KEEP_BAGS:-0}
 JOB=${SLURM_JOB_ID:-local}
 OUT=${OUT:-$WS/runs/$JOB}
-VENV=${VENV:-/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv}
+VENV=${VENV:-$IMV_DATA/rerun_env/venv}
 INT=integrations/plain_slam
 if [[ "$QUICK" == "1" ]]; then FIG=$INT/figures/quick; else FIG=$INT/figures; fi
 
@@ -65,14 +67,14 @@ export OMP_NUM_THREADS=1
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 DOMAIN_BASE=$(( 1 + 11 * (${SLURM_JOB_ID:-0} % 9) ))
 export ROS_DOMAIN_ID=$DOMAIN_BASE
-export ROS_LOG_DIR=/data/dust/user/oezkanay/logs/ros
+LOGS_ROOT=${IMV_LOGS:-logs}
+[[ $LOGS_ROOT == /* ]] || LOGS_ROOT=$REPO/$LOGS_ROOT   # ROS needs an absolute path
+export ROS_LOG_DIR=$LOGS_ROOT/ros
 # The SLAM node writes and reads two files for each keyframe. /dev/shm is local memory, not a network disk.
 export PLAIN_SLAM_SCRATCH=/dev/shm/plain_slam_$JOB
 mkdir -p "$PLAIN_SLAM_SCRATCH" "$OUT" "$ROS_LOG_DIR" "$WS/recordings"
 trap 'rm -rf "/dev/shm/plain_slam_${JOB:?}"' EXIT
 
-source /etc/profile.d/modules.sh
-module load maxwell pixi
 cd "$REPO"
 [[ -d $INT ]] || { echo "[plain_slam] $REPO is not the repository root." >&2; exit 2; }
 ROS=(pixi run --frozen -e ros)

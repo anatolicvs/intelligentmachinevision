@@ -1,6 +1,6 @@
 """Lesson D, part 2: open-loop action prediction of pi05_droid on real DROID frames, with controls.
 
-Plain words. The first openpi run of this repository used random-noise images. This tool uses real robot data.
+The first openpi run of this repository used random-noise images. This tool uses real robot data.
 It takes frames of real DROID episodes: the exterior camera image, the wrist camera image, the joint angles,
 the gripper position and the instruction. The policy predicts the next 15 actions. The tool compares them with
 the 15 actions that the human operator sent. Three controls show what the number means:
@@ -14,7 +14,7 @@ The episodes come from DROID 1.0.1. openpi names that dataset version for the tr
 (third_party/openpi/examples/droid/README_train.md). So the policy has probably seen these episodes in training.
 
 Three steps, from the repository root:
-  PY=/data/dust/group/it/crystalsfirst/aytac/openpi/venv/bin/python
+  PY="${IMV_DATA:-$HOME/imv_data}/openpi/venv/bin/python"
   $PY -I vla/tools/openpi_real_frames.py --fetch       # login node: download 40 episodes (about 0.1 GB)
   $PY vla/tools/openpi_real_frames.py                  # GPU node, see slurms/vla_openpi_check.sh
   $PY -I vla/tools/openpi_real_frames.py --plot-only   # draw the figure again from the JSON
@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -48,7 +49,7 @@ VLA = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(VLA))
 from vla_lab import open_loop_eval as ole  # noqa: E402
 
-OPENPI_ROOT = "/data/dust/group/it/crystalsfirst/aytac/openpi"
+OPENPI_ROOT = str(Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "openpi")
 REPO_ID = "cadene/droid_1.0.1"
 REVISION = "56b622ac23335c2bb5909e1e3c72416033c65acf"
 EXTERIOR, WRIST = "observation.images.exterior_1_left", "observation.images.wrist_left"

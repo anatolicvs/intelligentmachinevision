@@ -1,21 +1,20 @@
 #!/bin/bash
 #SBATCH --time=0-08:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=hpcgwgpu
-#SBATCH --constraint="A100|L40S|H100|H200"
+# imv-gpu: default  # compute capability 8.0 or higher (A100, L40S, H100, H200)
 #SBATCH --job-name=physicalai_fit
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Train an imitation-learning policy with physical-ai-studio (LeRobot 0.6,
 # Lightning), then run the benchmark and export the policy. Submit from the
 # repository root.
 #
-#   sbatch slurms/physicalai_fit.sh
-#   sbatch --export=ALL,MAX_STEPS=2000,BENCH_EPISODES=5 slurms/physicalai_fit.sh
-#   sbatch --export=ALL,CONFIG=configs/physicalai/smolvla/pusht/default.yaml slurms/physicalai_fit.sh
+#   tools/submit.sh slurms/physicalai_fit.sh
+#   tools/submit.sh --export=ALL,MAX_STEPS=2000,BENCH_EPISODES=5 slurms/physicalai_fit.sh
+#   tools/submit.sh --export=ALL,CONFIG=configs/physicalai/smolvla/pusht/default.yaml slurms/physicalai_fit.sh
 #
 # Variables:
 #   CONFIG          training config, relative to third_party/physical-ai-studio/library.
@@ -31,12 +30,12 @@
 #   VIDEO_BACKEND   LeRobot video decoder. Default pyav: it has its own FFmpeg.
 #                   torchcodec needs libavutil.so of a system FFmpeg, which the
 #                   compute nodes do not have (Slurm 25766132).
-#   OUT_ROOT        parent of the run directories
+#   OUT_ROOT        parent of the run directories. Default $HOME/physicalai_runs
 #   EXTRA_ARGS      more `physicalai fit` options, added last
 #
-# Install one time on a login node (needs internet):
+# Install one time on a login node (needs internet), from the repository root:
+#   source tools/env.sh                    # pixi from your site file
 #   cd third_party/physical-ai-studio/library
-#   module load maxwell pixi
 #   pixi exec uv sync --extra cu128 --extra loggers --frozen --managed-python --python 3.12
 # Fill the caches one time on a login node (dataset and ResNet-18 weights):
 #   .venv/bin/python -c "from lerobot.datasets.lerobot_dataset import LeRobotDataset; LeRobotDataset('lerobot/pusht')"
@@ -47,7 +46,9 @@
 
 set +u
 
-cd "${SLURM_SUBMIT_DIR:-$(dirname "${BASH_SOURCE[0]}")/..}" || exit 1
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+cd "$REPO" || exit 1
+source "$REPO/tools/env.sh"
 LIB=$PWD/third_party/physical-ai-studio/library
 [[ -x $LIB/.venv/bin/physicalai ]] || {
     echo "[physicalai] $LIB/.venv is missing. Run the install block in this file." >&2
@@ -62,7 +63,7 @@ EXPORT_BACKEND=${EXPORT_BACKEND:-onnx}
 EXTRA_ARGS=${EXTRA_ARGS:-}
 VIDEO_BACKEND=${VIDEO_BACKEND:-pyav}
 CKPT_EVERY=${CKPT_EVERY:-2000}
-OUT_ROOT=${OUT_ROOT:-/data/dust/user/oezkanay/physicalai_runs}
+OUT_ROOT=${OUT_ROOT:-$HOME/physicalai_runs}
 RUN_DIR=$OUT_ROOT/${SLURM_JOB_NAME:-physicalai_fit}_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}
 read -r -a EXTRA <<< "$EXTRA_ARGS"
 STEPS=()

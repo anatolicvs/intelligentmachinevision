@@ -4,7 +4,7 @@
 
 ### What is imitation learning?
 
-Plain words: you show the robot how to do the task, and the robot learns to do the same.
+You show the robot how to do the task, and the robot learns to do the same.
 You do not write a program for the motion. You do not write a reward. You give examples.
 
 The tutorial states it in one line: "Given: demonstrations or demonstrator. Goal: train a policy to mimic
@@ -28,7 +28,7 @@ flowchart LR
 
 ### Why it matters for robotics
 
-| Reason | Plain words | Source |
+| Reason | Meaning | Source |
 |---|---|---|
 | Rewards are hard to write | "Fold the towel" is easy to show and hard to score. A wrong reward teaches a wrong trick: the boat of S41 circles for points and never finishes the race. | S41 |
 | Trial and error is expensive on hardware | Reinforcement learning needs many attempts. A real robot is slow, and a bad attempt can break it. Imitation starts from good behavior. | S148 (sample complexity, cost of experimentation), S107-S108 |
@@ -43,7 +43,7 @@ sample complexity, cost of experimentation, simulator availability, generalizati
 With a fast simulator and a clear reward, reinforcement learning can exceed the demonstrator; see
 [`reinforcement_learning/`](../../../reinforcement_learning/README.md).
 
-### This lesson in plain words
+### What this lesson teaches
 
 Imitation learning trains a policy from an expert's demonstrations instead of a reward.
 Behavioral cloning (BC) copies the expert like a supervised classifier. It fails because its own mistakes
@@ -69,10 +69,10 @@ the PDF for study and does not copy slide images into other documents.
 
 | Word | Meaning |
 |---|---|
-| Expert $\pi^*$ | The demonstrator: a human, a planner or a trained policy (S11). |
-| $P^*$ | The state distribution of the expert's demonstrations (S17). |
-| $P(s\mid\theta)$ | The state distribution that the learner $\pi_\theta$ itself visits (S28). |
-| $\varepsilon$ | The learner's training loss on expert states (S28). |
+| Expert $`\pi^*`$ | The demonstrator: a human, a planner or a trained policy (S11). |
+| $`P^*`$ | The state distribution of the expert's demonstrations (S17). |
+| $`P(s\mid\theta)`$ | The state distribution that the learner $`\pi_\theta`$ itself visits (S28). |
+| $`\varepsilon`$ | The learner's training loss on expert states (S28). |
 | Interactive expert | An expert who labels states that the learner reached (S24, S32). |
 
 ## Core Architecture
@@ -102,10 +102,12 @@ The flowchart is ours. The slides give the rules but no chart: S21 (use BC when)
 
 Behavioral cloning (S28, paraphrasing Ross and Bagnell 2010, Thm. 2.1):
 
-$$L(a^*,a^*)=0,\quad \varepsilon=\mathbb E_{(s,a^*)\sim P^*}\,L(a^*,\pi_\theta(s))\ \Rightarrow\ \mathbb E_{s\sim P(s\mid\theta)}\,L(a^*(s),\pi_\theta(s))=O(T\varepsilon)$$
+```math
+L(a^*,a^*)=0,\quad \varepsilon=\mathbb E_{(s,a^*)\sim P^*}\,L(a^*,\pi_\theta(s))\ \Rightarrow\ \mathbb E_{s\sim P(s\mid\theta)}\,L(a^*(s),\pi_\theta(s))=O(T\varepsilon)
+```
 
-"Error on T-step trajectory is $O(T^2\varepsilon)$" (S28). Plain words: one mistake at step $t$ can cost every
-remaining step. The chance of a first mistake grows with $t$. Summed over $T$ steps, that gives $T^2$.
+"Error on T-step trajectory is $`O(T^2\varepsilon)`$" (S28). One mistake at step $`t`$ can cost every
+remaining step. The chance of a first mistake grows with $`t`$. Summed over $`T`$ steps, that gives $`T^2`$.
 
 DAgger (S32, the sequential learning reduction, verbatim):
 
@@ -124,7 +126,7 @@ For m=1
 ```
 <!-- ste-lint: on -->
 
-The slides show the no-regret rate $R_M=O(1/\sqrt M)$ for DAgger (S33) but no $O(\varepsilon T)$ trajectory bound.
+The slides show the no-regret rate $`R_M=O(1/\sqrt M)`$ for DAgger (S33) but no $`O(\varepsilon T)`$ trajectory bound.
 That bound is Theorem 3.2 of Ross, Gordon and Bagnell (AISTATS 2011). Our experiment measures it.
 
 ## Prerequisites
@@ -154,14 +156,14 @@ That bound is Theorem 3.2 of Ross, Gordon and Bagnell (AISTATS 2011). Our experi
 ## The experiment
 
 Setup (ours): a lane with offsets -50 to 50. The expert steers back to 0. The learner is a lookup table.
-It picks a wrong action with probability $\varepsilon=0.01$ in states it trained on (its training error, S28).
+It picks a wrong action with probability $`\varepsilon=0.01`$ in states it trained on (its training error, S28).
 In a state without data it repeats its most common label, "keep straight".
 BC trains on 20 expert demonstrations. DAgger starts from them and adds 10 rounds of 20 learner rollouts (S32).
 Cost: 1 for each step off the lane centre. 5 seeds x 2000 episodes per horizon.
 
 ![Compounding error](figures/compounding_error.png)
 
-| Horizon T | BC cost | DAgger cost | $\varepsilon T^2/2$ | $\varepsilon T$ |
+| Horizon T | BC cost | DAgger cost | $`\varepsilon T^2/2`$ | $`\varepsilon T`$ |
 |---:|---:|---:|---:|---:|
 | 10 | 0.52 | 0.10 | 0.5 | 0.1 |
 | 20 | 1.99 | 0.20 | 2.0 | 0.2 |
@@ -174,9 +176,9 @@ What the numbers teach:
 
 | Observation | Reason |
 |---|---|
-| BC grows like $T^2$ for small $\varepsilon T$. | Each step adds a chance of a first mistake, and each mistake costs the rest of the episode. |
-| BC bends below $T^2$ at large T. | A first mistake becomes almost certain. The cost cannot exceed T. |
-| DAgger grows like $T$. | The learner saw the off-centre states and steers back after each mistake. Each mistake costs one step. |
+| BC grows like $`T^2`$ for small $`\varepsilon T`$. | Each step adds a chance of a first mistake, and each mistake costs the rest of the episode. |
+| BC bends below $`T^2`$ at large T. | A first mistake becomes almost certain. The cost cannot exceed T. |
+| DAgger grows like $`T`$. | The learner saw the off-centre states and steers back after each mistake. Each mistake costs one step. |
 
 Teach-back question: "Why does more expert data not fix BC here?" Gap check: the expert never leaves the
 centre, so more demonstrations add no off-centre state. Only data from the learner's own states helps (S19, S32).

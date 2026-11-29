@@ -23,6 +23,7 @@ Finding codes (E = error, W = warning):
   M05 E  a display math block that is indented, quoted, unclosed, empty or badly spaced
   M06 E  old math syntax ($$ ... $$)
   M07 E  a line break (\\\\) outside an environment, or a line that ends with a backslash
+  M08 E  a macro that GitHub does not render (\\colorbox, \\fcolorbox, \\definecolor, \\bbox, \\require, ...)
   P01 E  KaTeX cannot parse the expression (VS Code preview)
   P02 E  MathJax cannot parse the expression (GitHub)
   H01 E  a heading contains code, a link, emphasis or a character that changes the anchor
@@ -68,7 +69,15 @@ PSEUDO_MATH = re.compile(
 CODE_LIKE = re.compile(r"(\.(py|md|json|yaml|yml|toml|xml|pdf|sh|txt|csv|pkl|pt|npz|hdf5|mp4)\b|^[\w./-]+/[\w./*-]+$|^--?[\w-]+)")
 LINK = re.compile(r"(!?)\[([^\]\n]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 TABLE_DELIM = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
-ABS_PATH = re.compile(r"(?<![\w.])/(data/dust|home|Users|tmp)/[\w./-]+")
+ABS_PATH = re.compile(r"(?<![\w.])/(data|home|Users|tmp)/[\w./-]+")
+# KaTeX and MathJax both parse these, but GitHub blocks them or lacks their extension (bbox, html, require).
+GITHUB_BLOCKED = re.compile(r"\\(colorbox|fcolorbox|definecolor|bbox|require|href|class|cssId|style)(?![A-Za-z])")
+
+
+def check_github_macros(doc, no, tex):
+    for m in GITHUB_BLOCKED.finditer(tex):
+        hint = "use \\textcolor{color}{...}" if "color" in m.group(1) else "remove it"
+        doc.add(no, "M08", f"GitHub does not render `\\{m.group(1)}`: {hint}")
 
 
 class Doc:
@@ -188,6 +197,7 @@ def check_inline_math(doc, no, line, masked, start, end, tex, is_heading):
         doc.add(no, "M04", "math in a heading: move it to the text below the heading")
     if re.search(r"<[A-Za-z][^>]*>", masked[:start]):
         doc.add(no, "M04", "math after an HTML tag on the same line does not render in VS Code")
+    check_github_macros(doc, no, tex)
     doc.math.append({"line": no, "tex": tex, "display": False})
 
 
@@ -358,6 +368,7 @@ def finish_display(doc, start, end, math_lines, close_line, lines, close_idx):
             elif depth <= 0:
                 doc.add(no, "M07", "`\\\\` outside an environment gives no line break on GitHub: "
                                    "use \\begin{aligned} ... \\end{aligned}")
+        check_github_macros(doc, no, l)
     doc.math.append({"line": start, "tex": tex, "display": True})
 
 

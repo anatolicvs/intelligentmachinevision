@@ -1,21 +1,20 @@
 #!/bin/bash
 #SBATCH --time=1-00:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxgpu
-#SBATCH --constraint="A100|L40S|H100|H200"
+# imv-gpu: default  # compute capability 8.0 or higher (A100, L40S, H100, H200)
 #SBATCH --job-name=mjlab_rl
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Train a legged-locomotion policy with mjlab-agility (Agility Digit V3,
 # MuJoCo Warp, PPO via rsl_rl). The job writes .pt checkpoints and an ONNX
 # file of the policy. Submit from the repository root.
 #
-#   sbatch slurms/mjlab_rl.sh
-#   sbatch --partition=hpcgwgpu --export=ALL,TASK=Mjlab-Velocity-Rough-Digit-V3 slurms/mjlab_rl.sh
-#   sbatch --export=ALL,NUM_ENVS=256,MAX_ITERATIONS=20 slurms/mjlab_rl.sh
+#   tools/submit.sh slurms/mjlab_rl.sh
+#   tools/submit.sh --export=ALL,TASK=Mjlab-Velocity-Rough-Digit-V3 slurms/mjlab_rl.sh
+#   tools/submit.sh --export=ALL,NUM_ENVS=256,MAX_ITERATIONS=20 slurms/mjlab_rl.sh
 #
 # Variables:
 #   TASK            Mjlab-Velocity-Flat-Digit-V3 (default),
@@ -23,23 +22,25 @@
 #   NUM_ENVS        parallel worlds, default 2048 (the README value)
 #   MAX_ITERATIONS  PPO iterations, default 12000 (the README value)
 #   SEED            random seed, default: the array task id, or 42
-#   LOG_ROOT        working directory of the run. The trainer writes
-#                   logs/rsl_rl/<experiment>/<timestamp>/ below it.
+#   LOG_ROOT        working directory of the run. Default $HOME/mjlab_runs. The trainer
+#                   writes logs/rsl_rl/<experiment>/<timestamp>/ below it.
 #   EXTRA_ARGS      more train options, added last
 #
-# Install one time on a login node (needs internet). The repository lock file
+# Install one time on a login node (needs internet), from the repository root. The mjlab-agility lock file
 # names a MuJoCo development build that py.mujoco.org no longer serves
 # (HTTP 404), and newer MuJoCo builds break the pinned mujoco_warp revision
 # (mjENBL_MULTICCD is gone). Thus sync without the lock, then pin the releases:
+#   source tools/env.sh                    # pixi from your site file
 #   cd third_party/mjlab-agility
-#   module load maxwell pixi
 #   pixi exec uv sync --extra cu128 --upgrade-package mujoco --managed-python --python 3.12
 #   git checkout uv.lock
 #   pixi exec uv pip install --python .venv/bin/python mujoco==3.5.0 warp-lang==1.12.0 --index-url https://pypi.org/simple
 
 set +u
 
-cd "${SLURM_SUBMIT_DIR:-$(dirname "${BASH_SOURCE[0]}")/..}" || exit 1
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+cd "$REPO" || exit 1
+source "$REPO/tools/env.sh"
 MJ=$PWD/third_party/mjlab-agility
 [[ -x $MJ/.venv/bin/train ]] || {
     echo "[mjlab] $MJ/.venv is missing. Run the install block in this file." >&2
@@ -50,7 +51,7 @@ NUM_ENVS=${NUM_ENVS:-2048}
 MAX_ITERATIONS=${MAX_ITERATIONS:-12000}
 SEED=${SEED:-${SLURM_ARRAY_TASK_ID:-42}}
 EXTRA_ARGS=${EXTRA_ARGS:-}
-LOG_ROOT=${LOG_ROOT:-/data/dust/user/oezkanay/mjlab_runs}
+LOG_ROOT=${LOG_ROOT:-$HOME/mjlab_runs}
 read -r -a EXTRA <<< "$EXTRA_ARGS"
 
 set -u

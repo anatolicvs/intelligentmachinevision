@@ -47,7 +47,7 @@ Maxwell runs jobs through Slurm. Thus the Slurm backend is ours: one array task 
 Run every command from `reinforcement_learning`.
 Start each Python command with `pixi run --frozen`. Plain `pixi run` stops on a network fetch on Maxwell.
 
-| Concept | Plain words | Code | Page section |
+| Concept | Meaning | Code | Page section |
 |---|---|---|---|
 | Algorithm as a function | One call trains one run. Each hyperparameter is a keyword argument. | [`algos.py:62`](algos.py) `ppo`, [`algos.py:163`](algos.py) `dqn` | Launching from Scripts |
 | Launcher | `python -m experiments.run ALGO --flag VALUES`. | [`run.py:145`](run.py) `main` | Launching from the Command Line |
@@ -104,7 +104,7 @@ Start each Python command with `pixi run --frozen`. Plain `pixi run` stops on a 
 
 ## 4. Lesson 1: one run is one function call
 
-**Plain words.** An algorithm is a plain Python function. You call it with keyword arguments. It trains, writes files and returns.
+An algorithm is a plain Python function. You call it with keyword arguments. It trains, writes files and returns.
 
 **Analogy.** A coffee machine with buttons. Each button is one keyword argument. One press makes one cup.
 
@@ -144,7 +144,7 @@ The test `test_dqn_thunk_called_directly` runs this call with 400 CartPole steps
 
 ## 5. Lesson 2: values pass through `eval()`
 
-**Plain words.** The launcher gives each value text to Python's `eval()`. Thus a number becomes a number and a list becomes a list.
+The launcher gives each value text to Python's `eval()`. Thus a number becomes a number and a list becomes a list.
 
 **Analogy.** A calculator that reads what you type. `2+2` gives `4`. A word it does not know stays a word.
 
@@ -175,7 +175,7 @@ Bash also reads `[32,32]` as a file pattern. Quote each bracket token: `"--hid[h
 
 ## 6. Lesson 3: several values start every combination
 
-**Plain words.** Give two values to one flag and three to another. The launcher starts 2 x 3 = 6 experiments.
+Give two values to one flag and three to another. The launcher starts 2 x 3 = 6 experiments.
 
 **Analogy.** A menu with 2 sizes and 3 flavours has 6 different cups.
 
@@ -212,7 +212,7 @@ One list value needs its own list: `add("hid", [[64, 64]])`. The test `test_a_si
 
 ## 7. Lesson 4: special flags
 
-**Plain words.** A few flags are not hyperparameters. They choose the environment, the CPU budget, the name and the folder.
+A few flags are not hyperparameters. They choose the environment, the CPU budget, the name and the folder.
 
 **Analogy.** On a parcel, the contents are the hyperparameters. The address label is the config flags.
 
@@ -261,7 +261,7 @@ The parallelism comes from the array: 9 experiments run on 9 nodes at the same t
 
 ## 8. Lesson 5: where results are saved
 
-**Plain words.** The folder name tells you the setting without opening a file. All seeds of one setting share one folder.
+The folder name tells you the setting without opening a file. All seeds of one setting share one folder.
 
 **Analogy.** A library shelf. The shelf label is the setting. Each book on the shelf is one seed.
 
@@ -326,7 +326,7 @@ Then its seeds would land in two folders. Thus one grid takes its time once, at 
 
 ## 9. Lesson 6: `ExperimentGrid` from a script
 
-**Plain words.** A script builds the same grid with `add()` lines. It is easier to keep and to review than a long command.
+A script builds the same grid with `add()` lines. It is easier to keep and to review than a long command.
 
 **Analogy.** A recipe card in place of a spoken order.
 
@@ -377,7 +377,7 @@ A lambda stops with an error ([`run_utils.py:107`](run_utils.py) `callable_ref`)
 
 ## 10. Lesson 7: seeds
 
-**Plain words.** A seed fixes all random numbers of one run. Another seed gives another run of the same setting.
+A seed fixes all random numbers of one run. Another seed gives another run of the same setting.
 The spread between seeds shows how much of a difference is luck.
 
 **Analogy.** Three dice throws tell you more about a die than one throw.
@@ -408,7 +408,7 @@ Thus one seed is reproducible on one CPU type only. This is one more reason for 
 
 ## 11. Lesson 8: the Slurm backend (ours)
 
-**Plain words.** The launcher writes the grid to a JSON file. Then it submits one Slurm array.
+The launcher writes the grid to a JSON file. Then it submits one Slurm array.
 Array task `i` runs experiment `i` of the file.
 
 **Analogy.** A teacher gives a numbered worksheet to each student. All students work at the same time.
@@ -486,7 +486,7 @@ The Intel E5-2640 v4 nodes needed 4.4 s per iteration. The AMD EPYC nodes needed
 
 ## 12. Lesson 9: plot the mean over seeds
 
-**Plain words.** All runs with the same `exp_name` form one curve. The line is their mean. The band is ±1 standard deviation.
+All runs with the same `exp_name` form one curve. The line is their mean. The band is ±1 standard deviation.
 
 **Analogy.** A weather forecast: one line for the expected value, a band for the spread.
 
@@ -521,7 +521,7 @@ Add `--count` to see each seed as its own line.
 
 ## 13. Observe: the PPO `clip_ratio` sweep on the SO-100 arm
 
-**Question.** The PPO paper (Schulman et al. 2017, [arXiv 1707.06347](https://arxiv.org/abs/1707.06347), Table 1) compares clip $\epsilon$ = 0.1, 0.2, 0.3.
+**Question.** The PPO paper (Schulman et al. 2017, [arXiv 1707.06347](https://arxiv.org/abs/1707.06347), Table 1) compares clip $`\epsilon`$ = 0.1, 0.2, 0.3.
 It reports average normalized scores 0.76, 0.82 and 0.70: 7 MuJoCo tasks, 3 seeds, 1M steps.
 What does the same sweep do on our arm task? The digest of the paper is [`third_party/_digests/ppo.md`](../../third_party/_digests/ppo.md).
 

@@ -1,7 +1,7 @@
 {
- "suite": "libero_10", "job": "26018869", "host": "max-wng057.desy.de", "gpu": "NVIDIA A100 80GB PCIe", "gpu_memory_total_mib": 81920,
+ "suite": "libero_10", "job": "26018869", "host": "node-a22b", "gpu": "NVIDIA A100 80GB PCIe", "gpu_memory_total_mib": 81920,
  "trials_per_task": 50, "seed": 7, "task_ids": "0 1", "num_envs": 8,
- "checkpoint": "/data/dust/group/it/crystalsfirst/aytac/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000", "cosmos_framework_commit": "1f1737931214166d5e7b253def319c562cf7a1eb", "libero_commit": "f78abd68ee283de9f9be3c8f7e2a9ad60246e95c",
+ "checkpoint": "$IMV_DATA/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000", "cosmos_framework_commit": "1f1737931214166d5e7b253def319c562cf7a1eb", "libero_commit": "f78abd68ee283de9f9be3c8f7e2a9ad60246e95c",
  "server_ready_seconds": 41, "probe_seconds": 376, "client_seconds": 2311, "wall_seconds": 2728,
  "gpu_peak_total_mib": 39255, "gpu_peak_server_mib": 31714,
  "probe_exit_code": 0, "client_exit_code": 0, "convert_exit_code": 0,

@@ -1,6 +1,6 @@
 """Lesson E: is the LIBERO simulator deterministic? Run one trial with a fixed action list and print hashes.
 
-Plain words. Two evaluation runs with the same seed give different step counts (vla/libero_eval/README.md).
+Two evaluation runs with the same seed give different step counts (vla/libero_eval/README.md).
 The cause is in the policy server or in the simulator. This tool takes the policy away: it sends a fixed list of
 actions to the simulator and hashes all states and all images. Run it in two processes. Equal hashes: the simulator
 and the renderer are deterministic, so the cause is in the policy server. Different hashes: the simulator is one cause.

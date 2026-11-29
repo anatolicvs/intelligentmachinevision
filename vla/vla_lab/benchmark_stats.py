@@ -1,6 +1,6 @@
 """How to read a VLA benchmark number: success rates are counts, counts have error bars.
 
-Plain words. A paper reports "98 % on LIBERO". That number is k successes out of n trials. With n = 500 trials the
+A paper reports "98 % on LIBERO". That number is k successes out of n trials. With n = 500 trials the
 true success rate can be anywhere between about 96 % and 99 %. So "99 % against 98 %" is no evidence.
 This module turns that sentence into numbers.
 

@@ -1,7 +1,7 @@
 """Demo of the ergodic-control lesson: one seed, five stages, about one minute. Saves figures/00_demo.png.
 
 Run from the repository root:
-    /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m fundamentals.ergodic_control.demo
+    "${IMV_DATA:-$HOME/imv_data}/ergodic/venv/bin/python" -m fundamentals.ergodic_control.demo
     pixi run --frozen -e pora python -m fundamentals.ergodic_control.demo      # the same, with the repo environment
 """
 

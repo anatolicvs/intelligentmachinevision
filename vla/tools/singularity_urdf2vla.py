@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-Docker Singularity dispatcher for upstream ``third_party/urdf2vla`` on DESY Maxwell.
+"""Zero-Docker Singularity dispatcher for upstream ``third_party/urdf2vla`` on a Slurm cluster.
 
 Upstream ``urdf2vla`` (``src/urdf2vla/runtime/dispatch.py``) dispatches heavy skills via
 ``docker exec`` into ``urdf2vla-sim`` and ``urdf2vla-gr00t``. On EL9 HPC clusters with
@@ -8,7 +8,7 @@ unmodified upstream submodule** by routing:
   - **host skills** (`init`, `inspect_robot`, `configure_robot`, `configure_task`,
     `configure_camera`, `configure_vla_interface`, `status`, `answer`, `show`, `diagnose`)
     directly in Python (`third_party/mujoco_playground/.venv/bin/python`) with
-    ``URDF2VLA_RUNTIME=vla/singularity/runtime_maxwell.yaml`` (`mode: local`);
+    ``URDF2VLA_RUNTIME=vla/singularity/runtime_singularity.yaml`` (`mode: local`);
   - **sim skills** (`import_robot`, `launch_sim`, `setup_teleoperation`,
     `collect_dataset`, `mimic_source`, `mimic_generate`) through
     ``vla/singularity/run_sim.sh`` (`urdf2vla_arena.sif`, RTX GPU);
@@ -42,7 +42,7 @@ VLA_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = VLA_DIR.parent
 UPSTREAM_ROOT = REPO_ROOT / "third_party" / "urdf2vla"
 UPSTREAM_SRC = UPSTREAM_ROOT / "src"
-RUNTIME_YAML = VLA_DIR / "singularity" / "runtime_maxwell.yaml"
+RUNTIME_YAML = VLA_DIR / "singularity" / "runtime_singularity.yaml"
 RUN_SIM = VLA_DIR / "singularity" / "run_sim.sh"
 RUN_GROOT = VLA_DIR / "singularity" / "run_gr00t.sh"
 
@@ -160,7 +160,7 @@ def _run_evaluate_cohosted(extra: list[str], env: dict[str, str], dry_run: bool)
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Run upstream urdf2vla skills on DESY Maxwell using Singularity instead of Docker.",
+        description="Run upstream urdf2vla skills on a Slurm cluster using Singularity instead of Docker.",
         add_help=True,
     )
     parser.add_argument("--dry-run", action="store_true", help="Print the Singularity/Python command without executing")

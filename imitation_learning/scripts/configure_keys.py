@@ -18,7 +18,7 @@ import cv2
 import numpy as np
 
 # Default output location (next to this script)
-DEFAULT_KEYMAP_PATH = Path(__file__).resolve().parent.parent / "hw3" / "keymap.json"
+DEFAULT_KEYMAP_PATH = Path(__file__).resolve().parent.parent / "so100_imitation" / "keymap.json"
 
 # Every configurable action with a human-readable description and its default
 # (raw_code, ascii_code) — used both as documentation and as fallback.

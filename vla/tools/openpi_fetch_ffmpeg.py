@@ -1,7 +1,7 @@
 """Give the openpi environment FFmpeg 7 shared libraries, without sudo. Standard library only.
 
-Plain words. openpi reads LeRobot videos with `torchcodec`. torchcodec does not bring FFmpeg along: it looks for
-the FFmpeg shared libraries of the system. The Maxwell nodes have none, so openpi's test
+openpi reads LeRobot videos with `torchcodec`. torchcodec does not bring FFmpeg along: it looks for
+the FFmpeg shared libraries of the system. The nodes of our cluster have none, so openpi's test
 `test_with_real_dataset` failed with "Could not load libtorchcodec". This tool downloads one pinned FFmpeg build
 and keeps only its FFmpeg libraries in one directory. Put that directory in LD_LIBRARY_PATH and torchcodec loads.
 
@@ -30,8 +30,8 @@ The SHA-256 below is the digest that the GitHub release API reports for that fil
 Run (login node or any node with internet), from the repository root:
   python3 -I vla/tools/openpi_fetch_ffmpeg.py            # download, verify, unpack
   python3 -I vla/tools/openpi_fetch_ffmpeg.py --check    # only check that the directory is complete
-Target: /data/dust/group/it/crystalsfirst/aytac/openpi/ffmpeg7/lib (change with --root).
-Then: export LD_LIBRARY_PATH=/data/dust/group/it/crystalsfirst/aytac/openpi/ffmpeg7/lib:$LD_LIBRARY_PATH
+Target: $IMV_DATA/openpi/ffmpeg7/lib (change with --root).
+Then: export LD_LIBRARY_PATH=$IMV_DATA/openpi/ffmpeg7/lib:$LD_LIBRARY_PATH
 """
 
 from __future__ import annotations
@@ -39,6 +39,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -46,7 +47,7 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-ROOT = "/data/dust/group/it/crystalsfirst/aytac/openpi/ffmpeg7"
+ROOT = str(Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "openpi" / "ffmpeg7")
 RELEASE = "autobuild-2026-07-31-14-10"
 NAME = "ffmpeg-n7.1.5-12-g1fdbca85aa-linux64-lgpl-shared-7.1.tar.xz"
 URL = f"https://github.com/BtbN/FFmpeg-Builds/releases/download/{RELEASE}/{NAME}"

@@ -1,0 +1,44 @@
+{
+ "cards": [
+  {
+   "id": "7e32c3427177",
+   "front": "In 1D, what does the Kalman gain K tell you?",
+   "back": "The share of the gap z - mu that the update takes: K = sigma^2 / (sigma^2 + r), between 0 and 1.",
+   "notebook": "interactive_math/robotics/06_kalman_1d.py",
+   "title": "Kalman filter in one dimension",
+   "tags": "interactive_math::robotics::06_kalman_1d"
+  },
+  {
+   "id": "28d94f357e11",
+   "front": "Why is the posterior variance smaller than the prior variance and smaller than r?",
+   "back": "Information adds: 1/sigma'^2 = 1/sigma^2 + 1/r. Each term is positive.",
+   "notebook": "interactive_math/robotics/06_kalman_1d.py",
+   "title": "Kalman filter in one dimension",
+   "tags": "interactive_math::robotics::06_kalman_1d"
+  },
+  {
+   "id": "18cbfa37a46b",
+   "front": "A random walk is measured at every step. What does the steady-state gain depend on?",
+   "back": "Only on the ratio q/r. Scale q and r by the same factor, and K stays the same.",
+   "notebook": "interactive_math/robotics/06_kalman_1d.py",
+   "title": "Kalman filter in one dimension",
+   "tags": "interactive_math::robotics::06_kalman_1d"
+  },
+  {
+   "id": "99557ee86dc5",
+   "front": "Write the prediction step for x' = x + u + w, w ~ N(0, q).",
+   "back": "mu_bar = mu + u, sigma_bar^2 = sigma^2 + q. Prediction moves the mean and adds doubt.",
+   "notebook": "interactive_math/robotics/06_kalman_1d.py",
+   "title": "Kalman filter in one dimension",
+   "tags": "interactive_math::robotics::06_kalman_1d"
+  },
+  {
+   "id": "f8b0ddca9612",
+   "front": "Which noise is Q and which is R in the Freiburg SS23 slides, and in Thrun's book?",
+   "back": "SS23 slides: Q motion noise, R measurement noise. Thrun's book: R motion, Q measurement.",
+   "notebook": "interactive_math/robotics/06_kalman_1d.py",
+   "title": "Kalman filter in one dimension",
+   "tags": "interactive_math::robotics::06_kalman_1d"
+  }
+ ]
+}

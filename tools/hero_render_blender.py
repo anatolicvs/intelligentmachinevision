@@ -6,9 +6,9 @@ of the arm and the pose of each part in each simulation frame. This script draws
 It changes no pose: what you see is where the physics simulation put the parts.
 
 Renderer: Blender Cycles as a Python module (`bpy` 5.0.1, GPL). It needs no display and no GPU.
-Environment (outside the repository): /data/dust/group/it/crystalsfirst/aytac/blender/venv
-Run on Slurm: `sbatch slurms/hero_image.sh`. Run by hand (about 2 minutes on 16 CPU cores):
-  /data/dust/group/it/crystalsfirst/aytac/blender/venv/bin/python tools/hero_render_blender.py
+Environment (outside the repository): $IMV_DATA/blender/venv (the default of IMV_DATA is ~/imv_data).
+Run on Slurm: `tools/submit.sh slurms/hero_image.sh`. Run by hand (about 2 minutes on 16 CPU cores):
+  "${IMV_DATA:-$HOME/imv_data}"/blender/venv/bin/python tools/hero_render_blender.py
 
 Colors: the printed parts get the yellow of the URDF in the Rerun example `animated_urdf`
 (`so100.urdf`, material "3d_printed", rgba 1.0 0.82 0.12). The servos get its dark gray (material "sts3215").

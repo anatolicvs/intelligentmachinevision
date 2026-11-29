@@ -1,7 +1,7 @@
 """Tests of the object map lab. Each test checks one statement of the lesson (README.md in the folder above).
 
 Run (from the repository root):
-    /data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python -m pytest -q perception/object_map
+    $IMV_DATA/rerun_env/venv/bin/python -m pytest -q perception/object_map
 The tests need NumPy, SciPy, MuJoCo, scikit-image, rerun-sdk 0.44.0 and datafusion. They need no GPU and no display.
 """
 

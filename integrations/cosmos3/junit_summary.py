@@ -1,6 +1,6 @@
 """Count the results of pytest runs from their JUnit XML files (ours). Standard library only.
 
-Plain words: pytest can write one XML file for each run. Each test is one ``<testcase>`` element.
+pytest can write one XML file for each run. Each test is one ``<testcase>`` element.
 A child element says what happened: ``<failure>``, ``<error>`` or ``<skipped>``. No child means "passed".
 This tool counts the four results for each file and writes one table and one JSON file.
 

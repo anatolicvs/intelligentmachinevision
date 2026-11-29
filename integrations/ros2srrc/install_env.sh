@@ -1,11 +1,11 @@
 #!/bin/bash
 # Install the pixi environment and the extra source packages of the ros2srrc integration (ours).
-# Run one time on a node with internet (login node or max-wng*). About 11 GB, 2 to 3 minutes.
+# Run one time on a node with internet, for example the login node. About 11 GB, 2 to 3 minutes.
 #
 #   bash integrations/ros2srrc/install_env.sh
 #
 # Variables:
-#   ROS2SRRC_WS   work directory. Default /data/dust/group/it/crystalsfirst/aytac/ros2srrc_ws
+#   ROS2SRRC_WS   work directory. Default $IMV_DATA/ros2srrc_ws
 #
 # What it does:
 #   1. Copies pixi.toml and pixi.lock to $ROS2SRRC_WS/env. pixi writes .pixi/ next to the manifest,
@@ -19,10 +19,10 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
-ROS2SRRC_WS=${ROS2SRRC_WS:-/data/dust/group/it/crystalsfirst/aytac/ros2srrc_ws}
+# shellcheck source=tools/env.sh
+source "$REPO/tools/env.sh"
+ROS2SRRC_WS=${ROS2SRRC_WS:-$IMV_DATA/ros2srrc_ws}
 
-source /etc/profile.d/modules.sh
-module load maxwell pixi >/dev/null 2>&1
 mkdir -p "$ROS2SRRC_WS/env" "$ROS2SRRC_WS/src"
 
 echo "[ros2srrc_env] step 1/4: manifest and lock file to $ROS2SRRC_WS/env"

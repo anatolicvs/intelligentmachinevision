@@ -3,7 +3,7 @@ From: nvcr.io/nvidia/isaac-sim:6.2.0
 
 %labels
     Author intelligentmachinevision
-    Description urdf2vla Simulation Container (Isaac Sim 6.2.0 + Isaac Lab 3.0.0 + Isaac Lab Arena b9e37c5) for DESY Maxwell Singularity
+    Description urdf2vla Simulation Container (Isaac Sim 6.2.0 + Isaac Lab 3.0.0 + Isaac Lab Arena b9e37c5) for Singularity HPC clusters
 
 %help
     Replaces urdf2vla's Docker image `urdf2vla/isaaclab_arena:b9e37c5` on EL9 HPC
@@ -11,7 +11,7 @@ From: nvcr.io/nvidia/isaac-sim:6.2.0
 
     Build on a node with internet access & >= 100 GB scratch:
         bash vla/singularity/build_containers.sh arena
-    Run on a Maxwell RTX GPU node (L40S / RTX6000 / A6000):
+    Run on an RTX GPU node (L40S / RTX6000 / A6000):
         vla/singularity/run_sim.sh -m urdf2vla.sim.entry launch_sim --project projects/franka
 
 %post
@@ -40,7 +40,8 @@ From: nvcr.io/nvidia/isaac-sim:6.2.0
     /workspaces/isaaclab_arena/submodules/IsaacLab/isaaclab.sh -p -m pip install --no-cache-dir \
         h5py msgpack pyzmq pydantic pyyaml imageio imageio-ffmpeg rerun-sdk
 
-    mkdir -p /workspace /data/dust /tmp/vla_sim_cache
+    # run_sim.sh binds $HOME at its host path. Singularity creates missing bind points (underlay or overlay).
+    mkdir -p /workspace /tmp/vla_sim_cache
 
 %environment
     export ACCEPT_EULA=Y

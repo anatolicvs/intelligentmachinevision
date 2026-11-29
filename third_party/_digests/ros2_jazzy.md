@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: ROS 2 comes in releases. One release is a "distribution" and has a name.
+ROS 2 comes in releases. One release is a "distribution" and has a name.
 `jazzy` is the distribution of May 2024. It gets fixes until May 2029.
 The packages of one distribution fit together: MoveIt 2, `ros2_control`, the simulator bridge.
 The packages of two distributions do not fit together. Thus you select one distribution and stay on it.
@@ -26,7 +26,7 @@ The exercise book gives page numbers. They are correct only if all books are fro
 
 Citation keys: `[D1]` to `[G3]` are the rows of the table "Sources" at the end.
 `S:` = `third_party/ros2srrc/` (branch `jazzy`, `387b262`). `[run]` = Slurm job 26016948 on 2026-11-28.
-`[try]` = a run by hand on the node `max-wng012` on 2026-11-28.
+`[try]` = a run by hand on an interactive GPU node on 2026-11-28.
 
 What runs in this repository, and what does not:
 
@@ -36,7 +36,7 @@ What runs in this repository, and what does not:
 | MoveIt 2, `ros2_control`, Gz Harmonic | Runs without a display on a CPU node. | [`integrations/ros2srrc/`](../../integrations/ros2srrc/README.md), `[run]` |
 | MoveIt 2 with the default RMW (Fast DDS) | Fails here: 3 of 3 runs. Cyclone DDS passes. | `[try]`, section "RMW" |
 | Camera sensor in Gz without a display | Runs with software rendering (llvmpipe). | `[run]` step 5 |
-| `ros2 run` of a script with `#!/usr/bin/python3` | Fails here. That path is Python 3.9 on Maxwell. | `[try]`, section "Python" |
+| `ros2 run` of a script with `#!/usr/bin/python3` | Fails here. That path is Python 3.9 on our cluster. | `[try]`, section "Python" |
 | RViz, Gz GUI | Not started. | - |
 | A real robot, a real-time kernel | Not here. | - |
 
@@ -82,7 +82,7 @@ The version numbers come from `conda-meta/` of the installed environment (`insta
 
 ## Support window
 
-Plain words: an LTS distribution lives 5 years. A distribution between two LTS releases lives 18 months.
+An LTS distribution lives 5 years. A distribution between two LTS releases lives 18 months.
 Source of the rule: `[R1]` lines 50 and 58.
 
 | Distribution | Release date | EOL date | Source |
@@ -104,7 +104,7 @@ Source of the rule: `[R1]` lines 50 and 58.
 
 ## Jazzy and Gz Harmonic
 
-Plain words: before Jazzy you selected a Gazebo version yourself. Jazzy names one: Harmonic.
+Before Jazzy you selected a Gazebo version yourself. Jazzy names one: Harmonic.
 
 | Fact | Detail | Source |
 |---|---|---|
@@ -185,12 +185,12 @@ Over the 15 robots (Slurm 26016949) the largest Gz joint error of a check was 1.
 | Fact | Detail | Source |
 |---|---|---|
 | Jazzy on Ubuntu 24.04 | Python 3.12.3: the system Python is the ROS Python. | `[D2]` line 112 |
-| Maxwell (EL 9) | `/usr/bin/python3` is Python 3.9.25. The conda environment has Python 3.12.16. | `[try]` `/usr/bin/python3 --version` |
+| Our cluster (EL 9) | `/usr/bin/python3` is Python 3.9.25. The conda environment has Python 3.12.16. | `[try]` `/usr/bin/python3 --version` |
 | Effect | 20 `ros2srrc` scripts start with `#!/usr/bin/python3`. `ros2 run` then loads `rclpy` with Python 3.9 and stops. | `S:ros2srrc_execution/python/ExecuteProgram.py:1`, `[try]` |
 | Error text | `ModuleNotFoundError: No module named 'rclpy._rclpy_pybind11'` | `[try]` log `mock_try2/program.log` |
 | What we do | We start the installed script with the Python of the environment. | `integrations/ros2srrc/run_program.py` |
 
-## RoboStack on Maxwell: what we measured
+## RoboStack on our cluster: what we measured
 
 | Question | Result | Evidence |
 |---|---|---|
@@ -207,7 +207,7 @@ Over the 15 robots (Slurm 26016949) the largest Gz joint error of a check was 1.
 
 | Step | Content |
 |---|---|
-| Plain words | A distribution is one fixed set of package versions. Jazzy is the set of May 2024. It pairs with Gz Harmonic. Code for Humble needs changes, because package names, plugin names and parameter names changed. |
+| Summary | A distribution is one fixed set of package versions. Jazzy is the set of May 2024. It pairs with Gz Harmonic. Code for Humble needs changes, because package names, plugin names and parameter names changed. |
 | Analogy | The school book edition (Overview). A second analogy: the RMW is the postal service. The letters are the same; one service lost our letters, a second one did not. |
 | Teach-back question | The upstream guide sets `RMW_IMPLEMENTATION=rmw_cyclonedds_cpp`. Jazzy has a default RMW. What is the default, what happened here with it, and how did we see it? |
 | Answer to check | The default is Fast DDS (`rmw_fastrtps_cpp`). With it the `move` node got no joint state in 1 s: "Failed to fetch current robot state". The node stopped with exit code -11, and `/Move` did not answer. With Cyclone DDS all checks passed. |
@@ -217,11 +217,11 @@ Over the 15 robots (Slurm 26016949) the largest Gz joint error of a check was 1.
 
 ## Verification
 
-All rows: 2026-11-28, DESY Maxwell, glibc 2.34.
+All rows: 2026-11-28, our Slurm cluster, glibc 2.34.
 
 | Check | Command or evidence | Result |
 |---|---|---|
-| Environment and build | `sbatch slurms/ros2srrc_build.sh`, steps 1 and 2 | `[run]`: 38 tests passed. 35 of 35 packages built. |
+| Environment and build | `tools/submit.sh slurms/ros2srrc_build.sh`, steps 1 and 2 | `[run]`: 38 tests passed. 35 of 35 packages built. |
 | MoveIt 2 and `ros2_control`, mock hardware | Same job, step 3 | PASS |
 | MoveIt 2 and Gz Harmonic, server only | Same job, step 4 | PASS |
 | All 15 robots of `ros2srrc`, both modes | Slurm 26016949 (`SWEEP=1`) | 30 of 30 motion checks PASS. 30 of 30 demo programs PASS. |

@@ -1,6 +1,6 @@
 """Stage 5, ask the recording: read the .rrd back as tables and compute the evaluation from the recording itself.
 
-Plain words. A recording is not only a picture. It is a small database.
+A recording is not only a picture. It is a small database.
 Each component of each entity is one column. Each frame is one row.
 This script reads the columns of /belief, /truth, /seen and /metrics and computes:
 precision and recall of the confirmed objects, the position error, the time to confirm, the life of ghosts.

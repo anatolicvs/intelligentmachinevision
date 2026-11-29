@@ -83,3 +83,55 @@ def test_train_proof_file():
     assert report["status"] == "training path verified"
     assert reward["last_tenth_mean"] > reward["first_tenth_mean"]
     assert report["checkpoints"]
+
+
+import report_tables as rt  # noqa: E402
+
+
+def test_t975_table():
+    assert rt.t975(19) == 2.093
+    assert rt.t975(30) == 2.042
+    assert 1.96 < rt.t975(1000) < 1.98
+    values = [rt.t975(df) for df in (1, 2, 5, 10, 19, 30, 35, 50, 100, 500, 10**6)]
+    assert values == sorted(values, reverse=True)
+    with pytest.raises(ValueError):
+        rt.t975(0)
+
+
+def _result(errors, commands=None):
+    commands = commands or [[0.5, 0.0, 0.0]] * len(errors)
+    return {"episodes": [{"seed": 1000 + i, "command": c, "mean_velocity": [c[0] - e, c[1], c[2]]}
+                         for i, (c, e) in enumerate(zip(commands, errors))]}
+
+
+def test_paired_difference_known_values():
+    a, b = _result([0.3, 0.1, 0.2, 0.2]), _result([0.1, 0.1, 0.1, 0.1])
+    vx = rt.paired_difference(a, b)[0]
+    assert vx["n"] == 4 and vx["a_worse"] == 3
+    assert vx["mean"] == pytest.approx(0.1)
+    # differences 0.2, 0.0, 0.1, 0.1: sample standard deviation 0.08165, t(3) = 3.182
+    assert vx["high"] - vx["mean"] == pytest.approx(3.182 * 0.0816497 / 2.0, rel=1e-4)
+    assert rt.paired_difference(a, a)[0]["mean"] == 0.0
+
+
+def test_paired_difference_rejects_different_commands():
+    a = _result([0.1, 0.1], [[0.5, 0.0, 0.0], [0.2, 0.0, 0.0]])
+    b = _result([0.1, 0.1], [[0.5, 0.0, 0.0], [0.3, 0.0, 0.0]])
+    with pytest.raises(ValueError):
+        rt.paired_difference(a, b)
+
+
+def test_full_run_files():
+    """The statements of the README and of the digest on the full run of 9,001 iterations."""
+    report = load("train_full_9001.json")
+    reward = report["series"]["mean_reward"]
+    assert report["slurm_job"] == "26017925" and report["full_length"] is True
+    assert reward["samples"] == 9001 and reward["last_tenth_mean"] > 20.0
+    full = load("train_full_9001_sim2sim.json")["results"][0]
+    shipped = rt.select(load("policy_eval.json"))
+    proof = load("train_proof_sim2sim.json")["results"][0]
+    assert full["summary"]["falls"] == 0 and full["summary"]["episodes"] == 20
+    for axis in rt.paired_difference(full, shipped):
+        assert axis["low"] < 0.0 < axis["high"]            # not distinguishable from the shipped policy
+    vx, vy, _ = rt.paired_difference(full, proof)
+    assert vx["high"] < 0.0 and vy["high"] < 0.0             # better than the proof run in vx and vy

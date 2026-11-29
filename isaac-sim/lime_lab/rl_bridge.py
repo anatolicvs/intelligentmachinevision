@@ -29,7 +29,7 @@ from rl.common import set_seed  # noqa: E402
 
 
 def select_torch_device(prefer_cuda: bool = True) -> torch.device:
-    """Safely pick CUDA only if a real tensor op succeeds (guards Maxwell V100 nodes!)."""
+    """Safely pick CUDA only if a real tensor op succeeds (guards V100 nodes!)."""
     if prefer_cuda and torch.cuda.is_available():
         try:
             torch.ones(4, device="cuda").sum().item()

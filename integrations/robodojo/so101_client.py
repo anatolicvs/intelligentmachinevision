@@ -7,7 +7,7 @@ and result file (success_rate, score, eval_time in _result.json).
 
 Usage (from the repository root, after serve_policy.py started):
   third_party/mujoco_playground/.venv/bin/python integrations/robodojo/so101_client.py \
-      --url ws://127.0.0.1:19000 --episodes 20 --out /data/dust/user/oezkanay/eval_result/so101
+      --url ws://127.0.0.1:19000 --episodes 20 --out ~/eval_result/so101
 """
 
 import argparse

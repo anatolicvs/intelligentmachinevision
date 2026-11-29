@@ -20,9 +20,9 @@ import mujoco
 import numpy as np
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
-GROUP_ROOT = pathlib.Path(os.environ.get("RP1_ROOT", "/data/dust/group/it/crystalsfirst/aytac/rp1"))
+RP1_ROOT = pathlib.Path(os.environ.get("RP1_ROOT", pathlib.Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "rp1"))
 DESCRIPTION_DIR = pathlib.Path(os.environ.get("RP1_DESCRIPTION_DIR", REPO / "third_party" / "rp1_description"))
-INFERENCE_DIR = pathlib.Path(os.environ.get("RP1_INFERENCE_DIR", GROUP_ROOT / "clones" / "roboparty_inference"))
+INFERENCE_DIR = pathlib.Path(os.environ.get("RP1_INFERENCE_DIR", RP1_ROOT / "clones" / "roboparty_inference"))
 HERE = pathlib.Path(__file__).resolve().parent
 RESULTS_DIR = HERE / "results"
 FIGURES_DIR = pathlib.Path(os.environ.get("RP1_FIGURES_DIR", HERE / "figures"))

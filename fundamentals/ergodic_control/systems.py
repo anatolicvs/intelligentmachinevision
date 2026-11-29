@@ -1,6 +1,6 @@
 """Three robot models for ergodic control, and one loop that simulates each controller.
 
-Plain words. The same room is driven by three models of one robot:
+The same room is driven by three models of one robot:
     SingleIntegrator   you command the velocity (paper page 68, "first-order integrator")
     DoubleIntegrator   you command the acceleration (paper page 68, "second-order integrator")
     LimeDiffDrive      you command forward speed and turn rate of the TurtleBot3 Lime

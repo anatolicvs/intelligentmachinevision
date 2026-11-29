@@ -1,6 +1,6 @@
 """RT-1 / RT-2 action tokens in NumPy: continuous robot actions <-> 256 integer bins <-> a text string.
 
-Plain words. A language model can only write tokens. RT-2 writes a robot action as 8 integers:
+A language model can only write tokens. RT-2 writes a robot action as 8 integers:
 terminate, dx, dy, dz, droll, dpitch, dyaw, gripper. Each continuous value is cut into 256 equal bins.
 
 Sources:

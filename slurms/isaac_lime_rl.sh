@@ -1,13 +1,12 @@
 #!/bin/bash
 #SBATCH --time=0-12:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxgpu
-#SBATCH --constraint="A100|L40S|H100|H200"
+# imv-gpu: default  # compute capability 8.0 or higher (A100, L40S, H100, H200)
 #SBATCH --job-name=isaac_lime_rl
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Train our hand-written RL agents (PPO, SAC, DQN from reinforcement_learning/)
 # on TurtleBot3 Lime navigation (with Bias-Aware EKF sensor fusion) or 6-DoF
@@ -16,13 +15,14 @@
 #
 # Examples:
 #   # 5-seed PPO navigation with EKF sensor fusion + ablation:
-#   sbatch --array=0-4 --export=ALL,TASK=nav,ALGO=ppo,OBS_SOURCE=ekf_fused,ITERS=100 slurms/isaac_lime_rl.sh
+#   tools/submit.sh --array=0-4 --export=ALL,TASK=nav,ALGO=ppo,OBS_SOURCE=ekf_fused,ITERS=100 slurms/isaac_lime_rl.sh
 #
 #   # SAC on 6-DoF SARA arm reaching:
-#   sbatch --export=ALL,TASK=arm,ALGO=sac,ITERS=80 slurms/isaac_lime_rl.sh
+#   tools/submit.sh --export=ALL,TASK=arm,ALGO=sac,ITERS=80 slurms/isaac_lime_rl.sh
 #
-#   # Run inside Isaac Sim 6.2 Singularity on an RTX node:
-#   sbatch --partition=allgpu --constraint="L40S|RTX6000|A6000" --export=ALL,TASK=nav,ALGO=ppo,BACKEND=isaac,ITERS=30 slurms/isaac_lime_rl.sh
+#   # Run inside Isaac Sim 6.2 Singularity on an RTX node (the GPU class rtx of your site file;
+#   # run "source tools/env.sh" in your shell first):
+#   tools/submit.sh --partition="$IMV_GPU_PARTITION_RTX" --constraint="$IMV_GPU_CONSTRAINT_RTX" --export=ALL,TASK=nav,ALGO=ppo,BACKEND=isaac,ITERS=30 slurms/isaac_lime_rl.sh
 #
 # Variables:
 #   TASK        nav (LimeNavEnv + EKF fusion, default) or arm (LimeArmReachEnv)
@@ -32,13 +32,15 @@
 #   ITERS       training iterations (default: 60)
 #   N_STEPS     PPO rollout steps per iteration (default: 1024)
 #   SEED        random seed (default: SLURM_ARRAY_TASK_ID or 42)
-#   OUT_ROOT    root directory for checkpoints, TensorBoard & Rerun .rrd
+#   OUT_ROOT    root directory for checkpoints, TensorBoard & Rerun .rrd (default: $HOME/isaac_lime_runs/rl)
 
 set +u
 
-cd "${SLURM_SUBMIT_DIR:-$(dirname "${BASH_SOURCE[0]}")/..}" || exit 1
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+cd "$REPO" || exit 1
+source "$REPO/tools/env.sh"
 [[ -f pixi.toml && -d isaac-sim && -d reinforcement_learning ]] || {
-    echo "[isaac_lime_rl] $PWD is not the repository root. Submit from the root." >&2
+    echo "[isaac_lime_rl] $PWD is not this repository. Submit from the repository root." >&2
     exit 2
 }
 
@@ -49,7 +51,7 @@ BACKEND=${BACKEND:-twin}
 ITERS=${ITERS:-60}
 N_STEPS=${N_STEPS:-1024}
 SEED=${SEED:-${SLURM_ARRAY_TASK_ID:-42}}
-OUT_ROOT=${OUT_ROOT:-/data/dust/user/oezkanay/isaac_lime_runs/rl}
+OUT_ROOT=${OUT_ROOT:-$HOME/isaac_lime_runs/rl}
 RUN_DIR="$OUT_ROOT/${TASK}_${ALGO}_${OBS_SOURCE}/seed${SEED}_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}"
 mkdir -p "$RUN_DIR"
 
@@ -65,8 +67,6 @@ else
 fi
 
 if [[ "$BACKEND" == "twin" ]]; then
-    [[ -f /etc/profile.d/modules.sh ]] && source /etc/profile.d/modules.sh
-    command -v module >/dev/null 2>&1 && { module load maxwell pixi 2>/dev/null || true; }
     HOOK=$(pixi shell-hook --frozen --no-install) || { echo "[isaac_lime_rl] pixi shell-hook failed" >&2; exit 2; }
     eval "$HOOK"
 fi
@@ -112,5 +112,5 @@ if [[ -x "$PG_PY" ]]; then
 fi
 
 echo "[isaac_lime_rl] done (exit $STATUS). View on macOS:"
-echo "  sbatch --export=ALL,MODE=rerun,RUN_DIR=$RUN_DIR slurms/isaac_lime_view.sh"
+echo "  tools/submit.sh --export=ALL,MODE=rerun,RUN_DIR=$RUN_DIR slurms/isaac_lime_view.sh"
 exit "$STATUS"

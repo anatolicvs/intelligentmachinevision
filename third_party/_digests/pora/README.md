@@ -85,12 +85,12 @@ Report these on the book site if you confirm them. Each digest follows the versi
 | Chapter | Observation |
 |---|---|
 | 1 | Algorithm 1.1 names `ch01/simulation.ipynb`. The complete example is `ch01/numerical_integration.ipynb`. |
-| 3 | The delta-input MPC cost prints the first term as $y_k^T Q \bar{x}_k$. A likely typo. |
-| 3 | The LQR gain sign differs between the text ($K = R^{-1}B^TP$, $u=-Kx$) and Algorithm 3.2.1. |
-| 3 | The JAX listing writes `(1/m*l**2)*u`. The equation has $1/(ml^2)$. |
+| 3 | The delta-input MPC cost prints the first term as $`y_k^T Q \bar{x}_k`$. A likely typo. |
+| 3 | The LQR gain sign differs between the text ($`K = R^{-1}B^TP`$, $`u=-Kx`$) and Algorithm 3.2.1. |
+| 3 | The JAX listing writes `(1/m*l**2)*u`. The equation has $`1/(ml^2)`$. |
 | 4 | Two theorems have the number 4.1. Section 4.3 defines "complete" with "the optimal path". |
 | 6 and 7 | The essential matrix gives two solutions in chapter 6 and four candidates in chapter 7. |
 | 10 | The YOLO loss text mentions a square root on width and height. The printed formula has none. |
 | 12 | The EKF code listing differs from Algorithm 2 of the same chapter. |
-| 14 | FastSLAM: the text writes $Q_t$ in the innovation covariance, Algorithm 3 writes $R_t$. |
+| 14 | FastSLAM: the text writes $`Q_t`$ in the innovation covariance, Algorithm 3 writes $`R_t`$. |
 | 18 | The value-approximation loss prints without a square. The A2C critic step prints a plus sign. |

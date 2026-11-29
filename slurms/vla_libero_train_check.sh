@@ -1,13 +1,12 @@
 #!/bin/bash
 #SBATCH --time=0-04:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxgpu
-#SBATCH --constraint="A100-PCIE-80GB|A100-SXM4-80GB|H100|H200"
+# imv-gpu: 80gb  # 80 GB of GPU memory (A100 80GB, H100, H200)
 #SBATCH --job-name=vla_libero_train_check
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Lesson E (vla/libero_eval/README.md), training path check: a short LoRA fine-tune of pi0 on the LIBERO data with
 # openpi's own scripts. It checks the path, it does not make a policy: 1,000 steps are 3 % of the 30,000 steps of the config.
@@ -17,15 +16,16 @@
 #   4. vla/tools/openpi_train_log.py: loss at start and end, steps for each second, GPU memory, checkpoint size.
 # Submit from the repository root:
 #
-#   sbatch slurms/vla_libero_train_check.sh
-#   sbatch --export=ALL,STEPS=2000 slurms/vla_libero_train_check.sh
+#   tools/submit.sh slurms/vla_libero_train_check.sh
+#   tools/submit.sh --export=ALL,STEPS=2000 slurms/vla_libero_train_check.sh
 #
 # GPU: an A100 with 80 GB, an H100 or an H200. openpi states more than 22.5 GB for LoRA fine-tuning
 # (third_party/openpi/README.md:29).
 #
-# Install one time (node with internet), all in the group data directory. See slurms/vla_libero_eval.sh for openpi.
-#   module load maxwell pixi
-#   D=/data/dust/group/it/crystalsfirst/aytac/openpi
+# Install one time (node with internet), from the repository root, all in the data folder $IMV_DATA.
+# See slurms/vla_libero_eval.sh for openpi.
+#   source tools/env.sh                    # pixi and IMV_DATA from your site file
+#   D=$IMV_DATA/openpi
 #   pixi run --frozen python -I vla/tools/openpi_fetch_checkpoint.py pi0_base --list      # 12.01 GB
 #   pixi run --frozen python -I vla/tools/openpi_fetch_checkpoint.py pi0_base
 #   # LIBERO demonstrations in LeRobot format: 1,693 files, 34.94 GB, CC-BY-4.0. Check the size first; stop above 60 GB.
@@ -39,24 +39,25 @@
 # Variables:
 #   CONFIG       openpi training config. Default pi0_libero_low_mem_finetune
 #   STEPS        training steps. Default 1000
-#   EXP          experiment name. Default maxwell_check (the script overwrites this experiment)
+#   EXP          experiment name. Default train_check (the script overwrites this experiment)
 #   MAX_FRAMES   frames for the normalization statistics. Default 20000 (a random sample). Empty: all frames
 #   BASE_PARAMS  base weights. Default $OPENPI_ROOT/checkpoints/pi0_base/params
 #   OUT          result file. Default vla/figures/libero/train_check.json
-#   OPENPI_ROOT  Default /data/dust/group/it/crystalsfirst/aytac/openpi
+#   OPENPI_ROOT  Default $IMV_DATA/openpi
 # Outputs: $OUT; $OPENPI_ROOT/train/checkpoints/$CONFIG/$EXP/<last step>/{params,train_state,assets};
 #          $OPENPI_ROOT/train/logs/train_<job>.log (a time in front of each line), gpu_<job>.csv
 #
 # openpi writes ./assets and ./checkpoints below the working directory (src/openpi/training/config.py:499-501):
 # the working directory is $OPENPI_ROOT/train. openpi sets the JAX compile cache to ~/.cache/jax (scripts/train.py:203):
-# HOME points to $OPENPI_ROOT/train/home for the openpi processes, so that cache is in the group directory too.
+# HOME points to $OPENPI_ROOT/train/home for the openpi processes, so that cache is in $OPENPI_ROOT too.
 
 set -uo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
-OPENPI_ROOT=${OPENPI_ROOT:-/data/dust/group/it/crystalsfirst/aytac/openpi}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+source "$REPO/tools/env.sh"
+OPENPI_ROOT=${OPENPI_ROOT:-$IMV_DATA/openpi}
 CONFIG=${CONFIG:-pi0_libero_low_mem_finetune}
 STEPS=${STEPS:-1000}
-EXP=${EXP:-maxwell_check}
+EXP=${EXP:-train_check}
 MAX_FRAMES=${MAX_FRAMES-20000}
 BASE_PARAMS=${BASE_PARAMS:-$OPENPI_ROOT/checkpoints/pi0_base/params}
 OUT=${OUT:-$REPO/vla/figures/libero/train_check.json}

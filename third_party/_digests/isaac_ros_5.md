@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: ROS is the common toolbox that most robot software uses.
+ROS is the common toolbox that most robot software uses.
 Isaac ROS is NVIDIA's set of ROS packages that run the heavy parts on a GPU.
 The heavy parts: seeing depth, finding objects, building a 3D map, planning an arm motion.
 Release 5.0 adds a second user besides the human developer: an AI coding agent.
@@ -51,7 +51,7 @@ flowchart TB
 | Addition | What the blog says | Source | In this repository |
 |---|---|---|---|
 | ROS Lyrical and Ubuntu 24.04 | Supported by Isaac ROS 5.0 | B:8 | The pixi `ros` environment uses Jazzy. The nvblox docs require Lyrical: [`isaac_ros_nvblox.md`](isaac_ros_nvblox.md). |
-| Accelerated memory transport | NVIDIA and the Open Source Robotics Alliance added a standard data-handling interface to ROS Lyrical. It lets software pass data efficiently across hardware, GPUs included. | B:8-9 | Not used. Plain words: two ROS nodes can hand over a GPU image without a copy through the CPU. |
+| Accelerated memory transport | NVIDIA and the Open Source Robotics Alliance added a standard data-handling interface to ROS Lyrical. It lets software pass data efficiently across hardware, GPUs included. | B:8-9 | Not used. Two ROS nodes can hand over a GPU image without a copy through the CPU. |
 | Isaac skills | Reusable workflows for setup and manipulation, for people and agents | B:10 | Not used. The blog does not say where to download them. |
 | FoundationStereo fine-tuning skill | An agent helps adapt the stereo depth model to your cameras and scene | B:11 | Not run. |
 | FoundationPose inference library | Object pose estimation and tracking "up to 5.5x faster". The blog gives no baseline. | B:12 | Not run. Candidate for `perception/` and the B601-DM pick task. Code: `nvidia-isaac/foundation-pose-inference-library` (Apache-2.0). |
@@ -81,8 +81,8 @@ flowchart TB
 
 | Question | Answer | Evidence |
 |---|---|---|
-| Can the Isaac ROS nodes run on Maxwell? | Not directly. They need Ubuntu 24.04 with ROS Lyrical. A Singularity image is the path; container builds are blocked here (no subuid entry). | [`isaac_ros_nvblox.md`](isaac_ros_nvblox.md), handover note |
-| Can the core libraries run on Maxwell? | Yes for nvblox: `nvblox_torch` runs on GPU nodes without a container. | `sbatch slurms/nvblox_torch_check.sh` (Slurm 26008457) |
+| Can the Isaac ROS nodes run on our cluster? | Not directly. They need Ubuntu 24.04 with ROS Lyrical. A Singularity image is the path; container builds are blocked here (no subuid entry). | [`isaac_ros_nvblox.md`](isaac_ros_nvblox.md), handover note |
+| Can the core libraries run on our cluster? | Yes for nvblox: `nvblox_torch` runs on GPU nodes without a container. | `tools/submit.sh slurms/nvblox_torch_check.sh` (Slurm 26008457) |
 | Does the blog name cuVSLAM, Nav2 cost maps or DGX Spark? | No. Those facts come from the nvblox documentation. | audit of 2026-11-28 |
 | What is the idea to take away? | Write tools and documents so that an agent can run them: clear commands, exact paths, checks with expected output. This repo's READMEs follow the same rule. | B:10 |
 

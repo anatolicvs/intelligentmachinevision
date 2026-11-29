@@ -5,8 +5,8 @@
   },
   "info": {
     "run_name": "",
-    "checkpoint": "/data/dust/group/it/crystalsfirst/aytac/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000",
-    "config_file": "/data/dust/group/it/crystalsfirst/aytac/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000/config.json",
+    "checkpoint": "$IMV_DATA/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000",
+    "config_file": "$IMV_DATA/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000/config.json",
     "config_file_type": "json",
     "guidance": 1.0,
     "num_steps": 30,
@@ -15,7 +15,7 @@
     "action_chunk_size": 16,
     "max_action_dim": 64,
     "raw_action_dim": 10,
-    "action_stats_path": "/data/dust/user/oezkanay/src/intelligentmachinevision/third_party/cosmos-framework/cosmos_framework/data/generator/action/normalizer_stats/libero_native_frame_wise_relative_rot6d.json"
+    "action_stats_path": "third_party/cosmos-framework/cosmos_framework/data/generator/action/normalizer_stats/libero_native_frame_wise_relative_rot6d.json"
   },
   "predict": {
     "keys": [

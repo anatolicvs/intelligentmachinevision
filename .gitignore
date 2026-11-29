@@ -41,3 +41,6 @@ isaac-sim/outputs/
 
 # vla/: generated tutorial plots, HDF5/LeRobot datasets, VLA checkpoints, and Rerun recordings
 vla/outputs/
+
+# Short runs of the mobile_robotics lessons (run.py --quick); the README numbers come from full runs.
+mobile_robotics/*/figures/quick/

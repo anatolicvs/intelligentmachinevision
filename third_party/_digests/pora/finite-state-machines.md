@@ -39,19 +39,23 @@ flowchart TD
 
 ## Key Results
 
-1. **FSM definition.** An FSM has a finite set of states $S$, an input alphabet $I$ and an output alphabet $O$.
-   It has a next-state function $n : S \times I \to S$ and an initial state $s_0 \in S$.
-   The chapter assumes a deterministic machine with discrete time $t = 0, 1, 2, \dots$ and $s_{t+1} = n(s_t, i_t)$.
+1. **FSM definition.** An FSM has a finite set of states $`S`$, an input alphabet $`I`$ and an output alphabet $`O`$.
+   It has a next-state function $`n : S \times I \to S`$ and an initial state $`s_0 \in S`$.
+   The chapter assumes a deterministic machine with discrete time $`t = 0, 1, 2, \dots`$ and $`s_{t+1} = n(s_t, i_t)`$.
 
 2. **Mealy machine.** The output depends on the current state and the current input:
 
-   $$o : S \times I \to O, \qquad o_t = o(s_t, i_t)$$
+```math
+o : S \times I \to O, \qquad o_t = o(s_t, i_t)
+```
 
    In the diagram, each edge has the label input/output. The chapter uses this convention.
 
 3. **Moore machine.** The output depends only on the current state:
 
-   $$\tilde o : S \to O, \qquad o_t = \tilde o(s_t)$$
+```math
+\tilde o : S \to O, \qquad o_t = \tilde o(s_t)
+```
 
    In the diagram, each node has its output. Each edge has only an input.
 
@@ -59,11 +63,11 @@ flowchart TD
 
    | Set | Elements |
    |---|---|
-   | $S$ | Down, Raising, Up, Lowering |
-   | $I$ | CAR_DETECTED, CAR_CLEARED, GATE_AT_TOP, GATE_AT_BOTTOM, TICK |
-   | $O$ | RAISE, LOWER, HOLD |
+   | $`S`$ | Down, Raising, Up, Lowering |
+   | $`I`$ | CAR_DETECTED, CAR_CLEARED, GATE_AT_TOP, GATE_AT_BOTTOM, TICK |
+   | $`O`$ | RAISE, LOWER, HOLD |
 
-   Example rules: $n(\text{Down}, \text{CAR\_DETECTED}) = \text{Raising}$ with output RAISE. $n(\text{Raising}, \text{GATE\_AT\_TOP}) = \text{Up}$ with output HOLD.
+   Example rules: $`n(\text{Down}, \text{CAR\_DETECTED}) = \text{Raising}`$ with output RAISE. $`n(\text{Raising}, \text{GATE\_AT\_TOP}) = \text{Up}`$ with output HOLD.
    TICK is a periodic control-cycle event. It lets the machine command continuous motion between two events.
    The gate position is continuous. The FSM is a discrete abstraction above it.
 
@@ -78,25 +82,31 @@ flowchart TD
 
    The result is a minimal machine with the same input-output behavior.
    Example: the detector for the sequences 010 and 110 has seven states. Refinement gives four.
-   The four states are Reset, $\{0,1\}$, $\{00,10\}$ and $\{01,11\}$.
+   The four states are Reset, $`\{0,1\}`$, $`\{00,10\}`$ and $`\{01,11\}`$.
 
 7. **Hierarchical FSM (Statechart).** A super-state groups related states. A generalized transition enters or leaves a super-state.
    Use it to share one transition between many states, for example one emergency-stop transition.
    Compared with a flat FSM, it gives modularity, abstraction and reuse.
 
-8. **Cascade composition.** For $M_1 = (S_1, I_1, O_1, n_1, o_1, s_{1,0})$, $M_2 = (S_2, I_2, O_2, n_2, o_2, s_{2,0})$ and a wiring map $\rho : O_1 \to I_2$, the machine $M = M_2 \circ_\rho M_1$ has
+8. **Cascade composition.** For $`M_1 = (S_1, I_1, O_1, n_1, o_1, s_{1,0})`$, $`M_2 = (S_2, I_2, O_2, n_2, o_2, s_{2,0})`$ and a wiring map $`\rho : O_1 \to I_2`$, the machine $`M = M_2 \circ_\rho M_1`$ has
 
-   $$S = S_1 \times S_2, \quad I = I_1, \quad O = O_2, \quad s_0 = (s_{1,0}, s_{2,0}),$$
+```math
+S = S_1 \times S_2, \quad I = I_1, \quad O = O_2, \quad s_0 = (s_{1,0}, s_{2,0}),
+```
 
-   $$n((s_1,s_2), i) = \big(n_1(s_1,i),\; n_2(s_2, \rho(o_1(s_1,i)))\big), \qquad o((s_1,s_2), i) = o_2(s_2, \rho(o_1(s_1,i))).$$
+```math
+n((s_1,s_2), i) = \big(n_1(s_1,i),\; n_2(s_2, \rho(o_1(s_1,i)))\big), \qquad o((s_1,s_2), i) = o_2(s_2, \rho(o_1(s_1,i))).
+```
 
-   $M_1$ processes the external input. Its output is the input of $M_2$.
+   $`M_1`$ processes the external input. Its output is the input of $`M_2`$.
 
-9. **Parallel composition.** For two machines with the same input alphabet $I$, the machine $M = M_1 \parallel M_2$ has
+9. **Parallel composition.** For two machines with the same input alphabet $`I`$, the machine $`M = M_1 \parallel M_2`$ has
 
-   $$S = S_1 \times S_2, \quad O = O_1 \times O_2, \quad n((s_1,s_2), i) = (n_1(s_1,i), n_2(s_2,i)), \quad o((s_1,s_2), i) = (o_1(s_1,i), o_2(s_2,i)).$$
+```math
+S = S_1 \times S_2, \quad O = O_1 \times O_2, \quad n((s_1,s_2), i) = (n_1(s_1,i), n_2(s_2,i)), \quad o((s_1,s_2), i) = (o_1(s_1,i), o_2(s_2,i)).
+```
 
-   Both machines read the same input at the same time. The state space is the product $S_1 \times S_2$.
+   Both machines read the same input at the same time. The state space is the product $`S_1 \times S_2`$.
 
 10. **Feedback composition.** A part of the output goes back to the input.
     The closed-loop machine is well-defined if the induced equations have a unique solution. If not, the composition is ill-formed.
@@ -132,7 +142,7 @@ flowchart TD
 
 | Notebook or script in `third_party/pora-exercises` | What it trains | Suggested order |
 |---|---|---|
-| None. Problem 1 is a hand-written exercise. | Define $S$, $I$, $O$, $n$, $s_0$ and a Mealy output function for a machine of your choice. Draw the diagram. | 1 |
+| None. Problem 1 is a hand-written exercise. | Define $`S`$, $`I`$, $`O`$, $`n`$, $`s_0`$ and a Mealy output function for a machine of your choice. Draw the diagram. | 1 |
 
 Judgment: use the real-arm supervisor from the table above as your machine for Problem 1.
 
@@ -143,7 +153,7 @@ Self-check questions:
 2. When are two states equivalent?
    They give the same outputs for each input string and move to equivalent states.
 3. What is the state set of a cascade or a parallel composition?
-   The product $S_1 \times S_2$.
+   The product $`S_1 \times S_2`$.
 4. Name the four limits of FSMs.
    Poor scaling, brittle behavior in new situations, no notion of optimality, no model of uncertainty.
 

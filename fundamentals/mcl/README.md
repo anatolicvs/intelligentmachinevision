@@ -55,7 +55,7 @@ flowchart LR
 Run each command from `repository root`.
 The column "Test" names a function in [`tests/test_mcl.py`](tests/test_mcl.py). Run one with `-k NAME`.
 
-| Stage | Plain words | Course source | Test | Our code |
+| Stage | Idea | Course source | Test | Our code |
 |---|---|---|---|---|
 | 1. Samplers | Make normal numbers from uniform numbers. | Sheet 04 Ex 1, L06 p20, p22, p42-43 | `test_the_sum_of_12_uniforms_follows_the_exact_irwin_hall_cdf` | [`sampling.py`](sampling.py) |
 | 2. Motion model | Odometry says "turn, drive, turn". Add noise to each part. | Sheet 04 Ex 2, L06 p11-17, p24 | `test_samples_match_the_pose_density_and_not_the_slide_density` | [`motion.py:72`](motion.py) |
@@ -77,22 +77,22 @@ The column "Test" names a function in [`tests/test_mcl.py`](tests/test_mcl.py). 
 
 | Term | Meaning |
 |---|---|
-| pose | Position and heading of the robot: $x = (x, y, \theta)$. |
-| particle | One guess of the pose. The filter keeps $N$ of them. |
+| pose | Position and heading of the robot: $`x = (x, y, \theta)`$. |
+| particle | One guess of the pose. The filter keeps $`N`$ of them. |
 | weight | A number per particle: how well the particle explains the scans so far. The weights sum to 1. |
-| belief | The set of weighted particles. It stands for the posterior $p(x_t \mid z_{1:t}, u_{1:t}, m)$ (L09 p4). |
+| belief | The set of weighted particles. It stands for the posterior $`p(x_t \mid z_{1:t}, u_{1:t}, m)`$ (L09 p4). |
 | proposal | The distribution that moves the particles: the motion model (L09 p26). |
 | target | The distribution we want: the posterior. Weight = target / proposal (L09 p8, p22). |
-| odometry reading | $u = (\delta_{rot1}, \delta_{trans}, \delta_{rot2})$: turn, drive, turn (L06 p11). |
-| map | The occupancy grid $m$. Cells of 0.1 m (office) or 0.05 m (Lime room). |
-| scan | $z = (z_1, \dots, z_K)$: $K$ laser ranges at fixed beam angles. |
-| expected range | $z_{exp}$: the range that a beam would measure in the map, from ray casting. |
-| max-range reading | $z = z_{max}$: the beam found no echo. |
+| odometry reading | $`u = (\delta_{rot1}, \delta_{trans}, \delta_{rot2})`$: turn, drive, turn (L06 p11). |
+| map | The occupancy grid $`m`$. Cells of 0.1 m (office) or 0.05 m (Lime room). |
+| scan | $`z = (z_1, \dots, z_K)`$: $`K`$ laser ranges at fixed beam angles. |
+| expected range | $`z_{exp}`$: the range that a beam would measure in the map, from ray casting. |
+| max-range reading | $`z = z_{max}`$: the beam found no echo. |
 | distance field | For each cell, the distance to the nearest occupied cell. Also called likelihood field (L07 p26). |
-| beam model | Sensor model that follows each beam to $z_{exp}$ (L07 p9-11). |
+| beam model | Sensor model that follows each beam to $`z_{exp}`$ (L07 p9-11). |
 | likelihood-field model | Sensor model that looks only at the beam end point (L07 p24-25). Short name: LF. |
-| resampling | Draw $N$ new particles from the old ones, with chance equal to the weight (L09 p23). |
-| gating | Resample only when $n_{eff} < N/2$ (L15 p35). "Always" resamples every step (L09 p21). |
+| resampling | Draw $`N`$ new particles from the old ones, with chance equal to the weight (L09 p23). |
+| gating | Resample only when $`n_{eff} \lt N/2`$ (L15 p35). "Always" resamples every step (L09 p21). |
 | injection | Replace some particles by random poses (L09 p66). |
 | position tracking | The filter knows the start pose within 0.2 m. |
 | global localization | The start pose is unknown. Particles start all over the free map. |
@@ -104,14 +104,14 @@ The column "Test" names a function in [`tests/test_mcl.py`](tests/test_mcl.py). 
 
 | Symbol | Meaning |
 |---|---|
-| $N$ | Number of particles. |
-| $K$ | Number of beams that the filter uses. The scanner has 180 (office) or 360 (Lime). |
-| $\alpha_1 \dots \alpha_4$ | Odometry noise. Filter: (0.1, 0.1, 0.05, 0.05) from sheet 06 Ex 2a. Truth: 0.05 each. |
-| $\sigma_{hit}$ | Standard deviation of the hit part of a sensor model. Default 0.2 m. |
-| $\lambda_{short}$ | Rate of the exponential "short" part of the beam model. Default 0.5 per meter. |
-| $z_{hit}, z_{short}, z_{max}, z_{rand}$ | Mixture weights of the sensor models. |
-| $n_{eff}$ | Number of effective particles, $1 / \sum_i w_i^2$ (L15 p34). |
-| $N_i$ | Number of copies of particle $i$ after one resampling. |
+| $`N`$ | Number of particles. |
+| $`K`$ | Number of beams that the filter uses. The scanner has 180 (office) or 360 (Lime). |
+| $`\alpha_1 \dots \alpha_4`$ | Odometry noise. Filter: (0.1, 0.1, 0.05, 0.05) from sheet 06 Ex 2a. Truth: 0.05 each. |
+| $`\sigma_{hit}`$ | Standard deviation of the hit part of a sensor model. Default 0.2 m. |
+| $`\lambda_{short}`$ | Rate of the exponential "short" part of the beam model. Default 0.5 per meter. |
+| $`z_{hit}, z_{short}, z_{max}, z_{rand}`$ | Mixture weights of the sensor models. |
+| $`n_{eff}`$ | Number of effective particles, $`1 / \sum_i w_i^2`$ (L15 p34). |
+| $`N_i`$ | Number of copies of particle $`i`$ after one resampling. |
 
 | Abbreviation | Full form |
 |---|---|
@@ -148,7 +148,7 @@ flowchart TD
 
 ### 3.2 Beam model versus likelihood field
 
-Plain words: both models ask "does the scan fit the map at this pose?". They ask in two different ways.
+Both models ask "does the scan fit the map at this pose?". They ask in two different ways.
 
 ```mermaid
 flowchart LR
@@ -170,7 +170,7 @@ flowchart LR
 | Cost per particle and beam | Ray casting: grows with the range | One table lookup |
 | Smoothness in the pose | Not smooth at edges and small objects (L07 p24) | Smooth (L07 p30) |
 | Physics | Models the beam path, so it can model a person in front of a wall | Ignores the path. It "sees through" walls (L07 p30) |
-| Max-range readings | A point mass at $z_{max}$ | A constant: no information |
+| Max-range readings | A point mass at $`z_{max}`$ | A constant: no information |
 | Measured (section 9.8) | 0.67 µs per particle and beam | 0.035 µs per particle and beam |
 
 ### 3.3 Default numbers
@@ -178,15 +178,15 @@ flowchart LR
 | Constant | Value | File | Source |
 |---|---|---|---|
 | Office map | 16 m x 10 m, 0.1 m cells, 7 rooms, 1 corridor | [`world.py:134`](world.py) | Ours |
-| Scanner (office) | 180 beams over 360°, $z_{max}$ 8 m, noise 0.05 m, 2 % random readings | [`world.py:298`](world.py) | Ours |
+| Scanner (office) | 180 beams over 360°, $`z_{max}`$ 8 m, noise 0.05 m, 2 % random readings | [`world.py:298`](world.py) | Ours |
 | Scanner (Lime) | 360 beams, 3.5 m, noise 0.03 m, 1 % random | [`mcl.py:175`](mcl.py) | `isaac-sim/lime_lab/constants.py:83-87`; the 1 % is ours |
 | Beams used by the filter | 30 (office, `MCLConfig` default), 60 (Lime, set in [`experiments.py`](experiments.py)) | [`mcl.py:41`](mcl.py) | Nav2 `max_beams: 60` (Lime config, line 27) |
 | Step of the robot | 0.2 m (office), 0.1 m (Lime) | [`mcl.py:175`](mcl.py) | Ours |
 | Filter odometry noise | (0.1, 0.1, 0.05, 0.05) | [`motion.py`](motion.py) `ALPHA_SHEET06` | Sheet 06 Ex 2a |
-| LF model | $z_{hit}$ 0.5, $z_{rand}$ 0.5, $\sigma_{hit}$ 0.2 m | [`sensor_models.py:97`](sensor_models.py) | Lime Nav2 AMCL, `nav2_params.yaml:38-45` |
-| Beam model | 0.8, 0.1, 0.05, 0.05; $\sigma_{hit}$ 0.2 m; $\lambda$ 0.5 / m | [`sensor_models.py:34`](sensor_models.py) | Ours |
-| Resampling | systematic, when $n_{eff} < N/2$ | [`mcl.py:41`](mcl.py) | L09 p25, L15 p35 |
-| Augmented MCL | $\alpha_{slow}$ 0.05, $\alpha_{fast}$ 0.5 | [`mcl.py:41`](mcl.py) | Ours; idea from L09 p66 |
+| LF model | $`z_{hit}`$ 0.5, $`z_{rand}`$ 0.5, $`\sigma_{hit}`$ 0.2 m | [`sensor_models.py:97`](sensor_models.py) | Lime Nav2 AMCL, `nav2_params.yaml:38-45` |
+| Beam model | 0.8, 0.1, 0.05, 0.05; $`\sigma_{hit}`$ 0.2 m; $`\lambda`$ 0.5 / m | [`sensor_models.py:34`](sensor_models.py) | Ours |
+| Resampling | systematic, when $`n_{eff} \lt N/2`$ | [`mcl.py:41`](mcl.py) | L09 p25, L15 p35 |
+| Augmented MCL | $`\alpha_{slow}`$ 0.05, $`\alpha_{fast}`$ 0.5 | [`mcl.py:41`](mcl.py) | Ours; idea from L09 p66 |
 
 The Nav2 file is `third_party/turtlebot3-lime-isaac-sim/ros2_ws/src/lime_isaac_bringup/config/nav2_params.yaml`.
 
@@ -262,21 +262,36 @@ success True  steps to converge 5  final error 0.092 m  resampled 53% of steps  
 
 ## 6. Stages 1 and 2: samplers and the motion model
 
-Each stage below uses one loop: plain words, analogy, do, observe, teach back, gap check.
+Each stage below uses one loop: explanation, analogy, do, observe, teach back, gap check.
 
 ### Stage 1: Samplers (sheet 04 Ex 1)
 
-**Plain words.** A computer gives uniform numbers in [0, 1). A filter needs normal numbers.
+A computer gives uniform numbers in [0, 1). A filter needs normal numbers.
 Three recipes make them. Sum 12 uniforms (L06 p22). Use the Box-Muller formula (sheet 04 Ex 1). Throw darts and keep the hits under the curve (L06 p42-43).
 
 **Analogy.** Twelve dice: their sum is almost bell-shaped. But it never goes beyond 12 or below 1.
 
 **Equations.**
 
-$$\text{sample}(b) = \tfrac{1}{2}\sum_{i=1}^{12} \text{rand}(-b, b) \quad\text{(L06 p22)},\qquad x = \cos(2\pi u_1)\sqrt{-2\ln u_2} \quad\text{(sheet 04 Ex 1)}$$
+```math
+\text{sample}(\textcolor{#bd601c}{b}) = \textcolor{#7d6cc4}{\tfrac{1}{2}}\sum_{i=1}^{12} \textcolor{#168874}{\text{rand}(-b, b)} \quad\text{(L06 p22)},\qquad x = \cos(2\pi \textcolor{#168874}{u_1})\sqrt{-2\ln \textcolor{#168874}{u_2}} \quad\text{(sheet 04 Ex 1)}
+```
 
-Each $\text{rand}(-b, b)$ has variance $b^2/3$. Twelve of them, times $1/4$, give variance $b^2$. So $b$ is the standard deviation.
-The rejection box $[-5\sigma, 5\sigma] \times [0, f(0)]$ of solution 04 accepts $\text{erf}(5/\sqrt2)\sqrt{2\pi}/10 = 0.2507$ of the darts.
+```math
+% legend
+\begin{aligned}
+\textcolor{#bd601c}{b} &\quad \textcolor{#bd601c}{\textbf{standard deviation}\text{: spread of the normal numbers}}
+\\ \textcolor{#7d6cc4}{\tfrac{1}{2}} &\quad \textcolor{#7d6cc4}{\textbf{scale}\text{: halves the spread }2b\text{ of the sum}}
+\\ \textcolor{#168874}{\text{rand}(-b, b)} &\quad \textcolor{#168874}{\textbf{uniform draw}\text{: one random number in the interval }(-b, b)}
+\\ \textcolor{#168874}{u_1} &\quad \textcolor{#168874}{\textbf{uniform number}\text{: sets the angle of a 2D normal point}}
+\\ \textcolor{#168874}{u_2} &\quad \textcolor{#168874}{\textbf{uniform number}\text{: sets the radius of that point}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/foundations/06_sampling_monte_carlo.py`](../../interactive_math/foundations/06_sampling_monte_carlo.py).
+
+Each $`\text{rand}(-b, b)`$ has variance $`b^2/3`$. Twelve of them, times $`1/4`$, give variance $`b^2`$. So $`b`$ is the standard deviation.
+The rejection box $`[-5\sigma, 5\sigma] \times [0, f(0)]`$ of solution 04 accepts $`\text{erf}(5/\sqrt2)\sqrt{2\pi}/10 = 0.2507`$ of the darts.
 
 **Do.**
 
@@ -286,11 +301,11 @@ cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals
 
 **Observe.** Measured on max-wn151, one core:
 
-| Sampler | Mean | Std | Excess kurtosis | KS p, $10^4$ samples | KS p, $10^6$ samples | $P(\lvert x \rvert > 4\sigma)$ | µs per call | ns per sample, vectorized |
+| Sampler | Mean | Std | Excess kurtosis | KS p, $`10^4`$ samples | KS p, $`10^6`$ samples | $`P(\lvert x \rvert \gt4\sigma)`$ | µs per call | ns per sample, vectorized |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | sum of 12 uniforms | -0.0004 | 1.0000 | -0.104 | 0.85 | 2.4e-7 | 1.7e-5 | 2.38 | 46.4 |
 | Box-Muller | 0.0008 | 0.9994 | 0.005 | 0.53 | 0.35 | 7.6e-5 | 1.40 | 26.3 |
-| rejection, box $\pm 5\sigma$ | -0.0001 | 0.9986 | -0.006 | 0.10 | 0.85 | 6.8e-5 | 9.01 | 58.9 |
+| rejection, box $`\pm 5\sigma`$ | -0.0001 | 0.9986 | -0.006 | 0.10 | 0.85 | 6.8e-5 | 9.01 | 58.9 |
 | `Generator.normal` (NumPy) | - | - | - | - | - | - | 0.39 | 10.2 |
 | Exact values | 0 | 1 | 0 (normal), -0.1 (12 uniforms) | - | - | 6.3e-5 (normal), 1.7e-5 (12 uniforms) | - | - |
 
@@ -298,33 +313,74 @@ The rejection sampler accepted 0.2522 of the proposals. The theory gives 0.2507.
 
 ![Samplers](figures/01_samplers.png)
 
-**Teach back.** At $10^4$ samples, the KS test cannot tell the 12-uniform sampler from a normal. At $10^6$ samples it can. Why?
-Answer: the largest CDF gap is 0.00234 (test `test_irwin_hall_and_normal_cdf_differ_by_at_most_0_0024`). The KS test detects a gap $D$ when $1.63/\sqrt{n} < D$, at $n > 5 \cdot 10^5$.
+**Teach back.** At $`10^4`$ samples, the KS test cannot tell the 12-uniform sampler from a normal. At $`10^6`$ samples it can. Why?
+Answer: the largest CDF gap is 0.00234 (test `test_irwin_hall_and_normal_cdf_differ_by_at_most_0_0024`). The KS test detects a gap $`D`$ when $`1.63/\sqrt{n} \lt D`$, at $`n \gt5 \cdot 10^5`$.
 
-**Gap check.** The 12-uniform sampler has no values beyond $6\sigma$. It has 3.7 times too little mass beyond $4\sigma$.
+**Gap check.** The 12-uniform sampler has no values beyond $`6\sigma`$. It has 3.7 times too little mass beyond $`4\sigma`$.
 For a particle filter this is harmless. For a tail-risk estimate it is wrong.
 
 ### Stage 2: The odometry motion model (sheet 04 Ex 2, sheet 06 Ex 2a)
 
-**Plain words.** Odometry reports a move as three parts: turn $\delta_{rot1}$, drive $\delta_{trans}$, turn $\delta_{rot2}$ (L06 p11).
+Odometry reports a move as three parts: turn $`\delta_{rot1}`$, drive $`\delta_{trans}`$, turn $`\delta_{rot2}`$ (L06 p11).
 The real move differs. Each part gets a normal error. Its standard deviation grows with the size of the move (L06 p13).
 
 **Analogy.** A person walks blindfolded. A small turn error at the start moves the end point sideways. That makes the banana shape (L06 p17).
 
 **Equations.**
 
-$$\hat\delta_{rot1} = \delta_{rot1} + \varepsilon_{\alpha_1|\delta_{rot1}| + \alpha_2|\delta_{trans}|},\quad \hat\delta_{trans} = \delta_{trans} + \varepsilon_{\alpha_3|\delta_{trans}| + \alpha_4(|\delta_{rot1}| + |\delta_{rot2}|)},\quad \hat\delta_{rot2} = \delta_{rot2} + \varepsilon_{\alpha_1|\delta_{rot2}| + \alpha_2|\delta_{trans}|}$$
+```math
+\hat\delta_{rot1} = \textcolor{#168874}{\delta_{rot1}} + \textcolor{#bd601c}{\varepsilon}_{\textcolor{#bd601c}{\alpha_1}|\delta_{rot1}| + \textcolor{#bd601c}{\alpha_2}|\delta_{trans}|},\quad \hat\delta_{trans} = \delta_{trans} + \varepsilon_{\textcolor{#bd601c}{\alpha_3}|\delta_{trans}| + \textcolor{#bd601c}{\alpha_4}(|\delta_{rot1}| + |\delta_{rot2}|)},\quad \hat\delta_{rot2} = \delta_{rot2} + \varepsilon_{\alpha_1|\delta_{rot2}| + \alpha_2|\delta_{trans}|}
+```
 
-$$x' = x + \hat\delta_{trans}\cos(\theta + \hat\delta_{rot1}),\quad y' = y + \hat\delta_{trans}\sin(\theta + \hat\delta_{rot1}),\quad \theta' = \theta + \hat\delta_{rot1} + \hat\delta_{rot2} \quad\text{(L06 p24)}$$
+```math
+% legend
+\begin{aligned}
+\textcolor{#168874}{\delta_{rot1}} &\quad \textcolor{#168874}{\textbf{odometry reading}\text{: the first turn that the wheels report}}
+\\ \textcolor{#bd601c}{\varepsilon} &\quad \textcolor{#bd601c}{\textbf{normal error}\text{: zero mean, the subscript is its standard deviation}}
+\\ \textcolor{#bd601c}{\alpha_1} &\quad \textcolor{#bd601c}{\textbf{noise parameter}\text{: turn noise per radian turned}}
+\\ \textcolor{#bd601c}{\alpha_2} &\quad \textcolor{#bd601c}{\textbf{noise parameter}\text{: turn noise per meter driven}}
+\\ \textcolor{#bd601c}{\alpha_3} &\quad \textcolor{#bd601c}{\textbf{noise parameter}\text{: drive noise per meter driven}}
+\\ \textcolor{#bd601c}{\alpha_4} &\quad \textcolor{#bd601c}{\textbf{noise parameter}\text{: drive noise per radian turned}}
+\end{aligned}
+```
 
-The subscript of $\varepsilon$ is a standard deviation (L06 p15), not a variance as in some books.
-The density form (L06 p16) returns $p_1 p_2 p_3$, one normal density per part.
+Then each particle turns, drives straight and turns again with its noisy numbers. This gives its new pose.
 
-Ours: $p_1 p_2 p_3$ is a density over the three motion parameters. Over the pose $(x', y', \theta')$ it needs a Jacobian:
+```math
+x' = x + \textcolor{#168874}{\hat\delta_{trans}}\cos(\textcolor{#3078db}{\theta} + \textcolor{#168874}{\hat\delta_{rot1}}),\quad y' = y + \hat\delta_{trans}\sin(\theta + \hat\delta_{rot1}),\quad \theta' = \theta + \hat\delta_{rot1} + \textcolor{#168874}{\hat\delta_{rot2}} \quad\text{(L06 p24)}
+```
 
-$$p(x' \mid x, u) = \frac{p_1\, p_2\, p_3}{\hat\delta_{trans}}, \qquad dx'\,dy'\,d\theta' = \hat\delta_{trans}\; d\hat\delta_{trans}\, d\hat\delta_{rot1}\, d\hat\delta_{rot2}.$$
+```math
+% legend
+\begin{aligned}
+\textcolor{#168874}{\hat\delta_{trans}} &\quad \textcolor{#168874}{\textbf{noisy drive}\text{: length of the straight move}}
+\\ \textcolor{#3078db}{\theta} &\quad \textcolor{#3078db}{\textbf{heading}\text{: where the particle points before the move}}
+\\ \textcolor{#168874}{\hat\delta_{rot1}} &\quad \textcolor{#168874}{\textbf{noisy first turn}\text{: sets the direction of the drive}}
+\\ \textcolor{#168874}{\hat\delta_{rot2}} &\quad \textcolor{#168874}{\textbf{noisy second turn}\text{: the turn after the drive}}
+\end{aligned}
+```
 
-The reason: $(x', y')$ are polar coordinates around $(x, y)$ with radius $\hat\delta_{trans}$.
+Drag the numbers in [`interactive_math/robotics/03_odometry_motion_model.py`](../../interactive_math/robotics/03_odometry_motion_model.py).
+
+The subscript of $`\varepsilon`$ is a standard deviation (L06 p15), not a variance as in some books.
+The density form (L06 p16) returns $`p_1 p_2 p_3`$, one normal density per part.
+
+Ours: $`p_1 p_2 p_3`$ is a density over the three motion parameters. Over the pose $`(x', y', \theta')`$ it needs a Jacobian:
+
+```math
+\textcolor{#7d6cc4}{p(x' \mid x, u)} = \frac{\textcolor{#7d6cc4}{p_1\, p_2\, p_3}}{\textcolor{#168874}{\hat\delta_{trans}}}, \qquad dx'\,dy'\,d\theta' = \hat\delta_{trans}\; d\hat\delta_{trans}\, d\hat\delta_{rot1}\, d\hat\delta_{rot2}.
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{p(x' \mid x, u)} &\quad \textcolor{#7d6cc4}{\textbf{pose density}\text{: integrates to 1 over the new pose}}
+\\ \textcolor{#7d6cc4}{p_1\, p_2\, p_3} &\quad \textcolor{#7d6cc4}{\textbf{slide density}\text{: integrates to 1 over the motion parameters}}
+\\ \textcolor{#168874}{\hat\delta_{trans}} &\quad \textcolor{#168874}{\textbf{noisy drive}\text{: the Jacobian from motion to pose}}
+\end{aligned}
+```
+
+The reason: $`(x', y')`$ are polar coordinates around $`(x, y)`$ with radius $`\hat\delta_{trans}`$.
 
 **Do.**
 
@@ -338,18 +394,18 @@ cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals
 
 | Check | Measured | Expected |
 |---|---:|---:|
-| Sheet 04 Ex 2c, standard deviation of $x'$ and $y'$, the sheet's $\alpha$ | 0.248 m, 0.052 m | A banana along $x$ (figure, left) |
-| The same with the $\alpha$ of solution 04 | 0.127 m, 0.028 m | About half: $\alpha_1, \alpha_2$ halve |
-| Integral of $p_1 p_2 p_3 / \hat\delta_{trans}$ over the pose, $u = (0.3, 2.0, 0.2)$ | 1.000 | 1 |
-| Integral of $p_1 p_2 p_3$ over the pose, same $u$ | 2.000 | $\delta_{trans} = 2$ |
-| Total variation distance of 400,000 samples to ours, to the slide density; $u = (0.3, 1.0, 0.2)$, $\alpha_3 = 0.3$ | 0.006, 0.130 | 0 for the right density |
+| Sheet 04 Ex 2c, standard deviation of $`x'`$ and $`y'`$, the sheet's $`\alpha`$ | 0.248 m, 0.052 m | A banana along $`x`$ (figure, left) |
+| The same with the $`\alpha`$ of solution 04 | 0.127 m, 0.028 m | About half: $`\alpha_1, \alpha_2`$ halve |
+| Integral of $`p_1 p_2 p_3 / \hat\delta_{trans}`$ over the pose, $`u = (0.3, 2.0, 0.2)`$ | 1.000 | 1 |
+| Integral of $`p_1 p_2 p_3`$ over the pose, same $`u`$ | 2.000 | $`\delta_{trans} = 2`$ |
+| Total variation distance of 400,000 samples to ours, to the slide density; $`u = (0.3, 1.0, 0.2)`$, $`\alpha_3 = 0.3`$ | 0.006, 0.130 | 0 for the right density |
 | Mean distance from the start: samples, slide density read as a pose density | 1.000 m, 1.105 m | 1.000 m |
 
 **Teach back.** Sheet 04 Ex 2b: you call the model twice with the same input. Do you get the same pose?
 Answer: no. Each call draws new noise (test `test_two_calls_with_the_same_input_give_different_poses`). The most likely pose is the noise-free one.
 
 **Gap check.** A particle filter samples the motion model. It never evaluates the density. So the missing Jacobian does not hurt MCL.
-It hurts when you evaluate $p(x' \mid x, u)$ as a pose density. Examples: the map-consistent model (L06 p44-45), or a likelihood of a known path.
+It hurts when you evaluate $`p(x' \mid x, u)`$ as a pose density. Examples: the map-consistent model (L06 p44-45), or a likelihood of a known path.
 
 ---
 
@@ -357,7 +413,7 @@ It hurts when you evaluate $p(x' \mid x, u)$ as a pose density. Examples: the ma
 
 ### Stage 3: World, ray casting, ground truth
 
-**Plain words.** The map is a grid. The robot drives along a random route through doors and the corridor.
+The map is a grid. The robot drives along a random route through doors and the corridor.
 The scanner measures in the TRUE world. The true world may hold people that the map does not show.
 
 **Analogy.** A flashlight in a dark house. Each beam stops at the first wall. Its length is the range.
@@ -380,22 +436,69 @@ Answer: the Lime grid has free cells outside the room walls. Global localization
 
 ### Stage 4: Sensor models (sheet 05; L07)
 
-**Plain words.** A sensor model gives a number to each particle: how likely is this scan from this pose?
+A sensor model gives a number to each particle: how likely is this scan from this pose?
 The beam model follows each beam in the map. The likelihood field looks only at the end point of each beam.
 
 **Analogy.** Beam model: you check that a dart flew the full path without hitting anything. Likelihood field: you only check how close the dart landed to the board.
 
-**Equations.** Beams are independent given the pose (L07 p5-6): $p(z \mid x, m) = \prod_{k=1}^{K} p(z_k \mid x, m)$.
+**Equations.** Beams are independent given the pose (L07 p5-6): $`p(z \mid x, m) = \prod_{k=1}^{K} p(z_k \mid x, m)`$.
 
-$$p_{beam}(z_k) = z_{hit}\,\eta\,\mathcal N(z_k; z_{exp}, \sigma_{hit}^2) + z_{short}\,\eta\,\lambda e^{-\lambda z_k}[z_k < z_{exp}] + z_{max}[z_k = z_{max}] + z_{rand}\tfrac{1}{z_{max}}[z_k < z_{max}] \quad\text{(L07 p9-11)}$$
+```math
+\textcolor{#168874}{p(z \mid x, m)} = \prod_{k=1}^{\textcolor{#7d6cc4}{K}} \textcolor{#168874}{p(z_k \mid x, m)}
+```
 
-$$p_{LF}(z_k) = z_{hit}\,\mathcal N(d_k; 0, \sigma_{hit}^2) + z_{rand}/z_{max}, \qquad d_k = \text{distance field at the end point of beam } k \quad\text{(L07 p25)}$$
+```math
+% legend
+\begin{aligned}
+\textcolor{#168874}{p(z \mid x, m)} &\quad \textcolor{#168874}{\textbf{scan likelihood}\text{: how well the pose explains the whole scan}}
+\\ \textcolor{#7d6cc4}{K} &\quad \textcolor{#7d6cc4}{\textbf{number of beams}\text{: the filter uses only some of the beams}}
+\\ \textcolor{#168874}{p(z_k \mid x, m)} &\quad \textcolor{#168874}{\textbf{beam likelihood}\text{: from the beam model or the likelihood field}}
+\end{aligned}
+```
 
-Each $\eta$ makes its part integrate to 1 on $[0, z_{max}]$. Test `test_the_beam_model_is_a_probability_distribution` checks the sum.
-L07 p9 writes $b$ for the variance of $P_{hit}$. L06 p15 writes $b$ for a standard deviation. Our code uses $\sigma$ for standard deviations only.
+The beam model writes each factor as a mix of four causes of a reading. Only the first $`z_{max}`$ is a weight.
+Each other $`z_{max}`$ is the maximum range.
+
+```math
+p_{beam}(z_k) = \textcolor{#c05192}{z_{hit}}\,\eta\,\mathcal N(z_k; \textcolor{#3078db}{z_{exp}}, \textcolor{#bd601c}{\sigma_{hit}}^2) + \textcolor{#c05192}{z_{short}}\,\eta\,\lambda e^{-\lambda z_k}[z_k < z_{exp}] + \textcolor{#c05192}{z_{max}}[z_k = z_{max}] + \textcolor{#c05192}{z_{rand}}\tfrac{1}{z_{max}}[z_k < z_{max}] \quad\text{(L07 p9-11)}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{z_{hit}} &\quad \textcolor{#c05192}{\textbf{hit weight}\text{: share of beams that hit the mapped obstacle}}
+\\ \textcolor{#3078db}{z_{exp}} &\quad \textcolor{#3078db}{\textbf{expected range}\text{: range that ray casting finds in the map}}
+\\ \textcolor{#bd601c}{\sigma_{hit}} &\quad \textcolor{#bd601c}{\textbf{hit spread}\text{: how wide the hit bell is}}
+\\ \textcolor{#c05192}{z_{short}} &\quad \textcolor{#c05192}{\textbf{short weight}\text{: share of beams cut short by unmapped objects}}
+\\ \textcolor{#c05192}{z_{max}} &\quad \textcolor{#c05192}{\textbf{max weight}\text{: share of beams with no echo}}
+\\ \textcolor{#c05192}{z_{rand}} &\quad \textcolor{#c05192}{\textbf{random weight}\text{: share of random readings}}
+\end{aligned}
+```
+
+The likelihood field scores only the end point of each beam. One table lookup gives its distance $`d_k`$ to the nearest obstacle.
+Here $`z_{max}`$ is the maximum range.
+
+```math
+p_{LF}(z_k) = \textcolor{#c05192}{z_{hit}}\,\mathcal N(\textcolor{#bd601c}{d_k}; 0, \textcolor{#bd601c}{\sigma_{hit}}^2) + \textcolor{#c05192}{z_{rand}}/z_{max}, \qquad d_k = \text{distance field at the end point of beam } k \quad\text{(L07 p25)}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{z_{hit}} &\quad \textcolor{#c05192}{\textbf{hit weight}\text{: share of end points near an obstacle}}
+\\ \textcolor{#bd601c}{d_k} &\quad \textcolor{#bd601c}{\textbf{miss distance}\text{: from the end point to the nearest obstacle}}
+\\ \textcolor{#bd601c}{\sigma_{hit}} &\quad \textcolor{#bd601c}{\textbf{hit spread}\text{: how far an end point may miss}}
+\\ \textcolor{#c05192}{z_{rand}} &\quad \textcolor{#c05192}{\textbf{random weight}\text{: sets a floor, so no beam scores 0}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/04_beam_sensor_model.py`](../../interactive_math/robotics/04_beam_sensor_model.py).
+
+Each $`\eta`$ makes its part integrate to 1 on $`[0, z_{max}]`$. Test `test_the_beam_model_is_a_probability_distribution` checks the sum.
+L07 p9 writes $`b`$ for the variance of $`P_{hit}`$. L06 p15 writes $`b`$ for a standard deviation. Our code uses $`\sigma`$ for standard deviations only.
 
 The course asks "how can we determine the model parameters?" (L07 p11-13). We fit them by EM on simulated scans.
-Ours: the M-step maximizes the exact truncated likelihoods. The book's closed form ignores $\eta$, so its EM need not be monotone.
+Ours: the M-step maximizes the exact truncated likelihoods. The book's closed form ignores $`\eta`$, so its EM need not be monotone.
 
 **Do.**
 
@@ -416,21 +519,21 @@ EM fit of the beam mixture: 72,000 readings from 400 random poses. The true worl
 
 | Parameter | Fitted | Truth of the simulation |
 |---|---:|---:|
-| $z_{hit}$ | 0.858 | - |
-| $z_{short}$ | 0.118 | People shorten beams. |
-| $z_{max}$ | 0.000 | 0.7 % of the readings are max range. |
-| $z_{rand}$ | 0.024 | 0.02 random readings |
-| $\sigma_{hit}$ | 0.049 m | 0.05 m |
-| $\lambda_{short}$ | 0.51 per m | - |
+| $`z_{hit}`$ | 0.858 | - |
+| $`z_{short}`$ | 0.118 | People shorten beams. |
+| $`z_{max}`$ | 0.000 | 0.7 % of the readings are max range. |
+| $`z_{rand}`$ | 0.024 | 0.02 random readings |
+| $`\sigma_{hit}`$ | 0.049 m | 0.05 m |
+| $`\lambda_{short}`$ | 0.51 per m | - |
 
-Why $z_{max} = 0$: a max-range reading occurs only where the map also predicts no echo. The hit part already explains it.
+Why $`z_{max} = 0`$: a max-range reading occurs only where the map also predicts no echo. The hit part already explains it.
 
-**Teach back.** Sheet 05 Ex 1b asks: is $p(z \mid m)$, plotted over all positions $m$, a probability density?
-Answer: no. It is a density in $z$ for each fixed $m$. Over $m$ its integral is not 1 (it is a likelihood).
-The same holds for $p(z \mid x, m)$ over the particles. That is why MCL normalizes the weights.
+**Teach back.** Sheet 05 Ex 1b asks: is $`p(z \mid m)`$, plotted over all positions $`m`$, a probability density?
+Answer: no. It is a density in $`z`$ for each fixed $`m`$. Over $`m`$ its integral is not 1 (it is a likelihood).
+The same holds for $`p(z \mid x, m)`$ over the particles. That is why MCL normalizes the weights.
 
-**Gap check.** Both models multiply $K$ beams as if they were independent. They are not: neighbor beams hit the same wall.
-The product is too sharp ("overconfident", L07 p23). Section 9.2 tests wider and narrower $\sigma_{hit}$ and other beam counts.
+**Gap check.** Both models multiply $`K`$ beams as if they were independent. They are not: neighbor beams hit the same wall.
+The product is too sharp ("overconfident", L07 p23). Section 9.2 tests wider and narrower $`\sigma_{hit}`$ and other beam counts.
 
 ---
 
@@ -438,25 +541,54 @@ The product is too sharp ("overconfident", L07 p23). Section 9.2 tests wider and
 
 ### Stage 5: Resampling and n_eff (sheet 06 Ex 2c; L09 p23-25; L15 p31-36)
 
-**Plain words.** Resampling draws $N$ new particles from the old ones. Particle $i$ gets $N_i$ copies, on average $N w_i$.
-All four schemes get the average right. They differ in the noise of $N_i$.
+Resampling draws $`N`$ new particles from the old ones. Particle $`i`$ gets $`N_i`$ copies, on average $`N w_i`$.
+All four schemes get the average right. They differ in the noise of $`N_i`$.
 
-**Analogy.** A roulette wheel with one slot per particle. Multinomial: spin it $N$ times. Systematic: one spin of a wheel with $N$ equally spaced pointers (L09 p24).
+**Analogy.** A roulette wheel with one slot per particle. Multinomial: spin it $`N`$ times. Systematic: one spin of a wheel with $`N`$ equally spaced pointers (L09 p24).
 
-**Equations.** Systematic resampling (L09 p25): $u_1 \sim U(0, 1/N]$, $u_{j+1} = u_j + 1/N$. Pick $i$ with $c_{i-1} < u_j \le c_i$.
-Number of effective particles (L15 p34): $n_{eff} = 1/\sum_i w_i^2$. Resample when $n_{eff} < N/2$ (L15 p35).
+**Equations.** Systematic resampling (L09 p25): $`u_1 \sim U(0, 1/N]`$, $`u_{j+1} = u_j + 1/N`$. Pick $`i`$ with $`c_{i-1} \lt u_j \le c_i`$.
 
-Ours: the exact variance of $N_i$ for each scheme ([`resampling.py:110`](resampling.py)), with $f_i = N w_i - \lfloor N w_i \rfloor$:
+```math
+\textcolor{#168874}{u_1} \sim U(0, 1/\textcolor{#7d6cc4}{N}], \qquad u_{j+1} = u_j + 1/N, \qquad c_{i-1} \lt u_j \le \textcolor{#c05192}{c_i}
+```
 
-| Scheme | $\text{Var}(N_i)$ | Why |
+```math
+% legend
+\begin{aligned}
+\textcolor{#168874}{u_1} &\quad \textcolor{#168874}{\textbf{first pointer}\text{: the only random number of a resampling}}
+\\ \textcolor{#7d6cc4}{N} &\quad \textcolor{#7d6cc4}{\textbf{number of particles}\text{: the pointers lie }1/N\text{ apart}}
+\\ \textcolor{#c05192}{c_i} &\quad \textcolor{#c05192}{\textbf{cumulative weight}\text{: end of the slot of particle }i}
+\end{aligned}
+```
+
+Number of effective particles (L15 p34): $`n_{eff} = 1/\sum_i w_i^2`$. Resample when $`n_{eff} \lt N/2`$ (L15 p35).
+This number is $`N`$ for equal weights and 1 when one particle has all the weight.
+
+```math
+n_{eff} = 1/\sum_i \textcolor{#c05192}{w_i}^2, \qquad n_{eff} \lt \textcolor{#7d6cc4}{N/2}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{w_i} &\quad \textcolor{#c05192}{\textbf{particle weight}\text{: normalized, so all weights sum to 1}}
+\\ \textcolor{#7d6cc4}{N/2} &\quad \textcolor{#7d6cc4}{\textbf{threshold}\text{: resample when }n_{eff}\text{ is below it}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/08_particle_filter.py`](../../interactive_math/robotics/08_particle_filter.py).
+
+Ours: the exact variance of $`N_i`$ for each scheme ([`resampling.py:110`](resampling.py)), with $`f_i = N w_i - \lfloor N w_i \rfloor`$:
+
+| Scheme | $`\text{Var}(N_i)`$ | Why |
 |---|---|---|
-| multinomial | $N w_i (1 - w_i)$ | Binomial count. |
-| stratified | $\sum_j p_{ij}(1 - p_{ij})$, $p_{ij}$ = $N \cdot$ overlap of interval $i$ with stratum $j$ | One independent pointer per stratum. Only the two cut strata add variance. |
-| systematic | $f_i (1 - f_i)$ | $N_i$ is $\lfloor N w_i \rfloor$ or one more. This is the smallest variance of any integer with mean $N w_i$. |
-| residual | $R\,\bar w_i(1 - \bar w_i)$, $R = N - \sum_k \lfloor N w_k \rfloor$, $\bar w_i = f_i / R$ | Multinomial on the remainders only. |
+| multinomial | $`N w_i (1 - w_i)`$ | Binomial count. |
+| stratified | $`\sum_j p_{ij}(1 - p_{ij})`$, $`p_{ij}`$ = $`N \cdot`$ overlap of interval $`i`$ with stratum $`j`$ | One independent pointer per stratum. Only the two cut strata add variance. |
+| systematic | $`f_i (1 - f_i)`$ | $`N_i`$ is $`\lfloor N w_i \rfloor`$ or one more. This is the smallest variance of any integer with mean $`N w_i`$. |
+| residual | $`R\,\bar w_i(1 - \bar w_i)`$, $`R = N - \sum_k \lfloor N w_k \rfloor`$, $`\bar w_i = f_i / R`$ | Multinomial on the remainders only. |
 
 From these follows, for each particle: systematic ≤ stratified ≤ multinomial, and systematic ≤ residual ≤ multinomial.
-Stratified ≤ multinomial follows from the Cauchy-Schwarz inequality. Residual ≤ multinomial follows from the concavity of $a(N - a)$.
+Stratified ≤ multinomial follows from the Cauchy-Schwarz inequality. Residual ≤ multinomial follows from the concavity of $`a(N - a)`$.
 Stratified versus residual has no fixed order. The test checks all four orders on 300 random weight vectors.
 
 **Do.**
@@ -465,7 +597,7 @@ Stratified versus residual has no fixed order. The test checks all four orders o
 cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests -k "scheme or variance or systematic or n_eff or equal_weights"
 ```
 
-**Observe.** With 1,000 equal weights, multinomial resampling keeps only 63 % of the particles: $1 - (1 - 1/N)^N \to 1 - 1/e$.
+**Observe.** With 1,000 equal weights, multinomial resampling keeps only 63 % of the particles: $`1 - (1 - 1/N)^N \to 1 - 1/e`$.
 The other three schemes keep all 1,000. Section 9.6 has the filter numbers.
 
 **Teach back.** Why can resampling at every step hurt?
@@ -476,23 +608,53 @@ The counts of neighbor particles depend on each other. Douc, Cappé and Moulines
 
 ### Stage 6: MCL: tracking, global localization, kidnapping (sheet 06 Ex 2; L09 p26-66)
 
-**Plain words.** Put stages 2, 4 and 5 in a loop. For a known start, put the particles near it. For an unknown start, spread them over the free map.
+Put stages 2, 4 and 5 in a loop. For a known start, put the particles near it. For an unknown start, spread them over the free map.
 Add random particles if someone can carry the robot away.
 
 **Analogy.** A search party. At first the searchers spread over the whole town. Each clue sends more searchers to the places that fit.
 
-**Equations.** Importance weight (L09 p22), with gating it multiplies over steps: $w_t^{(i)} \propto w_{t-1}^{(i)}\, p(z_t \mid x_t^{(i)}, m)$.
-Augmented MCL (Thrun, Burgard, Fox 2005, Table 8.3; idea on L09 p66): $w_{slow} \mathrel{+}= \alpha_{slow}(\bar w - w_{slow})$, $w_{fast} \mathrel{+}= \alpha_{fast}(\bar w - w_{fast})$.
-Each particle becomes a random pose with chance $\max(0, 1 - w_{fast}/w_{slow})$.
+**Equations.** Importance weight (L09 p22), with gating it multiplies over steps: $`w_t^{(i)} \propto w_{t-1}^{(i)}\, p(z_t \mid x_t^{(i)}, m)`$.
+
+```math
+\textcolor{#c05192}{w_t^{(i)}} \propto \textcolor{#c05192}{w_{t-1}^{(i)}}\, \textcolor{#168874}{p(z_t \mid x_t^{(i)}, m)}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{w_t^{(i)}} &\quad \textcolor{#c05192}{\textbf{new weight}\text{: after scan }t\text{, normalized to sum 1}}
+\\ \textcolor{#c05192}{w_{t-1}^{(i)}} &\quad \textcolor{#c05192}{\textbf{old weight}\text{: }1/N\text{ after a resampling, else carried over}}
+\\ \textcolor{#168874}{p(z_t \mid x_t^{(i)}, m)} &\quad \textcolor{#168874}{\textbf{scan likelihood}\text{: how well particle }i\text{ explains scan }t}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/08_particle_filter.py`](../../interactive_math/robotics/08_particle_filter.py).
+
+Augmented MCL (Thrun, Burgard, Fox 2005, Table 8.3; idea on L09 p66): $`w_{slow} \mathrel{+}= \alpha_{slow}(\bar w - w_{slow})`$, $`w_{fast} \mathrel{+}= \alpha_{fast}(\bar w - w_{fast})`$.
+Each particle becomes a random pose with chance $`\max(0, 1 - w_{fast}/w_{slow})`$.
+
+```math
+w_{slow} \mathrel{+}= \textcolor{#c05192}{\alpha_{slow}}(\textcolor{#168874}{\bar w} - w_{slow}), \qquad w_{fast} \mathrel{+}= \textcolor{#c05192}{\alpha_{fast}}(\bar w - w_{fast}), \qquad \textcolor{#c05192}{\max(0, 1 - w_{fast}/w_{slow})}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{\alpha_{slow}} &\quad \textcolor{#c05192}{\textbf{slow step size}\text{: averages the fit over many steps}}
+\\ \textcolor{#168874}{\bar w} &\quad \textcolor{#168874}{\textbf{mean likelihood}\text{: fit of the cloud to the scan, per beam}}
+\\ \textcolor{#c05192}{\alpha_{fast}} &\quad \textcolor{#c05192}{\textbf{fast step size}\text{: averages the fit over few steps}}
+\\ \textcolor{#c05192}{\max(0, 1 - w_{fast}/w_{slow})} &\quad \textcolor{#c05192}{\textbf{injection chance}\text{: rises when the fit drops suddenly}}
+\end{aligned}
+```
 
 Ours, and why:
 
 | Choice | Why |
 |---|---|
-| $\bar w$ = predictive likelihood $\sum_i w_i\, p(z \mid x_i)$, then the $K$-th root | 30 beams give likelihoods near $10^{-40}$. The root gives a number per beam. |
-| $w_{slow}$, $w_{fast}$ start at the first $\bar w$ | With the book's start at 0, $w_{fast}/w_{slow}$ starts at $\alpha_{fast}/\alpha_{slow} = 10$. It stays above 1 for about 90 steps: no injection then. |
-| Injected particles get weight $1/N$ | In expectation the belief becomes $(1 - p)\,bel + p\,$uniform. |
-| A particle in a wall or outside the region gets weight 0 | The map-consistent approximation $p(x' \mid m)\,p(x' \mid u, x)$ of L06 p44-45. The slide warns it is not exact. |
+| $`\bar w`$ = predictive likelihood $`\sum_i w_i\, p(z \mid x_i)`$, then the $`K`$-th root | 30 beams give likelihoods near $`10^{-40}`$. The root gives a number per beam. |
+| $`w_{slow}`$, $`w_{fast}`$ start at the first $`\bar w`$ | With the book's start at 0, $`w_{fast}/w_{slow}`$ starts at $`\alpha_{fast}/\alpha_{slow} = 10`$. It stays above 1 for about 90 steps: no injection then. |
+| Injected particles get weight $`1/N`$ | In expectation the belief becomes $`(1 - p)\,bel + p\,`$ uniform. |
+| A particle in a wall or outside the region gets weight 0 | The map-consistent approximation $`p(x' \mid m)\,p(x' \mid u, x)`$ of L06 p44-45. The slide warns it is not exact. |
 | If no particle fits the map, start again globally | The filter has lost the robot. The counter `resets` records it. |
 | Estimate = weighted mean near the heaviest 1 m bin | The plain mean of two modes lies between them, maybe in a wall (test `test_the_estimate_picks_the_heavier_of_two_modes`). |
 
@@ -511,17 +673,17 @@ cd repository root && pixi run --frozen -e pora python -m fundamentals.mcl.demo 
 ```
 
 **Observe.** Seed 0 (top row) converges. Seed 1 (bottom row) locks onto wrong places.
-After the first scan, $n_{eff}/N$ is 0.00023 (seed 0) and 0.00026 (seed 1): about 1.2 effective particles of 5,000.
+After the first scan, $`n_{eff}/N`$ is 0.00023 (seed 0) and 0.00026 (seed 1): about 1.2 effective particles of 5,000.
 
 ![Global localization](figures/04_global_localization.png)
 
 **Teach back.** Why does seed 1 fail although 5,000 particles cover the map?
-Answer: after one scan, about one particle holds all weight ($n_{eff} \approx 1.3$). Here that particle stands in the wrong room.
+Answer: after one scan, about one particle holds all weight ($`n_{eff} \approx 1.3`$). Here that particle stands in the wrong room.
 The next scans cannot move the cloud back: no particle remains near the truth. Only injection or a reset can fix it (section 9.2).
 
-**Gap check.** A wider $\sigma_{hit}$ seems an easy fix. Section 9.2 shows otherwise. The rates for 0.1 m, 0.2 m and 0.5 m lie within the noise of 30 seeds.
+**Gap check.** A wider $`\sigma_{hit}`$ seems an easy fix. Section 9.2 shows otherwise. The rates for 0.1 m, 0.2 m and 0.5 m lie within the noise of 30 seeds.
 A narrow model needs a particle within centimeters of the truth. A wide model also accepts look-alike places such as rooms B1 and B3.
-AMCL changes $N$ during the run (KLD sampling). This lesson keeps $N$ fixed.
+AMCL changes $`N`$ during the run (KLD sampling). This lesson keeps $`N`$ fixed.
 
 ---
 
@@ -534,7 +696,7 @@ Each row: 30 seeds unless stated. A seed fixes the route, the noise, the people 
 
 Start: particles around the true start pose, standard deviation 0.2 m and 0.1 rad. 150 steps of 0.2 m.
 
-| Model | $N$ | RMSE position (m) | RMSE heading (°) | Lost | ms per step |
+| Model | $`N`$ | RMSE position (m) | RMSE heading (°) | Lost | ms per step |
 |---|---:|---:|---:|---:|---:|
 | LF | 100 | 0.034 ± 0.005 | 0.83 ± 0.12 | 0/30 | 0.5 |
 | LF | 300 | 0.033 ± 0.005 | 0.81 ± 0.14 | 0/30 | 0.8 |
@@ -554,7 +716,7 @@ Start: particles around the true start pose, standard deviation 0.2 m and 0.1 ra
 
 Start: particles uniform over the free cells, uniform heading. 200 steps.
 
-| Model | $N$ | Success (95 % CI) | Steps to converge, median | Resets per run | ms per step |
+| Model | $`N`$ | Success (95 % CI) | Steps to converge, median | Resets per run | ms per step |
 |---|---:|---:|---:|---:|---:|
 | LF | 1,000 | 50 % (33-67) | 36 | 1.53 | 1.9 |
 | LF | 2,000 | 57 % (39-73) | 11 | 1.27 | 3.5 |
@@ -567,14 +729,14 @@ Start: particles uniform over the free cells, uniform heading. 200 steps.
 
 ![Global localization versus particles](figures/05_global_localization.png)
 
-Ablation with LF and 5,000 particles. The default row above has 87 % (CI 70-95): $\sigma_{hit}$ 0.2 m, 30 beams, map consistency, no injection.
+Ablation with LF and 5,000 particles. The default row above has 87 % (CI 70-95): $`\sigma_{hit}`$ 0.2 m, 30 beams, map consistency, no injection.
 
 | Change | Success (95 % CI) | Steps to converge, median |
 |---|---:|---:|
 | Augmented MCL | 100 % (89-100) | 10 |
 | No map consistency | 57 % (39-73) | 0 |
-| $\sigma_{hit}$ = 0.1 m | 70 % (52-83) | 8 |
-| $\sigma_{hit}$ = 0.5 m | 73 % (56-86) | 9 |
+| $`\sigma_{hit}`$ = 0.1 m | 70 % (52-83) | 8 |
+| $`\sigma_{hit}`$ = 0.5 m | 73 % (56-86) | 9 |
 | 10 beams | 77 % (59-88) | 7 |
 | 60 beams | 83 % (66-93) | 7 |
 
@@ -585,7 +747,7 @@ Ablation with LF and 5,000 particles. The default row above has 87 % (CI 70-95):
 | LF falls from 87 % to 80 % between 5,000 and 10,000 particles. | Noise. The two CIs overlap widely. 30 seeds cannot separate them. |
 | Map consistency matters: 87 % against 57 %. The CIs do not overlap. | Without it, particles in walls keep their weight. The LF model "sees through" walls (L07 p30). |
 | Augmented MCL succeeds in 30 of 30 runs. | Random particles rescue a run that locked onto a wrong place. |
-| $\sigma_{hit}$ 0.1 m or 0.5 m, 10 or 60 beams: no change beyond the noise. | Our first probe on 12 seeds showed 92 % for 0.5 m and 10 beams. 30 seeds do not confirm it. |
+| $`\sigma_{hit}`$ 0.1 m or 0.5 m, 10 or 60 beams: no change beyond the noise. | Our first probe on 12 seeds showed 92 % for 0.5 m and 10 beams. 30 seeds do not confirm it. |
 | The median "0 steps" without map consistency is no merit. | It counts successful runs only: runs whose first particles happened to be near the truth. |
 
 The first probe also used a looser limit of 0.3 m. Lesson: decide the seed count and the limits before you look.
@@ -618,7 +780,7 @@ Start near the truth. After step 80 the robot jumps to a place more than 3 m awa
 People are 0.4 m x 0.4 m boxes in the true world only. Their centers stay 0.9 m or more from the path.
 Tracking: 1,000 particles, 150 steps. The filter loses no run in any row.
 
-| People | Beams shortened by > 0.2 m | RMSE LF (m) | RMSE beam (m) | RMSE beam without $p_{short}$ (m) |
+| People | Beams shortened by > 0.2 m | RMSE LF (m) | RMSE beam (m) | RMSE beam without $`p_{short}`$ (m) |
 |---:|---:|---:|---:|---:|
 | 0 | 0 % | 0.032 ± 0.005 | 0.017 ± 0.001 | 0.017 ± 0.002 |
 | 10 | 1.4 % | 0.034 ± 0.006 | 0.017 ± 0.002 | 0.017 ± 0.002 |
@@ -631,8 +793,8 @@ Global localization with 20 people and 5,000 particles: beam 87 % (70-95), LF 73
 
 | Observation | Why |
 |---|---|
-| The LF error grows by 18 % at 40 people. The beam error does not change. | A person in front of a wall gives an end point far from any mapped wall. LF has only $z_{rand}$ for it. |
-| The $p_{short}$ part of the beam model changes nothing measurable here. | At 5 % shortened beams, $z_{rand}$ already absorbs the short readings. |
+| The LF error grows by 18 % at 40 people. The beam error does not change. | A person in front of a wall gives an end point far from any mapped wall. LF has only $`z_{rand}`$ for it. |
+| The $`p_{short}`$ part of the beam model changes nothing measurable here. | At 5 % shortened beams, $`z_{rand}`$ already absorbs the short readings. |
 | In global localization, LF loses more with people than beam does. | A hint only: the CIs overlap. |
 
 ### 9.5 Lime room
@@ -653,23 +815,23 @@ The filter uses 60 beams and 2,000 particles. It starts globally and drives 150 
 |---|---|
 | 2,000 particles suffice here. The office needs 5,000 to 10,000. | The Lime room has 30 m² of free floor. The office has about 130 m². |
 | The cone changes nothing beyond the noise. | It shortens 2.9 % of the beams. |
-| This is the AMCL setting of the Lime robot: LF, 0.2 m, 0.5 / 0.5, 60 beams. | `nav2_params.yaml:26-27`, `:38-45`. Nav2 also adapts $N$ between 500 and 2,000. |
+| This is the AMCL setting of the Lime robot: LF, 0.2 m, 0.5 / 0.5, 60 beams. | `nav2_params.yaml:26-27`, `:38-45`. Nav2 also adapts $`N`$ between 500 and 2,000. |
 
 ### 9.6 Resampling ablation
 
 Tracking: 200 particles (few, so that resampling matters), 150 steps, LF model, 30 worlds.
 Monte Carlo spread: 10 worlds x 20 filter seeds. Global success: 5,000 particles, 30 worlds; each CI spans about ±13 points.
 
-| Scheme | Gate | Steps with resampling | Count variance / $N$ | Distinct parents / $N$ | Monte Carlo spread (mm) | RMSE (m) | Global success |
+| Scheme | Gate | Steps with resampling | Count variance / $`N`$ | Distinct parents / $`N`$ | Monte Carlo spread (mm) | RMSE (m) | Global success |
 |---|---|---:|---:|---:|---:|---:|---:|
 | multinomial | always | 100 % | 0.991 | 0.519 | 9.2 ± 0.8 | 0.034 | 87 % |
 | stratified | always | 100 % | 0.259 | 0.633 | 7.3 ± 0.7 | 0.033 | 83 % |
 | systematic | always | 100 % | 0.148 | 0.669 | 7.1 ± 0.5 | 0.033 | 73 % |
 | residual | always | 100 % | 0.401 | 0.612 | 7.9 ± 0.9 | 0.033 | 83 % |
-| multinomial | $n_{eff} < N/2$ | 53 % | 0.985 | 0.406 | 8.8 ± 0.9 | 0.033 | 87 % |
-| stratified | $n_{eff} < N/2$ | 52 % | 0.194 | 0.471 | 7.9 ± 0.8 | 0.033 | 77 % |
-| systematic | $n_{eff} < N/2$ | 53 % | 0.118 | 0.490 | 7.8 ± 0.7 | 0.033 | 87 % |
-| residual | $n_{eff} < N/2$ | 53 % | 0.299 | 0.456 | 8.1 ± 0.7 | 0.033 | 83 % |
+| multinomial | $`n_{eff} \lt N/2`$ | 53 % | 0.985 | 0.406 | 8.8 ± 0.9 | 0.033 | 87 % |
+| stratified | $`n_{eff} \lt N/2`$ | 52 % | 0.194 | 0.471 | 7.9 ± 0.8 | 0.033 | 77 % |
+| systematic | $`n_{eff} \lt N/2`$ | 53 % | 0.118 | 0.490 | 7.8 ± 0.7 | 0.033 | 87 % |
+| residual | $`n_{eff} \lt N/2`$ | 53 % | 0.299 | 0.456 | 8.1 ± 0.7 | 0.033 | 83 % |
 
 ![Resampling ablation](figures/08_resampling.png)
 
@@ -728,13 +890,13 @@ The office map, one scan of 180 beams.
 
 | Item | Course | This lesson | Why |
 |---|---|---|---|
-| Order of the odometry numbers | $u = \langle \delta_{rot1}, \delta_{rot2}, \delta_{trans} \rangle$ (L06 p24, sheet 04 Ex 2) | $(\delta_{rot1}, \delta_{trans}, \delta_{rot2})$ | The order of the motion and of the data files (`ODOMETRY r1 t r2`). |
+| Order of the odometry numbers | $`u = \langle \delta_{rot1}, \delta_{rot2}, \delta_{trans} \rangle`$ (L06 p24, sheet 04 Ex 2) | $`(\delta_{rot1}, \delta_{trans}, \delta_{rot2})`$ | The order of the motion and of the data files (`ODOMETRY r1 t r2`). |
 | Input of the samplers | Sheet 04 Ex 1 asks for the variance; solution 04 passes the standard deviation | Standard deviation `sigma` | One name, one meaning. |
 | Histogram | Solution 04: `plt.hist(..., normed=True)` | `density=True` | Matplotlib 3.1 removed `normed`. |
-| Sheet 04 Ex 2c noise | Sheet: $\alpha$ = (0.1, 0.1, 0.01, 0.01). Solution 04 code: (0.05, 0.05, 0.01, 0.01) | Both, in figure 02 | The solution plot does not match the sheet. |
-| Symbol $b$ | L06 p15: standard deviation. L07 p9: variance | $\sigma$ = standard deviation everywhere | Avoid a factor-of-$\sigma$ error. |
-| Density form | $p_1 p_2 p_3$ (L06 p16) | Also `pose_density` = $p_1 p_2 p_3 / \hat\delta_{trans}$ | A pose density integrates to 1 over the pose (test). |
-| Noise names | SS23: Q = motion noise, R = measurement noise (L10 p22). Sheet 09 calls the measurement noise $Q_t$ | `alpha`, `sigma_hit` | Names by role, not by letter. |
+| Sheet 04 Ex 2c noise | Sheet: $`\alpha`$ = (0.1, 0.1, 0.01, 0.01). Solution 04 code: (0.05, 0.05, 0.01, 0.01) | Both, in figure 02 | The solution plot does not match the sheet. |
+| Symbol $`b`$ | L06 p15: standard deviation. L07 p9: variance | $`\sigma`$ = standard deviation everywhere | Avoid an error by a factor of $`\sigma`$. |
+| Density form | $`p_1 p_2 p_3`$ (L06 p16) | Also `pose_density` = $`p_1 p_2 p_3 / \hat\delta_{trans}`$ | A pose density integrates to 1 over the pose (test). |
+| Noise names | SS23: Q = motion noise, R = measurement noise (L10 p22). Sheet 09 calls the measurement noise $`Q_t`$ | `alpha`, `sigma_hit` | Names by role, not by letter. |
 | Systematic resampling | Loop with `while u > c` (L09 p25, solution 06) | Vectorized `searchsorted` | Same indices for the same random number (test). |
 | Resampling choice | Systematic, low variance (L09 p24) | Four schemes, exact variances, ablation | L09 p24 states "low variance" without numbers. |
 | Kidnapping | Two ideas in words (L09 p66) | Fixed rate and augmented MCL, measured | The slide gives no algorithm and no numbers. |
@@ -751,17 +913,17 @@ Do each exercise first. Then compare with the answer, the test or the measured n
 | # | Sheet | Exercise | How to check |
 |---|---|---|---|
 | 1 | 04 Ex 1 | Time the three samplers one call at a time and vectorized. How much faster per sample is the vectorized code, and why? | Section 6, sampler table: about 50 times. Python call overhead dominates one call. |
-| 2 | 04 Ex 1 | Find the smallest $n$ at which a KS test rejects the 12-uniform sampler at 1 %. | Predict $n \approx (1.63/0.00234)^2 \approx 485{,}000$. At $10^6$ samples we measured p = 2.4e-7. |
-| 3 | 04 Ex 2c | Plot 5,000 samples with the sheet's $\alpha$ and with the solution's $\alpha$. Which one did solution 04 plot? | Figure 02, left. |
-| 4 | 04 Ex 2 | Show that $p_1 p_2 p_3$ integrates to $\delta_{trans}$ over the pose. | `test_the_pose_density_integrates_to_one_and_the_slide_density_to_trans`. |
+| 2 | 04 Ex 1 | Find the smallest $`n`$ at which a KS test rejects the 12-uniform sampler at 1 %. | Predict $`n \approx (1.63/0.00234)^2 \approx 485{,}000`$. At $`10^6`$ samples we measured p = 2.4e-7. |
+| 3 | 04 Ex 2c | Plot 5,000 samples with the sheet's $`\alpha`$ and with the solution's $`\alpha`$. Which one did solution 04 plot? | Figure 02, left. |
+| 4 | 04 Ex 2 | Show that $`p_1 p_2 p_3`$ integrates to $`\delta_{trans}`$ over the pose. | `test_the_pose_density_integrates_to_one_and_the_slide_density_to_trans`. |
 | 5 | 04 Ex 3 | Derive the circle center from two poses. Check your formula on 200 random arcs. | `test_sheet04_ex3_the_circle_center_from_two_poses_equals_the_one_from_the_velocities`. |
 | 6 | 05 Ex 1a, c | Is the friend at home or at the university? With the prior 0.7 / 0.3? | 0.0114 against 0.0979; posterior home 0.214 (`test_sheet05_ex1_the_friend_is_more_likely_at_the_university`). |
-| 7 | 05 Ex 2 | Write $p(z \mid x, l)$ for range and bearing. Then write the LF model as "range-only to the nearest wall". | Compare with `LikelihoodFieldModel.prob_from_distance`. |
+| 7 | 05 Ex 2 | Write $`p(z \mid x, l)`$ for range and bearing. Then write the LF model as "range-only to the nearest wall". | Compare with `LikelihoodFieldModel.prob_from_distance`. |
 | 8 | 06 Ex 2a | Write `sample_motion_model` for an array of particles, without a Python loop. | [`motion.py:72`](motion.py). |
-| 9 | 06 Ex 2c | Implement stochastic universal sampling. Show that each count is $\lfloor N w_i \rfloor$ or one more. | `test_systematic_gives_floor_or_ceil_copies`. |
+| 9 | 06 Ex 2c | Implement stochastic universal sampling. Show that each count is $`\lfloor N w_i \rfloor`$ or one more. | `test_systematic_gives_floor_or_ceil_copies`. |
 | 10 | 06 Ex 2 | Replace systematic by multinomial resampling in tracking with 200 particles. Predict the change of the Monte Carlo spread. | Section 9.6. |
 | 11 | L09 p66 | Kidnap the robot at step 60. Which injection rate recovers, and what does it cost before the kidnap? | Section 9.3; `demo.py --kidnap-at 60`. |
-| 12 | L07 p23 | Halve $\sigma_{hit}$, then double it. Predict the global success rate. Is 30 seeds enough to see a change? | Section 9.2, ablation table and its CI column. |
+| 12 | L07 p23 | Halve $`\sigma_{hit}`$, then double it. Predict the global success rate. Is 30 seeds enough to see a change? | Section 9.2, ablation table and its CI column. |
 
 Sheet 06 Ex 1 (discrete Bayes filter) is already in the repo: `pora_solutions/ch11/discrete_bayes.ipynb`. Use it as a self-check only.
 
@@ -775,7 +937,7 @@ Sheet 06 Ex 1 (discrete Bayes filter) is already in the repo: `pora_solutions/ch
 | `sampling.sample_normal_boxmuller(rng, mu, sigma, size)` | same | Exact normal samples |
 | `sampling.sample_distribution(rng, f, b, f_max, size)` | Density, half-width, bound of `f` | `(samples, proposals)` |
 | `motion.sample_motion_model_odometry(rng, poses, u, alpha, noise)` | Poses `(N, 3)`, `u = (rot1, trans, rot2)` | New poses `(N, 3)` |
-| `motion.motion_model_odometry(x_next, u, x_prev, alpha)` | Pose pair | $p_1 p_2 p_3$ (L06 p16) |
+| `motion.motion_model_odometry(x_next, u, x_prev, alpha)` | Pose pair | $`p_1 p_2 p_3`$ (L06 p16) |
 | `motion.pose_density(x_next, u, x_prev, alpha)` | Pose pair | Density over the pose |
 | `world.office_world()`, `world.lime_room_world(include_cone)` | none, bool | `Grid` |
 | `world.cast_rays(grid, x, y, angle, max_range)` | Arrays that broadcast | Ranges |
@@ -784,9 +946,9 @@ Sheet 06 Ex 1 (discrete Bayes filter) is already in the repo: `pora_solutions/ch
 | `sensor_models.LikelihoodFieldModel(...).log_likelihood(...)` | same | same |
 | `sensor_models.fit_beam_model(z, z_exp, init)` | Readings, expected ranges | Fitted `BeamModel`, log likelihood per iteration |
 | `resampling.RESAMPLERS[name](rng, w)` | Weights | Indices of the chosen particles |
-| `resampling.count_variance(w, scheme)` | Weights, scheme | Exact $\text{Var}(N_i)$ |
+| `resampling.count_variance(w, scheme)` | Weights, scheme | Exact $`\text{Var}(N_i)`$ |
 | `mcl.make_scenario(seed, world, n_steps, n_people, kidnap_at, cone)` | Settings | `Scenario`: map, true world, truth, odometry, scans |
-| `mcl.run_filter(cfg, scenario, filter_seed, init)` | `MCLConfig`, scenario, `"global"` or `"tracking"` | Errors, success, $n_{eff}$, timings per step |
+| `mcl.run_filter(cfg, scenario, filter_seed, init)` | `MCLConfig`, scenario, `"global"` or `"tracking"` | Errors, success, $`n_{eff}`$, timings per step |
 
 ---
 
@@ -803,11 +965,11 @@ What did not run, or what the numbers do not show:
 
 | Item | Status |
 |---|---|
-| Velocity motion model (L06 p27-39) | The tests check only the circle geometry of sheet 04 Ex 3. No velocity sampler, no $\hat\gamma$ term. |
+| Velocity motion model (L06 p27-39) | The tests check only the circle geometry of sheet 04 Ex 3. No velocity sampler, no $`\hat\gamma`$ term. |
 | Real laser data | Not used. The Freiburg landmark data (sheet 06) has no ground truth. Our filter did not run on it. |
 | Real robot, Isaac Sim | Not run. The Lime room here is the 2D ground-truth grid of `lime_lab`, not Isaac Sim LiDAR. |
 | Moving people | Not simulated. People stand still during one run. |
-| KLD sampling, adaptive $N$ (AMCL) | Not implemented. Not in the course. |
+| KLD sampling, adaptive $`N`$ (AMCL) | Not implemented. Not in the course. |
 | Sonar, angle-dependent beam models (L07 p17-22) | Not implemented. |
 | Map-consistent motion model as a density (L06 p44-45) | Only the weight-0 approximation in MCL. |
 | Motion mismatch | The truth uses the same odometry model as the filter. Real slip differs; the tracking RMSE is optimistic. |

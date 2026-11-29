@@ -16,17 +16,22 @@ Integrates:
 
 from __future__ import annotations
 
+import atexit
 import importlib.util
 import json
 import math
 import os
+import shutil
 import sys
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-os.environ.setdefault("MPLCONFIGDIR", "/data/dust/user/oezkanay/.gemini/antigravity-cli/brain/56ac239a-4d09-42ce-829e-c1be6516dde6/scratch/mpl")
+if "MPLCONFIGDIR" not in os.environ:  # a writable Matplotlib cache for this run, removed at exit
+    os.environ["MPLCONFIGDIR"] = tempfile.mkdtemp(prefix="matplotlib-")
+    atexit.register(shutil.rmtree, os.environ["MPLCONFIGDIR"], ignore_errors=True)
 Path(os.environ["MPLCONFIGDIR"]).mkdir(parents=True, exist_ok=True)
 
 import matplotlib

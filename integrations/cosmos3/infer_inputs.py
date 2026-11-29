@@ -1,11 +1,11 @@
 """Make local copies of the upstream example inputs, so a Slurm job downloads nothing (ours).
 
-Plain words: an input file of cosmos-framework is a JSON file. It names a model mode, a prompt, and
+An input file of cosmos-framework is a JSON file. It names a model mode, a prompt, and
 the media files as URLs. This tool replaces each URL by the local copy of the same file.
 It stops if a local copy is missing, so a job never downloads without notice.
 
     python -I integrations/cosmos3/infer_inputs.py --upstream third_party/cosmos-framework/inputs/omni \
-        --assets /data/dust/group/it/crystalsfirst/aytac/cosmos/inputs/action --out OUT_DIR \
+        --assets $IMV_DATA/cosmos/inputs/assets --out OUT_DIR \
         action_forward_dynamics_robot action_inverse_dynamics_robot action_policy_robot
 
 Standard library only. The upstream files are not changed.

@@ -1,6 +1,6 @@
 """Ergodic trajectory optimization with iLQR. Paper section 4.4.2, equations (4.49) to (4.56), pages 60-62.
 
-Plain words. SMC decides one step at a time. Trajectory optimization looks at the complete path of T seconds
+SMC decides one step at a time. Trajectory optimization looks at the complete path of T seconds
 and bends all of it, again and again, until its time average fits the target.
 
 The ergodic metric is not a sum of one cost for each time step (page 62), so the standard iLQR of

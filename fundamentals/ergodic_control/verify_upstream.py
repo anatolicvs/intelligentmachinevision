@@ -4,7 +4,7 @@ The notebooks are GPL-3.0. This runner executes them unchanged. It copies nothin
 the executed copies and the report go to a directory outside the repository.
 
 Run (the venv is outside the repository, see README.md section 4):
-    /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m fundamentals.ergodic_control.verify_upstream
+    "${IMV_DATA:-$HOME/imv_data}/ergodic/venv/bin/python" -m fundamentals.ergodic_control.verify_upstream
 
 Output: OUT/report.json, OUT/<notebook>.executed.ipynb, and a table on stdout.
 """
@@ -23,7 +23,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SRC = REPO_ROOT / "third_party" / "ergodic-control-sandbox" / "notebooks"
-DEFAULT_OUT = Path("/data/dust/group/it/crystalsfirst/aytac/ergodic/runs")
+DEFAULT_OUT = Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "ergodic" / "runs"
 NOTEBOOKS = [
     "ergodic_metric",
     "smc_ergodic_control",
@@ -86,7 +86,8 @@ def run_notebook(path: Path, workdir: Path, timeout: int) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--src", type=Path, default=DEFAULT_SRC, help="directory with the upstream notebooks")
-    parser.add_argument("--out", type=Path, default=None, help="run directory (default: runs/<job or time stamp>)")
+    parser.add_argument("--out", type=Path, default=None,
+                        help="run directory (default: $IMV_DATA/ergodic/runs/upstream_<job or time stamp>)")
     parser.add_argument("--timeout", type=int, default=1800, help="seconds for each cell")
     parser.add_argument("--only", nargs="*", default=None, help="notebook names without .ipynb")
     parser.add_argument("--strict", action="store_true", help="exit status 1 if a notebook fails")

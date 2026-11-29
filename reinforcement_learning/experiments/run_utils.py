@@ -395,11 +395,28 @@ def run_local(manifest, index):
     subprocess.run(cmd, cwd=RL_DIR, env=env, check=True)
 
 
+def log_dir():
+    """Folder of the Slurm logs: IMV_LOGS of the site file (tools/site.example.sh), default logs/.
+
+    A relative folder starts at the repository root, the directory that submits the job.
+    """
+    return Path(os.environ.get("IMV_LOGS") or "logs").expanduser()
+
+
 def sbatch_command(manifest, n_experiments, num_cpu=1, sbatch_args=""):
-    """The sbatch call: one array task per experiment, indices 0 to N-1."""
+    """The sbatch call: one array task per experiment, indices 0 to N-1.
+
+    IMV_CPU_PARTITION of the site file sets the partition. Without it, Slurm uses its default partition.
+    The logs go to log_dir(). The options of SBATCH_ARGS come later, thus they win.
+    """
     cmd = ["sbatch", f"--array=0-{n_experiments - 1}"]
     if num_cpu != "auto":
         cmd.append(f"--cpus-per-task={int(num_cpu)}")
+    partition = os.environ.get("IMV_CPU_PARTITION")
+    if partition:
+        cmd.append(f"--partition={partition}")
+    logs = log_dir()
+    cmd += [f"--output={logs}/%x_%A_%a.out", f"--error={logs}/%x_%A_%a.err"]
     cmd += shlex.split(sbatch_args)
     cmd += [f"--export=ALL,MANIFEST={manifest}", str(SLURM_SCRIPT)]
     return cmd
@@ -407,6 +424,8 @@ def sbatch_command(manifest, n_experiments, num_cpu=1, sbatch_args=""):
 
 def submit_slurm(manifest, n_experiments, num_cpu=1, sbatch_args=""):
     cmd = sbatch_command(manifest, n_experiments, num_cpu, sbatch_args)
+    logs = REPO_ROOT / log_dir()
+    logs.mkdir(parents=True, exist_ok=True)  # Slurm does not create the folder of --output
     print("[grid] " + " ".join(shlex.quote(c) for c in cmd))
     result = subprocess.run(cmd, cwd=REPO_ROOT, check=True, capture_output=True, text=True)
     print(result.stdout.strip())
@@ -414,5 +433,5 @@ def submit_slurm(manifest, n_experiments, num_cpu=1, sbatch_args=""):
     job_id = match.group(1) if match else None
     if job_id:
         print(f"[grid] watch: squeue -j {job_id}")
-        print(f"[grid] logs:  /data/dust/user/oezkanay/logs/rl_grid_{job_id}_<task>.out")
+        print(f"[grid] logs:  {logs}/rl_grid_{job_id}_<task>.out")
     return job_id

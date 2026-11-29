@@ -5,7 +5,7 @@
 **MetricTrail** (*"MetricTrail: Revisiting the Power of Metric Depth and Local Optimization for Long-Sequence Streaming 3D Reconstruction"*) is a streaming visual odometry and dense 3D reconstruction system from the **NVIDIA Spatial Intelligence Lab (SIL)** (in collaboration with SJTU, University of Toronto / Vector Institute, and Stanford University). Rather than expanding global attention windows or training heavy recurrent memory networks on long videos, MetricTrail revisits **DPVO**'s (Deep Patch Visual Odometry) sparse sliding-window bundle adjustment and proves two key architectural insights:
 
 1. **Single-image metric depth as a persistent soft constraint:** Per-frame metric depth predictions (from `MoGe-2 ViT-L` or `Depth Pro 2`) initialize DPVO's `1::4` patch inverse depths and remain active as **soft quadratic prior factors** inside local Gauss-Newton bundle adjustment, eliminating monocular scale drift without enlarging the optimization window.
-2. **Zero-initialized residual DINOv3 patch fusion (`DinoAugmentedPatchifier`):** Frozen `DINOv3 ViT-S/16` patch tokens are projected via $1\times 1$ adapters into DPVO's matching (`128-D`) and context (`384-D`) streams with zero-initialized output projections, preserving exact pretrained DPVO behavior at step 0 while learning semantic/textureless disambiguation from short video clips only.
+2. **Zero-initialized residual DINOv3 patch fusion (`DinoAugmentedPatchifier`):** Frozen `DINOv3 ViT-S/16` patch tokens are projected via $`1\times 1`$ adapters into DPVO's matching (`128-D`) and context (`384-D`) streams with zero-initialized output projections, preserving exact pretrained DPVO behavior at step 0 while learning semantic/textureless disambiguation from short video clips only.
 
 | Item | Value |
 |---|---|
@@ -34,8 +34,8 @@ flowchart LR
 |---|---|
 | `calibration/` (`engine.py`, `policy.py`, `cache.py`) | `SharedK` single-intrinsics estimation on initial keyframes (FP32 MoGe-2); SHA256-verified frozen calibration cache; automatic fallback to median depth-provider focal if degenerate. |
 | `dino_fusion.py` | `FrozenDinoV3` (BGR→RGB + ImageNet norm + isolated right/bottom pad to multiple of 16) + `resize_dino_to_dpvo_raster` (interpolate in padded space then crop to avoid boundary compression!) + `DinoAugmentedPatchifier`. |
-| `dpvo/metric_depth.py` | `prepare_metric_disparity` subsamples $d = 1/z$ at exact `[..., 1::4, 1::4]` coordinates matching DPVO's `Patchifier`; invalid pixels receive median initialization with `weight = 0.0` so they never corrupt BA. |
-| `dpvo/ba.py` & `csrc/dpvo/` | Fast Schur-complement CUDA Gauss-Newton bundle adjustment augmenting optical-flow reprojection residuals with per-patch inverse-depth prior residuals $w_i^{\text{prior}}(d_i - d_i^{\text{metric}})^2$. |
+| `dpvo/metric_depth.py` | `prepare_metric_disparity` subsamples $`d = 1/z`$ at exact `[..., 1::4, 1::4]` coordinates matching DPVO's `Patchifier`; invalid pixels receive median initialization with `weight = 0.0` so they never corrupt BA. |
+| `dpvo/ba.py` & `csrc/dpvo/` | Fast Schur-complement CUDA Gauss-Newton bundle adjustment augmenting optical-flow reprojection residuals with per-patch inverse-depth prior residuals $`w_i^{\text{prior}}(d_i - d_i^{\text{metric}})^2`$. |
 | `focal_refine/` | Optional Stage-B `RoMa` revisit-pair focal refinement with GT-free routing and acceptance gate (used on VBR). |
 | `optional/loop_closure.py` | Optional CPU `PyPose` + `SciPy` sparse pose-graph optimization consuming external `DINO-SALAD` loop candidates. |
 | `pointcloud.py` | Back-projects aligned per-frame depth maps with strict geometric consistency filtering into `.ply` dense reconstructions. |
@@ -44,9 +44,9 @@ flowchart LR
 
 | Benchmark / Sequence | Metric | Baselines | MetricTrail (MoGe-2) | MetricTrail (DepthPro2-H+) | Runtime & Memory |
 |---|---|---|---|---|---|
-| **Oxford Spires** (3,840 frames, 0.80 km) | Long-seq ATE $\downarrow$ | LingBot-Map: `27.27 m`, HorizonStream: `25.48 m` | **`5.71 m`** (uncal avg `1.77 m`, cal `1.71 m`) | **`1.21 m`** uncal / **`1.16 m`** cal | Bounded window |
-| **KITTI Odometry** (avg across seqs, +LC) | ATE (m) $\downarrow$ | Monocular SLAM baselines drift $>15\text{ m}$ | `9.78 m` (uncal+LC), `7.39 m` (cal+LC), `3.00 m` (stereo+LC) | **`6.37 m`** (uncal+LC), **`5.85 m`** (cal+LC), **`2.52 m`** (stereo+LC) | — |
-| **KITTI-02** (supplied intrinsics, A100) | Speed & Peak VRAM | Global BA methods OOM on $>3\text{k}$ frames | **12.70 FPS** (~12 FPS MoGe-2) | **14–16 FPS** (`DepthPro2-H+` / `-L`) | **3.21 GB** peak GPU VRAM |
+| **Oxford Spires** (3,840 frames, 0.80 km) | Long-seq ATE $`\downarrow`$ | LingBot-Map: `27.27 m`, HorizonStream: `25.48 m` | **`5.71 m`** (uncal avg `1.77 m`, cal `1.71 m`) | **`1.21 m`** uncal / **`1.16 m`** cal | Bounded window |
+| **KITTI Odometry** (avg across seqs, +LC) | ATE (m) $`\downarrow`$ | Monocular SLAM baselines drift $`\gt15\text{ m}`$ | `9.78 m` (uncal+LC), `7.39 m` (cal+LC), `3.00 m` (stereo+LC) | **`6.37 m`** (uncal+LC), **`5.85 m`** (cal+LC), **`2.52 m`** (stereo+LC) | — |
+| **KITTI-02** (supplied intrinsics, A100) | Speed & Peak VRAM | Global BA methods OOM on $`\gt3\text{k}`$ frames | **12.70 FPS** (~12 FPS MoGe-2) | **14–16 FPS** (`DepthPro2-H+` / `-L`) | **3.21 GB** peak GPU VRAM |
 
 ## Subtle Engineering Discoveries in Upstream Source
 

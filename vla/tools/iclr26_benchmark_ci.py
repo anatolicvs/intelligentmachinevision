@@ -1,6 +1,6 @@
 """Lesson A: how much does a benchmark success rate tell you? Error bars for the trial counts that VLA papers use.
 
-Plain words. The post "State of VLA Research at ICLR 2026" says that 99 % against 98 % on LIBERO is not helpful.
+The post "State of VLA Research at ICLR 2026" says that 99 % against 98 % on LIBERO is not helpful.
 This tool computes why: the interval of a success rate, the chance to detect a gap, and the trials a gap needs.
 
 Run from the repository root:

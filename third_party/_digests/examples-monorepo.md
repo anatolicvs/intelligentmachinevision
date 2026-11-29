@@ -77,10 +77,10 @@ Pixi workspace organisation (`pixi.toml`, `AGENTS.md`):
 | Channels | `https://prefix.dev/ai-demos`, `https://prefix.dev/conda-forge`. Mojo uses `https://conda.modular.com/max/`. |
 | CI | Hosted runners install only the `ci` environment. Authors run `gate` locally. |
 
-Run a package task from the repo root:
+Run a package task. Start in the repository root:
 
 ```bash
-cd repository root/third_party/examples-monorepo
+cd third_party/examples-monorepo
 pixi task list -e monoprior
 pixi install -e monoprior --frozen
 pixi run -e monoprior --frozen monoprior-relative-depth
@@ -236,12 +236,12 @@ Run all commands from the repo root. Add `--rr-config.headless` on a node withou
 | Dataset curation and LeRobot export | no package | No LeRobot code exists. `dataforge` registers `.rrd` layers in a catalog only. |
 | Evaluation | no package | `slam-evals` scores SLAM, not policies. |
 
-First 5 steps:
+First 5 steps. Start each block in the repository root.
 
-1. Load pixi 0.83.
+1. Install pixi 0.83 or newer (<https://pixi.sh>). Check the version.
 
    ```bash
-   module load maxwell pixi
+   pixi --version
    ```
 
 2. Read the glibc version of a GPU node.
@@ -253,21 +253,21 @@ First 5 steps:
 3. Install the `monoprior` environment.
 
    ```bash
-   cd repository root/third_party/examples-monorepo
+   cd third_party/examples-monorepo
    pixi install -e monoprior --frozen
    ```
 
 4. Run metric depth without a display.
 
    ```bash
-   cd repository root/third_party/examples-monorepo
+   cd third_party/examples-monorepo
    pixi run -e monoprior --frozen monoprior-metric-depth --rr-config.headless --rr-config.save /tmp/metric_depth.rrd
    ```
 
 5. Build a TensorRT engine from a policy ONNX file.
 
    ```bash
-   cd repository root/third_party/examples-monorepo
+   cd third_party/examples-monorepo
    ONNX=/tmp/policy.onnx
    pixi run -e trtkit --frozen python -c "from pathlib import Path; from trtkit import TrtBuildConfig, ensure_engine; print(ensure_engine(Path('$ONNX'), TrtBuildConfig(max_batch_size=1, opt_batch_size=1, precision='fp16')))"
    ```
@@ -280,7 +280,7 @@ First 5 steps:
 | The TensorRT wheels are `manylinux_2_35` (`pixi.toml` line 14). | Judgment: the TensorRT import can fail on glibc 2.34 after an override. Test the import first. |
 | `cuvslam` is a `manylinux_2_39` wheel. | Do not use `robocap-slam` on this cluster. |
 | All GPU environments use CUDA 13.0. | Judgment: CUDA 13 does not support Volta. Use A100, L40S, H100 or H200. |
-| The default `pixi` is 0.63.2. The workspace requires 0.83. | Run `module load maxwell pixi`. It gives 0.83.0. |
+| The default `pixi` of our cluster is 0.63.2. The workspace requires 0.83. | Use pixi 0.83 or newer. A cluster module can load it from your site file (`tools/site.example.sh`). |
 | No display: `rr.spawn()` fails and each `rr.log()` call blocks (`AGENTS.md`). | Pass `--rr-config.headless` and `--rr-config.save` to each Rerun CLI. |
 | The `dpvo` README says Rerun fails without `DISPLAY`. | Use the same two flags. |
 | Gradio apps bind to `127.0.0.1`. | Use an SSH tunnel. The Rerun web viewer needs HTTPS or localhost. |

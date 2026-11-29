@@ -11,7 +11,7 @@
 | License | Apache-2.0 (`LICENSE`; bundled Franka URDF & meshes Apache-2.0) |
 | Documentation | <https://momoiorg-repository.github.io/urdf2vla/> |
 | Local submodule | `third_party/urdf2vla/` |
-| Project integration | `vla/` (runnable tutorials 01–06, `vla_lab/`, Singularity recipes, Maxwell GPU-first Slurm scripts, macOS remote viewing) |
+| Project integration | `vla/` (runnable tutorials 01–06, `vla_lab/`, Singularity recipes, GPU-first Slurm scripts, macOS remote viewing) |
 
 Design philosophy:
 
@@ -25,7 +25,9 @@ Upstream installs a lightweight host CLI (`pydantic`, `pyyaml`, `huggingface_hub
 - **Simulation container (`urdf2vla-sim`):** `IsaacLab-Arena` (`b9e37c5`) / `IsaacLab 3.0.0` / `Isaac Sim 6.2.0` (Python 3.12, PhysX, RTX rendering, ~38 GB).
 - **GR00T container (`urdf2vla-gr00t`):** `NVIDIA/Isaac-GR00T` N1.7 (`23ace64`, `/workspace/.venv`, ~26 GB) for dataset conversion, fine-tuning, and ZMQ policy serving.
 
-On the **DESY Maxwell cluster** (EL9 / glibc 2.34, no Docker daemon, `singularity-ce 4.5.1`), `vla/singularity/` and `vla/tools/singularity_urdf2vla.py` run both containers as **Singularity `.sif` images** over localhost ZeroMQ without modifying the submodule.
+Our cluster runs EL9 with glibc 2.34 and `singularity-ce 4.5.1`. It has no Docker daemon.
+There, `vla/singularity/` and `vla/tools/singularity_urdf2vla.py` run both containers as **Singularity `.sif` images**.
+The two containers talk over localhost ZeroMQ. The submodule stays unchanged.
 
 ```mermaid
 flowchart LR
@@ -118,13 +120,13 @@ Resource footprint summary:
 | **Isaac Lab `make_env` overwrites PyTorch RNG seed** | Seeding before `make_env()` has no effect on episode reproducibility. | Always call `torch.manual_seed(seed)` *after* `make_env()`. |
 | **DCGM `nv-hostengine` occupies port `127.0.0.1:5555`** | Default GR00T ZMQ port collides on cloud/cluster nodes. | `urdf2vla.ports.free_port()` automatically picks the next free TCP port. |
 
-## Cluster Adaptation (DESY Maxwell: Slurm + Singularity + GPU-First)
+## Cluster Adaptation (Slurm + Singularity + GPU-First)
 
-| Upstream Assumption | Maxwell Cluster Reality | Solution in `vla/` & `slurms/` |
+| Upstream Assumption | Our Cluster | Solution in `vla/` & `slurms/` |
 |---|---|---|
 | Docker + `nvidia-ctk` (`docker/build.sh`, `docker/run.sh`, `docker exec`) | EL9 (glibc 2.34), no Docker daemon, `singularity-ce 4.5.1-1.el9` installed | Singularity recipes `vla/singularity/urdf2vla_arena.def` & `urdf2vla_gr00t.def`, wrappers `run_sim.sh`/`run_gr00t.sh`, and zero-patch dispatcher `vla/tools/singularity_urdf2vla.py`. |
-| Single workstation with 16–48 GB RTX GPU | Heterogeneous Slurm partitions: login node has **V100-32GB** (fails `cu130` & lacks RTX); `allgpu` has `L40S`/`RTX6000`/`A6000` (driver `580.178.04`); `maxgpu`/`hpcgwgpu` have `A100`/`L40S`/`H100`/`H200` | Split Slurm jobs cleanly: **RTX sim & eval** on `--partition=allgpu --constraint="L40S|RTX6000|A6000"`; **GR00T N1.7 training (≥44 GB)** on `--partition=maxgpu --constraint="L40S|A100|H100|H200"` (or `hpcgwgpu`) with live VRAM + CUDA kernel preflight. |
-| Local `docker run` named volumes & `$HOME/.cache` | Read-only `.sif` squashfs + shared DUST storage `/data/dust/user/oezkanay/` | Writable cluster caches bound into containers: `/data/dust/user/oezkanay/.cache/{isaac_sim,huggingface,urdf2vla}` and `/data/dust/user/oezkanay/containers/*.sif`. |
+| Single workstation with 16–48 GB RTX GPU | Mixed GPU nodes. The login node has a **V100-32GB**: it fails `cu130` and has no RT cores. Some nodes have `L40S`/`RTX6000`/`A6000` (driver `580.178.04`). Others have `A100`/`L40S`/`H100`/`H200`. | Two job classes. **RTX sim & eval** scripts carry `# imv-gpu: rtx`. **GR00T N1.7 training (≥44 GB)** carries `# imv-gpu: default` and runs a live VRAM and CUDA kernel preflight. `tools/submit.sh` maps each class to the partition and constraint of the site file. |
+| Local `docker run` named volumes & `$HOME/.cache` | Read-only `.sif` squashfs + a shared cluster file system for the home directory | Writable caches bound into containers: `~/.cache/{isaac_sim,huggingface,urdf2vla}` and `~/containers/*.sif`. |
 | Local GUI / browser (`urdf2vla view`, WebRTC) | Headless compute nodes viewed from remote macOS laptop | `slurms/vla_eval_view.sh` + `vla/tools/vla_tunnel.sh` over SSH (`-L`): Rerun 3D web viewer (`:9100`), Viser `urdf2vla view` (`:8080`), TensorBoard (`:6006`), Isaac Sim WebRTC (`:8211`, `:49100`). |
 | Immediate experimentation without waiting 2 h for 64 GB containers | Existing `pixi` + `third_party/mujoco_playground/.venv` work today | Dual-backend `vla/tutorials/01..06`: run immediately via `--backend twin` (real `urdf2vla` URDF analysis/reach/modality/timing + GPU PyTorch Flow-Matching & ACT + MuJoCo/analytical tabletop twin + Rerun `.rrd`), and switch seamlessly to `--backend isaac` / `singularity_urdf2vla.py` once `.sif` containers are built. |
 
@@ -135,4 +137,4 @@ Resource footprint summary:
 | Submodule added at `third_party/urdf2vla` | Verified | Commit `5aff381`, upstream `https://github.com/momoiorg-repository/urdf2vla.git`, clean working tree. |
 | Upstream `urdf2vla` host test suite | Verified (`81 passed, 9 skipped` in 10.4 s) | Run with `PYTHONPATH=third_party/urdf2vla/src third_party/mujoco_playground/.venv/bin/python -m pytest -q third_party/urdf2vla/tests`. (9 skipped = un-fetched CRX/OpenArm external URDFs, matching upstream `DEVELOPMENT.md`.) |
 | `vla/` integrated lab (`vla_lab/`, tutorials `01..06`, `tests/`) | Verified (`7 passed` in both `mujoco_playground/.venv` & default `pixi`; Tutorials `01..06 --test` PASS) | 40/40 scripted demos, LeRobot v2.1 + GR00T `modality.json` & `hold_tail` proof (`0/40` vs `40/40` unlearnable), Flow-Matching (`16/16` `release_check`, `75%` ZMQ closed-loop) vs ACT (`16/16` `release_check`, `100%` closed-loop), unpadded `H=36` ablation (`0/16` `release_check`), Rerun `.rrd` exports. |
-| Singularity recipes & Slurm scripts | Syntax & dry-run verified | `bash -n` passes on all scripts; build `.sif` via `sbatch slurms/vla_build_sif.sh` on a node with internet & ≥120 GB scratch. |
+| Singularity recipes & Slurm scripts | Syntax & dry-run verified | `bash -n` passes on all scripts. Build the `.sif` files with `tools/submit.sh slurms/vla_build_sif.sh` on a node with internet and ≥120 GB scratch. |

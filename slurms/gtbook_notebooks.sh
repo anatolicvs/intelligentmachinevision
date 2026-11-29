@@ -1,21 +1,20 @@
 #!/bin/bash
 #SBATCH --time=0-01:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxcpu
 #SBATCH --job-name=gtbook_notebooks
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Run the notebooks of the book "Introduction to Robotics and Perception" (Dellaert, Hutchinson) headless, CPU only.
 # Source: third_party/robotics. Runner: third_party/robotics/scripts/run_notebooks.py (upstream, not changed).
 # Digest: third_party/_digests/robotics.md. Submit from the repository root:
 #
-#   sbatch slurms/gtbook_notebooks.sh                                    # core, offline, online: about 2 minutes
-#   sbatch --export=ALL,STAGES=core slurms/gtbook_notebooks.sh           # 4 notebooks, about 40 seconds
-#   sbatch --export=ALL,STAGES=online slurms/gtbook_notebooks.sh         # retry the 3 notebooks that download
-#   sbatch --export=ALL,STAGES=custom,NOTEBOOKS="S71_drone_state.ipynb" slurms/gtbook_notebooks.sh
+#   tools/submit.sh slurms/gtbook_notebooks.sh                                    # core, offline, online: about 2 minutes
+#   tools/submit.sh --export=ALL,STAGES=core slurms/gtbook_notebooks.sh           # 4 notebooks, about 40 seconds
+#   tools/submit.sh --export=ALL,STAGES=online slurms/gtbook_notebooks.sh         # retry the 3 notebooks that download
+#   tools/submit.sh --export=ALL,STAGES=custom,NOTEBOOKS="S71_drone_state.ipynb" slurms/gtbook_notebooks.sh
 #
 # Stages (each stage has its own summary.json):
 #   core     S36, S44, S55, S64: Q-learning, Bayes filters, PRM and RRT, ICP and PoseSLAM.
@@ -31,16 +30,15 @@
 #   WORKERS    notebooks in parallel (one kernel process each). Default 8.
 #   TIMEOUT    seconds for each cell. Default 300, as upstream (_config.yml:13).
 #   NO_NET     1 (default): remove the network in the stage offline (unshare -rn). 0: keep the network.
-#   GTBOOK     data directory outside the repository. Default /data/dust/group/it/crystalsfirst/aytac/gtbook
+#   GTBOOK     data directory outside the repository. Default $IMV_DATA/gtbook
 #   VENV       the uv venv. Default $GTBOOK/venv (Python 3.13, gtbook 0.0.41, gtsam 4.3.0, CPU torch).
 #   OUT_ROOT   parent of the run directories. Default $GTBOOK/runs
 #   RUN_ID     name of the run directory. Default the Slurm job id.
 #
-# Install one time on a node with internet, outside the repository. The compute nodes max-wn151 and max-wng018
-# had internet on 2026-11-28 (the job prints an HTTP probe of each download host):
-#   source /etc/profile.d/modules.sh
-#   module load maxwell pixi
-#   export GTBOOK=/data/dust/group/it/crystalsfirst/aytac/gtbook
+# Install one time on a node with internet, outside the repository. Two compute nodes of our cluster
+# had internet on 2026-11-28 (the job prints an HTTP probe of each download host). From the repository root:
+#   source tools/env.sh                    # pixi and IMV_DATA from your site file
+#   export GTBOOK=$IMV_DATA/gtbook
 #   export UV_PYTHON_INSTALL_DIR=$GTBOOK/python UV_CACHE_DIR=$GTBOOK/uv_cache
 #   mkdir -p $GTBOOK
 #   pixi exec uv venv --managed-python --python 3.13 $GTBOOK/venv
@@ -59,13 +57,14 @@
 # code, 0 failed) and job 26013828 (stage custom through --export).
 
 set -euo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel)
+source "$REPO/tools/env.sh"
 STAGES=${STAGES:-"core offline online"}
 NOTEBOOKS=${NOTEBOOKS:-}
 WORKERS=${WORKERS:-8}
 TIMEOUT=${TIMEOUT:-300}
 NO_NET=${NO_NET:-1}
-GTBOOK=${GTBOOK:-/data/dust/group/it/crystalsfirst/aytac/gtbook}
+GTBOOK=${GTBOOK:-$IMV_DATA/gtbook}
 VENV=${VENV:-$GTBOOK/venv}
 OUT_ROOT=${OUT_ROOT:-$GTBOOK/runs}
 RUN_ID=${RUN_ID:-${SLURM_JOB_ID:-local_$(date +%Y%m%d_%H%M%S)}}
@@ -82,7 +81,7 @@ PROBE_URLS=(https://raw.githubusercontent.com/gtbook/robotics/main/README.md htt
 [[ -f $SRC/scripts/run_notebooks.py ]] || { echo "[gtbook_notebooks] $SRC has no runner. Run: git submodule update --init third_party/robotics" >&2; exit 2; }
 command -v dot >/dev/null || { echo "[gtbook_notebooks] the Graphviz program dot is not on PATH." >&2; exit 2; }
 
-# Caches. Downloads stay in the group directory. Small per-job state goes to the node-local temporary directory.
+# Caches. Downloads stay in $GTBOOK. Small per-job state goes to the node-local temporary directory.
 JOB_TMP=$(mktemp -d "${TMPDIR:-/tmp}/gtbook_${RUN_ID}_XXXXXX")
 trap 'rm -rf "$JOB_TMP"' EXIT
 export TORCH_HOME=$GTBOOK/cache/torch

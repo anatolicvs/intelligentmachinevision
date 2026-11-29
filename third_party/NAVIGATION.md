@@ -25,12 +25,13 @@ Start with these three documents. This file is the map of all the rest.
 
 | Term | Meaning in this document |
 |---|---|
-| course root | `repository root` |
+| repository root | The top directory of this repository. Run each command block from there. |
+| `$IMV_DATA` | The folder for large data: datasets, checkpoints, Python environments. [`tools/env.sh`](../tools/env.sh) sets it. Default `~/imv_data`. |
 | digest | One file in `third_party/_digests/` that explains one repository or the web sources. |
 | PoRA | The book "Principles of Robot Autonomy", <https://porabook.com/>. |
 | policy | A trained network that maps observations to actions. |
 | live viewer | The MuJoCo browser simulator at <https://live.mujoco.org/>. |
-| login node | A Maxwell node with internet. Install and download there. |
+| login node | A cluster node with internet. Install and download there. |
 | compute node | A node that Slurm gives to a job. Assume no internet. |
 
 ```mermaid
@@ -51,13 +52,13 @@ The repositories fall into six groups. Each row links the digest. Read the diges
 | Group | Repository | What it gives | Runs on the cluster |
 |---|---|---|---|
 | Teaching | [pora-exercises](_digests/pora-exercises.md) | 40 notebooks for PoRA, 15 chapters. Work copy and progress tool: [TEACHING.md](TEACHING.md). | Yes. pixi environment `pora`. All 14 examples pass. |
-| Teaching | [robotics](_digests/robotics.md) | The Dellaert and Hutchinson book: 53 book notebooks (61 tracked, 43 with code), gtsam. | Yes, CPU. uv environment with Python 3.13 outside the repository, then `sbatch slurms/gtbook_notebooks.sh`. All 43 code notebooks pass (Slurm 26013600 and 26013688, 2026-11-28). `S53`, `S54` and `S76` need internet. |
+| Teaching | [robotics](_digests/robotics.md) | The Dellaert and Hutchinson book: 53 book notebooks (61 tracked, 43 with code), gtsam. | Yes, CPU. uv environment with Python 3.13 outside the repository, then `tools/submit.sh slurms/gtbook_notebooks.sh`. All 43 code notebooks pass (Slurm 26013600 and 26013688, 2026-11-28). `S53`, `S54` and `S76` need internet. |
 | Teaching | [survey-physics-embedded-robot-learning](_digests/survey-physics-embedded-robot-learning.md) | 375 references on physics in robot learning. | Reading only. |
 | Teaching | [awesome-robotics-projects](_digests/awesome-robotics-projects.md) | A link list of open robot projects. | Reading only. |
 | RL in simulation | [mujoco_playground](_digests/mujoco_playground.md) | GPU MuJoCo Warp, PPO, SO-101, Trossen, G1. Real SO-101 deploy code. | Yes. Installed and tested. |
 | RL in simulation | [mjlab-agility](_digests/mjlab-agility.md) | Digit V3 velocity locomotion, ONNX export. | Yes. Installed, smoke run passed. Full run done: Slurm 25768273, 12,000 iterations, `model_11999.pt`. |
-| RL in simulation | [exploy](_digests/exploy.md) | Export of a trained policy with its observation and action code to one ONNX file. C++ ONNX Runtime controller. | Yes, CPU, no container. `sbatch slurms/exploy_export.sh` (Slurm 26014560): trained Digit V3 policy exported and verified. Isaac Lab export: not tried (wheels need glibc 2.35). |
-| RL in simulation | [RP1](_digests/rp1.md) (RoboParty) | Open humanoid stack: MJCF and URDF models and 9 shipped ONNX policies. The training code uses Isaac Lab 3.0.0 with the Newton MJWarp solver. | Yes, no container. `sbatch slurms/rp1_audit.sh` (Slurm 26017571): 8 model files pass, 6 shipped policies walk in plain MuJoCo, 0 falls in 240 episodes. `sbatch slurms/rp1_train.sh` (Slurm 26017044): upstream task `RP1-Flat`, 600 iterations, training path verified. PhysX path: not tried (wheels need glibc 2.35). |
+| RL in simulation | [exploy](_digests/exploy.md) | Export of a trained policy with its observation and action code to one ONNX file. C++ ONNX Runtime controller. | Yes, CPU, no container. `tools/submit.sh slurms/exploy_export.sh` (Slurm 26014560): trained Digit V3 policy exported and verified. Isaac Lab export: not tried (wheels need glibc 2.35). |
+| RL in simulation | [RP1](_digests/rp1.md) (RoboParty) | Open humanoid stack: MJCF and URDF models and 9 shipped ONNX policies. The training code uses Isaac Lab 3.0.0 with the Newton MJWarp solver. | Yes, no container. `tools/submit.sh slurms/rp1_audit.sh` (Slurm 26017571): 8 model files pass, 6 shipped policies walk in plain MuJoCo, 0 falls in 240 episodes. `tools/submit.sh slurms/rp1_train.sh` (Slurm 26017044): upstream task `RP1-Flat`, 600 iterations, training path verified. Full run of 9,001 iterations (Slurm 26017925): its policy tracks like the shipped one, not distinguishable on 20 paired commands. PhysX path: not tried (wheels need glibc 2.35). |
 | RL in simulation | [xsoma](_digests/xsoma.md) | G1 rough-terrain locomotion in JAX, 15-minute runs. | Yes. Not installed. |
 | RL in simulation | [xmimic](_digests/xmimic.md) | G1 whole-body motion tracking in JAX, world model. | Yes. Needs a data download. |
 | RL in simulation | [isaaclab-microduck](_digests/isaaclab-microduck.md) | Microduck biped on Isaac Lab with Newton. | Hard. Full Isaac Sim, conda. |
@@ -87,19 +88,19 @@ The repositories fall into six groups. Each row links the digest. Read the diges
 | Perception | [examples-monorepo](_digests/examples-monorepo.md) | 44 Rerun packages: depth, segmentation, SLAM, hand pose, TensorRT export. | Uncertain. Needs glibc 2.35; the nodes have 2.34. |
 | Perception | [splat_analyzer](_digests/splat_analyzer.md) | 3D object boxes in a Gaussian splat from a text prompt. OWLv2, no training. | Yes, in its own venv. Not installed. |
 | Data | [trossen-oss](_digests/trossen-oss.md) | Rerun pipeline: MCAP to recordings, query, train. Native pixi. | Yes, CPU. Viewer needs a tunnel. |
-| Data | [rerun](_digests/rerun.md) (tag `0.44.0`) | The Rerun source and documentation: data model, blueprints, dataframe queries, size rules, the `animated_urdf` example. | Yes, CPU. uv environment `/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv` (rerun-sdk 0.44.0). Lab [`perception/object_map/`](../perception/object_map/README.md): 51 tests, `sbatch slurms/object_map_rerun.sh` (Slurm 26014509). The web Viewer ran in headless Chrome and Firefox on a GPU node. Not run: `animated_urdf.py` (LFS pointers), a browser on a laptop. |
+| Data | [rerun](_digests/rerun.md) (tag `0.44.0`) | The Rerun source and documentation: data model, blueprints, dataframe queries, size rules, the `animated_urdf` example. | Yes, CPU. uv environment `$IMV_DATA/rerun_env/venv` (rerun-sdk 0.44.0). Lab [`perception/object_map/`](../perception/object_map/README.md): 51 tests, `tools/submit.sh slurms/object_map_rerun.sh` (Slurm 26014509). The web Viewer ran in headless Chrome and Firefox on a GPU node. Not run: `animated_urdf.py` (LFS pointers), a browser on a laptop. |
 | Optimal control | [TinySDP](_digests/TinySDP.md) | ADMM MPC with a semidefinite obstacle constraint. | Yes, CPU. Built and run. |
 | Optimal control | [GLASS](_digests/GLASS.md) | CUDA linear-algebra primitives for robot solvers. | Yes. Use CUDA 12 on V100. |
 | Optimal control | [MPCGPU](_digests/MPCGPU.md) | GPU nonlinear MPC for an iiwa14 arm. | Not yet. Submodules are empty. |
-| Optimal control | [ergodic-control-sandbox](_digests/ergodic-control.md) (MurpheyLab, GPL-3.0; tutorial paper arXiv 2609.13295) | Six notebooks: Fourier ergodic metric, SMC, iLQR, HEDAC, kernel metric, kernel metric on SO(3). | Yes, CPU. uv environment `/data/dust/group/it/crystalsfirst/aytac/ergodic/venv`, then `sbatch slurms/ergodic_control.sh` (Slurm 26015262, 2026-11-28): 6 of 6 notebooks pass. Our code holds no notebook code: [`fundamentals/ergodic_control/`](../fundamentals/ergodic_control/README.md), 45 tests, 710 runs. |
+| Optimal control | [ergodic-control-sandbox](_digests/ergodic-control.md) (MurpheyLab, GPL-3.0; tutorial paper arXiv 2609.13295) | Six notebooks: Fourier ergodic metric, SMC, iLQR, HEDAC, kernel metric, kernel metric on SO(3). | Yes, CPU. uv environment `$IMV_DATA/ergodic/venv`, then `tools/submit.sh slurms/ergodic_control.sh` (Slurm 26015262, 2026-11-28): 6 of 6 notebooks pass. Our code holds no notebook code: [`fundamentals/ergodic_control/`](../fundamentals/ergodic_control/README.md), 45 tests, 710 runs. |
 | ROS | [ros2](_digests/ros2.md) (`ros2_ros2`, `ros2_examples`) | The ROS 2 core: repository map and 23 minimal example packages. Lab with the SO-101 in `integrations/ros2/`. | Yes. pixi environment `ros` (Jazzy). Smoke test passed. |
-| ROS | [ros2srrc](_digests/ros2srrc.md) (branch `jazzy`, `387b262`) | One action `/Move` for 15 industrial arms (ABB, UR, KUKA, Staubli, AR4). It uses MoveIt 2 with the Pilz planner, `ros2_control` and Gz Harmonic. Distribution digest: [ros2_jazzy](_digests/ros2_jazzy.md). | Yes, CPU, no display, no container. Own pixi workspace in [`integrations/ros2srrc/`](../integrations/ros2srrc/README.md) (RoboStack Jazzy, 11 GB in the group directory). `sbatch slurms/ros2srrc_build.sh` (Slurm 26016948): 35 of 35 packages built, mock hardware PASS, Gz server PASS. Slurm 26016949: all 15 robots pass in both modes. Not run: real robots, multi-arm, grasping. |
-| ROS | [plain_slam_ros2](_digests/plain_slam_ros2.md) (Naoki Akai, `0c4b610`, non-commercial license) | LiDAR-inertial odometry (IEKF or loose coupling), SLAM with GICP loop edges and a pose graph, localization in a saved map. Plain C++ on Sophus, nanoflann and yaml-cpp. | Yes, CPU. colcon build in the pixi environment `ros`, workspace `/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws`, then `sbatch slurms/plain_slam.sh` (Slurm 26017718, 2026-11-29). Lesson with simulated ground truth: [`integrations/plain_slam/`](../integrations/plain_slam/README.md). The upstream loop parameters break the map of our scene; `error_average_th` 0.2 works. |
+| ROS | [ros2srrc](_digests/ros2srrc.md) (branch `jazzy`, `387b262`) | One action `/Move` for 15 industrial arms (ABB, UR, KUKA, Staubli, AR4). It uses MoveIt 2 with the Pilz planner, `ros2_control` and Gz Harmonic. Distribution digest: [ros2_jazzy](_digests/ros2_jazzy.md). | Yes, CPU, no display, no container. Own pixi workspace in [`integrations/ros2srrc/`](../integrations/ros2srrc/README.md) (RoboStack Jazzy, 11 GB in `$IMV_DATA`). `tools/submit.sh slurms/ros2srrc_build.sh` (Slurm 26016948): 35 of 35 packages built, mock hardware PASS, Gz server PASS. Slurm 26016949: all 15 robots pass in both modes. Not run: real robots, multi-arm, grasping. |
+| ROS | [plain_slam_ros2](_digests/plain_slam_ros2.md) (Naoki Akai, `0c4b610`, non-commercial license) | LiDAR-inertial odometry (IEKF or loose coupling), SLAM with GICP loop edges and a pose graph, localization in a saved map. Plain C++ on Sophus, nanoflann and yaml-cpp. | Yes, CPU. colcon build in the pixi environment `ros`, workspace `$IMV_DATA/plain_slam_ws`, then `tools/submit.sh slurms/plain_slam.sh` (Slurm 26017718, 2026-11-29). Lesson with simulated ground truth: [`integrations/plain_slam/`](../integrations/plain_slam/README.md). The upstream loop parameters break the map of our scene; `error_average_th` 0.2 works. |
 | ROS | [Isaac ROS 5.0](_digests/isaac_ros_5.md) (NVIDIA blog) | GPU packages on ROS Lyrical; skills and documents for AI coding agents; partner uses. | Reading. The nodes need Ubuntu 24.04; the core library nvblox runs here (see the Perception rows). |
 | Teaching | [Freiburg Mobile Robotics SS23](_digests/freiburg_ss23.md) (course, private copy in `_web/freiburg_ss23/`) | Bayes filters, motion and sensor models, MCL, EKF-SLAM, FastSLAM, grid SLAM, ICP, planning. | Coverage map against this repo; 7 experiments planned. Built: [`fundamentals/landmark_slam/`](../fundamentals/landmark_slam/README.md) (Slurm 26014067, 37 tests) and [`fundamentals/mcl/`](../fundamentals/mcl/README.md) (Slurm 26014148, 53 tests). |
-| Teaching | [OBC](_digests/obc.md) (R. M. Murray, "Optimization-Based Control", private copy in `_web/obc/`) | Two-part controller design, gain schedules, LQR, receding horizon control with terminal costs, Kalman filter, LQG, sensor fusion. 13 python-control notebooks. | Yes, CPU. uv environment `/data/dust/group/it/crystalsfirst/aytac/obc/venv`. `sbatch slurms/obc_check.sh` (Slurm 26013654): 49 tests pass, 10 of 13 notebooks pass. Cross-checks: [`fundamentals/closed_loop/obc_crosscheck.py`](../fundamentals/closed_loop/obc_crosscheck.py). |
+| Teaching | [OBC](_digests/obc.md) (R. M. Murray, "Optimization-Based Control", private copy in `_web/obc/`) | Two-part controller design, gain schedules, LQR, receding horizon control with terminal costs, Kalman filter, LQG, sensor fusion. 13 python-control notebooks. | Yes, CPU. uv environment `$IMV_DATA/obc/venv`. `tools/submit.sh slurms/obc_check.sh` (Slurm 26013654): 49 tests pass, 10 of 13 notebooks pass. Cross-checks: [`fundamentals/closed_loop/obc_crosscheck.py`](../fundamentals/closed_loop/obc_crosscheck.py). |
 | ROS | [ros_k8s](_digests/ros_k8s.md) | ROS 2 on Kubernetes tutorials. | No. Needs `sudo` and Docker. |
-| Isaac Sim & Mobile Manipulation | [turtlebot3-lime-isaac-sim](_digests/turtlebot3-lime-isaac-sim.md) | 17 Isaac Sim 6.2 + ROS 2 Jazzy tutorials for TurtleBot3 Lime. Robot: diff-drive, 6-DoF arm, D435, 2D LiDAR, IMU. Software: Nav2, MoveIt 2, YOLO, SLAM, Behavior Trees. | Yes via Singularity (`isaac-sim/singularity/`, RTX node `L40S\|RTX6000\|A6000`). Transferred tutorials and RL/fusion lab in `isaac-sim/` also run on CPU twin today. |
+| Isaac Sim & Mobile Manipulation | [turtlebot3-lime-isaac-sim](_digests/turtlebot3-lime-isaac-sim.md) | 17 Isaac Sim 6.2 + ROS 2 Jazzy tutorials for TurtleBot3 Lime. Robot: diff-drive, 6-DoF arm, D435, 2D LiDAR, IMU. Software: Nav2, MoveIt 2, YOLO, SLAM, Behavior Trees. | Yes via Singularity (`isaac-sim/singularity/`, an RTX node: L40S, RTX 6000 or A6000). Transferred tutorials and RL/fusion lab in `isaac-sim/` also run on CPU twin today. |
 | Assets | `mujoco_menagerie` | Robot models. The playground and the live viewer read them. | Yes. |
 
 The web sources have one digest: [web_sources.md](_digests/web_sources.md).
@@ -109,19 +110,24 @@ The GPU assembly tool gpuasm has its own digest: [gpuasm.md](_digests/gpuasm.md)
 
 | Item | Value | Source |
 |---|---|---|
-| Environment tools | `pixi` and `uv` only. No conda, no `sudo`. | Your instruction. |
-| pixi on Maxwell | `module load maxwell pixi` | `ligandml/slurms/fragflow.sh` |
-| uv on Maxwell | `pixi exec uv`. No `uv` binary is on `PATH`. | Tested 2026-11-12. |
-| GPU partitions | `maxgpu` (7 days), `hpcgwgpu` (H200 nodes), `allgpu`. | `sinfo` |
+| Environment tools | `pixi` and `uv` only. No conda, no `sudo`. | Rule of this repository. |
+| pixi | Install pixi (<https://pixi.sh>). `tools/env.sh` warns when it is not on `PATH`. | `tools/env.sh` |
+| uv | `pixi exec uv`. Our cluster has no `uv` binary on `PATH`. | Tested 2026-11-12. |
+| Site file | `~/.config/imv/site.sh`: modules, `IMV_DATA`, `IMV_LOGS`, Slurm partitions and GPU constraints. Template: [`tools/site.example.sh`](../tools/site.example.sh). | `tools/env.sh` |
 | GPU types to use | A100, L40S, H100, H200. | See the next row. |
 | GPU type to avoid | V100. Current PyTorch wheels have no `sm_70` kernels. | Tested: `no kernel image is available`. |
-| Slurm logs | `logs/%x_%j.out` | `fragflow.sh` pattern. |
-| GPU request | No `--gres` line. Maxwell gives the full node to the job. | `fragflow.sh` pattern. |
+| Slurm logs | `$IMV_LOGS/%x_%j.out`. The default of `IMV_LOGS` is `logs/` in the repository root. | `tools/submit.sh` |
+| GPU request | No `--gres` line: our cluster gives the full node to the job. Set `IMV_GPU_GRES` when your cluster needs one. | `tools/submit.sh`, `tools/site.example.sh` |
 
-The Slurm scripts set `--constraint="A100|L40S|H100|H200"`. This keeps a job off the V100 nodes.
+Each GPU script carries one marker line, for example `# imv-gpu: default`.
+`tools/submit.sh` maps the class to the partition and the GPU constraint of your site file.
+The class `default` asks for compute capability 8.0 or higher (A100, L40S, H100, H200). Thus a job does not start on a V100.
 The course pixi environment has the same limit: `torch 2.14.0+cu130` fails on a V100 at the first tensor operation.
+Plain `sbatch` works too with your own options, for example `sbatch -p gpu --gres=gpu:1 slurms/NAME.sh`.
 
 ## Quickstart
+
+Run each command block from the repository root.
 
 ### 1. Look at a robot in the browser
 
@@ -136,8 +142,7 @@ To watch a trained policy, use the playground web viewer in step 4.
 ### 2. Train a homework agent on the cluster
 
 ```bash
-cd repository root
-sbatch --export=ALL,ALGO=ppo slurms/course_rl.sh
+tools/submit.sh --export=ALL,ALGO=ppo slurms/course_rl.sh
 ```
 
 `ALGO` is `dqn`, `ppo` or `sac`. The job writes to `reinforcement_learning/logs/$ALGO/`.
@@ -149,35 +154,29 @@ The playground environment is installed in `third_party/mujoco_playground/.venv`
 Run this block only if that directory is missing:
 
 ```bash
-cd repository root/third_party/mujoco_playground
-module load maxwell pixi
+cd third_party/mujoco_playground
 pixi exec uv sync --extra rl --frozen --managed-python --python 3.12
 ```
 
 Submit the cart-pole task, then the SO-101 pick task with five seeds:
 
 ```bash
-cd repository root
-sbatch slurms/playground_rl.sh
-sbatch --array=0-4 --export=ALL,ENV_NAME=SO101PickCube slurms/playground_rl.sh
+tools/submit.sh slurms/playground_rl.sh
+tools/submit.sh --array=0-4 --export=ALL,ENV_NAME=SO101PickCube slurms/playground_rl.sh
 ```
 
-Each run writes `model_ITERATION.pt` and TensorBoard files to `/data/dust/user/oezkanay/rslrl_logs/ENV_NAME/seedN_JOBID/`.
-The partition `hpcgwgpu` started a test job at once on 2026-11-12. Add `--partition=hpcgwgpu` when `maxgpu` is full.
+Each run writes `model_ITERATION.pt` and TensorBoard files to `~/rslrl_logs/ENV_NAME/seedN_JOBID/`.
 
 ### 4. Inspect the result
 
 ```bash
-cd repository root
-module load maxwell pixi
-pixi run tensorboard --logdir /data/dust/user/oezkanay/rslrl_logs --port 6006
+pixi run tensorboard --logdir "$HOME/rslrl_logs" --port 6006
 ```
 
 Convert the training curves of one run to a Rerun recording. Then open it in the Rerun web viewer:
 
 ```bash
-cd repository root
-RUN=$(ls -d /data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_* | tail -1)
+RUN=$(ls -d "$HOME"/rslrl_logs/SO101PickCube/seed0_* | tail -1)
 third_party/mujoco_playground/.venv/bin/python tools/tb_to_rrd.py "$RUN"
 third_party/mujoco_playground/.venv/bin/rerun "$RUN/training.rrd" --web-viewer
 ```
@@ -187,8 +186,8 @@ The `rerun` command line collects anonymous usage data. `rerun analytics disable
 Play a checkpoint in the playground web viewer. Set `RUN` to one run directory first:
 
 ```bash
-RUN=$(ls -d /data/dust/user/oezkanay/rslrl_logs/CartpoleBalance/seed0_* | tail -1)
-cd repository root/third_party/mujoco_playground
+RUN=$(ls -d "$HOME"/rslrl_logs/CartpoleBalance/seed0_* | tail -1)
+cd third_party/mujoco_playground
 .venv/bin/python -m mujoco_playground.rl.rsl_rl.play --env=CartpoleBalance --resume_path="$RUN" --port=8080
 ```
 
@@ -200,9 +199,8 @@ Training uses MuJoCo Warp on the GPU. This check runs the same policy in plain C
 [SIM2REAL.md](SIM2REAL.md), section 10, explains the method and the results of both policies:
 
 ```bash
-cd repository root
 third_party/mujoco_playground/.venv/bin/python tools/sim2sim_eval.py --env SO101PickCube \
-    --run /data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_25764966 --episodes 20
+    --run "$HOME/rslrl_logs/SO101PickCube/seed0_25764966" --episodes 20
 ```
 
 The script writes `sim2sim_cpp.json` with the success rate into the run directory. It needs no GPU.
@@ -210,12 +208,11 @@ The script writes `sim2sim_cpp.json` with the success rate into the run director
 ### 4c. Train an imitation policy
 
 ```bash
-cd repository root
-sbatch --job-name=act_pusht slurms/physicalai_fit.sh
+tools/submit.sh --job-name=act_pusht slurms/physicalai_fit.sh
 ```
 
 The job trains ACT on `lerobot/pusht` with `physical-ai-studio`, then runs the 50-episode benchmark and an ONNX export.
-The run directory is `/data/dust/user/oezkanay/physicalai_runs/JOBNAME_JOBID/`.
+The run directory is `~/physicalai_runs/JOBNAME_JOBID/`.
 
 ### 5. Train the SO-101 arm and watch it in a browser
 
@@ -232,16 +229,14 @@ flowchart LR
 Train the state policy and the wrist-camera policy:
 
 ```bash
-cd repository root
-sbatch --partition=hpcgwgpu --time=0-06:00:00 --export=ALL,ENV_NAME=SO101PickCube slurms/playground_rl.sh
-sbatch --partition=hpcgwgpu --time=1-00:00:00 --export=ALL,ENV_NAME=SO101PickCubeVision slurms/playground_rl.sh
+tools/submit.sh --time=0-06:00:00 --export=ALL,ENV_NAME=SO101PickCube slurms/playground_rl.sh
+tools/submit.sh --time=1-00:00:00 --export=ALL,ENV_NAME=SO101PickCubeVision slurms/playground_rl.sh
 ```
 
 Serve the live web viewer for the newest state run:
 
 ```bash
-cd repository root
-sbatch --export=ALL,ENV_NAME=SO101PickCube slurms/playground_view.sh
+tools/submit.sh --export=ALL,ENV_NAME=SO101PickCube slurms/playground_view.sh
 ```
 
 The job log prints the `ssh -L` command and the address `http://localhost:8080`.
@@ -249,22 +244,20 @@ The job log prints the `ssh -L` command and the address `http://localhost:8080`.
 Record episodes of the wrist-camera policy as Rerun recordings:
 
 ```bash
-cd repository root
-sbatch --export=ALL,MODE=record,NUM_EPISODES=5 slurms/playground_view.sh
+tools/submit.sh --export=ALL,MODE=record,NUM_EPISODES=5 slurms/playground_view.sh
 ```
 
 Open one recording in a browser. Set `FILE` to a `.rrd` file that the job printed:
 
 ```bash
-FILE=$(find /data/dust/user/oezkanay/rslrl_logs/SO101PickCubeVision -name '*.rrd' | head -1)
-repository root/third_party/mujoco_playground/.venv/bin/rerun "$FILE" --web-viewer
+FILE=$(find "$HOME/rslrl_logs/SO101PickCubeVision" -name '*.rrd' | head -1)
+third_party/mujoco_playground/.venv/bin/rerun "$FILE" --web-viewer
 ```
 
 Browse all recordings in one page with the embedded Rerun web viewer:
 
 ```bash
-cd repository root
-third_party/mujoco_playground/.venv/bin/python tools/serve_recordings.py /data/dust/user/oezkanay/rslrl_logs --port 9100
+third_party/mujoco_playground/.venv/bin/python tools/serve_recordings.py "$HOME/rslrl_logs" --port 9100
 ```
 
 Forward port 9100 with `ssh -L 9100:localhost:9100`. Then open `http://localhost:9100`.
@@ -291,27 +284,27 @@ The Rerun DROID semantic search example can index these episodes later. See [web
 | `slurms/course_rl.sh` | Your own DQN, PPO, SAC from `reinforcement_learning`. | `ALGO` | `reinforcement_learning/logs/$ALGO/` |
 | `slurms/playground_rl.sh` | PPO in `mujoco_playground`. | `ENV_NAME`, `SEED`, `OVERRIDES`, `LOG_ROOT`, `EXTRA_ARGS` | `$LOG_ROOT/$ENV_NAME/seed$SEED_$JOBID/` |
 | `slurms/mjlab_rl.sh` | PPO for Digit V3 locomotion in `mjlab-agility`. | `TASK`, `NUM_ENVS`, `MAX_ITERATIONS`, `SEED`, `LOG_ROOT`, `EXTRA_ARGS` | `$LOG_ROOT/logs/rsl_rl/digit_velocity_flat/TIMESTAMP/` |
-| `slurms/exploy_export.sh` | Nothing (CPU check): exports the trained Digit V3 policy with exploy to one ONNX file. Then verifies it against PyTorch, the simulator and the C++ controller. | `TASK`, `CHECKPOINT`, `OUT`, `SAMPLES`, `EPISODES`, `STEPS`, `QUICK`, `CPP`, `EXPLOY_ROOT` | `/data/dust/group/it/crystalsfirst/aytac/exploy/exports/digit_v3_flat/` |
-| `slurms/ros2srrc_build.sh` | Nothing (CPU check): builds the `ros2srrc` colcon workspace outside the repository. Then it moves an ABB IRB-120 through `/Move` with mock hardware and in Gz Harmonic (server only). | `PACKAGE`, `CONFIG`, `CLEAN`, `RENDER`, `SWEEP`, `ROS2SRRC_WS` | `$ROS2SRRC_WS/build_report.tsv`, `logs/ros2srrc/JOB/{mock,gz}/check_report.json`, `.../sweep/sweep.tsv` |
-| `slurms/rp1_audit.sh` | Nothing (GPU node for the renders, physics on CPU). It runs the RP1 model audit and the shipped ONNX policies in plain MuJoCo. It writes one Rerun recording and checks MuJoCo Warp. | `QUICK`, `EPISODES`, `SECONDS_EP`, `NWORLD`, `RP1_ROOT`, `PYW` | `integrations/rp1/results/{model_audit,policy_eval,mjwarp_check}.json`, `integrations/rp1/figures/rp1_*.png`, `/data/dust/group/it/crystalsfirst/aytac/rp1/recordings/rp1_24dof_walk.rrd` |
+| `slurms/exploy_export.sh` | Nothing (CPU check): exports the trained Digit V3 policy with exploy to one ONNX file. Then verifies it against PyTorch, the simulator and the C++ controller. | `TASK`, `CHECKPOINT`, `OUT`, `SAMPLES`, `EPISODES`, `STEPS`, `QUICK`, `CPP`, `EXPLOY_ROOT` | `$IMV_DATA/exploy/exports/digit_v3_flat/` |
+| `slurms/ros2srrc_build.sh` | Nothing (CPU check): builds the `ros2srrc` colcon workspace outside the repository. Then it moves an ABB IRB-120 through `/Move` with mock hardware and in Gz Harmonic (server only). | `PACKAGE`, `CONFIG`, `CLEAN`, `RENDER`, `SWEEP`, `ROS2SRRC_WS` | `$ROS2SRRC_WS/build_report.tsv`, `$IMV_LOGS/ros2srrc/JOB/{mock,gz}/check_report.json`, `.../sweep/sweep.tsv` |
+| `slurms/rp1_audit.sh` | Nothing (GPU node for the renders, physics on CPU). It runs the RP1 model audit and the shipped ONNX policies in plain MuJoCo. It writes one Rerun recording and checks MuJoCo Warp. | `QUICK`, `EPISODES`, `SECONDS_EP`, `NWORLD`, `RP1_ROOT`, `PYW` | `integrations/rp1/results/{model_audit,policy_eval,mjwarp_check}.json`, `integrations/rp1/figures/rp1_*.png`, `$IMV_DATA/rp1/recordings/rp1_24dof_walk.rrd` |
 | `slurms/rp1_train.sh` | PPO for RP1 locomotion with the upstream `roboparty_train` code (Isaac Lab 3.0.0, Newton MJWarp, no container). Then ONNX export, reward report and sim-to-sim evaluation. | `TASK`, `NUM_ENVS`, `MAX_ITERATIONS`, `SEED`, `EXPORT`, `SIM2SIM`, `REPORT`, `REPORT_DIR`, `RP1_ROOT`, `LOG_ROOT`, `EXTRA_ARGS` | `$LOG_ROOT/logs/rsl_rl/rp1_24dof_flat/TIMESTAMP/` with `exported/policy.onnx`, `integrations/rp1/results/train_proof.json` |
-| `slurms/physicalai_fit.sh` | ACT, SmolVLA or Pi0.5 with `physical-ai-studio`. | `CONFIG`, `POLICY`, `MAX_STEPS`, `BENCH_EPISODES`, `EXPORT_BACKEND`, `CKPT_EVERY`, `VIDEO_BACKEND` | `/data/dust/user/oezkanay/physicalai_runs/NAME_JOBID/` |
+| `slurms/physicalai_fit.sh` | ACT, SmolVLA or Pi0.5 with `physical-ai-studio`. | `CONFIG`, `POLICY`, `MAX_STEPS`, `BENCH_EPISODES`, `EXPORT_BACKEND`, `CKPT_EVERY`, `VIDEO_BACKEND` | `~/physicalai_runs/NAME_JOBID/` |
 | `slurms/playground_view.sh` | Nothing. It shows or records a trained policy. | `MODE`, `ENV_NAME`, `RUN`, `PORT`, `NUM_EPISODES` | Web viewer on `PORT`, or `RUN/episodes/*.rrd` |
-| `slurms/isaac_build_sif.sh` | Builds Singularity containers (`isaac_sim_62.sif`, `ros2_jazzy_lime.sif`) replacing Docker. | `TARGET`, `SIF_DIR` | `/data/dust/user/oezkanay/containers/*.sif` |
-| `slurms/isaac_lime_sim.sh` | Runs Isaac Sim 6.2 Lime tutorials (upstream `00`–`16` or `isaac-sim/tutorials/`) + optional ROS 2 Singularity stack. | `TUTORIAL`, `BACKEND`, `WITH_ROS`, `VIEW_MODE`, `EXTRA_ARGS` | `/data/dust/user/oezkanay/isaac_lime_runs/` + optional WebRTC/Rerun/noVNC |
-| `slurms/isaac_lime_rl.sh` | Trains course RL (`PPO`, `SAC`, `DQN` from `reinforcement_learning/`) on Lime navigation (with EKF sensor fusion) or 6-DoF arm reaching. | `TASK`, `ALGO`, `OBS_SOURCE`, `BACKEND`, `SEED` | `/data/dust/user/oezkanay/isaac_lime_runs/rl/` (checkpoints, TensorBoard, `.rrd`) |
+| `slurms/isaac_build_sif.sh` | Builds Singularity containers (`isaac_sim_62.sif`, `ros2_jazzy_lime.sif`) replacing Docker. | `TARGET`, `SIF_DIR` | `~/containers/*.sif` |
+| `slurms/isaac_lime_sim.sh` | Runs Isaac Sim 6.2 Lime tutorials (upstream `00`–`16` or `isaac-sim/tutorials/`) + optional ROS 2 Singularity stack. | `TUTORIAL`, `BACKEND`, `WITH_ROS`, `VIEW_MODE`, `EXTRA_ARGS` | `~/isaac_lime_runs/` + optional WebRTC/Rerun/noVNC |
+| `slurms/isaac_lime_rl.sh` | Trains course RL (`PPO`, `SAC`, `DQN` from `reinforcement_learning/`) on Lime navigation (with EKF sensor fusion) or 6-DoF arm reaching. | `TASK`, `ALGO`, `OBS_SOURCE`, `BACKEND`, `SEED` | `~/isaac_lime_runs/rl/` (checkpoints, TensorBoard, `.rrd`) |
 | `slurms/isaac_lime_view.sh` | Serves interactive remote views for macOS: Isaac Sim WebRTC, Rerun web viewer, noVNC RViz2, or Foxglove. | `MODE`, `PORT`, `RUN_DIR`, `TUTORIAL` | Prints `ssh -L` command and browser URL for macOS |
-| `slurms/vla_build_sif.sh` | Builds Singularity containers (`urdf2vla_arena.sif`, `urdf2vla_gr00t.sif`) replacing Docker for `urdf2vla`. | `TARGET`, `SIF_DIR` | `/data/dust/user/oezkanay/containers/*.sif` |
-| `slurms/vla_pipeline.sh` | Runs `vla/tutorials/01..06` GPU-accelerated (`MODE=tutorials`) or upstream `urdf2vla` Phases 1–3a inside Singularity (`MODE=urdf2vla`). | `MODE`, `PROJECT`, `NUM_DEMOS`, `EPOCHS`, `OUT_ROOT` | `/data/dust/user/oezkanay/vla_runs/` or `$PROJECT` |
-| `slurms/vla_train_groot.sh` | GPU-first VLA training: `ENGINE=vla_lab` (Flow-Matching & ACT) or `ENGINE=gr00t` (GR00T N1.7 ≥44 GB VRAM + disk preflight + `release_check`). | `ENGINE`, `PROJECT`, `DATASET`, `MAX_STEPS`, `EPOCHS` | `/data/dust/user/oezkanay/vla_runs/train/` or `$PROJECT/training/` |
-| `slurms/vla_iclr26_lessons.sh` | Two toy transformers of 0.57M parameters (lesson C). Lessons A and B are CPU measurements. It runs the lesson tests first. It takes the first pixi that reads `pixi.lock`, so it also runs on `hpcgwgpu`. | `LESSONS`, `STEPS`, `SEEDS`, `TAG`, `OPENPI_ROOT`, `PIXI`, `PIXI_FALLBACK` | `vla/figures/iclr26/lesson_{a,b,c}_*.{json,png}` |
+| `slurms/vla_build_sif.sh` | Builds Singularity containers (`urdf2vla_arena.sif`, `urdf2vla_gr00t.sif`) replacing Docker for `urdf2vla`. | `TARGET`, `SIF_DIR` | `~/containers/*.sif` |
+| `slurms/vla_pipeline.sh` | Runs `vla/tutorials/01..06` GPU-accelerated (`MODE=tutorials`) or upstream `urdf2vla` Phases 1–3a inside Singularity (`MODE=urdf2vla`). | `MODE`, `PROJECT`, `NUM_DEMOS`, `EPOCHS`, `OUT_ROOT` | `~/vla_runs/` or `$PROJECT` |
+| `slurms/vla_train_groot.sh` | GPU-first VLA training: `ENGINE=vla_lab` (Flow-Matching & ACT) or `ENGINE=gr00t` (GR00T N1.7 ≥44 GB VRAM + disk preflight + `release_check`). | `ENGINE`, `PROJECT`, `DATASET`, `MAX_STEPS`, `EPOCHS` | `~/vla_runs/train/` or `$PROJECT/training/` |
+| `slurms/vla_iclr26_lessons.sh` | Two toy transformers of 0.57M parameters (lesson C). Lessons A and B are CPU measurements. It runs the lesson tests first. It takes the first pixi that reads `pixi.lock`. Thus it also runs on nodes with an old default pixi. | `LESSONS`, `STEPS`, `SEEDS`, `TAG`, `OPENPI_ROOT`, `PIXI`, `PIXI_FALLBACK` | `vla/figures/iclr26/lesson_{a,b,c}_*.{json,png}` |
 | `slurms/vla_openpi_check.sh` | Nothing (GPU check). It sets up FFmpeg 7 for torchcodec and runs openpi's own tests. Then it runs inference with `pi05_droid` and `pi0_fast_droid`. Last, it runs `pi05_droid` on real DROID frames (open loop). | `OPENPI_ROOT`, `RUN_TESTS`, `RUN_CHECK`, `RUN_REAL`, `CONFIGS`, `FFMPEG_LIB`, `TEST_TIMEOUT` | `vla/figures/iclr26/lesson_d_openpi.json`, `vla/figures/iclr26/lesson_d_real_frames.{json,png}`, `$OPENPI_ROOT/logs/pytest_<job>_{src,scripts}.{log,xml}` |
 | `slurms/vla_libero_eval.sh` | Nothing (evaluation): the openpi policy server and a LIBERO client for one task suite. `--array=0-3` runs the 4 task suites. | `SUITE`, `TRIALS`, `SEED`, `OUT_DIR`, `TASK_IDS`, `VIDEOS`, `OPENPI_ROOT`, `CONFIG`, `CHECKPOINT` | `vla/libero_eval/episodes/{episodes,run,gpu}_<suite>_<job>.*`, failure videos in `$OPENPI_ROOT/libero_eval/videos/<job>/` |
 | `slurms/vla_libero_upstream_check.sh` | Nothing (check): openpi `main.py`, our client and our client again on trial 0 of each task. It also tests the simulator alone. | `SUITES`, `SEED`, `HASHSEED`, `XLA_DETERMINISTIC`, `OUT`, `OPENPI_ROOT` | `vla/figures/libero/upstream_check.json` |
 | `slurms/vla_libero_train_check.sh` | pi0 with LoRA on the LIBERO data for 1,000 steps. It checks the training path of openpi; it makes no policy. | `CONFIG`, `STEPS`, `EXP`, `MAX_FRAMES`, `BASE_PARAMS`, `OUT`, `OPENPI_ROOT` | `vla/figures/libero/train_check.json`, `$OPENPI_ROOT/train/checkpoints/<config>/<experiment>/` |
-| `slurms/cosmos3_tests.sh` | Nothing (CPU check): the `L0 and CPU` tests of `cosmos-framework` in 6 parallel runs, then the 115 tests of `integrations/cosmos3`. | `MARK`, `SHARDS`, `TEST_TIMEOUT`, `RUN_OURS`, `COSMOS_ROOT` | `/data/dust/group/it/crystalsfirst/aytac/cosmos/logs/tests_JOB/`, `integrations/cosmos3/results/tests_JOB.{json,md}` |
-| `slurms/cosmos3_infer.sh` | Nothing (GPU check): environment check, then Cosmos3-Edge or Cosmos3-Nano on one robot clip in 4 modes. Time, peak memory, action error, PSNR, two figures. | `CHECKPOINT`, `MODES`, `WARMUP`, `ITERATIONS`, `RUN_TIMEOUT`, `EXTRA_ARGS`, `COSMOS_ROOT` | `/data/dust/group/it/crystalsfirst/aytac/cosmos/outputs/infer_JOB/`, `integrations/cosmos3/results/infer_JOB.json` and 2 PNG files |
-| `slurms/cosmos3_libero_eval.sh` | Nothing (evaluation): the Cosmos 3 LIBERO policy server (HTTP) and the upstream LIBERO client on one GPU with 80 GB. `--array=0-4` gives 5 jobs of 2 tasks. | `SUITE`, `TRIALS`, `SEED`, `TASK_IDS`, `NUM_ENVS`, `OUT_DIR`, `CHECKPOINT`, `WAN_VAE_PATH`, `SERVER_ARGS`, `TASK_TIMEOUT`, `COSMOS_ROOT` | `/data/dust/group/it/crystalsfirst/aytac/cosmos/libero_eval/JOB/`, `integrations/cosmos3/results/{episodes,run,probe}_libero_10_JOB.*` |
+| `slurms/cosmos3_tests.sh` | Nothing (CPU check): the `L0 and CPU` tests of `cosmos-framework` in 6 parallel runs, then the 115 tests of `integrations/cosmos3`. | `MARK`, `SHARDS`, `TEST_TIMEOUT`, `RUN_OURS`, `COSMOS_ROOT` | `$IMV_DATA/cosmos/logs/tests_JOB/`, `integrations/cosmos3/results/tests_JOB.{json,md}` |
+| `slurms/cosmos3_infer.sh` | Nothing (GPU check): environment check, then Cosmos3-Edge or Cosmos3-Nano on one robot clip in 4 modes. Time, peak memory, action error, PSNR, two figures. | `CHECKPOINT`, `MODES`, `WARMUP`, `ITERATIONS`, `RUN_TIMEOUT`, `EXTRA_ARGS`, `COSMOS_ROOT` | `$IMV_DATA/cosmos/outputs/infer_JOB/`, `integrations/cosmos3/results/infer_JOB.json` and 2 PNG files |
+| `slurms/cosmos3_libero_eval.sh` | Nothing (evaluation): the Cosmos 3 LIBERO policy server (HTTP) and the upstream LIBERO client on one GPU with 80 GB. `--array=0-4` gives 5 jobs of 2 tasks. | `SUITE`, `TRIALS`, `SEED`, `TASK_IDS`, `NUM_ENVS`, `OUT_DIR`, `CHECKPOINT`, `WAN_VAE_PATH`, `SERVER_ARGS`, `TASK_TIMEOUT`, `COSMOS_ROOT` | `$IMV_DATA/cosmos/libero_eval/JOB/`, `integrations/cosmos3/results/{episodes,run,probe}_libero_10_JOB.*` |
 | `slurms/rl_experiment_grid.sh` | One experiment of a grid per array task (PPO or DQN from `reinforcement_learning/experiments/`). The launcher submits it: `python -m experiments.run ... --backend slurm`. | `MANIFEST`, `TASK_INDEX` | `reinforcement_learning/logs/experiments/` |
 | `slurms/landmark_slam.sh` | Nothing (CPU estimation study): tests, the sheet 09 demo, then 7 experiments of FastSLAM 1.0 against EKF-SLAM. | `QUICK`, `ONLY`, `WORKERS` | `fundamentals/landmark_slam/figures/{landmark_slam_results.json, 0*.png}` |
 | `slurms/mcl.sh` | Nothing (CPU estimation study): tests, then 3,400 runs of map-based Monte Carlo localization. | `QUICK`, `WORKERS` | `fundamentals/mcl/figures/{mcl_results.json, 0*.png, 10_lime_room.png}` |
@@ -322,7 +315,7 @@ The Rerun DROID semantic search example can index these episodes later. See [web
 | `slurms/gtbook_notebooks.sh` | Nothing (CPU check): runs the gtbook notebooks headless in the stages `core`, `offline`, `online` or `custom`. | `STAGES`, `NOTEBOOKS`, `WORKERS`, `TIMEOUT`, `NO_NET`, `GTBOOK`, `VENV`, `OUT_ROOT`, `RUN_ID` | `$GTBOOK/runs/<job id>/report.tsv` and one `summary.json` for each stage |
 | `slurms/vla_eval_view.sh` | Co-hosted ZMQ `evaluate_vla` (`MODE=eval`), Rerun web viewer (`MODE=rerun`), Viser `urdf2vla view` (`MODE=viser`), or Isaac Sim WebRTC (`MODE=webrtc`). | `MODE`, `PROJECT`, `MODEL`, `REPLAY`, `RUN_DIR`, `PORT` | `eval_report.yaml`, videos, or macOS `ssh -L` viewer URL |
 
-Both scripts follow `fragflow.sh`: submit from the course root, activate without a re-solve, run a preflight, then start.
+`course_rl.sh` and `playground_rl.sh` follow one pattern: submit from the repository root, activate without a re-solve, run a preflight, then start.
 The preflight runs one real GPU operation. `torch.cuda.is_available()` alone is `True` on a V100 too.
 A job array gives one run for each seed. This is the Spinning Up rule: never compare algorithms on one seed.
 
@@ -359,7 +352,7 @@ Do the stages in order. Each stage names the reading, the code and the proof tha
 | 10b. Supervisor | [finite-state-machines](https://porabook.com/book/finite-state-machines/) | none | A state machine (Idle, Homing, Running, Stopped) around `deploy/run.py` | The arm stops safely on each fault that you inject. |
 | 11. Frontier | none | `xsoma`, `xmimic`, `mjlab-agility`, `ml-halo`, `VLSplat`, `RoboLab` digests | One repository of your choice | You reproduce one published number. |
 
-Stages 4 and 5 fit your perception background. You can do them fast and spend the time on stages 7, 8 and 10.
+A reader with a perception background can do stages 4 and 5 fast. Then spend the time on stages 7, 8 and 10.
 
 ### Evaluation with RoboDojo
 
@@ -395,14 +388,13 @@ The bridge is in `integrations/robodojo/`. It uses RoboDojo's own WebSocket serv
 | `serve_policy.py` | Starts XPolicyLab's `PolicyServer` with that adapter. |
 | `so101_client.py` | Simulator client: the SO-101 task in plain CPU MuJoCo. It writes `_result.json` with `success_rate`, `score` and latency. |
 
-Run both processes on one node. No GPU is necessary:
+Run both processes on one node, from the repository root. No GPU is necessary:
 
 ```bash
-cd repository root
 PY=third_party/mujoco_playground/.venv/bin/python
-RUN=/data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_25764966
+RUN=$HOME/rslrl_logs/SO101PickCube/seed0_25764966
 $PY integrations/robodojo/serve_policy.py --run "$RUN" --port 19000 &
-$PY integrations/robodojo/so101_client.py --url ws://127.0.0.1:19000 --episodes 20 --out /data/dust/user/oezkanay/eval_result/so101
+$PY integrations/robodojo/so101_client.py --url ws://127.0.0.1:19000 --episodes 20 --out "$HOME/eval_result/so101"
 kill %1
 ```
 
@@ -480,8 +472,7 @@ RoboParty RP1 does not change this. Its product page states no price, and its RP
 
 | Check | Command or evidence | Result on 2026-11-12 |
 |---|---|---|
-| Repositories present | `ls repository root/third_party` | 22 repositories, `_digests/`, `_web/`. |
-| Old paths still work | `ls -l /data/dust/user/oezkanay/src/mujoco_playground` | Symlink into `third_party/`. |
+| Repositories present | `ls third_party` | 22 repositories, `_digests/`, `_web/`. |
 | Digests pass the linter | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py third_party/_digests/*.md` | See the linter run. |
 | Playground install | `third_party/mujoco_playground/.venv/bin/python -c "import torch, mujoco, warp"` | torch 2.11.0+cu130, mujoco 4.0.1, warp 1.18.0. |
 | `SO101PickCube` training | Job 25764966 on an H200 node | 1000 iterations in 20 min. `Metrics/success` 0.997. |
@@ -494,19 +485,19 @@ RoboParty RP1 does not change this. Its product page states no price, and its RP
 | RoboDojo protocol | Policy server and `so101_client.py` on the login node | 5 of 5 episodes, `success_rate` 1.0, 2.1 ms mean inference latency. |
 | `physical-ai-studio` | `slurms/physicalai_fit.sh` on an H200 node | Slurm 25766180: 300 ACT steps on `lerobot/pusht`, checkpoint, 3-episode benchmark, ONNX export (134 MB). Success 0 of 3, as expected after 300 steps. |
 | `mjlab-agility` | `slurms/mjlab_rl.sh` on an H200 node | Slurm 25766449: 256 worlds, 60 PPO iterations in 3 min 38 s. The job wrote 3 checkpoints and an ONNX file. Mean reward -6.24, as expected after 60 iterations. Full run: Slurm 25768273. |
-| `exploy` | `sbatch slurms/exploy_export.sh` on a CPU node, 2026-11-28 | Slurm 26014560: 60 exploy core tests passed. Trained Digit V3 policy exported (217,509 bytes). 1,000 states: largest action difference to PyTorch 7.63e-6. 5 rollouts of 500 steps: mean return 34.13 for both, largest difference of one seed 0.29 %. One call takes 0.040 ms. C++ controller: 154 tests passed. |
-| `ros2srrc` | `sbatch slurms/ros2srrc_build.sh` on a CPU node, 2026-11-28 | Slurm 26016948 (5 min 11 s, no GPU, no display): 38 tests passed. 35 of 35 colcon packages built without the patched MoveIt 2 header. IRB-120, 6 requests through `/Move` and `/Robmove`: PASS with mock hardware (joint error 1.6e-15 rad). PASS in Gz Harmonic too (4.4e-6 rad). Upstream demo program: 17 of 17 steps in both modes. A Gz camera gives images without a display (llvmpipe). Slurm 26016949: 15 robots, 30 of 30 checks PASS; Gz joint error 1.1e-7 to 2.0e-3 rad. Fast DDS fails 3 of 3 runs; Cyclone DDS is set. |
-| RP1 model and shipped policies | `sbatch slurms/rp1_audit.sh` on an A100 node, 2026-11-29 | Slurm 26017571: 67 tests passed, 2 min 51 s. 8 model files: 0 invalid inertia values, 0 absent meshes, 0 self-contacts. URDF and MJCF agree in all body joint values. 6 shipped policies, 2 timings, 20 episodes each: 0 falls of 240. Headless Chrome 155 drew the Rerun recording. MuJoCo Warp: 4,096 worlds, 656,485 world steps per second. |
-| RP1 upstream training | `sbatch slurms/rp1_train.sh` on an A100 node, 2026-11-28 | Slurm 26017044: `RP1-Flat`, 4,096 worlds, 600 iterations in 1,367 s, no container. Mean reward: first tenth -4.72, last tenth 3.94. The exported policy: 0 falls in 20 sim-to-sim episodes, forward speed error 0.18 m/s. This is "training path verified", not a trained policy. The install leaves three packages out, because their wheels need glibc 2.35. |
-| Object map lab with Rerun | `sbatch slurms/object_map_rerun.sh` on a CPU node, 2026-11-28 | Slurm 26014509: 37 tests passed, 20 runs, 6 files passed `rerun rrd verify`, 1 min 37 s. Confirmed objects over 5 seeds: precision 0.953, recall 0.954, position error 7.6 mm. Headless Chrome 155 and Firefox 159 drew the recording in the web Viewer: 7 of 7 checks of `perception/object_map/check_web_viewer.py`. An `ssh -L` tunnel between two cluster nodes carried the two ways (Slurm 26016728, 26017042). Now 51 tests pass. Not opened in a browser with a display, and not from a laptop. |
-| Ergodic control lesson | `sbatch slurms/ergodic_control.sh` on a CPU node, 2026-11-28 | Slurm 26015262: 45 tests passed, 710 runs in 46.8 s on 32 CPUs. 6 of 6 sandbox notebooks pass. Job time 3 min 32 s. Metric after 180 s over 10 seeds, single integrator: iLQR 0.0007, SMC 0.0057, lawnmower 0.308. |
-| plain_slam lesson | `sbatch slurms/plain_slam.sh` on a CPU node, 2026-11-29 | Slurm 26017718: 40 tests passed, 116 runs, job time 23 min 28 s. LIO over 5 seeds: ATE 5.2 ± 0.9 cm on 132 m, 32.5 ms CPU for each scan. SLAM with the upstream loop parameters: ATE 9.5 m, diverged in 5 of 5 seeds. With `error_average_th` 0.2: 3.5 ± 0.2 cm. Localization in a saved map: 3.2 cm. One-ring LiDAR: diverged in 5 of 5 seeds. Smoke test in a new workspace: Slurm 26018196, 2 min 22 s. |
-| LIBERO evaluation of `pi05_libero` | `sbatch --array=0-3 slurms/vla_libero_eval.sh` on A100 nodes, 2026-11-28 | Slurm 26016086 and 26016088 to 26016090: 1,933 of 2,000 trials, 96.65 % (95.8 % to 97.4 %). Published 96.85 %: not distinguishable. Repeat with seed 8: 1,932. 37 tests passed. |
-| openpi training path on LIBERO data | `sbatch slurms/vla_libero_train_check.sh` on an A100 with 80 GB, 2026-11-29 | Slurm 26018133: 1,000 LoRA steps of pi0 in 50 min 31 s. Loss 0.1829 to 0.0403, 0.345 steps for each second, 33,382 MiB, checkpoint of 9.38 GB loads. Training path verified; no trained policy. |
-| Cosmos 3 | `sbatch slurms/cosmos3_tests.sh`, `sbatch slurms/cosmos3_infer.sh`, `sbatch --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh`, 2026-11-29 | No container, no token, glibc 2.34: 1,105 compiled files, none needs more. Slurm 26018199: 3,226 framework tests, 3,174 passed, 2 failed, 1 error, 49 skipped. Slurm 26018294 and 26019137 (A100): Edge 1.2 to 1.7 s for each sample, Nano 2.4 to 3.8 s. Slurm 26018867: LIBERO-10 policy 476 / 500, no trial with an error; `pi05_libero` 464 / 500; difference +2.4 points (-0.6 to +5.4). 115 own tests pass (Slurm 26019605). The unchanged LIBERO server does not start: it needs the gated `nvidia/Cosmos-Guardrail1`. |
+| `exploy` | `tools/submit.sh slurms/exploy_export.sh` on a CPU node, 2026-11-28 | Slurm 26014560: 60 exploy core tests passed. Trained Digit V3 policy exported (217,509 bytes). 1,000 states: largest action difference to PyTorch 7.63e-6. 5 rollouts of 500 steps: mean return 34.13 for both, largest difference of one seed 0.29 %. One call takes 0.040 ms. C++ controller: 154 tests passed. |
+| `ros2srrc` | `tools/submit.sh slurms/ros2srrc_build.sh` on a CPU node, 2026-11-28 | Slurm 26016948 (5 min 11 s, no GPU, no display): 38 tests passed. 35 of 35 colcon packages built without the patched MoveIt 2 header. IRB-120, 6 requests through `/Move` and `/Robmove`: PASS with mock hardware (joint error 1.6e-15 rad). PASS in Gz Harmonic too (4.4e-6 rad). Upstream demo program: 17 of 17 steps in both modes. A Gz camera gives images without a display (llvmpipe). Slurm 26016949: 15 robots, 30 of 30 checks PASS; Gz joint error 1.1e-7 to 2.0e-3 rad. Fast DDS fails 3 of 3 runs; Cyclone DDS is set. |
+| RP1 model and shipped policies | `tools/submit.sh slurms/rp1_audit.sh` on an A100 node, 2026-11-29 | Slurm 26017571: 67 tests passed, 2 min 51 s. 8 model files: 0 invalid inertia values, 0 absent meshes, 0 self-contacts. URDF and MJCF agree in all body joint values. 6 shipped policies, 2 timings, 20 episodes each: 0 falls of 240. Headless Chrome 155 drew the Rerun recording. MuJoCo Warp: 4,096 worlds, 656,485 world steps per second. |
+| RP1 upstream training | `tools/submit.sh slurms/rp1_train.sh` on an A100 node, 2026-11-28 | Slurm 26017044: `RP1-Flat`, 4,096 worlds, 600 iterations in 1,367 s, no container. Mean reward: first tenth -4.72, last tenth 3.94. The exported policy: 0 falls in 20 sim-to-sim episodes, forward speed error 0.18 m/s. This is "training path verified", not a trained policy. The install leaves three packages out, because their wheels need glibc 2.35. Full run: Slurm 26017925, 9,001 iterations in 18,913 s. Its policy: 0 falls in 20 episodes, forward speed error 0.034 m/s against 0.022 m/s for the shipped policy. Paired on the same 20 commands, the difference is not distinguishable in vx, vy and yaw rate. |
+| Object map lab with Rerun | `tools/submit.sh slurms/object_map_rerun.sh` on a CPU node, 2026-11-28 | Slurm 26014509: 37 tests passed, 20 runs, 6 files passed `rerun rrd verify`, 1 min 37 s. Confirmed objects over 5 seeds: precision 0.953, recall 0.954, position error 7.6 mm. Headless Chrome 155 and Firefox 159 drew the recording in the web Viewer: 7 of 7 checks of `perception/object_map/check_web_viewer.py`. An `ssh -L` tunnel between two cluster nodes carried the two ways (Slurm 26016728, 26017042). Now 51 tests pass. Not opened in a browser with a display, and not from a laptop. |
+| Ergodic control lesson | `tools/submit.sh slurms/ergodic_control.sh` on a CPU node, 2026-11-28 | Slurm 26015262: 45 tests passed, 710 runs in 46.8 s on 32 CPUs. 6 of 6 sandbox notebooks pass. Job time 3 min 32 s. Metric after 180 s over 10 seeds, single integrator: iLQR 0.0007, SMC 0.0057, lawnmower 0.308. |
+| plain_slam lesson | `tools/submit.sh slurms/plain_slam.sh` on a CPU node, 2026-11-29 | Slurm 26017718: 40 tests passed, 116 runs, job time 23 min 28 s. LIO over 5 seeds: ATE 5.2 ± 0.9 cm on 132 m, 32.5 ms CPU for each scan. SLAM with the upstream loop parameters: ATE 9.5 m, diverged in 5 of 5 seeds. With `error_average_th` 0.2: 3.5 ± 0.2 cm. Localization in a saved map: 3.2 cm. One-ring LiDAR: diverged in 5 of 5 seeds. Smoke test in a new workspace: Slurm 26018196, 2 min 22 s. |
+| LIBERO evaluation of `pi05_libero` | `tools/submit.sh --array=0-3 slurms/vla_libero_eval.sh` on A100 nodes, 2026-11-28 | Slurm 26016086 and 26016088 to 26016090: 1,933 of 2,000 trials, 96.65 % (95.8 % to 97.4 %). Published 96.85 %: not distinguishable. Repeat with seed 8: 1,932. 37 tests passed. |
+| openpi training path on LIBERO data | `tools/submit.sh slurms/vla_libero_train_check.sh` on an A100 with 80 GB, 2026-11-29 | Slurm 26018133: 1,000 LoRA steps of pi0 in 50 min 31 s. Loss 0.1829 to 0.0403, 0.345 steps for each second, 33,382 MiB, checkpoint of 9.38 GB loads. Training path verified; no trained policy. |
+| Cosmos 3 | `tools/submit.sh slurms/cosmos3_tests.sh`, `tools/submit.sh slurms/cosmos3_infer.sh`, `tools/submit.sh --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh`, 2026-11-29 | No container, no token, glibc 2.34: 1,105 compiled files, none needs more. Slurm 26018199: 3,226 framework tests, 3,174 passed, 2 failed, 1 error, 49 skipped. Slurm 26018294 and 26019137 (A100): Edge 1.2 to 1.7 s for each sample, Nano 2.4 to 3.8 s. Slurm 26018867: LIBERO-10 policy 476 / 500, no trial with an error; `pi05_libero` 464 / 500; difference +2.4 points (-0.6 to +5.4). 115 own tests pass (Slurm 26019605). The unchanged LIBERO server does not start: it needs the gated `nvidia/Cosmos-Guardrail1`. |
 | `VABAR` | `vabar probe` on an A100 node | 5 of 6 suites passed. `syringe_packing` failed in the probe only; a benchmark variant of it ran 20 steps with `vabar run`. |
-| Web viewer | Job 25765345, `curl http://max-hpcgwg001.desy.de:8080/` | HTTP 200 with the trained SO-101 policy. Not opened in a real browser. |
-| V100 limit | Cart-pole run on `the cluster login node` | Fails: `no kernel image is available`. |
+| Web viewer | Job 25765345, `curl` of port 8080 on the GPU node of the job | HTTP 200 with the trained SO-101 policy. Not opened in a real browser. |
+| V100 limit | Cart-pole run on a V100 node | Fails: `no kernel image is available`. |
 | Slurm smoke job | `sacct -j 25764774 --format=JobID,State,Elapsed,NodeList` | COMPLETED in 2 min 13 s on an H100 node. `CartpoleBalance`, 200 iterations, mean reward 994.52. |
 | `TinySDP` | `ushape_demo`, built out of tree | Ran 41 s, all steps certified. |
 | `GLASS` | Examples 07, 11, 16 with CUDA 12.8 on a V100 | Compiled and passed. |
@@ -522,7 +513,7 @@ RoboParty RP1 does not change this. Its product page states no price, and its RP
 | `MODE=record` of `playground_view.sh` | Not tested. It needs the finished vision run. |
 | Off-screen rendering | EGL failed on the login node. Not tested on a compute node. Training does not render. |
 | `MPCGPU` | Run `git submodule update --init --recursive` before a build. |
-| `RoboDojo` simulator | Not installable here: the nodes have glibc 2.34 and the Isaac Sim 5.1 wheel needs 2.35. A container is the only route. That breaks the pixi and uv rule, thus it needs your decision. |
+| `RoboDojo` simulator | Not installable here: the nodes have glibc 2.34 and the Isaac Sim 5.1 wheel needs 2.35. A container is the only route. That breaks the pixi and uv rule. Thus it is an open decision. |
 | `RoboDojo` policy server | Works with our PPO policy through `integrations/robodojo/`. The ACT adapter is not written. |
 | `VABAR` | Installed without `ovrtx` (it needs glibc 2.35). No routine or graph was run. The graphs need a VLM key and the gated SAM 3 model. |
 | `RoboLab` | 9.7 GB clone. Needs Isaac Sim and an RTX GPU with 48 GB. |

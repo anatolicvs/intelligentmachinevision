@@ -1,6 +1,6 @@
 """Stage 4, show it: one Rerun recording with one entity tree for each kind of knowledge.
 
-Plain words. The recording keeps four things apart:
+The recording keeps four things apart:
     /seen     what the robot SAW in this frame: camera pose, depth, masks, raw detections. It changes each frame.
     /belief   what the robot BELIEVES: one entity for each object hypothesis, with shape, uncertainty and state.
     /truth    what is really there. Only the simulator knows it.

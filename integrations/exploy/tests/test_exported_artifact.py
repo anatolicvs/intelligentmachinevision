@@ -16,7 +16,8 @@ from onnx_policy import ExployOnnxPolicy
 
 EXPORT_DIR = pathlib.Path(
     os.environ.get(
-        "EXPLOY_EXPORT_DIR", "/data/dust/group/it/crystalsfirst/aytac/exploy/exports/digit_v3_flat"
+        "EXPLOY_EXPORT_DIR",
+        pathlib.Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "exploy/exports/digit_v3_flat",
     )
 )
 ONNX_FILE = EXPORT_DIR / "digit_v3_flat_policy.onnx"

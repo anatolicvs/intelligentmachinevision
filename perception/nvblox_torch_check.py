@@ -5,8 +5,8 @@ The lesson claims to follow the nvblox update rules line by line. This script fe
 images to both and compares the maps voxel by voxel, and both maps with the exact distance of the ball scene.
 
 Needs a GPU with sm_75 or newer (the wheel has kernels for sm_75, 80, 86, 89, 90; not for the V100, sm_70).
-Environment: /data/dust/group/it/crystalsfirst/aytac/nvblox_torch/venv (uv, torch 2.9.1, nvblox_torch cu12ubuntu22).
-Run on a GPU node: sbatch slurms/nvblox_torch_check.sh. Output: perception/figures/nvblox_torch_check.json
+Environment: $IMV_DATA/nvblox_torch/venv (uv, torch 2.9.1, nvblox_torch cu12ubuntu22).
+Run on a GPU node: tools/submit.sh slurms/nvblox_torch_check.sh. Output: perception/figures/nvblox_torch_check.json
 """
 
 from __future__ import annotations

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: LIBERO is a simulated table with a robot arm and household objects.
+LIBERO is a simulated table with a robot arm and household objects.
 A task is one sentence, for example "put the bowl on the plate".
 The policy sees two camera images and moves the arm.
 The simulator checks the goal after each step. If the goal holds, the trial is a success.
@@ -86,7 +86,7 @@ flowchart LR
     end
     CL --> EP[/"episodes_SUITE_JOB.jsonl<br/>one line for each trial"/]
     JOB --> RUN[/"run_SUITE_JOB.json<br/>gpu_SUITE_JOB.csv"/]
-    CL --> VID[/"failure videos<br/>group directory"/]
+    CL --> VID[/"failure videos<br/>IMV_DATA folder"/]
     EP --> REP["libero_eval_report.py<br/>statistics of lesson A"]
     RUN --> REP
     PUB["published rates<br/>openpi README"] --> REP
@@ -159,7 +159,8 @@ The trial loop follows openpi `examples/libero/main.py` (Apache-2.0). These are 
 
 ## Prerequisites
 
-All large files are below `/data/dust/group/it/crystalsfirst/aytac/openpi/`. The next table calls this directory `$D`.
+All large files are below `$IMV_DATA/openpi/`. The next table calls this directory `$D`.
+`IMV_DATA` is the folder for large data. `tools/env.sh` sets it from your site file, default `~/imv_data`.
 
 | Item | Location | Size | License |
 |---|---|---:|---|
@@ -169,20 +170,18 @@ All large files are below `/data/dust/group/it/crystalsfirst/aytac/openpi/`. The
 | LIBERO environment (Python 3.8.20, mujoco 3.2.3, robosuite 1.4.1, numpy 1.22.4, torch 1.11.0+cu113) | `$D/libero_venv` | 5.1 GB | |
 | Checkpoint `pi05_libero` | `$D/checkpoints/pi05_libero` | 12.44 GB, 16 files | See the next paragraph. |
 | LIBERO configuration file | `$D/libero_config/config.yaml` | 5 lines | Ours. The Slurm script writes it. |
-| GPU node | Slurm partition `maxgpu`, constraint `A100\|L40S\|H100\|H200` | | |
+| GPU node | A100, L40S, H100 or H200 (compute capability 8.0 or higher). `tools/submit.sh` adds the partition and the constraint of your site file. | | |
 
 License of the checkpoint: the bucket folder has no license file.
 The openpi README states no license for the checkpoints.
 The openpi repository has two license files: `LICENSE` (Apache-2.0) and `LICENSE_GEMMA.txt` (Gemma Terms of Use).
 We use the checkpoint for this evaluation only. We do not publish it.
 
-Install one time, on a node with internet. The commands write to the group directory.
+Install pixi (https://pixi.sh). Then run these commands one time, from the repository root, on a node with internet.
+They write to `$D`.
 
 ```bash
-cd repository root
-source /etc/profile.d/modules.sh
-module load maxwell pixi
-D=/data/dust/group/it/crystalsfirst/aytac/openpi
+D="${IMV_DATA:-$HOME/imv_data}/openpi"
 export UV_CACHE_DIR=$D/uv_cache UV_PYTHON_INSTALL_DIR=$D/uv_python UV_PYTHON_PREFERENCE=only-managed
 
 # 1. LIBERO sources (submodule of openpi)
@@ -212,20 +211,16 @@ Three facts about this installation:
 Run all commands from the repository root.
 
 ```bash
-cd repository root
-source /etc/profile.d/modules.sh
-module load maxwell pixi
-
 # 1. Smoke run: 1 task suite, 2 tasks, 2 trials for each task (about 2 minutes on an A100)
-sbatch --time=00:40:00 \
-    --export=ALL,TASK_IDS=0-1,TRIALS=2,OUT_DIR=/data/dust/group/it/crystalsfirst/aytac/openpi/libero_eval/smoke \
+tools/submit.sh --time=00:40:00 \
+    --export=ALL,TASK_IDS=0-1,TRIALS=2,OUT_DIR="${IMV_DATA:-$HOME/imv_data}/openpi/libero_eval/smoke" \
     slurms/vla_libero_eval.sh
 
 # 2. Full run: 4 task suites in 4 jobs, 10 tasks x 50 trials each
-sbatch --array=0-3 slurms/vla_libero_eval.sh
+tools/submit.sh --array=0-3 slurms/vla_libero_eval.sh
 
 # 3. Repeat with another seed, into a second directory
-sbatch --array=0-3 --export=ALL,SEED=8,OUT_DIR=$PWD/vla/libero_eval/episodes_seed8 slurms/vla_libero_eval.sh
+tools/submit.sh --array=0-3 --export=ALL,SEED=8,OUT_DIR=$PWD/vla/libero_eval/episodes_seed8 slurms/vla_libero_eval.sh
 
 # 4. Report: table on the screen, JSON file and 2 figures in vla/figures/libero/
 pixi run --frozen python vla/tools/libero_eval_report.py --repeat vla/libero_eval/episodes_seed8
@@ -234,13 +229,16 @@ pixi run --frozen python vla/tools/libero_eval_report.py --repeat vla/libero_eva
 pixi run --frozen python -m pytest -q -p no:cacheprovider vla/tests/test_libero_eval_report.py vla/tests/test_openpi_train_log.py
 
 # 6. Is our client the client of openpi? Three clients on the same 40 trials (about 21 minutes)
-sbatch slurms/vla_libero_upstream_check.sh
+tools/submit.sh slurms/vla_libero_upstream_check.sh
 ```
+
+`tools/submit.sh` adds the partition, the GPU constraint and the log folder of your site file (template: `tools/site.example.sh`).
+Plain `sbatch` works too with your own options, for example `sbatch -p gpu --gres=gpu:1 slurms/vla_libero_eval.sh`.
 
 Look at a failure. The client writes a video for each failure:
 
 ```bash
-ls /data/dust/group/it/crystalsfirst/aytac/openpi/libero_eval/videos/
+ls "${IMV_DATA:-$HOME/imv_data}/openpi/libero_eval/videos/"
 ```
 
 Each directory there has the name of a Slurm job. A file name has the task suite, the task id and the trial.
@@ -257,7 +255,7 @@ Each directory there has the name of a Slurm job. A file name has the task suite
 | `OUT_DIR` | `vla/libero_eval/episodes` | Directory of the output files. |
 | `TASK_IDS` | empty: all 10 tasks | For example `0-1` or `0,3,7`. |
 | `VIDEOS` | `failures` | `failures`, `all` or `none`. |
-| `OPENPI_ROOT` | `/data/dust/group/it/crystalsfirst/aytac/openpi` | Directory with `venv`, `libero_venv`, `checkpoints`, `cache`. |
+| `OPENPI_ROOT` | `$IMV_DATA/openpi` | Directory with `venv`, `libero_venv`, `checkpoints`, `cache`. |
 | `CONFIG` | `pi05_libero` | openpi configuration name. |
 | `CHECKPOINT` | `$OPENPI_ROOT/checkpoints/$CONFIG` | Checkpoint directory. |
 
@@ -405,7 +403,7 @@ Command: `vla/tools/libero_video_sheet.py`, see its file header.
 
 ### Measured: the repeat with seed 8
 
-Plain words: the best test of an error bar is a second run.
+The best test of an error bar is a second run.
 The policy, the tasks and the start states are the same. The seed of the simulator is 8, not 7.
 Source: `libero_eval.json`, key `repeat`.
 
@@ -469,10 +467,10 @@ Source: `libero_eval.json`, key `runtime`. It comes from the `run_*.json` files 
 
 | Task suite | Slurm job | Node, GPU | Server ready | Job time | Mean time of a trial | Mean steps | Policy calls | Median time of a policy call | Peak GPU memory: policy server | Peak GPU memory: all |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `libero_spatial` | 26016088 | `max-wng043`, A100-PCIE-40GB | 15 s | 44 min 33 s | 5.3 s | 106 | 10,749 | 80.8 ms | 8,652 MiB | 9,403 MiB |
-| `libero_object` | 26016089 | `max-wng048`, A100-PCIE-40GB | 15 s | 48 min 59 s | 5.8 s | 144 | 14,568 | 80.4 ms | 8,642 MiB | 9,331 MiB |
-| `libero_goal` | 26016090 | `max-wng049`, A100-PCIE-40GB | 25 s | 41 min 12 s | 4.9 s | 115 | 11,708 | 81.3 ms | 8,640 MiB | 9,315 MiB |
-| `libero_10` | 26016086 | `max-wng050`, A100-PCIE-40GB | 26 s | 1 h 25 min | 10.1 s | 276 | 27,807 | 80.0 ms | 8,638 MiB | 9,769 MiB |
+| `libero_spatial` | 26016088 | `node-7edb`, A100-PCIE-40GB | 15 s | 44 min 33 s | 5.3 s | 106 | 10,749 | 80.8 ms | 8,652 MiB | 9,403 MiB |
+| `libero_object` | 26016089 | `node-552a`, A100-PCIE-40GB | 15 s | 48 min 59 s | 5.8 s | 144 | 14,568 | 80.4 ms | 8,642 MiB | 9,331 MiB |
+| `libero_goal` | 26016090 | `node-41d1`, A100-PCIE-40GB | 25 s | 41 min 12 s | 4.9 s | 115 | 11,708 | 81.3 ms | 8,640 MiB | 9,315 MiB |
+| `libero_10` | 26016086 | `node-529c`, A100-PCIE-40GB | 26 s | 1 h 25 min | 10.1 s | 276 | 27,807 | 80.0 ms | 8,638 MiB | 9,769 MiB |
 
 Sum of the four jobs: 3 h 39 min of GPU time for 2,000 trials and 64,832 policy calls.
 The policy server needs 8,652 MiB of GPU memory. With the EGL renderer of the client the GPU holds 9,769 MiB.
@@ -481,7 +479,7 @@ The first policy call of a job takes 12.3 s to 13.8 s: JAX compiles the model.
 
 ### Is our client the client of openpi? Is a run deterministic?
 
-Plain words: we changed the client, so we must show that the trials are the same.
+We changed the client, so we must show that the trials are the same.
 `slurms/vla_libero_upstream_check.sh` runs three clients on the same 40 trials (trial 0 of each task).
 Each client gets a fresh policy server. The clients are: the unchanged openpi `main.py`, our client, our client again.
 
@@ -515,19 +513,19 @@ Consequence: the seed does not fix the result of a trial. A success rate is a sa
 
 ### Checks
 
-Dates: the jobs ran on 2026-11-28 and 2026-11-29. All nodes have an A100 GPU. Job logs: `logs/vla_libero_*_JOB.out`.
+Dates: the jobs ran on 2026-11-28 and 2026-11-29. All nodes have an A100 GPU. The Slurm log of each job is `vla_libero_*_JOB.out`.
 
 | Check | Command (from the repository root) | Result |
 |---|---|---|
 | Checkpoint | `pixi run --frozen python -I vla/tools/openpi_fetch_checkpoint.py pi05_libero` | 16 files, 12.44 GB: 10 checked by MD5, 6 by CRC32C. |
 | CRC32C check itself | A second library (`crc32c`) on one 2.4 GB file, and the test text "123456789" | The two libraries agree. The test text gives the known value. |
 | openpi tree stays clean | `git -C third_party/openpi status --short` | No output. |
-| Smoke run | Command 1 of the [Quickstart](#quickstart) | Job 26016014, `max-wng048`: 4 of 4 trials, 1 min 37 s. |
-| Smoke run with videos | Command 1 with `SUITE=libero_10,VIDEOS=all` in the `--export` list | Job 26016063, `max-wng043`: 4 of 4 trials, 4 videos, 1 min 21 s. |
+| Smoke run | Command 1 of the [Quickstart](#quickstart) | Job 26016014: 4 of 4 trials, 1 min 37 s. |
+| Smoke run with videos | Command 1 with `SUITE=libero_10,VIDEOS=all` in the `--export` list | Job 26016063: 4 of 4 trials, 4 videos, 1 min 21 s. |
 | Full run, seed 7 | Command 2 of the Quickstart | Jobs 26016086, 26016088, 26016089, 26016090: COMPLETED, 2,000 trials, no simulator error. |
 | Repeat, seed 8 | Command 3 of the Quickstart | Jobs 26016212, 26016213, 26016230, 26016260: COMPLETED, 2,000 trials. |
-| Client against openpi `main.py` | Command 6 of the Quickstart | Job 26017124, `max-wng045`, 20 min 51 s. See the section above. |
-| Training path | `sbatch slurms/vla_libero_train_check.sh` | Job 26018133, `max-wng056`, COMPLETED in 55 min 52 s: "training path verified". |
+| Client against openpi `main.py` | Command 6 of the Quickstart | Job 26017124, `node-2880`, 20 min 51 s. See the section above. |
+| Training path | `tools/submit.sh slurms/vla_libero_train_check.sh` | Job 26018133, `node-b77d`, COMPLETED in 55 min 52 s: "training path verified". |
 | Report | Command 4 of the Quickstart | Wrote `libero_eval.json` and 2 figures. |
 | Tests of this lesson | Command 5 of the Quickstart | 37 passed: 30 for the report, 7 for the training log. |
 | All tests in `vla/tests` | `pixi run --frozen python -m pytest -q -p no:cacheprovider vla/tests` | 149 passed, 6 skipped. |
@@ -549,19 +547,20 @@ What the tests cover (37 tests, CPU only, synthetic trial lines):
 
 ### Training path
 
-Plain words: this check answers one question. Can this cluster run the openpi fine-tuning code on the LIBERO data?
+This check answers one question. Can this cluster run the openpi fine-tuning code on the LIBERO data?
 It makes no policy: 1,000 steps are 3 % of the 30,000 steps of the config.
 Verdict of `vla/tools/openpi_train_log.py`: **training path verified**.
 The verdict needs a lower loss at the end and a saved checkpoint with parameters.
 
+Run the check from the repository root:
+
 ```bash
-cd repository root
-sbatch slurms/vla_libero_train_check.sh
+tools/submit.sh slurms/vla_libero_train_check.sh
 ```
 
 | Item | Value | Source |
 |---|---|---|
-| Slurm job | 26018133 on `max-wng056`, A100 80GB PCIe with 81,920 MiB | `train_check.json` |
+| Slurm job | 26018133 on `node-b77d`, A100 80GB PCIe with 81,920 MiB | `train_check.json` |
 | Config | `pi0_libero_low_mem_finetune`: pi0 with LoRA adapters, batch size 32, no moving average of the weights | openpi `src/openpi/training/config.py:678-698` |
 | Base weights | `pi0_base`: 33 files, 12.01 GB, each file checked by MD5 | `$D/checkpoints/pi0_base/_fetch_manifest.json` |
 | Data | `physical-intelligence/libero`: 1,693 episodes, 273,465 frames, 40 tasks, 10 frames for each second | `meta/info.json` of the dataset |
@@ -572,8 +571,9 @@ sbatch slurms/vla_libero_train_check.sh
 | Speed | 0.345 steps for each second, or 2.90 s for a step. Step 0 with the compile time is not in this number. | training log |
 | Training time | 50 min 31 s for 1,000 steps, with model load, compile and checkpoint save | `train_check.json` |
 | Peak GPU memory | 33,382 MiB for the training process | `gpu_26018133.csv` |
-| Checkpoint | Step 999: `_CHECKPOINT_METADATA`, `assets`, `params`, `train_state`; 37 files, 9.38 GB | `$D/train/checkpoints/pi0_libero_low_mem_finetune/maxwell_check/999` |
+| Checkpoint | Step 999: `_CHECKPOINT_METADATA`, `assets`, `params`, `train_state`; 37 files, 9.38 GB | `train_check.json`, key `checkpoints` |
 | Load test | The checkpoint loads as a policy. One inference on the openpi example input gives finite actions. Exit code 0. | job log |
+| Clean-up | We deleted this checkpoint on 2026-11-29 to free disk space. The job log and `train_check.json` remain. Run the job again to make a new checkpoint. | `$D/train/logs/` |
 
 Loss of the training log. Step 0 is one step. Each later value is the mean of the 50 steps before it.
 
@@ -587,7 +587,7 @@ What we learned on the way:
 |---|---|
 | No FFmpeg necessary | This dataset stores images, not videos. The failed openpi test of lesson D decoded a video (`pytest_26014788_src.log`). |
 | The hub limits anonymous downloads | The first download stopped after 496 of 1,693 files with HTTP 429. The header of the Slurm script has the command that worked. |
-| The first load copies the data | LeRobot writes an Arrow copy of 33 GiB to `$D/hf_home/datasets`. You can delete it after the run. |
+| The first load copies the data | LeRobot writes an Arrow copy of 33 GiB to `$D/hf_home/datasets`. You can delete it after the run. We deleted it on 2026-11-29; the next run writes it again. |
 | The training log has carriage returns | openpi prints one in front of each "Step" line. The log tool reads bytes for this reason. |
 | openpi has no LoRA config for pi0.5 on LIBERO | `pi05_libero` is a full fine-tune with batch size 256 (`config.py:744-762`). We used the pi0 LoRA config. |
 
@@ -608,7 +608,6 @@ What we learned on the way:
 | The license terms of the checkpoint | Not clarified. See [Prerequisites](#prerequisites). |
 | Dependent trials | The intervals assume independent trials. We have no model for the dependence. |
 | A real robot, other benchmarks (CALVIN, SIMPLER) | Not run. |
-| media-memory ingest of the 3 figures | Not run. This machine has no `GEMINI_API_KEY` and no `~/media-memory` directory. |
 | The success rate of the 1,000-step checkpoint | Not evaluated. The check proves the training path, not a policy. |
 | A full training run (30,000 steps) | Not run. At the measured speed it needs about 24 hours on one A100. |
 | Fine-tuning of pi0.5 (`pi05_libero`, batch size 256) | Not run. openpi states more than 70 GB of GPU memory for a full fine-tune (`README.md:30`). |

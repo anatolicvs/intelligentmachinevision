@@ -1,4 +1,4 @@
-# Package set of /data/dust/group/it/crystalsfirst/aytac/exploy/venv (Python 3.12, ours).
+# Package set of $IMV_DATA/exploy/venv (Python 3.12, ours).
 # Source: `uv pip freeze` of third_party/mjlab-agility/.venv on 2026-11-28, plus onnxruntime and flatbuffers.
 # The two editable packages (mjlab, exploy) are not in this file; install_env.sh adds them.
 # Install: integrations/exploy/install_env.sh

@@ -1,16 +1,21 @@
 #!/usr/bin/env bash
-# Run this script ON YOUR MACBOOK (macOS) to open SSH port forwards to a Maxwell
+# Run this script ON YOUR MACBOOK (macOS) to open SSH port forwards to a cluster
 # compute node running VLA Rerun recordings, Viser (urdf2vla view), TensorBoard,
 # or Isaac Sim WebRTC LiveStream.
 #
 # Usage on macOS:
 #   ./vla_tunnel.sh <compute_node> [mode] [login_host]
 #
+# Settings (from the environment or your site file, template tools/site.example.sh):
+#   CLUSTER_LOGIN   login host (the third argument overrides it)
+#   CLUSTER_DOMAIN  domain for a short node name (optional)
+#   CLUSTER_USER    user name on the cluster (optional; default: ~/.ssh/config or your local user)
+#
 # Examples:
-#   ./vla_tunnel.sh max-wng045 rerun
-#   ./vla_tunnel.sh max-wng045 viser
-#   ./vla_tunnel.sh max-wng045 webrtc
-#   ./vla_tunnel.sh max-wng045 all
+#   ./vla_tunnel.sh gpu-node-1 rerun
+#   ./vla_tunnel.sh gpu-node-1 viser
+#   ./vla_tunnel.sh gpu-node-1 webrtc
+#   ./vla_tunnel.sh gpu-node-1 all
 #
 # Modes:
 #   rerun        port 9100 -> http://localhost:9100 (Rerun interactive 3D VLA recordings)
@@ -20,16 +25,21 @@
 #   all          forwards all ports above at once
 set -euo pipefail
 
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+if [[ -f "$REPO/tools/env.sh" ]]; then
+    # shellcheck source=tools/env.sh
+    source "$REPO/tools/env.sh"
+fi
+
 NODE="${1:-}"
 MODE="${2:-all}"
-LOGIN_HOST="${3:-${MAXWELL_LOGIN:-max-wng022.desy.de}}"
-USER_NAME="${MAXWELL_USER:-oezkanay}"
 
 if [[ -z "$NODE" ]]; then
     echo "Usage: $0 <compute-node-fqdn-or-name> [rerun|viser|tensorboard|webrtc|all] [login_host]" >&2
     exit 2
 fi
-[[ "$NODE" == *.* ]] || NODE="${NODE}.desy.de"
+LOGIN_HOST="${3:-${CLUSTER_LOGIN:?set CLUSTER_LOGIN in your site file}}"
+[[ "$NODE" == *.* ]] || NODE="${NODE}${CLUSTER_DOMAIN:+.$CLUSTER_DOMAIN}"
 
 FORWARDS=()
 case "$MODE" in
@@ -70,4 +80,4 @@ case "$MODE" in
 esac
 
 echo "[macOS] Starting SSH tunnel (Ctrl-C to close)..."
-exec ssh -N -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes "${FORWARDS[@]}" "${USER_NAME}@${LOGIN_HOST}"
+exec ssh -N -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes "${FORWARDS[@]}" "${CLUSTER_USER:+$CLUSTER_USER@}${LOGIN_HOST}"

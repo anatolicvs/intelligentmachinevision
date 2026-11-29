@@ -1,6 +1,6 @@
 """Grids, target densities and the Lime room map for the ergodic-control lesson.
 
-Plain words. A target density says where the robot must spend its time. On a grid it is one number for
+A target density says where the robot must spend its time. On a grid it is one number for
 each cell, and the numbers times the cell area add up to 1 (paper section 4.2.1, page 41).
 
 The obstacle map is the occupancy grid of the TurtleBot3 Lime room (isaac-sim/lime_lab/mapping.py

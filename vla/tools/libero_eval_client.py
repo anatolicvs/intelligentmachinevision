@@ -1,6 +1,6 @@
 """LIBERO client: run one task suite against an openpi policy server and write one JSON line for each episode.
 
-Plain words. LIBERO is a simulated table with a Franka arm. A task is one sentence ("put the bowl on the plate").
+LIBERO is a simulated table with a Franka arm. A task is one sentence ("put the bowl on the plate").
 One episode is one try from a fixed start state. The simulator says "done" when the goal holds: that is a success.
 This client sends two camera images, the gripper pose and the sentence to the policy server. The server sends 10
 actions. The client executes 5 of them and asks again.

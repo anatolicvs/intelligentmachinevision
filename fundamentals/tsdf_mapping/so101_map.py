@@ -1,6 +1,6 @@
 """The mapping chain on the SO-101 table: depth views, a map without the robot, and the clearance of a motion.
 
-Plain words. A depth camera moves around the table and takes pictures. The robot is in each
+A depth camera moves around the table and takes pictures. The robot is in each
 picture, but the map must hold only the obstacles: the pixels that show the arm are removed.
 Then we move the arm in a "dry run" and read from the map how much free space it has.
 We compare this with the exact answer from the geometry of the simulator.

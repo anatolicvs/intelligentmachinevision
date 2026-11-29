@@ -1,13 +1,12 @@
 #!/bin/bash
 #SBATCH --time=0-04:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=allgpu
-#SBATCH --constraint="L40S|RTX6000|A6000"
+# imv-gpu: rtx  # RT cores for rendering (L40S, RTX 6000, A6000)
 #SBATCH --job-name=isaac_lime_view
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Serve heavy cluster simulation & recordings to a remote macOS notebook.
 # Submit from the repository root, read the node name in the Slurm log, then
@@ -16,7 +15,7 @@
 # Modes (set via MODE=...):
 #   rerun    (default) Serve interactive 3D Rerun web viewer for all .rrd files
 #            under RUN_DIR (works immediately, no GPU rendering required ->
-#            can even override with --partition=maxcpu!).
+#            can even run on a CPU node, see the first example).
 #   webrtc   Run Isaac Sim 6.2 headless inside Singularity with Omniverse WebRTC
 #            LiveStream on ports 8211 & 49100 (connect with NVIDIA Isaac Sim
 #            WebRTC Streaming Client on macOS).
@@ -25,17 +24,21 @@
 #   foxglove Start ros2_jazzy_lime.sif + foxglove_bridge on port 8765 (open in
 #            Foxglove Studio on macOS -> ws://localhost:8765).
 #
-# Examples:
-#   sbatch --partition=maxcpu --constraint="" --export=ALL,MODE=rerun,RUN_DIR=isaac-sim/outputs slurms/isaac_lime_view.sh
-#   sbatch --export=ALL,MODE=webrtc,TUTORIAL=third_party/turtlebot3-lime-isaac-sim/isaac/09_lidar_imu.py slurms/isaac_lime_view.sh
-#   sbatch --export=ALL,MODE=novnc,ROS_LAUNCH="ros2 launch lime_isaac_bringup view_sensors.launch.py" slurms/isaac_lime_view.sh
-#   sbatch --export=ALL,MODE=foxglove slurms/isaac_lime_view.sh
+# Examples. The first one runs on a CPU node. It reads IMV_CPU_PARTITION: run "source tools/env.sh" in your shell first.
+#   tools/submit.sh --partition="$IMV_CPU_PARTITION" --constraint="" --export=ALL,MODE=rerun,RUN_DIR=isaac-sim/outputs slurms/isaac_lime_view.sh
+#   tools/submit.sh --export=ALL,MODE=webrtc,TUTORIAL=third_party/turtlebot3-lime-isaac-sim/isaac/09_lidar_imu.py slurms/isaac_lime_view.sh
+#   tools/submit.sh --export=ALL,MODE=novnc,ROS_LAUNCH="ros2 launch lime_isaac_bringup view_sensors.launch.py" slurms/isaac_lime_view.sh
+#   tools/submit.sh --export=ALL,MODE=foxglove slurms/isaac_lime_view.sh
+#
+# The SSH commands use the submit host of the job, else CLUSTER_LOGIN of your site file.
 
 set +u
 
-cd "${SLURM_SUBMIT_DIR:-$(dirname "${BASH_SOURCE[0]}")/..}" || exit 1
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+cd "$REPO" || exit 1
+source "$REPO/tools/env.sh"
 [[ -f pixi.toml && -d isaac-sim ]] || {
-    echo "[isaac_lime_view] $PWD is not the repository root. Submit from the root." >&2
+    echo "[isaac_lime_view] $PWD is not this repository. Submit from the repository root." >&2
     exit 2
 }
 
@@ -45,7 +48,7 @@ TUTORIAL=${TUTORIAL:-third_party/turtlebot3-lime-isaac-sim/isaac/09_lidar_imu.py
 ROS_LAUNCH=${ROS_LAUNCH:-"ros2 launch lime_isaac_bringup view_robot.launch.py"}
 PORT=${PORT:-9100}
 NODE=$(hostname -f)
-LOGIN_HOST=${SLURM_SUBMIT_HOST:-max-wng022.desy.de}
+LOGIN_HOST=${SLURM_SUBMIT_HOST:-${CLUSTER_LOGIN:?set CLUSTER_LOGIN in your site file}}
 
 set -u
 

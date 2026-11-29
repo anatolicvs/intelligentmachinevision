@@ -5,7 +5,7 @@ model is ours. Thus a RoboDojo client, or our SO-101 client, can drive it.
 
 Usage (from the repository root):
   third_party/mujoco_playground/.venv/bin/python integrations/robodojo/serve_policy.py \
-      --run /data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_25764966 --port 19000
+      --run ~/rslrl_logs/SO101PickCube/seed0_25764966 --port 19000
 """
 
 import argparse

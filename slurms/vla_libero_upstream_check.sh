@@ -1,13 +1,12 @@
 #!/bin/bash
 #SBATCH --time=0-01:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxgpu
-#SBATCH --constraint="A100|L40S|H100|H200"
+# imv-gpu: default  # compute capability 8.0 or higher (A100, L40S, H100, H200)
 #SBATCH --job-name=vla_libero_upstream_check
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Lesson E (vla/libero_eval/README.md), protocol check: does our client run the same trial as openpi's own script?
 # For each task suite, with 1 trial for each task:
@@ -24,8 +23,8 @@
 # count in only 5 of 40. Two jobs of our own client differ in the same way, so the runs are not deterministic.
 # Submit from the repository root:
 #
-#   sbatch slurms/vla_libero_upstream_check.sh
-#   sbatch --export=ALL,SUITES="libero_spatial" slurms/vla_libero_upstream_check.sh
+#   tools/submit.sh slurms/vla_libero_upstream_check.sh
+#   tools/submit.sh --export=ALL,SUITES="libero_spatial" slurms/vla_libero_upstream_check.sh
 #
 # Install: see slurms/vla_libero_eval.sh.
 #
@@ -37,12 +36,13 @@
 #   XLA_DETERMINISTIC  Default 0. 1 starts the policy server with XLA_FLAGS=--xla_gpu_deterministic_ops=true:
 #                a test for a second possible cause (the GPU library selects its algorithms for each process).
 #   OUT          result file. Default vla/figures/libero/upstream_check.json
-#   OPENPI_ROOT  Default /data/dust/group/it/crystalsfirst/aytac/openpi
+#   OPENPI_ROOT  Default $IMV_DATA/openpi
 # Outputs: $OUT; work files in $OPENPI_ROOT/libero_eval/upstream_check/<job>/
 
 set -uo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
-OPENPI_ROOT=${OPENPI_ROOT:-/data/dust/group/it/crystalsfirst/aytac/openpi}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+source "$REPO/tools/env.sh"
+OPENPI_ROOT=${OPENPI_ROOT:-$IMV_DATA/openpi}
 SUITES=${SUITES:-"libero_spatial libero_object libero_goal libero_10"}
 SEED=${SEED:-7}
 HASHSEED=${HASHSEED:-}

@@ -35,7 +35,17 @@ Open loop has no arrow from the sensor back to the controller. Closed loop has i
 
 **The second idea: two steps.** First compute a plan. Then track the plan with feedback.
 
-$$u = \underbrace{\bar{u}}_{\text{plan (feedforward)}} + \underbrace{\pi(x, \bar{x})}_{\text{correction (feedback)}}$$
+```math
+u = \underbrace{\textcolor{#3078db}{\bar{u}}}_{\text{plan (feedforward)}} + \underbrace{\textcolor{#3078db}{\pi(x, \bar{x})}}_{\text{correction (feedback)}}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{\bar{u}} &\quad \textcolor{#3078db}{\textbf{feedforward}\text{: the planned input, without a measurement}}
+\\ \textcolor{#3078db}{\pi(x, \bar{x})} &\quad \textcolor{#3078db}{\textbf{feedback law}\text{: reacts to the gap between state and plan}}
+\end{aligned}
+```
 
 All five methods are a form of this equation. Source: Definition 3.1 and the text after it, lines 9 to 28.
 
@@ -45,7 +55,7 @@ All five methods are a form of this equation. Source: Definition 3.1 and the tex
 
 Run every command from the repository root, `repository root`.
 
-| Method | In plain words | Use it when | Code | Chapter |
+| Method | Idea | Use it when | Code | Chapter |
 |---|---|---|---|---|
 | PID | Push against the error, its sum and its speed. | One signal, no model, small computer. | [`pid.py`](pid.py) | 3.1.1, line 44 |
 | Flat tracking | Turn a hard tracking problem into easy PD problems. | The system is differentially flat. | [`flat_tracking.py`](flat_tracking.py) | 3.1.2, line 88 |
@@ -71,21 +81,21 @@ Run every command from the repository root, `repository root`.
 
 | Word or symbol | Meaning |
 |---|---|
-| state $x$ | The numbers that describe the robot now. Example: angle and speed. |
-| input $u$ | What the controller sends to the motor. Example: a torque. |
-| reference $r$ | The value that you want. |
-| error $e$ | Reference minus measurement, $e = r - y$. |
+| state $`x`$ | The numbers that describe the robot now. Example: angle and speed. |
+| input $`u`$ | What the controller sends to the motor. Example: a torque. |
+| reference $`r`$ | The value that you want. |
+| error $`e`$ | Reference minus measurement, $`e = r - y`$. |
 | gain | A number that multiplies the error. A larger gain reacts harder. |
-| nominal trajectory $(\bar{x}, \bar{u})$ | The plan: states and inputs over time. |
-| feedforward | The planned input $\bar{u}$. It uses no measurement. |
+| nominal trajectory $`(\bar{x}, \bar{u})`$ | The plan: states and inputs over time. |
+| feedforward | The planned input $`\bar{u}`$. It uses no measurement. |
 | feedback | The correction that uses the measurement. |
 | stable | The error goes to zero and stays there. |
 | eigenvalue | A number that tells how fast an error grows or dies. Negative real part: it dies. |
-| $A$, $B$ | The linear model: $\dot{x} = Ax + Bu$, or $x_{t+1} = Ax_t + Bu_t$ in discrete time. |
-| $Q$, $R$ | Cost weights. $Q$ punishes state error. $R$ punishes input effort. |
-| $K$ | The feedback gain matrix. LQR law: $u = -Kx$. |
-| $P$ | The cost-to-go matrix. $x^\top P x$ is the cost from state $x$ to the end. |
-| horizon $N$ | The number of future steps in one optimization. |
+| $`A`$, $`B`$ | The linear model: $`\dot{x} = Ax + Bu`$, or $`x_{t+1} = Ax_t + Bu_t`$ in discrete time. |
+| $`Q`$, $`R`$ | Cost weights. $`Q`$ punishes state error. $`R`$ punishes input effort. |
+| $`K`$ | The feedback gain matrix. LQR law: $`u = -Kx`$. |
+| $`P`$ | The cost-to-go matrix. $`x^\top P x`$ is the cost from state $`x`$ to the end. |
+| horizon $`N`$ | The number of future steps in one optimization. |
 
 | Abbreviation | Full form |
 |---|---|
@@ -102,15 +112,31 @@ Run every command from the repository root, `repository root`.
 
 **Problem.** Hold one value at its reference. You have no model.
 
-**Rule.** Source: section 3.1.1, line 44.
+**Rule.** Source: section 3.1.1, line 44. The law computes the input from the error alone.
 
-$$u(t) = k_p\, e(t) + k_i \int_0^t e(\tau)\, d\tau + k_d\, \frac{d}{dt} e(t)$$
+```math
+u(t) = \textcolor{#c05192}{k_p}\, \textcolor{#bd601c}{e(t)} + \textcolor{#c05192}{k_i} \textcolor{#bd601c}{\int_0^t e(\tau)\, d\tau} + \textcolor{#c05192}{k_d}\, \textcolor{#bd601c}{\frac{d}{dt} e(t)}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{k_p} &\quad \textcolor{#c05192}{\textbf{proportional gain}\text{: how hard it pushes on the error now}}
+\\ \textcolor{#bd601c}{e(t)} &\quad \textcolor{#bd601c}{\textbf{error}\text{: reference minus measurement}}
+\\ \textcolor{#c05192}{k_i} &\quad \textcolor{#c05192}{\textbf{integral gain}\text{: how hard it pushes on old errors}}
+\\ \textcolor{#bd601c}{\int_0^t e(\tau)\, d\tau} &\quad \textcolor{#bd601c}{\textbf{integral}\text{: the sum of the past errors}}
+\\ \textcolor{#c05192}{k_d} &\quad \textcolor{#c05192}{\textbf{derivative gain}\text{: how hard it brakes}}
+\\ \textcolor{#bd601c}{\tfrac{d}{dt} e(t)} &\quad \textcolor{#bd601c}{\textbf{derivative}\text{: the speed of the error}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/14_pid_control.py`](../../interactive_math/robotics/14_pid_control.py).
 
 | Term | Looks at | Effect | Too large |
 |---|---|---|---|
-| P, $k_p e$ | The error now. | Pushes toward the reference. | Oscillation. It amplifies sensor noise. |
-| I, $k_i \int e$ | The sum of past errors. | Removes an error that stays. | Slow swings. |
-| D, $k_d \dot{e}$ | The speed of the error. | Brakes. Damps oscillation. | A slow response. |
+| P, $`k_p e`$ | The error now. | Pushes toward the reference. | Oscillation. It amplifies sensor noise. |
+| I, $`k_i \int e`$ | The sum of past errors. | Removes an error that stays. | Slow swings. |
+| D, $`k_d \dot{e}`$ | The speed of the error. | Brakes. Damps oscillation. | A slow response. |
 
 **Code.** The complete controller is ten lines: [`pid.py`](pid.py), class `PID`.
 
@@ -121,17 +147,29 @@ derivative = (error - self.last_error) / self.dt
 return self.kp * error + self.ki * self.integral + self.kd * derivative
 ```
 
-**What you see.** A mass that you push with force $u$ is a double integrator, $\ddot{x} = u$ (Example 3.1.1, line 62).
-With PD control the two eigenvalues are $\lambda = -\frac{k_d}{2} \pm \frac{1}{2}\sqrt{k_d^2 - 4k_p}$.
-Both are stable when $k_p > 0$ and $k_d > 0$.
+**What you see.** A mass that you push with force $`u`$ is a double integrator, $`\ddot{x} = u`$ (Example 3.1.1, line 62).
+With PD control the two eigenvalues are $`\lambda = -\frac{k_d}{2} \pm \frac{1}{2}\sqrt{k_d^2 - 4k_p}`$.
+Both are stable when $`k_p \gt0`$ and $`k_d \gt0`$.
+
+```math
+\lambda = \textcolor{#c05192}{-\frac{k_d}{2}} \pm \frac{1}{2}\textcolor{#c05192}{\sqrt{k_d^2 - 4k_p}}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{-\tfrac{k_d}{2}} &\quad \textcolor{#c05192}{\textbf{center}\text{: the mean of the two eigenvalues}}
+\\ \textcolor{#c05192}{\sqrt{k_d^2 - 4k_p}} &\quad \textcolor{#c05192}{\textbf{spread}\text{: imaginary if }4k_p > k_d^2\text{: the mass swings}}
+\end{aligned}
+```
 
 ![PD gains](figures/01_pd_gains.png)
 
 | Gains | Result in the figure |
 |---|---|
-| $k_p = 4$, $k_d = 0.4$ | The mass swings around zero for many seconds. |
-| $k_p = 4$, $k_d = 4$ | The mass goes to zero fast, without overshoot. Here $k_d^2 = 4 k_p$. |
-| $k_p = 4$, $k_d = 16$ | The mass creeps to zero. |
+| $`k_p = 4`$, $`k_d = 0.4`$ | The mass swings around zero for many seconds. |
+| $`k_p = 4`$, $`k_d = 4`$ | The mass goes to zero fast, without overshoot. Here $`k_d^2 = 4 k_p`$. |
+| $`k_p = 4`$, $`k_d = 16`$ | The mass creeps to zero. |
 
 **Proof in the tests.**
 
@@ -139,7 +177,7 @@ Both are stable when $k_p > 0$ and $k_d > 0$.
 |---|---|
 | `test_pd_eigenvalue_formula_of_example_3_1_1` | The formula above equals the numeric eigenvalues. |
 | `test_pd_stabilizes_the_inverted_pendulum_of_problem_1` | PD makes the unstable upright pendulum stable (Problem 1, line 786). |
-| `test_integral_term_removes_the_steady_state_error` | With a constant force of 2 and $k_p = 4$, PD stops 0.5 away. PID reaches the reference. |
+| `test_integral_term_removes_the_steady_state_error` | With a constant force of 2 and $`k_p = 4`$, PD stops 0.5 away. PID reaches the reference. |
 
 **Limit.** PID for tracking a moving reference is a heuristic. It needs new gains for each task (section 3.1.2, line 90).
 
@@ -149,21 +187,50 @@ Both are stable when $k_p > 0$ and $k_d > 0$.
 
 **Problem.** A wheeled robot must follow a path. Its equations are nonlinear.
 
-**Idea.** Some systems have a "flat output". For the unicycle it is the position $(x, y)$.
-The second derivative of the flat output is a virtual input $w$. For $w$ the problem is linear.
+**Idea.** Some systems have a "flat output". For the unicycle it is the position $`(x, y)`$.
+The second derivative of the flat output is a virtual input $`w`$. For $`w`$ the problem is linear.
 
 **Rule.** Source: Example 3.1.2, line 150.
 
-$$\begin{bmatrix} \ddot{x} \\ \ddot{y} \end{bmatrix} = \underbrace{\begin{bmatrix} \cos\theta & -v\sin\theta \\ \sin\theta & v\cos\theta \end{bmatrix}}_{J(\theta, v)} \begin{bmatrix} a \\ \omega \end{bmatrix} =: \begin{bmatrix} w_1 \\ w_2 \end{bmatrix}$$
+```math
+\begin{bmatrix} \ddot{x} \\ \ddot{y} \end{bmatrix} = \underbrace{\begin{bmatrix} \cos\theta & -v\sin\theta \\ \sin\theta & v\cos\theta \end{bmatrix}}_{\textcolor{#7d6cc4}{J(\theta, v)}} \begin{bmatrix} \textcolor{#3078db}{a} \\ \textcolor{#3078db}{\omega} \end{bmatrix} =: \begin{bmatrix} \textcolor{#3078db}{w_1} \\ \textcolor{#3078db}{w_2} \end{bmatrix}
+```
 
-$$w_1 = \ddot{x}_d + k_p (x_d - x) + k_d (\dot{x}_d - \dot{x}), \qquad w_2 = \ddot{y}_d + k_p (y_d - y) + k_d (\dot{y}_d - \dot{y})$$
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{J(\theta, v)} &\quad \textcolor{#7d6cc4}{\textbf{input map}\text{: maps the real inputs to the accelerations}}
+\\ \textcolor{#3078db}{a} &\quad \textcolor{#3078db}{\textbf{acceleration}\text{: real input, changes the speed }v}
+\\ \textcolor{#3078db}{\omega} &\quad \textcolor{#3078db}{\textbf{turn rate}\text{: real input, changes the heading }\theta}
+\\ \textcolor{#3078db}{w_1} &\quad \textcolor{#3078db}{\textbf{virtual input}\text{: commanded acceleration of }x}
+\\ \textcolor{#3078db}{w_2} &\quad \textcolor{#3078db}{\textbf{virtual input}\text{: commanded acceleration of }y}
+\end{aligned}
+```
+
+A PD law sets each virtual input. It drives the position error to zero.
+The law for $`w_2`$ has the same parts as the law for $`w_1`$.
+
+```math
+w_1 = \textcolor{#3078db}{\ddot{x}_d} + \textcolor{#c05192}{k_p} (\textcolor{#bd601c}{x_d - x}) + \textcolor{#c05192}{k_d} (\textcolor{#bd601c}{\dot{x}_d - \dot{x}}), \qquad w_2 = \ddot{y}_d + k_p (y_d - y) + k_d (\dot{y}_d - \dot{y})
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{\ddot{x}_d} &\quad \textcolor{#3078db}{\textbf{feedforward}\text{: the acceleration of the reference}}
+\\ \textcolor{#c05192}{k_p} &\quad \textcolor{#c05192}{\textbf{proportional gain}\text{: pulls }x\text{ toward }x_d}
+\\ \textcolor{#bd601c}{x_d - x} &\quad \textcolor{#bd601c}{\textbf{position error}\text{: reference minus actual }x}
+\\ \textcolor{#c05192}{k_d} &\quad \textcolor{#c05192}{\textbf{derivative gain}\text{: damps the approach}}
+\\ \textcolor{#bd601c}{\dot{x}_d - \dot{x}} &\quad \textcolor{#bd601c}{\textbf{velocity error}\text{: reference minus actual velocity in }x}
+\end{aligned}
+```
 
 | Step | Action | Function in [`flat_tracking.py`](flat_tracking.py) |
 |---|---|---|
-| 1 | Fit a cubic $x_d(t)$, $y_d(t)$ through the start and the end state. | `cubic_coefficients` |
-| 2 | Read the reference position, speed and acceleration at time $t$. | `reference` |
-| 3 | Compute $w$ with the PD law. $\ddot{x}_d$ is the feedforward term. | `tracking_control` |
-| 4 | Solve $J [a, \omega]^\top = w$ for the real inputs. | `controls_from_virtual` |
+| 1 | Fit a cubic $`x_d(t)`$, $`y_d(t)`$ through the start and the end state. | `cubic_coefficients` |
+| 2 | Read the reference position, speed and acceleration at time $`t`$. | `reference` |
+| 3 | Compute $`w`$ with the PD law. $`\ddot{x}_d`$ is the feedforward term. | `tracking_control` |
+| 4 | Solve $`J [a, \omega]^\top = w`$ for the real inputs. | `controls_from_virtual` |
 
 **What you see.** The setup is Problem 5 (line 872): 25 s, noise on the speed and on the turn rate.
 
@@ -172,9 +239,9 @@ $$w_1 = \ddot{x}_d + k_p (x_d - x) + k_d (\dot{x}_d - \dot{x}), \qquad w_2 = \dd
 | Controller | Distance to the goal at the end, 5 noise seeds |
 |---|---|
 | Open loop | 0.99 m to 4.17 m |
-| Closed loop, $k_p = k_d = 2$ | 0.04 m to 0.21 m |
+| Closed loop, $`k_p = k_d = 2`$ | 0.04 m to 0.21 m |
 
-**Limit.** $J$ has no inverse at $v = 0$. The robot must not stop on the path.
+**Limit.** $`J`$ has no inverse at $`v = 0`$. The robot must not stop on the path.
 The code replaces a speed below 0.01 m/s with 0.01 m/s. This guard is ours, not from the chapter.
 
 ---
@@ -183,13 +250,29 @@ The code replaces a speed below 0.01 m/s with 0.01 m/s. This guard is ours, not 
 
 **Problem.** You have a linear model. You want the best feedback gain, not a hand-tuned one.
 
-**Idea.** Write a cost: state error costs $x^\top Q x$, effort costs $u^\top R u$. LQR gives the gain $K$ with the lowest total cost.
+**Idea.** Write a cost: state error costs $`x^\top Q x`$, effort costs $`u^\top R u`$. LQR gives the gain $`K`$ with the lowest total cost.
 
-**Rule, discrete time.** Source: section "Discrete-time LQR", line 285. Start at the end, $P_N = Q_f$. Go backward:
+**Rule, discrete time.** Source: section "Discrete-time LQR", line 285. Start at the end, $`P_N = Q_f`$. Go backward:
 
-$$K_t = (R + B^\top P_{t+1} B)^{-1} B^\top P_{t+1} A, \qquad P_t = Q + A^\top P_{t+1} A - A^\top P_{t+1} B K_t, \qquad u_t = -K_t x_t$$
+```math
+\textcolor{#c05192}{K_t} = (\textcolor{#c05192}{R} + B^\top \textcolor{#3078db}{P_{t+1}} B)^{-1} B^\top P_{t+1} A, \qquad \textcolor{#3078db}{P_t} = \textcolor{#c05192}{Q} + A^\top P_{t+1} A - A^\top P_{t+1} B K_t, \qquad \textcolor{#3078db}{u_t} = -K_t x_t
+```
 
-Repeat the step until $P$ stops changing. The result is one constant gain $K$ for all time.
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{K_t} &\quad \textcolor{#c05192}{\textbf{feedback gain}\text{: turns the state into the input}}
+\\ \textcolor{#c05192}{R} &\quad \textcolor{#c05192}{\textbf{input weight}\text{: punishes input effort}}
+\\ \textcolor{#3078db}{P_{t+1}} &\quad \textcolor{#3078db}{\textbf{next cost-to-go}\text{: already known, because the pass runs backward}}
+\\ \textcolor{#3078db}{P_t} &\quad \textcolor{#3078db}{\textbf{cost-to-go}\text{: lowest cost from step }t\text{ is }x_t^\top P_t x_t}
+\\ \textcolor{#c05192}{Q} &\quad \textcolor{#c05192}{\textbf{state weight}\text{: punishes state error}}
+\\ \textcolor{#3078db}{u_t} &\quad \textcolor{#3078db}{\textbf{control input}\text{: linear in the state}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/15_lqr.py`](../../interactive_math/robotics/15_lqr.py).
+
+Repeat the step until $`P`$ stops changing. The result is one constant gain $`K`$ for all time.
 
 **Code.** One step of the recursion is two lines: [`lqr.py`](lqr.py), function `riccati_step`.
 
@@ -204,24 +287,40 @@ P = Q + A.T @ P_next @ A - A.T @ P_next @ B @ K
 | `lqr_discrete_finite` | Finite horizon. One gain for each step. | line 285 |
 | `lqr_discrete_infinite` | Infinite horizon. Repeats `riccati_step` until convergence. | Problem 2, line 790 |
 | `lqr_affine` | Time-varying, with offset and linear cost terms. The inner solver of iLQR. | line 341 |
-| `tracking_control` | $u = \bar{u} - K (x - \bar{x})$: follow a plan. | 3.2.2, line 367 |
+| `tracking_control` | $`u = \bar{u} - K (x - \bar{x})`$: follow a plan. | 3.2.2, line 367 |
 
-**How to choose $Q$ and $R$.** Use diagonal matrices. A larger entry in $Q$ makes that state error smaller.
-A larger $R$ makes the controller use less effort. Source: "Designing the cost matrices", line 255.
+**How to choose the cost weights.** Use diagonal matrices for $`Q`$ and $`R`$. A larger entry in $`Q`$ makes that state error smaller.
+A larger $`R`$ makes the controller use less effort. Source: "Designing the cost matrices", line 255.
 
 **What you see.** The cart-pole of Problem 2: pole mass 2 kg, cart mass 10 kg, pole length 1 m, step 0.1 s.
-The nonlinear model becomes linear near the upright state: $A = I + \Delta t \frac{\partial f}{\partial s}$, $B = \Delta t \frac{\partial f}{\partial u}$.
+The nonlinear model becomes linear near the upright state: $`A = I + \Delta t \frac{\partial f}{\partial s}`$, $`B = \Delta t \frac{\partial f}{\partial u}`$.
+
+```math
+A = \textcolor{#7d6cc4}{I} + \textcolor{#7d6cc4}{\Delta t} \textcolor{#7d6cc4}{\frac{\partial f}{\partial s}}, \qquad B = \Delta t \textcolor{#7d6cc4}{\frac{\partial f}{\partial u}}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{I} &\quad \textcolor{#7d6cc4}{\textbf{identity}\text{: carries the state into the next step}}
+\\ \textcolor{#7d6cc4}{\Delta t} &\quad \textcolor{#7d6cc4}{\textbf{time step}\text{: one Euler step of 0.1 s}}
+\\ \textcolor{#7d6cc4}{\tfrac{\partial f}{\partial s}} &\quad \textcolor{#7d6cc4}{\textbf{state Jacobian}\text{: slope of the model in the state}}
+\\ \textcolor{#7d6cc4}{\tfrac{\partial f}{\partial u}} &\quad \textcolor{#7d6cc4}{\textbf{input Jacobian}\text{: slope of the model in the force}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/foundations/03_derivatives_jacobians.py`](../../interactive_math/foundations/03_derivatives_jacobians.py).
 
 ![LQR cart-pole](figures/02_lqr_cartpole.png)
 
 | Result | Value |
 |---|---|
-| Recursion steps until the change of $P$ is below $10^{-4}$ | 414 |
-| Gain $K_\infty$ for $u = -K_\infty (s - \bar{s})$ | $[-0.73,\; 231.85,\; -4.22,\; 68.25]$ |
+| Recursion steps until the change of $`P`$ is below $`10^{-4}`$ | 414 |
+| Gain $`K_\infty`$ for $`u = -K_\infty (s - \bar{s})`$ | $`[-0.73,\; 231.85,\; -4.22,\; 68.25]`$ |
 | Start: pole 45 degrees from upright | The pole is upright after about 7 s. The cart is back at zero after about 28 s. |
-| Track a cart reference $\bar{x}(t) = 10 \sin(2\pi t / 10)$ | Poor. The pole swings up to 0.30 rad away from upright. |
+| Track a cart reference $`\bar{x}(t) = 10 \sin(2\pi t / 10)`$ | Poor. The pole swings up to 0.30 rad away from upright. |
 
-The chapter prints this gain with the opposite sign, because Problem 2 writes $u = K\tilde{s}$. The control is the same.
+The chapter prints this gain with the opposite sign, because Problem 2 writes $`u = K\tilde{s}`$. The control is the same.
 The tracking is poor for a reason: the reference is not a motion that the cart-pole can do.
 An accelerating cart must tilt the pole. LQR tracking needs a plan that obeys the dynamics (Problem 2, part d).
 
@@ -249,14 +348,26 @@ flowchart TD
 
 **Rule.** Source: section 3.3.3, line 575. The forward pass uses:
 
-$$u_t = \bar{u}_t - k_t - K_t (x_t - \bar{x}_t)$$
+```math
+u_t = \textcolor{#3078db}{\bar{u}_t} - \textcolor{#3078db}{k_t} - \textcolor{#c05192}{K_t} (\textcolor{#bd601c}{x_t - \bar{x}_t})
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{\bar{u}_t} &\quad \textcolor{#3078db}{\textbf{nominal input}\text{: the input of the current plan}}
+\\ \textcolor{#3078db}{k_t} &\quad \textcolor{#3078db}{\textbf{feedforward step}\text{: moves the plan input toward a lower cost}}
+\\ \textcolor{#c05192}{K_t} &\quad \textcolor{#c05192}{\textbf{feedback gain}\text{: pushes the state back toward the plan}}
+\\ \textcolor{#bd601c}{x_t - \bar{x}_t} &\quad \textcolor{#bd601c}{\textbf{state deviation}\text{: the rollout state minus the plan state}}
+\end{aligned}
+```
 
 The chapter gives four practical rules (line 599). The code [`ilqr.py`](ilqr.py) uses three of them:
 
 | Rule of the chapter | In the code |
 |---|---|
 | Give a good initial trajectory. | Zero inputs. This is enough for the cart-pole. |
-| Regularize: add $\mu I$. | `mu=1e-6` on $H_{uu}$. |
+| Regularize: add $`\mu I`$. | `mu=1e-6` on $`H_{uu}`$. |
 | Set a termination rule. | Stop when the largest input change is below `eps=1e-3`. |
 | Do a line search in the forward pass. | Step length 1, 0.5, 0.25 and so on, until the cost falls. |
 
@@ -272,7 +383,7 @@ The chapter gives four practical rules (line 599). The code [`ilqr.py`](ilqr.py)
 | Plan with feedback, closed loop | Succeeds. Each of the four state errors is 0.001 or smaller. |
 
 Why does the replay fail? The plan uses the Euler model with a step of 0.1 s. The simulation uses exact physics.
-The small difference grows. The feedback term $-K_t (x_t - \bar{x}_t)$ removes it.
+The small difference grows. The feedback term $`-K_t (x_t - \bar{x}_t)`$ removes it.
 This is the two-step idea of section 1, in one algorithm.
 
 **Limits.** The result is a local optimum. iLQR has no hard limits on state or input.
@@ -288,34 +399,64 @@ This is the two-step idea of section 1, in one algorithm.
 **Idea.** Source: section 3.4.1, line 636.
 
 1. Measure the state.
-2. Solve an optimization problem for the next $N$ steps, with all limits as constraints.
+2. Solve an optimization problem for the next $`N`$ steps, with all limits as constraints.
 3. Apply only the first input.
 4. Discard the other inputs.
 5. Go to step 1.
 
 Step 3 is the feedback: each new solve starts from a new measurement.
 
-**Rule.** Source: section 3.4.2, line 655, with the constraints of Problem 4, line 858.
+**Rule.** Source: section 3.4.2, line 655, with the constraints of Problem 4, line 858. Each solve finds the inputs with the lowest cost that obey all limits.
 
-$$\min_{u_0, \ldots, u_{N-1}} \; x_N^\top Q_f x_N + \sum_{k=0}^{N-1} \left( x_k^\top Q x_k + u_k^\top R u_k \right) \quad \text{subject to} \quad x_{k+1} = A x_k + B u_k, \;\; x_l \le x_k \le x_u, \;\; \lVert u_k \rVert_\infty \le r_u, \;\; \lVert x_N \rVert_\infty \le r_N$$
+```math
+\min_{u_0, \ldots, u_{N-1}} \; x_N^\top \textcolor{#c05192}{Q_f} x_N + \sum_{k=0}^{\textcolor{#7d6cc4}{N}-1} \left( x_k^\top \textcolor{#c05192}{Q} x_k + u_k^\top \textcolor{#c05192}{R} u_k \right) \quad \text{subject to} \quad x_{k+1} = A x_k + B u_k, \;\; x_l \le x_k \le x_u, \;\; \lVert u_k \rVert_\infty \le \textcolor{#7d6cc4}{r_u}, \;\; \lVert x_N \rVert_\infty \le \textcolor{#7d6cc4}{r_N}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{Q_f} &\quad \textcolor{#c05192}{\textbf{terminal weight}\text{: stands for the cost after the horizon}}
+\\ \textcolor{#7d6cc4}{N} &\quad \textcolor{#7d6cc4}{\textbf{horizon}\text{: the number of future steps in one solve}}
+\\ \textcolor{#c05192}{Q} &\quad \textcolor{#c05192}{\textbf{state weight}\text{: punishes state error}}
+\\ \textcolor{#c05192}{R} &\quad \textcolor{#c05192}{\textbf{input weight}\text{: punishes input effort}}
+\\ \textcolor{#7d6cc4}{r_u} &\quad \textcolor{#7d6cc4}{\textbf{input limit}\text{: each input entry stays in }[-r_u, r_u]}
+\\ \textcolor{#7d6cc4}{r_N} &\quad \textcolor{#7d6cc4}{\textbf{terminal limit}\text{: }r_N = 0\text{ forces }x_N = 0}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/16_mpc.py`](../../interactive_math/robotics/16_mpc.py).
 
 **Code.** [`mpc.py`](mpc.py): `solve_mpc` solves one problem with `cvxpy`. `run_mpc` is the loop.
 
-**What you see.** Problem 4: $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, $B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$, $Q = I$, $R = 10$, horizon $N = 3$, start $(-5.5, 3)$.
+**What you see.** Problem 4 uses the double integrator of Lesson 1, with Euler steps of length 1:
+
+```math
+\textcolor{#7d6cc4}{A} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}, \qquad \textcolor{#7d6cc4}{B} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{A} &\quad \textcolor{#7d6cc4}{\textbf{system matrix}\text{: adds the speed to the position}}
+\\ \textcolor{#7d6cc4}{B} &\quad \textcolor{#7d6cc4}{\textbf{input matrix}\text{: the input changes only the speed}}
+\end{aligned}
+```
+
+The other values are $`Q = I`$, $`R = 10`$, horizon $`N = 3`$ and start $`(-5.5, 3)`$.
 
 ![MPC terminal cost](figures/04_mpc_terminal_cost.png)
 
 | Setup | Feasible | Closed-loop cost | Plan against real path |
 |---|---|---|---|
-| $Q_f = Q$, no terminal constraint | Yes | 80.07 | They differ by up to 0.98. |
-| $Q_f$ from the DARE, no terminal constraint | Yes | 79.29 | They agree. |
-| Terminal constraint $x_N = 0$, $N = 3$ | No | none | The horizon is too short to reach the origin. |
-| Terminal constraint $x_N = 0$, $N = 6$ | Yes | 79.33 | |
-| Terminal constraint $x_N = 0$, $N = 10$ | Yes | 79.29 | |
+| $`Q_f = Q`$, no terminal constraint | Yes | 80.07 | They differ by up to 0.98. |
+| $`Q_f`$ from the DARE, no terminal constraint | Yes | 79.29 | They agree. |
+| Terminal constraint $`x_N = 0`$, $`N = 3`$ | No | none | The horizon is too short to reach the origin. |
+| Terminal constraint $`x_N = 0`$, $`N = 6`$ | Yes | 79.33 | |
+| Terminal constraint $`x_N = 0`$, $`N = 10`$ | Yes | 79.29 | |
 
 **Why the DARE terminal cost is better.** A horizon of 3 steps is blind after step 3.
-$Q_f = Q$ tells the solver that the future after step 3 costs almost nothing. That is false.
-The DARE matrix $P$ gives the true cost of the infinite future, $x^\top P x$. Thus the short plan equals the long plan.
+$`Q_f = Q`$ tells the solver that the future after step 3 costs almost nothing. That is false.
+The DARE matrix $`P`$ gives the true cost of the infinite future, $`x^\top P x`$. Thus the short plan equals the long plan.
 Here the limits are not active near the end. That is the condition for this equality.
 
 OBC Exercise 4.4 shows the hard case. An unstable plant, horizon 3 and a weak terminal cost give an unstable loop.
@@ -342,9 +483,9 @@ Thus the loop is in your code and you can see each term.
 
 | Controller | Law |
 |---|---|
-| PD | $u = k_p e + k_d \dot{e}$ for each joint, $k_p = 20$, $k_d = 1$. |
-| PID | PD plus $k_i \int e$, $k_i = 40$. |
-| LQR | $u = \bar{u} - K (x - \bar{x})$. $\bar{u}$ is the torque that holds the arm against gravity. $K$ comes from the linearized model. |
+| PD | $`u = k_p e + k_d \dot{e}`$ for each joint, $`k_p = 20`$, $`k_d = 1`$. |
+| PID | PD plus $`k_i \int e`$, $`k_i = 40`$. |
+| LQR | $`u = \bar{u} - K (x - \bar{x})`$. $`\bar{u}`$ is the torque that holds the arm against gravity. $`K`$ comes from the linearized model. |
 
 ![SO-101 PD, PID, LQR](figures/06_so101_pd_pid_lqr.png)
 
@@ -376,7 +517,7 @@ The cures are the same as in [`third_party/SIM2REAL.md`](../../third_party/SIM2R
 | PD loop | The position actuator of the MJCF, with identified gains. `mujoco_playground/robots/so101/sim/scene.py:58-70`. |
 | Delta input | The vision policy sends joint increments. `pick_cube/so101/task.py:319-329`. Compare section 3.4.3, line 730. |
 | Receding horizon | ACT predicts a chunk of actions and plans again. |
-| Feedback law | The trained policy is a closed-loop control law $u = \pi(x)$. |
+| Feedback law | The trained policy is a closed-loop control law $`u = \pi(x)`$. |
 
 ---
 
@@ -397,7 +538,7 @@ flowchart TD
 | Method | Needs a model | Handles limits | Compute for each step | Fails when |
 |---|---|---|---|---|
 | PID | No | No | A few multiplications | The reference moves fast. The gains fit another task. |
-| Flat tracking | Yes | No | One 2 by 2 solve | $J$ is singular, at $v = 0$ for the unicycle. |
+| Flat tracking | Yes | No | One 2 by 2 solve | $`J`$ is singular, at $`v = 0`$ for the unicycle. |
 | LQR | Linear | No | One matrix product | The state is far from the linearization point. |
 | iLQR | Nonlinear | No | Offline iterations, then one product | The first guess is bad. The result is only local. |
 | MPC | Linear here | Yes | One optimization | The solver is too slow. The horizon is too short. |
@@ -432,12 +573,12 @@ The notebook workflow is in [`third_party/TEACHING.md`](../../third_party/TEACHI
 | Sampling rule of the PID class | Ours. The chapter gives the continuous law only. |
 | Linearization by central differences | Ours. The chapter uses `jax.jacobian` (Algorithm 3.3.1, line 533). |
 | Step lengths of the line search | Ours. The chapter names the line search without numbers. |
-| Speed guard at $v = 0$ | Ours. The chapter names the problem only. |
+| Speed guard at $`v = 0`$ | Ours. The chapter names the problem only. |
 | SO-101 application and its gains | Ours. Model values come from the MJCF and from `mujoco_playground`. |
 | `kalman.py`, `obc_crosscheck.py` and their tests | Ours. The equations come from OBC, not from PoRA chapter 3. |
 | Not in the code | Dynamic programming and HJB (3.3.1), DDP, delta-input MPC (3.4.3). Read the digest. |
 
-One known print error of the chapter: the JAX listing writes `(1/m*l**2)*u`. The equation has $1/(ml^2)$. The code here follows the equation.
+One known print error of the chapter: the JAX listing writes `(1/m*l**2)*u`. The equation has $`1/(ml^2)`$. The code here follows the equation.
 
 ---
 
@@ -449,10 +590,10 @@ Measured on 2026-11-28 by Slurm job 26013654 (python-control 0.10.2). All number
 
 | Check | Lesson code | Result |
 |---|---|---|
-| a. Horizon and stability (OBC Exercise 4.4) | `lqr.lqr_discrete_finite`, `mpc.run_mpc` | Horizon 3: $K = [0.1948, 0.1168]$, unstable (radius 1.931). Smallest stable horizon: 6. DARE terminal cost: stable for each horizon (radius 0.951). |
-| a. Terminal cost (OBC Exercise 4.5) | `mpc.run_mpc` | DARE terminal cost: cost 29.25 for horizons 1, 2, 3 and 5. Terminal cost $0.1 I$: 2799, 88.2, 29.8, 29.25. |
-| b. LQR against python-control | `lqr.lqr_continuous`, `lqr.lqr_discrete_infinite` | 8 cases. Largest relative gap of $K$: 2e-11. OBC Example 3.4: $K = [q, \sqrt{2q}]$ to 1e-15. |
-| c. Kalman filter | `kalman.steady_state` | Gain $[0.44, 0.80]$, equal to `control.dlqe` to 3e-12. |
+| a. Horizon and stability (OBC Exercise 4.4) | `lqr.lqr_discrete_finite`, `mpc.run_mpc` | Horizon 3: $`K = [0.1948, 0.1168]`$, unstable (radius 1.931). Smallest stable horizon: 6. DARE terminal cost: stable for each horizon (radius 0.951). |
+| a. Terminal cost (OBC Exercise 4.5) | `mpc.run_mpc` | DARE terminal cost: cost 29.25 for horizons 1, 2, 3 and 5. Terminal cost $`0.1 I`$: 2799, 88.2, 29.8, 29.25. |
+| b. LQR against python-control | `lqr.lqr_continuous`, `lqr.lqr_discrete_infinite` | 8 cases. Largest relative gap of $`K`$: 2e-11. OBC Example 3.4: $`K = [q, \sqrt{2q}]`$ to 1e-15. |
+| c. Kalman filter | `kalman.steady_state` | Gain $`[0.44, 0.80]`$, equal to `control.dlqe` to 3e-12. |
 | c. LQG | `lqr.lqr_discrete_infinite`, `kalman.correct` | Cost for one step: 0.0744 predicted, 0.0743 sampled. With the true state: 0.0286. Without a filter: 1.48. |
 | d. Gain schedule (OBC Example 2.1) | `isaac-sim/lime_lab/control.py:77` | The fixed gain settles in 36.4 s at 0.05 m/s and in 8.7 s at 0.20 m/s. A pole-invariant schedule settles in 8.6 s to 8.7 s at each speed. |
 

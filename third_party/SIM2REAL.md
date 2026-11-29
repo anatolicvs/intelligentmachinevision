@@ -55,7 +55,7 @@ flowchart LR
 <details open>
 <summary><b>2. Three tools close the gap.</b></summary>
 
-| Tool | Plain words | Section |
+| Tool | Purpose | Section |
 |:---|:---|:---|
 | **System identification** | Measure the real motors. Put the numbers into the model. | 6 |
 | **Domain randomization** | Train on many slightly different arms. The real arm is then one more of them. | 8 |
@@ -144,11 +144,11 @@ flowchart LR
 
 | Symbol | Meaning | Unit |
 |---|---|---|
-| $q$ | Joint angles, 6 values | rad |
-| $q_{\text{hover}}$ | Hover pose | rad |
-| $a$ | Action from the policy, 6 values | none |
-| $k_p$, $k_d$ | Stiffness and damping of the servo PD loop | N m/rad, N m s/rad |
-| $\Delta t_c$ | Control step | s |
+| $`q`$ | Joint angles, 6 values | rad |
+| $`q_{\text{hover}}`$ | Hover pose | rad |
+| $`a`$ | Action from the policy, 6 values | none |
+| $`k_p`$, $`k_d`$ | Stiffness and damping of the servo PD loop | N m/rad, N m s/rad |
+| $`\Delta t_c`$ | Control step | s |
 
 Joint order, everywhere: `shoulder_pan`, `shoulder_lift`, `elbow_flex`, `wrist_flex`, `wrist_roll`, `gripper`. Source: `SO101/real/constant.py:37-44`.
 
@@ -197,7 +197,7 @@ flowchart TD
 
 ## 5. Stage 1: Calibrate the servos
 
-**Plain words.** A servo reports its position as a number from 0 to 4095. The policy thinks in radians.
+A servo reports its position as a number from 0 to 4095. The policy thinks in radians.
 Calibration finds which number means "zero" for each joint.
 
 | Item | Value | Source |
@@ -228,13 +228,13 @@ The training expects this error. The vision task adds a joint offset of ±0.01 r
 
 ## 6. Stage 2: Identify the motors (SysID)
 
-**Plain words.** The simulated motor has four numbers for each joint. Wrong numbers make the simulated arm move unlike the real one.
+The simulated motor has four numbers for each joint. Wrong numbers make the simulated arm move unlike the real one.
 SysID records a real motion. Then it searches the numbers that make the simulation repeat that motion.
 
 | Parameter | Meaning | Search range | Source |
 |---|---|---|---|
-| `stiffness` ($k_p$) | How hard the servo pulls toward its target. | 1 to 2500 | `MP/tasks/sysid/so101/sysid.py:60-61` |
-| `damping` ($k_d$) | How hard the servo brakes. | 0.01 to 100 | `sysid.py:71-72` |
+| `stiffness` ($`k_p`$) | How hard the servo pulls toward its target. | 1 to 2500 | `MP/tasks/sysid/so101/sysid.py:60-61` |
+| `damping` ($`k_d`$) | How hard the servo brakes. | 0.01 to 100 | `sysid.py:71-72` |
 | `armature` | The inertia of rotor and gears. | 0.0001 to 0.5 | `sysid.py:38-39` |
 | `frictionloss` | Dry friction of the joint. | 0 to 2.0 | `sysid.py:49-50` |
 
@@ -251,7 +251,7 @@ Procedure. Source: `MP/tasks/sysid/so101/README.md:16-49` and `MP/docs/sysid.rst
 
 The values in the repository now, identified by the upstream authors on their arm (`SO101/sim/constant.py:27-63`):
 
-| Joint | $k_p$ | $k_d$ | armature | frictionloss |
+| Joint | $`k_p`$ | $`k_d`$ | armature | frictionloss |
 |---|---|---|---|---|
 | shoulder_pan | 251.59 | 17.51 | 0.1088 | 0.0001 |
 | shoulder_lift | 265.10 | 28.06 | 0.1472 | 0 |
@@ -273,14 +273,14 @@ Torque limit for all joints: 2.943 N m, from the stall torque of the servo (`con
 
 ## 7. Stage 3: Build the task
 
-**Plain words.** The task defines what the policy sees, what it can do, and what counts as good.
+The task defines what the policy sees, what it can do, and what counts as good.
 
 ### 7.1 Timing
 
 | Item | State policy | Vision policy | Source |
 |---|---|---|---|
 | Physics step | 0.005 s | 0.005 s | reaf_sim `builders/config.py:31` |
-| Control step $\Delta t_c$ | 0.02 s (50 Hz) | 0.1 s (10 Hz) | `PICK/so101/task.py:315` |
+| Control step $`\Delta t_c`$ | 0.02 s (50 Hz) | 0.1 s (10 Hz) | `PICK/so101/task.py:315` |
 | Physics steps in one control step | 4 | 20 | derived |
 | Episode | 20 s = 1000 steps | 20 s = 200 steps | derived |
 | Parallel arms in training | 8192 | 4096 | `env_rl_config.py:103,143` |
@@ -318,20 +318,20 @@ This is an asymmetric actor-critic: the teacher sees more than the student. Sour
 
 | Item | State policy | Vision policy | Source |
 |---|---|---|---|
-| Law | $q_{\text{target}} = q_{\text{hover}} + s \cdot a$ | $q_{\text{target}} \mathrel{+}= \text{smooth}(s \cdot \text{clip}(a, -1, 1))$ | `PICK/so101/task.py:129-136,319-329` |
-| Scale $s$ | About 0.15 rad for the arm, 0.33 rad for the gripper | 0.05 rad for the arm, 0.25 rad for the gripper | `task.py:124-127`, `sim/constant.py:68` |
+| Law | $`q_{\text{target}} = q_{\text{hover}} + s \cdot a`$ | $`q_{\text{target}} \mathrel{+}= \text{smooth}(s \cdot \text{clip}(a, -1, 1))`$ | `PICK/so101/task.py:129-136,319-329` |
+| Scale $`s`$ | About 0.15 rad for the arm, 0.33 rad for the gripper | 0.05 rad for the arm, 0.25 rad for the gripper | `task.py:124-127`, `sim/constant.py:68` |
 | Smoothing | none | 0.5 | `sim/constant.py:69` |
 | Limits | none | Joint limits from `ACTION_CLIP_MIN/MAX` | `sim/constant.py:70-85` |
 
 The vision policy can move a joint by 0.05 rad in one 0.1 s step at most. That is 0.5 rad/s.
 A wrong action thus cannot throw the arm. The source comment names this reason: "for smooth control & scalable deploy".
 
-The servo PD loop tracks $q_{\text{target}}$. The policy never sends a torque.
+The servo PD loop tracks $`q_{\text{target}}`$. The policy never sends a torque.
 The lesson [`ROOT/fundamentals/closed_loop/`](../fundamentals/closed_loop/README.md) shows this loop in code.
 
 ### 7.4 What counts as good
 
-Reward terms, the same for both policies. The total is the weighted sum times $\Delta t_c$. Source: `PICK/so101/task.py:149-186`, `PICK/mdp.py`.
+Reward terms, the same for both policies. The total is the weighted sum times $`\Delta t_c`$. Source: `PICK/so101/task.py:149-186`, `PICK/mdp.py`.
 
 | Term | Rewards | Weight |
 |---|---|---|
@@ -363,12 +363,12 @@ The logged metric `Metrics/success` uses 0.10 m, not 0.05 m (`PICK/task.py:168-1
 
 ## 8. Stage 4: Randomize (DR)
 
-**Plain words.** We do not know the real arm exactly. So we train on thousands of arms that differ a little.
+We do not know the real arm exactly. So we train on thousands of arms that differ a little.
 A policy that works on all of them works on one more: the real one. This holds only if the real value is inside the range.
 
 | What changes | Range | When | Policy | Source |
 |---|---|---|---|---|
-| Servo $k_p$ and $k_d$ | times 0.8 to 1.2 | Once for each world | both | `PICK/task.py:205-210` |
+| Servo $`k_p`$ and $`k_d`$ | times 0.8 to 1.2 | Once for each world | both | `PICK/task.py:205-210` |
 | Joint damping | times 0.8 to 1.2 | Once for each world | both | `PICK/task.py:211-216` |
 | Fingertip friction | 0.3 to 1.5 | Once for each world | both | `PICK/task.py:189-198` |
 | Cube half-size | 0.012 to 0.018 m | Once for each world | both | `PICK/so101/task.py:109-111` |
@@ -381,7 +381,7 @@ A policy that works on all of them works on one more: the real one. This holds o
 
 | Gap | Answer in the simulation | What to measure on the real arm |
 |---|---|---|
-| Motor strength | $k_p$, $k_d$ ±20 % around the identified values | SysID report: are the fitted values inside ±20 %? |
+| Motor strength | $`k_p`$, $`k_d`$ ±20 % around the identified values | SysID report: are the fitted values inside ±20 %? |
 | Timing | Delay 0 to 4 ms. With a 5 ms physics step that is 0 or 1 step. | SysID prints the mean command delay. Compare it with 4 ms. |
 | Calibration | Joint offset ±0.01 rad, base height ±2.5 mm | The offset at a known pose. |
 | Camera look | Colors, lights, camera pose | Compare a real frame with a simulated frame at 16 x 16. |
@@ -394,7 +394,7 @@ A policy that works on all of them works on one more: the real one. This holds o
 
 ## 9. Stage 5: Train with PPO
 
-**Plain words.** Thousands of simulated arms try the task at once. PPO makes good actions more probable.
+Thousands of simulated arms try the task at once. PPO makes good actions more probable.
 
 | Item | State policy | Vision policy | Source |
 |---|---|---|---|
@@ -428,7 +428,7 @@ Both runs use one seed. One seed is no proof of a method. Use `--array=0-4` for 
 
 ## 10. Stage 6: Sim-to-sim check
 
-**Plain words.** Before the real arm, give the policy a second simulator. It has the same model but different code.
+Before the real arm, give the policy a second simulator. It has the same model but different code.
 A policy that fails here would fail on the real arm too. The test costs minutes and no hardware.
 
 | | World 1: training | World 2: check |
@@ -508,7 +508,7 @@ Use this command as the last step before `--mode=real`: it runs the exact code o
 
 ## 11. Stage 7: Serve the policy
 
-**Plain words.** Put the policy behind a small network server. The simulator and the real arm then talk to the same server.
+Put the policy behind a small network server. The simulator and the real arm then talk to the same server.
 You change the world without a change to the policy code.
 
 ```mermaid
@@ -544,7 +544,7 @@ We did not test the vision policy through the server.
 
 ## 12. Stage 8: Deploy on the real arm
 
-**Plain words.** The same loop as in the simulator. Now the observation comes from servos and a camera.
+The same loop as in the simulator. Now the observation comes from servos and a camera.
 
 One control step, 10 times each second. Source: `PICK/so101/deploy/run.py`, `deploy/env.py`, `SO101/real/device.py`.
 
@@ -596,7 +596,7 @@ The upstream authors tested on three robot setups. A visual gap can remain with 
 
 ## 13. Stage 9: Log and compare
 
-**Plain words.** When the real arm fails, you need to see why. Record each run. Put the real run next to a simulated run.
+When the real arm fails, you need to see why. Record each run. Put the real run next to a simulated run.
 
 | Item | Value | Source |
 |---|---|---|
@@ -629,7 +629,7 @@ Browse recordings on the cluster with `ROOT/tools/serve_recordings.py`. See `NAV
 
 ## 14. Stages 10 and 11: Real data and imitation
 
-**Plain words.** A second way to a policy: show the task by hand, then train a network to copy you.
+A second way to a policy: show the task by hand, then train a network to copy you.
 It needs no reward and no simulator. It needs demonstrations.
 
 | Stage | Tool | Entry point | Source |
@@ -730,7 +730,7 @@ The RP1 column comes from the `robolab` training code and the `roboparty_inferen
 | Action | Step limit, vision | 0.05 rad arm, 0.25 rad gripper |
 | Action | Smoothing, vision | 0.5 |
 | Motor | Torque limit | 2.943 N m |
-| Motor | $k_p$, $k_d$ | About 220 to 265, 17 to 34 |
+| Motor | $`k_p`$, $`k_d`$ | About 220 to 265, 17 to 34 |
 | DR | Gains and damping | times 0.8 to 1.2 |
 | DR | Delay | 0 to 0.004 s |
 | DR | Joint offset, vision | ±0.01 rad |

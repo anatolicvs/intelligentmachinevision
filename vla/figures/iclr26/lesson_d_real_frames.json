@@ -1221,5 +1221,5 @@
  "gpu": "NVIDIA A100-PCIE-40GB, 40960 MiB",
  "jax": "0.5.3",
  "openpi_commit": "215abfb217dbac7d5f1273282331b9b1866c0479",
- "raw_predictions": "/data/dust/group/it/crystalsfirst/aytac/openpi/droid_sample/real_frames_pi05_droid.npz"
+ "raw_predictions": "$IMV_DATA/openpi/droid_sample/real_frames_pi05_droid.npz"
 }

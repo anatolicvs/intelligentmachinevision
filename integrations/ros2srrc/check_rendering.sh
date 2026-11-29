@@ -13,16 +13,17 @@
 # the node of upstream moveit2.launch.py:299-305) and reads one sensor_msgs/Image.
 #
 # Variables:
-#   OUT    output directory. Default /data/dust/user/$USER/logs/ros2srrc/render_JOB
+#   OUT    output directory. Default $IMV_LOGS/ros2srrc/render_JOB (IMV_LOGS default: logs/ of the repository)
 #   WAIT   seconds to wait for the first image. Default 60
 # Output: one line `[srrc_render] VARIANT: PASS ...` or `[srrc_render] VARIANT: FAIL ...` for each variant.
 # Exit status: 0 = one or more variants gave images. 1 = no variant gave an image. 2 = setup error.
 
 set -uo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+REPO=$(cd "$HERE/../.." && pwd)
 source "$HERE/env.sh" || exit 2
 WORLD=$HERE/worlds/camera_probe.sdf
-OUT=${OUT:-/data/dust/user/$(id -un)/logs/ros2srrc/render_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}}
+OUT=${OUT:-${IMV_LOGS:-$REPO/logs}/ros2srrc/render_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}}
 WAIT=${WAIT:-60}
 mkdir -p "$OUT"
 VARIANTS=("$@"); [[ ${#VARIANTS[@]} == 0 ]] && VARIANTS=(egl egl-mesa xvfb-mesa)

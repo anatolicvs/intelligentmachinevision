@@ -8,7 +8,7 @@ fails here first, before it meets the real arm.
 Usage (from the repository root, no GPU necessary):
   third_party/mujoco_playground/.venv/bin/python tools/sim2sim_eval.py \
       --env SO101PickCube \
-      --run /data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_25764966 \
+      --run ~/rslrl_logs/SO101PickCube/seed0_25764966 \
       --episodes 20
 
 Output: one line for each episode and RUN/sim2sim_cpp.json with success_rate.

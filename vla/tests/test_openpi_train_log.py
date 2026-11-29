@@ -16,7 +16,7 @@ sys.path.insert(0, str(VLA / "tools"))
 import openpi_train_log as tl  # noqa: E402
 
 LOG = """\
-100.000 12:00:00.000 [I] Running on: max-wng064 (train.py:196)
+100.000 12:00:00.000 [I] Running on: gpu-node-1 (train.py:196)
 160.000 Step 0: loss=0.5000, grad_norm=2.1000, param_norm=1802.2000
 185.000 Step 50: loss=0.1200, grad_norm=0.9000, param_norm=1802.2100
 190.000 Progress on: 60it/200it rate:2.0it/s remaining: 01:10

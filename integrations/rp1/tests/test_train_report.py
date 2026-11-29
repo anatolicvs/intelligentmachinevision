@@ -32,3 +32,10 @@ def test_report_lists_checkpoints(tmp_path):
     report = tr.build_report(tmp_path, _scalars([0.0, 1.0]), {})
     assert report["checkpoints"] == ["model_0.pt"]
     assert report["exported"] == ["policy.onnx"]
+
+
+def test_report_knows_the_upstream_length(tmp_path):
+    short = tr.build_report(tmp_path, _scalars(np.linspace(-5.0, 2.0, 600)), {})
+    full = tr.build_report(tmp_path, _scalars(np.linspace(-5.0, 2.0, tr.UPSTREAM_ITERATIONS)), {})
+    assert not short["full_length"] and "not a trained policy" in short["note"]
+    assert full["full_length"] and "upstream run length" in full["note"]

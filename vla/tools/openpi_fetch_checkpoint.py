@@ -1,6 +1,6 @@
 """Fetch one public openpi checkpoint over HTTPS, with a size and hash check per file.
 
-Plain words. openpi stores its checkpoints in the public bucket gs://openpi-assets. openpi's own downloader
+openpi stores its checkpoints in the public bucket gs://openpi-assets. openpi's own downloader
 (third_party/openpi/src/openpi/shared/download.py:108-121) calls `gsutil`, which this cluster does not have; without
 `gsutil` it falls back to `gcsfs` (not tried here). openpi also sets its cache directory to mode 777
 (download.py:25-29, 151-153). This tool reads the same public files through the
@@ -14,7 +14,7 @@ the check.
 Run (login node or any node with internet), from the repository root:
   python3 -I vla/tools/openpi_fetch_checkpoint.py pi05_droid --list           # only print the size
   python3 -I vla/tools/openpi_fetch_checkpoint.py pi05_droid                  # download and verify
-Target: /data/dust/group/it/crystalsfirst/aytac/openpi/checkpoints/<name> (change with --root).
+Target: $IMV_DATA/openpi/checkpoints/<name> (change with --root).
 Then give that directory to openpi: `policy_config.create_trained_policy(config, "<target>")`.
 """
 
@@ -25,6 +25,7 @@ import base64
 import concurrent.futures
 import hashlib
 import json
+import os
 import sys
 import urllib.parse
 import urllib.request
@@ -32,7 +33,7 @@ from pathlib import Path
 
 BUCKET = "openpi-assets"
 API = f"https://storage.googleapis.com/storage/v1/b/{BUCKET}/o"
-ROOT = "/data/dust/group/it/crystalsfirst/aytac/openpi/checkpoints"
+ROOT = str(Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "openpi" / "checkpoints")
 AGENT = {"User-Agent": "checkpoint-fetch/1.0"}
 
 

@@ -140,5 +140,5 @@
   "payload_1_5kg_max_j2_utilization_pct": 86.82,
   "safety_fault_latch_verified": true,
   "post_fault_drift_rad": 0.00457,
-  "figure": "/data/dust/user/oezkanay/src/intelligentmachinevision/hardware/rebot_b601_dm/figures/rebot_b601_dm_engineering_profile.png"
+  "figure": "hardware/rebot_b601_dm/figures/rebot_b601_dm_engineering_profile.png"
 }

@@ -3,7 +3,7 @@
 Paper: research/ergodic_control_2609.13295.pdf (arXiv 2609.13295). Equation numbers are those of the paper.
 
 Run (from the repository root):
-    /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m pytest -q fundamentals/ergodic_control
+    "${IMV_DATA:-$HOME/imv_data}/ergodic/venv/bin/python" -m pytest -q fundamentals/ergodic_control
     pixi run --frozen -e pora fund-test          # the tests need NumPy, SciPy and Matplotlib only
 """
 

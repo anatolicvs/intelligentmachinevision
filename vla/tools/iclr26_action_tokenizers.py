@@ -1,15 +1,15 @@
 """Lesson B: tokens per action chunk against reconstruction error, on real robot data (UTokyo xArm, Open X-Embodiment).
 
-Plain words. Three ways to write one second of robot motion as integers: one bin per value (RT-2 style),
+Three ways to write one second of robot motion as integers: one bin per value (RT-2 style),
 cosine waves plus a byte-pair merge (FAST style), spline control points (BEAST style). This tool measures how many
 tokens each way needs and how much motion detail it loses. It also runs the official FAST+ tokenizer on the same chunks.
 
 Run from the repository root (the openpi environment has pyarrow, scipy and transformers):
-  /data/dust/group/it/crystalsfirst/aytac/openpi/venv/bin/python vla/tools/iclr26_action_tokenizers.py
+  $IMV_DATA/openpi/venv/bin/python vla/tools/iclr26_action_tokenizers.py
 Writes vla/figures/iclr26/lesson_b_action_tokenizers.{json,png}. CPU, about 1 minute.
 
 Data: lerobot/utokyo_xarm_pick_and_place (Apache-2.0), 102 episodes, 7490 frames, 10 Hz, 7-D absolute end-effector
-action. Mirror: /data/dust/group/it/crystalsfirst/aytac/oxe/utokyo_xarm_pick_and_place (see third_party/_digests/rt-x.md).
+action. Mirror: $IMV_DATA/oxe/utokyo_xarm_pick_and_place (see third_party/_digests/rt-x.md).
 Official FAST+ (Apache-2.0): Hugging Face physical-intelligence/fast, revision ec4d7aa7, local copy in --fast-dir.
 """
 
@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -29,8 +30,9 @@ sys.path.insert(0, str(VLA))
 from vla_lab import action_chunk_tokenizers as act  # noqa: E402
 from vla_lab import iclr26_plot  # noqa: E402
 
-DATA = "/data/dust/group/it/crystalsfirst/aytac/oxe/utokyo_xarm_pick_and_place"
-FAST_DIR = "/data/dust/group/it/crystalsfirst/aytac/openpi/hf_fast"
+IMV_DATA = Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser()
+DATA = str(IMV_DATA / "oxe" / "utokyo_xarm_pick_and_place")
+FAST_DIR = str(IMV_DATA / "openpi" / "hf_fast")
 FIG = VLA / "figures" / "iclr26"
 ROLL = 3  # action dimension 3 is the roll angle; it sits at +-pi and wraps (measured below)
 

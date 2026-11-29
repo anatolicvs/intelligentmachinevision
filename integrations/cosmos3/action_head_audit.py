@@ -1,6 +1,6 @@
 """Which robot types can a Cosmos 3 checkpoint act for? Read it from the weights (ours).
 
-Plain words: Cosmos 3 has one small table for the way into the model and one for the way out.
+Cosmos 3 has one small table for the way into the model and one for the way out.
 Each table has 32 rows, one row for each robot type ("domain"). A row holds the numbers that turn
 the 64 action slots of that robot type into a model vector, or back. Training fills a row only when
 data of that robot type is in the training set. The bias of a new row is exactly zero

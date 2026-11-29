@@ -1,6 +1,6 @@
 """Send real requests to the Cosmos 3 LIBERO policy server and measure the answers (ours).
 
-Plain words: a policy server is a process that holds the model on the GPU. A client sends one
+A policy server is a process that holds the model on the GPU. A client sends one
 picture and one sentence. The server answers with the next actions. This tool is a small client.
 It shows what goes over the wire and how long one answer takes.
 

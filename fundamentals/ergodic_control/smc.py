@@ -1,6 +1,6 @@
 """Spectral multiscale coverage (SMC): the closed-form ergodic controller. Paper section 4.4.3, pages 67-70.
 
-Plain words. At each moment the controller knows two lists of numbers: the coefficients c_k of the target and
+At each moment the controller knows two lists of numbers: the coefficients c_k of the target and
 the coefficients phi_k(t) of the path up to now. The difference says which shapes are under-visited.
 The controller moves in the direction that reduces this difference fastest. It plans nothing ahead.
 

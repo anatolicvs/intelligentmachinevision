@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: a robot must know where the obstacles are before it moves.
+A robot must know where the obstacles are before it moves.
 A depth camera gives one picture of distances. This lesson fuses many pictures into one 3D map.
 Then it asks the map one question: "how far is the arm from the nearest obstacle?"
 
@@ -11,7 +11,7 @@ nvblox runs them in CUDA. This lesson runs them in NumPy, so each step is readab
 The robot experiments that use this lesson are in [`perception/nvblox_lab.py`](../../perception/nvblox_lab.py).
 The digest of the upstream stack is [`third_party/_digests/isaac_ros_nvblox.md`](../../third_party/_digests/isaac_ros_nvblox.md).
 
-| Step | Plain words | File | nvblox source |
+| Step | Idea | File | nvblox source |
 |---|---|---|---|
 | 1. TSDF | Each voxel keeps a distance to the surface along the view ray and a weight. | [`tsdf.py:100`](tsdf.py) `integrate` | `integrators/internal/cuda/impl/projective_tsdf_integrator_impl.cuh:32-106` |
 | 2. ESDF | The distance to the nearest surface, everywhere, not only near surfaces. | [`esdf.py:31`](esdf.py) `esdf` | `integrators/esdf_integrator_params.h` |
@@ -60,35 +60,30 @@ flowchart LR
 | Need | Value |
 |---|---|
 | Environment | pixi environment `gpusim` (NumPy, SciPy, MuJoCo, scikit-image, Matplotlib). No GPU. |
-| Load pixi on Maxwell | `module load maxwell pixi` |
 | Lesson before this one | [`fundamentals/gpu_physics/`](../gpu_physics/) gives the SO-101 model and the pinhole camera. |
 
 ## Quickstart
 
-Run each command from `repository root`.
+Run each command from the repository root.
 
-1. Load pixi.
-
-   ```bash
-   module load maxwell pixi
-   ```
+1. Install pixi (https://pixi.sh).
 
 2. Run the demo. It prints the numbers of steps 1 to 4 and saves `figures/tsdf_mapping_demo.png`.
 
    ```bash
-   cd repository root && pixi run --frozen -e gpusim map-demo
+   pixi run --frozen -e gpusim map-demo
    ```
 
 3. Run the 21 tests. Each test checks one statement of this lesson.
 
    ```bash
-   cd repository root && pixi run --frozen -e gpusim python -m pytest -q fundamentals/tsdf_mapping
+   pixi run --frozen -e gpusim python -m pytest -q fundamentals/tsdf_mapping
    ```
 
 4. Run the robot experiments that build on this lesson.
 
    ```bash
-   cd repository root && pixi run --frozen -e gpusim python perception/nvblox_lab.py
+   pixi run --frozen -e gpusim python perception/nvblox_lab.py
    ```
 
 Demo output on 2026-11-28 (ball scene, 1 cm voxels, ring of 8 cameras):
@@ -131,9 +126,11 @@ What the numbers teach:
 | Tests | `pixi run --frozen -e gpusim python -m pytest -q fundamentals/tsdf_mapping` | 21 passed in 4 s. `pixi run --frozen -e gpusim gpu-test`: 34 passed. |
 | Demo | `pixi run --frozen -e gpusim map-demo` | Numbers above, 3.7 s. |
 | Robot lab | `pixi run --frozen -e gpusim python perception/nvblox_lab.py` | See [`perception/README.md`](../../perception/README.md). |
-| Same map as real nvblox | `sbatch slurms/nvblox_torch_check.sh` (GPU node) | Slurm 26008457, H200: the same 138,756 observed voxels, TSDF difference 0.000 mm, same weights. |
+| Same map as real nvblox | `tools/submit.sh slurms/nvblox_torch_check.sh` (GPU node) | Slurm 26008457, H200: the same 138,756 observed voxels, TSDF difference 0.000 mm, same weights. |
 
-History: the earlier session wrote the 21 tests on 2026-11-17 but did not save them to the repository.
+Plain `sbatch` works too with your own options, for example `sbatch -p gpu --gres=gpu:1 slurms/nvblox_torch_check.sh`.
+
+History: an earlier work session wrote the 21 tests on 2026-11-17 but did not save them to the repository.
 On 2026-11-28 we restored them from the session log and fixed two of them.
 The camera of `test_depth_is_the_distance_along_the_optical_axis` saw past the 1 m floor edge.
 `box_spheres` now spaces balls at one radius, which keeps the box face covered to within 0.13 radius.

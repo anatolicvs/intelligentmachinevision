@@ -1,7 +1,7 @@
 {
  "generated_by": "integrations/rp1/audit_models.py",
  "mujoco_version": "4.0.1",
- "host": "max-cssbg012.desy.de",
+ "host": "node-037b",
  "cpu": "AMD EPYC 75F3 32-Core Processor",
  "description_commit": "7b7d807",
  "inference_commit": "fd7dfc9",

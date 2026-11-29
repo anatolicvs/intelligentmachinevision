@@ -1,6 +1,6 @@
 """Open-loop action prediction: compare the action chunk of a policy with the actions a human recorded.
 
-Plain words. A robot dataset stores, for each frame, what the cameras saw and what the operator did next.
+A robot dataset stores, for each frame, what the cameras saw and what the operator did next.
 Open-loop evaluation gives one stored frame to the policy and compares its answer with the stored actions.
 The robot never moves. So the number is a prediction error, not a success rate: a small error does not prove
 that the policy solves the task, because on a real robot each small error changes the next image.

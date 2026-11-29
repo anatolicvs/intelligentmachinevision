@@ -1,6 +1,6 @@
 """Lab 4: look at the worlds. MuJoCo Warp renders color and depth for all worlds on the GPU.
 
-Plain words. A training run on a cluster has no screen. MuJoCo Warp has its own renderer:
+A training run on a cluster has no screen. MuJoCo Warp has its own renderer:
 it shoots one ray for each pixel and finds the first surface (ray casting). It needs no OpenGL.
 The vision policy of the SO-101 gets its camera image from this renderer.
 

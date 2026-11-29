@@ -1,6 +1,6 @@
 """Check the cosmos-framework environment on one GPU node (ours).
 
-Plain words: an installed package is no proof. A wheel can install and then fail when Python loads
+An installed package is no proof. A wheel can install and then fail when Python loads
 it, or when the GPU runs its first kernel. This tool does the checks of
 ``third_party/cosmos-framework/docs/setup.md:271-305`` and adds the compiled attention packages.
 

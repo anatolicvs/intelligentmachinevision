@@ -4,7 +4,7 @@ Solved notebook: `pora_solutions/ch04/exercises/rrt.ipynb` (Problem 2 of chapter
 The four blocks are in the helper file `pora_solutions/ch04/exercises/rrt.py`. The notebook has no block.
 Sources: the notebook text, the raw chapter `third_party/_web/pora/motion-planning.md`, the digest `third_party/_digests/pora/motion-planning.md`.
 
-## The idea in plain words
+## The idea
 
 A robot must go from a start point to a goal point, and boxes block the way.
 RRT does not compute the shape of the free space. It grows a tree of short, safe branches from the start.

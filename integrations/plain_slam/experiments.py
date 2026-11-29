@@ -3,7 +3,7 @@
 Run from the repository root, inside the pixi environment `ros` (the Slurm script does this):
 
   pixi run --frozen -e ros python -m integrations.plain_slam.experiments \
-      --out /data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/runs/local --workers 6 --domain-base 60
+      --out $IMV_DATA/plain_slam_ws/runs/local --workers 6 --domain-base 60
 
 Steps:
   1. clean scans (cache), then one bag for each seed and each sensor setting;

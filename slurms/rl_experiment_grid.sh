@@ -1,12 +1,11 @@
 #!/bin/bash
 #SBATCH --time=0-02:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxcpu
 #SBATCH --job-name=rl_grid
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=1
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%A_%a.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%A_%a.err
+#SBATCH --output=logs/%x_%A_%a.out
+#SBATCH --error=logs/%x_%A_%a.err
 #
 # Run one experiment of an ExperimentGrid per Slurm array task.
 # The launcher writes the grid manifest and submits this script for you:
@@ -17,9 +16,13 @@
 #
 # By hand, from the repository root (N experiments = array indices 0..N-1):
 #
-#   sbatch --array=0-8 --export=ALL,MANIFEST=/abs/path/grid.json slurms/rl_experiment_grid.sh
-#   sbatch --array=0-8%3 ...           # at most 3 tasks at the same time
-#   sbatch --partition=maxgpu --constraint="A100|L40S|H100|H200" ...   # a GPU thunk
+#   tools/submit.sh --array=0-8 --export=ALL,MANIFEST=/abs/path/grid.json slurms/rl_experiment_grid.sh
+#   tools/submit.sh --array=0-8%3 ...           # at most 3 tasks at the same time
+#   tools/submit.sh --partition="$IMV_GPU_PARTITION" --constraint="$IMV_GPU_CONSTRAINT" ...   # a GPU thunk
+#
+# The GPU example reads the GPU values of your site file: run "source tools/env.sh" in your shell first.
+# The launcher calls plain sbatch. It adds IMV_CPU_PARTITION and IMV_LOGS when they are set in your shell;
+# without them Slurm takes its default partition. Give other options with --sbatch_args, for example "-p cpu".
 #
 # Variables:
 #   MANIFEST    absolute path of the grid file <data_dir>/_grids/<time>-<grid>.json.
@@ -29,7 +32,8 @@
 # CPUs: --cpu N of the launcher becomes --cpus-per-task=N, and N torch threads.
 # Spinning Up starts N MPI processes for --cpu N instead. Here an array gives the
 # parallelism: each experiment is one task, and the tasks run at the same time.
-# Logs: /data/dust/user/oezkanay/logs/rl_grid_<array job id>_<task index>.out
+# Logs: rl_grid_<array job id>_<task index>.out in $IMV_LOGS (default logs/ in the submit directory).
+# tools/submit.sh names them rl_grid_<job id>.out.
 # Output: the output_dir of each experiment in the manifest, with config.json,
 # progress.txt and pyt_save/model.pt.
 
@@ -37,9 +41,11 @@ set +u   # module and pixi hooks read unset variables
 
 # Under sbatch, $0 is a copy in the Slurm spool directory. Thus use the
 # submit directory.
-cd "${SLURM_SUBMIT_DIR:-$(dirname "${BASH_SOURCE[0]}")/..}" || exit 1
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+cd "$REPO" || exit 1
+source "$REPO/tools/env.sh"
 [[ -f pixi.toml && -d reinforcement_learning/experiments ]] || {
-    echo "[rl_grid] $PWD is not the repository root. Submit from the root." >&2
+    echo "[rl_grid] $PWD is not this repository. Submit from the repository root." >&2
     exit 2; }
 
 MANIFEST=${MANIFEST:-}
@@ -51,10 +57,8 @@ TASK_INDEX=${TASK_INDEX:-${SLURM_ARRAY_TASK_ID:-}}
     echo "[rl_grid] no task index. Submit with --array=0-N, or set TASK_INDEX." >&2
     exit 2; }
 
-[[ -f /etc/profile.d/modules.sh ]] && source /etc/profile.d/modules.sh
-command -v module >/dev/null 2>&1 && { module load maxwell pixi 2>/dev/null || true; }
 command -v pixi >/dev/null 2>&1 || {
-    echo "[rl_grid] pixi not found. Run: module load maxwell pixi" >&2
+    echo "[rl_grid] pixi not found. Install it (https://pixi.sh) or load it in your site file (tools/site.example.sh)." >&2
     exit 2; }
 HOOK=$(pixi shell-hook --frozen --no-install) || {   # activate, never re-solve
     echo "[rl_grid] pixi shell-hook failed in $PWD" >&2

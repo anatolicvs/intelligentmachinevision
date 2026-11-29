@@ -64,7 +64,7 @@ flowchart LR
 | Dimension | SO-101 (`Feetech STS3215`) | Seeed `reBot-Arm B601-DM` (`Damiao QDD`) | Impact on Policy Deployment |
 |---|---|---|---|
 | **Degrees of Freedom** | **5-DoF** arm + 1-DoF jaw (underactuated orientation!) | **6-DoF** spherical-wrist arm + 1-DoF parallel gripper | B601-DM achieves arbitrary SE(3) 6D grasp poses (`eef_9d` DROID/GR00T compatible!). |
-| **Actuation & Control Law** | Hobby serial bus servo, position ticks `0..4095`, ~2.9 N·m | QDD brushless FOC CAN motor, **MIT impedance** $\tau = k_p \Delta q + k_d \Delta \dot q + \tau_{\text{ff}}$, up to **27 N·m** | True compliant contact, zero-backlash<±0.2 mm precision, and clean gravity compensation. |
+| **Actuation & Control Law** | Hobby serial bus servo, position ticks `0..4095`, ~2.9 N·m | QDD brushless FOC CAN motor, **MIT impedance** $`\tau = k_p \Delta q + k_d \Delta \dot q + \tau_{\text{ff}}`$, up to **27 N·m** | True compliant contact, zero-backlash<±0.2 mm precision, and clean gravity compensation. |
 | **Payload & Reach** | ~0.2 kg, ~350 mm reach | **1.5 kg** payload, **767 mm** reach | Enables real household objects (YCB fruit, mugs, tools, bins) matching `RoboLab-120` & `urdf2vla`. |
 | **LeRobot & Studio Drivers** | `lerobot[feetech]`, `physicalai-so101-plugin` | `lerobot-robot-seeed-b601`, `motorbridge`, `ReBot B601 DM Follower` plugin in `physical-ai-studio` | Drop-in compatible with our existing LeRobot v2.1/v3 and `physicalai fit/export/run` pipeline. |
 
@@ -72,4 +72,4 @@ flowchart LR
 
 1. **Never click "Set CAN ID" in `DMTool` with motors daisy-chained:** Broadcasting a CAN ID write on the shared XT30 2+2 bus overwrites *every* connected motor to the same ID. Configure single motors only if replacing an actuator (kits ship pre-addressed `0x01..0x07`).
 2. **Delete stale LeRobot calibration caches before recalibrating:** `~/.cache/huggingface/lerobot/calibration/{robots,teleoperators}` raises a conflict if old JSONs remain. Calibrate B601-DM once at zero pose with **gripper fully closed**.
-3. **Smooth MIT ramp-out on stop:** Dropping $k_p \to 0$ abruptly lets the 2.16 kg upper/forearm fall under gravity. Always ramp to park pose or maintain $\tau_{\text{grav}}(q)$ feedforward with $k_d$ damping before power-off (implemented in `hardware/rebot_b601_dm/deploy_bridge.py`).
+3. **Smooth MIT ramp-out on stop:** Dropping $`k_p \to 0`$ abruptly lets the 2.16 kg upper/forearm fall under gravity. Always ramp to park pose or maintain $`\tau_{\text{grav}}(q)`$ feedforward with $`k_d`$ damping before power-off (implemented in `hardware/rebot_b601_dm/deploy_bridge.py`).

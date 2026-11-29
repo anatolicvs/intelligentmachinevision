@@ -3,7 +3,7 @@
 Notebook: `pora_solutions/ch08/exercises/correlation_filter.ipynb` (Problem 1 of chapter 8, parts 2 and 3).
 Chapter files: `third_party/_digests/pora/classical-perception.md` and `third_party/_web/pora/classical-perception.md`.
 
-## The idea in plain words
+## The idea
 
 A mask is a small table of weights, here 3 x 3.
 The correlation filter puts the mask on each position of the image.
@@ -30,7 +30,9 @@ The Gaussian mask is a blur mask whose weights fall with the distance from the c
 | Key formula | Equation 8.3 in Example 8.1.1 (Section 8.1.1), top-left indexing. See below. |
 | Chapter section | Section 8.1.1, "Image Filtering", Example 8.1.1 "Practical tricks for image filtering". |
 
-$$I'(x, y) = \sum_{i=0}^{K-1} \sum_{j=0}^{L-1} F(i, j)\, I(x + i, y + j)$$
+```math
+I'(x, y) = \sum_{i=0}^{K-1} \sum_{j=0}^{L-1} F(i, j)\, I(x + i, y + j)
+```
 
 Pixel `(x, y)` is at row `x` and column `y`.
 The slice `image[i:i+H, j:j+W]` holds `I(x+i, y+j)` for all result pixels `(x, y)` at one time.
@@ -61,9 +63,11 @@ Common mistakes:
 | Key formula | The Gaussian function of Section 8.1.1, "Gaussian smoothing filter". See below. |
 | Chapter section | Section 8.1.1. The book samples the function "about the center pixel": the center cell is `G_sigma(0, 0)`. |
 
-$$G_\sigma(x, y) = \frac{1}{2\pi\sigma^2} \exp\left(-\frac{x^2 + y^2}{2\sigma^2}\right), \qquad F(i, j) = \frac{G_\sigma(i, j)}{\sum_{a=-1}^{1} \sum_{b=-1}^{1} G_\sigma(a, b)}$$
+```math
+G_\sigma(x, y) = \frac{1}{2\pi\sigma^2} \exp\left(-\frac{x^2 + y^2}{2\sigma^2}\right), \qquad F(i, j) = \frac{G_\sigma(i, j)}{\sum_{a=-1}^{1} \sum_{b=-1}^{1} G_\sigma(a, b)}
+```
 
-The factor $1 / (2\pi\sigma^2)$ cancels in the division. The code keeps it to match the formula of the book.
+The factor $`1 / (2\pi\sigma^2)`$ cancels in the division. The code keeps it to match the formula of the book.
 
 Common mistakes:
 
@@ -71,7 +75,7 @@ Common mistakes:
 |---|---|
 | The offsets are `[0, 1, 2]`. | The largest weight is in the top-left cell. The filter moves the image and blurs it unevenly. |
 | No normalization. | The 9 samples sum to 1.028 for `sigma = 0.5` and to 0.304 for `sigma = 2`. The second image becomes dark (mean 36 in place of 119). |
-| Normalization with $1 / (2\pi\sigma^2)$ only. | That factor normalizes the continuous function on the full plane. It does not normalize 9 samples. |
+| Normalization with $`1 / (2\pi\sigma^2)`$ only. | That factor normalizes the continuous function on the full plane. It does not normalize 9 samples. |
 
 Answer to the question of Problem 1.3, "impact of varying sigma":
 
@@ -121,8 +125,8 @@ Check script: `pora_solutions/_notes/_review/ch08-correlation-filter/check_corre
 | Vertical mask on a vertical line, on a horizontal line | 6 and 0 | 6 and 0 | Yes |
 | Gaussian mask: shape and sum, `sigma` = 0.5, 0.85, 2.0 | `(3, 3)`, sum 1 | `(3, 3)`, sum 1.000000000000000 | Yes |
 | Gaussian mask: symmetric, largest weight in the center | True | True | Yes |
-| Ratio edge/center $= e^{-1/(2\sigma^2)}$, `sigma` = 0.5, 0.85, 2.0 | 0.135335, 0.500553, 0.882497 | 0.135335, 0.500553, 0.882497 | Yes |
-| Ratio corner/center $= e^{-1/\sigma^2}$, `sigma` = 0.5, 0.85, 2.0 | 0.018316, 0.250553, 0.778801 | 0.018316, 0.250553, 0.778801 | Yes |
+| Ratio edge/center $`= e^{-1/(2\sigma^2)}`$, `sigma` = 0.5, 0.85, 2.0 | 0.135335, 0.500553, 0.882497 | 0.135335, 0.500553, 0.882497 | Yes |
+| Ratio corner/center $`= e^{-1/\sigma^2}`$, `sigma` = 0.5, 0.85, 2.0 | 0.018316, 0.250553, 0.778801 | 0.018316, 0.250553, 0.778801 | Yes |
 | Outer product of `cv2.getGaussianKernel(3, sigma)` | Max abs error < 1e-12 | 1.1e-16 or less | Yes |
 | Separable mask (Section 8.1.1): matrix rank | 1 | 1 | Yes |
 | Book mask for `sigma = 0.85`: `1/16 [[1, 2, 1], [2, 4, 2], [1, 2, 1]]` | Max abs error < 1e-3 ("approximately") | 2.8e-4 | Yes |

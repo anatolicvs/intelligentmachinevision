@@ -105,7 +105,7 @@ flowchart LR
 
 | Discovery | Measured Effect | Fix in Repo |
 |---|---|---|
-| USD angular drive units are **per degree**, Python Articulation API uses **per radian** | Wrong gains by $180/\pi \approx 57.3\times$ | `angular_gain_to_usd(g) = g * pi / 180` in `03_tune_robot.py`. |
+| USD angular drive units are **per degree**, Python Articulation API uses **per radian** | Wrong gains by $`180/\pi \approx 57.3\times`$ | `angular_gain_to_usd(g) = g * pi / 180` in `03_tune_robot.py`. |
 | URDF importer 6.2 leaves `Physics` variant unselected | Robot has no physics / no articulation root | Select `variants=[("Physics", "physx")]` (baked into `turtlebot3_lime_tuned.usda`). |
 | PhysX default friction combine mode is `average` | 0-friction casters on default floor brake robot (0.67 m instead of 0.87 m) | Set `PhysxMaterialAPI` friction combine mode to `min` on caster material. |
 | Wide cylinder tyre collider scrubs during turns | Turn rate 0.44 rad/s for 0.50 rad/s command (-12%) | Disable cylinder collider, add `purpose="guide"` sphere collider of radius 0.06 m (`0.50 rad/s` exact). |

@@ -122,7 +122,8 @@ class HeadingsLinksTables(unittest.TestCase):
         self.assertIn("T01", codes("| a | b |\n|---|---|\n| 1 | 2 | 3 |\n"))
 
     def test_absolute_local_path_is_flagged(self):
-        self.assertIn("L02", codes("Source: `/data/dust/user/x/sim/materials/L11.pdf`.\n"))
+        self.assertIn("L02", codes("Source: `/Users/alice/notes/L11.pdf`.\n"))
+        self.assertIn("L02", codes("Source: `/data/example/notes/L11.pdf`.\n"))
 
     def test_missing_link_target_and_anchor_are_flagged(self):
         with tempfile.TemporaryDirectory() as td:

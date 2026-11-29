@@ -64,10 +64,11 @@ flowchart TD
 ## Quickstart
 
 Source: `README.md`, section "Quick Start". The commands below use an out-of-tree build directory.
+Run them from the repository root.
 This digest ran the build and `ushape_demo` on this node: GCC 11.5.0, CMake 3.31.8, Eigen 3.4.0 from `/usr/include/eigen3`.
 
 ```bash
-SRC=repository root/third_party/TinySDP
+SRC=$PWD/third_party/TinySDP
 BUILD=$HOME/tinysdp-build
 export TINYSDP_OUTPUT_DIR=$HOME/tinysdp-outputs
 cmake -S $SRC -B $BUILD
@@ -96,7 +97,7 @@ $BUILD/examples/ushape_demo --start outside_center
 Plots (source: `README.md`, options from the same section):
 
 ```bash
-SRC=repository root/third_party/TinySDP
+SRC=$PWD/third_party/TinySDP
 python3 $SRC/scripts/plot_examples.py --input-dir $HOME/tinysdp-outputs --output-dir $HOME/tinysdp-outputs/plots
 ```
 

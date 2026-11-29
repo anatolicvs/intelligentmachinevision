@@ -1,6 +1,6 @@
 """Discrete diffusion against autoregressive decoding of action tokens: one small transformer, two ways to fill a chunk.
 
-Plain words. An action chunk is L tokens. An autoregressive (AR) decoder writes them one by one: L forward passes.
+An action chunk is L tokens. An autoregressive (AR) decoder writes them one by one: L forward passes.
 A masked discrete diffusion decoder starts with L [MASK] tokens. Each pass predicts all of them, keeps the surest
 ones, and asks again: T forward passes, with T much smaller than L. The catch: tokens that are fixed in the same pass
 cannot see each other. If they depend on each other, they can disagree. This module measures that trade.

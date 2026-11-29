@@ -4,8 +4,8 @@ Each episode has its own seed and one velocity command. The script counts falls 
 command tracking error, the use of the torque limit and the use of the velocity limit.
 
 Usage (from the repository root):
-  PY=/data/dust/group/it/crystalsfirst/aytac/rp1/venv/bin/python
-  $PY integrations/rp1/eval_policy.py --all                       # the six velocity policies, both timings
+  PY=$IMV_DATA/rp1/venv/bin/python
+  $PY integrations/rp1/eval_policy.py --all                      # the six velocity policies, both timings
   $PY integrations/rp1/eval_policy.py --robot rp1_24dof --config default --episodes 20
   $PY integrations/rp1/eval_policy.py --robot rp1_24dof --config default --trace /tmp/rp1_walk.npz
 

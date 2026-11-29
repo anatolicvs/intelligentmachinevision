@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build Singularity (.sif) containers for urdf2vla (Isaac Lab Arena 3.0 + GR00T N1.7)
-# on DESY Maxwell (replaces third_party/urdf2vla/docker/build.sh).
+# on a cluster without Docker (replaces third_party/urdf2vla/docker/build.sh).
 #
 # Usage (from repository root, on a node with internet access & >= 120 GB scratch):
 #   bash vla/singularity/build_containers.sh groot     # ~26 GB, GR00T N1.7 conversion/training/serving
@@ -8,15 +8,15 @@
 #   bash vla/singularity/build_containers.sh all
 #
 # Or submit via Slurm:
-#   sbatch --export=ALL,TARGET=all slurms/vla_build_sif.sh
+#   tools/submit.sh --export=ALL,TARGET=all slurms/vla_build_sif.sh
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SIF_DIR="${SIF_DIR:-/data/dust/user/oezkanay/containers}"
+SIF_DIR="${SIF_DIR:-$HOME/containers}"
 TARGET="${1:-all}"
 
-export SINGULARITY_CACHEDIR="${SINGULARITY_CACHEDIR:-/data/dust/user/oezkanay/scache}"
-export SINGULARITY_TMPDIR="${SINGULARITY_TMPDIR:-/data/dust/user/oezkanay/stmp}"
+export SINGULARITY_CACHEDIR="${SINGULARITY_CACHEDIR:-$HOME/scache}"
+export SINGULARITY_TMPDIR="${SINGULARITY_TMPDIR:-$HOME/stmp}"
 export APPTAINER_CACHEDIR="${APPTAINER_CACHEDIR:-$SINGULARITY_CACHEDIR}"
 export APPTAINER_TMPDIR="${APPTAINER_TMPDIR:-$SINGULARITY_TMPDIR}"
 mkdir -p "$SIF_DIR" "$SINGULARITY_CACHEDIR" "$SINGULARITY_TMPDIR"

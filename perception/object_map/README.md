@@ -3,8 +3,9 @@
 Sources: Rerun tag `0.44.0` ([`third_party/rerun`](../../third_party/rerun), digest [`third_party/_digests/rerun.md`](../../third_party/_digests/rerun.md)).
 Tracking method: "Principles of Robot Autonomy", chapters 12 and 15 (digests in [`third_party/_digests/pora/`](../../third_party/_digests/pora/)).
 "Ours" marks a statement, a number or a rule that no source gives.
-"Measured" numbers are of 2026-11-28. They come from Slurm job 26014509 (node `max-wn151`, CPU only) or from the tests.
+"Measured" numbers are of 2026-11-28. They come from Slurm job 26014509 (a CPU node) or from the tests.
 A number in a stage table comes from the "Do" command of that stage. Those commands ran in an interactive job.
+The interactive jobs ran on two GPU nodes with one Tesla V100 each. This lesson calls them GPU node 1 and GPU node 2.
 
 ---
 
@@ -27,16 +28,16 @@ An object in the map is a belief. It needs several claims that agree, and it die
 
 ![The Rerun Viewer with the recording of seed 0 at frame 88](figures/05_viewer_frame088.png)
 
-Figure: the Viewer at frame 88 of seed 0 (headless Viewer 0.44.0 on `max-wng018`, tool [`screenshot.py`](screenshot.py)).
+Figure: the Viewer at frame 88 of seed 0 (headless Viewer 0.44.0 on GPU node 2, tool [`screenshot.py`](screenshot.py)).
 Left: the 3D map. Right: the camera image, the state of each track, the track events. Bottom: three plots.
 The magenta label "ghost #12" marks a confirmed object that does not exist.
 
 ### 1.2 Quick reference
 
-Run each command from `repository root`.
-`PY` is the python of the Rerun venv: `/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python`.
+Run each command from the repository root.
+`PY` is the python of the Rerun venv: `$IMV_DATA/rerun_env/venv/bin/python` (section 3).
 
-| Stage | Plain words | Code | Test |
+| Stage | Idea | Code | Test |
 |---|---|---|---|
 | 1. World | A table, 8 objects, a camera that flies around. Depth and object ids by ray casting. | [`scene.py:144`](scene.py) `Scene`, [`scene.py:172`](scene.py) `observe` | `test_the_segmentation_names_the_object_at_its_projected_center` |
 | 2. Saw | A detector that makes five kinds of error. | [`detector.py:76`](detector.py) `detect` | `test_a_far_detection_is_noisier_than_a_near_one` |
@@ -50,7 +51,7 @@ Run each command from `repository root`.
 | Make one recording (10 s) | `$PY -m perception.object_map.run --seed 0` |
 | Evaluate recordings from the files | `$PY -m perception.object_map.query DIR --json OUT.json --figures FIGURES` |
 | Put two recordings side by side | `$PY -m perception.object_map.compare A.rrd B.rrd --names tracked naive --out C.rrd` |
-| Run all on the cluster | `sbatch slurms/object_map_rerun.sh` |
+| Run all on a Slurm cluster | `tools/submit.sh slurms/object_map_rerun.sh` |
 | Look at the recordings from a laptop | Section 9 |
 | Check the web Viewer in a headless browser | `$PYW -m perception.object_map.check_web_viewer way-b FILE.rrd` (section 9.3) |
 
@@ -166,31 +167,27 @@ All numbers of the detector and of the tracker are ours.
 
 | Need | Value |
 |---|---|
-| Environment | uv venv `/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv`, Python 3.12. No GPU. |
+| Environment | uv venv `$IMV_DATA/rerun_env/venv`, Python 3.12. No GPU. |
 | Packages | `rerun-sdk[catalog]` 0.44.0 (with `datafusion` 54.0.0, `pandas`), `mujoco` 4.0.1, `numpy`, `scipy`, `scikit-image`, `matplotlib`, `pytest`. |
 | Other code of this repository | [`fundamentals/gpu_physics/so101.py`](../../fundamentals/gpu_physics/so101.py) (ray casting), [`fundamentals/tsdf_mapping/`](../../fundamentals/tsdf_mapping/) (TSDF, mesh). |
 | Rerun source for reading | [`third_party/rerun`](../../third_party/rerun), tag `0.44.0`. The lab does not import it. |
 
 Make the venv one time. The environments of the repository stay as they are.
+`IMV_DATA` is the folder for large data. Its default is `~/imv_data` ([`tools/env.sh`](../../tools/env.sh)).
 
-1. Load pixi.
-
-   ```bash
-   source /etc/profile.d/modules.sh && module load maxwell pixi
-   ```
-
+1. Install pixi (https://pixi.sh).
 2. Make the venv.
 
    ```bash
-   source /etc/profile.d/modules.sh && module load maxwell pixi
-   pixi exec uv venv --python 3.12 /data/dust/group/it/crystalsfirst/aytac/rerun_env/venv
+   VENV=${IMV_DATA:-$HOME/imv_data}/rerun_env/venv
+   pixi exec uv venv --python 3.12 "$VENV"
    ```
 
 3. Install the packages.
 
    ```bash
-   source /etc/profile.d/modules.sh && module load maxwell pixi
-   pixi exec uv pip install --python /data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python \
+   VENV=${IMV_DATA:-$HOME/imv_data}/rerun_env/venv
+   pixi exec uv pip install --python "$VENV/bin/python" \
        "rerun-sdk[catalog]==0.44.0" numpy scipy mujoco scikit-image matplotlib pytest polars
    ```
 
@@ -200,51 +197,53 @@ The SDK alone cannot run stage 5. `ChunkStore.reader` imports `datafusion`, and 
 
 ## 4. Quickstart
 
+Run each command from the repository root.
+
 1. Run the tests.
 
    ```bash
-   cd repository root
-   PY=/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python
+   PY=${IMV_DATA:-$HOME/imv_data}/rerun_env/venv/bin/python
    $PY -m pytest -q -W ignore::DeprecationWarning perception/object_map
    ```
 
 2. Make one recording.
 
    ```bash
-   cd repository root
-   PY=/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python
-   $PY -m perception.object_map.run --seed 0 --out /data/dust/group/it/crystalsfirst/aytac/rerun_env/recordings/local
+   PY=${IMV_DATA:-$HOME/imv_data}/rerun_env/venv/bin/python
+   OUT=${IMV_DATA:-$HOME/imv_data}/rerun_env/recordings/local
+   $PY -m perception.object_map.run --seed 0 --out "$OUT"
    ```
 
 3. Compute the numbers from the file.
 
    ```bash
-   cd repository root
-   PY=/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python
-   $PY -m perception.object_map.query /data/dust/group/it/crystalsfirst/aytac/rerun_env/recordings/local
+   PY=${IMV_DATA:-$HOME/imv_data}/rerun_env/venv/bin/python
+   OUT=${IMV_DATA:-$HOME/imv_data}/rerun_env/recordings/local
+   $PY -m perception.object_map.query "$OUT"
    ```
 
-4. Run the full job on the cluster: tests, 5 seeds, the study of the confirm rule, figures.
+4. Run the full job on a Slurm cluster: tests, 5 seeds, the study of the confirm rule, figures.
 
    ```bash
-   cd repository root
-   sbatch slurms/object_map_rerun.sh
+   tools/submit.sh slurms/object_map_rerun.sh
    ```
+
+   Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/object_map_rerun.sh`.
 
 5. Look at the recordings. Section 9 gives the commands.
 
-Output of step 2 (measured on `max-wng018` and on `max-wng012`, two nodes of interactive jobs):
+Output of step 2 (measured on GPU node 1 and on GPU node 2):
 `seed=0, frames=120, megabytes=4.7, tracks_total=13, detections=708, confirmed_at_end=7, precision_all_frames=0.9761, recall_all_frames=0.9544`.
 
 ---
 
 ## 5. The Lesson In Five Stages
 
-Each stage has the same parts: plain words, an analogy, do, observe, a question, a gap check.
+Each stage has the same parts: an explanation, an analogy, do, observe, a question, a gap check.
 
 ### 5.1 Stage 1: the world and the camera
 
-**Plain words.** The simulator holds the truth: 8 objects of 3 classes on a table.
+The simulator holds the truth: 8 objects of 3 classes on a table.
 A camera flies around the table and looks at a point that moves.
 For each pixel one ray gives two numbers: the distance to the first surface, and the id of the object.
 
@@ -253,8 +252,7 @@ For each pixel one ray gives two numbers: the distance to the first surface, and
 **Do.** Print what the camera sees in each frame.
 
 ```bash
-cd repository root
-PY=/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python
+PY=${IMV_DATA:-$HOME/imv_data}/rerun_env/venv/bin/python
 $PY -c "
 from perception.object_map.scene import Scene
 scene = Scene()
@@ -283,7 +281,7 @@ A real scene has objects that fall, roll and lean. This lab has none of that.
 
 ### 5.2 Stage 2: what the robot saw
 
-**Plain words.** The detector takes the perfect object ids of the simulator and makes them worse on purpose.
+The detector takes the perfect object ids of the simulator and makes them worse on purpose.
 It puts a box around the visible 3D points of each object. Then it adds noise, drops objects, invents objects and mixes classes.
 
 **Analogy.** A witness who saw a scene for one tenth of a second. He is mostly right. Sometimes he invents a person.
@@ -300,8 +298,7 @@ It puts a box around the visible 3D points of each object. Then it adds noise, d
 **Do.** Count the errors of 120 frames.
 
 ```bash
-cd repository root
-PY=/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python
+PY=${IMV_DATA:-$HOME/imv_data}/rerun_env/venv/bin/python
 $PY -c "
 from perception.object_map.scene import Scene
 from perception.object_map.detector import Detector
@@ -331,7 +328,7 @@ The ghosts here have a short life. A real false positive can stay as long as its
 
 ### 5.3 Stage 3: what the robot believes
 
-**Plain words.** The map is a list of tracks. Each frame runs five steps ([`tracker.py:205`](tracker.py)).
+The map is a list of tracks. Each frame runs five steps ([`tracker.py:205`](tracker.py)).
 
 ```mermaid
 flowchart TD
@@ -372,9 +369,8 @@ Three sightings give an ink entry. He strikes a name only when he looks into the
 **Do.** Change M of the confirm rule and compare. M = 1 means: trust each detection.
 
 ```bash
-cd repository root
-PY=/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python
-OUT=/data/dust/group/it/crystalsfirst/aytac/rerun_env/recordings/local
+PY=${IMV_DATA:-$HOME/imv_data}/rerun_env/venv/bin/python
+OUT=${IMV_DATA:-$HOME/imv_data}/rerun_env/recordings/local
 $PY -m perception.object_map.run --seed 0 --out $OUT
 $PY -m perception.object_map.run --seed 0 --confirm-hits 1 --confirm-window 3 --name seed0_m1 --out $OUT
 $PY -m perception.object_map.compare $OUT/object_map_seed0.rrd $OUT/object_map_seed0_m1.rrd \
@@ -413,7 +409,7 @@ The test `test_a_confirmed_object_out_of_view_stays_in_the_map` checks it.
 
 ### 5.4 Stage 4: show it in Rerun
 
-**Plain words.** Rerun stores what you log under entity paths, on timelines. The Viewer shows the newest value at the time cursor.
+Rerun stores what you log under entity paths, on timelines. The Viewer shows the newest value at the time cursor.
 The lab logs each kind of knowledge to its own tree. Thus you can switch each one on and off.
 
 **Analogy.** Three transparent sheets on one map. One sheet holds the sightings, one the beliefs, one the truth.
@@ -460,7 +456,7 @@ No person looked at it in a browser with a display: section 9.5 gives the steps 
 
 ### 5.5 Stage 5: ask the recording
 
-**Plain words.** The file is a small database. Each component of each entity is a column. Each frame is a row.
+The file is a small database. Each component of each entity is a column. Each frame is a row.
 [`query.py`](query.py) reads the columns and computes the evaluation. It does not import the simulator or the tracker.
 
 **Analogy.** A flight recorder. After the flight you do not ask the pilot. You read the box.
@@ -505,7 +501,7 @@ For large files use the lazy store `RrdReader(path).store()` or a catalog server
 
 ## 6. Measured Results
 
-Slurm job 26014509, 2026-11-28, node `max-wn151`, 1 min 37 s for tests, 20 runs and the evaluation.
+Slurm job 26014509, 2026-11-28, a CPU node, 1 min 37 s for tests, 20 runs and the evaluation.
 All numbers below come from the files, through [`query.py`](query.py). JSON: [`figures/object_map_eval.json`](figures/object_map_eval.json).
 
 | Seed | Detections | Tracks | Ghost tracks (confirmed) | Precision | Recall | Position error | Precision, last frame |
@@ -638,14 +634,14 @@ Two runs gave 1,434 and 1,384 chunks: the default flush follows the wall clock.
 
 ## 9. View The Recordings From A Laptop
 
-The Slurm job writes to `/data/dust/group/it/crystalsfirst/aytac/rerun_env/recordings/`, into a folder with the job ID as its name.
+The Slurm job writes to `$IMV_DATA/rerun_env/recordings/`, into a folder with the job ID as its name.
 The Viewer must be 0.44.0 or newer: a file from SDK 0.44.0 has no guarantee in an older Viewer.
 Source: [`rrd-format.md:296-297`](../../third_party/rerun/docs/content/logging-and-ingestion/chunks-and-rrd/rrd-format.md).
 
 ```mermaid
 flowchart LR
     B["Browser on the laptop<br/>http://127.0.0.1:PORT"] --> T["Tunnel<br/>ssh -N -L PORT:localhost:PORT"]
-    T --> J["Jump host<br/>max-display.desy.de"]
+    T --> J["Jump host<br/>a login node"]
     J --> N["Server node<br/>sshd, only with your job"]
     N --> S["Server on 127.0.0.1:PORT<br/>way A or way B"]
 ```
@@ -667,39 +663,39 @@ State of the proof on 2026-11-28:
 |---|---|---|
 | The servers answer | Verified with `curl` on the cluster. | 9.1, 9.2 |
 | A browser engine draws the recording | Verified on the cluster: headless Chrome 155 and Firefox 159, for way A and way B. | 9.3 |
-| The tunnel carries the page and the data | Verified between two cluster nodes: direct, and through `max-display.desy.de`. | 9.4 |
-| Your laptop | Not tested. We have no laptop in this session. | 9.5 |
+| The tunnel carries the page and the data | Verified between two cluster nodes: direct, and through a login node. | 9.4 |
+| Your laptop | Not tested. We had no laptop for these tests. | 9.5 |
 
 ### 9.1 Way A: the file page of this repository (one port)
 
 [`tools/serve_recordings.py`](../../tools/serve_recordings.py) serves a page with a list of the `.rrd` files and the Rerun web Viewer.
 It takes the Viewer version from the python that runs it ([`serve_recordings.py:35-37`](../../tools/serve_recordings.py)). Thus use the python of the Rerun venv.
 
-1. On the cluster, start the server on the node where your shell runs.
+1. On the cluster, start the server on the node where your shell runs. Run the command from the repository root.
 
    ```bash
-   cd repository root
-   /data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python tools/serve_recordings.py \
-       /data/dust/group/it/crystalsfirst/aytac/rerun_env/recordings/26014509 --port 9100
+   DATA=${IMV_DATA:-$HOME/imv_data}
+   "$DATA/rerun_env/venv/bin/python" tools/serve_recordings.py \
+       "$DATA/rerun_env/recordings/26014509" --port 9100
    ```
 
-2. On the laptop, open the tunnel. Set `NODE` to the name that `hostname -f` prints on the node.
-   The value below is the node of our interactive job. `JUMP` is a login host.
-   DESY documents that the outside can reach it (9.4). We did not test that.
+2. On the laptop, open the tunnel. Set `CLUSTER_USER` to your user name on the cluster.
+   Set `NODE` to the name that `hostname -f` prints on the node. Set `JUMP` to a login node that your laptop can reach.
+   The values below are examples. We did not test a login from outside the cluster network (9.4).
 
    ```bash
-   DESY_USER=oezkanay
-   NODE=max-wng012.desy.de
-   JUMP=max-display.desy.de
-   ssh -N -o ExitOnForwardFailure=yes -L 9100:localhost:9100 -J "$DESY_USER@$JUMP" "$DESY_USER@$NODE"
+   CLUSTER_USER=alice
+   NODE=gpu-node-1.example.org
+   JUMP=login.example.org
+   ssh -N -o ExitOnForwardFailure=yes -L 9100:localhost:9100 -J "$CLUSTER_USER@$JUMP" "$CLUSTER_USER@$NODE"
    ```
 
 3. On the laptop, open `http://127.0.0.1:9100/?rrd=object_map_seed0.rrd` in a browser.
 4. Stop the tunnel with Ctrl+C.
 5. Stop the server with Ctrl+C.
 
-We ran the server on `max-wng012` for 30 s. Each check ran on that node, with `curl` if the row names a URL.
-An earlier run on `max-wng018` gave the same status codes and the same sizes.
+We ran the server on GPU node 1 for 30 s. Each check ran on that node, with `curl` if the row names a URL.
+An earlier run on GPU node 2 gave the same status codes and the same sizes.
 
 | Check on the cluster | Result |
 |---|---|
@@ -716,26 +712,27 @@ The first start loads the Viewer package (74 MB of Wasm) from `registry.npmjs.or
 The server binds `127.0.0.1` ([`serve_recordings.py:128`](../../tools/serve_recordings.py)).
 The tunnel of step 2 ends on the server node itself. Thus `127.0.0.1` is enough, and no other node can reach the server.
 The repository has a second pattern: `--bind 0.0.0.0`, and a tunnel that ends on the login node.
-Pattern: [`slurms/isaac_lime_view.sh:62-66`](../../slurms/isaac_lime_view.sh). We did not run that pattern.
+Pattern: [`slurms/isaac_lime_view.sh:65-69`](../../slurms/isaac_lime_view.sh). We did not run that pattern.
 
 ### 9.2 Way B: `rerun --serve-web` (two ports)
 
 1. On the cluster, serve one file.
 
    ```bash
-   /data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/rerun --serve-web --bind 127.0.0.1 \
+   DATA=${IMV_DATA:-$HOME/imv_data}
+   "$DATA/rerun_env/venv/bin/rerun" --serve-web --bind 127.0.0.1 \
        --web-viewer-port 9190 --port 9877 \
-       /data/dust/group/it/crystalsfirst/aytac/rerun_env/recordings/26014509/object_map_seed0.rrd
+       "$DATA/rerun_env/recordings/26014509/object_map_seed0.rrd"
    ```
 
-2. On the laptop, open the tunnel for the web port and for the data port.
+2. On the laptop, open the tunnel for the web port and for the data port. Set the three variables as in 9.1 step 2.
 
    ```bash
-   DESY_USER=oezkanay
-   NODE=max-wng012.desy.de
-   JUMP=max-display.desy.de
+   CLUSTER_USER=alice
+   NODE=gpu-node-1.example.org
+   JUMP=login.example.org
    ssh -N -o ExitOnForwardFailure=yes -L 9190:localhost:9190 -L 9877:localhost:9877 \
-       -J "$DESY_USER@$JUMP" "$DESY_USER@$NODE"
+       -J "$CLUSTER_USER@$JUMP" "$CLUSTER_USER@$NODE"
    ```
 
 3. On the laptop, open `http://127.0.0.1:9190?url=rerun%2Bhttp%3A%2F%2Flocalhost%3A9877%2Fproxy`.
@@ -751,8 +748,8 @@ The rule for the ports of way B (measured in 9.4):
 | Must the laptop forward the two ports? | Yes. With the web port alone the page shows the welcome screen and no recording. |
 | Can the laptop use other port numbers? | Yes. Then put the laptop port of the data in `url`, and the laptop port of the page in the address. |
 
-We ran the command of step 1 on `max-wng012` for 25 s. Each check ran on that node.
-An earlier run on `max-wng018` gave the same listeners, the same sizes and the same URL.
+We ran the command of step 1 on GPU node 1 for 25 s. Each check ran on that node.
+An earlier run on GPU node 2 gave the same listeners, the same sizes and the same URL.
 
 | Check on the cluster | Result |
 |---|---|
@@ -765,7 +762,7 @@ An earlier run on `max-wng018` gave the same listeners, the same sizes and the s
 | `ss -ltn` after the stop | No listener on the two ports. |
 
 The browser test of 9.3 shows that the data arrives. The Viewer in the browser reported the recording with frames 0 to 119.
-Without `--bind` the default is `0.0.0.0`: all interfaces. A run without `--bind` on `max-wng018` listened on `0.0.0.0`.
+Without `--bind` the default is `0.0.0.0`: all interfaces. A run without `--bind` on GPU node 2 listened on `0.0.0.0`.
 `venv/bin/rerun` is a Python script. It starts the real program as a child process.
 Ctrl+C sends an interrupt to the process group. That stops the two processes (measured with `kill -INT` to the group).
 A `kill` of the script alone leaves the child, and the child keeps the two ports (measured).
@@ -777,41 +774,39 @@ The check drives a real browser engine with no display. It needs its own venv, b
 
 | Item | Value |
 |---|---|
-| Venv of the check | `/data/dust/group/it/crystalsfirst/aytac/web_viewer_check/venv`: Python 3.12, `playwright` 1.65.2, `pillow`, `numpy`. |
-| Chrome | Chrome for Testing 155.0.8059.39, headless shell: `~/.local/share/iris/chrome`, the browser of the iris skill. |
-| Firefox | Firefox 159.0, the build of Playwright: `/data/dust/group/it/crystalsfirst/aytac/web_viewer_check/browsers`. |
-| Nodes | `max-wng012` (one Tesla V100, driver 580.178.04) and `max-wng018` (one Tesla V100). |
+| Venv of the check | `$IMV_DATA/web_viewer_check/venv`: Python 3.12, `playwright` 1.65.2, `pillow`, `numpy`. |
+| Chrome | Chrome for Testing 155.0.8059.39, headless shell: `~/.local/share/iris/chrome`, the browser of the iris screenshot tool. |
+| Firefox | Firefox 159.0, the build of Playwright: `$IMV_DATA/web_viewer_check/browsers`. |
+| Nodes | GPU node 1 (one Tesla V100, driver 580.178.04) and GPU node 2 (one Tesla V100). |
 
 Make the venv one time.
 
 1. Make the venv.
 
    ```bash
-   source /etc/profile.d/modules.sh && module load maxwell pixi
-   pixi exec uv venv --python 3.12 /data/dust/group/it/crystalsfirst/aytac/web_viewer_check/venv
+   CHECK=${IMV_DATA:-$HOME/imv_data}/web_viewer_check
+   pixi exec uv venv --python 3.12 "$CHECK/venv"
    ```
 
 2. Install the packages.
 
    ```bash
-   source /etc/profile.d/modules.sh && module load maxwell pixi
-   pixi exec uv pip install --python /data/dust/group/it/crystalsfirst/aytac/web_viewer_check/venv/bin/python \
-       playwright pillow numpy pytest
+   CHECK=${IMV_DATA:-$HOME/imv_data}/web_viewer_check
+   pixi exec uv pip install --python "$CHECK/venv/bin/python" playwright pillow numpy pytest
    ```
 
-3. Load the Firefox of Playwright into the group folder.
+3. Load the Firefox of Playwright into the data folder.
 
    ```bash
-   PLAYWRIGHT_BROWSERS_PATH=/data/dust/group/it/crystalsfirst/aytac/web_viewer_check/browsers \
-       /data/dust/group/it/crystalsfirst/aytac/web_viewer_check/venv/bin/python -m playwright install firefox
+   CHECK=${IMV_DATA:-$HOME/imv_data}/web_viewer_check
+   PLAYWRIGHT_BROWSERS_PATH=$CHECK/browsers "$CHECK/venv/bin/python" -m playwright install firefox
    ```
 
-Run the check. Each command starts its server on `127.0.0.1`, and stops it at the end.
+Run the check from the repository root. Each command starts its server on `127.0.0.1`, and stops it at the end.
 
 ```bash
-cd repository root
-PYW=/data/dust/group/it/crystalsfirst/aytac/web_viewer_check/venv/bin/python
-REC=/data/dust/group/it/crystalsfirst/aytac/rerun_env/recordings/26014509/object_map_seed0.rrd
+PYW=${IMV_DATA:-$HOME/imv_data}/web_viewer_check/venv/bin/python
+REC=${IMV_DATA:-$HOME/imv_data}/rerun_env/recordings/26014509/object_map_seed0.rrd
 $PYW -m perception.object_map.check_web_viewer probe --flags egl
 $PYW -m perception.object_map.check_web_viewer way-a "$REC" --flags software
 $PYW -m perception.object_map.check_web_viewer way-b "$REC" --flags egl
@@ -819,9 +814,9 @@ xvfb-run -a $PYW -m perception.object_map.check_web_viewer way-b "$REC" --browse
 ```
 
 **What the browser gives to a page.** The command `probe` makes a `webgl2` context and reads the renderer string.
-Measured on `max-wng012`. A bare `chrome --headless --no-sandbox --dump-dom` command gave the same strings for the four Chrome rows.
+Measured on GPU node 1. A bare `chrome --headless --no-sandbox --dump-dom` command gave the same strings for the four Chrome rows.
 Playwright adds its own default flags. Thus the bare command is the proof for the row "no flag".
-Job 26016921 gave the same strings for `none` and `egl` on `max-wng018`.
+Job 26016921 gave the same strings for `none` and `egl` on GPU node 2.
 
 | Browser | Flags or settings | Renderer string of WebGL2 | WebGPU |
 |---|---|---|---|
@@ -854,7 +849,7 @@ Check 7 has two parts. Part one: the two pictures correlate on a gray grid of 36
 Part two uses four lab colors: box blue, ball orange, can aqua, confirmed green.
 Each color fills a third of its native area or more.
 
-**Results.** Each row is one run on `max-wng012`. Each run passed 7 of 7 checks.
+**Results.** Each row is one run on GPU node 1. Each run passed 7 of 7 checks.
 "Similarity" is the correlation of check 7. "Time" is the time from the page load to the complete data.
 
 | Way | Browser | Graphics | Backend of the Viewer | Time | Similarity | Console errors |
@@ -872,7 +867,7 @@ Each color fills a third of its native area or more.
 | B | Firefox 159, `xvfb-run` | V100 | WebGL2 | 6.3 s | 1.000 | 3 |
 | B | Firefox 159, `xvfb-run`, Mesa | llvmpipe | WebGL2 | 9.3 s | 1.000 | 3 |
 
-Job 26016921 ran the check on `max-wng018` too: way A with `none` and way B with `egl`. Each passed 7 of 7.
+Job 26016921 ran the check on GPU node 2 too: way A with `none` and way B with `egl`. Each passed 7 of 7.
 
 | Fact of the runs | Value |
 |---|---|
@@ -888,14 +883,15 @@ Job 26016921 ran the check on `max-wng018` too: way A with `none` and way B with
 
 ![Way A in headless Chrome: the page of this repository with the web Viewer at frame 88](figures/07_web_viewer_way_a_frame088.png)
 
-Figure: way A at frame 88 of seed 0. Chrome 155 with SwiftShader on `max-wng012`. The server ran on `max-wn162`.
+Figure: way A at frame 88 of seed 0. Chrome 155 with SwiftShader on GPU node 1. The server ran on server node 1 (9.4).
 The page came through the tunnel with the jump host (9.4). Left: the file list of the page. Right: the web Viewer.
+We removed the folder path below the page title from the picture.
 The Viewer shows the same objects as the native picture of section 1: the table, the labeled objects, "ghost #12".
 The orange text "Software rasterizer" is the warning of the Viewer. The lower quarter of the page is empty: see the table below.
 
 ![Way B in headless Chrome: the page of the rerun program at frame 88](figures/08_web_viewer_way_b_frame088.png)
 
-Figure: way B at frame 88 of seed 0. Chrome 155 with the V100 through EGL on `max-wng012`, server on `max-wn162`, direct tunnel.
+Figure: way B at frame 88 of seed 0. Chrome 155 with the V100 through EGL on GPU node 1, server on server node 1, direct tunnel.
 The picture equals the native picture of section 1, but for the top bar. The camera view shows the same 7 detections with the same scores.
 
 What we found on the way:
@@ -908,8 +904,8 @@ What we found on the way:
 | Firefox with no display has no WebGL. | Default: `AllowWebgl2:false restricts context creation on this system`. |
 | The same with `webgl.force-enabled` | `tryNativeGL ()`, then `Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)`. |
 | Playwright cannot start `/usr/bin/firefox`. | `BrowserType.launch: Failed to launch the browser process.` It needs its own Firefox build. |
-| The earlier error "webgl2 not available" did not occur again. | An earlier session reported it for `max-wng018`. On 2026-11-28 the same Chrome drew the Viewer there, with no flag. |
-| The iris skill draws way A too. | `iris URL -o FILE.png --wait 20000 --scale 1` gave a picture of the Viewer with the recording, on the two nodes. |
+| The earlier error "webgl2 not available" did not occur again. | An earlier session reported it for GPU node 2. On 2026-11-28 the same Chrome drew the Viewer there, with no flag. |
+| The iris screenshot tool draws way A too. | `iris URL -o FILE.png --wait 20000 --scale 1` gave a picture of the Viewer with the recording, on the two nodes. |
 | A paused Viewer answers a request only after an event. | The check moves the mouse on the top bar. Events from `dispatchEvent` did not help. |
 | Way A keeps the `WebViewer` object inside a module. | The check adds one statement to `viewer/index.js` in the browser. It stores the object. No file changes. |
 
@@ -919,18 +915,20 @@ A laptop is not in the cluster. Thus the test uses a second node as the browser 
 
 | Role | Host | What ran there |
 |---|---|---|
-| Server node | `max-wn162` (job 26016728) and `max-wn046` (job 26017042). Partition `maxcpu`, no GPU. | [`serve_job.sh`](serve_job.sh): way A and way B on `127.0.0.1`, for a fixed time. |
-| Browser host | `max-wng012`, our interactive job | The tunnel (`ssh -N -L`) and the check with `--attach`, through `127.0.0.1`. |
-| Jump host | `max-display.desy.de` (it answered as `max-display007`) | Only the SSH hop of tests 3 and 4. |
+| Server node | Server node 1 (job 26016728) and server node 2 (job 26017042). CPU nodes, no GPU. | [`serve_job.sh`](serve_job.sh): way A and way B on `127.0.0.1`, for a fixed time. |
+| Browser host | GPU node 1, our interactive job | The tunnel (`ssh -N -L`) and the check with `--attach`, through `127.0.0.1`. |
+| Jump host | A login node of the cluster | Only the SSH hop of tests 3 and 4. |
+
+The commands below use example names for these hosts.
+`server-node-1.example.org` and `server-node-2.example.org` are the server nodes. `login.example.org` is the jump host.
 
 The server job, from the repository root:
 
 ```bash
-cd repository root
-sbatch perception/object_map/serve_job.sh
+tools/submit.sh perception/object_map/serve_job.sh
 ```
 
-The job prints the node name and the tunnel command to `logs/object_map_view_JOBID.out`.
+The job prints the node name and the tunnel command to its log: `object_map_view_JOBID.out` in `$IMV_LOGS` (default `logs/`).
 Job 26016728 ran for 480 s, with an earlier stop code of the script. It ended by itself: COMPLETED, exit 0, 8 min 3 s.
 Job 26017042 ran for 170 s (`--export=ALL,SECONDS_UP=170`), with the final stop code.
 It ended by itself too: COMPLETED, exit 0, 2 min 53 s.
@@ -938,12 +936,12 @@ The last line of each log: "Listeners left on the three ports: 0".
 
 | No. | Test | Command on the browser host | Result |
 |---:|---|---|---|
-| 1 | No tunnel | `curl http://max-wn162.desy.de:9100/`, and the same for 9190 and 9877 | `Connection refused` for each port: the servers listen on `127.0.0.1` only. |
-| 2 | Direct tunnel, the same ports | `ssh -N -L 9100:localhost:9100 -L 9190:localhost:9190 -L 9877:localhost:9877 max-wn162.desy.de` | Way A: 7 of 7. Way B: 7 of 7. Chrome with `egl`. |
-| 3 | Tunnel through the jump host, other ports | `ssh -N -L 19100:localhost:9100 -L 19190:localhost:9190 -L 19877:localhost:9877 -J max-display.desy.de max-wn162.desy.de` | Way A: 7 of 7. Way B: 7 of 7. Chrome with `software`. |
-| 4 | Tunnel through the jump host, the same ports: the laptop commands of 9.1 and 9.2 in one | `ssh -N -L 9100:localhost:9100 -L 9190:localhost:9190 -L 9877:localhost:9877 -J max-display.desy.de max-wn046.desy.de` | Way A: 7 of 7. Way B: 7 of 7. Chrome with `egl`. |
-| 5 | Way B with the web port alone | `ssh -N -L 29190:localhost:9190 max-wn162.desy.de` | The page: HTTP 200. The check: 2 of 7. No recording. |
-| 6 | One host, second ports | The command of test 3 with no `-J`, from `max-wng012` to `max-wng012` | Way A: 7 of 7. Way B: 7 of 7. |
+| 1 | No tunnel | `curl http://server-node-1.example.org:9100/`, and the same for 9190 and 9877 | `Connection refused` for each port: the servers listen on `127.0.0.1` only. |
+| 2 | Direct tunnel, the same ports | `ssh -N -L 9100:localhost:9100 -L 9190:localhost:9190 -L 9877:localhost:9877 server-node-1.example.org` | Way A: 7 of 7. Way B: 7 of 7. Chrome with `egl`. |
+| 3 | Tunnel through the jump host, other ports | `ssh -N -L 19100:localhost:9100 -L 19190:localhost:9190 -L 19877:localhost:9877 -J login.example.org server-node-1.example.org` | Way A: 7 of 7. Way B: 7 of 7. Chrome with `software`. |
+| 4 | Tunnel through the jump host, the same ports: the laptop commands of 9.1 and 9.2 in one | `ssh -N -L 9100:localhost:9100 -L 9190:localhost:9190 -L 9877:localhost:9877 -J login.example.org server-node-2.example.org` | Way A: 7 of 7. Way B: 7 of 7. Chrome with `egl`. |
+| 5 | Way B with the web port alone | `ssh -N -L 29190:localhost:9190 server-node-1.example.org` | The page: HTTP 200. The check: 2 of 7. No recording. |
+| 6 | One host, second ports | The command of test 3 with no `-J`, from GPU node 1 to GPU node 1 | Way A: 7 of 7. Way B: 7 of 7. |
 
 Each `ssh` command of the tests had three more options. They change no path.
 The options: `-o BatchMode=yes -o ExitOnForwardFailure=yes -o StrictHostKeyChecking=accept-new`.
@@ -952,30 +950,22 @@ The browser of test 5 logged: `http://localhost:29877/rerun.sdk_comms.v1alpha1.M
 The Viewer of test 5 logged: `Data source failed: js api error: TypeError: Failed to fetch`. It showed the welcome screen.
 After each test `ss -ltn` showed no listener on the ports of the tunnel.
 
-Which SSH hop the cluster allows (measured from `max-wng012`, with a Kerberos ticket and no password):
+Which SSH hop the cluster allows (measured from GPU node 1, with a Kerberos ticket and no password):
 
-| From `max-wng012` to | Result |
+| From GPU node 1 to | Result |
 |---|---|
-| `max-display.desy.de` | Login. The host answered as `max-display007.desy.de`. |
-| `max-wgs.desy.de` | Login. The host answered as `max-wgse002.desy.de`. |
-| `max-wn162` while job 26016728 ran there | Login. |
-| `max-wn162` after the job | `Access denied: user oezkanay (uid=70140) has no active jobs on this node.` |
-| `max-cdcs001`, a node with no job of ours | The same "Access denied" line. |
-
-What DESY documents (read on 2026-11-28, not tested by us from the outside):
-
-| Statement | Source |
-|---|---|
-| The display nodes, for example `max-display.desy.de`, are "fully accessible from the outside world". | <https://docs.desy.de/maxwell/documentation/interactive_login/> |
-| `max-wgs.desy.de` is reachable "only from within the DESY network". From outside: a tunnel through `bastion.desy.de` or `max-display.desy.de`. | The same page. |
-| "while you have a job running on a node, you can ssh into that node". | <https://docs.desy.de/maxwell/documentation/jobs/faq/> |
+| The jump host | Login. |
+| A second login node | Login. |
+| Server node 1 while job 26016728 ran there | Login. |
+| Server node 1 after the job | `Access denied: user ... has no active jobs on this node.` |
+| A node with no job of ours | The same "Access denied" line. |
 
 What the tunnel test does not cover:
 
 | Not covered | Why it can differ on the laptop |
 |---|---|
 | The login from the laptop | The cluster nodes used a Kerberos ticket. From a laptop, each hop asks for a login. |
-| The network outside DESY | The tunnel ran inside the cluster network. |
+| The network outside the cluster | The tunnel ran inside the cluster network. |
 | A browser with a display and the GPU of the laptop | The check ran headless, on SwiftShader, llvmpipe or a V100. |
 | The mouse and the keys | The check set the time by program. No test moved the 3D view or clicked an object. |
 | Safari | The cluster has Chrome and Firefox only. |
@@ -999,7 +989,7 @@ If a step fails:
 
 | What you see | Cause | Fix |
 |---|---|---|
-| `Access denied: user ... has no active jobs on this node.` | No job of yours runs on `NODE`. | Start a job there. Or run `sbatch perception/object_map/serve_job.sh` and use its node. |
+| `Access denied: user ... has no active jobs on this node.` | No job of yours runs on `NODE`. | Start a job there. Or run `tools/submit.sh perception/object_map/serve_job.sh` and use its node. |
 | `bind [127.0.0.1]:9100: Address already in use`, then `Could not request local forwarding.` (measured) | A program on the laptop uses the port. | Use another laptop port: `-L 19100:localhost:9100`. Open `http://127.0.0.1:19100/`. |
 | Way B shows "The data layer for physical AI" and no recording. | The tunnel does not forward the data port, or `url` names another port. | Forward the two ports. Put the laptop port of the data in `url` (9.2). |
 | The browser cannot connect to `127.0.0.1`. | The tunnel or the server does not run. | Do steps 1 and 2 again. |
@@ -1025,21 +1015,21 @@ Put that name into `NODE` of the tunnel command of 9.1 or 9.2.
 
 | Check | Command | Result on 2026-11-28 |
 |---|---|---|
-| Tests | `$PY -m pytest -q perception/object_map` | 51 passed in 8 s to 12 s on `max-wng012`. 37 tests are of the lab, 14 of the check. |
-| Tests on other nodes | The same command, before the check was there | 37 passed: in 9 s on `max-wng018`, in 5 s on `max-wn151`. |
-| Full job | `sbatch slurms/object_map_rerun.sh` | Job 26014509: COMPLETED, exit 0, 1 min 37 s. |
+| Tests | `$PY -m pytest -q perception/object_map` | 51 passed in 8 s to 12 s on GPU node 1. 37 tests are of the lab, 14 of the check. |
+| Tests on other nodes | The same command, before the check was there | 37 passed: in 9 s on GPU node 2, in 5 s on a CPU node. |
+| Full job | `tools/submit.sh slurms/object_map_rerun.sh` | Job 26014509: COMPLETED, exit 0, 1 min 37 s. |
 | Earlier job | The same script with an earlier layout | Job 26014413: COMPLETED, exit 0. The same evaluation numbers. |
 | Files | `rerun rrd verify` in the job | "6 files verified without error." |
-| Same numbers on two node types | Run seeds 0 to 4 on `max-wng012`. Compare with the log of the job. | Equal for seeds 0 to 4: each run line and each query line. |
+| Same numbers on two node types | Run seeds 0 to 4 on GPU node 1. Compare with the log of the job. | Equal for seeds 0 to 4: each run line and each query line. |
 | Logger against query | Test `test_the_numbers_of_the_query_equal_the_numbers_of_the_run` | Counts equal. Position error equal to 0.001 mm. |
 | Layout | [`screenshot.py`](screenshot.py) with the headless Viewer | 11 views, each with 0 reports of a problem. |
 | Web server | `curl`, sections 9.1 and 9.2 | Page, Wasm and `.rrd` files served. Viewer package 0.44.0. |
-| Web Viewer in a browser engine | [`check_web_viewer.py`](check_web_viewer.py), section 9.3 | 12 runs on `max-wng012`, 2 runs on `max-wng018`: each passed 7 of 7 checks. |
+| Web Viewer in a browser engine | [`check_web_viewer.py`](check_web_viewer.py), section 9.3 | 12 runs on GPU node 1, 2 runs on GPU node 2: each passed 7 of 7 checks. |
 | Browser engines of these runs | The same | Chrome 155: SwiftShader, V100 through EGL, V100 through Vulkan (WebGPU). Firefox 159: V100, llvmpipe. |
 | Picture against the native Viewer | Check 7, and the window of way B | View "Map": correlation 0.925 (way A) and 1.000 (way B). Window of way B: 0.997. |
-| Tunnel | [`serve_job.sh`](serve_job.sh) on a second node, section 9.4 | Jobs 26016728 and 26017042. Direct and through `max-display.desy.de`: way A and way B passed 7 of 7. |
+| Tunnel | [`serve_job.sh`](serve_job.sh) on a second node, section 9.4 | Jobs 26016728 and 26017042. Direct and through a login node: way A and way B passed 7 of 7. |
 | Way B with one port | Section 9.4, test 5 | The page loads. The Viewer shows no recording. The check passed 2 of 7. |
-| Listeners at the end | `ss -ltn` on `max-wng012`; the last log line of each server job | No listener on 9100, 9190, 9877 and the tunnel ports. |
+| Listeners at the end | `ss -ltn` on GPU node 1; the last log line of each server job | No listener on 9100, 9190, 9877 and the tunnel ports. |
 
 The 37 tests of the lab cover five areas. Filter, gate and association: 8 tests. Track management: 8 tests. Scene and detector: 9 tests.
 Evaluation: 1 test. Recording, query, comparison and the regression numbers of seed 0: 11 tests.
@@ -1050,13 +1040,13 @@ What did not run, or did not work:
 
 | Item | State |
 |---|---|
-| A browser with a display, on a laptop | Not run. We have no laptop in this session. Section 9.5 gives the steps and the expected results. |
-| SSH from outside the DESY network | Not run. The tunnel tests ran inside the cluster network, with a Kerberos ticket. |
+| A browser with a display, on a laptop | Not run. We had no laptop for these tests. Section 9.5 gives the steps and the expected results. |
+| SSH from outside the cluster network | Not run. The tunnel tests ran inside the cluster network, with a Kerberos ticket. |
 | Mouse and key input in the web Viewer | Not run. The check sets the time by program. |
 | Firefox with no display | Did not work: no WebGL context. With `xvfb-run -a` it works (section 9.3). |
-| The error "webgl2 not available" of an earlier session | It did not occur again. The same Chrome drew the Viewer on `max-wng018` and on `max-wng012`. |
+| The error "webgl2 not available" of an earlier session | It did not occur again. The same Chrome drew the Viewer on GPU node 2 and on GPU node 1. |
 | The page layout of way A | Fault found and fixed: the Viewer fills the page now (canvas 1620 x 1080). Section 9.3 has the cause and the change. |
-| `screenshot.py` on a node of the partition `maxcpu` | Not run. It ran on `max-wng018` with a V100 GPU. The API is experimental. |
+| `screenshot.py` on a CPU node | Not run. It ran on GPU node 2 with a V100 GPU. The API is experimental. |
 | Live streaming to a Viewer (`rr.serve_grpc`, `rr.connect_grpc`) | Not run. The lab writes files. |
 | The catalog server (`rerun server`) and the lazy store | Not run. |
 | A real detector on real images | Not part of the lab. The detector is a noise model on simulator data. |

@@ -4,12 +4,13 @@ The first group needs nothing but the standard library. The second group reads t
 openpi environment; pytest skips it where they are missing (for example in the default pixi environment).
 Run from the repository root:
   pixi run --frozen python -m pytest -q vla/tests/test_openpi_real_frames.py                                  # first group
-  /data/dust/group/it/crystalsfirst/aytac/openpi/venv/bin/python -m pytest -q -p no:cacheprovider vla/tests/test_openpi_real_frames.py
+  $IMV_DATA/openpi/venv/bin/python -m pytest -q -p no:cacheprovider vla/tests/test_openpi_real_frames.py
 """
 
 import importlib.util
 import io
 import json
+import os
 import shutil
 import subprocess
 import tarfile
@@ -19,7 +20,7 @@ import numpy as np
 import pytest
 
 VLA = Path(__file__).resolve().parents[1]
-SAMPLE = Path("/data/dust/group/it/crystalsfirst/aytac/openpi/droid_sample")
+SAMPLE = Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "openpi" / "droid_sample"
 
 
 def load_tool(name: str):

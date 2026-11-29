@@ -18,9 +18,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from hw3.dataset import Normalizer
-from hw3.model import build_policy
-from hw3.sim_env import CUBE_COLORS, SO100MulticubeSimEnv, SO100SimEnv
+from so100_imitation.dataset import Normalizer
+from so100_imitation.model import build_policy
+from so100_imitation.sim_env import CUBE_COLORS, SO100MulticubeSimEnv, SO100SimEnv
 
 # ── quaternion / euler helpers (wxyz convention) ──────────────────────────────
 

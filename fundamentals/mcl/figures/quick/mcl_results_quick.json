@@ -1,6 +1,6 @@
 {
  "meta": {
-  "host": "max-wng018.desy.de",
+  "host": "node-43ef",
   "slurm_job": null,
   "workers": 6,
   "quick": true,

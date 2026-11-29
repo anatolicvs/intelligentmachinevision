@@ -56,47 +56,47 @@ flowchart LR
 
 ## Quickstart
 
-Run all commands from the repo root.
+Start each block in the repository root.
 
 1. Install the dependencies (source: `README.md`, "How to run").
 
 ```bash
-cd repository root/third_party/xsoma
+cd third_party/xsoma
 pip install -r requirements.txt
 ```
 
 2. Train on one GPU for 15 minutes (source: `README.md`, `train.py`).
 
 ```bash
-cd repository root/third_party/xsoma
+cd third_party/xsoma
 python train.py --log_dir runs/xsoma
 ```
 
 3. Train on several GPUs for 5 minutes (source: `README.md`).
 
 ```bash
-cd repository root/third_party/xsoma
+cd third_party/xsoma
 python train.py --layout AL --minutes 5 --log_dir runs/xsoma_4gpu
 ```
 
 4. Evaluate a run again (source: `README.md`, `xsoma/evaluate.py`).
 
 ```bash
-cd repository root/third_party/xsoma
+cd third_party/xsoma
 python -m xsoma.evaluate runs/xsoma
 ```
 
 5. Run the CPU task test (source: `README.md`).
 
 ```bash
-cd repository root/third_party/xsoma
+cd third_party/xsoma
 JAX_PLATFORMS=cpu python tests/test_task_holosoma.py
 ```
 
 6. Record a rollout of the last checkpoint (source: `README.md`, `tools/rollout.py`).
 
 ```bash
-cd repository root/third_party/xsoma
+cd third_party/xsoma
 python tools/rollout.py ckpt=$(ls runs/xsoma/ckpt/*.npz | tail -1)
 ```
 

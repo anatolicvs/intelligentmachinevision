@@ -1,6 +1,6 @@
 """Stage 1, the world: a table with known objects, a moving camera, depth and segmentation by ray casting.
 
-Plain words. The simulator knows where each object is. That is the TRUTH.
+The simulator knows where each object is. That is the TRUTH.
 A camera flies around the table. For each pixel one ray leaves the camera.
 The ray returns two numbers: the distance to the first surface, and the id of the object it hit.
 The distance image is the depth image. The id image is a perfect segmentation.

@@ -1,16 +1,17 @@
 """Draw one Rerun recording in the Rerun web Viewer with a headless browser and save a screenshot (ours).
 
-Plain words: a recording file can be valid and still show the wrong thing. This script starts
+A recording file can be valid and still show the wrong thing. This script starts
 `rerun --serve-web`, opens the page in headless Chrome, waits, and saves the browser window.
 It also opens the error list of the first view and saves a second picture. Look at both.
 
 Usage (from the repository root):
-  PYW=/data/dust/group/it/crystalsfirst/aytac/web_viewer_check/venv/bin/python     # venv with Playwright
-  REC=/data/dust/group/it/crystalsfirst/aytac/rp1/recordings
+  PYW=$IMV_DATA/web_viewer_check/venv/bin/python     # venv with Playwright
+  REC=$IMV_DATA/rp1/recordings
   $PYW integrations/rp1/check_recording_view.py $REC/rp1_24dof_walk.rrd \
       --shot integrations/rp1/figures/rp1_rerun_viewer.png --flags egl
 
-Needs: playwright (Python), the Chrome of the iris skill, and the `rerun` program of the RP1 venv.
+Needs: playwright (Python), a Chrome build (option --chrome, default ~/.local/share/iris/chrome),
+and the `rerun` program of the RP1 venv.
 Flags: `egl` on a node with a GPU, `software` on a node without one.
 The same method, with more checks, is in perception/object_map/check_web_viewer.py.
 """
@@ -26,8 +27,8 @@ import subprocess
 import time
 import urllib.parse
 
-GROUP_ROOT = pathlib.Path(os.environ.get("RP1_ROOT", "/data/dust/group/it/crystalsfirst/aytac/rp1"))
-RERUN = GROUP_ROOT / "venv" / "bin" / "rerun"
+RP1_ROOT = pathlib.Path(os.environ.get("RP1_ROOT", pathlib.Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "rp1"))
+RERUN = RP1_ROOT / "venv" / "bin" / "rerun"
 CHROME = pathlib.Path.home() / ".local/share/iris/chrome"
 FLAG_SETS = {
     "software": ["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist"],

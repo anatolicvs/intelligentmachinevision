@@ -1,6 +1,6 @@
 """Find the configuration fields that an older checkpoint export lacks, and print overrides for them (ours).
 
-Plain words: an exported checkpoint has a ``config.json`` that describes the model. The framework
+An exported checkpoint has a ``config.json`` that describes the model. The framework
 reads fields from it by name. A newer framework version reads fields that an older export does not
 have. Then the model start stops, for example with:
 

@@ -26,18 +26,18 @@ from zoneinfo import ZoneInfo
 import cv2
 import numpy as np
 import torch
-from hw3.dataset import Normalizer
-from hw3.eval_utils import (
+from so100_imitation.dataset import Normalizer
+from so100_imitation.eval_utils import (
     apply_action,
     check_cube_out_of_bounds,
     check_success,
     infer_action_chunk,
     load_checkpoint,
 )
-from hw3.sim_env import (
+from so100_imitation.sim_env import (
     SO100SimEnv,
 )
-from hw3.teleop_utils import (
+from so100_imitation.teleop_utils import (
     CAMERA_NAMES,
     DEFAULT_KEYMAP_PATH,
     ZarrEpisodeWriter,
@@ -328,7 +328,7 @@ def main():
         "--keymap",
         type=Path,
         default=None,
-        help="Path to keymap.json (default: hw3/keymap.json).",
+        help="Path to keymap.json (default: so100_imitation/keymap.json).",
     )
     parser.add_argument(
         "--headless",

@@ -1,7 +1,6 @@
 """Tests of the experiment launcher. Each test checks one rule of the lesson.
 
 Run (from the repository root):
-    source /etc/profile.d/modules.sh && module load maxwell pixi
     cd reinforcement_learning && pixi run --frozen python -m pytest experiments/tests -q
 CPU only. The DQN test trains 400 CartPole steps. All other tests train nothing.
 """
@@ -271,13 +270,25 @@ def test_local_backend_runs_every_experiment(tmp_path, monkeypatch):
     assert config["epochs"] == 3 and config["lr"] == 0.2 and config["seed"] == 1
 
 
-def test_sbatch_command_has_one_task_per_experiment():
-    cmd = run_utils.sbatch_command("/d/_grids/g.json", 9, num_cpu=2, sbatch_args="--time=01:00:00 -p maxcpu")
+def test_sbatch_command_has_one_task_per_experiment(monkeypatch):
+    monkeypatch.delenv("IMV_CPU_PARTITION", raising=False)
+    monkeypatch.delenv("IMV_LOGS", raising=False)
+    cmd = run_utils.sbatch_command("/d/_grids/g.json", 9, num_cpu=2, sbatch_args="--time=01:00:00 --mem 4G")
     assert cmd[:3] == ["sbatch", "--array=0-8", "--cpus-per-task=2"]
-    assert cmd[3:5] == ["--time=01:00:00", "-p"]
+    assert cmd[3:5] == ["--output=logs/%x_%A_%a.out", "--error=logs/%x_%A_%a.err"]   # no partition option
+    assert cmd[5:8] == ["--time=01:00:00", "--mem", "4G"]
     assert cmd[-2] == "--export=ALL,MANIFEST=/d/_grids/g.json"
     assert cmd[-1].endswith("slurms/rl_experiment_grid.sh") and Path(cmd[-1]).is_file()
     assert "--cpus-per-task" not in " ".join(run_utils.sbatch_command("m", 2, "auto"))
+
+
+def test_sbatch_command_takes_partition_and_log_folder_from_the_site_file(monkeypatch):
+    monkeypatch.setenv("IMV_CPU_PARTITION", "cpu")
+    monkeypatch.setenv("IMV_LOGS", "/data/example/logs")
+    cmd = run_utils.sbatch_command("m", 2, sbatch_args="--partition=other")
+    assert cmd[2:6] == ["--cpus-per-task=1", "--partition=cpu",
+                        "--output=/data/example/logs/%x_%A_%a.out", "--error=/data/example/logs/%x_%A_%a.err"]
+    assert cmd[6] == "--partition=other"                             # --sbatch_args comes later, thus it wins
 
 
 def test_num_cpu_auto():

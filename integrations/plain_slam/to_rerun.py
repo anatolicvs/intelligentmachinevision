@@ -2,9 +2,9 @@
 
 Run from the repository root with the python of the Rerun venv (rerun-sdk 0.44.0, no ROS):
 
-  /data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python -m integrations.plain_slam.to_rerun \
-      --runs /data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/runs/JOBID \
-      --out /data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/recordings/plain_slam_JOBID.rrd
+  $IMV_DATA/rerun_env/venv/bin/python -m integrations.plain_slam.to_rerun \
+      --runs $IMV_DATA/plain_slam_ws/runs/JOBID \
+      --out $IMV_DATA/plain_slam_ws/recordings/plain_slam_JOBID.rrd
 
 Entity tree (all in the world frame of the simulator, z up):
   world/scene/...           the true geometry (boxes, pillars)                         static

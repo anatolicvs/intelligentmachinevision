@@ -1,6 +1,6 @@
 """Lesson E: read the LIBERO episode files, put an error bar on each success rate, compare with the published numbers.
 
-Plain words. slurms/vla_libero_eval.sh writes one JSON line for each episode: success or failure. A success rate is
+slurms/vla_libero_eval.sh writes one JSON line for each episode: success or failure. A success rate is
 successes divided by trials. This tool counts, adds the 95 % Wilson interval, and asks one question for each task
 suite: is our rate distinguishable from the rate that openpi publishes? The statistics come from lesson A
 (vla/vla_lab/benchmark_stats.py); this file has no formula of its own.

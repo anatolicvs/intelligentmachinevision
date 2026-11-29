@@ -13,8 +13,8 @@ Transfers:
 Run locally on CPU twin (pixi):
     pixi run python isaac-sim/tutorials/04_rl_navigation_ppo_sac.py --algo ppo --compare-fusion --test
 
-Lift heavy training on Maxwell GPU cluster via Slurm:
-    sbatch --export=ALL,TASK=nav,ALGO=ppo,OBS_SOURCE=ekf_fused,ITERS=80 slurms/isaac_lime_rl.sh
+Lift heavy training on a Slurm GPU cluster:
+    tools/submit.sh --export=ALL,TASK=nav,ALGO=ppo,OBS_SOURCE=ekf_fused,ITERS=80 slurms/isaac_lime_rl.sh
 """
 
 from __future__ import annotations

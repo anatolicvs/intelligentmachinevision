@@ -23,6 +23,7 @@ One path from the book to a robot that moves. Each step has a text to read, code
 | exercise | A notebook with empty `YOUR CODE` blocks. You fill them. |
 | block | The code between `YOUR CODE STARTS HERE` and `YOUR CODE ENDS HERE`. |
 | lesson | Our own runnable code for one chapter, in `fundamentals/`. |
+| `$IMV_DATA` | The folder for large data and Python environments outside the repository. [`tools/env.sh`](../tools/env.sh) sets it. Default `~/imv_data`. |
 
 ```mermaid
 flowchart LR
@@ -83,7 +84,8 @@ For that, compare your plots and numbers with the column "Done when" in section 
 
 | Item | Value |
 |---|---|
-| pixi | `module load maxwell pixi` |
+| pixi | Install pixi (<https://pixi.sh>). |
+| Slurm | `tools/submit.sh slurms/NAME.sh` adds the options of your site file ([`tools/site.example.sh`](../tools/site.example.sh)). Plain `sbatch` works too with your own options, for example `sbatch -p gpu --gres=gpu:1 slurms/NAME.sh`. |
 | Internet | Only for the install and for the CIFAR-10 download of `ch09`. |
 | GPU | Not necessary. `ch09/exercises/cnn.ipynb` uses one when it is present. |
 | Display | Not necessary for the tool. The slider widgets need a browser. |
@@ -101,48 +103,43 @@ The upstream setup needs conda and `sudo apt install swig ffmpeg xvfb`. The pixi
 
 ## 4. Quickstart
 
+Run each command from the repository root.
+
 Install the environment once:
 
 ```bash
-cd repository root
-module load maxwell pixi
 pixi install -e pora
 ```
 
 Make the work copy. The command never overwrites a file that exists:
 
 ```bash
-cd repository root
 pixi run -e pora pora-init
 ```
 
 Open JupyterLab on the work copy:
 
 ```bash
-cd repository root
 pixi run -e pora pora-lab
 ```
 
-The command prints a URL with a token. Forward the port from your laptop with `ssh -L 8890:localhost:8890 max-wng016`. Use the name of your node.
+The command prints a URL with a token. Forward the port from your laptop with `ssh -L 8890:localhost:8890 NODE`. Use the name of your node for `NODE`.
 
 Count your progress. This command runs no notebook:
 
 ```bash
-cd repository root
 pixi run -e pora pora-status
 ```
 
 Run the examples and the exercises that you filled:
 
 ```bash
-cd repository root
 pixi run -e pora pora-run
 ```
 
 Run one chapter, with the open exercises too:
 
 ```bash
-cd repository root
 pixi run -e pora python tools/pora_check.py run --only ch03 --all
 ```
 
@@ -185,7 +182,7 @@ Why first: the trained policy only sends targets. A PD loop in each servo does t
 
 | Step | Notebook in `pora_work/` | Type | Read first | Done when | On the SO-101 |
 |---|---|---|---|---|---|
-| A0 | **Lesson:** [`fundamentals/mujoco_basics/README.md`](../fundamentals/mujoco_basics/README.md) (official MuJoCo tutorial, 49 code cells) | code | [MuJoCo Python docs](https://mujoco.readthedocs.io/en/latest/python.html) | `sbatch slurms/mujoco_tutorial.sh` prints `49/49 code cells ok` and `39 passed`. You explain the accelerometer spikes of stage 10. | Exercises 1-3: state size 13/12/6, the servo as a spring, implicitfast vs Euler at 50 ms. |
+| A0 | **Lesson:** [`fundamentals/mujoco_basics/README.md`](../fundamentals/mujoco_basics/README.md) (official MuJoCo tutorial, 49 code cells) | code | [MuJoCo Python docs](https://mujoco.readthedocs.io/en/latest/python.html) | `tools/submit.sh slurms/mujoco_tutorial.sh` prints `49/49 code cells ok` and `39 passed`. You explain the accelerometer spikes of stage 10. | Exercises 1-3: state size 13/12/6, the servo as a spring, implicitfast vs Euler at 50 ms. |
 | A1 | `ch01/numerical_integration.ipynb` | X | [modeling-robot-dynamics](_digests/pora/modeling-robot-dynamics.md) | It runs. You can name two integration schemes. | Physics step 0.005 s inside a control step. |
 | A2 | `ch01/exercises/simulation.ipynb` | E 4 | same | Your integrators simulate the damped pendulum and the bicycle. | You wrote a small simulator. |
 | A3 | `ch01/exercises/nonholonomic_wheeled_robot_dynamics.ipynb` | E 2 | same | The wheeled robot follows its inputs in the plot. | Background. |
@@ -197,7 +194,7 @@ Why first: the trained policy only sends targets. A PD loop in each servo does t
 | A9 | `ch03/exercises/cartpole_iterative_lqr.ipynb` | E 3 | same | Open loop fails the swing-up. Closed loop succeeds. | Why a plan needs feedback. |
 | A10 | `ch03/exercises/linear_mpc.ipynb` | E 1 | same | The DARE terminal cost gives a lower closed-loop cost than $Q_f = Q$. | Action chunks are a receding horizon. |
 | A11 | **Lesson:** [`fundamentals/closed_loop/README.md`](../fundamentals/closed_loop/README.md) | code | same | `pixi run --frozen -e pora fund-test` reports no failed test (2026-11-28: `220 passed, 6 skipped`). You explain the SO-101 table. | PD, PID and LQR on the arm model. |
-| A12 | **Cross-check:** [`_digests/obc.md`](_digests/obc.md) sections 5 to 7, then `sbatch slurms/obc_check.sh` | code | [`obc.md`](_digests/obc.md) | The job log prints `49 passed`. You explain why horizon 3 is unstable and horizon 6 is stable (OBC Exercise 4.4). | An action chunk is a short horizon. A fixed-speed gain settles in distance, not in time. |
+| A12 | **Cross-check:** [`_digests/obc.md`](_digests/obc.md) sections 5 to 7, then `tools/submit.sh slurms/obc_check.sh` | code | [`obc.md`](_digests/obc.md) | The job log prints `49 passed`. You explain why horizon 3 is unstable and horizon 6 is stable (OBC Exercise 4.4). | An action chunk is a short horizon. A fixed-speed gain settles in distance, not in time. |
 | A13 | **Lesson:** [`fundamentals/ergodic_control/README.md`](../fundamentals/ergodic_control/README.md) (ergodic control, arXiv 2609.13295) | code | [`ergodic-control.md`](_digests/ergodic-control.md) | `pixi run --frozen -e pora python -m pytest -q fundamentals/ergodic_control` prints `45 passed`. You explain why iLQR reaches a lower metric than SMC. | Not on the arm. The robot is the TurtleBot3 Lime: it searches its room for one object. |
 
 The numbers in A8 to A10 come from our lesson code, which solves the same problems. Do the notebook first.
@@ -248,7 +245,7 @@ Why fourth: real sensors are noisy, biased and late. The simulator must imitate 
 | D5 | **Cross-check:** [`fundamentals/closed_loop/kalman.py`](../fundamentals/closed_loop/kalman.py), [`_digests/obc.md`](_digests/obc.md) sections 9 and 10 | code | [`obc.md`](_digests/obc.md) | The steady gain is $[0.44, 0.80]$, equal to `control.dlqe`. LQG cost 0.074; without a filter 1.48. | A filter for the joint speed in place of a finite difference. |
 | D6 | **Lesson:** [`fundamentals/landmark_slam/README.md`](../fundamentals/landmark_slam/README.md) (Freiburg SS23 sheet 09, lectures 13 and 14) | code | [slam](_digests/pora/slam.md), [freiburg_ss23](_digests/freiburg_ss23.md) | `pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam` prints `37 passed`. You explain why the NEES of FastSLAM stays far above 3 with 1000 particles. | None. This is a mobile-robot lesson. |
 | D7 | **Lesson:** [`fundamentals/mcl/README.md`](../fundamentals/mcl/README.md) (Freiburg SS23 sheets 04 to 06, lectures 06, 07 and 09) | code | [robot-localization](_digests/pora/robot-localization.md), [freiburg_ss23](_digests/freiburg_ss23.md) | `pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests` prints `53 passed`. You explain why resampling at every step can hurt. | None. This is a mobile-robot lesson. |
-| D8 | **Lesson:** [`perception/object_map/README.md`](../perception/object_map/README.md) (object map with Rerun 0.44.0) | code | [approximate-filters](_digests/pora/approximate-filters.md), [sensor-fusion](_digests/pora/sensor-fusion.md), [rerun](_digests/rerun.md) | `/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv/bin/python -m pytest -q perception/object_map` prints `51 passed`. You explain why M = 1 confirms 8.2 ghosts in a run and M = 3 confirms 4.4. | The trees `/seen`, `/belief` and `/truth` fit a wrist-camera run. Not run on the SO-101. |
+| D8 | **Lesson:** [`perception/object_map/README.md`](../perception/object_map/README.md) (object map with Rerun 0.44.0) | code | [approximate-filters](_digests/pora/approximate-filters.md), [sensor-fusion](_digests/pora/sensor-fusion.md), [rerun](_digests/rerun.md) | `$IMV_DATA/rerun_env/venv/bin/python -m pytest -q perception/object_map` prints `51 passed`. You explain why M = 1 confirms 8.2 ghosts in a run and M = 3 confirms 4.4. | The trees `/seen`, `/belief` and `/truth` fit a wrist-camera run. Not run on the SO-101. |
 | D9 | **Lesson:** [`integrations/plain_slam/README.md`](../integrations/plain_slam/README.md) (LiDAR-inertial odometry, SLAM and localization with `plain_slam_ros2`) | code | [plain_slam_ros2](_digests/plain_slam_ros2.md), [freiburg_ss23](_digests/freiburg_ss23.md), the lessons `fundamentals/landmark_slam/` and `fundamentals/mcl/` | `pixi run --frozen -e ros python -m pytest -q -p no:cacheprovider integrations/plain_slam/tests` prints `40 passed`. You explain why the pose of a scan belongs to the scan end. You explain why the upstream loop test breaks the map of the building. | None. This is a mobile-robot lesson. The Lime robot has a 2D LiDAR; the node needs a 3D LiDAR. |
 
 ### Block E: Software
@@ -260,7 +257,7 @@ Why fifth: you now have algorithms. A robot needs them as programs that talk to 
 | E1 | [`_digests/ros2.md`](_digests/ros2.md), Quickstart | [software](_digests/pora/software.md) | `pixi run -e ros ros-smoke` prints `SMOKE TEST PASSED`. |
 | E2 | ROS 2 stages R1 to R6 in the same digest | | Each stage has its own check. |
 | E3 | A state machine (Idle, Homing, Running, Stopped) around the commander node | [finite-state-machines](_digests/pora/finite-state-machines.md) | The arm stops on each fault that you inject. |
-| E4 | [`_digests/ros2srrc.md`](_digests/ros2srrc.md), then `sbatch slurms/ros2srrc_build.sh` | [`_digests/ros2_jazzy.md`](_digests/ros2_jazzy.md) | The job prints `RESULT PASS`. You answer the teach-back question of the digest: which station stops a `MoveJ` goal outside the joint limit? |
+| E4 | [`_digests/ros2srrc.md`](_digests/ros2srrc.md), then `tools/submit.sh slurms/ros2srrc_build.sh` | [`_digests/ros2_jazzy.md`](_digests/ros2_jazzy.md) | The job prints `RESULT PASS`. You answer the teach-back question of the digest: which station stops a `MoveJ` goal outside the joint limit? |
 
 The book has no notebook for chapter 16 (state machines). E3 is your own design.
 
@@ -272,8 +269,8 @@ The book has no notebook for chapter 16 (state machines). E3 is your own design.
 | F2 | `SIM2REAL.md`, section 10 | You run the sim-to-sim check and read `sim2sim_cpp.json`. |
 | F3 | `imitation_learning/`, then `slurms/physicalai_fit.sh` | ACT trains. Read [imitation-learning](_digests/pora/imitation-learning.md) first. |
 | F4 | [`NAVIGATION.md`](NAVIGATION.md), stages 9 to 11 | The real arm, when it arrives. |
-| F5 | [`_digests/exploy.md`](_digests/exploy.md), then `sbatch slurms/exploy_export.sh` | You explain why the exported file has 9 inputs and the policy has 84. You answer the teach-back question of the digest. |
-| F6 | [`_digests/rp1.md`](_digests/rp1.md), then `sbatch slurms/rp1_audit.sh` | You explain why RP1 falls after 1.4 s under the PD law alone and walks with the policy. You read the 243 policy inputs from the layout table. |
+| F5 | [`_digests/exploy.md`](_digests/exploy.md), then `tools/submit.sh slurms/exploy_export.sh` | You explain why the exported file has 9 inputs and the policy has 84. You answer the teach-back question of the digest. |
+| F6 | [`_digests/rp1.md`](_digests/rp1.md), then `tools/submit.sh slurms/rp1_audit.sh` | You explain why RP1 falls after 1.4 s under the PD law alone and walks with the policy. You read the 243 policy inputs from the layout table. |
 
 ### Block G: The complete picture
 
@@ -305,7 +302,7 @@ Transfer the algorithms from Blocks A–G onto the **TurtleBot3 Lime**. The robo
 
 ### Block I: From URDF to Vision-Language-Action (VLA) Policies (`vla/`)
 
-This block joins three parts: robot kinematics and control (`robot_control_mdps/`), Isaac Sim assets (`isaac-sim/`) and imitation learning (`imitation_learning/`). The result is one workflow: **URDF → LeRobot v2.1 → Flow-Matching / GR00T N1.7 VLA**. The source is the digest of [`third_party/urdf2vla`](_digests/urdf2vla.md). Every tutorial runs immediately on GPU/CPU today and pairs with Maxwell Singularity + Slurm jobs (`slurms/vla_*.sh`).
+This block joins three parts: robot kinematics and control (`robot_control_mdps/`), Isaac Sim assets (`isaac-sim/`) and imitation learning (`imitation_learning/`). The result is one workflow: **URDF → LeRobot v2.1 → Flow-Matching / GR00T N1.7 VLA**. The source is the digest of [`third_party/urdf2vla`](_digests/urdf2vla.md). Every tutorial runs immediately on GPU/CPU today and pairs with Singularity + Slurm jobs (`slurms/vla_*.sh`).
 
 | Step | Script in `vla/tutorials/` | Connects with | Done when |
 |---|---|---|---|
@@ -337,20 +334,20 @@ Each step is an experiment with a measured number and a test. The CMU 16-831 lec
 | Step | Runnable lesson | Read first | Done when (measured 2026-11-28) |
 |---|---|---|---|
 | K1 | [`imitation_learning/tutorials/icml2018_il/`](../imitation_learning/tutorials/icml2018_il/README.md) | ICML 2018 IL tutorial (PDF in the folder), S28, S32 | BC cost grows with slope 1.82 in log-log, DAgger with 1.04 (theory 2 and 1). 3 tests pass. |
-| K2 | [`reinforcement_learning/offline_rl/`](../reinforcement_learning/offline_rl/README.md), `sbatch slurms/offline_rl_lab.sh` | NeurIPS 2020 offline RL slides (PDF in the folder), S40, S55; L11 notes | Naive FQI on optimal-policy data: return 0.40. CQL-v1 with alpha 0.3 to 3: 1.00 in 5 of 5 seeds. 8 tests pass. |
+| K2 | [`reinforcement_learning/offline_rl/`](../reinforcement_learning/offline_rl/README.md), `tools/submit.sh slurms/offline_rl_lab.sh` | NeurIPS 2020 offline RL slides (PDF in the folder), S40, S55; L11 notes | Naive FQI on optimal-policy data: return 0.40. CQL-v1 with alpha 0.3 to 3: 1.00 in 5 of 5 seeds. 8 tests pass. |
 | K3 | [`reinforcement_learning/tests/test_ppo_paper.py`](../reinforcement_learning/tests/test_ppo_paper.py) | [`ppo.md`](_digests/ppo.md), `research/ppo_1707.06347.pdf`; L11 notes | 14 tests pass: the course PPO equals Eqs. 7 and 11-12. The value-loss coefficient 0.01 of the config is the c1 of Eq. 9 (`ex3_ppo.py:198`). |
 | K4 | [`vla/tools/oxe_action_tokens.py`](../vla/tools/oxe_action_tokens.py) | [`rt-x.md`](_digests/rt-x.md), `research/rt2_2307.15818.pdf` | 7490 OXE frames as RT-2 strings; round-trip error 0.7 % to 1.8 % of the action std. 8 tests pass. |
 | K5 | [`vla/vla_lab/gr00t2_methods.py`](../vla/vla_lab/gr00t2_methods.py) | [`gr00t-2.md`](_digests/gr00t-2.md) | Bradley-Terry Elo, GRPO advantages and steering marks: 12 tests pass. |
-| K6 | `sbatch slurms/nvblox_torch_check.sh` | [`isaac_ros_nvblox.md`](_digests/isaac_ros_nvblox.md); L13 notes for the ESDF planner | Real nvblox (H200) and the NumPy lesson give the same TSDF: 138,756 voxels, 0.000 mm difference. |
+| K6 | `tools/submit.sh slurms/nvblox_torch_check.sh` | [`isaac_ros_nvblox.md`](_digests/isaac_ros_nvblox.md); L13 notes for the ESDF planner | Real nvblox (H200) and the NumPy lesson give the same TSDF: 138,756 voxels, 0.000 mm difference. |
 | K7 | [`reinforcement_learning/experiments/`](../reinforcement_learning/experiments/README.md), `python -m experiments.run ppo ... --backend slurm` | Spinning Up "Running Experiments" (`_web/spinningup_running.md`), [`ppo.md`](_digests/ppo.md) | PPO clip 0.1 / 0.2 / 0.3 with 3 seeds on SO-100 (Slurm 26009180): return at 1M steps 41.8 / 33.4 / 8.5. With a fixed learning rate (26012920): 42.7 / 44.8 / 43.3. 39 tests pass. |
 | K8 | [`vla/tools/iclr26_benchmark_ci.py`](../vla/tools/iclr26_benchmark_ci.py) | [`iclr26_vla.md`](_digests/iclr26_vla.md), lesson A | 495/500 against 490/500 is not distinguishable. A 1-point gap near 99 % needs 2,319 trials per policy. 22 tests pass. |
-| K9 | [`vla/tools/iclr26_action_tokenizers.py`](../vla/tools/iclr26_action_tokenizers.py), `sbatch slurms/vla_iclr26_lessons.sh` | [`iclr26_vla.md`](_digests/iclr26_vla.md), lesson B; K4 | 1 s of xArm motion: 70 tokens become 15.8 at error 0.0165. Official FAST+: 17.6 tokens, the same error. 30 tests pass in the openpi environment. |
-| K10 | [`vla/tools/iclr26_discrete_diffusion.py`](../vla/tools/iclr26_discrete_diffusion.py), `sbatch slurms/vla_iclr26_lessons.sh` | [`iclr26_vla.md`](_digests/iclr26_vla.md), lesson C | Masked decoding in random order: 98.1 % valid chunks in 12 passes. Autoregressive: 98.2 % in 32 (Slurm 26014806). "Surest first" stays near 36 % from 6 to 16 passes, also after 20,000 steps (Slurm 26015965, 26015966). 13 tests pass. |
-| K11 | `sbatch slurms/vla_openpi_check.sh` | [`iclr26_vla.md`](_digests/iclr26_vla.md), lesson D | openpi on an A100 (Slurm 26014788): `pi05_droid` 82.7 ms per call, `pi0_fast_droid` 237.4 ms. Its own tests with FFmpeg 7: 58 passed (Slurm 26016179). Its short training test is not stable here. |
-| K12 | [`vla/tools/openpi_real_frames.py`](../vla/tools/openpi_real_frames.py), `sbatch --export=ALL,RUN_TESTS=0,RUN_CHECK=0 slurms/vla_openpi_check.sh` | [`iclr26_vla.md`](_digests/iclr26_vla.md), lesson D, part 2 | `pi05_droid` on 320 real DROID frames, open loop (Slurm 26016177): joint velocity error 0.119. Random-noise images: 0.230. Wrong instruction: 0.165. Zero action: 0.160. Repeat the last action: 0.131. It is an error, not a success rate. 26 tests pass. |
-| K13 | [`vla/libero_eval/`](../vla/libero_eval/README.md), `sbatch --array=0-3 slurms/vla_libero_eval.sh` | [`iclr26_vla.md`](_digests/iclr26_vla.md), lesson E; K8 for the error bars | `pi05_libero` on the 4 LIBERO task suites (Slurm 26016086, 26016088 to 26016090): 1,933 of 2,000 trials, 96.65 % (95.8 % to 97.4 %). Published 96.85 %: not distinguishable. Seed 8: 1,932. 37 tests pass. |
-| K14 | [`integrations/cosmos3/`](../integrations/cosmos3/README.md), `sbatch slurms/cosmos3_infer.sh` | [`cosmos-framework.md`](_digests/cosmos-framework.md); K5 for the world-action idea | One clip, three modes (Slurm 26018294, 26019137): inverse dynamics action MSE 0.0055, policy 0.139, forward dynamics 26.65 dB with Cosmos3-Nano. The Edge base model has 10 trained robot rows, none for LIBERO or SO-101. 115 tests pass. |
-| K15 | `sbatch --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh` | [`cosmos-framework.md`](_digests/cosmos-framework.md), lesson 6 of the README; K8 for the interval; K13 for pi0.5 | Cosmos3-Nano LIBERO-10 policy 476 / 500 (Slurm 26018867) against 464 / 500 for `pi05_libero`: +2.4 points (-0.6 to +5.4), not distinguishable. One task gives the gap: 49 / 50 against 31 / 50. One model call: 1.59 s against 80 ms. |
+| K9 | [`vla/tools/iclr26_action_tokenizers.py`](../vla/tools/iclr26_action_tokenizers.py), `tools/submit.sh slurms/vla_iclr26_lessons.sh` | [`iclr26_vla.md`](_digests/iclr26_vla.md), lesson B; K4 | 1 s of xArm motion: 70 tokens become 15.8 at error 0.0165. Official FAST+: 17.6 tokens, the same error. 30 tests pass in the openpi environment. |
+| K10 | [`vla/tools/iclr26_discrete_diffusion.py`](../vla/tools/iclr26_discrete_diffusion.py), `tools/submit.sh slurms/vla_iclr26_lessons.sh` | [`iclr26_vla.md`](_digests/iclr26_vla.md), lesson C | Masked decoding in random order: 98.1 % valid chunks in 12 passes. Autoregressive: 98.2 % in 32 (Slurm 26014806). "Surest first" stays near 36 % from 6 to 16 passes, also after 20,000 steps (Slurm 26015965, 26015966). 13 tests pass. |
+| K11 | `tools/submit.sh slurms/vla_openpi_check.sh` | [`iclr26_vla.md`](_digests/iclr26_vla.md), lesson D | openpi on an A100 (Slurm 26014788): `pi05_droid` 82.7 ms per call, `pi0_fast_droid` 237.4 ms. Its own tests with FFmpeg 7: 58 passed (Slurm 26016179). Its short training test is not stable here. |
+| K12 | [`vla/tools/openpi_real_frames.py`](../vla/tools/openpi_real_frames.py), `tools/submit.sh --export=ALL,RUN_TESTS=0,RUN_CHECK=0 slurms/vla_openpi_check.sh` | [`iclr26_vla.md`](_digests/iclr26_vla.md), lesson D, part 2 | `pi05_droid` on 320 real DROID frames, open loop (Slurm 26016177): joint velocity error 0.119. Random-noise images: 0.230. Wrong instruction: 0.165. Zero action: 0.160. Repeat the last action: 0.131. It is an error, not a success rate. 26 tests pass. |
+| K13 | [`vla/libero_eval/`](../vla/libero_eval/README.md), `tools/submit.sh --array=0-3 slurms/vla_libero_eval.sh` | [`iclr26_vla.md`](_digests/iclr26_vla.md), lesson E; K8 for the error bars | `pi05_libero` on the 4 LIBERO task suites (Slurm 26016086, 26016088 to 26016090): 1,933 of 2,000 trials, 96.65 % (95.8 % to 97.4 %). Published 96.85 %: not distinguishable. Seed 8: 1,932. 37 tests pass. |
+| K14 | [`integrations/cosmos3/`](../integrations/cosmos3/README.md), `tools/submit.sh slurms/cosmos3_infer.sh` | [`cosmos-framework.md`](_digests/cosmos-framework.md); K5 for the world-action idea | One clip, three modes (Slurm 26018294, 26019137): inverse dynamics action MSE 0.0055, policy 0.139, forward dynamics 26.65 dB with Cosmos3-Nano. The Edge base model has 10 trained robot rows, none for LIBERO or SO-101. 115 tests pass. |
+| K15 | `tools/submit.sh --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh` | [`cosmos-framework.md`](_digests/cosmos-framework.md), lesson 6 of the README; K8 for the interval; K13 for pi0.5 | Cosmos3-Nano LIBERO-10 policy 476 / 500 (Slurm 26018867) against 464 / 500 for `pi05_libero`: +2.4 points (-0.6 to +5.4), not distinguishable. One task gives the gap: 49 / 50 against 31 / 50. One model call: 1.59 s against 80 ms. |
 
 The CMU 16-831 lectures map onto the blocks:
 
@@ -365,7 +362,7 @@ The CMU 16-831 lectures map onto the blocks:
 
 These four notebooks come from "Introduction to Robotics and Perception" (Dellaert, Hutchinson), not from PoRA.
 Read [`_digests/robotics.md`](_digests/robotics.md) first. It has the install steps and one teach-back question for each chapter.
-Run them with `sbatch slurms/gtbook_notebooks.sh`. You complete a step when its notebook passes and you answer the teach-back question.
+Run them with `tools/submit.sh slurms/gtbook_notebooks.sh`. You complete a step when its notebook passes and you answer the teach-back question.
 
 | After step | Notebook in `third_party/robotics/` | Adds |
 |---|---|---|
@@ -418,20 +415,21 @@ Baseline on 2026-11-13, with all exercise blocks empty. Command: `python tools/p
 | Exercises stop at the first empty block | 26 of 26 stop with `NotImplementedError`. That is the correct baseline: no import fails, no data is missing. |
 | `ch09/exercises/cnn.ipynb` | The first run stopped in the CIFAR-10 download (170 MB, slower than the 900 s limit). The data is in the work copy now. |
 | Lesson tests | `pixi run --frozen -e pora fund-test` on 2026-11-28: 220 passed, 6 skipped (7 lesson directories). On 2026-11-13 the result was 21 passed (one lesson). |
-| OBC cross-check | `sbatch slurms/obc_check.sh` (Slurm 26013654): 49 passed with python-control. 10 of 13 OBC notebooks pass. |
-| gtbook notebooks | `sbatch slurms/gtbook_notebooks.sh` (Slurm 26013600 and 26013688): 43 of 43 code notebooks pass. 18 notebooks have no code. |
-| Landmark SLAM lesson | `sbatch slurms/landmark_slam.sh` (Slurm 26014067): 37 tests pass, 6,900 runs in 7 experiments. |
-| MCL lesson | `sbatch slurms/mcl.sh` (Slurm 26014148): 53 tests pass, 3,400 runs in 280 s on 32 CPUs. |
-| Object map lesson | `sbatch slurms/object_map_rerun.sh` (Slurm 26014509): 37 tests passed, 20 runs in 1 min 37 s on 8 CPUs. Precision 0.953, recall 0.954 over 5 seeds. With the web Viewer checks: 51 tests pass. |
-| Ergodic control lesson | `sbatch slurms/ergodic_control.sh` (Slurm 26015262): 45 tests pass, 710 runs in 46.8 s on 32 CPUs. 6 of 6 sandbox notebooks pass. |
-| plain_slam lesson | `sbatch slurms/plain_slam.sh` (Slurm 26017718): 40 tests pass, 116 runs in 23 min with 10 workers. LIO: ATE 5.2 ± 0.9 cm on 132 m over 5 seeds. SLAM with the upstream loop parameters diverged in 5 of 5 seeds. With `error_average_th` 0.2 the ATE is 3.5 ± 0.2 cm. |
-| exploy export step | `sbatch slurms/exploy_export.sh` on 2026-11-28 (Slurm 26014560): 60 exploy tests, 16 of our tests and 154 C++ tests passed. The ONNX file equals the PyTorch policy on 1,000 states (largest difference 7.63e-6). |
-| RP1 audit and sim-to-sim | `sbatch slurms/rp1_audit.sh` on 2026-11-29 (Slurm 26017571): 67 tests passed. 6 shipped policies walk in plain MuJoCo: 0 falls in 240 episodes. |
+| OBC cross-check | `tools/submit.sh slurms/obc_check.sh` (Slurm 26013654): 49 passed with python-control. 10 of 13 OBC notebooks pass. |
+| gtbook notebooks | `tools/submit.sh slurms/gtbook_notebooks.sh` (Slurm 26013600 and 26013688): 43 of 43 code notebooks pass. 18 notebooks have no code. |
+| Landmark SLAM lesson | `tools/submit.sh slurms/landmark_slam.sh` (Slurm 26014067): 37 tests pass, 6,900 runs in 7 experiments. |
+| MCL lesson | `tools/submit.sh slurms/mcl.sh` (Slurm 26014148): 53 tests pass, 3,400 runs in 280 s on 32 CPUs. |
+| Object map lesson | `tools/submit.sh slurms/object_map_rerun.sh` (Slurm 26014509): 37 tests passed, 20 runs in 1 min 37 s on 8 CPUs. Precision 0.953, recall 0.954 over 5 seeds. With the web Viewer checks: 51 tests pass. |
+| Ergodic control lesson | `tools/submit.sh slurms/ergodic_control.sh` (Slurm 26015262): 45 tests pass, 710 runs in 46.8 s on 32 CPUs. 6 of 6 sandbox notebooks pass. |
+| plain_slam lesson | `tools/submit.sh slurms/plain_slam.sh` (Slurm 26017718): 40 tests pass, 116 runs in 23 min with 10 workers. LIO: ATE 5.2 ± 0.9 cm on 132 m over 5 seeds. SLAM with the upstream loop parameters diverged in 5 of 5 seeds. With `error_average_th` 0.2 the ATE is 3.5 ± 0.2 cm. |
+| exploy export step | `tools/submit.sh slurms/exploy_export.sh` on 2026-11-28 (Slurm 26014560): 60 exploy tests, 16 of our tests and 154 C++ tests passed. The ONNX file equals the PyTorch policy on 1,000 states (largest difference 7.63e-6). |
+| RP1 audit and sim-to-sim | `tools/submit.sh slurms/rp1_audit.sh` on 2026-11-29 (Slurm 26017571): 67 tests passed. 6 shipped policies walk in plain MuJoCo: 0 falls in 240 episodes. |
+| RP1 full training | `tools/submit.sh --export=ALL,MAX_ITERATIONS=9001 slurms/rp1_train.sh` (Slurm 26017925): 9,001 iterations in 5 h 15 min. Its policy tracks like the shipped one: forward speed error 0.034 against 0.022 m/s, not distinguishable on 20 paired commands. |
 
 | Note | What to do |
 |---|---|
 | CIFAR-10 download is slow from the cluster. | The data is in `pora_work/ch09/exercises/data/` on this machine. Git does not track it. On a new machine, run the download cell one time without a limit. |
-| `ch18/exercises/advantage_actor_critic.ipynb` starts a virtual display. | `Xvfb` is present on the Maxwell nodes at `/usr/bin/Xvfb`. No action is necessary. |
+| `ch18/exercises/advantage_actor_critic.ipynb` starts a virtual display. | `Xvfb` is present on the nodes of our cluster at `/usr/bin/Xvfb`. No action is necessary. |
 | Slider widgets do not move in a headless run. | The tool runs the cell with the start value. Use JupyterLab to move the slider. |
-| The repository `pora-exercises` has no license file. | Keep `pora_work/` in this private repository. Do not publish it. |
+| The repository `pora-exercises` has no license file. | The public copy of this repository leaves `pora_work/` out. Do not publish your work copy. |
 | The lesson code in `fundamentals/closed_loop/` solves the five `ch03` exercises. | Do the notebooks first. |

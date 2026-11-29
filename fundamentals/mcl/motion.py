@@ -1,6 +1,6 @@
 """Stage 2: the odometry motion model (L06 p11-16, p24; sheet 04 Ex 2; sheet 06 Ex 2a).
 
-Plain words. Odometry reports each move as three parts: turn (rot1), drive straight (trans), turn (rot2).
+Odometry reports each move as three parts: turn (rot1), drive straight (trans), turn (rot2).
 The real move differs from the report. Each part gets a random error whose standard deviation grows
 linearly with the size of the move (L06 p13):
 

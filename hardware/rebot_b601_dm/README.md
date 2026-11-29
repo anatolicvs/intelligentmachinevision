@@ -11,7 +11,7 @@ This package integrates the **Seeed Studio reBot-Arm B601-DM** (<https://www.see
 
 | Specification | Hobby `SO-101` (`Feetech STS3215`) | **Seeed `reBot-Arm B601-DM` (`Damiao QDD`)** | Engineering Advantage |
 |---|---|---|---|
-| **Kinematic DoF** | 5-DoF arm + 1 jaw (underactuated orientation) | **6-DoF spherical-wrist arm + 1 parallel gripper** | Full $\mathrm{SE}(3)$ 6D grasp pose control (`eef_9d` DROID/GR00T ready) |
+| **Kinematic DoF** | 5-DoF arm + 1 jaw (underactuated orientation) | **6-DoF spherical-wrist arm + 1 parallel gripper** | Full $`\mathrm{SE}(3)`$ 6D grasp pose control (`eef_9d` DROID/GR00T ready) |
 | **Actuators** | 6× STS3215 serial bus (`2.94 N·m` stall) | **3× `DM-J4340P-2EC` (`27 N·m`) + 4× `DM-J4310-2EC` (`7 N·m`)** | Quasi-direct-drive FOC CAN bus, MIT impedance + gravity feedforward |
 | **Reach & Payload** | ~350 mm reach · ~0.2 kg payload | **767 mm reach** (`500+ mm` 70% zone) · **1.5 kg payload** | Handles real YCB objects, mugs, fruit, tools (`RoboLab-120` scale) |
 | **Repeatability** | ~2–5 mm (gearbox backlash) | **< ±0.2 mm** (CNC 5052 Al + MGN9 crossed-rack rail) | Reliable fine-clearance insertion & multi-view camera calibration |

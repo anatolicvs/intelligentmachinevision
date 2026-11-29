@@ -1,11 +1,11 @@
 #!/bin/bash
 # Create the Python environment of the RP1 integration (ours) and clone what it reads.
-# Run one time on a node with internet (login node or max-wng*). About 1.7 GB, 3 minutes.
+# Run one time on a node with internet access, for example the login node. About 1.7 GB, 3 minutes.
 #
 #   bash integrations/rp1/install_env.sh
 #
 # Variables:
-#   RP1_ROOT   target root. Default /data/dust/group/it/crystalsfirst/aytac/rp1
+#   RP1_ROOT   target root. Default $IMV_DATA/rp1
 #
 # Result:
 #   $RP1_ROOT/venv                        Python 3.12: mujoco 4.0.1, onnxruntime 1.32.0, rerun-sdk 0.44.0
@@ -17,12 +17,12 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
-RP1_ROOT=${RP1_ROOT:-/data/dust/group/it/crystalsfirst/aytac/rp1}
+# shellcheck source=tools/env.sh
+source "$REPO/tools/env.sh"
+RP1_ROOT=${RP1_ROOT:-$IMV_DATA/rp1}
 INFERENCE_SHA=fd7dfc9d879f8c9864ee895656b2ebad3784c7ee
 DESCRIPTION_SHA=7b7d807e52cbec23f22f36444ed3129f082d76ca
 
-source /etc/profile.d/modules.sh
-module load maxwell pixi
 export UV_CACHE_DIR=$RP1_ROOT/uv_cache
 export UV_PYTHON_INSTALL_DIR=$RP1_ROOT/uv_python
 mkdir -p "$RP1_ROOT/clones"

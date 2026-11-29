@@ -1,28 +1,27 @@
 #!/bin/bash
 #SBATCH --time=0-04:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=allgpu
-#SBATCH --constraint="L40S|RTX6000|A6000"
+# imv-gpu: rtx  # RT cores for rendering (L40S, RTX 6000, A6000)
 #SBATCH --job-name=isaac_lime_sim
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Run any TurtleBot3 Lime tutorial (transferred isaac-sim/tutorials/*.py OR
-# upstream third_party/turtlebot3-lime-isaac-sim/isaac/*.py) on a Maxwell RTX
-# GPU node (L40S / RTX6000 / A6000) using Singularity instead of Docker.
+# upstream third_party/turtlebot3-lime-isaac-sim/isaac/*.py) on a GPU node with
+# RT cores (L40S / RTX6000 / A6000) using Singularity instead of Docker.
 # Submit from the repository root.
 #
 # Examples:
 #   # Run transferred Tutorial 02 (Bias-Aware EKF) on CPU/GPU twin (no SIF needed):
-#   sbatch --export=ALL,TUTORIAL=isaac-sim/tutorials/02_sensor_fusion_ekf.py,BACKEND=twin slurms/isaac_lime_sim.sh
+#   tools/submit.sh --export=ALL,TUTORIAL=isaac-sim/tutorials/02_sensor_fusion_ekf.py,BACKEND=twin slurms/isaac_lime_sim.sh
 #
 #   # Run transferred Tutorial 06 inside Isaac Sim 6.2 Singularity on RTX GPU:
-#   sbatch --export=ALL,TUTORIAL=isaac-sim/tutorials/06_full_autonomy_fusion_rl.py,BACKEND=isaac slurms/isaac_lime_sim.sh
+#   tools/submit.sh --export=ALL,TUTORIAL=isaac-sim/tutorials/06_full_autonomy_fusion_rl.py,BACKEND=isaac slurms/isaac_lime_sim.sh
 #
 #   # Run upstream Tutorial 14 (SLAM) with ROS 2 Jazzy Singularity co-launched:
-#   sbatch --export=ALL,TUTORIAL=third_party/turtlebot3-lime-isaac-sim/isaac/14_slam.py,BACKEND=isaac,WITH_ROS=1,ROS_CMD="ros2 launch lime_isaac_bringup slam.launch.py rviz:=false" slurms/isaac_lime_sim.sh
+#   tools/submit.sh --export=ALL,TUTORIAL=third_party/turtlebot3-lime-isaac-sim/isaac/14_slam.py,BACKEND=isaac,WITH_ROS=1,ROS_CMD="ros2 launch lime_isaac_bringup slam.launch.py rviz:=false" slurms/isaac_lime_sim.sh
 #
 # Variables:
 #   TUTORIAL    Script path relative to repo root (default: isaac-sim/tutorials/06_full_autonomy_fusion_rl.py)
@@ -30,14 +29,16 @@
 #   WITH_ROS    1 to co-launch ROS 2 Jazzy Singularity on the same compute node (default: 0)
 #   ROS_CMD     Command to run inside ros2_jazzy_lime.sif when WITH_ROS=1
 #   LIVESTREAM  none (default) or webrtc (for macOS Isaac Sim WebRTC Streaming Client)
-#   OUT_ROOT    Output folder for figures, .npz, and .rrd (default: /data/dust/user/oezkanay/isaac_lime_runs)
+#   OUT_ROOT    Output folder for figures, .npz, and .rrd (default: $HOME/isaac_lime_runs)
 #   EXTRA_ARGS  Extra flags forwarded to the tutorial script (default: --test)
 
 set +u
 
-cd "${SLURM_SUBMIT_DIR:-$(dirname "${BASH_SOURCE[0]}")/..}" || exit 1
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+cd "$REPO" || exit 1
+source "$REPO/tools/env.sh"
 [[ -f pixi.toml && -d isaac-sim ]] || {
-    echo "[isaac_lime_sim] $PWD is not the repository root. Submit from the root." >&2
+    echo "[isaac_lime_sim] $PWD is not this repository. Submit from the repository root." >&2
     exit 2
 }
 
@@ -46,7 +47,7 @@ BACKEND=${BACKEND:-isaac}
 WITH_ROS=${WITH_ROS:-0}
 ROS_CMD=${ROS_CMD:-"ros2 launch lime_isaac_bringup view_robot.launch.py"}
 LIVESTREAM=${LIVESTREAM:-none}
-OUT_ROOT=${OUT_ROOT:-/data/dust/user/oezkanay/isaac_lime_runs}
+OUT_ROOT=${OUT_ROOT:-$HOME/isaac_lime_runs}
 RUN_DIR="$OUT_ROOT/${SLURM_JOB_NAME:-isaac_lime_sim}_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}"
 EXTRA_ARGS=${EXTRA_ARGS:---test}
 read -r -a EXTRA <<< "$EXTRA_ARGS"
@@ -97,8 +98,6 @@ if [[ "$BACKEND" == "isaac" ]]; then
     fi
 else
     set +u
-    [[ -f /etc/profile.d/modules.sh ]] && source /etc/profile.d/modules.sh
-    command -v module >/dev/null 2>&1 && { module load maxwell pixi 2>/dev/null || true; }
     HOOK=$(pixi shell-hook --frozen --no-install) || { echo "[isaac_lime_sim] pixi shell-hook failed" >&2; exit 2; }
     eval "$HOOK"
     set -u
@@ -115,5 +114,5 @@ fi
 echo "[isaac_lime_sim] outputs in $RUN_DIR:"
 ls -lh "$RUN_DIR" | head -20
 echo "[isaac_lime_sim] view .rrd recordings on macOS:"
-echo "  sbatch --export=ALL,MODE=rerun,RUN_DIR=$RUN_DIR slurms/isaac_lime_view.sh"
+echo "  tools/submit.sh --export=ALL,MODE=rerun,RUN_DIR=$RUN_DIR slurms/isaac_lime_view.sh"
 exit "$STATUS"

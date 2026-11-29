@@ -31,7 +31,7 @@ The policy-server protocol runs on the cluster without Isaac Sim. The code is in
 | Client | `so101_client.py` uses XPolicyLab's `WsModelClient` and the episode loop of `demo_policy/deploy.py`. |
 | Run | 5 episodes of `SO101PickCube` in CPU MuJoCo: `success_rate` 1.0, `score` 1.0. |
 | Latency | 2.1 ms mean for one `get_action` call on the login node. |
-| Result file | `/data/dust/user/oezkanay/eval_result/so101/SO101PickCube/20261112_193634/_result.json` |
+| Result file | `~/eval_result/so101/SO101PickCube/20261112_193634/_result.json` |
 
 | Difference from a RoboDojo task | Detail |
 |---|---|
@@ -191,13 +191,13 @@ Robot dimensions come from `env_cfg/robot/_robot_info.json` at run time and from
 
 ## Quickstart
 
-Run all commands from `repository root/third_party/RoboDojo`.
+Start each block in the repository root. `R` holds the path of `third_party/RoboDojo`.
 These commands are the upstream path. They need conda, `apt-get` and Isaac Sim. They do not run on our cluster (see Tier B).
 
 Each comment gives the step number and the source file.
 
 ```bash
-R=repository root/third_party/RoboDojo
+R=$PWD/third_party/RoboDojo
 cd $R && bash scripts/install.sh -i                               # 1 install: scripts/install.sh
 cd $R && bash scripts/init_assets.sh                              # 2 assets: scripts/init_assets.sh
 cd $R && bash scripts/RoboDojo/download_data.sh huggingface demo  # 3 demo data 1.5 GB: download_data.sh
@@ -286,9 +286,9 @@ Steps 1 to 6 are in the code block. Each comment gives the step number.
 | 12 | Reuse the metric rule in our reports: `success_rate` and a staged `score` (`eval_env.py`, lines 771 to 832). |
 
 ```bash
-R=repository root/third_party/RoboDojo
-V=/data/dust/user/oezkanay/venvs/xpl
-module load maxwell pixi                                                    # 1 load pixi
+R=$PWD/third_party/RoboDojo
+V=$HOME/venvs/xpl
+pixi --version                                                              # 1 check pixi (https://pixi.sh)
 pixi exec uv venv --python 3.11 $V                                          # 2 create the environment
 pixi exec uv pip install --python $V/bin/python -e $R/XPolicyLab            # 3 install XPolicyLab core
 cd $R/XPolicyLab && PYTHONPATH=$R:$R/XPolicyLab $V/bin/python setup_policy_server.py \
@@ -298,7 +298,7 @@ cd $R/XPolicyLab && PYTHONPATH=$R:$R/XPolicyLab $V/bin/python setup_policy_serve
 PYTHONPATH=$R:$R/XPolicyLab $V/bin/python $R/XPolicyLab/utils/debug_env_client.py \
   --bench_name RoboDojo --task_name stack_bowls --env_cfg_type arx_x5 --policy_name demo_policy \
   --protocol ws --host localhost --port 18765 --eval_batch false --eval_episode_num 1   # 5 second shell: debug client, zero images
-cd $R && ROBO_DOJO_DATA_ROOT=/data/dust/user/oezkanay/robodojo_data \
+cd $R && ROBO_DOJO_DATA_ROOT=$HOME/robodojo_data \
   bash scripts/RoboDojo/download_data.sh huggingface lerobot_v3.0           # 6 login node: 120 GB export
 ```
 
@@ -326,7 +326,7 @@ Proposed uv-only install for a host with glibc 2.35 or newer, for example an Ubu
 Each comment gives the step number and the `scripts/install.sh` line. Start a policy server (Tier A step 4) before step 9.
 
 ```bash
-R=repository root/third_party/RoboDojo
+R=$PWD/third_party/RoboDojo
 cd $R && pixi exec uv venv --seed --python 3.11 .venv-sim                   # 1 replaces conda, lines 88-114
 source $R/.venv-sim/bin/activate                                            # 2
 pip install torch==2.7.0 torchvision==0.22.0 torchaudio==2.7.0 \

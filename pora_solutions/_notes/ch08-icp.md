@@ -4,7 +4,7 @@ Notebook: `pora_solutions/ch08/exercises/icp.ipynb` (Problem 2 of chapter 8).
 Chapter files: `third_party/_digests/pora/classical-perception.md` and `third_party/_web/pora/classical-perception.md`.
 All formulas are from Section 8.2.2, "Point Cloud Registration", and its Algorithm 3.
 
-## The idea in plain words
+## The idea
 
 Two scans show the same bunny from two camera positions. Registration finds the rotation and the translation that put one scan on the other.
 Two things are unknown at the same time: the pose, and which point belongs to which. That makes the problem hard.
@@ -15,8 +15,8 @@ ICP only slides downhill into the nearest valley. Thus it needs a start that is 
 
 | Term | Meaning in this note |
 |---|---|
-| source | The partial scan `bun045.ply`, 40 097 points. This cloud moves. The book calls it $P$. |
-| target | The full bunny `bun_zipper.ply`, 35 947 points. This cloud stays. The book calls it $Q$. |
+| source | The partial scan `bun045.ply`, 40 097 points. This cloud moves. The book calls it $`P`$. |
+| target | The full bunny `bun_zipper.ply`, 35 947 points. This cloud stays. The book calls it $`Q`$. |
 | downsampled clouds | One point per 1 cm voxel: 371 source points and 795 target points. |
 | pair | One source point and its closest target point. The book says "correspondence". |
 | pose | The 4 x 4 matrix `T` with a rotation `R` and a translation `t`. |
@@ -43,8 +43,8 @@ flowchart LR
 |---|---|
 | What the exercise asks | For each point of `src`, find the closest point of `dst`. Return the distance and the row index of that point. Use `sklearn.neighbors.NearestNeighbors`. |
 | Approach | Make `NearestNeighbors(n_neighbors=1, radius=radius)`. Call `fit(dst)`. Call `kneighbors(src, return_distance=True)`. The given `return` line flattens the two `(Na, 1)` arrays. |
-| Key formula | $q_i^* = \arg\min_{q \in Q} \lVert R p_i + t - q \rVert$, the closest point of Equation 8.7. |
-| Chapter section | Section 8.2.2, Algorithm 3, "Step 1: Find correspondences". The text after the algorithm gives the cost: $O(NM)$ naive, $O(N \log M)$ with a KD-tree. |
+| Key formula | $`q_i^* = \arg\min_{q \in Q} \lVert R p_i + t - q \rVert`$, the closest point of Equation 8.7. |
+| Chapter section | Section 8.2.2, Algorithm 3, "Step 1: Find correspondences". The text after the algorithm gives the cost: $`O(NM)`$ naive, $`O(N \log M)`$ with a KD-tree. |
 
 `fit` builds the search tree on the cloud that you search in. `kneighbors` takes the points that ask.
 `kneighbors` does not use `radius`. Only `radius_neighbors` uses it. Thus each source point gets a partner, also a point with no true partner.
@@ -61,14 +61,18 @@ Common mistakes:
 
 | Item | Content |
 |---|---|
-| What the exercise asks | Write the ICP loop with `nearest_neighbor()` and `best_fit_transform()`. Stop after `max_iterations`, or when $\lvert e_t - e_{t-1} \rvert < \tau$. |
+| What the exercise asks | Write the ICP loop with `nearest_neighbor()` and `best_fit_transform()`. Stop after `max_iterations`, or when $`\lvert e_t - e_{t-1} \rvert \lt\tau`$. |
 | Approach | Five steps per iteration, as in the notebook text. See the table below. |
 | Key formula | Error of Equation 8.7 and the closed-form SVD step of Equations 8.8 and 8.9. See below. |
 | Chapter section | Section 8.2.2, Algorithm 3. |
 
-$$E(R, t) = \sum_{i=1}^{N} \left\lVert R p_i + t - q_i^* \right\rVert^2 \qquad (8.7)$$
+```math
+E(R, t) = \sum_{i=1}^{N} \left\lVert R p_i + t - q_i^* \right\rVert^2 \qquad (8.7)
+```
 
-$$\bar{p} = \frac{1}{N} \sum_i p_i, \quad \bar{q} = \frac{1}{N} \sum_i q_i^*, \quad H = \sum_i (p_i - \bar{p})(q_i^* - \bar{q})^T = U \Sigma V^T, \quad R = V U^T, \quad t = \bar{q} - R \bar{p} \qquad (8.8, 8.9)$$
+```math
+\bar{p} = \frac{1}{N} \sum_i p_i, \quad \bar{q} = \frac{1}{N} \sum_i q_i^*, \quad H = \sum_i (p_i - \bar{p})(q_i^* - \bar{q})^T = U \Sigma V^T, \quad R = V U^T, \quad t = \bar{q} - R \bar{p} \qquad (8.8, 8.9)
+```
 
 | Step | Notebook text | Code |
 |---|---|---|
@@ -84,12 +88,12 @@ Why the steps work:
 - `matched` has one row per source point. Row `k` is the partner of source point `k`. Thus the two arrays of step 2 have equal length, although the clouds have 371 and 795 points.
 - `T_step` is a small correction for the current source, not the full pose. Step 3 adds it to all earlier corrections because `src` keeps moving.
 - The lines after the block compute the full pose: `best_fit_transform(A, src)` compares the original points with the moved points. That pose contains `init_pose`.
-- Each of the two steps cannot make $E$ larger. New pairs are the closest points. The SVD step is the optimum for fixed pairs. This is the monotonic decrease of Section 8.2.2.
+- Each of the two steps cannot make $`E`$ larger. New pairs are the closest points. The SVD step is the optimum for fixed pairs. This is the monotonic decrease of Section 8.2.2.
 
 Two differences between the notebook and the book:
 
-- The book stops on $E$, a sum of squared distances. The notebook stops on the average distance. The solution follows the notebook.
-- The notebook gives `prev_error = 0`, the book gives $E_{\text{prev}} = \infty$. With 0, the first iteration cannot stop the loop unless the error is below the tolerance.
+- The book stops on $`E`$, a sum of squared distances. The notebook stops on the average distance. The solution follows the notebook.
+- The notebook gives `prev_error = 0`, the book gives $`E_{\text{prev}} = \infty`$. With 0, the first iteration cannot stop the loop unless the error is below the tolerance.
 
 The classic variant of step 4 uses `np.mean(distances)`, the distances of step 1 before the move.
 Both variants are correct. In 6 starts the classic variant ran 0 or 1 iteration longer. The poses differed by 0.14 deg and 0.18 mm at most (`check_stop_iteration.py`).
@@ -181,14 +185,14 @@ Archive address: `http://graphics.stanford.edu/pub/3Dscanrep/bunny.tar.gz` (down
 | `nearest_neighbor` output shapes | `(300,)` and `(300,)` | `(300,)` and `(300,)` | Yes |
 | Given SVD step against `scipy` `Rotation.align_vectors` (Kabsch) | Rotation difference < 1e-7 | 3.3e-16 | Yes |
 | `icp` on a known answer: target moved by 7.5 deg and 7 mm, same points, no start | Rotation error < 1e-6 deg, translation error < 1e-9 m | 0.0 deg, 9.1e-17 m | Yes |
-| `icp` result is a rigid pose | $R^T R = I$, $\det R = 1$, last row `0 0 0 1` | Deviation 2.6e-16, determinant 1.000000 | Yes |
+| `icp` result is a rigid pose | $`R^T R = I`$, $`\det R = 1`$, last row `0 0 0 1` | Deviation 2.6e-16, determinant 1.000000 | Yes |
 | `icp` with the exact pose as `init_pose` | Returns that pose, error < 1e-9 | 4.4e-16 | Yes |
 | `icp` with `max_iterations=1` at the optimum | Does not move, error < 1e-9 | 4.4e-16 | Yes |
-| Book error $E$ (Equation 8.7) per iteration, 40 iterations | No increase (Section 8.2.2) | Largest step below 1e-17 (round-off). Example: from 1.49e-2 down to 4.13e-3. | Yes |
+| Book error $`E`$ (Equation 8.7) per iteration, 40 iterations | No increase (Section 8.2.2) | Largest step below 1e-17 (round-off). Example: from 1.49e-2 down to 4.13e-3. | Yes |
 | `icp`, 300 iterations, against open3d point-to-point ICP without threshold, same clouds, same start | Same pose: < 0.01 deg, < 0.01 mm | 0.0 deg, 8.7e-12 mm | Yes |
 | RMSE of that `icp` result against `inlier_rmse` of open3d | Relative difference < 1e-6 | 0.00335249 against 0.00335249 | Yes |
 | Published pose aligns the two files | Mean distance source to target < 1 mm | 0.518 mm | Yes |
-| Basic ICP (cell 21) against its start, 6 starts | Lower $E$, lower mean distance, closer to the published pose, each start | True for each start. Error to the published pose: start 5.94 to 8.30 mm, basic ICP 0.89 to 1.95 mm. | Yes |
+| Basic ICP (cell 21) against its start, 6 starts | Lower $`E`$, lower mean distance, closer to the published pose, each start | True for each start. Error to the published pose: start 5.94 to 8.30 mm, basic ICP 0.89 to 1.95 mm. | Yes |
 | open3d ICP (cell 27), 6 starts | Fitness > 0.99, RMSE < 1 mm, > 95 % of the points within 2 mm | Fitness 1.0000, RMSE 0.546 to 0.559 mm, 100 % | Yes |
 | open3d ICP (cell 27) against the published pose, 6 starts | < 0.5 deg and < 0.5 mm, each start | 0.11 to 0.32 deg, 0.28 to 0.37 mm | Yes |
 | open3d ICP closer to the published pose than the basic ICP, 6 starts | True for each start | True for each start | Yes |
@@ -221,7 +225,6 @@ The numbers change from run to run because RANSAC is random. The pattern stays.
 The table gives the mean distance from each source point to the closest target point.
 The ranges come from the 6 starts and from the executed run. `stages.png` shows one start.
 
-
 | Stage | Mean distance | Points within 2 mm |
 |---|---|---|
 | No registration | 27.8 mm | 9 % |
@@ -231,8 +234,8 @@ The ranges come from the 6 starts and from the executed run. `stages.png` shows 
 
 `error_curve.png` shows the error of the basic ICP per iteration. It falls fast in the first iterations and never rises.
 
-One fact looks wrong but is correct. On the downsampled clouds the basic ICP reaches a lower $E$ than the open3d pose (4.15e-3 against 4.47e-3).
-The basic ICP minimizes exactly this $E$, with partners that are up to 6.5 mm apart. The lowest $E$ on coarse clouds is not the true pose.
+One fact looks wrong but is correct. On the downsampled clouds the basic ICP reaches a lower $`E`$ than the open3d pose (4.15e-3 against 4.47e-3).
+The basic ICP minimizes exactly this $`E`$, with partners that are up to 6.5 mm apart. The lowest $`E`$ on coarse clouds is not the true pose.
 
 ## Run time
 

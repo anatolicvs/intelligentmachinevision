@@ -1,7 +1,7 @@
 {
  "meta": {
   "date": "2026-11-28 20:56:14",
-  "host": "max-wn156.desy.de",
+  "host": "node-09ce",
   "python": "3.12.16",
   "numpy": "2.5.5",
   "python_control": "0.10.2",

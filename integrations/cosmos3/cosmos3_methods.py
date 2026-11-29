@@ -1,6 +1,6 @@
 """The action methods of Cosmos 3 in plain numpy, each one checked against cosmos-framework (ours).
 
-Plain words: Cosmos 3 turns a robot action into a short row of numbers, mixes it with noise and
+Cosmos 3 turns a robot action into a short row of numbers, mixes it with noise and
 learns to remove the noise. This file holds the small steps of that path as functions that you can
 read and call. ``tests/test_cosmos3_methods.py`` runs each function against the code of the
 framework, so the functions say what the framework does, not what we think it does.
@@ -39,7 +39,7 @@ MODE_SENTENCE = {   # transforms.py:49-54: the description of each mode in the f
 def sequence_plan(mode: str, video_length: int, action_length: int, temporal_downsample: int = 4) -> dict:
     """Which video frames and which action steps are given ("clean"), for one action mode.
 
-    Plain words: the model always sees one sequence: text, video frames, action steps. A mode is
+    The model always sees one sequence: text, video frames, action steps. A mode is
     only a choice of which parts are real data and which parts start as noise. The model removes
     the noise from the noisy parts. That is the whole difference between a policy, a forward
     dynamics model and an inverse dynamics model.
@@ -71,7 +71,7 @@ def sequence_plan(mode: str, video_length: int, action_length: int, temporal_dow
 def rotvec_to_matrix(rotvec: np.ndarray) -> np.ndarray:
     """Axis-angle vectors [...,3] to rotation matrices [...,3,3] (Rodrigues formula).
 
-    Plain words: the direction of the vector is the rotation axis, its length is the angle in radians.
+    The direction of the vector is the rotation axis, its length is the angle in radians.
     """
     rotvec = np.asarray(rotvec, dtype=np.float64)
     angle = np.linalg.norm(rotvec, axis=-1)[..., None, None]                # [...,1,1]
@@ -98,7 +98,7 @@ def matrix_to_rotvec(matrix: np.ndarray) -> np.ndarray:
 def matrix_to_rot6d(matrix: np.ndarray) -> np.ndarray:
     """Rotation matrices [...,3,3] to 6 numbers [...,6]: the first column, then the second column.
 
-    Plain words: a rotation matrix has 9 numbers but only 3 degrees of freedom. The first two
+    A rotation matrix has 9 numbers but only 3 degrees of freedom. The first two
     columns are enough: the third column is their cross product. A network predicts these 6
     numbers more easily than angles, because they have no jump at 180 degrees.
     """
@@ -170,7 +170,7 @@ def action_stats(rows: np.ndarray) -> dict[str, np.ndarray]:
 def normalize_action(action: np.ndarray, q01: np.ndarray, q99: np.ndarray, clamp: bool = True) -> np.ndarray:
     """Scale each action number so that q01 becomes -1 and q99 becomes +1.
 
-    Plain words: a position change is a few millimetres, a gripper value is 0 or 1. The network
+    A position change is a few millimetres, a gripper value is 0 or 1. The network
     wants all numbers in one range. ``clamp`` cuts the rare values outside the range, so the scaling
     loses these values on purpose.
     """
@@ -190,7 +190,7 @@ def denormalize_action(normalized: np.ndarray, q01: np.ndarray, q99: np.ndarray)
 def pad_action(action: np.ndarray, max_action_dim: int = 64) -> tuple[np.ndarray, int]:
     """Put actions [T,D] into the first D of ``max_action_dim`` slots. Return the padded array and D.
 
-    Plain words: one model serves robots with 7, 10 or 59 action numbers. Each action goes into a
+    One model serves robots with 7, 10 or 59 action numbers. Each action goes into a
     row of 64 slots. The unused slots are 0, and the model sets them to 0 again after it adds noise.
     """
     action = np.asarray(action, dtype=np.float64)
@@ -212,7 +212,7 @@ def domain_aware_linear(x: np.ndarray, domain_id: np.ndarray, weight_table: np.n
     bias_table:   [N,O]
     returns       [B,T,O]
 
-    Plain words: slot 3 is "rotation number 1" for LIBERO and "joint 4" for a DROID robot. So the
+    Slot 3 is "rotation number 1" for LIBERO and "joint 4" for a DROID robot. So the
     model keeps a separate table row for each robot type and picks the row by the domain id.
     The matrix of a domain has the shape [I,O] and the output is ``x @ W + b``.
     """
@@ -229,7 +229,7 @@ def flow_interpolate(data: np.ndarray, noise: np.ndarray, sigma: float) -> tuple
     """Mix data and noise at noise level ``sigma`` (0 = data, 1 = noise). Return the mix and the training target.
 
     mix = sigma * noise + (1 - sigma) * data. The target is the "velocity" noise - data.
-    Plain words: the network sees the mix and must say in which direction the noise lies.
+    The network sees the mix and must say in which direction the noise lies.
     """
     return sigma * noise + (1.0 - sigma) * data, noise - data
 
@@ -237,7 +237,7 @@ def flow_interpolate(data: np.ndarray, noise: np.ndarray, sigma: float) -> tuple
 def shift_sigma(sigma: np.ndarray, shift: float) -> np.ndarray:
     """Move noise levels toward 1: ``shift * sigma / (1 + (shift - 1) * sigma)``.
 
-    Plain words: with shift 5 the sampler spends more of its steps at high noise, where the coarse
+    With shift 5 the sampler spends more of its steps at high noise, where the coarse
     content of a picture or of a motion is decided. shift 1 changes nothing.
     """
     sigma = np.asarray(sigma, dtype=np.float64)

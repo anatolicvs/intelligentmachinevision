@@ -1,6 +1,6 @@
 """Stage 1: samples of a normal distribution, made from uniform samples only (sheet 04, Ex 1).
 
-Plain words. A computer gives uniform random numbers. A filter needs normal random numbers.
+A computer gives uniform random numbers. A filter needs normal random numbers.
 Three recipes turn uniforms into normals:
 
     sum of 12 uniforms   L06 p22: 1/2 * sum_{i=1..12} rand(-b, b) has mean 0 and standard deviation b.

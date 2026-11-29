@@ -1,6 +1,6 @@
 """Start the LIBERO policy server of cosmos-framework without the gated guardrail models (ours).
 
-Plain words: the upstream server loads two things at start: the policy, and a set of content
+The upstream server loads two things at start: the policy, and a set of content
 filters ("guardrails") for generated pictures and text. The filters are in the Hugging Face
 repository ``nvidia/Cosmos-Guardrail1``. That repository needs a token and accepted terms.
 Without them the server stops before it loads the policy:

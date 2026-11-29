@@ -6,7 +6,7 @@ Concepts taught (bridging ``third_party/urdf2vla/src/urdf2vla/sim/evaluate.py``,
   1. **Process-Decoupled ZeroMQ Policy Server (GR00T N1.7 protocol):**
      Runs the trained Flow-Matching VLA behind a live ZeroMQ REQ/REP server
      (``127.0.0.1:<free_port>``, msgpack + npy wire encoding) exactly as ``urdf2vla``
-     decouples ``urdf2vla_gr00t.sif`` from ``urdf2vla_arena.sif`` on Maxwell!
+     decouples ``urdf2vla_gr00t.sif`` from ``urdf2vla_arena.sif`` on a Slurm cluster!
   2. **``--replay`` Pipeline Verification (before trusting model rollouts):**
      Replays episode 0 directly through the exact same ZMQ server -> simulator path,
      proving actions, coordinate frames, and serialization are 100% bug-free.

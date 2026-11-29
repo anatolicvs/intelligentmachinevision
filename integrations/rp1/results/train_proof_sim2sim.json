@@ -1,6 +1,6 @@
 {
  "generated_by": "integrations/rp1/eval_policy.py",
- "host": "max-wng012.desy.de",
+ "host": "node-6360",
  "inference_commit": "fd7dfc9",
  "description_commit": "7b7d807",
  "licenses": {"rp1_description": "none (no LICENSE file, GitHub API license: null). Local evaluation only.", "roboparty_inference": "GPL-3.0 (LICENSE file). Config and ONNX files are read at run time, not copied.", "robolab": "BSD-3-Clause (LICENSE file). Read for the analysis only."},
@@ -12,7 +12,7 @@
    "config": "default",
    "variant": "24dof",
    "model_file": "mjcf/robot_24dof.xml",
-   "policy_file": "/data/dust/group/it/crystalsfirst/aytac/rp1/runs/logs/rsl_rl/rp1_24dof_flat/2026-11-28_23-44-48/exported/policy.onnx",
+   "policy_file": "$IMV_DATA/rp1/runs/logs/rsl_rl/rp1_24dof_flat/2026-11-28_23-44-48/exported/policy.onnx",
    "policy_bytes": 14368,
    "timing": {"name": "deploy", "timestep_s": 0.002, "decimation": 10, "target_low_pass_alpha": 0.33, "policy_rate_hz": 50.0},
    "seconds_per_episode": 10.0,

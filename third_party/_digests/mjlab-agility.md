@@ -21,8 +21,8 @@ The fork ships one trained Digit V3 run in `logs/` and `wandb/`.
 | Tasks found | `Mjlab-Velocity-Flat-Digit-V3`, `Mjlab-Velocity-Flat-Digit-V3-Load`, `Mjlab-Velocity-Rough-Digit-V3`. |
 | Smoke run | Slurm 25766449 on one H200: 256 worlds, 60 PPO iterations, 3 min 38 s. |
 | Smoke result | `model_0.pt`, `model_50.pt`, `model_59.pt` and one ONNX file. Mean reward -6.24. |
-| Full run | Slurm 25768273 on `hpcgwgpu`: 2048 worlds, 12,000 iterations. The job completed on 2026-11-13 in 2 h 45 min and wrote `model_11999.pt`. |
-| Run directory | `/data/dust/user/oezkanay/mjlab_runs/logs/rsl_rl/digit_velocity_flat/` |
+| Full run | Slurm 25768273 on a GPU node: 2048 worlds, 12,000 iterations. The job completed on 2026-11-13 in 2 h 45 min and wrote `model_11999.pt`. |
+| Run directory | `~/mjlab_runs/logs/rsl_rl/digit_velocity_flat/` |
 
 ## Core Architecture
 
@@ -69,27 +69,27 @@ flowchart LR
 
 ## Quickstart
 
-Run all commands from `repository root/third_party/mjlab-agility`.
+Start each block in the repository root. Each block enters `third_party/mjlab-agility`.
 The repo uses `uv`. A pixi recipe is not found in repo.
 
 Install (source: `docs/source/installation.rst` Method 2, `Makefile`):
 
 ```bash
-cd repository root/third_party/mjlab-agility
+cd third_party/mjlab-agility
 uv sync
 ```
 
 List the tasks (source: `pyproject.toml` `[project.scripts]`):
 
 ```bash
-cd repository root/third_party/mjlab-agility
+cd third_party/mjlab-agility
 uv run list_envs
 ```
 
 Train the simplest task (source: `README.md`; the logger field is in `src/mjlab/rl/config.py`):
 
 ```bash
-cd repository root/third_party/mjlab-agility
+cd third_party/mjlab-agility
 uv run train Mjlab-Velocity-Flat-Digit-V3 \
   --env.scene.num-envs 2048 \
   --agent.max-iterations 12000 \
@@ -101,7 +101,7 @@ The README command has no `--agent.logger` flag. The default logger is `wandb`.
 Play the shipped checkpoint (source: `src/mjlab/scripts/play.py`, field `checkpoint_file`):
 
 ```bash
-cd repository root/third_party/mjlab-agility
+cd third_party/mjlab-agility
 uv run play Mjlab-Velocity-Flat-Digit-V3 \
   --checkpoint-file logs/rsl_rl/digit_velocity_flat/2026-03-16_11-29-21/model_11999.pt \
   --viewer viser
@@ -110,7 +110,7 @@ uv run play Mjlab-Velocity-Flat-Digit-V3 \
 Check the task without a policy (source: `README.md`):
 
 ```bash
-cd repository root/third_party/mjlab-agility
+cd third_party/mjlab-agility
 uv run play Mjlab-Velocity-Flat-Digit-V3 --agent zero
 ```
 

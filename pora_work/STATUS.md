@@ -1,6 +1,6 @@
 # PoRA exercise status
 
-Written by `tools/pora_check.py` on 2026-11-16. Do not edit.
+Written by `tools/pora_check.py` on 2026-11-29. Do not edit.
 
 | Notebook | Type | Blocks filled | Status | Last run |
 |---|---|---|---|---|

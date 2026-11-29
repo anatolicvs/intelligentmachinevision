@@ -1,6 +1,6 @@
 """Stage 6: Monte Carlo localization, the particle filter on a map (L09 p20-34, p65-66; L15 p31-36).
 
-Plain words. Keep N guesses of the pose (particles). Each step:
+Keep N guesses of the pose (particles). Each step:
 
     1. move    each particle with the odometry motion model (proposal, L09 p26)
     2. weight  each particle with the sensor model: w_i <- w_i * p(z | x_i, m)  (importance weight, L09 p22)

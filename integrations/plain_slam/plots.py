@@ -1,7 +1,7 @@
 """Figures of the lesson, from the results file and the run directories of one study.
 
   pixi run --frozen -e ros python -m integrations.plain_slam.plots \
-      --runs /data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/runs/JOBID \
+      --runs $IMV_DATA/plain_slam_ws/runs/JOBID \
       --results integrations/plain_slam/figures/plain_slam_results.json --out integrations/plain_slam/figures
 """
 

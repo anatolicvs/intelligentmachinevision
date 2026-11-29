@@ -5,15 +5,14 @@ License of the data: CC BY-NC-SA 4.0. Source: https://huggingface.co/datasets/or
 
 Steps (run on a node with internet; 7.7 GB download, 3.8 GB after the conversion):
 
-  D=/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/data/newer_college/06_dynamic_spinning
+  D=${IMV_DATA:-$HOME/imv_data}/plain_slam_ws/data/newer_college/06_dynamic_spinning
   U=https://huggingface.co/datasets/ori-drs/newer_college_dataset/resolve/main/2020-ouster-os1-64-realsense
   mkdir -p $D && cd $D
   curl -L -O $U/06_dynamic_spinning/rosbag/rooster_2020-07-10-09-23-18_0.bag
   curl -L -O $U/06_dynamic_spinning/ground_truth/registered_poses.csv
   curl -L -O $U/04_calibration/kalibr_output/ouster_imu_lidar_transforms.yaml
   # ROS 1 bag -> ROS 2 bag (MCAP), LiDAR and IMU topics only. rosbags is a pure Python package.
-  source /etc/profile.d/modules.sh && module load maxwell pixi
-  E=/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/rosbags_env
+  E=${IMV_DATA:-$HOME/imv_data}/plain_slam_ws/rosbags_env
   pixi exec uv venv --python 3.12 $E && pixi exec uv pip install --python $E/bin/python rosbags
   $E/bin/rosbags-convert --src rooster_2020-07-10-09-23-18_0.bag --dst $D/ros2_lidar_imu --dst-storage mcap \
       --include-topic /os1_cloud_node/points /os1_cloud_node/imu

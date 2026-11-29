@@ -1,13 +1,12 @@
 #!/bin/bash
 #SBATCH --time=0-01:30:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxgpu
-#SBATCH --constraint="A100|L40S|H100|H200"
+# imv-gpu: default  # compute capability 8.0 or higher (A100, L40S, H100, H200)
 #SBATCH --job-name=cosmos3_infer
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Cosmos 3 (third_party/_digests/cosmos-framework.md), steps a and c: the environment check on a GPU node,
 # then inference with Cosmos3-Edge (the smallest base model, public, 9.18 GB) on one robot clip.
@@ -18,12 +17,13 @@
 #      one picture for each mode.
 # Submit from the repository root:
 #
-#   sbatch slurms/cosmos3_infer.sh
-#   sbatch --export=ALL,MODES="forward_dynamics" slurms/cosmos3_infer.sh        # one mode
-#   sbatch --export=ALL,CHECKPOINT=Cosmos3-Nano --constraint="A100-PCIE-80GB|A100-SXM4-80GB|H100|H200" slurms/cosmos3_infer.sh
+#   tools/submit.sh slurms/cosmos3_infer.sh
+#   tools/submit.sh --export=ALL,MODES="forward_dynamics" slurms/cosmos3_infer.sh        # one mode
+#   tools/submit.sh --export=ALL,CHECKPOINT=Cosmos3-Nano --constraint="$IMV_GPU_CONSTRAINT_80GB" slurms/cosmos3_infer.sh
 #
+# The last example selects the GPU class 80gb of your site file: run "source tools/env.sh" in your shell first.
 # Never V100: torch 2.10.0+cu130 has no kernels for it, and the attention code needs compute capability 75
-# (third_party/cosmos-framework/cosmos_framework/model/attention/backends.py:133-135). Keep the constraint.
+# (third_party/cosmos-framework/cosmos_framework/model/attention/backends.py:133-135). Keep the GPU class default.
 # This script does not use pixi. It uses the environment of integrations/cosmos3/install_env.sh.
 #
 # Install one time (login node or any node with internet):
@@ -33,7 +33,7 @@
 #   bash integrations/cosmos3/fetch_inputs.sh                          # 3 small files of the upstream examples
 #
 # Variables:
-#   COSMOS_ROOT  Default /data/dust/group/it/crystalsfirst/aytac/cosmos
+#   COSMOS_ROOT  Default $IMV_DATA/cosmos
 #   CHECKPOINT   Default Cosmos3-Edge. A registered name or a local directory.
 #   MODES        Default "forward_dynamics inverse_dynamics policy reasoner"
 #   EXTRA_ARGS   more arguments for cosmos_framework.scripts.inference. Default empty.
@@ -48,7 +48,8 @@
 # HF_HUB_OFFLINE=1: the job uses the files that fetch_assets.py put into $HF_HOME and downloads nothing.
 
 set -uo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+source "$REPO/tools/env.sh"
 CHECKPOINT=${CHECKPOINT:-Cosmos3-Edge}
 MODES=${MODES:-"forward_dynamics inverse_dynamics policy reasoner"}
 EXTRA_ARGS=${EXTRA_ARGS:-}

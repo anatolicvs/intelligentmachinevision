@@ -4,7 +4,7 @@ Each test checks one statement of OBC, or one agreement with python-control.
 Digest: third_party/_digests/obc.md.
 
 Run (from the repository root):
-  /data/dust/group/it/crystalsfirst/aytac/obc/venv/bin/python -m pytest -q fundamentals/closed_loop/tests/test_obc_crosscheck.py
+  "${IMV_DATA:-$HOME/imv_data}/obc/venv/bin/python" -m pytest -q fundamentals/closed_loop/tests/test_obc_crosscheck.py
   pixi run --frozen -e pora fund-test        # python-control is absent there: 3 tests skip
 """
 

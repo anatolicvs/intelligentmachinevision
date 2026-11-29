@@ -111,7 +111,8 @@ PAPERS: dict[str, tuple[str, str]] = {
 FILE_COURSES: dict[str, str] = {
     "freiburg_ss16": "http://ais.informatik.uni-freiburg.de/teaching/ss16/robotics/index_en.php",
 }
-LARGE_DATA = Path(os.environ.get("IMV_LARGE_DATA", "/data/dust/group/it/crystalsfirst/aytac"))
+# LARGE_DATA: $IMV_LARGE_DATA, else the large-data folder $IMV_DATA of tools/env.sh (default ~/imv_data).
+LARGE_DATA = Path(os.environ.get("IMV_LARGE_DATA", os.environ.get("IMV_DATA", "~/imv_data"))).expanduser()
 
 IMAGE_EXT = {"png", "jpg", "jpeg", "gif", "webp", "svg", "avif"}
 VIDEO_EXT = {"mp4", "webm", "mov", "m4v", "ogv"}

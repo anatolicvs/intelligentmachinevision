@@ -14,7 +14,12 @@ Credits, method and measured grasp: <a href="assets/readme/CREDITS.md"><code>ass
 
 ## Overview
 
-This repository is a practice loop for robot learning.
+> [!NOTE]
+> This repository is under construction.
+> Its primary purpose is to share my robot-learning experience in interactive form at [intelligentmachinevision.xyz](https://intelligentmachinevision.xyz/).
+
+This repository is a non-profit, open-source testbed for current robot-learning technologies.
+It is also a practice loop for robot learning.
 The loop is: read, simulate, train, check in a second simulator, run on a real arm.
 The target robot is the SO-101 arm with a wrist camera and an overhead camera.
 The work covers deep reinforcement learning, imitation learning and computer vision for manipulation.
@@ -51,7 +56,7 @@ flowchart LR
 
 | Item | Value |
 |---|---|
-| Environment tools | `pixi` and `uv`. On the Maxwell cluster: `module load maxwell pixi`. |
+| Environment tools | [`pixi`](https://pixi.sh) and [`uv`](https://docs.astral.sh/uv/). On a Slurm cluster, put module commands and partitions into a site file: [`tools/site.example.sh`](tools/site.example.sh). |
 | GPU | A100, L40S, H100 or H200. V100 nodes cannot run the current PyTorch wheels. |
 | Submodules | `git submodule update --init --depth 1 third_party/mujoco_playground` gets one repository. |
 
@@ -67,17 +72,33 @@ git submodule update --init --depth 1 third_party/mujoco_playground third_party/
 
 Then follow the Quickstart of [third_party/NAVIGATION.md](third_party/NAVIGATION.md).
 
-## Verification
+## Learning Path
 
-| Result | Evidence |
+Start at step 1, or at the first step that is new to you. Each step builds on the steps before it.
+
+| Step | What you do | Start here |
+|---|---|---|
+| 1. Math | Drag the numbers of the core formulas and watch a plot answer: Gaussians, Bayes' rule, Kalman filter, LQR, PPO. | [`interactive_math/`](interactive_math/) |
+| 2. Mobile robotics | Write the algorithms of a full course yourself: motion models, filters, mapping, SLAM, scan matching. | [`mobile_robotics/`](mobile_robotics/README.md), then `pixi run --frozen -e pora mr-status` |
+| 3. Fundamentals | Read a lesson, run its tests, change one parameter and compare the figures. | [`fundamentals/`](fundamentals/), then `pixi run --frozen -e pora fund-test` |
+| 4. Book exercises | Fill the exercise blocks of the notebooks of the book "Principles of Robot Autonomy". | [`pora_work/`](pora_work/README.md), then `pixi run --frozen -e pora pora-status` |
+| 5. Reinforcement learning | Write DQN, PPO and SAC yourself, then train them in simulation. | [`reinforcement_learning/`](reinforcement_learning/README.md), then `pixi run --frozen rl-smoke-a` |
+| 6. Imitation learning | Train behavior cloning and DAgger, then action chunking and vision-language-action policies. | [`imitation_learning/`](imitation_learning/README.md), then [`vla/`](vla/README.md) |
+| 7. Toward the real arm | Check a trained policy in a second simulator, serve it, and drive the simulated arm through ROS 2. | [`integrations/`](integrations/), then `pixi run --frozen -e ros ros-smoke` |
+
+### How to read a formula
+
+The lessons color each part of a formula by its role. The colors mean the same in every document and every notebook.
+
+| Color | Role of the part |
 |---|---|
-| SO-101 pick-cube policy, PPO, 1000 iterations | Success metric 0.997 in the training simulator. |
-| The same policy in plain CPU MuJoCo | 3 of 3 episodes succeeded (`tools/sim2sim_eval.py`). |
-| The same policy behind the RoboDojo policy protocol | 5 of 5 episodes, 2.1 ms inference latency (`integrations/robodojo/`). |
-| Browser view of the trained policy | The web viewer answered from the cluster node. |
-| openpi `pi05_libero` on the LIBERO benchmark, 2,000 trials | 1,933 successes: 96.65 % (95.8 % to 97.4 %). The published 96.85 % is not distinguishable (`vla/libero_eval/`). |
+| $`\textcolor{#3078db}{\textbf{blue}}`$ | state: what the robot estimates or controls |
+| $`\textcolor{#bd601c}{\textbf{orange}}`$ | uncertainty: variance, noise, error |
+| $`\textcolor{#168874}{\textbf{green}}`$ | data: measurement, reward, sample |
+| $`\textcolor{#c05192}{\textbf{pink}}`$ | weight: gain, step size, probability |
+| $`\textcolor{#7d6cc4}{\textbf{purple}}`$ | model: discount, horizon, matrix, threshold |
 
-The full list of checks and open items is in the Verification section of the guide.
+A legend under each formula names each colored part and says what it does. The rules are in [`tools/formula_style.md`](tools/formula_style.md).
 
 ## References
 
@@ -92,3 +113,8 @@ The complete reference list is in [third_party/REFERENCES.md](third_party/REFERE
 | VLA research | [State of VLA Research at ICLR 2026](https://mbreuss.github.io/blog_post_iclr_26_vla.html), [openpi](https://github.com/Physical-Intelligence/openpi), [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) |
 | Data and visualization | [Rerun](https://rerun.io/learn/what-is-rerun), [trossen-oss](https://github.com/rerun-io/trossen-oss), [examples-monorepo](https://github.com/rerun-io/examples-monorepo), [MuJoCo live viewer](https://live.mujoco.org/) |
 | Optimal control | [TinySDP](https://github.com/A2R-Lab/TinySDP), [GLASS](https://github.com/A2R-Lab/GLASS), [MPCGPU](https://github.com/A2R-Lab/MPCGPU), [arXiv 2610.29187](https://arxiv.org/abs/2610.29187) |
+
+## License
+
+The [Apache License 2.0](LICENSE) covers the original work in this repository.
+Third-party material keeps its own terms. [NOTICE](NOTICE) lists each exception: the course base files, the PoRA exercise copies, `sim/`, the paper PDFs and the git submodules.

@@ -1,6 +1,6 @@
 {
   "job": "26018294",
-  "run": "/data/dust/group/it/crystalsfirst/aytac/cosmos/outputs/infer_26018294",
+  "run": "$IMV_DATA/cosmos/outputs/infer_26018294",
   "modes": {
     "forward_dynamics": {
       "status": "success",
@@ -178,7 +178,7 @@
       "reasoner_text": "Got it, let's try to figure out what's in the image. First, there are two robotic arms with mechanical hands on a table. The table has some wooden structures, maybe a wooden box or platform. In the background, there's a person standing, a red ball on a table, and various lab or office equipment like chairs, desks, monitors. The setting looks like a research or testing environment for robotics. So the main elements are robotic arms, wooden structures, and a lab setting. Let's put that together.</think>\n\nThe image shows two robotic arms with mechanical hands positioned on a table with wooden structures, set in a lab or research environment with a person, equipment, and other items in the background."
     }
   },
-  "host": "max-wng043.desy.de",
+  "host": "node-7edb",
   "glibc": "2.34",
   "gpu": "NVIDIA A100-PCIE-40GB",
   "gpu_memory_gb": 42.4,

@@ -58,10 +58,12 @@ flowchart LR
 
 The repo documents a conda environment. A pixi recipe is not found in repo.
 `pyproject.toml` is at the repo root. `SETUP.md` step 5 names a subdirectory that has no `pyproject.toml`.
+Start each block in the repository root of this project. The install block keeps that path in `REPO`.
 
 Install (source: `SETUP.md` sections 2 to 6):
 
 ```bash
+REPO=$PWD
 conda create -n env_isaaclab python=3.12 -y
 conda activate env_isaaclab
 pip install --upgrade pip
@@ -72,14 +74,14 @@ cd IsaacLab && git checkout v3.0.0-beta2
 export ISAACLAB_PATH=$PWD
 pip install newton==1.2.1 mujoco-warp==3.8.0.3 warp-lang==1.13.0
 pip install "better-actuator-models @ git+https://github.com/Rhoban/bam@mjlab_frictionloss"
-cd repository root/third_party/isaaclab-microduck
+cd "$REPO/third_party/isaaclab-microduck"
 pip install -e . --no-deps
 ```
 
 Build the USD assets (source: `SETUP.md` section 6). Do this before the first training run:
 
 ```bash
-cd repository root/third_party/isaaclab-microduck
+cd third_party/isaaclab-microduck
 python scripts/dump_mjcf_reference.py
 python scripts/convert_assets.py --force
 python scripts/check_asset_parity.py --model walk
@@ -88,7 +90,7 @@ python scripts/check_asset_parity.py --model walk
 Run the smoke test, then train (source: `README.md` "Usage" section 2):
 
 ```bash
-cd repository root/third_party/isaaclab-microduck
+cd third_party/isaaclab-microduck
 python scripts/train.py --task=Isaac-BallKick-Flat-MicroDuck-v0 \
       --num_envs=64 --max_iterations=5 --headless
 python scripts/train.py --task=Isaac-BallKick-Flat-MicroDuck-v0 \
@@ -98,7 +100,7 @@ python scripts/train.py --task=Isaac-BallKick-Flat-MicroDuck-v0 \
 Play and export (source: `README.md` "Usage" section 3; set `RUN` to the timestamp directory):
 
 ```bash
-cd repository root/third_party/isaaclab-microduck
+cd third_party/isaaclab-microduck
 RUN=$(ls -1 logs/rsl_rl/microduck_ball_kick | tail -n 1)
 python scripts/play.py --task=Isaac-BallKick-Flat-MicroDuck-Play-v0 \
       --checkpoint $PWD/logs/rsl_rl/microduck_ball_kick/$RUN/model_5999.pt \
@@ -110,7 +112,7 @@ python scripts/play.py --task=Isaac-BallKick-Flat-MicroDuck-Play-v0 \
 | `--task`, `--num_envs`, `--max_iterations`, `--headless` | Isaac Lab flags. The wrapper passes all flags through. |
 | `--resume --load_run <timestamp> --checkpoint model_5999.pt` | Resume from a checkpoint. |
 | `--visualizer rerun`, `newton`, `kit` | Viewer selection. Use commas for more than one. |
-| `ISAACLAB_PATH` | Isaac Lab source checkout. The default is `/home/chronos/IsaacLab`. |
+| `ISAACLAB_PATH` | Isaac Lab source checkout. The default is a path in an upstream home directory (`scripts/_launcher.py:35`). |
 | `MICRODUCK_ISAACLAB_LOG_ROOT` | Root for `logs/`. The default is the repo root. |
 | `MICRODUCK_ISAACLAB_PYTHON` | Interpreter for `scripts/smoke.sh`. |
 | `MICRODUCK_USD_DIR`, `MICRODUCK_MJCF_DIR` | Asset directories. |
@@ -156,7 +158,7 @@ python scripts/play.py --task=Isaac-BallKick-Flat-MicroDuck-Play-v0 \
 | `RunParallel` needs an exported velocity policy. | Train and play the velocity task first. |
 | `--visualizer kit` and `newton` open windows. The docs use `DISPLAY=:1`. | Use `--headless` for training. Use `--visualizer rerun` and forward port 9090 for viewing. |
 | Two Rerun runs on one host clash on port 9090. | Run one Rerun viewer for each node. |
-| `smoke.sh` has a hard-coded default interpreter in `/home/chronos`. | Set `MICRODUCK_ISAACLAB_PYTHON` to the conda Python. |
+| `smoke.sh` has a hard-coded default interpreter in an upstream home directory. | Set `MICRODUCK_ISAACLAB_PYTHON` to the conda Python. |
 | Runs with few environments give misleading results (README: 4096 passed, 32 failed). | Use `--num_envs=4096` for real runs. |
 | `pip install -e . --no-deps` does not install `onnxruntime`. | Install `onnxruntime` separately to validate the ONNX file. |
 | V100 support of Isaac Sim 6.0.1 is not found in repo. | Use an L40S or H200 node. |

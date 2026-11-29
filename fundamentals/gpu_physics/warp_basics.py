@@ -1,6 +1,6 @@
 """Lab 1: one Warp kernel moves many pendulums at the same time.
 
-Plain words. A kernel is a small function. Warp runs it one time for each index.
+A kernel is a small function. Warp runs it one time for each index.
 On a GPU the runs happen at the same time, in thousands of threads.
 MuJoCo Warp and Newton are large collections of such kernels.
 

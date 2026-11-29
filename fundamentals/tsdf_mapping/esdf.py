@@ -1,6 +1,6 @@
 """Step 2 of the map: from the TSDF to an ESDF (Euclidean signed distance field), a slice and a cost map.
 
-Plain words. The TSDF knows the distance to a surface only in a thin band around it
+The TSDF knows the distance to a surface only in a thin band around it
 (four voxels by default). A planner needs the distance to the nearest obstacle everywhere:
 "how far can I move before I touch something?" That field is the ESDF.
 

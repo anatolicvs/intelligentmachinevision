@@ -1,8 +1,8 @@
 """Read the TensorBoard file of one training run and report if the reward rises (ours).
 
 Usage:
-  RUN=/data/dust/group/it/crystalsfirst/aytac/rp1/runs/logs/rsl_rl/rp1_24dof_flat/2026-11-28_23-59-00
-  /data/dust/group/it/crystalsfirst/aytac/rp1/train_ws/roboparty_train/.venv/bin/python \
+  RUN=$IMV_DATA/rp1/runs/logs/rsl_rl/rp1_24dof_flat/2026-11-28_23-59-00
+  $IMV_DATA/rp1/train_ws/roboparty_train/.venv/bin/python \
       integrations/rp1/train_report.py --run "$RUN" --job 26016936
 
 Outputs: integrations/rp1/results/train_proof.json, integrations/rp1/figures/rp1_train_reward.png
@@ -57,6 +57,9 @@ def tenth_means(values: np.ndarray) -> tuple[float, float]:
     return float(np.mean(values[:n])), float(np.mean(values[-n:]))
 
 
+UPSTREAM_ITERATIONS = 9001   # robolab/robolab/tasks/direct/base/agents/rp1_agent_cfg.py:19
+
+
 def build_report(run: pathlib.Path, scalars: dict, meta: dict) -> dict:
     report = {"generated_by": "integrations/rp1/train_report.py", "run_directory": str(run), **meta, "series": {}}
     for key, (steps, values) in scalars.items():
@@ -72,7 +75,11 @@ def build_report(run: pathlib.Path, scalars: dict, meta: dict) -> dict:
     report["checkpoints"] = sorted(p.name for p in run.glob("model_*.pt"))
     report["exported"] = sorted(p.name for p in (run / "exported").glob("*")) if (run / "exported").is_dir() else []
     report["status"] = "training path verified" if report["reward_rises"] else "reward did not rise"
-    report["note"] = ("A short run. It proves that the training path works on this cluster. "
+    iterations = reward["last_iteration"] + 1 if reward else 0
+    report["full_length"] = iterations >= UPSTREAM_ITERATIONS
+    report["note"] = ("The upstream run length. The sim-to-sim test of the exported file says how well the policy "
+                      "walks, not this report." if report["full_length"] else
+                      "A short run. It proves that the training path works on this cluster. "
                       "It is not a trained policy.")
     return report
 

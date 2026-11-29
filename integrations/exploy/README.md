@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: a trained policy needs code around it.
+A trained policy needs code around it.
 One part builds the observation vector from the robot state. One part scales the action into joint targets.
 This directory exports that code and the trained actor into one ONNX file with
 [exploy](../../third_party/_digests/exploy.md). It then proves that the file gives the same actions as PyTorch.
@@ -64,12 +64,13 @@ flowchart TD
 
 | Item | Value |
 |---|---|
-| Cluster | DESY Maxwell, glibc 2.34, Slurm. No GPU and no container necessary. |
-| Tools | `module load maxwell pixi`. pixi gives `uv`. |
+| Cluster | Slurm, glibc 2.34. No GPU and no container necessary. |
+| Tools | pixi (https://pixi.sh). pixi gives `uv`. |
+| Data folder | `$IMV_DATA`, default `~/imv_data` ([`tools/env.sh`](../../tools/env.sh)) |
 | Submodules | `third_party/exploy` at `53f3222`, `third_party/mjlab-agility` at `c6be1fb` |
-| Checkpoint | `/data/dust/user/oezkanay/mjlab_runs/logs/rsl_rl/digit_velocity_flat/2026-11-13_01-04-20/model_11999.pt` |
-| Python environment | `/data/dust/group/it/crystalsfirst/aytac/exploy/venv`: Python 3.12, torch 2.9.0, mjlab 1.1.1, rsl_rl 4.0.1, onnxruntime 1.32.0, numpy 2.3.4. 9 GB. |
-| C++ environment (optional) | `/data/dust/group/it/crystalsfirst/aytac/exploy/cpp/exploy_53f3222/.pixi`: gcc 14.4, CMake 4.4, onnxruntime-cpp 1.26.0. 6 GB. |
+| Checkpoint | `~/mjlab_runs/logs/rsl_rl/digit_velocity_flat/2026-11-13_01-04-20/model_11999.pt` |
+| Python environment | `$IMV_DATA/exploy/venv`: Python 3.12, torch 2.9.0, mjlab 1.1.1, rsl_rl 4.0.1, onnxruntime 1.32.0, numpy 2.3.4. 9 GB. |
+| C++ environment (optional) | `$IMV_DATA/exploy/cpp/exploy_53f3222/.pixi`: gcc 14.4, CMake 4.4, onnxruntime-cpp 1.26.0. 6 GB. |
 | Internet | Only for the two install commands. The Slurm job needs none. |
 
 The Python environment repeats the package set of `third_party/mjlab-agility/.venv` and adds onnxruntime.
@@ -77,43 +78,42 @@ No existing environment of the repository changes.
 
 ## Quickstart
 
-Each block sets its own directory.
+Run all commands from the repository root.
 
 1. Create the Python environment (one time, on a node with internet):
 
 ```bash
-cd repository root
 bash integrations/exploy/install_env.sh
 ```
 
 2. Optional: build the C++ controller (one time, on a node with internet):
 
 ```bash
-cd repository root
 bash integrations/exploy/build_cpp.sh
 ```
 
 3. Submit the job:
 
 ```bash
-cd repository root
-sbatch slurms/exploy_export.sh
+tools/submit.sh slurms/exploy_export.sh
 ```
 
 4. Read the result:
 
 ```bash
-grep SUMMARY "$(ls -t logs/exploy_export_*.out | head -n 1)"
+source tools/env.sh
+grep SUMMARY "$(ls -t "${IMV_LOGS:-logs}"/exploy_export_*.out | head -n 1)"
 ```
 
-A smoke test takes 6 minutes: `sbatch --export=ALL,QUICK=1 slurms/exploy_export.sh`.
+A smoke test takes 6 minutes: `tools/submit.sh --export=ALL,QUICK=1 slurms/exploy_export.sh`.
+Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/exploy_export.sh`.
 
-Run the steps by hand on an interactive node, for example `max-wng018`. The first export takes 4 minutes:
+Run the steps by hand on an interactive node. The first export takes 4 minutes:
 
 ```bash
-cd repository root
+source tools/env.sh
 export PYTHONDONTWRITEBYTECODE=1 WANDB_MODE=disabled
-PY=/data/dust/group/it/crystalsfirst/aytac/exploy/venv/bin/python
+PY=$IMV_DATA/exploy/venv/bin/python
 $PY integrations/exploy/export_trained_policy.py
 $PY integrations/exploy/verify_onnx.py --samples 200 --episodes 1 --steps 100
 $PY -m pytest -q -p no:cacheprovider integrations/exploy/tests
@@ -146,14 +146,17 @@ The joint order and the gains are in the metadata keys `obj.robot.joints` and `o
 Run the file without a simulator and without torch:
 
 ```bash
-cd repository root/integrations/exploy
-/data/dust/group/it/crystalsfirst/aytac/exploy/venv/bin/python - <<'PY'
+source tools/env.sh
+cd integrations/exploy
+"$IMV_DATA/exploy/venv/bin/python" - <<'PY'
+import os
+import pathlib
+
 import numpy as np
 from onnx_policy import ExployOnnxPolicy
 
-policy = ExployOnnxPolicy(
-    "/data/dust/group/it/crystalsfirst/aytac/exploy/exports/digit_v3_flat/digit_v3_flat_policy.onnx"
-)
+data = pathlib.Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser()
+policy = ExployOnnxPolicy(data / "exploy/exports/digit_v3_flat/digit_v3_flat_policy.onnx")
 state = {name: np.zeros(policy.input_shape(name), np.float32) for name in policy.state_input_names}
 state["obj.robot.torso.w_Q_b"][0, 0] = 1.0  # upright torso
 state["cmd.se2_velocity.twist"][0, 0] = 0.5  # 0.5 m/s forward
@@ -177,7 +180,7 @@ PY
 |---|---|---|
 | both | `--task` | `Mjlab-Velocity-Flat-Digit-V3` |
 | both | `--checkpoint` | `model_11999.pt` (path in Prerequisites) |
-| both | `--out` | `/data/dust/group/it/crystalsfirst/aytac/exploy/exports/digit_v3_flat` |
+| both | `--out` | `$IMV_DATA/exploy/exports/digit_v3_flat` |
 | `export_trained_policy.py` | `--eval-episodes`, `--eval-steps` | 2, 100 (the values of the exploy example) |
 | `export_trained_policy.py` | `--verbose-eval` | off. Prints the exploy mismatch tables. |
 | `verify_onnx.py` | `--samples` | 1000 |
@@ -188,7 +191,7 @@ The variables of the Slurm script are in its header: `TASK`, `CHECKPOINT`, `OUT`
 
 ### Output files
 
-All in `/data/dust/group/it/crystalsfirst/aytac/exploy/exports/digit_v3_flat/`:
+All in `$IMV_DATA/exploy/exports/digit_v3_flat/`:
 
 | File | Content |
 |---|---|
@@ -201,8 +204,8 @@ All in `/data/dust/group/it/crystalsfirst/aytac/exploy/exports/digit_v3_flat/`:
 
 ## Verification
 
-Run of 2026-11-28: Slurm 26014560, partition `maxcpu`, node `max-wn151` (AMD EPYC 9554), 5 min 33 s, exit code 0.
-Command: `sbatch slurms/exploy_export.sh`. Log: `logs/exploy_export_26014560.out`.
+Run of 2026-11-28: Slurm 26014560 on a CPU node (AMD EPYC 9554), 5 min 33 s, exit code 0.
+Command: `tools/submit.sh slurms/exploy_export.sh`. Source: the log of Slurm job 26014560.
 
 | Step | Check | Result |
 |---|---|---|
@@ -230,8 +233,8 @@ Other runs on 2026-11-28:
 
 | Run | Result |
 |---|---|
-| Slurm 26014388, same command, `max-wn151` | Exit code 0. Same numbers. |
-| Slurm 26014261, `QUICK=1`, `max-wn056` (Intel Xeon E5-2640 v4) | Exit code 0 in 6 min. Latency mean 0.110 ms, p99 0.137 ms. |
+| Slurm 26014388, same command, same node | Exit code 0. Same numbers. |
+| Slurm 26014261, `QUICK=1`, a CPU node (Intel Xeon E5-2640 v4) | Exit code 0 in 6 min. Latency mean 0.110 ms, p99 0.137 ms. |
 | `bash integrations/exploy/install_env.sh` into an empty directory | Exit code 0 in 1 min 35 s |
 | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py integrations/exploy/README.md` | 0 long |
 
@@ -242,7 +245,7 @@ Other runs on 2026-11-28:
 | No robot | No hardware ran this file. The C++ loopback run has no physics. |
 | One task | We tested the scripts on the flat Digit V3 task only. The rough task adds a height scan input. |
 | First cycles of the C++ controller | It starts with step count 1 and zero memory. For 3 cycles the file commands 0 rad on all joints. Hold the robot with your own code in that time. |
-| CPU simulator | One simulator step takes 36 ms on an EPYC 9554 core and 86 ms on `max-wng018`. |
+| CPU simulator | One simulator step takes 36 ms on an EPYC 9554 core and 86 ms on our interactive node. |
 | Seeded rollouts need a timer reset | mjlab 1.1.1 does not restart the `push_robot` timer at a reset (`third_party/mjlab-agility/src/mjlab/managers/event_manager.py:224-232`). `verify_onnx.reset_env` restarts it. Without that, one seed gave returns from 5.14 to 6.11 in 100 steps. |
 | Trace rule | A direct buffer copy in `apply_actions` (`out[:] = memory`) exports the old value. A comment in `tests/test_onnx_policy.py` gives the rule. |
 | SO-101 | Its training environment is `reaf.simulation.torch` in `mujoco_playground`: PyTorch, but exploy has adapters for mjlab and Isaac Lab only. An `ExportableEnvironment` subclass is necessary first. |

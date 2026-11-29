@@ -86,9 +86,11 @@ What the picture does not prove:
 ## Make the image again
 
 ```bash
-sbatch slurms/hero_image.sh                         # tests, simulation, picture: about 1 minute on 32 CPU cores
-sbatch --export=ALL,SWEEP=1 slurms/hero_image.sh    # also the friction and size sweep
+tools/submit.sh slurms/hero_image.sh                         # tests, simulation, picture: about 1 minute on 32 CPU cores
+tools/submit.sh --export=ALL,SWEEP=1 slurms/hero_image.sh    # also the friction and size sweep
 ```
+
+Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/hero_image.sh`.
 
 Result: `assets/readme/so100_apple.jpg` (1600 x 900 pixels) and `assets/readme/so100_apple_grasp.json`.
 The header of [`slurms/hero_image.sh`](../../slurms/hero_image.sh) has the one-time install of the renderer (970 MB, outside the repository).

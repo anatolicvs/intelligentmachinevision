@@ -6,7 +6,7 @@ Sources: the notebook text, the helper `unicycle_utils.py`, the raw chapter `thi
 > **Status: all four blocks have a verified solution, but the notebook stops in its last code cell.**
 > The cause is a defect in the upstream files, not in a block. See "Upstream defect" below.
 
-## The idea in plain words
+## The idea
 
 A unicycle cannot move sideways, so its equations of motion are nonlinear.
 The position $`(x, y)`$ is a flat output: the position and its time derivatives fix each state and each control.
@@ -65,10 +65,21 @@ Function: `compute_traj_coeffs`.
 | Common mistake 2 | You use a different coefficient order in Block 0 and in Block 1. The docstring gives only the shape `(8,)`. |
 | Common mistake 3 | You call `np.linalg.inv`. The notebook hint asks for `np.linalg.solve`, which is more accurate. |
 
+The linear system gives the four coefficients of $`x_d(t)`$. With them, the path starts in `s_0` and ends in `s_f`.
+
 ```math
-\begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 1 & t_f & t_f^2 & t_f^3 \\ 0 & 1 & 2 t_f & 3 t_f^2 \end{bmatrix}
-\begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix} =
-\begin{bmatrix} x_0 \\ v_0 \cos\theta_0 \\ x_f \\ v_f \cos\theta_f \end{bmatrix}
+\textcolor{#7d6cc4}{\begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 1 & t_f & t_f^2 & t_f^3 \\ 0 & 1 & 2 t_f & 3 t_f^2 \end{bmatrix}}
+\textcolor{#3078db}{\begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix}} =
+\textcolor{#168874}{\begin{bmatrix} x_0 \\ v_0 \cos\theta_0 \\ x_f \\ v_f \cos\theta_f \end{bmatrix}}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{M} &\quad \textcolor{#7d6cc4}{\textbf{condition matrix}\text{: basis and its derivative at }0\text{ and }t_f}
+\\ \textcolor{#3078db}{(x_1, x_2, x_3, x_4)} &\quad \textcolor{#3078db}{\textbf{coefficients}\text{: the unknowns of the cubic }x_d(t)}
+\\ \textcolor{#168874}{(x_0,\ v_0\cos\theta_0,\ x_f,\ v_f\cos\theta_f)} &\quad \textcolor{#168874}{\textbf{boundary values}\text{: }x\text{ position and }x\text{ velocity at both ends}}
+\end{aligned}
 ```
 
 The system for y has the same matrix. Its right-hand side uses $`y_0`$, $`v_0\sin\theta_0`$, $`y_f`$, $`v_f\sin\theta_f`$.
@@ -90,6 +101,20 @@ Function: `compute_traj`.
 | Common mistake 2 | You put the columns in a different order. `get_desired_state` reads columns 0, 1, 4, 5, 6, 7. |
 | Limit | `np.arctan2` jumps at $`\pm\pi`$. This reference stays between $`-\pi/2`$ and 1.07 rad, so no jump occurs. For other end states, `np.unwrap` gives a smooth plot. |
 
+The reference speed and heading follow from the velocity of the flat output. Block 2 reads both values from `traj` to compute the controls.
+
+```math
+v_d = \textcolor{#3078db}{\sqrt{\dot{x}_d^2 + \dot{y}_d^2}}, \qquad \theta_d = \textcolor{#3078db}{\operatorname{atan2}(\dot{y}_d, \dot{x}_d)}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{\sqrt{\dot{x}_d^2 + \dot{y}_d^2}} &\quad \textcolor{#3078db}{\textbf{speed}\text{: length of the reference velocity vector}}
+\\ \textcolor{#3078db}{\operatorname{atan2}(\dot{y}_d, \dot{x}_d)} &\quad \textcolor{#3078db}{\textbf{heading}\text{: direction of that vector, in all four quadrants}}
+\end{aligned}
+```
+
 ### Block 2: open-loop controls
 
 Function: `compute_controls`.
@@ -102,13 +127,25 @@ Function: `compute_controls`.
 | Common mistake 1 | You omit the division by $`v`$ in $`\omega`$. The determinant of $`J`$ is $`v`$. |
 | Common mistake 2 | You compute `a` and `om` as finite differences of `v` and `th`. This is less accurate, and it fails at an angle jump. |
 
+The matrix $`J`$ links the control to the acceleration of the flat output. Its inverse turns the reference acceleration into the open-loop controls.
+
 ```math
-\begin{bmatrix} \ddot{x} \\ \ddot{y} \end{bmatrix} =
-\underbrace{\begin{bmatrix} \cos\theta & -v\sin\theta \\ \sin\theta & v\cos\theta \end{bmatrix}}_{J(\theta, v)}
-\begin{bmatrix} a \\ \omega \end{bmatrix}
+\textcolor{#3078db}{\begin{bmatrix} \ddot{x} \\ \ddot{y} \end{bmatrix}} =
+\textcolor{#7d6cc4}{\underbrace{\begin{bmatrix} \cos\theta & -v\sin\theta \\ \sin\theta & v\cos\theta \end{bmatrix}}_{J(\theta, v)}}
+\textcolor{#3078db}{\begin{bmatrix} a \\ \omega \end{bmatrix}}
 \quad\Longrightarrow\quad
 a = \ddot{x}\cos\theta + \ddot{y}\sin\theta, \qquad
-\omega = \frac{-\ddot{x}\sin\theta + \ddot{y}\cos\theta}{v}
+\omega = \frac{-\ddot{x}\sin\theta + \ddot{y}\cos\theta}{\textcolor{#3078db}{v}}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{(\ddot{x}, \ddot{y})} &\quad \textcolor{#3078db}{\textbf{virtual input}\text{: acceleration of the flat output}}
+\\ \textcolor{#7d6cc4}{J(\theta, v)} &\quad \textcolor{#7d6cc4}{\textbf{input map}\text{: maps the control to the virtual input}}
+\\ \textcolor{#3078db}{(a, \omega)} &\quad \textcolor{#3078db}{\textbf{control}\text{: acceleration along the heading, turn rate}}
+\\ \textcolor{#3078db}{v} &\quad \textcolor{#3078db}{\textbf{speed}\text{: equals }\det J\text{, must not be }0}
+\end{aligned}
 ```
 
 In words: $`a`$ is the acceleration along the heading. $`\omega`$ is the acceleration across the heading, divided by the speed.
@@ -134,16 +171,44 @@ Function: `TrajectoryTracker.compute_control`.
 | Common mistake 3 | You write the error as $`x - x_d`$ and keep the plus signs. The feedback then pushes the robot away. |
 | Common mistake 4 | You name the result `ω`. The next line of the cell reads `om`. |
 
+The PD law computes the virtual input from the reference and the actual state. It pushes the robot back to the path after each disturbance. The law for $`w_2`$ has the same parts as the law for $`w_1`$.
+
 ```math
-w_1 = \ddot{x}_d + k_{px}(x_d - x) + k_{dx}(\dot{x}_d - \dot{x}), \qquad
+w_1 = \textcolor{#3078db}{\ddot{x}_d} + \textcolor{#c05192}{k_{px}}\textcolor{#bd601c}{(x_d - x)} + \textcolor{#c05192}{k_{dx}}\textcolor{#bd601c}{(\dot{x}_d - \dot{x})}, \qquad
 w_2 = \ddot{y}_d + k_{py}(y_d - y) + k_{dy}(\dot{y}_d - \dot{y})
 ```
 
 ```math
-\ddot{e}_x + k_{dx}\dot{e}_x + k_{px} e_x = 0, \qquad \ddot{e}_y + k_{dy}\dot{e}_y + k_{py} e_y = 0
+% legend
+\begin{aligned}
+\textcolor{#3078db}{\ddot{x}_d} &\quad \textcolor{#3078db}{\textbf{feedforward}\text{: acceleration of the reference, avoids a lag}}
+\\ \textcolor{#c05192}{k_{px}} &\quad \textcolor{#c05192}{\textbf{position gain}\text{: pulls }x\text{ toward }x_d}
+\\ \textcolor{#bd601c}{(x_d - x)} &\quad \textcolor{#bd601c}{\textbf{position error}\text{: reference minus actual position}}
+\\ \textcolor{#c05192}{k_{dx}} &\quad \textcolor{#c05192}{\textbf{velocity gain}\text{: damps the approach}}
+\\ \textcolor{#bd601c}{(\dot{x}_d - \dot{x})} &\quad \textcolor{#bd601c}{\textbf{velocity error}\text{: reference minus actual velocity}}
+\end{aligned}
 ```
 
-The second line is the error equation of Example 3.1.2. With the notebook gains $`k_p = k_d = 2`$ its roots are $`-1 \pm i`$.
+Under this law, the tracking error obeys a linear differential equation of second order (Example 3.1.2). For positive gains, the error decays exponentially to zero.
+
+```math
+\ddot{e}_x + \textcolor{#c05192}{k_{dx}}\textcolor{#bd601c}{\dot{e}_x} + \textcolor{#c05192}{k_{px}} \textcolor{#bd601c}{e_x} = 0, \qquad \ddot{e}_y + k_{dy}\dot{e}_y + k_{py} e_y = 0
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{k_{dx}} &\quad \textcolor{#c05192}{\textbf{velocity gain}\text{: a damper, brakes the error rate}}
+\\ \textcolor{#bd601c}{\dot{e}_x} &\quad \textcolor{#bd601c}{\textbf{velocity error}\text{: }\dot{x}_d - \dot{x}}
+\\ \textcolor{#c05192}{k_{px}} &\quad \textcolor{#c05192}{\textbf{position gain}\text{: a spring, pulls the error back to }0}
+\\ \textcolor{#bd601c}{e_x} &\quad \textcolor{#bd601c}{\textbf{position error}\text{: }x_d - x\text{, decays to }0}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/14_pid_control.py`](../../interactive_math/robotics/14_pid_control.py).
+For a mass of 1, its PD loop has the same error equation.
+
+With the notebook gains $`k_p = k_d = 2`$ its roots are $`-1 \pm i`$.
 An initial position error $`e_0`$ with zero velocity error then decays as $`e_0\, e^{-t}(\cos t + \sin t)`$. The Verification table tests this curve.
 Block 2 and Block 3 use the same map $`J^{-1}`$. Block 2 writes it in closed form, and Block 3 calls the solver.
 

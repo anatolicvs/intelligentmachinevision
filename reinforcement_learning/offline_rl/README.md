@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: offline RL learns a policy from a fixed dataset. It never tries a new action in the world.
+Offline RL learns a policy from a fixed dataset. It never tries a new action in the world.
 The danger: the Q-function guesses values for actions that the data never shows. The `max` in the Bellman
 backup picks the most optimistic guess. The policy then follows a fantasy.
 Conservative Q-learning (CQL) pushes those guesses down.
@@ -25,10 +25,10 @@ A conservative student assumes "unknown move = probably bad".
 
 | Word | Meaning |
 |---|---|
-| Behavior policy $\pi_\beta$ | The policy that collected the dataset (S16). |
+| Behavior policy $`\pi_\beta`$ | The policy that collected the dataset (S16). |
 | Data weights | The distribution over (state, action) that the data comes from. The notebook calls it the weighting. |
 | OOD action | An action outside the data, "out of distribution" (S42). |
-| Overestimation | Learned Q above the true $Q^*$ (S22, S49). |
+| Overestimation | Learned Q above the true $`Q^*`$ (S22, S49). |
 | FQI | Fitted Q-iteration: Bellman backup, then regression of a network onto the targets (S14). |
 | CQL | Conservative Q-learning: FQI plus a term that pushes Q down at actions that the data does not support (S54-56). |
 | Normalized return | Return of the greedy policy divided by the optimal return. Computed exactly (ours). |
@@ -54,15 +54,17 @@ The three ideas of the tutorial, one line each:
 
 ### The CQL objective
 
-Plain words: lower the "soft maximum" of Q in each data state. Raise Q at the actions in the data.
+Lower the "soft maximum" of Q in each data state. Raise Q at the actions in the data.
 Keep the usual TD error small.
 
-$$\min_Q\ \alpha\,\mathbb{E}_{s\sim\mathcal D}\Big[\log\sum_a e^{Q(s,a)}-\mathbb{E}_{a\sim\hat\pi_\beta}[Q(s,a)]\Big]+\tfrac12\,\mathbb{E}_{s,a,s'\sim\mathcal D}\big[(Q-\hat{\mathcal B}\hat Q)^2\big]\qquad\text{(S56)}$$
+```math
+\min_Q\ \alpha\,\mathbb{E}_{s\sim\mathcal D}\Big[\log\sum_a e^{Q(s,a)}-\mathbb{E}_{a\sim\hat\pi_\beta}[Q(s,a)]\Big]+\tfrac12\,\mathbb{E}_{s,a,s'\sim\mathcal D}\big[(Q-\hat{\mathcal B}\hat Q)^2\big]\qquad\text{(S56)}
+```
 
 | Variant | Term | Guarantee (S55) | Code |
 |---|---|---|---|
-| CQL-v1 | Only push down $\log\sum_a e^{Q}$ | Every $Q(s,a)$ is a lower bound. "Can be too conservative!" | `algorithms.py` `project_qvalues_cql(variant="v1")`, the notebook default (C10) |
-| CQL-v2 | Push down $\log\sum_a e^{Q}$, push up $Q$ on data | Only $V(s)$ is a lower bound. "Much tighter". | `variant="v2"` (ours: the notebook leaves it as a commented term) |
+| CQL-v1 | Only push down $`\log\sum_a e^{Q}`$ | Every $`Q(s,a)`$ is a lower bound. "Can be too conservative!" | `algorithms.py` `project_qvalues_cql(variant="v1")`, the notebook default (C10) |
+| CQL-v2 | Push down $`\log\sum_a e^{Q}`$, push up $`Q`$ on data | Only $`V(s)`$ is a lower bound. "Much tighter". | `variant="v2"` (ours: the notebook leaves it as a commented term) |
 
 ## Prerequisites
 
@@ -177,13 +179,13 @@ They recommend fitted Q-evaluation (FQE) for policy selection (S64). This lesson
 | `conservative_q_iteration(..., cql_alpha, variant)` | `algorithms.py` | C10 |
 | `dataset_weights(env, q_star, composition, rng)`, `sample_dataset(...)` | `algorithms.py` | C15, C16 |
 | `overestimation_metrics(env, q, q_star, weights)` | `algorithms.py` | C20, plus exact return (ours) |
-| `policy_return(env, policy)` | `algorithms.py` | ours, $V^\pi=(I-\gamma P^\pi)^{-1}r$ (S36) |
+| `policy_return(env, policy)` | `algorithms.py` | ours, $`V^\pi=(I-\gamma P^\pi)^{-1}r`$ (S36) |
 
 ## Connections in this repository
 
 | Topic | Where | Link |
 |---|---|---|
-| Behavioral cloning error $O(T^2)$ | S21 | [`imitation_learning/tutorials/icml2018_il/`](../../imitation_learning/tutorials/icml2018_il/README.md) measures it |
+| Behavioral cloning error $`O(T^2)`$ | S21 | [`imitation_learning/tutorials/icml2018_il/`](../../imitation_learning/tutorials/icml2018_il/README.md) measures it |
 | Q-learning with a network | `exercises/ex2_dqn.py` | DQN is online; this lesson removes the online data |
 | Offline data of real robots | Open X-Embodiment, LeRobot datasets | [`third_party/_digests/rt-x.md`](../../third_party/_digests/rt-x.md) |
 | CMU 16-831 L11 Advanced RL | private notes `sim/research_notes/lecture_L11_advanced_rl.md` | covers the same algorithm families |

@@ -1,11 +1,11 @@
 #!/bin/bash
 # Create the Python environment for the exploy integration (ours).
-# Run one time on a node with internet (login node or max-wng*). About 9 GB, 2 minutes.
+# Run one time on a node with internet, for example the login node. About 9 GB, 2 minutes.
 #
 #   bash integrations/exploy/install_env.sh
 #
 # Variables:
-#   EXPLOY_ROOT   target directory. Default /data/dust/group/it/crystalsfirst/aytac/exploy
+#   EXPLOY_ROOT   target directory. Default $IMV_DATA/exploy
 #
 # The environment is a copy of the package set of third_party/mjlab-agility/.venv
 # (requirements.lock.txt) plus onnxruntime. It installs mjlab and exploy as editable packages.
@@ -16,11 +16,11 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
-EXPLOY_ROOT=${EXPLOY_ROOT:-/data/dust/group/it/crystalsfirst/aytac/exploy}
+# shellcheck source=tools/env.sh
+source "$REPO/tools/env.sh"
+EXPLOY_ROOT=${EXPLOY_ROOT:-$IMV_DATA/exploy}
 VENV=$EXPLOY_ROOT/venv
 
-source /etc/profile.d/modules.sh
-module load maxwell pixi
 mkdir -p "$EXPLOY_ROOT"
 cd "$EXPLOY_ROOT"
 

@@ -52,12 +52,13 @@ flowchart LR
 
 ## Quickstart
 
-Run all commands from the repo root. The docs show a `>` prompt; the blocks below omit it.
+Start in the repository root. The `cd` of step 1 enters `third_party/ros_k8s`. All later commands run there.
+The docs show a `>` prompt; the blocks below omit it.
 
 1. Install Docker, kubectl and kind. Source: `docs/Install_Kubernetes_Packages.md`.
 
 ```bash
-cd repository root/third_party/ros_k8s
+cd third_party/ros_k8s
 sudo ./scripts/install_k8s_packages.sh
 ```
 

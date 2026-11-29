@@ -1,9 +1,9 @@
-# Cosmos 3 on Maxwell: a world-action model that you can run
+# Cosmos 3 on a Slurm cluster: a world-action model that you can run
 
 ## Overview
 
-Plain words: Cosmos 3 is one network that reads text, video and robot actions. It also writes them.
-This lesson runs it on the DESY Maxwell cluster: no Docker, no sudo, no Hugging Face token.
+Cosmos 3 is one network that reads text, video and robot actions. It also writes them.
+This lesson runs it on a Slurm cluster: no Docker, no sudo, no Hugging Face token.
 You run the tests of the framework. You run three action modes on one robot clip.
 Then you run a public LIBERO policy in the simulator and compare it with pi0.5.
 
@@ -17,11 +17,11 @@ The digest holds the long term table and the source of each fact. This file is t
 | Lesson | Question | You run | Measured here |
 |---|---|---|---|
 | 1 | Does the framework install on glibc 2.34? | `install_env.sh` | Yes. 445 packages. The highest need is `GLIBC_2.34`. |
-| 2 | Do its tests pass without a GPU and without a model? | `sbatch slurms/cosmos3_tests.sh` | 3,174 of 3,226 pass. 2 fail. |
-| 3 | What do forward dynamics, inverse dynamics and a policy do with one clip? | `sbatch slurms/cosmos3_infer.sh` | 1.2 to 3.8 s for each sample. Action error 0.006 against 0.14. |
+| 2 | Do its tests pass without a GPU and without a model? | `tools/submit.sh slurms/cosmos3_tests.sh` | 3,174 of 3,226 pass. 2 fail. |
+| 3 | What do forward dynamics, inverse dynamics and a policy do with one clip? | `tools/submit.sh slurms/cosmos3_infer.sh` | 1.2 to 3.8 s for each sample. Action error 0.006 against 0.14. |
 | 4 | How does a recorded action become model numbers? | `cosmos3_methods.py`, `libero_data_check.py` | 7 numbers become 10. One sample is 300 video tokens and 16 action tokens. |
 | 5 | For which robots can a checkpoint act? | `action_head_audit.py` | The Edge base model: 10 robot types. Not LIBERO. Not SO-101. |
-| 6 | How good and how fast is the public LIBERO policy? | `sbatch slurms/cosmos3_libero_eval.sh` | 476 of 500 trials (95.2 %). 1.59 s for one chunk of 16 actions on an A100. |
+| 6 | How good and how fast is the public LIBERO policy? | `tools/submit.sh slurms/cosmos3_libero_eval.sh` | 476 of 500 trials (95.2 %). 1.59 s for one chunk of 16 actions on an A100. |
 
 Terms of this lesson. One term for each concept:
 
@@ -36,7 +36,7 @@ Terms of this lesson. One term for each concept:
 | Trial | One episode of one task from one start state. |
 | Wilson interval | The 95 % range of a success rate that we measured with a limited number of trials. |
 | Difference interval | The 95 % range of the difference between two success rates. |
-| Group directory | `/data/dust/group/it/crystalsfirst/aytac/cosmos`. All large files are there. |
+| Data directory | `COSMOS_ROOT`, default `$IMV_DATA/cosmos`. All large files are there. |
 | Submodule | `third_party/cosmos-framework`. The lesson reads it and never writes into it. |
 
 ## Core Architecture
@@ -51,7 +51,7 @@ flowchart TB
     F1["fetch_assets.py<br/>size check, then download"]
     F2["fetch_inputs.sh<br/>3 sample files with SHA-256"]
   end
-  subgraph GROUP["Group directory"]
+  subgraph DATA["Data directory"]
     V["venv<br/>Python 3.13, torch 2.10"]
     LV["libero_venv<br/>Python 3.10, mujoco 2.3.7"]
     HF["hf_home, checkpoints, data, inputs"]
@@ -62,9 +62,9 @@ flowchart TB
   F1 --> HF
   F2 --> HF
   subgraph JOBS["Slurm jobs, no internet necessary"]
-    T["cosmos3_tests.sh<br/>maxcpu, no GPU"]
-    N["cosmos3_infer.sh<br/>maxgpu, 1 GPU"]
-    E["cosmos3_libero_eval.sh<br/>maxgpu, 1 GPU with 80 GB"]
+    T["cosmos3_tests.sh<br/>CPU node, no GPU"]
+    N["cosmos3_infer.sh<br/>GPU node, 1 GPU"]
+    E["cosmos3_libero_eval.sh<br/>GPU node, 1 GPU with 80 GB"]
   end
   V --> T
   V --> N
@@ -103,13 +103,14 @@ flowchart TB
 
 | Item | Value | Check |
 |---|---|---|
-| Cluster | DESY Maxwell, RHEL 9, glibc 2.34 | `ldd --version` |
-| Tools | The `pixi` module. It gives uv 0.11.29 through `pixi exec`. | `module load maxwell pixi` |
+| Cluster | Slurm, RHEL 9, glibc 2.34 | `ldd --version` |
+| Tools | pixi (https://pixi.sh). It gives uv 0.11.29 through `pixi exec`. | `pixi --version` |
+| Site settings | Optional file `~/.config/imv/site.sh`, from the template `tools/site.example.sh`. It sets `IMV_DATA` and the Slurm values. | `source tools/env.sh && echo "$IMV_DATA"` |
 | Internet | For the install and the downloads only. Use a login node. | `curl -sI https://huggingface.co` |
-| GPU | One A100, L40S, H100 or H200. The Nano models need a GPU with 80 GB. Never a V100. | `sinfo -p maxgpu -o "%T %D %f"` |
-| Disk | 98 GB in the group directory after all lessons. | `du -sh /data/dust/group/it/crystalsfirst/aytac/cosmos` |
+| GPU | One A100, L40S, H100 or H200. The Nano models need a GPU with 80 GB. Never a V100. | `sinfo -o "%P %f"` |
+| Disk | 98 GB in the data directory after all lessons. | `du -sh "$IMV_DATA/cosmos"` |
 | Token | None. Each download is public. | `fetch_assets.py` sends `token=False` |
-| Container | None. Maxwell `srun` has no `--container-image` option. | `srun --help` |
+| Container | None. The `srun` of our cluster has no `--container-image` option. | `srun --help` |
 | Submodule | `third_party/cosmos-framework` at commit `1f17379` | `git -C third_party/cosmos-framework rev-parse HEAD` |
 
 Downloads. `fetch_assets.py` reads each size before it starts. It stops at an item above 80 GB.
@@ -130,12 +131,13 @@ We use the plain SFT export `iter2000`.
 
 ## Quickstart
 
-Run each block from a shell on a Maxwell login node. Each block sets its own variables.
+Run each block from the repository root, in a shell on a login node. Each block sets its own variables.
+`tools/submit.sh` adds the partition, the GPU constraint and the log folder from your site file.
+Plain `sbatch` works too with your own options, for example `sbatch -p gpu --gres=gpu:1 slurms/NAME.sh`.
 
 ### Install, one time
 
 ```bash
-cd repository root
 bash integrations/cosmos3/install_env.sh
 bash integrations/cosmos3/install_libero_env.sh
 bash integrations/cosmos3/fetch_inputs.sh
@@ -148,13 +150,12 @@ The line with `--list` prints the sizes and downloads nothing. The line with `--
 
 ### Lesson 1: the environment
 
-Plain words: the documents demand glibc 2.35 and Docker. Maxwell has glibc 2.34 and no Docker.
+The documents demand glibc 2.35 and Docker. Our cluster has glibc 2.34 and no Docker.
 A demand in a document is not a measurement. We measure which library version each compiled file needs.
 
 Do:
 
 ```bash
-cd repository root
 source integrations/cosmos3/env.sh
 python3 integrations/cosmos3/glibc_audit.py --site "$COSMOS_VENV" --json "$COSMOS_ROOT/logs/glibc_audit.json"
 ```
@@ -177,16 +178,15 @@ Answer to check: a file needs symbols, not a version number. The audit looks up 
 
 ### Lesson 2: the tests of the framework
 
-Plain words: before you trust a result of a large code base, run its own tests on your machine.
+Before you trust a result of a large code base, run its own tests on your machine.
 
 Do:
 
 ```bash
-cd repository root
-sbatch slurms/cosmos3_tests.sh
+tools/submit.sh slurms/cosmos3_tests.sh
 ```
 
-Observe (Slurm 26018199, CPU node `max-wn162`, no GPU, 9 min 38 s). Result files: `results/tests_26018199.md`, `results/tests_26019313.md`.
+Observe (Slurm 26018199, a CPU node, no GPU, 9 min 38 s). Result files: `results/tests_26018199.md`, `results/tests_26019313.md`.
 
 | Run | Tests | Passed | Failed | Error | Skipped | Seconds |
 |---|---:|---:|---:|---:|---:|---:|
@@ -207,7 +207,7 @@ Observe (Slurm 26018199, CPU node `max-wn162`, no GPU, 9 min 38 s). Result files
 | The 49 skips | 32: a window rule of the test. 9: need a local Edge snapshot. 2: need CUDA. 2: no `lance` package. 4: other. |
 | Selection | Marker `L0 and CPU`, without `cosmos_framework/posttrain`. 2,766 collected tests are outside the marker. |
 | Slurm state | `FAILED`, exit code 1. This is correct: 2 tests failed. |
-| Second run | Slurm 26019313, `max-wn056`, another CPU type, 12 min 41 s: the same counts. |
+| Second run | Slurm 26019313, a CPU node with another CPU type, 12 min 41 s: the same counts. |
 | Our tests | 115 passed on a CPU node (Slurm 26019605). |
 
 Teach-back question: the job state is `FAILED`. Is the environment broken?
@@ -215,7 +215,7 @@ Answer to check: no. The exit code counts failed tests. 3,174 tests of the same 
 
 ### Lesson 3: three action modes on one clip
 
-Plain words: the clip shows a robot arm that lifts a steel bowl. It has 17 frames and 16 recorded actions.
+The clip shows a robot arm that lifts a steel bowl. It has 17 frames and 16 recorded actions.
 We give the model different parts of this clip. Each time the model makes the absent part.
 
 | Mode | The request gives | The model makes | We compare with |
@@ -228,15 +228,16 @@ We give the model different parts of this clip. Each time the model makes the ab
 Do:
 
 ```bash
-cd repository root
-sbatch slurms/cosmos3_infer.sh
-sbatch --time=01:00:00 --export=ALL,CHECKPOINT=Cosmos3-Nano --constraint="A100-PCIE-80GB|A100-SXM4-80GB|H100|H200" slurms/cosmos3_infer.sh
-cat /data/dust/group/it/crystalsfirst/aytac/cosmos/outputs/infer_26019137/report.md
+source tools/env.sh
+tools/submit.sh slurms/cosmos3_infer.sh
+tools/submit.sh --time=01:00:00 --export=ALL,CHECKPOINT=Cosmos3-Nano --constraint="$IMV_GPU_CONSTRAINT_80GB" slurms/cosmos3_infer.sh
+cat "$IMV_DATA/cosmos/outputs/infer_26019137/report.md"
 ```
 
+`IMV_GPU_CONSTRAINT_80GB` comes from your site file. It selects the GPUs with 80 GB for the Nano model.
 The last line shows the report of our Nano job. For your job, use its id.
 
-Observe. Edge: Slurm 26018294, `max-wng043`, A100-PCIE-40GB, 3 min 11 s. Nano: Slurm 26019137, `max-wng052`, A100-SXM4-80GB, 5 min 21 s.
+Observe. Edge: Slurm 26018294, GPU node `node-7edb`, A100-PCIE-40GB, 3 min 11 s. Nano: Slurm 26019137, GPU node `node-5452`, A100-SXM4-80GB, 5 min 21 s.
 Clip: 640 x 480, 5 frames for each second, instruction "Put the pot to the left of the purple item."
 30 denoising steps, guidance 1.0, seed 0. Time = mean of 2 runs after 1 warm-up run.
 
@@ -287,7 +288,7 @@ Answer to check: the actions start as pure noise. Each call estimates the direct
 
 ### Lesson 4: from a recorded action to model numbers
 
-Plain words: a dataset stores an action in the units of the robot controller. A model wants numbers of one size.
+A dataset stores an action in the units of the robot controller. A model wants numbers of one size.
 This lesson does each step by hand on the real LIBERO-10 data.
 
 ```mermaid
@@ -303,20 +304,17 @@ flowchart LR
 Do:
 
 ```bash
-cd repository root
 source integrations/cosmos3/env.sh
-cd "$COSMOS_ROOT"
-CUDA_VISIBLE_DEVICES="" "$COSMOS_PY" "$COSMOS3_INTEGRATION/libero_data_check.py" \
+(cd "$COSMOS_ROOT" && CUDA_VISIBLE_DEVICES="" "$COSMOS_PY" "$COSMOS3_INTEGRATION/libero_data_check.py" \
     --root "$COSMOS_ROOT/data/LIBERO_LeRobot_v3/libero_10" --sample 0 \
     --figure "$COSMOS3_INTEGRATION/figures/libero_sample_0.png" \
-    --json "$COSMOS3_INTEGRATION/results/libero_data_check.json"
+    --json "$COSMOS3_INTEGRATION/results/libero_data_check.json")
 ```
 
 Then do the same steps by hand:
 
 ```bash
-cd repository root/integrations/cosmos3
-python3 - <<'PY'
+PYTHONPATH=integrations/cosmos3 python3 - <<'PY'
 import numpy as np
 import cosmos3_methods as m
 
@@ -357,19 +355,17 @@ Answer to check: not by itself. The file is not the statistics of LIBERO-10 alon
 
 ### Lesson 5: for which robots can a checkpoint act
 
-Plain words: the model has one table row for each robot type. A row without training gives random actions.
+The model has one table row for each robot type. A row without training gives random actions.
 The bias of a new row is exactly zero. Thus the bias shows which rows had a training step.
 
 Do:
 
 ```bash
-cd repository root
 source integrations/cosmos3/env.sh
-cd "$COSMOS_ROOT"
-CUDA_VISIBLE_DEVICES="" "$COSMOS_PY" -I "$COSMOS3_INTEGRATION/action_head_audit.py" \
+(cd "$COSMOS_ROOT" && CUDA_VISIBLE_DEVICES="" "$COSMOS_PY" -I "$COSMOS3_INTEGRATION/action_head_audit.py" \
     --checkpoint "$HF_HOME/hub/models--nvidia--Cosmos3-Edge/snapshots/6afc1256321c3a8e623d89be3bc5117a1e90f96b" \
                  "$COSMOS_ROOT/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000" \
-    --json "$COSMOS3_INTEGRATION/results/action_head_audit.json"
+    --json "$COSMOS3_INTEGRATION/results/action_head_audit.json")
 ```
 
 Observe:
@@ -387,7 +383,7 @@ Answer to check: an id is a row number. Training must fill the row. Our audit fi
 
 ### Lesson 6: the LIBERO policy in a closed loop
 
-Plain words: open-loop numbers say little about a policy. In a closed loop the policy acts on its own results.
+Open-loop numbers say little about a policy. In a closed loop the policy acts on its own results.
 A server holds the model. A client holds the simulator. They talk over HTTP.
 
 ```mermaid
@@ -406,9 +402,8 @@ sequenceDiagram
 Do:
 
 ```bash
-cd repository root
-sbatch --time=01:00:00 --export=ALL,TASK_IDS="0 8",TRIALS=2,NUM_ENVS=2 slurms/cosmos3_libero_eval.sh
-sbatch --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh
+tools/submit.sh --time=01:00:00 --export=ALL,TASK_IDS="0 8",TRIALS=2,NUM_ENVS=2 slurms/cosmos3_libero_eval.sh
+tools/submit.sh --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh
 ```
 
 The first job is a smoke run: 2 tasks x 2 trials. The second line starts 5 jobs with 2 tasks each: 500 trials.
@@ -416,7 +411,6 @@ The first job is a smoke run: 2 tasks x 2 trials. The second line starts 5 jobs 
 Then compare with `pi05_libero` of [`vla/libero_eval/`](../../vla/libero_eval/README.md):
 
 ```bash
-cd repository root
 source integrations/cosmos3/env.sh
 "$COSMOS_PY" integrations/cosmos3/libero_report.py compare \
     --ours integrations/cosmos3/results/episodes_libero_10_26018867.jsonl \
@@ -431,7 +425,6 @@ source integrations/cosmos3/env.sh
 Two more comparisons. Two files after `--other` count together. `--skip-tasks` leaves a task out on both sides:
 
 ```bash
-cd repository root
 source integrations/cosmos3/env.sh
 OURS=$(ls integrations/cosmos3/results/episodes_libero_10_2601886[79].jsonl integrations/cosmos3/results/episodes_libero_10_2601887[012].jsonl)
 SEED7=vla/libero_eval/episodes/episodes_libero_10_26016086.jsonl
@@ -447,7 +440,7 @@ Observe, part 1: the server would not start. Three blockers, in this order:
 | Slurm | Exact message | Cause | Fix in this lesson |
 |---|---|---|---|
 | 26018577 | "Error: Access denied. This repository requires approval." then `CalledProcessError` for `hf download ... nvidia/Cosmos-Guardrail1` | The LIBERO server switches the guardrails on. The guardrail model needs an approved login. The server has no flag for it. | `libero_policy_server.py` sets `guardrails=False`, as the upstream RoboLab server does. |
-| 26018629 | `ValueError('Checkpoint path /home/nvidia/cosmos-workflows/deps/cosmos-framework/examples/checkpoints/wan22_vae/Wan2.2_VAE.pth does not exist.')` | The export stores the tokenizer path of the training machine. | Override `model.config.tokenizer.vae_path`, as the upstream guide shows. |
+| 26018629 | `ValueError('Checkpoint path /home/.../cosmos-workflows/deps/cosmos-framework/examples/checkpoints/wan22_vae/Wan2.2_VAE.pth does not exist.')` | The export stores the tokenizer path of the training machine. | Override `model.config.tokenizer.vae_path`, as the upstream guide shows. |
 | 26018647 | `ConfigAttributeError('Missing key lidar_patch_spatial_hw\n    full_key: config.diffusion_expert_config.lidar_patch_spatial_hw\n    object_type=dict')` | The export is from commit `c23e51f`. Commit `1f17379` reads 12 newer fields. | `compat_overrides.py` gives each field the default of its class. |
 
 Observe, part 2: the wire and the speed (30 denoising steps, one chunk of 16 actions):
@@ -574,13 +567,14 @@ Each function has a test that compares it with the code of the framework.
 
 ### Slurm scripts
 
-| Script | Partition, limit | Variables | Output |
+| Script | Node, limit | Variables | Output |
 |---|---|---|---|
-| `slurms/cosmos3_tests.sh` | `maxcpu`, 2 h, 16 CPUs, 64 GB | `MARK`, `SHARDS`, `TEST_TIMEOUT`, `RUN_OURS`, `COSMOS_ROOT` | `$COSMOS_ROOT/logs/tests_JOB/`, `results/tests_JOB.{json,md}` |
-| `slurms/cosmos3_infer.sh` | `maxgpu`, 1.5 h, GPU constraint | `CHECKPOINT`, `MODES`, `WARMUP`, `ITERATIONS`, `RUN_TIMEOUT`, `EXTRA_ARGS` | `$COSMOS_ROOT/outputs/infer_JOB/`, `results/infer_JOB.json` and 2 figures |
-| `slurms/cosmos3_libero_eval.sh` | `maxgpu`, 12 h, GPU with 80 GB | `SUITE`, `TRIALS`, `SEED`, `TASK_IDS`, `NUM_ENVS`, `OUT_DIR`, `CHECKPOINT`, `WAN_VAE_PATH`, `SERVER_ARGS`, `TASK_TIMEOUT` | `$COSMOS_ROOT/libero_eval/JOB/`, `results/{episodes,run,probe}_libero_10_JOB.*` |
+| `slurms/cosmos3_tests.sh` | CPU node, 2 h, 16 CPUs, 64 GB | `MARK`, `SHARDS`, `TEST_TIMEOUT`, `RUN_OURS`, `COSMOS_ROOT` | `$COSMOS_ROOT/logs/tests_JOB/`, `results/tests_JOB.{json,md}` |
+| `slurms/cosmos3_infer.sh` | GPU class `default`, 1.5 h | `CHECKPOINT`, `MODES`, `WARMUP`, `ITERATIONS`, `RUN_TIMEOUT`, `EXTRA_ARGS` | `$COSMOS_ROOT/outputs/infer_JOB/`, `results/infer_JOB.json` and 2 figures |
+| `slurms/cosmos3_libero_eval.sh` | GPU class `80gb`, 12 h | `SUITE`, `TRIALS`, `SEED`, `TASK_IDS`, `NUM_ENVS`, `OUT_DIR`, `CHECKPOINT`, `WAN_VAE_PATH`, `SERVER_ARGS`, `TASK_TIMEOUT` | `$COSMOS_ROOT/libero_eval/JOB/`, `results/{episodes,run,probe}_libero_10_JOB.*` |
 
 Each script has the header style of `slurms/vla_openpi_check.sh`. Each long step runs under `timeout`, so a stalled step ends the job.
+A GPU script names its class in the line `# imv-gpu: CLASS`. `tools/submit.sh` maps the class to the values of your site file.
 
 ### Policy-server protocols
 
@@ -615,15 +609,15 @@ What the table teaches:
 
 | Topic | `docs/automl-slurm.md` and its examples | This repository |
 |---|---|---|
-| Who submits | A controller job on a CPU node submits one GPU job for each candidate (`docs/automl-slurm.md:3-7`). | You submit each job with `sbatch`. |
+| Who submits | A controller job on a CPU node submits one GPU job for each candidate (`docs/automl-slurm.md:3-7`). | You submit each job with `tools/submit.sh`. |
 | Controller | 4 CPUs, 16 GB, 1 hour, `--requeue`, `--signal=B:USR1@300` (`examples/automl/slurm_controller.sbatch:5-16`). | None. |
-| Software on the node | A container image `.sqsh` through Pyxis or Enroot: `srun --container-image=...` (`docs/automl-slurm.md:24,44`, `tools/cosmos_workflows/templates/slurm/singlenode.sbatch.tmpl:44-46`). | No container. A uv environment in the group directory. Maxwell has no Pyxis and no Enroot. |
-| GPU request | `--gres=gpu:N` (`singlenode.sbatch.tmpl:14`). Example: 8 GPUs, 64 CPUs, exclusive (`examples/automl/reasoner-slurm.yaml:43-45`). | `--constraint` with the GPU types. One GPU. No `--gres`. |
-| Partition, account | Placeholders `REPLACE_CPU_PARTITION` and `REPLACE_ACCOUNT` (`slurm_controller.sbatch:6-7`). | `maxcpu` or `maxgpu`. No account line. |
+| Software on the node | A container image `.sqsh` through Pyxis or Enroot: `srun --container-image=...` (`docs/automl-slurm.md:24,44`, `tools/cosmos_workflows/templates/slurm/singlenode.sbatch.tmpl:44-46`). | No container. A uv environment in the data directory. Our cluster has no Pyxis and no Enroot. |
+| GPU request | `--gres=gpu:N` (`singlenode.sbatch.tmpl:14`). Example: 8 GPUs, 64 CPUs, exclusive (`examples/automl/reasoner-slurm.yaml:43-45`). | One GPU. `tools/submit.sh` adds the constraint of the GPU class from the site file. Our cluster takes no `--gres`. |
+| Partition, account | Placeholders `REPLACE_CPU_PARTITION` and `REPLACE_ACCOUNT` (`slurm_controller.sbatch:6-7`). | The site file sets the partitions. No account line. |
 | Time limit | 14,400 s for each candidate (`reasoner-slurm.yaml:46`). | 1.5 h, 2 h and 12 h. Each step has its own `timeout`. |
 | After a stop by the scheduler | `--requeue` (`singlenode.sbatch.tmpl:20`). | No requeue. The evaluation job skips a task that has a `summary.json`. |
 | Stop of a job | The controller needs `scancel` (`docs/automl-slurm.md:4-5`). | Rule here: never `scancel`. A script ends itself. |
-| Storage | Read-only mounts for models and data. One writable trial directory (`docs/automl-slurm.md:44-46`). | The group directory for large files. The submodule stays clean. |
+| Storage | Read-only mounts for models and data. One writable trial directory (`docs/automl-slurm.md:44-46`). | The data directory for large files. The submodule stays clean. |
 | Many runs | One GPU job for each candidate. | `--array=0-4`: 5 jobs of 2 LIBERO tasks. |
 | State of validation | "one full-data WTS trial on eight A100 GPUs", "has not completed the full four-trial search" (`docs/automl-slurm.md:10-11`). | Each script ran here. See Verification. |
 
@@ -632,23 +626,23 @@ AutoML tunes Reasoner SFT only (`docs/automl.md:7`). We did not run it.
 
 ## Verification
 
-All checks: 2026-11-28 and 2026-11-29, DESY Maxwell, no container, no token.
+All checks: 2026-11-28 and 2026-11-29, on our Slurm cluster, no container, no token.
 
 | Check | Command | Result |
 |---|---|---|
 | Install | `bash integrations/cosmos3/install_env.sh` | `uv sync` 185 s. 445 packages. The final script into an empty directory: exit code 0 after 383 s. |
 | glibc audit | `python3 integrations/cosmos3/glibc_audit.py --site "$COSMOS_VENV"` | 1,105 files in 125 wheels. 0 wheels blocked. Exit code 0. |
 | GPU check | step 1 of `slurms/cosmos3_infer.sh`, Slurm 26018294, A100-PCIE-40GB | 13 modules import. Backends `flash2`, `cudnn`, `natten`. Attention differs from PyTorch by 0.00317 at most. |
-| Framework tests | `sbatch slurms/cosmos3_tests.sh`, Slurm 26018199, `max-wn162` | 3,226 tests: 3,174 passed, 2 failed, 1 error, 49 skipped. |
+| Framework tests | `tools/submit.sh slurms/cosmos3_tests.sh`, Slurm 26018199, a CPU node | 3,226 tests: 3,174 passed, 2 failed, 1 error, 49 skipped. |
 | Our tests | `"$COSMOS_PY" -m pytest -q -p no:cacheprovider -o addopts= -c /dev/null --rootdir integrations/cosmos3 integrations/cosmos3/tests` | 115 passed (Slurm 26019605, and on the login node). |
-| Inference, Edge | `sbatch slurms/cosmos3_infer.sh`, Slurm 26018294 | 4 of 4 modes. Exit code 0. 3 min 11 s. |
+| Inference, Edge | `tools/submit.sh slurms/cosmos3_infer.sh`, Slurm 26018294 | 4 of 4 modes. Exit code 0. 3 min 11 s. |
 | Inference, Nano | the same with `CHECKPOINT=Cosmos3-Nano`, Slurm 26019137, A100-SXM4-80GB | 4 of 4 modes. Exit code 0. 5 min 21 s. |
 | First inference job | Slurm 26018253 | Failed: `FileNotFoundError: [Errno 2] No such file or directory: 'uv'`. Fix: `env.sh` puts the environment on `PATH`. |
 | Data check | `libero_data_check.py` on the login node | 379 episodes. One upstream training sample built. |
 | Action head audit | `action_head_audit.py` | 10 trained rows in Edge. 1 in the LIBERO export. |
 | Server start, unchanged | Slurm 26018577, 26018629, 26018647 | 3 blockers, see lesson 6. |
 | Smoke run | Slurm 26018720, A100 80GB, 5 min 47 s | 4 of 4 trials. Server ready after 76 s. Peak 31,902 MiB. |
-| LIBERO-10, 500 trials | `sbatch --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh`, Slurm 26018867. Our submission limited the GPU types to A100-PCIE-80GB and H100. | 5 jobs, all `COMPLETED`. 500 trials, 476 successes, 0 trials with an error. 3.42 GPU hours. |
+| LIBERO-10, 500 trials | `tools/submit.sh --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh`, Slurm 26018867. Our submission limited the GPU types to A100-PCIE-80GB and H100. | 5 jobs, all `COMPLETED`. 500 trials, 476 successes, 0 trials with an error. 3.42 GPU hours. |
 | Submodule clean | `git -C third_party/cosmos-framework status --porcelain --ignored` | 0 lines after each job. |
 | No token in a file | `grep -rl "hf_[A-Za-z0-9]\{20,\}"` on results and logs | 0 files. |
 | Linter | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py integrations/cosmos3/README.md` | 0 long, 0 passive, 0 filler |

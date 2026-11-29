@@ -16,7 +16,7 @@ Commit `4fd026999f64dc280c3e9de96d48d3a4527e211b` (2026-10-22), Apache-2.0. See 
 |---|---|
 | What is it? | The MuJoCo tutorial as a lesson that runs on Maxwell, with tests and measured numbers. |
 | What do you learn? | The parts of a MuJoCo simulation: model, data, step, contact, actuator, sensor, camera. |
-| What do you need first? | Python, NumPy arrays, and Newton's law $F = m a$. |
+| What do you need first? | Python, NumPy arrays, and Newton's law $`F = m a`$. |
 | How long does it take? | One hour to run and read. One afternoon for the three SO-101 exercises. |
 | How do you know it is right? | All 49 code cells run in Slurm job 26012851. 39 tests check the statements. |
 | Where is the robot? | Section 10 maps each idea to the SO-101 code of this repository. Section 11 has exercises. |
@@ -43,7 +43,7 @@ Sources: cells 5, 6, 21, 25, 29, 35 and 30.
 Run each command from `repository root`.
 The column "Test" names a function in [`tests/test_mujoco_basics.py`](tests/test_mujoco_basics.py).
 
-| Stage | Plain words | Cells | Test | Our code |
+| Stage | Idea | Cells | Test | Our code |
 |---|---|---|---|---|
 | 1. MJCF and MjModel | A text file describes the world. The compiler turns it into constants. | 3-8 | `test_mjcf_defaults_fill_the_missing_position_and_type` | `so101.py:44` |
 | 2. Named access | Ask for a part by its name, not by its index. | 9-20 | `test_named_access_is_a_shortcut_for_mj_name2id` | `so101.py:55` |
@@ -95,9 +95,9 @@ The column "Test" names a function in [`tests/test_mujoco_basics.py`](tests/test
 | `nq`, `nv`, `nu` | Number of position numbers, of DoFs, of actuators. |
 | `qpos`, `qvel`, `qacc` | Generalized positions, velocities, accelerations. |
 | `ctrl` | Control input of each actuator. |
-| $g$ | Gravity, 9.81 m/s². |
-| $\mu$ | Friction coefficient. |
-| $\theta$ | Slope angle of the floor in cell 73: $\tan\theta = 0.3$, $\theta = 16.7°$. |
+| $`g`$ | Gravity, 9.81 m/s². |
+| $`\mu`$ | Friction coefficient. |
+| $`\theta`$ | Slope angle of the floor in cell 73: $`\tan\theta = 0.3`$, $`\theta = 16.7^\circ`$. |
 
 | Abbreviation | Full form |
 |---|---|
@@ -115,7 +115,7 @@ The column "Test" names a function in [`tests/test_mujoco_basics.py`](tests/test
 
 ### 3.1 What `mj_forward` and `mj_step` do
 
-Plain words: `mj_forward` computes everything for the current instant. `mj_step` also moves time ahead.
+`mj_forward` computes everything for the current instant. `mj_step` also moves time ahead.
 
 ```mermaid
 flowchart TD
@@ -219,7 +219,7 @@ pixi exec uv sync --extra rl --frozen --managed-python --python 3.12
    cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests
    ```
 
-Each stage below uses one loop: plain words, analogy, do, observe, teach back, gap check.
+Each stage below uses one loop: explanation, analogy, do, observe, teach back, gap check.
 "Do" gives the tests of that stage. The cells of the stage run in step 3.
 
 ---
@@ -228,7 +228,7 @@ Each stage below uses one loop: plain words, analogy, do, observe, teach back, g
 
 ### Stage 1: MJCF and MjModel (cells 3-8)
 
-**Plain words.** You write the world as XML text. `MjModel.from_xml_string` compiles it into a binary model (cell 5).
+You write the world as XML text. `MjModel.from_xml_string` compiles it into a binary model (cell 5).
 The model holds only what never changes: number of geoms, colors, sizes, the timestep (cell 6).
 
 **Analogy.** MJCF is the building plan. The model is the printed plan on the site office wall.
@@ -249,7 +249,7 @@ Most other writes can make an invalid model. Ours: [`so101.py:45-50`](../gpu_phy
 
 ### Stage 2: Named access (cells 9-20)
 
-**Plain words.** Each element has an index. `model.geom('green_sphere')` finds the index by name for you (cell 15).
+Each element has an index. `model.geom('green_sphere')` finds the index by name for you (cell 15).
 
 **Analogy.** A phone book: you look up the name, the book gives the number.
 
@@ -268,7 +268,7 @@ Cell 18 prints id `1` for `green_sphere` and the name `world` for body 0.
 
 ### Stage 3: MjData and derived quantities (cells 21-26)
 
-**Plain words.** The data holds the state: `time`, `qpos`, `qvel` (cell 21).
+The data holds the state: `time`, `qpos`, `qvel` (cell 21).
 It also holds values computed from the state, for example the world position of each geom (cell 23).
 MuJoCo computes these values only when you call a function (cell 25).
 
@@ -294,7 +294,7 @@ Measured: frame 0 of each of these four videos has mean brightness 0.0. Frame 1 
 
 ### Stage 4: Rendering (cells 27-34)
 
-**Plain words.** A `Renderer` copies the data into a scene, then draws the scene into pixels (cells 27-30).
+A `Renderer` copies the data into a scene, then draws the scene into pixels (cells 27-30).
 
 **Analogy.** A photographer. `update_scene` arranges the set. `render` presses the shutter.
 
@@ -321,7 +321,7 @@ ls /data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/slurm26012851_egl/med
 
 ### Stage 5: Simulation and degrees of freedom (cells 35-46)
 
-**Plain words.** `mj_step` moves the state forward by one timestep (cell 35).
+`mj_step` moves the state forward by one timestep (cell 35).
 A body moves only if a joint gives it a DoF (cell 37). MuJoCo adds DoFs, it does not remove them (cell 44).
 
 **Analogy.** A door with one hinge: one number, the angle, describes it fully.
@@ -350,7 +350,7 @@ Ours: these are the last state of the gravity video of cell 42. One namespace ke
 
 ### Stage 6: Free joint, the tippe top (cells 47-54)
 
-**Plain words.** A free joint gives a body all 6 DoFs (cell 47).
+A free joint gives a body all 6 DoFs (cell 47).
 The orientation needs 4 numbers, a unit quaternion. The angular velocity needs 3 (cell 51).
 
 **Analogy.** A spinning egg on a table. Nothing holds it. Physics alone decides its path.
@@ -383,7 +383,7 @@ Ours: with the default Euler integrator the body z axis reaches -0.82. The top d
 
 ## 8. Stage 7: the chaotic pendulum (cells 55-65)
 
-**Plain words.** Two runs with nearly the same start end far apart: chaos (cell 60).
+Two runs with nearly the same start end far apart: chaos (cell 60).
 The energy should stay constant, but it drifts because time is discrete (cell 62). A large timestep explodes (cell 64).
 
 **Analogy.** A ruler that you balance on a fingertip. A tiny difference at the start decides the side of the fall.
@@ -443,7 +443,7 @@ The safe timestep depends on the speed of the motion, not only on the model.
 
 ### Stage 8: Contacts and contact forces (cells 66-71)
 
-**Plain words.** When two geoms touch, MuJoCo makes a contact. The contact gets a force that stops the overlap.
+When two geoms touch, MuJoCo makes a contact. The contact gets a force that stops the overlap.
 At rest, the contact forces carry the weight of the body.
 
 **Analogy.** A book on a table. The table pushes up exactly as hard as the book weighs.
@@ -460,11 +460,11 @@ cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -
 
 | Measured | Value | Source |
 |---|---|---|
-| First contact | 0.288 s. Free fall formula $\sqrt{2 \cdot 0.4 / g}$: 0.2856 s. | ours, test |
+| First contact | 0.288 s. Free fall formula $`\sqrt{2 \cdot 0.4 / g}`$: 0.2856 s. | ours, test |
 | Peak normal force at the first impact | about 10,400 N | cell 71 figure |
 | Deepest penetration at the first impact | about 4.5 mm | cell 71 figure |
 | At rest after 3 s: contacts | 4 | ours, test |
-| At rest: sum of normal forces | 87.356 N = $m g$, mass 8.905 kg | ours, test |
+| At rest: sum of normal forces | 87.356 N = $`m g`$, mass 8.905 kg | ours, test |
 | At rest: penetration | below 1 µm (stiff floor, `solref=".001 1"`) | ours, test |
 
 **Teach back.** Cell 71 asks why `data.qfrc_constraint[0:3]` also gives the force. Do you see why?
@@ -476,8 +476,8 @@ Cell 71 adds the 3 numbers of all contacts. This sum is a world force only on a 
 
 ### Stage 9: Friction (cell 72-73)
 
-**Plain words.** Friction stops sliding up to a limit: tangent force at most $\mu$ times the normal force.
-On a slope, a box slides when $\mu < \tan\theta$.
+Friction stops sliding up to a limit: tangent force at most $`\mu`$ times the normal force.
+On a slope, a box slides when $`\mu \lt\tan\theta`$.
 
 **Analogy.** A coin on a book that you tilt. Above some angle it slides.
 
@@ -487,13 +487,13 @@ On a slope, a box slides when $\mu < \tan\theta$.
 cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k "friction"
 ```
 
-**Observe.** The floor of cell 73 has $\tan\theta = 0.3$. The two boxes have friction 1 and 0.33.
+**Observe.** The floor of cell 73 has $`\tan\theta = 0.3`$. The two boxes have friction 1 and 0.33.
 
 ![Cell 73: friction, frames 0, 19, 39, 59](figures/cell073_friction_strip.png)
 
 | Measured (ours) | Value |
 |---|---|
-| Box friction 0.1, acceleration 1 s to 2 s | 1.874 m/s². Coulomb $g(\sin\theta - \mu\cos\theta)$: 1.879 m/s². |
+| Box friction 0.1, acceleration 1 s to 2 s | 1.874 m/s². Coulomb $`g(\sin\theta - \mu\cos\theta)`$: 1.879 m/s². |
 | Box friction 0.2 | 0.932 m/s². Coulomb: 0.940 m/s². |
 | Box friction 0.25 | 0.467 m/s². Coulomb: 0.470 m/s². |
 | Box friction 0.33 | slides from the landing, stops near 2 s. 3.0 mm from 2 s to 3 s. |
@@ -507,7 +507,7 @@ Ours: the first frame of the video is black (stage 3 gap check).
 
 ### Stage 10: Tendons, actuators and sensors (cells 74-80)
 
-**Plain words.** An actuator turns `ctrl` into a joint force. A motor gives force = gear × ctrl (cell 75, 77).
+An actuator turns `ctrl` into a joint force. A motor gives force = gear × ctrl (cell 75, 77).
 A tendon is a wire between sites. A sensor writes numbers into `sensordata` (cell 77).
 
 **Analogy.** A bat on a motor hits a piñata on a rope. A phone in the piñata records the shocks.
@@ -543,7 +543,7 @@ In free fall the two cancel. The piñata falls freely from 0.05 s to 0.28 s: the
 
 ### Stage 11: Advanced rendering (cells 81-96)
 
-**Plain words.** The renderer can give depth in meters and object ids, not only colors (cells 84, 85).
+The renderer can give depth in meters and object ids, not only colors (cells 84, 85).
 A camera matrix maps a 3D point to a pixel (cells 86-88). You can add your own shapes to the scene (cells 89-92).
 A moving camera follows the action (cells 93-96).
 

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "host": "max-wn151.desy.de",
+  "host": "node-b0fb",
   "slurm_job": "26014148",
   "workers": 32,
   "quick": false,

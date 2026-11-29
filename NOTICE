@@ -1,0 +1,184 @@
+intelligentmachinevision
+Copyright 2026 Aytac Oezkan
+
+This repository is a non-profit, open-source testbed for current robot-learning technologies.
+Its original work is licensed under the Apache License, Version 2.0 (file LICENSE).
+Apache License 2.0 (January 2004) is the newest version of the Apache License.
+
+The Apache License does NOT cover the third-party material below. That material keeps its own terms.
+
+1. Course base files. The 152 files listed at the end of this file come from
+   https://github.com/mees-robot-learning-course/ethz-course-2026 . That repository has no license,
+   so its authors keep all rights. Some of these files also contain our changes.
+2. pora_work/ and pora_solutions/, except pora_solutions/_notes/: copies of the exercise notebooks of
+   "Principles of Robot Autonomy" (repository pora-exercises, no license file).
+3. sim/: private interview-preparation material, including third-party lecture slides. Not for redistribution.
+4. All PDF files: the papers and reports in research/, and the tutorial slides
+   reinforcement_learning/offline_rl/offline_rl_tutorial_slides.pdf and
+   imitation_learning/tutorials/icml2018_il/icml2018_imitation_learning_tutorial.pdf.
+   Their authors and publishers keep their rights.
+5. third_party/bispectrum-website/: a copy of https://johmathe.github.io/bispectrum/ .
+6. The git submodules under third_party/: each keeps its own license. third_party/REFERENCES.md lists them.
+7. third_party/_web/ is not in git. It holds private copies of course material without a license.
+   Code in mobile_robotics/ reads that material at run time and contains none of it.
+
+Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
+- isaac-sim/: tutorials adapted from turtlebot3-lime-isaac-sim (Apache-2.0).
+- vla/: the curriculum adapted from urdf2vla (Apache-2.0).
+- assets/readme/: renders of the SO-ARM100 arm by The Robot Studio (Apache-2.0), model from
+  MuJoCo Menagerie (Apache-2.0). See assets/readme/CREDITS.md.
+- interactive_math/_site/: single-file exports made with marimo (Apache-2.0).
+
+Course base files (item 1):
+  robot_control_mdps/.gitignore
+  robot_control_mdps/Installation_Guide.md
+  robot_control_mdps/README.md
+  robot_control_mdps/env/so100_tracking_env.py
+  robot_control_mdps/exercises/__init__.py
+  robot_control_mdps/exercises/ex1.py
+  robot_control_mdps/exercises/ex2.py
+  robot_control_mdps/exercises/ex3.py
+  robot_control_mdps/pyproject.toml
+  robot_control_mdps/requirements.txt
+  robot_control_mdps/scripts/__init__.py
+  robot_control_mdps/scripts/evaluate_rand_targets.py
+  robot_control_mdps/scripts/evaluate_trajectory.py
+  robot_control_mdps/scripts/interactive.py
+  robot_control_mdps/scripts/inverse_kinematics.py
+  robot_control_mdps/scripts/pid_control.py
+  robot_control_mdps/scripts/quintic_splines.py
+  robot_control_mdps/scripts/train.py
+  robot_control_mdps/scripts/utils.py
+  robot_control_mdps/so101_gym/assets/so100_pos_ctrl.xml
+  robot_control_mdps/so101_gym/assets/so100_torque_ctrl.xml
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Base.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Base_Motor.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Fixed_Jaw.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Fixed_Jaw_Collision_1.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Fixed_Jaw_Collision_2.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Fixed_Jaw_Motor.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/LICENSE
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Lower_Arm.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Lower_Arm_Motor.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Moving_Jaw.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Moving_Jaw_Collision_1.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Moving_Jaw_Collision_2.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Moving_Jaw_Collision_3.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/README.md
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Rotation_Pitch.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Rotation_Pitch_Motor.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Upper_Arm.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Upper_Arm_Motor.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Wrist_Pitch_Roll.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/Wrist_Pitch_Roll_Motor.stl
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/so_arm100.png
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/so_arm100.xml
+  robot_control_mdps/so101_gym/assets/trs_so_arm100/so_arm100_torque.xml
+  imitation_learning/README.md
+  imitation_learning/so100_imitation/__init__.py
+  imitation_learning/so100_imitation/dataset.py
+  imitation_learning/so100_imitation/eval_utils.py
+  imitation_learning/so100_imitation/model.py
+  imitation_learning/so100_imitation/sim_env.py
+  imitation_learning/so100_imitation/teleop_utils.py
+  imitation_learning/pyproject.toml
+  imitation_learning/requirements.txt
+  imitation_learning/scripts/compute_actions.py
+  imitation_learning/scripts/configure_keys.py
+  imitation_learning/scripts/dagger_eval.py
+  imitation_learning/scripts/eval.py
+  imitation_learning/scripts/record_teleop_demos.py
+  imitation_learning/scripts/train.py
+  imitation_learning/so101_gym/__init__.py
+  imitation_learning/so101_gym/assets/scene_so100.xml
+  imitation_learning/so101_gym/assets/so100_multicube_ee.xml
+  imitation_learning/so101_gym/assets/so100_transfer_cube_obstacle_ee.xml
+  imitation_learning/so101_gym/assets/tabletop.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Base.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Base_Motor.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Fixed_Jaw.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Fixed_Jaw_Collision_1.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Fixed_Jaw_Collision_2.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Fixed_Jaw_Motor.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/LICENSE
+  imitation_learning/so101_gym/assets/trs_so_arm100/Lower_Arm.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Lower_Arm_Motor.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Moving_Jaw.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Moving_Jaw_Collision_1.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Moving_Jaw_Collision_2.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Moving_Jaw_Collision_3.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/README.md
+  imitation_learning/so101_gym/assets/trs_so_arm100/Rotation_Pitch.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Rotation_Pitch_Motor.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Upper_Arm.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Upper_Arm_Motor.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Wrist_Pitch_Roll.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/Wrist_Pitch_Roll_Motor.stl
+  imitation_learning/so101_gym/assets/trs_so_arm100/scene.xml
+  imitation_learning/so101_gym/assets/trs_so_arm100/so_arm100.png
+  imitation_learning/so101_gym/assets/trs_so_arm100/so_arm100.xml
+  imitation_learning/so101_gym/assets/trs_so_arm100/so_arm100_ee.xml
+  imitation_learning/so101_gym/constants.py
+  imitation_learning/student_eval/eval_harness.cpython-312-darwin.so
+  imitation_learning/student_eval/eval_harness.cpython-312-x86_64-linux-gnu.so
+  imitation_learning/student_eval/run_eval.py
+  reinforcement_learning/.gitignore
+  reinforcement_learning/README.md
+  reinforcement_learning/assets/gifs/cartpole.gif
+  reinforcement_learning/assets/imgs/CliffWalking.png
+  reinforcement_learning/assets/imgs/DQN.png
+  reinforcement_learning/assets/imgs/policy_iteration.png
+  reinforcement_learning/assets/imgs/value_iteration.png
+  reinforcement_learning/assets/mujoco/so100_pos_ctrl.xml
+  reinforcement_learning/assets/mujoco/so100_torque_ctrl.xml
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Base.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Base_Motor.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Fixed_Jaw.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Fixed_Jaw_Collision_1.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Fixed_Jaw_Collision_2.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Fixed_Jaw_Motor.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/LICENSE
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Lower_Arm.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Lower_Arm_Motor.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Moving_Jaw.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Moving_Jaw_Collision_1.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Moving_Jaw_Collision_2.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Moving_Jaw_Collision_3.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/README.md
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Rotation_Pitch.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Rotation_Pitch_Motor.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Upper_Arm.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Upper_Arm_Motor.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Wrist_Pitch_Roll.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/Wrist_Pitch_Roll_Motor.stl
+  reinforcement_learning/assets/mujoco/trs_so_arm100/so_arm100.png
+  reinforcement_learning/assets/mujoco/trs_so_arm100/so_arm100.xml
+  reinforcement_learning/assets/mujoco/trs_so_arm100/so_arm100_torque.xml
+  reinforcement_learning/envs/__init__.py
+  reinforcement_learning/envs/cartpole_wrapper.py
+  reinforcement_learning/envs/grid_world.py
+  reinforcement_learning/envs/rotation_utils.py
+  reinforcement_learning/envs/so100_mdp_utils.py
+  reinforcement_learning/envs/so100_rl_env.py
+  reinforcement_learning/exercises/__init__.py
+  reinforcement_learning/exercises/ex1_mdp.py
+  reinforcement_learning/exercises/ex2_dqn.py
+  reinforcement_learning/exercises/ex2_dqn_config.py
+  reinforcement_learning/exercises/ex3_ppo.py
+  reinforcement_learning/exercises/ex3_ppo_config.py
+  reinforcement_learning/exercises/ex4_sac.py
+  reinforcement_learning/exercises/ex4_sac_config.py
+  reinforcement_learning/requirements.txt
+  reinforcement_learning/rl/__init__.py
+  reinforcement_learning/rl/buffers.py
+  reinforcement_learning/rl/common.py
+  reinforcement_learning/rl/networks.py
+  reinforcement_learning/scripts/eval_dqn.py
+  reinforcement_learning/scripts/eval_ppo.py
+  reinforcement_learning/scripts/eval_sac.py
+  reinforcement_learning/scripts/ex1_plot.py
+  reinforcement_learning/scripts/run_policy_iteration.py
+  reinforcement_learning/scripts/run_value_iteration.py
+  reinforcement_learning/scripts/train_dqn.py
+  reinforcement_learning/scripts/train_ppo.py
+  reinforcement_learning/scripts/train_sac.py

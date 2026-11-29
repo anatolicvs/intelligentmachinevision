@@ -23,7 +23,7 @@ Both models support:
     ``urdf2vla.gr00t.modality.modality_config_py``!
   - **Temporal ensembling** (ACT exponential weighting ``w_i = exp(-m * i)``) and
     receding-horizon chunk execution (``execution_horizon`` steps per call).
-  - **Maxwell GPU-first device selection** with live CUDA kernel smoke test (so V100
+  - **GPU-first device selection** with live CUDA kernel smoke test (so V100
     nodes with ``torch+cu130`` cleanly fall back to CPU in ``auto`` mode instead of
     crashing with ``no kernel image is available``).
 """
@@ -40,11 +40,11 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
-# --------------------------------------------------------------------------- Maxwell GPU-first device helper
+# --------------------------------------------------------------------------- GPU-first device helper
 
 
 def select_device(requested: str = "auto") -> Tuple[torch.device, str]:
-    """Select GPU when available and functional (guards against Maxwell V100 + cu130).
+    """Select GPU when available and functional (guards against V100 + cu130).
 
     Returns ``(torch.device, human_readable_info)``.
     """
@@ -62,7 +62,8 @@ def select_device(requested: str = "auto") -> Tuple[torch.device, str]:
             if requested == "cuda":
                 raise RuntimeError(
                     f"CUDA requested on {gpu_name}, but kernel execution failed ({type(exc).__name__}: {exc}). "
-                    'On DESY Maxwell, avoid V100 and submit with --constraint="A100|L40S|H100|H200".'
+                    "Use a GPU with compute capability 8.0 or higher (A100, L40S, H100, H200), not a V100: "
+                    "submit with tools/submit.sh, which adds the GPU constraint of your site file."
                 ) from exc
             return (
                 torch.device("cpu"),
@@ -72,7 +73,7 @@ def select_device(requested: str = "auto") -> Tuple[torch.device, str]:
     if requested == "cuda":
         raise RuntimeError(
             "CUDA explicitly requested, but no GPU is visible. "
-            'On DESY Maxwell submit via sbatch --partition=maxgpu --constraint="A100|L40S|H100|H200".'
+            "Submit the job with tools/submit.sh, which adds the GPU partition and constraint of your site file."
         )
     return torch.device("cpu"), f"cpu (no CUDA device, torch {torch.__version__})"
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: `ros2srrc` means "ROS 2 Sim-to-Real Robot Control".
+`ros2srrc` means "ROS 2 Sim-to-Real Robot Control".
 It gives 15 industrial arms one common remote control: the action `/Move`.
 A request says what the arm must do. Two examples: "go to these joint angles", "move the tool 10 cm on a straight line".
 MoveIt 2 plans the motion. `ros2_control` executes it. The same request works in the simulator and on the real arm.
@@ -27,7 +27,7 @@ The waiter (`ros2_control`) brings it to the table. The guest does not see if th
 
 Citation keys: `S:` = `third_party/ros2srrc/` on branch `jazzy`. `X:` = `S:ros2srrc_execution/`. `L:` = `S:ros2srrc_launch/`.
 `humble:` = the same path on the local branch `humble`. `I:` = `integrations/ros2srrc/`.
-`[run]` = Slurm 26016948 on 2026-11-28. `[sweep]` = Slurm 26016949. `[try]` = a run by hand on `max-wng012`.
+`[run]` = Slurm 26016948 on 2026-11-28. `[sweep]` = Slurm 26016949. `[try]` = a run by hand on an interactive GPU node (the `[try]` node).
 
 What runs in this repository, and what does not:
 
@@ -98,7 +98,7 @@ flowchart TD
 
 ## How one request becomes motion
 
-Plain words: the request goes through 7 stations. Each station can stop it, and the result text names the station.
+The request goes through 7 stations. Each station can stop it, and the result text names the station.
 
 | Stage | What happens | Source |
 |---|---|---|
@@ -150,9 +150,9 @@ The 6 motion types of `/Move`:
 Each robot package has one configuration without a gripper (`ee: "none"`). Our sweep used it.
 Check = the 6 requests of `I:check_motion.py`. Program = the upstream demo program of the robot.
 
-Sweep over the 15 robots in 2 modes: Slurm 26016949 on `max-wn162`, 52 min 52 s.
+Sweep over the 15 robots in 2 modes: Slurm 26016949 on a CPU node, 52 min 52 s.
 The job ended on 2026-11-29 at 00:37.
-Command: `sbatch --time=0-02:00:00 --export=ALL,CLEAN=0,RENDER=0,SWEEP=1 slurms/ros2srrc_build.sh`.
+Command: `tools/submit.sh --time=0-02:00:00 --export=ALL,CLEAN=0,RENDER=0,SWEEP=1 slurms/ros2srrc_build.sh`.
 Result: 30 of 30 motion checks PASS, 30 of 30 demo programs PASS.
 Largest joint error: 2.2e-15 rad with mock hardware, 1.1e-7 to 2.0e-3 rad in Gz. Largest tool position error: 1.3e-5 m.
 
@@ -187,7 +187,7 @@ Largest joint error: 2.2e-15 rad with mock hardware, 1.1e-7 to 2.0e-3 rad in Gz.
 
 | Item | Upstream | Here | Source |
 |---|---|---|---|
-| Operating system | Ubuntu 24.04, `sudo apt` | Maxwell (EL 9, glibc 2.34), no `sudo` | `S:instructions/Installation.md:9` |
+| Operating system | Ubuntu 24.04, `sudo apt` | Our cluster (EL 9, glibc 2.34), no `sudo` | `S:instructions/Installation.md:9` |
 | ROS 2 and MoveIt 2 | `ros-jazzy-moveit` | RoboStack: MoveIt 2.12.4 | `S:instructions/Installation.md:36`, `I:pixi.lock` |
 | Control | `ros-jazzy-ros2-control`, `-ros2-controllers`, `-gripper-controllers` | RoboStack: 4.49.0, 4.43.0, 4.43.0 | `S:instructions/Installation.md:56-58` |
 | Simulator | `gz-harmonic`, `ros-jazzy-ros-gz`, `ros-jazzy-gz-ros2-control` | RoboStack: gz-sim 8.10.0, `ros_gz` 1.0.24, `gz_ros2_control` 1.2.20 | `S:instructions/Installation.md:64-68` |
@@ -201,7 +201,7 @@ Largest joint error: 2.2e-15 rad with mock hardware, 1.1e-7 to 2.0e-3 rad in Gz.
 
 ## The patched MoveIt 2 header
 
-Plain words: a C++ object without an empty constructor cannot be a global variable that the program fills later.
+A C++ object without an empty constructor cannot be a global variable that the program fills later.
 The Humble code wanted such a global `MoveGroupInterface`. Thus upstream added an empty constructor to the MoveIt 2 header.
 The Jazzy code holds a pointer and needs no change of MoveIt 2. The install guide still tells you to copy the file.
 
@@ -261,7 +261,7 @@ The Jazzy code holds a pointer and needs no change of MoveIt 2. The install guid
 
 ## Connection to this repository
 
-Plain words: before this step the repository had ROS 2 nodes that send joint targets on a topic.
+Before this step the repository had ROS 2 nodes that send joint targets on a topic.
 Now it also has the industrial pattern: request, planner, controller, hardware plugin.
 
 | Repo part | Connection | Status |
@@ -277,7 +277,7 @@ Now it also has the industrial pattern: request, planner, controller, hardware p
 
 | Step | Content |
 |---|---|
-| Plain words | You do not send angles to the motors. You send a request. A planner makes a trajectory, a controller follows it, a plugin talks to the robot or to the simulator. The answer is one text. |
+| Summary | You do not send angles to the motors. You send a request. A planner makes a trajectory, a controller follows it, a plugin talks to the robot or to the simulator. The answer is one text. |
 | Analogy | The order pad of the restaurant (Overview). The plugin is the door of the kitchen. The same order goes to a real kitchen or to a toy kitchen. |
 | Teach-back question | The check sends `MoveJ` with `joint1: 195`. The arm does not move, and no planner runs. Which station stopped the request, and which file holds the number that it used? |
 | Answer to check | The `move` node stopped it before planning (`movej.cpp:81-90`). The limit is 165 degrees in `ros2srrc_robots/irb120/config/joint_specifications.yaml`. MoveIt 2 and the controller got no request. The result text is "FAILED ... outside their limit -> [joint1]". The action server reports `SUCCEEDED` anyway. |
@@ -287,9 +287,10 @@ Now it also has the industrial pattern: request, planner, controller, hardware p
 
 ## Verification
 
-All rows: 2026-11-28, DESY Maxwell, partition `maxcpu`, CPU only, glibc 2.34.
-Main run: Slurm 26016948 on `max-wn162` (AMD EPYC 9554, 0 GPUs, no display), 5 min 11 s, exit code 0.
-Command: `sbatch slurms/ros2srrc_build.sh`. Log: `logs/ros2srrc_build_26016948.out`.
+All rows: 2026-11-28, our Slurm cluster, CPU only, glibc 2.34.
+Main run: Slurm 26016948, 5 min 11 s, exit code 0. The CPU node had an AMD EPYC 9554, 0 GPUs and no display.
+Command: `tools/submit.sh slurms/ros2srrc_build.sh`. Log: the log of Slurm job 26016948.
+Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/ros2srrc_build.sh`.
 
 | Step | Check | Result |
 |---|---|---|
@@ -307,12 +308,12 @@ Other runs on the same day:
 
 | Run | Node | Result |
 |---|---|---|
-| Slurm 26016526, same script, first version of the check | `max-wn162` | Exit code 0. Mock PASS, Gz PASS. Gz joint error of the first MoveJ: 1.1e-3 rad. |
-| Slurm 26016949, `SWEEP=1`: 15 robots, mock hardware and Gz | `max-wn162` | 30 of 30 motion checks PASS. 30 of 30 demo programs PASS. Gz joint error: 1.1e-7 to 2.0e-3 rad. |
-| Fast DDS, mock hardware, 3 runs | `max-wng012` | FAIL, 3 of 3 |
-| Gripper configuration `irb120_2`, `MoveG` 50, mock and Gz | `max-wng012` | Both fingers at 0.0135 m of 0.027 m. One try for each mode. |
-| Unchanged `moveit2.launch.py` on an Xvfb display | `max-wng012` | Our 6 requests pass. Largest joint error 1.0e-5 rad. One try. |
-| `I:check_moveit_header.sh` on the branch `humble` | `max-wng012` | Exit status 1: "the sources need the patched header" |
+| Slurm 26016526, same script, first version of the check | The same CPU node | Exit code 0. Mock PASS, Gz PASS. Gz joint error of the first MoveJ: 1.1e-3 rad. |
+| Slurm 26016949, `SWEEP=1`: 15 robots, mock hardware and Gz | The same CPU node | 30 of 30 motion checks PASS. 30 of 30 demo programs PASS. Gz joint error: 1.1e-7 to 2.0e-3 rad. |
+| Fast DDS, mock hardware, 3 runs | The `[try]` node | FAIL, 3 of 3 |
+| Gripper configuration `irb120_2`, `MoveG` 50, mock and Gz | The `[try]` node | Both fingers at 0.0135 m of 0.027 m. One try for each mode. |
+| Unchanged `moveit2.launch.py` on an Xvfb display | The `[try]` node | Our 6 requests pass. Largest joint error 1.0e-5 rad. One try. |
+| `I:check_moveit_header.sh` on the branch `humble` | The `[try]` node | Exit status 1: "the sources need the patched header" |
 | Linter | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py third_party/_digests/ros2srrc.md` | 0 long |
 
 | Not tested | Reason |
@@ -323,5 +324,5 @@ Other runs on the same day:
 | Grasping an object, `SpawnObject.py`, the link attacher services | The plugin loads. No object test. |
 | `MoveROT` and `MoveRP` in our 6 requests | The demo programs use `MoveROT`; they pass. `MoveRP`: no run. |
 | Gripper configurations of other robots | One configuration tried (`irb120_2`). |
-| The Gz GUI and RViz on a CPU node | The Xvfb try ran on `max-wng012`. |
+| The Gz GUI and RViz on a CPU node | The Xvfb try ran on the `[try]` node, a GPU node. |
 | The gtest of `linkattacher_test` | We build with `-DBUILD_TESTING=OFF`. |

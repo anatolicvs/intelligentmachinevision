@@ -2,11 +2,10 @@
 # Build plain_slam_ros2 with colcon in the pixi environment `ros`, outside the repository.
 # Run from the repository root, inside the environment:
 #
-#   source /etc/profile.d/modules.sh && module load maxwell pixi
 #   pixi run --frozen -e ros bash integrations/plain_slam/build_ws.sh
 #
 # Variables:
-#   PLAIN_SLAM_WS   workspace. Default /data/dust/group/it/crystalsfirst/aytac/plain_slam_ws
+#   PLAIN_SLAM_WS   workspace. Default $IMV_DATA/plain_slam_ws (IMV_DATA default: ~/imv_data)
 #   JOBS            compiler processes. Default 8
 #   FORCE           1 builds again even if the installed nodes belong to this commit. Default 0
 #
@@ -14,7 +13,7 @@
 # colcon writes nothing into the repository: the script changes to the workspace first.
 set -euo pipefail
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-WS=${PLAIN_SLAM_WS:-/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws}
+WS=${PLAIN_SLAM_WS:-${IMV_DATA:-$HOME/imv_data}/plain_slam_ws}
 JOBS=${JOBS:-8}
 FORCE=${FORCE:-0}
 SRC=$REPO/third_party/plain_slam_ros2

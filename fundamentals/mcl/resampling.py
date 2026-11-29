@@ -1,6 +1,6 @@
 """Stage 5: resampling and the number of effective particles (L09 p23-25, L15 p31-36; sheet 06 Ex 2c).
 
-Plain words. After the weighting, some particles are good and some are bad. Resampling draws n new
+After the weighting, some particles are good and some are bad. Resampling draws n new
 particles from the old ones, each with a chance equal to its weight. Good particles get copies, bad ones die.
 Every scheme below is unbiased: the expected number of copies of particle i is n w_i.
 The schemes differ in the randomness of that number (its variance):

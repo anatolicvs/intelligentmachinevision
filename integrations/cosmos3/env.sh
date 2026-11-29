@@ -2,7 +2,8 @@
 #
 #   source integrations/cosmos3/env.sh
 #
-# Every large item is below $COSMOS_ROOT (group data directory). Nothing is written into the
+# It first sources tools/env.sh: your site settings (pixi, IMV_DATA), template tools/site.example.sh.
+# Every large item is below $COSMOS_ROOT (default $IMV_DATA/cosmos, the data directory). Nothing is written into the
 # submodule third_party/cosmos-framework: the environment, the caches, the byte code and all outputs
 # have their own directory.
 #
@@ -22,9 +23,11 @@
 # $COSMOS_VENV by the packages of that small project. install_env.sh sets the variable for its one command only.
 
 _COSMOS3_HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source=tools/env.sh
+source "$_COSMOS3_HERE/../../tools/env.sh"
 export COSMOS3_INTEGRATION=$_COSMOS3_HERE
 export COSMOS_REPO=${COSMOS_REPO:-$(cd "$_COSMOS3_HERE/../../third_party/cosmos-framework" && pwd)}
-export COSMOS_ROOT=${COSMOS_ROOT:-/data/dust/group/it/crystalsfirst/aytac/cosmos}
+export COSMOS_ROOT=${COSMOS_ROOT:-$IMV_DATA/cosmos}
 export COSMOS_VENV=$COSMOS_ROOT/venv
 export COSMOS_PY=$COSMOS_VENV/bin/python
 export COSMOS_UV_VERSION=0.11.29      # tool.uv.required-version in third_party/cosmos-framework/pyproject.toml:354

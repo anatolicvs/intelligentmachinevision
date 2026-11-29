@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run ROS 2 Jazzy commands (Nav2, MoveIt 2, slam_toolbox, YOLO, py_trees, Foxglove, RViz2)
-# inside Singularity on Maxwell — drop-in replacement for docker/run_ros.sh.
+# inside Singularity on an EL9 cluster — drop-in replacement for docker/run_ros.sh.
 #
 # Singularity shares the compute node's network stack by default (like Docker --network host),
 # so nodes here talk directly to Isaac Sim (run_isaac.sh) over FastDDS UDPv4.
@@ -15,13 +15,13 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 LIME_SUBMODULE="$REPO_ROOT/third_party/turtlebot3-lime-isaac-sim"
-SIF="${ROS_SIF:-/data/dust/user/oezkanay/containers/ros2_jazzy_lime.sif}"
-ROS_OVERLAY="${ROS_OVERLAY:-/data/dust/user/oezkanay/ros2_ws/lime_isaac}"
-ROS_HOME="${ROS_HOME:-/data/dust/user/oezkanay/.cache/lime_ros_home}"
+SIF="${ROS_SIF:-$HOME/containers/ros2_jazzy_lime.sif}"
+ROS_OVERLAY="${ROS_OVERLAY:-$HOME/ros2_ws/lime_isaac}"
+ROS_HOME="${ROS_HOME:-$HOME/.cache/lime_ros_home}"
 
 [[ -f "$SIF" ]] || {
     echo "[run_ros] Missing Singularity image: $SIF" >&2
-    echo "[run_ros] Build it first: sbatch --export=ALL,TARGET=ros slurms/isaac_build_sif.sh" >&2
+    echo "[run_ros] Build it first: tools/submit.sh --export=ALL,TARGET=ros slurms/isaac_build_sif.sh" >&2
     exit 2
 }
 
@@ -36,7 +36,7 @@ SING_ARGS=(
     --bind "$LIME_SUBMODULE:/lime:ro"
     --bind "$ROS_OVERLAY:/ros_overlay:rw"
     --bind "$ROS_HOME:/tmp/lime_home:rw"
-    --bind "/data/dust/user/oezkanay:/data/dust/user/oezkanay:rw"
+    --bind "$HOME:$HOME:rw"
     --pwd /ros_overlay
     --env "HOME=/tmp/lime_home"
     --env "DISPLAY=${DISPLAY:-}"

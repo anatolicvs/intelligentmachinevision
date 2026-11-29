@@ -3,7 +3,7 @@ From: nvcr.io/nvidia/pytorch:25.04-py3
 
 %labels
     Author intelligentmachinevision
-    Description urdf2vla GR00T N1.7 Container (NVIDIA Isaac-GR00T 23ace64 + h5py/pydantic/pyyaml) for DESY Maxwell Singularity
+    Description urdf2vla GR00T N1.7 Container (NVIDIA Isaac-GR00T 23ace64 + h5py/pydantic/pyyaml) for Singularity HPC clusters
 
 %help
     Replaces urdf2vla's Docker image `urdf2vla/gr00t:23ace64` on EL9 HPC clusters
@@ -12,7 +12,7 @@ From: nvcr.io/nvidia/pytorch:25.04-py3
 
     Build on a node with internet access & >= 80 GB scratch:
         bash vla/singularity/build_containers.sh groot
-    Run on a Maxwell GPU node (L40S / A100 / H100 / H200):
+    Run on a GPU node (L40S / A100 / H100 / H200):
         vla/singularity/run_gr00t.sh -m urdf2vla.gr00t.entry convert_dataset --project projects/franka --dataset demos
 
 %post
@@ -39,7 +39,8 @@ From: nvcr.io/nvidia/pytorch:25.04-py3
         uv pip install --system h5py pydantic pyyaml rerun-sdk
     fi
 
-    mkdir -p /workspace /data/dust /hf_cache /tmp/vla_gr00t_cache
+    # run_gr00t.sh binds $HOME at its host path. Singularity creates missing bind points (underlay or overlay).
+    mkdir -p /workspace /hf_cache /tmp/vla_gr00t_cache
 
 %environment
     export URDF2VLA_GR00T_ROOT=/opt/gr00t

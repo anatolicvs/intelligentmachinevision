@@ -1,6 +1,6 @@
 """Download the Cosmos 3 checkpoints and the LIBERO data that the lesson uses (ours).
 
-Plain words: each item is a repository on Hugging Face. The tool first asks the public API for the
+Each item is a repository on Hugging Face. The tool first asks the public API for the
 file list. It adds the sizes of the files that we need. It stops when one item is larger than the
 limit. Only then it downloads. No token is sent: every item here is public and not gated.
 
@@ -24,7 +24,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-ROOT = Path(os.environ.get("COSMOS_ROOT", "/data/dust/group/it/crystalsfirst/aytac/cosmos"))
+ROOT = Path(os.environ.get("COSMOS_ROOT", Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "cosmos"))
 API = "https://huggingface.co/api/{kind}s/{repo}?blobs=true"
 LIMIT_GB = 80.0
 

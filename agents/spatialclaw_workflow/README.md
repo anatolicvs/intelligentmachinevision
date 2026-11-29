@@ -15,7 +15,7 @@ flowchart LR
 
 1. **Rigid JSON Tool-Calling** cannot compose ad-hoc geometric predicates (e.g., *"pick the L-bracket whose 3D ESDF obstacle clearance exceeds 3 cm and is closest to the bin"*).
 2. **Single-Pass Code Generation** commits to an entire manipulation plan *before* observing that specular metal corrupted stereo depth (`sigma_z = 68 mm`) or that a central divider blocks straight-line joint interpolation.
-3. **SpatialClaw Stateful Code-as-Action** probes the scene in Turn 1, inspects intermediate `stdout` and `show()` summaries, triggers **Click3R** ($K=4$) and **Selective $G$-Bispectrum** (`SO2onDisk`) in Turn 2 when ambiguity is detected, and verifies **Nvblox 3D ESDF** arm clearance before `ReturnAnswer(plan)` in Turn 3.
+3. **SpatialClaw Stateful Code-as-Action** probes the scene in Turn 1, inspects intermediate `stdout` and `show()` summaries, triggers **Click3R** ($`K=4`$) and **Selective $`G`$-Bispectrum** (`SO2onDisk`) in Turn 2 when ambiguity is detected, and verifies **Nvblox 3D ESDF** arm clearance before `ReturnAnswer(plan)` in Turn 3.
 
 ## Run Benchmark
 

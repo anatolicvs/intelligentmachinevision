@@ -104,10 +104,9 @@ Type E is an exercise with `YOUR CODE` blocks. Type X is a complete example.
 
 The upstream `README.md` asks for conda and `sudo apt install swig ffmpeg xvfb`. Neither is possible on the cluster.
 This repository replaces both with the pixi environment `pora`. Tested on 2026-11-13.
+Install pixi (<https://pixi.sh>). Run the commands from the repository root.
 
 ```bash
-cd repository root
-module load maxwell pixi
 pixi install -e pora
 pixi run -e pora pora-init
 pixi run -e pora pora-run
@@ -146,7 +145,7 @@ The full workflow, the learning order and the check for each notebook are in [`.
 | 9 notebooks name a kernel `python2`. | `tools/pora_check.py` starts each notebook with the kernel `python3`. In JupyterLab, select the Python 3 kernel. |
 | The README requires `sudo apt install swig ffmpeg xvfb`. The cluster gives no root. | Use the pixi environment `pora`. It takes `swig` and `ffmpeg` from conda-forge. Tested. |
 | `gymnasium[box2d]` builds Box2D with `swig`. | The pixi environment `pora` has `swig`. The build passed. |
-| `ch18/exercises/advantage_actor_critic.ipynb` needs the `Xvfb` program. | The Maxwell node `max-wng016` has `/usr/bin/Xvfb`. Check other nodes with `which Xvfb`. |
+| `ch18/exercises/advantage_actor_critic.ipynb` needs the `Xvfb` program. | The test node of our cluster has `/usr/bin/Xvfb`. Check other nodes with `which Xvfb`. |
 | `ch09/exercises/cnn.ipynb` downloads CIFAR-10 (170 MB). The download is slow from the cluster. | Run the download cell one time without a time limit. |
 | `ch10` uses YOLOv5. `yolov5s.pt` is in the repo; other model sizes are not. | Keep the `yolov5s` model, or allow a download. |
 | Some exercises keep the `YOUR CODE` blocks in a `.py` file, not in the notebook. | Edit `rrt.py`, `a_star.py`, `camera_calibration.py`, `q_learning.py`, `reinforce.py`. |

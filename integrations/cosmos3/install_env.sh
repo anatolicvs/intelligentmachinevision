@@ -1,17 +1,17 @@
 #!/bin/bash
-# Create the Python environment of cosmos-framework on Maxwell (ours). No Docker, no sudo.
-# Run one time on a node with internet (login node or max-wng*).
+# Create the Python environment of cosmos-framework (ours). No Docker, no sudo.
+# Run one time on a node with internet access, for example the login node.
 #
 #   bash integrations/cosmos3/install_env.sh
 #
 # It runs the command of third_party/cosmos-framework/docs/setup.md:173 with three changes:
 #   1. uv is `pixi exec --spec uv==0.11.29 uv` (pyproject.toml:354 needs this exact version),
 #   2. --frozen: uv reads uv.lock and does not write it,
-#   3. UV_PROJECT_ENVIRONMENT: the environment is in the group data directory, not in the submodule.
+#   3. UV_PROJECT_ENVIRONMENT: the environment is in the data directory ($COSMOS_ROOT), not in the submodule.
 # It adds --group=policy-server (pyproject.toml:331-334, the WebSocket policy server).
 #
 # Variables (all have defaults in env.sh):
-#   COSMOS_ROOT         target root. Default /data/dust/group/it/crystalsfirst/aytac/cosmos
+#   COSMOS_ROOT         target root. Default $IMV_DATA/cosmos
 #   COSMOS_CUDA_GROUP   cu130-train (default, torch 2.10.0 + CUDA 13.0) or cu128-train
 #
 # The script ends with three checks: package versions, the glibc audit of all shared objects
@@ -19,8 +19,7 @@
 
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-source /etc/profile.d/modules.sh
-module load maxwell pixi
+# env.sh sources tools/env.sh first: the site settings, pixi and IMV_DATA.
 # shellcheck source=integrations/cosmos3/env.sh
 source "$HERE/env.sh"
 

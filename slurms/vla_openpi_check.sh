@@ -1,15 +1,14 @@
 #!/bin/bash
 #SBATCH --time=0-02:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxgpu
-#SBATCH --constraint="A100|L40S|H100|H200"
+# imv-gpu: default  # compute capability 8.0 or higher (A100, L40S, H100, H200)
 #SBATCH --job-name=vla_openpi_check
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
-# Lesson D of third_party/_digests/iclr26_vla.md: openpi (pi0, pi0-FAST, pi0.5; Apache-2.0) on a Maxwell GPU node.
+# Lesson D of third_party/_digests/iclr26_vla.md: openpi (pi0, pi0-FAST, pi0.5; Apache-2.0) on a GPU node.
 #   0. FFmpeg 7 libraries for torchcodec (vla/tools/openpi_fetch_ffmpeg.py; one directory with FFmpeg libraries only),
 #   1. openpi's own tests (all tests without the "manual" mark; they build the models with random weights),
 #   2. vla/tools/iclr26_openpi_check.py: inference with pi05_droid and pi0_fast_droid on the README example input
@@ -17,18 +16,19 @@
 #   3. vla/tools/openpi_real_frames.py: open-loop action prediction of pi05_droid on real DROID frames, with controls.
 # Submit from the repository root:
 #
-#   sbatch slurms/vla_openpi_check.sh
-#   sbatch --export=ALL,RUN_TESTS=0 slurms/vla_openpi_check.sh                    # steps 2 and 3
-#   sbatch --export=ALL,RUN_TESTS=0,RUN_CHECK=0 slurms/vla_openpi_check.sh        # step 3 only: real frames
-#   sbatch --export=ALL,RUN_CHECK=0,RUN_REAL=0 slurms/vla_openpi_check.sh         # step 1 only: openpi's tests
+#   tools/submit.sh slurms/vla_openpi_check.sh
+#   tools/submit.sh --export=ALL,RUN_TESTS=0 slurms/vla_openpi_check.sh                    # steps 2 and 3
+#   tools/submit.sh --export=ALL,RUN_TESTS=0,RUN_CHECK=0 slurms/vla_openpi_check.sh        # step 3 only: real frames
+#   tools/submit.sh --export=ALL,RUN_CHECK=0,RUN_REAL=0 slurms/vla_openpi_check.sh         # step 1 only: openpi's tests
 #
-# Never V100: jax 0.5.3 with CUDA 12 and 12 GB checkpoints need a newer GPU. Keep the constraint.
-# This script does not use pixi, so it also runs on hpcgwgpu (see slurms/vla_iclr26_lessons.sh for the pixi versions).
+# Never V100: jax 0.5.3 with CUDA 12 and 12 GB checkpoints need a newer GPU. Keep the GPU class default.
+# This script does not use pixi, so it also runs on nodes with an old pixi (see slurms/vla_iclr26_lessons.sh for the
+# pixi versions).
 #
-# Install one time (login node or any node with internet). The code is the git submodule third_party/openpi.
-# The environment, the checkpoints and the data are in the group data directory:
-#   module load maxwell pixi
-#   D=/data/dust/group/it/crystalsfirst/aytac/openpi
+# Install one time (login node or any node with internet), from the repository root. The code is the git submodule
+# third_party/openpi. The environment, the checkpoints and the data are in the data folder $IMV_DATA:
+#   source tools/env.sh                    # pixi and IMV_DATA from your site file
+#   D=$IMV_DATA/openpi
 #   GIT_LFS_SKIP_SMUDGE=1 git submodule update --init third_party/openpi
 #   ln -sfn "$PWD/third_party/openpi" $D/repo          # back-link: this script reads the code through $D/repo
 #   cd third_party/openpi
@@ -41,7 +41,7 @@
 #   $D/venv/bin/python -I vla/tools/openpi_real_frames.py --fetch                        # 40 DROID episodes, 96 MB
 #
 # Variables:
-#   OPENPI_ROOT  Default /data/dust/group/it/crystalsfirst/aytac/openpi
+#   OPENPI_ROOT  Default $IMV_DATA/openpi
 #   RUN_TESTS    1 (default) runs the openpi tests first, 0 skips them
 #   RUN_CHECK    1 (default) runs the inference check on the README example input, 0 skips it
 #   RUN_REAL     1 (default) runs the open-loop prediction on real DROID frames, 0 skips it
@@ -64,8 +64,9 @@
 # WANDB_MODE=disabled: no run data leaves the cluster.
 
 set -uo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
-OPENPI_ROOT=${OPENPI_ROOT:-/data/dust/group/it/crystalsfirst/aytac/openpi}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+source "$REPO/tools/env.sh"
+OPENPI_ROOT=${OPENPI_ROOT:-$IMV_DATA/openpi}
 RUN_TESTS=${RUN_TESTS:-1}
 RUN_CHECK=${RUN_CHECK:-1}
 RUN_REAL=${RUN_REAL:-1}

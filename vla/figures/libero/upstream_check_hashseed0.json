@@ -1,6 +1,6 @@
 {
  "job": "26017125",
- "host": "max-wng051.desy.de",
+ "host": "node-874b",
  "seed": 7,
  "pythonhashseed": "0",
  "trials_per_task": 1,

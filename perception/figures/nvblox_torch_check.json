@@ -2,7 +2,7 @@
   "gpu": "NVIDIA H200 NVL",
   "torch": "2.9.1+cu128",
   "nvblox_torch": "0.0.10.dev1+cu12ubuntu22",
-  "host": "max-hpcgwg002.desy.de",
+  "host": "node-2982",
   "voxel_m": 0.01,
   "views": 8,
   "observed_voxels": {

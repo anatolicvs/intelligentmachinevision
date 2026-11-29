@@ -41,5 +41,5 @@
     "repetitive_patch_acc_cnn_only_pct": 96.09,
     "repetitive_patch_acc_dino_fused_pct": 88.28
   },
-  "figure": "/data/dust/user/oezkanay/src/intelligentmachinevision/perception/figures/01_metrictrail_streaming_slam_ablation.png"
+  "figure": "perception/figures/01_metrictrail_streaming_slam_ablation.png"
 }

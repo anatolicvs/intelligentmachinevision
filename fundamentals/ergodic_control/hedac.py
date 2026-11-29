@@ -1,6 +1,6 @@
 """Heat equation driven area coverage (HEDAC) on a grid with obstacles. Paper section 4.4.4, pages 70-73.
 
-Plain words. Paint the cells that still need visits with "heat": much heat where the target is high and the
+Paint the cells that still need visits with "heat": much heat where the target is high and the
 robot has been little. Let the heat spread through the free space; it cannot pass a wall. The robot walks
 uphill in the heat. Because the heat flows around obstacles, the uphill direction leads around them too.
 

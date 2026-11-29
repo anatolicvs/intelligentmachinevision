@@ -10,7 +10,7 @@ recordings of its own or the previous minor version.
 
 Usage (from the repository root):
   third_party/mujoco_playground/.venv/bin/python tools/serve_recordings.py \
-      /data/dust/user/oezkanay/rslrl_logs --port 9100
+      ~/rslrl_logs --port 9100
   # on your laptop:  ssh -L 9100:localhost:9100 LOGIN_NODE
   # then open:       http://localhost:9100
 

@@ -1,6 +1,6 @@
 """Turn the result files of the Cosmos 3 LIBERO client into trial lines, and compare two policies (ours).
 
-Plain words: the client of cosmos-framework writes one ``summary.json`` for each task. The lesson
+The client of cosmos-framework writes one ``summary.json`` for each task. The lesson
 ``vla/libero_eval`` stores one JSON line for each trial. This tool writes the trials of Cosmos 3 in
 that same form. Then two policies can be compared with the statistics of lesson A:
 a Wilson interval for each success rate and an interval for the difference of two rates.

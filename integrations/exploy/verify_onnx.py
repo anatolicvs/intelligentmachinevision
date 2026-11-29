@@ -13,7 +13,7 @@ Four checks, all on CPU:
 
 Run after ``export_trained_policy.py``:
 
-    /data/dust/group/it/crystalsfirst/aytac/exploy/venv/bin/python \
+    $IMV_DATA/exploy/venv/bin/python \
         integrations/exploy/verify_onnx.py
 
 Outputs in ``--out``: ``parity_dataset.npz`` and ``verify_report.json``.

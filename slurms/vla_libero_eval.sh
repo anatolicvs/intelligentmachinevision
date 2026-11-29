@@ -1,35 +1,35 @@
 #!/bin/bash
 #SBATCH --time=0-12:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxgpu
-#SBATCH --constraint="A100|L40S|H100|H200"
+# imv-gpu: default  # compute capability 8.0 or higher (A100, L40S, H100, H200)
 #SBATCH --job-name=vla_libero_eval
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
-# Lesson E (vla/libero_eval/README.md): the openpi checkpoint pi05_libero on one LIBERO task suite, on a Maxwell GPU node.
+# Lesson E (vla/libero_eval/README.md): the openpi checkpoint pi05_libero on one LIBERO task suite, on a GPU node.
 #   1. start the openpi policy server (JAX, openpi environment): vla/tools/libero_policy_server.py,
 #   2. wait until the server answers on /healthz,
 #   3. run the LIBERO client (MuJoCo with EGL, Python 3.8 environment): vla/tools/libero_eval_client.py,
 #   4. stop the server, write the run summary.
 # One job is one task suite. Submit from the repository root:
 #
-#   sbatch slurms/vla_libero_eval.sh                                             # libero_spatial, 10 tasks x 50 trials
-#   sbatch --export=ALL,SUITE=libero_10 slurms/vla_libero_eval.sh
-#   sbatch --array=0-3 slurms/vla_libero_eval.sh                                 # spatial, object, goal, 10 in 4 jobs
-#   sbatch --time=00:40:00 --export=ALL,TASK_IDS=0-1,TRIALS=2,OUT_DIR=/data/dust/group/it/crystalsfirst/aytac/openpi/libero_eval/smoke \
+#   tools/submit.sh slurms/vla_libero_eval.sh                                    # libero_spatial, 10 tasks x 50 trials
+#   tools/submit.sh --export=ALL,SUITE=libero_10 slurms/vla_libero_eval.sh
+#   tools/submit.sh --array=0-3 slurms/vla_libero_eval.sh                        # spatial, object, goal, 10 in 4 jobs
+#   tools/submit.sh --time=00:40:00 --export=ALL,TASK_IDS=0-1,TRIALS=2,OUT_DIR=$IMV_DATA/openpi/libero_eval/smoke \
 #       slurms/vla_libero_eval.sh                                                # smoke run: 2 tasks x 2 trials
 #
+# The smoke run reads IMV_DATA: run "source tools/env.sh" in your shell first.
 # Then: pixi run --frozen python vla/tools/libero_eval_report.py
 #
 # Never V100: jax 0.5.3 with CUDA 12 and a 12 GB checkpoint need a newer GPU, and EGL failed on the V100 nodes.
 #
-# Install one time (login node or any node with internet), all in the group data directory.
+# Install one time (login node or any node with internet), from the repository root, all in the data folder $IMV_DATA.
 # openpi and its environment: see slurms/vla_openpi_check.sh. Then:
-#   module load maxwell pixi
-#   D=/data/dust/group/it/crystalsfirst/aytac/openpi
+#   source tools/env.sh                    # pixi and IMV_DATA from your site file
+#   D=$IMV_DATA/openpi
 #   git -C third_party/openpi submodule update --init third_party/libero          # LIBERO f78abd6, MIT
 #   cd third_party/openpi
 #   export UV_CACHE_DIR=$D/uv_cache UV_PYTHON_INSTALL_DIR=$D/uv_python UV_PYTHON_PREFERENCE=only-managed
@@ -50,7 +50,7 @@
 #   OUT_DIR      output directory. Default vla/libero_eval/episodes
 #   TASK_IDS     for example "0-1" or "0,3,7". Default: all 10 tasks of the suite
 #   VIDEOS       failures (default) | all | none. Videos go to $OPENPI_ROOT/libero_eval/videos/<job>
-#   OPENPI_ROOT  Default /data/dust/group/it/crystalsfirst/aytac/openpi
+#   OPENPI_ROOT  Default $IMV_DATA/openpi
 #   CONFIG, CHECKPOINT   openpi config name and checkpoint directory. Default pi05_libero
 # Outputs in OUT_DIR, with <tag> = <suite>_<job>:
 #   episodes_<tag>.jsonl   one JSON line for each episode (suite, task_id, task, trial, success, steps, seconds, seed, ...)
@@ -59,8 +59,9 @@
 # Server log: $OPENPI_ROOT/logs/libero_server_<job>.log
 
 set -uo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
-OPENPI_ROOT=${OPENPI_ROOT:-/data/dust/group/it/crystalsfirst/aytac/openpi}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+source "$REPO/tools/env.sh"
+OPENPI_ROOT=${OPENPI_ROOT:-$IMV_DATA/openpi}
 ALL_SUITES=(libero_spatial libero_object libero_goal libero_10)
 SUITE=${SUITE:-${ALL_SUITES[${SLURM_ARRAY_TASK_ID:-0}]}}
 TRIALS=${TRIALS:-50}

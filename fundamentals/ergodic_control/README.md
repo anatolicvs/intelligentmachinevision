@@ -9,7 +9,7 @@ Digest of the paper and of the sandbox: [`third_party/_digests/ergodic-control.m
 
 ### 1.1 One-page summary
 
-Plain words: a normal controller drives the robot to one goal.
+A normal controller drives the robot to one goal.
 An ergodic controller gets a map that says how important each place is.
 It drives so that the time in each place fits the importance of that place.
 The paper says: the time averages along the trajectory equal the spatial averages under the target (page 28).
@@ -21,7 +21,7 @@ You move so that each bed gets its share.
 
 The lesson has five stages. Each stage is one file with tests.
 
-| Stage | Plain words | File | Paper | Sandbox notebook, cells |
+| Stage | Idea | File | Paper | Sandbox notebook, cells |
 |---|---|---|---|---|
 | 1. Metric | One number: how far the time shares of a path are from the target shares. | [`metric.py`](metric.py) | (4.1) to (4.7), pages 44-45 | `ergodic_metric.ipynb`, 2 to 15 |
 | 2. SMC | One formula gives the next move. No plan. | [`smc.py`](smc.py) | (4.73) to (4.77), pages 67-68 | `smc_ergodic_control.ipynb`, 3 and 6 |
@@ -227,7 +227,7 @@ Stage 5  search lawnmower  mean time to detect   92.4 s  P(found after 360 s) 1.
 
 ## 6. Stage 1: the ergodic metric
 
-**Plain words.** The metric is one number for a path and a target map.
+The metric is one number for a path and a target map.
 Zero means: the time share of each region equals its share of the target.
 A large value means: the robot spent its time in the wrong places.
 
@@ -238,9 +238,13 @@ The weight `lam_k` is the blur: coarse cosine shapes count much, fine shapes cou
 
 **Equations.** The room is a rectangle with sides `L_1`, `L_2` (page 44).
 
-$$f_k(x) = \frac{1}{h_k} \prod_i \cos\Big(\frac{k_i \pi}{L_i} x_i\Big) \quad (4.1) \qquad c_k = \int f_k\, q\, dx \quad (4.3) \qquad \phi_k = \frac{1}{T}\int_0^T f_k\big(s(t)\big)\, dt \quad (4.6)$$
+```math
+f_k(x) = \frac{1}{h_k} \prod_i \cos\Big(\frac{k_i \pi}{L_i} x_i\Big) \quad (4.1) \qquad c_k = \int f_k\, q\, dx \quad (4.3) \qquad \phi_k = \frac{1}{T}\int_0^T f_k\big(s(t)\big)\, dt \quad (4.6)
+```
 
-$$D = \sum_k \lambda_k (\phi_k - c_k)^2, \qquad \lambda_k = (1 + \lVert k \rVert^2)^{-\frac{d+1}{2}} \quad (4.7)$$
+```math
+D = \sum_k \lambda_k (\phi_k - c_k)^2, \qquad \lambda_k = (1 + \lVert k \rVert^2)^{-\frac{d+1}{2}} \quad (4.7)
+```
 
 The code uses 10 indices for each dimension: 100 coefficients.
 
@@ -294,7 +298,7 @@ The number of coefficients sets the detail (equation (4.4), Figure 4.2 on page 4
 
 ## 7. Stage 2: SMC, the closed-form controller
 
-**Plain words.** The controller compares two lists: the target coefficients and the path coefficients up to now.
+The controller compares two lists: the target coefficients and the path coefficients up to now.
 The difference says which shapes the robot has visited too little.
 The controller moves in the direction that reduces the difference fastest. It does this at each step.
 
@@ -304,9 +308,13 @@ So the ball does not stay: when a hole is full, another hole is deeper.
 
 **Equations.** Pages 67-68.
 
-$$B(t) = \sum_k \lambda_k \big(\phi_k(t) - c_k\big) \nabla f_k\big(s(t)\big) \quad (4.74)$$
+```math
+B(t) = \sum_k \lambda_k \big(\phi_k(t) - c_k\big) \nabla f_k\big(s(t)\big) \quad (4.74)
+```
 
-$$\dot x = u:\quad u = -u_{max} \frac{B}{\lVert B \rVert} \quad (4.73) \qquad\qquad \ddot x = u:\quad u = -u_{max} \frac{c\,v + B}{\lVert c\,v + B \rVert} \quad (4.76)$$
+```math
+\dot x = u:\quad u = -u_{max} \frac{B}{\lVert B \rVert} \quad (4.73) \qquad\qquad \ddot x = u:\quad u = -u_{max} \frac{c\,v + B}{\lVert c\,v + B \rVert} \quad (4.76)
+```
 
 The paper gives no law for a differential-drive robot (page 77: "additional techniques required").
 Our law: turn the heading toward `-B` and drive forward with the speed `v_max * max(0, cos(heading error))`.
@@ -352,7 +360,7 @@ The weight `c` of the velocity term in (4.76) is a brake (experiment E5, double 
 
 ## 8. Stage 3: trajectory optimization with iLQR
 
-**Plain words.** SMC decides one step at a time. iLQR takes a complete path of 180 s.
+SMC decides one step at a time. iLQR takes a complete path of 180 s.
 It asks for each point: "does the metric fall if this point moves a little?"
 Then it changes all controls together so that the robot can still drive the path. It repeats this.
 
@@ -361,9 +369,13 @@ The iLQR method is an editor: it has the whole route on paper and revises it man
 
 **Equations.** Pages 60-62.
 
-$$a(t) = \frac{2}{T} \sum_k \lambda_k (\phi_k - c_k) \nabla f_k\big(s(t)\big) \quad (4.56)$$
+```math
+a(t) = \frac{2}{T} \sum_k \lambda_k (\phi_k - c_k) \nabla f_k\big(s(t)\big) \quad (4.56)
+```
 
-$$\min_v \int_0^T a^\top z + b^\top v + \lVert z \rVert_Q^2 + \lVert v \rVert_R^2\, dt \quad \text{subject to} \quad \dot z = A z + B v,\ z(0) = 0 \quad (4.54)$$
+```math
+\min_v \int_0^T a^\top z + b^\top v + \lVert z \rVert_Q^2 + \lVert v \rVert_R^2\, dt \quad \text{subject to} \quad \dot z = A z + B v,\ z(0) = 0 \quad (4.54)
+```
 
 One iteration of our code:
 
@@ -442,7 +454,7 @@ The weights `Q` and `R` of (4.54) are "user-specified" (page 61). Experiment E4,
 
 ## 9. Stage 4: HEDAC, coverage around obstacles
 
-**Plain words.** Mark the cells that still need visits with heat. Much heat where the target is high and visits are few.
+Mark the cells that still need visits with heat. Much heat where the target is high and visits are few.
 The heat spreads through free space. It cannot pass a wall.
 The robot walks uphill in the heat. The heat came around the obstacle, so the uphill way leads around it too.
 
@@ -451,7 +463,9 @@ A dog follows the stronger smell. It reaches the kitchen through the doors.
 
 **Equations.** Pages 70-73.
 
-$$e = (K_\sigma * q) - c_\sigma \quad (4.83) \qquad \mu = \max(e, 0)^2 \quad (4.88) \qquad k \Delta \psi - \psi + \mu = 0 \quad (4.87) \qquad n \cdot \nabla \psi = 0 \text{ on walls} \quad (4.90)$$
+```math
+e = (K_\sigma * q) - c_\sigma \quad (4.83) \qquad \mu = \max(e, 0)^2 \quad (4.88) \qquad k \Delta \psi - \psi + \mu = 0 \quad (4.87) \qquad n \cdot \nabla \psi = 0 \text{ on walls} \quad (4.90)
+```
 
 The code builds the 5-point Laplacian (4.91) on the free cells of the map.
 A neighbor cell that is a wall or an obstacle adds no flux (4.93).
@@ -514,7 +528,7 @@ One step of HEDAC costs 1.0 ms on a grid of 9,516 free cells. One step of SMC co
 
 ## 10. Stage 5: the Lime searches its room
 
-**Plain words.** Somebody lost an object in the room. A belief map says where it probably is.
+Somebody lost an object in the room. A belief map says where it probably is.
 The robot sees a disc of 0.40 m around it. Walls block the view.
 Which driving strategy finds the object soonest?
 

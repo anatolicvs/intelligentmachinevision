@@ -465,7 +465,7 @@ class LimeTwinBackend:
 class IsaacLimeBackend:
     """Real NVIDIA Isaac Sim 6.2 backend using ``third_party/turtlebot3-lime-isaac-sim``.
 
-    Runs inside Singularity (``isaac_sim_62.sif``) on Maxwell RTX GPU nodes
+    Runs inside Singularity (``isaac_sim_62.sif``) on RTX GPU nodes
     (L40S / RTX6000 / A6000). Supports headless batch runs, ROS 2 Jazzy bridge,
     and Omniverse WebRTC LiveStream for remote viewing from macOS.
     """

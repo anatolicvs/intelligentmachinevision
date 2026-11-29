@@ -54,13 +54,13 @@ flowchart LR
 
 ## Quickstart
 
-Run all commands from `repository root/third_party/mujoco_playground`.
+Start each block in the repository root. Each block enters `third_party/mujoco_playground`.
 The repo uses `uv`. A pixi recipe is not found in repo.
 
 Install (source: `README.md` "Local Installation", `Makefile`):
 
 ```bash
-cd repository root/third_party/mujoco_playground
+cd third_party/mujoco_playground
 make sync        # CUDA 13 wheels
 make sync-cu12   # use this line as an alternative for NVIDIA driver < 580
 make sync-cpu    # use this line as an alternative for CPU only
@@ -69,11 +69,11 @@ make sync-cpu    # use this line as an alternative for CPU only
 Train the simplest task (source: `mujoco_playground/docs/rl_training.rst`, flags from `rl/rsl_rl/train.py`):
 
 ```bash
-cd repository root/third_party/mujoco_playground
+cd third_party/mujoco_playground
 uv run --extra rl python -m mujoco_playground.rl.rsl_rl.train \
   --env=CartpoleBalance \
-  --logdir=/data/dust/user/oezkanay/rslrl_logs/cartpole_balance \
-  --wp_kernel_cache_dir=/data/dust/user/oezkanay/wp_kernel_cache
+  --logdir="$HOME/rslrl_logs/cartpole_balance" \
+  --wp_kernel_cache_dir="$HOME/wp_kernel_cache"
 ```
 
 Add `--group cu12` after `uv run` on a `make sync-cu12` install (source: `AGENTS.md`).
@@ -81,19 +81,19 @@ Add `--group cu12` after `uv run` on a `make sync-cu12` install (source: `AGENTS
 Train the README task (source: `README.md`):
 
 ```bash
-cd repository root/third_party/mujoco_playground
+cd third_party/mujoco_playground
 uv run --extra rl python -m mujoco_playground.rl.rsl_rl.train \
   --env=SO101PickCube \
-  --logdir=/data/dust/user/oezkanay/rslrl_logs/so101_pick_cube
+  --logdir="$HOME/rslrl_logs/so101_pick_cube"
 ```
 
 Play a checkpoint (source: `mujoco_playground/docs/rl_training.rst`, `rl/rsl_rl/play.py`):
 
 ```bash
-cd repository root/third_party/mujoco_playground
+cd third_party/mujoco_playground
 uv run --extra rl python -m mujoco_playground.rl.rsl_rl.play \
   --env=CartpoleBalance \
-  --resume_path=/data/dust/user/oezkanay/rslrl_logs/cartpole_balance \
+  --resume_path="$HOME/rslrl_logs/cartpole_balance" \
   --port=8080
 ```
 
@@ -135,11 +135,11 @@ Multi-GPU command (source: `rl_training.rst`): `uv run --extra rl torchrun --sta
 Deployment command (source: `mujoco_playground/docs/sim2real.rst`):
 
 ```bash
-cd repository root/third_party/mujoco_playground
+cd third_party/mujoco_playground
 uv run --extra so101 --extra rl python -m \
   mujoco_playground.tasks.manipulation.pick_cube.so101.deploy.run \
   --mode=sim --impl=cpp \
-  --checkpoint=/data/dust/user/oezkanay/rslrl_logs/so101_pick_cube_vision
+  --checkpoint="$HOME/rslrl_logs/so101_pick_cube_vision"
 ```
 
 ## Practitioner Notes

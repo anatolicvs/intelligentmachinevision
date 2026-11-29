@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: a world model is a program that predicts what a camera sees next.
+A world model is a program that predicts what a camera sees next.
 Give it the actions of a robot, and it predicts the result of these actions.
 Cosmos 3 is a family of such models from NVIDIA.
 One network reads text, pictures, video and robot actions. The same network writes text, video and robot actions.
@@ -137,7 +137,7 @@ It is not a repository [HF].
 
 ### Two towers
 
-Plain words: one model has two sets of weights. One set reads and reasons. The other set draws and acts.
+One model has two sets of weights. One set reads and reasons. The other set draws and acts.
 Both sets look at one shared sequence.
 
 | Fact | Source |
@@ -153,7 +153,7 @@ Both sets look at one shared sequence.
 
 ### Modes
 
-Plain words: one model, one sequence. A mode says which parts of the sequence the request gives.
+One model, one sequence. A mode says which parts of the sequence the request gives.
 The model makes the other parts.
 
 | Mode (`model_mode`) | Analogy (ours) | The request gives (clean) | The model makes (noisy) | Source |
@@ -192,7 +192,7 @@ A test compares it with the upstream function.
 
 ### Which robots can a checkpoint act for (ours)
 
-Plain words: a new row of an action table has a bias of exactly zero (`C:model/generator/mot/domain_aware_linear.py:53-56`).
+A new row of an action table has a bias of exactly zero (`C:model/generator/mot/domain_aware_linear.py:53-56`).
 Training changes the bias only for the domains in the training data.
 Thus a row with a zero bias had no training step. We read the bias tables of two checkpoints [run].
 
@@ -304,7 +304,7 @@ What the documents state:
 | Post-training with RL | Docker-compatible runtime. Reference: 4 B200 GPUs, 150 GiB disk. | `D:posttrain/howto/run-posttrain.md:15-26` |
 | AutoML on Slurm | A container image (`.sqsh`) with Pyxis or Enroot. Example: 8 GPUs, 64 CPUs, 4 hours for each candidate. | `D:automl-slurm.md:24,44`, `F:examples/automl/reasoner-slurm.yaml:43-46` |
 
-What we used on DESY Maxwell (RHEL 9, glibc 2.34, no Docker), 2026-11-29:
+What we used on our Slurm cluster (RHEL 9, glibc 2.34, no Docker), 2026-11-29:
 
 | Question | Result | Evidence |
 |---|---|---|
@@ -314,7 +314,7 @@ What we used on DESY Maxwell (RHEL 9, glibc 2.34, no Docker), 2026-11-29:
 | Does the framework need `uv` at run time? | Yes. It calls `uv run ... hf download` for each checkpoint. Without `uv` on `PATH`: `FileNotFoundError: ... 'uv'`. | `C:utils/checkpoint_db.py:140-178`, Slurm 26018253 |
 | Does a V100 work? | No. `cuDNN version 91501 is not compatible with devices with SM < 7.5`. | login node, `C:model/attention/backends.py:116-166` |
 | Is a token necessary? | No, for all steps here. We switched the guardrails off. | "Gated models" below |
-| Disk in the group directory | 98 GB: models 76 GB, environment 16 GB, LIBERO simulator 4 GB, caches and outputs 2 GB. | `du -sh` |
+| Disk in `$IMV_DATA/cosmos` | 98 GB: models 76 GB, environment 16 GB, LIBERO simulator 4 GB, caches and outputs 2 GB. | `du -sh` |
 
 Gated models:
 
@@ -355,7 +355,7 @@ Gated models:
 | The LIBERO policy checkpoint | Useful | A public policy that you can evaluate and compare with pi0.5 on the same benchmark. |
 | The policy servers | Useful | Two wire formats to compare with openpi and RoboDojo. |
 | The action head audit | Useful | It answers "can this checkpoint act for my robot?" before any download of 30 GB. |
-| SFT of a policy | Not usable here now | 16 GPUs, or 256 GB on one GPU. Maxwell nodes have 1 to 4 GPUs of 40 to 96 GB. |
+| SFT of a policy | Not usable here now | 16 GPUs, or 256 GB on one GPU. Our cluster nodes have 1 to 4 GPUs of 40 to 96 GB. |
 | Post-training with RL | Not useful now | It has no method for a Cosmos 3 policy. Its robot recipes need a container and B200 GPUs. |
 | AutoML | No role | It tunes Reasoner SFT. The engine wheel is not public. Its Slurm path needs Pyxis or Enroot. |
 | Media generation, sound, driving models, NIM, TensorRT | No role | They are outside robot manipulation, or they need other hardware. |
@@ -385,7 +385,7 @@ Gated models:
 
 ### GR00T 2
 
-Plain words: GR00T 2 and a Cosmos 3 policy are the same kind of model, a WAM.
+GR00T 2 and a Cosmos 3 policy are the same kind of model, a WAM.
 GR00T 2 builds on an older Cosmos generation.
 
 | GR00T 2 takes from Cosmos | Cosmos 3 does it this way | Source |
@@ -450,7 +450,7 @@ We downloaded none and tested none.
 
 | Step | Content |
 |---|---|
-| Plain words | Cosmos 3 puts text, video and actions into one sequence. A mode marks some parts as given. The model fills the rest. A policy is the mode "first frame given, actions and future frames absent". |
+| Summary | Cosmos 3 puts text, video and actions into one sequence. A mode marks some parts as given. The model fills the rest. A policy is the mode "first frame given, actions and future frames absent". |
 | Analogy | The chess player with the board in the mind (Overview). The action table row is the player's knowledge of one set of pieces: a new robot is a new set. |
 | Teach-back question 1 | One clip, one model. Why is the action error of inverse dynamics 0.006 and the action error of the policy 0.14? |
 | Answer to check | Inverse dynamics sees all frames. Only one action sequence explains them. The policy sees one frame. Many futures are possible, and the recorded one is only one of them. |
@@ -462,7 +462,7 @@ We downloaded none and tested none.
 
 ## Verification
 
-All rows: 2026-11-28 and 2026-11-29, DESY Maxwell, glibc 2.34, no container, no Hugging Face token.
+All rows: 2026-11-28 and 2026-11-29, our Slurm cluster, glibc 2.34, no container, no Hugging Face token.
 Details, commands and figures: [`integrations/cosmos3/README.md`](../../integrations/cosmos3/README.md).
 
 | Step | Check | Result |
@@ -470,7 +470,7 @@ Details, commands and figures: [`integrations/cosmos3/README.md`](../../integrat
 | a | Environment: `bash integrations/cosmos3/install_env.sh` | 445 packages, torch 2.10.0+cu130, Python 3.13. 15 GB. A second run into an empty directory: exit code 0 after 383 s. |
 | a | glibc audit of all compiled files | 1,105 files in 125 wheels. 0 wheels need more than this node gives. Highest need: `GLIBC_2.34`. |
 | a | GPU check, Slurm 26018253 and 26018294, A100-PCIE-40GB | 13 compiled modules import. Attention differs from PyTorch by 0.003 at most. torchcodec decodes 17 frames. |
-| b | Framework tests, marker `L0 and CPU`, Slurm 26018199, CPU node `max-wn162`, 9 min 38 s | 3,226 tests: 3,174 passed, 2 failed, 1 error, 49 skipped. Slurm 26019313 on `max-wn056`: the same counts. |
+| b | Framework tests, marker `L0 and CPU`, Slurm 26018199, a CPU node, 9 min 38 s | 3,226 tests: 3,174 passed, 2 failed, 1 error, 49 skipped. Slurm 26019313 on a second CPU node: the same counts. |
 | b | The 2 failures | `load_balancing_test.py`, 2 tests: gradient differs, "Greatest relative difference: 0.5". Cause not found. |
 | b | The 1 error | `tests/automl/workload_test.py`: `No module named 'automl_core'`. The wheel is not public. |
 | b | Our tests, `integrations/cosmos3/tests/` | 115 passed on a CPU node (Slurm 26019605). |

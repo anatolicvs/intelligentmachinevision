@@ -135,49 +135,48 @@ A 48 GB GPU runs the full worker count for each cell but tool sorting (6 workers
 
 ## Quickstart
 
-Run all commands from `repository root/third_party/VABAR`.
+Start each block in the repository root. Each block enters `third_party/VABAR`.
 Installed in this project without the RTX renderer. See "Verified in This Project".
 
 Install without the RTX renderer (source: `README.md`, `pyproject.toml` group `rtx`):
 
 ```bash
-cd repository root/third_party/VABAR
-module load maxwell pixi
+cd third_party/VABAR
 UV_NO_GROUP=rtx pixi exec uv sync --managed-python --python 3.12
 ```
 
 List the variants (source: `README.md`):
 
 ```bash
-cd repository root/third_party/VABAR
+cd third_party/VABAR
 pixi exec uv run python -m vabar list
 ```
 
 Check that each suite loads (source: `vabar/cli.py`):
 
 ```bash
-cd repository root/third_party/VABAR
+cd third_party/VABAR
 pixi exec uv run python -m vabar probe
 ```
 
 Run the scripted routine with a video (source: `README.md`):
 
 ```bash
-cd repository root/third_party/VABAR
+cd third_party/VABAR
 pixi exec uv run python -m vabar run --task tool_hanging/wrenches_level1 --solve routine --record
 ```
 
 Open the Studio in a browser (source: `README.md`):
 
 ```bash
-cd repository root/third_party/VABAR
+cd third_party/VABAR
 pixi exec uv run python -m vabar studio --task gear_mesh/gearmesh-easy-pair-01 --port 8080
 ```
 
 Print the commands of one cell, without a run (source: `README.md`):
 
 ```bash
-cd repository root/third_party/VABAR
+cd third_party/VABAR
 pixi exec uv run python -m vabar bench --cell tool_hanging/L1 --print
 ```
 
@@ -223,7 +222,7 @@ The `gt` graphs read the simulator state. They help you debug. The benchmark doe
 
 | Question | Answer |
 |---|---|
-| Does it install on the Maxwell cluster? | Yes, without the RTX renderer. |
+| Does it install on our cluster? | Yes, without the RTX renderer. |
 | RTX renderer | No. The `ovrtx` wheel has the tag `manylinux_2_35`. The nodes have glibc 2.34. |
 | Without RTX | `UV_NO_GROUP=rtx` leaves `ovrtx` out. The `tiled` renderer stays. Each suite builds and resets. |
 | Cable cells | Their recipes set `--renderer rtx`. Expect that they do not run on the cluster. |
@@ -237,7 +236,7 @@ The `gt` graphs read the simulator state. They help you debug. The benchmark doe
 
 ## Verified in This Project (2026-11-13)
 
-All checks ran on `max-wng067` (NVIDIA A100 80 GB, glibc 2.34).
+All checks ran on one GPU node (NVIDIA A100 80 GB, glibc 2.34).
 
 | Item | Result |
 |---|---|

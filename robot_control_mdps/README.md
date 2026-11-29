@@ -53,7 +53,6 @@ https://github.com/kevinzakka/mink
 2. **Code:** Your code with filled in TODOs in `exercises/ex1.py`.
 3. **Theoretical questions**. The video must include your answers to the theoretical questions.
 
-
 # Exercise 2: Trajectory Generation and PID Control
 
 In this exercise, you will learn how to generate waypoint trajectories while controlling the intermediate robot movement. First, you learn how to generate waypoints ensuring smooth movement and subsequently define a control law to follow the trajectory. 
@@ -128,9 +127,9 @@ A viewer window should pop up showing the robot smoothly moving between several 
 ### Theoretical questions
 To get a feeling for the choice of the PID gains, you will analyze how their choice influences the behavior of the waypoint tracking. 
 Test different settings of the gains to be able to answer the following:
-1. If you keep increasing $K_P$, what issue arises when tracking the waypoints?
-2. How does $K_D$ mitigate the effect you saw above when increasing $K_P$?
-3. In what scenarios is a non-zero $K_I$ needed for the controller to perform well?
+1. If you keep increasing $`K_P`$, what issue arises when tracking the waypoints?
+2. How does $`K_D`$ mitigate the effect you saw above when increasing $`K_P`$?
+3. In what scenarios is a non-zero $`K_I`$ needed for the controller to perform well?
 
 There is no need to show these behavior changes in the video and you can just write down your answers in the video. Or say them out loud.
 The theoretical questions require only short and direct answers. Each question is expected to have a 1-sentence answer.
@@ -140,9 +139,7 @@ The theoretical questions require only short and direct answers. Each question i
 2. **Code:** Your code with filled in TODOs in `exercises/ex2.py`.
 3. **Theoretical questions**. The video must include your answers to the theoretical questions. 
 
-
 # Exercise 3: Training a Policy for Waypoints Tracking
-
 
 In this exercise, we will get to the simulation of Markov Decision Processes (MDPs) and train a reinforcement learning (RL) policy to track randomly chosen waypoints.
 Compared to the previous exercise, the pipeline also changed and has the following structure:
@@ -154,7 +151,6 @@ Compared to the previous exercise, the pipeline also changed and has the followi
 5. **Reward Calculation:** After each control step (or 50 simulation steps), the new end-effector tracking error is measured, the reward is computed, and new states are returned to the RL agent to repeat the cycle.
 
 The whole system can be visualised as follows:
-
 
 ```text
 ╭──────────────────────────────────────────────────╮
@@ -234,7 +230,6 @@ What difference can you observe when the robot is tracking the keypoints on the 
 ### Important Concepts
 - `np.clip(a, a_min, a_max)`: Clips the values of an array to be within a given range (useful for restricting joint positions).
 - In-place Array Modification: When modifying arrays as attributes of a data object (like `mujoco.MjData`), use slicing (e.g., `[:]`) to modify the array in-place so the physics engine detects the changes, rather than overwriting the entire array reference.
-
 
 ## Further Resources
 

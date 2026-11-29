@@ -7,7 +7,7 @@ The script starts the installed upstream tool without a change, with the Python 
     python INSTALL/lib/ros2srrc_execution/ExecuteProgram.py package:=PACKAGE program:=PROGRAM
 Upstream documents `ros2 run ros2srrc_execution ExecuteProgram.py ...` (S:instructions/ProgramExecution.md:20,
 S = third_party/ros2srrc). That command fails here: the file starts with `#!/usr/bin/python3`
-(S:ros2srrc_execution/python/ExecuteProgram.py:1), which is Python 3.9 on Maxwell. rclpy of the conda
+(S:ros2srrc_execution/python/ExecuteProgram.py:1), which is Python 3.9 on our cluster. rclpy of the conda
 environment needs its own Python 3.12. `--ros2-run` uses the upstream command to show the error.
 Start the robot first.
 ExecuteProgram.py ends with exit status 0 also after a failed step. Thus this script reads its text:

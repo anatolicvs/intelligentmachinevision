@@ -71,5 +71,5 @@
     "full_360_mean_acc_bispectrum_pct": 100.0,
     "ood_angles_count": 19
   },
-  "figure": "/data/dust/user/oezkanay/src/intelligentmachinevision/perception/figures/03_click3r_and_bispectrum_geometric_vision.png"
+  "figure": "perception/figures/03_click3r_and_bispectrum_geometric_vision.png"
 }

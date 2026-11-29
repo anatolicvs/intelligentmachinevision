@@ -1,6 +1,6 @@
 """Labs 2 and 3: the SO-101 arm in MuJoCo (C, one world) and in MuJoCo Warp (many worlds).
 
-Plain words. MuJoCo simulates one robot on one CPU core. MuJoCo Warp simulates thousands of
+MuJoCo simulates one robot on one CPU core. MuJoCo Warp simulates thousands of
 copies of the robot on one GPU, each copy with its own state and its own motor commands.
 A copy is a "world". Reinforcement learning needs many worlds: each one collects experience.
 

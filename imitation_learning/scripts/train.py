@@ -1,6 +1,6 @@
 """Training script for SO-100 action-chunking imitation learning.
 
-Imports a model from hw3.model and trains it on
+Imports a model from so100_imitation.model and trains it on
 state -> action-chunk prediction using the processed zarr dataset.
 
 Usage:
@@ -16,13 +16,13 @@ from pathlib import Path
 
 import torch
 import zarr as zarr_lib
-from hw3.dataset import (
+from so100_imitation.dataset import (
     Normalizer,
     SO100ChunkDataset,
     load_and_merge_zarrs,
     load_zarr,
 )
-from hw3.model import BasePolicy, build_policy
+from so100_imitation.model import BasePolicy, build_policy
 
 # TODO: Any imports you want from torch or other libraries we use. Not allowed: libraries we don't use
 from torch.utils.data import DataLoader, random_split

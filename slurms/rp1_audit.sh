@@ -1,13 +1,12 @@
 #!/bin/bash
 #SBATCH --time=0-02:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxgpu
-#SBATCH --constraint="A100|L40S|H100|H200"
+# imv-gpu: default  # compute capability 8.0 or higher (A100, L40S, H100, H200)
 #SBATCH --job-name=rp1_audit
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # RoboParty RP1: audit the model files in MuJoCo, evaluate the shipped ONNX policies in plain
 # MuJoCo, write one Rerun recording, and check that the model runs in MuJoCo Warp.
@@ -15,18 +14,17 @@
 # Guide: integrations/rp1/README.md. Digest: third_party/_digests/rp1.md.
 # Submit from the repository root:
 #
-#   sbatch slurms/rp1_audit.sh
-#   sbatch --partition=allgpu slurms/rp1_audit.sh                 # if maxgpu is at its 9-job limit
-#   sbatch --export=ALL,QUICK=1 slurms/rp1_audit.sh               # smoke test, 4 minutes
+#   tools/submit.sh slurms/rp1_audit.sh
+#   tools/submit.sh --export=ALL,QUICK=1 slurms/rp1_audit.sh      # smoke test, 4 minutes
 #
 # Variables:
 #   QUICK        1: 2 s stand tests, 4 episodes of 4 s for each policy, 256 worlds. Default 0
 #   EPISODES     episodes for each policy and timing. Default 20
 #   SECONDS_EP   seconds of each episode. Default 10
 #   NWORLD       worlds of the MuJoCo Warp check. Default 4096
-#   RP1_ROOT     environment and data root. Default /data/dust/group/it/crystalsfirst/aytac/rp1
+#   RP1_ROOT     environment and data root. Default $IMV_DATA/rp1
 #   PYW          Python with Playwright for the browser check of the recording (optional).
-#                Default /data/dust/group/it/crystalsfirst/aytac/web_viewer_check/venv/bin/python
+#                Default $IMV_DATA/web_viewer_check/venv/bin/python
 #
 # Steps: 1 tests, 2 model audit and renders, 3 policy evaluation, 4 Rerun recording, 5 MuJoCo Warp check.
 # Outputs: integrations/rp1/results/{model_audit,policy_eval,mjwarp_check}.json,
@@ -34,12 +32,13 @@
 #          $RP1_ROOT/recordings/rp1_rerun_viewer{,_errors}.png
 #          With QUICK=1 the JSON files and figures go to $RP1_ROOT/quick/ and the repository files stay.
 #
-# Install one time on a node with internet (login node or max-wng*):
+# Install one time on a node with internet (a login node):
 #   bash integrations/rp1/install_env.sh
 
 set -uo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
-RP1_ROOT=${RP1_ROOT:-/data/dust/group/it/crystalsfirst/aytac/rp1}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+source "$REPO/tools/env.sh"
+RP1_ROOT=${RP1_ROOT:-$IMV_DATA/rp1}
 PY=$RP1_ROOT/venv/bin/python
 INT=$REPO/integrations/rp1
 QUICK=${QUICK:-0}
@@ -82,7 +81,7 @@ echo "[rp1_audit] step 4/5: Rerun recording of one forward walk"
     --trace "$REC/rp1_24dof_walk_trace.npz" || FAIL=1
 "$PY" "$INT/rerun_log.py" --trace "$REC/rp1_24dof_walk_trace.npz" --out "$REC/rp1_24dof_walk.rrd" || FAIL=1
 "$RP1_ROOT/venv/bin/rerun" rrd verify "$REC/rp1_24dof_walk.rrd" || FAIL=1
-PYW=${PYW:-/data/dust/group/it/crystalsfirst/aytac/web_viewer_check/venv/bin/python}
+PYW=${PYW:-$IMV_DATA/web_viewer_check/venv/bin/python}
 if [[ -x $PYW ]]; then
     # Draw the recording in the Rerun web Viewer with headless Chrome. Look at the two pictures.
     if "$PYW" "$INT/check_recording_view.py" "$REC/rp1_24dof_walk.rrd" --shot "$REC/rp1_rerun_viewer.png" --flags egl; then
@@ -95,8 +94,6 @@ else
 fi
 
 echo "[rp1_audit] step 5/5: MuJoCo Warp check with the pixi environment gpusim ($NWORLD worlds)"
-source /etc/profile.d/modules.sh
-module load maxwell pixi
 export WARP_CACHE_PATH=$RP1_ROOT/warp_cache_gpusim
 pixi run --frozen -e gpusim python "$INT/mjwarp_check.py" --variant 24dof --nworld "$NWORLD" \
     --out "$OUT/mjwarp_check.json" 2>/dev/null | grep '^\[rp1_mjwarp\]' || FAIL=1

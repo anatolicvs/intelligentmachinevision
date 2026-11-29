@@ -1,24 +1,24 @@
 #!/bin/bash
 #SBATCH --time=0-08:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxgpu
-#SBATCH --constraint="A100|L40S|H100|H200"
+# imv-gpu: default  # compute capability 8.0 or higher (A100, L40S, H100, H200)
 #SBATCH --job-name=rp1_train
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # RoboParty RP1: run the upstream locomotion training (robolab task RP1-Flat, Isaac Lab 3.0.0,
 # Newton MJWarp physics, RSL-RL PPO) on one GPU node, without a container.
 # Guide: integrations/rp1/README.md. Digest: third_party/_digests/rp1.md.
 # Submit from the repository root:
 #
-#   sbatch slurms/rp1_train.sh                                             # proof run: 4096 worlds, 600 iterations
-#   sbatch --partition=allgpu slurms/rp1_train.sh                          # if maxgpu is at its 9-job limit
-#   sbatch --export=ALL,NUM_ENVS=1024,MAX_ITERATIONS=20,REPORT_DIR=/data/dust/group/it/crystalsfirst/aytac/rp1/quick \
+#   tools/submit.sh slurms/rp1_train.sh                                    # proof run: 4096 worlds, 600 iterations
+#   tools/submit.sh --export=ALL,NUM_ENVS=1024,MAX_ITERATIONS=20,REPORT_DIR=$IMV_DATA/rp1/quick \
 #       slurms/rp1_train.sh                                                # smoke test, 3 minutes
-#   sbatch --export=ALL,MAX_ITERATIONS=9001 slurms/rp1_train.sh            # the upstream length (agent config)
+#   tools/submit.sh --export=ALL,MAX_ITERATIONS=9001 slurms/rp1_train.sh   # the upstream length (agent config)
+#
+# The smoke test reads IMV_DATA: run "source tools/env.sh" in your shell first.
 #
 # Variables:
 #   TASK            upstream task id. Default RP1-Flat. Others: RP1-Rough, RP1-AMP, RP1-BeyondMimic, RP1-Parkour
@@ -31,7 +31,7 @@
 #                   results/train_proof_sim2sim.json below REPORT_DIR. 0: write no report.
 #   REPORT_DIR      target of the report files. Default integrations/rp1.
 #                   Give another directory for a smoke test, so the proof files in the repository stay.
-#   RP1_ROOT        workspace root. Default /data/dust/group/it/crystalsfirst/aytac/rp1
+#   RP1_ROOT        workspace root. Default $IMV_DATA/rp1
 #   LOG_ROOT        working directory of the run. Default $RP1_ROOT/runs.
 #                   The trainer writes logs/rsl_rl/<experiment>/<timestamp>/ below it.
 #   EXTRA_ARGS      more train options, added last
@@ -39,13 +39,14 @@
 # Steps: 1 GPU check, 2 train, 3 ONNX export, 4 reward report, 5 sim-to-sim evaluation in plain MuJoCo.
 # The result of a short run is "training path verified". It is not a trained policy.
 #
-# Install one time on a node with internet (login node or max-wng*):
+# Install one time on a node with internet (a login node):
 #   bash integrations/rp1/install_upstream_train.sh     # Isaac Lab 3.0.0 + roboparty_train, 14 GB
 #   bash integrations/rp1/install_env.sh                # MuJoCo + ONNX Runtime + Rerun for step 5, 0.7 GB
 
 set -uo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
-RP1_ROOT=${RP1_ROOT:-/data/dust/group/it/crystalsfirst/aytac/rp1}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+source "$REPO/tools/env.sh"
+RP1_ROOT=${RP1_ROOT:-$IMV_DATA/rp1}
 WS=$RP1_ROOT/train_ws/roboparty_train
 PY=$WS/.venv/bin/python
 TASK=${TASK:-RP1-Flat}

@@ -1,16 +1,16 @@
 """Which installed wheel needs a newer C library than this node has? (ours)
 
-Plain words: a compiled Python package is a set of shared objects (``*.so``). Each shared object
+A compiled Python package is a set of shared objects (``*.so``). Each shared object
 names the versioned symbols that it takes from a system library, for example ``fmod@GLIBC_2.38``
 from ``libm.so.6``. The loader refuses the file when the system library does not have them.
 This tool reads these names from each file of an environment and compares them with the system
 libraries of the node. The result is the list of wheels that the node cannot load.
 
 Why it exists: ``third_party/cosmos-framework/docs/setup.md:39`` asks for glibc 2.35 or newer.
-The Maxwell nodes have glibc 2.34. A wheel tag does not show the problem: nine wheels of
+The nodes of our cluster have glibc 2.34. A wheel tag does not show the problem: nine wheels of
 ``uv.lock`` carry the plain tag ``linux_x86_64`` (the ``cosmos-dependencies`` URLs).
 
-    python -I integrations/cosmos3/glibc_audit.py --site /data/dust/group/it/crystalsfirst/aytac/cosmos/venv
+    python -I integrations/cosmos3/glibc_audit.py --site $IMV_DATA/cosmos/venv
 
 Two kinds of finding:
 
@@ -225,7 +225,7 @@ def _is_system_version(version: str) -> bool:
     """True for ``GLIBC_*``, ``GLIBCXX_*``, ``CXXABI_*`` and ``GCC_*``.
 
     Other names belong to libraries that a wheel brings itself. Example: ``libcudnn_cnn.so.9`` needs
-    the version ``libcudnn_graph.so.9``. Maxwell has a different cuDNN build in ``/lib64`` (9.27.0, the
+    the version ``libcudnn_graph.so.9``. Our cluster has a different cuDNN build in ``/lib64`` (9.27.0, the
     wheel has 9.15.1.9), but the wheel loads its own copy first (RPATH), so the system copy does not count.
     """
     parsed = split_version(version)

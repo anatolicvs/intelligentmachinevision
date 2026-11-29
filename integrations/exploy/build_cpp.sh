@@ -5,7 +5,7 @@
 #   bash integrations/exploy/build_cpp.sh loopback   # also run the loopback example
 #
 # Variables:
-#   EXPLOY_ROOT   work directory. Default /data/dust/group/it/crystalsfirst/aytac/exploy
+#   EXPLOY_ROOT   work directory. Default $IMV_DATA/exploy
 #   ONNX_FILE     file for the loopback run.
 #                 Default $EXPLOY_ROOT/exports/digit_v3_flat/digit_v3_flat_policy.onnx
 #   CYCLES        loopback cycles. Default 100 (the value of exploy pixi.toml:176)
@@ -19,13 +19,13 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
-EXPLOY_ROOT=${EXPLOY_ROOT:-/data/dust/group/it/crystalsfirst/aytac/exploy}
+# shellcheck source=tools/env.sh
+source "$REPO/tools/env.sh"
+EXPLOY_ROOT=${EXPLOY_ROOT:-$IMV_DATA/exploy}
 ONNX_FILE=${ONNX_FILE:-$EXPLOY_ROOT/exports/digit_v3_flat/digit_v3_flat_policy.onnx}
 CYCLES=${CYCLES:-100}
 MODE=${1:-test}
 
-source /etc/profile.d/modules.sh
-module load maxwell pixi
 export PYTHONDONTWRITEBYTECODE=1
 
 COMMIT=$(git -C "$REPO/third_party/exploy" rev-parse --short HEAD)

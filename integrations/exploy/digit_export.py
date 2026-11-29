@@ -10,6 +10,7 @@ This module adds the checkpoint load and a check that the weights are the traine
 from __future__ import annotations
 
 import hashlib
+import os
 import pathlib
 import re
 from dataclasses import asdict, dataclass
@@ -19,10 +20,12 @@ import torch
 
 DEFAULT_TASK = "Mjlab-Velocity-Flat-Digit-V3"
 DEFAULT_CHECKPOINT = (
-    "/data/dust/user/oezkanay/mjlab_runs/logs/rsl_rl/digit_velocity_flat/"
-    "2026-11-13_01-04-20/model_11999.pt"
+    pathlib.Path.home()
+    / "mjlab_runs/logs/rsl_rl/digit_velocity_flat/2026-11-13_01-04-20/model_11999.pt"
 )
-DEFAULT_OUT = "/data/dust/group/it/crystalsfirst/aytac/exploy/exports/digit_v3_flat"
+DEFAULT_OUT = (
+    pathlib.Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "exploy/exports/digit_v3_flat"
+)
 ONNX_NAME = "digit_v3_flat_policy.onnx"
 POLICY_OBS_GROUP = "actor"
 

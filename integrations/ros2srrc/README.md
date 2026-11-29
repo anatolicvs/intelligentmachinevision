@@ -1,12 +1,12 @@
-# ros2srrc on Maxwell: MoveIt 2, `ros2_control` and Gz Harmonic without a display
+# ros2srrc on a Slurm cluster: MoveIt 2, `ros2_control` and Gz Harmonic without a display
 
 ## Overview
 
-Plain words: an industrial arm does not get joint angles from a script.
+An industrial arm does not get joint angles from a script.
 It gets a request, for example "move the tool 5 cm down on a straight line".
 A planner makes a trajectory from the request. A controller follows the trajectory. A driver moves the motors.
 `ros2srrc` (IFRA Group, Cranfield University) packs this chain for 15 arms behind one action, `/Move`.
-This directory builds its `jazzy` branch on the DESY Maxwell cluster and proves that a robot moves.
+This directory builds its `jazzy` branch on a Slurm cluster and proves that a robot moves.
 No `sudo`, no Docker, no display.
 
 | Item | Value | Source |
@@ -14,13 +14,13 @@ No `sudo`, no Docker, no display.
 | Upstream | <https://github.com/IFRA-Cranfield/ros2srrc>, branch `jazzy`, commit `387b262` (2026-11-11) | `git -C third_party/ros2srrc log -1` |
 | Digests | [`third_party/_digests/ros2srrc.md`](../../third_party/_digests/ros2srrc.md), [`ros2_jazzy.md`](../../third_party/_digests/ros2_jazzy.md) | ours |
 | Environment | pixi workspace of this directory: 903 conda packages from RoboStack Jazzy and conda-forge, 0 PyPI packages | `pixi.toml`, `pixi.lock` |
-| Workspace | `/data/dust/group/it/crystalsfirst/aytac/ros2srrc_ws/`: `env/`, `src/`, `build/`, `install/`, `log/` | `install_env.sh`, `build_ws.sh` |
-| Main result | Slurm 26016948, CPU node `max-wn162`, 5 min 11 s: 35 of 35 packages built, mock hardware PASS, Gz Harmonic PASS | section Verification |
+| Workspace | `$IMV_DATA/ros2srrc_ws/`: `env/`, `src/`, `build/`, `install/`, `log/` | `install_env.sh`, `build_ws.sh` |
+| Main result | Slurm 26016948, a CPU node, 5 min 11 s: 35 of 35 packages built, mock hardware PASS, Gz Harmonic PASS | section Verification |
 | Robot of the checks | ABB IRB-120 without a gripper (`ros2srrc_irb120`, `irb120_1`) | `S:packages/ros2srrc_irb120/config/configurations.yaml:4-8` |
 | All 15 robots | Slurm 26016949: 30 of 30 motion checks PASS and 30 of 30 demo programs PASS (mock hardware and Gz) | section Verification |
 
 Citation keys: `S:` = `third_party/ros2srrc/`. `[run]` = Slurm 26016948 on 2026-11-28.
-`[try]` = a run by hand on the node `max-wng012` on 2026-11-28. "Ours" marks our code and our reading.
+`[try]` = a run by hand on an interactive node on 2026-11-28. "Ours" marks our code and our reading.
 
 | File | Role |
 |---|---|
@@ -118,10 +118,10 @@ flowchart TD
 
 | Item | Value | Source |
 |---|---|---|
-| Cluster | DESY Maxwell, glibc 2.34. The lock file needs glibc 2.28 or newer. | `ldd --version`, `pixi.lock` line 7 |
-| pixi | `module load maxwell pixi` gives pixi 0.83.0. An older pixi (0.63) cannot read the lock file. | `[try]`: "Lock-file version 7 is newer than supported" |
-| Internet | Only for `install_env.sh` (login node or `max-wng*`). The Slurm job needs none. | `[run]` |
-| Disk | 11 GB environment. 1.0 GB for `build/`, `install/` and `log/`. All in the group directory. | `du -sh` on 2026-11-28 |
+| Cluster | Slurm, glibc 2.34. The lock file needs glibc 2.28 or newer. | `ldd --version`, `pixi.lock` line 7 |
+| pixi | pixi 0.83.0 (https://pixi.sh). An older pixi (0.63) cannot read the lock file. | `[try]`: "Lock-file version 7 is newer than supported" |
+| Internet | Only for `install_env.sh`, for example on the login node. The Slurm job needs none. | `[run]` |
+| Disk | 11 GB environment. 1.0 GB for `build/`, `install/` and `log/`. All in `$IMV_DATA/ros2srrc_ws`. | `du -sh` on 2026-11-28 |
 | Submodule | `third_party/ros2srrc` on branch `jazzy`, commit `387b262` | `git -C third_party/ros2srrc rev-parse --short HEAD` |
 | Extra sources | 4 repositories, cloned to `$ROS2SRRC_WS/src` (table below) | `sources.tsv` |
 | GPU, display | Not necessary. | `[run]`: 0 GPUs, `DISPLAY` empty |
@@ -139,32 +139,32 @@ That list names `gbartyzel/abb_ros2_msgs`. We build this one repository. The rea
 
 ## Quickstart
 
-All commands run from the repository root, `repository root`.
+All commands run from the repository root. `IMV_DATA` is the data folder, default `~/imv_data` ([`tools/env.sh`](../../tools/env.sh)).
 
 1. Install the environment and the sources. Use a node with internet. Time: 2 to 3 minutes.
 
 ```bash
-cd repository root
 bash integrations/ros2srrc/install_env.sh
 ```
 
 2. Build and check on a CPU node. Time: 5 minutes.
 
 ```bash
-cd repository root
-sbatch slurms/ros2srrc_build.sh
+tools/submit.sh slurms/ros2srrc_build.sh
 ```
+
+Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/ros2srrc_build.sh`.
 
 3. Read the result. The last line is `[ros2srrc] RESULT PASS: unit tests, build, mock hardware and Gz Harmonic`.
 
 ```bash
-grep -E 'SUMMARY|RESULT' logs/ros2srrc_build_*.out | tail -n 25
+source tools/env.sh
+grep -E 'SUMMARY|RESULT' "${IMV_LOGS:-logs}"/ros2srrc_build_*.out | tail -n 25
 ```
 
-4. Run one mode by hand, for example on `max-wng*`. Each command prints PASS or FAIL.
+4. Run one mode by hand, for example on an interactive node. Each command prints PASS or FAIL.
 
 ```bash
-cd repository root
 bash integrations/ros2srrc/run_check.sh mock
 bash integrations/ros2srrc/run_check.sh gz
 ```
@@ -172,7 +172,6 @@ bash integrations/ros2srrc/run_check.sh gz
 5. Drive the robot yourself. Shell 1 starts the robot.
 
 ```bash
-cd repository root
 source integrations/ros2srrc/env.sh
 ros2 launch integrations/ros2srrc/launch/headless.launch.py hardware:=mock
 ```
@@ -180,7 +179,6 @@ ros2 launch integrations/ros2srrc/launch/headless.launch.py hardware:=mock
 6. Shell 2 sends one joint goal in degrees. The answer is `result: MoveJ:SUCCESS`.
 
 ```bash
-cd repository root
 source integrations/ros2srrc/env.sh
 ros2 action send_goal /Move ros2srrc_data/action/Move "{action: MoveJ, movej: {joint1: 30.0, joint2: -20.0, joint3: 25.0, joint4: 10.0, joint5: 60.0, joint6: -45.0}, speed: 1.0}"
 ros2 topic echo --once /joint_states
@@ -189,7 +187,6 @@ ros2 topic echo --once /joint_states
 7. Use a different robot. The IDs are in `third_party/ros2srrc/packages/ros2srrc_ROBOT/config/configurations.yaml`.
 
 ```bash
-cd repository root
 PACKAGE=ros2srrc_ur3 CONFIG=ur3_1 bash integrations/ros2srrc/run_check.sh gz
 ```
 
@@ -207,7 +204,7 @@ PACKAGE=ros2srrc_ur3 CONFIG=ur3_1 bash integrations/ros2srrc/run_check.sh gz
 | `run_program.py` | `--program`, `--robot`, `--label`, `--ros2-run`, `--log`, `--report` | Last line `[srrc_program] PASS` or `[srrc_program] FAIL` |
 | `sweep_robots.sh` | Modes as arguments. `ROBOTS`, `OUT` | `sweep.tsv` |
 | `check_rendering.sh` | Variants as arguments: `egl`, `egl-mesa`, `xvfb-mesa`. `OUT`, `WAIT` | One PASS or FAIL line for each variant |
-| `slurms/ros2srrc_build.sh` | `PACKAGE`, `CONFIG`, `CLEAN`, `RENDER`, `SWEEP`, `ROS2SRRC_WS` | Log `logs/ros2srrc_build_JOB.out`, reports in `logs/ros2srrc/JOB/` |
+| `slurms/ros2srrc_build.sh` | `PACKAGE`, `CONFIG`, `CLEAN`, `RENDER`, `SWEEP`, `ROS2SRRC_WS` | Log `$IMV_LOGS/ros2srrc_build_JOB.out`, reports in `$IMV_LOGS/ros2srrc/JOB/`. `IMV_LOGS` default: `logs/`. |
 
 | Launch argument of `headless.launch.py` | Values | Default |
 |---|---|---|
@@ -277,7 +274,7 @@ Thus `SUCCESS` alone does not show that the robot is at the goal. The check meas
 | Mock hardware | None. The xacro argument `bringup` selects Gz or the real driver. | `hardware:=mock` | A check without a simulator. |
 | Static transform `world` to `base_link` | Published with zeros (`S:ros2srrc_launch/moveit2/moveit2.launch.py:240-246`) | Not published | The URDF has this chain with an offset of 0.505 m (`S:packages/ros2srrc_irb120/urdf/irb120.urdf.xacro:99-110`). `[try]`: `tf2_echo world base_link` gives (0, 0, 0.505). |
 | Gripper controller lookup | Looks in `~/dev_ws/src/ros2srrc/...` (`S:ros2srrc_launch/moveit2/moveit2.launch.py:124-130`) | Looks in the installed package | The fixed path exists only in the upstream workspace layout. |
-| Program start | `ros2 run ros2srrc_execution ExecuteProgram.py ...` | `python INSTALL/lib/ros2srrc_execution/ExecuteProgram.py ...` | The script starts with `#!/usr/bin/python3`: Python 3.9 on Maxwell. |
+| Program start | `ros2 run ros2srrc_execution ExecuteProgram.py ...` | `python INSTALL/lib/ros2srrc_execution/ExecuteProgram.py ...` | The script starts with `#!/usr/bin/python3`: Python 3.9 on our cluster. |
 | abseil | Not a topic with `apt` | Pin `libabseil = "20260526.*"` in `pixi.toml` | Two RoboStack binaries link `libabsl_*.so.2605.0.0` and declare no dependency. |
 | RMW | Cyclone DDS (`S:instructions/Installation.md:70-73`) | The same. `env.sh` sets it. | With Fast DDS, 3 of 3 runs failed here `[try]`. |
 
@@ -294,9 +291,9 @@ Thus `SUCCESS` alone does not show that the robot is at the goal. The check meas
 
 ## Verification
 
-All rows: 2026-11-28, DESY Maxwell. Main run: Slurm 26016948, partition `maxcpu`, node `max-wn162`.
+All rows: 2026-11-28, our Slurm cluster. Main run: Slurm 26016948 on a CPU node.
 CPU: AMD EPYC 9554. GPUs: 0. `DISPLAY`: empty. Time: 5 min 11 s. Exit code 0.
-Command: `sbatch slurms/ros2srrc_build.sh`. Log: `logs/ros2srrc_build_26016948.out`.
+Command: `tools/submit.sh slurms/ros2srrc_build.sh`. Source: the log of Slurm job 26016948.
 
 | Step | Check | Result |
 |---|---|---|
@@ -326,18 +323,18 @@ Other runs on the same day:
 
 | Run | Where | Result |
 |---|---|---|
-| Slurm 26016526, same script, first version of the check | `max-wn162` | Exit code 0 in 6 min 23 s. Mock PASS, Gz PASS. Gz joint error of step 1: 1.1e-3 rad. |
-| `bash integrations/ros2srrc/install_env.sh`, environment present | `max-wng012` | Exit code 0. First `pixi install`: 2 min 5 s. |
-| Fast DDS: `RMW_IMPLEMENTATION=rmw_fastrtps_cpp bash integrations/ros2srrc/run_check.sh mock`, 3 times | `max-wng012` | FAIL, 3 of 3. Log: "Failed to fetch current robot state", then `move` ends with exit code -11. |
-| Upstream command `ros2 run ros2srrc_execution ExecuteProgram.py ...` | `max-wng012` | Fails: `ModuleNotFoundError: No module named 'rclpy._rclpy_pybind11'` |
-| Gripper configuration `irb120_2` (Schunk EGP-64), mock and Gz, by hand | `max-wng012` | 4 controllers active. `MoveG` 50 gives both fingers 0.0135 m. `MoveJ:SUCCESS`. One try for each mode. |
-| Unchanged upstream `moveit2.launch.py` with Gz GUI and RViz on an Xvfb display, software OpenGL | `max-wng012` | The check passes: 6 of 6 steps, largest joint error 1.0e-5 rad. One try. |
-| Environment without the abseil pin | `max-wng012` | Gz mode fails: `libabsl_hash.so.2605.0.0: cannot open shared object file` |
+| Slurm 26016526, same script, first version of the check | The same CPU node | Exit code 0 in 6 min 23 s. Mock PASS, Gz PASS. Gz joint error of step 1: 1.1e-3 rad. |
+| `bash integrations/ros2srrc/install_env.sh`, environment present | Interactive node | Exit code 0. First `pixi install`: 2 min 5 s. |
+| Fast DDS: `RMW_IMPLEMENTATION=rmw_fastrtps_cpp bash integrations/ros2srrc/run_check.sh mock`, 3 times | Interactive node | FAIL, 3 of 3. Log: "Failed to fetch current robot state", then `move` ends with exit code -11. |
+| Upstream command `ros2 run ros2srrc_execution ExecuteProgram.py ...` | Interactive node | Fails: `ModuleNotFoundError: No module named 'rclpy._rclpy_pybind11'` |
+| Gripper configuration `irb120_2` (Schunk EGP-64), mock and Gz, by hand | Interactive node | 4 controllers active. `MoveG` 50 gives both fingers 0.0135 m. `MoveJ:SUCCESS`. One try for each mode. |
+| Unchanged upstream `moveit2.launch.py` with Gz GUI and RViz on an Xvfb display, software OpenGL | Interactive node | The check passes: 6 of 6 steps, largest joint error 1.0e-5 rad. One try. |
+| Environment without the abseil pin | Interactive node | Gz mode fails: `libabsl_hash.so.2605.0.0: cannot open shared object file` |
 | Linter | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py integrations/ros2srrc/README.md` | 0 long |
 
-Sweep over the 15 robots in 2 modes: Slurm 26016949 on `max-wn162`, 52 min 52 s.
+Sweep over the 15 robots in 2 modes: Slurm 26016949 on the same CPU node, 52 min 52 s.
 The job ended on 2026-11-29 at 00:37.
-Command: `sbatch --time=0-02:00:00 --export=ALL,CLEAN=0,RENDER=0,SWEEP=1 slurms/ros2srrc_build.sh`.
+Command: `tools/submit.sh --time=0-02:00:00 --export=ALL,CLEAN=0,RENDER=0,SWEEP=1 slurms/ros2srrc_build.sh`.
 Result: 30 of 30 motion checks PASS, 30 of 30 demo programs PASS.
 Largest joint error: 2.2e-15 rad with mock hardware, 1.1e-7 to 2.0e-3 rad in Gz. Largest tool position error: 1.3e-5 m.
 
@@ -362,7 +359,7 @@ Largest joint error: 2.2e-15 rad with mock hardware, 1.1e-7 to 2.0e-3 rad in Gz.
 | Not tested | Reason |
 |---|---|
 | A real ABB or UR robot, the real drivers `abb_ros2` and `ur_robot_driver` | No hardware. The drivers are not in the environment. |
-| The Gz GUI and RViz on a CPU node | One try on `max-wng012` only. That node has a GPU; the try forced software OpenGL. |
+| The Gz GUI and RViz on a CPU node | One try on the interactive node only. That node has a GPU; the try forced software OpenGL. |
 | Multi-arm launch files (`multi-arm/`) | They build. No run. |
 | MoveROT, MoveRP, LIN through `/Robmove` in our check | The upstream demo program uses MoveROT. Our 6 steps do not. |
 | Grasping an object, `IFRA_LinkAttacher` services, `SpawnObject.py` | The plugin loads (`/ATTACHLINK`, `/DETACHLINK` exist). No object test. |

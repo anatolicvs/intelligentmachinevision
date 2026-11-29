@@ -1,15 +1,15 @@
 """Lesson E, training path: read the log of a short openpi training run and write its facts as JSON.
 
-Plain words. slurms/vla_libero_train_check.sh runs openpi `scripts/train.py` for a few hundred steps. openpi prints one
+slurms/vla_libero_train_check.sh runs openpi `scripts/train.py` for a few hundred steps. openpi prints one
 line each `log_interval` steps: "Step 100: loss=0.0412, grad_norm=..., param_norm=..." (scripts/train.py:262-267).
 The Slurm script puts the time in front of each line. This tool reads those lines and answers four questions:
 the loss at the start and at the end, the steps for each second, the peak GPU memory, and if a checkpoint is on disk.
 
 This is a check of the training path. It is not a trained policy: 1,000 steps are 3 % of the 30,000 steps of the config.
 
-Run from the repository root (the Slurm script does this at its end):
+Run from the repository root (the Slurm script does this at its end). EXP is the experiment name of that script:
   pixi run --frozen python vla/tools/openpi_train_log.py --log train.log --gpu gpu.csv \
-      --checkpoints /data/dust/group/it/crystalsfirst/aytac/openpi/train/checkpoints/pi0_libero_low_mem_finetune/maxwell_check \
+      --checkpoints "$IMV_DATA/openpi/train/checkpoints/pi0_libero_low_mem_finetune/$EXP" \
       --out vla/figures/libero/train_check.json
 """
 

@@ -1,6 +1,6 @@
 """The data step of the LIBERO post-training recipe, on the real LIBERO-10 data (ours).
 
-Plain words: before a policy can learn, each recorded action must become a row of numbers that the
+Before a policy can learn, each recorded action must become a row of numbers that the
 model accepts. This tool does that step on the real data and checks three things:
 
 | Check | Question |

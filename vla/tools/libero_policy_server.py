@@ -1,6 +1,6 @@
 """Start the openpi policy server for one checkpoint, on the loopback interface only.
 
-Plain words. The policy server holds the model on the GPU. A client sends an observation, the server sends actions.
+The policy server holds the model on the GPU. A client sends an observation, the server sends actions.
 openpi `scripts/serve_policy.py` (commit 215abfb, Apache-2.0) starts this server on all network interfaces, without a
 password (serve_policy.py:111-116, host "0.0.0.0"). On a shared cluster each host could then send requests. A foreign
 request also uses one noise sample of the policy, so it changes the evaluation.

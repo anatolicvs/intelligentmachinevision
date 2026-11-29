@@ -51,16 +51,16 @@ flowchart LR
 ## Quickstart
 
 The README installs with `pip` in a venv. These commands use `uv` in its place. They are not tested.
+Start in the repository root.
 Set `TORCH_CUDA_ARCH_LIST` for the GPU: `8.0` for A100, `8.9` for L40S, `9.0` for H100.
 
 ```bash
-cd repository root/third_party/splat_analyzer
-module load maxwell pixi
+cd third_party/splat_analyzer
 pixi exec uv venv --python 3.11 .venv
 pixi exec uv pip install --python .venv/bin/python torch torchvision --index-url https://download.pytorch.org/whl/cu121
 export TORCH_CUDA_ARCH_LIST=9.0
 pixi exec uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/python run_local.py --ply /data/dust/user/oezkanay/scene.ply --prompt "cube, robot arm" --quality low
+.venv/bin/python run_local.py --ply "$HOME/scene.ply" --prompt "cube, robot arm" --quality low
 ```
 
 | Output in `./out_NAME/` | Content |

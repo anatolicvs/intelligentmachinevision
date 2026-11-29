@@ -5,7 +5,7 @@
 #   CLEAN=1 bash integrations/ros2srrc/build_ws.sh    # delete build/, install/, log/ first
 #
 # Variables:
-#   ROS2SRRC_WS   work directory. Default /data/dust/group/it/crystalsfirst/aytac/ros2srrc_ws
+#   ROS2SRRC_WS   work directory. Default $IMV_DATA/ros2srrc_ws (see env.sh)
 #   JOBS          parallel packages and compile jobs. Default: SLURM_CPUS_PER_TASK, else 8
 #   CLEAN         1: remove build/, install/ and log/ before the build. Default 0
 #

@@ -1,7 +1,8 @@
 # Rerun 0.44.0
 
 A path that starts with `docs/`, `examples/`, `crates/`, `rerun_js/` or `ARCHITECTURE.md` is below `third_party/rerun/`.
-"Measured" means: we ran it on 2026-11-28 with rerun-sdk 0.44.0 on Maxwell. "Ours" marks our own result.
+"Measured" means: we ran it on 2026-11-28 with rerun-sdk 0.44.0 on our cluster. "Ours" marks our own result.
+`$IMV_DATA` is the folder for large data outside the repository ([`tools/env.sh`](../../tools/env.sh), default `~/imv_data`).
 The lab that uses this digest is [`perception/object_map/`](../../perception/object_map/README.md).
 
 ## 1. Overview
@@ -13,10 +14,10 @@ The lab that uses this digest is [`perception/object_map/`](../../perception/obj
 | Tag and commit | `0.44.0`, commit `f346ba2` (2026-11-25, "Bump versions to 0.44.0"). |
 | License | `LICENSE-MIT` and `LICENSE-APACHE` in the root of the checkout. |
 | Checkout | `third_party/rerun`: a git submodule of this repository (entry in `.gitmodules`, gitlink `f346ba2`). Read only. |
-| Old path | `/data/dust/group/it/crystalsfirst/aytac/rerun` is a link back to `third_party/rerun` (measured with `readlink`). |
+| Old path | `$IMV_DATA/rerun` is a link back to `third_party/rerun` (measured with `readlink`). |
 | LFS state | LFS files are pointers: `*.urdf`, `*.stl`, `*.mcap`, `*.mp4` and more (`.gitattributes`). |
-| Installed | uv venv `/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv`: `rerun-sdk[catalog]==0.44.0`. |
-| CLI | `rerun-cli 0.44.0`, built from `f346ba2`. It runs on glibc 2.34 (measured on `max-wng018`). |
+| Installed | uv venv `$IMV_DATA/rerun_env/venv`: `rerun-sdk[catalog]==0.44.0`. |
+| CLI | `rerun-cli 0.44.0`, built from `f346ba2`. It runs on glibc 2.34 (measured on a V100 node). |
 | Older install | `third_party/mujoco_playground/.venv` has rerun-sdk 0.42.0. We did not change it. |
 
 Three ideas carry the whole system:
@@ -72,7 +73,7 @@ flowchart LR
 
 ## 4. Data Model
 
-| Concept | Plain words | Rule that matters | Source |
+| Concept | Meaning | Rule that matters | Source |
 |---|---|---|---|
 | Entity path | A path like `/belief/objects/007`. | An entity can be empty. A log call works like `mkdir -p`. | `entity-path.md:33-41` |
 | Hierarchy | The path tree has meaning. | It drives transforms, the annotation context, view contents and recursive clears. | `entity-path.md:56-63` |
@@ -132,12 +133,12 @@ Facts for the web route:
 - The gRPC server accepts browser pages from `localhost`, `127.0.0.1` and `rerun.io` only (`remote-viewing.md:102-105`).
 - The CLI binds `0.0.0.0` by default. `--bind` changes it (`docs/content/reference/cli.md:57-62`).
 
-Measured with `curl` on `max-wng018`: `rerun --serve-web --web-viewer-port 9190 --port 9877 FILE.rrd` served the page and the Wasm file.
+Measured with `curl` on a V100 node: `rerun --serve-web --web-viewer-port 9190 --port 9877 FILE.rrd` served the page and the Wasm file.
 The page had 63,147 bytes and the Wasm file 48,119,326 bytes. The log printed this line:
 `connect at http://127.0.0.1:9190?url=rerun%2Bhttp%3A%2F%2Flocalhost%3A9877%2Fproxy`.
-On `max-wng012` the same command with `--bind 127.0.0.1` gave the same two sizes and the same line.
+On a second V100 node, the same command with `--bind 127.0.0.1` gave the same two sizes and the same line.
 
-Measured in a browser engine (ours, 2026-11-28, `max-wng012` and `max-wng018`, each with one V100):
+Measured in a browser engine (ours, 2026-11-28, two GPU nodes, each with one V100):
 
 | Question | Result |
 |---|---|
@@ -235,7 +236,7 @@ An older tutorial that uses `rr.dataframe.load_recording` does not run with thes
 
 The numbers are for seed 0 of the lab (120 frames), from `rerun rrd stats` and `rerun rrd optimize`.
 The default flush follows the wall clock. Thus its chunk count changes from run to run.
-We ran it two times: 1,434 chunks (7.17 MB) on `max-wng018` and 1,384 chunks (7.07 MB) on `max-wng012`.
+We ran it two times, on two V100 nodes. The first run gave 1,434 chunks (7.17 MB), the second 1,384 chunks (7.07 MB).
 The rows for `rerun rrd optimize` and `rerun rrd stats` are from the second run.
 With the flush period of 5 s, two runs on two nodes gave 165 chunks each.
 File compression is LZ4. With the flush period of 5 s, 19.7 MiB of Arrow data became 4.2 MiB in the file.
@@ -260,7 +261,7 @@ These facts are not in the documentation in this form. We measured each one with
 | 10 | Copied chunks with `Chunk.with_entity_path` and `rec.send_chunks`. | Two recordings became one, below `/tracked` and `/naive`. |
 | 11 | Started `rerun FILE.rrd --new --headless --screenshot-to X.png` on a V100 node. | A PNG after 2 s. The picture shows the layout with no data yet. |
 | 12 | Used `ViewerClient.spawn(headless=True)`, `open`, `set_time`, `save_screenshot`. | A PNG with the data of frame 88. The API is experimental. |
-| 13 | Opened the web page of `tools/serve_recordings.py` in headless Chrome 155, with no flag. | The Viewer drew the recording, on `max-wng012` and on `max-wng018`. An earlier session reported "webgl2 not available". That error did not occur again. |
+| 13 | Opened the web page of `tools/serve_recordings.py` in headless Chrome 155, with no flag. | The Viewer drew the recording on both V100 nodes. An earlier session reported "webgl2 not available". That error did not occur again. |
 | 14 | Called `getState`, `setTime` and `takeScreenshot` of the npm class `WebViewer` from the page. | The state held the recording, 2 timelines and 11 views. The cursor went to frame 88. The PNG held the view. |
 | 15 | Sent protobuf bytes to `window._handle.viewer_control` on the page of `rerun --serve-web`. | The same three operations worked: `get_state`, `set_time_cursor`, `save_screenshot`. |
 | 16 | Sent a request to a paused web Viewer and did nothing more. | No answer in 30 s. The answer came after a mouse event of the browser. An event from `dispatchEvent` did not help. |
@@ -344,7 +345,7 @@ flowchart LR
     B["Blueprint<br/>hide collision_geometries"] --> V
 ```
 
-| Step | Plain words | Line | Checked by us with 0.44.0 |
+| Step | Idea | Line | Checked by us with 0.44.0 |
 |---|---|---|---|
 | 1 | Set the time, then log the URDF file one time: `rec.log_file_from_path(urdf_path)`. | `animated_urdf.py:44-47` | The file gave 22 entity paths. 20 of them were temporal. |
 | 2 | Load the joint tree: `rr.urdf.UrdfTree.from_file_path(urdf_path)`. | `animated_urdf.py:50` | 6 joints with the names "1" to "6". All are `revolute`. |
@@ -368,7 +369,7 @@ One static `Transform3D` on `left` and one on `right` move the arms apart (`anim
 
 ### 12.2 The recording of the example
 
-A copy of the 0.37.1 recording is at `/data/dust/group/it/crystalsfirst/aytac/rerun_env/animated_urdf/animated_urdf_0.37.1.rrd`.
+A copy of the 0.37.1 recording is at `$IMV_DATA/rerun_env/animated_urdf/animated_urdf_0.37.1.rrd`.
 We did not copy it into the repository.
 The same folder holds a copy of the true `so100.urdf` (8,942 bytes). The 13 STL files are not there.
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: this course teaches a mobile robot to answer three questions with probability.
+This course teaches a mobile robot to answer three questions with probability.
 "Where am I?" (localization). "What does the world look like?" (mapping). "How do I get there?" (planning).
 One idea carries the whole course: keep a belief about the state.
 The motion model moves the belief. The sensor model corrects it.

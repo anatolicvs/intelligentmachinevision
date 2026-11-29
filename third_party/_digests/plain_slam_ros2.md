@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: a spinning laser scanner gives a cloud of 3D points ten times each second.
+A spinning laser scanner gives a cloud of 3D points ten times each second.
 The software asks one question for each cloud: where is the sensor now?
 The right answer puts the new points on the walls of the old points.
 A motion sensor (IMU) gives a first guess of that pose 200 times each second.
@@ -121,16 +121,18 @@ flowchart LR
 
 ### Stage 2: IMU preintegration
 
-Plain words: the gyroscope says how fast the sensor turns. The accelerometer says how the speed changes.
+The gyroscope says how fast the sensor turns. The accelerometer says how the speed changes.
 Add them up in small steps and you get a pose. Gravity must come off the accelerometer first.
 
-For each IMU sample with gyro $\omega$, accelerometer $a$ and step $\Delta t$ (`P:src/imu_preintegrator.cpp:59-78`, `B:loose_coupling.tex:67-75`):
+For each IMU sample with gyro $`\omega`$, accelerometer $`a`$ and step $`\Delta t`$ (`P:src/imu_preintegrator.cpp:59-78`, `B:loose_coupling.tex:67-75`):
 
-$$R \leftarrow R\,\exp\big((\omega - b^\omega)^\wedge \Delta t\big), \quad a_W = R\,(a - b^a) - g, \quad t \leftarrow t + v\,\Delta t + \tfrac12 a_W \Delta t^2, \quad v \leftarrow v + a_W \Delta t$$
+```math
+R \leftarrow R\,\exp\big((\omega - b^\omega)^\wedge \Delta t\big), \quad a_W = R\,(a - b^a) - g, \quad t \leftarrow t + v\,\Delta t + \tfrac12 a_W \Delta t^2, \quad v \leftarrow v + a_W \Delta t
+```
 
 | Fact | Detail | Source |
 |---|---|---|
-| Gravity | $g = (0, 0, 9.79)$ m/s² at the start. It is a part of the state. No parameter sets it. | `P:include/plain_slam/types.hpp:73` |
+| Gravity | $`g = (0, 0, 9.79)`$ m/s² at the start. It is a part of the state. No parameter sets it. | `P:include/plain_slam/types.hpp:73` |
 | Accelerometer unit | The node multiplies each reading by `acc_scale`. Upstream value: 9.79, for a Livox IMU that reports in g. | `P:src/lio_3d_interface.cpp:271`, `P:config/lio_3d_params.yaml:14` |
 | IMU window | The samples with a time between the first and the last point of the scan. | `P:src/lio_3d_interface.cpp:158-174` |
 | Buffer | The last 1,000 IMU samples. | `P:src/lio_3d_interface.cpp:32` |
@@ -140,58 +142,66 @@ $$R \leftarrow R\,\exp\big((\omega - b^\omega)^\wedge \Delta t\big), \quad a_W =
 
 ### Stage 3: Deskew
 
-Plain words: during one turn of 0.1 s the sensor moves. A wall then looks bent.
+During one turn of 0.1 s the sensor moves. A wall then looks bent.
 The node knows the pose at each IMU sample of the turn. It moves each point into the frame of the last pose.
 
-$$p^{\text{end}} = T_{\text{end}}^{-1}\; T(\tau)\; p(\tau), \qquad T(\tau) = \text{pose at the time } \tau \text{ of the point}$$
+```math
+p^{\text{end}} = T_{\text{end}}^{-1}\; T(\tau)\; p(\tau), \qquad T(\tau) = \text{pose at the time } \tau \text{ of the point}
+```
 
 Source: `P:src/imu_preintegrator.cpp:219`, `235-247`, `B:loose_coupling.tex:105-158`.
 A point that is newer than the last IMU sample of the scan stays as it is (`P:src/imu_preintegrator.cpp:231-233`).
 
 ### Stage 5a: Scan matching with planes
 
-Plain words: take a scan point. Find the nearest map point. Fit a small plane through its 10 neighbours.
+Take a scan point. Find the nearest map point. Fit a small plane through its 10 neighbours.
 The error is how far the scan point is above or below that plane. Move the pose until the sum of these errors is small.
 
-$$r_i = n_i^\top \big(q_i - T\,p_i\big), \qquad E(T) = \sum_i \rho\big(r_i^2\big)$$
+```math
+r_i = n_i^\top \big(q_i - T\,p_i\big), \qquad E(T) = \sum_i \rho\big(r_i^2\big)
+```
 
 | Fact | Detail | Source |
 |---|---|---|
-| Residual | $q_i$ is the nearest map point of $T p_i$, $n_i$ its normal. $\rho$ is the Huber loss with delta 0.1 m. | `P:src/joint_optimizer.cpp:93-100`, `150-153`, `B:scan_matching.tex:45-52` |
+| Residual | $`q_i`$ is the nearest map point of $`T p_i`$, $`n_i`$ its normal. $`\rho`$ is the Huber loss with delta 0.1 m. | `P:src/joint_optimizer.cpp:93-100`, `150-153`, `B:scan_matching.tex:45-52` |
 | Normal | Smallest eigenvector of the covariance of 10 neighbours. The node adds 1e-3 to the diagonal. | `P:src/normal_map.cpp:105-122`, `142`, `B:scan_matching.tex:75-104` |
 | Plane test | The node drops a point if the smallest eigenvalue is more than 20 % of the sum of the three. | `P:src/normal_map.cpp:130-140` |
 | Lazy normals | The node computes a normal at the first use of a map point and stores it. | `P:src/normal_map.cpp:102-103`, `147-150`, `B:loose_coupling.tex:254-255` |
 | Search gate | No pair if the nearest map point is farther than 1.0 m. | `P:src/normal_map.cpp:84-93`, `P:config/lio_3d_params.yaml:37` |
-| Pose update | Left multiplication: $T \leftarrow \exp(\delta\xi^\wedge)\,T$. | `P:src/hierarchical_geometric_observer.cpp:105-107`, `B:scan_matching.tex:132-138` |
+| Pose update | Left multiplication: $`T \leftarrow \exp(\delta\xi^\wedge)\,T`$. | `P:src/hierarchical_geometric_observer.cpp:105-107`, `B:scan_matching.tex:132-138` |
 
 ### Stage 5b: Tight coupling (IEKF, the default)
 
-Plain words: the IMU prediction and the scan are two opinions about the same pose.
+The IMU prediction and the scan are two opinions about the same pose.
 The filter weights them with their uncertainties and gives one answer. It repeats this with new point pairs, at most 5 times.
 
-$$K = \big(J^\top R^{-1} J + \bar\Sigma^{-1}\big)^{-1} J^\top R^{-1}, \qquad x \leftarrow x \boxplus \Big(-K r - (I - K J)\,H^{-1}\,(x \boxminus x^{1})\Big)$$
+```math
+K = \big(J^\top R^{-1} J + \bar\Sigma^{-1}\big)^{-1} J^\top R^{-1}, \qquad x \leftarrow x \boxplus \Big(-K r - (I - K J)\,H^{-1}\,(x \boxminus x^{1})\Big)
+```
 
 | Fact | Detail | Source |
 |---|---|---|
-| Equation | $J$ stacks the residual Jacobians, $\bar\Sigma$ is the predicted covariance, $x^1$ the prediction. | `B:tight_coupling.tex:184-206`, `P:src/joint_optimizer.cpp:165-196` |
-| Measurement weight | $R^{-1} = 0.1 / N$ for $N$ point pairs, not below 1e-6. | `P:src/joint_optimizer.cpp:142-143` |
+| Equation | $`J`$ stacks the residual Jacobians, $`\bar\Sigma`$ is the predicted covariance, $`x^1`$ the prediction. | `B:tight_coupling.tex:184-206`, `P:src/joint_optimizer.cpp:165-196` |
+| Measurement weight | $`R^{-1} = 0.1 / N`$ for $`N`$ point pairs, not below 1e-6. | `P:src/joint_optimizer.cpp:142-143` |
 | Jacobian columns | Pose and LiDAR mount only. The columns for velocity, biases and gravity are comments in the code. | `P:src/joint_optimizer.cpp:105-129`, `112-122` |
-| Why that works | The gain $K$ still moves these states through the cross terms of the covariance. The book states it. | `B:tight_coupling.tex:257-262` |
+| Why that works | The gain $`K`$ still moves these states through the cross terms of the covariance. The book states it. | `B:tight_coupling.tex:257-262` |
 | Convergence | The step norm must be below 0.1 after 3 or more iterations. | `P:src/joint_optimizer.cpp:212-216`, `P:config/lio_3d_params.yaml:38` |
 | No convergence | The node prints a warning and keeps the IMU prediction as the state. | `P:src/joint_optimizer.cpp:219-221`, `P:src/lio_3d_interface.cpp:213-218` |
 | Input cloud | The voxel-filtered scan. | `P:src/lio_3d_interface.cpp:213-216` |
 
 ### Stage 5c: Loose coupling (HGO)
 
-Plain words: first find the pose from the scan alone. Then pull the IMU state a fixed part of the way towards it.
+First find the pose from the scan alone. Then pull the IMU state a fixed part of the way towards it.
 
-With the pose difference $t^d$, $q^d$ between scan matching and prediction (`B:loose_coupling.tex:204-217`, `P:src/hierarchical_geometric_observer.cpp:134-161`):
+With the pose difference $`t^d`$, $`q^d`$ between scan matching and prediction (`B:loose_coupling.tex:204-217`, `P:src/hierarchical_geometric_observer.cpp:134-161`):
 
-$$t \leftarrow \hat t + \Delta t\,\gamma_3\, t^d, \quad v \leftarrow \hat v + \Delta t\,\gamma_4\, t^d, \quad b^a \leftarrow \hat b^a - \Delta t\,\gamma_5\, \hat R^\top t^d, \quad b^\omega \leftarrow \hat b^\omega - \Delta t\,\gamma_2\, q^d_w\, q^d_v$$
+```math
+t \leftarrow \hat t + \Delta t\,\gamma_3\, t^d, \quad v \leftarrow \hat v + \Delta t\,\gamma_4\, t^d, \quad b^a \leftarrow \hat b^a - \Delta t\,\gamma_5\, \hat R^\top t^d, \quad b^\omega \leftarrow \hat b^\omega - \Delta t\,\gamma_2\, q^d_w\, q^d_v
+```
 
 | Fact | Detail | Source |
 |---|---|---|
-| Gains | $\gamma_1 \ldots \gamma_5$ = 4.0, 1.0, 4.5, 11.25, 2.25. Fixed in the code. | `P:src/hierarchical_geometric_observer.cpp:30-34` |
+| Gains | $`\gamma_1 \ldots \gamma_5`$ = 4.0, 1.0, 4.5, 11.25, 2.25. Fixed in the code. | `P:src/hierarchical_geometric_observer.cpp:30-34` |
 | Origin | The observer of Direct LIO (Chen 2023, Lopez 2023). The book calls it simple, not best. | `B:loose_coupling.tex:35-36`, `B:root.bib:81-94` |
 | Input cloud | The scan before the voxel filter. | `P:src/lio_3d_interface.cpp:204` |
 | Point budget | The loop stops after 10,000 pairs. A scan of 16,384 points in time order thus uses its first 61 %. | `P:src/hierarchical_geometric_observer.cpp:55-58`, `97-100`, ours |
@@ -208,19 +218,19 @@ $$t \leftarrow \hat t + \Delta t\,\gamma_3\, t^d, \quad v \leftarrow \hat v + \D
 
 ## Stages of the SLAM node, with the equations
 
-Plain words: the SLAM node trusts the LIO for the motion between two scans.
+The SLAM node trusts the LIO for the motion between two scans.
 It adds its own knowledge only at keyframes: "this keyframe sees the same walls as that old keyframe".
 
 | Stage | Equation or rule | Source |
 |---|---|---|
-| Pose between keyframes | $T^{\text{slam}} \leftarrow T^{\text{slam}}\,(T^{\text{odom}}_{k-1})^{-1}\,T^{\text{odom}}_{k}$ | `P:src/slam_3d_interface.cpp:95-98` |
-| Odometry edge | $E_{i,i+1} = (T^{\text{odom}}_{i})^{-1}\,T^{\text{odom}}_{i+1}$ between two keyframes in a row | `P:src/slam_3d_interface.cpp:172-180`, `B:graph_slam.tex:37-39` |
-| Loop edge | GICP gives a pose $T_i$ of the new keyframe against the old keyframe $j$. $E_{i,j} = T_i^{-1} T_j$. | `P:src/slam_3d_interface.cpp:206-231`, `B:graph_slam.tex:55-65` |
-| GICP cost | $\sum_i \rho\big(d_i^\top (C^q_i + R\,C^p_i R^\top)^{-1} d_i\big)$ with $d_i = \bar q_i - T \bar p_i$ | `P:src/gicp.cpp:139-156`, `B:graph_slam.tex:291-294` |
+| Pose between keyframes | $`T^{\text{slam}} \leftarrow T^{\text{slam}}\,(T^{\text{odom}}_{k-1})^{-1}\,T^{\text{odom}}_{k}`$ | `P:src/slam_3d_interface.cpp:95-98` |
+| Odometry edge | $`E_{i,i+1} = (T^{\text{odom}}_{i})^{-1}\,T^{\text{odom}}_{i+1}`$ between two keyframes in a row | `P:src/slam_3d_interface.cpp:172-180`, `B:graph_slam.tex:37-39` |
+| Loop edge | GICP gives a pose $`T_i`$ of the new keyframe against the old keyframe $`j`$. $`E_{i,j} = T_i^{-1} T_j`$. | `P:src/slam_3d_interface.cpp:206-231`, `B:graph_slam.tex:55-65` |
+| GICP cost | $`\sum_i \rho\big(d_i^\top (C^q_i + R\,C^p_i R^\top)^{-1} d_i\big)`$ with $`d_i = \bar q_i - T \bar p_i`$ | `P:src/gicp.cpp:139-156`, `B:graph_slam.tex:291-294` |
 | Loop test | GICP converged. The mean neighbour distance is below 1.0 m. More than 50 % of the points have a pair. | `P:src/slam_3d_interface.cpp:223-224`, `P:config/slam_3d_params.yaml:14-15` |
-| Graph residual | $r_{i,j} = \log\big(E_{i,j}^{-1}\,T_i^{-1}\,T_j\big)^\vee$ | `P:src/graph_optimizer.cpp:51`, `B:graph_slam.tex:102-104` |
+| Graph residual | $`r_{i,j} = \log\big(E_{i,j}^{-1}\,T_i^{-1}\,T_j\big)^\vee`$ | `P:src/graph_optimizer.cpp:51`, `B:graph_slam.tex:102-104` |
 | Graph solver | Gauss-Newton, sparse LDLT, at most 10 iterations, Huber delta 0.1. Node 0 has a prior of weight 1,000. | `P:src/graph_optimizer.cpp:29-33`, `105-131`, `137-149` |
-| Output | Transform map to odometry $= T^{\text{slam}}\,(T^{\text{odom}})^{-1}$ at each scan. | `P:src/slam_3d_node.cpp:159-162` |
+| Output | Transform map to odometry $`= T^{\text{slam}}\,(T^{\text{odom}})^{-1}`$ at each scan. | `P:src/slam_3d_node.cpp:159-162` |
 | Map file | At shutdown: all keyframe clouds in the map frame, 100,000 points for each `.pcd` file. | `P:src/slam_3d_node.cpp:124-127`, `P:src/slam_3d_interface.cpp:294-327` |
 
 Localization mode (`use_as_localizer: true`):
@@ -307,7 +317,7 @@ ROS parameters (`P:config/lio_3d_config.yaml:1-18`, `P:config/slam_3d_config.yam
 
 ## What "plain" means
 
-Plain words: the author wrote the estimators by hand, so that a learner can read each line.
+The author wrote the estimators by hand, so that a learner can read each line.
 
 | Item | Fact | Source |
 |---|---|---|
@@ -361,7 +371,7 @@ Papers that the book cites for the methods (`B:root.bib`):
 
 ## Connection to this repository
 
-Plain words: the repository had localization in a known 2D map and SLAM with point landmarks.
+The repository had localization in a known 2D map and SLAM with point landmarks.
 It had 3D mapping with known poses. It had no method that finds the pose from raw 3D scans.
 This stack adds it.
 
@@ -397,7 +407,7 @@ Without these steps, use `slam_toolbox` for the Lime robot, as the Lime tutorial
 
 | Step | Content |
 |---|---|
-| Plain words | The IMU gives a quick guess of the motion. The scan gives a slow but exact check against the walls. A filter joins both. Keyframes and a graph repair the drift at a revisit. |
+| Summary | The IMU gives a quick guess of the motion. The scan gives a slow but exact check against the walls. A filter joins both. Keyframes and a graph repair the drift at a revisit. |
 | Analogy | The walker with step count and torch (Overview). The step count is the IMU, the torch is the LiDAR, the sketch of the building is the pose graph. |
 | Teach-back question | The node publishes a pose with the stamp of the scan start. Which time does the pose belong to, and how can you find out without the source code? |
 | Answer to check | The end of the scan. The IMU samples of the whole scan move the state before the match. Test: compare with ground truth at three time offsets. The smallest error wins: 5.7 cm at the end, 10.4 cm at the start. |

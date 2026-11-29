@@ -3,8 +3,8 @@
 Run from the repository root, inside the pixi environment `ros`:
 
   pixi run --frozen -e ros python -m integrations.plain_slam.replay \
-      --bag /data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/data/bags/base_seed0 \
-      --out /data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/runs/manual/base_seed0 --domain 87
+      --bag $IMV_DATA/plain_slam_ws/data/bags/base_seed0 \
+      --out $IMV_DATA/plain_slam_ws/runs/manual/base_seed0 --domain 87
 
 Modes:
   locked    (default) This process reads the bag and sends each message itself. It sends the IMU samples
@@ -38,7 +38,8 @@ from . import metrics, rig
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 UPSTREAM_CONFIG = REPO / "third_party" / "plain_slam_ros2" / "config"
-WS = pathlib.Path(os.environ.get("PLAIN_SLAM_WS", "/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws"))
+IMV_DATA = pathlib.Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser()  # large data, outside the repository
+WS = pathlib.Path(os.environ.get("PLAIN_SLAM_WS", IMV_DATA / "plain_slam_ws"))
 NODE_DIR = WS / "install" / "plain_slam_ros2" / "lib" / "plain_slam_ros2"
 DIVERGED_ATE = 1.0          # m. A run with a larger ATE counts as diverged (ours).
 RESEND_AFTER = 5.0          # s without a pose: the cloud was lost on the way, send it again

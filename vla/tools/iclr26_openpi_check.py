@@ -1,13 +1,13 @@
 """Lesson D: run real openpi checkpoints on the README's DROID example input and time them.
 
-Plain words. openpi is the code of the pi0 family. Two of its public checkpoints solve the same robot setup (DROID)
+openpi is the code of the pi0 family. Two of its public checkpoints solve the same robot setup (DROID)
 in two ways: pi05_droid denoises a continuous action chunk with flow matching, pi0_fast_droid writes FAST action
 tokens one by one. This tool loads each checkpoint, gives it the example observation of the openpi README, and
 measures the time of one `policy.infer` call. The images are random noise, so the actions mean nothing. The tool
 checks that the pipeline runs, the shape of the action chunk, and the speed.
 
 Run on a GPU node, with the openpi environment (see slurms/vla_openpi_check.sh):
-  /data/dust/group/it/crystalsfirst/aytac/openpi/venv/bin/python vla/tools/iclr26_openpi_check.py
+  $IMV_DATA/openpi/venv/bin/python vla/tools/iclr26_openpi_check.py
 Writes vla/figures/iclr26/lesson_d_openpi.json.
 
 Source of the call sequence: third_party/openpi/README.md, "Running Inference for a Pre-Trained Model", and
@@ -21,20 +21,19 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import os
 import time
 from pathlib import Path
 
 import numpy as np
 
 VLA = Path(__file__).resolve().parents[1]
-CHECKPOINTS = "/data/dust/group/it/crystalsfirst/aytac/openpi/checkpoints"
+CHECKPOINTS = str(Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "openpi" / "checkpoints")
 
 
 def gpu_memory_gb() -> float | None:
     """Memory that this process holds on GPU 0, from NVML. None when NVML does not report it."""
     try:
-        import os
-
         import pynvml
 
         pynvml.nvmlInit()

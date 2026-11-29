@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: this folder is a laboratory for reinforcement learning (RL) on robots.
+This folder is a laboratory for reinforcement learning (RL) on robots.
 Here you build each algorithm by hand, you check your code against the paper, and you try new ideas.
 A new idea counts only when it beats the baseline over several random seeds on the simulated arm.
 
@@ -486,7 +486,7 @@ Questions to answer in your own words (teach-back):
 
 ## Stage 2: understand
 
-Plain words: your agent runs. Now prove that it is the algorithm of the paper, and watch it under controlled changes.
+Your agent runs. Now prove that it is the algorithm of the paper, and watch it under controlled changes.
 Analogy: you built a clock. Now you open it, compare each wheel with the drawing, and change one wheel to see its effect.
 
 | Lesson | What you learn | Run |
@@ -525,7 +525,7 @@ The course PPO has two brakes on the size of one policy update.
 
 | Brake | Where | What it does |
 |---|---|---|
-| Clip range `clip_ratio` ($\epsilon$) | [`exercises/ex3_ppo.py:173`](exercises/ex3_ppo.py), paper Eq. 7 | A sample gives no gradient when its probability ratio is outside $[1-\epsilon, 1+\epsilon]$ on the favored side. |
+| Clip range `clip_ratio` ($`\epsilon`$) | [`exercises/ex3_ppo.py:173`](exercises/ex3_ppo.py), paper Eq. 7 | A sample gives no gradient when its probability ratio is outside $`[1-\epsilon, 1+\epsilon]`$ on the favored side. |
 | Step-size rule with `target_kl` | [`exercises/ex3_ppo.py:142`](exercises/ex3_ppo.py) | After each minibatch: KL above 2 x `target_kl` divides the Adam step by 1.5. The floor is 1e-5. |
 
 With `clip_ratio` 0.3 the Adam step is at the floor in 67 % of the iterations ([`experiments/README.md`](experiments/README.md) section 13).
@@ -577,10 +577,10 @@ On this same data the variant makes all 20 updates with clip 0.2. With clip 0.3 
 This is true for all 3 seeds.
 So the clip range sets how far the KL can go. A wider clip lets the KL pass the limit sooner.
 
-How far? A short calculation (ours) gives the scale. For a small change, KL is about one half of the mean of $(\log r)^2$.
-The clip stops a sample near $|\log r| = \epsilon$. If many samples reach this edge, the KL is about $\epsilon^2 / 2$.
+How far? A short calculation (ours) gives the scale. For a small change, KL is about one half of the mean of $`(\log r)^2`$.
+The clip stops a sample near $`\vert\log r\vert= \epsilon`$. If many samples reach this edge, the KL is about $`\epsilon^2 / 2`$.
 
-| `clip_ratio` | KL scale of the clip range, $\epsilon^2/2$ | Step-size rule acts at 2 x 0.01 | KL stop acts at 1.5 x 0.01 |
+| `clip_ratio` | KL scale of the clip range, $`\epsilon^2/2`$ | Step-size rule acts at 2 x 0.01 | KL stop acts at 1.5 x 0.01 |
 |---|---|---|---|
 | 0.2 | 0.020 | 0.020: at the scale | 0.015: below the scale |
 | 0.3 | 0.045 | 0.020: far below the scale | 0.015: far below the scale |
@@ -634,7 +634,7 @@ Decision: `ppo_kl_stop` stays in `algorithms/` as the worked example. It does no
 The gain of this cycle is a rule for the hyperparameters: when you change `clip_ratio`, change `target_kl` with it.
 
 Limits of this evidence: one task (SO-100 reach), 3 seeds, 1.0 million steps, one network size.
-The $\epsilon^2/2$ scale is a rough calculation, not a bound. The test of it here is indirect: the predicted repair worked.
+The $`\epsilon^2/2`$ scale is a rough calculation, not a bound. The test of it here is indirect: the predicted repair worked.
 
 ### Your turn: the same protocol for your idea
 
@@ -646,7 +646,6 @@ The $\epsilon^2/2$ scale is a rough calculation, not a bound. The test of it her
 6. Start one grid with baseline and variant, the same seeds, and 3 seeds or more.
 7. Compare the difference of the means with the seed spread. Read the logs of the losing runs.
 8. Write the result in a table like the one of step 6. A false hypothesis is a result.
-
 
 ## Verification
 

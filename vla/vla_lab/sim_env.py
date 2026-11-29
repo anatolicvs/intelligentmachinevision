@@ -8,7 +8,7 @@ limit-enforcement tests), and fast pinhole multi-camera RGB rendering (``wrist_c
 ``left_cam``, ``right_cam``).
 
 Why this simulator exists alongside Singularity Isaac Lab Arena:
-  - Runs **today** in milliseconds on any Maxwell CPU or GPU node without the 38 GB
+  - Runs **today** in milliseconds on any CPU or GPU node without the 38 GB
     ``urdf2vla_arena.sif`` image, enabling fast iteration, unit tests, end-to-end
     data collection, LeRobot/GR00T dataset proofs, Flow-Matching vs ACT training,
     and interactive 3D Rerun ``.rrd`` recordings.

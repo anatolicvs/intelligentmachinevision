@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build Singularity (.sif) containers for TurtleBot3 Lime x Isaac Sim 6.2 on Maxwell.
+# Build Singularity (.sif) containers for TurtleBot3 Lime x Isaac Sim 6.2 on an EL9 cluster.
 #
 # Usage (from repository root, on a node with internet access):
 #   bash isaac-sim/singularity/build_containers.sh ros     # ~9 GB, ~15 min
@@ -7,15 +7,15 @@
 #   bash isaac-sim/singularity/build_containers.sh all
 #
 # Or submit via Slurm:
-#   sbatch --export=ALL,TARGET=all slurms/isaac_build_sif.sh
+#   tools/submit.sh --export=ALL,TARGET=all slurms/isaac_build_sif.sh
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SIF_DIR="${SIF_DIR:-/data/dust/user/oezkanay/containers}"
+SIF_DIR="${SIF_DIR:-$HOME/containers}"
 TARGET="${1:-all}"
 
-export SINGULARITY_CACHEDIR="${SINGULARITY_CACHEDIR:-/data/dust/user/oezkanay/scache}"
-export SINGULARITY_TMPDIR="${SINGULARITY_TMPDIR:-/data/dust/user/oezkanay/stmp}"
+export SINGULARITY_CACHEDIR="${SINGULARITY_CACHEDIR:-$HOME/scache}"
+export SINGULARITY_TMPDIR="${SINGULARITY_TMPDIR:-$HOME/stmp}"
 export APPTAINER_CACHEDIR="${APPTAINER_CACHEDIR:-$SINGULARITY_CACHEDIR}"
 export APPTAINER_TMPDIR="${APPTAINER_TMPDIR:-$SINGULARITY_TMPDIR}"
 mkdir -p "$SIF_DIR" "$SINGULARITY_CACHEDIR" "$SINGULARITY_TMPDIR"

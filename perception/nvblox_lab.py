@@ -154,7 +154,7 @@ def run_h1_sensor_weighting_experiment(seed: int = 11) -> dict[str, Any]:
 # Hypothesis 2: `isaac_ros_nvblox` mapping modes: static_tsdf vs dynamic vs human_with_static_tsdf
 # -----------------------------------------------------------------------------
 #
-# Plain words. An intruder (a person, a cart) enters the table area and leaves again. Does the cost map
+# An intruder (a person, a cart) enters the table area and leaves again. Does the cost map
 # forget it? Each mode gets the SAME camera path and the SAME depth images. Only the mapping rules differ.
 # The rules are those of nvblox v0.0.10 and isaac_ros_nvblox 5.0 (sources on each constant below).
 # Simplifications (ours): NumPy on a dense grid, a 10 Hz depth stream, perfect people segmentation.

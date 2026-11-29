@@ -1,16 +1,15 @@
 #!/bin/bash
 #SBATCH --time=0-12:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxgpu
-#SBATCH --constraint="A100-PCIE-80GB|A100-SXM4-80GB|H100|H200"
+# imv-gpu: 80gb  # 80 GB of GPU memory (A100 80GB, H100, H200)
 #SBATCH --job-name=cosmos3_libero_eval
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Cosmos 3 (third_party/_digests/cosmos-framework.md), steps d and e: a Cosmos3-Nano action policy on one LIBERO
-# task suite, on a Maxwell GPU node. The steps are the steps of third_party/cosmos-framework/docs/action_policy_libero_posttrain.md:88-131.
+# task suite, on a GPU node. The steps are the steps of third_party/cosmos-framework/docs/action_policy_libero_posttrain.md:88-131.
 #   1. start the policy server of the framework (HTTP, Python 3.13): cosmos_framework.scripts.action_policy_server_libero,
 #      through integrations/cosmos3/libero_policy_server.py, which switches the gated guardrail models off,
 #   2. wait until the server answers on /,
@@ -21,20 +20,21 @@
 #   6. stop the server, write the run summary.
 # One job is one task suite. Submit from the repository root:
 #
-#   sbatch slurms/cosmos3_libero_eval.sh                                          # libero_10, 10 tasks x 50 trials, one job
-#   sbatch --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh              # the same in 5 jobs of 2 tasks each
-#   sbatch --time=01:00:00 --export=ALL,TASK_IDS="0 1",TRIALS=2,OUT_DIR=/data/dust/group/it/crystalsfirst/aytac/cosmos/libero_eval/smoke \
+#   tools/submit.sh slurms/cosmos3_libero_eval.sh                                 # libero_10, 10 tasks x 50 trials, one job
+#   tools/submit.sh --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh     # the same in 5 jobs of 2 tasks each
+#   tools/submit.sh --time=01:00:00 --export=ALL,TASK_IDS="0 1",TRIALS=2,OUT_DIR=$IMV_DATA/cosmos/libero_eval/smoke \
 #       slurms/cosmos3_libero_eval.sh                                             # smoke run: 2 tasks x 2 trials
 #
+# The smoke run reads IMV_DATA: run "source tools/env.sh" in your shell first.
 # Then: pixi run --frozen python integrations/cosmos3/libero_report.py compare \
 #           --ours integrations/cosmos3/results/episodes_libero_10_<job>.jsonl \
 #           --other vla/libero_eval/episodes/episodes_libero_10_26016086.jsonl
 #
-# GPU: the checkpoint has 31.5 GB of weights. The constraint selects GPUs with 80 GB or more. It is a part of
-# the usual set "A100|L40S|H100|H200". Never V100: the framework stops at import there
+# GPU: the checkpoint has 31.5 GB of weights. The GPU class 80gb selects GPUs with 80 GB or more. It is a part of
+# the GPU class default (A100, L40S, H100, H200). Never V100: the framework stops at import there
 # ("cuDNN version 91501 is not compatible with devices with SM < 7.5").
 #
-# Install one time (login node or any node with internet), all in the group data directory:
+# Install one time (login node or any node with internet), all in the data folder $IMV_DATA:
 #   bash integrations/cosmos3/install_env.sh             # framework environment, see slurms/cosmos3_infer.sh
 #   bash integrations/cosmos3/install_libero_env.sh      # simulator environment and LIBERO f78abd6 (MIT)
 #   source integrations/cosmos3/env.sh
@@ -52,12 +52,12 @@
 #   OUT_DIR       Default $COSMOS_ROOT/libero_eval/<job>. All jobs of one array share the directory of the array.
 #   CHECKPOINT    Default $COSMOS_ROOT/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000
 #   WAN_VAE_PATH  the video tokenizer file. Default: the copy in $HF_HOME that fetch_assets.py wrote.
-#                 The checkpoint stores the path of the training machine (/home/nvidia/...), so the server needs
+#                 The checkpoint stores a path of the NVIDIA training machine (below /home), so the server needs
 #                 this override (docs/action_policy_libero_posttrain.md:98).
 #   REFERENCE_MODEL  model file of the framework with the classes of the configuration sections. Default Cosmos3-Nano
 #   SERVER_ARGS   more arguments for the server. Default empty.
 #   TASK_TIMEOUT  seconds for the client call of one task. Default 5400. `timeout` stops a stalled client.
-#   COSMOS_ROOT   Default /data/dust/group/it/crystalsfirst/aytac/cosmos
+#   COSMOS_ROOT   Default $IMV_DATA/cosmos
 # Outputs in OUT_DIR, with <tag> = <suite>_<job>:
 #   task_<id>/summary.json   result file of the client for one task
 #   episodes_<tag>.jsonl     one JSON line for each trial (suite, task_id, task, trial, success, steps, seconds, seed, ...)
@@ -72,7 +72,8 @@
 # HF_HUB_OFFLINE=1 and UV_OFFLINE=1: the job downloads nothing.
 
 set -uo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+source "$REPO/tools/env.sh"
 SUITE=${SUITE:-libero_10}
 TRIALS=${TRIALS:-50}
 SEED=${SEED:-7}

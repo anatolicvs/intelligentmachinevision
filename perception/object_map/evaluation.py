@@ -1,6 +1,6 @@
 """Compare the belief with the truth. The live logger and the query script use the same two functions.
 
-Plain words. A believed object is right if a true object is near it. Each true object can match one believed object.
+A believed object is right if a true object is near it. Each true object can match one believed object.
 A believed object with no true object is a ghost. A true object with no confirmed track is a missing object.
 """
 

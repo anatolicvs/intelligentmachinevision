@@ -55213,7 +55213,7 @@
    "scaling"
   ],
   "seconds": 251.43350839614868,
-  "host": "max-wn151.desy.de",
+  "host": "node-b0fb",
   "slurm_job": "26014067",
   "numpy": "2.4.6",
   "date": "2026-11-28 21:05:24",

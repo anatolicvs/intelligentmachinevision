@@ -1,0 +1,62 @@
+# Rules for tools/public_export.py. The public copy leaves this file, the tool and its tests out.
+# Internal patterns, data rewrites and the pseudonym salt live in a private file outside git
+# ($IMV_PUBLIC_PRIVATE, default ~/.config/imv/public_private.toml).
+
+[export]
+max_file_mb = 50
+# The 152 course base files listed at the end of NOTICE (item 1) are left out as well.
+course_base_from_notice = true
+exclude = [
+  # Material without a license, or private (NOTICE items 2 to 5 and 7).
+  "sim/**",
+  "pora_work/**",
+  "pora_solutions/**",
+  "third_party/bispectrum-website/**",
+  "third_party/_web/**",
+  # Papers and slide decks: their authors keep the rights.
+  "**/*.pdf",
+  # Tooling for Claude Code and for this export.
+  ".claude/**",
+  "CLAUDE.md",
+  "CLAUDE.local.md",
+  "wiki/**",
+  "tools/public_export.py",
+  "tools/public_export.toml",
+  "tools/tests/test_public_export.py",
+  # Our plots of course data without a license. run.py makes them again when the private course copy exists.
+  "mobile_robotics/sheet01_transforms/figures/sheet01_scan_laser.png",
+  "mobile_robotics/sheet01_transforms/figures/sheet01_scan_world.png",
+  "mobile_robotics/sheet01_transforms/figures/sheet01_see_through_by_angle.png",
+  "mobile_robotics/sheet06_discrete_pf/figures/sheet06_pf_course.png",
+  "mobile_robotics/sheet07_ekf/figures/sheet07_course_run.png",
+  "mobile_robotics/sheet09_fastslam/figures/sheet09_runs.png",
+]
+# Exceptions to the exclusions above.
+include = [
+  "pora_solutions/_notes/**",
+]
+data_globs = ["**/*.json", "**/*.jsonl", "**/*.csv", "**/*.tsv"]
+
+[check]
+# Generic patterns. The private file adds the internal names, paths and hosts.
+patterns = [
+  '^\s*(?:source\s+/etc/profile\.d/modules\.sh|module\s+(?:load|use|purge)\b)',
+  '^#SBATCH\s+--(?:partition|constraint|account|qos|reservation)\b',
+  '^#SBATCH\s+--(?:output|error)=/',
+  '(?<![\w$.{])/home/[a-z][a-z0-9_-]+/',
+  '\buid=\d{3,}',
+  '-----BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----',
+  '\bhf_[A-Za-z0-9]{30,}',
+  '\bghp_[A-Za-z0-9]{30,}',
+  '\bgithub_pat_[A-Za-z0-9_]{30,}',
+  '\bsk-(?:ant-)?[A-Za-z0-9_-]{32,}',
+  '\bAKIA[0-9A-Z]{16}\b',
+  '\bxox[abprs]-[A-Za-z0-9-]{10,}',
+]
+
+[notice]
+# Items of NOTICE that stay in the public copy, by their internal number (6: submodules, 7: course copy).
+keep_items = [6, 7]
+
+[notice.replace]
+7 = "The lessons in mobile_robotics/ can read a private copy of course material at run time (folder third_party/_web/, not part of this repository). The code contains none of that material."

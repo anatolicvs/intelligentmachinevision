@@ -1,6 +1,6 @@
 """Lab 5: the same arm in Newton. One model file, four solvers. Which ones agree, and why?
 
-Plain words. Newton separates the robot description from the method that moves it forward
+Newton separates the robot description from the method that moves it forward
 in time. You build one `Model`. Then you choose a solver. Each solver uses a different
 subset of the model properties. A property that a solver ignores is a gap between two
 simulations of the same robot. The same kind of gap exists between a simulation and the real arm.

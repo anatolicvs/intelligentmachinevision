@@ -4,7 +4,7 @@ Notebook: `pora_solutions/ch10/exercises/object_detection.ipynb` (Problem 1 of c
 Chapter files: `third_party/_digests/pora/object-detection.md` and `third_party/_web/pora/object-detection.md`.
 Review scripts: `pora_solutions/_notes/_review/ch10-object-detection/`.
 
-## The idea in plain words
+## The idea
 
 A classifier tells you what is in a picture. A detector also tells you where it is.
 A detector is one function: a picture goes in, a list of detections comes out.

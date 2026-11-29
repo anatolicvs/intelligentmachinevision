@@ -26,7 +26,7 @@ def test_only_loopback_urls_need_no_network():
     assert cw.is_loopback_url("http://localhost:9877/rerun.sdk_comms.v1alpha1.MessageProxyService/ReadMessages")
     assert cw.is_loopback_url("data:image/png;base64,AAAA")
     assert not cw.is_loopback_url("https://us.i.posthog.com/batch")
-    assert not cw.is_loopback_url("http://max-wng012.desy.de:9100/")
+    assert not cw.is_loopback_url("http://gpu-node-1.example.org:9100/")
 
 
 def test_listening_ports_reads_ss():

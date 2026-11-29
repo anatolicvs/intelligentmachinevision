@@ -31,7 +31,7 @@ flowchart LR
 
 | Kernel Entry Point in `SpatialClaw` | Role in Upstream (`spatial_agent/`) | Role in Our Robotic Integration (`agents/spatialclaw_workflow/`) |
 |---|---|---|
-| `InputImages`, `Metadata` | Pre-loaded RGB video frames, timestamps, FPS, frame indices | Wrist (`D405`) + overhead (`D435i`) RGB frames, camera intrinsics $K$, robot joint state $q$ |
+| `InputImages`, `Metadata` | Pre-loaded RGB video frames, timestamps, FPS, frame indices | Wrist (`D405`) + overhead (`D435i`) RGB frames, camera intrinsics $`K`$, robot joint state $`q`$ |
 | `tools.*` | `Reconstruct` (`DA3`/`Pi3`/`MapAnything`), `SAM3`, 3D box & projection helpers | `reconstruct_metrictrail`, `fuse_nvblox_esdf`, `refine_click3r_correspondence`, `bispectrum_pose_signature`, `plan_b601_grasp` |
 | `show(...)` | Registers annotated 2D/3D plots into the next VLM turn's visual context | Renders ESDF slices, 3D bounding boxes, and candidate TCP grasp axes for visual self-verification |
 | `vlm.locate(...)` / `ask_with_thinking(...)` | Isolated sub-query for visual grounding / sanity checking | Disambiguates semantic object targets ("ripe lime vs green apple") |

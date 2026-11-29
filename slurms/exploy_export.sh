@@ -1,33 +1,32 @@
 #!/bin/bash
 #SBATCH --time=0-01:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxcpu
 #SBATCH --job-name=exploy_export
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # exploy: export a trained mjlab policy (Agility Digit V3) to one ONNX file that holds the
 # observation code, the actor and the action processing. Then verify the file. CPU only.
 # Guide: integrations/exploy/README.md. Digest: third_party/_digests/exploy.md.
 # Submit from the repository root:
 #
-#   sbatch slurms/exploy_export.sh
-#   sbatch --export=ALL,QUICK=1 slurms/exploy_export.sh      # smoke test: 100 samples, 1 x 100 steps
-#   sbatch --export=ALL,CPP=0 slurms/exploy_export.sh        # no C++ controller step
+#   tools/submit.sh slurms/exploy_export.sh
+#   tools/submit.sh --export=ALL,QUICK=1 slurms/exploy_export.sh      # smoke test: 100 samples, 1 x 100 steps
+#   tools/submit.sh --export=ALL,CPP=0 slurms/exploy_export.sh        # no C++ controller step
 #
 # Variables:
 #   TASK         mjlab task. Default Mjlab-Velocity-Flat-Digit-V3
 #   CHECKPOINT   trained checkpoint. Default: model_11999.pt of Slurm job 25768273
-#                (/data/dust/user/oezkanay/mjlab_runs/logs/rsl_rl/digit_velocity_flat/2026-11-13_01-04-20)
+#                ($HOME/mjlab_runs/logs/rsl_rl/digit_velocity_flat/2026-11-13_01-04-20, see slurms/mjlab_rl.sh)
 #   OUT          output directory. Default $EXPLOY_ROOT/exports/digit_v3_flat
 #   SAMPLES      states for the PyTorch-to-ONNX comparison. Default 1000
 #   EPISODES     simulator rollouts for each policy. Default 5
 #   STEPS        steps for each rollout. Default 500 (10 s of robot time)
 #   QUICK        1 sets SAMPLES=100, EPISODES=1, STEPS=100. Default 0
 #   CPP          auto (default): run the C++ step if its pixi environment exists. 1: always. 0: never
-#   EXPLOY_ROOT  environment and output root. Default /data/dust/group/it/crystalsfirst/aytac/exploy
+#   EXPLOY_ROOT  environment and output root. Default $IMV_DATA/exploy
 #
 # Steps: 1 exploy core tests, 2 our unit tests, 3 export, 4 verify (parity, rollouts, latency),
 #        5 tests on the exported file and exploy mjlab adapter tests on Digit V3,
@@ -35,15 +34,16 @@
 # Outputs in OUT: digit_v3_flat_policy.onnx, export_report.json, verify_report.json,
 #                 parity_dataset.npz, cpp_loopback.log, cpp_loopback_report.json
 #
-# Install one time on a node with internet (login node or max-wng*):
+# Install one time on a node with internet (a login node):
 #   bash integrations/exploy/install_env.sh      # Python environment, 9 GB
 #   bash integrations/exploy/build_cpp.sh        # optional: C++ toolchain for step 6, 6 GB
 
 set -euo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
-EXPLOY_ROOT=${EXPLOY_ROOT:-/data/dust/group/it/crystalsfirst/aytac/exploy}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel)
+source "$REPO/tools/env.sh"
+EXPLOY_ROOT=${EXPLOY_ROOT:-$IMV_DATA/exploy}
 TASK=${TASK:-Mjlab-Velocity-Flat-Digit-V3}
-CHECKPOINT=${CHECKPOINT:-/data/dust/user/oezkanay/mjlab_runs/logs/rsl_rl/digit_velocity_flat/2026-11-13_01-04-20/model_11999.pt}
+CHECKPOINT=${CHECKPOINT:-$HOME/mjlab_runs/logs/rsl_rl/digit_velocity_flat/2026-11-13_01-04-20/model_11999.pt}
 OUT=${OUT:-$EXPLOY_ROOT/exports/digit_v3_flat}
 QUICK=${QUICK:-0}
 CPP=${CPP:-auto}

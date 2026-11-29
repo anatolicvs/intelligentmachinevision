@@ -6,7 +6,7 @@ Result files (README section 11):
 `--figures-only` draws all figures again from these two files.
 
 Run from the repository root (Slurm: slurms/ergodic_control.sh):
-    PY=/data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python
+    PY="${IMV_DATA:-$HOME/imv_data}/ergodic/venv/bin/python"
     $PY -m fundamentals.ergodic_control.experiments --workers 32
     $PY -m fundamentals.ergodic_control.experiments --workers 4 --quick      # smoke test
 

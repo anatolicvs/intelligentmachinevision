@@ -3,7 +3,7 @@
 Run from the repository root, inside the pixi environment `ros`:
 
   pixi run --frozen -e ros python -m integrations.plain_slam.make_bag \
-      --out /data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/data/bags/base_seed0 --seed 0
+      --out $IMV_DATA/plain_slam_ws/data/bags/base_seed0 --seed 0
 
 Two steps:
   1. Clean scans (slow, one time): `clean_scans()` ray-casts each column of each scan from the true
@@ -34,7 +34,8 @@ import numpy as np
 
 from . import rig, scene
 
-WS = pathlib.Path(os.environ.get("PLAIN_SLAM_WS", "/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws"))
+IMV_DATA = pathlib.Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser()  # large data, outside the repository
+WS = pathlib.Path(os.environ.get("PLAIN_SLAM_WS", IMV_DATA / "plain_slam_ws"))
 TOPIC_CLOUD = "/sim/lidar/points"
 TOPIC_IMU = "/sim/imu"
 TOPIC_TRUTH = "/sim/truth/pose"

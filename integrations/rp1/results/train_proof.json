@@ -1,6 +1,6 @@
 {
  "generated_by": "integrations/rp1/train_report.py",
- "run_directory": "/data/dust/group/it/crystalsfirst/aytac/rp1/runs/logs/rsl_rl/rp1_24dof_flat/2026-11-28_23-44-48",
+ "run_directory": "$IMV_DATA/rp1/runs/logs/rsl_rl/rp1_24dof_flat/2026-11-28_23-44-48",
  "slurm_job": "26017044",
  "task": "RP1-Flat",
  "num_envs": 4096,
@@ -91,5 +91,5 @@
  ],
  "status": "training path verified",
  "note": "A short run. It proves that the training path works on this cluster. It is not a trained policy.",
- "figure": "/data/dust/user/oezkanay/src/intelligentmachinevision/integrations/rp1/figures/rp1_train_reward.png"
+ "figure": "integrations/rp1/figures/rp1_train_reward.png"
 }

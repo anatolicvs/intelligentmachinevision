@@ -4,7 +4,7 @@ Notebook: `pora_solutions/ch14/exercises/ekf_slam.ipynb` (Exercise 1 of chapter 
 Chapter files: `third_party/_digests/pora/slam.md` and `third_party/_web/pora/slam.md`.
 Do `ch13/exercises/ekf_localization.ipynb` first. This exercise adds the landmarks to the state.
 
-## The idea in plain words
+## The idea
 
 A robot drives between four landmarks. It knows neither its own pose nor the landmark positions exactly.
 The filter puts all unknown numbers into one list: 3 for the pose and 8 for the landmarks.
@@ -15,7 +15,7 @@ For that reason, one measurement of one landmark also corrects the pose and the 
 
 | Term | Meaning in this note |
 |---|---|
-| SLAM state | The vector `y` with 11 numbers: `[x, y, theta, m1x, m1y, ..., m4x, m4y]`. The book writes $\boldsymbol{y}_t$. |
+| SLAM state | The vector `y` with 11 numbers: `[x, y, theta, m1x, m1y, ..., m4x, m4y]`. The book writes $`\boldsymbol{y}_t`$. |
 | pose | The first 3 numbers of the SLAM state: position and heading of the robot. |
 | map | The last 8 numbers of the SLAM state: the positions of the four landmarks. |
 | measurement | The vector `z` with 8 numbers: the offset to each landmark in the robot frame. |
@@ -47,22 +47,26 @@ The notebook has 6 blocks in 3 code cells.
 | What the exercise asks | Return the next pose `[x, y, theta]` for the command `[v, omega]`, without noise. |
 | Approach | Unpack the pose and the command. Write the three equations of the notebook as one array. |
 | Key formula | The unicycle model. See below. |
-| Chapter section | Section 14.4.1, Example 14.4.2 "Nonlinear motion model (unicycle)". It is $f$ in Section 14.5. |
+| Chapter section | Section 14.4.1, Example 14.4.2 "Nonlinear motion model (unicycle)". It is $`f`$ in Section 14.5. |
 | Common mistake | The code adds noise in this function. The simulation cell adds the noise itself. |
 
-$$x_{t+1} = x_t + V_t\cos(\theta_t)\,\Delta t, \qquad y_{t+1} = y_t + V_t\sin(\theta_t)\,\Delta t, \qquad \theta_{t+1} = \theta_t + \omega_t\,\Delta t$$
+```math
+x_{t+1} = x_t + V_t\cos(\theta_t)\,\Delta t, \qquad y_{t+1} = y_t + V_t\sin(\theta_t)\,\Delta t, \qquad \theta_{t+1} = \theta_t + \omega_t\,\Delta t
+```
 
 ### Block 1: `robot_measurement` (Exercise 1.1)
 
 | Item | Content |
 |---|---|
 | What the exercise asks | Return the 8 expected measurement numbers for a SLAM state. |
-| Approach | Subtract the robot position from each landmark. Rotate each difference by $-\theta$ into the robot frame. |
+| Approach | Subtract the robot position from each landmark. Rotate each difference by $`-\theta`$ into the robot frame. |
 | Key formula | The measurement model of the notebook. See below. |
-| Chapter section | Section 14.5: $\boldsymbol{z}_t^i = h(\boldsymbol{y}_t, j) + \boldsymbol{\delta}_t$. The landmark comes from the SLAM state, not from a known map. |
-| Common mistake | The code rotates by $+\theta$. A landmark 3 m ahead then gives `(-3, 0)` at heading 90 degrees, not `(3, 0)`. |
+| Chapter section | Section 14.5: $`\boldsymbol{z}_t^i = h(\boldsymbol{y}_t, j) + \boldsymbol{\delta}_t`$. The landmark comes from the SLAM state, not from a known map. |
+| Common mistake | The code rotates by $`+\theta`$. A landmark 3 m ahead then gives `(-3, 0)` at heading 90 degrees, not `(3, 0)`. |
 
-$$\boldsymbol{z}_t^i = \begin{bmatrix} \cos\theta_t & \sin\theta_t \\ -\sin\theta_t & \cos\theta_t \end{bmatrix} \left( \begin{bmatrix} m_{i,x} \\ m_{i,y} \end{bmatrix} - \begin{bmatrix} x_t \\ y_t \end{bmatrix} \right)$$
+```math
+\boldsymbol{z}_t^i = \begin{bmatrix} \cos\theta_t & \sin\theta_t \\ -\sin\theta_t & \cos\theta_t \end{bmatrix} \left( \begin{bmatrix} m_{i,x} \\ m_{i,y} \end{bmatrix} - \begin{bmatrix} x_t \\ y_t \end{bmatrix} \right)
+```
 
 The book example of Section 14.5 (Example 14.5.1) measures range and bearing.
 This exercise measures the offset vector. The filter structure is the same.
@@ -73,7 +77,7 @@ This exercise measures the offset vector. The filter structure is the same.
 |---|---|
 | What the exercise asks | Return the next SLAM state. |
 | Approach | Call `robot_dynamics` for the pose. Copy the 8 landmark numbers. Join the two parts. |
-| Key formula | $g(\boldsymbol{y}_{t-1}, \boldsymbol{u}_t) = [f(\boldsymbol{x}_{t-1}, \boldsymbol{u}_t);\ m_1;\ \ldots;\ m_N]$ |
+| Key formula | $`g(\boldsymbol{y}_{t-1}, \boldsymbol{u}_t) = [f(\boldsymbol{x}_{t-1}, \boldsymbol{u}_t);\ m_1;\ \ldots;\ m_N]`$ |
 | Chapter section | Section 14.5: "each map feature is static, so its process model is the identity". |
 | Common mistake | The code gives all 11 numbers to `robot_dynamics`. The line `px, py, th = x` then fails. |
 
@@ -83,11 +87,13 @@ This exercise measures the offset vector. The filter structure is the same.
 |---|---|
 | What the exercise asks | Return `F`, shape `(11, 11)`: the derivative of `state_dynamics` with respect to the SLAM state. |
 | Approach | Start with the identity matrix. Set the two entries in the heading column. |
-| Key formula | $G_t = \nabla_{\boldsymbol{y}}\, g(\boldsymbol{y}, \boldsymbol{u}_t)$ at $\boldsymbol{y} = \boldsymbol{\mu}_{t-1}$. See the matrix below. |
-| Chapter section | Section 14.5. The book calls this matrix $G_t$. The notebook calls it `F`. |
+| Key formula | $`G_t = \nabla_{\boldsymbol{y}}\, g(\boldsymbol{y}, \boldsymbol{u}_t)`$ at $`\boldsymbol{y} = \boldsymbol{\mu}_{t-1}`$. See the matrix below. |
+| Chapter section | Section 14.5. The book calls this matrix $`G_t`$. The notebook calls it `F`. |
 | Common mistake | A wrong sign of one entry. The run still looks plausible: state RMS error 0.276 against 0.204 at t = 15 s. A finite-difference check finds it. |
 
-$$F = \begin{bmatrix} 1 & 0 & -V\sin(\theta)\,\Delta t & 0 \\ 0 & 1 & \phantom{-}V\cos(\theta)\,\Delta t & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & I_8 \end{bmatrix}$$
+```math
+F = \begin{bmatrix} 1 & 0 & -V\sin(\theta)\,\Delta t & 0 \\ 0 & 1 & \phantom{-}V\cos(\theta)\,\Delta t & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & I_8 \end{bmatrix}
+```
 
 The docstring says "with respect to the SLAM state and robot input commands".
 The function returns one matrix of shape `(11, 11)`. Thus only the state derivative is necessary.
@@ -99,18 +105,20 @@ The process noise `Q` of the notebook is a fixed matrix. It does not use a comma
 |---|---|
 | What the exercise asks | Return `H`: the derivative of `robot_measurement` with respect to the SLAM state. |
 | Approach | Compute the rotation matrix and the expected measurements. Fill three groups of columns for each landmark. |
-| Key formula | $H_t^j = \nabla_{\boldsymbol{y}}\, h(\boldsymbol{y}, j)$ at $\boldsymbol{y} = \bar{\boldsymbol{\mu}}_t$. See the two rows below. |
-| Chapter section | Section 14.5. Example 14.5.1 shows the same pattern: pose columns and the columns of feature $j$. |
+| Key formula | $`H_t^j = \nabla_{\boldsymbol{y}}\, h(\boldsymbol{y}, j)`$ at $`\boldsymbol{y} = \bar{\boldsymbol{\mu}}_t`$. See the two rows below. |
+| Chapter section | Section 14.5. Example 14.5.1 shows the same pattern: pose columns and the columns of feature $`j`$. |
 | Common mistake | See the table below. |
 
-With $c = \cos\theta$, $s = \sin\theta$ and the expected measurement $(\hat{z}_x, \hat{z}_y)$ of landmark $j$, the two rows of landmark $j$ are:
+With $`c = \cos\theta`$, $`s = \sin\theta`$ and the expected measurement $`(\hat{z}_x, \hat{z}_y)`$ of landmark $`j`$, the two rows of landmark $`j`$ are:
 
-$$H^j = \Big[\ \underbrace{\begin{matrix} -c & -s \\ s & -c \end{matrix}}_{x,\ y}\ \ \underbrace{\begin{matrix} \hat{z}_y \\ -\hat{z}_x \end{matrix}}_{\theta}\ \ \cdots 0 \cdots\ \ \underbrace{\begin{matrix} c & s \\ -s & c \end{matrix}}_{m_{j,x},\ m_{j,y}}\ \ \cdots 0 \cdots\ \Big]$$
+```math
+H^j = \Big[\ \underbrace{\begin{matrix} -c & -s \\ s & -c \end{matrix}}_{x,\ y}\ \ \underbrace{\begin{matrix} \hat{z}_y \\ -\hat{z}_x \end{matrix}}_{\theta}\ \ \cdots 0 \cdots\ \ \underbrace{\begin{matrix} c & s \\ -s & c \end{matrix}}_{m_{j,x},\ m_{j,y}}\ \ \cdots 0 \cdots\ \Big]
+```
 
-The three groups in plain words:
+The three groups:
 
 - A robot step moves each offset the opposite way: minus the rotation matrix.
-- A robot turn rotates each offset the opposite way: the column $(\hat{z}_y, -\hat{z}_x)$.
+- A robot turn rotates each offset the opposite way: the column $`(\hat{z}_y, -\hat{z}_x)`$.
 - A landmark step moves its own offset the same way: plus the rotation matrix.
 
 The docstring says "shape (8,3)". That text comes from the localization exercise of chapter 13.
@@ -133,11 +141,17 @@ The docstring says "shape (8,3)". That text comes from the localization exercise
 | Chapter section | Section 14.5.1. |
 | Common mistake | See the table below. |
 
-$$\bar{\boldsymbol{\mu}}_t = g(\boldsymbol{\mu}_{t-1}, \boldsymbol{u}_t), \qquad \bar{\Sigma}_t = G_t \Sigma_{t-1} G_t^{\top} + Q_t$$
+```math
+\bar{\boldsymbol{\mu}}_t = g(\boldsymbol{\mu}_{t-1}, \boldsymbol{u}_t), \qquad \bar{\Sigma}_t = G_t \Sigma_{t-1} G_t^{\top} + Q_t
+```
 
-$$S_t = H_t \bar{\Sigma}_t H_t^{\top} + R_t, \qquad K_t = \bar{\Sigma}_t H_t^{\top} S_t^{-1}$$
+```math
+S_t = H_t \bar{\Sigma}_t H_t^{\top} + R_t, \qquad K_t = \bar{\Sigma}_t H_t^{\top} S_t^{-1}
+```
 
-$$\boldsymbol{\mu}_t = \bar{\boldsymbol{\mu}}_t + K_t\,(\boldsymbol{z}_t - h(\bar{\boldsymbol{\mu}}_t)), \qquad \Sigma_t = (I - K_t H_t)\,\bar{\Sigma}_t$$
+```math
+\boldsymbol{\mu}_t = \bar{\boldsymbol{\mu}}_t + K_t\,(\boldsymbol{z}_t - h(\bar{\boldsymbol{\mu}}_t)), \qquad \Sigma_t = (I - K_t H_t)\,\bar{\Sigma}_t
+```
 
 Three decisions of the solution:
 
@@ -148,12 +162,12 @@ Three decisions of the solution:
 **Stacked update and Algorithm 1.** Algorithm 1 has a loop over the measurements.
 The notebook gives one `R` of shape `(8, 8)`, one `z` of shape `(8,)` and one `H` for all landmarks.
 The solution therefore uses the stacked update, as the solution of chapter 13 does.
-`R` is diagonal. The stacked update is then identical to the loop when each landmark uses $\bar{\boldsymbol{\mu}}_t$ from the prediction.
-Section 14.5 defines $H_t^j$ at exactly that point. The check script confirms the identity: difference 1.6e-13.
+`R` is diagonal. The stacked update is then identical to the loop when each landmark uses $`\bar{\boldsymbol{\mu}}_t`$ from the prediction.
+Section 14.5 defines $`H_t^j`$ at exactly that point. The check script confirms the identity: difference 1.6e-13.
 
 | Mistake | Effect |
 |---|---|
-| The code computes `H` at the old mean. | Section 14.5 defines $H_t^j$ at the predicted mean $\bar{\boldsymbol{\mu}}_t$. |
+| The code computes `H` at the old mean. | Section 14.5 defines $`H_t^j`$ at the predicted mean $`\bar{\boldsymbol{\mu}}_t`$. |
 | The prediction omits `F` (`cov_bar = prior_cov + Q`). | The robot-frame error stays almost equal (0.142, 100 runs). The plots do not show the mistake. |
 | The code calls `robot_dynamics` with the 11 numbers. | The unpacking `px, py, th = x` fails. Use `state_dynamics`. |
 | The code uses `np.eye(3)` from chapter 13. | Shape error. The state has 11 numbers. |

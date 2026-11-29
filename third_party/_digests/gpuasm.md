@@ -54,11 +54,12 @@ flowchart LR
 ## Quickstart
 
 Make a `.cubin` file and its SASS text from a GLASS example. `OUT` is a directory for the two output files.
+Run the block from the repository root.
 
 ```bash
-OUT=/data/dust/user/oezkanay/gpuasm_demo
+OUT=$HOME/gpuasm_demo
 CUDA=/software/cuda/cuda-12.8
-GLASS=repository root/third_party/GLASS
+GLASS=$PWD/third_party/GLASS
 mkdir -p "$OUT"
 "$CUDA/bin/nvcc" -std=c++17 -arch=sm_90 -cubin -I"$GLASS" "$GLASS/examples/07_pcg_solve.cu" -o "$OUT/pcg_sm90.cubin"
 "$CUDA/bin/cuobjdump" -sass "$OUT/pcg_sm90.cubin" > "$OUT/pcg_sm90.sass"
@@ -76,7 +77,7 @@ Use `-arch=sm_90` for H100 and H200 nodes. Use `-arch=sm_80` for A100 and `-arch
 ## How It Connects to Our Purpose
 
 The RL training simulates on the GPU. MuJoCo Warp compiles each simulation step to CUDA kernels.
-The training job wrote 67 `.cubin` files to `/data/dust/user/oezkanay/.cache/wp_kernel_cache`.
+The training job wrote 67 `.cubin` files to `~/.cache/wp_kernel_cache`.
 Each `.cubin` file there has the generated `.cu` source next to it.
 Thus gpuasm can show the machine code of the simulator that trains the SO-101 policy.
 

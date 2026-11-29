@@ -1,13 +1,12 @@
 #!/bin/bash
 #SBATCH --time=0-02:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxcpu
 #SBATCH --job-name=cosmos3_tests
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Cosmos 3 (third_party/_digests/cosmos-framework.md), step b: the tests of cosmos-framework that need
 # no GPU and no model, on a CPU node. Then the tests of our integration (integrations/cosmos3/tests).
@@ -16,17 +15,17 @@
 #   2. our tests with the same Python.
 # Submit from the repository root:
 #
-#   sbatch slurms/cosmos3_tests.sh
-#   sbatch --export=ALL,SHARDS="rest action_stats" slurms/cosmos3_tests.sh      # 2 shards only
+#   tools/submit.sh slurms/cosmos3_tests.sh
+#   tools/submit.sh --export=ALL,SHARDS="rest action_stats" slurms/cosmos3_tests.sh      # 2 shards only
 #
-# No GPU: this is the point of the job. The partition has no GPU nodes, so the script needs no constraint.
+# No GPU: this is the point of the job. The script has no GPU marker, so tools/submit.sh sends it to the CPU partition.
 # This script does not use pixi. It uses the environment of integrations/cosmos3/install_env.sh.
 #
 # Install one time (login node or any node with internet):
 #   bash integrations/cosmos3/install_env.sh
 #
 # Variables:
-#   COSMOS_ROOT   Default /data/dust/group/it/crystalsfirst/aytac/cosmos
+#   COSMOS_ROOT   Default $IMV_DATA/cosmos
 #   MARK          marker expression of the upstream tests. Default "L0 and CPU"
 #   SHARDS        Default "mot model_rest inference data rest action_stats"
 #   TEST_TIMEOUT  seconds for one shard. Default 5400. `timeout` stops a stalled shard, so the job ends itself.
@@ -38,7 +37,8 @@
 # HF_HUB_OFFLINE=1 is set for the upstream tests: no test can download a model.
 
 set -uo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+source "$REPO/tools/env.sh"
 RUN_OURS=${RUN_OURS:-1}
 JOB=${SLURM_JOB_ID:-local}
 # shellcheck source=integrations/cosmos3/env.sh

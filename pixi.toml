@@ -41,7 +41,7 @@ ipykernel = "*"
 rl-smoke-a = { cmd = "python -c \"from envs.grid_world import CliffWalkingEnv; from envs.cartpole_wrapper import CartPoleWrapper; g=CliffWalkingEnv(); c=CartPoleWrapper(seed=0); s=c.reset(); ns,r,d,i=c.step(c.sample_action()); c.close(); print('OK ex1/ex2:', g.n_states, s.shape, type(r).__name__)\"", cwd = "reinforcement_learning" }
 rl-smoke-b = { cmd = "python -c \"from pathlib import Path; import numpy as np; from envs.so100_rl_env import SO100RLEnv; env=SO100RLEnv(xml_path=Path('assets/mujoco/so100_pos_ctrl.xml').resolve(), render_mode=None); obs,_=env.reset(seed=0); obs2,reward,term,trunc,info=env.step(np.zeros(env.action_dim, dtype=np.float32)); env.close(); print('OK ex3/ex4:', obs.shape, float(reward))\"", cwd = "reinforcement_learning" }
 
-# sim/: interview simulation (private `sim` branch)
+# sim/: private material, not part of the public copy
 sim = { cmd = "python run_sim.py", cwd = "sim" }
 sim-test = { cmd = "python -m pytest -q 03_coding_exercises", cwd = "sim" }
 
@@ -51,7 +51,7 @@ sim-test = { cmd = "python -m pytest -q 03_coding_exercises", cwd = "sim" }
 [feature.pora]
 platforms = ["linux-64"]
 
-# open3d 0.19 ships manylinux_2_31 wheels. The Maxwell nodes have glibc 2.34.
+# open3d 0.19 ships manylinux_2_31 wheels. Our cluster nodes have glibc 2.34.
 [feature.pora.system-requirements]
 libc = "2.34"
 
@@ -99,6 +99,10 @@ pora-solution = "python tools/pora_check.py solution"          # add a notebook 
 pora-sol-status = "python tools/pora_check.py --work pora_solutions status"
 pora-sol-run = "python tools/pora_check.py --work pora_solutions run"
 fund-test = "python -m pytest -q fundamentals"
+# Freiburg "Introduction to Mobile Robotics" SS23 as lessons: mobile_robotics/README.md
+mr-status = "python mobile_robotics/check.py status"            # open functions of each exercise.py
+mr-check = "python mobile_robotics/check.py run"                 # test your exercise.py files; add --sheet NN
+mr-test = "python -m pytest -q mobile_robotics"                  # test our reference solutions
 
 # --- ROS 2 Jazzy from RoboStack: no sudo, no Docker, no apt ---
 # Guide: third_party/_digests/ros2.md. Lab: integrations/ros2/.
@@ -177,7 +181,7 @@ pip = "*"
 [feature.newton.pypi-dependencies]
 warp-lang = { url = "https://github.com/NVIDIA/warp/releases/download/v1.19.0/warp_lang-1.19.0+cu12-py3-none-manylinux_2_28_x86_64.whl" }
 newton = { version = "==1.8.0", extras = ["sim"] }   # sim: mujoco and mujoco-warp 3.17
-# The extra "importers" needs open3d >= 0.20. That wheel needs a newer glibc than the 2.34 of the Maxwell nodes.
+# The extra "importers" needs open3d >= 0.20. That wheel needs a newer glibc than the 2.34 of our cluster nodes.
 # These are the packages of "importers" without open3d: MJCF, URDF, USD and mesh import work.
 trimesh = ">=4.6.8"
 pycollada = ">=0.9"

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: nvblox turns depth images and camera poses into a 3D map on the GPU.
+nvblox turns depth images and camera poses into a 3D map on the GPU.
 From the map it computes, for each point in space, the distance to the nearest obstacle.
 A mobile robot reads a horizontal slice of that distance as a Nav2 cost map.
 An arm planner reads the 3D distance and its gradient to keep the arm away from obstacles.
@@ -84,7 +84,7 @@ flowchart LR
 
 ### Mapping modes
 
-Plain words: the default map assumes the world stands still.
+The default map assumes the world stands still.
 Two other modes keep moving things in a separate map that forgets them.
 
 | `mapping_type` | `static_mapper` | `dynamic_mapper` | Node | Source |
@@ -110,21 +110,23 @@ The static ESDF ignores surface voxels that lie in high-confidence freespace ([s
 
 ### 1. Projective TSDF update
 
-Plain words: project each voxel into the depth image. Compare its depth with the measured depth.
+Project each voxel into the depth image. Compare its depth with the measured depth.
 Average the difference into the voxel, weighted by how much to trust this view.
 
-$$d_k = \operatorname{clip}\!\left(\frac{w\,(z_m - z_v) + W_{k-1}\, d_{k-1}}{w + W_{k-1}},\ -\delta,\ \delta\right), \qquad W_k = \min(W_{k-1} + w,\ W_{\max})$$
+```math
+d_k = \operatorname{clip}\!\left(\frac{w\,(z_m - z_v) + W_{k-1}\, d_{k-1}}{w + W_{k-1}},\ -\delta,\ \delta\right), \qquad W_k = \min(W_{k-1} + w,\ W_{\max})
+```
 
 | Symbol | Meaning | Default | Source |
 |---|---|---|---|
-| $z_m$, $z_v$ | Measured depth at the pixel, depth of the voxel center | | [src] `projective_tsdf_integrator_impl.cuh:32-106` |
-| $\delta$ | Truncation: 4 voxels | 0.2 m at 5 cm voxels | `P:199` |
-| $W_{\max}$ | Weight cap: the map can still change | 5.0 | `P:197` |
-| $w$ | Weight of one view: `kInverseSquareWeight`, $1/z_v^2$ | default | `P:200` |
+| $`z_m`$, $`z_v`$ | Measured depth at the pixel, depth of the voxel center | | [src] `projective_tsdf_integrator_impl.cuh:32-106` |
+| $`\delta`$ | Truncation: 4 voxels | 0.2 m at 5 cm voxels | `P:199` |
+| $`W_{\max}`$ | Weight cap: the map can still change | 5.0 | `P:197` |
+| $`w`$ | Weight of one view: `kInverseSquareWeight`, $`1/z_v^2`$ | default | `P:200` |
 | other weightings | constant, constant drop-off, inverse square drop-off, inverse square TSDF distance penalty | | `P:200` |
 
 The example config `nvblox_base.yaml` overrides the weighting to `inverse_square_tsdf_distance_penalty` ([src] line 78).
-Voxels more than $\delta$ behind the surface stay unchanged: the camera cannot see them.
+Voxels more than $`\delta`$ behind the surface stay unchanged: the camera cannot see them.
 A voxel that projects into an invalid depth pixel loses weight by the factor 0.8 (`P:198`).
 
 ### 2. Decay: how the map forgets
@@ -138,7 +140,7 @@ A voxel that projects into an invalid depth pixel loses weight by the factor 0.8
 
 ### 3. Freespace and dynamic detection (Dynablox)
 
-Plain words: a voxel that stayed free for 1 s becomes "high-confidence free".
+A voxel that stayed free for 1 s becomes "high-confidence free".
 A depth point that lands in such a voxel belongs to something that moved in: it is dynamic.
 An object that stays 2 s loses that status and becomes part of the static map.
 
@@ -167,7 +169,7 @@ RealSense: -0.1 to 0.3 m. Isaac Sim: 0.09 to 0.65 m. Ouster OS1: -0.9 to 0.9 m, 
 
 ### 5. Arm planning from the ESDF
 
-Plain words: put balls on the arm links. ESDF at the ball center minus the radius is the free space of that ball.
+Put balls on the arm links. ESDF at the ball center minus the radius is the free space of that ball.
 The gradient of the ESDF points away from the obstacle. A planner moves the path along it.
 `nvblox_torch` returns the ESDF and its gradient for any query points (`N:pages/torch_examples_gradients.md:69`).
 
@@ -238,7 +240,7 @@ On x86 with live cameras: 1 camera per mode (`C:nvblox/index.md:41-43`).
 
 ## Real nvblox against the NumPy lesson
 
-Plain words: we fed the same 8 depth images to the real nvblox library and to our NumPy lesson.
+We fed the same 8 depth images to the real nvblox library and to our NumPy lesson.
 The two TSDF maps are the same. This shows that the lesson follows the nvblox update rule exactly.
 
 | Quantity | NumPy lesson | Real nvblox (H200) |
@@ -256,12 +258,12 @@ Source: `perception/figures/nvblox_torch_check.json`. Environment: `/data/dust/g
 
 ## Experiments in this repository
 
-Plain words: the experiments test what the docs claim, with the upstream rules and default numbers.
+The experiments test what the docs claim, with the upstream rules and default numbers.
 They run in NumPy on the CPU. Run: `pixi run --frozen -e gpusim python perception/nvblox_lab.py`.
 
 | Hypothesis | Setup | Result on 2026-11-28 | Source |
 |---|---|---|---|
-| H1: $1/z^2$ weighting beats constant weighting | 4 close views, 10 far views, noise $\sigma_z = 0.014\, z^2$ | Surface RMSE 13.84 → 2.70 mm; −81.0 ± 1.4 % over 10 seeds | `perception/figures/nvblox_summary.json` |
+| H1: $`1/z^2`$ weighting beats constant weighting | 4 close views, 10 far views, noise $`\sigma_z = 0.014\, z^2`$ | Surface RMSE 13.84 → 2.70 mm; −81.0 ± 1.4 % over 10 seeds | `perception/figures/nvblox_summary.json` |
 | H2a: camera keeps watching | Intruder present 2.0-3.5 s | Cleared after 0.4 s (`static_tsdf`), 1.1 s (`dynamic`, `human_with_static_tsdf`) | same |
 | H2b: camera turns away | Same intruder | `static_tsdf` 33.3 s (predicted 33.4 s); occupancy modes 1.1 s (predicted 1.2 s) | same |
 | H2c: intruder stands still 3 s | Present 2.0-5.0 s, then camera turns away | `dynamic` 33.4 s: after 2 s it became static. `human_with_static_tsdf` 1.1 s | same |

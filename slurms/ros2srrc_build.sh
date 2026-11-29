@@ -1,22 +1,21 @@
 #!/bin/bash
 #SBATCH --time=0-01:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=maxcpu
 #SBATCH --job-name=ros2srrc_build
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=16
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # ros2srrc (branch jazzy): build the colcon workspace and move one robot through the ros2srrc
 # interface, headless, on a CPU node. No sudo, no Docker, no display.
 # Guide: integrations/ros2srrc/README.md. Digest: third_party/_digests/ros2srrc.md.
 # Submit from the repository root:
 #
-#   sbatch slurms/ros2srrc_build.sh
-#   sbatch --export=ALL,CLEAN=0 slurms/ros2srrc_build.sh              # keep the build of the last job
-#   sbatch --export=ALL,PACKAGE=ros2srrc_ur3,CONFIG=ur3_1 slurms/ros2srrc_build.sh
-#   sbatch --time=0-02:00:00 --export=ALL,CLEAN=0,RENDER=0,SWEEP=1 slurms/ros2srrc_build.sh   # all 15 robots
+#   tools/submit.sh slurms/ros2srrc_build.sh
+#   tools/submit.sh --export=ALL,CLEAN=0 slurms/ros2srrc_build.sh              # keep the build of the last job
+#   tools/submit.sh --export=ALL,PACKAGE=ros2srrc_ur3,CONFIG=ur3_1 slurms/ros2srrc_build.sh
+#   tools/submit.sh --time=0-02:00:00 --export=ALL,CLEAN=0,RENDER=0,SWEEP=1 slurms/ros2srrc_build.sh   # all 15 robots
 #
 # Variables:
 #   PACKAGE      robot package for the motion checks. Default ros2srrc_irb120
@@ -24,7 +23,7 @@
 #   CLEAN        1 (default): delete build/, install/, log/ and build all 35 packages again. 0: keep them
 #   RENDER       1 (default): run the camera probe (step 5). 0: skip it
 #   SWEEP        1: also run steps 3 and 4 for each of the 15 robots (step 6, about 45 minutes). Default 0
-#   ROS2SRRC_WS  environment and workspace. Default /data/dust/group/it/crystalsfirst/aytac/ros2srrc_ws
+#   ROS2SRRC_WS  environment and workspace. Default $IMV_DATA/ros2srrc_ws
 #
 # Steps: 1 unit tests of our Python code, 2 colcon build with a report for each package,
 #        3 motion check and upstream demo program with ros2_control mock hardware,
@@ -33,24 +32,27 @@
 #        6 (SWEEP=1) the two checks for each of the 15 robots, in both modes
 # Steps 3 and 4 print PASS or FAIL. The exit status is 1 if step 1, 2, 3 or 4 fails.
 # Steps 5 and 6 report only: the robot checks need no rendering, and the sweep is a survey.
-# Outputs: $ROS2SRRC_WS/build_report.tsv and, in /data/dust/user/oezkanay/logs/ros2srrc/JOB_ID/:
+# Outputs: $ROS2SRRC_WS/build_report.tsv and, in $IMV_LOGS/ros2srrc/JOB_ID/ (default logs/ in the repository):
 #          mock/check_report.json, mock/program_report.json, gz/check_report.json,
 #          gz/program_report.json, the launch logs, render/VARIANT.log and sweep/sweep.tsv
 #
-# Install one time on a node with internet (login node or max-wng*):
+# Install one time on a node with internet (a login node):
 #   bash integrations/ros2srrc/install_env.sh     # conda environment, 11 GB, and 4 source repositories
 
 set -uo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+source "$REPO/tools/env.sh"
 INT=$REPO/integrations/ros2srrc
-export ROS2SRRC_WS=${ROS2SRRC_WS:-/data/dust/group/it/crystalsfirst/aytac/ros2srrc_ws}
+export ROS2SRRC_WS=${ROS2SRRC_WS:-$IMV_DATA/ros2srrc_ws}
 export PACKAGE=${PACKAGE:-ros2srrc_irb120}
 export CONFIG=${CONFIG:-irb120_1}
 export CLEAN=${CLEAN:-1}
 RENDER=${RENDER:-1}
 SWEEP=${SWEEP:-0}
 export ROS_DOMAIN_ID=$(( ${SLURM_JOB_ID:-0} % 100 + 1 ))    # one domain for each job
-LOGS=/data/dust/user/oezkanay/logs/ros2srrc/${SLURM_JOB_ID:-local_$(date +%Y%m%d_%H%M%S)}
+LOGS_ROOT=${IMV_LOGS:-logs}
+[[ $LOGS_ROOT == /* ]] || LOGS_ROOT=$REPO/$LOGS_ROOT   # an absolute path: the steps below run in $ROS2SRRC_WS
+LOGS=$LOGS_ROOT/ros2srrc/${SLURM_JOB_ID:-local_$(date +%Y%m%d_%H%M%S)}
 mkdir -p "$LOGS"
 [[ -d $ROS2SRRC_WS/env/.pixi/envs/default ]] || { echo "[ros2srrc] no environment. Run: bash integrations/ros2srrc/install_env.sh" >&2; exit 2; }
 

@@ -1,6 +1,6 @@
 """Check that a real browser engine draws a recording in the Rerun web Viewer.
 
-Plain words. The script starts one of the two servers of README section 9, opens the page in a headless
+The script starts one of the two servers of README section 9, opens the page in a headless
 browser, waits for the data, moves the time cursor to one frame and saves a screenshot. Then it judges
 the result by program: the page is no error screen, the canvas is not one flat color, the Viewer reports
 the recording and the frame, and the 3D view looks like the screenshot of the native Viewer.
@@ -10,7 +10,7 @@ Two ways (README section 9):
     way-b   rerun --serve-web: a web port and a data port (gRPC). The page is the page of the rerun program.
 
 The browser needs Playwright. The Rerun venv has no Playwright. Use the venv of the check:
-    PYW=/data/dust/group/it/crystalsfirst/aytac/web_viewer_check/venv/bin/python
+    PYW=$IMV_DATA/web_viewer_check/venv/bin/python
     $PYW -m perception.object_map.check_web_viewer probe --flags egl
     $PYW -m perception.object_map.check_web_viewer way-a RECORDING.rrd --frame 88 --shot OUT.png
     $PYW -m perception.object_map.check_web_viewer way-b RECORDING.rrd --flags software --report OUT.json
@@ -43,14 +43,15 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
-RERUN_VENV = Path("/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv")
-CHECK_ENV = Path("/data/dust/group/it/crystalsfirst/aytac/web_viewer_check")  # venv with Playwright, and Firefox
-CHROME = Path.home() / ".local/share/iris/chrome"  # chrome-headless-shell of the iris skill
+IMV_DATA = Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser()  # the folder for large data
+RERUN_VENV = IMV_DATA / "rerun_env" / "venv"
+CHECK_ENV = IMV_DATA / "web_viewer_check"  # venv with Playwright, and Firefox
+CHROME = Path.home() / ".local/share/iris/chrome"  # chrome-headless-shell of the iris screenshot tool
 NATIVE_MAP = Path(__file__).parent / "figures" / "06_map_frame088.png"  # the native Viewer, view "Map", frame 88
 NATIVE_WINDOW = Path(__file__).parent / "figures" / "05_viewer_frame088.png"  # the native Viewer, whole window
 FRAME = "frame"  # the name of the frame timeline (rerun_log.FRAME); no import: this module needs no rerun
 
-# Chrome flags for a machine with no display. Measured on max-wng012 (V100) with Chrome 155.
+# Chrome flags for a machine with no display. Measured on a GPU node (V100) with Chrome 155.
 CHROME_FLAG_SETS = {
     "none": [],
     "software": ["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist"],
@@ -700,7 +701,7 @@ def main() -> int:
         sub = commands.add_parser(name)
         sub.add_argument("--browser", choices=("chromium", "firefox"), default="chromium")
         sub.add_argument("--flags", choices=sorted(CHROME_FLAG_SETS), default="software", help="Chrome flag set")
-        sub.add_argument("--executable", default=None, help="browser program; default: the Chrome of the iris skill")
+        sub.add_argument("--executable", default=None, help="browser program; default: the Chrome of the iris screenshot tool")
         if name == "probe":
             continue
         sub.add_argument("recording", type=Path)

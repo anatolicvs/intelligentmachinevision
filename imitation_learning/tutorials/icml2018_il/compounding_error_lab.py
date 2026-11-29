@@ -1,6 +1,6 @@
 """Behavioral cloning vs DAgger on a toy lane: measure how the error grows with the horizon T.
 
-Plain words. A car must stay in the middle lane. The expert always steers back to the middle. The learner copies
+A car must stay in the middle lane. The expert always steers back to the middle. The learner copies
 the expert, but it makes a mistake with probability eps in every state it has trained on. Behavioral cloning (BC) trains only on the expert's states, so after one mistake the car is lost.
 In a state it never saw, it repeats its most common training label ("keep straight"), so it stays off the middle.
 DAgger also trains on the states the learner itself reaches, labeled by the expert, so it learns to recover.

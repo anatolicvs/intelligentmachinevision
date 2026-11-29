@@ -1,6 +1,6 @@
 """Lesson C: forward passes against chunk quality, for autoregressive and masked discrete diffusion decoding.
 
-Plain words. Two small transformers learn the same toy task: reach a goal and pass an obstacle on one side.
+Two small transformers learn the same toy task: reach a goal and pass an obstacle on one side.
 One writes the 32 action tokens one by one (32 forward passes). The other starts from 32 [MASK] tokens and fills
 them in T rounds (T forward passes). This tool counts the passes and checks each decoded chunk against the task.
 

@@ -1,6 +1,6 @@
 [
   {
-    "checkpoint": "/data/dust/group/it/crystalsfirst/aytac/cosmos/hf_home/hub/models--nvidia--Cosmos3-Edge/snapshots/6afc1256321c3a8e623d89be3bc5117a1e90f96b",
+    "checkpoint": "$IMV_DATA/cosmos/hf_home/hub/models--nvidia--Cosmos3-Edge/snapshots/6afc1256321c3a8e623d89be3bc5117a1e90f96b",
     "rows": 32,
     "hidden_size": 2048,
     "action_slots": 64,
@@ -86,7 +86,7 @@
     }
   },
   {
-    "checkpoint": "/data/dust/group/it/crystalsfirst/aytac/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000",
+    "checkpoint": "$IMV_DATA/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000",
     "rows": 32,
     "hidden_size": 4096,
     "action_slots": 64,

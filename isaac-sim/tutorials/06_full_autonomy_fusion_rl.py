@@ -20,8 +20,8 @@ one clean finite-state / behavior-tree mission in ``lime_room``:
 Run locally on CPU twin (pixi):
     pixi run python isaac-sim/tutorials/06_full_autonomy_fusion_rl.py --test
 
-Run on Maxwell RTX GPU with Isaac Sim 6.2 Singularity:
-    sbatch --export=ALL,TUTORIAL=06_full_autonomy_fusion_rl.py,BACKEND=isaac slurms/isaac_lime_sim.sh
+Run on an RTX GPU node with Isaac Sim 6.2 Singularity:
+    tools/submit.sh --export=ALL,TUTORIAL=isaac-sim/tutorials/06_full_autonomy_fusion_rl.py,BACKEND=isaac slurms/isaac_lime_sim.sh
 """
 
 from __future__ import annotations

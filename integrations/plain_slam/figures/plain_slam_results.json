@@ -9,8 +9,8 @@
   4
  ],
  "workers": 10,
- "out": "/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws/runs/26017718",
- "host": "max-wn046.desy.de",
+ "out": "$IMV_DATA/plain_slam_ws/runs/26017718",
+ "host": "node-ddca",
  "rmw": "default (rmw_fastrtps_cpp)",
  "node_commit": "0c4b610f6a486a906d51dd32e897bc787f67b208",
  "rig": {
@@ -125,7 +125,7 @@
    "graph": null,
    "slam_map_pcd": null,
    "wall_s": 47.90213751792908,
-   "host": "max-wn046.desy.de",
+   "host": "node-ddca",
    "return_codes": {
     "lio": 0
    },
@@ -198,7 +198,7 @@
    "graph": null,
    "slam_map_pcd": null,
    "wall_s": 48.04046010971069,
-   "host": "max-wn046.desy.de",
+   "host": "node-ddca",
    "return_codes": {
     "lio": 0
    },
@@ -294,7 +294,7 @@
     "bytes": 38014382
    },
    "wall_s": 93.56154990196228,
-   "host": "max-wn046.desy.de",
+   "host": "node-ddca",
    "return_codes": {
     "slam": 0,
     "lio": 0
@@ -423,7 +423,7 @@
     "bytes": 64231264
    },
    "wall_s": 127.04380393028259,
-   "host": "max-wn046.desy.de",
+   "host": "node-ddca",
    "return_codes": {
     "slam": 0,
     "lio": 0
@@ -524,7 +524,7 @@
    "graph": null,
    "slam_map_pcd": null,
    "wall_s": 126.61615538597107,
-   "host": "max-wn046.desy.de",
+   "host": "node-ddca",
    "return_codes": {
     "lio": 0
    },
@@ -754,7 +754,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.8652069568634,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -827,7 +827,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.834341287612915,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -900,7 +900,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 60.93635654449463,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -973,7 +973,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 61.32503652572632,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -1046,7 +1046,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.303943395614624,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -1272,7 +1272,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.28926205635071,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -1345,7 +1345,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 61.51697373390198,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -1418,7 +1418,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 63.066076040267944,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -1491,7 +1491,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 61.88650870323181,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -1564,7 +1564,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 61.91731119155884,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -1798,7 +1798,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.21779203414917,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -1871,7 +1871,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 60.718822956085205,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -1944,7 +1944,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.38870811462402,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -2017,7 +2017,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.322869539260864,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -2090,7 +2090,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.71252942085266,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -2324,7 +2324,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 61.803542375564575,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -2397,7 +2397,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.58193850517273,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -2470,7 +2470,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 63.98817586898804,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -2543,7 +2543,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 63.50116968154907,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -2616,7 +2616,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.94787049293518,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -2850,7 +2850,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 61.832016944885254,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -2923,7 +2923,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 60.650933027267456,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -2996,7 +2996,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 59.81227707862854,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -3069,7 +3069,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 61.12349796295166,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -3142,7 +3142,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 63.42813467979431,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -3376,7 +3376,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 61.923932790756226,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -3449,7 +3449,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.609928607940674,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -3522,7 +3522,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 62.85462737083435,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -3595,7 +3595,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 61.924269914627075,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -3668,7 +3668,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 61.28214979171753,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -3902,7 +3902,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 78.2487268447876,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -3975,7 +3975,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 76.5554633140564,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -4048,7 +4048,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 77.34411430358887,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -4121,7 +4121,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 78.40828514099121,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -4194,7 +4194,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 78.14863610267639,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -4434,7 +4434,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 58.759456634521484,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -4501,7 +4501,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 48.41047143936157,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": -6
      },
@@ -4568,7 +4568,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 68.54953408241272,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": -6
      },
@@ -4635,7 +4635,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 64.87688040733337,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": -6
      },
@@ -4708,7 +4708,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 63.24053072929382,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -4944,7 +4944,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 45.33082890510559,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -5017,7 +5017,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 43.22579479217529,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -5090,7 +5090,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 46.13820171356201,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -5163,7 +5163,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 43.71070408821106,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -5236,7 +5236,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 44.22209882736206,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -5472,7 +5472,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 32.95529079437256,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -5545,7 +5545,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 32.54459023475647,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -5618,7 +5618,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 32.50150012969971,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -5691,7 +5691,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 32.89248180389404,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -5764,7 +5764,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 33.15971636772156,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -6000,7 +6000,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 65.17890882492065,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -6073,7 +6073,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 63.65116286277771,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -6146,7 +6146,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 64.53690600395203,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -6219,7 +6219,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 65.76308727264404,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -6292,7 +6292,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 64.55504179000854,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -6529,7 +6529,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 82.38881659507751,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -6602,7 +6602,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 87.00733280181885,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -6675,7 +6675,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 81.51175951957703,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -6748,7 +6748,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 80.40202784538269,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -6821,7 +6821,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 82.7880756855011,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -7057,7 +7057,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 32.30722665786743,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -7130,7 +7130,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 31.82660150527954,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -7203,7 +7203,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 31.445735931396484,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -7276,7 +7276,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 31.860568523406982,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -7349,7 +7349,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 31.787007331848145,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -7583,7 +7583,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 58.49156975746155,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -7656,7 +7656,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 58.6628212928772,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -7729,7 +7729,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 58.11779522895813,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -7802,7 +7802,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 58.25845384597778,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -7875,7 +7875,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 57.6152446269989,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -8109,7 +8109,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 10.562670230865479,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": -6
      },
@@ -8176,7 +8176,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 9.273732662200928,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": -6
      },
@@ -8243,7 +8243,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 9.355972051620483,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": -6
      },
@@ -8310,7 +8310,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 9.185396194458008,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": -6
      },
@@ -8377,7 +8377,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 12.251173973083496,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": -6
      },
@@ -8735,7 +8735,7 @@
       "bytes": 68163716
      },
      "wall_s": 143.67793941497803,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -8864,7 +8864,7 @@
       "bytes": 70785448
      },
      "wall_s": 163.99626898765564,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -8993,7 +8993,7 @@
       "bytes": 70785448
      },
      "wall_s": 165.0200674533844,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -9122,7 +9122,7 @@
       "bytes": 64231264
      },
      "wall_s": 145.2767813205719,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -9251,7 +9251,7 @@
       "bytes": 70785448
      },
      "wall_s": 155.79325461387634,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -9639,7 +9639,7 @@
       "bytes": 38014382
      },
      "wall_s": 93.69558215141296,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -9765,7 +9765,7 @@
       "bytes": 38014382
      },
      "wall_s": 75.12523055076599,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -9891,7 +9891,7 @@
       "bytes": 38014382
      },
      "wall_s": 75.57000708580017,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -10020,7 +10020,7 @@
       "bytes": 38014382
      },
      "wall_s": 95.72909760475159,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -10149,7 +10149,7 @@
       "bytes": 38014382
      },
      "wall_s": 94.48996925354004,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -10537,7 +10537,7 @@
       "bytes": 64231264
      },
      "wall_s": 151.73997330665588,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -10666,7 +10666,7 @@
       "bytes": 64231264
      },
      "wall_s": 150.49224066734314,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -10795,7 +10795,7 @@
       "bytes": 65541984
      },
      "wall_s": 153.7476601600647,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -10924,7 +10924,7 @@
       "bytes": 66852850
      },
      "wall_s": 151.92909264564514,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -11053,7 +11053,7 @@
       "bytes": 64231264
      },
      "wall_s": 150.72807145118713,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -11441,7 +11441,7 @@
       "bytes": 38014382
      },
      "wall_s": 106.4579701423645,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -11570,7 +11570,7 @@
       "bytes": 38014382
      },
      "wall_s": 107.8646731376648,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -11699,7 +11699,7 @@
       "bytes": 38014382
      },
      "wall_s": 109.19223189353943,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -11828,7 +11828,7 @@
       "bytes": 38014382
      },
      "wall_s": 109.46941709518433,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -11957,7 +11957,7 @@
       "bytes": 38014382
      },
      "wall_s": 108.79305410385132,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -12345,7 +12345,7 @@
       "bytes": 38014382
      },
      "wall_s": 106.42847776412964,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -12474,7 +12474,7 @@
       "bytes": 38014382
      },
      "wall_s": 107.81764721870422,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -12603,7 +12603,7 @@
       "bytes": 38014382
      },
      "wall_s": 111.41836929321289,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -12732,7 +12732,7 @@
       "bytes": 38014382
      },
      "wall_s": 108.64561533927917,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -12861,7 +12861,7 @@
       "bytes": 38014382
      },
      "wall_s": 108.15893268585205,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -13249,7 +13249,7 @@
       "bytes": 38014382
      },
      "wall_s": 106.76947045326233,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -13378,7 +13378,7 @@
       "bytes": 38014382
      },
      "wall_s": 108.48629784584045,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -13507,7 +13507,7 @@
       "bytes": 38014382
      },
      "wall_s": 105.634108543396,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -13636,7 +13636,7 @@
       "bytes": 38014382
      },
      "wall_s": 107.02362275123596,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -13765,7 +13765,7 @@
       "bytes": 38014382
      },
      "wall_s": 106.56722474098206,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "slam": 0,
       "lio": 0
@@ -14024,7 +14024,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 53.02320981025696,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -14097,7 +14097,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 51.638352155685425,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -14170,7 +14170,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 53.029216051101685,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -14243,7 +14243,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 54.19590950012207,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -14316,7 +14316,7 @@
      "graph": null,
      "slam_map_pcd": null,
      "wall_s": 52.97746729850769,
-     "host": "max-wn046.desy.de",
+     "host": "node-ddca",
      "return_codes": {
       "lio": 0
      },
@@ -14424,7 +14424,7 @@
     "bytes": 38014382
    },
    "wall_s": 93.3363106250763,
-   "host": "max-wn046.desy.de",
+   "host": "node-ddca",
    "return_codes": {
     "slam": 0,
     "lio": 0

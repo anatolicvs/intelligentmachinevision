@@ -2,7 +2,7 @@
 
 Run from reinforcement_learning/:
   pixi run --frozen python -m offline_rl.experiments --workers 8            (about 3 min on 8 cores)
-  sbatch slurms/offline_rl_lab.sh                                            (Slurm, partition maxcpu)
+  tools/submit.sh slurms/offline_rl_lab.sh                                  (Slurm, from the repository root)
 Outputs: offline_rl/figures/offline_rl_results.json, offline_rl/figures/*.png
 
 Experiment 1 (cell 18): naive FQI, exact backups, data weights from 5 compositions.

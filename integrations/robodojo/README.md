@@ -27,7 +27,7 @@ flowchart LR
 | [`playground_ppo_model.py`](playground_ppo_model.py) | Wraps a `mujoco_playground` `rsl_rl` PPO checkpoint (`SO101PickCube` / `SO101PickCubeVision`) in the `XPolicyLab` `Model` contract. |
 | [`serve_policy.py`](serve_policy.py) | CLI entry point launching `XPolicyLab`'s `PolicyServer` on `ws://127.0.0.1:19000`. |
 | [`so101_client.py`](so101_client.py) | Runs 20+ episodes in plain CPU MuJoCo via `WsModelClient`, computing **Success Rate**, **RoboDojo Staged Score** (`0.5 * lifted + 0.5 * placed`), and **Inference Latency (ms)** into `_result.json`. |
-| [`unified_policy_adapter.py`](unified_policy_adapter.py) | Embodiment-agnostic (`SO-101` 5+1 DoF & `reBot-Arm B601-DM` 6+1 DoF) adapter + live in-process WebSocket round-trip benchmark for both single-step RL and $H$-step action-chunking VLA policies. |
+| [`unified_policy_adapter.py`](unified_policy_adapter.py) | Embodiment-agnostic (`SO-101` 5+1 DoF & `reBot-Arm B601-DM` 6+1 DoF) adapter + live in-process WebSocket round-trip benchmark for both single-step RL and $`H`$-step action-chunking VLA policies. |
 
 ## Three Workflows for Practitioners
 

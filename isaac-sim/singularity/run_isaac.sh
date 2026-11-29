@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run Isaac Sim 6.2 Python scripts inside Singularity on a Maxwell RTX GPU node.
+# Run Isaac Sim 6.2 Python scripts inside Singularity on an RTX GPU node.
 #
 # Replaces third_party/turtlebot3-lime-isaac-sim/scripts/isaac_env.sh on clusters
 # with EL9 (glibc 2.34) and Singularity instead of Ubuntu 24.04 + Docker.
@@ -13,12 +13,12 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 LIME_SUBMODULE="$REPO_ROOT/third_party/turtlebot3-lime-isaac-sim"
-SIF="${ISAAC_SIF:-/data/dust/user/oezkanay/containers/isaac_sim_62.sif}"
-CACHE_ROOT="${ISAAC_CACHE_ROOT:-/data/dust/user/oezkanay/.cache/isaac_sim}"
+SIF="${ISAAC_SIF:-$HOME/containers/isaac_sim_62.sif}"
+CACHE_ROOT="${ISAAC_CACHE_ROOT:-$HOME/.cache/isaac_sim}"
 
 [[ -f "$SIF" ]] || {
     echo "[run_isaac] Missing Singularity image: $SIF" >&2
-    echo "[run_isaac] Build it first: sbatch --export=ALL,TARGET=isaac slurms/isaac_build_sif.sh" >&2
+    echo "[run_isaac] Build it first: tools/submit.sh --export=ALL,TARGET=isaac slurms/isaac_build_sif.sh" >&2
     exit 2
 }
 
@@ -34,7 +34,7 @@ exec singularity exec --nv --cleanenv \
     --bind "$REPO_ROOT:/workspace:rw" \
     --bind "$LIME_SUBMODULE:/lime:rw" \
     --bind "$CACHE_ROOT:/tmp/isaac_cache:rw" \
-    --bind "/data/dust/user/oezkanay:/data/dust/user/oezkanay:rw" \
+    --bind "$HOME:$HOME:rw" \
     --pwd /workspace \
     --env "HOME=/tmp/isaac_cache/home" \
     --env "OMNI_KIT_ACCEPT_EULA=YES" \

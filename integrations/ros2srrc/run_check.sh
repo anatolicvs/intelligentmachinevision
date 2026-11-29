@@ -8,7 +8,7 @@
 #   PACKAGE      robot package. Default ros2srrc_irb120
 #   CONFIG       configuration ID. Default irb120_1
 #   PROGRAM      upstream program of ros2srrc_execution/programs. Default: ROBOT_demo. "none" = no program
-#   OUT          output directory. Default /data/dust/user/$USER/logs/ros2srrc/MODE_JOB
+#   OUT          output directory. Default $IMV_LOGS/ros2srrc/MODE_JOB (IMV_LOGS default: logs/ of the repository)
 #   RENDERING    true: start the Gz server with --headless-rendering. Default false
 #   CHECK_ARGS   more arguments for check_motion.py, for example "--speed 1.0"
 #   ROS2SRRC_WS, RMW_IMPLEMENTATION, ROS_DOMAIN_ID: see env.sh
@@ -20,13 +20,14 @@ set -uo pipefail
 MODE=${1:-mock}
 [[ $MODE == mock || $MODE == gz ]] || { echo "[srrc_run] usage: run_check.sh mock|gz" >&2; exit 2; }
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+REPO=$(cd "$HERE/../.." && pwd)
 source "$HERE/env.sh" || exit 2
 [[ -f $ROS2SRRC_WS/install/setup.bash ]] || { echo "[srrc_run] no build. Run: bash integrations/ros2srrc/build_ws.sh" >&2; exit 2; }
 
 PACKAGE=${PACKAGE:-ros2srrc_irb120}
 CONFIG=${CONFIG:-irb120_1}
 RENDERING=${RENDERING:-false}
-OUT=${OUT:-/data/dust/user/$(id -un)/logs/ros2srrc/${MODE}_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}}
+OUT=${OUT:-${IMV_LOGS:-$REPO/logs}/ros2srrc/${MODE}_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}}
 mkdir -p "$OUT"
 ROBOT=$(python -c 'import sys
 sys.path.insert(0, sys.argv[1])

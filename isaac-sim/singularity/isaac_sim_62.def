@@ -3,11 +3,11 @@ From: ubuntu:24.04
 
 %labels
     Author intelligentmachinevision
-    Description NVIDIA Isaac Sim 6.2 (Python 3.12, pip) on Ubuntu 24.04 for DESY Maxwell Singularity
+    Description NVIDIA Isaac Sim 6.2 (Python 3.12, pip) on Ubuntu 24.04 for Singularity on EL9 clusters
 
 %help
     Isaac Sim 6.2 container for TurtleBot3 Lime tutorials and RL/fusion labs on EL9 clusters
-    (resolves Maxwell's host glibc 2.34 vs Ubuntu 24.04 glibc 2.39 requirement).
+    (resolves the host glibc 2.34 vs Ubuntu 24.04 glibc 2.39 requirement).
 
     Build on a node with internet and >= 60 GB temp space:
         bash isaac-sim/singularity/build_containers.sh isaac
@@ -42,8 +42,8 @@ From: ubuntu:24.04
     echo "import charset_normalizer, charset_normalizer.md, charset_normalizer.cd" \
         > "${SITE_PKG}/zz_preload_charset_normalizer.pth"
 
-    # Pre-create mount points used on Maxwell
-    mkdir -p /lime /workspace /data/dust /tmp/isaac_cache
+    # Pre-create the mount points of run_isaac.sh (it binds $HOME at the same path; Singularity creates that one)
+    mkdir -p /lime /workspace /tmp/isaac_cache
 
 %environment
     export OMNI_KIT_ACCEPT_EULA=YES

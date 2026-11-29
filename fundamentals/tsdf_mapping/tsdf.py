@@ -1,6 +1,6 @@
 """Step 1 of the map: fuse depth images into a TSDF (truncated signed distance field).
 
-Plain words. Cut the space into small cubes (voxels). Each voxel stores two numbers:
+Cut the space into small cubes (voxels). Each voxel stores two numbers:
 its distance to the nearest surface along the view ray, and how sure we are (a weight).
 In front of a surface the distance is positive, behind it negative, and exactly zero on it.
 Each new depth image updates the voxels that the camera sees. Many noisy images give one clean map.

@@ -1,46 +1,49 @@
 #!/bin/bash
 #SBATCH --time=0-04:00:00
 #SBATCH --nodes=1
-#SBATCH --partition=allgpu
-#SBATCH --constraint="L40S|RTX6000|A6000"
+# imv-gpu: rtx  # RT cores for rendering (L40S, RTX 6000, A6000)
 #SBATCH --job-name=vla_eval_view
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=12
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
-# Closed-loop VLA evaluation & remote macOS viewing on DESY Maxwell.
+# Closed-loop VLA evaluation & remote macOS viewing on a Slurm cluster.
 # Co-hosts GR00T/VLA inference + simulation on one RTX node OR serves interactive
 # browser views (Rerun 3D .rrd, Viser `urdf2vla view`, Isaac Sim WebRTC) over SSH.
 #
 # Modes (set via MODE=...):
 #   rerun    (default) Serve Rerun 3D web viewer on :9100 for all .rrd files under
-#            RUN_DIR (CPU only -> can override with --partition=maxcpu --constraint="").
+#            RUN_DIR (CPU only -> can run on a CPU node: --partition="$IMV_CPU_PARTITION" --constraint="").
 #   viser    Run `urdf2vla view` (Viser 3D URDF/TCP/camera inspector) on :8080
-#            (CPU only -> can override with --partition=maxcpu --constraint="").
+#            (CPU only -> can run on a CPU node: --partition="$IMV_CPU_PARTITION" --constraint="").
 #   eval     Run closed-loop `urdf2vla evaluate_vla` via Singularity (co-hosts
 #            urdf2vla_gr00t.sif ZMQ server + urdf2vla_arena.sif RTX client, ~12.4 GB VRAM).
 #   webrtc   Launch Isaac Lab Arena (`launch_sim --livestream`) inside Singularity
 #            on RTX GPU for NVIDIA Isaac Sim WebRTC Streaming Client on macOS (:8211/:49100).
 #
-# Examples (from repository root):
-#   sbatch --partition=maxcpu --constraint="" --export=ALL,MODE=rerun,RUN_DIR=vla/outputs slurms/vla_eval_view.sh
-#   sbatch --partition=maxcpu --constraint="" --export=ALL,MODE=viser,PROJECT=/data/dust/user/oezkanay/vla_projects/franka slurms/vla_eval_view.sh
-#   sbatch --export=ALL,MODE=eval,PROJECT=/data/dust/user/oezkanay/vla_projects/franka,REPLAY=1 slurms/vla_eval_view.sh
-#   sbatch --export=ALL,MODE=eval,PROJECT=/data/dust/user/oezkanay/vla_projects/franka,MODEL=training/franka_demos/checkpoints/checkpoint-10000 slurms/vla_eval_view.sh
-#   sbatch --export=ALL,MODE=webrtc,PROJECT=/data/dust/user/oezkanay/vla_projects/franka slurms/vla_eval_view.sh
+# Examples (from repository root). The first two read IMV_CPU_PARTITION: run "source tools/env.sh" in your shell first.
+#   tools/submit.sh --partition="$IMV_CPU_PARTITION" --constraint="" --export=ALL,MODE=rerun,RUN_DIR=vla/outputs slurms/vla_eval_view.sh
+#   tools/submit.sh --partition="$IMV_CPU_PARTITION" --constraint="" --export=ALL,MODE=viser,PROJECT=$HOME/vla_projects/franka slurms/vla_eval_view.sh
+#   tools/submit.sh --export=ALL,MODE=eval,PROJECT=$HOME/vla_projects/franka,REPLAY=1 slurms/vla_eval_view.sh
+#   tools/submit.sh --export=ALL,MODE=eval,PROJECT=$HOME/vla_projects/franka,MODEL=training/franka_demos/checkpoints/checkpoint-10000 slurms/vla_eval_view.sh
+#   tools/submit.sh --export=ALL,MODE=webrtc,PROJECT=$HOME/vla_projects/franka slurms/vla_eval_view.sh
+#
+# The SSH commands use the submit host of the job, else CLUSTER_LOGIN of your site file.
 
 set +u
 
-cd "${SLURM_SUBMIT_DIR:-$(dirname "${BASH_SOURCE[0]}")/..}" || exit 1
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel) || exit 1
+cd "$REPO" || exit 1
+source "$REPO/tools/env.sh"
 [[ -f pixi.toml && -d vla ]] || {
-    echo "[vla_eval_view] $PWD is not the repository root. Submit from the root." >&2
+    echo "[vla_eval_view] $PWD is not this repository. Submit from the repository root." >&2
     exit 2
 }
 
 MODE=${MODE:-rerun}
 RUN_DIR=${RUN_DIR:-$PWD/vla/outputs}
-PROJECT=${PROJECT:-/data/dust/user/oezkanay/vla_projects/franka}
+PROJECT=${PROJECT:-$HOME/vla_projects/franka}
 DATASET=${DATASET:-demos}
 MODEL=${MODEL:-}
 REPLAY=${REPLAY:-0}
@@ -48,7 +51,7 @@ EPISODES=${EPISODES:-20}
 PORT=${PORT:-9100}
 VISER_PORT=${VISER_PORT:-8080}
 NODE=$(hostname -f)
-LOGIN_HOST=${SLURM_SUBMIT_HOST:-max-wng022.desy.de}
+LOGIN_HOST=${SLURM_SUBMIT_HOST:-${CLUSTER_LOGIN:?set CLUSTER_LOGIN in your site file}}
 PG_PY="$PWD/third_party/mujoco_playground/.venv/bin/python"
 NEWTON_PY="$PWD/.pixi/envs/newton/bin/python"
 

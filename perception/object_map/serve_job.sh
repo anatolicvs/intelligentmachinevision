@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --partition=maxcpu
 #SBATCH --time=00:10:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --job-name=object_map_view
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Serve recordings of the object map lab in the two ways of README section 9, for a fixed time.
 # Both servers listen on 127.0.0.1 of the compute node. No other node can reach them.
@@ -12,8 +12,9 @@
 # The job ends by itself after SECONDS_UP seconds. It needs no GPU.
 #
 # Usage (from the repository root):
-#   sbatch perception/object_map/serve_job.sh
-#   sbatch --export=ALL,ROOT=/a/folder/with/rrd/files,FILE=object_map_seed0.rrd perception/object_map/serve_job.sh
+#   tools/submit.sh perception/object_map/serve_job.sh
+#   tools/submit.sh --export=ALL,ROOT=/a/folder/with/rrd/files,FILE=object_map_seed0.rrd perception/object_map/serve_job.sh
+# Plain sbatch works too with your own options, for example "sbatch -p cpu perception/object_map/serve_job.sh".
 #
 # Variables: ROOT (folder for way A), FILE (file below ROOT for way B), PORT_A, PORT_WEB, PORT_DATA,
 # SECONDS_UP (at most 540: the time limit of the job is 10 minutes).
@@ -25,8 +26,9 @@ cd "${SLURM_SUBMIT_DIR:-$(dirname "${BASH_SOURCE[0]}")/../..}" || exit 1
     exit 2
 }
 
-VENV=${VENV:-/data/dust/group/it/crystalsfirst/aytac/rerun_env/venv}
-ROOT=${ROOT:-/data/dust/group/it/crystalsfirst/aytac/rerun_env/recordings/26014509}
+DATA=${IMV_DATA:-$HOME/imv_data}  # the folder for large data: tools/site.example.sh
+VENV=${VENV:-$DATA/rerun_env/venv}
+ROOT=${ROOT:-$DATA/rerun_env/recordings/26014509}
 FILE=${FILE:-object_map_seed0.rrd}
 PORT_A=${PORT_A:-9100}
 PORT_WEB=${PORT_WEB:-9190}

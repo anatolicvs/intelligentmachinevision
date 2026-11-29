@@ -1,6 +1,6 @@
 """Put two recordings side by side in one recording, for example two settings of the tracker with the same seed.
 
-Plain words. The Viewer shows one recording at a time
+The Viewer shows one recording at a time
 (third_party/rerun/docs/content/logging-and-ingestion/data-model/recordings.md:79-80).
 To see two runs in one window, we copy both into one new recording. Each run gets its own root: /a/... and /b/...
 The chunk API reads each file, renames the entity paths and sends the chunks on. No data is computed again.

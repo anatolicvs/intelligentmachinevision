@@ -1,28 +1,27 @@
 #!/bin/bash
 #SBATCH --time=0-00:30:00
 #SBATCH --nodes=1
-#SBATCH --partition=hpcgwgpu
-#SBATCH --constraint="A100|L40S|H100|H200"
+# imv-gpu: default  # compute capability 8.0 or higher (A100, L40S, H100, H200)
 #SBATCH --job-name=nvblox_torch_check
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8
-#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%j.out
-#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%j.err
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 #
 # Run the real nvblox (nvblox_torch 0.0.10, CUDA 12) on a GPU node:
 #   1. the upstream nvblox_torch unit tests (mapper, queries, ESDF gradients),
 #   2. perception/nvblox_torch_check.py: real nvblox vs the NumPy lesson fundamentals/tsdf_mapping.
 # Submit from the repository root:
 #
-#   sbatch slurms/nvblox_torch_check.sh
+#   tools/submit.sh slurms/nvblox_torch_check.sh
 #
-# The wheel has kernels for sm_75 to sm_90, not for the V100 (sm_70): keep the constraint.
-# The wheel needs glibc 2.34 and GLIBCXX_3.4.29; the Maxwell nodes have both (checked 2026-11-28).
+# The wheel has kernels for sm_75 to sm_90, not for the V100 (sm_70): keep the GPU class default.
+# The wheel needs glibc 2.34 and GLIBCXX_3.4.29; the nodes of our cluster have both (checked 2026-11-28).
 # UV_SKIP_WHEEL_FILENAME_CHECK=1: the upstream wheel says 0.0.10.dev1 inside and 0.0.10 in its file name.
 #
-# Install one time on a login node (needs internet), into the group data directory:
-#   module load maxwell pixi
-#   D=/data/dust/group/it/crystalsfirst/aytac/nvblox_torch
+# Install one time on a login node (needs internet), from the repository root, into the data folder $IMV_DATA:
+#   source tools/env.sh                    # pixi and IMV_DATA from your site file
+#   D=$IMV_DATA/nvblox_torch
 #   curl -L -o $D/nvblox_torch-0.0.10+cu12ubuntu22-py3-none-linux_x86_64.whl \
 #     https://github.com/nvidia-isaac/nvblox/releases/download/v0.0.10/nvblox_torch-0.0.10+cu12ubuntu22-py3-none-linux_x86_64.whl
 #   pixi exec uv venv --python 3.12 $D/venv
@@ -30,12 +29,13 @@
 #     "numpy<1.27" mujoco scipy matplotlib pytest $D/nvblox_torch-0.0.10+cu12ubuntu22-py3-none-linux_x86_64.whl
 #
 # Variables:
-#   NVBLOX_VENV   the venv. Default /data/dust/group/it/crystalsfirst/aytac/nvblox_torch/venv
+#   NVBLOX_VENV   the venv. Default $IMV_DATA/nvblox_torch/venv
 #   RUN_UPSTREAM  1 (default) runs the upstream unit tests first, 0 skips them
 
 set -euo pipefail
-REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
-NVBLOX_VENV=${NVBLOX_VENV:-/data/dust/group/it/crystalsfirst/aytac/nvblox_torch/venv}
+REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel)
+source "$REPO/tools/env.sh"
+NVBLOX_VENV=${NVBLOX_VENV:-$IMV_DATA/nvblox_torch/venv}
 RUN_UPSTREAM=${RUN_UPSTREAM:-1}
 PY=$NVBLOX_VENV/bin/python
 export MPLCONFIGDIR=${TMPDIR:-/tmp}/mpl_nvblox

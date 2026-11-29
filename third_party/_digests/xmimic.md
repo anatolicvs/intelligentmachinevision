@@ -56,47 +56,47 @@ flowchart LR
 
 ## Quickstart
 
-Run all commands from the repo root.
+Start each block in the repository root.
 
 1. Install the dependencies (source: `README.md`, "How to run").
 
 ```bash
-cd repository root/third_party/xmimic
+cd third_party/xmimic
 pip install -r requirements.txt
 ```
 
 2. Download the 40 clips and the G1 meshes (source: `README.md`, `tools/download_data.sh`).
 
 ```bash
-cd repository root/third_party/xmimic
+cd third_party/xmimic
 bash tools/download_data.sh
 ```
 
 3. Train on one GPU (source: `README.md`, `train.py`).
 
 ```bash
-cd repository root/third_party/xmimic
+cd third_party/xmimic
 python train.py --log_dir runs/1gpu
 ```
 
 4. Evaluate all checkpoints of the run (source: `README.md`, `xmimic/evaluate.py`).
 
 ```bash
-cd repository root/third_party/xmimic
+cd third_party/xmimic
 python -m xmimic.evaluate runs/1gpu
 ```
 
 5. Train on four GPUs (source: `README.md`).
 
 ```bash
-cd repository root/third_party/xmimic
+cd third_party/xmimic
 python train.py --layout AWLP --log_dir runs/awlp
 ```
 
 6. Play one checkpoint on the CPU (source: `README.md`, `tools/rollout_cpu.py`).
 
 ```bash
-cd repository root/third_party/xmimic
+cd third_party/xmimic
 python tools/rollout_cpu.py runs/awlp/ckpt_002000.npz --out rollout.npz
 ```
 

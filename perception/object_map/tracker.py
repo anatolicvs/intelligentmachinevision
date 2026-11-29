@@ -1,6 +1,6 @@
 """Stage 3, what the robot BELIEVES: an object-level map. One small Kalman filter for each object.
 
-Plain words. The map is a list of object hypotheses ("tracks"). Each frame brings new detections. Then:
+The map is a list of object hypotheses ("tracks"). Each frame brings new detections. Then:
 1. Gate: a detection can belong to a track only if it is near enough, measured in units of the uncertainty.
 2. Associate: pair tracks and detections so that the sum of the distances is smallest. Each one is used one time.
 3. Update: a paired track moves toward its detection. Its uncertainty shrinks. Its class belief gets one more vote.

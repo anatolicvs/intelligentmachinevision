@@ -1,13 +1,14 @@
 """Run the lab: scene -> detector -> object map -> 3D map -> one Rerun recording (.rrd).
 
 Usage (from the repository root, with the python of the Rerun venv, see README.md):
-    python -m perception.object_map.run --seed 0 --out /data/dust/group/it/crystalsfirst/aytac/rerun_env/recordings/local
+    python -m perception.object_map.run --seed 0 --out $IMV_DATA/rerun_env/recordings/local
     python -m perception.object_map.run --seed 0 --confirm-hits 1 --name naive --out DIR    # trust each detection
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import time
 from dataclasses import replace
 from pathlib import Path
@@ -23,7 +24,7 @@ from perception.object_map.rerun_log import APPLICATION_ID, MapLogger, blueprint
 from perception.object_map.scene import WORKSPACE, Scene, SceneConfig
 from perception.object_map.tracker import ObjectMap, TrackerConfig, TrackState
 
-DEFAULT_OUT = Path("/data/dust/group/it/crystalsfirst/aytac/rerun_env/recordings/local")
+DEFAULT_OUT = Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "rerun_env" / "recordings" / "local"
 DEPTH_SIGMA_AT_1M = 0.003  # depth noise for the surface map [m]; model: fundamentals/tsdf_mapping/scenes.py
 
 

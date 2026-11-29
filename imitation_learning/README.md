@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plain words: you move a simulated robot arm with your keyboard and record what you do.
+You move a simulated robot arm with your keyboard and record what you do.
 A neural network then learns to repeat the task alone. You measure how often it succeeds.
 When it fails, you learn why, and you fix it with better data or a better model.
 
@@ -40,7 +40,7 @@ The Python package keeps its historical name `hw3`.
 | lesson root | `imitation_learning` |
 | demonstration | One recorded episode of you doing the task. |
 | state | The numbers that the policy sees: gripper position, cube position, obstacle position. |
-| action | The change of the state from one step to the next: $a_t = s_{t+1} - s_t$. |
+| action | The change of the state from one step to the next: $`a_t = s_{t+1} - s_t`$. |
 | action chunk | A block of the next 16 actions. The policy predicts one chunk per call. |
 | policy | The network that maps a state to an action chunk. |
 | checkpoint | One saved policy with its normalization numbers: a `.pt` file. |
@@ -100,7 +100,7 @@ Keys of the multi-cube scene (recorded with `--multicube`):
 
 ### Actions
 
-`compute_actions.py` turns recorded states into actions: $a_t = s_{t+1} - s_t$.
+`compute_actions.py` turns recorded states into actions: $`a_t = s_{t+1} - s_t`$.
 
 | `--action-space` | Action | Trade-off |
 |---|---|---|
@@ -112,9 +112,9 @@ Rule of thumb from the course: a more complex action space needs more teleoperat
 
 ### Why action chunks
 
-Plain words: the policy does not decide one small step at a time. It commits to the next 16 steps.
+The policy does not decide one small step at a time. It commits to the next 16 steps.
 This hides the pauses and jitter of a human demonstrator, and it makes the motion smooth.
-`hw3/dataset.py` builds the training pairs: the state at step $t$ and the actions $t$ to $t+15$.
+`hw3/dataset.py` builds the training pairs: the state at step $`t`$ and the actions $`t`$ to $`t+15`$.
 A chunk never crosses the end of an episode (`build_valid_indices`).
 
 ## Prerequisites
@@ -196,7 +196,7 @@ Gap check: most failures come from too little data or too few parameters. Watch 
 
 ### Lab 2: DAgger
 
-Plain words: the policy only knows the situations of your demonstrations.
+The policy only knows the situations of your demonstrations.
 Move the obstacle, and the policy meets states it never saw. DAgger adds your corrections in exactly those states.
 
 1. Measure the problem. In 80 % of the episodes, the flag moves the obstacle 8 cm along x.
@@ -232,7 +232,7 @@ Gap check: the steps of the policy carry the policy's own mistakes. Only expert 
 
 ### Lab 3: one policy, three goals
 
-Plain words: the scene has a red, a green and a blue cube. Each episode names one color.
+The scene has a red, a green and a blue cube. Each episode names one color.
 Cube positions and the bin position change in each episode. The policy gets the goal as an input.
 
 1. Record demonstrations in the multi-cube scene.

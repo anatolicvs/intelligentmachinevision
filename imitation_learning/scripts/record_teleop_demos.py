@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 import cv2
 import mujoco
 import numpy as np
-from hw3.sim_env import (
+from so100_imitation.sim_env import (
     BIN_BODY_NAME,
     CUBE_COLORS,
     DEFAULT_CUBE_POS_STD,
@@ -20,7 +20,7 @@ from hw3.sim_env import (
     build_multicube_slot_templates,
     sample_multicube_layout,
 )
-from hw3.teleop_utils import (
+from so100_imitation.teleop_utils import (
     CAMERA_NAMES,
     CUBE_DIM,
     CUBE_JOINT_NAME,

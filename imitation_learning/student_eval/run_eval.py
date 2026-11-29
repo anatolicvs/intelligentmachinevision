@@ -7,7 +7,7 @@ Usage
     python run_eval.py --exercise 2 --checkpoint ex2.pt
     python run_eval.py --exercise 3 --checkpoint ex3.pt
 
-The script expects your ``model.py`` at ``hw3/model.py`` relative to the
+The script expects your ``model.py`` at ``so100_imitation/model.py`` relative to the
 project root (i.e. the parent directory of ``student_eval/``).
 
 This script imports the **compiled** ``eval_harness`` module (.so / .pyd)
@@ -87,17 +87,17 @@ def main() -> None:
     ckpt = args.checkpoint or info["default_ckpt"]
     output = args.output or f"ex{ex}_result.hwresult"
 
-    # Resolve paths – model.py is always at <project_root>/hw3/model.py
+    # Resolve paths – model.py is always at <project_root>/so100_imitation/model.py
     # project_root = parent of student_eval/ (where this script lives)
     project_root = Path(__file__).resolve().parent.parent
-    model_path = project_root / "hw3" / "model.py"
+    model_path = project_root / "so100_imitation" / "model.py"
     ckpt_path = Path(ckpt).resolve()
     output_path = Path(output).resolve()
 
     if not model_path.exists():
         print(
             f"ERROR: model.py not found at {model_path}\n"
-            "       Expected hw3/model.py relative to the project root.",
+            "       Expected so100_imitation/model.py relative to the project root.",
             file=sys.stderr,
         )
         sys.exit(1)

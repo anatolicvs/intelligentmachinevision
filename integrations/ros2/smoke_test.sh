@@ -4,12 +4,14 @@
 # It starts the simulated arm, records a bag, moves the arm and checks the result.
 set -u
 cd "$(dirname "$0")/../.."
+# shellcheck source=tools/env.sh
+source tools/env.sh   # your site file can set IMV_LOGS
 
 # Keep the ROS traffic on this machine. A login node has other users.
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export ROS_DOMAIN_ID=$(( $(id -u) % 100 + 1 ))
-export ROS_LOG_DIR=${ROS_LOG_DIR:-/data/dust/user/oezkanay/logs/ros}
-BAG=${BAG:-/data/dust/user/oezkanay/logs/ros/so101_smoke_$(date +%Y%m%d_%H%M%S)}
+export ROS_LOG_DIR=${ROS_LOG_DIR:-${IMV_LOGS:-logs}/ros}
+BAG=${BAG:-${IMV_LOGS:-logs}/ros/so101_smoke_$(date +%Y%m%d_%H%M%S)}
 mkdir -p "$ROS_LOG_DIR"
 
 python integrations/ros2/so101_sim_node.py &

@@ -1,11 +1,11 @@
 """Open X-Embodiment data -> RT-style action tokens: load a LeRobot port of an OXE dataset, tokenize, measure.
 
-Plain words. RT-1-X and RT-2-X train on Open X-Embodiment (OXE): robot episodes from many labs in one format.
+RT-1-X and RT-2-X train on Open X-Embodiment (OXE): robot episodes from many labs in one format.
 Hugging Face hosts LeRobot copies of many OXE datasets. This tool reads the actions of one of them, cuts each
 dimension into 256 bins like RT-1 / RT-2, and reports what the bins cost in precision.
 
 Default dataset: lerobot/utokyo_xarm_pick_and_place (Apache-2.0, 102 episodes, 7490 frames, 10 Hz, 0.12 GB).
-Mirror: /data/dust/group/it/crystalsfirst/aytac/oxe/utokyo_xarm_pick_and_place
+Mirror: $IMV_DATA/oxe/utokyo_xarm_pick_and_place
 Run:  third_party/mujoco_playground/.venv/bin/python vla/tools/oxe_action_tokens.py
 Needs pyarrow and numpy (both in that venv). Writes vla/figures/oxe/oxe_action_tokens.{json,png}.
 
@@ -30,7 +30,7 @@ VLA = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(VLA))
 from vla_lab import rt_action_tokens as rt  # noqa: E402
 
-DEFAULT = "/data/dust/group/it/crystalsfirst/aytac/oxe/utokyo_xarm_pick_and_place"
+DEFAULT = str(Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "oxe" / "utokyo_xarm_pick_and_place")
 
 
 def load_actions(root: str):

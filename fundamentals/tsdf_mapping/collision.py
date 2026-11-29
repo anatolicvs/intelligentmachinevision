@@ -1,6 +1,6 @@
 """Step 4 of the map: use it. How far is the arm from the nearest obstacle?
 
-Plain words. Replace each link of the arm by a few balls. Read the ESDF at the center of
+Replace each link of the arm by a few balls. Read the ESDF at the center of
 each ball. Distance minus ball radius is the free space around that ball. The smallest value
 over all balls is the clearance of the arm. Below zero means "collision".
 A motion planner such as cuMotion asks this question thousands of times for each plan.

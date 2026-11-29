@@ -2,7 +2,7 @@
 
 ## 1. One-page summary
 
-Plain words: a normal controller drives the robot to one goal.
+A normal controller drives the robot to one goal.
 An ergodic controller drives the robot so that it shares its time out over a room.
 Each region gets a share of the time that equals its share of a target density `q`.
 The paper calls this "time-averaged statistics match spatial statistics" (page 28).
@@ -61,7 +61,9 @@ What each part of the paper gives:
 
 The trajectory empirical distribution is the central object:
 
-$$p_s(t, x) = \frac{1}{t} \int_0^t \delta\big(x - h(s(\tau))\big)\, d\tau \qquad \text{(3.3)}$$
+```math
+p_s(t, x) = \frac{1}{t} \int_0^t \delta\big(x - h(s(\tau))\big)\, d\tau \qquad \text{(3.3)}
+```
 
 Symbols of the Fourier metric (section 4.3.1). The notebooks swap `c_k` and `phi_k`; we use the paper symbols.
 
@@ -76,16 +78,22 @@ Symbols of the Fourier metric (section 4.3.1). The notebooks swap `c_k` and `phi
 
 ## 3. The ergodic metric in Fourier (Sobolev) form
 
-Plain words: write the target and the path as two lists of cosine coefficients. Compare the lists.
+Write the target and the path as two lists of cosine coefficients. Compare the lists.
 Low frequencies (large shapes) get a large weight. High frequencies (fine detail) get a small weight.
 
 Task space: the rectangle `[0, L_1] x ... x [0, L_n]` (page 44).
 
-$$f_k(x) = \frac{1}{h_k} \prod_{i=1}^{n} \cos\Big(\frac{k_i \pi}{L_i} x_i\Big) \quad \text{(4.1)} \qquad h_k = \sqrt{\prod_{i=1}^{n} \begin{cases} L_i & k_i = 0 \\ L_i / 2 & k_i > 0 \end{cases}} \quad \text{(4.2)}$$
+```math
+f_k(x) = \frac{1}{h_k} \prod_{i=1}^{n} \cos\Big(\frac{k_i \pi}{L_i} x_i\Big) \quad \text{(4.1)} \qquad h_k = \sqrt{\prod_{i=1}^{n} \begin{cases} L_i & k_i = 0 \\ L_i / 2 & k_i > 0 \end{cases}} \quad \text{(4.2)}
+```
 
-$$c_k = \int_X f_k(x)\, q(x)\, dx \quad \text{(4.3)} \qquad \phi_k = \frac{1}{T} \int_0^T f_k\big(s(t)\big)\, dt \quad \text{(4.6)}$$
+```math
+c_k = \int_X f_k(x)\, q(x)\, dx \quad \text{(4.3)} \qquad \phi_k = \frac{1}{T} \int_0^T f_k\big(s(t)\big)\, dt \quad \text{(4.6)}
+```
 
-$$D(P_s, Q) = \sum_{k \in K} \lambda_k (\phi_k - c_k)^2, \qquad \lambda_k = (1 + \lVert k \rVert^2)^{-\frac{d+1}{2}} \quad \text{(4.7)}$$
+```math
+D(P_s, Q) = \sum_{k \in K} \lambda_k (\phi_k - c_k)^2, \qquad \lambda_k = (1 + \lVert k \rVert^2)^{-\frac{d+1}{2}} \quad \text{(4.7)}
+```
 
 | Fact | Source |
 |---|---|
@@ -123,11 +131,15 @@ flowchart TD
 
 ### 4.1 Closed form: spectral multiscale coverage (SMC)
 
-Plain words: look at which cosine shapes the path has visited too little. Move in the direction that fixes that fastest.
+Look at which cosine shapes the path has visited too little. Move in the direction that fixes that fastest.
 
-$$B(t) = \sum_{k} \lambda_k \big(\phi_k(t) - c_k\big) \nabla f_k\big(s(t)\big) \quad \text{(4.74)} \qquad \phi_k(t) = \frac{1}{t}\int_0^t f_k\big(s(\tau)\big)\, d\tau \quad \text{(4.72)}$$
+```math
+B(t) = \sum_{k} \lambda_k \big(\phi_k(t) - c_k\big) \nabla f_k\big(s(t)\big) \quad \text{(4.74)} \qquad \phi_k(t) = \frac{1}{t}\int_0^t f_k\big(s(\tau)\big)\, d\tau \quad \text{(4.72)}
+```
 
-$$\text{first order } (\dot x = u):\ u^* = -u_{max} \frac{B}{\lVert B \rVert} \quad \text{(4.73)} \qquad \text{second order } (\ddot x = u):\ u^* = -u_{max} \frac{c\, v + B}{\lVert c\, v + B \rVert} \quad \text{(4.76)}$$
+```math
+\text{first order } (\dot x = u):\ u^* = -u_{max} \frac{B}{\lVert B \rVert} \quad \text{(4.73)} \qquad \text{second order } (\ddot x = u):\ u^* = -u_{max} \frac{c\, v + B}{\lVert c\, v + B \rVert} \quad \text{(4.76)}
+```
 
 | Fact | Source |
 |---|---|
@@ -142,12 +154,16 @@ $$\text{first order } (\dot x = u):\ u^* = -u_{max} \frac{B}{\lVert B \rVert} \q
 
 ### 4.2 Trajectory optimization with iLQR
 
-Plain words: take a complete path. Compute for each point how the metric changes if the point moves.
+Take a complete path. Compute for each point how the metric changes if the point moves.
 Solve one LQR problem for the best small change of all controls. Repeat.
 
-$$\dot z = A(t) z + B(t) v,\quad A = \nabla_s f,\ B = \nabla_u f \quad \text{(4.49), (4.50)}$$
+```math
+\dot z = A(t) z + B(t) v,\quad A = \nabla_s f,\ B = \nabla_u f \quad \text{(4.49), (4.50)}
+```
 
-$$v^* = \arg\min_v \int_0^T a(t)^\top z + b(t)^\top v + \lVert z \rVert_Q^2 + \lVert v \rVert_R^2 \, dt \quad \text{(4.54)} \qquad a(t) = \frac{2}{T} \sum_k \lambda_k (\phi_k - c_k) \nabla f_k\big(s(t)\big) \quad \text{(4.56)}$$
+```math
+v^* = \arg\min_v \int_0^T a(t)^\top z + b(t)^\top v + \lVert z \rVert_Q^2 + \lVert v \rVert_R^2 \, dt \quad \text{(4.54)} \qquad a(t) = \frac{2}{T} \sum_k \lambda_k (\phi_k - c_k) \nabla f_k\big(s(t)\big) \quad \text{(4.56)}
+```
 
 | Fact | Source |
 |---|---|
@@ -161,11 +177,15 @@ $$v^* = \arg\min_v \int_0^T a(t)^\top z + b(t)^\top v + \lVert z \rVert_Q^2 + \l
 
 ### 4.3 Heat equation driven area coverage (HEDAC)
 
-Plain words: put heat where visits are missing. Let it spread in the free space. Walk uphill.
+Put heat where visits are missing. Let it spread in the free space. Walk uphill.
 
-$$e(x, t) = (K_\sigma * q)(x) - c_\sigma(x, t) \quad \text{(4.83)} \qquad c_\sigma(x, t) = \frac{1}{N t} \sum_{i=1}^{N} \int_0^t K_\sigma\big(x - s_i(\tau)\big)\, d\tau \quad \text{(4.85)}$$
+```math
+e(x, t) = (K_\sigma * q)(x) - c_\sigma(x, t) \quad \text{(4.83)} \qquad c_\sigma(x, t) = \frac{1}{N t} \sum_{i=1}^{N} \int_0^t K_\sigma\big(x - s_i(\tau)\big)\, d\tau \quad \text{(4.85)}
+```
 
-$$k \Delta \psi - \psi + \mu = 0 \quad \text{(4.87)} \qquad \mu = \max(e, 0)^2 \quad \text{(4.88)} \qquad \mu = q \exp(-c_\sigma) \quad \text{(4.89)} \qquad n \cdot \nabla \psi = 0 \text{ on walls} \quad \text{(4.90)}$$
+```math
+k \Delta \psi - \psi + \mu = 0 \quad \text{(4.87)} \qquad \mu = \max(e, 0)^2 \quad \text{(4.88)} \qquad \mu = q \exp(-c_\sigma) \quad \text{(4.89)} \qquad n \cdot \nabla \psi = 0 \text{ on walls} \quad \text{(4.90)}
+```
 
 | Fact | Source |
 |---|---|
@@ -181,10 +201,12 @@ $$k \Delta \psi - \psi + \mu = 0 \quad \text{(4.87)} \qquad \mu = \max(e, 0)^2 \
 
 ### 4.4 The kernel ergodic metric
 
-Plain words: replace the cosines by a bump function between pairs of path points.
+Replace the cosines by a bump function between pairs of path points.
 One term pushes the path points apart. One term pulls them to places where `q` is high.
 
-$$D(P_s, Q) = \frac{1}{T^2} \int_0^T\!\!\int_0^T K\big(s(t), s(t')\big)\, dt\, dt' - \frac{2}{T} \int_0^T q\big(s(t)\big)\, dt \quad \text{(4.11)} \qquad K_{\alpha,\theta}(x, x') = \alpha \exp\Big(-\frac{\lVert x - x' \rVert^2}{\theta}\Big) \quad \text{(4.12)}$$
+```math
+D(P_s, Q) = \frac{1}{T^2} \int_0^T\!\!\int_0^T K\big(s(t), s(t')\big)\, dt\, dt' - \frac{2}{T} \int_0^T q\big(s(t)\big)\, dt \quad \text{(4.11)} \qquad K_{\alpha,\theta}(x, x') = \alpha \exp\Big(-\frac{\lVert x - x' \rVert^2}{\theta}\Big) \quad \text{(4.12)}
+```
 
 | Fact | Source |
 |---|---|
@@ -198,7 +220,7 @@ $$D(P_s, Q) = \frac{1}{T^2} \int_0^T\!\!\int_0^T K\big(s(t), s(t')\big)\, dt\, d
 
 ### 4.5 The Lie-group version
 
-Plain words: a rotation has no x and y. A kernel needs only a distance between two rotations.
+A rotation has no x and y. A kernel needs only a distance between two rotations.
 
 | Fact | Source |
 |---|---|

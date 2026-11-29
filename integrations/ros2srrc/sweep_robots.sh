@@ -8,7 +8,7 @@
 # (`ee: "none"` in PACKAGE/config/configurations.yaml) and calls run_check.sh.
 #
 # Variables:
-#   OUT      output directory. Default /data/dust/user/$USER/logs/ros2srrc/sweep_JOB
+#   OUT      output directory. Default $IMV_LOGS/ros2srrc/sweep_JOB (IMV_LOGS default: logs/ of the repository)
 #   ROBOTS   robot names, separated by spaces. Default: all 15
 # Outputs: OUT/sweep.tsv (one row for each robot and mode) and OUT/ROBOT/MODE/ (logs and reports).
 # Exit status: 0 = each row is PASS. 1 = one or more rows are FAIL. 2 = setup error.
@@ -18,7 +18,7 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
 source "$HERE/env.sh" || exit 2
 MODES=("$@"); [[ ${#MODES[@]} == 0 ]] && MODES=(mock gz)
-OUT=${OUT:-/data/dust/user/$(id -un)/logs/ros2srrc/sweep_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}}
+OUT=${OUT:-${IMV_LOGS:-$REPO/logs}/ros2srrc/sweep_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}}
 mkdir -p "$OUT"
 SWEEP_OUT=$OUT
 

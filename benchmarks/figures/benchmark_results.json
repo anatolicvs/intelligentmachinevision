@@ -362,7 +362,7 @@
     }
   },
   "figures": [
-    "/data/dust/user/oezkanay/src/intelligentmachinevision/benchmarks/figures/01_unified_rl_vla_training_and_pareto.png",
-    "/data/dust/user/oezkanay/src/intelligentmachinevision/benchmarks/figures/02_robolab_ood_and_smoothness_radar.png"
+    "benchmarks/figures/01_unified_rl_vla_training_and_pareto.png",
+    "benchmarks/figures/02_robolab_ood_and_smoothness_radar.png"
   ]
 }
