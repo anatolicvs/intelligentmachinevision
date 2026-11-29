@@ -197,3 +197,6 @@
 [submodule "third_party/rp1_description"]
 	path = third_party/rp1_description
 	url = https://github.com/Roboparty/RP1_description.git
+[submodule "third_party/wigglystuff"]
+	path = third_party/wigglystuff
+	url = https://github.com/koaning/wigglystuff.git
