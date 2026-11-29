@@ -61,7 +61,7 @@
 [submodule "third_party/ros2srrc"]
 	path = third_party/ros2srrc
 	url = https://github.com/IFRA-Cranfield/ros2srrc.git
-	branch = humble
+	branch = jazzy
 [submodule "third_party/ros_k8s"]
 	path = third_party/ros_k8s
 	url = https://github.com/fujitatomoya/ros_k8s.git
@@ -146,5 +146,54 @@
 	branch = main
 [submodule "third_party/urdf2vla"]
 	path = third_party/urdf2vla
-	url = /data/dust/user/oezkanay/src/urdf2vla
+	url = https://github.com/momoiorg-repository/urdf2vla.git
 	branch = main
+[submodule "third_party/vipe"]
+	path = third_party/vipe
+	url = https://github.com/nv-tlabs/vipe.git
+	branch = main
+[submodule "third_party/SpatialClaw"]
+	path = third_party/SpatialClaw
+	url = https://github.com/NVlabs/SpatialClaw.git
+	branch = main
+[submodule "third_party/reBot-DevArm"]
+	path = third_party/reBot-DevArm
+	url = https://github.com/Seeed-Projects/reBot-DevArm.git
+	branch = main
+[submodule "third_party/click3r"]
+	path = third_party/click3r
+	url = https://github.com/UVA-Computer-Vision-Lab/click3r.git
+	branch = main
+[submodule "third_party/click3r-website"]
+	path = third_party/click3r-website
+	url = https://github.com/UVA-Computer-Vision-Lab/click3r.git
+	branch = gh-pages
+[submodule "third_party/bispectrum"]
+	path = third_party/bispectrum
+	url = https://github.com/geometric-intelligence/bispectrum.git
+	branch = main
+[submodule "third_party/nemotron-vla"]
+	path = third_party/nemotron-vla
+	url = https://github.com/keivalya/nemotron-vla.git
+	branch = main
+[submodule "third_party/ergodic-control-sandbox"]
+	path = third_party/ergodic-control-sandbox
+	url = https://github.com/MurpheyLab/ergodic-control-sandbox.git
+[submodule "third_party/open_x_embodiment"]
+	path = third_party/open_x_embodiment
+	url = https://github.com/google-deepmind/open_x_embodiment.git
+[submodule "third_party/openpi"]
+	path = third_party/openpi
+	url = https://github.com/Physical-Intelligence/openpi.git
+[submodule "third_party/rerun"]
+	path = third_party/rerun
+	url = https://github.com/rerun-io/rerun.git
+[submodule "third_party/robotics_transformer"]
+	path = third_party/robotics_transformer
+	url = https://github.com/google-research/robotics_transformer.git
+[submodule "third_party/RP1"]
+	path = third_party/RP1
+	url = https://github.com/Roboparty/RP1.git
+[submodule "third_party/rp1_description"]
+	path = third_party/rp1_description
+	url = https://github.com/Roboparty/RP1_description.git

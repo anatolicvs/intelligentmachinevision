@@ -1,0 +1,1268 @@
+{
+ "summary": {
+  "task": {
+   "name": "TwoWayReach (ours)",
+   "horizon": 8,
+   "dim": 4,
+   "bins": 64,
+   "tokens_per_chunk": 32
+  },
+  "model": {
+   "d_model": 128,
+   "layers": 4,
+   "heads": 4,
+   "parameters": 574272
+  },
+  "training": {
+   "steps": 12000,
+   "batch": 256,
+   "lr": 0.001,
+   "seeds": 3
+  },
+  "evaluation": {
+   "contexts_per_seed": 1024,
+   "valid": "every token within 1 bin of the nearest chunk the task can produce",
+   "latency": "one batch of all contexts, no key-value cache for AR"
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "torch": "2.14.0+cu130",
+  "train_loss": {
+   "autoregressive": {
+    "mean": 0.2637333333333333,
+    "min": 0.2606,
+    "max": 0.2658
+   },
+   "masked_diffusion": {
+    "mean": 0.7233666666666667,
+    "min": 0.6924,
+    "max": 0.7681
+   }
+  },
+  "train_seconds": {
+   "autoregressive": {
+    "mean": 98.5,
+    "min": 96.7,
+    "max": 102.0
+   },
+   "masked_diffusion": {
+    "mean": 100.53333333333335,
+    "min": 100.5,
+    "max": 100.6
+   }
+  },
+  "ar_sampled": {
+   "forward_passes": 32,
+   "valid_rate": {
+    "mean": 0.9817708333333334,
+    "min": 0.98046875,
+    "max": 0.9833984375
+   },
+   "rms_error_bins": {
+    "mean": 0.3455203717603894,
+    "min": 0.3349729377316225,
+    "max": 0.35625965416390193
+   },
+   "share_left": {
+    "mean": 0.49609375,
+    "min": 0.4833984375,
+    "max": 0.50390625
+   },
+   "ms_per_batch": {
+    "mean": 231.97387298569083,
+    "min": 231.79932101629674,
+    "max": 232.15147014707327
+   }
+  },
+  "ar_greedy": {
+   "forward_passes": 32,
+   "valid_rate": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "rms_error_bins": {
+    "mean": 0.30840041192734563,
+    "min": 0.3079073749882872,
+    "max": 0.3092862146619888
+   },
+   "share_left": {
+    "mean": 0.5120442708333334,
+    "min": 0.4833984375,
+    "max": 0.568359375
+   },
+   "ms_per_batch": {
+    "mean": 229.99399923719466,
+    "min": 229.81396387331188,
+    "max": 230.15673784539104
+   }
+  },
+  "one_shot_greedy": {
+   "forward_passes": 1,
+   "valid_rate": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "rms_error_bins": {
+    "mean": 6.425404348672703,
+    "min": 5.985249513512885,
+    "max": 6.744740947609946
+   },
+   "share_left": {
+    "mean": 0.4475911458333333,
+    "min": 0.439453125,
+    "max": 0.458984375
+   },
+   "ms_per_batch": {
+    "mean": 6.526195366556446,
+    "min": 6.4605961088091135,
+    "max": 6.583241047337651
+   }
+  },
+  "confidence_order": [
+   {
+    "forward_passes": 1,
+    "valid_rate": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "rms_error_bins": {
+     "mean": 6.788083455126831,
+     "min": 6.76936729358248,
+     "max": 6.809542168434561
+    },
+    "share_left": {
+     "mean": 0.4967447916666667,
+     "min": 0.4853515625,
+     "max": 0.5166015625
+    },
+    "ms_per_batch": {
+     "mean": 6.588033322865765,
+     "min": 6.549268029630184,
+     "max": 6.626561051234603
+    }
+   },
+   {
+    "forward_passes": 2,
+    "valid_rate": {
+     "mean": 0.16276041666666666,
+     "min": 0.130859375,
+     "max": 0.185546875
+    },
+    "rms_error_bins": {
+     "mean": 3.0054292728434766,
+     "min": 2.5417511950848395,
+     "max": 3.5334700438643427
+    },
+    "share_left": {
+     "mean": 0.5065104166666666,
+     "min": 0.5,
+     "max": 0.513671875
+    },
+    "ms_per_batch": {
+     "mean": 13.029769839098057,
+     "min": 12.994113145396113,
+     "max": 13.081678189337254
+    }
+   },
+   {
+    "forward_passes": 3,
+    "valid_rate": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "rms_error_bins": {
+     "mean": 4.444598714741036,
+     "min": 3.163957484459483,
+     "max": 5.805544455532514
+    },
+    "share_left": {
+     "mean": 0.4791666666666667,
+     "min": 0.47265625,
+     "max": 0.48828125
+    },
+    "ms_per_batch": {
+     "mean": 19.614029365281265,
+     "min": 19.589466974139214,
+     "max": 19.660559948533773
+    }
+   },
+   {
+    "forward_passes": 4,
+    "valid_rate": {
+     "mean": 0.2965494791666667,
+     "min": 0.2880859375,
+     "max": 0.306640625
+    },
+    "rms_error_bins": {
+     "mean": 2.477251290944484,
+     "min": 1.7328409016697117,
+     "max": 3.449714819064915
+    },
+    "share_left": {
+     "mean": 0.486328125,
+     "min": 0.474609375,
+     "max": 0.49609375
+    },
+    "ms_per_batch": {
+     "mean": 26.09960703800122,
+     "min": 26.05584403499961,
+     "max": 26.14077995531261
+    }
+   },
+   {
+    "forward_passes": 6,
+    "valid_rate": {
+     "mean": 0.3492838541666667,
+     "min": 0.341796875,
+     "max": 0.3603515625
+    },
+    "rms_error_bins": {
+     "mean": 2.055962705498081,
+     "min": 1.2149176614240662,
+     "max": 3.084231069506444
+    },
+    "share_left": {
+     "mean": 0.4788411458333333,
+     "min": 0.466796875,
+     "max": 0.4970703125
+    },
+    "ms_per_batch": {
+     "mean": 39.159936675180994,
+     "min": 39.1236471477896,
+     "max": 39.190412033349276
+    }
+   },
+   {
+    "forward_passes": 8,
+    "valid_rate": {
+     "mean": 0.3645833333333333,
+     "min": 0.3466796875,
+     "max": 0.3935546875
+    },
+    "rms_error_bins": {
+     "mean": 1.9412124334388985,
+     "min": 1.1803085327719576,
+     "max": 3.208241525348987
+    },
+    "share_left": {
+     "mean": 0.4970703125,
+     "min": 0.4765625,
+     "max": 0.51953125
+    },
+    "ms_per_batch": {
+     "mean": 52.16911636913816,
+     "min": 52.12495801970363,
+     "max": 52.206824999302626
+    }
+   },
+   {
+    "forward_passes": 12,
+    "valid_rate": {
+     "mean": 0.3564453125,
+     "min": 0.3369140625,
+     "max": 0.3828125
+    },
+    "rms_error_bins": {
+     "mean": 1.6860433932549288,
+     "min": 1.0180528925648178,
+     "max": 2.9304718450355565
+    },
+    "share_left": {
+     "mean": 0.5013020833333334,
+     "min": 0.494140625,
+     "max": 0.513671875
+    },
+    "ms_per_batch": {
+     "mean": 78.26824307752152,
+     "min": 78.18893319927156,
+     "max": 78.42269400134683
+    }
+   },
+   {
+    "forward_passes": 16,
+    "valid_rate": {
+     "mean": 0.3606770833333333,
+     "min": 0.3447265625,
+     "max": 0.37109375
+    },
+    "rms_error_bins": {
+     "mean": 1.5152807765942804,
+     "min": 0.9529879748864681,
+     "max": 2.531102785639883
+    },
+    "share_left": {
+     "mean": 0.494140625,
+     "min": 0.478515625,
+     "max": 0.513671875
+    },
+    "ms_per_batch": {
+     "mean": 104.53011305071414,
+     "min": 104.46852003224194,
+     "max": 104.6102640684694
+    }
+   },
+   {
+    "forward_passes": 24,
+    "valid_rate": {
+     "mean": 0.984375,
+     "min": 0.9794921875,
+     "max": 0.98828125
+    },
+    "rms_error_bins": {
+     "mean": 0.3081837813261122,
+     "min": 0.3070558172156177,
+     "max": 0.3093168866844406
+    },
+    "share_left": {
+     "mean": 0.5026041666666666,
+     "min": 0.4794921875,
+     "max": 0.5361328125
+    },
+    "ms_per_batch": {
+     "mean": 156.32828138768673,
+     "min": 156.19304007850587,
+     "max": 156.4720799215138
+    }
+   },
+   {
+    "forward_passes": 32,
+    "valid_rate": {
+     "mean": 0.9775390625,
+     "min": 0.9736328125,
+     "max": 0.984375
+    },
+    "rms_error_bins": {
+     "mean": 0.30978153955563337,
+     "min": 0.30910813963613304,
+     "max": 0.31027421147639844
+    },
+    "share_left": {
+     "mean": 0.5068359375,
+     "min": 0.4833984375,
+     "max": 0.5341796875
+    },
+    "ms_per_batch": {
+     "mean": 208.60681030899286,
+     "min": 208.4221290424466,
+     "max": 208.951850887388
+    }
+   }
+  ],
+  "random_order": [
+   {
+    "forward_passes": 1,
+    "valid_rate": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "rms_error_bins": {
+     "mean": 6.788083455126831,
+     "min": 6.76936729358248,
+     "max": 6.809542168434561
+    },
+    "share_left": {
+     "mean": 0.4967447916666667,
+     "min": 0.4853515625,
+     "max": 0.5166015625
+    },
+    "ms_per_batch": {
+     "mean": 6.569969312598308,
+     "min": 6.565779913216829,
+     "max": 6.573388120159507
+    }
+   },
+   {
+    "forward_passes": 2,
+    "valid_rate": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "rms_error_bins": {
+     "mean": 5.09783645840191,
+     "min": 4.357212178514997,
+     "max": 5.867370193683676
+    },
+    "share_left": {
+     "mean": 0.4934895833333333,
+     "min": 0.4716796875,
+     "max": 0.5087890625
+    },
+    "ms_per_batch": {
+     "mean": 13.058049914737543,
+     "min": 13.02211289294064,
+     "max": 13.09044798836112
+    }
+   },
+   {
+    "forward_passes": 3,
+    "valid_rate": {
+     "mean": 0.046549479166666664,
+     "min": 0.0458984375,
+     "max": 0.046875
+    },
+    "rms_error_bins": {
+     "mean": 3.6293867318681965,
+     "min": 2.8891339180543065,
+     "max": 4.585434562621131
+    },
+    "share_left": {
+     "mean": 0.4964192708333333,
+     "min": 0.4873046875,
+     "max": 0.50390625
+    },
+    "ms_per_batch": {
+     "mean": 19.558587732414406,
+     "min": 19.51125916093588,
+     "max": 19.60053900256753
+    }
+   },
+   {
+    "forward_passes": 4,
+    "valid_rate": {
+     "mean": 0.24381510416666666,
+     "min": 0.240234375,
+     "max": 0.24609375
+    },
+    "rms_error_bins": {
+     "mean": 2.3764831660262944,
+     "min": 1.8490831429102221,
+     "max": 3.076677039260624
+    },
+    "share_left": {
+     "mean": 0.4990234375,
+     "min": 0.4755859375,
+     "max": 0.521484375
+    },
+    "ms_per_batch": {
+     "mean": 26.15112764760852,
+     "min": 26.073976885527372,
+     "max": 26.26729104667902
+    }
+   },
+   {
+    "forward_passes": 6,
+    "valid_rate": {
+     "mean": 0.5104166666666666,
+     "min": 0.4951171875,
+     "max": 0.51953125
+    },
+    "rms_error_bins": {
+     "mean": 1.3668244060323518,
+     "min": 1.0936148008984936,
+     "max": 1.901134402346802
+    },
+    "share_left": {
+     "mean": 0.5022786458333334,
+     "min": 0.4970703125,
+     "max": 0.5048828125
+    },
+    "ms_per_batch": {
+     "mean": 39.077782072126865,
+     "min": 39.06427905894816,
+     "max": 39.094651117920876
+    }
+   },
+   {
+    "forward_passes": 8,
+    "valid_rate": {
+     "mean": 0.8483072916666666,
+     "min": 0.8359375,
+     "max": 0.8564453125
+    },
+    "rms_error_bins": {
+     "mean": 0.606575908066374,
+     "min": 0.542957918987133,
+     "max": 0.7163652587918432
+    },
+    "share_left": {
+     "mean": 0.5061848958333334,
+     "min": 0.5029296875,
+     "max": 0.5107421875
+    },
+    "ms_per_batch": {
+     "mean": 52.02613670068482,
+     "min": 52.000570110976696,
+     "max": 52.04615602269769
+    }
+   },
+   {
+    "forward_passes": 12,
+    "valid_rate": {
+     "mean": 0.9807942708333334,
+     "min": 0.9755859375,
+     "max": 0.9853515625
+    },
+    "rms_error_bins": {
+     "mean": 0.3377247589833397,
+     "min": 0.3298244576369718,
+     "max": 0.3449518018435004
+    },
+    "share_left": {
+     "mean": 0.5055338541666666,
+     "min": 0.5009765625,
+     "max": 0.5087890625
+    },
+    "ms_per_batch": {
+     "mean": 78.2336057163775,
+     "min": 77.9809569939971,
+     "max": 78.66192003712058
+    }
+   },
+   {
+    "forward_passes": 16,
+    "valid_rate": {
+     "mean": 0.9895833333333334,
+     "min": 0.9873046875,
+     "max": 0.9931640625
+    },
+    "rms_error_bins": {
+     "mean": 0.32601587442892926,
+     "min": 0.3222705054511412,
+     "max": 0.33202394362945925
+    },
+    "share_left": {
+     "mean": 0.50390625,
+     "min": 0.5,
+     "max": 0.5078125
+    },
+    "ms_per_batch": {
+     "mean": 104.28293437386553,
+     "min": 104.08501699566841,
+     "max": 104.45405007340014
+    }
+   },
+   {
+    "forward_passes": 24,
+    "valid_rate": {
+     "mean": 0.9889322916666666,
+     "min": 0.9853515625,
+     "max": 0.9912109375
+    },
+    "rms_error_bins": {
+     "mean": 0.3259314130128767,
+     "min": 0.3226442764134597,
+     "max": 0.33113306000306875
+    },
+    "share_left": {
+     "mean": 0.5042317708333334,
+     "min": 0.5,
+     "max": 0.5078125
+    },
+    "ms_per_batch": {
+     "mean": 155.985737995555,
+     "min": 155.64014110714197,
+     "max": 156.42733895219862
+    }
+   },
+   {
+    "forward_passes": 32,
+    "valid_rate": {
+     "mean": 0.9866536458333334,
+     "min": 0.9833984375,
+     "max": 0.9892578125
+    },
+    "rms_error_bins": {
+     "mean": 0.33043626092308975,
+     "min": 0.326116824892577,
+     "max": 0.3341455770944293
+    },
+    "share_left": {
+     "mean": 0.5042317708333334,
+     "min": 0.5,
+     "max": 0.5078125
+    },
+    "ms_per_batch": {
+     "mean": 208.01379446250698,
+     "min": 207.6457932125777,
+     "max": 208.71041505597532
+    }
+   }
+  ]
+ },
+ "per_seed": [
+  {
+   "seed": 0,
+   "autoregressive_train": {
+    "first_loss": 4.3712,
+    "last_loss": 0.2606,
+    "seconds": 102.0,
+    "parameters": 574272
+   },
+   "masked_diffusion_train": {
+    "first_loss": 4.253,
+    "last_loss": 0.6924,
+    "seconds": 100.5,
+    "parameters": 574272
+   },
+   "ar_sampled": {
+    "forward_passes": 32,
+    "valid_rate": 0.9814453125,
+    "rms_error_bins": 0.3349729377316225,
+    "max_error_bins_median": 0.6142355952932528,
+    "share_left": 0.50390625,
+    "batch_seconds": 0.23197082779370248,
+    "batch": 1024
+   },
+   "ar_greedy": {
+    "forward_passes": 32,
+    "valid_rate": 1.0,
+    "rms_error_bins": 0.3079073749882872,
+    "max_error_bins_median": 0.5109991405177834,
+    "share_left": 0.484375,
+    "batch_seconds": 0.23015673784539104,
+    "batch": 1024
+   },
+   "one_shot_greedy": {
+    "forward_passes": 1,
+    "valid_rate": 0.0,
+    "rms_error_bins": 6.744740947609946,
+    "max_error_bins_median": 17.31580318054708,
+    "share_left": 0.4443359375,
+    "batch_seconds": 0.0064605961088091135,
+    "batch": 1024
+   },
+   "confidence_order": [
+    {
+     "forward_passes": 1,
+     "valid_rate": 0.0,
+     "rms_error_bins": 6.809542168434561,
+     "max_error_bins_median": 16.758412354458038,
+     "share_left": 0.4853515625,
+     "batch_seconds": 0.006549268029630184,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 2,
+     "valid_rate": 0.185546875,
+     "rms_error_bins": 2.5417511950848395,
+     "max_error_bins_median": 3.9978716267500456,
+     "share_left": 0.513671875,
+     "batch_seconds": 0.012994113145396113,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 3,
+     "valid_rate": 0.0,
+     "rms_error_bins": 3.163957484459483,
+     "max_error_bins_median": 9.263963986287612,
+     "share_left": 0.48828125,
+     "batch_seconds": 0.019592061173170805,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 4,
+     "valid_rate": 0.2880859375,
+     "rms_error_bins": 1.7328409016697117,
+     "max_error_bins_median": 5.207071475751334,
+     "share_left": 0.474609375,
+     "batch_seconds": 0.02610219712369144,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 6,
+     "valid_rate": 0.3603515625,
+     "rms_error_bins": 1.2149176614240662,
+     "max_error_bins_median": 2.0368991956084166,
+     "share_left": 0.466796875,
+     "batch_seconds": 0.0391657508444041,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 8,
+     "valid_rate": 0.353515625,
+     "rms_error_bins": 1.1803085327719576,
+     "max_error_bins_median": 2.0692968292936103,
+     "share_left": 0.4765625,
+     "batch_seconds": 0.052206824999302626,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 12,
+     "valid_rate": 0.3369140625,
+     "rms_error_bins": 1.0180528925648178,
+     "max_error_bins_median": 4.7567335677606515,
+     "share_left": 0.49609375,
+     "batch_seconds": 0.07842269400134683,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 16,
+     "valid_rate": 0.3447265625,
+     "rms_error_bins": 0.9529879748864681,
+     "max_error_bins_median": 4.569079881260709,
+     "share_left": 0.490234375,
+     "batch_seconds": 0.1046102640684694,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 24,
+     "valid_rate": 0.9853515625,
+     "rms_error_bins": 0.3093168866844406,
+     "max_error_bins_median": 0.5067742108560802,
+     "share_left": 0.4794921875,
+     "batch_seconds": 0.1564720799215138,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 32,
+     "valid_rate": 0.9736328125,
+     "rms_error_bins": 0.31027421147639844,
+     "max_error_bins_median": 0.5023437857738102,
+     "share_left": 0.4833984375,
+     "batch_seconds": 0.208951850887388,
+     "batch": 1024
+    }
+   ],
+   "random_order": [
+    {
+     "forward_passes": 1,
+     "valid_rate": 0.0,
+     "rms_error_bins": 6.809542168434561,
+     "max_error_bins_median": 16.758412354458038,
+     "share_left": 0.4853515625,
+     "batch_seconds": 0.006573388120159507,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 2,
+     "valid_rate": 0.0,
+     "rms_error_bins": 4.357212178514997,
+     "max_error_bins_median": 15.46519827478962,
+     "share_left": 0.5087890625,
+     "batch_seconds": 0.01302211289294064,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 3,
+     "valid_rate": 0.046875,
+     "rms_error_bins": 2.8891339180543065,
+     "max_error_bins_median": 13.077565211465707,
+     "share_left": 0.50390625,
+     "batch_seconds": 0.01951125916093588,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 4,
+     "valid_rate": 0.240234375,
+     "rms_error_bins": 1.8490831429102221,
+     "max_error_bins_median": 6.472765500230217,
+     "share_left": 0.521484375,
+     "batch_seconds": 0.02626729104667902,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 6,
+     "valid_rate": 0.5166015625,
+     "rms_error_bins": 1.0936148008984936,
+     "max_error_bins_median": 0.9341829253899028,
+     "share_left": 0.5048828125,
+     "batch_seconds": 0.03906427905894816,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 8,
+     "valid_rate": 0.8525390625,
+     "rms_error_bins": 0.542957918987133,
+     "max_error_bins_median": 0.5886038644858862,
+     "share_left": 0.5107421875,
+     "batch_seconds": 0.052000570110976696,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 12,
+     "valid_rate": 0.9853515625,
+     "rms_error_bins": 0.3298244576369718,
+     "max_error_bins_median": 0.5544955051957441,
+     "share_left": 0.5087890625,
+     "batch_seconds": 0.07866192003712058,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 16,
+     "valid_rate": 0.9931640625,
+     "rms_error_bins": 0.3222705054511412,
+     "max_error_bins_median": 0.5492469855930793,
+     "share_left": 0.5078125,
+     "batch_seconds": 0.10445405007340014,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 24,
+     "valid_rate": 0.9912109375,
+     "rms_error_bins": 0.3226442764134597,
+     "max_error_bins_median": 0.5603786847488794,
+     "share_left": 0.5078125,
+     "batch_seconds": 0.15642733895219862,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 32,
+     "valid_rate": 0.9892578125,
+     "rms_error_bins": 0.331046380782263,
+     "max_error_bins_median": 0.5723816329427471,
+     "share_left": 0.5078125,
+     "batch_seconds": 0.20871041505597532,
+     "batch": 1024
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "autoregressive_train": {
+    "first_loss": 4.4449,
+    "last_loss": 0.2648,
+    "seconds": 96.8,
+    "parameters": 574272
+   },
+   "masked_diffusion_train": {
+    "first_loss": 4.2962,
+    "last_loss": 0.7096,
+    "seconds": 100.5,
+    "parameters": 574272
+   },
+   "ar_sampled": {
+    "forward_passes": 32,
+    "valid_rate": 0.98046875,
+    "rms_error_bins": 0.35625965416390193,
+    "max_error_bins_median": 0.6308032448999872,
+    "share_left": 0.5009765625,
+    "batch_seconds": 0.23179932101629674,
+    "batch": 1024
+   },
+   "ar_greedy": {
+    "forward_passes": 32,
+    "valid_rate": 1.0,
+    "rms_error_bins": 0.3092862146619888,
+    "max_error_bins_median": 0.5161977002652414,
+    "share_left": 0.568359375,
+    "batch_seconds": 0.23001129599288106,
+    "batch": 1024
+   },
+   "one_shot_greedy": {
+    "forward_passes": 1,
+    "valid_rate": 0.0,
+    "rms_error_bins": 5.985249513512885,
+    "max_error_bins_median": 16.434399529990785,
+    "share_left": 0.439453125,
+    "batch_seconds": 0.0065347489435225725,
+    "batch": 1024
+   },
+   "confidence_order": [
+    {
+     "forward_passes": 1,
+     "valid_rate": 0.0,
+     "rms_error_bins": 6.785340903363451,
+     "max_error_bins_median": 16.71809720324344,
+     "share_left": 0.48828125,
+     "batch_seconds": 0.006626561051234603,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 2,
+     "valid_rate": 0.171875,
+     "rms_error_bins": 2.941066579581247,
+     "max_error_bins_median": 3.957959088908545,
+     "share_left": 0.505859375,
+     "batch_seconds": 0.013081678189337254,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 3,
+     "valid_rate": 0.0,
+     "rms_error_bins": 4.36429420423111,
+     "max_error_bins_median": 12.96447487571135,
+     "share_left": 0.47265625,
+     "batch_seconds": 0.019589466974139214,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 4,
+     "valid_rate": 0.306640625,
+     "rms_error_bins": 2.249198152098826,
+     "max_error_bins_median": 2.6985901459052504,
+     "share_left": 0.49609375,
+     "batch_seconds": 0.02605584403499961,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 6,
+     "valid_rate": 0.345703125,
+     "rms_error_bins": 1.8687393855637326,
+     "max_error_bins_median": 3.1655781798120923,
+     "share_left": 0.4970703125,
+     "batch_seconds": 0.039190412033349276,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 8,
+     "valid_rate": 0.3935546875,
+     "rms_error_bins": 1.435087242195751,
+     "max_error_bins_median": 2.1730374122173632,
+     "share_left": 0.4951171875,
+     "batch_seconds": 0.05212495801970363,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 12,
+     "valid_rate": 0.3828125,
+     "rms_error_bins": 1.1096054421644115,
+     "max_error_bins_median": 1.9223048738167758,
+     "share_left": 0.513671875,
+     "batch_seconds": 0.07819310203194618,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 16,
+     "valid_rate": 0.37109375,
+     "rms_error_bins": 1.0617515692564898,
+     "max_error_bins_median": 5.1938037386386195,
+     "share_left": 0.513671875,
+     "batch_seconds": 0.10446852003224194,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 24,
+     "valid_rate": 0.9794921875,
+     "rms_error_bins": 0.3070558172156177,
+     "max_error_bins_median": 0.5059605229788504,
+     "share_left": 0.4921875,
+     "batch_seconds": 0.15619304007850587,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 32,
+     "valid_rate": 0.974609375,
+     "rms_error_bins": 0.30910813963613304,
+     "max_error_bins_median": 0.5061757346615927,
+     "share_left": 0.5029296875,
+     "batch_seconds": 0.20844645099714398,
+     "batch": 1024
+    }
+   ],
+   "random_order": [
+    {
+     "forward_passes": 1,
+     "valid_rate": 0.0,
+     "rms_error_bins": 6.785340903363451,
+     "max_error_bins_median": 16.71809720324344,
+     "share_left": 0.48828125,
+     "batch_seconds": 0.006565779913216829,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 2,
+     "valid_rate": 0.0,
+     "rms_error_bins": 5.0689270030070555,
+     "max_error_bins_median": 14.827256259274254,
+     "share_left": 0.5,
+     "batch_seconds": 0.01309044798836112,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 3,
+     "valid_rate": 0.0458984375,
+     "rms_error_bins": 3.413591714929152,
+     "max_error_bins_median": 12.595995630836065,
+     "share_left": 0.4873046875,
+     "batch_seconds": 0.019563965033739805,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 4,
+     "valid_rate": 0.2451171875,
+     "rms_error_bins": 2.2036893159080364,
+     "max_error_bins_median": 7.86416031640862,
+     "share_left": 0.4755859375,
+     "batch_seconds": 0.026112115010619164,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 6,
+     "valid_rate": 0.4951171875,
+     "rms_error_bins": 1.1057240148517593,
+     "max_error_bins_median": 1.0118006133750659,
+     "share_left": 0.4970703125,
+     "batch_seconds": 0.039094651117920876,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 8,
+     "valid_rate": 0.8359375,
+     "rms_error_bins": 0.5604045464201457,
+     "max_error_bins_median": 0.601264472167454,
+     "share_left": 0.5029296875,
+     "batch_seconds": 0.05204615602269769,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 12,
+     "valid_rate": 0.9755859375,
+     "rms_error_bins": 0.338398017469547,
+     "max_error_bins_median": 0.5544458482129948,
+     "share_left": 0.5009765625,
+     "batch_seconds": 0.0779809569939971,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 16,
+     "valid_rate": 0.9873046875,
+     "rms_error_bins": 0.3237531742061873,
+     "max_error_bins_median": 0.5527501083708195,
+     "share_left": 0.5,
+     "batch_seconds": 0.10430973605252802,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 24,
+     "valid_rate": 0.9853515625,
+     "rms_error_bins": 0.3240169026221016,
+     "max_error_bins_median": 0.5598194486507302,
+     "share_left": 0.5,
+     "batch_seconds": 0.15588973392732441,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 32,
+     "valid_rate": 0.9833984375,
+     "rms_error_bins": 0.326116824892577,
+     "max_error_bins_median": 0.5707194395651385,
+     "share_left": 0.5,
+     "batch_seconds": 0.2076851751189679,
+     "batch": 1024
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "autoregressive_train": {
+    "first_loss": 4.3272,
+    "last_loss": 0.2658,
+    "seconds": 96.7,
+    "parameters": 574272
+   },
+   "masked_diffusion_train": {
+    "first_loss": 4.2613,
+    "last_loss": 0.7681,
+    "seconds": 100.6,
+    "parameters": 574272
+   },
+   "ar_sampled": {
+    "forward_passes": 32,
+    "valid_rate": 0.9833984375,
+    "rms_error_bins": 0.34532852338564374,
+    "max_error_bins_median": 0.6172230935480778,
+    "share_left": 0.4833984375,
+    "batch_seconds": 0.23215147014707327,
+    "batch": 1024
+   },
+   "ar_greedy": {
+    "forward_passes": 32,
+    "valid_rate": 1.0,
+    "rms_error_bins": 0.3080076461317609,
+    "max_error_bins_median": 0.5160907756681272,
+    "share_left": 0.4833984375,
+    "batch_seconds": 0.22981396387331188,
+    "batch": 1024
+   },
+   "one_shot_greedy": {
+    "forward_passes": 1,
+    "valid_rate": 0.0,
+    "rms_error_bins": 6.546222584895277,
+    "max_error_bins_median": 16.88434927135431,
+    "share_left": 0.458984375,
+    "batch_seconds": 0.006583241047337651,
+    "batch": 1024
+   },
+   "confidence_order": [
+    {
+     "forward_passes": 1,
+     "valid_rate": 0.0,
+     "rms_error_bins": 6.76936729358248,
+     "max_error_bins_median": 16.65089667877706,
+     "share_left": 0.5166015625,
+     "batch_seconds": 0.006588270887732506,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 2,
+     "valid_rate": 0.130859375,
+     "rms_error_bins": 3.5334700438643427,
+     "max_error_bins_median": 10.759774405740647,
+     "share_left": 0.5,
+     "batch_seconds": 0.013013518182560802,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 3,
+     "valid_rate": 0.0,
+     "rms_error_bins": 5.805544455532514,
+     "max_error_bins_median": 14.339304982283188,
+     "share_left": 0.4765625,
+     "batch_seconds": 0.019660559948533773,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 4,
+     "valid_rate": 0.294921875,
+     "rms_error_bins": 3.449714819064915,
+     "max_error_bins_median": 10.003309583788916,
+     "share_left": 0.48828125,
+     "batch_seconds": 0.02614077995531261,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 6,
+     "valid_rate": 0.341796875,
+     "rms_error_bins": 3.084231069506444,
+     "max_error_bins_median": 2.0945699831670135,
+     "share_left": 0.47265625,
+     "batch_seconds": 0.0391236471477896,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 8,
+     "valid_rate": 0.3466796875,
+     "rms_error_bins": 3.208241525348987,
+     "max_error_bins_median": 7.3843395111169405,
+     "share_left": 0.51953125,
+     "batch_seconds": 0.05217556608840823,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 12,
+     "valid_rate": 0.349609375,
+     "rms_error_bins": 2.9304718450355565,
+     "max_error_bins_median": 6.012711680531794,
+     "share_left": 0.494140625,
+     "batch_seconds": 0.07818893319927156,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 16,
+     "valid_rate": 0.3662109375,
+     "rms_error_bins": 2.531102785639883,
+     "max_error_bins_median": 1.8838786893333086,
+     "share_left": 0.478515625,
+     "batch_seconds": 0.10451155505143106,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 24,
+     "valid_rate": 0.98828125,
+     "rms_error_bins": 0.30817864007827833,
+     "max_error_bins_median": 0.5,
+     "share_left": 0.5361328125,
+     "batch_seconds": 0.15631972416304052,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 32,
+     "valid_rate": 0.984375,
+     "rms_error_bins": 0.3099622675543687,
+     "max_error_bins_median": 0.5,
+     "share_left": 0.5341796875,
+     "batch_seconds": 0.2084221290424466,
+     "batch": 1024
+    }
+   ],
+   "random_order": [
+    {
+     "forward_passes": 1,
+     "valid_rate": 0.0,
+     "rms_error_bins": 6.76936729358248,
+     "max_error_bins_median": 16.65089667877706,
+     "share_left": 0.5166015625,
+     "batch_seconds": 0.006570739904418588,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 2,
+     "valid_rate": 0.0,
+     "rms_error_bins": 5.867370193683676,
+     "max_error_bins_median": 15.056300905897592,
+     "share_left": 0.4716796875,
+     "batch_seconds": 0.013061588862910867,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 3,
+     "valid_rate": 0.046875,
+     "rms_error_bins": 4.585434562621131,
+     "max_error_bins_median": 13.663022836347935,
+     "share_left": 0.498046875,
+     "batch_seconds": 0.01960053900256753,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 4,
+     "valid_rate": 0.24609375,
+     "rms_error_bins": 3.076677039260624,
+     "max_error_bins_median": 7.322153835810737,
+     "share_left": 0.5,
+     "batch_seconds": 0.026073976885527372,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 6,
+     "valid_rate": 0.51953125,
+     "rms_error_bins": 1.901134402346802,
+     "max_error_bins_median": 0.914112789199796,
+     "share_left": 0.5048828125,
+     "batch_seconds": 0.03907441603951156,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 8,
+     "valid_rate": 0.8564453125,
+     "rms_error_bins": 0.7163652587918432,
+     "max_error_bins_median": 0.5935581973407418,
+     "share_left": 0.5048828125,
+     "batch_seconds": 0.052031683968380094,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 12,
+     "valid_rate": 0.9814453125,
+     "rms_error_bins": 0.3449518018435004,
+     "max_error_bins_median": 0.5556619536629741,
+     "share_left": 0.5068359375,
+     "batch_seconds": 0.07805794011801481,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 16,
+     "valid_rate": 0.98828125,
+     "rms_error_bins": 0.33202394362945925,
+     "max_error_bins_median": 0.5513038911878221,
+     "share_left": 0.50390625,
+     "batch_seconds": 0.10408501699566841,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 24,
+     "valid_rate": 0.990234375,
+     "rms_error_bins": 0.33113306000306875,
+     "max_error_bins_median": 0.5602986783022561,
+     "share_left": 0.5048828125,
+     "batch_seconds": 0.15564014110714197,
+     "batch": 1024
+    },
+    {
+     "forward_passes": 32,
+     "valid_rate": 0.9873046875,
+     "rms_error_bins": 0.3341455770944293,
+     "max_error_bins_median": 0.5725168898362902,
+     "share_left": 0.5048828125,
+     "batch_seconds": 0.2076457932125777,
+     "batch": 1024
+    }
+   ]
+  }
+ ]
+}

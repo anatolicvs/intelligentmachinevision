@@ -1,0 +1,74 @@
+[
+  {
+    "file": "01_rebot_b601_dm_hero.jpg",
+    "source_url": "https://media-cdn.seeedstudio.com/cdn-cgi/image/format=auto%2Cwidth=1920%2Cquality=85/media/catalog/product/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_3.jpg",
+    "bytes": 88730,
+    "sha256_12": "0d1b23261071"
+  },
+  {
+    "file": "02_rebot_b601_dm_angle.jpg",
+    "source_url": "https://media-cdn.seeedstudio.com/cdn-cgi/image/format=auto%2Cwidth=1920%2Cquality=85/media/catalog/product/i/m/img_v3_0210p_aea42523-221d-4fb4-8730-9cb074a081ag_1.jpg",
+    "bytes": 161326,
+    "sha256_12": "87dbdd742fef"
+  },
+  {
+    "file": "03_rebot_b601_dm_features_1.png",
+    "source_url": "https://media-cdn.seeedstudio.com/cdn-cgi/image/format=auto%2Cwidth=1920%2Cquality=85/media/catalog/product/_/2/_2-5783_fcf0738a-567b-4c2d-89bd-ac0dd95eeb86.png",
+    "bytes": 116562,
+    "sha256_12": "d10039c0f779"
+  },
+  {
+    "file": "04_rebot_b601_dm_features_2.png",
+    "source_url": "https://media-cdn.seeedstudio.com/cdn-cgi/image/format=auto%2Cwidth=1920%2Cquality=85/media/catalog/product/_/3/_3-5783_e778b7d4-7a79-4a54-8a24-e7d1ea0aaebf.png",
+    "bytes": 145692,
+    "sha256_12": "a93b3966688d"
+  },
+  {
+    "file": "05_rebot_b601_dm_features_3.png",
+    "source_url": "https://media-cdn.seeedstudio.com/cdn-cgi/image/format=auto%2Cwidth=1920%2Cquality=85/media/catalog/product/_/4/_45783_6d21a680-2171-474a-9ce8-1d1f64fc99e6.png",
+    "bytes": 243719,
+    "sha256_12": "4f60c5eaf5e5"
+  },
+  {
+    "file": "06_rebot_b601_dm_features_4.png",
+    "source_url": "https://media-cdn.seeedstudio.com/cdn-cgi/image/format=auto%2Cwidth=1920%2Cquality=85/media/catalog/product/_/5/_5-5783_8e9bd9c0-a692-4c63-8259-8736894176f6.png",
+    "bytes": 355631,
+    "sha256_12": "b6c0bad883ba"
+  },
+  {
+    "file": "07_rebot_b601_dm_features_5.png",
+    "source_url": "https://media-cdn.seeedstudio.com/cdn-cgi/image/format=auto%2Cwidth=1920%2Cquality=85/media/catalog/product/_/6/_6-5783_e3eee36c-4c3e-45c2-a3e5-47c603e5ca04.png",
+    "bytes": 335384,
+    "sha256_12": "ca8b8334c7b5"
+  },
+  {
+    "file": "08_rebot_b601_dm_hardware_overview.png",
+    "source_url": "https://media-cdn.seeedstudio.com/media/wysiwyg/111-photo/hard-5783_056f7190-8fa9-4164-9794-c4a86c36a0bf.png",
+    "bytes": 149466,
+    "sha256_12": "c257cdafa84f"
+  },
+  {
+    "file": "09_rebot_b601_dm_hardware_specs.png",
+    "source_url": "https://media-cdn.seeedstudio.com/media/wysiwyg/111-photo/hard.2-5783_dc9f98af-100a-4336-9f1f-a4c63a826bf3.png",
+    "bytes": 74094,
+    "sha256_12": "b1c0128bd1c7"
+  },
+  {
+    "file": "10_sensecraft_robotics_dm.png",
+    "source_url": "https://media-cdn.seeedstudio.com/media/wysiwyg/sensecraft_robotics_dm.png",
+    "bytes": 59089,
+    "sha256_12": "077dd6e80d74"
+  },
+  {
+    "file": "11_rebot_dm_wiki_banner.png",
+    "source_url": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png",
+    "bytes": 1292257,
+    "sha256_12": "256897404f73"
+  },
+  {
+    "file": "12_follower_wiring_overview_dm.png",
+    "source_url": "https://files.seeedstudio.com/wiki/sensecraft-robotics/guide-assets/rebot-arm-102-b601-dm/02-2-follower-wiring-overview-dm-en.png",
+    "bytes": 1729899,
+    "sha256_12": "f8478621a76d"
+  }
+]

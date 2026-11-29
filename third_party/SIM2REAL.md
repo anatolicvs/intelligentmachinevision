@@ -562,7 +562,7 @@ One control step, 10 times each second. Source: `PICK/so101/deploy/run.py`, `dep
 
 | Item | Value | Source |
 |---|---|---|
-| Policy file | `model_N.pt`. No ONNX export exists. | `deploy/run.py:215-227` |
+| Policy file | `model_N.pt`. No ONNX export exists for the SO-101 task. The pattern for one: [`integrations/exploy/`](../integrations/exploy/README.md) exports a whole control step of the Digit V3 policy and verifies it. No exploy adapter exists for the `reaf` environment of the SO-101 task. | `deploy/run.py:215-227`, [`_digests/exploy.md`](_digests/exploy.md) |
 | Start | Smooth move to the hover pose in 2.0 s | `deploy/env.py:114-127` |
 | Target point | `--target_pos`, default `[0.25, 0.0, 0.15]` m in the arm base frame | `deploy/run.py:64-76` |
 | Episode | 20 s | `deploy/run.py:64-76` |
@@ -664,6 +664,7 @@ Tested here: ACT on the public PushT data, Slurm job 25766181, 70,000 steps. No 
 | Missing piece in our pipeline | Repository that has it | Copy from |
 |---|---|---|
 | Portable policy file with its own description | `mjlab-agility` | `mjlab-agility/src/mjlab/rl/exporter_utils.py:22-82`: ONNX file with joint names, gains, default pose, action scale in the metadata. |
+| Observation and action code inside the policy file | `exploy` | `integrations/exploy/export_trained_policy.py`: one ONNX file from robot state to joint targets. `verify_onnx.py`: 1,000 stored states prove that the file equals the PyTorch policy (Slurm 26014560). |
 | Proof that an exported policy equals the original | `xmimic` | `xmimic/xmimic/runtime.py:55-70`: one stored observation and action pair inside each checkpoint. |
 | Safety latch on the real robot | `ml-halo` | `ml-halo/tracker/deploy/g1/deploy_real.py:86-107`: stale or non-finite state switches to damping. |
 | One config for simulated and real backend | `ml-halo` | `ml-halo/tracker/deploy/g1/configs/g1_v2.yaml` and `utils/backends/mujoco_backend.py:185-216`. |
@@ -671,25 +672,29 @@ Tested here: ACT on the public PushT data, Slurm job 25766181, 70,000 steps. No 
 | Larger, re-drawn action delay | `ml-halo` | 15 to 40 ms, new for each step: `motion_tracking_scene_postrl_cfg.py:136-140`. |
 | Check that a converted model equals the MuJoCo model | `isaaclab-microduck` | `scripts/dump_mjcf_reference.py`, `scripts/check_asset_parity.py:105`. |
 | Motion quality numbers | `RoboLab` | `RoboLab/robolab/core/metrics/trajectory_metrics.py`: jerk, path length, smoothness. Plain NumPy. |
+| Error bar on a success rate | ours (lesson A of [`iclr26_vla.md`](_digests/iclr26_vla.md)) | `vla/vla_lab/benchmark_stats.py`: `wilson_interval`, `difference_interval`. Section 17: 99 of 100 is 94.6 to 99.8 %; 87 of 100 is 79.0 to 92.2 %. |
 | Query over many recorded episodes | `trossen-oss` | `src/trossen_oss/preprocessing.py:304` (MCAP to RRD), `query.py:50-112`. |
 | Rerun log of a real run | `physical-ai-studio` | `RerunCallback`: joints, actions, loop time, stale observations. |
 
-How five simulation repositories handle the gap. This table tells you what is normal and what we lack:
+How six simulation repositories handle the gap. This table tells you what is normal and what we lack:
 
-| Mechanism | Our SO-101 task | mjlab-agility | xsoma | xmimic | microduck | ml-halo |
-|---|---|---|---|---|---|---|
-| Friction randomized | yes | yes | yes | yes | yes | yes |
-| Motor gains randomized | yes | no | yes | no | no | yes |
-| Mass randomized | no | no | yes | no | yes | yes |
-| Armature or joint friction randomized | no | no | no | no | yes | yes |
-| Encoder offset randomized | yes (vision) | yes | no | yes | no | yes |
-| Observation noise | yes | yes | yes | yes | yes | yes |
-| Critic sees more than the actor | yes | yes | yes | yes | yes | yes |
-| Action delay in training | yes, 0 to 4 ms | no | yes | no | no | yes, 5 to 40 ms |
-| Model identified from the real robot | yes, upstream arm | no | no | no | no | yes |
-| ONNX export | no | yes | no | no | yes | yes |
-| Sim-to-sim script for the policy | yes | no | no | yes | no | yes |
-| Real robot code with safety logic | code yes, safety thin | no | no | no | no | yes |
+| Mechanism | Our SO-101 task | mjlab-agility | xsoma | xmimic | microduck | ml-halo | RP1 (`robolab`) |
+|---|---|---|---|---|---|---|---|
+| Friction randomized | yes | yes | yes | yes | yes | yes | yes |
+| Motor gains randomized | yes | no | yes | no | no | yes | yes |
+| Mass randomized | no | no | yes | no | yes | yes | yes |
+| Armature or joint friction randomized | no | no | no | no | yes | yes | yes |
+| Encoder offset randomized | yes (vision) | yes | no | yes | no | yes | yes |
+| Observation noise | yes | yes | yes | yes | yes | yes | yes |
+| Critic sees more than the actor | yes | yes | yes | yes | yes | yes | yes |
+| Action delay in training | yes, 0 to 4 ms | no | yes | no | no | yes, 5 to 40 ms | yes, 0 to 10 ms |
+| Model identified from the real robot | yes, upstream arm | no | no | no | no | yes | partly: motor limits from test reports |
+| ONNX export | no | yes | no | no | yes | yes | yes |
+| Sim-to-sim script for the policy | yes | no | no | yes | no | yes | no; ours is `integrations/rp1/eval_policy.py` |
+| Real robot code with safety logic | code yes, safety thin | no | no | no | no | yes | yes, not run by us |
+
+`mjlab-agility` has two ONNX files now: the policy-only file of mjlab and the whole-step file of `integrations/exploy/`.
+The RP1 column comes from the `robolab` training code and the `roboparty_inference` deploy code. Section "Sim-to-real row for RP1" of [`_digests/rp1.md`](_digests/rp1.md) gives the file and line of each cell.
 
 **No direct role. Know why, then do not spend time there for this pipeline:**
 
@@ -701,7 +706,7 @@ How five simulation repositories handle the gap. This table tells you what is no
 | `VABAR` | Its solver is MuJoCo Warp too, thus no second physics. No SO-101 model. |
 | `RoboLab` | Needs Isaac Sim. Use its metric file and its list of perturbations only. |
 | `isaaclab-microduck`, `xsoma`, `xmimic`, `ml-halo`, `mjlab-agility` | Legged robots. They give patterns (table above), not SO-101 code. |
-| `ros2srrc`, `ros_k8s` | No SO-101. They need `sudo` or Docker. The ROS 2 lab in `ROOT/integrations/ros2/` replaces them for learning. |
+| `ros2srrc`, `ros_k8s` | No SO-101. `ros_k8s` needs Kubernetes. `ros2srrc` (branch `jazzy`) builds and runs here in its own pixi workspace: `ROOT/integrations/ros2srrc/`, Slurm 26016948. It shows one sim-to-real form: the same `/Move` request, a different hardware plugin. It has no learned policy. The ROS 2 lab in `ROOT/integrations/ros2/` stays the SO-101 path. The SO-101 behind `/Move` is open work. |
 | `lerobot-rerun-train-viz` | An old LeRobot fork, dataset format v1.5. A logging pattern only. |
 | `survey-physics-embedded-robot-learning`, `awesome-robotics-projects` | Reading lists. |
 
@@ -750,6 +755,7 @@ How five simulation repositories handle the gap. This table tells you what is no
 | Sim-to-sim, vision | `seed0_25764967/sim2sim_cpp.json` | 87 of 100, on 2026-11-13. The run took 380 s. |
 | Policy server | `integrations/robodojo/`, login node | 5 of 5, state policy. |
 | ROS 2 lab | `pixi run -e ros ros-smoke` | Passed. Joint error 0.0004 rad. See `_digests/ros2.md`. |
+| Whole-step ONNX export (Digit V3, not SO-101) | Slurm 26014560, `slurms/exploy_export.sh` | Parity on 1,000 states: 7.63e-6. Rollout return equal within 0.29 % for each of 5 seeds. 0.040 ms for each call on one CPU thread. |
 | Line numbers of `PICK/so101/task.py`, `SO101/sim/constant.py`, `SO101/sim/scene.py`, `SO101/real/device.py` | Read again on 2026-11-13 | They agree with this document. |
 | Line numbers of the other repositories | One code reading on 2026-11-13 | Not checked a second time. |
 
@@ -764,7 +770,9 @@ How five simulation repositories handle the gap. This table tells you what is no
 | # | Work | Why first |
 |---|---|---|
 | 1 | Compare one camera frame of each simulator at the same pose, at 16 x 16. | The vision policy loses 8 points in the second simulator. The state policy loses none. |
-| 2 | Add a stale-data and non-finite check to the real loop, after the `ml-halo` pattern. | The real loop has no such protection. |
-| 3 | Store one observation and action pair with each checkpoint, after the `xmimic` pattern. | It proves that server, export and deploy run the same network. |
-| 4 | On the real arm: calibrate, record the SysID motion, compare the fitted values with the DR ranges. | It tells if the upstream motor values fit your arm. |
-| 5 | Write the MCAP to LeRobot v3 converter. | It opens the imitation path. |
+| 2 | Add a stale-data and non-finite check to the real loop, after the `ml-halo` pattern. | Implemented & verified in [`hardware/rebot_b601_dm/deploy_bridge.py`](../hardware/rebot_b601_dm/deploy_bridge.py) (`B601SafetySupervisor` latches damped gravity hold on stale frames / NaNs). |
+| 3 | Store one observation and action pair with each checkpoint, after the `xmimic` pattern. | It proves that server, export and deploy run the same network. Done for the Digit V3 export: `parity_dataset.npz` holds 1,000 pairs and `integrations/exploy/tests/test_exported_artifact.py` replays them. Open for the SO-101 checkpoints. |
+| 4 | On the real arm: calibrate, record the SysID motion, compare the fitted values with the DR ranges. | Ready for both `SO-101` and the incoming **Seeed `reBot-Arm B601-DM`** ([`hardware/rebot_b601_dm/README.md`](../hardware/rebot_b601_dm/README.md)). |
+| 5 | Write the MCAP to LeRobot v3 converter. | Covered for HDF5 v2 -> LeRobot v2.1 + `hold_tail` in [`vla/tutorials/04_groot_dataset_and_tail_padding.py`](../vla/tutorials/04_groot_dataset_and_tail_padding.py). |
+| 6 | Upgrade from 5-DoF `SO-101` (`350 mm`, `~0.2 kg`) to 6-DoF **Seeed `reBot-Arm B601-DM`** (`600 mm` nominal / `767 mm` w/ gripper, `1.5 kg` payload, Damiao MIT CAN-FD). | Full URDF/MuJoCo twin, 3D Nvblox ESDF collision-free planner, and RoboDojo/LeRobot deployment bridge ready in [`hardware/rebot_b601_dm/`](../hardware/rebot_b601_dm/) & [`perception/nvblox_lab.py`](../perception/nvblox_lab.py). |
+| 7 | Write an `ExportableEnvironment` adapter for the `reaf` SO-101 task, then export `seed0_25764966` with exploy. | It removes the hand-written observation and action code from the deploy loop. |

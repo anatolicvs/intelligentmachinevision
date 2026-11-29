@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en" data-vocab="plain">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bispectrum: Selective G-Bispectra Made Practical</title>
+    <meta
+      name="description"
+      content="bispectrum is a PyTorch library that computes selective G-bispectra, features invariant to a chosen symmetry, for seven group actions. In the six benchmarked configurations, each module runs under a millisecond at batch 16 on an H100."
+    />
+    <!-- Link previews need absolute URLs: build with SITE_URL set (see vite.config.ts). -->
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="bispectrum: Selective G-Bispectra Made Practical (NeurIPS 2026)"
+    />
+    <meta
+      property="og:description"
+      content="bispectrum is a PyTorch library that computes selective G-bispectra, features invariant to a chosen symmetry, for seven group actions. In the six benchmarked configurations, each module runs under a millisecond at batch 16 on an H100."
+    />
+    <meta property="og:image" content="https://johmathe.github.io/bispectrum/card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="bispectrum, NeurIPS 2026: fast, exact symmetry invariants for PyTorch. The Earth beside the 638 numbers of its augmented selective spherical bispectrum."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="./assets/post-CA7m6wun.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/main-DAQUFlTd.js">
+    <link rel="modulepreload" crossorigin href="./assets/colormap-0hiF2VZg.js">
+    <link rel="modulepreload" crossorigin href="./assets/canvas-BsWoa91P.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-CUByTrf2.css">
+    <link rel="stylesheet" crossorigin href="./assets/post-DVL4vd4-.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="l-body">
+        <p class="venue">NeurIPS 2026</p>
+        <h1>
+          <img
+            class="wordmark-title"
+            data-brand="wordmark"
+            alt="bispectrum"
+            width="197"
+            height="32"
+          />: Selective \(G\)-Bispectra Made Practical
+        </h1>
+        <p class="dek">Fast, exact symmetry invariants for PyTorch.</p>
+        <p class="byline">
+          Johan Mathe, Adele Lantow, Simon Mataigne and Nina Miolane ·
+          <a href="https://arxiv.org/abs/2605.07270">Paper</a> ·
+          <a href="https://github.com/geometric-intelligence/bispectrum">Code</a>
+        </p>
+        <p class="lede">
+          We built <code>bispectrum</code>, a PyTorch library that turns signals into features with
+          built-in invariance to a chosen symmetry. It uses the \(G\)-bispectrum to capture
+          relationships across frequencies that survive transformations such as rotations or
+          translations. A selective algorithm and GPU optimizations keep it cheap, and the result
+          trades a little accuracy for a lot of speed while keeping completeness guarantees. On
+          rotated Spherical MNIST our model reaches
+          <span data-check="smnist.ours.acc">95.8%</span>, 0.3 points behind a spherical CNN and an
+          e3nn tensor-product network, with <span data-check="smnist.vsS2">4</span> and
+          <span data-check="smnist.vsTp">364</span> times lower latency on a modern GPU. Its
+          features are provably complete for generic signals on the library's finite groups and on
+          the disk, and conjectured complete on the sphere.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <figure class="l-body widget-figure" id="demo">
+        <div
+          data-figure="classify"
+          data-start="power"
+          data-models="cnn power mlp"
+          data-picker="panel"
+          data-loading="Loading the classifiers…"
+        ></div>
+        <figcaption>
+          Rotating the input breaks a standard CNN trained on upright digits. Naive invariants like
+          the power spectrum stay constant across poses, but throw away enough shape to misread
+          this 2 as a <span data-check="two.power">3</span>. The bispectrum stays invariant and
+          keeps the shape, reading a 2 at every angle.
+        </figcaption>
+      </figure>
+
+      <nav class="l-body toc" aria-label="Contents">
+        <span class="toc-kicker">Contents</span>
+        <ol>
+          <li><a href="#invariance">Invariance in classifiers</a></li>
+          <li>
+            <a href="#preserves">The bispectrum and what it preserves</a>
+            <ol>
+              <li><a href="#want">Invariant and complete</a></li>
+              <li><a href="#shift">Shifting a periodic signal</a></li>
+            </ol>
+          </li>
+          <li>
+            <a href="#general">Generalizing the bispectrum to more symmetries</a>
+            <ol>
+              <li><a href="#group-fourier">The Fourier transform on a group</a></li>
+              <li><a href="#g-bispectrum">The \(G\)-bispectrum</a></li>
+              <li><a href="#sphere">The sphere</a></li>
+              <li><a href="#earth">Reconstructing a signal on the sphere</a></li>
+            </ol>
+          </li>
+          <li>
+            <a href="#selective">How selective bispectra reduce complexity</a>
+            <ol>
+              <li><a href="#cost">The cost of the full bispectrum</a></li>
+              <li><a href="#chain">Selective \(G\)-bispectra on finite groups</a></li>
+              <li><a href="#sphere-selective">The sphere, degree by degree</a></li>
+            </ol>
+          </li>
+          <li>
+            <a href="#results">Experiment results</a>
+            <ol>
+              <li><a href="#spherical-mnist">Accuracy on rotated digits</a></li>
+              <li><a href="#speed">Where the speed comes from</a></li>
+            </ol>
+          </li>
+          <li>
+            <a href="#try">Using the library</a>
+          </li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#references">References</a></li>
+        </ol>
+      </nav>
+
+      <!-- 1. Invariance in classifiers -->
+      <section class="l-body chapter-head" id="invariance">
+        <h2>Invariance in classifiers</h2>
+      </section>
+      <section class="l-body">
+        <p>
+          The top model in the figure is a small CNN that reads the sphere as a 64 × 128 image. It
+          is right on <span data-check="smnist.cnn.acc">13.4%</span> of rotated test digits, close
+          to chance, and it reads the 2 on its side as an 8. Nothing in its weights says that a
+          turned 2 is still a 2. There are three standard ways to put that in.
+        </p>
+        <p>
+          <strong>Data augmentation.</strong> The network trains on rotated copies of every digit.
+          With online augmentation, each step draws new poses, so the number of training steps can
+          stay the same. The learned invariance is approximate, and it holds for the poses and
+          digits the network was shown.
+        </p>
+        <p>
+          <strong>Max pooling over poses.</strong> A group convolution applies each filter in every
+          pose of a group \(G\), which adds an axis with one slot per pose. Transforming the input
+          permutes that axis and can also move the feature maps in space. A max over the axis
+          removes the dependence on the permutation, but the spatial coordinates can still
+          transform, so a fully invariant model also pools over space. The max keeps one response
+          out of \(|G|\) and can map two different inputs to the same value.
+        </p>
+        <p>
+          <strong>Fourier magnitudes.</strong> On a periodic signal, a shift multiplies each
+          Fourier coefficient \(c_k\) by a phase and leaves \(|c_k|\) alone, so the
+          <dfn>power spectrum</dfn> \(|c_k|^2\) is invariant for free. On the sphere it is one
+          energy per degree, or <span data-check="sphere15.power">16</span> numbers in the paper's
+          setting. An MLP on them, the middle model, gives the same answer in every pose, and for
+          this 2 the answer is a <span data-check="two.power">3</span> (<span
+            data-check="two.powerP"
+            >70%</span
+          >). It scores <span data-check="smnist.power.acc">77.7%</span> on rotated digits. The
+          invariance is exact and the model still falls short, because magnitudes record how much
+          of the digit sits at each scale and nothing about how the pieces line up.
+        </p>
+      </section>
+      <figure class="l-body art-figure">
+        <ul class="cards">
+          <li class="card">
+            <h4>Data augmentation</h4>
+            <p>Training on rotated copies.</p>
+            <div data-art="augment"></div>
+            <p class="verdict">The invariance is approximate, learned from the poses shown.</p>
+          </li>
+          <li class="card">
+            <h4>Invariant pooling</h4>
+            <p>A max over poses, or the power spectrum.</p>
+            <div data-art="collapse"></div>
+            <p class="verdict">
+              The invariance is exact, but different digits can pool to the same value.
+            </p>
+          </li>
+        </ul>
+        <figcaption>
+          Standard shortcuts trade off exactness against information. Data augmentation only
+          approximates invariance on poses seen in training, while max pooling and the power
+          spectrum buy exact invariance by collapsing different digits to the same value.
+        </figcaption>
+      </figure>
+      <section class="l-body">
+        <p>
+          The bottom model uses the bispectrum, which is exactly invariant and also keeps the
+          relations between frequencies that the power spectrum drops. The next section says what
+          such a feature should keep and what it should forget, and builds the bispectrum on a
+          periodic signal. The one after carries it to other groups and to the sphere.
+        </p>
+      </section>
+
+      <!-- 2. The bispectrum and what it preserves -->
+      <section class="l-body chapter-head" id="preserves">
+        <h2>The bispectrum and what it preserves</h2>
+        <p class="chapter-callout">
+          The bispectrum is a Fourier map that locks relative phases across triples of frequencies,
+          capturing a signal's shape up to a shift.
+        </p>
+      </section>
+      <section class="l-body" id="want">
+        <h3>Invariant and complete</h3>
+        <p>
+          The ideal invariant is a lossless summary with one thing deliberately lost, the symmetry
+          of interest (for example a rotation). We write \(g \cdot x\) for a signal \(x\)
+          transformed by an element \(g\) of a group \(G\). We call \(g\) the signal's
+          <dfn>pose</dfn>, and the set of all its transformed copies its <dfn>orbit</dfn>. A map
+          \(\beta\) is invariant if it is constant on orbits, and <dfn>complete</dfn> if it also
+          tells orbits apart,
+        </p>
+        <p>\[ \beta(x) = \beta(y) \iff y = g \cdot x \text{ for some } g \in G. \]</p>
+        <p>An invariant has to forget the pose, and a complete one forgets nothing else.</p>
+      </section>
+      <figure class="l-body art-figure">
+        <div class="orbits">
+          <div data-art="orbit-x"></div>
+          <p><b>Invariant.</b> Every pose of the 2, \(x\), maps to the same features.</p>
+          <div data-art="orbit-y"></div>
+          <p>
+            <b>Complete.</b> Every pose of the 7, \(y\), maps to one vector too, and it differs
+            from the 2's.
+          </p>
+        </div>
+        <figcaption>
+          The target for a symmetry-aware feature map. Every rotated pose of the 2 lands on the
+          exact same feature vector (invariance), while a 7 in any pose lands on a different vector
+          (completeness).
+        </figcaption>
+      </figure>
+
+      <section class="l-body" id="shift">
+        <h3>Shifting a periodic signal</h3>
+        <p>
+          Let's start with a straightforward symmetry, a shift of a periodic signal. The signal
+          below is a mean plus four harmonics, each with a magnitude \(|c_k|\) and a phase
+          \(\varphi_k\). Shifting it by \(s\) slides every harmonic by the same distance, so
+          harmonic \(k\) turns its phase by \(ks\) and keeps its magnitude. Wrapping one period
+          around a circle turns a shift into a 2D rotation, the group SO(2).
+        </p>
+      </section>
+      <figure class="l-body widget-figure" id="shift-figure">
+        <div data-figure="wave" data-loading="Loading the signal…"></div>
+        <figcaption>
+          <p>
+            On a periodic signal, the bispectrum stays fixed under shifts, catches phase changes
+            that fool the power spectrum, and recovers the waveform up to a shift.
+          </p>
+          <ol class="steps">
+            <li>
+              <button type="button" class="step" data-step="shift">Shift.</button> Every harmonic's
+              phase spins as the signal slides, while the power spectrum and bispectrum stay fixed.
+            </li>
+            <li>
+              <button type="button" class="step" data-step="scramble">Phase scramble.</button> New
+              phases change the waveform's shape. The power spectrum misses the change, and the
+              bispectrum catches it.
+            </li>
+            <li>
+              <button type="button" class="step" data-step="recover">Recovery.</button> Stepping
+              through the bispectrum harmonic by harmonic rebuilds the waveform (orange) up to a
+              single shift.
+            </li>
+          </ol>
+        </figcaption>
+      </figure>
+      <section class="l-body">
+        <p>
+          The power spectrum \(|c_k|^2\) gives us invariance by ignoring all phases, so a global
+          shift leaves it unchanged. The catch is that dropping those phases loses the whole shape
+          of the signal, since scrambling them produces a completely different curve with the same
+          \(|c_k|^2\). If instead we keep relationships between frequencies where the global shift
+          cancels out, we stay invariant without losing the shape.
+        </p>
+        <p>
+          Pairing two frequencies only cancels the shift when \(k_1 = k_2\), which gives
+          \(|c_k|^2\) back, so the simplest nontrivial relationship couples three harmonics with
+          \(k_1 + k_2 = k_3\). A shift turns \(\varphi_{k_1} + \varphi_{k_2} - \varphi_{k_3}\) by
+          \(-(k_1 + k_2 - k_3)s = 0\), so the combination stays put. The
+          <dfn>bispectrum</dfn> collects these triple products, one entry per pair of frequencies,
+        </p>
+        <p>\[ \beta_{k_1, k_2} = c_{k_1}\, c_{k_2}\, \overline{c_{k_1 + k_2}}. \]</p>
+        <p>
+          For this four-harmonic signal, nine bispectrum entries are nonzero (those with \(k_1 \le
+          k_2\) and \(k_1 + k_2 \le 4\)), and they are more than enough to rebuild it. Starting
+          from \(\beta_{0,0}\) and \(\beta_{0,1}\) for the mean and \(|c_1|\), each \(\beta_{1,k}\)
+          recovers the next harmonic from the ones before it, leaving four entries unused. Nothing
+          fixes the phase of the first harmonic, and choosing it chooses the shift, the one freedom
+          an invariant should leave. For signals of this kind with no zero coefficient, two with
+          the same bispectrum go through the same steps to the same shifted copies, so each is a
+          shift of the other. That is completeness in the sense above.
+        </p>
+        <details class="foldout">
+          <summary>
+            <span class="foldout-kicker">Fold-out · skippable</span>The definition and the
+            recovery, formally
+          </summary>
+          <p>A real signal of period \(2\pi\) with four harmonics is</p>
+          <p>\[ f(x) = c_0 + 2 \sum_{k=1}^{4} |c_k| \cos(kx + \varphi_k), \]</p>
+          <p>
+            with Fourier coefficients \(c_k = |c_k|\, e^{i\varphi_k}\) in the sign convention of
+            <code>torch.fft</code>. A shift by \(s\) acts as \(c_k \mapsto e^{-iks} c_k\). The
+            bispectrum is defined from the triple correlation, the average product of the signal at
+            three points,
+          </p>
+          <p>
+            \[ T(s_1, s_2) = \frac{1}{2\pi} \int_0^{2\pi} f(x)\, f(x + s_1)\, f(x + s_2)\, dx, \]
+          </p>
+          <p>as its Fourier transform over both lags,</p>
+          <p>
+            \[ \beta_{k_1, k_2} = \frac{1}{4\pi^2} \int_0^{2\pi} \!\! \int_0^{2\pi} T(s_1, s_2)\,
+            e^{-i(k_1 s_1 + k_2 s_2)}\, ds_1\, ds_2 = c_{k_1}\, c_{k_2}\, \overline{c_{k_1 + k_2}},
+            \]
+          </p>
+          <p>
+            and under a shift it picks up \(e^{-i(k_1 + k_2 - (k_1 + k_2))s} = 1\) (Tukey, 1953).
+            The row \(k_1 = 0\) is \(c_0 |c_k|^2\), so the bispectrum contains the power spectrum
+            whenever \(c_0 \neq 0\).
+          </p>
+          <p>
+            The recovery reads \(c_0\) from \(\beta_{0,0} = c_0^3\) and \(|c_1|\) from
+            \(\beta_{0,1} = c_0 |c_1|^2\), sets \(\arg c_1\) freely, and then takes \(c_{k+1} =
+            \overline{\beta_{1,k} / (c_1 c_k)}\) for \(k = 1, 2, 3\), which needs every divisor to
+            be nonzero.
+          </p>
+        </details>
+      </section>
+
+      <!-- 3. Generalizing the bispectrum to more symmetries -->
+      <section class="l-body chapter-head" id="general">
+        <h2>Generalizing the bispectrum to more symmetries</h2>
+        <p class="chapter-callout">
+          The \(G\)-bispectrum generalizes the bispectrum to a group \(G\) by replacing ordinary
+          frequencies with the group's own Fourier modes, capturing a signal's shape up to
+          symmetries such as flips or 3D rotations.
+        </p>
+      </section>
+      <section class="l-body" id="group-fourier">
+        <h3>The Fourier transform on a group</h3>
+        <p>
+          The periodic signal had a simple structure. A shift turned each coefficient by its own
+          phase, and three phases cancelled when their frequencies added. The digits at the top
+          live on a sphere, where a rotation mixes coefficients together instead of turning them
+          one by one. Other symmetries need the Fourier transform of their own group, and the
+          recipe still works once the phases become matrices. This chapter builds it for signals on
+          a group first, then on the sphere, and then reconstructs a spherical signal from its
+          invariants.
+        </p>
+        <p>
+          A signal on a group, such as the output of a group convolution, has one value \(f(g)\)
+          per pose \(g \in G\) for each channel and pixel. Its Fourier coefficients are indexed by
+          the group's
+          <dfn data-term="irreducible representation">irreducible representations</dfn>, or irreps.
+          An irrep is a map \(\rho\) from \(G\) to \(d_\rho \times d_\rho\) unitary matrices that
+          respects composition, \(\rho(gh) = \rho(g)\, \rho(h)\), and that no change of basis
+          splits into smaller blocks. The coefficient at \(\rho\) is the matrix
+        </p>
+        <p>
+          \[ \hat f(\rho) = \sum_{g \in G} f(g)\, \rho(g)^\dagger \;\in\; \mathbb{C}^{d_\rho \times
+          d_\rho}. \]
+        </p>
+        <p>
+          Irreps play the role of frequencies. On the cyclic group \(C_n\) they are all \(1 \times
+          1\), \(\rho_k(g) = e^{2\pi i k g / n}\) for \(k = 0, \dots, n - 1\), and \(\hat
+          f(\rho_k)\) is the \(k\)-th coefficient of the discrete Fourier transform, with the sign
+          convention of <code>torch.fft</code>. When the group doesn't commute, as with the
+          rotations of a cube or the turns and flips of a polygon, some irreps are matrices, and so
+          are the coefficients. Shifting the signal by \(h\), so that \(f(g)\) becomes \(f(h^{-1}
+          g)\), multiplies each coefficient on the right by \(\rho(h)^\dagger\), the matrix version
+          of the phase \(e^{-iks}\).
+        </p>
+        <details class="foldout">
+          <summary>
+            <span class="foldout-kicker">Fold-out · skippable</span>The group Fourier transform,
+            formally
+          </summary>
+          <p>
+            Two properties of the DFT carry over. The transform is invertible, and since
+            \(\sum_\rho d_\rho^2 = |G|\), it holds exactly as many numbers as the signal. And a
+            shift becomes a multiplication. If \((h \cdot f)(g) = f(h^{-1} g)\), then
+          </p>
+          <p>\[ \widehat{h \cdot f}(\rho) = \hat f(\rho)\, \rho(h)^\dagger. \]</p>
+          <p>
+            For continuous groups such as SO(2) and SO(3), the sum becomes an integral and there
+            are infinitely many irreps, so an implementation keeps those up to a cutoff. For a
+            signal on a space that the group acts on, such as the sphere, the coefficients are
+            vectors rather than square matrices.
+          </p>
+        </details>
+      </section>
+
+      <section class="l-body" id="g-bispectrum">
+        <h3>The \(G\)-bispectrum</h3>
+        <p>
+          For the periodic signal, the phases cancel because frequencies add. The product \(c_{k_1}
+          c_{k_2}\) turns by \(e^{-i(k_1 + k_2)s}\), exactly like \(c_{k_1 + k_2}\). With matrix
+          coefficients, the product of two coefficients is a tensor product \(\hat f(\rho_1)
+          \otimes \hat f(\rho_2)\), and a shift acts on it through \(\rho_1 \otimes \rho_2\). That
+          representation is usually not irreducible, but a fixed unitary change of basis
+          \(C_{\rho_1 \rho_2}\), the matrix of
+          <dfn data-term="Clebsch-Gordan coefficient">Clebsch–Gordan coefficients</dfn>, splits it
+          into irreps. This split takes the place of "frequencies add". The \(G\)-bispectrum pairs
+          the tensor product with the conjugate coefficients at the irreps it contains. Writing
+          \(C\) for \(C_{\rho_1 \rho_2}\),
+        </p>
+        <p>
+          \[ \beta_{\rho_1, \rho_2} = \big[\hat f(\rho_1) \otimes \hat f(\rho_2)\big]\, C
+          \Big[\bigoplus_{\rho \in \rho_1 \otimes \rho_2} \hat f(\rho)^\dagger\Big]\, C^\dagger. \]
+        </p>
+        <p>
+          A shift turns the two factors in opposite directions, and they cancel as the phases did
+          for the periodic signal. When every irrep is \(1 \times 1\), \(C = 1\) and the formula is
+          the triple product again. Each block \(\beta_{\rho_1, \rho_2}\) is a \(d_{\rho_1}
+          d_{\rho_2} \times d_{\rho_1} d_{\rho_2}\) matrix, so one block holds many scalar entries.
+          The same recipe, with each group's irreps and Clebsch–Gordan matrices, gives every module
+          of the library.
+        </p>
+      </section>
+      <figure class="l-body art-figure">
+        <ul class="gts">
+          <li class="gt">
+            <span data-icon="ring"></span>
+            <p>Ring<span class="sub">\(X = C_n\), \(n\) samples</span></p>
+            <b>\(G = C_n\)</b><code>CnonCn</code>
+          </li>
+          <li class="gt">
+            <span data-icon="circle"></span>
+            <p>Circle<span class="sub">\(X = S^1\), sampled</span></p>
+            <b>\(G = SO(2)\)</b><code>SO2onS1</code>
+          </li>
+          <li class="gt">
+            <span data-icon="torus"></span>
+            <p>Images, grids<span class="sub">\(X = G\), a grid</span></p>
+            <b>\(G = \prod_i C_{n_i}\)</b><code>TorusOnTorus</code>
+          </li>
+          <li class="gt">
+            <span data-icon="polygon"></span>
+            <p>Polygon symmetries<span class="sub">\(X = D_n\), \(2n\) values</span></p>
+            <b>\(G = D_n\)</b><code>DnonDn</code>
+          </li>
+          <li class="gt">
+            <span data-icon="disk"></span>
+            <p>Disk<span class="sub">\(X\) = unit disk</span></p>
+            <b>\(G = SO(2)\)</b><code>SO2onDisk</code>
+          </li>
+          <li class="gt">
+            <span data-icon="sphere"></span>
+            <p>Sphere<span class="sub">\(X = S^2\)</span></p>
+            <b>\(G = SO(3)\)</b><code>SO3onS2</code>
+          </li>
+          <li class="gt">
+            <span data-icon="cube"></span>
+            <p>Cube orientations<span class="sub">\(X = O\), 24 values</span></p>
+            <b>\(G = O\)</b><code>OctaonOcta</code>
+          </li>
+        </ul>
+        <figcaption>
+          One mathematical recipe covers all seven group actions in <code>bispectrum</code>, from
+          shifts of signals and images to polygon flips and 3D rotations.
+        </figcaption>
+      </figure>
+      <section class="l-body">
+        <p>
+          The \(G\)-bispectrum is invariant for every one of these groups. Kakarala (1992) proved
+          that on a finite group it is also complete when every Fourier coefficient \(\hat
+          f(\rho)\) is an invertible matrix. We call such signals
+          <dfn>generic</dfn>. The exceptions form a set of measure zero, so a signal drawn from any
+          distribution with a density is generic with probability one. For the periodic signal it
+          means that no \(c_k\) is zero, which is what the recovery needed.
+        </p>
+        <details class="foldout">
+          <summary>
+            <span class="foldout-kicker">Fold-out · skippable</span>The \(G\)-bispectrum, formally
+          </summary>
+          <p>The Clebsch–Gordan matrix block-diagonalizes the tensor product,</p>
+          <p>
+            \[ C_{\rho_1 \rho_2}^\dagger\, (\rho_1 \otimes \rho_2)(g)\, C_{\rho_1 \rho_2} =
+            \bigoplus_{\rho \in \rho_1 \otimes \rho_2} \rho(g), \]
+          </p>
+          <p>
+            where an irrep that occurs several times in \(\rho_1 \otimes \rho_2\) appears that many
+            times in the sum. Under a shift by \(h\), the tensor product is multiplied on the right
+            by \((\rho_1 \otimes \rho_2)(h)^\dagger = C \big[\bigoplus \rho(h)^\dagger\big]
+            C^\dagger\), the block-diagonal factor picks up \(\bigoplus \rho(h)\) on its left, and
+            the two cancel in \(\beta_{\rho_1, \rho_2}\). As for the periodic signal, \(\beta\) is
+            the Fourier transform, now on \(G \times G\), of the \(G\)-triple correlation \(T(g_1,
+            g_2) = \sum_{g} f(g)\, f(g g_1)\, f(g g_2)\) (Kakarala, 1992).
+          </p>
+        </details>
+        <details class="foldout">
+          <summary>
+            <span class="foldout-kicker">Fold-out · skippable</span>Irreps and Clebsch–Gordan
+            coefficients on a polygon
+          </summary>
+          <p>
+            The smallest groups with irreps larger than \(1 \times 1\) are the dihedral groups
+            \(D_n\), the \(n\) turns and \(n\) flips of a regular \(n\)-gon. They are generated by
+            a turn \(a\) and a flip \(x\) with \(x a x = a^{-1}\), so turning and then flipping is
+            not the same as flipping and then turning. Two irreps of \(D_n\) are \(1 \times 1\)
+            (four when \(n\) is even) and send each element to \(\pm 1\). The rest are \(2 \times
+            2\),
+          </p>
+          <p>
+            \[ \rho_k(a) = \begin{pmatrix} \cos \frac{2\pi k}{n} & -\sin \frac{2\pi k}{n} \\ \sin
+            \frac{2\pi k}{n} & \cos \frac{2\pi k}{n} \end{pmatrix}, \qquad \rho_k(x) =
+            \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad 0 &lt; k &lt; n/2. \]
+          </p>
+          <p>
+            These two matrices don't commute, so no change of basis diagonalizes both, and a shift
+            mixes the columns of each \(2 \times 2\) coefficient. The tensor product \(\rho_i
+            \otimes \rho_j\) of two \(2 \times 2\) irreps splits into \(\rho_{i+j} \oplus
+            \rho_{i-j}\). Indices are read modulo \(n\) and up to sign, and a block whose index is
+            a multiple of \(n/2\) splits further into two \(1 \times 1\) irreps. The Kronecker
+            table of \(D_5\) collects these splits.
+          </p>
+          <figure class="table-figure" id="d5-table">
+            <div class="dictionary-scroll">
+              <table class="dictionary compact">
+                <thead>
+                  <tr>
+                    <th>\(\otimes\)</th>
+                    <th>\(A_1\)</th>
+                    <th>\(A_2\)</th>
+                    <th>\(E_1\)</th>
+                    <th>\(E_2\)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>\(A_1\)</th>
+                    <td>\(A_1\)</td>
+                    <td>\(A_2\)</td>
+                    <td>\(E_1\)</td>
+                    <td>\(E_2\)</td>
+                  </tr>
+                  <tr>
+                    <th>\(A_2\)</th>
+                    <td></td>
+                    <td>\(A_1\)</td>
+                    <td>\(E_1\)</td>
+                    <td>\(E_2\)</td>
+                  </tr>
+                  <tr>
+                    <th>\(E_1\)</th>
+                    <td></td>
+                    <td></td>
+                    <td>\(A_1 \oplus A_2 \oplus E_2\)</td>
+                    <td>\(E_1 \oplus E_2\)</td>
+                  </tr>
+                  <tr>
+                    <th>\(E_2\)</th>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>\(A_1 \oplus A_2 \oplus E_1\)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>
+              The Kronecker table of \(D_5\). \(A_1\) is the trivial irrep, \(A_2\) sends flips to
+              \(-1\), and \(E_k\) is the \(2 \times 2\) irrep \(\rho_k\) above. A cell lists the
+              irreducible summands of the row's irrep \(\otimes\) the column's. The table is
+              symmetric, so only the upper half is shown, and sizes add up. \(E_1 \otimes E_1\),
+              for instance, has \(2 \cdot 2 = 1 + 1 + 2\) dimensions. In \(D_5\) no summand
+              repeats, and in larger groups a cell can list one irrep several times.
+            </figcaption>
+          </figure>
+          <p>
+            For the periodic signal each cell would hold the single frequency \(k_1 + k_2\). The
+            Clebsch–Gordan matrix \(C_{\rho_1 \rho_2}\) is the change of basis that performs each
+            split, and the \(G\)-bispectrum has one block per cell of the table. The block of \(E_1
+            \otimes E_1\) is a \(4 \times 4\) matrix, 16 scalar entries.
+          </p>
+        </details>
+      </section>
+
+      <section class="l-body" id="sphere">
+        <h3>The sphere</h3>
+        <p>
+          Back to the digits on the sphere, whose symmetry group is SO(3). Its irreps are indexed
+          by a <dfn>degree</dfn> \(\ell = 0, 1, 2, \dots\), and the basis functions are the
+          <dfn data-term="spherical harmonic">spherical harmonics</dfn> \(Y_\ell^m\), \(-\ell \le m
+          \le \ell\). The \(2\ell + 1\) coefficients of degree \(\ell\) form a vector \(\mathbf
+          F_\ell = (a_\ell^{-\ell}, \dots, a_\ell^{\ell})\), and a rotation \(R\) mixes them by a
+          unitary matrix, the <dfn data-term="Wigner D-matrix">Wigner D-matrix</dfn>
+          \(D^\ell(R)\),
+        </p>
+        <p>\[ \mathbf F_\ell \mapsto D^\ell(R)\, \mathbf F_\ell. \]</p>
+        <p>
+          A rotation mixes the coefficients within a degree but never moves them into another
+          degree, and \(D^\ell(R)\) is unitary, so the energy \(\|\mathbf F_\ell\|^2\) of each
+          degree is invariant. These energies are the power spectrum on the sphere. Keeping degrees
+          up to a <dfn>band-limit</dfn> \(L\) leaves \((L + 1)^2\) coefficients and \(L + 1\)
+          energies, <span data-check="sphere15.power">16</span> at the paper's \(L = 15\). The
+          spherical bispectrum follows the same recipe as before. It projects the product of two
+          degrees onto a third with Clebsch–Gordan coefficients and pairs the result with that
+          degree's coefficients,
+        </p>
+        <p>
+          \[ \beta_{\ell_1, \ell_2, \ell} = \sum_{m=-\ell}^{\ell} \; \sum_{m_1 + m_2 = m} C^{\ell
+          m}_{\ell_1 m_1 \ell_2 m_2} \; a_{\ell_1}^{m_1}\, a_{\ell_2}^{m_2}\,
+          \overline{a_\ell^{m}}, \]
+        </p>
+        <p>
+          one number for each triple of degrees with \(|\ell_1 - \ell_2| \le \ell \le \ell_1 +
+          \ell_2\). Kakarala's theorem does not cover the sphere. The subset of these entries that
+          the bottom model of the <a href="#demo">figure at the top</a> reads, and what is known
+          about its completeness, come <a href="#sphere-selective">below</a>.
+        </p>
+        <details class="foldout">
+          <summary>
+            <span class="foldout-kicker">Fold-out · skippable</span>Invariance on the sphere, and
+            the quartic terms
+          </summary>
+          <p>
+            The projected product \((\mathbf F_{\ell_1} \otimes \mathbf F_{\ell_2})|_\ell\) and
+            \(\mathbf F_\ell\) transform by the same unitary \(D^\ell(R)\), so their inner product,
+            \(\beta_{\ell_1, \ell_2, \ell}\), is invariant. The squared norm of the projected
+            product, \(\|(\mathbf F_{\ell_1} \otimes \mathbf F_{\ell_2})|_\ell\|^2\), is invariant
+            for the same reason. It is quartic in the coefficients, and the paper calls it a
+            Clebsch–Gordan power coefficient. The construction below adds a few of them to the
+            cubic entries.
+          </p>
+        </details>
+      </section>
+
+      <section class="l-body" id="earth">
+        <h3>Reconstructing a signal on the sphere</h3>
+        <p>
+          Invariance is easy to check by rotating the signal. Completeness, the claim that nothing
+          but the pose is lost, can be tested by rebuilding a signal from its invariants alone. The
+          figure takes the Earth's land mask in spherical harmonics up to degree
+          <span data-check="hero.L">20</span>, or
+          <span data-check="hero.coeffs">441</span> coefficients. Its power spectrum is
+          <span data-check="hero.power">21</span> numbers, and random globes with the same
+          <span data-check="hero.power">21</span>, the sphere's version of the phase scramble, look
+          nothing like the Earth. The subset of its bispectrum chosen the same way as the bottom
+          model's has <span data-check="hero.fp">638</span> values, sums of products of three or
+          four coefficients. From those alone, a numerical solver rebuilds the land mask in a pose
+          of its own. Rotated onto the original, the rebuilt coefficients match the original's to a
+          relative error of about \(10^{-12}\), or 12 digits.
+        </p>
+        <p>
+          The tiles above the figure swap the Earth for a Spherical MNIST digit or a drawing of
+          your own, at \(L = 12\), and the solver reruns live in the browser whenever the pen
+          lifts. Very symmetric drawings, such as a dot or a centered ring, are unchanged by every
+          rotation about some axis, so they are far from generic and the solver often fails on
+          them.
+        </p>
+        <details class="foldout">
+          <summary>
+            <span class="foldout-kicker">Fold-out · skippable</span>How the solver chooses its
+            answer
+          </summary>
+          <p>
+            The solver runs from several random starts. It chooses among the candidates by how
+            closely their invariants match the target's, with ties broken by a fixed order that
+            does not depend on the target, and it never compares a candidate with the original.
+            Only after the choice is the original used, to rotate the chosen globe onto it and to
+            measure the error of its band-limited harmonic coefficients.
+          </p>
+        </details>
+      </section>
+      <figure class="l-body widget-figure">
+        <div data-figure="hero" data-picker data-loading="Loading the Earth, roughly…"></div>
+        <figcaption>
+          Reconstructing a signal on the sphere from invariants alone, whether the Earth's land
+          mask, a digit or your own drawing. Matching the power spectrum leaves the shape
+          unrecognizable, while matching the bispectrum invariants recovers the original up to a 3D
+          rotation.
+        </figcaption>
+      </figure>
+
+      <!-- 4. How selective bispectra reduce complexity -->
+      <section class="l-body chapter-head" id="selective">
+        <h2>How selective bispectra reduce complexity</h2>
+        <p class="chapter-callout">
+          The full bispectrum grows quadratically with the size of the signal, which puts it out of
+          reach on images and other modern data. Selective \(G\)-bispectra keep a linear number of
+          entries, just enough to pin the signal down up to its symmetry.
+        </p>
+      </section>
+      <section class="l-body" id="cost">
+        <h3>The cost of the full bispectrum</h3>
+        <p>
+          Completeness comes at a price. The bispectrum has one entry per pair of frequencies, or
+          per pair of irreps on a finite group, so a signal of \(|G|\) numbers has \(O(|G|^2)\) of
+          them. Small signals hide the problem. A 32 × 32 image under cyclic shifts, the grid tile
+          of the <a href="#g-bispectrum">group figure</a>, has
+          <span data-check="torus32.n">1,024</span> pixels and already
+          <span data-check="torus32.full">524,800</span> entries. A 256 × 256 image, modest by
+          today's standards, has <span data-check="wall.pixels">65,536</span> pixels and
+          <span data-check="wall.full">2,147,516,416</span> entries. At 8 bytes each that is about
+          <span data-check="wall.gb">17</span> GB, most of a 24 GB GPU, for a single image in a
+          single forward pass.
+        </p>
+        <p>
+          Most of those entries are redundant, though. The
+          <a href="#shift">shift figure</a> rebuilt its signal from 5 of its 9 entries and never
+          touched the other 4. What matters is choosing which entries to keep.
+        </p>
+      </section>
+
+      <section class="l-body" id="chain">
+        <h3>Selective \(G\)-bispectra on finite groups</h3>
+        <p>
+          On a periodic signal, the answer is the chain that the shift figure walked,
+          \(\beta_{0,0}\), \(\beta_{0,1}\) and the row \(\beta_{1,k}\). For \(n\) samples it keeps
+          \(n\) of the \(n(n+1)/2\) entries, which determine the signal up to a shift when no
+          coefficient is zero (Giannakis, 1989), and every other entry can be recomputed from them.
+          For the 256 × 256 image that is <span data-check="wall.pixels">65,536</span>
+          numbers, half a megabyte instead of 17 GB.
+        </p>
+        <p>
+          <a href="https://arxiv.org/abs/2407.07655">Mataigne et al. (2024)</a> carry this idea to
+          any finite group. A breadth-first search over the table of tensor products, like the
+          \(D_5\) table in the <a href="#d5-table">fold-out</a>, picks \(O(|G|)\) scalar entries
+          that still determine a generic signal. They call the result the
+          <dfn>selective</dfn> \(G\)-bispectrum. For the 24 rotations of a cube it keeps 172 of the
+          576 scalars. The search runs on any finite group, and their completeness theorems cover
+          the commutative, dihedral and octahedral groups.
+        </p>
+        <p>
+          The disk has a proof too. Under a rotation by \(\phi\), every coefficient \(a_{n,k}\) at
+          angular order \(n\) turns by the same phase \(e^{in\phi}\), whatever its radial order
+          \(k\). The selective disk bispectrum of
+          <a href="https://arxiv.org/abs/2511.19706">Lantow and Miolane (2026)</a> builds on this
+          and is complete for images with \(a_{n,1} \neq 0\) at every retained angular order.
+        </p>
+      </section>
+      <figure class="l-body widget-figure">
+        <div class="wl-pair">
+          <div
+            data-figure="wall"
+            data-tab="image"
+            data-static
+            data-loading="Loading the counts…"
+          ></div>
+          <div
+            data-figure="wall"
+            data-tab="sphere"
+            data-static
+            data-loading="Loading the counts…"
+          ></div>
+        </div>
+        <figcaption>
+          The full bispectrum quickly outgrows GPU memory (<span data-check="wall.gb">17</span> GB
+          for a single 256 × 256 image), while the selective bispectrum stays on the scale of the
+          signal itself without losing its shape.
+        </figcaption>
+      </figure>
+
+      <section class="l-body" id="sphere-selective">
+        <h3>The sphere, degree by degree</h3>
+        <p>
+          The sphere needs its own construction. Its full bispectrum grows more slowly, as \(L^3\)
+          entries for \((L + 1)^2\) coefficients, but each entry is a sum of Clebsch–Gordan terms.
+          There is also no chain as simple as the ring's, because each degree brings \(2\ell + 1\)
+          unknowns at once. The construction therefore goes degree by degree. Once the lower
+          degrees are known, an entry \(\beta_{a, b, \ell}\) with \(a, b &lt; \ell\) is linear in
+          \(\overline{\mathbf F_\ell}\). Each degree keeps up to \(2\ell + 1\) of these, plus a few
+          self-couplings \(\beta_{\ell, \ell, \ell'}\) and Clebsch–Gordan power coefficients, so
+          that the linear system for \(\mathbf F_\ell\) has full rank. The result, the
+          <em>augmented selective spherical bispectrum</em>, has \(\Theta(L^2)\) entries, on the
+          scale of the signal itself, and costs \(O(L^4)\) terms against \(O(L^5)\) for the full
+          bispectrum.
+        </p>
+        <p>
+          In the paper's experiments, at \(L = 15\), a signal has
+          <span data-check="sphere15.coeffs">256</span> coefficients, the full bispectrum
+          <span data-check="sphere15.full">1,124</span> stored entries and the selective one
+          <span data-check="sphere15.sel">380</span>. At \(L = 64\) the selective one keeps
+          <span data-check="sphere64.sel">5,610</span>. The fold-out compares the arithmetic as
+          well, and the measured latencies come <a href="#speed">later</a>.
+        </p>
+        <details class="foldout">
+          <summary>
+            <span class="foldout-kicker">Fold-out · skippable</span>Three ratios at \(L = 64\)
+          </summary>
+          <p>
+            At \(L = 64\), three ratios measure three different things. The full bispectrum stores
+            <span data-check="sphere64.full">70,257</span> entries, which is
+            <span data-check="sphere64.storedRatio">12.52</span> times the selective count. On a
+            real signal, orderings of a triple of degrees are proportional and some entries vanish,
+            so only <span data-check="sphere64.distinct">22,945</span> distinct nonzero entries
+            remain, <span data-check="sphere64.distinctRatio">4.09</span> times the selective
+            count. At \(L = 15\) there are <span data-check="sphere15.distinct">352</span>, fewer
+            than the selective <span data-check="sphere15.sel">380</span>. In contraction terms,
+            the full bispectrum sums
+            <span data-check="sphere64.fullTermsExact">267,050,641</span> products and the
+            selective one <span data-check="sphere64.selTermsExact">10,837,962</span>, a ratio of
+            <span data-check="sphere64.ratio">24.64</span>.
+          </p>
+        </details>
+        <p>
+          None of the theorems above covers the sphere. There, completeness for a generic real
+          band-limited signal is a conjecture. It agrees with a dimension count, the rank of each
+          degree's Jacobian, a parity entry and 32 reconstructions, but it is not proven.
+        </p>
+        <details class="foldout">
+          <summary>
+            <span class="foldout-kicker">Fold-out · skippable</span>The evidence on the sphere
+          </summary>
+          <p>
+            A smooth complete invariant needs at least as many numbers as the orbits have
+            dimensions. A digit kept as <span data-check="sphere15.coeffs">256</span> coefficients
+            with no rotational symmetry has a three-dimensional orbit, so the orbits form a space
+            of <span data-check="sphere15.lower">253</span> dimensions. The
+            <span data-check="sphere15.sel">380</span> values meet that bound, while max pooling
+            over 8 rotations keeps 1 response out of 8 and the power spectrum
+            <span data-check="sphere15.power">16</span> numbers. The count is necessary and not
+            sufficient.
+          </p>
+          <p>
+            At random signals, the Jacobian of each degree's entries with respect to that degree's
+            coefficients has full rank up to \(\ell = 100\), which shows local recovery of each
+            degree with the lower degrees fixed. The odd-parity entry \(\beta_{2,3,4}\) changes
+            sign under a mirror, so it detects a mirror image whenever it is nonzero. And the
+            solver recovered all 32 test signals at \(L = 15\) up to a rotation, which is empirical
+            evidence. None of these rules out a distant signal with the same invariants.
+          </p>
+        </details>
+      </section>
+
+      <!-- 5. Experiment results -->
+      <section class="l-body chapter-head" id="results">
+        <h2>Experiment results</h2>
+        <p class="chapter-callout">
+          A fixed selective bispectrum layer followed by a small MLP comes within 0.3 points of two
+          learned equivariant networks on rotated digits, and runs up to 300 times faster.
+        </p>
+      </section>
+      <section class="l-body" id="spherical-mnist">
+        <h3>Accuracy on rotated digits</h3>
+        <p>
+          The paper tests this on Spherical MNIST (Cohen et al., 2018), the task of the classifiers
+          at the top of this page, where every model trains on upright digits and is tested on
+          rotated ones. Our model learns nothing before its head. It computes the
+          <span data-check="sphere15.sel">380</span> values of the augmented selective spherical
+          bispectrum at \(L = 15\) and passes them to a three-layer MLP. It faces two equivariant
+          networks of similar size, a spherical CNN and an e3nn tensor-product network, and two
+          controls.
+        </p>
+      </section>
+      <figure class="l-body art-figure">
+        <div class="rs">
+          <div class="rs-row rs-head">
+            <span>Model</span><span>Params</span><span>Rotated test accuracy</span
+            ><span>Latency</span>
+          </div>
+          <div class="rs-row ours">
+            <span>Selective bispectrum + MLP</span><span data-check="smnist.ours.params">230K</span
+            ><span class="acc"><i></i><b data-check="smnist.ours.acc">95.8%</b></span
+            ><span><span data-check="smnist.ours.msRaw">0.257</span> ms</span>
+          </div>
+          <div class="rs-row">
+            <span>Spherical CNN</span><span data-check="smnist.s2cnn.params">155K</span
+            ><span class="acc"><i></i><b data-check="smnist.s2cnn.acc">96.1%</b></span
+            ><span><span data-check="smnist.s2cnn.ms">1.02</span> ms</span>
+          </div>
+          <div class="rs-row">
+            <span>Tensor-product network</span><span data-check="smnist.tp.params">386K</span
+            ><span class="acc"><i></i><b data-check="smnist.tp.acc">96.1%</b></span
+            ><span><span data-check="smnist.tp.ms">93.7</span> ms</span>
+          </div>
+          <div class="rs-row weak">
+            <span>Power spectrum + MLP</span><span data-check="smnist.power.params">11K</span
+            ><span class="acc"><i></i><b data-check="smnist.power.acc">77.7%</b></span
+            ><span><span data-check="smnist.power.ms">1.68</span> ms</span>
+          </div>
+          <div class="rs-row weak">
+            <span>Planar CNN</span><span data-check="smnist.cnn.params">185K</span
+            ><span class="acc"><i></i><b data-check="smnist.cnn.acc">13.4%</b></span
+            ><span><span data-check="smnist.cnn.ms">0.20</span> ms</span>
+          </div>
+        </div>
+        <figcaption>
+          Trained only on upright digits and tested on rotated ones, the selective bispectrum + MLP
+          (<span data-check="smnist.ours.acc">95.8%</span>) nearly matches the learned equivariant
+          networks (<span data-check="smnist.tp.acc">96.1%</span>) at
+          <span data-check="smnist.vsS2">4</span>× to <span data-check="smnist.vsTp">364</span>×
+          lower latency on an H100, while the planar CNN collapses to
+          <span data-check="smnist.cnn.acc">13.4%</span>.
+        </figcaption>
+      </figure>
+      <section class="l-body">
+        <p>
+          Our model lands 0.3 points behind both equivariant networks. The power spectrum control
+          is just as invariant and stops at <span data-check="smnist.power.acc">77.7%</span>, or
+          80.1% with an MLP 48 times larger, so the accuracy comes from what the bispectrum keeps,
+          not from the head. The paper has the seeds, the significance tests and how each model
+          fares with less training data.
+        </p>
+      </section>
+
+      <section class="l-body" id="speed">
+        <h3>Where the speed comes from</h3>
+        <p>
+          Both equivariant networks do group theory in every layer, while our model does it once,
+          in a fixed layer without weights. Selectivity keeps the work of that layer proportional
+          to the signal rather than to its square, and every Clebsch–Gordan table and Fourier
+          kernel is precomputed, so on the sphere a forward pass reduces to a gather, a product and
+          a scatter-add. On the GPU, each module records that pass as a CUDA graph and replays it
+          as a single launch, which removes the launch overhead that dominates at small batch
+          sizes.
+        </p>
+      </section>
+      <figure class="l-body widget-figure">
+        <div data-figure="bench" data-loading="Loading the timings…"></div>
+        <figcaption>
+          Across six group actions, every benchmarked selective module runs in under
+          <span data-check="bench.trainMax">0.67</span> ms with autograd and under
+          <span data-check="bench.infMax">0.20</span> ms at CUDA-graph inference on an H100 (batch
+          16). Where the library also has the full bispectrum, the selective one is
+          <span data-check="bench.ringSpeedup">63</span> times faster on a 128-point ring and
+          <span data-check="bench.torusSpeedup">4</span> times faster on a 32 × 32 image.
+        </figcaption>
+      </figure>
+
+      <!-- 6. Using the library -->
+      <section class="l-body chapter-head" id="try">
+        <h2>Using the library</h2>
+      </section>
+      <section class="l-body">
+        <p>To install the library, simply run:</p>
+        <pre><code>pip install bispectrum</code></pre>
+        <p>
+          Each group action is one <code>torch.nn.Module</code> without weights, named
+          <code>{Group}on{Domain}</code>, that returns the selective bispectrum of a batch of
+          signals. Here is the sphere module of the experiment above, checking that a rotation
+          leaves its output unchanged:
+        </p>
+        <pre data-snippet="rotation"><code><span class="k">import</span> torch
+<span class="k">import</span> torch.nn.functional <span class="k">as</span> F
+<span class="k">from</span> bispectrum <span class="k">import</span> SO3onS2
+<span class="k">from</span> bispectrum <span class="k">import</span> random_rotation_matrix, rotate_spherical_function
+
+bsp = SO3onS2(lmax=15, nlat=64, nlon=128)  <span class="c"># no weights, differentiable</span>
+
+<span class="c"># 16 smooth random signals on a 64 × 128 grid of the sphere</span>
+x = torch.randn(16, 1, 8, 16)
+x = F.interpolate(x, size=(64, 128), mode=<span class="s">'bicubic'</span>)[:, 0]
+x_rot = rotate_spherical_function(x, random_rotation_matrix())
+
+beta, beta_rot = bsp(x), bsp(x_rot)  <span class="c"># (16, 380), complex</span>
+err = (beta - beta_rot).abs().max() / beta.abs().max()
+print(err)  <span class="c"># a few percent, the grid's resampling error</span></code></pre>
+        <p>
+          From there, <code>beta</code> can feed an MLP, as in the experiment, or stand in for max
+          pooling inside an equivariant CNN, which the paper also tests. The
+          <a href="https://github.com/geometric-intelligence/bispectrum">README</a> covers the
+          other six modules.
+        </p>
+      </section>
+      <!-- Conclusion -->
+      <section class="l-body chapter-head" id="conclusion">
+        <h2>Conclusion</h2>
+      </section>
+      <section class="l-body">
+        <p>
+          The bispectrum is an exact invariant, complete for generic signals on finite groups, and
+          its full form is quadratic in the size of the signal. Selective bispectra keep a number
+          of entries linear in that size and stay complete on the commutative, dihedral and
+          octahedral groups and on the disk. <code>bispectrum</code> computes them as one PyTorch
+          module per group action. On rotated Spherical MNIST its features with an MLP come within
+          0.3 points of two equivariant networks, at <span data-check="smnist.vsS2">4</span> and
+          <span data-check="smnist.vsTp">364</span> times lower latency. Issues and pull requests
+          are welcome.
+        </p>
+        <p>
+          One question remains open. We conjecture that on the sphere, too, the selective
+          bispectrum pins down almost every band-limited signal up to a rotation. Every test we ran
+          agrees, but the proof is still missing. If you find one, or a counterexample, we would
+          love to hear about it.
+        </p>
+        <p class="get-it">
+          <code>pip install bispectrum</code> ·
+          <a href="https://github.com/geometric-intelligence/bispectrum"
+            >github.com/geometric-intelligence/bispectrum</a
+          >
+        </p>
+      </section>
+
+      <section class="l-body" id="references">
+        <h2>References</h2>
+        <p>
+          The results quoted here come from the paper,
+          <a href="https://arxiv.org/abs/2605.07270"
+            ><em>bispectrum: Selective G-Bispectra Made Practical</em></a
+          >
+          (NeurIPS 2026), which has the proofs, the protocols and the tables. The small classifiers
+          behind the figures and the rerun of the benchmark are additions of this page. The numbers
+          quoted here are those of the camera-ready version, and an earlier version on arXiv may
+          differ in places. If you use the library, please cite:
+        </p>
+        <pre class="bibtex"><code>@inproceedings{mathe2026bispectrum,
+  title         = {bispectrum: Selective $G$-Bispectra Made Practical},
+  author        = {Mathe, Johan and Lantow, Adele and Mataigne, Simon
+                   and Miolane, Nina},
+  booktitle     = {Advances in Neural Information Processing Systems},
+  volume        = {39},
+  year          = {2026},
+  eprint        = {2605.07270},
+  archivePrefix = {arXiv}
+}</code></pre>
+        <ol class="refs">
+          <li>
+            J. W. Tukey (1953). The spectral representation and transformation properties of the
+            higher moments of stationary time series. Reprinted in
+            <em>The Collected Works of John W. Tukey</em>, vol. 1, 165–184, Wadsworth, 1984.
+          </li>
+          <li>
+            G. B. Giannakis (1989). Signal reconstruction from multiple correlations: frequency-
+            and time-domain approaches. <em>Journal of the Optical Society of America A</em> 6(5),
+            682–697.
+          </li>
+          <li>
+            R. Kakarala (1992). <em>Triple Correlation on Groups</em>. PhD thesis, University of
+            California, Irvine.
+          </li>
+          <li>
+            R. Kondor (2007). A novel set of rotationally and translationally invariant features
+            for images based on the non-commutative bispectrum.
+            <a href="https://arxiv.org/abs/cs/0701127">arXiv:cs/0701127</a>.
+          </li>
+          <li>
+            T. S. Cohen and M. Welling (2016). Group equivariant convolutional networks.
+            <em>ICML</em>.
+          </li>
+          <li>
+            T. S. Cohen, M. Geiger, J. Köhler and M. Welling (2018). Spherical CNNs. <em>ICLR</em>.
+          </li>
+          <li>
+            M. Geiger and T. Smidt (2022). e3nn: Euclidean neural networks.
+            <a href="https://arxiv.org/abs/2207.09453">arXiv:2207.09453</a>.
+          </li>
+          <li>
+            B. S. Veeling, J. Linmans, J. Winkens, T. Cohen and M. Welling (2018). Rotation
+            equivariant CNNs for digital pathology. <em>MICCAI</em>. The PatchCamelyon benchmark.
+          </li>
+          <li>
+            J. Yang, R. Shi, D. Wei, Z. Liu, L. Zhao, B. Ke, H. Pfister and B. Ni (2023). MedMNIST
+            v2: a large-scale lightweight benchmark for 2D and 3D biomedical image classification.
+            <em>Scientific Data</em> 10, 41. The source of OrganMNIST3D.
+          </li>
+          <li>
+            S. Mataigne, J. Mathe, S. Sanborn, C. Hillar and N. Miolane (2024). The selective
+            G-bispectrum and its inversion: applications to G-invariant networks.
+            <em>NeurIPS</em> 37, 115682–115711.
+            <a href="https://arxiv.org/abs/2407.07655">arXiv:2407.07655</a>.
+          </li>
+          <li>
+            A. Lantow and N. Miolane (2026). Selective disk bispectrum: a complete and rotation
+            invariant image descriptor. <em>NeurIPS</em> 2026,
+            <a href="https://arxiv.org/abs/2511.19706">arXiv:2511.19706</a>.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="l-body">
+      <div class="footer-top">
+        <img class="wordmark" data-brand="wordmark" alt="bispectrum" width="138" height="22" />
+        <p class="footer-links">
+          <a href="https://arxiv.org/abs/2605.07270">Paper</a>
+          <a href="https://github.com/geometric-intelligence/bispectrum">Code</a>
+          <a href="https://pypi.org/project/bispectrum/">PyPI</a>
+        </p>
+      </div>
+      <p>
+        Digits from MNIST (LeCun, Cortes and Burges), lifted to the sphere by stereographic
+        projection as in Cohen et al. (2018) and mirrored to read from outside the sphere. Land
+        mask from <code>global-land-mask</code> (GLOBE elevation data).
+      </p>
+    </footer>
+
+  </body>
+</html>

@@ -26,13 +26,17 @@ def link_geoms(model: mujoco.MjModel, links: tuple[str, ...] = MOVING_LINKS) -> 
 
 
 def box_spheres(half_sizes: np.ndarray) -> tuple[np.ndarray, float]:
-    """Balls inside a box. Radius: the smallest half size. Centers: a grid along the two longer sides."""
+    """Balls inside a box. Radius: the smallest half size. Centers: a grid along the two longer sides.
+
+    The center spacing is at most one radius. Between two balls the box face then stays covered to
+    within 0.13 radius (r - sqrt(r^2 - (r/2)^2)). Touching balls (spacing 2 r) leave a gap of 1 radius.
+    """
     half_sizes = np.asarray(half_sizes, dtype=float)
     radius = float(half_sizes.min())
     axes = []
     for h in half_sizes:
         reach = h - radius
-        count = int(np.ceil(reach / radius)) + 1 if reach > 1e-9 else 1
+        count = int(np.ceil(2.0 * reach / radius - 1e-9)) + 1 if reach > 1e-9 else 1
         axes.append(np.linspace(-reach, reach, count) if count > 1 else np.zeros(1))
     centers = np.stack(np.meshgrid(*axes, indexing="ij"), axis=-1).reshape(-1, 3)
     return centers, radius

@@ -1,0 +1,57 @@
+Bootstrap: docker
+From: nvcr.io/nvidia/pytorch:25.04-py3
+
+%labels
+    Author intelligentmachinevision
+    Description urdf2vla GR00T N1.7 Container (NVIDIA Isaac-GR00T 23ace64 + h5py/pydantic/pyyaml) for DESY Maxwell Singularity
+
+%help
+    Replaces urdf2vla's Docker image `urdf2vla/gr00t:23ace64` on EL9 HPC clusters
+    running Singularity (no Docker daemon). Handles LeRobot v2.1 conversion,
+    GR00T N1.7 fine-tuning (>=44 GB GPU), offline release_check, and ZMQ serving.
+
+    Build on a node with internet access & >= 80 GB scratch:
+        bash vla/singularity/build_containers.sh groot
+    Run on a Maxwell GPU node (L40S / A100 / H100 / H200):
+        vla/singularity/run_gr00t.sh -m urdf2vla.gr00t.entry convert_dataset --project projects/franka --dataset demos
+
+%post
+    set -eux
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates curl git ffmpeg libavcodec-dev libavformat-dev libavutil-dev \
+        libswscale-dev pkg-config \
+        && rm -rf /var/lib/apt/lists/*
+
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh
+
+    # Clone NVIDIA/Isaac-GR00T pinned to urdf2vla's verified N1.7 commit (23ace64)
+    mkdir -p /opt/gr00t
+    git clone --filter=blob:none https://github.com/NVIDIA/Isaac-GR00T.git /opt/gr00t
+    cd /opt/gr00t
+    git checkout --detach 23ace64f17aa5015259b8609d371eb61a357c776
+
+    # Sync GR00T N1.7 dependencies + urdf2vla extras (matches docker/Dockerfile.gr00t)
+    uv sync --frozen || uv pip install --python /usr/bin/python3 -e .
+    if [ -x /opt/gr00t/.venv/bin/python ]; then
+        uv pip install --python /opt/gr00t/.venv/bin/python h5py pydantic pyyaml rerun-sdk
+    else
+        uv pip install --system h5py pydantic pyyaml rerun-sdk
+    fi
+
+    mkdir -p /workspace /data/dust /hf_cache /tmp/vla_gr00t_cache
+
+%environment
+    export URDF2VLA_GR00T_ROOT=/opt/gr00t
+    export GR00T_ROOT=/opt/gr00t
+    export HDF5_USE_FILE_LOCKING=FALSE
+    export TOKENIZERS_PARALLELISM=false
+    if [ -x /opt/gr00t/.venv/bin/python ]; then
+        export GR00T_PYTHON=/opt/gr00t/.venv/bin/python
+        export PATH="/opt/gr00t/.venv/bin:${PATH}"
+    else
+        export GR00T_PYTHON=/usr/bin/python3
+    fi
+
+%runscript
+    exec "${GR00T_PYTHON:-python3}" "$@"

@@ -101,18 +101,22 @@ Meaning for practice: a captured real room can give RGB and depth for a simulate
 
 ## Isaac ROS 5.0 and Nvblox
 
-| Fact | Detail |
-|---|---|
-| Platform | ROS 2 Lyrical on Ubuntu 24.04. Jetson, x86_64 with NVIDIA GPU, DGX Spark. |
-| Agent skills | Setup, manipulation, FoundationStereo fine-tuning, pick and place. |
-| FoundationPose | Agent-ready inference library, up to 5.5 times faster. |
-| Environment tool | The blog names Pixi for ROS plus CUDA environments. |
-| Nvblox input | Depth image, color image, pose. Depth camera or 3D LiDAR. |
-| Nvblox output | TSDF reconstruction on the GPU, 2D cost map for Nav2, mesh for RViz. |
-| Nvblox modes | Static, people reconstruction, dynamic reconstruction. |
-| Camera requirement | 30 Hz minimum, jitter within 2 ms. |
+Full digests: [`isaac_ros_5.md`](isaac_ros_5.md) (the blog) and [`isaac_ros_nvblox.md`](isaac_ros_nvblox.md) (the mapping packages).
 
-Isaac ROS needs a container runtime and a local NVIDIA GPU or a Jetson. Plan it for the robot computer, not for the Slurm cluster.
+| Fact | Detail | Source |
+|---|---|---|
+| Release | Isaac ROS 5.0 supports ROS Lyrical on Ubuntu 24.04. | blog |
+| Agent skills | Setup, manipulation, FoundationStereo fine-tuning, pick and place. | blog |
+| FoundationPose | Agent-ready inference library, "up to 5.5x faster" (no baseline given). | blog |
+| Environment tool | The blog names Pixi for ROS plus CUDA environments. | blog |
+| Platforms | Jetson, x86_64 with NVIDIA GPU, DGX Spark. | nvblox docs |
+| Nvblox input | Depth image, color image, pose. Depth camera or 3D LiDAR. | nvblox docs |
+| Nvblox output | TSDF reconstruction on the GPU, 2D cost map for Nav2, mesh for RViz. | nvblox docs |
+| Nvblox modes | Static, people reconstruction, dynamic reconstruction. | nvblox docs |
+| Camera requirement | 30 Hz minimum, jitter within 2 ms. | nvblox docs |
+
+The Isaac ROS nodes need Ubuntu 24.04 with ROS Lyrical: on the Slurm cluster that means a Singularity image.
+The core library runs here without a container: `nvblox_torch` on a GPU node (`slurms/nvblox_torch_check.sh`).
 
 ## Freiburg Introduction to Mobile Robotics (SS16)
 

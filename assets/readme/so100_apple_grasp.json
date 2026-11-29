@@ -1,0 +1,37 @@
+{
+ "ik_position_error_mm": 0.0,
+ "ik_tilt_error_deg": 0.0,
+ "apple_pushed_before_grasp_mm": 0.0,
+ "after_close": {
+  "force_fixed_jaw_N": 19.66,
+  "force_moving_jaw_N": 19.33,
+  "jaw_actuator_torque_Nm": -0.999,
+  "jaw_speed_rad_s": -4e-05
+ },
+ "friction": 0.6,
+ "apple_radius_m": 0.025,
+ "apple_widest_ring_mm": 52.1,
+ "apple_mass_g": 51.2,
+ "weight_N": 0.502,
+ "jaw_angle_rad": 0.5253,
+ "jaw_contact_angle_rad": 0.529,
+ "apple_moved_while_closing_mm": 7.5,
+ "lift_mm": 137.7,
+ "hold_seconds": 3.0,
+ "slip_in_hold_mm": 0.011,
+ "max_apple_speed_in_hold_mm_s": 0.325,
+ "force_fixed_jaw_N": 15.75,
+ "force_moving_jaw_N": 15.88,
+ "success": true,
+ "sim_seconds": 11.69,
+ "timestep_s": 0.002,
+ "arm_joint_rad": {
+  "Rotation": -0.0689,
+  "Pitch": -1.7331,
+  "Elbow": 1.8557,
+  "Wrist_Pitch": -0.1149,
+  "Wrist_Roll": 1.5709
+ },
+ "frames": 351,
+ "scene": "so100_apple_scene.npz"
+}

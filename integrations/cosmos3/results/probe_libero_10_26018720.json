@@ -1,0 +1,82 @@
+{
+  "url": "http://127.0.0.1:40573",
+  "health": {
+    "status": "ok"
+  },
+  "info": {
+    "run_name": "",
+    "checkpoint": "/data/dust/group/it/crystalsfirst/aytac/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000",
+    "config_file": "/data/dust/group/it/crystalsfirst/aytac/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000/config.json",
+    "config_file_type": "json",
+    "guidance": 1.0,
+    "num_steps": 30,
+    "fps": 20,
+    "seed": 0,
+    "action_chunk_size": 16,
+    "max_action_dim": 64,
+    "raw_action_dim": 10,
+    "action_stats_path": "/data/dust/user/oezkanay/src/intelligentmachinevision/third_party/cosmos-framework/cosmos_framework/data/generator/action/normalizer_stats/libero_native_frame_wise_relative_rot6d.json"
+  },
+  "predict": {
+    "keys": [
+      "action",
+      "video"
+    ],
+    "action_steps": 16,
+    "action_numbers": 10,
+    "video_frames": 17,
+    "first_s": 25.031,
+    "median_later_s": 3.243,
+    "min_later_s": 3.237,
+    "max_later_s": 3.244,
+    "calls": 4,
+    "request_bytes": 466704,
+    "answer_bytes": 1134731
+  },
+  "first_action": [
+    -0.1365,
+    0.0207,
+    -0.2019,
+    0.9991,
+    0.0067,
+    -0.0214,
+    -0.0061,
+    0.9991,
+    0.0017,
+    0.0089
+  ],
+  "predict_batch": [
+    {
+      "requested_batch": 1,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 1,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 1.596,
+      "median_later_s": 1.592,
+      "min_later_s": 1.592,
+      "max_later_s": 1.596,
+      "calls": 4,
+      "request_bytes": 466717,
+      "answer_bytes": 3519
+    },
+    {
+      "requested_batch": 2,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 2,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 18.504,
+      "median_later_s": 2.931,
+      "min_later_s": 2.922,
+      "max_later_s": 2.938,
+      "calls": 4,
+      "request_bytes": 933431,
+      "answer_bytes": 7040
+    }
+  ]
+}

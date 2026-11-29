@@ -1,0 +1,1225 @@
+{
+ "unit": "action units of the dataset: joint velocity command in -1..1, gripper position in 0..1",
+ "horizon": 15,
+ "episodes_used": 40,
+ "frames_used": 320,
+ "frames_kept_by_idle_rule": 285,
+ "interval": "95 % percentile bootstrap over episodes, 10000 resamples, seed 0",
+ "recorded_actions": {
+  "mean_abs_per_dimension": [
+   0.1014249652725681,
+   0.21580494210502593,
+   0.100924525976925,
+   0.19082576345570848,
+   0.15203269138199849,
+   0.18463531506925845,
+   0.1773442694042558,
+   0.33176747294124653
+  ],
+  "std_per_dimension": [
+   0.1552981945913541,
+   0.3037185225092543,
+   0.1544293058060571,
+   0.2720141988288795,
+   0.2221315200829536,
+   0.2585972519539875,
+   0.2501205246361516,
+   0.4328837719307608
+  ],
+  "min": -1.0,
+  "max": 1.0
+ },
+ "conditions": {
+  "real": {
+   "label": "pi05_droid, real images and instruction",
+   "kind": "policy",
+   "mae_per_dimension": {
+    "mean": [
+     0.07429916752583003,
+     0.14862144094079582,
+     0.074494161280375,
+     0.13252383608398935,
+     0.11791947287937425,
+     0.141053373585122,
+     0.14598146567160641,
+     0.0726022335528581
+    ],
+    "low": [
+     0.06388911541653035,
+     0.1310541048080068,
+     0.06292825519082204,
+     0.1165871802198791,
+     0.1033027026449968,
+     0.1249677273067581,
+     0.13005947678551946,
+     0.05965293097797799
+    ],
+    "high": [
+     0.08563601305858969,
+     0.16759254049749822,
+     0.08695500415993694,
+     0.1491498411509121,
+     0.13326153221042888,
+     0.15799833467480826,
+     0.16240989591871371,
+     0.08738451959477271
+    ],
+    "episodes": 40
+   },
+   "joint_mae": {
+    "mean": 0.11927041685244184,
+    "low": 0.10768386041489841,
+    "high": 0.13113279524246607,
+    "episodes": 40
+   },
+   "joint_mae_first_8_steps": {
+    "mean": 0.11431231605606781,
+    "low": 0.10344733247288013,
+    "high": 0.12539092017600278,
+    "episodes": 40
+   },
+   "gripper_mae": {
+    "mean": 0.07260223355285808,
+    "low": 0.05965293097797799,
+    "high": 0.08738451959477268,
+    "episodes": 40
+   },
+   "gripper_agreement": {
+    "mean": 0.9481249999999999,
+    "low": 0.9314583333333335,
+    "high": 0.9625,
+    "episodes": 40
+   },
+   "joint_mae_per_step": [
+    0.11674315408606362,
+    0.11719554359533921,
+    0.11720961359108446,
+    0.11568226766575773,
+    0.11317761838872811,
+    0.10879135305230067,
+    0.1101435503650247,
+    0.1155554277042442,
+    0.11741976558619234,
+    0.11976254564377622,
+    0.12070845236932767,
+    0.11985521836660536,
+    0.1275980076748412,
+    0.13261652812207053,
+    0.1365972065752718
+   ],
+   "joint_mae_frames_kept_by_idle_rule": {
+    "mean": 0.11150328403400944,
+    "low": 0.099991788981832,
+    "high": 0.12353676289735023,
+    "episodes": 40
+   }
+  },
+  "real_second_sample": {
+   "label": "pi05_droid, real input, second sample",
+   "kind": "policy",
+   "mae_per_dimension": {
+    "mean": [
+     0.0738687900191842,
+     0.14507089074044136,
+     0.07421083500641923,
+     0.13197199867170542,
+     0.11879234378602484,
+     0.14545450676592594,
+     0.13401544270039628,
+     0.06729943492300614
+    ],
+    "low": [
+     0.06107268234749678,
+     0.12733093769823947,
+     0.060053869080994506,
+     0.1154794996826183,
+     0.10347356068981067,
+     0.1275199996628654,
+     0.11676653915457633,
+     0.056341716822396005
+    ],
+    "high": [
+     0.08829237354025825,
+     0.16490900939566935,
+     0.09042661773397762,
+     0.14893929945365725,
+     0.13512160472433887,
+     0.16434609912160342,
+     0.152515066924622,
+     0.07943325622313341
+    ],
+    "episodes": 40
+   },
+   "joint_mae": {
+    "mean": 0.11762640109858531,
+    "low": 0.10424941635535137,
+    "high": 0.13163253260132887,
+    "episodes": 40
+   },
+   "joint_mae_first_8_steps": {
+    "mean": 0.11201749398851586,
+    "low": 0.09935384782615225,
+    "high": 0.1254342311524442,
+    "episodes": 40
+   },
+   "gripper_mae": {
+    "mean": 0.06729943492300614,
+    "low": 0.05634171682239602,
+    "high": 0.07943325622313342,
+    "episodes": 40
+   },
+   "gripper_agreement": {
+    "mean": 0.9533333333333331,
+    "low": 0.9397916666666667,
+    "high": 0.9658333333333333,
+    "episodes": 40
+   },
+   "joint_mae_per_step": [
+    0.1161639468926839,
+    0.11532631201175361,
+    0.11139163805343662,
+    0.10951569136820911,
+    0.1094235256259976,
+    0.10881317294566302,
+    0.10976502024110227,
+    0.11574064476928089,
+    0.11771780316067917,
+    0.12087447939788036,
+    0.12193842105404318,
+    0.12123922460989967,
+    0.1260132758927842,
+    0.12792932755819905,
+    0.13254353289716733
+   ],
+   "joint_mae_frames_kept_by_idle_rule": {
+    "mean": 0.11040464847866263,
+    "low": 0.09681593631661888,
+    "high": 0.12499490961367073,
+    "episodes": 40
+   }
+  },
+  "noise_images": {
+   "label": "pi05_droid, random-noise images",
+   "kind": "policy",
+   "mae_per_dimension": {
+    "mean": [
+     0.12409939269313428,
+     0.3269867331330256,
+     0.12311443135242114,
+     0.3031985782145227,
+     0.20380929993401273,
+     0.26169093465354176,
+     0.263854649147378,
+     0.20513225827914452
+    ],
+    "low": [
+     0.10756155843842283,
+     0.2963166905869995,
+     0.10586434016376306,
+     0.26978946684573285,
+     0.1829548294482847,
+     0.23946762440824668,
+     0.2399520050733606,
+     0.1744397589964516
+    ],
+    "high": [
+     0.14227057643776858,
+     0.35806512333644885,
+     0.14208080364511705,
+     0.33818556896070096,
+     0.22779962526210865,
+     0.2861414943938814,
+     0.2878212110275764,
+     0.23882547284655675
+    ],
+    "episodes": 40
+   },
+   "joint_mae": {
+    "mean": 0.2295362884468623,
+    "low": 0.21588095785901135,
+    "high": 0.24384791288460053,
+    "episodes": 40
+   },
+   "joint_mae_first_8_steps": {
+    "mean": 0.22593823023363058,
+    "low": 0.21229440593801682,
+    "high": 0.23986310647597758,
+    "episodes": 40
+   },
+   "gripper_mae": {
+    "mean": 0.20513225827914452,
+    "low": 0.17443975899645162,
+    "high": 0.23882547284655686,
+    "episodes": 40
+   },
+   "gripper_agreement": {
+    "mean": 0.8147916666666667,
+    "low": 0.7720833333333333,
+    "high": 0.8539583333333333,
+    "episodes": 40
+   },
+   "joint_mae_per_step": [
+    0.2156098749188557,
+    0.21962952040136327,
+    0.22045909845473158,
+    0.2230997651487964,
+    0.22744485526572386,
+    0.23297602838562465,
+    0.23401297469417592,
+    0.2342737245997736,
+    0.2355228171100189,
+    0.23408898385313742,
+    0.23248053216442105,
+    0.23314115948905717,
+    0.2330559453305253,
+    0.2352366403046323,
+    0.2320124065820977
+   ],
+   "joint_mae_frames_kept_by_idle_rule": {
+    "mean": 0.2351692436638933,
+    "low": 0.21984428700194508,
+    "high": 0.2509385229463816,
+    "episodes": 40
+   }
+  },
+  "wrong_instruction": {
+   "label": "pi05_droid, wrong instruction",
+   "kind": "policy",
+   "mae_per_dimension": {
+    "mean": [
+     0.09581627466953183,
+     0.2202952745505003,
+     0.09486969414266527,
+     0.20144042032399723,
+     0.1609517445378788,
+     0.1859118774267732,
+     0.19366330678844104,
+     0.09113623169844053
+    ],
+    "low": [
+     0.08222974117527357,
+     0.19332867517711813,
+     0.08078905041781953,
+     0.17486100738277993,
+     0.13904278966860734,
+     0.16509049140729543,
+     0.17434184586629084,
+     0.07608151159099397
+    ],
+    "high": [
+     0.11065670722197771,
+     0.24951729243483523,
+     0.11024966265132419,
+     0.2296633048537884,
+     0.18429896453203057,
+     0.20808294940795996,
+     0.21403853100065742,
+     0.10720629197626232
+    ],
+    "episodes": 40
+   },
+   "joint_mae": {
+    "mean": 0.1647069417771125,
+    "low": 0.14791009637267516,
+    "high": 0.1827328285957074,
+    "episodes": 40
+   },
+   "joint_mae_first_8_steps": {
+    "mean": 0.1609932495423321,
+    "low": 0.14341693920017543,
+    "high": 0.18010873011681522,
+    "episodes": 40
+   },
+   "gripper_mae": {
+    "mean": 0.09113623169844055,
+    "low": 0.07608151159099395,
+    "high": 0.10720629197626232,
+    "episodes": 40
+   },
+   "gripper_agreement": {
+    "mean": 0.9285416666666666,
+    "low": 0.909375,
+    "high": 0.9458333333333332,
+    "episodes": 40
+   },
+   "joint_mae_per_step": [
+    0.1586592734956091,
+    0.16133487592916898,
+    0.16083932941076792,
+    0.15974703446552732,
+    0.1597306665950981,
+    0.15919965014484266,
+    0.16235852290948177,
+    0.16607664338816064,
+    0.16683459239244564,
+    0.16468869068759764,
+    0.16283931973171498,
+    0.16567338909732313,
+    0.1700739932137446,
+    0.1750263051422216,
+    0.17752184005298338
+   ],
+   "joint_mae_frames_kept_by_idle_rule": {
+    "mean": 0.15935090764853782,
+    "low": 0.14142104841327763,
+    "high": 0.17840907321550656,
+    "episodes": 40
+   }
+  },
+  "zero_action": {
+   "label": "baseline: zero action",
+   "kind": "baseline",
+   "mae_per_dimension": {
+    "mean": [
+     0.1014249652725681,
+     0.21580494210502596,
+     0.100924525976925,
+     0.1908257634557085,
+     0.15203269138199849,
+     0.1846353150692584,
+     0.17734426940425577,
+     0.33176747294124653
+    ],
+    "low": [
+     0.08690846396478845,
+     0.1943554938749334,
+     0.08704663892443758,
+     0.1670435579692075,
+     0.1354200175531999,
+     0.16829263939621888,
+     0.16015369149009176,
+     0.26150136274643226
+    ],
+    "high": [
+     0.11715193104184875,
+     0.23934786738089478,
+     0.1161259475751087,
+     0.21588683983693313,
+     0.17006133942701576,
+     0.20118059856523188,
+     0.1954359116560746,
+     0.4023170872793838
+    ],
+    "episodes": 40
+   },
+   "joint_mae": {
+    "mean": 0.16042749609510573,
+    "low": 0.1484999546574504,
+    "high": 0.17319257308267968,
+    "episodes": 40
+   },
+   "joint_mae_first_8_steps": {
+    "mean": 0.16457035100204107,
+    "low": 0.15166123586850755,
+    "high": 0.1786747575851524,
+    "episodes": 40
+   },
+   "gripper_mae": {
+    "mean": 0.33176747294124653,
+    "low": 0.26150136274643226,
+    "high": 0.4023170872793838,
+    "episodes": 40
+   },
+   "gripper_agreement": {
+    "mean": 0.6539583333333334,
+    "low": 0.5810416666666667,
+    "high": 0.7262500000000001,
+    "episodes": 40
+   },
+   "joint_mae_per_step": [
+    0.162646902081806,
+    0.16469081069852792,
+    0.16358989380228117,
+    0.1644893254766845,
+    0.16552013412062447,
+    0.16562127050575653,
+    0.1655528961762057,
+    0.16445157515444242,
+    0.16603674666715168,
+    0.1612276802500022,
+    0.1580368835801989,
+    0.15422253629762234,
+    0.15209116751718374,
+    0.1483950310017909,
+    0.14983958809630796
+   ],
+   "joint_mae_frames_kept_by_idle_rule": {
+    "mean": 0.17224956496774757,
+    "low": 0.15831089602692444,
+    "high": 0.18714607544475712,
+    "episodes": 40
+   }
+  },
+  "repeat_last_action": {
+   "label": "baseline: repeat the last recorded action",
+   "kind": "baseline",
+   "mae_per_dimension": {
+    "mean": [
+     0.08521357491426768,
+     0.16241882514172706,
+     0.08563100875324683,
+     0.14168955167428124,
+     0.13416709242207833,
+     0.16524303717274502,
+     0.14347234671835282,
+     0.06467607373760983
+    ],
+    "low": [
+     0.07321641926680002,
+     0.14795278162524547,
+     0.07072965429720564,
+     0.12632758618706488,
+     0.12041926814401355,
+     0.14764268272542744,
+     0.1256830168535969,
+     0.049363390638537875
+    ],
+    "high": [
+     0.09848372207035216,
+     0.17663840849745846,
+     0.10284593197627984,
+     0.15655895386004992,
+     0.14817799885223765,
+     0.1834206485952771,
+     0.16201237138400829,
+     0.08036428003242721
+    ],
+    "episodes": 40
+   },
+   "joint_mae": {
+    "mean": 0.13111934811381415,
+    "low": 0.12029543718930578,
+    "high": 0.14223263175733253,
+    "episodes": 40
+   },
+   "joint_mae_first_8_steps": {
+    "mean": 0.0863161709367107,
+    "low": 0.07784039397438275,
+    "high": 0.09523920098315682,
+    "episodes": 40
+   },
+   "gripper_mae": {
+    "mean": 0.06467607373760983,
+    "low": 0.04936339063853787,
+    "high": 0.0803642800324272,
+    "episodes": 40
+   },
+   "gripper_agreement": {
+    "mean": 0.9445833333333333,
+    "low": 0.9256250000000001,
+    "high": 0.9620833333333334,
+    "episodes": 40
+   },
+   "joint_mae_per_step": [
+    0.022313570837131435,
+    0.04281472310160065,
+    0.06161199282379114,
+    0.08122905366532303,
+    0.0975426868179235,
+    0.11405636144775408,
+    0.1284059074803401,
+    0.14255507131982179,
+    0.15627578177594686,
+    0.16596175027603793,
+    0.17464613504204993,
+    0.18440822822262734,
+    0.19442080548968477,
+    0.19835995201652604,
+    0.20218820139065344
+   ],
+   "joint_mae_frames_kept_by_idle_rule": {
+    "mean": 0.13793749306760644,
+    "low": 0.12623540463409055,
+    "high": 0.15017954259362773,
+    "episodes": 40
+   }
+  }
+ },
+ "paired_differences": {
+  "real_second_sample_minus_real": {
+   "joint_mae": {
+    "mean": -0.0016440157538565314,
+    "low": -0.007818067293556743,
+    "high": 0.004672358782741089,
+    "episodes": 40,
+    "distinguishable": false
+   },
+   "gripper_mae": {
+    "mean": -0.005302798629851947,
+    "low": -0.016587231724814196,
+    "high": 0.005829963697222086,
+    "episodes": 40,
+    "distinguishable": false
+   }
+  },
+  "noise_images_minus_real": {
+   "joint_mae": {
+    "mean": 0.11026587159442047,
+    "low": 0.09900210096978732,
+    "high": 0.12141039246969366,
+    "episodes": 40,
+    "distinguishable": true
+   },
+   "gripper_mae": {
+    "mean": 0.13253002472628644,
+    "low": 0.10336015760012515,
+    "high": 0.16493503188152103,
+    "episodes": 40,
+    "distinguishable": true
+   }
+  },
+  "wrong_instruction_minus_real": {
+   "joint_mae": {
+    "mean": 0.04543652492467066,
+    "low": 0.0354199515174756,
+    "high": 0.05611168811220785,
+    "episodes": 40,
+    "distinguishable": true
+   },
+   "gripper_mae": {
+    "mean": 0.018533998145582473,
+    "low": 0.007711420775293299,
+    "high": 0.030133192299362475,
+    "episodes": 40,
+    "distinguishable": true
+   }
+  },
+  "zero_action_minus_real": {
+   "joint_mae": {
+    "mean": 0.041157079242663895,
+    "low": 0.031871177119617324,
+    "high": 0.05107390408573472,
+    "episodes": 40,
+    "distinguishable": true
+   },
+   "gripper_mae": {
+    "mean": 0.2591652393883884,
+    "low": 0.19380630431766435,
+    "high": 0.3240261086029566,
+    "episodes": 40,
+    "distinguishable": true
+   }
+  },
+  "repeat_last_action_minus_real": {
+   "joint_mae": {
+    "mean": 0.011848931261372292,
+    "low": 0.004289249488076134,
+    "high": 0.01935266902838913,
+    "episodes": 40,
+    "distinguishable": true
+   },
+   "gripper_mae": {
+    "mean": -0.007926159815248236,
+    "low": -0.022482826603448913,
+    "high": 0.006738891995913097,
+    "episodes": 40,
+    "distinguishable": false
+   }
+  }
+ },
+ "prediction_distance_joint": {
+  "real_to_second_sample": {
+   "mean": 0.09620102101661644,
+   "low": 0.08587863360259454,
+   "high": 0.10703450233691174,
+   "episodes": 40
+  },
+  "real_to_noise_images": {
+   "mean": 0.208888905410554,
+   "low": 0.19416577340569882,
+   "high": 0.22469297836987592,
+   "episodes": 40
+  },
+  "real_to_wrong_instruction": {
+   "mean": 0.09562299576603586,
+   "low": 0.08146147301776324,
+   "high": 0.11096751668371714,
+   "episodes": 40
+  }
+ },
+ "per_episode_joint_mae": {
+  "episode": [
+   12,
+   36,
+   48,
+   60,
+   84,
+   96,
+   108,
+   120,
+   132,
+   144,
+   156,
+   168,
+   180,
+   192,
+   204,
+   216,
+   228,
+   240,
+   264,
+   276,
+   288,
+   312,
+   324,
+   336,
+   348,
+   360,
+   372,
+   384,
+   396,
+   408,
+   456,
+   468,
+   480,
+   492,
+   504,
+   516,
+   540,
+   576,
+   588,
+   600
+  ],
+  "real": [
+   0.20176893395019402,
+   0.12551698578684126,
+   0.12959339825871158,
+   0.13131727704093452,
+   0.15389041234084577,
+   0.09745940441370685,
+   0.11026638143691256,
+   0.1352360981208858,
+   0.08728474209103942,
+   0.16225869523132647,
+   0.09359497579348629,
+   0.06524475147352464,
+   0.14191865769628625,
+   0.11371326394377977,
+   0.145225316610324,
+   0.07764971711624072,
+   0.11627564051488447,
+   0.12937399336823194,
+   0.19722529253500104,
+   0.11344418481301036,
+   0.11502305929618122,
+   0.10129281267048525,
+   0.11801628621395663,
+   0.1885449884665042,
+   0.06495691098110642,
+   0.13632269291137653,
+   0.07568208224726769,
+   0.11075907549080857,
+   0.04835440772163822,
+   0.06321858251593986,
+   0.14653309079742083,
+   0.07027957397902937,
+   0.09545941994573433,
+   0.11897393642818033,
+   0.09334137935730395,
+   0.20741374643874283,
+   0.09467557249955556,
+   0.14523628491222923,
+   0.09925626478026525,
+   0.14921838390778008
+  ],
+  "real_second_sample": [
+   0.2090072814559791,
+   0.12154049986665388,
+   0.08062910311399618,
+   0.12640358871448693,
+   0.14308315702523555,
+   0.11424352292957346,
+   0.09128583517663318,
+   0.10608047958538516,
+   0.09028819469027759,
+   0.15668495860992956,
+   0.08724023884371229,
+   0.05504885584864039,
+   0.20140176275420288,
+   0.11252297121218222,
+   0.13094071441915958,
+   0.07854530167778945,
+   0.11454782692759113,
+   0.11384942000988439,
+   0.18600775222387567,
+   0.1419820225853582,
+   0.10402875994597201,
+   0.08608899295724544,
+   0.10399040525695036,
+   0.2001592600854945,
+   0.05207660378129621,
+   0.14103195486016315,
+   0.07064978864417604,
+   0.13614088005277858,
+   0.06592812294179337,
+   0.05453585984259003,
+   0.17149605150783281,
+   0.08512551500558738,
+   0.11158705940892111,
+   0.11717073553658375,
+   0.07085816478411472,
+   0.2436592603579206,
+   0.09052590388473616,
+   0.0901069198947937,
+   0.1068415377410644,
+   0.1417207797828517
+  ],
+  "noise_images": [
+   0.22500172109975392,
+   0.2126040369459694,
+   0.22173181117132298,
+   0.1873606719221867,
+   0.27506482572302954,
+   0.2215695199073161,
+   0.20638587983526474,
+   0.24752990991602034,
+   0.20588220080352498,
+   0.35838518608433795,
+   0.20826749703330377,
+   0.19289312773764086,
+   0.255892896914099,
+   0.2489950114818273,
+   0.29877999403898337,
+   0.17543958839035462,
+   0.24176432526158292,
+   0.22225059732920768,
+   0.2987477789987667,
+   0.21064157782678927,
+   0.24618578159494264,
+   0.283659544042447,
+   0.19832301603510333,
+   0.31780775530199523,
+   0.1648238651595685,
+   0.2657764753680691,
+   0.17056948029829191,
+   0.24570412520661725,
+   0.20176775618815343,
+   0.15047803339255456,
+   0.2793157700083889,
+   0.1529657791056402,
+   0.17809851787155936,
+   0.27758871901024573,
+   0.24745794706465415,
+   0.24831640895341547,
+   0.2222383630144526,
+   0.1875751853293181,
+   0.2240324180358389,
+   0.2035784384719541
+  ],
+  "wrong_instruction": [
+   0.27493035363790547,
+   0.12682414900104327,
+   0.164612519467458,
+   0.1651459315066634,
+   0.2011070009409066,
+   0.16806544638700607,
+   0.13763129721464976,
+   0.18835145528292438,
+   0.13785574911090914,
+   0.203710944229932,
+   0.09948351963372454,
+   0.09315664875842068,
+   0.16455832237240417,
+   0.1370920139753622,
+   0.16561174717035237,
+   0.20825495980821432,
+   0.19153971802724892,
+   0.20103429655521954,
+   0.3274050790860489,
+   0.15256677943106042,
+   0.16844576793625946,
+   0.10154852226794756,
+   0.1309945993961688,
+   0.19399365360277754,
+   0.06622939403473413,
+   0.23253808476403004,
+   0.10594807699868287,
+   0.19618334949876984,
+   0.06881431409205335,
+   0.1303050451934889,
+   0.21111938475727104,
+   0.10121207808741173,
+   0.17153590884339567,
+   0.18332672973410935,
+   0.10683549760829224,
+   0.31166959142216155,
+   0.1401038437036821,
+   0.17143610822186894,
+   0.1336763598377687,
+   0.15342342948617216
+  ],
+  "zero_action": [
+   0.22547451765082466,
+   0.1512112870680756,
+   0.1369445963053944,
+   0.1374396605075552,
+   0.13743073411543655,
+   0.1338429929637912,
+   0.11297739652838486,
+   0.1867730241870006,
+   0.10455326682407586,
+   0.18006170023467605,
+   0.13347954670318274,
+   0.10580817847368876,
+   0.17384934579692007,
+   0.11574154628897737,
+   0.1829559137682449,
+   0.10001746207076286,
+   0.14590761651537226,
+   0.22536253734360798,
+   0.20999696614152136,
+   0.158807331628064,
+   0.1827485619696485,
+   0.1747641944560677,
+   0.1622350912647172,
+   0.22386482845804062,
+   0.11073770344597678,
+   0.22073668871657684,
+   0.13623512376685715,
+   0.17012600516385906,
+   0.11408778644604138,
+   0.13390935628738676,
+   0.19226581498544312,
+   0.1510420740516782,
+   0.15138849067372706,
+   0.24864459042631398,
+   0.15523631259496878,
+   0.24576454824257649,
+   0.15926565014728805,
+   0.12388188355221896,
+   0.15179625473287203,
+   0.14973326330641396
+  ],
+  "repeat_last_action": [
+   0.1699565816617992,
+   0.1077399300592896,
+   0.11259642587974235,
+   0.11829678953841893,
+   0.17166168563708195,
+   0.11965935822499994,
+   0.10097681729277524,
+   0.13481090340913698,
+   0.12364899373359159,
+   0.1420691224080656,
+   0.11839100116615424,
+   0.06209282296776586,
+   0.19575401467699782,
+   0.100668572856254,
+   0.14988793989200044,
+   0.1059713102541569,
+   0.12999047397073205,
+   0.16963630513048322,
+   0.20443443041991227,
+   0.14434838155595703,
+   0.1295842514585231,
+   0.10157355074562864,
+   0.07595911705374463,
+   0.18267782800869015,
+   0.0826922155371557,
+   0.17215834156592058,
+   0.12187478930824172,
+   0.1260367120239001,
+   0.060459003205254526,
+   0.09329307666173138,
+   0.14446261243659442,
+   0.13782683315067473,
+   0.13293545134641221,
+   0.1454302391600712,
+   0.10554305443476464,
+   0.2208987849565823,
+   0.1456402262477024,
+   0.11859269483032958,
+   0.1250430207629138,
+   0.13950026092241474
+  ]
+ },
+ "dataset": {
+  "repo_id": "cadene/droid_1.0.1",
+  "revision": "56b622ac23335c2bb5909e1e3c72416033c65acf",
+  "license_tag_on_the_card": "apache-2.0",
+  "sample_bytes": 95513604,
+  "sample_files": 133,
+  "fps": 15,
+  "selection": {
+   "candidates": "episodes 0, 12, 24, ... up to 996",
+   "wanted": 40,
+   "min_frames": 60,
+   "rule": "the first candidates with an instruction, the success flag and enough frames"
+  },
+  "candidates_left_out": 11,
+  "column_check_max_abs": {
+   "action_minus_joint_position": 0.0,
+   "action_minus_joint_velocity": 4.490578711032867
+  },
+  "action_used": "action.joint_velocity (7) + action.gripper_position (1)",
+  "in_training_data": "probably: DROID 1.0.1 is the dataset version that openpi names for its DROID policies; the list of training episodes of pi05_droid is not public"
+ },
+ "policy": {
+  "config": "pi05_droid",
+  "model_class": "Pi0Config",
+  "action_horizon": 15,
+  "start_noise_shape": [
+   15,
+   32
+  ],
+  "load_seconds": 6.3,
+  "first_call_seconds": 12.84,
+  "calls_timed": 1279,
+  "mean_ms_per_call": 82.3
+ },
+ "input": {
+  "images": "exterior_1_left and wrist_left, 180 x 320, resize_with_pad to 224 x 224",
+  "state": "7 joint positions and 1 gripper position of the same frame",
+  "frames_per_episode": 8,
+  "seed": 0,
+  "noise_images": "uniform random uint8, 224 x 224 x 3, new for each frame",
+  "wrong_instruction": "the instruction of the next episode with a different text",
+  "same_start_noise": "real, noise_images and wrong_instruction share the flow-matching start noise of a frame"
+ },
+ "episodes": [
+  {
+   "episode": 12,
+   "frames": 112,
+   "instruction": "Close the open drawer",
+   "wrong_instruction": "Flip the left light switch on the wall"
+  },
+  {
+   "episode": 36,
+   "frames": 102,
+   "instruction": "Flip the left light switch on the wall",
+   "wrong_instruction": "Turn off the switch of the second slot from the left on the adapter"
+  },
+  {
+   "episode": 48,
+   "frames": 131,
+   "instruction": "Turn off the switch of the second slot from the left on the adapter",
+   "wrong_instruction": "Remove the glass lid from the silver pot and put it on the blue towel on the table"
+  },
+  {
+   "episode": 60,
+   "frames": 179,
+   "instruction": "Remove the glass lid from the silver pot and put it on the blue towel on the table",
+   "wrong_instruction": "Get the keys and put them on the yellow sponge"
+  },
+  {
+   "episode": 84,
+   "frames": 280,
+   "instruction": "Get the keys and put them on the yellow sponge",
+   "wrong_instruction": "Put the used napkin in the orange packet and then the bin"
+  },
+  {
+   "episode": 96,
+   "frames": 312,
+   "instruction": "Put the used napkin in the orange packet and then the bin",
+   "wrong_instruction": "Remove the blue scoop from the blue bowl put it in the yellow bowl"
+  },
+  {
+   "episode": 108,
+   "frames": 224,
+   "instruction": "Remove the blue scoop from the blue bowl put it in the yellow bowl",
+   "wrong_instruction": "Hang the towel on the black bar"
+  },
+  {
+   "episode": 120,
+   "frames": 312,
+   "instruction": "Hang the towel on the black bar",
+   "wrong_instruction": "Remove the tissue box from the open upper cabinet"
+  },
+  {
+   "episode": 132,
+   "frames": 241,
+   "instruction": "Remove the tissue box from the open upper cabinet",
+   "wrong_instruction": "Close the doors to the two compartments"
+  },
+  {
+   "episode": 144,
+   "frames": 400,
+   "instruction": "Close the doors to the two compartments",
+   "wrong_instruction": "Put all the objects in the measuring cup into the red bowl and press the red button on the thing"
+  },
+  {
+   "episode": 156,
+   "frames": 657,
+   "instruction": "Put all the objects in the measuring cup into the red bowl and press the red button on the thing",
+   "wrong_instruction": "Put the blue cup inside the white cup then put the orange cup inside the blue cup"
+  },
+  {
+   "episode": 168,
+   "frames": 301,
+   "instruction": "Put the blue cup inside the white cup then put the orange cup inside the blue cup",
+   "wrong_instruction": "Open the topmost drawer."
+  },
+  {
+   "episode": 180,
+   "frames": 208,
+   "instruction": "Open the topmost drawer.",
+   "wrong_instruction": "Pick up the orange ring on the right and place it on the wooden stand"
+  },
+  {
+   "episode": 192,
+   "frames": 407,
+   "instruction": "Pick up the orange ring on the right and place it on the wooden stand",
+   "wrong_instruction": "Pour the beans on the plate into the bowl"
+  },
+  {
+   "episode": 204,
+   "frames": 462,
+   "instruction": "Pour the beans on the plate into the bowl",
+   "wrong_instruction": "Pick up the sachet on the left and throw it in the bin"
+  },
+  {
+   "episode": 216,
+   "frames": 428,
+   "instruction": "Pick up the sachet on the left and throw it in the bin",
+   "wrong_instruction": "Remove the marker from the cup and put it on the table"
+  },
+  {
+   "episode": 228,
+   "frames": 178,
+   "instruction": "Remove the marker from the cup and put it on the table",
+   "wrong_instruction": "Click the button on the mouse."
+  },
+  {
+   "episode": 240,
+   "frames": 115,
+   "instruction": "Click the button on the mouse.",
+   "wrong_instruction": "Open the cabinet door"
+  },
+  {
+   "episode": 264,
+   "frames": 109,
+   "instruction": "Open the cabinet door",
+   "wrong_instruction": "Turn on the light using the switch on the left"
+  },
+  {
+   "episode": 276,
+   "frames": 162,
+   "instruction": "Turn on the light using the switch on the left",
+   "wrong_instruction": "Put the white plate in the oven"
+  },
+  {
+   "episode": 288,
+   "frames": 238,
+   "instruction": "Put the white plate in the oven",
+   "wrong_instruction": "Move the cloth"
+  },
+  {
+   "episode": 312,
+   "frames": 96,
+   "instruction": "Move the cloth",
+   "wrong_instruction": "Close the right cabinet door"
+  },
+  {
+   "episode": 324,
+   "frames": 361,
+   "instruction": "Close the right cabinet door",
+   "wrong_instruction": "Move the white pillow case to the right, unfold the white pillow case downwards on the bed"
+  },
+  {
+   "episode": 336,
+   "frames": 327,
+   "instruction": "Move the white pillow case to the right, unfold the white pillow case downwards on the bed",
+   "wrong_instruction": "Remove the packet from the sink"
+  },
+  {
+   "episode": 348,
+   "frames": 241,
+   "instruction": "Remove the packet from the sink",
+   "wrong_instruction": "Put the tissue dispenser on the white lid"
+  },
+  {
+   "episode": 360,
+   "frames": 181,
+   "instruction": "Put the tissue dispenser on the white lid",
+   "wrong_instruction": "Put the spiky plastic toy in the green bowl"
+  },
+  {
+   "episode": 372,
+   "frames": 155,
+   "instruction": "Put the spiky plastic toy in the green bowl",
+   "wrong_instruction": "Put the white tape and the plastic in the open drawer then close the drawer"
+  },
+  {
+   "episode": 384,
+   "frames": 536,
+   "instruction": "Put the white tape and the plastic in the open drawer then close the drawer",
+   "wrong_instruction": "Remove the marker from the mug cup and put it on the table"
+  },
+  {
+   "episode": 396,
+   "frames": 190,
+   "instruction": "Remove the marker from the mug cup and put it on the table",
+   "wrong_instruction": "Move two orange blocks from the bowl to the table"
+  },
+  {
+   "episode": 408,
+   "frames": 174,
+   "instruction": "Move two orange blocks from the bowl to the table",
+   "wrong_instruction": "Move the black pot to the left side of the stovetop."
+  },
+  {
+   "episode": 456,
+   "frames": 308,
+   "instruction": "Move the black pot to the left side of the stovetop.",
+   "wrong_instruction": "Place the marker on the desk"
+  },
+  {
+   "episode": 468,
+   "frames": 115,
+   "instruction": "Place the marker on the desk",
+   "wrong_instruction": "Pick up the star object shaped and put it on top of the other objects"
+  },
+  {
+   "episode": 480,
+   "frames": 140,
+   "instruction": "Pick up the star object shaped and put it on top of the other objects",
+   "wrong_instruction": "Place the white and blue carton on its side"
+  },
+  {
+   "episode": 492,
+   "frames": 145,
+   "instruction": "Place the white and blue carton on its side",
+   "wrong_instruction": "Pick up the yellow cloth and put it flat to the left side of the table"
+  },
+  {
+   "episode": 504,
+   "frames": 330,
+   "instruction": "Pick up the yellow cloth and put it flat to the left side of the table",
+   "wrong_instruction": "Open the door of the upper middle compartment"
+  },
+  {
+   "episode": 516,
+   "frames": 286,
+   "instruction": "Open the door of the upper middle compartment",
+   "wrong_instruction": "Use the tissue to wipe the cover of the book"
+  },
+  {
+   "episode": 540,
+   "frames": 290,
+   "instruction": "Use the tissue to wipe the cover of the book",
+   "wrong_instruction": "Move the pan handle to the right"
+  },
+  {
+   "episode": 576,
+   "frames": 319,
+   "instruction": "Move the pan handle to the right",
+   "wrong_instruction": "Take the jacket off the back of the chair and put it on the seat"
+  },
+  {
+   "episode": 588,
+   "frames": 182,
+   "instruction": "Take the jacket off the back of the chair and put it on the seat",
+   "wrong_instruction": "Close the open upper cabinet door"
+  },
+  {
+   "episode": 600,
+   "frames": 229,
+   "instruction": "Close the open upper cabinet door",
+   "wrong_instruction": "Close the open drawer"
+  }
+ ],
+ "gpu": "NVIDIA A100-PCIE-40GB, 40960 MiB",
+ "jax": "0.5.3",
+ "openpi_commit": "215abfb217dbac7d5f1273282331b9b1866c0479",
+ "raw_predictions": "/data/dust/group/it/crystalsfirst/aytac/openpi/droid_sample/real_frames_pi05_droid.npz"
+}

@@ -1,0 +1,255 @@
+{
+ "job": "26017125",
+ "host": "max-wng051.desy.de",
+ "seed": 7,
+ "pythonhashseed": "0",
+ "trials_per_task": 1,
+ "tasks": 20,
+ "openpi_against_ours": {
+  "same_result": 20,
+  "same_result_and_steps": 9,
+  "mean_step_difference": 2.25
+ },
+ "ours_against_ours_again": {
+  "same_result": 18,
+  "same_result_and_steps": 5,
+  "mean_step_difference": 12.65
+ },
+ "openpi_against_ours_again": {
+  "same_result": 18,
+  "same_result_and_steps": 4,
+  "mean_step_difference": 13.3
+ },
+ "mean_steps": {
+  "openpi": 107.9,
+  "ours": 108.0,
+  "ours2": 118.2
+ },
+ "successes": {
+  "openpi": 20,
+  "ours": 20,
+  "ours2": 18
+ },
+ "rows": [
+  {
+   "suite": "libero_spatial",
+   "task_id": 0,
+   "task": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "openpi_success": true,
+   "openpi_steps": 101,
+   "ours_success": true,
+   "ours_steps": 104,
+   "ours2_success": true,
+   "ours2_steps": 102
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 1,
+   "task": "pick up the black bowl next to the ramekin and place it on the plate",
+   "openpi_success": true,
+   "openpi_steps": 115,
+   "ours_success": true,
+   "ours_steps": 114,
+   "ours2_success": true,
+   "ours2_steps": 110
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 2,
+   "task": "pick up the black bowl from table center and place it on the plate",
+   "openpi_success": true,
+   "openpi_steps": 126,
+   "ours_success": true,
+   "ours_steps": 126,
+   "ours2_success": true,
+   "ours2_steps": 129
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 3,
+   "task": "pick up the black bowl on the cookie box and place it on the plate",
+   "openpi_success": true,
+   "openpi_steps": 87,
+   "ours_success": true,
+   "ours_steps": 87,
+   "ours2_success": true,
+   "ours2_steps": 86
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 4,
+   "task": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "openpi_success": true,
+   "openpi_steps": 115,
+   "ours_success": true,
+   "ours_steps": 116,
+   "ours2_success": true,
+   "ours2_steps": 115
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 5,
+   "task": "pick up the black bowl on the ramekin and place it on the plate",
+   "openpi_success": true,
+   "openpi_steps": 87,
+   "ours_success": true,
+   "ours_steps": 87,
+   "ours2_success": true,
+   "ours2_steps": 107
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 6,
+   "task": "pick up the black bowl next to the cookie box and place it on the plate",
+   "openpi_success": true,
+   "openpi_steps": 108,
+   "ours_success": true,
+   "ours_steps": 110,
+   "ours2_success": true,
+   "ours2_steps": 103
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 7,
+   "task": "pick up the black bowl on the stove and place it on the plate",
+   "openpi_success": true,
+   "openpi_steps": 124,
+   "ours_success": true,
+   "ours_steps": 124,
+   "ours2_success": false,
+   "ours2_steps": 220
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 8,
+   "task": "pick up the black bowl next to the plate and place it on the plate",
+   "openpi_success": true,
+   "openpi_steps": 109,
+   "ours_success": true,
+   "ours_steps": 100,
+   "ours2_success": true,
+   "ours2_steps": 100
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 9,
+   "task": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "openpi_success": true,
+   "openpi_steps": 116,
+   "ours_success": true,
+   "ours_steps": 121,
+   "ours2_success": false,
+   "ours2_steps": 220
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 0,
+   "task": "open the middle drawer of the cabinet",
+   "openpi_success": true,
+   "openpi_steps": 127,
+   "ours_success": true,
+   "ours_steps": 127,
+   "ours2_success": true,
+   "ours2_steps": 124
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 1,
+   "task": "put the bowl on the stove",
+   "openpi_success": true,
+   "openpi_steps": 87,
+   "ours_success": true,
+   "ours_steps": 90,
+   "ours2_success": true,
+   "ours2_steps": 86
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 2,
+   "task": "put the wine bottle on top of the cabinet",
+   "openpi_success": true,
+   "openpi_steps": 81,
+   "ours_success": true,
+   "ours_steps": 81,
+   "ours2_success": true,
+   "ours2_steps": 78
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 3,
+   "task": "open the top drawer and put the bowl inside",
+   "openpi_success": true,
+   "openpi_steps": 188,
+   "ours_success": true,
+   "ours_steps": 181,
+   "ours2_success": true,
+   "ours2_steps": 187
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 4,
+   "task": "put the bowl on top of the cabinet",
+   "openpi_success": true,
+   "openpi_steps": 86,
+   "ours_success": true,
+   "ours_steps": 84,
+   "ours2_success": true,
+   "ours2_steps": 87
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 5,
+   "task": "push the plate to the front of the stove",
+   "openpi_success": true,
+   "openpi_steps": 128,
+   "ours_success": true,
+   "ours_steps": 138,
+   "ours2_success": true,
+   "ours2_steps": 139
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 6,
+   "task": "put the cream cheese in the bowl",
+   "openpi_success": true,
+   "openpi_steps": 86,
+   "ours_success": true,
+   "ours_steps": 86,
+   "ours2_success": true,
+   "ours2_steps": 86
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 7,
+   "task": "turn on the stove",
+   "openpi_success": true,
+   "openpi_steps": 84,
+   "ours_success": true,
+   "ours_steps": 84,
+   "ours2_success": true,
+   "ours2_steps": 84
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 8,
+   "task": "put the bowl on the plate",
+   "openpi_success": true,
+   "openpi_steps": 80,
+   "ours_success": true,
+   "ours_steps": 78,
+   "ours2_success": true,
+   "ours2_steps": 78
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 9,
+   "task": "put the wine bottle on the rack",
+   "openpi_success": true,
+   "openpi_steps": 123,
+   "ours_success": true,
+   "ours_steps": 123,
+   "ours2_success": true,
+   "ours2_steps": 123
+  }
+ ]
+}

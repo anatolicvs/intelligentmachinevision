@@ -21,7 +21,8 @@
   nav button.active { border-color: var(--accent); color: var(--accent); }
   nav button small { display: block; color: var(--muted); }
   main { flex: 1; min-width: 0; position: relative; }
-  #viewer { position: absolute; inset: 0; }
+  /* The Rerun web viewer sets `position: relative` on this element at start. Keep it absolute so it fills the page. */
+  #viewer { position: absolute !important; inset: 0; }
   #status { position: absolute; left: 12px; bottom: 10px; color: var(--muted); font-size: 12px; pointer-events: none; }
   @media (max-width: 700px) { body { flex-direction: column; } nav { width: 100%; min-width: 0; max-height: 35%; border-right: 0; border-bottom: 1px solid var(--line); } }
 </style>

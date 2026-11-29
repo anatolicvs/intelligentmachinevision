@@ -1,0 +1,38 @@
+{
+  "gpu": "NVIDIA H200 NVL",
+  "torch": "2.9.1+cu128",
+  "nvblox_torch": "0.0.10.dev1+cu12ubuntu22",
+  "host": "max-hpcgwg002.desy.de",
+  "voxel_m": 0.01,
+  "views": 8,
+  "observed_voxels": {
+    "numpy": 138756,
+    "nvblox": 138756,
+    "both": 138756,
+    "jaccard": 1.0
+  },
+  "tsdf_band_vs_each_other_mm": {
+    "mean_abs": 0.0,
+    "p95_abs": 0.0
+  },
+  "tsdf_band_vs_truth_mm": {
+    "numpy": 7.872,
+    "nvblox": 7.872
+  },
+  "weight_band": {
+    "numpy_mean": 4.9438,
+    "nvblox_mean": 4.9438,
+    "max_numpy": 5.0,
+    "max_nvblox": 5.0
+  },
+  "esdf_free_space_vs_truth_mm": {
+    "numpy": 3.623,
+    "nvblox": 3.956
+  },
+  "gpu_ms": {
+    "integrate_per_frame_median": 0.642,
+    "integrate_first_frame": 5.202,
+    "esdf_update": 6.949
+  },
+  "conventions": "MuJoCo camera -> OpenCV camera via diag(1,-1,-1); voxel centers at (k + 0.5) * voxel in both maps"
+}

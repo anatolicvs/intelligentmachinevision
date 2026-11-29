@@ -1,0 +1,263 @@
+{
+ "confidence": 0.95,
+ "power": 0.8,
+ "interval_of_one_result": [
+  {
+   "case": "real robot, 10 trials",
+   "successes": 9,
+   "trials": 10,
+   "rate_percent": 90.0,
+   "low_percent": 59.6,
+   "high_percent": 98.2,
+   "width_points": 38.6
+  },
+  {
+   "case": "real robot, 20 trials",
+   "successes": 19,
+   "trials": 20,
+   "rate_percent": 95.0,
+   "low_percent": 76.4,
+   "high_percent": 99.1,
+   "width_points": 22.7
+  },
+  {
+   "case": "one task, 50 trials",
+   "successes": 49,
+   "trials": 50,
+   "rate_percent": 98.0,
+   "low_percent": 89.5,
+   "high_percent": 99.6,
+   "width_points": 10.1
+  },
+  {
+   "case": "LIBERO suite, 500 trials",
+   "successes": 490,
+   "trials": 500,
+   "rate_percent": 98.0,
+   "low_percent": 96.4,
+   "high_percent": 98.9,
+   "width_points": 2.6
+  },
+  {
+   "case": "CALVIN, 1000 chains (first task)",
+   "successes": 980,
+   "trials": 1000,
+   "rate_percent": 98.0,
+   "low_percent": 96.9,
+   "high_percent": 98.7,
+   "width_points": 1.8
+  },
+  {
+   "case": "4 LIBERO suites, 2000 trials",
+   "successes": 1960,
+   "trials": 2000,
+   "rate_percent": 98.0,
+   "low_percent": 97.3,
+   "high_percent": 98.5,
+   "width_points": 1.2
+  }
+ ],
+ "two_results": [
+  {
+   "case": "99 % vs 98 %, LIBERO suite",
+   "a": "495/500",
+   "b": "490/500",
+   "difference_low_points": -0.6,
+   "difference_high_points": 2.7,
+   "distinguishable": false
+  },
+  {
+   "case": "99 % vs 98 %, 4 suites",
+   "a": "1980/2000",
+   "b": "1960/2000",
+   "difference_low_points": 0.2,
+   "difference_high_points": 1.8,
+   "distinguishable": true
+  },
+  {
+   "case": "98 % vs 95 %, LIBERO suite",
+   "a": "490/500",
+   "b": "475/500",
+   "difference_low_points": 0.7,
+   "difference_high_points": 5.5,
+   "distinguishable": true
+  },
+  {
+   "case": "98 % vs 95 %, 4 suites",
+   "a": "1960/2000",
+   "b": "1900/2000",
+   "difference_low_points": 1.9,
+   "difference_high_points": 4.2,
+   "distinguishable": true
+  },
+  {
+   "case": "90 % vs 70 %, 10 real trials",
+   "a": "9/10",
+   "b": "7/10",
+   "difference_low_points": -16.0,
+   "difference_high_points": 51.4,
+   "distinguishable": false
+  },
+  {
+   "case": "90 % vs 70 %, 20 real trials",
+   "a": "18/20",
+   "b": "14/20",
+   "difference_low_points": -5.4,
+   "difference_high_points": 43.1,
+   "distinguishable": false
+  },
+  {
+   "case": "90 % vs 50 %, 20 real trials",
+   "a": "18/20",
+   "b": "10/20",
+   "difference_low_points": 11.6,
+   "difference_high_points": 61.3,
+   "distinguishable": true
+  }
+ ],
+ "detection_power": [
+  {
+   "true_rates": "0.990 vs 0.980",
+   "trials_per_policy": 500,
+   "power": 0.22
+  },
+  {
+   "true_rates": "0.990 vs 0.980",
+   "trials_per_policy": 2000,
+   "power": 0.743
+  },
+  {
+   "true_rates": "0.980 vs 0.950",
+   "trials_per_policy": 500,
+   "power": 0.743
+  },
+  {
+   "true_rates": "0.980 vs 0.950",
+   "trials_per_policy": 2000,
+   "power": 1.0
+  },
+  {
+   "true_rates": "0.985 vs 0.980",
+   "trials_per_policy": 500,
+   "power": 0.075
+  },
+  {
+   "true_rates": "0.985 vs 0.980",
+   "trials_per_policy": 2000,
+   "power": 0.221
+  },
+  {
+   "true_rates": "0.900 vs 0.700",
+   "trials_per_policy": 10,
+   "power": 0.143
+  },
+  {
+   "true_rates": "0.900 vs 0.700",
+   "trials_per_policy": 20,
+   "power": 0.341
+  },
+  {
+   "true_rates": "0.900 vs 0.500",
+   "trials_per_policy": 20,
+   "power": 0.837
+  }
+ ],
+ "trials_needed": [
+  {
+   "true_rates": "0.990 vs 0.980",
+   "trials_per_policy_formula": 2319,
+   "exact_power_at_that_n": 0.806
+  },
+  {
+   "true_rates": "0.985 vs 0.980",
+   "trials_per_policy_formula": 10795,
+   "exact_power_at_that_n": 0.801
+  },
+  {
+   "true_rates": "0.980 vs 0.950",
+   "trials_per_policy_formula": 588,
+   "exact_power_at_that_n": 0.805
+  },
+  {
+   "true_rates": "0.950 vs 0.900",
+   "trials_per_policy_formula": 435,
+   "exact_power_at_that_n": 0.803
+  },
+  {
+   "true_rates": "0.900 vs 0.700",
+   "trials_per_policy_formula": 62,
+   "exact_power_at_that_n": 0.81
+  },
+  {
+   "true_rates": "0.800 vs 0.600",
+   "trials_per_policy_formula": 82,
+   "exact_power_at_that_n": 0.809
+  }
+ ],
+ "smallest_detectable_gap_points": {
+  "0.98": [
+   51.5,
+   32.26,
+   16.35,
+   9.8,
+   5.89,
+   3.26,
+   2.14,
+   1.44,
+   0.86
+  ],
+  "0.90": [
+   58.38,
+   37.89,
+   22.25,
+   14.75,
+   9.92,
+   5.93,
+   4.07,
+   2.81,
+   1.74
+  ],
+  "0.70": [
+   58.76,
+   43.86,
+   27.0,
+   19.17,
+   13.4,
+   8.39,
+   5.89,
+   4.13,
+   2.6
+  ]
+ },
+ "smallest_detectable_gap_trials": [
+  10,
+  20,
+  50,
+  100,
+  200,
+  500,
+  1000,
+  2000,
+  5000
+ ],
+ "calvin": [
+  {
+   "average_length": 3.75,
+   "per_task_success_percent": 90.6,
+   "standard_error_1000_chains": 0.057,
+   "interval_95_half_width": 0.111
+  },
+  {
+   "average_length": 4.0,
+   "per_task_success_percent": 92.7,
+   "standard_error_1000_chains": 0.053,
+   "interval_95_half_width": 0.103
+  },
+  {
+   "average_length": 4.5,
+   "per_task_success_percent": 96.5,
+   "standard_error_1000_chains": 0.04,
+   "interval_95_half_width": 0.079
+  }
+ ]
+}

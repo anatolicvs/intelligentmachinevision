@@ -1,0 +1,45 @@
+{
+  "disparity_grid_1_to_4_verified": true,
+  "streaming_ba_5seed_ablation": {
+    "monocular_unconstrained": {
+      "ate_metric_mean_m": 0.3522,
+      "ate_metric_std_m": 0.0757,
+      "rpe_step_mean_mm": 13.41,
+      "scale_drift_mean_pct": 24.96
+    },
+    "hard_noisy_depth_pin": {
+      "ate_metric_mean_m": 0.0301,
+      "ate_metric_std_m": 0.0018,
+      "rpe_step_mean_mm": 40.42,
+      "scale_drift_mean_pct": 0.66
+    },
+    "metrictrail_soft_prior": {
+      "ate_metric_mean_m": 0.0016,
+      "ate_metric_std_m": 0.0002,
+      "rpe_step_mean_mm": 1.85,
+      "scale_drift_mean_pct": 0.02
+    }
+  },
+  "ate_reduction_vs_monocular_pct": 99.55,
+  "rpe_reduction_vs_hard_pin_pct": 95.42,
+  "dino_augmented_patchifier": {
+    "input_resolution_hw": [
+      280,
+      504
+    ],
+    "step0_zero_init_max_diff": 0.0,
+    "total_params": 2271264,
+    "trainable_adapter_params": 362240,
+    "dpvo_cnn_only_gflops": 8.813,
+    "dino_augmented_gflops": 15.511,
+    "cpu_latency_ms_280x504": 66.48,
+    "cpu_fps_280x504": 15.04,
+    "paper_a100_full_pipeline_fps": 12.7,
+    "paper_a100_peak_vram_gb": 3.21,
+    "training_loss_start": 1.5182,
+    "training_loss_end": 1.0747,
+    "repetitive_patch_acc_cnn_only_pct": 96.09,
+    "repetitive_patch_acc_dino_fused_pct": 88.28
+  },
+  "figure": "/data/dust/user/oezkanay/src/intelligentmachinevision/perception/figures/01_metrictrail_streaming_slam_ablation.png"
+}

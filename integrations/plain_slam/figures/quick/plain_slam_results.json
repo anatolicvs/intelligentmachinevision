@@ -1,0 +1,3533 @@
+{
+ "what": "plain_slam_ros2 on a simulated rig with ground truth. Lesson: integrations/plain_slam/README.md",
+ "quick": true,
+ "seeds": [
+  0,
+  1
+ ],
+ "workers": 10,
+ "out": "/data/dust/group/it/crystalsfirst/aytac/plain_slam_ws_check/runs/26018196",
+ "host": "max-wn155.desy.de",
+ "rmw": "default (rmw_fastrtps_cpp)",
+ "node_commit": "0c4b610f6a486a906d51dd32e897bc787f67b208",
+ "rig": {
+  "path": {
+   "half_x": 14.0,
+   "half_y": 7.3,
+   "laps": 0.14,
+   "shrink_per_lap": 0.05,
+   "theta_rate": 0.12,
+   "t_rest": 3.0,
+   "t_ramp": 2.0,
+   "t_tail": 1.0,
+   "z0": 1.0,
+   "z_amp": 0.1,
+   "z_cycles": 5.3,
+   "roll_amp": 0.05235987755982989,
+   "roll_cycles": 6.7,
+   "roll0": 0.03490658503988659,
+   "pitch_amp": 0.03490658503988659,
+   "pitch_cycles": 4.3,
+   "pitch0": -0.026179938779914945
+  },
+  "lidar": {
+   "rings": 16,
+   "columns": 256,
+   "fov_up": 0.39269908169872414,
+   "fov_down": -0.39269908169872414,
+   "rate": 10.0,
+   "min_range": 0.3,
+   "max_range": 40.0,
+   "t_bl": [
+    0.1,
+    0.0,
+    0.15
+   ],
+   "rpy_bl": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "imu_noise_scale_1": {
+   "gyro_white": 0.0035,
+   "accel_white": 0.025,
+   "gyro_bias": 0.005,
+   "accel_bias": 0.05,
+   "gyro_walk": 2e-05,
+   "accel_walk": 0.0005
+  },
+  "imu_rate_hz": 200.0,
+  "gravity": 9.79,
+  "base_range_sigma_m": 0.01,
+  "scans": 133,
+  "imu_samples": 2667,
+  "duration_s": 13.330382858376186,
+  "path_length_m": 6.994792531603349,
+  "points_per_scan_mean": 4096.0,
+  "bag_bytes": 14441069
+ },
+ "diverged_rule": "ATE RMSE above 1.0 m, or a value that is not finite",
+ "interval": "ci95 = half width of the 95 % Student t interval of the mean over the seeds",
+ "serial": {
+  "base_a": {
+   "name": "serial_base_a",
+   "seed": 0,
+   "failure": null,
+   "exit_code": 0,
+   "mode": "locked",
+   "scans_sent": 133,
+   "scans_used_by_lio": 123,
+   "scans_lost": 0,
+   "events": {
+    "imu_ack_timeouts": 0,
+    "pose_timeouts": 0,
+    "slam_timeouts": 0,
+    "scan_republished": 0
+   },
+   "log_counts": {
+    "not_converged": 0,
+    "no_imu": 0,
+    "no_loop": 0,
+    "loop_found": 0,
+    "gicp_no_corr": 0
+   },
+   "latency_ms": {
+    "mean": 6.084219836516351,
+    "median": 6.038955878466368,
+    "p95": 6.810266058892011,
+    "max": 10.552834952250123
+   },
+   "slam_latency_ms": null,
+   "cpu_ms_per_scan": {
+    "lio": 6.829268292682927
+   },
+   "cpu_load_percent": {
+    "lio": 6.315789473684211
+   },
+   "peak_rss_mb": {
+    "lio": 34.390625
+   },
+   "lio_map_points": {
+    "updates": 3,
+    "mean": 7130.666666666667,
+    "max": 10349,
+    "last": 10349
+   },
+   "ate_rmse_by_time_offset": {
+    "scan_start": 0.04169381261853619,
+    "scan_middle": 0.020201449101834103,
+    "scan_end": 0.007195737733531923
+   },
+   "graph": null,
+   "slam_map_pcd": null,
+   "wall_s": 5.0819807052612305,
+   "host": "max-wn155.desy.de",
+   "return_codes": {
+    "lio": 0
+   },
+   "lio": {
+    "ate_rmse": 0.007195737733531923,
+    "ate_mean": 0.0063783879706617525,
+    "ate_max": 0.013599011087882132,
+    "rot_err_mean_deg": 0.11756900350164518,
+    "rot_err_max_deg": 0.21548207601155628,
+    "rpe_trans_rmse": 0.0071367811456376435,
+    "rpe_rot_mean_deg": 0.06567721450575455,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.014781717564249204,
+    "max_error_start_aligned": 0.023667843374776353,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.21132817594013983,
+    "poses": 123,
+    "diverged": false
+   }
+  },
+  "base_b": {
+   "name": "serial_base_b",
+   "seed": 0,
+   "failure": null,
+   "exit_code": 0,
+   "mode": "locked",
+   "scans_sent": 133,
+   "scans_used_by_lio": 123,
+   "scans_lost": 0,
+   "events": {
+    "imu_ack_timeouts": 0,
+    "pose_timeouts": 0,
+    "slam_timeouts": 0,
+    "scan_republished": 0
+   },
+   "log_counts": {
+    "not_converged": 0,
+    "no_imu": 0,
+    "no_loop": 0,
+    "loop_found": 0,
+    "gicp_no_corr": 0
+   },
+   "latency_ms": {
+    "mean": 6.100023057448064,
+    "median": 6.050115916877985,
+    "p95": 6.815896020270883,
+    "max": 10.417134035378695
+   },
+   "slam_latency_ms": null,
+   "cpu_ms_per_scan": {
+    "lio": 6.9105691056910565
+   },
+   "cpu_load_percent": {
+    "lio": 6.390977443609022
+   },
+   "peak_rss_mb": {
+    "lio": 35.765625
+   },
+   "lio_map_points": {
+    "updates": 3,
+    "mean": 7130.666666666667,
+    "max": 10349,
+    "last": 10349
+   },
+   "ate_rmse_by_time_offset": {
+    "scan_start": 0.04169381261853619,
+    "scan_middle": 0.020201449101834103,
+    "scan_end": 0.007195737733531923
+   },
+   "graph": null,
+   "slam_map_pcd": null,
+   "wall_s": 6.819107294082642,
+   "host": "max-wn155.desy.de",
+   "return_codes": {
+    "lio": 0
+   },
+   "lio": {
+    "ate_rmse": 0.007195737733531923,
+    "ate_mean": 0.0063783879706617525,
+    "ate_max": 0.013599011087882132,
+    "rot_err_mean_deg": 0.11756900350164518,
+    "rot_err_max_deg": 0.21548207601155628,
+    "rpe_trans_rmse": 0.0071367811456376435,
+    "rpe_rot_mean_deg": 0.06567721450575455,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.014781717564249204,
+    "max_error_start_aligned": 0.023667843374776353,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.21132817594013983,
+    "poses": 123,
+    "diverged": false
+   }
+  },
+  "slam": {
+   "name": "serial_slam_err0.2",
+   "seed": 0,
+   "failure": null,
+   "exit_code": 0,
+   "mode": "locked",
+   "scans_sent": 133,
+   "scans_used_by_lio": 123,
+   "scans_lost": 0,
+   "events": {
+    "imu_ack_timeouts": 0,
+    "pose_timeouts": 0,
+    "slam_timeouts": 0,
+    "scan_republished": 0
+   },
+   "log_counts": {
+    "not_converged": 0,
+    "no_imu": 0,
+    "no_loop": 3,
+    "loop_found": 2,
+    "gicp_no_corr": 0
+   },
+   "latency_ms": {
+    "mean": 6.108052608352609,
+    "median": 6.064214976504445,
+    "p95": 6.806238926947116,
+    "max": 10.490644024685025
+   },
+   "slam_latency_ms": {
+    "mean": 3.867967207575353,
+    "median": 0.2751110587269068,
+    "p95": 5.875954055227339,
+    "max": 100.49161710776389
+   },
+   "cpu_ms_per_scan": {
+    "lio": 6.9105691056910565,
+    "slam": 3.821138211382114
+   },
+   "cpu_load_percent": {
+    "lio": 6.390977443609022,
+    "slam": 3.533834586466165
+   },
+   "peak_rss_mb": {
+    "lio": 35.9140625,
+    "slam": 40.41015625
+   },
+   "lio_map_points": {
+    "updates": 3,
+    "mean": 7130.666666666667,
+    "max": 10349,
+    "last": 10349
+   },
+   "ate_rmse_by_time_offset": {
+    "scan_start": 0.04169381261853619,
+    "scan_middle": 0.020201449101834103,
+    "scan_end": 0.007195737733531923
+   },
+   "graph": {
+    "keyframes": 6,
+    "loop_edges": 2,
+    "odom_edges": 5,
+    "updates_of_filtered_map": 6,
+    "filtered_map_points_last": 57959,
+    "ate_rmse": 0.009045014605830827,
+    "ate_max": 0.012594574878169836
+   },
+   "slam_map_pcd": {
+    "files": 2,
+    "points": 122880,
+    "bytes": 1966370
+   },
+   "wall_s": 7.639964580535889,
+   "host": "max-wn155.desy.de",
+   "return_codes": {
+    "slam": 0,
+    "lio": 0
+   },
+   "lio": {
+    "ate_rmse": 0.007195737733531923,
+    "ate_mean": 0.0063783879706617525,
+    "ate_max": 0.013599011087882132,
+    "rot_err_mean_deg": 0.11756900350164518,
+    "rot_err_max_deg": 0.21548207601155628,
+    "rpe_trans_rmse": 0.0071367811456376435,
+    "rpe_rot_mean_deg": 0.06567721450575455,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.014781717564249204,
+    "max_error_start_aligned": 0.023667843374776353,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.21132817594013983,
+    "poses": 123,
+    "diverged": false
+   },
+   "slam_online": {
+    "ate_rmse": 0.006557415368293036,
+    "ate_mean": 0.005761114071012962,
+    "ate_max": 0.01367754297183877,
+    "rot_err_mean_deg": 0.08293303762212312,
+    "rot_err_max_deg": 0.15577318223171255,
+    "rpe_trans_rmse": 0.0071787014594863205,
+    "rpe_rot_mean_deg": 0.06709619995787693,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.01282787805081068,
+    "max_error_start_aligned": 0.022217555167875304,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.18339493079051195,
+    "poses": 123,
+    "diverged": false
+   },
+   "lio_on_slam_scans": {
+    "ate_rmse": 0.007195737733531923,
+    "ate_mean": 0.0063783879706617525,
+    "ate_max": 0.013599011087882132,
+    "rot_err_mean_deg": 0.11756900350164518,
+    "rot_err_max_deg": 0.21548207601155628,
+    "rpe_trans_rmse": 0.0071367811456376435,
+    "rpe_rot_mean_deg": 0.06567721450575455,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.014781717564249204,
+    "max_error_start_aligned": 0.023667843374776353,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.21132817594013983,
+    "poses": 123,
+    "diverged": false
+   }
+  },
+  "slam_default": {
+   "name": "serial_slam_default",
+   "seed": 0,
+   "failure": null,
+   "exit_code": 0,
+   "mode": "locked",
+   "scans_sent": 133,
+   "scans_used_by_lio": 123,
+   "scans_lost": 0,
+   "events": {
+    "imu_ack_timeouts": 0,
+    "pose_timeouts": 0,
+    "slam_timeouts": 0,
+    "scan_republished": 0
+   },
+   "log_counts": {
+    "not_converged": 0,
+    "no_imu": 0,
+    "no_loop": 0,
+    "loop_found": 5,
+    "gicp_no_corr": 0
+   },
+   "latency_ms": {
+    "mean": 6.1325083119507,
+    "median": 6.093255011364818,
+    "p95": 6.83143709320575,
+    "max": 10.755395982414484
+   },
+   "slam_latency_ms": {
+    "mean": 3.866180550397896,
+    "median": 0.27680094353854656,
+    "p95": 5.938492086715995,
+    "max": 100.260220002383
+   },
+   "cpu_ms_per_scan": {
+    "lio": 6.9105691056910565,
+    "slam": 3.821138211382114
+   },
+   "cpu_load_percent": {
+    "lio": 6.390977443609022,
+    "slam": 3.533834586466165
+   },
+   "peak_rss_mb": {
+    "lio": 36.57421875,
+    "slam": 40.01953125
+   },
+   "lio_map_points": {
+    "updates": 3,
+    "mean": 7130.666666666667,
+    "max": 10349,
+    "last": 10349
+   },
+   "ate_rmse_by_time_offset": {
+    "scan_start": 0.04169381261853619,
+    "scan_middle": 0.020201449101834103,
+    "scan_end": 0.007195737733531923
+   },
+   "graph": {
+    "keyframes": 6,
+    "loop_edges": 15,
+    "odom_edges": 5,
+    "updates_of_filtered_map": 6,
+    "filtered_map_points_last": 57959,
+    "ate_rmse": 0.038956384664334445,
+    "ate_max": 0.05636205716547679
+   },
+   "slam_map_pcd": {
+    "files": 2,
+    "points": 122880,
+    "bytes": 1966370
+   },
+   "wall_s": 7.541601181030273,
+   "host": "max-wn155.desy.de",
+   "return_codes": {
+    "slam": 0,
+    "lio": 0
+   },
+   "lio": {
+    "ate_rmse": 0.007195737733531923,
+    "ate_mean": 0.0063783879706617525,
+    "ate_max": 0.013599011087882132,
+    "rot_err_mean_deg": 0.11756900350164518,
+    "rot_err_max_deg": 0.21548207601155628,
+    "rpe_trans_rmse": 0.0071367811456376435,
+    "rpe_rot_mean_deg": 0.06567721450575455,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.014781717564249204,
+    "max_error_start_aligned": 0.023667843374776353,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.21132817594013983,
+    "poses": 123,
+    "diverged": false
+   },
+   "slam_online": {
+    "ate_rmse": 0.04189104172908133,
+    "ate_mean": 0.03947494068875554,
+    "ate_max": 0.05956488449473604,
+    "rot_err_mean_deg": 0.15883361499777354,
+    "rot_err_max_deg": 0.30537965036850845,
+    "rpe_trans_rmse": 0.02710345590851857,
+    "rpe_rot_mean_deg": 0.08277912783870277,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.06728550809058362,
+    "max_error_start_aligned": 0.10197324521294203,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.9619534151010406,
+    "poses": 123,
+    "diverged": false
+   },
+   "lio_on_slam_scans": {
+    "ate_rmse": 0.007195737733531923,
+    "ate_mean": 0.0063783879706617525,
+    "ate_max": 0.013599011087882132,
+    "rot_err_mean_deg": 0.11756900350164518,
+    "rot_err_max_deg": 0.21548207601155628,
+    "rpe_trans_rmse": 0.0071367811456376435,
+    "rpe_rot_mean_deg": 0.06567721450575455,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.014781717564249204,
+    "max_error_start_aligned": 0.023667843374776353,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.21132817594013983,
+    "poses": 123,
+    "diverged": false
+   }
+  },
+  "realtime": {
+   "name": "serial_realtime",
+   "seed": 0,
+   "failure": null,
+   "exit_code": 0,
+   "mode": "realtime",
+   "scans_sent": 133,
+   "scans_used_by_lio": 123,
+   "scans_lost": 0,
+   "events": {
+    "imu_ack_timeouts": 0,
+    "pose_timeouts": 0,
+    "slam_timeouts": 0,
+    "scan_republished": 0
+   },
+   "log_counts": {
+    "not_converged": 0,
+    "no_imu": 0,
+    "no_loop": 0,
+    "loop_found": 0,
+    "gicp_no_corr": 0
+   },
+   "latency_ms": null,
+   "slam_latency_ms": null,
+   "cpu_ms_per_scan": {
+    "lio": 7.317073170731708
+   },
+   "cpu_load_percent": {
+    "lio": 6.7669172932330826
+   },
+   "peak_rss_mb": {
+    "lio": 34.703125
+   },
+   "lio_map_points": {
+    "updates": 3,
+    "mean": 7130.666666666667,
+    "max": 10349,
+    "last": 10349
+   },
+   "ate_rmse_by_time_offset": {
+    "scan_start": 0.04169381261853619,
+    "scan_middle": 0.020201449101834103,
+    "scan_end": 0.007195737733531923
+   },
+   "graph": null,
+   "slam_map_pcd": null,
+   "wall_s": 25.670583963394165,
+   "host": "max-wn155.desy.de",
+   "return_codes": {
+    "lio": 0
+   },
+   "lio": {
+    "ate_rmse": 0.007195737733531923,
+    "ate_mean": 0.0063783879706617525,
+    "ate_max": 0.013599011087882132,
+    "rot_err_mean_deg": 0.11756900350164518,
+    "rot_err_max_deg": 0.21548207601155628,
+    "rpe_trans_rmse": 0.0071367811456376435,
+    "rpe_rot_mean_deg": 0.06567721450575455,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.014781717564249204,
+    "max_error_start_aligned": 0.023667843374776353,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.21132817594013983,
+    "poses": 123,
+    "diverged": false
+   }
+  }
+ },
+ "repeat_check": {
+  "max_abs_position_diff_m": 0.0,
+  "poses": 123
+ },
+ "variants": {
+  "base": {
+   "seeds": [
+    0,
+    1
+   ],
+   "failures": [],
+   "diverged": 0,
+   "ate_rmse": {
+    "n": 2,
+    "mean": 0.0074151152797179215,
+    "std": 0.00031024670109636854,
+    "ci95": 0.0027874111018392914,
+    "min": 0.007195737733531923,
+    "max": 0.00763449282590392
+   },
+   "ate_max": {
+    "n": 2,
+    "mean": 0.01369093067053399,
+    "std": 0.00012999392043393403,
+    "ci95": 0.0011679302171745236,
+    "min": 0.013599011087882132,
+    "max": 0.01378285025318585
+   },
+   "rpe_trans_rmse": {
+    "n": 2,
+    "mean": 0.007442424442760973,
+    "std": 0.00043224489604024263,
+    "ci95": 0.0038835037332490287,
+    "min": 0.0071367811456376435,
+    "max": 0.007748067739884303
+   },
+   "rpe_rot_mean_deg": {
+    "n": 2,
+    "mean": 0.06776157695721155,
+    "std": 0.002947733647751735,
+    "ci95": 0.02648390930821276,
+    "min": 0.06567721450575455,
+    "max": 0.06984593940866857
+   },
+   "rot_err_mean_deg": {
+    "n": 2,
+    "mean": 0.10073821709213296,
+    "std": 0.023802326405736936,
+    "ci95": 0.2138519721192621,
+    "min": 0.08390743068262076,
+    "max": 0.11756900350164518
+   },
+   "end_error_percent": {
+    "n": 2,
+    "mean": 0.22007570962112866,
+    "std": 0.012370880768969856,
+    "ci95": 0.11114616295064415,
+    "min": 0.21132817594013983,
+    "max": 0.2288232433021175
+   },
+   "end_error_m": {
+    "n": 2,
+    "mean": 0.015393579052576063,
+    "std": 0.0008653028150856286,
+    "ci95": 0.007774312070681047,
+    "min": 0.014781717564249204,
+    "max": 0.01600544054090292
+   },
+   "latency_ms_mean": {
+    "n": 2,
+    "mean": 6.104083040850313,
+    "std": 0.015208825741872175,
+    "ci95": 0.13664367604561747,
+    "min": 6.09332877703435,
+    "max": 6.114837304666275
+   },
+   "latency_ms_p95": {
+    "n": 2,
+    "mean": 6.804547936189919,
+    "std": 0.019477886157893785,
+    "ci95": 0.17499904406722633,
+    "min": 6.7907749908044925,
+    "max": 6.818320881575345
+   },
+   "cpu_ms_per_scan_lio": {
+    "n": 2,
+    "mean": 6.951219512195122,
+    "std": 0.05748835619402872,
+    "ci95": 0.5165040650406546,
+    "min": 6.9105691056910565,
+    "max": 6.991869918699187
+   },
+   "cpu_load_percent_lio": {
+    "n": 2,
+    "mean": 6.428571428571428,
+    "std": 0.05316592339748485,
+    "ci95": 0.4776691729323314,
+    "min": 6.390977443609022,
+    "max": 6.466165413533834
+   },
+   "peak_rss_mb_lio": {
+    "n": 2,
+    "mean": 36.1953125,
+    "std": 0.2320194125768359,
+    "ci95": 2.0845781249999997,
+    "min": 36.03125,
+    "max": 36.359375
+   },
+   "lio_map_points_mean": {
+    "n": 2,
+    "mean": 7141.666666666667,
+    "std": 15.556349186104045,
+    "ci95": 139.766,
+    "min": 7130.666666666667,
+    "max": 7152.666666666667
+   },
+   "lio_map_updates": {
+    "n": 2,
+    "mean": 3.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 3.0,
+    "max": 3.0
+   },
+   "not_converged": {
+    "n": 2,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "scans_used": {
+    "n": 2,
+    "mean": 123.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 123.0,
+    "max": 123.0
+   },
+   "group": "base",
+   "label": "upstream defaults",
+   "note": "IMU errors x1, range noise 10 mm, tight coupling",
+   "sensor": {
+    "imu_scale": 1.0,
+    "range_sigma": 0.01,
+    "rings": null,
+    "gravity": null
+   },
+   "lio_set": {},
+   "slam_set": {},
+   "slam": false,
+   "runs": [
+    {
+     "name": "base_seed0",
+     "seed": 0,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 6.114837304666275,
+      "median": 6.065265042707324,
+      "p95": 6.818320881575345,
+      "max": 10.565883945673704
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 6.991869918699187
+     },
+     "cpu_load_percent": {
+      "lio": 6.466165413533834
+     },
+     "peak_rss_mb": {
+      "lio": 36.03125
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7130.666666666667,
+      "max": 10349,
+      "last": 10349
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.04169381261853619,
+      "scan_middle": 0.020201449101834103,
+      "scan_end": 0.007195737733531923
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.899768114089966,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.007195737733531923,
+      "ate_mean": 0.0063783879706617525,
+      "ate_max": 0.013599011087882132,
+      "rot_err_mean_deg": 0.11756900350164518,
+      "rot_err_max_deg": 0.21548207601155628,
+      "rpe_trans_rmse": 0.0071367811456376435,
+      "rpe_rot_mean_deg": 0.06567721450575455,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.014781717564249204,
+      "max_error_start_aligned": 0.023667843374776353,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.21132817594013983,
+      "poses": 123,
+      "diverged": false
+     }
+    },
+    {
+     "name": "base_seed1",
+     "seed": 1,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 6.09332877703435,
+      "median": 6.047074915841222,
+      "p95": 6.7907749908044925,
+      "max": 10.565323056653142
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 6.9105691056910565
+     },
+     "cpu_load_percent": {
+      "lio": 6.390977443609022
+     },
+     "peak_rss_mb": {
+      "lio": 36.359375
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7152.666666666667,
+      "max": 10402,
+      "last": 10402
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.041925957436168726,
+      "scan_middle": 0.02052034298696106,
+      "scan_end": 0.00763449282590392
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.994714260101318,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.00763449282590392,
+      "ate_mean": 0.006753951708346453,
+      "ate_max": 0.01378285025318585,
+      "rot_err_mean_deg": 0.08390743068262076,
+      "rot_err_max_deg": 0.19882979081999172,
+      "rpe_trans_rmse": 0.007748067739884303,
+      "rpe_rot_mean_deg": 0.06984593940866857,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.01600544054090292,
+      "max_error_start_aligned": 0.024772374243538817,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.2288232433021175,
+      "poses": 123,
+      "diverged": false
+     }
+    }
+   ]
+  },
+  "imu_x5": {
+   "seeds": [
+    0,
+    1
+   ],
+   "failures": [],
+   "diverged": 0,
+   "ate_rmse": {
+    "n": 2,
+    "mean": 0.0075114232666591545,
+    "std": 0.00034802275600860904,
+    "ci95": 0.003126810020422353,
+    "min": 0.007265334015878235,
+    "max": 0.007757512517440073
+   },
+   "ate_max": {
+    "n": 2,
+    "mean": 0.014291373393989133,
+    "std": 1.2058605711389343e-06,
+    "ci95": 1.0834052808248466e-05,
+    "min": 0.014290520721802116,
+    "max": 0.014292226066176151
+   },
+   "rpe_trans_rmse": {
+    "n": 2,
+    "mean": 0.0075268149417442535,
+    "std": 0.0002561219874896926,
+    "ci95": 0.0023011276794596986,
+    "min": 0.007345709347579316,
+    "max": 0.007707920535909191
+   },
+   "rpe_rot_mean_deg": {
+    "n": 2,
+    "mean": 0.07876551665375134,
+    "std": 0.0007837766104229311,
+    "ci95": 0.007041839985838352,
+    "min": 0.07821130289758588,
+    "max": 0.0793197304099168
+   },
+   "rot_err_mean_deg": {
+    "n": 2,
+    "mean": 0.17765908063174213,
+    "std": 0.0006432860415819497,
+    "ci95": 0.00577960264404812,
+    "min": 0.17720420870949688,
+    "max": 0.17811395255398738
+   },
+   "end_error_percent": {
+    "n": 2,
+    "mean": 0.2305568404751001,
+    "std": 0.017314682397861072,
+    "ci95": 0.1555637425637859,
+    "min": 0.21831351113748118,
+    "max": 0.242800169812719
+   },
+   "end_error_m": {
+    "n": 2,
+    "mean": 0.01612670001644237,
+    "std": 0.0012111056359676178,
+    "ci95": 0.010881177086707104,
+    "min": 0.01527031900851642,
+    "max": 0.016983081024368317
+   },
+   "latency_ms_mean": {
+    "n": 2,
+    "mean": 6.14872356929733,
+    "std": 0.05606066789389879,
+    "ci95": 0.5036770012759633,
+    "min": 6.109082690871707,
+    "max": 6.188364447722953
+   },
+   "latency_ms_p95": {
+    "n": 2,
+    "mean": 6.91305425716564,
+    "std": 0.01597429766652538,
+    "ci95": 0.14352105760482337,
+    "min": 6.901758722960947,
+    "max": 6.924349791370332
+   },
+   "cpu_ms_per_scan_lio": {
+    "n": 2,
+    "mean": 6.951219512195122,
+    "std": 0.1724650685820849,
+    "ci95": 1.5495121951219524,
+    "min": 6.829268292682927,
+    "max": 7.073170731707317
+   },
+   "cpu_load_percent_lio": {
+    "n": 2,
+    "mean": 6.428571428571429,
+    "std": 0.15949777019245392,
+    "ci95": 1.4330075187969886,
+    "min": 6.315789473684211,
+    "max": 6.541353383458646
+   },
+   "peak_rss_mb_lio": {
+    "n": 2,
+    "mean": 36.109375,
+    "std": 0.3204077602251543,
+    "ci95": 2.8787031249999995,
+    "min": 35.8828125,
+    "max": 36.3359375
+   },
+   "lio_map_points_mean": {
+    "n": 2,
+    "mean": 7107.333333333333,
+    "std": 1.4142135623730951,
+    "ci95": 12.706,
+    "min": 7106.333333333333,
+    "max": 7108.333333333333
+   },
+   "lio_map_updates": {
+    "n": 2,
+    "mean": 3.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 3.0,
+    "max": 3.0
+   },
+   "not_converged": {
+    "n": 2,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "scans_used": {
+    "n": 2,
+    "mean": 123.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 123.0,
+    "max": 123.0
+   },
+   "group": "imu_noise",
+   "label": "5",
+   "note": "",
+   "sensor": {
+    "imu_scale": 5.0,
+    "range_sigma": 0.01,
+    "rings": null,
+    "gravity": null
+   },
+   "lio_set": {},
+   "slam_set": {},
+   "slam": false,
+   "runs": [
+    {
+     "name": "imu_x5_seed0",
+     "seed": 0,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 6.188364447722953,
+      "median": 6.174155045300722,
+      "p95": 6.924349791370332,
+      "max": 10.67673391662538
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 7.073170731707317
+     },
+     "cpu_load_percent": {
+      "lio": 6.541353383458646
+     },
+     "peak_rss_mb": {
+      "lio": 35.8828125
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7108.333333333333,
+      "max": 10344,
+      "last": 10344
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.041801329361619975,
+      "scan_middle": 0.020326805578330217,
+      "scan_end": 0.007265334015878235
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.912641286849976,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.007265334015878235,
+      "ate_mean": 0.006433187242659508,
+      "ate_max": 0.014292226066176151,
+      "rot_err_mean_deg": 0.17720420870949688,
+      "rot_err_max_deg": 0.30240355306586236,
+      "rpe_trans_rmse": 0.007345709347579316,
+      "rpe_rot_mean_deg": 0.0793197304099168,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.01527031900851642,
+      "max_error_start_aligned": 0.023702353441834648,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.21831351113748118,
+      "poses": 123,
+      "diverged": false
+     }
+    },
+    {
+     "name": "imu_x5_seed1",
+     "seed": 1,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 6.109082690871707,
+      "median": 6.053975084796548,
+      "p95": 6.901758722960947,
+      "max": 10.635094018653035
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 6.829268292682927
+     },
+     "cpu_load_percent": {
+      "lio": 6.315789473684211
+     },
+     "peak_rss_mb": {
+      "lio": 36.3359375
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7106.333333333333,
+      "max": 10315,
+      "last": 10315
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.042260395932918964,
+      "scan_middle": 0.02088991818934661,
+      "scan_end": 0.007757512517440073
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.903442859649658,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.007757512517440073,
+      "ate_mean": 0.006935253037511909,
+      "ate_max": 0.014290520721802116,
+      "rot_err_mean_deg": 0.17811395255398738,
+      "rot_err_max_deg": 0.3256906276000167,
+      "rpe_trans_rmse": 0.007707920535909191,
+      "rpe_rot_mean_deg": 0.07821130289758588,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.016983081024368317,
+      "max_error_start_aligned": 0.024049170702559804,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.242800169812719,
+      "poses": 123,
+      "diverged": false
+     }
+    }
+   ],
+   "ate_rmse_minus_base": {
+    "n": 2,
+    "mean": 9.630798694123264e-05,
+    "std": 3.777605491224045e-05,
+    "ci95": 0.00033939891858306127,
+    "min": 6.959628234631202e-05,
+    "max": 0.00012301969153615325
+   }
+  },
+  "voxel_0.2": {
+   "seeds": [
+    0,
+    1
+   ],
+   "failures": [],
+   "diverged": 0,
+   "ate_rmse": {
+    "n": 2,
+    "mean": 0.006028296602286769,
+    "std": 3.0145485348304313e-06,
+    "ci95": 2.7084207578438193e-05,
+    "min": 0.006026164994575574,
+    "max": 0.0060304282099979635
+   },
+   "ate_max": {
+    "n": 2,
+    "mean": 0.013501312355192498,
+    "std": 0.0006740803549471577,
+    "ci95": 0.006056274114346967,
+    "min": 0.013024665565144727,
+    "max": 0.013977959145240268
+   },
+   "rpe_trans_rmse": {
+    "n": 2,
+    "mean": 0.006819165226412566,
+    "std": 0.00038314781230776524,
+    "ci95": 0.003442391045248741,
+    "min": 0.006548238810132955,
+    "max": 0.007090091642692178
+   },
+   "rpe_rot_mean_deg": {
+    "n": 2,
+    "mean": 0.07257901648852602,
+    "std": 0.004780441489829541,
+    "ci95": 0.04294987064602182,
+    "min": 0.06919873389400204,
+    "max": 0.07595929908305002
+   },
+   "rot_err_mean_deg": {
+    "n": 2,
+    "mean": 0.09263303452656589,
+    "std": 0.01883081402583827,
+    "ci95": 0.16918542529800656,
+    "min": 0.0793176382336329,
+    "max": 0.10594843081949888
+   },
+   "end_error_percent": {
+    "n": 2,
+    "mean": 0.18131329899593635,
+    "std": 0.002979842565701382,
+    "ci95": 0.026772391841772696,
+    "min": 0.17920623211086056,
+    "max": 0.1834203658810121
+   },
+   "end_error_m": {
+    "n": 2,
+    "mean": 0.012682274687116794,
+    "std": 0.00020843028146233636,
+    "ci95": 0.0018726416057108723,
+    "min": 0.012534892221690155,
+    "max": 0.012829657152543432
+   },
+   "latency_ms_mean": {
+    "n": 2,
+    "mean": 4.7721700587620335,
+    "std": 0.03677869082995105,
+    "ci95": 0.33043810222071196,
+    "min": 4.746163597073012,
+    "max": 4.798176520451055
+   },
+   "latency_ms_p95": {
+    "n": 2,
+    "mean": 5.761252483353017,
+    "std": 0.009656995446734793,
+    "ci95": 0.0867632636334747,
+    "min": 5.754423956386743,
+    "max": 5.768081010319291
+   },
+   "cpu_ms_per_scan_lio": {
+    "n": 2,
+    "mean": 5.487804878048781,
+    "std": 0.1724650685820843,
+    "ci95": 1.5495121951219468,
+    "min": 5.365853658536586,
+    "max": 5.609756097560975
+   },
+   "cpu_load_percent_lio": {
+    "n": 2,
+    "mean": 5.075187969924812,
+    "std": 0.15949777019245392,
+    "ci95": 1.4330075187969886,
+    "min": 4.962406015037594,
+    "max": 5.1879699248120295
+   },
+   "peak_rss_mb_lio": {
+    "n": 2,
+    "mean": 34.962890625,
+    "std": 1.5440339479815628,
+    "ci95": 13.872371093749999,
+    "min": 33.87109375,
+    "max": 36.0546875
+   },
+   "lio_map_points_mean": {
+    "n": 2,
+    "mean": 7134.833333333333,
+    "std": 9.192388155425117,
+    "ci95": 82.58899999999998,
+    "min": 7128.333333333333,
+    "max": 7141.333333333333
+   },
+   "lio_map_updates": {
+    "n": 2,
+    "mean": 3.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 3.0,
+    "max": 3.0
+   },
+   "not_converged": {
+    "n": 2,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "scans_used": {
+    "n": 2,
+    "mean": 123.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 123.0,
+    "max": 123.0
+   },
+   "group": "voxel",
+   "label": "0.2",
+   "note": "",
+   "sensor": {
+    "imu_scale": 1.0,
+    "range_sigma": 0.01,
+    "rings": null,
+    "gravity": null
+   },
+   "lio_set": {
+    "scan_cloud_preprocess.filter_size": 0.2
+   },
+   "slam_set": {},
+   "slam": false,
+   "runs": [
+    {
+     "name": "voxel_0.2_seed0",
+     "seed": 0,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 4.798176520451055,
+      "median": 4.6933600679039955,
+      "p95": 5.768081010319291,
+      "max": 8.851256920024753
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 5.609756097560975
+     },
+     "cpu_load_percent": {
+      "lio": 5.1879699248120295
+     },
+     "peak_rss_mb": {
+      "lio": 33.87109375
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7128.333333333333,
+      "max": 10344,
+      "last": 10344
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.04275217589153211,
+      "scan_middle": 0.021089282564825743,
+      "scan_end": 0.006026164994575574
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.828701496124268,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.006026164994575574,
+      "ate_mean": 0.005388313315057179,
+      "ate_max": 0.013024665565144727,
+      "rot_err_mean_deg": 0.0793176382336329,
+      "rot_err_max_deg": 0.19754405583700882,
+      "rpe_trans_rmse": 0.006548238810132955,
+      "rpe_rot_mean_deg": 0.06919873389400204,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.012829657152543432,
+      "max_error_start_aligned": 0.02074712719984141,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.1834203658810121,
+      "poses": 123,
+      "diverged": false
+     }
+    },
+    {
+     "name": "voxel_0.2_seed1",
+     "seed": 1,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 4.746163597073012,
+      "median": 4.643318941816688,
+      "p95": 5.754423956386743,
+      "max": 8.890656987205148
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 5.365853658536586
+     },
+     "cpu_load_percent": {
+      "lio": 4.962406015037594
+     },
+     "peak_rss_mb": {
+      "lio": 36.0546875
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7141.333333333333,
+      "max": 10371,
+      "last": 10371
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.04293766133949103,
+      "scan_middle": 0.02127291812886501,
+      "scan_end": 0.0060304282099979635
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.744360446929932,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.0060304282099979635,
+      "ate_mean": 0.005379883470871063,
+      "ate_max": 0.013977959145240268,
+      "rot_err_mean_deg": 0.10594843081949888,
+      "rot_err_max_deg": 0.20308000658939523,
+      "rpe_trans_rmse": 0.007090091642692178,
+      "rpe_rot_mean_deg": 0.07595929908305002,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.012534892221690155,
+      "max_error_start_aligned": 0.021758483488471918,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.17920623211086056,
+      "poses": 123,
+      "diverged": false
+     }
+    }
+   ],
+   "ate_rmse_minus_base": {
+    "n": 2,
+    "mean": -0.0013868186774311526,
+    "std": 0.00030723215256153817,
+    "ci95": 0.0027603268942608537,
+    "min": -0.001604064615905956,
+    "max": -0.001169572738956349
+   }
+  },
+  "loose": {
+   "seeds": [
+    0,
+    1
+   ],
+   "failures": [],
+   "diverged": 0,
+   "ate_rmse": {
+    "n": 2,
+    "mean": 0.014196029598439632,
+    "std": 0.00026496410230308936,
+    "ci95": 0.0023805696490519688,
+    "min": 0.014008671684930111,
+    "max": 0.014383387511949152
+   },
+   "ate_max": {
+    "n": 2,
+    "mean": 0.030718740641423728,
+    "std": 8.302123223518264e-05,
+    "ci95": 0.0007459041582164783,
+    "min": 0.03066003576512777,
+    "max": 0.03077744551771969
+   },
+   "rpe_trans_rmse": {
+    "n": 2,
+    "mean": 0.013302736571380397,
+    "std": 5.949806436395182e-05,
+    "ci95": 0.0005345602856048201,
+    "min": 0.013260665086601174,
+    "max": 0.013344808056159622
+   },
+   "rpe_rot_mean_deg": {
+    "n": 2,
+    "mean": 0.0701275115168894,
+    "std": 0.0020869363264392387,
+    "ci95": 0.018750076840757524,
+    "min": 0.06865182468855967,
+    "max": 0.07160319834521912
+   },
+   "rot_err_mean_deg": {
+    "n": 2,
+    "mean": 0.15197013740404625,
+    "std": 0.037319856443518915,
+    "ci95": 0.33530020400571753,
+    "min": 0.12558101383992556,
+    "max": 0.17835926096816695
+   },
+   "end_error_percent": {
+    "n": 2,
+    "mean": 0.4061289916567726,
+    "std": 0.0018054416558951963,
+    "ci95": 0.016220988321813585,
+    "min": 0.4048523516188524,
+    "max": 0.40740563169469274
+   },
+   "end_error_m": {
+    "n": 2,
+    "mean": 0.02840740011414382,
+    "std": 0.00012628476310576063,
+    "ci95": 0.0011346052977523906,
+    "min": 0.0283181033017912,
+    "max": 0.02849669692649644
+   },
+   "latency_ms_mean": {
+    "n": 2,
+    "mean": 1.9664584878620093,
+    "std": 0.053396619782212454,
+    "ci95": 0.4797418643152582,
+    "min": 1.9287013759215672,
+    "max": 2.0042155998024516
+   },
+   "latency_ms_p95": {
+    "n": 2,
+    "mean": 2.3624049965292215,
+    "std": 0.06315438538831769,
+    "ci95": 0.5674104973208187,
+    "min": 2.3177481023594733,
+    "max": 2.4070618906989694
+   },
+   "cpu_ms_per_scan_lio": {
+    "n": 2,
+    "mean": 2.6829268292682924,
+    "std": 0.11497671238805587,
+    "ci95": 1.033008130081295,
+    "min": 2.601626016260163,
+    "max": 2.7642276422764223
+   },
+   "cpu_load_percent_lio": {
+    "n": 2,
+    "mean": 2.481203007518797,
+    "std": 0.10633184679496939,
+    "ci95": 0.9553383458646602,
+    "min": 2.4060150375939853,
+    "max": 2.556390977443609
+   },
+   "peak_rss_mb_lio": {
+    "n": 2,
+    "mean": 32.330078125,
+    "std": 0.008286407592029853,
+    "ci95": 0.07444921874999999,
+    "min": 32.32421875,
+    "max": 32.3359375
+   },
+   "lio_map_points_mean": {
+    "n": 2,
+    "mean": 7152.833333333333,
+    "std": 14.849242404917497,
+    "ci95": 133.41299999999998,
+    "min": 7142.333333333333,
+    "max": 7163.333333333333
+   },
+   "lio_map_updates": {
+    "n": 2,
+    "mean": 3.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 3.0,
+    "max": 3.0
+   },
+   "not_converged": {
+    "n": 2,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "scans_used": {
+    "n": 2,
+    "mean": 123.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 123.0,
+    "max": 123.0
+   },
+   "group": "coupling",
+   "label": "loose",
+   "note": "",
+   "sensor": {
+    "imu_scale": 1.0,
+    "range_sigma": 0.01,
+    "rings": null,
+    "gravity": null
+   },
+   "lio_set": {
+    "estimator.use_loose_coupling": true
+   },
+   "slam_set": {},
+   "slam": false,
+   "runs": [
+    {
+     "name": "loose_seed0",
+     "seed": 0,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 1.9287013759215672,
+      "median": 1.788176828995347,
+      "p95": 2.3177481023594733,
+      "max": 5.945364013314247
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 2.601626016260163
+     },
+     "cpu_load_percent": {
+      "lio": 2.4060150375939853
+     },
+     "peak_rss_mb": {
+      "lio": 32.3359375
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7142.333333333333,
+      "max": 10381,
+      "last": 10381
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.03913521067702928,
+      "scan_middle": 0.01947755532871075,
+      "scan_end": 0.014008671684930111
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.4704742431640625,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.014008671684930111,
+      "ate_mean": 0.0120911099130525,
+      "ate_max": 0.03066003576512777,
+      "rot_err_mean_deg": 0.12558101383992556,
+      "rot_err_max_deg": 0.27580237767466603,
+      "rpe_trans_rmse": 0.013344808056159622,
+      "rpe_rot_mean_deg": 0.07160319834521912,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.02849669692649644,
+      "max_error_start_aligned": 0.05142078056639233,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.40740563169469274,
+      "poses": 123,
+      "diverged": false
+     }
+    },
+    {
+     "name": "loose_seed1",
+     "seed": 1,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 2.0042155998024516,
+      "median": 1.8554069101810455,
+      "p95": 2.4070618906989694,
+      "max": 6.147674983367324
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 2.7642276422764223
+     },
+     "cpu_load_percent": {
+      "lio": 2.556390977443609
+     },
+     "peak_rss_mb": {
+      "lio": 32.32421875
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7163.333333333333,
+      "max": 10439,
+      "last": 10439
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.04013926256563977,
+      "scan_middle": 0.020616739961789535,
+      "scan_end": 0.014383387511949152
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.493429183959961,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.014383387511949152,
+      "ate_mean": 0.012604607961275001,
+      "ate_max": 0.03077744551771969,
+      "rot_err_mean_deg": 0.17835926096816695,
+      "rot_err_max_deg": 0.2537209360728963,
+      "rpe_trans_rmse": 0.013260665086601174,
+      "rpe_rot_mean_deg": 0.06865182468855967,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.0283181033017912,
+      "max_error_start_aligned": 0.05156291601959758,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.4048523516188524,
+      "poses": 123,
+      "diverged": false
+     }
+    }
+   ],
+   "ate_rmse_minus_base": {
+    "n": 2,
+    "mean": 0.00678091431872171,
+    "std": 4.528259879327921e-05,
+    "ci95": 0.0004068414527873231,
+    "min": 0.006748894686045233,
+    "max": 0.006812933951398188
+   }
+  },
+  "ring1": {
+   "seeds": [
+    0,
+    1
+   ],
+   "failures": [],
+   "diverged": 0,
+   "ate_rmse": {
+    "n": 2,
+    "mean": 0.20055381846044523,
+    "std": 0.14771337968446935,
+    "ci95": 1.327130676869949,
+    "min": 0.09610468601357375,
+    "max": 0.3050029509073167
+   },
+   "ate_max": {
+    "n": 2,
+    "mean": 0.4230322982215049,
+    "std": 0.2840339694812271,
+    "ci95": 2.551902847100804,
+    "min": 0.22218995231399633,
+    "max": 0.6238746441290135
+   },
+   "rpe_trans_rmse": {
+    "n": 2,
+    "mean": 0.2142874441196507,
+    "std": 0.14627308131910896,
+    "ci95": 1.314190317989809,
+    "min": 0.11085675641385744,
+    "max": 0.31771813182544395
+   },
+   "rpe_rot_mean_deg": {
+    "n": 2,
+    "mean": 1.7127456979424789,
+    "std": 0.13346621547719123,
+    "ci95": 1.1991270476911204,
+    "min": 1.618370831919252,
+    "max": 1.8071205639657058
+   },
+   "rot_err_mean_deg": {
+    "n": 2,
+    "mean": 7.832706070006705,
+    "std": 0.3145473146656078,
+    "ci95": 2.8260499591269137,
+    "min": 7.610287530802635,
+    "max": 8.055124609210775
+   },
+   "end_error_percent": {
+    "n": 2,
+    "mean": 4.979063585392528,
+    "std": 0.08726837622676784,
+    "ci95": 0.7840626181498761,
+    "min": 4.917355524779442,
+    "max": 5.040771646005615
+   },
+   "end_error_m": {
+    "n": 2,
+    "mean": 0.3482692798832362,
+    "std": 0.00610413866459586,
+    "ci95": 0.05484262627365009,
+    "min": 0.34395300204019746,
+    "max": 0.3525855577262749
+   },
+   "latency_ms_mean": {
+    "n": 2,
+    "mean": 0.5519524542236232,
+    "std": 0.05405034567184389,
+    "ci95": 0.4856152637611799,
+    "min": 0.5137330882735853,
+    "max": 0.5901718201736609
+   },
+   "latency_ms_p95": {
+    "n": 2,
+    "mean": 0.7873655180446801,
+    "std": 0.0789350051150437,
+    "ci95": 0.7091914557153352,
+    "min": 0.731550040654838,
+    "max": 0.8431809954345224
+   },
+   "cpu_ms_per_scan_lio": {
+    "n": 2,
+    "mean": 1.4634146341463414,
+    "std": 0.22995342477611286,
+    "ci95": 2.0660162601626,
+    "min": 1.3008130081300813,
+    "max": 1.6260162601626014
+   },
+   "cpu_load_percent_lio": {
+    "n": 2,
+    "mean": 1.3533834586466165,
+    "std": 0.21266369358993908,
+    "ci95": 1.9106766917293228,
+    "min": 1.2030075187969924,
+    "max": 1.5037593984962405
+   },
+   "peak_rss_mb_lio": {
+    "n": 2,
+    "mean": 30.1640625,
+    "std": 0.04419417382415922,
+    "ci95": 0.3970625,
+    "min": 30.1328125,
+    "max": 30.1953125
+   },
+   "lio_map_points_mean": {
+    "n": 2,
+    "mean": 665.5,
+    "std": 28.708535316173766,
+    "ci95": 257.9317999999994,
+    "min": 645.2,
+    "max": 685.8
+   },
+   "lio_map_updates": {
+    "n": 2,
+    "mean": 5.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 5.0,
+    "max": 5.0
+   },
+   "not_converged": {
+    "n": 2,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "scans_used": {
+    "n": 2,
+    "mean": 123.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 123.0,
+    "max": 123.0
+   },
+   "group": "rings",
+   "label": "1",
+   "note": "a 2D scanner, as on the TurtleBot3 Lime",
+   "sensor": {
+    "imu_scale": 1.0,
+    "range_sigma": 0.01,
+    "rings": 1,
+    "gravity": null
+   },
+   "lio_set": {},
+   "slam_set": {},
+   "slam": false,
+   "runs": [
+    {
+     "name": "ring1_seed0",
+     "seed": 0,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 0.5901718201736609,
+      "median": 0.5802318919450045,
+      "p95": 0.8431809954345224,
+      "max": 0.9114840067923069
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 1.6260162601626014
+     },
+     "cpu_load_percent": {
+      "lio": 1.5037593984962405
+     },
+     "peak_rss_mb": {
+      "lio": 30.1328125
+     },
+     "lio_map_points": {
+      "updates": 5,
+      "mean": 645.2,
+      "max": 1014,
+      "last": 1014
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.09118276235819003,
+      "scan_middle": 0.09104064947184563,
+      "scan_end": 0.09610468601357375
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.342367172241211,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.09610468601357375,
+      "ate_mean": 0.08005203500302323,
+      "ate_max": 0.22218995231399633,
+      "rot_err_mean_deg": 8.055124609210775,
+      "rot_err_max_deg": 10.660369154237722,
+      "rpe_trans_rmse": 0.11085675641385744,
+      "rpe_rot_mean_deg": 1.618370831919252,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.34395300204019746,
+      "max_error_start_aligned": 0.3515035433730784,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 4.917355524779442,
+      "poses": 123,
+      "diverged": false
+     }
+    },
+    {
+     "name": "ring1_seed1",
+     "seed": 1,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 0.5137330882735853,
+      "median": 0.5067528691142797,
+      "p95": 0.731550040654838,
+      "max": 0.871522817760706
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 1.3008130081300813
+     },
+     "cpu_load_percent": {
+      "lio": 1.2030075187969924
+     },
+     "peak_rss_mb": {
+      "lio": 30.1953125
+     },
+     "lio_map_points": {
+      "updates": 5,
+      "mean": 685.8,
+      "max": 1125,
+      "last": 1125
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.2988229560158576,
+      "scan_middle": 0.3012470941175492,
+      "scan_end": 0.3050029509073167
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.217532396316528,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.3050029509073167,
+      "ate_mean": 0.2560052286227262,
+      "ate_max": 0.6238746441290135,
+      "rot_err_mean_deg": 7.610287530802635,
+      "rot_err_max_deg": 9.666274683267392,
+      "rpe_trans_rmse": 0.31771813182544395,
+      "rpe_rot_mean_deg": 1.8071205639657058,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.3525855577262749,
+      "max_error_start_aligned": 0.8613837186106749,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 5.040771646005615,
+      "poses": 123,
+      "diverged": false
+     }
+    }
+   ],
+   "ate_rmse_minus_base": {
+    "n": 2,
+    "mean": 0.19313870318072732,
+    "std": 0.14740313298337301,
+    "ci95": 1.32434326576811,
+    "min": 0.08890894828004182,
+    "max": 0.2973684580814128
+   }
+  },
+  "slam_default": {
+   "seeds": [
+    0,
+    1
+   ],
+   "failures": [],
+   "diverged": 0,
+   "ate_rmse": {
+    "n": 2,
+    "mean": 0.0419628721144891,
+    "std": 0.00010158350523415492,
+    "ci95": 0.0009126768769911267,
+    "min": 0.04189104172908133,
+    "max": 0.04203470249989687
+   },
+   "ate_max": {
+    "n": 2,
+    "mean": 0.060517952337446564,
+    "std": 0.001347841469022887,
+    "ci95": 0.012109680009479883,
+    "min": 0.05956488449473604,
+    "max": 0.061471020180157085
+   },
+   "rpe_trans_rmse": {
+    "n": 2,
+    "mean": 0.02730241493603568,
+    "std": 0.0002813705550712569,
+    "ci95": 0.0025279734036323825,
+    "min": 0.02710345590851857,
+    "max": 0.02750137396355279
+   },
+   "rpe_rot_mean_deg": {
+    "n": 2,
+    "mean": 0.08545404647909986,
+    "std": 0.0037829062194941715,
+    "ci95": 0.03398751624488548,
+    "min": 0.08277912783870277,
+    "max": 0.08812896511949696
+   },
+   "rot_err_mean_deg": {
+    "n": 2,
+    "mean": 0.14874635761013177,
+    "std": 0.014265536204751204,
+    "ci95": 0.12816869236737646,
+    "min": 0.13865910022248998,
+    "max": 0.15883361499777354
+   },
+   "end_error_percent": {
+    "n": 2,
+    "mean": 0.9524005646277693,
+    "std": 0.01350977069862253,
+    "ci95": 0.12137851811338528,
+    "min": 0.942847714154498,
+    "max": 0.9619534151010406
+   },
+   "end_error_m": {
+    "n": 2,
+    "mean": 0.06661731731573209,
+    "std": 0.00094496445604761,
+    "ci95": 0.00849003198526344,
+    "min": 0.06594912654088057,
+    "max": 0.06728550809058362
+   },
+   "latency_ms_mean": {
+    "n": 2,
+    "mean": 6.125309120303369,
+    "std": 0.01110874905125237,
+    "ci95": 0.09980654209563807,
+    "min": 6.117454048518728,
+    "max": 6.1331641920880084
+   },
+   "latency_ms_p95": {
+    "n": 2,
+    "mean": 6.8081051227636635,
+    "std": 0.021631721825702065,
+    "ci95": 0.1943501779576763,
+    "min": 6.7928091855719686,
+    "max": 6.8234010599553585
+   },
+   "cpu_ms_per_scan_lio": {
+    "n": 2,
+    "mean": 6.9105691056910565,
+    "std": 0.11497671238805682,
+    "ci95": 1.0330081300813034,
+    "min": 6.829268292682927,
+    "max": 6.991869918699187
+   },
+   "cpu_load_percent_lio": {
+    "n": 2,
+    "mean": 6.390977443609023,
+    "std": 0.10633184679496907,
+    "ci95": 0.9553383458646572,
+    "min": 6.315789473684211,
+    "max": 6.466165413533834
+   },
+   "peak_rss_mb_lio": {
+    "n": 2,
+    "mean": 35.759765625,
+    "std": 1.416975698237105,
+    "ci95": 12.730816406249998,
+    "min": 34.7578125,
+    "max": 36.76171875
+   },
+   "lio_map_points_mean": {
+    "n": 2,
+    "mean": 7141.666666666667,
+    "std": 15.556349186104045,
+    "ci95": 139.766,
+    "min": 7130.666666666667,
+    "max": 7152.666666666667
+   },
+   "lio_map_updates": {
+    "n": 2,
+    "mean": 3.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 3.0,
+    "max": 3.0
+   },
+   "not_converged": {
+    "n": 2,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "scans_used": {
+    "n": 2,
+    "mean": 123.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 123.0,
+    "max": 123.0
+   },
+   "ate_rmse_slam_minus_lio": {
+    "n": 2,
+    "mean": 0.034547756834771175,
+    "std": 0.00020866319586221487,
+    "ci95": 0.001874734224848176,
+    "min": 0.034400209673992946,
+    "max": 0.034695303995549404
+   },
+   "lio_ate_rmse_same_scans": {
+    "n": 2,
+    "mean": 0.0074151152797179215,
+    "std": 0.00031024670109636854,
+    "ci95": 0.0027874111018392914,
+    "min": 0.007195737733531923,
+    "max": 0.00763449282590392
+   },
+   "graph_ate_rmse": {
+    "n": 2,
+    "mean": 0.03914572753045781,
+    "std": 0.0002677712492102575,
+    "ci95": 0.002405790456963489,
+    "min": 0.038956384664334445,
+    "max": 0.03933507039658118
+   },
+   "keyframes": {
+    "n": 2,
+    "mean": 6.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   },
+   "loop_edges": {
+    "n": 2,
+    "mean": 15.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 15.0,
+    "max": 15.0
+   },
+   "slam_latency_ms_mean": {
+    "n": 2,
+    "mean": 3.873840207234025,
+    "std": 0.02202007395464171,
+    "ci95": 0.19783932717926,
+    "min": 3.8582696636184686,
+    "max": 3.8894107508495814
+   },
+   "slam_latency_ms_max": {
+    "n": 2,
+    "mean": 100.57730157859623,
+    "std": 0.40744412126694035,
+    "ci95": 3.6606812030076976,
+    "min": 100.28919507749379,
+    "max": 100.86540807969868
+   },
+   "cpu_ms_per_scan_slam": {
+    "n": 2,
+    "mean": 3.821138211382114,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 3.821138211382114,
+    "max": 3.821138211382114
+   },
+   "cpu_load_percent_slam": {
+    "n": 2,
+    "mean": 3.533834586466165,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 3.533834586466165,
+    "max": 3.533834586466165
+   },
+   "peak_rss_mb_slam": {
+    "n": 2,
+    "mean": 39.90234375,
+    "std": 0.29831067331307476,
+    "ci95": 2.6801718749999996,
+    "min": 39.69140625,
+    "max": 40.11328125
+   },
+   "map_pcd_points": {
+    "n": 2,
+    "mean": 122880.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 122880.0,
+    "max": 122880.0
+   },
+   "map_pcd_bytes": {
+    "n": 2,
+    "mean": 1966370.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 1966370.0,
+    "max": 1966370.0
+   },
+   "filtered_map_points": {
+    "n": 2,
+    "mean": 57950.5,
+    "std": 12.020815280171307,
+    "ci95": 108.00099999999999,
+    "min": 57942.0,
+    "max": 57959.0
+   },
+   "group": "loop_closure",
+   "label": "upstream defaults",
+   "note": "",
+   "sensor": {
+    "imu_scale": 1.0,
+    "range_sigma": 0.01,
+    "rings": null,
+    "gravity": null
+   },
+   "lio_set": {},
+   "slam_set": {},
+   "slam": true,
+   "runs": [
+    {
+     "name": "slam_default_seed0",
+     "seed": 0,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 5,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 6.1331641920880084,
+      "median": 6.094794953241944,
+      "p95": 6.8234010599553585,
+      "max": 10.81123505719006
+     },
+     "slam_latency_ms": {
+      "mean": 3.8894107508495814,
+      "median": 0.2857509534806013,
+      "p95": 5.956046050414442,
+      "max": 100.86540807969868
+     },
+     "cpu_ms_per_scan": {
+      "lio": 6.991869918699187,
+      "slam": 3.821138211382114
+     },
+     "cpu_load_percent": {
+      "lio": 6.466165413533834,
+      "slam": 3.533834586466165
+     },
+     "peak_rss_mb": {
+      "lio": 36.76171875,
+      "slam": 40.11328125
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7130.666666666667,
+      "max": 10349,
+      "last": 10349
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.04169381261853619,
+      "scan_middle": 0.020201449101834103,
+      "scan_end": 0.007195737733531923
+     },
+     "graph": {
+      "keyframes": 6,
+      "loop_edges": 15,
+      "odom_edges": 5,
+      "updates_of_filtered_map": 6,
+      "filtered_map_points_last": 57959,
+      "ate_rmse": 0.038956384664334445,
+      "ate_max": 0.05636205716547679
+     },
+     "slam_map_pcd": {
+      "files": 2,
+      "points": 122880,
+      "bytes": 1966370
+     },
+     "wall_s": 7.550325155258179,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "slam": 0,
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.007195737733531923,
+      "ate_mean": 0.0063783879706617525,
+      "ate_max": 0.013599011087882132,
+      "rot_err_mean_deg": 0.11756900350164518,
+      "rot_err_max_deg": 0.21548207601155628,
+      "rpe_trans_rmse": 0.0071367811456376435,
+      "rpe_rot_mean_deg": 0.06567721450575455,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.014781717564249204,
+      "max_error_start_aligned": 0.023667843374776353,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.21132817594013983,
+      "poses": 123,
+      "diverged": false
+     },
+     "slam_online": {
+      "ate_rmse": 0.04189104172908133,
+      "ate_mean": 0.03947494068875554,
+      "ate_max": 0.05956488449473604,
+      "rot_err_mean_deg": 0.15883361499777354,
+      "rot_err_max_deg": 0.30537965036850845,
+      "rpe_trans_rmse": 0.02710345590851857,
+      "rpe_rot_mean_deg": 0.08277912783870277,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.06728550809058362,
+      "max_error_start_aligned": 0.10197324521294203,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.9619534151010406,
+      "poses": 123,
+      "diverged": false
+     },
+     "lio_on_slam_scans": {
+      "ate_rmse": 0.007195737733531923,
+      "ate_mean": 0.0063783879706617525,
+      "ate_max": 0.013599011087882132,
+      "rot_err_mean_deg": 0.11756900350164518,
+      "rot_err_max_deg": 0.21548207601155628,
+      "rpe_trans_rmse": 0.0071367811456376435,
+      "rpe_rot_mean_deg": 0.06567721450575455,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.014781717564249204,
+      "max_error_start_aligned": 0.023667843374776353,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.21132817594013983,
+      "poses": 123,
+      "diverged": false
+     }
+    },
+    {
+     "name": "slam_default_seed1",
+     "seed": 1,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 5,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 6.117454048518728,
+      "median": 6.066404981538653,
+      "p95": 6.7928091855719686,
+      "max": 10.652713943272829
+     },
+     "slam_latency_ms": {
+      "mean": 3.8582696636184686,
+      "median": 0.2762121148407459,
+      "p95": 5.874283006414771,
+      "max": 100.28919507749379
+     },
+     "cpu_ms_per_scan": {
+      "lio": 6.829268292682927,
+      "slam": 3.821138211382114
+     },
+     "cpu_load_percent": {
+      "lio": 6.315789473684211,
+      "slam": 3.533834586466165
+     },
+     "peak_rss_mb": {
+      "lio": 34.7578125,
+      "slam": 39.69140625
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7152.666666666667,
+      "max": 10402,
+      "last": 10402
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.041925957436168726,
+      "scan_middle": 0.02052034298696106,
+      "scan_end": 0.00763449282590392
+     },
+     "graph": {
+      "keyframes": 6,
+      "loop_edges": 15,
+      "odom_edges": 5,
+      "updates_of_filtered_map": 6,
+      "filtered_map_points_last": 57942,
+      "ate_rmse": 0.03933507039658118,
+      "ate_max": 0.054767765212572046
+     },
+     "slam_map_pcd": {
+      "files": 2,
+      "points": 122880,
+      "bytes": 1966370
+     },
+     "wall_s": 7.591817855834961,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "slam": 0,
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.00763449282590392,
+      "ate_mean": 0.006753951708346453,
+      "ate_max": 0.01378285025318585,
+      "rot_err_mean_deg": 0.08390743068262076,
+      "rot_err_max_deg": 0.19882979081999172,
+      "rpe_trans_rmse": 0.007748067739884303,
+      "rpe_rot_mean_deg": 0.06984593940866857,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.01600544054090292,
+      "max_error_start_aligned": 0.024772374243538817,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.2288232433021175,
+      "poses": 123,
+      "diverged": false
+     },
+     "slam_online": {
+      "ate_rmse": 0.04203470249989687,
+      "ate_mean": 0.03957086165109842,
+      "ate_max": 0.061471020180157085,
+      "rot_err_mean_deg": 0.13865910022248998,
+      "rot_err_max_deg": 0.2761647296590048,
+      "rpe_trans_rmse": 0.02750137396355279,
+      "rpe_rot_mean_deg": 0.08812896511949696,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.06594912654088057,
+      "max_error_start_aligned": 0.10199110757506405,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.942847714154498,
+      "poses": 123,
+      "diverged": false
+     },
+     "lio_on_slam_scans": {
+      "ate_rmse": 0.00763449282590392,
+      "ate_mean": 0.006753951708346453,
+      "ate_max": 0.01378285025318585,
+      "rot_err_mean_deg": 0.08390743068262076,
+      "rot_err_max_deg": 0.19882979081999172,
+      "rpe_trans_rmse": 0.007748067739884303,
+      "rpe_rot_mean_deg": 0.06984593940866857,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.01600544054090292,
+      "max_error_start_aligned": 0.024772374243538817,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.2288232433021175,
+      "poses": 123,
+      "diverged": false
+     }
+    }
+   ]
+  },
+  "slam_noloop": {
+   "seeds": [
+    0,
+    1
+   ],
+   "failures": [],
+   "diverged": 0,
+   "ate_rmse": {
+    "n": 2,
+    "mean": 0.007414853997103087,
+    "std": 0.00031038719262260387,
+    "ci95": 0.0027886733477827897,
+    "min": 0.007195377108406188,
+    "max": 0.0076343308857999845
+   },
+   "ate_max": {
+    "n": 2,
+    "mean": 0.013691167354795523,
+    "std": 0.0001293832983427862,
+    "ci95": 0.0011624440837527047,
+    "min": 0.013599679547165056,
+    "max": 0.013782655162425989
+   },
+   "rpe_trans_rmse": {
+    "n": 2,
+    "mean": 0.007442377266577115,
+    "std": 0.0004320776819797031,
+    "ci95": 0.0038820013987291625,
+    "min": 0.0071368522076499024,
+    "max": 0.007747902325504328
+   },
+   "rpe_rot_mean_deg": {
+    "n": 2,
+    "mean": 0.0677617214491532,
+    "std": 0.0029475339315205617,
+    "ci95": 0.02648211495798108,
+    "min": 0.06567750021839756,
+    "max": 0.06984594267990883
+   },
+   "rot_err_mean_deg": {
+    "n": 2,
+    "mean": 0.10073791182304845,
+    "std": 0.023803801487406084,
+    "ci95": 0.21386522498869207,
+    "min": 0.08390608237328517,
+    "max": 0.11756974127281171
+   },
+   "end_error_percent": {
+    "n": 2,
+    "mean": 0.22004560672031037,
+    "std": 0.012374762678735092,
+    "ci95": 0.11118103996412315,
+    "min": 0.21129532811460258,
+    "max": 0.22879588532601816
+   },
+   "end_error_m": {
+    "n": 2,
+    "mean": 0.015391473452715649,
+    "std": 0.0008655743420294681,
+    "ci95": 0.007776751604171756,
+    "min": 0.014779419965845529,
+    "max": 0.01600352693958577
+   },
+   "latency_ms_mean": {
+    "n": 2,
+    "mean": 6.135592704669126,
+    "std": 0.03750302018646677,
+    "ci95": 0.33694583842743114,
+    "min": 6.109074064780299,
+    "max": 6.162111344557952
+   },
+   "latency_ms_p95": {
+    "n": 2,
+    "mean": 6.842455035075545,
+    "std": 0.030842569831891896,
+    "ci95": 0.2771050304640141,
+    "min": 6.8206460447981945,
+    "max": 6.864264025352895
+   },
+   "cpu_ms_per_scan_lio": {
+    "n": 2,
+    "mean": 6.869918699186992,
+    "std": 0.1724650685820849,
+    "ci95": 1.5495121951219524,
+    "min": 6.747967479674797,
+    "max": 6.991869918699187
+   },
+   "cpu_load_percent_lio": {
+    "n": 2,
+    "mean": 6.353383458646617,
+    "std": 0.15949777019245392,
+    "ci95": 1.4330075187969886,
+    "min": 6.2406015037593985,
+    "max": 6.466165413533834
+   },
+   "peak_rss_mb_lio": {
+    "n": 2,
+    "mean": 35.54296875,
+    "std": 1.2263883236204183,
+    "ci95": 11.018484374999998,
+    "min": 34.67578125,
+    "max": 36.41015625
+   },
+   "lio_map_points_mean": {
+    "n": 2,
+    "mean": 7141.666666666667,
+    "std": 15.556349186104045,
+    "ci95": 139.766,
+    "min": 7130.666666666667,
+    "max": 7152.666666666667
+   },
+   "lio_map_updates": {
+    "n": 2,
+    "mean": 3.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 3.0,
+    "max": 3.0
+   },
+   "not_converged": {
+    "n": 2,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "scans_used": {
+    "n": 2,
+    "mean": 123.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 123.0,
+    "max": 123.0
+   },
+   "ate_rmse_slam_minus_lio": {
+    "n": 2,
+    "mean": -2.61282614835278e-07,
+    "std": 1.4049152623528356e-07,
+    "ci95": 1.262245943498154e-06,
+    "min": -3.6062512573549477e-07,
+    "max": -1.6194010393506125e-07
+   },
+   "lio_ate_rmse_same_scans": {
+    "n": 2,
+    "mean": 0.0074151152797179215,
+    "std": 0.00031024670109636854,
+    "ci95": 0.0027874111018392914,
+    "min": 0.007195737733531923,
+    "max": 0.00763449282590392
+   },
+   "graph_ate_rmse": {
+    "n": 2,
+    "mean": 0.009519932278626185,
+    "std": 0.00025405691635786693,
+    "ci95": 0.002282574050432872,
+    "min": 0.009340286910262193,
+    "max": 0.009699577646990176
+   },
+   "keyframes": {
+    "n": 2,
+    "mean": 6.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   },
+   "loop_edges": {
+    "n": 2,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "slam_latency_ms_mean": {
+    "n": 2,
+    "mean": 2.310937684127773,
+    "std": 0.004409508283549627,
+    "ci95": 0.039617221713505645,
+    "min": 2.307819690918777,
+    "max": 2.3140556773367695
+   },
+   "slam_latency_ms_max": {
+    "n": 2,
+    "mean": 50.366713432595134,
+    "std": 0.16152516273996945,
+    "ci95": 1.4512226246297357,
+    "min": 50.25249789468944,
+    "max": 50.48092897050083
+   },
+   "cpu_ms_per_scan_slam": {
+    "n": 2,
+    "mean": 2.317073170731707,
+    "std": 0.05748835619402872,
+    "ci95": 0.5165040650406546,
+    "min": 2.276422764227642,
+    "max": 2.3577235772357725
+   },
+   "cpu_load_percent_slam": {
+    "n": 2,
+    "mean": 2.1428571428571423,
+    "std": 0.05316592339748485,
+    "ci95": 0.4776691729323314,
+    "min": 2.1052631578947363,
+    "max": 2.1804511278195484
+   },
+   "peak_rss_mb_slam": {
+    "n": 2,
+    "mean": 39.482421875,
+    "std": 0.07457766832826869,
+    "ci95": 0.6700429687499999,
+    "min": 39.4296875,
+    "max": 39.53515625
+   },
+   "map_pcd_points": {
+    "n": 2,
+    "mean": 122880.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 122880.0,
+    "max": 122880.0
+   },
+   "map_pcd_bytes": {
+    "n": 2,
+    "mean": 1966370.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 1966370.0,
+    "max": 1966370.0
+   },
+   "filtered_map_points": {
+    "n": 2,
+    "mean": 57950.5,
+    "std": 12.020815280171307,
+    "ci95": 108.00099999999999,
+    "min": 57942.0,
+    "max": 57959.0
+   },
+   "group": "loop_closure",
+   "label": "off",
+   "note": "",
+   "sensor": {
+    "imu_scale": 1.0,
+    "range_sigma": 0.01,
+    "rings": null,
+    "gravity": null
+   },
+   "lio_set": {},
+   "slam_set": {
+    "loop_closure.loop_detection_distance_thresh": 0.0
+   },
+   "slam": true,
+   "runs": [
+    {
+     "name": "slam_noloop_seed0",
+     "seed": 0,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 5,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 6.109074064780299,
+      "median": 6.085284985601902,
+      "p95": 6.8206460447981945,
+      "max": 10.671305004507303
+     },
+     "slam_latency_ms": {
+      "mean": 2.307819690918777,
+      "median": 0.2813211176544428,
+      "p95": 5.925106862559914,
+      "max": 50.25249789468944
+     },
+     "cpu_ms_per_scan": {
+      "lio": 6.747967479674797,
+      "slam": 2.3577235772357725
+     },
+     "cpu_load_percent": {
+      "lio": 6.2406015037593985,
+      "slam": 2.1804511278195484
+     },
+     "peak_rss_mb": {
+      "lio": 36.41015625,
+      "slam": 39.4296875
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7130.666666666667,
+      "max": 10349,
+      "last": 10349
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.04169381261853619,
+      "scan_middle": 0.020201449101834103,
+      "scan_end": 0.007195737733531923
+     },
+     "graph": {
+      "keyframes": 6,
+      "loop_edges": 0,
+      "odom_edges": 5,
+      "updates_of_filtered_map": 6,
+      "filtered_map_points_last": 57959,
+      "ate_rmse": 0.009340286910262193,
+      "ate_max": 0.012388550227517064
+     },
+     "slam_map_pcd": {
+      "files": 2,
+      "points": 122880,
+      "bytes": 1966370
+     },
+     "wall_s": 7.380776643753052,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "slam": 0,
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.007195737733531923,
+      "ate_mean": 0.0063783879706617525,
+      "ate_max": 0.013599011087882132,
+      "rot_err_mean_deg": 0.11756900350164518,
+      "rot_err_max_deg": 0.21548207601155628,
+      "rpe_trans_rmse": 0.0071367811456376435,
+      "rpe_rot_mean_deg": 0.06567721450575455,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.014781717564249204,
+      "max_error_start_aligned": 0.023667843374776353,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.21132817594013983,
+      "poses": 123,
+      "diverged": false
+     },
+     "slam_online": {
+      "ate_rmse": 0.007195377108406188,
+      "ate_mean": 0.00637800225830843,
+      "ate_max": 0.013599679547165056,
+      "rot_err_mean_deg": 0.11756974127281171,
+      "rot_err_max_deg": 0.21548393894451828,
+      "rpe_trans_rmse": 0.0071368522076499024,
+      "rpe_rot_mean_deg": 0.06567750021839756,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.014779419965845529,
+      "max_error_start_aligned": 0.023667724722670286,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.21129532811460258,
+      "poses": 123,
+      "diverged": false
+     },
+     "lio_on_slam_scans": {
+      "ate_rmse": 0.007195737733531923,
+      "ate_mean": 0.0063783879706617525,
+      "ate_max": 0.013599011087882132,
+      "rot_err_mean_deg": 0.11756900350164518,
+      "rot_err_max_deg": 0.21548207601155628,
+      "rpe_trans_rmse": 0.0071367811456376435,
+      "rpe_rot_mean_deg": 0.06567721450575455,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.014781717564249204,
+      "max_error_start_aligned": 0.023667843374776353,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.21132817594013983,
+      "poses": 123,
+      "diverged": false
+     }
+    },
+    {
+     "name": "slam_noloop_seed1",
+     "seed": 1,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 5,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 6.162111344557952,
+      "median": 6.105795968323946,
+      "p95": 6.864264025352895,
+      "max": 10.718634817749262
+     },
+     "slam_latency_ms": {
+      "mean": 2.3140556773367695,
+      "median": 0.2823220565915108,
+      "p95": 5.888155009597539,
+      "max": 50.48092897050083
+     },
+     "cpu_ms_per_scan": {
+      "lio": 6.991869918699187,
+      "slam": 2.276422764227642
+     },
+     "cpu_load_percent": {
+      "lio": 6.466165413533834,
+      "slam": 2.1052631578947363
+     },
+     "peak_rss_mb": {
+      "lio": 34.67578125,
+      "slam": 39.53515625
+     },
+     "lio_map_points": {
+      "updates": 3,
+      "mean": 7152.666666666667,
+      "max": 10402,
+      "last": 10402
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.041925957436168726,
+      "scan_middle": 0.02052034298696106,
+      "scan_end": 0.00763449282590392
+     },
+     "graph": {
+      "keyframes": 6,
+      "loop_edges": 0,
+      "odom_edges": 5,
+      "updates_of_filtered_map": 6,
+      "filtered_map_points_last": 57942,
+      "ate_rmse": 0.009699577646990176,
+      "ate_max": 0.013561091799847448
+     },
+     "slam_map_pcd": {
+      "files": 2,
+      "points": 122880,
+      "bytes": 1966370
+     },
+     "wall_s": 7.428186655044556,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "slam": 0,
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.00763449282590392,
+      "ate_mean": 0.006753951708346453,
+      "ate_max": 0.01378285025318585,
+      "rot_err_mean_deg": 0.08390743068262076,
+      "rot_err_max_deg": 0.19882979081999172,
+      "rpe_trans_rmse": 0.007748067739884303,
+      "rpe_rot_mean_deg": 0.06984593940866857,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.01600544054090292,
+      "max_error_start_aligned": 0.024772374243538817,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.2288232433021175,
+      "poses": 123,
+      "diverged": false
+     },
+     "slam_online": {
+      "ate_rmse": 0.0076343308857999845,
+      "ate_mean": 0.00675379456300684,
+      "ate_max": 0.013782655162425989,
+      "rot_err_mean_deg": 0.08390608237328517,
+      "rot_err_max_deg": 0.1988278957740025,
+      "rpe_trans_rmse": 0.007747902325504328,
+      "rpe_rot_mean_deg": 0.06984594267990883,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.01600352693958577,
+      "max_error_start_aligned": 0.024772016885822073,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.22879588532601816,
+      "poses": 123,
+      "diverged": false
+     },
+     "lio_on_slam_scans": {
+      "ate_rmse": 0.00763449282590392,
+      "ate_mean": 0.006753951708346453,
+      "ate_max": 0.01378285025318585,
+      "rot_err_mean_deg": 0.08390743068262076,
+      "rot_err_max_deg": 0.19882979081999172,
+      "rpe_trans_rmse": 0.007748067739884303,
+      "rpe_rot_mean_deg": 0.06984593940866857,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.01600544054090292,
+      "max_error_start_aligned": 0.024772374243538817,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.2288232433021175,
+      "poses": 123,
+      "diverged": false
+     }
+    }
+   ]
+  },
+  "localize": {
+   "seeds": [
+    0,
+    1
+   ],
+   "failures": [],
+   "diverged": 0,
+   "ate_rmse": {
+    "n": 2,
+    "mean": 0.004427896496947735,
+    "std": 0.0001962652758519775,
+    "ci95": 0.001763345127867845,
+    "min": 0.004289115989481354,
+    "max": 0.004566677004414117
+   },
+   "ate_max": {
+    "n": 2,
+    "mean": 0.00966787701939175,
+    "std": 0.0005804893928971854,
+    "ci95": 0.005215406231697412,
+    "min": 0.009257409033267288,
+    "max": 0.010078345005516211
+   },
+   "rpe_trans_rmse": {
+    "n": 2,
+    "mean": 0.0035585466878529978,
+    "std": 0.00018627457844040037,
+    "ci95": 0.0016735837193444486,
+    "min": 0.0034268306702751254,
+    "max": 0.0036902627054308705
+   },
+   "rpe_rot_mean_deg": {
+    "n": 2,
+    "mean": 0.039754616157628986,
+    "std": 0.0007040845501222573,
+    "ci95": 0.006325846768745143,
+    "min": 0.03925675319770886,
+    "max": 0.04025247911754912
+   },
+   "rot_err_mean_deg": {
+    "n": 2,
+    "mean": 0.09810915403882674,
+    "std": 0.0017661730118867403,
+    "ci95": 0.015868179238343764,
+    "min": 0.09686028112537295,
+    "max": 0.09935802695228052
+   },
+   "end_error_percent": {
+    "n": 2,
+    "mean": 0.1760545511803001,
+    "std": 0.006780954895038554,
+    "ci95": 0.06092348085799902,
+    "min": 0.17125969199109825,
+    "max": 0.180849410369502
+   },
+   "end_error_m": {
+    "n": 2,
+    "mean": 0.012314442406321614,
+    "std": 0.0004743057078331325,
+    "ci95": 0.004261399044720711,
+    "min": 0.01197905762395732,
+    "max": 0.012649827188685906
+   },
+   "latency_ms_mean": {
+    "n": 2,
+    "mean": 7.022923258950979,
+    "std": 0.03001417384565056,
+    "ci95": 0.26966230775138494,
+    "min": 7.001700033093008,
+    "max": 7.044146484808951
+   },
+   "latency_ms_p95": {
+    "n": 2,
+    "mean": 8.004989475011826,
+    "std": 0.0031897920333158972,
+    "ci95": 0.0286586825735867,
+    "min": 8.002733951434493,
+    "max": 8.007244998589158
+   },
+   "cpu_ms_per_scan_lio": {
+    "n": 2,
+    "mean": 7.926829268292682,
+    "std": 0.17246506858208555,
+    "ci95": 1.5495121951219581,
+    "min": 7.804878048780487,
+    "max": 8.048780487804878
+   },
+   "cpu_load_percent_lio": {
+    "n": 2,
+    "mean": 7.330827067669173,
+    "std": 0.1594977701924558,
+    "ci95": 1.4330075187970055,
+    "min": 7.218045112781954,
+    "max": 7.443609022556392
+   },
+   "peak_rss_mb_lio": {
+    "n": 2,
+    "mean": 34.552734375,
+    "std": 0.1187718421524279,
+    "ci95": 1.06710546875,
+    "min": 34.46875,
+    "max": 34.63671875
+   },
+   "lio_map_points_mean": {
+    "n": 2,
+    "mean": 38936.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 38936.0,
+    "max": 38936.0
+   },
+   "lio_map_updates": {
+    "n": 2,
+    "mean": 1.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "not_converged": {
+    "n": 2,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "scans_used": {
+    "n": 2,
+    "mean": 123.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 123.0,
+    "max": 123.0
+   },
+   "group": "localization",
+   "label": "map of seed 100",
+   "note": "",
+   "sensor": {
+    "imu_scale": 1.0,
+    "range_sigma": 0.01,
+    "rings": null,
+    "gravity": null
+   },
+   "lio_set": {},
+   "slam_set": {},
+   "slam": false,
+   "runs": [
+    {
+     "name": "localize_seed0",
+     "seed": 0,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 7.044146484808951,
+      "median": 6.990368943661451,
+      "p95": 8.007244998589158,
+      "max": 12.494611088186502
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 8.048780487804878
+     },
+     "cpu_load_percent": {
+      "lio": 7.443609022556392
+     },
+     "peak_rss_mb": {
+      "lio": 34.46875
+     },
+     "lio_map_points": {
+      "updates": 1,
+      "mean": 38936.0,
+      "max": 38936,
+      "last": 38936
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.04311078989739313,
+      "scan_middle": 0.02123457080676072,
+      "scan_end": 0.004289115989481354
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.974381446838379,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.004289115989481354,
+      "ate_mean": 0.0038717590248908756,
+      "ate_max": 0.009257409033267288,
+      "rot_err_mean_deg": 0.09686028112537295,
+      "rot_err_max_deg": 0.17373335662321332,
+      "rpe_trans_rmse": 0.0034268306702751254,
+      "rpe_rot_mean_deg": 0.04025247911754912,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.012649827188685906,
+      "max_error_start_aligned": 0.014268407633130552,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.180849410369502,
+      "poses": 123,
+      "diverged": false
+     }
+    },
+    {
+     "name": "localize_seed1",
+     "seed": 1,
+     "failure": null,
+     "exit_code": 0,
+     "mode": "locked",
+     "scans_sent": 133,
+     "scans_used_by_lio": 123,
+     "scans_lost": 0,
+     "events": {
+      "imu_ack_timeouts": 0,
+      "pose_timeouts": 0,
+      "slam_timeouts": 0,
+      "scan_republished": 0
+     },
+     "log_counts": {
+      "not_converged": 0,
+      "no_imu": 0,
+      "no_loop": 0,
+      "loop_found": 0,
+      "gicp_no_corr": 0
+     },
+     "latency_ms": {
+      "mean": 7.001700033093008,
+      "median": 6.941399071365595,
+      "p95": 8.002733951434493,
+      "max": 11.95918908342719
+     },
+     "slam_latency_ms": null,
+     "cpu_ms_per_scan": {
+      "lio": 7.804878048780487
+     },
+     "cpu_load_percent": {
+      "lio": 7.218045112781954
+     },
+     "peak_rss_mb": {
+      "lio": 34.63671875
+     },
+     "lio_map_points": {
+      "updates": 1,
+      "mean": 38936.0,
+      "max": 38936,
+      "last": 38936
+     },
+     "ate_rmse_by_time_offset": {
+      "scan_start": 0.04308670301392566,
+      "scan_middle": 0.021240334136006154,
+      "scan_end": 0.004566677004414117
+     },
+     "graph": null,
+     "slam_map_pcd": null,
+     "wall_s": 6.959388732910156,
+     "host": "max-wn155.desy.de",
+     "return_codes": {
+      "lio": 0
+     },
+     "lio": {
+      "ate_rmse": 0.004566677004414117,
+      "ate_mean": 0.004115327854014245,
+      "ate_max": 0.010078345005516211,
+      "rot_err_mean_deg": 0.09935802695228052,
+      "rot_err_max_deg": 0.192567313707831,
+      "rpe_trans_rmse": 0.0036902627054308705,
+      "rpe_rot_mean_deg": 0.03925675319770886,
+      "rpe_pairs": 113,
+      "end_error_start_aligned": 0.01197905762395732,
+      "max_error_start_aligned": 0.014287654893390447,
+      "path_length": 6.9946742778096125,
+      "end_error_percent": 0.17125969199109825,
+      "poses": 123,
+      "diverged": false
+     }
+    }
+   ],
+   "ate_rmse_minus_base": {
+    "n": 2,
+    "mean": -0.0029872187827701857,
+    "std": 0.00011398142524439106,
+    "ci95": 0.0010240659739714465,
+    "min": -0.003067815821489802,
+    "max": -0.0029066217440505693
+   }
+  }
+ },
+ "localization": {
+  "map_run": {
+   "name": "map_seed100",
+   "seed": 100,
+   "failure": null,
+   "exit_code": 0,
+   "mode": "locked",
+   "scans_sent": 133,
+   "scans_used_by_lio": 123,
+   "scans_lost": 0,
+   "events": {
+    "imu_ack_timeouts": 0,
+    "pose_timeouts": 0,
+    "slam_timeouts": 0,
+    "scan_republished": 0
+   },
+   "log_counts": {
+    "not_converged": 0,
+    "no_imu": 0,
+    "no_loop": 3,
+    "loop_found": 2,
+    "gicp_no_corr": 0
+   },
+   "latency_ms": {
+    "mean": 6.109879677736663,
+    "median": 6.050286116078496,
+    "p95": 6.98268979322165,
+    "max": 10.634194128215313
+   },
+   "slam_latency_ms": {
+    "mean": 4.013072332079575,
+    "median": 0.27970108203589916,
+    "p95": 5.971101950854062,
+    "max": 111.96125391870737
+   },
+   "cpu_ms_per_scan": {
+    "lio": 6.991869918699187,
+    "slam": 3.983739837398374
+   },
+   "cpu_load_percent": {
+    "lio": 6.466165413533834,
+    "slam": 3.6842105263157894
+   },
+   "peak_rss_mb": {
+    "lio": 36.41015625,
+    "slam": 40.93359375
+   },
+   "lio_map_points": {
+    "updates": 3,
+    "mean": 7152.333333333333,
+    "max": 10392,
+    "last": 10392
+   },
+   "ate_rmse_by_time_offset": {
+    "scan_start": 0.041964521980278856,
+    "scan_middle": 0.0206217796225555,
+    "scan_end": 0.007911502235690945
+   },
+   "graph": {
+    "keyframes": 6,
+    "loop_edges": 2,
+    "odom_edges": 5,
+    "updates_of_filtered_map": 6,
+    "filtered_map_points_last": 60970,
+    "ate_rmse": 0.009394665770927221,
+    "ate_max": 0.014431612235122918
+   },
+   "slam_map_pcd": {
+    "files": 2,
+    "points": 122880,
+    "bytes": 1966370
+   },
+   "wall_s": 7.648804664611816,
+   "host": "max-wn155.desy.de",
+   "return_codes": {
+    "slam": 0,
+    "lio": 0
+   },
+   "lio": {
+    "ate_rmse": 0.007911502235690945,
+    "ate_mean": 0.007087344238586137,
+    "ate_max": 0.014956678712988274,
+    "rot_err_mean_deg": 0.08969448066747274,
+    "rot_err_max_deg": 0.2056683885309793,
+    "rpe_trans_rmse": 0.007475789069209028,
+    "rpe_rot_mean_deg": 0.06356545514602874,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.016653041677684728,
+    "max_error_start_aligned": 0.023142440353712577,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.23808173213320294,
+    "poses": 123,
+    "diverged": false
+   },
+   "slam_online": {
+    "ate_rmse": 0.006815410729774994,
+    "ate_mean": 0.006019325658702893,
+    "ate_max": 0.015515102805572941,
+    "rot_err_mean_deg": 0.152384013397319,
+    "rot_err_max_deg": 0.279061843685458,
+    "rpe_trans_rmse": 0.0076551454089779335,
+    "rpe_rot_mean_deg": 0.06724863479221285,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.013653138550456986,
+    "max_error_start_aligned": 0.02088558230679774,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.1951933429376568,
+    "poses": 123,
+    "diverged": false
+   },
+   "lio_on_slam_scans": {
+    "ate_rmse": 0.007911502235690945,
+    "ate_mean": 0.007087344238586137,
+    "ate_max": 0.014956678712988274,
+    "rot_err_mean_deg": 0.08969448066747274,
+    "rot_err_max_deg": 0.2056683885309793,
+    "rpe_trans_rmse": 0.007475789069209028,
+    "rpe_rot_mean_deg": 0.06356545514602874,
+    "rpe_pairs": 113,
+    "end_error_start_aligned": 0.016653041677684728,
+    "max_error_start_aligned": 0.023142440353712577,
+    "path_length": 6.9946742778096125,
+    "end_error_percent": 0.23808173213320294,
+    "poses": 123,
+    "diverged": false
+   }
+  },
+  "absolute_error_rmse": {
+   "n": 2,
+   "mean": 0.004577172873448592,
+   "std": 0.00013052589348268632,
+   "ci95": 0.0011727097283723263,
+   "min": 0.004484877129046551,
+   "max": 0.004669468617850632
+  },
+  "absolute_error_max": {
+   "n": 2,
+   "mean": 0.01025540681187126,
+   "std": 0.00038540537197961797,
+   "ci95": 0.003462674087325093,
+   "min": 0.009982884059838748,
+   "max": 0.010527929563903771
+  },
+  "absolute_error_last": {
+   "n": 2,
+   "mean": 0.004806855521862029,
+   "std": 1.6931084116496055e-06,
+   "ci95": 1.5211730427985009e-05,
+   "min": 0.0048056583134228675,
+   "max": 0.00480805273030119
+  }
+ },
+ "total_wall_s": 75.61072063446045
+}

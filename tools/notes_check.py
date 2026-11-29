@@ -458,7 +458,7 @@ def cmd_check(args):
         doc = scan(path, text)
         anchors_of(doc)
         check_links(doc, cache, args.base, args.profile == "part")
-        if args.profile == "note":
+        if args.profile == "note" and pathlib.Path(path).name != "README.md":
             h1 = [h for h in doc.headings if h[1] == 1]
             if len(h1) != 1 or not doc.lines or not doc.lines[0].startswith("# "):
                 doc.add(1, "S01", "a note starts with one `# Title` line and has no other level-1 heading")

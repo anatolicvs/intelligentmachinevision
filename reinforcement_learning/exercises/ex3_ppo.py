@@ -90,8 +90,9 @@ class PPOAgent:
             # 3. compute the action log probability
             # 4. read the current policy mean and std
             # 5. compute the state value from the critic
-            action, action_log_prob = self.actor.act(obs)
+            action = self.actor.act(obs)
             action_clipped = torch.clamp(action, -1.0, 1.0)
+            action_log_prob = self.actor.get_actions_log_prob(action)
             action_mu = self.actor.action_mean
             action_std = self.actor.action_std
             value = self.critic(obs)
@@ -290,7 +291,7 @@ class PPOAgent:
             )
             self.optimizer.step()
 
-            mean_kl += kl
+            mean_kl += kl.item()
             mean_surrogate_loss += surrogate_loss.item()
             mean_value_loss += value_loss.item()
             mean_entropy += entropy_batch.mean().item()

@@ -1,0 +1,73 @@
+#!/bin/bash
+#SBATCH --time=0-02:00:00
+#SBATCH --nodes=1
+#SBATCH --partition=maxcpu
+#SBATCH --job-name=rl_grid
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=1
+#SBATCH --output=/data/dust/user/oezkanay/logs/%x_%A_%a.out
+#SBATCH --error=/data/dust/user/oezkanay/logs/%x_%A_%a.err
+#
+# Run one experiment of an ExperimentGrid per Slurm array task.
+# The launcher writes the grid manifest and submits this script for you:
+#
+#   cd reinforcement_learning
+#   python -m experiments.run ppo --exp_name ppo_so100_clip \
+#       --clip_ratio 0.1 0.2 0.3 --seed 0 10 20 --backend slurm
+#
+# By hand, from the repository root (N experiments = array indices 0..N-1):
+#
+#   sbatch --array=0-8 --export=ALL,MANIFEST=/abs/path/grid.json slurms/rl_experiment_grid.sh
+#   sbatch --array=0-8%3 ...           # at most 3 tasks at the same time
+#   sbatch --partition=maxgpu --constraint="A100|L40S|H100|H200" ...   # a GPU thunk
+#
+# Variables:
+#   MANIFEST    absolute path of the grid file <data_dir>/_grids/<time>-<grid>.json.
+#               Required. experiments/run_utils.py:write_manifest() writes it.
+#   TASK_INDEX  experiment index. Default: $SLURM_ARRAY_TASK_ID.
+#
+# CPUs: --cpu N of the launcher becomes --cpus-per-task=N, and N torch threads.
+# Spinning Up starts N MPI processes for --cpu N instead. Here an array gives the
+# parallelism: each experiment is one task, and the tasks run at the same time.
+# Logs: /data/dust/user/oezkanay/logs/rl_grid_<array job id>_<task index>.out
+# Output: the output_dir of each experiment in the manifest, with config.json,
+# progress.txt and pyt_save/model.pt.
+
+set +u   # module and pixi hooks read unset variables
+
+# Under sbatch, $0 is a copy in the Slurm spool directory. Thus use the
+# submit directory.
+cd "${SLURM_SUBMIT_DIR:-$(dirname "${BASH_SOURCE[0]}")/..}" || exit 1
+[[ -f pixi.toml && -d reinforcement_learning/experiments ]] || {
+    echo "[rl_grid] $PWD is not the repository root. Submit from the root." >&2
+    exit 2; }
+
+MANIFEST=${MANIFEST:-}
+TASK_INDEX=${TASK_INDEX:-${SLURM_ARRAY_TASK_ID:-}}
+[[ -n $MANIFEST && -f $MANIFEST ]] || {
+    echo "[rl_grid] MANIFEST='$MANIFEST' is not a file. Give --export=ALL,MANIFEST=/abs/path.json" >&2
+    exit 2; }
+[[ $TASK_INDEX =~ ^[0-9]+$ ]] || {
+    echo "[rl_grid] no task index. Submit with --array=0-N, or set TASK_INDEX." >&2
+    exit 2; }
+
+[[ -f /etc/profile.d/modules.sh ]] && source /etc/profile.d/modules.sh
+command -v module >/dev/null 2>&1 && { module load maxwell pixi 2>/dev/null || true; }
+command -v pixi >/dev/null 2>&1 || {
+    echo "[rl_grid] pixi not found. Run: module load maxwell pixi" >&2
+    exit 2; }
+HOOK=$(pixi shell-hook --frozen --no-install) || {   # activate, never re-solve
+    echo "[rl_grid] pixi shell-hook failed in $PWD" >&2
+    exit 2; }
+eval "$HOOK"
+
+set -u
+
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-${SLURM_CPUS_PER_TASK:-1}}
+export MUJOCO_GL=${MUJOCO_GL:-egl}       # no display on a compute node
+export SDL_VIDEODRIVER=${SDL_VIDEODRIVER:-dummy}
+
+echo "[rl_grid] array=${SLURM_ARRAY_JOB_ID:-none} task=$TASK_INDEX node=$(hostname) cpus=${SLURM_CPUS_PER_TASK:-?}"
+echo "[rl_grid] manifest=$MANIFEST"
+cd reinforcement_learning || exit 1
+python -m experiments.run_entrypoint "$MANIFEST" "$TASK_INDEX"

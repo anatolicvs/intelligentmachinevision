@@ -1,0 +1,188 @@
+{
+  "job": "26019137",
+  "run": "/data/dust/group/it/crystalsfirst/aytac/cosmos/outputs/infer_26019137",
+  "modes": {
+    "forward_dynamics": {
+      "status": "success",
+      "sample": "action_forward_dynamics_robot",
+      "model_mode": "forward_dynamics",
+      "num_steps": 30,
+      "guidance": 1.0,
+      "sample_seconds": 2.443,
+      "sample_seconds_runs": [
+        2.32,
+        2.567
+      ],
+      "first_sample_seconds": 27.78,
+      "denoise_seconds": 2.019,
+      "decode_seconds": 0.298,
+      "gpu_peak_mib": 36623,
+      "exit_code": 0,
+      "wall_seconds": 140,
+      "video_shape": [
+        17,
+        480,
+        640,
+        3
+      ],
+      "video_fps": 5.0,
+      "psnr_db": [
+        36.8,
+        36.5,
+        31.1,
+        26.0,
+        28.5,
+        28.0,
+        27.5,
+        28.3,
+        26.2,
+        25.5,
+        23.8,
+        23.1,
+        27.4,
+        25.2,
+        24.1,
+        22.5,
+        22.6
+      ],
+      "psnr_db_mean_after_first": 26.65
+    },
+    "inverse_dynamics": {
+      "status": "success",
+      "sample": "action_inverse_dynamics_robot",
+      "model_mode": "inverse_dynamics",
+      "num_steps": 30,
+      "guidance": 1.0,
+      "sample_seconds": 3.774,
+      "sample_seconds_runs": [
+        3.647,
+        3.901
+      ],
+      "first_sample_seconds": 19.82,
+      "denoise_seconds": 3.348,
+      "decode_seconds": 0.298,
+      "gpu_peak_mib": 39449,
+      "exit_code": 0,
+      "wall_seconds": 68,
+      "action_shape": [
+        16,
+        10
+      ],
+      "action_error": {
+        "mse": 0.005453624023971389,
+        "max_abs": 0.34731149673461914,
+        "mse_position": 0.002809334597931808,
+        "mse_rotation": 0.007644323760940676,
+        "mse_gripper": 0.00024229388027441345
+      },
+      "video_shape": [
+        17,
+        480,
+        640,
+        3
+      ],
+      "video_fps": 5.0,
+      "psnr_db": [
+        36.8,
+        36.8,
+        35.9,
+        36.1,
+        36.3,
+        36.0,
+        35.9,
+        36.6,
+        36.4,
+        35.8,
+        35.9,
+        35.9,
+        36.3,
+        35.8,
+        35.7,
+        36.3,
+        36.1
+      ],
+      "psnr_db_mean_after_first": 36.11
+    },
+    "policy": {
+      "status": "success",
+      "sample": "action_policy_robot",
+      "model_mode": "wam",
+      "num_steps": 30,
+      "guidance": 1.0,
+      "sample_seconds": 2.435,
+      "sample_seconds_runs": [
+        2.32,
+        2.551
+      ],
+      "first_sample_seconds": 13.61,
+      "denoise_seconds": 2.011,
+      "decode_seconds": 0.298,
+      "gpu_peak_mib": 36563,
+      "exit_code": 0,
+      "wall_seconds": 60,
+      "action_shape": [
+        16,
+        10
+      ],
+      "action_error": {
+        "mse": 0.13881202336816187,
+        "max_abs": 2.005129098892212,
+        "mse_position": 0.10877260662775205,
+        "mse_rotation": 0.09341835449240361,
+        "mse_gripper": 0.5012922868439409
+      },
+      "video_shape": [
+        17,
+        480,
+        640,
+        3
+      ],
+      "video_fps": 5.0,
+      "psnr_db": [
+        36.8,
+        36.4,
+        25.6,
+        19.9,
+        22.4,
+        25.6,
+        22.5,
+        22.0,
+        22.3,
+        23.4,
+        23.3,
+        22.1,
+        23.5,
+        21.3,
+        20.5,
+        19.7,
+        19.2
+      ],
+      "psnr_db_mean_after_first": 23.11
+    },
+    "reasoner": {
+      "status": "success",
+      "sample": "reasoner_image",
+      "model_mode": "reasoner",
+      "num_steps": 1,
+      "guidance": 0.0,
+      "sample_seconds": 0.843,
+      "sample_seconds_runs": [
+        0.845,
+        0.84
+      ],
+      "first_sample_seconds": 1.67,
+      "text_seconds": 0.843,
+      "gpu_peak_mib": 17549,
+      "exit_code": 0,
+      "wall_seconds": 29,
+      "reasoner_text": "A pair of robotic arms are positioned on a table with a wooden box in the middle."
+    }
+  },
+  "host": "max-wng052.desy.de",
+  "glibc": "2.34",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_memory_gb": 85.1,
+  "torch": "2.10.0+cu130",
+  "frames_figure": "infer_frames.png",
+  "actions_figure": "infer_actions.png"
+}

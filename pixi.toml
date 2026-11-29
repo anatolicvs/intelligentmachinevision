@@ -30,7 +30,8 @@ moviepy = "*"                    # reinforcement_learning (video recording durin
 pygame = "*"                     # reinforcement_learning (CartPole rendering / interactive eval)
 pytest = "*"                     # sim/ coding-exercise tests
 
-# --- Notebooks (third_party/pora-exercises, gtbook) ---
+# --- Notebooks (Jupyter tools). gtbook does not run in this env: gtbook 0.0.41 needs Python >= 3.13 and gtsam.
+#     Use slurms/gtbook_notebooks.sh (uv venv outside the repo). ---
 jupyter = "*"
 jupyterlab = "*"
 ipykernel = "*"

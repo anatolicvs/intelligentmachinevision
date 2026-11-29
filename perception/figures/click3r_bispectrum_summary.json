@@ -1,0 +1,75 @@
+{
+  "click3r": {
+    "k0_identity_max_diff": 0.0,
+    "adapter_params": 2195968,
+    "upstream_full_adapter_params_m": 34.3,
+    "adapter_k4_mflops": 487.85,
+    "adapter_k4_cpu_latency_ms": 6.872,
+    "click_budgets": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "tabletop_median_3d_err_mm": [
+      139.51,
+      27.03,
+      18.85,
+      35.67,
+      13.83
+    ],
+    "tabletop_grasp_tolerance_success_pct": [
+      0.0,
+      0.0,
+      39.1,
+      0.0,
+      89.1
+    ],
+    "hard3dbench_official": {
+      "k": [
+        0,
+        1,
+        4,
+        8
+      ],
+      "two_view_id_mAA30": [
+        55.29,
+        57.46,
+        61.28,
+        61.8
+      ],
+      "two_view_ood_mAA30": [
+        50.79,
+        56.61,
+        60.38,
+        62.43
+      ],
+      "five_view_id_mAA30": [
+        38.76,
+        45.04,
+        48.58,
+        49.34
+      ],
+      "dust3r_pretrained_2v_id_mAA30": 39.24
+    }
+  },
+  "bispectrum": {
+    "so2_disk_selective_complex_coeffs": 173,
+    "cn_lidar_cyclic_invariance_rel_err": 3.2e-07,
+    "so2_disk_90deg_invariance_rel_err": 0.0,
+    "invert_reconstruction_verified": true,
+    "so2_disk_batch16_mflops": 4.788,
+    "so2_disk_batch16_cpu_ms": 0.594,
+    "cnn_params": 78852,
+    "bispectrum_head_params": 23160,
+    "canonical_0deg_acc_cnn_pct": 100.0,
+    "canonical_0deg_acc_bispectrum_pct": 100.0,
+    "ood_45_to_315deg_mean_acc_cnn_pct": 27.19,
+    "ood_45_to_315deg_mean_acc_bispectrum_pct": 100.0,
+    "full_360_mean_acc_cnn_pct": 44.5,
+    "full_360_mean_acc_bispectrum_pct": 100.0,
+    "ood_angles_count": 19
+  },
+  "figure": "/data/dust/user/oezkanay/src/intelligentmachinevision/perception/figures/03_click3r_and_bispectrum_geometric_vision.png"
+}

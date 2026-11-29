@@ -3,6 +3,7 @@
 Source: PoRA chapter 3, <https://porabook.com/book/closed-loop-control/>.
 Local copy of the chapter text: `third_party/_web/pora/closed-loop-control.md`. "Line" in this lesson means a line of that file.
 Full equation digest: [`third_party/_digests/pora/closed-loop-control.md`](../../third_party/_digests/pora/closed-loop-control.md).
+Second source: R. M. Murray, "Optimization-Based Control" (OBC). Digest with cross-checks: [`third_party/_digests/obc.md`](../../third_party/_digests/obc.md).
 
 ---
 
@@ -14,7 +15,7 @@ Full equation digest: [`third_party/_digests/pora/closed-loop-control.md`](../..
 | What do you learn? | How a robot corrects its own errors while it moves. |
 | What do you need to know first? | Vectors, matrices, and the idea of a derivative. |
 | How long does it take? | One hour to run and read. One day to do the exercises. |
-| How do you know the code is right? | 21 tests. Each test checks one statement of the chapter. |
+| How do you know the code is right? | 49 tests. 21 tests check one statement of the chapter each. 28 tests check the code against a second book (section 13). |
 | Where is the robot? | Section 9 runs three of the methods on the SO-101 arm model. |
 
 **The one idea of the chapter.** A robot that only replays a plan fails when the world differs from the plan.
@@ -53,13 +54,16 @@ Run every command from the repository root, `repository root`.
 | MPC | Plan a short horizon, do one step, plan again. | The state or the input has limits. | [`mpc.py`](mpc.py) | 3.4, line 620 |
 | Models | Double integrator, pendulum, cart-pole, unicycle. | All methods use them. | [`systems.py`](systems.py) | Examples and Problems |
 | SO-101 | PD, PID and LQR with joint torques. | You want to see it on our arm. | [`so101.py`](so101.py) | Our application |
+| Kalman filter | Predict with the model. Correct with the sensor. | A sensor does not measure the full state. | [`kalman.py`](kalman.py) | OBC section 7.3 |
+| OBC cross-check | The lesson code against a second book and against python-control. | You want proof from a second source. | [`obc_crosscheck.py`](obc_crosscheck.py) | [`obc.md`](../../third_party/_digests/obc.md) |
 
 | Task | Command |
 |---|---|
-| Install the environment | `module load maxwell pixi` then `pixi install -e pora` |
-| Run all tests | `pixi run -e pora fund-test` |
-| Draw all figures | `pixi run -e pora python -m fundamentals.closed_loop.demo` |
-| Run the SO-101 comparison | `pixi run -e pora python -m fundamentals.closed_loop.so101` |
+| Install the environment | `module load maxwell pixi` then `pixi install --frozen -e pora` |
+| Run all tests | `pixi run --frozen -e pora fund-test` |
+| Draw all figures | `pixi run --frozen -e pora python -m fundamentals.closed_loop.demo` |
+| Run the SO-101 comparison | `pixi run --frozen -e pora python -m fundamentals.closed_loop.so101` |
+| Run the OBC cross-check on Slurm | `sbatch slurms/obc_check.sh` |
 
 ---
 
@@ -273,6 +277,8 @@ This is the two-step idea of section 1, in one algorithm.
 
 **Limits.** The result is a local optimum. iLQR has no hard limits on state or input.
 
+**Next lesson.** [`fundamentals/ergodic_control/`](../ergodic_control/README.md) uses `lqr.lqr_affine` for a cost that joins all time steps: the ergodic metric. The function `ilqr.ilqr` does not fit that cost.
+
 ---
 
 ## 8. Lesson 5: MPC
@@ -311,6 +317,9 @@ $$\min_{u_0, \ldots, u_{N-1}} \; x_N^\top Q_f x_N + \sum_{k=0}^{N-1} \left( x_k^
 $Q_f = Q$ tells the solver that the future after step 3 costs almost nothing. That is false.
 The DARE matrix $P$ gives the true cost of the infinite future, $x^\top P x$. Thus the short plan equals the long plan.
 Here the limits are not active near the end. That is the condition for this equality.
+
+OBC Exercise 4.4 shows the hard case. An unstable plant, horizon 3 and a weak terminal cost give an unstable loop.
+The DARE terminal cost makes the same loop stable for each horizon (section 13).
 
 **Limits.** The solver must finish inside one control period. A bad terminal design can leave the next problem without a solution.
 
@@ -393,6 +402,8 @@ flowchart TD
 | iLQR | Nonlinear | No | Offline iterations, then one product | The first guess is bad. The result is only local. |
 | MPC | Linear here | Yes | One optimization | The solver is too slow. The horizon is too short. |
 
+No single goal, for example coverage or search: see [`fundamentals/ergodic_control/`](../ergodic_control/README.md).
+
 ---
 
 ## 11. Do the exercises yourself
@@ -423,16 +434,39 @@ The notebook workflow is in [`third_party/TEACHING.md`](../../third_party/TEACHI
 | Step lengths of the line search | Ours. The chapter names the line search without numbers. |
 | Speed guard at $v = 0$ | Ours. The chapter names the problem only. |
 | SO-101 application and its gains | Ours. Model values come from the MJCF and from `mujoco_playground`. |
+| `kalman.py`, `obc_crosscheck.py` and their tests | Ours. The equations come from OBC, not from PoRA chapter 3. |
 | Not in the code | Dynamic programming and HJB (3.3.1), DDP, delta-input MPC (3.4.3). Read the digest. |
 
 One known print error of the chapter: the JAX listing writes `(1/m*l**2)*u`. The equation has $1/(ml^2)$. The code here follows the equation.
 
 ---
 
-## 13. Verification
+## 13. Cross-check against a second book
 
-| Check | Command | Result on 2026-11-13 |
+Source: R. M. Murray, "Optimization-Based Control" (OBC). Digest: [`third_party/_digests/obc.md`](../../third_party/_digests/obc.md).
+The code of this section is ours: [`obc_crosscheck.py`](obc_crosscheck.py), [`kalman.py`](kalman.py), [`tests/test_obc_crosscheck.py`](tests/test_obc_crosscheck.py).
+Measured on 2026-11-28 by Slurm job 26013654 (python-control 0.10.2). All numbers: [`figures/obc_crosscheck.json`](figures/obc_crosscheck.json).
+
+| Check | Lesson code | Result |
 |---|---|---|
-| Tests | `pixi run -e pora fund-test` | 21 passed in 15 s. |
-| Figures | `pixi run -e pora python -m fundamentals.closed_loop.demo` | 6 PNG files in `figures/`. |
-| SO-101 table | `pixi run -e pora python -m fundamentals.closed_loop.so101` | The table of section 9. |
+| a. Horizon and stability (OBC Exercise 4.4) | `lqr.lqr_discrete_finite`, `mpc.run_mpc` | Horizon 3: $K = [0.1948, 0.1168]$, unstable (radius 1.931). Smallest stable horizon: 6. DARE terminal cost: stable for each horizon (radius 0.951). |
+| a. Terminal cost (OBC Exercise 4.5) | `mpc.run_mpc` | DARE terminal cost: cost 29.25 for horizons 1, 2, 3 and 5. Terminal cost $0.1 I$: 2799, 88.2, 29.8, 29.25. |
+| b. LQR against python-control | `lqr.lqr_continuous`, `lqr.lqr_discrete_infinite` | 8 cases. Largest relative gap of $K$: 2e-11. OBC Example 3.4: $K = [q, \sqrt{2q}]$ to 1e-15. |
+| c. Kalman filter | `kalman.steady_state` | Gain $[0.44, 0.80]$, equal to `control.dlqe` to 3e-12. |
+| c. LQG | `lqr.lqr_discrete_infinite`, `kalman.correct` | Cost for one step: 0.0744 predicted, 0.0743 sampled. With the true state: 0.0286. Without a filter: 1.48. |
+| d. Gain schedule (OBC Example 2.1) | `isaac-sim/lime_lab/control.py:77` | The fixed gain settles in 36.4 s at 0.05 m/s and in 8.7 s at 0.20 m/s. A pole-invariant schedule settles in 8.6 s to 8.7 s at each speed. |
+
+![Horizon and stability](figures/obc_01_horizon_stability.png)
+![Kalman and LQG](figures/obc_02_kalman_lqg.png)
+![Gain schedule](figures/obc_03_gain_schedule.png)
+
+---
+
+## 14. Verification
+
+| Check | Command | Result (on 2026-11-13 if the row gives no date) |
+|---|---|---|
+| Tests | `pixi run --frozen -e pora python -m pytest -q fundamentals/closed_loop` | 46 passed, 3 skipped in 26 s (2026-11-28). The 3 skipped tests need python-control. On 2026-11-13: 21 passed. |
+| Tests with python-control | `sbatch slurms/obc_check.sh` | Slurm 26013654 (2026-11-28): 49 passed. 10 of 13 OBC notebooks pass. |
+| Figures | `pixi run --frozen -e pora python -m fundamentals.closed_loop.demo` | 6 PNG files in `figures/`. |
+| SO-101 table | `pixi run --frozen -e pora python -m fundamentals.closed_loop.so101` | The table of section 9. |

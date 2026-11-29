@@ -21,7 +21,7 @@ The fork ships one trained Digit V3 run in `logs/` and `wandb/`.
 | Tasks found | `Mjlab-Velocity-Flat-Digit-V3`, `Mjlab-Velocity-Flat-Digit-V3-Load`, `Mjlab-Velocity-Rough-Digit-V3`. |
 | Smoke run | Slurm 25766449 on one H200: 256 worlds, 60 PPO iterations, 3 min 38 s. |
 | Smoke result | `model_0.pt`, `model_50.pt`, `model_59.pt` and one ONNX file. Mean reward -6.24. |
-| Full run | Slurm 25768273 on `hpcgwgpu`: 2048 worlds, 12,000 iterations. Not finished on 2026-11-13. |
+| Full run | Slurm 25768273 on `hpcgwgpu`: 2048 worlds, 12,000 iterations. The job completed on 2026-11-13 in 2 h 45 min and wrote `model_11999.pt`. |
 | Run directory | `/data/dust/user/oezkanay/mjlab_runs/logs/rsl_rl/digit_velocity_flat/` |
 
 ## Core Architecture

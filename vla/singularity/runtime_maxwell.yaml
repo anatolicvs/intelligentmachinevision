@@ -1,0 +1,19 @@
+# DESY Maxwell Singularity runtime configuration for third_party/urdf2vla.
+# Used automatically by `vla/tools/singularity_urdf2vla.py`, `vla/singularity/run_sim.sh`,
+# and `vla/singularity/run_gr00t.sh`.
+#
+# Because Singularity binds `/data/dust/user/oezkanay` at the EXACT same path on host
+# and inside both containers (`urdf2vla_arena.sif`, `urdf2vla_gr00t.sif`), setting
+# `mode: local` preserves 1-to-1 host<->container path mapping with zero Docker calls.
+mode: local
+python: /workspaces/isaaclab_arena/submodules/IsaacLab/isaaclab.sh -p
+env:
+  ACCEPT_EULA: "Y"
+  PRIVACY_CONSENT: "Y"
+  OMNI_KIT_ACCEPT_EULA: "YES"
+  HDF5_USE_FILE_LOCKING: "FALSE"
+
+gr00t:
+  mode: local
+  python: /opt/gr00t/.venv/bin/python
+  gr00t_root: /opt/gr00t

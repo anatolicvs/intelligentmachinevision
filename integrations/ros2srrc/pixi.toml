@@ -1,0 +1,48 @@
+# pixi workspace of the ros2srrc integration (ours). Conda packages only: RoboStack Jazzy and conda-forge.
+# No sudo, no Docker, no apt, no PyPI package.
+# Guide: integrations/ros2srrc/README.md. Digest: third_party/_digests/ros2srrc.md.
+#
+# Do not run pixi in this directory: pixi writes .pixi/ next to the manifest.
+# install_env.sh copies pixi.toml and pixi.lock to $ROS2SRRC_WS/env and installs there.
+#   ROS2SRRC_WS default: /data/dust/group/it/crystalsfirst/aytac/ros2srrc_ws
+[workspace]
+name = "ros2srrc"
+version = "0.1.0"
+description = "ROS 2 Jazzy, MoveIt 2, ros2_control and Gz Harmonic for third_party/ros2srrc (branch jazzy)."
+channels = ["robostack-jazzy", "conda-forge"]
+platforms = ["linux-64"]              # pixi default: glibc 2.28 or newer. The Maxwell nodes have 2.34.
+
+[dependencies]
+python = "3.12.*"
+# --- ROS 2 Jazzy core ---
+ros-jazzy-ros-base = "*"                # rclcpp, rclpy, ros2cli, launch, tf2, robot_state_publisher
+ros-jazzy-xacro = "*"                   # Installation.md:53
+ros-jazzy-rmw-cyclonedds-cpp = "*"      # Installation.md:71-73: upstream sets RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+# --- MoveIt 2 (Installation.md:38) ---
+ros-jazzy-moveit = "*"                  # move_group, Pilz planner, MoveGroupInterface, RViz plugins
+# --- ros2_control (Installation.md:56-58) ---
+ros-jazzy-ros2-control = "*"            # controller_manager, mock_components
+ros-jazzy-ros2-controllers = "*"        # joint_trajectory_controller, joint_state_broadcaster
+ros-jazzy-gripper-controllers = "*"
+ros-jazzy-control-msgs = "*"            # ros2srrc_execution/package.xml:22
+# --- Gz Harmonic (Installation.md:60-68) ---
+ros-jazzy-ros-gz = "*"                  # ros_gz_sim, ros_gz_bridge, ros_gz_image, ros_gz_interfaces
+ros-jazzy-gz-ros2-control = "*"         # gz_ros2_control/GazeboSimSystem
+# ABI pin. The RoboStack binaries ros2-ros-gz-bridge 1.0.24 and ros2-gz-ros2-control 1.2.20 (build 25)
+# link libabsl_*.so.2605.0.0 and declare no abseil dependency. Without this pin the solver installs
+# libabseil 20260817 (libabsl_*.so.2608.0.0): parameter_bridge then stops with
+# "libabsl_hash.so.2605.0.0: cannot open shared object file" and gz_ros2_control loads no hardware.
+libabseil = "20260526.*"
+# --- build tools (Installation.md:52 "ros-dev-tools") ---
+ros-jazzy-ament-cmake = "*"
+ros-jazzy-rosidl-default-generators = "*"
+colcon-common-extensions = "*"
+compilers = "*"
+cmake = "*"
+ninja = "*"
+make = "*"
+pkg-config = "*"
+yaml-cpp = "*"                          # ros2srrc_execution/package.xml:31
+# --- our scripts and tests ---
+pytest = "*"
+numpy = "*"

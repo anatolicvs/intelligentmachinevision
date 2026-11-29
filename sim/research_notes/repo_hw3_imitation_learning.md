@@ -1,165 +1,463 @@
-# Repository digest: imitation_learning (ETH robot-learning course, SO-100/SO-101 arm in MuJoCo)
+# Imitation learning homework: code digest of the ETH robot-learning course
 
-Research note for the Agile Robots "Senior Robotic Learning Engineer" interview simulation.
-Source: `imitation_learning` (README.md, `hw3/*.py`,
-`scripts/*.py`, `student_eval/run_eval.py`, `so101_gym/assets/*.xml`). Every statement about the code below
-was checked against the source; numbers marked "(measured)" were obtained by running the actual MuJoCo
-environment from the repo (`mujoco 3.5.0`, `torch 2.14`, `zarr 3.3`) in the course's pixi environment.
-The reference solutions in section 3 were executed end-to-end (scripted-expert data -> `compute_actions.py`
--> `train.py` -> `eval.py --headless`), see section 3.6 for the validation log. Nothing here modifies the
-homework repo; all experiments ran on a scratchpad copy.
+> **In one sentence.** This note answers how the imitation learning homework works.
+> It follows the code: demonstrations, actions, a chunking policy, evaluation and DAgger data.
 
-Vocabulary used below: `S` = state dim, `A` = action dim, `H` = chunk size (`--chunk-size`, default 16),
-`T` = episode length in control steps (10 Hz), "SR" = success rate.
+| Item | Value |
+|---|---|
+| Topic | Repository digest of `imitation_learning` (ETH robot-learning course, SO-100/SO-101 arm in MuJoCo) |
+| Source | [imitation_learning](../../imitation_learning): [README.md](../../imitation_learning/README.md), [hw3](../../imitation_learning/hw3), [scripts](../../imitation_learning/scripts), [student_eval](../../imitation_learning/student_eval), [so101_gym/assets](../../imitation_learning/so101_gym/assets). The files used: `README.md`, `hw3/*.py`, `scripts/*.py`, `student_eval/run_eval.py`, `so101_gym/assets/*.xml` |
+| Compiled | The original note gives no date |
+| Read this when | You prepare for the Agile Robots "Senior Robotic Learning Engineer" interview simulation. Or you look for a file, a signature or a number of the homework code |
+| Search words | imitation learning, behaviour cloning, BC, action chunking, teleoperation, zarr, DAgger, HG-DAgger, MuJoCo, SO-100, SO-101, MSE, distribution shift, multitask, normalizer |
 
----
+## At a glance
+
+1. The homework is a small but complete behaviour-cloning pipeline with three classic failure modes of imitation learning built in. See [section 1](#1-what-this-homework-teaches-concept-map).
+2. Teleoperation logs the state at a fixed 10 Hz into a zarr store. See [section 2.2](#22-teleoperation-and-raw-storage).
+3. The recorder stores no actions. The script computes them offline as the change between consecutive achieved states. See [section 2.3](#23-action-computation).
+4. The policy predicts a chunk of $`H`$ actions and runs it open-loop. This reduces compounding error and costs reactivity. See [section 2.7](#27-evaluation).
+5. A success needs the cube to rest on the bin floor. Validation MSE is not the success rate. See [section 2.7](#27-evaluation).
+6. The adversarial obstacle distribution is an 8-sigma input shift by design. See [section 1](#1-what-this-homework-teaches-concept-map) and [section 2.1](#21-scene-and-simulator).
+7. The DAgger loop is human-gated (HG-DAgger): the recorder keeps only the takeover steps. See [section 2.8](#28-dagger-loop).
+8. Several couplings can break a run.
+   Examples: `build_policy` arguments, the 6-dim `state_joints`, the missing `--extra-zarr` flag. See [section 2.3](#23-action-computation), [section 2.5](#25-models) and [section 2.6](#26-training).
+
+## Big picture
+
+```mermaid
+flowchart LR
+    A["Teleoperation: 10 Hz, raw zarr"] --> B["compute_actions.py: delta actions"]
+    B --> C["Dataset: normalizer, action chunks"]
+    C --> D["Policy: MLP, MSE on the chunk"]
+    D --> E["Evaluation: open-loop chunks, success check"]
+    E --> F["DAgger: human takeover in adversarial scenes"]
+    F --> A
+```
+
+## Contents
+
+<!-- toc:start -->
+
+- [At a glance](#at-a-glance)
+- [Big picture](#big-picture)
+- [How to read this note](#how-to-read-this-note)
+- [Words and symbols](#words-and-symbols)
+  - [Words](#words)
+  - [Symbols](#symbols)
+  - [Abbreviations](#abbreviations)
+- [1. What this homework teaches (concept map)](#1-what-this-homework-teaches-concept-map)
+- [2. Pipeline / architecture as implemented](#2-pipeline--architecture-as-implemented)
+  - [2.1 Scene and simulator](#21-scene-and-simulator)
+  - [2.2 Teleoperation and raw storage](#22-teleoperation-and-raw-storage)
+  - [2.3 Action computation](#23-action-computation)
+  - [2.4 Dataset](#24-dataset)
+  - [2.5 Models](#25-models)
+  - [2.6 Training](#26-training)
+  - [2.7 Evaluation](#27-evaluation)
+  - [2.8 DAgger loop](#28-dagger-loop)
+
+<!-- toc:end -->
+
+## How to read this note
+
+| Mark | Meaning |
+|---|---|
+| "(measured)" | The number comes from running the actual MuJoCo environment of the repository. The versions: `mujoco 3.5.0`, `torch 2.14`, `zarr 3.3`. The run used the pixi environment of the course. |
+| (unverified) | The author did not verify the statement. |
+| **Plain words.** | Our restatement in everyday words. It adds no fact. |
+| **Source.** | The files of the repository that a section describes. |
+| Section 3, section 3.6 and section 5 | The original cites these sections. They do not exist in this note. The citations stay as plain text. |
+
+The original describes its method:
+
+- The author checked every statement about the code against the source files.
+- The author executed the reference solutions of section 3 end-to-end.
+  - The chain: scripted-expert data, then `compute_actions.py`, then `train.py`, then `eval.py --headless`.
+  - The original refers to section 3.6 for the validation log.
+- Nothing in the note modifies the homework repository. All experiments ran on a scratchpad copy.
+- The note serves the Agile Robots "Senior Robotic Learning Engineer" interview simulation.
+
+| Goal | Read |
+|---|---|
+| See the whole homework in one page | [Section 1](#1-what-this-homework-teaches-concept-map) |
+| Follow the data from the keyboard to the checkpoint | [Section 2.2](#22-teleoperation-and-raw-storage), [section 2.3](#23-action-computation), [section 2.4](#24-dataset), [section 2.6](#26-training) |
+| Find the scene, the randomization and the obstacle numbers | [Section 2.1](#21-scene-and-simulator) |
+| Understand evaluation and DAgger | [Section 2.7](#27-evaluation), [section 2.8](#28-dagger-loop) |
+
+## Words and symbols
+
+### Words
+
+| Term | Meaning | Where |
+|---|---|---|
+| Behaviour cloning | Train a policy to copy the demonstrations. | [Section 1](#1-what-this-homework-teaches-concept-map) |
+| Teleoperation | A person drives the arm with the keyboard to record data. | [Section 2.2](#22-teleoperation-and-raw-storage) |
+| Mocap body | A MuJoCo body that the keyboard moves. A weld constraint drags the end effector. | [Section 2.1](#21-scene-and-simulator) |
+| Delta action | An action that is the change from one state to the next. | [Section 2.3](#23-action-computation) |
+| Action chunk | The $`H`$ future actions that the policy predicts from one state. | [Section 2.4](#24-dataset) |
+| Open-loop | The policy runs all $`H`$ actions of a chunk, then re-plans. | [Section 2.7](#27-evaluation) |
+| Normalizer | An object with the mean and the std of each feature. The checkpoint stores it. | [Section 2.4](#24-dataset) |
+| Distribution shift | The test inputs differ from the training inputs. | [Section 1](#1-what-this-homework-teaches-concept-map) |
+| Adversarial obstacle mode | An obstacle distribution with a 20% centre zone and two zones at +8 cm and -8 cm. | [Section 2.1](#21-scene-and-simulator) |
+| HG-DAgger | Human-gated DAgger: the policy drives and the human takes over. | [Section 2.8](#28-dagger-loop) |
+| Takeover | A step under human control during the DAgger loop. | [Section 2.8](#28-dagger-loop) |
+| Success rate | The share of evaluation episodes in which the cube rests in the bin. | [Section 2.7](#27-evaluation) |
+| Multicube | The scene with three cubes and a goal cube. | [Section 2.1](#21-scene-and-simulator) |
+| Harness | The compiled `eval_harness` of the autograder, or the code of `train.py`. | [Section 2.7](#27-evaluation) |
+
+### Symbols
+
+| Symbol | Meaning | Where |
+|---|---|---|
+| $`S`$ | State dimension. | [Section 2.4](#24-dataset) |
+| $`A`$ | Action dimension. | [Section 2.4](#24-dataset) |
+| $`H`$ | Chunk size (`--chunk-size`, default 16). | [Section 2.4](#24-dataset) |
+| $`T`$ | Episode length in control steps (10 Hz). | [Section 1](#1-what-this-homework-teaches-concept-map) |
+| $`s_t`$ | The state at step $`t`$. | [Section 1](#1-what-this-homework-teaches-concept-map) |
+| $`a_t`$ | The action at step $`t`$. | [Section 2.3](#23-action-computation) |
+| $`L`$ | The length of an episode. | [Section 2.3](#23-action-computation) |
+| $`\otimes`$ | Written (x) in the source: the product in the formula of the relative rotation. | [Section 2.3](#23-action-computation) |
+| $`\mathcal{N}`$ | A normal distribution. | [Section 1](#1-what-this-homework-teaches-concept-map) |
+
+### Abbreviations
+
+| Abbreviation | Full form |
+|---|---|
+| BC | behaviour cloning |
+| IL | imitation learning |
+| EE | end effector |
+| MSE | mean squared error |
+| SR | success rate |
+| std | standard deviation |
+| HG-DAgger | human-gated DAgger |
 
 ## 1. What this homework teaches (concept map)
 
-The homework is a miniature but complete **behaviour-cloning (BC) production pipeline** with the three
-classic failure modes of imitation learning built in as exercises:
+> **Plain words.** You collect robot demonstrations, turn them into training pairs and train a policy. Then you test the policy in the simulator and collect more data where it fails.
 
-```
-                     +----------------------+      +--------------------------+
- human teleop  --->  | raw zarr (states,    | ---> | compute_actions.py       |
- (10 Hz, mocap       |  gripper ctrl, ep    |      | a_t = s_{t+1} - s_t      |
-  keyboard)          |  boundaries)         |      | per action space         |
-                     +----------------------+      +-----------+--------------+
-        ^                                                      |
-        |  HG-DAgger takeover data                             v
-        |  (only human-controlled steps)          +--------------------------+
-        |                                         | processed zarr           |
- +------+-------------------+                     |  state_<space>, action_  |
- | dagger_eval.py           |                     |  <space>, action_gripper |
- | policy runs in the       |                     |  + all aux state arrays  |
- | ADVERSARIAL obstacle     |                     +-----------+--------------+
- | distribution, human      |                                 |
- | intervenes, states+      |          --state-keys/--action-keys (with [a:b] slicing)
- | expert ctrl recorded     |                                 v
- +------+-------------------+                     +--------------------------+
-        ^                                         | SO100ChunkDataset        |
-        |                                         |  Normalizer (mean/std)   |
-        |                                         |  valid indices t<=end-H  |
-        |                                         |  (s_t, a_{t:t+H})        |
-        |                                         +-----------+--------------+
-        |                                                     v
-        |                                         +--------------------------+
-        |                                         | ObstaclePolicy /         |
-        |                                         | MultiTaskPolicy (MLP,    |
-        |                                         | MSE on H x A chunk)      |
-        |                                         +-----------+--------------+
-        |                                                     v
-        |                                         +--------------------------+
-        +---------------------------------------- | eval.py / eval_harness   |
-                                                  |  chunk executed open-    |
-                                                  |  loop, re-plan every H,  |
-                                                  |  success = cube resting  |
-                                                  |  in bin, 800-step cap    |
-                                                  +--------------------------+
+The homework is a miniature but complete **behaviour-cloning (BC) production pipeline**.
+It has the three classic failure modes of imitation learning (IL) built in as exercises.
+
+The pipeline as a diagram:
+
+```mermaid
+flowchart TD
+    A["Human teleop: 10 Hz, mocap keyboard"] --> B["Raw zarr: states, gripper ctrl, episode boundaries"]
+    B --> C["compute_actions.py: action = next state minus state, for each action space"]
+    C --> D["Processed zarr: state_(space), action_(space), action_gripper, plus all aux state arrays"]
+    D -->|"--state-keys / --action-keys, with slicing a:b"| E["SO100ChunkDataset: Normalizer (mean/std), valid indices t up to end minus H, pairs of state s_t and action chunk a_t to a_t+H"]
+    E --> F["ObstaclePolicy / MultiTaskPolicy: MLP, MSE (mean squared error) on the H x A chunk"]
+    F --> G["eval.py / eval_harness: chunk executed open-loop, re-plan every H, success = cube resting in bin, 800-step cap"]
+    G --> H["dagger_eval.py: policy runs in the ADVERSARIAL obstacle distribution, human intervenes, states + expert ctrl recorded"]
+    H -->|"HG-DAgger takeover data (only human-controlled steps)"| A
 ```
 
 Concepts, and where each one lives in the code:
 
-| Concept | Where | One-line takeaway |
+- **Teleoperation as data collection.**
+  - Where: `scripts/record_teleop_demos.py`, `hw3/teleop_utils.py`.
+  - The keyboard nudges a MuJoCo mocap body. Each key press changes 1 cm, 10 deg or 0.1 rad (jaw).
+  - A weld constraint drags the end effector (EE).
+  - The recorder logs data at a fixed 10 Hz, regardless of operator activity.
+- **Chunked, append-only dataset storage.**
+  - Where: `ZarrEpisodeWriter` (zarr v3, Blosc-zstd, flush every 12 steps).
+  - The episode boundaries are a cumulative `meta/episode_ends` array.
+  - Discarding an episode truncates the arrays back to the last boundary.
+- **Delta action spaces.**
+  - Where: `scripts/compute_actions.py`.
+  - The script derives the actions offline from consecutive **achieved** states.
+  - The three spaces: `ee` (3), `ee_full` (3 + relative-rotation Euler 3), `joints` (5).
+  - The gripper action is the recorded jaw **command**, absolute.
+- **Feature-wise normalization.**
+  - Where: `hw3/dataset.py::Normalizer`.
+  - It stores the mean and the standard deviation (std) of each dimension, with a 1e-6 floor.
+  - The checkpoint stores this object.
+  - The same object de-normalizes the actions at inference.
+- **Action chunking.**
+  - Where: `SO100ChunkDataset`, `BasePolicy.sample_actions`.
+  - The policy predicts $`H`$ future actions from $`s_t`$.
+  - It executes all $`H`$ actions open-loop, then re-plans.
+  - This reduces compounding error. It costs reactivity.
+- **MSE regression policy.**
+  - Where: `ObstaclePolicy` (student TODO).
+  - The likelihood is a unimodal Gaussian.
+  - This is fine when the demonstrations are consistent.
+  - Otherwise the policy averages multimodal behaviour.
+- **Closed-loop evaluation and success criteria.**
+  - Where: `hw3/eval_utils.py::check_success`, `scripts/eval.py`.
+  - Val MSE is not the success rate (SR).
+  - Success means that the cube **rests on the bin floor**, within 5 cm in xy (4 cm in multicube).
+  - An episode lasts up to 800 steps.
+  - The autograder runs 100 seeded episodes.
+- **Distribution shift by design.**
+  - Where: `SO100SimEnv.obstacle_mode="adversarial"`.
+  - Training: the obstacle $`x`$ is $`x \sim \mathcal{N}(0, 1\ \text{cm})`$.
+  - Adversarial: 20% centre, 40% at +8 cm, 40% at -8 cm. Each has 0.5 cm noise.
+  - The result is an $`8\sigma`$ input shift.
+- **Human-gated DAgger.**
+  - Where: `scripts/dagger_eval.py`.
+  - The policy drives. The human takes over when it fails.
+  - The recorder keeps only the takeover steps.
+  - `compute_actions.py` aggregates this data with the original demos. Then you retrain.
+- **Goal-conditioned multitask IL.**
+  - Where: `SO100MulticubeSimEnv`, `MultiTaskPolicy`.
+  - The scene has three identical cubes and a randomized bin slot.
+  - The state holds a goal one-hot and the bin position.
+  - The task is harder because the same observation prefix must map to different actions, depending on the goal.
+- **Reproducible, tamper-evident evaluation.**
+  - Where: `student_eval/run_eval.py` and the compiled `eval_harness`.
+  - Input: model code, checkpoint, seed 42 and 100 episodes. Output: a signed `.hwresult` file.
+  - The model must be reconstructible from default constructor arguments.
+
+**Why it matters.** For the target role, this is exactly the loop that the job description calls a "data-to-model pipeline".
+The loop is "collection -> processing -> training -> evaluation -> targeted re-collection".
+It runs at toy scale.
+It exposes every coupling between the stages (section 5).
+
+## 2. Pipeline / architecture as implemented
+
+> **Plain words.** Follow one demonstration through the code. A person records it and a script turns it into actions. A policy learns from it. The evaluation tests the policy.
+
+The subsections below give the file paths and the signatures.
+
+### 2.1 Scene and simulator
+
+**Source.** `hw3/sim_env.py`, `so101_gym/assets/*.xml`
+
+> **Plain words.** XML files describe the arm, the cube, the wall and the bin. A Python class resets and steps this scene 10 times each second.
+
+**Arm.** The file is `trs_so_arm100/so_arm100_ee.xml`.
+
+| Fact | Value |
+|---|---|
+| Actuators | 6 position actuators: `kp=50`, `dampratio=1`, force range $`\pm 3.5`$ |
+| Joints | `("Rotation","Pitch","Elbow","Wrist_Pitch","Wrist_Roll","Jaw")` |
+| Jaw range | $`[-0.174, 1.75]`$ rad |
+| Mocap weld | A weld joins the mocap body `mocap_target` to `ee_site`: `<equality><weld site1="mocap_target_site" site2="ee_site"/>` |
+| Base position | World (-0.469, 0.5, 0) |
+
+**Single-cube obstacle scene.** The file is `so100_transfer_cube_obstacle_ee.xml`. The values are for the keyframe `student_start` (measured).
+
+| Object | Pose and size |
+|---|---|
+| EE | (-0.231, 0.500, 0.115) |
+| Cube | (-0.23, 0.40, 0.02); a 4 cm cube; free joint `red_box_joint` |
+| Lower wall | Body `obstacle` at (-0.22, 0.45, 0.06); half-extents (0.035, 0.01, 0.06); top at $`z = 0.12`$ |
+| Upper wall | Body `upper_obstacle` at $`z = 0.34`$; half-height 0.10; bottom at $`z = 0.24`$ |
+| Bin | Body at (-0.2, 0.7, 0.001); walls with a 6 cm half-extent; site `bin_center` at $`z = 0.02`$ above the body |
+
+**The wall stands between the start pose/bin and the cube.**
+
+- The start pose/bin has $`y \ge 0.5`$. The cube has $`y = 0.40`$.
+- The only free corridor at the $`x`$ of the wall is the gap $`0.12 \lt z \lt 0.24`$.
+- The fingertips must pass this gap twice.
+- The fingertips sit 4.1 cm below `ee_site` (measured).
+
+**Multicube scene.** The file is `so100_multicube_ee.xml`.
+
+- The cubes are `red`, `green` and `blue` (free joints `*_box_joint`).
+- The keyframe slots are at (-0.20, 0.35/0.45/0.55, 0.02).
+- The default bin position is (-0.2, 0.7), with 4.5 cm half-extents.
+- The scene has no obstacle.
+
+**`BaseSO100SimEnv`.** This is a dataclass.
+`control_hz=10.0` and `sim_dt=0.002` give `substeps=50` (measured).
+
+`reset()` runs these steps:
+
+1. `mj_resetDataKeyframe`.
+2. `_apply_scene_reset_randomization()`.
+3. `mj_forward`.
+4. `set_targets(q)`. The arm ctrl stays frozen at the keyframe pose.
+5. Set the mocap pose to the current EE pose.
+
+`step()` runs 50 x `mj_step`.
+
+`get_obs()` returns a dict with these keys:
+
+| Key | Size | Content |
 |---|---|---|
-| Teleoperation as data collection | `scripts/record_teleop_demos.py`, `hw3/teleop_utils.py` | Keyboard nudges a MuJoCo mocap body (1 cm / 10 deg / 0.1 rad jaw per key press); a weld constraint drags the EE. Data is logged at a fixed 10 Hz regardless of operator activity. |
-| Chunked, append-only dataset storage | `ZarrEpisodeWriter` (zarr v3, Blosc-zstd, flush every 12 steps) | Episode boundaries are a cumulative `meta/episode_ends` array; discarding an episode truncates arrays back to the last boundary. |
-| Delta action spaces | `scripts/compute_actions.py` | Actions are derived offline from consecutive *achieved* states: `ee` (3), `ee_full` (3 + relative-rotation Euler 3), `joints` (5). Gripper action = recorded jaw *command*, absolute. |
-| Feature-wise normalization | `hw3/dataset.py::Normalizer` | Per-dimension mean/std with a 1e-6 floor, stored inside the checkpoint; the same object de-normalizes actions at inference. |
-| Action chunking | `SO100ChunkDataset`, `BasePolicy.sample_actions` | Predict `H` future actions from `s_t`; execute all `H` open-loop, then re-plan. Reduces compounding error, costs reactivity. |
-| MSE regression policy | `ObstaclePolicy` (student TODO) | Unimodal Gaussian likelihood; fine when demonstrations are consistent, averages multimodal behaviour otherwise. |
-| Closed-loop evaluation, success criteria | `hw3/eval_utils.py::check_success`, `scripts/eval.py` | Val MSE is not SR. Success = cube *resting on the bin floor* within 5 cm xy (4 cm multicube); up to 800 steps; 100 seeded episodes in the autograder. |
-| Distribution shift by design | `SO100SimEnv.obstacle_mode="adversarial"` | Training obstacle x ~ N(0, 1 cm); adversarial: 20 % centre, 40 % +8 cm, 40 % -8 cm (each with 0.5 cm noise). An 8-sigma input shift. |
-| Human-gated DAgger | `scripts/dagger_eval.py` | Policy drives; human takes over when it fails; only takeover steps are recorded; data aggregated with the original demos by `compute_actions.py`; retrain. |
-| Goal-conditioned multitask IL | `SO100MulticubeSimEnv`, `MultiTaskPolicy` | Three identical cubes + randomized bin slot; goal one-hot and bin position in the state; harder because the same observation prefix must map to different actions depending on the goal. |
-| Reproducible, tamper-evident evaluation | `student_eval/run_eval.py` + compiled `eval_harness` | Model code + checkpoint + seed 42 + 100 episodes -> signed `.hwresult`. Model must be reconstructible from default constructor arguments. |
+| `"joints"` | 6 | |
+| `"ee"` | 7 | Position and quaternion (wxyz) |
+| `"ee_pos"` | 3 | |
+| `"gripper"` | 1 | |
+| `"cube"` | 7 | |
+| `"obstacle"` | 3 | |
+| `"goal_pos"` | 3 | |
+| `"cubes"` | 21 | Added by the multicube env |
+| `"cubes_xyz"` | 9 | Added by the multicube env |
+| `"goal"` | 3 | Added by the multicube env; one-hot |
 
-Why this matters for the target role: it is exactly the "collection -> processing -> training -> evaluation
--> targeted re-collection" loop the job description calls a "data-to-model pipeline", at toy scale, with
-every coupling between stages exposed (section 5).
+**`SO100SimEnv` randomization.** The method is `_apply_scene_reset_randomization`.
 
----
+| Item | Rule |
+|---|---|
+| Cube | Add noise $`\mathcal{N}(0, 0.006)`$ to xy |
+| `obstacle_mode="train"` | Add noise $`\mathcal{N}(0, 0.01)`$ to the $`x`$ of both walls |
+| `obstacle_mode="adversarial"` | With probability 0.2: the centre zone (std 0.01). Otherwise: a shift of $`\pm 0.08`$ m (std 0.005) |
+| Measured over 300 resets | $`x \in [-0.314, -0.126]`$; zone split 18% / 43% / 39% |
 
-## 2. Pipeline / architecture as implemented (file paths and signatures)
+- The code applies the randomization to `model.body_pos`, because the walls are static bodies.
+- This is a MuJoCo detail: static body positions live in `MjModel`. Free-joint objects live in `MjData.qpos`.
 
-### 2.1 Scene and simulator (`hw3/sim_env.py`, `so101_gym/assets/*.xml`)
+**`SO100MulticubeSimEnv`.**
 
-* Arm: `trs_so_arm100/so_arm100_ee.xml`, 6 position actuators (`kp=50`, `dampratio=1`, force range +-3.5),
-  joints `("Rotation","Pitch","Elbow","Wrist_Pitch","Wrist_Roll","Jaw")`, jaw range `[-0.174, 1.75]` rad.
-  A mocap body `mocap_target` is welded to `ee_site` (`<equality><weld site1="mocap_target_site" site2="ee_site"/>`).
-  Base at world `(-0.469, 0.5, 0)`.
-* Single-cube obstacle scene `so100_transfer_cube_obstacle_ee.xml` (keyframe `student_start`, measured):
-  EE `(-0.231, 0.500, 0.115)`, cube `(-0.23, 0.40, 0.02)` (4 cm cube, free joint `red_box_joint`),
-  lower wall body `obstacle` at `(-0.22, 0.45, 0.06)` with half-extents `(0.035, 0.01, 0.06)` (top at z = 0.12),
-  upper wall `upper_obstacle` at z = 0.34 with half-height 0.10 (bottom at z = 0.24), bin body at `(-0.2, 0.7, 0.001)`
-  with 6 cm half-extent walls and a `bin_center` site at z = 0.02 above the body.
-  **The wall stands between the start pose/bin (y >= 0.5) and the cube (y = 0.40)**; the only free corridor at
-  the wall's x is the gap 0.12 < z < 0.24, which the fingertips (measured 4.1 cm below `ee_site`) must pass twice.
-* Multicube scene `so100_multicube_ee.xml`: cubes `red/green/blue` (free joints `*_box_joint`), keyframe slots at
-  `(-0.20, 0.35/0.45/0.55, 0.02)`, bin default `(-0.2, 0.7)` with 4.5 cm half-extents; no obstacle.
-* `BaseSO100SimEnv` (dataclass): `control_hz=10.0`, `sim_dt=0.002` -> `substeps=50` (measured). `reset()` =
-  `mj_resetDataKeyframe` -> `_apply_scene_reset_randomization()` -> `mj_forward` -> `set_targets(q)` (arm ctrl
-  frozen at the keyframe pose) -> mocap pose := current EE pose. `step()` = 50 x `mj_step`. `get_obs()` returns
-  `{"joints"(6), "ee"(7 pos+quat wxyz), "ee_pos"(3), "gripper"(1), "cube"(7), "obstacle"(3), "goal_pos"(3)}`;
-  the multicube env adds `"cubes"(21)`, `"cubes_xyz"(9)`, `"goal"(3 one-hot)`.
-* `SO100SimEnv` randomization (`_apply_scene_reset_randomization`): cube xy += N(0, 0.006);
-  `obstacle_mode="train"`: both walls' x += N(0, 0.01); `"adversarial"`: with prob 0.2 centre zone (std 0.01),
-  else +-0.08 m shift (std 0.005). Measured over 300 resets: x in [-0.314, -0.126], 18 % / 43 % / 39 % zone split.
-  Randomization is applied to `model.body_pos` (walls are static bodies) - a MuJoCo detail: static body positions
-  live in `MjModel`, free-joint objects in `MjData.qpos`.
-* `SO100MulticubeSimEnv`: `sample_multicube_layout` permutes the 4 slots (3 cube slots + bin slot) with
-  `rng.permutation`, adds N(0, 0.006) xy noise and rejection-samples until no axis-aligned overlap
-  (`multicube_layout_has_overlap`, cube half 0.02, bin half 0.05). `set_goal(color)` updates the one-hot;
-  `get_cube_state()` returns the *goal* cube, so `check_success` works unchanged.
-* `use_mocap=False` (chosen automatically when the action keys contain `action_joints`) disables every weld
-  (`eq_active0[i]=0`) so position actuators drive the arm directly.
+- `sample_multicube_layout` builds the layout in three steps:
+  1. Permute the 4 slots (3 cube slots and 1 bin slot) with `rng.permutation`.
+  2. Add noise $`\mathcal{N}(0, 0.006)`$ to xy.
+  3. Rejection-sample until no axis-aligned overlap remains (`multicube_layout_has_overlap`, cube half 0.02, bin half 0.05).
+- `set_goal(color)` updates the one-hot.
+- `get_cube_state()` returns the **goal** cube, so `check_success` works unchanged.
 
-### 2.2 Teleoperation and raw storage (`scripts/record_teleop_demos.py`, `hw3/teleop_utils.py`)
+**`use_mocap=False`.** The code chooses it automatically when the action keys contain `action_joints`.
+It disables every weld (`eq_active0[i]=0`).
+The position actuators then drive the arm directly.
 
-* `BaseCv2TeleopRecorder.run()`: per iteration `cv2.waitKeyEx(1)` -> `_handle_key` -> sleep to pace at
-  `dt_ctrl = 0.1 s` -> **if recording, `_record_step()` logs the state *before* the physics step** ->
-  50 x `mj_step` -> render 3 cameras (`left_wrist`, `angle`, `top`). Both recorders are instantiated with
-  `control_hz=10.0` in `main()`.
-* `handle_teleop_key(action_name, data, model, mocap_id, jaw_act_idx)`: `move_*` adds +-0.01 m to
-  `data.mocap_pos[mocap_id, axis]`; `rot_*` right-multiplies the mocap quaternion by a 10 deg axis rotation;
-  `gripper_open/close` adds +-0.10 to `data.ctrl[jaw]` then clips all ctrl to `actuator_ctrlrange`.
-  All modifications are **in place on MuJoCo arrays** (`data.mocap_pos[...] += ...`, `data.ctrl[:] = np.clip(...)`).
-* `ZarrEpisodeWriter(path, joint_dim=6, ee_dim=7, cube_dim=7, gripper_dim=1, obstacle_dim=3, flush_every=12)`:
-  zarr v3 group, arrays `data/state_joints (N,6) f4`, `data/state_ee (N,7)`, `data/state_cube (N,7)`,
-  `data/state_gripper (N,1)`, `data/action_gripper (N,1)`, `data/state_obstacle (N,3)`, `meta/episode_ends (M,) i8`,
-  chunks `(12, dim)`, Blosc zstd level 3 shuffle 2. `append(...)` buffers, `flush()` resizes+writes,
-  `end_episode()` appends the cumulative length, `discard_episode()` truncates all arrays to the last boundary.
-* Single-cube recorder `_record_step()` logs `joints=qpos[6]`, `ee=(site_xpos, mju_mat2Quat(site_xmat))`,
-  `cube=qpos[free joint]`, `obstacle=data.xpos[obstacle body]`, `state_gripper=qpos[Jaw]`,
-  `action_gripper=data.ctrl[Jaw]`. Reset randomization uses global `np.random` (unseeded) and shifts **only the
-  lower wall** (the eval env shifts both walls together; at 1 cm std this is immaterial, but it is a small
-  train/eval discrepancy worth knowing).
-* Multicube recorder: `MulticubeZarrWriter` adds `state_goal (N,3)`, `goal_pos (N,3)`, `pos_cube_red/green/blue (N,7)`,
-  and passes `cube_dim=0` (no `state_cube` array). Goal is chosen with `goal_cube_*` keys *before* recording.
-* Output paths: `datasets/raw/single_cube/teleop/<timestamp>/so100_transfer_cube_teleop.zarr`,
-  `datasets/raw/multi_cube/teleop/<ts>/so100_multicube_teleop.zarr`, DAgger:
-  `datasets/raw/single_cube/dagger/<ts>/so100_transfer_cube_teleop.zarr`.
+### 2.2 Teleoperation and raw storage
 
-### 2.3 Action computation (`scripts/compute_actions.py`)
+**Source.** `scripts/record_teleop_demos.py`, `hw3/teleop_utils.py`
 
-* `load_and_merge_zarrs(zarr_paths) -> dict`: concatenates every `data/*` array over all stores found by
-  `sorted(datasets_dir.rglob("*.zarr"))` (so teleop **and** dagger stores are merged automatically), shifts
-  `episode_ends`, counts stores whose path contains `"dagger"`.
-* `select_action_space(action_space, merged) -> (raw_states, action_label, state_label, sa_suffix)`:
-  `ee -> state_ee[:, :3]`, `ee_full -> state_ee (7)`, `joints -> state_joints[:, :5]` (Jaw excluded).
-* `compute_actions_for_episodes(states, episode_ranges, action_fn=None) -> (states, actions, episode_ends, keep_idx)`:
-  per episode of length L keeps L-1 transitions, `a_t = s_{t+1} - s_t` (default) or
-  `_ee_full_delta`: `dpos = p_{t+1} - p_t`, `q_rel = q_{t+1} (x) conj(q_t)`, `deuler = quat_to_euler(q_rel)`.
-  Episodes with L < 2 are skipped. `keep_idx` aligns all auxiliary arrays.
-* Output `datasets/processed/{single_cube|multi_cube}/processed_{ee_xyz|ee_full|joints}.zarr` with
-  `data/state_<suffix>`, `data/action_<suffix>`, `data/action_gripper` (= recorded jaw ctrl at t, trimmed),
-  every other raw array trimmed by `keep_idx` (`state_ee` renamed `state_ee_full`, `pos_cube_* -> original_pos_cube_*`),
-  and attrs `action_space, action_dim, state_key, action_key, num_episodes, num_dagger_episodes, num_transitions, source_zarrs`.
-* Consequence of the naming: `state_ee_xyz` exists **only** for `--action-space ee`; with `joints` the processed
-  store contains a 5-dim `state_joints` (the raw 6-dim one is skipped as "already written"), whereas with `ee` it
-  contains the raw **6-dim** `state_joints` while `obs_to_state` feeds 5 dims at eval -> use `"state_joints[:5]"`.
+> **Plain words.** A person drives the arm with the keyboard. The program saves the state every 0.1 s into a zarr file.
 
-### 2.4 Dataset (`hw3/dataset.py`)
+**`BaseCv2TeleopRecorder.run()`.** Each iteration runs these steps:
+
+1. `cv2.waitKeyEx(1)`.
+2. `_handle_key`.
+3. Sleep, to pace the loop at `dt_ctrl = 0.1 s`.
+4. If recording, `_record_step()` logs the state **before** the physics step.
+5. 50 x `mj_step`.
+6. Render 3 cameras (`left_wrist`, `angle`, `top`).
+
+`main()` instantiates both recorders with `control_hz=10.0`.
+
+**`handle_teleop_key(action_name, data, model, mocap_id, jaw_act_idx)`.**
+
+| Key action | Effect |
+|---|---|
+| `move_*` | Adds $`\pm 0.01`$ m to `data.mocap_pos[mocap_id, axis]` |
+| `rot_*` | Right-multiplies the mocap quaternion by a 10 deg axis rotation |
+| `gripper_open/close` | Adds $`\pm 0.10`$ to `data.ctrl[jaw]`, then clips all ctrl to `actuator_ctrlrange` |
+
+All modifications are **in place on MuJoCo arrays** (`data.mocap_pos[...] += ...`, `data.ctrl[:] = np.clip(...)`).
+
+**`ZarrEpisodeWriter`.** The signature is `ZarrEpisodeWriter(path, joint_dim=6, ee_dim=7, cube_dim=7, gripper_dim=1, obstacle_dim=3, flush_every=12)`.
+It writes a zarr v3 group with these arrays:
+
+| Array | Shape | Type |
+|---|---|---|
+| `data/state_joints` | $`(N, 6)`$ | `f4` |
+| `data/state_ee` | $`(N, 7)`$ | |
+| `data/state_cube` | $`(N, 7)`$ | |
+| `data/state_gripper` | $`(N, 1)`$ | |
+| `data/action_gripper` | $`(N, 1)`$ | |
+| `data/state_obstacle` | $`(N, 3)`$ | |
+| `meta/episode_ends` | $`(M,)`$ | `i8` |
+
+- The chunks are `(12, dim)`.
+- The compression is Blosc zstd, level 3, shuffle 2.
+
+| Method | Action |
+|---|---|
+| `append(...)` | Buffers the step |
+| `flush()` | Resizes and writes |
+| `end_episode()` | Appends the cumulative length |
+| `discard_episode()` | Truncates all arrays to the last boundary |
+
+**Single-cube recorder.** `_record_step()` logs these fields:
+
+| Field | Source |
+|---|---|
+| `joints` | `qpos[6]` |
+| `ee` | `(site_xpos, mju_mat2Quat(site_xmat))` |
+| `cube` | `qpos[free joint]` |
+| `obstacle` | `data.xpos[obstacle body]` |
+| `state_gripper` | `qpos[Jaw]` |
+| `action_gripper` | `data.ctrl[Jaw]` |
+
+**Limit.** The reset randomization has a small train/eval discrepancy:
+
+- It uses the global `np.random` (unseeded).
+- It shifts **only the lower wall**.
+- The eval env shifts both walls together.
+- At 1 cm std this is immaterial, but it is a small train/eval discrepancy worth knowing.
+
+**Multicube recorder.** `MulticubeZarrWriter` adds these arrays:
+
+- `state_goal` $`(N, 3)`$.
+- `goal_pos` $`(N, 3)`$.
+- `pos_cube_red/green/blue` $`(N, 7)`$.
+
+It passes `cube_dim=0`, so there is no `state_cube` array.
+The `goal_cube_*` keys choose the goal **before** recording.
+
+**Output paths.**
+
+| Data | Path |
+|---|---|
+| Single-cube teleop | `datasets/raw/single_cube/teleop/<timestamp>/so100_transfer_cube_teleop.zarr` |
+| Multicube teleop | `datasets/raw/multi_cube/teleop/<ts>/so100_multicube_teleop.zarr` |
+| Single-cube DAgger | `datasets/raw/single_cube/dagger/<ts>/so100_transfer_cube_teleop.zarr` |
+
+### 2.3 Action computation
+
+**Source.** `scripts/compute_actions.py`
+
+> **Plain words.** The script turns recorded states into actions. An action is the change from one achieved state to the next.
+
+**`load_and_merge_zarrs(zarr_paths) -> dict`.**
+
+- It concatenates every `data/*` array over all stores found by `sorted(datasets_dir.rglob("*.zarr"))`.
+- So it merges teleop **and** dagger stores automatically.
+- It shifts `episode_ends`.
+- It counts the stores whose path contains `"dagger"`.
+
+**`select_action_space(action_space, merged) -> (raw_states, action_label, state_label, sa_suffix)`.**
+
+| Action space | Raw states |
+|---|---|
+| `ee` | `state_ee[:, :3]` |
+| `ee_full` | `state_ee` (7) |
+| `joints` | `state_joints[:, :5]` (Jaw excluded) |
+
+**`compute_actions_for_episodes(states, episode_ranges, action_fn=None) -> (states, actions, episode_ends, keep_idx)`.**
+
+- For each episode of length $`L`$, it keeps $`L-1`$ transitions.
+- The default action is $`a_t = s_{t+1} - s_t`$.
+- The alternative `_ee_full_delta` uses the three formulas below the list.
+
+```math
+\begin{aligned}
+\mathrm{dpos} &= p_{t+1} - p_t
+\\ q_{\mathrm{rel}} &= q_{t+1} \otimes \operatorname{conj}(q_t)
+\\ \mathrm{deuler} &= \operatorname{quat\_to\_euler}(q_{\mathrm{rel}})
+\end{aligned}
+```
+
+- The function skips episodes with $`L \lt 2`$.
+- `keep_idx` aligns all auxiliary arrays.
+
+**Output.** The path is `datasets/processed/{single_cube|multi_cube}/processed_{ee_xyz|ee_full|joints}.zarr`.
+It holds:
+
+- `data/state_<suffix>`.
+- `data/action_<suffix>`.
+- `data/action_gripper`, which is the recorded jaw ctrl at $`t`$, trimmed.
+- Every other raw array, trimmed by `keep_idx`. The script renames `state_ee` to `state_ee_full`. It renames `pos_cube_*` to `original_pos_cube_*`.
+- The attrs `action_space`, `action_dim`, `state_key`, `action_key`, `num_episodes`, `num_dagger_episodes`, `num_transitions`, `source_zarrs`.
+
+**Limit.** A consequence of the naming:
+
+- `state_ee_xyz` exists **only** for `--action-space ee`.
+- With `joints`, the processed store contains a 5-dim `state_joints`. The script skips the raw 6-dim one as "already written".
+- With `ee`, the processed store contains the raw **6-dim** `state_joints`. But `obs_to_state` feeds 5 dims at eval.
+- So use `"state_joints[:5]"`.
+
+### 2.4 Dataset
+
+**Source.** `hw3/dataset.py`
+
+> **Plain words.** The dataset cuts each episode into samples. Each sample pairs one normalized state with the next chunk of normalized actions.
 
 ```python
 @dataclass(frozen=True)
@@ -175,11 +473,19 @@ def load_and_merge_zarrs(zarr_paths, state_keys=None, action_keys=None) -> same,
 def build_valid_indices(episode_ends, chunk_size) -> np.ndarray   # for [start,end): start ... end-H inclusive
 class SO100ChunkDataset(Dataset):       # __getitem__ -> (state (S,) f32 normalized, action_chunk (H,A) f32 normalized)
 ```
-`build_valid_indices([5, 8, 30], H=4)` -> `[0, 1, 8, ..., 26]` (measured): the 3-step middle episode is dropped
-entirely, and each episode contributes `L - H + 1` samples. Every array is a NumPy array in RAM; normalization
-happens per sample in `__getitem__` (cheap: a few floats).
 
-### 2.5 Models (`hw3/model.py`)
+**Example.** `build_valid_indices([5, 8, 30], H=4)` returns `[0, 1, 8, ..., 26]` (measured).
+
+- The code drops the 3-step middle episode entirely.
+- Each episode contributes $`L - H + 1`$ samples.
+- Every array is a NumPy array in RAM.
+- Normalization happens per sample in `__getitem__` (cheap: a few floats).
+
+### 2.5 Models
+
+**Source.** `hw3/model.py`
+
+> **Plain words.** The policy is a small neural network. It reads the state and writes a chunk of actions. The student writes the missing parts.
 
 ```python
 class BasePolicy(nn.Module, abc):  __init__(state_dim, action_dim, chunk_size)
@@ -189,64 +495,168 @@ class ObstaclePolicy(BasePolicy)   # TODO: MLP -> flat H*A -> view(B,H,A), MSE
 class MultiTaskPolicy(BasePolicy)  # TODO: goal-conditioned variant
 def build_policy(policy_type, *, state_dim, action_dim, chunk_size, d_model, depth) -> BasePolicy
 ```
-`eval_utils.load_checkpoint` calls `build_policy(policy_type, state_dim=..., action_dim=..., chunk_size=...,
-d_model=ckpt.get("d_model", 128), depth=ckpt.get("depth", 2))` - so `build_policy` **must accept `chunk_size`,
-`d_model`, `depth`**, and unless `train.py` writes `d_model`/`depth` into the checkpoint, the architecture must
-match those defaults. The README additionally requires the class *default constructor arguments* to equal the
-trained configuration because the compiled autograder harness may construct the class directly.
 
-### 2.6 Training (`scripts/train.py`)
+- `eval_utils.load_checkpoint` calls `build_policy(policy_type, state_dim=..., action_dim=..., chunk_size=..., d_model=ckpt.get("d_model", 128), depth=ckpt.get("depth", 2))`.
+- So `build_policy` **must accept `chunk_size`, `d_model`, `depth`**.
+- Unless `train.py` writes `d_model` and `depth` into the checkpoint, the architecture must match those defaults.
+- The README additionally requires that the class **default constructor arguments** equal the trained configuration.
+- The reason: the compiled autograder harness may construct the class directly.
 
-Harness: argparse (`--zarr`, `--policy {obstacle,multitask}`, `--chunk-size 16`, `--state-keys`, `--action-keys`,
-`--seed 42`), `Normalizer.from_data` over **all** transitions, `SO100ChunkDataset`, `random_split` 90/10 with a seeded
-generator, `DataLoader(num_workers=0)`, checkpoint dict with `model_state_dict`, `normalizer`, `chunk_size`,
-`policy_type`, `state_keys`, `action_keys`, `state_dim`, `action_dim`, `val_loss`, saved on every new best val
-loss to `checkpoints/{single_cube|multi_cube}/best_model_<space>_<policy>[_dagger<N>ep].pt`.
-Student TODOs: hyperparameters, `train_one_epoch`, `evaluate`, optimizer + scheduler, `build_policy` kwargs.
-**Harness bug to know about:** `main()` reads `args.extra_zarr` but the parser never defines `--extra-zarr`;
-running the file unmodified raises `AttributeError`. The reference solution adds the flag.
+### 2.6 Training
 
-### 2.7 Evaluation (`hw3/eval_utils.py`, `scripts/eval.py`, `student_eval/run_eval.py`)
+**Source.** `scripts/train.py`
 
-* `ZARR_KEY_TO_OBS` maps every state key to an extractor over the obs dict (e.g. `original_pos_cube_green ->
-  obs["cubes"][7:14]`); `obs_to_state(obs, state_keys)` applies the same `[a:b]` slices as training and trims
-  `state_joints` to 5. `infer_action_chunk(model, normalizer, obs, state_keys, device)`: normalize ->
-  `torch.no_grad(): model.sample_actions(state[None])` -> de-normalize row by row -> `(H, A)` NumPy.
-* `apply_action(env, action, action_keys)` walks the action vector in key order, re-expands sliced keys with zeros,
-  and applies **deltas to the command, not to the state**: `mocap_pos += d` (`action_ee_xyz`),
-  `mocap_pos += d[:3]; mocap_quat = euler_to_quat(d[3:6]) (x) mocap_quat` (`action_ee_full`, consistent with the
-  left-multiplied relative rotation used offline), `ctrl[:5] += d` (`action_joints`), and `set_gripper(a)` as an
-  **absolute** jaw target (`action_gripper`).
-* `run_episode`: `reset` -> loop while `step < max_steps (800)`: if the queue is empty, infer a chunk and push all
-  `H` actions; pop one; `apply_action`; `env.step()`; `check_success` (immediate success return); out-of-bounds
-  check (`z < -0.01` or `x` outside `[-0.6, 0.6]` or `y` outside `[0.1, 1.1]` -> failure). There is **no temporal
-  ensembling and no early re-planning**: each chunk runs open-loop for `H` control steps (1.6 s at H = 16).
-* `check_success(env, xy_thresh=0.05, z_thresh=0.04)`: goal cube within `xy_thresh` of the `bin_center` site in
-  both axes (0.04 in multicube) **and** `0 < z < 0.04`; since the cube centre rests at z ~ 0.02 on the bin floor and
-  a cube held in the open air is higher, "held above the bin" never counts. `check_wrong_cube_in_bin` is reported
-  in `eval.py` as a warning; how the compiled harness scores it is not visible (unverified).
-* CLI: `scripts/eval.py --checkpoint ... [--headless] [--num-episodes N] [--max-steps 800] [--seed S]
-  [--adversarial-obstacle] [--multicube --goal-cube {red,green,blue,all} --no-shuffle]`. Note the README says
-  `--adversarial`; the actual flag is `--adversarial-obstacle`. `--goal-cube all` cycles colours in order.
-* `student_eval/run_eval.py --exercise {1,2,3} --checkpoint ex{N}.pt` imports the compiled `eval_harness`
-  (`.so`, x86_64 Linux and arm64 macOS builds ship) and runs 100 headless episodes with seed 42, writing a signed
-  `ex{N}_result.hwresult`. Exercise 2 = "Single-Cube Obstacle (adversarial)", exercise 3 = multicube.
+> **Plain words.** The script trains the policy on the processed data. It keeps the checkpoint with the best validation loss.
 
-### 2.8 DAgger loop (`scripts/dagger_eval.py`)
+**Harness.**
 
-`run_dagger_episode(env, model, normalizer, state_keys, action_keys, device, writer, key_to_action, *,
-max_steps=500, ...) -> (success, n_takeover_steps, aborted, replay)`; the env is always constructed with
-`obstacle_mode="adversarial"`. Per step: read key -> `record` toggles `human_control` (clears the queued policy
-actions, marks the episode as recorded) -> if human: log `(joints, ee, cube, gripper, jaw ctrl, obstacle)` **before**
-the step (identical schema to teleop) and apply the pressed movement key; else: pop/apply a policy action ->
-`env.step()` -> success check. Under human control, success starts a 1.7 s (17-step) grace period so the last chunk
-is not truncated; under policy control success terminates immediately. `reset` key discards the takeover data and
-**replays the same scenario** by restoring `env.rng.bit_generator.state`; Enter skips; Escape discards and quits.
-`writer.end_episode()` is called only for episodes that contain takeover data. The next `compute_actions.py` run
-merges `teleop/` and `dagger/` stores and records `num_dagger_episodes`, which `train.py` puts in the checkpoint name.
+- argparse: `--zarr`, `--policy {obstacle,multitask}`, `--chunk-size 16`, `--state-keys`, `--action-keys`, `--seed 42`.
+- `Normalizer.from_data` runs over **all** transitions.
+- `SO100ChunkDataset`.
+- `random_split` makes a 90/10 split with a seeded generator.
+- `DataLoader(num_workers=0)`.
+- The checkpoint dict holds `model_state_dict`, `normalizer`, `chunk_size`, `policy_type`, `state_keys`, `action_keys`, `state_dim`, `action_dim`, `val_loss`.
+- The script saves the checkpoint on every new best val loss. The path is `checkpoints/{single_cube|multi_cube}/best_model_<space>_<policy>[_dagger<N>ep].pt`.
 
-This is **human-gated DAgger (HG-DAgger, Kelly et al. 2019)** rather than Ross et al.'s beta-mixture: the learner
-drives, the expert intervenes when it judges the state unsafe/off-distribution, and only intervention segments are
-aggregated. Compared with vanilla DAgger it needs no expert labels on every visited state, but the aggregated data
-is biased toward recovery behaviour from wherever the human happened to intervene.
+**Student TODOs.**
 
+- Hyperparameters.
+- `train_one_epoch`.
+- `evaluate`.
+- Optimizer and scheduler.
+- `build_policy` kwargs.
+
+**Limit.** A harness bug to know about:
+
+- `main()` reads `args.extra_zarr`, but the parser never defines `--extra-zarr`.
+- Running the file unmodified raises `AttributeError`.
+- The reference solution adds the flag.
+
+### 2.7 Evaluation
+
+**Source.** `hw3/eval_utils.py`, `scripts/eval.py`, `student_eval/run_eval.py`
+
+> **Plain words.** The evaluation runs the policy in the simulator, one chunk of actions at a time. An episode succeeds when the cube rests in the bin.
+
+**Observations to state.**
+
+- `ZARR_KEY_TO_OBS` maps every state key to an extractor over the obs dict. Example: `original_pos_cube_green -> obs["cubes"][7:14]`.
+- `obs_to_state(obs, state_keys)` applies the same `[a:b]` slices as training. It trims `state_joints` to 5.
+
+**`infer_action_chunk(model, normalizer, obs, state_keys, device)`.** The steps:
+
+1. Normalize the state.
+2. Run `torch.no_grad(): model.sample_actions(state[None])`.
+3. De-normalize row by row.
+4. Return an $`(H, A)`$ NumPy array.
+
+**`apply_action(env, action, action_keys)`.**
+It walks the action vector in key order and re-expands sliced keys with zeros.
+It applies **deltas to the command, not to the state**:
+
+| Action key | Effect |
+|---|---|
+| `action_ee_xyz` | `mocap_pos += d` |
+| `action_ee_full` | `mocap_pos += d[:3]`; `mocap_quat = euler_to_quat(d[3:6]) (x) mocap_quat` |
+| `action_joints` | `ctrl[:5] += d` |
+| `action_gripper` | `set_gripper(a)` as an **absolute** jaw target |
+
+The `action_ee_full` rule is consistent with the left-multiplied relative rotation used offline.
+
+**`run_episode`.** The steps:
+
+1. `reset`.
+2. Loop while `step < max_steps` (800):
+   - If the queue is empty, infer a chunk and push all $`H`$ actions.
+   - Pop one action.
+   - Run `apply_action`.
+   - Run `env.step()`.
+   - Run `check_success`. A success returns at once.
+   - Run the out-of-bounds check. The episode fails if $`z \lt -0.01`$, or $`x`$ is outside $`[-0.6, 0.6]`$, or $`y`$ is outside $`[0.1, 1.1]`$.
+
+There is **no temporal ensembling and no early re-planning**.
+Each chunk runs open-loop for $`H`$ control steps (1.6 s at $`H = 16`$).
+
+**`check_success(env, xy_thresh=0.05, z_thresh=0.04)`.** The goal cube must meet two conditions:
+
+- It lies within `xy_thresh` of the `bin_center` site in both axes (0.04 in multicube).
+- **And** $`0 \lt z \lt 0.04`$.
+
+The cube centre rests at $`z \approx 0.02`$ on the bin floor.
+A cube held in the open air is higher.
+So "held above the bin" never counts.
+
+`eval.py` reports `check_wrong_cube_in_bin` as a warning.
+How the compiled harness scores it is not visible (unverified).
+
+**CLI of `scripts/eval.py`.**
+
+```text
+scripts/eval.py --checkpoint ... [--headless] [--num-episodes N] [--max-steps 800] [--seed S]
+[--adversarial-obstacle] [--multicube --goal-cube {red,green,blue,all} --no-shuffle]
+```
+
+- The README says `--adversarial`. The actual flag is `--adversarial-obstacle`.
+- `--goal-cube all` cycles colours in order.
+
+**`student_eval/run_eval.py`.** The call is `student_eval/run_eval.py --exercise {1,2,3} --checkpoint ex{N}.pt`.
+
+- It imports the compiled `eval_harness` (`.so`). Builds for x86_64 Linux and arm64 macOS ship.
+- It runs 100 headless episodes with seed 42.
+- It writes a signed `ex{N}_result.hwresult`.
+
+| Exercise | Meaning |
+|---|---|
+| 2 | "Single-Cube Obstacle (adversarial)" |
+| 3 | Multicube |
+
+### 2.8 DAgger loop
+
+**Source.** `scripts/dagger_eval.py`
+
+> **Plain words.** The policy drives the robot in hard scenes. A person takes over when the policy fails. The program saves only the takeover data, for retraining.
+
+**Signature.**
+
+```python
+run_dagger_episode(env, model, normalizer, state_keys, action_keys, device, writer, key_to_action, *,
+                   max_steps=500, ...) -> (success, n_takeover_steps, aborted, replay)
+```
+
+The code always constructs the env with `obstacle_mode="adversarial"`.
+
+**Steps.** Each step does this:
+
+1. Read the key.
+2. The `record` key toggles `human_control`. It clears the queued policy actions and marks the episode as recorded.
+3. Then one of two branches runs:
+   - Human control: log `(joints, ee, cube, gripper, jaw ctrl, obstacle)` **before** the step (identical schema to teleop). Then apply the pressed movement key.
+   - Policy control: pop and apply a policy action.
+4. Run `env.step()`.
+5. Run the success check.
+
+**Rules.**
+
+- Under human control, success starts a 1.7 s (17-step) grace period. The purpose: the grace period keeps the last chunk whole.
+- Under policy control, success terminates immediately.
+- The code calls `writer.end_episode()` only for episodes that contain takeover data.
+
+| Key | Effect |
+|---|---|
+| `reset` | Discards the takeover data and **replays the same scenario** by restoring `env.rng.bit_generator.state` |
+| Enter | Skips |
+| Escape | Discards and quits |
+
+The next `compute_actions.py` run merges the `teleop/` and `dagger/` stores.
+It records `num_dagger_episodes`.
+`train.py` puts this number in the checkpoint name.
+
+**Method.** This is **human-gated DAgger (HG-DAgger, Kelly et al. 2019)**. It is not Ross et al.'s beta-mixture.
+
+- The learner drives.
+- The expert intervenes when it judges the state unsafe/off-distribution.
+- HG-DAgger aggregates only the intervention segments.
+
+**Why it matters.** Compared with vanilla DAgger, HG-DAgger needs no expert labels on every visited state.
+
+**Limit.** The aggregated data has a bias toward recovery behaviour from wherever the human happened to intervene.

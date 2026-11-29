@@ -1,213 +1,303 @@
-# Imitation Learning
-**DEADLINE: 26th March 2026 23.59**
----
+# Imitation Learning: teach the SO-101 arm by demonstration
 
-## Introduction
-This homework will guide you through the important parts of a modern imitation learning pipeline. You will teleoperate the SO-101 arm, train policies to imitate your expert actions, and achieve high success rates during evaluation. We give you quite a big codebase for this homework and you're welcome to read through it but you will only have to modify the small parts that we point you to. With this homework we try to give you a good impression of what the workflow for modern research and businesses in this space is like. Please make sure to always be on the most up-to-date version of this repo during the homework period. We will avoid pushing updates as much as possible but might have to in serious cases. 
+## Overview
 
-## Setup
-You may use any package manager. We demonstrate the setup with uv as before:
+Plain words: you move a simulated robot arm with your keyboard and record what you do.
+A neural network then learns to repeat the task alone. You measure how often it succeeds.
+When it fails, you learn why, and you fix it with better data or a better model.
 
-```bash
-cd imitation_learning
-uv venv --python 3.12
-source .venv/bin/activate
-uv pip install -e .
+This folder is a self-paced lesson for practitioners. It has three labs on one pipeline:
+teleoperate, prepare data, train, evaluate, improve.
+The material comes from Homework 3 of the ETH Zurich robot learning course 2026.
+Its deadline, grading and submission rules are not part of this lesson.
+
+New to the topic? Read [`tutorials/icml2018_il/`](tutorials/icml2018_il/README.md) first.
+It explains what imitation learning is, why robotics needs it, and why plain copying fails.
+
+| Lab | Skill you learn | Task in simulation | Target (self-check) |
+|---|---|---|---|
+| 1. Behavioral cloning | Collect demonstrations; train a policy that predicts action chunks | Pick a cube, move it around an obstacle, drop it in a bin | Success rate 85 % or more on 100 episodes |
+| 2. DAgger | Find where the policy fails; add expert data exactly there | The same task; the obstacle now appears in new places | Success rate 85 % or more with the moved obstacle |
+| 3. Goal-conditioned policy | One policy for several tasks; the goal is an input | Three cubes; the policy must take the cube of the named color | About 50 % is a strong result |
+
+The targets are the upper thresholds of the original course. Use them to judge your own result.
+
+### What you write, and what is given
+
+| You write | File | Open blocks |
+|---|---|---|
+| The policy networks | `hw3/model.py` | `ObstaclePolicy`, `MultiTaskPolicy`, the arguments of `build_policy` |
+| The training step | `scripts/train.py` | `EPOCHS`, `BATCH_SIZE`, `LR`, the batch step in `train_one_epoch` and `evaluate`, optimizer and scheduler |
+
+A script stops with `NotImplementedError` until you complete these blocks.
+All other code is given: simulation, teleoperation, data storage, action computation, evaluation.
+The Python package keeps its historical name `hw3`.
+
+### Words
+
+| Word | Meaning in this document |
+|---|---|
+| lesson root | `imitation_learning` |
+| demonstration | One recorded episode of you doing the task. |
+| state | The numbers that the policy sees: gripper position, cube position, obstacle position. |
+| action | The change of the state from one step to the next: $a_t = s_{t+1} - s_t$. |
+| action chunk | A block of the next 16 actions. The policy predicts one chunk per call. |
+| policy | The network that maps a state to an action chunk. |
+| checkpoint | One saved policy with its normalization numbers: a `.pt` file. |
+| success rate (SR) | Share of evaluation episodes in which the cube ends in the bin. |
+| out of distribution | A situation that the training data does not contain. |
+| store | A `.zarr` folder with recorded arrays. See <https://zarr.readthedocs.io/en/stable/>. |
+
+## Core Architecture
+
+```mermaid
+flowchart LR
+  K["configure_keys.py<br/>your key map"] --> T["record_teleop_demos.py<br/>you demonstrate"]
+  T --> R["Raw store<br/>datasets/raw/.../teleop/"]
+  R --> C["compute_actions.py<br/>states -> actions"]
+  C --> P["Processed store<br/>datasets/processed/..."]
+  P --> TR["train.py<br/>your policy + your loop"]
+  TR --> CK["Checkpoint<br/>checkpoints/.../best_model_*.pt"]
+  CK --> E["eval.py<br/>success rate"]
+  E -- "fails in new situations" --> DG["dagger_eval.py<br/>you take over when it fails"]
+  DG --> RD["Raw store<br/>datasets/raw/.../dagger/"]
+  RD --> C
 ```
 
----
+The loop on the right is the central lesson: evaluate, see the failure, add data there, train again.
 
-## Tasks
+### Where each step runs
 
-### Setup
-In this homework you will have to teleoperate a SO101 arm in simulation. To get correctly setup with the teleoperation of this assignment please run `python scripts/configure_keys.py`.
-This script will prompt you to assign the keys on your keyboard that you will later use during teleoperation. We have recommendations on which key to use with which direction and which option but you're mostly free to choose which keys to use. The script will output a `keymap.json` that will be used throughout the exercise. We tested this on Swiss/US keyboards on MacOS and on Ubuntu. If you're encountering issues with the key assignment you are allowed to modify the `configure_keys.py` script or manually edit the keymap.json file if that resolves your issues. The important output of this step is to have a `keymap.json` that you can use throughtout the exercise.
+| Step | Needs | Machine |
+|---|---|---|
+| `configure_keys.py`, `record_teleop_demos.py`, `dagger_eval.py` | A window and a keyboard (OpenCV window) | A laptop or workstation with a display. The course tested macOS and Ubuntu. |
+| `compute_actions.py`, `train.py` | CPU or GPU. Policies under 1M parameters are enough for labs 1 and 2. | Laptop or cluster |
+| `eval.py --headless` | A renderer: the simulation opens one at start, also without a window | Cluster with `MUJOCO_GL=egl`, or the laptop |
 
-### Components
-Since we touch many components of a normal imitation learning stack (most of this is implemented for you), here is a quick explanation of what we use:
-1. Data storage: We use zarr (https://zarr.readthedocs.io/en/stable/) to store our data, a versatile choice for data management which is used widely.
-2. States: The zarr dataset stores raw observations from the simulation. When specifying `--state-keys` for training you can use any of the keys below (with optional slicing, e.g. `"state_cube[:3]"`):
+Copy the folders `datasets/` and `checkpoints/` between the two machines, for example with `rsync`.
 
-   | Key | Dim | Description |
-   |-----|-----|-------------|
-   | `state_ee_xyz` | 3 | End-effector Cartesian position (x, y, z). |
-   | `state_ee_full` | 7 | Full end-effector pose: position (3) + orientation quaternion in wxyz (4). |
-   | `state_joints` | 6 → 5\* | Joint angles for all 6 joints (Rotation, Pitch, Elbow, Wrist_Pitch, Wrist_Roll, Jaw). \*During evaluation the Jaw joint is excluded automatically, leaving 5 controllable joints. |
-   | `state_gripper` | 1 | Current gripper (Jaw) opening angle. |
-   | `state_cube` | 7 | Cube free-joint state: position (3) + orientation quaternion wxyz (4). |
-   | `state_obstacle` | 3 | Obstacle body position (x, y, z). Zero vector when no obstacle is present. |
-   | `goal_pos` | 3 | Bin centre position (x, y, z). Useful when the bin position is randomised as done in exercise 3. |
+### States
 
-   **Multicube-only keys** (available when recording with `--multicube`):
+The raw store holds the observations of the simulation. You choose the inputs of your policy with `--state-keys`.
+A key accepts a column slice, for example `"state_cube[:3]"`.
 
-   | Key | Dim | Description |
-   |-----|-----|-------------|
-   | `original_pos_cube_red` | 7 | Red cube state: position (3) + quaternion wxyz (4). |
-   | `original_pos_cube_green` | 7 | Green cube state: position (3) + quaternion wxyz (4). |
-   | `original_pos_cube_blue` | 7 | Blue cube state: position (3) + quaternion wxyz (4). |
-   | `state_goal` | 3 | One-hot encoding of the target cube colour \[red, green, blue\]. |
+| Key | Size | Content |
+|---|---|---|
+| `state_ee_xyz` | 3 | End-effector position (x, y, z). |
+| `state_ee_full` | 7 | End-effector position and orientation quaternion (w, x, y, z). |
+| `state_joints` | 6 | Joint angles: Rotation, Pitch, Elbow, Wrist_Pitch, Wrist_Roll, Jaw. Evaluation removes the Jaw: 5 values. |
+| `state_gripper` | 1 | Gripper (Jaw) opening angle. |
+| `state_cube` | 7 | Cube position and quaternion. |
+| `state_obstacle` | 3 | Obstacle position. Zero if the scene has no obstacle. |
+| `goal_pos` | 3 | Bin center. Needed when the bin moves (lab 3). |
 
-3. Actions: We compute actions as deltas between states such that a_t = s_t+1 - s_t. We implemented full end effector control, xyz-only end effector control and joint angle control for you. For more detailed information you can have a look at `compute_actions.py`.
+Keys of the multi-cube scene (recorded with `--multicube`):
 
+| Key | Size | Content |
+|---|---|---|
+| `original_pos_cube_red`, `original_pos_cube_green`, `original_pos_cube_blue` | 7 each | State of each cube: position and quaternion. |
+| `state_goal` | 3 | One-hot code of the target color: red, green, blue. |
 
-### Exercise 1: MSE policy
-Your task is to train a policy that is able to pick up a cube, move it around an obstacle and place it within a bin using imitation learning. This is a two step process: 
+### Actions
 
-#### Data collection and preparation
-For data collection in this exercise you should use the `record_teleop_demos.py` script. You won't have to change any of the script flags for this exercise. To get to success rates of around 70% you will most likely not have to collect more than 15-20 episodes of data. This will vary depending on your model.
-To prepare the data for training your policy you will have to run the `compute_actions.py` script. This script expects you to choose an action space for your policy. In homework 2 you encountered the differences between controlling the joint angles directly vs controlling the end effector position of a robot arm and doing IK. Additionally, it is advisable to simplify the learning problem as much as possible. We encourage you to look at the `compute_actions.py` script and choose an action space to your liking. The exercises are doable with all action space choices with varying teleoperation effort (roughly: more complex action space = more teleoperation needed.)
+`compute_actions.py` turns recorded states into actions: $a_t = s_{t+1} - s_t$.
 
-**Teleoperation controls**
-When you're running the teleoperation script you will have the following controls in addition to the endeffector position of the arm (using the keys you assigned in `configure_keys.py`):
+| `--action-space` | Action | Trade-off |
+|---|---|---|
+| `ee` | End-effector position change, 3 values | Simplest to learn. No task here needs a rotation. |
+| `ee_full` | Position change and rotation change, 6 values | More general, needs more data. |
+| `joints` | Joint angle change, 5 values | No inverse kinematics at run time, hardest to learn. |
 
-| Action | Recommended Key | Description |
-|--------|----------------|-------------|
-| `record` | Space | Toggle recording on/off. Press once to start recording an episode, press again to pause. |
-| `end_episode` | Enter | End and save the current recorded episode, then reset the environment for the next one. |
-| `reset` | R | Discard the current episode (if recording) and reset the environment. Use this if you make a mistake during teleoperation. |
-| `escape` | ESC | Save any in-progress episode and quit the session. |
+Rule of thumb from the course: a more complex action space needs more teleoperation.
 
-The on-screen overlay will show the current status (`REC` / `IDLE`), the recorded episode count, and a reminder of the key bindings for record, end episode, reset, and quit. Multiple recorded episodes will be stored into one `.zarr` file when you press `escape`. Your teleoperation flow should be something like: Press `record` -> move the arm to pick up the cube and drop it in the bin -> press `end_episode` to save this episode and reset the environment.
+### Why action chunks
 
-You will also notice a step counter which indicates each time data is recorded and is rising faster than you will be able to control the arm. This setup is mimicking a real robot teleoperation setup. The only thing you should keep in mind about this step counter is that if you, as teleoperator, do nothing for many seconds during your recording, data will still be recorded. Standing still for many seconds, recording that data and then training on it will usually lead to bad policies because your data distribution in some states is biased towards doing nothing. For usual teleoperation speeds this is neglible in this setting. If you are concerned about your data, write a quick plotting script and inspect it.
+Plain words: the policy does not decide one small step at a time. It commits to the next 16 steps.
+This hides the pauses and jitter of a human demonstrator, and it makes the motion smooth.
+`hw3/dataset.py` builds the training pairs: the state at step $t$ and the actions $t$ to $t+15$.
+A chunk never crosses the end of an episode (`build_valid_indices`).
 
-**Teleoperation views**
-You may change the camera viewpoints if you prefer them to be set differently. This will be an easy change in the `mujoco` file which we leave up to you if you want. To us it has been sufficient to use the camera views we have implemented now.
+## Prerequisites
 
-#### How to teleoperate
-You may use the keys that you set in `configure_keys.py` to move the robot. You have set a record key (we encourage you to use the space key for that). Make sure to press this when you want to record an episode. If you realize you made an incorrect move you can discard your episode and reset your environment with the reset key (we encourage R). After you finish an episode you can press the key you set for continuing to the next episode (we encourage enter). For teleoperation, note that no task requires rotating the end effektor around any axis which you can use to your advantage.
+| Need | Value |
+|---|---|
+| On the cluster | pixi default environment: torch, mujoco, zarr, OpenCV, dm-control, pyquaternion (all present) |
+| Load pixi | `source /etc/profile.d/modules.sh && module load maxwell pixi` |
+| Run a script with pixi | `PYTHONPATH=. pixi run --frozen python scripts/NAME.py` from the lesson root. Without `PYTHONPATH=.` the import of `hw3` fails. |
+| On a laptop | `uv venv --python 3.12`, then `source .venv/bin/activate`, then `uv pip install -e .` in this folder. `PYTHONPATH` is then not necessary. |
+| Before this lesson | [`robot_control_mdps/`](../robot_control_mdps) (joint control against end-effector control), [`fundamentals/mujoco_basics/`](../fundamentals/mujoco_basics/README.md) |
 
-#### Policy training
-To train a policy you have to finish these TODOs:
-- Implement all TODOs in `train.py`. We will not import this in the autograder so you are relatively free in what you do here (e.g. add more CLI flags to your convenienve or similar). We already provide you a strong harness though.
-- Implement the TODOS of the `ObstaclePolicy` in `model.py`
-- Choose a state and action space to train your policy with. You may set them as CLI arguments when running the `train.py` script. Make sure to include the obstacle state when training the policy in exercise 1 since this will enable you to reuse your policy in exercise 2. The CLI arguments support slicing so you can run things like this: 
-```bash
-python scripts/train.py ... --state-keys state_ee_xyz state_gripper "state_cube[:5]" --action-keys action_ee_xyz action_gripper --policy obstacle
-```
+## Quickstart
 
-#### Policy performance test
-Run the `eval.py` script pointing the `--checkpoint` flag at your trained checkpoint. You can visually inspect the output of the policy and also run in `--headless` mode to see the total success rate across rollouts (much faster than rendering). You may also increase the number of episodes that you test on with `--num-episodes` (the final grading uses 100). 
+Run each command from the lesson root. The commands below use the laptop form (`python ...`).
+On the cluster, put `PYTHONPATH=. MUJOCO_GL=egl pixi run --frozen` in front of `python`.
 
-#### Deliverable
-When you're confident about your model performance you can run 
-```bash
-python student_eval/run_eval --exercise 1 --checkpoint <path to your ckpt>
-```
-This will produce a file named ex1_result.hwresult which you can submit to the autograder on gradescope. Do NOT modify this file as we will verify your performance reported to gradescope using your model definition and checkpoint as well and if we notice tampering we will have to administer a failing grade.
-For this please also submit your `model.py` and your best checkpoint `.pt` file to the autograder. Please name the checkpoint file `ex1.pt`. Please don't change the name of the `ObstaclePolicy` class as this is imported by the autograder. Make sure the policy default construction arguments are also the ones you trained your checkpoint with so we can reproduce your model in our eval suite.
-NOTE: This assumes that you use an ARM MacOS or Linux system. If you are on another system we encourage you to use WSL, docker or the student PCs for running these eval runs. DO NOT change anything about `run_eval.py`.
+### Lab 1: behavioral cloning
 
-#### Notes and Tips
-- Most problems/poor behaviors with your policy are either due to needing more data or more parameters. Less than 1M parameters will be needed to get to 100% SR on ex1 and ex2.
-- Make sure to not end episodes manually too early during teleoperation so the action chunks in the end are not cut off.
-- Policy eval runs for a maximum of 800 steps for the autograder. Make sure this is not the limitation of your policy.
-- For this and all other policies the cube must be dropped into the bin (can no longer be within the gripper claw when reaching the success z threshold). We are aware of edge cases where it's possible to get to high success rates while showing this behavior. Please make sure your submitted policy doesn't as we will run an additional check on this during our verification of your results.
+1. Set your keys. The script asks for one key per motion and writes `hw3/keymap.json`.
 
+   ```bash
+   python scripts/configure_keys.py
+   ```
 
-### Exercise 2: DAgger
-In this exercise you will use DAgger, which was introduced in the lecture. This algorithm lets you add data when the policy is out of distribution and performs poorly to increase coverage and success rate. We will reuse the same policy that you trained in exercise 1. You can rerun the `scripts/eval.py` with the `--adversarial` flag and you will notice that the success rate is much lower. The reason for this is that the obstacle distribution now changed and the policy is forced out of distribution. You should have a look at the policy execution during eval and understand the failure modes of your policy. Then you can run the `scripts/dagger_eval.py` script which will enable you to collect more expert actions in out of distribution settings by stepping in if the policy has poor performance. The key to jump into policy execution and provide human expert actions is the same as the record key before. You're encouraged to look at the `dagger_eval.py` file to see the rest of the keymapping for this task (if you observe failure during a rollout but you were too late to step in you can reset that rollout as well and step in earlier for example). You should then collect more data in the out of distribution settings and retrain your policy from exercise 1. You might have to do this cycle of `observe failure mode -> dagger -> compute actions again -> retrain` multiple times until your policy coverage is large enough to get a high success rate depending on your policy specification. If you find yourself having to collect significantly more than 25 dagger episodes we encourage you to reconsider your model size and how you teleoperate the episodes. 
+2. Record 15 to 20 demonstrations. Controls are in the table below.
 
-#### Deliverable
-When you're confident about your model performance you can run 
-```bash
-python student_eval/run_eval --exercise 2 --checkpoint <path to your ckpt>
-```
-This will produce a file named ex2_result.hwresult which you can submit to the autograder on gradescope. Do NOT modify this file as we will verify your performance reported to gradescope on our side as well.
-Submit your `model.py` and your best checkpoint `.pt` file to the autograder. Please name the checkpoint file `ex2.pt`. Please don't change the name of the `ObstaclePolicy` class as this is imported by the autograder.
+   ```bash
+   python scripts/record_teleop_demos.py
+   ```
 
-#### Tips and Notes
-- Only the states (and actions) that you record will be written into `.zarr` files as usually done during DAgger. When you run `compute_actions.py` it will pull all teleoperation episodes from `datasets/raw/single_cube/teleop/` and the new dagger episodes `datasets/raw/single_cube/dagger/` and combine them into one processed `.zarr` file. 
-- The dagger step you will see on your screen is basically the same as in ex1. You don't have to worry about it but try not to stand still for many seconds.
-- Depending on how easy this exercise is for you, you might or might not see why DAgger can be a very useful tool but very ressource-intensive in practice as well
+3. Compute the actions. The output is `datasets/processed/single_cube/processed_ee_xyz.zarr`.
 
+   ```bash
+   python scripts/compute_actions.py --action-space ee
+   ```
 
-### Exercise 3 (Competition!): Multicube Goal-Conditioned Imitation Learning
+4. Complete the open blocks in `hw3/model.py` (`ObstaclePolicy`) and `scripts/train.py`.
+   Start small: an MLP from the state to `chunk_size * action_dim` numbers, with a mean-squared-error loss.
 
-In this exercise, you train a goal-conditioned policy that can solve multiple tasks using the same policy. Instead of learning a single behavior, the robot receives task information as input and must act accordingly.
-There is a leaderboard on gradescope.
+5. Train. Include the obstacle in the state: lab 2 reuses this policy.
 
-#### Task Description
+   ```bash
+   python scripts/train.py --zarr datasets/processed/single_cube/processed_ee_xyz.zarr --policy obstacle --state-keys state_ee_xyz state_gripper "state_cube[:3]" state_obstacle --action-keys action_ee_xyz action_gripper
+   ```
 
-The multicube environment contains three cubes:
+6. Watch the policy.
 
-* Red
-* Green
-* Blue
+   ```bash
+   python scripts/eval.py --checkpoint checkpoints/single_cube/best_model_ee_xyz_obstacle.pt
+   ```
 
-At the start of each episode:
+7. Measure the success rate without a window: 100 episodes.
 
-* The **cube positions are randomized**
-* The **bin position is randomized**
+   ```bash
+   python scripts/eval.py --checkpoint checkpoints/single_cube/best_model_ee_xyz_obstacle.pt --headless --num-episodes 100
+   ```
 
-A target cube color is specified for the episode. The robot must pick up the correct cube and place it into the bin. The policy is goal-conditioned, meaning it receives additional inputs that describe the task objective. This is the application of what we treated in lecture 3 on imitation learning.
+Teleoperation controls (the keys are your choice in step 1; these are the suggestions):
 
-#### Data Collection
-First, record demonstrations using teleoperation as usual. You will need this additional flag:
+| Action | Suggested key | Effect |
+|---|---|---|
+| `record` | Space | Start or pause the recording of an episode. |
+| `end_episode` | Enter | Save the episode and reset the scene. |
+| `reset` | R | Drop the episode and reset the scene. Use it after a mistake. |
+| `escape` | ESC | Save and quit. All episodes of the session go into one store. |
 
-```bash
-python scripts/record_teleop_demos.py --multicube
-```
+How to demonstrate well:
 
-During recording, the following additional goal information is stored:
+| Rule | Reason |
+|---|---|
+| Do not stand still while recording. | The recorder writes a step all the time. Idle steps teach the policy to do nothing. |
+| Do not end an episode at once after the drop. | The last action chunks need steps after the drop. |
+| Move the same way each time. | Two different styles for one situation confuse a policy with one answer. |
+| Let the cube fall into the bin. | Success needs the cube inside the bin and below 4 cm. A cube that stays in the gripper does not count. |
 
-* `state_goal` — one-hot encoding of the target cube color
-* `goal_pos` — bin center position
+Teach-back question: "My policy reaches 40 %. What do I try first?"
+Gap check: most failures come from too little data or too few parameters. Watch the failures before you change anything.
 
-#### Model
-Here you are free to implement a new model under `MultiTaskPolicy`. You may choose the same policy as you did earler or implement a new one entirely. We don't really give you any restrictions apart from not importing any additional libraries and not accepting excessively large models.
+### Lab 2: DAgger
 
+Plain words: the policy only knows the situations of your demonstrations.
+Move the obstacle, and the policy meets states it never saw. DAgger adds your corrections in exactly those states.
 
-#### Training
+1. Measure the problem. In 80 % of the episodes, the flag moves the obstacle 8 cm along x.
 
-When training on the multicube dataset, the policy must receive all goal-conditioning inputs.
+   ```bash
+   python scripts/eval.py --checkpoint checkpoints/single_cube/best_model_ee_xyz_obstacle.pt --adversarial-obstacle --headless --num-episodes 100
+   ```
 
-Run `train.py` with state keys that include:
+2. Watch several failures without `--headless`. Name the failure: collision, missed grasp, wrong path.
 
-- `original_pos_cube_red`
-- `original_pos_cube_green`
-- `original_pos_cube_blue`
-- `state_goal`  
-- `goal_pos`
+3. Run the policy and take over when it starts to fail. The `record` key switches between policy and you.
+   Only your steps go into the store `datasets/raw/single_cube/dagger/`.
 
-You may choose any slicing method as before to again simplify the learning problem.
+   ```bash
+   python scripts/dagger_eval.py --checkpoint checkpoints/single_cube/best_model_ee_xyz_obstacle.pt --num-episodes 10
+   ```
 
-#### Evaluation
+4. Compute the actions again. The script merges the `teleop` and `dagger` stores.
 
-Evaluate a trained policy with:
+   ```bash
+   python scripts/compute_actions.py --action-space ee
+   ```
 
-```bash
-python scripts/eval.py --checkpoint <path_to_checkpoint.pt> --multicube
-```
+5. Train again with the command of lab 1. The checkpoint name gets the suffix `_daggerNep`.
 
-#### Difficulty
+6. Repeat steps 1 to 5 until the success rate is high.
 
-This multicube goal-conditioned problem is **significantly harder** than the previous exercises. We consider an eval SR approaching 50% to be a very strong performance. We don't expect you to again reach 90% or similarily high SR. Additionally, at this point you are probably aware that IL scales well with the amount of data trained on. Since half of this ex3 score is a video submission that grades your approach, please don't just spend 10h teleoperating to increase your score. We encourage you to think of more clever ways to improve SR (we have already encountered a few).
+Do you need far more than 25 DAgger episodes? Then change the model size or your teleoperation style.
+The theory behind this lab, with a measured experiment: [`tutorials/icml2018_il/`](tutorials/icml2018_il/README.md).
 
-#### Deliverable
-When you're confident about your model performance you can run 
-```bash
-python student_eval/run_eval --exercise 3 --checkpoint <path to your ckpt>
-```
-This will produce a file named ex3_result.hwresult which you can submit to the autograder on gradescope. Do NOT modify this file as we will verify your performance reported to gradescope on our side as well.
-Submit your `model.py` and your best checkpoint `.pt` file to the autograder. Please name the checkpoint file `ex3.pt`. Please don't change the name of the `MultiTaskPolicy` class as this is imported by the autograder. Make sure there is no mismatch between the default init of the class and the checkpoint you submitted. 
+Teach-back question: "Why do I record only my corrections, not the whole episode?"
+Gap check: the steps of the policy carry the policy's own mistakes. Only expert actions are good labels.
 
-**Video submission**
-In ex.3 we additionally require you to submit a video in `.mp4` format. This video should again be no longer than 60s. What we want you to mention in the video:
-- Your approach to ex.3 (we will grade originality and how sensible your idea is in his setting)
-- How the implementation of your idea went (if it went well, why? if it didn't why?)
-- How much data you used and to what final SR you get with your approach
+### Lab 3: one policy, three goals
 
+Plain words: the scene has a red, a green and a blue cube. Each episode names one color.
+Cube positions and the bin position change in each episode. The policy gets the goal as an input.
 
-## Grading
-For ex1 and ex2 we grade you from 0-100 points depending on your policy's performance. The scoring thresholds are:
-  >=85% -> 100 pts
-  >=75% ->  80 pts
-  >=65% ->  60 pts
-  >=55% ->  40 pts
-  >=45% ->  20 pts
-  <45%  ->   0 pts
-For ex3 a total of 200 points can be reached. We give 100 points for the success rate of the policy, where 1% SR equals 1 point. Additionally, we want you to submit a short video as outlined under **video submission**. It's not required to reach 100% success rate on exercise 3. You won't have to achieve 400/400 points to get a 6 on this homework.
+1. Record demonstrations in the multi-cube scene.
 
+   ```bash
+   python scripts/record_teleop_demos.py --multicube
+   ```
 
----
+2. Compute the actions.
+
+   ```bash
+   python scripts/compute_actions.py --action-space ee --datasets-dir ./datasets/raw/multi_cube
+   ```
+
+3. Write `MultiTaskPolicy` in `hw3/model.py`. The same network as in lab 1 is a valid start.
+
+4. Train with all goal inputs.
+
+   ```bash
+   python scripts/train.py --zarr datasets/processed/multi_cube/processed_ee_xyz.zarr --policy multitask --state-keys state_ee_xyz state_gripper "original_pos_cube_red[:3]" "original_pos_cube_green[:3]" "original_pos_cube_blue[:3]" state_goal goal_pos --action-keys action_ee_xyz action_gripper
+   ```
+
+5. Evaluate.
+
+   ```bash
+   python scripts/eval.py --checkpoint checkpoints/multi_cube/best_model_ee_xyz_multitask.pt --multicube --headless --num-episodes 100
+   ```
+
+This lab is much harder than labs 1 and 2. More teleoperation helps, but it is the expensive answer.
+Think first about what the policy must learn. Example: can the input name the target cube position directly?
+
+Teach-back question: "Why does this policy need `state_goal`, and the policy of lab 1 does not?"
+
+## API/Interface
+
+| Script | Main options | Output |
+|---|---|---|
+| `scripts/configure_keys.py` | `--output` | `hw3/keymap.json` |
+| `scripts/record_teleop_demos.py` | `--multicube`, `--xml`, `--seed` | `datasets/raw/single_cube/teleop/TIME/` or `datasets/raw/multi_cube/teleop/TIME/` |
+| `scripts/compute_actions.py` | `--action-space {ee,ee_full,joints}` (required), `--datasets-dir`, `--output` | `datasets/processed/TASK/processed_SPACE.zarr` |
+| `scripts/train.py` | `--zarr` (required), `--policy {obstacle,multitask}`, `--chunk-size` (16), `--state-keys`, `--action-keys`, `--seed` (42) | `checkpoints/TASK/best_model_SPACE_POLICY.pt` (best validation loss) |
+| `scripts/eval.py` | `--checkpoint` (required), `--headless`, `--num-episodes` (10), `--max-steps` (800), `--adversarial-obstacle`, `--multicube`, `--goal-cube`, `--seed` | Success rate on the terminal |
+| `scripts/dagger_eval.py` | `--checkpoint` (required), `--num-episodes` (10), `--max-steps` (500), `--output-dir`, `--keymap` | `datasets/raw/single_cube/dagger/TIME/` |
+| `student_eval/run_eval.py` | `--exercise {1,2,3}`, `--checkpoint` | A fixed benchmark: 100 episodes, seed 42. It also writes a signed result file of the original course; you do not need that file. |
+
+| Class or function | File | Role |
+|---|---|---|
+| `BasePolicy` | `hw3/model.py:12` | Interface of each policy: `compute_loss(state, action_chunk)`, `sample_actions(state)`. |
+| `SO100ChunkDataset` | `hw3/dataset.py:173` | Pairs of state and action chunk, normalized. |
+| `Normalizer` | `hw3/dataset.py:15` | Mean and standard deviation of states and actions. Saved in the checkpoint. |
+| `SO100SimEnv`, `SO100MulticubeSimEnv` | `hw3/sim_env.py:312`, `:401` | The two scenes. |
+| `check_success` | `hw3/eval_utils.py:254` | Cube within 5 cm of the bin center (4 cm with three cubes) and below 4 cm height. |
+
+A checkpoint stores the weights, the normalizer, the chunk size, and the state and action keys.
+`eval.py` reads them, so the evaluation always uses the inputs of the training.
+
+## Verification
+
+| Check | Command (lesson root, cluster form) | Result on 2026-11-28 |
+|---|---|---|
+| Dependencies | `pixi run --frozen python -c "import zarr, cv2, dm_control, pyquaternion, torch, mujoco"` | All import. zarr 3.3.0, mujoco 3.5.0. |
+| Scripts start | `PYTHONPATH=. MUJOCO_GL=egl pixi run --frozen python scripts/eval.py --help` (same for `train.py`, `dagger_eval.py`, `record_teleop_demos.py`) | Each prints its usage. Without `PYTHONPATH=.`: `ModuleNotFoundError: No module named 'hw3'`. |
+| Scenes reset without a window | Both scenes built and reset with `MUJOCO_GL=egl` on `max-wng018` | 0.38 s. Without `MUJOCO_GL`: `an OpenGL platform library has not been loaded`. |
+| Obstacle shift of lab 2 | Seed 0, obstacle x in both modes | -0.216 m (training), -0.295 m (`--adversarial-obstacle`) |
+| Background experiment | `pixi run --frozen python -m pytest -q tutorials/icml2018_il` | 3 passed |
+| Not verified | Training and evaluation from start to end | The open blocks and human demonstrations are the learner's part. No reference solution and no scripted expert exist yet. |
+
+Fixed in this version: the old text named the flag `--adversarial`; the real flag is `--adversarial-obstacle`.

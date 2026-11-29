@@ -1,0 +1,188 @@
+{
+  "job": "26018294",
+  "run": "/data/dust/group/it/crystalsfirst/aytac/cosmos/outputs/infer_26018294",
+  "modes": {
+    "forward_dynamics": {
+      "status": "success",
+      "sample": "action_forward_dynamics_robot",
+      "model_mode": "forward_dynamics",
+      "num_steps": 30,
+      "guidance": 1.0,
+      "sample_seconds": 1.231,
+      "sample_seconds_runs": [
+        1.373,
+        1.089
+      ],
+      "first_sample_seconds": 31.95,
+      "denoise_seconds": 0.674,
+      "decode_seconds": 0.53,
+      "gpu_peak_mib": 12333,
+      "exit_code": 0,
+      "wall_seconds": 67,
+      "video_shape": [
+        17,
+        480,
+        640,
+        3
+      ],
+      "video_fps": 5.0,
+      "psnr_db": [
+        36.8,
+        36.3,
+        29.0,
+        28.8,
+        26.2,
+        25.6,
+        25.8,
+        25.8,
+        24.5,
+        23.7,
+        22.1,
+        21.8,
+        25.2,
+        22.7,
+        21.6,
+        21.2,
+        20.2
+      ],
+      "psnr_db_mean_after_first": 25.04
+    },
+    "inverse_dynamics": {
+      "status": "success",
+      "sample": "action_inverse_dynamics_robot",
+      "model_mode": "inverse_dynamics",
+      "num_steps": 30,
+      "guidance": 1.0,
+      "sample_seconds": 1.743,
+      "sample_seconds_runs": [
+        1.591,
+        1.895
+      ],
+      "first_sample_seconds": 19.31,
+      "denoise_seconds": 1.218,
+      "decode_seconds": 0.367,
+      "gpu_peak_mib": 15621,
+      "exit_code": 0,
+      "wall_seconds": 45,
+      "action_shape": [
+        16,
+        10
+      ],
+      "action_error": {
+        "mse": 0.007805490404982948,
+        "max_abs": 0.32701021432876587,
+        "mse_position": 0.0032287831335199957,
+        "mse_rotation": 0.011258325227613072,
+        "mse_gripper": 0.0008186032835910684
+      },
+      "video_shape": [
+        17,
+        480,
+        640,
+        3
+      ],
+      "video_fps": 5.0,
+      "psnr_db": [
+        36.8,
+        36.8,
+        35.9,
+        36.1,
+        36.3,
+        36.0,
+        35.9,
+        36.6,
+        36.4,
+        35.8,
+        35.9,
+        35.9,
+        36.3,
+        35.8,
+        35.7,
+        36.3,
+        36.1
+      ],
+      "psnr_db_mean_after_first": 36.11
+    },
+    "policy": {
+      "status": "success",
+      "sample": "action_policy_robot",
+      "model_mode": "wam",
+      "num_steps": 30,
+      "guidance": 1.0,
+      "sample_seconds": 1.189,
+      "sample_seconds_runs": [
+        1.031,
+        1.346
+      ],
+      "first_sample_seconds": 12.66,
+      "denoise_seconds": 0.663,
+      "decode_seconds": 0.366,
+      "gpu_peak_mib": 11853,
+      "exit_code": 0,
+      "wall_seconds": 37,
+      "action_shape": [
+        16,
+        10
+      ],
+      "action_error": {
+        "mse": 0.2381466418331887,
+        "max_abs": 1.9666780233383179,
+        "mse_position": 0.14245753894284605,
+        "mse_rotation": 0.1263096253010679,
+        "mse_gripper": 1.196236049696942
+      },
+      "video_shape": [
+        17,
+        480,
+        640,
+        3
+      ],
+      "video_fps": 5.0,
+      "psnr_db": [
+        36.8,
+        31.5,
+        22.4,
+        19.8,
+        22.9,
+        24.7,
+        22.7,
+        22.9,
+        22.8,
+        23.3,
+        22.0,
+        21.3,
+        22.0,
+        23.2,
+        22.7,
+        19.2,
+        16.5
+      ],
+      "psnr_db_mean_after_first": 22.5
+    },
+    "reasoner": {
+      "status": "success",
+      "sample": "reasoner_image",
+      "model_mode": "reasoner",
+      "num_steps": 1,
+      "guidance": 0.0,
+      "sample_seconds": 3.702,
+      "sample_seconds_runs": [
+        3.702,
+        3.701
+      ],
+      "first_sample_seconds": 8.64,
+      "text_seconds": 3.701,
+      "gpu_peak_mib": 7523,
+      "exit_code": 0,
+      "wall_seconds": 33,
+      "reasoner_text": "Got it, let's try to figure out what's in the image. First, there are two robotic arms with mechanical hands on a table. The table has some wooden structures, maybe a wooden box or platform. In the background, there's a person standing, a red ball on a table, and various lab or office equipment like chairs, desks, monitors. The setting looks like a research or testing environment for robotics. So the main elements are robotic arms, wooden structures, and a lab setting. Let's put that together.</think>\n\nThe image shows two robotic arms with mechanical hands positioned on a table with wooden structures, set in a lab or research environment with a person, equipment, and other items in the background."
+    }
+  },
+  "host": "max-wng043.desy.de",
+  "glibc": "2.34",
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "gpu_memory_gb": 42.4,
+  "torch": "2.10.0+cu130",
+  "frames_figure": "infer_frames.png",
+  "actions_figure": "infer_actions.png"
+}

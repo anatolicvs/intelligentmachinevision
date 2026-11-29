@@ -94,7 +94,10 @@ def short_name(file_name):
 def build(notes):
     rows = ["| Note | In one sentence | Read this when |", "|---|---|---|"]
     for n in notes:
-        rows.append(f"| [{n['title']}]({n['file']}) | {n['sentence']} | {n['when']} |")
+        # A cell copied from a note can link to a section of that note: point the link into the note file.
+        sentence = n["sentence"].replace("](#", f"]({n['file']}#")
+        when = n["when"].replace("](#", f"]({n['file']}#")
+        rows.append(f"| [{n['title']}]({n['file']}) | {sentence} | {when} |")
     terms = {}
     for n in notes:
         for term, where in n["words"]:
@@ -104,11 +107,19 @@ def build(notes):
     for key in sorted(terms):
         term, links = terms[key]
         trows.append(f"| {term} | {', '.join(links)} |")
+    def same_meaning_key(full):
+        """Equal for spelling variants: case, hyphens, slashes, British and American spelling."""
+        k = full.lower()
+        for brit, us in (("isation", "ization"), ("ise", "ize"), ("behaviour", "behavior"), ("colour", "color")):
+            k = k.replace(brit, us)
+        return re.sub(r"[^a-z0-9]", "", k)
+
     abbrs = {}
     for n in notes:
         for a, full in n["abbr"]:
-            entry = abbrs.setdefault(a, {"full": [], "notes": []})
-            if full and full not in entry["full"]:
+            entry = abbrs.setdefault(a, {"full": [], "keys": set(), "notes": []})
+            if full and same_meaning_key(full) not in entry["keys"]:
+                entry["keys"].add(same_meaning_key(full))
                 entry["full"].append(full)
             entry["notes"].append(f"[{short_name(n['file'])}]({n['file']})")
     arows = ["| Abbreviation | Full form | Used in |", "|---|---|---|"]

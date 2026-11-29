@@ -1,0 +1,178 @@
+{
+  "url": "http://127.0.0.1:37161",
+  "health": {
+    "status": "ok"
+  },
+  "info": {
+    "run_name": "",
+    "checkpoint": "/data/dust/group/it/crystalsfirst/aytac/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000",
+    "config_file": "/data/dust/group/it/crystalsfirst/aytac/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000/config.json",
+    "config_file_type": "json",
+    "guidance": 1.0,
+    "num_steps": 30,
+    "fps": 20,
+    "seed": 0,
+    "action_chunk_size": 16,
+    "max_action_dim": 64,
+    "raw_action_dim": 10,
+    "action_stats_path": "/data/dust/user/oezkanay/src/intelligentmachinevision/third_party/cosmos-framework/cosmos_framework/data/generator/action/normalizer_stats/libero_native_frame_wise_relative_rot6d.json"
+  },
+  "predict": {
+    "keys": [
+      "action",
+      "video"
+    ],
+    "action_steps": 16,
+    "action_numbers": 10,
+    "video_frames": 17,
+    "first_s": 23.373,
+    "median_later_s": 3.223,
+    "min_later_s": 3.213,
+    "max_later_s": 3.231,
+    "calls": 4,
+    "request_bytes": 466704,
+    "answer_bytes": 1135175
+  },
+  "first_action": [
+    -0.1365,
+    0.0207,
+    -0.2019,
+    0.9991,
+    0.0067,
+    -0.0214,
+    -0.0061,
+    0.9991,
+    0.0017,
+    0.0089
+  ],
+  "predict_batch": [
+    {
+      "requested_batch": 1,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 1,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 1.585,
+      "median_later_s": 1.594,
+      "min_later_s": 1.585,
+      "max_later_s": 1.608,
+      "calls": 4,
+      "request_bytes": 466717,
+      "answer_bytes": 3519
+    },
+    {
+      "requested_batch": 2,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 2,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 19.088,
+      "median_later_s": 2.939,
+      "min_later_s": 2.933,
+      "max_later_s": 2.94,
+      "calls": 4,
+      "request_bytes": 933431,
+      "answer_bytes": 7052
+    },
+    {
+      "requested_batch": 3,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 3,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 18.79,
+      "median_later_s": 4.061,
+      "min_later_s": 4.056,
+      "max_later_s": 4.077,
+      "calls": 4,
+      "request_bytes": 1400137,
+      "answer_bytes": 10544
+    },
+    {
+      "requested_batch": 4,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 4,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 23.111,
+      "median_later_s": 4.646,
+      "min_later_s": 4.646,
+      "max_later_s": 4.856,
+      "calls": 4,
+      "request_bytes": 1866839,
+      "answer_bytes": 14074
+    },
+    {
+      "requested_batch": 5,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 5,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 30.073,
+      "median_later_s": 5.595,
+      "min_later_s": 5.572,
+      "max_later_s": 5.607,
+      "calls": 4,
+      "request_bytes": 2333549,
+      "answer_bytes": 17580
+    },
+    {
+      "requested_batch": 6,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 6,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 35.062,
+      "median_later_s": 6.222,
+      "min_later_s": 6.216,
+      "max_later_s": 6.232,
+      "calls": 4,
+      "request_bytes": 2800251,
+      "answer_bytes": 21112
+    },
+    {
+      "requested_batch": 7,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 7,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 42.194,
+      "median_later_s": 7.692,
+      "min_later_s": 7.661,
+      "max_later_s": 7.699,
+      "calls": 4,
+      "request_bytes": 3266965,
+      "answer_bytes": 24650
+    },
+    {
+      "requested_batch": 8,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 8,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 50.736,
+      "median_later_s": 8.297,
+      "min_later_s": 8.295,
+      "max_later_s": 8.302,
+      "calls": 4,
+      "request_bytes": 3733675,
+      "answer_bytes": 28143
+    }
+  ]
+}

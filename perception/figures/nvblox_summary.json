@@ -1,0 +1,87 @@
+{
+  "h1_sensor_noise_weighting": {
+    "final_surface_rmse_constant_mm": 13.84,
+    "final_surface_rmse_inverse_square_mm": 2.7,
+    "rmse_reduction_pct": 80.47,
+    "active_8x8x8_blocks": 18,
+    "dense_equivalent_blocks": 18
+  },
+  "h1_over_10_seeds": {
+    "rmse_reduction_pct_mean": 81.03,
+    "rmse_reduction_pct_std": 1.39,
+    "rmse_reduction_pct_min": 78.98
+  },
+  "h2_mapping_modes": {
+    "pass_through_watch": {
+      "intruder_enters_s": 2.0,
+      "intruder_leaves_s": 3.5,
+      "camera_looks_away_s": null,
+      "peak_lethal_cells_while_present": {
+        "static_tsdf": 30,
+        "dynamic": 30,
+        "human_with_static_tsdf": 30
+      },
+      "seconds_to_clear_after_leaving": {
+        "static_tsdf": 0.4,
+        "dynamic": 1.1,
+        "human_with_static_tsdf": 1.1
+      },
+      "fixture_lethal_cells_at_end": {
+        "static_tsdf": 16,
+        "dynamic": 16,
+        "human_with_static_tsdf": 16
+      }
+    },
+    "pass_through_look_away": {
+      "intruder_enters_s": 2.0,
+      "intruder_leaves_s": 3.5,
+      "camera_looks_away_s": 3.5,
+      "peak_lethal_cells_while_present": {
+        "static_tsdf": 30,
+        "dynamic": 30,
+        "human_with_static_tsdf": 30
+      },
+      "seconds_to_clear_after_leaving": {
+        "static_tsdf": 33.3,
+        "dynamic": 1.1,
+        "human_with_static_tsdf": 1.1
+      },
+      "fixture_lethal_cells_at_end": {
+        "static_tsdf": 16,
+        "dynamic": 16,
+        "human_with_static_tsdf": 16
+      }
+    },
+    "stand_still_look_away": {
+      "intruder_enters_s": 2.0,
+      "intruder_leaves_s": 5.0,
+      "camera_looks_away_s": 5.0,
+      "peak_lethal_cells_while_present": {
+        "static_tsdf": 30,
+        "dynamic": 30,
+        "human_with_static_tsdf": 30
+      },
+      "seconds_to_clear_after_leaving": {
+        "static_tsdf": 33.4,
+        "dynamic": 33.4,
+        "human_with_static_tsdf": 1.1
+      },
+      "fixture_lethal_cells_at_end": {
+        "static_tsdf": 16,
+        "dynamic": 16,
+        "human_with_static_tsdf": 16
+      }
+    }
+  },
+  "h2_predictions_s": {
+    "tsdf_decay": 33.4,
+    "occupancy_decay": 1.2
+  },
+  "h3_b601_esdf_trajectory_optimization": {
+    "initial_min_clearance_m": -0.0725,
+    "optimized_min_clearance_m": 0.0429,
+    "collision_resolved": true,
+    "optimization_latency_ms": 2028.43
+  },
+  "figure": "perception/figures/02_nvblox_modes_and_b601_collision_free_planning.png"
+}

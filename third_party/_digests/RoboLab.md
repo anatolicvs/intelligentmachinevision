@@ -1,159 +1,67 @@
-# RoboLab
+# RoboLab: Scientific VLA Testbed & Motion-Quality Benchmark (`NVlabs/RoboLab`)
 
 ## Overview
 
-RoboLab is a task-based evaluation benchmark for robot manipulation policies in simulation.
-It builds on NVIDIA Isaac Lab and ships 120 benchmark tasks with automated success detection.
-NVIDIA (NVlabs) made it; the paper is arXiv 2604.09860 (RSS 2026).
-Upstream URL: `https://github.com/NVlabs/RoboLab.git`.
-The license is Apache-2.0 (`LICENSE`).
-The repo holds no policy training code; a policy runs as a separate server.
-
-## Core Architecture
-
-```mermaid
-flowchart LR
-    T["robolab/tasks/benchmark: 120 task files"] --> REG["robolab/registrations/droid: auto_register_droid_envs"]
-    R["robolab/robots/droid.py: Franka + Robotiq 2F-85"] --> REG
-    A["assets/: objects, scenes, backgrounds (USD, Git LFS)"] --> REG
-    REG --> ENV["Gymnasium envs in Isaac Lab (AppLauncher)"]
-    RUN["policies/pi0_family/run.py"] --> EV["robolab/eval/runner.py: run_evaluation"]
-    ENV --> EV
-    EV -->|images, proprioception, instruction| CL["policy client (WebSocket)"]
-    CL --> SRV["policy server, e.g. OpenPI pi05 (separate env)"]
-    SRV -->|action chunk| CL
-    CL --> EV
-    EV --> OUT["output/FOLDER: episode_results.jsonl, run_N.hdf5, mp4"]
-    OUT --> AN["analysis/read_results.py, robolab-dashboard"]
-```
-
-| Directory | Role |
-|---|---|
-| `robolab/core/` | Environments, scenes, observations, actions, events, logging, metrics, replay, export. |
-| `robolab/tasks/` | `benchmark/` (120 tasks), `randomize_initial_pose/`, `test_tasks/`, metadata. |
-| `robolab/registrations/` | Env registration for `droid`, `droid_jointpos`, `kinova`, and an `example`. |
-| `robolab/robots/` | Robot configs: `droid.py`, `franka.py`, `franka_high_pd.py`, `kinova_gen3.py`. |
-| `robolab/variations/` | Background, camera and lighting variations. |
-| `robolab/eval/` | Evaluation runner, base client, WebSocket transport, summaries. |
-| `policies/` | Policy clients: `pi0_family`, `gr00t`, `cosmos3`, `dreamzero`, `volo`, `ai_native`. |
-| `examples/` | Runs without a policy: `run_empty.py`, `run_recorded.py`, IK demos. |
-| `analysis/`, `dashboard/` | Result scripts and the web dashboard (`robolab-dashboard`). |
-| `assets/` | 4.6 GB objects, 890 MB scenes, 279 MB backgrounds, fixtures, materials, robots. |
-| `docker/` | Image build on `nvcr.io/nvidia/isaac-lab`. |
-| `skills/` | Claude Code skills for scene and task generation. |
-| `tests/` | Install-verification suite. |
-
-## Key Facts
+**RoboLab** (*"RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies"*, **RSS 2026**, NVIDIA Research / NVlabs, [`research/robolab_2604.09860.pdf`](../../research/robolab_2604.09860.pdf), [arXiv:2604.09860](https://arxiv.org/abs/2604.09860)) is a rigorous evaluation benchmark built on **NVIDIA Isaac Lab + RTX rendering** to diagnose *why* and *where* generalist Vision-Language-Action (VLA) policies succeed or break. Rather than reporting a single saturated success rate on narrow tabletop tasks, **RoboLab-120** evaluates policies across **120 manipulation tasks**, **~300 physically calibrated objects** (YCB, HOT3D, HOPE, HANDAL, VoMP), **controlled Out-of-Distribution (OOD) perturbation axes**, **composable predicate state machines**, and **biomechanical trajectory-smoothness metrics (`ISJ`, `SPARC`, path length)**.
 
 | Item | Value |
 |---|---|
-| Simulator and physics backend | Isaac Sim 5.0 with Isaac Lab 2.2.0 (default). Options: 5.1 with 2.3.2.post1, 6.0.1 with 3.0 beta. PhysX. |
-| Learning method and library | None. The repo evaluates policies. It ships clients for π0, π0-FAST, π0.5, PaliGemma, GR00T N1.7, Cosmos3, DreamZero, VoLo. |
-| Robots | DROID (Franka + Robotiq 2F-85, benchmark default), Franka Panda, Kinova Gen3 (`robolab/robots/README.md`). |
-| Action spaces | DROID: joint position (8-dim), absolute EE IK (8-dim), relative EE IK (7-dim). |
-| Tasks | RoboLab-120, for example `BananaInBowlTask`, `RubiksCubeAndBananaTask`, `BlockStackingOrderAgnosticTask`. |
-| Datasets | No training dataset. `examples/recorded_data/RubiksCubeAndBananaTask` holds one recorded episode. |
-| Python version | 3.11 for Isaac Sim 5; 3.12 for Isaac Sim 6 (`pyproject.toml`: `>=3.11,<3.13`). |
-| Main dependencies | `isaaclab==2.2.0`, `isaacsim[all,extscache]==5.0.0`, `torch` (cu128 index), `gymnasium`, `h5py`, `websockets>=14.0`, `fastapi`. |
-| GPU need | NVIDIA RTX GPU required; 48 GB or more VRAM recommended (`README.md`). |
-| Headless support | Yes. Each run script takes `--headless`. The README recommends it for multi-task runs. |
-| Speed | 30 GPU hours per 100 tasks at 1.4 it/s (`README.md`). |
+| Upstream repository | `https://github.com/NVlabs/RoboLab.git` (`third_party/RoboLab`, commit `9cce00c`) |
+| Paper | [`research/robolab_2604.09860.pdf`](../../research/robolab_2604.09860.pdf) (RSS 2026, arXiv:2604.09860) |
+| License | Apache-2.0 (`LICENSE`) |
+| Evaluated VLA Families Upstream | $\pi_0$, $\pi_0$-FAST, $\pi_{0.5}$, GR00T N1.7, Cosmos3, DreamZero, VoLo, PaliGemma |
+| Default Robot Embodiment | **DROID** (Franka Panda + Robotiq 2F-85 + 720p stereo/wrist intrinsics), plus `franka`, `kinova_gen3`, and BYO-URDF |
+| Repo Testbed Integration | [`benchmarks/unified_policy_benchmark.py`](../../benchmarks/unified_policy_benchmark.py) (imports `robolab/core/metrics/trajectory_metrics.py` directly + runs RoboLab's 4-axis OOD perturbation protocol across our RL & VLA models!) |
 
-## Quickstart
+## Core Architecture & Scientific Evaluation Methodology
 
-Run all commands from the repo root.
-
-1. Create the environment (source: `README.md`, "Installation").
-
-```bash
-cd repository root/third_party/RoboLab
-uv venv --python 3.11
+```mermaid
+flowchart LR
+    subgraph SUITE["RoboLab-120 Task & Perturbation Matrix"]
+        T120["120 Tasks: Pick/Place, Stack,<br/>Sort, Reorient, Tool Use"]
+        VAR["4 Variation Axes:<br/>1. Pose (+/-10, 20, 30 cm)<br/>2. Lighting & Shadows<br/>3. Background / Table Texture<br/>4. Camera Extrinsics / Roll"]
+        PRED["Composable Predicate FSM<br/>(hull_check, contact, subtask progress)"]
+        T120 --> PRED
+        VAR --> PRED
+    end
+    subgraph POL["Decoupled WebSocket Policy Server"]
+        VLA["RL / VLA Policy Under Test:<br/>PPO · SAC · ACT · GR00T Flow ·<br/>SigmaDistilledVLA · BispectrumVLA"]
+    end
+    subgraph DIAG["Multi-Metric Scientific Diagnostics"]
+        SR["Task Success & Subtask Progress"]
+        KIN["Biomechanical Smoothness:<br/>Joint ISJ (rad^2/s^5), EE ISJ (m^2/s^5),<br/>SPARC Spectral Arc Length, Path Efficiency"]
+        EXP["LeRobot v3 Exporter +<br/>robolab-dashboard (:8080)"]
+    end
+    PRED <-->|"Images + State + Lang -> Action Chunk"| VLA
+    PRED --> SR
+    PRED --> KIN --> EXP
 ```
 
-2. Install the default Isaac Sim 5.0 stack (source: `README.md`).
+### 1. Three Language & Behavioral Competency Axes in `RoboLab-120`
+1. **Visual Grounding Axis:** Disambiguating target instances among ~300 household/industrial meshes under distractor clutter, color/category prompts, and texture shifts (`robolab/variations/`).
+2. **Spatial & Relational Axis:** Executing directional/relational instructions (*"put the banana in the left bowl"*, *"stack blocks order-agnostic"*) verified via 3D convex-hull containment (`robolab/core/task/hull_check.py`) and predicate logic (`predicate_logic.py`).
+3. **Procedural & Multi-Stage Axis:** Sequential subtasks tracked by `SubtaskStateMachine` (`subtask_state_machine.py`) and `EventTracker`, separating **reach/grasp failures** from **transport/release failures** rather than collapsing episodes to a binary `0/1`.
 
-```bash
-cd repository root/third_party/RoboLab
-uv sync --extra isaac50
-```
+### 2. Biomechanical Motion-Quality Metrics (`robolab/core/metrics/trajectory_metrics.py`)
+A policy that achieves 80% success in simulation by chattering joints at 20 Hz **destroys real Damiao QDD gearboxes and drops objects on physical hardware (`reBot-Arm B601-DM`)**. RoboLab's `trajectory_metrics.py` (which works in pure NumPy/SciPy without Isaac Sim and is imported directly by our benchmark!) quantifies hardware deployability via three exact metrics:
 
-3. Verify the installation (source: `README.md`).
+1. **Integrated Squared Jerk (`ISJ`, Joint & Cartesian):**
+   ```math
+   \operatorname{ISJ}_{\text{EE}} = \int_0^T \left\|\frac{d^3 \mathbf{p}_{\text{EE}}(t)}{dt^3}\right\|_2^2 dt \quad [\text{m}^2/\text{s}^5], \qquad \operatorname{ISJ}_q = \int_0^T \left\|\dddot{\mathbf{q}}(t)\right\|_2^2 dt \quad [\text{rad}^2/\text{s}^5]
+   ```
+   Lower ISJ indicates minimum-jerk trajectories (matching quintic splines from PoRA Ch. 2 / `robot_control_mdps/`).
+2. **Spectral Arc Length (`SPARC`, Balasubramanian et al., IEEE TBME 2012):**
+   Measures the negative arc length of the normalized Fourier magnitude spectrum $\hat{V}(\omega)$ of speed $\|\mathbf{v}(t)\|$ up to adaptive cutoff $\omega_c \le 2\pi f_c$:
+   ```math
+   \operatorname{SPARC} = -\int_0^{\omega_c} \sqrt{\left(\frac{1}{\omega_c}\right)^2 + \left(\frac{d\hat{V}(\omega)}{d\omega}\right)^2}\, d\omega
+   ```
+   **Less negative (closer to $-1.5$, vs $-6.0$ for jerky chattering) = smoother single-peaked bell-shaped velocity profile.**
+   *Subtle Upstream Bug Guard (`trajectory_metrics.py:250-256`):* A completely stuck/frozen policy ($\max_t \|\mathbf{v}(t)\| < 10^{-6}$) produces a fake constant arc length $\approx -0.75$ that would look "artificially smoother" than a moving arm! RoboLab explicitly gates stationary trajectories to `NaN` so failed episodes never corrupt smoothness averages.
+3. **Cartesian Path Length & Geodesic Ratio:** $L = \sum_{k=0}^{T-2} \|\mathbf{p}_{k+1} - \mathbf{p}_k\|_2$ compared against straight-line displacement $\|\mathbf{p}_{T-1} - \mathbf{p}_0\|_2$.
 
-```bash
-cd repository root/third_party/RoboLab
-uv run pytest tests/
-```
+### 3. Running RoboLab on DESY Maxwell Cluster (Dual-Mode Strategy)
 
-4. Run one episode with random actions and no policy (source: `README.md`).
-
-```bash
-cd repository root/third_party/RoboLab
-OMNI_KIT_ACCEPT_EULA=Y uv run python examples/run_empty.py --headless
-```
-
-5. Start the π0.5 server from the separate OpenPI checkout (source: `policies/pi0_family/README.md`).
-
-```bash
-XLA_PYTHON_CLIENT_MEM_FRACTION=0.5 uv run scripts/serve_policy.py policy:checkpoint \
-    --policy.config=pi05_droid_jointpos \
-    --policy.dir=gs://openpi-assets-simeval/pi05_droid_jointpos
-```
-
-6. Evaluate π0.5 on one task with 10 parallel envs (source: `README.md`).
-
-```bash
-cd repository root/third_party/RoboLab
-uv run python policies/pi0_family/run.py --policy pi05 --task BananaInBowlTask --num-envs 10 --headless
-```
-
-7. Summarize a run (source: `docs/analysis.md`; `my_previous_run` is the example name from `README.md`).
-
-```bash
-cd repository root/third_party/RoboLab
-uv run python analysis/read_results.py my_previous_run
-```
-
-| Output | Location | Source |
+| Execution Mode | Requirements | How It Runs in `intelligentmachinevision` |
 |---|---|---|
-| Training command | Not found in repo. | whole repo |
-| Policy checkpoints | Not written by this repo. The policy server loads them. | `policies/README.md` |
-| Run folder | `output/TIMESTAMP_POLICY/` or the name from `--output-folder-name`. | `docs/policy.md`, `robolab/constants.py` |
-| Episode results | `output/FOLDER/episode_results.jsonl`, one JSON object per episode. | `docs/data.md` |
-| Episode data | `output/FOLDER/ENV_NAME/run_N.hdf5` with `demo_0` to `demo_{N-1}`. | `docs/data.md` |
-| Videos | `INSTRUCTION_RUN_envID.mp4` and `..._viewport.mp4` per env. | `docs/data.md` |
-| Resume | Pass the same `--output-folder-name`; the runner skips completed episodes. | `README.md` |
-| Experiment tracker | No wandb or TensorBoard code exists. | grep of the repo |
-
-## Sim-to-Real Path
-
-| Item | What the repo gives |
-|---|---|
-| Embodiment match | The DROID robot config matches the real DROID platform (`robolab/robots/README.md`). |
-| Camera match | The 720p wrist camera intrinsics match π0.5 and DreamZero training data. |
-| Shared policy setup | The README states that a RoboLab policy setup also works with DROID+ hardware. |
-| Real-robot code | Not found in repo. DROID+ is a separate repository (`NVlabs/DroidPlus`). |
-| Domain randomization | Background, lighting, camera pose and table variations (`policies/pi0_family/run_*_variation.py`, `robolab/variations/`). |
-| Initial pose randomization | `robolab/tasks/randomize_initial_pose/` (uniform 10, 20, 30 cm variants). |
-| Data export | `robolab/core/export/lerobot_exporter.py` converts run output to the LeRobot v3 layout. |
-| Policy export | Not found in repo. |
-| Simulator caveat | The DROID arm runs with high PD gains (400/80) and gravity disabled. |
-
-## Practitioner Notes
-
-| Risk or edge case | What to do |
-|---|---|
-| The README requires an NVIDIA RTX GPU. | Run on the L40S nodes. H200 and V100 support: not found in repo. |
-| The 48 GB `num_envs` ceiling differs per task (`docs/env_vram_size_guide.md`). | Read that guide before you set `--num-envs`. The guide lists 31 tasks at `num_envs = 100` on an L40. |
-| The install step uses `sudo apt install ffmpeg`. | Without root, supply `ffmpeg` through pixi or conda. |
-| The repo uses `uv`, not pixi. | Install `uv` in user space, or map `pyproject.toml` extras into a pixi environment. |
-| `isaac50`, `isaac51` and `isaac60` conflict. | Install one extra per environment. Set `UV_PROJECT_ENVIRONMENT` for each. |
-| Isaac Sim asks for the Omniverse EULA on first start. | Set `OMNI_KIT_ACCEPT_EULA=Y` in the job script. |
-| `isaacsim[all,extscache]` comes from `pypi.nvidia.com` and is large. | Run `uv sync` on a node with network access. Put the uv cache on scratch. |
-| `franka.py` and `franka_high_pd.py` load USD from `ISAACLAB_NUCLEUS_DIR`. | These robots need network access at run time. The DROID USD is local in `assets/robots/`. |
-| The π0 checkpoints come from `gs://openpi-assets-simeval/`. | Download them on a login node before the job. |
-| The policy server needs its own environment and GPU memory. | Do not install OpenPI in the RoboLab environment. Run both processes in one job. |
-| Assets use Git LFS (`.gitattributes`); the clone is 9.7 GB. | Check that the `.usd` files are real files, not LFS pointers. |
-| GUI mode leaks VRAM across environment reloads (`docs/known_issues.md`). | Always pass `--headless` for multi-task runs. |
-| Contact dynamics differ between Isaac Sim versions. | Compare results only on one simulator stack. |
-| The Docker path needs Docker and access to `nvcr.io`. | Docker needs root. Apptainer support: not found in repo. |
-| The dashboard serves on `localhost:8080`. | Forward the port with SSH, or copy `output/` to a workstation. |
+| **Mode A — Fast Scientific Metrics & Perturbation Harness (Runs Today on CPU/GPU)** | `mujoco_playground/.venv` or `pixi` (`numpy`, `scipy`, `torch`, `mujoco`) | [`benchmarks/unified_policy_benchmark.py`](../../benchmarks/unified_policy_benchmark.py) imports `third_party/RoboLab/robolab/core/metrics/trajectory_metrics.py` directly and evaluates PPO, SAC, ACT, FlowMatchingVLA, `SigmaDistilledVLA`, and `BispectrumActVLA` across Clean + Pose (`±10/20 cm`) + Lighting/Noise + Camera-Roll (`±90°`) perturbations! |
+| **Mode B — Full `RoboLab-120` Isaac Lab RTX Evaluation (`L40S` 48 GB)** | Singularity (`isaac60` extra matching Isaac Sim 6.x on EL9) + `--partition=allgpu --constraint="L40S"` | Run inside Singularity (`OMNI_KIT_ACCEPT_EULA=Y`) with `--headless` (`GUI` mode leaks VRAM across env reloads per `docs/known_issues.md`) and forward `robolab-dashboard` `:8080` to macOS over SSH. |

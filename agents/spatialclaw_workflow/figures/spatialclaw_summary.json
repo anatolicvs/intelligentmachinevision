@@ -1,0 +1,58 @@
+{
+  "ast_safety_guard_blocked_3_of_3_exploits": true,
+  "num_scenarios": 8,
+  "paradigm_comparison": {
+    "rigid_json_tools": {
+      "task_success_pct": 25.0,
+      "collision_free_pct": 87.5,
+      "mean_grasp_error_mm": 66.15,
+      "mean_kernel_latency_ms": 806.87,
+      "mean_turns": 2.0,
+      "per_scene_success": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "single_pass_code": {
+      "task_success_pct": 12.5,
+      "collision_free_pct": 50.0,
+      "mean_grasp_error_mm": 51.15,
+      "mean_kernel_latency_ms": 20.43,
+      "mean_turns": 1.0,
+      "per_scene_success": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "spatialclaw_stateful_code": {
+      "task_success_pct": 100.0,
+      "collision_free_pct": 100.0,
+      "mean_grasp_error_mm": 0.73,
+      "mean_kernel_latency_ms": 827.54,
+      "mean_turns": 3.0,
+      "per_scene_success": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "figure": "/data/dust/user/oezkanay/src/intelligentmachinevision/agents/spatialclaw_workflow/figures/spatialclaw_agentic_robotics_benchmark.png"
+}

@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .venv/
 logs/
+log/
 sim/reports/
 .pytest_cache/
 
@@ -14,6 +15,7 @@ third_party/*
 MUJOCO_LOG.TXT
 !third_party/TEACHING.md
 !third_party/SIM2REAL.md
+!third_party/bispectrum-website/
 
 # pora_work/: the work copy of third_party/pora-exercises (tools/pora_check.py).
 # `pora-init` copies the large upstream files again; keep them out of git.
@@ -33,3 +35,9 @@ pora_solutions/**/*cifar*
 pora_solutions/**/data
 pora_solutions/**/lunar_lander_outputs/
 pora_solutions/**/cartpole_outputs/
+
+# isaac-sim/: generated tutorial plots, RL checkpoints, and Rerun recordings
+isaac-sim/outputs/
+
+# vla/: generated tutorial plots, HDF5/LeRobot datasets, VLA checkpoints, and Rerun recordings
+vla/outputs/

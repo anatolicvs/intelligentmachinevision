@@ -1,0 +1,144 @@
+{
+  "urdf": {
+    "robot_name": "ReBot_Arm_DM",
+    "total_mass_kg": 4.9291,
+    "num_links": 10,
+    "arm_dof": 6,
+    "gripper_joints": [
+      "finger_left",
+      "finger_right"
+    ],
+    "links": [
+      {
+        "name": "base_link",
+        "mass_kg": 0.8366
+      },
+      {
+        "name": "link1",
+        "mass_kg": 0.1613
+      },
+      {
+        "name": "link2",
+        "mass_kg": 1.3266
+      },
+      {
+        "name": "link3",
+        "mass_kg": 0.8353
+      },
+      {
+        "name": "link4",
+        "mass_kg": 0.52
+      },
+      {
+        "name": "link5",
+        "mass_kg": 0.383
+      },
+      {
+        "name": "link6",
+        "mass_kg": 0.3663
+      },
+      {
+        "name": "end_link",
+        "mass_kg": 0.3882
+      },
+      {
+        "name": "finger_left_link",
+        "mass_kg": 0.0559
+      },
+      {
+        "name": "finger_right_link",
+        "mass_kg": 0.0559
+      }
+    ],
+    "joints": [
+      {
+        "name": "joint1",
+        "type": "revolute",
+        "lower": -2.8,
+        "upper": 2.8,
+        "effort": 27.0,
+        "mimic": null
+      },
+      {
+        "name": "joint2",
+        "type": "revolute",
+        "lower": -3.14,
+        "upper": 0.0,
+        "effort": 27.0,
+        "mimic": null
+      },
+      {
+        "name": "joint3",
+        "type": "revolute",
+        "lower": -3.14,
+        "upper": 0.0,
+        "effort": 27.0,
+        "mimic": null
+      },
+      {
+        "name": "joint4",
+        "type": "revolute",
+        "lower": -1.87,
+        "upper": 1.57,
+        "effort": 7.0,
+        "mimic": null
+      },
+      {
+        "name": "joint5",
+        "type": "revolute",
+        "lower": -1.57,
+        "upper": 1.57,
+        "effort": 7.0,
+        "mimic": null
+      },
+      {
+        "name": "joint6",
+        "type": "revolute",
+        "lower": -3.14,
+        "upper": 3.14,
+        "effort": 7.0,
+        "mimic": null
+      },
+      {
+        "name": "end_joint",
+        "type": "fixed",
+        "lower": null,
+        "upper": null,
+        "effort": null,
+        "mimic": null
+      },
+      {
+        "name": "finger_left",
+        "type": "prismatic",
+        "lower": 0.0,
+        "upper": 0.05,
+        "effort": 8.0,
+        "mimic": null
+      },
+      {
+        "name": "finger_right",
+        "type": "prismatic",
+        "lower": -0.05,
+        "upper": 0.0,
+        "effort": 8.0,
+        "mimic": "finger_left"
+      }
+    ]
+  },
+  "workspace": {
+    "max_reach_from_base_m": 0.8085,
+    "recommended_70pct_reach_m": 0.566,
+    "mean_manipulability": 0.02275,
+    "so101_max_reach_m": 0.4438
+  },
+  "ik_waypoint_errors_mm": [
+    0.354,
+    0.518,
+    1.831,
+    1.697
+  ],
+  "payload_1_5kg_max_j2_utilization_pct": 86.82,
+  "safety_fault_latch_verified": true,
+  "post_fault_drift_rad": 0.00457,
+  "figure": "/data/dust/user/oezkanay/src/intelligentmachinevision/hardware/rebot_b601_dm/figures/rebot_b601_dm_engineering_profile.png"
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "checkpoint": "/data/dust/group/it/crystalsfirst/aytac/cosmos/hf_home/hub/models--nvidia--Cosmos3-Edge/snapshots/6afc1256321c3a8e623d89be3bc5117a1e90f96b",
+    "rows": 32,
+    "hidden_size": 2048,
+    "action_slots": 64,
+    "tensor_in": "action_proj_in.bias.weight",
+    "tensor_out": "action_proj_out.bias.weight",
+    "trained_in": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      12,
+      13,
+      15,
+      20
+    ],
+    "trained_out": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      12,
+      13,
+      15,
+      20
+    ],
+    "trained": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      12,
+      13,
+      15,
+      20
+    ],
+    "trained_names": {
+      "1": [
+        "av"
+      ],
+      "2": [
+        "camera_pose"
+      ],
+      "3": [
+        "hand_pose"
+      ],
+      "6": [
+        "umi"
+      ],
+      "7": [
+        "bridge_orig_lerobot"
+      ],
+      "8": [
+        "droid_lerobot",
+        "robomind-franka"
+      ],
+      "12": [
+        "robomind-franka-dual"
+      ],
+      "13": [
+        "robomind-ur"
+      ],
+      "15": [
+        "agibotworld",
+        "embodiment_c_gripper",
+        "embodiment_c_gripper_ext",
+        "geniesim3_g2a"
+      ],
+      "20": [
+        "fractal"
+      ]
+    },
+    "answers": {
+      "libero": false,
+      "bridge_orig_lerobot": true,
+      "droid_lerobot": true,
+      "so101-molmo-midtrain-15hz": false
+    }
+  },
+  {
+    "checkpoint": "/data/dust/group/it/crystalsfirst/aytac/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000",
+    "rows": 32,
+    "hidden_size": 4096,
+    "action_slots": 64,
+    "tensor_in": "model.net.action2llm.bias.weight",
+    "tensor_out": "model.net.llm2action.bias.weight",
+    "trained_in": [
+      5
+    ],
+    "trained_out": [
+      5
+    ],
+    "trained": [
+      5
+    ],
+    "trained_names": {
+      "5": [
+        "libero"
+      ]
+    },
+    "answers": {
+      "libero": true,
+      "bridge_orig_lerobot": false,
+      "droid_lerobot": false,
+      "so101-molmo-midtrain-15hz": false
+    }
+  }
+]

@@ -1,244 +1,1638 @@
-# Research note 06: Simulation, synthetic data generation and sim-to-real for robot learning
+# Simulation, synthetic data and sim-to-real for robot learning
 
-- Purpose: background for the "Data Generation" and "Model Evaluation" parts of the Senior Robotic Learning Engineer interview simulation (synthetic and simulation-based data pipelines, real-to-sim-to-real, procedural task/scene generation, generative models as data, sim-based evaluation).
-- Method: 28 web searches + ~32 page fetches (arXiv HTML/abstract pages, project pages, NVIDIA press releases, MuJoCo docs, Stone Tao's Genesis benchmark critique), September 2026. Numbers were cross-checked against the primary paper where possible; anything read only from a secondary source is flagged in section 7.
-- Companion note: `lecture_L21_sim2real.md` (CMU 16-831 L21 digest) covers the lecture framing in detail; this note reuses its three-method taxonomy (domain randomization ~ robust control, learning to adapt ~ adaptive control, higher-level policies ~ abstraction) and adds the data-generation and evaluation literature.
+> **In one sentence.** This note answers how simulation and generated data can train, robustify and evaluate robot policies for real robots.
 
----
+| Item | Value |
+|---|---|
+| Topic | Simulation, synthetic data generation and sim-to-real for robot learning. Covered: synthetic and simulation-based data pipelines, real-to-sim-to-real, procedural task and scene generation, generative models as data, sim-based evaluation |
+| Source | 28 web searches and about 32 page fetches. The fetches: arXiv HTML and abstract pages, project pages, NVIDIA press releases, MuJoCo docs, Stone Tao's Genesis benchmark critique. Companion note: [lecture L21 digest](lecture_L21_sim2real.md) (CMU 16-831 L21) |
+| Compiled | September 2026 |
+| Read this when | You prepare the "Data Generation" and "Model Evaluation" parts of the Senior Robotic Learning Engineer interview simulation |
+| Search words | sim-to-real, sim2real, domain randomization, ADR, sysID, MimicGen, co-training, digital cousin, digital twin, Gaussian splatting, SimplerEnv, MMRV, DreamGen, Isaac Lab, MJWarp |
 
-## 1. Executive summary (10 bullets)
+## At a glance
 
-1. **Demo augmentation is the cheapest, most proven synthetic-data lever for imitation learning.** MimicGen turned fewer than 200 human demos into 50K+ demos across 18 tasks by re-targeting object-centric trajectory segments with SE(3) transforms; DexMimicGen extended it to bimanual/dexterous (60 source demos -> 21K, average gains >70 percentage points on 9 tasks, real can-sorting 0% -> 90%). RoboCasa's scaling curve (28.8% with 50 human demos/task -> 47.6% with 3,000 generated demos/task) is the number to quote.
-2. **Sim data helps real robots most when co-trained with real data and aligned in task/camera, not when it is photorealistic.** The 2025 co-training recipe reports +38% average real-world success (45.3% -> 81.1%) from adding "task-aware digital cousin" sim data; best mixing ratio is ~99% sim, camera-pose misalignment costs 10-25 points, and photorealism is explicitly found not critical.
-3. **Digital cousins beat digital twins for robustness.** ACDC (single RGB image -> interactive scene from BEHAVIOR-1K assets via GPT-4o + GroundedSAM + DepthAnything + DINOv2 matching) reports 90% vs 25% zero-shot sim-to-real on cabinet opening because cousins train the policy on a distribution rather than a point estimate.
-4. **Real-to-sim-to-real for robustification is practical at ~15 minutes of scan/GUI work per scene.** RialTo (Polycam scan -> articulated twin in Isaac Sim -> "inverse distillation" of 15 real demos -> PPO with a privileged teacher -> point-cloud student) lifts robustness from 10-40% (BC) to 91%/77%/75% under pose randomization/distractors/disturbances, at ~2 GPU-days per task.
-5. **Domain randomization is an approximation of robust control; automatic DR (ADR) is a curriculum on the randomization range.** OpenAI's ADR expands per-parameter bounds when boundary performance exceeds a threshold; entropy of the range distribution is the progress metric; the resulting policy solved a fully scrambled Rubik's cube 20% of the time (60% for half-scrambles) after ~13,000 simulated years, while manually tuned DR achieved 0% on the full scramble.
-6. **Sim-based evaluation is credible if you measure ranking consistency, not just success rate.** SimplerEnv (CoRL 2024) introduced MMRV (mean maximum rank violation, lower is better) alongside Pearson r; with "visual matching" (green-screen real background + baked textures + PD system identification) it reaches MMRV 0.056 / r 0.924 on Google-Robot tasks vs 0.143 / 0.778 for heavy visual randomization ("variant aggregation").
-7. **Video world models are now a real data source, with known caveats.** DreamGen (WAN 2.1 fine-tuned with LoRA on 2,884 GR1 trajectories) generates "neural trajectories" with pseudo-actions from an IDM: real humanoid success on new behaviors went 0% -> 43.2% (seen environments) and 28.5% (unseen); scaling is log-linear in the number of neural trajectories; cost was 54 hours on 1,500 L40 GPUs for 240K samples. NVIDIA productized it as GR00T-Dreams (N1 -> N1.5 retrained in 36 hours instead of ~3 months of collection).
-8. **Simulator throughput claims must be benchmarked in your own contact-rich, rendered scene.** Genesis' 43M FPS headline came from a minimal Franka scene with one action then idling, self-collision off and one substep; a corrected benchmark gave ~0.29M FPS and 3-10x slower than ManiSkill3 on cube picking; with cameras Genesis dropped to ~10x real time vs ~1,000x for Isaac Lab/ManiSkill3. ManiSkill3 reports 30K+ FPS RGBD on an RTX 4090 with 2-3x less GPU memory than Isaac Lab; MJWarp (MuJoCo on NVIDIA Warp) reports up to 152x (locomotion) / 313x (manipulation) over MJX and now backs both MJX and NVIDIA's Newton engine.
-9. **Contact-rich manipulation transfers worse than locomotion, and the fix is representation, not just fidelity.** The 2026 Annual Reviews survey recommends depth/keypoints over RGB, velocity over position control, quasi-static regimes, asymmetric actor-critic + distillation, and monitoring the sim-to-real correlation coefficient (SRCC); IndustReal shows RL peg/gear/connector insertion transfers with 80-100% real success when the simulator models contact and the policy uses force-aware control.
-10. **Pipeline-level takeaway for the role:** treat simulation as (a) a demo multiplier (MimicGen-style), (b) a robustness amplifier (RialTo/ACDC-style RL or cousin diversity), (c) an evaluation oracle (SimplerEnv-style with MMRV tracking), and (d) a bridge to generative video data; wire each into the same dataset, valuation and evaluation infrastructure so that a decision at the collection stage (e.g. camera pose, object diversity) is measured at the model stage.
+1. **Demo augmentation is the cheapest synthetic-data lever.**
+   MimicGen turned fewer than 200 human demos into 50K+ demos across 18 tasks.
+   See [section 1](#1-executive-summary) and [section 3.7](#37-demo-augmentation-with-mimicgen-se3-retargeting).
+2. **Co-train sim data with real data.**
+   Task-aware sim data lifted average real success from 45.3% to 81.1%. Camera alignment matters, photorealism does not.
+   See [section 2.2](#22-demonstration-augmentation-and-large-simulated-datasets).
+3. **Digital cousins beat digital twins for training.**
+   Cousins reached 90% against 25% zero-shot on cabinet opening. Twins still matter for evaluation.
+   See [section 3.8](#38-digital-twins-vs-digital-cousins).
+4. **Domain randomization approximates robust control.**
+   Automatic domain randomization widens a range only where the policy already copes.
+   See [section 3.2](#32-domain-randomization-dr-as-robust-control) and [section 3.3](#33-automatic-domain-randomization-adr).
+5. **Judge a sim evaluation by its ranking of policies.**
+   The mean maximum rank violation (MMRV) penalizes flipped orders. Visual matching reaches an MMRV of 0.056 in SimplerEnv.
+   See [section 3.10](#310-sim-based-evaluation-metrics-simplerenv).
+6. **Video world models are a new data source.**
+   DreamGen labels generated robot videos with pseudo-actions. Physics alignment of 55 to 65% is the weak link.
+   See [section 3.11](#311-video-world-models-as-data-dreamgen).
+7. **Benchmark a simulator in your own scene.**
+   The Genesis headline of 43M FPS fell to about 0.29M FPS in a corrected benchmark.
+   See [section 2.1](#21-simulators-and-gpu-parallel-frameworks).
+8. **Contact-rich manipulation transfers worse than locomotion.**
+   The fix is representation, not only fidelity: depth, force direction, compliance.
+   See [section 3.12](#312-sim-to-real-for-manipulation-vs-locomotion).
 
----
+## Big picture
+
+```mermaid
+flowchart TD
+    GAP["Reality gap between sim and real (section 3.1)"]
+    GAP --> DR["Domain randomization approximates robust control (section 3.2)"]
+    GAP --> ADAPT["Learning to adapt, like adaptive control (section 3.4)"]
+    GAP --> HL["Higher-level policies over a controller (section 3.5)"]
+    GAP --> SYSID["System identification (section 3.6)"]
+    DR --> ADR["Automatic domain randomization (section 3.3)"]
+    SYSID -->|"identify a range, then randomize"| DR
+    SIM["Simulation in the data pipeline (section 1)"] --> MULT["Demo multiplier: MimicGen (section 3.7)"]
+    SIM --> ROB["Robustness amplifier: RialTo, ACDC cousins (section 3.8)"]
+    SIM --> EVAL["Evaluation oracle: SimplerEnv, MMRV (section 3.10)"]
+    SIM --> VID["Bridge to generated video: DreamGen (section 3.11)"]
+    ROB -->|"cousins are DR in asset space"| DR
+    MULT --> INFRA["Same dataset, valuation and evaluation infrastructure"]
+    ROB --> INFRA
+    EVAL --> INFRA
+    VID --> INFRA
+```
+
+## Contents
+
+<!-- toc:start -->
+
+- [At a glance](#at-a-glance)
+- [Big picture](#big-picture)
+- [How to read this note](#how-to-read-this-note)
+- [Words and symbols](#words-and-symbols)
+  - [Words](#words)
+  - [Symbols](#symbols)
+  - [Abbreviations](#abbreviations)
+- [1. Executive summary](#1-executive-summary)
+- [2. Key facts with source URLs](#2-key-facts-with-source-urls)
+  - [2.1 Simulators and GPU-parallel frameworks](#21-simulators-and-gpu-parallel-frameworks)
+  - [2.2 Demonstration augmentation and large simulated datasets](#22-demonstration-augmentation-and-large-simulated-datasets)
+  - [2.3 Procedural and generative task and scene generation](#23-procedural-and-generative-task-and-scene-generation)
+  - [2.4 Domain randomization, ADR, system identification](#24-domain-randomization-adr-system-identification)
+  - [2.5 Real-to-sim: digital twins, cousins, Gaussian splatting](#25-real-to-sim-digital-twins-cousins-gaussian-splatting)
+  - [2.6 Sim-based evaluation](#26-sim-based-evaluation)
+  - [2.7 Generative world and video models as data](#27-generative-world-and-video-models-as-data)
+  - [2.8 Visual data augmentation with generative models](#28-visual-data-augmentation-with-generative-models)
+  - [2.9 Contact-rich assembly sim-to-real](#29-contact-rich-assembly-sim-to-real)
+- [3. Concepts explained](#3-concepts-explained)
+  - [3.1 The reality gap, formally](#31-the-reality-gap-formally)
+  - [3.2 Domain randomization (DR) as robust control](#32-domain-randomization-dr-as-robust-control)
+  - [3.3 Automatic domain randomization (ADR)](#33-automatic-domain-randomization-adr)
+  - [3.4 Learning to adapt (adaptive control) and privileged teacher-student](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student)
+  - [3.5 Learning higher-level policies](#35-learning-higher-level-policies)
+  - [3.6 System identification](#36-system-identification)
+  - [3.7 Demo augmentation with MimicGen (SE(3) retargeting)](#37-demo-augmentation-with-mimicgen-se3-retargeting)
+  - [3.8 Digital twins vs digital cousins](#38-digital-twins-vs-digital-cousins)
+  - [3.9 Gaussian splatting for real-to-sim rendering](#39-gaussian-splatting-for-real-to-sim-rendering)
+  - [3.10 Sim-based evaluation metrics (SimplerEnv)](#310-sim-based-evaluation-metrics-simplerenv)
+  - [3.11 Video world models as data (DreamGen)](#311-video-world-models-as-data-dreamgen)
+  - [3.12 Sim-to-real for manipulation vs locomotion](#312-sim-to-real-for-manipulation-vs-locomotion)
+- [4. Numbers worth remembering](#4-numbers-worth-remembering)
+- [5. Interview questions with answer hints](#5-interview-questions-with-answer-hints)
+- [6. Sources list](#6-sources-list)
+- [7. Uncertainties and things that could not be verified](#7-uncertainties-and-things-that-could-not-be-verified)
+
+<!-- toc:end -->
+
+## How to read this note
+
+| Mark | Meaning |
+|---|---|
+| (verify in paper) | The number comes from secondary sources. Check it in the paper before you quote it. |
+| (verify ID) | The arXiv ID needs a check. Section 7 says that the author wrote it from memory. |
+| unverified | Treat the claim as unverified. Section 7 gives the reason. |
+| Section 7 | It flags each claim that the author read only from a secondary source. It also lists other claims that the author could not verify. |
+| L21, L21 slide N | The CMU 16-831 lecture L21 deck and one of its slides. The [lecture L21 digest](lecture_L21_sim2real.md) covers it. |
+| "text in double quotes" | The source's own words. |
+| **Plain words.** | Our restatement in everyday words. It adds no fact. |
+| **Short answer.** | Our restatement of the hints of a question. It adds no fact. |
+| Q1 to Q26 | The interview questions of section 5, in the original order. |
+
+The original describes its method:
+
+- The author ran 28 web searches and about 32 page fetches in September 2026.
+- The author cross-checked the numbers against the primary paper where possible.
+- Section 7 flags anything that the author read only from a secondary source.
+- The companion note, the [lecture L21 digest](lecture_L21_sim2real.md), covers the lecture framing in detail.
+- This note adds the data-generation and evaluation literature.
+- This note reuses the three-method taxonomy of the companion note:
+
+| Method | Control analogue |
+|---|---|
+| Domain randomization | Robust control |
+| Learning to adapt | Adaptive control |
+| Higher-level policies | Abstraction |
+
+| Goal | Read |
+|---|---|
+| Get the main results fast | [Section 1](#1-executive-summary), [section 4](#4-numbers-worth-remembering) |
+| Prepare for the interview | [Section 5](#5-interview-questions-with-answer-hints), then [section 4](#4-numbers-worth-remembering) |
+| Understand how to cross the reality gap | [Section 3.1](#31-the-reality-gap-formally) to [section 3.6](#36-system-identification), [section 3.12](#312-sim-to-real-for-manipulation-vs-locomotion) |
+| Build a synthetic data pipeline or a sim evaluation | [Section 3.7](#37-demo-augmentation-with-mimicgen-se3-retargeting) to [section 3.11](#311-video-world-models-as-data-dreamgen), [section 2.1](#21-simulators-and-gpu-parallel-frameworks) |
+
+## Words and symbols
+
+### Words
+
+| Term | Meaning | Where |
+|---|---|---|
+| Reality gap | The difference between the simulator and the real world. | [Section 3.1](#31-the-reality-gap-formally) |
+| Parametric mismatch | Some unknown parameter values make the simulator match the real dynamics. | [Section 3.1](#31-the-reality-gap-formally) |
+| Non-parametric mismatch | No parameter values make the simulator match. Examples: cable drag, backlash. | [Section 3.1](#31-the-reality-gap-formally) |
+| Performance gap | The difference between the return of a policy in sim and in the real world. | [Section 3.1](#31-the-reality-gap-formally) |
+| Domain randomization | Train one policy over many random simulator parameters. | [Section 3.2](#32-domain-randomization-dr-as-robust-control) |
+| Robust control | Control that optimizes the worst case over the parameters. | [Section 3.2](#32-domain-randomization-dr-as-robust-control) |
+| Data augmentation | Perturb a fixed labeled dataset. The labels and the physics stay the same. | [Section 3.2](#32-domain-randomization-dr-as-robust-control) |
+| Automatic domain randomization | A curriculum that widens a randomization range when the policy copes at its boundary. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| ADR entropy | The mean log width of the randomization ranges, in nats per dimension. The progress metric of ADR. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| Privileged teacher-student | A teacher learns with the true simulator state. A student learns to copy it from history or sensors. | [Section 3.4](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student) |
+| Learning to adapt | The policy infers the simulator parameters, or a latent, from its history. | [Section 3.4](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student) |
+| Higher-level policy | A learned policy that gives set-points or residuals to a model-based controller. | [Section 3.5](#35-learning-higher-level-policies) |
+| System identification | Tune the simulator parameters until replayed rollouts match the real rollouts. | [Section 3.6](#36-system-identification) |
+| Offline replay error | The error between real and simulated rollouts of the same action sequence. | [Section 3.6](#36-system-identification) |
+| Demo augmentation | Generate many new demos from a few human demos. | [Section 3.7](#37-demo-augmentation-with-mimicgen-se3-retargeting) |
+| SE(3) transform | A rigid transform of a pose in 3D. | [Section 3.7](#37-demo-augmentation-with-mimicgen-se3-retargeting) |
+| Generation success rate | The share of generated episodes that succeed. Only those episodes stay in the data. | [Section 3.7](#37-demo-augmentation-with-mimicgen-se3-retargeting) |
+| Co-training | Training on a mix of sim data and real data. | [Section 2.2](#22-demonstration-augmentation-and-large-simulated-datasets) |
+| Real-to-sim-to-real | Build a simulation from a scan of a real scene, train in it, then deploy on the real robot. | [Section 2.5](#25-real-to-sim-digital-twins-cousins-gaussian-splatting) |
+| Digital twin | A simulated copy of one real scene. | [Section 3.8](#38-digital-twins-vs-digital-cousins) |
+| Digital cousin | A simulated scene with the geometric and semantic affordances of the real scene, but not the exact instance. | [Section 3.8](#38-digital-twins-vs-digital-cousins) |
+| Gaussian splatting | A scene made of many anisotropic Gaussians with opacity and color, rasterized in real time. | [Section 3.9](#39-gaussian-splatting-for-real-to-sim-rendering) |
+| Visual matching | Make the sim scene look like the real one: green-screen background, baked textures, averaged arm colors. | [Section 2.6](#26-sim-based-evaluation) |
+| Variant aggregation | Heavy visual randomization in a sim evaluation. | [Section 1](#1-executive-summary) |
+| Rank violation | A pair of policies whose order flips between sim and real, weighted by the real margin. | [Section 3.10](#310-sim-based-evaluation-metrics-simplerenv) |
+| Sim-to-real correlation coefficient | The survey's name for the Pearson correlation between sim and real performance. | [Section 3.10](#310-sim-based-evaluation-metrics-simplerenv) |
+| Neural trajectory | A generated video with pseudo-actions, used as training data. | [Section 3.11](#311-video-world-models-as-data-dreamgen) |
+| Pseudo-action | An action label that a model infers from two consecutive video frames. | [Section 3.11](#311-video-world-models-as-data-dreamgen) |
+
+### Symbols
+
+| Symbol | Meaning | Where |
+|---|---|---|
+| $`M_{\text{real}}`$, $`M_{\text{sim}}(e)`$ | The real and the simulated MDP. | [Section 3.1](#31-the-reality-gap-formally) |
+| $`S`$, $`A`$ | The states and the actions of the MDP. | [Section 3.1](#31-the-reality-gap-formally) |
+| $`r`$ | The reward. In sections 1, 3.10 and 4 it is the Pearson correlation. | [Section 3.1](#31-the-reality-gap-formally) |
+| $`P`$, $`O`$ | The transition model and the observation model. | [Section 3.1](#31-the-reality-gap-formally) |
+| $`e`$ | The simulator parameters: mass, friction, gains, delays, textures, lighting. | [Section 3.1](#31-the-reality-gap-formally) |
+| $`e^*`$ | The parameter value that makes the simulator match the real system. | [Section 3.1](#31-the-reality-gap-formally) |
+| $`G_{\text{dyn}}`$, $`G_{\text{perc}}`$, $`G_{\text{perf}}`$ | The dynamics gap, the perception gap and the performance gap. | [Section 3.1](#31-the-reality-gap-formally) |
+| $`D`$ | A divergence between two distributions. | [Section 3.1](#31-the-reality-gap-formally) |
+| $`J_{\text{sim}}(\pi)`$, $`J_{\text{real}}(\pi)`$ | The return of the policy $`\pi`$ in sim and in the real world. | [Section 3.1](#31-the-reality-gap-formally) |
+| $`p(e)`$ | The randomization distribution of the parameters. | [Section 3.2](#32-domain-randomization-dr-as-robust-control) |
+| $`\theta`$, $`\theta^*`$ | The policy parameters and the optimal policy parameters. | [Section 3.2](#32-domain-randomization-dr-as-robust-control) |
+| $`\tau`$ | A trajectory. | [Section 3.2](#32-domain-randomization-dr-as-robust-control) |
+| $`\gamma`$ | The discount factor. | [Section 3.2](#32-domain-randomization-dr-as-robust-control) |
+| $`U(a, b)`$ | A uniform distribution between $`a`$ and $`b`$. | [Section 3.2](#32-domain-randomization-dr-as-robust-control) |
+| $`\lambda_i`$ | The randomized parameter $`i`$. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| $`\phi_i^L`$, $`\phi_i^H`$ | The lower and the upper bound of parameter $`i`$. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| $`d`$ | The number of randomized parameters. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| $`p_b`$ | The probability of boundary sampling. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| $`\mathcal{D}_i^{L \text{ or } H}`$ | The performance buffer of one boundary of parameter $`i`$. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| $`m`$ | The buffer size. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| $`\bar{p}`$ | The mean performance in a buffer. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| $`t_L`$, $`t_H`$ | The lower and the upper performance threshold. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| $`\Delta`$ | The step of a boundary change. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| $`H(\phi)`$ | The ADR entropy. | [Section 3.3](#33-automatic-domain-randomization-adr) |
+| $`\pi(x, e)`$ | The teacher policy, with the true $`e`$. | [Section 3.4](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student) |
+| $`\pi_s(x, H_t)`$ | The student policy, with the history. | [Section 3.4](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student) |
+| $`x`$ | The input of the policy. | [Section 3.4](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student) |
+| $`H_t`$ | The history of the last $`N`$ observations and actions. | [Section 3.4](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student) |
+| $`o_t`$, $`a_t`$ | The observation and the action at step $`t`$. | [Section 3.4](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student) |
+| $`N`$ | The history length. In section 3.10 it is the number of policies. | [Section 3.4](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student) |
+| $`z`$, $`\hat{z}`$ | A latent and its estimate. | [Section 3.4](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student) |
+| $`\hat{d}`$ | The estimated disturbance. | [Section 3.4](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student) |
+| $`\pi_m`$, $`\pi_{\text{RL}}`$ | The model-based controller and the RL policy. | [Section 3.5](#35-learning-higher-level-policies) |
+| $`x^{\text{real}}_t`$, $`x^{\text{sim}}_t(e)`$ | The real and the simulated state at step $`t`$. | [Section 3.6](#36-system-identification) |
+| $`L_{\text{sysid}}`$, $`L_{\text{transl}}`$, $`L_{\text{rot}}`$ | The system identification loss and its translation and rotation parts. | [Section 3.6](#36-system-identification) |
+| $`\tau_1, \dots, \tau_K`$ | The segments of a source demo. | [Section 3.7](#37-demo-augmentation-with-mimicgen-se3-retargeting) |
+| $`T_{\text{obj}}^{\text{src}}`$, $`T_{\text{obj}}^{\text{new}}`$ | The object pose in the source demo and in the new scene. | [Section 3.7](#37-demo-augmentation-with-mimicgen-se3-retargeting) |
+| $`R_i`$, $`R_{S,i}`$ | The real and the simulated success of policy $`i`$. | [Section 3.10](#310-sim-based-evaluation-metrics-simplerenv) |
+
+### Abbreviations
+
+| Abbreviation | Full form |
+|---|---|
+| 3DGS | 3D Gaussian splatting |
+| ADR | automatic domain randomization |
+| AR | autoregressive |
+| BC | behavior cloning |
+| CAD | computer-aided design |
+| CPU | central processing unit |
+| DAgger | Dataset Aggregation |
+| demo | demonstration |
+| DR | domain randomization |
+| DSL | domain-specific language |
+| env, envs | environment, environments |
+| FPS | frames per second |
+| GPU | graphics processing unit |
+| GUI | graphical user interface |
+| IDM | inverse dynamics model |
+| IL | imitation learning |
+| LLM | large language model |
+| LoRA | low-rank adaptation |
+| LSTM | long short-term memory |
+| MDP | Markov decision process |
+| MMRV | mean maximum rank violation |
+| MPC | model predictive control |
+| npd | nats per dimension |
+| PD | proportional-derivative |
+| PPO | Proximal Policy Optimization |
+| QP | quadratic program |
+| RGB | red-green-blue |
+| RGBD | RGB plus depth |
+| RL | reinforcement learning |
+| SDF | signed distance field |
+| SDG | synthetic data generation |
+| sim | simulation |
+| SRCC | sim-to-real correlation coefficient |
+| sysID, system ID | system identification |
+| TCN | temporal convolutional network |
+| teleop | teleoperation |
+| URDF | Unified Robot Description Format |
+| USD | Universal Scene Description |
+| VarAgg | variant aggregation |
+| VisMatch | visual matching |
+| VLA | vision-language-action |
+| VLM | vision-language model |
+| WFM | world foundation model |
+
+## 1. Executive summary
+
+> **Plain words.** Simulation can multiply demos, make policies more robust, judge policies and connect to generated video. The 10 points below give the key results.
+
+1. **Demo augmentation.** It is the cheapest, most proven synthetic-data lever for imitation learning.
+   - MimicGen turned fewer than 200 human demos into 50K+ demos across 18 tasks. It re-targets object-centric trajectory segments with SE(3) transforms.
+   - DexMimicGen extended MimicGen to bimanual and dexterous robots. It turned 60 source demos into 21K.
+   - DexMimicGen gains: more than 70 percentage points on average on 9 tasks. Real can-sorting went from 0% to 90%.
+   - RoboCasa scaling curve: 28.8% with 50 human demos/task, 47.6% with 3,000 generated demos/task. This is the number to quote.
+2. **Co-training.** Sim data helps real robots most when it is co-trained with real data and aligned in task and camera. It does not help most when it is photorealistic.
+   - The 2025 co-training recipe reports +38% average real-world success (45.3% to 81.1%).
+   - The gain comes from adding "task-aware digital cousin" sim data.
+   - The best mixing ratio is about 99% sim.
+   - Camera-pose misalignment costs 10 to 25 points.
+   - The paper explicitly finds that photorealism is not critical.
+3. **Cousins versus twins.** Digital cousins beat digital twins for robustness.
+   - ACDC turns a single red-green-blue (RGB) image into an interactive scene from BEHAVIOR-1K assets. It uses GPT-4o, GroundedSAM, DepthAnything and DINOv2 matching.
+   - Zero-shot sim-to-real on cabinet opening: 90% for cousins, 25% for twins.
+   - The reason: cousins train the policy on a distribution, not on a point estimate.
+4. **Real-to-sim-to-real.** For robustification it is practical at about 15 minutes of scan and graphical user interface (GUI) work for each scene.
+   - The RialTo pipeline starts with a Polycam scan. Then it builds an articulated twin in Isaac Sim.
+   - Next comes the "inverse distillation" of 15 real demos. Then PPO (Proximal Policy Optimization) trains a privileged teacher. A point-cloud student follows.
+   - Behavior cloning (BC) reaches 10% to 40% robustness. RialTo reaches 91% under pose randomization, 77% under distractors and 75% under disturbances.
+   - The cost is about 2 GPU-days (graphics processing unit days) for each task.
+5. **Domain randomization and ADR.** Domain randomization (DR) is an approximation of robust control. Automatic domain randomization (ADR) is a curriculum on the randomization range.
+   - OpenAI's ADR expands the bounds of a parameter when the performance at the boundary exceeds a threshold.
+   - The entropy of the range distribution is the progress metric.
+   - The resulting policy solved a fully scrambled Rubik's cube 20% of the time. It solved half-scrambles 60% of the time.
+   - This came after about 13,000 simulated years.
+   - Manually tuned DR achieved 0% on the full scramble.
+6. **Sim-based evaluation.** It is credible if you measure ranking consistency, not only success rate.
+   - SimplerEnv (CoRL 2024) introduced MMRV (mean maximum rank violation). Lower is better. It reports MMRV alongside the Pearson coefficient $`r`$.
+   - "Visual matching" uses a green-screen real background, baked textures and PD (proportional-derivative) system identification. On Google-Robot tasks it reaches MMRV 0.056 and $`r = 0.924`$.
+   - Heavy visual randomization ("variant aggregation") reaches MMRV 0.143 and $`r = 0.778`$.
+7. **Video world models.** They are now a real data source, with known caveats.
+   - DreamGen fine-tunes WAN 2.1 with LoRA (low-rank adaptation) on 2,884 GR1 trajectories.
+   - It generates "neural trajectories" with pseudo-actions from an inverse dynamics model (IDM).
+   - Real humanoid success on new behaviors went from 0% to 43.2% in seen environments and to 28.5% in unseen environments.
+   - Scaling is log-linear in the number of neural trajectories.
+   - The cost was 54 hours on 1,500 L40 GPUs for 240K samples.
+   - NVIDIA productized DreamGen as GR00T-Dreams. GR00T N1 became N1.5 after retraining in 36 hours, instead of about 3 months of collection.
+8. **Simulator throughput.** Benchmark each throughput claim in your own contact-rich, rendered scene.
+   - The Genesis headline is 43M FPS (frames per second). It came from a minimal Franka scene with one action and then idling, self-collision off and one substep.
+   - A corrected benchmark gave about 0.29M FPS. It found Genesis 3 to 10x slower than ManiSkill3 on cube picking.
+   - With cameras, Genesis dropped to about 10x real time. Isaac Lab and ManiSkill3 reach about 1,000x.
+   - ManiSkill3 reports 30K+ FPS RGBD (RGB plus depth) on an RTX 4090. It uses 2 to 3x less GPU memory than Isaac Lab.
+   - MJWarp (MuJoCo on NVIDIA Warp) reports up to 152x (locomotion) and 313x (manipulation) over MJX.
+   - MJWarp now backs both MJX and NVIDIA's Newton engine.
+9. **Contact-rich manipulation.** It transfers worse than locomotion. The fix is representation, not only fidelity.
+   - The 2026 Annual Reviews survey recommends these measures:
+     - depth or keypoints over RGB
+     - velocity control over position control
+     - quasi-static regimes
+     - asymmetric actor-critic plus distillation
+     - monitoring the sim-to-real correlation coefficient (SRCC)
+   - IndustReal shows that peg, gear and connector insertion with reinforcement learning (RL) transfers with 80% to 100% real success.
+   - This holds when the simulator models contact and the policy uses force-aware control.
+10. **Pipeline takeaway for the role.** Treat simulation as four things:
+    - (a) a demo multiplier (MimicGen-style)
+    - (b) a robustness amplifier (RialTo/ACDC-style RL or cousin diversity)
+    - (c) an evaluation oracle (SimplerEnv-style with MMRV tracking)
+    - (d) a bridge to generative video data
+
+    Wire each of the four into the same dataset, valuation and evaluation infrastructure.
+    The reason: the model stage then measures the effect of each decision at the collection stage.
+    Examples of such decisions: camera pose, object diversity.
 
 ## 2. Key facts with source URLs
 
+> **Plain words.** The simulators, datasets and papers of the field. Each block gives the key facts and the links.
+
 ### 2.1 Simulators and GPU-parallel frameworks
-- **Isaac Sim 5.0 / Isaac Lab 2.2 (SIGGRAPH, Aug 2025)**: extensions open-sourced on GitHub; NuRec + 3DGUT for 3D Gaussian reconstruction exported to USD; Replicator writer optimized as **Cosmos Transfer** input; MobilityGen; OmniSensor USD schema for RTX sensors; joint-friction actuator model built with Hexagon Robotics and maxon "for simulation-to-real parity"; Isaac Lab 2.2 adds GR00T-Mimic bimanual synthetic motion generation, Fabric integration, and an open policy-evaluation framework with Lightwheel. https://developer.nvidia.com/blog/isaac-sim-and-isaac-lab-are-now-available-for-early-developer-preview/
-- **Isaac Lab paper (arXiv 2511.04831, Nov 2025)**: successor to Isaac Gym/Orbit; GPU-parallel physics, photorealistic rendering, actuator models, multi-frequency sensors, data collection, multi-agent envs; "upcoming integration with the differentiable, GPU-accelerated Newton physics engine". https://arxiv.org/abs/2511.04831 ; https://github.com/isaac-sim/IsaacLab (3.0 beta in 2026)
-- **Omniverse Replicator** SDG tutorials: https://docs.isaacsim.omniverse.nvidia.com/5.1.0/replicator_tutorials/tutorial_replicator_scene_based_sdg.html
-- **MuJoCo MJX / MJWarp / Newton**: MJX = JAX port (autodiff, multi-device); MJWarp = Warp implementation by DeepMind + NVIDIA (single precision, non-deterministic on GPU, no autodiff, batch rendering incl. Gaussian splats, per-world asset randomization); docs recommend MJWarp for >= 2048 worlds, MJX for autodiff, classic C MuJoCo for real-time MPC/teleop; README claims up to 152x (locomotion) / 313x (manipulation) over MJX on an RTX 4090. Newton (NVIDIA + DeepMind + Disney Research) uses MJWarp as a primary solver. https://mujoco.readthedocs.io/en/latest/mjwarp/ ; https://github.com/google-deepmind/mujoco_warp ; https://newton-physics.github.io/newton/
-- **ManiSkill3 (ICLR 2025)**: SAPIEN-based, GPU-parallel simulation + rendering; "up to 30,000+ FPS" RGBD + segmentation on an RTX 4090; cartpole with 128 envs uses 4.4 GB vs 14.1 GB for Isaac Lab; heterogeneous simulation (different objects/articulations per env); 12 task domains; ships SIMPLER real2sim envs and reports 0.9284 correlation on Octo/RT-1-X. https://arxiv.org/abs/2410.00425 ; https://github.com/haosulab/ManiSkill
-- **Genesis**: headline "43M FPS on an RTX 4090" is for a minimal Franka scene; the corrected benchmark by ManiSkill author Stone Tao gives ~0.29M FPS (150x lower) because the original took one action then idled >90% of the time with self-collisions disabled and 1 physics substep; on cube picking Genesis was 3-10x slower than ManiSkill3; with cameras enabled ~10x real time vs ~1,000x for Isaac Lab/ManiSkill3. https://stoneztao.substack.com/p/the-new-hyped-genesis-simulator-is ; GitHub issue: https://github.com/Genesis-Embodied-AI/genesis-world/issues/181
-- **Habitat 3.0** (Meta): simulator for humanoid avatars + robots; Social Rearrangement and Social Navigation tasks; policies collaborating with unseen humanoids/humans. https://arxiv.org/abs/2310.13724
-- **BEHAVIOR-1K / OmniGibson**: 1,000 everyday activities from a human survey, 50 scenes, 9,000+ annotated objects; rigid, deformable and liquid simulation. https://arxiv.org/abs/2403.09227
+
+> **Plain words.** The simulation engines and frameworks. Many of them run many simulations in parallel on a GPU.
+
+#### Isaac Sim 5.0 and Isaac Lab 2.2 (SIGGRAPH, Aug 2025)
+
+| Feature | Fact |
+|---|---|
+| Extensions | Open-sourced on GitHub |
+| NuRec and 3DGUT | 3D Gaussian reconstruction, exported to USD (Universal Scene Description) |
+| Replicator writer | Optimized as Cosmos Transfer input |
+| Also in the release | MobilityGen |
+| Also in the release | OmniSensor USD schema for RTX sensors |
+| Actuator model | Joint-friction model built with Hexagon Robotics and maxon "for simulation-to-real parity" |
+| Isaac Lab 2.2 | Adds GR00T-Mimic bimanual synthetic motion generation |
+| Isaac Lab 2.2 | Adds Fabric integration |
+| Isaac Lab 2.2 | Adds an open policy-evaluation framework with Lightwheel |
+
+**Source.** [NVIDIA developer blog](https://developer.nvidia.com/blog/isaac-sim-and-isaac-lab-are-now-available-for-early-developer-preview/)
+
+#### Isaac Lab paper (Nov 2025)
+
+- The paper is arXiv 2511.04831. Isaac Lab is the successor to Isaac Gym and Orbit.
+- Features: GPU-parallel physics, photorealistic rendering, actuator models, multi-frequency sensors, data collection, multi-agent envs.
+- Plan: "upcoming integration with the differentiable, GPU-accelerated Newton physics engine".
+- The GitHub repository has a 3.0 beta in 2026.
+
+**Source.** [arXiv 2511.04831](https://arxiv.org/abs/2511.04831), [IsaacLab on GitHub](https://github.com/isaac-sim/IsaacLab)
+
+#### Omniverse Replicator
+
+- Replicator has tutorials for synthetic data generation (SDG).
+
+**Source.** [Replicator scene-based SDG tutorial](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/replicator_tutorials/tutorial_replicator_scene_based_sdg.html)
+
+#### MuJoCo MJX, MJWarp and Newton
+
+| Item | Fact |
+|---|---|
+| MJX | JAX port. Autodiff, multi-device. |
+| MJWarp origin | Warp implementation by DeepMind and NVIDIA |
+| MJWarp precision | Single precision |
+| MJWarp determinism | Non-deterministic on GPU |
+| MJWarp autodiff | No autodiff |
+| MJWarp rendering | Batch rendering, including Gaussian splats |
+| MJWarp assets | Per-world asset randomization |
+| Docs advice | MJWarp for at least 2048 worlds |
+| Docs advice | MJX for autodiff |
+| Docs advice | Classic C MuJoCo for real-time model predictive control (MPC) and teleop |
+| README claim | Up to 152x (locomotion) and 313x (manipulation) over MJX on an RTX 4090 |
+| Newton | From NVIDIA, DeepMind and Disney Research. It uses MJWarp as a primary solver. |
+
+**Source.** [MJWarp docs](https://mujoco.readthedocs.io/en/latest/mjwarp/), [mujoco_warp on GitHub](https://github.com/google-deepmind/mujoco_warp), [Newton docs](https://newton-physics.github.io/newton/)
+
+#### ManiSkill3 (ICLR 2025)
+
+| Fact | Value |
+|---|---|
+| Base | SAPIEN-based, GPU-parallel simulation and rendering |
+| Speed | "up to 30,000+ FPS" RGBD and segmentation on an RTX 4090 |
+| Memory | Cartpole with 128 envs uses 4.4 GB, against 14.1 GB for Isaac Lab |
+| Heterogeneous simulation | Different objects and articulations in each env |
+| Task domains | 12 |
+| Real2sim | Ships SIMPLER real2sim envs |
+| Correlation | Reports 0.9284 on Octo/RT-1-X |
+
+**Source.** [arXiv 2410.00425](https://arxiv.org/abs/2410.00425), [ManiSkill on GitHub](https://github.com/haosulab/ManiSkill)
+
+#### Genesis
+
+| Fact | Value |
+|---|---|
+| Headline | "43M FPS on an RTX 4090" |
+| Headline scene | A minimal Franka scene |
+| Corrected benchmark | About 0.29M FPS (150x lower), by ManiSkill author Stone Tao |
+| Why the headline was too high | The original took one action, then idled more than 90% of the time |
+| Why the headline was too high | The original also had self-collisions disabled and 1 physics substep |
+| Cube picking | Genesis was 3 to 10x slower than ManiSkill3 |
+| With cameras enabled | About 10x real time, against about 1,000x for Isaac Lab and ManiSkill3 |
+
+**Source.** [Stone Tao on Substack](https://stoneztao.substack.com/p/the-new-hyped-genesis-simulator-is), [GitHub issue 181](https://github.com/Genesis-Embodied-AI/genesis-world/issues/181)
+
+#### Habitat 3.0 (Meta)
+
+- Habitat 3.0 is a simulator for humanoid avatars and robots.
+- Tasks: Social Rearrangement and Social Navigation.
+- Policies collaborate with unseen humanoids and humans.
+
+**Source.** [arXiv 2310.13724](https://arxiv.org/abs/2310.13724)
+
+#### BEHAVIOR-1K and OmniGibson
+
+- 1,000 everyday activities, taken from a human survey.
+- 50 scenes and 9,000+ annotated objects.
+- Rigid, deformable and liquid simulation.
+
+**Source.** [arXiv 2403.09227](https://arxiv.org/abs/2403.09227)
 
 ### 2.2 Demonstration augmentation and large simulated datasets
-- **MimicGen (CoRL 2023)**: <200 human demos -> 50K+ demos, 18 tasks (method in 3.7); 10 Panda demos -> 1,000 demos for Sawyer/IIWA/UR5e; 200 generated vs 200 human demos give comparable BC performance on Square D0; real coffee task from 100 generated demos. Limitations: needs object poses, rigid objects, variable generation success rate. https://arxiv.org/abs/2310.17596 ; https://mimicgen.github.io/
-- **DexMimicGen (ICRA 2025)**: 60 source demos -> 21K across 9 tasks and 3 embodiments (dual Panda + grippers, dual Panda + dexterous hands, Fourier GR-1); parallel / coordination / sequential subtask types; gains >70 points on average; real can sorting 0% (4 source demos) -> 90% (40 generated) on a GR-1 with Inspire hands. https://arxiv.org/abs/2410.24185 ; https://dexmimicgen.github.io/
-- **RoboCasa (RSS 2024)**: 120 kitchen scenes, 2,509 objects / 153 categories (mostly text-to-3D), 100 tasks (25 atomic + 75 LLM-guided composite), 100K+ trajectories (1,250 human + MimicGen-generated); scaling and real co-training numbers in section 4; composite tasks 0-12%. https://arxiv.org/abs/2406.02523 ; https://robocasa.ai/ . **RoboCasa365 (Feb 2026)**: 365 tasks, 2,500+ scenes, 2,200+ hours of demos. https://arxiv.org/abs/2603.04356
-- **Sim-and-Real Co-Training (2025)**: 50 real demos/task (Panda) or 20 (GR-1) plus 10K MimicGen / 1K DexMimicGen demos per task from "task-aware digital cousins" built in RoboCasa; +38% average real success; best ratio ~99% sim; camera alignment and sim volume matter, photorealism does not (numbers in section 4). https://arxiv.org/abs/2503.24361
-- **NVIDIA GR00T blueprint (GTC, Mar 2025)**: 780,000 synthetic trajectories ("6,500 hours, or nine continuous months, of human demonstration data") generated in 11 hours; combining synthetic + real improved GR00T N1 by 40% vs real only. https://nvidianews.nvidia.com/news/nvidia-isaac-gr00t-n1-open-humanoid-robot-foundation-model-simulation-frameworks
 
-### 2.3 Procedural / generative task and scene generation
-- **RoboGen (ICML 2024)**: propose-generate-learn cycle; LLM proposes tasks, populates scenes from asset databases, decomposes into subtasks and picks RL / motion planning / trajectory optimization per subtask; simulation only, no real-robot deployment. https://arxiv.org/abs/2311.01455
-- **GenSim (ICLR 2024)**: ~10 seed tasks -> 100+ LLM-written Ravens/CLIPort tasks; goal-directed and exploratory modes; multitask policies pretrained on generated tasks transfer better to unseen long-horizon real tasks (+25% over baselines); pick-and-place only. https://arxiv.org/abs/2310.01361 ; https://gen-sim.github.io/
-- **Infinigen Indoors (CVPR 2024)**: Blender procedural indoor assets + constraint DSL and solver for layout; export to Omniverse/Unreal. https://arxiv.org/abs/2406.11824 . **Infinigen-Sim (2025)**: procedural generators for 12 articulated categories with physical properties exported to robotics simulators; used for segmentation, RL generalization and sim-to-real IL. https://arxiv.org/abs/2505.10755
-- **URDFormer / Real2Code**: image -> URDF prediction (transformer trained on synthetic image-URDF pairs; single-view, coarse articulation parameters) vs LLM code generation for articulated objects. https://arxiv.org/abs/2405.11656 ; https://arxiv.org/abs/2406.08474
+> **Plain words.** Methods that turn a few human demos into many, and the datasets that result.
+
+#### MimicGen (CoRL 2023)
+
+| Fact | Value |
+|---|---|
+| Scale | Fewer than 200 human demos became 50K+ demos on 18 tasks |
+| Method | See [section 3.7](#37-demo-augmentation-with-mimicgen-se3-retargeting) |
+| Other robots | 10 Panda demos became 1,000 demos for Sawyer, IIWA and UR5e |
+| Quality | 200 generated and 200 human demos give comparable BC performance on Square D0 |
+| Real robot | A real coffee task from 100 generated demos |
+
+**Limit.** MimicGen needs object poses. It handles rigid objects only. The generation success rate varies.
+
+**Source.** [arXiv 2310.17596](https://arxiv.org/abs/2310.17596), [MimicGen project page](https://mimicgen.github.io/)
+
+#### DexMimicGen (ICRA 2025)
+
+| Fact | Value |
+|---|---|
+| Scale | 60 source demos became 21K demos on 9 tasks and 3 embodiments |
+| Embodiments | Dual Panda with grippers, dual Panda with dexterous hands, Fourier GR-1 |
+| Subtask types | Parallel, coordination, sequential |
+| Gains | More than 70 points on average |
+| Real can sorting | 0% (4 source demos) to 90% (40 generated demos) on a GR-1 with Inspire hands |
+
+**Source.** [arXiv 2410.24185](https://arxiv.org/abs/2410.24185), [DexMimicGen project page](https://dexmimicgen.github.io/)
+
+#### RoboCasa (RSS 2024)
+
+| Fact | Value |
+|---|---|
+| Scenes | 120 kitchen scenes |
+| Objects | 2,509 objects in 153 categories (mostly text-to-3D) |
+| Tasks | 100 tasks: 25 atomic and 75 composite tasks guided by a large language model (LLM) |
+| Trajectories | 100K+ trajectories (1,250 human + MimicGen-generated) |
+| Numbers | Scaling and real co-training numbers are in [section 4](#4-numbers-worth-remembering) |
+| Composite tasks | 0% to 12% success |
+
+**Source.** [arXiv 2406.02523](https://arxiv.org/abs/2406.02523), [robocasa.ai](https://robocasa.ai/)
+
+#### RoboCasa365 (Feb 2026)
+
+- 365 tasks, 2,500+ scenes, 2,200+ hours of demos.
+
+**Source.** [arXiv 2603.04356](https://arxiv.org/abs/2603.04356)
+
+#### Sim-and-Real Co-Training (2025)
+
+| Fact | Value |
+|---|---|
+| Real demos | 50 for each task (Panda) or 20 (GR-1) |
+| Sim demos | 10K MimicGen / 1K DexMimicGen demos for each task |
+| Sim data source | "task-aware digital cousins" built in RoboCasa |
+| Gain | +38% average real success |
+| Best ratio | About 99% sim |
+| What matters | Camera alignment and sim volume |
+| What does not matter | Photorealism |
+
+The numbers are in [section 4](#4-numbers-worth-remembering).
+
+**Source.** [arXiv 2503.24361](https://arxiv.org/abs/2503.24361)
+
+#### NVIDIA GR00T blueprint (GTC, Mar 2025)
+
+- 780,000 synthetic trajectories ("6,500 hours, or nine continuous months, of human demonstration data").
+- NVIDIA generated them in 11 hours.
+- Combining synthetic and real data improved GR00T N1 by 40% against real data only.
+
+**Source.** [NVIDIA newsroom](https://nvidianews.nvidia.com/news/nvidia-isaac-gr00t-n1-open-humanoid-robot-foundation-model-simulation-frameworks)
+
+### 2.3 Procedural and generative task and scene generation
+
+> **Plain words.** Programs and language models that build new tasks, scenes and objects for the simulator.
+
+#### RoboGen (ICML 2024)
+
+- It runs a propose-generate-learn cycle.
+- An LLM proposes tasks and populates scenes from asset databases.
+- The LLM decomposes each task into subtasks. It picks RL, motion planning or trajectory optimization for each subtask.
+- It is simulation only. There is no real-robot deployment.
+
+**Source.** [arXiv 2311.01455](https://arxiv.org/abs/2311.01455)
+
+#### GenSim (ICLR 2024)
+
+- About 10 seed tasks became 100+ LLM-written Ravens/CLIPort tasks.
+- Modes: goal-directed and exploratory.
+- Multitask policies pretrained on generated tasks transfer better to unseen long-horizon real tasks (+25% over baselines).
+- Limit: pick-and-place only.
+
+**Source.** [arXiv 2310.01361](https://arxiv.org/abs/2310.01361), [GenSim project page](https://gen-sim.github.io/)
+
+#### Infinigen Indoors (CVPR 2024)
+
+- Blender procedural indoor assets.
+- A constraint domain-specific language (DSL) and a solver for the layout.
+- Export to Omniverse and Unreal.
+
+**Source.** [arXiv 2406.11824](https://arxiv.org/abs/2406.11824)
+
+#### Infinigen-Sim (2025)
+
+- Procedural generators for 12 articulated categories.
+- The assets carry physical properties and export to robotics simulators.
+- Uses: segmentation, RL generalization and sim-to-real imitation learning (IL).
+
+**Source.** [arXiv 2505.10755](https://arxiv.org/abs/2505.10755)
+
+#### URDFormer and Real2Code
+
+- One approach predicts a URDF (Unified Robot Description Format) file from an image.
+  - It uses a transformer with synthetic image-URDF pairs as training data.
+  - It works from a single view and gives coarse articulation parameters.
+- The other approach uses LLM code generation for articulated objects.
+
+**Source.** [URDFormer, arXiv 2405.11656](https://arxiv.org/abs/2405.11656), [Real2Code, arXiv 2406.08474](https://arxiv.org/abs/2406.08474)
 
 ### 2.4 Domain randomization, ADR, system identification
-- **Tobin et al. 2017**: object detector trained only on randomized non-realistic renders localizes to ~1.5 cm on the real robot. https://arxiv.org/abs/1703.06907
-- **Peng et al. 2018**: dynamics randomization, Fetch arm pushing a puck, policies transfer without real training. https://arxiv.org/abs/1710.06537
-- **OpenAI Rubik's cube / ADR (2019)**: 20% full-scramble / 60% half-scramble real success vs 0% for manual DR; ~13,000 simulated years; robust to rubber glove, tied fingers, blanket and pokes without training on them; recurrent policy shows emergent meta-learning. https://arxiv.org/abs/1910.07113 (HTML: https://ar5iv.labs.arxiv.org/html/1910.07113)
-- **Learning to walk in minutes (Rudin et al., CoRL 2021)**: thousands of ANYmal instances on one GPU; flat terrain policy in <4 min, uneven terrain in ~20 min. https://proceedings.mlr.press/v164/rudin22a.html
-- **RMA (2021)**: base policy + adaptation module regressing a latent from proprioceptive history; secondary sources cite 73.5% success vs 76.2% for the privileged expert and 52.1% without adaptation (verify in paper). https://arxiv.org/abs/2107.04034
-- **Reality gap survey (Annual Reviews 2026, arXiv 2510.20808)**: taxonomy of gap sources (dynamics, perception/sensing, actuation/control, system design), "reduce the gap" vs "overcome the gap" solutions, SRCC / offline replay error metrics, practitioner recipe and pitfalls. https://arxiv.org/abs/2510.20808
 
-### 2.5 Real-to-sim (digital twins, cousins, Gaussian splatting)
-- **RialTo (2024)**: Isaac Sim twin from Polycam/ARCode/NeRFStudio scans; GUI for separating objects and adding joints (~14 min 40 s active work in the user study); 15 real demos/task; inverse distillation; PPO privileged teacher -> point-cloud student; 8 tasks (dish rack, book shelf, mug shelf, drawer, cabinet, toaster, cup-to-trash, sink-to-rack); BC 0-40% vs RialTo 75-91% under perturbations; ~2 GPU-days per task; rigid/articulated, quasi-static only. https://arxiv.org/abs/2403.03949 ; https://real-to-sim-to-real.github.io/RialTo/
-- **ACDC (CoRL 2024)**: see summary; 10,000 programmatic sim demos; cousin policies degrade gracefully with DINOv2 distance to the real cabinet while twin policies collapse. https://arxiv.org/abs/2410.07408 ; https://digital-cousins.github.io/
-- **SplatSim (2024)**: Gaussian splats as rendering primitive on top of a physics sim; zero-shot real success 86.25% average vs 97.5% for policies trained on real data. https://arxiv.org/abs/2409.10161 ; related: RL-GSBridge https://arxiv.org/abs/2409.20291 ; soft-body real-to-sim evaluation with splats https://arxiv.org/abs/2511.04665
+> **Plain words.** Papers that make a policy survive the gap by varying the simulator, and papers that measure the gap.
+
+#### Tobin et al. (2017)
+
+- An object detector trained only on randomized non-realistic renders localizes to about 1.5 cm on the real robot.
+
+**Source.** [arXiv 1703.06907](https://arxiv.org/abs/1703.06907)
+
+#### Peng et al. (2018)
+
+- Dynamics randomization. A Fetch arm pushes a puck.
+- The policies transfer without real training.
+
+**Source.** [arXiv 1710.06537](https://arxiv.org/abs/1710.06537)
+
+#### OpenAI Rubik's cube and ADR (2019)
+
+| Fact | Value |
+|---|---|
+| Real success | 20% full-scramble and 60% half-scramble, against 0% for manual DR |
+| Training | About 13,000 simulated years |
+| Robustness | Robust to a rubber glove, tied fingers, a blanket and pokes, without training on them |
+| Policy | A recurrent policy shows emergent meta-learning |
+
+**Source.** [arXiv 1910.07113](https://arxiv.org/abs/1910.07113), [HTML version on ar5iv](https://ar5iv.labs.arxiv.org/html/1910.07113)
+
+#### Learning to walk in minutes (Rudin et al., CoRL 2021)
+
+- Thousands of ANYmal instances run on one GPU.
+- A flat-terrain policy takes less than 4 min. An uneven-terrain policy takes about 20 min.
+
+**Source.** [PMLR v164](https://proceedings.mlr.press/v164/rudin22a.html)
+
+#### RMA (2021)
+
+- RMA uses a base policy and an adaptation module. The module regresses a latent from the proprioceptive history.
+- Secondary sources cite 73.5% success. The privileged expert has 76.2%. The policy without adaptation has 52.1%. (verify in paper)
+
+**Source.** [arXiv 2107.04034](https://arxiv.org/abs/2107.04034)
+
+#### Reality gap survey (Annual Reviews 2026)
+
+- The survey is arXiv 2510.20808.
+- Taxonomy of gap sources: dynamics, perception and sensing, actuation and control, system design.
+- Two kinds of solution: "reduce the gap" and "overcome the gap".
+- Metrics: SRCC and offline replay error.
+- It gives a practitioner recipe and pitfalls.
+
+**Source.** [arXiv 2510.20808](https://arxiv.org/abs/2510.20808)
+
+### 2.5 Real-to-sim: digital twins, cousins, Gaussian splatting
+
+> **Plain words.** Methods that turn a real scene into a simulated one.
+
+#### RialTo (2024)
+
+| Fact | Value |
+|---|---|
+| Twin source | Isaac Sim twin from Polycam, ARCode or NeRFStudio scans |
+| GUI | Separates objects and adds joints. About 14 min 40 s of active work in the user study. |
+| Real demos | 15 for each task |
+| Method | Inverse distillation. A PPO privileged teacher, then a point-cloud student. |
+| Tasks | 8: dish rack, book shelf, mug shelf, drawer, cabinet, toaster, cup-to-trash, sink-to-rack |
+| Results | BC 0% to 40%, against RialTo 75% to 91% under perturbations |
+| Cost | About 2 GPU-days for each task |
+| Limit | Rigid and articulated objects only. Quasi-static only. |
+
+**Source.** [arXiv 2403.03949](https://arxiv.org/abs/2403.03949), [RialTo project page](https://real-to-sim-to-real.github.io/RialTo/)
+
+#### ACDC (CoRL 2024)
+
+- See the summary in [section 1](#1-executive-summary).
+- 10,000 programmatic sim demos.
+- Cousin policies degrade gracefully with the DINOv2 distance to the real cabinet. Twin policies collapse.
+
+**Source.** [arXiv 2410.07408](https://arxiv.org/abs/2410.07408), [digital-cousins project page](https://digital-cousins.github.io/)
+
+#### SplatSim (2024)
+
+- Gaussian splats serve as the rendering primitive on top of a physics simulator.
+- Zero-shot real success: 86.25% on average. Policies trained on real data reach 97.5%.
+- Related work: RL-GSBridge, and soft-body real-to-sim evaluation with splats.
+
+**Source.** [SplatSim, arXiv 2409.10161](https://arxiv.org/abs/2409.10161), [RL-GSBridge, arXiv 2409.20291](https://arxiv.org/abs/2409.20291), [soft-body evaluation, arXiv 2511.04665](https://arxiv.org/abs/2511.04665)
 
 ### 2.6 Sim-based evaluation
-- **SimplerEnv / SIMPLER (CoRL 2024)**: >1,500 paired sim/real evaluations on Google Robot + WidowX/Bridge with RT-1 (three checkpoints), RT-1-X, RT-2-X, Octo-Base/Small; visual matching (green-screen real background, texture baking, averaged arm colors) plus PD system identification (simulated annealing, 3 rounds) against real trajectories; per-task MMRV/Pearson: pick coke can 0.031/0.976, move near 0.111/0.855, open/close drawer 0.027/0.942; correctly predicted that Octo-Base is more texture-sensitive than RT-1-X; limitations: rigid objects, fixed cameras, no shadows, manual asset curation. https://arxiv.org/abs/2405.05941 ; https://simpler-env.github.io/ ; https://github.com/simpler-env/SimplerEnv
-- Related 2025 real-to-sim evaluation: REALM benchmark https://arxiv.org/abs/2512.19562 ; AutoEval (autonomous real-world evaluation) https://arxiv.org/abs/2503.24278
 
-### 2.7 Generative world/video models as data
-- **Cosmos WFM platform (Jan 2025)**: curation pipeline, tokenizers, diffusion WFMs (7B, 14B), autoregressive WFMs (4B, 12B), guardrails; 20M hours of video -> 100M clips; open weights. https://arxiv.org/abs/2501.03575 . **Cosmos Predict / Transfer / Reason (Mar 2025)**: Transfer maps segmentation/depth/lidar/pose/edge conditioning to photoreal video (sim-to-photoreal SDG); adopters listed include 1X, Agility, Figure, Skild AI, Waabi. https://nvidianews.nvidia.com/news/nvidia-announces-major-release-of-cosmos-world-foundation-models-and-physical-ai-data-tools
-- **DreamGen / GR00T-Dreams (May 2025)**: 22 new verbs in 10 new environments from single-task, single-environment teleop data; DreamGen Bench instruction-following / physics alignment 77.1% / 55.3% (RoboCasa) and 72.3% / 64.9% (GR1) for fine-tuned WAN 2.1. https://arxiv.org/abs/2505.12705 ; https://research.nvidia.com/labs/gear/dreamgen ; https://github.com/nvidia/gr00t-dreams ; N1 -> N1.5 in 36 h: https://www.therobotreport.com/nvidia-cloud-robot-computing-platforms-physical-ai-humanoid-development/
-- **UniSim (ICLR 2024)**: action/text-conditioned video diffusion trained on internet video + robotics + navigation data; VLM planner and low-level policy trained purely in the learned simulator transfer zero-shot to a real robot; limitations: hallucination and compute. https://arxiv.org/abs/2310.06114
-- **RoboDreamer**: compositional video world model factorized by language primitives for unseen object/action combinations. https://arxiv.org/abs/2404.12377 (verify ID). **Genie 3 (Aug 2025)**: real-time interactive worlds at 24 fps, 720p, consistency over minutes; SIMA 2 trained inside Genie worlds (Nov 2025). https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/
+> **Plain words.** Using the simulator to predict how policies do in the real world.
+
+#### SimplerEnv and SIMPLER (CoRL 2024)
+
+| Fact | Value |
+|---|---|
+| Scale | More than 1,500 paired sim and real evaluations |
+| Setups | Google Robot and WidowX/Bridge |
+| Policies | RT-1 (three checkpoints), RT-1-X, RT-2-X, Octo-Base, Octo-Small |
+| Visual matching | Green-screen real background, texture baking, averaged arm colors |
+| System identification | PD system identification (simulated annealing, 3 rounds) against real trajectories |
+| MMRV and Pearson, pick coke can | 0.031 and 0.976 |
+| MMRV and Pearson, move near | 0.111 and 0.855 |
+| MMRV and Pearson, open/close drawer | 0.027 and 0.942 |
+| Correct prediction | Octo-Base is more texture-sensitive than RT-1-X |
+
+**Limit.** The limitations: rigid objects, fixed cameras, no shadows, manual asset curation.
+
+**Source.** [arXiv 2405.05941](https://arxiv.org/abs/2405.05941), [SimplerEnv project page](https://simpler-env.github.io/), [SimplerEnv on GitHub](https://github.com/simpler-env/SimplerEnv)
+
+#### Related 2025 real-to-sim evaluation
+
+- REALM benchmark: [arXiv 2512.19562](https://arxiv.org/abs/2512.19562).
+- AutoEval (autonomous real-world evaluation): [arXiv 2503.24278](https://arxiv.org/abs/2503.24278).
+
+### 2.7 Generative world and video models as data
+
+> **Plain words.** Video generators that make new robot experience.
+
+#### Cosmos WFM platform (Jan 2025)
+
+- Parts: curation pipeline, tokenizers, guardrails.
+- Diffusion world foundation models (WFMs): 7B and 14B. Autoregressive WFMs: 4B and 12B.
+- Data: 20M hours of video became 100M clips.
+- The weights are open.
+
+**Source.** [arXiv 2501.03575](https://arxiv.org/abs/2501.03575)
+
+#### Cosmos Predict, Transfer and Reason (Mar 2025)
+
+- Transfer maps segmentation, depth, lidar, pose and edge conditioning to photoreal video (sim-to-photoreal SDG).
+- Listed adopters include 1X, Agility, Figure, Skild AI, Waabi.
+
+**Source.** [NVIDIA newsroom](https://nvidianews.nvidia.com/news/nvidia-announces-major-release-of-cosmos-world-foundation-models-and-physical-ai-data-tools)
+
+#### DreamGen and GR00T-Dreams (May 2025)
+
+| Fact | Value |
+|---|---|
+| Result | 22 new verbs in 10 new environments, from single-task, single-environment teleop data |
+| DreamGen Bench, RoboCasa | Instruction following 77.1%, physics alignment 55.3% |
+| DreamGen Bench, GR1 | Instruction following 72.3%, physics alignment 64.9% |
+| Model of the bench scores | Fine-tuned WAN 2.1 |
+| N1 to N1.5 | 36 h |
+
+**Source.** [arXiv 2505.12705](https://arxiv.org/abs/2505.12705), [NVIDIA DreamGen page](https://research.nvidia.com/labs/gear/dreamgen), [gr00t-dreams on GitHub](https://github.com/nvidia/gr00t-dreams), [The Robot Report](https://www.therobotreport.com/nvidia-cloud-robot-computing-platforms-physical-ai-humanoid-development/)
+
+#### UniSim (ICLR 2024)
+
+- An action-conditioned and text-conditioned video diffusion model.
+- Training data: internet video, robotics data and navigation data.
+- A vision-language model (VLM) planner and a low-level policy train purely in the learned simulator. They transfer zero-shot to a real robot.
+- Limitations: hallucination and compute.
+
+**Source.** [arXiv 2310.06114](https://arxiv.org/abs/2310.06114)
+
+#### RoboDreamer
+
+- A compositional video world model, factorized by language primitives.
+- It targets unseen object and action combinations.
+- The arXiv ID needs a check (verify ID).
+
+**Source.** [arXiv 2404.12377](https://arxiv.org/abs/2404.12377)
+
+#### Genie 3 (Aug 2025)
+
+- Real-time interactive worlds at 24 fps and 720p, with consistency over minutes.
+- SIMA 2 trained inside Genie worlds (Nov 2025).
+
+**Source.** [DeepMind blog](https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/)
 
 ### 2.8 Visual data augmentation with generative models
-- **ROSIE (2023)**: OWL-ViT open-vocabulary masks + Imagen Editor inpainting of new objects/backgrounds/distractors into RT-1 episodes, actions unchanged; policies solve unseen tasks and are more robust to distractors. https://arxiv.org/abs/2302.11550
-- **GenAug (2023)**: RGBD augmentation (distractors, textures, object classes, table/background) preserving depth so labels stay valid; 10 demos; +40% generalization; Fetch drawer closing 60% vs 1% on 100 unseen backgrounds. https://arxiv.org/abs/2302.06671 ; https://genaug.github.io/
-- **CACTI (2022)**: 4-stage collect / augment / represent / imitate framework; one policy for 10 real kitchen tasks; 18 sim tasks x 100 layouts. https://arxiv.org/abs/2212.05711
 
-### 2.9 Contact-rich assembly sim-to-real (most relevant to precision assembly)
-- **IndustReal (RSS 2023)**: RL in Isaac Gym with simulation-aware policy updates, signed-distance-field rewards and sampling-based curricula; end-to-end detect-grasp-transport-insert on real hardware without adaptation (numbers in section 4). https://arxiv.org/abs/2305.17110 ; AutoMate/IndustReal in Isaac Lab: https://developer.nvidia.com/blog/bridging-the-sim-to-real-gap-for-industrial-robotic-assembly-applications-using-nvidia-isaac-lab/
-- **TRANSIC (CoRL 2024)**: sim policy + human online correction -> residual policy; FurnitureBench square table split into Stabilize / Reach-and-Grasp / Insert / Screw. https://arxiv.org/abs/2405.10315
-- **Direction Matters (2026)**: force direction as a dynamics-invariant feature because simulated force magnitudes are unreliable. https://arxiv.org/abs/2602.14174
+> **Plain words.** Edit the pictures of existing demos so that one demo looks like many.
 
----
+#### ROSIE (2023)
+
+- OWL-ViT gives open-vocabulary masks.
+- Imagen Editor inpaints new objects, backgrounds and distractors into RT-1 episodes. The actions stay unchanged.
+- The policies solve unseen tasks. They are more robust to distractors.
+
+**Source.** [arXiv 2302.11550](https://arxiv.org/abs/2302.11550)
+
+#### GenAug (2023)
+
+- RGBD augmentation: distractors, textures, object classes, table and background.
+- It preserves depth, so the labels stay valid.
+- It uses 10 demos and gives +40% generalization.
+- Fetch drawer closing: 60%, against 1% on 100 unseen backgrounds.
+
+**Source.** [arXiv 2302.06671](https://arxiv.org/abs/2302.06671), [GenAug project page](https://genaug.github.io/)
+
+#### CACTI (2022)
+
+- A 4-stage framework: collect, augment, represent, imitate.
+- One policy for 10 real kitchen tasks.
+- 18 sim tasks times 100 layouts.
+
+**Source.** [arXiv 2212.05711](https://arxiv.org/abs/2212.05711)
+
+### 2.9 Contact-rich assembly sim-to-real
+
+> **Plain words.** Work that moves assembly skills with much contact, such as insertion, from simulation to real robots.
+
+This group is the most relevant to precision assembly.
+
+#### IndustReal (RSS 2023)
+
+- RL in Isaac Gym with simulation-aware policy updates, signed-distance-field (SDF) rewards and sampling-based curricula.
+- The robot detects, grasps, transports and inserts end to end on real hardware, without adaptation.
+- The numbers are in [section 4](#4-numbers-worth-remembering).
+- AutoMate and IndustReal also exist in Isaac Lab.
+
+**Source.** [arXiv 2305.17110](https://arxiv.org/abs/2305.17110), [NVIDIA blog on assembly in Isaac Lab](https://developer.nvidia.com/blog/bridging-the-sim-to-real-gap-for-industrial-robotic-assembly-applications-using-nvidia-isaac-lab/)
+
+#### TRANSIC (CoRL 2024)
+
+- A sim policy plus human online correction gives a residual policy.
+- The task is the FurnitureBench square table. It has four phases: Stabilize, Reach-and-Grasp, Insert, Screw.
+
+**Source.** [arXiv 2405.10315](https://arxiv.org/abs/2405.10315)
+
+#### Direction Matters (2026)
+
+- Force direction serves as a dynamics-invariant feature. The reason: simulated force magnitudes are unreliable.
+
+**Source.** [arXiv 2602.14174](https://arxiv.org/abs/2602.14174)
 
 ## 3. Concepts explained
 
+> **Plain words.** The ideas behind the facts of section 2, one idea for each subsection.
+
 ### 3.1 The reality gap, formally
-Write the real and simulated MDPs as `M_real = (S, A, P_real, O_real, r)` and `M_sim(e) = (S, A, P_sim(.|e), O_sim(.|e), r)` with `e` the simulator parameters (mass, friction, gains, delays, textures, lighting). Following the L21 deck: **parametric mismatch** means `P_sim(.|e*) ~ P_real` for some `e*` you do not know; **non-parametric mismatch** means no `e` makes them equal (unmodeled aerodynamics, cable drag, deformables, backlash). The 2026 survey defines a dynamics gap `G_dyn = E[ D(P_real(.|s,a) || P_sim(.|s,a)) ]`, a perception gap `G_perc` over observation models, and the **performance gap** `G_perf = | J_sim(pi) - J_real(pi) |`. Practically you want low `G_perf` and, for evaluation, high correlation of `J_sim` and `J_real` across policies.
+
+**Source.** The L21 deck ([lecture L21 digest](lecture_L21_sim2real.md)) and the 2026 reality-gap survey.
+
+> **Plain words.** The simulator is a copy of the world with errors. The reality gap measures how large the errors are.
+
+**Rule.** Write the real and the simulated Markov decision process (MDP) like this:
+
+```math
+\begin{aligned}
+M_{\text{real}} &= (S, A, P_{\text{real}}, O_{\text{real}}, r)
+\\ M_{\text{sim}}(e) &= (S, A, P_{\text{sim}}(\cdot \mid e), O_{\text{sim}}(\cdot \mid e), r)
+\end{aligned}
+```
+
+| Symbol | Meaning |
+|---|---|
+| $`e`$ | The simulator parameters: mass, friction, gains, delays, textures, lighting. |
+| $`P`$ | The transition model. |
+| $`O`$ | The observation model. |
+
+Following the L21 deck, there are two kinds of mismatch:
+
+| Mismatch | Meaning | Examples |
+|---|---|---|
+| **Parametric** | $`P_{\text{sim}}(\cdot \mid e^*) \approx P_{\text{real}}`$ holds for some $`e^*`$ that you do not know. | |
+| **Non-parametric** | No $`e`$ makes the two models equal. | Unmodeled aerodynamics, cable drag, deformables, backlash. |
+
+**Gaps in the 2026 survey.** The survey defines three gaps.
+
+- The dynamics gap:
+
+```math
+G_{\text{dyn}} = \mathbb{E}\left[ D\left( P_{\text{real}}(\cdot \mid s, a) \,\Vert\, P_{\text{sim}}(\cdot \mid s, a) \right) \right]
+```
+
+- The perception gap $`G_{\text{perc}}`$, defined over the observation models.
+- The performance gap, defined next.
+
+```math
+G_{\text{perf}} = \lvert J_{\text{sim}}(\pi) - J_{\text{real}}(\pi) \rvert
+```
+
+**Why it matters.** In practice you want a low $`G_{\text{perf}}`$.
+For evaluation, you want a high correlation of $`J_{\text{sim}}`$ and $`J_{\text{real}}`$ across policies.
 
 ### 3.2 Domain randomization (DR) as robust control
-Randomize `e ~ p(e)` and train a single policy without access to `e`:
-```
-theta* = argmax_theta  E_{e ~ p(e)}  E_{tau ~ p(tau | theta, e)} [ sum_t gamma^t r_t ]
-```
-This optimizes the *expected* return over `p(e)` (classical robust control is worst case, `max_theta min_e J`), hence "an approximation of robust control". Rules of thumb from the ABS/H2O tables in L21: friction U(0.2-0.4, 1.1), link mass x U(0.7, 1.3), P/D gains x U(0.75, 1.25), control delay U(20, 60) ms, torque noise, pushes every few seconds; per-episode sampling for physical parameters, per-step for observation noise. Cost: the wider `p(e)`, the more conservative the policy (CAJun cites "little domain randomization" as an advantage of hierarchical control).
 
-**DR vs data augmentation** (L21 slide 26): augmentation perturbs a fixed labeled dataset `(o, y) -> (T(o), y)` and regularizes a supervised model; DR perturbs the *generating process* (the MDP), so rewards and trajectories change with `e`. ROSIE/GenAug/CACTI are augmentation (actions unchanged, physics unchanged); MimicGen is neither: it *re-executes* transformed trajectories in the simulator and filters by success, so physics is respected.
+> **Plain words.** Train in many slightly different simulators. The policy then copes with the real one.
+
+**Idea.** Randomize $`e \sim p(e)`$. Train one policy without access to $`e`$.
+
+```math
+\theta^* = \arg\max_\theta \; \mathbb{E}_{e \sim p(e)} \, \mathbb{E}_{\tau \sim p(\tau \mid \theta, e)} \left[ \sum_t \gamma^t r_t \right]
+```
+
+**Why it is robust control.** The rule optimizes the expected return over $`p(e)`$.
+Classical robust control is worst case: $`\max_\theta \min_e J`$.
+Hence DR is "an approximation of robust control".
+
+**Numbers.** Rules of thumb from the ABS/H2O tables in L21:
+
+| Item | Setting |
+|---|---|
+| Friction | $`U(0.2\text{-}0.4, 1.1)`$ |
+| Link mass | $`\times U(0.7, 1.3)`$ |
+| P/D gains | $`\times U(0.75, 1.25)`$ |
+| Control delay | $`U(20, 60)`$ ms |
+| Torque noise | No range given |
+| Pushes | Every few seconds |
+| Sampling | Per episode for physical parameters, per step for observation noise |
+
+**Limit.** The wider $`p(e)`$ is, the more conservative the policy becomes.
+CAJun cites "little domain randomization" as an advantage of hierarchical control.
+
+**DR versus data augmentation** (L21 slide 26).
+
+| Property | Data augmentation | Domain randomization |
+|---|---|---|
+| What it perturbs | A fixed labeled dataset: $`(o, y) \to (T(o), y)`$ | The generating process, which is the MDP |
+| Effect | It regularizes a supervised model. | Rewards and trajectories change with $`e`$. |
+
+- ROSIE, GenAug and CACTI are augmentation. The actions stay the same. The physics stays the same.
+- MimicGen is neither of the two. It re-executes transformed trajectories in the simulator and filters them by success.
+- So MimicGen respects the physics.
 
 ### 3.3 Automatic domain randomization (ADR)
-ADR (OpenAI 2019) maintains a factorized uniform distribution with per-parameter bounds `phi_i^L <= lambda_i <= phi_i^H`, `i = 1..d`. Training loop:
-1. With probability `p_b`, pick a dimension `i` and clamp `lambda_i` to one boundary (`phi_i^L` or `phi_i^H`); otherwise sample all `lambda ~ U(phi^L, phi^H)`.
-2. Store the episode's performance in the buffer `D_i^{L or H}`.
-3. When a buffer reaches size `m`, compute mean performance `p_bar`: if `p_bar >= t_H`, push that boundary outward by `Delta` (harder); if `p_bar <= t_L`, pull it inward by `Delta`.
-4. Track difficulty by the **ADR entropy** `H(phi) = (1/d) * sum_i log(phi_i^H - phi_i^L)` in nats per dimension.
-Randomized groups: simulator physics (friction, gravity, mass, damping), custom physics (actuator latency, backlash), observation noise (correlated and uncorrelated), vision (lighting, materials, camera pose). Why it beat manual DR: the range only grows where the policy can already cope, so training never stalls on an impossible distribution, and the final range is far wider than a human would dare to set (manual DR: 0% real full-scramble success vs 20% for ADR). Emergent meta-learning: the LSTM hidden state adapts online, so the policy identifies the current `e` implicitly, which is the "learning to adapt" idea below without an explicit encoder.
+
+**Source.** OpenAI, 2019.
+
+> **Plain words.** Start with a narrow range of simulator settings. Widen a range only when the policy already copes with its edge.
+
+**Idea.** ADR keeps a factorized uniform distribution with a bound pair for each parameter:
+
+```math
+\phi_i^L \le \lambda_i \le \phi_i^H, \quad i = 1, \dots, d
+```
+
+**Steps.** The training loop:
+
+1. With probability $`p_b`$, pick a dimension $`i`$. Clamp $`\lambda_i`$ to one boundary: $`\phi_i^L`$ or $`\phi_i^H`$.
+2. Otherwise, sample all $`\lambda \sim U(\phi^L, \phi^H)`$.
+3. Store the performance of the episode in the buffer $`\mathcal{D}_i^{L \text{ or } H}`$.
+4. When a buffer reaches size $`m`$, compute the mean performance $`\bar{p}`$.
+5. If $`\bar{p} \ge t_H`$, push that boundary outward by $`\Delta`$. This makes training harder.
+6. If $`\bar{p} \le t_L`$, pull that boundary inward by $`\Delta`$.
+7. Track the difficulty with the **ADR entropy**, in nats per dimension.
+
+```math
+H(\phi) = \frac{1}{d} \sum_i \log\left( \phi_i^H - \phi_i^L \right)
+```
+
+**Randomized groups.**
+
+| Group | Parameters |
+|---|---|
+| Simulator physics | Friction, gravity, mass, damping |
+| Custom physics | Actuator latency, backlash |
+| Observation noise | Correlated and uncorrelated |
+| Vision | Lighting, materials, camera pose |
+
+**Why it beat manual DR.**
+
+- The range grows only where the policy can already cope. Training never stalls on an impossible distribution.
+- The final range is far wider than a human would dare to set.
+- Manual DR reached 0% real full-scramble success. ADR reached 20%.
+
+**Emergent meta-learning.** The hidden state of the long short-term memory (LSTM) network adapts online.
+So the policy identifies the current $`e`$ implicitly.
+This is the "learning to adapt" idea of [section 3.4](#34-learning-to-adapt-adaptive-control-and-privileged-teacher-student), without an explicit encoder.
 
 ### 3.4 Learning to adapt (adaptive control) and privileged teacher-student
-Train `pi(x, e)` in sim with the true `e`, then a student `pi_s(x, H_t)` that infers `e` (or a latent `z`) from history `H_t = (o_{t-N}, a_{t-N}, ..., o_{t-1}, a_{t-1})` by imitation. RMA regresses the latent (`z_hat = phi(H_t)`, base policy frozen); Lee et al. 2020 use a TCN over proprioceptive history; DATT estimates a disturbance `d_hat` with L1 adaptive control. RialTo uses the same pattern for manipulation: PPO on a privileged state teacher, distilled into a point-cloud student. Both DR and adaptation can be combined ("robust adaptive control").
+
+> **Plain words.** First train a teacher that sees the hidden simulator settings. Then train a student that guesses them from what it has seen.
+
+**Idea.** Train the teacher $`\pi(x, e)`$ in simulation with the true $`e`$.
+Then train a student $`\pi_s(x, H_t)`$ by imitation.
+The student infers $`e`$ (or a latent $`z`$) from the history $`H_t`$:
+
+```math
+H_t = (o_{t-N}, a_{t-N}, \dots, o_{t-1}, a_{t-1})
+```
+
+**Examples.**
+
+- RMA regresses the latent: $`\hat{z} = \phi(H_t)`$. The base policy stays frozen.
+- Lee et al. 2020 use a temporal convolutional network (TCN) over the proprioceptive history.
+- DATT estimates a disturbance $`\hat{d}`$ with L1 adaptive control.
+- RialTo uses the same pattern for manipulation. PPO trains a teacher on privileged state. A point-cloud student learns from it by distillation.
+
+**Combination.** You can combine DR and adaptation. The result is "robust adaptive control".
 
 ### 3.5 Learning higher-level policies
-When low-level dynamics are the mismatched part, let RL output set-points or residuals for a model-based controller (`pi_m(x, pi_RL(x))`). CAJun: centroidal RL + QP-based MPC for ground reaction forces, 20 min training, little DR. In assembly the analogue is RL/IL over an impedance or admittance controller: the policy commands a target pose and stiffness, the controller closes the force loop at 1 kHz, so contact stiffness mismatch is absorbed by the controller rather than the network.
+
+> **Plain words.** Let the network give set-points. A classical controller then does the fast low-level work.
+
+**Use it when.** The low-level dynamics are the mismatched part.
+
+**Idea.** Let RL output set-points or residuals for a model-based controller: $`\pi_m(x, \pi_{\text{RL}}(x))`$.
+
+**Example.** CAJun uses centroidal RL and MPC based on a quadratic program (QP), for ground reaction forces.
+It needs 20 min of training and little DR.
+
+**Assembly analogue.** RL or IL runs over an impedance or admittance controller.
+
+- The policy commands a target pose and a stiffness.
+- The controller closes the force loop at 1 kHz.
+- So the controller absorbs the contact stiffness mismatch. The network does not.
 
 ### 3.6 System identification
-Minimize the discrepancy between simulated and real rollouts of the *same* action sequence: `e* = argmin_e sum_t || x_real_t - x_sim_t(e) ||^2` (offline replay error). SimplerEnv does this for the arm controller only: it optimizes PD stiffness/damping with `L_sysid = L_transl + L_rot` on demonstration trajectories via simulated annealing (3 rounds). Isaac Sim 5.0 adds a joint-friction actuator model developed with Hexagon/maxon. Sampling-based system ID with active exploration is the 2025 locomotion variant. Pitfall: identifying the *mean* parameter is not enough; identify the *range* and then randomize within it ("DR over estimated parameter distributions").
+
+> **Plain words.** Replay the same actions in the simulator and on the robot. Then tune the simulator until the two paths match.
+
+**Rule.** Minimize the discrepancy between simulated and real rollouts of the *same* action sequence. This is the offline replay error.
+
+```math
+e^* = \arg\min_e \sum_t \lVert x^{\text{real}}_t - x^{\text{sim}}_t(e) \rVert^2
+```
+
+**Example.** SimplerEnv does this for the arm controller only.
+
+- It optimizes the PD stiffness and damping.
+- The loss is $`L_{\text{sysid}} = L_{\text{transl}} + L_{\text{rot}}`$, on demonstration trajectories.
+- The optimizer: simulated annealing, 3 rounds.
+
+**Other facts.**
+
+- Isaac Sim 5.0 adds a joint-friction actuator model, developed with Hexagon and maxon.
+- Sampling-based system ID with active exploration is the 2025 locomotion variant.
+
+**Limit.** The pitfall: identifying the *mean* parameter is not enough.
+Identify the *range*. Then randomize within it ("DR over estimated parameter distributions").
 
 ### 3.7 Demo augmentation with MimicGen (SE(3) retargeting)
-Given a source demo `tau = (tau_1, ..., tau_K)` split into object-centric subtasks, each segment's end-effector poses are expressed relative to the relevant object pose `T_obj^src`. In a new scene with object pose `T_obj^new`, the segment is transformed by `T_obj^new (T_obj^src)^{-1}` (a rigid SE(3) transform), a short interpolation connects the current end-effector pose to the transformed segment start, the controller executes it in sim, and the episode is kept only if the task succeeds. Consequences: object poses must be known (sim or perception), rigid objects only, generation success rate becomes a data-quality knob, and the generated distribution is exactly as diverse as the *initial-state distribution you sample*, which is why RoboCasa/co-training emphasize object and scene diversity. DexMimicGen adds two-arm coordination by applying the same transform to both arms and synchronizing execution in coordination subtasks.
+
+> **Plain words.** Take one recorded demo. Shift each piece of it to fit the new position of the object. Keep only the runs that succeed.
+
+**Idea.** MimicGen moves the pieces of a source demo with a rigid SE(3) transform.
+
+**Steps.** Start from a source demo $`\tau = (\tau_1, \dots, \tau_K)`$.
+
+1. Split the demo into object-centric subtasks.
+2. Express the end-effector poses of each segment relative to the relevant object pose $`T_{\text{obj}}^{\text{src}}`$.
+3. In a new scene with object pose $`T_{\text{obj}}^{\text{new}}`$, transform each segment. The rigid SE(3) transform is below the list.
+4. Add a short interpolation from the current end-effector pose to the start of the transformed segment.
+5. Let the controller execute the segment in sim.
+6. Keep the episode only if the task succeeds.
+
+```math
+T_{\text{obj}}^{\text{new}} \left( T_{\text{obj}}^{\text{src}} \right)^{-1}
+```
+
+**Why it matters.** The consequences:
+
+- You must know the object poses (from sim or from perception).
+- Only rigid objects work.
+- The generation success rate becomes a data-quality knob.
+- The generated distribution is exactly as diverse as the *initial-state distribution you sample*.
+- This is why RoboCasa and the co-training paper emphasize object and scene diversity.
+
+**Extension.** DexMimicGen adds two-arm coordination.
+It applies the same transform to both arms.
+It synchronizes the execution in coordination subtasks.
 
 ### 3.8 Digital twins vs digital cousins
-A twin reproduces one real scene (RialTo: scan + GUI). A cousin preserves geometric and semantic affordances but not the exact instance (ACDC: caption with GPT-4o, segment with GroundedSAM-v2, lift to point clouds with Depth-Anything-v2, match BEHAVIOR-1K assets by CLIP category then DINOv2 similarity, place at centroids, rescale, de-penetrate). Cousins won 90% vs 25% because the policy is trained on a *neighbourhood* of the real scene, i.e. DR in asset space. Twins still matter for evaluation (SimplerEnv) and for RL robustification (RialTo).
+
+> **Plain words.** A twin is a copy of one real scene. A cousin is a similar scene that is not the same.
+
+| Property | Digital twin | Digital cousin |
+|---|---|---|
+| What it is | It reproduces one real scene. | It preserves geometric and semantic affordances, but not the exact instance. |
+| Example | RialTo: scan + GUI | ACDC |
+
+**Steps.** The ACDC pipeline for a cousin:
+
+1. Caption the image with GPT-4o.
+2. Segment it with GroundedSAM-v2.
+3. Lift the segments to point clouds with Depth-Anything-v2.
+4. Match BEHAVIOR-1K assets by CLIP category, then by DINOv2 similarity.
+5. Place the assets at the centroids.
+6. Rescale them.
+7. De-penetrate them.
+
+**Why it matters.** Cousins won 90% vs 25%.
+The reason: the policy trains on a *neighbourhood* of the real scene, i.e. DR in asset space.
+
+**Where twins still matter.** Twins still matter for evaluation (SimplerEnv) and for RL robustification (RialTo).
 
 ### 3.9 Gaussian splatting for real-to-sim rendering
-3DGS represents a scene as anisotropic Gaussians with opacity and spherical-harmonic color, rasterized in real time. SplatSim attaches robot-link and object splats to the physics simulator's poses so RGB renders are photoreal while contacts come from the physics engine; 86.25% zero-shot real success vs 97.5% real-trained. Isaac Sim 5.0 (NuRec/3DGUT) and MJWarp's batch renderer both support splat rendering, which makes "scan the cell once, train RGB policies at scale" feasible. Limits: static lighting baked into splats, no shadows from new objects, deformables need extra machinery (2511.04665 handles soft bodies).
+
+> **Plain words.** Render the scan of a real scene as a cloud of soft blobs. The renders look real, and the physics engine still handles contacts.
+
+**Idea.** 3D Gaussian splatting (3DGS) represents a scene as anisotropic Gaussians.
+The Gaussians have opacity and spherical-harmonic color.
+The renderer rasterizes them in real time.
+
+**Example.** SplatSim attaches robot-link and object splats to the poses of the physics simulator.
+
+- The RGB renders are photoreal.
+- The contacts come from the physics engine.
+- Result: 86.25% zero-shot real success, against 97.5% for a policy trained on real data.
+
+**Why it matters.** Isaac Sim 5.0 (NuRec/3DGUT) and the batch renderer of MJWarp both support splat rendering.
+This makes "scan the cell once, train RGB policies at scale" feasible.
+
+**Limit.**
+
+- The splats bake in static lighting.
+- There are no shadows from new objects.
+- Deformables need extra machinery. The paper 2511.04665 handles soft bodies.
 
 ### 3.10 Sim-based evaluation metrics (SimplerEnv)
-Let `R_i` be real success of policy `i` and `R_{S,i}` its simulated success. A rank violation is a pair whose ordering flips, weighted by the real-world margin:
+
+> **Plain words.** A good simulator puts the policies in the same order as the real world does. MMRV counts how badly it mixes up the order.
+
+**Rule.** Let $`R_i`$ be the real success of policy $`i`$.
+Let $`R_{S,i}`$ be its simulated success.
+A rank violation is a pair whose ordering flips. The real-world margin weights it.
+
+```math
+\begin{aligned}
+\operatorname{RankViolation}(i, j) &= \lvert R_i - R_j \rvert \cdot \mathbf{1}\left[ (R_{S,i} \lt R_{S,j}) \ne (R_i \lt R_j) \right]
+\\ \operatorname{MMRV}(R, R_S) &= \frac{1}{N} \sum_{i=1}^{N} \max_{1 \le j \le N} \operatorname{RankViolation}(i, j)
+\end{aligned}
 ```
-RankViolation(i, j) = |R_i - R_j| * 1[ (R_{S,i} < R_{S,j}) != (R_i < R_j) ]
-MMRV(R, R_S)       = (1/N) * sum_{i=1..N} max_{1<=j<=N} RankViolation(i, j)
-```
-MMRV in [0, 1], lower is better, and it is invariant to a constant sim-real offset (sim can be uniformly harder) while penalizing wrong *decisions*. Pearson `r` measures linear fit but is scale-blind and can be dominated by two extreme policies; report both. SimplerEnv's numbers: visual matching MMRV 0.056 / r 0.924 vs variant aggregation 0.143 / 0.778 (Google Robot average). Design lesson: to *evaluate*, match the real scene as closely as possible; to *train*, randomize. The survey calls the Pearson version SRCC and warns that high sim performance with low SRCC is the dangerous regime.
+
+**Why it matters.**
+
+- MMRV lies in $`[0, 1]`$. Lower is better.
+- MMRV is invariant to a constant sim-real offset. Sim can be uniformly harder.
+- MMRV penalizes wrong *decisions*.
+- Pearson $`r`$ measures the linear fit. It is scale-blind. Two extreme policies can dominate it.
+- Report both.
+
+**Numbers.** SimplerEnv, Google Robot average:
+
+| Method | MMRV | Pearson $`r`$ |
+|---|---|---|
+| Visual matching | 0.056 | 0.924 |
+| Variant aggregation | 0.143 | 0.778 |
+
+**Design lesson.** To *evaluate*, match the real scene as closely as possible.
+To *train*, randomize.
+
+**In the survey.** The survey calls the Pearson version SRCC.
+It warns that high sim performance with low SRCC is the dangerous regime.
 
 ### 3.11 Video world models as data (DreamGen)
-Pipeline: (1) LoRA-fine-tune a video model (WAN 2.1 14B, rank 4) on the target robot's videos; (2) prompt with an initial frame + language to synthesize videos of new tasks/environments; (3) label pseudo-actions with an inverse dynamics model `a_t = IDM(o_t, o_{t+1})` or a latent action model (LAPA); (4) train the visuomotor policy on the neural trajectories (optionally mixed with real). Quality gates: DreamGen Bench scores instruction following and physics alignment with VLM judges; physics alignment (55-65%) is the weak link, so filtering and IDM confidence matter. Scaling is log-linear in neural trajectories (tested to 240K). Cosmos Transfer plays a different role: it makes *simulator* renders photoreal from segmentation/depth conditioning, keeping simulator-exact actions.
+
+> **Plain words.** Teach a video generator what the robot looks like. Ask it for videos of new tasks. Then guess the actions behind each video.
+
+**Steps.** The pipeline:
+
+1. LoRA-fine-tune a video model (WAN 2.1 14B, rank 4) on the videos of the target robot.
+2. Prompt the model with an initial frame and language. It synthesizes videos of new tasks and environments.
+3. Label pseudo-actions with an inverse dynamics model (IDM), $`a_t = \operatorname{IDM}(o_t, o_{t+1})`$, or with a latent action model (LAPA).
+4. Train the visuomotor policy on the neural trajectories. You can mix in real data.
+
+**Quality gates.**
+
+- DreamGen Bench scores instruction following and physics alignment with VLM judges.
+- Physics alignment (55 to 65%) is the weak link.
+- So filtering and IDM confidence matter.
+
+**Numbers.** Scaling is log-linear in the number of neural trajectories (tested to 240K).
+
+**Cosmos Transfer.** It plays a different role.
+It makes *simulator* renders photoreal from segmentation or depth conditioning.
+It keeps the simulator-exact actions.
 
 ### 3.12 Sim-to-real for manipulation vs locomotion
-Locomotion transfers well because proprioception has a small perception gap, contacts are with the ground (simple geometry), and massive parallel RL + DR + terrain curricula are mature (ANYmal in 20 min; ABS/H2O). Manipulation is harder: (a) perception gap on RGB (fix: depth, keypoints, splats, or SimplerEnv-style matching), (b) contact-rich dynamics with unreliable simulated force magnitudes (fix: force-aware control, compliance, force *direction* features, quasi-static regimes), (c) object diversity and articulation (fix: cousins, procedural articulated assets, MimicGen), (d) deformables and liquids remain largely out of reach (RoboCasa, co-training and RialTo all list them as limitations). IndustReal shows tight-tolerance insertion is feasible in Isaac Gym with SDF rewards and curricula.
 
----
+> **Plain words.** Walking transfers well from simulation. Handling objects transfers worse. The causes are vision, contact, the variety of objects and soft materials.
+
+**Why locomotion transfers well.**
+
+- Proprioception has a small perception gap.
+- The contacts are with the ground, which has simple geometry.
+- Massive parallel RL, DR and terrain curricula are mature. Examples: ANYmal in 20 min, ABS/H2O.
+
+**Why manipulation is harder.** The four causes, with the fixes that the note gives:
+
+- (a) Perception gap on RGB. Fix: depth, keypoints, splats, or SimplerEnv-style matching.
+- (b) Contact-rich dynamics with unreliable simulated force magnitudes. Fix: force-aware control, compliance, force *direction* features, quasi-static regimes.
+- (c) Object diversity and articulation. Fix: cousins, procedural articulated assets, MimicGen.
+- (d) Deformables and liquids. They remain largely out of reach. RoboCasa, co-training and RialTo all list them as limitations.
+
+**Example.** IndustReal shows that tight-tolerance insertion is feasible in Isaac Gym with SDF rewards and curricula.
 
 ## 4. Numbers worth remembering
 
-| Item | Number | Source |
-|---|---|---|
-| MimicGen scale | <200 human demos -> 50K+ demos, 18 tasks; 10 Panda demos -> 1K demos on Sawyer/IIWA/UR5e | arXiv 2310.17596 |
-| DexMimicGen scale | 60 source demos -> 21K demos, 9 tasks, 3 embodiments | arXiv 2410.24185 |
-| DexMimicGen gains | Drawer Cleanup 0.7% -> 76.0%; Tray Lift 3.3% -> 88.7%; real can sorting 0% -> 90% | arXiv 2410.24185 |
-| RoboCasa scaling | 28.8% (50 human demos/task) -> 47.6% (3K generated demos/task); real co-training 13.6% -> 24.4% | arXiv 2406.02523 |
-| RoboCasa assets | 120 scenes, 2,509 objects / 153 categories, 100 tasks, 100K+ trajectories | arXiv 2406.02523 |
-| Co-training recipe | +38% avg; 45.3% -> 81.1%; ~99% sim ratio best; camera misalignment -11 to -25 pts; 10K -> 500 sim demos: 67% -> 53% | arXiv 2503.24361 |
-| ACDC | 90% (cousins) vs 25% (twin) zero-shot; 10K sim demos | arXiv 2410.07408 |
-| RialTo | 15 real demos, ~15 min twin build, BC 10-40% -> 91% pose / 77% distractors / 75% disturbances; ~2 GPU-days/task | arXiv 2403.03949 |
-| SplatSim | 86.25% zero-shot vs 97.5% real-trained | arXiv 2409.10161 |
-| SimplerEnv | >1,500 paired evals; VisMatch MMRV 0.056 / r 0.924 vs VarAgg 0.143 / 0.778 | arXiv 2405.05941 |
-| ADR Rubik's cube | 20% full scramble, 60% half; manual DR 0%; ~13,000 sim-years; entropy 0.479 npd for best policy | arXiv 1910.07113 |
-| Tobin 2017 DR | 1.5 cm localization accuracy from random textures only | arXiv 1703.06907 |
-| Rudin 2021 | ANYmal flat-terrain policy <4 min, rough terrain ~20 min on one GPU | CoRL 2021 |
-| Learning to Fly in Seconds (L21) | 1,284 M steps/s, 8,192 envs, ~6,420x Flightmare; policy in 18 s on M1 | L21 slide 17 |
-| DreamGen | 0% -> 43.2% (new behaviors, seen env) / 28.5% (unseen env); 22 verbs, 10 envs; RoboCasa 49.59% -> 57.61%; 54 h on 1,500 L40s for 240K samples | arXiv 2505.12705 |
-| GR00T blueprint | 780K trajectories in 11 h = 6,500 h of human demos; +40% vs real-only | NVIDIA newsroom Mar 2025 |
-| GR00T N1 -> N1.5 | retrained in 36 h vs ~3 months of collection | Robot Report May 2025 |
-| Cosmos | 20M h video -> 100M clips; diffusion 7B/14B, AR 4B/12B | arXiv 2501.03575 |
-| ManiSkill3 | 30K+ FPS RGBD on RTX 4090; 4.4 GB vs 14.1 GB (Isaac Lab) at 128 cartpole envs | arXiv 2410.00425 |
-| Genesis | 43M FPS headline vs ~0.29M FPS corrected; 3-10x slower than ManiSkill3 on cube pick; ~10x real time with cameras | Stone Tao 2024 |
-| MJWarp | up to 152x (locomotion) / 313x (manipulation) over MJX on RTX 4090 | mujoco_warp README/PyPI |
-| GenAug | 10 demos; +40% generalization; Fetch drawer 60% vs 1% on 100 unseen backgrounds | arXiv 2302.06671 |
-| GenSim | ~10 -> 100+ tasks; +25% on unseen long-horizon real tasks | arXiv 2310.01361 |
-| IndustReal | pegs 80%/88.3%, gears 97.5%/100%, connectors 100%/100% (success/engagement) | arXiv 2305.17110 |
-| BEHAVIOR-1K | 1,000 activities, 50 scenes, 9,000+ objects | arXiv 2403.09227 |
-| Genie 3 | 24 fps, 720p, minutes of consistency | DeepMind blog Aug 2025 |
+> **Plain words.** The figures to know by heart, each with its source.
 
----
+| Quantity | Value | Source |
+|---|---|---|
+| MimicGen scale | Fewer than 200 human demos to 50K+ demos, 18 tasks | [arXiv 2310.17596](https://arxiv.org/abs/2310.17596) |
+| MimicGen scale | 10 Panda demos to 1K demos on Sawyer/IIWA/UR5e | [arXiv 2310.17596](https://arxiv.org/abs/2310.17596) |
+| DexMimicGen scale | 60 source demos to 21K demos, 9 tasks, 3 embodiments | [arXiv 2410.24185](https://arxiv.org/abs/2410.24185) |
+| DexMimicGen gains | Drawer Cleanup 0.7% to 76.0% | [arXiv 2410.24185](https://arxiv.org/abs/2410.24185) |
+| DexMimicGen gains | Tray Lift 3.3% to 88.7% | [arXiv 2410.24185](https://arxiv.org/abs/2410.24185) |
+| DexMimicGen gains | Real can sorting 0% to 90% | [arXiv 2410.24185](https://arxiv.org/abs/2410.24185) |
+| RoboCasa scaling | 28.8% (50 human demos/task) to 47.6% (3K generated demos/task) | [arXiv 2406.02523](https://arxiv.org/abs/2406.02523) |
+| RoboCasa scaling | Real co-training 13.6% to 24.4% | [arXiv 2406.02523](https://arxiv.org/abs/2406.02523) |
+| RoboCasa assets | 120 scenes, 2,509 objects / 153 categories, 100 tasks, 100K+ trajectories | [arXiv 2406.02523](https://arxiv.org/abs/2406.02523) |
+| Co-training recipe | +38% average | [arXiv 2503.24361](https://arxiv.org/abs/2503.24361) |
+| Co-training recipe | 45.3% to 81.1% | [arXiv 2503.24361](https://arxiv.org/abs/2503.24361) |
+| Co-training recipe | About 99% sim ratio is best | [arXiv 2503.24361](https://arxiv.org/abs/2503.24361) |
+| Co-training recipe | Camera misalignment: -11 to -25 pts | [arXiv 2503.24361](https://arxiv.org/abs/2503.24361) |
+| Co-training recipe | 10K to 500 sim demos: 67% to 53% | [arXiv 2503.24361](https://arxiv.org/abs/2503.24361) |
+| ACDC | 90% (cousins) vs 25% (twin) zero-shot | [arXiv 2410.07408](https://arxiv.org/abs/2410.07408) |
+| ACDC | 10K sim demos | [arXiv 2410.07408](https://arxiv.org/abs/2410.07408) |
+| RialTo | 15 real demos, about 15 min twin build | [arXiv 2403.03949](https://arxiv.org/abs/2403.03949) |
+| RialTo | BC 10% to 40%, lifted to 91% (pose), 77% (distractors) and 75% (disturbances) | [arXiv 2403.03949](https://arxiv.org/abs/2403.03949) |
+| RialTo | About 2 GPU-days/task | [arXiv 2403.03949](https://arxiv.org/abs/2403.03949) |
+| SplatSim | 86.25% zero-shot vs 97.5% real-trained | [arXiv 2409.10161](https://arxiv.org/abs/2409.10161) |
+| SimplerEnv | More than 1,500 paired evals | [arXiv 2405.05941](https://arxiv.org/abs/2405.05941) |
+| SimplerEnv | VisMatch MMRV 0.056 / $`r`$ 0.924 vs VarAgg 0.143 / 0.778 | [arXiv 2405.05941](https://arxiv.org/abs/2405.05941) |
+| ADR Rubik's cube | 20% full scramble, 60% half; manual DR 0% | [arXiv 1910.07113](https://arxiv.org/abs/1910.07113) |
+| ADR Rubik's cube | About 13,000 sim-years | [arXiv 1910.07113](https://arxiv.org/abs/1910.07113) |
+| ADR Rubik's cube | Entropy 0.479 npd (nats per dimension) for the best policy | [arXiv 1910.07113](https://arxiv.org/abs/1910.07113) |
+| Tobin 2017 DR | 1.5 cm localization accuracy from random textures only | [arXiv 1703.06907](https://arxiv.org/abs/1703.06907) |
+| Rudin 2021 | ANYmal flat-terrain policy in less than 4 min, rough terrain in about 20 min, on one GPU | CoRL 2021 |
+| Learning to Fly in Seconds (L21) | 1,284 M steps/s, 8,192 envs, about 6,420x Flightmare | L21 slide 17 |
+| Learning to Fly in Seconds (L21) | Policy in 18 s on M1 | L21 slide 17 |
+| DreamGen | 0% to 43.2% on new behaviors (seen env) / 28.5% (unseen env) | [arXiv 2505.12705](https://arxiv.org/abs/2505.12705) |
+| DreamGen | 22 verbs, 10 envs | [arXiv 2505.12705](https://arxiv.org/abs/2505.12705) |
+| DreamGen | RoboCasa 49.59% to 57.61% | [arXiv 2505.12705](https://arxiv.org/abs/2505.12705) |
+| DreamGen | 54 h on 1,500 L40s for 240K samples | [arXiv 2505.12705](https://arxiv.org/abs/2505.12705) |
+| GR00T blueprint | 780K trajectories in 11 h = 6,500 h of human demos | NVIDIA newsroom Mar 2025 |
+| GR00T blueprint | +40% vs real-only | NVIDIA newsroom Mar 2025 |
+| GR00T N1 to N1.5 | Retrained in 36 h vs about 3 months of collection | Robot Report May 2025 |
+| Cosmos | 20M h video to 100M clips | [arXiv 2501.03575](https://arxiv.org/abs/2501.03575) |
+| Cosmos | Diffusion 7B/14B, AR 4B/12B | [arXiv 2501.03575](https://arxiv.org/abs/2501.03575) |
+| ManiSkill3 | 30K+ FPS RGBD on RTX 4090 | [arXiv 2410.00425](https://arxiv.org/abs/2410.00425) |
+| ManiSkill3 | 4.4 GB vs 14.1 GB (Isaac Lab) at 128 cartpole envs | [arXiv 2410.00425](https://arxiv.org/abs/2410.00425) |
+| Genesis | 43M FPS headline vs about 0.29M FPS corrected | Stone Tao 2024 |
+| Genesis | 3 to 10x slower than ManiSkill3 on cube pick | Stone Tao 2024 |
+| Genesis | About 10x real time with cameras | Stone Tao 2024 |
+| MJWarp | Up to 152x (locomotion) / 313x (manipulation) over MJX on RTX 4090 | mujoco_warp README/PyPI |
+| GenAug | 10 demos | [arXiv 2302.06671](https://arxiv.org/abs/2302.06671) |
+| GenAug | +40% generalization | [arXiv 2302.06671](https://arxiv.org/abs/2302.06671) |
+| GenAug | Fetch drawer 60% vs 1% on 100 unseen backgrounds | [arXiv 2302.06671](https://arxiv.org/abs/2302.06671) |
+| GenSim | About 10 seed tasks became 100+ tasks | [arXiv 2310.01361](https://arxiv.org/abs/2310.01361) |
+| GenSim | +25% on unseen long-horizon real tasks | [arXiv 2310.01361](https://arxiv.org/abs/2310.01361) |
+| IndustReal pegs | 80% success, 88.3% engagement | [arXiv 2305.17110](https://arxiv.org/abs/2305.17110) |
+| IndustReal gears | 97.5% success, 100% engagement | [arXiv 2305.17110](https://arxiv.org/abs/2305.17110) |
+| IndustReal connectors | 100% success, 100% engagement | [arXiv 2305.17110](https://arxiv.org/abs/2305.17110) |
+| BEHAVIOR-1K | 1,000 activities, 50 scenes, 9,000+ objects | [arXiv 2403.09227](https://arxiv.org/abs/2403.09227) |
+| Genie 3 | 24 fps, 720p, minutes of consistency | DeepMind blog Aug 2025 |
 
 ## 5. Interview questions with answer hints
 
-1. **"You have 200 teleop demos of a peg-in-hole task. How do you get to 20,000 without 100x the teleop budget?"** Hint: MimicGen-style object-centric SE(3) retargeting in a twin of the cell; sample the initial-state distribution you actually need (pose ranges, distractors); execute and filter by success; track generation success rate as a data-quality metric; then co-train real + generated at a ~99:1 sim ratio and validate on real. Mention DexMimicGen if bimanual, and that contact-rich insertion segments may need force-aware replay rather than pure kinematic retargeting.
-2. **"Sim data made the sim policy better but the real policy worse. Diagnose."** Hint: camera-pose misalignment (co-training paper: 67 -> 56 / 95 -> 70), task/scene misalignment (prior data helps less than task-aware cousins), sampling ratio too high (99.5-99.9% degrades), controller gap (SimplerEnv-style PD system identification), or sim success labels that leak privileged information.
-3. **"Digital twin or digital cousin, and when?"** Hint: twin for evaluation (SimplerEnv, RialTo RL fine-tuning), cousins for training robustness (ACDC 90 vs 25%); cousins are DR in asset space; build cousins from a single image with GPT-4o/GroundedSAM/DepthAnything/DINOv2 matching to an asset library.
-4. **"Define domain randomization formally and say what it approximates."** Hint: expected return over `e ~ p(e)`, policy blind to `e`; approximation of robust control (expected vs worst case); support of `p(e)` must cover `e_real`; wider ranges cost performance.
-5. **"How does ADR decide when to widen a randomization range?"** Hint: boundary sampling with probability `p_b`, buffers of size `m`, thresholds `t_L`/`t_H`, step `Delta`, entropy `(1/d) sum log(phi_H - phi_L)`; 20% vs 0% full-scramble real success against manual DR.
-6. **"Domain randomization vs data augmentation: are they the same thing?"** Hint: no; augmentation perturbs a fixed labeled dataset (labels unchanged), DR perturbs the MDP (trajectories and rewards change); ROSIE/GenAug are augmentation, MimicGen re-executes in physics.
-7. **"What is MMRV and why not just report Pearson correlation?"** Hint: give the formula; MMRV weights ranking flips by real-world margin and is invariant to a constant sim-real offset; Pearson is scale-blind and can be dominated by outliers; SimplerEnv 0.056/0.924 vs 0.143/0.778.
-8. **"You need a sim evaluation that predicts real rankings for VLA checkpoints. What do you match and what do you randomize?"** Hint: match for evaluation (green-screen background, baked textures, arm color averaging, PD system ID), randomize for training; validate with paired real evals (>1,500 in SimplerEnv); check that the sim predicts *novel* shifts (arm texture test).
-9. **"Locomotion sim-to-real works; why is assembly harder?"** Hint: perception gap on RGB, unreliable simulated contact force magnitudes, tolerances below asset accuracy, deformables; fixes: depth/keypoints/splats, compliance control with policy over impedance targets, force-direction features, SDF rewards and curricula (IndustReal), human correction residuals (TRANSIC).
-10. **"Explain the privileged teacher-student pipeline and where imitation learning enters."** Hint: teacher `pi(x, e)` via PPO with privileged sim state, student `pi_s(x, history)` via IL (DAgger-style), deploy the student; RMA regresses a latent instead of actions; RialTo distills to a point-cloud student.
-11. **"When would you put RL on top of a model-based controller rather than end-to-end?"** Hint: when low-level dynamics are the mismatched part; CAJun (20 min training, little DR); in assembly: RL over impedance/admittance set-points.
-12. **"What is system identification in this context and what is its limit?"** Hint: minimize replay error over `e`; SimplerEnv's PD annealing; identify ranges, then randomize; non-parametric mismatch cannot be identified away, use residual models or adaptation.
-13. **"Real-to-sim in 15 minutes: what does the RialTo pipeline look like and what does it buy?"** Hint: scan (Polycam), GUI for objects/joints, inverse distillation of 15 demos, PPO teacher + point-cloud student with pose/distractor/disturbance randomization; BC 10-40% -> 75-91%; 2 GPU-days per task; rigid, quasi-static only.
-14. **"Would you use Gaussian splatting in the data pipeline?"** Hint: yes for RGB policies and evaluation (SplatSim 86.25% zero-shot; Isaac Sim 5.0 NuRec/3DGUT; MJWarp splat rendering); caveats: baked lighting, no cast shadows for new objects, deformables need extra work.
-15. **"How would you decide between Isaac Lab, MuJoCo/MJWarp and ManiSkill3 for a synthetic data pipeline?"** Hint: Isaac Lab for RTX sensors, USD assets, Replicator SDG, Cosmos Transfer writer, actuator models; MJWarp/MJX for open-source contact-rich physics at scale (MJWarp for throughput, MJX for autodiff); ManiSkill3 for memory-efficient visual RL and SIMPLER envs; benchmark in *your* scene with contact and rendering, not vendor microbenchmarks (Genesis lesson).
-16. **"What was wrong with the Genesis 43M FPS benchmark?"** Hint: one action then idle, self-collision off, 1 substep, sleeping bodies, no rendering; corrected ~0.29M FPS; with cameras ~10x real time.
-17. **"Explain neural trajectories and the failure modes of using video models as data."** Hint: DreamGen 4 stages, IDM pseudo-actions, physics alignment ~55-65% so filtering is required, log-linear scaling, 54 h on 1,500 L40s for 240K samples; hallucinated physics and action noise; use as behavior/environment generalization data, not for contact-precision.
-18. **"Cosmos Transfer vs Cosmos Predict: which one belongs in a sim data pipeline?"** Hint: Transfer converts segmentation/depth/edge renders to photoreal video while keeping simulator-exact actions (Isaac Sim 5.0 has a Replicator writer for it); Predict generates futures from images/text and needs action labeling.
-19. **"How would you measure whether generated data is worth keeping?"** Hint: generation success rate, coverage of the target initial-state distribution, per-episode influence on real validation success, MMRV between sim and real on a policy ladder, ablate sim volume (10K -> 500 demos: 67% -> 53%).
-20. **"Procedural task generation with LLMs: what has it actually delivered?"** Hint: GenSim 100+ tasks and +25% real transfer for pick-and-place; RoboGen propose-generate-learn without real deployment; RoboCasa's LLM-guided composite tasks still at 0-12% success; the bottleneck is verification of generated tasks and assets.
-21. **"How do you get simulation-ready articulated assets for a new product line?"** Hint: Infinigen-Sim procedural generators (12 categories), URDFormer/Real2Code from images (single-view limits), scan + GUI (RialTo), or CAD if available; annotate joint limits and dynamics; randomize within tolerances.
-22. **"What does the 2026 reality-gap survey recommend as a checklist?"** Hint: model all task-relevant variables, reduce the gap (sysID, residual models, real-to-sim, low-gap modalities such as depth and velocity control), overcome the rest (DR over estimated ranges, adaptation, asymmetric actor-critic + distillation, co-training), massive parallel training, monitor SRCC; pitfalls: privileged info in rewards, hidden low-level filters, control-frequency mismatch, battery/thermal drift.
-23. **"Give the number that convinced you sim data helps a real generalist policy."** Hint: co-training +38% (45.3% -> 81.1%), RoboCasa 13.6% -> 24.4% real, GR00T +40% with 780K synthetic trajectories, DexMimicGen 0% -> 90% real can sorting, ACDC 90% vs 25%.
-24. **"What is the role of simulation in evaluation of a deployed model, beyond training?"** Hint: nightly SimplerEnv-style regression on a matched twin with MMRV tracked over checkpoints, canary tasks with real paired evals, distribution-shift probes (textures, distractors) that sim predicted correctly in SimplerEnv.
-25. **"How does a decision at collection time (say, camera placement) propagate to evaluation results?"** Hint: sim data only helps when camera poses roughly match real (co-training), so the collection spec must define camera extrinsics that the twin reproduces; otherwise the sim evaluation's MMRV degrades and training data becomes misaligned.
-26. **"How much compute and time should a synthetic data run cost, and how do you budget it?"** Hint: MimicGen-style generation is CPU/GPU-cheap (physics only); RialTo ~2 GPU-days per task of RL; DreamGen video generation is the expensive tier (order 10^5 GPU-hours for 240K clips); budget by measured marginal real-world success per generated episode.
+> **Plain words.** 26 practice questions. Each has hints that point to the facts of sections 2 to 4.
 
----
+#### Q1. From 200 demos to 20,000
+
+**Question.** "You have 200 teleop demos of a peg-in-hole task. How do you get to 20,000 without 100x the teleop budget?"
+
+**Short answer.** Multiply the demos with MimicGen-style retargeting in a twin of the cell. Then co-train with real data.
+
+**Hint.**
+
+- Use MimicGen-style object-centric SE(3) retargeting in a twin of the cell.
+- Sample the initial-state distribution that you need (pose ranges, distractors).
+- Execute the segments and filter by success.
+- Track the generation success rate as a data-quality metric.
+- Then co-train real and generated data at a ratio of about 99:1 sim. Validate on real.
+- Mention DexMimicGen if the task is bimanual.
+- Mention that contact-rich insertion segments may need force-aware replay rather than pure kinematic retargeting.
+
+#### Q2. Sim data helps the sim policy but hurts the real policy
+
+**Question.** "Sim data made the sim policy better but the real policy worse. Diagnose."
+
+**Hint.** Check these causes:
+
+- Camera-pose misalignment. Co-training paper: 67 to 56 / 95 to 70.
+- Task or scene misalignment. Prior data helps less than task-aware cousins.
+- A sampling ratio that is too high. 99.5% to 99.9% degrades.
+- A controller gap. Use SimplerEnv-style PD system identification.
+- Sim success labels that leak privileged information.
+
+#### Q3. Digital twin or digital cousin
+
+**Question.** "Digital twin or digital cousin, and when?"
+
+**Hint.**
+
+- Use a twin for evaluation (SimplerEnv) and for RL fine-tuning (RialTo).
+- Use cousins for training robustness (ACDC: 90 vs 25%).
+- Cousins are DR in asset space.
+- Build cousins from a single image with GPT-4o, GroundedSAM, DepthAnything and DINOv2 matching to an asset library.
+
+#### Q4. Domain randomization defined
+
+**Question.** "Define domain randomization formally and say what it approximates."
+
+**Hint.**
+
+- The objective is the expected return over $`e \sim p(e)`$. The policy is blind to $`e`$.
+- DR approximates robust control: expected return against worst case.
+- The support of $`p(e)`$ must cover $`e_{\text{real}}`$.
+- Wider ranges cost performance.
+
+#### Q5. How ADR widens a range
+
+**Question.** "How does ADR decide when to widen a randomization range?"
+
+**Hint.**
+
+- Boundary sampling with probability $`p_b`$.
+- Buffers of size $`m`$.
+- Thresholds $`t_L`$ and $`t_H`$.
+- Step $`\Delta`$.
+- Entropy $`\tfrac{1}{d} \sum \log(\phi_H - \phi_L)`$.
+- Result: 20% against 0% full-scramble real success, compared with manual DR.
+
+#### Q6. Domain randomization versus data augmentation
+
+**Question.** "Domain randomization vs data augmentation: are they the same thing?"
+
+**Short answer.** No. Augmentation changes a fixed dataset. DR changes the MDP.
+
+**Hint.**
+
+- Augmentation perturbs a fixed labeled dataset. The labels stay unchanged.
+- DR perturbs the MDP. Trajectories and rewards change.
+- ROSIE and GenAug are augmentation.
+- MimicGen re-executes in physics.
+
+#### Q7. MMRV versus Pearson correlation
+
+**Question.** "What is MMRV and why not just report Pearson correlation?"
+
+**Hint.**
+
+- Give the formula ([section 3.10](#310-sim-based-evaluation-metrics-simplerenv)).
+- MMRV weights ranking flips by the real-world margin. It is invariant to a constant sim-real offset.
+- Pearson is scale-blind. Outliers can dominate it.
+- SimplerEnv: 0.056/0.924 vs 0.143/0.778.
+
+#### Q8. Sim evaluation that predicts real rankings
+
+**Question.** "You need a sim evaluation that predicts real rankings for VLA checkpoints. What do you match and what do you randomize?"
+
+**Hint.**
+
+- Match the real scene for evaluation: green-screen background, baked textures, arm color averaging, PD system ID.
+- Randomize for training.
+- Validate with paired real evals (more than 1,500 in SimplerEnv).
+- Check that the sim predicts *novel* shifts (arm texture test).
+
+#### Q9. Why assembly is harder than locomotion
+
+**Question.** "Locomotion sim-to-real works; why is assembly harder?"
+
+**Short answer.** Four causes make assembly harder: perception, contact forces, tolerances and deformables.
+
+**Hint.** Causes:
+
+- Perception gap on RGB.
+- Unreliable simulated contact force magnitudes.
+- Tolerances below asset accuracy.
+- Deformables.
+
+**Hint.** Fixes:
+
+- Depth, keypoints, splats.
+- Compliance control, with the policy over impedance targets.
+- Force-direction features.
+- SDF rewards and curricula (IndustReal).
+- Human correction residuals (TRANSIC).
+
+#### Q10. Privileged teacher-student pipeline
+
+**Question.** "Explain the privileged teacher-student pipeline and where imitation learning enters."
+
+**Hint.**
+
+- Train a teacher $`\pi(x, e)`$ with PPO on privileged sim state.
+- Train a student $`\pi_s(x, \text{history})`$ by IL (DAgger-style).
+- Deploy the student.
+- RMA regresses a latent instead of actions.
+- RialTo distills to a point-cloud student.
+
+#### Q11. RL on top of a model-based controller
+
+**Question.** "When would you put RL on top of a model-based controller rather than end-to-end?"
+
+**Hint.**
+
+- Use it when the low-level dynamics are the mismatched part.
+- Example: CAJun (20 min training, little DR).
+- In assembly: RL over impedance/admittance set-points.
+
+#### Q12. System identification and its limit
+
+**Question.** "What is system identification in this context and what is its limit?"
+
+**Hint.**
+
+- Minimize the replay error over $`e`$.
+- Example: the PD annealing of SimplerEnv.
+- Identify ranges, then randomize.
+- You cannot identify non-parametric mismatch away. Use residual models or adaptation.
+
+#### Q13. The RialTo pipeline in 15 minutes
+
+**Question.** "Real-to-sim in 15 minutes: what does the RialTo pipeline look like and what does it buy?"
+
+**Hint.** The pipeline:
+
+1. Scan the scene (Polycam).
+2. Use a GUI for objects and joints.
+3. Run inverse distillation of 15 demos.
+4. Train a PPO teacher and a point-cloud student, with pose, distractor and disturbance randomization.
+
+**Hint.** What it buys:
+
+- BC 10% to 40% becomes 75% to 91%.
+- The cost is 2 GPU-days per task.
+- Limit: rigid objects and quasi-static tasks only.
+
+#### Q14. Gaussian splatting in the data pipeline
+
+**Question.** "Would you use Gaussian splatting in the data pipeline?"
+
+**Hint.**
+
+- Yes, for RGB policies and evaluation.
+- Evidence: SplatSim 86.25% zero-shot, Isaac Sim 5.0 NuRec/3DGUT, MJWarp splat rendering.
+- Caveats: baked lighting, no cast shadows for new objects, deformables need extra work.
+
+#### Q15. Isaac Lab, MJWarp or ManiSkill3
+
+**Question.** "How would you decide between Isaac Lab, MuJoCo/MJWarp and ManiSkill3 for a synthetic data pipeline?"
+
+**Hint.**
+
+| Tool | Choose it for |
+|---|---|
+| Isaac Lab | RTX sensors, USD assets, Replicator SDG, Cosmos Transfer writer, actuator models |
+| MJWarp / MJX | Open-source contact-rich physics at scale. MJWarp for throughput, MJX for autodiff. |
+| ManiSkill3 | Memory-efficient visual RL and SIMPLER envs |
+
+- Benchmark in *your* scene with contact and rendering, not with vendor microbenchmarks.
+- The lesson comes from Genesis.
+
+#### Q16. What was wrong with the Genesis benchmark
+
+**Question.** "What was wrong with the Genesis 43M FPS benchmark?"
+
+**Hint.**
+
+- The flaws: one action, then idle; self-collision off; 1 substep; sleeping bodies; no rendering.
+- The corrected figure is about 0.29M FPS.
+- With cameras it runs at about 10x real time.
+
+#### Q17. Neural trajectories and their failure modes
+
+**Question.** "Explain neural trajectories and the failure modes of using video models as data."
+
+**Hint.**
+
+- DreamGen has 4 stages. An IDM gives pseudo-actions.
+- Physics alignment is about 55% to 65%, so you must filter.
+- Scaling is log-linear.
+- Cost: 54 h on 1,500 L40s for 240K samples.
+- Failure modes: hallucinated physics and action noise.
+- Use the data for behavior and environment generalization, not for contact precision.
+
+#### Q18. Cosmos Transfer versus Cosmos Predict
+
+**Question.** "Cosmos Transfer vs Cosmos Predict: which one belongs in a sim data pipeline?"
+
+**Hint.**
+
+- Transfer converts segmentation, depth or edge renders to photoreal video. It keeps the simulator-exact actions. Isaac Sim 5.0 has a Replicator writer for it.
+- Predict generates futures from images or text. It needs action labeling.
+
+#### Q19. Is generated data worth keeping
+
+**Question.** "How would you measure whether generated data is worth keeping?"
+
+**Hint.**
+
+- Generation success rate.
+- Coverage of the target initial-state distribution.
+- Per-episode influence on real validation success.
+- MMRV between sim and real on a policy ladder.
+- Ablate the sim volume (10K to 500 demos: 67% to 53%).
+
+#### Q20. What LLM task generation delivered
+
+**Question.** "Procedural task generation with LLMs: what has it actually delivered?"
+
+**Hint.**
+
+- GenSim: 100+ tasks and +25% real transfer for pick-and-place.
+- RoboGen: propose-generate-learn, without real deployment.
+- RoboCasa: LLM-guided composite tasks are still at 0% to 12% success.
+- The bottleneck is the verification of generated tasks and assets.
+
+#### Q21. Simulation-ready articulated assets
+
+**Question.** "How do you get simulation-ready articulated assets for a new product line?"
+
+**Hint.** Sources of assets:
+
+- Infinigen-Sim procedural generators (12 categories).
+- URDFormer or Real2Code from images (single-view limits).
+- Scan + GUI (RialTo).
+- CAD, if available.
+
+**Hint.** After that: annotate joint limits and dynamics. Randomize within tolerances.
+
+#### Q22. Checklist of the reality-gap survey
+
+**Question.** "What does the 2026 reality-gap survey recommend as a checklist?"
+
+**Hint.**
+
+- Model all task-relevant variables.
+- Reduce the gap:
+  - sysID
+  - residual models
+  - real-to-sim
+  - low-gap modalities such as depth and velocity control
+- Overcome the rest:
+  - DR over estimated ranges
+  - adaptation
+  - asymmetric actor-critic + distillation
+  - co-training
+- Use massive parallel training.
+- Monitor SRCC.
+- Pitfalls:
+  - privileged info in rewards
+  - hidden low-level filters
+  - control-frequency mismatch
+  - battery/thermal drift
+
+#### Q23. The number that convinced you
+
+**Question.** "Give the number that convinced you sim data helps a real generalist policy."
+
+**Hint.** Candidates:
+
+- Co-training: +38% (45.3% to 81.1%).
+- RoboCasa: 13.6% to 24.4% real.
+- GR00T: +40% with 780K synthetic trajectories.
+- DexMimicGen: 0% to 90% real can sorting.
+- ACDC: 90% vs 25%.
+
+#### Q24. Simulation in the evaluation of a deployed model
+
+**Question.** "What is the role of simulation in evaluation of a deployed model, beyond training?"
+
+**Hint.**
+
+- A nightly SimplerEnv-style regression on a matched twin, with MMRV tracked over checkpoints.
+- Canary tasks with real paired evals.
+- Distribution-shift probes (textures, distractors) that the sim predicted correctly in SimplerEnv.
+
+#### Q25. Collection decisions and evaluation results
+
+**Question.** "How does a decision at collection time (say, camera placement) propagate to evaluation results?"
+
+**Hint.**
+
+- Sim data only helps when the camera poses roughly match the real ones (co-training).
+- So the collection spec must define camera extrinsics that the twin reproduces.
+- Otherwise the MMRV of the sim evaluation degrades and the training data becomes misaligned.
+
+#### Q26. Compute and time budget
+
+**Question.** "How much compute and time should a synthetic data run cost, and how do you budget it?"
+
+**Hint.**
+
+- MimicGen-style generation is CPU/GPU-cheap (physics only).
+- RialTo needs about 2 GPU-days per task of RL.
+- DreamGen video generation is the expensive tier: order $`10^5`$ GPU-hours for 240K clips.
+- Budget by the measured marginal real-world success per generated episode.
 
 ## 6. Sources list
-- MimicGen: https://arxiv.org/abs/2310.17596 ; https://mimicgen.github.io/
-- DexMimicGen: https://arxiv.org/abs/2410.24185 ; https://dexmimicgen.github.io/
-- RoboCasa: https://arxiv.org/abs/2406.02523 ; https://robocasa.ai/ ; RoboCasa365: https://arxiv.org/abs/2603.04356
-- Sim-and-Real Co-Training: https://arxiv.org/abs/2503.24361
-- ACDC digital cousins: https://arxiv.org/abs/2410.07408 ; https://digital-cousins.github.io/
-- RialTo: https://arxiv.org/abs/2403.03949 ; https://real-to-sim-to-real.github.io/RialTo/
-- SplatSim: https://arxiv.org/abs/2409.10161 ; RL-GSBridge: https://arxiv.org/abs/2409.20291 ; soft-body real-to-sim eval: https://arxiv.org/abs/2511.04665
-- SimplerEnv: https://arxiv.org/abs/2405.05941 ; https://simpler-env.github.io/ ; https://github.com/simpler-env/SimplerEnv
-- ADR / Rubik's cube: https://arxiv.org/abs/1910.07113 ; https://ar5iv.labs.arxiv.org/html/1910.07113
-- Tobin 2017: https://arxiv.org/abs/1703.06907 ; Peng 2018: https://arxiv.org/abs/1710.06537 ; RMA: https://arxiv.org/abs/2107.04034 ; Rudin 2021: https://proceedings.mlr.press/v164/rudin22a.html
-- Reality gap survey: https://arxiv.org/abs/2510.20808
-- Isaac Sim 5.0 / Isaac Lab 2.2: https://developer.nvidia.com/blog/isaac-sim-and-isaac-lab-are-now-available-for-early-developer-preview/ ; Isaac Lab paper: https://arxiv.org/abs/2511.04831 ; Replicator SDG: https://docs.isaacsim.omniverse.nvidia.com/5.1.0/replicator_tutorials/tutorial_replicator_scene_based_sdg.html
-- MJWarp / MJX / Newton: https://mujoco.readthedocs.io/en/latest/mjwarp/ ; https://mujoco.readthedocs.io/en/stable/mjx.html ; https://github.com/google-deepmind/mujoco_warp ; https://newton-physics.github.io/newton/
-- ManiSkill3: https://arxiv.org/abs/2410.00425 ; Genesis critique: https://stoneztao.substack.com/p/the-new-hyped-genesis-simulator-is ; https://github.com/Genesis-Embodied-AI/genesis-world/issues/181
-- Habitat 3.0: https://arxiv.org/abs/2310.13724 ; BEHAVIOR-1K: https://arxiv.org/abs/2403.09227
-- RoboGen: https://arxiv.org/abs/2311.01455 ; GenSim: https://arxiv.org/abs/2310.01361 ; Infinigen Indoors: https://arxiv.org/abs/2406.11824 ; Infinigen-Sim: https://arxiv.org/abs/2505.10755 ; URDFormer: https://arxiv.org/abs/2405.11656 ; Real2Code: https://arxiv.org/abs/2406.08474
-- Cosmos: https://arxiv.org/abs/2501.03575 ; https://nvidianews.nvidia.com/news/nvidia-announces-major-release-of-cosmos-world-foundation-models-and-physical-ai-data-tools
-- DreamGen / GR00T-Dreams: https://arxiv.org/abs/2505.12705 ; https://research.nvidia.com/labs/gear/dreamgen ; https://github.com/nvidia/gr00t-dreams ; GR00T N1 blueprint numbers: https://nvidianews.nvidia.com/news/nvidia-isaac-gr00t-n1-open-humanoid-robot-foundation-model-simulation-frameworks ; N1.5: https://www.therobotreport.com/nvidia-cloud-robot-computing-platforms-physical-ai-humanoid-development/
-- UniSim: https://arxiv.org/abs/2310.06114 ; Genie 3: https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/
-- ROSIE: https://arxiv.org/abs/2302.11550 ; GenAug: https://arxiv.org/abs/2302.06671 ; https://genaug.github.io/ ; CACTI: https://arxiv.org/abs/2212.05711
-- IndustReal: https://arxiv.org/abs/2305.17110 ; TRANSIC: https://arxiv.org/abs/2405.10315 ; Direction Matters: https://arxiv.org/abs/2602.14174 ; NVIDIA assembly blog: https://developer.nvidia.com/blog/bridging-the-sim-to-real-gap-for-industrial-robotic-assembly-applications-using-nvidia-isaac-lab/
-- CMU 16-831 L21 digest: `repository root/sim/research_notes/lecture_L21_sim2real.md`
 
----
+> **Plain words.** All links of the note, grouped by topic.
+
+- MimicGen: [arXiv 2310.17596](https://arxiv.org/abs/2310.17596), [project page](https://mimicgen.github.io/)
+- DexMimicGen: [arXiv 2410.24185](https://arxiv.org/abs/2410.24185), [project page](https://dexmimicgen.github.io/)
+- RoboCasa: [arXiv 2406.02523](https://arxiv.org/abs/2406.02523), [robocasa.ai](https://robocasa.ai/)
+- RoboCasa365: [arXiv 2603.04356](https://arxiv.org/abs/2603.04356)
+- Sim-and-Real Co-Training: [arXiv 2503.24361](https://arxiv.org/abs/2503.24361)
+- ACDC digital cousins: [arXiv 2410.07408](https://arxiv.org/abs/2410.07408), [project page](https://digital-cousins.github.io/)
+- RialTo: [arXiv 2403.03949](https://arxiv.org/abs/2403.03949), [project page](https://real-to-sim-to-real.github.io/RialTo/)
+- SplatSim: [arXiv 2409.10161](https://arxiv.org/abs/2409.10161)
+- RL-GSBridge: [arXiv 2409.20291](https://arxiv.org/abs/2409.20291)
+- Soft-body real-to-sim evaluation: [arXiv 2511.04665](https://arxiv.org/abs/2511.04665)
+- SimplerEnv:
+  - [arXiv 2405.05941](https://arxiv.org/abs/2405.05941)
+  - [project page](https://simpler-env.github.io/)
+  - [GitHub](https://github.com/simpler-env/SimplerEnv)
+- ADR / Rubik's cube:
+  - [arXiv 1910.07113](https://arxiv.org/abs/1910.07113)
+  - [HTML version on ar5iv](https://ar5iv.labs.arxiv.org/html/1910.07113)
+- Tobin 2017: [arXiv 1703.06907](https://arxiv.org/abs/1703.06907)
+- Peng 2018: [arXiv 1710.06537](https://arxiv.org/abs/1710.06537)
+- RMA: [arXiv 2107.04034](https://arxiv.org/abs/2107.04034)
+- Rudin 2021: [PMLR v164](https://proceedings.mlr.press/v164/rudin22a.html)
+- Reality gap survey: [arXiv 2510.20808](https://arxiv.org/abs/2510.20808)
+- Isaac Sim 5.0 and Isaac Lab 2.2:
+  - [NVIDIA developer blog](https://developer.nvidia.com/blog/isaac-sim-and-isaac-lab-are-now-available-for-early-developer-preview/)
+  - Isaac Lab paper: [arXiv 2511.04831](https://arxiv.org/abs/2511.04831)
+  - Replicator SDG: [tutorial](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/replicator_tutorials/tutorial_replicator_scene_based_sdg.html)
+- MJWarp, MJX and Newton:
+  - [MJWarp docs](https://mujoco.readthedocs.io/en/latest/mjwarp/)
+  - [MJX docs](https://mujoco.readthedocs.io/en/stable/mjx.html)
+  - [mujoco_warp on GitHub](https://github.com/google-deepmind/mujoco_warp)
+  - [Newton docs](https://newton-physics.github.io/newton/)
+- ManiSkill3: [arXiv 2410.00425](https://arxiv.org/abs/2410.00425)
+- Genesis critique:
+  - [Stone Tao on Substack](https://stoneztao.substack.com/p/the-new-hyped-genesis-simulator-is)
+  - [GitHub issue 181](https://github.com/Genesis-Embodied-AI/genesis-world/issues/181)
+- Habitat 3.0: [arXiv 2310.13724](https://arxiv.org/abs/2310.13724)
+- BEHAVIOR-1K: [arXiv 2403.09227](https://arxiv.org/abs/2403.09227)
+- RoboGen: [arXiv 2311.01455](https://arxiv.org/abs/2311.01455)
+- GenSim: [arXiv 2310.01361](https://arxiv.org/abs/2310.01361)
+- Infinigen Indoors: [arXiv 2406.11824](https://arxiv.org/abs/2406.11824)
+- Infinigen-Sim: [arXiv 2505.10755](https://arxiv.org/abs/2505.10755)
+- URDFormer: [arXiv 2405.11656](https://arxiv.org/abs/2405.11656)
+- Real2Code: [arXiv 2406.08474](https://arxiv.org/abs/2406.08474)
+- Cosmos:
+  - [arXiv 2501.03575](https://arxiv.org/abs/2501.03575)
+  - [NVIDIA newsroom](https://nvidianews.nvidia.com/news/nvidia-announces-major-release-of-cosmos-world-foundation-models-and-physical-ai-data-tools)
+- DreamGen and GR00T-Dreams:
+  - [arXiv 2505.12705](https://arxiv.org/abs/2505.12705)
+  - [NVIDIA DreamGen page](https://research.nvidia.com/labs/gear/dreamgen)
+  - [gr00t-dreams on GitHub](https://github.com/nvidia/gr00t-dreams)
+  - GR00T N1 blueprint numbers: [NVIDIA newsroom](https://nvidianews.nvidia.com/news/nvidia-isaac-gr00t-n1-open-humanoid-robot-foundation-model-simulation-frameworks)
+  - N1.5: [The Robot Report](https://www.therobotreport.com/nvidia-cloud-robot-computing-platforms-physical-ai-humanoid-development/)
+- UniSim: [arXiv 2310.06114](https://arxiv.org/abs/2310.06114)
+- Genie 3: [DeepMind blog](https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/)
+- ROSIE: [arXiv 2302.11550](https://arxiv.org/abs/2302.11550)
+- GenAug: [arXiv 2302.06671](https://arxiv.org/abs/2302.06671), [project page](https://genaug.github.io/)
+- CACTI: [arXiv 2212.05711](https://arxiv.org/abs/2212.05711)
+- IndustReal: [arXiv 2305.17110](https://arxiv.org/abs/2305.17110)
+- TRANSIC: [arXiv 2405.10315](https://arxiv.org/abs/2405.10315)
+- Direction Matters: [arXiv 2602.14174](https://arxiv.org/abs/2602.14174)
+- NVIDIA assembly blog: [Isaac Lab sim-to-real for industrial assembly](https://developer.nvidia.com/blog/bridging-the-sim-to-real-gap-for-industrial-robotic-assembly-applications-using-nvidia-isaac-lab/)
+- CMU 16-831 L21 digest: [lecture L21 digest](lecture_L21_sim2real.md)
 
 ## 7. Uncertainties and things that could not be verified
-- **MimicGen "200 generated vs 200 human" numbers (79% vs 84%)** were read from a summary of the project page; the direction and exact values should be checked against the paper's table before quoting. The qualitative claim (comparable performance) is in the abstract.
-- **RoboCasa dataset decomposition** (1,250 human demos + MimicGen-generated to reach 100K+) is from the paper page summary; the exact generated count was not confirmed.
-- **RoboCasa365 (365 tasks, 2,500+ scenes, 2,200+ hours)** comes from a single 2026 listing; not cross-checked.
-- **RMA success rates (73.5% / 76.2% / 52.1%)** come from a secondary summary, not the paper text.
-- **MJWarp speedups (152x / 313x over MJX)** are from the project's own README/PyPI text; independent benchmarks were not found.
-- **Isaac Sim 5.0 "0.1 mm grasp precision"** appeared only in a third-party news article (neurohive) and is not in NVIDIA's release notes; treat as unverified.
-- **GR00T N1.5 "93.3% vs 46.6% language following"** and the "36 hours vs 3 months" claim are from NVIDIA press materials via The Robot Report; not independently measured.
-- **GR00T "780K trajectories in 11 hours / +40%"** is NVIDIA's own press statement (no paper-level detail on task or baseline).
-- **DreamGen "10x effective data expansion"** appears only in a LearnOpenCV article, not on NVIDIA's DreamGen page; omitted from the summary.
-- **RoboDreamer arXiv ID (2404.12377)** was written from memory and should be checked.
-- **Rudin et al. environment count (4,096)** is from memory of the paper; the fetched sources only confirm "thousands" and the 4/20-minute timings.
-- **Genie 3 / SIMA 2 robotics claims** are from DeepMind blog posts and press coverage; no peer-reviewed robot-transfer result exists yet.
-- **Cosmos 3 (June 2026 technical report)** was seen only as a title in search results; its content was not read.
-- Company-specific: nothing in this note asserts anything about Agile Robots' internal simulation stack; the assembly-focused framing (force-torque sensing, precision assembly) follows the job brief only.
+
+> **Plain words.** Claims that the author could not confirm, with the reason for each.
+
+- **MimicGen "200 generated vs 200 human" numbers (79% vs 84%).**
+  - The author read them from a summary of the project page.
+  - Check the direction and the exact values against the paper's table before quoting.
+  - The qualitative claim (comparable performance) is in the abstract.
+- **RoboCasa dataset decomposition.** The count is 1,250 human demos + MimicGen-generated to reach 100K+.
+  - It comes from the paper page summary.
+  - The author did not confirm the exact generated count.
+- **RoboCasa365 (365 tasks, 2,500+ scenes, 2,200+ hours).**
+  - It comes from a single 2026 listing.
+  - It was not cross-checked.
+- **RMA success rates (73.5% / 76.2% / 52.1%).** They come from a secondary summary, not from the paper text.
+- **MJWarp speedups (152x / 313x over MJX).**
+  - They come from the project's own README/PyPI text.
+  - The author found no independent benchmarks.
+- **Isaac Sim 5.0 "0.1 mm grasp precision".**
+  - It appeared only in a third-party news article (neurohive).
+  - It is not in NVIDIA's release notes.
+  - Treat it as unverified.
+- **GR00T N1.5 "93.3% vs 46.6% language following" and the "36 hours vs 3 months" claim.**
+  - They come from NVIDIA press materials via The Robot Report.
+  - The note has no independent measurement of them.
+- **GR00T "780K trajectories in 11 hours / +40%".** It is NVIDIA's own press statement. There is no paper-level detail on task or baseline.
+- **DreamGen "10x effective data expansion".**
+  - It appears only in a LearnOpenCV article, not on NVIDIA's DreamGen page.
+  - The summary omits it.
+- **RoboDreamer arXiv ID (2404.12377).** The author wrote it from memory. Check it.
+- **Rudin et al. environment count (4,096).**
+  - It is from memory of the paper.
+  - The fetched sources only confirm "thousands" and the 4/20-minute timings.
+- **Genie 3 / SIMA 2 robotics claims.**
+  - They come from DeepMind blog posts and press coverage.
+  - No peer-reviewed robot-transfer result exists yet.
+- **Cosmos 3 (June 2026 technical report).**
+  - The author saw it only as a title in search results.
+  - The author did not read its content.
+- **Company-specific.**
+  - Nothing in this note asserts anything about Agile Robots' internal simulation stack.
+  - The assembly-focused framing (force-torque sensing, precision assembly) follows the job brief only.

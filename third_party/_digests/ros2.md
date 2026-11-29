@@ -233,4 +233,6 @@ Both worlds write MCAP. The message layout inside differs: the playground writes
 | A background job of a shell script ignores Ctrl-C (SIGINT). | Stop `ros2 bag record` with `kill -TERM`. It then closes the file correctly. |
 | `ros2 topic list` shows only `/rosout` and `/parameter_events`. | Add `--no-daemon --spin-time 5`. |
 | A node from an old test still runs and sends messages. | `pkill -u $USER -x talker`, or use a new `ROS_DOMAIN_ID`. |
-| Two older repositories in `third_party/` use ROS 2: `ros2srrc`, `ros_k8s`. | They need `sudo` or Docker. Use them for reading only. See their digests. |
+| Two older repositories in `third_party/` use ROS 2: `ros2srrc`, `ros_k8s`. | `ros_k8s` needs Kubernetes. The `humble` branch of `ros2srrc` needs Ubuntu 22.04. Its `jazzy` branch builds and runs here in its own pixi workspace: [`integrations/ros2srrc/`](../../integrations/ros2srrc/README.md). See their digests. |
+
+See also: [`ros2_jazzy.md`](ros2_jazzy.md) (the Jazzy distribution) and [`ros2srrc.md`](ros2srrc.md). MoveIt 2 and Gz Harmonic run in the separate pixi workspace of `integrations/ros2srrc/` (Slurm 26016948).

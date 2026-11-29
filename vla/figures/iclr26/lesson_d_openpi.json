@@ -1,0 +1,116 @@
+{
+ "jax": "0.5.3",
+ "jax_devices": [
+  "cuda:0"
+ ],
+ "gpu": "NVIDIA A100-PCIE-40GB, 40960 MiB",
+ "openpi_commit": "215abfb217dbac7d5f1273282331b9b1866c0479",
+ "policies": [
+  {
+   "config": "pi05_droid",
+   "checkpoint_dir": "/data/dust/group/it/crystalsfirst/aytac/openpi/checkpoints/pi05_droid",
+   "model_class": "Pi0Config",
+   "action_horizon": 15,
+   "action_dim": 32,
+   "load_seconds": 6.8,
+   "parameters_million": 3353.4,
+   "input": {
+    "observation/exterior_image_1_left": [
+     224,
+     224,
+     3
+    ],
+    "observation/wrist_image_left": [
+     224,
+     224,
+     3
+    ],
+    "observation/joint_position": [
+     7
+    ],
+    "observation/gripper_position": [
+     1
+    ],
+    "prompt": "pick up the fork"
+   },
+   "first_call_seconds": 12.13,
+   "status": "ran",
+   "calls_timed": 10,
+   "wall_ms_median": 82.7,
+   "wall_ms_min": 82.0,
+   "wall_ms_max": 106.8,
+   "openpi_infer_ms_median": 59.7,
+   "actions_shape": [
+    15,
+    8
+   ],
+   "actions_finite": true,
+   "actions_min": -0.647,
+   "actions_max": 0.502,
+   "first_action": [
+    0.051,
+    -0.043,
+    -0.196,
+    0.216,
+    -0.128,
+    -0.281,
+    0.073,
+    0.387
+   ],
+   "gpu_memory_gb_after": 9.09
+  },
+  {
+   "config": "pi0_fast_droid",
+   "checkpoint_dir": "/data/dust/group/it/crystalsfirst/aytac/openpi/checkpoints/pi0_fast_droid",
+   "model_class": "Pi0FASTConfig",
+   "action_horizon": 10,
+   "action_dim": 8,
+   "load_seconds": 8.6,
+   "parameters_million": 2923.3,
+   "input": {
+    "observation/exterior_image_1_left": [
+     224,
+     224,
+     3
+    ],
+    "observation/wrist_image_left": [
+     224,
+     224,
+     3
+    ],
+    "observation/joint_position": [
+     7
+    ],
+    "observation/gripper_position": [
+     1
+    ],
+    "prompt": "pick up the fork"
+   },
+   "first_call_seconds": 10.48,
+   "status": "ran",
+   "calls_timed": 10,
+   "wall_ms_median": 237.4,
+   "wall_ms_min": 236.4,
+   "wall_ms_max": 239.8,
+   "openpi_infer_ms_median": 226.9,
+   "actions_shape": [
+    10,
+    8
+   ],
+   "actions_finite": true,
+   "actions_min": -0.22,
+   "actions_max": 0.289,
+   "first_action": [
+    0.005,
+    -0.137,
+    -0.22,
+    -0.011,
+    -0.119,
+    0.289,
+    0.175,
+    -0.006
+   ],
+   "gpu_memory_gb_after": 17.68
+  }
+ ]
+}
