@@ -240,7 +240,7 @@ Their product over g must exceed the mass of the box.
 
 </details>
 
-**Gap check.** Compute the limit by hand: $`0.3 \cdot (2.55 + 2.53) / 9.81 = 0.155`$ kg.
+**Gap check.** Compute the limit by hand: $`0.3 \cdot (2.55 + 2.53) / 9.81 = 0.155`$ kg. The table gives 0.156 kg from the unrounded forces.
 Then reread "Setting the Vial Mass" of the vial scene page for the mass of the course object.
 
 **Source pitfall.** The grasp authoring page asks you to switch gravity back on for the box. It calls this a workaround for a known issue.
@@ -275,6 +275,8 @@ With the critical damping the object reaches its target fastest without overshoo
 
 The critical damping is $`c = 2\sqrt{k m}`$ for a body of mass $`m`$.
 
+**Analogy.** A sledge on a rope. You pull, a wall stops the sledge, and the rope stretches. Nobody carries the sledge into the wall.
+
 **Do.** Fill in `drag_force(x, v, target, k, c)` and `critical_damping(k, mass)`. `helpers.drag_run` applies your force to a free box in MuJoCo, with a wall in its way.
 
 **Observe.** A critically damped drag of 5 cm, and a target behind a wall (key `drag`):
@@ -286,6 +288,19 @@ The drag towards a target behind the wall stops the box at the wall (key `drag.w
 The teleport puts the box 20 mm into the wall. The contact solver then throws it out at 0.37 m/s, and it travels on (key `drag.wall_teleport`).
 
 `test_ext_a_teleport_into_a_wall_launches_the_box` checks both runs.
+
+**Teach back.** Why does the teleport throw the box out of the wall, while the drag stops it there?
+
+<details>
+<summary>Model answer</summary>
+
+The teleport puts the box 20 mm deep into the wall in one step. The contact solver pushes it out with a large force, and that force gives the box its speed.
+The drag lets the contact act from the first touch. The box goes at most 5.9 mm into the wall (key `drag.wall_drag`). The spring then presses it against the wall.
+
+</details>
+
+**Gap check.** Compute the critical damping by hand: $`2\sqrt{20 \cdot 0.1} = 2.83`$ N s/m.
+Then reread "Physics-Picker Experience" of the bootcamp page. It names the pose write that the picker avoids.
 
 ### Recall questions
 

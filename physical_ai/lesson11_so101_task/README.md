@@ -129,13 +129,13 @@ With absolute targets, the spring holds the arm. It must carry the bias, so the 
 |---|---|---|---|---|---|
 | shoulder_lift | -0.5729 | 0.16506 | 0.16522 | 9.28 degrees | 0.574 |
 | elbow_flex | -0.4833 | 0.12864 | 0.12867 | 7.23 degrees | 0.484 |
-| wrist_flex | -0.1299 | 0.02306 | 0.02307 | 1.29 degrees | 0.130 |
+| wrist_flex | -0.1299 | 0.02306 | 0.02307 | 1.28 degrees | 0.130 |
 | wrist_roll | -0.0068 | below the friction: 0 | 0 | 0.013 degrees | 0.007 |
 
 The measured speeds come from key `zero_action.relative.speed_measured`, the closed forms from key `zero_action.relative.speed_closed_form`.
 The test asserts 1 % agreement for the moving joints. A joint whose bias is below the friction loss stays within 0.001 rad.
 With absolute targets the offset after 1 s equals $`-b / k_p`$ to $`2 \times 10^{-6}`$ rad (key `zero_action.absolute.offset_after_1_s_rad`).
-The Isaac Lab page states the same point in words: zero actions do not guarantee a fixed pose.
+The Isaac Lab simple-agents page makes the same point: a zero action does not hold the arm still.
 
 **Teach back.** The relative action of the vial task behaves like a speed command, not like a position command. Why?
 
@@ -263,6 +263,8 @@ The teacher of the vial task trains with a vial mass between 0.015 and 0.025 kg.
 So each environment draws its mass once and keeps it for the whole run. A reset draw would give each environment a new mass in every episode.
 Both cover the range when there are thousands of environments. They differ in what one environment sees over time.
 
+**Analogy.** A card game. A startup draw deals each player one card for the whole evening. A reset draw deals new cards every round.
+
 **Do.** Fill in `draw_physics(rng, n_envs, n_episodes, low, high, mode)` with the modes "startup" and "reset".
 
 **Observe.** 4,096 environments and 10 episodes (key `draws`):
@@ -281,6 +283,9 @@ Equal bounds, as in the playback of the course (0.020 kg), give one mass everywh
 Draw the mass at each reset, or use many more environments. With 16 startup draws the policy sees only 16 masses in the whole run.
 
 </details>
+
+**Gap check.** Count the masses by hand. 16 environments with a startup draw see 16 masses in the whole run. A reset draw gives them 160 masses in 10 episodes.
+Then reread "Preparing Training Resets" of the teacher page. Find the mode of the event that sets the vial mass.
 
 ### Recall questions
 

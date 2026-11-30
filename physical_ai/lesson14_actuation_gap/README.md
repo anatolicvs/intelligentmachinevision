@@ -111,7 +111,7 @@ The two joints that carry the arm against gravity sag most. Over all 50 motions,
 <details>
 <summary>Model answer</summary>
 
-A good model repeats the real joint, not the command. The real joint comes 80 ms later and sags up to 2.3 degrees.
+A good model repeats the real joint, not the command. The real joint comes 80 to 100 ms later and sags up to 2.3 degrees.
 A servo that follows its command too well hides the gap that the policy meets on the real arm.
 
 </details>

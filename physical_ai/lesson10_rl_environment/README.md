@@ -265,6 +265,11 @@ Then reread "Returns and Advantages" of the PPO page. It says that a library mus
 
 ### Extension: two facts of a training run
 
+A configuration fixes two numbers of a run before it starts. The episode length in seconds gives the control steps of one episode.
+The iterations and the save interval give the names of the checkpoint files.
+
+**Analogy.** A bus timetable. A bus leaves every 50 minutes, and the last bus leaves at closing time, on the grid or not.
+
 **Do.** Fill in `episode_steps(episode_s, physics_dt, decimation)` and `checkpoint_names(iterations, interval)`.
 
 **Observe.** The episode lengths of three course tasks (key `extension.episode_steps`):
@@ -280,7 +285,19 @@ A run of 3000 iterations with a checkpoint every 50 writes 61 files (key `extens
 The library rsl_rl writes the same files as `checkpoint_names(7, 3)` in a short run on a dummy environment.
 The test `test_ext_checkpoint_names_equal_the_files_rsl_rl_writes` runs it.
 
-**Source pitfall.** The Newton course page "Training and Playback" says the provided configuration runs for 3000 iterations, with a checkpoint every 50.
+**Teach back.** Which files does a run of 150 iterations with a checkpoint every 50 write?
+
+<details>
+<summary>Model answer</summary>
+
+`model_0.pt`, `model_50.pt`, `model_100.pt` and `model_149.pt` (key `extension.checkpoints`). The last file is not on the grid of 50.
+
+</details>
+
+**Gap check.** Compute the steps of the SO-101 task by hand: $`20 / (4 \cdot \tfrac{1}{120}) = 600`$.
+Then reread "Part 3: Setting Up the Simulation" of the Newton scene page. It sets the physics step and the decimation of the Franka cube.
+
+**Source pitfall.** The Newton course page "Training and Playback" gives a configuration of 3000 iterations, with a checkpoint every 50.
 It then plays back the bundled checkpoint `model_399.pt`. That configuration never writes a file of this name. 399 is not a multiple of 50, and it is not the last iteration.
 `test_ext_checkpoint_names_and_the_399_pitfall` shows it. The bundled file comes from a run of 400 iterations.
 

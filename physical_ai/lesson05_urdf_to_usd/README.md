@@ -228,6 +228,7 @@ Two traps. The free root joint has another name in each importer. Newton stores 
 | Articulation root on the root link | none | |
 
 `test_ex3_audit_finds_each_broken_conversion` requires exactly these failing checks.
+It also flips the sign of the mimic gearing: then only the check `mimic` fails.
 
 **Teach back.** Your audit passes all checks, but the robot falls through the floor in a simulation. Name a quantity that the audit does not compare.
 
@@ -243,8 +244,8 @@ Another one: the joint drives and their gains, the topic of lesson 06.
 Then reread "Open the URDF Importer" of the Isaac Sim course: which option makes the base fixed?
 
 **Source pitfall.** The course page "Preparing the Simulation" calls an articulation root on the chassis link incorrect.
-The schema of usd-core 26.8 asks only for a prim at the root of the subtree. Newton reads one articulation from either place.
-`test_ex3_source_pitfall_both_places_of_the_articulation_root_work` shows a clean audit for both places.
+For a floating base, the schema of usd-core 26.8 recommends exactly that place: the root body. Newton reads one articulation from either place.
+`test_ex3_source_pitfall_both_places_of_the_articulation_root_work` shows a clean audit for both places on our fixed arm.
 
 **Source pitfall.** The table of "Anatomy of a Robot Asset Structure" says that a fixed joint fixes the robot in place.
 A fixed joint glues two links. The Lime has 19 fixed joints and still a floating base with 16 degrees of freedom (key `pitfalls.lime_fixed_joints`).

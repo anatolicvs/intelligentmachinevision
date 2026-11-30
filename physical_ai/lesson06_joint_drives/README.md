@@ -114,8 +114,8 @@ Two traps. A prim can carry the drive instance "linear" instead of "angular". An
 | Page | USD value | Per radian (Newton) |
 |---|---|---|
 | Isaac Sim course, rear wheel | damping 10000, target 50 deg/s | 572957.8, target 0.8726646 rad/s |
-| Going Further, H1 elbow table | stiffness 0.698132, damping 0.174533, target 29.79 deg | 40.000015, 10.000004, 0.5199336 rad |
-| Going Further, H1 hip as printed | stiffness 2.61, damping 0.087 | 149.54198, 4.9847326 |
+| Going Further, H1 elbow table | stiffness 0.698132, damping 0.174533, target 29.79 deg (the start position of the table) | 40.000015, 10.000004, 0.5199336 rad |
+| Going Further, H1 printout: hip stiffness, knee damping | stiffness 2.61, damping 0.087 | 149.54198, 4.9847326 |
 
 `test_ex1_drive_si_equals_newtons_importer` compares `drive_si` with Newton on random angular and linear drives.
 
@@ -132,9 +132,11 @@ Stiffer. The USD value 40 means 40 per degree, which is 2291.8 per radian: 57.3 
 Compute both per radian, as if they were per degree: $`100 \cdot 180/\pi`$ = 5729.6 and $`2 \cdot 180/\pi`$ = 114.6.
 Then reread "Converting the Parameters" of the Going Further page: which column of its table carries the unit?
 
-**Source pitfall.** The H1 page prints a hip stiffness of 149.54197693 and says the values must match Isaac Lab. The Isaac Lab hip stiffness is 150.
+**Source pitfall.** The H1 page prints a hip stiffness of 149.54197693 and says the values must match Isaac Lab.
+The Isaac Lab hip stiffness is 150 (`H1_CFG` in [`unitree.py`](https://github.com/isaac-sim/IsaacLab/blob/release/3.0.0/source/isaaclab_assets/isaaclab_assets/robots/unitree.py)).
 A per-degree value of 2.61 gives exactly the printed number. The exact value is 2.6179939 (key `units.isaac_lab_h1_hip_to_usd`).
 So the course asset stores the per-degree gain with too few digits, and the spring is 0.31 % too soft.
+The printed knee damping lost its digits in the same way. 0.087 per degree gives 4.9847326, not 5.
 `test_ex1_source_pitfall_the_h1_printout_holds_truncated_per_degree_gains` reproduces both printed values with Newton.
 
 ### Ex 2: a position drive is a spring
@@ -248,7 +250,8 @@ The trap: after the ramp, the exponential starts at the knee, not at time zero.
 
 The ramp in MuJoCo is slower by the factor $`I / (I + h\,k_d)`$. Its implicit damper also acts while the torque is at its limit.
 The course damping of 10000 per degree is 572957.8 per radian. On this wheel at 480 Hz, the factor of one explicit step is -152.708.
-Featherstone and MuJoCo with the Euler integrator blow up from the first step: 134.1, -20349.4, 3107652.5 rad/s.
+Featherstone and MuJoCo with the Euler integrator blow up from the first step: 134.1, -20349.4, then about 3.1e6 rad/s.
+At step 4 MuJoCo detects a bad acceleration and resets its state: the rate is 0. Then the same sequence starts again.
 MuJoCo implicitfast and XPBD reach 0.8727 rad/s within four steps (key `velocity.course_damping`).
 
 With the course drive on both rear wheels, the SimpleRobot drives on the ground. Over the last second its wheels turn at 0.8726646 rad/s.
@@ -290,7 +293,7 @@ One step is a 2 x 2 matrix on the angle error and the rate. Its spectral radius 
 
 The step stays stable while $`x^2 + 4\,\zeta\,x \lt 4`$ and $`\zeta\,x \lt 1`$.
 The Going Further page sets a Natural Frequency of 300 for all UR10e joints and gives no unit.
-The importer formula of Isaac Lab 3.0 is $`P = m\,f^2`$ ([`urdf_converter_cfg.py`](https://github.com/isaac-sim/IsaacLab/blob/release/3.0.0/source/isaaclab/isaaclab/sim/converters/urdf_converter_cfg.py), class `NaturalFrequencyGainsCfg`).
+Isaac Lab 3.0 documents the importer formula $`P = m\,f^2`$ ([`urdf_converter_cfg.py`](https://github.com/isaac-sim/IsaacLab/blob/release/3.0.0/source/isaaclab/isaaclab/sim/converters/urdf_converter_cfg.py), class `NaturalFrequencyGainsCfg`, deprecated in 3.0).
 It has the form of $`k_p = I\,\omega_n^2`$, so 300 acts as rad/s.
 At a 60 Hz step, $`x`$ = 5.
 

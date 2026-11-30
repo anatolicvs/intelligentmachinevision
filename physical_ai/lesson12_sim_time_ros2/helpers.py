@@ -2,8 +2,8 @@
 the figures. No task lives here. The nodes call the task functions of exercise.py or solution.py.
 
 Environment: pixi environment "ros" (ROS 2 Jazzy from RoboStack: rclpy, tf2_ros, rosbag2 with MCAP). NumPy only.
-Each run uses its own rclpy context, a domain id of the safe range and LOCALHOST discovery, so runs on a shared
-machine do not see each other.
+Each run uses its own rclpy context, a random domain id of the safe range (1 to 101) and LOCALHOST discovery, so two
+runs on one machine see each other only when they draw the same domain id.
 """
 
 from __future__ import annotations

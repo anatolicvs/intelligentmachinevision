@@ -222,7 +222,8 @@ def test_ex3_one_segment_equals_ppo_reference(mod, rng):
 
 def test_ex3_the_rules_differ_by_a_closed_form_at_the_time_out(mod, rng):
     """rsl_rl bootstraps with V(s_t) instead of V(final). The difference at the time-out step t0 is
-    gamma (V(s_t0) - V_final), and lambda carries it back by (gamma lambda)^(t0 - t)."""
+    gamma (V(s_t0) - V_final), and lambda carries it back by (gamma lambda)^(t0 - t).
+    If the task also ends at t0, "final" adds nothing there (as "terminal"), and rsl_rl still adds gamma V(s_t0)."""
     T, t0 = 15, 9
     r, v = rng.normal(size=T), rng.normal(size=T)
     term = np.zeros(T, dtype=bool)
@@ -236,6 +237,14 @@ def test_ex3_the_rules_differ_by_a_closed_form_at_the_time_out(mod, rng):
         k = (GAMMA * LAM) ** (t0 - t) if t <= t0 else 0.0
         assert a_rsl[t] - a_final[t] == pytest.approx(k * GAMMA * (v[t0] - final[t0]), abs=1e-12)
         assert a_final[t] - a_term[t] == pytest.approx(k * GAMMA * final[t0], abs=1e-12)
+    term[t0] = True                                           # the same step also ends by the task
+    a_final, _ = mod.advantages(r, v, term, trunc, 0.3, GAMMA, LAM, "final", final_values=final)
+    a_rsl, _ = mod.advantages(r, v, term, trunc, 0.3, GAMMA, LAM, "pre_step")
+    a_term, _ = mod.advantages(r, v, term, trunc, 0.3, GAMMA, LAM, "terminal")
+    assert np.allclose(a_final, a_term, rtol=0, atol=1e-12)
+    for t in range(T):
+        k = (GAMMA * LAM) ** (t0 - t) if t <= t0 else 0.0
+        assert a_rsl[t] - a_term[t] == pytest.approx(k * GAMMA * v[t0], abs=1e-12)
 
 
 def test_ex3_a_constant_chain_without_the_bootstrap_has_a_clock(mod):

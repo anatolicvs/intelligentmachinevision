@@ -152,6 +152,8 @@ def test_ex3_each_stage_closes_part_of_the_gap_on_held_out_motions(mod):
     """Fit on the four excitation motions, check on the 46 other motions. On average the fitted actuator model beats
     the ideal servo on every arm joint; the play operator helps where gravity loads the joint (shoulder_lift,
     elbow_flex). A single motion can still go the other way: the test compares means.
+    The dead time follows the rule of Ex 3, recomputed here with first_order: the smallest simulated position error.
+    On these motions the one-step residual of the fit picks another dead time for shoulder_lift.
     """
     train = [helpers.load_sage(m) for m in helpers.TRAIN]
     held = [helpers.load_sage(m) for m in helpers.held_out()]
@@ -161,8 +163,17 @@ def test_ex3_each_stage_closes_part_of_the_gap_on_held_out_motions(mod):
     fitted = {j: [] for j in range(5)}
     played = {j: [] for j in range(5)}
     for j in range(5):
-        delay, _, fit = mod.best_delay([(m["q_cmd"][:, j], m["q"][:, j]) for m in train], range(0, 9))
-        pairs = [(mod.simulate_fopdt(m["q_cmd"][:, j], m["q"][0, j], fit["alpha"], fit["offset"], delay),
+        segments = [(m["q_cmd"][:, j], m["q"][:, j]) for m in train]
+        delay, rmse, fit = mod.best_delay(segments, range(0, 9))
+        output_error = {}
+        for d in range(0, 9):
+            f = mod.fit_fopdt(segments, d)
+            if 0.0 < f["alpha"] < 2.0:
+                e = np.concatenate([first_order(u, q[0], f["alpha"], f["offset"], d) - q for u, q in segments])
+                output_error[d] = float(np.sqrt(np.mean(e ** 2)))
+        assert delay == min(output_error, key=output_error.get), (j, delay, output_error)
+        assert rmse == pytest.approx(output_error[delay], rel=1e-9)
+        pairs =[(mod.simulate_fopdt(m["q_cmd"][:, j], m["q"][0, j], fit["alpha"], fit["offset"], delay),
                   m["q"][:, j]) for m in train]
         width, _ = mod.fit_backlash(pairs, np.radians(np.arange(0.0, 3.01, 0.05)))
         for m in held:

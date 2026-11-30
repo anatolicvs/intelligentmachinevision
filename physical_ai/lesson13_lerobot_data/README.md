@@ -59,7 +59,7 @@ flowchart LR
 | Data | `pixi run --frozen -e pora python physical_ai/check.py fetch --lesson 13` on a machine with internet |
 | Open datasets | `lerobot/pusht` (MIT) and four `sreetz-nv` datasets with Apache-2.0: in `$IMV_DATA/physical_ai/lesson13/` |
 | Datasets without a license tag | `so101_teleop_vials_rack_left` and `..._sim_and_real`: in the private copy `third_party/_web/physical_ai_data/lesson13/` (tests marked `private`) |
-| Private copy of the NVIDIA pages | Not needed for the tests. Only `check.py cite` and `check.py copycheck` read it. |
+| Private copy of the NVIDIA pages | The marker `private` needs it, so the 4 tests of the two datasets above need it too. `check.py cite` and `check.py copycheck` read it. |
 | Background | Lesson 12 (a recording repeats a run), [`vla/tutorials/04_groot_dataset_and_tail_padding.py`](../../vla/tutorials/04_groot_dataset_and_tail_padding.py) (the action encodings of GR00T) |
 
 ## Quickstart
@@ -181,7 +181,8 @@ The rename follows the camera roles of the Operating page: `wrist` is the grippe
 
 **Source pitfall.** The GR00T page trains with the modality map `front` to `ego` and `wrist` to `external_D455`.
 The Sim Evaluation page evaluates with the rename map `external_D455` to `front` and `ego` to `wrist`.
-So in evaluation each policy input sees the other camera (key `camera_feeds`). `test_ex3_the_course_camera_maps_swap_the_inputs` shows it.
+A policy trained as the GR00T page shows then sees the other camera at each input (key `camera_feeds`).
+`test_ex3_the_course_camera_maps_swap_the_inputs` shows it. The Sim Evaluation page loads a finished checkpoint and does not show its map.
 The Operating page warns that swapped cameras make the policy fail.
 
 **Source pitfall.** The Models table names the co-trained policy "75 sim + 50 real".
@@ -224,7 +225,7 @@ Later lessons ask these questions again.
 |---|---|
 | How does a v3.0 reader find the rows of one episode? | Any lesson that trains on LeRobot data |
 | Which five fields must two datasets share before a merge? | Lesson 14: real and simulated logs of one arm |
-| What does Cosmos change in an episode, and what does it keep? | Lesson 08: synthetic data and its labels |
+| What does Cosmos change in an episode, and what does it keep? | Lesson 14: the closing table of strategies and gaps |
 
 ## Not run here
 

@@ -213,6 +213,8 @@ def test_extB_named_poses_survive_repeats_jogs_drift(mod, rng):
         assert mod.apply_named(stream, 100.0, offsets) == 100.0 + offsets[intended[-1][1]]
         assert mod.apply_named(stream + stream, 100.0, offsets) == mod.apply_named(stream, 100.0, offsets)
         drifted += mod.apply_jogs(stream, 100.0, offsets) != mod.apply_jogs(intended, 100.0, offsets)
+        late = stream + [py.choice(intended)]          # a late copy of an older request: only its id stops it
+        assert mod.apply_named(late, 100.0, offsets) == 100.0 + offsets[intended[-1][1]]
     assert drifted > 0
 
 

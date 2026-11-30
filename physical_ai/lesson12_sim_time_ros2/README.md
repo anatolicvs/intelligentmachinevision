@@ -56,7 +56,7 @@ flowchart LR
 | Environment | `ros` (ROS 2 Jazzy from RoboStack: rclpy, tf2_ros, rosbag2 with MCAP). `check.py` starts it with `pixi run`. One test also starts `pora`. |
 | Working directory | The repository root |
 | Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
-| Network | Each run uses its own ROS domain from 1 to 101 and LOCALHOST discovery. Runs on a shared machine stay apart. |
+| Network | Each run draws a ROS domain from 1 to 101 and uses LOCALHOST discovery. Two runs on one machine meet only when they draw the same domain. |
 | Background | [`mobile_robotics/sheet02_locomotion`](../../mobile_robotics/sheet02_locomotion/README.md) (diff drive), lesson 00 (records of runs) |
 
 ## Quickstart
@@ -235,6 +235,7 @@ Robot 2 moves 0 m (key `two_robots.robot2_max_motion_m`).
 The Agent Bootcamp page compares relative jogs with named poses, and it asks for a request id on each command.
 A network can deliver a command twice. A named pose with a request id is idempotent: a repeat changes nothing.
 A relative jog adds its step again.
+The id matters when a copy arrives late, after a newer request. The test sends such late copies too.
 
 **Do.** Fill in `apply_named` and `apply_jogs`.
 

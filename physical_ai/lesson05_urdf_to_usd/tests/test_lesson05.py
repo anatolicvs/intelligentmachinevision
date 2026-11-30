@@ -289,7 +289,7 @@ def test_ex3_audit_passes_a_correct_conversion(mod, rng, tmp_path):
 
 
 def test_ex3_audit_finds_each_broken_conversion(mod, rng, tmp_path):
-    """Four conversions with one known fault each. The audit must name exactly the checks that the fault breaks."""
+    """Five conversions with one known fault each. The audit must name exactly the checks that the fault breaks."""
     solution = course.load(course.lesson_dir(__file__), "solution")
 
     def frames_identity(j):
@@ -305,16 +305,25 @@ def test_ex3_audit_finds_each_broken_conversion(mod, rng, tmp_path):
     def no_tilt(inertial):
         return solution.mass_spec(dict(inertial, rpy=np.zeros(3)))
 
+    def gearing_sign(j):
+        spec = solution.usd_joint(j)
+        if spec["mimic"] is not None:
+            spec = dict(spec, mimic=dict(spec["mimic"], gearing=-spec["mimic"]["gearing"]))
+        return spec
+
     cases = {"frames": dict(joint_fn=frames_identity), "radians": dict(joint_fn=radians),
-             "inertia frame": dict(mass_fn=no_tilt), "floating": dict(floating=True)}
+             "inertia frame": dict(mass_fn=no_tilt), "floating": dict(floating=True),
+             "mimic sign": dict(joint_fn=gearing_sign)}
     expected = {"frames": {"body positions", "body rotations"}, "radians": {"joint limits"},
-                "inertia frame": {"inertias"}, "floating": {"degrees of freedom", "joint types"}}
+                "inertia frame": {"inertias"}, "floating": {"degrees of freedom", "joint types"},
+                "mimic sign": {"mimic"}}
     for name, kw in cases.items():
         assert failing(audit_case(mod, rng, tmp_path, **kw)) == expected[name], name
 
 
 def test_ex3_source_pitfall_both_places_of_the_articulation_root_work(mod, rng, tmp_path):
     """SIM ingesting/02 calls an articulation root on the root link incorrect. Newton reads one articulation from
-    either place; the schema of usd-core 26.8 asks only for a prim at the root of the subtree."""
+    either place. The schema doc of usd-core 26.8 names the root body for a floating base; this test uses a fixed
+    arm."""
     for root_on in ("robot", "link"):
         assert failing(audit_case(mod, rng, tmp_path, root_on=root_on)) == set(), root_on

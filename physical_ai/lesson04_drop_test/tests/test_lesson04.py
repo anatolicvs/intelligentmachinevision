@@ -11,7 +11,7 @@ import warnings
 
 import numpy as np
 import pytest
-from pxr import Gf, UsdGeom, UsdPhysics
+from pxr import Gf, Usd, UsdGeom, UsdPhysics
 
 from physical_ai import course
 
@@ -152,9 +152,22 @@ def test_ex2_halving_the_step_halves_the_bias(mod, free_runs):
     assert bias[8] / bias[16] == pytest.approx(2.0, rel=0.01)
 
 
-def test_ex2_impact_step_is_newtons_first_contact(mod, complete_run):
+def euler_impact_loop(z0, half, g, dt):
+    """The oracle of impact_step: step semi-implicit Euler until the height is at or below `half`."""
+    z, v, n = z0, 0.0, 0
+    while z > half:
+        n, v = n + 1, v - g * dt
+        z += v * dt
+    return n
+
+
+def test_ex2_impact_step_is_newtons_first_contact(mod, complete_run, rng):
+    for _ in range(5):
+        z0, half, g, dt = rng.uniform(0.5, 3.0), rng.uniform(0.01, 0.4), rng.uniform(1.0, 20.0), rng.uniform(1e-4, 1e-2)
+        assert mod.impact_step(z0, half, g, dt) == euler_impact_loop(z0, half, g, dt)
     first = int(np.argmax(complete_run["z"] <= HALF + 1e-4)) + 1            # steps are counted from 1
     k = mod.impact_step(Z0, HALF, G, complete_run["dt"])
+    assert k == euler_impact_loop(Z0, HALF, G, complete_run["dt"])
     assert abs(first - k) <= 1
     assert abs(k * complete_run["dt"] - math.sqrt(2 * (Z0 - HALF) / G)) <= complete_run["dt"]
 
@@ -229,6 +242,12 @@ def test_ex3_to_si_falls_like_the_metre_stage(mod, kw):
     assert run["warnings"] == []
     assert np.max(np.abs(run["z"] - metre["z"])) < 1e-6
     assert hashlib.sha256(source.GetRootLayer().ExportToString().encode()).hexdigest() == before
+    moved = helpers.drop_stage(**kw)              # a root prim with its own op: the scale op must come first
+    unit = UsdGeom.GetStageMetersPerUnit(moved)
+    UsdGeom.Xformable(moved.GetPrimAtPath("/World")).AddTranslateOp().Set(Gf.Vec3d(0.0, 0.0, 0.5 / unit))
+    moved_si = mod.to_si(moved)                   # keep the stage: a prim needs its stage alive
+    cube = UsdGeom.Xformable(moved_si.GetPrimAtPath("/World/Cube"))
+    assert cube.ComputeLocalToWorldTransform(Usd.TimeCode.Default()).ExtractTranslation()[2] == pytest.approx(Z0 + 0.5)
 
 
 def test_ex3_source_pitfall_newton_needs_no_scene_for_gravity(case_runs):

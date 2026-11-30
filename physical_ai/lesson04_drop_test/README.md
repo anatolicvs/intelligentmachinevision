@@ -4,7 +4,7 @@
 
 A solver steps time for every stage. It moves only what the stage describes as a body with mass.
 A drop test is therefore a test of the stage: each missing part has its own symptom.
-This lesson breaks the drop test of the Isaac Sim course in ten ways. It finds each cause from the schemas alone.
+This lesson breaks the drop test of the Isaac Sim course in nine ways. It finds each cause from the schemas alone.
 Then it measures the fall itself and the unit of gravity.
 
 | Item | Value |
@@ -185,7 +185,7 @@ MuJoCo drops the same cube and rests at 0.249892 m, within 1 mm of Newton (test 
 Two CPU runs give bit-identical traces (test `test_ex2_two_cpu_runs_are_bit_identical`).
 The impact force depends on the contact model. In one XPBD substep it reaches 165622 N. Then it settles at $`m\,g`$.
 
-**Teach back.** Your simulated cube lands 0.6 ms before the parabola says. Is the solver wrong? What do you change to halve the gap?
+**Teach back.** Your simulated cube lands 0.6 ms after the parabola says. Is the solver wrong? What do you change to halve the gap?
 
 <details>
 <summary>Model answer</summary>
@@ -239,7 +239,7 @@ Three traps. The fallback of `metersPerUnit` is 0.01, not 1. A negative or infin
 | no `metersPerUnit`, with a scene | -981.00006 | none | landed after 0.0396 s |
 | centimetres, after `to_si` | -9.81 | none | 0.4445154 m |
 
-Without a scene, the centimetre cube falls 100.0012 times less than with one (key `units.fall_ratio_scene_vs_no_scene_cm`).
+Without a scene, the centimetre cube falls 100.0012 times less than the metre cube (key `units.fall_ratio_scene_vs_no_scene_cm`).
 The stage without `metersPerUnit` is the worst case. USD reads it as centimetres and resolves 981. Newton reads the lengths as metres and gives no warning.
 After `to_si` the centimetre stage falls exactly like the metre stage: the largest gap is 0.0 m (key `units.to_si_max_gap_m`).
 `test_ex3_gravity_equals_the_pxr_parser` compares `resolved_gravity` with pxr's parser on 12 random stages.

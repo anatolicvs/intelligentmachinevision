@@ -102,8 +102,8 @@ def test_ex1_pregrasp_moves_along_the_tool_axis(mod):
 
 def test_ex1_the_direction_of_a_stored_grasp_matters(mod):
     """ROS lab/03 names the pose of the object relative to the gripper and the gripper relative to the object.
-    They are inverses. A file that stores one of them and a planner that reads the other put the gripper 4 cm
-    away from the grasp of the end grasp."""
+    They are inverses. A file that stores one of them and a planner that reads the other put the gripper more than
+    2 cm away from the end grasp (2.7 cm for this box pose)."""
     t_wb, t_wo = helpers.base_pose(), helpers.box_poses(1, seed=5)[0]
     right = mod.grasp_in_base(t_wb, t_wo, FRAMES[3])
     wrong = mod.grasp_in_base(t_wb, t_wo, mod.invert(FRAMES[3]))
