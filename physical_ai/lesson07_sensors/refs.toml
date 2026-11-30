@@ -1,0 +1,58 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 07` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-1-rtx-viewport/establish-the-cube-link"
+section = "1. Inspect — Treat the Camera as a Virtual Sensor"
+facts = ["focalLength 50.0", "horizontalAperture 36.0"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-1-rtx-viewport/establish-the-cube-link.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/03-adding-sensors"
+section = "Ensuring Object Detection"
+facts = ["Physics lidar", "physics properties", "Rigid Body with Colliders Preset"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/03-adding-sensors.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/03-adding-sensors"
+section = "Adjusting Lidar Parameters"
+facts = ["hitting the wheels"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/03-adding-sensors.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/04-accessing-data"
+section = "Running and Visualizing in RViz"
+facts = ["too low", "such as the wheels"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/04-accessing-data.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/03-adding-sensors"
+section = "Make Obstacles Physics Objects"
+facts = ["physics objects", "colliders define the physical boundaries"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/03-adding-sensors.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/03-adding-sensors"
+section = "Enable Visualization for Lidar Beams"
+facts = ["Gray beams", "Red beams"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/03-adding-sensors.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-1-rtx-viewport/give-r17-machine-perception"
+section = "Find the Sensor Skills"
+facts = ["renderable USD geometry", "not PhysX collision or rigid-body schemas"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-1-rtx-viewport/give-r17-machine-perception.html"

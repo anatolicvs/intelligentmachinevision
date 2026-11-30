@@ -48,13 +48,25 @@ def default_home() -> Path:
     return Path(os.environ.get("COMPVLA_HOME", data / "compvla"))
 
 
-def load_frames(root: Path, task: str, episodes: list[int] | None, stride: int):
-    """A data set with chunks of 25 future actions, and the frame indices to test: each ``stride``-th frame."""
+def load_frames(root: Path, task: str, episodes: int | None, stride: int):
+    """A data set with chunks of 25 future actions, and the frames to test: each ``stride``-th frame of the first episodes.
+
+    episodes: how many episodes to take, None for all. Returns (data set, frame indices, episode count, frame count).
+    The episode filter of LeRobot v0.4.3 fails on these data sets (a column-order error in load_nested_dataset),
+    so this function loads the whole data set and takes the frame ranges from the episode table.
+    """
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
 
-    dataset = LeRobotDataset(task, root=root / task, episodes=episodes, video_backend="pyav",
+    dataset = LeRobotDataset(task, root=root / task, video_backend="pyav",
                              delta_timestamps={"action": [i / FPS for i in range(CHUNK)]})
-    return dataset, list(range(0, len(dataset), stride))
+    count = dataset.num_episodes if episodes is None else min(episodes, dataset.num_episodes)
+    indices, frames = [], 0
+    for episode in range(count):
+        row = dataset.meta.episodes[episode]
+        first, last = int(row["dataset_from_index"]), int(row["dataset_to_index"])
+        indices.extend(range(first, last, stride))
+        frames += last - first
+    return dataset, indices, count, frames
 
 
 def collect(dataset, indices, batch_size: int, workers: int, policy=None, preprocessor=None, postprocessor=None, seed: int = 0):
@@ -166,14 +178,17 @@ def main() -> int:
         print(f"[compvla_open_loop] no checkpoint in {run_dir}/checkpoints")
         return 1
 
-    heldout, heldout_idx = load_frames(args.home / "datasets" / "lerobot_heldout", args.task, None, args.stride)
-    train, train_idx = load_frames(args.home / "datasets" / "lerobot", args.task, list(range(heldout.num_episodes)), args.stride)
+    heldout, heldout_idx, heldout_episodes, heldout_frames = load_frames(
+        args.home / "datasets" / "lerobot_heldout", args.task, None, args.stride)
+    train, train_idx, train_episodes, train_frames = load_frames(
+        args.home / "datasets" / "lerobot", args.task, heldout_episodes, args.stride)
     train_mean = np.asarray(train.meta.stats["action"]["mean"], dtype=float)
     out: dict = {
         "run": args.run, "task": args.task, "instruction": heldout[0]["task"],
         "chunk_steps": CHUNK, "fps": FPS, "frame_stride": args.stride, "sample_seed": 0, "denoising_steps": None,
-        "heldout": {"episodes": heldout.num_episodes, "frames": len(heldout), "tested_frames": len(heldout_idx)},
-        "train": {"episodes": train.num_episodes, "frames": len(train), "tested_frames": len(train_idx)},
+        "heldout": {"episodes": heldout_episodes, "frames": heldout_frames, "tested_frames": len(heldout_idx)},
+        "train": {"episodes": train_episodes, "frames": train_frames, "tested_frames": len(train_idx),
+                  "note": "the first episodes of the training set, as many as the held-out set has"},
         "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
         "checkpoints": {}, "baselines": {},
     }

@@ -1,0 +1,252 @@
+{
+ "meta": {
+  "lesson": "lesson02_usd_assets",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "2d69ba2+dirty",
+  "slurm_job": null,
+  "env": "newton",
+  "python": "3.12.16",
+  "device": "cpu",
+  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "quick": false,
+  "versions": {
+   "usd-core": "26.8",
+   "numpy": "2.5.5",
+   "newton": "1.8.0",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "sources": {
+  "layers.page_workflow": "TWIN materials-assembly/replace-asset-materials, Create a Material Override Sublayer: the steps with pxr on a machine file that binds its own material; test test_ex1_the_page_override_sublayer_loses_and_rewrites_the_machine_file",
+  "layers.app_layer": "open_with_app_layer(); test test_ex1_an_app_layer_wins_and_the_source_keeps_its_bytes",
+  "layers.random_trees": "layer_order() and winner() against Usd.Stage.GetLayerStack and UsdAttribute.GetPropertyStack on random sublayer trees; tests test_ex1_*",
+  "payloads.traverse_counts": "stage.Traverse() on line files of 5 stations; test test_ex2_payload_counts_follow_the_load_set",
+  "payloads.inventory_unloaded": "inventory() against a plain Sdf read of the line file; test test_ex2_inventory_reads_the_ids_of_unloaded_stations",
+  "payloads.variants": "add_variant(); test test_ex2_a_variant_changes_the_prims_not_the_files",
+  "instancing.rows": "prim_budget() against UsdUtils.ComputeUsdStageStats; test test_ex3_budget_equals_the_stage_statistics_of_openusd",
+  "instancing.robots_two_variant_choices": "test test_ex3_one_file_with_two_variant_choices_makes_two_prototypes",
+  "checklist.palletizer_scene": "checklist() on newton/examples/assets/palletizer_scene.usda (Newton 1.8.0, Apache-2.0); test test_ext_default_prim_and_units_equal_the_validators_of_openusd",
+  "checklist.training_scene_before": "checklist() on a scene with one fault of each rule; tests test_ext_*"
+ },
+ "layers": {
+  "page_workflow": {
+   "layers": [
+    "session layer",
+    "Machine.usda",
+    "MaterialOverride.usda"
+   ],
+   "binding": "m_Own",
+   "color_is_override": false,
+   "color_winner": "Machine.usda",
+   "machine_changed": true,
+   "machine_now_lists": [
+    "./MaterialOverride.usda"
+   ]
+  },
+  "app_layer": {
+   "layers": [
+    "session layer",
+    "App.usda",
+    "Machine.usda"
+   ],
+   "binding": "m_PolishedSteel",
+   "color_is_override": true,
+   "color_winner": "App.usda",
+   "machine_changed": false,
+   "machine_now_lists": []
+  },
+  "random_trees": {
+   "trials": 50,
+   "layer_order_agrees": 50,
+   "winner_agrees": 50
+  }
+ },
+ "payloads": {
+  "stations": 5,
+  "machine_parts": 20,
+  "traverse_counts": {
+   "references, load all": 107,
+   "references, load none": 107,
+   "payloads, load all": 107,
+   "payloads, load none": 2,
+   "payloads, load one": 23
+  },
+  "inventory_unloaded": {
+   "traverse": 0,
+   "ours": 5,
+   "ids": [
+    100,
+    101,
+    102,
+    103,
+    104
+   ]
+  },
+  "variants": {
+   "counts": {
+    "None": 4,
+    "gripper": 8
+   }
+  }
+ },
+ "instancing": {
+  "prop_prims": 51,
+  "rows": [
+   {
+    "copies": 1,
+    "instanced": 53,
+    "instanced_agrees": true,
+    "plain": 52,
+    "plain_agrees": true
+   },
+   {
+    "copies": 2,
+    "instanced": 54,
+    "instanced_agrees": true,
+    "plain": 103,
+    "plain_agrees": true
+   },
+   {
+    "copies": 5,
+    "instanced": 57,
+    "instanced_agrees": true,
+    "plain": 256,
+    "plain_agrees": true
+   },
+   {
+    "copies": 10,
+    "instanced": 62,
+    "instanced_agrees": true,
+    "plain": 511,
+    "plain_agrees": true
+   },
+   {
+    "copies": 25,
+    "instanced": 77,
+    "instanced_agrees": true,
+    "plain": 1276,
+    "plain_agrees": true
+   },
+   {
+    "copies": 50,
+    "instanced": 102,
+    "instanced_agrees": true,
+    "plain": 2551,
+    "plain_agrees": true
+   },
+   {
+    "copies": 100,
+    "instanced": 152,
+    "instanced_agrees": true,
+    "plain": 5101,
+    "plain_agrees": true
+   },
+   {
+    "copies": 250,
+    "instanced": 302,
+    "instanced_agrees": true,
+    "plain": 12751,
+    "plain_agrees": true
+   },
+   {
+    "copies": 500,
+    "instanced": 552,
+    "instanced_agrees": true,
+    "plain": 25501,
+    "plain_agrees": true
+   },
+   {
+    "copies": 1000,
+    "instanced": 1052,
+    "instanced_agrees": true,
+    "plain": 51001,
+    "plain_agrees": true
+   }
+  ],
+  "at_25": {
+   "copies": 25,
+   "instanced": 77,
+   "instanced_agrees": true,
+   "plain": 1276,
+   "plain_agrees": true
+  },
+  "robots_two_variant_choices": {
+   "total": 23,
+   "prototypes": 2,
+   "instances": 4
+  }
+ },
+ "checklist": {
+  "palletizer_scene": [
+   {
+    "rule": "default_prim",
+    "severity": "error",
+    "path": "/"
+   }
+  ],
+  "training_scene_before": [
+   {
+    "rule": "absolute_path",
+    "severity": "warning",
+    "path": "robot_by_hand.usda"
+   },
+   {
+    "rule": "kind",
+    "severity": "error",
+    "path": "World/Prop_0000"
+   },
+   {
+    "rule": "kind",
+    "severity": "error",
+    "path": "World/Prop_0001"
+   },
+   {
+    "rule": "kind",
+    "severity": "error",
+    "path": "World/Prop_0002"
+   },
+   {
+    "rule": "kind",
+    "severity": "error",
+    "path": "World/Prop_0003"
+   },
+   {
+    "rule": "kind",
+    "severity": "error",
+    "path": "World/Prop_0004"
+   },
+   {
+    "rule": "kind",
+    "severity": "error",
+    "path": "World/Prop_0005"
+   },
+   {
+    "rule": "kind",
+    "severity": "error",
+    "path": "World/Prop_0006"
+   },
+   {
+    "rule": "kind",
+    "severity": "error",
+    "path": "World/Prop_0007"
+   },
+   {
+    "rule": "kind",
+    "severity": "error",
+    "path": "World/Robot"
+   },
+   {
+    "rule": "units",
+    "severity": "warning",
+    "path": "/"
+   },
+   {
+    "rule": "units",
+    "severity": "warning",
+    "path": "/"
+   }
+  ],
+  "training_scene_after": []
+ }
+}

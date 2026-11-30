@@ -1,0 +1,154 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 11` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/04-simple-agents"
+section = "Adding Actions"
+facts = ["default=0.033", "\"shoulder_lift\": 0.12", "scale=0.02", "relative to its current measured joint position"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/04-simple-agents.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/04-simple-agents"
+section = "Updating Environment Configuration"
+facts = ["18 values", "self.decimation = 4", "self.sim.dt = 1.0 / 120.0"]
+used_in = "Ex 1, Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/04-simple-agents.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/04-simple-agents"
+section = "Zero Agent"
+facts = ["zero actions do not guarantee a fixed pose"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/04-simple-agents.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/02-so101-robot"
+section = "Describing the Action Space"
+facts = ["five for the arm and one for the gripper"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/02-so101-robot.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/05-teacher-policy"
+section = "How the Reward Helpers Produce Feedback"
+facts = ["60 policy values and 63 critic values"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/05-teacher-policy.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/05-teacher-policy"
+section = "What the Observation Helpers Read"
+facts = ["Each contributes 13 values", "XYZW order", "stacks four values"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/05-teacher-policy.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/06-distilled-policy"
+section = "From Joint State to Proprioception"
+facts = ["24-value vector"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/06-distilled-policy.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/06-distilled-policy"
+section = "Distillation Training Configuration"
+facts = ["swapping joint positions and velocities"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/06-distilled-policy.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "robot-learning-fundamentals/07-policy-distillation"
+section = "The Distillation Loop"
+facts = ["how will the physical robot measure it?"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/robot-learning-fundamentals/07-policy-distillation.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "transfer-policies-from-simulation-to-reality/05-bridging-the-gap-policy-robustness/01-leveraging-privileged-information"
+section = "Asymmetric Actor-Critic"
+facts = ["isn’t used during deployment"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/transfer-policies-from-simulation-to-reality/05-bridging-the-gap-policy-robustness/01-leveraging-privileged-information.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/03-vial-and-rack"
+section = "Adding Objects to the Scene"
+facts = ["0.05 N by default", "The fixed jaw reports unfiltered contacts"]
+used_in = "Ex 3, source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/03-vial-and-rack.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/05-teacher-policy"
+section = "Giving the Teacher Feedback"
+facts = ["ten consecutive control steps"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/05-teacher-policy.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/05-teacher-policy"
+section = "How Placement Ends an Episode"
+facts = ["two consecutive steps", "already reached milestones stay recorded"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/05-teacher-policy.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/05-teacher-policy"
+section = "Evaluate the Teacher Policy"
+facts = ["128 home starts repeated eight times"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/05-teacher-policy.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/05-teacher-policy"
+section = "Analyzing the Teacher’s Results"
+facts = ["1,020 of 1,024 episodes", "99.61% success rate"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/05-teacher-policy.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/06-distilled-policy"
+section = "Analyzing the Student’s Results"
+facts = ["1,014 of 1,024 episodes", "0.59 percentage points"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/06-distilled-policy.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/07-managing-experiments"
+section = "Optional: Repeat an Experiment"
+facts = ["favorable random seed"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/07-managing-experiments.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "robot-learning-fundamentals/06-reward-design-and-policy-evaluation"
+section = "Evaluating Learned Policies"
+facts = ["This is an estimate, not a guarantee."]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/robot-learning-fundamentals/06-reward-design-and-policy-evaluation.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "11-sim-evaluation"
+section = "Watching the Evaluation"
+facts = ["between 50-70%"]
+used_in = "Ex 3, source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/11-sim-evaluation.html"

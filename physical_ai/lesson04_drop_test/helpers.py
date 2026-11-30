@@ -29,6 +29,7 @@ DT = 1.0 / FPS / SUBSTEPS
 Z0 = 1.0                 # m: the cube starts with its center 1 m above the ground (SIM sil/04 script)
 SIZE = 0.5               # m: edge of the cube of the same script
 DENSITY = 1000.0         # kg/m^3: Newton's default shape density; the cube has 125 kg
+ITERATIONS = 10          # XPBD iterations of each substep, as in the Newton course
 
 
 # ----------------------------------------------------------------------------------------------- stages
@@ -37,7 +38,8 @@ def drop_stage(*, mpu: float | None = 1.0, up: str = "Z", scene: bool = True, gr
                ground: bool = True, mesh: bool = False, z0: float = Z0, size: float = SIZE) -> Usd.Stage:
     """The drop test as an in-memory stage. Lengths z0 and size are in metres; the stage stores them in its units.
 
-    mpu       metersPerUnit; None leaves it unauthored (the USD fallback is 0.01, centimetres)
+    mpu       metersPerUnit; None leaves it unauthored (the USD fallback is 0.01, centimetres). The stage then
+              keeps the lengths in metres: an author who thinks in metres and forgets the metadata
     up        upAxis "Z" or "Y"
     scene     a PhysicsScene prim; gravity authors its magnitude in stage units per s^2 (None: unauthored)
     rigid     UsdPhysics.RigidBodyAPI on the cube; kinematic sets physics:kinematicEnabled
@@ -45,7 +47,7 @@ def drop_stage(*, mpu: float | None = 1.0, up: str = "Z", scene: bool = True, gr
     ground    a plane with a collider at height 0
     mesh      the cube as a UsdGeom.Mesh (Isaac Sim: Create > Mesh > Cube) instead of a UsdGeom.Cube
     """
-    unit = 0.01 if mpu is None else mpu
+    unit = 1.0 if mpu is None else mpu
     stage = Usd.Stage.CreateInMemory()
     UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z if up == "Z" else UsdGeom.Tokens.y)
     if mpu is not None:
@@ -115,7 +117,7 @@ def newton_import(stage: Usd.Stage, device: str = "cpu") -> tuple[Any, list[str]
 
 
 def newton_drop(stage: Usd.Stage, seconds: float = 1.0, *, substeps: int = SUBSTEPS, device: str = "cpu",
-                sensor: bool = False, iterations: int = 10) -> dict[str, Any]:
+                sensor: bool = False, iterations: int = ITERATIONS) -> dict[str, Any]:
     """Run the drop in Newton with the loop of the Newton course: clear forces, collide, step, swap.
 
     Returns t and z of body 0 after each substep (s, stage units), the contact force on body 0 (N, if `sensor`),
@@ -216,7 +218,7 @@ def graph_drop(substeps: int, frames: int, device: str, mode: str = "eager") -> 
     with wp.ScopedDevice(device):
         states = [model.state(), model.state()]
         control = model.control()
-        solver = newton.solvers.SolverXPBD(model, iterations=10)
+        solver = newton.solvers.SolverXPBD(model, iterations=ITERATIONS)
         pipeline = newton.CollisionPipeline(model)
         contacts = pipeline.contacts()
         names = {"s0": 0, "s1": 1}                     # the Python names state_0 and state_1 of the course
@@ -255,21 +257,26 @@ def graph_drop(substeps: int, frames: int, device: str, mode: str = "eager") -> 
 
 # ----------------------------------------------------------------------------------------------- plots
 def plot_symptoms(traces: dict[str, dict[str, Any]], path) -> None:
-    """Ex 1: height of the cube over time for each stage of CASES (one line per stage)."""
-    fig, ax = plots.figure(7.2, 4.0)
-    colors = [plots.COLORS[k] for k in ("state", "data", "uncertainty", "weight", "model")]
-    for i, (name, tr) in enumerate(traces.items()):
-        style = "-" if i < 5 else "--"
+    """Ex 1: height of the cube over time, one small panel for each stage of CASES."""
+    names = list(traces)
+    fig, axes = plots.figure(11.0, 4.6, nrows=2, ncols=(len(names) + 1) // 2, sharex=True, sharey=True)
+    for ax, name in zip(axes.flat, names):
+        tr = traces[name]
+        color = plots.COLORS["state"] if tr["cause"] == "ok" else plots.COLORS["uncertainty"]
         if len(tr["t"]):
-            ax.plot(tr["t"], tr["z_m"], style, color=colors[i % 5], lw=1.6, label=f"{name}: {tr['cause']}")
+            ax.plot(tr["t"], tr["z_m"], color=color, lw=2.0)
         else:
-            ax.plot([], [], " ", label=f"{name}: {tr['cause']} (no body)")
-    ax.axhline(SIZE / 2, color="0.5", lw=0.8, ls=":")
-    ax.set_xlabel("time [s]")
-    ax.set_ylabel("height of the cube center [m]")
-    ax.set_ylim(-1.0, 1.1)
-    ax.set_title("What the solver sees: one symptom for each missing part (Newton, XPBD, CPU)")
-    ax.legend(fontsize=7, loc="lower left", ncol=2)
+            ax.text(0.3, 0.4, "no body:\nnothing\nto step", ha="center", va="center", fontsize=8)
+        ax.axhline(SIZE / 2, color="0.5", lw=0.8, ls=":")
+        ax.axhline(0.0, color="0.3", lw=0.8)
+        ax.set_title(f"{name}\n-> {tr['cause']}", fontsize=8)
+        ax.set_ylim(-0.9, 1.1)
+    for ax in axes[1]:
+        ax.set_xlabel("time [s]", fontsize=8)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("cube center [m]", fontsize=8)
+    fig.suptitle("Ex 1: the cause from the schemas, the symptom in Newton (XPBD, CPU). Dotted: rest height 0.25 m",
+                 fontsize=10)
     plots.save(fig, path)
 
 
@@ -312,14 +319,15 @@ def plot_units(units: dict[str, Any], path) -> None:
     plots.save(fig, path)
 
 
-def drop_gif(newton_run: dict[str, Any], mujoco_run: dict[str, Any], path, frames: int = 45) -> None:
-    """Extension: the drop with the reading of an accelerometer at the cube center (MuJoCo), side view."""
+def drop_gif(newton_run: dict[str, Any], mujoco_run: dict[str, Any], path, frames: int = 45,
+             until: float = 0.8) -> None:
+    """Extension: the Newton drop (left) and the accelerometer reading of the MuJoCo drop (right), up to `until` s."""
     import matplotlib.patches as patches
     images = []
     t, z = newton_run["t"], newton_run["z"]
-    stride = max(1, len(t) // frames)
-    for k in range(0, len(t), stride):
-        fig, (a, b) = plots.figure(6.4, 3.2, ncols=2, gridspec_kw={"width_ratios": [1, 1.4]})
+    for tk in np.linspace(t[0], min(until, t[-1]), frames):
+        k = int(np.argmin(np.abs(t - tk)))
+        fig, (a, b) = plots.figure(7.2, 3.2, ncols=2, gridspec_kw={"width_ratios": [1, 1.6]})
         a.add_patch(patches.Rectangle((-0.25, z[k] - 0.25), 0.5, 0.5, color=plots.COLORS["state"]))
         a.axhline(0.0, color="0.3", lw=2.0)
         a.set_xlim(-0.8, 0.8)
@@ -327,17 +335,19 @@ def drop_gif(newton_run: dict[str, Any], mujoco_run: dict[str, Any], path, frame
         a.set_aspect("equal")
         a.set_xticks([])
         a.set_ylabel("height [m]")
-        a.set_title(f"t = {t[k]:.2f} s")
-        km = min(len(mujoco_run["t"]) - 1, k)
+        a.set_title(f"Newton, t = {t[k]:.2f} s", fontsize=9)
+        km = int(np.argmin(np.abs(mujoco_run["t"] - t[k])))
         b.plot(mujoco_run["t"][: km + 1], mujoco_run["acc"][: km + 1, 2], color=plots.COLORS["data"], lw=1.6)
-        b.axhline(G, color=plots.COLORS["model"], ls="--", lw=0.8)
-        b.set_xlim(0.0, t[-1])
-        b.set_ylim(-2.0, 60.0)
+        b.axhline(G, color=plots.COLORS["model"], ls="--", lw=0.8, label="g = 9.81")
+        b.set_xlim(0.0, until)
+        b.set_ylim(-2.0, 40.0)
         b.set_xlabel("time [s]")
-        b.set_ylabel("accelerometer z [m/s^2]")
-        b.set_title("specific force")
+        b.set_ylabel("reading z [m/s^2]")
+        b.set_title("MuJoCo accelerometer: 0 in the fall, g at rest", fontsize=9)
+        b.legend(fontsize=7, loc="upper left")
+        fig.tight_layout()
         images.append(plots.frame_of(fig))
-    plots.gif(images, path, fps=15)
+    plots.gif(images, path, fps=12)
 
 
 def stage_text(stage: Usd.Stage) -> str:

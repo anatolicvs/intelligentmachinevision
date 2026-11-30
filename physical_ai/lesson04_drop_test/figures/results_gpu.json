@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "lesson": "lesson04_drop_test",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "2d69ba2+dirty",
+  "slurm_job": "26041731",
+  "env": "newton",
+  "python": "3.12.16",
+  "device": "cuda:0",
+  "cpu": "AMD EPYC 9555 64-Core Processor",
+  "quick": false,
+  "versions": {
+   "newton": "1.8.0",
+   "warp-lang": "1.19.0+cu12",
+   "usd-core": "26.8",
+   "mujoco": "3.17.0",
+   "numpy": "2.5.5"
+  }
+ },
+ "sources": {
+  "graph": "helpers.graph_drop on cuda:0, 8 substeps: eager, the loop of NEW core-concepts (capture after an eager frame) and the loop of NEW robot-control (capture in frame 0); substeps_done: the Euler step count of each frame height; tests test_gpu_*; timing: wall clock of one graph_drop call of 121 frames (model build included) after a warm-up call"
+ },
+ "graph": {
+  "device": "NVIDIA H200 NVL",
+  "capture_does_not_step": true,
+  "eager_8": {
+   "substeps_done": [
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80
+   ]
+  },
+  "graph_8": {
+   "substeps_done": [
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80
+   ],
+   "max_gap_to_eager_m": 0.0
+  },
+  "capture_first_8": {
+   "substeps_done": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72
+   ]
+  },
+  "timing_121_frames": {
+   "eager_s": 1.176,
+   "eager_frames": 121,
+   "graph_s": 0.281,
+   "graph_frames": 121
+  }
+ }
+}

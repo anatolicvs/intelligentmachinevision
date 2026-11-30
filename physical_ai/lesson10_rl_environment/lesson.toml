@@ -1,0 +1,10 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson10_rl_environment"
+title = "An RL environment is a fixed order of small terms"
+env = "pora"                      # NumPy, MuJoCo 4.0.1, torch (CPU); the oracles run in the Isaac Lab interpreter
+tier = 1
+markers = ["oracle", "slow"]
+budget_tests_s = 240              # measured 165 s on an interactive node; the PPO extension test takes 60 s
+
+[forbid]                          # the tests use these as the oracles of Ex 3
+advantages = ["reinforcement_learning", "rl.ppo_reference", "rsl_rl", "torch"]

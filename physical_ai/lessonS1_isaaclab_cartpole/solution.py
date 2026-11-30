@@ -44,29 +44,33 @@ def accelerations(state, force, p):
 def control_step(state, action, p, implicit_damping=True):
     """Ex 2: one policy step of Isaac-Cartpole: the action holds for `decimation` physics steps of `dt`.
 
-    The cart force is clip(action_scale * action, -effort_limit, effort_limit) - cart_damping * x_dot.
+    Two forces act on the cart joint:
+      the action force  action_scale * action. Isaac Lab applies it as it is, without a limit.
+      the drive force   clip(-cart_damping * x_dot, -effort_limit, effort_limit). The effort limit acts here.
     Each physics step is a semi-implicit Euler step: first the speeds, then the positions with the new speeds.
     With implicit_damping, the damping acts on the new speed, as in MuJoCo's implicitfast integrator:
-        (A(theta) + h D) dv = h rhs,   D = diag(cart_damping, 0)
+        (A(theta) + dt D) dv = dt rhs,   D = diag(cart_damping, 0)
+    The training stack keeps the term dt D also while the drive force sits at its limit.
     state (..., 4), action (...) -> the state after the policy step (..., 4).
     """
     s = np.array(state, dtype=np.float64, copy=True)
     a = np.asarray(action, dtype=np.float64)
-    applied = np.clip(p["action_scale"] * a, -p["effort_limit"], p["effort_limit"])
-    h, c = p["dt"], p["cart_damping"]
+    applied = p["action_scale"] * a
+    h, c, limit = p["dt"], p["cart_damping"], p["effort_limit"]
     big_m, m, l, inertia, g = p["cart_mass"], p["pole_mass"], p["com"], p["pole_inertia"], p["g"]
     for _ in range(int(p["decimation"])):
+        drive = np.clip(-c * s[..., 2], -limit, limit)
         if implicit_damping:
             sin, cos = np.sin(s[..., 1]), np.cos(s[..., 1])
             a11 = big_m + m + h * c
             a12 = -m * l * cos
             a22 = inertia + m * l * l
-            b1 = applied - c * s[..., 2] - m * l * sin * s[..., 3] ** 2
+            b1 = applied + drive - m * l * sin * s[..., 3] ** 2
             b2 = m * g * l * sin
             det = a11 * a22 - a12 * a12
             acc = np.stack([(a22 * b1 - a12 * b2) / det, (a11 * b2 - a12 * b1) / det], axis=-1)
         else:
-            acc = accelerations(s, applied - c * s[..., 2], p)
+            acc = accelerations(s, applied + drive, p)
         s[..., 2:] = s[..., 2:] + h * acc
         s[..., :2] = s[..., :2] + h * s[..., 2:]
     return s

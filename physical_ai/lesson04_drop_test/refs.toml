@@ -1,0 +1,98 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 04` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/01-building-a-simple-robot"
+section = "Creating a Visual Mesh"
+facts = ["not yet defined as a physics object"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/01-building-a-simple-robot.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/01-building-a-simple-robot"
+section = "Enabling Physics in the Scene"
+facts = ["Observe that nothing happens", "mechanics such as gravity"]
+used_in = "Ex 1, Ex 3 (source pitfall)"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/01-building-a-simple-robot.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/01-building-a-simple-robot"
+section = "Simulating Physics With a Ground Plane"
+facts = ["The cube falls indefinitely", "default unit in Isaac Sim is meters"]
+used_in = "Ex 1, Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/01-building-a-simple-robot.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "developing-robots-with-sil-in-isaac-sim/04-foundations-of-isaac-sim-scripting-with-python"
+section = "Write the USD API Script"
+facts = ["gravity = 9.8", "size = 0.5", "Gf.Vec3f(0.5,0.2,1.0)"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/developing-robots-with-sil-in-isaac-sim/04-foundations-of-isaac-sim-scripting-with-python.html"
+
+[[ref]]
+path = "getting-started-with-newton"
+page = "newton-fundamentals/core-concepts"
+section = "The Solver and Simulation Loop"
+facts = ["SolverXPBD(model, iterations=10)", "fps = 60", "sim_substeps = 8"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/newton-fundamentals/core-concepts.html"
+
+[[ref]]
+path = "getting-started-with-newton"
+page = "newton-fundamentals/core-concepts"
+section = "Accelerating With CUDA Graph Capture"
+facts = ["records the exact sequence of kernel launches", "roughly 1376 ms", "roughly 167 ms"]
+used_in = "GPU extension"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/newton-fundamentals/core-concepts.html"
+
+[[ref]]
+path = "getting-started-with-newton"
+page = "newton-fundamentals/robot-control"
+section = "Torque Control With Control.joint_f"
+facts = ["On the first GPU frame we capture"]
+used_in = "GPU extension (source pitfall)"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/newton-fundamentals/robot-control.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-2-simready-physics/connect-ovphysx"
+section = "Run the First Drop Test"
+facts = ["rigidBodyCount: 0", "Nothing moves."]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-2-simready-physics/connect-ovphysx.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-2-simready-physics/prove-the-rehearsal"
+section = "Second Drop Test: Give the World Its Rules"
+facts = ["Relying on unstated runtime defaults"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-2-simready-physics/prove-the-rehearsal.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-2-simready-physics/prove-the-rehearsal"
+section = "Decide Before You Build"
+facts = ["Z-up, centimeter metrics"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-2-simready-physics/prove-the-rehearsal.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "training-healthcare-robots-from-scratch/02-data-loading/02-loading-custom-assets"
+section = "Add the Phantom model"
+facts = ["Kinematic Enabled", "notice how the phantom falls"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/02-data-loading/02-loading-custom-assets.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "using-simready-assets"
+section = "Try an Asset in Your Scene"
+facts = ["does not validate its simulation behavior"]
+used_in = "Overview"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/using-simready-assets.html"

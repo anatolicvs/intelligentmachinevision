@@ -27,7 +27,18 @@
  },
  "tokenizer": {
   "repository": "google/paligemma-3b-pt-224",
-  "gated": true
+  "gated": true,
+  "revision": "35e4f46485b4d07967e7e9935bc3786aad50687c",
+  "class": "GemmaTokenizerFast",
+  "tokens": 257153,
+  "files": [
+   "added_tokens.json",
+   "special_tokens_map.json",
+   "tokenizer.json",
+   "tokenizer.model",
+   "tokenizer_config.json"
+  ],
+  "check": "loads with HF_HUB_OFFLINE=1; the Cup Dispense instruction gives 9 tokens: BOS first, a newline last"
  },
  "note": "install_seconds is the output of the script for the first install with 110 pins; matplotlib and 5 more pins came later with uv pip sync."
 }

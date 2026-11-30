@@ -19,7 +19,9 @@
 #   tools/submit.sh --time=0-02:00:00 --export=ALL,RUN=smoke,TASKS=Dispense,STEPS=300,SAVE_FREQ=300 \
 #       slurms/compvla_train.sh                                           # path check, no trained model
 #
-# A node with 4 GPUs trains the 4 tasks at the same time. A node with 1 GPU trains them one after the other.
+# A node with 4 GPUs trains the 4 tasks at the same time, one GPU for each task. A node with 1 GPU trains them one
+# after the other. With fewer tasks than GPUs, each task takes an equal group of GPUs (accelerate, one process for
+# each GPU). The batch of one optimizer step stays BATCH: each process takes BATCH / GPUS_PER_TASK samples.
 # Submit the same command again after a time limit or a failure: each task continues from its last checkpoint.
 #
 # Variables:
@@ -29,7 +31,10 @@
 #   BATCH         batch size. Default 32
 #   SAVE_FREQ     steps between checkpoints. Default 10000
 #   LOG_FREQ      steps between log lines. Default 10
-#   WORKERS       data loader processes for each model. Default 8
+#   WORKERS       data loader processes for each training process. Default 8
+#   GPUS_PER_TASK GPUs of one task. Default auto: the GPUs of the node divided by the number of tasks, at least 1.
+#                 A run must continue with the value of its first job: the checkpoint stores the batch of one process.
+#   THREADS       CPU threads of each training process (OMP_NUM_THREADS, MKL_NUM_THREADS). Default 8
 #   SEED          default 1000 (the LeRobot default)
 #   TRAIN_PARTS   trainable flags for [VLM, Action Expert, Compliance Expert]. Default "[true, true, true]"
 #   KEEP_STATES   last (default): remove the optimizer state of each checkpoint before the last one.
@@ -42,7 +47,7 @@
 #   $COMPVLA_HOME/train_results/$RUN/<Task>/checkpoints/<step>/pretrained_model/   model weights and processors
 #   $COMPVLA_HOME/train_results/$RUN/logs/<Task>_<job>.log                         train.py output, a time on each line
 #   $COMPVLA_HOME/train_results/$RUN/logs/gpu_<job>.csv                            GPU memory and load, every 30 s
-#   $COMPVLA_HOME/train_results/$RUN/logs/<Task>_<job>.gpu                         index of the GPU of the task
+#   $COMPVLA_HOME/train_results/$RUN/logs/<Task>_<job>.gpu                         GPU indices of the task, with commas
 #   integrations/compvla/results/train_<RUN>_<Task>.json                           loss, speed, memory (train_report.py)
 #   integrations/compvla/results/open_loop_<RUN>_<Task>.json                       held-out errors (open_loop_eval.py)
 #
@@ -66,6 +71,8 @@ BATCH=${BATCH:-32}
 SAVE_FREQ=${SAVE_FREQ:-10000}
 LOG_FREQ=${LOG_FREQ:-10}
 WORKERS=${WORKERS:-8}
+GPUS_PER_TASK=${GPUS_PER_TASK:-auto}  # auto: share the GPUs of the node evenly among the tasks (DDP inside a task)
+THREADS=${THREADS:-8}                # CPU threads of each training process (OMP and MKL); loader workers come on top
 SEED=${SEED:-1000}
 TRAIN_PARTS=${TRAIN_PARTS:-[true, true, true]}
 KEEP_STATES=${KEEP_STATES:-last}
@@ -83,6 +90,7 @@ export HF_HUB_OFFLINE=1               # no request to the hub from a job
 export TRANSFORMERS_OFFLINE=1
 export WANDB_MODE=disabled            # no run data leaves the cluster
 export TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=$THREADS MKL_NUM_THREADS=$THREADS   # unset, each process starts a thread for every core
 export PYTHONUNBUFFERED=1
 export MPLCONFIGDIR=${TMPDIR:-/tmp}/mpl_compvla
 export PYTHONPATH=$SRC${PYTHONPATH:+:$PYTHONPATH}   # train.py imports models.compvla and utils.Lie
@@ -91,6 +99,22 @@ mkdir -p "$LOGS"
 echo "[compvla_train] host $(hostname), job $JOB, run $RUN, tasks: $TASKS, $STEPS steps, batch $BATCH"
 nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv,noheader
 mapfile -t GPUS < <(nvidia-smi --query-gpu=index --format=csv,noheader)
+read -r -a TASK_LIST <<< "$TASKS"
+if [[ $GPUS_PER_TASK == auto ]]; then
+    GPUS_PER_TASK=$(( ${#GPUS[@]} / ${#TASK_LIST[@]} ))
+    (( GPUS_PER_TASK < 1 )) && GPUS_PER_TASK=1
+fi
+if (( BATCH % GPUS_PER_TASK != 0 )); then
+    echo "[compvla_train] BATCH=$BATCH is not a multiple of GPUS_PER_TASK=$GPUS_PER_TASK"; exit 1
+fi
+# train.py reports "effective batch = batch_size x processes": the batch of each process shrinks, so the batch
+# of one optimizer step stays BATCH (32 in the paper) for any number of GPUs.
+PER_GPU_BATCH=$(( BATCH / GPUS_PER_TASK ))
+GROUPS_OF_GPUS=()
+for (( i = 0; i + GPUS_PER_TASK <= ${#GPUS[@]}; i += GPUS_PER_TASK )); do
+    GROUPS_OF_GPUS+=("$(IFS=,; echo "${GPUS[*]:i:GPUS_PER_TASK}")")
+done
+echo "[compvla_train] ${#TASK_LIST[@]} tasks, $GPUS_PER_TASK GPU(s) each, batch $PER_GPU_BATCH per GPU, $BATCH per step, GPU groups: ${GROUPS_OF_GPUS[*]}"
 if (( ${#GPUS[@]} == 0 )); then echo "[compvla_train] no GPU"; exit 1; fi
 
 # 1. Everything must be on disk before a GPU hour is spent.
@@ -131,10 +155,11 @@ prune_states() {   # prune_states TASK_DIR
     done
 }
 
-run_task() {   # run_task TASK GPU_INDEX
-    local task=$1 gpu=$2 out=$OUT_ROOT/$1 log=$LOGS/$1_$JOB.log rc
+run_task() {   # run_task TASK GPU_LIST PORT
+    local task=$1 gpu=$2 port=$3 out=$OUT_ROOT/$1 log=$LOGS/$1_$JOB.log rc
     local final
     final=$out/checkpoints/$(printf '%06d' "$STEPS")/pretrained_model/model.safetensors
+    local nproc=$(( $(tr -cd , <<< "$gpu" | wc -c) + 1 ))
     export CUDA_VISIBLE_DEVICES=$gpu
     echo "$gpu" > "$LOGS/${task}_$JOB.gpu"
     cd "$OUT_ROOT" || return 1
@@ -143,6 +168,15 @@ run_task() {   # run_task TASK GPU_INDEX
         rc=0
     else
         if [[ -f $out/checkpoints/last/pretrained_model/train_config.json ]]; then
+            # A resumed run takes its batch size from the checkpoint. The batch of one step must stay BATCH.
+            local saved
+            saved=$("$PY" -c "import json, sys; print(json.load(open(sys.argv[1]))['batch_size'])" \
+                "$out/checkpoints/last/pretrained_model/train_config.json")
+            if (( saved * nproc != BATCH )); then
+                echo "[compvla_train] $task: the checkpoint has batch $saved for each process. $nproc process(es) give" \
+                    "$(( saved * nproc )) for each step, not $BATCH. Submit again with GPUS_PER_TASK=$(( BATCH / saved ))."
+                return 1
+            fi
             echo "[compvla_train] $task on GPU $gpu: continue from $(basename "$(readlink -f "$out/checkpoints/last")")"
             set -- --resume=true --config_path="$out/checkpoints/last/pretrained_model/train_config.json"
         else
@@ -155,13 +189,19 @@ run_task() {   # run_task TASK GPU_INDEX
                 --dataset.video_backend=pyav \
                 --policy.pretrained_path="$PI0" --policy.train_model_list="$TRAIN_PARTS" \
                 --policy.use_joint_in_training=true --policy.use_compliance_expert=true \
-                --steps="$STEPS" --batch_size="$BATCH" --save_freq="$SAVE_FREQ" --log_freq="$LOG_FREQ" \
+                --steps="$STEPS" --batch_size="$PER_GPU_BATCH" --save_freq="$SAVE_FREQ" --log_freq="$LOG_FREQ" \
                 --num_workers="$WORKERS" --seed="$SEED" --wandb.enable=false \
                 --output_dir="$out" --job_name="compvla_${RUN}_$task" $EXTRA_ARGS
         fi
         ( while sleep 300; do prune_states "$out"; done ) > /dev/null 2>&1 &
         local pruner=$!
-        "$PY" "$SRC/train.py" "$@" 2>&1 | stamp >> "$log"
+        if (( nproc > 1 )); then
+            "$PY" -m accelerate.commands.launch --multi_gpu --num_machines=1 --num_processes="$nproc" \
+                --main_process_port="$port" --mixed_precision=no --dynamo_backend=no \
+                "$SRC/train.py" "$@" 2>&1 | stamp >> "$log"
+        else
+            "$PY" "$SRC/train.py" "$@" 2>&1 | stamp >> "$log"
+        fi
         rc=${PIPESTATUS[0]}
         pkill -P "$pruner" 2>/dev/null
         kill "$pruner" 2>/dev/null
@@ -172,14 +212,16 @@ run_task() {   # run_task TASK GPU_INDEX
     LOG_FREQ=$LOG_FREQ SAVE_FREQ=$SAVE_FREQ "$PY" integrations/compvla/train_report.py --run "$RUN" --task "$task" || true
     if [[ $rc == 0 && $EVAL == 1 ]]; then
         "$PY" integrations/compvla/open_loop_eval.py --run "$RUN" --task "$task" 2>&1 | stamp >> "$LOGS/eval_${task}_$JOB.log"
-        echo "[compvla_train] $task: open-loop test exit code ${PIPESTATUS[0]}, log $LOGS/eval_${task}_$JOB.log"
+        rc=${PIPESTATUS[0]}
+        echo "[compvla_train] $task: open-loop test exit code $rc, log $LOGS/eval_${task}_$JOB.log"
     fi
     return "$rc"
 }
 
 # 2. One task for each GPU. A task that waits takes the first GPU that becomes free.
 declare -A GPU_OF TASK_OF
-FREE=("${GPUS[@]}")
+FREE=("${GROUPS_OF_GPUS[@]}")
+PORT=29500
 STATUS=0
 for TASK in $TASKS; do
     while (( ${#FREE[@]} == 0 )); do
@@ -189,7 +231,8 @@ for TASK in $TASKS; do
     done
     GPU=${FREE[0]}
     FREE=("${FREE[@]:1}")
-    run_task "$TASK" "$GPU" &
+    PORT=$(( PORT + 1 ))
+    run_task "$TASK" "$GPU" "$PORT" &
     GPU_OF[$!]=$GPU
     TASK_OF[$!]=$TASK
 done

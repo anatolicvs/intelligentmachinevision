@@ -1,0 +1,691 @@
+{
+ "meta": {
+  "lesson": "lesson01_usd_stage",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "2d69ba2+dirty",
+  "slurm_job": null,
+  "env": "newton",
+  "python": "3.12.16",
+  "device": "cpu",
+  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "quick": false,
+  "versions": {
+   "usd-core": "26.8",
+   "numpy": "2.5.5",
+   "newton": "1.8.0",
+   "warp-lang": "1.19.0+cu12",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "sources": {
+  "metrics.fresh_stage": "read_metrics() on an in-memory stage without metadata; oracle UsdGeom and usdGeomValidators:StageMetadataChecker; test test_ex1_fallbacks_are_centimetres_and_y_up",
+  "metrics.cube_120": "one UsdGeom.Cube of size 120 under four stage settings; metric_size(); test test_ex1_a_120_cm_cube_in_a_mm_stage_measures_1_2_m",
+  "units_resolve.cases": "reference_asset() for 6 asset files x 4 stages; oracle: the asset alone times its metersPerUnit, axes turned by NumPy; test test_ex2_referenced_asset_keeps_its_metric_size",
+  "units_resolve.page_case": "TWIN start/workspace-preferences, Axis, Units, and Reference Defaults (unitsResolve 10); test test_ex2_resolve_ops_come_last_and_the_source_keeps_its_bytes",
+  "newton_import": "newton.ModelBuilder.add_usd on a millimetre stage and a Y-up stage; test test_ex2_newton_reads_the_up_axis_but_not_the_units",
+  "diagnosis.cases": "helpers.cause_scenes (a cause built in on purpose); test test_ex3_each_built_cause_gets_its_name",
+  "open_scenes.robolab": "helpers.robolab_scan: layer metadata of every .usda file in third_party/RoboLab/assets/scenes (submodule, Apache-2.0)",
+  "diagnosis.robolab_bowl": "RoboLab marble3.usda and objects/ycb/bowl.usd; test test_ex3_the_bowl_of_an_open_scene"
+ },
+ "metrics": {
+  "fresh_stage": {
+   "meters_per_unit": 0.01,
+   "up_axis": "Y",
+   "mpu_authored": false,
+   "up_authored": false
+  },
+  "validator_on_fresh_stage": [
+   "MissingMetersPerUnitMetadata",
+   "MissingUpAxisMetadata"
+  ],
+  "cube_120": {
+   "m": {
+    "label": "metersPerUnit 1",
+    "mpu_authored": true,
+    "meters_per_unit": 1.0,
+    "edge_m": 120.0
+   },
+   "cm": {
+    "label": "metersPerUnit 0.01",
+    "mpu_authored": true,
+    "meters_per_unit": 0.01,
+    "edge_m": 1.2
+   },
+   "mm": {
+    "label": "metersPerUnit 0.001",
+    "mpu_authored": true,
+    "meters_per_unit": 0.001,
+    "edge_m": 0.12
+   },
+   "unauthored": {
+    "label": "not written",
+    "mpu_authored": false,
+    "meters_per_unit": 0.01,
+    "edge_m": 1.2
+   }
+  }
+ },
+ "open_scenes": {
+  "robolab": {
+   "commit": "dc3383888b72",
+   "files": 70,
+   "mpu_authored": 68,
+   "up_authored": 70,
+   "mpu_unauthored": [
+    "marble/marble3.usda",
+    "marble/marblekitchen.usda"
+   ],
+   "files_with_units_resolve": [
+    "bowls_2.usda",
+    "bowls_5.usda",
+    "marble/marble3.usda",
+    "marble/marblekitchen.usda"
+   ],
+   "units_resolve_ops": {
+    "xformOp:scale:unitsResolve": 3,
+    "xformOp:rotateX:unitsResolve": 3
+   }
+  }
+ },
+ "units_resolve": {
+  "cases": [
+   {
+    "asset_mpu": 1.0,
+    "asset_up": "Y",
+    "stage_mpu": 1.0,
+    "stage_up": "Y",
+    "scale": 1.0,
+    "turn_deg": 0.0,
+    "ops": [],
+    "size_m": [
+     0.400000006,
+     1.200000048,
+     0.200000003
+    ],
+    "rel_error": 0.0
+   },
+   {
+    "asset_mpu": 1.0,
+    "asset_up": "Y",
+    "stage_mpu": 1.0,
+    "stage_up": "Z",
+    "scale": 1.0,
+    "turn_deg": 90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve"
+    ],
+    "size_m": [
+     0.400000006,
+     0.200000003,
+     1.200000048
+    ],
+    "rel_error": 1.8041123881325107e-15
+   },
+   {
+    "asset_mpu": 1.0,
+    "asset_up": "Y",
+    "stage_mpu": 0.001,
+    "stage_up": "Y",
+    "scale": 1000.0,
+    "turn_deg": 0.0,
+    "ops": [
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.400000006,
+     1.200000048,
+     0.200000003
+    ],
+    "rel_error": 0.0
+   },
+   {
+    "asset_mpu": 1.0,
+    "asset_up": "Y",
+    "stage_mpu": 0.001,
+    "stage_up": "Z",
+    "scale": 1000.0,
+    "turn_deg": 90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve",
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.400000006,
+     0.200000003,
+     1.200000048
+    ],
+    "rel_error": 1.6653345121223174e-15
+   },
+   {
+    "asset_mpu": 1.0,
+    "asset_up": "Z",
+    "stage_mpu": 1.0,
+    "stage_up": "Y",
+    "scale": 1.0,
+    "turn_deg": -90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve"
+    ],
+    "size_m": [
+     0.400000006,
+     1.200000048,
+     0.200000003
+    ],
+    "rel_error": 1.8041123881325107e-15
+   },
+   {
+    "asset_mpu": 1.0,
+    "asset_up": "Z",
+    "stage_mpu": 1.0,
+    "stage_up": "Z",
+    "scale": 1.0,
+    "turn_deg": 0.0,
+    "ops": [],
+    "size_m": [
+     0.400000006,
+     0.200000003,
+     1.200000048
+    ],
+    "rel_error": 0.0
+   },
+   {
+    "asset_mpu": 1.0,
+    "asset_up": "Z",
+    "stage_mpu": 0.001,
+    "stage_up": "Y",
+    "scale": 1000.0,
+    "turn_deg": -90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve",
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.400000006,
+     1.200000048,
+     0.200000003
+    ],
+    "rel_error": 1.6653345121223174e-15
+   },
+   {
+    "asset_mpu": 1.0,
+    "asset_up": "Z",
+    "stage_mpu": 0.001,
+    "stage_up": "Z",
+    "scale": 1000.0,
+    "turn_deg": 0.0,
+    "ops": [
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.400000006,
+     0.200000003,
+     1.200000048
+    ],
+    "rel_error": 0.0
+   },
+   {
+    "asset_mpu": 0.01,
+    "asset_up": "Y",
+    "stage_mpu": 1.0,
+    "stage_up": "Y",
+    "scale": 0.01,
+    "turn_deg": 0.0,
+    "ops": [
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.399999991,
+     1.199999973,
+     0.199999996
+    ],
+    "rel_error": 2.235174156872688e-08
+   },
+   {
+    "asset_mpu": 0.01,
+    "asset_up": "Y",
+    "stage_mpu": 1.0,
+    "stage_up": "Z",
+    "scale": 0.01,
+    "turn_deg": 90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve",
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.399999991,
+     0.199999996,
+     1.199999973
+    ],
+    "rel_error": 2.235174156872688e-08
+   },
+   {
+    "asset_mpu": 0.01,
+    "asset_up": "Y",
+    "stage_mpu": 0.001,
+    "stage_up": "Y",
+    "scale": 10.0,
+    "turn_deg": 0.0,
+    "ops": [
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.4,
+     1.2,
+     0.2
+    ],
+    "rel_error": 0.0
+   },
+   {
+    "asset_mpu": 0.01,
+    "asset_up": "Y",
+    "stage_mpu": 0.001,
+    "stage_up": "Z",
+    "scale": 10.0,
+    "turn_deg": 90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve",
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.4,
+     0.2,
+     1.2
+    ],
+    "rel_error": 1.6653345369377354e-15
+   },
+   {
+    "asset_mpu": 0.01,
+    "asset_up": "Z",
+    "stage_mpu": 1.0,
+    "stage_up": "Y",
+    "scale": 0.01,
+    "turn_deg": -90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve",
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.399999991,
+     1.199999973,
+     0.199999996
+    ],
+    "rel_error": 2.235174156872688e-08
+   },
+   {
+    "asset_mpu": 0.01,
+    "asset_up": "Z",
+    "stage_mpu": 1.0,
+    "stage_up": "Z",
+    "scale": 0.01,
+    "turn_deg": 0.0,
+    "ops": [
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.399999991,
+     0.199999996,
+     1.199999973
+    ],
+    "rel_error": 2.235174156872688e-08
+   },
+   {
+    "asset_mpu": 0.01,
+    "asset_up": "Z",
+    "stage_mpu": 0.001,
+    "stage_up": "Y",
+    "scale": 10.0,
+    "turn_deg": -90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve",
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.4,
+     1.2,
+     0.2
+    ],
+    "rel_error": 1.6653345369377354e-15
+   },
+   {
+    "asset_mpu": 0.01,
+    "asset_up": "Z",
+    "stage_mpu": 0.001,
+    "stage_up": "Z",
+    "scale": 10.0,
+    "turn_deg": 0.0,
+    "ops": [
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.4,
+     0.2,
+     1.2
+    ],
+    "rel_error": 0.0
+   },
+   {
+    "asset_mpu": 0.001,
+    "asset_up": "Y",
+    "stage_mpu": 1.0,
+    "stage_up": "Y",
+    "scale": 0.001,
+    "turn_deg": 0.0,
+    "ops": [
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.400000019,
+     1.200000057,
+     0.200000009
+    ],
+    "rel_error": 4.749745134239684e-08
+   },
+   {
+    "asset_mpu": 0.001,
+    "asset_up": "Y",
+    "stage_mpu": 1.0,
+    "stage_up": "Z",
+    "scale": 0.001,
+    "turn_deg": 90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve",
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.400000019,
+     0.200000009,
+     1.200000057
+    ],
+    "rel_error": 4.749745305399069e-08
+   },
+   {
+    "asset_mpu": 0.001,
+    "asset_up": "Y",
+    "stage_mpu": 0.001,
+    "stage_up": "Y",
+    "scale": 1.0,
+    "turn_deg": 0.0,
+    "ops": [],
+    "size_m": [
+     0.4,
+     1.2,
+     0.2
+    ],
+    "rel_error": 0.0
+   },
+   {
+    "asset_mpu": 0.001,
+    "asset_up": "Y",
+    "stage_mpu": 0.001,
+    "stage_up": "Z",
+    "scale": 1.0,
+    "turn_deg": 90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve"
+    ],
+    "size_m": [
+     0.4,
+     0.2,
+     1.2
+    ],
+    "rel_error": 1.6653345369377354e-15
+   },
+   {
+    "asset_mpu": 0.001,
+    "asset_up": "Z",
+    "stage_mpu": 1.0,
+    "stage_up": "Y",
+    "scale": 0.001,
+    "turn_deg": -90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve",
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.400000019,
+     1.200000057,
+     0.200000009
+    ],
+    "rel_error": 4.749745305399069e-08
+   },
+   {
+    "asset_mpu": 0.001,
+    "asset_up": "Z",
+    "stage_mpu": 1.0,
+    "stage_up": "Z",
+    "scale": 0.001,
+    "turn_deg": 0.0,
+    "ops": [
+     "xformOp:scale:unitsResolve"
+    ],
+    "size_m": [
+     0.400000019,
+     0.200000009,
+     1.200000057
+    ],
+    "rel_error": 4.749745134239684e-08
+   },
+   {
+    "asset_mpu": 0.001,
+    "asset_up": "Z",
+    "stage_mpu": 0.001,
+    "stage_up": "Y",
+    "scale": 1.0,
+    "turn_deg": -90.0,
+    "ops": [
+     "xformOp:rotateX:unitsResolve"
+    ],
+    "size_m": [
+     0.4,
+     1.2,
+     0.2
+    ],
+    "rel_error": 1.6653345369377354e-15
+   },
+   {
+    "asset_mpu": 0.001,
+    "asset_up": "Z",
+    "stage_mpu": 0.001,
+    "stage_up": "Z",
+    "scale": 1.0,
+    "turn_deg": 0.0,
+    "ops": [],
+    "size_m": [
+     0.4,
+     0.2,
+     1.2
+    ],
+    "rel_error": 0.0
+   }
+  ],
+  "count": 24,
+  "max_rel_error": 4.749745305399069e-08,
+  "page_case": {
+   "asset_mpu": 0.01,
+   "stage_mpu": 0.001,
+   "scale": 10.0,
+   "turn_deg": 90.0,
+   "ops": [
+    "xformOp:translate",
+    "xformOp:rotateX:unitsResolve",
+    "xformOp:scale:unitsResolve"
+   ],
+   "size_m": [
+    0.4,
+    0.2,
+    1.2
+   ],
+   "asset_unchanged": true
+  }
+ },
+ "newton_import": {
+  "newton": "1.8.0",
+  "mm_stage": {
+   "meters_per_unit": 0.001,
+   "up_axis": "Z",
+   "warned_units": true,
+   "body_position": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "body_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "half_extents": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "y_up_stage": {
+   "meters_per_unit": 1.0,
+   "up_axis": "Y",
+   "warned_units": false,
+   "body_position": [
+    0.0,
+    -0.0,
+    5.0
+   ],
+   "body_quat_xyzw": [
+    0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "half_extents": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "diagnosis": {
+  "cases": [
+   {
+    "scene": "cm, Y-up asset, both ops written",
+    "built": "ok",
+    "found": "ok",
+    "size_m": [
+     0.4,
+     0.2,
+     1.2
+    ],
+    "expected_m": [
+     0.4,
+     0.2,
+     1.2
+    ]
+   },
+   {
+    "scene": "m asset in a mm stage, no scale op",
+    "built": "units_not_resolved",
+    "found": "units_not_resolved",
+    "size_m": [
+     0.0004,
+     0.0002,
+     0.0012
+    ],
+    "expected_m": [
+     0.4,
+     0.2,
+     1.2
+    ]
+   },
+   {
+    "scene": "Y-up asset in a Z-up stage, no turn",
+    "built": "up_axis_not_resolved",
+    "found": "up_axis_not_resolved",
+    "size_m": [
+     0.4,
+     1.2,
+     0.2
+    ],
+    "expected_m": [
+     0.4,
+     0.2,
+     1.2
+    ]
+   },
+   {
+    "scene": "metre numbers, no metersPerUnit",
+    "built": "stage_units_unauthored",
+    "found": "stage_units_unauthored",
+    "size_m": [
+     0.004,
+     0.002,
+     0.012
+    ],
+    "expected_m": [
+     0.4,
+     0.2,
+     1.2
+    ]
+   },
+   {
+    "scene": "both ops and an extra scale of 2",
+    "built": "unknown",
+    "found": "unknown",
+    "size_m": [
+     0.8,
+     0.4,
+     2.4
+    ],
+    "expected_m": [
+     0.4,
+     0.2,
+     1.2
+    ]
+   }
+  ],
+  "correct": 5,
+  "robolab_bowl": {
+   "scene": "marble/marble3.usda",
+   "prim": "bowl",
+   "asset": "objects/ycb/bowl.usd",
+   "scene_metrics": {
+    "meters_per_unit": 0.01,
+    "up_axis": "Z",
+    "mpu_authored": false,
+    "up_authored": true
+   },
+   "asset_metrics": {
+    "meters_per_unit": 1.0,
+    "up_axis": "Z",
+    "mpu_authored": true,
+    "up_authored": true
+   },
+   "ops": [
+    "xformOp:translate",
+    "xformOp:rotateXYZ",
+    "xformOp:scale",
+    "xformOp:scale:unitsResolve"
+   ],
+   "scale": [
+    0.009999999776482582,
+    0.009999999776482582,
+    0.009999999776482582
+   ],
+   "units_resolve_scale": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "expected_m": [
+    0.161444,
+    0.161113,
+    0.05497
+   ],
+   "size_m": [
+    0.00161444,
+    0.00161113,
+    0.0005497
+   ],
+   "cause": "stage_units_unauthored"
+  }
+ }
+}

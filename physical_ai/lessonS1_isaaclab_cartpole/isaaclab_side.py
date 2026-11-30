@@ -100,14 +100,32 @@ def read_scalars(run: pathlib.Path) -> dict[str, dict[str, list]]:
     return out
 
 
+def load_yaml(path: pathlib.Path) -> dict:
+    """A params/*.yaml file of Isaac Lab. A safe loader that reads Python tags (tuples, objects) as plain data."""
+    import yaml
+
+    class Loader(yaml.SafeLoader):
+        pass
+
+    def plain(loader, _suffix, node):
+        if isinstance(node, yaml.MappingNode):
+            return loader.construct_mapping(node, deep=True)
+        if isinstance(node, yaml.SequenceNode):
+            return loader.construct_sequence(node, deep=True)
+        return loader.construct_scalar(node)
+
+    Loader.add_multi_constructor("tag:yaml.org,2002:python/", plain)
+    Loader.add_multi_constructor("!", plain)
+    return yaml.load(path.read_text(encoding="utf-8"), Loader=Loader) or {}
+
+
 def cmd_report(args: argparse.Namespace) -> dict:
     run = pathlib.Path(args.run)
     scalars = read_scalars(run)
     agent = {}
     params = run / "params" / "agent.yaml"
     if params.is_file():
-        import yaml
-        cfg = yaml.safe_load(params.read_text(encoding="utf-8"))
+        cfg = load_yaml(params)
         agent = {k: cfg.get(k) for k in ("num_steps_per_env", "max_iterations", "seed", "experiment_name")}
         agent["algorithm"] = {k: cfg.get("algorithm", {}).get(k) for k in (
             "learning_rate", "gamma", "lam", "clip_param", "entropy_coef", "num_learning_epochs",
@@ -115,8 +133,7 @@ def cmd_report(args: argparse.Namespace) -> dict:
     env = {}
     params = run / "params" / "env.yaml"
     if params.is_file():
-        import yaml
-        cfg = yaml.load(params.read_text(encoding="utf-8"), Loader=yaml.UnsafeLoader)
+        cfg = load_yaml(params)
         env = {"num_envs": cfg.get("scene", {}).get("num_envs"), "decimation": cfg.get("decimation"),
                "episode_length_s": cfg.get("episode_length_s"), "dt": cfg.get("sim", {}).get("dt"),
                "usd_path": cfg.get("scene", {}).get("robot", {}).get("spawn", {}).get("usd_path"),
@@ -243,7 +260,8 @@ def cmd_evaluate(args: argparse.Namespace) -> dict:
 
     env_cfg, agent_cfg, launcher_args, launch_simulation = make_env(args.usd, args.num_envs, args.seed, args.device)
     t0 = time.time()
-    result: dict = {"task": TASK, "checkpoint": args.checkpoint, "num_envs": args.num_envs, "seed": args.seed}
+    result: dict = {"task": TASK, "checkpoint": args.checkpoint, "num_envs": args.num_envs, "seed": args.seed,
+                    "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None}
     with launch_simulation(env_cfg, launcher_args):
         agent_cfg = handle_deprecated_rsl_rl_cfg(agent_cfg, check_rsl_rl_version())
         env = RslRlVecEnvWrapper(gym.make(TASK, cfg=env_cfg), clip_actions=agent_cfg.clip_actions)

@@ -4,7 +4,7 @@
 
 Reads the files that slurms/compvla_train.sh writes below $COMPVLA_HOME/train_results/<run>/:
   logs/<Task>_<job>.log   output of the official train.py; our job script puts a Unix time in front of each line
-  logs/<Task>_<job>.gpu   index of the GPU that trained the task in that job
+  logs/<Task>_<job>.gpu   indices of the GPUs that trained the task in that job, with commas
   logs/gpu_<job>.csv      seconds, GPU index, MiB in use, load in percent
   <Task>/checkpoints/     the saved checkpoints
 Writes integrations/compvla/results/train_<run>_<task>.json and figures/train_<run>_<task>.png.
@@ -80,21 +80,23 @@ def disk_bytes(path: Path) -> int:
 
 
 def gpu_peak(logs: Path, task: str) -> dict:
-    """Largest memory in use on the GPU of the task, over all jobs. The task has its GPU alone."""
-    peak, load = 0, []
+    """Largest memory in use on one GPU of the task, over all jobs. The task has its GPUs alone."""
+    peak, load, counts = 0, [], set()
     for marker in sorted(logs.glob(f"{task}_*.gpu")):
         job = marker.stem.split("_", 1)[1]
-        index = marker.read_text().split()[0]
+        indices = {index.strip() for index in marker.read_text().split(",") if index.strip()}
+        counts.add(len(indices))
         csv = logs / f"gpu_{job}.csv"
         if not csv.is_file():
             continue
         for row in csv.read_text().splitlines():
             parts = [p.strip() for p in row.split(",")]
-            if len(parts) == 4 and parts[1] == index and parts[2].isdigit():
+            if len(parts) == 4 and parts[1] in indices and parts[2].isdigit():
                 peak = max(peak, int(parts[2]))
                 if parts[3].isdigit():
                     load.append(int(parts[3]))
-    return {"memory_peak_mib": peak or None, "load_mean_percent": round(mean(load), 1) if load else None}
+    return {"gpu_count_of_the_task": sorted(counts), "memory_peak_mib_one_gpu": peak or None,
+            "load_mean_percent": round(mean(load), 1) if load else None}
 
 
 def plot(curve: list[dict], title: str, path: Path) -> None:

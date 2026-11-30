@@ -179,3 +179,15 @@ def test_a_later_job_replaces_the_steps_after_its_checkpoint():
 
 def test_lines_without_metrics_are_skipped():
     assert tr.parse_log(["no time here", "1.0 INFO loading the data set", ""], 50, 10000) == []
+
+
+def test_gpu_peak_reads_one_gpu_or_a_group(tmp_path):
+    """The job script writes the GPU indices of a task with commas: "0" or "2,3"."""
+    (tmp_path / "gpu_7.csv").write_text("0, 0, 1000, 10\n0, 1, 2000, 20\n0, 2, 41000, 90\n0, 3, 43000, 70\n30, 2, 42000, 80\n")
+    (tmp_path / "Erase_7.gpu").write_text("2,3\n")
+    (tmp_path / "Pivot_7.gpu").write_text("1\n")
+    group = tr.gpu_peak(tmp_path, "Erase")
+    assert group == {"gpu_count_of_the_task": [2], "memory_peak_mib_one_gpu": 43000, "load_mean_percent": 80.0}
+    single = tr.gpu_peak(tmp_path, "Pivot")
+    assert single == {"gpu_count_of_the_task": [1], "memory_peak_mib_one_gpu": 2000, "load_mean_percent": 20.0}
+    assert tr.gpu_peak(tmp_path, "PnP")["memory_peak_mib_one_gpu"] is None

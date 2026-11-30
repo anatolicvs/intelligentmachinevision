@@ -64,6 +64,7 @@ except Exception as exc:
 print(f"[physical_ai_cartpole] torch {torch.__version__}, gpu {torch.cuda.get_device_name(0)}, "
       f"compute capability {'.'.join(map(str, torch.cuda.get_device_capability(0)))}")
 PREFLIGHT_PY
+GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)
 echo "$TAG job ${SLURM_JOB_ID:-local}, glibc $(ldd --version | head -1 | awk '{print $NF}'), runs '$RUNS', seeds '$SEEDS'"
 nvidia-smi --query-gpu=name,compute_cap,driver_version,memory.total --format=csv,noheader || true
 "$PY" - <<'VERSIONS_PY'
@@ -106,7 +107,7 @@ for RUN in $RUNS; do
             continue
         fi
         echo "{\"name\": \"$NAME\", \"run\": \"$RUN\", \"seed\": $SEED, \"num_envs\": $NUM_ENVS, \"iterations\": $ITERS," \
-             "\"wall_s\": $WALL, \"job\": \"${SLURM_JOB_ID:-local}\", \"run_dir\": \"$RUN_DIR\"," \
+             "\"wall_s\": $WALL, \"job\": \"${SLURM_JOB_ID:-local}\", \"gpu\": \"$GPU\", \"run_dir\": \"$RUN_DIR\"," \
              "\"checkpoint\": \"$LAST\"}" > "$OUT/runs/$NAME.json"
         "$PY" "$SIDE" report --run "$RUN_DIR" --out "$OUT/runs/$NAME.report.json" || status=1
 

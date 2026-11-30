@@ -4,10 +4,10 @@
 # This is a list of exclusions, not of inclusions: a new area folder needs no change here.
 # (An inclusion list with `*` and `!*/*.py` does not work in every builder: buildah skips the folders.)
 .git
-.env
-.env.*
-*.key
-*.log
+**/.env
+**/.env.*
+**/*.key
+**/*.log
 **/__pycache__
 **/__marimo__
 **/.ipynb_checkpoints
@@ -15,7 +15,7 @@
 **/.ruff_cache
 _site
 recall
-*.md
+**/*.md
 check.py
 install_env.sh
 requirements.lock.txt

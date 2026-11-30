@@ -106,6 +106,49 @@ def file_sha256(path: str | os.PathLike) -> str:
     return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
 
 
+# ---------------------------------------------------------------- Ex 3: scenes with a cause built in
+def resolve_by_hand(stage, path, asset_file, angle=0.0, scale=1.0, extra=None):
+    """A reference with the unitsResolve ops written by hand (no task function), plus an optional extra scale."""
+    prim = stage.DefinePrim(path, "Xform")
+    prim.GetReferences().AddReference(str(asset_file))
+    xf = UsdGeom.Xformable(prim)
+    if extra is not None:
+        xf.AddScaleOp(opSuffix="extra").Set(Gf.Vec3d(extra, extra, extra))
+    if angle:
+        xf.AddRotateXOp(opSuffix="unitsResolve").Set(angle)
+    if scale != 1.0:
+        xf.AddScaleOp(opSuffix="unitsResolve").Set(Gf.Vec3d(scale, scale, scale))
+    return prim
+
+
+def cause_scenes(folder: pathlib.Path) -> list[tuple[str, str, Usd.Stage, str, np.ndarray]]:
+    """Scenes with one cause each, built on purpose (Ex 3): (name, cause, stage, prim path, expected metres).
+    The asset files go to `folder`."""
+    out = []
+    asset_cm_y = write_box_asset(folder / "cm_y.usda", 0.01, "Y")
+    asset_m_z = write_box_asset(folder / "m_z.usda", 1.0, "Z")
+    asset_m_y = write_box_asset(folder / "m_y.usda", 1.0, "Y")
+    expected = np.array(MACHINE_M)                                     # width, depth, height in a Z-up stage
+    stage = new_stage(0.001, "Z")
+    resolve_by_hand(stage, "/World/M", asset_cm_y, angle=90.0, scale=10.0)
+    out.append(("cm, Y-up asset, both ops written", "ok", stage, "/World/M", expected))
+    stage = new_stage(0.001, "Z")
+    resolve_by_hand(stage, "/World/M", asset_m_z)
+    out.append(("m asset in a mm stage, no scale op", "units_not_resolved", stage, "/World/M", expected))
+    stage = new_stage(1.0, "Z")
+    resolve_by_hand(stage, "/World/M", asset_m_y)
+    out.append(("Y-up asset in a Z-up stage, no turn", "up_axis_not_resolved", stage, "/World/M", expected))
+    stage = new_stage(None, "Z")
+    cube = UsdGeom.Cube.Define(stage, "/World/Box")
+    cube.GetSizeAttr().Set(1.0)
+    cube.AddScaleOp().Set(Gf.Vec3d(*expected))                         # numbers in metres, no metersPerUnit
+    out.append(("metre numbers, no metersPerUnit", "stage_units_unauthored", stage, "/World/Box", expected))
+    stage = new_stage(0.001, "Z")
+    resolve_by_hand(stage, "/World/M", asset_cm_y, angle=90.0, scale=10.0, extra=2.0)
+    out.append(("both ops and an extra scale of 2", "unknown", stage, "/World/M", expected))
+    return out
+
+
 # ---------------------------------------------------------------- RoboLab: stage metadata of real scene files
 def robolab_commit() -> str | None:
     try:
@@ -129,14 +172,15 @@ def robolab_scan() -> dict | None:
         rows.append({"file": f.relative_to(ROBOLAB_SCENES).as_posix(),
                      "mpu": info.GetInfo("metersPerUnit") if info.HasInfo("metersPerUnit") else None,
                      "up": info.GetInfo("upAxis") if info.HasInfo("upAxis") else None,
-                     "units_resolve_ops": text.count("xformOp:scale:unitsResolve =")
-                     + text.count("xformOp:rotateX:unitsResolve =")})
+                     "scale_ops": text.count("xformOp:scale:unitsResolve ="),
+                     "turn_ops": text.count("xformOp:rotateX:unitsResolve =")})
     return {"commit": robolab_commit(), "files": len(rows),
             "mpu_authored": sum(r["mpu"] is not None for r in rows),
             "up_authored": sum(r["up"] is not None for r in rows),
             "mpu_unauthored": [r["file"] for r in rows if r["mpu"] is None],
-            "files_with_units_resolve": [r["file"] for r in rows if r["units_resolve_ops"]],
-            "units_resolve_ops": sum(r["units_resolve_ops"] for r in rows)}
+            "files_with_units_resolve": [r["file"] for r in rows if r["scale_ops"] + r["turn_ops"]],
+            "units_resolve_ops": {"xformOp:scale:unitsResolve": sum(r["scale_ops"] for r in rows),
+                                  "xformOp:rotateX:unitsResolve": sum(r["turn_ops"] for r in rows)}}
 
 
 # ---------------------------------------------------------------- figures
@@ -167,7 +211,7 @@ def plot_metrics(cube: dict, scan: dict | None, path: pathlib.Path) -> None:
         ax.set_yticks([])
         ax.set_xlabel("RoboLab scene files")
         ax.set_title(f"{scan['files']} open scene files: {missing} read as centimetres", fontsize=9)
-        ax.legend(fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 0.25))
+        ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.28), ncol=2)
         ax.set_xlim(0, scan["files"])
     plots.save(fig, path)
 
@@ -196,11 +240,11 @@ def plot_units_resolve(panels: list[dict], path: pathlib.Path) -> None:
 
 def plot_diagnosis(rows: list[dict], path: pathlib.Path) -> None:
     """A table: each built scene, the cause that the test built into it, and the cause that diagnose() names."""
-    fig, ax = plots.figure(9.0, 0.45 * len(rows) + 1.0)
+    fig, ax = plots.figure(9.0, 0.32 * len(rows) + 0.6)
     ax.axis("off")
     cells = [[r["scene"], r["built"], r["found"]] for r in rows]
     colors = [[plots.NONE, plots.NONE, plots.OK if r["found"] == r["built"] else plots.BAD] for r in rows]
-    table = ax.table(cellText=cells, cellColours=colors, colLabels=["scene", "built cause", "diagnose()"],
+    table = ax.table(cellText=cells, cellColours=colors, colLabels=["scene", "known cause", "diagnose() says"],
                      loc="center", cellLoc="left")
     table.auto_set_font_size(False)
     table.set_fontsize(8)

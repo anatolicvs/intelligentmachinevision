@@ -1,0 +1,13 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson04_drop_test"
+title = "Drop test: a cube falls only if the stage says so"
+env = "newton"                    # pxr, Newton 1.8, Warp 1.19 and MuJoCo 3.17 in one interpreter
+tier = 1
+markers = ["gpu"]                 # the GPU extension: a CUDA graph records and does not step
+budget_tests_s = 240
+
+[forbid]                          # the tests use pxr's physics parser and Newton as the oracles of Ex 1 and Ex 3
+stage_report = ["pxr.UsdPhysics.LoadUsdPhysicsFromRange", "pxr.UsdPhysics.UsdPhysicsLoadStageFromPrimRange", "newton"]
+diagnose = ["newton"]
+resolved_gravity = ["pxr.UsdPhysics.LoadUsdPhysicsFromRange", "pxr.UsdPhysics.UsdPhysicsLoadStageFromPrimRange", "newton"]
+to_si = ["newton"]

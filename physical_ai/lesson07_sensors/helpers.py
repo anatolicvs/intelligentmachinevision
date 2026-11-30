@@ -152,23 +152,24 @@ def room_scene() -> list[Shape]:
     """The scene of lesson 07: a floor, four solid objects, a poster without a collider, a barrier without a look.
 
     The poster is a thin box that has a visual but no collider, like a mesh added without a collider preset.
-    The barrier is a collider without a visual, like a safety wall. The robot of Ex 3 is not part of the room.
+    It stands in front of the cabinet. The barrier is a collider without a visual, like a safety wall.
+    The robot of Ex 3 is not part of the room.
     """
     return [
         Shape("plane", (0.0, 0.0, 0.0), (5.0, 5.0), label="floor"),
-        Shape("box", (2.2, 0.6, 0.4), (0.4, 0.3, 0.4), rot_z(0.35), label="crate"),
-        Shape("box", (3.4, -1.4, 1.0), (0.25, 0.25, 1.0), label="pillar"),
-        Shape("sphere", (1.6, -0.7, 0.3), (0.3,), label="ball"),
-        Shape("box", (4.2, 1.3, 0.6), (0.5, 0.35, 0.6), rot_z(-0.5), label="cabinet"),
-        Shape("box", (2.9, 2.2, 0.9), (0.6, 0.02, 0.9), rot_z(-0.2), collision=False, label="poster"),
+        Shape("box", (2.4, 0.2, 0.4), (0.4, 0.3, 0.4), rot_z(0.35), label="crate"),
+        Shape("box", (2.6, -2.6, 1.0), (0.25, 0.25, 1.0), label="pillar"),
+        Shape("sphere", (1.8, -0.6, 0.3), (0.3,), label="ball"),
+        Shape("box", (4.3, 2.6, 0.6), (0.5, 0.35, 0.6), rot_z(-0.6), label="cabinet"),
+        Shape("box", (3.0, 1.75, 0.9), (0.6, 0.02, 0.9), rot_z(-0.6), collision=False, label="poster"),
         Shape("box", (-1.8, 0.0, 0.5), (0.05, 1.5, 0.5), visual=False, label="barrier"),
     ]
 
 
 def room_camera(width: int = 160, height: int = 120) -> Camera:
     """The camera of lesson 07: focal length 50 and horizontal aperture 36 (BOOT lab 1), square pixels."""
-    pos = np.array([-0.6, -0.4, 1.1])
-    return Camera(50.0, 36.0, 36.0 * height / width, width, height, look_at(pos, (2.6, 0.3, 0.5)), pos)
+    pos = np.array([-1.5, -0.8, 1.4])
+    return Camera(50.0, 36.0, 36.0 * height / width, width, height, look_at(pos, (2.8, 0.5, 0.6)), pos)
 
 
 def robot_parts(mount_height: float, wheel_radius: float = 0.1) -> tuple[np.ndarray, list[Shape]]:
@@ -183,6 +184,24 @@ def robot_parts(mount_height: float, wheel_radius: float = 0.1) -> tuple[np.ndar
         for y in (0.16, -0.16):
             parts.append(Shape("sphere", (x, y, r), (r,), label="robot_wheel"))
     return np.array([0.0, 0.0, mount_height]), parts
+
+
+def wheel_beams(h: float, n: int, wheels: list, r: float) -> int:
+    """Closed form: how many beams of a 360-degree scan from (0, 0, h) hit sphere wheels of radius r at height r.
+
+    The plane z = h cuts a wheel in a circle of radius rho = sqrt(r^2 - (h - r)^2). Seen from the lidar at the
+    distance D, the circle spans the angles phi +- asin(rho / D). Beam k has the angle -pi + k * 2 pi / n.
+    """
+    count = 0
+    theta = -math.pi + np.arange(n) * 2.0 * math.pi / n
+    for x, y in wheels:
+        rho2 = r * r - (h - r) ** 2
+        if rho2 <= 0.0:
+            continue
+        half = math.asin(math.sqrt(rho2) / math.hypot(x, y))
+        diff = np.angle(np.exp(1j * (theta - math.atan2(y, x))))
+        count += int(np.sum(np.abs(diff) < half))
+    return count
 
 
 # ----------------------------------------------------------------------------------------------- pxr (oracle of Ex 1)
@@ -395,7 +414,7 @@ def plot_scan_top(scene: list[Shape], origin, scans: dict, path, robot: list[Sha
                         linewidth=0.4, alpha=0.6)
                 ax.plot(o[0] + r * d[0], o[1] + r * d[1], ".", color=colors.get(name, "#3078db"), markersize=2)
             elif r == math.inf:
-                ax.plot([o[0], o[0] + 6.0 * d[0]], [o[1], o[1] + 6.0 * d[1]], color="#cccccc", linewidth=0.3)
+                ax.plot([o[0], o[0] + 1.2 * d[0]], [o[1], o[1] + 1.2 * d[1]], color="#bbbbbb", linewidth=0.3)
         ax.set_title(f"{name} surfaces", fontsize=9)
         ax.set_aspect("equal")
         ax.set_xlim(-2.6, 5.2)
