@@ -1,0 +1,122 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 14` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "03-sim-to-real"
+section = "Actuation Gaps"
+facts = ["friction, backlash, and thermal effects", "Control loop timing differs"]
+used_in = "Overview"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/03-sim-to-real.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "15-strategy4-sage"
+section = "What Is SAGE?"
+facts = ["Compares position, velocity, and torque"]
+used_in = "Source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/15-strategy4-sage.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "15-strategy4-sage"
+section = "Verify the Robot Configuration"
+facts = ["\"default_kp\": 100.0", "\"default_control_freq\": 50.0", "Wrist_Roll"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/15-strategy4-sage.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "15-strategy4-sage"
+section = "Case Study: SO-101 SAGE Pipeline Overview"
+facts = ["8 hours of real trajectory data"]
+used_in = "Overview"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/15-strategy4-sage.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "15-strategy4-sage"
+section = "Key Takeaways"
+facts = ["Small gaps: tune parameters", "large gaps: use GapONet"]
+used_in = "Ex 2, Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/15-strategy4-sage.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "07-calibrating-so101"
+section = "Check Your Work"
+facts = ["threshold ±2.0σ", "-0.23σ", "+0.90σ", "-1.48σ"]
+used_in = "Extension"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/07-calibrating-so101.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "07-calibrating-so101"
+section = "Calibrate the Teleop Arm (Leader)"
+facts = ["encoder overflow / underflow"]
+used_in = "Extension"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/07-calibrating-so101.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "robot-learning-fundamentals/08-simulation-to-reality"
+section = "Locate the Gap"
+facts = ["backlash, command filtering, and control delay"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/robot-learning-fundamentals/08-simulation-to-reality.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "robot-learning-fundamentals/08-simulation-to-reality"
+section = "Closing the Reality Gap"
+facts = ["System identification", "latency, and actuator response"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/robot-learning-fundamentals/08-simulation-to-reality.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "transfer-policies-from-simulation-to-reality/04-bridging-the-gap-real-world-data-integration/01-actuator-modeling"
+section = "Actuator Modeling"
+facts = ["actuator networks", "history of joint states"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/transfer-policies-from-simulation-to-reality/04-bridging-the-gap-real-world-data-integration/01-actuator-modeling.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "transfer-policies-from-simulation-to-reality/02-the-reality-gap/01-visualizing-the-reality-gap"
+section = "Deployment Considerations"
+facts = ["Real-World Data Integration", "Policy Robustness"]
+used_in = "Teach back"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/transfer-policies-from-simulation-to-reality/02-the-reality-gap/01-visualizing-the-reality-gap.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "09-strategy1-dr-teleop"
+section = "What Is Domain Randomization?"
+facts = ["Domain Randomization"]
+used_in = "Teach back"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/09-strategy1-dr-teleop.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "13-strategy2-cotraining"
+section = "What Is Co-Training?"
+facts = ["Co-training combines data from multiple sources"]
+used_in = "Teach back"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/13-strategy2-cotraining.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "14-strategy3-cosmos"
+section = "Key Capabilities"
+facts = ["Natural lighting changes"]
+used_in = "Teach back"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/14-strategy3-cosmos.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "12-real-evaluation"
+section = "Terminal 2 (`real-robot` container) — Evaluation rollout"
+facts = ["so101_eval.py"]
+used_in = "Not run here"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/12-real-evaluation.html"

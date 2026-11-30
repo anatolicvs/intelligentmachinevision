@@ -29,7 +29,7 @@ url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-l
 path = "getting-started-with-isaac-lab"
 page = "train-a-robot-arm/02-so101-robot"
 section = "Describing the Action Space"
-facts = ["five for the arm and one for the gripper"]
+facts = ["six actuators: five for the arm"]
 used_in = "Ex 1"
 url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/02-so101-robot.html"
 

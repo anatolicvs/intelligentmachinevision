@@ -19,6 +19,7 @@ Start with these three documents. This file is the map of all the rest.
 | [../fundamentals/mcl/README.md](../fundamentals/mcl/README.md) | Map-based Monte Carlo localization (Freiburg SS23 sheets 04 to 06) as tested code. Tracking, global localization and the kidnapped robot, with measured success rates. |
 | [../mobile_robotics/README.md](../mobile_robotics/README.md) | The Freiburg SS23 course "Introduction to Mobile Robotics" as 14 lessons: sheets 00 to 11, lectures 15 and 16. Scaffolds, tests, measured figures and the progress tool `check.py`. |
 | [../fundamentals/ergodic_control/README.md](../fundamentals/ergodic_control/README.md) | Ergodic control (Sun et al., arXiv 2609.13295) as tested code. Fourier metric, SMC, iLQR and HEDAC against three baselines; a search task for the TurtleBot3 Lime, with measured times. |
+| [../interactive_math/README.md](../interactive_math/README.md) | 41 marimo notebooks on the mathematics under the lessons. You drag a number in a formula, and a plot answers. Recall app and Anki deck. |
 
 | Course directory | Old name | Topic |
 |---|---|---|
@@ -107,6 +108,7 @@ The table sorts the repositories into 12 groups. Most rows link the digest. Read
 | ROS | [ros_k8s](_digests/ros_k8s.md) | ROS 2 on Kubernetes tutorials. | No. Needs `sudo` and Docker. |
 | Isaac Sim & Mobile Manipulation | [turtlebot3-lime-isaac-sim](_digests/turtlebot3-lime-isaac-sim.md) | 17 Isaac Sim 6.2 + ROS 2 Jazzy tutorials for TurtleBot3 Lime. Robot: diff-drive, 6-DoF arm, D435, 2D LiDAR, IMU. Software: Nav2, MoveIt 2, YOLO, SLAM, Behavior Trees. | No. Isaac Sim never ran here: both Singularity builds failed (Slurm 25890738, 25890778), and a Podman build failed too. Our 6 tutorials in `isaac-sim/` ran only on a NumPy twin on the CPU. |
 | Assets | `mujoco_menagerie` | Robot models. The playground and the live viewer read them. | Yes. |
+| Teaching | wigglystuff (`koaning/wigglystuff`, MIT, `6da45d3` = release 0.6.2) | Widgets for marimo. `TangleLatex` makes the numbers of a LaTeX formula draggable. | Yes, CPU and browser. [`interactive_math/`](../interactive_math/README.md) uses wigglystuff 0.6.2 from PyPI: 369 of 369 draggable numbers change an output (2026-11-30). |
 
 The web sources have one digest: [web_sources.md](_digests/web_sources.md).
 The GPU assembly tool gpuasm has its own digest: [gpuasm.md](_digests/gpuasm.md).
@@ -347,6 +349,7 @@ Do the stages in order. Each stage names the reading, the code and the proof tha
 
 | Stage | Read (PoRA) | Second source | Code | Done when |
 |---|---|---|---|---|
+| 0. Math | none | [`interactive_math/`](../interactive_math/README.md): 41 notebooks | Stages 1 and 2: `robotics/01`, `02`, `14` to `17`. Stage 2b: `robotics/18`. Stage 3: `robotics/13`. Stage 4: `foundations/01`, `02`, `robotics/12`. Stage 5: `foundations/03` to `07`, `robotics/03` to `11`. Stage 6: `foundations/08`, `rl/01` to `09`. Stage 8: `rl/10`, `learning/`. | Before a stage, you answer the Teach back question of each of its notebooks without notes. |
 | 1. Dynamics and control | [modeling-robot-dynamics](https://porabook.com/book/modeling-robot-dynamics/), [open-loop-control](https://porabook.com/book/open-loop-control/), [closed-loop-control](https://porabook.com/book/closed-loop-control/) | AA203 lectures 6 to 12 | `pora-exercises/ch01` to `ch03`, `robot_control_mdps` | Your iLQR swings up the cart-pole. |
 | 2. MPC in depth | [closed-loop-control](https://porabook.com/book/closed-loop-control/) | `TinySDP`, `GLASS`, `MPCGPU` digests | `pora-exercises/ch03/exercises/linear_mpc.ipynb`, `TinySDP` `ushape_demo` | Your linear MPC holds its constraints. You explain the `TinySDP` certificate from its paper, not from the book. |
 | 2b. Coverage and search | none | Sun et al., arXiv 2609.13295, chapters 3 and 4; [ergodic-control](_digests/ergodic-control.md) digest | `fundamentals/ergodic_control/` (`demo.py`, `slurms/ergodic_control.sh`) | You explain why iLQR reaches a lower metric than SMC. In your run, HEDAC finds the object sooner than the lawnmower. |
@@ -511,6 +514,7 @@ RoboParty RP1 does not change this. Its product page states no price, and its RP
 | Slurm smoke job | `sacct -j 25764774 --format=JobID,State,Elapsed,NodeList` | COMPLETED in 2 min 13 s on an H100 node. `CartpoleBalance`, 200 iterations, mean reward 994.52. |
 | `TinySDP` | `ushape_demo`, built out of tree with GCC 11.5.0, 2026-11-30 | Ran 44 s, exit status 0. Goal reached at step 13. All steps certified. |
 | `GLASS` | Examples 07, 11, 16 with CUDA 12.8 on a V100 | Not re-checked. The digest reports a pass, but saved no log. |
+| Interactive math | `interactive_math/check.py --drag --wasm`, one run for each notebook, 2026-11-30 | 41 of 41 notebooks pass all 8 checks. 612 tests pass. 369 of 369 draggable numbers change an output. The 41 pages load in headless Chrome 155 in 23 to 40 s. A new export of each notebook equals its page in `_site/`. Recall deck: 245 cards. The recall app passes 4 tests. |
 
 ### Open items
 

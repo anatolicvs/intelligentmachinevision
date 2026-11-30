@@ -13,9 +13,10 @@
 # the trained policy, a zero action and a random action in the same environment and record every transition.
 # Lesson: physical_ai/lessonS1_isaaclab_cartpole/README.md. Submit from the repository root:
 #
-#   tools/submit.sh --export=ALL,RUNS=short slurms/physical_ai_cartpole.sh               # 64 worlds, 50 iterations
-#   tools/submit.sh --export=ALL,RUNS=full slurms/physical_ai_cartpole.sh                # 4096 worlds, 150 iterations
-#   tools/submit.sh --export=ALL,RUNS="short full",SEEDS="42 1 2" slurms/physical_ai_cartpole.sh
+#   tools/submit.sh slurms/physical_ai_cartpole.sh                                 # seed 42: short and full, tests
+#   tools/submit.sh --export=ALL,RUNS=short,TESTS=0 slurms/physical_ai_cartpole.sh # 64 worlds, 50 iterations only
+#   tools/submit.sh --export=ALL,SEEDS="42 1 2 3 4" slurms/physical_ai_cartpole.sh # the five seeds of the README
+# The strict tests read the records of full_s42, short_s42 and short_s2: run seed 2 once before TESTS=1 alone.
 #
 # Variables:
 #   RUNS       short and/or full. Default "short full". short = 64 worlds x 50 iterations, full = 4096 x 150.

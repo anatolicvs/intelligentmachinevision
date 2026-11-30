@@ -1,0 +1,74 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 08` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "synthetic-data-generation-for-perception-model-training-in-isaac-sim/04-generating-a-synthetic-dataset-using-a-replicator"
+section = "Additional Features"
+facts = ["100000.0, 600000.0", "True, False, False, False"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/synthetic-data-generation-for-perception-model-training-in-isaac-sim/04-generating-a-synthetic-dataset-using-a-replicator.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "synthetic-data-generation-for-perception-model-training-in-isaac-sim/04-generating-a-synthetic-dataset-using-a-replicator"
+section = "Applying Domain Randomization (DR)"
+facts = ["(0.01, 0.01, 0.01)", "(0, 0, 360)", "look_at=(0, 0, 0)"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/synthetic-data-generation-for-perception-model-training-in-isaac-sim/04-generating-a-synthetic-dataset-using-a-replicator.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "synthetic-data-generation-for-perception-model-training-in-isaac-sim/04-generating-a-synthetic-dataset-using-a-replicator"
+section = "Annotations With KITTI Writer"
+facts = ["KITTI Writer"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/synthetic-data-generation-for-perception-model-training-in-isaac-sim/04-generating-a-synthetic-dataset-using-a-replicator.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "synthetic-data-generation-for-perception-model-training-in-isaac-sim/04-generating-a-synthetic-dataset-using-a-replicator"
+section = "Assign Semantic Labels"
+facts = ["Using Prim Names", "heuristic-based approach"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/synthetic-data-generation-for-perception-model-training-in-isaac-sim/04-generating-a-synthetic-dataset-using-a-replicator.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "synthetic-data-generation-for-perception-model-training-in-isaac-sim/03-domain-randomization-with-replicator"
+section = "The Simulation to Real Challenge"
+facts = ["Appearance Gap", "Content Gap"]
+used_in = "Overview"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/synthetic-data-generation-for-perception-model-training-in-isaac-sim/03-domain-randomization-with-replicator.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "synthetic-data-generation-for-perception-model-training-in-isaac-sim/05-fine-tuning-and-validating-an-ai-perception-model"
+section = "Validate the Model on the Validation Set"
+facts = ["Mean Average Precision", "78% accuracy"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/synthetic-data-generation-for-perception-model-training-in-isaac-sim/05-fine-tuning-and-validating-an-ai-perception-model.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "09-strategy1-dr-teleop"
+section = "Code Tour: Domain Randomization Implementation"
+facts = ["(-4.0, 3.0)", "(2500.0, 9500.0)", "(-0.02, 0.02)", "mode=\"reset\""]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/09-strategy1-dr-teleop.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/06-distilled-policy"
+section = "From Camera Pixels to Policy Input"
+facts = ["stay fixed during an episode", "reset(env_ids)"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/06-distilled-policy.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-1-rtx-viewport/give-r17-machine-perception"
+section = "Machine Perception: Semantics + Lidar"
+facts = ["a cube pixel might be", "retrieval_target"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-1-rtx-viewport/give-r17-machine-perception.html"

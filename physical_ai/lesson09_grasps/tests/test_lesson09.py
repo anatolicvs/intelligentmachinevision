@@ -227,14 +227,15 @@ def test_ex3_bisection_finds_the_step(mod):
 
 def test_ex3_the_heaviest_box_is_the_friction_limit(mod):
     """MuJoCo against the closed form: squeeze 0.2 N m, mu 0.3 and 0.6. The normal forces come from a light box in
-    the air. The jaws are not parallel, so the closed form holds within 25 % (README: the measured ratio)."""
+    the air. Measured ratios: 0.97 and 0.95 (results.json, hold.limits). The bound of 15 % leaves room for the soft
+    contacts, the 2 mm slip tolerance and the jaw faces, which are not parallel."""
     out = {}
     for mu in (0.3, 0.6):
         light = helpers.hold_trial(0.02, mu)
         limit = mod.friction_limit(light["normal_end_N"], mu)
         best = mod.heaviest(lambda mass: mod.held(helpers.hold_trial(mass, mu)), 0.02, 1.0, tol=0.01)
         out[mu] = (best, limit)
-        assert 0.75 < best / limit < 1.25, (mu, best, limit)
+        assert 0.85 < best / limit < 1.15, (mu, best, limit)
     assert out[0.6][0] > out[0.3][0]
 
 

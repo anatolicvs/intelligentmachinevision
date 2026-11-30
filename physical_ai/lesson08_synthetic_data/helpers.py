@@ -41,13 +41,14 @@ def camera(pos, target=(0.0, 0.0, 0.3), width: int = WIDTH, height: int = HEIGHT
 def sample_scene(rng: np.random.Generator, n_objects: int = 5) -> tuple[list, Camera]:
     """A floor with crates (boxes) and balls (spheres) at random places, and a camera at a random place.
 
-    Positions uniform on the floor in [-1.5, 1.5]^2, yaw uniform in [0, 2 pi), the camera uniform in a box of
-    positions that looks at the middle. The shapes do not overlap: a candidate that comes too near is drawn again.
+    Positions uniform on the floor in [-2, 2]^2, yaw uniform in [0, 2 pi). The camera stands on a ring of radius
+    2.6 to 3.6 m at a height of 1.2 to 2.6 m and looks at the middle, so some objects leave the image.
+    The shapes do not overlap: a candidate that comes too near is drawn again.
     """
     scene = [Shape("plane", (0.0, 0.0, 0.0), (4.0, 4.0), label="floor")]
     placed = []
     while len(placed) < n_objects:
-        xy = rng.uniform(-1.5, 1.5, 2)
+        xy = rng.uniform(-2.0, 2.0, 2)
         if any(np.hypot(*(xy - q)) < 0.75 for q in placed):
             continue
         placed.append(xy)
@@ -59,7 +60,7 @@ def sample_scene(rng: np.random.Generator, n_objects: int = 5) -> tuple[list, Ca
             r = rng.uniform(0.12, 0.3)
             scene.append(Shape("sphere", (xy[0], xy[1], r), (r,), label="ball"))
     angle = rng.uniform(0, 2 * math.pi)
-    distance = rng.uniform(3.2, 4.5)
+    distance = rng.uniform(2.6, 3.6)
     pos = (distance * math.cos(angle), distance * math.sin(angle), rng.uniform(1.2, 2.6))
     return scene, camera(pos)
 
@@ -156,8 +157,8 @@ def plot_labels(ids: np.ndarray, classes: np.ndarray, rows: list[dict], path, ti
     for r in rows:
         l, t, rr, b = r["box"]
         ax.add_patch(Rectangle((l - 0.5, t - 0.5), rr - l, b - t, fill=False, edgecolor="black", linewidth=1.0))
-        ax.text(l, t - 2, f"{r['type']} occ {r['occlusion']:.2f} trunc {r['truncation']:.2f}", fontsize=6,
-                bbox={"facecolor": "white", "alpha": 0.7, "pad": 0.5, "linewidth": 0})
+        ax.text(l + 1, b - 2, f"{r['type']}\nocc {r['occlusion']:.2f}\ntrunc {r['truncation']:.2f}", fontsize=5.5,
+                va="bottom", bbox={"facecolor": "white", "alpha": 0.75, "pad": 0.4, "linewidth": 0})
     ax.set_xticks([])
     ax.set_yticks([])
     if title:

@@ -1,0 +1,559 @@
+{
+ "meta": {
+  "lesson": "lesson09_grasps",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "68f6cbf+dirty",
+  "slurm_job": "26042452",
+  "env": "pora",
+  "python": "3.11.18",
+  "device": "cpu",
+  "cpu": "AMD EPYC 9534 64-Core Processor",
+  "quick": false,
+  "versions": {
+   "mujoco": "4.0.1",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1"
+  }
+ },
+ "sources": {
+  "transform": "grasp_in_base() and pregrasp() against site frames of a free MuJoCo body; tests test_ex1_*",
+  "reach.gap_of_reachable_frames": "approach_gap() of MuJoCo forward kinematics for 300 random joint vectors; test test_ex2_every_frame_of_the_arm_has_no_gap",
+  "reach.ik_complete": "helpers.reach on frames from random joint vectors; test test_helper_reach_finds_task_frames_that_the_arm_can_take",
+  "reach.share": "pickable() with the grasp set of helpers.grasp_set on random upright box poses (seed 0); test test_ex2_a_bigger_set_picks_more_boxes",
+  "hold.trials": "helpers.hold_trial: SO-101 jaws in MuJoCo, squeeze 0.2 N m, lift 5 cm, hold 1 s; tests test_ex3_*",
+  "hold.limits": "friction_limit() with the normal forces of a 0.02 kg box in the air, and heaviest() by bisection (tolerance 0.01 kg); test test_ex3_the_heaviest_box_is_the_friction_limit",
+  "reach.dls_vs_isaac_lab_max_abs_diff_rad": "Isaac Lab 3.0.0 DifferentialIKController, method dls; test test_helper_dls_step_equals_isaac_lab"
+ },
+ "transform": {
+  "grasps": [
+   {
+    "name": "top_centre",
+    "position": [
+     -0.007,
+     0.0,
+     0.0
+    ],
+    "quat_wxyz": [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "approach": [
+     -0.0,
+     -0.0,
+     -1.0
+    ]
+   },
+   {
+    "name": "top_plus_y",
+    "position": [
+     -0.007,
+     0.02,
+     0.0
+    ],
+    "quat_wxyz": [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "approach": [
+     -0.0,
+     -0.0,
+     -1.0
+    ]
+   },
+   {
+    "name": "top_minus_y",
+    "position": [
+     -0.007,
+     -0.02,
+     0.0
+    ],
+    "quat_wxyz": [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "approach": [
+     -0.0,
+     -0.0,
+     -1.0
+    ]
+   },
+   {
+    "name": "end_plus_y",
+    "position": [
+     -0.007,
+     0.016,
+     0.0
+    ],
+    "quat_wxyz": [
+     0.707106781,
+     0.707106781,
+     -0.0,
+     0.0
+    ],
+    "approach": [
+     -0.0,
+     -1.0,
+     -0.0
+    ]
+   },
+   {
+    "name": "end_minus_y",
+    "position": [
+     -0.007,
+     -0.016,
+     0.0
+    ],
+    "quat_wxyz": [
+     0.707106781,
+     -0.707106781,
+     0.0,
+     0.0
+    ],
+    "approach": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "base_pose": {
+   "position": [
+    -0.05,
+    0.0,
+    0.0
+   ],
+   "xyzw": [
+    0.0,
+    0.0,
+    0.7071068,
+    0.7071068
+   ]
+  },
+  "box_size_m": [
+   0.03,
+   0.06,
+   0.05
+  ],
+  "back_m": 0.05,
+  "mujoco_max_abs_diff": 4.440892098500626e-16,
+  "end_grasp_backoff": {
+   "along_tool_axis_m": 0.05000000000000004,
+   "distance_to_world_z_backoff_m": 0.07071067811865478
+  }
+ },
+ "reach": {
+  "pan_axis_xy_m": [
+   0.0388353,
+   0.0
+  ],
+  "arm_plane_offset_m": 0.00017780000000000573,
+  "gap_of_reachable_frames": {
+   "samples": 259,
+   "max_deg": 0.17994033469302018
+  },
+  "ik_complete": {
+   "task_frames": 60,
+   "task_found": 60,
+   "random_frames": 100,
+   "random_found": 99
+  },
+  "poses": 200,
+  "share": {
+   "1": 0.505,
+   "3": 0.585,
+   "5": 0.585
+  },
+  "first_grasp_counts": {
+   "0": 101,
+   "1": 8,
+   "2": 8,
+   "3": 0,
+   "4": 0,
+   "none": 83
+  },
+  "grasp_names": [
+   "top_centre",
+   "top_plus_y",
+   "top_minus_y",
+   "end_plus_y",
+   "end_minus_y"
+  ],
+  "dls_vs_isaac_lab_max_abs_diff_rad": 1.9203037693316105e-07
+ },
+ "hold": {
+  "squeeze_nm": 0.2,
+  "lift_m": 0.05,
+  "slip_tol_m": 0.002,
+  "trials": [
+   {
+    "mass_kg": 0.05,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": 0.04985598615857099,
+    "slip_m": 0.0012529180946289594,
+    "slip_lift_m": 0.0011300429495041291,
+    "normal_before_N": [
+     2.323141747097695,
+     2.4203349975974864
+    ],
+    "normal_end_N": [
+     2.7062227327882225,
+     2.653770890956984
+    ],
+    "jaw_rad": 0.19163818428622736,
+    "held": true
+   },
+   {
+    "mass_kg": 0.1,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": 0.049695544213853304,
+    "slip_m": 0.0013431901990263978,
+    "slip_lift_m": 0.0010828759199873032,
+    "normal_before_N": [
+     2.46098249143961,
+     2.6352133181511785
+    ],
+    "normal_end_N": [
+     2.8038100515951077,
+     2.702621188327831
+    ],
+    "jaw_rad": 0.19554220913225354,
+    "held": true
+   },
+   {
+    "mass_kg": 0.2,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": 0.016215832977120797,
+    "slip_m": 0.027004492584022887,
+    "slip_lift_m": 0.006763809657446819,
+    "normal_before_N": [
+     2.594167859525715,
+     2.8725869983599766
+    ],
+    "normal_end_N": [
+     3.287370782288778,
+     3.2208341900338455
+    ],
+    "jaw_rad": 0.2021729032166996,
+    "held": false
+   },
+   {
+    "mass_kg": 0.3,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": -0.001239520206982439,
+    "slip_m": 0.0020051420628718363,
+    "slip_lift_m": 0.04927436247649392,
+    "normal_before_N": [
+     3.129058279916615,
+     3.2670747558863265
+    ],
+    "normal_end_N": [
+     0.0,
+     0.0
+    ],
+    "jaw_rad": -0.058963033856840485,
+    "held": false
+   },
+   {
+    "mass_kg": 0.4,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": -0.0012121149333331575,
+    "slip_m": 0.001993109847530968,
+    "slip_lift_m": 0.04923519870761386,
+    "normal_before_N": [
+     3.8707239485881964,
+     3.7471520769403406
+    ],
+    "normal_end_N": [
+     0.0,
+     0.0
+    ],
+    "jaw_rad": -0.05638603523639754,
+    "held": false
+   },
+   {
+    "mass_kg": 0.6,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": -0.0009183656888218789,
+    "slip_m": 0.0020037494752611355,
+    "slip_lift_m": 0.048902629571534115,
+    "normal_before_N": [
+     5.393848927276314,
+     4.30776978385196
+    ],
+    "normal_end_N": [
+     0.0,
+     0.0
+    ],
+    "jaw_rad": -0.05964809539261523,
+    "held": false
+   },
+   {
+    "mass_kg": 0.05,
+    "mu": 0.6,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": 0.04983698174898528,
+    "slip_m": 0.0012445418430447213,
+    "slip_lift_m": 0.0011262853928072974,
+    "normal_before_N": [
+     3.1738129784613354,
+     3.327844960598567
+    ],
+    "normal_end_N": [
+     2.7331637244260762,
+     2.6785947315215686
+    ],
+    "jaw_rad": 0.1922835974572231,
+    "held": true
+   },
+   {
+    "mass_kg": 0.1,
+    "mu": 0.6,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": 0.04972337071934049,
+    "slip_m": 0.0013003181084434259,
+    "slip_lift_m": 0.0010965145143221212,
+    "normal_before_N": [
+     3.530550841813332,
+     3.5988746459941514
+    ],
+    "normal_end_N": [
+     2.7136353167269998,
+     2.605399134201313
+    ],
+    "jaw_rad": 0.19640734450396408,
+    "held": true
+   },
+   {
+    "mass_kg": 0.2,
+    "mu": 0.6,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": 0.04946956847004884,
+    "slip_m": 0.0013913008571493754,
+    "slip_lift_m": 0.0010098200700941326,
+    "normal_before_N": [
+     4.602105381435334,
+     4.366149376806256
+    ],
+    "normal_end_N": [
+     2.74942047548429,
+     2.5373999716979108
+    ],
+    "jaw_rad": 0.2000023813716812,
+    "held": true
+   },
+   {
+    "mass_kg": 0.3,
+    "mu": 0.6,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": 0.04824554635419953,
+    "slip_m": 0.002409137187037711,
+    "slip_lift_m": 0.0008630932134991845,
+    "normal_before_N": [
+     5.88830113109927,
+     5.062419473283688
+    ],
+    "normal_end_N": [
+     2.6463939386450424,
+     2.3443253724479356
+    ],
+    "jaw_rad": 0.20121566573387661,
+    "held": false
+   },
+   {
+    "mass_kg": 0.4,
+    "mu": 0.6,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": -0.001131782120920681,
+    "slip_m": 0.0019265278210546415,
+    "slip_lift_m": 0.049095103812196395,
+    "normal_before_N": [
+     6.546722405403438,
+     4.878241471972934
+    ],
+    "normal_end_N": [
+     0.0,
+     0.0
+    ],
+    "jaw_rad": -0.055480544275675,
+    "held": false
+   },
+   {
+    "mass_kg": 0.6,
+    "mu": 0.6,
+    "squeeze_nm": 0.2,
+    "gravity": true,
+    "lift_m": -0.0010137265288067618,
+    "slip_m": 0.0019370874034507837,
+    "slip_lift_m": 0.04911131541525412,
+    "normal_before_N": [
+     8.74828091747344,
+     6.413255162148183
+    ],
+    "normal_end_N": [
+     0.0,
+     0.0
+    ],
+    "jaw_rad": -0.05249893016485626,
+    "held": false
+   },
+   {
+    "mass_kg": 0.05,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": false,
+    "lift_m": 0.04999650999994451,
+    "slip_m": 0.001170435140001676,
+    "slip_lift_m": 0.0011639532223657306,
+    "normal_before_N": [
+     2.9351353349643836,
+     2.9375433782878178
+    ],
+    "normal_end_N": [
+     2.826600684998697,
+     2.826725271006711
+    ],
+    "jaw_rad": 0.1915891632806212,
+    "held": true
+   },
+   {
+    "mass_kg": 0.1,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": false,
+    "lift_m": 0.04998858501748901,
+    "slip_m": 0.0011728725264622591,
+    "slip_lift_m": 0.001159488531771096,
+    "normal_before_N": [
+     3.4293821799941777,
+     3.4414681743311935
+    ],
+    "normal_end_N": [
+     2.9112108193796686,
+     2.9124806526478215
+    ],
+    "jaw_rad": 0.19571117269819455,
+    "held": true
+   },
+   {
+    "mass_kg": 0.2,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": false,
+    "lift_m": 0.049986260426710005,
+    "slip_m": 0.0011691193443483594,
+    "slip_lift_m": 0.0011521446957300594,
+    "normal_before_N": [
+     3.7393457729849255,
+     3.7634897070639433
+    ],
+    "normal_end_N": [
+     2.8765589616512433,
+     2.8769948281276787
+    ],
+    "jaw_rad": 0.1987844093574675,
+    "held": true
+   },
+   {
+    "mass_kg": 0.3,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": false,
+    "lift_m": 0.04999361122528238,
+    "slip_m": 0.0011608984688773747,
+    "slip_lift_m": 0.0011488293284683824,
+    "normal_before_N": [
+     3.701959277946444,
+     3.7257158054672237
+    ],
+    "normal_end_N": [
+     2.8821702640638494,
+     2.8824145533380876
+    ],
+    "jaw_rad": 0.20047836399506141,
+    "held": true
+   },
+   {
+    "mass_kg": 0.4,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": false,
+    "lift_m": 0.05000068731519746,
+    "slip_m": 0.0011063739799997226,
+    "slip_lift_m": 0.0011037175131438093,
+    "normal_before_N": [
+     3.776817743901412,
+     3.802635001564307
+    ],
+    "normal_end_N": [
+     2.873781953471207,
+     2.8742375163891443
+    ],
+    "jaw_rad": 0.20166135365082338,
+    "held": true
+   },
+   {
+    "mass_kg": 0.6,
+    "mu": 0.3,
+    "squeeze_nm": 0.2,
+    "gravity": false,
+    "lift_m": 0.05001317252001329,
+    "slip_m": 0.0009531274315692725,
+    "slip_lift_m": 0.0009629784720676325,
+    "normal_before_N": [
+     3.731830347082356,
+     3.7575938207777084
+    ],
+    "normal_end_N": [
+     2.7538284076899497,
+     2.7533708793204204
+    ],
+    "jaw_rad": 0.20305307723418362,
+    "held": true
+   }
+  ],
+  "limits": {
+   "0.3": {
+    "normal_forces_N": [
+     2.552879532761808,
+     2.5322803727380836
+    ],
+    "closed_form_kg": 0.15550947723241257,
+    "heaviest_kg": 0.15015625000000002,
+    "ratio": 0.965576199420875
+   },
+   "0.6": {
+    "normal_forces_N": [
+     2.5425739849161086,
+     2.5222279080974883
+    ],
+    "closed_form_kg": 0.3097738160864585,
+    "heaviest_kg": 0.295625,
+    "ratio": 0.9543253323821614
+   }
+  }
+ }
+}

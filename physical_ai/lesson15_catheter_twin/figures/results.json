@@ -3,12 +3,12 @@
   "lesson": "lesson15_catheter_twin",
   "target": "solution",
   "date": "2026-11-30",
-  "git": "2d69ba2+dirty",
-  "slurm_job": null,
+  "git": "68f6cbf+dirty",
+  "slurm_job": "26042418",
   "env": "pai",
   "python": "3.12.16",
   "device": "cpu",
-  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "cpu": "AMD EPYC 9534 64-Core Processor",
   "quick": false,
   "versions": {
    "numpy": "2.5.5",
@@ -41,14 +41,14 @@
   "counts": {
    "Body": 62208,
    "Kidney": 864,
-   "Veins": 1536,
-   "Spine": 3360
+   "Spine": 3360,
+   "Veins": 1536
   },
   "groups_present": [
    "Body",
    "Kidney",
-   "Veins",
-   "Spine"
+   "Spine",
+   "Veins"
   ],
   "groups_absent": 13,
   "unexpected": [
@@ -58,8 +58,8 @@
   "missing_in_present_groups": {
    "Body": 0,
    "Kidney": 0,
-   "Veins": 14,
-   "Spine": 22
+   "Spine": 22,
+   "Veins": 14
   },
   "table": {
    "groups": 17,
@@ -102,8 +102,12 @@
     "trimesh_volume_m3": 0.00013589333333333334,
     "trimesh_watertight": true,
     "trimesh_euler": 2,
-    "seconds": 0.0531,
-    "mirrored_volume_m3": 0.00013589333333333334
+    "seconds": 0.0111,
+    "mirrored_volume_m3": 0.00013589333333333334,
+    "raw_volume_sign": {
+     "index_space": -1,
+     "after_mirrored_affine": 1
+    }
    },
    "Spine": {
     "vertices": 2560,
@@ -118,7 +122,7 @@
     "trimesh_volume_m3": 6.606666666666666e-06,
     "trimesh_watertight": true,
     "trimesh_euler": 10,
-    "seconds": 0.0055
+    "seconds": 0.0026
    },
    "Kidney": {
     "vertices": 832,
@@ -133,7 +137,7 @@
     "trimesh_volume_m3": 1.6919999999999999e-06,
     "trimesh_watertight": true,
     "trimesh_euler": 4,
-    "seconds": 0.0039,
+    "seconds": 0.0018,
     "analytic_volume_m3": 1.6755160819145564e-06
    },
    "Veins": {
@@ -149,7 +153,7 @@
     "trimesh_volume_m3": 3.0206666666666676e-06,
     "trimesh_watertight": true,
     "trimesh_euler": 2,
-    "seconds": 0.0048
+    "seconds": 0.0021
    },
    "Body label 200 alone": {
     "vertices": 15712,
@@ -164,7 +168,7 @@
     "trimesh_volume_m3": 0.00012450066666666669,
     "trimesh_watertight": true,
     "trimesh_euler": 16,
-    "seconds": 0.0196
+    "seconds": 0.0086
    }
   },
   "ellipsoid_convergence": [
@@ -261,7 +265,7 @@
    "rest_z_m": 0.8439890146255493,
    "gap_m": -1.0985374450767083e-05,
    "shapes": 4,
-   "seconds": 8.21
+   "seconds": 3.16
   },
   "millimetre_stage": {
    "newton_warning": "USD stages with non-unit linear units are not supported. Set metersPerUnit to 1.0 before import. Found metersPerUnit=0.001.",
@@ -282,8 +286,8 @@
   "warp_cpu_max_abs_diff": 1.6210604760757974e-06,
   "warp_cpu_diff_over_eps32_max": 13.20209391561685,
   "seconds": {
-   "ours_numpy": 0.227,
-   "warp_cpu_warm": 0.00465
+   "ours_numpy": 0.098,
+   "warp_cpu_warm": 0.00206
   },
   "vessel": {
    "hu": 300.0,

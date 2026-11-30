@@ -1,0 +1,11 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson14_actuation_gap"
+title = "The actuation gap: replay real SO-101 commands, fit the smooth part, model the structure"
+env = "pora"                      # MuJoCo 4.0.1, NumPy, SciPy; the data tests need `check.py fetch --lesson 14`
+tier = 2
+markers = ["data"]
+budget_tests_s = 240
+
+[forbid]                          # the oracles of the tests
+fit_fopdt = ["numpy.linalg.lstsq", "scipy.linalg.lstsq", "scipy.optimize", "sklearn"]
+replay = ["scipy"]

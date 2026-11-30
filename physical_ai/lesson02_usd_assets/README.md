@@ -81,7 +81,7 @@ The second command writes your figures and results to `figures/quick/exercise/`.
 ## Tasks
 
 Each task has six parts: the idea, an analogy, a task, an observation, a teach-back question and a gap check.
-All numbers come from [`figures/results.json`](figures/results.json) or from the test that the text names.
+All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26042147, 2026-11-30) or from the test that the text names.
 
 ### Ex 1: the strongest opinion wins
 
@@ -290,14 +290,16 @@ Later lessons may load the solution: `course.load("02", "solution")`.
 
 | Check | Command | Result on 2026-11-30 |
 |---|---|---|
-| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 02` | `DONE`: 22 passed |
-| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 02` | `OPEN`: 20 open, 2 passed, 0 failed |
-| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 02` | 3 PNG files and `results.json` |
-| Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 02` | 15 references, every fact on its page |
-| Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 02` | 0 findings |
-| Audit | `pixi run --frozen -e pora python physical_ai/check.py audit --lesson 02` | 0 errors |
+| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 02` | `DONE`: 22 passed in 4.0 s (CPU, job 26042147) |
+| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 02` | `OPEN`: 20 open, 2 passed, 0 failed (job 26042147) |
+| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 02` | 3 PNG files and `results.json`; `run.py` 11.0 s (job 26042147) |
+| Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 02` | 15 references, every fact on its page (job 26042147) |
+| Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 02` | 0 findings in 8 files (job 26042147) |
+| Audit | `pixi run --frozen -e pora python physical_ai/check.py audit --lesson 02` | 0 errors (job 26042147) |
+| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="01 02 03" slurms/physical_ai.sh` | Job 26042147: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson02_usd_assets/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson02_usd_assets/README.md` | 0 errors |
+| Public readiness | `pixi run --frozen -e pora python tools/public_export.py check physical_ai/lesson02_usd_assets` | 0 findings |
 
 | Not tested | Reason |
 |---|---|

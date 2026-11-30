@@ -483,12 +483,14 @@ def plot_grasps(grasps: list[dict], t_world_obj_list: list[np.ndarray], path: pa
             ax1.plot([-hx, hx], [sy * hy] * 2, [sz * hz] * 2, color="#888888", lw=0.8)
     colors = [plots.COLORS["state"], plots.COLORS["data"], plots.COLORS["data"], plots.COLORS["weight"],
               plots.COLORS["weight"]]
+    label_at = {"top_centre": (0.0, 0.0, 0.085), "top_plus_y": (0.0, 0.05, 0.065), "top_minus_y": (0.0, -0.09, 0.065),
+                "end_plus_y": (0.0, 0.075, 0.0), "end_minus_y": (0.0, -0.11, -0.01)}
     for g, c in zip(grasps, colors):
         t = grasp_matrix(g)
         p, z, x = t[:3, 3], t[:3, 2], t[:3, 0]
         ax1.quiver(*(p - 0.05 * z), *(0.05 * z), color=c, lw=2, arrow_length_ratio=0.25)
         ax1.quiver(*p, *(0.015 * x), color=plots.COLORS["uncertainty"], lw=1.5, arrow_length_ratio=0.3)
-        ax1.text(*(p - 0.055 * z), g["name"], fontsize=6.5, color=c)
+        ax1.text(*label_at.get(g["name"], tuple(p - 0.055 * z)), g["name"], fontsize=7, color=c)
     ax1.set_xlabel("x [m]")
     ax1.set_ylabel("y [m]")
     ax1.set_zlabel("z [m]")
@@ -555,7 +557,7 @@ def plot_hold(rows: list[dict], limits: dict[str, float], path: pathlib.Path) ->
     ax.axvline(limits["heaviest_kg"], color=plots.COLORS["data"], ls="-.", label="heaviest held (bisection)")
     ax.set_yscale("log")
     ax.set_xlabel("box mass [kg]")
-    ax.set_ylabel("slip of the box in the gripper [mm]")
+    ax.set_ylabel("box motion in the gripper frame,\nlift and hold [mm]")
     ax.legend(fontsize=8)
     return plots.save(fig, path)
 

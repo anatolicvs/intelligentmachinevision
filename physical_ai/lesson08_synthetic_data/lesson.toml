@@ -1,0 +1,19 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson08_synthetic_data"
+title = "Synthetic data: check the randomizer, label from IDs, score with AP"
+env = "pora"                      # renders with the NumPy API of the lesson 07 solution; SciPy, scikit-learn and
+                                  # Ultralytics serve as oracles in the same interpreter, guarded by [forbid]
+tier = 2
+markers = []
+budget_tests_s = 120
+
+[forbid]                          # the tests use these packages as the oracles of Ex 1 to Ex 4
+audit = ["scipy"]
+exposure_factor = ["scipy"]
+boxes_from_ids = ["scipy"]
+iou = ["ultralytics", "torchvision", "torch"]
+match = ["ultralytics", "sklearn"]
+pr_curve = ["sklearn", "ultralytics"]
+average_precision = ["sklearn", "ultralytics"]
+ap_forms = ["sklearn", "ultralytics"]
+map_over_iou = ["sklearn", "ultralytics"]

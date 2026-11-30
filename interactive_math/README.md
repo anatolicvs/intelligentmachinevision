@@ -8,7 +8,7 @@ In each notebook, the formula is the control.
 You drag a colored number inside the formula.
 A plot and the numbers in the text change at once.
 
-Each notebook follows the Feynman technique: explain an idea, compare it, use it, teach it back, find the gap.
+Each notebook follows the Feynman technique: explain, compare, do, observe, teach back, find the gap.
 
 | Part of a notebook | What you do |
 |---|---|
@@ -265,7 +265,13 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 | Cards | `recall/deck.json`: 245 cards from 41 notebooks. |
 | Schedule | 5 boxes. A known card moves up one box. It comes back after 2, 4, 8, then 16 days. A missed card goes back to box 1 and comes back the next day. |
 | Progress | `~/.interactive_math/recall_state.json`, outside the repository. |
-| Tests | `"$IM/venv/bin/python" -m pytest -q interactive_math/recall/recall.py`: 4 tests of the schedule. |
+
+Run the 4 tests of the schedule:
+
+```bash
+IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
+"$IM/venv/bin/python" -m pytest -q interactive_math/recall/recall.py
+```
 
 After a change of `recall_cards()` in a notebook, build the deck again:
 
@@ -304,11 +310,10 @@ Check all notebooks:
 
 ```bash
 IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
-"$IM/venv/bin/python" interactive_math/check.py --drag --wasm \
-    interactive_math/foundations interactive_math/robotics interactive_math/rl interactive_math/learning
+"$IM/venv/bin/python" interactive_math/check.py --drag --wasm interactive_math/
 ```
 
-Give the four area folders. With the folder `interactive_math/` itself, `check.py` also checks its own file, and 5 checks fail.
+`check.py` takes each file with a line `app = marimo.App(` as a notebook. It skips `_site/`, `recall/` and its own file.
 
 | Check | Option | The check passes when |
 |---|---|---|
@@ -318,7 +323,7 @@ Give the four area folders. With the folder `interactive_math/` itself, `check.p
 | `structure` | none | The notebook has a formula widget, the 5 Feynman labels and 3 or more recall cards. |
 | `labels` | none | The text has no meta label from the forbidden list of `check.py`. |
 | `prose` | none | The STE linter finds no sentence over 20 words in the text of the notebook. |
-| `drag` | `--drag` | In headless Chrome, each draggable number changes an output outside its formula. No formula overflows its box. The browser console shows no error. |
+| `drag` | `--drag` | In headless Chrome, each draggable number changes an output outside its formula. No formula overflows its box. The browser console shows no error. The log of the marimo server has no `Traceback` and no `RuntimeWarning`. |
 | `wasm` | `--wasm` | The page loads in headless Chrome, and a drag changes an output. `check.py` writes the page to `_site/AREA/NAME.html`. |
 
 | Output | Value |
@@ -326,13 +331,12 @@ Give the four area folders. With the folder `interactive_math/` itself, `check.p
 | One line for each check | `PASS` or `FAIL`, the notebook, the check and a detail. |
 | Exit status | 0 when all checks pass, 1 when one check fails. |
 | `--json FILE` | Writes all results to `FILE`. |
-| Screenshot | `$IMV_DATA/interactive_math/screens/AREA__NAME.png`, from the `drag` check. |
+| Screenshot | `$IMV_DATA/interactive_math/screens/AREA__NAME.png`, from the `drag` check. It shows the whole notebook. |
 
 | Limit | What to do |
 |---|---|
 | The probes do not see overlaps or small plot text. | Look at the screenshot. |
-| The screenshot stops at 4,200 px, because marimo scrolls inside its own box. Most notebooks are taller. | Look at the lower sections in a browser. |
-| In `marimo run`, a cell that raises an exception shows an empty output. The `drag` check sees only browser console errors. | Read the server log after a drag. |
+| The clipping probe runs once, with the start values. A number with more digits after a drag can still overflow. | Drag each number to its longest value, then look at the formula. |
 
 ## Verification
 

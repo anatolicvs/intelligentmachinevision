@@ -1,0 +1,82 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 09` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "getting-started-with-isaac-ros"
+page = "accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/03-grasp-authoring"
+section = "Using the Grasp Editor"
+facts = ["of a gripper, with respect to an object"]
+used_in = "Ex 1, source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-ros/latest/accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/03-grasp-authoring.html"
+
+[[ref]]
+path = "getting-started-with-isaac-ros"
+page = "accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/03-grasp-authoring"
+section = "Configure Frames"
+facts = ["object, with respect to the gripper", "uncheck Disable Gravity", "small workaround for a known issue"]
+used_in = "Ex 1, Ex 3, source pitfalls"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-ros/latest/accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/03-grasp-authoring.html"
+
+[[ref]]
+path = "getting-started-with-isaac-ros"
+page = "accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/03-grasp-authoring"
+section = "Generate Multiple Grasps and Export"
+facts = ["Three to five grasps should be sufficient"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-ros/latest/accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/03-grasp-authoring.html"
+
+[[ref]]
+path = "getting-started-with-isaac-ros"
+page = "accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/04-pick-and-place-simulation"
+section = "Launch the Core Stack"
+facts = ["a trajectory for feasible grasping"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-ros/latest/accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/04-pick-and-place-simulation.html"
+
+[[ref]]
+path = "going-further-with-robotics"
+page = "best-practices-for-robotics-and-openusd/07-control-robot-ik-solver"
+section = "Controlling the robot"
+facts = ["a warning will be issued to the console"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/best-practices-for-robotics-and-openusd/07-control-robot-ik-solver.html"
+
+[[ref]]
+path = "getting-started-with-newton"
+page = "newton-fundamentals/inverse-kinematics"
+section = "How Newton IK Works"
+facts = ["LM or LBFGS", "IKObjectiveRotation"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/newton-fundamentals/inverse-kinematics.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/02-so101-robot"
+section = "SO-101 Robot"
+facts = ["five-joint robot arm with a two-finger gripper"]
+used_in = "Ex 2, facts test"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/02-so101-robot.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/02-so101-robot"
+section = "SO-101 Robot Configuration"
+facts = ["+90 degrees about world Z (XYZW)", "rot=(0.0, 0.0, 0.7071068, 0.7071068)"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/02-so101-robot.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/03-vial-and-rack"
+section = "Setting the Vial Mass"
+facts = ["0.02 kg"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/03-vial-and-rack.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "04-lerobot"
+section = "Joint Configuration"
+facts = ["Parallel jaw gripper"]
+used_in = "Source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/04-lerobot.html"

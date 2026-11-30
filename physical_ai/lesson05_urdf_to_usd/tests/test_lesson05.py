@@ -315,6 +315,6 @@ def test_ex3_audit_finds_each_broken_conversion(mod, rng, tmp_path):
 
 def test_ex3_source_pitfall_both_places_of_the_articulation_root_work(mod, rng, tmp_path):
     """SIM ingesting/02 calls an articulation root on the root link incorrect. Newton reads one articulation from
-    either place; the UsdPhysics schema even names the root body for a floating base."""
+    either place; the schema of usd-core 26.8 asks only for a prim at the root of the subtree."""
     for root_on in ("robot", "link"):
         assert failing(audit_case(mod, rng, tmp_path, root_on=root_on)) == set(), root_on

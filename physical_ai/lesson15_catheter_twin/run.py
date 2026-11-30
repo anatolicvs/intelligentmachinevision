@@ -81,6 +81,12 @@ def mesh_part(m, h, ph, g, quick: bool) -> tuple[dict, dict]:
     vm, fm = m.mask_to_mesh(mirrored["labels"] != 0, m.affine(mirrored["spacing"], mirrored["origin"],
                                                               mirrored["direction"]))
     rows["Body"]["mirrored_volume_m3"] = m.mesh_volume(vm, fm)
+    from skimage import measure                                  # the mesher alone, before the orientation step
+    raw_v, raw_f, _, _ = measure.marching_cubes(np.pad(masks["Body"], 1).astype(np.float32), 0.5)
+    A_mirror = m.affine(mirrored["spacing"], mirrored["origin"], mirrored["direction"])
+    rows["Body"]["raw_volume_sign"] = {
+        "index_space": int(np.sign(m.mesh_volume(raw_v, raw_f))),
+        "after_mirrored_affine": int(np.sign(m.mesh_volume(raw_v @ A_mirror[:3, :3].T, raw_f)))}
     convergence = []
     exact = 4.0 / 3.0 * math.pi * 5.0 * 4.0 * 10.0 * 1e-9
     for spacing in ((2.0, 1.0, 0.5) if quick else (2.0, 1.0, 0.5, 0.25)):

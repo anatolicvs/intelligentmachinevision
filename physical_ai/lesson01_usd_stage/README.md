@@ -68,7 +68,7 @@ The second command writes your figures and results to `figures/quick/exercise/`.
 ## Tasks
 
 Each task has six parts: the idea, an analogy, a task, an observation, a teach-back question and a gap check.
-All numbers come from [`figures/results.json`](figures/results.json) or from the test that the text names.
+All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26042147, 2026-11-30) or from the test that the text names.
 
 ### Ex 1: the stage decides the unit and the up axis
 
@@ -139,6 +139,7 @@ A file that keeps neither value is centimetres and Y up for every other tool.
 A reference composes a whole asset file below one prim of the stage. The numbers of the asset stay in its own units and its own axes.
 The stage must turn them into stage units and stage axes on the referencing prim.
 Kit does this with two transform ops at the end of the op list of that prim: `xformOp:scale:unitsResolve` and `xformOp:rotateX:unitsResolve`.
+The RoboLab scene files carry both ops, 3 of each (key `open_scenes.robolab`).
 The last op in `xformOpOrder` acts first on the points. So the asset becomes stage units and stage axes before the prim's own translate places it.
 
 The scale is the ratio of the two unit lengths.
@@ -283,7 +284,7 @@ Later lessons ask these questions again.
 | `reference_asset(stage, path, asset_file, translate=None)` | Ex 2 | The referencing prim, with the `unitsResolve` ops at the end of its op list |
 | `diagnose(stage, path, expected_m)` | Ex 3 | One cause of `helpers.CAUSES` |
 
-Later lessons may load the solution: `course.load("01", "solution")`. Lesson 04 needs `read_metrics` and `metric_size`.
+Later lessons may load the solution: `course.load("01", "solution")`. Lesson 02 uses `read_metrics` in its checklist.
 
 | Command | Effect |
 |---|---|
@@ -295,14 +296,16 @@ Later lessons may load the solution: `course.load("01", "solution")`. Lesson 04 
 
 | Check | Command | Result on 2026-11-30 |
 |---|---|---|
-| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 01` | `DONE`: 16 passed |
-| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 01` | `OPEN`: 15 open, 1 passed, 0 failed |
-| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 01` | 3 PNG files and `results.json` |
-| Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 01` | 7 references, every fact on its page |
-| Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 01` | 0 findings |
-| Audit | `pixi run --frozen -e pora python physical_ai/check.py audit --lesson 01` | 0 errors |
+| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 01` | `DONE`: 16 passed in 3.7 s (CPU, job 26042147) |
+| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 01` | `OPEN`: 15 open, 1 passed, 0 failed (job 26042147) |
+| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 01` | 3 PNG files and `results.json`; `run.py` 11.6 s (job 26042147) |
+| Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 01` | 7 references, every fact on its page (job 26042147) |
+| Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 01` | 0 findings in 8 files (job 26042147) |
+| Audit | `pixi run --frozen -e pora python physical_ai/check.py audit --lesson 01` | 0 errors (job 26042147) |
+| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="01 02 03" slurms/physical_ai.sh` | Job 26042147: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson01_usd_stage/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson01_usd_stage/README.md` | 0 errors |
+| Public readiness | `pixi run --frozen -e pora python tools/public_export.py check physical_ai/lesson01_usd_stage` | 0 findings |
 
 | Not tested | Reason |
 |---|---|

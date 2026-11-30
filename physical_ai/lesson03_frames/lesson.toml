@@ -4,7 +4,7 @@ title = "Four numbers of a rotation mean nothing without their order"
 env = "newton"                    # NumPy for the tasks; SciPy, pxr and MuJoCo 3.17 as oracles
 tier = 1
 markers = ["oracle"]              # Isaac Lab 3.0 (course.ORACLES["isaaclab"]) runs in its own interpreter
-budget_tests_s = 60
+budget_tests_s = 30              # measured 4.8 s (Slurm, CPU node) and 9.7 s (an older CPU); the oracle import dominates
 
 [forbid]                          # the tests use these libraries as the oracles: the tasks use NumPy only
 to_wxyz = ["scipy", "pxr", "mujoco", "torch", "isaaclab"]

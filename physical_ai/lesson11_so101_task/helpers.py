@@ -248,13 +248,17 @@ def plot_swap(runs: dict[str, dict], goal: np.ndarray, path: pathlib.Path) -> pa
 
 
 def plot_intervals(rows: list[dict], path: pathlib.Path) -> pathlib.Path:
-    fig, ax = plots.figure(7.2, 3.2)
-    for i, r in enumerate(rows):
-        lo, hi, p = r["low"], r["high"], r["rate"]
-        ax.plot([lo, hi], [i, i], color=plots.COLORS["uncertainty"], lw=5, solid_capstyle="butt")
-        ax.plot([p], [i], "o", color=plots.COLORS["state"])
-        ax.text(1.005, i, f"{r['label']}", va="center", fontsize=8, transform=ax.get_yaxis_transform())
-    ax.set_yticks([])
-    ax.set_xlim(0.0, 1.0)
-    ax.set_xlabel("success rate with its 95 % Wilson interval")
+    """Success rates with 95 % Wilson intervals: short runs on the full scale, the 1,024-episode runs zoomed."""
+    small = [r for r in rows if r["episodes"] < 100]
+    large = [r for r in rows if r["episodes"] >= 100]
+    fig, axes = plots.figure(10.0, 2.8, ncols=2)
+    for ax, group, lim in ((axes[0], small, (0.0, 1.0)), (axes[1], large, (0.975, 1.0))):
+        for i, r in enumerate(group):
+            ax.plot([r["low"], r["high"]], [i, i], color=plots.COLORS["uncertainty"], lw=6, solid_capstyle="butt")
+            ax.plot([r["rate"]], [i], "o", color=plots.COLORS["state"])
+            ax.text(r["high"] + 0.01 * (lim[1] - lim[0]), i, r["label"], va="center", fontsize=8)
+        ax.set_yticks([])
+        ax.set_ylim(-0.6, len(group) - 0.4)
+        ax.set_xlim(*lim)
+        ax.set_xlabel("success rate, 95 % Wilson interval")
     return plots.save(fig, path)

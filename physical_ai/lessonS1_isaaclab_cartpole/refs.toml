@@ -21,8 +21,7 @@ url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-l
 path = "LAB"
 page = "isaac-lab-basics/07-cartpole-training"
 section = "Inspect the Terminal Metrics"
-facts = ["Mean reward: 4.94", "Mean episode length: 300.00", "Training time: 12.67 seconds",
-         "Episode_Reward/pole_pos: -0.0074", "Episode_Reward/cart_vel: -0.0032", "Episode_Reward/pole_vel: -0.0014"]
+facts = ["Mean reward: 4.94", "Mean episode length: 300.00", "Training time: 12.67 seconds", "Mean action std: 0.08", "Episode_Reward/pole_pos: -0.0074", "Episode_Reward/cart_vel: -0.0032", "Episode_Reward/pole_vel: -0.0014"]
 used_in = "Ex 3, The second check"
 url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/07-cartpole-training.html"
 

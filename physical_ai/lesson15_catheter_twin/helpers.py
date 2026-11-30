@@ -15,15 +15,25 @@ import math
 
 import numpy as np
 
-# The 17 groups of the converter page and their label values (101 values in total).
+# The 17 groups of the converter page and their label values (101 values in total), in alphabetical order.
 GROUPS = {
-    "Liver": (1,), "Spleen": (3,), "Pancreas": (4,), "Heart": (115,), "Body": (200,), "Gallbladder": (10,),
-    "Stomach": (12,), "Small_bowel": (19,), "Colon": (62,), "Kidney": (5, 14),
-    "Veins": (6, 7, 17, 58, 59, 60, 61, 119, 123, 124, 125, 109, 110, 111, 112, 113),
-    "Lungs": (28, 29, 30, 31, 32),
-    "Spine": (131, *range(33, 57), 97, 127),
+    "Back_muscles": tuple(range(98, 108)),
+    "Body": (200,),
+    "Colon": (62,),
+    "Gallbladder": (10,),
+    "Heart": (115,),
+    "Hips": (95, 96),
+    "Kidney": (5, 14),
+    "Liver": (1,),
+    "Lungs": tuple(range(28, 33)),
+    "Pancreas": (4,),
     "Ribs": (*range(63, 87), 114, 122),
-    "Shoulders": (89, 90, 91, 92), "Hips": (95, 96), "Back_muscles": tuple(range(98, 108)),
+    "Shoulders": tuple(range(89, 93)),
+    "Small_bowel": (19,),
+    "Spine": (*range(33, 57), 97, 127, 131),
+    "Spleen": (3,),
+    "Stomach": (12,),
+    "Veins": (6, 7, 17, *range(58, 62), *range(109, 114), 119, *range(123, 126)),
 }
 PAGE_LABEL_COUNT = 140          # "140 labels" on the page "Converting to USD"
 HU = {"air": -1000.0, "body": 40.0, "spine": 700.0, "kidney": 30.0, "vessel": 300.0, "stray": 60.0}

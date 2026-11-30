@@ -115,12 +115,15 @@ A dashed gray line shows the state before the last drag (`committed_values`).
 ### What the drag probes check
 
 marimo puts each widget in an open shadow root.
-The two probes of `check.py --drag` look into every open shadow root and every same-origin iframe.
+The two page probes of `check.py --drag` look into every open shadow root and every same-origin iframe.
 The stage is the frame around a formula and its notes.
+A third probe reads the log of the marimo server.
 
 | Probe | When | The check fails if |
 |---|---|---|
 | Clipping (`OVERFLOW_JS`) | Once, before the drags, with the start values | A formula gets a horizontal scrollbar. Or a draggable number or a note lies outside its formula box, its stage or its widget. |
 | Change (`OUTSIDE_JS`) | Before and after each drag | No text, SVG or image outside the dragged widget changes. The SVG hash ignores `id` values: Observable Plot makes new clip-path ids at each redraw. |
+| Server log | After the drags | A line of the log has `Traceback` or `RuntimeWarning`. In `marimo run`, a cell that raises shows an empty output, so only the log shows the error. |
 
+The screenshot shows the whole notebook: for the screenshot, the window grows to the height of the content.
 The probes do not see overlaps or small plot text. Look at the screenshot.

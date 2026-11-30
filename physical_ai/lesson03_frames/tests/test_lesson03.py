@@ -66,7 +66,7 @@ def test_ex1_the_yaw_tuple_read_two_ways(mod):
 
 
 def test_ex1_the_place_quaternion_and_two_misreads(mod):
-    """ROS lab/04: w 0.034, x 0.996, y 0.066, z 0.042, by name. Closed forms: norm, 2 acos(w / norm), R e_z."""
+    """ROS lab/04 names the fields; helpers.PLACE_FIELDS holds them. Closed forms: norm, 2 acos(w / norm), R e_z."""
     f = helpers.PLACE_FIELDS
     q = np.array([f["w"], f["x"], f["y"], f["z"]])
     norm = np.sqrt(np.sum(q ** 2))

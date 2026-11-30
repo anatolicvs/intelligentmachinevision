@@ -15,7 +15,9 @@ Checks for each notebook:
   prose      the text of all mo.md(...) cells passes the STE linter: no sentence over 20 words
   drag       (--drag) in headless Chrome, open shadow roots included: no formula has a horizontal scrollbar,
              each draggable number and note lies inside its formula box, stage and widget (not clipped),
-             and each draggable number changes a Python output (text, plot, image) outside its widget
+             each draggable number changes a Python output (text, plot, image) outside its widget,
+             and the log of the marimo server shows no Python traceback and no RuntimeWarning.
+             The screenshot ($IM/screens) shows the whole notebook, also below 4200 px.
   wasm       (--wasm) the single-file WASM export loads in headless Chrome and a drag changes an output
 Exit status 1 if one check fails.
 """
@@ -52,6 +54,12 @@ MIN_TESTS = 3
 FORBIDDEN = re.compile(r"(?i)plain words|plain language|plain-language|in one sentence|everyday words|"
                        r"in simple terms|simply put|in a nutshell|put simply")
 REQUIRED_LABELS = ("**Analogy.**", "**Do.**", "**Observe.**", "**Teach back.**", "**Gap check.**")
+# A marimo notebook defines its app on a line of its own. Other files can name "marimo.App(" in a string,
+# as this file does, and they are no notebooks.
+NOTEBOOK_LINE = re.compile(r"^app = marimo\.App\(", re.M)
+# Lines of the marimo server log that show a Python error or a numeric problem in a cell. In `marimo run` mode,
+# a cell that raises shows an empty output, so only the server log tells.
+SERVER_PROBLEM = re.compile(r"Traceback|RuntimeWarning")
 
 
 def notebooks(paths: list[str]) -> list[pathlib.Path]:
@@ -61,7 +69,7 @@ def notebooks(paths: list[str]) -> list[pathlib.Path]:
         for f in files:
             if f.name.startswith("_") or "_site" in f.parts or "__marimo__" in f.parts or "recall" in f.parts:
                 continue
-            if f.is_file() and "marimo.App(" in f.read_text(encoding="utf-8"):
+            if f.is_file() and NOTEBOOK_LINE.search(f.read_text(encoding="utf-8")):
                 found.append(f.resolve())
     return found
 
@@ -301,6 +309,28 @@ def browser(playwright):
     return playwright.chromium.launch(headless=True, executable_path=str(CHROME))
 
 
+# Height of the content. marimo scrolls inside its own container, so the page itself is never taller than the window.
+CONTENT_HEIGHT_JS = """() => {
+  let h = document.documentElement.scrollHeight;
+  for (const el of document.querySelectorAll('*')) {
+    const cs = getComputedStyle(el);
+    if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && el.scrollHeight > el.clientHeight + 10) {
+      h = Math.max(h, el.scrollHeight);
+    }
+  }
+  return h;
+}"""
+
+
+def full_screenshot(page, shot: pathlib.Path, width: int, height: int) -> None:
+    """Screenshot of the whole notebook: the window grows to the content height, then returns to its size."""
+    page.set_viewport_size({"width": width, "height": min(max(page.evaluate(CONTENT_HEIGHT_JS) + 300, height), 16000)})
+    time.sleep(3)
+    page.screenshot(path=str(shot), full_page=True)
+    page.set_viewport_size({"width": width, "height": height})
+    time.sleep(2)
+
+
 def wait_ready(page, timeout: float) -> bool:
     end = time.time() + timeout
     while time.time() < end:
@@ -314,8 +344,9 @@ def wait_ready(page, timeout: float) -> bool:
 def check_drag(nb: pathlib.Path) -> dict:
     from playwright.sync_api import sync_playwright
     port = free_port()
+    log = tempfile.NamedTemporaryFile("w", prefix=f"marimo_{nb.stem}_", suffix=".log", delete=False)
     server = subprocess.Popen([MARIMO, "run", "--headless", "--host", "127.0.0.1", "--port", str(port), "--no-token", str(nb)],
-                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, MPLBACKEND="Agg"))
+                              stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, MPLBACKEND="Agg"))
     try:
         for _ in range(90):
             try:
@@ -325,7 +356,7 @@ def check_drag(nb: pathlib.Path) -> dict:
                 time.sleep(1)
         with sync_playwright() as p:
             b = browser(p)
-            # A tall window renders the whole notebook, so one screenshot shows every cell.
+            # A tall window renders every cell; the drags run at this size.
             page = b.new_page(viewport={"width": 1400, "height": 4200})
             errors = []
             page.on("console", lambda m: errors.append(m.text[:200]) if m.type == "error" else None)
@@ -336,11 +367,15 @@ def check_drag(nb: pathlib.Path) -> dict:
                 return ok(False, "no draggable number rendered")
             SCREENS.mkdir(parents=True, exist_ok=True)
             shot = SCREENS / f"{nb.parent.name}__{nb.stem}.png"
-            page.screenshot(path=str(shot), full_page=True)
+            full_screenshot(page, shot, 1400, 4200)
             clipped = page.evaluate(OVERFLOW_JS)
             changed, total, dead = drag_all(page)
+            # Read the server log before the browser closes: the close itself adds nothing that counts.
+            log_lines = pathlib.Path(log.name).read_text(errors="replace").splitlines()
+            problems = [line for line in log_lines if SERVER_PROBLEM.search(line)]
+            causes = [line.strip()[:200] for line in log_lines if re.match(r"\s*[\w.]+(Error|Exception|Warning)\b", line)]
             b.close()
-        good = total > 0 and changed == total and not errors and not clipped
+        good = total > 0 and changed == total and not errors and not clipped and not problems
         detail = f"{changed}/{total} numbers change an output; console errors {len(errors)}; screenshot {shot}"
         if dead:
             detail += "; no effect: " + ", ".join(dead[:6])
@@ -348,6 +383,10 @@ def check_drag(nb: pathlib.Path) -> dict:
             detail += "; clipped (outside its formula box, stage or widget): " + ", ".join(clipped[:6])
         if errors:
             detail += "; first error: " + errors[0]
+        if problems:
+            detail += f"; server log: {len(problems)} lines with a traceback or RuntimeWarning"
+            if causes:
+                detail += ", first cause: " + causes[0]
         return ok(good, detail)
     finally:
         server.terminate()
@@ -355,6 +394,8 @@ def check_drag(nb: pathlib.Path) -> dict:
             server.wait(timeout=10)
         except subprocess.TimeoutExpired:
             server.kill()
+        log.close()
+        os.unlink(log.name)
 
 
 def check_wasm(nb: pathlib.Path) -> dict:

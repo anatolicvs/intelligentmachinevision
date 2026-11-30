@@ -34,7 +34,7 @@ import time
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(next(d for d in HERE.parents if (d / "physical_ai" / "course.py").is_file())))
 sys.path.insert(0, str(HERE))
 from physical_ai import course  # noqa: E402
 
@@ -112,8 +112,9 @@ def part_ex1(m, p, rng, quick: bool, figdir: pathlib.Path) -> dict:
                        rng.uniform(-10, 10, n)], axis=1)
     forces = rng.uniform(-400, 400, n)
     err = np.abs(m.accelerations(states, forces, p) - mujoco_accelerations(p, states, forces))
-    probe_states = [[[0.0, 0.0], [0.0, 0.0], 0.0], [[0.0, 0.3], [0.0, 0.0], 0.0], [[0.5, -0.4], [0.3, 1.2], 20.0],
-                    [[-1.0, 1.2], [-0.8, -2.0], -150.0], [[0.0, 3.0], [0.0, 0.5], 0.0]]
+    probe = ((0.1, 0.3, 0, 0, 0), (0.5, -0.4, 0.3, 1.2, 20), (-1, 1.2, -0.8, -2, -150), (0.2, 3, 0, 0.5, 0),
+             (-0.3, -2, 0, 0, 0))                 # x, theta, x_dot, theta_dot, cart force
+    probe_states = [[[float(x), float(th)], [float(xd), float(thd)], float(f)] for x, th, xd, thd, f in probe]
     newton = None if quick else newton_probe(probe_states)
     curve = {"theta": theta, "closed_form": closed[:, 1], "mujoco": muj[:, 1]}
     out = {"mujoco_rest_curve_max_abs_error": float(np.abs(closed - muj).max()),
@@ -149,7 +150,7 @@ def mujoco_312_steps(states: np.ndarray, actions: np.ndarray) -> dict | None:
     with tempfile.TemporaryDirectory() as tmp:
         src = pathlib.Path(tmp) / "states.json"
         src.write_text(json.dumps({"states": states.tolist(), "actions": actions.tolist()}))
-        code = (f"import json, sys, numpy as np; sys.path[:0] = [{str(HERE)!r}, {str(HERE.parents[1])!r}]; "
+        code = (f"import json, sys, numpy as np; sys.path[:0] = [{str(HERE)!r}, {str(course.REPO)!r}]; "
                 f"import helpers as h, mujoco; d = json.load(open({str(src)!r})); "
                 f"out = h.mujoco_control_steps(h.params(), np.array(d['states']), np.array(d['actions'])); "
                 f"print(json.dumps({{'mujoco': mujoco.__version__, 'next': out.tolist()}}))")
@@ -395,6 +396,14 @@ def part_gpu(p, runs: list[str], figdir: pathlib.Path) -> tuple[dict, dict]:
                "first_tenth_mean_reward": float(reward[:n_tenth].mean()),
                "last_tenth_mean_reward": float(reward[-n_tenth:].mean()),
                "first_iteration_at_time_limit": int(it[full_len[0]]) if len(full_len) else None}
+        low = int(np.argmin(reward))
+        row["lowest_return"] = {
+            "iteration": int(it[low]), "mean_reward": float(reward[low]), "mean_episode_length": float(length[low]),
+            **{f"{t}_per_episode": float(p["episode_length_s"] * scalar(report, f"Episode_Reward/{t}")[1][low])
+               for t in ("alive", "pole_pos")}}
+        if row["first_iteration_at_time_limit"] is not None:
+            row["transitions_at_time_limit"] = int((row["first_iteration_at_time_limit"] + 1) * meta["num_envs"]
+                                                   * steps_per_env)
         if files["eval"].is_file() and files["npz"].is_file():
             ev = h.read_json(files["eval"])
             z = np.load(files["npz"])
@@ -485,11 +494,20 @@ def main() -> int:
         return 0
     rng = np.random.default_rng(course.seed("lessonS1 run"))
     chosen = runs if not args.quick else [n for n in runs if n in ("full_s42", "short_s2")]
+
+    def guarded(name: str, fn, *fn_args) -> dict:
+        """A part that reaches an unfinished task of exercise.py is OPEN: the other parts still run."""
+        try:
+            return fn(*fn_args)
+        except NotImplementedError as exc:
+            print(f"[lessonS1] {name}: OPEN ({exc})")
+            return {"open": str(exc)}
+
     results = {
-        "ex1": part_ex1(m, p, rng, args.quick, figdir),
-        "ex2": part_ex2(m, p, rng, args.quick, figdir, chosen),
-        "ex3": part_ex3(m, p, chosen),
-        "replay": part_verdict(m, p, chosen, figdir),
+        "ex1": guarded("ex1", part_ex1, m, p, rng, args.quick, figdir),
+        "ex2": guarded("ex2", part_ex2, m, p, rng, args.quick, figdir, chosen),
+        "ex3": guarded("ex3", part_ex3, m, p, chosen),
+        "replay": guarded("replay", part_verdict, m, p, chosen, figdir),
         "params": {k: v for k, v in p.items()},
     }
     sources = {
@@ -508,6 +526,15 @@ def main() -> int:
         sources["ex2.isaaclab"] = "transitions recorded by isaaclab_side.py evaluate (GPU job)"
     if "isaaclab" in results["ex3"]:
         sources["ex3.isaaclab"] = "Isaac Lab reward manager: step rewards and Episode_Reward logs (GPU job)"
+
+    def present(key: str) -> bool:
+        try:
+            course.lookup(results, key)
+            return True
+        except KeyError:
+            return False
+
+    sources = {k: v for k, v in sources.items() if present(k)}
     path = h.write_results(results, sources, quick=args.quick, target=args.target,
                            versions=course.versions("numpy", "mujoco", "matplotlib"))
     print(f"[lessonS1] wrote {path.relative_to(course.REPO)}")

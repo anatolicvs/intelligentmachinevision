@@ -66,6 +66,7 @@ flowchart TD
 | Lesson | `perception/object_map/` | An object-level map as tested code: Kalman filter, gate, Global Nearest Neighbor, track states. Rerun shows it, and a query script reads the recording back. |
 | Second book runner | `slurms/gtbook_notebooks.sh` | Runs the gtbook notebooks in a uv environment outside the repository. |
 | ROS 2 lab | `integrations/ros2/` | The software layer of the book's chapter "software". |
+| Interactive math | [`interactive_math/`](../interactive_math/README.md) | 41 marimo notebooks for the formulas of the path. You drag a number in a formula, and a plot answers. Each notebook links its lesson. Recall app and Anki deck: 245 cards. |
 
 The status of a notebook:
 
@@ -424,6 +425,7 @@ The count covers the PoRA notebooks only. The lessons and cross-checks (A11, A12
 | Object-level maps: track states, ghosts, belief against truth in one recording, queries on a recording | [`perception/object_map/README.md`](../perception/object_map/README.md), [`_digests/rerun.md`](_digests/rerun.md) |
 | Coverage and search: ergodic metric, SMC, ergodic iLQR, HEDAC | [`fundamentals/ergodic_control/README.md`](../fundamentals/ergodic_control/README.md), [`_digests/ergodic-control.md`](_digests/ergodic-control.md) |
 | Pose from raw 3D scans: scan matching, LiDAR-IMU fusion, drift, GICP loop closure, pose graph, localization in a point map | [`integrations/plain_slam/README.md`](../integrations/plain_slam/README.md), [`_digests/plain_slam_ros2.md`](_digests/plain_slam_ros2.md) |
+| Formulas that you can drag: Kalman gain, Riccati equation, Bellman equation, PPO clip, attention. Spaced recall of 245 cards. | [`interactive_math/README.md`](../interactive_math/README.md) |
 | Chapters 5, 7, 16, 19, 20 | No notebook exists. Read the chapter digest. |
 
 ## 8. Verification
@@ -450,6 +452,7 @@ Baseline on 2026-11-13, with all exercise blocks empty. Command: `python tools/p
 | exploy export step | `tools/submit.sh slurms/exploy_export.sh` on 2026-11-28 (Slurm 26014560): 60 exploy tests, 16 of our tests and 154 C++ tests passed. The ONNX file equals the PyTorch policy on 1,000 states (largest difference 7.63e-6). |
 | RP1 audit and sim-to-sim | `tools/submit.sh slurms/rp1_audit.sh` on 2026-11-29 (Slurm 26017571): 67 tests passed. 6 shipped policies walk in plain MuJoCo: 0 falls in 240 episodes. |
 | RP1 full training | `tools/submit.sh --export=ALL,MAX_ITERATIONS=9001 slurms/rp1_train.sh` (Slurm 26017925): 9,001 iterations in 5 h 15 min. Its policy tracks like the shipped one: forward speed error 0.034 against 0.022 m/s, not distinguishable on 20 paired commands. |
+| Interactive math | `interactive_math/check.py --drag --wasm`, one run for each notebook, 2026-11-30: 41 of 41 notebooks pass all 8 checks. 612 tests pass. 369 of 369 draggable numbers change an output. Recall deck: 245 cards. The recall app passes 4 tests. |
 
 | Note | What to do |
 |---|---|

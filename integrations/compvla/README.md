@@ -36,7 +36,7 @@ No robot is part of this work. Question 3 has a prediction error as its answer, 
 | [`train_report.py`](train_report.py) | Loss, speed, GPU memory and checkpoint sizes of a training run as JSON and a figure. |
 | [`open_loop_eval.py`](open_loop_eval.py), [`open_loop_metrics.py`](open_loop_metrics.py) | Tests each checkpoint on held-out demonstrations. The errors are in physical units. |
 | [`tests/test_compvla_training_tools.py`](tests/test_compvla_training_tools.py) | 16 tests of the error measures and of the log reader. NumPy only. |
-| [`results/`](results), [`figures/`](figures) | The JSON files and figures of the runs in [Verification](#verification). No host name, no absolute path. |
+| [`results/`](results) | The JSON files of the runs in [Verification](#verification). No host name, no absolute path. The full run adds the folder `figures/`. |
 | [`../../slurms/compvla_convert.sh`](../../slurms/compvla_convert.sh) | The conversion as one CPU job. |
 | [`../../slurms/compvla_train.sh`](../../slurms/compvla_train.sh) | Training, report and held-out test as one GPU job. One model for each task. The tasks share the GPUs of the node. |
 

@@ -107,7 +107,7 @@ def main() -> int:
         "commands_sent": [len(r["sent"]) for r in free],
         "final_spread_m": round(pair, 6),
         "max_deviation_from_lockstep_m": [round(float(d.max()), 6) for d in dev],
-        "controller_late_final_deviation_m": round(float(deviation(free_late["odom"], lock_ref["odom"])[-1]), 4),
+        "controller_late_max_deviation_m": round(float(deviation(free_late["odom"], lock_ref["odom"]).max()), 4),
         "first_command_step_controller_late": int(next((t for t, v, w in free_late["applied"] if (v, w) != (0, 0)),
                                                        0) // h.DT_NS),
     }

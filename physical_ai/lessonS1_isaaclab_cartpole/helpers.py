@@ -20,8 +20,9 @@ from types import ModuleType
 from typing import Any
 
 HERE = pathlib.Path(__file__).resolve().parent
-if str(HERE.parents[1]) not in sys.path:
-    sys.path.insert(0, str(HERE.parents[1]))
+REPO = next(d for d in HERE.parents if (d / "physical_ai" / "course.py").is_file())   # works at any folder depth
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
 from physical_ai import course  # noqa: E402
 
 LESSON = HERE.name
@@ -277,11 +278,14 @@ def first_episode(pre, terminated, time_out, step_dt: float, settle_s: float = 1
     inside = k <= first[None, :]
     theta = np.abs(pre[:, :, 1])
     settled = inside & (k >= int(round(settle_s / step_dt)))
+    last = k >= steps - int(round(1.0 / step_dt))          # the last second of a completed episode
     summary = {"episodes": int(n), "completed": int(completed.sum()), "failed": int(failed.sum()),
                "max_abs_theta_rad": float(theta[inside].max()),
                "max_abs_theta_after_1s_rad": float(theta[settled].max()) if settled.any() else None,
                "max_abs_theta_after_1s_completed_rad": (float(theta[settled & completed[None, :]].max())
                                                        if (settled & completed[None, :]).any() else None),
+               "max_abs_theta_last_1s_completed_rad": (float(theta[last & completed[None, :]].max())
+                                                      if completed.any() else None),
                "max_abs_x_m": float(np.abs(pre[:, :, 0])[inside].max())}
     return summary, completed, first
 

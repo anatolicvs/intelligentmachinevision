@@ -4,7 +4,7 @@ title = "The strongest opinion wins, and payloads and instances keep a stage sma
 env = "newton"                    # pxr (usd-core 26.8); lesson 01 solution for read_metrics
 tier = 1
 markers = []
-budget_tests_s = 60
+budget_tests_s = 30              # measured 4.0 s (Slurm, CPU node) and 6.6 s (an older CPU)
 
 [forbid]                          # the tests use the stage statistics and the validators of OpenUSD as the oracle
 prim_budget = ["pxr.UsdUtils"]

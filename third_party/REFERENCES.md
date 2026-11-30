@@ -68,6 +68,7 @@ The digest of each source is a private note in `third_party/_digests/`. That fol
 | LIBERO | <https://github.com/Lifelong-Robot-Learning/LIBERO> | `f78abd6` | MIT (code), CC BY 4.0 (datasets) | Benchmark of lesson E. It is the submodule `third_party/libero` of openpi, not a submodule of this repository. Its Python 3.8 environment (5.1 GB) is in `$IMV_DATA/openpi/libero_venv`. Lesson: [`vla/libero_eval/`](../vla/libero_eval/README.md). |
 | cosmos-framework | <https://github.com/NVIDIA/cosmos-framework> | `1f17379` | OpenMDW-1.1 (code and models); vendored code Apache-2.0 | Training and serving framework of the Cosmos 3 world models. `third_party/cosmos-framework` is the submodule. The folder `$IMV_DATA/cosmos` holds the uv environment (16 GB) and 3 model checkpoints (76 GB). It also holds the LIBERO-10 data and the LIBERO simulator environment. Lesson [`integrations/cosmos3/`](../integrations/cosmos3/README.md), jobs `slurms/cosmos3_*.sh`. Digest [`cosmos-framework.md`](_digests/cosmos-framework.md). |
 | CompVLA | <https://github.com/compvla/CompVLA> | `8393e22` | Apache-2.0 (code), CC BY 4.0 (demonstrations) | Official CompVLA: model, training code and the conversion from raw Franka data to LeRobot (30 files). No trained weights and no controller. `vla/tests/test_compvla_methods.py` imports its label code. Demonstrations: `$IMV_DATA/compvla/raw_data/`. Training with its `train.py`: [`integrations/compvla/`](../integrations/compvla/README.md). |
+| wigglystuff | <https://github.com/koaning/wigglystuff> | `6da45d3` (release 0.6.2) | MIT | Widgets for marimo. `TangleLatex` makes the numbers of a LaTeX formula draggable. The notebooks of [`interactive_math/`](../interactive_math/README.md) use release 0.6.2 from PyPI. `third_party/wigglystuff` is the submodule. |
 
 The course base of this repository is <https://github.com/mees-robot-learning-course/ethz-course-2026>.
 
@@ -190,12 +191,4 @@ The arXiv numbers of the repository papers come from the repository files. Nobod
 | Cosmos 3 model collection | <https://huggingface.co/collections/nvidia/cosmos3> | 18 public `nvidia/Cosmos3-*` model repositories, OpenMDW-1.1 for 16 of them. Sizes and gate state in the digest [`cosmos-framework.md`](_digests/cosmos-framework.md). |
 | Model card `nvidia/cosmos3-nano-libero10-sft-exports` | <https://huggingface.co/nvidia/cosmos3-nano-libero10-sft-exports> | Cosmos3-Nano LIBERO-10 policy, NVIDIA Open Model License. Card: 95.1 ± 0.1 % over 3 seeds. Ours: 476 / 500 with seed 7 (Slurm 26018867). |
 | Dataset `nvidia/LIBERO_LeRobot_v3` | <https://huggingface.co/datasets/nvidia/LIBERO_LeRobot_v3> | LIBERO in LeRobot 3.0 format at 20 frames for each second, OpenMDW-1.1. The folder `libero_10` (0.63 GB) is in `$IMV_DATA/cosmos/data`. |
-
-## Not in Git
-
-| Item | Reason |
-|---|---|
-| `third_party/_web/` | Local copies of web pages and book chapters. Their authors hold the copyright of the text. |
-| `third_party/_digests/` | Our digests of the sources. They are private working notes. |
-| Python environments (`.venv`, `.pixi`) | Build them with the commands in `NAVIGATION.md`. |
-| Training runs, datasets, model weights | They stay on the cluster, in `$IMV_DATA` and below the home directory. |
+| marimo 0.26.0 | <https://github.com/marimo-team/marimo> | Apache-2.0. Reactive Python notebooks. [`interactive_math/`](../interactive_math/README.md) uses `marimo run`, `marimo check` and the WASM export `marimo export html-wasm`. |

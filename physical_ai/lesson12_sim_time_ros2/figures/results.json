@@ -1,0 +1,195 @@
+{
+ "meta": {
+  "lesson": "lesson12_sim_time_ros2",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "68f6cbf+dirty",
+  "slurm_job": null,
+  "env": "ros",
+  "python": "3.12.16",
+  "device": "cpu",
+  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "quick": false,
+  "versions": {
+   "rclpy": "7.1.12",
+   "numpy": "2.5.4",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "sources": {
+  "clock.qos_busy_simulator": "helpers.qos_loss: 200 /clock messages, one executor pass per step, two subscribers",
+  "clock.received_keep_all": "helpers.run(lockstep, count_clock=True); test test_ex1_the_simulator_owns_the_clock",
+  "lockstep.same_path_both_start_orders": "helpers.run twice; test test_ex2_lockstep_does_not_depend_on_the_start_order",
+  "lockstep.commands_used": "SimNode.used; test test_ex2_lockstep_does_not_depend_on_the_start_order",
+  "free_run.final_spread_m": "largest distance between the final positions of the free runs (wall-clock controller)",
+  "free_run.max_deviation_from_lockstep_m": "largest distance of each free run to the lockstep path of the same length",
+  "replay.free_run_replay_equal": "write_bag, read_bag, replay; test test_ex3_replay_simulates_the_same_path_again",
+  "replay.replay_by_sent_stamp_max_error_m": "replay() fed with the controller stamps instead of the applied step times",
+  "tf_pitfall": "helpers.tf_lookups; test test_pitfall_a_fixed_frame_is_a_frame_id_not_a_topic; SIM building 04",
+  "two_robots.world_to_base": "helpers.two_robots: tf2 lookups world -> PREFIX/base_link; test test_extA_two_robots_keep_their_topics_and_frames_apart",
+  "named_poses": "apply_named and apply_jogs on random repeated streams; test test_extB_named_poses_survive_repeats_jogs_drift",
+  "facts.safe_domains": "helpers.safe_domains (RTPS port rule, Linux ephemeral range); ROS lab 03; test test_facts_safe_domain_ids_match_the_page",
+  "facts.image_640x480x3_30fps_bytes_per_s": "closed form width x height x channels x fps"
+ },
+ "clock": {
+  "qos_busy_simulator": {
+   "published": 200,
+   "default_depth_10": 76,
+   "reliable_keep_all": 200
+  },
+  "steps": 2000,
+  "dt_ns": 5000000,
+  "received_keep_all": 2001,
+  "stamps_equal_k_dt": true,
+  "controller_clock_ns": 10000000000,
+  "sim_seconds": 10.0,
+  "wall_seconds": 2.916
+ },
+ "lockstep": {
+  "steps": 2000,
+  "commands_used": 500,
+  "commands_expected": 500,
+  "same_path_both_start_orders": true,
+  "final_xy_m": [
+   1.982732,
+   0.99
+  ],
+  "wall_seconds_controller_late": 3.188
+ },
+ "free_run": {
+  "runs": 8,
+  "steps": 1000,
+  "sim_seconds": 5.0,
+  "commands_sent": [
+   249,
+   249,
+   249,
+   249,
+   249,
+   249,
+   249,
+   249
+  ],
+  "final_spread_m": 0.000651,
+  "max_deviation_from_lockstep_m": [
+   0.018079,
+   0.01806,
+   0.01512,
+   0.018128,
+   0.018063,
+   0.018125,
+   0.018112,
+   0.021218
+  ],
+  "controller_late_final_deviation_m": 0.0529,
+  "first_command_step_controller_late": 106,
+  "first_command_step": [
+   6,
+   6,
+   5,
+   6,
+   6,
+   6,
+   6,
+   7
+  ],
+  "max_distance_to_free_run_1_m": [
+   0.000548,
+   0.003009,
+   0.000518,
+   0.000331,
+   0.00055,
+   0.000415,
+   0.003234
+  ]
+ },
+ "replay": {
+  "free_run_messages": 1251,
+  "free_run_mcap_bytes": 797734,
+  "free_run_replay_equal": true,
+  "two_replays_equal": true,
+  "lockstep_messages": 2353,
+  "lockstep_replay_equal": true,
+  "replay_by_sent_stamp_max_error_m": 0.006642,
+  "applied_changes": 250,
+  "commands_sent": 249
+ },
+ "tf_pitfall": {
+  "sim_lidar": {
+   "found": true,
+   "xyz": [
+    0.1,
+    0.0,
+    0.3
+   ]
+  },
+  "scan_lidar": {
+   "found": false,
+   "error": "LookupException"
+  }
+ },
+ "two_robots": {
+  "topics": [
+   "carter1/cmd_vel",
+   "carter1/odom",
+   "carter2/cmd_vel",
+   "carter2/odom",
+   "clock",
+   "parameter_events",
+   "rosout",
+   "tf",
+   "tf_static"
+  ],
+  "world_to_base": {
+   "carter1": [
+    1.802762165,
+    0.885796025,
+    0.524677619
+   ],
+   "carter2": [
+    0.0,
+    2.0,
+    1.570796327
+   ]
+  },
+  "robot2_max_motion_m": 0.0,
+  "robot1_final_xy_m": [
+   1.802762,
+   0.885796
+  ]
+ },
+ "named_poses": {
+  "trials": 1000,
+  "named_wrong": 0,
+  "jogs_drifted": 685
+ },
+ "facts": {
+  "safe_domains": [
+   [
+    0,
+    101
+   ],
+   [
+    215,
+    232
+   ]
+  ],
+  "max_participants_domain_101": 54,
+  "max_participants_domain_232": 63,
+  "ports_domain_0": {
+   "discovery_multicast": 7400,
+   "user_multicast": 7401,
+   "discovery_unicast": 7410,
+   "user_unicast": 7411
+  },
+  "image_640x480x3_30fps_bytes_per_s": 27648000.0,
+  "gigabit_ethernet_bytes_per_s": 125000000.0,
+  "limits": {
+   "v_max": 2.0,
+   "w_max": 3.0,
+   "track_m": 0.413,
+   "radius_m": 0.14
+  }
+ },
+ "run_seconds": 66.7
+}

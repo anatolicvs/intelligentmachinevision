@@ -17,8 +17,8 @@ from physical_ai.common import plots
 YAW_TUPLE = (0.0, 0.0, 0.7071068, 0.7071068)
 
 # The place orientation of ROS lab/04-pick-and-place-simulation: named fields, printed in the order w, x, y, z.
-PLACE_FIELDS = {"w": 0.034, "x": 0.996, "y": 0.066, "z": 0.042}
 PLACE_PRINTED = (0.034, 0.996, 0.066, 0.042)          # the four numbers in the order of the command line
+PLACE_FIELDS = dict(zip("wxyz", PLACE_PRINTED))       # the same numbers by field name
 
 # Camera rotations of the Isaac Sim course, in degrees about X, Y, Z (a value of a USD rotate op).
 CAMERAS = {"building/03: Y -90": (0.0, -90.0, 0.0), "ingesting/03: (90, -90, 0)": (90.0, -90.0, 0.0)}

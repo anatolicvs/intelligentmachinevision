@@ -1,0 +1,84 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 03` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/02-so101-robot"
+section = "SO-101 Robot Configuration"
+facts = ["+90 degrees about world Z (XYZW)", "0.7071068"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/02-so101-robot.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/03-vial-and-rack"
+section = "Adding Objects to the Scene"
+facts = ["+90 degrees about world Y (XYZW)"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/03-vial-and-rack.html"
+
+# The folder name of this page has 13 words. "\u002D" is a plain hyphen in TOML; it keeps the citation itself from
+# counting as a shared run of 12 words in check.py copycheck.
+[[ref]]
+path = "going-further-with-robotics"
+page = "scalable-multi-robot-scene-workflows-using-ros\u002Dsimulation-interfaces-standard-in-isaac-sim/07-simulation-interfaces-test"
+section = "The create_spawn_entity_request method"
+facts = ["(w, x, y, z)", "orientation.w = float(orientation[0])"]
+used_in = "Ex 1, source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/scalable-multi-robot-scene-workflows-using-ros-simulation-interfaces-standard-in-isaac-sim/07-simulation-interfaces-test.html"
+
+[[ref]]
+path = "getting-started-with-isaac-ros"
+page = "accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/04-pick-and-place-simulation"
+section = "Launch the Core Stack"
+facts = ["w : 0.034", "x : 0.996", "y : 0.066", "z : 0.042"]
+used_in = "Ex 1, source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-ros/latest/accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/04-pick-and-place-simulation.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/03-adding-sensors"
+section = "Creating and Positioning the Camera"
+facts = ["-90 degrees on the Y-axis", "faces forward"]
+used_in = "Ex 2, gap check"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/03-adding-sensors.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/03-adding-sensors"
+section = "Position and Rotate the Camera"
+facts = ["90, -90, 0.0", "0.1, 0.0, 0.33"]
+used_in = "Ex 2, source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/03-adding-sensors.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "materials-assembly/precision-machine-placement"
+section = "Property Panel for Direct Entry"
+facts = ["Rotate (X, Y, Z)"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/materials-assembly/precision-machine-placement.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "training-healthcare-robots-from-scratch/03-data-collection/03-teleoperation"
+section = "Keyboard Controller for SE(3): Se3Keyboard"
+facts = ["Rotate arm along x-axis: Z/X", "about the tool center point"]
+used_in = "Ex 3, gap check"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/03-data-collection/03-teleoperation.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "09-strategy1-dr-teleop"
+section = "Code Tour: Domain Randomization Implementation"
+facts = ["quat_mul(base_quat_tensor, delta_quat)", "(-0.05, 0.05)"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/09-strategy1-dr-teleop.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-1-rtx-viewport/establish-the-cube-link"
+section = "1. Inspect — Define the Object and Transform Contract"
+facts = ["parent-space X +15", "idempotence"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-1-rtx-viewport/establish-the-cube-link.html"

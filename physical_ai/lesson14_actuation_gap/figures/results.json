@@ -1,0 +1,341 @@
+{
+ "meta": {
+  "lesson": "lesson14_actuation_gap",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "68f6cbf+dirty",
+  "slurm_job": null,
+  "env": "pora",
+  "python": "3.11.18",
+  "device": "cpu",
+  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "quick": false,
+  "versions": {
+   "mujoco": "4.0.1",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1"
+  }
+ },
+ "sources": {
+  "replay_check": "replay() of a one-joint MuJoCo servo against helpers.step_ode (SciPy solve_ivp); test test_ex1_replay_matches_the_exact_servo_step",
+  "logs": "SAGE commit 5b31cfa, output/real/so101/custom (fetch.py, MANIFEST.json); test test_ex1_the_logs_hold_fifty_motions_at_fifty_hertz",
+  "torque_sign": "all values of state_motor.csv of the 50 motions; test test_pitfall_the_logged_torque_has_no_sign",
+  "gap_step_response": "replay() of the Menagerie SO-101 and gap_metrics(real, sim); test test_ex1_the_real_arm_lags_and_sags_against_the_menagerie_servo",
+  "gap_all_motions": "gap_metrics(real, Menagerie replay) of each of the 50 motions",
+  "fit": "best_delay(), fit_fopdt() and fit_backlash() on the motions of helpers.TRAIN; condition number of static_holding at the same delay",
+  "ledger": "mean RMSE on the held-out motions (helpers.held_out); test test_ex3_each_stage_closes_part_of_the_gap_on_held_out_motions",
+  "calibration": "workshop commit ce807d9: calibration_stats.json and sample_callibrations/; tests test_ext_z_scores_reproduce_the_check_of_s2r_07 and test_ext_the_statistics_leave_out_one_sample_file"
+ },
+ "replay_check": {
+  "gains": [
+   [
+    100.0,
+    2.0,
+    0.05
+   ],
+   [
+    998.22,
+    2.731,
+    0.028
+   ],
+   [
+    20.0,
+    0.5,
+    0.03
+   ],
+   [
+    250.0,
+    25.0,
+    0.11
+   ],
+   [
+    5.0,
+    0.3,
+    0.04
+   ]
+  ],
+  "max_error_rad_rk4_0p5ms": [
+   8.451435107303951e-10,
+   4.955581794918729e-07,
+   1.3535483844862028e-10,
+   1.8157168268917445e-09,
+   1.4133250125780705e-11
+  ],
+  "max_error_rad_implicitfast_5ms": [
+   0.01900748887467671,
+   0.019710086346959366,
+   0.01414420395289473,
+   0.004674033224643381,
+   0.005965809676219541
+  ]
+ },
+ "logs": {
+  "motions": 50,
+  "files": 200,
+  "megabytes": 79.8,
+  "commit": "5b31cfa",
+  "joints": [
+   "Rotation",
+   "Pitch",
+   "Elbow",
+   "Wrist_Pitch",
+   "Wrist_Roll",
+   "Jaw"
+  ],
+  "minutes": 75.3,
+  "spacing_us_step_response": {
+   "min": 20007,
+   "median": 20059,
+   "max": 20293
+  },
+  "spacing_us_all": {
+   "median": 20059,
+   "max": 20678
+  },
+  "state_stamp_equals_command_stamp": true
+ },
+ "torque_sign": {
+  "values": 1350870,
+  "negative": 0,
+  "zero": 427494,
+  "velocity_negative": 208516,
+  "velocity_positive": 213285
+ },
+ "gap_step_response": {
+  "joints": [
+   "shoulder_pan",
+   "shoulder_lift",
+   "elbow_flex",
+   "wrist_flex",
+   "wrist_roll"
+  ],
+  "rmse_deg": [
+   0.468,
+   2.423,
+   3.19,
+   0.958,
+   0.799
+  ],
+  "lag_ms": [
+   80,
+   80,
+   100,
+   80,
+   80
+  ],
+  "offset_deg": [
+   -0.078,
+   1.961,
+   2.342,
+   0.577,
+   -0.095
+  ],
+  "rmse_aligned_deg": [
+   0.382,
+   1.389,
+   2.133,
+   0.744,
+   0.749
+  ],
+  "sim_to_command_rmse_deg": [
+   0.054,
+   0.077,
+   0.114,
+   0.043,
+   0.067
+  ]
+ },
+ "gap_all_motions": {
+  "rmse_deg_mean": [
+   0.987,
+   2.144,
+   3.359,
+   1.042,
+   1.084
+  ],
+  "lag_ms_median": [
+   110,
+   260,
+   280,
+   100,
+   100
+  ]
+ },
+ "fit": [
+  {
+   "joint": "shoulder_pan",
+   "delay_ms": 40,
+   "alpha": 0.1914,
+   "time_constant_ms": 94.1,
+   "offset_deg": -0.066,
+   "play_deg": 0.0,
+   "cond_train": 25.7,
+   "cond_static_holding": 74.7,
+   "train_rmse_deg": 0.88,
+   "train_rmse_with_play_deg": 0.88
+  },
+  {
+   "joint": "shoulder_lift",
+   "delay_ms": 20,
+   "alpha": 0.1299,
+   "time_constant_ms": 143.8,
+   "offset_deg": 2.079,
+   "play_deg": 0.7,
+   "cond_train": 19.4,
+   "cond_static_holding": 44.5,
+   "train_rmse_deg": 1.365,
+   "train_rmse_with_play_deg": 1.337
+  },
+  {
+   "joint": "elbow_flex",
+   "delay_ms": 20,
+   "alpha": 0.1163,
+   "time_constant_ms": 161.8,
+   "offset_deg": 1.897,
+   "play_deg": 1.0,
+   "cond_train": 18.4,
+   "cond_static_holding": 30.1,
+   "train_rmse_deg": 1.381,
+   "train_rmse_with_play_deg": 1.326
+  },
+  {
+   "joint": "wrist_flex",
+   "delay_ms": 20,
+   "alpha": 0.1836,
+   "time_constant_ms": 98.6,
+   "offset_deg": 0.518,
+   "play_deg": 0.0,
+   "cond_train": 22.1,
+   "cond_static_holding": 70.0,
+   "train_rmse_deg": 0.722,
+   "train_rmse_with_play_deg": 0.722
+  },
+  {
+   "joint": "wrist_roll",
+   "delay_ms": 20,
+   "alpha": 0.1941,
+   "time_constant_ms": 92.7,
+   "offset_deg": -0.096,
+   "play_deg": 0.0,
+   "cond_train": 21.9,
+   "cond_static_holding": 69.2,
+   "train_rmse_deg": 0.734,
+   "train_rmse_with_play_deg": 0.734
+  }
+ ],
+ "ledger": {
+  "held_out_motions": 46,
+  "joints": [
+   "shoulder_pan",
+   "shoulder_lift",
+   "elbow_flex",
+   "wrist_flex",
+   "wrist_roll"
+  ],
+  "Menagerie servo": [
+   0.897,
+   2.045,
+   3.358,
+   0.934,
+   0.98
+  ],
+  "fitted actuator model": [
+   0.511,
+   1.634,
+   2.1,
+   0.745,
+   0.622
+  ],
+  "model + play": [
+   0.511,
+   1.377,
+   1.752,
+   0.745,
+   0.622
+  ],
+  "MuJoCo + model + play": [
+   0.556,
+   1.395,
+   1.756,
+   0.77,
+   0.659
+  ],
+  "motions_where_the_fit_beats_menagerie": [
+   42,
+   28,
+   42,
+   31,
+   39
+  ],
+  "motions_where_play_helps": [
+   0,
+   45,
+   43,
+   0,
+   0
+  ]
+ },
+ "calibration": {
+  "files": 16,
+  "stats_n": [
+   15
+  ],
+  "z_scores_stats_file": {
+   "shoulder_pan": -0.23,
+   "shoulder_lift": 0.04,
+   "elbow_flex": 0.9,
+   "wrist_flex": 0.11,
+   "wrist_roll": -1.48,
+   "gripper": 0.23
+  },
+  "z_scores_rounded_table": {
+   "shoulder_pan": -0.22,
+   "shoulder_lift": 0.04,
+   "elbow_flex": 0.89,
+   "wrist_flex": 0.12,
+   "wrist_roll": -1.48,
+   "gripper": 0.24
+  },
+  "wrap_margin_ticks_wrist_roll_mean": 34.9,
+  "wrap_margin_deg_wrist_roll_mean": 3.07,
+  "left_out_file": "follower_arm_1",
+  "follower_arm_1_ranges": {
+   "shoulder_pan": 2714,
+   "shoulder_lift": 4095,
+   "elbow_flex": 2209,
+   "wrist_flex": 4094,
+   "wrist_roll": 4094,
+   "gripper": 1474
+  },
+  "std_without_it": {
+   "shoulder_pan": 31.88,
+   "shoulder_lift": 77.32,
+   "elbow_flex": 9.17,
+   "wrist_flex": 17.38,
+   "wrist_roll": 114.19,
+   "gripper": 33.17
+  },
+  "std_with_all_16": {
+   "shoulder_pan": 30.99,
+   "shoulder_lift": 429.04,
+   "elbow_flex": 9.4,
+   "wrist_flex": 427.54,
+   "wrist_roll": 111.78,
+   "gripper": 32.12
+  },
+  "wrist_roll_full_turn_files": [
+   "c1",
+   "naema_ROBOT_arm",
+   "so-r-003",
+   "so-r-011",
+   "so-r-015",
+   "so-r-028",
+   "so-r-031",
+   "so-r-032",
+   "so-r-037",
+   "so-r-041",
+   "so-r-044"
+  ]
+ },
+ "run_seconds": 54.7
+}

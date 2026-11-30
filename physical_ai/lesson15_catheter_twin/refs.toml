@@ -48,3 +48,11 @@ section = "What Happens Under the Hood?"
 facts = ["simulated X-ray fluoroscopy"]
 used_in = "Ex 4"
 url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/agentic-workflows/01-overview.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "training-healthcare-robots-from-scratch/02-data-loading/03-maisi-synthetic-medical-data"
+section = "MAISI"
+facts = ["synthetic 3D medical images", "anatomical segmentations"]
+used_in = "Not run here"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/02-data-loading/03-maisi-synthetic-medical-data.html"

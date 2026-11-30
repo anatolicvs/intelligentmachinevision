@@ -10,7 +10,8 @@ Sources of the numbers (open code, not the NVIDIA pages):
     mass 0.47 m above the hinge, pole box 0.04 x 0.06 x 1.0 m.
   Isaac Lab 3.0.0, isaaclab/managers/reward_manager.py: the reward is the weighted sum times the step duration; the
     log divides each episodic sum by the maximum episode length in seconds.
-  rsl_rl 5.5.1 (BSD-3-Clause), rsl_rl/algorithms/ppo.py: the time-out bootstrap with the value before the step.
+  rsl_rl 5.5.1 (BSD-3-Clause; the RoboParty fork in the Isaac Lab venv of integrations/rp1/), rsl_rl/algorithms/ppo.py:
+    the time-out bootstrap with the value before the step.
 The cart-pole model and the SO-101 reward sequences are ours.
 """
 
@@ -704,6 +705,8 @@ def plot_ledger(table: dict[str, dict[str, float]], path: pathlib.Path, title: s
         ax.plot([i - 0.4, i + 0.4], [table[b]["total"]] * 2, color="black", lw=2)
         ax.text(i, max(pos_base[i], table[b]["total"]) + 0.2, f"{table[b]['total']:.2f}", ha="center", fontsize=9)
     ax.axhline(0, color="black", lw=0.8)
+    top = max(float(pos_base.max()), max(table[b]["total"] for b in behaviors))
+    ax.set_ylim(min(float(neg_base.min()), 0.0) * 1.15 - 0.2, top * 1.15 + 0.5)
     ax.set_ylabel("episode return (weight x value x dt, summed)")
     ax.set_title(title, fontsize=10)
     ax.legend(fontsize=7, ncol=2, loc="upper right")

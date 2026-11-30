@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "lesson": "lesson07_sensors",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "68f6cbf+dirty",
+  "slurm_job": "26042075",
+  "env": "newton",
+  "python": "3.12.16",
+  "device": "cuda:0",
+  "cpu": "AMD EPYC 7513 32-Core Processor",
+  "quick": false,
+  "versions": {
+   "numpy": "2.5.5",
+   "newton": "1.8.0",
+   "warp-lang": "1.19.0+cu12",
+   "mujoco": "3.17.0",
+   "usd-core": "26.8"
+  }
+ },
+ "sources": {
+  "many_worlds": "helpers.newton_render on cuda:0 with Newton replicate(); seconds: the fifth of 5 renders (warm); test test_gpu_many_worlds_give_the_cpu_image"
+ },
+ "devices": [
+  {
+   "name": "NVIDIA A100-SXM4-80GB",
+   "cc": "8.0"
+  },
+  {
+   "name": "NVIDIA A100-SXM4-80GB",
+   "cc": "8.0"
+  },
+  {
+   "name": "NVIDIA A100-SXM4-80GB",
+   "cc": "8.0"
+  },
+  {
+   "name": "NVIDIA A100-SXM4-80GB",
+   "cc": "8.0"
+  }
+ ],
+ "many_worlds": {
+  "width": 160,
+  "height": 120,
+  "rows": [
+   {
+    "worlds": 1,
+    "seconds": 0.000144879799336195,
+    "rays_per_second": 132523651.24723987,
+    "all_worlds_equal": true,
+    "id_mismatch": 0,
+    "id_mismatch_on_outlines": true,
+    "max_rel_cos_over_eps32": 17.704157304327204
+   },
+   {
+    "worlds": 64,
+    "seconds": 0.00035103363916277885,
+    "rays_per_second": 3500519217.8467817,
+    "all_worlds_equal": true,
+    "id_mismatch": 0,
+    "id_mismatch_on_outlines": true,
+    "max_rel_cos_over_eps32": 17.704157304327204
+   },
+   {
+    "worlds": 1024,
+    "seconds": 0.004942690953612328,
+    "rays_per_second": 3977752237.4995055,
+    "all_worlds_equal": true,
+    "id_mismatch": 0,
+    "id_mismatch_on_outlines": true,
+    "max_rel_cos_over_eps32": 17.704157304327204
+   },
+   {
+    "worlds": 4096,
+    "seconds": 0.01876010000705719,
+    "rays_per_second": 4192045883.0398526,
+    "all_worlds_equal": true,
+    "id_mismatch": 0,
+    "id_mismatch_on_outlines": true,
+    "max_rel_cos_over_eps32": 17.704157304327204
+   }
+  ],
+  "newton_cpu_one_world_seconds": 0.002390714827924967
+ }
+}

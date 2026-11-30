@@ -4,7 +4,7 @@ title = "A USD number has no unit until the stage says so"
 env = "newton"                    # pxr (usd-core 26.8), NumPy, Newton 1.8 for one second-engine test
 tier = 1
 markers = []
-budget_tests_s = 60
+budget_tests_s = 30              # measured 3.7 s (Slurm, CPU node) and 6.7 s (an older CPU)
 
 [forbid]                          # the tests use these UsdGeom functions and the validators as the oracle of Ex 1
 read_metrics = ["pxr.UsdGeom.GetStageMetersPerUnit", "pxr.UsdGeom.GetStageUpAxis",
