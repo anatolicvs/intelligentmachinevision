@@ -78,7 +78,8 @@ def main() -> int:
             task: train[task]["frames"] == labels[task]["frames"] for task in TASKS if task in train and task in labels}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=1) + "\n")
-    print(f"[compvla_datasets] wrote {args.out.relative_to(REPO)}: "
+    shown = args.out.resolve().relative_to(REPO) if REPO in args.out.resolve().parents else args.out
+    print(f"[compvla_datasets] wrote {shown}: "
           + ", ".join(f"{s} {v['episodes']} episodes, {v['frames']} frames" for s, v in out["splits"].items())
           + (f"; missing: {', '.join(missing)}" if missing else ""))
     return 1 if missing else 0

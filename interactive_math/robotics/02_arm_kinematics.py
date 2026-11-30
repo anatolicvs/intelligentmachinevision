@@ -1377,7 +1377,7 @@ def _(mo):
             For a square $J$, $\det(J J^\top) = (\det J)^2$. So $w = |\det J| = l_1 l_2 |\sin q_2|$.
             Write $J = U \Sigma V^\top$. The orthogonal matrix $V^\top$, a rotation or a reflection, keeps the unit circle.
             Then $\Sigma$ stretches it to an ellipse, and the orthogonal matrix $U$ turns or flips that ellipse.
-            For $q_2 < 0$ we have $\det J < 0$, so one of $U$ and $V$ is a reflection.
+            If $q_2 < 0$, then $\det J < 0$, so one of $U$ and $V$ is a reflection.
             The half-axes are $\sigma_1$ and $\sigma_2$, so the area is $\pi \sigma_1 \sigma_2 = \pi w$.
             The tests `test_manipulability_matches_the_closed_form` and `test_ellipse_area_is_pi_times_w` check both claims.
 

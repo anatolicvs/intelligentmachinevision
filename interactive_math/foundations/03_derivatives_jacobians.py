@@ -1072,7 +1072,7 @@ def _(mo):
 
             $$p(x + h) - p(x) - J\,h = (d + a)(\cos b - 1)\,u + \big(d\,(\sin b - b) + a\sin b\big)\,n.$$
 
-            This exact formula is derived here. The test `test_gap_formula_matches_direct_evaluation` checks it.
+            This notebook derives this exact formula. The test `test_gap_formula_matches_direct_evaluation` checks it.
             When $b$ changes sign, the part along $u$ stays the same, and the part along $n$ flips its sign.
             So the mirror steps $(a, b)$ and $(a, -b)$ give gaps of the same length.
             To second order the gap is $-\tfrac12 d\,b^2$ along $u$ and $a\,b$ along $n$.

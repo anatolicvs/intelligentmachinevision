@@ -1253,7 +1253,7 @@ def _(epoch_runs, epoch_widget, mo):
 
     **Do.** Predict first, then drag to check:
 
-    1. Raise $K$ from 30 to 100. Which dots move further: orange or blue?
+    1. Raise the number of epochs from 30 to 100. Which dots move further: orange or blue?
     2. Raise $\epsilon$ step by step. When does the top of $L^{{CLIP}}$ pass the best $p^*$?
     3. Drag $p_{{old}}$ close to the best $p^*$. What do both runs do?
 

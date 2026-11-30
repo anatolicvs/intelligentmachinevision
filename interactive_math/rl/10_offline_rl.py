@@ -766,7 +766,7 @@ def _(log_widget, mo, s1):
     **Do.** Predict first, then drag to check:
 
     1. Multiply $N$ by ten. Do the edge angles stop winning?
-    2. Drag the spread $w$ to its largest value. What happens to the magenta bars?
+    2. Drag the spread of the operator's angles to its largest value. What happens to the magenta bars?
     3. Make $\sigma$ tiny. Does the greedy policy now beat the logged behavior?
 
     **Observe.** The greedy policy believes in $\mathbb E[\max_a \hat Q(a)] = {fmt(_b)}$. It gets $\mathbb E[Q(\hat a)] = {_t_txt}$.

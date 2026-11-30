@@ -28,8 +28,8 @@
 #   STEPS         training steps. Default 100000
 #   BATCH         batch size. Default 32
 #   SAVE_FREQ     steps between checkpoints. Default 10000
-#   LOG_FREQ      steps between log lines. Default 50
-#   WORKERS       data loader processes for each model. Default 6
+#   LOG_FREQ      steps between log lines. Default 10
+#   WORKERS       data loader processes for each model. Default 8
 #   SEED          default 1000 (the LeRobot default)
 #   TRAIN_PARTS   trainable flags for [VLM, Action Expert, Compliance Expert]. Default "[true, true, true]"
 #   KEEP_STATES   last (default): remove the optimizer state of each checkpoint before the last one.
@@ -42,6 +42,7 @@
 #   $COMPVLA_HOME/train_results/$RUN/<Task>/checkpoints/<step>/pretrained_model/   model weights and processors
 #   $COMPVLA_HOME/train_results/$RUN/logs/<Task>_<job>.log                         train.py output, a time on each line
 #   $COMPVLA_HOME/train_results/$RUN/logs/gpu_<job>.csv                            GPU memory and load, every 30 s
+#   $COMPVLA_HOME/train_results/$RUN/logs/<Task>_<job>.gpu                         index of the GPU of the task
 #   integrations/compvla/results/train_<RUN>_<Task>.json                           loss, speed, memory (train_report.py)
 #   integrations/compvla/results/open_loop_<RUN>_<Task>.json                       held-out errors (open_loop_eval.py)
 #
@@ -63,8 +64,8 @@ RUN=${RUN:-full}
 STEPS=${STEPS:-100000}
 BATCH=${BATCH:-32}
 SAVE_FREQ=${SAVE_FREQ:-10000}
-LOG_FREQ=${LOG_FREQ:-50}
-WORKERS=${WORKERS:-6}
+LOG_FREQ=${LOG_FREQ:-10}
+WORKERS=${WORKERS:-8}
 SEED=${SEED:-1000}
 TRAIN_PARTS=${TRAIN_PARTS:-[true, true, true]}
 KEEP_STATES=${KEEP_STATES:-last}
@@ -116,7 +117,7 @@ T0=$(date +%s)
             | sed "s/^/$(( $(date +%s) - T0 )), /"
         sleep 30
     done
-) > "$LOGS/gpu_$JOB.csv" &
+) > "$LOGS/gpu_$JOB.csv" 2>/dev/null &
 GPU_LOGGER=$!
 
 # Remove the optimizer state of each checkpoint before the last one. LeRobot moves the link "last" after a save.
@@ -135,6 +136,7 @@ run_task() {   # run_task TASK GPU_INDEX
     local final
     final=$out/checkpoints/$(printf '%06d' "$STEPS")/pretrained_model/model.safetensors
     export CUDA_VISIBLE_DEVICES=$gpu
+    echo "$gpu" > "$LOGS/${task}_$JOB.gpu"
     cd "$OUT_ROOT" || return 1
     if [[ -f $final ]]; then
         echo "[compvla_train] $task: the checkpoint of step $STEPS exists, no training"
@@ -157,16 +159,17 @@ run_task() {   # run_task TASK GPU_INDEX
                 --num_workers="$WORKERS" --seed="$SEED" --wandb.enable=false \
                 --output_dir="$out" --job_name="compvla_${RUN}_$task" $EXTRA_ARGS
         fi
-        ( while sleep 300; do prune_states "$out"; done ) &
+        ( while sleep 300; do prune_states "$out"; done ) > /dev/null 2>&1 &
         local pruner=$!
         "$PY" "$SRC/train.py" "$@" 2>&1 | stamp >> "$log"
         rc=${PIPESTATUS[0]}
+        pkill -P "$pruner" 2>/dev/null
         kill "$pruner" 2>/dev/null
         prune_states "$out"
         echo "[compvla_train] $task: train.py exit code $rc, log $log"
     fi
     cd "$REPO" || return 1
-    "$PY" integrations/compvla/train_report.py --run "$RUN" --task "$task" || true
+    LOG_FREQ=$LOG_FREQ SAVE_FREQ=$SAVE_FREQ "$PY" integrations/compvla/train_report.py --run "$RUN" --task "$task" || true
     if [[ $rc == 0 && $EVAL == 1 ]]; then
         "$PY" integrations/compvla/open_loop_eval.py --run "$RUN" --task "$task" 2>&1 | stamp >> "$LOGS/eval_${task}_$JOB.log"
         echo "[compvla_train] $task: open-loop test exit code ${PIPESTATUS[0]}, log $LOGS/eval_${task}_$JOB.log"
@@ -194,6 +197,7 @@ while (( ${#GPU_OF[@]} > 0 )); do
     wait -n -p DONE "${!GPU_OF[@]}" || { STATUS=1; echo "[compvla_train] ${TASK_OF[$DONE]}: failed"; }
     unset "GPU_OF[$DONE]"
 done
+pkill -P "$GPU_LOGGER" 2>/dev/null
 kill "$GPU_LOGGER" 2>/dev/null
 echo "[compvla_train] done, status $STATUS, $(( $(date +%s) - T0 )) s"
 exit $STATUS

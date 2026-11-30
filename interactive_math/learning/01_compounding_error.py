@@ -963,14 +963,14 @@ def _(loop_history, mo):
     if _N >= 1:
         _round1 = f"After round 1, the labels cover positions ${min(loop_history[1]['known'])}$ to ${max(loop_history[1]['known'])}$."
     else:
-        _round1 = "Drag $N$ to 1 to see the labels of round 1."
+        _round1 = "Drag the number of rounds $N$ to 1 to see the labels of round 1."
     mo.md(rf"""
     **Analogy.** A driving instructor sits next to a learner driver. The learner drives.
     Wherever the car ends up, the instructor names the right move. After each lesson, the learner studies all notes so far.
 
     **Do.** Predict first, then drag to check:
 
-    1. Drag $N$ from 0 to 1. How far does the cost fall after one round?
+    1. Drag the number of rounds $N$ from 0 to 1. How far does the cost fall after one round?
     2. Set $R$ to 1. Does one round still find both sides of the lane?
     3. Which positions get labels first? Predict, then check the teal cells.
 

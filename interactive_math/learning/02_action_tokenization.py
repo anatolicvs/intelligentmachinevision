@@ -183,6 +183,16 @@ def display_value(value, digits=3):
 
 
 @app.function
+def oxe_roll_tokens():
+    """Measured bin use of action dimension 3 (the roll angle) of the UTokyo xArm data, 256 RT-style bins.
+
+    Source: vla/figures/oxe/oxe_action_tokens.json, written by vla/tools/oxe_action_tokens.py.
+    Keys "distinct_tokens_used_per_dim" and "token_runs_used_per_dim", entry 3 (entries count from 0).
+    """
+    return {"dim": 3, "bins": 256, "used": 38, "runs": [(0, 8), (227, 255)]}
+
+
+@app.function
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
@@ -351,6 +361,16 @@ def test_noisy_coefficients_round_like_uniform_errors():
     assert abs(rms(np.concatenate(errors)) / rms_error_formula(1.0 / scale) - 1.0) < 0.02
 
 
+@app.function
+def test_oxe_roll_runs_hold_the_used_bins():
+    # The token runs of the results file must hold exactly the number of bins in use, inside 0 ... bins - 1.
+    # Count every token of each run, and check that the runs do not overlap.
+    oxe = oxe_roll_tokens()
+    tokens = [t for lo, hi in oxe["runs"] for t in range(lo, hi + 1)]
+    assert len(tokens) == len(set(tokens)) == oxe["used"]
+    assert 0 <= min(tokens) and max(tokens) <= oxe["bins"] - 1
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -458,7 +478,7 @@ def _(ObservablePlot, mo, tokens):
     _error_plot = ObservablePlot(
         """
         Plot.plot({
-            marginLeft: 64,
+            width, height, marginLeft: 64,
             x: { label: "action value x" },
             y: { grid: true, domain: [-1.2 * half, 1.2 * half], label: "error: decoded − x" },
             marks: [
@@ -490,6 +510,7 @@ def _(ObservablePlot, mo, tokens):
     _law_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             x: { type: "log", base: 2, domain: [2, 1024], tickFormat: "d", label: "number of bins B" },
             y: { type: "log", ticks: yticks, tickFormat: "~g", grid: true, label: "RMS error" },
             marks: [
@@ -530,6 +551,8 @@ def _(ObservablePlot, mo, tokens):
 
 @app.cell(hide_code=True)
 def _(delta, floor_bias, mo, rms_floor, rms_mc):
+    _oxe = oxe_roll_tokens()
+    _runs = " and ".join(f"{_lo} to {_hi}" for _lo, _hi in _oxe["runs"])
     mo.md(rf"""
     **Analogy.** A ruler has a mark every $\Delta$. You write down the nearest mark, never the exact length.
     Your reading is off by at most half a mark spacing.
@@ -544,8 +567,9 @@ def _(delta, floor_bias, mo, rms_floor, rms_mc):
     The formula gives $\Delta/\sqrt{{12}} = {rms_error_formula(1.0):.3f}\,\Delta$ for every $B$ and range.
     The floor rule of RT-1 has the RMS error $\Delta/\sqrt{{3}} = {rms_floor:.5f}$, twice the RMS error of rounding.
     Its mean error is $-\Delta/2 = {-delta / 2:.5f}$. The Monte Carlo run of the floor rule gives ${floor_bias:.5f}$.
-    Real data can leave bins empty. Action dimension 3 of the UTokyo xArm data uses only 38 of its 256 bins.
-    Lesson B of `vla/README.md` names it a roll angle near $\pm\pi$. Its values crowd into tokens 0 to 8 and 227 to 255.
+    Real data can leave bins empty.
+    Action dimension {_oxe["dim"]} of the UTokyo xArm data uses only {_oxe["used"]} of its {_oxe["bins"]} bins.
+    Lesson B of `vla/README.md` names it a roll angle near $\pm\pi$. Its values crowd into tokens {_runs}.
     Source: `vla/figures/oxe/oxe_action_tokens.json`, written by `vla/tools/oxe_action_tokens.py`.
     """)
     return
@@ -616,6 +640,7 @@ def _(ObservablePlot, dct_formula, mo):
     _chunk_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             x: { label: "step n" },
             y: { grid: true, label: "value" },
             marks: [
@@ -637,6 +662,7 @@ def _(ObservablePlot, dct_formula, mo):
     _spectrum_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             x: { label: "frequency k" },
             y: { grid: true, label: "X_k" },
             marks: [
@@ -767,6 +793,7 @@ def _(ObservablePlot, fast, mo):
     _time_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             x: { label: "step n" },
             y: { grid: true, label: "action (normalized)" },
             marks: [
@@ -791,7 +818,7 @@ def _(ObservablePlot, fast, mo):
     _coefficients_plot = ObservablePlot(
         """
         Plot.plot({
-            marginLeft: 72,
+            width, height, marginLeft: 72,
             x: { label: "frequency k" },
             y: { type: "log", domain: [bottom, top], ticks: yticks, tickFormat: "~g", grid: true, label: "|C_k|" },
             marks: [

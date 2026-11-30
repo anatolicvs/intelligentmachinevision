@@ -2,8 +2,11 @@
 
 ## Overview
 
-NVIDIA teaches robot simulation in nine learning paths: Isaac Sim, Isaac Lab, Isaac ROS, Newton, Isaac for Healthcare, digital twins, OpenUSD scenes, an agent bootcamp and SO-101 sim-to-real ([hub](https://docs.nvidia.com/learning/physical-ai/)).
-This course part rebuilds their ideas as tested lessons with open tools: OpenUSD (`usd-core`), Newton, Warp, MuJoCo, ROS 2 Jazzy and NumPy.
+NVIDIA teaches robot simulation in nine learning paths ([hub](https://docs.nvidia.com/learning/physical-ai/)).
+They cover Isaac Sim, Isaac Lab, Isaac ROS, Newton and Isaac for Healthcare.
+Four more paths teach digital twins, OpenUSD scenes, an agent bootcamp and SO-101 sim-to-real.
+This course part rebuilds their ideas as tested lessons with open tools.
+The tools are OpenUSD (`usd-core`), Newton, Warp, MuJoCo, ROS 2 Jazzy and NumPy.
 Each lesson has a scaffold that you fill in, our solution, tests against independent oracles, figures and a `results.json`.
 The NVIDIA runtimes (Isaac Sim, Kit, Isaac ROS containers, GR00T) do not run on these nodes. Each lesson names the steps that it does not run.
 
@@ -213,8 +216,8 @@ Work order for one lesson:
 
 | Check | Command | Result |
 |---|---|---|
-| Frame tests | `pixi run --frozen -e pora python -m pytest -q physical_ai/tests` | 21 passed (2026-11-30) |
-| Lesson 00 | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 00` | `DONE`; see [`lesson00_setup/README.md`](lesson00_setup/README.md) |
-| Copy-check threshold | `check.py copycheck --words N` over 37 READMEs of this repository, which copy no NVIDIA text | False findings: 13 at 6 words, 3 at 8, 0 at 10 and 12 |
-| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="00" slurms/physical_ai.sh` | Job 0 |
-| Slurm, GPU | `tools/submit.sh --export=ALL,LESSONS="00" slurms/physical_ai_gpu.sh` | Job 0 |
+| Frame tests | `pixi run --frozen -e pora python -m pytest -q physical_ai/tests` | 21 passed (Slurm job 26040868, 2026-11-30) |
+| Lesson 00 | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 00` | `DONE`, 22 tests on the CPU and 2 on the GPU; see [`lesson00_setup/README.md`](lesson00_setup/README.md) |
+| Copy-check threshold | `check.py copycheck --words 12` over the READMEs of the other course parts, which copy no NVIDIA text | No finding (2026-11-30). Shorter runs find names, joint lists and zero vectors. |
+| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="00" slurms/physical_ai.sh` | Job 26040868: status 0 |
+| Slurm, GPU | `tools/submit.sh --export=ALL,LESSONS="00" slurms/physical_ai_gpu.sh` | Job 26040905: status 0; Warp lists `cpu` and `cuda:0` |

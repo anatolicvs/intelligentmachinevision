@@ -1,0 +1,33 @@
+{
+ "date": "2026-11-30",
+ "command": "bash integrations/compvla/install_env.sh",
+ "python": "3.11 (managed by uv)",
+ "install_seconds": 135,
+ "lock_pins": 116,
+ "venv_gigabytes": 8.0,
+ "uv_cache_gigabytes": 8.8,
+ "packages": {
+  "lerobot": "0.4.3",
+  "torch": "2.7.1",
+  "torchvision": "0.22.1",
+  "transformers": "4.53.3 (LeRobot branch fix/lerobot_openpi)",
+  "accelerate": "1.16.0",
+  "av": "15.1.0",
+  "scipy": "1.14.1",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "matplotlib": "3.11.2"
+ },
+ "torch_cuda_build": "12.6",
+ "start_weights": {
+  "repository": "lerobot/pi0_base",
+  "revision": "26b99b9439acb1e352439e34ee9c67af0d76efa3",
+  "model_safetensors_bytes": 14005618584,
+  "gated": false
+ },
+ "tokenizer": {
+  "repository": "google/paligemma-3b-pt-224",
+  "gated": true
+ },
+ "note": "install_seconds is the output of the script for the first install with 110 pins; matplotlib and 5 more pins came later with uv pip sync."
+}

@@ -315,6 +315,7 @@ def test_helper_gpu_rule_matches_the_torch_build():
 @pytest.mark.gpu(min_cc=(3, 0))
 def test_helper_gpu_rule_predicts_a_real_kernel_launch():
     import torch
+    assert torch.cuda.is_available()              # true on any visible GPU, also on one that the build cannot use
     cc = torch.cuda.get_device_capability(0)
     predicted = helpers.gpu_ok(cc, torch.cuda.get_arch_list())
     try:

@@ -1172,18 +1172,18 @@ def _(descent, gd_growth, gd_limit, gd_shrink, gd_status, gd_steps, mo):
     _astar, _rstar = best_step(_v["lmax"], _v["lmin"])
     _best_steps = gradient_descent(bowl_hessian(_v["lmax"], _v["lmin"]), (-1.0, 4.0), _astar, shrink=gd_shrink)[1]
     if gd_status == "converged":
-        _status = f"This run cuts the error to {gd_shrink:.1%} of its start in {count(gd_steps, 'step')}."
+        _status = f"This run cuts the error to {100 * gd_shrink:.1f} % of its start in {count(gd_steps, 'step')}."
     elif gd_status == "diverged":
         _status = (r"This run diverges: $\rho > 1$, so the error grows by about $\rho$ per step. "
                    f"Its size passes {gd_limit:.0f} after {count(gd_steps, 'step')}.")
     elif abs(_rho - 1.0) < 1e-9:
         _status = (r"Here $\rho = 1$: the steep error component flips its sign at each step and keeps its size. "
-                   f"After {count(gd_steps, 'step')} this run still keeps {gd_growth:.1%} of its start error.")
+                   f"After {count(gd_steps, 'step')} this run still keeps {100 * gd_growth:.1f} % of its start error.")
     elif _rho > 1.0:
         _status = (f"This run diverges slowly: after {count(gd_steps, 'step')} its error has grown to "
                    f"{gd_growth:.1f} times its start value.")
     else:
-        _status = f"After {count(gd_steps, 'step')} this run still keeps {gd_growth:.1%} of its start error."
+        _status = f"After {count(gd_steps, 'step')} this run still keeps {100 * gd_growth:.1f} % of its start error."
     mo.md(rf"""
     **Analogy.** A hiker in fog always walks straight down the local slope.
     In a narrow ravine that slope points at the opposite wall, so the hiker zig-zags and gains little ground.

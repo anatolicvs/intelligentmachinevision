@@ -63,14 +63,15 @@ pixi run --frozen -e pora python physical_ai/check.py run --lesson 00
 pixi run --frozen -e pora python physical_ai/lesson00_setup/run.py --target exercise --quick
 ```
 
-The first command tests your `exercise.py`. At the start it reports `OPEN` with 16 open tests.
+The first command tests your `exercise.py`. At the start it reports `OPEN` with 15 open tests.
 A task ends when that command reports `DONE`. The bootcamp page also ends each step with an observable check, "Done when".
 The second command writes your figures and results to `figures/quick/exercise/`.
 
 ## Tasks
 
 Each task has six parts: the idea, an analogy, a task, an observation, a teach-back question and a gap check.
-All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 0, 2026-11-30) or from the test that the text names.
+All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26040868, 2026-11-30) or from the test that the text names.
+The GPU numbers come from [`figures/results_gpu.json`](figures/results_gpu.json) (Slurm job 26040905).
 
 ### Ex 1: the record of an environment
 
@@ -133,15 +134,21 @@ The command runs Newton's own example `basic_pendulum` without a window, in test
 
 | Kernel cache | Exit status | Modules compiled | Compile time | Wall time |
 |---|---|---|---|---|
-| cold (empty `WARP_CACHE_PATH`) | 0 | 13 of 13 | 66.9 s | 72.56 s |
-| warm (second run) | 0 | 0 of 13 | 0 s | 5.37 s |
+| cold (empty `WARP_CACHE_PATH`) | 0 | 13 of 13 | 53.3 s | 57.55 s |
+| warm (second run) | 0 | 0 of 13 | 0 s | 3.93 s |
 
 The wall time includes the start of `pixi run`. The cold run compiles the kernels for this CPU model only.
+On a GPU node the same check passes on `cuda:0` (key `newton_check` of `results_gpu.json`).
+There a cold cache compiles 13 of 13 modules, and a warm one compiles 0.
+With the GPU visible, the pin `--device cpu` still loads every module on `cpu` (key `cpu_pin_with_gpu`).
 
 The GPU rule of the helpers explains the "by surprise" above (key `gpu_rule`).
 The torch build of `pora` (2.15.0+cu132, CUDA 13.2) holds machine code for compute capabilities 7.5 to 12.0.
 A GPU with compute capability 7.0, such as a V100, gets no kernel from this build: `gpu_ok` gives false.
 Then `torch.cuda.is_available()` can still say true, and the first kernel launch fails.
+`test_helper_gpu_rule_predicts_a_real_kernel_launch` compares the rule with a real launch on the visible GPU.
+On a V100 node it passed in an interactive run: the rule said false, and the launch failed.
+On the GPU node of job 26040905 the rule said true, and the launch worked (key `gpu_rule_launch`).
 
 **Teach back.** A test passes on a GPU node and fails on a CPU node with the same commit. Name two facts of the run record that explain it.
 
@@ -153,7 +160,7 @@ A test with a time limit can fail on a cold cache: the first run compiles every 
 
 </details>
 
-**Gap check.** How many warm runs fit into one cold run? Divide the two wall times of key `newton_check`: about 13.5.
+**Gap check.** How many warm runs fit into one cold run? Divide the two wall times of key `newton_check`: about 14.6.
 Then reread "Newton Fundamentals" of the Newton course page. It starts `basic_pendulum` with a viewer to check the install.
 
 **Source pitfall.** The Newton course page checks the install with a run of `basic_pendulum` in a viewer, without test mode.
@@ -289,14 +296,15 @@ Public helpers for later lessons. Load them with `course.sibling("00", "helpers"
 
 | Check | Command | Result on 2026-11-30 |
 |---|---|---|
-| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 00` | `DONE` |
-| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 00` | `OPEN`, 0 failed |
-| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 00` | 3 PNG files and `results.json` |
+| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 00` | `DONE`: 22 passed in 82.1 s (CPU, job 26040868) |
+| Our solution, GPU tests | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --gpu --lesson 00` | `DONE`: 2 passed (job 26040905) |
+| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 00` | `OPEN`: 15 open, 7 passed, 0 failed (job 26040868) |
+| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 00` | 3 PNG files and `results.json`; `run.py` 66.9 s (job 26040868) |
 | Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 00` | 6 references, every fact on its page |
-| Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 00` | 0 findings |
+| Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 00` | 0 findings in 8 files |
 | Audit | `pixi run --frozen -e pora python physical_ai/check.py audit --lesson 00` | 0 errors |
-| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="00" slurms/physical_ai.sh` | Job 0 |
-| Slurm, GPU | `tools/submit.sh --export=ALL,LESSONS="00" slurms/physical_ai_gpu.sh` | Job 0 |
+| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="00" slurms/physical_ai.sh` | Job 26040868: status 0 (all rows above) |
+| Slurm, GPU | `tools/submit.sh --export=ALL,LESSONS="00" slurms/physical_ai_gpu.sh` | Job 26040905: status 0 |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson00_setup/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson00_setup/README.md` | 0 errors |
 

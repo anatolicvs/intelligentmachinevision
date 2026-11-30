@@ -686,6 +686,7 @@ def _(ObservablePlot, mo, update_widget):
     update_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             color: { legend: true, domain: ["Q, fixed reward", "Q, noisy reward", "target y"],
                      range: ["#246bce", "#9dbbe8", "#147a68"] },
             x: { label: "update k" },
@@ -805,6 +806,7 @@ def _(ObservablePlot, bias_widget, mo):
     density_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             color: { legend: true, domain: ["one estimate of action 1", "max of all estimates"],
                      range: ["#246bce", "#b45b1b"] },
             x: { label: "estimate" },
@@ -828,6 +830,7 @@ def _(ObservablePlot, bias_widget, mo):
     bias_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             color: { legend: true, domain: ["single estimator (max)", "double estimator"], range: ["#b45b1b", "#246bce"] },
             x: { label: "number of actions M" },
             y: { grid: true, label: "bias: mean estimate - max Q" },
@@ -986,6 +989,7 @@ def _(ObservablePlot, mo, trap_widget):
     share_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             color: { legend: true, domain: ["Q-learning", "double Q-learning"], range: ["#b45b1b", "#246bce"] },
             x: { label: "episode" },
             y: { domain: [0, 1], grid: true, label: "share of runs that go left" },
@@ -1002,6 +1006,7 @@ def _(ObservablePlot, mo, trap_widget):
     value_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             color: { legend: true, domain: ["Q-learning", "double Q-learning"], range: ["#b45b1b", "#246bce"] },
             x: { label: "episode" },
             y: { domain: [lo, hi], grid: true, label: "mean estimate of Q(A, left)" },

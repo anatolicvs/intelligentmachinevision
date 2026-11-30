@@ -119,7 +119,7 @@ def correlation(cov):
 def landmark_pair(a, b, n_landmarks):
     """Two different landmarks of a loop with n_landmarks >= 2, from the requested numbers a and b.
 
-    Each number is clamped to 1..L. If both then name one landmark, b moves one landmark away:
+    Each number is clamped to 1..L. If a and b then name the same landmark, b moves one landmark away:
     to the next one, or to the one before at the end of the loop.
     """
     a = min(max(int(round(a)), 1), n_landmarks)
@@ -863,7 +863,7 @@ def _(mo):
     $$\Sigma_{ab} = \mathbb{E}_k\big[\Sigma^{[k]}_{ab}\big] + \operatorname{Cov}_k\big(\mu^{[k]}_a,\ \mu^{[k]}_b\big).$$
 
     For two different landmarks $a \neq b$ the first term is zero. The plots use the loop of section 1, with its $L$, $q$ and $r$.
-    If $a$ or $b$ is above $L$, the plots use landmark $L$. If both then name one landmark, $b$ moves one landmark away.
+    If $a$ or $b$ is above $L$, the plots use landmark $L$. If $a$ and $b$ then name the same landmark, $b$ moves one landmark away.
     The effective sample size $n_{\text{eff}} = 1/\sum_k (w^{[k]})^2$ counts the particles that carry the weight.
     Sources: Freiburg deck `14-slam-landmark_fastslam` p12-20. Murphy, NIPS 1999; Montemerlo, Thrun, Koller and Wegbreit, AAAI 2002.
     Thrun, Burgard and Fox, *Probabilistic Robotics* (2005), chapter 13. $n_{\text{eff}}$: Kong, Liu and Wong, JASA 1994.

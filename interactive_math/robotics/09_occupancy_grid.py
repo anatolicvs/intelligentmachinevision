@@ -723,7 +723,7 @@ def _(ObservablePlot, mo, sensor):
         Plot.plot({
             width, height,
             x: { domain: [0, 250], label: "cell position [cm]" },
-            y: { domain: [0, 1.12], ticks: [0, 0.25, 0.5, 0.75, 1], grid: true, label: "p(occupied)" },
+            y: { domain: [0, 1.12], ticks: [0, 0.25, 0.5, 0.75, 1], tickFormat: ".2~f", grid: true, label: "p(occupied)" },
             marks: [
                 Plot.rectY(bars.filter(d => d.seen), { x1: "x1", x2: "x2", y: "p", fill: "#246bce", fillOpacity: 0.85, insetLeft: 1, insetRight: 1 }),
                 Plot.rectY(bars.filter(d => !d.seen), { x1: "x1", x2: "x2", y: "p", fill: "#246bce", fillOpacity: 0.2, insetLeft: 1, insetRight: 1 }),

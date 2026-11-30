@@ -4,7 +4,7 @@ title = "Setup: a simulator number needs the record of what made it"
 env = "pora"                      # the tests run here; they reach newton, ros and pai through nested pixi run
 tier = 1
 markers = ["oracle", "slow", "gpu"]
-budget_tests_s = 240              # measured: see README, Verification
+budget_tests_s = 150              # measured 83 s (Slurm, CPU node) and 93 s (an older CPU); the cold-cache test dominates
 
 [forbid]                          # the tests use packaging as the oracle of Ex 3
 installable = ["packaging", "pip"]
