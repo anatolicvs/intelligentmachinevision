@@ -12,7 +12,8 @@ The reason is the license, not the technology.
 The license is the [NVIDIA Isaac Sim Additional Software and Materials License](https://www.nvidia.com/en-us/agreements/enterprise-software/isaac-sim-additional-software-and-materials-license/).
 The NGC page of the image says that pulling and using the container accepts it.
 The owner of this repository has not accepted that license.
-So both Slurm jobs stop unless you give `ACCEPT_EULA=Y` yourself. No file of this item sets it.
+So both Slurm jobs stop before the pull or the start of Isaac Sim unless you give `ACCEPT_EULA=Y` yourself.
+No file of this item sets it.
 
 | Part | State | Evidence |
 |---|---|---|
@@ -21,7 +22,7 @@ So both Slurm jobs stop unless you give `ACCEPT_EULA=Y` yourself. No file of thi
 | Scene, pass rules and PNG writer, tested against OpenUSD, Pillow and closed forms | done | `tests/`, 13 passed |
 | The same USD scene in a second physics engine (Newton) | done | `results/newton_drop.json` |
 | Network access to `nvcr.io` from a CPU node | done | Slurm job 26041589 |
-| GPU, driver and driver libraries in a container on an RTX node | done | Slurm job 26041561 |
+| GPU, driver and driver libraries in a container on an RTX node | done | Slurm job 26041718 |
 | Pull of the image | waits for the license decision | `slurms/physical_ai_isaacsim_pull.sh` |
 | Smoke test in Isaac Sim | waits for the license decision | `slurms/physical_ai_isaacsim_smoke.sh` |
 
@@ -95,7 +96,7 @@ The apt layer of the image can update the glibc package revision. The pull job p
 ### How the image starts
 
 The Apache-2.0 source of Isaac Sim (tag `v6.2.0`, [github.com/isaac-sim/IsaacSim](https://github.com/isaac-sim/IsaacSim)) holds the image recipe.
-Its `tools/docker/Dockerfile` gives the same build steps as the image history.
+Its `tools/docker/Dockerfile` gives the same build steps as the image history (compared on 2026-11-30).
 
 | Step | File in the source | Behavior |
 |---|---|---|
@@ -232,16 +233,18 @@ The smoke job copies `smoke.json` and `smoke_rgb.png` to `results/`. Review both
 | Tests | `pixi run --frozen -e newton python -m pytest -q physical_ai/stretch/s2_isaac_sim_image/tests` | 13 passed (2026-11-30) |
 | Newton free fall | `newton_drop.py`, key `free_fall` | Largest error 2.86 mm, bound 8.68 mm |
 | Newton rest height | `newton_drop.py`, key `rest.z_m` | 0.049997 m, target 0.05 m |
-| Newton against the exact discrete free fall | test `test_newton_drop_of_the_same_usd_scene_passes_the_rules` | Within 1e-5 m (measured 7.9e-7 m) |
+| Newton against the exact discrete free fall | `newton_drop.py`, key `discrete_free_fall.max_dev_m` | 7.9e-7 m |
+| The same bound as a test | `test_newton_drop_of_the_same_usd_scene_passes_the_rules` | Below 1e-5 m: passed |
 | Registry access from a CPU node | Slurm job 26041589 (`CHECK=1`) | HTTP 200 |
-| Preflight on an RTX node | Slurm job 26041561 (`PREFLIGHT=1`) | See the next table |
-| Host library check of that job | `ldconfig -p \| grep -q` under `pipefail` | False alarm, exit status 6; fixed in the script |
+| Job chain of the Quickstart (`--parsable`, `--dependency=afterok`) | Slurm jobs 26041869 and 26041870 (`CHECK=1`) | Both HTTP 200, the second after the first |
+| Preflight on an RTX node | Slurm job 26041718 (`PREFLIGHT=1`) | `preflight ok 1`; see the next table |
 
 | Preflight fact | Value |
 |---|---|
 | GPU | NVIDIA RTX PRO 6000 Blackwell Server Edition, compute capability 12.0 |
 | Driver | 595.91.07, newer than 570.169 |
-| Driver libraries in the container | All 7 present: GLX, EGL, GL core, Vulkan SPIR-V, RT core, OptiX, GPU compiler |
+| Driver libraries on the host and in the container | All 7 present: GLX, EGL, GL core, Vulkan SPIR-V, RT core, OptiX, GPU compiler |
 | GPU in the container | `nvidia-smi -L` lists the GPU with `--nv --cleanenv` |
+| OS and glibc in the Ubuntu base image | Ubuntu 24.04.3 LTS, glibc 2.39 |
 
 What this item does not run: the pull and Isaac Sim. Both wait for the license decision.

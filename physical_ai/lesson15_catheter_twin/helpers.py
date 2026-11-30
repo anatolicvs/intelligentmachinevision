@@ -83,6 +83,17 @@ def phantom(spacing=(1.0, 1.0, 2.0), shape=(64, 52, 40), mirror: bool = False) -
     return {"labels": labels, "hu": hu, "spacing": spacing, "origin": origin, "direction": direction, "truth": truth}
 
 
+def with_wire(ph: dict, tip_z: float = 10.0, radius: float = 1.0, hu: float = 3000.0) -> np.ndarray:
+    """The HU volume with a guide wire in the vessel: voxels within `radius` mm of the center line, from the
+    foot end up to the tip at height tip_z. The labels do not change: a wire is no anatomy."""
+    p = voxel_centers(ph["labels"].shape, ph["spacing"], ph["origin"], ph["direction"])
+    c = vessel_centerline(p[..., 2])
+    wire = ((p[..., 0] - c[..., 0]) ** 2 + (p[..., 1] - c[..., 1]) ** 2 <= radius ** 2) & (p[..., 2] <= tip_z)
+    out = ph["hu"].copy()
+    out[wire] = hu
+    return out
+
+
 def vessel_centerline(z):
     """The center of the vessel at height z (LPS millimetres): it bends left and right along the body."""
     z = np.asarray(z, float)
@@ -317,11 +328,13 @@ def plot_slices(ph: dict, group_map: np.ndarray, names: list[str], path) -> None
     i, j, k = (np.asarray(ph["labels"].shape) // 2).tolist()
     colors = ["#ffffff"] + [GROUP_COLORS.get(n, "#888888") for n in names]
     cmap = mcolors.ListedColormap(colors)
-    cuts = [("axial (k)", np.s_[:, :, k]), ("coronal (j)", np.s_[:, j, :]), ("sagittal (i)", np.s_[i, :, :])]
-    for col, (title, cut) in enumerate(cuts):
-        axes[0, col].imshow(ph["hu"][cut].T, cmap="gray", origin="lower", vmin=-200, vmax=800)
+    # axial: anterior up, patient left on the right (radiological view); coronal and sagittal: head up
+    cuts = [("axial", np.s_[:, :, k], "upper"), ("coronal", np.s_[:, j, :], "lower"),
+            ("sagittal", np.s_[i, :, :], "lower")]
+    for col, (title, cut, origin) in enumerate(cuts):
+        axes[0, col].imshow(ph["hu"][cut].T, cmap="gray", origin=origin, vmin=-200, vmax=800)
         axes[0, col].set_title(f"HU, {title} slice", fontsize=8)
-        axes[1, col].imshow(group_map[cut].T, cmap=cmap, vmin=0, vmax=len(names), origin="lower",
+        axes[1, col].imshow(group_map[cut].T, cmap=cmap, vmin=0, vmax=len(names), origin=origin,
                             interpolation="nearest")
         axes[1, col].set_title(f"group, {title} slice", fontsize=8)
     for a in axes.ravel():
@@ -384,14 +397,25 @@ def plot_convergence(rows: list[dict], path) -> None:
     plots.save(fig, path)
 
 
-def plot_drr(image: np.ndarray, geo: dict, path, overlay=None) -> None:
+def plot_drr(images: dict, geo: dict, path, overlay=None, tip=None) -> None:
+    """Transmission exp(-I) of each image, with the projected vessel center line and wire tip on the last one."""
     from physical_ai.common import plots
-    fig, ax = plots.figure(4.8, 4.4)
-    ax.imshow(np.exp(-image), cmap="gray", vmin=0.0, vmax=1.0)
-    if overlay is not None:
-        ax.plot(overlay[:, 0], overlay[:, 1], "-", color="#e0b000", linewidth=1.2, label="vessel center (projected)")
-        ax.legend(fontsize=7, loc="lower right")
-    ax.set_title(f"DRR: exp(-line integral), {geo['n']} x {geo['n']} pixels", fontsize=9)
-    ax.set_xticks([])
-    ax.set_yticks([])
+    fig, axes = plots.figure(4.2 * len(images), 4.4, ncols=len(images))
+    axes = np.atleast_1d(axes)
+    for k, (ax, (title, image)) in enumerate(zip(axes, images.items())):
+        ax.imshow(np.exp(-image), cmap="gray", vmin=0.0, vmax=1.0)
+        if overlay is not None and k == len(images) - 1:
+            ax.plot(overlay[:, 0], overlay[:, 1], "-", color="#e0b000", linewidth=1.0, alpha=0.8,
+                    label="vessel center line, projected")
+            if tip is not None:
+                ax.plot(tip[0], tip[1], "o", markerfacecolor="none", markeredgecolor="#c05192", markersize=9,
+                        label="wire tip, projected")
+            ax.legend(fontsize=7, loc="lower right")
+        ax.set_xlim(-0.5, image.shape[1] - 0.5)
+        ax.set_ylim(image.shape[0] - 0.5, -0.5)
+        ax.set_title(title, fontsize=9)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    fig.suptitle(f"DRR, exp(-line integral), {geo['n']} x {geo['n']} pixels, source in front of the patient",
+                 fontsize=9)
     plots.save(fig, path)

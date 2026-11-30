@@ -16,7 +16,10 @@
  "data_seconds_mean": 0.0177,
  "train_hours_logged": 0.18,
  "gpu": {
-  "memory_peak_mib": 43059,
+  "gpu_count_of_the_task": [
+   1
+  ],
+  "memory_peak_mib_one_gpu": 43059,
   "load_mean_percent": 77.8
  },
  "checkpoints": [

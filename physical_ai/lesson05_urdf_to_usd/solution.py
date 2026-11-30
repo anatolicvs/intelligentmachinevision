@@ -129,11 +129,17 @@ def audit(ref: dict, other: dict, poses_ref: list[dict], poses_other: list[dict]
     inertia = max([float(np.max(np.abs(rb[n]["inertia"] - ob[n]["inertia"]))) / max(float(np.max(np.abs(
         rb[n]["inertia"]))), 1e-12) for n in shared] or [0.0])
     row("inertias", inertia <= tol, inertia)
-    gap = 0.0
+    gap, turn = 0.0, 0.0
     for pa, pb in zip(poses_ref, poses_other):
         for n in shared:
-            gap = max(gap, float(np.linalg.norm(np.asarray(pa[n])[:3] - np.asarray(pb[n])[:3])))
+            a, b = np.asarray(pa[n], float), np.asarray(pb[n], float)
+            gap = max(gap, float(np.linalg.norm(a[:3] - b[:3])))
+            qa = np.array([a[6], a[3], a[4], a[5]])                   # Newton stores x, y, z, w
+            qb = np.array([b[6], b[3], b[4], b[5]])
+            rel = helpers.quat_mul(helpers.quat_conj(qa), qb)
+            turn = max(turn, 2.0 * math.atan2(float(np.linalg.norm(rel[1:])), abs(float(rel[0]))))
     row("body positions", gap <= tol, gap)
+    row("body rotations", turn <= tol, turn)
     mimic = 0.0
     for n in common:
         a, b = ref["joints"][n]["mimic"], other["joints"][n]["mimic"]

@@ -1,0 +1,82 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 05` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/01-building-a-simple-robot"
+section = "Preparing the Chassis"
+facts = ["Scale the cube to 2, 1, 0.5"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/01-building-a-simple-robot.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/01-building-a-simple-robot"
+section = "Creating and Positioning the Wheels"
+facts = ["rotate it 90 degrees in the X dimension", "scale it to 0.75, 0.75, 0.25", "Translate the wheel to 0.5, 0.75, 0"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/01-building-a-simple-robot.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/01-building-a-simple-robot"
+section = "Configuring the Revolute Joint"
+facts = ["The default axis is set to X", "local rotation 0 to 0, 0, 0", "Local Rotation 1 value to -90, 0, 0"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/01-building-a-simple-robot.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/01-importing-urdf-assets"
+section = "Introduction to the Carter Robot"
+facts = ["Joints are also children of links."]
+used_in = "Ex 2 (source pitfall)"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/01-importing-urdf-assets.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/01-importing-urdf-assets"
+section = "Open the URDF Importer"
+facts = ["Fix Base Link"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/01-importing-urdf-assets.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/02-preparing-the-simulation"
+section = "Run the Simulation"
+facts = ["incorrectly placed on Chassis_link"]
+used_in = "Ex 3 (source pitfall)"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/02-preparing-the-simulation.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/02-preparing-the-simulation"
+section = "Add the Differential Controller"
+facts = ["collision cylinder is 0.24 meters"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/ingesting-robot-assets-and-simulating-your-robot-in-isaac-sim/02-preparing-the-simulation.html"
+
+[[ref]]
+path = "going-further-with-robotics"
+page = "best-practices-for-robotics-and-openusd/01-anatomy-of-robot-asset-structure"
+section = "URDF Overview"
+facts = ["Revolute joint without joint limits", "Fixes the robot in place", "Mimic tag"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/best-practices-for-robotics-and-openusd/01-anatomy-of-robot-asset-structure.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/02-so101-robot"
+section = "SO-101 Robot"
+facts = ["mounted on a fixed base"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/02-so101-robot.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "15-strategy4-sage"
+section = "Sources of the Sim-to-Real Gap"
+facts = ["CAD → URDF → USD format conversion errors"]
+used_in = "Overview"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/15-strategy4-sage.html"

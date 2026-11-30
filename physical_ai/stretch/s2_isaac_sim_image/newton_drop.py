@@ -59,6 +59,15 @@ def simulate(spec: scene.Spec | None = None, seconds: float = 2.0, frame_dt: flo
             "wall_s": time.perf_counter() - start, "newton": newton.__version__, "warp": wp.__version__}
 
 
+def discrete_free_fall_deviation(run: dict, spec: scene.Spec) -> dict:
+    """Largest |z - z_n| before 0.8 x contact time, with z_n = z0 - g dt^2 n (n + 1) / 2 (semi-implicit Euler)."""
+    dt, substeps = run["step_dt_s"], run["substeps"]
+    t_end = checks.FREE_FALL_SHARE * scene.contact_time(spec)
+    devs = [abs(z - (spec.start_height - spec.gravity * dt * dt * (k * substeps) * (k * substeps + 1) / 2))
+            for k, (t, z) in enumerate(run["samples"], start=1) if t <= t_end]
+    return {"n": len(devs), "max_dev_m": max(devs) if devs else None}
+
+
 def main() -> None:
     spec = scene.Spec()
     run = simulate(spec)
@@ -69,6 +78,7 @@ def main() -> None:
         "model": {k: run[k] for k in ("bodies", "shapes", "gravity")},
         "settings": {k: run[k] for k in ("frame_dt_s", "substeps", "step_dt_s", "iterations")},
         "free_fall": checks.free_fall(run["samples"], spec, run["step_dt_s"]),
+        "discrete_free_fall": discrete_free_fall_deviation(run, spec),
         "rest": checks.rest(run["final_position_m"][2], spec),
         "final_position_m": run["final_position_m"],
         "wall_s": round(run["wall_s"], 3),

@@ -1,0 +1,18 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson03_frames"
+title = "Four numbers of a rotation mean nothing without their order"
+env = "newton"                    # NumPy for the tasks; SciPy, pxr and MuJoCo 3.17 as oracles
+tier = 1
+markers = ["oracle"]              # Isaac Lab 3.0 (course.ORACLES["isaaclab"]) runs in its own interpreter
+budget_tests_s = 60
+
+[forbid]                          # the tests use these libraries as the oracles: the tasks use NumPy only
+to_wxyz = ["scipy", "pxr", "mujoco", "torch", "isaaclab"]
+quat_mul = ["scipy", "pxr", "mujoco", "torch", "isaaclab"]
+quat_rotate = ["scipy", "pxr", "mujoco", "torch", "isaaclab"]
+angle_axis = ["scipy", "pxr", "mujoco", "torch", "isaaclab"]
+euler_to_matrix = ["scipy", "pxr", "mujoco", "torch", "isaaclab"]
+camera_axes = ["scipy", "pxr", "mujoco", "torch", "isaaclab"]
+pose = ["scipy", "pxr", "mujoco", "torch", "isaaclab"]
+compose_local = ["scipy", "pxr", "mujoco", "torch", "isaaclab"]
+compose_world = ["scipy", "pxr", "mujoco", "torch", "isaaclab"]

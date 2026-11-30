@@ -243,6 +243,35 @@ def simple_robot_urdf(*, drive_rear: bool = False) -> str:
     return "\n".join(parts) + "\n"
 
 
+def arm_urdf() -> str:
+    """A small arm of our own with every joint type of the converter: a fixed mount, two revolute joints with
+    limits (axes Z and -Y), a tilted inertial, a prismatic finger and a second finger that mimics it."""
+    def link(name, mass, size, rpy="0 0 0"):
+        i = [mass * (size[1] ** 2 + size[2] ** 2) / 12, mass * (size[0] ** 2 + size[2] ** 2) / 12,
+             mass * (size[0] ** 2 + size[1] ** 2) / 12]
+        return (f'  <link name="{name}"><inertial><origin xyz="0 0 {size[2] / 2}" rpy="{rpy}"/><mass value="{mass}"/>'
+                f'<inertia ixx="{i[0]:.6g}" ixy="0" ixz="0" iyy="{i[1]:.6g}" iyz="0" izz="{i[2]:.6g}"/></inertial>'
+                f'<collision><origin xyz="0 0 {size[2] / 2}"/><geometry><box size="{size[0]} {size[1]} {size[2]}"/>'
+                f'</geometry></collision></link>')
+    return "\n".join([
+        '<robot name="arm">',
+        link("mount", 2.0, (0.2, 0.2, 0.05)), link("base", 1.0, (0.1, 0.1, 0.3)),
+        link("upper", 0.8, (0.08, 0.08, 0.4), rpy="0.3 0.2 0.1"), link("finger_a", 0.05, (0.02, 0.02, 0.06)),
+        link("finger_b", 0.05, (0.02, 0.02, 0.06)),
+        '  <joint name="mount_joint" type="fixed"><parent link="mount"/><child link="base"/>'
+        '<origin xyz="0 0 0.05" rpy="0 0 0"/></joint>',
+        '  <joint name="yaw" type="revolute"><parent link="base"/><child link="upper"/>'
+        '<origin xyz="0 0 0.3" rpy="0 0 0.5"/><axis xyz="0 0 1"/><limit lower="-2.0" upper="2.0" effort="5" '
+        'velocity="2"/></joint>',
+        '  <joint name="pitch" type="revolute"><parent link="upper"/><child link="finger_a"/>'
+        '<origin xyz="0 0.02 0.4" rpy="0.1 0 0"/><axis xyz="0 -1 0"/><limit lower="-1.5" upper="1.2" effort="5" '
+        'velocity="2"/></joint>',
+        '  <joint name="slide" type="prismatic"><parent link="upper"/><child link="finger_b"/>'
+        '<origin xyz="0 -0.02 0.4" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="-0.01" upper="0.03" effort="1" '
+        'velocity="1"/><mimic joint="pitch" multiplier="0.02" offset="0.005"/></joint>',
+        '</robot>']) + "\n"
+
+
 # ----------------------------------------------------------------------------------------------- USD
 def _set_pose(xformable: UsdGeom.Xformable, pos, quat, scale=None) -> None:
     xformable.AddTranslateOp().Set(Gf.Vec3d(*[float(v) for v in pos]))
@@ -535,24 +564,25 @@ def plot_frames(cases: dict[str, dict[str, Any]], path) -> None:
             for z in (cz - sz, cz + sz):
                 ax.plot(xs, ys, [z, z], color="0.6", lw=0.8)
         t = np.linspace(0, 2 * np.pi, 60)
-        wp_, wr = c["wheel"]["pos"], c["wheel"]["rot"]
-        m = quat_to_matrix(wr)
-        for side in (-0.5, 0.5):
-            ring = np.array([[WHEEL_RADIUS * np.cos(a), WHEEL_RADIUS * np.sin(a), side * WHEEL_WIDTH] for a in t])
-            world = (m @ ring.T).T + wp_
-            ax.plot(world[:, 0], world[:, 1], world[:, 2], color=plots.COLORS["state"], lw=1.4)
+        for pose, color, ls in ((c["authored"], "0.55", ":"), (c["wheel"], plots.COLORS["state"], "-")):
+            m = quat_to_matrix(pose["rot"])
+            for side in (-0.5, 0.5):
+                ring = np.array([[WHEEL_RADIUS * np.cos(a), WHEEL_RADIUS * np.sin(a), side * WHEEL_WIDTH] for a in t])
+                world = (m @ ring.T).T + pose["pos"]
+                ax.plot(world[:, 0], world[:, 1], world[:, 2], color=color, lw=1.4, ls=ls)
         _triad(ax, c["frame0"]["pos"], c["frame0"]["rot"], 0.45, lw=2.6)
         _triad(ax, c["frame1"]["pos"], c["frame1"]["rot"], 0.7, lw=1.2, ls="--")
         ax.set_title(f"{title}\nframe gap {c['gap_deg']:.0f} degrees", fontsize=9)
-        ax.set_xlim(-0.6, 1.4)
-        ax.set_ylim(-0.4, 1.6)
-        ax.set_zlim(0.2, 1.8)
+        ax.set_xlim(-0.2, 1.2)
+        ax.set_ylim(0.0, 1.4)
+        ax.set_zlim(0.4, 1.6)
         ax.set_box_aspect((1, 1, 0.8))
         ax.set_xlabel("x")
         ax.set_ylabel("y")
         ax.set_zlabel("z")
         ax.view_init(elev=22, azim=-58)
-    fig.suptitle("Joint frame in the chassis (solid) and in the wheel (dashed); red x, green y, blue z", fontsize=9)
+    fig.suptitle("Joint frame from the chassis (thick) and from the authored wheel (dashed); red x, green y, blue z.\n"
+                 "Grey dotted: the authored wheel. Blue: the wheel where Newton puts it at q = 0.", fontsize=9)
     plots.save(fig, path)
 
 

@@ -46,8 +46,10 @@ Work adapted from Apache-2.0 projects (their notices apply to the adapted parts)
   paper and tested it against that code.
 
 Results computed from CC BY 4.0 data (attribution):
-- vla/figures/compvla/labels.json and labels.png: statistics and one plot of the CompVLA demonstration data set
+- vla/figures/compvla/labels.json and labels.png, and the files in integrations/compvla/results/ and
+  integrations/compvla/figures/: statistics, test results and plots of the CompVLA demonstration data set
   (Kim et al., 2026, https://compvla.github.io , CC BY 4.0). The data set itself is not in git.
+  Model weights that we train from lerobot/pi0_base (Gemma license) are not in git either.
 
 Course base files (item 1):
   robot_control_mdps/.gitignore

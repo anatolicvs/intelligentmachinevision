@@ -22,7 +22,7 @@ from physical_ai.stretch.s2_isaac_sim_image import checks, scene
 
 HERE = pathlib.Path(__file__).resolve().parents[1]
 SPEC = scene.Spec()
-DISCRETE_TOL_M = 1e-5   # Newton float32 against the exact discrete free fall: measured 7.9e-7 m (2026-11-30)
+DISCRETE_TOL_M = 1e-5   # Newton (float32) against the exact discrete free fall: results/newton_drop.json, 7.9e-7 m
 
 
 def _stage(spec: scene.Spec = SPEC) -> Usd.Stage:

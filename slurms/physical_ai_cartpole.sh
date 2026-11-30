@@ -21,7 +21,9 @@
 #   RUNS       short and/or full. Default "short full". short = 64 worlds x 50 iterations, full = 4096 x 150.
 #   SEEDS      training seeds. Default 42 (the seed of the reference runs).
 #   EVAL_ENVS  worlds of the evaluation rollouts (one episode each). Default 1024. EVAL_SEED default 123.
-#   REPORT     1 (default): run.py --gpu in the pixi environment pora writes the figures and results_gpu.json.
+#   REPORT     1 (default): run.py --gpu and run.py in the pixi environment pora write the figures, results_gpu.json
+#              and results.json of the lesson.
+#   TESTS      1 (default): the lesson tests (our solution in strict mode, then the scaffold) and the citations.
 #   RP1_ROOT   the Isaac Lab workspace of integrations/rp1/. Default $IMV_DATA/rp1
 #   OUT        the data folder. Default $IMV_DATA/physical_ai/lessonS1
 # Install the venv one time on a node with internet: bash integrations/rp1/install_upstream_train.sh
@@ -40,6 +42,7 @@ SEEDS=${SEEDS:-42}
 EVAL_ENVS=${EVAL_ENVS:-1024}
 EVAL_SEED=${EVAL_SEED:-123}
 REPORT=${REPORT:-1}
+TESTS=${TESTS:-1}
 SIDE=$REPO/physical_ai/lessonS1_isaaclab_cartpole/isaaclab_side.py
 TAG=[physical_ai_cartpole]
 
@@ -121,9 +124,21 @@ for RUN in $RUNS; do
 done
 
 cd "$REPO" || exit 1
-if [[ $REPORT == 1 && -f physical_ai/lessonS1_isaaclab_cartpole/run.py ]]; then
-    echo "$TAG step 5: figures and results_gpu.json (pixi environment pora)"
-    pixi run --frozen -e pora python physical_ai/lessonS1_isaaclab_cartpole/run.py --gpu || status=1
+LESSON=physical_ai/lessonS1_isaaclab_cartpole
+if [[ $REPORT == 1 ]]; then
+    echo "$TAG step 5: figures, results_gpu.json and results.json (pixi environment pora)"
+    pixi run --frozen -e pora python $LESSON/run.py --gpu || status=1
+    START=$(date +%s)
+    CUDA_VISIBLE_DEVICES="" pixi run --frozen -e pora python $LESSON/run.py || status=1
+    echo "$TAG run.py (CPU part): $(( $(date +%s) - START )) s"
+fi
+if [[ $TESTS == 1 ]]; then
+    echo "$TAG step 6: tests of our solution (strict), the scaffold, the citations"
+    CUDA_VISIBLE_DEVICES="" PAI_STRICT=1 pixi run --frozen -e pora python -m pytest $LESSON/tests -q \
+        -p no:cacheprovider --durations=5 || status=1
+    CUDA_VISIBLE_DEVICES="" PAI_TARGET=exercise pixi run --frozen -e pora python -m pytest $LESSON/tests -q \
+        -p no:cacheprovider || status=1
+    pixi run --frozen -e pora python $LESSON/run.py --cite || status=1
 fi
 echo "$TAG done, status $status"
 exit $status

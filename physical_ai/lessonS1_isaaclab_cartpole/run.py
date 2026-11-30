@@ -5,6 +5,7 @@ Usage (from the repository root):
   pixi run --frozen -e pora python physical_ai/lessonS1_isaaclab_cartpole/run.py --target exercise  # your exercise.py
   pixi run --frozen -e pora python physical_ai/lessonS1_isaaclab_cartpole/run.py --quick            # fewer states
   pixi run --frozen -e pora python physical_ai/lessonS1_isaaclab_cartpole/run.py --gpu              # the GPU records
+  pixi run --frozen -e pora python physical_ai/lessonS1_isaaclab_cartpole/run.py --cite             # refs.toml check
 
 Parts (CPU, results.json):
   1. Ex 1: the closed-form accelerations against MuJoCo 4.0.1 and against Newton on the Isaac Lab asset; the
@@ -427,9 +428,45 @@ def part_gpu(p, runs: list[str], figdir: pathlib.Path) -> tuple[dict, dict]:
     return out, extra
 
 
+def cite() -> int:
+    """The rule of `check.py cite` for this lesson (check.py lists only lessonNN folders). Needs the private copy."""
+    import tomllib
+    from physical_ai import check
+    if not course.have_private():
+        print("[lessonS1] SKIP: no private copy of the NVIDIA pages")
+        return 1
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    bad = 0
+    for ref in tomllib.loads((HERE / "refs.toml").read_text(encoding="utf-8"))["ref"]:
+        folder = course.path_folder(ref["path"])
+        entry = course.page_entry(folder, ref["page"])
+        text = course.page_path(folder, ref["page"]).read_text(encoding="utf-8")
+        heads = [check.normalized(line.lstrip("#").strip().rstrip("#¶").strip())
+                 for line in text.splitlines() if line.startswith("#")]
+        problems = [] if check.normalized(ref["section"]) in heads else [f"no heading {ref['section']!r}"]
+        for fact in ref["facts"]:
+            if check.normalized(fact) not in check.normalized(text):
+                problems.append(f"fact {fact!r} not on the page")
+            if len(fact.split()) > check.MAX_FACT_WORDS:
+                problems.append(f"fact {fact!r} has more than {check.MAX_FACT_WORDS} words")
+        if ref["url"] != entry["url"]:
+            problems.append(f"url differs from the manifest {entry['url']}")
+        if entry["url"] not in readme:
+            problems.append("README.md does not give the public URL")
+        print(f"[lessonS1] {'OK' if not problems else 'FAIL'} {folder}/{ref['page']} ({ref['used_in']}; "
+              f"section {ref['section']!r}; {len(ref['facts'])} facts)")
+        for line in problems:
+            print("    " + line)
+        bad += bool(problems)
+    return 1 if bad else 0
+
+
 def main() -> int:
     parser = course.run_parser(__doc__, gpu=True)
+    parser.add_argument("--cite", action="store_true", help="check refs.toml against the private copy and exit")
     args = parser.parse_args()
+    if args.cite:
+        return cite()
     m = h.load(args.target)
     p = h.params()
     figdir = h.figures_dir(args.quick, args.target)

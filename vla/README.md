@@ -271,6 +271,7 @@ Full digest with the claim ledger: [`third_party/_digests/compvla.md`](../third_
 A position-only action says where the tool goes. It does not say how hard the tool presses.
 CompVLA adds a stiffness and a virtual displacement to each action, and a spring-damper controller executes them.
 The trained weights and the controller are not public (checked 2026-11-30). This lesson tests the parts that need no weights.
+The training of the official model on the released data is in [`integrations/compvla/`](../integrations/compvla/README.md).
 All numbers are ours, measured on 2026-11-30 on a CPU. The JSON files are in [`figures/compvla/`](figures/compvla/).
 
 | Check | Library & Tool | Claim of the Paper | Measured Result |
@@ -303,5 +304,5 @@ pixi run --frozen -e pora python vla/tools/compvla_lesson.py labels
 > The virtual displacement moves the target 75 mm into the wall. The soft spring of 200 N/m then gives 14.94 N.
 > The same displacement with a stiff spring of 500 N/m gives 37.13 N: 2.5 times too much.
 >
-> **Not tested:** the trained policy (no checkpoint) and the training (not tried). Each success rate of the paper needs the robot.
+> **Not tested in this lesson:** a trained policy. The training runs in [`integrations/compvla/`](../integrations/compvla/README.md). Each success rate of the paper needs the robot.
 > The point mass is no robot: it has no joints and no rotation.

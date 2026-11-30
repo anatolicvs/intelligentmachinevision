@@ -1,0 +1,541 @@
+{
+ "meta": {
+  "lesson": "lesson05_urdf_to_usd",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "2d69ba2+dirty",
+  "slurm_job": null,
+  "env": "newton",
+  "python": "3.12.16",
+  "device": "cpu",
+  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "quick": false,
+  "versions": {
+   "newton": "1.8.0",
+   "warp-lang": "1.19.0+cu12",
+   "usd-core": "26.8",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "trimesh": "5.2.1"
+  }
+ },
+ "sources": {
+  "frames": "local_frames and frame_gap on the SimpleRobot of SIM building/01; pxr's physics parser (localPose0Position); Newton add_usd and eval_fk; tests test_ex1_*",
+  "conversions": "helpers.convert with usd_joint and mass_spec; Newton add_urdf against add_usd of the file; body poses at random joint values; tests test_ex2_newton_reads_our_usd_like_the_urdf and test_ex2_the_lime_robot",
+  "audit": "audit() of the arm of helpers.arm_urdf against conversions with one fault each; tests test_ex3_*",
+  "pitfalls": "a URDF with one joint inside a link; tests test_ex2_source_pitfall_a_joint_inside_a_link_is_no_joint and test_ex3_source_pitfall_both_places_of_the_articulation_root_work",
+  "run_seconds": "wall time of this run.py"
+ },
+ "frames": {
+  "before": {
+   "local_pos0": [
+    0.25,
+    0.75,
+    0.0
+   ],
+   "local_rot1_xyz_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pxr_local_pose0_m": [
+    0.5,
+    0.75,
+    0.0
+   ],
+   "gap_deg": 90.0,
+   "gap_m": 0.0,
+   "newton_wheel_pos": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "newton_wheel_axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "after": {
+   "local_pos0": [
+    0.25,
+    0.75,
+    0.0
+   ],
+   "local_rot1_xyz_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "pxr_local_pose0_m": [
+    0.5,
+    0.75,
+    0.0
+   ],
+   "gap_deg": 0.0,
+   "gap_m": 0.0,
+   "newton_wheel_pos": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "newton_wheel_axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  }
+ },
+ "conversions": {
+  "simple_robot": {
+   "links": 5,
+   "urdf_joint_types": {
+    "continuous": 4
+   },
+   "floating": true,
+   "convert_s": 0.02,
+   "bodies": 5,
+   "dof": 10,
+   "joint_types_usd": {
+    "free": 1,
+    "revolute": 4
+   },
+   "colliders": 5,
+   "shapes_urdf_import": 5,
+   "same_bodies": true,
+   "same_dof": true,
+   "max_position_gap_m": 0.0,
+   "max_rotation_gap_rad": 1.1718372525962744e-07,
+   "samples": 50,
+   "mimic": {},
+   "add_urdf_s": 0.03,
+   "add_usd_s": 0.04
+  },
+  "arm": {
+   "links": 5,
+   "urdf_joint_types": {
+    "fixed": 1,
+    "revolute": 2,
+    "prismatic": 1
+   },
+   "floating": false,
+   "convert_s": 0.02,
+   "bodies": 5,
+   "dof": 3,
+   "joint_types_usd": {
+    "fixed": 2,
+    "revolute": 2,
+    "prismatic": 1
+   },
+   "colliders": 5,
+   "shapes_urdf_import": 5,
+   "same_bodies": true,
+   "same_dof": true,
+   "max_position_gap_m": 4.173429374577768e-07,
+   "max_rotation_gap_rad": 2.8251725870835917e-07,
+   "samples": 50,
+   "mimic": {
+    "slide": [
+     "pitch",
+     0.004999999888241291,
+     0.019999999552965164
+    ]
+   },
+   "add_urdf_s": 0.02,
+   "add_usd_s": 0.04
+  },
+  "cartpole": {
+   "links": 4,
+   "urdf_joint_types": {
+    "prismatic": 1,
+    "continuous": 2
+   },
+   "floating": false,
+   "convert_s": 0.01,
+   "bodies": 4,
+   "dof": 3,
+   "joint_types_usd": {
+    "fixed": 1,
+    "prismatic": 1,
+    "revolute": 2
+   },
+   "colliders": 4,
+   "shapes_urdf_import": 8,
+   "same_bodies": true,
+   "same_dof": true,
+   "max_position_gap_m": 8.36591055847299e-07,
+   "max_rotation_gap_rad": 1.8654581938730776e-07,
+   "samples": 50,
+   "mimic": {},
+   "add_urdf_s": 0.02,
+   "add_usd_s": 0.03
+  },
+  "lime": {
+   "links": 30,
+   "urdf_joint_types": {
+    "fixed": 19,
+    "continuous": 2,
+    "revolute": 6,
+    "prismatic": 2
+   },
+   "floating": true,
+   "convert_s": 1.83,
+   "bodies": 30,
+   "dof": 16,
+   "joint_types_usd": {
+    "free": 1,
+    "fixed": 19,
+    "revolute": 8,
+    "prismatic": 2
+   },
+   "colliders": 16,
+   "shapes_urdf_import": 33,
+   "same_bodies": true,
+   "same_dof": true,
+   "max_position_gap_m": 9.591953389663e-07,
+   "max_rotation_gap_rad": 3.4477007144445214e-07,
+   "samples": 10,
+   "mimic": {
+    "gripper_right_joint": [
+     "gripper_left_joint",
+     0.0,
+     1.0
+    ]
+   },
+   "add_urdf_s": 7.19,
+   "add_usd_s": 0.37
+  }
+ },
+ "audit": {
+  "correct": [
+   {
+    "check": "bodies",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "degrees of freedom",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "collision shapes",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "joint types",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "joint limits",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "masses",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "inertias",
+    "ok": true,
+    "worst": 4.470350123409603e-07
+   },
+   {
+    "check": "body positions",
+    "ok": true,
+    "worst": 2.98198159315254e-07
+   },
+   {
+    "check": "body rotations",
+    "ok": true,
+    "worst": 2.5267349982641446e-07
+   },
+   {
+    "check": "mimic",
+    "ok": true,
+    "worst": 0.0
+   }
+  ],
+  "localRot1 = 1": [
+   {
+    "check": "bodies",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "degrees of freedom",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "collision shapes",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "joint types",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "joint limits",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "masses",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "inertias",
+    "ok": true,
+    "worst": 4.470350123409603e-07
+   },
+   {
+    "check": "body positions",
+    "ok": false,
+    "worst": 0.5656855205634416
+   },
+   {
+    "check": "body rotations",
+    "ok": false,
+    "worst": 2.094395233405793
+   },
+   {
+    "check": "mimic",
+    "ok": true,
+    "worst": 0.0
+   }
+  ],
+  "limits in radians": [
+   {
+    "check": "bodies",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "degrees of freedom",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "collision shapes",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "joint types",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "joint limits",
+    "ok": false,
+    "worst": 1.9650934152305126
+   },
+   {
+    "check": "masses",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "inertias",
+    "ok": true,
+    "worst": 4.470350123409603e-07
+   },
+   {
+    "check": "body positions",
+    "ok": true,
+    "worst": 2.98198159315254e-07
+   },
+   {
+    "check": "body rotations",
+    "ok": true,
+    "worst": 2.5267349982641446e-07
+   },
+   {
+    "check": "mimic",
+    "ok": true,
+    "worst": 0.0
+   }
+  ],
+  "inertia without rpy": [
+   {
+    "check": "bodies",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "degrees of freedom",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "collision shapes",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "joint types",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "joint limits",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "masses",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "inertias",
+    "ok": false,
+    "worst": 0.24870252656266095
+   },
+   {
+    "check": "body positions",
+    "ok": true,
+    "worst": 2.98198159315254e-07
+   },
+   {
+    "check": "body rotations",
+    "ok": true,
+    "worst": 2.5267349982641446e-07
+   },
+   {
+    "check": "mimic",
+    "ok": true,
+    "worst": 0.0
+   }
+  ],
+  "floating base": [
+   {
+    "check": "bodies",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "degrees of freedom",
+    "ok": false,
+    "worst": 6.0
+   },
+   {
+    "check": "collision shapes",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "joint types",
+    "ok": false,
+    "worst": 1.0
+   },
+   {
+    "check": "joint limits",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "masses",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "inertias",
+    "ok": true,
+    "worst": 4.470350123409603e-07
+   },
+   {
+    "check": "body positions",
+    "ok": true,
+    "worst": 2.98198159315254e-07
+   },
+   {
+    "check": "body rotations",
+    "ok": true,
+    "worst": 2.5267349982641446e-07
+   },
+   {
+    "check": "mimic",
+    "ok": true,
+    "worst": 0.0
+   }
+  ],
+  "root on the link": [
+   {
+    "check": "bodies",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "degrees of freedom",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "collision shapes",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "joint types",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "joint limits",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "masses",
+    "ok": true,
+    "worst": 0.0
+   },
+   {
+    "check": "inertias",
+    "ok": true,
+    "worst": 4.470350123409603e-07
+   },
+   {
+    "check": "body positions",
+    "ok": true,
+    "worst": 2.98198159315254e-07
+   },
+   {
+    "check": "body rotations",
+    "ok": true,
+    "worst": 2.5267349982641446e-07
+   },
+   {
+    "check": "mimic",
+    "ok": true,
+    "worst": 0.0
+   }
+  ]
+ },
+ "pitfalls": {
+  "nested_joint": {
+   "joints_parsed": 3,
+   "root_links": [
+    "mount",
+    "base"
+   ],
+   "newton_joints": [
+    "fixed_base",
+    "pitch",
+    "slide",
+    "yaw"
+   ],
+   "newton_dof": 3
+  },
+  "lime_fixed_joints": 19
+ },
+ "run_seconds": 13.6
+}
