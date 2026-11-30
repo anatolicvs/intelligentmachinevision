@@ -29,6 +29,7 @@ def scenario():
         "sigma_odo": 0.10,        # start value of sigma_odo
         "sigma_loop": 0.10,       # start value of sigma_loop
         "drift": 0.05,            # start value of the drift: (drift, -drift) adds to each measured move
+        "drift_slider": (-0.2, 0.2, 0.01),  # smallest value, largest value and step of the drift widget
         "false_edge": (2, 10),    # the two poses that the false loop closure ties together
         "kernel_quantile": 0.95,  # delta^2 is this quantile of chi^2 with 2 degrees of freedom
         "delta_min": 1.5,         # smallest delta of the widget: above it the Huber minimum is unique (tests)
@@ -69,7 +70,10 @@ def odometry_chain(z_odo):
 
 @app.function
 def edge_errors(x, edges, z):
-    """e_ij = z_ij - (x_j - x_i) of every edge, shape (m, 2) (deck 16-graph-slam p21 and p26)."""
+    """e_ij = z_ij - (x_j - x_i) of every edge, shape (m, 2) (deck 16-graph-slam p26; Grisetti et al. 2010, eq. 3).
+
+    Deck p21, g2o and the lecture 16 code use the opposite sign, (x_j - x_i) - z_ij. Then J flips too, and H and b stay.
+    """
     x = np.asarray(x, dtype=float)
     return np.asarray(z, dtype=float) - (x[edges[:, 1]] - x[edges[:, 0]])
 
@@ -187,6 +191,30 @@ def solve_loop(sigma_odo, sigma_loop, drift):
 
 
 @app.function
+def drift_values():
+    """The drift values of the slider, in m: from scenario()["drift_slider"]."""
+    lo, hi, step = scenario()["drift_slider"]
+    return np.round(np.linspace(lo, hi, int(round((hi - lo) / step)) + 1), 2)
+
+
+@app.function
+def rising_drifts(sigma_odo, sigma_loop):
+    """The drift values of the slider at which the optimum lies farther from the truth (RMS) than the odometry."""
+    out = []
+    for drift in drift_values():
+        run = solve_loop(sigma_odo, sigma_loop, drift)
+        if rms_error(run["x_opt"], run["truth"]) > rms_error(run["x0"], run["truth"]):
+            out.append(float(drift))
+    return out
+
+
+@app.function
+def change_verb(before, after):
+    """The verb for the change from before to after: 'falls', 'rises' or 'stays the same'."""
+    return "falls" if after < before else "rises" if after > before else "stays the same"
+
+
+@app.function
 def anchor_information(log10_sigma0):
     """The number in Omega_0 = I / sigma_0^2 of the prior on x_0, for sigma_0 = 10^log10_sigma0 m."""
     return 10.0 ** (-2.0 * log10_sigma0)
@@ -212,38 +240,39 @@ def chi2_quantile_2dof(p):
 
 
 @app.function
-def huber_rho(e, delta):
-    """rho(e) = e^2 for |e| <= delta, else 2 delta |e| - delta^2. e is the whitened error length sqrt(s).
+def huber_rho(r, delta):
+    """rho(r) = r^2 for r <= delta, else 2 delta r - delta^2. r is the whitened error length sqrt(s).
 
-    On s = e^2 this is the g2o form rho(s) = s or 2 delta sqrt(s) - delta^2 (robust_kernel_impl.cpp; Huber 1964).
+    On s = r^2 this is the g2o form rho(s) = s or 2 delta sqrt(s) - delta^2 (robust_kernel_impl.cpp).
+    It is twice the rho of Huber 1964: t^2 / 2 for |t| <= k, else k |t| - k^2 / 2.
     """
-    a = np.abs(np.asarray(e, dtype=float))
+    a = np.abs(np.asarray(r, dtype=float))
     return np.where(a <= delta, a * a, 2.0 * delta * a - delta * delta)
 
 
 @app.function
-def huber_weight(e, delta):
-    """The IRLS weight w = d rho / d s with s = e^2: 1 inside delta, delta / |e| outside."""
-    a = np.abs(np.asarray(e, dtype=float))
+def huber_weight(r, delta):
+    """The IRLS weight w = d rho / d s with s = r^2: 1 inside delta, delta / r outside."""
+    a = np.abs(np.asarray(r, dtype=float))
     return np.where(a <= delta, 1.0, delta / np.maximum(a, delta))
 
 
 @app.function
-def huber_pull(e, delta):
-    """The pull |d rho / d e| = 2 min(|e|, delta) of one edge. It never exceeds 2 delta."""
-    return 2.0 * np.minimum(np.abs(np.asarray(e, dtype=float)), delta)
+def huber_pull(r, delta):
+    """The pull d rho / d r = 2 min(r, delta) of one edge. It never exceeds 2 delta."""
+    return 2.0 * np.minimum(np.abs(np.asarray(r, dtype=float)), delta)
 
 
 @app.function
 def whitened_lengths(x, edges, z, omega):
-    """sqrt(e^T Omega e) of each edge: the length of its error in units of its sigma."""
+    """The whitened error length r_k = sqrt(e_k^T Omega_k e_k) of each edge: the length of e_k in units of its sigma."""
     e = edge_errors(x, edges, z)
     return np.sqrt(np.asarray(omega, dtype=float) * np.sum(e * e, axis=1))
 
 
 @app.function
 def robust_cost(x, edges, z, omega, delta):
-    """The Huber cost sum_k rho(sqrt(e_k^T Omega_k e_k))."""
+    """The Huber cost sum_k rho(r_k)."""
     return float(np.sum(huber_rho(whitened_lengths(x, edges, z, omega), delta)))
 
 
@@ -285,8 +314,8 @@ def false_loop_case(delta, claim):
     return {
         "truth": base["truth"], "x0": base["x0"], "x_clean": base["x_opt"], "x_l2": x_l2, "x_huber": x_h,
         "edges": edges, "z": z, "omega": omega, "pair": (a, b), "weights": w, "rounds": used,
-        "e_false_l2": float(whitened_lengths(x_l2, edges, z, omega)[-1]),
-        "e_false_huber": float(whitened_lengths(x_h, edges, z, omega)[-1]),
+        "r_false_l2": float(whitened_lengths(x_l2, edges, z, omega)[-1]),
+        "r_false_huber": float(whitened_lengths(x_h, edges, z, omega)[-1]),
         "rms_odo": rms_error(base["x0"], base["truth"]), "rms_clean": rms_error(base["x_opt"], base["truth"]),
         "rms_l2": rms_error(x_l2, base["truth"]), "rms_huber": rms_error(x_h, base["truth"]),
     }
@@ -300,6 +329,26 @@ def tex_sci(value, digits=2):
     if abs(mantissa) >= 10.0:
         mantissa, exponent = mantissa / 10.0, exponent + 1
     return rf"{mantissa:.{digits}f} \times 10^{{{exponent}}}"
+
+
+@app.function
+def tex_num(value, digits=3):
+    """value with `digits` significant digits, for LaTeX: a plain decimal from 1e-4 to 1e5, else tex_sci."""
+    a = abs(float(value))
+    if a == 0.0:
+        return "0"
+    if not 1e-4 <= a < 1e5:
+        return tex_sci(value, digits - 1)
+    return f"{value:.{max(digits - 1 - int(math.floor(math.log10(a))), 0)}f}"
+
+
+@app.function
+def pair_digits(a, b, digits=3):
+    """The fewest significant digits, from `digits` to 9, at which tex_num prints a and b differently."""
+    for d in range(digits, 9):
+        if tex_num(a, d) != tex_num(b, d):
+            return d
+    return 9
 
 
 @app.function
@@ -319,7 +368,7 @@ def recall_cards():
          "Headings make e nonlinear, and then the steps repeat."),
         ("How does the Huber kernel limit the damage of a false loop closure?",
          "Beyond delta, rho grows only linearly, so the pull of one edge stays at 2 delta. "
-         "IRLS gives that edge the weight delta / |e|."),
+         "IRLS gives that edge the weight delta / r. Here r = sqrt(e^T Omega e) is the whitened error length."),
         ("What does a step size alpha do on an exact quadratic?",
          "Each step multiplies F - F* by (1 - alpha)^2. alpha = 1 lands at once, alpha = 2 bounces, alpha > 2 diverges."),
     ]
@@ -423,12 +472,12 @@ def test_nonzero_blocks_match_the_assembled_H():
 
 @app.function
 def test_huber_weight_is_the_derivative_of_rho():
-    # w = d rho / d s with s = e^2: central differences in s. The pull d rho / d e stays below 2 delta on a grid.
+    # w = d rho / d s with s = r^2: central differences in s. The pull d rho / d r stays below 2 delta on a grid.
     delta = 1.7
-    for e in (0.2, 1.0, 1.69, 1.71, 3.0, 25.0):
-        s, h = e * e, 1e-6
+    for r in (0.2, 1.0, 1.69, 1.71, 3.0, 25.0):
+        s, h = r * r, 1e-6
         slope = (huber_rho(math.sqrt(s + h), delta) - huber_rho(math.sqrt(s - h), delta)) / (2.0 * h)
-        assert abs(slope - huber_weight(e, delta)) < 1e-6
+        assert abs(slope - huber_weight(r, delta)) < 1e-6
     grid = np.linspace(0.0, 50.0, 50_001)
     pull = np.diff(huber_rho(grid, delta)) / np.diff(grid)
     assert pull.max() <= 2.0 * delta + 1e-9
@@ -471,9 +520,11 @@ def test_the_huber_minimum_is_unique_on_the_widget_range():
 @app.function
 def test_a_small_delta_gives_a_flat_valley_of_minima():
     # Below the widget range two starts end at two different maps with the same Huber cost. The midpoint has
-    # that cost too: the minima form a flat valley, as a convex cost allows.
+    # that cost too: the minima form a flat valley, as a convex cost allows. Edges trade error at no cost
+    # only if they share one sigma, and all edges of section 3 do.
     delta, claim = 0.5, 3.5
     case = false_loop_case(delta, claim)
+    assert np.ptp(case["omega"]) == 0.0
     args = (case["edges"], case["z"], case["omega"], delta)
     xa, _, _ = irls_huber(case["x0"], *args, rounds=5000, tol=1e-12)
     xb, _, _ = irls_huber(case["x_l2"], *args, rounds=5000, tol=1e-12)
@@ -489,6 +540,82 @@ def test_chi2_quantile_by_monte_carlo():
     # errors, so a correct quantile fails with a probability below 1e-15.
     s = np.sum(np.random.default_rng(5).normal(size=(400_000, 2)) ** 2, axis=1)
     assert abs(float(np.mean(s > chi2_quantile_2dof(0.95))) - 0.05) < 0.003
+
+
+@app.function
+def test_rms_error_against_a_hand_computed_value():
+    # Distances 0, 5 and 0 m: the RMS is sqrt(25 / 3) m. The mean distance, 5 / 3 m, is a different number.
+    x = np.array([[0.0, 0.0], [3.0, 4.0], [1.0, 1.0]])
+    truth = np.array([[0.0, 0.0], [0.0, 0.0], [1.0, 1.0]])
+    assert abs(rms_error(x, truth) - math.sqrt(25.0 / 3.0)) < 1e-12
+
+
+@app.function
+def test_anchor_information_is_one_over_sigma0_squared():
+    # The information matrix is the inverse of the covariance sigma_0^2 I. Check it on the slider range of lg.
+    for lg in np.round(np.linspace(-2.0, 2.0, 41), 1):
+        inverse = np.linalg.inv((10.0 ** lg) ** 2 * np.eye(2))
+        assert np.allclose(anchor_information(lg) * np.eye(2), inverse, rtol=1e-12, atol=0.0)
+
+
+@app.function
+def test_the_rms_sentence_of_section_1_follows_the_numbers():
+    # Section 1 prints the RMS of the odometry chain and of the optimum, the verb between them and the drifts at
+    # which the RMS rises. Sweep the drift slider at four sigma pairs, three of them corners of the widget.
+    # The reference maps come from a cumulative sum and from np.linalg.lstsq, as in the tests above.
+    def parse(text):
+        if r"\times" in text:
+            mantissa, exponent = text.split(r" \times 10^{")
+            return float(mantissa) * 10.0 ** int(exponent.rstrip("}"))
+        return float(text)
+
+    def printed_well(value, digits):
+        # tex_num rounds to `digits` significant digits: the error stays within half a unit of the last digit.
+        unit = 10.0 ** (math.floor(math.log10(abs(value))) - digits + 1)
+        return abs(parse(tex_num(value, digits)) - value) <= 0.5 * unit * (1.0 + 1e-9)
+
+    for sigma_odo, sigma_loop in ((0.1, 0.1), (0.02, 0.01), (1.0, 2.0), (0.02, 2.0)):
+        rising = []
+        for drift in drift_values():
+            g = loop_graph(drift)
+            n = g["n_odo"]
+            sigmas = np.r_[np.full(n, sigma_odo), sigma_loop]
+            A = np.zeros((n + 1, n))          # one row per edge; the columns hold x_1 ... x_N
+            for k, (i, j) in enumerate(g["edges"]):
+                if j > 0:
+                    A[k, j - 1] += 1.0 / sigmas[k]
+                if i > 0:
+                    A[k, i - 1] -= 1.0 / sigmas[k]
+            x_ls = np.vstack([np.zeros((1, 2)), np.linalg.lstsq(A, g["z"] / sigmas[:, None], rcond=None)[0]])
+            x_chain = np.vstack([np.zeros((1, 2)), np.cumsum(g["z"][:n], axis=0)])
+            ref0, ref1 = (math.sqrt(float(np.mean(np.sum((x - g["truth"]) ** 2, axis=1)))) for x in (x_chain, x_ls))
+            run = solve_loop(sigma_odo, sigma_loop, drift)
+            r0, r1 = rms_error(run["x0"], run["truth"]), rms_error(run["x_opt"], run["truth"])
+            assert abs(r0 - ref0) < 1e-12 and abs(r1 - ref1) < 1e-9
+            assert change_verb(r0, r1) == ("rises" if ref1 > ref0 else "falls")
+            for a, b in ((r0, r1), (run["F0"], run["F_opt"])):
+                d = pair_digits(a, b)
+                assert tex_num(a, d) != tex_num(b, d) and printed_well(a, d) and printed_well(b, d)
+                assert d == 3 or tex_num(a, d - 1) == tex_num(b, d - 1)     # no more digits than needed
+            assert run["F_opt"] < run["F0"]      # so the caption can always say that the cost falls
+            if ref1 > ref0:
+                rising.append(float(drift))
+        assert rising_drifts(sigma_odo, sigma_loop) == rising
+    assert rising_drifts(scenario()["sigma_odo"], scenario()["sigma_loop"])    # the start values show a rise
+
+
+@app.function
+def test_only_a_claim_near_the_truth_beats_the_clean_map():
+    # Section 3 says: a map with the extra edge beats the clean map only if the claim lies near the true distance.
+    # Sweep the claim slider at both ends of the delta slider. "Near" means within 0.5 m, 5 sigma of the edge.
+    side = scenario()["side"]
+    for delta in (scenario()["delta_min"], 12.0):
+        for claim in np.round(np.linspace(0.0, 6.0, 61), 1):
+            case = false_loop_case(delta, claim)
+            if min(case["rms_l2"], case["rms_huber"]) < case["rms_clean"]:
+                assert abs(claim - side) <= 0.5
+        exact = false_loop_case(delta, side)
+        assert max(exact["rms_l2"], exact["rms_huber"]) < exact["rms_clean"]
 
 
 @app.cell
@@ -522,9 +649,9 @@ def _(mo):
 
     | Formula | Source |
     |---|---|
-    | $e_{ij}$ and $F(x)$ | Deck `16-graph-slam` of the Freiburg course (private copy), pages 21 and 26; Grisetti et al. 2010, "A Tutorial on Graph-Based SLAM" |
-    | $H\,\Delta x = -b$ and the anchor | Deck `16-graph-slam`, page 27; Grisetti et al. 2010 |
-    | $\rho_{\text{Huber}}$ | Huber 1964, "Robust Estimation of a Location Parameter"; g2o `robust_kernel_impl.cpp` |
+    | $e_{ij}$ and $F(x)$ | Grisetti et al. 2010, "A Tutorial on Graph-Based SLAM", eq. 3 and 4. Deck `16-graph-slam` of the Freiburg course (private copy): page 26 for $e_{ij}$, page 21 for $F$ |
+    | $H\,\Delta x = -b$ and the fixed $x_0$ | Grisetti et al. 2010, eq. 15 and Algorithm 1. Deck `16-graph-slam`, page 27, lists the Gauss-Newton steps |
+    | $\rho_{\text{Huber}}$ | g2o `robust_kernel_impl.cpp`. This form is twice the $\rho$ of Huber 1964, "Robust Estimation of a Location Parameter" |
     | Shares of a loop, step size, gauge | Our derivations below; a test checks each one |
 
     Notation: $x_i$ is the position of pose $i$ in the plane, in m. $z_{ij}$ is the measured move from pose $i$ to pose $j$.
@@ -545,8 +672,10 @@ def _(mo):
     The information matrix $\Omega_{{ij}} = I/\sigma_{{ij}}^2$ weights each edge: a precise edge counts more.
 
     The robot drives {_n} moves around a square with sides of {_sc["side"]:.0f} m. A drift adds the same error to each measured move.
+    Each measurement also gets Gaussian noise with a standard deviation of {_sc["noise"]:.2f} m per axis.
     At the end the robot recognizes the start, so one loop closure ties $x_{{{_n}}}$ to $x_0$.
     The solver fixes $x_0$ and moves all other poses to the minimum of $F$.
+    $\sigma_{{\text{{odo}}}}$ and $\sigma_{{\text{{loop}}}}$ are the sigmas that the solver assumes. They set the weights and leave the data unchanged.
 
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -560,21 +689,22 @@ def _(TangleLatex, UNCERTAINTY, mo):
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
-                r"z_{k,k+1} &= \text{true move} + (\note{dr}{\tangle{drift}},\ -\tangle{drift}) + \text{noise} \\"
+                r"z_{k,k+1} &= \text{true move} + \note{dr}{\tangle{drift}} \cdot (1,\ -1) + \text{noise} \\"
                 r"e_{ij} &= z_{ij} - (x_j - x_i) \\"
                 r"F(x) &= \textstyle\sum e_{ij}^\top\, \Omega_{ij}\, e_{ij}, \quad \Omega_{ij} = I/\sigma_{ij}^2 \\"
                 r"\sigma_{\text{odo}} &= \note{so}{\tangle{so}}\ \text{m}, \quad \sigma_{\text{loop}} = \note{sl}{\tangle{sl}}\ \text{m}"
                 r"\end{aligned}"
             ),
             parameters={
-                "drift": {"value": _sc["drift"], "min_value": -0.2, "max_value": 0.2, "step": 0.01, "digits": 2, "color": UNCERTAINTY},
+                "drift": {"value": _sc["drift"], "min_value": _sc["drift_slider"][0], "max_value": _sc["drift_slider"][1],
+                          "step": _sc["drift_slider"][2], "digits": 2, "color": UNCERTAINTY},
                 "so": {"value": _sc["sigma_odo"], "min_value": 0.02, "max_value": 1.0, "step": 0.01, "digits": 2, "color": UNCERTAINTY},
                 "sl": {"value": _sc["sigma_loop"], "min_value": 0.01, "max_value": 2.0, "step": 0.01, "digits": 2, "color": UNCERTAINTY},
             },
             notes={
                 "dr": {"text": "drift added to each move", "side": "top"},
-                "so": {"text": "odometry noise per move", "side": "bottom"},
-                "sl": {"text": "loop closure noise", "side": "bottom"},
+                "so": {"text": "assumed sigma of each move: sets its weight", "side": "bottom"},
+                "sl": {"text": "assumed sigma of the loop closure", "side": "bottom"},
             },
             theme="light",
         )
@@ -592,6 +722,7 @@ def _(ObservablePlot, mo, springs):
     _mid = 0.5 * (_all.min(axis=0) + _all.max(axis=0))
     _half = 0.5 * float(np.max(_all.max(axis=0) - _all.min(axis=0))) + 0.6
     _end, _seen = loop_run["x0"][-1], loop_run["x0"][0] + loop_run["z"][-1]
+    _dF = pair_digits(loop_run["F0"], loop_run["F_opt"])
     map_plot = ObservablePlot(
         """
         Plot.plot({
@@ -651,8 +782,8 @@ def _(ObservablePlot, mo, springs):
             mo.md(
                 rf"""
                 Teal: the odometry chain, the start guess. Orange dashed: its gap to the loop closure, $|d| = {np.linalg.norm(loop_run["gap"]):.3f}$ m.
-                Blue: the optimum. Gray: the true path. The dashed gray line is the optimum before your last drag.
-                Right: the error $|e_{{ij}}|$ of each edge at the optimum. The cost falls from $F = {loop_run["F0"]:.2f}$ to $F^* = {loop_run["F_opt"]:.3f}$.
+                Blue: the optimum. Gray: the true path. While you drag, the dashed gray line shows the optimum from before the drag.
+                Right: the error $|e_{{ij}}|$ of each edge at the optimum. The cost falls from $F = {tex_num(loop_run["F0"], _dF)}$ to $F^* = {tex_num(loop_run["F_opt"], _dF)}$.
                 """
             ),
         ],
@@ -664,6 +795,18 @@ def _(ObservablePlot, mo, springs):
 @app.cell(hide_code=True)
 def _(loop_run, mo):
     _sh = loop_run["shares"]
+    _dF = pair_digits(loop_run["F0"], loop_run["F_opt"])
+    _r0 = rms_error(loop_run["x0"], loop_run["truth"])
+    _r1 = rms_error(loop_run["x_opt"], loop_run["truth"])
+    _dr = pair_digits(_r0, _r1)
+    _rise, _count = rising_drifts(loop_run["sigmas"][0], loop_run["sigmas"][-1]), len(drift_values())
+    if _r1 > _r0:
+        _why = ("Here the drift and the noise partly cancel along the chain, so most odometry poses lie close to the truth. "
+                "Closing the gap moves them away from the truth.")
+    elif _rise:
+        _why = f"At these sigmas the error rises for {len(_rise)} of the {_count} drift values of the slider, for example {_rise[0]:.2f}."
+    else:
+        _why = f"At these sigmas the error falls for all {_count} drift values of the slider."
     mo.md(rf"""
     **Analogy.** Picture the edges as springs in a closed ring. Pull the ring open by the gap, and every spring stretches.
     A soft spring, one with a large $\sigma$, stretches most. The deck uses masses and springs too (page 8).
@@ -674,10 +817,11 @@ def _(loop_run, mo):
     2. Double the drift. What happens to $F^*$, and to the shares?
     3. Drag $\sigma_{{\text{{loop}}}}$ to its largest value. Does the blue path still close?
 
-    **Observe.** The loop closure keeps {100 * _sh[-1]:.1f} % of the gap. Each odometry edge keeps {100 * _sh[0]:.1f} %.
+    **Observe.** The loop closure keeps ${tex_num(100 * _sh[-1])}$ % of the gap. Each odometry edge keeps ${tex_num(100 * _sh[0])}$ %.
     These shares equal $\sigma_k^2 / \sum \sigma^2$, so the drift cannot change them.
-    The minimum cost is $F^* = |d|^2 / \sum \sigma^2 = {loop_min_cost(loop_run["gap"], loop_run["sigmas"]):.3f}$, the same value as the solver gives.
-    The map error against the truth falls from {rms_error(loop_run["x0"], loop_run["truth"]):.3f} m for the odometry to {rms_error(loop_run["x_opt"], loop_run["truth"]):.3f} m for the optimum.
+    The minimum cost is $F^* = |d|^2 / \sum \sigma^2 = {tex_num(loop_min_cost(loop_run["gap"], loop_run["sigmas"]), _dF)}$, the same value as the solver gives.
+    The map error against the truth (RMS) {change_verb(_r0, _r1)}: ${tex_num(_r0, _dr)}$ m for the odometry, ${tex_num(_r1, _dr)}$ m for the optimum.
+    The optimum fits the measurements best, but $F$ does not measure the distance to the truth. {_why}
     """)
     return
 
@@ -690,10 +834,11 @@ def _(mo):
     Linearize each error at the current poses: $e_{ij}(x + \Delta x) \approx e_{ij} + J_{ij}\,\Delta x$. The cost becomes a bowl in $\Delta x$.
     Its bottom solves $H\,\Delta x = -b$ with $H = \sum J^\top \Omega J$ and $b = \sum J^\top \Omega\, e$.
     Here $J_i = I$ and $J_j = -I$ do not depend on $x$, so the bowl is exact. One full step lands on the minimum.
+    Deck page 21 and the lecture 16 code write $e_{ij} = (x_j - x_i) - z_{ij}$. Then $J_i = -I$ and $J_j = I$, and $H$ and $b$ stay the same.
 
     No edge knows where the whole map lies. A common shift of all poses changes no error, so $H$ alone is singular.
-    A prior $\Omega_0 = I/\sigma_0^2$ on $x_0$ anchors the map. Section 1 fixed $x_0$ outright: that is the limit $\sigma_0 \to 0$.
-    The prior holds $x_0$ at the origin, where it starts, so it adds nothing to $b$.
+    A prior $\Omega_0 = I/\sigma_0^2$ on $x_0$ anchors the map. It adds $\Omega_0$ to $H_{00}$, the block of $x_0$, and $\Omega_0\, x_0$ to $b_0$.
+    Here $x_0$ starts at the origin, so the prior adds nothing to $b$. Section 1 fixed $x_0$ outright: that is the limit $\sigma_0 \to 0$.
     """)
     return
 
@@ -705,17 +850,18 @@ def _(TangleLatex, UNCERTAINTY, WEIGHT, mo):
             latex=(
                 r"\begin{aligned}"
                 r"\sigma_0 &= 10^{\note{s0}{\tangle{lg}}}\ \text{m}, \quad \Omega_0 = I/\sigma_0^2 \\"
-                r"H &= \textstyle\sum J^\top \Omega\, J + \Omega_0, \quad b = \textstyle\sum J^\top \Omega\, e \\"
+                r"H &= \textstyle\sum J^\top \Omega\, J, \quad b = \textstyle\sum J^\top \Omega\, e \\"
+                r"H_{00} &\mathrel{+}= \Omega_0, \quad b_0 \mathrel{+}= \Omega_0\, x_0 \\"
                 r"H\,\Delta x &= -b \\"
                 r"x &\leftarrow x + \note{al}{\tangle{alpha}} \cdot \Delta x"
                 r"\end{aligned}"
             ),
             parameters={
                 "lg": {"value": 0.0, "min_value": -2.0, "max_value": 2.0, "step": 0.1, "digits": 1, "color": UNCERTAINTY},
-                "alpha": {"value": 1.0, "min_value": 0.05, "max_value": 2.5, "step": 0.05, "digits": 2, "color": WEIGHT},
+                "alpha": {"value": 0.5, "min_value": 0.05, "max_value": 2.5, "step": 0.05, "digits": 2, "color": WEIGHT},
             },
             notes={
-                "s0": {"text": "anchor noise, power of ten", "side": "top"},
+                "s0": {"text": "exponent of the prior sigma on $x_0$", "side": "top"},
                 "al": {"text": r"step size along $\Delta x$", "side": "bottom"},
             },
             theme="light",
@@ -764,7 +910,7 @@ def _(ObservablePlot, loop_run, mo, steps):
             width, height, marginLeft: 55, marginBottom: 40,
             color: { domain: ["two smallest", "the others"], range: ["#b45b1b", "#6f5cbd"], legend: true },
             x: { label: "eigenvalue number" },
-            y: { type: "log", grid: true, label: "eigenvalue of H", ticks: 6, tickFormat: "~g" },
+            y: { type: "log", nice: true, grid: true, label: "eigenvalue of H", ticks: 6, tickFormat: "~g" },
             marks: [
                 Plot.dot(before, { x: "k", y: "lam", stroke: "#888888", r: 4 }),
                 Plot.dot(rows, { x: "k", y: "lam", fill: "kind", r: 3 }),
@@ -783,7 +929,7 @@ def _(ObservablePlot, loop_run, mo, steps):
         Plot.plot({
             width, height, marginLeft: 55, marginBottom: 40,
             x: { label: "step k", ticks: 8 },
-            y: { type: "log", grid: true, label: "cost F", ticks: 6, tickFormat: "~g" },
+            y: { type: "log", grid: true, label: "cost F", ticks: 6, tickFormat: "~g", insetBottom: 8 },
             marks: [
                 Plot.ruleY([fstar], { stroke: "#444444", strokeWidth: 1.5 }),
                 Plot.line(before, { x: "k", y: "F", stroke: "#888888", strokeDasharray: "4,4" }),
@@ -806,10 +952,11 @@ def _(ObservablePlot, loop_run, mo, steps):
             mo.hstack([h_plot, eig_plot, cost_plot], justify="start", gap=0.5),
             mo.md(
                 rf"""
-                Left: the nonzero blocks of $H$, {nonzero_blocks(_n, loop_run["edges"])} of {_n * _n}. A darker cell holds a larger number.
+                Left: the nonzero blocks of $H$, {nonzero_blocks(_n, loop_run["edges"])} of {_n * _n}. A darker cell holds a larger absolute value.
                 The odometry edges fill the band, and the loop closure fills the two corner cells.
                 Middle: the eigenvalues of $H$; orange marks the two smallest. Right: the cost after each step, in magenta like $\alpha$.
-                The gray line is $F^* = {loop_run["F_opt"]:.3f}$. Gray rings and the dashed gray line show the state before your last drag.
+                The gray line is $F^* = {tex_num(loop_run["F_opt"], pair_digits(loop_run["F0"], loop_run["F_opt"]))}$.
+                While you drag, gray rings and the dashed gray line show the state from before the drag.
                 """
             ),
         ],
@@ -857,10 +1004,11 @@ def _(mo):
 
     Place recognition sometimes matches two places that only look alike. A false loop closure is a spring on the wrong hook.
     With squared errors its pull grows with its stretch, so one false edge bends the whole map.
-    A robust kernel $\rho$ replaces the square of the whitened error $e = \sqrt{{e_{{ij}}^\top \Omega_{{ij}}\, e_{{ij}}}}$.
-    Huber keeps $e^2$ up to $\delta$ and grows only linearly beyond. So the pull of one edge never exceeds $2\delta$.
+    A robust kernel $\rho$ acts on the whitened error length $r_k = \sqrt{{e_k^\top \Omega_k\, e_k}}$ of edge $k$.
+    It is the length of $e_k$ in units of its $\sigma$. Least squares adds up $r_k^2$.
+    Huber keeps $r_k^2$ up to $\delta$ and grows only linearly beyond. So the pull of one edge never exceeds $2\delta$.
 
-    Iteratively reweighted least squares (IRLS) finds the minimum. Each round gives edge $k$ the weight $w_k = \min(1,\ \delta/e_k)$.
+    Iteratively reweighted least squares (IRLS) finds the minimum. Each round gives edge $k$ the weight $w_k = \min(1,\ \delta/r_k)$.
     Then it solves $H\,\Delta x = -b$ with $w_k\,\Omega_k$ in place of $\Omega_k$, and repeats.
     The start value $\delta = {math.sqrt(_c):.2f}$ comes from $\delta^2 = {_c:.2f}$, the {100 * _sc["kernel_quantile"]:.0f} % quantile of $\chi^2$ with 2 degrees of freedom.
 
@@ -878,7 +1026,7 @@ def _(DATA, MODEL, TangleLatex, mo):
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
-                r"\rho_{\text{Huber}}(e) &= \begin{cases} e^2 & |e| \le \delta \\ 2\,\delta\,|e| - \delta^2 & |e| > \delta \end{cases} \\"
+                r"\rho_{\text{Huber}}(r) &= \begin{cases} r^2 & r \le \delta \\ 2\,\delta\, r - \delta^2 & r > \delta \end{cases} \\"
                 r"\delta &= \note{dl}{\tangle{delta}}, \qquad z_f = \note{zf}{\tangle{zf}}\ \text{m}"
                 r"\end{aligned}"
             ),
@@ -940,33 +1088,38 @@ def _(ObservablePlot, mo, robust):
         width=600,
         height=330,
     )
-    _top = max(1.15 * max(case["e_false_l2"], case["e_false_huber"]), 3.0 * _v["delta"])
+    _top = max(1.15 * max(case["r_false_l2"], case["r_false_huber"]), 3.0 * _v["delta"])
     _grid = np.linspace(0.0, _top, 241)
+    # Labels: L2 above its dot, Huber below its dot, so they stay apart when the two dots meet.
+    # A dot in the left half gets its label on its right side, and the other way round: the labels stay in the frame.
+    _pts = []
+    for _name, _r, _pull, _dy in (("false edge, L2", case["r_false_l2"], 2.0 * case["r_false_l2"], -10),
+                                  ("false edge, Huber", case["r_false_huber"], float(huber_pull(case["r_false_huber"], _v["delta"])), 10)):
+        _left = _r < 0.5 * _top
+        _pts.append({"x": float(_r), "y": float(_pull), "text": _name, "anchor": "start" if _left else "end",
+                     "dx": 9 if _left else -9, "dy": _dy})
     pull_plot = ObservablePlot(
         """
         Plot.plot({
             width, height, marginLeft: 50, marginBottom: 40,
-            x: { domain: [0, top], label: "whitened error e" },
-            y: { grid: true, label: "pull of one edge" },
+            x: { domain: [0, top], label: "whitened error length r" },
+            y: { grid: true, label: "pull of one edge", insetBottom: 18 },
             marks: [
                 Plot.ruleX([delta], { stroke: "#6f5cbd", strokeDasharray: "4,4" }),
-                Plot.line(l2, { x: "e", y: "p", stroke: "#444444", strokeWidth: 1.5 }),
-                Plot.line(hub, { x: "e", y: "p", stroke: "#6f5cbd", strokeWidth: 2.5 }),
-                Plot.dot(pts, { x: "e", y: "p", fill: "#147a68", r: 5 }),
-                Plot.text(pts.slice(0, 1), { x: "e", y: "p", text: "text", dy: -14, fill: "#147a68", fontSize: 12, stroke: "white", strokeWidth: 4, paintOrder: "stroke" }),
-                Plot.text(pts.slice(1), { x: "e", y: "p", text: "text", dy: 16, fill: "#147a68", fontSize: 12, stroke: "white", strokeWidth: 4, paintOrder: "stroke" }),
+                Plot.line(l2, { x: "x", y: "y", stroke: "#444444", strokeWidth: 1.5 }),
+                Plot.line(hub, { x: "x", y: "y", stroke: "#6f5cbd", strokeWidth: 2.5 }),
+                Plot.dot(pts, { x: "x", y: "y", fill: "#147a68", r: 5 }),
+                ...pts.map((q) => Plot.text([q], { x: "x", y: "y", text: "text", textAnchor: q.anchor, dx: q.dx, dy: q.dy,
+                    fill: "#147a68", fontSize: 12, stroke: "white", strokeWidth: 4, paintOrder: "stroke" })),
             ],
         })
         """,
         variables={
             "top": float(_top),
             "delta": float(_v["delta"]),
-            "l2": [{"e": float(e), "p": float(2.0 * e)} for e in _grid],
-            "hub": [{"e": float(e), "p": float(huber_pull(e, _v["delta"]))} for e in _grid],
-            "pts": [   # labels: L2 above its dot, Huber below its dot, so they stay apart when the two dots meet
-                {"e": case["e_false_l2"], "p": 2.0 * case["e_false_l2"], "text": "false edge, L2"},
-                {"e": case["e_false_huber"], "p": float(huber_pull(case["e_false_huber"], _v["delta"])), "text": "false edge, Huber"},
-            ],
+            "l2": [{"x": float(r), "y": float(2.0 * r)} for r in _grid],
+            "hub": [{"x": float(r), "y": float(huber_pull(r, _v["delta"]))} for r in _grid],
+            "pts": _pts,
         },
         width=340,
         height=330,
@@ -978,8 +1131,8 @@ def _(ObservablePlot, mo, robust):
             mo.md(
                 rf"""
                 Left: the map of L2 and the map of Huber. Gray: the true path. Blue: the estimate. Teal dashed: the false loop closure.
-                Dashed gray: the estimate before your last drag. Right: the pull of one edge against its whitened error $e$.
-                Gray: L2, $2e$. Purple: Huber, $2\min(e, \delta)$, with $\delta = {_v["delta"]:.2f}$ dashed. Teal dots: the false edge.
+                While you drag, dashed gray shows the estimate from before the drag. Right: the pull of one edge against its whitened error length $r$.
+                Gray: L2, $2r$. Purple: Huber, $2\min(r, \delta)$, with $\delta = {_v["delta"]:.2f}$ dashed. Teal dots: the false edge.
                 """
             ),
         ],
@@ -990,7 +1143,14 @@ def _(ObservablePlot, mo, robust):
 
 @app.cell(hide_code=True)
 def _(case, mo, robust):
-    _d = robust.values["delta"]
+    _d, _zf, _side = robust.values["delta"], robust.values["zf"], scenario()["side"]
+    _dr = max(pair_digits(case["rms_clean"], case["rms_l2"]), pair_digits(case["rms_clean"], case["rms_huber"]))
+    _better = [name for name, key in (("L2", "rms_l2"), ("Huber", "rms_huber")) if case[key] < case["rms_clean"]]
+    _near = ""
+    if _better:
+        _maps = "Both maps now beat" if len(_better) == 2 else f"The {_better[0]} map now beats"
+        _near = (f"{_maps} the clean map. The claim of {_zf:.1f} m lies near the true {_side:.1f} m. "
+                 "So the extra edge adds information, as a true loop closure does.")
     mo.md(rf"""
     **Analogy.** A jury hears many witnesses, and one story disagrees with all the others.
     A Huber jury still listens to that witness, but it caps how far one witness can move the verdict.
@@ -1001,12 +1161,12 @@ def _(case, mo, robust):
     2. Drag $\delta$ to its largest value. Which kernel does Huber become?
     3. Drag $\delta$ to its smallest value. Does the Huber map reach the error of the clean map?
 
-    **Observe.** The map error against the truth (RMS) is {case["rms_odo"]:.3f} m for the odometry.
-    The clean map, the optimum without the false edge, has {case["rms_clean"]:.3f} m.
-    With the false loop closure, L2 gives {case["rms_l2"]:.3f} m and Huber gives {case["rms_huber"]:.3f} m.
-    Under Huber the false edge stretches to $e = {case["e_false_huber"]:.1f}$ and gets the weight $w = {float(case["weights"][-1]):.3f}$.
-    Its pull is ${float(huber_pull(case["e_false_huber"], _d)):.2f}$ under Huber. Under L2 the same edge pulls with ${2.0 * case["e_false_l2"]:.2f}$.
-    The smallest weight of a true edge is {float(np.min(case["weights"][:-1])):.3f}. IRLS needed {case["rounds"]} rounds.
+    **Observe.** The map error against the truth (RMS) is ${tex_num(case["rms_odo"], _dr)}$ m for the odometry.
+    The clean map, the optimum without the false edge, has ${tex_num(case["rms_clean"], _dr)}$ m.
+    With the false loop closure, L2 gives ${tex_num(case["rms_l2"], _dr)}$ m and Huber gives ${tex_num(case["rms_huber"], _dr)}$ m.
+    Under Huber the false edge stretches to $r = {case["r_false_huber"]:.1f}$ and gets the weight $w = {float(case["weights"][-1]):.3f}$.
+    Its pull is ${float(huber_pull(case["r_false_huber"], _d)):.2f}$ under Huber. Under L2 the same edge pulls with ${2.0 * case["r_false_l2"]:.2f}$.
+    The smallest weight of a true edge is {float(np.min(case["weights"][:-1])):.3f}. IRLS needed {case["rounds"]} rounds. {_near}
     """)
     return
 
@@ -1031,9 +1191,15 @@ def _(mo):
             $$e_{\text{loop}} - \sum_k e_{k,k+1} = z_{\text{loop}} - \sum_k z_{k,k+1} = d.$$
 
             For one loop this rule is the only link between the errors. Any errors that obey it belong to some poses.
-            Minimize $\sum_k e_k^\top e_k / \sigma_k^2$ under the rule with a Lagrange multiplier $\lambda$: $e_k = s_k\, \sigma_k^2\, \lambda$.
-            Here $s_k = +1$ for the loop closure and $s_k = -1$ for an odometry edge. The rule gives $\lambda = d / \sum \sigma^2$.
-            So $|e_k| = \sigma_k^2\, |d| / \sum \sigma^2$, and $F^* = |d|^2 / \sum \sigma^2$.
+            Write the rule as $\sum_k \epsilon_k\, e_k = d$, with $\epsilon_k = +1$ for the loop closure and $\epsilon_k = -1$ for an odometry edge.
+            Minimize $F = \sum_k e_k^\top e_k / \sigma_k^2$ under the rule. Add the rule with the Lagrange multiplier $2\lambda$:
+
+            $$L = \sum_k \frac{e_k^\top e_k}{\sigma_k^2} - 2\lambda^\top \Big(\sum_k \epsilon_k\, e_k - d\Big).$$
+
+            Set $\partial L / \partial e_k = 2\, e_k / \sigma_k^2 - 2\, \epsilon_k\, \lambda$ to zero: $e_k = \epsilon_k\, \sigma_k^2\, \lambda$.
+            Put this into the rule. With $\epsilon_k^2 = 1$ it gives $\lambda \sum \sigma^2 = d$, so $\lambda = d / \sum \sigma^2$.
+            A multiplier without the factor 2 comes out twice as large and gives the same $e_k$.
+            So $|e_k| = \sigma_k^2\, |d| / \sum \sigma^2$, and $F^* = \sum_k \sigma_k^2\, |\lambda|^2 = |d|^2 / \sum \sigma^2$.
             The test `test_loop_shares_match_a_direct_solve` compares this with the solver.
             """),
             "Derivation: the step size": mo.md(r"""
@@ -1054,24 +1220,25 @@ def _(mo):
             Tests: `test_a_common_shift_is_a_null_direction_of_H`, `test_the_prior_anchor_gives_the_same_map` and `test_nonzero_blocks_match_the_assembled_H`.
             """),
             "Derivation: Huber weights and IRLS": mo.md(r"""
-            Write $s = e^\top \Omega\, e$ for the squared whitened error of one edge.
+            Write $s_k = r_k^2 = e_k^\top \Omega_k\, e_k$ for the squared whitened error of edge $k$.
             The g2o form of Huber is $\rho(s) = s$ for $s \le \delta^2$, and $\rho(s) = 2\delta\sqrt{s} - \delta^2$ beyond.
-            Its slope is $w = \rho'(s) = \min(1,\ \delta/\sqrt{s})$. The chain rule gives
+            Its slope is $w = \rho'(s) = \min(1,\ \delta/\sqrt{s}) = \min(1,\ \delta/r)$. The chain rule gives
 
             $$\nabla_x \sum_k \rho(s_k) = \sum_k w_k\, \nabla_x s_k = 2 \sum_k J_k^\top (w_k\, \Omega_k)\, e_k.$$
 
             With the weights frozen, this is the gradient of a weighted least-squares cost. IRLS solves that problem, updates the weights and repeats.
-            The pull $d\rho / d\sqrt{s} = 2\min(\sqrt{s}, \delta)$ never exceeds $2\delta$.
+            The pull $d\rho / dr = 2\min(r, \delta)$ never exceeds $2\delta$.
             Tests: `test_huber_weight_is_the_derivative_of_rho` and `test_irls_stops_at_a_stationary_point_of_the_huber_cost`.
 
-            The Huber cost is convex, but not always strictly convex. Beyond $\delta$ it grows like the length $|e|$.
-            Two edges beyond $\delta$ with parallel errors can then trade error at no cost, as in $|a| + |b| = |a + b|$.
+            The Huber cost is convex, but not always strictly convex. Beyond $\delta$ it grows linearly in $r$.
+            Take two edges beyond $\delta$ with parallel errors and the same $\sigma$.
+            They can trade error at no cost, as in $|a| + |b| = |a + b|$. All edges of section 3 share one $\sigma$.
             So a small $\delta$ can turn the minimum into a flat valley, and IRLS stops somewhere in it.
             The test `test_a_small_delta_gives_a_flat_valley_of_minima` shows this below the range of the widget.
             Inside the range all true edges stay within $\delta$, and the minimum is one point: `test_the_huber_minimum_is_unique_on_the_widget_range`.
             """),
             "Derivation: the start value of delta": mo.md(r"""
-            If the model of an edge is right, $s = e^\top \Omega\, e$ follows $\chi^2$ with 2 degrees of freedom. Its tail is $P(s > c) = \exp(-c/2)$.
+            If the model of an edge is right, $s = r^2 = e^\top \Omega\, e$ follows $\chi^2$ with 2 degrees of freedom. Its tail is $P(s > c) = \exp(-c/2)$.
             Solve $\exp(-c/2) = 1 - p$ for the $p$-quantile: $c = -2 \ln(1 - p)$.
             The test `test_chi2_quantile_by_monte_carlo` checks it with seeded random draws.
             """),
@@ -1091,18 +1258,19 @@ def _(mo):
             ## 4. Teach back
 
             **Teach back.** A robot closes a loop of {_n} odometry edges, each with $\sigma_{{\text{{odo}}}} = {_so:.2f}$ m.
-            Its loop closure is twice as precise: $\sigma_{{\text{{loop}}}} = {_sl:.2f}$ m.
-            Which share of the gap does the loop closure keep, and why? Answer aloud before you open the answer.
+            Its loop closure has $\sigma_{{\text{{loop}}}} = {_sl:.2f}$ m, so it carries {(_so / _sl) ** 2:.0f} times the information of an odometry edge.
+            Which share of the gap does the loop closure keep? Why does the most trusted edge keep the smallest share?
+            Answer aloud before you open the answer.
             """),
             mo.accordion({"Answer": mo.md(
                 rf"The loop closure keeps $\sigma_{{\text{{loop}}}}^2 / \sum \sigma^2 = {_sl:.2f}^2 / ({_sl:.2f}^2 + {_n} \cdot {_so:.2f}^2)$, "
-                rf"that is {100 * _shares[-1]:.1f} % of the gap. Each odometry edge keeps {100 * _shares[0]:.1f} %. "
+                rf"that is ${tex_num(100 * _shares[-1])}$ % of the gap. Each odometry edge keeps ${tex_num(100 * _shares[0])}$ %. "
                 r"The edges act like springs in series. Each spring stretches in proportion to its variance $\sigma^2$, "
                 r"so the stiff loop closure gives way least."
             )}),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 1 and the derivation "who absorbs the gap".
-            Then work through Task 2 and Task 4 of lecture 16 in `mobile_robotics/lecture16_graph_slam/README.md`.
+            Then work through Task 1 and Task 2 of [lecture 16](../../mobile_robotics/lecture16_graph_slam/README.md).
             In deck `16-graph-slam` of the Freiburg course (private copy), page 8 shows the springs. Pages 21 to 26 show the error.
             """),
         ]

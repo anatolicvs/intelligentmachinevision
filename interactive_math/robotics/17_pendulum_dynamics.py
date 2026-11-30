@@ -140,9 +140,35 @@ def top_energy(m, l, g):
 def kick_to_reach_the_top(l, g):
     """Smallest start speed at the bottom that reaches the top without damping.
 
-    1/2 m l^2 w^2 = 2 m g l gives w = 2 sqrt(g/l).
+    1/2 m l^2 w^2 = 2 m g l gives w = 2 sqrt(g/l). A kick must be above this value to pass the top.
     """
     return 2.0 * math.sqrt(g / l)
+
+
+@app.function
+def damped_kick_to_reach_the_top(l, b, g, n=400):
+    """Smallest kick at the bottom that carries the bob over the top, with damping b and no motor (rad/s).
+
+    This kick starts a motion that creeps toward the top and reaches it only as t -> infinity. Follow it backward in time.
+    With phi = pi - theta and z = theta' > 0, the equation of motion gives dz/dphi = (g/l) sin(phi) / z + b.
+    Near the top z = lam phi, with lam = (b + sqrt(b^2 + 4 g/l)) / 2: the size of the negative top eigenvalue.
+    Classic RK4 in phi from 0 to pi with n steps; z(pi) is the kick. For b = 0 the result is 2 sqrt(g/l).
+    """
+    lam = 0.5 * (b + math.sqrt(b * b + 4.0 * g / l))
+
+    def slope(phi, z):
+        return lam if phi == 0.0 else (g / l) * math.sin(phi) / z + b
+
+    h = math.pi / n
+    z = 0.0
+    for i in range(n):
+        phi = i * h
+        k1 = slope(phi, z)
+        k2 = slope(phi + 0.5 * h, z + 0.5 * h * k1)
+        k3 = slope(phi + 0.5 * h, z + 0.5 * h * k2)
+        k4 = slope(phi + h, z + h * k3)
+        z += h * (k1 + 2.0 * k2 + 2.0 * k3 + k4) / 6.0
+    return z
 
 
 @app.function
@@ -211,8 +237,34 @@ def critical_damping(l, g):
 
 @app.function
 def doubling_time(l, b, g):
-    """Time in which a small offset from upright doubles: ln 2 / lambda, with lambda the positive top eigenvalue."""
+    """Time in which a small offset from upright doubles once the term e^{lambda t} dominates: ln 2 / lambda.
+
+    lambda is the positive top eigenvalue. A nudge released at rest takes longer for its first doubling.
+    """
     return math.log(2.0) / eigenvalues(l, b, g, top=True)[0].real
+
+
+@app.function
+def first_doubling_time(l, b, g):
+    """Time until an offset from upright, released at rest, first doubles in the linear model (s).
+
+    With the top eigenvalues grow > 0 > decay, delta(t) / delta(0) = (grow e^{decay t} - decay e^{grow t}) / (grow - decay).
+    Without damping this is cosh(grow t), so the first doubling takes acosh(2) / grow, not ln 2 / grow.
+    Bisection on t between ln 2 / grow and ln(2 (grow - decay) / -decay) / grow.
+    """
+    grow, decay = (z.real for z in eigenvalues(l, b, g, top=True))
+
+    def growth(t):
+        return (grow * math.exp(decay * t) - decay * math.exp(grow * t)) / (grow - decay)
+
+    lo, hi = math.log(2.0) / grow, math.log(2.0 * (grow - decay) / -decay) / grow
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if growth(mid) < 2.0:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
 
 
 @app.function
@@ -240,7 +292,12 @@ def linear_response(d0, l, b, g, t):
 def teach_back_numbers():
     """Numbers of the teach-back question: an upright pendulum of length 1 m without damping."""
     l, b, g = 1.0, 0.0, notebook_settings()["g"]
-    return {"l": l, "lam": eigenvalues(l, b, g, top=True)[0].real, "doubling": doubling_time(l, b, g)}
+    return {
+        "l": l,
+        "lam": eigenvalues(l, b, g, top=True)[0].real,
+        "doubling": doubling_time(l, b, g),
+        "first": first_doubling_time(l, b, g),
+    }
 
 
 @app.function
@@ -270,6 +327,7 @@ def recall_cards():
 @app.function
 def test_rk4_period_matches_the_elliptic_integral():
     # Independent route: the time between upward zero crossings of an undamped RK4 run.
+    # RK4 at dt = 2 ms gives periods within about 2e-9 of the closed form; 1e-6 still fails a 0.01 % error.
     s = notebook_settings()
     g, dt = s["g"], s["dt"]
     for amplitude_deg, l in [(20.0, 1.0), (90.0, 0.5), (150.0, 2.0)]:
@@ -285,15 +343,18 @@ def test_rk4_period_matches_the_elliptic_integral():
 
 @app.function
 def test_elliptic_integral_matches_a_grid_integral_and_a_textbook_value():
-    # Independent routes: a trapezoid rule on 200,001 points; the lemniscate value
-    # K(1/sqrt 2) = Gamma(1/4)^2 / (4 sqrt(pi)); the textbook ratio T / T0 = 1.18034 for a 90 degree swing.
+    # Independent routes: a trapezoid rule on 200,001 points. The integrand is smooth and even about 0 and pi/2,
+    # so the rule is accurate to rounding (about 1e-15); 1e-11 leaves a margin for other platforms.
+    # The lemniscate value K(1/sqrt 2) = Gamma(1/4)^2 / (4 sqrt(pi)): NIST DLMF, equations 19.25.1 and 19.20.2.
+    # With it, a 90 degree swing has T / T0 = 2 K(1/sqrt 2) / pi = 1.18034.
     phi = np.linspace(0.0, 0.5 * math.pi, 200_001)
     for k in (0.0, 0.3, 0.7, 0.95):
         grid = float(np.trapezoid(1.0 / np.sqrt(1.0 - (k * np.sin(phi)) ** 2), phi))
-        assert abs(complete_elliptic_k(k) - grid) < 1e-9
-    assert abs(complete_elliptic_k(math.sqrt(0.5)) - math.gamma(0.25) ** 2 / (4.0 * math.sqrt(math.pi))) < 1e-13
+        assert abs(complete_elliptic_k(k) - grid) < 1e-11
+    lemniscate = math.gamma(0.25) ** 2 / (4.0 * math.sqrt(math.pi))
+    assert abs(complete_elliptic_k(math.sqrt(0.5)) - lemniscate) < 1e-13
     g = notebook_settings()["g"]
-    assert abs(swing_period(0.5 * math.pi, 1.0, g) / small_angle_period(1.0, g) - 1.18034) < 1e-5
+    assert abs(swing_period(0.5 * math.pi, 1.0, g) / small_angle_period(1.0, g) - 2.0 * lemniscate / math.pi) < 1e-13
     assert abs(swing_period(1e-4, 1.0, g) / small_angle_period(1.0, g) - 1.0) < 1e-8
 
 
@@ -301,6 +362,8 @@ def test_elliptic_integral_matches_a_grid_integral_and_a_textbook_value():
 def test_energy_loss_equals_the_damping_work():
     # Independent routes: E at both ends of a damped run against two integrals of the damping power
     # m l^2 b theta'^2 along the run (Simpson and numpy's trapezoid rule); a constant E without damping.
+    # Measured errors, as a share of E(0): Simpson 6e-11, trapezoid 2e-7 (its error is O(dt^2)), drift 1.4e-11.
+    # Each tolerance is about 50 to 200 times the measured error.
     s = notebook_settings()
     m, l, b, g, dt = 1.3, 0.8, 0.4, s["g"], s["dt"]
     run = simulate(2.0, 1.0, l, b, 0.0, g, dt, 8.0)
@@ -317,6 +380,7 @@ def test_energy_loss_equals_the_damping_work():
 @app.function
 def test_energy_rate_matches_a_finite_difference():
     # Independent route: a central difference of E along a run with damping and a motor input.
+    # The difference has an O(dt^2) error: measured 6e-6 of the largest rate, against the tolerance 1e-4.
     s = notebook_settings()
     m, l, b, u, g, dt = 0.7, 1.2, 0.5, 3.0, s["g"], s["dt"]
     run = simulate(1.0, -2.0, l, b, u, g, dt, 3.0)
@@ -345,6 +409,7 @@ def test_kick_reaches_the_top_only_above_the_threshold():
 @app.function
 def test_eigenvalues_match_a_finite_difference_jacobian():
     # Independent route: numpy eigenvalues of a central-difference Jacobian of the nonlinear equation.
+    # With h = 1e-6 the differences carry about 1e-9 of rounding and O(h^2) error; 1e-6 and 1e-5 leave a margin.
     g, h = notebook_settings()["g"], 1e-6
     for l, b in [(1.0, 0.3), (0.4, 0.0), (2.0, 5.0), (0.5, 12.0)]:
         for theta_star, top in [(0.0, False), (math.pi, True)]:
@@ -357,8 +422,8 @@ def test_eigenvalues_match_a_finite_difference_jacobian():
             want = sorted(np.linalg.eigvals(numeric), key=lambda z: (z.real, z.imag))
             got = sorted(eigenvalues(l, b, g, top), key=lambda z: (z.real, z.imag))
             assert all(abs(w - x) < 1e-5 for w, x in zip(want, got))
-    # Brute force over a grid of damping rates: the top always keeps one positive eigenvalue.
-    assert min(eigenvalues(1.0, float(b), g, True)[0].real for b in np.linspace(0.0, 50.0, 501)) > 0.0
+    # Brute force over a grid of damping rates: numpy finds one positive eigenvalue of the top matrix for every b.
+    assert all(max(np.linalg.eigvals(jacobian(math.pi, 1.0, float(b), g)).real) > 0.0 for b in np.linspace(0.0, 50.0, 501))
 
 
 @app.function
@@ -382,6 +447,7 @@ def test_linear_response_matches_the_matrix_exponential():
 @app.function
 def test_rest_angle_matches_a_long_simulation():
     # Independent route: run the damped pendulum with a constant motor input until it settles.
+    # After 40 s with b = 2 the residual angle and speed are below 1e-13, far inside the tolerance 1e-6.
     s = notebook_settings()
     g, dt = s["g"], s["dt"]
     for l, u in [(1.0, 4.0), (0.5, -12.0), (2.0, 1.0)]:
@@ -391,6 +457,125 @@ def test_rest_angle_matches_a_long_simulation():
         assert abs(float(run["omega"][-1])) < 1e-6
     assert equilibria(1.0, 10.0, g) == []
     assert all(abs(math.sin(a) - 0.5) < 1e-12 for a in equilibria(1.0, 0.5 * g, g))
+
+
+@app.function
+def test_equation_of_motion_matches_newton_in_x_and_y():
+    # Independent model: Newton's law F = m a for the bob in x and y. The rod force keeps |r| = l, from
+    # r . a + |v|^2 = 0. For b = u = 0 these are the Cartesian equations of PoRA chapter 1 (table "Pendulum,
+    # four derivations" in third_party/_digests/pora/modeling-robot-dynamics.md). The joint torque
+    # m l^2 (u - b theta') acts on the bob as the force m l (u - b theta') across the rod, and m cancels.
+    # Both models use RK4 at dt = 2 ms. They agree to 2e-6 rad over 3 s (the spinning case is the worst).
+    # A wrong inertia (2 m l^2) or lever arm (l cos theta) in the angle model misses by more than 2 rad.
+    s = notebook_settings()
+    g, dt = s["g"], s["dt"]
+    for theta0, omega0, l, b, u in [(2.0, 1.0, 0.8, 0.4, 3.0), (3.0, 0.0, 1.5, 0.0, 0.0), (0.0, 12.0, 0.3, 0.5, 2.0)]:
+
+        def rate(q):
+            x, y, vx, vy = q
+            r2 = x * x + y * y
+            across = u - b * (x * vy - y * vx) / r2  # tangential acceleration over l
+            along = (g * y - vx * vx - vy * vy) / r2  # rod force over m l
+            return np.array([vx, vy, -across * y + along * x, across * x - g + along * y])
+
+        q = np.array([l * math.sin(theta0), -l * math.cos(theta0), l * omega0 * math.cos(theta0), l * omega0 * math.sin(theta0)])
+        angles = [math.atan2(q[0], -q[1])]
+        for _ in range(int(round(3.0 / dt))):
+            k1 = rate(q)
+            k2 = rate(q + 0.5 * dt * k1)
+            k3 = rate(q + 0.5 * dt * k2)
+            k4 = rate(q + dt * k3)
+            q = q + dt * (k1 + 2.0 * k2 + 2.0 * k3 + k4) / 6.0
+            angles.append(math.atan2(q[0], -q[1]))
+        run = simulate(theta0, omega0, l, b, u, g, dt, 3.0)
+        assert float(np.max(np.abs(np.unwrap(angles) - run["theta"]))) < 1e-5
+
+
+@app.function
+def test_damped_kick_matches_runs_in_time():
+    # Independent route: RK4 runs in time from the bottom (simulate). The helper integrates over the angle
+    # instead, backward from the top. Its error is about 1e-11, so a kick 0.01 % above it passes the top
+    # within 20 s, and a kick 0.01 % below it never does. Without damping it must give 2 sqrt(g/l).
+    s = notebook_settings()
+    g, dt = s["g"], s["dt"]
+    for l, b in [(1.0, 0.2), (2.0, 2.0), (0.2, 2.0), (0.5, 1.0)]:
+        kick = damped_kick_to_reach_the_top(l, b, g)
+        assert kick > kick_to_reach_the_top(l, g)
+        assert passes_over_the_top(simulate(0.0, 1.0001 * kick, l, b, 0.0, g, dt, 20.0)["theta"]) >= 1
+        assert passes_over_the_top(simulate(0.0, 0.9999 * kick, l, b, 0.0, g, dt, 20.0)["theta"]) == 0
+    for l in (0.2, 1.0, 2.0):
+        assert abs(damped_kick_to_reach_the_top(l, 0.0, g) / kick_to_reach_the_top(l, g) - 1.0) < 1e-9
+
+
+@app.function
+def test_the_pendulum_spins_without_an_equilibrium():
+    # Independent route: a comparison bound. For u > g/l, theta'' + b theta' = u - (g/l) sin(theta) >= c = u - g/l,
+    # so a start at rest gives theta(t) - theta(0) >= c t / b - c (1 - e^{-bt}) / b^2 (mirror case for u < -g/l).
+    # The cases are the slowest settings of the section 1 sliders: u l / g = 1.009 and 1.019 with strong damping.
+    # They do not reach the top in 10 s, but they pass it at least twice in 60 s.
+    s = notebook_settings()
+    g, dt = s["g"], s["dt"]
+    for u, l, b, theta0 in [(5.5, 1.8, 3.0, 60.0), (-5.5, 1.8, 3.0, -60.0), (5.0, 2.0, 2.0, 60.0)]:
+        assert equilibria(l, u, g) == []
+        run = simulate(math.radians(theta0), 0.0, l, b, u, g, dt, 60.0)
+        c, t = abs(u) - g / l, run["t"]
+        bound = c * t / b - c * (1.0 - np.exp(-b * t)) / b**2
+        assert np.all(math.copysign(1.0, u) * (run["theta"] - run["theta"][0]) >= bound - 1e-9)
+        assert passes_over_the_top(run["theta"][: int(round(10.0 / dt)) + 1]) == 0
+        assert passes_over_the_top(run["theta"]) >= 2
+
+
+@app.function
+def test_doubling_times_match_a_run_near_the_top():
+    # Independent route: an RK4 run of the full pendulum from 1e-7 rad below the top, released at rest.
+    # Crossing times come from log-linear interpolation between two samples. The first crossing of 2 delta0
+    # matches first_doubling_time to about 1e-6. From 256 to 512 delta0 the decaying term adds only about 4e-6,
+    # so that interval matches doubling_time to 1e-4. Swapping the two times fails both checks.
+    s = notebook_settings()
+    g, dt, d0 = s["g"], s["dt"], 1e-7
+    for l, b in [(1.0, 0.0), (1.0, 0.5), (0.2, 15.0), (2.0, 15.0)]:
+        run = simulate(math.pi - d0, 0.0, l, b, 0.0, g, dt, 25.0)
+        offset, t = math.pi - run["theta"], run["t"]
+
+        def crossing(k):
+            j = int(np.argmax(offset >= k * d0))
+            a, c = math.log(offset[j - 1]), math.log(offset[j])
+            return float(t[j - 1] + dt * (math.log(k * d0) - a) / (c - a))
+
+        assert abs(crossing(2) / first_doubling_time(l, b, g) - 1.0) < 1e-5
+        assert abs((crossing(512) - crossing(256)) / doubling_time(l, b, g) - 1.0) < 1e-4
+    assert abs(first_doubling_time(1.0, 0.0, g) * eigenvalues(1.0, 0.0, g, True)[0].real - math.acosh(2.0)) < 1e-12
+
+
+@app.function
+def test_critical_damping_matches_numpy_eigenvalues():
+    # Independent route: bisection on b for the point where numpy's eigenvalues of the bottom matrix
+    # lose their imaginary part. Measured agreement: to the last digit.
+    g = notebook_settings()["g"]
+    for l in (0.2, 0.37, 1.0, 2.0):
+        lo, hi = 0.0, 100.0
+        for _ in range(100):
+            mid = 0.5 * (lo + hi)
+            if np.any(np.linalg.eigvals(jacobian(0.0, l, mid, g)).imag != 0.0):
+                lo = mid
+            else:
+                hi = mid
+        assert abs(hi / critical_damping(l, g) - 1.0) < 1e-8
+
+
+@app.function
+def test_wrap_deg_matches_atan2():
+    # Independent route: atan2(sin a, cos a) gives the same angle up to whole turns (measured gap 3e-13 degrees).
+    # Fixed seed 17, so the test is deterministic. The edges: odd multiples of pi give 180, and a tiny
+    # negative angle stays negative.
+    rng = np.random.default_rng(17)
+    for a in rng.uniform(-50.0, 50.0, 1000):
+        got = wrap_deg(float(a))
+        assert -180.0 < got <= 180.0
+        assert abs(math.remainder(got - math.degrees(math.atan2(math.sin(a), math.cos(a))), 360.0)) < 1e-9
+    for k in (-3, -1, 1, 3, 5):
+        assert abs(wrap_deg(k * math.pi) - 180.0) < 1e-9
+    assert -1e-9 < wrap_deg(-1e-12) < 0.0
 
 
 @app.cell
@@ -417,9 +602,14 @@ def _(mo):
     | Where this idea lives in the repository | File |
     |---|---|
     | Homework 2: PID control and a PPO policy for the SO-100 arm | [`robot_control_mdps/`](../../robot_control_mdps/README.md) |
-    | The PID law that sets the joint torques, `pid_control` | [`robot_control_mdps/exercises/ex2.py`](../../robot_control_mdps/exercises/ex2.py) |
-    | The loop that sends these torques to MuJoCo | [`robot_control_mdps/scripts/pid_control.py`](../../robot_control_mdps/scripts/pid_control.py) |
+    | Exercise: write `pid_control` yourself | [`robot_control_mdps/exercises/ex2.py`](../../robot_control_mdps/exercises/ex2.py) |
+    | The loop that sends the PID torques to MuJoCo | [`robot_control_mdps/scripts/pid_control.py`](../../robot_control_mdps/scripts/pid_control.py) |
     | The arm model with torque motors and a {_s["dt"]} s step | [`robot_control_mdps/so101_gym/assets/so100_torque_ctrl.xml`](../../robot_control_mdps/so101_gym/assets/so100_torque_ctrl.xml) |
+    | Four derivations of the pendulum equation, PoRA chapter 1 | [`third_party/_digests/pora/modeling-robot-dynamics.md`](../../third_party/_digests/pora/modeling-robot-dynamics.md) |
+    | The damped pendulum of section 1 with SciPy `odeint`. PoRA writes $\gamma$ for $b$. | [`pora_solutions/ch01/exercises/simulation.ipynb`](../../pora_solutions/ch01/exercises/simulation.ipynb) |
+    | Notes on that notebook, block by block | [`pora_solutions/_notes/ch01-simulation.md`](../../pora_solutions/_notes/ch01-simulation.md) |
+    | The JAX Jacobian of the upright pendulum, as in section 3 | [`pora_solutions/ch03/jax_linearization.ipynb`](../../pora_solutions/ch03/jax_linearization.ipynb) |
+    | PD control that makes the upright pendulum stable | [`pora_solutions/_notes/ch03-pid.md`](../../pora_solutions/_notes/ch03-pid.md) |
 
     Notation: $\theta$ is the angle of the rod from the downward vertical.
     So $\theta = 0$ hangs straight down, and $\theta = 180^\circ$ stands upright.
@@ -474,7 +664,8 @@ def _(MODEL, STATE, TangleLatex, mo):
                 "l": {"value": 1.0, "min_value": 0.2, "max_value": 2.0, "step": 0.05, "digits": 2, "color": MODEL},
                 "b": {"value": 0.3, "min_value": 0.0, "max_value": 3.0, "step": 0.05, "digits": 2, "color": MODEL},
                 "u": {"value": 0.0, "min_value": -15.0, "max_value": 15.0, "step": 0.5, "digits": 1, "color": STATE},
-                "th0": {"value": 60, "min_value": -179, "max_value": 179, "step": 1, "digits": 0, "color": STATE},
+                "th0": {"value": 60, "min_value": -179, "max_value": 179, "step": 1, "digits": 0, "color": STATE,
+                        "pixels_per_step": 2},
             },
             notes={
                 "len": "rod length in m",
@@ -513,9 +704,9 @@ def _(ObservablePlot, mo, motion):
         """
         Plot.plot({
             width, height,
-            marginLeft: 40, marginRight: 12, marginTop: 16, marginBottom: 36,
-            x: { domain: [-2.3, 2.3], label: "x (m)" },
-            y: { domain: [-2.3, 2.3], grid: true, label: "y (m)" },
+            marginLeft: 40, marginRight: 12, marginTop: 16, marginBottom: 36, inset: 10,
+            x: { domain: [-lim, lim], label: "x (m)" },
+            y: { domain: [-lim, lim], grid: true, label: "y (m)" },
             marks: [
                 Plot.dot(bob, { x: "x", y: "y", r: 2, fill: "#246bce", fillOpacity: 0.35 }),
                 Plot.dot(rings, { x: "x", y: "y", r: 7, stroke: "#444444", strokeWidth: 1.5 }),
@@ -529,11 +720,12 @@ def _(ObservablePlot, mo, motion):
             "bob": [{"x": _l * math.sin(a), "y": -_l * math.cos(a)} for a in _run["theta"][::_every]],
             "rod": [{"x": 0.0, "y": 0.0}, {"x": _l * math.sin(_th0), "y": -_l * math.cos(_th0)}],
             "rings": [{"x": _l * math.sin(a), "y": -_l * math.cos(a)} for a in _rest],
+            "lim": 1.25 * _l,
         },
         width=300,
         height=300,
     )
-    # The lower equilibrium, shifted by whole turns to the turn where the run ends.
+    # The lower equilibrium, shifted by whole turns to lie nearest to the end of the run.
     _rest_line = []
     if _rest:
         _turn = round((_end - _rest[0]) / (2.0 * math.pi))
@@ -565,9 +757,10 @@ def _(ObservablePlot, mo, motion):
             mo.hstack([_picture, _angle_plot], justify="start", align="center", gap=1),
             mo.md(
                 rf"""
-                Left: the rod at $t = 0$ and the bob every {_s["bob_every"]} s, in blue. The gray rings mark the equilibria.
-                Right: the angle $\theta(t)$ in blue. The dotted line is the equilibrium where the run ends.
-                The dashed gray curve is the run before your last drag.
+                Left: the rod at $t = 0$ and the bob every {_s["bob_every"]} s, in blue. The axes grow with $l$.
+                The gray rings mark the equilibria.
+                Right: the angle $\theta(t)$ in blue. The dotted line is the lower equilibrium nearest to the end of the run.
+                While you drag, a dashed gray curve keeps the run from before the drag.
                 """
             ),
         ],
@@ -581,8 +774,9 @@ def _(mo, motion, motion_live):
     _live = motion_live
     _t_end = notebook_settings()["t_end"]
     _text = mo.md(rf"""
-    **Analogy.** A child sits on a swing. Gravity always pulls the seat back toward its lowest point.
-    A steady wind acts like a constant motor input $u$. The seat then rests at a tilt, where gravity balances the wind.
+    **Analogy.** A weight on a rope wound around the axle twists it with the same torque at every angle, like $u$.
+    Gravity twists back hardest when the rod is level.
+    So a light weight holds the bob at a tilt, and a heavy weight spins it round and round.
 
     **Do.** Predict first, then drag to check:
 
@@ -590,7 +784,7 @@ def _(mo, motion, motion_live):
     2. Set $b$ to 0. Does the swing ever die out?
     3. Raise $u$ step by step. Where does the pendulum come to rest? What happens once $u\,l/g$ passes 1?
 
-    **Observe.** Without damping, a swing from ${motion.values["th0"]:.0f}^\circ$ takes $T = {_live["t_swing"]:.3f}$ s.
+    **Observe.** Without damping and without motor input ($b = 0$, $u = 0$), a swing from ${motion.values["th0"]:.0f}^\circ$ takes $T = {_live["t_swing"]:.3f}$ s.
     The small-angle formula $T_0 = 2\pi\sqrt{{l/g}}$ gives ${_live["t0"]:.3f}$ s.
     So this swing takes {100.0 * (_live["t_swing"] / _live["t0"] - 1.0):.1f} % longer.
     The mass $m$ is not in the equation. With the same $b$ and $u$, a heavy and a light bob swing alike.
@@ -601,11 +795,19 @@ def _(mo, motion, motion_live):
         So the pendulum can rest at $\theta^* = {_live["rest"][0]:.1f}^\circ$ and at ${_live["rest"][1]:.1f}^\circ$.
         The run ends at $\theta = {_live["end"]:.1f}^\circ$. On the way, the bob passes the top {_live["turns"]} times.
         """)
-    else:
+    elif _live["turns"]:
         _rest_text = mo.md(rf"""
         The motor input gives $u\,l/g = {_live["ratio"]:.2f}$, more than 1 in size.
         No angle balances this push, so the pendulum spins.
         It passes the top {_live["turns"]} times in {_t_end:.0f} s.
+        """)
+    else:
+        _rest_text = mo.md(rf"""
+        The motor input gives $u\,l/g = {_live["ratio"]:.2f}$, more than 1 in size.
+        No angle balances this push, so the pendulum spins.
+        Gravity resists the push most when the rod is level, so the bob creeps there.
+        The run ends at $\theta = {_live["end"]:.1f}^\circ$, before its first pass over the top.
+        A longer run passes the top again and again.
         """)
     mo.vstack([_text, _rest_text], gap=0)
     return
@@ -626,6 +828,7 @@ def _(mo):
     To stand upright at rest, the bob needs the top energy $E_{\text{top}} = 2 m g l$.
     Below $E_{\text{top}}$ the bob cannot pass the top, so it swings.
     Without damping, more energy makes it spin over the top.
+    With damping, it also needs energy for the loss on the way up.
     Source: Strogatz, sections 6.5 and 6.7.
     The widget starts each run at the bottom with a kick $\dot\theta(0)$ and no motor input.
     """)
@@ -638,7 +841,7 @@ def _(MODEL, STATE, TangleLatex, mo):
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
-                r"E &= \tfrac12\,\note{mass}{\tangle{m}} \cdot \tangle{l}^2\,\dot\theta^2"
+                r"E &= \tfrac12 \cdot \note{mass}{\tangle{m}} \cdot \tangle{l}^2\,\dot\theta^2"
                 r" + \tangle{m} \cdot g \cdot \note{len}{\tangle{l}}\,(1 - \cos\theta) \\"
                 r"\dot\theta(0) &= \note{kick}{\tangle{w0}}\ \text{rad/s},\quad \theta(0) = 0,"
                 r"\quad b = \note{damp}{\tangle{b}}"
@@ -679,6 +882,8 @@ def _(ObservablePlot, energy_formula, mo):
         "top": _top,
         "work": damping_work(_run["omega"], _m, _l, _b, _dt),
         "kick": kick_to_reach_the_top(_l, _g),
+        "kick_damped": damped_kick_to_reach_the_top(_l, _b, _g),
+        "b": _b,
         "passes": passes_over_the_top(_run["theta"]),
     }
     _energy_plot = ObservablePlot(
@@ -739,8 +944,9 @@ def _(ObservablePlot, energy_formula, mo):
                 r"""
                 Left: the energy $E(t)$ in black. The purple line is the top energy $E_{\text{top}}$.
                 Right: the run in the plane of angle and speed, in blue. The purple curves carry exactly $E_{\text{top}}$.
-                Inside them the pendulum swings. Outside them it has enough energy to pass the top.
-                The dashed gray curve is $E(t)$ before your last drag.
+                Inside them the pendulum swings. Outside them $E$ is above $E_{\text{top}}$.
+                Without damping, the bob then passes the top. With damping, it can lose the extra energy first.
+                While you drag, a dashed gray curve keeps $E(t)$ from before the drag.
                 """
             ),
         ],
@@ -753,22 +959,33 @@ def _(ObservablePlot, energy_formula, mo):
 def _(energy_live, mo):
     _live = energy_live
     _t_end = notebook_settings()["t_end"]
-    mo.md(rf"""
-    **Analogy.** A skateboarder rides a half-pipe. Speed at the bottom turns into height at the walls, and back into speed.
-    Friction takes a little height on each pass. To ride a full loop, she needs enough speed at the bottom.
+    _text = mo.md(rf"""
+    **Analogy.** A bead slides on an upright wire hoop that can push and pull it, like the rod.
+    Speed at the bottom turns into height, and back into speed.
+    Friction takes a little energy on each pass, so the bead needs extra speed to pass the top.
 
     **Do.** Predict first, then drag to check:
 
     1. Set $b$ to 0. What shape does $E(t)$ take?
-    2. Which kick $\dot\theta(0)$ just carries the bob over the top?
+    2. Which kick $\dot\theta(0)$ just carries the bob over the top? Does damping change it?
     3. Double $m$. Does the blue path change? Does $E$ change?
 
     **Observe.** The kick gives $E(0) = {_live["e_start"]:.2f}$ J, and the top needs $E_{{\text{{top}}}} = {_live["top"]:.2f}$ J.
     The bob passes the top {_live["passes"]} times.
     Damping removes $E(0) - E({_t_end:.0f}\ \text{{s}}) = {round(_live["e_start"] - _live["e_end"], 3) + 0.0:.3f}$ J.
     The integral of the damping power, $\int m l^2 b\,\dot\theta^2\,dt$, gives ${_live["work"]:.3f}$ J: the same energy.
-    The smallest kick that reaches the top is $2\sqrt{{g/l}} = {_live["kick"]:.2f}$ rad/s.
+    Without damping, the bob passes the top only for a kick above $2\sqrt{{g/l}} = {_live["kick"]:.2f}$ rad/s.
     """)
+    if _live["b"] > 0.0:
+        _damped_text = mo.md(rf"""
+        With $b = {_live["b"]:.2f}\ \text{{s}}^{{-1}}$, damping takes energy on the way up.
+        So the kick must be above {_live["kick_damped"]:.2f} rad/s.
+        """)
+    else:
+        _damped_text = mo.md(r"""
+        Here $b = 0$, so this threshold holds for the run in the plots.
+        """)
+    mo.vstack([_text, _damped_text], gap=0)
     return
 
 
@@ -778,19 +995,21 @@ def _(mo):
     ## 3. Linearization: eigenvalues decide stable or unstable
 
     Near an equilibrium $\theta^*$, write $\theta = \theta^* + \delta$ with a small offset $\delta$.
-    Then $\sin\theta \approx \sin\theta^* + \cos\theta^*\,\delta$.
+    Then $\sin\theta \approx \sin\theta^* + \cos\theta^*\,\delta$, and the offset obeys a linear equation:
+
+    $$\ddot\delta = -\frac{g}{l}\cos\theta^*\,\delta - b\,\dot\delta.$$
+
+    Try $\delta = e^{\lambda t}$. Then $\lambda^2 + b\,\lambda + \frac{g}{l}\cos\theta^* = 0$, and the quadratic formula gives
+
+    $$\lambda_{1,2} = \tfrac12\Big(-b \pm \sqrt{b^2 - 4\,\tfrac{g}{l}\cos\theta^*}\,\Big).$$
+
+    The $\pm$ gives the two eigenvalues.
     Without motor input, the equilibria are the bottom, $\theta^* = 0$, and the top, $\theta^* = 180^\circ$.
-    Their cosines are $+1$ and $-1$, so the offset obeys a linear equation:
-
-    $$\ddot\delta = \mp\frac{g}{l}\,\delta - b\,\dot\delta.$$
-
-    Try $\delta = e^{\lambda t}$. Then $\lambda^2 + b\,\lambda \pm g/l = 0$, and the quadratic formula gives
-
-    $$\lambda_{1,2} = \tfrac12\Big(-b \pm \sqrt{b^2 \mp 4g/l}\,\Big).$$
-
-    In $\mp$ and in $\pm g/l$, the upper sign belongs to the bottom and the lower sign to the top.
-    The $\pm$ before the root gives the two eigenvalues.
+    Insert $\cos\theta^* = 1$ for the bottom and $\cos\theta^* = -1$ for the top, as in the two lines of the widget.
     A negative real part makes the offset shrink. A positive real part makes it grow.
+    The energy tells the same story. The bottom is the lowest point of the potential energy.
+    A nudge there lifts the bob, so gravity pulls it back. The top is the highest point of the potential energy.
+    A nudge there lowers the bob, and gravity pulls it further away.
     Source: Strogatz, sections 5.2 and 6.3.
     """)
     return
@@ -809,9 +1028,11 @@ def _(MODEL, STATE, TangleLatex, mo):
                 r"\end{aligned}"
             ),
             parameters={
-                "b": {"value": 0.5, "min_value": 0.0, "max_value": 15.0, "step": 0.1, "digits": 1, "color": MODEL},
+                "b": {"value": 0.5, "min_value": 0.0, "max_value": 15.0, "step": 0.1, "digits": 1, "color": MODEL,
+                      "pixels_per_step": 2},
                 "l": {"value": 1.0, "min_value": 0.2, "max_value": 2.0, "step": 0.05, "digits": 2, "color": MODEL},
-                "d0": {"value": 60, "min_value": 1, "max_value": 179, "step": 1, "digits": 0, "color": STATE},
+                "d0": {"value": 60, "min_value": 1, "max_value": 179, "step": 1, "digits": 0, "color": STATE,
+                       "pixels_per_step": 2},
             },
             notes={
                 "damp": "damping rate in 1/s",
@@ -840,19 +1061,24 @@ def _(ObservablePlot, eigen_formula, mo):
         "top": _top,
         "b_crit": critical_damping(_l, _g),
         "doubling": doubling_time(_l, _b, _g),
+        "first": first_doubling_time(_l, _b, _g),
         "gap": math.degrees(float(np.max(np.abs(_run["theta"] - _lin)))),
     }
 
     def _rows(bottom, top):
-        return [{"re": z.real, "im": z.imag, "where": "bottom"} for z in bottom] + [
-            {"re": z.real, "im": z.imag, "where": "top"} for z in top
+        # "first" marks one eigenvalue of each pair: only that one gets a text label, so labels never overlap.
+        return [
+            {"re": z.real, "im": z.imag, "where": where, "first": i == 0}
+            for where, pair in (("bottom", bottom), ("top", top))
+            for i, z in enumerate(pair)
         ]
 
     def _pair(pair):
-        z1, z2 = pair
-        if z1.imag != 0.0:
-            return rf"{z1.real:.2f} \pm {abs(z1.imag):.2f}\,i"
-        return rf"{z1.real:.2f}\ \text{{and}}\ {z2.real:.2f}"
+        # Braces keep the minus sign of a number unary in KaTeX; adding 0.0 turns -0.00 into 0.00.
+        re1, re2 = (round(z.real, 2) + 0.0 for z in pair)
+        if pair[0].imag != 0.0:
+            return rf"{{{re1:.2f}}} \pm {abs(pair[0].imag):.2f}\,i"
+        return rf"{{{re1:.2f}}}\ \text{{and}}\ {{{re2:.2f}}}"
 
     _r = 1.15 * max(abs(z) for z in (*_bottom, *_top, *_bottom0, *_top0))
     _eigen_plot = ObservablePlot(
@@ -869,12 +1095,13 @@ def _(ObservablePlot, eigen_formula, mo):
                 Plot.dot(before, { x: "re", y: "im", r: 8, stroke: "#888888" }),
                 Plot.dot(now.filter((d) => d.where === "bottom"), { x: "re", y: "im", r: 5, fill: "#222222" }),
                 Plot.dot(now.filter((d) => d.where === "top"), { x: "re", y: "im", r: 6, fill: "#222222", symbol: "triangle" }),
-                Plot.text(now, { x: "re", y: "im", text: "where", dy: -13, fill: "#222222", fontSize: 12 }),
+                Plot.text(now.filter((d) => d.first), { x: "re", y: "im", text: "where", dy: -13, fill: "#222222", fontSize: 12 }),
                 Plot.text([{ x: r, y: r, label: "unstable" }], { x: "x", y: "y", text: "label", textAnchor: "end", dx: -6, dy: 10, fill: "#444444" }),
             ],
         })
         """,
-        variables={"now": _rows(_bottom, _top), "before": _rows(_bottom0, _top0), "r": _r},
+        # The rings exist only while a drag runs: outside a drag committed_values equals values.
+        variables={"now": _rows(_bottom, _top), "before": _rows(_bottom0, _top0) if _v0 != _v else [], "r": _r},
         width=300,
         height=300,
     )
@@ -907,7 +1134,7 @@ def _(ObservablePlot, eigen_formula, mo):
                 Bottom: $\lambda_{{1,2}} = {_pair(_bottom)}$. Top: $\lambda_{{1,2}} = {_pair(_top)}$.
                 Left: these eigenvalues, circles for the bottom and triangles for the top.
                 In the gray half the real part is positive, so offsets grow there.
-                The gray rings show the eigenvalues before your last drag.
+                While you drag, gray rings keep the eigenvalues from before the drag.
                 Right: the full pendulum from $\theta(0) = {_v["d0"]:.0f}^\circ$ in blue, and its linear model in black dashes.
                 """
             ),
@@ -933,8 +1160,10 @@ def _(eigen_formula, eigen_live, mo):
     **Observe.** At the bottom the largest real part is ${round(max(z.real for z in _live["bottom"]), 3) + 0.0:.3f}\ \text{{s}}^{{-1}}$.
     A negative value makes every offset shrink.
     Above $b = 2\sqrt{{g/l}} = {_live["b_crit"]:.2f}\ \text{{s}}^{{-1}}$, the bottom eigenvalues are real: the swinging stops.
-    At the top, one eigenvalue is ${_live["top"][0].real:.3f}\ \text{{s}}^{{-1}}$, and it stays positive for every $b$.
-    So a small offset from upright doubles every ${_live["doubling"]:.3f}$ s.
+    At the top, one eigenvalue is $\lambda_1 = {_live["top"][0].real:.3f}\ \text{{s}}^{{-1}}$, and it stays positive for every $b$.
+    Its term $e^{{\lambda_1 t}}$ soon dominates the offset.
+    From then on, a small offset from upright doubles every $\ln 2/\lambda_1 = {_live["doubling"]:.3f}$ s.
+    An offset released at rest first doubles after ${_live["first"]:.3f}$ s.
     From ${eigen_formula.values["d0"]:.0f}^\circ$, the linear model misses the full pendulum by at most ${_live["gap"]:.2f}^\circ$.
     """)
     return
@@ -955,7 +1184,18 @@ def _(mo):
 
             Divide by $m l^2$, and set $b = c/(m l^2)$ and $u = \tau/(m l^2)$. The result is the equation of section 1.
             At an equilibrium $\dot\theta = 0$ and $\ddot\theta = 0$, so $\sin\theta^* = u\,l/g$.
-            The tests `test_rk4_period_matches_the_elliptic_integral` and `test_rest_angle_matches_a_long_simulation` check this equation.
+            For $u\,l/g > 1$ no equilibrium exists, and the equation gives
+
+            $$\ddot\theta + b\,\dot\theta = u - \frac{g}{l}\sin\theta \ \ge\ u - \frac{g}{l} > 0.$$
+
+            So a start at rest gives $\dot\theta \ge (u - g/l)\,(1 - e^{-bt})/b$, or $(u - g/l)\,t$ for $b = 0$.
+            Thus $\theta$ grows without bound: the pendulum spins. A negative $u$ gives the mirror case.
+            Source: Strogatz, section 8.5.
+            The test `test_equation_of_motion_matches_newton_in_x_and_y` integrates Newton's law for the bob in $x$ and $y$.
+            It gets the same $\theta(t)$ as this equation.
+            The tests `test_rk4_period_matches_the_elliptic_integral` and `test_rest_angle_matches_a_long_simulation`
+            check RK4 runs of this equation against its period and rest-angle formulas.
+            The test `test_the_pendulum_spins_without_an_equilibrium` checks the bound for the spin.
             """),
             "Derivation: the period of a wide swing": mo.md(r"""
             Without damping and motor input, $E$ stays constant. A swing with the largest angle $\theta_m$ therefore has
@@ -969,7 +1209,8 @@ def _(mo):
 
             For small swings $K \to \pi/2$, so $T \to T_0 = 2\pi\sqrt{l/g}$. Near $\theta_m = 180^\circ$, $K$ and $T$ grow without bound.
             The helper computes $K$ with the arithmetic-geometric mean: $K(k) = \pi / \big(2\,\mathrm{AGM}(1, \sqrt{1-k^2})\big)$.
-            Source: Landau and Lifshitz, *Mechanics*, section 11, problem 1.
+            Sources: Landau and Lifshitz, *Mechanics*, section 11, problem 1, for $T$.
+            NIST *Digital Library of Mathematical Functions*, equation 19.8.5, for the AGM formula.
             The test `test_elliptic_integral_matches_a_grid_integral_and_a_textbook_value` checks $K$ and $T$.
             """),
             "Derivation: the energy balance": mo.md(r"""
@@ -982,9 +1223,20 @@ def _(mo):
 
             With $u = 0$, $\dot E = -m l^2 b\,\dot\theta^2 \le 0$. So the energy only falls, and it stays constant for $b = 0$.
             At rest upright, $E_{\text{top}} = m g l\,(1 - \cos 180^\circ) = 2 m g l$.
-            A kick at the bottom reaches the top when $\tfrac12 m l^2 \dot\theta(0)^2 \ge 2 m g l$, so when $\dot\theta(0) \ge 2\sqrt{g/l}$.
-            The tests `test_energy_rate_matches_a_finite_difference`, `test_energy_loss_equals_the_damping_work`
-            and `test_kick_reaches_the_top_only_above_the_threshold` check these steps.
+            Without damping, a kick at the bottom passes the top only when $\tfrac12 m l^2 \dot\theta(0)^2 > 2 m g l$.
+            So it needs $\dot\theta(0) > 2\sqrt{g/l}$. At equality the bob creeps toward the top and never reaches it.
+            With damping, no closed form gives the smallest kick.
+            That kick starts a motion that creeps toward the top and never quite reaches it.
+            The helper `damped_kick_to_reach_the_top` follows this motion backward, from the top down to the bottom.
+            With $\varphi = 180^\circ - \theta$ and $z = \dot\theta$, the equation of motion becomes
+
+            $$\frac{dz}{d\varphi} = \frac{g}{l}\,\frac{\sin\varphi}{z} + b.$$
+
+            Near the top, $z = -\lambda_2\,\varphi$. Here $\lambda_2 = \tfrac12\big(-b - \sqrt{b^2 + 4g/l}\big)$ is the negative top eigenvalue.
+            The derivation of the eigenvalues below shows it.
+            RK4 in $\varphi$ from $0$ to $180^\circ$ then gives the kick: the value of $z$ at the bottom.
+            The tests `test_energy_rate_matches_a_finite_difference`, `test_energy_loss_equals_the_damping_work`,
+            `test_kick_reaches_the_top_only_above_the_threshold` and `test_damped_kick_matches_runs_in_time` check these steps.
             """),
             "Derivation: the eigenvalues": mo.md(r"""
             Write the state as $x = (\delta, \dot\delta)$ with $\theta = \theta^* + \delta$.
@@ -997,12 +1249,20 @@ def _(mo):
             The quadratic formula then gives the two lines of the widget.
             The two eigenvalues add up to the trace $-b$. Their product is $\det A = \frac{g}{l}\cos\theta^*$.
             At the top the product is negative, so one eigenvalue is positive for every $b$.
-            At the bottom with $b^2 < 4g/l$, $\lambda = -b/2 \pm i\,\omega_d$ with $\omega_d = \sqrt{g/l - b^2/4}$, and
+            At the bottom with $b^2 < 4g/l$, $\lambda = -b/2 \pm i\,\omega_d$ with $\omega_d = \sqrt{g/l - b^2/4}$.
+            A start from $\delta(0) = \delta_0$ and $\dot\delta(0) = 0$ then gives
 
             $$\delta(t) = \delta_0\, e^{-bt/2}\Big(\cos\omega_d t + \frac{b}{2\omega_d}\sin\omega_d t\Big).$$
 
+            At the top the eigenvalues are real, $\lambda_1 > 0 > \lambda_2$. The same start gives
+
+            $$\delta(t) = \delta_0\,\frac{\lambda_1 e^{\lambda_2 t} - \lambda_2 e^{\lambda_1 t}}{\lambda_1 - \lambda_2}.$$
+
+            Without damping this is $\delta_0 \cosh(\lambda_1 t)$, so the first doubling takes $\operatorname{acosh}(2)/\lambda_1$.
+            Later doublings approach $\ln 2/\lambda_1$, because the term $e^{\lambda_2 t}$ dies out.
             Source: Strogatz, *Nonlinear Dynamics and Chaos*, sections 5.2 and 6.3.
-            The tests `test_eigenvalues_match_a_finite_difference_jacobian` and `test_linear_response_matches_the_matrix_exponential` check these steps.
+            The tests `test_eigenvalues_match_a_finite_difference_jacobian`, `test_linear_response_matches_the_matrix_exponential`,
+            `test_critical_damping_matches_numpy_eigenvalues` and `test_doubling_times_match_a_run_near_the_top` check these steps.
             """),
         }
     )
@@ -1028,12 +1288,14 @@ def _(mo):
             Without damping its eigenvalues are $\pm i\sqrt{{g/l}}$: a swing that neither grows nor shrinks.
             At the top, an offset lowers the bob. Gravity pulls it further away: the term is $+(g/l)\,\delta$.
             The top is the maximum of the potential energy.
-            Its eigenvalues are $\pm\sqrt{{g/l}} = \pm {_n["lam"]:.2f}\ \text{{s}}^{{-1}}$.
-            The positive one makes an offset grow like $e^{{{_n["lam"]:.2f}\,t}}$.
-            The offset doubles every $\ln 2/\lambda = {_n["doubling"]:.3f}$ s. A balancing controller must react faster than that.
+            Its eigenvalues are $\pm\lambda$ with $\lambda = \sqrt{{g/l}} = {_n["lam"]:.2f}\ \text{{s}}^{{-1}}$.
+            A nudge released at rest follows $\delta_0 \cosh({_n["lam"]:.2f}\,t)$: half of it grows, and half dies out.
+            So the offset first doubles after $\operatorname{{acosh}}(2)/\lambda = {_n["first"]:.3f}$ s.
+            After that the growing half dominates, and the doubling time approaches $\ln 2/\lambda = {_n["doubling"]:.3f}$ s.
+            A balancing controller must react faster than this growth.
             """)}),
             mo.md(r"""
-            **Gap check.** If the answer did not come, reread section 3 and the derivation of the eigenvalues.
+            **Gap check.** If the answer did not come, reread sections 2 and 3 and the derivation of the eigenvalues.
             Then read Strogatz, *Nonlinear Dynamics and Chaos*, section 6.7, or Tedrake, *Underactuated Robotics*, chapter 2.
             """),
         ]

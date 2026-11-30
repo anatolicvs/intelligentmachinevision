@@ -1,0 +1,11 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson00_setup"
+title = "Setup: a simulator number needs the record of what made it"
+env = "pora"                      # the tests run here; they reach newton, ros and pai through nested pixi run
+tier = 1
+markers = ["oracle", "slow", "gpu"]
+budget_tests_s = 240              # measured: see README, Verification
+
+[forbid]                          # the tests use packaging as the oracle of Ex 3
+installable = ["packaging", "pip"]
+blocking_parts = ["packaging", "pip"]

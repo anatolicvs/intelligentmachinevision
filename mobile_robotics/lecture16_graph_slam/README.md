@@ -63,6 +63,7 @@ What this lesson adds to the PoRA notebook (cell c8, `pose_graph_optimize`):
 | Environment | pixi environment `pora` (NumPy, SciPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
 | Background | Lecture 01 (homogeneous transforms) and sheet 07 (Jacobians of the EKF) |
+| PoRA code | Needed: [`helpers.py`](helpers.py) imports `ch14/slam_utils.py` of PoRA. Get it with `git submodule update --init --depth 1 third_party/pora-exercises`. |
 | Public data sets | Optional. `run.py --fetch` downloads them into the data folder below. Tests that need them skip without them. |
 | Private course copy | Optional. One test checks that deck 16 is there. |
 

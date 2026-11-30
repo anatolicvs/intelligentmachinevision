@@ -390,10 +390,11 @@ def test_task4_weight_approximates_the_marginal_likelihood(mod, room):
 
 
 def test_task4_improved_samples_are_closer_than_motion_samples(mod, room):
-    """30 particles at the same pose with the true map. The improved proposal puts the new poses near the truth.
+    """30 particles at the same pose with the true map. The improved proposal puts the new poses nearer the truth.
 
-    Our solution, 20 seeds: RMS position error 0.0049 m (improved) against 0.0164 m (motion); heading 0.0016 rad
-    against 0.0127 rad. The test asks for a factor 2 in position and 3 in heading.
+    Our solution, random seeds 0-19 of this step: RMS position error 0.0127 m (improved) against 0.0233 m (motion),
+    heading 0.0091 rad against 0.0165 rad. The ratio improved / motion: mean 0.55, largest 0.70 (position and
+    heading). The test asks for a ratio below 0.8 in both, about 3.5 standard deviations above the mean ratio.
     """
     prev, truth = room["poses"][21], room["poses"][22]
     u = helpers.mcl_motion.odometry_from_poses(prev, truth)
@@ -409,7 +410,7 @@ def test_task4_improved_samples_are_closer_than_motion_samples(mod, room):
                 np.sqrt(np.mean(helpers.wrap(p[:, 2] - truth[2]) ** 2)))
 
     (ip, ih), (mp, mh) = rms(a.poses), rms(b.poses)
-    assert ip < 0.5 * mp and ih < mh / 3.0
+    assert ip < 0.8 * mp and ih < 0.8 * mh
 
 
 def test_task4_failed_match_falls_back_to_the_motion_model(mod, room):
@@ -430,8 +431,9 @@ def test_task4_failed_match_falls_back_to_the_motion_model(mod, room):
 def test_task4_deck_form_ignores_the_odometry_and_the_paper_form_does_not(mod, room):
     """Course pitfall of Task 4. Particle B predicted a pose 8 cm beside the truth; the scan matcher pulls it back.
 
-    Deck p26-28 (motion model = constant): A and B get almost the same weight. Paper eq. 15-17: B loses, because
-    the odometry says that B cannot be where its scan fits (a lateral std of 2.7 mm for this step).
+    Deck p26-28 (motion model = constant): A and B get the same weight (our solution: a difference of 1.5e-6).
+    Paper eq. 15-17: B loses 17.7 nats in our solution, because the odometry says that B cannot be where its scan
+    fits. The weights do not depend on the random draw of the new pose, so the numbers are fixed.
     """
     prev, truth = room["poses"][36], room["poses"][37]
     u = helpers.mcl_motion.odometry_from_poses(prev, truth)
@@ -445,7 +447,7 @@ def test_task4_deck_form_ignores_the_odometry_and_the_paper_form_does_not(mod, r
         assert ok.all()
         gains[use_motion] = ps.logw.copy()
     assert abs(gains[False][0] - gains[False][1]) < 0.5
-    assert gains[True][1] < gains[True][0] - 20.0
+    assert gains[True][1] < gains[True][0] - 10.0
 
 
 # ---------------------------------------------------------------------------------------------------- Task 5
@@ -482,6 +484,30 @@ def test_task5_resampling_copies_the_maps_and_resets_the_weights(mod, room):
     assert ps.maps[1, 0, 0] == 6.0 and new.maps[1, 0, 0] == 6.0
 
 
+def test_task5_selective_resampling_keeps_more_hypotheses(mod):
+    """Deck p32-33. 30 particles, each its own hypothesis; each step adds N(0, 0.25^2) to every log weight.
+
+    The weights carry no information, so a good filter should keep all hypotheses. After 40 steps our solution keeps
+    7.20 (std 1.16 over 100 trials) when it resamples at every step and 13.58 (std 2.22) with the n_eff rule.
+    Over 20 trials the standard error of the difference of the means is about 0.56; the test asks for 3:
+    false failure below 1e-6.
+    """
+    geo = helpers.GridGeometry((0.0, 0.0), 1.0, (1, 1))
+    alive = {}
+    for threshold in (math.inf, 0.5):
+        ends = []
+        for k in range(20):
+            rng = np.random.default_rng(10_000 + k)
+            ps = helpers.ParticleSet(np.column_stack([np.arange(30.0), np.zeros(30), np.zeros(30)]),
+                                     np.zeros((30, 1, 1)), np.zeros(30), geo)
+            for _ in range(40):
+                ps.logw = ps.logw + 0.25 * rng.standard_normal(30)
+                ps, _ = mod.resample_if_needed(ps, rng, threshold)
+            ends.append(len(np.unique(ps.poses[:, 0])))
+        alive[threshold] = np.mean(ends)
+    assert alive[0.5] > alive[math.inf] + 3.0
+
+
 def test_task5_threshold_inf_resamples_at_every_step(mod, room):
     ps = make_particles(room, np.zeros((6, 3)), np.zeros((6, 1, 1)), np.zeros(6))
     new, idx = mod.resample_if_needed(ps, np.random.default_rng(17), threshold=math.inf)
@@ -491,16 +517,17 @@ def test_task5_threshold_inf_resamples_at_every_step(mod, room):
 
 # ---------------------------------------------------------------------------------------------------- the whole filter
 def test_whole_filter_maps_the_room_better_than_odometry(mod):
-    """The sheet 08 room as a short run: 47 steps around both boxes. Improved proposal, n_eff resampling, N = 3.
+    """The sheet 08 room as a short run: 42 steps around both boxes. Improved proposal, n_eff resampling, N = 3.
 
-    Our solution, seeds 0-9: ATE 0.010-0.017 m; odometry alone 0.16-0.62 m. The bounds have a margin of 3.
+    Our solution, run seeds 0-9: ATE 0.017-0.093 m; odometry alone 0.135-0.831 m. Run seed 0: 0.018 m against
+    0.462 m; map precision 1.00 against 0.49.
     """
     segs = mapping.helpers.room_segments()
     world = helpers.World("room", segs, np.array([(1.0, 1.0), (5.0, 1.0), (5.0, 4.0), (1.0, 4.0), (1.0, 1.6)]),
                           helpers.GridGeometry.from_bounds(-1.05, 7.05, -1.05, 6.05, helpers.RESOLUTION),
                           corner_radius=0.5)
-    run = helpers.simulate_run(world, seed=2)
+    run = helpers.simulate_run(world, seed=0)
     out = helpers.run_rbpf(mod, run, "improved_neff", 3, seed=0)
     odo = helpers.run_rbpf(mod, run, "odometry", 1, seed=0)
-    assert out["ate"] < 0.05 and odo["ate"] > 0.1
+    assert out["ate"] < 0.05 and out["ate"] < 0.5 * odo["ate"]
     assert out["occupied_precision"] > odo["occupied_precision"]

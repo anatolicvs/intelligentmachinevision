@@ -1,0 +1,36 @@
+--- a/utils/tensorspec_utils.py
++++ b/utils/tensorspec_utils.py
+@@ -28,10 +28,12 @@
+ import tensorflow.compat.v1 as tf
+ 
+ from google.protobuf import text_format
+-from tensorflow.contrib import framework as contrib_framework
++# TF2 port: tf.contrib does not exist in TF 2.x.
++# contrib_framework.nest was tensorflow.python.util.nest and
++# contrib_framework.TensorSpec was tf.TensorSpec.
++from tensorflow.python.util import nest  # pylint: disable=g-direct-tensorflow-import
+ 
+-nest = contrib_framework.nest
+-TSPEC = contrib_framework.TensorSpec
++TSPEC = tf.TensorSpec
+ 
+ EXTRA_ASSETS_DIRECTORY = 'assets.extra'
+ T2R_ASSETS_FILENAME = 't2r_assets.pbtxt'
+@@ -1444,7 +1446,7 @@
+                                                      collections.OrderedDict):
+     # We have to check any element of our dict or OrderedDict.
+     for value in spec_or_tensors.values():
+-      if isinstance(value, contrib_framework.TensorSpec):
++      if isinstance(value, TSPEC):
+         continue
+       if isinstance(value, tf.Tensor):
+         continue
+@@ -1495,7 +1497,7 @@
+ 
+   if isinstance(spec_structure, list) or isinstance(spec_structure, tuple):
+     for value in spec_structure:
+-      if isinstance(value, contrib_framework.TensorSpec):
++      if isinstance(value, TSPEC):
+         # We only add non None TensorSpec names. These names have to be unique
+         # within all specified TensorSpec names used so far in this
+         # spec_structure.

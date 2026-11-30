@@ -3,9 +3,9 @@
 Sources: Rerun tag `0.44.0` ([`third_party/rerun`](../../third_party/rerun), digest [`third_party/_digests/rerun.md`](../../third_party/_digests/rerun.md)).
 Tracking method: "Principles of Robot Autonomy", chapters 12 and 15 (digests in [`third_party/_digests/pora/`](../../third_party/_digests/pora/)).
 "Ours" marks a statement, a number or a rule that no source gives.
-"Measured" numbers are of 2026-11-28. They come from Slurm job 26014509 (a CPU node) or from the tests.
+"Measured" numbers are of 2026-11-28. They come from Slurm job 26014509 on a CPU node, or from the tests.
 A number in a stage table comes from the "Do" command of that stage. Those commands ran in an interactive job.
-The interactive jobs ran on two GPU nodes with one Tesla V100 each. This lesson calls them GPU node 1 and GPU node 2.
+The interactive jobs of this lesson ran on two GPU nodes with one Tesla V100 each. This lesson calls them GPU node 1 and GPU node 2.
 
 ---
 
@@ -228,6 +228,7 @@ Run each command from the repository root.
    tools/submit.sh slurms/object_map_rerun.sh
    ```
 
+   [`tools/submit.sh`](../../tools/submit.sh) adds the partition and the log folder of your site file ([`tools/site.example.sh`](../../tools/site.example.sh)).
    Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/object_map_rerun.sh`.
 
 5. Look at the recordings. Section 9 gives the commands.

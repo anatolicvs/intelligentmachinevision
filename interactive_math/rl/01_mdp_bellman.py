@@ -25,6 +25,7 @@ def edge_cell(reward, gamma, p, v_east, v_cliff, v_north):
     east: lands on the east cell (value v_east) with probability p, else slips into the cliff (value v_cliff).
     north: lands on the north cell (value v_north) for sure.
     Q(a) = R(s) + gamma * sum_s' P(s' | s, a) V(s'), and V(s) = max_a Q(a).
+    best is "either way" when the two moves tie: always for gamma = 0, and at p = p* for gamma > 0.
     """
     e_east = p * v_east + (1.0 - p) * v_cliff
     q_east = reward + gamma * e_east
@@ -42,14 +43,15 @@ def edge_cell(reward, gamma, p, v_east, v_cliff, v_north):
 def switch_point(v_east, v_cliff, v_north):
     """The chance p* at which east and north tie: (v_north - v_cliff) / (v_east - v_cliff).
 
-    R(s) and gamma > 0 drop out. The widget keeps v_east > v_cliff, so the division is safe.
+    R(s) and gamma > 0 drop out. The widget keeps v_east > v_cliff, so the division is safe,
+    and east wins for p > p*.
     """
     return (v_north - v_cliff) / (v_east - v_cliff)
 
 
 @app.function
 def horizon(gamma):
-    """Effective horizon of a discount: 1 / (1 - gamma), the sum of gamma^t over t = 0, 1, 2, ..."""
+    """Effective horizon of a discount: 1 / (1 - gamma), the sum of gamma^t over t = 0, 1, 2, ... (gamma < 1)."""
     return 1.0 / (1.0 - gamma)
 
 
@@ -72,23 +74,32 @@ def steps_for_share(gamma, share):
 
 
 @app.function
-def path_value(step, gamma, moves):
-    """Value of a cell `moves` sure moves from the goal, when every cell and the goal pay `step`.
+def weight_at_horizon(gamma):
+    """The weight gamma^H of a reward at the horizon H = 1 / (1 - gamma).
 
-    The robot pays at t = 0 ... moves, so V = step * (1 - gamma^(moves + 1)) / (1 - gamma).
+    For 0 < gamma < 1, ln(gamma) / (1 - gamma) < -1, so the weight stays below 1/e. It tends to 1/e as gamma -> 1.
+    """
+    return gamma ** horizon(gamma)
+
+
+@app.function
+def path_value(step, gamma, moves):
+    """Value of a cell `moves` sure moves from the goal, when every cell on the way pays `step`, the goal too.
+
+    The robot pays at t = 0 ... moves, so moves + 1 times: V = step * (1 - gamma^(moves + 1)) / (1 - gamma).
     """
     return step * (1.0 - gamma ** (moves + 1)) / (1.0 - gamma)
 
 
 @app.function
 def cliff_world(slip, step=-1.0, cliff=-100.0, n_rows=4, n_cols=12):
-    """Cliff Walking (Sutton and Barto 2018, example 6.6) with slip, in the R(s) form.
+    """Cliff Walking of Sutton and Barto (2018), example 6.6, changed as in grid_world.py, in the R(s) form.
 
     Layout and slip rule as in reinforcement_learning/envs/grid_world.py: start bottom left, goal bottom
     right, cliff between them. Moves 0 up, 1 down, 2 left, 3 right. The intended move happens with
     probability 1 - slip, each other move with slip / 3. A move into the border keeps the cell.
     Each free cell and the goal pay `step`; a cliff cell pays `cliff`. Goal and cliff cells end the
-    episode, so there V = R.
+    episode, so there V = R. (In the book a fall sends the robot back to the start, and no move slips.)
     """
     moves = ((-1, 0), (1, 0), (0, -1), (0, 1))
     n = n_rows * n_cols
@@ -173,6 +184,7 @@ def planned_path(world, pi):
     """Follow the best move from the start with no slip.
 
     Returns (cells, end): end is "goal", "cliff", or "loop" when the path returns to a cell it visited.
+    A move into the border repeats the last cell, so it also ends as a "loop".
     """
     n_rows, n_cols, moves = world["n_rows"], world["n_cols"], world["moves"]
     s = world["start"]
@@ -192,9 +204,31 @@ def planned_path(world, pi):
 
 
 @app.function
+def value_iteration_reward_on_move(world, gamma, tol=1e-12, max_sweeps=10000, v0=None):
+    """Value iteration in the form of reinforcement_learning/exercises/ex1_mdp.py.
+
+    The reward r(s') comes with the move into s', and a move into a terminal cell ends the sum:
+    Q_ex(s, a) = sum_s' P(s' | s, a) (r(s') + gamma * V_ex(s') * [s' is free]). Terminal cells keep V_ex = 0.
+    v0 is the start of the iteration (default 0). For gamma < 1 every start reaches the same V_ex.
+    Returns (V_ex, Q_ex).
+    """
+    p, r, terminal = world["p"], world["reward"], world["terminal"]
+    go_on = np.where(terminal, 0.0, 1.0)
+    v = np.zeros(len(r)) if v0 is None else np.array(v0, dtype=float)
+    for _ in range(max_sweeps):
+        new = np.where(terminal, 0.0, (p @ (r + gamma * go_on * v)).max(axis=1))
+        done = float(np.max(np.abs(new - v))) <= tol
+        v = new
+        if done:
+            break
+    return v, p @ (r + gamma * go_on * v)
+
+
+@app.function
 def solve_cliff_world(gamma, rfree, cliff, slip, _cache={}):
     """Value iteration, best moves and planned path of the cliff world for one state of the widget.
 
+    Also the values V_ex of the form of ex1_mdp.py, with the reward on the move.
     The results stay in a small cache, so the state before a drag costs nothing while you drag.
     Treat the returned arrays as read-only.
     """
@@ -206,7 +240,10 @@ def solve_cliff_world(gamma, rfree, cliff, slip, _cache={}):
         run = value_iteration(world["p"], world["reward"], world["terminal"], gamma, track=world["start"])
         policy = greedy_policy(run["q"], world["terminal"])
         path, end = planned_path(world, policy)
-        _cache[key] = {"world": world, "run": run, "policy": policy, "path": path, "end": end}
+        # Warm start at (V - R) / gamma keeps a drag fast. The iteration still finds V_ex by itself.
+        guess = np.where(world["terminal"], 0.0, (run["v"] - world["reward"]) / gamma) if gamma > 0 else None
+        v_ex, _ = value_iteration_reward_on_move(world, gamma, tol=1e-10, v0=guess)
+        _cache[key] = {"world": world, "run": run, "policy": policy, "path": path, "end": end, "v_ex": v_ex}
     return _cache[key]
 
 
@@ -233,23 +270,23 @@ def fewest_moves(world):
 
 
 @app.function
-def value_iteration_reward_on_move(world, gamma, tol=1e-12, max_sweeps=10000):
-    """Value iteration in the form of reinforcement_learning/exercises/ex1_mdp.py.
+def free_rows_to_cliff(world, path):
+    """Free rows between a path that reaches the goal and the cliff, over the columns above the cliff."""
+    n_rows, n_cols = world["n_rows"], world["n_cols"]
+    lowest = max(c // n_cols for c in path if 1 <= c % n_cols <= n_cols - 2)
+    return n_rows - 2 - lowest
 
-    The reward r(s') comes with the move into s', and a move into a terminal cell ends the sum:
-    Q_ex(s, a) = sum_s' P(s' | s, a) (r(s') + gamma * V_ex(s') * [s' is free]). Terminal cells keep V_ex = 0.
-    Returns (V_ex, Q_ex).
+
+@app.function
+def edge_walk_value(gamma, rfree, cliff, slip):
+    """V(start) when the robot plays the best policy of slip 0 at this slip.
+
+    With the default rewards that policy walks along the cliff edge. policy_values solves its linear
+    equations, so the number is exact. The best policy at this slip is worth at least as much.
     """
-    p, r, terminal = world["p"], world["reward"], world["terminal"]
-    go_on = np.where(terminal, 0.0, 1.0)
-    v = np.zeros(len(r))
-    for _ in range(max_sweeps):
-        new = np.where(terminal, 0.0, (p @ (r + gamma * go_on * v)).max(axis=1))
-        done = float(np.max(np.abs(new - v))) <= tol
-        v = new
-        if done:
-            break
-    return v, p @ (r + gamma * go_on * v)
+    calm = solve_cliff_world(gamma, rfree, cliff, 0.0)
+    world = solve_cliff_world(gamma, rfree, cliff, slip)["world"]
+    return float(policy_values(world["p"], world["reward"], world["terminal"], gamma, calm["policy"])[world["start"]])
 
 
 @app.function
@@ -293,20 +330,23 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the Bellman equation of this notebook and name each part.",
-         "V(s) = R(s) + γ max_a Σ_s' P(s'|s,a) V(s'). The parts: the reward now, the discount, "
-         "the best move, the chance of each next cell, its value."),
-        ("At one cell, why do R(s) and a discount γ > 0 not change the best move?",
+         "V(s) = R(s) + γ max_a Σ_s' P(s'|s,a) V(s') in every free cell. The parts: the reward now, the discount, "
+         "the best move, the chance of each next cell, its value. In a goal or cliff cell, V(s) = R(s)."),
+        ("At one cell, with fixed neighbor values, why do R(s) and γ > 0 not change the best move?",
          "R(s) adds the same amount to every move, and γ scales every move by the same factor. "
-         "Only Σ_s' P(s'|s,a) V(s') decides."),
-        ("What is the horizon of a discount γ, and where does it come from?",
-         f"About 1/(1-γ) steps, because the weights γ^t sum to 1/(1-γ). For γ = 0.9 it is {horizon(0.9):.0f} steps."),
-        ("A robot gets the reward r at every step, forever. What is its value?",
-         "r/(1-γ): the reward times the horizon."),
+         "Only Σ_s' P(s'|s,a) V(s') decides. In a full grid, γ and R also change V(s'), so the best move can change."),
+        ("What is the horizon of a discount γ < 1, and what is a reward r at every step worth?",
+         f"About 1/(1-γ) steps, because the weights γ^t sum to 1/(1-γ). For γ = 0.9 it is {horizon(0.9):.0f} steps. "
+         "A reward r at every step, forever, is worth r/(1-γ): the reward times the horizon."),
+        ("What does Markov mean in a Markov decision process, and where does the Bellman equation use it?",
+         "The next cell depends only on the current cell and the move, not on the earlier path. "
+         "So the best plan from the next cell s' is the same problem again, worth V(s')."),
         ("Why does a slip chance push the planned path away from the cliff?",
          "Each step next to the cliff risks a fall worth R_cliff. The max of the Bellman equation "
          "trades a longer path for less risk."),
         ("ex1_mdp.py puts the reward on the move. Does its policy differ from the R(s) form?",
-         "No. Q(s,a) of the R(s) form equals R(s) + γ Q_ex(s,a): the same order of moves, the same policy."),
+         "Not for γ > 0. Q(s,a) of the R(s) form equals R(s) + γ Q_ex(s,a): the same order of moves, the same policy. "
+         "At γ = 0 the R(s) form ties all moves, but Q_ex still avoids the cliff."),
     ]
 
 
@@ -338,15 +378,34 @@ def test_switch_point_matches_a_scan():
 
 
 @app.function
+def test_east_and_north_tie_at_the_switch_point():
+    # Exact integers: with p = 95/100, 95 * 10 + 5 * (-90) = 500 = 100 * 5, so E_east = V_north.
+    # So for every gamma > 0 the two moves tie at p = p* = 0.95, and both are worth R + gamma * V_north.
+    assert 95 * 10 + 5 * (-90) == 100 * 5
+    assert abs(switch_point(10.0, -90.0, 5.0) - 0.95) < 1e-12
+    for gamma in (0.01, 0.5, 0.9, 0.99):
+        cell = edge_cell(-1.0, gamma, 0.95, 10.0, -90.0, 5.0)
+        assert cell["best"] == "either way"
+        assert abs(cell["q_east"] - (-1.0 + gamma * 5.0)) < 1e-12
+        assert abs(cell["q_north"] - (-1.0 + gamma * 5.0)) < 1e-12
+        assert edge_cell(-1.0, gamma, 0.94, 10.0, -90.0, 5.0)["best"] == "north"
+        assert edge_cell(-1.0, gamma, 0.96, 10.0, -90.0, 5.0)["best"] == "east"
+    # At gamma = 0 both moves are worth R for every p.
+    assert edge_cell(-1.0, 0.0, 0.3, 10.0, -90.0, 5.0)["best"] == "either way"
+
+
+@app.function
 def test_reward_and_discount_do_not_change_the_choice():
-    # Brute force over random edge cells: for gamma > 0 the best move never depends on R(s) or gamma.
+    # Random edge cells against the rule "the larger expected next value wins", for gamma > 0 and any R(s).
+    # The draws are continuous, so an exact tie has probability 0. Seeded, so the test is deterministic.
     rng = np.random.default_rng(0)
     for _ in range(2000):
         prob, v_east = rng.uniform(0.0, 1.0), rng.uniform(0.0, 30.0)
         v_cliff, v_north = rng.uniform(-200.0, -10.0), rng.uniform(0.0, 30.0)
-        moves = {edge_cell(r, g, prob, v_east, v_cliff, v_north)["best"]
-                 for r in (-5.0, 0.0, 5.0) for g in (0.1, 0.5, 0.99)}
-        assert len(moves) == 1
+        want = "east" if prob * v_east + (1.0 - prob) * v_cliff > v_north else "north"
+        for r in (-5.0, 0.0, 5.0):
+            for g in (0.1, 0.5, 0.99):
+                assert edge_cell(r, g, prob, v_east, v_cliff, v_north)["best"] == want
 
 
 @app.function
@@ -381,6 +440,23 @@ def test_horizon_share_tends_to_one_minus_one_over_e():
 
 
 @app.function
+def test_weight_at_the_horizon_stays_below_one_over_e():
+    # With x = 1 - gamma, ln(gamma) / x = -(1 + x/2 + x^2/3 + ...): -1 plus negative terms.
+    # So gamma^H = exp(series) < 1/e. Check the slider range 0.50 ... 0.99 and the closed form 0.5^2.
+    weights = []
+    for k in range(50):
+        gamma = 0.5 + 0.01 * k
+        x = 1.0 - gamma
+        series = -sum(x ** (j - 1) / j for j in range(1, 80))
+        w = weight_at_horizon(gamma)
+        assert abs(w - math.exp(series)) < 1e-12
+        assert w < math.exp(-1.0)
+        weights.append(w)
+    assert all(a < b for a, b in zip(weights, weights[1:]))
+    assert abs(weight_at_horizon(0.5) - 0.25) < 1e-15
+
+
+@app.function
 def test_random_stop_gives_the_discounted_return():
     # Monte Carlo: after each step the robot stops with probability 1 - gamma. 400,000 runs give a
     # standard error of about 0.015 for the mean lifetime (gamma = 0.9). The tolerance 0.1 is over
@@ -399,6 +475,8 @@ def test_random_stop_gives_the_discounted_return():
 @app.function
 def test_value_iteration_matches_the_textbook_4x3_world():
     # Russell and Norvig, AIMA 3rd ed., figure 17.3: gamma = 1, R(s) = -0.04, values to three decimals.
+    # At gamma = 1 the sum need not be finite. Value iteration still converges here: every step costs 0.04,
+    # and a policy exists that reaches an exit with probability 1 (a proper policy, AIMA section 17.1.2).
     p, reward, terminal, index = aima_4x3_world(-0.04)
     v = value_iteration(p, reward, terminal, 1.0, tol=1e-12)["v"]
     book = {(0, 0): 0.812, (0, 1): 0.868, (0, 2): 0.918, (1, 0): 0.762, (1, 2): 0.660,
@@ -421,13 +499,33 @@ def test_value_iteration_solves_the_policy_equations():
 
 @app.function
 def test_reward_on_the_move_gives_the_same_q_values():
-    # The form of ex1_mdp.py: in every free cell, Q(s, a) = R(s) + gamma * Q_ex(s, a), so the policy is the same.
+    # The form of ex1_mdp.py: in every free cell, Q(s, a) = R(s) + gamma * Q_ex(s, a), so for gamma > 0 the policy is the same.
     for slip, gamma in [(0.0, 0.9), (0.01, 0.9), (0.2, 0.95)]:
         world = cliff_world(slip)
         run = value_iteration(world["p"], world["reward"], world["terminal"], gamma, tol=1e-12)
-        _, q_ex = value_iteration_reward_on_move(world, gamma)
+        v_ex, q_ex = value_iteration_reward_on_move(world, gamma)
         free = ~world["terminal"]
         assert np.allclose(run["q"][free], world["reward"][free, None] + gamma * q_ex[free], atol=1e-8)
+        assert np.allclose(run["v"][free], world["reward"][free] + gamma * v_ex[free], atol=1e-8)
+        # Any start gives the same V_ex, so the warm start of solve_cliff_world changes no number.
+        v_far, _ = value_iteration_reward_on_move(world, gamma, v0=np.full(len(v_ex), 50.0))
+        assert np.allclose(v_far, v_ex, atol=1e-8)
+        assert np.allclose(solve_cliff_world(gamma, -1.0, -100.0, slip)["v_ex"], v_ex, atol=1e-8)
+
+
+@app.function
+def test_zero_discount_separates_the_two_forms():
+    # At gamma = 0 the R(s) form gives Q(s, a) = R(s) for every move: all moves tie.
+    # The form of ex1_mdp.py keeps the expected reward of the move. Closed form at the start, slip 0.01:
+    # up, down and left give -1 - 33 slip; right falls into the cliff with 1 - slip: -100 (1 - slip) - slip.
+    slip = 0.01
+    world = cliff_world(slip)
+    free = ~world["terminal"]
+    run = value_iteration(world["p"], world["reward"], world["terminal"], 0.0)
+    assert np.all(run["q"][free] == world["reward"][free, None])
+    _, q_ex = value_iteration_reward_on_move(world, 0.0)
+    want = [-1.0 - 33.0 * slip] * 3 + [-100.0 * (1.0 - slip) - slip]
+    assert np.allclose(q_ex[world["start"]], want, atol=1e-12)
 
 
 @app.function
@@ -443,6 +541,27 @@ def test_slip_pushes_the_path_away_from_the_cliff():
         if slip == 0.0:
             assert len(cells) - 1 == fewest_moves(world)
     assert top_row[0.0] > top_row[0.01] > top_row[0.1]
+
+
+@app.function
+def test_the_edge_walk_loses_to_the_detour_at_slip():
+    # The best policy of slip 0 walks along the cliff edge. At slip 0.01 its exact value (a linear solve)
+    # must match plain policy evaluation V <- R + gamma P_pi V, and lie below the value of the detour.
+    gamma, slip = 0.9, 0.01
+    calm = solve_cliff_world(gamma, -1.0, -100.0, 0.0)
+    world = cliff_world(slip)
+    cells, end = planned_path(world, calm["policy"])
+    assert end == "goal" and len(cells) - 1 == fewest_moves(world)
+    assert free_rows_to_cliff(world, cells) == 0
+    n = len(world["reward"])
+    p_pi = world["p"][np.arange(n), np.where(world["terminal"], 0, calm["policy"])]
+    v = np.zeros(n)
+    for _ in range(2000):  # 0.9^2000 is negligible
+        v = np.where(world["terminal"], world["reward"], world["reward"] + gamma * (p_pi @ v))
+    assert abs(edge_walk_value(gamma, -1.0, -100.0, slip) - v[world["start"]]) < 1e-9
+    detour = solve_cliff_world(gamma, -1.0, -100.0, slip)
+    assert free_rows_to_cliff(world, detour["path"]) == 1
+    assert v[world["start"]] < detour["run"]["v"][world["start"]]
 
 
 @app.function
@@ -463,14 +582,23 @@ def test_positive_reward_makes_cells_worth_reward_times_horizon():
 
 
 @app.function
-def test_cliff_world_transition_rows():
+def test_cliff_world_matches_rows_of_grid_world():
+    # Four rows P[s][a] of reinforcement_learning/envs/grid_world.py at slip 0.3, copied as
+    # (prob, next_state, reward, done). There the reward of a move is the reward of its next cell here.
+    rows = {
+        (0, 2): [(0.1, 0, -1.0, False), (0.1, 12, -1.0, False), (0.7, 0, -1.0, False), (0.1, 1, -1.0, False)],
+        (25, 3): [(0.1, 13, -1.0, False), (0.1, 37, -100.0, True), (0.1, 24, -1.0, False), (0.7, 26, -1.0, False)],
+        (35, 1): [(0.1, 23, -1.0, False), (0.7, 47, -1.0, True), (0.1, 34, -1.0, False), (0.1, 35, -1.0, False)],
+        (36, 0): [(0.7, 24, -1.0, False), (0.1, 36, -1.0, False), (0.1, 36, -1.0, False), (0.1, 37, -100.0, True)],
+    }
     world = cliff_world(0.3)
-    p = world["p"]
-    assert np.allclose(p.sum(axis=2), 1.0)
-    # Above the start, "right" reaches the next cell with 1 - slip; the slip "down" reaches the start with slip / 3.
-    s = world["start"] - world["n_cols"]
-    assert abs(p[s, 3, s + 1] - 0.7) < 1e-12
-    assert abs(p[s, 3, world["start"]] - 0.1) < 1e-12
+    assert np.allclose(world["p"].sum(axis=2), 1.0)
+    for (s, a), outcomes in rows.items():
+        want = np.zeros(world["p"].shape[2])
+        for prob, nxt, reward, done in outcomes:
+            want[nxt] += prob
+            assert world["reward"][nxt] == reward and bool(world["terminal"][nxt]) == done
+        assert np.allclose(world["p"][s, a], want, atol=1e-12)
 
 
 @app.function
@@ -502,18 +630,19 @@ def _(mo):
     # Markov decision processes and the Bellman equation
 
     A robot walks on a grid next to a cliff, and each move can slip.
-    The robot needs one number for each cell: the reward that it can still expect from there.
+    For each cell it needs one number: the discounted sum of rewards that it can still expect from there.
     The Bellman equation ties the number of each cell to the numbers of its neighbors.
-    This notebook lets you move every number of that tie.
 
     | Where this idea lives in the repository | File |
     |---|---|
     | Exercise 1: value iteration and policy iteration | [`reinforcement_learning/exercises/ex1_mdp.py`](../../reinforcement_learning/exercises/ex1_mdp.py) |
     | Cliff Walking with slip: the model `P[s][a]` | [`reinforcement_learning/envs/grid_world.py`](../../reinforcement_learning/envs/grid_world.py) |
-    | Value iteration on Cliff Walking, with plots | [`reinforcement_learning/scripts/run_value_iteration.py`](../../reinforcement_learning/scripts/run_value_iteration.py) |
+    | Value iteration on Cliff Walking, with plots. It runs after you complete exercise 1. | [`reinforcement_learning/scripts/run_value_iteration.py`](../../reinforcement_learning/scripts/run_value_iteration.py) |
 
     Notation: $s$ is a cell and $a$ is a move. $R(s)$ is the reward in $s$.
-    $P(s' \mid s, a)$ is the chance that move $a$ lands in $s'$. $\gamma$ is the discount.
+    $P(s' \mid s, a)$ is the chance that move $a$ lands in $s'$. $\gamma$ is the discount, with $0 \le \gamma < 1$.
+    Cells, moves, $P$, $R$ and $\gamma$ together form a Markov decision process (MDP).
+    Markov means: the next cell depends only on the current cell and the move, not on the earlier path.
     """)
     return
 
@@ -529,9 +658,13 @@ def _(mo):
 
     $$V(s) = R(s) + \gamma \max_a \sum_{s'} P(s' \mid s, a)\, V(s').$$
 
-    Take one cell on the cliff edge. The move east reaches the next cell with the chance $p$. Otherwise the robot slips into the cliff.
+    The value of one move $a$ is $Q(s, a) = R(s) + \gamma \sum_{s'} P(s' \mid s, a)\, V(s')$, so $V(s) = \max_a Q(s, a)$.
+
+    Take one cell on the cliff edge. The move east reaches the east cell with the chance $p$. Otherwise the robot slips into the cliff.
     The move north reaches a safe cell for sure. So the sum has two terms for east and one term for north.
-    Sources: Russell and Norvig, *AIMA* 3rd edition, section 17.2, equation 17.5; Sutton and Barto (2018), section 3.6.
+    Here you set the values $V_{\text{east}}$, $V_{\text{cliff}}$ and $V_{\text{north}}$ of the three next cells yourself.
+    Sources: Russell and Norvig, *AIMA* 3rd edition, section 17.2, equation 17.5.
+    Sutton and Barto (2018), section 3.6, equation 3.19, write the same equation with the reward on the move.
 
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -577,6 +710,7 @@ def _(ObservablePlot, edge, mo):
     _v, _v0 = edge.values, edge.committed_values
     cell_now = edge_cell(_v["R"], _v["gamma"], _v["p"], _v["ve"], _v["vc"], _v["vn"])
     p_star = switch_point(_v["ve"], _v["vc"], _v["vn"])
+    _looks_ahead = _v["gamma"] > 0
     _rows, _before = [], []
     for _p in np.linspace(0.0, 1.0, 101):
         _c = edge_cell(_v["R"], _v["gamma"], float(_p), _v["ve"], _v["vc"], _v["vn"])
@@ -606,11 +740,14 @@ def _(ObservablePlot, edge, mo):
         })
         """,
         variables={"rows": _rows, "before": _before, "now": _now, "p": _v["p"],
-                   "pstar": [p_star] if p_star <= 1.0 else [], "lo": min(_qs) - _pad, "hi": max(_qs) + _pad},
+                   "pstar": [p_star] if _looks_ahead and p_star <= 1.0 else [],
+                   "lo": min(_qs) - _pad, "hi": max(_qs) + _pad},
         width=620,
         height=300,
     )
-    if p_star <= 1.0:
+    if not _looks_ahead:
+        _cross = r"With $\gamma = 0$ both lines lie on $Q = R(s)$, so there is no switch point."
+    elif p_star <= 1.0:
         _cross = rf"The violet dashed rule marks the switch point $p^* = {p_star:.3f}$."
     else:
         _cross = rf"East never wins: the switch point $p^* = {p_star:.3f}$ exceeds every possible chance."
@@ -624,7 +761,7 @@ def _(ObservablePlot, edge, mo):
                 So $Q(\text{{east}}) = {cell_now["q_east"]:.2f}$ and $Q(\text{{north}}) = {cell_now["q_north"]:.2f}$.
                 The robot goes **{cell_now["best"]}**, and $V(s) = {cell_now["v"]:.2f}$.
                 Blue line: east. Dark gray line: north. The magenta rule marks your $p$. {_cross}
-                The dashed gray lines show the state before your last drag.
+                While you drag, dashed gray lines keep the state from before the drag.
                 """
             ),
         ],
@@ -635,27 +772,36 @@ def _(ObservablePlot, edge, mo):
 
 @app.cell(hide_code=True)
 def _(cell_now, edge, mo, p_star):
-    _p = edge.values["p"]
-    if cell_now["best"] == "either way":
-        _why = r"With $\gamma = 0$ the robot does not look ahead: both moves are worth $R(s)$."
-    elif cell_now["best"] == "east":
-        _why = rf"Your $p = {_p:.2f}$ lies above $p^*$, so east wins."
+    _v = edge.values
+    _p, _reward = _v["p"], _v["R"]
+    _rule = (r"$p^* = (V_{\text{north}} - V_{\text{cliff}}) / (V_{\text{east}} - V_{\text{cliff}})"
+             rf" = {p_star:.3f}$")
+    if _v["gamma"] == 0:
+        _observe = (rf"With $\gamma = 0$ the robot does not look ahead: both moves are worth $R(s) = {_reward:.1f}$. "
+                    r"Both lines lie on top of each other, so no switch point exists. "
+                    rf"For every $\gamma > 0$ the switch point is {_rule}.")
     else:
-        _why = rf"Your $p = {_p:.2f}$ lies below $p^*$, so north wins."
+        if cell_now["best"] == "either way":
+            _why = (rf"Your $p = {_p:.2f}$ equals $p^*$. "
+                    r"Both moves have the same expected next value, so both moves are best.")
+        elif cell_now["best"] == "east":
+            _why = rf"Your $p = {_p:.2f}$ lies above $p^*$, so east wins."
+        else:
+            _why = rf"Your $p = {_p:.2f}$ lies below $p^*$, so north wins."
+        _observe = (rf"The switch point is {_rule}. "
+                    r"$R(s)$ shifts both lines, and $\gamma$ stretches both lines. So the crossing stays at $p^*$. "
+                    rf"With the neighbor values held fixed, only the expected value of the next cell picks the move. {_why}")
     mo.md(rf"""
-    **Analogy.** You choose a way home. The short way crosses a slippery log; the long way stays dry.
+    **Analogy.** You choose a way home: a short way over a slippery log, or a long dry way.
     You weigh each way by its average outcome, and you take the better one.
 
     **Do.** Predict first, then drag to check:
 
     1. Drag $\gamma$ from 0.90 down to 0.30. Does the best move change?
-    2. Drag $p$ up. At which $p$ does the robot switch to east?
-    3. Drag the cliff value to $-20$. Does the switch point move left or right?
+    2. Raise $V_{{\text{{north}}}}$ from 5 to 8. Does $p^*$ move left or right?
+    3. Drag the cliff value to $-20$. Compute the new $p^*$ by hand first.
 
-    **Observe.** The switch point is
-    $p^* = (V_{{\text{{north}}}} - V_{{\text{{cliff}}}}) / (V_{{\text{{east}}}} - V_{{\text{{cliff}}}}) = {p_star:.3f}$.
-    $R(s)$ shifts both lines, and $\gamma$ stretches both lines. So the crossing stays at $p^*$.
-    Only the expected value of the next cell picks the move. {_why}
+    **Observe.** {_observe}
     """)
     return
 
@@ -665,7 +811,7 @@ def _(mo):
     mo.md(r"""
     ## 2. The discount sets a horizon
 
-    A reward $t$ steps ahead counts with the weight $\gamma^t$. The weights form a geometric series:
+    A reward $t$ steps ahead counts with the weight $\gamma^t$. For $\gamma < 1$ the weights form a geometric series with a finite sum:
 
     $$\sum_{t=0}^{\infty} \gamma^t = \frac{1}{1-\gamma} \approx \text{horizon}.$$
 
@@ -692,7 +838,7 @@ def _(MODEL, TangleLatex, mo):
                 "gamma": {"value": 0.9, "min_value": 0.5, "max_value": 0.99, "step": 0.01, "digits": 2, "color": MODEL},
                 "n": {"value": 5, "min_value": 1, "max_value": 300, "step": 1, "digits": 0, "color": MODEL},
             },
-            notes={"hg": "discount: weight of one step ahead", "hn": "steps the robot looks ahead"},
+            notes={"hg": "discount: weight of one step ahead", "hn": "number of first steps in the share"},
             theme="light",
         )
     )
@@ -707,7 +853,9 @@ def _(ObservablePlot, discount, mo):
     _t_max = int(min(400, max(3 * _h, _n + 5, 20)))
     _w = discount_weights(_g, _t_max + 1)
     _bars = [{"t": t, "t1": t + 1, "w": float(w), "first": t < _n} for t, w in enumerate(_w)]
-    _before = [{"t": t + 0.5, "w": float(w)} for t, w in enumerate(discount_weights(_g0, _t_max + 1))]
+    # The weights before the drag, as a dashed curve; hidden while they equal the weights now.
+    _before = ([] if _g0 == _g else
+               [{"t": t + 0.5, "w": float(w)} for t, w in enumerate(discount_weights(_g0, _t_max + 1))])
     _weights_plot = ObservablePlot(
         """
         Plot.plot({
@@ -757,7 +905,7 @@ def _(ObservablePlot, discount, mo):
                 Left: the weight $\gamma^t$ of each step. Violet bars: the first $n = {_n}$ steps. Gray bars: the steps after them.
                 Right: the share $1 - \gamma^n$ that the first $n$ steps carry. The violet dot is your $n$, the black dot the horizon.
                 The dashed black line marks the horizon $1/(1-\gamma) = {_h:.1f}$ steps.
-                The dashed gray curve shows the weights before your last drag.
+                While you drag, a dashed gray curve keeps the weights from before the drag.
                 """
             ),
         ],
@@ -770,20 +918,23 @@ def _(ObservablePlot, discount, mo):
 def _(discount, mo):
     _g, _n = discount.values["gamma"], int(round(discount.values["n"]))
     _h = horizon(_g)
+    _w_h = weight_at_horizon(_g)
+    _gap = 100.0 * (1.0 - _w_h * math.e)
     _target = 0.9
     _n_target = steps_for_share(_g, _target)
     mo.md(rf"""
     **Analogy.** The battery of a robot may die after each step, with the chance $1 - \gamma$.
-    On average it lasts $1/(1-\gamma)$ steps. A plan for the far future hardly matters to it.
+    So it lasts $1/(1-\gamma)$ steps on average, and the far future hardly matters to it.
 
     **Do.** Predict first, then drag to check:
 
-    1. With $\gamma = 0.90$, how many steps ahead does the robot look? Check the dashed line.
+    1. Predict the horizon for $\gamma = 0.50$. Then drag $\gamma$ down to check.
     2. Drag $\gamma$ from 0.90 to 0.99. How many times longer is the horizon?
     3. Set $n$ equal to the horizon. Which share of the weight do the first $n$ steps carry?
 
     **Observe.** Now the horizon is ${_h:.1f}$ steps. The first $n = {_n}$ steps carry ${100 * share_of_first_steps(_g, _n):.1f}$ % of the weight.
-    A reward at the horizon keeps the weight $\gamma^{{1/(1-\gamma)}} = {1 - share_of_first_steps(_g, _h):.3f}$, close to $1/e = {math.exp(-1.0):.3f}$.
+    A reward at the horizon keeps the weight $\gamma^{{1/(1-\gamma)}} = {_w_h:.3f}$, which is ${_gap:.1f}$ % below $1/e = {math.exp(-1.0):.3f}$.
+    The gap closes as $\gamma$ goes to 1, but the weight never reaches $1/e$.
     For ${100 * _target:.0f}$ % of the weight the robot needs ${_n_target}$ steps: ${_n_target / _h:.1f}$ horizons.
     """)
     return
@@ -794,15 +945,21 @@ def _(mo):
     mo.md(r"""
     ## 3. Every cell at once: the fixed point
 
-    The equation holds in every cell at the same time, and each cell needs the values of its neighbors.
-    Value iteration starts with $V = 0$. Then it applies the right side to all cells, again and again.
+    The equation holds in every free cell at once, and each cell needs the values of its neighbors.
+    In a goal or cliff cell the episode ends, so there $V(s) = R(s)$.
+    Value iteration starts with $V = 0$. Then it applies the right side to every free cell, again and again.
     Each sweep carries the news of the goal and of the cliff one cell further.
-    The values stop changing when they satisfy the equation everywhere: that is the fixed point $V^*$.
+    For $\gamma < 1$ each sweep shrinks the largest error by at least the factor $\gamma$ (*AIMA*, section 17.2.3).
+    So the values approach one unique solution: the fixed point $V^*$.
 
     The grid is the Cliff Walking world of exercise 1. The start is bottom left, the goal bottom right, the cliff between them.
-    Each free cell and the goal pay $R_{\text{free}}$. A cliff cell pays $R_{\text{cliff}}$. The episode ends at the goal and in the cliff.
+    Each free cell and the goal pay $R_{\text{free}}$. A cliff cell pays $R_{\text{cliff}}$.
     A move goes as intended with the chance $1 - \text{slip}$. Otherwise one of the three other moves happens.
-    Sources: Sutton and Barto (2018), example 6.6; the slip model of `grid_world.py`; *AIMA*, section 17.2.
+    A move into the border keeps the robot in its cell. The arrows form a policy: one move for each cell.
+    In the grid, $\gamma$ and the rewards also change the values $V(s')$ of the neighbors.
+    So here, unlike in section 1, they can change the best move.
+    Sources: Sutton and Barto (2018), example 6.6. There a fall sends the robot back to the start, and no move slips.
+    Here, as in `grid_world.py`, a fall ends the episode, and each move can slip.
     """)
     return
 
@@ -826,7 +983,7 @@ def _(DATA, MODEL, TangleLatex, WEIGHT, mo):
             },
             notes={
                 "wg": "discount: weight of the next cell",
-                "wr": "reward of each free cell",
+                "wr": "reward of each free cell and the goal",
                 "wc": "reward of a cliff cell",
                 "wp": "chance that a move goes astray",
             },
@@ -861,7 +1018,8 @@ def _(ObservablePlot, grid, mo):
     # The path before the last drag, as a dashed line through the cell centers; hidden while it equals the path.
     _line0 = ([] if _path0 == _path else
               [{"x": _c % _n_cols + 0.5, "y": _c // _n_cols + 0.5} for _c in _path0])
-    _labels = [{"x": _n_cols / 2, "y": _n_rows - 0.5, "t": "cliff"},
+    # The cliff label sits in the middle of a cliff cell, not on the gap between two cells.
+    _labels = [{"x": (_n_cols - 1) // 2 + 0.5, "y": _n_rows - 0.5, "t": "cliff"},
                {"x": _n_cols - 0.5, "y": _n_rows - 0.5, "t": "goal"}]
     _grid_plot = ObservablePlot(
         """
@@ -870,7 +1028,8 @@ def _(ObservablePlot, grid, mo):
             marginTop: 4, marginBottom: 4, marginLeft: 4, marginRight: 4,
             x: { domain: [0, ncols], axis: null },
             y: { domain: [0, nrows], reverse: true, axis: null },
-            color: { type: "linear", domain: [lo, hi], range: ["#f2f6fc", "#246bce"], legend: true, label: "V(s) of the free cells" },
+            color: { type: "linear", domain: [lo, hi], range: ["#f2f6fc", "#246bce"], legend: true,
+                     label: "V(s) of the free cells", marginLeft: 20, marginRight: 20 },
             marks: [
                 Plot.rect(cells.filter(d => d.kind === "free"), { x1: "x1", x2: "x2", y1: "y1", y2: "y2", fill: "v", inset: 1 }),
                 Plot.rect(cells.filter(d => d.kind === "cliff"), { x1: "x1", x2: "x2", y1: "y1", y2: "y2", fill: "#444444", inset: 1 }),
@@ -934,8 +1093,8 @@ def _(ObservablePlot, grid, mo):
                 So the equation holds in all {int(_free.sum())} free cells.
                 Top: the value $V(s)$ and the best move of each free cell. Teal: goal. Dark gray: cliff.
                 The outlined cells form the planned path from the start, bottom left, without slips.
-                During a drag, a dashed gray line shows the path before the drag.
-                Bottom: $V(\text{{start}})$ after each sweep. The dashed line is the fixed point $V^*(\text{{start}})$.
+                Bottom: $V(\text{{start}})$ after each sweep. The dashed black line is the fixed point $V^*(\text{{start}})$.
+                While you drag, dashed gray lines keep the path and the sweep curve from before the drag.
                 """
             ),
         ],
@@ -949,11 +1108,9 @@ def _(grid, mo, solved):
     _v = grid.values
     _world, _run = solved["world"], solved["run"]
     _path, _end = solved["path"], solved["end"]
-    _n_rows, _n_cols = _world["n_rows"], _world["n_cols"]
     _moves = len(_path) - 1
     if _end == "goal":
-        _lowest = max(_c // _n_cols for _c in _path if 1 <= _c % _n_cols <= _n_cols - 2)
-        _free_rows = _n_rows - 2 - _lowest
+        _free_rows = free_rows_to_cliff(_world, _path)
         if _free_rows == 0:
             _path_text = f"reaches the goal in {_moves} moves. It walks right along the cliff edge"
         else:
@@ -961,12 +1118,17 @@ def _(grid, mo, solved):
                           f"row{'s' if _free_rows > 1 else ''} between itself and the cliff")
     elif _end == "cliff":
         _path_text = f"jumps into the cliff after {_moves} move{'s' if _moves != 1 else ''}"
+    elif _path[-1] == _path[-2]:
+        _k = _moves - 1
+        _lead = "At the start" if _k == 0 else f"After {_k} move{'s' if _k != 1 else ''}"
+        _path_text = f"never reaches an exit. {_lead}, its best move hits the border, so the robot stays in that cell"
     else:
         _path_text = f"never reaches an exit. After {_moves} moves it comes back to a cell that it visited"
     _h = horizon(_v["gamma"])
+    _start = _world["start"]
     mo.md(rf"""
-    **Analogy.** News travels along a row of houses. In each round, every house updates its view from its neighbors.
-    After enough rounds no view changes any more.
+    **Analogy.** News travels along a row of houses: in each round, every house updates its view from its neighbors.
+    After enough rounds, the views hardly change any more.
 
     **Do.** Predict first, then drag to check:
 
@@ -974,9 +1136,11 @@ def _(grid, mo, solved):
     2. Drag $\gamma$ down to 0.30. Does the robot still walk to the goal?
     3. Drag $R_{{\text{{free}}}}$ up to $+0.5$. What are the cells far from both exits worth?
 
-    **Observe.** The planned path {_path_text}. $V(\text{{start}}) = {_run["v"][_world["start"]]:.2f}$.
+    **Observe.** The planned path {_path_text}. $V(\text{{start}}) = {_run["v"][_start]:.2f}$.
     The horizon is $1/(1-\gamma) = {_h:.1f}$ steps, and the goal lies {fewest_moves(_world)} moves from the start.
     A robot that never leaves collects $R_{{\text{{free}}}}/(1-\gamma) = {_v["rfree"] * _h:.2f}$.
+    In the form of `ex1_mdp.py`, with the reward on the move, the start is worth $V_{{\text{{ex}}}}(\text{{start}}) = {solved["v_ex"][_start]:.2f}$.
+    The two forms agree through $V(s) = R(s) + \gamma\, V_{{\text{{ex}}}}(s)$.
     """)
     return
 
@@ -986,35 +1150,49 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: the Bellman equation from the definition of the value": mo.md(r"""
-            The value is the best expected discounted sum of rewards from $s$ on:
+            The value is the best expected discounted sum of rewards from $s$ on, with $0 \le \gamma < 1$:
             $V(s) = \max_\pi \mathbb{E}\big[\sum_{t \ge 0} \gamma^t R(s_t) \mid s_0 = s\big]$.
-            Split off the first term. $R(s)$ comes for sure, and the rest of the sum starts one step later:
+            Split off the first term. $R(s)$ comes for sure, and the rest of the sum starts one step later.
+            A best plan picks its later moves separately for each next cell $s'$.
+            So the maximum over plans moves inside the sum over $s'$:
 
             $$V(s) = R(s) + \gamma \max_a \sum_{s'} P(s' \mid s, a)\,\max_\pi \mathbb{E}\Big[\sum_{t \ge 0} \gamma^t R(s_{t+1}) \,\Big|\, s_1 = s'\Big].$$
 
             The Markov property says that the future after $s_1$ depends only on $s_1$.
             So the inner maximum is the same problem, started in $s'$: it equals $V(s')$.
-            That gives $V(s) = R(s) + \gamma \max_a \sum_{s'} P(s' \mid s, a)\, V(s')$.
+            That gives $V(s) = R(s) + \gamma \max_a \sum_{s'} P(s' \mid s, a)\, V(s')$ in every free cell.
+            In a goal or cliff cell the episode ends, so there $V(s) = R(s)$.
+            For $\gamma < 1$ each sweep of value iteration shrinks the largest error by at least the factor $\gamma$.
+            So the equation has exactly one solution $V^*$ (*AIMA*, section 17.2.3).
             The test `test_value_iteration_solves_the_policy_equations` solves the linear equations of the greedy policy.
             Their solution equals the result of value iteration.
             The test `test_value_iteration_matches_the_textbook_4x3_world` reproduces figure 17.3 of *AIMA*.
+            Like the book, it uses $\gamma = 1$, where the sum can grow without bound.
+            Value iteration still converges there: each step costs 0.04, and some policy reaches an exit for sure.
             """),
             "Derivation: the switch point at the cliff edge": mo.md(r"""
-            East and north tie when $R + \gamma\,\big(p V_e + (1-p) V_c\big) = R + \gamma V_n$.
-            Subtract $R$. For $\gamma > 0$, divide by $\gamma$: $p V_e + (1-p) V_c = V_n$.
-            Solve for $p$: $p^* = (V_n - V_c)/(V_e - V_c)$. Neither $R$ nor $\gamma$ appears.
+            East and north tie when $R + \gamma\,\big(p V_{\text{east}} + (1-p) V_{\text{cliff}}\big) = R + \gamma V_{\text{north}}$.
+            Subtract $R$. For $\gamma > 0$, divide by $\gamma$: $p V_{\text{east}} + (1-p) V_{\text{cliff}} = V_{\text{north}}$.
+            The widget keeps $V_{\text{east}} > V_{\text{cliff}}$. So solve for $p$:
+            $p^* = (V_{\text{north}} - V_{\text{cliff}})/(V_{\text{east}} - V_{\text{cliff}})$.
+            Neither $R$ nor $\gamma$ appears. The left side grows with $p$, so east wins for $p > p^*$.
+            At $\gamma = 0$ both moves are worth $R$ for every $p$, and no switch point exists.
             The test `test_switch_point_matches_a_scan` finds the same $p^*$ on a fine grid of $p$.
-            The test `test_reward_and_discount_do_not_change_the_choice` tries random cells.
+            The test `test_east_and_north_tie_at_the_switch_point` checks a tie at $p = p^*$ with exact integers.
+            The test `test_reward_and_discount_do_not_change_the_choice` compares random cells with the larger expected next value.
             The test `test_edge_cell_is_the_general_backup` compares the two-move formula with the general backup.
             """),
             "Derivation: the geometric series and the horizon": mo.md(rf"""
-            Let $S = 1 + \gamma + \gamma^2 + \dots$. Then $\gamma S = \gamma + \gamma^2 + \dots$.
-            So $S - \gamma S = 1$, and $S = 1/(1-\gamma)$.
+            Let $S = 1 + \gamma + \gamma^2 + \dots$. For $\gamma < 1$ this series converges, so $S$ is a finite number.
+            Then $\gamma S = \gamma + \gamma^2 + \dots$. So $S - \gamma S = 1$, and $S = 1/(1-\gamma)$.
+            At $\gamma = 1$ the series diverges, and this step fails.
             The first $n$ terms add up to $(1-\gamma^n)/(1-\gamma)$: the share $1 - \gamma^n$ of $S$.
-            Put $n = H = 1/(1-\gamma)$. Then $\gamma^H = (1 - 1/H)^H$, which tends to $1/e$ for a large $H$.
-            So the first $H$ steps carry about $1 - 1/e = {100 * (1 - math.exp(-1.0)):.0f}$ % of the weight.
+            Put $n = H = 1/(1-\gamma)$. Then $\gamma^H = (1 - 1/H)^H$.
+            This weight stays below $1/e$, and it tends to $1/e$ for a large $H$.
+            So the first $H$ steps carry more than $1 - 1/e = {100 * (1 - math.exp(-1.0)):.0f}$ % of the weight.
             Tests: `test_weights_sum_to_the_horizon`, `test_share_of_the_first_n_steps`,
-            `test_horizon_share_tends_to_one_minus_one_over_e` and `test_steps_for_share_is_the_smallest_n`.
+            `test_horizon_share_tends_to_one_minus_one_over_e`, `test_weight_at_the_horizon_stays_below_one_over_e`
+            and `test_steps_for_share_is_the_smallest_n`.
             """),
             "Derivation: the discount as a random stop": mo.md(r"""
             Let the robot stop after each step with the chance $1-\gamma$. It still runs at step $t$ with the chance $\gamma^t$.
@@ -1028,8 +1206,11 @@ def _(mo):
             $Q_{\text{ex}}(s,a) = \sum_{s'} P(s' \mid s,a)\,\big(r(s') + \gamma\, V_{\text{ex}}(s')\,[s' \text{ free}]\big)$.
             Define $U(s) = r(s) + \gamma V_{\text{ex}}(s)$ in a free cell, and $U(s) = r(s)$ in a terminal cell.
             Then $U$ solves the equation of this notebook with $R = r$.
-            So $Q(s,a) = R(s) + \gamma\, Q_{\text{ex}}(s,a)$: the same order of moves, so the same policy.
-            The test `test_reward_on_the_move_gives_the_same_q_values` checks this on the cliff world.
+            For $\gamma < 1$ that equation has only one solution, so $U = V$.
+            So $V(s) = R(s) + \gamma\, V_{\text{ex}}(s)$ and $Q(s,a) = R(s) + \gamma\, Q_{\text{ex}}(s,a)$ in every free cell.
+            For $\gamma > 0$ both forms give the same order of moves, so the same policy.
+            At $\gamma = 0$ the $R(s)$ form ties all moves, but the reward-on-move form still avoids the cliff.
+            The tests `test_reward_on_the_move_gives_the_same_q_values` and `test_zero_discount_separates_the_two_forms` check this.
             """),
         }
     )
@@ -1040,14 +1221,23 @@ def _(mo):
 def _(mo):
     _gamma, _moves, _pay = 0.95, 100, -1.0
     _h = horizon(_gamma)
+    _g_grid, _slip = 0.9, 0.01
+    _safe = solve_cliff_world(_g_grid, -1.0, -100.0, _slip)
+    _world = _safe["world"]
+    _rows = free_rows_to_cliff(_world, _safe["path"])
+    _extra = len(_safe["path"]) - 1 - fewest_moves(_world)
+    _v_safe = float(_safe["run"]["v"][_world["start"]])
+    _v_edge = edge_walk_value(_g_grid, -1.0, -100.0, _slip)
     mo.vstack(
         [
             mo.md(rf"""
             ## 4. Teach back
 
-            **Teach back.** A robot pays ${-_pay:.0f}$ for each step, so $R = {_pay:.0f}$. Its discount is $\gamma = {_gamma}$.
-            Its goal lies ${_moves}$ sure moves away. Estimate its value without a calculator.
-            Explain your estimate with the word horizon. Answer aloud before you open the answer.
+            **Teach back.** A robot stands ${_moves}$ sure moves from its goal, with the discount $\gamma = {_gamma}$.
+            Every cell on the way pays $R = {_pay:.0f}$, the start and the goal too.
+            Estimate the value of the start without a calculator, and explain the estimate with the word horizon.
+            At slip ${_slip}$ the robot of section 3 keeps {_rows} free row{'s' if _rows != 1 else ''} between itself and the cliff.
+            Explain why, with the words expected value and max. Answer aloud before you open the answer.
             """),
             mo.accordion(
                 {
@@ -1055,12 +1245,20 @@ def _(mo):
                     The horizon is $1/(1-\gamma) = {_h:.0f}$ steps. The goal lies about ${_moves / _h:.0f}$ horizons away.
                     Its weight $\gamma^{{{_moves}}} = {1 - share_of_first_steps(_gamma, _moves):.4f}$ is tiny.
                     So the robot sees an endless stream of $R = {_pay:.0f}$: $V \approx R/(1-\gamma) = {_pay * _h:.0f}$.
-                    The exact value is $R\,(1-\gamma^{{{_moves + 1}}})/(1-\gamma) = {path_value(_pay, _gamma, _moves):.2f}$.
+                    The exact value counts ${_moves + 1}$ payments, from the start to the goal:
+                    $R\,(1-\gamma^{{{_moves + 1}}})/(1-\gamma) = {path_value(_pay, _gamma, _moves):.2f}$.
+
+                    Next to the cliff, a move east slips into the cliff with the chance $\text{{slip}}/3 = {_slip / 3:.4f}$.
+                    That risk lowers the expected value of every move along the edge.
+                    The max of the Bellman equation picks the move with the larger expected value.
+                    The walk along the edge is worth $V(\text{{start}}) = {_v_edge:.2f}$.
+                    The detour costs {_extra} more moves but is worth ${_v_safe:.2f}$, so the max takes it.
                     """)
                 }
             ),
             mo.md(r"""
-            **Gap check.** If the answer did not come, reread section 2 and the derivation of the geometric series.
+            **Gap check.** If the first part did not come, reread section 2 and the derivation of the geometric series.
+            If the second part did not come, reread sections 1 and 3.
             Then read Sutton and Barto (2018), sections 3.3 and 3.6, or *AIMA* 3rd edition, sections 17.1 and 17.2.
             """),
         ]

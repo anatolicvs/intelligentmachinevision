@@ -52,11 +52,12 @@ Two facts about the notebook code. Read them before you compare your numbers.
 | Chapter section | Section 12.2 for the model. Problem 1 of the chapter exercises says "stationary" and $`\boldsymbol{z}_t = \boldsymbol{x}_t`$. |
 
 The motion model (Equation 12.3) gives the next state from the old state.
-The measurement model (Equation 12.4) maps the state to the measurement. The filter predicts with the first model and corrects with the second.
+The measurement model (Equation 12.4) maps the state to the measurement.
+The filter predicts with the first model and corrects with the second.
 
 ```math
 \begin{aligned}
-\textcolor{#3078db}{\boldsymbol{x}_t} &= \textcolor{#7d6cc4}{A_t}\boldsymbol{x}_{t-1} + B_t\boldsymbol{u}_t + \textcolor{#bd601c}{\boldsymbol{\epsilon}_t}
+\textcolor{#3078db}{\boldsymbol{x}_t} &= \textcolor{#7d6cc4}{A_t}\textcolor{#3078db}{\boldsymbol{x}_{t-1}} + B_t\boldsymbol{u}_t + \textcolor{#bd601c}{\boldsymbol{\epsilon}_t}
 \\ \textcolor{#168874}{\boldsymbol{z}_t} &= \textcolor{#7d6cc4}{C_t}\textcolor{#3078db}{\boldsymbol{x}_t} + \textcolor{#bd601c}{\boldsymbol{\delta}_t}
 \end{aligned}
 ```
@@ -101,6 +102,31 @@ Key formulas, in the order of the code:
 | Correct the mean | $`\boldsymbol{\mu}_t = \bar{\boldsymbol{\mu}}_t + K_t\tilde{\boldsymbol{z}}_t`$ | `mean = pred_mean + K @ innovation` |
 | Correct the covariance (Joseph form) | $`\Sigma_t = (I - K_tC)\bar{\Sigma}_t(I - K_tC)^{\top} + K_tRK_t^{\top}`$ | `cov = (I - K @ C) @ pred_cov @ (I - K @ C).T + K @ R @ K.T` |
 
+One filter step predicts the belief with the motion model and then corrects it with the reading.
+The gain weighs the predicted doubt against the sensor noise.
+
+```math
+\begin{aligned}
+\textcolor{#3078db}{\bar{\boldsymbol{\mu}}_t} &= A\boldsymbol{\mu}_{t-1}, \quad \bar{\Sigma}_t = A\Sigma_{t-1}A^{\top} + \textcolor{#bd601c}{Q}
+\\ \textcolor{#c05192}{K_t} &= \bar{\Sigma}_tC^{\top}S_t^{-1}, \quad S_t = C\bar{\Sigma}_tC^{\top} + \textcolor{#bd601c}{R}
+\\ \boldsymbol{\mu}_t &= \bar{\boldsymbol{\mu}}_t + K_t\textcolor{#bd601c}{\tilde{\boldsymbol{z}}_t}, \quad \tilde{\boldsymbol{z}}_t = \textcolor{#168874}{\boldsymbol{z}_t} - C\bar{\boldsymbol{\mu}}_t
+\end{aligned}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{\bar{\boldsymbol{\mu}}_t} &\quad \textcolor{#3078db}{\textbf{predicted mean}\text{: the guess before the reading}}
+\\ \textcolor{#bd601c}{Q} &\quad \textcolor{#bd601c}{\textbf{process noise covariance}\text{: adds motion doubt, here }0}
+\\ \textcolor{#c05192}{K_t} &\quad \textcolor{#c05192}{\textbf{Kalman gain}\text{: fraction of the innovation that is applied}}
+\\ \textcolor{#bd601c}{R} &\quad \textcolor{#bd601c}{\textbf{measurement noise covariance}\text{: sensor doubt, here }0.25\,I}
+\\ \textcolor{#bd601c}{\tilde{\boldsymbol{z}}_t} &\quad \textcolor{#bd601c}{\textbf{innovation}\text{: reading minus predicted reading}}
+\\ \textcolor{#168874}{\boldsymbol{z}_t} &\quad \textcolor{#168874}{\textbf{measurement}\text{: the 8 values that the sensor reads}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/06_kalman_1d.py`](../../interactive_math/robotics/06_kalman_1d.py).
+
 Why the Joseph form. Algorithm 1 uses it "for numerical stability".
 Section 12.2.2 derives the shorter form $`\Sigma_t = \bar{\Sigma}_t - K_tC\bar{\Sigma}_t`$. Both forms give the same matrix for the correct gain.
 The Joseph form is a sum of two products of the type $`M P M^{\top}`$. Rounding errors cannot make such a sum asymmetric or negative.
@@ -137,7 +163,7 @@ Check script: `pora_solutions/_notes/_review/ch12-kalman-filter/check_kalman_fil
 It compares them with references that do not use the solution code. Run it from the repository root:
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch12-kalman-filter/check_kalman_filter.py
 ```
 
@@ -259,7 +285,7 @@ The tool sets `MPLBACKEND=Agg` by default. The executed copy then has no plot.
 This command keeps the plots in the executed copy. The executed copy in the repository comes from this command:
 
 ```bash
-cd repository root
+# Run from the repository root.
 MPLBACKEND=module://matplotlib_inline.backend_inline .pixi/envs/pora/bin/python tools/pora_check.py --work pora_solutions run-one ch12/exercises/kalman_filter.ipynb --timeout 3000
 ```
 

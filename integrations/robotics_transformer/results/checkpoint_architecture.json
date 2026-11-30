@@ -1,0 +1,98 @@
+{
+ "tensorflow": "2.11.1",
+ "checkpoints": {
+  "rt1main": {
+   "training_checkpoint": "ckpt-424760",
+   "network_variables": 732,
+   "network_elements": 35339431,
+   "elements_by_part": {
+    "_action_token_emb": 131584,
+    "_image_tokenizer/_token_learner": 34376,
+    "_image_tokenizer/_tokenizer": 15797087,
+    "_transformer": 19376384
+   },
+   "transformer_layers": 8,
+   "model_width": 512,
+   "attention_heads": 8,
+   "key_dim_per_head": 128,
+   "feed_forward_kernel": [
+    512,
+    512
+   ],
+   "position_embedding_kernel": [
+    114,
+    512
+   ],
+   "output_kernel": [
+    512,
+    256
+   ],
+   "action_token_embedding_kernel": [
+    256,
+    512
+   ]
+  },
+  "rt1multirobot": {
+   "training_checkpoint": "ckpt-589960",
+   "network_variables": 760,
+   "network_elements": 111363239,
+   "elements_by_part": {
+    "_action_token_emb": 131584,
+    "_image_tokenizer/_token_learner": 34376,
+    "_image_tokenizer/_tokenizer": 15797087,
+    "_transformer": 95400192
+   },
+   "transformer_layers": 10,
+   "model_width": 1024,
+   "attention_heads": 8,
+   "key_dim_per_head": 256,
+   "feed_forward_kernel": [
+    1024,
+    1024
+   ],
+   "position_embedding_kernel": [
+    114,
+    1024
+   ],
+   "output_kernel": [
+    1024,
+    256
+   ],
+   "action_token_embedding_kernel": [
+    256,
+    512
+   ]
+  },
+  "rt1simreal": {
+   "training_checkpoint": "ckpt-660240",
+   "network_variables": 732,
+   "network_elements": 35339431,
+   "elements_by_part": {
+    "_action_token_emb": 131584,
+    "_image_tokenizer/_token_learner": 34376,
+    "_image_tokenizer/_tokenizer": 15797087,
+    "_transformer": 19376384
+   },
+   "transformer_layers": 8,
+   "model_width": 512,
+   "attention_heads": 8,
+   "key_dim_per_head": 128,
+   "feed_forward_kernel": [
+    512,
+    512
+   ],
+   "position_embedding_kernel": [
+    114,
+    512
+   ],
+   "output_kernel": [
+    512,
+    256
+   ],
+   "action_token_embedding_kernel": [
+    256,
+    512
+   ]
+  }
+ }
+}

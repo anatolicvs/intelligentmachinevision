@@ -6,7 +6,7 @@ The course files are private and gitignored: `third_party/_web/freiburg_ss23/` (
 "L14 p20" means page 20 of the PDF `files/slides/14-slam-landmark_fastslam.pdf`. Printed slide numbers can differ.
 "Alg. p4" means page 4 of `files/exercises/download/fastSLAM_algorithm.pdf`.
 "Ours" marks a statement, a number or a check that the course does not make.
-"Measured" numbers come from Slurm job 26014067 on `max-wn151.desy.de` (32 workers, 4.2 min), unless a row names another source.
+"Measured" numbers come from Slurm job 26014067 on one CPU node (32 workers, 4.2 min), unless a row names another source.
 Job 26013791 gave the same 50,346 values, except the times (section 11).
 
 ---
@@ -68,7 +68,7 @@ Source of the equation: L14 p12-p13 and p18. The course credits the factorizatio
 
 ### 1.2 Quick reference
 
-Run each command from `repository root`.
+Run each command from the repository root.
 The column "Test" names a function in [`tests/test_landmark_slam.py`](tests/test_landmark_slam.py).
 
 | Stage | Idea | Course source | Test | Our code |
@@ -234,7 +234,7 @@ It also gives a new landmark the covariance 0.5 I with no cross-covariance (`:29
 | Need | Value |
 |---|---|
 | Environment | pixi environment `pora` (NumPy, SciPy, Matplotlib, pytest). No GPU. |
-| Load pixi on Maxwell | `source /etc/profile.d/modules.sh` and `module load maxwell pixi` |
+| pixi | Install pixi (<https://pixi.sh>), or load it in your site file (template `tools/site.example.sh`). |
 | Pixi flag | `--frozen`. Without it, `pixi run` fails on a network fetch. |
 | Course data (optional) | `third_party/_web/freiburg_ss23/extracted/fastSLAM_framework/data/`. Without it, 2 tests skip and the demo uses the simulator. |
 | Knowledge | Particle filter: [`pora_solutions/_notes/ch13-particle-filter.md`](../../pora_solutions/_notes/ch13-particle-filter.md). EKF-SLAM: [`pora_solutions/_notes/ch14-ekf-slam.md`](../../pora_solutions/_notes/ch14-ekf-slam.md). |
@@ -243,36 +243,36 @@ It also gives a new landmark the covariance 0.5 I with no cross-covariance (`:29
 
 ## 5. Quickstart
 
-Run each command from `repository root`.
+Run each command from the repository root.
 
 1. Load pixi.
 
    ```bash
-   source /etc/profile.d/modules.sh && module load maxwell pixi
+   source tools/env.sh
    ```
 
 2. Run the tests. Each test checks one statement of this lesson.
 
    ```bash
-   cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam
+   pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam
    ```
 
 3. Run sheet 09 on the course data. The demo prints the numbers and writes `figures/00_course_run.png`.
 
    ```bash
-   cd repository root && pixi run --frozen -e pora python -m fundamentals.landmark_slam.demo
+   pixi run --frozen -e pora python -m fundamentals.landmark_slam.demo
    ```
 
 4. Submit the experiments to a CPU node. The job writes the JSON and the figures of section 7.
 
    ```bash
-   cd repository root && sbatch slurms/landmark_slam.sh
+   tools/submit.sh slurms/landmark_slam.sh
    ```
 
 5. Read the log of the job. Replace the number with the job ID that `sbatch` printed.
 
    ```bash
-   less logs/landmark_slam_26014067.out
+   less "${IMV_LOGS:-logs}/landmark_slam_26014067.out"
    ```
 
 Each stage below uses one loop: explanation, analogy, do, observe, teach back, gap check.
@@ -292,7 +292,7 @@ You can still test the noise values: a consistent EKF has a mean NIS of 2.
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "course_data or sheet09_noise"
+pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "course_data or sheet09_noise"
 ```
 
 **Observe.** EKF-SLAM on the course data, 1203 updates (readings of landmarks seen before):
@@ -373,7 +373,7 @@ Thrun's book uses the same letters for variances. The sheet 09 solution uses sta
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "motion_jacobians or odometry_std or particle_cloud"
+pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "motion_jacobians or odometry_std or particle_cloud"
 ```
 
 **Observe.** 20,000 particles, 40 steps, no readings: the cloud covariance equals the EKF covariance within 8 % (test).
@@ -439,7 +439,7 @@ A new landmark multiplies the weight by a constant $`p_0`$ (line 10). Ours: the 
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "measurement_jacobians or inverse_model or zero_noise or same_map or tiny_case"
+pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "measurement_jacobians or inverse_model or zero_noise or same_map or tiny_case"
 ```
 
 **Observe.** With zero noise and one particle, FastSLAM gives back the true path and the true landmarks to 1e-9 m (test).
@@ -471,17 +471,20 @@ A particle with weight $`w`$ gets $`\lfloor N w \rfloor`$ or $`\lceil N w \rceil
 \end{aligned}
 ```
 
+Drag the numbers in [`interactive_math/robotics/08_particle_filter.py`](../../interactive_math/robotics/08_particle_filter.py).
+
 L15 p33-p35 adds a rule: resample only when $`n_{eff}`$ falls below $`N/2`$.
 $`n_{eff}`$ is $`N`$ for equal weights and 1 when one particle has all the weight.
 
 ```math
-n_{eff} = 1 / \sum_k (\textcolor{#c05192}{w^{[k]}})^2, \qquad n_{eff} \lt \textcolor{#7d6cc4}{N/2}
+\textcolor{#7d6cc4}{n_{eff}} = 1 / \sum_k (\textcolor{#c05192}{w^{[k]}})^2, \qquad n_{eff} \lt \textcolor{#7d6cc4}{N/2}
 ```
 
 ```math
 % legend
 \begin{aligned}
-\textcolor{#c05192}{w^{[k]}} &\quad \textcolor{#c05192}{\textbf{particle weight}\text{: normalized, so all weights sum to 1}}
+\textcolor{#7d6cc4}{n_{eff}} &\quad \textcolor{#7d6cc4}{\textbf{effective number of particles}\text{: from 1 to N}}
+\\ \textcolor{#c05192}{w^{[k]}} &\quad \textcolor{#c05192}{\textbf{particle weight}\text{: normalized, so all weights sum to 1}}
 \\ \textcolor{#7d6cc4}{N/2} &\quad \textcolor{#7d6cc4}{\textbf{threshold}\text{: resample only when }n_{eff}\text{ falls below it}}
 \end{aligned}
 ```
@@ -493,7 +496,7 @@ Drag the numbers in [`interactive_math/robotics/08_particle_filter.py`](../../in
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "resampling or effective_sample"
+pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "resampling or effective_sample"
 ```
 
 **Observe.** SUS keeps the copy counts at floor or ceiling of $`Nw`$ (test). Over 4000 draws its count variance is below 30 % of the multinomial variance (test).
@@ -524,7 +527,7 @@ Bailey et al. (IROS 2006) used the same protocol for their EKF-SLAM consistency 
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "simulator or simulated"
+pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "simulator or simulated"
 ```
 
 **Observe.** `SimRun.write` writes `world.dat` and `sensor_data.dat` in the course format, and `ground_truth.dat` (ours). The course reader reads them back (test).
@@ -545,7 +548,7 @@ Then ask a second question: does the filter know how large its error is? NEES an
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m fundamentals.landmark_slam.experiments --only main,particles,noise --workers 32
+pixi run --frozen -e pora python -m fundamentals.landmark_slam.experiments --only main,particles,noise --workers 32
 ```
 
 **Observe.** 200 runs, course-like world, 9 landmarks, simulator defaults. Mean ± standard deviation over the runs:
@@ -623,7 +626,7 @@ Soon one ancestor remains. The old part of the path then has only one guess, and
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k merge
+pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k merge
 ```
 
 **Observe.** Two laps around the world, 20 landmarks, 100 runs for each row:
@@ -668,7 +671,7 @@ FastSLAM updates one 2x2 EKF in each particle. Its resampling copies N maps (L14
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m fundamentals.landmark_slam.experiments --only scaling --workers 1
+pixi run --frozen -e pora python -m fundamentals.landmark_slam.experiments --only scaling --workers 1
 ```
 
 **Observe.** Lawnmower path over 1000 landmarks, 1443 and 1466 steps (2 seeds), 6.2 readings per step, sensor range 0.45 m. One process, 2 runs per filter, median time per step in 20 bins of the map size.
@@ -711,7 +714,7 @@ The values are the 99.5 % and 99.99 % points of $`\chi^2(2)`$.
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "unknown_association or never_read"
+pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam -k "unknown_association or never_read"
 ```
 
 **Observe.** 100 runs per row. FastSLAM: N = 100, the particle with the largest weight at the end.
@@ -833,15 +836,15 @@ Answer: EKF-SLAM keeps one hypothesis. A wrong update moves the whole state. A F
 
 | Check | Command | Result on 2026-11-28 |
 |---|---|---|
-| Tests in the Slurm job | `sbatch slurms/landmark_slam.sh` | Slurm 26014067, `max-wn151`, AMD EPYC 9554: 37 passed in 2.3 s. Slurm 26013791: 37 passed in 5.0 s. |
-| Tests on the interactive node | `pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam` | 37 passed in 6.7 s (`max-wng018`). |
+| Tests in the Slurm job | `tools/submit.sh slurms/landmark_slam.sh` | Slurm 26014067, AMD EPYC 9554: 37 passed in 2.3 s. Slurm 26013791: 37 passed in 5.0 s. |
+| Tests on the interactive node | `pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam` | 37 passed in 6.7 s. |
 | Demo, course data | `pixi run --frozen -e pora python -m fundamentals.landmark_slam.demo` | Same numbers on both nodes: landmark RMSE 0.140 m (EKF) and 0.194 m (FastSLAM), NIS 0.036. |
 | Experiments | the same job | 6,900 runs in 146 s on 32 processes. Course study 9 s, scaling study 97 s. Job 4 min 24 s. |
 | Same results twice | compare the JSON of jobs 26013791 and 26014067 | 50,346 values equal. Only the times differ: EKF at 964 landmarks 93.6 ms and 93.4 ms. |
 | Smoke test | `python -m fundamentals.landmark_slam.experiments --quick --workers 8` | 2 min 11 s on the interactive node, before the first job. |
 | Figures | `python -m fundamentals.landmark_slam.experiments --plot-only` | 10 PNG files (0.7 MB) and the JSON (1.1 MB) in `figures/`. |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py fundamentals/landmark_slam/README.md` | 0 `long` findings. |
-| Logs | `logs/landmark_slam_26014067.out` | Tests, demo output, progress, summary. The `.err` file has only pixi warnings about `pixi.toml`. |
+| Logs | `logs/landmark_slam_26014067.out`, or the same name in `$IMV_LOGS` | Tests, demo output, progress, summary. The `.err` file has only pixi warnings about `pixi.toml`. |
 
 ### What did not run, and what the tests do not cover
 

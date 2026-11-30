@@ -102,6 +102,19 @@ Keys of the multi-cube scene (recorded with `--multicube`):
 
 `compute_actions.py` turns recorded states into actions: $`a_t = s_{t+1} - s_t`$.
 
+```math
+\textcolor{#3078db}{a_t} = \textcolor{#168874}{s_{t+1}} - \textcolor{#168874}{s_t}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{a_t} &\quad \textcolor{#3078db}{\textbf{action}\text{: what the policy learns to output}}
+\\ \textcolor{#168874}{s_{t+1}} &\quad \textcolor{#168874}{\textbf{next state}\text{: recorded state one step later}}
+\\ \textcolor{#168874}{s_t} &\quad \textcolor{#168874}{\textbf{current state}\text{: recorded state at step } t}
+\end{aligned}
+```
+
 | `--action-space` | Action | Trade-off |
 |---|---|---|
 | `ee` | End-effector position change, 3 values | Simplest to learn. No task here needs a rotation. |

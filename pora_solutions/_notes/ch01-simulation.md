@@ -74,6 +74,7 @@ Section 1.1.2 puts the highest derivative first in the state. The notebook puts 
 
 The differential equation sets the slope of the trajectory at each state and time.
 The initial condition selects one trajectory: the one that starts at $`\boldsymbol{x}_0`$.
+The bold $`\boldsymbol{x}_0`$ is the initial state vector, not the angle $`x_0`$ of Block 0.
 
 ```math
 \textcolor{#3078db}{\dot{\boldsymbol{x}}} = \textcolor{#7d6cc4}{h}(\boldsymbol{x}(t), t), \qquad \boldsymbol{x}(t_0) = \textcolor{#3078db}{\boldsymbol{x}_0}
@@ -158,7 +159,7 @@ The script executes the code cells of the solved notebook. Then it tests the fun
 Result on 2026-11-16: 29 of 29 checks passed.
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch01-simulation/check_simulation.py
 ```
 
@@ -204,6 +205,7 @@ For the small-angle model, Euler is stable only for $`\Delta t \lt\gamma l / g =
 
 Each Euler step multiplies the amplitude of the small-angle model by one fixed factor.
 The factor is less than 1 only for a step below this bound.
+With $`\gamma = 0.5`$, $`l = 1`$ and $`g = 9.81`$, the bound is 0.051 s.
 
 ```math
 \textcolor{#c05192}{\Delta t} < \textcolor{#7d6cc4}{\gamma} \textcolor{#7d6cc4}{l} / \textcolor{#7d6cc4}{g} = 0.051
@@ -225,7 +227,7 @@ The headless run uses the Agg backend. The executed copy in `pora_solutions/_exe
 Open the notebook in JupyterLab to see the plots. As an alternative, save them as PNG files:
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch01-simulation/render_plots.py pora_solutions/_notes/_review/ch01-simulation/plots
 ```
 
@@ -261,7 +263,7 @@ Review date: 2026-11-17. The reviewer is a second agent that did not write the s
 Review script: `pora_solutions/_notes/_review/ch01-simulation/review_independent.py`. Result: 29 of 29 checks passed.
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch01-simulation/review_independent.py
 ```
 

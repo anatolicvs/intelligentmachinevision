@@ -100,14 +100,45 @@ The flowchart is ours. The slides give the rules but no chart: S21 (use BC when)
 
 ### The two results that matter
 
+The first result links two losses. One is the training error on expert states. The other is the loss on the learner's own states.
+
 Behavioral cloning (S28, paraphrasing Ross and Bagnell 2010, Thm. 2.1):
 
 ```math
-L(a^*,a^*)=0,\quad \varepsilon=\mathbb E_{(s,a^*)\sim P^*}\,L(a^*,\pi_\theta(s))\ \Rightarrow\ \mathbb E_{s\sim P(s\mid\theta)}\,L(a^*(s),\pi_\theta(s))=O(T\varepsilon)
+L(a^*,a^*)=0,\quad \textcolor{#bd601c}{\varepsilon}=\mathbb E_{(s,a^*)\sim \textcolor{#168874}{P^*}}\,L(a^*,\textcolor{#3078db}{\pi_\theta}(s))\ \Rightarrow\ \mathbb E_{s\sim \textcolor{#3078db}{P(s\mid\theta)}}\,L(a^*(s),\pi_\theta(s))=O(\textcolor{#7d6cc4}{T}\textcolor{#bd601c}{\varepsilon})
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#bd601c}{\varepsilon} &\quad \textcolor{#bd601c}{\textbf{training error}\text{: mean loss on expert states}}
+\\ \textcolor{#168874}{P^*} &\quad \textcolor{#168874}{\textbf{expert state distribution}\text{: states in the demonstrations}}
+\\ \textcolor{#3078db}{\pi_\theta} &\quad \textcolor{#3078db}{\textbf{learner policy}\text{: maps a state to an action}}
+\\ \textcolor{#3078db}{P(s\mid\theta)} &\quad \textcolor{#3078db}{\textbf{learner state distribution}\text{: states the learner itself visits}}
+\\ \textcolor{#7d6cc4}{T} &\quad \textcolor{#7d6cc4}{\textbf{horizon}\text{: number of steps in one episode}}
+\end{aligned}
 ```
 
 "Error on T-step trajectory is $`O(T^2\varepsilon)`$" (S28). One mistake at step $`t`$ can cost every
 remaining step. The chance of a first mistake grows with $`t`$. Summed over $`T`$ steps, that gives $`T^2`$.
+
+The cost $`J`$ of a policy sums the task cost of each step over the $`T`$ steps of one episode. The bound says how much worse BC does than the expert.
+
+```math
+\textcolor{#3078db}{J(\pi_\theta)}\le \textcolor{#3078db}{J(\pi^*)}+O(\textcolor{#7d6cc4}{T^2}\textcolor{#bd601c}{\varepsilon})
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{J(\pi_\theta)} &\quad \textcolor{#3078db}{\textbf{learner cost}\text{: summed step cost of BC over T steps}}
+\\ \textcolor{#3078db}{J(\pi^*)} &\quad \textcolor{#3078db}{\textbf{expert cost}\text{: the same sum for the expert}}
+\\ \textcolor{#7d6cc4}{T^2} &\quad \textcolor{#7d6cc4}{\textbf{horizon squared}\text{: T slip chances, each costs up to T}}
+\\ \textcolor{#bd601c}{\varepsilon} &\quad \textcolor{#bd601c}{\textbf{training error}\text{: mean loss on expert states}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/learning/01_compounding_error.py`](../../../interactive_math/learning/01_compounding_error.py).
 
 DAgger (S32, the sequential learning reduction, verbatim):
 
@@ -129,12 +160,30 @@ For m=1
 The slides show the no-regret rate $`R_M=O(1/\sqrt M)`$ for DAgger (S33) but no $`O(\varepsilon T)`$ trajectory bound.
 That bound is Theorem 3.2 of Ross, Gordon and Bagnell (AISTATS 2011). Our experiment measures it.
 
+DAgger trains on expert labels for the learner's own states. Then each mistake costs a bounded number of steps, so the cost grows linearly in $`T`$.
+
+```math
+\textcolor{#3078db}{J(\pi_{\text{DAgger}})}\le \textcolor{#3078db}{J(\pi^*)}+O(\textcolor{#bd601c}{\varepsilon}\textcolor{#7d6cc4}{T})
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{J(\pi_{\text{DAgger}})} &\quad \textcolor{#3078db}{\textbf{DAgger cost}\text{: summed step cost of DAgger over T steps}}
+\\ \textcolor{#3078db}{J(\pi^*)} &\quad \textcolor{#3078db}{\textbf{expert cost}\text{: the same sum for the expert}}
+\\ \textcolor{#bd601c}{\varepsilon} &\quad \textcolor{#bd601c}{\textbf{training error}\text{: mean loss on the aggregated states}}
+\\ \textcolor{#7d6cc4}{T} &\quad \textcolor{#7d6cc4}{\textbf{horizon}\text{: number of steps in one episode}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/learning/01_compounding_error.py`](../../../interactive_math/learning/01_compounding_error.py).
+
 ## Prerequisites
 
 | Need | Value |
 |---|---|
 | Environment | pixi default environment (numpy, matplotlib). CPU only, no GPU. |
-| Load pixi | `source /etc/profile.d/modules.sh && module load maxwell pixi` |
+| pixi | Install pixi (<https://pixi.sh>), or load it in your site file (template `tools/site.example.sh`). |
 | Before this lesson | Exercise 1 of [`../../README.md`](../../README.md) (BC on the SO-101 arm) |
 
 ## Quickstart
@@ -142,12 +191,14 @@ That bound is Theorem 3.2 of Ross, Gordon and Bagnell (AISTATS 2011). Our experi
 1. Run the experiment. It prints the costs and saves `figures/compounding_error.png`.
 
    ```bash
+   # Run from the repository root.
    cd imitation_learning && pixi run --frozen python tutorials/icml2018_il/compounding_error_lab.py
    ```
 
 2. Run the tests.
 
    ```bash
+   # Run from the repository root.
    cd imitation_learning && pixi run --frozen python -m pytest -q tutorials/icml2018_il
    ```
 

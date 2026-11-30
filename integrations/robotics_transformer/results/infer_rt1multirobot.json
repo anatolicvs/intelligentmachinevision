@@ -1,0 +1,1381 @@
+{
+ "checkpoint": "rt1multirobot",
+ "checkpoint_dir": "third_party/robotics_transformer/trained_checkpoints/rt1multirobot",
+ "loader": "tf_agents SavedModelPyTFEagerPolicy(load_specs_from_pbtxt=True, use_tf_function=True)",
+ "time_step": "ts.transition (step type MID) for every step, as in the OXE RT-1-X colab",
+ "versions": {
+  "python": "3.10.22",
+  "tensorflow": "2.11.1",
+  "tf_agents": "0.15.0",
+  "numpy": "1.23.5"
+ },
+ "devices": [
+  "CPU"
+ ],
+ "cpu_count": 256,
+ "cpus_usable": 256,
+ "cpu_model": "AMD EPYC 9554 64-Core Processor",
+ "slurm_job": "26034618",
+ "token_order": [
+  "terminate_episode",
+  "world_vector",
+  "rotation_delta",
+  "gripper_closedness_action",
+  "base_displacement_vertical_rotation",
+  "base_displacement_vector"
+ ],
+ "observation_spec": {
+  "base_pose_tool_reached": {
+   "shape": [
+    7
+   ],
+   "dtype": "float32"
+  },
+  "gripper_closed": {
+   "shape": [
+    1
+   ],
+   "dtype": "float32"
+  },
+  "gripper_closedness_commanded": {
+   "shape": [
+    1
+   ],
+   "dtype": "float32"
+  },
+  "height_to_bottom": {
+   "shape": [
+    1
+   ],
+   "dtype": "float32"
+  },
+  "image": {
+   "shape": [
+    256,
+    320,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "natural_language_embedding": {
+   "shape": [
+    512
+   ],
+   "dtype": "float32"
+  },
+  "natural_language_instruction": {
+   "shape": [],
+   "dtype": "string"
+  },
+  "orientation_box": {
+   "shape": [
+    2,
+    3
+   ],
+   "dtype": "float32"
+  },
+  "orientation_start": {
+   "shape": [
+    4
+   ],
+   "dtype": "float32"
+  },
+  "robot_orientation_positions_box": {
+   "shape": [
+    3,
+    3
+   ],
+   "dtype": "float32"
+  },
+  "rotation_delta_to_go": {
+   "shape": [
+    3
+   ],
+   "dtype": "float32"
+  },
+  "src_rotation": {
+   "shape": [
+    4
+   ],
+   "dtype": "float32"
+  },
+  "vector_to_go": {
+   "shape": [
+    3
+   ],
+   "dtype": "float32"
+  },
+  "workspace_bounds": {
+   "shape": [
+    3,
+    3
+   ],
+   "dtype": "float32"
+  }
+ },
+ "action_spec": {
+  "base_displacement_vector": {
+   "shape": [
+    2
+   ],
+   "dtype": "float32",
+   "minimum": -1.0,
+   "maximum": 1.0
+  },
+  "base_displacement_vertical_rotation": {
+   "shape": [
+    1
+   ],
+   "dtype": "float32",
+   "minimum": -3.1415927410125732,
+   "maximum": 3.1415927410125732
+  },
+  "gripper_closedness_action": {
+   "shape": [
+    1
+   ],
+   "dtype": "float32",
+   "minimum": -1.0,
+   "maximum": 1.0
+  },
+  "rotation_delta": {
+   "shape": [
+    3
+   ],
+   "dtype": "float32",
+   "minimum": -1.5707963705062866,
+   "maximum": 1.5707963705062866
+  },
+  "terminate_episode": {
+   "shape": [
+    3
+   ],
+   "dtype": "int32",
+   "minimum": 0,
+   "maximum": 1
+  },
+  "world_vector": {
+   "shape": [
+    3
+   ],
+   "dtype": "float32",
+   "minimum": -1.0,
+   "maximum": 1.0
+  }
+ },
+ "policy_state_spec": {
+  "action_tokens": {
+   "shape": [
+    6,
+    11,
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "image": {
+   "shape": [
+    6,
+    256,
+    320,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "step_num": {
+   "shape": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "t": {
+   "shape": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "dtype": "int32"
+  }
+ },
+ "timing_s": {
+  "import": 1.73,
+  "load": 23.41
+ },
+ "load_avg_1min_at_start": 14.1,
+ "runs": {
+  "zeros": {
+   "steps": 8,
+   "embedding_l2_norm": 0.0,
+   "determinism_second_episode": {
+    "actions_equal": true,
+    "tokens_equal": true,
+    "max_abs_action_diff": 0.0
+   },
+   "actions_inside_spec_bounds": true,
+   "token_parity": {
+    "eager": {
+     "values_not_bit_equal": 59,
+     "max_abs_diff": 2.384185791015625e-07
+    },
+    "graph": {
+     "values_not_bit_equal": 0,
+     "max_abs_diff": 0.0
+    },
+    "values_per_step": 13,
+    "bit_equal_in_graph_mode": true
+   },
+   "timing_s": {
+    "first_step_incl_trace": 1.295,
+    "steps_after_first": 15,
+    "mean": 1.3181,
+    "median": 1.3212,
+    "min": 1.2828,
+    "max": 1.3486
+   },
+   "mode_tokens": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "episode": [
+    {
+     "step": 0,
+     "tokens": [
+      1,
+      124,
+      136,
+      126,
+      146,
+      140,
+      157,
+      192,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       0.5058825016021729
+      ],
+      "rotation_delta": [
+       0.22791945934295654,
+       0.1539996862411499,
+       0.3634392023086548
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.027450919151306152,
+       0.06666672229766846,
+       -0.01176464557647705
+      ]
+     }
+    },
+    {
+     "step": 1,
+     "tokens": [
+      1,
+      124,
+      126,
+      128,
+      146,
+      157,
+      157,
+      192,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       0.5058825016021729
+      ],
+      "rotation_delta": [
+       0.22791945934295654,
+       0.3634392023086548,
+       0.3634392023086548
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.027450919151306152,
+       -0.01176464557647705,
+       0.003921627998352051
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "tokens": [
+      1,
+      124,
+      132,
+      127,
+      131,
+      123,
+      140,
+      224,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       0.7568628787994385
+      ],
+      "rotation_delta": [
+       0.04311990737915039,
+       -0.05543982982635498,
+       0.1539996862411499
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.027450919151306152,
+       0.035294175148010254,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 3,
+     "tokens": [
+      1,
+      124,
+      132,
+      127,
+      131,
+      123,
+      132,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       0.04311990737915039,
+       -0.05543982982635498,
+       0.05543994903564453
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.027450919151306152,
+       0.035294175148010254,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tokens": [
+      1,
+      124,
+      129,
+      127,
+      71,
+      123,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.696078360080719,
+       -0.05543982982635498,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.027450919151306152,
+       0.011764764785766602,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 5,
+     "tokens": [
+      1,
+      128,
+      129,
+      127,
+      131,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       0.04311990737915039,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       0.003921627998352051,
+       0.011764764785766602,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 6,
+     "tokens": [
+      1,
+      128,
+      129,
+      127,
+      131,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       0.04311990737915039,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       0.003921627998352051,
+       0.011764764785766602,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 7,
+     "tokens": [
+      1,
+      128,
+      129,
+      127,
+      131,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       0.04311990737915039,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       0.003921627998352051,
+       0.011764764785766602,
+       -0.0039215087890625
+      ]
+     }
+    }
+   ],
+   "open_source_vs_savedmodel": {
+    "training_checkpoint": "ckpt-589960",
+    "error": "IndexError: Read less bytes than requested"
+   }
+  },
+  "noise": {
+   "steps": 8,
+   "embedding_l2_norm": 1.0,
+   "determinism_second_episode": {
+    "actions_equal": true,
+    "tokens_equal": true,
+    "max_abs_action_diff": 0.0
+   },
+   "actions_inside_spec_bounds": true,
+   "token_parity": {
+    "eager": {
+     "values_not_bit_equal": 48,
+     "max_abs_diff": 2.384185791015625e-07
+    },
+    "graph": {
+     "values_not_bit_equal": 0,
+     "max_abs_diff": 0.0
+    },
+    "values_per_step": 13,
+    "bit_equal_in_graph_mode": true
+   },
+   "timing_s": {
+    "first_step_incl_trace": 1.328,
+    "steps_after_first": 15,
+    "mean": 1.2882,
+    "median": 1.2855,
+    "min": 1.2305,
+    "max": 1.3352
+   },
+   "mode_tokens": [
+    1,
+    140,
+    140,
+    103,
+    1,
+    1,
+    1,
+    1
+   ],
+   "episode": [
+    {
+     "step": 0,
+     "tokens": [
+      1,
+      128,
+      128,
+      128,
+      142,
+      141,
+      138,
+      0,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -1.0
+      ],
+      "rotation_delta": [
+       0.17863965034484863,
+       0.1663196086883545,
+       0.12935972213745117
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       0.003921627998352051,
+       0.003921627998352051,
+       0.003921627998352051
+      ]
+     }
+    },
+    {
+     "step": 1,
+     "tokens": [
+      140,
+      128,
+      128,
+      118,
+      142,
+      142,
+      138,
+      58,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.5450980067253113
+      ],
+      "rotation_delta": [
+       0.17863965034484863,
+       0.17863965034484863,
+       0.12935972213745117
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       0.003921627998352051,
+       0.003921627998352051,
+       -0.07450973987579346
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "tokens": [
+      140,
+      129,
+      128,
+      118,
+      142,
+      142,
+      142,
+      58,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.5450980067253113
+      ],
+      "rotation_delta": [
+       0.17863965034484863,
+       0.17863965034484863,
+       0.17863965034484863
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       0.011764764785766602,
+       0.003921627998352051,
+       -0.07450973987579346
+      ]
+     }
+    },
+    {
+     "step": 3,
+     "tokens": [
+      103,
+      128,
+      129,
+      58,
+      151,
+      111,
+      151,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       0.28951942920684814,
+       -0.2032794952392578,
+       0.28951942920684814
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       0.003921627998352051,
+       0.011764764785766602,
+       -0.5450980067253113
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tokens": [
+      1,
+      128,
+      128,
+      58,
+      157,
+      128,
+      157,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       0.3634392023086548,
+       0.00616002082824707,
+       0.3634392023086548
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       0.003921627998352051,
+       0.003921627998352051,
+       -0.5450980067253113
+      ]
+     }
+    },
+    {
+     "step": 5,
+     "tokens": [
+      1,
+      127,
+      130,
+      127,
+      141,
+      127,
+      127,
+      0,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -1.0
+      ],
+      "rotation_delta": [
+       0.1663196086883545,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       0.019607901573181152,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 6,
+     "tokens": [
+      1,
+      127,
+      130,
+      0,
+      141,
+      127,
+      127,
+      0,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -1.0
+      ],
+      "rotation_delta": [
+       0.1663196086883545,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       0.019607901573181152,
+       -1.0
+      ]
+     }
+    },
+    {
+     "step": 7,
+     "tokens": [
+      1,
+      127,
+      130,
+      0,
+      141,
+      127,
+      127,
+      0,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -1.0
+      ],
+      "rotation_delta": [
+       0.1663196086883545,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       0.019607901573181152,
+       -1.0
+      ]
+     }
+    }
+   ],
+   "open_source_vs_savedmodel": {
+    "training_checkpoint": "ckpt-589960",
+    "error": "IndexError: Read less bytes than requested"
+   }
+  },
+  "noise_wide": {
+   "steps": 8,
+   "embedding_l2_norm": 13.1909,
+   "determinism_second_episode": {
+    "actions_equal": true,
+    "tokens_equal": true,
+    "max_abs_action_diff": 0.0
+   },
+   "actions_inside_spec_bounds": true,
+   "token_parity": {
+    "eager": {
+     "values_not_bit_equal": 31,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    "graph": {
+     "values_not_bit_equal": 0,
+     "max_abs_diff": 0.0
+    },
+    "values_per_step": 13,
+    "bit_equal_in_graph_mode": true
+   },
+   "timing_s": {
+    "first_step_incl_trace": 1.309,
+    "steps_after_first": 15,
+    "mean": 1.2794,
+    "median": 1.2752,
+    "min": 1.2489,
+    "max": 1.3078
+   },
+   "mode_tokens": [
+    253,
+    11,
+    45,
+    1,
+    166,
+    252,
+    39,
+    39
+   ],
+   "episode": [
+    {
+     "step": 0,
+     "tokens": [
+      253,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.9921568632125854,
+       -0.9921568632125854
+      ],
+      "base_displacement_vertical_rotation": [
+       -3.116952896118164
+      ],
+      "gripper_closedness_action": [
+       -0.9921568632125854
+      ],
+      "rotation_delta": [
+       -1.558476448059082,
+       -1.558476448059082,
+       -1.558476448059082
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       -0.9921568632125854,
+       -0.9921568632125854,
+       -0.9921568632125854
+      ]
+     }
+    },
+    {
+     "step": 1,
+     "tokens": [
+      11,
+      229,
+      229,
+      229,
+      229,
+      229,
+      229,
+      229,
+      229,
+      229,
+      229
+     ],
+     "action": {
+      "base_displacement_vector": [
+       0.7960785627365112,
+       0.7960785627365112
+      ],
+      "base_displacement_vertical_rotation": [
+       2.5009543895721436
+      ],
+      "gripper_closedness_action": [
+       0.7960785627365112
+      ],
+      "rotation_delta": [
+       1.2504771947860718,
+       1.2504771947860718,
+       1.2504771947860718
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       0.7960785627365112,
+       0.7960785627365112,
+       0.7960785627365112
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "tokens": [
+      45,
+      229,
+      229,
+      229,
+      229,
+      229,
+      229,
+      229,
+      229,
+      229,
+      229
+     ],
+     "action": {
+      "base_displacement_vector": [
+       0.7960785627365112,
+       0.7960785627365112
+      ],
+      "base_displacement_vertical_rotation": [
+       2.5009543895721436
+      ],
+      "gripper_closedness_action": [
+       0.7960785627365112
+      ],
+      "rotation_delta": [
+       1.2504771947860718,
+       1.2504771947860718,
+       1.2504771947860718
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       0.7960785627365112,
+       0.7960785627365112,
+       0.7960785627365112
+      ]
+     }
+    },
+    {
+     "step": 3,
+     "tokens": [
+      1,
+      109,
+      109,
+      109,
+      229,
+      109,
+      229,
+      229,
+      229,
+      229,
+      229
+     ],
+     "action": {
+      "base_displacement_vector": [
+       0.7960785627365112,
+       0.7960785627365112
+      ],
+      "base_displacement_vertical_rotation": [
+       2.5009543895721436
+      ],
+      "gripper_closedness_action": [
+       0.7960785627365112
+      ],
+      "rotation_delta": [
+       1.2504771947860718,
+       -0.22791945934295654,
+       1.2504771947860718
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.14509797096252441,
+       -0.14509797096252441,
+       -0.14509797096252441
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tokens": [
+      166,
+      109,
+      229,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      229
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.14509797096252441,
+       0.7960785627365112
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.4558389186859131
+      ],
+      "gripper_closedness_action": [
+       -0.14509797096252441
+      ],
+      "rotation_delta": [
+       -0.22791945934295654,
+       -0.22791945934295654,
+       -0.22791945934295654
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       -0.14509797096252441,
+       0.7960785627365112,
+       -0.14509797096252441
+      ]
+     }
+    },
+    {
+     "step": 5,
+     "tokens": [
+      252,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109,
+      109
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.14509797096252441,
+       -0.14509797096252441
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.4558389186859131
+      ],
+      "gripper_closedness_action": [
+       -0.14509797096252441
+      ],
+      "rotation_delta": [
+       -0.22791945934295654,
+       -0.22791945934295654,
+       -0.22791945934295654
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       -0.14509797096252441,
+       -0.14509797096252441,
+       -0.14509797096252441
+      ]
+     }
+    },
+    {
+     "step": 6,
+     "tokens": [
+      39,
+      229,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.2549019455909729,
+       -0.2549019455909729
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.8007981777191162
+      ],
+      "gripper_closedness_action": [
+       -0.2549019455909729
+      ],
+      "rotation_delta": [
+       -0.4003990888595581,
+       -0.4003990888595581,
+       -0.4003990888595581
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       0.7960785627365112,
+       -0.2549019455909729,
+       -0.2549019455909729
+      ]
+     }
+    },
+    {
+     "step": 7,
+     "tokens": [
+      39,
+      95,
+      95,
+      95,
+      126,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.2549019455909729,
+       -0.2549019455909729
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.8007981777191162
+      ],
+      "gripper_closedness_action": [
+       -0.2549019455909729
+      ],
+      "rotation_delta": [
+       -0.01847994327545166,
+       -0.4003990888595581,
+       -0.4003990888595581
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       -0.2549019455909729,
+       -0.2549019455909729,
+       -0.2549019455909729
+      ]
+     }
+    }
+   ],
+   "open_source_vs_savedmodel": {
+    "training_checkpoint": "ckpt-589960",
+    "error": "IndexError: Read less bytes than requested"
+   }
+  }
+ }
+}

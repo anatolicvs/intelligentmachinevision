@@ -73,11 +73,26 @@ def loop_covariances(n_landmarks, q, r):
 
 
 @app.function
+def variance_after_closure(n_landmarks, q, r):
+    """Closed form of the variances of landmarks i = 1..L after the closure, one axis.
+
+    Before the closure Sigma_ii = (i - 1) q + r, Sigma_iR = (i - 1) q and Sigma_i1 = 0 for i >= 2.
+    The update subtracts (Sigma_i1 - Sigma_iR)^2 / S with S = L q + 2 r; landmark 1 keeps r - r^2 / S.
+    For i >= 2 this is a parabola in i - 1 with its top at S / (2 q) = L / 2 + r / q.
+    """
+    s = n_landmarks * q + 2.0 * r
+    k = np.arange(n_landmarks, dtype=float)  # k = i - 1
+    out = k * q + r - (k * q) ** 2 / s
+    out[0] = r - r * r / s
+    return out
+
+
+@app.function
 def bridge_variance(n_landmarks, q):
     """Variance of landmark i = 1..L after a closure with r -> 0: q (i - 1)(L - i + 1) / L.
 
-    Landmark i sits at a fixed offset from pose i - 1. The closure fixes the sum of all L motion
-    noises, and a partial sum of i - 1 of them then has the variance of a Brownian bridge.
+    Landmark i sits at a fixed offset from pose i - 1, so it inherits W_{i-1}, the sum of i - 1 motion noises.
+    The closure fixes W_L. Gaussian conditioning gives Var(W_k | W_L) = k q - (k q)^2 / (L q): a Brownian bridge.
     """
     i = np.arange(1, n_landmarks + 1)
     return q * (i - 1) * (n_landmarks - i + 1) / n_landmarks
@@ -87,7 +102,8 @@ def bridge_variance(n_landmarks, q):
 def robot_variance_after_closure(n_landmarks, q, r):
     """Two independent estimates of the final pose: dead reckoning (variance L q) and landmark 1 (variance 2 r).
 
-    Information adds: 1 / var = 1 / (L q) + 1 / (2 r).
+    Information adds, as in the 1D Kalman update (Thrun, Burgard and Fox 2005, section 3.2):
+    1 / var = 1 / (L q) + 1 / (2 r).
     """
     return 1.0 / (1.0 / (n_landmarks * q) + 1.0 / (2.0 * r))
 
@@ -97,6 +113,20 @@ def correlation(cov):
     """Correlation matrix rho_ij = Sigma_ij / sqrt(Sigma_ii Sigma_jj). All diagonal entries must be positive."""
     sd = np.sqrt(np.diag(cov))
     return cov / np.outer(sd, sd)
+
+
+@app.function
+def landmark_pair(a, b, n_landmarks):
+    """Two different landmarks of a loop with n_landmarks >= 2, from the requested numbers a and b.
+
+    Each number is clamped to 1..L. If both then name one landmark, b moves one landmark away:
+    to the next one, or to the one before at the end of the loop.
+    """
+    a = min(max(int(round(a)), 1), n_landmarks)
+    b = min(max(int(round(b)), 1), n_landmarks)
+    if a == b:
+        b = a + 1 if a < n_landmarks else a - 1
+    return a, b
 
 
 @app.function
@@ -194,11 +224,11 @@ def normalized_weights(logw):
 
 @app.function
 def mixture_moments(states, variances, logw):
-    """Law of total covariance for weighted particles that carry Gaussian landmarks.
+    """Law of total covariance (Brillinger 1969) for weighted particles that carry Gaussian landmarks.
 
     states (n, d): pose and landmark means of each particle. variances (n, d): the variance inside each
     particle, 0 for the pose. A particle has no cross terms (the factorization), so `within` is diagonal.
-    n_eff = 1 / sum_k (w^[k])^2 for normalized weights.
+    n_eff = 1 / sum_k (w^[k])^2 for normalized weights (Kong, Liu and Wong, JASA 1994).
     """
     w = normalized_weights(logw)
     mean = w @ states
@@ -207,6 +237,29 @@ def mixture_moments(states, variances, logw):
     within = np.diag(w @ variances)
     return {"mean": mean, "within": within, "between": between, "total": within + between,
             "n_eff": 1.0 / float(np.sum(w * w))}
+
+
+@app.function
+def effective_share(n_landmarks, q, r, offsets=(0.0, 0.0)):
+    """Limit of n_eff / N for many particles after the closure. One factor per entry of offsets (one per axis).
+
+    Per axis the end poses spread with A = L q, so the closure innovation has the variance A around its
+    mean m (the offset). The weight is N(innovation; 0, B) with B = 2 r. Two Gaussian integrals give
+    E[w]^2 / E[w^2] = sqrt(B (2A + B)) / (A + B) * exp(-m^2 A / ((A + B)(2A + B))).
+    Two axes with m = 0 give the bound 4 r (L q + r) / (L q + 2 r)^2.
+    """
+    a, b = n_landmarks * q, 2.0 * r
+    share = 1.0
+    for m in offsets:
+        share *= math.sqrt(b * (2.0 * a + b)) / (a + b) * math.exp(-m * m * a / ((a + b) * (2.0 * a + b)))
+    return share
+
+
+@app.function
+def relative_gap(estimate, reference, rows):
+    """Largest |estimate - reference| on the block rows x rows, as a share of the largest reference variance there."""
+    block = np.ix_(rows, rows)
+    return float(np.max(np.abs(estimate[block] - reference[block])) / np.max(np.diag(reference)[rows]))
 
 
 @app.function
@@ -266,6 +319,15 @@ def fastslam_loop(world, q, r, n_particles, seed=11):
 
 
 @app.function
+def particle_mixture(world, q, r, n_particles, seed=11):
+    """FastSLAM on the loop world, and the weighted moments of its x axis. State [x_L, m_1, ..., m_L]."""
+    fs = fastslam_loop(world, q, r, n_particles, seed=seed)
+    mix = mixture_moments(np.column_stack([fs["paths"][:, -1, 0], fs["mu"][:, :, 0]]),
+                          np.column_stack([np.zeros(n_particles), fs["var"]]), fs["logw"])
+    return fs, mix
+
+
+@app.function
 def ellipse_points(center, cov, scale=2.0, n=64):
     """n points of the ellipse (p - c)^T cov^-1 (p - c) = scale^2: c + scale V sqrt(Lambda) (cos t, sin t).
 
@@ -286,17 +348,17 @@ def recall_cards():
         ("A robot with pose variance P sees a new landmark: z = m - x + v, v ~ N(0, r). What are Var(m) and Cov(x, m)?",
          "Var(m) = P + r and Cov(x, m) = P. The new row of Sigma copies the robot row."),
         ("Why does a loop closure also shrink landmarks that the robot does not see at that moment?",
-         "The gain of landmark j is K_j = (Sigma_j1 - Sigma_jR) / S. These cross-covariances are not zero, "
-         "so the correction reaches every correlated landmark."),
+         "Landmark j shrinks by K_j^2 S = (Sigma_j1 - Sigma_jR)^2 / S. So it shrinks when its error correlates "
+         "with the innovation, that is, when Sigma_j1 != Sigma_jR. On our loop Sigma_j1 = 0, so Sigma_jR carries the whole correction."),
         ("State the FastSLAM factorization and the reason it holds.",
-         "p(x_1:t, m | z, u) = p(x_1:t | z, u) prod_i p(m_i | x_1:t, z). Given the whole path, "
-         "each reading involves one landmark, so the landmarks are independent."),
+         "p(x_1:t, m | z, u, c) = p(x_1:t | z, u, c) prod_i p(m_i | x_1:t, z, c), with known correspondences c. "
+         "Given the whole path, each reading involves one known landmark, so the landmarks are independent."),
         ("Where does the correlation of EKF-SLAM go in FastSLAM?",
          "Into the spread of the particles: Cov(m_a, m_b) = E[Cov(m_a, m_b | path)] + Cov(E[m_a | path], E[m_b | path]). "
          "The first term is 0 for a != b."),
         ("Why does FastSLAM need many particles to close a large loop?",
-         "The closure weighs whole paths. When L q is large against r, the paths spread much wider than "
-         "the reading allows. Few particles agree with the reading, and n_eff falls."),
+         "The closure weighs whole paths. When L q is large against 2r, the paths spread much wider than "
+         "the reading allows. For many particles, n_eff / N tends to at most 4r(Lq + r) / (Lq + 2r)^2."),
     ]
 
 
@@ -335,6 +397,20 @@ def test_closure_follows_the_brownian_bridge_for_tiny_r():
 
 
 @app.function
+def test_variance_after_closure_is_a_parabola():
+    # The closed form against the EKF recursion, and the widest landmark at the top i - 1 = L/2 + r/q.
+    for n in (3, 5, 8, 13, 16):
+        for q in (0.03, 0.1, 0.7):
+            for r in (0.01, 0.2, 0.9):
+                after = np.diag(loop_covariances(n, q, r)["after"])[1:]
+                assert np.allclose(after, variance_after_closure(n, q, r), rtol=1e-12, atol=1e-12)
+                top = n / 2 + r / q
+                if top < n - 1 and abs(top - math.floor(top) - 0.5) < 1e-6:
+                    continue  # two landmarks tie
+                assert int(np.argmax(after)) == min(math.floor(top + 0.5), n - 1)
+
+
+@app.function
 def test_robot_after_closure_combines_two_estimates():
     for n, q, r in [(8, 0.1, 0.2), (16, 1.0, 0.01), (3, 0.01, 1.0)]:
         cov = loop_covariances(n, q, r)
@@ -350,6 +426,19 @@ def test_closure_gain_is_zero_without_cross_covariances():
     assert np.all(gain[2:] == 0.0) and gain[0] != 0.0 and gain[1] != 0.0
     _, full_gain, _ = closure_update(before, 1, 0.2)
     assert np.all(np.abs(full_gain[2:]) > 0.01)
+
+
+@app.function
+def test_closure_fills_row_one_and_fades_the_robot_row():
+    # Closed forms of the update with S = L q + 2 r: Sigma'_1j = r (j - 1) q / S and Sigma'_1R = L q r / S.
+    for n, q, r in [(3, 0.01, 1.0), (8, 0.1, 0.2), (16, 1.0, 0.01), (5, 0.3, 0.05)]:
+        cov = loop_covariances(n, q, r)
+        before, after, s = cov["before"], cov["after"], n * q + 2.0 * r
+        j = np.arange(2, n + 1)
+        assert before[1, 0] == 0.0 and np.all(before[1, j] == 0.0)
+        assert abs(after[1, 0] - n * q * r / s) < 1e-12
+        assert np.allclose(after[1, j], r * (j - 1) * q / s, atol=1e-12)
+        assert np.all(correlation(after)[0, j] < correlation(before)[0, j])
 
 
 @app.function
@@ -401,20 +490,68 @@ def test_fastslam_mixture_equals_ekf_slam():
 
 
 @app.function
+def test_effective_share_matches_the_gaussian_integrals():
+    # 400,000 particles on one axis, for two mean innovations m. Over 20 particle seeds the estimate of
+    # n_eff / N had a standard deviation of about 0.0005. The tolerance 0.006 is 12 standard deviations,
+    # so a correct formula fails with a probability far below 1e-6.
+    n, q, r = 6, 0.1, 0.2
+    u, z = np.full(n, 0.5), np.linspace(1.0, 2.0, n)
+    noise = np.random.default_rng(8).standard_normal((400_000, n))
+    for m in (0.0, 0.6):
+        w = normalized_weights(fastslam_loop_1d(u, z, z[0] - u.sum() + m, q, r, noise)["logw"])
+        assert abs(1.0 / float(np.sum(w * w)) / len(w) - effective_share(n, q, r, offsets=(m,))) < 0.006
+    assert abs(effective_share(n, q, r) - 4 * r * (n * q + r) / (n * q + 2 * r) ** 2) < 1e-12
+
+
+@app.function
 def test_the_plane_is_two_independent_axes():
-    # The 2D wrappers of the plots: each axis is the 1D filter, and a particle weight multiplies the two axes.
+    # Independent 2D computations: one least-squares solve over both axes with 2 x 2 noise blocks, the closure
+    # weight as one 2D Gaussian density, and a Monte Carlo run of the 2D proposal. The plot wrappers stack two
+    # 1D filters instead. Monte Carlo: 100,000 paths give each entry of Cov(x_L) a standard error of at most
+    # 0.45 % of L q, and the mean a standard error of 0.32 % of sqrt(L q). The 3 % tolerances are about 7 and
+    # 9 standard errors, so a correct filter fails with a probability far below 1e-6.
     q, r, n = 0.2, 0.1, 7
     world = loop_world(n, q, r)
-    ekf, fs = ekf_slam_loop(world, q, r), fastslam_loop(world, q, r, 50, seed=3)
-    noise = np.random.default_rng(3).standard_normal((2000, 16, 2))[:50, :n]
-    logw = np.zeros(50)
+    x0 = world["way"][0]
+    rows, rhs, noise_vars = [], [], []
+    for k in range(2 * n + 1):  # unknown j < n is x_{j+1}; unknown n + i is m_{i+1}
+        block = np.zeros((2, 4 * n))
+        if k < n:  # x_{k+1} - x_k = u_{k+1}
+            terms, value, var = [(k, 1.0)] + ([(k - 1, -1.0)] if k else []), world["u"][k] + (x0 if k == 0 else 0.0), q
+        elif k < 2 * n:  # m_{i+1} - x_i = z_{i+1}
+            i = k - n
+            terms, value, var = [(k, 1.0)] + ([(i - 1, -1.0)] if i else []), world["z"][i] + (x0 if i == 0 else 0.0), r
+        else:  # the closure: m_1 - x_L = z_close
+            terms, value, var = [(n, 1.0), (n - 1, -1.0)], world["z_close"], r
+        for j, sign in terms:
+            block[:, 2 * j:2 * j + 2] = sign * np.eye(2)
+        rows.append(block)
+        rhs.append(value)
+        noise_vars.append(var * np.eye(2))
+    a, b = np.vstack(rows), np.concatenate(rhs)
+    info = np.zeros((2 * len(rows), 2 * len(rows)))
+    for k, cov_k in enumerate(noise_vars):
+        info[2 * k:2 * k + 2, 2 * k:2 * k + 2] = np.linalg.inv(cov_k)
+    cov = np.linalg.inv(a.T @ info @ a)
+    mean = cov @ a.T @ info @ b
+    keep = 2 * np.array([n - 1] + list(range(n, 2 * n)))  # x_L, m_1 .. m_L
+    ekf = ekf_slam_loop(world, q, r)
     for d in range(2):
-        args = (world["u"][:, d], world["z"][:, d], world["z_close"][d], q, r)
-        assert np.allclose(ekf["mean_after"][:, d], ekf_slam_loop_1d(*args, x0=world["way"][0, d])["mean_after"])
-        one = fastslam_loop_1d(*args, noise[:, :, d], x0=world["way"][0, d])
-        assert np.allclose(fs["mu"][:, :, d], one["mu"])
-        logw += one["logw"]
-    assert np.allclose(fs["logw"], logw)
+        assert np.allclose(mean[keep + d], ekf["mean_after"][:, d], atol=1e-9)
+        for e in range(2):
+            assert np.allclose(cov[np.ix_(keep + d, keep + e)], ekf["cov_after"] if d == e else 0.0, atol=1e-10)
+    fs = fastslam_loop(world, q, r, 50, seed=3)
+    q_read = 2.0 * r * np.eye(2)  # Sigma_1 + r I after a first sighting with r I
+    for k in range(50):
+        mu1 = fs["paths"][k, 0] + world["z"][0]
+        nu = world["z_close"] - (mu1 - fs["paths"][k, -1])
+        logpdf = -0.5 * nu @ np.linalg.solve(q_read, nu) - 0.5 * math.log(np.linalg.det(2.0 * math.pi * q_read))
+        assert abs(fs["logw"][k] - logpdf) < 1e-10
+        assert np.allclose(fs["mu"][k, 0], mu1 + r * np.eye(2) @ np.linalg.solve(q_read, nu))
+        assert np.allclose(fs["mu"][k, 1:], fs["paths"][k, 1:-1] + world["z"][1:])
+    ends = fastslam_loop(world, q, r, 100_000, seed=4)["paths"][:, -1]  # each step adds N(0, q I)
+    assert np.allclose(np.cov(ends.T), n * q * np.eye(2), atol=0.03 * n * q)
+    assert np.allclose(ends.mean(axis=0), x0 + world["u"].sum(axis=0), atol=0.03 * math.sqrt(n * q))
 
 
 @app.function
@@ -435,6 +572,17 @@ def test_effective_sample_size_counts_equal_weights():
 
 
 @app.function
+def test_the_pair_is_always_two_landmarks():
+    for n in range(3, 17):
+        for a in range(1, 17):
+            for b in range(1, 17):
+                pa, pb = landmark_pair(a, b, n)
+                assert pa != pb and 1 <= pa <= n and 1 <= pb <= n
+                if a != b and max(a, b) <= n:
+                    assert (pa, pb) == (a, b)
+
+
+@app.function
 def test_ellipse_points_lie_at_two_sigma():
     center, cov = np.array([1.0, -2.0]), np.array([[0.5, 0.3], [0.3, 0.4]])
     d = ellipse_points(center, cov, scale=2.0) - center
@@ -450,7 +598,9 @@ def _():
     STATE = {"light": "#246bce", "dark": "#75a7ff"}
     UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     MODEL = {"light": "#6f5cbd", "dark": "#b9a8ff"}
-    return MODEL, ObservablePlot, STATE, TangleLatex, UNCERTAINTY, mo
+    # A note on a fixed term gets a neutral gray, so that it does not look like a draggable number.
+    NEUTRAL = {"light": "#444444", "dark": "#cccccc"}
+    return MODEL, NEUTRAL, ObservablePlot, STATE, TangleLatex, UNCERTAINTY, mo
 
 
 @app.cell(hide_code=True)
@@ -500,7 +650,7 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(MODEL, TangleLatex, UNCERTAINTY, mo):
+def _(MODEL, NEUTRAL, TangleLatex, UNCERTAINTY, mo):
     loop = mo.ui.anywidget(
         TangleLatex(
             latex=(
@@ -517,10 +667,10 @@ def _(MODEL, TangleLatex, UNCERTAINTY, mo):
                 "r": {"value": 0.2, "min_value": 0.01, "max_value": 1.0, "step": 0.01, "digits": 2, "color": UNCERTAINTY},
             },
             notes={
-                "nrm": {"text": "error that robot and map share", "color": UNCERTAINTY},
+                "nrm": {"text": "error that robot and map share", "color": NEUTRAL},
                 "nl": "landmarks around the loop",
-                "nq": {"text": "motion noise per step", "side": "top"},
-                "nr": "noise of one reading",
+                "nq": {"text": "motion noise variance per step", "side": "top"},
+                "nr": "noise variance of one reading",
             },
             theme="light",
         )
@@ -571,6 +721,7 @@ def _(ObservablePlot, loop, mo):
                 Plot.dot(est, { x: "x", y: "y", fill: "#246bce", r: 3 }),
                 Plot.dot(truth, { x: "x", y: "y", symbol: "plus", stroke: "#222222", strokeWidth: 2, r: 5 }),
                 Plot.text(truth, { x: "x", y: "y", text: "i", dx: 11, dy: -9, fill: "#222222" }),
+                Plot.dot(endTrue, { x: "x", y: "y", symbol: "triangle", stroke: "#444444", strokeWidth: 1.5, r: 6 }),
                 Plot.dot(robot0, { x: "x", y: "y", symbol: "triangle", stroke: "#246bce", strokeWidth: 2, r: 6 }),
                 Plot.dot(robot1, { x: "x", y: "y", symbol: "triangle", fill: "#246bce", r: 6 }),
             ],
@@ -579,7 +730,7 @@ def _(ObservablePlot, loop, mo):
         variables={
             "span": _span, "path": _points(world["path"]), "before": _before, "after": _after, "drag": _drag,
             "reading": _reading, "est": _points(ekf["mean_after"][1:]), "truth": _truth,
-            "robot0": _points(_robot0), "robot1": _points(ekf["mean_after"][0]),
+            "endTrue": _points(world["path"][-1]), "robot0": _points(_robot0), "robot1": _points(ekf["mean_after"][0]),
         },
         width=430,
         height=442,
@@ -626,11 +777,15 @@ def _(ObservablePlot, loop, mo):
             ),
             mo.md(
                 rf"""
-                Per axis, the robot has $\sigma = {_sd_b[0]:.2f}$ m before the closure and ${_sd_a[0]:.2f}$ m after it.
+                Per axis, the robot has $\sigma = {_sd_b[0]:.3f}$ m before the closure and ${_sd_a[0]:.3f}$ m after it.
                 Landmark {_n} has ${_sd_b[-1]:.2f}$ m before and ${_sd_a[-1]:.2f}$ m after.
-                Light orange disks: radius $\sigma$ before the closure. Orange circles: radius $\sigma$ after it. Dashed gray: after it, before your last drag.
-                Gray line: the true path. Crosses: true landmarks. Blue triangles: robot estimate before (open) and after (filled) the closure.
-                Teal: the closure reading, drawn from the open triangle. Heat maps: white is $\rho = 0$, dark orange is $\rho = 1$.
+                Light orange disks: radius $\sigma$ before the closure. Orange circles: radius $\sigma$ after it.
+                Dashed gray: the orange circles at the start of a drag. They show only while you hold a number.
+                Gray line and open gray triangle: the true path and the true end pose. Crosses: true landmarks.
+                Blue dots: landmark estimates after the closure. Blue triangles: robot estimate before (open) and after (filled) the closure.
+                Teal: the closure reading, drawn from the open blue triangle.
+                It misses the center of the light disk of landmark 1 by the innovation.
+                Heat maps: white is $\rho = 0$, dark orange is $\rho = 1$.
                 The blue frame marks the robot row and column: $\Sigma_{{RR}}$ and $\Sigma_{{RM}}$.
                 """
             ),
@@ -648,6 +803,12 @@ def _(ekf, loop, mo):
     _most = int(np.argmax(_sd_b[1:] - _sd_a[1:])) + 1
     _mid = _n // 2 + 1
     _P, _S, _K = ekf["cov_before"], ekf["s"], ekf["gain"]
+    _top = _n / 2 + _r / _q  # i - 1 at the top of the parabola
+    if _top > _n - 1:
+        _shape = f"The top lies past landmark {_n}, so the last circle is the largest."
+    else:
+        _shape = "Near its top the parabola is flat, so the circles there look alike."
+    _rho_b, _rho_a = correlation(ekf["cov_before"]), correlation(ekf["cov_after"])
     mo.md(rf"""
     **Analogy.** You walk through a dark room and touch the furniture. Each step adds doubt about where you stand.
     Every chair you put on your mental map inherits that doubt.
@@ -655,19 +816,29 @@ def _(ekf, loop, mo):
 
     **Do.** Predict first, then drag to check:
 
-    1. Which landmark keeps the largest circle after the closure? Is it the last one?
+    1. Drag $r$ up to 1.0. Does the largest circle after the closure move to the last landmark?
     2. Drag $L$ from 8 to 16. Does the robot's $\sigma$ after the closure grow like $\sqrt{{L q}}$, as it does before?
-    3. Drag $r$ down to 0.01. Where does the largest circle move?
+    3. Drag $r$ down to 0.01. Which row of the heat maps changes most at the closure: $R$ or 1?
 
     **Observe.** The largest circle after the closure belongs to landmark {_worst} of {_n}, with $\sigma = {_sd_a[_worst]:.2f}$ m.
+    After the closure, landmark $i \ge 2$ has the variance $(i-1)q + r - (i-1)^2 q^2/S$, with $S = Lq + 2r = {_S:.2f}$.
+    This parabola in $i$ has its top at $i - 1 = L/2 + r/q = {_top:.2f}$. {_shape}
     Landmark {_most} shrinks most, from ${_sd_b[_most]:.2f}$ m to ${_sd_a[_most]:.2f}$ m. The closure ties the end of the loop to its start.
     Landmark {_mid} in the middle has $\sigma = {_sd_a[_mid]:.2f}$ m.
     For $r \to 0$ it tends to $\sqrt{{q\,(i-1)(L-i+1)/L}} = {math.sqrt(bridge_variance(_n, _q)[_mid - 1]):.2f}$ m, with $i = {_mid}$.
-    The robot falls from $\sqrt{{L q}} = {_sd_b[0]:.2f}$ m to ${_sd_a[0]:.2f}$ m, below $\sqrt{{2 r}} = {math.sqrt(2 * _r):.2f}$ m.
+
+    The robot falls from $\sqrt{{L q}} = {_sd_b[0]:.3f}$ m to $\sigma_R' = {_sd_a[0]:.3f}$ m.
     Two estimates combine: dead reckoning with variance $L q$, and landmark 1 with variance $2r$.
+    Information adds: $1/\sigma_R'^2 = 1/(Lq) + 1/(2r) = {1 / (_n * _q):.2f} + {1 / (2 * _r):.2f} = {1 / _sd_a[0] ** 2:.2f}\ \text{{m}}^{{-2}}$.
+    So $\sigma_R'$ stays below both: $\sigma_R'/\sqrt{{Lq}} = {_sd_a[0] / _sd_b[0]:.3f}$ and $\sigma_R'/\sqrt{{2r}} = {_sd_a[0] / math.sqrt(2 * _r):.3f}$.
+
     The gain of landmark {_n} is $K_L = (\Sigma_{{L1}} - \Sigma_{{LR}})/S = ({_P[_n, 1]:.3f} - {_P[_n, 0]:.3f})/{_S:.3f} = {_K[_n]:.3f}$.
     Here $\Sigma_{{L1}}$ is zero: the robot saw landmark 1 from the exact start pose.
     So the whole correction of landmark {_n} flows through $\Sigma_{{RM}}$. Without it, the closure cannot move landmark {_n}.
+
+    Heat maps: $\rho_{{RL}}$ falls from {_rho_b[0, _n]:.2f} to {_rho_a[0, _n]:.2f}, to {_rho_a[0, _n] / _rho_b[0, _n]:.3f} times its old value.
+    $\rho_{{1L}}$ rises from {_rho_b[1, _n]:.2f} to {_rho_a[1, _n]:.2f}. Row 1 starts at zero for the same reason as $\Sigma_{{L1}}$.
+    The closure ties landmark 1 to the whole loop, so row 1 turns positive. The rest of the robot row falls.
     """)
     return
 
@@ -678,44 +849,47 @@ def _(mo):
     ## 2. Given the path, the landmarks are independent
 
     Each reading links one pose and one landmark. If you knew the whole path, each landmark would be a separate small problem.
-    That is the Rao-Blackwellized factorization:
+    The correspondences $c$ say which landmark each reading sees. With known $c$, this gives the Rao-Blackwellized factorization:
 
-    $$p(x_{1:t}, m \mid z, u) = p(x_{1:t} \mid z, u) \prod_{i=1}^{L} p(m_i \mid x_{1:t}, z).$$
+    $$p(x_{1:t}, m \mid z, u, c) = p(x_{1:t} \mid z, u, c) \prod_{i=1}^{L} p(m_i \mid x_{1:t}, z, c).$$
 
     It needs the whole path $x_{1:t}$, not only the last pose: the robot saw each landmark from an earlier pose.
     FastSLAM samples the first factor with $N$ particles, one path each. Each particle keeps one small EKF per landmark, without cross terms.
-    At the closure, paths that agree with the reading get a larger weight.
-    The correlations of EKF-SLAM come back as the spread of the particles. With $k$ the particle index and its weight:
+    So FastSLAM is Rao-Blackwellized: it samples only the path and computes the landmarks of each path in closed form.
+    At the closure, paths that agree with the reading get a larger weight $w^{[k]}$.
+    The correlations of EKF-SLAM come back as the spread of the particles.
+    $\mathbb{E}_k$ and $\operatorname{Cov}_k$ average over the particles $k$ with the weights $w^{[k]}$:
 
     $$\Sigma_{ab} = \mathbb{E}_k\big[\Sigma^{[k]}_{ab}\big] + \operatorname{Cov}_k\big(\mu^{[k]}_a,\ \mu^{[k]}_b\big).$$
 
     For two different landmarks $a \neq b$ the first term is zero. The plots use the loop of section 1, with its $L$, $q$ and $r$.
-    If $a$ or $b$ is above $L$, the plots use landmark $L$.
+    If $a$ or $b$ is above $L$, the plots use landmark $L$. If both then name one landmark, $b$ moves one landmark away.
+    The effective sample size $n_{\text{eff}} = 1/\sum_k (w^{[k]})^2$ counts the particles that carry the weight.
     Sources: Freiburg deck `14-slam-landmark_fastslam` p12-20. Murphy, NIPS 1999; Montemerlo, Thrun, Koller and Wegbreit, AAAI 2002.
-    Thrun, Burgard and Fox, *Probabilistic Robotics* (2005), chapter 13.
+    Thrun, Burgard and Fox, *Probabilistic Robotics* (2005), chapter 13. $n_{\text{eff}}$: Kong, Liu and Wong, JASA 1994.
     """)
     return
 
 
 @app.cell(hide_code=True)
-def _(MODEL, STATE, TangleLatex, UNCERTAINTY, mo):
+def _(MODEL, STATE, TangleLatex, mo):
     rbpf = mo.ui.anywidget(
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
-                r"p(x_{1:t}, m \mid z, u) &= \note{npath}{p(x_{1:t} \mid z, u)} \prod_{i=1}^{L} \note{nlm}{p(m_i \mid x_{1:t}, z)} \\"
+                r"p(x_{1:t}, m \mid z, u, c) &= \note{npath}{p(x_{1:t} \mid z, u, c)} \prod_{i=1}^{L} \note{nlm}{p(m_i \mid x_{1:t}, z, c)} \\"
                 r"\Sigma_{ab} &= \mathbb{E}_k\big[\Sigma^{[k]}_{ab}\big] + \operatorname{Cov}_k\big(\mu^{[k]}_a,\ \mu^{[k]}_b\big) \\"
                 r"N &= \note{nn}{\tangle{N}}, \quad a = \note{na}{\tangle{a}}, \quad b = \note{nb}{\tangle{b}}"
                 r"\end{aligned}"
             ),
             parameters={
                 "N": {"value": 1000, "min_value": 20, "max_value": 2000, "step": 10, "digits": 0, "color": MODEL},
-                "a": {"value": 4, "min_value": 1, "max_value": 16, "step": 1, "digits": 0, "color": MODEL},
-                "b": {"value": 5, "min_value": 1, "max_value": 16, "step": 1, "digits": 0, "color": MODEL},
+                "a": {"value": 5, "min_value": 1, "max_value": 16, "step": 1, "digits": 0, "color": MODEL},
+                "b": {"value": 6, "min_value": 1, "max_value": 16, "step": 1, "digits": 0, "color": MODEL},
             },
             notes={
                 "npath": {"text": "the path: N weighted particles", "color": STATE},
-                "nlm": {"text": "one small EKF per landmark", "color": UNCERTAINTY},
+                "nlm": {"text": "one small EKF per landmark", "color": STATE},
                 "nn": "number of particles",
                 "na": "first landmark of the pair",
                 "nb": "second landmark of the pair",
@@ -731,22 +905,22 @@ def _(ObservablePlot, ekf, loop, mo, rbpf, world):
     _q, _r = loop.values["q"], loop.values["r"]
     _n = len(world["u"])
     _N = int(round(rbpf.values["N"]))
-    _a, _b = min(int(round(rbpf.values["a"])), _n), min(int(round(rbpf.values["b"])), _n)
-    fs = fastslam_loop(world, _q, _r, _N)
-    mix = mixture_moments(np.column_stack([fs["paths"][:, -1, 0], fs["mu"][:, :, 0]]),
-                          np.column_stack([np.zeros(_N), fs["var"]]), fs["logw"])
+    _ra, _rb = int(round(rbpf.values["a"])), int(round(rbpf.values["b"]))
+    pair = landmark_pair(_ra, _rb, _n)
+    _a, _b = pair
+    fs, mix = particle_mixture(world, _q, _r, _N)
     _w = normalized_weights(fs["logw"])
     _opacity = 0.12 + 0.88 * _w / np.max(_w)
     _shown = np.arange(min(_N, 300))
     _heavy = np.argsort(_w)[::-1][:25]
 
-    # Committed values (before the last drag) for the dashed reference ellipse.
+    # Committed values for the dashed reference ellipse: the state at the start of a drag.
     _v0, _c0 = loop.committed_values, rbpf.committed_values
     _n0 = int(round(_v0["L"]))
     _ekf0 = ekf_slam_loop(loop_world(_n0, _v0["q"], _v0["r"]), _v0["q"], _v0["r"])
-    _a0, _b0 = min(int(round(_c0["a"])), _n0), min(int(round(_c0["b"])), _n0)
+    _a0, _b0 = landmark_pair(_c0["a"], _c0["b"], _n0)
 
-    def _pair(cov, i, j):
+    def _block2(cov, i, j):
         return np.array([[cov[i, i], cov[i, j]], [cov[j, i], cov[j, j]]])
 
     def _points(xy, **extra):
@@ -756,7 +930,7 @@ def _(ObservablePlot, ekf, loop, mo, rbpf, world):
     _paths = [{"x": float(fs["paths"][k, t, 0]), "y": float(fs["paths"][k, t, 1]), "k": int(k), "o": float(_opacity[k])}
               for k in _heavy for t in range(_n + 1)]
     _guesses = [{"x": float(fs["mu"][k, i - 1, 0]), "y": float(fs["mu"][k, i - 1, 1]), "o": float(_opacity[k])}
-                for k in _shown for i in sorted({_a, _b})]
+                for k in _shown for i in (_a, _b)]
     _circles = [{"x": float(p[0]), "y": float(p[1]), "id": i}
                 for i in range(1, _n + 1)
                 for p in ellipse_points(ekf["mean_after"][i], np.eye(2) * ekf["cov_after"][i, i], scale=1.0, n=40)]
@@ -786,12 +960,10 @@ def _(ObservablePlot, ekf, loop, mo, rbpf, world):
     # Right: x offsets of the particle guesses of landmarks a and b from the EKF-SLAM mean.
     _dx = fs["mu"][:, _a - 1, 0] - ekf["mean_after"][_a, 0]
     _dy = fs["mu"][:, _b - 1, 0] - ekf["mean_after"][_b, 0]
-    _ekf_pair = _pair(ekf["cov_after"], _a, _b)
-    _mix_pair = _pair(mix["total"], _a, _b)
+    _ekf_pair = _block2(ekf["cov_after"], _a, _b)
+    _mix_pair = _block2(mix["total"], _a, _b)
     _top = int(np.argmax(_w))
     _own = np.diag([fs["var"][_top, _a - 1], fs["var"][_top, _b - 1]])  # no cross term inside a particle
-    if _a == _b:
-        _own = np.full((2, 2), fs["var"][_top, _a - 1])
     _mix_center = [mix["mean"][_a] - ekf["mean_after"][_a, 0], mix["mean"][_b] - ekf["mean_after"][_b, 0]]
     _pspan = 2.6 * math.sqrt(max(_ekf_pair[0, 0], _ekf_pair[1, 1]))
     pair_plot = ObservablePlot(
@@ -817,57 +989,85 @@ def _(ObservablePlot, ekf, loop, mo, rbpf, world):
             "ekfE": _points(ellipse_points([0.0, 0.0], _ekf_pair)),
             "mixE": _points(ellipse_points(_mix_center, _mix_pair)),
             "ownE": _points(ellipse_points([_dx[_top], _dy[_top]], _own)),
-            "drag": _points(ellipse_points([0.0, 0.0], _pair(_ekf0["cov_after"], _a0, _b0))),
+            "drag": _points(ellipse_points([0.0, 0.0], _block2(_ekf0["cov_after"], _a0, _b0))),
         },
         width=410,
         height=416,
     )
+    if (_a, _b) == (_ra, _rb):
+        _why = ""
+    elif max(_ra, _rb) <= _n:
+        _why = f"The formula names landmark {_ra} twice, so $b$ moves one landmark away."
+    else:
+        _why = f"The formula asks for landmarks {_ra} and {_rb}, but this loop has only {_n} landmarks."
     mo.vstack(
         [
             rbpf,
             mo.hstack([particle_map, pair_plot], justify="start", gap=1.5),
             mo.md(
                 rf"""
+                The plots use landmarks $a = {_a}$ and $b = {_b}$. {_why}
                 Left: the paths of the {len(_heavy)} heaviest of {_N} particles.
-                Dots: the guesses of landmarks {_a} and {_b} in {len(_shown)} particles. A darker blue means a larger weight. Dark gray circles: EKF-SLAM after the closure, radius $\sigma$.
+                Dots: the guesses of landmarks {_a} and {_b} in {len(_shown)} particles. A darker blue means a larger weight.
+                Dark gray circles: EKF-SLAM after the closure, radius $\sigma$.
                 Right: each dot is one particle, at its x offsets of landmarks {_a} and {_b} from the EKF-SLAM mean.
                 The spread of the dots is the between term. Ellipses at $2\sigma$: dark gray for EKF-SLAM, orange for the heaviest particle alone.
-                The blue ellipse adds the within term to the spread of the dots. Dashed gray: EKF-SLAM before your last drag.
+                The blue ellipse adds the within term to the spread of the dots.
+                Dashed gray: EKF-SLAM at the start of a drag. It shows only while you hold a number.
                 """
             ),
         ],
         gap=0.6,
     )
-    return fs, mix
+    return fs, mix, pair
 
 
 @app.cell(hide_code=True)
-def _(ekf, fs, mix, mo, rbpf, world):
+def _(ekf, loop, mix, mo, pair, rbpf, world):
+    _q, _r = loop.values["q"], loop.values["r"]
     _n = len(world["u"])
     _N = int(round(rbpf.values["N"]))
-    _a, _b = min(int(round(rbpf.values["a"])), _n), min(int(round(rbpf.values["b"])), _n)
+    _a, _b = pair
     _P, _T, _W, _B = ekf["cov_after"], mix["total"], mix["within"], mix["between"]
     _ab = np.ix_([_a, _b], [_a, _b])
     _rho_ekf, _rho_pf = correlation(_P[_ab])[0, 1], correlation(_T[_ab])[0, 1]
-    _var_b = fs["var"][:, _b - 1]
+    _rows = [0, _a, _b]
+    _gap = relative_gap(_T, _P, _rows)
+    _gaps = [relative_gap(particle_mixture(world, _q, _r, _N, seed=_s)[1]["total"], _P, _rows) for _s in range(11, 21)]
+    _mean_gap = float(np.mean(_gaps))
+    _limit = effective_share(_n, _q, _r, offsets=ekf["innovation"])
+    # 10 %: about the sampling gap 1 / sqrt(n_eff) of 100 equally weighted particles.
+    if _mean_gap <= 0.10:
+        _verdict = "So the weighted spread of the particles carries the covariance of EKF-SLAM."
+    else:
+        _verdict = (rf"With $n_{{\text{{eff}}}} = {mix['n_eff']:.0f}$ of $N = {_N}$, too few paths carry the weight "
+                    "for a reliable copy of EKF-SLAM.")
     mo.md(rf"""
-    **Analogy.** Many hikers sketch the same trail, each from their own step count.
-    Each hiker draws every sign relative to their own path. A hiker who drifted east draws all later signs too far east.
-    So the sketches disagree together, and that shared disagreement is the correlation.
+    **Analogy.** Friends redraw one hiker's trail from the same step log and sign readings, each guessing a different drift.
+    A friend who guesses an eastward drift puts all later signs too far east, so the sketches disagree together.
+    Back at the first sign, the sketches that put it in the right place earn more trust.
 
     **Do.** Predict first, then drag to check:
 
-    1. Inside one particle, are landmarks $a$ and $b$ correlated? Look at the orange ellipse.
-    2. Drag $N$ down to 20, then up to 2000. When does the blue ellipse match the gray one?
-    3. Drag $r$ of section 1 down to 0.01. How many particles keep a real weight after the closure?
+    1. Drag $a$ and $b$ to other landmarks. Does the orange ellipse of one particle ever tilt?
+    2. Drag $r$ of section 1 down to 0.01. How many particles keep a real weight after the closure?
+    3. Keep $r = 0.01$ and drag $N$ from 20 up to 2000. When does the blue ellipse match the gray one?
 
     **Observe.** After the closure, the weights leave $n_{{\text{{eff}}}} = {mix["n_eff"]:.0f}$ of $N = {_N}$ particles.
+    The end poses of the paths spread with the variance $Lq = {_n * _q:.2f}$ per axis.
+    The closure weight falls off with the variance $2r = {2 * _r:.2f}$.
+    For many particles, $n_{{\text{{eff}}}}/N$ tends to {_limit:.3g} here, and never above $4r(Lq + r)/(Lq + 2r)^2 = {effective_share(_n, _q, _r):.3g}$.
+
     For landmarks {_a} and {_b}, EKF-SLAM gives $\Sigma_{{ab}} = {_P[_a, _b]:.3f}$.
     The particles give ${_W[_a, _b]:.3f} + {_B[_a, _b]:.3f} = {_T[_a, _b]:.3f}$: within plus between.
-    Inside one particle the pair is independent, yet the cloud has $\rho = {_rho_pf:.2f}$. EKF-SLAM has $\rho = {_rho_ekf:.2f}$.
+    Inside one particle the pair is independent. The cloud has $\rho = {_rho_pf:.2f}$, and EKF-SLAM has $\rho = {_rho_ekf:.2f}$.
     For landmark {_b} alone: within ${_W[_b, _b]:.3f}$ plus between ${_B[_b, _b]:.3f}$ gives ${_T[_b, _b]:.3f}$, against ${_P[_b, _b]:.3f}$ in EKF-SLAM.
-    Every particle holds the variance ${float(_var_b.min()):.3f}$ for landmark {_b}: $r$ divided by its number of readings.
-    The block $\Sigma_{{RM}}$ returns too: $\operatorname{{Cov}}_k(x^{{[k]}}, \mu^{{[k]}}_b) = {_T[0, _b]:.3f}$, against ${_P[0, _b]:.3f}$ in EKF-SLAM.
+    Every particle holds the variance ${_W[_b, _b]:.3f}$ for landmark {_b}: $r$ divided by its number of readings.
+    For the robot, the cloud gives $\operatorname{{Cov}}_k(x^{{[k]}}, \mu^{{[k]}}_b) = {_T[0, _b]:.3f}$, against $\Sigma_{{Rb}} = {_P[0, _b]:.3f}$ in EKF-SLAM.
+
+    On the block of $x$, $m_a$ and $m_b$, the largest gap is {100 * _gap:.1f} % of the largest variance.
+    Over {len(_gaps)} particle seeds this gap averages {100 * _mean_gap:.1f} %.
+    It shrinks like $1/\sqrt{{n_{{\text{{eff}}}}}}$ on average, not at every drag. {_verdict}
     """)
     return
 
@@ -882,40 +1082,83 @@ def _(mo):
             $$\operatorname{Cov}(e_m, e_s) = \operatorname{Cov}(e_x, e_s), \qquad \operatorname{Var}(e_m) = \operatorname{Var}(e_x) + r.$$
 
             So the new row of $\Sigma$ copies the robot row, and its diagonal entry adds $r$.
-            Deck `13-slam` p27 gives the general form $\Sigma_{MM} = G_R \Sigma_{RR} G_R^\top + G_z R\, G_z^\top$ and $\Sigma_{MX} = G_R \Sigma_{RX}$.
-            Here $G_R = G_z = I$. The test `test_first_sighting_copies_the_robot_row` checks this with sampled errors.
+            Deck `13-slam` p27 gives the general form for a new landmark $m_{\text{new}} = g(x, z)$.
+            The Jacobians are $G_R = \partial g / \partial x$ and $G_z = \partial g / \partial z$. For each old block $s \in \lbrace R, m_1, \dots, m_L \rbrace$:
+
+            $$\Sigma_{m_{\text{new}} m_{\text{new}}} = G_R \Sigma_{RR} G_R^\top + G_z\, (r I)\, G_z^\top, \qquad \Sigma_{m_{\text{new}} s} = G_R \Sigma_{R s}.$$
+
+            The old blocks keep their values. Here $G_R = G_z = I$.
+            The test `test_first_sighting_copies_the_robot_row` checks this with sampled errors.
             """),
             "Derivation: the loop closure reaches every landmark": mo.md(r"""
             The closure reads $z = m_1 - x + v$, so $H = e_1 - e_R$ and
 
             $$S = \Sigma_{11} + \Sigma_{RR} - 2\,\Sigma_{R1} + r, \qquad K = \Sigma H^\top / S, \qquad K_j = (\Sigma_{j1} - \Sigma_{jR}) / S.$$
 
+            The update subtracts $K_j^2 S = (\Sigma_{j1} - \Sigma_{jR})^2 / S$ from the variance of landmark $j$.
+            So landmark $j$ shrinks only when its error correlates with the innovation, that is, when $\Sigma_{j1} \neq \Sigma_{jR}$.
             With zero cross-covariances, $K_j = 0$ for every landmark $j \ge 2$ (`test_closure_gain_is_zero_without_cross_covariances`).
+
+            On our loop $\Sigma_{i1} = 0$ and $\Sigma_{iR} = (i-1)\,q$ for $i \ge 2$, and $S = Lq + 2r$.
+            So landmark $i \ge 2$ ends with the variance $(i-1)q + r - (i-1)^2 q^2/S$.
+            The slope of this parabola in $i - 1$ is zero at $i - 1 = S/(2q) = L/2 + r/q$.
+            `test_variance_after_closure_is_a_parabola` checks the formula and the widest landmark against the filter.
+            Row 1 becomes $\Sigma'_{1i} = r\,(i-1)\,q/S > 0$ and $\Sigma'_{1R} = Lqr/S > 0$; before the closure both were zero.
+            `test_closure_fills_row_one_and_fades_the_robot_row` checks this, and that the rest of the robot row falls.
+
             Before the closure the robot has the variance $Lq$. Landmark 1 and the reading give a second estimate with the variance $2r$.
-            Information adds: $1/\sigma_R'^2 = 1/(Lq) + 1/(2r)$ (`test_robot_after_closure_combines_two_estimates`).
-            For $r \to 0$ the closure fixes the sum of all motion noises.
-            A partial sum of $i - 1$ steps then has the variance $q\,(i-1)(L-i+1)/L$ of a Brownian bridge (`test_closure_follows_the_brownian_bridge_for_tiny_r`).
+            The two estimates have independent errors, so their information adds, as in the Kalman update of `06_kalman_1d.py`:
+            $1/\sigma_R'^2 = 1/(Lq) + 1/(2r)$ (`test_robot_after_closure_combines_two_estimates`).
+            Source: Thrun, Burgard and Fox (2005), section 3.2.
+
+            For $r \to 0$ the closure fixes the sum $W_L$ of all motion noises. Let $W_k$ be the sum of the first $k$ of them.
+            Then $\operatorname{Cov}(W_k, W_L) = kq$ and $\operatorname{Var}(W_L) = Lq$.
+            Gaussian conditioning (Bishop, *Pattern Recognition and Machine Learning*, 2006, section 2.3.1) gives
+
+            $$\operatorname{Var}(W_k \mid W_L) = kq - \frac{(kq)^2}{Lq} = \frac{q\,k\,(L-k)}{L}.$$
+
+            This is the variance of a Brownian bridge. Landmark $i$ inherits $W_{i-1}$ (`test_closure_follows_the_brownian_bridge_for_tiny_r`).
             The filter also equals the least-squares solution of all readings at once (`test_ekf_slam_equals_batch_least_squares`).
             """),
             "Derivation: why the factorization holds": mo.md(r"""
-            The chain rule gives $p(x_{1:t}, m \mid z, u) = p(x_{1:t} \mid z, u)\, p(m \mid x_{1:t}, z, u)$, with no assumption.
+            FastSLAM assumes known correspondences $c$: it knows which landmark $c_t$ each reading $z_t$ sees.
+            The chain rule gives $p(x_{1:t}, m \mid z, u, c) = p(x_{1:t} \mid z, u, c)\, p(m \mid x_{1:t}, z, u, c)$, with no assumption.
             Given the path, the controls $u$ tell nothing more about the map, so the second factor drops $u$.
             A reading $z_t$ depends only on $x_t$ and the landmark $c_t$ that it sees.
             Bayes rule with independent landmark priors then gives one factor per landmark:
 
-            $$p(m \mid x_{1:t}, z) \propto \prod_i \Big[ p(m_i) \prod_{t:\, c_t = i} p(z_t \mid x_t, m_i) \Big].$$
+            $$p(m \mid x_{1:t}, z, c) \propto \prod_i \Big[ p(m_i) \prod_{t:\, c_t = i} p(z_t \mid x_t, m_i) \Big].$$
 
+            Without known $c$, the map posterior mixes over all choices of $c$, and the product breaks.
+            Sources: Montemerlo, Thrun, Koller and Wegbreit (2002); Thrun, Burgard and Fox (2005), section 13.2.
             `test_given_the_path_the_landmarks_are_independent` takes the joint least-squares posterior. Its map covariance, given the path, is diagonal.
             `test_particle_maps_are_the_conditionals_of_the_joint_posterior` shows that the small EKFs of one particle give exactly this conditional.
             """),
             "Derivation: the particles carry the correlation": mo.md(r"""
-            The law of total covariance splits each entry into a within term and a between term:
+            Write $\operatorname{Cov}(m_a, m_b) = \mathbb{E}[m_a m_b] - \mathbb{E}[m_a]\,\mathbb{E}[m_b]$.
+            Insert $\mathbb{E}[m_a m_b \mid x_{1:t}] = \operatorname{Cov}(m_a, m_b \mid x_{1:t}) + \mathbb{E}[m_a \mid x_{1:t}]\,\mathbb{E}[m_b \mid x_{1:t}]$, and average over the path.
+            This is the law of total covariance (Brillinger 1969). It splits each entry into a within term and a between term:
 
             $$\operatorname{Cov}(m_a, m_b) = \mathbb{E}\big[\operatorname{Cov}(m_a, m_b \mid x_{1:t})\big] + \operatorname{Cov}\big(\mathbb{E}[m_a \mid x_{1:t}],\ \mathbb{E}[m_b \mid x_{1:t}]\big).$$
 
             For $a \neq b$ the factorization makes the first term zero. FastSLAM estimates both terms with weighted particles.
             The proposal is the motion model. The closure weight is $w^{[k]} \propto \mathcal{N}\big(z;\ \mu^{[k]}_1 - x^{[k]}_L,\ \Sigma^{[k]}_1 + r\big)$, as in sheet 09 (b).
             `test_fastslam_mixture_equals_ekf_slam` compares the whole covariance of many particles with EKF-SLAM.
+            """),
+            "Derivation: how many particles keep a weight": mo.md(r"""
+            Per axis, the end poses $x_L$ of the paths spread with the variance $A = Lq$.
+            So the closure innovation $\nu$ spreads with $A$ around its mean $m$, the innovation of EKF-SLAM.
+            The weight of one axis is $w = \mathcal{N}(\nu;\ 0,\ B)$, with $B = \Sigma_1 + r = 2r$.
+            For many particles, $n_{\text{eff}}/N = \bar w^2 / \overline{w^2}$ tends to $\mathbb{E}[w]^2 / \mathbb{E}[w^2]$.
+            Two Gaussian integrals give $\mathbb{E}[w] = \mathcal{N}(m;\ 0,\ A + B)$ and $\mathbb{E}[w^2] = \mathcal{N}(m;\ 0,\ A + B/2) / (2\sqrt{\pi B})$.
+            So one axis gives
+
+            $$\frac{\mathbb{E}[w]^2}{\mathbb{E}[w^2]} = \frac{\sqrt{B\,(2A + B)}}{A + B}\, \exp\Big(-\frac{m^2 A}{(A + B)(2A + B)}\Big).$$
+
+            The two axes multiply. With $m = 0$ on both axes this gives the bound $4r(Lq + r)/(Lq + 2r)^2$.
+            When $Lq$ is large against $2r$, the bound is about $4r/(Lq)$: few paths keep a real weight.
+            `test_effective_share_matches_the_gaussian_integrals` checks the formula with 400,000 particles.
+            The weighted cloud has about the sampling error of $n_{\text{eff}}$ equally weighted particles (Kong, Liu and Wong 1994).
             """),
         },
         multiple=True,
@@ -935,11 +1178,14 @@ def _(mo):
             """),
             mo.accordion({"Answer": mo.md(r"""
             EKF-SLAM uses the entries $\Sigma_{51}$ and $\Sigma_{5R}$. They set the gain $K_5 = (\Sigma_{51} - \Sigma_{5R})/S$.
+            On our loop $\Sigma_{51} = 0$, so $\Sigma_{5R}$ carries the whole correction.
             FastSLAM uses the particle weights. Paths that agree with the closure gain weight, so their guesses of landmark 5 count more.
             """)}),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread the gain in section 1 and the weights in section 2.
-            Then read deck `13-slam` p22-27 and deck `14-slam-landmark_fastslam` p12-20 of the Freiburg course (private copy).
+            Then reread section 3.2 and stage 2 of the lesson [`fundamentals/landmark_slam/`](../../fundamentals/landmark_slam/README.md).
+            Task (b) of [sheet 09](../../mobile_robotics/sheet09_fastslam/README.md) computes the same weights.
+            The sources are deck `13-slam` p22-27 and deck `14-slam-landmark_fastslam` p12-20 of the Freiburg course (private copy).
             Thrun, Burgard and Fox (2005) treat both filters in chapters 10 and 13.
             """),
         ]

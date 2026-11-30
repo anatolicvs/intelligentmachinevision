@@ -6,7 +6,8 @@
 # Usage on macOS:
 #   ./vla_tunnel.sh <compute_node> [mode] [login_host]
 #
-# Settings (from the environment or your site file, template tools/site.example.sh):
+# Settings come from the environment or from your site file ($IMV_SITE, default ~/.config/imv/site.sh;
+# template: tools/site.example.sh). A copy of this script outside the repository reads the same file:
 #   CLUSTER_LOGIN   login host (the third argument overrides it)
 #   CLUSTER_DOMAIN  domain for a short node name (optional)
 #   CLUSTER_USER    user name on the cluster (optional; default: ~/.ssh/config or your local user)
@@ -23,13 +24,13 @@
 #   tensorboard  port 6006 -> http://localhost:6006 (GR00T / ACT / Flow-Matching training curves)
 #   webrtc       ports 8211 + 49100 -> Isaac Sim 6.2 / Isaac Lab Arena WebRTC Streaming Client
 #   all          forwards all ports above at once
-set -euo pipefail
 
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-if [[ -f "$REPO/tools/env.sh" ]]; then
-    # shellcheck source=tools/env.sh
-    source "$REPO/tools/env.sh"
+IMV_SITE="${IMV_SITE:-$HOME/.config/imv/site.sh}"
+if [[ -f "$IMV_SITE" ]]; then
+    # shellcheck source=/dev/null
+    source "$IMV_SITE"
 fi
+set -euo pipefail
 
 NODE="${1:-}"
 MODE="${2:-all}"
@@ -38,7 +39,7 @@ if [[ -z "$NODE" ]]; then
     echo "Usage: $0 <compute-node-fqdn-or-name> [rerun|viser|tensorboard|webrtc|all] [login_host]" >&2
     exit 2
 fi
-LOGIN_HOST="${3:-${CLUSTER_LOGIN:?set CLUSTER_LOGIN in your site file}}"
+LOGIN_HOST="${3:-${CLUSTER_LOGIN:?set CLUSTER_LOGIN in your site file, or give the login host as the third argument}}"
 [[ "$NODE" == *.* ]] || NODE="${NODE}${CLUSTER_DOMAIN:+.$CLUSTER_DOMAIN}"
 
 FORWARDS=()

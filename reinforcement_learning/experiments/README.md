@@ -38,14 +38,14 @@ flowchart LR
 ```
 
 The page runs the experiments in series on one machine (page §"Launching Multiple Experiments at Once").
-Maxwell runs jobs through Slurm. Thus the Slurm backend is ours: one array task for each experiment.
+Our cluster runs jobs through Slurm. Thus the Slurm backend is ours: one array task for each experiment.
 
 ---
 
 ## 2. Quick reference
 
-Run every command from `reinforcement_learning`.
-Start each Python command with `pixi run --frozen`. Plain `pixi run` stops on a network fetch on Maxwell.
+Run every command from the folder `reinforcement_learning/` of the repository.
+Start each Python command with `pixi run --frozen`. Plain `pixi run` stops on a network fetch on our cluster.
 
 | Concept | Meaning | Code | Page section |
 |---|---|---|---|
@@ -118,8 +118,9 @@ It reuses `PPOAgent` of exercise 3 and `evaluate_policy` of [`../scripts/train_p
 **Do.**
 
 ```bash
+# Run from the repository root.
+source tools/env.sh
 cd reinforcement_learning
-source /etc/profile.d/modules.sh && module load maxwell pixi
 pixi run --frozen python -m experiments.run ppo --help
 pixi run --frozen python -m experiments.run ppo --no_such_flag 1
 ```
@@ -242,7 +243,7 @@ flowchart TD
 **`--cpu` here.** The page starts `num_cpu` MPI processes for one experiment.
 This repository has no MPI. Here `--cpu N` sets `N` torch threads ([`run_utils.py:203`](run_utils.py)).
 On Slurm it also sets `--cpus-per-task=N` ([`run_utils.py:398`](run_utils.py)). `--cpu auto` takes the CPUs that Slurm gives.
-Measured on the login node `max-wng018`, one PPO iteration (2048 steps):
+Measured on a login node, one PPO iteration (2048 steps):
 
 | Threads | Collect 2048 steps | Update | Evaluate 5 episodes | Total |
 |---|---|---|---|---|
@@ -349,8 +350,9 @@ eg.run(dqn, num_cpu=args.cpu, data_dir=args.data_dir, backend=args.backend)
 **Do.**
 
 ```bash
+# Run from the repository root.
+source tools/env.sh
 cd reinforcement_learning
-source /etc/profile.d/modules.sh && module load maxwell pixi
 pixi run --frozen python -m experiments.bench_dqn_cartpole --num_runs 1 --epochs 1
 ```
 
@@ -431,16 +433,17 @@ sequenceDiagram
 
 **Code.** [`run_utils.py:371`](run_utils.py) `write_manifest`, [`run_utils.py:398`](run_utils.py) `sbatch_command`.
 The job script [`../../slurms/rl_experiment_grid.sh`](../../slurms/rl_experiment_grid.sh) follows `course_rl.sh`.
-It activates pixi without a re-solve and runs [`run_entrypoint.py:19`](run_entrypoint.py). The CPU partition `maxcpu` is the default.
-A GPU thunk needs `--sbatch_args "--partition=maxgpu --constraint=A100|L40S|H100|H200"`. Our two thunks run on the CPU.
+It activates pixi without a re-solve and runs [`run_entrypoint.py:19`](run_entrypoint.py). The variable `IMV_CPU_PARTITION` sets the partition. Without it, Slurm takes its default partition.
+A GPU thunk needs `--sbatch_args "--partition=$IMV_GPU_PARTITION --constraint=$IMV_GPU_CONSTRAINT"`. Our two thunks run on the CPU.
 
 **Do.**
 
 1. Load the environment.
 
     ```bash
+    # Run from the repository root.
+    source tools/env.sh
     cd reinforcement_learning
-    source /etc/profile.d/modules.sh && module load maxwell pixi
     ```
 
 2. Run a two-task smoke grid. Each task takes 10 s.
@@ -462,7 +465,7 @@ A GPU thunk needs `--sbatch_args "--partition=maxgpu --constraint=A100|L40S|H100
 
     ```bash
     squeue -j 26009180
-    tail -f logs/rl_grid_26009180_0.out
+    tail -f "${IMV_LOGS:-../logs}/rl_grid_26009180_0.out"
     ```
 
 `--sbatch_args` takes the next token as it is, also when it starts with `--` ([`run.py:79`](run.py)).
@@ -503,8 +506,9 @@ A path prefix finds all matching folders: `logs/experiments/2026-11-28_ppo_so100
 **Do.**
 
 ```bash
+# Run from the repository root.
+source tools/env.sh
 cd reinforcement_learning
-source /etc/profile.d/modules.sh && module load maxwell pixi
 pixi run --frozen python -m experiments.plot logs/experiments/2026-11-28_ppo_so100_clip_2m \
     --value AverageEpRet TestEETrackingError --smooth 10 --last 10 \
     --legend "clip 0.1" "clip 0.2" "clip 0.3" \

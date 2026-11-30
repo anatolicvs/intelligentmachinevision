@@ -5,7 +5,7 @@ The local copy is private and not tracked: `third_party/_web/freiburg_ss23/`. Th
 "L06 p13" means page 13 of the PDF file `files/slides/06-motion-models.pdf`. Printed slide numbers can differ.
 "Sheet 04 Ex 2c" means exercise 2c of `files/exercises/sheet04.pdf`. "Solution 04" is `files/exercises/solutions/04/sheet04sol.pdf`.
 "Ours" marks a statement, a number or a check that the course does not make.
-"Measured" numbers come from Slurm job 26014148 (max-wn151, 32 CPU workers) or from the tests, on 2026-11-28.
+"Measured" numbers come from Slurm job 26014148 (one CPU node, 32 CPU workers) or from the tests, on 2026-11-28.
 
 ---
 
@@ -52,7 +52,7 @@ flowchart LR
 
 ### 1.3 Quick reference
 
-Run each command from `repository root`.
+Run each command from the repository root.
 The column "Test" names a function in [`tests/test_mcl.py`](tests/test_mcl.py). Run one with `-k NAME`.
 
 | Stage | Idea | Course source | Test | Our code |
@@ -197,7 +197,7 @@ The Nav2 file is `third_party/turtlebot3-lime-isaac-sim/ros2_ws/src/lime_isaac_b
 | Need | Value |
 |---|---|
 | Environment | pixi environment `pora`: Python 3.11, NumPy 2.4, SciPy 1.17, Matplotlib 3.11, pytest 9. |
-| Load pixi on Maxwell | `source /etc/profile.d/modules.sh` and `module load maxwell pixi`. |
+| pixi | Install pixi (<https://pixi.sh>), or load it in your site file (template `tools/site.example.sh`). |
 | Run flag | `pixi run --frozen`. Without `--frozen`, pixi tries a network fetch and fails. |
 | GPU | None. |
 | Course PDFs | Optional, for the page citations: `third_party/_web/freiburg_ss23/files/`. Private, not tracked. |
@@ -210,37 +210,37 @@ The Nav2 file is `third_party/turtlebot3-lime-isaac-sim/ros2_ws/src/lime_isaac_b
 1. Go to the repository root.
 
    ```bash
-   cd repository root
+   cd "$(git rev-parse --show-toplevel)"
    ```
 
 2. Load pixi.
 
    ```bash
-   source /etc/profile.d/modules.sh && module load maxwell pixi
+   source tools/env.sh
    ```
 
 3. Run the 53 tests. Each test checks one statement of this lesson.
 
    ```bash
-   cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests
+   pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests
    ```
 
 4. Run one global localization. It prints the error every 10 steps.
 
    ```bash
-   cd repository root && pixi run --frozen -e pora python -m fundamentals.mcl.demo
+   pixi run --frozen -e pora python -m fundamentals.mcl.demo
    ```
 
 5. Submit all experiments. The job runs the tests first.
 
    ```bash
-   cd repository root && sbatch slurms/mcl.sh
+   tools/submit.sh slurms/mcl.sh
    ```
 
 6. Read the log. Replace the job number by the number that `sbatch` printed.
 
    ```bash
-   less logs/mcl_26014148.out
+   less "${IMV_LOGS:-logs}/mcl_26014148.out"
    ```
 
 Demo output for the defaults (seed 2, 5000 particles, LF, global start), copied from a login node:
@@ -274,7 +274,7 @@ Three recipes make them. Sum 12 uniforms (L06 p22). Use the Box-Muller formula (
 **Equations.**
 
 ```math
-\text{sample}(\textcolor{#bd601c}{b}) = \textcolor{#7d6cc4}{\tfrac{1}{2}}\sum_{i=1}^{12} \textcolor{#168874}{\text{rand}(-b, b)} \quad\text{(L06 p22)},\qquad x = \cos(2\pi \textcolor{#168874}{u_1})\sqrt{-2\ln \textcolor{#168874}{u_2}} \quad\text{(sheet 04 Ex 1)}
+\text{sample}(\textcolor{#bd601c}{b}) = \textcolor{#7d6cc4}{\tfrac{1}{2}}\sum_{i=1}^{12} \textcolor{#168874}{\text{rand}}(-\textcolor{#bd601c}{b}, \textcolor{#bd601c}{b}) \quad\text{(L06 p22)},\qquad x = \cos(2\pi \textcolor{#168874}{u_1})\sqrt{-2\ln \textcolor{#168874}{u_2}} \quad\text{(sheet 04 Ex 1)}
 ```
 
 ```math
@@ -282,7 +282,7 @@ Three recipes make them. Sum 12 uniforms (L06 p22). Use the Box-Muller formula (
 \begin{aligned}
 \textcolor{#bd601c}{b} &\quad \textcolor{#bd601c}{\textbf{standard deviation}\text{: spread of the normal numbers}}
 \\ \textcolor{#7d6cc4}{\tfrac{1}{2}} &\quad \textcolor{#7d6cc4}{\textbf{scale}\text{: halves the spread }2b\text{ of the sum}}
-\\ \textcolor{#168874}{\text{rand}(-b, b)} &\quad \textcolor{#168874}{\textbf{uniform draw}\text{: one random number in the interval }(-b, b)}
+\\ \textcolor{#168874}{\text{rand}} &\quad \textcolor{#168874}{\textbf{uniform draw}\text{: one random number in the interval }(-b, b)}
 \\ \textcolor{#168874}{u_1} &\quad \textcolor{#168874}{\textbf{uniform number}\text{: sets the angle of a 2D normal point}}
 \\ \textcolor{#168874}{u_2} &\quad \textcolor{#168874}{\textbf{uniform number}\text{: sets the radius of that point}}
 \end{aligned}
@@ -296,10 +296,10 @@ The rejection box $`[-5\sigma, 5\sigma] \times [0, f(0)]`$ of solution 04 accept
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests -k "twelve or box_muller or rejection or irwin"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests -k "twelve or box_muller or rejection or irwin"
 ```
 
-**Observe.** Measured on max-wn151, one core:
+**Observe.** Measured on one CPU node, one core:
 
 | Sampler | Mean | Std | Excess kurtosis | KS p, $`10^4`$ samples | KS p, $`10^6`$ samples | $`P(\lvert x \rvert \gt4\sigma)`$ | µs per call | ns per sample, vectorized |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -376,7 +376,7 @@ Ours: $`p_1 p_2 p_3`$ is a density over the three motion parameters. Over the po
 \begin{aligned}
 \textcolor{#7d6cc4}{p(x' \mid x, u)} &\quad \textcolor{#7d6cc4}{\textbf{pose density}\text{: integrates to 1 over the new pose}}
 \\ \textcolor{#7d6cc4}{p_1\, p_2\, p_3} &\quad \textcolor{#7d6cc4}{\textbf{slide density}\text{: integrates to 1 over the motion parameters}}
-\\ \textcolor{#168874}{\hat\delta_{trans}} &\quad \textcolor{#168874}{\textbf{noisy drive}\text{: the Jacobian from motion to pose}}
+\\ \textcolor{#168874}{\hat\delta_{trans}} &\quad \textcolor{#168874}{\textbf{noisy drive}\text{: Jacobian determinant from motion to pose}}
 \end{aligned}
 ```
 
@@ -385,7 +385,7 @@ The reason: $`(x', y')`$ are polar coordinates around $`(x, y)`$ with radius $`\
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests -k "motion or pose_density or odometry or sheet04"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests -k "motion or pose_density or odometry or sheet04"
 ```
 
 **Observe.**
@@ -421,7 +421,7 @@ The scanner measures in the TRUE world. The true world may hold people that the 
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests -k "ray or distance_field or road_map or true_path or lime"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests -k "ray or distance_field or road_map or true_path or lime"
 ```
 
 **Observe.** The ray caster crosses one cell border per loop for all rays at once (Amanatides-Woo traversal, [`world.py:240`](world.py)).
@@ -503,7 +503,7 @@ Ours: the M-step maximizes the exact truncated likelihoods. The book's closed fo
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests -k "beam or likelihood or em_ or sheet05"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests -k "beam or likelihood or em_ or sheet05"
 ```
 
 **Observe.**
@@ -594,7 +594,7 @@ Stratified versus residual has no fixed order. The test checks all four orders o
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests -k "scheme or variance or systematic or n_eff or equal_weights"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests -k "scheme or variance or systematic or n_eff or equal_weights"
 ```
 
 **Observe.** With 1,000 equal weights, multinomial resampling keeps only 63 % of the particles: $`1 - (1 - 1/N)^N \to 1 - 1/e`$.
@@ -634,16 +634,18 @@ Augmented MCL (Thrun, Burgard, Fox 2005, Table 8.3; idea on L09 p66): $`w_{slow}
 Each particle becomes a random pose with chance $`\max(0, 1 - w_{fast}/w_{slow})`$.
 
 ```math
-w_{slow} \mathrel{+}= \textcolor{#c05192}{\alpha_{slow}}(\textcolor{#168874}{\bar w} - w_{slow}), \qquad w_{fast} \mathrel{+}= \textcolor{#c05192}{\alpha_{fast}}(\bar w - w_{fast}), \qquad \textcolor{#c05192}{\max(0, 1 - w_{fast}/w_{slow})}
+\textcolor{#3078db}{w_{slow}} \mathrel{+}= \textcolor{#c05192}{\alpha_{slow}}(\textcolor{#168874}{\bar w} - \textcolor{#3078db}{w_{slow}}), \qquad \textcolor{#3078db}{w_{fast}} \mathrel{+}= \textcolor{#c05192}{\alpha_{fast}}(\bar w - \textcolor{#3078db}{w_{fast}}), \qquad \textcolor{#c05192}{\max(0, 1 - \textcolor{#3078db}{w_{fast}}/\textcolor{#3078db}{w_{slow}})}
 ```
 
 ```math
 % legend
 \begin{aligned}
-\textcolor{#c05192}{\alpha_{slow}} &\quad \textcolor{#c05192}{\textbf{slow step size}\text{: averages the fit over many steps}}
-\\ \textcolor{#168874}{\bar w} &\quad \textcolor{#168874}{\textbf{mean likelihood}\text{: fit of the cloud to the scan, per beam}}
+\textcolor{#3078db}{w_{slow}} &\quad \textcolor{#3078db}{\textbf{slow average}\text{: long-term fit of the cloud}}
+\\ \textcolor{#c05192}{\alpha_{slow}} &\quad \textcolor{#c05192}{\textbf{slow step size}\text{: averages the fit over many steps}}
+\\ \textcolor{#168874}{\bar w} &\quad \textcolor{#168874}{\textbf{mean likelihood}\text{: fit of the cloud to the scan}}
+\\ \textcolor{#3078db}{w_{fast}} &\quad \textcolor{#3078db}{\textbf{fast average}\text{: short-term fit of the cloud}}
 \\ \textcolor{#c05192}{\alpha_{fast}} &\quad \textcolor{#c05192}{\textbf{fast step size}\text{: averages the fit over few steps}}
-\\ \textcolor{#c05192}{\max(0, 1 - w_{fast}/w_{slow})} &\quad \textcolor{#c05192}{\textbf{injection chance}\text{: rises when the fit drops suddenly}}
+\\ \textcolor{#c05192}{\max(0, 1 - \textcolor{#3078db}{w_{fast}}/\textcolor{#3078db}{w_{slow}})} &\quad \textcolor{#c05192}{\textbf{injection chance}\text{: rises when the fit drops suddenly}}
 \end{aligned}
 ```
 
@@ -661,15 +663,15 @@ Ours, and why:
 **Do.**
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m fundamentals.mcl.demo --seed 1
+pixi run --frozen -e pora python -m fundamentals.mcl.demo --seed 1
 ```
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m fundamentals.mcl.demo --seed 1 --sigma-hit 0.5 --beams 10
+pixi run --frozen -e pora python -m fundamentals.mcl.demo --seed 1 --sigma-hit 0.5 --beams 10
 ```
 
 ```bash
-cd repository root && pixi run --frozen -e pora python -m fundamentals.mcl.demo --init tracking --kidnap-at 60 --injection augmented --particles 2000
+pixi run --frozen -e pora python -m fundamentals.mcl.demo --init tracking --kidnap-at 60 --injection augmented --particles 2000
 ```
 
 **Observe.** Seed 0 (top row) converges. Seed 1 (bottom row) locks onto wrong places.
@@ -849,13 +851,13 @@ Monte Carlo spread: 10 worlds x 20 filter seeds. Global success: 5,000 particles
 | Item | Value |
 |---|---|
 | Filter runs | 3,400 (30 seeds per row; 10 x 20 for the Monte Carlo spread) |
-| Wall time | 280 s on 32 workers of max-wn151 (job 26014148) |
+| Wall time | 280 s on 32 workers of one CPU node (job 26014148) |
 | CPU time of the runs | 8,296 s |
 | Noise redraws of the true path near walls | 0 |
 
 ### 9.8 Runtime
 
-Measured alone on max-wn151 before the pool started. One core, median of 5 calls (2 for the largest).
+Measured alone on the same node before the pool started. One core, median of 5 calls (2 for the largest).
 The office map, one scan of 180 beams.
 
 | Particles | Beams | LF (ms) | beam (ms) | beam / LF |
@@ -957,8 +959,8 @@ Sheet 06 Ex 1 (discrete Bayes filter) is already in the repo: `pora_solutions/ch
 | Check | Command | Result on 2026-11-28 |
 |---|---|---|
 | Tests on a login node | `pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests` | 53 passed in about 15 s. |
-| Smoke test on Slurm | `sbatch --export=ALL,QUICK=1 slurms/mcl.sh` | Job 26013756 on max-wn156: 53 passed, 264 runs in 17 s. A quick run writes to `figures/quick/`. This README does not use those files. |
-| Full run on Slurm | `sbatch slurms/mcl.sh` | Job 26014148 on max-wn151: 53 passed, 3,400 runs, 280 s on 32 workers (8,296 CPU s). Job 26013939 gave the same numbers, except the times. |
+| Smoke test on Slurm | `tools/submit.sh --export=ALL,QUICK=1 slurms/mcl.sh` | Job 26013756: 53 passed, 264 runs in 17 s. A quick run writes to `figures/quick/`. This README does not use those files. |
+| Full run on Slurm | `tools/submit.sh slurms/mcl.sh` | Job 26014148: 53 passed, 3,400 runs, 280 s on 32 workers (8,296 CPU s). Job 26013939 gave the same numbers, except the times. |
 | Style of this file | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py fundamentals/mcl/README.md` | 0 `long`. |
 
 What did not run, or what the numbers do not show:

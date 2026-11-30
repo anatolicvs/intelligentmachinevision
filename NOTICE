@@ -21,6 +21,12 @@ The Apache License does NOT cover the third-party material below. That material 
 6. The git submodules under third_party/: each keeps its own license. third_party/REFERENCES.md lists them.
 7. third_party/_web/ is not in git. It holds private copies of course material without a license.
    Code in mobile_robotics/ reads that material at run time and contains none of it.
+8. reinforcement_learning/offline_rl/offline_rl_tutorial.ipynb: a copy of the Colab exercise of the NeurIPS 2020
+   tutorial on offline reinforcement learning by Kumar and Levine. The notebook states no license.
+9. hardware/rebot_b601_dm/images/: 12 images of the reBot-Arm B601-DM from the web pages of Seeed Studio.
+   hardware/rebot_b601_dm/images/manifest.json gives the source URL of each image.
+10. integrations/rp1/figures/: rp1_variants.png, rp1_rerun_viewer.png and the 8 files rp1_*_mjcf.png and
+   rp1_*_urdf.png show the model files of third_party/rp1_description. These model files have no license.
 
 Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
 - isaac-sim/: tutorials adapted from turtlebot3-lime-isaac-sim (Apache-2.0).
@@ -28,6 +34,20 @@ Work adapted from Apache-2.0 projects (their notices apply to the adapted parts)
 - assets/readme/: renders of the SO-ARM100 arm by The Robot Studio (Apache-2.0), model from
   MuJoCo Menagerie (Apache-2.0). See assets/readme/CREDITS.md.
 - interactive_math/_site/: single-file exports made with marimo (Apache-2.0).
+- integrations/robotics_transformer/patches/tensor2robot-ed816f4-tf2.patch: a patch for google-research/tensor2robot
+  at commit ed816f4 (Apache-2.0, Copyright 2022 The Tensor2Robot Authors). It holds lines of utils/tensorspec_utils.py.
+- vla/vla_lab/rt_action_tokens.py: a NumPy port of tokenizers/action_tokenizer.py of
+  google-research/robotics_transformer at commit 4569641 (Apache-2.0, Copyright 2022 Google LLC).
+- fundamentals/mujoco_basics/tutorial.ipynb: the MuJoCo tutorial notebook of google-deepmind/mujoco
+  (Apache-2.0, commit 4fd02699). We changed cells 0, 2 and 92 so that it runs in the pixi environment of
+  this repository; cell 0 states the changes.
+- vla/vla_lab/compvla_methods.py: the label rule and the twist integration follow datasets_convert/utils.py and
+  models/compvla/pytorch_compvla.py of compvla/CompVLA at commit 8393e22 (Apache-2.0). We wrote the file from the
+  paper and tested it against that code.
+
+Results computed from CC BY 4.0 data (attribution):
+- vla/figures/compvla/labels.json and labels.png: statistics and one plot of the CompVLA demonstration data set
+  (Kim et al., 2026, https://compvla.github.io , CC BY 4.0). The data set itself is not in git.
 
 Course base files (item 1):
   robot_control_mdps/.gitignore

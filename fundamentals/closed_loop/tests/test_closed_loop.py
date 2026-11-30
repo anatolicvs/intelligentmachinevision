@@ -204,17 +204,25 @@ def test_closed_loop_tracking_beats_open_loop_under_noise():
 
 # --- the algorithms on the SO-101 model --------------------------------------
 
+needs_so101 = pytest.mark.skipif(
+    not so101.SCENE.exists(),
+    reason="needs the SO-101 model: git submodule update --init --depth 1 third_party/mujoco_menagerie")
+
+
+@needs_so101
 def test_so101_lqr_is_stable():
     _, _, _, eigenvalue_sizes = so101.design_lqr(so101.So101Torque())
     assert eigenvalue_sizes.max() < 1.0
 
 
+@needs_so101
 def test_so101_integral_term_removes_the_gravity_error():
     pd, pid_result = so101.run("pd"), so101.run("pid")
     assert pd["final_error"] > 0.01           # gravity leaves a steady error with PD alone
     assert pid_result["final_error"] < 0.005
 
 
+@needs_so101
 def test_so101_feedforward_helps_only_when_the_model_is_right():
     known, unknown = so101.run("lqr", payload_kg=0.0), so101.run("lqr", payload_kg=0.1)
     assert unknown["final_error"] > 2 * known["final_error"]   # a payload the model does not know

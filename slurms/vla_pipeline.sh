@@ -19,7 +19,7 @@
 #
 # Submit from the repository root:
 #   tools/submit.sh slurms/vla_pipeline.sh
-#   tools/submit.sh --partition="$IMV_GPU_PARTITION" --constraint="$IMV_GPU_CONSTRAINT" --export=ALL,MODE=tutorials,NUM_DEMOS=40,EPOCHS=50 slurms/vla_pipeline.sh
+#   tools/submit.sh --partition="$IMV_GPU_PARTITION" --constraint="${IMV_GPU_CONSTRAINT:?set it in your site file}" --export=ALL,MODE=tutorials,NUM_DEMOS=40,EPOCHS=50 slurms/vla_pipeline.sh
 #   tools/submit.sh --export=ALL,MODE=urdf2vla,PROJECT=projects/franka,NUM_DEMOS=50 slurms/vla_pipeline.sh
 #
 # The second example runs on the GPU class default of your site file: run "source tools/env.sh" in your shell first.

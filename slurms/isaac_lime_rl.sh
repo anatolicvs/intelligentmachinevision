@@ -22,7 +22,7 @@
 #
 #   # Run inside Isaac Sim 6.2 Singularity on an RTX node (the GPU class rtx of your site file;
 #   # run "source tools/env.sh" in your shell first):
-#   tools/submit.sh --partition="$IMV_GPU_PARTITION_RTX" --constraint="$IMV_GPU_CONSTRAINT_RTX" --export=ALL,TASK=nav,ALGO=ppo,BACKEND=isaac,ITERS=30 slurms/isaac_lime_rl.sh
+#   tools/submit.sh --partition="$IMV_GPU_PARTITION_RTX" --constraint="${IMV_GPU_CONSTRAINT_RTX:?set it in your site file}" --export=ALL,TASK=nav,ALGO=ppo,BACKEND=isaac,ITERS=30 slurms/isaac_lime_rl.sh
 #
 # Variables:
 #   TASK        nav (LimeNavEnv + EKF fusion, default) or arm (LimeArmReachEnv)

@@ -229,6 +229,7 @@ def _(ObservablePlot, belief, mo):
     update_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             color: { legend: true, domain: ["belief", "measurement", "updated belief"],
                      range: ["#246bce", "#147a68", "#222222"] },
             y: { grid: true, label: "density" },
@@ -298,8 +299,10 @@ def _(TangleLatex, UNCERTAINTY, mo):
     noise = mo.ui.anywidget(
         TangleLatex(
             latex=(
-                r"\bar P_\infty = \frac{\note{qq}{\tangle{q}} + \sqrt{\tangle{q}^2 + 4 \cdot \tangle{q} \cdot \note{rr}{\tangle{r}}}}{2}"
-                r"\qquad K_\infty = \frac{\bar P_\infty}{\bar P_\infty + \tangle{r}}"
+                r"\begin{aligned}"
+                r"\bar P_\infty &= \frac{\note{qq}{\tangle{q}} + \sqrt{\tangle{q}^2 + 4 \cdot \tangle{q} \cdot \note{rr}{\tangle{r}}}}{2} \\[6pt]"
+                r"K_\infty &= \frac{\bar P_\infty}{\bar P_\infty + \tangle{r}}"
+                r"\end{aligned}"
             ),
             parameters={
                 "q": {"value": 0.5, "min_value": 0.01, "max_value": 10, "step": 0.01, "digits": 2, "color": UNCERTAINTY},
@@ -320,6 +323,7 @@ def _(ObservablePlot, mo, noise):
     gain_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             y: { domain: [0, 1], grid: true, label: "gain K" },
             x: { label: "step" },
             marks: [
@@ -339,6 +343,7 @@ def _(ObservablePlot, mo, noise):
     track_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             y: { grid: true, label: "position" },
             x: { label: "step" },
             marks: [

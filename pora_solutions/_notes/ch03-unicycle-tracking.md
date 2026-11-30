@@ -65,7 +65,7 @@ Function: `compute_traj_coeffs`.
 | Common mistake 2 | You use a different coefficient order in Block 0 and in Block 1. The docstring gives only the shape `(8,)`. |
 | Common mistake 3 | You call `np.linalg.inv`. The notebook hint asks for `np.linalg.solve`, which is more accurate. |
 
-The linear system gives the four coefficients of $`x_d(t)`$. With them, the path starts in `s_0` and ends in `s_f`.
+The linear system gives the four coefficients of $`x_d(t)`$. Its solution makes the x path start at `s_0` and end at `s_f`.
 
 ```math
 \textcolor{#7d6cc4}{\begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 1 & t_f & t_f^2 & t_f^3 \\ 0 & 1 & 2 t_f & 3 t_f^2 \end{bmatrix}}
@@ -76,7 +76,7 @@ The linear system gives the four coefficients of $`x_d(t)`$. With them, the path
 ```math
 % legend
 \begin{aligned}
-\textcolor{#7d6cc4}{M} &\quad \textcolor{#7d6cc4}{\textbf{condition matrix}\text{: basis and its derivative at }0\text{ and }t_f}
+\textcolor{#7d6cc4}{\text{matrix } M} &\quad \textcolor{#7d6cc4}{\textbf{condition matrix}\text{: basis and its derivative at }0\text{ and }t_f}
 \\ \textcolor{#3078db}{(x_1, x_2, x_3, x_4)} &\quad \textcolor{#3078db}{\textbf{coefficients}\text{: the unknowns of the cubic }x_d(t)}
 \\ \textcolor{#168874}{(x_0,\ v_0\cos\theta_0,\ x_f,\ v_f\cos\theta_f)} &\quad \textcolor{#168874}{\textbf{boundary values}\text{: }x\text{ position and }x\text{ velocity at both ends}}
 \end{aligned}
@@ -205,12 +205,11 @@ Under this law, the tracking error obeys a linear differential equation of secon
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/14_pid_control.py`](../../interactive_math/robotics/14_pid_control.py).
-For a mass of 1, its PD loop has the same error equation.
-
-With the notebook gains $`k_p = k_d = 2`$ its roots are $`-1 \pm i`$.
+With the gains $`k_p = k_d = 2`$ of the unicycle notebook, the roots of the error equation are $`-1 \pm i`$.
 An initial position error $`e_0`$ with zero velocity error then decays as $`e_0\, e^{-t}(\cos t + \sin t)`$. The Verification table tests this curve.
 Block 2 and Block 3 use the same map $`J^{-1}`$. Block 2 writes it in closed form, and Block 3 calls the solver.
+Drag the gains of a PD loop on a mass in [`interactive_math/robotics/14_pid_control.py`](../../interactive_math/robotics/14_pid_control.py).
+For a mass of 1 and a constant reference, it has the same error equation.
 
 ## Verification
 
@@ -221,7 +220,7 @@ Example 3.1.2: the tracking error of the closed loop converges exponentially to 
 Commands, from the repository root:
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python tools/pora_check.py --work pora_solutions run-one ch03/exercises/unicycle_trajectory_tracking.ipynb --timeout 3000
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch03-unicycle-tracking/check_blocks.py
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch03-unicycle-tracking/run_patched_copy.py

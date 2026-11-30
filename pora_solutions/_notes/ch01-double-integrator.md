@@ -49,6 +49,23 @@ Where the formula comes from, in three lines:
 2. The Euler method (Equation 1.31) says $`\boldsymbol{x}(t + \Delta t) \approx \boldsymbol{x}(t) + \Delta t\,\dot{\boldsymbol{x}}(t)`$.
 3. Insert line 1 into line 2: $`\boldsymbol{x}_{k+1} = (I + \Delta t\,A_c)\boldsymbol{x}_k + \Delta t\,B_c\boldsymbol{u}_k`$. These are the `A` and `B` of the notebook.
 
+The block computes this discrete model for each rollout. It moves the point mass one time step ahead.
+
+```math
+\textcolor{#3078db}{\boldsymbol{x}_{k+1}} = \textcolor{#7d6cc4}{(I + \Delta t\,A_c)}\textcolor{#3078db}{\boldsymbol{x}_k} + \textcolor{#7d6cc4}{\Delta t\,B_c}\textcolor{#3078db}{\boldsymbol{u}_k}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{\boldsymbol{x}_{k+1}} &\quad \textcolor{#3078db}{\textbf{next state}\text{: position and velocity after one step}}
+\\ \textcolor{#7d6cc4}{(I + \Delta t\,A_c)} &\quad \textcolor{#7d6cc4}{\textbf{A}\text{: adds velocity times step to the position}}
+\\ \textcolor{#3078db}{\boldsymbol{x}_k} &\quad \textcolor{#3078db}{\textbf{state}\text{: position and velocity at step }k}
+\\ \textcolor{#7d6cc4}{\Delta t\,B_c} &\quad \textcolor{#7d6cc4}{\textbf{B}\text{: adds control times step to the velocity}}
+\\ \textcolor{#3078db}{\boldsymbol{u}_k} &\quad \textcolor{#3078db}{\textbf{control}\text{: the acceleration push at step }k}
+\end{aligned}
+```
+
 The solution, two lines:
 
 ```python
@@ -108,7 +125,7 @@ The notebook runs with `"ok": true`. It moves 10 states at once. The check scrip
 The check script executes the code cells of the solution notebook. It does not use a copy of the class.
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch01-double-integrator/check_double_integrator.py
 ```
 
@@ -216,7 +233,7 @@ An independent reviewer did this section. The verdict is "correct": the review f
 The reviewer script uses no `A`, no `B`, no `step` and no `np.cumsum` for its reference values.
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch01-double-integrator/review_independent.py
 ```
 

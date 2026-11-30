@@ -1,4 +1,4 @@
-# RoboParty RP1: model audit, sim-to-sim and training check (`integrations/rp1/`)
+# RoboParty RP1: model audit, training check and a GPU-to-CPU MuJoCo test (`integrations/rp1/`)
 
 ## Overview
 
@@ -9,7 +9,18 @@ This directory answers three questions with code that runs on our Slurm cluster:
 2. Do the policy files that RoboParty ships make the simulated robot walk?
 3. Does the RoboParty training code run on this cluster without a container?
 
-The answer to each question is yes. The numbers are in [Verification](#verification).
+The answers are yes, with limits. The numbers are in [Verification](#verification).
+
+| Question | Answer |
+|---|---|
+| 1 | Yes for the body. MuJoCo loads all 8 files. URDF and MJCF of the variant `hand` differ in 78 finger-joint values. |
+| 2 | Yes for the 6 velocity policies, in a clean simulation. Three other policies did not run. |
+| 3 | Yes, without 3 packages of the lock file. The Isaac Sim path did not run. |
+
+The training code simulates with MuJoCo Warp inside Newton, on a GPU.
+Our test runs the exported policy in CPU MuJoCo with the deploy control loop.
+The result files call this test `sim2sim`. Both simulators are MuJoCo, so it is no test against a second physics engine.
+
 The analysis of the full stack is in the digest [`third_party/_digests/rp1.md`](../../third_party/_digests/rp1.md).
 
 Analogy (ours): the model file is the body and the policy file is the reflexes.
@@ -26,7 +37,9 @@ Our code reads their files at run time.
 | Deploy configs and ONNX policies | `roboparty_inference`, commit `fd7dfc9`, in the data directory | GPL-3.0 | Read at run time. Not copied. |
 | Training code | `roboparty_train` `1d7fa2f`, `robolab` `5be2222`, `rsl_rl` `9fb0cc6`, Isaac Lab `v3.0.0` | `roboparty_train`: none. The other three: BSD-3-Clause. | Called as programs. |
 
-The figures in [`figures/`](figures) show the model files, which have no license. Keep them inside this private repository.
+The renders of the model files stay private, because the model files have no license.
+These are `rp1_variants.png`, `rp1_rerun_viewer.png` and the 8 files `rp1_*_mjcf.png` and `rp1_*_urdf.png` in [`figures/`](figures).
+The public copy of this repository leaves them out. The two reward plots in `figures/` are ours and stay in.
 
 | File | Purpose |
 |---|---|
@@ -41,10 +54,10 @@ The figures in [`figures/`](figures) show the model files, which have no license
 | [`report_tables.py`](report_tables.py) | Prints the result files as Markdown tables. The tables below come from it. |
 | [`install_env.sh`](install_env.sh), [`requirements.lock.txt`](requirements.lock.txt) | The Python environment and the `roboparty_inference` clone. |
 | [`install_upstream_train.sh`](install_upstream_train.sh) | Isaac Lab 3.0.0 and `roboparty_train` without a container. |
-| [`tests/`](tests) | 67 tests: models, runner, report, result files. |
+| [`tests/`](tests) | 72 tests: models, runner, report, result files. |
 | [`results/`](results), [`figures/`](figures) | The numbers and pictures of the Slurm jobs in Verification. |
 | [`../../slurms/rp1_audit.sh`](../../slurms/rp1_audit.sh) | Tests, audit, policy evaluation, recording, MuJoCo Warp check. One GPU node, 3 minutes. |
-| [`../../slurms/rp1_train.sh`](../../slurms/rp1_train.sh) | Upstream training, ONNX export, reward report, sim-to-sim evaluation. One GPU node. |
+| [`../../slurms/rp1_train.sh`](../../slurms/rp1_train.sh) | Upstream training, ONNX export, reward report, evaluation in CPU MuJoCo. One GPU node. |
 
 What runs here, and what does not:
 
@@ -53,7 +66,7 @@ What runs here, and what does not:
 | The 8 model files in MuJoCo 4.0.1 | Runs. No invalid inertia, no absent mesh, no self-contact. | Slurm 26017571 |
 | The 6 shipped velocity policies in plain MuJoCo | Runs. 0 falls in 240 episodes. | Slurm 26017571 |
 | The model in MuJoCo Warp (pixi `gpusim`) | Runs. 4,096 worlds on one A100. | Slurm 26017571 |
-| Upstream training `RP1-Flat` without a container | Runs after one change of the install command. The reward rises. | Slurm 26017044 |
+| Upstream training `RP1-Flat` without a container | Runs after one change of the install command. The reward rises. | Slurm 26017044, 26017925 |
 | ONNX export of the new checkpoint and our evaluation of it | Runs. | Slurm 26017044, 26017778 |
 | Isaac Sim (PhysX) path of the training code | Not tried. Its 24 `isaacsim` wheels carry only the tag `manylinux_2_35`. | `roboparty_train/uv.lock` |
 | Policies `interrupt`, `wave`, `ufo` | Not run. They need inputs that our runner does not build. | `eval_policy.py:NOT_EVALUATED` |
@@ -116,7 +129,7 @@ Source of the `train` values: `robolab/robolab/tasks/direct/base/base_config.py:
 | Site settings | Optional file `~/.config/imv/site.sh`, from the template `tools/site.example.sh`. It sets `IMV_DATA` and the Slurm values. |
 | Model files | `third_party/rp1_description` at `7b7d807` (273 MB with its `.git`). |
 | RP1 environment | `$IMV_DATA/rp1/venv`: Python 3.12, MuJoCo 4.0.1, ONNX Runtime 1.32.0, rerun-sdk 0.44.0. 1.5 GB. |
-| pixi environments | `pora` runs the audit and 64 of the 67 tests. `gpusim` runs the MuJoCo Warp check. |
+| pixi environments | `pora` runs the audit and 69 of the 72 tests. `gpusim` runs the MuJoCo Warp check. |
 | Training environment (optional) | `$IMV_DATA/rp1/train_ws/roboparty_train/.venv`: torch 2.11.0, Isaac Lab 3.0.0, Newton 1.6.1, MuJoCo 3.12.0. 13 GB. |
 | Browser check (optional) | `$IMV_DATA/web_viewer_check/venv` with Playwright, and a Chrome build for the option `--chrome` of `check_recording_view.py`. |
 | GPU | A100, L40S, H100 or H200 for the renders (EGL), the MuJoCo Warp check and the training. The physics of the audit runs on CPU. |
@@ -201,7 +214,7 @@ pixi run --frozen -e pora python integrations/rp1/report_tables.py variants poli
 | `check_recording_view.py` | `RECORDING`, `--shot PNG`, `--flags egl\|software`, `--wait` | Two PNG files of the browser window |
 | `mjwarp_check.py` | `--variant`, `--nworld`, `--steps`, `--out FILE` | One JSON line, exit status 0 if the states agree |
 | `train_report.py` | `--run DIR`, `--job`, `--task`, `--num-envs` | `results/train_proof.json`, `figures/rp1_train_reward.png` |
-| `report_tables.py` | Table names: `variants`, `checks`, `joints`, `joints24`, `urdf_mjcf`, `policies`, `layout`, `layout28`, `train` | Markdown on stdout |
+| `report_tables.py` | Table names: `variants`, `checks`, `joints`, `joints24`, `urdf_mjcf`, `policies`, `layout`, `layout28`, `train`, `train_sim2sim`, `train_full`, `train_full_sim2sim`, `paired` | Markdown on stdout |
 
 Environment variables of all scripts:
 
@@ -253,33 +266,35 @@ The values of scale, default pose and gains stay in the config file.
 
 ## Verification
 
-All rows: 2026-11-29, our Slurm cluster, glibc 2.34, no container.
+All rows: 2026-11-28 and 2026-11-29, unless a row names another date. Our Slurm cluster, glibc 2.34, no container.
 Audit run: Slurm 26017571 on `node-037b` (AMD EPYC 75F3, NVIDIA A100 40 GB), 2 min 51 s, exit code 0.
 Command: `tools/submit.sh slurms/rp1_audit.sh`. Evidence: the log of Slurm job 26017571.
 Training run: Slurm 26017044 on the same GPU node (NVIDIA A100 40 GB), 23 min 54 s, exit code 0.
-Command: `tools/submit.sh --export=ALL,SIM2SIM=0 slurms/rp1_train.sh`. Step 5 ran after the job with the same command.
+Command: `tools/submit.sh --export=ALL,SIM2SIM=0 slurms/rp1_train.sh`. Step 5 ran after the job, on another node.
 
 | Check | Command | Result |
 |---|---|---|
-| Tests, RP1 environment | Step 1 of `slurms/rp1_audit.sh` | 67 passed |
-| Tests, pixi `pora` | `pixi run --frozen -e pora python -m pytest integrations/rp1/tests -q` | 64 passed, 3 skipped (no ONNX Runtime in `pora`) |
+| Tests, RP1 environment | Step 1 of `slurms/rp1_audit.sh` | 67 passed. The suite had 67 tests then. On 2026-11-30 all 72 tests passed. |
+| Tests, pixi `pora` | `pixi run --frozen -e pora python -m pytest integrations/rp1/tests -q` | 2026-11-30: 69 passed, 3 skipped (no ONNX Runtime in `pora`) |
 | Model audit | Step 2 | 8 of 8 files load. 0 invalid inertia values. 0 absent meshes. 0 self-contacts at two poses. |
 | URDF against MJCF | Step 2 | 0 value differences for `24dof`, `28dof`, `hand_fixed`. 78 for `hand`, all in finger joints. Body positions agree to 0.000001 mm. |
 | Shipped policies | Step 3 | 6 policies x 2 timings x 20 episodes of 10 s: 0 falls of 240. |
 | Recording | Step 4 | `rerun rrd verify`: 1 file verified without error. 39.2 MB, 600 steps, 12 s. |
 | Recording in a browser | Step 4, `check_recording_view.py` | Chrome 155 with WebGL2 on the A100 drew the robot, the path and both plots. No error mark. |
-| MuJoCo Warp | Step 5, pixi `gpusim` | 4,096 worlds, 656,485 world steps per second. Largest state difference to CPU MuJoCo after 20 steps: 1.1e-7. |
+| MuJoCo Warp | Step 5, pixi `gpusim` | 4,096 worlds, 656,485 world steps per second. Largest joint position (`qpos`) difference to CPU MuJoCo after 20 steps: 1.1e-7. |
 | Upstream install | `bash integrations/rp1/install_upstream_train.sh` | 17 `RP` tasks listed, 8 of them `RP1-`. |
 | Upstream training | `slurms/rp1_train.sh`, Slurm 26017044 | 600 PPO iterations, 4,096 worlds, 1,367 s. Mean reward: first tenth -4.72, last tenth 3.94. |
 | ONNX export | Step 3 of `slurms/rp1_train.sh` | `policy.onnx` with 243 inputs and 24 outputs, written by the upstream play script. |
-| New policy in plain MuJoCo | Step 5 of `slurms/rp1_train.sh` | 0 falls in 20 episodes. Forward speed error 0.18 m/s: it stands and steps, it does not track yet. |
+| New policy in plain MuJoCo | Step 5 of `slurms/rp1_train.sh` | 0 falls in 20 episodes. Forward speed error 0.18 m/s. It turns on the spot. It does not track speed commands: its mean forward and side speeds stay below 0.1 m/s. For a forward command of 0.6 m/s it moves 0.02 m in 10 s (seed 1001). |
 | Whole training script | Slurm 26017778, 1,024 worlds, 20 iterations | All 5 steps ran in 2 min 02 s. The policy of 20 iterations fell in 20 of 20 episodes, as expected. |
 | Full training run | Slurm 26017925, 4,096 worlds, 9,001 iterations | 18,913 s on one A100. Mean reward: first tenth 1.95, last tenth 26.21. |
-| Full-run policy in plain MuJoCo | Step 5 of the same job | 0 falls in 20 episodes. Forward speed error 0.034 m/s. Shipped policy: 0.022 m/s. Not distinguishable (table below). |
+| Full-run policy in plain MuJoCo | Step 5 of the same job | 0 falls in 20 episodes. Forward speed error 0.034 m/s, worst episode 0.183 m/s. Shipped policy: 0.022 and 0.038 m/s. Our policy tracks speed worse. With 20 episodes, the paired interval of the mean difference includes zero (table below). |
 
 The proof run of 600 iterations is "training path verified". It is not a trained policy.
-The full run has the upstream length of 9,001 iterations (`robolab/robolab/tasks/direct/base/agents/rp1_agent_cfg.py:19`).
-It took 5 h 15 min on one A100. Its policy tracks the commands as well as the shipped policy, within the noise of 20 episodes.
+The full run has the upstream length of 9,001 iterations (`robolab/robolab/tasks/direct/base/agents/rp1_agent_cfg.py:20`).
+It took 5 h 15 min on one A100. Its policy tracks speed worse than the shipped policy.
+Mean forward speed error: 0.034 against 0.022 m/s. Worst episode: 0.183 against 0.038 m/s.
+With 20 episodes, the paired 95 % interval of the difference still includes zero: -0.007 to +0.031 m/s.
 
 Paired test on the same 20 seeded commands. Difference of the mean velocity error, with a 95 % t interval.
 Command: `pixi run --frozen -e pora python integrations/rp1/report_tables.py paired`.
@@ -291,7 +306,7 @@ Command: `pixi run --frozen -e pora python integrations/rp1/report_tables.py pai
 | Yaw rate [rad/s] | +0.000 (-0.009 to +0.009), worse in 9 of 20 | -0.013 (-0.045 to +0.018), worse in 7 of 20 |
 
 One difference shows in single episodes. For a slow backward command (vx = -0.18 m/s, seed 1019) our policy stands still.
-The shipped policy walks back. We trained with one seed only. We did not run a second training seed.
+It moves 0.07 m in 10 s. The shipped policy walks back 1.94 m. We trained with one seed only. We did not run a second training seed.
 
 ![Reward, episode length and two reward terms of the full run of 9,001 iterations.](figures/rp1_train_reward_9001.png)
 
@@ -416,9 +431,10 @@ The install log is `${IMV_LOGS:-logs}/rp1_isaaclab_native_probe.log`.
 | Item | State |
 |---|---|
 | A second training seed of the full run | Not run. One full run of `RP1-Flat` with seed 1. |
-| Tasks `RP1-Rough`, `RP1-AMP`, `RP1-BeyondMimic`, `RP1-Parkour`, `RP1-Interrupt` | Listed by the program. Not run. They can need one of the three absent packages. |
+| Tasks `RP1-Rough`, `RP1-AMP`, `RP1-BeyondMimic`, `RP1-Parkour`, `RP1-Interrupt` | Listed by the program. Not run. We do not know if they need one of the three absent packages. |
 | Pushes, slopes, friction changes in the evaluation | Not tested. |
 | DC motor limit of the training (torque falls with speed) | Not in our runner. We clip at the peak torque. Source: `robolab/robolab/assets/robots/roboparty_actuators.py:83-89`. |
 | Action delay of 0 to 10 ms of the training | Not in our runner. Source: `robolab/robolab/assets/robots/roboparty.py:335-336`. |
 | The closed-chain ankle of the real robot | The model has two serial ankle joints. The deploy code converts: `I:src/utils/decouple_rp1.cpp`. Not checked. |
-| V100 nodes | The renders and the MuJoCo Warp check ran on a V100 during development. The jobs above ran on A100 nodes. |
+| A second physics engine | Not tested. Training uses MuJoCo Warp inside Newton (log of Slurm 26017925). Our test uses CPU MuJoCo. |
+| V100 GPUs | No log shows a GPU step on a V100. All RP1 batch jobs ran on A100 nodes. |

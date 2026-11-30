@@ -1,6 +1,8 @@
-"""Tests of vla/vla_lab/rt_action_tokens.py against the RT-1 code and the RT-2 paper.
+"""Tests of vla/vla_lab/rt_action_tokens.py: the rules of the RT-1 tokenizer code and of the RT-2 paper.
 
-Run: third_party/mujoco_playground/.venv/bin/python -m pytest -q vla/tests/test_rt_action_tokens.py
+These tests need only NumPy. The bit-for-bit comparison with the upstream RT-1 code in TensorFlow is in
+integrations/robotics_transformer/tests/test_action_tokens_parity.py.
+Run: pixi run --frozen python -m pytest -q -p no:cacheprovider vla/tests/test_rt_action_tokens.py
 """
 
 import sys
@@ -26,10 +28,15 @@ def test_out_of_range_actions_are_clipped():
 
 
 def test_floor_quantization_error_is_at_most_one_bin():
-    """tf.cast truncates: the round trip loses up to (high - low) / 255, never more."""
-    a = np.random.default_rng(0).uniform(-1, 1, size=(5000, 7))
+    """tf.cast truncates: the round trip loses up to (high - low) / 255.
+
+    The float32 arithmetic adds up to one float32 step of (high - low), 2.4e-7 here. These 1.4 million values exceed
+    the exact bin width by up to 9.6e-9, so a tolerance of 1e-12 would fail.
+    """
+    a = np.random.default_rng(0).uniform(-1, 1, size=(200_000, 7))
     err = np.abs(rt.detokenize(rt.tokenize(a, LOW, HIGH), LOW, HIGH) - a)
-    assert np.all(err <= rt.max_round_trip_error(LOW, HIGH) + 1e-12)
+    float32_step = float(np.spacing(np.float32(HIGH[0] - LOW[0])))
+    assert np.all(err <= rt.max_round_trip_error(LOW, HIGH) + float32_step)
     assert err.max() > 0.5 * rt.max_round_trip_error(LOW, HIGH)[0]  # floor, not round
 
 

@@ -19,6 +19,12 @@ with app.setup:
 
 
 @app.function
+def course_values():
+    """gamma and lambda of exercise 3: reinforcement_learning/exercises/ex3_ppo_config.py, lines 8 and 9."""
+    return 0.99, 0.95
+
+
+@app.function
 def td_target(r, gamma, v_next):
     """The one-step target r + gamma V(s'): one real reward, then the critic's guess."""
     return r + gamma * v_next
@@ -60,9 +66,14 @@ def gae_weights(gamma, lam, n):
 
 
 @app.function
-def weight_sum(gamma, lam):
-    """Sum of all GAE weights: sum_l (gamma lam)^l = 1 / (1 - gamma lam), the look-ahead in steps."""
-    return 1.0 / (1.0 - gamma * lam)
+def weight_sum(gamma, lam, n=None):
+    """Sum of the GAE weights (gamma lam)^l, for gamma lam < 1.
+
+    n=None: all l >= 0, so 1 / (1 - gamma lam), the look-ahead in steps.
+    n given: only l = 0 ... n-1, so (1 - (gamma lam)^n) / (1 - gamma lam). A_0 of a rollout of n steps uses only these.
+    """
+    x = gamma * lam
+    return 1.0 / (1.0 - x) if n is None else (1.0 - x**n) / (1.0 - x)
 
 
 @app.function
@@ -76,7 +87,7 @@ def half_life(gamma, lam):
 def gae_sum(deltas, gamma, lam):
     """A_t = sum_{l >= 0} (gamma lam)^l delta_{t+l} inside one rollout, as the explicit sum.
 
-    GAE paper (Schulman et al. 2016), Sec. 3; PPO paper, Eq. 11. Time runs along the last axis.
+    GAE paper (Schulman et al. 2016), Sec. 3, Eq. 16; PPO paper, Eq. 11. Time runs along the last axis.
     """
     d = np.asarray(deltas, dtype=float)
     n = d.shape[-1]
@@ -118,7 +129,7 @@ def discounted_returns(rewards, last_value, gamma):
 
 @app.function
 def nstep_advantage(rewards, values, last_value, gamma, t, n):
-    """A_t^(n) = r_t + ... + gamma^(n-1) r_{t+n-1} + gamma^n V(s_{t+n}) - V(s_t) (GAE paper, Sec. 3).
+    """A_t^(n) = r_t + ... + gamma^(n-1) r_{t+n-1} + gamma^n V(s_{t+n}) - V(s_t) (GAE paper, Eq. 14).
 
     If t + n passes the end of the rollout, the sum stops there and bootstraps with last_value.
     """
@@ -130,7 +141,7 @@ def nstep_advantage(rewards, values, last_value, gamma, t, n):
 
 @app.function
 def demo_rollout(gamma, n=30, seed=3, target_reward=1.0, critic_share=0.5, noise=0.05):
-    """A seeded toy rollout of n steps. Small noisy rewards, and target_reward at the last step.
+    """A seeded toy rollout of n steps with a sparse reward: small noisy rewards, and target_reward at the last step.
 
     The episode ends after the last step. The critic knows that the small rewards have mean 0,
     but it expects only critic_share of the target reward: V(s_t) = critic_share * target_reward * gamma^(n-1-t).
@@ -147,8 +158,9 @@ def demo_rollout(gamma, n=30, seed=3, target_reward=1.0, critic_share=0.5, noise
 
 @app.function
 def error_parts(lam, gamma, sigma, eps):
-    """Mean squared error of A_t in the two-error model, as (noise part, critic part).
+    """Mean squared error of A_t + e(s_t) in the two-error model, as (noise part, critic part).
 
+    A_t + e(s_t) is A_t without its baseline term -e(s_t), which does not depend on the action.
     noise part  = sigma^2 / (1 - gamma^2 lam^2): TD-error noise, summed with the weights (gamma lam)^l.
     critic part = gamma^2 (1 - lam)^2 eps^2 / (1 - gamma^2 lam^2): critic errors at later states that leak in.
     """
@@ -162,9 +174,15 @@ def error_parts(lam, gamma, sigma, eps):
 
 @app.function
 def mse(lam, gamma, sigma, eps):
-    """MSE(lam) = (sigma^2 + gamma^2 (1 - lam)^2 eps^2) / (1 - gamma^2 lam^2): noise part + critic part."""
+    """MSE(lam) of A_t + e(s_t) = (sigma^2 + gamma^2 (1 - lam)^2 eps^2) / (1 - gamma^2 lam^2): noise part + critic part."""
     noise, critic = error_parts(lam, gamma, sigma, eps)
     return noise + critic
+
+
+@app.function
+def full_mse(lam, gamma, sigma, eps):
+    """MSE of A_t itself, with its baseline term -e(s_t): mse() + eps^2. The extra eps^2 is the same for every lambda."""
+    return mse(lam, gamma, sigma, eps) + eps**2
 
 
 @app.function
@@ -184,24 +202,41 @@ def best_lambda(gamma, sigma, eps):
 
 
 @app.function
+def tex_fixed(x, digits=3, sign=False):
+    """x with a fixed number of decimals, as text. A tiny negative x shows as 0.000, never as -0.000."""
+    return f"{round(float(x), digits) + 0.0:{'+' if sign else ''}.{digits}f}"
+
+
+@app.function
+def tex_number(x, sig=3):
+    """x with sig significant digits, as LaTeX text: 0.0952, 1.11 or 2.50 \\times 10^{-5}. Never -0."""
+    text = f"{float(x) + 0.0:#.{sig}g}"
+    mantissa, _, exponent = text.partition("e")
+    mantissa = mantissa.rstrip(".")
+    return mantissa + (rf" \times 10^{{{int(exponent)}}}" if exponent else "")
+
+
+@app.function
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
+    gamma, lam = course_values()
     return [
         ("What does the TD error δ_t measure, and what is its average?",
-         "δ_t = r_t + γ V(s_{t+1}) − V(s_t): the reward plus the new guess, minus the old guess. "
+         "δ_t = r_t + γ V(s_{t+1}) − V(s_t): the reward plus the discounted new guess, minus the old guess. "
          "With the true value function, its average is the advantage A(s_t, a_t)."),
         ("Write GAE as a sum and as a backward loop.",
          "Sum: A_t = Σ_l (γλ)^l δ_{t+l}. Loop: A_t = δ_t + γλ A_{t+1}, from the last step back, with A = 0 after the end."),
         ("What does GAE give for λ = 0 and for λ = 1?",
          "λ = 0: A_t = δ_t, one TD error. λ = 1: A_t = G_t − V(s_t), because the sum of discounted TD errors telescopes."),
         ("Why not always λ = 1?",
-         "λ = 1 sums the noise of every later reward. A smaller λ cuts this noise, but critic errors leak in. "
+         "λ = 1 sums the noise of every later TD error. A smaller λ cuts this noise, but critic errors leak in. "
          "λ trades variance against bias."),
-        ("How far does GAE look ahead with the course values γ = 0.99 and λ = 0.95?",
-         f"The weights (γλ)^l sum to 1/(1 − γλ) = {weight_sum(0.99, 0.95):.1f} steps. "
-         f"They halve every {half_life(0.99, 0.95):.1f} steps."),
-        ("What does rl/buffers.py do at an episode end?",
-         "The done flag sets γ V(s_{t+1}) and γλ A_{t+1} to 0. So no credit flows across the end of an episode."),
+        (f"How far does GAE look ahead with the course values γ = {gamma} and λ = {lam}?",
+         f"The weights (γλ)^l sum to 1/(1 − γλ) = {weight_sum(gamma, lam):.1f} steps. "
+         f"They halve every {half_life(gamma, lam):.1f} steps."),
+        ("What does rl/buffers.py do at an episode end, and what happens at a time limit?",
+         "The done flag sets γ V(s_{t+1}) and γλ A_{t+1} to 0. So no credit flows across the end of an episode. "
+         "A time limit is not a true end: scripts/train_ppo.py first adds γ V(s_{t+1}) to the reward."),
     ]
 
 
@@ -242,7 +277,7 @@ def test_lambda_one_gives_return_minus_value():
 
 @app.function
 def test_gae_mixes_the_n_step_advantages():
-    # GAE paper, Sec. 3: A_t = (1 - lam) sum_n lam^(n-1) A_t^(n). Here A_t^(n) comes straight from the rewards.
+    # GAE paper, Eq. 16: A_t = (1 - lam) sum_n lam^(n-1) A_t^(n). Here A_t^(n) comes straight from the rewards.
     rng = np.random.default_rng(4)
     steps, gamma, lam = 12, 0.95, 0.8
     r, v, last = rng.normal(size=steps), rng.normal(size=steps), -0.3
@@ -267,6 +302,50 @@ def test_episode_end_stops_the_credit():
 
 
 @app.function
+def test_time_out_bootstrap_equals_a_cut_rollout():
+    # scripts/train_ppo.py, lines 124 to 128: at a time-out, reward += gamma V(s_{t+1}) and done = True.
+    # The GAE of that episode must equal the GAE of a rollout that stops there and bootstraps with V(s_{t+1}).
+    rng = np.random.default_rng(6)
+    r, v, gamma, lam = rng.normal(size=10), rng.normal(size=10), 0.97, 0.9
+    v_after, last = 0.8, -0.2       # critic guess after the time-out; V(s_T) at the end of the buffer
+    dones = np.zeros(10, dtype=bool)
+    dones[3] = True                 # time-out after step 3; a new episode starts at step 4
+    r_buffer = r.copy()
+    r_buffer[3] += gamma * v_after
+    joint = gae_backward(td_errors(r_buffer, v, last, gamma, dones), gamma, lam, dones)
+    cut = gae_sum(td_errors(r[:4], v[:4], v_after, gamma), gamma, lam)
+    assert np.allclose(joint[:4], cut, atol=1e-12)
+
+
+@app.function
+def test_lambda_one_is_unbiased_only_to_the_episode_end():
+    # One decision at s_0: action 1 with probability p, else action 0. Each action starts its own chain of states.
+    # The rewards are fixed, so the average over the two actions is exact: this test has no random failure.
+    # The score of the logit is 1 - p for action 1 and -p for action 0. So an estimate A gives the policy gradient
+    # p (1 - p) (A(1) - A(0)), and the true policy gradient is p (1 - p) (Q_1 - Q_0).
+    rng = np.random.default_rng(8)
+    gamma, p, steps = 0.9, 0.3, 6
+    for end in (True, False):       # the rollout reaches the episode end, or it stops (is cut) after `steps`
+        rewards = rng.normal(size=(2, steps))
+        tail = np.zeros(2) if end else rng.normal(size=2)              # true value at the cut, 0 after the end
+        err = rng.normal(size=(2, steps + 1))                          # critic error at each state of each chain
+        true_v = np.array([discounted_returns(rewards[a], tail[a], gamma) for a in (0, 1)])
+        q = true_v[:, 0]                                               # Q(s_0, a): the true return of chain a
+        v0 = p * q[1] + (1 - p) * q[0] + err[0, 0]                     # one critic guess V(s_0) for both actions
+        dones = np.zeros(steps, dtype=bool)
+        dones[-1] = end
+        for lam in (0.0, 1.0):
+            adv = [gae_sum(td_errors(rewards[a], np.append(v0, true_v[a, 1:] + err[a, 1:steps]),
+                                     tail[a] + err[a, steps], gamma, dones), gamma, lam)[0] for a in (0, 1)]
+            bias = p * (1 - p) * ((adv[1] - adv[0]) - (q[1] - q[0]))
+            if lam == 0.0:
+                expected = p * (1 - p) * gamma * (err[1, 1] - err[0, 1])     # the critic error at s_1 leaks in
+            else:
+                expected = 0.0 if end else p * (1 - p) * gamma**steps * (err[1, steps] - err[0, steps])
+            assert abs(bias - expected) < 1e-12
+
+
+@app.function
 def test_demo_critic_misses_only_the_target_reward():
     run = demo_rollout(0.97)
     d = td_errors(run["rewards"], run["values"], run["last_value"], 0.97, run["dones"])
@@ -280,24 +359,28 @@ def test_weights_sum_to_the_look_ahead_and_halve():
     for gamma, lam in [(0.99, 0.95), (0.9, 0.5), (0.999, 1.0)]:
         long_sum = gae_weights(gamma, lam, 200_000).sum()          # a long finite sum, term by term
         assert abs(long_sum / weight_sum(gamma, lam) - 1.0) < 1e-9
+        short_sum = gae_weights(gamma, lam, 30).sum()               # the 30 weights of one rollout, term by term
+        assert abs(short_sum / weight_sum(gamma, lam, 30) - 1.0) < 1e-12
         assert abs((gamma * lam) ** half_life(gamma, lam) - 0.5) < 1e-12
 
 
 @app.function
 def test_error_model_matches_monte_carlo():
     # Model: the true value is 0, so the rewards are the true TD errors (noise sigma). The critic is V = e,
-    # e ~ N(0, eps^2) at each state. The miss D = A_0 + e_0 leaves out the baseline term -e_0.
-    # D is Gaussian, so the mean of D^2 over 20,000 runs has a relative standard error of sqrt(2 / 20000) = 1 %.
-    # The 5 % tolerance is 5 standard errors: for 4 values of lambda, a random seed fails a correct formula
-    # with a probability below 3e-6. After 150 steps the left-out tail is below 1e-6 of the MSE.
+    # e ~ N(0, eps^2) at each state. The miss D = A_0 + e_0 leaves out the baseline term -e_0. A_0 itself keeps it.
+    # D and A_0 are Gaussian, so the mean of a square over 20,000 runs has a relative standard error of
+    # sqrt(2 / 20000) = 1 %. The 5 % tolerance is 5 standard errors: the exact chi-square tail is 6.1e-7 per check.
+    # So for 8 checks, a random seed fails a correct formula with a probability below 5e-6.
+    # After 150 steps the left-out tail is below 1e-6 of the MSE.
     rng = np.random.default_rng(2)
     runs, steps, gamma, sigma, eps = 20_000, 150, 0.95, 0.3, 0.8
     rewards = sigma * rng.standard_normal((runs, steps))
     critic = eps * rng.standard_normal((runs, steps + 1))
     deltas = td_errors(rewards, critic[:, :-1], critic[:, -1], gamma)
     for lam in (0.0, 0.5, 0.9, 1.0):
-        miss = gae_backward(deltas, gamma, lam)[:, 0] + critic[:, 0]
-        assert abs(np.mean(miss**2) / mse(lam, gamma, sigma, eps) - 1.0) < 0.05
+        adv = gae_backward(deltas, gamma, lam)[:, 0]
+        assert abs(np.mean((adv + critic[:, 0]) ** 2) / mse(lam, gamma, sigma, eps) - 1.0) < 0.05
+        assert abs(np.mean(adv**2) / full_mse(lam, gamma, sigma, eps) - 1.0) < 0.05     # with -e_0: eps^2 more
 
 
 @app.function
@@ -308,8 +391,9 @@ def test_error_model_matches_the_coefficient_sums():
     for gamma, lam, sigma, eps in [(0.99, 0.95, 0.1, 1.0), (0.9, 0.3, 0.5, 0.2), (0.97, 0.0, 0.3, 0.8), (0.95, 1.0, 0.3, 0.8)]:
         w = gae_weights(gamma, lam, 20_000)
         coef = gamma * w[:-1] - w[1:]
-        explicit = sigma**2 * np.sum(w**2) + eps**2 * np.sum(coef**2)
-        assert abs(explicit / mse(lam, gamma, sigma, eps) - 1.0) < 1e-9
+        noise, critic = error_parts(lam, gamma, sigma, eps)
+        assert abs(sigma**2 * np.sum(w**2) / noise - 1.0) < 1e-9                    # the noise part alone
+        assert abs(eps**2 * np.sum(coef**2) - critic) < 1e-9 * (noise + critic)    # the critic part alone, 0 at lam = 1
 
 
 @app.function
@@ -343,21 +427,22 @@ def _(mo):
     # Generalized advantage estimation
 
     In exercise 3, PPO trains the SO-100 arm to move its gripper to a target.
-    After each rollout, PPO must judge every action: better or worse than usual?
-    The advantage $\hat A_t$ answers this question. Generalized advantage estimation (GAE) builds it from rewards and critic guesses.
-    One number, $\lambda$, sets how much GAE trusts the critic.
+    After each rollout, PPO rates every action by its advantage $\hat A_t$: better or worse than usual?
+    Generalized advantage estimation (GAE) builds $\hat A_t$ from rewards and critic guesses, and $\lambda$ sets its trust in the critic.
 
     | Where this idea lives in the repository | File |
     |---|---|
-    | PPO agent of the course: it trains on $\hat A_t$ | [`reinforcement_learning/exercises/ex3_ppo.py`](../../reinforcement_learning/exercises/ex3_ppo.py) |
-    | The backward GAE loop `compute_returns` | [`reinforcement_learning/rl/buffers.py`](../../reinforcement_learning/rl/buffers.py) |
+    | PPO agent of the course: it trains on $\hat A_t$, normalized over the rollout | [`reinforcement_learning/exercises/ex3_ppo.py`](../../reinforcement_learning/exercises/ex3_ppo.py) |
+    | The backward GAE loop `compute_returns` and the normalization of $\hat A_t$ | [`reinforcement_learning/rl/buffers.py`](../../reinforcement_learning/rl/buffers.py) |
+    | Rollout loop: a time limit adds $\gamma V(s_{t+1})$ to the reward | [`reinforcement_learning/scripts/train_ppo.py`](../../reinforcement_learning/scripts/train_ppo.py) |
     | PPO paper Eqs. 10 to 12 as reference code | [`reinforcement_learning/rl/ppo_reference.py`](../../reinforcement_learning/rl/ppo_reference.py) |
     | Test: the course GAE equals Eqs. 11 and 12 | [`reinforcement_learning/tests/test_ppo_paper.py`](../../reinforcement_learning/tests/test_ppo_paper.py) |
     | The course values of $\gamma$ and $\lambda$ | [`reinforcement_learning/exercises/ex3_ppo_config.py`](../../reinforcement_learning/exercises/ex3_ppo_config.py) |
     | PPO digest with the GAE equations | [`third_party/_digests/ppo.md`](../../third_party/_digests/ppo.md) |
 
-    Notation: $r_t$ is the reward of step $t$, $V$ is the critic, $\gamma$ is the discount and $\lambda$ is the GAE weight.
-    Sources: Schulman et al., the GAE paper (ICLR 2016, arXiv 1506.02438), Section 3. The PPO paper (arXiv 1707.06347), Eqs. 11 and 12.
+    Notation: $r_t$ is the reward of step $t$, and $V$ is the critic. $\gamma$ is the discount, and $\lambda$ is the GAE weight.
+    Sources: Schulman et al., the GAE paper (ICLR 2016, arXiv 1506.02438), Section 3, Eqs. 10 to 18.
+    The PPO paper (arXiv 1707.06347), Eqs. 10 to 12.
     """)
     return
 
@@ -388,9 +473,11 @@ def _(DATA, MODEL, STATE, TangleLatex, mo):
             ),
             parameters={
                 "r": {"value": 0.2, "min_value": -2, "max_value": 2, "step": 0.05, "digits": 2, "color": DATA},
-                "g": {"value": 0.99, "min_value": 0, "max_value": 1, "step": 0.01, "digits": 2, "color": MODEL},
-                "vn": {"value": 1.6, "min_value": -3, "max_value": 3, "step": 0.05, "digits": 2, "color": STATE},
-                "v": {"value": 1.5, "min_value": -3, "max_value": 3, "step": 0.05, "digits": 2, "color": STATE},
+                "g": {"value": course_values()[0], "min_value": 0, "max_value": 1, "step": 0.01, "digits": 2,
+                      "color": MODEL},
+                # The critic guesses stay >= 0, so the formula never shows "\cdot -1.60" or "- -1.50".
+                "vn": {"value": 1.6, "min_value": 0, "max_value": 3, "step": 0.05, "digits": 2, "color": STATE},
+                "v": {"value": 1.5, "min_value": 0, "max_value": 3, "step": 0.05, "digits": 2, "color": STATE},
             },
             notes={
                 "rr": {"text": r"$r_t$: reward of this step", "side": "top"},
@@ -410,7 +497,8 @@ def _(ObservablePlot, mo, step):
     delta_now = td_error(_v["r"], _v["g"], _v["vn"], _v["v"])
     _rows = [
         {"term": _name, "start": float(_a), "end": float(_b), "top": float(max(_a, _b)),
-         "label": f"{_b:.2f}" if _name == "= δ" else f"{_b - _a:+.2f}", "op": 0.45 if _name == "− V(now)" else 0.9}
+         "label": tex_fixed(_b, 2) if _name == "= δ" else tex_fixed(_b - _a, 2, sign=True),
+         "op": 0.45 if _name == "− V(now)" else 0.9}
         for _name, _a, _b in td_waterfall(_v["r"], _v["g"], _v["vn"], _v["v"])
     ]
     _before = [{"term": _name, "start": float(_a), "end": float(_b)}
@@ -445,9 +533,9 @@ def _(ObservablePlot, mo, step):
             td_plot,
             mo.md(
                 rf"""
-                $\delta_t = r_t + \gamma V(s_{{t+1}}) - V(s_t) = {delta_now:.3f}$.
-                Teal: the reward. Blue: the new guess (dark) and the old guess (light). Orange: the TD error $\delta_t$.
-                The dashed gray box is $\delta_t$ before your last drag.
+                $\delta_t = r_t + \gamma V(s_{{t+1}}) - V(s_t) = {tex_fixed(delta_now)}$.
+                Teal: the reward. Blue: $\gamma$ times the new guess (dark) and the old guess (light). Orange: the TD error $\delta_t$.
+                While you drag, the dashed gray box shows $\delta_t$ at the start of the drag.
                 """
             ),
         ],
@@ -461,58 +549,62 @@ def _(delta_now, mo, step):
     _v = step.values
     _zero_at = td_target(_v["r"], _v["g"], _v["vn"])
     _slope = td_error(_v["r"], _v["g"], _v["vn"] + 1.0, _v["v"]) - delta_now
+    _range = step.parameters["v"]
+    _out = "" if _range["min_value"] <= _zero_at <= _range["max_value"] else " The slider of $V(s_t)$ cannot reach this value."
     # Below half of the last shown digit, the step counts as expected (float sums leave about 1e-16).
     _verdict = "exactly as" if abs(delta_now) < 5e-4 else ("better than" if delta_now > 0 else "worse than")
     mo.md(rf"""
-    **Analogy.** Before a drive, the navigation app predicts the total travel time.
-    After the first stretch, add the minutes you drove to the new remaining time.
-    Compare that sum with the first prediction. The difference is the surprise of that stretch.
+    **Analogy.** Before a game, you forecast the total points of your team.
+    At half-time, the points so far plus the new forecast for the rest, minus the first forecast, is the surprise.
 
     **Do.** Predict first, then drag to check:
 
     1. Set $\gamma$ to 0. Which bar disappears, and what does $\delta_t$ compare then?
-    2. Find the $V(s_t)$ that makes $\delta_t = 0$. Predict it first.
+    2. Press Reset. Then drag $V(s_t)$ until the orange bar flips its sign. Where does it flip?
     3. Raise $V(s_{{t+1}})$ by 1. By how much does $\delta_t$ grow?
 
-    **Observe.** Now $\delta_t = {delta_now:.3f}$: the step went {_verdict} the critic expected.
-    $\delta_t = 0$ needs $V(s_t) = r_t + \gamma V(s_{{t+1}}) = {_zero_at:.3f}$.
-    One more unit of $V(s_{{t+1}})$ adds ${_slope:.2f}$ to $\delta_t$: exactly $\gamma$.
+    **Observe.** Now $\delta_t = {tex_fixed(delta_now)}$: the step went {_verdict} the critic expected.
+    The sign of $\delta_t$ flips at $V(s_t) = r_t + \gamma V(s_{{t+1}}) = {tex_fixed(_zero_at)}$.{_out}
+    One more unit of $V(s_{{t+1}})$ adds ${tex_fixed(_slope, 2)}$ to $\delta_t$: exactly $\gamma$.
     """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    _run = demo_rollout(0.99)
+    _run = demo_rollout(course_values()[0])
     mo.md(rf"""
     ## 2. GAE: a discounted sum of surprises
 
     One TD error trusts the critic after a single real reward. GAE also adds the later TD errors, with fading weights:
-    $\hat A_t = \sum_{{l \ge 0}} (\gamma\lambda)^l\, \delta_{{t+l}}$ (GAE paper, Section 3; PPO paper, Eq. 11).
-    For $\lambda = 0$ only $\delta_t$ is left. For $\lambda = 1$ the critic guesses in the middle cancel: $\hat A_t = G_t - V(s_t)$.
+    $\hat A_t = \sum_{{l \ge 0}} (\gamma\lambda)^l\, \delta_{{t+l}}$ (GAE paper, Eq. 16; PPO paper, Eq. 11).
+    For $\lambda = 0$ only $\delta_t$ remains. For $\lambda = 1$ the critic guesses in the middle cancel: $\hat A_t = G_t - V(s_t)$.
     Here $G_t = r_t + \gamma r_{{t+1}} + \gamma^2 r_{{t+2}} + \dots$ is the return.
+    If the rollout stops before the episode ends, $G_t$ ends with the critic guess $\gamma^{{T-t}} V(s_T)$ (PPO paper, Eq. 10).
 
-    The toy rollout below has {len(_run["rewards"])} steps. At the last step the gripper reaches the target.
-    This step pays the reward {_run["target_reward"]:.0f}, and the episode ends.
-    The critic expects only {_run["critic_share"]:.0%} of this reward. Small noisy rewards come at every step.
+    The toy rollout below has a sparse reward, unlike the dense reward of the SO-100 task.
+    It has {len(_run["rewards"])} steps, and the episode ends after the last step.
+    The last step pays the reward {_run["target_reward"]:.0f}, but the critic expects only {_run["critic_share"]:.0%} of it.
+    Small noisy rewards come at every step.
     """)
     return
 
 
 @app.cell(hide_code=True)
 def _(MODEL, TangleLatex, WEIGHT, mo):
+    _gamma, _lam = course_values()
     blend = mo.ui.anywidget(
         TangleLatex(
             latex=r"\hat A_t = \sum_{l \ge 0} \big(\note{gg}{\tangle{g}} \cdot \note{ll}{\tangle{lam}}\big)^l \, \delta_{t+l}",
             parameters={
-                "g": {"value": 0.99, "min_value": 0.5, "max_value": 0.999, "step": 0.001, "digits": 3,
+                "g": {"value": _gamma, "min_value": 0.5, "max_value": 0.999, "step": 0.001, "digits": 3,
                       "pixels_per_step": 2, "color": MODEL},
-                "lam": {"value": 0.95, "min_value": 0, "max_value": 1, "step": 0.01, "digits": 2,
+                "lam": {"value": _lam, "min_value": 0, "max_value": 1, "step": 0.01, "digits": 2,
                         "pixels_per_step": 4, "color": WEIGHT},
             },
             notes={
                 "gg": {"text": r"$\gamma$: discount of future rewards", "side": "top"},
-                "ll": {"text": r"$\lambda$: mixes TD error and return", "side": "bottom"},
+                "ll": {"text": r"$\lambda$: extra fade of later TD errors", "side": "bottom"},
             },
             theme="light",
         )
@@ -543,7 +635,7 @@ def _(ObservablePlot, blend, mo):
             x: { label: "l: steps ahead", labelAnchor: "center" },
             y: { domain: [0, 1], grid: true, label: "weight of the TD error" },
             marks: [
-                Plot.line(discount, { x: "l", y: "w", stroke: "#6f5cbd", strokeWidth: 1.5 }),
+                Plot.line(discount, { x: "l", y: "w", stroke: "#147a68", strokeWidth: 1.5 }),
                 Plot.line(before, { x: "l", y: "w", stroke: "#888888", strokeDasharray: "4,4" }),
                 Plot.line(rows, { x: "l", y: "w", stroke: "#a23b78", strokeWidth: 2 }),
                 Plot.dot(rows, { x: "l", y: "w", fill: "#a23b78", r: 2.5 }),
@@ -589,10 +681,12 @@ def _(ObservablePlot, blend, mo):
             mo.hstack([weight_plot, adv_plot], justify="start", gap=1),
             mo.md(
                 rf"""
-                Left: the weight $(\gamma\lambda)^l$ of the TD error $l$ steps ahead (magenta), and $\gamma^l$ for $\lambda = 1$ (violet).
-                The weights sum to $1/(1-\gamma\lambda) = {weight_sum(_g, _lam):.1f}$ and {_fade}.
+                Left: the weight $(\gamma\lambda)^l$ of the TD error $l$ steps ahead (magenta), and $\gamma^l$ for $\lambda = 1$ (teal).
+                The weights {_fade}. The infinite series of weights sums to $1/(1-\gamma\lambda) = {weight_sum(_g, _lam):.1f}$.
+                In this rollout, $\hat A_t$ uses only the first $n - t$ weights, with $n = {_n}$.
+                For $\hat A_0$ they sum to $(1-(\gamma\lambda)^{{n}})/(1-\gamma\lambda) = {weight_sum(_g, _lam, _n):.1f}$.
                 Right: $\hat A_t$ along the rollout for $\lambda = 0$ (orange), your $\lambda$ (magenta) and $\lambda = 1$ (teal).
-                Dashed gray: the magenta curves before your last drag.
+                While you drag, dashed gray shows the magenta curves at the start of the drag.
                 """
             ),
         ],
@@ -608,8 +702,8 @@ def _(adv_mc, adv_now, blend, deltas_now, mo, rollout):
     _reach = gae_weights(_g, _lam, _n)[-1]
     _loop = gae_backward(deltas_now, _g, _lam, rollout["dones"])
     mo.md(rf"""
-    **Analogy.** A football team scores a goal. The last pass gets the most credit, and earlier passes get less.
-    $\lambda$ sets how fast the credit fades as you look back in time.
+    **Analogy.** A football team scores a goal: the last pass gets the most credit, and earlier passes get less.
+    $\gamma\lambda$ sets how fast the credit fades per step, and $\lambda < 1$ adds fade on top of $\gamma$.
 
     **Do.** Predict first, then drag to check:
 
@@ -617,9 +711,12 @@ def _(adv_mc, adv_now, blend, deltas_now, mo, rollout):
     2. Set $\lambda$ to 1. Which curve does it cover now?
     3. Keep $\lambda = 1$ and lower $\gamma$. Does step 0 still get credit for the target?
 
-    **Observe.** The surprise at the last step reaches step 0 with the weight $(\gamma\lambda)^{{{_n - 1}}} = {_reach:.4f}$.
-    At step 0: $\hat A_0 = {adv_now[0]:.3f}$, $\delta_0 = {deltas_now[0]:.3f}$ and $G_0 - V(s_0) = {adv_mc[0]:.3f}$.
-    The backward loop, as in `rl/buffers.py`, gives the same $\hat A_0$ in one pass: ${_loop[0]:.3f}$.
+    **Observe.** The surprise at the last step reaches step 0 with the weight $(\gamma\lambda)^{{{_n - 1}}} = {tex_number(_reach)}$.
+    At step 0: $\hat A_0 = {tex_fixed(adv_now[0])}$, $\delta_0 = {tex_fixed(deltas_now[0])}$ and $G_0 - V(s_0) = {tex_fixed(adv_mc[0])}$.
+    $\hat A_0$ need not lie between $\delta_0$ and $G_0 - V(s_0)$.
+    GAE averages all $n$-step advantages (derivation "the sum telescopes"), and each one has its own noise.
+    The backward loop of `rl/buffers.py` gives the same $\hat A_0$ in one pass: ${tex_fixed(_loop[0])}$.
+    Then `buffers.py` normalizes the $\hat A_t$ of the whole rollout before PPO uses them.
     """)
     return
 
@@ -629,17 +726,21 @@ def _(mo):
     mo.md(r"""
     ## 3. Why not always λ = 1: noise against critic error
 
-    Two errors pull $\lambda$ in opposite directions. Each later TD error adds the noise of one more reward.
+    Two errors pull $\lambda$ in opposite directions. Each later TD error adds the noise of one more step.
     So a large $\lambda$ sums much noise. A small $\lambda$ leans on the critic, so critic errors leak in.
     A simple model of our own puts both parts in one formula. The TD errors of the true value function carry noise with variance $\sigma^2$.
-    The critic misses each new state by an independent error with variance $\varepsilon^2$.
-    Then the mean squared error (MSE) of $\hat A_t$ is the formula below. The derivation is at the end.
+    The critic misses each state $s$ by an independent error $e(s)$ with variance $\varepsilon^2$.
+    The formula below is the mean squared error (MSE) of $\hat A_t$ without its term $-e(s_t)$.
+    That term does not depend on the action, so it adds no bias to the policy gradient.
+    With it, the MSE is $\varepsilon^2$ larger for every $\lambda$, so the best $\lambda$ stays the same.
+    The derivation is at the end.
     """)
     return
 
 
 @app.cell(hide_code=True)
 def _(MODEL, TangleLatex, UNCERTAINTY, WEIGHT, mo):
+    _gamma, _lam = course_values()
     tradeoff = mo.ui.anywidget(
         TangleLatex(
             latex=(
@@ -648,10 +749,10 @@ def _(MODEL, TangleLatex, UNCERTAINTY, WEIGHT, mo):
                 r"{1 - \note{gg}{\tangle{g}}^2 \cdot \tangle{lam}^2}"
             ),
             parameters={
-                "lam": {"value": 0.95, "min_value": 0, "max_value": 1, "step": 0.01, "digits": 2,
+                "lam": {"value": _lam, "min_value": 0, "max_value": 1, "step": 0.01, "digits": 2,
                         "pixels_per_step": 4, "color": WEIGHT},
                 "sig": {"value": 0.1, "min_value": 0.01, "max_value": 2, "step": 0.01, "digits": 2, "color": UNCERTAINTY},
-                "g": {"value": 0.99, "min_value": 0.5, "max_value": 0.999, "step": 0.001, "digits": 3,
+                "g": {"value": _gamma, "min_value": 0.5, "max_value": 0.999, "step": 0.001, "digits": 3,
                       "pixels_per_step": 2, "color": MODEL},
                 "eps": {"value": 1.0, "min_value": 0.01, "max_value": 2, "step": 0.01, "digits": 2, "color": UNCERTAINTY},
             },
@@ -684,11 +785,11 @@ def _(ObservablePlot, mo, tradeoff):
     tradeoff_plot = ObservablePlot(
         """
         Plot.plot({
-            width, height, marginBottom: 42,
+            width, height, marginBottom: 42, marginLeft: 64,
             style: { fontSize: "12px" },
             x: { domain: [0, 1], label: "λ", labelAnchor: "center" },
             y: { type: "log", domain: [lo, hi], grid: true, ticks: 5, tickFormat: "~g",
-                 label: "mean squared error of Â (log scale)" },
+                 label: "MSE of Â without the term −e(s) (log scale)" },
             marks: [
                 Plot.line(rows, { x: "lam", y: "noise", stroke: "#b45b1b", strokeWidth: 2, clip: true }),
                 Plot.line(rows.filter(d => d.critic > 0), { x: "lam", y: "critic", stroke: "#b45b1b", strokeWidth: 2,
@@ -715,11 +816,11 @@ def _(ObservablePlot, mo, tradeoff):
             tradeoff_plot,
             mo.md(
                 rf"""
-                Best weight: $\lambda^* = {lam_star:.3f}$, with $\text{{MSE}} = {mse_star:.4f}$.
-                Your $\lambda = {_v["lam"]:.2f}$ gives $\text{{MSE}} = {mse_now:.4f}$:
-                the noise part is ${noise_now:.4f}$ and the critic part is ${critic_now:.4f}$.
+                Best weight: $\lambda^* = {tex_number(lam_star)}$, with $\text{{MSE}} = {tex_number(mse_star)}$.
+                Your $\lambda = {_v["lam"]:.2f}$ gives $\text{{MSE}} = {tex_number(mse_now)}$:
+                the noise part is ${tex_number(noise_now)}$ and the critic part is ${tex_number(critic_now)}$.
                 Orange solid: the noise part. Orange dotted: the critic part. Black: their sum, the MSE.
-                Magenta: your $\lambda$. Black dot: $\lambda^*$. Dashed gray: the MSE before your last drag.
+                Magenta: your $\lambda$. Black dot: $\lambda^*$. While you drag, dashed gray shows the MSE at the start of the drag.
                 """
             ),
         ],
@@ -733,20 +834,21 @@ def _(lam_star, mo, mse_now, mse_star, tradeoff):
     _v = tradeoff.values
     _mse0 = mse(0.0, _v["g"], _v["sig"], _v["eps"])
     _mse1 = mse(1.0, _v["g"], _v["sig"], _v["eps"])
+    _full = full_mse(_v["lam"], _v["g"], _v["sig"], _v["eps"])
     mo.md(rf"""
-    **Analogy.** To judge a chess move, you can ask a coach, or you can play the game to the end.
-    The coach answers at once but can be wrong. The end result depends on every later move, so it scatters.
-    $\lambda$ sets how far you play before you trust the coach.
+    **Analogy.** A chess coach judges a move at once but can be wrong, and playouts to the end scatter.
+    $\lambda$ sets how much weight the longer playouts get before the coach takes over.
 
     **Do.** Predict first, then drag to check:
 
     1. Drag $\varepsilon$ down to 0.01, an almost perfect critic. Where does $\lambda^*$ go?
-    2. Drag $\sigma$ down to 0.01, rewards almost without noise. Where does $\lambda^*$ go now?
+    2. Press Reset. Then drag $\sigma$ down to 0.01: TD errors almost without noise. Where does $\lambda^*$ go now?
     3. Double $\sigma$ and double $\varepsilon$. Does $\lambda^*$ move?
 
-    **Observe.** $\lambda^* = {lam_star:.3f}$ depends only on $\gamma$ and the ratio $\sigma^2/\varepsilon^2$, now ${noise_ratio(_v["sig"], _v["eps"]):.4f}$.
-    Your $\lambda$ costs ${mse_now / mse_star:.2f}$ times the best MSE.
-    At $\lambda = 0$ the MSE is ${_mse0:.4f}$. At $\lambda = 1$ it is ${_mse1:.4f}$.
+    **Observe.** $\lambda^* = {tex_number(lam_star)}$ depends only on $\gamma$ and the ratio $\sigma^2/\varepsilon^2$, now ${tex_number(noise_ratio(_v["sig"], _v["eps"]))}$.
+    Your $\lambda$ costs ${tex_number(mse_now / mse_star)}$ times the best MSE.
+    At $\lambda = 0$ the MSE is ${tex_number(_mse0)}$. At $\lambda = 1$ it is ${tex_number(_mse1)}$.
+    With the term $-e(s_t)$, your $\hat A_t$ has the MSE ${tex_number(_full)}$: $\varepsilon^2 = {tex_number(_v["eps"] ** 2)}$ more.
     """)
     return
 
@@ -761,7 +863,8 @@ def _(mo):
             $$\mathbb{E}[\delta_t \mid s_t, a_t] = \mathbb{E}[r_t + \gamma V^\pi(s_{t+1}) \mid s_t, a_t] - V^\pi(s_t)
               = Q^\pi(s_t, a_t) - V^\pi(s_t) = A^\pi(s_t, a_t).$$
 
-            The middle step is the Bellman equation of $Q^\pi$. So one TD error estimates the advantage, if the critic is right.
+            The middle step is the Bellman equation of $Q^\pi$ (GAE paper, Eq. 10).
+            So one TD error estimates the advantage, if the critic is right.
             A critic error $e = V - V^\pi$ shifts this average by $\gamma\,\mathbb{E}[e(s_{t+1}) \mid s_t, a_t] - e(s_t)$.
             The test `test_td_error_averages_to_the_advantage` solves a random MDP exactly and checks the identity.
             """),
@@ -772,13 +875,16 @@ def _(mo):
             $$\sum_{l=0}^{n-1} \gamma^l \delta_{t+l} = r_t + \gamma r_{t+1} + \dots + \gamma^{n-1} r_{t+n-1} + \gamma^n V(s_{t+n}) - V(s_t)
               = \hat A_t^{(n)}.$$
 
-            $\hat A_t^{(n)}$ is the $n$-step advantage: $n$ real rewards, then the critic. For large $n$ it becomes $G_t - V(s_t)$.
-            GAE averages all $n$-step advantages with the weights $(1-\lambda)\lambda^{n-1}$, which sum to 1:
+            $\hat A_t^{(n)}$ is the $n$-step advantage: $n$ real rewards, then the critic (GAE paper, Eqs. 11 to 14).
+            For large $n$ it becomes $G_t - V(s_t)$ (Eq. 15).
+            GAE averages all $n$-step advantages with the weights $(1-\lambda)\lambda^{n-1}$ (Eq. 16).
+            For $\lambda < 1$ these weights sum to 1:
 
             $$(1-\lambda) \sum_{n \ge 1} \lambda^{n-1} \hat A_t^{(n)} = \sum_{l \ge 0} (\gamma\lambda)^l \delta_{t+l}.$$
 
             Swap the two sums. $\delta_{t+l}$ sits in every $\hat A_t^{(n)}$ with $n > l$, each time with the weight $\gamma^l$.
             So its total weight is $\gamma^l (1-\lambda) \sum_{n > l} \lambda^{n-1} = (\gamma\lambda)^l$.
+            At $\lambda = 1$ all weights $(1-\lambda)\lambda^{n-1}$ are 0, so only the right side counts: it is the limit for $\lambda \to 1$.
             Tests: `test_lambda_one_gives_return_minus_value` and `test_gae_mixes_the_n_step_advantages`.
             """),
             "Derivation: the backward loop and episode ends": mo.md(r"""
@@ -788,8 +894,13 @@ def _(mo):
             `RolloutBuffer.compute_returns` in `rl/buffers.py` runs this loop.
             At an episode end it multiplies $\gamma V(s_{t+1})$ and $\gamma\lambda \hat A_{t+1}$ by $1 - \text{done}_t = 0$.
             So no credit flows from one episode into the episode before it.
+            A time limit is not a true end, because the task goes on.
+            So at a time-out, `scripts/train_ppo.py` first adds $\gamma V(s_{t+1})$ to the reward (lines 126 to 128).
+            Then the done flag only stops the sum.
+            At the cut after the last step of a rollout, the loop starts from $V(s_T)$ (lines 143 and 144).
             The loop also stores $\hat A_t + V(s_t)$, the $\lambda$-return, as the target of the critic.
-            Tests: `test_backward_loop_equals_the_explicit_sum` and `test_episode_end_stops_the_credit`.
+            Tests: `test_backward_loop_equals_the_explicit_sum`, `test_episode_end_stops_the_credit`
+            and `test_time_out_bootstrap_equals_a_cut_rollout`.
             """),
             "Derivation: noise part, critic part and the best λ": mo.md(r"""
             Write the critic as $V = V^\pi + e$ with $e_k = e(s_k)$. Then $\delta_k = \delta^\pi_k + \gamma e_{k+1} - e_k$.
@@ -799,14 +910,17 @@ def _(mo):
 
             The term $-e_t$ does not depend on the action. It acts as a baseline and adds no bias to the policy gradient.
             So the miss that counts is $D_t = \hat A_t - A^\pi(s_t, a_t) + e_t$, and $\text{MSE} = \mathbb{E}[D_t^2]$.
-            Given the past, each later true TD error has mean 0. So $\delta^\pi_t - A^\pi$ and all later ones are uncorrelated.
+            Given the past, each later true TD error has mean 0. So $\delta^\pi_t - A^\pi$ and the later true TD errors do not correlate.
             The model adds two assumptions. Each true TD error has the noise variance $\sigma^2$.
-            The critic errors $e_{t+m}$ have mean 0 and variance $\varepsilon^2$. They are independent of each other and of the rewards.
+            The critic errors $e_k$ have mean 0 and variance $\varepsilon^2$.
+            They are independent of each other and of the true TD errors and advantages.
             Two geometric series then give
 
             $$\text{MSE}(\lambda) = \sigma^2 \sum_{l \ge 0} (\gamma\lambda)^{2l} + \varepsilon^2 (1-\lambda)^2 \sum_{m \ge 1} \gamma^{2m} \lambda^{2m-2}
               = \frac{\sigma^2 + \gamma^2 (1-\lambda)^2 \varepsilon^2}{1 - \gamma^2 \lambda^2}.$$
 
+            The full MSE of $\hat A_t$ also counts $-e_t$: $\mathbb{E}[(D_t - e_t)^2] = \text{MSE}(\lambda) + \varepsilon^2$.
+            This extra $\varepsilon^2$ is the same for every $\lambda$, so it does not move the best $\lambda$.
             Set the derivative to zero. With $\rho = \sigma^2/\varepsilon^2$ the condition is $(1-\lambda)(1-\gamma^2\lambda) = \rho\,\lambda$.
             Its root in $[0, 1]$ is
 
@@ -828,19 +942,28 @@ def _(mo):
             mo.md(r"""
             ## 4. Teach back
 
-            **Teach back.** Explain to a friend why GAE with $\lambda = 1$ stays unbiased with a wrong critic, but $\lambda = 0$ does not.
+            **Teach back.** Each rollout runs to the end of its episode, and the critic is wrong.
+            Explain to a friend why the policy gradient has no bias with $\lambda = 1$, but can get one with $\lambda = 0$.
             Answer aloud before you open the answer.
             """),
             mo.accordion({"Answer": mo.md(r"""
             With $\lambda = 1$ the sum telescopes to $\hat A_t = G_t - V(s_t)$.
+            The rollout reaches the episode end, so $G_t$ holds only real rewards.
             The critic enters only as $V(s_t)$, and $V(s_t)$ does not depend on the action.
             So a wrong critic shifts all actions in $s_t$ alike. The policy gradient gets no bias.
             With $\lambda = 0$, $\hat A_t = \delta_t$ contains $\gamma V(s_{t+1})$, and the next state depends on the action.
             So a critic error at $s_{t+1}$ favors some actions over others.
+            A rollout that stops before the episode end keeps one more guess: $\gamma^{T-t} V(s_T)$ (PPO paper, Eq. 10).
+            Then a critic error at $s_T$ can add a bias even with $\lambda = 1$. Its weight $\gamma^{T-t}$ is small for steps far before the cut.
+            The test `test_lambda_one_is_unbiased_only_to_the_episode_end` computes both cases exactly.
             """)}),
             mo.md(r"""
-            **Gap check.** If the answer did not come, reread section 2 and the derivation "the sum telescopes".
-            Then read Section 3 of the GAE paper, or Sutton and Barto, Section 12.1 on the $\lambda$-return.
+            **Gap check.** If the answer did not come, reread these parts:
+
+            - the derivation "the TD error averages to the advantage";
+            - the derivation "noise part, critic part and the best λ";
+            - section 2 of [`06_policy_gradient.py`](06_policy_gradient.py): why a baseline adds no bias;
+            - Section 3 of the GAE paper, Eqs. 17 and 18.
             """),
         ]
     )

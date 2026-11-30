@@ -18,7 +18,7 @@
 #
 #   tools/submit.sh --array=0-8 --export=ALL,MANIFEST=/abs/path/grid.json slurms/rl_experiment_grid.sh
 #   tools/submit.sh --array=0-8%3 ...           # at most 3 tasks at the same time
-#   tools/submit.sh --partition="$IMV_GPU_PARTITION" --constraint="$IMV_GPU_CONSTRAINT" ...   # a GPU thunk
+#   tools/submit.sh --partition="$IMV_GPU_PARTITION" --constraint="${IMV_GPU_CONSTRAINT:?set it in your site file}" ...   # a GPU thunk
 #
 # The GPU example reads the GPU values of your site file: run "source tools/env.sh" in your shell first.
 # The launcher calls plain sbatch. It adds IMV_CPU_PARTITION and IMV_LOGS when they are set in your shell;

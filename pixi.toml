@@ -1,12 +1,19 @@
 [workspace]
-name = "ethz-course-2026"
+name = "intelligentmachinevision"
 version = "0.1.0"
-description = "Shared Pixi environment for ETHZ course 2026 course directories (Robot Control/MDPs, Imitation Learning, Reinforcement Learning)."
+description = "Shared pixi environments of intelligentmachinevision, a non-profit, open-source robot-learning testbed: lessons, labs and integrations for control, reinforcement and imitation learning, perception, SLAM and simulation."
 channels = ["conda-forge"]
 platforms = ["linux-64", "win-64", "osx-arm64"]  # osx-64 dropped: torch>=2.3 (needed by sb3 2.7.1) ships no Intel-Mac wheels
 
 [system-requirements]
 macos = "14.0"
+
+# PYTHONNOUSERSITE=1: Python ignores the user site folder (~/.local/lib/pythonX.Y/site-packages).
+# Without it, a package that "pip install --user" put there shadows the locked one.
+# This table reaches only the environment `default`. An environment with no-default-feature = true skips it,
+# so each feature below sets the variable again.
+[activation.env]
+PYTHONNOUSERSITE = "1"
 
 [dependencies]
 python = "3.12.*"
@@ -51,6 +58,9 @@ sim-test = { cmd = "python -m pytest -q 03_coding_exercises", cwd = "sim" }
 [feature.pora]
 platforms = ["linux-64"]
 
+[feature.pora.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
+
 # open3d 0.19 ships manylinux_2_31 wheels. Our cluster nodes have glibc 2.34.
 [feature.pora.system-requirements]
 libc = "2.34"
@@ -68,6 +78,7 @@ ipykernel = "*"
 ipywidgets = "*"
 nbclient = "*"               # tools/pora_check.py runs the notebooks with it
 nbformat = "*"
+mediapy = "==1.2.7"          # fundamentals/mujoco_basics/tutorial.ipynb: show_image, show_video
 numpy = "*"
 scipy = "*"
 matplotlib = "*"
@@ -103,12 +114,19 @@ fund-test = "python -m pytest -q fundamentals"
 mr-status = "python mobile_robotics/check.py status"            # open functions of each exercise.py
 mr-check = "python mobile_robotics/check.py run"                 # test your exercise.py files; add --sheet NN
 mr-test = "python -m pytest -q mobile_robotics"                  # test our reference solutions
+# NVIDIA Physical AI learning paths, rebuilt with open tools: physical_ai/README.md
+pai-status = "python physical_ai/check.py status"                # open functions of each exercise.py
+pai-check = "python physical_ai/check.py run"                    # test your exercise.py files; add --lesson NN
+pai-test = "python physical_ai/check.py run --solution"          # test our reference solutions
 
 # --- ROS 2 Jazzy from RoboStack: no sudo, no Docker, no apt ---
 # Guide: third_party/_digests/ros2.md. Lab: integrations/ros2/.
 [feature.ros]
 platforms = ["linux-64"]
 channels = ["robostack-jazzy", "conda-forge"]
+
+[feature.ros.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
 
 [feature.ros.dependencies]
 python = "3.12.*"
@@ -141,6 +159,9 @@ ros-smoke = "bash integrations/ros2/smoke_test.sh"
 [feature.gpusim]
 platforms = ["linux-64"]
 
+[feature.gpusim.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
+
 [feature.gpusim.system-requirements]
 libc = "2.34"
 
@@ -170,6 +191,9 @@ map-demo = "python -m fundamentals.tsdf_mapping.demo"
 # Thus Newton has its own environment. Lesson: fundamentals/gpu_physics/ (the Newton part).
 [feature.newton]
 platforms = ["linux-64"]
+
+[feature.newton.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
 
 [feature.newton.system-requirements]
 libc = "2.34"
@@ -201,10 +225,26 @@ pytest = "*"
 newton-lab = "python -m fundamentals.gpu_physics.newton_lab"
 newton-test = "python -m pytest -q fundamentals/gpu_physics/tests/test_newton.py"
 
+# --- Physical AI lessons that need more than `newton`: Parquet files and marching cubes ---
+# The environment `pai` is `newton` plus this feature. Lessons: physical_ai/ (lessons 13 and 15).
+# The feature `newton` already brings the glibc 2.34 requirement.
+[feature.pai]
+platforms = ["linux-64"]
+
+[feature.pai.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
+
+[feature.pai.pypi-dependencies]
+pyarrow = "*"                # LeRobot v3 data sets are Parquet files (lesson 13)
+scikit-image = "*"           # marching cubes: from a label volume to a mesh (lesson 15)
+
 # --- Media tools: video download, frame sheets, speech-to-text for the course videos ---
 # Tool: tools/video_extract.py. The outputs stay in third_party/_web/ (not in git).
 [feature.media]
 platforms = ["linux-64"]
+
+[feature.media.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
 
 [feature.media.system-requirements]
 libc = "2.34"
@@ -223,5 +263,7 @@ pillow = "*"
 pora = { features = ["pora"], no-default-feature = true }
 ros = { features = ["ros"], no-default-feature = true }
 gpusim = { features = ["gpusim"], no-default-feature = true }
-newton = { features = ["newton"], no-default-feature = true }
+# newton and pai share one solve group: pai is newton plus its extra packages, at the same versions.
+newton = { features = ["newton"], solve-group = "newton", no-default-feature = true }
 media = { features = ["media"], no-default-feature = true }
+pai = { features = ["newton", "pai"], solve-group = "newton", no-default-feature = true }

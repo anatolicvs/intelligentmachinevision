@@ -14,11 +14,11 @@ Commit `4fd026999f64dc280c3e9de96d48d3a4527e211b` (2026-10-22), Apache-2.0. See 
 
 | Question | Answer |
 |---|---|
-| What is it? | The MuJoCo tutorial as a lesson that runs on Maxwell, with tests and measured numbers. |
+| What is it? | The MuJoCo tutorial as a lesson, with tests and measured numbers. It runs in Jupyter or headless on a GPU node. |
 | What do you learn? | The parts of a MuJoCo simulation: model, data, step, contact, actuator, sensor, camera. |
 | What do you need first? | Python, NumPy arrays, and Newton's law $`F = m a`$. |
 | How long does it take? | One hour to run and read. One afternoon for the three SO-101 exercises. |
-| How do you know it is right? | All 49 code cells run in Slurm job 26012851. 39 tests check the statements. |
+| How do you know it is right? | All 49 code cells run in Slurm job 26033767, in the runner and in a Jupyter kernel. 44 tests check the statements. |
 | Where is the robot? | Section 10 maps each idea to the SO-101 code of this repository. Section 11 has exercises. |
 
 **The one idea of the tutorial.** MuJoCo keeps two objects.
@@ -40,7 +40,7 @@ Sources: cells 5, 6, 21, 25, 29, 35 and 30.
 
 ### 1.2 Quick reference
 
-Run each command from `repository root`.
+Run each command from the repository root.
 The column "Test" names a function in [`tests/test_mujoco_basics.py`](tests/test_mujoco_basics.py).
 
 | Stage | Idea | Cells | Test | Our code |
@@ -59,9 +59,10 @@ The column "Test" names a function in [`tests/test_mujoco_basics.py`](tests/test
 
 | Task | Command |
 |---|---|
-| Run all 49 code cells on a GPU node | `sbatch slurms/mujoco_tutorial.sh` |
-| Run the 39 tests (CPU, 4 s) | `third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests` |
-| Read the results of a run | `less /data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/slurm26012851_egl/gallery.md` |
+| Open the notebook in Jupyter | `pixi run --frozen -e pora jupyter lab fundamentals/mujoco_basics/tutorial.ipynb` |
+| Run all 49 code cells on a GPU node | `tools/submit.sh slurms/mujoco_tutorial.sh` |
+| Run the 44 tests (CPU, 3 s) | `pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests` |
+| Read the results of a run | `less $IMV_DATA/mujoco_tutorial/slurm<job>_egl/gallery.md` |
 
 ---
 
@@ -88,7 +89,7 @@ The column "Test" names a function in [`tests/test_mujoco_basics.py`](tests/test
 | scene | The `mjvScene`: the list of visual geoms that the renderer draws (cell 29). |
 | renderer | The `mujoco.Renderer` object: it makes pixels from a scene (cell 27). |
 | runner | Our script [`run_tutorial.py`](run_tutorial.py). It runs all code cells without a browser. |
-| run directory | The output directory of one runner run, below `/data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/`. |
+| run directory | The output directory of one runner run, below `$IMV_DATA/mujoco_tutorial/`. |
 
 | Symbol | Meaning |
 |---|---|
@@ -136,7 +137,7 @@ The notebook states only the two ends: `mj_forward` up to the accelerations, `mj
 
 ```mermaid
 flowchart LR
-    NB["tutorial.ipynb<br/>97 cells, 49 code cells"] --> T["transform each code cell<br/>drop ! and % lines"]
+    NB["tutorial.ipynb<br/>97 cells, 49 code cells"] --> T["transform each code cell<br/>(the upstream file only: drop ! and % lines)"]
     T --> X["exec in one namespace<br/>(like one Jupyter kernel)"]
     X --> MP["mediapy.show_* patched:<br/>write PNG and MP4"]
     X --> PL["Matplotlib figures:<br/>savefig at the end of the cell"]
@@ -146,17 +147,24 @@ flowchart LR
     RJ --> GM[("gallery.md")]
 ```
 
+Our copy of the notebook installs nothing. Two of its cells differ from the upstream notebook:
+
+| Change in our copy | Cell | Reason |
+|---|---|---|
+| A setup without `pip`, `apt`, Colab or root rights | 2 | The pixi environment `pora` has every package. The cell selects EGL on a GPU node without a display. |
+| One download of `humanoid.xml` with a SHA-256 check, into a cache | 92 | The upstream cell clones the whole MuJoCo repository for one file. See section 12.3. |
+
+The runner then changes only the display, never the computation:
+
 | Change of the runner | Cell | Reason |
 |---|---|---|
-| Drop `!pip install mujoco`, `!pip install -q mediapy`, `!command -v ffmpeg ...` | 2 | The venv has the packages. The pixi environment `media` has ffmpeg. |
-| Drop `%env MUJOCO_GL=egl` | 2 | The runner takes `MUJOCO_GL` from the environment, default `egl`. It sets it before `import mujoco`. |
-| Drop `from google.colab import files` | 2 | A Colab-only module. The notebook never uses `files`. |
-| Only with `MUJOCO_GL=osmesa`: skip the `nvidia-smi` check and the EGL vendor file | 2 | A CPU node has no GPU. These lines are for EGL only. |
-| Drop `!git clone https://github.com/google-deepmind/mujoco` | 92 | The runner puts `humanoid.xml` at the path of the clone. See section 12.3. |
 | Replace `mediapy.show_image(s)` and `show_video(s)` | all | No browser. The runner writes PNG and MP4 files. Each video also gets a strip of 4 frames. |
 | Seed the global NumPy generator with 0 | 34, 61, 69, 71, 92 | Upstream draws without a seed. A seed makes two runs equal. |
+| Give cell 92 the pinned `humanoid.xml` through `MUJOCO_TUTORIAL_HUMANOID` | 92 | The job then needs no internet. |
+| Upstream file only (`--notebook`): drop `!` and `%` lines and the Colab import | 2, 92 | The upstream notebook targets Colab. |
 
 A dropped line becomes `pass`. Thus a traceback shows the line number of the original cell.
+[`run_notebook_jupyter.py`](run_notebook_jupyter.py) runs the notebook itself in a real Jupyter kernel, as a check that it works without the runner.
 
 ---
 
@@ -164,59 +172,57 @@ A dropped line becomes `pass`. Thus a traceback shows the line number of the ori
 
 | Need | Value |
 |---|---|
-| Interpreter | `third_party/mujoco_playground/.venv/bin/python`: MuJoCo 4.0.1, mediapy 1.2.7, Matplotlib, pytest. |
-| Tests only | Also the pixi environments `gpusim` and `pora` (both MuJoCo 4.0.1). |
+| Environment | The pixi environment `pora` of [`pixi.toml`](../../pixi.toml): MuJoCo 4.0.1, mediapy 1.2.7, Matplotlib, Jupyter, nbclient, pytest. |
 | ffmpeg | `.pixi/envs/media/bin/ffmpeg`, version 9.0.2, with libx264. |
 | Rendering | A GPU node with EGL (A100, L40S, H100, H200). Or a CPU node with OSMesa, see section 12.2. |
 | Internet | Only once, on a login node, for `humanoid.xml` (11 kB). |
 | Lesson after this one | [`fundamentals/gpu_physics/`](../gpu_physics/) and [`fundamentals/tsdf_mapping/`](../tsdf_mapping/README.md) use the same API on the SO-101. |
 
-Install the venv once on a login node (from [`slurms/playground_rl.sh`](../../slurms/playground_rl.sh)):
+Install pixi (<https://pixi.sh>). Then install the environment once, from the repository root:
 
 ```bash
-cd repository root/third_party/mujoco_playground
-module load maxwell pixi
-pixi exec uv sync --extra rl --frozen --managed-python --python 3.12
+pixi install -e pora --frozen
 ```
 
 ---
 
 ## 5. Quickstart
 
-1. Go to the repository root.
+1. Go to the repository root. To work through the notebook yourself, open it in Jupyter.
+   On a cluster node, use an SSH tunnel to the Jupyter port.
 
    ```bash
-   cd repository root
+   pixi run --frozen -e pora jupyter lab fundamentals/mujoco_basics/tutorial.ipynb
    ```
 
 2. Fill the download cache once. Use a login node: compute nodes may have no internet.
 
    ```bash
-   cd repository root && third_party/mujoco_playground/.venv/bin/python fundamentals/mujoco_basics/run_tutorial.py --prefetch
+   pixi run --frozen -e pora python fundamentals/mujoco_basics/run_tutorial.py --prefetch
    ```
 
 3. Submit the notebook run. The job also runs the tests.
 
    ```bash
-   cd repository root && sbatch slurms/mujoco_tutorial.sh
+   tools/submit.sh slurms/mujoco_tutorial.sh
    ```
 
-4. Read the summary at the end of the job log. Replace `26012851` with your job number.
+4. Read the summary at the end of the job log (folder `$IMV_LOGS`, default `logs/`). Replace `26033767` with your job number.
 
    ```bash
-   grep -E "code cells ok|passed|done" logs/mujoco_tutorial_26012851.out
+   grep -E "code cells ok|jupyter|passed|done" logs/mujoco_tutorial_26033767.out
    ```
 
 5. Open the gallery of the run. It shows each cell with its output, images and video strips.
 
    ```bash
-   less /data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/slurm26012851_egl/gallery.md
+   less "$IMV_DATA/mujoco_tutorial/slurm26033767_egl/gallery.md"
    ```
 
 6. Run the tests on the login node. They need no GPU.
 
    ```bash
-   cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests
+   pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests
    ```
 
 Each stage below uses one loop: explanation, analogy, do, observe, teach back, gap check.
@@ -236,7 +242,7 @@ The model holds only what never changes: number of geoms, colors, sizes, the tim
 **Do.**
 
 ```bash
-cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k mjcf_defaults
+pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k mjcf_defaults
 ```
 
 **Observe.** Cell 7 prints `2` geoms. Cell 8 prints the colors `[[1, 0, 0, 1], [0, 1, 0, 1]]`.
@@ -256,7 +262,7 @@ Each element has an index. `model.geom('green_sphere')` finds the index by name 
 **Do.**
 
 ```bash
-cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k "named_access or wrong_name"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k "named_access or wrong_name"
 ```
 
 **Observe.** Cell 10 prints `Invalid name ''. Valid names: ['green_sphere', 'red_box']`.
@@ -277,7 +283,7 @@ MuJoCo computes these values only when you call a function (cell 25).
 **Do.**
 
 ```bash
-cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k "derived_positions or mj_forward_computes"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k "derived_positions or mj_forward_computes"
 ```
 
 **Observe.** Cell 24 prints two rows of zeros. After `mj_kinematics`, cell 26 prints `[0.2 0.2 0.2]` for the sphere.
@@ -301,7 +307,7 @@ A `Renderer` copies the data into a scene, then draws the scene into pixels (cel
 **Do.** The tests do not render. Run step 3 of section 5, then open the images of cells 28 to 34.
 
 ```bash
-ls /data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/slurm26012851_egl/media/cell0{28,30,32,34}_image1.png
+ls "$IMV_DATA"/mujoco_tutorial/slurm26033767_egl/media/cell0{28,30,32,34}_image1.png
 ```
 
 **Observe.**
@@ -329,7 +335,7 @@ A body moves only if a joint gives it a DoF (cell 37). MuJoCo adds DoFs, it does
 **Do.**
 
 ```bash
-cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k "no_degree or default_timestep or one_degree or gravity"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k "no_degree or default_timestep or one_degree or gravity"
 ```
 
 **Observe.**
@@ -358,7 +364,7 @@ The orientation needs 4 numbers, a unit quaternion. The angular velocity needs 3
 **Do.**
 
 ```bash
-cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k "free_joint or quaternion or tippe"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k "free_joint or quaternion or tippe"
 ```
 
 **Observe.** Cell 50 prints 7 positions `[0 0 0.02 1 0 0 0]` and 6 velocities.
@@ -391,7 +397,7 @@ The energy should stay constant, but it drifts because time is discrete (cell 62
 **Do.**
 
 ```bash
-cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k "same_start or perturbation or smaller_timestep or large_timestep"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k "same_start or perturbation or smaller_timestep or large_timestep"
 ```
 
 **Observe: timing (cell 59).** Measured on the A100 node of job 26012851, images 320 x 240:
@@ -451,7 +457,7 @@ At rest, the contact forces carry the weight of the body.
 **Do.**
 
 ```bash
-cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k "contacts or qfrc_constraint or free_fall"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k "contacts or qfrc_constraint or free_fall"
 ```
 
 **Observe.** Cell 71 starts the box with a random spin (seed 0) and plots 1 s:
@@ -478,13 +484,28 @@ Cell 71 adds the 3 numbers of all contacts. This sum is a world force only on a 
 
 Friction stops sliding up to a limit: tangent force at most $`\mu`$ times the normal force.
 On a slope, a box slides when $`\mu \lt\tan\theta`$.
+Then gravity speeds the box up along the floor, and friction brakes it.
+
+```math
+\textcolor{#3078db}{a} = g\,\big(\textcolor{#7d6cc4}{\sin\theta} - \textcolor{#c05192}{\mu}\,\textcolor{#7d6cc4}{\cos\theta}\big)
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{a} &\quad \textcolor{#3078db}{\textbf{acceleration}\text{: speed gain of the box along the slope}}
+\\ \textcolor{#7d6cc4}{\sin\theta} &\quad \textcolor{#7d6cc4}{\textbf{slope share}\text{: part of gravity along the floor}}
+\\ \textcolor{#c05192}{\mu} &\quad \textcolor{#c05192}{\textbf{friction coefficient}\text{: brake per unit of normal force}}
+\\ \textcolor{#7d6cc4}{\cos\theta} &\quad \textcolor{#7d6cc4}{\textbf{normal share}\text{: part of gravity into the floor}}
+\end{aligned}
+```
 
 **Analogy.** A coin on a book that you tilt. Above some angle it slides.
 
 **Do.**
 
 ```bash
-cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k "friction"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k "friction"
 ```
 
 **Observe.** The floor of cell 73 has $`\tan\theta = 0.3`$. The two boxes have friction 1 and 0.33.
@@ -515,7 +536,7 @@ A tendon is a wire between sites. A sensor writes numbers into `sensordata` (cel
 **Do.**
 
 ```bash
-cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k "motor or damping or tendon or accelerometer"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k "motor or damping or tendon or accelerometer"
 ```
 
 **Observe.**
@@ -552,7 +573,7 @@ A moving camera follows the action (cells 93-96).
 **Do.**
 
 ```bash
-cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k "camera_matrix or visual_capsule or get_geom_speed or addgeoms"
+pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k "camera_matrix or visual_capsule or get_geom_speed or addgeoms"
 ```
 
 These tests use the notebook's own functions (cells 87 and 90) on a CPU stand-in of the renderer.
@@ -617,13 +638,13 @@ Each exercise has a test that holds the answer. Try first, then run the test.
 2. Load the scene.
 
    ```bash
-   cd repository root && third_party/mujoco_playground/.venv/bin/python -c "from fundamentals.gpu_physics import so101; m = so101.load(False); print(m.nq, m.nv, m.nu, m.opt.timestep)"
+   pixi run --frozen -e pora python -c "from fundamentals.gpu_physics import so101; m = so101.load(False); print(m.nq, m.nv, m.nu, m.opt.timestep)"
    ```
 
 3. Check your answer.
 
    ```bash
-   cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k exercise_1
+   pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k exercise_1
    ```
 
 Answer: 13, 12, 6. Six hinges give 6 and 6. The free joint of the box gives 7 and 6, like the tippe top.
@@ -636,7 +657,7 @@ Answer: 13, 12, 6. Six hinges give 6 and 6. The free joint of the box gives 7 an
 4. Check your answers.
 
    ```bash
-   cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k exercise_2
+   pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k exercise_2
    ```
 
 Answer: the arm hangs 3.94e-4 rad below its target. Gravity torque 0.393 N m divided by 998.22 gives the same value.
@@ -649,7 +670,7 @@ A 0.1 rad error asks for about 100 N m. The force range clips it to 2.94 N m.
 3. Check your answer.
 
    ```bash
-   cd repository root && third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests -k exercise_3
+   pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests -k exercise_3
    ```
 
 Answer: `implicitfast` holds within 3.9e-4 rad. Euler ends 0.28 rad off. No warning appears in 2 s.
@@ -664,7 +685,7 @@ The stiff servo (`kp` 998) needs the implicit integrator, or a smaller timestep 
 | Option | Default | Effect |
 |---|---|---|
 | `--notebook PATH` | `tutorial.ipynb` next to the script | The notebook to run. |
-| `--out-root DIR` | `/data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial` | Parent of the run directories. |
+| `--out-root DIR` | `$IMV_DATA/mujoco_tutorial` | Parent of the run directories. |
 | `--run-id NAME` | `slurm<job id>_<MUJOCO_GL>`, or a time stamp | Name of the run directory. |
 | `--ffmpeg PATH` | `.pixi/envs/media/bin/ffmpeg` | The ffmpeg for mediapy. |
 | `--seed N` | 0 | Seed of the global NumPy generator. |
@@ -678,7 +699,8 @@ The stiff servo (`kp` 998) needs the implicit integrator, or a smaller timestep 
 | `report.json` | For each code cell: status, seconds, dropped lines, output text, files, error and traceback. |
 | `gallery.md` | One section for each code cell with its text output and images. Videos appear as 4-frame strips. |
 | `media/` | `cellNNN_imageK.png`, `cellNNN_figK.png`, `cellNNN_videoK.mp4`, `cellNNN_videoK_strip.png`. |
-| `mujoco/model/humanoid/humanoid.xml` | The copy for cell 92. |
+| `mujoco/model/humanoid/humanoid.xml` | The copy for cell 92, only for the upstream file (`--notebook`). |
+| `jupyter/` | `jupyter_report.json` and `tutorial_executed.ipynb` of [`run_notebook_jupyter.py`](run_notebook_jupyter.py). |
 | `MUJOCO_LOG.TXT` | The warnings of MuJoCo, for example the 7 divergence warnings of cell 65. |
 
 ### 12.2 `slurms/mujoco_tutorial.sh`
@@ -686,11 +708,12 @@ The stiff servo (`kp` 998) needs the implicit integrator, or a smaller timestep 
 | Variable | Default | Effect |
 |---|---|---|
 | `MUJOCO_GL` | `egl` | `egl` on a GPU node, or `osmesa` on a CPU node. |
-| `OSMESA_PREFIX` | `/data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/osmesa/.pixi/envs/default` | Directory with `lib/libOSMesa.so`. |
-| `PYTHON` | `third_party/mujoco_playground/.venv/bin/python` | The interpreter. |
-| `OUT_ROOT` | `/data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial` | Parent of the run directories. |
+| `OSMESA_PREFIX` | `$IMV_DATA/mujoco_tutorial/osmesa/.pixi/envs/default` | Directory with `lib/libOSMesa.so`. |
+| `PYTHON` | `.pixi/envs/pora/bin/python` | The interpreter of the pixi environment `pora`. |
+| `OUT_ROOT` | `$IMV_DATA/mujoco_tutorial` | Parent of the run directories. |
 | `RUN_ID` | `slurm<job id>_<MUJOCO_GL>` | Name of the run directory. |
-| `RUN_TESTS` | 1 | 1 runs the 39 tests after the notebook. 0 skips them. |
+| `RUN_JUPYTER` | 1 | 1 also runs the notebook in a Jupyter kernel. 0 skips it. |
+| `RUN_TESTS` | 1 | 1 runs the 44 tests after the notebook. 0 skips them. |
 | `EXTRA_ARGS` | empty | More runner options, for example `--max-cell 60`. |
 
 Run on a CPU node with OSMesa. Mesa 25.1 removed OSMesa, thus the install pins `mesalib` 24.3 (conda-forge).
@@ -699,21 +722,24 @@ The OSMesa run takes 188 s instead of 26 s. Cell 90 alone takes 95 s: its trace 
 1. Install OSMesa once on a login node.
 
    ```bash
-   mkdir -p /data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/osmesa && cd /data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/osmesa && module load maxwell pixi && pixi init . && pixi add "mesalib=24.3"
+   mkdir -p "$IMV_DATA/mujoco_tutorial/osmesa" && cd "$IMV_DATA/mujoco_tutorial/osmesa" && pixi init . && pixi add "mesalib=24.3"
    ```
 
-2. Submit the job to `maxcpu`.
+2. Submit the job to a CPU partition. `IMV_CPU_PARTITION` comes from your site file ([`tools/site.example.sh`](../../tools/site.example.sh)).
 
    ```bash
-   cd repository root && sbatch --partition=maxcpu --constraint=EPYC --time=0-03:00:00 --export=ALL,MUJOCO_GL=osmesa slurms/mujoco_tutorial.sh
+   tools/submit.sh --partition="$IMV_CPU_PARTITION" --time=0-03:00:00 --export=ALL,MUJOCO_GL=osmesa slurms/mujoco_tutorial.sh
    ```
 
 ### 12.3 The humanoid of cell 92
 
-Cell 92 clones the whole MuJoCo repository to read one file. The runner looks for that file in this order:
+The upstream cell 92 clones the whole MuJoCo repository to read one file.
+Our cell 92 downloads only that file from the pinned commit and checks its SHA-256 `acc91675...99406`.
+It keeps the file in the cache `$IMV_DATA/mujoco_tutorial/_downloads/mujoco_4fd02699/model/humanoid/humanoid.xml`.
+The variable `MUJOCO_TUTORIAL_HUMANOID` can name another copy. The runner finds the file in this order and passes it in that variable:
 
-1. A file named `humanoid.xml` in `third_party/mujoco_menagerie` or in the installed `mujoco` package, with SHA-256 `acc91675...99406`.
-2. The download cache `/data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/_downloads/mujoco_4fd02699/model/humanoid/humanoid.xml`.
+1. A file named `humanoid.xml` in `third_party/mujoco_menagerie` or in the installed `mujoco` package, with the pinned SHA-256.
+2. The download cache.
 3. One download from `raw.githubusercontent.com` at the pinned commit, into the cache.
 
 Measured: Menagerie and the mujoco package have no `humanoid.xml`.
@@ -723,30 +749,32 @@ The copies in `third_party/mujoco_warp` differ: they change the solver options (
 
 ## 13. Verification
 
-| Check | Command | Result on 2026-11-28 |
+| Check | Command | Result |
 |---|---|---|
-| All code cells, EGL | `sbatch slurms/mujoco_tutorial.sh` | Slurm 26012851, `max-wng047`, NVIDIA A100-PCIE-40GB: 49 of 49 cells ok in 25.5 s. Job 47 s. |
-| First EGL run | same, `RUN_TESTS=0` | Slurm 26009078, `max-cmsg011`, A100-PCIE-40GB: 49 of 49 cells ok in 34.9 s. |
-| All code cells, OSMesa | section 12.2 | Slurm 26012852, `max-wn151`, EPYC 9554, llvmpipe (Mesa 24.3.4): 49 of 49 cells ok in 187.9 s. 39 tests passed. |
+| All code cells and the notebook in Jupyter, pixi `pora`, EGL | `tools/submit.sh slurms/mujoco_tutorial.sh` | 2026-11-30, Slurm 26033767, NVIDIA A100 80GB PCIe. Runner: 49 of 49 cells ok in 24.6 s. Jupyter kernel: 49 of 49 cells, 0 errors, 27.5 s. 44 tests passed. Job: 61 s. |
+| Images of the `pora` run against the older run | compare `media/` of Slurm 26033754 and 26012851 | 2026-11-30: all 31 PNG files equal, pixel for pixel. |
+| All code cells, EGL, older environment | the same job | 2026-11-28, Slurm 26012851, NVIDIA A100-PCIE-40GB: 49 of 49 cells ok in 25.5 s. Job 47 s. |
+| First EGL run | same, `RUN_TESTS=0` | 2026-11-28, Slurm 26009078, A100-PCIE-40GB: 49 of 49 cells ok in 34.9 s. |
+| All code cells, OSMesa, older environment | section 12.2 | 2026-11-28, Slurm 26012852, EPYC 9554, llvmpipe (Mesa 24.3.4): 49 of 49 cells ok in 187.9 s. 39 tests passed. |
 | OSMesa images equal EGL images | compare `media/` of the two runs | Mean absolute difference 0.05, 0.22 and 0.01 gray levels (cells 32, 84, 85). |
-| Tests in the job | the same job | 39 passed in 2.4 s. |
-| Tests, venv | `third_party/mujoco_playground/.venv/bin/python -m pytest -q fundamentals/mujoco_basics/tests` | 39 passed in 3.7 s, login node. |
-| Tests, pixi | `pixi run --frozen -e gpusim python -m pytest -q fundamentals/mujoco_basics/tests` | 39 passed in 4.2 s. Environment `pora`: 39 passed in 4.1 s. |
-| Notebook copy | `sha256sum fundamentals/mujoco_basics/tutorial.ipynb` | `51f30737...7cc083`, equal to the upstream file. |
+| Tests on a login node | `pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests` | 2026-11-30: 44 passed in 5.8 s. |
+| Notebook copy | `sha256sum fundamentals/mujoco_basics/tutorial.ipynb` | `90227131...4cec7`, pinned in `run_tutorial.py`. The upstream file: `51f30737...7cc083`. |
 | Figures | `run_tutorial.py --copy-figures` | 13 files, 0.68 MB, from run `slurm26012851_egl`. |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py fundamentals/mujoco_basics/README.md` | 0 `long` findings. |
 
 | Run directory (large files stay outside git) | Size |
 |---|---|
-| `/data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/slurm26012851_egl/` | 9.6 MB: 12 videos, 12 images, 7 figures |
-| `/data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/slurm26009078_egl/` | 9.6 MB |
-| `/data/dust/group/it/crystalsfirst/aytac/mujoco_tutorial/slurm26012852_osmesa/` | 9.4 MB |
+| `$IMV_DATA/mujoco_tutorial/slurm26033767_egl/` | 17 MB: the runner media and the executed notebook |
+| `$IMV_DATA/mujoco_tutorial/slurm26012851_egl/` | 9.6 MB: 12 videos, 12 images, 7 figures |
+| `$IMV_DATA/mujoco_tutorial/slurm26012852_osmesa/` | 9.4 MB |
 
 ### What did not run, and what the tests do not cover
 
 | Item | Status |
 |---|---|
-| Colab lines of cell 2 | Dropped, see section 3.2. Nothing else of the notebook changed. |
+| Our changes to the notebook | Cells 0, 2 and 92 only, see section 3.2. We did not change the model cells. |
+| OSMesa with `pora` | Not run again after the switch to `pora`. The OSMesa run of 2026-11-28 used the older environment. |
+| GL renderer name in `report.json` | PyOpenGL reads it through the copy of libglvnd in `pora`, which has no current context. The images do not change. |
 | Inline HTML display of mediapy | Replaced by files. No test looks at the pixels of a video. |
 | Pixel content | The tests do not render. Only the runner renders. We checked the images by eye and by brightness. |
 | Random cells | Upstream draws without a seed. Our seed 0 makes the figures of cells 34, 61, 69, 71, 92 one sample. |
@@ -762,7 +790,7 @@ The copies in `third_party/mujoco_warp` differ: they change the solver options (
 |---|---|
 | Upstream | <https://github.com/google-deepmind/mujoco/blob/4fd026999f64dc280c3e9de96d48d3a4527e211b/python/tutorial.ipynb> |
 | License | Apache License 2.0. Copyright 2021 DeepMind Technologies Limited. Cell 0 holds the notice. |
-| Our copy | [`tutorial.ipynb`](tutorial.ipynb), byte for byte, SHA-256 `51f30737b96d649e68cf29a0f849851c0f4724edfd0891555fd50d37427cc083`. |
+| Our copy | [`tutorial.ipynb`](tutorial.ipynb): the upstream file with cells 0, 2 and 92 changed, SHA-256 `90227131add488e17eef6d15cf2b507bce26f5b3ecce388965e2828553e4cec7`. Cell 0 states the changes. |
 | `humanoid.xml` | Same repository and commit, `model/humanoid/humanoid.xml`, Apache-2.0. Not in this repository. |
-| Ours | `run_tutorial.py`, `tests/test_mujoco_basics.py`, `slurms/mujoco_tutorial.sh`, this README, the strips in `figures/`. |
+| Ours | `run_tutorial.py`, `run_notebook_jupyter.py`, `tests/`, `slurms/mujoco_tutorial.sh`, this README, the strips in `figures/`, the changes in cells 0, 2 and 92. |
 | Figures | Outputs of the upstream cells, made by our runner in Slurm job 26012851. |

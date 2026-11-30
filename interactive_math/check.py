@@ -13,8 +13,9 @@ Checks for each notebook:
   structure  recall_cards() gives at least 3 (question, answer) pairs; TangleLatex and the Feynman labels are there
   labels     no meta label such as "Plain words" (AUTHORING.md, section Writing)
   prose      the text of all mo.md(...) cells passes the STE linter: no sentence over 20 words
-  drag       (--drag) in headless Chrome, each draggable number sits inside its formula box (not clipped)
-             and changes a Python output outside its formula
+  drag       (--drag) in headless Chrome, open shadow roots included: no formula has a horizontal scrollbar,
+             each draggable number and note lies inside its formula box, stage and widget (not clipped),
+             and each draggable number changes a Python output (text, plot, image) outside its widget
   wasm       (--wasm) the single-file WASM export loads in headless Chrome and a drag changes an output
 Exit status 1 if one check fails.
 """
@@ -153,24 +154,106 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
-OUTSIDE_JS = """() => {
-  const body = document.body.cloneNode(true);
-  body.querySelectorAll('.latex-tangle').forEach(n => n.remove());
-  const svgs = Array.from(body.querySelectorAll('svg')).map(s => s.outerHTML).join('');
-  const imgs = Array.from(body.querySelectorAll('img')).map(i => i.src.length + ':' + i.src.slice(-64)).join('');
-  return body.innerText + '|' + svgs + '|' + imgs;
+# marimo mounts each anywidget (TangleLatex, ObservablePlot) and each marimo-tex formula in an open
+# shadow root. document.querySelectorAll and cloneNode do not look into a shadow root. Thus both probes
+# walk the page themselves, into every open shadow root and every same-origin iframe.
+WALK_JS = """
+  // Call visit(node) for each element and text node of the page. If visit returns false,
+  // the walk skips the node and all nodes below it.
+  const walk = (root, visit) => {
+    const filter = {acceptNode: n => visit(n) === false ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT};
+    const walker = (root.ownerDocument || root).createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, filter);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (n.nodeType !== Node.ELEMENT_NODE) continue;
+      if (n.shadowRoot) walk(n.shadowRoot, visit);
+      let frame = null;
+      try { frame = n.localName === 'iframe' ? n.contentDocument : null; } catch (e) { frame = null; }
+      if (frame) walk(frame, visit);
+    }
+  };
+"""
+
+
+# The argument `skip` is the dragged widget. Observable Plot makes new clip-path ids at each redraw,
+# so the SVG hash ignores ids. Otherwise each redraw looks like a change.
+OUTSIDE_JS = """(skip) => {""" + WALK_JS + """
+  // What the page shows outside the dragged widget: all text, and a hash of each SVG and image.
+  const hash = (s) => {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    return s.length + ':' + (h >>> 0).toString(16);
+  };
+  const parts = [];
+  walk(document, (n) => {
+    if (n === skip || /^(style|script|noscript|template)$/i.test(n.nodeName)) return false;
+    if (n.nodeType === Node.TEXT_NODE) {
+      if (n.data.trim()) parts.push(n.data.trim());
+    } else if (n.localName === 'svg' && !n.parentElement?.closest('svg')) {
+      parts.push('svg ' + hash(n.outerHTML.replace(/\\sid="[^"]*"/g, '').replace(/url\\(#[^)]*\\)/g, 'url(#)')
+                                          .replace(/href="#[^"]*"/g, 'href="#"')));
+    } else if (n.localName === 'img') {
+      parts.push('img ' + hash(n.currentSrc || n.src || ''));
+    }
+  });
+  return parts.join('\\n');
 }"""
 
 
-OVERFLOW_JS = """() => {
+OVERFLOW_JS = """() => {""" + WALK_JS + """
+  const widgets = [];
+  walk(document, (n) => { if (n.classList?.contains('latex-tangle')) widgets.push(n); });
+  // The box of what a number draws: its glyphs, rules and SVG parts. The box of a KaTeX wrapper
+  // can be larger or smaller (termRect in wigglystuff latex-tangle.js).
+  const drawn = (el) => {
+    const range = el.ownerDocument.createRange();
+    const rects = [];
+    const texts = el.ownerDocument.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let t = texts.nextNode(); t; t = texts.nextNode()) {
+      if (!t.data.trim()) continue;
+      range.selectNodeContents(t);
+      rects.push(range.getBoundingClientRect());
+    }
+    el.querySelectorAll('svg, .frac-line, .rule, .hline').forEach(n => rects.push(n.getBoundingClientRect()));
+    const d = rects.filter(r => r.width > 0 && r.height > 0);
+    if (!d.length) return el.getBoundingClientRect();
+    return {left: Math.min(...d.map(r => r.left)), top: Math.min(...d.map(r => r.top)),
+            right: Math.max(...d.map(r => r.right)), bottom: Math.max(...d.map(r => r.bottom))};
+  };
+  // The visible area of a box that clips (overflow other than visible): its padding box on that axis.
+  const clipOf = (box) => {
+    const cs = getComputedStyle(box), r = box.getBoundingClientRect();
+    const left = r.left + box.clientLeft, top = r.top + box.clientTop;
+    return {left: cs.overflowX === 'visible' ? -Infinity : left,
+            right: cs.overflowX === 'visible' ? Infinity : left + box.clientWidth,
+            top: cs.overflowY === 'visible' ? -Infinity : top,
+            bottom: cs.overflowY === 'visible' ? Infinity : top + box.clientHeight};
+  };
+  const outside = (r, b) => r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || r.bottom > b.bottom + 1;
   const out = [];
-  document.querySelectorAll('.latex-tangle').forEach((w, i) => {
-    const box = (w.querySelector('.latex-tangle__stage') || w).getBoundingClientRect();
-    w.querySelectorAll('.katex-html [data-tangle-param]').forEach(e => {
-      const r = e.getBoundingClientRect();
-      if (r.width === 0 || r.right > box.right + 1 || r.left < box.left - 1)
-        out.push(`widget ${i}: ${e.dataset.tangleParam}`);
-    });
+  widgets.forEach((w, i) => {
+    const stage = w.querySelector('.latex-tangle__stage') || w;
+    const found = new Set();
+    // 1. A formula wider than its box gets a horizontal scrollbar, and the box hides the rest.
+    for (const box of [w, stage, ...stage.querySelectorAll('.latex-tangle__formula')]) {
+      if (getComputedStyle(box).overflowX !== 'visible' && box.scrollWidth > box.clientWidth + 1)
+        found.add(`formula ${box.scrollWidth - box.clientWidth} px wider than its box (horizontal scrollbar)`);
+    }
+    // 2. Each number and each note (label, arrow, tint) lies inside its stage, inside the widget,
+    //    and inside each box between it and the stage that clips. A number must draw something.
+    const items = [
+      ...Array.from(stage.querySelectorAll('.katex-html [data-tangle-param]'), e => [e, `number ${e.dataset.tangleParam}`, drawn(e), true]),
+      ...Array.from(stage.querySelectorAll('[data-annotation]'), e => [e, `note ${e.dataset.annotation}`, e.getBoundingClientRect(), false]),
+    ];
+    for (const [el, what, r, isNumber] of items) {
+      const boxes = [stage.getBoundingClientRect(), w.getBoundingClientRect()];
+      for (let a = el.parentElement; a && a !== stage; a = a.parentElement) {
+        const cs = getComputedStyle(a);
+        if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') boxes.push(clipOf(a));
+      }
+      const empty = isNumber && !(r.right - r.left > 0 && r.bottom - r.top > 0);
+      if (empty || boxes.some(b => outside(r, b))) found.add(what);
+    }
+    found.forEach(f => out.push(`widget ${i}: ${f}`));
   });
   return out;
 }"""
@@ -183,15 +266,17 @@ def drag_all(page, settle: float = 2.5) -> tuple[int, int, list[str]]:
     total = changed = 0
     dead = []
     for w in range(widgets.count()):
-        names = widgets.nth(w).evaluate(
+        widget = widgets.nth(w)
+        names = widget.evaluate(
             "n => Array.from(new Set(Array.from(n.querySelectorAll('.katex-html [data-tangle-param]')).map(e => e.dataset.tangleParam)))")
         for name in names:
             total += 1
-            el = widgets.nth(w).locator(f'.katex-html [data-tangle-param="{name}"]').first
+            el = widget.locator(f'.katex-html [data-tangle-param="{name}"]').first
             el.scroll_into_view_if_needed()
             moved = False
             for direction in (1, -1):
-                before = h.md5(page.evaluate(OUTSIDE_JS).encode()).hexdigest()
+                # widget.evaluate gives the dragged widget to OUTSIDE_JS, which leaves it out.
+                before = h.md5(widget.evaluate(OUTSIDE_JS).encode()).hexdigest()
                 box = el.bounding_box()
                 if not box:
                     break
@@ -203,7 +288,7 @@ def drag_all(page, settle: float = 2.5) -> tuple[int, int, list[str]]:
                     time.sleep(0.03)
                 page.mouse.up()
                 time.sleep(settle)
-                if h.md5(page.evaluate(OUTSIDE_JS).encode()).hexdigest() != before:
+                if h.md5(widget.evaluate(OUTSIDE_JS).encode()).hexdigest() != before:
                     moved = True
                     break
             changed += moved
@@ -260,7 +345,7 @@ def check_drag(nb: pathlib.Path) -> dict:
         if dead:
             detail += "; no effect: " + ", ".join(dead[:6])
         if clipped:
-            detail += "; outside its formula box (clipped): " + ", ".join(clipped[:6])
+            detail += "; clipped (outside its formula box, stage or widget): " + ", ".join(clipped[:6])
         if errors:
             detail += "; first error: " + errors[0]
         return ok(good, detail)

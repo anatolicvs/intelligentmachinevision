@@ -10,7 +10,7 @@ Run from the repository root (Slurm: slurms/ergodic_control.sh):
     $PY -m fundamentals.ergodic_control.experiments --workers 32
     $PY -m fundamentals.ergodic_control.experiments --workers 4 --quick      # smoke test
 
-Experiments (README section 9):
+Experiments (README sections 6 to 11):
     E0 metric      independent samples: the metric falls as 1/N; the number of coefficients sets the detail
     E1 coverage    empty 6 m x 5 m room, three robot models, ergodic methods against three baselines
     E2 obstacles   Lime room with pillar, crate and divider: HEDAC (sweep of k) against the obstacle-blind SMC

@@ -173,7 +173,9 @@ def task4_shapes(m, run, places: dict) -> dict:
         log_c = float(helpers.log_pose_density(guess[None], u, prev)[0])
         entry = {"step": t, "scan_match_ok": bool(ok), "truth": run.truth[t].tolist()}
         motion = helpers.pf.sample_motion_model(rng, u, np.tile(prev, (40_000, 1)), helpers.ALPHA)
-        entry["motion_sd"] = motion.std(axis=0).tolist()
+        rel = motion - run.truth[t]
+        rel[:, 2] = helpers.wrap(rel[:, 2])                          # headings near +-pi: wrapped differences
+        entry["motion_sd"] = rel.std(axis=0).tolist()
         clouds = {"motion": motion[:150]}
         for form, use_motion in (("paper", True), ("deck", False)):
             def log_target(pts, use_motion=use_motion):
@@ -194,7 +196,7 @@ def task4_shapes(m, run, places: dict) -> dict:
     return out
 
 
-def task5_depletion(m, n: int = 30, steps: int = 40, spreads=(0.25, 0.5, 1.0), trials: int = 200) -> dict:
+def task5_depletion(m, n: int = 30, steps: int = 40, spreads=(0.1, 0.25, 0.5), trials: int = 200) -> dict:
     """Deck p32-33: resampling with weights that carry no information loses hypotheses.
 
     N particles, each a different hypothesis (its x coordinate). Each step adds N(0, spread^2) to every log weight,
@@ -228,7 +230,7 @@ def task5_depletion(m, n: int = 30, steps: int = 40, spreads=(0.25, 0.5, 1.0), t
                          "loss_at_first_resampling": helpers.summary(first_loss),
                          "steps_to_one_hypothesis": helpers.summary(single),
                          "resample_count": helpers.summary(count)})
-    return {"particles": n, "steps": steps, "trials": trials, "figure_spread": 0.5, "runs": runs}
+    return {"particles": n, "steps": steps, "trials": trials, "figure_spread": 0.25, "runs": runs}
 
 
 # ---------------------------------------------------------------------------------------------------- figures
@@ -296,7 +298,7 @@ def fig_neff(rows, depletion, out, suffix):
             and (r["variant"], r["n_particles"]) in (("motion", 30), ("improved", 15), ("improved_neff", 15))]
     pick.sort(key=lambda r: ("motion", "improved", "improved_neff").index(r["variant"]))
     fig = plt.figure(figsize=(15, 6.2))
-    grid = fig.add_gridspec(max(len(pick), 1), 2, width_ratios=(2.2, 1.0))
+    grid = fig.add_gridspec(max(len(pick), 1), 2, width_ratios=(2.2, 1.0), hspace=0.55)
     for k, r in enumerate(pick):
         ax = fig.add_subplot(grid[k, 0])
         neff = np.array(r["neff"]) / r["n_particles"]
@@ -329,7 +331,7 @@ def fig_neff(rows, depletion, out, suffix):
 
 
 def fig_proposal(shapes, out, suffix):
-    fig, axes = plt.subplots(1, len(shapes), figsize=(4.4 * len(shapes), 4.2), squeeze=False)
+    fig, axes = plt.subplots(1, len(shapes), figsize=(5.0 * len(shapes), 5.0), squeeze=False)
     for ax, (name, e) in zip(axes[0], shapes.items()):
         truth = np.array(e["truth"])
         for key, col, label in (("motion", "0.6", "motion model"), ("deck", COLORS["improved_deck"], "deck form"),
@@ -338,7 +340,7 @@ def fig_proposal(shapes, out, suffix):
             ax.plot(100 * (c[:, 0] - truth[0]), 100 * (c[:, 1] - truth[1]), ".", ms=3, color=col, label=label,
                     alpha=0.8)
         ax.plot(0, 0, "k+", ms=10, label="true pose")
-        ax.set_aspect("equal")
+        ax.set_aspect("equal", adjustable="datalim")
         ax.set_xlabel("x - true x [cm]")
         ax.set_ylabel("y - true y [cm]")
         ax.set_title(f"{name} (step {e['step']})", fontsize=9)
@@ -351,7 +353,7 @@ def fig_proposal(shapes, out, suffix):
 def fig_corridor(rows, summary, out, suffix):
     run = helpers.simulate_run(helpers.corridor_world(), FIGURE_SEED)
     have = {r["variant"]: r for r in rows if r["world"] == "corridor" and "map" in r}
-    fig, axes = plt.subplots(len(have) + 1, 1, figsize=(12, 2.0 * (len(have) + 1)))
+    fig, axes = plt.subplots(len(have) + 1, 1, figsize=(12, 2.3 * (len(have) + 1)), gridspec_kw={"hspace": 0.55})
     for ax, (variant, r) in zip(axes, sorted(have.items(), reverse=True)):
         form = "paper eq. 15-17 (with the motion model)" if variant == "improved_neff" else "deck p26-28 (motion model = constant)"
         helpers.plot_map(ax, r["map"], run.geometry, f"{form}, N = 15, seed {FIGURE_SEED}: ATE {r['ate']:.2f} m",

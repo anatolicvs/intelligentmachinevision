@@ -34,6 +34,8 @@ Finding codes (E = error, W = warning):
   F13 W  a display formula without annotation
   F14 W  the prose is more than 10 % shorter than in the old file (needs --before)
   F15 W  a link to a notebook that interactive_math/curriculum.json plans, but that does not exist yet
+  F16 W  a legend job has more than 8 words (a math piece counts as one word)
+  F17 W  the legend entries do not follow the order of the colored parts in the formula
   Mxx, Pxx, Lxx, Txx, Xxx: findings of tools/notes_check.py (math syntax, parse, links, tables, code spans)
 
 Exit status: 0 = no error, 1 = one or more errors, 2 = usage error.
@@ -65,6 +67,7 @@ PALETTE = {
     "#7d6cc4": "model",         # discount, horizon, matrix entry, length, threshold, clip range, constant
 }
 MAX_LEGEND = 6
+MAX_JOB_WORDS = 8
 REPO = TOOLS.parent
 CURRICULUM = REPO / "interactive_math" / "curriculum.json"
 STE_LINT = pathlib.Path.home() / ".agents/skills/writing-ste100/scripts/ste_lint.py"
@@ -361,6 +364,70 @@ def check_entry(entry: str) -> tuple[str | None, str | None]:
     return color, None
 
 
+def job_words(entry: str) -> int | None:
+    """Words of the job of a legend entry: the part after \\textbf{name}. A math piece counts as one word."""
+    amps = [i for i, c in enumerate(entry) if c == "&" and (i == 0 or entry[i - 1] != "\\")]
+    if len(amps) != 1:
+        return None
+    right = entry[amps[0] + 1:]
+    m = re.search(r"\\textbf\s*\{", right)
+    if not m:
+        return None
+    _, i = read_group(right, m.end() - 1)
+    # The name can go on in math, as in \textbf{third row of }M\text{: job}: the job starts at the colon.
+    colon = re.search(r"\\text\s*\{\s*:", right[i:])
+    if colon:
+        i += colon.start()
+    words, math, n = 0, "", len(right)
+    while i < n:
+        t = re.match(r"\\text\s*\{", right[i:])
+        if t:
+            if math.strip(" {}~,;:.\\"):
+                words += 1
+            math = ""
+            inner, i = read_group(right, i + t.end() - 1)
+            words += len([w for w in re.split(r"\s+", inner.replace(":", " ")) if w.strip(" ,.;()")])
+        else:
+            math += right[i]
+            i += 1
+    if math.strip(" {}~,;:.\\"):
+        words += 1
+    return words
+
+
+def colored_parts(tex: str) -> list[str]:
+    """The outermost \\textcolor{C}{X} parts of a formula, in text order, normalized."""
+    out, i = [], 0
+    while True:
+        m = TEXTCOLOR.search(tex, i)
+        if not m:
+            return out
+        inner, end = read_group(tex, m.end())
+        out.append(norm(strip_annotations(inner)))
+        i = end
+
+
+TRANSPOSE = re.compile(r"\^\{\\top\}|\^\\top|\\top|\^\{T\}|\^T(?![A-Za-z])")
+
+
+def part_rank(parts: list[str], q: str | None) -> int | None:
+    """Index of the first formula part that a legend part names. A legend can name C for the part C^T."""
+    if q is None:
+        return None
+    for k, p in enumerate(parts):
+        if q in (p, TRANSPOSE.sub("", p)):
+            return k
+    return None
+
+
+def legend_part(entry: str) -> str | None:
+    m = re.match(r"^\s*\\textcolor\s*\{[^{}]*\}", entry)
+    if not m:
+        return None
+    inner, _ = read_group(entry, m.end())
+    return norm(strip_annotations(inner))
+
+
 # ---------------------------------------------------------------------------------------------
 # The check
 
@@ -442,6 +509,15 @@ def check_file(path: pathlib.Path, before: pathlib.Path | None, parse: bool = Tr
                     out.append((b["start"], "F06", "E", f"legend entry `{e[:60]}`: {problem}"))
                 if color:
                     colors.add(color)
+                nwords = job_words(e) if not problem else None
+                if nwords is not None and nwords > MAX_JOB_WORDS:
+                    out.append((b["start"], "F16", "W", f"legend job has {nwords} words (keep {MAX_JOB_WORDS} or fewer): "
+                                f"`{e[:70]}`"))
+            if owner is not None:
+                parts = colored_parts("\n".join(owner["body"]))
+                ranks = [r for r in (part_rank(parts, legend_part(e)) for e in entries) if r is not None]
+                if ranks != sorted(ranks):
+                    out.append((b["start"], "F17", "W", "the legend entries do not follow the order of the colored parts in the formula"))
             if owner is not None:
                 fcolors = {c.lower() for c in TEXTCOLOR.findall("\n".join(owner["body"]))}
                 if fcolors != colors:

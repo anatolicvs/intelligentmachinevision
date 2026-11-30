@@ -403,7 +403,9 @@ def toc_block(lines):
 
 def check_links(doc, cache, base_dir=None, part=False):
     own = {slug_github(t) for _, _, t in doc.headings} | doc.anchors
-    base = pathlib.Path(base_dir).resolve() if base_dir else pathlib.Path(doc.path).resolve().parent
+    # Resolve links along the path as written, not along symbolic links: a folder of the
+    # repository (sim/) can be a symbolic link to a place outside it, but GitHub sees a plain folder.
+    base = pathlib.Path(os.path.abspath(base_dir if base_dir else os.path.dirname(os.path.abspath(doc.path))))
     for no, _text, target in doc.links:
         if re.match(r"^(https?:|mailto:)", target):
             continue
@@ -415,7 +417,7 @@ def check_links(doc, cache, base_dir=None, part=False):
             if frag and frag not in own and not part:
                 doc.add(no, "L01", f"anchor `#{frag}` does not exist in this file")
             continue
-        dest = (base / path_part).resolve()
+        dest = pathlib.Path(os.path.normpath(base / path_part))
         if not dest.exists():
             doc.add(no, "L01", f"link target `{path_part}` does not exist")
             continue

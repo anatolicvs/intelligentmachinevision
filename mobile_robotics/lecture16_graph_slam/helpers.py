@@ -8,7 +8,7 @@
 - plot_graph: draw a trajectory with its loop closures.
 
 exercise.py and solution.py load this module with course.sibling(__file__, "helpers").
-Reused repository code: the SE(2) functions of pora_solutions/ch14/slam_utils.py (wrap_angle, se2_compose).
+Reused repository code: the SE(2) functions of PoRA ch14/slam_utils.py (wrap_angle, se2_compose), file PORA_SLAM_UTILS.
 """
 
 from __future__ import annotations
@@ -32,7 +32,11 @@ from matplotlib.collections import LineCollection  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-PORA_SLAM_UTILS = REPO / "pora_solutions" / "ch14" / "slam_utils.py"
+# PoRA ch14/slam_utils.py: the copy in pora_solutions/ if it exists, else the same file in the submodule
+# third_party/pora-exercises. The public copy of this repository has only the submodule.
+_PORA_FILES = (REPO / "pora_solutions" / "ch14" / "slam_utils.py",
+               REPO / "third_party" / "pora-exercises" / "ch14" / "slam_utils.py")
+PORA_SLAM_UTILS = next((p for p in _PORA_FILES if p.is_file()), _PORA_FILES[-1])
 
 # Downloads stay outside git, in the large-data folder IMV_DATA (default ~/imv_data).
 # MR_POSE_GRAPHS overrides the folder.
@@ -43,10 +47,13 @@ ODOMETRY, LOOP, FALSE_LOOP = 0, 1, 2          # edge kinds
 
 
 def _load_pora_slam_utils():
-    """Import pora_solutions/ch14/slam_utils.py (a plain file, not a package) under a unique module name."""
+    """Import PORA_SLAM_UTILS (a plain file, not a package) under a unique module name."""
     name = "mobile_robotics.lecture16_graph_slam.pora_slam_utils"
     if name in sys.modules:
         return sys.modules[name]
+    if not PORA_SLAM_UTILS.is_file():
+        raise ImportError(f"{PORA_SLAM_UTILS} is missing. Get it with: "
+                          "git submodule update --init --depth 1 third_party/pora-exercises")
     spec = importlib.util.spec_from_file_location(name, PORA_SLAM_UTILS)
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module

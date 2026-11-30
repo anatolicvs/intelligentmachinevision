@@ -17,11 +17,11 @@ The digest holds the long term table and the source of each fact. This file is t
 | Lesson | Question | You run | Measured here |
 |---|---|---|---|
 | 1 | Does the framework install on glibc 2.34? | `install_env.sh` | Yes. 445 packages. The highest need is `GLIBC_2.34`. |
-| 2 | Do its tests pass without a GPU and without a model? | `tools/submit.sh slurms/cosmos3_tests.sh` | 3,174 of 3,226 pass. 2 fail. |
-| 3 | What do forward dynamics, inverse dynamics and a policy do with one clip? | `tools/submit.sh slurms/cosmos3_infer.sh` | 1.2 to 3.8 s for each sample. Action error 0.006 against 0.14. |
+| 2 | Do its tests pass without a GPU and without a model? | `tools/submit.sh slurms/cosmos3_tests.sh` | 3,174 of 3,226 pass. 2 fail. 1 has an error. pytest skips 49. |
+| 3 | What do forward dynamics, inverse dynamics and a policy do with one clip? | `tools/submit.sh slurms/cosmos3_infer.sh` | 1.2 to 3.8 s for each sample. Nano action error: 0.0055 (inverse dynamics) against 0.139 (policy). |
 | 4 | How does a recorded action become model numbers? | `cosmos3_methods.py`, `libero_data_check.py` | 7 numbers become 10. One sample is 300 video tokens and 16 action tokens. |
-| 5 | For which robots can a checkpoint act? | `action_head_audit.py` | The Edge base model: 10 robot types. Not LIBERO. Not SO-101. |
-| 6 | How good and how fast is the public LIBERO policy? | `tools/submit.sh slurms/cosmos3_libero_eval.sh` | 476 of 500 trials (95.2 %). 1.59 s for one chunk of 16 actions on an A100. |
+| 5 | For which robots can a checkpoint act? | `action_head_audit.py` | The Edge base model: 10 trained rows, Bridge and DROID among them. Not LIBERO. Not SO-101. |
+| 6 | How good and how fast is the public LIBERO policy? | `tools/submit.sh slurms/cosmos3_libero_eval.sh` | 476 of 500 trials (95.2 %). pi0.5 with the same seed: 464 of 500. Planned test: not distinguishable. The lead rests on one task. 1.59 s for one chunk of 16 actions on an A100. |
 
 Terms of this lesson. One term for each concept:
 
@@ -30,7 +30,7 @@ Terms of this lesson. One term for each concept:
 | Mode | The task of one request: `forward_dynamics`, `inverse_dynamics`, `wam`, `policy` or `reasoner`. |
 | Clean, noisy | The request gives a clean part. The model makes a noisy part from noise. |
 | Action chunk | The actions of one model call. Here: 16 steps of 10 numbers. |
-| Domain | The id of a robot type. It selects one row of the action tables of the model. |
+| Domain | The id of a robot type or of another action source, such as camera motion. It selects one row of the action tables of the model. |
 | Policy server | A process that holds the model on a GPU and answers requests with action chunks. |
 | Client | The process that owns the simulator or the robot. It sends pictures and executes actions. |
 | Trial | One episode of one task from one start state. |
@@ -91,8 +91,8 @@ flowchart TB
 | `fetch_assets.py`, `fetch_inputs.sh` | Downloads with a size check and with checksums. No token. | `tests/test_tools.py` |
 | `infer_inputs.py`, `infer_report.py` | Local sample files. Time, memory, action error, video error, two figures. | `tests/test_tools.py` |
 | `cosmos3_methods.py` | 11 steps of the action path as small numpy functions. | `tests/test_cosmos3_methods.py`: each step against the framework |
-| `libero_data_check.py` | The data step of the LIBERO recipe on the real data. | run on the login node |
-| `action_head_audit.py` | Lists the robot types with a trained row in a checkpoint. | `tests/test_tools.py` |
+| `libero_data_check.py` | The data step of the LIBERO recipe on the real data. | run on CPU, `results/libero_data_check.json` |
+| `action_head_audit.py` | Lists the domains with a trained row in a checkpoint. | `tests/test_tools.py` |
 | `compat_overrides.py` | Gives an old export the configuration fields of the new framework. | `tests/test_tools.py` |
 | `libero_policy_server.py` | Starts the upstream LIBERO server with the guardrails off. | `tests/test_libero_policy_server.py` |
 | `policy_probe.py` | Sends real requests to the server. Measures time and message size. | `tests/test_tools.py` |
@@ -107,7 +107,7 @@ flowchart TB
 | Tools | pixi (https://pixi.sh). It gives uv 0.11.29 through `pixi exec`. | `pixi --version` |
 | Site settings | Optional file `~/.config/imv/site.sh`, from the template `tools/site.example.sh`. It sets `IMV_DATA` and the Slurm values. | `source tools/env.sh && echo "$IMV_DATA"` |
 | Internet | For the install and the downloads only. Use a login node. | `curl -sI https://huggingface.co` |
-| GPU | One A100, L40S, H100 or H200. The Nano models need a GPU with 80 GB. Never a V100. | `sinfo -o "%P %f"` |
+| GPU | One A100, L40S, H100 or H200. Never a V100. The Nano jobs ran on GPUs with 80 GB or more. Peak in `nvidia-smi`, whole GPU: 39,449 MiB (lesson 3), 40,615 MiB (lesson 6, server and simulators). We did not try a GPU with 40 GB. | `sinfo -o "%P %f"` |
 | Disk | 98 GB in the data directory after all lessons. | `du -sh "$IMV_DATA/cosmos"` |
 | Token | None. Each download is public. | `fetch_assets.py` sends `token=False` |
 | Container | None. The `srun` of our cluster has no `--container-image` option. | `srun --help` |
@@ -202,16 +202,16 @@ Observe (Slurm 26018199, a CPU node, no GPU, 9 min 38 s). Result files: `results
 |---|---|
 | The 2 failures | `load_balancing_test.py`: `test_sample_load_balancing_corrects_cp_gradients_without_changing_loss` and `test_sample_load_balancing_cp_correction_with_separate_dp_and_cp_meshes`. |
 | Their message | `torch.testing.assert_close(router.weight.grad, expected_gradient)`: "Mismatched elements: 6 / 6", "Greatest relative difference: 0.5". |
-| Their cause | Not found. They fail on two CPU nodes and on the login node. This is no diagnosed bug. |
-| The 1 error | `tests/automl/workload_test.py`: `ModuleNotFoundError: No module named 'automl_core'`. NVIDIA did not publish this wheel. |
+| Their cause | Not found. They fail in all three test jobs (Slurm 26017965, 26018199, 26019313), on three CPU nodes. This is no diagnosed bug. |
+| The 1 error | `tests/automl/workload_test.py`: `ModuleNotFoundError: No module named 'automl_core'`. Our environment does not contain this package. The AutoML guide installs it from a separate source repository (`third_party/cosmos-framework/docs/automl.md:46-55`). We did not install it. |
 | The 49 skips | 32: a window rule of the test. 9: need a local Edge snapshot. 2: need CUDA. 2: no `lance` package. 4: other. |
 | Selection | Marker `L0 and CPU`, without `cosmos_framework/posttrain`. 2,766 collected tests are outside the marker. |
-| Slurm state | `FAILED`, exit code 1. This is correct: 2 tests failed. |
+| Slurm state | `FAILED`, exit code 1. This is correct: 2 tests failed, and 1 test file has an error. |
 | Second run | Slurm 26019313, a CPU node with another CPU type, 12 min 41 s: the same counts. |
 | Our tests | 115 passed on a CPU node (Slurm 26019605). |
 
 Teach-back question: the job state is `FAILED`. Is the environment broken?
-Answer to check: no. The exit code counts failed tests. 3,174 tests of the same environment pass. Read the two test names before you decide.
+Answer to check: no. The exit code is 1 when one test fails or has an error. 3,174 tests of the same environment pass. Read the two test names before you decide.
 
 ### Lesson 3: three action modes on one clip
 
@@ -230,11 +230,14 @@ Do:
 ```bash
 source tools/env.sh
 tools/submit.sh slurms/cosmos3_infer.sh
-tools/submit.sh --time=01:00:00 --export=ALL,CHECKPOINT=Cosmos3-Nano --constraint="$IMV_GPU_CONSTRAINT_80GB" slurms/cosmos3_infer.sh
+tools/submit.sh --time=01:00:00 --export=ALL,CHECKPOINT=Cosmos3-Nano \
+    --constraint="${IMV_GPU_CONSTRAINT_80GB:?set it in your site file}" slurms/cosmos3_infer.sh
 cat "$IMV_DATA/cosmos/outputs/infer_26019137/report.md"
 ```
 
 `IMV_GPU_CONSTRAINT_80GB` comes from your site file. It selects the GPUs with 80 GB for the Nano model.
+When the variable is empty, the shell stops the command and prints the message.
+An empty `--constraint` removes the GPU constraint, so the job can start on a V100.
 The last line shows the report of our Nano job. For your job, use its id.
 
 Observe. Edge: Slurm 26018294, GPU node `node-7edb`, A100-PCIE-40GB, 3 min 11 s. Nano: Slurm 26019137, GPU node `node-5452`, A100-SXM4-80GB, 5 min 21 s.
@@ -263,7 +266,7 @@ What we saw in the outputs:
 | Output | Observation |
 |---|---|
 | Recorded clip | The gripper moves into the bowl, closes at step 8 and lifts the bowl. |
-| Forward dynamics, both models | The bowl goes up with the gripper, as in the clip. The PSNR falls from 36 dB at frame 1 to 20 dB (Edge) and 23 dB (Nano) at frame 16. |
+| Forward dynamics, both models | The bowl goes up with the gripper, as in the clip. The PSNR at frame 1 is 36.3 dB (Edge) and 36.5 dB (Nano). At frame 16 it is 20.2 dB and 22.6 dB. |
 | Forward dynamics, Nano, frame 16 | A small dark spot stays on the table where the bowl was. The clip has no such spot. |
 | Inverse dynamics, both models | The blue line follows the black line in all 10 numbers. The largest errors are at the sharp peaks of step 3. |
 | Policy, Nano | It also grasps and lifts the bowl, but 2 steps earlier: the gripper closes at step 6. |
@@ -275,13 +278,13 @@ How to read the numbers:
 
 | Number | Meaning |
 |---|---|
-| Inverse dynamics has an error 25 to 30 times smaller than the policy. | It sees all frames: one action sequence explains them. The policy sees one frame: many futures are possible. |
+| Inverse dynamics has an error 25 to 31 times smaller than the policy. | It sees all frames: one action sequence explains them. The policy sees one frame: many futures are possible. |
 | A policy error of 0.14 is no proof of a bad policy. | The recorded future is one sample. Only a closed-loop run measures a policy (lesson 6). |
 | The first sample of an action mode takes 13 to 32 s. | The framework compiles the model at the first call. Warm up before you measure. |
 | The Edge Reasoner needs more time than the Nano Reasoner here. | Edge wrote a reasoning text first: more tokens. Nano wrote one sentence. |
-| Nano needs 3 times the memory of Edge and 2 times the time. | 15.75 against 3.86 billion parameters. Its forward dynamics is 1.6 dB better here. |
+| In the action modes, Nano needs 2.5 to 3.1 times the GPU memory of Edge. It needs 2.0 to 2.2 times the time. | 15.75 against 3.86 billion parameters (`third_party/cosmos-framework/docs/models/README.md:25-27`). Its forward dynamics is 1.6 dB better here. |
 | The sample files carry the limits `golden_mse_max` 0.05 and `golden_psnr_min` 14.0. | No code of the clone reads them. By our MSE over all 160 numbers, both models are inside the limit for inverse dynamics. Both are outside it for the policy sample. All PSNR values are above 14 dB. |
-| The paper reports 25.52 dB for a post-trained Nano on DROID. | Another dataset and a post-trained model. Our 26.65 dB is one Bridge clip. Do not compare them as equal tests. |
+| The paper reports 25.52 dB for a post-trained Nano on DROID (Table 18). | Another dataset and a post-trained model. Our 26.65 dB is one Bridge clip. Do not compare them as equal tests. |
 
 Teach-back question: why does the model need 30 calls to make 16 actions?
 Answer to check: the actions start as pure noise. Each call estimates the direction from noise to data. The sampler moves a part of the way in each step.
@@ -329,7 +332,7 @@ PY
 
 It prints the 10 numbers, the two plans and the token count 300.
 
-Observe (login node, CPU):
+Observe (CPU only, result file `results/libero_data_check.json`):
 
 | Quantity | Value |
 |---|---|
@@ -355,7 +358,7 @@ Answer to check: not by itself. The file is not the statistics of LIBERO-10 alon
 
 ### Lesson 5: for which robots can a checkpoint act
 
-The model has one table row for each robot type. A row without training gives random actions.
+The model has one table row for each domain. A row without training gives random actions.
 The bias of a new row is exactly zero. Thus the bias shows which rows had a training step.
 
 Do:
@@ -375,6 +378,7 @@ Observe:
 | `nvidia/Cosmos3-Edge` | 32 rows, 64 slots, hidden size 2,048 | 1, 2, 3, 6, 7, 8, 12, 13, 15, 20 | no | yes | yes | no |
 | LIBERO export `iter2000` | 32 rows, 64 slots, hidden size 4,096 | 5 | yes | no | no | no |
 
+Rows 1, 2 and 3 are no robot types: `av`, `camera_pose` and `hand_pose` (`cosmos_framework/data/generator/action/utils/domain_utils.py:8-10`).
 The Bridge clip of lesson 3 uses row 7. This is why the Edge base model can act on it.
 The tool loads two small tables. It does not load the model.
 
@@ -457,17 +461,19 @@ Observe, part 2: the wire and the speed (30 denoising steps, one chunk of 16 act
 | Message | Size |
 |---|---:|
 | Request: one PNG of 256 x 512, the instruction | 466,704 bytes |
-| Answer of `/predict_batch`: 16 x 10 numbers as JSON | 3,519 bytes |
-| Answer of `/predict`: the same and 17 PNG frames | 1,134,731 bytes |
+| Answer of `/predict_batch`: 16 x 10 numbers as JSON | 3,519 to 3,530 bytes |
+| Answer of `/predict`: the same and 17 PNG frames | 1,134,731 to 1,135,198 bytes |
 
 The code says that a batch is "~N x faster than N serial /predict calls" (`action_policy_server_libero.py:934`).
 Measured for N = 8: 3.1 times on the A100 and 5.1 times on the H100.
+The batch call also skips the video. Against 8 calls of `/predict_batch` with 1 simulator, the gain is 1.5 times (A100) and 2.0 times (H100).
 At 20 actions for each second, one chunk is 0.8 s of robot motion. The server needs 1.59 s for it on an A100.
 In the simulator this is no problem: the simulator waits. A real robot must wait too, or use fewer denoising steps.
 
 Observe, part 3: the result. Slurm array 26018867: 5 jobs, 31 to 46 min each, 3.42 GPU hours in total.
-Nodes: 4 with an A100 80GB PCIe, 1 with an H100 NVL. 500 trials, seed 7, 1,540 batched model calls.
-No trial has an error text. All 24 failures reach the step limit.
+Nodes: 4 with an A100 80GB PCIe, 1 with an H100 NVL. The H100 job ran tasks 8 and 9.
+500 trials, seed 7, 1,540 batched model calls. No trial has an error text. All 24 failures reach the step limit.
+The smoke run 26018720 (4 of 4 trials) is not part of the 500 trials.
 
 | Comparison | Cosmos3-Nano LIBERO-10 SFT | `pi05_libero` | Difference in points (95 % interval) | Verdict |
 |---|---:|---:|---:|---|
@@ -476,6 +482,7 @@ No trial has an error text. All 24 failures reach the step limit.
 | 9 tasks without task 8, pi0.5 seeds 7 and 8 | 427 / 450 (94.9 %) | 866 / 900 (96.2 %) | -1.3 (-4.0 to +0.9) | not distinguishable |
 | Task 8 alone, pi0.5 seed 7 | 49 / 50 (98.0 %) | 31 / 50 (62.0 %) | +36.0 (+21.2 to +49.9) | distinguishable |
 
+The lead of Cosmos 3 rests on one task. Without task 8, pi0.5 (seeds 7 and 8) has 1.3 points more: not distinguishable.
 The Wilson interval of 476 / 500 is 93.0 % to 96.8 %.
 The model card states 95.1 ± 0.1 % for the seeds 0, 1 and 2. This value is inside our interval.
 The paper states 97.4 % for its own training run. This value is above our interval.
@@ -501,7 +508,7 @@ How to read the result:
 |---|---|
 | The planned comparison says "not distinguishable". | Same task suite, same trial count, same seed: +2.4 points, interval from -0.6 to +5.4. |
 | A second seed of pi0.5 changes the verdict. | Thus the difference of the totals is at the edge of what 500 trials can show. |
-| One task gives the difference. | Task 8, `put both moka pots on the stove`: 49 of 50 against 31 of 50 (seed 7) and 26 of 50 (seed 8). |
+| The lead rests on one task. | Task 8, `put both moka pots on the stove`: 49 of 50 against 31 of 50 (seed 7) and 26 of 50 (seed 8). |
 | On the other 9 tasks pi0.5 has 1.3 points more. | Interval from -4.0 to +0.9: not distinguishable. |
 | 10 task comparisons at 95 % give a false verdict in some runs. | The interval of task 8 is far from 0. The interval of task 5 with both seeds is not: -17.9 to -0.4. |
 | The harness differs too. | Step limit, cameras and chunk use differ. See the next table. A harness effect is possible. |
@@ -519,11 +526,11 @@ The two runs differ in more than the model:
 | Robot state as input | none | 8 numbers |
 | Actions executed from one chunk | 16 of 16 | 5 of 10 |
 | Policy steps in one trial | 510 at most: the 10 wait steps are inside the limit of 520 | 520 at most: the 10 wait steps are outside |
-| Time for one model call | 1.59 s on an A100 80GB | median 80.0 ms on an A100 |
-| Server GPU memory | 31.9 GB | 8.6 GB |
+| Time for one model call | 1.59 s on an A100 80GB | median 80.0 ms on an A100 40GB |
+| Server GPU memory, peak | 31,714 to 32,042 MiB | 8,638 MiB |
 
 Teach-back question: both policies are near 95 %. Which one is better?
-Answer to check: The planned test says "not distinguishable": +2.4 points, interval from -0.6 to +5.4. One task gives the difference. pi0.5 answers 20 times faster and needs a quarter of the GPU memory. "Better" depends on the task and on the time budget.
+Answer to check: The planned test says "not distinguishable": +2.4 points, interval from -0.6 to +5.4. The lead rests on one task. pi0.5 answers 20 times faster and needs a quarter of the GPU memory. "Better" depends on the task and on the time budget.
 
 ## API/Interface
 
@@ -634,11 +641,11 @@ All checks: 2026-11-28 and 2026-11-29, on our Slurm cluster, no container, no to
 | glibc audit | `python3 integrations/cosmos3/glibc_audit.py --site "$COSMOS_VENV"` | 1,105 files in 125 wheels. 0 wheels blocked. Exit code 0. |
 | GPU check | step 1 of `slurms/cosmos3_infer.sh`, Slurm 26018294, A100-PCIE-40GB | 13 modules import. Backends `flash2`, `cudnn`, `natten`. Attention differs from PyTorch by 0.00317 at most. |
 | Framework tests | `tools/submit.sh slurms/cosmos3_tests.sh`, Slurm 26018199, a CPU node | 3,226 tests: 3,174 passed, 2 failed, 1 error, 49 skipped. |
-| Our tests | `"$COSMOS_PY" -m pytest -q -p no:cacheprovider -o addopts= -c /dev/null --rootdir integrations/cosmos3 integrations/cosmos3/tests` | 115 passed (Slurm 26019605, and on the login node). |
+| Our tests | `"$COSMOS_PY" -m pytest -q -p no:cacheprovider -o addopts= -c /dev/null --rootdir integrations/cosmos3 integrations/cosmos3/tests` | 115 passed (Slurm 26019605). |
 | Inference, Edge | `tools/submit.sh slurms/cosmos3_infer.sh`, Slurm 26018294 | 4 of 4 modes. Exit code 0. 3 min 11 s. |
 | Inference, Nano | the same with `CHECKPOINT=Cosmos3-Nano`, Slurm 26019137, A100-SXM4-80GB | 4 of 4 modes. Exit code 0. 5 min 21 s. |
-| First inference job | Slurm 26018253 | Failed: `FileNotFoundError: [Errno 2] No such file or directory: 'uv'`. Fix: `env.sh` puts the environment on `PATH`. |
-| Data check | `libero_data_check.py` on the login node | 379 episodes. One upstream training sample built. |
+| First inference job | Slurm 26018253 | All 4 modes stopped with exit code 1: `FileNotFoundError: [Errno 2] No such file or directory: 'uv'`. Slurm shows `COMPLETED`: the job returns the exit code of the report step, and that step returned 0. The current `infer_report.py` returns 1 for this output (re-run on 2026-11-30). Fix: `env.sh` puts the environment on `PATH`. |
+| Data check | `libero_data_check.py`, CPU only | 379 episodes. One upstream training sample built. |
 | Action head audit | `action_head_audit.py` | 10 trained rows in Edge. 1 in the LIBERO export. |
 | Server start, unchanged | Slurm 26018577, 26018629, 26018647 | 3 blockers, see lesson 6. |
 | Smoke run | Slurm 26018720, A100 80GB, 5 min 47 s | 4 of 4 trials. Server ready after 76 s. Peak 31,902 MiB. |
@@ -661,5 +668,5 @@ Not tested:
 | Cosmos3-Super, sound, text-to-image, transfer, the world-simulation models | Outside the robot question. |
 | Post-training with RL, AutoML, quantization, NIM, the other backends | Documents read only. |
 | `tools/compute_action_stats.py` on the real data | Our numpy version ran. The upstream tool did not. |
-| A second run of each timing on another day | Each timing is from one job. |
+| A second run of each timing on another day | All timings are from 2026-11-29. Each inference timing comes from one job. |
 | A real robot | No hardware. |

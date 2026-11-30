@@ -395,19 +395,12 @@ def run_local(manifest, index):
     subprocess.run(cmd, cwd=RL_DIR, env=env, check=True)
 
 
-def log_dir():
-    """Folder of the Slurm logs: IMV_LOGS of the site file (tools/site.example.sh), default logs/.
-
-    A relative folder starts at the repository root, the directory that submits the job.
-    """
-    return Path(os.environ.get("IMV_LOGS") or "logs").expanduser()
-
-
 def sbatch_command(manifest, n_experiments, num_cpu=1, sbatch_args=""):
     """The sbatch call: one array task per experiment, indices 0 to N-1.
 
-    IMV_CPU_PARTITION of the site file sets the partition. Without it, Slurm uses its default partition.
-    The logs go to log_dir(). The options of SBATCH_ARGS come later, thus they win.
+    IMV_CPU_PARTITION sets the partition. Without it, Slurm uses its default partition.
+    The logs go to log_dir(). The options of sbatch_args come later, thus they win.
+    IMV_CPU_PARTITION and IMV_LOGS come from the shell. "source tools/env.sh" sets them from your site file.
     """
     cmd = ["sbatch", f"--array=0-{n_experiments - 1}"]
     if num_cpu != "auto":
@@ -420,6 +413,14 @@ def sbatch_command(manifest, n_experiments, num_cpu=1, sbatch_args=""):
     cmd += shlex.split(sbatch_args)
     cmd += [f"--export=ALL,MANIFEST={manifest}", str(SLURM_SCRIPT)]
     return cmd
+
+
+def log_dir():
+    """Folder of the Slurm logs: IMV_LOGS (see tools/site.example.sh), default logs/.
+
+    A relative folder starts at the repository root, the directory that submits the job.
+    """
+    return Path(os.environ.get("IMV_LOGS") or "logs").expanduser()
 
 
 def submit_slurm(manifest, n_experiments, num_cpu=1, sbatch_args=""):

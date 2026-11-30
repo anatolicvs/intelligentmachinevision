@@ -17,7 +17,7 @@ This sheet fills in the parts of the loop. The extension turns it into `scan_mat
 | Deeper lesson | 3D ICP on the Stanford bunny: [`pora_solutions/ch08/exercises/icp.ipynb`](../../pora_solutions/ch08/exercises/icp.ipynb), notes [`pora_solutions/_notes/ch08-icp.md`](../../pora_solutions/_notes/ch08-icp.md). This lesson does not repeat it. |
 | Time | About 3 hours. Ex 1: 30 minutes. Ex 2 and Ex 3: 1 hour. Extension: 90 minutes. |
 | After this sheet | You can pair points, solve the rigid motion with the SVD, guard against reflections and match 2D LiDAR scans. |
-| Used by | `lecture15_grid_slam/` (planned): it imports `scan_match` from our `solution.py` |
+| Used by | [`lecture15_grid_slam/`](../lecture15_grid_slam/README.md): it imports `scan_match` from our `solution.py` |
 
 ```mermaid
 flowchart LR

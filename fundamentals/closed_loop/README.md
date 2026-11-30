@@ -53,7 +53,7 @@ All five methods are a form of this equation. Source: Definition 3.1 and the tex
 
 ## 2. Quick reference
 
-Run every command from the repository root, `repository root`.
+Run every command from the repository root.
 
 | Method | Idea | Use it when | Code | Chapter |
 |---|---|---|---|---|
@@ -69,7 +69,7 @@ Run every command from the repository root, `repository root`.
 
 | Task | Command |
 |---|---|
-| Install the environment | `module load maxwell pixi` then `pixi install --frozen -e pora` |
+| Install the environment | `pixi install --frozen -e pora` |
 | Run all tests | `pixi run --frozen -e pora fund-test` |
 | Draw all figures | `pixi run --frozen -e pora python -m fundamentals.closed_loop.demo` |
 | Run the SO-101 comparison | `pixi run --frozen -e pora python -m fundamentals.closed_loop.so101` |
@@ -159,7 +159,7 @@ Both are stable when $`k_p \gt0`$ and $`k_d \gt0`$.
 % legend
 \begin{aligned}
 \textcolor{#c05192}{-\tfrac{k_d}{2}} &\quad \textcolor{#c05192}{\textbf{center}\text{: the mean of the two eigenvalues}}
-\\ \textcolor{#c05192}{\sqrt{k_d^2 - 4k_p}} &\quad \textcolor{#c05192}{\textbf{spread}\text{: imaginary if }4k_p > k_d^2\text{: the mass swings}}
+\\ \textcolor{#c05192}{\sqrt{k_d^2 - 4k_p}} &\quad \textcolor{#c05192}{\textbf{spread}\text{: imaginary if }4k_p > k_d^2\text{, the mass swings}}
 \end{aligned}
 ```
 

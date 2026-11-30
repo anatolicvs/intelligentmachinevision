@@ -39,7 +39,10 @@ def se2(x, y, theta_deg):
 
 @app.function
 def apply(T, p):
-    """T times (p, 1): a point (shape (2,)) or points (shape (n, 2)) from frame B into frame A, for T = T_AB."""
+    """The first two entries of T (p, 1), for a point (shape (2,)) or points (shape (n, 2)).
+
+    For T = T_AB it takes coordinates in frame B to coordinates in frame A.
+    """
     p = np.asarray(p, dtype=float)
     return p @ T[:2, :2].T + T[:2, 2]
 
@@ -56,13 +59,24 @@ def invert(T):
 
 @app.function
 def pose_of(T):
-    """The pose (x, y, theta) of a homogeneous matrix; theta in degrees from atan2, in (-180, 180]."""
-    return float(T[0, 2]), float(T[1, 2]), math.degrees(math.atan2(T[1, 0], T[0, 0]))
+    """The pose (x, y, theta) of a homogeneous matrix; theta in degrees from atan2, wrapped into (-180, 180]."""
+    theta = math.degrees(math.atan2(T[1, 0], T[0, 0]))
+    return float(T[0, 2]), float(T[1, 2]), (theta + 360.0 if theta <= -180.0 else theta)
+
+
+@app.function
+def swap_shift(t_wb, t_bl):
+    """The shift from T_WB T_BL to the swapped product T_BL T_WB. It is the same for every point.
+
+    Plane turns commute, so both products turn by the same angle. Only their offsets differ:
+    (R_BL t_WB + t_BL) - (R_WB t_BL + t_WB) = (R_BL - I) t_WB - (R_WB - I) t_BL.
+    """
+    return (t_bl @ t_wb)[:2, 2] - (t_wb @ t_bl)[:2, 2]
 
 
 @app.function
 def rot_x(alpha_deg):
-    """3D rotation by alpha degrees about the x axis (right-hand rule)."""
+    """3D rotation by alpha degrees about the x axis (right-hand rule: thumb along +x, fingers curl positive)."""
     a = math.radians(alpha_deg)
     c, s = math.cos(a), math.sin(a)
     return np.array([[1.0, 0.0, 0.0], [0.0, c, -s], [0.0, s, c]])
@@ -70,7 +84,7 @@ def rot_x(alpha_deg):
 
 @app.function
 def rot_y(beta_deg):
-    """3D rotation by beta degrees about the y axis (right-hand rule)."""
+    """3D rotation by beta degrees about the y axis (right-hand rule: thumb along +y, fingers curl positive)."""
     b = math.radians(beta_deg)
     c, s = math.cos(b), math.sin(b)
     return np.array([[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]])
@@ -80,14 +94,16 @@ def rot_y(beta_deg):
 def rotation_angle_deg(R):
     """Turn angle of a 3x3 rotation matrix in degrees, in [0, 180].
 
-    |R - R^T| = 2 sqrt(2) sin(phi) and tr R - 1 = 2 cos(phi). Their atan2 stays accurate for small and large phi.
+    A turn by phi about a unit axis has tr R - 1 = 2 cos(phi) and R - R^T = 2 sin(phi) [axis],
+    so |R - R^T| = 2 sqrt(2) sin(phi) (Lynch and Park, Modern Robotics, section 3.2.3.3,
+    matrix logarithm of rotations). Their atan2 stays accurate for small and large phi.
     """
     return math.degrees(math.atan2(np.linalg.norm(R - R.T) / math.sqrt(2.0), np.trace(R) - 1.0))
 
 
 @app.function
 def order_gap_deg(alpha_deg, beta_deg):
-    """Turn angle between R_x(alpha) R_y(beta) and R_y(beta) R_x(alpha), in degrees."""
+    """The gap phi: turn angle between R_x(alpha) R_y(beta) and R_y(beta) R_x(alpha), in degrees."""
     xy = rot_x(alpha_deg) @ rot_y(beta_deg)
     yx = rot_y(beta_deg) @ rot_x(alpha_deg)
     return rotation_angle_deg(xy.T @ yx)
@@ -105,6 +121,15 @@ def order_gap_closed_form_deg(alpha_deg, beta_deg):
 def small_angle_gap_deg(alpha_deg, beta_deg):
     """Small-angle law: the gap is about |alpha * beta| with both angles in radians. Returned in degrees."""
     return math.degrees(abs(math.radians(alpha_deg) * math.radians(beta_deg)))
+
+
+@app.function
+def tip_angle_deg(alpha_deg, beta_deg):
+    """Angle between the tool tips R_x R_y e_z and R_y R_x e_z, in degrees. It never exceeds the gap phi."""
+    ez = np.array([0.0, 0.0, 1.0])
+    t1 = rot_x(alpha_deg) @ rot_y(beta_deg) @ ez
+    t2 = rot_y(beta_deg) @ rot_x(alpha_deg) @ ez
+    return math.degrees(math.atan2(np.linalg.norm(np.cross(t1, t2)), float(t1 @ t2)))
 
 
 @app.function
@@ -149,21 +174,44 @@ def tex_matrix(M, digits=2):
 
 
 @app.function
+def tex_deg(theta_deg):
+    """A heading in whole degrees for the text, wrapped into (-180, 180], without a negative zero."""
+    d = round(float(theta_deg)) % 360
+    return str(d - 360 if d > 180 else d)
+
+
+@app.function
+def tex_length(d):
+    """A length for KaTeX: three decimals, or m times 10 to a power below 1 mm."""
+    return tex_num(d) if abs(float(d)) >= 1e-3 else tex_small(d)
+
+
+@app.function
+def tex_noise(err):
+    """A rounding error for the text: 'exactly 0', or its size and the words 'rounding noise only'."""
+    return r"exactly $0$" if float(err) == 0.0 else rf"${tex_small(err)}$, rounding noise only"
+
+
+@app.function
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What are the two columns of the 2D rotation R(θ)?",
          "Where the x and y axes land: (cos θ, sin θ) and (−sin θ, cos θ)."),
         ("Why is the inverse of a rotation its transpose?",
-         "Its columns have unit length and stand at a right angle. So R^T R = I, and R^T undoes R."),
+         "Entry (i, j) of R^T R is the dot product of columns i and j. The columns have unit length "
+         "and stand at a right angle, so R^T R = I. Thus R^T undoes R."),
         ("T_AB takes a point from which frame to which frame?",
-         "From frame B to frame A: p_A = T_AB p_B. In a chain the inner letters cancel: T_AC = T_AB T_BC."),
+         "It takes the coordinates in frame B to the coordinates in frame A: p̃_A = T_AB p̃_B, with p̃ = (p_x, p_y, 1). "
+         "In a chain the inner letters cancel: T_AC = T_AB T_BC."),
         ("Write the inverse of T = [R t; 0 1] in closed form.",
          "T^-1 = [R^T, −R^T t; 0 1]. The offset −R^T t is the old origin, seen from the moved frame."),
-        ("Which product gives pose x2 seen from pose x1?",
-         "T_12 = T_1^-1 T_2: go back from x1 to the world, then forward to x2."),
+        ("You know T_WB and T_WL. Which product gives T_BL, the laser seen from the robot?",
+         "T_BL = T_WB^-1 T_WL = T_BW T_WL: back from B to the world, then forward to L. The inner letters W cancel."),
         ("Do two rotations commute?",
-         "In the plane, yes: R(a) R(b) = R(a + b). In 3D, no: R_x R_y and R_y R_x differ by about |αβ| for small angles."),
+         "In the plane, yes: R(a) R(b) = R(a + b). In 3D, not in general: R_x(α) R_y(β) ≠ R_y(β) R_x(α) "
+         "unless an angle is 0, or both are 180°. Turns about one axis still commute. "
+         "For small angles the two orders differ by about |αβ|, with both angles in radians."),
     ]
 
 
@@ -202,11 +250,23 @@ def test_chain_matches_complex_numbers():
         z = complex(x1, y1) + e1 * complex(x2, y2)
         x, y, h = pose_of(se2(x1, y1, h1) @ se2(x2, y2, h2))
         assert abs(x - z.real) < 1e-12 and abs(y - z.imag) < 1e-12
+        assert -180.0 < h <= 180.0
         d = (h - h1 - h2) % 360.0
         assert min(d, 360.0 - d) < 1e-9
         point = complex(x1, y1) + e1 * (complex(x2, y2) + e2 * complex(px, py))
         got = apply(se2(x1, y1, h1) @ se2(x2, y2, h2), (px, py))
         assert abs(got[0] - point.real) < 1e-12 and abs(got[1] - point.imag) < 1e-12
+
+
+@app.function
+def test_headings_print_in_one_range():
+    # By hand: atan2 gives -0.0 for the inverse of T(x, y, 0) and -180 for the inverse of T(x, y, 180).
+    # Both must print as one heading in (-180, 180]: 0 and 180.
+    assert tex_deg(pose_of(invert(se2(1.0, 0.5, 0.0)))[2]) == "0"
+    assert pose_of(invert(se2(1.0, 0.5, 180.0)))[2] == 180.0
+    assert tex_deg(pose_of(se2(0.0, 0.0, 180.0) @ se2(0.0, 0.0, 180.0))[2]) == "0"
+    for h in range(-540, 541, 5):
+        assert -180 < int(tex_deg(h)) <= 180 and (int(tex_deg(h)) - h) % 360 == 0
 
 
 @app.function
@@ -223,14 +283,38 @@ def test_closed_form_inverse_matches_numpy():
 
 @app.function
 def test_plane_turns_commute_but_poses_do_not():
-    # Turns in the plane add their angles in either order. Poses with offsets do not commute.
-    a, b = 40.0, 110.0
-    assert np.max(np.abs(rotation(a) @ rotation(b) - rotation(b) @ rotation(a))) < 1e-12
-    assert np.max(np.abs(rotation(a) @ rotation(b) - rotation(a + b))) < 1e-12
+    # By hand: R(40) R(110) = R(150) = [[-sqrt(3)/2, -1/2], [1/2, -sqrt(3)/2]], in either order.
+    expected = np.array([[-math.sqrt(3.0) / 2.0, -0.5], [0.5, -math.sqrt(3.0) / 2.0]])
+    assert np.max(np.abs(rotation(40.0) @ rotation(110.0) - expected)) < 1e-12
+    assert np.max(np.abs(rotation(110.0) @ rotation(40.0) - expected)) < 1e-12
     # By hand: T1 = T(1, 0, 90), T2 = T(1, 0, 0). T1 T2 turns the second offset: (1, 1). T2 T1 does not: (2, 0).
     t1, t2 = se2(1.0, 0.0, 90.0), se2(1.0, 0.0, 0.0)
     assert np.allclose(pose_of(t1 @ t2), (1.0, 1.0, 90.0))
     assert np.allclose(pose_of(t2 @ t1), (2.0, 0.0, 90.0))
+    # So the swapped order shifts every point by (2, 0) - (1, 1) = (1, -1).
+    assert np.allclose(swap_shift(t1, t2), (1.0, -1.0))
+
+
+@app.function
+def test_swapped_order_only_shifts_the_point():
+    # Independent route: complex numbers. T_WB T_BL l = e^(ih) (e^(if) l + m) + w, T_BL T_WB l = e^(if) (e^(ih) l + w) + m.
+    # Their difference (e^(if) - 1) w - (e^(ih) - 1) m does not depend on l. Seeded, exact identities: false-failure probability 0.
+    rng = np.random.default_rng(3)
+    for _ in range(50):
+        x, y, mx, my, lx, ly = rng.uniform(-2.0, 2.0, 6)
+        h, f = rng.uniform(-180.0, 180.0, 2)
+        eh, ef = np.exp(1j * math.radians(h)), np.exp(1j * math.radians(f))
+        w, m, l = complex(x, y), complex(mx, my), complex(lx, ly)
+        t_wb, t_bl = se2(x, y, h), se2(mx, my, f)
+        shift = (ef - 1.0) * w - (eh - 1.0) * m
+        assert abs((ef * (eh * l + w) + m) - (eh * (ef * l + m) + w) - shift) < 1e-12
+        got = apply(t_bl @ t_wb, (lx, ly)) - apply(t_wb @ t_bl, (lx, ly))
+        assert abs(got[0] - shift.real) < 1e-12 and abs(got[1] - shift.imag) < 1e-12
+        assert np.max(np.abs(swap_shift(t_wb, t_bl) - got)) < 1e-12
+    # By hand: the shift vanishes if T_BL = I, if both poses are pure shifts, or if both turn about the origin.
+    for t_wb, t_bl in [(se2(1.0, 0.5, 45.0), se2(0.0, 0.0, 0.0)), (se2(1.0, 0.5, 0.0), se2(0.2, 0.0, 0.0)),
+                       (se2(0.0, 0.0, 45.0), se2(0.0, 0.0, 180.0))]:
+        assert np.max(np.abs(swap_shift(t_wb, t_bl))) < 1e-12
 
 
 @app.function
@@ -246,6 +330,8 @@ def test_order_gap_matches_quaternions():
             w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2,
         ])
 
+    # On this grid both routes agree with the quaternions to about 1e-13 degrees. asin loses digits only
+    # near |sin(phi/4)| = 1, which this grid reaches only exactly, at +-180. So 1e-9 leaves a wide margin.
     for alpha in np.arange(-180.0, 181.0, 15.0):
         for beta in np.arange(-180.0, 181.0, 15.0):
             a, b = math.radians(alpha) / 2.0, math.radians(beta) / 2.0
@@ -254,17 +340,32 @@ def test_order_gap_matches_quaternions():
             rel = qmul(qmul(qx, qy) * np.array([1.0, -1.0, -1.0, -1.0]), qmul(qy, qx))
             phi = math.degrees(2.0 * math.atan2(np.linalg.norm(rel[1:]), abs(rel[0])))
             assert abs(order_gap_deg(alpha, beta) - phi) < 1e-9
-            assert abs(order_gap_closed_form_deg(alpha, beta) - phi) < 1e-6
+            assert abs(order_gap_closed_form_deg(alpha, beta) - phi) < 1e-9
 
 
 @app.function
 def test_two_quarter_turns_give_a_third_of_a_turn():
-    # Textbook value (the turns of a cube): R_x(90) R_y(90) is a 120 degree turn about the diagonal (1, 1, 1).
+    # By hand: R_x(90) R_y(90) sends e1 to e2, e2 to e3 and e3 to e1, a cyclic permutation of the axes.
+    # Its trace is 0, so cos(phi) = (0 - 1) / 2 and phi = 120 degrees. The diagonal (1, 1, 1) stays fixed.
     q = rot_x(90.0) @ rot_y(90.0)
+    assert np.allclose(q, [[0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
     assert abs(rotation_angle_deg(q) - 120.0) < 1e-9
     axis = np.array([q[2, 1] - q[1, 2], q[0, 2] - q[2, 0], q[1, 0] - q[0, 1]])
     assert np.allclose(axis / np.linalg.norm(axis), np.ones(3) / math.sqrt(3.0))
     assert abs(order_gap_deg(90.0, 90.0) - 120.0) < 1e-9
+
+
+@app.function
+def test_the_exceptions_commute():
+    # By hand: R_x(30) R_x(70) = R_x(100) in either order, and R_y(0) = I.
+    assert np.max(np.abs(rot_x(30.0) @ rot_x(70.0) - rot_x(100.0))) < 1e-12
+    assert np.max(np.abs(rot_x(70.0) @ rot_x(30.0) - rot_x(100.0))) < 1e-12
+    assert order_gap_deg(60.0, 0.0) < 1e-9 and order_gap_deg(0.0, -45.0) < 1e-9
+    # By hand: two half turns about x and y give diag(-1, -1, 1), a half turn about z, in either order.
+    half = np.diag([-1.0, -1.0, 1.0])
+    assert np.max(np.abs(rot_x(180.0) @ rot_y(180.0) - half)) < 1e-12
+    assert np.max(np.abs(rot_y(180.0) @ rot_x(180.0) - half)) < 1e-12
+    assert order_gap_deg(180.0, 180.0) < 1e-9
 
 
 @app.function
@@ -277,13 +378,51 @@ def test_small_turns_nearly_commute():
 
 
 @app.function
+def test_commutator_of_small_turns_is_a_turn_about_z():
+    # By hand: J_x p = e_x x p, J_y p = e_y x p, J_z p = e_z x p, and J_x J_y - J_y J_x = J_z exactly.
+    jx = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, -1.0], [0.0, 1.0, 0.0]])
+    jy = np.array([[0.0, 0.0, 1.0], [0.0, 0.0, 0.0], [-1.0, 0.0, 0.0]])
+    jz = np.array([[0.0, -1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 0.0]])
+    assert np.max(np.abs(jx @ jy - jy @ jx - jz)) == 0.0
+    # Finite differences of the helpers at 0.1 degrees. Their error shrinks like the angle: about 9e-4 here.
+    a = 0.1
+    r = math.radians(a)
+    assert np.max(np.abs((rot_x(a) - np.eye(3)) / r - jx)) < 2e-3
+    assert np.max(np.abs((rot_y(a) - np.eye(3)) / r - jy)) < 2e-3
+    assert np.max(np.abs((rot_x(a) @ rot_y(a) - rot_y(a) @ rot_x(a)) / r**2 - jz)) < 2e-3
+
+
+@app.function
 def test_tool_tip_routes_end_where_the_hand_formula_says():
     # By hand: R_x(a) R_y(b) e_z = (sin b, -sin a cos b, cos a cos b); R_y(b) R_x(a) e_z = (cos a sin b, -sin a, cos a cos b).
     a, b = math.radians(60.0), math.radians(45.0)
-    assert np.allclose(tip_route(60.0, 45.0, y_first=True)[-1],
-                       (math.sin(b), -math.sin(a) * math.cos(b), math.cos(a) * math.cos(b)))
-    assert np.allclose(tip_route(60.0, 45.0, y_first=False)[-1],
-                       (math.cos(a) * math.sin(b), -math.sin(a), math.cos(a) * math.cos(b)))
+    n = 40
+    xy, yx = tip_route(60.0, 45.0, y_first=True, n=n), tip_route(60.0, 45.0, y_first=False, n=n)
+    assert np.allclose(xy[-1], (math.sin(b), -math.sin(a) * math.cos(b), math.cos(a) * math.cos(b)))
+    assert np.allclose(yx[-1], (math.cos(a) * math.sin(b), -math.sin(a), math.cos(a) * math.cos(b)))
+    # Both routes start at e_z, and their two legs join.
+    for route in (xy, yx):
+        assert np.allclose(route[0], (0.0, 0.0, 1.0)) and np.allclose(route[n - 1], route[n])
+    # The first leg turns about the right axis: y stays 0 for a turn about y, x stays 0 for a turn about x.
+    assert np.max(np.abs(xy[:n, 1])) < 1e-12 and np.max(np.abs(yx[:n, 0])) < 1e-12
+    # By hand, the first leg ends at R_y(b) e_z = (sin b, 0, cos b) or at R_x(a) e_z = (0, -sin a, cos a).
+    assert np.allclose(xy[n - 1], (math.sin(b), 0.0, math.cos(b)))
+    assert np.allclose(yx[n - 1], (0.0, -math.sin(a), math.cos(a)))
+
+
+@app.function
+def test_tips_differ_by_less_than_the_gap():
+    # By hand at alpha = beta = 90: the tips are (1, 0, 0) and (0, -1, 0), 90 degrees apart, while phi = 120 degrees.
+    assert abs(tip_angle_deg(90.0, 90.0) - 90.0) < 1e-9
+    # Independent route: the dot product of the two hand formulas of the tips.
+    for alpha, beta in [(60.0, 40.0), (-30.0, 75.0)]:
+        a, b = math.radians(alpha), math.radians(beta)
+        dot = math.cos(a) * math.sin(b) ** 2 + math.sin(a) ** 2 * math.cos(b) + (math.cos(a) * math.cos(b)) ** 2
+        assert abs(tip_angle_deg(alpha, beta) - math.degrees(math.acos(dot))) < 1e-9
+    # A turn by phi moves a unit vector by at most phi. A twist about the tool axis moves no tip.
+    for alpha in range(-90, 91, 15):
+        for beta in range(-90, 91, 15):
+            assert tip_angle_deg(alpha, beta) <= order_gap_deg(alpha, beta) + 1e-9
 
 
 @app.cell
@@ -304,16 +443,18 @@ def _(mo):
     # Rotations and homogeneous transforms
 
     A robot, its laser and the world each have their own frame. A laser point means nothing until you know its frame.
-    One 3x3 matrix moves a point from one frame to the next. A product of such matrices chains the frames.
+    One 3x3 matrix takes the coordinates of a point from one frame to the next. A product of such matrices chains the frames.
 
     | Where this idea lives in the repository | File |
     |---|---|
     | Sheet 01: frames, a pose matrix, a laser scan | [`mobile_robotics/sheet01_transforms/`](../../mobile_robotics/sheet01_transforms/README.md) |
-    | `se2` and the closed-form `invert` of sheet 01 | [`mobile_robotics/sheet01_transforms/solution.py`](../../mobile_robotics/sheet01_transforms/solution.py) |
+    | Your own `se2` and `invert` for sheet 01; `run.py --target exercise` draws your figures | [`mobile_robotics/sheet01_transforms/exercise.py`](../../mobile_robotics/sheet01_transforms/exercise.py), [`run.py`](../../mobile_robotics/sheet01_transforms/run.py) |
+    | The reference solution of sheet 01, to read after your attempt | [`mobile_robotics/sheet01_transforms/solution.py`](../../mobile_robotics/sheet01_transforms/solution.py) |
     | `se2_compose` and `se2_inverse` of PoRA chapter 14 | [`pora_solutions/ch14/slam_utils.py`](../../pora_solutions/ch14/slam_utils.py) |
 
-    Notation: $T_{AB}$ takes the coordinates of a point in frame $B$ to its coordinates in frame $A$. Angles are in degrees.
-    Sources: Lynch and Park, *Modern Robotics*, sections 3.2.1 and 3.3.1; Freiburg deck `01-transformations`, pages 2 to 7 (private copy).
+    Notation: $T_{AB}$ takes the coordinates of a point in frame $B$ to its coordinates in frame $A$.
+    Angles are in degrees in this notebook. Sheet 01 and PoRA take angles in radians.
+    Sources: Lynch and Park, *Modern Robotics*, sections 3.2.1, 3.2.3.3 and 3.3.1; Freiburg deck `01-transformations`, pages 2 to 7 (private copy).
     """)
     return
 
@@ -326,6 +467,7 @@ def _(mo):
     A rotation $R(\theta)$ turns every point about the origin by the same angle $\theta$, counterclockwise.
     The x axis $e_1$ lands at $R e_1 = (\cos\theta, \sin\theta)$. The y axis $e_2$ lands at $R e_2 = (-\sin\theta, \cos\theta)$.
     These two vectors are the columns of $R(\theta)$. They keep unit length and stay at a right angle.
+    Entry $(i, j)$ of $R^\top R$ is the dot product of columns $i$ and $j$: 1 on the diagonal, 0 elsewhere.
     So $R^\top R = I$, and the transpose undoes the turn: $R^{-1} = R^\top = R(-\theta)$.
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -339,7 +481,7 @@ def _(DATA, STATE, TangleLatex, mo):
             latex=(
                 r"R(\note{th}{\tangle{theta}}^\circ) = \begin{bmatrix} \cos \tangle{theta}^\circ & -\sin \tangle{theta}^\circ \\"
                 r" \sin \tangle{theta}^\circ & \cos \tangle{theta}^\circ \end{bmatrix},"
-                r"\qquad p = \big(\note{pxn}{\tangle{px}},\ \note{pyn}{\tangle{py}}\big)"
+                r"\qquad p = \bigl(\note{pxn}{\tangle{px}},\ \note{pyn}{\tangle{py}}\bigr)"
             ),
             parameters={
                 "theta": {"value": 30, "min_value": 0, "max_value": 360, "step": 5, "digits": 0, "color": STATE},
@@ -412,7 +554,7 @@ def _(ObservablePlot, mo, turn):
                         $R({_v["theta"]:.0f}^\circ) = {tex_matrix(turn_R, 3)}$, so $R\,p = ({tex_num(turn_rp[0])},\ {tex_num(turn_rp[1])})$.
 
                         Teal: a point $p$ that the robot sees. Black: the turned point $R\,p$. Blue: the turned axes $R e_1$ and $R e_2$.
-                        The gray circle has radius $|p|$. Dashed gray: $R\,p$ before your last drag.
+                        The gray circle has radius $|p|$. Dashed gray: $R\,p$ at the start of the drag in progress.
                         """
                     ),
                 ],
@@ -442,7 +584,7 @@ def _(mo, turn_R, turn_p, turn_rp):
     3. What is $R\,p$ for $\theta = 180^\circ$? Drag $\theta$ to 180 and compare it with $p$.
 
     **Observe.** Now $|p| = {tex_num(np.linalg.norm(turn_p))}$ and $|R\,p| = {tex_num(np.linalg.norm(turn_rp))}$: the turn keeps the length.
-    $\det R = {tex_num(np.linalg.det(turn_R))}$. The largest entry of $R^\top R - I$ is ${tex_small(_err)}$, rounding noise only.
+    $\det R = {tex_num(np.linalg.det(turn_R))}$. The largest absolute entry of $R^\top R - I$ is {tex_noise(_err)}.
     The transpose turns the point back: $R^\top R\,p = ({tex_num(_back[0])},\ {tex_num(_back[1])})$, which is $p$.
     """)
     return
@@ -453,15 +595,18 @@ def _(mo):
     mo.md(r"""
     ## 2. One matrix for a pose: chain frames, invert a pose
 
-    A pose $(x, y, \theta)$ turns a point by $R(\theta)$, then shifts it by $t = (x, y)$.
-    Append a 1 to the point, $\tilde p = (p_x, p_y, 1)$, and one 3x3 matrix $T(x, y, \theta)$ does both steps.
-    $T_{AB}$ maps frame $B$ into frame $A$. Frames chain by one product, and the inner letters cancel.
-    The closed form of the inverse goes back:
+    A robot at the pose $(x, y, \theta)$ has its origin at $t = (x, y)$ in the world.
+    Its x and y axes point along $R e_1$ and $R e_2$, the columns of $R(\theta)$ from section 1.
+    A point $p = (p_x, p_y)$ in the robot frame sits at $t + p_x\,R e_1 + p_y\,R e_2 = R\,p + t$ in the world.
+    So the pose turns the coordinates by $R(\theta)$, then shifts them by $t$.
+    Append a 1 to the point, $\tilde p = (p_x, p_y, 1)$. Then one 3x3 matrix does both steps: $T\,\tilde p = (R\,p + t,\ 1)$.
+    $T_{AB}$ takes coordinates in frame $B$ to coordinates in frame $A$.
+    Frames chain by one product, and the inner letters cancel. The closed form of the inverse goes back:
 
     $$T = \begin{bmatrix} R & t \\ 0 & 1 \end{bmatrix}, \qquad T_{AC} = T_{AB}\,T_{BC}, \qquad T^{-1} = \begin{bmatrix} R^\top & -R^\top t \\ 0 & 1 \end{bmatrix}.$$
 
     A robot frame $B$ stands in the world frame $W$, and a laser frame $L$ sits on the robot.
-    The laser sees a point 1 m straight ahead, $l_L = (1, 0)$. The start values are the poses of sheet 01.
+    The laser sees a point 1 m straight ahead, $l_L = (1, 0)$. The start values are the poses of sheet 01, Ex 2.
     """)
     return
 
@@ -472,13 +617,13 @@ def _(MODEL, STATE, TangleLatex, mo):
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
-                r"T_{WB} &= T\big(\note{xn}{\tangle{x}},\ \note{yn}{\tangle{y}},\ \note{hn}{\tangle{h}}^\circ\big) \\"
-                r"T_{BL} &= T\big(\note{mn}{\tangle{m}},\ 0,\ \note{fn}{\tangle{f}}^\circ\big)"
+                r"T_{WB} &= T\bigl(\note{xn}{\tangle{x}},\ \note{yn}{\tangle{y}},\ \note{hn}{\tangle{h}}^\circ\bigr) \\"
+                r"T_{BL} &= T\bigl(\note{mn}{\tangle{m}},\ 0,\ \note{fn}{\tangle{f}}^\circ\bigr)"
                 r"\end{aligned}"
             ),
             parameters={
-                "x": {"value": 1.0, "min_value": -1.5, "max_value": 1.5, "step": 0.1, "digits": 1, "color": STATE},
-                "y": {"value": 0.5, "min_value": -1.5, "max_value": 1.5, "step": 0.1, "digits": 1, "color": STATE},
+                "x": {"value": 1.0, "min_value": -1.0, "max_value": 1.0, "step": 0.1, "digits": 1, "color": STATE},
+                "y": {"value": 0.5, "min_value": -1.0, "max_value": 1.0, "step": 0.1, "digits": 1, "color": STATE},
                 "h": {"value": 45, "min_value": -180, "max_value": 180, "step": 5, "digits": 0, "color": STATE},
                 "m": {"value": 0.2, "min_value": -0.5, "max_value": 0.5, "step": 0.05, "digits": 2, "color": MODEL},
                 "f": {"value": 180, "min_value": -180, "max_value": 180, "step": 5, "digits": 0, "color": MODEL},
@@ -504,9 +649,28 @@ def _(ObservablePlot, mo, pose):
     t_wl = t_wb @ t_bl
     l_w = apply(t_wl, (1.0, 0.0))
     _swapped = apply(t_bl @ t_wb, (1.0, 0.0))
+    _shift = float(np.linalg.norm(swap_shift(t_wb, t_bl)))
     _lx, _ly, _lh = pose_of(t_wl)
     _t_wl0 = se2(_v0["x"], _v0["y"], _v0["h"]) @ se2(_v0["m"], 0.0, _v0["f"])
     _o0, _l0 = apply(_t_wl0, (0.0, 0.0)), apply(_t_wl0, (1.0, 0.0))
+    if _shift < 1e-9:
+        _swap_text = r"lands on $l_W$ here: at this pose both orders give the same offset."
+    else:
+        _swap_text = rf"lands ${tex_length(_shift)}$ m from $l_W$, a wrong place."
+
+    def _above(y, wish):
+        # A label goes above its dot if wished, unless the dot sits near the top or bottom edge of the plot.
+        return wish if abs(y) < 2.6 else y < 0.0
+
+    # The l_W label goes to the side that the beam points to, so it never covers the beam.
+    # The orange label goes away from the robot body. Two close dots stack both labels on the free side.
+    _dy = 0.3 if _above(l_w[1], l_w[1] >= _ly) else -0.3
+    if np.max(np.abs(_swapped - l_w)) < 0.7:
+        _end = max(l_w[1], _swapped[1]) if _dy > 0 else min(l_w[1], _swapped[1])
+        _lw_y, _sw_y = _end + _dy, _end + 2.0 * _dy
+    else:
+        _lw_y = l_w[1] + _dy
+        _sw_y = _swapped[1] + (0.3 if _above(_swapped[1], _swapped[1] >= t_wb[1, 2]) else -0.3)
 
     def _frame(T, length):
         o, ex, ey = apply(T, (0.0, 0.0)), apply(T, (length, 0.0)), apply(T, (0.0, length))
@@ -522,22 +686,27 @@ def _(ObservablePlot, mo, pose):
         at = o - 0.32 * d / np.linalg.norm(d)
         return [{"x": float(at[0]), "y": float(at[1]), "label": text}]
 
+    # The pose ranges keep every mark inside the plot: each coordinate of the beam end and of the swapped point stays within 2.92 m of 0.
     frames_plot = ObservablePlot(
         """
         Plot.plot({
             width, height, marginLeft: 36, marginRight: 16, marginTop: 16, marginBottom: 36,
-            x: { domain: [-2.6, 2.6], grid: true, label: "world x (m)" },
-            y: { domain: [-2.6, 2.6], grid: true, label: "world y (m)" },
+            x: { domain: [-3, 3], grid: true, label: "world x (m)" },
+            y: { domain: [-3, 3], ticks: [-2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 2.5], grid: true, label: "world y (m)" },
             marks: [
                 Plot.link(before, { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#888888", strokeDasharray: "4,4", clip: true }),
                 Plot.arrow(world, { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#444444", strokeWidth: "w", clip: true }),
                 Plot.dot(body, { x: "x", y: "y", r: 13, stroke: "#246bce", strokeWidth: 1.5, clip: true }),
-                Plot.link(beam, { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#147a68", strokeWidth: 2, clip: true }),
-                Plot.dot(beam, { x: "x2", y: "y2", fill: "#147a68", r: 4.5, clip: true }),
                 Plot.arrow(robot, { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#246bce", strokeWidth: "w", clip: true }),
                 Plot.arrow(laser, { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#6f5cbd", strokeWidth: "w", clip: true }),
-                Plot.dot(swapped, { x: "x", y: "y", fill: "#b45b1b", r: 4.5, clip: true }),
-                Plot.text(swapped, { x: "x", y: "y", text: "label", fill: "#b45b1b", dy: -11, clip: true }),
+                Plot.link(beam, { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#147a68", strokeWidth: 2.5,
+                                  strokeDasharray: "1,5", strokeLinecap: "round", clip: true }),
+                Plot.dot(beam, { x: "x2", y: "y2", fill: "#147a68", r: 4.5, clip: true }),
+                Plot.dot(swapped, { x: "x", y: "y", fill: "#b45b1b", r: 3.2, clip: true }),
+                Plot.text(lwtag, { x: "x", y: "y", text: "label", fill: "#147a68", fontStyle: "italic",
+                                   stroke: "white", strokeWidth: 3, paintOrder: "stroke", clip: true }),
+                Plot.text(swaptag, { x: "x", y: "y", text: "label", fill: "#b45b1b",
+                                     stroke: "white", strokeWidth: 3, paintOrder: "stroke", clip: true }),
                 Plot.text(wname, { x: "x", y: "y", text: "label", fill: "#444444", fontWeight: "bold", clip: true }),
                 Plot.text(bname, { x: "x", y: "y", text: "label", fill: "#246bce", fontWeight: "bold", clip: true }),
                 Plot.text(lname, { x: "x", y: "y", text: "label", fill: "#6f5cbd", fontWeight: "bold", clip: true }),
@@ -545,13 +714,15 @@ def _(ObservablePlot, mo, pose):
         })
         """,
         variables={
-            "world": _frame(np.eye(3), 0.6),
-            "robot": _frame(t_wb, 0.6),
-            "laser": _frame(t_wl, 0.4),
+            "world": _frame(np.eye(3), 0.35),
+            "robot": _frame(t_wb, 0.5),
+            "laser": _frame(t_wl, 0.35),
             "body": [{"x": float(t_wb[0, 2]), "y": float(t_wb[1, 2])}],
             "beam": [{"x1": _lx, "y1": _ly, "x2": float(l_w[0]), "y2": float(l_w[1])}],
             "before": [{"x1": float(_o0[0]), "y1": float(_o0[1]), "x2": float(_l0[0]), "y2": float(_l0[1])}],
-            "swapped": [{"x": float(_swapped[0]), "y": float(_swapped[1]), "label": "swapped order"}],
+            "swapped": [{"x": float(_swapped[0]), "y": float(_swapped[1])}],
+            "lwtag": [{"x": float(l_w[0]), "y": float(_lw_y), "label": "l_W"}],
+            "swaptag": [{"x": float(_swapped[0]), "y": float(_sw_y), "label": "swapped order"}],
             "wname": _name(np.eye(3), "W"),
             "bname": _name(t_wb, "B"),
             "lname": _name(t_wl, "L"),
@@ -566,11 +737,11 @@ def _(ObservablePlot, mo, pose):
                     pose,
                     mo.md(
                         rf"""
-                        $T_{{WL}} = T_{{WB}}\,T_{{BL}} = {tex_matrix(t_wl, 3)}$: the laser sits at $({tex_num(_lx)}, {tex_num(_ly)})$ and faces ${_lh:.0f}^\circ$.
-                        The point lands at $l_W = T_{{WL}}\,\tilde l_L = ({tex_num(l_w[0])}, {tex_num(l_w[1])})$.
-                        Orange: the swapped product $T_{{BL}}\,T_{{WB}}\,\tilde l_L = ({tex_num(_swapped[0])}, {tex_num(_swapped[1])})$, a wrong place.
-                        Gray: world $W$. Blue: robot $B$. Purple: laser $L$. Teal: the beam. Thick arrows: x axes.
-                        Dashed gray: the beam before your last drag.
+                        $T_{{WL}} = T_{{WB}}\,T_{{BL}} = {tex_matrix(t_wl, 3)}$: the laser sits at $({tex_num(_lx)}, {tex_num(_ly)})$ and faces ${tex_deg(_lh)}^\circ$.
+                        The point lands at $\tilde l_W = T_{{WL}}\,\tilde l_L = ({tex_num(l_w[0])}, {tex_num(l_w[1])}, 1)$.
+                        Orange: the swapped product $T_{{BL}}\,T_{{WB}}\,\tilde l_L = ({tex_num(_swapped[0])}, {tex_num(_swapped[1])}, 1)$ {_swap_text}
+                        Gray: world $W$. Blue: robot $B$. Purple: laser $L$. Teal dots: the beam to $l_W$. Thick arrows: x axes.
+                        Dashed gray: the beam at the start of the drag in progress.
                         """
                     ),
                 ],
@@ -602,11 +773,12 @@ def _(l_w, mo, t_bl, t_wb):
     2. Does the swapped product $T_{{BL}}\,T_{{WB}}$ give the same point? Compare the orange dot with the teal dot.
     3. Put the robot at $(1, 0)$ with heading $90^\circ$. Where is the world origin in the robot frame? Read $-R^\top t$ below.
 
-    **Observe.** The closed form gives $T_{{WB}}^{{-1}} = T({tex_num(_ix)}, {tex_num(_iy)}, {_ih:.0f}^\circ)$: the inverse of a pose is a pose again.
+    **Observe.** The closed form gives $T_{{WB}}^{{-1}} = T({tex_num(_ix)}, {tex_num(_iy)}, {tex_deg(_ih)}^\circ)$: the inverse of a pose is a pose again.
     Its offset $-R^\top t = ({tex_num(_inv[0, 2])}, {tex_num(_inv[1, 2])})$ is the world origin, seen from the robot.
-    Back from the world, $T_{{WB}}^{{-1}}\,l_W = ({tex_num(_back[0])}, {tex_num(_back[1])})$.
-    This matches the point in the robot frame, $T_{{BL}}\,l_L = ({tex_num(_on_robot[0])}, {tex_num(_on_robot[1])})$.
-    The largest entry of $T_{{WB}}\,T_{{WB}}^{{-1}} - I$ is ${tex_small(_err)}$, rounding noise only.
+    Back from the world, $T_{{WB}}^{{-1}}\,\tilde l_W = ({tex_num(_back[0])}, {tex_num(_back[1])}, 1)$.
+    This matches the point in the robot frame, $T_{{BL}}\,\tilde l_L = ({tex_num(_on_robot[0])}, {tex_num(_on_robot[1])}, 1)$.
+    In matrices, $T_{{WB}}^{{-1}}\,T_{{WL}} = T_{{BL}}$: the inner letters $W$ cancel.
+    The largest absolute entry of $T_{{WB}}\,T_{{WB}}^{{-1}} - I$ is {tex_noise(_err)}.
     """)
     return
 
@@ -620,8 +792,13 @@ def _(mo):
 
     $$R_x(\alpha) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\alpha & -\sin\alpha \\ 0 & \sin\alpha & \cos\alpha \end{bmatrix}, \qquad R_y(\beta) = \begin{bmatrix} \cos\beta & 0 & \sin\beta \\ 0 & 1 & 0 \\ -\sin\beta & 0 & \cos\beta \end{bmatrix}.$$
 
-    In the plane two turns commute: $R(a)\,R(b) = R(a + b) = R(b)\,R(a)$. In space they do not.
+    A positive angle follows the right-hand rule. Point your right thumb along the axis.
+    Your fingers then curl in the direction of a positive turn.
+    In the plane two turns commute: $R(a)\,R(b) = R(a + b) = R(b)\,R(a)$. In space they do not commute in general.
+    The exceptions are two turns about one axis, a turn by $0^\circ$, and two half turns about perpendicular axes.
     The product $R_x R_y\,p$ turns $p$ about the y axis first, then about the fixed x axis.
+    The two orders differ by a turn of angle $\varphi$, the gap.
+    For small angles, $\varphi \approx |\alpha\beta|$ with both angles in radians. This is the small-angle law.
     A tool points straight up, along $e_z$. Where does its tip end after each order?
     """)
     return
@@ -633,11 +810,11 @@ def _(STATE, TangleLatex, mo):
         TangleLatex(
             latex=(
                 r"R_x(\note{an}{\tangle{alpha}}^\circ)\,R_y(\note{bn}{\tangle{beta}}^\circ)"
-                r"\;\neq\; R_y(\tangle{beta}^\circ)\,R_x(\tangle{alpha}^\circ)"
+                r"\;\overset{?}{=}\; R_y(\tangle{beta}^\circ)\,R_x(\tangle{alpha}^\circ)"
             ),
             parameters={
                 "alpha": {"value": 60, "min_value": -90, "max_value": 90, "step": 5, "digits": 0, "color": STATE},
-                "beta": {"value": 45, "min_value": -90, "max_value": 90, "step": 5, "digits": 0, "color": STATE},
+                "beta": {"value": 40, "min_value": -90, "max_value": 90, "step": 5, "digits": 0, "color": STATE},
             },
             notes={
                 "an": {"text": "turn about the x axis", "side": "top"},
@@ -651,12 +828,26 @@ def _(STATE, TangleLatex, mo):
 
 @app.cell(hide_code=True)
 def _(ObservablePlot, mo, order):
-    _a, _b = order.values["alpha"], order.values["beta"]
+    _v, _v0 = order.values, order.committed_values
+    _a, _b = _v["alpha"], _v["beta"]
     gap = order_gap_deg(_a, _b)
+    _tips_apart = tip_angle_deg(_a, _b)
     _xy, _yx = rot_x(_a) @ rot_y(_b), rot_y(_b) @ rot_x(_a)
     _route_xy = tip_route(_a, _b, y_first=True)
     _route_yx = tip_route(_a, _b, y_first=False)
     tip_xy, tip_yx = _route_xy[-1], _route_yx[-1]
+    _before = [{"x": float(p[0]), "y": float(p[1]), "route": name}
+               for name, first in (("xy", True), ("yx", False))
+               for p in tip_route(_v0["alpha"], _v0["beta"], y_first=first)]
+    if gap < 1e-9:
+        _sign = "="
+        _gap_text = rf"The two products are equal here, so the gap is $\varphi = {gap:.1f}^\circ$."
+        _tip_text = "Both orders put the tool tip at the same place."
+    else:
+        _sign = r"\neq"
+        _gap_text = rf"The two products differ by a turn of $\varphi = {gap:.1f}^\circ$, the gap."
+        _tip_text = (rf"The two tips are only ${_tips_apart:.1f}^\circ$ apart."
+                     r" $\varphi$ also counts a twist of the tool about its own axis, which no tip can show.")
     routes_plot = ObservablePlot(
         """
         Plot.plot({
@@ -665,9 +856,10 @@ def _(ObservablePlot, mo, order):
             y: { domain: [-1.15, 1.15], grid: true, label: "y" },
             marks: [
                 Plot.line(rim, { x: "x", y: "y", stroke: "#bbbbbb" }),
+                Plot.line(before, { x: "x", y: "y", z: "route", stroke: "#888888", strokeDasharray: "4,4" }),
                 Plot.line(xy, { x: "x", y: "y", stroke: "#222222", strokeWidth: 2 }),
                 Plot.line(yx, { x: "x", y: "y", stroke: "#222222", strokeWidth: 1.5, marker: "dot" }),
-                Plot.link(gap, { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#b45b1b", strokeWidth: 2.5 }),
+                Plot.link(tips, { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#b45b1b", strokeWidth: 2.5 }),
                 Plot.dot(ends, { x: "x", y: "y", fill: "#222222", r: 4 }),
                 Plot.dot(start, { x: "x", y: "y", fill: "#444444", r: 3 }),
                 Plot.text(start, { x: "x", y: "y", text: "label", fill: "#444444", dx: -6, dy: -9, textAnchor: "end" }),
@@ -676,9 +868,10 @@ def _(ObservablePlot, mo, order):
         """,
         variables={
             "rim": [{"x": math.cos(t), "y": math.sin(t)} for t in np.linspace(0.0, 2.0 * math.pi, 121)],
+            "before": _before,
             "xy": [{"x": float(p[0]), "y": float(p[1])} for p in _route_xy],
             "yx": [{"x": float(p[0]), "y": float(p[1])} for p in _route_yx[::3]],
-            "gap": [{"x1": float(tip_xy[0]), "y1": float(tip_xy[1]), "x2": float(tip_yx[0]), "y2": float(tip_yx[1])}],
+            "tips": [{"x1": float(tip_xy[0]), "y1": float(tip_xy[1]), "x2": float(tip_yx[0]), "y2": float(tip_yx[1])}],
             "ends": [{"x": float(tip[0]), "y": float(tip[1])} for tip in (tip_xy, tip_yx)],
             "start": [{"x": 0.0, "y": 0.0, "label": "start: straight up"}],
         },
@@ -692,11 +885,12 @@ def _(ObservablePlot, mo, order):
                     order,
                     mo.md(
                         rf"""
-                        $$R_x R_y = {tex_matrix(_xy, 2)} \neq {tex_matrix(_yx, 2)} = R_y R_x$$
+                        $$R_x R_y = {tex_matrix(_xy, 2)} {_sign} {tex_matrix(_yx, 2)} = R_y R_x$$
 
-                        The two products differ by a turn of $\varphi = {gap:.1f}^\circ$.
-                        The plot shows the tool tip from above. Solid black: $R_x R_y$, y first.
-                        Black with dots: $R_y R_x$, x first. Orange: the gap between the two tips.
+                        {_gap_text}
+                        The plot shows the tool tip from above. Solid black: $R_x R_y$, y first. Black with dots: $R_y R_x$, x first.
+                        Orange: the segment between the two tips. {_tip_text}
+                        Dashed gray: the routes at the start of the drag in progress.
                         """
                     ),
                 ],
@@ -714,6 +908,7 @@ def _(ObservablePlot, mo, order):
 @app.cell(hide_code=True)
 def _(gap, mo, order, tip_xy, tip_yx):
     _a, _b = order.values["alpha"], order.values["beta"]
+    _ra, _rb = abs(math.radians(_a)), abs(math.radians(_b))
     mo.md(rf"""
     **Analogy.** Hold a book flat. Turn it a quarter turn about one edge, then about another edge.
     Swap the order, and the book ends in another pose.
@@ -721,12 +916,12 @@ def _(gap, mo, order, tip_xy, tip_yx):
     **Do.** Predict first, then drag to check:
 
     1. Set $\beta$ to 0. What is the gap $\varphi$ now? Drag and read $\varphi$.
-    2. Halve both angles. Does $\varphi$ halve, or drop to a quarter? Read $\varphi$ before and after.
+    2. Note $\varphi$. Then halve both angles, for example $60 \to 30$ and $40 \to 20$. Does $\varphi$ halve, or drop to a quarter?
     3. Set both angles to 90. Where does the tool point after each order? Use your right hand, then read the tips below.
 
     **Observe.** Now $\varphi = {gap:.1f}^\circ$.
-    The closed form $\sin\tfrac{{\varphi}}{{4}} = \big|\sin\tfrac{{\alpha}}{{2}}\,\sin\tfrac{{\beta}}{{2}}\big|$ gives ${order_gap_closed_form_deg(_a, _b):.1f}^\circ$ as well.
-    The small-angle law gives $|\alpha\beta| = {small_angle_gap_deg(_a, _b):.1f}^\circ$.
+    The closed form $\sin\tfrac{{\varphi}}{{4}} = \bigl|\sin\tfrac{{\alpha}}{{2}}\,\sin\tfrac{{\beta}}{{2}}\bigr|$ gives ${order_gap_closed_form_deg(_a, _b):.1f}^\circ$ as well.
+    With both angles in radians, the small-angle law gives $|\alpha\beta| = {tex_num(_ra)} \cdot {tex_num(_rb)} = {tex_num(_ra * _rb)}\ \text{{rad}} = {small_angle_gap_deg(_a, _b):.1f}^\circ$.
     The tool tip ends at $({tex_num(tip_xy[0], 2)}, {tex_num(tip_xy[1], 2)}, {tex_num(tip_xy[2], 2)})$ after $R_x R_y$.
     It ends at $({tex_num(tip_yx[0], 2)}, {tex_num(tip_yx[1], 2)}, {tex_num(tip_yx[2], 2)})$ after $R_y R_x$.
     """)
@@ -751,13 +946,18 @@ def _(mo):
             `test_many_small_turns_build_the_rotation` multiplies $2^{20}$ such steps and lands on $R(\theta)$.
             """),
             "Derivation: the chain and the closed-form inverse": mo.md(r"""
-            A point has coordinates $\tilde p_C$ in frame $C$. Frame $B$ sees it at $\tilde p_B = T_{BC}\,\tilde p_C$.
-            Frame $A$ sees it at $\tilde p_A = T_{AB}\,\tilde p_B = T_{AB}\,T_{BC}\,\tilde p_C$. So $T_{AC} = T_{AB}\,T_{BC}$.
+            Frame $C$ has the pose $(R, t)$ in frame $B$: its axes are the columns of $R$, and its origin is $t$.
+            A point with coordinates $p_C$ in frame $C$ sits at $p_B = R\,p_C + t$ in frame $B$, as in section 2.
+            With a 1 appended this reads $\tilde p_B = T_{BC}\,\tilde p_C$.
+            Frame $A$ sees the point at $\tilde p_A = T_{AB}\,\tilde p_B = T_{AB}\,T_{BC}\,\tilde p_C$. So $T_{AC} = T_{AB}\,T_{BC}$.
             Multiply the blocks:
 
             $$\begin{bmatrix} R_1 & t_1 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} R_2 & t_2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} R_1 R_2 & R_1 t_2 + t_1 \\ 0 & 1 \end{bmatrix}.$$
 
-            The headings add. The second offset $t_2$ turns with the first frame, so the order of the product matters.
+            The headings add in both orders, because turns in the plane commute.
+            The offsets differ: $T_1 T_2$ has $R_1 t_2 + t_1$, and $T_2 T_1$ has $R_2 t_1 + t_2$.
+            So the swapped product shifts every point by the same vector, $(R_2 - I)\,t_1 - (R_1 - I)\,t_2$.
+            `test_swapped_order_only_shifts_the_point` checks this shift with complex numbers.
             For the inverse, solve $p_A = R\,p_B + t$ for $p_B$: $p_B = R^\top (p_A - t) = R^\top p_A - R^\top t$.
             Read off the blocks: $T^{-1}$ has $R^\top$ in the corner and $-R^\top t$ as its offset.
             In PoRA, `se2_compose(a, b)` returns the pose of $T(a)\,T(b)$, and `se2_inverse(p)` returns the pose of $T(p)^{-1}$.
@@ -765,6 +965,21 @@ def _(mo):
             `test_plane_turns_commute_but_poses_do_not` checks the order effect on a case you can do by hand.
             """),
             "Derivation: the order gap in 3D": mo.md(r"""
+            Start with small turns. All angles are in radians here.
+            A small turn by $\alpha$ about x moves a point $p$ by $\alpha\,e_x \times p$.
+            Write this as $\alpha\,J_x\,p$. $J_y$ and $J_z$ do the same for the y and z axes.
+            On the x-y plane, $J_z$ acts like $J$ in the first derivation.
+            Expand each turn as a matrix exponential (Lynch and Park, section 3.2.3): $R_x(\alpha) = I + \alpha J_x + \tfrac{1}{2}\alpha^2 J_x^2 + \dots$.
+            The same holds for $R_y(\beta)$ with $J_y$.
+            In the difference of the two orders, every term up to second order cancels, except the mixed term:
+
+            $$R_x R_y - R_y R_x = \alpha\beta\,(J_x J_y - J_y J_x) + \dots = \alpha\beta\,J_z + \dots$$
+
+            So $R_y R_x \approx R_x R_y\,(I - \alpha\beta\,J_z)$, and $I - \alpha\beta\,J_z$ is a small turn by $-\alpha\beta$ about z.
+            The gap is about $|\alpha\beta|$: halve both angles, and the gap drops to a quarter.
+            `test_commutator_of_small_turns_is_a_turn_about_z` checks $J_x J_y - J_y J_x = J_z$ and this limit with the helpers.
+
+            Unit quaternions give the exact gap.
             A unit quaternion $q = (\cos\tfrac{\alpha}{2},\ \sin\tfrac{\alpha}{2}\,u)$ turns by $\alpha$ about the unit axis $u$.
             The product of two quaternions turns like the product of the two matrices (Solà 2017, arXiv:1711.02508).
             Write $c_a = \cos\tfrac{\alpha}{2}$, $s_a = \sin\tfrac{\alpha}{2}$, and the same for $\beta$. The Hamilton product gives
@@ -778,9 +993,11 @@ def _(mo):
             Here $w \ge \tfrac{1}{2}$, because $s_a^2 \le \tfrac{1}{2}$ and $s_b^2 \le \tfrac{1}{2}$ for angles up to $90^\circ$.
             With $\cos 2x = 1 - 2\sin^2 x$ this gives $\sin\tfrac{\varphi}{4} = |s_a s_b|$.
             Beyond $90^\circ$, $w$ can turn negative. Then the turn is $360^\circ - \varphi$, and the helper folds it back.
-            For small angles, $\sin x \approx x$ gives $\varphi \approx |\alpha\beta|$ in radians. The gap grows with the product of the angles.
+            For small angles, $\sin x \approx x$ gives $\varphi \approx |\alpha\beta|$ again, the small-angle law.
             `test_order_gap_matches_quaternions` checks the matrices and the closed form against quaternion products.
             `test_two_quarter_turns_give_a_third_of_a_turn` and `test_small_turns_nearly_commute` check two special cases.
+            `test_the_exceptions_commute` checks the exceptions of section 3 on cases you can do by hand.
+            `test_tips_differ_by_less_than_the_gap` checks that the tool tips never differ by more than $\varphi$.
             """),
         }
     )
@@ -789,27 +1006,29 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    _t = se2(2.0, 1.0, 90.0)
+    _x, _y, _h = 2.0, 1.0, 90.0
+    _t = se2(_x, _y, _h)
+    _axis = _t[:2, 0]
     _landmark = apply(_t, (1.0, 0.0))
-    _origin = apply(invert(_t), (0.0, 0.0))
     mo.vstack(
         [
-            mo.md(r"""
+            mo.md(rf"""
             ## 4. Teach back
 
-            **Teach back.** A robot stands at $(2, 1)$ with heading $90^\circ$, along the world y axis.
+            **Teach back.** A robot stands at $({tex_num(_x, 0)}, {tex_num(_y, 0)})$ with heading ${tex_deg(_h)}^\circ$, along the world y axis.
             Its laser sits at the robot centre and sees a landmark 1 m straight ahead.
-            Where is the landmark in the world? Where is the world origin in the robot frame?
+            Explain to a friend where the landmark is in the world, and why $T_{{WB}}$ puts it there.
             Answer aloud before you open the answer.
             """),
             mo.accordion(
                 {
                     "Answer": mo.md(
                         rf"""
-                        $T_{{WB}} = T(2, 1, 90^\circ)$, so the landmark lands at $R\,(1, 0) + t = ({tex_num(_landmark[0], 1)}, {tex_num(_landmark[1], 1)})$.
-                        The world origin sits at $-R^\top t = ({tex_num(_origin[0], 1)}, {tex_num(_origin[1], 1)})$ in the robot frame.
-                        That is {tex_num(-_origin[0], 1)} m behind the robot and {tex_num(_origin[1], 1)} m to its left.
-                        Sheet 01, Ex 1 (a), uses the same pose and finds the same landmark.
+                        The laser sits at the robot centre, so the landmark is at $l_B = (1, 0)$ in the robot frame.
+                        The robot x axis is the first column of $R({tex_deg(_h)}^\circ)$: $R e_1 = ({tex_num(_axis[0], 1)}, {tex_num(_axis[1], 1)})$ in the world.
+                        So the landmark lands at $t + 1 \cdot R e_1 = ({tex_num(_landmark[0], 1)}, {tex_num(_landmark[1], 1)})$.
+                        The matrix says the same: $T_{{WB}}\,\tilde l_B = ({tex_num(_landmark[0], 1)}, {tex_num(_landmark[1], 1)}, 1)$.
+                        The sheet 01 README uses the same example pose in Ex 1 (a) and finds the same landmark.
                         """
                     )
                 }

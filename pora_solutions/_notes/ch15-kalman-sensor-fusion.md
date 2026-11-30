@@ -53,7 +53,7 @@ The model moves the car state one time step $`T`$ forward. The filter uses it in
 \begin{aligned}
 \textcolor{#3078db}{\boldsymbol{x}_t} &\quad \textcolor{#3078db}{\textbf{state}\text{: position }p\text{, velocity }v\text{, acceleration }a}
 \\ \textcolor{#3078db}{j} &\quad \textcolor{#3078db}{\textbf{jerk}\text{: control input, how fast }a\text{ changes}}
-\\ \textcolor{#7d6cc4}{A} &\quad \textcolor{#7d6cc4}{\textbf{system matrix}\text{: next state when the jerk is zero}}
+\\ \textcolor{#7d6cc4}{A} &\quad \textcolor{#7d6cc4}{\textbf{system matrix}\text{: maps }\boldsymbol{x}_t\text{ forward when the jerk is zero}}
 \\ \textcolor{#7d6cc4}{B} &\quad \textcolor{#7d6cc4}{\textbf{input matrix}\text{: what the jerk adds in one step}}
 \end{aligned}
 ```
@@ -209,8 +209,8 @@ Each reading gets the variance of the other sensor as its weight. So the less no
 % legend
 \begin{aligned}
 \textcolor{#3078db}{\mu} &\quad \textcolor{#3078db}{\textbf{fused estimate}\text{: weighted mean of the two readings}}
-\\ \textcolor{#168874}{z_1\sigma_2^2} &\quad \textcolor{#168874}{\textbf{reading 1}\text{: weighted with the variance of sensor 2}}
-\\ \textcolor{#168874}{z_2\sigma_1^2} &\quad \textcolor{#168874}{\textbf{reading 2}\text{: weighted with the variance of sensor 1}}
+\\ \textcolor{#168874}{z_1\sigma_2^2} &\quad \textcolor{#168874}{\textbf{weighted reading 1}\text{: weighted with the variance of sensor 2}}
+\\ \textcolor{#168874}{z_2\sigma_1^2} &\quad \textcolor{#168874}{\textbf{weighted reading 2}\text{: weighted with the variance of sensor 1}}
 \\ \textcolor{#7d6cc4}{(\sigma_1^2 + \sigma_2^2)} &\quad \textcolor{#7d6cc4}{\textbf{normalizer}\text{: makes the two weights add up to 1}}
 \end{aligned}
 ```
@@ -282,7 +282,7 @@ Check script: `pora_solutions/_notes/_review/ch15-kalman-sensor-fusion/check_fus
 It compares them with references that do not use the solution code. Run it from the repository root:
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch15-kalman-sensor-fusion/check_fusion.py
 ```
 
@@ -419,7 +419,7 @@ The tool sets `MPLBACKEND=Agg` by default. The executed copy then has no plot.
 This command keeps the plots in the executed copy:
 
 ```bash
-cd repository root
+# Run from the repository root.
 MPLBACKEND=module://matplotlib_inline.backend_inline .pixi/envs/pora/bin/python tools/pora_check.py --work pora_solutions run-one ch15/exercises/kalman_sensor_fusion.ipynb --timeout 3000
 ```
 

@@ -75,6 +75,10 @@ def test_ex1_invert_is_closed_form(mod, monkeypatch):
 def test_ex1_agrees_with_pora_slam_utils(mod):
     """Reuse check: pora_solutions/ch14/slam_utils.py:43 se2_between works on pose vectors, we work on matrices."""
     path = REPO / "pora_solutions" / "ch14" / "slam_utils.py"
+    if not path.is_file():  # the public copy has only the submodule, with the same file
+        path = REPO / "third_party" / "pora-exercises" / "ch14" / "slam_utils.py"
+    if not path.is_file():
+        pytest.skip("PoRA ch14/slam_utils.py missing: git submodule update --init --depth 1 third_party/pora-exercises")
     spec = importlib.util.spec_from_file_location("pora_slam_utils_for_sheet01", path)
     slam_utils = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(slam_utils)

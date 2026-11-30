@@ -1,0 +1,129 @@
+{
+ "tensorflow": "2.11.1",
+ "checkpoints": {
+  "rt1main": {
+   "saved_model": {
+    "tensorflow_version": "2.11.0",
+    "tags": [
+     "serve"
+    ],
+    "signatures": [
+     "__saved_model_init_op",
+     "action",
+     "compute_target_q",
+     "get_initial_state",
+     "get_metadata",
+     "get_train_step"
+    ]
+   },
+   "variables": {
+    "prefix": "rt1main/variables/variables",
+    "tensors": 734,
+    "read_ok": 734,
+    "read_failed": 0,
+    "first_error": null,
+    "data_file_bytes": 141841691,
+    "data_file_is_lfs_pointer": false,
+    "model_variables": 732,
+    "model_elements": 35339431,
+    "seconds": 0.2
+   },
+   "training_checkpoint": {
+    "prefix": "rt1main/ckpt-424760",
+    "tensors": 1883,
+    "read_ok": 1883,
+    "read_failed": 0,
+    "first_error": null,
+    "data_file_bytes": 423721772,
+    "data_file_is_lfs_pointer": false,
+    "model_variables": 732,
+    "model_elements": 35339431,
+    "seconds": 1.4
+   }
+  },
+  "rt1multirobot": {
+   "saved_model": {
+    "tensorflow_version": "2.12.0",
+    "tags": [
+     "serve"
+    ],
+    "signatures": [
+     "__saved_model_init_op",
+     "action",
+     "compute_target_q",
+     "get_initial_state",
+     "get_metadata",
+     "get_train_step"
+    ]
+   },
+   "variables": {
+    "prefix": "rt1multirobot/variables/variables",
+    "tensors": 762,
+    "read_ok": 762,
+    "read_failed": 0,
+    "first_error": null,
+    "data_file_bytes": 445582518,
+    "data_file_is_lfs_pointer": false,
+    "model_variables": 760,
+    "model_elements": 111363239,
+    "seconds": 1.1
+   },
+   "training_checkpoint": {
+    "prefix": "rt1multirobot/ckpt-589960",
+    "tensors": 1967,
+    "read_ok": 206,
+    "read_failed": 1761,
+    "first_error": [
+     "_CHECKPOINTABLE_OBJECT_GRAPH",
+     "IndexError",
+     "Read less bytes than requested"
+    ],
+    "data_file_bytes": 536870913,
+    "data_file_is_lfs_pointer": false,
+    "model_variables": 760,
+    "model_elements": 111363239,
+    "seconds": 1.9
+   }
+  },
+  "rt1simreal": {
+   "saved_model": {
+    "tensorflow_version": "2.11.0",
+    "tags": [
+     "serve"
+    ],
+    "signatures": [
+     "__saved_model_init_op",
+     "action",
+     "compute_target_q",
+     "get_initial_state",
+     "get_metadata",
+     "get_train_step"
+    ]
+   },
+   "variables": {
+    "prefix": "rt1simreal/variables/variables",
+    "tensors": 734,
+    "read_ok": 734,
+    "read_failed": 0,
+    "first_error": null,
+    "data_file_bytes": 141480831,
+    "data_file_is_lfs_pointer": false,
+    "model_variables": 732,
+    "model_elements": 35339431,
+    "seconds": 0.3
+   },
+   "training_checkpoint": {
+    "prefix": "rt1simreal/ckpt-660240",
+    "tensors": 1883,
+    "read_ok": 1883,
+    "read_failed": 0,
+    "first_error": null,
+    "data_file_bytes": 423721719,
+    "data_file_is_lfs_pointer": false,
+    "model_variables": 732,
+    "model_elements": 35339431,
+    "seconds": 1.4
+   }
+  }
+ }
+}

@@ -104,3 +104,17 @@ def test_convert_dollar_syntax_keeps_the_math():
     assert "$`p(z\\vert x)`$" in new
     assert "$5 and $10" in new and "`$HOME`" in new
     assert st["display"] == 1 and st["inline"] == 3
+
+
+def test_long_job_and_legend_order(tmp_path):
+    long_job = LEGEND.replace(r"\text{: where the bell is centered}",
+                              r"\text{: the one place where the bell has its highest point}")
+    f = tmp_path / "a.md"
+    f.write_text(card(legend=long_job))
+    assert "F16" in codes(fc.check_file(f, None, parse=False))
+    lines = LEGEND.split("\n")
+    swapped = "\n".join(lines[:3] + [lines[4], lines[3]] + lines[5:])
+    g = tmp_path / "b.md"
+    g.write_text(card(legend=swapped))
+    assert "F17" in codes(fc.check_file(g, None, parse=False))
+    assert fc.job_words(r"\textcolor{#3078db}{p} &\quad \textcolor{#3078db}{\textbf{prob}\text{: of state }i\text{ at }t-1}") == 5

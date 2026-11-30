@@ -20,8 +20,12 @@ connects it seamlessly with:
   Four claims of the post run as tested lessons: benchmark error bars, action-chunk tokenizers, discrete diffusion decoding, openpi inference.
   Lesson D also runs `pi05_droid` on real DROID frames (open-loop prediction with controls).
   See [Section 6](#6-iclr-2026-vla-lessons-vla_lab--tools).
+- [`third_party/_digests/compvla.md`](../third_party/_digests/compvla.md) — CompVLA (Seoul National University and Microsoft Research Asia, CoRL 2026).
+  Each action also holds a stiffness and a virtual displacement. Its weights and its controller are not public.
+  The label rule and the control law run as tested code in [`vla_lab/compvla_methods.py`](vla_lab/compvla_methods.py).
+  See [Section 7](#7-compvla-lesson-stiffness-as-an-action).
 
-Everything is **GPU-first** and engineered for the **DESY Maxwell cluster**. **Slurm**
+Everything is **GPU-first** and engineered for an **HPC cluster**. **Slurm**
 schedules the GPUs, and **Singularity** (`singularity-ce 4.5.1`) replaces Docker.
 **Remote viewing on macOS** uses SSH tunnels: Rerun 3D web viewer, Viser `urdf2vla view`,
 TensorBoard, and Isaac Sim WebRTC.
@@ -43,9 +47,9 @@ flowchart LR
         T3["05–06: GPU Flow-Matching vs ACT,<br/>Offline release_check & ZMQ Eval"]
         T1 --> T2 --> T3
     end
-    subgraph MAX["DESY Maxwell Singularity + Slurm (Zero Docker)"]
-        ARENA["urdf2vla_arena.sif<br/>Isaac Sim 6.2 + Isaac Lab Arena 3.0<br/>(allgpu: L40S|RTX6000|A6000)"]
-        GROOT["urdf2vla_gr00t.sif<br/>NVIDIA Isaac GR00T N1.7 (3B)<br/>(maxgpu/hpcgwgpu: >=44 GB VRAM)"]
+    subgraph MAX["Cluster: Singularity + Slurm (Zero Docker)"]
+        ARENA["urdf2vla_arena.sif<br/>Isaac Sim 6.2 + Isaac Lab Arena 3.0<br/>(GPU class rtx: L40S|RTX6000|A6000)"]
+        GROOT["urdf2vla_gr00t.sif<br/>NVIDIA Isaac GR00T N1.7 (3B)<br/>(GPU with >=44 GB VRAM)"]
         ARENA <-->|"ZMQ 127.0.0.1:port"| GROOT
     end
     subgraph MAC["Remote Viewing on macOS (vla/tools/vla_tunnel.sh)"]
@@ -65,7 +69,7 @@ flowchart LR
 
 Why two tracks behind one unified schema?
 - **Track 1 — Runnable Tutorials (`vla/tutorials/01..06`):** Runs today on GPU or CPU. Directly imports upstream `third_party/urdf2vla/src` (`urdf.parser`, `urdf.analysis`, `urdf.cameras`, `gr00t.episodes`, `gr00t.droid`, `gr00t.modality`, `failures`). Trains real PyTorch **Flow-Matching VLA** (GR00T N1.7 / $`\pi_0`$ rectified flow DiT) and **ACT Action-Chunking** policies end-to-end. Generates verified LeRobot v2.1 datasets, figures, and Rerun `.rrd` files in minutes.
-- **Track 2 — Full Singularity `urdf2vla` + GR00T N1.7 (`vla/singularity/` + `vla/tools/singularity_urdf2vla.py`):** Runs the **unmodified** upstream `third_party/urdf2vla` pipeline (`import_robot` → `collect_dataset` → `convert_dataset` → `train_vla` → `evaluate_vla`). It runs on Maxwell RTX/48 GB+ GPU nodes and uses Singularity instead of Docker.
+- **Track 2 — Full Singularity `urdf2vla` + GR00T N1.7 (`vla/singularity/` + `vla/tools/singularity_urdf2vla.py`):** Runs the **unmodified** upstream `third_party/urdf2vla` pipeline (`import_robot` → `collect_dataset` → `convert_dataset` → `train_vla` → `evaluate_vla`). It runs on RTX/48 GB+ GPU nodes and uses Singularity instead of Docker.
 
 ---
 
@@ -77,14 +81,14 @@ Why two tracks behind one unified schema?
 | 02 | [`02_control_ik_splines_and_checks.py`](tutorials/02_control_ik_splines_and_checks.py) | **Phase 1b–2a:** DLS IK + quintic minimum-jerk splines + joint PID vs step jumps. `urdf2vla` physics gates: `joint_limits_hold`, `grasp_hold`, `grasp_opening` at 8 vs 32 vs 64 solver iterations, `ik_direction`. | `robot_control_mdps/exercises/ex1.py` & `ex2.py`, `isaac-sim/tutorials/01` | Proves quintic spline cuts peak joint speed vs step jump; untuned `iters=8` fails contact gates while `iters=32/64` pass all checks. |
 | 03 | [`03_scripted_collection_and_gates.py`](tutorials/03_scripted_collection_and_gates.py) | **Phase 2:** 8-phase `ScriptedPickPlaceExpert` + `TargetIntegrator` (`max_lead` clamp). Multi-object tabletop (`apple`, `lime`, `pear`, `color_cube` → `klt_bin`), 3-cam DROID RGB, HDF5 v2 (`rot_xyzw`), 3 integrity gates | `urdf2vla/sim/collect.py`, `teleop.py`, `tools/serve_recordings.py` | Collects 40/40 demos; passes `camera_frames_updated`, `first_frame_fresh`, and `label_replay` (`0.0 rad` + bin placement); exports `.rrd`. |
 | 04 | [`04_groot_dataset_and_tail_padding.py`](tutorials/04_groot_dataset_and_tail_padding.py) | **Phase 3a:** HDF5 v2 → LeRobot v2.1 + GR00T N1.7 `meta/modality.json` & `urdf2vla_modality_*.py` (both **native** and **DROID `eef_9d`** layouts). Mathematical proof of `hold_tail` fixing `never_released`. | `urdf2vla/gr00t/{convert,modality,droid,episodes}.py`, `physical-ai-studio` | Proves unpadded DROID (`H=40`) FAILS `gripper_timing` (`40/40` unlearnable), padded DROID & native PASS (`0/40`); DROID 6D rotation ortho `< 1e-4`. |
-| 05 | [`05_train_vla_flow_matching_vs_act.py`](tutorials/05_train_vla_flow_matching_vs_act.py) | **Phase 3b (GPU-first):** Trains **FlowMatchingVLA** (GR00T/$`\pi_0`$ rectified-flow DiT with $`K=8`$ Euler steps) & **ActionChunkingVLA** (ACT). Uses GR00T relative-arm + absolute-gripper encoding. Live `release_check` ablation. | `imitation_learning/hw3/model.py`, `sim/research_notes/03_vla...md`, `urdf2vla/gr00t/release_check.py` | Both padded VLAs converge & PASS offline `release_check` (`16/16 = 100%`); unpadded `H=36` ablation fails (`0/16 = 0%`) despite low loss! |
+| 05 | [`05_train_vla_flow_matching_vs_act.py`](tutorials/05_train_vla_flow_matching_vs_act.py) | **Phase 3b (GPU-first):** Trains **FlowMatchingVLA** (GR00T / $`\pi_0`$ rectified-flow DiT with $`K=8`$ Euler steps) & **ActionChunkingVLA** (ACT). Uses GR00T relative-arm + absolute-gripper encoding. Live `release_check` ablation. | `imitation_learning/hw3/model.py`, `sim/research_notes/03_vla...md`, `urdf2vla/gr00t/release_check.py` | Both padded VLAs converge & PASS offline `release_check` (`16/16 = 100%`); unpadded `H=36` ablation fails (`0/16 = 0%`) despite low loss! |
 | 06 | [`06_closed_loop_vla_eval_and_bridge.py`](tutorials/06_closed_loop_vla_eval_and_bridge.py) | **Phase 4:** Live ZeroMQ REQ/REP policy server (`127.0.0.1`), `--replay` sanity check, `_check_absolute` guard. `H_exec=4/8` & ACT temporal ensembling ablation, `urdf2vla.failures` taxonomy, Rerun `.rrd` export | `urdf2vla/gr00t/{server,client}.py`, `urdf2vla/failures.py`, `integrations/robodojo/` | `--replay` succeeds; FlowMatching ZMQ achieves `75%` (`6/8`) and ACT `100%` (`8/8`) on unseen multi-object spawns; exports 3D `.rrd` + 3-cam strip. **These two results are not distinguishable** with 8 trials each. The 95 % interval of the difference is -12.0 to 59.1 points (`difference_interval(8, 8, 6, 8)`, [Lesson A](#6-iclr-2026-vla-lessons-vla_lab--tools)). |
 
 ---
 
 ## 3. Quickstart: Run & Verify Immediately
 
-From the repository root (`repository root`):
+From the repository root:
 
 ```bash
 # Recommended Python env (already installed: torch, mujoco, pydantic, h5py, pyarrow, rerun-sdk, lerobot):
@@ -107,22 +111,22 @@ PYTHONPATH=third_party/urdf2vla/src "$PY" -m pytest -q third_party/urdf2vla/test
 
 ---
 
-## 4. GPU-First DESY Maxwell Cluster Playbook (Slurm + Singularity)
+## 4. GPU-First Cluster Playbook (Slurm + Singularity)
 
-### GPU Partition & VRAM Rules (Verified on Maxwell)
+### GPU Class & VRAM Rules (Verified on Our Cluster)
 
-| Workload | VRAM / Feature Need | Exact Slurm Partition & Constraint | Notes |
+| Workload | VRAM / Feature Need | GPU Class of `tools/submit.sh` (Marker `# imv-gpu`) | Notes |
 |---|---|---|---|
 | **Login node (`V100-PCIE-32GB`)** | Host CLI, `urdf2vla view`, pytest, light CPU twin | Interactive (no `sbatch`) | **Never run PyTorch CUDA here** — `torch 2.14+cu130` lacks `sm_70` kernels (`select_device("auto")` guards safely). |
-| **VLA Tutorials (`vla/tutorials/01..06` GPU) & ACT/SmolVLA** | Ampere/Ada/Hopper GPU | `--partition=maxgpu --constraint="A100\|L40S\|H100\|H200"` (or `hpcgwgpu`) | `slurms/vla_pipeline.sh` & `slurms/vla_train_groot.sh` (`ENGINE=vla_lab`). |
-| **Isaac Lab Arena 3.0 Sim & Data Collection (`urdf2vla_arena.sif`)** | **RTX ray-tracing**, ≥16 GB VRAM, driver ≥580 | `--partition=allgpu --constraint="L40S\|RTX6000\|A6000"` | Maxwell driver is `580.178.04` (satisfies CUDA 13 / Isaac Sim 6.2). |
-| **GR00T N1.7 Fine-Tuning (`urdf2vla_gr00t.sif`)** | **≥44 GB VRAM** (~41.9 GB peak) + **≥75 GB free disk** | `--partition=maxgpu --constraint="L40S\|A100\|H100\|H200"` or `--partition=hpcgwgpu` | Each checkpoint is ~24 GB; script verifies VRAM & free disk preflight. |
-| **Closed-Loop GR00T + Arena Eval (`evaluate_vla`)** | **RTX** + ~12.4 GB VRAM (co-hosted ZMQ) | `--partition=allgpu --constraint="L40S\|RTX6000\|A6000"` | Both `.sif` containers share localhost `127.0.0.1:<free_port>` automatically. |
-| **ICLR 2026 VLA Lessons A–D ([Section 6](#6-iclr-2026-vla-lessons-vla_lab--tools))** | Ampere/Ada/Hopper GPU. Lesson D: 17.7 GB VRAM for both openpi checkpoints + 23.3 GB of checkpoints on disk | `--partition=maxgpu --constraint="A100\|L40S\|H100\|H200"` (or `hpcgwgpu`) | `slurms/vla_iclr26_lessons.sh` & `slurms/vla_openpi_check.sh`. The pixi module of `hpcgwgpu` is 0.56.0 and cannot read `pixi.lock` version 7 (job 26014744). The lessons script now tests each pixi and takes one that can (0.83.0). If none can, it stops in the first seconds with a clear message. |
+| **VLA Tutorials (`vla/tutorials/01..06` GPU) & ACT/SmolVLA** | Ampere/Ada/Hopper GPU | class `default`: `A100\|L40S\|H100\|H200` | `slurms/vla_pipeline.sh` & `slurms/vla_train_groot.sh` (`ENGINE=vla_lab`). |
+| **Isaac Lab Arena 3.0 Sim & Data Collection (`urdf2vla_arena.sif`)** | **RTX ray-tracing**, ≥16 GB VRAM, driver ≥580 | class `rtx`: `L40S\|RTX6000\|A6000` | The driver on our cluster is `580.178.04` (satisfies CUDA 13 / Isaac Sim 6.2). |
+| **GR00T N1.7 Fine-Tuning (`urdf2vla_gr00t.sif`)** | **≥44 GB VRAM** (~41.9 GB peak) + **≥75 GB free disk** | class `default` with `--constraint="$IMV_GPU_CONSTRAINT_80GB"` | Each checkpoint is ~24 GB; script verifies VRAM & free disk preflight. |
+| **Closed-Loop GR00T + Arena Eval (`evaluate_vla`)** | **RTX** + ~12.4 GB VRAM (co-hosted ZMQ) | class `rtx`: `L40S\|RTX6000\|A6000` | Both `.sif` containers share localhost `127.0.0.1:<free_port>` automatically. |
+| **ICLR 2026 VLA Lessons A–D ([Section 6](#6-iclr-2026-vla-lessons-vla_lab--tools))** | Ampere/Ada/Hopper GPU. Lesson D: 17.7 GB VRAM for both openpi checkpoints + 23.3 GB of checkpoints on disk | class `default`: `A100\|L40S\|H100\|H200` | `slurms/vla_iclr26_lessons.sh` & `slurms/vla_openpi_check.sh`. The pixi module of one GPU partition is 0.56.0 and cannot read `pixi.lock` version 7 (job 26014744). The lessons script now tests each pixi and takes one that can (0.83.0). If none can, it stops in the first seconds with a clear message. |
 
 ### Singularity Containers (Replacing `third_party/urdf2vla/docker/`)
 
-| Image in `/data/dust/user/oezkanay/containers/` | Recipe | Upstream Equivalent | Approx. Size |
+| Image in `$SIF_DIR` (default `~/containers/`) | Recipe | Upstream Equivalent | Approx. Size |
 |---|---|---|---|
 | `urdf2vla_arena.sif` | [`singularity/urdf2vla_arena.def`](singularity/urdf2vla_arena.def) | `urdf2vla/isaaclab_arena:b9e37c5` (Isaac Sim 6.2 + Isaac Lab 3.0 + Arena) | ~38 GB |
 | `urdf2vla_gr00t.sif` | [`singularity/urdf2vla_gr00t.def`](singularity/urdf2vla_gr00t.def) | `urdf2vla/gr00t:23ace64` (Isaac-GR00T N1.7 + `h5py`/`pydantic`/`pyyaml`) | ~26 GB |
@@ -130,31 +134,31 @@ PYTHONPATH=third_party/urdf2vla/src "$PY" -m pytest -q third_party/urdf2vla/test
 ### Submit GPU-First Slurm Jobs
 
 ```bash
-cd repository root
+# Run from the repository root.
 
 # 0. One-time: accept nvidia/Cosmos-Reason2-2B on Hugging Face and log in on a login node:
 third_party/mujoco_playground/.venv/bin/hf auth login
 
 # 1. One-time: build Singularity containers (on a node with internet & >= 120 GB scratch):
 bash vla/singularity/build_containers.sh all
-# or: sbatch --export=ALL,TARGET=all slurms/vla_build_sif.sh
+# or: tools/submit.sh --export=ALL,TARGET=all slurms/vla_build_sif.sh
 
 # 2. Run the full vla/ tutorial pipeline GPU-accelerated (works today without .sif):
-sbatch --partition=maxgpu --constraint="A100|L40S|H100|H200" \
+tools/submit.sh --partition="$IMV_GPU_PARTITION" --constraint="$IMV_GPU_CONSTRAINT" \
     --export=ALL,MODE=tutorials,NUM_DEMOS=40,EPOCHS=50 slurms/vla_pipeline.sh
 
 # 3. Run upstream urdf2vla Phases 1-3a on Franka inside Singularity on an RTX node:
-sbatch --export=ALL,MODE=urdf2vla,PROJECT=/data/dust/user/oezkanay/vla_projects/franka,NUM_DEMOS=50 \
+tools/submit.sh --export=ALL,MODE=urdf2vla,PROJECT=$HOME/vla_projects/franka,NUM_DEMOS=50 \
     slurms/vla_pipeline.sh
 
 # 4. Fine-tune GR00T N1.7 on a >=44 GB GPU (L40S / A100-80GB / H100 / H200):
-sbatch --partition=hpcgwgpu \
-    --export=ALL,ENGINE=gr00t,PROJECT=/data/dust/user/oezkanay/vla_projects/franka,DATASET=demos,MAX_STEPS=10000 \
+tools/submit.sh --constraint="${IMV_GPU_CONSTRAINT_80GB:?set it in your site file}" \
+    --export=ALL,ENGINE=gr00t,PROJECT=$HOME/vla_projects/franka,DATASET=demos,MAX_STEPS=10000 \
     slurms/vla_train_groot.sh
 
 # 5. Evaluate GR00T N1.7 (or --replay sanity check) in closed-loop Isaac Lab Arena on RTX:
-sbatch --export=ALL,MODE=eval,PROJECT=/data/dust/user/oezkanay/vla_projects/franka,REPLAY=1 slurms/vla_eval_view.sh
-sbatch --export=ALL,MODE=eval,PROJECT=/data/dust/user/oezkanay/vla_projects/franka,MODEL=training/franka_demos/checkpoints/checkpoint-10000 slurms/vla_eval_view.sh
+tools/submit.sh --export=ALL,MODE=eval,PROJECT=$HOME/vla_projects/franka,REPLAY=1 slurms/vla_eval_view.sh
+tools/submit.sh --export=ALL,MODE=eval,PROJECT=$HOME/vla_projects/franka,MODEL=training/franka_demos/checkpoints/checkpoint-10000 slurms/vla_eval_view.sh
 ```
 
 > **Tip — Dry-run Singularity dispatch anytime without containers:**
@@ -164,14 +168,14 @@ sbatch --export=ALL,MODE=eval,PROJECT=/data/dust/user/oezkanay/vla_projects/fran
 
 ## 5. Viewing Cluster Runs Remotely on macOS
 
-Heavy simulation and VLA training stay on Maxwell. Your MacBook opens a thin SSH tunnel via [`tools/vla_tunnel.sh`](tools/vla_tunnel.sh) (fully compatible with [`isaac-sim/tools/macos_tunnel.sh`](../isaac-sim/tools/macos_tunnel.sh)):
+Heavy simulation and VLA training stay on the cluster. Your MacBook opens a thin SSH tunnel via [`tools/vla_tunnel.sh`](tools/vla_tunnel.sh) (fully compatible with [`isaac-sim/tools/macos_tunnel.sh`](../isaac-sim/tools/macos_tunnel.sh)):
 
 | View Mode | Best For | Cluster Slurm Command | macOS Tunnel & URL |
 |---|---|---|---|
-| **1. Rerun 3D Web Viewer** *(works today!)* | 3D robot arm, TCP trajectory, KLT bin, object path, 3-cam DROID RGB streams, gripper/lift curves | `sbatch --partition=maxcpu --constraint="" --export=ALL,MODE=rerun,RUN_DIR=vla/outputs slurms/vla_eval_view.sh` | `./vla_tunnel.sh <node> rerun` → `http://localhost:9100` |
-| **2. Viser (`urdf2vla view`)** *(works today!)* | Interactive 3D URDF joints, TCP axes, collision meshes, DROID camera frustums, answering questions | `sbatch --partition=maxcpu --constraint="" --export=ALL,MODE=viser,PROJECT=/data/dust/user/oezkanay/vla_projects/franka slurms/vla_eval_view.sh` | `./vla_tunnel.sh <node> viser` → `http://localhost:8080` |
-| **3. Isaac Sim WebRTC LiveStream** | Live RTX viewport for `launch_sim` or keyboard teleop | `sbatch --export=ALL,MODE=webrtc,PROJECT=/data/dust/user/oezkanay/vla_projects/franka slurms/vla_eval_view.sh` | `./vla_tunnel.sh <node> webrtc` → WebRTC Client `127.0.0.1` |
-| **4. TensorBoard** | Loss & reward curves | `pixi run tensorboard --logdir /data/dust/user/oezkanay/vla_runs --port 6006` | `./vla_tunnel.sh <node> tensorboard` → `http://localhost:6006` |
+| **1. Rerun 3D Web Viewer** *(works today!)* | 3D robot arm, TCP trajectory, KLT bin, object path, 3-cam DROID RGB streams, gripper/lift curves | `tools/submit.sh --partition="$IMV_CPU_PARTITION" --constraint="" --export=ALL,MODE=rerun,RUN_DIR=vla/outputs slurms/vla_eval_view.sh` | `./vla_tunnel.sh <node> rerun` → `http://localhost:9100` |
+| **2. Viser (`urdf2vla view`)** *(works today!)* | Interactive 3D URDF joints, TCP axes, collision meshes, DROID camera frustums, answering questions | `tools/submit.sh --partition="$IMV_CPU_PARTITION" --constraint="" --export=ALL,MODE=viser,PROJECT=$HOME/vla_projects/franka slurms/vla_eval_view.sh` | `./vla_tunnel.sh <node> viser` → `http://localhost:8080` |
+| **3. Isaac Sim WebRTC LiveStream** | Live RTX viewport for `launch_sim` or keyboard teleop | `tools/submit.sh --export=ALL,MODE=webrtc,PROJECT=$HOME/vla_projects/franka slurms/vla_eval_view.sh` | `./vla_tunnel.sh <node> webrtc` → WebRTC Client `127.0.0.1` |
+| **4. TensorBoard** | Loss & reward curves | `pixi run tensorboard --logdir "$HOME/vla_runs" --port 6006` | `./vla_tunnel.sh <node> tensorboard` → `http://localhost:6006` |
 
 ---
 
@@ -194,9 +198,8 @@ The JSON files are in [`figures/iclr26/`](figures/iclr26/).
 | **E** | [`tools/libero_eval_client.py`](tools/libero_eval_client.py), [`tools/libero_eval_report.py`](tools/libero_eval_report.py), [`libero_eval/README.md`](libero_eval/README.md) | A real benchmark run: policy server, LIBERO client, Wilson interval against the published rate, repeat with a second seed | A success rate near the ceiling needs error bars | `pi05_libero` on LIBERO: 1,933/2,000 = 96.65 % (95.8 % to 97.4 %). Published: 96.85 %. **Not distinguishable.** Seed 8: 1,932/2,000. 37 tests. |
 
 ```bash
-cd repository root
-source /etc/profile.d/modules.sh
-module load maxwell pixi
+# Run from the repository root.
+source tools/env.sh
 
 # 1. Tests of lessons A-C on the login node (CPU): 71 passed, 2 skipped (the 2 need `transformers`)
 pixi run --frozen python -m pytest -q -p no:cacheprovider \
@@ -204,23 +207,23 @@ pixi run --frozen python -m pytest -q -p no:cacheprovider \
     vla/tests/test_discrete_diffusion.py vla/tests/test_rt_action_tokens.py
 
 # 2. The same tokenizer tests against the official FAST code (openpi environment): 30 passed
-/data/dust/group/it/crystalsfirst/aytac/openpi/venv/bin/python -m pytest -q -p no:cacheprovider \
+"$IMV_DATA/openpi/venv/bin/python" -m pytest -q -p no:cacheprovider \
     vla/tests/test_action_chunk_tokenizers.py
 
 # 3. Tests of lesson D, part 2 (open-loop tables, fetch tools): 22 passed, 4 skipped in pixi; 26 passed in the openpi environment
 pixi run --frozen python -m pytest -q -p no:cacheprovider vla/tests/test_open_loop_eval.py vla/tests/test_openpi_real_frames.py
-/data/dust/group/it/crystalsfirst/aytac/openpi/venv/bin/python -m pytest -q -p no:cacheprovider \
+"$IMV_DATA/openpi/venv/bin/python" -m pytest -q -p no:cacheprovider \
     vla/tests/test_open_loop_eval.py vla/tests/test_openpi_real_frames.py
 
 # 4. Lessons A, B, C on one GPU node (11 min). One lesson only: --export=ALL,LESSONS=C
-sbatch slurms/vla_iclr26_lessons.sh
+tools/submit.sh slurms/vla_iclr26_lessons.sh
 #    Lesson C with longer training (6 min): the answer to "does the plateau of 'surest first' stay?"
-sbatch --export=ALL,LESSONS=C,STEPS=20000,SEEDS=1,TAG=tune20k slurms/vla_iclr26_lessons.sh
+tools/submit.sh --export=ALL,LESSONS=C,STEPS=20000,SEEDS=1,TAG=tune20k slurms/vla_iclr26_lessons.sh
 
 # 5. Lesson D: FFmpeg setup + openpi tests + speed check + real DROID frames. The script header has the install commands.
-sbatch slurms/vla_openpi_check.sh
+tools/submit.sh slurms/vla_openpi_check.sh
 #    Real DROID frames only (3 min):
-sbatch --export=ALL,RUN_TESTS=0,RUN_CHECK=0 slurms/vla_openpi_check.sh
+tools/submit.sh --export=ALL,RUN_TESTS=0,RUN_CHECK=0 slurms/vla_openpi_check.sh
 ```
 
 ![Lesson A: error bars of success rates](figures/iclr26/lesson_a_benchmark_ci.png)
@@ -252,7 +255,53 @@ Seed 7: 1,933 successes, 96.65 % (95.8 % to 97.4 %). The published 96.85 % is no
 Training path verified with 1,000 LoRA steps of pi0 on the LIBERO data (Slurm 26018133). This is no trained policy.
 
 ```bash
-cd repository root
-sbatch --array=0-3 slurms/vla_libero_eval.sh
+# Run from the repository root.
+tools/submit.sh --array=0-3 slurms/vla_libero_eval.sh
 pixi run --frozen python vla/tools/libero_eval_report.py --repeat vla/libero_eval/episodes_seed8
 ```
+
+---
+
+## 7. CompVLA Lesson: Stiffness as an Action
+
+Source: "CompVLA: A Variable Compliance Vision-Language-Action Model for Contact-rich Manipulation" (Kim et al., CoRL 2026).
+Paper: [`research/compvla_2609.23614.pdf`](../research/compvla_2609.23614.pdf). Official code: [`third_party/CompVLA`](../third_party/CompVLA) (Apache-2.0).
+Full digest with the claim ledger: [`third_party/_digests/compvla.md`](../third_party/_digests/compvla.md).
+
+A position-only action says where the tool goes. It does not say how hard the tool presses.
+CompVLA adds a stiffness and a virtual displacement to each action, and a spring-damper controller executes them.
+The trained weights and the controller are not public (checked 2026-11-30). This lesson tests the parts that need no weights.
+All numbers are ours, measured on 2026-11-30 on a CPU. The JSON files are in [`figures/compvla/`](figures/compvla/).
+
+| Check | Library & Tool | Claim of the Paper | Measured Result |
+|---|---|---|---|
+| **Labels** | [`vla_lab/compvla_methods.py`](vla_lab/compvla_methods.py), [`tools/compvla_lesson.py`](tools/compvla_lesson.py) `labels` | A rule turns the force of a demonstration into stiffness and displacement labels (App. B.2) | Our rule equals the official code on 400 released demonstrations: 100,492 frames, largest difference 0.0. Frames with an active force label: Erase 42.2 %, Pivot 18.1 %. Cup Dispense 68.2 %, Pick and Place 2.2 %. |
+| **Control law** | [`vla_lab/compvla_methods.py`](vla_lab/compvla_methods.py), [`tools/compvla_lesson.py`](tools/compvla_lesson.py) `press` | Stiffness and displacement must act together (Table 2) | A 1 kg point mass on a wall, operator force 15 N. Stiff spring to the surface: 0.00 N. Both labels: 14.94 N. Fixed stiffness with the learned displacement: 37.13 N. |
+| **Error bars** | [`vla_lab/benchmark_stats.py`](vla_lab/benchmark_stats.py), [`tools/compvla_lesson.py`](tools/compvla_lesson.py) `table` | 67.1 % average success against 54.4 % for the best baseline (Table 1) | Pivot: 44 of 60 against 27 of 60, **distinguishable** (10.8 to 43.6 points). Cup Dispense: 21 of 60 against 30 of 60, **not distinguishable** (-31.4 to 2.6 points). Table 3: 7 of 10 against 4 of 10, not distinguishable. |
+
+```bash
+# Run the commands in the root folder of the repository.
+# 1. Tests with NumPy only: 29 passed, 3 skipped (the 3 need the official code and pandas)
+pixi run --frozen python -m pytest -q -p no:cacheprovider vla/tests/test_compvla_methods.py
+
+# 2. The same tests against the official code in third_party/CompVLA: 32 passed
+pixi run --frozen -e pora python -m pytest -q -p no:cacheprovider vla/tests/test_compvla_methods.py
+
+# 3. Error bars of the paper tables and the point mass on a wall (CPU, 20 s)
+pixi run --frozen python vla/tools/compvla_lesson.py table press
+
+# 4. The label rule on the released demonstrations (CPU, 3 min).
+#    First unzip the four files of the data set into $IMV_DATA/compvla/raw_data/ (link: third_party/CompVLA/README.md).
+pixi run --frozen -e pora python vla/tools/compvla_lesson.py labels
+```
+
+![CompVLA lesson: steady force of a point mass on a wall for four controllers](figures/compvla/press.png)
+
+![CompVLA lesson: force, stiffness label and displacement label of one released demonstration](figures/compvla/labels.png)
+
+> **How to read the first figure:** a demonstration records the tool on the surface. A stiff spring to that pose is slack: 0.00 N.
+> The virtual displacement moves the target 75 mm into the wall. The soft spring of 200 N/m then gives 14.94 N.
+> The same displacement with a stiff spring of 500 N/m gives 37.13 N: 2.5 times too much.
+>
+> **Not tested:** the trained policy (no checkpoint) and the training (not tried). Each success rate of the paper needs the robot.
+> The point mass is no robot: it has no joints and no rotation.

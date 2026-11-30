@@ -60,6 +60,22 @@ Read blocks 2 and 3 in the solution notebook itself.
 | Key formula | $`\mathcal{D} = \{(b_i, c_i, s_i)\}_{i=1}^{N}`$, Definition 10.1. |
 | Chapter section | Section 10.1, "2D Object Detection Foundations". |
 
+Definition 10.1 gives the output of each detector. It tells the robot what each object is, where it is and how sure the network is.
+
+```math
+\mathcal{D} = \{(\textcolor{#3078db}{b_i}, \textcolor{#3078db}{c_i}, \textcolor{#c05192}{s_i})\}_{i=1}^{\textcolor{#7d6cc4}{N}}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{b_i} &\quad \textcolor{#3078db}{\textbf{box}\text{: position and size of object }i}
+\\ \textcolor{#3078db}{c_i} &\quad \textcolor{#3078db}{\textbf{class}\text{: what object }i\text{ is}}
+\\ \textcolor{#c05192}{s_i} &\quad \textcolor{#c05192}{\textbf{confidence score}\text{: how sure the detector is}}
+\\ \textcolor{#7d6cc4}{N} &\quad \textcolor{#7d6cc4}{\textbf{count}\text{: number of detections in the image}}
+\end{aligned}
+```
+
 FCOS itself is not in the chapter. The source of the facts below is the torchvision docstring of `fcos_resnet50_fpn`.
 
 | Fact | Value | Source |
@@ -95,8 +111,19 @@ Common mistakes:
 | Key formula | Detection confidence, see below. |
 | Chapter section | Section 10.1.3, "One-Stage Detection: YOLO". NMS: Section 10.1.2, "Non-maximum suppression and post-processing". |
 
+The YOLO score of a box joins three numbers. The robot uses the score to decide which boxes to trust.
+
 ```math
-\text{Detection Confidence} = P(\text{Class}_i \mid \text{Object}) \times P(\text{Object}) \times \text{IoU}(\text{pred}, \text{truth})
+\text{Detection Confidence} = \textcolor{#c05192}{P(\text{Class}_i \mid \text{Object})} \times \textcolor{#c05192}{P(\text{Object})} \times \textcolor{#c05192}{\text{IoU}(\text{pred}, \text{truth})}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{P(\text{Class}_i \mid \text{Object})} &\quad \textcolor{#c05192}{\textbf{class probability}\text{: class }i\text{, if the cell holds an object}}
+\\ \textcolor{#c05192}{P(\text{Object})} &\quad \textcolor{#c05192}{\textbf{objectness}\text{: probability that the box holds an object}}
+\\ \textcolor{#c05192}{\text{IoU}(\text{pred}, \text{truth})} &\quad \textcolor{#c05192}{\textbf{box quality}\text{: overlap of the predicted and the true box}}
+\end{aligned}
 ```
 
 The network has no ground truth at run time. It predicts one confidence number per box (Section 10.1.3).
@@ -159,6 +186,20 @@ Common mistakes:
 | Key formula | $`\mathcal{D}_\tau = \{(b_i, c_i, s_i) \in \mathcal{D} : s_i \geq \tau\}`$ with the score $`s_i \in [0, 1]`$ of Definition 10.1. |
 | Chapter section | Section 10.1. |
 
+The function `filter` keeps only the detections that the robot can trust.
+
+```math
+\mathcal{D}_\tau = \{(b_i, c_i, s_i) \in \mathcal{D} : \textcolor{#c05192}{s_i} \geq \textcolor{#7d6cc4}{\tau}\}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{s_i} &\quad \textcolor{#c05192}{\textbf{confidence score}\text{: how sure the detector is}}
+\\ \textcolor{#7d6cc4}{\tau} &\quad \textcolor{#7d6cc4}{\textbf{threshold}\text{: the smallest score that stays}}
+\end{aligned}
+```
+
 The set $`\mathcal{D}_\tau`$ is our notation. The book gives the score and the exercise text gives the threshold.
 The function returns inside the block, because the notebook has no `return` line after the block.
 The order `boxes, labels, scores` matches the call `draw_result(image, *filter(...))` in the notebook.
@@ -178,7 +219,7 @@ Four scripts give the numbers. Run them from the repository root.
 The folder in `HUB` must hold the YOLOv5 repository (see the trust question above).
 
 ```bash
-cd repository root
+# Run from the repository root.
 HUB="$HOME/.cache/torch/hub"
 REVIEW=pora_solutions/_notes/_review/ch10-object-detection
 CUDA_VISIBLE_DEVICES= .pixi/envs/pora/bin/python $REVIEW/check_solution.py "$HUB"

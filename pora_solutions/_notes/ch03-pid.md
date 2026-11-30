@@ -145,7 +145,7 @@ Check script: `pora_solutions/_notes/_review/ch03-pid/check_pid.py`. It runs the
 It compares them with references that do not use the solution code. Run it from the repository root:
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch03-pid/check_pid.py
 ```
 
@@ -231,7 +231,7 @@ The tool sets `MPLBACKEND=Agg` by default. The executed copy then has no plot.
 This command keeps the plot in the executed copy:
 
 ```bash
-cd repository root
+# Run from the repository root.
 MPLBACKEND=module://matplotlib_inline.backend_inline .pixi/envs/pora/bin/python tools/pora_check.py --work pora_solutions run-one ch03/exercises/pid_control.ipynb --timeout 3000
 ```
 
@@ -253,7 +253,7 @@ An independent reviewer checked this unit on 2026-11-17. The code of the three b
 Review script: `pora_solutions/_notes/_review/ch03-pid/review_independent.py`. It shares no code with `check_pid.py`. Run it from the repository root:
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch03-pid/review_independent.py
 ```
 
@@ -295,7 +295,7 @@ A second independent reviewer checked this unit on 2026-11-17. The code of the t
 Review script: `pora_solutions/_notes/_review/ch03-pid/review_second_pass.py`. It shares no code with `check_pid.py` and `review_independent.py`. Run it from the repository root:
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch03-pid/review_second_pass.py
 ```
 

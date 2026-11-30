@@ -17,7 +17,7 @@ A conservative student assumes "unknown move = probably bad".
 | Notebook | [`offline_rl_tutorial.ipynb`](offline_rl_tutorial.ipynb), the original Colab exercise, 35 cells | C0 |
 | Companion survey | Levine, Kumar, Tucker, Fu (2020), arXiv 2005.01643 | S4 |
 | Our port | `gridworld.py` (C3), `algorithms.py` (C5-C10, C15, C16, C20), `plotting.py` (C4), `experiments.py`, `tests/` | ours |
-| Slurm | [`slurms/offline_rl_lab.sh`](../../slurms/offline_rl_lab.sh): tests, then 175 runs on one `maxcpu` node | ours |
+| Slurm | [`slurms/offline_rl_lab.sh`](../../slurms/offline_rl_lab.sh): tests, then 175 runs on one CPU node | ours |
 
 `S12` = slide 12. `C18` = notebook cell 18.
 
@@ -58,8 +58,20 @@ Lower the "soft maximum" of Q in each data state. Raise Q at the actions in the 
 Keep the usual TD error small.
 
 ```math
-\min_Q\ \alpha\,\mathbb{E}_{s\sim\mathcal D}\Big[\log\sum_a e^{Q(s,a)}-\mathbb{E}_{a\sim\hat\pi_\beta}[Q(s,a)]\Big]+\tfrac12\,\mathbb{E}_{s,a,s'\sim\mathcal D}\big[(Q-\hat{\mathcal B}\hat Q)^2\big]\qquad\text{(S56)}
+\min_Q\ \textcolor{#c05192}{\alpha}\,\mathbb{E}_{s\sim\mathcal D}\Big[\textcolor{#3078db}{\log\sum_a e^{Q(s,a)}}-\mathbb{E}_{a\sim\textcolor{#168874}{\hat\pi_\beta}}[Q(s,a)]\Big]+\tfrac12\,\mathbb{E}_{s,a,s'\sim\mathcal D}\big[(\textcolor{#bd601c}{Q-\hat{\mathcal B}\hat Q})^2\big]\qquad\text{(S56)}
 ```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{\alpha} &\quad \textcolor{#c05192}{\textbf{CQL weight}\text{: how hard the penalty pushes Q down}}
+\\ \textcolor{#3078db}{\log\sum_a e^{Q(s,a)}} &\quad \textcolor{#3078db}{\textbf{soft maximum}\text{: Q of the most optimistic action}}
+\\ \textcolor{#168874}{\hat\pi_\beta} &\quad \textcolor{#168874}{\textbf{behavior policy}\text{: the actions that the data shows}}
+\\ \textcolor{#bd601c}{Q-\hat{\mathcal B}\hat Q} &\quad \textcolor{#bd601c}{\textbf{TD error}\text{: gap to the sampled Bellman target}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/rl/10_offline_rl.py`](../../interactive_math/rl/10_offline_rl.py).
 
 | Variant | Term | Guarantee (S55) | Code |
 |---|---|---|---|
@@ -71,7 +83,7 @@ Keep the usual TD error small.
 | Need | Value |
 |---|---|
 | Environment | pixi default environment (torch, numpy, matplotlib). CPU only. |
-| Load pixi | `source /etc/profile.d/modules.sh && module load maxwell pixi` |
+| pixi | Install pixi (<https://pixi.sh>), or load it in your site file (template `tools/site.example.sh`). |
 | Before this lesson | `exercises/ex1_mdp.py` (value iteration) and `exercises/ex2_dqn.py` (Q-learning with a network) |
 
 ## Quickstart
@@ -79,18 +91,21 @@ Keep the usual TD error small.
 1. Run the 8 tests.
 
    ```bash
+   # Run from the repository root.
    cd reinforcement_learning && pixi run --frozen python -m pytest -q offline_rl/tests
    ```
 
 2. Run all experiments on the cluster: 175 runs, 5 seeds.
 
    ```bash
-   cd repository root && sbatch slurms/offline_rl_lab.sh
+   # Run from the repository root.
+   tools/submit.sh slurms/offline_rl_lab.sh
    ```
 
 3. Or run them on a login node with 8 processes, about 3 minutes.
 
    ```bash
+   # Run from the repository root.
    cd reinforcement_learning && pixi run --frozen python -m offline_rl.experiments --workers 8
    ```
 
@@ -99,7 +114,7 @@ Keep the usual TD error small.
 ## Experiments and results
 
 Setup of the notebook (C12, C14): a 4 x 8 maze and smooth 8-D observations. MLP [20, 20], Adam 1e-3, gamma 0.95.
-Slurm job 26009077 ran all 175 runs in 25 s on node max-wn155 (2026-11-28). Mean ± standard deviation over 5 seeds.
+Slurm job 26009077 ran all 175 runs in 25 s on one CPU node (2026-11-28). Mean ± standard deviation over 5 seeds.
 
 ![Q errors and visitations](figures/01_gridworld_q_errors_and_visitation.png)
 
@@ -195,6 +210,6 @@ They recommend fitted Q-evaluation (FQE) for policy selection (S64). This lesson
 | Check | Command | Result on 2026-11-28 |
 |---|---|---|
 | Tests | `pixi run --frozen python -m pytest -q offline_rl/tests` | 8 passed in 24 s (login node), 13 s (Slurm) |
-| Experiments | `sbatch slurms/offline_rl_lab.sh` | Slurm 26009077: 175 runs in 25 s, max-wn155 |
+| Experiments | `tools/submit.sh slurms/offline_rl_lab.sh` | Slurm 26009077: 175 runs in 25 s on one CPU node |
 | Figures | `pixi run --frozen python -m offline_rl.experiments --figures-only` | 3 PNG files in `figures/` |
 | Not done | FQE policy selection (S64), continuous-action CQL, D4RL datasets | open |

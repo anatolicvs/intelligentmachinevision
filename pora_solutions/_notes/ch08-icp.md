@@ -46,6 +46,23 @@ flowchart LR
 | Key formula | $`q_i^* = \arg\min_{q \in Q} \lVert R p_i + t - q \rVert`$, the closest point of Equation 8.7. |
 | Chapter section | Section 8.2.2, Algorithm 3, "Step 1: Find correspondences". The text after the algorithm gives the cost: $`O(NM)`$ naive, $`O(N \log M)`$ with a KD-tree. |
 
+Step 1 pairs each moved source point with its closest target point. These pairs enter Equation 8.7.
+
+```math
+\textcolor{#168874}{q_i^*} = \arg\min_{q \in \textcolor{#168874}{Q}} \lVert \textcolor{#3078db}{R} \textcolor{#168874}{p_i} + \textcolor{#3078db}{t} - q \rVert
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#168874}{q_i^*} &\quad \textcolor{#168874}{\textbf{partner}\text{: closest target point of source point i}}
+\\ \textcolor{#168874}{Q} &\quad \textcolor{#168874}{\textbf{target cloud}\text{: the scan that stays fixed}}
+\\ \textcolor{#3078db}{R} &\quad \textcolor{#3078db}{\textbf{rotation}\text{: current guess of the source rotation}}
+\\ \textcolor{#168874}{p_i} &\quad \textcolor{#168874}{\textbf{source point}\text{: point i of the moving scan}}
+\\ \textcolor{#3078db}{t} &\quad \textcolor{#3078db}{\textbf{translation}\text{: current guess of the source shift}}
+\end{aligned}
+```
+
 `fit` builds the search tree on the cloud that you search in. `kneighbors` takes the points that ask.
 `kneighbors` does not use `radius`. Only `radius_neighbors` uses it. Thus each source point gets a partner, also a point with no true partner.
 
@@ -66,13 +83,41 @@ Common mistakes:
 | Key formula | Error of Equation 8.7 and the closed-form SVD step of Equations 8.8 and 8.9. See below. |
 | Chapter section | Section 8.2.2, Algorithm 3. |
 
+Equation 8.7 sums the squared distances of all pairs for one pose. ICP looks for the pose with the smallest sum.
+
 ```math
-E(R, t) = \sum_{i=1}^{N} \left\lVert R p_i + t - q_i^* \right\rVert^2 \qquad (8.7)
+E(R, t) = \sum_{i=1}^{\textcolor{#7d6cc4}{N}} \left\lVert \textcolor{#3078db}{R} \textcolor{#168874}{p_i} + \textcolor{#3078db}{t} - \textcolor{#168874}{q_i^*} \right\rVert^2 \qquad (8.7)
 ```
 
 ```math
-\bar{p} = \frac{1}{N} \sum_i p_i, \quad \bar{q} = \frac{1}{N} \sum_i q_i^*, \quad H = \sum_i (p_i - \bar{p})(q_i^* - \bar{q})^T = U \Sigma V^T, \quad R = V U^T, \quad t = \bar{q} - R \bar{p} \qquad (8.8, 8.9)
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{N} &\quad \textcolor{#7d6cc4}{\textbf{number of pairs}\text{: one pair per source point}}
+\\ \textcolor{#3078db}{R} &\quad \textcolor{#3078db}{\textbf{rotation}\text{: turns each source point}}
+\\ \textcolor{#168874}{p_i} &\quad \textcolor{#168874}{\textbf{source point}\text{: point i of the moving scan}}
+\\ \textcolor{#3078db}{t} &\quad \textcolor{#3078db}{\textbf{translation}\text{: shifts each source point}}
+\\ \textcolor{#168874}{q_i^*} &\quad \textcolor{#168874}{\textbf{partner}\text{: closest target point of the pair}}
+\end{aligned}
 ```
+
+For fixed pairs, Equations 8.8 and 8.9 give the best pose in closed form. They center both clouds and use one SVD.
+
+```math
+\textcolor{#168874}{\bar{p}} = \frac{1}{N} \sum_i p_i, \quad \textcolor{#168874}{\bar{q}} = \frac{1}{N} \sum_i q_i^*, \quad \textcolor{#168874}{H} = \sum_i (p_i - \bar{p})(q_i^* - \bar{q})^T = U \Sigma V^T, \quad \textcolor{#3078db}{R} = V U^T, \quad \textcolor{#3078db}{t} = \bar{q} - R \bar{p} \qquad (8.8, 8.9)
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#168874}{\bar{p}} &\quad \textcolor{#168874}{\textbf{source centroid}\text{: mean of the source points}}
+\\ \textcolor{#168874}{\bar{q}} &\quad \textcolor{#168874}{\textbf{target centroid}\text{: mean of the partner points}}
+\\ \textcolor{#168874}{H} &\quad \textcolor{#168874}{\textbf{cross-covariance}\text{: how the centered pairs line up}}
+\\ \textcolor{#3078db}{R} &\quad \textcolor{#3078db}{\textbf{rotation}\text{: best rotation for these pairs}}
+\\ \textcolor{#3078db}{t} &\quad \textcolor{#3078db}{\textbf{translation}\text{: moves the rotated source centroid to the target centroid}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/12_icp_procrustes.py`](../../interactive_math/robotics/12_icp_procrustes.py).
 
 | Step | Notebook text | Code |
 |---|---|---|
@@ -162,7 +207,7 @@ The check scripts are in `pora_solutions/_notes/_review/ch08-icp/`. Each script 
 Run them from the repository root, for example:
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch08-icp/check_icp.py
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch08-icp/check_ground_truth.py
 ```

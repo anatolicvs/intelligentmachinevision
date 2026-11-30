@@ -12,7 +12,11 @@ exclude = [
   "pora_work/**",
   "pora_solutions/**",
   "third_party/bispectrum-website/**",
+  "third_party/_web",
   "third_party/_web/**",
+  # Digests of the sources: private notes outside git. The bare names cover the local links.
+  "third_party/_digests",
+  "third_party/_digests/**",
   # Papers and slide decks: their authors keep the rights.
   "**/*.pdf",
   # Tooling for Claude Code and for this export.
@@ -30,6 +34,19 @@ exclude = [
   "mobile_robotics/sheet06_discrete_pf/figures/sheet06_pf_course.png",
   "mobile_robotics/sheet07_ekf/figures/sheet07_course_run.png",
   "mobile_robotics/sheet09_fastslam/figures/sheet09_runs.png",
+  # Third-party files without a license (NOTICE items 8 to 10).
+  "reinforcement_learning/offline_rl/offline_rl_tutorial.ipynb",
+  "hardware/rebot_b601_dm/images/**",
+  "integrations/rp1/figures/rp1_variants.png",
+  "integrations/rp1/figures/rp1_rerun_viewer.png",
+  "integrations/rp1/figures/rp1_*_mjcf.png",
+  "integrations/rp1/figures/rp1_*_urdf.png",
+  # The Blender API script raises a GPL question (assets/readme/CREDITS.md); the rendered image stays.
+  "tools/hero_render_blender.py",
+  # The image shows an internal folder name in the viewer panel.
+  "perception/object_map/figures/07_web_viewer_way_a_frame088.png",
+  # Session caches of marimo.
+  "**/__marimo__/**",
 ]
 # Exceptions to the exclusions above.
 include = [

@@ -50,8 +50,20 @@ The notebook has 6 blocks in 3 code cells.
 | Chapter section | Section 14.4.1, Example 14.4.2 "Nonlinear motion model (unicycle)". It is $`f`$ in Section 14.5. |
 | Common mistake | The code adds noise in this function. The simulation cell adds the noise itself. |
 
+The unicycle model moves the pose one time step forward. The filter uses it to predict the pose.
+
 ```math
-x_{t+1} = x_t + V_t\cos(\theta_t)\,\Delta t, \qquad y_{t+1} = y_t + V_t\sin(\theta_t)\,\Delta t, \qquad \theta_{t+1} = \theta_t + \omega_t\,\Delta t
+x_{t+1} = x_t + \textcolor{#3078db}{V_t}\cos(\textcolor{#3078db}{\theta_t})\,\textcolor{#7d6cc4}{\Delta t}, \qquad y_{t+1} = y_t + \textcolor{#3078db}{V_t}\sin(\textcolor{#3078db}{\theta_t})\,\textcolor{#7d6cc4}{\Delta t}, \qquad \theta_{t+1} = \theta_t + \textcolor{#3078db}{\omega_t}\,\textcolor{#7d6cc4}{\Delta t}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{V_t} &\quad \textcolor{#3078db}{\textbf{speed}\text{: forward speed command}}
+\\ \textcolor{#3078db}{\theta_t} &\quad \textcolor{#3078db}{\textbf{heading}\text{: sets the direction of the step}}
+\\ \textcolor{#7d6cc4}{\Delta t} &\quad \textcolor{#7d6cc4}{\textbf{time step}\text{: length of one step}}
+\\ \textcolor{#3078db}{\omega_t} &\quad \textcolor{#3078db}{\textbf{turn rate}\text{: commanded change of heading per second}}
+\end{aligned}
 ```
 
 ### Block 1: `robot_measurement` (Exercise 1.1)
@@ -64,8 +76,20 @@ x_{t+1} = x_t + V_t\cos(\theta_t)\,\Delta t, \qquad y_{t+1} = y_t + V_t\sin(\the
 | Chapter section | Section 14.5: $`\boldsymbol{z}_t^i = h(\boldsymbol{y}_t, j) + \boldsymbol{\delta}_t`$. The landmark comes from the SLAM state, not from a known map. |
 | Common mistake | The code rotates by $`+\theta`$. A landmark 3 m ahead then gives `(-3, 0)` at heading 90 degrees, not `(3, 0)`. |
 
+The measurement model gives the expected offset to landmark $`i`$. The filter compares it with the sensor values.
+
 ```math
-\boldsymbol{z}_t^i = \begin{bmatrix} \cos\theta_t & \sin\theta_t \\ -\sin\theta_t & \cos\theta_t \end{bmatrix} \left( \begin{bmatrix} m_{i,x} \\ m_{i,y} \end{bmatrix} - \begin{bmatrix} x_t \\ y_t \end{bmatrix} \right)
+\textcolor{#168874}{\boldsymbol{z}_t^i} = \textcolor{#7d6cc4}{\begin{bmatrix} \cos\theta_t & \sin\theta_t \\ -\sin\theta_t & \cos\theta_t \end{bmatrix}} \left( \textcolor{#3078db}{\begin{bmatrix} m_{i,x} \\ m_{i,y} \end{bmatrix}} - \textcolor{#3078db}{\begin{bmatrix} x_t \\ y_t \end{bmatrix}} \right)
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#168874}{\boldsymbol{z}_t^i} &\quad \textcolor{#168874}{\textbf{expected measurement}\text{: offset of landmark i, robot frame}}
+\\ \textcolor{#7d6cc4}{[\cos\theta_t\ \ \sin\theta_t;\ \ -\sin\theta_t\ \ \cos\theta_t]} &\quad \textcolor{#7d6cc4}{\textbf{rotation by }-\theta_t\text{: turns world axes into robot axes}}
+\\ \textcolor{#3078db}{[m_{i,x}\ \ m_{i,y}]^{\top}} &\quad \textcolor{#3078db}{\textbf{landmark position}\text{: part of the SLAM state}}
+\\ \textcolor{#3078db}{[x_t\ \ y_t]^{\top}} &\quad \textcolor{#3078db}{\textbf{robot position}\text{: first two numbers of the state}}
+\end{aligned}
 ```
 
 The book example of Section 14.5 (Example 14.5.1) measures range and bearing.
@@ -77,9 +101,25 @@ This exercise measures the offset vector. The filter structure is the same.
 |---|---|
 | What the exercise asks | Return the next SLAM state. |
 | Approach | Call `robot_dynamics` for the pose. Copy the 8 landmark numbers. Join the two parts. |
-| Key formula | $`g(\boldsymbol{y}_{t-1}, \boldsymbol{u}_t) = [f(\boldsymbol{x}_{t-1}, \boldsymbol{u}_t);\ m_1;\ \ldots;\ m_N]`$ |
+| Key formula | The SLAM motion model $`g`$. See below. |
 | Chapter section | Section 14.5: "each map feature is static, so its process model is the identity". |
 | Common mistake | The code gives all 11 numbers to `robot_dynamics`. The line `px, py, th = x` then fails. |
+
+The SLAM motion model moves the pose and copies the landmarks. The prediction step uses it.
+
+```math
+\textcolor{#7d6cc4}{g}(\boldsymbol{y}_{t-1}, \textcolor{#3078db}{\boldsymbol{u}_t}) = [\textcolor{#7d6cc4}{f}(\boldsymbol{x}_{t-1}, \boldsymbol{u}_t);\ \textcolor{#3078db}{m_1;\ \ldots;\ m_N}]
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{g} &\quad \textcolor{#7d6cc4}{\textbf{SLAM motion model}\text{: next value of all 11 numbers}}
+\\ \textcolor{#3078db}{\boldsymbol{u}_t} &\quad \textcolor{#3078db}{\textbf{command}\text{: speed and turn rate}}
+\\ \textcolor{#7d6cc4}{f} &\quad \textcolor{#7d6cc4}{\textbf{unicycle model}\text{: moves the pose, see Block 0}}
+\\ \textcolor{#3078db}{m_1;\ \ldots;\ m_N} &\quad \textcolor{#3078db}{\textbf{landmark positions}\text{: copied, because landmarks are static}}
+\end{aligned}
+```
 
 ### Block 3: `dynamics_jacobian` (Exercise 1.2)
 
@@ -91,9 +131,23 @@ This exercise measures the offset vector. The filter structure is the same.
 | Chapter section | Section 14.5. The book calls this matrix $`G_t`$. The notebook calls it `F`. |
 | Common mistake | A wrong sign of one entry. The run still looks plausible: state RMS error 0.276 against 0.204 at t = 15 s. A finite-difference check finds it. |
 
+The Jacobian `F` linearizes the motion model at the old mean. The prediction uses it to move the covariance.
+
 ```math
-F = \begin{bmatrix} 1 & 0 & -V\sin(\theta)\,\Delta t & 0 \\ 0 & 1 & \phantom{-}V\cos(\theta)\,\Delta t & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & I_8 \end{bmatrix}
+\textcolor{#7d6cc4}{F} = \begin{bmatrix} 1 & 0 & \textcolor{#7d6cc4}{-V\sin(\theta)\,\Delta t} & 0 \\ 0 & 1 & \phantom{-}\textcolor{#7d6cc4}{V\cos(\theta)\,\Delta t} & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & \textcolor{#7d6cc4}{I_8} \end{bmatrix}
 ```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{F} &\quad \textcolor{#7d6cc4}{\textbf{motion Jacobian}\text{: how the next state depends on the state}}
+\\ \textcolor{#7d6cc4}{-V\sin(\theta)\,\Delta t} &\quad \textcolor{#7d6cc4}{\textbf{heading effect on x}\text{: change of x per heading change}}
+\\ \textcolor{#7d6cc4}{V\cos(\theta)\,\Delta t} &\quad \textcolor{#7d6cc4}{\textbf{heading effect on y}\text{: change of y per heading change}}
+\\ \textcolor{#7d6cc4}{I_8} &\quad \textcolor{#7d6cc4}{\textbf{landmark block}\text{: static landmarks keep their values}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/foundations/03_derivatives_jacobians.py`](../../interactive_math/foundations/03_derivatives_jacobians.py).
 
 The docstring says "with respect to the SLAM state and robot input commands".
 The function returns one matrix of shape `(11, 11)`. Thus only the state derivative is necessary.
@@ -109,10 +163,22 @@ The process noise `Q` of the notebook is a fixed matrix. It does not use a comma
 | Chapter section | Section 14.5. Example 14.5.1 shows the same pattern: pose columns and the columns of feature $`j`$. |
 | Common mistake | See the table below. |
 
+The Jacobian `H` tells how each expected offset changes when one state number changes.
+
 With $`c = \cos\theta`$, $`s = \sin\theta`$ and the expected measurement $`(\hat{z}_x, \hat{z}_y)`$ of landmark $`j`$, the two rows of landmark $`j`$ are:
 
 ```math
-H^j = \Big[\ \underbrace{\begin{matrix} -c & -s \\ s & -c \end{matrix}}_{x,\ y}\ \ \underbrace{\begin{matrix} \hat{z}_y \\ -\hat{z}_x \end{matrix}}_{\theta}\ \ \cdots 0 \cdots\ \ \underbrace{\begin{matrix} c & s \\ -s & c \end{matrix}}_{m_{j,x},\ m_{j,y}}\ \ \cdots 0 \cdots\ \Big]
+\textcolor{#7d6cc4}{H^j} = \Big[\ \underbrace{\textcolor{#7d6cc4}{\begin{matrix} -c & -s \\ s & -c \end{matrix}}}_{x,\ y}\ \ \underbrace{\textcolor{#7d6cc4}{\begin{matrix} \hat{z}_y \\ -\hat{z}_x \end{matrix}}}_{\theta}\ \ \cdots 0 \cdots\ \ \underbrace{\textcolor{#7d6cc4}{\begin{matrix} c & s \\ -s & c \end{matrix}}}_{m_{j,x},\ m_{j,y}}\ \ \cdots 0 \cdots\ \Big]
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{H^j} &\quad \textcolor{#7d6cc4}{\textbf{measurement Jacobian}\text{: the two rows of landmark j}}
+\\ \textcolor{#7d6cc4}{[-c\ \ -s;\ \ s\ \ -c]} &\quad \textcolor{#7d6cc4}{\textbf{position columns}\text{: minus the rotation matrix}}
+\\ \textcolor{#7d6cc4}{[\hat{z}_y\ \ -\hat{z}_x]^{\top}} &\quad \textcolor{#7d6cc4}{\textbf{heading column}\text{: a turn rotates the offset}}
+\\ \textcolor{#7d6cc4}{[c\ \ s;\ \ -s\ \ c]} &\quad \textcolor{#7d6cc4}{\textbf{landmark columns}\text{: plus the rotation matrix}}
+\end{aligned}
 ```
 
 The three groups:
@@ -141,17 +207,58 @@ The docstring says "shape (8,3)". That text comes from the localization exercise
 | Chapter section | Section 14.5.1. |
 | Common mistake | See the table below. |
 
+The prediction moves the mean with the motion model. It moves the covariance with the Jacobian and adds process noise.
+
 ```math
-\bar{\boldsymbol{\mu}}_t = g(\boldsymbol{\mu}_{t-1}, \boldsymbol{u}_t), \qquad \bar{\Sigma}_t = G_t \Sigma_{t-1} G_t^{\top} + Q_t
+\textcolor{#3078db}{\bar{\boldsymbol{\mu}}_t} = \textcolor{#7d6cc4}{g}(\boldsymbol{\mu}_{t-1}, \boldsymbol{u}_t), \qquad \textcolor{#bd601c}{\bar{\Sigma}_t} = \textcolor{#7d6cc4}{G_t} \Sigma_{t-1} \textcolor{#7d6cc4}{G_t}^{\top} + \textcolor{#bd601c}{Q_t}
 ```
 
 ```math
-S_t = H_t \bar{\Sigma}_t H_t^{\top} + R_t, \qquad K_t = \bar{\Sigma}_t H_t^{\top} S_t^{-1}
+% legend
+\begin{aligned}
+\textcolor{#3078db}{\bar{\boldsymbol{\mu}}_t} &\quad \textcolor{#3078db}{\textbf{predicted mean}\text{: state estimate after the motion step}}
+\\ \textcolor{#7d6cc4}{g} &\quad \textcolor{#7d6cc4}{\textbf{SLAM motion model}\text{: moves the pose, keeps the landmarks}}
+\\ \textcolor{#bd601c}{\bar{\Sigma}_t} &\quad \textcolor{#bd601c}{\textbf{predicted covariance}\text{: uncertainty after the motion step}}
+\\ \textcolor{#7d6cc4}{G_t} &\quad \textcolor{#7d6cc4}{\textbf{motion Jacobian}\text{: the matrix F of the notebook}}
+\\ \textcolor{#bd601c}{Q_t} &\quad \textcolor{#bd601c}{\textbf{process noise}\text{: uncertainty that the motion adds}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/07_ekf_linearization.py`](../../interactive_math/robotics/07_ekf_linearization.py).
+
+The innovation covariance `S` tells how far the measurement can be from the expected one. The gain `K` weighs the measurement against the prediction.
+
+```math
+\textcolor{#bd601c}{S_t} = \textcolor{#7d6cc4}{H_t} \bar{\Sigma}_t \textcolor{#7d6cc4}{H_t}^{\top} + \textcolor{#bd601c}{R_t}, \qquad \textcolor{#c05192}{K_t} = \bar{\Sigma}_t \textcolor{#7d6cc4}{H_t}^{\top} \textcolor{#bd601c}{S_t}^{-1}
 ```
 
 ```math
-\boldsymbol{\mu}_t = \bar{\boldsymbol{\mu}}_t + K_t\,(\boldsymbol{z}_t - h(\bar{\boldsymbol{\mu}}_t)), \qquad \Sigma_t = (I - K_t H_t)\,\bar{\Sigma}_t
+% legend
+\begin{aligned}
+\textcolor{#bd601c}{S_t} &\quad \textcolor{#bd601c}{\textbf{innovation covariance}\text{: spread of measured minus expected offsets}}
+\\ \textcolor{#7d6cc4}{H_t} &\quad \textcolor{#7d6cc4}{\textbf{measurement Jacobian}\text{: rows of all four landmarks}}
+\\ \textcolor{#bd601c}{R_t} &\quad \textcolor{#bd601c}{\textbf{measurement noise}\text{: covariance of the sensor noise}}
+\\ \textcolor{#c05192}{K_t} &\quad \textcolor{#c05192}{\textbf{Kalman gain}\text{: how much the measurement corrects each number}}
+\end{aligned}
 ```
+
+The correction moves the mean by the gain times the innovation. It also makes the covariance smaller.
+
+```math
+\textcolor{#3078db}{\boldsymbol{\mu}_t} = \bar{\boldsymbol{\mu}}_t + \textcolor{#c05192}{K_t}\,(\textcolor{#bd601c}{\boldsymbol{z}_t - h(\bar{\boldsymbol{\mu}}_t)}), \qquad \textcolor{#bd601c}{\Sigma_t} = (I - \textcolor{#c05192}{K_t} H_t)\,\bar{\Sigma}_t
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{\boldsymbol{\mu}_t} &\quad \textcolor{#3078db}{\textbf{corrected mean}\text{: new estimate of all 11 numbers}}
+\\ \textcolor{#c05192}{K_t} &\quad \textcolor{#c05192}{\textbf{Kalman gain}\text{: how much the measurement corrects each number}}
+\\ \textcolor{#bd601c}{\boldsymbol{z}_t - h(\bar{\boldsymbol{\mu}}_t)} &\quad \textcolor{#bd601c}{\textbf{innovation}\text{: measured minus expected offsets}}
+\\ \textcolor{#bd601c}{\Sigma_t} &\quad \textcolor{#bd601c}{\textbf{corrected covariance}\text{: uncertainty after the correction}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/06_kalman_1d.py`](../../interactive_math/robotics/06_kalman_1d.py).
 
 Three decisions of the solution:
 
@@ -307,7 +414,7 @@ The default `run-one` sets the `Agg` backend and stores no pictures.
 This command stores the pictures in the executed copy:
 
 ```bash
-cd repository root
+# Run from the repository root.
 MPLBACKEND=module://matplotlib_inline.backend_inline .pixi/envs/pora/bin/python tools/pora_check.py --work pora_solutions run-one ch14/exercises/ekf_slam.ipynb --timeout 3000
 ```
 

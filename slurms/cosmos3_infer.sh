@@ -19,9 +19,11 @@
 #
 #   tools/submit.sh slurms/cosmos3_infer.sh
 #   tools/submit.sh --export=ALL,MODES="forward_dynamics" slurms/cosmos3_infer.sh        # one mode
-#   tools/submit.sh --export=ALL,CHECKPOINT=Cosmos3-Nano --constraint="$IMV_GPU_CONSTRAINT_80GB" slurms/cosmos3_infer.sh
+#   tools/submit.sh --export=ALL,CHECKPOINT=Cosmos3-Nano \
+#       --constraint="${IMV_GPU_CONSTRAINT_80GB:?set it in your site file}" slurms/cosmos3_infer.sh
 #
 # The last example selects the GPU class 80gb of your site file: run "source tools/env.sh" in your shell first.
+# When the variable is empty, the shell stops the command. An empty --constraint would allow a V100.
 # Never V100: torch 2.10.0+cu130 has no kernels for it, and the attention code needs compute capability 75
 # (third_party/cosmos-framework/cosmos_framework/model/attention/backends.py:133-135). Keep the GPU class default.
 # This script does not use pixi. It uses the environment of integrations/cosmos3/install_env.sh.

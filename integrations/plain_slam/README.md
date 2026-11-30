@@ -64,7 +64,7 @@ What we found (measured, details in the section Verification):
 
 ### Quick reference
 
-Run each command from the repository root.
+Run each command from the repository root. Run `source tools/env.sh` first: it sets `IMV_DATA`.
 `ROS` means `pixi run --frozen -e ros`.
 
 | Stage | Idea | Source | Test | Our code |
@@ -237,6 +237,7 @@ Each block sets its own variables. Run from the repository root.
 1. Build the nodes.
 
 ```bash
+source tools/env.sh
 pixi run --frozen -e ros bash integrations/plain_slam/build_ws.sh
 ```
 

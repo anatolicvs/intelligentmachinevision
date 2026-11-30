@@ -12,6 +12,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_research_papers_and_digests_present() -> None:
+    # The papers and the digests are private material. A copy of the repository without them skips this test.
+    if not any((REPO_ROOT / "research").glob("*.pdf")) or not (REPO_ROOT / "third_party" / "_digests").is_dir():
+        pytest.skip("needs the private papers (research/*.pdf) and the private digests (third_party/_digests/)")
     expected_pdfs = [
         "metrictrail_2611.07555.pdf",
         "vipe_2508.10934.pdf",

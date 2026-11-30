@@ -27,7 +27,7 @@ def gaussian_pdf(x, mu, var):
 
 @app.function
 def beacon_range(x, b):
-    """Range y = f(x) = sqrt(x^2 + b^2) from position x on a corridor to a beacon b meters beside x = 0."""
+    """Range z = f(x) = sqrt(x^2 + b^2) from position x on a corridor to a beacon b meters beside x = 0."""
     x = np.asarray(x, dtype=float)
     return np.sqrt(x * x + b * b)
 
@@ -46,25 +46,36 @@ def beacon_curvature(x, b):
 
 @app.function
 def second_order_gap(mu, sigma, b):
-    """The term that the tangent drops: f''(mu) sigma^2 / 2. Second-order Taylor: E[f(x)] ~ f(mu) + f''(mu) sigma^2 / 2."""
+    """The term that the tangent drops: f''(mu) sigma^2 / 2.
+
+    Second-order Taylor: E[f(x)] ≈ f(mu) + f''(mu) sigma^2 / 2. This is the bias term of the second-order filter
+    (Gelb, Applied Optimal Estimation, 1974, chapter 6). It holds only for sigma well below f(mu) = sqrt(mu^2 + b^2).
+    """
     return 0.5 * beacon_curvature(mu, b) * sigma * sigma
 
 
 @app.function
 def ekf_range(mu, sigma, b):
-    """EKF moments of y = f(x) for x ~ N(mu, sigma^2): mean f(mu) and standard deviation |f'(mu)| sigma."""
+    """EKF moments of the range z = f(x) for x ~ N(mu, sigma^2): mean f(mu) and standard deviation |f'(mu)| sigma."""
     return float(beacon_range(mu, b)), abs(beacon_slope(mu, b)) * sigma
 
 
 @app.function
-def ekf_gain_1d(var, h, r):
-    """Kalman gain of one scalar reading: K = var h / (h^2 var + r) (deck 11-ekf p18, line 4; sheet 07 kalman_correct)."""
-    return var * h / (h * h * var + r)
+def ekf_mass_below(mu, sigma, b):
+    """Probability that the EKF Gaussian of the range gives a value below b. No position gives such a range.
+
+    Normal CDF: P = (1 + erf((b - f(mu)) / (sqrt(2) std))) / 2 with std = |f'(mu)| sigma.
+    At mu = 0 the std is 0: the EKF puts all its mass at f(0) = b, so P = 0.
+    """
+    mean, std = ekf_range(mu, sigma, b)
+    if std == 0.0:
+        return 0.0
+    return 0.5 * (1.0 + math.erf((b - mean) / (std * math.sqrt(2.0))))
 
 
 @app.function
 def range_moments(mu, sigma, b, n=4001):
-    """Exact mean and standard deviation of y = f(x) for x ~ N(mu, sigma^2): trapezoid rule on mu +- 8 sigma."""
+    """Exact mean and standard deviation of z = f(x) for x ~ N(mu, sigma^2): trapezoid rule on mu +- 8 sigma."""
     t = np.linspace(-8.0, 8.0, n)
     w = gaussian_pdf(t, 0.0, 1.0)
     y = beacon_range(mu + sigma * t, b)
@@ -97,7 +108,7 @@ def drive_jacobian(mu, d):
 
 @app.function
 def ekf_drive(mu, cov, d):
-    """EKF prediction without motion noise: mu_y = g(mu) and Sigma_y = G Sigma G^T."""
+    """EKF prediction without motion noise (Q_t = 0): mu' ≈ g(mu) and Sigma' ≈ G Sigma G^T."""
     G = drive_jacobian(mu, d)
     return drive(mu, d), G @ np.asarray(cov, dtype=float) @ G.T
 
@@ -107,7 +118,8 @@ def drive_moments(mu, cov, d):
     """Exact mean and covariance of g(x) for x ~ N(mu, cov) when the heading is independent of the position.
 
     For theta ~ N(m, s^2): E[cos theta] = exp(-s^2/2) cos m and E[cos^2 theta] = (1 + exp(-2 s^2) cos 2m) / 2
-    (characteristic function). Stein's lemma E[(theta - m) h(theta)] = s^2 E[h'(theta)] gives the heading column.
+    (characteristic function). Stein's lemma E[(theta - m) h(theta)] = s^2 E[h'(theta)] gives the heading column
+    (Stein, Estimation of the mean of a multivariate normal distribution, Ann. Statist. 9(6), 1981, Lemma 1).
     """
     cov = np.asarray(cov, dtype=float)
     if np.any(np.abs(cov[:2, 2]) > 0.0):
@@ -144,9 +156,12 @@ def sample_moments(points):
 
 @app.function
 def mean_nees(m, P, mu, cov):
-    """Mean NEES of an estimate N(m, P) when the truth has mean mu and covariance cov.
+    """Mean NEES of an estimate N(m, P) when the truth p has mean mu and covariance cov.
 
-    E[(y - m)^T P^-1 (y - m)] = tr(P^-1 cov) + (mu - m)^T P^-1 (mu - m). It equals the dimension k for m = mu, P = cov.
+    E[(p - m)^T P^-1 (p - m)] = tr(P^-1 cov) + (mu - m)^T P^-1 (mu - m): the mean of a quadratic form
+    (Petersen and Pedersen, The Matrix Cookbook, 2012, eq. 380). It needs only the first two moments of p.
+    It equals the dimension k for m = mu, P = cov. NEES: Bar-Shalom, Li and Kirubarajan, Estimation with
+    Applications to Tracking and Navigation, 2001, section 5.4.
     """
     P = np.asarray(P, dtype=float)
     e = np.asarray(mu, dtype=float) - np.asarray(m, dtype=float)
@@ -157,7 +172,8 @@ def mean_nees(m, P, mu, cov):
 def ellipse_points(center, cov, p=0.95, k=73):
     """k points of the ellipse that holds probability p of N(center, cov) in 2D.
 
-    On the ellipse (z - c)^T cov^-1 (z - c) = -2 ln(1 - p): the p-quantile of chi-square with 2 degrees of freedom.
+    On the ellipse (z - c)^T cov^-1 (z - c) = -2 ln(1 - p): the p-quantile of chi-square with 2 degrees of freedom,
+    whose CDF is 1 - exp(-q/2) (NIST/SEMATECH e-Handbook of Statistical Methods, sections 1.3.6.6.6 and 1.3.6.7.4).
     """
     vals, vecs = np.linalg.eigh(np.asarray(cov, dtype=float))
     radius = np.sqrt(-2.0 * math.log(1.0 - p) * np.clip(vals, 0.0, None))
@@ -208,7 +224,10 @@ def ut_gap_curve(mu, cov, d, lams):
 
 @app.function
 def mc_mean_error(cov, n):
-    """Root mean square distance between the mean of n independent samples and the true mean: sqrt(tr(cov) / n)."""
+    """Root mean square distance between the mean of n independent samples and the true mean: sqrt(tr(cov) / n).
+
+    The variance of a sample mean is the variance over n (Owen, Monte Carlo theory, methods and examples, 2013, chapter 2).
+    """
     return math.sqrt(float(np.trace(np.asarray(cov, dtype=float))) / n)
 
 
@@ -219,19 +238,33 @@ def samples_for_error(cov, error):
 
 
 @app.function
+def tex_number(x):
+    """x with three significant digits, as LaTeX for the live text: 0.0862, 11.2 or 1.07 \\times 10^{-13}."""
+    if x == 0.0:
+        return "0"
+    mantissa, exponent = f"{x:.2e}".split("e")
+    exponent = int(exponent)
+    if -3 <= exponent <= 3:
+        return f"{x:.{max(0, 2 - exponent)}f}"
+    return rf"{mantissa} \times 10^{{{exponent}}}"
+
+
+@app.function
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("How does the EKF push a Gaussian through a nonlinear function f?",
-         "It replaces f by its tangent at the mean: f(x) ~ f(mu) + G (x - mu). So mu_y ~ f(mu) and Sigma_y ~ G Sigma G^T."),
+         "It replaces f by its tangent at the mean: f(x) ≈ f(mu) + G (x - mu). So E[f(x)] ≈ f(mu) and Cov[f(x)] ≈ G Sigma G^T."),
         ("Why does the EKF mean miss the true mean, and by about how much in 1D?",
-         "It drops the curvature. E[f(x)] ~ f(mu) + f''(mu) sigma^2 / 2, so the gap grows like sigma^2."),
+         "It drops the curvature. E[f(x)] ≈ f(mu) + f''(mu) sigma^2 / 2 while sigma is small against the bend of f. "
+         "Then the gap grows like sigma^2."),
         ("A robot with a large heading spread drives straight ahead. Where is the true mean of its position?",
          "Behind the EKF mean, inside the bend. The EKF mean g(mu) lies on the circle of radius d around the start."),
         ("Which points does the unscented transform use in n dimensions, with which weights?",
          "2n + 1 sigma points: mu and mu +- the columns of sqrt((n + lambda) Sigma). Weights lambda/(n + lambda) and 1/(2(n + lambda))."),
         ("Why is n + lambda = 3 a good choice for a Gaussian?",
-         "Along each axis the sigma points then match the fourth moment 3 sigma^4 of a Gaussian. For the drive the error of the mean then starts at sigma^6."),
+         "Along each axis the sigma points then match the fourth moment 3 sigma^4 of a Gaussian. For the drive the error of the mean then starts at sigma^6. "
+         "A large heading spread moves the best lambda a little below 0."),
         ("How fast does Monte Carlo converge, and why is it still the reference?",
          "Its error shrinks like 1/sqrt(N). It needs no Jacobian and no Gaussian shape, so many samples give the truth."),
     ]
@@ -253,11 +286,13 @@ def test_range_moments_match_the_second_moment_and_monte_carlo():
     for mu, sigma, b in [(0.6, 0.5, 0.5), (0.0, 1.2, 0.1), (-2.0, 0.3, 2.0)]:
         mean, std = range_moments(mu, sigma, b)
         assert abs(std ** 2 + mean ** 2 - (mu ** 2 + sigma ** 2 + b ** 2)) < 1e-9
-    # Monte Carlo mean of 200,000 ranges against the grid. The tolerance is 6 standard errors std / sqrt(n),
-    # so a correct grid fails with a probability of about 2e-9.
+    # Monte Carlo mean and std of 200,000 ranges against the grid. The mean has the standard error std / sqrt(n) = 7.3e-4.
+    # The sample std has the standard error sqrt((m4 - std^4) / (4 std^2 n)) = 6.1e-4, with the fourth central moment m4.
+    # The tolerances are 6 and 6.5 standard errors, so a correct grid fails with a probability of about 2e-9.
     mean, std = range_moments(0.6, 0.5, 0.5)
     ys = sample_ranges(0.6, 0.5, 0.5, 200_000, seed=5)
     assert abs(float(ys.mean()) - mean) < 6.0 * std / math.sqrt(ys.size)
+    assert abs(float(ys.std(ddof=1)) - std) < 0.004
 
 
 @app.function
@@ -270,11 +305,40 @@ def test_mean_gap_is_half_the_curvature_times_the_variance():
 
 
 @app.function
-def test_ekf_gain_matches_the_information_form():
-    # Information form: 1/P = 1/var + h^2/r and K = P h / r. A second route to the same gain; h = 0 gives K = 0.
-    for var, h, r in [(2.0, 0.7, 0.5), (0.25, 0.0, 0.5), (9.0, -1.3, 0.01)]:
-        p = 1.0 / (1.0 / var + h * h / r)
-        assert abs(ekf_gain_1d(var, h, r) - p * h / r) < 1e-12
+def test_the_next_term_needs_a_spread_below_the_range():
+    # Fourth order: E[f(x)] - f(mu) = f'' sigma^2 / 2 + f'''' sigma^4 / 8 + O(sigma^6), because E[(x - mu)^4] = 3 sigma^4.
+    # For the range f''''(x) = -3 b^2 (b^2 - 4 x^2) / f(x)^7. So the next term is -3/4 (b^2 - 4 mu^2) sigma^2 / f(mu)^4
+    # times the curvature term, and at most 3 sigma^2 / f(mu)^2 times it. The grid integral checks the factor to 1 %.
+    sigma = 0.02
+    for mu, b in [(0.7, 1.0), (0.0, 0.5), (2.0, 0.5), (-0.3, 0.2)]:
+        gap = range_moments(mu, sigma, b)[0] - ekf_range(mu, sigma, b)[0]
+        scale = float(beacon_range(mu, b))
+        factor = -0.75 * (b * b - 4.0 * mu * mu) * sigma ** 2 / scale ** 4
+        assert abs((gap / second_order_gap(mu, sigma, b) - 1.0) / factor - 1.0) < 0.01
+        assert abs(factor) <= 3.0 * sigma ** 2 / scale ** 2
+
+
+@app.function
+def test_beside_the_beacon_the_gap_lies_within_b_below_sigma_sqrt_2_over_pi():
+    # At mu = 0: |x| <= f(x) = sqrt(x^2 + b^2) <= |x| + b, and E|x| = sigma sqrt(2 / pi) (half-normal mean).
+    # So the gap E[f(x)] - b lies between sigma sqrt(2 / pi) - b and sigma sqrt(2 / pi). For b << sigma it comes close
+    # to the upper bound, so it cannot follow sigma^2 / (2 b) as b shrinks. The grid integral is the independent side.
+    for sigma in (0.05, 0.5, 1.5):
+        bound = sigma * math.sqrt(2.0 / math.pi)
+        for b in (0.1 * sigma, 0.1, 0.3, 1.0, 3.0):
+            assert max(0.0, bound - b) < range_moments(0.0, sigma, b)[0] - b < bound
+        tiny = 0.002 * sigma
+        assert 0.99 * bound < range_moments(0.0, sigma, tiny)[0] - tiny < bound
+
+
+@app.function
+def test_ekf_mass_below_b_matches_a_grid_integral():
+    # The erf form against a trapezoid integral of the EKF density up to b. At mu = 0 the EKF std is 0: no mass below b.
+    for mu, sigma, b in [(0.6, 0.5, 0.5), (3.0, 1.5, 0.1), (-1.2, 0.8, 1.0)]:
+        mean, std = ekf_range(mu, sigma, b)
+        x = np.linspace(mean - 12.0 * std, b, 200_001)
+        assert abs(ekf_mass_below(mu, sigma, b) - float(np.trapezoid(gaussian_pdf(x, mean, std * std), x))) < 1e-8
+    assert ekf_mass_below(0.0, 0.5, 0.5) == 0.0
 
 
 @app.function
@@ -336,7 +400,8 @@ def test_ekf_drive_is_the_tangent_model_and_exact_for_small_noise():
     numeric = np.column_stack([(drive(mu + h * e, d) - drive(mu - h * e, d)) / (2.0 * h) for e in np.eye(3)])
     mean, out = ekf_drive(mu, cov, d)
     assert np.allclose(mean, drive(mu, d)) and np.allclose(out, numeric @ cov @ numeric.T, atol=1e-8)
-    # With a heading spread of 0.01 rad the EKF moments agree with the exact ones to 1e-4 (relative).
+    # With a heading spread s = 0.01 rad the EKF moments agree with the exact ones: the means to 7e-5 (absolute) and
+    # the covariance entries to 1.5 s^2 = 1.5e-4 (relative, the x'-y' entry). The tolerances are 1e-4 and 1e-3.
     small = np.diag([0.04, 0.09, 1e-4])
     exact_mean, exact_cov = drive_moments(mu, small, d)
     ekf_mean, ekf_cov = ekf_drive(mu, small, d)
@@ -345,16 +410,20 @@ def test_ekf_drive_is_the_tangent_model_and_exact_for_small_noise():
 
 @app.function
 def test_mean_nees_formula_matches_monte_carlo():
-    # Monte Carlo average of (y - m)^T P^-1 (y - m) over 400,000 moved samples against the formula with the exact
-    # moments. The per-sample NEES has a standard deviation below 12 here, so the standard error is below 0.02.
-    # The tolerance 0.15 is more than 7 standard errors: a correct formula fails with a probability below 1e-12.
+    # Monte Carlo average of (p' - m)^T P^-1 (p' - m) over 400,000 moved positions p' against the formula with the
+    # exact moments. Three estimates (m, P): the EKF, the exact moments (they score 2), and a biased estimate with twice
+    # the exact covariance. The per-sample NEES has a standard deviation below 7, 3 and 2, so the standard errors are
+    # below 0.011, 0.0048 and 0.0032. Each tolerance is more than 6 of them: a false failure has a probability below 1e-9.
     mu, cov, d = np.zeros(3), np.diag([0.01, 0.01, 0.16]), 1.0
-    m, P = ekf_drive(mu, cov, d)
     exact_mean, exact_cov = drive_moments(mu, cov, d)
-    y = sample_drive(mu, cov, d, 400_000, seed=4)[:, :2] - m[:2]
-    nees = np.einsum("ij,ij->i", y @ np.linalg.inv(P[:2, :2]), y)
-    assert abs(float(nees.mean()) - mean_nees(m[:2], P[:2, :2], exact_mean[:2], exact_cov[:2, :2])) < 0.15
-    assert abs(mean_nees(exact_mean[:2], exact_cov[:2, :2], exact_mean[:2], exact_cov[:2, :2]) - 2.0) < 1e-12
+    ekf_mean, ekf_cov = ekf_drive(mu, cov, d)
+    points = sample_drive(mu, cov, d, 400_000, seed=4)[:, :2]
+    estimates = [(ekf_mean[:2], ekf_cov[:2, :2], 0.15), (exact_mean[:2], exact_cov[:2, :2], 0.03),
+                 (exact_mean[:2] + np.array([0.05, -0.1]), 2.0 * exact_cov[:2, :2], 0.02)]
+    for m, P, tol in estimates:
+        e = points - m
+        nees = np.einsum("ij,ij->i", e @ np.linalg.inv(P), e)
+        assert abs(float(nees.mean()) - mean_nees(m, P, exact_mean[:2], exact_cov[:2, :2])) < tol
 
 
 @app.function
@@ -424,11 +493,50 @@ def test_unscented_mean_error_is_sixth_order_and_the_ekf_error_second_order():
 
 
 @app.function
+def test_unscented_mean_error_is_fourth_order_unless_n_plus_lambda_is_3():
+    # k = n + lambda != 3: the UT gap of the drive is d |k - 3| sigma^4 / 24 + O(sigma^6). At sigma = 0.1 the sigma^6 term
+    # changes it by (15 - k^2) sigma^2 / (30 (k - 3)), at most 0.6 % for these lambdas; the tolerance is 1 %.
+    # Halving sigma divides the gap by about 2^4 = 16, not by 64 as at k = 3.
+    d, mu = 1.0, np.zeros(3)
+
+    def gap(s, lam):
+        return float(ut_gap_curve(mu, np.diag([0.0025, 0.0025, s * s]), d, [lam])[0])
+
+    for lam in (-1.5, -0.5, 2.0, 7.0):
+        assert abs(gap(0.1, lam) / (d * abs(lam) * 0.1 ** 4 / 24.0) - 1.0) < 0.01
+        assert 15.5 < gap(0.2, lam) / gap(0.1, lam) < 16.5
+
+
+@app.function
 def test_ut_gap_curve_is_smallest_at_n_plus_lambda_3():
     # For a small heading spread the fourth-order term dominates. It vanishes at n + lambda = 3, so at lambda = 0.
     lams = np.linspace(-2.0, 10.0, 121)
     gaps = ut_gap_curve(np.zeros(3), np.diag([0.0025, 0.0025, 0.01]), 1.0, lams)
     assert abs(float(lams[int(np.argmin(gaps))])) < 0.05
+
+
+@app.function
+def test_best_lambda_moves_below_0_for_a_large_heading_spread():
+    # UT mean error of the drive, k = n + lambda: d ((k - 3) s^4 / 24 + (15 - k^2) s^6 / 720 + ...). Its zero is
+    # lambda* = -s^2 / 5 + 0.0064 s^4 + O(s^6). Bisection on the UT mean against the closed form finds the true zero.
+    d, lams = 1.0, np.linspace(-2.0, 10.0, 121)
+    for s in (0.3, 0.6, 1.2):
+        cov = np.diag([0.0025, 0.0025, s * s])
+        exact = float(drive_moments(np.zeros(3), cov, d)[0][0])
+
+        def error(lam):
+            return float(unscented_drive(np.zeros(3), cov, d, lam)[0][0]) - exact
+
+        lo, hi = -1.0, 0.5
+        assert error(lo) < 0.0 < error(hi)
+        for _ in range(60):
+            mid = 0.5 * (lo + hi)
+            lo, hi = (mid, hi) if error(mid) < 0.0 else (lo, mid)
+        zero = 0.5 * (lo + hi)
+        assert abs(zero + s * s / 5.0) < 0.01 * s ** 4
+        # The gap curve of the notebook is smallest at the grid point next to the zero.
+        best = float(lams[int(np.argmin(ut_gap_curve(np.zeros(3), cov, d, lams)))])
+        assert abs(best - zero) <= 0.05
 
 
 @app.function
@@ -440,7 +548,9 @@ def test_monte_carlo_mean_error_is_the_standard_error():
     means = sample_drive(mu, cov, d, n * runs, seed=6)[:, :2].reshape(runs, n, 2).mean(axis=1)
     rms = math.sqrt(float(np.mean(np.sum((means - exact_mean[:2]) ** 2, axis=1))))
     assert abs(rms / mc_mean_error(exact_cov[:2, :2], n) - 1.0) < 0.15
-    # samples_for_error inverts mc_mean_error: n samples reach the error, n - 1 samples do not.
+    # The error that the runs show needs about n samples by samples_for_error (the measured rms is within 15 %).
+    assert 0.7 * n < samples_for_error(exact_cov[:2, :2], rms) < 1.4 * n
+    # samples_for_error rounds up: n samples reach the error, n - 1 samples do not.
     for error in (0.1, 0.0102, 3.6e-4):
         k = samples_for_error(exact_cov[:2, :2], error)
         assert mc_mean_error(exact_cov[:2, :2], k) <= error < mc_mean_error(exact_cov[:2, :2], k - 1)
@@ -467,8 +577,8 @@ def _(mo):
     # EKF linearization against Monte Carlo and the unscented transform
 
     A robot keeps its belief as one Gaussian, but its motion and its range sensor are nonlinear.
-    The EKF pushes the belief through the tangent at the mean. Monte Carlo pushes thousands of random samples.
-    The unscented transform pushes a few chosen points. This notebook puts the three side by side.
+    The EKF pushes the belief through the tangent at the mean.
+    Monte Carlo pushes random samples through the true function, and the unscented transform pushes a few chosen points.
 
     | Where this idea lives in the repository | File |
     |---|---|
@@ -478,6 +588,7 @@ def _(mo):
     | EKF against UKF, `compute_sigma_points` | [`pora_solutions/ch12/ekf_ukf_range_bearing.ipynb`](../../pora_solutions/ch12/ekf_ukf_range_bearing.ipynb) |
 
     Notation: $f$ and $g$ are nonlinear functions. $G$ is their Jacobian at the mean, and $n$ is the size of the state.
+    A prime on a pose value, such as $x'$ or $\mu'$, marks the value after the drive.
     """)
     return
 
@@ -488,9 +599,10 @@ def _(mo):
     ## 1. One reading: the tangent at the mean
 
     A robot drives along a corridor. A beacon stands $b$ meters beside the corridor, at $x = 0$.
-    The robot believes its position is $x \sim \mathcal{N}(\mu, \sigma^2)$. Its sensor reads the range $y = f(x) = \sqrt{x^2 + b^2}$.
+    The robot believes its position is $x \sim \mathcal{N}(\mu, \sigma^2)$. Its sensor reads the range $z = f(x) = \sqrt{x^2 + b^2}$.
     The EKF replaces $f$ by its tangent at $\mu$: $f(x) \approx f(\mu) + f'(\mu)\,(x - \mu)$.
-    A line maps a Gaussian to a Gaussian, so $\mu_y \approx f(\mu)$ and $\sigma_y \approx |f'(\mu)|\,\sigma$.
+    A line maps a Gaussian to a Gaussian.
+    So the mean of $z$ is $\mu_z \approx f(\mu)$, and its variance is $\sigma_z^2 \approx f'(\mu)^2\,\sigma^2$.
     Sheet 07 writes these as $\hat z = h(\bar\mu)$ and $H\bar\Sigma H^\top$ (deck `11-ekf` p9 and p18).
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -506,7 +618,7 @@ def _(MODEL, STATE, TangleLatex, UNCERTAINTY, mo):
                 r"\begin{aligned}"
                 r"x &\sim \mathcal{N}\big(\note{m}{\tangle{mu}},\ \note{s}{\tangle{sig}}^2\big),"
                 r"\quad f(x) = \sqrt{x^2 + \note{bb}{\tangle{b}}^2} \\"
-                r"\mu_y &\approx f(\mu), \quad \sigma_y \approx |f'(\mu)|\,\sigma"
+                r"\mu_z &\approx f(\mu), \quad \sigma_z^2 \approx f'(\mu)^2\,\sigma^2"
                 r"\end{aligned}"
             ),
             parameters={
@@ -532,6 +644,9 @@ def _(ObservablePlot, mo, reading):
     ekf_mean_1, ekf_std_1 = ekf_range(_mu, _sig, _b)
     true_mean_1, true_std_1 = range_moments(_mu, _sig, _b)
     curvature_term_1 = second_order_gap(_mu, _sig, _b)
+    # sigma / f(mu): the curvature term is reliable only when this ratio is well below 1 (first derivation).
+    spread_to_range_1 = _sig / ekf_mean_1
+    _mass_below = ekf_mass_below(_mu, _sig, _b)
     n_samples_1 = 20_000
     _ys = sample_ranges(_mu, _sig, _b, n_samples_1, seed=1)
 
@@ -551,7 +666,7 @@ def _(ObservablePlot, mo, reading):
             x: { domain: [xlo, xhi], label: "robot position x [m]" },
             y: { domain: [0, ytop], label: "range f(x) [m]", grid: true },
             marks: [
-                Plot.rect(band, { x1: "lo", x2: "hi", y1: "y1", y2: "y2", fill: "#b45b1b", fillOpacity: 0.13, clip: true }),
+                Plot.rect(band, { x1: "lo", x2: "hi", y1: "y1", y2: "y2", fill: "#b45b1b", fillOpacity: 0.25, clip: true }),
                 Plot.ruleY([b], { stroke: "#6f5cbd", strokeDasharray: "2,3" }),
                 Plot.line(curve, { x: "x", y: "y", stroke: "#222222", strokeWidth: 2 }),
                 Plot.line(before, { x: "x", y: "y", stroke: "#888888", strokeDasharray: "4,4", clip: true }),
@@ -577,9 +692,18 @@ def _(ObservablePlot, mo, reading):
     )
 
     # Right: the histogram of the Monte Carlo ranges, the exact mean +- 2 std and the EKF mean +- 2 std.
-    _lo = _b - 0.02 * (1.0 + _b)
+    # When the samples reach the shortest range b, the view starts below b: a gray band holds the impossible ranges.
+    # The band shows the EKF tail down to 2.5 std, with a width of 6 % to 20 % of the samples' span.
+    # Far from the beacon the view starts at the lowest samples, and b is out of view.
     _hi = max(float(np.quantile(_ys, 0.995)), ekf_mean_1 + 3.0 * ekf_std_1, true_mean_1 + 3.0 * true_std_1)
-    _counts, _edges = np.histogram(_ys, bins=48, range=(_lo, _hi))
+    _qlo = float(np.quantile(_ys, 0.005))
+    _near = _qlo - _b < 0.25 * (_hi - _qlo)
+    if _near:
+        _tail = _b - (ekf_mean_1 - 2.5 * ekf_std_1)
+        _lo = _b - max(0.06 * (_hi - _b), min(0.2 * (_hi - _b), _tail))
+    else:
+        _lo = min(_qlo, ekf_mean_1 - 2.5 * ekf_std_1) - 0.05 * (_hi - _qlo)
+    _counts, _edges = np.histogram(_ys, bins=48, range=(_b if _near else _lo, _hi))
     _dens = _counts / (n_samples_1 * (_edges[1] - _edges[0]))
     _hmax = float(_dens.max())
     _bins = [{"x0": float(a), "x1": float(c), "density": float(h)} for a, c, h in zip(_edges[:-1], _edges[1:], _dens)]
@@ -597,14 +721,15 @@ def _(ObservablePlot, mo, reading):
         """
         Plot.plot({
             width, height, marginLeft: 44, marginRight: 12,
-            x: { domain: xdom, label: "range y [m]" },
+            x: { domain: xdom, label: "range z [m]" },
             y: { domain: [0, ytop], label: "density", grid: true },
             marks: [
+                Plot.rect(impossible, { x1: "lo", x2: "hi", y1: "y1", y2: "y2", fill: "#888888", fillOpacity: 0.2, clip: true }),
                 Plot.ruleY([0]),
                 Plot.rectY(bins, { x1: "x0", x2: "x1", y: "density", fill: "#147a68", fillOpacity: 0.4 }),
                 Plot.line(ekf, { x: "x", y: "y", stroke: "#246bce", strokeWidth: 2, clip: true }),
-                Plot.ruleY(bars, { y: "y", x1: "lo", x2: "hi", stroke: "c", strokeWidth: 3 }),
-                Plot.dot(bars, { x: "m", y: "y", fill: "c", r: 4.5 }),
+                Plot.ruleY(bars, { y: "y", x1: "lo", x2: "hi", stroke: "c", strokeWidth: 3, clip: true }),
+                Plot.dot(bars, { x: "m", y: "y", fill: "c", r: 4.5, clip: true }),
                 Plot.text(bars, { x: "hi", y: "y", text: "label", fill: "c", dx: 6, textAnchor: "start", fontSize: 12 }),
             ],
             color: { type: "identity" },
@@ -614,33 +739,40 @@ def _(ObservablePlot, mo, reading):
             "bins": _bins,
             "ekf": _ekf_line,
             "bars": _bars,
+            "impossible": [{"lo": _lo, "hi": _b, "y1": 0.0, "y2": 1.4 * _hmax}] if _near else [],
             "xdom": [_lo, _lo + 1.18 * (_hi - _lo)],
             "ytop": 1.4 * _hmax,
         },
         width=450,
         height=300,
     )
+    if ekf_std_1 == 0.0:
+        _impossible = "The EKF puts all its mass at the shortest range $b$."
+    else:
+        _impossible = (f"No position gives a range below $b$. The EKF Gaussian puts {100.0 * _mass_below:.1f} % of its mass there"
+                       + (" (gray band)." if _near else "."))
     mo.vstack(
         [
             reading,
             mo.hstack([curve_plot, histogram_plot], justify="start", gap=1),
             mo.md(
                 rf"""
-                Left: the range $f(x)$ (black), its tangent at $\mu$ (blue) and the belief $\mu \pm 2\sigma$ (orange band).
+                Left: the range $f(x)$ (black), its tangent at $\mu$ (blue) and the belief $\mu \pm 2\sigma$ (light orange band).
                 The purple dotted line is the shortest range $b$. The dashed gray line is the tangent before your last drag.
                 The blue dot is the EKF prediction $f(\mu) = {ekf_mean_1:.3f}$ m. The black dot is the true mean ${true_mean_1:.3f}$ m.
-                Right: {n_samples_1:,} Monte Carlo ranges (teal), the true mean $\pm 2$ std (black) and the EKF mean $\pm 2$ std (blue).
-                The blue curve is the Gaussian that the EKF believes in.
+                Right: {n_samples_1:,} Monte Carlo ranges $z$ (teal), the true mean $\pm 2$ std (black) and the EKF mean $\pm 2$ std (blue).
+                The blue curve is the Gaussian that the EKF believes in. {_impossible}
                 """
             ),
         ],
         gap=0.6,
     )
-    return curvature_term_1, ekf_mean_1, ekf_std_1, true_mean_1, true_std_1
+    return curvature_term_1, ekf_mean_1, ekf_std_1, spread_to_range_1, true_mean_1, true_std_1
 
 
 @app.cell(hide_code=True)
-def _(curvature_term_1, ekf_mean_1, ekf_std_1, mo, true_mean_1, true_std_1):
+def _(curvature_term_1, ekf_mean_1, ekf_std_1, mo, spread_to_range_1, true_mean_1, true_std_1):
+    _gap = max(true_mean_1 - ekf_mean_1, 1e-300)
     mo.md(rf"""
     **Analogy.** Stand next to a lamp post. One step left or one step right: the distance grows either way.
     The tangent at your feet is flat, so it predicts no change at all.
@@ -652,8 +784,10 @@ def _(curvature_term_1, ekf_mean_1, ekf_std_1, mo, true_mean_1, true_std_1):
     3. Keep $\mu = 0$ and drag $b$ from 3 down to 0.1. When does the EKF mean miss most?
 
     **Observe.** The EKF predicts ${ekf_mean_1:.3f}$ m, and the true mean is ${true_mean_1:.3f}$ m.
-    So the EKF misses by ${true_mean_1 - ekf_mean_1:.4f}$ m.
-    For a small $\sigma$ the curvature term $\tfrac12 f''(\mu)\,\sigma^2 = {curvature_term_1:.4f}$ m predicts this gap.
+    So the EKF misses by ${tex_number(_gap)}$ m.
+    The curvature term $\tfrac12 f''(\mu)\,\sigma^2 = {tex_number(curvature_term_1)}$ m gives {100.0 * curvature_term_1 / _gap:.0f} % of this gap.
+    The term is reliable only for $\sigma$ well below $f(\mu) = \sqrt{{\mu^2 + b^2}}$, the range at the mean.
+    Here $\sigma / f(\mu) = {spread_to_range_1:.2f}$.
     The EKF spread is ${ekf_std_1:.3f}$ m, and the true spread is ${true_std_1:.3f}$ m.
     The curve bends up on both sides of every tangent. So the EKF range is always too short here.
     """)
@@ -666,15 +800,17 @@ def _(mo):
     ## 2. One move: the banana and $G\Sigma G^\top$
 
     Now the robot starts at the origin and faces along $x$. Its pose $(x, y, \theta)$ has the covariance
-    $\Sigma = \operatorname{diag}(\sigma_{xy}^2, \sigma_{xy}^2, \sigma_\theta^2)$.
+    $\Sigma = \operatorname{diag}(\sigma_p^2, \sigma_p^2, \sigma_\theta^2)$, with the position spread $\sigma_p$.
     It drives $d$ meters: $g(x, y, \theta) = (x + d\cos\theta,\ y + d\sin\theta,\ \theta)$.
     This is the odometry model of sheet 07 without turns. Its Jacobian at the mean is
 
     $$G = \begin{pmatrix} 1 & 0 & -d\sin\mu_\theta \\ 0 & 1 & d\cos\mu_\theta \\ 0 & 0 & 1 \end{pmatrix}.$$
 
-    The EKF predicts $\mu_y \approx g(\mu)$ and $\Sigma_y \approx G\Sigma G^\top$ (deck `11-ekf` p18, sheet 07 Ex 2).
-    At $\mu_\theta = 0$ the heading column of $G$ is $(0, d, 1)$.
-    So the EKF moves a heading error only sideways, along $y$. The formula shows the $x, y$ block of $\Sigma_y$.
+    The moved pose $(x', y', \theta')$ has the true mean $\mu'$ and the true covariance $\Sigma'$.
+    The EKF predicts $\mu' \approx g(\mu)$ and $\Sigma' \approx G\Sigma G^\top$ (deck `11-ekf` p18, sheet 07 Ex 2).
+    Both sources also add the motion noise $Q_t$. This notebook sets $Q_t = 0$ to show the linearization alone.
+    At $\mu_\theta = 0$ the heading column of $G$ is $(0, d, 1)$. So the EKF moves a heading error only sideways, along $y'$.
+    The formula shows $\operatorname{Cov}[p']$, the block of $\Sigma'$ for the position $p' = (x', y')$.
     """)
     return
 
@@ -685,9 +821,9 @@ def _(MODEL, TangleLatex, UNCERTAINTY, mo):
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
-                r"\mu_y &\approx g(\mu) = \big(\note{dd}{\tangle{d}},\ 0,\ 0\big) \\"
-                r"\Sigma_y &\approx G\,\Sigma\,G^\top \\"
-                r"\big[\Sigma_y\big]_{xy} &\approx \begin{pmatrix} \tangle{sxy}^2 & 0 \\"
+                r"\mu' &\approx g(\mu) = \big(\note{dd}{\tangle{d}},\ 0,\ 0\big) \\"
+                r"\Sigma' &\approx G\,\Sigma\,G^\top \\"
+                r"\operatorname{Cov}[p'] &\approx \begin{pmatrix} \tangle{sxy}^2 & 0 \\"
                 r" 0 & \note{sx}{\tangle{sxy}}^2 + \tangle{d}^2 \cdot \note{st}{\tangle{sth}}^2 \end{pmatrix}"
                 r"\end{aligned}"
             ),
@@ -727,7 +863,7 @@ def _(ObservablePlot, mo, motion):
     def _ring(center, cov):
         return [{"x": float(a), "y": float(c)} for a, c in ellipse_points(center[:2], cov[:2, :2], _p)]
 
-    # Equal scales on both axes: both spans are 2.75 d + 6 sigma_xy. The view holds the start and the whole circle.
+    # Equal scales on both axes: both spans are 2.75 d + 6 sigma_p. The view holds the start and the whole circle.
     _pad = 3.0 * _v["sxy"]
     _t = np.linspace(-math.pi, math.pi, 181)
     banana_plot = ObservablePlot(
@@ -783,6 +919,8 @@ def _(ObservablePlot, mo, motion):
                 Teal: {_n_cloud:,} Monte Carlo end positions. Black: the true mean (open diamond) and the {_p:.0%} ellipse of the true covariance.
                 Blue: the EKF mean (diamond) and its {_p:.0%} ellipse. The open circle is the start.
                 The purple dashed circle has radius $d$ around the start. The dashed gray ellipse is the EKF before your last drag.
+                The mean NEES averages the squared error in units of the claimed covariance.
+                A consistent estimate scores {consistent_2:.0f}, the dimension of the position.
                 """
             ),
         ],
@@ -794,19 +932,21 @@ def _(ObservablePlot, mo, motion):
 @app.cell(hide_code=True)
 def _(consistent_2, ekf_cov_2, ekf_mean_2, mo, nees_ekf_2, true_cov_2, true_mean_2):
     mo.md(rf"""
-    **Analogy.** Walk one meter with your eyes closed, after a shaky first turn. All your end points lie on a circle around the start.
-    The EKF draws a straight band across that circle.
+    **Analogy.** Walk one meter with your eyes closed, after a shaky first turn.
+    With a perfectly known start, all your end points lie on a circle around it.
+    The EKF replaces that arc by its straight tangent at the far end. So the EKF mean stays on the circle.
 
     **Do.** Predict first, then drag to check:
 
     1. Make $\sigma_\theta$ small, about 0.1 rad. Does the blue ellipse match the black one?
     2. Drag $\sigma_\theta$ to 1.2 rad. Is the true mean ahead of the EKF mean, or behind it?
-    3. Raise $\sigma_{{xy}}$ to 0.4 m. Does the mean NEES of the EKF move towards ${consistent_2:.0f}$?
+    3. Raise $\sigma_p$ to 0.4 m. Does the mean NEES of the EKF move towards ${consistent_2:.0f}$?
 
     **Observe.** The EKF mean sits on the circle, at $x' = {ekf_mean_2[0]:.3f}$ m. The true mean sits inside the bend, at ${true_mean_2[0]:.3f}$ m.
     Along the drive the EKF claims a spread of ${math.sqrt(ekf_cov_2[0, 0]):.3f}$ m. The true spread is ${math.sqrt(true_cov_2[0, 0]):.3f}$ m.
-    The mean NEES $\mathbb{{E}}[(y - \mu_y)^\top \Sigma_y^{{-1}} (y - \mu_y)]$ measures the error in units of the claimed spread.
-    The EKF scores ${nees_ekf_2:.2f}$. A consistent estimate scores ${consistent_2:.0f}$, the dimension of the position.
+    Call the EKF estimate of the position $\mathcal{{N}}(m, P)$.
+    Its mean NEES $\mathbb{{E}}[(p' - m)^\top P^{{-1}} (p' - m)]$ is ${nees_ekf_2:.2f}$.
+    A consistent estimate scores ${consistent_2:.0f}$, the dimension of $p'$.
     """)
     return
 
@@ -820,8 +960,10 @@ def _(mo):
     the mean $\mu$, and $\mu \pm$ each column of $\sqrt{(n + \lambda)\Sigma}$.
     Each point goes through the true $g$. The weighted mean and covariance of the images give the new Gaussian.
     Here $n = 3$: the pose $(x, y, \theta)$ (Thrun, Burgard and Fox, Probabilistic Robotics, section 3.4).
+    Julier and Uhlmann (1997) choose $n + \lambda = 3$: then the points match the fourth moment of a Gaussian.
     Monte Carlo does the same with $N$ random samples and equal weights.
-    This section reuses the drive and the spreads of section 2.
+    Its typical error shrinks like $1/\sqrt{N}$ (Owen 2013, *Monte Carlo theory, methods and examples*, chapter 2).
+    This section reuses the drive and the spreads of section 2. Press Reset under the section 2 formula to start from its defaults.
     """)
     return
 
@@ -834,7 +976,7 @@ def _(DATA, NEUTRAL, TangleLatex, WEIGHT, mo):
                 r"\begin{aligned}"
                 r"\text{sigma points}\quad & \mu,\ \ \mu \pm \Big(\sqrt{(\note{nn}{3} + \note{lm}{\tangle{lam}})\,\Sigma}\,\Big)_i \\"
                 r"\text{weights}\quad & w_0 = \frac{\tangle{lam}}{3 + \tangle{lam}},\quad w_i = \frac{1}{2\,(3 + \tangle{lam})} \\"
-                r"\text{Monte Carlo}\quad & \log_{10} N = \note{kk}{\tangle{k}}"
+                r"\text{Monte Carlo}\quad & \log_{10} N \approx \note{kk}{\tangle{k}}"
                 r"\end{aligned}"
             ),
             parameters={
@@ -844,7 +986,7 @@ def _(DATA, NEUTRAL, TangleLatex, WEIGHT, mo):
             notes={
                 "nn": {"text": "state size n: x, y, heading", "color": NEUTRAL},
                 "lm": "spreads the points, sets the weights",
-                "kk": "log of the number of random samples",
+                "kk": "N is ten to this power, rounded",
             },
             theme="light",
         )
@@ -859,6 +1001,7 @@ def _(ObservablePlot, mo, motion, unscented):
     _mu = np.zeros(3)
     _cov = np.diag([_s["sxy"] ** 2, _s["sxy"] ** 2, _s["sth"] ** 2])
     _d = _s["d"]
+    spreads_3 = {"d": _d, "sp": _s["sxy"], "sth": _s["sth"]}
     lam_3 = _u["lam"]
     n_mc_3 = int(round(10.0 ** _u["k"]))
     true_mean_3, true_cov_3 = drive_moments(_mu, _cov, _d)
@@ -888,10 +1031,16 @@ def _(ObservablePlot, mo, motion, unscented):
 
     _ut_before = unscented_drive(_mu, _cov, _d, _u0["lam"])
     _wmax = float(np.max(np.abs(ut_weights_3)))
-    _points = [{"x": float(a[0]), "y": float(a[1]), "r": 3.0 + 5.0 * abs(float(w)) / _wmax,
-                "fill": "#a23b78" if w > 0 else "white"} for a, w in zip(_images, ut_weights_3)]
-    _means = [{"x": float(m[0]), "y": float(m[1]), "c": c} for m, c in
-              [(ekf_mean_3, "#246bce"), (mc_mean_3, "#147a68"), (ut_mean_3, "#a23b78")]]
+    # The 2n outer sigma points: dot size shows the weight. The radius is at most 6 px, so the four position points stay
+    # apart at lambda = 0 with the default spreads (10.7 px from g(mu)). The center point maps to g(mu), the EKF mean.
+    # It is a circle of fixed size around the EKF diamond. Light fill: weight > 0. No fill: weight <= 0.
+    # Order: center circle, MC and UT means, true mean, outer points, EKF mean. By default the image of the sigma point
+    # with x = -sqrt(5) sigma_p lies 5 px from the UT mean: drawn above the means, it stays visible. The EKF diamond stays
+    # whole on top of the outer points.
+    _points = [{"x": float(a[0]), "y": float(a[1]), "r": 3.0 + 3.0 * abs(float(w)) / _wmax}
+               for a, w in zip(_images[1:], ut_weights_3[1:])]
+    _w0 = float(ut_weights_3[0])
+    _means = [{"x": float(m[0]), "y": float(m[1]), "c": c} for m, c in [(mc_mean_3, "#147a68"), (ut_mean_3, "#a23b78")]]
     _pad = 3.0 * _s["sxy"]
     _t = np.linspace(-math.pi, math.pi, 181)
     _max_shown = 1500
@@ -905,15 +1054,17 @@ def _(ObservablePlot, mo, motion, unscented):
             y: { domain: ydom, label: "y' [m]", grid: true },
             marks: [
                 Plot.line(arc, { x: "x", y: "y", stroke: "#6f5cbd", strokeDasharray: "3,4", strokeWidth: 1.2 }),
-                Plot.dot(cloud, { x: "x", y: "y", fill: "#147a68", fillOpacity: 0.45, r: dotr }),
+                Plot.dot(cloud, { x: "x", y: "y", fill: "#147a68", fillOpacity: dotop, r: dotr }),
                 Plot.line(mc, { x: "x", y: "y", stroke: "#147a68", strokeWidth: 1.5, clip: true }),
                 Plot.line(truth, { x: "x", y: "y", stroke: "#222222", strokeWidth: 2, clip: true }),
                 Plot.line(ekf, { x: "x", y: "y", stroke: "#246bce", strokeWidth: 1.5, strokeDasharray: "6,4", clip: true }),
                 Plot.line(before, { x: "x", y: "y", stroke: "#888888", strokeDasharray: "4,4", clip: true }),
                 Plot.line(ut, { x: "x", y: "y", stroke: "#a23b78", strokeWidth: 2.5, clip: true }),
-                Plot.dot(points, { x: "x", y: "y", r: "r", fill: "fill", stroke: "#a23b78", strokeWidth: 1.5 }),
+                Plot.dot([center], { x: "x", y: "y", r: 16, fill: centerfill, fillOpacity: 0.3, stroke: "#a23b78", strokeWidth: 2, clip: true }),
                 Plot.dot(means, { x: "x", y: "y", fill: "c", stroke: "white", symbol: "diamond", r: 6, clip: true }),
                 Plot.dot([truemean], { x: "x", y: "y", stroke: "#222222", strokeWidth: 2, symbol: "diamond", r: 9, clip: true }),
+                Plot.dot(points, { x: "x", y: "y", r: "r", fill: "#a23b78", stroke: "white", strokeWidth: 1 }),
+                Plot.dot([ekfmean], { x: "x", y: "y", fill: "#246bce", stroke: "white", symbol: "diamond", r: 6, clip: true }),
             ],
             r: { type: "identity" },
             color: { type: "identity" },
@@ -925,6 +1076,9 @@ def _(ObservablePlot, mo, motion, unscented):
             "arc": [{"x": float(_d * math.cos(a)), "y": float(_d * math.sin(a))} for a in _t],
             "cloud": [{"x": float(a), "y": float(c)} for a, c in _mc[:_n_shown, :2]],
             "dotr": 3.0 if n_mc_3 < 100 else 1.4,
+            "dotop": 0.8 if n_mc_3 < 100 else 0.45,
+            "center": {"x": float(_images[0][0]), "y": float(_images[0][1])},
+            "centerfill": "#a23b78" if _w0 > 0.0 else "none",
             "mc": _ring(mc_mean_3, mc_cov_3),
             "truth": _ring(true_mean_3, true_cov_3),
             "ekf": _ring(ekf_mean_3, ekf_cov_3),
@@ -933,6 +1087,7 @@ def _(ObservablePlot, mo, motion, unscented):
             "points": _points,
             "means": _means,
             "truemean": {"x": float(true_mean_3[0]), "y": float(true_mean_3[1])},
+            "ekfmean": {"x": float(ekf_mean_3[0]), "y": float(ekf_mean_3[1])},
         },
         width=440,
         height=444,
@@ -950,7 +1105,7 @@ def _(ObservablePlot, mo, motion, unscented):
             marks: [
                 Plot.ruleY([ekf], { stroke: "#246bce", strokeDasharray: "6,4", strokeWidth: 1.5 }),
                 Plot.ruleY([mc], { stroke: "#147a68", strokeDasharray: "6,4", strokeWidth: 1.5 }),
-                Plot.text([{x: -2, y: ekf, t: "EKF"}], { x: "x", y: "y", text: "t", fill: "#246bce", dy: ekfdy, textAnchor: "start" }),
+                Plot.text([{x: 4, y: ekf, t: ekflabel}], { x: "x", y: "y", text: "t", fill: "#246bce", dy: ekfdy, textAnchor: "middle" }),
                 Plot.text([{x: 10, y: mc, t: mclabel}], { x: "x", y: "y", text: "t", fill: "#147a68", dy: mcdy, textAnchor: "end" }),
                 Plot.line(curve, { x: "lam", y: "gap", stroke: "#a23b78", strokeWidth: 2, clip: true }),
                 Plot.dot([now], { x: "lam", y: "gap", fill: "#a23b78", r: 5, clip: true }),
@@ -963,6 +1118,8 @@ def _(ObservablePlot, mo, motion, unscented):
             "ekf": gaps_3["ekf"],
             "mc": gaps_3["mc_rms"],
             "mclabel": f"Monte Carlo, N = {n_mc_3:,} (typical)",
+            # The label sits in the middle, away from the tick labels, and carries the value of the line.
+            "ekflabel": f"EKF: {gaps_3['ekf']:.3g} m",
             # Each label sits on the outer side of its line, so the two labels never cover the other line.
             "ekfdy": 12 if gaps_3["mc_rms"] > gaps_3["ekf"] else -7,
             "mcdy": -7 if gaps_3["mc_rms"] > gaps_3["ekf"] else 12,
@@ -990,8 +1147,11 @@ def _(ObservablePlot, mo, motion, unscented):
             mo.hstack([ut_plot, mo.vstack([gap_plot, _table], gap=0.4)], justify="start", gap=1),
             mo.md(
                 rf"""
+                The drive comes from section 2: $d = {_d:.2f}$ m, $\sigma_p = {_s["sxy"]:.2f}$ m and $\sigma_\theta = {_s["sth"]:.2f}$ rad.
                 Magenta: the images of the {len(ut_weights_3)} sigma points, the UT mean (diamond) and the UT {_p:.0%} ellipse.
-                Dot size shows the weight. A hollow dot has a weight of zero or below.
+                The big circle around the blue diamond is the center sigma point: its image $g(\mu)$ is the EKF mean.
+                A light fill marks a positive center weight. No fill marks a weight of zero or below.
+                The size of the other {len(ut_weights_3) - 1} dots shows their weight.
                 Teal: one run of {n_mc_3:,} Monte Carlo samples{_drawn}, their mean and their ellipse.
                 Black: the true mean (open diamond) and ellipse. Blue: the EKF mean and its dashed ellipse.
                 The dashed gray ellipse is the UT before your last drag.
@@ -1001,32 +1161,41 @@ def _(ObservablePlot, mo, motion, unscented):
         ],
         gap=0.6,
     )
-    return best_lam_3, gaps_3, lam_3, n_match_3, n_mc_3, nees_3, ut_weights_3
+    return best_lam_3, gaps_3, lam_3, n_match_3, n_mc_3, nees_3, spreads_3, ut_weights_3
 
 
 @app.cell(hide_code=True)
-def _(best_lam_3, gaps_3, lam_3, mo, n_match_3, n_mc_3, nees_3, ut_weights_3):
+def _(best_lam_3, gaps_3, lam_3, mo, n_match_3, n_mc_3, nees_3, spreads_3, ut_weights_3):
     if n_match_3 < 1_000_000:
         _match = f"{n_match_3:,}"
     else:
         _exponent = int(math.floor(math.log10(n_match_3)))
         _match = rf"${n_match_3 / 10 ** _exponent:.1f} \times 10^{{{_exponent}}}$"
+    _n = len(ut_weights_3)
     mo.md(rf"""
     **Analogy.** A cook tastes a soup at a few chosen spots, not at one spot only.
-    The chosen spots sit at fixed distances around the center. Their weighted average beats the same number of random sips.
+    The chosen spots sit at fixed distances around the center. Their weighted average usually beats the same number of random sips.
 
     **Do.** Predict first, then drag to check:
 
     1. Set $\lambda$ to 0. Which sigma point loses its weight?
-    2. Find the $\lambda$ with the smallest gap in the right plot. Where do you expect it?
-    3. Raise $\log_{{10}} N$ to its maximum. Do that many random samples beat the sigma points at $\lambda = 0$?
+    2. Predict the $\lambda$ with the smallest gap from the rule $n + \lambda = 3$. Then read the dip in the right plot.
+    3. Raise $\log_{{10}} N$ to its maximum. Do that many random samples beat the {_n} sigma points at $\lambda = 0$?
+       Then drag $\sigma_\theta$ in section 2 to 1.2 rad and compare again.
 
     **Observe.** Now $n + \lambda = {3 + lam_3:.1f}$, with $w_0 = {ut_weights_3[0]:.3f}$ and $w_i = {ut_weights_3[1]:.3f}$.
-    With {len(ut_weights_3)} evaluations of $g$, the UT mean misses the true mean by ${gaps_3["ut"]:.4f}$ m. The EKF misses by ${gaps_3["ekf"]:.4f}$ m.
-    This run of {n_mc_3:,} Monte Carlo samples misses by ${gaps_3["mc"]:.4f}$ m. A typical run misses by ${gaps_3["mc_rms"]:.4f}$ m.
+    With {_n} evaluations of $g$, the UT mean misses the true mean by ${tex_number(gaps_3["ut"])}$ m.
+    The EKF misses by ${tex_number(gaps_3["ekf"])}$ m.
+    The smallest UT gap lies at $\lambda = {best_lam_3:.1f}$. The rule $n + \lambda = 3$ removes the $\sigma_\theta^4$ term of the gap only.
+    The $\sigma_\theta^6$ term moves the dip to about $\lambda = -\sigma_\theta^2/5 = {tex_number(-spreads_3["sth"] ** 2 / 5.0)}$.
+
+    This run of {n_mc_3:,} Monte Carlo samples misses by ${tex_number(gaps_3["mc"])}$ m. A typical run misses by ${tex_number(gaps_3["mc_rms"])}$ m.
     Ten times more samples divide the typical gap by $\sqrt{{10}} = {math.sqrt(10.0):.2f}$, so the teal line drops in equal steps.
     A typical run needs {_match} samples to miss as little as the UT.
-    The smallest UT gap lies at $\lambda = {best_lam_3:.1f}$. The mean NEES is ${nees_3["ut"]:.2f}$ for the UT and ${nees_3["ekf"]:.2f}$ for the EKF.
+    With $n + \lambda = 3$ the UT gap grows like $\sigma_\theta^6$ for a small heading spread.
+    For any other $\lambda$ it grows like $\sigma_\theta^4$.
+    The typical Monte Carlo gap grows at most like $\sigma_\theta$. So a large heading spread costs the UT its edge.
+    The mean NEES is ${nees_3["ut"]:.2f}$ for the UT and ${nees_3["ekf"]:.2f}$ for the EKF.
     """)
     return
 
@@ -1044,10 +1213,25 @@ def _(mo):
 
             $$\mathbb{E}[f(x)] \approx f(\mu) + \tfrac12 f''(\mu)\,\sigma^2.$$
 
+            This is the bias term of the second-order filter (Gelb, *Applied Optimal Estimation*, 1974, chapter 6).
             The EKF keeps the first two terms only. Its mean is $f(\mu)$, and its variance is $f'(\mu)^2\sigma^2$.
-            For the range, $f''(x) = b^2/(x^2 + b^2)^{3/2} > 0$. The gap grows like $\sigma^2$, and like $1/b$ beside the beacon.
-            The test `test_mean_gap_is_half_the_curvature_times_the_variance` checks this against a grid integral.
-            The test `test_the_ekf_range_is_always_too_short` checks Jensen's inequality.
+            For the range, $f''(x) = b^2/(x^2 + b^2)^{3/2} > 0$.
+
+            The next term of the series is $\tfrac18 f^{(4)}(\mu)\,\sigma^4$, because $\mathbb{E}[(x - \mu)^4] = 3\sigma^4$.
+            For the range this term is
+
+            $$-\tfrac34\,\big(b^2 - 4\mu^2\big)\,\frac{\sigma^2}{f(\mu)^4} \ \text{times the curvature term, and at most}\ \frac{3\sigma^2}{f(\mu)^2} \ \text{times it.}$$
+
+            So the curvature term is reliable only for $\sigma \ll f(\mu) = \sqrt{\mu^2 + b^2}$. Beside the beacon this means $\sigma \ll b$.
+            Far from the beacon, the tail of the belief can still reach $x = 0$.
+            Around $x = 0$ the range folds like $|x|$, and the series at $\mu$ does not see this fold.
+            At $\mu = 0$ and $\sigma \ll b$ the gap is about $\sigma^2/(2b)$: it grows like $\sigma^2$ and like $1/b$.
+            For $b \ll \sigma$ it levels off near $\sigma\sqrt{2/\pi}$, because $|x| \le f(x) \le |x| + b$ and $\mathbb{E}|x| = \sigma\sqrt{2/\pi}$.
+            So the gap $\mathbb{E}[f(x)] - b$ lies between $\sigma\sqrt{2/\pi} - b$ and $\sigma\sqrt{2/\pi}$.
+
+            Tests: `test_mean_gap_is_half_the_curvature_times_the_variance` and `test_the_next_term_needs_a_spread_below_the_range`
+            check the series against a grid integral. `test_beside_the_beacon_the_gap_lies_within_b_below_sigma_sqrt_2_over_pi` checks both bounds.
+            `test_the_ekf_range_is_always_too_short` checks Jensen's inequality.
             """),
             "Derivation: the true moments of the drive": mo.md(r"""
             For $\theta \sim \mathcal{N}(m, \sigma_\theta^2)$ the characteristic function gives $\mathbb{E}[e^{i\theta}] = e^{im - \sigma_\theta^2/2}$.
@@ -1057,11 +1241,14 @@ def _(mo):
 
             The same rule for $2\theta$ gives $\mathbb{E}[\cos^2\theta] = \tfrac12\big(1 + e^{-2\sigma_\theta^2}\cos 2m\big)$. At $m = 0$:
 
-            $$\operatorname{Var}[x'] = \sigma_{xy}^2 + \tfrac{d^2}{2}\big(1 - e^{-\sigma_\theta^2}\big)^2, \qquad
-              \operatorname{Var}[y'] = \sigma_{xy}^2 + \tfrac{d^2}{2}\big(1 - e^{-2\sigma_\theta^2}\big).$$
+            $$\operatorname{Var}[x'] = \sigma_p^2 + \tfrac{d^2}{2}\big(1 - e^{-\sigma_\theta^2}\big)^2, \qquad
+              \operatorname{Var}[y'] = \sigma_p^2 + \tfrac{d^2}{2}\big(1 - e^{-2\sigma_\theta^2}\big).$$
 
-            The EKF claims $\sigma_{xy}^2$ and $\sigma_{xy}^2 + d^2\sigma_\theta^2$ instead.
+            The EKF claims $\sigma_p^2$ and $\sigma_p^2 + d^2\sigma_\theta^2$ instead.
+            The sum of the true variances is $\operatorname{tr}\operatorname{Cov}[p'] = 2\sigma_p^2 + d^2\big(1 - e^{-\sigma_\theta^2}\big) \le 2\sigma_p^2 + d^2\sigma_\theta^2$.
+            So the typical Monte Carlo gap $\sqrt{\operatorname{tr}\operatorname{Cov}[p'] / N}$ grows at most like $\sigma_\theta$.
             Stein's lemma $\mathbb{E}[(\theta - m)\,h(\theta)] = \sigma_\theta^2\,\mathbb{E}[h'(\theta)]$ gives the heading column.
+            Source: Stein, *Estimation of the mean of a multivariate normal distribution*, Annals of Statistics 9(6), 1981, Lemma 1.
             The tests `test_drive_moments_match_a_grid_integral` and `test_drive_moments_match_monte_carlo` check the closed form.
             """),
             "Derivation: sigma points keep the mean and the covariance": mo.md(r"""
@@ -1072,20 +1259,36 @@ def _(mo):
 
             A linear $f$ therefore gives exactly $A\mu + c$ and $A\Sigma A^\top$, like the EKF.
             Along one axis the points give the fourth moment $(n + \lambda)\,\sigma^4$. A Gaussian has $3\sigma^4$.
-            Hence the rule $n + \lambda = 3$ (Julier and Uhlmann, 1997).
-            For the drive the error of the mean then starts at $\sigma^6$. Any other $n + \lambda$ leaves a $\sigma^4$ term.
+            Hence the rule $n + \lambda = 3$ (Julier and Uhlmann, *A new extension of the Kalman filter to nonlinear systems*, 1997).
+
+            For the drive at $\mu_\theta = 0$, write $k = n + \lambda$.
+            The sigma points give the mean $x' = d - \tfrac{d}{k}\big(1 - \cos(\sqrt{k}\,\sigma_\theta)\big)$.
+            The true mean is $d\,e^{-\sigma_\theta^2/2}$, and the series of the difference is
+
+            $$d\,\frac{k - 3}{24}\,\sigma_\theta^4 + d\,\frac{15 - k^2}{720}\,\sigma_\theta^6 + \dots$$
+
+            So $k = 3$ removes the $\sigma_\theta^4$ term only, and the error then starts at $d\,\sigma_\theta^6/120$.
+            For any other $k$ the error starts at $d\,(k - 3)\,\sigma_\theta^4/24$.
+            The two terms cancel near $\lambda = k - 3 \approx -\sigma_\theta^2/5$. So a large heading spread moves the best $\lambda$ below 0.
             Thrun's book and the PoRA notebook use $\lambda = \alpha^2(n + \kappa) - n$ and add $1 - \alpha^2 + \beta$ to the center weight of the covariance.
             With $\alpha = 1$ and $\beta = 0$ they give the transform of this notebook.
             Tests: `test_sigma_points_keep_the_mean_and_the_covariance`, `test_n_plus_lambda_3_matches_the_fourth_moment`,
-            `test_unscented_mean_error_is_sixth_order_and_the_ekf_error_second_order`.
+            `test_unscented_mean_error_is_sixth_order_and_the_ekf_error_second_order`,
+            `test_unscented_mean_error_is_fourth_order_unless_n_plus_lambda_is_3`, `test_best_lambda_moves_below_0_for_a_large_heading_spread`.
             """),
             "Derivation: the mean NEES": mo.md(r"""
-            Take any distribution with mean $\mu$ and covariance $\Sigma$, and an estimate $\mathcal{N}(m, P)$. Then
+            Take any random vector $p'$ and an estimate $\mathcal{N}(m, P)$ of it. Then
 
-            $$\mathbb{E}\big[(y - m)^\top P^{-1}(y - m)\big] = \operatorname{tr}\big(P^{-1}\Sigma\big) + (\mu - m)^\top P^{-1}(\mu - m).$$
+            $$\mathbb{E}\big[(p' - m)^\top P^{-1}(p' - m)\big] = \operatorname{tr}\big(P^{-1}\operatorname{Cov}[p']\big) +
+              \big(\mathbb{E}[p'] - m\big)^\top P^{-1}\big(\mathbb{E}[p'] - m\big).$$
 
-            With $m = \mu$ and $P = \Sigma$ it equals the dimension $k$. A larger value means an over-confident estimate.
-            Sheet 07 uses the same test on the pose. The test `test_mean_nees_formula_matches_monte_carlo` checks the formula.
+            This is the mean of a quadratic form (Petersen and Pedersen, *The Matrix Cookbook*, 2012, eq. 380).
+            It uses only the first two moments of $p'$, so it holds for the banana too.
+            With $m = \mathbb{E}[p']$ and $P = \operatorname{Cov}[p']$ it equals the dimension of $p'$.
+            A larger value means an over-confident or a biased estimate.
+            Bar-Shalom, Li and Kirubarajan (*Estimation with Applications to Tracking and Navigation*, 2001, section 5.4) test filters with it.
+            The lesson in `mobile_robotics/sheet07_ekf/` uses the same test on the pose.
+            The test `test_mean_nees_formula_matches_monte_carlo` checks the formula on samples of the banana.
             """),
         }
     )
@@ -1094,30 +1297,32 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    # The question; r is the range variance R_t = 0.5 m^2 of sheet 07 (sheet07.pdf p2, RANGE_VAR_SHEET07).
-    _q = {"mu": 0.0, "sigma": 0.5, "b": 1.0, "r": 0.5}
-    _ekf = ekf_range(_q["mu"], _q["sigma"], _q["b"])
-    _true = range_moments(_q["mu"], _q["sigma"], _q["b"])
-    _h = beacon_slope(_q["mu"], _q["b"])
-    _gain = ekf_gain_1d(_q["sigma"] ** 2, _h, _q["r"])
+    # The question: a large heading spread, a small position spread, a 1 m drive, and sigma points with n + lambda = 3.
+    _q = {"d": 1.0, "sp": 0.05, "sth": 1.0, "lam": 0.0}
+    _mu, _cov = np.zeros(3), np.diag([_q["sp"] ** 2, _q["sp"] ** 2, _q["sth"] ** 2])
+    _ekf_mean, _ekf_cov = ekf_drive(_mu, _cov, _q["d"])
+    _true_mean, _true_cov = drive_moments(_mu, _cov, _q["d"])
+    _ut_mean, _ut_cov, _ut_images, _ut_weights = unscented_drive(_mu, _cov, _q["d"], _q["lam"])
     mo.vstack(
         [
             mo.md(rf"""
             ## 4. Teach back
 
-            **Teach back.** The robot stands beside the beacon: $\mu = {_q["mu"]:.0f}$ m, $\sigma = {_q["sigma"]:.1f}$ m, $b = {_q["b"]:.0f}$ m.
-            What spread does the EKF give the range, and what does the EKF gain do? Answer aloud before you open the answer.
+            **Teach back.** A robot with $\sigma_\theta = {_q["sth"]:.0f}$ rad and $\sigma_p = {_q["sp"]:.2f}$ m drives $d = {_q["d"]:.0f}$ m straight ahead.
+            Where does the EKF put the mean of $x'$, and where is the true mean?
+            How close do {len(_ut_weights)} sigma points with $\lambda = {_q["lam"]:.0f}$ come? Answer aloud before you open the answer.
             """),
             mo.accordion({"Answer": mo.md(rf"""
-            The EKF gives the spread ${_ekf[1]:.0f}$ m, because $f'(0) = 0$ and the tangent is flat.
-            The true range has the mean ${_true[0]:.3f}$ m and the spread ${_true[1]:.3f}$ m. Both sides of the beacon give longer ranges.
-            With $H = f'(0) = {_h:.0f}$ the gain $K = \sigma^2 H / (H^2\sigma^2 + R)$ is ${_gain:.0f}$, here for the sheet 07 noise $R = {_q["r"]}\,\text{{m}}^2$.
-            The EKF learns nothing from this reading.
+            The EKF keeps the mean on the circle: $x' = g(\mu) = {_ekf_mean[0]:.3f}$ m. Its tangent does not see the bend.
+            The true mean lies inside the bend, at $x' = d\,e^{{-\sigma_\theta^2/2}} = {_true_mean[0]:.3f}$ m.
+            So the EKF misses by ${tex_number(abs(_ekf_mean[0] - _true_mean[0]))}$ m. The bend moves the mean, as the curvature did in section 1.
+            The sigma points go through the true $g$. Their mean ${_ut_mean[0]:.3f}$ m misses by only ${tex_number(abs(_ut_mean[0] - _true_mean[0]))}$ m.
+            The EKF also claims the spread ${math.sqrt(_ekf_cov[0, 0]):.3f}$ m along the drive. The true spread is ${math.sqrt(_true_cov[0, 0]):.3f}$ m.
             """)}),
             mo.md(r"""
-            **Gap check.** If the answer did not come, reread section 1 and the first derivation.
+            **Gap check.** If the answer did not come, reread sections 2 and 3 and their derivations.
             Then read Thrun, Burgard and Fox, Probabilistic Robotics, sections 3.3 and 3.4.
-            The Freiburg deck `11-ekf` p9 and p27 covers the same ground (private copy).
+            The Freiburg deck `11-ekf` p12 to p15 and p18 shows the same linearization (private copy).
             """),
         ]
     )

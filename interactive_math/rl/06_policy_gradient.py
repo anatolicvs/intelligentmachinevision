@@ -169,12 +169,34 @@ def learning_setup():
 
 
 @app.function
+def learner_start():
+    """Start values of the section 3 formula: the learning rate alpha and the common reward c."""
+    return {"alpha": 0.1, "c": 4.0}
+
+
+@app.function
+def wrong_favorites(theta, best):
+    """Robots whose favorite grasp is not the best grasp, from the last theta of each robot (runs by grasps).
+
+    Returns their number, the median probability of their favorite grasp and the median length of its score.
+    Both medians are nan if no robot favors a wrong grasp.
+    """
+    pi = softmax(theta)
+    favorite = np.argmax(theta, axis=1)
+    wrong = np.flatnonzero(favorite != best)
+    if wrong.size == 0:
+        return 0, math.nan, math.nan
+    lengths = [float(np.linalg.norm(score(theta[i], favorite[i]))) for i in wrong]
+    return int(wrong.size), float(np.median(pi[wrong, favorite[wrong]])), float(np.median(lengths))
+
+
+@app.function
 def learning_curves(mu, sigma, c, alpha):
     """Both groups of section 3, with the same random numbers.
 
     For each group: the best grasp's probability for each robot after each episode (steps + 1 by runs), its mean
-    over the robots, the number of robots whose favorite grasp is wrong at the end, and the means of the last b
-    and the last J.
+    over the robots, the robots whose favorite grasp is wrong at the end (see wrong_favorites), and the means of
+    the last b and the last J.
     """
     setup = learning_setup()
     mu = np.asarray(mu, dtype=float)
@@ -183,10 +205,13 @@ def learning_curves(mu, sigma, c, alpha):
     for name, flag in (("with", True), ("without", False)):
         run = reinforce_run(mu, sigma, c, alpha, setup["steps"], setup["runs"], setup["seed"], flag)
         p = run["p_best"]
+        wrong, favorite_p, favorite_length = wrong_favorites(run["theta"], best)
         out[name] = {
             "paths": p,
             "mean": p.mean(axis=1),
-            "wrong": int(np.sum(np.argmax(run["theta"], axis=1) != best)),
+            "wrong": wrong,
+            "favorite_p": favorite_p,
+            "favorite_length": favorite_length,
             "b": float(run["b"].mean()),
             "J": float(np.mean(softmax(run["theta"]) @ (mu + c))),
         }
@@ -245,18 +270,52 @@ def episode_policy_gradient(theta0, theta1, b0=0.0, b1=(0.0, 0.0), reward_to_go=
 
 @app.function
 def ppo_ratio(theta, theta_old, a):
-    """r(theta) = pi_theta(a) / pi_theta_old(a), the probability ratio of PPO (ratio in rl/ppo_reference.py)."""
+    """r(theta) = pi_theta(a) / pi_theta_old(a), the probability ratio of PPO.
+
+    It is `ratio` in reinforcement_learning/rl/ppo_reference.py.
+    """
     return float(softmax(theta)[a] / softmax(theta_old)[a])
 
 
 @app.function
+def ppo_clip_objective(theta, theta_old, a, adv, eps=0.2):
+    """min(r A, clip(r, 1 - eps, 1 + eps) A) for one sample: the clipped objective of PPO.
+
+    Schulman et al. (2017), equation 7; `l_clip` in reinforcement_learning/rl/ppo_reference.py.
+    """
+    r = ppo_ratio(theta, theta_old, a)
+    return min(r * adv, min(max(r, 1.0 - eps), 1.0 + eps) * adv)
+
+
+@app.function
 def teach_back_case():
-    """Numbers of the teach-back question: theta = 0, the task of this notebook, a bonus c = 10 and b = J."""
+    """Numbers of the teach-back question: theta = 0, the task of this notebook, a bonus c = 10 and b = J.
+
+    It also runs the two groups of section 3 at this c and at the start value of alpha.
+    """
     mu, sigma = task()
     theta, c = np.zeros(3), 10.0
     j = expected_return(theta, mu, c)
     ratio = estimator_variance(theta, mu, sigma, 0.0, c) / estimator_variance(theta, mu, sigma, j, c)
-    return {"c": c, "J": j, "ratio": ratio}
+    alpha = learner_start()["alpha"]
+    curves = learning_curves(mu, sigma, c, alpha)
+    return {"c": c, "J": j, "ratio": ratio, "alpha": alpha, "runs": learning_setup()["runs"],
+            "wrong_plain": curves["without"]["wrong"], "wrong_base": curves["with"]["wrong"]}
+
+
+@app.function
+def before_last_change(history, values, committed):
+    """The values that the dashed gray marks show: the newest committed values that differ from the current values.
+
+    TangleLatex copies values into committed_values when a drag or a typed edit ends. So committed_values alone
+    shows the old state only while a number is held. history keeps the last two different committed states,
+    the older one first. Returns the new history and the values for the dashed marks.
+    """
+    history = list(history)
+    if not history or history[-1] != committed:
+        history = (history + [dict(committed)])[-2:]
+    older = [old for old in history if old != values]
+    return history, (older[-1] if older else dict(values))
 
 
 @app.function
@@ -268,16 +327,19 @@ def recall_cards():
          "The probabilities sum to 1, so a gain for one action is a loss for the others."),
         ("Write the policy gradient with a baseline b. How does REINFORCE estimate it?",
          "grad J = E[grad log pi_theta(a|s) (G - b)]. Each episode gives one sample: the score of the tried action "
-         "times G - b. REINFORCE averages the samples. PPO uses the same gradient with the advantage as G - b."),
+         "times G - b. REINFORCE averages the samples. "
+         "The first PPO step uses the same gradient, with the advantage as G - b."),
         ("Why does a constant baseline add no bias?",
          "E[grad log pi] = sum_a pi_a grad log pi_a = sum_a grad pi_a = grad 1 = 0. "
          "So b times the score has the mean zero. A baseline b(s) of the state works the same way."),
         ("Which constant baseline gives the least variance?",
-         "b* = sum_a w_a mu_a / sum_a w_a with w_a = pi_a ||e_a - pi||^2: a weighted mean return, close to J. "
-         "For equal probabilities, b* = J. No baseline removes the noise sigma^2 of the return itself."),
+         "b* = sum_a w_a mu_a / sum_a w_a with w_a = pi_a ||e_a - pi||^2: a weighted mean return. "
+         "It equals J when all probabilities are equal. For a nearly certain policy, it moves toward the returns "
+         "of the rare grasps, because their scores are long. No baseline removes the noise sigma^2 of the return."),
         ("A bonus c is added to every reward. What happens to REINFORCE with and without a baseline?",
-         "The gradient stays the same. With b = 0, each tried action gets a push of about c times its score: "
-         "much more noise. The average of earlier returns contains c, so G - b removes it exactly."),
+         "The gradient stays the same. With b = 0, each tried action gets a push of about (c + mu_a) times its "
+         "score: much more noise, and robots can lock onto a wrong action. "
+         "The average of earlier returns contains c, so G - b removes it exactly."),
         ("Why do the dynamics drop out of the policy gradient of an episode?",
          "log p(tau) = log p(s0) + sum_t log pi(a_t|s_t) + sum_t log p(s_t+1|s_t, a_t). "
          "Only the policy terms depend on theta. Rewards before step t do not depend on a_t: use the reward-to-go."),
@@ -381,14 +443,19 @@ def test_variance_formula_matches_monte_carlo():
 def test_best_baseline_is_the_grid_minimum():
     # Brute force: the variance on a grid of b with the step 0.001 has its minimum at best_baseline.
     # With equal probabilities, all scores have the same length, so b* is the plain mean return J.
+    # A nearly certain policy gives the rare grasps the long scores, so b* moves far from J, toward their returns.
     mu, sigma = task()
     grid = np.arange(-3.0, 6.0, 0.001)
-    for theta in (np.array([0.5, 0.0, -0.5]), np.array([-1.0, 2.0, 0.3]), np.array([2.0, -2.0, 0.0])):
+    for theta in (np.array([0.5, 0.0, -0.5]), np.array([-1.0, 2.0, 0.3]), np.array([2.0, -2.0, 0.0]),
+                  np.array([-3.0, -3.0, 3.0])):
         v = estimator_variance(theta, mu, sigma, grid)
         assert abs(grid[np.argmin(v)] - best_baseline(theta, mu)) <= 0.001
         assert estimator_variance(theta, mu, sigma, best_baseline(theta, mu)) <= v.min() + 1e-12
     for c in (0.0, 4.0):
         assert abs(best_baseline(np.zeros(3), mu, c) - expected_return(np.zeros(3), mu, c)) < 1e-12
+    sure = np.array([-3.0, -3.0, 3.0])
+    assert best_baseline(sure, mu) < expected_return(sure, mu) - 0.5
+    assert best_baseline(sure, mu) < 0.5 * (mu[0] + mu[1]) + 0.01
 
 
 @app.function
@@ -463,6 +530,7 @@ def test_episode_gradient_matches_finite_differences():
 @app.function
 def test_ppo_ratio_gradient_is_the_score_at_the_old_policy():
     # At theta = theta_old, the gradient of PPO's ratio r(theta) A is score * A (central differences).
+    # The clipped objective has the same gradient there: r = 1 lies inside the clip range [1 - eps, 1 + eps].
     rng = np.random.default_rng(15)
     h = 1e-6
     for _ in range(20):
@@ -470,6 +538,25 @@ def test_ppo_ratio_gradient_is_the_score_at_the_old_policy():
         fd = np.array([(ppo_ratio(theta_old + h * e, theta_old, a) - ppo_ratio(theta_old - h * e, theta_old, a))
                        / (2 * h) for e in np.eye(3)])
         assert np.max(np.abs(fd * adv - score(theta_old, a) * adv)) < 1e-8
+        fd_clip = np.array([(ppo_clip_objective(theta_old + h * e, theta_old, a, adv)
+                             - ppo_clip_objective(theta_old - h * e, theta_old, a, adv)) / (2 * h)
+                            for e in np.eye(3)])
+        assert np.max(np.abs(fd_clip - score(theta_old, a) * adv)) < 1e-8
+
+
+@app.function
+def test_dashed_marks_keep_the_state_before_the_last_change():
+    # A scripted session with the documented TangleLatex behavior: committed_values keeps the old values
+    # only while a number is held, and equals values after the release or after a typed value.
+    start, held, released, typed = {"x": 0.0}, {"x": 0.5}, {"x": 1.0}, {"x": -2.0}
+    history, dashed = before_last_change([], start, start)
+    assert dashed == start
+    history, dashed = before_last_change(history, held, start)
+    assert dashed == start
+    history, dashed = before_last_change(history, released, released)
+    assert dashed == start and history == [start, released]
+    history, dashed = before_last_change(history, typed, typed)
+    assert dashed == released and history == [released, typed]
 
 
 @app.cell
@@ -502,6 +589,8 @@ def _(mo):
     | The PPO paper as code: `ratio` and `l_cpi` | [`reinforcement_learning/rl/ppo_reference.py`](../../reinforcement_learning/rl/ppo_reference.py) |
     | The advantages of PPO: `compute_returns` | [`reinforcement_learning/rl/buffers.py`](../../reinforcement_learning/rl/buffers.py) |
     | PoRA chapter 18 digest: policy gradient, REINFORCE, baseline | [`third_party/_digests/pora/reinforcement-learning.md`](../../third_party/_digests/pora/reinforcement-learning.md) |
+    | PoRA REINFORCE exercise: full return, reward-to-go, baseline | [`pora_solutions/ch18/exercises/reinforce.py`](../../pora_solutions/ch18/exercises/reinforce.py) |
+    | PoRA cart-pole notebook: it trains the REINFORCE agent | [`pora_solutions/ch18/exercises/cartpole_balance.ipynb`](../../pora_solutions/ch18/exercises/cartpole_balance.ipynb) |
 
     Notation: a gripper picks one of three grasps $a$: {_names[0]} (1), {_names[1]} (2) or {_names[2]} (3).
     One try is one episode with one step, and its return $G$ is the reward of that step.
@@ -526,7 +615,7 @@ def _(mo):
     The vector $e_a$ has a 1 at position $a$ and 0 elsewhere. A small step along the score makes grasp $a$ more likely.
 
     Sources: Sutton and Barto, *Reinforcement Learning: An Introduction*, 2nd ed., section 2.8 and equation 13.2.
-    The sum runs over $a'$, because $b$ names the baseline in section 2.
+    Sutton and Barto write $b$ for the index $a'$. Here, $b$ names the baseline of section 2.
 
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -561,12 +650,17 @@ def _(DATA, STATE, TangleLatex, mo):
             theme="light",
         )
     )
-    return (policy,)
+    # The dashed marks need the values before the last change: committed_values keeps them only during a drag.
+    get_policy_history, set_policy_history = mo.state([])
+    return get_policy_history, policy, set_policy_history
 
 
 @app.cell(hide_code=True)
-def _(ObservablePlot, mo, policy):
-    _v, _v0 = policy.values, policy.committed_values
+def _(ObservablePlot, get_policy_history, mo, policy, set_policy_history):
+    _v = policy.values
+    _history, _v0 = before_last_change(get_policy_history(), _v, policy.committed_values)
+    if _history != get_policy_history():
+        set_policy_history(_history)
     _names = list(grasp_names())
     theta_now = np.array([_v["t1"], _v["t2"], _v["t3"]])
     tried = int(round(_v["a"])) - 1
@@ -630,7 +724,7 @@ def _(ObservablePlot, mo, policy):
                 $({score_now[0]:+.3f},\ {score_now[1]:+.3f},\ {score_now[2]:+.3f})$.
                 Left: the magenta bars are the probabilities, and a teal outline marks the tried grasp $a$.
                 Right: the blue bars are the score, the direction in $\theta$ that makes grasp $a$ more likely.
-                Dashed gray outlines show both plots before your last drag.
+                Dashed gray outlines show both plots before your last change of a number.
                 """
             ),
         ],
@@ -643,6 +737,10 @@ def _(ObservablePlot, mo, policy):
 def _(mo, pi_now, score_now, theta_now, tried):
     _step = score_step_size()
     _after = softmax(theta_now + _step * score_now)[tried]
+    # The gain is always positive. Near pi = 1 it is tiny, so small gains get a power of ten.
+    _gain = _after - pi_now[tried]
+    _power = math.floor(math.log10(max(_gain, 1e-300)))
+    _gain_text = f"{_gain:.3f}" if _power >= -2 else rf"{_gain / 10 ** _power:.1f} \times 10^{{{_power}}}"
     mo.md(rf"""
     **Analogy.** Each grasp buys $e^{{\theta_a}}$ lottery tickets, and the draw picks one ticket.
     The chance of a grasp is its share of all tickets. If every grasp doubles its tickets, no chance changes.
@@ -650,14 +748,13 @@ def _(mo, pi_now, score_now, theta_now, tried):
 
     **Do.** Predict first, then drag to check:
 
-    1. Make the three preferences equal. What is $\pi_\theta$?
-    2. Add 1 to each preference. Do the magenta bars move?
-    3. Raise $\theta_3$ by 1. By what factor do the odds $\pi_\theta(3)/\pi_\theta(1)$ grow?
-    4. Set $a = 3$ and drag $\theta_3$ to 3. How long are the blue bars now?
+    1. Write down $\pi_\theta$. Add 1 to each preference. Is the new $\pi_\theta$ the same as your note?
+    2. Raise $\theta_3$ by 1. By what factor do the odds $\pi_\theta(3)/\pi_\theta(1)$ grow?
+    3. Set $a = 3$ and drag $\theta_3$ to 3. How long are the blue bars now?
 
     **Observe.** The odds are $\pi_\theta(3)/\pi_\theta(1) = e^{{\theta_3 - \theta_1}} = {pi_now[2] / pi_now[0]:.3f}$.
     The parts of the score sum to ${abs(score_now.sum()):.3f}$: a gain for one grasp is a loss for the others.
-    A step of {_step} along the score raises $\pi_\theta({tried + 1})$ from {pi_now[tried]:.3f} to {_after:.3f}.
+    A step of {_step} along the score raises $\pi_\theta({tried + 1})$ by ${_gain_text}$, to {_after:.3f}.
     The score has the length {np.linalg.norm(score_now):.3f} now.
     A grasp with a probability near 1 has a short score, so the robot learns little from it.
     """)
@@ -675,7 +772,7 @@ def _(mo):
 
     The task has one state $s$, so $\pi_\theta(a \mid s) = \pi_\theta(a)$.
     One episode gives one sample $g = \nabla_\theta \log \pi_\theta(a)\,(G - b)$. REINFORCE averages $N$ samples to the estimate $\hat g$.
-    Each sample pushes $\theta$ along the score of the tried grasp, and $G - b$ sets the size and the sign of the push.
+    Each sample pushes $\theta$ along the score of the tried grasp. The factor $G - b$ sets the size and the sign of the push.
     The baseline $b$ does not change the mean of $g$, because $\mathbb{E}[\nabla_\theta \log \pi_\theta(a)] = 0$.
     It changes the spread: the root mean square distance of $\hat g$ from $\nabla_\theta J$.
 
@@ -706,13 +803,18 @@ def _(DATA, STATE, TangleLatex, mo):
             theme="light",
         )
     )
-    return (estimator,)
+    # The dashed marks need the values before the last change: committed_values keeps them only during a drag.
+    get_estimator_history, set_estimator_history = mo.state([])
+    return estimator, get_estimator_history, set_estimator_history
 
 
 @app.cell(hide_code=True)
-def _(ObservablePlot, estimator, mo, theta_now):
+def _(ObservablePlot, estimator, get_estimator_history, mo, set_estimator_history, theta_now):
     _mu, _sigma = task()
-    _v, _v0 = estimator.values, estimator.committed_values
+    _v = estimator.values
+    _history, _v0 = before_last_change(get_estimator_history(), _v, estimator.committed_values)
+    if _history != get_estimator_history():
+        set_estimator_history(_history)
     b_now, n_now = _v["b"], int(round(_v["n"]))
     _b0, _n0 = _v0["b"], int(round(_v0["n"]))
     grad_true = policy_gradient(theta_now, _mu)
@@ -733,6 +835,10 @@ def _(ObservablePlot, estimator, mo, theta_now):
                     {"name": _name, "x": float(0.95 * _half * _d[0]), "y": float(0.95 * _half * _d[1])}]
         _labels.append({"name": _name, "x": float(0.8 * _half * _d[0]), "y": float(0.8 * _half * _d[1])})
     _samples = [{"x": float(_p[0]), "y": float(_p[2])} for _p in _g]
+    # The plot clips dots outside its box. The caption counts them, so the cloud does not look smaller than it is.
+    _outside = int(np.sum((np.abs(_g[:, 0]) > _half) | (np.abs(_g[:, 2]) > _half)))
+    _verb = "lies" if _outside == 1 else "lie"
+    _outside_text = f"{_outside} of the {n_now} teal dots {_verb} outside the plot." if _outside else ""
     cloud_plot = ObservablePlot(
         """
         Plot.plot({
@@ -813,10 +919,10 @@ def _(ObservablePlot, estimator, mo, theta_now):
                 One episode has the spread {spread_one:.3f}, and $\hat g$ has the spread {spread_one:.3f}$/\sqrt{{N}}$ = {spread_one / math.sqrt(n_now):.3f}.
                 Left: each teal dot shows one episode by its push on $\theta_1$ and $\theta_3$. The push on $\theta_2$ is minus their sum.
                 The blue ring is $\hat g$, and the black dot is $\nabla_\theta J$.
-                The dotted gray lines are the score directions of the three grasps.
+                The dotted gray lines are the score directions of the three grasps. {_outside_text}
                 Right: the orange curve is the spread of $\hat g$ for each $b$, at this $N$. The blue dot is your $b$.
                 The black line marks the mean return $J$, and the black ring marks the best constant baseline $b^*$.
-                Dashed gray marks show both plots before your last drag.
+                Dashed gray marks show both plots before your last change of $b$ or $N$.
                 """
             ),
         ],
@@ -834,11 +940,12 @@ def _(b_now, b_star, g_hat, grad_true, j_now, mo, n_now, theta_now):
     mo.md(rf"""
     **Analogy.** A coach judges each throw against the player's usual result.
     A better throw earns praise, and a worse throw earns blame.
-    A coach who praises every throw still teaches the same lesson on average. But the praise now hides the lesson in noise.
+    A second coach praises every throw, and a better throw a little more.
+    On average, both coaches teach the same lesson. But the big praise for every throw buries the small differences in noise.
 
-    **Do.** Predict first, then drag to check:
+    **Do.** First press Reset under the formula of section 1. Predict, then drag to check:
 
-    1. Set $b = 0$. Do the teal dots sit near the black dot, or far out on the gray lines?
+    1. At $b = 0$, do the teal dots sit near the black dot, or far out on the gray lines? Drag $b$ to 2 and back.
     2. Drag $b$ to the mean return $J$. Does the black dot move? Does the cloud shrink?
     3. Make $N$ four times larger. By what factor does the spread of $\hat g$ fall?
 
@@ -865,13 +972,16 @@ def _(mo):
     It changes no gradient: $\partial J / \partial \theta_k = \pi_\theta(k)\,(\mu_k + c - J)$, and $J$ grows by $c$ too.
     Without a baseline, it still adds noise.
 
-    Sources: Sutton and Barto, section 2.8 and figure 2.5. The PoRA REINFORCE exercise uses the same average baseline.
+    Sources: Sutton and Barto, section 2.8 and figure 2.5.
+    The PoRA REINFORCE exercise subtracts the mean reward-to-go of each episode instead, and divides by its standard deviation.
+    With the one-step episodes of this notebook, that mean equals $G$, and every push would be zero.
     """)
     return
 
 
 @app.cell(hide_code=True)
 def _(DATA, TangleLatex, WEIGHT, mo):
+    _start = learner_start()
     learner = mo.ui.anywidget(
         TangleLatex(
             latex=(
@@ -882,22 +992,28 @@ def _(DATA, TangleLatex, WEIGHT, mo):
                 r"\end{gathered}"
             ),
             parameters={
-                "alpha": {"value": 0.1, "min_value": 0.01, "max_value": 1.0, "step": 0.01, "digits": 2,
+                "alpha": {"value": _start["alpha"], "min_value": 0.01, "max_value": 1.0, "step": 0.01, "digits": 2,
                           "color": WEIGHT},
-                "c": {"value": 4.0, "min_value": -10, "max_value": 10, "step": 0.5, "digits": 1, "color": DATA},
+                "c": {"value": _start["c"], "min_value": -10, "max_value": 10, "step": 0.5, "digits": 1,
+                      "color": DATA},
             },
             notes={"nalpha": "learning rate: step size per episode", "nc": "common reward of every grasp"},
             theme="light",
         )
     )
-    return (learner,)
+    # The dashed marks need the values before the last change: committed_values keeps them only during a drag.
+    get_learner_history, set_learner_history = mo.state([])
+    return get_learner_history, learner, set_learner_history
 
 
 @app.cell(hide_code=True)
-def _(ObservablePlot, learner, mo):
+def _(ObservablePlot, get_learner_history, learner, mo, set_learner_history):
     _mu, _sigma = task()
     _setup = learning_setup()
-    _v, _v0 = learner.values, learner.committed_values
+    _v = learner.values
+    _history, _v0 = before_last_change(get_learner_history(), _v, learner.committed_values)
+    if _history != get_learner_history():
+        set_learner_history(_history)
     curves = learning_curves(_mu, _sigma, _v["c"], _v["alpha"])
     _same = _v0["c"] == _v["c"] and _v0["alpha"] == _v["alpha"]
     _before = curves if _same else learning_curves(_mu, _sigma, _v0["c"], _v0["alpha"])
@@ -944,7 +1060,8 @@ def _(ObservablePlot, learner, mo):
                 rf"""
                 Left: the blue robots, with the average baseline. Right: the gray robots, with $b = 0$.
                 Each thin line is one robot, and the thick line is the mean over the {_setup["runs"]} robots of the group.
-                Dashed gray lines show the means before your last drag. The dotted line marks the start, $\pi_\theta(3) = {_start:.3f}$.
+                Dashed gray lines show the means before your last change of $\alpha$ or $c$.
+                The dotted line marks the start, $\pi_\theta(3) = {_start:.3f}$.
                 """
             ),
         ],
@@ -956,20 +1073,37 @@ def _(ObservablePlot, learner, mo):
 @app.cell(hide_code=True)
 def _(curves, learner, mo):
     _mu, _sigma = task()
-    _setup = learning_setup()
+    _setup, _first = learning_setup(), learner_start()
     _c, _zero = learner.values["c"], np.zeros(3)
     _j_start = expected_return(_zero, _mu, _c)
     _spread_plain = math.sqrt(estimator_variance(_zero, _mu, _sigma, 0.0, _c))
     _spread_base = math.sqrt(estimator_variance(_zero, _mu, _sigma, _j_start, _c))
+    # The last sentence follows the live run of the gray robots: whether they lock in depends on c and alpha.
+    _gray = curves["without"]
+    _one = _gray["wrong"] == 1
+    _who = "The gray robot on a wrong grasp holds" if _one else "The gray robots on a wrong grasp hold"
+    _median = "" if _one else "median "
+    if _gray["wrong"] == 0:
+        _lock = (r"No gray robot favors a wrong grasp. "
+                 rf"Here the spread with $b = 0$ is {_spread_plain / _spread_base:.1f} times the spread with $b = J$.")
+    elif _gray["favorite_p"] >= 0.9:
+        _lock = (rf"{_who} it with the {_median}probability {_gray['favorite_p']:.3f}. "
+                 rf"There the score is short, with the {_median}length {_gray['favorite_length']:.3f}. "
+                 r"Such a robot rarely tries another grasp and can hardly unlearn the wrong one.")
+    else:
+        _lock = (rf"{_who} it with the {_median}probability {_gray['favorite_p']:.2f}. "
+                 rf"The score of that grasp has the {_median}length {_gray['favorite_length']:.2f}. "
+                 r"A robot locks in only when this probability comes near 1 and the score gets short.")
     mo.md(rf"""
-    **Analogy.** A dog trainer who gives a treat after every trick teaches little. The dog repeats whatever it did.
-    A trainer who rewards only better-than-usual tricks teaches fast.
+    **Analogy.** A dog trainer gives a treat after every trick, and a bigger treat after a better trick.
+    Over many dogs, this teaches the right lesson on average, as in section 2. But each dog repeats whatever it did first.
+    A trainer who rewards better-than-usual tricks and says no to worse ones teaches each dog fast.
 
     **Do.** Predict first, then drag to check:
 
-    1. Drag $c$ from 4 to 10. Does the blue curve move?
+    1. Drag $c$ from {_first["c"]:g} to 10. Does the blue curve move?
     2. Find the $c$ at which the gray robots learn as fast as the blue ones. Predict the value first.
-    3. Raise $\alpha$ to 0.4. Which group gains, and which group loses?
+    3. Set $c$ back to {_first["c"]:g}, then raise $\alpha$ to 0.4. Which group gains, and which group loses?
 
     **Observe.** After {_setup["steps"]} episodes, the best grasp has a mean probability of {curves["with"]["mean"][-1]:.2f} with the baseline.
     Without it, the mean probability is {curves["without"]["mean"][-1]:.2f}.
@@ -977,7 +1111,8 @@ def _(curves, learner, mo):
     The blue robots end with $b = {curves["with"]["b"]:.2f}$, near their mean return $J = {curves["with"]["J"]:.2f}$.
     The blue curve does not depend on $c$ at all. The average of earlier returns contains $c$, so $G - b$ does not.
     At $\theta = 0$, one episode has the spread {_spread_plain:.2f} with $b = 0$ and {_spread_base:.2f} with $b = J = {_j_start:.2f}$.
-    The pushes of the gray robots cancel on average. Their noise still locks some robots onto a wrong grasp, where the score is short.
+    The $c$ parts of the gray pushes cancel on average, because the score has the mean zero.
+    {_lock}
     """)
     return
 
@@ -1015,7 +1150,7 @@ def _(mo):
             $$\mathbb{E}\big[\nabla_\theta \log \pi_\theta(a)\big] = \sum_a \nabla_\theta \pi_\theta(a) = \nabla_\theta \sum_a \pi_\theta(a) = \nabla_\theta 1 = 0.$$
 
             The same holds for a baseline $b(s)$ that depends on the state, but not on the action.
-            Tests: `test_score_has_zero_mean` and `test_first_update_follows_the_gradient_on_average`.
+            Tests: `test_score_has_zero_mean` and `test_reinforce_is_unbiased_for_any_baseline`.
             """),
             "Derivation: the best constant baseline": mo.md(r"""
             Write $s_a = \lVert e_a - \pi_\theta \rVert^2 = 1 - 2\pi_\theta(a) + \sum_k \pi_\theta(k)^2$ for the squared length of a score.
@@ -1029,6 +1164,7 @@ def _(mo):
 
             So $b^*$ is a weighted mean return. Grasps with a long score get more weight.
             With equal probabilities, all $s_a$ are equal, and $b^* = J$.
+            A nearly certain policy gives the rare grasps the long scores. Then $b^*$ moves away from $J$, toward their returns.
             The term $\sigma^2$ stays for every $b$: no baseline removes the noise of the return itself.
             The calculation is short. Peters and Schaal (2008), *Neural Networks* 21(4), give the version for each component of $\theta$.
             Tests: `test_variance_formula_matches_monte_carlo` and `test_best_baseline_is_the_grid_minimum`.
@@ -1046,17 +1182,27 @@ def _(mo):
 
             $$\nabla_\theta J = \mathbb{E}\Big[\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)\,\big(G_t - b(s_t)\big)\Big].$$
 
+            This derivation uses no discount: $\gamma = 1$.
+            Sources: Williams (1992); Sutton and Barto, section 13.3, for the return $G_t$.
+            The [PoRA digest](../../third_party/_digests/pora/reinforcement-learning.md), results 19 and 21, shows $p_\theta(\tau)$, the drop of the dynamics and the reward-to-go.
             The test `test_episode_gradient_matches_finite_differences` checks this on a two-step task with every possible episode.
             """),
             "Derivation: PPO uses the same gradient": mo.md(r"""
-            PPO maximizes the mean of $r_t(\theta)\,\hat A_t$, with the ratio $r_t(\theta) = \pi_\theta(a_t \mid s_t) / \pi_{\theta_{old}}(a_t \mid s_t)$.
-            At $\theta = \theta_{old}$ the ratio is 1, so
+            PPO uses the ratio $r_t(\theta) = \pi_\theta(a_t \mid s_t) / \pi_{\theta_{old}}(a_t \mid s_t)$ and a clip range $\epsilon$.
+            It maximizes the mean of the clipped objective (Schulman et al. 2017, equation 7):
+
+            $$L^{CLIP}(\theta) = \mathbb{E}_t\big[\min\big(r_t(\theta)\,\hat A_t,\ \operatorname{clip}(r_t(\theta), 1 - \epsilon, 1 + \epsilon)\,\hat A_t\big)\big].$$
+
+            At $\theta = \theta_{old}$, the ratio is 1. That lies inside the clip range, so near $\theta_{old}$ the clip changes nothing.
+            There $L^{CLIP}$ has the gradient of the plain mean of $r_t(\theta)\,\hat A_t$ (equation 6), and
 
             $$\nabla_\theta r_t(\theta) = r_t(\theta)\, \nabla_\theta \log \pi_\theta(a_t \mid s_t) = \nabla_\theta \log \pi_\theta(a_t \mid s_t).$$
 
             So the first PPO step follows the policy gradient. The advantage $\hat A_t$ takes the place of $G - b$.
-            See `l_cpi` in `rl/ppo_reference.py` and `compute_surrogate_loss` in `exercises/ex3_ppo.py`.
-            The test `test_ppo_ratio_gradient_is_the_score_at_the_old_policy` checks the identity.
+            See `l_clip` and `l_cpi` in [`reinforcement_learning/rl/ppo_reference.py`](../../reinforcement_learning/rl/ppo_reference.py).
+            See `compute_surrogate_loss` in [`reinforcement_learning/exercises/ex3_ppo.py`](../../reinforcement_learning/exercises/ex3_ppo.py).
+            The notebook [`08_ppo_clip.py`](08_ppo_clip.py) shows what the clip does away from $\theta_{old}$.
+            The test `test_ppo_ratio_gradient_is_the_score_at_the_old_policy` checks the identity for $r_t$ and for $L^{CLIP}$.
             """),
         }
     )
@@ -1072,24 +1218,32 @@ def _(mo):
             ## 4. Teach back
 
             **Teach back.** Each grasp of a robot earns a bonus $c = {_case["c"]:.0f}$ for a safe approach, plus its own reward.
-            REINFORCE with $b = 0$ learns slowly. Explain the reason to a friend.
+            In section 3, at this $c$ and $\alpha = {_case["alpha"]:g}$, {_case["wrong_plain"]} of {_case["runs"]} robots with $b = 0$ end on a wrong grasp.
+            With the average baseline, {_case["wrong_base"]} of {_case["runs"]} robots do.
+            Explain to a friend why $b = 0$ fails here.
             What does the baseline $b = J = {_case["J"]:.1f}$ change, and what does it keep? Answer aloud before you open the answer.
             """),
             mo.accordion(
                 {
                     "Answer": mo.md(rf"""
                     Each episode pushes $\theta$ along the score of the tried grasp, scaled by $G - b$.
-                    With $b = 0$, every push points toward the tried grasp, and its size is near $c$.
-                    The pushes cancel on average, because $\mathbb{{E}}[\nabla_\theta \log \pi_\theta(a)] = 0$. So the mean of the estimate is right.
-                    But at $\theta = 0$, its variance is {_case["ratio"]:.0f} times the variance with $b = J$.
-                    With $b = J$, only better-than-average grasps get a push up. The baseline keeps the mean and removes most of the noise.
+                    With $b = 0$, every return is near $c + \mu_a > 0$, so every push makes the tried grasp more likely.
+                    The size of the push is about $(c + \mu_a)$ times the length of the score.
+                    The $c$ parts of the pushes cancel on average, because $\mathbb{{E}}[\nabla_\theta \log \pi_\theta(a)] = 0$.
+                    So the mean of the estimate is right. But at $\theta = 0$, its variance is {_case["ratio"]:.0f} times the variance with $b = J$.
+                    Each robot follows only its own noisy path, and early luck grows.
+                    Once one grasp has a probability near 1, its score is short, and the robot rarely tries another grasp.
+                    So the robot can hardly unlearn a wrong grasp.
+                    With $b = J$, an episode pushes its grasp up only when its return beats the average.
+                    The baseline keeps the mean of the estimate and removes most of the noise.
                     """)
                 }
             ),
             mo.md(r"""
-            **Gap check.** If the answer did not come, reread section 2 and the derivation of the best baseline.
+            **Gap check.** If the answer did not come, reread section 3.
+            Then reread the derivations "the baseline adds no bias" and "the best constant baseline".
             Then read Sutton and Barto, sections 13.3 and 13.4.
-            The PoRA digest, results 19 to 21, extends the same steps to longer episodes.
+            The [PoRA digest](../../third_party/_digests/pora/reinforcement-learning.md), results 19 to 21, extends the same steps to longer episodes.
             """),
         ]
     )

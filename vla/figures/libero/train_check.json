@@ -5,7 +5,7 @@
  "gpu_memory_total_mib": 81920,
  "config": "pi0_libero_low_mem_finetune",
  "steps": 1000,
- "experiment": "maxwell_check",
+ "experiment": "train_check",
  "dataset": "physical-intelligence/libero",
  "base_params": "$IMV_DATA/openpi/checkpoints/pi0_base/params",
  "norm_stats_max_frames": "20000",

@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
-"""Run every code cell of the upstream MuJoCo tutorial notebook, headless, in one namespace.
+"""Run every code cell of the MuJoCo tutorial notebook, headless, in one namespace.
 
 Source: google-deepmind/mujoco, python/tutorial.ipynb, commit 4fd026999f64dc280c3e9de96d48d3a4527e211b
-(2026-10-22), Apache-2.0. The pinned copy is `tutorial.ipynb` next to this file. This runner is ours.
+(2026-10-22), Apache-2.0. `tutorial.ipynb` next to this file is our copy: it runs in the pixi environment
+"pora" and changes only cell 0 (a note), cell 2 (setup without installs) and cell 92 (one SHA-checked
+file instead of `git clone`). NOTEBOOK_SHA256 pins our copy; UPSTREAM_NOTEBOOK_SHA256 records the upstream
+file. This runner is ours.
 
 The runner changes the notebook only as follows. Each change goes into report.json, cell by cell.
-- It drops IPython lines: `!shell` commands (pip, apt, git clone) and `%magic` lines (`%env`).
-- It drops `from google.colab import files`: a Colab-only module; the notebook never uses `files`.
-- Without EGL (MUJOCO_GL is not `egl`) it skips the nvidia-smi check and the EGL vendor file of cell 2.
+- It drops IPython lines: `!shell` commands and `%magic` lines. Our copy has none; the rules stay for the
+  upstream file (--notebook).
+- It drops `from google.colab import files` (upstream file only).
+- Without EGL (MUJOCO_GL is not `egl`) it skips the nvidia-smi check and the EGL vendor file of the upstream cell 2.
 - It replaces mediapy.show_image(s) and show_video(s) with functions that write PNG and MP4 files.
 - It saves each open Matplotlib figure at the end of its cell, like the inline backend shows it.
-- It puts the humanoid model of cell 92 at the path that `git clone` would create.
+- It gives cell 92 the humanoid model: through MUJOCO_TUTORIAL_HUMANOID for our copy, or at the path that
+  `git clone` would create for the upstream file.
   Order: a local file with the pinned SHA-256, then the download cache, then one download.
 
 A dropped line becomes `pass`, thus the line numbers in a traceback are the line numbers of the cell.
+To run the notebook in a real Jupyter kernel instead, use run_notebook_jupyter.py.
 
 Usage (from the repository root):
-  MUJOCO_GL=egl python fundamentals/mujoco_basics/run_tutorial.py            # a GPU node, see slurms/mujoco_tutorial.sh
-  python fundamentals/mujoco_basics/run_tutorial.py --prefetch               # login node: fill the download cache
-  python fundamentals/mujoco_basics/run_tutorial.py --copy-figures RUN_DIR   # copy README_FIGURES of a run
+  MUJOCO_GL=egl pixi run --frozen -e pora python fundamentals/mujoco_basics/run_tutorial.py   # a GPU node, see slurms/mujoco_tutorial.sh
+  pixi run --frozen -e pora python fundamentals/mujoco_basics/run_tutorial.py --prefetch      # login node: fill the download cache
+  pixi run --frozen -e pora python fundamentals/mujoco_basics/run_tutorial.py --copy-figures RUN_DIR
 """
 
 from __future__ import annotations
@@ -48,7 +54,8 @@ REPO = HERE.parents[1]
 NOTEBOOK = HERE / "tutorial.ipynb"
 UPSTREAM = "google-deepmind/mujoco python/tutorial.ipynb"
 UPSTREAM_COMMIT = "4fd026999f64dc280c3e9de96d48d3a4527e211b"
-NOTEBOOK_SHA256 = "51f30737b96d649e68cf29a0f849851c0f4724edfd0891555fd50d37427cc083"
+NOTEBOOK_SHA256 = "90227131add488e17eef6d15cf2b507bce26f5b3ecce388965e2828553e4cec7"  # our copy: upstream with cells 0, 2 and 92 changed
+UPSTREAM_NOTEBOOK_SHA256 = "51f30737b96d649e68cf29a0f849851c0f4724edfd0891555fd50d37427cc083"  # the upstream file
 OUT_ROOT = Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser() / "mujoco_tutorial"
 FFMPEG = REPO / ".pixi" / "envs" / "media" / "bin" / "ffmpeg"
 FIGURES = HERE / "figures"
@@ -76,7 +83,8 @@ NO_EGL_REWRITES = [
      "the NVIDIA EGL vendor file is for EGL only"),
 ]
 # A dropped line that downloads a file: (pattern, what the runner stages instead).
-STAGE_RULES = [(re.compile(r"git clone https://github\.com/google-deepmind/mujoco"), "humanoid")]
+STAGE_RULES = [(re.compile(r"git clone https://github\.com/google-deepmind/mujoco"), "humanoid"),
+               (re.compile(r"MUJOCO_TUTORIAL_HUMANOID"), "humanoid_env")]  # cell 92 of our copy
 
 # Outputs of a run that the README shows: {name in media/ of the run directory: name in figures/}.
 README_FIGURES: dict[str, str] = {
@@ -170,6 +178,9 @@ def transform(source: str, gl: str) -> tuple[str, list[dict], list[str]]:
                 changes.append({"line": number, "action": "dropped", "text": stripped, "reason": reason})
                 stages.extend(name for stage, name in STAGE_RULES if stage.search(stripped))
                 break
+        else:  # a kept line: our copy of cell 92 reads the pinned file from MUJOCO_TUTORIAL_HUMANOID
+            stages.extend(name for stage, name in STAGE_RULES
+                          if name == "humanoid_env" and name not in stages and stage.search(stripped))
         if gl != "egl":
             for old, replacement, reason in NO_EGL_REWRITES:
                 if stripped == old:
@@ -302,10 +313,13 @@ def gl_probe(mujoco) -> dict:
 
         context = mujoco.GLContext(64, 64)
         context.make_current()
-        info = {name: GL.glGetString(getattr(GL, f"GL_{name.upper()}")).decode()
-                for name in ("vendor", "renderer", "version")}
+        raw = {name: GL.glGetString(getattr(GL, f"GL_{name.upper()}")) for name in ("vendor", "renderer", "version")}
         context.free()
-        return info
+        if any(value is None for value in raw.values()):
+            # The pixi environment ships its own libglvnd: PyOpenGL then calls a GL dispatch library in which
+            # MuJoCo's context is not current. MuJoCo renders through the system driver; the images are the same.
+            return {"error": "glGetString returned NULL (PyOpenGL uses the environment's libglvnd); rendering is unaffected"}
+        return {name: value.decode() for name, value in raw.items()}
     except Exception as error:  # noqa: BLE001  (a probe: record any failure)
         return {"error": f"{type(error).__name__}: {error}"}
 
@@ -329,7 +343,8 @@ def write_gallery(report: dict, run_dir: Path):
         for change in cell["changes"]:
             lines.append(f"- Line {change['line']} {change['action']}: `{change['text']}`. {change['reason']}.")
         for stage in cell["staged"]:
-            lines.append(f"- Staged `{stage['path']}` from `{stage['source']}`.")
+            where = stage.get('path') or f"${stage['env']}"
+            lines.append(f"- Staged `{where}` from `{stage['source']}`.")
         if cell["changes"] or cell["staged"]:
             lines.append("")
         text = (cell["stdout"] + (f"Out[{cell['index']}]: {cell['display']}\n" if cell["display"] else "")).rstrip()
@@ -435,6 +450,12 @@ def run(args) -> int:
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(source_path, target)
                     entry["staged"].append({"path": HUMANOID_RELPATH, "source": str(source_path),
+                                            "sha256": HUMANOID_SHA256, "checked": checked})
+                if name == "humanoid_env":
+                    checked = []
+                    source_path = resolve_humanoid(checked)
+                    os.environ["MUJOCO_TUTORIAL_HUMANOID"] = str(source_path)
+                    entry["staged"].append({"env": "MUJOCO_TUTORIAL_HUMANOID", "source": str(source_path),
                                             "sha256": HUMANOID_SHA256, "checked": checked})
             with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                 body, last = split_last_expression(source, f"<cell {index}>")

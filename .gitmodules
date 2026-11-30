@@ -200,3 +200,6 @@
 [submodule "third_party/wigglystuff"]
 	path = third_party/wigglystuff
 	url = https://github.com/koaning/wigglystuff.git
+[submodule "third_party/CompVLA"]
+	path = third_party/CompVLA
+	url = https://github.com/compvla/CompVLA.git

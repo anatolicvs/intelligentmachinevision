@@ -78,6 +78,21 @@ def stationary_spread(alpha, noise):
 
 
 @app.function
+def spread_after(alpha, noise, k):
+    """Standard deviation of Q after k updates from a fixed Q_0, with target noise of standard deviation noise.
+
+    Var Q_k = alpha^2 noise^2 sum_(i < k) (1 - alpha)^(2 i) = alpha noise^2 (1 - (1 - alpha)^(2 k)) / (2 - alpha).
+    """
+    return noise * math.sqrt(alpha / (2.0 - alpha) * (1.0 - (1.0 - alpha) ** (2 * k)))
+
+
+@app.function
+def tidy(v, digits=3):
+    """v rounded to `digits` decimals, with a negative zero turned into 0.0, so that -0.000 never shows."""
+    return round(float(v), digits) + 0.0
+
+
+@app.function
 def trapezoid(y, x):
     """Trapezoid rule along the last axis (np.trapezoid is missing in numpy 1.x)."""
     y = np.asarray(y, dtype=float)
@@ -275,12 +290,15 @@ def trap_runs(n_b, mu_b, sd_b, double, alpha, eps, gamma, n_episodes, n_runs, se
 
 @app.function
 def teach_back_case():
-    """The gripper question: m equally good grasps, each estimate with noise sigma."""
-    m, value, sigma = 8, 0.5, 0.2
+    """The gripper question: m equally good grasps, each estimate with noise sigma.
+
+    The reward is r = 0 and gamma = 1, so each target uses only the m grasp estimates.
+    """
+    m, value, sigma, r, gamma = 8, 0.5, 0.2, 0.0, 1.0
     means = np.full(m, value)
-    single = expected_max(means, sigma)
-    return {"m": m, "value": value, "sigma": sigma, "e_m": expected_max(np.zeros(m), 1.0),
-            "single": single, "bias": single - value, "double": double_estimate(means, sigma)}
+    single = r + gamma * expected_max(means, sigma)
+    return {"m": m, "value": value, "sigma": sigma, "r": r, "gamma": gamma, "e_m": expected_max(np.zeros(m), 1.0),
+            "single": single, "bias": single - (r + gamma * value), "double": r + gamma * double_estimate(means, sigma)}
 
 
 @app.function
@@ -297,12 +315,14 @@ def recall_cards():
          "so E[max Qhat] >= max E[Qhat]."),
         ("M actions tie, and each estimate has noise sigma. How large is the bias of the max?",
          "sigma e_M, with e_M the mean of the max of M standard normals: e_2 = 1/sqrt(pi) = 0.564, e_10 = 1.539. "
-         "It grows only like sqrt(2 ln M)."),
-        ("How does double Q-learning remove the bias?",
-         "Table A picks a* = argmax Q_A(s', .), table B judges it: y = r + gamma Q_B(s', a*). "
-         "The errors of A and B are independent, so E[Q_B(a*)] <= max Q."),
+         "e_M stays below sqrt(2 ln M), so the bias grows much slower than M."),
+        ("How does double Q-learning remove the overestimation?",
+         "Table A picks a_star = argmax Q_A(s', .), table B judges it: y = r + gamma Q_B(s', a_star). "
+         "If the errors of A and B are independent, E[Q_B(a_star)] = sum_a P(a_star = a) Q(a) <= max Q. "
+         "So it can underestimate instead."),
         ("Where do the exercises of this repository meet the max target and its repair?",
-         "ex2_dqn.py: the DQN target r + gamma max Q_target(s', a'). "
+         "ex2_dqn.py: the DQN target r + gamma (1 - done) max Q_target(s', a'). "
+         "Double DQN lets q_net choose a_star and target_q_net judge it. "
          "ex4_sac.py: the min of two critics, the clipped double-Q target of TD3."),
     ]
 
@@ -326,6 +346,19 @@ def test_constant_alpha_keeps_a_spread():
     q = noisy_updates(0.0, alpha, 2.0, noise, 100_000, seed=4)[1000:]
     assert abs(q.mean() - 2.0) < 0.05
     assert abs(q.var() / stationary_spread(alpha, noise) ** 2 - 1.0) < 0.05
+
+
+@app.function
+def test_spread_after_k_updates_matches_parallel_runs():
+    # 200,000 seeded runs side by side, 30 updates each. The variance then has a relative standard error of 0.32 %.
+    # The tolerance 2 % is over 6 standard errors: a false failure has probability below 1e-9 for each of the 3 cases.
+    for alpha, noise in [(0.01, 1.0), (0.05, 1.5), (0.5, 1.0)]:
+        rng = np.random.default_rng(6)
+        q = np.full(200_000, 2.0)
+        for _ in range(30):
+            q = q + alpha * (4.6 + noise * rng.standard_normal(q.size) - q)
+        assert abs(q.var() / spread_after(alpha, noise, 30) ** 2 - 1.0) < 0.02
+    assert abs(spread_after(0.3, 1.5, 10_000) - stationary_spread(0.3, 1.5)) < 1e-12  # many updates: the stationary spread
 
 
 @app.function
@@ -396,6 +429,18 @@ def test_expected_max_of_two_matches_clark():
 
 
 @app.function
+def test_expected_max_stays_below_the_maximal_inequality():
+    # Maximal inequality: e_M <= sqrt(2 ln M) (Boucheron, Lugosi and Massart 2013, section 2.5).
+    # For M = 2 ... 20 the ratio e_M / sqrt(2 ln M) stays below 1 and rises with M: the bound is loose for small M.
+    e = np.array([expected_max(np.zeros(m), 1.0) for m in range(1, 21)])
+    ratios = e[1:] / np.sqrt(2.0 * np.log(np.arange(2, 21)))
+    assert np.all(ratios < 1.0) and np.all(np.diff(ratios) > 0.0)
+    # A lead of action 1 can only lower the bias: E[max] - max Q <= sigma e_M for every lead.
+    for gap in [0.0, 0.5, 3.0]:
+        assert np.all(bias_curves(gap, 0.7, 20)[1] <= 0.7 * e + 1e-9)
+
+
+@app.function
 def test_bias_curves_match_expected_max_and_monte_carlo():
     # 200,000 draws: the standard error of the mean max is below 0.0023.
     # The tolerance 0.015 is over 6 standard errors: a false failure has probability below 1e-9.
@@ -418,11 +463,25 @@ def test_double_estimator_matches_monte_carlo():
 
 
 @app.function
+def test_pick_probabilities_match_monte_carlo():
+    # 400,000 draws for each case: each share has a standard error below 0.0008.
+    # The tolerance 0.005 is over 6 standard errors: with 8 shares, a false failure has probability below 1e-8.
+    rng = np.random.default_rng(13)
+    for means, sigma in [(np.array([1.0, 0.2, -0.4, 0.2]), 0.6), (one_best(0.5, 4), 1.0)]:
+        draws = means + sigma * rng.standard_normal((400_000, means.size))
+        shares = np.bincount(draws.argmax(axis=1), minlength=means.size) / 400_000
+        assert np.max(np.abs(shares - pick_probabilities(means, sigma))) < 0.005
+
+
+@app.function
 def test_double_estimator_never_overestimates():
     rng = np.random.default_rng(2)
     for _ in range(20):
         means, sigma = rng.normal(0.0, 1.0, int(rng.integers(2, 7))), float(rng.uniform(0.2, 2.0))
-        assert double_estimate(means, sigma) <= means.max() + 1e-9
+        p = pick_probabilities(means, sigma)
+        # Equal noise: a larger true value wins more often, so the pick probabilities follow the true order.
+        assert np.all(np.diff(p[np.argsort(means)]) > -1e-12) and abs(p.sum() - 1.0) < 1e-9
+        assert means.min() - 1e-9 <= double_estimate(means, sigma) <= means.max() + 1e-9
         assert expected_max(means, sigma) > means.max()
     assert abs(double_estimate(np.full(6, -0.1), 0.7) - (-0.1)) < 1e-9  # ties: no bias at all
 
@@ -466,6 +525,64 @@ def test_q_learning_goes_left_more_than_double_q():
     assert q["peak_q_left"] > d["peak_q_left"] + 0.05 > trap_true_values(-0.1, 1.0)["q_left"]
 
 
+@app.function
+def test_one_action_rise_needs_the_greedy_choice():
+    # One action in B: the target has no max. 20,000 runs of 40 episodes; B has one action, so eps changes only A.
+    # Epsilon-greedy in A: the mean of Q(A, left) peaks near 0.007, over 13 standard errors above 0.003.
+    # A fair coin in A (eps = 1): the mean starts at 0 and then stays below 0; its closest approach,
+    # in episode 2, lies 6.8 standard errors below 0. A false failure has probability below 1e-11.
+    args = {"n_b": 1, "mu_b": -0.1, "sd_b": 1.0, "double": False, "alpha": 0.1, "gamma": 1.0,
+            "n_episodes": 40, "n_runs": 20_000, "seed": 12, "window": 40}
+    assert trap_runs(eps=0.1, **args)["peak_q_left"] > 0.003
+    coin = trap_runs(eps=1.0, **args)
+    assert coin["peak_episode"] == 1 and abs(coin["peak_q_left"]) < 1e-12
+
+
+@app.function
+def test_trap_runs_match_a_plain_loop():
+    # The reference: a plain loop over runs and episodes, with its own generator (Mersenne Twister, RandomState).
+    # 2,000 runs on each side. se is the standard error of the difference, from the spread across the loop runs.
+    # The tolerance 6 se: with 8 comparisons, a false failure has probability below 2e-8.
+    n_b, mu_b, sd_b, alpha, eps, gamma, n_ep, n_runs = 10, -0.1, 1.0, 0.1, 0.1, 1.0, 50, 2000
+    rs = np.random.RandomState(8)
+
+    def pick(values):  # greedy, with uniform tie breaking
+        best = max(values)
+        tied = [i for i, v in enumerate(values) if v == best]
+        return tied[rs.randint(len(tied))]
+
+    def act(values):  # epsilon-greedy
+        return int(rs.randint(len(values))) if rs.random_sample() < eps else pick(values)
+
+    for double in (False, True):
+        k = 2 if double else 1
+        lefts, finals = [], []
+        for _ in range(n_runs):
+            qa = [[0.0, 0.0] for _ in range(k)]
+            qb = [[0.0] * n_b for _ in range(k)]
+            row = []
+            for _ in range(n_ep):
+                a = act([sum(t[i] for t in qa) for i in range(2)])
+                u = int(rs.randint(k))  # the table that learns
+                row.append(a == 0)
+                if a == 1:  # right: the episode ends with reward 0
+                    qa[u][1] += alpha * (0.0 - qa[u][1])
+                    continue
+                judge = qb[1 - u][pick(qb[u])] if double else max(qb[0])
+                qa[u][0] += alpha * (gamma * judge - qa[u][0])
+                b = act([sum(t[i] for t in qb) for i in range(n_b)])
+                v = int(rs.randint(k))
+                qb[v][b] += alpha * (mu_b + sd_b * rs.standard_normal() - qb[v][b])
+            lefts.append(row)
+            finals.append(sum(t[0] for t in qa) / k)
+        lefts = np.array(lefts, dtype=float)
+        fast = trap_runs(n_b, mu_b, sd_b, double, alpha, eps, gamma, n_ep, n_runs, seed=9, window=n_ep)
+        pairs = [(lefts[:, lo:hi].mean(axis=1), fast["left"][lo:hi].mean()) for lo, hi in [(0, 10), (10, 25), (25, 50)]]
+        for ref, value in pairs + [(np.array(finals), fast["q_left"][-1])]:
+            se = float(ref.std()) * math.sqrt(2.0 / n_runs)
+            assert abs(float(ref.mean()) - value) < 6.0 * se
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -488,18 +605,19 @@ def _(mo):
     A robot learns by trial and error which action pays off in each state.
     Q-learning stores one number for each state and action, and improves it after every step.
     Its target takes the max over noisy guesses, and that max lies too high on average.
-    This notebook lets you move every number of the update, of the bias and of its repair.
 
     | Where this idea lives in the repository | File |
     |---|---|
     | Exercises of the RL lessons | [`reinforcement_learning/exercises/`](../../reinforcement_learning/exercises/) |
     | DQN target with the max, in `DQN.update` | [`reinforcement_learning/exercises/ex2_dqn.py`](../../reinforcement_learning/exercises/ex2_dqn.py) |
     | SAC target with the min of two critics | [`reinforcement_learning/exercises/ex4_sac.py`](../../reinforcement_learning/exercises/ex4_sac.py) |
-    | Exercise 2, teach-back question 3 on Double DQN | [`reinforcement_learning/README.md`](../../reinforcement_learning/README.md) |
+    | Exercise 2, teach-back question 3 on Double DQN | [`reinforcement_learning/README.md`](../../reinforcement_learning/README.md#exercise-2-dqn-on-cartpole) |
+    | Q-learning target without a target network, `QLearning.compute_target` | [`pora_solutions/ch18/exercises/q_learning.py`](../../pora_solutions/ch18/exercises/q_learning.py) |
     | PoRA chapter 18, result 15: Q-learning | [`third_party/_digests/pora/reinforcement-learning.md`](../../third_party/_digests/pora/reinforcement-learning.md) |
 
     Notation: $s$ is the state, $a$ the action, $r$ the reward, $\gamma$ the discount and $\alpha$ the learning rate.
-    A hat marks a noisy estimate: $\hat Q$.
+    In sections 1 and 3, $Q$ is the table that the robot learns.
+    In section 2, $Q(a)$ is the true value of action $a$, and $\hat Q(a)$ is a noisy estimate of it.
     """)
     return
 
@@ -592,7 +710,7 @@ def _(ObservablePlot, mo, update_widget):
                 Target $y = r + \gamma \max_{{a'}} Q(s',a') = {_v["r"]:.1f} + {_v["gamma"]:.2f} \cdot {_v["m"]:.1f} = {td_target:.2f}$,
                 and TD error $\delta = y - Q = {td_error:.2f}$. One update gives $Q = {_v["q"]:.1f} + {_v["alpha"]:.2f} \cdot {td_error:.2f} = {q_new:.2f}$.
                 Blue: $Q$ when the reward is always $r$. Pale blue: $Q$ when the reward scatters with $\sigma_r = {_s["reward_noise"]:.1f}$.
-                Teal: the target $y$. The dashed gray curve is the blue curve before your last drag.
+                Teal: the target $y$. While you drag, a dashed gray curve shows the blue curve before the drag.
                 """
             ),
         ],
@@ -604,7 +722,7 @@ def _(ObservablePlot, mo, update_widget):
 @app.cell(hide_code=True)
 def _(mo, q_new, td_error, td_target, update_widget):
     _v, _s = update_widget.values, demo_settings()
-    _k = _s["observe_k"]
+    _k, _n = _s["observe_k"], _s["updates"]
     mo.md(rf"""
     **Analogy.** You keep a rating for a café. After each visit you move the rating a share $\alpha$ towards today's impression.
 
@@ -616,8 +734,11 @@ def _(mo, q_new, td_error, td_target, update_widget):
 
     **Observe.** Now $\delta = {td_error:.2f}$, and the new value ${q_new:.2f}$ lies a share $\alpha = {_v["alpha"]:.2f}$ of the way to $y = {td_target:.2f}$.
     After {_k} updates the gap shrinks to $(1-\alpha)^{{{_k}}} = {remaining_gap(_v["alpha"], _k):.3f}$ of its start.
-    With a noisy reward, $Q$ never settles.
-    Its spread stays at $\sigma_r \sqrt{{\alpha/(2-\alpha)}} = {stationary_spread(_v["alpha"], _s["reward_noise"]):.3f}$: a small $\alpha$ averages more targets.
+    With a constant $\alpha$ and a noisy reward, $Q$ never settles.
+    In the long run its spread is $\sigma_r \sqrt{{\alpha/(2-\alpha)}} = {stationary_spread(_v["alpha"], _s["reward_noise"]):.3f}$: a small $\alpha$ averages more targets.
+    After the {_n} updates of the plot, the spread has reached ${spread_after(_v["alpha"], _s["reward_noise"], _n):.3f}$.
+    A step size that decays, with $\sum_k \alpha_k = \infty$ and $\sum_k \alpha_k^2 < \infty$, lets $Q$ converge.
+    Sources: Sutton and Barto (2018), section 2.5; Watkins and Dayan (1992).
     """)
     return
 
@@ -627,8 +748,8 @@ def _(mo):
     mo.md(r"""
     ## 2. The max of noisy guesses lies too high
 
-    Each table entry is only an estimate: $\hat Q(a) = Q(a) + \sigma\,\varepsilon_a$ with independent standard normal $\varepsilon_a$.
-    Each estimate alone is fair: $\mathbb{E}[\hat Q(a)] = Q(a)$.
+    Each table entry is only an estimate $\hat Q(a)$ of the true value $Q(a)$: $\hat Q(a) = Q(a) + \sigma\,z_a$.
+    The noise terms $z_a$ are independent standard normals, so each estimate alone is fair: $\mathbb{E}[\hat Q(a)] = Q(a)$.
     The target of section 1 does not use one estimate. It uses the largest one.
     The max prefers estimates with a lucky positive error, so on average it lies too high:
 
@@ -645,7 +766,7 @@ def _(MODEL, STATE, TangleLatex, UNCERTAINTY, mo):
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
-                r"\hat Q(a) &= Q(a) + \note{ns}{\tangle{sigma}} \cdot \varepsilon_a, \quad a = 1, \dots, \note{nm}{\tangle{M}} \\"
+                r"\hat Q(a) &= Q(a) + \note{ns}{\tangle{sigma}} \cdot z_a, \quad a = 1, \dots, \note{nm}{\tangle{M}} \\"
                 r"Q(1) &= \note{ng}{\tangle{gap}}, \quad Q(2) = \dots = Q(M) = 0"
                 r"\end{aligned}"
             ),
@@ -722,6 +843,13 @@ def _(ObservablePlot, bias_widget, mo):
         width=480,
         height=280,
     )
+    if _m == 1:
+        _left = "With one action, the max (orange) is that one estimate: the two curves coincide."
+    elif tidy(e_max - _gap) == 0.0:
+        _left = f"The max of all {_m} estimates (orange) lies almost on top of it."
+    else:
+        _left = (f"The max of all {_m} estimates (orange) sits higher. "
+                 "The orange rule marks its mean, and the shaded band is the bias.")
     mo.vstack(
         [
             bias_widget,
@@ -729,10 +857,11 @@ def _(ObservablePlot, bias_widget, mo):
             mo.md(
                 rf"""
                 Left: one estimate of action 1 (blue) centers on its true value (dark gray rule).
-                The max of all {_m} estimates (orange) sits higher. The orange rule marks its mean, and the shaded band is the bias.
-                The dashed gray curve is the orange density before your last drag.
+                {_left}
+                While you drag, a dashed gray curve shows the orange density before the drag.
                 Right: the bias for 1 to {_s["max_actions"]} actions, for the single estimator (orange) and a double estimator (blue).
-                The ring marks your $M$.
+                The rings mark your $M$. In sections 2 and 3, orange marks the max and Q-learning.
+                Blue marks one estimate, the double estimator and double Q-learning.
                 """
             ),
         ],
@@ -744,6 +873,30 @@ def _(ObservablePlot, bias_widget, mo):
 @app.cell(hide_code=True)
 def _(bias_single, bias_widget, e_double, e_max, mc_check, mo, p_wrong):
     _v, _s = bias_widget.values, demo_settings()
+    _m, _sigma, _gap = int(round(_v["M"])), _v["sigma"], _v["gap"]
+    _mc = rf"A Monte Carlo run with {_s['mc_draws']:,} draws gives ${mc_check['max']:.3f}$."
+    if _m == 1:
+        _now = (rf"Now $\mathbb{{E}}[\max_a \hat Q] = {e_max:.3f} = Q(1)$: with one action, the max is that one estimate. "
+                rf"{_mc} The double estimator gives the same value, so neither estimator has a bias.")
+    else:
+        _single, _dbl = tidy(e_max - _gap), tidy(e_double - _gap)
+        if _gap > 0:
+            _pick = f"With probability {p_wrong:.0%}, the max picks an action that is worse than action 1."
+        else:
+            _pick = f"All actions tie, so no pick is worse: each action wins with probability 1/M, here {1.0 / _m:.0%}."
+        if abs(_dbl) > _single:
+            _off = "Here the double estimator is further off than the max."
+        elif _single > abs(_dbl):
+            _off = "Here the max is further off than the double estimator."
+        else:
+            _off = ""
+        _now = (
+            rf"Now $\mathbb{{E}}[\max_a \hat Q] = {e_max:.3f} \ge \max_a Q(a) = {_gap:.2f}$, so the max lies ${_single:.3f}$ too high. "
+            rf"{_mc} {_pick} Let $e_M$ be the mean of the max of $M$ standard normals. "
+            rf"For any lead, the bias is at most $\sigma\,e_M = {_sigma * expected_max(np.zeros(_m), 1.0):.3f}$, the bias of tied actions. "
+            rf"And $\sigma\,e_M \le \sigma\sqrt{{2 \ln M}} = {_sigma * math.sqrt(2.0 * math.log(_m)):.3f}$: the bias grows much slower than $M$. "
+            rf"A double estimator gives ${e_double:.3f}$, a bias of ${_dbl:+.3f}$: never above the truth. {_off}"
+        )
     mo.md(rf"""
     **Analogy.** Ten equally strong students write a noisy exam. The top score overstates the skill of its owner: the top score selects luck.
 
@@ -751,12 +904,10 @@ def _(bias_single, bias_widget, e_double, e_max, mc_check, mo, p_wrong):
 
     1. Set $M$ to 1. How large is the bias?
     2. Drag $M$ from 2 to 20. Does the bias grow like $M$, or much slower?
-    3. Drag the lead to three times $\sigma$. What happens to the orange bias, and to the blue curve?
+    3. Drag the lead to three times $\sigma$. What happens to the orange bias, and to the blue curve on the right?
 
-    **Observe.** Now $\mathbb{{E}}[\max_a \hat Q] = {e_max:.3f} \ge \max_a Q(a) = {_v["gap"]:.2f}$, so the max lies ${e_max - _v["gap"]:.3f}$ too high.
-    A Monte Carlo run with {_s["mc_draws"]:,} draws gives ${mc_check["max"]:.3f}$. The max picks a worse action in {p_wrong:.0%} of the draws.
-    The bias is ${bias_single[1]:.3f}$ for two actions and ${bias_single[-1]:.3f}$ for {_s["max_actions"]} actions.
-    For tied actions it grows only like $\sigma\sqrt{{2 \ln M}}$. A double estimator gives ${e_double:.3f}$, never above the truth.
+    **Observe.** {_now}
+    The bias of the max is ${bias_single[1]:.3f}$ for two actions and ${bias_single[-1]:.3f}$ for {_s["max_actions"]} actions.
     """)
     return
 
@@ -772,14 +923,21 @@ def _(mo):
 
     $$Q_A(s,a) \leftarrow Q_A(s,a) + \alpha\,\big(r + \gamma\, Q_B\big(s', \arg\max_{{a'}} Q_A(s',a')\big) - Q_A(s,a)\big).$$
 
-    The two tables learn from different samples, so their errors are independent.
-    The judge does not share the lucky errors of the chooser, so the target no longer lies too high.
+    The two tables learn from different samples, so the judge mostly does not share the lucky errors of the chooser.
+    That removes most of the upward push of the max.
+    Double DQN would change `DQN.update` of `ex2_dqn.py`: `q_net` chooses the next action, and `target_q_net` judges it.
+    With $d = 1$ at the end of an episode, its target is
+
+    $$y = r + \gamma\,(1 - d)\, Q_{{\text{{target}}}}\big(s', \arg\max_{{a'}} Q(s',a')\big).$$
+
     `ex4_sac.py` uses a related repair: its target takes the min of two critics.
-    Sources: van Hasselt (2010); Sutton and Barto (2018), section 6.7.
+    Sources: van Hasselt (2010); van Hasselt, Guez and Silver (2016); Sutton and Barto (2018), section 6.7.
 
     The trap below is Example 6.7 of Sutton and Barto. In state $A$ the action right ends the episode with reward 0.
     The action left leads to state $B$. There, every action ends the episode with a reward of negative mean.
     So left is a mistake. Both methods use $\alpha = {_s["alpha"]}$, $\varepsilon = {_s["eps"]}$ and $\gamma = {_s["gamma"]}$.
+    Q-learning acts $\varepsilon$-greedily on its table, double Q-learning on $Q_A + Q_B$.
+    The test `test_trap_runs_match_a_plain_loop` checks the simulation against a plain loop.
     """)
     return
 
@@ -801,7 +959,7 @@ def _(DATA, MODEL, TangleLatex, UNCERTAINTY, mo):
                 "sdB": {"value": 1.0, "min_value": 0, "max_value": 3, "step": 0.05, "digits": 2, "color": UNCERTAINTY},
             },
             notes={
-                "nb": "actions in B; each ends the episode",
+                "nb": "number of actions in B",
                 "mu": "average loss of each B action",
                 "sd": "noise of each reward in B",
             },
@@ -848,7 +1006,7 @@ def _(ObservablePlot, mo, trap_widget):
             x: { label: "episode" },
             y: { domain: [lo, hi], grid: true, label: "mean estimate of Q(A, left)" },
             marks: [
-                Plot.ruleY([right], { stroke: "#bbbbbb", strokeWidth: 1.5 }),
+                Plot.ruleY([right], { stroke: "#888888", strokeWidth: 1.5 }),
                 Plot.ruleY([truth], { stroke: "#444444", strokeWidth: 1.5 }),
                 Plot.line(rows, { x: "t", y: "q", stroke: "method", strokeWidth: 1.8 }),
             ],
@@ -859,6 +1017,9 @@ def _(ObservablePlot, mo, trap_widget):
         width=480,
         height=280,
     )
+    _lowest = min(float(q_trap["q_left"].min()), float(d_trap["q_left"].min()))
+    _reach = (f"So neither curve reaches the true value in {_s['episodes']} episodes."
+              if _lowest > trap_truth["q_left"] + 0.0005 else "")
     mo.vstack(
         [
             trap_widget,
@@ -867,9 +1028,12 @@ def _(ObservablePlot, mo, trap_widget):
                 rf"""
                 Left: the share of runs that go left in each episode, over {_s["runs"]} seeded runs.
                 Dark gray: the best policy, which goes left only when it explores.
-                Right: the mean estimate of $Q(A, \text{{left}})$. Dark gray: its true value $\gamma\,\mu_B = {trap_truth["q_left"]:.2f}$.
-                Light gray: $Q(A, \text{{right}}) = {trap_truth["q_right"]:.0f}$, which both methods learn exactly.
-                Where a curve lies above that line, left looks better than right on average.
+                Right: the mean estimate of $Q(A, \text{{left}})$.
+                Dark gray: its true value, $\gamma$ times the mean reward in $B$: ${trap_truth["q_left"]:.2f}$.
+                Gray: $Q(A, \text{{right}}) = {trap_truth["q_right"]:.0f}$, which both methods learn exactly.
+                Where a curve lies above the gray line, left looks better than right on average.
+                All estimates start at 0. Unvisited actions in $B$ keep that value, and the max picks it too.
+                Once right looks better, left is rare, so $Q(A, \text{{left}})$ learns slowly. {_reach}
                 Orange: Q-learning. Blue: double Q-learning.
                 """
             ),
@@ -880,11 +1044,39 @@ def _(ObservablePlot, mo, trap_widget):
 
 
 @app.cell(hide_code=True)
-def _(d_trap, mo, q_trap, trap_truth):
-    _s = demo_settings()
+def _(d_trap, mo, q_trap, trap_truth, trap_widget):
+    _v, _s = trap_widget.values, demo_settings()
+    _n_b, _right, _truth = int(round(_v["nB"])), trap_truth["q_right"], trap_truth["q_left"]
+    if q_trap["peak_q_left"] > _right + 0.0005:
+        _peak = rf"That is above $Q(A, \text{{right}}) = {_right:.0f}$, although the true value is ${_truth:.2f}$."
+        if _n_b == 1:
+            _peak += (r" With one action in $B$, the target has no max:"
+                      r" this rise comes from the $\varepsilon$-greedy choice in $A$."
+                      " Runs with a lucky estimate of left go left more often, so at first their estimate climbs further."
+                      " Runs with an unlucky estimate mostly go right, so their estimate almost stops falling."
+                      " The test `test_one_action_rise_needs_the_greedy_choice` replaces this choice with a fair coin,"
+                      " and the rise vanishes.")
+    else:
+        _peak = rf"It never rises visibly above $Q(A, \text{{right}}) = {_right:.0f}$."
+        if _n_b == 1:
+            _peak += r" With one action in $B$, the target has no max to pick a lucky error."
+        elif round(_v["sdB"], 2) == 0.0:
+            _peak += r" Without reward noise, the estimates in $B$ have no lucky errors for the max to pick."
+        else:
+            _spread = stationary_spread(_s["alpha"], _v["sdB"])
+            _peak += (r" As in section 1, each estimate in $B$ has the long-run spread"
+                      rf" ${_v['sdB']:.2f} \cdot \sqrt{{\alpha/(2-\alpha)}} = {_spread:.3f}$."
+                      rf" So the lucky errors that the max finds stay small against the loss ${_v['lossB']:.2f}$.")
+        if _n_b > 1:
+            _peak += r" At first, left still ties with right: unvisited actions in $B$ keep the start value 0."
+    _one = ""
+    if _n_b == 1:
+        _one = ("Double Q-learning repairs only the max in the target, so here it has nothing to repair. "
+                "It still splits its samples between two tables, so each table learns more slowly.")
+    _q_end, _d_end = tidy(q_trap["q_left"][-1] - _truth), tidy(d_trap["q_left"][-1] - _truth)
     mo.md(rf"""
-    **Analogy.** One judge picks the best of ten wines after a quick taste. A second judge then scores that wine with a fresh taste.
-    The second score carries no luck from the first taste.
+    **Analogy.** One judge picks the best of ten wines after a quick taste.
+    A second judge scores that wine with a fresh taste, so the score carries no luck of the first taste.
 
     **Do.** Predict first, then drag to check:
 
@@ -892,13 +1084,15 @@ def _(d_trap, mo, q_trap, trap_truth):
     2. Raise the number of actions in $B$ to 20. Which method moves more?
     3. Set the number of actions in $B$ to 1. Which method learns faster now?
 
-    **Observe.** In the first {_s["window"]} episodes, Q-learning goes left in {q_trap["first_left"]:.0%} of the runs.
+    **Observe.** In the first {_s["window"]} episodes, Q-learning goes left in {q_trap["first_left"]:.0%} of the episodes, averaged over the runs.
     Double Q-learning goes left in {d_trap["first_left"]:.0%}.
     The best policy goes left only when it explores, in $\varepsilon/2$ of the episodes: {optimal_left_share(_s["eps"]):.0%}.
     In the last {_s["window"]} episodes the shares are {q_trap["last_left"]:.0%} and {d_trap["last_left"]:.0%}.
     For Q-learning, the mean estimate of $Q(A, \text{{left}})$ peaks at ${q_trap["peak_q_left"]:.3f}$ in episode {q_trap["peak_episode"]}.
-    That is above $Q(A, \text{{right}}) = {trap_truth["q_right"]:.0f}$, although the true value is ${trap_truth["q_left"]:.2f}$.
+    {_peak}
     Double Q-learning peaks at ${d_trap["peak_q_left"]:.3f}$.
+    After {_s["episodes"]} episodes, the estimate minus the true value is ${_q_end:+.3f}$ for Q-learning and ${_d_end:+.3f}$ for double Q-learning.
+    {_one}
     """)
     return
 
@@ -912,13 +1106,18 @@ def _(mo):
 
             $$Q_k = (1-\alpha)^k Q_0 + \sum_{i=0}^{k-1} \alpha\,(1-\alpha)^{k-1-i}\, y_i.$$
 
-            Old targets get smaller weights. With one fixed target $y$: $Q_k - y = (1-\alpha)^k\,(Q_0 - y)$.
+            Old targets get smaller weights.
+            Sutton and Barto (2018), section 2.5, equation 2.6, call this an exponential recency-weighted average.
+            With one fixed target $y$: $Q_k - y = (1-\alpha)^k\,(Q_0 - y)$.
             The test `test_repeated_updates_match_a_loop_of_single_updates` compares this with a loop of single updates.
 
             Now let the targets scatter with variance $\sigma_r^2$, independent of each other and of $Q_k$.
             Then $\operatorname{Var} Q_{k+1} = (1-\alpha)^2 \operatorname{Var} Q_k + \alpha^2 \sigma_r^2$.
+            From a fixed $Q_0$, a geometric sum gives $\operatorname{Var} Q_k = \alpha\,\sigma_r^2\,\big(1 - (1-\alpha)^{2k}\big)/(2 - \alpha)$.
             At the fixed point $V = (1-\alpha)^2 V + \alpha^2 \sigma_r^2$, so $V = \alpha\,\sigma_r^2 / (2 - \alpha)$.
-            The test `test_constant_alpha_keeps_a_spread` checks it on one long seeded run.
+            This is the stationary variance of an AR(1) process with coefficient $1 - \alpha$ (Hamilton 1994, chapter 3).
+            The test `test_spread_after_k_updates_matches_parallel_runs` checks the first formula on many parallel runs.
+            The test `test_constant_alpha_keeps_a_spread` checks the second on one long seeded run.
             The test `test_q_learning_reaches_value_iteration` runs the update on a corridor and reaches the $Q^*$ of value iteration.
             """),
             "Derivation: the max lies too high": mo.md(r"""
@@ -930,22 +1129,40 @@ def _(mo):
 
             Equality needs the best action to win in every draw. With Gaussian noise and two or more actions, the inequality is strict.
 
-            The distribution of the max gives the exact size: $P(\max_a \hat Q(a) \le x) = \prod_a \Phi\big((x - Q(a))/\sigma\big)$.
+            Let $\Phi$ be the standard normal CDF. The distribution of the max gives the exact size:
+            $P(\max_a \hat Q(a) \le x) = \prod_a \Phi\big((x - Q(a))/\sigma\big)$.
             Differentiate it for the density, then integrate $x$ times the density on a grid.
+            Let $e_M$ be the mean of the max of $M$ standard normals.
             For $M$ tied actions the bias is $\sigma\,e_M$, with $e_2 = 1/\sqrt{\pi}$ and $e_3 = 3/(2\sqrt{\pi})$.
+            Any lead keeps the bias at or below $\sigma\,e_M$: $Q(a) \le \max Q$ gives $\max_a \hat Q(a) - \max Q \le \sigma \max_a z_a$.
             Tests: `test_expected_max_matches_textbook_values` (Harter 1961), `test_expected_max_of_two_matches_clark` (Clark 1961),
             `test_max_pdf_is_the_derivative_of_max_cdf` and `test_bias_curves_match_expected_max_and_monte_carlo`.
+
+            A bound shows how slowly $e_M$ grows. Fix $\lambda > 0$.
+            Use Jensen's inequality, bound the max by the sum, and use $\mathbb{E}[e^{\lambda z}] = e^{\lambda^2/2}$ for a standard normal $z$:
+
+            $$e^{\lambda e_M} \le \mathbb{E}\big[e^{\lambda \max_a z_a}\big] \le \sum_a \mathbb{E}\big[e^{\lambda z_a}\big] = M\,e^{\lambda^2/2}.$$
+
+            Take the log and divide by $\lambda$: $e_M \le \ln M / \lambda + \lambda / 2$.
+            For $M \ge 2$, the choice $\lambda = \sqrt{2 \ln M}$ gives $e_M \le \sqrt{2 \ln M}$.
+            Source: Boucheron, Lugosi and Massart (2013), section 2.5.
+            The test `test_expected_max_stays_below_the_maximal_inequality` checks the bound for $M = 2$ to $20$.
             """),
             "Derivation: the double estimator does not overestimate": mo.md(r"""
+            Take the setting of section 2 with two tables of estimates, $\hat Q_A(a)$ and $\hat Q_B(a)$.
             Table $A$ picks $\hat a = \arg\max_a \hat Q_A(a)$. This choice depends only on the noise of table $A$.
-            Table $B$ has its own noise, independent of table $A$. So for each fixed choice, $\mathbb{E}[\hat Q_B(\hat a) \mid \hat a] = Q(\hat a)$.
-            Average over the choices:
+            Assume that table $B$ has its own noise, independent of table $A$.
+            Then for each fixed choice, $\mathbb{E}[\hat Q_B(\hat a) \mid \hat a] = Q(\hat a)$. Average over the choices:
 
             $$\mathbb{E}\big[\hat Q_B(\hat a)\big] = \sum_a P(\hat a = a)\, Q(a) \;\le\; \max_a Q(a).$$
 
             A weighted mean never exceeds the largest value. It equals the max when all actions tie.
-            When table $A$ picks a worse action, the double estimate lies too low. It never drops below the smallest true value.
-            Tests: `test_double_estimator_matches_monte_carlo` and `test_double_estimator_never_overestimates`.
+            Each pick of a worse action pulls the mean of the double estimate down.
+            Its mean never drops below the smallest true value.
+            In double Q-learning the independence holds only roughly.
+            Both tables learn along the same episodes, and the robot acts on $Q_A + Q_B$.
+            Tests: `test_double_estimator_matches_monte_carlo`, `test_pick_probabilities_match_monte_carlo`
+            and `test_double_estimator_never_overestimates`.
             """),
         }
     )
@@ -961,21 +1178,26 @@ def _(mo):
             ## 4. Teach back
 
             **Teach back.** A gripper can choose one of {_c["m"]} grasps for a cup. All grasps are equally good, with true value {_c["value"]:.2f}.
-            Each value estimate carries noise $\sigma = {_c["sigma"]:.2f}$. On average, which target does Q-learning use?
-            Which target does double Q-learning use? Answer aloud before you open the answer.
+            Each value estimate carries noise $\sigma = {_c["sigma"]:.2f}$.
+            The mean of the max of {_c["m"]} standard normals is $e_{{{_c["m"]}}} = {_c["e_m"]:.3f}$.
+            With $r = {_c["r"]:.0f}$ and $\gamma = {_c["gamma"]:.0f}$, each target uses only the {_c["m"]} grasp estimates.
+            Explain why, on average, the Q-learning target lies higher than the double Q-learning target, and by how much.
+            Answer aloud before you open the answer.
             """),
             mo.accordion(
                 {
                     "Answer": mo.md(rf"""
-                    Q-learning takes the max of {_c["m"]} estimates.
-                    On average that is ${_c["value"]:.2f} + {_c["sigma"]:.2f} \cdot e_{{{_c["m"]}}} = {_c["value"]:.2f} + {_c["sigma"]:.2f} \cdot {_c["e_m"]:.3f} = {_c["single"]:.3f}$.
-                    So the target lies {_c["bias"]:.3f} too high.
-                    Double Q-learning lets one table choose and the other judge. Its target is {_c["double"]:.3f} on average: the true value.
+                    Q-learning takes the max of the {_c["m"]} estimates, and the max picks the luckiest error.
+                    On average its target is $r + \gamma\,(Q + \sigma\,e_{{{_c["m"]}}}) = {_c["r"]:.0f} + {_c["gamma"]:.0f} \cdot ({_c["value"]:.2f} + {_c["sigma"]:.2f} \cdot {_c["e_m"]:.3f}) = {_c["single"]:.3f}$.
+                    So it lies $\sigma\,e_{{{_c["m"]}}} = {_c["bias"]:.3f}$ too high.
+                    Double Q-learning lets table $A$ choose a grasp and table $B$ judge it.
+                    Table $B$ has its own noise, so its estimate of the chosen grasp is fair.
+                    All grasps have the true value {_c["value"]:.2f}, so the double target is {_c["double"]:.3f} on average: the true value.
                     """)
                 }
             ),
             mo.md(r"""
-            **Gap check.** If the answer did not come, reread section 2 and the second derivation.
+            **Gap check.** If the answer did not come, reread sections 2 and 3, and the second and third derivations.
             Then read Sutton and Barto (2018), section 6.7, and van Hasselt (2010).
             """),
         ]

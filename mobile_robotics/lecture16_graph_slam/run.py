@@ -465,7 +465,7 @@ def main() -> None:
 
     target = course.target_name(args.target)
     m = course.load(HERE, target)
-    out = course.figures_dir(HERE)
+    out = course.figures_dir(HERE, quick=args.quick)
     suffix = "" if target == "solution" else "_exercise"
     seeds = 5 if args.quick else 20
     t_start = time.perf_counter()

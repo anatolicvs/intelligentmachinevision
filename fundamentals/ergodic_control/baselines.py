@@ -1,5 +1,6 @@
 """Three baselines for coverage and search: lawnmower sweep, random walk, greedy "go to the peak".
 
+What each baseline does:
     lawnmower    drive parallel lanes over the whole room, like mowing a lawn. Ignores the target density.
     random walk  drive straight, change the heading by a small random angle at each step.
     greedy       drive to the cell with the highest density and stay there. In a search, the density is the

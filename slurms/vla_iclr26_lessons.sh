@@ -21,9 +21,8 @@
 # Never V100: the torch wheels of this repository have no sm_70 kernels. Keep the GPU class default.
 #
 # pixi and the lock file (measured with probe jobs 26015903 and 26015904 on 2026-11-28):
-#   pixi.lock of this repository has version 7. pixi 0.83.0 reads it. pixi 0.56.0 and 0.63.2 do not.
+#   pixi.lock of this repository has version 7. pixi 0.83.0 reads it. pixi 0.56.0 and 0.63.2 (~/.pixi/bin/pixi) do not.
 #   The pixi on PATH can differ from node to node, for example when an environment module gives it.
-#   ~/.pixi/bin/pixi (0.63.2) does not read the lock file either.
 #   Job 26014744 failed for this reason: "The lock file version is 7, but only up to including version 6 is supported".
 # This script therefore tests each pixi it can find and takes the first one that reads the lock file.
 # It stops in the first seconds, with the list of what it tried, if none does.

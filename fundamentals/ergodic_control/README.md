@@ -29,7 +29,7 @@ The lesson has five stages. Each stage is one file with tests.
 | 4. HEDAC | Heat flows around obstacles. The robot walks uphill. | [`hedac.py`](hedac.py) | (4.82) to (4.95), pages 70-73 | `hedac_ergodic_control.ipynb`, 3, 6, 7 |
 | 5. Search | The TurtleBot3 Lime searches its room for one object. | [`search.py`](search.py) | Section 6.1, pages 104-105 | none |
 
-Measured on 2026-11-28, Slurm job 26015262, node `max-wn155` (section 11 has all tables):
+Measured on 2026-11-28, Slurm job 26015262, one CPU node (section 11 has all tables):
 
 | Question | Answer |
 |---|---|
@@ -157,7 +157,7 @@ What we reuse, and what does not fit:
 
 | Need | Value |
 |---|---|
-| Environment A (all parts) | uv environment `/data/dust/group/it/crystalsfirst/aytac/ergodic/venv`, Python 3.12, outside the repository |
+| Environment A (all parts) | uv environment `$IMV_DATA/ergodic/venv`, Python 3.12, outside the repository |
 | Environment B (lesson only) | pixi environment `pora` of the repository. It has NumPy, SciPy and Matplotlib. |
 | Packages of the lesson code | NumPy, SciPy, Matplotlib. No GPU. |
 | Packages of the sandbox notebooks | JAX (CPU), jaxlie, lqrax, plotly, pillow, requests, tqdm, nbclient, ipykernel, ffmpeg |
@@ -167,8 +167,9 @@ What we reuse, and what does not fit:
 Install environment A once, on a login node:
 
 ```bash
-source /etc/profile.d/modules.sh && module load maxwell pixi
-V=/data/dust/group/it/crystalsfirst/aytac/ergodic/venv
+# Run from the repository root.
+source tools/env.sh
+V=$IMV_DATA/ergodic/venv
 pixi exec uv venv --python 3.12 $V
 pixi exec uv pip install --python $V/bin/python numpy scipy 'matplotlib<3.11' tqdm plotly pillow requests jax jaxlie lqrax nbclient nbformat ipykernel pytest mujoco imageio-ffmpeg
 ln -sf "$($V/bin/python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" $V/bin/ffmpeg
@@ -176,36 +177,36 @@ ln -sf "$($V/bin/python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmp
 
 ## 5. Quickstart
 
-Run each command from `repository root`.
+Run each command from the repository root. Run `source tools/env.sh` first: it sets `IMV_DATA`.
 
 1. Run the demo. It prints the numbers of the five stages and saves `figures/00_demo.png` (9 s on a compute node).
 
    ```bash
-   cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m fundamentals.ergodic_control.demo
+   "$IMV_DATA/ergodic/venv/bin/python" -m fundamentals.ergodic_control.demo
    ```
 
 2. Run the 45 tests (about 21 s on a compute node).
 
    ```bash
-   cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m pytest -q -p no:cacheprovider fundamentals/ergodic_control
+   "$IMV_DATA/ergodic/venv/bin/python" -m pytest -q -p no:cacheprovider fundamentals/ergodic_control
    ```
 
 3. Submit the Slurm job. It runs the tests, the demo, the experiments and the six sandbox notebooks.
 
    ```bash
-   cd repository root && sbatch slurms/ergodic_control.sh
+   tools/submit.sh slurms/ergodic_control.sh
    ```
 
 4. Read the log of the job.
 
    ```bash
-   ls -t logs/ergodic_control_*.out | head -1 | xargs tail -n 120
+   ls -t "${IMV_LOGS:-logs}"/ergodic_control_*.out | head -1 | xargs tail -n 120
    ```
 
 The same demo and tests run in the repository environment:
 
 ```bash
-cd repository root && module load maxwell pixi && pixi run --frozen -e pora python -m fundamentals.ergodic_control.demo
+pixi run --frozen -e pora python -m fundamentals.ergodic_control.demo
 ```
 
 Demo output in job 26015262 (seed 0, 180 s):
@@ -237,21 +238,49 @@ The metric compares the blurred photos. A strong blur keeps only large shapes.
 The weight `lam_k` is the blur: coarse cosine shapes count much, fine shapes count little.
 
 **Equations.** The room is a rectangle with sides `L_1`, `L_2` (page 44).
+Each cosine function `f_k` is one shape on the room.
+The target and the path each get one mean for each shape.
 
 ```math
-f_k(x) = \frac{1}{h_k} \prod_i \cos\Big(\frac{k_i \pi}{L_i} x_i\Big) \quad (4.1) \qquad c_k = \int f_k\, q\, dx \quad (4.3) \qquad \phi_k = \frac{1}{T}\int_0^T f_k\big(s(t)\big)\, dt \quad (4.6)
+f_k(x) = \textcolor{#7d6cc4}{\frac{1}{h_k}} \prod_i \cos\Big(\frac{k_i \pi}{\textcolor{#7d6cc4}{L_i}} x_i\Big) \quad (4.1) \qquad \textcolor{#168874}{c_k} = \int f_k\, \textcolor{#168874}{q}\, dx \quad (4.3) \qquad \textcolor{#3078db}{\phi_k} = \frac{1}{T}\int_0^T f_k\big(\textcolor{#3078db}{s(t)}\big)\, dt \quad (4.6)
 ```
 
 ```math
-D = \sum_k \lambda_k (\phi_k - c_k)^2, \qquad \lambda_k = (1 + \lVert k \rVert^2)^{-\frac{d+1}{2}} \quad (4.7)
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{\tfrac{1}{h_k}} &\quad \textcolor{#7d6cc4}{\textbf{normalizer}\text{: gives each cosine a norm of 1}}
+\\ \textcolor{#7d6cc4}{L_i} &\quad \textcolor{#7d6cc4}{\textbf{side length}\text{: size of the room along axis } i}
+\\ \textcolor{#168874}{c_k} &\quad \textcolor{#168874}{\textbf{target coefficient}\text{: mean of } f_k \text{ under the target}}
+\\ \textcolor{#168874}{q} &\quad \textcolor{#168874}{\textbf{target density}\text{: where the robot should spend time}}
+\\ \textcolor{#3078db}{\phi_k} &\quad \textcolor{#3078db}{\textbf{trajectory coefficient}\text{: time average of } f_k \text{ along the path}}
+\\ \textcolor{#3078db}{s(t)} &\quad \textcolor{#3078db}{\textbf{robot state}\text{: the position at time } t}
+\end{aligned}
 ```
+
+The metric sums the weighted squared gaps between the two lists of means.
+
+```math
+D = \sum_k \textcolor{#c05192}{\lambda_k} (\textcolor{#3078db}{\phi_k} - \textcolor{#168874}{c_k})^2, \qquad \lambda_k = (1 + \lVert k \rVert^2)^{\textcolor{#7d6cc4}{-\frac{d+1}{2}}} \quad (4.7)
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{\lambda_k} &\quad \textcolor{#c05192}{\textbf{weight}\text{: coarse shapes count more than fine shapes}}
+\\ \textcolor{#3078db}{\phi_k} &\quad \textcolor{#3078db}{\textbf{trajectory coefficient}\text{: where the robot was}}
+\\ \textcolor{#168874}{c_k} &\quad \textcolor{#168874}{\textbf{target coefficient}\text{: where the robot should be}}
+\\ \textcolor{#7d6cc4}{-\tfrac{d+1}{2}} &\quad \textcolor{#7d6cc4}{\textbf{decay exponent}\text{: } d \text{ is the space dimension}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/18_ergodic_coverage.py`](../../interactive_math/robotics/18_ergodic_coverage.py).
 
 The code uses 10 indices for each dimension: 100 coefficients.
 
 **Do.**
 
 ```bash
-cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m pytest -q -p no:cacheprovider fundamentals/ergodic_control -k "basis or coefficient or metric or order or room_size"
+"$IMV_DATA/ergodic/venv/bin/python" -m pytest -q -p no:cacheprovider fundamentals/ergodic_control -k "basis or coefficient or metric or order or room_size"
 ```
 
 **Observe.** Experiment E0 draws independent samples of the target and computes the metric (10 seeds).
@@ -307,13 +336,37 @@ The robot is a ball that rolls downhill. Each second of the ball fills the hole 
 So the ball does not stay: when a hole is full, another hole is deeper.
 
 **Equations.** Pages 67-68.
+The vector `B` points where a move raises the metric fastest.
 
 ```math
-B(t) = \sum_k \lambda_k \big(\phi_k(t) - c_k\big) \nabla f_k\big(s(t)\big) \quad (4.74)
+B(t) = \sum_k \textcolor{#c05192}{\lambda_k} \big(\textcolor{#3078db}{\phi_k(t)} - \textcolor{#168874}{c_k}\big) \textcolor{#7d6cc4}{\nabla f_k\big(s(t)\big)} \quad (4.74)
 ```
 
 ```math
-\dot x = u:\quad u = -u_{max} \frac{B}{\lVert B \rVert} \quad (4.73) \qquad\qquad \ddot x = u:\quad u = -u_{max} \frac{c\,v + B}{\lVert c\,v + B \rVert} \quad (4.76)
+% legend
+\begin{aligned}
+\textcolor{#c05192}{\lambda_k} &\quad \textcolor{#c05192}{\textbf{weight}\text{: coarse shapes count more than fine shapes}}
+\\ \textcolor{#3078db}{\phi_k(t)} &\quad \textcolor{#3078db}{\textbf{trajectory coefficient}\text{: time average up to now}}
+\\ \textcolor{#168874}{c_k} &\quad \textcolor{#168874}{\textbf{target coefficient}\text{: where the robot should be}}
+\\ \textcolor{#7d6cc4}{\nabla f_k\big(s(t)\big)} &\quad \textcolor{#7d6cc4}{\textbf{basis slope}\text{: how } f_k \text{ changes at the robot}}
+\end{aligned}
+```
+
+Each law gives a command of full size against `B`.
+The double integrator also brakes with its velocity.
+
+```math
+\dot x = u:\quad \textcolor{#3078db}{u} = -\textcolor{#7d6cc4}{u_{max}} \frac{B}{\lVert B \rVert} \quad (4.73) \qquad\qquad \ddot x = u:\quad u = -u_{max} \frac{\textcolor{#c05192}{c}\,\textcolor{#3078db}{v} + B}{\lVert c\,v + B \rVert} \quad (4.76)
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{u} &\quad \textcolor{#3078db}{\textbf{control input}\text{: speed (4.73) or acceleration (4.76)}}
+\\ \textcolor{#7d6cc4}{u_{max}} &\quad \textcolor{#7d6cc4}{\textbf{limit}\text{: the largest speed or acceleration}}
+\\ \textcolor{#c05192}{c} &\quad \textcolor{#c05192}{\textbf{damping weight}\text{: brakes the robot when it moves fast}}
+\\ \textcolor{#3078db}{v} &\quad \textcolor{#3078db}{\textbf{velocity}\text{: the current speed of the robot}}
+\end{aligned}
 ```
 
 The paper gives no law for a differential-drive robot (page 77: "additional techniques required").
@@ -323,7 +376,7 @@ The command then goes through the wheel-speed limit of `lime_lab`.
 **Do.**
 
 ```bash
-cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m pytest -q -p no:cacheprovider fundamentals/ergodic_control -k smc
+"$IMV_DATA/ergodic/venv/bin/python" -m pytest -q -p no:cacheprovider fundamentals/ergodic_control -k smc
 ```
 
 **Observe.** Experiment E1: empty 6 m x 5 m room, 180 s, 10 seeds. Each seed has a new target and a new start.
@@ -368,13 +421,37 @@ Then it changes all controls together so that the robot can still drive the path
 The iLQR method is an editor: it has the whole route on paper and revises it many times.
 
 **Equations.** Pages 60-62.
+The vector `a(t)` tells how the metric changes when the path point at `t` moves.
 
 ```math
-a(t) = \frac{2}{T} \sum_k \lambda_k (\phi_k - c_k) \nabla f_k\big(s(t)\big) \quad (4.56)
+a(t) = \textcolor{#7d6cc4}{\frac{2}{T}} \sum_k \textcolor{#c05192}{\lambda_k} (\textcolor{#3078db}{\phi_k} - \textcolor{#168874}{c_k}) \textcolor{#7d6cc4}{\nabla f_k\big(s(t)\big)} \quad (4.56)
 ```
 
 ```math
-\min_v \int_0^T a^\top z + b^\top v + \lVert z \rVert_Q^2 + \lVert v \rVert_R^2\, dt \quad \text{subject to} \quad \dot z = A z + B v,\ z(0) = 0 \quad (4.54)
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{\tfrac{2}{T}} &\quad \textcolor{#7d6cc4}{\textbf{factor}\text{: from the square and the time average}}
+\\ \textcolor{#c05192}{\lambda_k} &\quad \textcolor{#c05192}{\textbf{weight}\text{: coarse shapes count more than fine shapes}}
+\\ \textcolor{#3078db}{\phi_k} &\quad \textcolor{#3078db}{\textbf{trajectory coefficient}\text{: time average over the whole path}}
+\\ \textcolor{#168874}{c_k} &\quad \textcolor{#168874}{\textbf{target coefficient}\text{: where the robot should be}}
+\\ \textcolor{#7d6cc4}{\nabla f_k\big(s(t)\big)} &\quad \textcolor{#7d6cc4}{\textbf{basis slope}\text{: how } f_k \text{ changes at the robot}}
+\end{aligned}
+```
+
+Each iteration solves this LQR problem for a small change `v` of the controls.
+The terms `a` and `b` are the cost gradients.
+
+```math
+\min_v \int_0^T a^\top z + b^\top v + \textcolor{#c05192}{\lVert z \rVert_Q^2} + \textcolor{#c05192}{\lVert v \rVert_R^2}\, dt \quad \text{subject to} \quad \dot z = \textcolor{#7d6cc4}{A z + B v},\ z(0) = 0 \quad (4.54)
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{\lVert z \rVert_Q^2} &\quad \textcolor{#c05192}{\textbf{state penalty}\text{: weight } Q \text{ keeps the path change small}}
+\\ \textcolor{#c05192}{\lVert v \rVert_R^2} &\quad \textcolor{#c05192}{\textbf{control penalty}\text{: weight } R \text{ keeps the control change small}}
+\\ \textcolor{#7d6cc4}{A z + B v} &\quad \textcolor{#7d6cc4}{\textbf{linearized model}\text{: how control changes move the path}}
+\end{aligned}
 ```
 
 One iteration of our code:
@@ -396,7 +473,7 @@ The weight of the limit term grows in three stages: 1, 10, 100.
 **Do.**
 
 ```bash
-cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m pytest -q -p no:cacheprovider fundamentals/ergodic_control -k "lqr or ilqr or tracker"
+"$IMV_DATA/ergodic/venv/bin/python" -m pytest -q -p no:cacheprovider fundamentals/ergodic_control -k "lqr or ilqr or tracker"
 ```
 
 **Observe.** Experiment E1, 10 seeds. "Simple start": the first guess is one slow straight line. "SMC start": the SMC path.
@@ -462,9 +539,23 @@ The robot walks uphill in the heat. The heat came around the obstacle, so the up
 A dog follows the stronger smell. It reaches the kitchen through the doors.
 
 **Equations.** Pages 70-73.
+The source `mu` heats the places that still need visits.
+The heat spreads into the potential `psi`.
 
 ```math
-e = (K_\sigma * q) - c_\sigma \quad (4.83) \qquad \mu = \max(e, 0)^2 \quad (4.88) \qquad k \Delta \psi - \psi + \mu = 0 \quad (4.87) \qquad n \cdot \nabla \psi = 0 \text{ on walls} \quad (4.90)
+\textcolor{#bd601c}{e} = (\textcolor{#168874}{K_\sigma * q}) - \textcolor{#3078db}{c_\sigma} \quad (4.83) \qquad \mu = \textcolor{#bd601c}{\max(e, 0)^2} \quad (4.88) \qquad \textcolor{#7d6cc4}{k} \Delta \psi - \psi + \mu = 0 \quad (4.87) \qquad \textcolor{#7d6cc4}{n \cdot \nabla \psi = 0} \text{ on walls} \quad (4.90)
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#bd601c}{e} &\quad \textcolor{#bd601c}{\textbf{coverage error}\text{: target share minus robot share}}
+\\ \textcolor{#168874}{K_\sigma * q} &\quad \textcolor{#168874}{\textbf{smoothed target}\text{: target density blurred by the kernel}}
+\\ \textcolor{#3078db}{c_\sigma} &\quad \textcolor{#3078db}{\textbf{smoothed coverage}\text{: blurred time share of the robot}}
+\\ \textcolor{#bd601c}{\max(e, 0)^2} &\quad \textcolor{#bd601c}{\textbf{heat source}\text{: only missing visits make heat}}
+\\ \textcolor{#7d6cc4}{k} &\quad \textcolor{#7d6cc4}{\textbf{diffusion coefficient}\text{: how far the heat spreads}}
+\\ \textcolor{#7d6cc4}{n \cdot \nabla \psi = 0} &\quad \textcolor{#7d6cc4}{\textbf{wall condition}\text{: no heat flows through a wall}}
+\end{aligned}
 ```
 
 The code builds the 5-point Laplacian (4.91) on the free cells of the map.
@@ -482,7 +573,7 @@ Test `test_hedac_moves_up_the_potential`: `+grad psi` gives a metric below 0.1; 
 **Do.**
 
 ```bash
-cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m pytest -q -p no:cacheprovider fundamentals/ergodic_control -k "hedac or laplacian or heat or potential"
+"$IMV_DATA/ergodic/venv/bin/python" -m pytest -q -p no:cacheprovider fundamentals/ergodic_control -k "hedac or laplacian or heat or potential"
 ```
 
 **Observe.** Experiment E2: Lime room with pillar, crate and divider, 180 s, 10 seeds.
@@ -564,7 +655,7 @@ Search strategies:
 **Do.**
 
 ```bash
-cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m pytest -q -p no:cacheprovider fundamentals/ergodic_control -k "search or sensor or belief or navigator"
+"$IMV_DATA/ergodic/venv/bin/python" -m pytest -q -p no:cacheprovider fundamentals/ergodic_control -k "search or sensor or belief or navigator"
 ```
 
 **Observe.** Experiment E3: 20 seeds, 400 s. "Saved" is the paired difference to the lawnmower on the same seed.
@@ -615,7 +706,7 @@ A failed search counts as 400 s in the "time of the drawn object".
 
 ## 11. Measured results
 
-Run: Slurm job 26015262, 2026-11-28, node `max-wn155`, 32 processes, 46.8 s for 710 runs.
+Run: Slurm job 26015262, 2026-11-28, one CPU node, 32 processes, 46.8 s for 710 runs.
 Seeds: 0 to 9 (E1, E2, E4, E5) and 0 to 19 (E3).
 Each seed sets the target mixture, the start position and the start heading.
 
@@ -717,31 +808,31 @@ Change one number, run the demo, and compare with the tables.
 1. Use 25 coefficients in place of 100.
 
    ```bash
-   cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m fundamentals.ergodic_control.demo --num-k 5
+   "$IMV_DATA/ergodic/venv/bin/python" -m fundamentals.ergodic_control.demo --num-k 5
    ```
 
 2. Make the brake of the double integrator strong.
 
    ```bash
-   cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m fundamentals.ergodic_control.demo --damping 1.0
+   "$IMV_DATA/ergodic/venv/bin/python" -m fundamentals.ergodic_control.demo --damping 1.0
    ```
 
 3. Make the heat of HEDAC local.
 
    ```bash
-   cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m fundamentals.ergodic_control.demo --diffusion 0.01
+   "$IMV_DATA/ergodic/venv/bin/python" -m fundamentals.ergodic_control.demo --diffusion 0.01
    ```
 
 4. Give the search a weak sensor.
 
    ```bash
-   cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m fundamentals.ergodic_control.demo --sensor-rate 0.5
+   "$IMV_DATA/ergodic/venv/bin/python" -m fundamentals.ergodic_control.demo --sensor-rate 0.5
    ```
 
 5. Use a different target and start.
 
    ```bash
-   cd repository root && /data/dust/group/it/crystalsfirst/aytac/ergodic/venv/bin/python -m fundamentals.ergodic_control.demo --seed 3
+   "$IMV_DATA/ergodic/venv/bin/python" -m fundamentals.ergodic_control.demo --seed 3
    ```
 
 Predict the result before each run. Then explain the difference to another person in two sentences.
@@ -781,8 +872,8 @@ Slurm job [`slurms/ergodic_control.sh`](../../slurms/ergodic_control.sh):
 | `QUICK` | 1 runs a smoke test: 2 seeds, short runs, no figures | 0 |
 | `WORKERS` | Parallel processes of the experiments | `SLURM_CPUS_PER_TASK` (32) |
 | `NOTEBOOKS` | 0 skips the sandbox notebooks | 1 |
-| `VENV` | The uv environment | `/data/dust/group/it/crystalsfirst/aytac/ergodic/venv` |
-| `RUNS` | Directory for the executed notebooks | `/data/dust/group/it/crystalsfirst/aytac/ergodic/runs` |
+| `VENV` | The uv environment | `$IMV_DATA/ergodic/venv` |
+| `RUNS` | Directory for the executed notebooks | `$IMV_DATA/ergodic/runs` |
 
 ## 15. Verification
 
@@ -791,8 +882,8 @@ Slurm job [`slurms/ergodic_control.sh`](../../slurms/ergodic_control.sh):
 | Tests, environment A | `sbatch slurms/ergodic_control.sh` | Job 26015262: 45 passed in 21 s |
 | Tests, environment `pora` | `pixi run --frozen -e pora python -m pytest -q fundamentals/ergodic_control` | 45 passed in 52 s (login node) |
 | All lessons, environment `pora` | `pixi run --frozen -e pora fund-test` | 220 passed, 6 skipped in 106 s (login node). No skip is in this lesson. |
-| Smoke job | `sbatch --export=ALL,QUICK=1 slurms/ergodic_control.sh` | Job 26015263, `max-wn143`: COMPLETED in 2 min 56 s |
-| Full job | `sbatch slurms/ergodic_control.sh` | Job 26015262, `max-wn155`: COMPLETED in 3 min 32 s |
+| Smoke job | `tools/submit.sh --export=ALL,QUICK=1 slurms/ergodic_control.sh` | Job 26015263: COMPLETED in 2 min 56 s |
+| Full job | `tools/submit.sh slurms/ergodic_control.sh` | Job 26015262: COMPLETED in 3 min 32 s |
 | Experiments | Inside the full job | 710 runs in 46.8 s with 32 processes |
 | Figures from the result files | `python -m fundamentals.ergodic_control.experiments --figures-only` | Login node: 7 of 7 figures have the same pixels as in job 26015262 |
 | Sandbox notebooks | Inside both jobs | 6 of 6 pass |
@@ -816,8 +907,8 @@ First run of the notebooks, on the login node with matplotlib 3.11.2 and no ffmp
 | `hedac_ergodic_control.ipynb` | Cell 9: `ValueError: Invalid value of type 'builtins.tuple' received for the 'color' property of scatter.line` | `matplotlib<3.11` (3.10.9 gives the color as a hex string) |
 | `hedac_ergodic_control.ipynb` | Cell 10: the same ffmpeg error | The ffmpeg link |
 
-The compute nodes `max-wn155` and `max-wn143` reached `raw.githubusercontent.com`.
-The executed notebooks are in `/data/dust/group/it/crystalsfirst/aytac/ergodic/runs/upstream_26015262/`.
+The two compute nodes of these jobs reached `raw.githubusercontent.com`.
+The executed notebooks are in `$IMV_DATA/ergodic/runs/upstream_26015262/`.
 The clone in `third_party/` has no new file.
 
 ### What did not run, and what the tests do not cover

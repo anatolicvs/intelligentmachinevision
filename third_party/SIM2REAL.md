@@ -323,6 +323,25 @@ This is an asymmetric actor-critic: the teacher sees more than the student. Sour
 | Smoothing | none | 0.5 | `sim/constant.py:69` |
 | Limits | none | Joint limits from `ACTION_CLIP_MIN/MAX` | `sim/constant.py:70-85` |
 
+The two laws turn one action into a joint target. The state policy sets a pose. The vision policy adds a small step.
+
+```math
+\begin{aligned}
+\text{state policy:}\quad \textcolor{#3078db}{q_{\text{target}}} &= q_{\text{hover}} + \textcolor{#c05192}{s} \cdot \textcolor{#3078db}{a}
+\\ \text{vision policy:}\quad \textcolor{#3078db}{q_{\text{target}}} &\mathrel{+}= \text{smooth}(\textcolor{#c05192}{s} \cdot \text{clip}(\textcolor{#3078db}{a}, \textcolor{#7d6cc4}{-1, 1}))
+\end{aligned}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{q_{\text{target}}} &\quad \textcolor{#3078db}{\textbf{joint target}\text{: the pose that the servo PD loop tracks}}
+\\ \textcolor{#c05192}{s} &\quad \textcolor{#c05192}{\textbf{action scale}\text{: radians for one unit of action}}
+\\ \textcolor{#3078db}{a} &\quad \textcolor{#3078db}{\textbf{action}\text{: the policy output, 6 values}}
+\\ \textcolor{#7d6cc4}{-1, 1} &\quad \textcolor{#7d6cc4}{\textbf{clip range}\text{: bounds of the action before scaling}}
+\end{aligned}
+```
+
 The vision policy can move a joint by 0.05 rad in one 0.1 s step at most. That is 0.5 rad/s.
 A wrong action thus cannot throw the arm. The source comment names this reason: "for smooth control & scalable deploy".
 
@@ -410,9 +429,9 @@ Thousands of simulated arms try the task at once. PPO makes good actions more pr
 Commands:
 
 ```bash
-cd repository root
-sbatch --partition=hpcgwgpu --time=0-06:00:00 --export=ALL,ENV_NAME=SO101PickCube slurms/playground_rl.sh
-sbatch --partition=hpcgwgpu --time=1-00:00:00 --export=ALL,ENV_NAME=SO101PickCubeVision slurms/playground_rl.sh
+# Run from the repository root.
+tools/submit.sh --time=0-06:00:00 --export=ALL,ENV_NAME=SO101PickCube slurms/playground_rl.sh
+tools/submit.sh --time=1-00:00:00 --export=ALL,ENV_NAME=SO101PickCubeVision slurms/playground_rl.sh
 ```
 
 Results on H200 nodes:
@@ -450,12 +469,12 @@ Algorithm of `ROOT/tools/sim2sim_eval.py`:
 7. Write `sim2sim_cpp.json` with the success rate into the run directory.
 
 ```bash
-cd repository root
+# Run from the repository root.
 PY=third_party/mujoco_playground/.venv/bin/python
 $PY tools/sim2sim_eval.py --env SO101PickCube \
-    --run /data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_25764966 --episodes 20
+    --run "$HOME/rslrl_logs/SO101PickCube/seed0_25764966" --episodes 20
 MUJOCO_GL=egl $PY tools/sim2sim_eval.py --env SO101PickCubeVision \
-    --run /data/dust/user/oezkanay/rslrl_logs/SO101PickCubeVision/seed0_25764967 --episodes 100
+    --run "$HOME/rslrl_logs/SO101PickCubeVision/seed0_25764967" --episodes 100
 ```
 
 | Policy | Checkpoint | Episodes | Success | Note |
@@ -493,11 +512,12 @@ The vision task needs `impl` there, because the C backend uses a different camer
 The upstream route does the same check with the deploy loop:
 
 ```bash
-cd repository root/third_party/mujoco_playground
+# Run from the repository root.
+cd third_party/mujoco_playground
 .venv/bin/python -m mujoco_playground.tasks.manipulation.pick_cube.so101.deploy.run \
     --mode=sim --impl=cpp --noviewer --num_episodes=5 \
-    --mcap_log_dir=logs/so101_deploy_sim \
-    --checkpoint=/data/dust/user/oezkanay/rslrl_logs/SO101PickCubeVision/seed0_25764967
+    --mcap_log_dir="$HOME/logs/so101_deploy_sim" \
+    --checkpoint="$HOME/rslrl_logs/SO101PickCubeVision/seed0_25764967"
 ```
 
 Tested on 2026-11-13 with `MUJOCO_GL=egl`: 5 episodes ran and the loop wrote 5 MCAP files.
@@ -529,11 +549,11 @@ flowchart LR
 | Score | `success_rate`, and a staged score: half for a lift, half for success | `so101_client.py:95-103` |
 
 ```bash
-cd repository root
+# Run from the repository root.
 PY=third_party/mujoco_playground/.venv/bin/python
-RUN=/data/dust/user/oezkanay/rslrl_logs/SO101PickCube/seed0_25764966
+RUN=$HOME/rslrl_logs/SO101PickCube/seed0_25764966
 $PY integrations/robodojo/serve_policy.py --run "$RUN" --port 19000 &
-$PY integrations/robodojo/so101_client.py --url ws://127.0.0.1:19000 --episodes 20 --out /data/dust/user/oezkanay/eval_result/so101
+$PY integrations/robodojo/so101_client.py --url ws://127.0.0.1:19000 --episodes 20 --out "$HOME/eval_result/so101"
 kill %1
 ```
 
@@ -584,9 +604,10 @@ One control step, 10 times each second. Source: `PICK/so101/deploy/run.py`, `dep
 Keep your hand on the power plug in the first runs. Section 15 names a safety pattern to copy.
 
 ```bash
-cd repository root/third_party/mujoco_playground
+# Run from the repository root.
+cd third_party/mujoco_playground
 .venv/bin/python -m mujoco_playground.tasks.manipulation.pick_cube.so101.deploy.run \
-    --mode=real --checkpoint=/data/dust/user/oezkanay/rslrl_logs/SO101PickCubeVision/seed0_25764967
+    --mode=real --checkpoint="$HOME/rslrl_logs/SO101PickCubeVision/seed0_25764967"
 ```
 
 Not tested. It needs the arm, the extra `so101` (`uv sync --extra so101 --extra rl`) and a calibration file.

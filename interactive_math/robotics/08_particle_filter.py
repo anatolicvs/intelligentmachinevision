@@ -162,7 +162,11 @@ def low_variance_loop(w, s, n):
 
 @app.function
 def count_bounds(w, n):
-    """floor(n w_i) and ceil(n w_i). The tolerance 1e-9 makes 4 x 0.25 give 1 and 1, not 0 and 1."""
+    """floor(n w_i) and ceil(n w_i), with a tolerance 1e-9 for round-off.
+
+    Section 3 normalizes the likelihoods (0.01, 0.01, 0.01, 0.07) first. For n = 10 this gives n w = 0.9999999999999999
+    for the first three particles. Without the tolerance, floor and ceil would give 0 and 1, not 1 and 1.
+    """
     nw = n * np.asarray(w, dtype=float) / np.sum(w)
     lo = np.floor(nw + 1e-9)
     hi = np.where(nw - lo > 1e-9, lo + 1.0, lo)
@@ -206,22 +210,37 @@ def teach_back_case():
 
 
 @app.function
+def nearest_slider_likelihoods(likelihoods):
+    """Section 2 slider values for raw likelihoods: scaled so that the largest is 1, rounded to the slider step 0.01
+    and clipped to the slider range [0.01, 1]. The sliders cannot show a likelihood of 0."""
+    l = np.asarray(likelihoods, dtype=float)
+    return np.clip(np.round(l / l.max(), 2), 0.01, 1.0)
+
+
+@app.function
 def recall_cards():
-    """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
+    """Questions for spaced recall. interactive_math/recall/build_deck.py collects them.
+
+    The answers are plain text for the Anki deck. Write (w^[i])², not (w^[i])^2: mo.md reads ^...^ as a superscript.
+    """
     return [
         ("After a measurement z, which weight does particle i get, and why?",
          "w^[i] is proportional to p(z | x^[i]). The weight is target over proposal, and the prior cancels."),
         ("Write the effective sample size and its range.",
-         "n_eff = 1 / sum_i (w^[i])^2 for normalized weights. It lies between 1 (one particle holds all) and n (equal weights)."),
+         "n_eff = 1 / sum_i (w^[i])² for normalized weights. It lies between 1 (one particle holds all) and n (equal weights)."),
         ("When does a filter with selective resampling resample?",
-         "When n_eff drops below a threshold, typically n/2 (deck 15-slam-gridrbpf p35). Each resampling throws particles away."),
+         "When n_eff drops below a threshold, typically n/2 (deck 15-slam-gridrbpf p35). "
+         "Resampling can lose important particles: the particle depletion problem (p33). So the filter resamples only when it must."),
         ("How does systematic resampling place its n pointers?",
          "One random number s in (0, 1]. u_1 = s/n and u_j = u_1 + (j - 1)/n. Each pointer copies the particle whose slice it hits."),
         ("How many copies does particle i get from systematic and from multinomial resampling?",
-         "Systematic: floor(n w_i) or ceil(n w_i), variance f(1 - f) <= 1/4. Multinomial: Binomial(n, w_i), variance n w_i (1 - w_i)."),
+         "Systematic: floor(n w^[i]) or ceil(n w^[i]), with variance f(1 - f) <= 1/4 and f = n w^[i] - floor(n w^[i]). "
+         "Multinomial: Binomial(n, w^[i]), with variance n w^[i] (1 - w^[i])."),
         ("You halve the noise sigma of a sharp sensor. What happens to n_eff, and why?",
-         "It falls by about half: fewer particles fit the narrower likelihood. "
-         "For one Gaussian prior N(mu, v) and z = mu, n_eff/n tends to about sqrt(2) sigma / sqrt(v)."),
+         "It falls: fewer particles fit the narrower likelihood. "
+         "For many particles and small sigma, n_eff/n is about 2 sqrt(pi) sigma p(z), with p the prior density. "
+         "So n_eff about halves if z sits near a peak of the prior and n_eff >> 1. "
+         "Between two peaks it can fall by more, but it never drops below 1."),
     ]
 
 
@@ -265,8 +284,9 @@ def test_effective_sample_size_textbook_values():
         neff = effective_sample_size(likelihoods)
         assert 1.0 - 1e-12 <= neff <= n + 1e-12
         assert abs(effective_sample_size(4.2 * likelihoods) - neff) < 1e-9
-        # Kong, Liu and Wong (1994): n / (1 + cv^2), cv = coefficient of variation of the likelihoods.
-        cv2 = np.var(likelihoods) / np.mean(likelihoods) ** 2
+        # n / (1 + cv^2) is exact if cv^2 uses the 1/n variance (np.var with ddof=0), not the 1/(n - 1) variance.
+        # Kong, Liu and Wong (1994) state the form as an approximation, with the variance of the weights under the proposal.
+        cv2 = np.var(likelihoods, ddof=0) / np.mean(likelihoods) ** 2
         assert abs(neff - n / (1.0 + cv2)) < 1e-9
 
 
@@ -279,16 +299,32 @@ def test_neff_limit_matches_grid_integrals_and_many_particles():
     m1 = np.trapezoid(prior * likelihood, x)
     m2 = np.trapezoid(prior * likelihood**2, x)
     assert abs(neff_fraction_limit(z, sigma) - m1 * m1 / m2) < 1e-9
-    # 1,000,000 particles: n_eff / n had a relative standard deviation of 0.14 % over 10 seeds.
-    # A 2 % tolerance (14 standard deviations) fails a correct formula with a probability far below 1e-12.
+    # 1,000,000 particles: the delta method gives n_eff / n a relative standard deviation of about 0.18 %.
+    # The 2 % tolerance is about 11 standard deviations. With the normal approximation, a correct formula
+    # fails with a probability far below 1e-12.
     w = importance_weights(sample_prior(1_000_000, seed=2), z, sigma)
     assert abs(effective_sample_size(w) / 1_000_000 / neff_fraction_limit(z, sigma) - 1.0) < 0.02
-    # Sharp sensor at door 1: the limit is about pi_1 sqrt(2) sigma / sqrt(v_1), so halving sigma halves it.
+    # Sharp sensor at door 1: the limit is about pi_1 sqrt(2) sigma / sqrt(v_1), so at a door halving sigma halves it.
     pis, mus, variances = door_prior()
     for small in (0.01, 0.02):
         approx = pis[0] * math.sqrt(2.0) * small / math.sqrt(variances[0])
         assert abs(neff_fraction_limit(mus[0], small) / approx - 1.0) < 1e-3
     assert abs(neff_fraction_limit(mus[0], 0.02) / neff_fraction_limit(mus[0], 0.01) - 2.0) < 0.01
+
+
+@app.function
+def test_sharp_sensor_law_and_where_it_fails():
+    # For sigma -> 0: E[l] -> sqrt(2 pi) sigma p(z) and E[l^2] -> sqrt(pi) sigma p(z), with p the prior density.
+    # So n_eff / n -> 2 sqrt(pi) sigma p(z). The relative error is about (3/4) p''(z) / p(z) sigma^2.
+    prior = door_prior()
+    for z in (2.5, 4.0, 4.75, 7.0):
+        law = 2.0 * math.sqrt(math.pi) * 1e-3 * float(mixture_pdf(z, *prior))
+        assert abs(neff_fraction_limit(z, 1e-3) / law - 1.0) < 1e-4
+    # Inside the slider range: halving sigma from 0.2 to 0.1 cuts the limit to 0.52 of its value at a door,
+    # but to 0.40 midway between the doors, where p changes faster.
+    door, mid = float(prior[1][0]), float(np.mean(prior[1]))
+    assert abs(neff_fraction_limit(door, 0.1) / neff_fraction_limit(door, 0.2) - 0.52) < 0.01
+    assert abs(neff_fraction_limit(mid, 0.1) / neff_fraction_limit(mid, 0.2) - 0.40) < 0.01
 
 
 @app.function
@@ -302,6 +338,13 @@ def test_systematic_counts_are_floor_or_ceil_for_every_s():
             counts = systematic_counts(w, s, n)
             assert counts.sum() == n
             assert np.all((counts >= lo) & (counts <= hi))
+    # Round-off (docstring of count_bounds): section 3 normalizes (0.01, 0.01, 0.01, 0.07) first.
+    # For n = 10, n w is then 0.9999999999999999, and floor alone would give 0 copies.
+    likes = np.array([0.01, 0.01, 0.01, 0.07])
+    w = likes / likes.sum()
+    assert math.floor(10 * w[0] / w.sum()) == 0
+    lo, hi = count_bounds(w, 10)
+    assert lo.tolist() == [1, 1, 1, 7] and hi.tolist() == [1, 1, 1, 7]
 
 
 @app.function
@@ -377,15 +420,16 @@ def _(mo):
     # Particle filter: weights, resampling, effective sample size
 
     A robot in a corridor does not know where it stands. A particle filter keeps many guesses of its position: the particles.
-    A measurement weights each particle, and resampling copies the good ones. This notebook lets you move every number of both steps.
+    A measurement weights each particle, and resampling copies the good ones.
 
     | Where this idea lives in the repository | File |
     |---|---|
     | Particle filter exercise, Freiburg sheet 06 | [`mobile_robotics/sheet06_discrete_pf/`](../../mobile_robotics/sheet06_discrete_pf/README.md) |
     | Four resampling schemes, $n_{\text{eff}}$ and exact count variances | [`fundamentals/mcl/resampling.py`](../../fundamentals/mcl/resampling.py) |
-    | Monte Carlo localization lesson, stage 5: resampling | [`fundamentals/mcl/README.md`](../../fundamentals/mcl/README.md) |
+    | Monte Carlo localization lesson, stage 5: resampling | [`fundamentals/mcl/README.md`](../../fundamentals/mcl/README.md#stage-5-resampling-and-n_eff-sheet-06-ex-2c-l09-p23-25-l15-p31-36) |
 
     Notation: $x^{[i]}$ is particle $i$, $z$ the measurement, $w^{[i]}$ the normalized weight, $n$ the number of particles.
+    In section 3, $n$ counts the new particles.
     """)
     return
 
@@ -401,8 +445,9 @@ def _(mo):
     $w^{{[i]}} \propto p(z \mid x^{{[i]}})$. The weights sum to 1.
     Particles and weights together approximate the posterior $p(x \mid z) \propto p(z \mid x)\, p(x)$.
     Sources: deck `09-pf-mcl` p16 of the Freiburg course and Thrun et al. 2005, Table 4.3.
+    The effective sample size $n_{{\text{{eff}}}}$ tells how many particles still carry real weight. Section 2 gives its formula.
 
-    Drag the colored numbers sideways. Click a number to type a value.
+    Drag the colored numbers sideways. Click a number, type a value and press Enter.
     """)
     return
 
@@ -516,10 +561,11 @@ def _(ObservablePlot, mo, sensor):
             _belief_plot,
             mo.md(
                 rf"""
-                Top: the {len(_x)} particles (blue dots) and their weights $w^{{[i]}}$ (magenta stems).
+                Top: the {len(_x)} particles (blue dots) and their weights $w^{{[i]}}$ (magenta stems). The dashed teal line marks $z$.
                 The teal curve is $p(z \mid x)$, scaled to pass through every stem top.
                 Bottom: the prior (blue), the weighted particles in bins of {_bw:.1f} m (magenta) and the exact posterior (black).
-                The dashed gray curve is the exact posterior before your last drag.
+                The first derivation below gives the formula of the exact posterior.
+                While you drag, the dashed gray curve keeps the exact posterior from the start of the drag.
                 Weighted mean of the particles: ${mean_hat1:.2f}$ m. Exact posterior mean: ${mean_exact1:.2f}$ m.
                 """
             ),
@@ -533,20 +579,22 @@ def _(ObservablePlot, mo, sensor):
 def _(mean_exact1, mean_hat1, mo, neff1, post1, sensor, weights1):
     _n = len(weights1)
     _limit = neff_fraction_limit(sensor.values["z"], sensor.values["sig"])
+    _mid = float(np.mean(door_prior()[1]))
     mo.md(rf"""
-    **Analogy.** A game of hot and cold. Each particle is one guess, and the sensor calls out how hot each guess is.
-    The weight is that heat, scaled so that all heats add up to 1.
+    **Analogy.** Hot and cold in fog: the caller sees the robot through fog of thickness $\sigma$ and calls out $z$.
+    Guesses closer to $z$ get more heat, and the weight is that heat, scaled to sum 1.
 
     **Do.** Predict first, then drag to check:
 
     1. Drag $z$ onto the left door. Which stems grow?
     2. Drag $\sigma$ to its smallest value. Does $n_{{\text{{eff}}}}$ rise or fall?
-    3. Put $z$ midway between the doors and keep $\sigma$ small. How many particles still count?
+    3. With $\sigma$ still small, put $z$ at {math.floor(10 * _mid) / 10:.1f} or {math.ceil(10 * _mid) / 10:.1f} m, midway between the doors. How many particles still count?
 
     **Observe.** Now the largest weight is {weights1.max():.3f}, {weights1.max() * _n:.1f} times the equal share $1/n$.
-    The effective sample size is $n_{{\text{{eff}}}} = {neff1:.1f}$ of $n = {_n}$. Section 2 explains it.
-    For many particles, $n_{{\text{{eff}}}}/n$ tends to {_limit:.3f} at this $z$ and $\sigma$. This cloud gives {neff1 / _n:.3f}.
-    The exact posterior puts {100 * post1[0][0]:.1f} % of its mass at the left door.
+    The effective sample size is $n_{{\text{{eff}}}} = {neff1:.1f}$ of $n = {_n}$.
+    For many particles, $n_{{\text{{eff}}}}/n$ tends to {_limit:.3g} at this $z$ and $\sigma$. This cloud gives {neff1 / _n:.3g}.
+    With $n$ particles, $n_{{\text{{eff}}}}/n$ never drops below $1/n = {1 / _n:.3g}$.
+    The exact posterior keeps one Gaussian per door. The left-door Gaussian has the weight {100 * post1[0][0]:.1f} % and its mean at {post1[1][0]:.2f} m.
     The weighted mean misses the exact posterior mean by {abs(mean_hat1 - mean_exact1):.3f} m.
     """)
     return
@@ -651,9 +699,10 @@ def _(ObservablePlot, likes, mo):
             _gauge_plot,
             mo.md(
                 rf"""
-                Magenta bars: the weights $w^{{[i]}}$. Dashed outlines: the weights before your last drag.
-                The dotted line marks the equal share $1/n$. The black line marks $\sum_i (w^{{[i]}})^2 = 1/n_{{\text{{eff}}}}$.
+                Magenta bars: the weights $w^{{[i]}}$. The dotted line marks the equal share $1/n$.
+                The black line marks $\sum_i (w^{{[i]}})^2 = 1/n_{{\text{{eff}}}}$.
                 The scale shows $n_{{\text{{eff}}}} = {neff2:.2f}$ between 1 and $n = {_n}$, with the threshold $n/2$ in purple.
+                While you drag, dashed gray outlines keep the weights and $n_{{\text{{eff}}}}$ from the start of the drag.
                 """
             ),
         ],
@@ -668,13 +717,13 @@ def _(mo, neff2, weights2):
     _w = ", ".join(f"{v:.2f}" for v in weights2)
     _decision = "resample" if neff2 < _n / 2 else "skip resampling"
     mo.md(rf"""
-    **Analogy.** Four friends share a pizza. If each eats a quarter, the pizza feeds four people.
-    If one friend eats almost all of it, the pizza feeds about one person. $n_{{\text{{eff}}}}$ counts the people it feeds.
+    **Analogy.** $n_{{\text{{eff}}}}$ counts the people that a shared pizza feeds.
+    A quarter each feeds four friends, but one friend who eats almost all of it feeds about one.
 
     **Do.** Predict first, then drag to check:
 
     1. Make all four likelihoods equal. What is $n_{{\text{{eff}}}}$?
-    2. Drag three likelihoods to their smallest value. What is $n_{{\text{{eff}}}}$ now?
+    2. Drag particle 1 to the top of its range and the other three to the bottom. What is $n_{{\text{{eff}}}}$ now?
     3. Put two likelihoods at the top and two at the bottom. Predict $n_{{\text{{eff}}}}$.
 
     **Observe.** Now $w = ({_w})$, $\sum_i (w^{{[i]}})^2 = {float(np.sum(weights2**2)):.3f}$ and $n_{{\text{{eff}}}} = {neff2:.2f}$.
@@ -690,11 +739,17 @@ def _(mo):
     mo.md(r"""
     ## 3. Systematic resampling: one random number, $n$ pointers
 
-    Resampling draws $n$ new particles from the old ones (deck `09-pf-mcl` p23). Particle $i$ should get $n\,w^{[i]}$ copies on average.
+    Resampling draws $n$ new particles from the old ones (deck `09-pf-mcl` p23).
+    Heavy particles get many copies and light ones often get none, so the particles gather where the weight is.
+    Each resampling can also lose important particles: the particle depletion problem (deck `15-slam-gridrbpf` p32-33).
+    So a filter resamples only when $n_{\text{eff}} < n/2$, the rule of section 2.
+
+    Particle $i$ should get $n\,w^{[i]}$ copies on average.
     Lay the weights end to end on $(0, 1]$: particle $i$ owns the slice $(c_{i-1}, c_i]$, with $c_i = \sum_{k \le i} w^{[k]}$.
     Systematic resampling draws one random number $s \in (0, 1]$. It sets $n$ pointers, $1/n$ apart:
     $u_j = u_1 + (j-1)/n$ with $u_1 = s/n$. Each pointer copies the particle whose slice it hits.
-    Sources: deck `09-pf-mcl` p24-25 and Thrun et al. 2005, Table 4.4. Here it resamples the four particles of section 2.
+    Sources: deck `09-pf-mcl` p24-25 and Thrun et al. 2005, Table 4.4.
+    Here the $n$ new particles come from the four particles of section 2. A filter usually keeps $n$ fixed, but here you can change it.
     """)
     return
 
@@ -770,7 +825,7 @@ def _(ObservablePlot, likes, mo, spin):
         Plot.plot({
             width, height,
             x: { type: "band", label: "particle", padding: 0.35 },
-            y: { domain: [0, ymax], ticks: yticks, grid: true, label: "copies N" },
+            y: { domain: [0, ymax], ticks: yticks, tickFormat: "d", grid: true, label: "copies N" },
             marks: [
                 Plot.barY(rows, { x: "particle", y1: "lo", y2: "hi", fill: "#a23b78", fillOpacity: 0.15 }),
                 Plot.barY(rows, { x: "particle", y: "count", fill: "#444444", insetLeft: 14, insetRight: 14 }),
@@ -787,13 +842,15 @@ def _(ObservablePlot, likes, mo, spin):
             ],
             "before": [{"particle": str(i + 1), "count": int(c)} for i, c in enumerate(_counts0)],
             "ymax": _ymax,
-            "yticks": list(range(_ymax + 1)),
+            "yticks": list(range(0, _ymax + 1, max(1, _ymax // 6))),
         },
         width=640,
         height=230,
     )
     _u = ", ".join(f"{u:.3f}" for u in systematic_pointers(_s, n3))
     _copies = ", ".join(str(int(c)) for c in counts3)
+    _pointers = "the pointer" if n3 == 1 else f"the {n3} pointers"
+    _pointers_now = "Pointer now" if n3 == 1 else "Pointers now"
     mo.vstack(
         [
             spin,
@@ -801,9 +858,10 @@ def _(ObservablePlot, likes, mo, spin):
             _counts_plot,
             mo.md(
                 rf"""
-                Top: the slices of the four particles on $(0, 1]$ and the {n3} pointers (teal). Dashed gray: the pointers before your last drag.
+                Top: the slices of the four particles on $(0, 1]$ and {_pointers} (teal).
                 Bottom: the copies $N_i$ (dark gray), the mean $n\,w^{{[i]}}$ (magenta tick) and the band from $\lfloor n w^{{[i]}} \rfloor$ to $\lceil n w^{{[i]}} \rceil$.
-                Pointers now: $u = ({_u})$. Copies: $N = ({_copies})$.
+                While you drag, dashed gray keeps the pointers and the copies from the start of the drag.
+                {_pointers_now}: $u = ({_u})$. Copies: $N = ({_copies})$.
                 """
             ),
         ],
@@ -815,12 +873,30 @@ def _(ObservablePlot, likes, mo, spin):
 @app.cell(hide_code=True)
 def _(counts3, mo, n3, weights3):
     _lo, _hi = count_bounds(weights3, n3)
-    _inside = bool(np.all((counts3 >= _lo) & (counts3 <= _hi)))
     _var_sys = count_variance(weights3, n3, "systematic")
     _var_mult = count_variance(weights3, n3, "multinomial")
+    # The fractional parts f_i add up to this whole number: the number of particles at the ceiling, for every s.
+    _k = int(n3 - _lo.sum())
+
+    def _names(idx):
+        labels = [str(int(i) + 1) for i in idx]
+        if len(labels) == 1:
+            return f"particle {labels[0]}"
+        return "particles " + ", ".join(labels[:-1]) + " and " + labels[-1]
+
+    if _k == 0:
+        _split = r"Every $n\,w^{[i]}$ is a whole number now. So each particle gets exactly $n\,w^{[i]}$ copies, for every $s$."
+    else:
+        _ceil = _names(np.flatnonzero((_hi > _lo) & (counts3 == _hi)))
+        _floor = _names(np.flatnonzero((_hi > _lo) & (counts3 == _lo)))
+        _split = (
+            rf"For this $s$, the ceiling $\lceil n w^{{[i]}} \rceil$ goes to {_ceil}, the floor $\lfloor n w^{{[i]}} \rfloor$ to {_floor}. "
+            rf"The fractional parts $f_i = n w^{{[i]}} - \lfloor n w^{{[i]}} \rfloor$ add up to {_k}. "
+            r"This sum fixes how many particles get the ceiling, for every $s$."
+        )
     mo.md(rf"""
-    **Analogy.** A roulette wheel with one slot per particle; each slot is as wide as its weight (deck `09-pf-mcl` p24).
-    Multinomial resampling spins the wheel $n$ times. Systematic resampling spins it once, with $n$ pointers at equal spacing.
+    **Analogy.** Multinomial resampling spins a roulette wheel $n$ times, with one slot per particle as wide as its weight.
+    Systematic resampling spins it once, with $n$ pointers at equal spacing (deck `09-pf-mcl` p24).
 
     **Do.** Predict first, then drag to check:
 
@@ -828,7 +904,7 @@ def _(counts3, mo, n3, weights3):
     2. Set $n$ to 1. Which particle does the single pointer pick as $s$ moves?
     3. Raise $n$. Can a particle with $n\,w^{{[i]}} \ge 1$ ever get no copy?
 
-    **Observe.** Every count lies between $\lfloor n w^{{[i]}} \rfloor$ and $\lceil n w^{{[i]}} \rceil$: {"yes" if _inside else "no"}.
+    **Observe.** {_split}
     Summed over the particles, the count variance is {_var_sys.sum():.2f} for systematic and {_var_mult.sum():.2f} for multinomial resampling.
     In the last two columns, systematic resampling never loses a particle more often than multinomial resampling.
     The table gives the numbers of each particle for the current $n$.
@@ -874,6 +950,13 @@ def _(mo):
             Bayes rule gives $p(x \mid z) = \eta\, p(z \mid x)\, p(x)$. The prior cancels, so $w^{[i]} \propto p(z \mid x^{[i]})$.
             The normalization removes $\eta$. The weight is target over proposal (deck `09-pf-mcl` p22).
 
+            The prior of section 1 gives door $k$ the weight $\pi_k$, the mean $\mu_k$ and the variance $v_k$.
+            Its exact posterior is again two Gaussians, one per door.
+            Door $k$ gets the weight $\propto \pi_k\, \mathcal{N}(z;\, \mu_k,\, v_k + \sigma^2)$ and a 1D Kalman update with $K_k = v_k / (v_k + \sigma^2)$:
+
+            $$\mu_k' = \mu_k + K_k\,(z - \mu_k), \qquad v_k' = (1 - K_k)\, v_k.$$
+
+            Sources: Bishop 2006, section 2.3.3, and the notebook [`06_kalman_1d.py`](06_kalman_1d.py).
             `test_exact_posterior_matches_a_grid_integral` checks the two-door posterior on a fine grid.
             `test_weighted_particles_estimate_the_posterior` checks the weighted mean of 400,000 particles against it.
             """),
@@ -885,8 +968,14 @@ def _(mo):
 
             Equality needs equal weights. With $k$ weights $1/k$ and the rest 0, the sum of squares is $1/k$, so $n_{\text{eff}} = k$.
 
-            For raw likelihoods $\ell_i$, $n_{\text{eff}} = n / (1 + \mathrm{cv}^2)$, with $\mathrm{cv}$ the coefficient of variation of the $\ell_i$.
-            This form comes from Kong, Liu and Wong (1994). `test_effective_sample_size_textbook_values` checks all of these.
+            Raw likelihoods $\ell_i$ give the same value. Write $\bar\ell$ for their mean.
+            Write $s^2 = \frac{1}{n} \sum_i (\ell_i - \bar\ell)^2$ for their variance with $1/n$, not with $1/(n-1)$. Then
+
+            $$n_{\text{eff}} = \frac{\big(\sum_i \ell_i\big)^2}{\sum_i \ell_i^2} = \frac{n\,\bar\ell^{\,2}}{\bar\ell^{\,2} + s^2} = \frac{n}{1 + \mathrm{cv}^2}, \qquad \mathrm{cv} = \frac{s}{\bar\ell}.$$
+
+            This identity is exact. The sample variance with $1/(n-1)$ breaks it.
+            Kong, Liu and Wong (1994) state the form as an approximation, with the variance of the weights under the proposal.
+            `test_effective_sample_size_textbook_values` checks all of these.
             """),
             "Derivation: a sharper sensor shrinks the effective sample size": mo.md(r"""
             Write $\ell_i = \exp\!\big(-(z - x^{[i]})^2 / (2\sigma^2)\big)$. Then $n_{\text{eff}}/n = \bar\ell^{\,2} / \overline{\ell^2}$: the squared mean over the mean square.
@@ -894,11 +983,21 @@ def _(mo):
 
             $$\mathbb{E}[\ell] = \sqrt{\frac{\sigma^2}{\sigma^2 + v}}\, \exp\!\Big(-\frac{(z-\mu)^2}{2(\sigma^2 + v)}\Big), \qquad \mathbb{E}[\ell^2] = \sqrt{\frac{\sigma^2}{\sigma^2 + 2v}}\, \exp\!\Big(-\frac{(z-\mu)^2}{\sigma^2 + 2v}\Big).$$
 
-            The two doors add, each with its prior weight $\pi_k$. For one door and $z = \mu$, the limit is $\sigma\sqrt{\sigma^2 + 2v}/(\sigma^2 + v)$.
-            For small $\sigma$ this is about $\sqrt{2}\,\sigma/\sqrt{v}$: halve the sensor noise, and $n_{\text{eff}}$ halves too.
-            With $z$ at door $k$, the other door adds almost nothing, so the two-door limit is about $\pi_k$ times this.
+            The two doors add, each with its prior weight $\pi_k$.
+            For a sharp sensor, $\ell$ is a narrow bump at $z$.
+            Only the prior density $p(z)$ at $z$ then matters: $\mathbb{E}[\ell] \approx \sqrt{2\pi}\,\sigma\, p(z)$ and $\mathbb{E}[\ell^2] \approx \sqrt{\pi}\,\sigma\, p(z)$.
+            This gives the sharp-sensor law:
+
+            $$\frac{n_{\text{eff}}}{n} \approx 2\sqrt{\pi}\,\sigma\, p(z) \qquad \text{for small } \sigma.$$
+
+            At door $k$, $p(z) \approx \pi_k / \sqrt{2\pi v_k}$, and the law gives $\pi_k \sqrt{2}\,\sigma / \sqrt{v_k}$.
+            The law holds while $\sigma$ is small against the distance over which $p$ changes near $z$.
+            At a door, that distance is $\sqrt{v_k}$. Between the doors, $p$ changes faster, so the law needs a smaller $\sigma$.
+            Then halving $\sigma$ halves $n_{\text{eff}}$, as long as $n_{\text{eff}} \gg 1$: a cloud never drops below $n_{\text{eff}} = 1$.
 
             `test_neff_limit_matches_grid_integrals_and_many_particles` checks the formula with grid integrals and with 1,000,000 particles.
+            `test_sharp_sensor_law_and_where_it_fails` checks the law at four values of $z$. It also halves $\sigma$ from 0.2 to 0.1.
+            The limit then falls to 0.52 of its value at a door, but to 0.40 midway between the doors.
             """),
             "Derivation: systematic counts are floor or ceiling": mo.md(r"""
             Particle $i$ owns the slice $(c_{i-1}, c_i]$ of length $w^{[i]}$. The pointers form a grid with spacing $1/n$.
@@ -926,30 +1025,41 @@ def _(mo):
     _neff = effective_sample_size(_w)
     _lo, _ = count_bounds(_w, _n)
     _p = binomial_pmf(int(_lo[0]), _n, float(_w[0]))
+    _near = nearest_slider_likelihoods(_l)
     _likes = ", ".join(f"{v:g}" for v in _l)
     _weights = ", ".join(f"{v:g}" for v in _w)
     _products = ", ".join(f"{v:g}" for v in _n * _w)
+    _sliders = ", ".join(f"{v:g}" for v in _near)
     mo.vstack(
         [
             mo.md(rf"""
             ## 4. Teach back
 
-            **Teach back.** Explain to a friend what $n_{{\text{{eff}}}}$ measures. Then take {_n} particles with the likelihoods $({_likes})$.
-            Compute $n_{{\text{{eff}}}}$. Does the rule $n_{{\text{{eff}}}} < n/2$ resample? Which copies does systematic resampling give?
+            **Teach back.** {_n} particles have the likelihoods $({_likes})$. Explain to a friend what $n_{{\text{{eff}}}}$ says about this cloud.
+            Use these steps:
+
+            1. Compute $n_{{\text{{eff}}}}$.
+            2. Apply the rule $n_{{\text{{eff}}}} < n/2$.
+            3. Name the copies that systematic resampling gives.
+
             Answer aloud before you open the answer.
             """),
             mo.accordion(
                 {
                     "Answer": mo.md(rf"""
                     The weights are $({_weights})$, so $\sum_i (w^{{[i]}})^2 = {float(np.sum(_w**2)):g}$ and $n_{{\text{{eff}}}} = {_neff:g}$.
-                    The cloud acts like {_neff:g} particles. That is below $n/2 = {_n / 2:g}$, so the filter resamples.
+                    In general, $n_{{\text{{eff}}}}$ is the number of equal-weight particles with the same $\sum_i (w^{{[i]}})^2$.
+                    So this cloud acts like {_neff:g} equal particles. That is below $n/2 = {_n / 2:g}$, so the filter resamples.
                     The products $n\,w^{{[i]}} = ({_products})$ are whole numbers. Systematic resampling gives exactly these copies, for every $s$.
                     Multinomial resampling gives particle 1 exactly {int(_lo[0])} copies only with probability {_p:.2f}.
+                    The sliders of section 2 cannot show a likelihood of 0.
+                    The setting $({_sliders})$ comes close and gives $n_{{\text{{eff}}}} = {effective_sample_size(_near):.2f}$.
                     """)
                 }
             ),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 2 and the derivation of the range of $n_{\text{eff}}$.
+            For the copies, reread section 3 and the derivation of the floor and ceiling counts.
             Then read deck `09-pf-mcl` p22-25 and deck `15-slam-gridrbpf` p32-35 of the Freiburg course (private copy).
             Thrun et al. 2005, section 4.3, covers the same ground.
             """),

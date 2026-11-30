@@ -30,8 +30,21 @@ The Gaussian mask is a blur mask whose weights fall with the distance from the c
 | Key formula | Equation 8.3 in Example 8.1.1 (Section 8.1.1), top-left indexing. See below. |
 | Chapter section | Section 8.1.1, "Image Filtering", Example 8.1.1 "Practical tricks for image filtering". |
 
+Equation 8.3 computes one result pixel from the window below the mask.
+A robot uses this step to find edges and to blur camera images.
+
 ```math
-I'(x, y) = \sum_{i=0}^{K-1} \sum_{j=0}^{L-1} F(i, j)\, I(x + i, y + j)
+I'(x, y) = \sum_{i=0}^{\textcolor{#7d6cc4}{K-1}} \sum_{j=0}^{\textcolor{#7d6cc4}{L-1}} \textcolor{#c05192}{F(i, j)}\, \textcolor{#168874}{I(x + i, y + j)}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{K-1} &\quad \textcolor{#7d6cc4}{\textbf{mask rows}\text{: last row index of the mask}}
+\\ \textcolor{#7d6cc4}{L-1} &\quad \textcolor{#7d6cc4}{\textbf{mask columns}\text{: last column index of the mask}}
+\\ \textcolor{#c05192}{F(i, j)} &\quad \textcolor{#c05192}{\textbf{mask weight}\text{: multiplies the pixel below it}}
+\\ \textcolor{#168874}{I(x + i, y + j)} &\quad \textcolor{#168874}{\textbf{image pixel}\text{: input pixel below mask cell } (i, j)}
+\end{aligned}
 ```
 
 Pixel `(x, y)` is at row `x` and column `y`.
@@ -63,9 +76,25 @@ Common mistakes:
 | Key formula | The Gaussian function of Section 8.1.1, "Gaussian smoothing filter". See below. |
 | Chapter section | Section 8.1.1. The book samples the function "about the center pixel": the center cell is `G_sigma(0, 0)`. |
 
+The Gaussian function gives a weight that falls with the distance from the center pixel.
+The division makes the 9 mask weights sum to 1, so the blur keeps the brightness.
+
 ```math
-G_\sigma(x, y) = \frac{1}{2\pi\sigma^2} \exp\left(-\frac{x^2 + y^2}{2\sigma^2}\right), \qquad F(i, j) = \frac{G_\sigma(i, j)}{\sum_{a=-1}^{1} \sum_{b=-1}^{1} G_\sigma(a, b)}
+G_\sigma(x, y) = \textcolor{#7d6cc4}{\frac{1}{2\pi\sigma^2}} \exp\left(-\frac{\textcolor{#3078db}{x^2 + y^2}}{2\textcolor{#bd601c}{\sigma}^2}\right), \qquad \textcolor{#c05192}{F(i, j)} = \frac{G_\sigma(i, j)}{\textcolor{#7d6cc4}{\sum_{a=-1}^{1} \sum_{b=-1}^{1} G_\sigma(a, b)}}
 ```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{\tfrac{1}{2\pi\sigma^2}} &\quad \textcolor{#7d6cc4}{\textbf{normalizer}\text{: keeps the volume under the surface at 1}}
+\\ \textcolor{#3078db}{x^2 + y^2} &\quad \textcolor{#3078db}{\textbf{squared distance}\text{: offset of the cell from the center}}
+\\ \textcolor{#bd601c}{\sigma} &\quad \textcolor{#bd601c}{\textbf{standard deviation}\text{: how wide the blur is}}
+\\ \textcolor{#c05192}{F(i, j)} &\quad \textcolor{#c05192}{\textbf{mask weight}\text{: normalized sample at cell } (i, j)}
+\\ \textcolor{#7d6cc4}{\sum_{a=-1}^{1} \sum_{b=-1}^{1} G_\sigma(a, b)} &\quad \textcolor{#7d6cc4}{\textbf{sample sum}\text{: total of the 9 samples}}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/foundations/05_gaussians.py`](../../interactive_math/foundations/05_gaussians.py).
 
 The factor $`1 / (2\pi\sigma^2)`$ cancels in the division. The code keeps it to match the formula of the book.
 
@@ -152,7 +181,7 @@ The default `run-one` sets the `Agg` backend and stores no pictures.
 This command stores the pictures in the executed copy:
 
 ```bash
-cd repository root
+# Run from the repository root.
 MPLBACKEND=module://matplotlib_inline.backend_inline .pixi/envs/pora/bin/python tools/pora_check.py --work pora_solutions run-one ch08/exercises/correlation_filter.ipynb --timeout 3000
 ```
 

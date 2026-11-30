@@ -2,7 +2,7 @@
 #
 #   source integrations/cosmos3/env.sh
 #
-# It first sources tools/env.sh: your site settings (pixi, IMV_DATA), template tools/site.example.sh.
+# It first sources tools/env.sh, which loads your site settings (pixi, IMV_DATA). Template: tools/site.example.sh.
 # Every large item is below $COSMOS_ROOT (default $IMV_DATA/cosmos, the data directory). Nothing is written into the
 # submodule third_party/cosmos-framework: the environment, the caches, the byte code and all outputs
 # have their own directory.

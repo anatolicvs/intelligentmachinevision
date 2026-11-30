@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Part of a non-profit, open-source test bed for the latest robot-learning methods.
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
@@ -204,16 +206,17 @@ def soft_return(q, alpha, gamma, pi=None):
 
 @app.function
 def soft_return_monte_carlo(q, alpha, gamma, pi, noise, episodes, horizon, seed):
-    """Monte Carlo estimate of J: play episodes of `horizon` steps and sum gamma^t (r_t + alpha H(pi)).
+    """Monte Carlo estimate of J: play episodes of `horizon` steps and sum gamma^t (r_t - alpha log pi(a_t)).
 
-    Each reward is r_t = Q(a_t) + noise * N(0, 1), with a_t ~ pi. Seeded.
-    Returns the mean of the episode sums and its standard error.
+    Each reward is r_t = Q(a_t) + noise * N(0, 1), with a_t ~ pi. The bonus of a step is -alpha log pi(a_t)
+    of the sampled grasp, as in compute_critic_loss. Its mean is alpha H(pi), but the estimate never calls entropy().
+    Seeded. Returns the mean of the episode sums and its standard error.
     """
     rng = np.random.default_rng(seed)
     pi = np.asarray(pi, dtype=float)
     a = rng.choice(len(pi), size=(episodes, horizon), p=pi)
     r = np.asarray(q, dtype=float)[a] + noise * rng.standard_normal((episodes, horizon))
-    g = (r + alpha * float(entropy(pi))) @ gamma ** np.arange(horizon)
+    g = (r - alpha * np.log(pi[a])) @ gamma ** np.arange(horizon)
     return float(g.mean()), float(g.std(ddof=1) / math.sqrt(episodes))
 
 
@@ -221,7 +224,8 @@ def soft_return_monte_carlo(q, alpha, gamma, pi, noise, episodes, horizon, seed)
 def soft_value_iteration(q, alpha, gamma, iters):
     """Soft Bellman backups for the repeated grasp, from V = 0: V <- alpha log sum_a exp((Q(a) + gamma V) / alpha).
 
-    The critic of SAC learns the same backup from samples. Returns V after each backup.
+    Haarnoja et al. 2017 (arXiv:1702.08165), theorem 3. The critic of SAC learns Q(a) + gamma V, the term inside
+    this backup, from samples. Returns V after each backup.
     """
     q = np.asarray(q, dtype=float)
     v, out = 0.0, []
@@ -241,6 +245,88 @@ def gaussian_entropy(sigma):
 def gaussian_sigma_for_entropy(h):
     """The standard deviation of the Gaussian with the differential entropy h nats: exp(h) / sqrt(2 pi e)."""
     return math.exp(h) / math.sqrt(2.0 * math.pi * math.e)
+
+
+@app.function
+def squashed_gaussian_entropy(mu, sigma, nodes=80):
+    """Differential entropy in nats of a = tanh(u) with u ~ N(mu, sigma^2): one joint of the SAC actor.
+
+    Change of variables: H(a) = H(u) + E[log(1 - tanh(u)^2)]. Gauss-Hermite quadrature gives the mean.
+    log(1 - tanh(u)^2) = 2 log 2 - 2|u| - 2 log(1 + exp(-2|u|)) has no cancellation for large |u|.
+    Each log term is negative, so the squash lowers the entropy. Haarnoja et al. 2018a (arXiv:1801.01290), appendix C.
+    """
+    x, w = np.polynomial.hermite_e.hermegauss(nodes)
+    u = np.abs(mu + sigma * x)
+    log_jacobian = 2.0 * math.log(2.0) - 2.0 * u - 2.0 * np.log1p(np.exp(-2.0 * u))
+    return gaussian_entropy(sigma) + float(w @ log_jacobian) / math.sqrt(2.0 * math.pi)
+
+
+@app.function
+def squashed_entropy_peak(mu, lo=0.05, hi=2.5):
+    """The largest squashed entropy of one joint over sigma in [lo, hi], and the sigma that gives it.
+
+    Golden-section search on log(sigma). The entropy has one peak in sigma: a larger sigma pushes more samples
+    into the flat ends of tanh, so the entropy drops again. Up to sigma = 2.5 and |mu| <= 3, the quadrature error
+    of squashed_gaussian_entropy stays below 1e-5 (against a fine trapezoid grid in u).
+    """
+    ratio = (math.sqrt(5.0) - 1.0) / 2.0
+    a, b = math.log(lo), math.log(hi)
+    for _ in range(80):
+        c, d = b - ratio * (b - a), a + ratio * (b - a)
+        if squashed_gaussian_entropy(mu, math.exp(c)) < squashed_gaussian_entropy(mu, math.exp(d)):
+            a = c
+        else:
+            b = d
+    sigma = math.exp(0.5 * (a + b))
+    return squashed_gaussian_entropy(mu, sigma), sigma
+
+
+@app.function
+def squashed_sigma_for_entropy(mu, h, lo=1e-3):
+    """The smallest sigma at which one squashed joint at mean mu reaches h nats. None if no sigma reaches h.
+
+    Bisection on log(sigma) between lo and the sigma of squashed_entropy_peak: there the entropy grows with sigma.
+    """
+    peak, top = squashed_entropy_peak(mu)
+    if peak < h:
+        return None
+    a, b = math.log(lo), math.log(top)
+    for _ in range(80):
+        mid = 0.5 * (a + b)
+        if squashed_gaussian_entropy(mu, math.exp(mid)) < h:
+            a = mid
+        else:
+            b = mid
+    return math.exp(0.5 * (a + b))
+
+
+@app.function
+def log_ticks(lo, hi):
+    """Round tick values for a log axis on [lo, hi], 0 < lo < hi: about 3 to 8 of them (plot helper)."""
+    decades = math.log10(hi / lo)
+    if decades <= 0.7:
+        mantissas = (1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0)
+    elif decades <= 1.5:
+        mantissas = (1.0, 2.0, 3.0, 5.0)
+    elif decades <= 4.0:
+        mantissas = (1.0, 3.0)
+    else:
+        mantissas = (1.0,)
+    step = 2 if decades > 7.0 else 1
+    ticks = []
+    for k in range(math.floor(math.log10(lo)) - 1, math.ceil(math.log10(hi)) + 1, step):
+        ticks += [float(f"{m * 10.0**k:.6g}") for m in mantissas if lo <= m * 10.0**k <= hi]
+    return ticks
+
+
+@app.function
+def tex_number(x, digits=4):
+    """x with `digits` significant digits as LaTeX, 1.304 \\times 10^{52} in place of 1.304e+52 (text helper)."""
+    text = f"{x:.{digits}g}"
+    if "e" not in text:
+        return text
+    mantissa, exponent = text.split("e")
+    return rf"{mantissa} \times 10^{{{int(exponent)}}}"
 
 
 @app.function
@@ -268,9 +354,10 @@ def recall_cards():
         ("Between which two numbers lies the soft value V of n actions?",
          "max Q <= V <= max Q + alpha log n. As alpha goes to 0, V becomes max Q: the hard Bellman backup."),
         ("At the Boltzmann policy, what does one sample of Q(a) - alpha log pi(a) give?",
-         "Exactly V, for every sampled a. For any other policy the samples spread, and their mean lies below V."),
+         "Exactly V, for every sampled a. For any other policy the mean lies below V. "
+         "If every pi(a) > 0, the samples also spread. A greedy policy has no spread, but its mean is below V too."),
         ("The policy entropy is below the target entropy. What does the SAC temperature rule do?",
-         "It raises alpha: log alpha <- log alpha - lambda (H - H_target), and H - H_target < 0. "
+         "It raises alpha: log alpha <- log alpha - lambda (H - H_bar), and H - H_bar < 0. "
          "Randomness then gets more weight, so the entropy rises."),
         ("Why does SAC learn alpha from a target entropy, and not use a fixed alpha?",
          "Only Q/alpha sets the policy. Rewards c times larger need an alpha c times larger. "
@@ -312,7 +399,7 @@ def test_two_grasp_peak_is_the_soft_value():
 
 @app.function
 def test_soft_value_gradient_is_the_policy():
-    # Central differences: dV/dQ(a) = pi(a). The error of the difference is about 1e-10 here.
+    # Central differences: dV/dQ(a) = pi(a). The error of the difference stays below 1e-11 here.
     q, alpha, eps = np.array([0.3, -1.2, 0.9, 0.5]), 0.7, 1e-5
     for a in range(len(q)):
         step = np.zeros_like(q)
@@ -335,17 +422,26 @@ def test_soft_value_lies_between_the_max_and_the_max_plus_alpha_log_n():
 
 @app.function
 def test_every_soft_target_sample_equals_v_at_the_boltzmann_policy():
-    # At pi = Boltzmann, Q(a) - alpha log pi(a) = V for every sample. For another policy the Monte Carlo mean
-    # is F(pi) < V. 200,000 samples give a standard error near 0.001. The 6 SE tolerance fails a correct
-    # helper with a probability below 1e-8.
+    # At pi = Boltzmann, Q(a) - alpha log pi(a) = V for every sample.
+    # A greedy policy gives the same sample every time, Q(pinch): no spread, but a mean below V.
+    # A policy with every pi(a) > 0 that is not Boltzmann: the Monte Carlo mean and variance of 200,000 samples
+    # against the closed forms F(pi) and sum_a pi(a) (x(a) - F)^2. Each 6 SE tolerance fails a correct helper
+    # with a probability below 1e-8.
     q, alpha = grasp_values(), 0.5
+    v = float(soft_value(q, alpha))
     exact = soft_target_samples(q, alpha, boltzmann(q, alpha), 1000, seed=1)
-    assert np.max(np.abs(exact - soft_value(q, alpha))) < 1e-12
+    assert np.max(np.abs(exact - v)) < 1e-12
+    greedy = soft_target_samples(q, alpha, np.array([0.0, 0.0, 1.0]), 1000, seed=3)
+    assert np.all(greedy == q[2]) and q[2] < v
     other = np.array([0.5, 0.3, 0.2])
     s = soft_target_samples(q, alpha, other, 200_000, seed=2)
-    se = s.std(ddof=1) / math.sqrt(len(s))
-    assert abs(s.mean() - float(soft_objective(other, q, alpha))) < 6 * se
-    assert float(soft_objective(other, q, alpha)) < float(soft_value(q, alpha))
+    x = q - alpha * np.log(other)
+    f = float(soft_objective(other, q, alpha))
+    var = float(other @ (x - f) ** 2)
+    se_var = math.sqrt((float(other @ (x - f) ** 4) - var**2) / len(s))
+    assert abs(s.mean() - f) < 6 * s.std(ddof=1) / math.sqrt(len(s))
+    assert var > 0.1 and abs(s.var(ddof=1) - var) < 6 * se_var
+    assert f < v
 
 
 @app.function
@@ -370,6 +466,19 @@ def test_alpha_loss_gradient_is_the_entropy_gap():
     slope = (temperature_loss(u + eps, logp, target) - temperature_loss(u - eps, logp, target)) / (2 * eps)
     se = logp.std(ddof=1) / math.sqrt(len(logp))
     assert abs(slope - (float(entropy(pi)) - target)) < 6 * se
+
+
+@app.function
+def test_alpha_star_is_no_minimum_of_the_loss_with_a_moving_policy():
+    # g(u) = u (H(pi_alpha) - target) with alpha = e^u, and the policy pi_alpha moves with alpha (no detach).
+    # Product rule at alpha*, where H = target: g'(u*) = u* H'. A central difference checks this closed form.
+    q, target, eps = grasp_values(), 0.6, 1e-5
+    alpha_star = temperature_for_entropy(q, target)
+    u = math.log(alpha_star)
+    g_up, g_down = (w * (float(entropy(boltzmann(q, math.exp(w)))) - target) for w in (u + eps, u - eps))
+    slope = (g_up - g_down) / (2 * eps)
+    assert abs(slope - u * entropy_slope(q, alpha_star)) < 1e-6
+    assert abs(slope) > 0.1
 
 
 @app.function
@@ -419,6 +528,7 @@ def test_temperature_scales_with_the_reward():
 @app.function
 def test_soft_return_matches_monte_carlo():
     # 20,000 episodes of 200 steps with gamma = 0.9; gamma^200 < 1e-9 cuts off nothing visible.
+    # The episodes sample the reward and the bonus -alpha log pi(a_t), so both parts of J are checked.
     # The 6 SE tolerance fails a correct formula with a probability below 1e-8.
     q, alpha, gamma = grasp_values(), 0.5, 0.9
     for pi in [boltzmann(q, alpha), np.array([0.6, 0.3, 0.1])]:
@@ -444,6 +554,41 @@ def test_gaussian_entropy_matches_a_grid_integral():
         p = np.exp(-0.5 * (x / sigma) ** 2) / (sigma * math.sqrt(2 * math.pi))
         assert abs(-np.trapezoid(p * np.log(p), x) - gaussian_entropy(sigma)) < 1e-8
         assert abs(gaussian_sigma_for_entropy(gaussian_entropy(sigma)) - sigma) < 1e-12
+
+
+@app.function
+def test_squashed_entropy_matches_a_grid_integral():
+    # Second route: the density of a = tanh(u) is p(a) = N(u; mu, sigma^2) / (1 - a^2) with u = atanh(a).
+    # -integral p log p over a grid in a (the images of mu +- 12 sigma), against the quadrature of the helper.
+    for mu, sigma in [(0.0, 0.089), (0.0, 0.5), (1.5, 0.3), (2.0, 0.089), (-3.0, 0.7)]:
+        u = np.linspace(mu - 12 * sigma, mu + 12 * sigma, 400_001)
+        a = np.tanh(u)
+        p = np.exp(-0.5 * ((u - mu) / sigma) ** 2) / (sigma * math.sqrt(2 * math.pi)) / (1.0 - a * a)
+        grid = -np.trapezoid(np.where(p > 0, p * np.log(np.where(p > 0, p, 1.0)), 0.0), a)
+        assert abs(np.trapezoid(p, a) - 1.0) < 1e-8
+        assert abs(grid - squashed_gaussian_entropy(mu, sigma)) < 1e-7
+        assert squashed_gaussian_entropy(mu, sigma) < gaussian_entropy(sigma)
+
+
+@app.function
+def test_squashed_target_needs_more_sigma_and_fails_near_a_joint_limit():
+    # Second route: H(u) plus a trapezoid grid in u for the mean of log(1 - tanh^2 u) = -2 log cosh u,
+    # and a grid of 401 values of sigma in place of the bisection and the golden-section search.
+    def grid_entropy(mu, sigma):
+        u = np.linspace(mu - 12 * sigma, mu + 12 * sigma, 20_001)
+        w = np.exp(-0.5 * ((u - mu) / sigma) ** 2) / (sigma * math.sqrt(2 * math.pi))
+        return gaussian_entropy(sigma) - 2.0 * float(np.trapezoid(w * np.log(np.cosh(u)), u))
+
+    h = -1.0
+    for mu in [0.0, 1.0]:
+        sigma = squashed_sigma_for_entropy(mu, h)
+        assert sigma > gaussian_sigma_for_entropy(h)
+        assert abs(grid_entropy(mu, sigma) - h) < 1e-6 and grid_entropy(mu, 0.99 * sigma) < h
+    sigmas = np.geomspace(0.05, 2.5, 401)
+    grid = np.array([grid_entropy(2.0, s) for s in sigmas])
+    peak, at = squashed_entropy_peak(2.0)
+    assert -1e-6 < peak - grid.max() < 1e-4 and abs(math.log(at / sigmas[np.argmax(grid)])) < 0.02
+    assert peak < h and squashed_sigma_for_entropy(2.0, h) is None
 
 
 @app.cell
@@ -474,6 +619,8 @@ def _(mo):
     | RL lesson: exercise 4 (SAC) and its teach-back questions | [`reinforcement_learning/README.md`](../../reinforcement_learning/README.md) |
     | SAC exercise: `compute_critic_loss`, `compute_actor_loss`, `compute_alpha_loss` | [`reinforcement_learning/exercises/ex4_sac.py`](../../reinforcement_learning/exercises/ex4_sac.py) |
     | SAC settings: `gamma`, `init_alpha`, `alpha_lr`, `target_entropy` | [`reinforcement_learning/exercises/ex4_sac_config.py`](../../reinforcement_learning/exercises/ex4_sac_config.py) |
+    | Train and evaluate your SAC agent | [`reinforcement_learning/scripts/train_sac.py`](../../reinforcement_learning/scripts/train_sac.py), [`eval_sac.py`](../../reinforcement_learning/scripts/eval_sac.py) |
+    | Squashed Gaussian actor: the tanh log-probability correction | [`reinforcement_learning/rl/networks.py`](../../reinforcement_learning/rl/networks.py) |
     | The softmax policy and the same three grasps | [`interactive_math/rl/06_policy_gradient.py`](06_policy_gradient.py) |
 
     Notation: a gripper picks one of three grasps $a$: {_names[0]} (1), {_names[1]} (2) or {_names[2]} (3).
@@ -494,10 +641,13 @@ def _(mo):
     A small temperature $\alpha$ makes the policy almost greedy. A large $\alpha$ makes it almost uniform.
     Every grasp keeps a probability above zero, so the robot keeps trying each grasp.
     The entropy $\mathcal{H}(\pi) = -\sum_a \pi(a) \log \pi(a)$ measures the randomness of the policy.
+    The formula below also adds a shift $s$ to every value.
 
     Sources: Haarnoja et al. (2017), arXiv:1702.08165, theorem 1. Sutton and Barto, 2nd ed., equation 2.11.
+    Cover and Thomas, *Elements of Information Theory*, 2nd ed., section 2.1, for the entropy.
 
     Drag the colored numbers sideways. Click a number to type a value.
+    The Reset button sets all numbers of a formula back to their start values.
     """)
     return
 
@@ -505,25 +655,30 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(STATE, TangleLatex, WEIGHT, mo):
     _q = grasp_values()
-    _value = {"min_value": -3, "max_value": 3, "step": 0.1, "digits": 1, "color": STATE}
+    # [-6, 6] lets the learner double the values (Do task 3). The largest |Q(a) - Q(b)| / alpha is 12 / 0.02 = 600
+    # on the grid of the entropy plot. e^-600 is above the smallest float, so no probability becomes 0 or NaN.
+    _value = {"min_value": -6, "max_value": 6, "step": 0.1, "digits": 1, "color": STATE}
     policy = mo.ui.anywidget(
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
                 r"Q &= \big(\note{n1}{\tangle{q1}},\ \note{n2}{\tangle{q2}},\ \note{n3}{\tangle{q3}}\big) \\"
-                r"\pi(a) &= \frac{e^{Q(a)/\alpha}}{\sum_b e^{Q(b)/\alpha}}, \qquad \alpha = \note{nt}{\tangle{alpha}}"
+                r"\pi(a) &= \frac{e^{(Q(a) + s)/\alpha}}{\sum_b e^{(Q(b) + s)/\alpha}}, \quad "
+                r"s = \note{ns}{\tangle{s}}, \quad \alpha = \note{nt}{\tangle{alpha}}"
                 r"\end{aligned}"
             ),
             parameters={
                 "q1": {**_value, "value": float(_q[0])},
                 "q2": {**_value, "value": float(_q[1])},
                 "q3": {**_value, "value": float(_q[2])},
+                "s": {"value": 0.0, "min_value": -3, "max_value": 3, "step": 0.1, "digits": 1, "color": STATE},
                 "alpha": {"value": 0.5, "min_value": 0.05, "max_value": 10, "step": 0.05, "digits": 2, "color": WEIGHT},
             },
             notes={
                 "n1": "value of the top grasp",
                 "n2": "value of the side grasp",
                 "n3": "value of the pinch grasp",
+                "ns": "shift added to every value",
                 "nt": "temperature: small is greedy, large is random",
             },
             theme="light",
@@ -536,11 +691,12 @@ def _(STATE, TangleLatex, WEIGHT, mo):
 def _(ObservablePlot, mo, policy):
     _v, _v0 = policy.values, policy.committed_values
     _names = list(grasp_names())
-    q_now = np.array([_v["q1"], _v["q2"], _v["q3"]])
+    q_now = np.array([_v["q1"], _v["q2"], _v["q3"]]) + _v["s"]
     alpha_now = _v["alpha"]
     pi_now = boltzmann(q_now, alpha_now)
     h_now = float(entropy(pi_now))
-    _q0 = np.array([_v0["q1"], _v0["q2"], _v0["q3"]])
+    _exponents = q_now / alpha_now
+    _q0 = np.array([_v0["q1"], _v0["q2"], _v0["q3"]]) + _v0["s"]
     _pi0 = boltzmann(_q0, _v0["alpha"])
     _hmax = math.log(len(_names))
     _grid = np.geomspace(0.02, 50.0, 161)
@@ -571,7 +727,8 @@ def _(ObservablePlot, mo, policy):
         """
         Plot.plot({
             width, height, marginTop: 30, marginLeft: 48, marginBottom: 42, style: { fontSize: "12px" },
-            x: { type: "log", domain: [0.02, 50], label: "temperature α →", labelOffset: 36 },
+            x: { type: "log", domain: [0.02, 50], ticks: xticks, tickFormat: (d) => d3.format("~g")(d),
+                 label: "temperature α →", labelOffset: 36 },
             y: { domain: [0, 1.25], grid: true, label: "↑ entropy H(π), nats" },
             marks: [
                 Plot.ruleY([hmax], { stroke: "#444444", strokeDasharray: "4,4" }),
@@ -583,7 +740,8 @@ def _(ObservablePlot, mo, policy):
             ],
         })
         """,
-        variables={"curve": _curve, "before": _curve0, "now": {"alpha": alpha_now, "h": h_now}, "hmax": _hmax},
+        variables={"curve": _curve, "before": _curve0, "now": {"alpha": alpha_now, "h": h_now}, "hmax": _hmax,
+                   "xticks": log_ticks(0.02, 50.0)},
         width=440,
         height=280,
     )
@@ -594,9 +752,10 @@ def _(ObservablePlot, mo, policy):
             mo.md(
                 rf"""
                 $\pi = ({pi_now[0]:.3f},\ {pi_now[1]:.3f},\ {pi_now[2]:.3f})$ and $\mathcal{{H}}(\pi) = {h_now:.3f}$ nats.
+                The exponents $(Q(a) + s)/\alpha$ are $({_exponents[0]:.2f},\ {_exponents[1]:.2f},\ {_exponents[2]:.2f})$.
                 The uniform policy has the largest entropy, $\log 3 = {_hmax:.3f}$.
                 Left: the magenta bars are the probabilities. Right: the orange curve is the entropy at each temperature.
-                The magenta dot marks your $\alpha$. Dashed gray lines show both plots before your last drag.
+                The magenta dot marks your $\alpha$. While you drag, gray dashes show both plots from before the drag.
                 """
             ),
         ],
@@ -610,18 +769,18 @@ def _(alpha_now, h_now, mo, pi_now, q_now):
     _odds = pi_now[2] / pi_now[0]
     _ratio = (q_now[2] - q_now[0]) / alpha_now
     mo.md(rf"""
-    **Analogy.** Think of a music player on weighted shuffle. Cold, it plays your favorite song almost every time.
-    Hot, it plays all songs equally often. In between, better songs play more often, and no song disappears.
+    **Analogy.** A music player on weighted shuffle plays better songs more often, but it plays every song sometimes.
+    Cold, it plays your favorite song almost always, and hot, it plays all songs equally often.
 
     **Do.** Predict first, then drag to check:
 
     1. Drag $\alpha$ down to 0.05. Which bars remain?
-    2. Add 1 to each of the three values. Do the bars move?
-    3. Double the three values, and double $\alpha$. What changes?
+    2. Press Reset. Drag the shift $s$ up to 2. Do the bars move?
+    3. Note $\pi$. Then double the three values, and double $\alpha$. Does $\pi$ change?
 
-    **Observe.** The odds of pinch against top are $\pi(3)/\pi(1) = e^{{(Q(3) - Q(1))/\alpha}}$ = {_odds:.4g}.
-    Only the ratio $(Q(3) - Q(1))/\alpha = {_ratio:.2f}$ sets these odds. A shift of all values cancels in the difference.
-    The least likely grasp still gets the probability {pi_now.min():.3g}.
+    **Observe.** The odds of pinch against top are $\pi(3)/\pi(1) = e^{{(Q(3) - Q(1))/\alpha}} = {tex_number(_odds)}$.
+    Only the ratio $(Q(3) - Q(1))/\alpha = {_ratio:.2f}$ sets these odds. The shift $s$ cancels in the difference.
+    The least likely grasp still gets the probability ${tex_number(pi_now.min(), 3)}$.
     The entropy is {100 * h_now / math.log(len(pi_now)):.0f} % of its largest value.
     """)
     return
@@ -692,14 +851,14 @@ def _(ObservablePlot, mo, soft_formula):
     soft_plot = ObservablePlot(
         """
         Plot.plot({
-            width, height, marginTop: 30, marginLeft: 52, marginBottom: 42, style: { fontSize: "12px" },
+            width, height, marginTop: 30, marginLeft: 52, marginRight: 56, marginBottom: 42, style: { fontSize: "12px" },
             x: { domain: [0, 1], label: "policy p = π(top) →", labelOffset: 36 },
             y: { grid: true, label: "↑ one-step objective F" },
             marks: [
                 Plot.areaY(rows, { x: "p", y1: "value", y2: "f", fill: "#b45b1b", fillOpacity: 0.2 }),
                 Plot.ruleY([qmax], { stroke: "#444444", strokeDasharray: "4,4" }),
-                Plot.text([{ p: 0.01, y: qmax }], { x: "p", y: "y", text: () => "max Q", dy: 10, textAnchor: "start",
-                                                    fill: "#444444" }),
+                Plot.text([{ p: 1, y: qmax }], { x: "p", y: "y", text: () => "max Q", dx: 8, textAnchor: "start",
+                                                 fill: "#444444" }),
                 Plot.line(rows, { x: "p", y: "value", stroke: "#246bce", strokeWidth: 2 }),
                 Plot.line(before, { x: "p", y: "f", stroke: "#888888", strokeDasharray: "4,4" }),
                 Plot.line(rows, { x: "p", y: "f", stroke: "#222222", strokeWidth: 2 }),
@@ -723,7 +882,7 @@ def _(ObservablePlot, mo, soft_formula):
                 Its height is $F(p^*) = {_f_star:.4f}$, and $\alpha \log \sum_a e^{{Q(a)/\alpha}} = {v_two:.4f}$: the same number.
                 Blue line: the value part $\mathbb{{E}}_\pi[Q]$. Orange band: the entropy bonus $\alpha\,\mathcal{{H}}(\pi)$.
                 Black curve: their sum $F(p)$, with its peak $V$. Dark gray dashes: $\max_a Q(a)$.
-                Light gray dashes: $F$ before your last drag.
+                While you drag, light gray dashes show $F$ from before the drag.
                 """
             ),
         ],
@@ -739,13 +898,13 @@ def _(alpha_two, mo, p_star, q_two, v_two):
     _value = p_star * q_two[0] + (1.0 - p_star) * q_two[1]
     _bonus = alpha_two * float(entropy(np.array([p_star, 1.0 - p_star])))
     mo.md(rf"""
-    **Analogy.** Sound levels in decibels add like the soft value. Two equally loud machines measure only a few decibels more than one.
+    **Analogy.** Decibels add like the soft value: two equal machines are only a few decibels louder than one.
     A much quieter machine adds almost nothing to the level.
 
     **Do.** Predict first, then drag to check:
 
-    1. Set $Q_{{\text{{top}}}}$ equal to $Q_{{\text{{side}}}}$. Where is the peak? How far does $V$ lie above $\max Q$?
-    2. Drag $\alpha$ down to 0.05. Where does the peak go?
+    1. Drag $\alpha$ down to 0.05. Where does the peak go?
+    2. Press Reset. Set $Q_{{\text{{top}}}}$ equal to $Q_{{\text{{side}}}}$. Where is the peak? How far does $V$ lie above $\max Q$?
     3. Drag $Q_{{\text{{side}}}}$ far below $Q_{{\text{{top}}}}$. Does the orange band still lift the peak?
 
     **Observe.** Here $V - \max_a Q(a) = {_gap:.4f}$, and the bound is $\alpha \log 2 = {_bound:.4f}$.
@@ -765,16 +924,19 @@ def _(mo):
 
     $$J = \mathbb{E}\Big[\sum_t \gamma^t \big(r_t + \alpha\,\mathcal{H}(\pi(\cdot \mid s_t))\big)\Big].$$
 
-    Each step pays its reward and the entropy bonus of its state. The critic of SAC learns this sum.
+    Each step pays its reward and the entropy bonus of its state.
+    The critic of SAC learns this sum for a fixed first action, without the bonus of that first step.
     The best $\alpha$ depends on the reward scale, because only $Q/\alpha$ counts (section 1).
-    So SAC fixes a target entropy $\bar{\mathcal{H}}$ and learns $\alpha$ with the loss $L(\alpha)$ of `compute_alpha_loss`.
+    So SAC fixes a target entropy $\bar{\mathcal{H}}$, a set point, and learns $\alpha$ with the loss $L(\alpha)$ of `compute_alpha_loss`.
     Each gradient step lowers $\alpha$ when the policy is more random than $\bar{\mathcal{H}}$. It raises $\alpha$ when the policy is less random.
 
     In this notebook the actor is ideal. At step $k$ it plays the Boltzmann policy $\pi_k$ of the grasps at $\alpha_k$.
+    The gradient of $L$ holds $\pi_k$ fixed, because `compute_alpha_loss` detaches $\log \pi$.
     The exercise uses a network actor and Adam. This notebook uses plain gradient steps with the step size $\lambda$.
     The last number of the formula, $c$, scales every reward.
 
-    Sources: Haarnoja et al. (2018a), arXiv:1801.01290, equation 1. Haarnoja et al. (2018b), arXiv:1812.05905, section 5.
+    Sources: Haarnoja et al. (2018a), arXiv:1801.01290, equation 1, with the discount $\gamma$ of `ex4_sac.py`.
+    Haarnoja et al. (2018b), arXiv:1812.05905, section 5 and equation 18.
     """)
     return
 
@@ -785,7 +947,7 @@ def _(DATA, MODEL, TangleLatex, WEIGHT, mo):
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
-                r"L(\alpha) &= \log\alpha \cdot \big(\mathcal{H}(\pi) - \bar{\mathcal{H}}\big), \quad "
+                r"L(\alpha) &= \log\alpha \cdot \big(\mathcal{H}(\pi_k) - \bar{\mathcal{H}}\big), \quad "
                 r"\bar{\mathcal{H}} = \note{nh}{\tangle{hbar}} \\"
                 r"\log\alpha_{k+1} &= \log\alpha_k - \lambda \cdot \big(\mathcal{H}(\pi_k) - \bar{\mathcal{H}}\big) \\"
                 r"\lambda &= \note{nl}{\tangle{lr}}, \quad \alpha_0 = \note{na}{\tangle{a0}}, \quad "
@@ -793,16 +955,18 @@ def _(DATA, MODEL, TangleLatex, WEIGHT, mo):
                 r"\end{aligned}"
             ),
             parameters={
+                # The target entropy is a set point of the rule, a constant like a threshold: the model color.
                 "hbar": {"value": 0.6, "min_value": 0.05, "max_value": 1.05, "step": 0.05, "digits": 2, "color": MODEL},
                 "lr": {"value": 0.5, "min_value": 0.05, "max_value": 5.0, "step": 0.05, "digits": 2, "color": WEIGHT},
+                # 1 pixel for each step of 0.01: a drag from 0.01 to 5 is 499 pixels long (Do task 1).
                 "a0": {"value": exercise_settings()["init_alpha"], "min_value": 0.01, "max_value": 5.0, "step": 0.01,
-                       "digits": 2, "color": WEIGHT},
+                       "digits": 2, "pixels_per_step": 1, "color": WEIGHT},
                 "scale": {"value": 1.0, "min_value": 0.1, "max_value": 10.0, "step": 0.1, "digits": 1, "color": DATA},
             },
             notes={
-                "nh": "entropy that the designer asks for",
+                "nh": "set point: the entropy you want",
                 "nl": "step size of the rule",
-                "na": "start: init_alpha of the exercise",
+                "na": "start value: init_alpha",
                 "nc": "reward scale c",
             },
             theme="light",
@@ -814,11 +978,11 @@ def _(DATA, MODEL, TangleLatex, WEIGHT, mo):
 @app.cell(hide_code=True)
 def _(ObservablePlot, mo, rule):
     _v, _v0 = rule.values, rule.committed_values
-    _steps, _tol = 30, 0.01
+    run_steps, _tol = 30, 0.01
     q_scaled = _v["scale"] * grasp_values()
     alpha_star = temperature_for_entropy(q_scaled, _v["hbar"])
-    run_alphas, run_entropies = temperature_run(q_scaled, _v["hbar"], _v["lr"], _v["a0"], _steps)
-    _before, _ = temperature_run(_v0["scale"] * grasp_values(), _v0["hbar"], _v0["lr"], _v0["a0"], _steps)
+    run_alphas, run_entropies = temperature_run(q_scaled, _v["hbar"], _v["lr"], _v["a0"], run_steps)
+    _before, _ = temperature_run(_v0["scale"] * grasp_values(), _v0["hbar"], _v0["lr"], _v0["a0"], run_steps)
     slope = entropy_slope(q_scaled, alpha_star)
     _settle = settle_steps(run_alphas, alpha_star, _tol)
     _all = np.concatenate([run_alphas, _before, [alpha_star]])
@@ -831,12 +995,13 @@ def _(ObservablePlot, mo, rule):
     run_plot = ObservablePlot(
         """
         Plot.plot({
-            width, height, marginTop: 30, marginLeft: 56, marginBottom: 42, style: { fontSize: "12px" },
+            width, height, marginTop: 30, marginLeft: 56, marginRight: 34, marginBottom: 42, style: { fontSize: "12px" },
             x: { domain: [0, steps], label: "update step k →", labelOffset: 36 },
-            y: { type: "log", domain: ydom, grid: true, label: "↑ temperature αₖ" },
+            y: { type: "log", domain: ydom, ticks: yticks, tickFormat: (d) => d3.format("~g")(d), grid: true,
+                 label: "↑ temperature αₖ" },
             marks: [
                 Plot.ruleY([astar], { stroke: "#444444", strokeDasharray: "4,4" }),
-                Plot.text([{ k: steps, a: astar }], { x: "k", y: "a", text: () => "α*", dy: -8, textAnchor: "end",
+                Plot.text([{ k: steps, a: astar }], { x: "k", y: "a", text: () => "α*", dx: 8, textAnchor: "start",
                                                       fill: "#444444" }),
                 Plot.line(before, { x: "k", y: "alpha", stroke: "#888888", strokeDasharray: "4,4" }),
                 Plot.line(run, { x: "k", y: "alpha", stroke: "#a23b78", strokeWidth: 2 }),
@@ -844,7 +1009,8 @@ def _(ObservablePlot, mo, rule):
             ],
         })
         """,
-        variables={"run": _run, "before": _run0, "astar": alpha_star, "steps": _steps, "ydom": _ydom},
+        variables={"run": _run, "before": _run0, "astar": alpha_star, "steps": run_steps, "ydom": _ydom,
+                   "yticks": log_ticks(*_ydom)},
         width=440,
         height=280,
     )
@@ -852,11 +1018,12 @@ def _(ObservablePlot, mo, rule):
         """
         Plot.plot({
             width, height, marginTop: 30, marginLeft: 48, marginBottom: 42, style: { fontSize: "12px" },
-            x: { type: "log", domain: xdom, label: "temperature α →", labelOffset: 36 },
+            x: { type: "log", domain: xdom, ticks: xticks, tickFormat: (d) => d3.format("~g")(d),
+                 label: "temperature α →", labelOffset: 36 },
             y: { domain: [0, 1.25], grid: true, label: "↑ entropy H(π), nats" },
             marks: [
                 Plot.ruleY([hbar], { stroke: "#6f5cbd", strokeDasharray: "6,4", strokeWidth: 1.5 }),
-                Plot.text([{ a: xdom[0], h: hbar }], { x: "a", y: "h", text: () => "target H̄", dy: -8,
+                Plot.text([{ a: xdom[0], h: hbar }], { x: "a", y: "h", text: () => "set point H̄", dy: -8,
                                                        textAnchor: "start", fill: "#6f5cbd" }),
                 Plot.line(curve, { x: "alpha", y: "h", stroke: "#b45b1b", strokeWidth: 2 }),
                 Plot.dot(run, { x: "alpha", y: "h", fill: "#a23b78", r: 3 }),
@@ -864,14 +1031,15 @@ def _(ObservablePlot, mo, rule):
             ],
         })
         """,
-        variables={"curve": _curve, "run": _run, "astar": alpha_star, "hbar": _v["hbar"], "xdom": _xdom},
+        variables={"curve": _curve, "run": _run, "astar": alpha_star, "hbar": _v["hbar"], "xdom": _xdom,
+                   "xticks": log_ticks(*_xdom)},
         width=440,
         height=280,
     )
-    if _settle <= _steps:
+    if _settle <= run_steps:
         _settle_text = rf"It stays within {_tol * 100:.0f} % of $\alpha^*$ from step {_settle} on."
     else:
-        _settle_text = rf"It does not settle within {_steps} steps."
+        _settle_text = rf"It does not settle within {run_steps} steps."
     mo.vstack(
         [
             rule,
@@ -879,21 +1047,21 @@ def _(ObservablePlot, mo, rule):
             mo.md(
                 rf"""
                 The run starts at $\alpha_0 = {_v["a0"]:.2f}$ with $\mathcal{{H}}(\pi_0) = {run_entropies[0]:.3f}$. {_settle_text}
-                After {_steps} steps, $\alpha_{{{_steps}}} = {run_alphas[-1]:.4f}$.
+                After {run_steps} steps, $\alpha_{{{run_steps}}} = {run_alphas[-1]:.4f}$.
                 The fixed point is $\alpha^* = {alpha_star:.4f}$, where $\mathcal{{H}}(\pi_{{\alpha^*}}) = \bar{{\mathcal{{H}}}} = {_v["hbar"]:.2f}$.
                 Left: the magenta run of $\alpha_k$, with $\alpha^*$ as dark gray dashes. Right: the orange curve is $\mathcal{{H}}(\pi_\alpha)$.
-                The purple dashes mark the target $\bar{{\mathcal{{H}}}}$. Magenta dots mark the run, and the black dot marks $\alpha^*$.
-                Light gray dashes show the run before your last drag.
+                The purple dashes mark the set point $\bar{{\mathcal{{H}}}}$. Magenta dots mark the run, and the black dot marks $\alpha^*$.
+                While you drag, light gray dashes show the run from before the drag.
                 """
             ),
         ],
         gap=0.6,
     )
-    return alpha_star, q_scaled, slope
+    return alpha_star, q_scaled, run_steps, slope
 
 
 @app.cell(hide_code=True)
-def _(alpha_star, mo, q_scaled, rule, slope):
+def _(alpha_star, mo, q_scaled, rule, run_steps, slope):
     _v = rule.values
     _gamma = exercise_settings()["gamma"]
     _pi = boltzmann(q_scaled, alpha_star)
@@ -902,20 +1070,23 @@ def _(alpha_star, mo, q_scaled, rule, slope):
     _v_star = float(soft_value(q_scaled, alpha_star))
     _j = soft_return(q_scaled, alpha_star, _gamma)
     mo.md(rf"""
-    **Analogy.** A thermostat holds a room at the temperature that you set. It turns the heater up when the room is too cold.
-    SAC holds the entropy at $\bar{{\mathcal{{H}}}}$ in the same way, and $\alpha$ plays the heater.
+    **Analogy.** Cruise control presses the pedal harder when the car is slower than the set speed.
+    SAC raises $\alpha$, its pedal, when the entropy is below the set point $\bar{{\mathcal{{H}}}}$.
 
     **Do.** Predict first, then drag to check:
 
-    1. Start at $\alpha_0 = 0.01$, then at $\alpha_0 = 5$. Do both runs reach the same $\alpha^*$?
+    1. Drag $\alpha_0$ down to 0.01. Then drag it up to 5, and hold the mouse button. Do both runs reach the same $\alpha^*$?
     2. Set the reward scale to 10. Predict the new $\alpha^*$ before you look.
     3. Raise $\lambda$ slowly. At which $\lambda$ do the steps start to zigzag?
 
     **Observe.** The ratio $\alpha^*/c = {alpha_star / _v["scale"]:.4f}$ stays the same for every reward scale $c$. The rule follows the scale.
     Near $\alpha^*$, each step multiplies the error of $\log\alpha$ by $1 - \lambda H' = {1 - _v["lr"] * slope:.3f}$, with $H' = {slope:.3f}$.
-    The steps zigzag for $\lambda > 1/H' = {1 / slope:.2f}$. Near $\alpha^*$, they stop settling for $\lambda > 2/H' = {2 / slope:.2f}$.
+    Near $\alpha^*$, the steps zigzag for $\lambda > 1/H' = {1 / slope:.2f}$. Just above that value, the zigzag is too small to see.
+    Near $\alpha^*$, the steps never settle for $\lambda > 2/H' = {2 / slope:.2f}$.
+    Close to $2/H'$, a run needs more than {run_steps} steps to settle.
     At $\alpha^*$, one step of $J$ pays the reward {_reward:.3f} and the bonus {_bonus:.3f}.
-    Their sum is the soft value $V = {_v_star:.3f}$ of section 2. With $\gamma = {_gamma}$ of the exercise, $J = V/(1-\gamma) = {_j:.1f}$.
+    Their sum is $V = {_v_star:.3f}$, the soft value of section 2 for the three grasps at $\alpha^*$.
+    With $\gamma = {_gamma}$ of the exercise, $J = V/(1-\gamma) = {_j:.1f}$.
     """)
     return
 
@@ -925,13 +1096,22 @@ def _(mo):
     _settings = exercise_settings()
     _target = default_target_entropy(_settings["act_dim"])
     _per_joint = _target / _settings["act_dim"]
+    _sigma = gaussian_sigma_for_entropy(_per_joint)
+    _mu_mid, _mu_edge = 1.0, 2.0
+    _h_center = squashed_gaussian_entropy(0.0, _sigma)
+    _h_edge = squashed_gaussian_entropy(_mu_edge, _sigma)
+    _need_center = squashed_sigma_for_entropy(0.0, _per_joint)
+    _need_mid = squashed_sigma_for_entropy(_mu_mid, _per_joint)
+    _peak, _peak_sigma = squashed_entropy_peak(_mu_edge)
+    _case = teach_back_case()
+    _moving_slope = math.log(_case["alpha1"]) * entropy_slope(grasp_values(), _case["alpha1"])
     mo.accordion(
         {
             "Derivation: the Boltzmann policy maximizes F": mo.md(r"""
             Maximize $F(\pi) = \sum_a \pi(a)\,Q(a) - \alpha \sum_a \pi(a) \log \pi(a)$ under the constraint $\sum_a \pi(a) = 1$.
-            Add a multiplier $\mu$ for the constraint. Set the derivative in $\pi(a)$ to zero:
+            Add a multiplier $\nu$ for the constraint. Set the derivative in $\pi(a)$ to zero:
 
-            $$Q(a) - \alpha\,\big(\log \pi(a) + 1\big) + \mu = 0 \quad\Longrightarrow\quad \pi(a) = e^{Q(a)/\alpha}\, e^{\mu/\alpha - 1}.$$
+            $$Q(a) - \alpha\,\big(\log \pi(a) + 1\big) + \nu = 0 \quad\Longrightarrow\quad \pi(a) = e^{Q(a)/\alpha}\, e^{\nu/\alpha - 1}.$$
 
             The last factor is the same for each $a$, so $\pi(a) \propto e^{Q(a)/\alpha}$. The sum $Z = \sum_b e^{Q(b)/\alpha}$ normalizes it.
             $F$ is strictly concave, because $-\pi \log \pi$ is. So this point is the only maximum.
@@ -958,25 +1138,36 @@ def _(mo):
 
             $$Q(a') - \alpha \log \pi(a') = Q(a') - \big(Q(a') - V\big) = V.$$
 
-            For any other policy the samples spread, and their mean $F(\pi)$ lies below $V$.
-            The test `test_every_soft_target_sample_equals_v_at_the_boltzmann_policy` checks both facts by Monte Carlo.
+            For any other policy, the mean $F(\pi)$ lies below $V$. If every $\pi(a) > 0$, the samples also spread.
+            Equal samples on every grasp would force $\pi(a) \propto e^{Q(a)/\alpha}$, the Boltzmann policy.
+            A greedy policy has no spread: each sample is the value of its one grasp. Its mean still lies below $V$.
+            The test `test_every_soft_target_sample_equals_v_at_the_boltzmann_policy` checks the Boltzmann and the greedy policy exactly.
+            For a third policy, it checks the mean and the spread of the samples by Monte Carlo.
             """),
-            "Derivation: the temperature rule and its speed": mo.md(r"""
-            `compute_alpha_loss` minimizes $L = -\log\alpha \cdot \frac{1}{N} \sum_i \big(\log \pi(a_i \mid s_i) + \bar{\mathcal{H}}\big)$.
-            Its slope in $\log\alpha$ is $-\frac{1}{N} \sum_i \big(\log \pi(a_i \mid s_i) + \bar{\mathcal{H}}\big)$, a Monte Carlo estimate of $\mathcal{H}(\pi) - \bar{\mathcal{H}}$.
+            "Derivation: the temperature rule and its speed": mo.md(rf"""
+            `compute_alpha_loss` minimizes $L = -\log\alpha \cdot \frac{{1}}{{N}} \sum_i \big(\log \pi(a_i \mid s_i) + \bar{{\mathcal{{H}}}}\big)$.
+            Its slope in $\log\alpha$ is $-\frac{{1}}{{N}} \sum_i \big(\log \pi(a_i \mid s_i) + \bar{{\mathcal{{H}}}}\big)$, a Monte Carlo estimate of $\mathcal{{H}}(\pi) - \bar{{\mathcal{{H}}}}$.
             A gradient step with the step size $\lambda$ gives the rule of section 3.
-            The paper writes $\alpha$ where the code writes $\log\alpha$. The slope then gets the factor $\alpha > 0$: same sign, same fixed point.
+            Equation 18 of Haarnoja et al. (2018b) writes $\alpha$ where the code writes $\log\alpha$.
+            The slope then gets the factor $\alpha > 0$: same sign, same fixed point.
 
-            The rule stops where $\mathcal{H}(\pi_{\alpha^*}) = \bar{\mathcal{H}}$. Write $\beta = 1/\alpha$, so $\mathcal{H} = -\beta\,\mathbb{E}_\pi[Q] + \log Z$.
-            The derivative is $d\mathcal{H}/d\beta = -\beta \operatorname{Var}_\pi[Q]$, and so
+            The rule stops where $\mathcal{{H}}(\pi_{{\alpha^*}}) = \bar{{\mathcal{{H}}}}$. Write $\beta = 1/\alpha$, so $\mathcal{{H}} = -\beta\,\mathbb{{E}}_\pi[Q] + \log Z$.
+            The derivative is $d\mathcal{{H}}/d\beta = -\beta \operatorname{{Var}}_\pi[Q]$, and so
 
-            $$H' = \frac{d\mathcal{H}}{d \log\alpha} = \frac{\operatorname{Var}_\pi[Q]}{\alpha^2} > 0.$$
+            $$H' = \frac{{d\mathcal{{H}}}}{{d \log\alpha}} = \frac{{\operatorname{{Var}}_\pi[Q]}}{{\alpha^2}} > 0.$$
 
-            So $\mathcal{H}$ grows with $\alpha$, and the fixed point is unique. Write $e_k = \log\alpha_k - \log\alpha^*$.
-            Near the fixed point, $e_{k+1} \approx (1 - \lambda H')\,e_k$. The error shrinks for $0 < \lambda H' < 2$.
+            So $\mathcal{{H}}$ grows with $\alpha$, and the fixed point is unique. Write $e_k = \log\alpha_k - \log\alpha^*$.
+            Near the fixed point, $e_{{k+1}} \approx (1 - \lambda H')\,e_k$. The error shrinks for $0 < \lambda H' < 2$.
             It changes its sign at each step for $\lambda H' > 1$.
+
+            The slope above treats $\log \pi$ as a constant: the code detaches `logp_new + self.target_entropy`.
+            So the rule finds the root of $\mathcal{{H}}(\pi_\alpha) = \bar{{\mathcal{{H}}}}$.
+            It does not minimize $g(\alpha) = \log\alpha\,\big(\mathcal{{H}}(\pi_\alpha) - \bar{{\mathcal{{H}}}}\big)$, in which the policy moves with $\alpha$.
+            At $\alpha^*$, the product rule gives $g$ the slope $\log\alpha^* \cdot H'$ in $\log\alpha$.
+            For the three grasps and $\bar{{\mathcal{{H}}}} = {_case["target"]}$, $\alpha^* = {_case["alpha1"]:.3f}$ and this slope is ${_moving_slope:.3f}$, not 0.
             Tests: `test_alpha_loss_gradient_is_the_entropy_gap`, `test_entropy_slope_matches_a_finite_difference`,
-            `test_error_ratio_matches_the_linearization` and `test_step_size_above_two_over_the_slope_does_not_settle`.
+            `test_error_ratio_matches_the_linearization`, `test_step_size_above_two_over_the_slope_does_not_settle`
+            and `test_alpha_star_is_no_minimum_of_the_loss_with_a_moving_policy`.
             """),
             "Derivation: J of the repeated grasp, and the soft Bellman backup": mo.md(r"""
             The repeated grasp has one state. So each step adds the same mean term $F(\pi)$. The geometric series gives
@@ -984,18 +1175,42 @@ def _(mo):
             $$J = \sum_t \gamma^t F(\pi) = \frac{F(\pi)}{1-\gamma}, \qquad \max_\pi J = \frac{V}{1-\gamma}.$$
 
             The soft Bellman backup $V \leftarrow \alpha \log \sum_a e^{(Q(a) + \gamma V)/\alpha}$ reaches the same number.
-            The shift by $\gamma V$ leaves the policy alone and adds $\gamma V$ to the soft value.
-            The critic target in `compute_critic_loss` is one sample of this backup.
-            Tests: `test_soft_return_matches_monte_carlo` plays noisy episodes. `test_soft_value_iteration_reaches_the_closed_form` runs the backup.
+            The shift by $\gamma V$ leaves the policy alone, as the shift $s$ of section 1 does. It adds $\gamma V$ to the soft value.
+            The critic target of `compute_critic_loss` is one sample of $Q(a) + \gamma V$, the term inside this backup.
+            Source: Haarnoja et al. (2017), theorem 3, equations 8 and 9.
+            Tests: `test_soft_return_matches_monte_carlo` plays noisy episodes and samples the bonus $-\alpha \log \pi(a_t)$.
+            `test_soft_value_iteration_reaches_the_closed_form` runs the backup.
             """),
             "Derivation: the target entropy of the exercise": mo.md(rf"""
             A continuous action has a differential entropy. A Gaussian $\mathcal{{N}}(\mu, \sigma^2)$ has $\mathcal{{H}} = \tfrac12 \log(2\pi e\,\sigma^2)$.
             This entropy is negative for $\sigma < 1/\sqrt{{2\pi e}} = {gaussian_sigma_for_entropy(0.0):.3f}$.
             `SACAgent` sets $\bar{{\mathcal{{H}}}} = -\dim(a) = {_target:.0f}$ when `target_entropy` is `None`.
-            The SO-100 arm has {_settings["act_dim"]} joints, so the target is {_per_joint:.0f} nat for each joint.
-            One Gaussian with this entropy has $\sigma = {gaussian_sigma_for_entropy(_per_joint):.3f}$.
-            The actor squashes its Gaussian sample with tanh into $[-1, 1]$. The squash lowers the entropy, so the actor needs at least this $\sigma$.
-            The test `test_gaussian_entropy_matches_a_grid_integral` checks the formula with a grid integral.
+            The SO-100 action has {_settings["act_dim"]} joints, so the target is ${_per_joint:.0f}$ nat for each joint on average.
+            A Gaussian with this entropy has $\sigma = {_sigma:.3f}$.
+
+            The actor squashes its Gaussian sample $u$ with tanh into $(-1, 1)$. The change of variables gives
+
+            $$\mathcal{{H}}(\tanh u) = \mathcal{{H}}(u) + \mathbb{{E}}\big[\log\big(1 - \tanh^2 u\big)\big].$$
+
+            Each log term is negative, so the squash lowers the entropy.
+            At $\sigma = {_sigma:.3f}$ and $\mu = 0$, the squashed entropy is ${_h_center:.3f}$ nats.
+            Near a joint limit, at $\mu = {_mu_edge:.0f}$ with $\tanh \mu = {math.tanh(_mu_edge):.3f}$, it drops to ${_h_edge:.3f}$ nats.
+
+            If all joints share one $\sigma$, the actor needs at least $\sigma = {_sigma:.3f}$ to reach the target.
+            This Gaussian bound ignores the squash, and the squash raises it.
+            At $\mu = 0$, one joint needs at least $\sigma = {_need_center:.4f}$ for ${_per_joint:.0f}$ nat.
+            At $\mu = {_mu_mid:.0f}$, it needs at least $\sigma = {_need_mid:.3f}$.
+            At $\mu = {_mu_edge:.0f}$, no $\sigma$ reaches ${_per_joint:.0f}$ nat. The largest squashed entropy there is ${_peak:.3f}$ nats, at $\sigma = {_peak_sigma:.2f}$.
+            A larger $\sigma$ pushes more samples into the flat ends of tanh, so the entropy drops again.
+            Then the other joints must carry more entropy, or $\alpha$ keeps rising.
+
+            Sources: Cover and Thomas, *Elements of Information Theory*, 2nd ed., example 8.1.2, for the Gaussian.
+            Haarnoja et al. (2018a), appendix C, equation 21, for the squash.
+            `SquashedGaussianActor.act` in `reinforcement_learning/rl/networks.py` subtracts `torch.log(1.0 - action.pow(2) + 1e-6)`.
+            That is the same log term. The `1e-6` keeps the log finite when tanh rounds to $\pm 1$.
+            Teach-back question 2 of exercise 4 asks why this correction is necessary.
+            Tests: `test_gaussian_entropy_matches_a_grid_integral`, `test_squashed_entropy_matches_a_grid_integral`
+            and `test_squashed_target_needs_more_sigma_and_fails_near_a_joint_limit`.
             """),
         }
     )
@@ -1017,7 +1232,8 @@ def _(mo):
             mo.accordion(
                 {
                     "Answer": mo.md(rf"""
-                    $\alpha$ rises. Each step adds $\lambda\,(\bar{{\mathcal{{H}}}} - \mathcal{{H}}) > 0$ to $\log\alpha$.
+                    $\alpha$ rises. With the plain rule, each step adds $\lambda\,(\bar{{\mathcal{{H}}}} - \mathcal{{H}}) > 0$ to $\log\alpha$.
+                    The exercise uses Adam. Its steps have the same sign, because the gap keeps its sign, but another size.
                     A larger $\alpha$ makes randomness worth more, so the policy spreads out until $\mathcal{{H}} = \bar{{\mathcal{{H}}}}$.
                     Only $Q/\alpha$ sets the policy. So rewards {_case["scale"]} times larger need an $\alpha^*$ {_case["scale"]} times larger.
                     For the three grasps and $\bar{{\mathcal{{H}}}} = {_case["target"]}$, $\alpha^*$ moves from {_case["alpha1"]:.3f} to {_case["alpha_scaled"]:.3f}.
@@ -1027,8 +1243,9 @@ def _(mo):
             ),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 3 and the derivation of the temperature rule.
-            Then read section 5 of Haarnoja et al. (2018b) and `compute_alpha_loss` in `exercises/ex4_sac.py`.
-            Teach-back question 3 of exercise 4 in the RL README asks the same question.
+            Then read section 5 of Haarnoja et al. (2018b) and `compute_alpha_loss` in
+            [`reinforcement_learning/exercises/ex4_sac.py`](../../reinforcement_learning/exercises/ex4_sac.py).
+            Teach-back question 3 of exercise 4 in the [RL README](../../reinforcement_learning/README.md) asks the first half of this question.
             """),
         ]
     )

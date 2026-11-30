@@ -77,7 +77,7 @@ $IM/venv/bin/marimo edit interactive_math/robotics/06_kalman_1d.py --headless --
 |---|---|
 | Each draggable number gets a `\note` of 8 words or fewer: its role in the formula. | The label teaches the meaning at the place of use. |
 | Each draggable number changes a Python output outside its formula: a plot or a live number. | `check.py --drag` fails otherwise. |
-| At most about 45 characters of math in one line. Use `\begin{aligned} ... \\ ... \end{aligned}` for more. | `check.py --drag` fails if a number lies outside the formula box. |
+| At most about 45 characters of math in one line. Use `\begin{aligned} ... \\ ... \end{aligned}` for more. | `check.py --drag` fails if a formula gets a horizontal scrollbar or a number lies outside the formula box. |
 | Write `\cdot` between two draggable numbers that multiply. | Without it, `4 0.50 2.00` reads as one number. |
 | Set `"color"` of each draggable number by its role (table below). | The same color means the same role in every notebook. |
 | Choose `min_value`, `max_value`, `step` and `digits` so that no value gives a division by zero or a NaN. | Each drag must give a valid plot. |
@@ -111,3 +111,16 @@ A dashed gray line shows the state before the last drag (`committed_values`).
 | All checks of one notebook | `$IM/venv/bin/python interactive_math/check.py --drag NOTEBOOK.py` | 7 times PASS |
 | Browser export | `$IM/venv/bin/python interactive_math/check.py --drag --wasm NOTEBOOK.py` | 8 times PASS; writes `interactive_math/_site/<area>/<name>.html` |
 | Look at the result | Read `$IM/screens/<area>__<name>.png` | Formulas, notes and plots are complete and readable. |
+
+### What the drag probes check
+
+marimo puts each widget in an open shadow root.
+The two probes of `check.py --drag` look into every open shadow root and every same-origin iframe.
+The stage is the frame around a formula and its notes.
+
+| Probe | When | The check fails if |
+|---|---|---|
+| Clipping (`OVERFLOW_JS`) | Once, before the drags, with the start values | A formula gets a horizontal scrollbar. Or a draggable number or a note lies outside its formula box, its stage or its widget. |
+| Change (`OUTSIDE_JS`) | Before and after each drag | No text, SVG or image outside the dragged widget changes. The SVG hash ignores `id` values: Observable Plot makes new clip-path ids at each redraw. |
+
+The probes do not see overlaps or small plot text. Look at the screenshot.

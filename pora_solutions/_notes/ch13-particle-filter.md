@@ -40,8 +40,20 @@ flowchart LR
 | Key formula | The discrete-time unicycle model below. |
 | Chapter section | Section 13.8, Problem 1 (Problem 2 uses the same setup). The notebook repeats it in Exercise 2.1. |
 
+The model moves the position one time step along the heading and turns the heading. The filter predicts each particle with it.
+
 ```math
-x_{t+1} = x_t + V_t\cos(\theta_t)\,\Delta t, \qquad y_{t+1} = y_t + V_t\sin(\theta_t)\,\Delta t, \qquad \theta_{t+1} = \theta_t + \omega_t\,\Delta t
+x_{t+1} = x_t + \textcolor{#3078db}{V_t}\cos(\textcolor{#3078db}{\theta_t})\,\textcolor{#7d6cc4}{\Delta t}, \qquad y_{t+1} = y_t + \textcolor{#3078db}{V_t}\sin(\textcolor{#3078db}{\theta_t})\,\textcolor{#7d6cc4}{\Delta t}, \qquad \theta_{t+1} = \textcolor{#3078db}{\theta_t} + \textcolor{#3078db}{\omega_t}\,\textcolor{#7d6cc4}{\Delta t}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{V_t} &\quad \textcolor{#3078db}{\textbf{speed}\text{: commanded forward velocity }v}
+\\ \textcolor{#3078db}{\theta_t} &\quad \textcolor{#3078db}{\textbf{heading}\text{: direction of the step at time }t}
+\\ \textcolor{#7d6cc4}{\Delta t} &\quad \textcolor{#7d6cc4}{\textbf{time step}\text{: duration of one step, here }0.1\text{ s}}
+\\ \textcolor{#3078db}{\omega_t} &\quad \textcolor{#3078db}{\textbf{turn rate}\text{: commanded angular velocity}}
+\end{aligned}
 ```
 
 The noise $`\boldsymbol{\epsilon}_t \sim\mathcal{N}(\boldsymbol{0}, Q)`$ of the book is not in this function.
@@ -64,8 +76,20 @@ Common mistakes:
 | Key formula | The measurement model $`h(\boldsymbol{x}_t, i, \boldsymbol{m})`$ below. |
 | Chapter section | Section 13.8, Problem 1. The notebook repeats it in Exercise 2.1. |
 
+The model predicts where landmark $`i`$ appears in the robot frame. The weight step compares it with the real reading.
+
 ```math
-\boldsymbol{z}_t^{i} = \begin{bmatrix} \cos\theta_t & \sin\theta_t \\ -\sin\theta_t & \cos\theta_t \end{bmatrix} \left( \begin{bmatrix} m_{i,x} \\ m_{i,y} \end{bmatrix} - \begin{bmatrix} x_t \\ y_t \end{bmatrix} \right)
+\textcolor{#7d6cc4}{\boldsymbol{z}_t^{i}} = \textcolor{#7d6cc4}{\begin{bmatrix} \cos\theta_t & \sin\theta_t \\ -\sin\theta_t & \cos\theta_t \end{bmatrix}} \left( \textcolor{#7d6cc4}{\begin{bmatrix} m_{i,x} \\ m_{i,y} \end{bmatrix}} - \textcolor{#3078db}{\begin{bmatrix} x_t \\ y_t \end{bmatrix}} \right)
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{\boldsymbol{z}_t^{i}} &\quad \textcolor{#7d6cc4}{\textbf{expected measurement}\text{: landmark }i\text{ in the robot frame, no noise}}
+\\ \textcolor{#7d6cc4}{\text{the }2\times 2\text{ matrix}} &\quad \textcolor{#7d6cc4}{\textbf{rotation by }-\theta_t\text{: turns world axes into robot axes}}
+\\ \textcolor{#7d6cc4}{(m_{i,x}, m_{i,y})} &\quad \textcolor{#7d6cc4}{\textbf{landmark}\text{: known map position of landmark }i}
+\\ \textcolor{#3078db}{(x_t, y_t)} &\quad \textcolor{#3078db}{\textbf{robot position}\text{: the position part of the pose}}
+\end{aligned}
 ```
 
 The matrix turns a world-frame vector into the robot frame.
@@ -94,17 +118,53 @@ Common mistakes:
 Step 1, predict. Draw a sample from the state transition model for each particle:
 
 ```math
-\bar{\boldsymbol{x}}_t^{[k]} \sim p(\boldsymbol{x}_t \mid \boldsymbol{x}_{t-1}^{[k]}, \boldsymbol{u}_t, \boldsymbol{m}) \quad\Rightarrow\quad \bar{\boldsymbol{x}}_t^{[k]} = f(\boldsymbol{x}_{t-1}^{[k]}, \boldsymbol{u}_t) + \boldsymbol{\epsilon}^{[k]}, \qquad \boldsymbol{\epsilon}^{[k]} \sim \mathcal{N}(\boldsymbol{0}, Q)
+\textcolor{#3078db}{\bar{\boldsymbol{x}}_t^{[k]}} \sim \textcolor{#7d6cc4}{p(\boldsymbol{x}_t \mid \boldsymbol{x}_{t-1}^{[k]}, \boldsymbol{u}_t, \boldsymbol{m})} \quad\Rightarrow\quad \textcolor{#3078db}{\bar{\boldsymbol{x}}_t^{[k]}} = \textcolor{#7d6cc4}{f(\boldsymbol{x}_{t-1}^{[k]}, \boldsymbol{u}_t)} + \textcolor{#bd601c}{\boldsymbol{\epsilon}^{[k]}}, \qquad \textcolor{#bd601c}{\boldsymbol{\epsilon}^{[k]}} \sim \mathcal{N}(\boldsymbol{0}, \textcolor{#bd601c}{Q})
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{\bar{\boldsymbol{x}}_t^{[k]}} &\quad \textcolor{#3078db}{\textbf{predicted particle}\text{: guess }k\text{ after the move}}
+\\ \textcolor{#7d6cc4}{p(\boldsymbol{x}_t \mid \boldsymbol{x}_{t-1}^{[k]}, \boldsymbol{u}_t, \boldsymbol{m})} &\quad \textcolor{#7d6cc4}{\textbf{motion model}\text{: distribution of the next pose}}
+\\ \textcolor{#7d6cc4}{f(\boldsymbol{x}_{t-1}^{[k]}, \boldsymbol{u}_t)} &\quad \textcolor{#7d6cc4}{\textbf{dynamics}\text{: the noise-free unicycle step of Block 0}}
+\\ \textcolor{#bd601c}{\boldsymbol{\epsilon}^{[k]}} &\quad \textcolor{#bd601c}{\textbf{process noise}\text{: one random motion error per particle}}
+\\ \textcolor{#bd601c}{Q} &\quad \textcolor{#bd601c}{\textbf{process noise covariance}\text{: spread of the motion error, }0.001\,I}
+\end{aligned}
 ```
 
 Step 2, weight. Evaluate the measurement model at the real measurement:
 
 ```math
-w_t^{[k]} = p(\boldsymbol{z}_t \mid \bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m}) \propto \exp\left(-\tfrac{1}{2}\,(\boldsymbol{z}_t - h(\bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m}))^{\top} R^{-1} (\boldsymbol{z}_t - h(\bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m}))\right)
+\textcolor{#c05192}{w_t^{[k]}} = \textcolor{#168874}{p(\boldsymbol{z}_t \mid \bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m})} \propto \exp\left(-\tfrac{1}{2}\,(\textcolor{#168874}{\boldsymbol{z}_t} - \textcolor{#7d6cc4}{h(\bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m})})^{\top} \textcolor{#bd601c}{R^{-1}} (\textcolor{#168874}{\boldsymbol{z}_t} - \textcolor{#7d6cc4}{h(\bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m})})\right)
 ```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{w_t^{[k]}} &\quad \textcolor{#c05192}{\textbf{particle weight}\text{: how well guess }k\text{ explains }\boldsymbol{z}_t}
+\\ \textcolor{#168874}{p(\boldsymbol{z}_t \mid \bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m})} &\quad \textcolor{#168874}{\textbf{likelihood}\text{: probability of the reading at this guess}}
+\\ \textcolor{#168874}{\boldsymbol{z}_t} &\quad \textcolor{#168874}{\textbf{measurement}\text{: the real reading, 8 values}}
+\\ \textcolor{#7d6cc4}{h(\bar{\boldsymbol{x}}_t^{[k]}, \boldsymbol{m})} &\quad \textcolor{#7d6cc4}{\textbf{measurement model}\text{: the reading that guess }k\text{ expects}}
+\\ \textcolor{#bd601c}{R^{-1}} &\quad \textcolor{#bd601c}{\textbf{inverse measurement noise covariance}\text{: down-weights noisy residuals, }R = 0.25\,I}
+\end{aligned}
+```
+
+Drag the numbers in [`interactive_math/robotics/08_particle_filter.py`](../../interactive_math/robotics/08_particle_filter.py).
 
 Step 3, resample. Draw $`K`$ indices $`i`$ with replacement, each with probability $`w_t^{[i]} / \sum_j w_t^{[j]}`$.
 The new set holds the predicted particles with these indices.
+
+```math
+\Pr(i) = \frac{\textcolor{#c05192}{w_t^{[i]}}}{\textcolor{#7d6cc4}{\sum_j w_t^{[j]}}}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{w_t^{[i]}} &\quad \textcolor{#c05192}{\textbf{particle weight}\text{: from step 2, not yet normalized}}
+\\ \textcolor{#7d6cc4}{\textstyle\sum_j w_t^{[j]}} &\quad \textcolor{#7d6cc4}{\textbf{normalizer}\text{: makes the probabilities sum to 1}}
+\end{aligned}
+```
 
 Four facts that the notebook text leaves open:
 
@@ -194,6 +254,19 @@ Three honest remarks:
 
 NEES is the normalized estimation error squared, $`(\hat{\boldsymbol{x}} - \boldsymbol{x})^{\top} \Sigma^{-1} (\hat{\boldsymbol{x}} - \boldsymbol{x})`$.
 Its mean is the number of states (here 3) when the covariance $`\Sigma`$ of the filter describes the real error.
+
+```math
+\mathrm{NEES} = (\textcolor{#3078db}{\hat{\boldsymbol{x}}} - \textcolor{#168874}{\boldsymbol{x}})^{\top} \textcolor{#bd601c}{\Sigma^{-1}} (\textcolor{#3078db}{\hat{\boldsymbol{x}}} - \textcolor{#168874}{\boldsymbol{x}})
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{\hat{\boldsymbol{x}}} &\quad \textcolor{#3078db}{\textbf{estimate}\text{: the mean of the particles}}
+\\ \textcolor{#168874}{\boldsymbol{x}} &\quad \textcolor{#168874}{\textbf{true state}\text{: the simulated pose}}
+\\ \textcolor{#bd601c}{\Sigma^{-1}} &\quad \textcolor{#bd601c}{\textbf{inverse filter covariance}\text{: scales each error by its claimed spread}}
+\end{aligned}
+```
 
 ## What to look at in the output
 

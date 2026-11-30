@@ -23,16 +23,19 @@ with app.setup:
 def priority(g, h, eps):
     """The key f(n) = g(n) + eps h(n) that orders the open cells.
 
-    eps = 0: Dijkstra (1959). eps = 1: A* (Hart, Nilsson and Raphael 1968). eps > 1: weighted A* (Pohl 1970).
+    eps = 0: Dijkstra (1959). eps = 1: A* (Hart, Nilsson and Raphael 1968).
+    eps > 1: weighted A* (Pohl 1970, "Heuristic search viewed as path finding in a graph", Artificial Intelligence 1).
     """
     return g + eps * h
 
 
 @app.function
 def cost_bound(eps, c_star):
-    """The largest path cost that the search may return with a consistent h: max(eps, 1) c*.
+    """The largest path cost that the search may return with a consistent h and eps >= 0: max(eps, 1) c*.
 
-    Pohl (1970) for eps > 1. Likhachev, Gordon and Thrun (ARA*, NIPS 2003) for a search that never reopens a cell.
+    Pohl (1970, Artificial Intelligence 1) for eps > 1, in a search that may open a closed cell again.
+    Likhachev, Gordon and Thrun (ARA*, NIPS 2003) for a search that never expands a closed cell again.
+    ARA* also lowers g of a closed cell, but that change reaches no open cell. So the bound holds for best_first too.
     """
     return max(eps, 1.0) * c_star
 
@@ -43,6 +46,7 @@ def grid_graph(free, mud, w):
 
     A step p -> q into a free cell q costs ||q - p|| + w mud(q): 1 or sqrt(2), plus w if q is mud.
     Sheet 11 uses the same step cost with the occupancy probability in place of mud (README, Ex 1 (b)).
+    As in sheet 11, a diagonal step may pass the corner of a blocked cell.
     """
     rows, cols = free.shape
     adj = [[] for _ in range(rows * cols)]
@@ -70,8 +74,9 @@ def straight_line(shape, goal):
 def best_first(adj, h, start, goal, eps):
     """Dijkstra (eps = 0), A* (eps = 1) or weighted A* (eps > 1) on a graph with step costs >= 0.
 
-    Each step closes the open cell with the smallest f = g + eps h (on a tie: the smallest cell number)
-    and lowers the cost g of its neighbours that are not closed. A closed cell never opens again, as in sheet 11.
+    Each step closes the open cell with the smallest f = g + eps h (on a tie: the smallest cell number).
+    Then it lowers g of each neighbor n' that is not closed, if g(n) + c(n, n') < g(n') (sheet 11, Ex 1 (c)).
+    A closed cell never opens again, as in sheet 11.
     Returns the cost g(goal) (inf: no path), the path, the closed cells in their order, and g of every cell.
     """
     n = len(adj)
@@ -113,7 +118,7 @@ def wall_layout():
 
 @app.function
 def wall_map(goal_y, half):
-    """Section 1 grid: (free cells, mud cells, start, goal). The wall covers y = 10 - half ... 10 + half."""
+    """Section 1 grid: (free cells, mud cells, start, goal). The wall covers y = 10 - half ... 10 + half: 2 half + 1 cells."""
     lay = wall_layout()
     half = int(round(half))
     free = np.ones((lay["rows"], lay["cols"]), bool)
@@ -140,6 +145,18 @@ def swamp_map():
 
 
 @app.function
+def mud_crossing_cost(w):
+    """Section 2: the cost of the straight path from the start to the goal along their row.
+
+    Each of its gx - sx steps costs 1, plus w for each step into one of the mud cells of that row.
+    """
+    lay = swamp_layout()
+    (sx, sy), (gx, _) = lay["start"], lay["goal"]
+    in_rows = lay["mud_y"][0] <= sy <= lay["mud_y"][1]
+    return (gx - sx) + w * (lay["mud_x"][1] - lay["mud_x"][0] + 1 if in_rows else 0)
+
+
+@app.function
 def ratio_sweep(adj, h, start, goal, eps_values):
     """c(path) / c* of the search for each eps in eps_values, and c*. A* (eps = 1) gives c* for a consistent h."""
     c_star = best_first(adj, h, start, goal, 1.0)["cost"]
@@ -153,39 +170,53 @@ def two_roads_costs():
 
 
 @app.function
-def two_roads(c_b):
-    """Section 3 graph: s = 0, a = 1, t = 2. Roads s-a and a-t (two_roads_costs) and the direct road s-t (c_b).
+def two_roads(c_b, costs=None):
+    """Section 3 graph: s = 0, a = 1, t = 2. Roads s-a and a-t (costs, default two_roads_costs()) and the direct road s-t (c_b).
 
     h = (sa + at, at, 0) is the exact cost to t when c_b >= sa + at, so h is admissible and consistent.
     Returns (adjacency list, h).
     """
-    sa, at = two_roads_costs()
+    sa, at = two_roads_costs() if costs is None else costs
     adj = [[(1, sa), (2, c_b)], [(0, sa), (2, at)], [(0, c_b), (1, at)]]
     return adj, np.array([sa + at, at, 0.0])
 
 
 @app.function
-def two_roads_threshold(eps):
+def two_roads_threshold(eps, costs=None):
     """The search takes the direct road if c_b < f(a) = g(a) + eps h(a) = sa + eps at (closed form)."""
-    sa, at = two_roads_costs()
+    sa, at = two_roads_costs() if costs is None else costs
     return priority(sa, at, eps)
 
 
 @app.function
+def two_roads_slider():
+    """Section 3 slider of c_B: (min, max, step). The minimum lies one step above the cheap road, sa + at.
+
+    At eps = 1 and c_B = sa + at the keys of a and t tie, and both roads cost the same. The update needs a
+    strictly lower cost, so t keeps the parent s and the search returns the direct road. The slider leaves this tie out.
+    """
+    step = 0.5
+    return sum(two_roads_costs()) + step, 50.0, step
+
+
+@app.function
 def two_roads_sweep(eps, c_values):
-    """The ratio c(path) / c* of the search on the two roads, for each direct-road cost in c_values."""
+    """For each direct-road cost in c_values: the ratio c(path) / c* of the search, and True if it takes the direct road."""
     c_cheap = sum(two_roads_costs())
-    out = []
+    ratios, direct = [], []
     for c_b in c_values:
         adj, h = two_roads(c_b)
-        out.append(best_first(adj, h, 0, 2, eps)["cost"] / min(c_b, c_cheap))
-    return np.array(out)
+        run = best_first(adj, h, 0, 2, eps)
+        ratios.append(run["cost"] / min(c_b, c_cheap))
+        direct.append(run["path"] == [0, 2])
+    return np.array(ratios), np.array(direct)
 
 
 @app.function
 def bellman_ford(adj, source, reverse=False):
-    """Independent check: Bellman-Ford in min-plus matrix form. The cheapest cost from `source` to every cell.
+    """Independent check: Bellman-Ford (Bellman 1958, Ford 1956) in min-plus matrix form.
 
+    Returns the cheapest cost from `source` to every cell.
     reverse=True gives the cheapest cost from every cell to `source`: h* when `source` is the goal.
     """
     n = len(adj)
@@ -222,21 +253,23 @@ def recall_cards():
         ("What do g(n), h(n) and the weight eps mean in f(n) = g(n) + eps h(n)?",
          "g(n): cost of the best path found from the start to n. h(n): estimate of the cost from n to the goal. eps: the weight on h."),
         ("Which weights give Dijkstra, A* and weighted A*?",
-         "eps = 0: Dijkstra. eps = 1: A*. eps > 1: weighted A*. With a consistent h, every eps <= 1 returns the cheapest path."),
+         "Dijkstra uses eps = 0, A* uses eps = 1 and weighted A* uses eps > 1. "
+         "With a consistent h, every 0 <= eps <= 1 returns the cheapest path."),
         ("What does weighted A* promise about the cost of its path?",
          "With a consistent h: c(path) <= eps c*. It often closes fewer cells and loses at most the factor eps."),
         ("Why is the straight-line distance admissible on a grid with mud?",
          "Each step costs its length plus a mud term >= 0. No path to the goal is shorter than the straight line."),
         ("Is the bound c(path) <= eps c* tight?",
-         "Yes. Two roads: a cheap road with work left, and a dear direct road. The search takes the dear road up to almost eps c*."),
-        ("Your search never opens a closed cell again. What must h satisfy so that A* stays optimal?",
+         "Yes. Two roads: a cheap road with most of its cost still ahead, and an expensive direct road. "
+         "The search takes the direct road up to a cost of almost eps c*."),
+        ("Your search never opens a closed cell again. What condition on h guarantees that A* stays optimal?",
          "Consistency: h(n) <= c(n, n') + h(n') for each step, and h(goal) = 0. Admissibility alone is not enough."),
     ]
 
 
 @app.function
-def test_grid_graph_counts_the_8_neighbourhood():
-    # Closed form for an all-free r x c grid: r(c-1) + c(r-1) straight and 2(r-1)(c-1) diagonal neighbour pairs.
+def test_grid_graph_counts_the_8_neighborhood():
+    # Closed form for an all-free r x c grid: r(c-1) + c(r-1) straight and 2(r-1)(c-1) diagonal neighbor pairs.
     for rows, cols in [(1, 5), (4, 4), (5, 7), (21, 31)]:
         adj = grid_graph(np.ones((rows, cols), bool), np.zeros((rows, cols), bool), 0.0)
         costs = [c for steps in adj for _, c in steps]
@@ -249,11 +282,18 @@ def test_grid_graph_counts_the_8_neighbourhood():
     adj = grid_graph(np.ones((2, 2), bool), mud, 5.0)
     assert abs(dict(adj[0])[3] - (math.sqrt(2.0) + 5.0)) < 1e-12
     assert abs(dict(adj[3])[0] - math.sqrt(2.0)) < 1e-12
+    # Section 2: the steps of the straight path along the start row add up to mud_crossing_cost (closed form).
+    free, mud, start, goal = swamp_map()
+    for w in (0.0, 2.0, 6.0):
+        adj = grid_graph(free, mud, w)
+        row = list(range(start, goal + 1))
+        assert abs(sum(dict(adj[p])[q] for p, q in zip(row, row[1:])) - mud_crossing_cost(w)) < 1e-9
 
 
 @app.function
 def test_dijkstra_g_equals_bellman_ford():
     # Seeded maps: the inputs are fixed and the claim is a theorem, so a failure means a bug, never chance.
+    # Sums of fewer than 120 steps of length 1, sqrt(2) and w: the float error stays far below 1e-9.
     for seed in range(8):
         free, mud = random_map(seed)
         adj = grid_graph(free, mud, 3.0)
@@ -263,11 +303,20 @@ def test_dijkstra_g_equals_bellman_ford():
         for cell in run["closed"]:
             assert abs(run["g"][cell] - ref[cell]) < 1e-9
         assert run["cost"] == ref[goal] or abs(run["cost"] - ref[goal]) < 1e-9
+    # Dijkstra closes every cell that costs less than c* to reach before the goal. Seeded maps and the section 1 map.
+    cases = [(*random_map(seed), 0, None) for seed in range(8)] + [wall_map(10, 6)]
+    for free, mud, start, goal in cases:
+        goal = free.size - 1 if goal is None else goal
+        adj = grid_graph(free, mud, 3.0)
+        run = best_first(adj, straight_line(free.shape, goal), start, goal, 0.0)
+        ref = bellman_ford(adj, start)
+        closed = set(run["closed"])
+        assert all(int(cell) in closed for cell in np.flatnonzero(ref < ref[goal] - 1e-9))
 
 
 @app.function
 def test_small_weights_return_the_optimum():
-    # For eps <= 1 the key eps h is consistent, so the search returns c*. Bellman-Ford gives c* on its own.
+    # For 0 <= eps <= 1 the key eps h is consistent, so the search returns c*. Bellman-Ford gives c* on its own.
     for seed in range(8):
         free, mud = random_map(seed + 100)
         adj = grid_graph(free, mud, 2.0)
@@ -322,6 +371,7 @@ def test_straight_line_is_admissible_and_consistent():
 @app.function
 def test_two_roads_reach_the_bound():
     # Brute force: list every simple path of the small graph. The cheapest one gives c*, and h* for each node.
+    # Each cost is a sum of at most 3 numbers, so the float error stays near 1e-14; the tolerances leave a wide margin.
     def simple_paths(adj, s, t):
         found, stack = [], [(s, [s], 0.0)]
         while stack:
@@ -334,10 +384,11 @@ def test_two_roads_reach_the_bound():
                     stack.append((v, path + [v], cost + c))
         return found
 
+    c_min, c_max, _ = two_roads_slider()
     for eps in (1.0, 1.5, 2.0, 3.0, 5.0):
         edge = two_roads_threshold(eps)
-        for c_b in (edge - 1e-6, edge + 1e-6, 10.0, 30.0, 50.0):
-            if c_b < 10.0:
+        for c_b in (edge - 1e-6, edge, edge + 1e-6, c_min, 30.0, c_max):
+            if not c_min <= c_b <= c_max:  # only the slider range of c_B
                 continue
             adj, h = two_roads(c_b)
             c_star = min(simple_paths(adj, 0, 2))
@@ -345,10 +396,20 @@ def test_two_roads_reach_the_bound():
                 assert h[node] <= min(simple_paths(adj, node, 2)) + 1e-12
             assert all(h[p] <= c + h[q] + 1e-12 for p in range(3) for q, c in adj[p])
             run = best_first(adj, h, 0, 2, eps)
+            assert (run["path"] == [0, 2]) == (c_b < edge)
             assert abs(run["cost"] - (c_b if c_b < edge else c_star)) < 1e-9
             assert run["cost"] <= cost_bound(eps, c_star) + 1e-9
-        # Just below the edge the ratio comes within (eps - 1) / 10 of the bound.
-        assert (edge - 1e-6) / 10.0 >= eps - (eps - 1.0) / 10.0 - 1e-6
+    # Below the slider: at eps = 1 and c_b = 10 the keys tie, and both roads cost 10.
+    # a closes first, but the update needs a strictly lower cost, so t keeps the parent s.
+    run = best_first(*two_roads(10.0), 0, 2, 1.0)
+    assert run["closed"] == [0, 1, 2] and run["path"] == [0, 2] and abs(run["cost"] - 10.0) < 1e-12
+    # Derivation: with the step costs delta and c* - delta, the ratio just below the edge is eps - delta (eps - 1) / c*.
+    for eps in (1.5, 2.0, 5.0):
+        for delta in (1.0, 0.1, 0.01):
+            costs = (delta, 10.0 - delta)
+            run = best_first(*two_roads(two_roads_threshold(eps, costs) - 1e-6, costs), 0, 2, eps)
+            assert run["path"] == [0, 2]
+            assert abs(run["cost"] / 10.0 - (eps - delta * (eps - 1.0) / 10.0)) < 1e-6
 
 
 @app.cell
@@ -389,10 +450,13 @@ def _(mo):
     ## 1. One key picks the next cell
 
     The planner keeps a set of open cells: cells that it reached but did not close yet.
-    Each step closes the open cell with the smallest key $f(n) = g(n) + \varepsilon\, h(n)$. Then it updates the neighbours of that cell.
-    A step to one of the 8 neighbours costs its length, 1 or $\sqrt 2$. Here $h$ is the straight-line distance to the goal.
+    Each step closes the open cell $n$ with the smallest key $f(n) = g(n) + \varepsilon\, h(n)$.
+    Then it checks each neighbor $n'$ of $n$ that is not closed yet.
+    If $g(n) + c(n, n') < g(n')$, it stores that sum as $g(n')$ and makes $n$ the parent of $n'$.
+    Sheet 11 writes this update in Ex 1 (c).
+    A step to one of the 8 neighbors costs its length, 1 or $\sqrt 2$. Here $h$ is the straight-line distance to the goal.
     $\varepsilon = 0$ gives Dijkstra (1959). $\varepsilon = 1$ gives A* (Hart, Nilsson and Raphael 1968).
-    $\varepsilon > 1$ gives weighted A* (Pohl 1970). PoRA chapter 4 writes the A* key as equation (4.4).
+    $\varepsilon > 1$ gives weighted A* (Pohl 1970, Artificial Intelligence 1). PoRA chapter 4 writes the A* key as equation (4.4).
 
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -419,7 +483,7 @@ def _(DATA, MODEL, TangleLatex, WEIGHT, mo):
             notes={
                 "e": "weight on the heuristic: 0 gives Dijkstra",
                 "gy": "height y of the goal cell",
-                "wl": "half-length of the wall, in cells",
+                "wl": "wall cells on each side",
             },
             theme="light",
         )
@@ -438,11 +502,13 @@ def _(ObservablePlot, mo, search):
     _run = best_first(_adj, _h, _start, _goal, _v["eps"])
     _dijkstra = best_first(_adj, _h, _start, _goal, 0.0)
     _astar = best_first(_adj, _h, _start, _goal, 1.0)
-    if (_v0["gy"], _v0["wall"]) == (_v["gy"], _v["wall"]):
-        _before = best_first(_adj, _h, _start, _goal, _v0["eps"])
+    if _v0 == _v:  # no drag in progress: no dashed line
+        _before = []
+    elif (_v0["gy"], _v0["wall"]) == (_v["gy"], _v["wall"]):
+        _before = best_first(_adj, _h, _start, _goal, _v0["eps"])["path"]
     else:
         _f0, _m0, _s0, _g0 = wall_map(_v0["gy"], _v0["wall"])
-        _before = best_first(grid_graph(_f0, _m0, 0.0), straight_line(_f0.shape, _g0), _s0, _g0, _v0["eps"])
+        _before = best_first(grid_graph(_f0, _m0, 0.0), straight_line(_f0.shape, _g0), _s0, _g0, _v0["eps"])["path"]
 
     def _xy(cells):
         return [{"x": int(c % _cols), "y": int(c // _cols)} for c in cells]
@@ -474,7 +540,7 @@ def _(ObservablePlot, mo, search):
             "closed": _closed,
             "wall": [{"x": int(x), "y": int(y)} for y, x in np.argwhere(~_free)],
             "path": _xy(_run["path"]),
-            "before": _xy(_before["path"]),
+            "before": _xy(_before),
             "start": _xy([_start]),
             "goal": _xy([_goal]),
             "cols": _cols,
@@ -489,6 +555,7 @@ def _(ObservablePlot, mo, search):
         "closed": len(_run["closed"]),
         "free": int(_free.sum()),
         "dijkstra": len(_dijkstra["closed"]),
+        "dijkstra_open": int(_free.sum()) - len(_dijkstra["closed"]),
         "astar": len(_astar["closed"]),
         "cost": _run["cost"],
         "c_star": _dijkstra["cost"],
@@ -501,7 +568,9 @@ def _(ObservablePlot, mo, search):
                 rf"""
                 Blue: the {s1["closed"]} closed cells of {s1["free"]} free cells, darker for a larger $g(n)$. Purple: the wall.
                 Black dot: the start. Teal dot: the goal. Black line: the path, with cost {s1["cost"]:.2f}.
-                The dashed gray line is the path before your last drag.
+                While you drag, the dashed gray line shows the path from before the drag.
+                A diagonal step may touch the corner of a wall cell, as in sheet 11.
+                The C-space of sheet 11 keeps a real robot clear of the walls.
                 """
             ),
         ],
@@ -512,20 +581,26 @@ def _(ObservablePlot, mo, search):
 
 @app.cell(hide_code=True)
 def _(mo, s1):
+    _spread = ""
+    if s1["eps"] == 0:
+        _spread = (
+            r"Dijkstra closes every cell that costs less than $c^*$ to reach before it closes the goal. "
+            rf"So the {s1['dijkstra_open']} free cells that stay open all cost at least $c^*$ to reach."
+        )
     mo.md(rf"""
     **Analogy.** Dijkstra spreads like water from a spring, evenly in all directions.
     A* tilts the floor towards the goal, and weighted A* tilts it more.
 
     **Do.** Predict first, then drag to check:
 
-    1. Drag $\varepsilon$ to 0. What shape will the blue region take?
+    1. Drag $\varepsilon$ to 0. Which free cells will still be open when the goal closes?
     2. Raise $\varepsilon$ from 0 to 1. Does the path cost change? Do fewer cells close?
-    3. Set the wall to 9 and $\varepsilon$ to 3. Does the path get cheaper or dearer?
+    3. Set the wall to 9. Compare $\varepsilon = 1$ with $\varepsilon = 3$. Does the path cost more than $c^*$, and by which factor?
 
-    **Observe.** At $\varepsilon = {s1["eps"]:.1f}$ the search closes {s1["closed"]} cells.
+    **Observe.** At $\varepsilon = {s1["eps"]:.1f}$ the search closes {s1["closed"]} cells. {_spread}
     On this map Dijkstra closes {s1["dijkstra"]} cells and A* closes {s1["astar"]}: {100 * (1 - s1["astar"] / s1["dijkstra"]):.0f} % fewer.
     The path costs {s1["cost"]:.2f}, and the cheapest path costs {s1["c_star"]:.2f}: the ratio is {s1["cost"] / s1["c_star"]:.3f}.
-    Every $\varepsilon \le 1$ returns the cheapest path. Only a weight above 1 can make the path dearer.
+    Every $0 \le \varepsilon \le 1$ returns the cheapest path. Only a weight above 1 can make the path cost more.
     """)
     return
 
@@ -580,8 +655,11 @@ def _(ObservablePlot, bound, mo):
     _ratios, _c_star = ratio_sweep(_adj, _h, _start, _goal, _eps_grid)
     _run = best_first(_adj, _h, _start, _goal, _v["eps"])
     _best = best_first(_adj, _h, _start, _goal, 1.0)
-    _adj0 = _adj if _v0["w"] == _v["w"] else grid_graph(_free, _mud, _v0["w"])
-    _before = best_first(_adj0, _h, _start, _goal, _v0["eps"])
+    if _v0 == _v:  # no drag in progress: no dashed line
+        _before = []
+    else:
+        _adj0 = _adj if _v0["w"] == _v["w"] else grid_graph(_free, _mud, _v0["w"])
+        _before = best_first(_adj0, _h, _start, _goal, _v0["eps"])["path"]
 
     def _xy(cells):
         return [{"x": int(c % _cols), "y": int(c // _cols)} for c in cells]
@@ -609,7 +687,7 @@ def _(ObservablePlot, bound, mo):
             "mud": [{"x": int(x), "y": int(y)} for y, x in np.argwhere(_mud)],
             "path": _xy(_run["path"]),
             "best": _xy(_best["path"]),
-            "before": _xy(_before["path"]),
+            "before": _xy(_before),
             "start": _xy([_start]),
             "goal": _xy([_goal]),
             "cols": _cols,
@@ -619,16 +697,20 @@ def _(ObservablePlot, bound, mo):
         height=12 + 15 * _rows,
     )
     _ratio = _run["cost"] / _c_star
+    # The y axis ends a little above the largest ratio, so small steps stay readable. The bound line leaves it at the top.
+    _ymax = max(2.0, 1.15 * max(float(_ratios.max()), _ratio))
+    _exit = min(_ymax, 5.0)
     sweep_plot = ObservablePlot(
         """
         Plot.plot({
             width, height,
             x: { domain: [1, 5], grid: true, label: "weight ε" },
-            y: { domain: [1, 5], grid: true, label: "c(path) / c*" },
+            y: { domain: [1, ymax], grid: true, label: "c(path) / c*" },
             marks: [
-                Plot.line([{ e: 1, r: 1 }, { e: 5, r: 5 }], { x: "e", y: "r", stroke: "#444444", strokeWidth: 1.5 }),
-                Plot.text([{ e: 3.55, r: 4.15 }], { x: "e", y: "r", text: () => "bound: ratio = ε", fill: "#444444",
-                                                    rotate: -38, fontSize: 12 }),
+                Plot.line([{ e: 1, r: 1 }, { e: 5, r: 5 }], { x: "e", y: "r", stroke: "#444444", strokeWidth: 1.5,
+                                                              clip: true }),
+                Plot.text([bound_label], { x: "e", y: "r", text: () => "bound: ratio = ε", fill: "#444444",
+                                           fontSize: 12, textAnchor: label_anchor, dx: label_dx, dy: 10 }),
                 Plot.line(sweep, { x: "e", y: "r", stroke: "#a23b78", strokeWidth: 2, curve: "step-after" }),
                 Plot.dot([now], { x: "e", y: "r", r: 5, fill: "#a23b78" }),
             ],
@@ -637,6 +719,10 @@ def _(ObservablePlot, bound, mo):
         variables={
             "sweep": [{"e": float(e), "r": float(r)} for e, r in zip(_eps_grid, _ratios)],
             "now": {"e": float(_v["eps"]), "r": float(_ratio)},
+            "ymax": float(_ymax),
+            "bound_label": {"e": float(_exit), "r": float(_exit)},
+            "label_anchor": "start" if _exit < 4.0 else "end",
+            "label_dx": 8 if _exit < 4.0 else -8,
         },
         width=400,
         height=280,
@@ -649,6 +735,7 @@ def _(ObservablePlot, bound, mo):
         "c_star": _c_star,
         "ratio": _ratio,
         "limit": cost_bound(_v["eps"], _c_star),
+        "cross": mud_crossing_cost(_v["w"]),
         "mud_cells": int(sum(_mud.flat[c] for c in _run["path"])),
         "closed": len(_run["closed"]),
         "closed_astar": len(_best["closed"]),
@@ -663,7 +750,7 @@ def _(ObservablePlot, bound, mo):
                 rf"""
                 Left: purple cells are mud. Black: the cheapest path, with cost $c^* = {s2["c_star"]:.2f}$.
                 Magenta: the path of the search with your $\varepsilon$, with cost {s2["cost"]:.2f}.
-                The dashed gray line is the magenta path before your last drag.
+                While you drag, the dashed gray line shows the magenta path from before the drag.
                 Right: the ratio $c(\text{{path}})/c^*$ for each $\varepsilon$ (magenta) and the bound (gray line). The dot marks your $\varepsilon$.
                 """
             ),
@@ -675,20 +762,37 @@ def _(ObservablePlot, bound, mo):
 
 @app.cell(hide_code=True)
 def _(mo, s2):
+    # The fixed example of Do 1: a mud cost that the screen does not show at load (the default is w = 2).
+    _w = 1.0
+    _free, _mud, _start, _goal = swamp_map()
+    _c_w = best_first(grid_graph(_free, _mud, _w), straight_line(_free.shape, _goal), _start, _goal, 1.0)["cost"]
+    _slack = ""
+    if s2["mud_cells"] == 0 and s2["limit"] >= s2["cross"]:
+        _slack = (
+            rf"The bound allows the straight path through the mud, which costs {s2['cross']:.2f}. "
+            r"The search still goes around the mud."
+        )
+    if s2["top_ratio"] < 1.0 + 1e-9:
+        _sweep = r"Over the sweep the ratio stays 1 for every $\varepsilon$."
+    else:
+        _sweep = (
+            rf"Over the sweep the largest ratio is {s2['top_ratio']:.3f}, at $\varepsilon = {s2['top_eps']:.2f}$. "
+            rf"There the bound leaves a margin of {s2['top_eps'] - s2['top_ratio']:.2f}."
+        )
     mo.md(rf"""
     **Analogy.** A delivery robot signs a contract: plan fast, but drive at most $\varepsilon$ times the best route.
     The search may use all of that slack, but never more.
 
     **Do.** Predict first, then drag to check:
 
-    1. Lower $\varepsilon$ step by step. At which $\varepsilon$ does the magenta path leave the mud?
+    1. Set $w$ to {_w:g}. The straight path through the mud then costs {mud_crossing_cost(_w):g}, and $c^* = {_c_w:.2f}$. From which $\varepsilon$ on does the bound allow that path? Does the search take it there?
     2. Set $w$ to 0. What ratio do you expect for every $\varepsilon$?
     3. Drag $w$ to 6. Does the search still cross the mud for some $\varepsilon \le 5$?
 
     **Observe.** Now $c(\text{{path}}) = {s2["cost"]:.2f}$ and $c^* = {s2["c_star"]:.2f}$: the ratio is {s2["ratio"]:.3f}.
-    The bound allows $\varepsilon\, c^* = {s2["limit"]:.2f}$. The magenta path steps into {s2["mud_cells"]} mud cells.
+    The bound allows $\varepsilon\, c^* = {s2["limit"]:.2f}$. The magenta path steps into {s2["mud_cells"]} mud cells. {_slack}
     The search closes {s2["closed"]} cells, and A* closes {s2["closed_astar"]}.
-    Over the sweep the largest ratio is {s2["top_ratio"]:.3f}, at $\varepsilon = {s2["top_eps"]:.2f}$. There the bound leaves a margin of {s2["top_eps"] - s2["top_ratio"]:.2f}.
+    {_sweep}
     """)
     return
 
@@ -701,7 +805,7 @@ def _(mo):
 
     Is the bound loose? On the small graph below, the search loses almost the whole factor $\varepsilon$.
     The road from $s$ over $a$ to the goal $t$ costs ${_sa:g} + {_at:g} = {_sa + _at:g}$. It is the cheapest road.
-    The heuristic is exact: $h(a) = {_at:g}$ and $h(s) = {_sa + _at:g}$. The direct road from $s$ to $t$ costs $c_B$.
+    The heuristic is exact: $h(a) = {_at:g}$ and $h(s) = {_sa + _at:g}$. The direct road from $s$ to $t$ costs $c_B > {_sa + _at:g}$.
     After $s$ closes, $a$ and $t$ are open. The search compares their keys $f = g + \varepsilon\, h$:
     """)
     return
@@ -710,6 +814,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(MODEL, TangleLatex, WEIGHT, mo):
     _sa, _at = two_roads_costs()
+    _cb_min, _cb_max, _cb_step = two_roads_slider()
     roads = mo.ui.anywidget(
         TangleLatex(
             latex=(
@@ -720,7 +825,8 @@ def _(MODEL, TangleLatex, WEIGHT, mo):
             ),
             parameters={
                 "eps": {"value": 2.0, "min_value": 1, "max_value": 5, "step": 0.1, "digits": 1, "color": WEIGHT},
-                "cb": {"value": 18.5, "min_value": _sa + _at, "max_value": 50, "step": 0.5, "digits": 1, "color": MODEL},
+                "cb": {"value": 30.0, "min_value": _cb_min, "max_value": _cb_max, "step": _cb_step, "digits": 1,
+                       "color": MODEL},
             },
             notes={
                 "e": "weight on the heuristic",
@@ -736,6 +842,7 @@ def _(MODEL, TangleLatex, WEIGHT, mo):
 def _(ObservablePlot, mo, roads):
     _eps, _cb = roads.values["eps"], roads.values["cb"]
     _sa, _at = two_roads_costs()
+    _cb_min, _cb_max, _ = two_roads_slider()
     _adj, _h = two_roads(_cb)
     _run = best_first(_adj, _h, 0, 2, _eps)
     _c_star = min(_cb, _sa + _at)
@@ -772,7 +879,7 @@ def _(ObservablePlot, mo, roads):
             "labels": [
                 {"x": 0.55, "y": 0.95, "text": f"{_sa:g}", "fill": "#222222"},
                 {"x": 3.55, "y": 0.95, "text": f"{_at:g}", "fill": "#222222"},
-                {"x": 2.5, "y": -0.3, "text": f"c_B = {_cb:.1f}", "fill": "#6f5cbd"},
+                {"x": 2.5, "y": -0.3, "text": f"direct road: {_cb:.1f}", "fill": "#6f5cbd"},
                 {"x": 1.6, "y": 1.9, "text": f"f(a) = {_fa:.1f}", "fill": "#444444"},
                 {"x": 5.0, "y": -0.6, "text": f"f(t) = {_ft:.1f}", "fill": "#444444"},
             ],
@@ -780,8 +887,8 @@ def _(ObservablePlot, mo, roads):
         width=420,
         height=260,
     )
-    _c_grid = np.round(np.arange(_sa + _at, 50.0001, 0.25), 2)
-    _sweep = two_roads_sweep(_eps, _c_grid)
+    _c_grid = np.round(np.arange(_cb_min, _cb_max + 1e-4, 0.25), 2)
+    _sweep, _direct_grid = two_roads_sweep(_eps, _c_grid)
     _edge = two_roads_threshold(_eps)
     _ratio = _run["cost"] / _c_star
     tooth_plot = ObservablePlot(
@@ -800,8 +907,8 @@ def _(ObservablePlot, mo, roads):
         })
         """,
         variables={
-            "sweep": [{"c": float(c), "r": float(r), "road": "direct" if c < _edge else "cheap"}
-                      for c, r in zip(_c_grid, _sweep)],
+            "sweep": [{"c": float(c), "r": float(r), "road": "direct" if d else "cheap"}
+                      for c, r, d in zip(_c_grid, _sweep, _direct_grid)],
             "now": {"c": float(_cb), "r": float(_ratio)},
             "eps": float(_eps),
         },
@@ -813,6 +920,7 @@ def _(ObservablePlot, mo, roads):
         "cb": _cb,
         "fa": _fa,
         "ft": _ft,
+        "tie": bool(_fa == _ft),
         "first": "t" if _run["closed"][1] == 2 else "a",
         "direct": _direct,
         "cost": _run["cost"],
@@ -841,21 +949,33 @@ def _(ObservablePlot, mo, roads):
 @app.cell(hide_code=True)
 def _(mo, s3):
     _road = "direct road" if s3["direct"] else "road over $a$"
+    if s3["direct"]:
+        _why = (
+            r"The direct road wins because $c_B < f(a)$. "
+            rf"Its ratio stays below $f(a)/c^* = {s3['peak']:.3f}$, which is {100 * s3['peak'] / s3['eps']:.1f} % of the bound."
+        )
+    elif s3["eps"] < 1.0 + 1e-9:
+        _why = (
+            rf"At $\varepsilon = 1$ the key $f(a) = {s3['fa']:.2f}$ is the true cost of the road over $a$. "
+            r"A direct road wins only if it costs less."
+        )
+    elif s3["tie"]:
+        _why = r"The two keys tie. The search closes $a$ first, because $a$ has the smaller cell number."
+    else:
+        _why = ""
     mo.md(rf"""
-    **Analogy.** A tired hiker counts each kilometre still ahead $\varepsilon$ times.
-    She prefers a long road that ends at the hut over a shorter road with a climb still ahead.
+    **Analogy.** A tired hiker counts each kilometer still ahead $\varepsilon$ times.
+    She prefers a long road that ends at the hut to a shorter road with most of its kilometers ahead.
 
     **Do.** Predict first, then drag to check:
 
-    1. Keep $\varepsilon = 2$. What is the largest $c_B$ that the search still takes?
-    2. Put $c_B$ one step below that value. How close does the ratio come to $\varepsilon$?
+    1. Set $\varepsilon$ to 3. Below which $c_B$ will the search take the direct road?
+    2. Set $c_B$ one step below that edge. How close does the ratio come to $\varepsilon$?
     3. Set $\varepsilon$ to 1. Can a direct road win now?
 
     **Observe.** Now $f(a) = {s3["fa"]:.2f}$ and $f(t) = {s3["ft"]:.2f}$.
     The search closes ${s3["first"]}$ first and returns the {_road}, with cost {s3["cost"]:.2f}.
-    The ratio is {s3["ratio"]:.3f}, and the bound is $\varepsilon = {s3["eps"]:.1f}$.
-    The direct road wins for every $c_B$ below {s3["edge"]:.2f}.
-    Below that edge the ratio climbs to almost {s3["peak"]:.3f}, which is {100 * s3["peak"] / s3["eps"]:.1f} % of the bound.
+    The ratio is {s3["ratio"]:.3f}, and the bound is $\varepsilon = {s3["eps"]:.1f}$. {_why}
     """)
     return
 
@@ -865,17 +985,26 @@ def _(mo):
     _sa, _at = two_roads_costs()
     mo.accordion(
         {
-            "Derivation: every weight up to 1 returns the cheapest path": mo.md(r"""
+            "Derivation: every weight from 0 to 1 returns the cheapest path": mo.md(r"""
             The straight-line $h$ is consistent: $h(n) \le c(n, n') + h(n')$ for each step $n \to n'$, and $h(\text{goal}) = 0$.
+            Hart, Nilsson and Raphael (1968) call this the consistency assumption.
+            Sheet 11 defines it in [Ex 2 (a)](../../mobile_robotics/sheet11_planning/README.md#ex-2-a-the-properties-of-the-heuristic).
             For $0 \le \varepsilon \le 1$ the weighted heuristic $\varepsilon\, h$ is consistent too:
 
             $$\varepsilon\, h(n) \le \varepsilon\, c(n, n') + \varepsilon\, h(n') \le c(n, n') + \varepsilon\, h(n').$$
 
-            Add $g(n)$ on both sides. Along a path $g(n') = g(n) + c(n, n')$, so $f(n') \ge f(n)$: the key never falls.
-            Now take the cell $n$ that closes next, and any path from the start to $n$.
-            That path leaves the closed cells at some open cell $m$, with $f(m) \ge f(n)$.
-            Its key grows along the rest of the path. So the path reaches $n$ with a key of at least $f(n)$.
-            So no path to $n$ costs less than $g(n)$, and the $g$ of a closed cell is final. The goal closes with $g = c^*$.
+            Take a path $P$ from the start, and let $P(x)$ be its cost up to a cell $x$ on it.
+            Add $P(x)$ to both sides of the line above: the key $P(x) + \varepsilon\, h(x)$ never falls along $P$.
+            The start closes first, with $g = 0$. Assume that every cell closed so far has its final $g$.
+            Let $n$ be the next cell to close, and $P$ any path from the start to $n$.
+            Let $m$ be the first cell of $P$ that is not closed, and $p$ the cell before $m$ on $P$.
+            By the assumption, $g(p) \le P(p)$. When $p$ closed, the update made $g(m) \le g(p) + c(p, m) \le P(m)$.
+            The search picks $n$, and $m$ is open, so $f(n) \le f(m)$. The key of $P$ grows from $m$ to $n$:
+
+            $$g(n) + \varepsilon\, h(n) = f(n) \le f(m) \le P(m) + \varepsilon\, h(m) \le P(n) + \varepsilon\, h(n).$$
+
+            So $g(n) \le P(n)$ for every path $P$. The value $g(n)$ is the cost of a real path, so it is the cheapest cost.
+            By induction, the $g$ of each closed cell is final, and the goal closes with $g = c^*$.
             The tests `test_dijkstra_g_equals_bellman_ford` and `test_small_weights_return_the_optimum` compare with Bellman-Ford.
             """),
             "Derivation: the straight line never overestimates": mo.md(r"""
@@ -883,6 +1012,7 @@ def _(mo):
             Add the steps of any path from $n$ to the goal. Its cost is at least its length.
             Its length is at least the straight line. So $h(n) \le h^*(n)$, the true cost to the goal: $h$ is admissible.
             The triangle inequality gives $h(n) \le \lVert n' - n\rVert + h(n') \le c(n, n') + h(n')$: $h$ is consistent.
+            Sheet 11 gives the same argument in Ex 2 (b).
             The test `test_straight_line_is_admissible_and_consistent` computes $h^*$ with Bellman-Ford and checks every step.
             """),
             "Derivation: the bound on the path cost": mo.md(r"""
@@ -891,9 +1021,12 @@ def _(mo):
 
             $$f(n) = g^*(n) + \varepsilon\, h(n) \le g^*(n) + \varepsilon\, h^*(n) \le \varepsilon\,\big(g^*(n) + h^*(n)\big) = \varepsilon\, c^*.$$
 
-            The goal closes before $n$, so $c(\text{path}) = g(\text{goal}) = f(\text{goal}) \le f(n) \le \varepsilon\, c^*$ (Pohl 1970).
+            The goal closes before $n$, so $c(\text{path}) = g(\text{goal}) = f(\text{goal}) \le f(n) \le \varepsilon\, c^*$.
+            For weighted A* this bound goes back to Pohl (1970, Artificial Intelligence 1).
             This sketch lets the search open a closed cell again. Our search never does that, as in sheet 11.
             For a consistent $h$ the bound still holds: Likhachev, Gordon and Thrun prove it for ARA* (NIPS 2003).
+            ARA* also lowers the $g$ of a closed cell, but it never expands that cell again.
+            So that change reaches no open cell, and the proof carries over to our search.
             The test `test_weighted_search_keeps_the_bound` checks it on seeded random maps with mud.
             """),
             "Derivation: the two roads reach the bound": mo.md(rf"""
@@ -902,8 +1035,9 @@ def _(mo):
             Then the ratio is $c_B / c^* < ({_sa:g} + {_at:g}\,\varepsilon) / {_sa + _at:g} \le \varepsilon$, because $\varepsilon \ge 1$.
             Give the first step the cost $\delta$ and the second step $c^* - \delta$.
             Then the ratio comes up to $\varepsilon - \delta\,(\varepsilon - 1)/c^*$, and to $\varepsilon$ itself for $\delta \to 0$.
-            So no factor smaller than $\varepsilon$ holds on every graph.
-            The test `test_two_roads_reach_the_bound` lists all paths of the graph by brute force and compares.
+            So no factor smaller than $\varepsilon$ holds on every graph. This small graph is our own example.
+            The test `test_two_roads_reach_the_bound` lists all paths of the graph by brute force.
+            It also checks the ratio for three values of $\delta$.
             """),
         }
     )
@@ -919,22 +1053,23 @@ def _(mo):
             mo.md(rf"""
             ## 4. Teach back
 
-            **Teach back.** Your robot plans with weighted A*, $\varepsilon = {_eps:g}$ and the straight-line heuristic.
-            The cheapest path to the dock costs {_c_star:.0f} m. The planner returns a path of {_seen:.0f} m.
-            Can a correct planner do that? What would $\varepsilon = 1$ return? Answer aloud before you open the answer.
+            **Teach back.** Your robot plans with weighted A* at $\varepsilon = {_eps:g}$ and the straight-line heuristic.
+            The cheapest path to the dock costs {_c_star:.0f} m.
+            Can a correct planner return a path of {_seen:.0f} m? Explain with the bound. Answer aloud before you open the answer.
             """),
             mo.accordion(
                 {
                     "Answer": mo.md(
-                        rf"No. The bound allows at most $\varepsilon\, c^* = {_eps:g} \cdot {_c_star:.0f} = {_limit:.0f}$ m. "
-                        rf"A path of {_seen:.0f} m means a bug, or an $h$ that is not consistent. "
-                        rf"With $\varepsilon = 1$ the planner returns the cheapest path: {_c_star:.0f} m."
+                        rf"No. Each step costs at least its length, so the straight-line $h$ is consistent. "
+                        rf"The bound gives $c(\text{{path}}) \le \varepsilon\, c^* = {_eps:g} \cdot {_c_star:.0f} = {_limit:.0f}$ m. "
+                        rf"A path of {_seen:.0f} m means a bug, for example $h$ and the step costs in different units."
                     )
                 }
             ),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 2 and the derivation of the bound.
-            Then read Ex 2 (c) of the sheet 11 README and deck `19-pathplanning` p37-38 of the Freiburg course (private copy).
+            Then read [Ex 2 (c)](../../mobile_robotics/sheet11_planning/README.md#ex-2-c-inflate-the-heuristic) of the sheet 11 README.
+            Also read deck `19-pathplanning` p37-38 of the Freiburg course (private copy).
             """),
         ]
     )

@@ -72,9 +72,6 @@ x_{k+1} = x_k + \textcolor{#c05192}{\Delta t} \, \textcolor{#3078db}{v_k} \textc
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/01_differential_drive.py`](../../interactive_math/robotics/01_differential_drive.py).
-In section 3 of that notebook, you drag the time step of the same Euler update.
-
 Common mistakes:
 
 | Mistake | Effect |
@@ -188,7 +185,7 @@ The standard `run-one` command sets the plot backend `Agg`. The executed copy th
 This command stores the two figures in the executed copy:
 
 ```bash
-cd repository root
+# Run from the repository root.
 MPLBACKEND=module://matplotlib_inline.backend_inline .pixi/envs/pora/bin/python tools/pora_check.py \
   --work pora_solutions run-one ch01/exercises/nonholonomic_wheeled_robot_dynamics.ipynb --timeout 3000
 ```

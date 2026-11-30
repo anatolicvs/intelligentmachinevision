@@ -20,12 +20,15 @@ with app.setup:
 
 @app.function
 def beam_defaults():
-    """Start values of sections 1 and 2: the defaults of BeamModel in fundamentals/mcl/sensor_models.py.
+    """Start values of sections 1 and 2.
 
-    r_max: maximum range (m). z_exp: range to the mapped wall (m). sigma_hit: noise of a hit (m).
-    lam: rate of the short part (1/m). z_short, z_max, z_rand: weights of three causes; z_hit takes the rest.
+    The defaults of BeamModel in fundamentals/mcl/sensor_models.py: r_max, the maximum range (m); sigma_hit,
+    the noise of a hit (m); lam, the rate of the short part (1/m); z_short, z_max, z_rand, the weights of three
+    causes (z_hit takes the rest). Our choice, not fields of BeamModel: z_exp, the range to the mapped wall (m),
+    and z, the first reading of section 1 (m).
     """
-    return {"r_max": 8.0, "z_exp": 5.0, "sigma_hit": 0.2, "lam": 0.5, "z_short": 0.10, "z_max": 0.05, "z_rand": 0.05}
+    return {"r_max": 8.0, "sigma_hit": 0.2, "lam": 0.5, "z_short": 0.10, "z_max": 0.05, "z_rand": 0.05,
+            "z_exp": 5.0, "z": 3.5}
 
 
 @app.function
@@ -68,9 +71,10 @@ def beam_parts(z, z_exp, sigma, lam, r_max):
 
 @app.function
 def log_beam_parts(z, w, z_exp, sigma, lam, r_max):
-    """ln(z_i p_i(z)) of hit, short and rand for readings 0 <= z < r_max, shape (3, n). -inf where a part is 0.
+    """ln(z_c p_c(z)) of the causes c = hit, short, rand for readings 0 <= z < r_max, shape (3, n).
 
-    w = (z_hit, z_short, z_max, z_rand). The log form stays exact deep in the Gaussian tail, where p_hit underflows.
+    -inf where a part is 0. w = (z_hit, z_short, z_max, z_rand).
+    The log form stays exact deep in the Gaussian tail, where p_hit underflows.
     """
     z = np.atleast_1d(np.asarray(z, dtype=float))
     with np.errstate(divide="ignore"):
@@ -94,9 +98,11 @@ def log_beam_density(z, w, z_exp, sigma, lam, r_max):
 
 @app.function
 def causes(z, w, z_exp, sigma, lam, r_max):
-    """Bayes rule over the causes: P(hit | z), P(short | z), P(rand | z) = z_i p_i(z) / p(z), shape (3, n).
+    """Bayes rule over the causes: P(hit | z), P(short | z), P(rand | z) = z_c p_c(z) / p(z), shape (3, n).
 
-    These shares are the E-step of the EM fit in Thrun, Burgard, Fox (2005), Table 6.2. Each column sums to 1.
+    Each column sums to 1. These shares are the E-step of the standard EM fit of a mixture, as in fit_beam_model
+    of fundamentals/mcl/sensor_models.py. Table 6.2 of Thrun, Burgard, Fox (2005) fits the same parameters, but its
+    E-step divides the unweighted p_c(z) by their sum: it leaves out the weights z_c.
     """
     return np.exp(log_beam_parts(z, w, z_exp, sigma, lam, r_max) - log_beam_density(z, w, z_exp, sigma, lam, r_max))
 
@@ -144,14 +150,19 @@ def room():
 
 @app.function
 def nearest_wall(px, py, walls):
-    """Distance d from each point (px, py) to the nearest wall segment, and the nearest point itself. Exact geometry."""
-    p = np.stack(np.broadcast_arrays(np.asarray(px, dtype=float), np.asarray(py, dtype=float)), axis=-1)[..., None, :]
-    a, ab = walls[:, :2], walls[:, 2:] - walls[:, :2]
-    t = np.clip(((p - a) * ab).sum(axis=-1) / (ab * ab).sum(axis=-1), 0.0, 1.0)
-    q = a + t[..., None] * ab
-    dist = np.hypot(p[..., 0] - q[..., 0], p[..., 1] - q[..., 1])
-    i = dist.argmin(axis=-1)[..., None]
-    return np.take_along_axis(dist, i, axis=-1)[..., 0], np.take_along_axis(q, i[..., None], axis=-2)[..., 0, :]
+    """Distance d from each point (px, py) to the nearest wall segment, and the nearest point itself. Exact geometry.
+
+    For the wall from a to b, the foot point a + t (b - a) has t = (p - a).(b - a) / |b - a|^2, clipped to [0, 1].
+    """
+    px, py = np.broadcast_arrays(np.asarray(px, dtype=float), np.asarray(py, dtype=float))
+    ax, ay = walls[:, 0], walls[:, 1]
+    bx, by = walls[:, 2] - ax, walls[:, 3] - ay
+    dx, dy = px[..., None] - ax, py[..., None] - ay
+    t = np.clip((dx * bx + dy * by) / (bx * bx + by * by), 0.0, 1.0)
+    ex, ey = dx - t * bx, dy - t * by  # from the foot point on each wall to the point
+    i = (ex * ex + ey * ey).argmin(axis=-1)[..., None]
+    ex, ey = np.take_along_axis(ex, i, axis=-1)[..., 0], np.take_along_axis(ey, i, axis=-1)[..., 0]
+    return np.hypot(ex, ey), np.stack([px - ex, py - ey], axis=-1)
 
 
 @app.function
@@ -191,7 +202,7 @@ def end_points(pose, z, angles):
 
 @app.function
 def lf_log_weight(poses, z, angles, walls, sigma, r_max=8.0):
-    """ln w = -sum_k d_k^2 / (2 sigma^2) for each pose row (x, y, theta): the log of prod_k exp(-d_k^2 / 2 sigma^2).
+    """ln w = -sum_k d_k^2 / (2 sigma^2) for each pose row (x, y, theta): the log of prod_k exp(-d_k^2 / (2 sigma^2)).
 
     d_k is the distance from the end point of beam k to the nearest wall. A max-range reading has no end point,
     so it is skipped, as in Thrun, Burgard, Fox (2005), Table 6.3.
@@ -204,10 +215,14 @@ def lf_log_weight(poses, z, angles, walls, sigma, r_max=8.0):
 
 
 @app.function
-def half_width(xs, log_w):
-    """Half width at half weight of the peak of w = exp(log_w - max) around its best x, by linear interpolation."""
-    w = np.exp(log_w - log_w.max())
-    best = int(w.argmax())
+def half_width(xs, log_w, best=None):
+    """Half width at half weight of the peak of w = exp(log_w) around the index best, by linear interpolation.
+
+    best defaults to the top of log_w. Points higher than the peak count as above half, so a higher peak next to
+    it joins its region.
+    """
+    best = int(np.argmax(log_w)) if best is None else int(best)
+    w = np.exp(np.minimum(log_w - log_w[best], 0.0))
 
     def edge(step):
         j = best
@@ -219,6 +234,92 @@ def half_width(xs, log_w):
         return float(xs[j] + f * (xs[j + step] - xs[j]))
 
     return 0.5 * (edge(1) - edge(-1))
+
+
+@app.function
+def x_slice(xs, py, th, z, angles, walls, sigma):
+    """ln w of the particles (x, py, th) for each x in xs: the slice of the field along x."""
+    return lf_log_weight(np.stack([xs, np.full_like(xs, py), np.full_like(xs, th)], axis=1), z, angles, walls, sigma)
+
+
+@app.function
+def peak_of_slice(xs, log_w, py, th, z, angles, walls, sigma):
+    """Best x and half width at half weight of the highest peak of the slice log_w = x_slice(xs, py, th, ...).
+
+    At a small sigma a peak is narrower than one step of xs. Then xs can miss its top, and a lower peak can look
+    highest. So 801 points around each of the 3 highest local maxima of xs search for the best x.
+    Then 801 points around the best x measure its peak. The points reach 0.1 m, or 4 half widths on xs
+    if that is more, to each side.
+    """
+    up = np.concatenate([[True], log_w[1:] >= log_w[:-1]])
+    down = np.concatenate([log_w[:-1] >= log_w[1:], [True]])
+    tops = np.flatnonzero(up & down)
+    best_x, best_lw, reach = 0.0, -np.inf, 0.1
+    for i in tops[np.argsort(-log_w[tops], kind="stable")[:3]]:
+        r = max(0.1, 4.0 * half_width(xs, log_w, i))
+        fine = float(xs[i]) + np.linspace(-r, r, 801)
+        fine_w = x_slice(fine, py, th, z, angles, walls, sigma)
+        if fine_w.max() > best_lw:
+            best_x, best_lw, reach = float(fine[int(np.argmax(fine_w))]), float(fine_w.max()), r
+    fine = best_x + np.linspace(-reach, reach, 801)
+    fine_w = x_slice(fine, py, th, z, angles, walls, sigma)
+    return float(fine[int(np.argmax(fine_w))]), half_width(fine, fine_w)
+
+
+@app.function
+def nearest_foot(ex, ey, walls):
+    """Index i of the nearest wall of each point (ex, ey), and the place t of the foot point on the line of wall i.
+
+    t = (p - a).(b - a) / |b - a|^2 before the clip to [0, 1]: 0 < t < 1 inside the wall, else the nearest point
+    is a wall end. The choice of the wall uses the clipped foot point, as nearest_wall does.
+    """
+    ex, ey = np.broadcast_arrays(np.asarray(ex, dtype=float), np.asarray(ey, dtype=float))
+    ax, ay = walls[:, 0], walls[:, 1]
+    bx, by = walls[:, 2] - ax, walls[:, 3] - ay
+    dx, dy = ex[..., None] - ax, ey[..., None] - ay
+    t = (dx * bx + dy * by) / (bx * bx + by * by)  # foot point on each wall: 0 at its start, 1 at its end
+    tc = np.clip(t, 0.0, 1.0)
+    i = ((dx - tc * bx) ** 2 + (dy - tc * by) ** 2).argmin(axis=-1)
+    return i, np.take_along_axis(t, i[..., None], axis=-1)[..., 0]
+
+
+@app.function
+def x_votes(pose, z, angles, walls, r_max=8.0):
+    """Number of beams whose miss d_k changes when the particle moves along x: half the curvature of sum_k d_k^2.
+
+    At a wall along y (at x = c), d_k^2 = (end point x - c)^2 has the curvature 2 in x; so has d_k^2 at the end
+    of a wall. At a wall along x, d_k does not change with x: curvature 0. A slanted wall with unit normal n
+    gives 2 n_x^2. Max-range readings have no end point, as in lf_log_weight.
+    """
+    keep = z < r_max
+    i, t = nearest_foot(*end_points(pose, z[keep], angles[keep]), walls)
+    bx, by = walls[i, 2] - walls[i, 0], walls[i, 3] - walls[i, 1]
+    return float(np.where((t > 0.0) & (t < 1.0), by ** 2 / (bx ** 2 + by ** 2), 1.0).sum())
+
+
+@app.function
+def wall_feature(ex, ey, walls):
+    """Label of the nearest wall feature of each point: i for the inside of wall i, len(walls) + j for wall end j.
+
+    Two walls that meet share the label of their common end, so a point that passes a corner keeps its label.
+    """
+    i, t = nearest_foot(ex, ey, walls)
+    _, end = np.unique(np.round(walls.reshape(-1, 2), 9), axis=0, return_inverse=True)
+    end = len(walls) + np.reshape(end, (-1, 2))  # the labels of the start and of the end of each wall
+    return np.where(t <= 0.0, end[i, 0], np.where(t >= 1.0, end[i, 1], i))
+
+
+@app.function
+def switching_beams(best_x, hw, py, th, z, angles, walls, r_max=8.0):
+    """Number of beams that switch to another wall or wall end between best_x - hw and best_x + hw.
+
+    81 particles (x, py, th) span the peak. A beam counts if its label of wall_feature differs at one of them.
+    While no beam switches, sum_k d_k^2 is one quadratic in x there, and x_votes gives its curvature.
+    """
+    keep = z < r_max
+    ex, ey = end_points((best_x + np.linspace(-hw, hw, 81)[:, None], py, th), z[keep], angles[keep])
+    labels = wall_feature(ex, ey, walls)
+    return int((labels != labels[40]).any(axis=0).sum())
 
 
 @app.function
@@ -235,12 +336,14 @@ def recall_cards():
          "It puts the floor z_rand/r_max under p(z). Without it, one surprising reading can push the weight "
          "of the right particle to almost 0."),
         ("What does the likelihood field look at, and what does it ignore?",
-         "Only the end point of each beam and its distance d to the nearest obstacle. "
+         "Only the end point of each beam and its distance d to the nearest wall. "
          "It ignores the path of the beam, so it sees through walls."),
         ("You halve sigma in the likelihood field. What happens to ln w of a particle?",
          "ln w = -sum d_k^2 / (2 sigma^2) becomes 4 times as large in size. The weights get much sharper."),
-        ("Thrun's book writes z_max twice. What are the two meanings?",
-         "The weight of the max-range part, and the maximum range of the sensor."),
+        ("Why is the peak of w along x narrower than sigma, and by how much?",
+         "Only the n beams whose miss changes with x vote on x. Their misses end on walls along y or at wall ends. "
+         "They give a Gaussian in x with the spread sigma / sqrt(n). It halves at sigma sqrt(2 ln 2 / n). "
+         "This holds while no beam switches to another wall or wall end inside the peak."),
     ]
 
 
@@ -295,9 +398,12 @@ def test_random_people_give_p_short():
 @app.function
 def test_causes_match_counted_causes():
     # Draw 1,000,000 readings from the four causes. Count the causes in three windows around z0:
-    # short and random at 2.0 m, all three at 4.5 m, random only at 6.5 m. Each window holds
-    # more than 3,000 readings, so each share has a standard error below 0.0065. The tolerance 0.035
-    # is more than 5 standard errors and fails a correct model with a probability below 1e-6.
+    # short and random at 2.0 m, all three at 4.5 m, random only at 6.5 m.
+    # A share p counted from n readings has the standard error sqrt(p (1 - p) / n). The expected counts and shares
+    # give at most 0.0061 (4.5 m: n = 3,309, p = 0.855). The test asserts that its own counts give less than 0.0065.
+    # In a window a share differs from its value at z0 by at most 0.0011. So the tolerance 0.035 leaves more than
+    # 5.5 expected standard errors for each share. Five shares are random (two at 2.0 m, three at 4.5 m),
+    # so a correct model fails with a probability below 1e-6.
     rng = np.random.default_rng(12)
     r_max, z_exp, sigma, lam = 8.0, 5.0, 0.2, 0.5
     w = mixture_weights(0.10, 0.05, 0.05)
@@ -317,6 +423,7 @@ def test_causes_match_counted_causes():
         near = np.abs(z - z0) < half
         assert near.sum() > 3_000
         counted = np.array([np.mean(cause[near] == c) for c in (0, 1, 3)])
+        assert np.all(np.sqrt(counted * (1.0 - counted) / near.sum()) < 0.0065)
         assert np.allclose(counted, causes(z0, w, z_exp, sigma, lam, r_max)[:, 0], atol=0.035), (z0, counted)
 
 
@@ -332,7 +439,9 @@ def test_nearest_wall_matches_dense_sampling():
     for i in range(200):
         brute = np.hypot(samples[:, 0] - px[i], samples[:, 1] - py[i]).min()
         assert d[i] - 1e-12 <= brute <= d[i] + 5e-4
+    # The nearest point q lies on a wall, at the distance d from the point.
     assert np.allclose(np.hypot(px - q[:, 0], py - q[:, 1]), d)
+    assert np.all(nearest_wall(q[:, 0], q[:, 1], walls)[0] < 1e-9)
 
 
 @app.function
@@ -364,12 +473,39 @@ def test_the_field_ranks_the_true_pose_first():
     # Without noise every end point of the true pose lies on a wall: ln w = 0, the largest value there is.
     clean = cast_rays(s["truth"][0], s["truth"][1], s["truth"][2] + s["angles"], walls, 8.0)
     assert lf_log_weight(s["truth"], clean, s["angles"], walls, 0.2)[0] > -1e-20
-    # With the noisy scan, a brute-force search over 2,601 poses finds its best pose next to the truth.
+    # With the noisy scan, a brute-force search over 2,601 poses (steps 0.05 m and 0.05 rad) ranks the truth first.
     gx, gy, gt = np.meshgrid(np.linspace(2.0, 2.8, 17), np.linspace(1.2, 2.0, 17), np.linspace(0.1, 0.5, 9),
                              indexing="ij")
     poses = np.stack([gx.ravel(), gy.ravel(), gt.ravel()], axis=1)
     best = poses[lf_log_weight(poses, s["z"], s["angles"], walls, 0.2).argmax()]
-    assert np.all(np.abs(best - s["truth"]) <= 0.05 + 1e-9)
+    assert np.allclose(best, s["truth"], rtol=0.0, atol=1e-9)
+
+
+@app.function
+def test_the_log_weight_sums_the_squared_misses():
+    # An independent loop over the beams: points as complex numbers, the distance to each wall segment by hand.
+    s, walls = scan_setup(), room()
+    a, b = walls[:, 0] + 1j * walls[:, 1], walls[:, 2] + 1j * walls[:, 3]
+    for pose in [s["truth"], np.array(s["start"]), np.array([1.1, 2.7, -2.0])]:
+        total = 0.0
+        for zk, ak in zip(s["z"], s["angles"]):
+            e = complex(pose[0], pose[1]) + zk * np.exp(1j * (pose[2] + ak))
+            u = np.clip(((e - a) / (b - a)).real, 0.0, 1.0)  # foot point on each wall: 0 at its start, 1 at its end
+            total += float(np.abs(e - (a + u * (b - a))).min()) ** 2
+        lw = float(lf_log_weight(pose, s["z"], s["angles"], walls, 0.2)[0])
+        assert math.isclose(lw, -total / (2.0 * 0.2 ** 2), rel_tol=1e-9)
+        # The end points of the plot give the same sum of squared misses, -2 sigma^2 ln w.
+        d, _ = nearest_wall(*end_points(pose, s["z"], s["angles"]), walls)
+        assert math.isclose(float((d ** 2).sum()), -2.0 * 0.2 ** 2 * lw, rel_tol=1e-9)
+        # Half the sigma gives 4 times the ln w.
+        assert math.isclose(float(lf_log_weight(pose, s["z"], s["angles"], walls, 0.1)[0]), 4.0 * lw, rel_tol=1e-12)
+    # A max-range reading has no end point. The field skips it, as if the beam were not there.
+    z = s["z"].copy()
+    z[5] = s["r_max"]
+    other = np.arange(z.size) != 5
+    pose = np.array(s["start"])
+    with_max = float(lf_log_weight(pose, z, s["angles"], walls, 0.2)[0])
+    assert math.isclose(with_max, float(lf_log_weight(pose, z[other], s["angles"][other], walls, 0.2)[0]), rel_tol=1e-12)
 
 
 @app.function
@@ -378,6 +514,79 @@ def test_half_width_of_a_gaussian():
     xs = np.linspace(-3.0, 3.0, 6001)
     s = 0.37
     assert abs(half_width(xs, -0.5 * ((xs - 0.4) / s) ** 2) - s * math.sqrt(2.0 * math.log(2.0))) < 1e-4
+    # A second Gaussian with the spread 0.2, twice as high, at x = -2. By default half_width measures its peak.
+    # Given the index of x = 0.4, it measures the lower peak there.
+    lw = np.logaddexp(-0.5 * ((xs - 0.4) / s) ** 2, math.log(2.0) - 0.5 * ((xs + 2.0) / 0.2) ** 2)
+    assert abs(half_width(xs, lw) - 0.2 * math.sqrt(2.0 * math.log(2.0))) < 1e-4
+    assert abs(half_width(xs, lw, int(np.argmin(np.abs(xs - 0.4)))) - s * math.sqrt(2.0 * math.log(2.0))) < 1e-4
+
+
+@app.function
+def test_the_slice_measures_a_peak_narrower_than_its_grid():
+    # At sigma = 0.02 the peak of w along x is about 0.012 m wide, less than one 0.02 m step of the plotted slice.
+    # At sigma = 1.0 its half width is 0.32 m to 0.55 m, more than the shortest reach of peak_of_slice, 0.1 m.
+    # At y = 0.86 m and heading -0.26 rad the slice has two peaks of almost the same height, at 2.04 m and 2.31 m.
+    # The 0.02 m grid puts the lower one first.
+    # Reference: on 4,001 points, half the distance between the outermost x with w >= 1/2 of the top.
+    # The points reach 0.1 m to each side (steps of 0.00005 m), or 0.8 m at sigma = 1.0 (steps of 0.0004 m).
+    s, walls = scan_setup(), room()
+    args = (s["z"], s["angles"], walls)
+    xs = np.round(np.arange(0.2, 5.8001, 0.02), 4)
+    for py, th in [(1.6, 0.3), (1.5, 0.36), (0.86, -0.26)]:
+        # ln w scales with 1 / sigma^2, so the best x of the whole slice does not depend on sigma.
+        top = x_slice(np.arange(0.2, 5.8, 0.001), py, th, *args, 1.0).max()
+        for sigma in (0.02, 0.05, 0.2, 1.0):
+            best, hw = peak_of_slice(xs, x_slice(xs, py, th, *args, sigma), py, th, *args, sigma)
+            dense = best + np.linspace(-1.0, 1.0, 4001) * (0.8 if sigma > 0.2 else 0.1)
+            lw = x_slice(dense, py, th, *args, sigma)
+            above = dense[lw >= lw.max() - math.log(2.0)]
+            assert abs(hw / (0.5 * (above.max() - above.min())) - 1.0) < 0.01, (py, th, sigma, hw)
+            # The peak is the best of the whole slice: no x in 0.001 m steps from 0.2 m to 5.8 m beats it.
+            assert lw.max() >= top / sigma ** 2 - 1e-3, (py, th, sigma, best)
+
+
+@app.function
+def test_beams_across_x_set_the_width_of_the_peak():
+    # x_votes counts the beams whose miss changes with x. A central difference of sum_k d_k^2 checks the count.
+    s, walls = scan_setup(), room()
+    args = (s["z"], s["angles"], walls)
+    h = 1e-4
+    for pose in [s["truth"], np.array(s["start"]), np.array([2.46, 1.3, 0.5])]:
+        sq = -2.0 * lf_log_weight(pose + np.array([[-h, 0.0, 0.0], [0.0, 0.0, 0.0], [h, 0.0, 0.0]]), *args, 1.0)
+        assert abs((sq[0] - 2.0 * sq[1] + sq[2]) / (2.0 * h * h) - x_votes(pose, *args)) < 1e-4
+    # Near the truth, n beams give ln w = -n (x - c)^2 / (2 sigma^2) + const: w halves at sigma sqrt(2 ln 2 / n).
+    n = x_votes(s["truth"], *args)
+    xs = s["truth"][0] + np.arange(-2000, 2001) * 0.00005
+    for sigma in (0.05, 0.2):
+        hw = half_width(xs, x_slice(xs, s["truth"][1], s["truth"][2], *args, sigma))
+        assert abs(hw / (sigma * math.sqrt(2.0 * math.log(2.0) / n)) - 1.0) < 0.005
+
+
+@app.function
+def test_beams_that_switch_walls_change_the_width():
+    # The count of x_votes at the best x sets the width only while no beam switches to another wall or wall end.
+    # Independent count of the switches: a beam keeps one wall or wall end exactly when its d_k^2 is one quadratic
+    # in x across the peak. Then its second differences stay constant. A switch adds a kink or a new curvature.
+    s, walls = scan_setup(), room()
+    args = (s["z"], s["angles"], walls)
+    keep = s["z"] < s["r_max"]
+    xs = np.round(np.arange(0.2, 5.8001, 0.02), 4)
+    # The true pose: no beam switches, and the count predicts the width.
+    # y = 1.46 m, heading 0.96 rad: 6 beams switch, and the peak is 2.8 times as wide as the count predicts.
+    # y = 1.48 m, heading 0.46 rad, sigma = 0.05 m: 1 beam switches, and the peak is 1.6 times as wide.
+    # y = 3.22 m, heading -1.12 rad: beam 4 ends 6 mm below the top wall. For about 12 mm of the peak it ends
+    # nearer to the stub, then it returns to the top wall. Its dip of at most 0.006^2 m^2 leaves the width as it is.
+    for py, th, sigma, n_switch, wide in [(1.6, 0.3, 0.2, 0, False), (1.46, 0.96, 0.2, 6, True),
+                                          (1.48, 0.46, 0.05, 1, True), (3.22, -1.12, 0.2, 1, False)]:
+        best, hw = peak_of_slice(xs, x_slice(xs, py, th, *args, sigma), py, th, *args, sigma)
+        ratio = hw / (sigma * math.sqrt(2.0 * math.log(2.0) / x_votes(np.array([best, py, th]), *args)))
+        k = switching_beams(best, hw, py, th, *args)
+        x = np.linspace(best - hw, best + hw, 4001)
+        d, _ = nearest_wall(x[:, None] + s["z"][keep] * np.cos(th + s["angles"][keep]),
+                            py + s["z"][keep] * np.sin(th + s["angles"][keep]), walls)
+        second = np.diff(d ** 2, 2, axis=0) / (x[1] - x[0]) ** 2  # row 1999 belongs to x = best
+        assert k == n_switch == int((np.abs(second - second[1999]) > 1e-3).any(axis=0).sum()), (py, th, k)
+        assert (ratio > 1.15) if wide else (abs(ratio - 1.0) < 1e-3), (py, th, ratio)
 
 
 @app.cell
@@ -392,7 +601,8 @@ def _():
     WEIGHT = {"light": "#a23b78", "dark": "#f08bc2"}
     MODEL = {"light": "#6f5cbd", "dark": "#b9a8ff"}
     # The three continuous causes of a reading in the plots of section 1 (not roles, so not role colors).
-    CAUSE_COLORS = {"hit": "#c98f00", "short": "#d1495b", "random": "#8a8a8a"}
+    # No gray: gray marks the curve from before a drag.
+    CAUSE_COLORS = {"hit": "#c98f00", "short": "#d1495b", "random": "#6b8e23"}
     return CAUSE_COLORS, DATA, MODEL, ObservablePlot, STATE, TangleLatex, UNCERTAINTY, WEIGHT, mo
 
 
@@ -404,7 +614,7 @@ def _(mo):
     A robot with a laser scanner must find its pose in a known map.
     A particle filter keeps many guesses of the pose and scores each guess with a sensor model.
     The score answers one question: how likely is this scan from this pose?
-    This notebook builds two sensor models and lets you move every number in them.
+    This notebook builds two sensor models and lets you move the main numbers in them.
 
     | Where this idea lives in the repository | File |
     |---|---|
@@ -414,6 +624,7 @@ def _(mo):
 
     Notation: $z$ is one range reading, $z_{exp}$ is the range that the map predicts, $r_{max}$ is the maximum range.
     Thrun's book writes $z_{max}$ for a weight and also for the maximum range. Here $z_{max}$ is only the weight.
+    The bold $\mathbf{x} = (x, y, \theta)$ is the pose of the robot: position in m and heading in rad.
     """)
     return
 
@@ -424,12 +635,12 @@ def _(mo):
     mo.md(rf"""
     ## 1. The beam model: four causes of one reading
 
-    A laser beam does not always return the range to the mapped wall. Four causes compete for each reading.
-    The beam hits the wall at $z_{{exp}}$ with a small noise $\sigma_{{hit}}$. A person in the way cuts it short.
-    A glass pane sends no echo back, so the scanner reports $r_{{max}}$. Crosstalk gives a random range.
-    The beam model mixes one density per cause, with weights that sum to 1:
+    A laser reading does not always show the mapped wall at $z_{{exp}}$.
+    It can come from a hit with noise $\sigma_{{hit}}$, a person in the way, or crosstalk at a random range.
+    Glass sends no echo, so the scanner reports $r_{{max}}$.
+    The beam model mixes one density or point mass per cause, with weights that sum to 1:
     $p(z) = z_{{hit}}\,p_{{hit}} + z_{{short}}\,p_{{short}} + z_{{max}}\,p_{{max}} + z_{{rand}}\,p_{{rand}}$.
-    Thrun, Burgard and Fox (2005) derive it in section 6.3.1. The Freiburg deck `07-sensor-models` shows it on pages 9 to 11.
+    Thrun, Burgard and Fox (2005) derive it in section 6.3.1, the Freiburg deck `07-sensor-models` on pages 9 to 11.
 
     Here $z_{{exp}} = {_b['z_exp']:.1f}$ m, $\sigma_{{hit}} = {_b['sigma_hit']:.2f}$ m, $\lambda = {_b['lam']:.2f}$ per m
     and $r_{{max}} = {_b['r_max']:.1f}$ m stay fixed.
@@ -451,7 +662,7 @@ def _(DATA, TangleLatex, WEIGHT, mo):
                 r"\end{aligned}"
             ),
             parameters={
-                "z": {"value": 3.5, "min_value": 0.05, "max_value": 7.95, "step": 0.05, "digits": 2, "color": DATA},
+                "z": {"value": _b["z"], "min_value": 0.05, "max_value": 7.95, "step": 0.05, "digits": 2, "color": DATA},
                 "zs": {"value": _b["z_short"], **_share},
                 "zm": {"value": _b["z_max"], **_share},
                 "zr": {"value": _b["z_rand"], **_share},
@@ -485,9 +696,14 @@ def _(CAUSE_COLORS, ObservablePlot, mixture, mo):
     _parts = []
     for _name, _ys in zip(CAUSE_COLORS, log_beam_parts(_zs, weights, *_args)):
         _parts += _rows(_ys, part=_name)
+    _total = log_beam_density(_zs, weights, *_args)
     log_p = float(log_beam_density(_v["z"], weights, *_args)[0])
     shares = causes(_v["z"], weights, *_args)[:, 0]
-    _here = {"z": _v["z"], "y": max(log_p, _lo), "label": f"ln p = {log_p:.2f}"}
+    # Near the left edge the label of the reading goes right of the dot. Below the plot the dot sits on its edge.
+    _here = {"z": _v["z"], "y": max(log_p, _lo), "left": bool(_v["z"] < 2.0),
+             "label": f"ln p = {log_p:.2f}" + (", below the plot" if log_p < _lo else "")}
+    _floor = weights[3] / _b["r_max"]
+    _peak = float(np.exp(_total.max()))
     density_plot = ObservablePlot(
         """
         Plot.plot({
@@ -497,27 +713,30 @@ def _(CAUSE_COLORS, ObservablePlot, mixture, mo):
             color: { legend: true, domain: Object.keys(colors), range: Object.values(colors) },
             marks: [
                 Plot.ruleX([zexp], { stroke: "#246bce", strokeWidth: 1.5 }),
-                Plot.ruleX([rmax], { stroke: "#6f5cbd", strokeWidth: 2 }),
+                Plot.arrow([rmax], { x1: d => d, x2: d => d, y1: lo, y2: hi - 0.4, stroke: "#6f5cbd", strokeWidth: 2 }),
                 Plot.text([zexp], { x: d => d, y: hi, text: () => "z_exp", dy: 8, dx: 4, textAnchor: "start", fill: "#246bce" }),
-                Plot.text([rmax], { x: d => d, y: hi, text: () => "r_max", dy: 8, dx: -4, textAnchor: "end", fill: "#6f5cbd" }),
+                Plot.text([rmax], { x: d => d, y: hi, text: () => "r_max", dy: 8, dx: -6, textAnchor: "end", fill: "#6f5cbd" }),
+                Plot.text([rmax], { x: d => d, y: hi, text: () => zmax, dy: 22, dx: -6, textAnchor: "end", fill: "#6f5cbd" }),
                 Plot.line(parts, { x: "z", y: "y", stroke: "part", strokeWidth: 1.5 }),
                 Plot.line(before, { x: "z", y: "y", stroke: "#888888", strokeDasharray: "4,4" }),
                 Plot.line(total, { x: "z", y: "y", stroke: "#222222", strokeWidth: 2.5 }),
                 Plot.ruleX([here], { x: "z", stroke: "#147a68", strokeWidth: 2 }),
                 Plot.dot([here], { x: "z", y: "y", fill: "#147a68", r: 5 }),
-                Plot.text([here], { x: "z", y: "y", text: "label", dx: -6, dy: -20, textAnchor: "end", fill: "#147a68",
+                Plot.text([here], { x: "z", y: "y", text: "label", dx: here.left ? 6 : -6, dy: -20,
+                                    textAnchor: here.left ? "start" : "end", fill: "#147a68",
                                     stroke: "white", strokeWidth: 4, fontSize: 12 }),
             ],
         })
         """,
         variables={
             "parts": _parts,
-            "total": _rows(log_beam_density(_zs, weights, *_args)),
+            "total": _rows(_total),
             "before": _rows(log_beam_density(_zs, _w0, *_args)),
             "here": _here,
             "colors": CAUSE_COLORS,
             "zexp": _b["z_exp"],
             "rmax": _b["r_max"],
+            "zmax": f"point mass z_max = {weights[2]:.2f}",
             "lo": _lo,
             "hi": _hi,
         },
@@ -552,9 +771,13 @@ def _(CAUSE_COLORS, ObservablePlot, mixture, mo):
                 rf"""
                 $z_{{hit}} = 1 - {_v['zs']:.2f} - {_v['zm']:.2f} - {_v['zr']:.2f} = {weights[0]:.2f}$.
                 The reading $z = {_v['z']:.2f}$ m scores $\ln p(z) = {log_p:.2f}$.
-                Black: $\ln p(z)$ of the mixture. Thin lines: $\ln(z_i\,p_i)$ of hit (gold), short (red) and random (gray).
-                Blue line: $z_{{exp}}$. Purple line: $r_{{max}}$, where the point mass $z_{{max}}$ sits. Teal: your reading.
-                The bars split your reading among the causes. The dashed gray line is $\ln p(z)$ before your last drag.
+                Black: $\ln p(z)$ of the mixture. Thin lines: $\ln(z_c\,p_c)$ of hit (gold), short (red) and random (olive).
+                On this $\ln p$ axis the Gaussian is a parabola, the exponential a line, the uniform part a flat line.
+                On a linear axis the floor $z_{{rand}}/r_{{max}} = {_floor:.4f}$ per m would reach {100.0 * _floor / _peak:.1f} % of the peak, {_peak:.2f} per m.
+                Blue line: $z_{{exp}}$. Purple arrow: the point mass $z_{{max}}$ at $r_{{max}}$. Teal: your reading.
+                The bars split your reading among the causes. A reading below $r_{{max}}$ cannot come from the max cause,
+                so that cause gets no bar.
+                While you drag, a dashed gray line keeps $\ln p(z)$ from before the drag.
                 """
             ),
         ],
@@ -572,13 +795,14 @@ def _(log_p, mixture, mo, weights):
     _gap = _z - _b["z_exp"]
     _where = "on the wall" if abs(_gap) < 1e-9 else f"{abs(_gap):.2f} m {'before' if _gap < 0 else 'behind'} the wall"
     mo.md(rf"""
-    **Analogy.** A noise wakes you at night. The cat, the wind or a burglar could cause it.
+    **Analogy.** A noise at night could come from the cat, the wind or a burglar.
     You weigh each story by how often it happens and by how well it fits the sound.
 
     **Do.** Predict first, then drag to check:
 
-    1. Leave $z$ at 3.50, before the wall. Which cause explains it best? Check the bars.
-    2. Drag $z$ to {_b['z_exp'] + 1.5:.2f}, behind the wall. Predict $\ln p(z)$. Then set $z_{{rand}}$ to 0.
+    1. Leave $z$ at {_b['z']:.2f}, before the wall. Which cause explains it best? Check the bars.
+    2. Drag $z$ to {_b['z_exp'] + 1.5:.2f}, behind the wall. Predict $\ln p(z)$ before you read the Observe line.
+       Then predict what $z_{{rand}} = 0$ does to it, and set it.
     3. Drag $z$ onto the wall at {_b['z_exp']:.2f}. Which bar wins now, and why?
 
     **Observe.** Your reading lies {_where}. The mixture gives $\ln p(z) = {log_p:.2f}$.
@@ -593,12 +817,12 @@ def _(mo):
     mo.md(r"""
     ## 2. The short part: people in front of the wall
 
-    People walk between the robot and the wall. Assume they stand at random, $\lambda$ people per meter on average.
-    The beam stops at the first person. The chance that nobody stands in the first $z$ meters is $e^{-\lambda z}$.
-    So the stop points follow the exponential density $\lambda e^{-\lambda z}$: near people block the beam more often.
-    A person behind the wall cannot cut the beam. The factor $\eta$ gives the part before $z_{exp}$ the area 1:
-    $p_{short}(z) = \eta\,\lambda e^{-\lambda z}$ for $0 \le z < z_{exp}$, with $\eta = 1 / (1 - e^{-\lambda z_{exp}})$.
-    Thrun, Burgard and Fox (2005) give this part in section 6.3.1. The deck `07-sensor-models` calls it "unexp" on page 9.
+    People stand at random between the robot and the wall, $\lambda$ per meter on average.
+    The beam stops at the first person. Nobody stands in the first $z$ meters with the chance $e^{-\lambda z}$.
+    So the stop points have the density $\lambda e^{-\lambda z}$: near people block the beam more often.
+    The factor $\eta = 1 / (1 - e^{-\lambda z_{exp}})$ gives the part before the wall the area 1:
+    $p_{short}(z) = \eta\,\lambda e^{-\lambda z}$ for $0 \le z < z_{exp}$.
+    Thrun, Burgard and Fox (2005) give this part in section 6.3.1, the deck `07-sensor-models` on page 9 as "unexp".
     """)
     return
 
@@ -635,7 +859,8 @@ def _(ObservablePlot, mo, short_part):
     # Seed 3 gave a draw 3 standard errors off at the start values; seed 1 gives a typical draw.
     n_beams = 10_000
     stops, cut_share = people_in_the_way(_lam, _ze, n_beams, seed=1)
-    _edges = np.linspace(0.0, _ze, 26)
+    # Bins of at most 0.2 m and at most a quarter of the mean gap 1/lambda between people. The last bin ends at the wall.
+    _edges = np.linspace(0.0, _ze, math.ceil(_ze / min(0.2, 0.25 / _lam)) + 1)
     _counts, _ = np.histogram(stops, bins=_edges)
     _width = _edges[1] - _edges[0]
     _bars = [{"x1": float(a), "x2": float(b), "y": float(c / (stops.size * _width))}
@@ -645,13 +870,13 @@ def _(ObservablePlot, mo, short_part):
         """
         Plot.plot({
             width, height,
-            x: { domain: [0, rmax], label: "reading z (m)" },
+            x: { domain: [0, xmax], label: "reading z (m)" },
             y: { grid: true, label: "density (1/m)" },
             marks: [
                 Plot.rectY(bars, { x1: "x1", x2: "x2", y: "y", fill: "#147a68", fillOpacity: 0.35 }),
                 Plot.ruleX([zexp], { stroke: "#246bce", strokeWidth: 2 }),
-                Plot.line(before, { x: "z", y: "p", stroke: "#888888", strokeDasharray: "4,4" }),
-                Plot.line(curve, { x: "z", y: "p", stroke: "#222222", strokeWidth: 2 }),
+                Plot.line(before, { x: "z", y: "p", stroke: "#888888", strokeDasharray: "4,4", clip: true }),
+                Plot.line(curve, { x: "z", y: "p", stroke: "#222222", strokeWidth: 2, clip: true }),
                 Plot.ruleY([0]),
             ],
         })
@@ -661,7 +886,7 @@ def _(ObservablePlot, mo, short_part):
             "curve": [{"z": float(z), "p": float(p)} for z, p in zip(_zs, p_short(_zs, _lam, _ze))],
             "before": [{"z": float(z), "p": float(p)} for z, p in zip(_zs, p_short(_zs, _v0["lam"], _v0["zexp"]))],
             "zexp": _ze,
-            "rmax": _r_max,
+            "xmax": max(_ze + 1.0, 3.0),
         },
         width=720,
         height=280,
@@ -674,7 +899,8 @@ def _(ObservablePlot, mo, short_part):
                 rf"""
                 Teal bars: where the nearest person stopped the beam, for the {stops.size:,} cut beams among {n_beams:,} simulated beams.
                 Black: $\eta\,\lambda e^{{-\lambda z}}$ with $\eta = {eta_short(_lam, _ze):.3f}$.
-                Blue line: the wall at $z_{{exp}} = {_ze:.1f}$ m. The dashed gray line is $p_{{short}}$ before your last drag.
+                Blue line: the wall at $z_{{exp}} = {_ze:.1f}$ m. Each bar is {_width:.3f} m wide.
+                While you drag, a dashed gray line keeps $p_{{short}}$ from before the drag.
                 """
             ),
         ],
@@ -684,11 +910,11 @@ def _(ObservablePlot, mo, short_part):
 
 
 @app.cell(hide_code=True)
-def _(cut_share, mo, short_part, stops):
+def _(cut_share, mixture, mo, short_part, stops):
     _lam, _ze = short_part.values["lam"], short_part.values["zexp"]
     _area = -math.expm1(-_lam * _ze)
     mo.md(rf"""
-    **Analogy.** Roll a ball down a path through a forest. It stops at the first tree in its way.
+    **Analogy.** A ball rolls down a forest path and stops at the first tree in its way.
     In a dense forest it seldom rolls far.
 
     **Do.** Predict first, then drag to check:
@@ -699,8 +925,12 @@ def _(cut_share, mo, short_part, stops):
 
     **Observe.** People cut {100 * cut_share:.1f} % of the simulated beams.
     The formula $1 - e^{{-\lambda z_{{exp}}}}$ predicts {100 * _area:.1f} %.
+    The mixture of section 1 keeps its own weight, now $z_{{short}} = {mixture.values['zs']:.2f}$.
+    It takes only the shape of $p_{{short}}$ from this story.
     Without $\eta$ the part before the wall has the area {_area:.3f}. The factor $\eta = {1 / _area:.3f}$ lifts it to 1.
-    The mean short reading is {short_mean(_lam, _ze):.2f} m by the formula and {stops.mean():.2f} m in the simulation.
+    The mean of an exponential cut off at the wall,
+    $1/\lambda - z_{{exp}}\,e^{{-\lambda z_{{exp}}}} / (1 - e^{{-\lambda z_{{exp}}}})$, is {short_mean(_lam, _ze):.2f} m.
+    The simulation gives {stops.mean():.2f} m for the mean short reading.
     """)
     return
 
@@ -710,15 +940,14 @@ def _(mo):
     mo.md(r"""
     ## 3. The likelihood field: look only at the end point
 
-    The beam model casts one ray per beam and per particle. That costs time, and the score jumps at edges.
-    The likelihood field skips the ray. It places the end point of each beam in the map.
-    Then it reads $d$, the distance from the end point to the nearest obstacle.
-    A small $d$ means the beam ended near a wall, as the map predicts: $p(z \mid x, m) \propto \exp(-d^2 / 2\sigma^2)$.
-    The model treats the beams as independent. So the weight $w$ of a particle multiplies over the beams:
-    $\ln w = -\sum_k d_k^2 / 2\sigma^2$.
-    Thrun, Burgard and Fox (2005) give the field in section 6.4 and Table 6.3. The deck `07-sensor-models` covers it on pages 24 to 30.
-
-    The pose of the particle is $x = (x, y, \theta)$: position in m and heading in rad.
+    A ray for each beam of each particle costs time, and the score of the beam model jumps at edges.
+    The likelihood field skips the ray.
+    It reads $d$, the distance from the end point of a beam to the nearest wall: $p(z \mid \mathbf{x}, m) \propto \exp\big(-d^2 / (2\sigma^2)\big)$.
+    The beams count as independent, so the weight $w$ of a particle has $\ln w = -\sum_k d_k^2 / (2\sigma^2)$.
+    Thrun, Burgard and Fox (2005) give the field in section 6.4 and Table 6.3.
+    The deck `07-sensor-models` covers it on pages 24 to 30.
+    Table 6.3 also adds the floor $z_{rand}/r_{max}$ of section 1 to each beam.
+    This section leaves the floor out, so you see the Gaussian part alone.
     """)
     return
 
@@ -742,47 +971,51 @@ def _(STATE, TangleLatex, UNCERTAINTY, mo, scan):
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
-                r"x &= (\note{nx}{\tangle{px}},\ \note{ny}{\tangle{py}},\ \note{nt}{\tangle{th}}) \\"
-                r"p(z_k \mid x, m) &\propto \exp\!\big(-d_k^2 \,/\, 2 \cdot \note{ns}{\tangle{sg}}^2\big)"
+                r"\mathbf{x} &= (\note{nx}{\tangle{px}},\ \note{ny}{\tangle{py}},\ \note{nt}{\tangle{th}}) \\"
+                r"p(z_k \mid \mathbf{x}, m) &\propto \exp\!\Big(\!-\frac{d_k^2}{2 \cdot \note{ns}{\tangle{sg}}^2}\Big)"
                 r"\end{aligned}"
             ),
             parameters={
                 "px": {"value": _px, "max_value": 5.8, **_pose},
                 "py": {"value": _py, "max_value": 3.8, **_pose},
                 "th": {"value": _th, "min_value": -3.14, "max_value": 3.14, "step": 0.02, "digits": 2, "color": STATE},
-                "sg": {"value": 0.2, "min_value": 0.02, "max_value": 1.0, "step": 0.01, "digits": 2, "color": UNCERTAINTY},
+                # From 0.05 m: below it the 0.1 m cells of the magenta field show almost nothing.
+                "sg": {"value": 0.2, "min_value": 0.05, "max_value": 1.0, "step": 0.01, "digits": 2, "color": UNCERTAINTY},
             },
             notes={
                 "nx": "particle: guessed x, in m",
                 "ny": "guessed y, in m",
                 "nt": "guessed heading, in rad",
-                "ns": "allowed miss, in m",
+                "ns": "spread of the misses, in m",
             },
             theme="light",
         )
     )
-    return (particle,)
+    show_truth = mo.ui.checkbox(label="Show the true pose (gray)")
+    return particle, show_truth
 
 
 @app.cell(hide_code=True)
-def _(ObservablePlot, field, mo, particle, scan, walls):
+def _(ObservablePlot, field, mo, particle, scan, show_truth, walls):
     _v, _v0 = particle.values, particle.committed_values
     _pose = np.array([_v["px"], _v["py"], _v["th"]])
     _sg = _v["sg"]
+    _scan = (scan["z"], scan["angles"], walls)
     _ex, _ey = end_points(_pose, scan["z"], scan["angles"])
     _d, _q = nearest_wall(_ex, _ey, walls)
     miss_sq = float((_d ** 2).sum())
-    lw_particle = float(lf_log_weight(_pose, scan["z"], scan["angles"], walls, _sg)[0])
-    lw_truth = float(lf_log_weight(scan["truth"], scan["z"], scan["angles"], walls, _sg)[0])
+    lw_particle = float(lf_log_weight(_pose, *_scan, _sg)[0])
+    lw_truth = float(lf_log_weight(scan["truth"], *_scan, _sg)[0])
+    # The plot samples the slice every 0.02 m. peak_of_slice measures the peak on a finer grid.
     _xs = np.round(np.arange(0.2, 5.8001, 0.02), 4)
-
-    def _line(v):
-        return np.stack([_xs, np.full_like(_xs, v["py"]), np.full_like(_xs, v["th"])], axis=1)
-
-    _lw = lf_log_weight(_line(_v), scan["z"], scan["angles"], walls, _sg)
-    _lw0 = lf_log_weight(_line(_v0), scan["z"], scan["angles"], walls, _v0["sg"])
-    peak_half_width = half_width(_xs, _lw)
+    _lw = x_slice(_xs, _v["py"], _v["th"], *_scan, _sg)
+    _same = all(_v0[k] == _v[k] for k in ("py", "th", "sg"))  # outside a drag
+    _lw0 = _lw if _same else x_slice(_xs, _v0["py"], _v0["th"], *_scan, _v0["sg"])
+    best_x, peak_half_width = peak_of_slice(_xs, _lw, _v["py"], _v["th"], *_scan, _sg)
+    votes = x_votes(np.array([best_x, _v["py"], _v["th"]]), *_scan)
+    switches = switching_beams(best_x, peak_half_width, _v["py"], _v["th"], *_scan)
     _top = float(max(_lw.max(), lw_particle))
+    _show = bool(show_truth.value)
 
     def _arrow(p):
         return {"x": float(p[0]), "y": float(p[1]), "rot": 90.0 - math.degrees(float(p[2]))}
@@ -800,8 +1033,8 @@ def _(ObservablePlot, field, mo, particle, scan, walls):
                 Plot.link(walls, { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#222222", strokeWidth: 3 }),
                 Plot.link(misses, { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#b45b1b", strokeWidth: 2.2, clip: true }),
                 Plot.dot(ends, { x: "x", y: "y", fill: "#147a68", r: 3, clip: true }),
-                Plot.vector([truth], { x: "x", y: "y", rotate: "rot", length: 26, anchor: "start", stroke: "#444444", strokeWidth: 2.5 }),
-                Plot.dot([truth], { x: "x", y: "y", fill: "#444444", r: 5 }),
+                Plot.vector(truth, { x: "x", y: "y", rotate: "rot", length: 26, anchor: "start", stroke: "#444444", strokeWidth: 2.5 }),
+                Plot.dot(truth, { x: "x", y: "y", fill: "#444444", r: 5 }),
                 Plot.vector([guess], { x: "x", y: "y", rotate: "rot", length: 26, anchor: "start", stroke: "#246bce", strokeWidth: 2.5, clip: true }),
                 Plot.dot([guess], { x: "x", y: "y", fill: "#246bce", r: 5, clip: true }),
             ],
@@ -815,7 +1048,7 @@ def _(ObservablePlot, field, mo, particle, scan, walls):
             "misses": [{"x1": float(a), "y1": float(b), "x2": float(c), "y2": float(e)}
                        for a, b, (c, e) in zip(_ex, _ey, _q)],
             "ends": [{"x": float(a), "y": float(b)} for a, b in zip(_ex, _ey)],
-            "truth": _arrow(scan["truth"]),
+            "truth": [_arrow(scan["truth"])] if _show else [],
             "guess": _arrow(_pose),
         },
         width=480,
@@ -829,7 +1062,7 @@ def _(ObservablePlot, field, mo, particle, scan, walls):
             x: { domain: [0, 6], label: "particle x (m)" },
             y: { domain: [lo, hi], grid: true, label: "ln w of the particle" },
             marks: [
-                Plot.ruleX([truthx], { stroke: "#444444", strokeWidth: 1.5 }),
+                Plot.ruleX(truthx, { stroke: "#444444", strokeWidth: 1.5 }),
                 Plot.ruleX([here], { x: "x", stroke: "#246bce", strokeWidth: 2 }),
                 Plot.line(before, { x: "x", y: "lw", stroke: "#888888", strokeDasharray: "4,4", clip: true }),
                 Plot.line(rows, { x: "x", y: "lw", stroke: "#a23b78", strokeWidth: 2, clip: true }),
@@ -841,7 +1074,7 @@ def _(ObservablePlot, field, mo, particle, scan, walls):
             "rows": [{"x": float(a), "lw": float(b)} for a, b in zip(_xs, _lw)],
             "before": [{"x": float(a), "lw": float(b)} for a, b in zip(_xs, _lw0)],
             "here": {"x": float(_v["px"]), "lw": lw_particle},
-            "truthx": float(scan["truth"][0]),
+            "truthx": [float(scan["truth"][0])] if _show else [],
             "lo": _top - 60.0,
             "hi": _top + 3.0,
         },
@@ -851,38 +1084,59 @@ def _(ObservablePlot, field, mo, particle, scan, walls):
     mo.vstack(
         [
             particle,
+            show_truth,
             mo.hstack([map_plot, slice_plot], justify="start", gap=1),
             mo.md(
                 rf"""
-                Left: walls (black), the field $e^{{-d^2/2\sigma^2}}$ (magenta), the true pose (gray) and your particle (blue).
+                Left: walls (black), the field $e^{{-d^2/(2\sigma^2)}}$ (magenta) and your particle (blue).
                 Teal dots: the {scan['z'].size} end points of the measured scan, placed at your particle. Orange lines: the misses $d_k$.
-                Right: $\ln w$ (magenta) of particles along x, with your $y$ and heading.
-                Gray line: the true x. Blue line: your particle. The dashed gray line is the curve before your last drag.
+                Right: $\ln w$ (magenta) of particles along x, with your $y$ and heading. Blue line: your particle.
+                Tick the box to see the true pose and the true x in gray.
+                While you drag, a dashed gray line keeps the curve from before the drag.
                 """
             ),
         ],
         gap=0.6,
     )
-    return lw_particle, lw_truth, miss_sq, peak_half_width
+    return best_x, lw_particle, lw_truth, miss_sq, peak_half_width, switches, votes
 
 
 @app.cell(hide_code=True)
-def _(lw_particle, lw_truth, miss_sq, mo, particle, peak_half_width, scan):
+def _(best_x, lw_particle, lw_truth, miss_sq, mo, particle, peak_half_width, scan, switches, votes):
     _k = scan["z"].size
+    _one = particle.values["sg"] * math.sqrt(2.0 * math.log(2.0))
+    _switch = ""
+    if votes > 0:
+        _vote = (rf"At the best x, only {votes:.0f} beams have a miss that changes with x. "
+                 r"Their misses end on walls along $y$ or at wall ends. "
+                 r"If no beam switches to another wall or wall end inside the peak, they halve the weight "
+                 rf"at $\sigma\sqrt{{2 \ln 2 / {votes:.0f}}} = {_one / math.sqrt(votes):.3f}$ m.")
+        # The count holds across the peak only while no beam switches (switching_beams). Without a switch, sum_k d_k^2
+        # is one quadratic across the peak, and the two widths agree (to 1e-3 in test_beams_that_switch_walls_change_the_width).
+        _off = 100.0 * (peak_half_width * math.sqrt(votes) / _one - 1.0)
+        if switches > 0 and abs(_off) >= 1.0:
+            _who = "1 beam switches" if switches == 1 else f"{switches} beams switch"
+            _switch = (f"Here {_who} to another wall or wall end inside the peak. "
+                       f"So the slice is {abs(_off):.0f} % {'wider' if _off > 0 else 'narrower'} than the count predicts.")
+    else:
+        _vote = r"At the best x no miss changes with x, so no beam pins down x."
     mo.md(rf"""
-    **Analogy.** The scan is a stamp with {_k} ink dots. Press the stamp onto the map at the pose of the particle.
+    **Analogy.** The scan is a stamp with {_k} ink dots, pressed onto the map at the pose of the particle.
     The closer the dots land to the printed walls, the higher the score.
 
     **Do.** Predict first, then drag to check:
 
-    1. Where is the true pose? Drag $x$, $y$ and the heading until the teal dots sit on the walls.
+    1. Keep the box unticked, so the true pose stays hidden. Predict: must $x$ grow or shrink to put the left-wall dots
+       on that wall? Drag $x$, $y$ and the heading until the dots sit on the walls. Then tick the box to check.
     2. Halve $\sigma$. Predict the new $\ln w$ of your particle.
     3. Shift $x$ by 0.5 m. Which dots miss: the dots on the side walls, or the dots on the top and bottom walls?
 
     **Observe.** Your particle: $\sum_k d_k^2 = {miss_sq:.3f}\ \text{{m}}^2$, so $\ln w = {lw_particle:.2f}$.
     The true pose gets $\ln w = {lw_truth:.2f}$. Its weight is $e^{{{lw_truth - lw_particle:.1f}}}$ times the weight of your particle.
-    Along x the weight halves {peak_half_width:.3f} m from the best x, although $\sigma = {particle.values['sg']:.2f}$ m.
-    The {_k} beams vote together, so the peak gets narrower than $\sigma$.
+    One beam alone halves its weight {_one:.3f} m from its best x, at $\sigma\sqrt{{2 \ln 2}}$.
+    {_vote}
+    The slice halves its weight {peak_half_width:.3f} m from its best x at {best_x:.2f} m.
+    {_switch}
     """)
     return
 
@@ -910,6 +1164,9 @@ def _(mo):
             3. The beam stops in $[z, z + dz)$ if nobody stands before $z$ and somebody stands there: $\lambda e^{-\lambda z}\,dz$.
             4. The beam stops before the wall with the chance $\int_0^{z_{exp}} \lambda e^{-\lambda z}\,dz = 1 - e^{-\lambda z_{exp}}$.
             5. Condition on that event: divide by it. This gives $p_{short}(z) = \eta\,\lambda e^{-\lambda z}$ with $\eta = 1/(1 - e^{-\lambda z_{exp}})$.
+            6. The mean follows from integration by parts, $\int z\,\lambda e^{-\lambda z}\,dz = -z\,e^{-\lambda z} + \int e^{-\lambda z}\,dz$:
+               $\bar z_{short} = \eta \int_0^{z_{exp}} z\,\lambda e^{-\lambda z}\,dz = \dfrac{1}{\lambda} - \dfrac{z_{exp}\,e^{-\lambda z_{exp}}}{1 - e^{-\lambda z_{exp}}}$.
+               The wall cuts off the long readings, so the mean stays below $1/\lambda$, the mean of the uncut exponential.
 
             The test `test_random_people_give_p_short` places people at random and compares the stop points with this formula.
             The test `test_eta_short_and_the_mean_match_grid_integrals` checks $\eta$ and the mean on a fine grid.
@@ -920,22 +1177,34 @@ def _(mo):
             2. Given the cause, the reading has the density $p_c(z)$.
             3. Bayes rule gives the share of each cause: $P(c \mid z) = z_c\,p_c(z) / p(z)$.
 
-            These shares are the E-step of the EM fit of the weights, $\sigma_{hit}$ and $\lambda$.
-            Thrun, Burgard and Fox (2005) give this fit in Table 6.2.
+            These shares are the E-step of the standard EM fit of the weights, $\sigma_{hit}$ and $\lambda$.
             The function `fit_beam_model` in `fundamentals/mcl/sensor_models.py` runs this fit.
+            Thrun, Burgard and Fox (2005) fit the same parameters in Table 6.2.
+            Its E-step divides each $p_c(z)$ by $\sum_c p_c(z)$, so it leaves out the weights $z_c$.
             The test `test_causes_match_counted_causes` draws readings from the four causes and counts the causes near one $z$.
             """),
             "Derivation: the likelihood field": mo.md(r"""
             1. Beam $k$ has the reading $z_k$ and the angle $\alpha_k$ relative to the heading.
-               At the pose $(x, y, \theta)$ its end point is $(x + z_k \cos(\theta + \alpha_k),\ y + z_k \sin(\theta + \alpha_k))$.
-            2. Let $d_k$ be the distance from this end point to the nearest obstacle. The model treats $d_k$ as zero-mean Gaussian noise.
-            3. Independent beams multiply: $\prod_k e^{-d_k^2/2\sigma^2} = e^{-\sum_k d_k^2 / 2\sigma^2}$.
+               At the pose $\mathbf{x} = (x, y, \theta)$ its end point is $(x + z_k \cos(\theta + \alpha_k),\ y + z_k \sin(\theta + \alpha_k))$.
+            2. Let $d_k$ be the distance from this end point to the nearest wall. The model treats $d_k$ as zero-mean Gaussian noise.
+            3. Independent beams multiply: $\prod_k e^{-d_k^2/(2\sigma^2)} = e^{-\sum_k d_k^2 / (2\sigma^2)}$.
             4. The factor $(2\pi\sigma^2)^{-K/2}$ is the same for every particle. Normalizing the weights removes it, hence $\propto$.
+            5. Near a wall along $y$ at $x = c$, the miss is $d_k = |x + z_k \cos(\theta + \alpha_k) - c| = |x - c_k|$,
+               with $c_k = c - z_k \cos(\theta + \alpha_k)$.
+               Near the end of a wall, $d_k^2$ has the same form plus a constant. Near a wall along $x$, $d_k$ does not change with $x$.
+            6. So the $n$ beams whose miss changes with $x$ give $\ln w = -n\,(x - \bar c)^2 / (2\sigma^2) + \text{const}$, with $\bar c$ the mean of their $c_k$.
+               This holds while no beam switches to another wall or wall end.
+               Along $x$, $w$ is then a Gaussian with the spread $\sigma / \sqrt{n}$. It halves at $\sigma\sqrt{2 \ln 2 / n}$ from its peak.
+               The $n$ beams average their noise, as $n$ measurements of one number do.
+               A beam that switches inside the peak changes $n$ or its $c_k$ there. Then the width can differ.
 
             A real robot stores $d$ for every map cell once, so each beam costs one table lookup.
             Thrun's Table 6.3 also adds the floor $z_{rand}/r_{max}$ to each beam and skips max-range readings.
+            The test `test_the_log_weight_sums_the_squared_misses` checks $\ln w$ and the skip against a loop over the beams.
             The tests `test_nearest_wall_matches_dense_sampling`, `test_ray_casting_matches_sphere_tracing` and
             `test_the_field_ranks_the_true_pose_first` check the geometry.
+            The tests `test_beams_across_x_set_the_width_of_the_peak`, `test_beams_that_switch_walls_change_the_width` and
+            `test_the_slice_measures_a_peak_narrower_than_its_grid` check steps 5 and 6.
             """),
         }
     )
@@ -947,26 +1216,33 @@ def _(mo):
     _b = beam_defaults()
     _w = mixture_weights(_b["z_short"], _b["z_max"], _b["z_rand"])
     _args = (_b["z_exp"], _b["sigma_hit"], _b["lam"], _b["r_max"])
-    _zt = _b["z_exp"] - 1.0
-    _lp = float(log_beam_density(_zt, _w, *_args)[0])
-    _lg = float(log_beam_density(_zt, (1.0, 0.0, 0.0, 0.0), *_args)[0])
+    # The reading r_max: the point mass of the max part gives the factor z_max, the hit part adds almost nothing.
+    _lm = float(np.logaddexp(math.log(_w[2]), log_beam_parts(_b["r_max"], _w, *_args)[0, 0]))
+    # A pure Gaussian hit model at the same reading, cut to [0, r_max] as p_hit is.
+    _lg = float(log_beam_parts(_b["r_max"], (1.0, 0.0, 0.0, 0.0), *_args)[0, 0])
     mo.vstack(
         [
             mo.md(rf"""
             ## 4. Teach back
 
-            **Teach back.** Your particle expects the wall at $z_{{exp}} = {_b['z_exp']:.1f}$ m.
-            A person stands {_b['z_exp'] - _zt:.1f} m in front of the wall, and the laser reads $z = {_zt:.1f}$ m.
-            Which parts of the beam model keep this particle alive? Answer aloud before you open the answer.
+            **Teach back.** A glass door stands where the map predicts the wall, at $z_{{exp}} = {_b['z_exp']:.1f}$ m.
+            The laser passes through the glass and reads $r_{{max}} = {_b['r_max']:.1f}$ m.
+            What does the beam model give this beam? What does the likelihood field of section 3 do with it?
+            Answer aloud before you open the answer.
             """),
             mo.accordion({"Answer": mo.md(rf"""
-            The short part and the random floor. With the start weights of section 1, $\ln p({_zt:.1f}) = {_lp:.2f}$.
+            The beam model explains the reading with its max part.
+            The point mass gives the factor $z_{{max}} = {_w[2]:.2f}$, so $\ln p = {_lm:.2f}$.
             A pure Gaussian hit model with $\sigma_{{hit}} = {_b['sigma_hit']:.2f}$ m gives $\ln p = {_lg:.2f}$.
-            Without the two parts, this one person costs the particle {_lp - _lg:.1f} more nats: a factor of {math.exp(_lp - _lg):,.0f}.
+            This one beam would then cost the particle at the true pose a factor of $e^{{{_lm - _lg:.1f}}}$.
+            The likelihood field finds no end point for a max-range reading, so it skips the beam, as Table 6.3 does.
+            Every particle keeps its weight.
             """)}),
             mo.md(r"""
-            **Gap check.** If the answer did not come, reread section 1 and the derivation of the causes.
-            Then read Thrun, Burgard and Fox (2005), section 6.3, or deck `07-sensor-models`, pages 9 to 11 (private copy).
+            **Gap check.** If the answer did not come, reread sections 1 and 3 and the derivation of the likelihood field.
+            Then read Thrun, Burgard and Fox (2005), sections 6.3 and 6.4.
+            The deck `07-sensor-models` covers both models on pages 9 to 11 and 24 to 30.
+            Its private copy, not in git, is `third_party/_web/freiburg_ss23/files/slides/07-sensor-models.pdf`.
             """),
         ]
     )

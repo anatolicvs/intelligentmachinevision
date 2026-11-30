@@ -20,7 +20,7 @@
 #
 # Submit from the repository root:
 #   tools/submit.sh --export=ALL,ENGINE=vla_lab,EPOCHS=60 slurms/vla_train_groot.sh
-#   tools/submit.sh --constraint="$IMV_GPU_CONSTRAINT_80GB" --export=ALL,ENGINE=gr00t,PROJECT=$HOME/vla_projects/franka,DATASET=demos,MAX_STEPS=10000 slurms/vla_train_groot.sh
+#   tools/submit.sh --constraint="${IMV_GPU_CONSTRAINT_80GB:?set it in your site file}" --export=ALL,ENGINE=gr00t,PROJECT=$HOME/vla_projects/franka,DATASET=demos,MAX_STEPS=10000 slurms/vla_train_groot.sh
 #
 # ENGINE=gr00t needs a GPU with 44 GB or more. The second example selects the GPU class 80gb of your site file:
 # run "source tools/env.sh" in your shell first.
@@ -74,7 +74,7 @@ if [[ "$ENGINE" == "gr00t" ]]; then
     if (( VRAM_MB < 43000 )); then
         echo "[vla_train] ERROR: GR00T N1.7 fine-tuning requires >=44 GB VRAM (found ${VRAM_MB} MiB)." >&2
         echo "[vla_train] Submit to a GPU with 44 GB or more, for example the GPU class 80gb of your site file:" >&2
-        echo "[vla_train]   tools/submit.sh --constraint=\"\$IMV_GPU_CONSTRAINT_80GB\" --export=ALL,ENGINE=gr00t,... slurms/vla_train_groot.sh" >&2
+        echo "[vla_train]   tools/submit.sh --constraint=\"\${IMV_GPU_CONSTRAINT_80GB:?set it in your site file}\" --export=ALL,ENGINE=gr00t,... slurms/vla_train_groot.sh" >&2
         exit 2
     fi
     FREE_GB=$(df -BG --output=avail "$PROJECT" 2>/dev/null | tail -1 | tr -dc '0-9' || echo 0)

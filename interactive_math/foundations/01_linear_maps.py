@@ -40,7 +40,8 @@ def det2(a, b, c, d):
 def shoelace_area(polygon):
     """Signed area of a polygon whose corners (shape (n, 2)) come in order.
 
-    Shoelace formula: 1/2 sum_i (x_i y_{i+1} - x_{i+1} y_i). Positive for counter-clockwise corners.
+    Shoelace formula (O'Rourke, Computational Geometry in C, section 1.3):
+    1/2 sum_i (x_i y_{i+1} - x_{i+1} y_i). Positive for counter-clockwise corners.
     """
     p = np.asarray(polygon, dtype=float)
     x, y = p[:, 0], p[:, 1]
@@ -67,12 +68,23 @@ def eigenvalues_2x2(a, b, c, d):
 
 
 @app.function
+def eigenvector_angle(a, b, c, d, lam):
+    """Angle in degrees, in [0, 180), of the eigenvector line of [[a, b], [c, d]] for the real eigenvalue lam.
+
+    The first row of (A - lam I) v = 0 gives v = (b, lam - a). If that row is zero, the second row gives v = (lam - d, c).
+    """
+    v = (b, lam - a) if math.hypot(b, lam - a) > 1e-12 else (lam - d, c)
+    return math.degrees(math.atan2(v[1], v[0])) % 180.0
+
+
+@app.function
 def sym_eigen(a, b, d):
     """Eigenvalues lam1 >= lam2 and the eigenvector angle of the symmetric matrix [[a, b], [b, d]].
 
     lam = (a + d)/2 +- sqrt(((a - d)/2)^2 + b^2), always real.
-    The eigenvector of lam1 points along theta1 = atan2(2 b, a - d) / 2 (radians).
-    The eigenvector of lam2 is perpendicular to it. Returns (lam1, lam2, theta1).
+    If lam1 > lam2, the eigenvector of lam1 points along theta1 = atan2(2 b, a - d) / 2 (radians),
+    and the eigenvector of lam2 is perpendicular to it. If lam1 = lam2, then A = lam1 I: every direction
+    is an eigenvector, and theta1 = 0 is one choice. Returns (lam1, lam2, theta1).
     """
     mean, radius = 0.5 * (a + d), math.hypot(0.5 * (a - d), b)
     return mean + radius, mean - radius, 0.5 * math.atan2(2.0 * b, a - d)
@@ -83,19 +95,87 @@ def probe(a, b, d, phi_deg):
     """The test arrow v = (cos phi, sin phi) and its image A v for A = [[a, b], [b, d]].
 
     Returns (v, A v, turn, stretch). The turn is the angle from v to A v in degrees, in (-180, 180].
-    It is 0 or 180 exactly when v is an eigenvector. The stretch v . A v then equals the eigenvalue.
+    At an eigenvector the turn is 0 for lambda > 0 and 180 for lambda < 0.
+    For lambda = 0, A v = 0 and the turn is undefined: probe returns nan.
+    The stretch v . A v equals lambda at an eigenvector, also for lambda <= 0.
     """
     phi = math.radians(phi_deg)
     v = np.array([math.cos(phi), math.sin(phi)])
     av = mat(a, b, b, d) @ v
-    turn = math.degrees(math.atan2(v[0] * av[1] - v[1] * av[0], float(v @ av)))
-    return v, av, turn, float(v @ av)
+    stretch = float(v @ av)
+    if math.hypot(av[0], av[1]) <= 1e-12 * max(1.0, abs(a) + abs(b) + abs(d)):
+        return v, av, math.nan, stretch
+    turn = math.degrees(math.atan2(v[0] * av[1] - v[1] * av[0], stretch))
+    return v, av, (180.0 if turn <= -180.0 else turn), stretch
+
+
+@app.function
+def eigen_verdict(a, b, d, phi_deg, tol_deg=0.5):
+    """Does the test arrow at phi_deg lie on an eigenvector line of A = [[a, b], [b, d]]?
+
+    Returns (kind, k, lam, gap). kind "all": lam1 = lam2, so A = lam I and every direction is an eigenvector.
+    Else gap is the angle in degrees from v to the nearest eigenvector line k (1 or 2), whose eigenvalue is lam.
+    kind is "on" for gap <= tol_deg (half a step of phi on the slider) and "off" otherwise.
+    The verdict uses gap, not the turn of probe(): near the line of the smaller |lambda| the turn
+    changes |lambda1 / lambda2| times faster (turn_rates), and for lambda = 0 the turn is undefined.
+    """
+    lam1, lam2, theta1 = sym_eigen(a, b, d)
+    if lam1 - lam2 <= 1e-9:
+        return "all", 0, lam1, 0.0
+    t1 = math.degrees(theta1)
+    gap1 = abs(math.remainder(phi_deg - t1, 180.0))
+    gap2 = abs(math.remainder(phi_deg - t1 - 90.0, 180.0))
+    k, lam, gap = (1, lam1, gap1) if gap1 <= gap2 else (2, lam2, gap2)
+    return ("on" if gap <= tol_deg else "off"), k, lam, gap
+
+
+@app.function
+def turn_rates(a, b, d):
+    """How fast the turn from v to A v changes with phi at the two eigenvector lines of A = [[a, b], [b, d]].
+
+    Put v at the small angle e from the line of lam_k, with the unit eigenvectors q_k and q_j.
+    Then A v = lam_k cos(e) q_k + lam_j sin(e) q_j, so the turn is about (lam_j / lam_k - 1) e.
+    Returns (rate at line 1, rate at line 2) in degrees per degree. A rate is inf where its eigenvalue is 0.
+    """
+    lam1, lam2, _ = sym_eigen(a, b, d)
+    rate1 = lam2 / lam1 - 1.0 if abs(lam1) > 1e-12 else math.inf
+    rate2 = lam1 / lam2 - 1.0 if abs(lam2) > 1e-12 else math.inf
+    return rate1, rate2
+
+
+@app.function
+def covariance_kind(lam1, lam2, tol=1e-9):
+    """Which point set has a covariance matrix with the eigenvalues lam1 >= lam2?
+
+    The eigenvalue of the unit eigenvector u is u^T C u, the mean square of the spread along u. So it is never negative.
+    Returns "spread" (both > 0: points spread in two directions), "line" (lam2 = 0 < lam1: points on one
+    straight line, a perfect wall), "point" (both 0: all points at one spot) or "none" (lam2 < 0: no covariance matrix).
+    """
+    if lam2 < -tol:
+        return "none"
+    if lam1 <= tol:
+        return "point"
+    return "line" if lam2 <= tol else "spread"
 
 
 @app.function
 def from_svd(theta_u_deg, s1, s2, theta_v_deg):
     """A = U Sigma V^T with U = R(theta_u), Sigma = diag(s1, s2) and V = R(theta_v), angles in degrees."""
     return rot(math.radians(theta_u_deg)) @ np.diag([s1, s2]) @ rot(math.radians(theta_v_deg)).T
+
+
+@app.function
+def svd_symmetry(theta_u_deg, theta_v_deg):
+    """Is A = R(theta_u) diag(s1, s2) R(theta_v)^T symmetric? Valid for any s1 + s2 > 0.
+
+    Put delta = theta_u - theta_v. A^T = A requires sin(delta) (s1 + s2) = 0, so delta is a multiple of 180 degrees.
+    Returns "same" for delta = 0 (U = V, so A v1 = s1 v1 and A v2 = s2 v2), "flipped" for delta = 180
+    (U = -V, so A v1 = -s1 v1 and A v2 = -s2 v2), and None if A is not symmetric.
+    """
+    delta = math.remainder(theta_u_deg - theta_v_deg, 360.0)
+    if abs(delta) < 1e-9:
+        return "same"
+    return "flipped" if abs(abs(delta) - 180.0) < 1e-9 else None
 
 
 @app.function
@@ -109,16 +189,16 @@ def svd_stages(theta_u_deg, s1, s2, theta_v_deg, points):
 
 @app.function
 def singular_values_2x2(A):
-    """sigma1 >= sigma2 >= 0 of a 2x2 matrix in closed form.
+    """sigma1 >= sigma2 >= 0 of a 2x2 matrix [[a, b], [c, d]] in closed form.
 
     sigma1^2 + sigma2^2 = S, the sum of the squared entries, and sigma1 sigma2 = |det A|.
-    So sigma1^2 = (S + sqrt(S^2 - 4 det^2)) / 2, and sigma2 = |det A| / sigma1 (no cancellation).
+    So sigma1^2 = (S + sqrt(S^2 - 4 det^2)) / 2. Near sigma1 = sigma2 this root subtracts two close numbers.
+    The factors S - 2 det = (a - d)^2 + (b + c)^2 and S + 2 det = (a + d)^2 + (b - c)^2 avoid that:
+    sigma1 = (|(a + d, b - c)| + |(a - d, b + c)|) / 2. Then sigma2 = |det A| / sigma1.
     """
-    A = np.asarray(A, dtype=float)
-    s = float(np.sum(A * A))
-    det = det2(*A.ravel())
-    s1 = math.sqrt(0.5 * (s + math.sqrt(max(s * s - 4.0 * det * det, 0.0))))
-    return s1, (abs(det) / s1 if s1 > 0.0 else 0.0)
+    a, b, c, d = np.asarray(A, dtype=float).ravel()
+    s1 = 0.5 * (math.hypot(a + d, b - c) + math.hypot(a - d, b + c))
+    return s1, (abs(det2(a, b, c, d)) / s1 if s1 > 0.0 else 0.0)
 
 
 @app.function
@@ -177,13 +257,15 @@ def recall_cards():
         ("What do the two columns of a 2x2 matrix A tell you?",
          "Where the unit vectors land: column 1 is A(1, 0), column 2 is A(0, 1). A x mixes the columns with weights x1, x2."),
         ("What does det A = ad - bc measure, and what does its sign mean?",
-         "The factor by which A scales every area. A negative sign means A mirrors the plane. det A = 0 means A squashes it flat."),
+         "|det A| is the factor by which A scales every area. A negative sign means A mirrors the plane. "
+         "det A = 0 means A squashes it flat."),
         ("How do you find the eigenvalues of a 2x2 matrix, and what are their sum and product?",
          "Solve det(A - lambda I) = lambda^2 - (a + d) lambda + (ad - bc) = 0. The sum is the trace a + d, the product is det A."),
         ("Why does a rotation by 90 degrees have no real eigenvector?",
          "It turns every direction by 90 degrees, so no line stays put. lambda^2 + 1 = 0 has no real root."),
         ("What does A = U Sigma V^T do to the unit circle?",
-         "V^T turns it, and Sigma stretches it along the axes. U turns the ellipse. Its half-axes are sigma1 and sigma2."),
+         "V^T turns it, and Sigma stretches it along the axes. U turns the ellipse. Its half-axes are sigma1 and sigma2. "
+         "A mirror map (det A < 0) also flips once, in U or in V."),
         ("Which part of the SVD does ICP keep, and what does the determinant guard do?",
          "ICP keeps R = U V^T, the rotation closest to W, the matrix of the point pairs. If det(U V^T) = -1, R mirrors. "
          "Then ICP flips the last singular direction."),
@@ -266,16 +348,134 @@ def test_eigen_closed_form_matches_a_brute_force_scan():
 
 
 @app.function
+def test_probe_turn_and_stretch_match_the_complex_ratio():
+    # Independent route: as complex numbers, (A v) / v = (v . A v) + i (v x A v) for |v| = 1.
+    # numpy.angle gives its argument. This checks the sign and the wrap of the turn and the sign of the stretch.
+    rng = np.random.default_rng(6)
+    low, high = [-1.5, -1.5, -1.5, 0.0], [2.5, 1.5, 2.5, 180.0]
+    for a, b, d, phi in rng.uniform(low, high, size=(2000, 4)):
+        _, av, turn, stretch = probe(a, b, d, phi)
+        ratio = complex(*av) / complex(math.cos(math.radians(phi)), math.sin(math.radians(phi)))
+        assert -180.0 < turn <= 180.0
+        assert abs(math.remainder(turn - math.degrees(np.angle(ratio)), 360.0)) < 1e-9
+        assert abs(stretch - ratio.real) < 1e-12
+
+
+@app.function
+def test_probe_and_verdict_at_zero_and_negative_eigenvalues():
+    # lambda = 0 at these slider settings: A v = 0 = 0 v. The turn is undefined, but v is an eigenvector.
+    for a, b, d, phi in [(1.0, 1.0, 1.0, 135), (2.5, 0.0, 0.0, 90), (1.0, -1.0, 1.0, 45), (0.0, 0.0, 1.0, 180)]:
+        _, av, turn, stretch = probe(a, b, d, phi)
+        kind, _, lam, gap = eigen_verdict(a, b, d, phi)
+        assert np.linalg.norm(av) < 1e-12 and math.isnan(turn) and abs(stretch) < 1e-12
+        assert kind == "on" and abs(lam) < 1e-12 and gap < 1e-9
+    # lambda < 0: A = -1.5 [[1, 1], [1, 1]] sends v at 45 degrees to -3 v. The turn is 180, the stretch is -3.
+    v, av, turn, stretch = probe(-1.5, -1.5, -1.5, 45)
+    assert np.allclose(av, -3.0 * v, atol=1e-12) and -180.0 < turn <= 180.0 and abs(turn - 180.0) < 1e-9
+    assert abs(stretch + 3.0) < 1e-12 and eigen_verdict(-1.5, -1.5, -1.5, 45)[:2] == ("on", 2)
+    # Section 2, Do task 3: a = 2.5, b = 1.5, d = 0.5. At phi = 118 the verdict finds the negative lambda2.
+    kind, k, lam, _ = eigen_verdict(2.5, 1.5, 0.5, 118)
+    assert (kind, k) == ("on", 2) and lam < 0.0
+    assert abs(lam - np.linalg.eigvalsh(mat(2.5, 1.5, 1.5, 0.5))[0]) < 1e-12
+
+
+@app.function
+def test_eigen_verdict_matches_the_residual():
+    # Independent route: LAPACK (eigvalsh) gives lambda1 >= lambda2. At the angle g from the line of lambda_k,
+    # |A v - lambda_k v| = |lambda1 - lambda2| |sin g|. So "on" must hold exactly when the smaller of the two
+    # scaled residuals is below sin(0.5 degrees). Every integer phi is tried, as on the slider.
+    limit = math.sin(math.radians(0.5))
+    phis = np.arange(181)
+    v = np.stack([np.cos(np.radians(phis)), np.sin(np.radians(phis))], axis=1)
+    diagonal = [-1.5, -0.5, 0.0, 0.5, 1.0, 2.5]
+    for a in diagonal:
+        for b in [-1.5, -1.0, -0.3, 0.0, 1.0, 1.5]:
+            for d in diagonal:
+                A = mat(a, b, b, d)
+                low, high = np.linalg.eigvalsh(A)
+                av = apply_map(A, v)
+                verdicts = [eigen_verdict(a, b, d, phi) for phi in phis]
+                if high - low < 1e-9:
+                    assert all(kind == "all" for kind, _, _, _ in verdicts) and np.allclose(av, high * v, atol=1e-12)
+                    continue
+                res = np.stack([np.linalg.norm(av - ref * v, axis=1) for ref in (high, low)], axis=1) / (high - low)
+                found = set()
+                for (kind, k, lam, _), (r1, r2) in zip(verdicts, res):
+                    assert abs(lam - (high, low)[k - 1]) < 1e-12
+                    if abs(r1 - r2) > 1e-9:
+                        assert k == (1 if r1 < r2 else 2)
+                    if abs(min(r1, r2) - limit) > 1e-9:
+                        assert (kind == "on") == (min(r1, r2) < limit)
+                    if kind == "on":
+                        found.add(k)
+                assert found == {1, 2}                            # the slider reaches both lines
+
+
+@app.function
+def test_turn_rates_match_a_finite_difference():
+    # Central difference of the turn of probe() across each eigenvector line, with a step of 0.001 degrees.
+    h = 1e-3
+    for a, b, d in [(2.5, 1.0, 1.0), (2.5, 1.5, 0.5), (-1.0, 0.3, 2.0), (0.5, 1.2, -0.5), (-1.5, 0.4, -0.2)]:
+        _, _, theta1 = sym_eigen(a, b, d)
+        for t, rate in zip([math.degrees(theta1), math.degrees(theta1) + 90.0], turn_rates(a, b, d)):
+            up, down = probe(a, b, d, t + h)[2], probe(a, b, d, t - h)[2]
+            slope = math.remainder(up - down, 360.0) / (2.0 * h)
+            assert abs(slope - rate) < 1e-4 * max(1.0, abs(rate))
+    rate1, rate2 = turn_rates(2.5, 1.0, 1.0)                    # the defaults: lambda1 / lambda2 = 3 / 0.5
+    assert abs(abs(rate2 / rate1) - 6.0) < 1e-12
+
+
+@app.function
+def test_covariance_kind_of_point_sets():
+    # Independent route: numpy.cov of real point sets.
+    rng = np.random.default_rng(7)
+    t = rng.normal(size=500)
+    for points, kind in [(np.stack([t, 0.5 * t], axis=1), "line"),              # a perfectly straight wall
+                         (rng.normal(size=(500, 2)) * [2.0, 0.3], "spread"),      # a noisy wall
+                         (np.ones((500, 2)), "point")]:                            # all points at one spot
+        low, high = np.linalg.eigvalsh(np.cov(points.T))
+        assert covariance_kind(high, low) == kind
+    # The smallest eigenvalue is a mean square of the spread along its eigenvector, so it is never negative.
+    for _ in range(100):
+        points = rng.normal(size=(20, 2)) @ rng.normal(size=(2, 2))
+        w, u = np.linalg.eigh(np.cov(points.T))
+        along = (points - points.mean(axis=0)) @ u[:, 0]
+        assert abs(w[0] - along @ along / (len(points) - 1)) < 1e-9 and w[0] > -1e-12
+    # Settings of section 2, with the slider limits.
+    for (a, b, d), kind in [((2.5, 1.0, 1.0), "spread"), ((2.5, 1.5, 2.5), "spread"), ((1.0, 1.0, 1.0), "line"),
+                            ((2.5, 0.0, 0.0), "line"), ((0.0, 0.0, 0.5), "line"), ((0.0, 0.0, 0.0), "point"),
+                            ((2.5, 1.5, 0.5), "none"), ((-1.5, -1.5, -1.5), "none"), ((-1.5, 0.0, -0.5), "none")]:
+        lam1, lam2, _ = sym_eigen(a, b, d)
+        assert covariance_kind(lam1, lam2) == kind
+
+
+@app.function
 def test_eigenvalues_match_numpy():
-    # numpy calls LAPACK, an independent algorithm. Sum = trace and product = determinant.
+    # numpy calls LAPACK, an independent algorithm. Its eigenvalues have the sum tr A and the product det A.
+    # atol 1e-8: near a double root, the closed form and LAPACK both lose about half of the digits.
     rng = np.random.default_rng(4)
     for a, b, c, d in rng.uniform(-2.0, 2.0, size=(200, 4)):
         lam = np.sort_complex(np.array(eigenvalues_2x2(a, b, c, d)))
         ref = np.sort_complex(np.linalg.eigvals(mat(a, b, c, d)).astype(complex))
         assert np.allclose(lam, ref, atol=1e-8)
-        assert abs(lam.sum() - (a + d)) < 1e-9 and abs(lam.prod() - det2(a, b, c, d)) < 1e-9
+        assert abs(ref.sum() - (a + d)) < 1e-9 and abs(ref.prod() - det2(a, b, c, d)) < 1e-9
         lam1, lam2, _ = sym_eigen(a, b, d)
         assert np.allclose([lam2, lam1], np.linalg.eigvalsh(mat(a, b, b, d)), atol=1e-12)
+
+
+@app.function
+def test_eigenvector_angle_solves_a_v_equals_lambda_v():
+    rng = np.random.default_rng(8)
+    cases = [(1.5, 0.5, 0.0, 1.0), (2.0, 0.0, 0.0, -1.0), (0.0, 1.0, -2.0, -3.0), (2.0, 1.0, 1.0, 2.0)]
+    cases += [tuple(m) for m in rng.uniform(-2.0, 2.0, size=(200, 4))]
+    for a, b, c, d in cases:
+        lam1, lam2 = eigenvalues_2x2(a, b, c, d)
+        if abs(lam1.imag) > 0.0 or abs(lam1 - lam2) < 0.1:       # a complex pair, or almost one double root
+            continue
+        for lam in (lam1.real, lam2.real):
+            t = math.radians(eigenvector_angle(a, b, c, d, lam))
+            v = np.array([math.cos(t), math.sin(t)])
+            assert np.linalg.norm(mat(a, b, c, d) @ v - lam * v) < 1e-9
 
 
 @app.function
@@ -301,6 +501,13 @@ def test_power_iteration_finds_the_top_eigenvector():
         v /= np.linalg.norm(v)
     assert abs(abs(v @ np.array([math.cos(theta1), math.sin(theta1)])) - 1.0) < 1e-12
     assert abs(v @ mat(a, b, b, d) @ v - lam1) < 1e-12
+    # lambda = +1 and -1: no |lambda| is the largest, so the direction jumps between two lines forever.
+    A = mat(0.0, 1.0, 1.0, 0.0)
+    v = np.array([0.6, 0.8])
+    for _ in range(200):
+        v = A @ v / np.linalg.norm(A @ v)
+    w = A @ v / np.linalg.norm(A @ v)
+    assert abs(abs(v @ w) - 1.0) > 0.01 and np.allclose(A @ w / np.linalg.norm(A @ w), v, atol=1e-12)
 
 
 @app.function
@@ -316,9 +523,16 @@ def test_singular_values_are_the_longest_and_shortest_stretch():
 
 @app.function
 def test_closed_form_singular_values_match_numpy():
+    # LAPACK is the reference. The factored form subtracts no two close numbers, so it keeps all digits
+    # also at sigma1 = sigma2. There the root of derivation 3, step 3, loses about half of the digits.
     rng = np.random.default_rng(5)
     for A in rng.uniform(-2.0, 2.0, size=(200, 2, 2)):
-        assert np.allclose(singular_values_2x2(A), np.linalg.svd(A, compute_uv=False), atol=1e-9)
+        assert np.allclose(singular_values_2x2(A), np.linalg.svd(A, compute_uv=False), atol=1e-12)
+    for tu in range(-180, 181, 5):
+        for tv in range(-180, 181, 35):
+            for s in (0.5, 1.0, 2.0):
+                assert np.allclose(singular_values_2x2(from_svd(tu, s, s, tv)), [s, s], atol=1e-12)
+    assert np.allclose(singular_values_2x2(from_svd(-175, 1.0, 1.0, 115)), [1.0, 1.0], atol=1e-13)
 
 
 @app.function
@@ -358,11 +572,35 @@ def test_three_moves_give_the_map():
 
 
 @app.function
+def test_svd_symmetry_matches_the_entries():
+    # Independent route: the entries A12 and A21 of the built matrix, and A x = lambda x for the columns of V.
+    for tu in range(-180, 181, 15):
+        for tv in range(-180, 181, 15):
+            for s1, s2 in [(2.0, 0.5), (1.0, 1.0), (3.0, 0.1)]:
+                A = from_svd(tu, s1, s2, tv)
+                kind = svd_symmetry(tu, tv)
+                assert (kind is not None) == (abs(A[0, 1] - A[1, 0]) < 1e-9)
+                sign = {"same": 1.0, "flipped": -1.0}.get(kind)
+                if sign is not None:
+                    v1 = np.array([math.cos(math.radians(tv)), math.sin(math.radians(tv))])
+                    v2 = np.array([-v1[1], v1[0]])
+                    assert np.allclose(A @ v1, sign * s1 * v1, atol=1e-12)
+                    assert np.allclose(A @ v2, sign * s2 * v2, atol=1e-12)
+
+
+@app.function
 def test_teach_back_numbers():
     lam1, lam2, theta1 = sym_eigen(3.0, 1.0, 3.0)
     assert det2(3.0, 1.0, 1.0, 3.0) == 8.0
     assert abs(lam1 - 4.0) < 1e-12 and abs(lam2 - 2.0) < 1e-12 and abs(math.degrees(theta1) - 45.0) < 1e-12
     assert np.allclose(singular_values_2x2(mat(3.0, 1.0, 1.0, 3.0)), [4.0, 2.0], atol=1e-12)
+    # The shear B of section 1: eigenvalues 1.5 and 1 on lines at 0 and 135 degrees, which are not perpendicular.
+    B = (1.5, 0.5, 0.0, 1.0)
+    assert np.allclose(sorted(lam.real for lam in eigenvalues_2x2(*B)), [1.0, 1.5], atol=1e-12)
+    assert abs(eigenvector_angle(*B, 1.5)) < 1e-12 and abs(eigenvector_angle(*B, 1.0) - 135.0) < 1e-12
+    s1, s2 = singular_values_2x2(mat(*B))
+    assert np.allclose([s1, s2], np.linalg.svd(mat(*B), compute_uv=False), atol=1e-12)
+    assert (f"{s1:.2f}", f"{s2:.2f}") == ("1.63", "0.92") and abs(s1 * s2 - det2(*B)) < 1e-12
 
 
 @app.cell
@@ -389,9 +627,11 @@ def _(mo):
     | Where this idea lives in the repository | File |
     |---|---|
     | Rotation matrices move scan points between frames, Freiburg sheet 01 | [`mobile_robotics/sheet01_transforms/`](../../mobile_robotics/sheet01_transforms/README.md) |
-    | `se2` builds $R(\theta)$, and `invert` uses $R^\top$ as its inverse | [`sheet01_transforms/solution.py`](../../mobile_robotics/sheet01_transforms/solution.py) |
-    | ICP lesson, Freiburg sheet 10 | [`mobile_robotics/sheet10_icp/`](../../mobile_robotics/sheet10_icp/) |
-    | `rigid_transform_svd`: $R = U V^\top$ with the determinant guard | [`sheet10_icp/solution.py`](../../mobile_robotics/sheet10_icp/solution.py) |
+    | Your own `se2` builds $R(\theta)$, and your `invert` uses $R^\top$; `run.py --target exercise` runs them | [`sheet01_transforms/exercise.py`](../../mobile_robotics/sheet01_transforms/exercise.py), [`run.py`](../../mobile_robotics/sheet01_transforms/run.py) |
+    | The reference solution of sheet 01, to read after your attempt | [`sheet01_transforms/solution.py`](../../mobile_robotics/sheet01_transforms/solution.py) |
+    | ICP lesson, Freiburg sheet 10 | [`mobile_robotics/sheet10_icp/`](../../mobile_robotics/sheet10_icp/README.md) |
+    | Your own `rigid_transform_svd`: $R = U V^\top$ with the determinant guard | [`sheet10_icp/exercise.py`](../../mobile_robotics/sheet10_icp/exercise.py), [`run.py`](../../mobile_robotics/sheet10_icp/run.py) |
+    | Our `rigid_transform_svd`, to read after your attempt | [`sheet10_icp/solution.py`](../../mobile_robotics/sheet10_icp/solution.py) |
     | `estimate_normals`: the wall normal is the eigenvector of the smallest eigenvalue | [`sheet10_icp/helpers.py`](../../mobile_robotics/sheet10_icp/helpers.py) |
 
     Notation: $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ maps the point $x = (x_1, x_2)$ to $y = (y_1, y_2)$.
@@ -423,11 +663,8 @@ def _(MODEL, TangleLatex, mo):
     entries = mo.ui.anywidget(
         TangleLatex(
             latex=(
-                r"\begin{aligned}"
-                r"y = A\,x, \qquad A &= \begin{pmatrix} \note{na}{\tangle{a}} & \note{nb}{\tangle{b}} \\"
-                r" \tangle{c} & \tangle{d} \end{pmatrix} \\[6pt]"
-                r"\det A &= \tangle{a} \cdot \note{nd}{\tangle{d}} - \tangle{b} \cdot \note{nc}{\tangle{c}}"
-                r"\end{aligned}"
+                r"y = A\,x, \qquad A = \begin{pmatrix} \note{na}{\tangle{a}} & \note{nb}{\tangle{b}} \\"
+                r" \note{nc}{\tangle{c}} & \note{nd}{\tangle{d}} \end{pmatrix}, \qquad \det A = a\,d - b\,c"
             ),
             parameters={
                 "a": {"value": 1.5, **_entry},
@@ -509,8 +746,10 @@ def _(ObservablePlot, entries, mo):
         _flip = "The F reads normally, so $A$ keeps the orientation."
     elif det_a < -1e-9:
         _flip = "The F reads mirrored, so $A$ flips the orientation."
-    else:
+    elif np.abs(map_a).max() > 1e-9:
         _flip = "The F collapses onto a line, so $A$ squashes the plane flat."
+    else:
+        _flip = "The F collapses onto the origin, so $A = 0$ squashes the whole plane to one point."
     mo.vstack(
         [
             entries,
@@ -523,10 +762,10 @@ def _(ObservablePlot, entries, mo):
 
                         The unit square has area ${shoelace_area(unit_square()):.0f}$. Its purple image has area $|\det A| = {abs(det_a):.2f}$.
                         The shoelace formula on the four purple corners gives the signed area ${num(signed_area)}$.
-                        {_flip}
+                        O'Rourke's *Computational Geometry in C*, section 1.3, derives this formula. {_flip}
 
                         Purple: the columns of $A$, the image square and the moved grid. Black: the F after the map.
-                        Light gray: the square and the F before the map. Dashed gray: the image square before your last drag.
+                        Light gray: the square and the F before the map. Dashed gray, while you drag: the image square from before the drag.
                         """
                     ),
                 ],
@@ -545,19 +784,19 @@ def _(det_a, map_a, mo):
     _corner = apply_map(map_a, [[1.0, 1.0]])[0]
     _sum = map_a[:, 0] + map_a[:, 1]
     mo.md(rf"""
-    **Analogy.** Draw a grid on a sheet of rubber and pin the sheet at the origin.
-    Move the points $(1, 0)$ and $(0, 1)$ to new places. The whole grid follows them.
-    Straight lines stay straight, and parallel lines stay parallel.
+    **Analogy.** Pin an evenly stretchy rubber grid at the origin, and move the points $(1, 0)$ and $(0, 1)$.
+    Every square of the grid becomes the same parallelogram, and a negative $\det A$ turns the grid over.
 
     **Do.** Predict first, then drag to check:
 
-    1. Set $b = 0$ and $c = 0$. What area does the square get?
+    1. Set $c = 0$ and drag $b$. The square leans over. Does its area change?
     2. Make the second column twice the first: $a = 1$, $c = 0.5$, $b = 2$, $d = 1$. What area remains?
     3. With $b = c = 0$, drag $a$ below zero. What happens to the letter F?
 
-    **Observe.** Now $\det A = {num(det_a)}$. The corner $(1, 1)$ lands at $({_corner[0]:.2f}, {_corner[1]:.2f})$.
-    That point is the sum of the two columns, $({_sum[0]:.2f}, {_sum[1]:.2f})$, because $A$ keeps sums and multiples.
-    The area factor $|\det A| = {abs(det_a):.2f}$ holds for every shape, not only for the square.
+    **Observe.** Now $\det A = {num(det_a)}$. The corner $(1, 1)$ lands at $({num(_corner[0])}, {num(_corner[1])})$.
+    That point is the sum of the two columns, $({num(_sum[0])}, {num(_sum[1])})$, because $A$ keeps sums and multiples.
+    Any shape is a set of tiny grid squares, and $A$ scales each of them by $|\det A| = {abs(det_a):.2f}$.
+    So this area factor holds for every shape, not only for the square.
     """)
     return
 
@@ -567,12 +806,15 @@ def _(mo):
     mo.md(r"""
     ## 2. Directions that only stretch: $A\,v = \lambda\,v$
 
-    Most directions turn when $A$ acts on them. A few special directions only stretch: $A\,v = \lambda\,v$.
+    A matrix turns most directions. A few special directions only stretch: $A\,v = \lambda\,v$.
     Such a $v$ is an eigenvector, and its stretch factor $\lambda$ is the eigenvalue.
     A negative $\lambda$ flips the arrow but keeps it on its line.
-    Here $A$ is symmetric, $c = b$, as every covariance matrix is. Then the two eigenvectors are perpendicular.
-    The sheet 10 helper `estimate_normals` uses this idea on the spread of wall points.
-    The eigenvector of the smaller eigenvalue is the wall normal. Strang covers eigenvalues in sections 6.1 and 6.4.
+    Here $A$ is symmetric, $c = b$, like every covariance matrix.
+    If $\lambda_1 \neq \lambda_2$, its two eigenvectors are perpendicular. For $A = \lambda I$, every direction is an eigenvector.
+    For wall points, $a$ and $d$ are the spreads along $x$ and $y$. The entry $b$ says how $x$ and $y$ change together.
+    The points spread far along the wall and little across it.
+    So the eigenvector of the smaller eigenvalue is the wall normal, as in the sheet 10 helper `estimate_normals`.
+    Strang covers eigenvalues in sections 6.1 and 6.4.
 
     Drag $\varphi$ to turn the test arrow $v$. Watch the angle between $v$ and $A\,v$.
     """)
@@ -593,12 +835,13 @@ def _(MODEL, STATE, TangleLatex, mo):
                 "a": {"value": 2.5, **_diag},
                 "b": {"value": 1.0, "min_value": -1.5, "max_value": 1.5, "step": 0.1, "digits": 1, "color": MODEL},
                 "d": {"value": 1.0, **_diag},
-                "phi": {"value": 0, "min_value": 0, "max_value": 180, "step": 1, "digits": 0, "color": STATE},
+                "phi": {"value": 0, "min_value": 0, "max_value": 180, "step": 1, "digits": 0, "color": STATE,
+                        "pixels_per_step": 3},
             },
             notes={
-                "na": {"text": "stretch along $x$ when $b = 0$", "side": "top"},
-                "nb": {"text": "tilts the two eigenvectors", "side": "top"},
-                "nd": {"text": "stretch along $y$ when $b = 0$", "side": "bottom"},
+                "na": {"text": "change of $(A v)_1$ per unit $v_1$", "side": "top"},
+                "nb": {"text": "change of $(A v)_1$ per unit $v_2$", "side": "top"},
+                "nd": {"text": "change of $(A v)_2$ per unit $v_2$", "side": "bottom"},
                 "nphi": {"text": "direction of the test arrow $v$", "side": "bottom"},
             },
             theme="light",
@@ -612,11 +855,12 @@ def _(ObservablePlot, mo, stretch):
     _s, _s0 = stretch.values, stretch.committed_values
     eig = sym_eigen(_s["a"], _s["b"], _s["d"])
     _vec, _image, _turn, _rq = probe(_s["a"], _s["b"], _s["d"], _s["phi"])
+    _kind, _k, _lam, _gap = eigen_verdict(_s["a"], _s["b"], _s["d"], _s["phi"])
     _lines, _dots = [], []
-    for _j, (_lam, _theta) in enumerate([(eig[0], eig[2]), (eig[1], eig[2] + 0.5 * math.pi)]):
+    for _j, (_l, _theta) in enumerate([(eig[0], eig[2]), (eig[1], eig[2] + 0.5 * math.pi)]):
         _dir = np.array([math.cos(_theta), math.sin(_theta)])
         _lines += rows([-6.0 * _dir, 6.0 * _dir], id=f"e{_j}")
-        _dots += rows([_lam * _dir], label="λ₁" if _j == 0 else "λ₂")
+        _dots += rows([_l * _dir], label="λ₁" if _j == 0 else "λ₂")
     _t1 = math.degrees(eig[2]) % 180.0
     _t2 = (_t1 + 90.0) % 180.0
     _plot = ObservablePlot(
@@ -653,12 +897,29 @@ def _(ObservablePlot, mo, stretch):
         width=430,
         height=430,
     )
-    if abs(_turn) < 0.5:
-        _status = rf"So $v$ is almost an eigenvector: $A\,v \approx {num(_rq)}\,v$."
-    elif abs(_turn) > 179.5:
-        _status = rf"So $v$ is almost an eigenvector with a negative eigenvalue: $A\,v \approx {num(_rq)}\,v$."
+    if math.isnan(_turn):
+        _angle = r"$A\,v = 0$, so the angle from $v$ to $A\,v$ is undefined."
+    elif _kind == "on" and abs(_lam) <= 1e-9:
+        _angle = r"$A\,v$ is almost $0$, so the angle from $v$ to $A\,v$ carries no meaning."
     else:
-        _status = "So $A$ turns $v$, and this $v$ is no eigenvector."
+        _angle = rf"The angle from $v$ to $A\,v$ is ${num(_turn, 1)}^\circ$."
+    if _kind == "all":
+        _status = rf"Here $A = {num(_lam)}\,I$, so every direction is an eigenvector with $\lambda = {num(_lam)}$."
+        _eigen_lines = (rf"$\lambda_1 = \lambda_2 = {num(eig[0])}$, so any two perpendicular lines are eigenvector lines. "
+                        r"The pink lines show one such pair.")
+    else:
+        _near = rf"Eigenvector line {_k} is ${num(_gap, 1)}^\circ$ from $v$."
+        _almost = "" if _gap < 1e-6 else "almost "
+        if _kind == "off":
+            _status = _near + r" So $A$ turns $v$, and this $v$ is no eigenvector."
+        elif _lam > 1e-9:
+            _status = _near + rf" So $v$ is {_almost}an eigenvector: $A\,v \approx {num(_lam)}\,v$."
+        elif _lam < -1e-9:
+            _status = _near + rf" So $v$ is {_almost}an eigenvector, and $A\,v \approx {num(_lam)}\,v$ points backwards."
+        else:
+            _status = _near + rf" So $v$ is {_almost}an eigenvector with $\lambda = 0$: $A$ squashes this line to the origin."
+        _eigen_lines = (rf"Eigenvector line 1 points along ${num(_t1, 1)}^\circ$, with $\lambda_1 = {num(eig[0])}$. "
+                        rf"Eigenvector line 2 points along ${num(_t2, 1)}^\circ$, with $\lambda_2 = {num(eig[1])}$.")
     mo.vstack(
         [
             stretch,
@@ -667,15 +928,14 @@ def _(ObservablePlot, mo, stretch):
                     _plot,
                     mo.md(
                         rf"""
-                        $v = ({num(_vec[0])}, {num(_vec[1])})$ and $A\,v = ({num(_image[0])}, {num(_image[1])})$.
-                        The angle from $v$ to $A\,v$ is ${_turn:.1f}^\circ$. {_status}
+                        $v = ({num(_vec[0])}, {num(_vec[1])})$ and $A\,v = ({num(_image[0])}, {num(_image[1])})$. {_angle}
+                        {_status}
 
-                        Eigenvector 1 points along ${_t1:.1f}^\circ$, with $\lambda_1 = {num(eig[0])}$.
-                        Eigenvector 2 points along ${_t2:.1f}^\circ$, with $\lambda_2 = {num(eig[1])}$.
+                        {_eigen_lines}
 
                         Gray: the unit circle. Purple: its image under $A$. Blue: $v$. Black: $A\,v$.
                         Pink: the eigenvector lines, with dots at $\lambda_1$ and $\lambda_2$ times the unit eigenvectors.
-                        Dashed gray: the image before your last drag.
+                        Dashed gray, while you drag: the image from before the drag.
                         """
                     ),
                 ],
@@ -693,23 +953,37 @@ def _(ObservablePlot, mo, stretch):
 def _(eig, mo, stretch):
     _s = stretch.values
     _det = det2(_s["a"], _s["b"], _s["b"], _s["d"])
-    if eig[1] > 1e-9:
-        _cov = (rf"Both are positive, as for a covariance matrix. `estimate_normals` would report the flatness "
-                rf"$\lambda_2 / \lambda_1 = {eig[1] / eig[0]:.2f}$. A value near 0 means a straight wall.")
+    _spread = covariance_kind(eig[0], eig[1])
+    if _spread == "spread":
+        _cov = (rf"Both are positive, as for points that spread in two directions. `estimate_normals` would report the flatness "
+                rf"$\lambda_2 / \lambda_1 = {num(eig[1] / eig[0])}$. A value near 0 means a straight wall.")
+    elif _spread == "line":
+        _cov = (rf"$\lambda_2 = 0$: this $A$ is the covariance of points on one straight line, a perfect wall. "
+                rf"`estimate_normals` would report the flatness ${num(eig[1] / eig[0])}$.")
+    elif _spread == "point":
+        _cov = r"Both eigenvalues are 0: this $A$ is the covariance of points that all sit at one spot."
     else:
-        _cov = r"One eigenvalue is zero or negative, so this $A$ cannot be a covariance matrix."
+        _cov = (r"$\lambda_2 < 0$, so this $A$ cannot be a covariance matrix. "
+                r"The spread along a line is a mean of squares, so it is never negative.")
+    _r1, _r2 = turn_rates(_s["a"], _s["b"], _s["d"])
+    if eig[0] - eig[1] > 1e-9 and math.isfinite(_r1) and math.isfinite(_r2):
+        _rates = (rf"Near line 1, one degree of $\varphi$ changes the angle from $v$ to $A\,v$ by ${abs(_r1):.2f}^\circ$. "
+                  rf"Near line 2 it changes it by ${abs(_r2):.2f}^\circ$, {abs(_r2 / _r1):.1f} times as much.")
+    else:
+        _rates = ""
     mo.md(rf"""
-    **Analogy.** Pull a sheet of rubber with both hands. A line along your pull only gets longer.
-    A line across the pull only gets shorter. A line at a slant also turns towards the pull.
+    **Analogy.** Pull a rubber sheet with both hands.
+    Lines along the pull and across it keep their direction, but a slanted line turns towards the pull.
 
     **Do.** Predict first, then drag to check:
 
-    1. Predict the angle at which $A\,v$ lines up with $v$. Then drag $\varphi$ until the turn reads $0^\circ$.
+    1. Predict the angle from $v$ to $A\,v$ when $v$ lies on a pink line. Drag $\varphi$ onto each pink line to check.
     2. Set $b = 0$. Which directions keep their line now, and what are their $\lambda$?
-    3. Set $d = 0.5$ and $b = 1.5$, so that $b^2 > a\,d$. Predict the signs of $\lambda_2$ and of $\det A$.
+    3. Set $d = 0.5$ and $b = 1.5$, so that $b^2 > a\,d$. Predict the signs of $\lambda_2$ and of $\det A$. Then drag $\varphi$ onto line 2.
 
     **Observe.** The eigenvalues add up to the trace: ${num(eig[0], 2, True)} + {num(eig[1], 2, True)} = a + d = {num(_s["a"] + _s["d"])}$.
     Their product is the determinant: ${num(eig[0], 2, True)} \cdot {num(eig[1], 2, True)} = ad - b^2 = {num(_det)}$.
+    {_rates}
     {_cov}
     """)
     return
@@ -718,26 +992,26 @@ def _(eig, mo, stretch):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 3. Every matrix turns, stretches, turns: $A = U\,\Sigma\,V^\top$
+    ## 3. Every matrix turns, stretches, turns, and perhaps mirrors: $A = U\,\Sigma\,V^\top$
 
     Any matrix, symmetric or not, maps the unit circle to an ellipse, perhaps a flat one.
-    The singular value decomposition $A = U\,\Sigma\,V^\top$ says how.
+    The singular value decomposition $A = U\,\Sigma\,V^\top$ says how, in three moves.
     First $V^\top$ turns the plane, so the input direction $v_1$ lands on the $x$ axis.
-    Then $\Sigma = \operatorname{diag}(\sigma_1, \sigma_2)$ stretches along the two axes.
+    Then $\Sigma = \operatorname{diag}(\sigma_1, \sigma_2)$ stretches along the axes by the half-axes $\sigma_1 \ge \sigma_2 \ge 0$ of the ellipse.
     Last, $U$ turns the result, so the ellipse axes point along $u_1$ and $u_2$.
-    The singular values $\sigma_1 \ge \sigma_2 \ge 0$ are the half-axes of the ellipse.
-    Here you build $A$ from its parts, with $U = R(\theta_U)$, $V = R(\theta_V)$ and the rotation matrix $R$ of sheet 01.
-    The ranges of the two stretches never overlap, so $\sigma_1 \ge \sigma_2$ always holds.
-    Two rotations only build maps with $\det A > 0$. A mirror map needs a reflection in $U$ or $V$.
-    ICP in sheet 10 goes the other way. It takes the SVD of a matrix from data and keeps $R = U\,V^\top$.
+    A mirror map, with $\det A < 0$, needs a reflection in $U$ or $V$.
+    ICP in sheet 10 takes the SVD of a matrix from point pairs and keeps the rotation $R = U\,V^\top$.
     Strang covers the SVD in chapter 7. Deck `18-icp` pages 9 and 10 and Arun, Huang and Blostein (1987) show the ICP use.
+
+    Here $U = R(\theta_U)$ and $V = R(\theta_V)$ are rotations, with the matrix $R$ of sheet 01. So $\det A = \sigma_1 \sigma_2 > 0$.
+    The ranges of $\sigma_1$ and $\sigma_2$ meet only at 1, so $\sigma_1 \ge \sigma_2$ always holds.
     """)
     return
 
 
 @app.cell(hide_code=True)
-def _(MODEL, TangleLatex, WEIGHT, mo):
-    _angle = {"min_value": -180, "max_value": 180, "step": 5, "digits": 0, "color": MODEL}
+def _(STATE, TangleLatex, WEIGHT, mo):
+    _angle = {"min_value": -180, "max_value": 180, "step": 5, "digits": 0, "color": STATE}
     parts = mo.ui.anywidget(
         TangleLatex(
             latex=(
@@ -780,8 +1054,10 @@ def _(ObservablePlot, mo, parts):
         _shape_rows += rows(_shapes[_k], stage=_stage)
         _first += rows(_arrows[_k][:1], stage=_stage)
         _second += rows(_arrows[_k][1:], stage=_stage)
-        for _tip, _name in zip(_arrows[_k], _names[_k]):     # label a little beyond the arrow tip
-            _spot = np.clip(_tip * (1.0 + 0.5 / np.linalg.norm(_tip)), -2.9, 2.9)
+        for _tip, _name in zip(_arrows[_k], _names[_k]):
+            # Each label sits beside its arrow tip, on the side away from the axes, so it hides no arrowhead.
+            _shift = [0.75 if _tip[0] >= -1e-9 else -0.75, 0.3 if _tip[1] >= -1e-9 else -0.3]
+            _spot = np.clip(_tip + np.array(_shift), [-2.75, -3.0], [2.75, 3.0])
             _labels += rows([_spot], stage=_stage, label=_name)
     _plot = ObservablePlot(
         """
@@ -827,7 +1103,7 @@ def _(ObservablePlot, mo, parts):
 
                 Panels from left to right: the unit circle, then the shape after $V^\top$, after $\Sigma$ and after $U$.
                 Dark gray: the circle and its images. Pink: the two singular directions, thick for the first.
-                Dashed gray in panel 4: the ellipse before your last drag.
+                Dashed gray in panel 4, while you drag: the ellipse from before the drag.
                 """
             ),
         ],
@@ -837,17 +1113,29 @@ def _(ObservablePlot, mo, parts):
 
 
 @app.cell(hide_code=True)
-def _(built, mo, sigmas):
+def _(built, mo, parts, sigmas):
+    _p = parts.values
     _det = det2(*built.ravel())
-    _gap = built[0, 1] - built[1, 0]
-    if abs(_gap) < 1e-9:
-        _l1, _l2, _ = sym_eigen(built[0, 0], built[0, 1], built[1, 1])
-        _sym = rf"$A$ is symmetric now. Its eigenvalues ${num(_l1)}$ and ${num(_l2)}$ equal the singular values up to their sign."
+    _kind = svd_symmetry(_p["tu"], _p["tv"])
+    _round = abs(sigmas[0] - sigmas[1]) < 1e-9
+    _line1, _line2 = num(_p["tv"] % 180.0, 0), num((_p["tv"] + 90.0) % 180.0, 0)
+    if _kind is None:
+        _sym = (rf"$A_{{12}} - A_{{21}} = {num(built[0, 1] - built[1, 0])}$, so $A$ is not symmetric. "
+                r"Its singular directions are no eigenvectors.")
+    elif _round:
+        _lam = sigmas[0] if _kind == "same" else -sigmas[0]
+        _sym = rf"$A = {num(_lam)}\,I$ now, so every direction keeps its line, with $\lambda = {num(_lam)}$."
+    elif _kind == "same":
+        _sym = (rf"$A$ is symmetric now, with $U = V$. The directions at ${_line1}^\circ$ and ${_line2}^\circ$ keep their line. "
+                rf"Their eigenvalues are the singular values ${num(sigmas[0])}$ and ${num(sigmas[1])}$.")
     else:
-        _sym = rf"$A_{{12}} - A_{{21}} = {num(_gap)}$, so $A$ is not symmetric. Its singular directions are no eigenvectors."
+        _sym = (rf"$A$ is symmetric now, with $U = -V$. The directions at ${_line1}^\circ$ and ${_line2}^\circ$ keep their line but flip. "
+                rf"Their eigenvalues are ${num(-sigmas[0])}$ and ${num(-sigmas[1])}$, the singular values with a minus sign.")
+    _circle = (r"Here $\sigma_1 = \sigma_2$: the ellipse is a circle, and every direction is a singular direction."
+               if _round else "")
     mo.md(rf"""
     **Analogy.** A baker turns the dough, rolls it out along the table, and turns it again on the plate.
-    Every 2×2 matrix does these three moves to the plane.
+    A mirror map, with $\det A < 0$, also flips the dough over once.
 
     **Do.** Predict first, then drag to check:
 
@@ -856,7 +1144,7 @@ def _(built, mo, sigmas):
     3. Drag $\sigma_2$ to its smallest value. What happens to $\det A$ and to the ellipse?
 
     **Observe.** Now $\det A = {num(_det, 3)}$ and $\sigma_1 \sigma_2 = {sigmas[0] * sigmas[1]:.3f}$. The area factor is the product of the two stretches.
-    The ratio $\sigma_1 / \sigma_2 = {sigmas[0] / sigmas[1]:.1f}$ says how flat the ellipse is.
+    The ratio $\sigma_1 / \sigma_2 = {sigmas[0] / sigmas[1]:.1f}$ says how flat the ellipse is. {_circle}
     {_sym}
     """)
     return
@@ -878,8 +1166,9 @@ def _(mo):
                `test_determinant_is_the_area_of_the_image_square` counts random points inside the image square.
             5. The sign is positive when the second side lies counter-clockwise from the first. Then the map keeps the orientation.
                `test_shoelace_area_matches_the_determinant` checks the sign with the shoelace formula.
-            6. A map that first does $B$ and then $A$ scales areas twice, so $\det(AB) = \det A \cdot \det B$.
-               `test_area_factors_multiply` checks this product rule.
+               O'Rourke, *Computational Geometry in C*, section 1.3, derives that formula.
+            6. A map that first does $B$ and then $A$ scales areas first by $\det B$ and then by $\det A$.
+               So $\det(AB) = \det A \cdot \det B$. `test_area_factors_multiply` checks this product rule.
             """),
             "Derivation 2: eigenvalues from det(A - λI) = 0": mo.md(r"""
             1. $A\,v = \lambda\,v$ means $(A - \lambda I)\,v = 0$ for some $v \neq 0$.
@@ -892,12 +1181,21 @@ def _(mo):
             4. For a symmetric matrix ($c = b$) the root term is $\tfrac{1}{4}(a - d)^2 + b^2 \ge 0$. So both eigenvalues are real.
             5. Write $A = R(\theta)\operatorname{diag}(\lambda_1, \lambda_2)R(\theta)^\top$ and compare the entries:
                $a - d = (\lambda_1 - \lambda_2)\cos 2\theta$ and $2b = (\lambda_1 - \lambda_2)\sin 2\theta$.
-               So the eigenvector of $\lambda_1$ has the angle $\theta_1 = \tfrac{1}{2}\operatorname{atan2}(2b,\ a - d)$, and the second one is perpendicular.
+               If $\lambda_1 \neq \lambda_2$, the eigenvector of $\lambda_1$ has the angle $\theta_1 = \tfrac{1}{2}\operatorname{atan2}(2b,\ a - d)$.
+               The second eigenvector is perpendicular to it. If $\lambda_1 = \lambda_2$, then $A = \lambda_1 I$, and every direction is an eigenvector.
                `test_eigen_closed_form_matches_a_brute_force_scan` scans 200,001 directions for $A\,v \parallel v$.
-            6. A rotation $R(\theta)$ has $\operatorname{tr} = 2\cos\theta$ and $\det = 1$, so the root term is $-\sin^2\theta$.
-               For $\theta \neq 0, \pi$ the term is negative: no real eigenvector. `test_rotation_has_no_real_eigenvector` checks this.
-            7. Apply $A$ again and again. Almost every start direction turns towards the eigenvector of the largest $|\lambda|$.
-               `test_power_iteration_finds_the_top_eigenvector` checks this.
+            6. Put $v$ at a small angle $\varepsilon$ from the line of $\lambda_k$, and let $\lambda_j$ be the other eigenvalue.
+               Then $A\,v = \lambda_k \cos\varepsilon\,q_k + \lambda_j \sin\varepsilon\,q_j$ for the unit eigenvectors $q_k$ and $q_j$.
+               So the angle from $v$ to $A\,v$ is about $(\lambda_j / \lambda_k - 1)\,\varepsilon$.
+               It changes fastest near the line of the smaller $|\lambda|$, and at $\lambda = 0$ it has no meaning.
+               So section 2 measures the angle from $v$ to the nearest eigenvector line instead.
+               `test_turn_rates_match_a_finite_difference` and `test_eigen_verdict_matches_the_residual` check both steps.
+            7. A rotation $R(\theta)$ has $\operatorname{tr} = 2\cos\theta$ and $\det = 1$, so the root term is $-\sin^2\theta$.
+               For $\theta \neq 0^\circ, 180^\circ$ the term is negative: no real eigenvector. `test_rotation_has_no_real_eigenvector` checks this.
+            8. Apply $A$ again and again. If one $|\lambda|$ is strictly the largest, almost every start direction turns towards its eigenvector.
+               If $\lambda_1 = -\lambda_2$, most start directions jump between two lines forever.
+               Golub and Van Loan, *Matrix Computations* (4th edition), section 8.2, treat this power iteration.
+               `test_power_iteration_finds_the_top_eigenvector` checks both cases.
             """),
             "Derivation 3: the SVD of a 2×2 matrix": mo.md(r"""
             1. $A^\top A$ is symmetric, and $A = U\,\Sigma\,V^\top$ gives $A^\top A = V\,\Sigma^2\,V^\top$.
@@ -907,15 +1205,22 @@ def _(mo):
             $$\sigma_1^2 + \sigma_2^2 = \operatorname{tr}(A^\top A) = a^2 + b^2 + c^2 + d^2 = S, \qquad \sigma_1 \sigma_2 = |\det A|.$$
 
             3. So $\sigma_1^2 = \tfrac{1}{2}\big(S + \sqrt{S^2 - 4 \det^2 A}\big)$ and $\sigma_2 = |\det A| / \sigma_1$.
-               `test_closed_form_singular_values_match_numpy` compares them with LAPACK.
-            4. The length $|A\,v|$ of a unit vector $v$ runs from $\sigma_2$ to $\sigma_1$. These are the half-axes of the ellipse.
+            4. Near $\sigma_1 = \sigma_2$ this root subtracts two close numbers and loses about half of the digits.
+               The factors $S - 2\det A = (a - d)^2 + (b + c)^2$ and $S + 2\det A = (a + d)^2 + (b - c)^2$ avoid the subtraction:
+
+            $$\sigma_1 = \tfrac{1}{2}\big(\lVert (a + d,\ b - c) \rVert + \lVert (a - d,\ b + c) \rVert\big).$$
+
+            5. `test_closed_form_singular_values_match_numpy` compares this form with LAPACK, also at $\sigma_1 = \sigma_2$.
+            6. The length $|A\,v|$ of a unit vector $v$ runs from $\sigma_2$ to $\sigma_1$. These are the half-axes of the ellipse.
                `test_singular_values_are_the_longest_and_shortest_stretch` measures $|A\,v|$ for 200,001 directions.
-            5. For a rotation $R$, $\lVert A - R \rVert^2 = \lVert A \rVert^2 + 2 - 2\operatorname{tr}(R^\top A)$.
+            7. Measure the distance between two matrices with the Frobenius norm: $\lVert M \rVert_F^2$ is the sum of the squared entries of $M$.
+               For a rotation $R$, $\lVert A - R \rVert_F^2 = \lVert A \rVert_F^2 + 2 - 2\operatorname{tr}(R^\top A)$.
                So the closest rotation makes $\operatorname{tr}(R^\top A) = \operatorname{tr}(V^\top R^\top U\,\Sigma)$ as large as possible.
-            6. With $V^\top R^\top U = R(\psi)$ this trace is $(\sigma_1 + \sigma_2)\cos\psi$. It peaks at $\psi = 0$, so $R = U\,V^\top$.
+            8. With $V^\top R^\top U = R(\psi)$ this trace is $(\sigma_1 + \sigma_2)\cos\psi$. It peaks at $\psi = 0$, so $R = U\,V^\top$.
                Arun, Huang and Blostein (1987) use this step for point sets. `test_nearest_rotation_is_u_v_transpose` searches 360,001 angles.
-            7. If $\det(U\,V^\top) = -1$, this $R$ mirrors. Sheet 10 then flips the last singular direction (Umeyama, 1991).
-            8. `test_svd_of_the_built_matrix_returns_its_parts` and `test_three_moves_give_the_map` check the three moves of section 3.
+            9. If $\det(U\,V^\top) = -1$, this $R$ mirrors. Sheet 10 then flips the last singular direction (Umeyama, 1991).
+            10. `test_svd_of_the_built_matrix_returns_its_parts`, `test_three_moves_give_the_map` and `test_svd_symmetry_matches_the_entries`
+                check the three moves of section 3 and its symmetric cases.
             """),
         }
     )
@@ -925,32 +1230,43 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     _a, _b, _d = 3.0, 1.0, 3.0
+    _shear = (1.5, 0.5, 0.0, 1.0)
     _l1, _l2, _t1 = sym_eigen(_a, _b, _d)
     _s1, _s2 = singular_values_2x2(mat(_a, _b, _b, _d))
     _det = det2(_a, _b, _b, _d)
+    _m1, _m2 = sorted((_lam.real for _lam in eigenvalues_2x2(*_shear)), reverse=True)
+    _e1, _e2 = eigenvector_angle(*_shear, _m1), eigenvector_angle(*_shear, _m2)
+    _q1, _q2 = singular_values_2x2(mat(*_shear))
     mo.vstack(
         [
             mo.md(rf"""
             ## 4. Teach back
 
-            **Teach back.** A robot meets the matrix $A = \begin{{pmatrix}} {_a:g} & {_b:g} \\ {_b:g} & {_d:g} \end{{pmatrix}}$.
-            What area does the unit square get? Which directions keep their line, and with which $\lambda$?
-            What are $\sigma_1$ and $\sigma_2$? Answer aloud before you open the answer.
+            **Teach back.** Take $A = \begin{{pmatrix}} {_a:g} & {_b:g} \\ {_b:g} & {_d:g} \end{{pmatrix}}$
+            and the shear $B = \begin{{pmatrix}} {_shear[0]:g} & {_shear[1]:g} \\ {_shear[2]:g} & {_shear[3]:g} \end{{pmatrix}}$ of section 1.
+            Why are the singular values of $A$ equal to its eigenvalues, but those of $B$ not?
+            Answer aloud, with numbers, before you open the answer.
             """),
             mo.accordion(
                 {
                     "Answer": mo.md(rf"""
-                    $\det A = {_a:g} \cdot {_d:g} - {_b:g} \cdot {_b:g} = {_det:g}$, so the square gets the area ${_det:g}$.
-                    The directions at ${math.degrees(_t1):g}^\circ$ and ${math.degrees(_t1) + 90.0:g}^\circ$ keep their line, with $\lambda_1 = {_l1:g}$ and $\lambda_2 = {_l2:g}$.
-                    $A$ is symmetric with positive eigenvalues, so $U = V$ and $\sigma_1 = {_s1:g}$, $\sigma_2 = {_s2:g}$.
-                    Check: $\lambda_1 \lambda_2 = {_l1 * _l2:g} = \det A$. `test_teach_back_numbers` checks every number here.
+                    $A$ is symmetric. Its eigenvectors at ${math.degrees(_t1):g}^\circ$ and ${math.degrees(_t1) + 90.0:g}^\circ$ are perpendicular.
+                    Both eigenvalues, $\lambda_1 = {_l1:g}$ and $\lambda_2 = {_l2:g}$, are positive.
+                    So $A = R({math.degrees(_t1):g}^\circ)\,\operatorname{{diag}}({_l1:g}, {_l2:g})\,R({math.degrees(_t1):g}^\circ)^\top$ is already an SVD with $U = V$.
+                    Thus $\sigma_1 = {_s1:g}$ and $\sigma_2 = {_s2:g}$, and $\sigma_1 \sigma_2 = \det A = {_det:g}$.
+
+                    $B$ is not symmetric. Its eigenvalues ${_m1:g}$ and ${_m2:g}$ belong to the lines at ${_e1:g}^\circ$ and ${_e2:g}^\circ$.
+                    These lines are not perpendicular. The singular directions $v_1$ and $v_2$ are perpendicular, so they cannot lie on both lines.
+                    $B$ turns them, and they stretch by $\sigma_1 = {_q1:.2f}$ and $\sigma_2 = {_q2:.2f}$.
+                    Both pairs multiply to $\det B = {det2(*_shear):g}$. `test_teach_back_numbers` checks every number here.
                     """)
                 }
             ),
             mo.md(r"""
-            **Gap check.** If the answer did not come, reread sections 1 and 2 and derivation 2.
-            Then read Strang, *Introduction to Linear Algebra* (5th edition), sections 5.3, 6.1 and 6.4.
-            For the rotation matrix, read deck `01-transformations` pages 2 to 4 of the Freiburg course (private copy).
+            **Gap check.** If the eigenvector part did not come, reread section 2 and derivation 2.
+            If the singular values did not come, reread section 3 and derivation 3.
+            Then read Strang, *Introduction to Linear Algebra* (5th edition), sections 6.1 and 6.4 and chapter 7.
+            For the rotation $R(\theta)$, read deck `01-transformations` pages 2 and 3 of the Freiburg course (private copy).
             """),
         ]
     )

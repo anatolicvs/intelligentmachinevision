@@ -1,0 +1,36 @@
+{
+ "date": "2026-11-30",
+ "unit": "bytes",
+ "command": "du -s -b (apparent) and du -s -B1 (blocks)",
+ "rt1_home": {
+  "venv": {
+   "apparent": 1866318958,
+   "blocks": 2902316032
+  },
+  "uv_python": {
+   "apparent": 79329506,
+   "blocks": 202103296
+  },
+  "uv_cache": {
+   "apparent": 1884704824,
+   "blocks": 2950972928
+  },
+  "t2r": {
+   "apparent": 1572708,
+   "blocks": 11983360
+  },
+  "downloads": {
+   "apparent": 340624,
+   "blocks": 393728
+  },
+  "sum_of_parts": {
+   "apparent": 3832266620,
+   "blocks": 6067769344
+  }
+ },
+ "what": "bash integrations/robotics_transformer/install_env.sh with an empty RT1_HOME and an empty uv cache, on a login node with internet",
+ "install_exit_code": 0,
+ "install_wall_seconds": 98,
+ "python": "3.10.22",
+ "packages": 64
+}

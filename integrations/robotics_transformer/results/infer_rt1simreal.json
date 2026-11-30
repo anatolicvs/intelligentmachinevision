@@ -1,0 +1,2271 @@
+{
+ "checkpoint": "rt1simreal",
+ "checkpoint_dir": "third_party/robotics_transformer/trained_checkpoints/rt1simreal",
+ "loader": "tf_agents SavedModelPyTFEagerPolicy(load_specs_from_pbtxt=True, use_tf_function=True)",
+ "time_step": "ts.transition (step type MID) for every step, as in the OXE RT-1-X colab",
+ "versions": {
+  "python": "3.10.22",
+  "tensorflow": "2.11.1",
+  "tf_agents": "0.15.0",
+  "numpy": "1.23.5"
+ },
+ "devices": [
+  "CPU"
+ ],
+ "cpu_count": 256,
+ "cpus_usable": 256,
+ "cpu_model": "AMD EPYC 9554 64-Core Processor",
+ "slurm_job": "26034618",
+ "token_order": [
+  "terminate_episode",
+  "world_vector",
+  "rotation_delta",
+  "gripper_closedness_action",
+  "base_displacement_vertical_rotation",
+  "base_displacement_vector"
+ ],
+ "observation_spec": {
+  "base_pose_tool_reached": {
+   "shape": [
+    7
+   ],
+   "dtype": "float32"
+  },
+  "gripper_closed": {
+   "shape": [
+    1
+   ],
+   "dtype": "float32"
+  },
+  "gripper_closedness_commanded": {
+   "shape": [
+    1
+   ],
+   "dtype": "float32"
+  },
+  "height_to_bottom": {
+   "shape": [
+    1
+   ],
+   "dtype": "float32"
+  },
+  "image": {
+   "shape": [
+    256,
+    320,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "natural_language_embedding": {
+   "shape": [
+    512
+   ],
+   "dtype": "float32"
+  },
+  "natural_language_instruction": {
+   "shape": [],
+   "dtype": "string"
+  },
+  "orientation_box": {
+   "shape": [
+    2,
+    3
+   ],
+   "dtype": "float32"
+  },
+  "orientation_start": {
+   "shape": [
+    4
+   ],
+   "dtype": "float32"
+  },
+  "robot_orientation_positions_box": {
+   "shape": [
+    3,
+    3
+   ],
+   "dtype": "float32"
+  },
+  "rotation_delta_to_go": {
+   "shape": [
+    3
+   ],
+   "dtype": "float32"
+  },
+  "src_rotation": {
+   "shape": [
+    4
+   ],
+   "dtype": "float32"
+  },
+  "vector_to_go": {
+   "shape": [
+    3
+   ],
+   "dtype": "float32"
+  },
+  "workspace_bounds": {
+   "shape": [
+    3,
+    3
+   ],
+   "dtype": "float32"
+  }
+ },
+ "action_spec": {
+  "base_displacement_vector": {
+   "shape": [
+    2
+   ],
+   "dtype": "float32",
+   "minimum": -1.0,
+   "maximum": 1.0
+  },
+  "base_displacement_vertical_rotation": {
+   "shape": [
+    1
+   ],
+   "dtype": "float32",
+   "minimum": -3.1415927410125732,
+   "maximum": 3.1415927410125732
+  },
+  "gripper_closedness_action": {
+   "shape": [
+    1
+   ],
+   "dtype": "float32",
+   "minimum": -1.0,
+   "maximum": 1.0
+  },
+  "rotation_delta": {
+   "shape": [
+    3
+   ],
+   "dtype": "float32",
+   "minimum": -1.5707963705062866,
+   "maximum": 1.5707963705062866
+  },
+  "terminate_episode": {
+   "shape": [
+    3
+   ],
+   "dtype": "int32",
+   "minimum": 0,
+   "maximum": 1
+  },
+  "world_vector": {
+   "shape": [
+    3
+   ],
+   "dtype": "float32",
+   "minimum": -1.0,
+   "maximum": 1.0
+  }
+ },
+ "policy_state_spec": {
+  "action_tokens": {
+   "shape": [
+    6,
+    11,
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "image": {
+   "shape": [
+    6,
+    256,
+    320,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "step_num": {
+   "shape": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "t": {
+   "shape": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "dtype": "int32"
+  }
+ },
+ "timing_s": {
+  "import": 1.68,
+  "load": 20.93
+ },
+ "load_avg_1min_at_start": 8.5,
+ "runs": {
+  "zeros": {
+   "steps": 8,
+   "embedding_l2_norm": 0.0,
+   "determinism_second_episode": {
+    "actions_equal": true,
+    "tokens_equal": true,
+    "max_abs_action_diff": 0.0
+   },
+   "actions_inside_spec_bounds": true,
+   "token_parity": {
+    "eager": {
+     "values_not_bit_equal": 80,
+     "max_abs_diff": 2.384185791015625e-07
+    },
+    "graph": {
+     "values_not_bit_equal": 0,
+     "max_abs_diff": 0.0
+    },
+    "values_per_step": 13,
+    "bit_equal_in_graph_mode": true
+   },
+   "timing_s": {
+    "first_step_incl_trace": 0.78,
+    "steps_after_first": 15,
+    "mean": 0.8389,
+    "median": 0.8322,
+    "min": 0.786,
+    "max": 0.9184
+   },
+   "mode_tokens": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "episode": [
+    {
+     "step": 0,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 1,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 3,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 5,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 6,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 7,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    }
+   ],
+   "open_source_vs_savedmodel": {
+    "training_checkpoint": "ckpt-660240",
+    "network_variables": 733,
+    "assert_existing_objects_matched": "ok",
+    "assert_consumed": "fail: Unresolved object in checkpoint (root).save_counter: attributes {",
+    "build_and_restore_s": 7.9,
+    "per_step": [
+     {
+      "step": 0,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 1,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 2,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 3,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 4,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 5,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 6,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 7,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     }
+    ],
+    "near_ties": [
+     {
+      "step": 0,
+      "min_top2_logit_gap": 0.3733,
+      "max_abs_logit": 35.1,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 1,
+      "min_top2_logit_gap": 0.4602,
+      "max_abs_logit": 37.67,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 2,
+      "min_top2_logit_gap": 0.4308,
+      "max_abs_logit": 36.72,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 3,
+      "min_top2_logit_gap": 0.3853,
+      "max_abs_logit": 35.64,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 4,
+      "min_top2_logit_gap": 0.2938,
+      "max_abs_logit": 34.64,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 5,
+      "min_top2_logit_gap": 0.3839,
+      "max_abs_logit": 32.02,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 6,
+      "min_top2_logit_gap": 0.3839,
+      "max_abs_logit": 32.02,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 7,
+      "min_top2_logit_gap": 0.3839,
+      "max_abs_logit": 32.02,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     }
+    ],
+    "timing_s": {
+     "first_step_incl_trace": 9.74,
+     "steps_after_first": 7,
+     "mean": 0.3991,
+     "median": 0.3904,
+     "min": 0.3538,
+     "max": 0.5038
+    },
+    "max_abs_action_diff": 0.0,
+    "steps_with_equal_tokens": 8,
+    "smallest_top2_gap_on_equal_steps": 0.2938,
+    "largest_top2_gap_where_different": null
+   }
+  },
+  "noise": {
+   "steps": 8,
+   "embedding_l2_norm": 1.0,
+   "determinism_second_episode": {
+    "actions_equal": true,
+    "tokens_equal": true,
+    "max_abs_action_diff": 0.0
+   },
+   "actions_inside_spec_bounds": true,
+   "token_parity": {
+    "eager": {
+     "values_not_bit_equal": 80,
+     "max_abs_diff": 2.384185791015625e-07
+    },
+    "graph": {
+     "values_not_bit_equal": 0,
+     "max_abs_diff": 0.0
+    },
+    "values_per_step": 13,
+    "bit_equal_in_graph_mode": true
+   },
+   "timing_s": {
+    "first_step_incl_trace": 0.865,
+    "steps_after_first": 15,
+    "mean": 0.8476,
+    "median": 0.8374,
+    "min": 0.7867,
+    "max": 0.9055
+   },
+   "mode_tokens": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "episode": [
+    {
+     "step": 0,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 1,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 3,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 5,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 6,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    },
+    {
+     "step": 7,
+     "tokens": [
+      1,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.0061599016189575195,
+       -0.0061599016189575195,
+       -0.0061599016189575195
+      ],
+      "terminate_episode": [
+       0,
+       1,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.0039215087890625
+      ]
+     }
+    }
+   ],
+   "open_source_vs_savedmodel": {
+    "training_checkpoint": "ckpt-660240",
+    "network_variables": 733,
+    "assert_existing_objects_matched": "ok",
+    "assert_consumed": "fail: Unresolved object in checkpoint (root).save_counter: attributes {",
+    "build_and_restore_s": 7.9,
+    "per_step": [
+     {
+      "step": 0,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 1,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 2,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 3,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 4,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 5,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 6,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 7,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     }
+    ],
+    "near_ties": [
+     {
+      "step": 0,
+      "min_top2_logit_gap": 0.3768,
+      "max_abs_logit": 37.76,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 1,
+      "min_top2_logit_gap": 0.3431,
+      "max_abs_logit": 42.69,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 2,
+      "min_top2_logit_gap": 0.33,
+      "max_abs_logit": 41.52,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 3,
+      "min_top2_logit_gap": 0.2631,
+      "max_abs_logit": 39.18,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 4,
+      "min_top2_logit_gap": 0.1814,
+      "max_abs_logit": 37.7,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 5,
+      "min_top2_logit_gap": 0.2396,
+      "max_abs_logit": 36.28,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 6,
+      "min_top2_logit_gap": 0.2222,
+      "max_abs_logit": 35.32,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 7,
+      "min_top2_logit_gap": 0.2304,
+      "max_abs_logit": 35.07,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     }
+    ],
+    "timing_s": {
+     "first_step_incl_trace": 6.611,
+     "steps_after_first": 7,
+     "mean": 0.4087,
+     "median": 0.401,
+     "min": 0.3761,
+     "max": 0.4427
+    },
+    "max_abs_action_diff": 0.0,
+    "steps_with_equal_tokens": 8,
+    "smallest_top2_gap_on_equal_steps": 0.1814,
+    "largest_top2_gap_where_different": null
+   }
+  },
+  "noise_wide": {
+   "steps": 8,
+   "embedding_l2_norm": 13.1909,
+   "determinism_second_episode": {
+    "actions_equal": true,
+    "tokens_equal": true,
+    "max_abs_action_diff": 0.0
+   },
+   "actions_inside_spec_bounds": true,
+   "token_parity": {
+    "eager": {
+     "values_not_bit_equal": 25,
+     "max_abs_diff": 2.384185791015625e-07
+    },
+    "graph": {
+     "values_not_bit_equal": 0,
+     "max_abs_diff": 0.0
+    },
+    "values_per_step": 13,
+    "bit_equal_in_graph_mode": true
+   },
+   "timing_s": {
+    "first_step_incl_trace": 0.816,
+    "steps_after_first": 15,
+    "mean": 0.8854,
+    "median": 0.8832,
+    "min": 0.813,
+    "max": 0.9693
+   },
+   "mode_tokens": [
+    66,
+    248,
+    248,
+    250,
+    248,
+    13,
+    217,
+    247
+   ],
+   "episode": [
+    {
+     "step": 0,
+     "tokens": [
+      66,
+      196,
+      196,
+      196,
+      196,
+      196,
+      196,
+      196,
+      196,
+      196,
+      196
+     ],
+     "action": {
+      "base_displacement_vector": [
+       0.537255048751831,
+       0.537255048751831
+      ],
+      "base_displacement_vertical_rotation": [
+       1.6878364086151123
+      ],
+      "gripper_closedness_action": [
+       0.537255048751831
+      ],
+      "rotation_delta": [
+       0.8439182043075562,
+       0.8439182043075562,
+       0.8439182043075562
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       0.537255048751831,
+       0.537255048751831,
+       0.537255048751831
+      ]
+     }
+    },
+    {
+     "step": 1,
+     "tokens": [
+      248,
+      46,
+      45,
+      73,
+      46,
+      73,
+      46,
+      73,
+      73,
+      73,
+      73
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.427450954914093,
+       -0.427450954914093
+      ],
+      "base_displacement_vertical_rotation": [
+       -1.34287691116333
+      ],
+      "gripper_closedness_action": [
+       -0.427450954914093
+      ],
+      "rotation_delta": [
+       -1.004077672958374,
+       -0.671438455581665,
+       -1.004077672958374
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       -0.6392157077789307,
+       -0.6470588445663452,
+       -0.427450954914093
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "tokens": [
+      248,
+      46,
+      187,
+      168,
+      58,
+      58,
+      46,
+      58,
+      196,
+      196,
+      168
+     ],
+     "action": {
+      "base_displacement_vector": [
+       0.537255048751831,
+       0.3176470994949341
+      ],
+      "base_displacement_vertical_rotation": [
+       1.6878364086151123
+      ],
+      "gripper_closedness_action": [
+       -0.5450980067253113
+      ],
+      "rotation_delta": [
+       -0.8562380075454712,
+       -0.8562380075454712,
+       -1.004077672958374
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       -0.6392157077789307,
+       0.46666669845581055,
+       0.3176470994949341
+      ]
+     }
+    },
+    {
+     "step": 3,
+     "tokens": [
+      250,
+      170,
+      187,
+      187,
+      170,
+      143,
+      187,
+      187,
+      187,
+      196,
+      73
+     ],
+     "action": {
+      "base_displacement_vector": [
+       0.537255048751831,
+       -0.427450954914093
+      ],
+      "base_displacement_vertical_rotation": [
+       1.4660766124725342
+      ],
+      "gripper_closedness_action": [
+       0.46666669845581055
+      ],
+      "rotation_delta": [
+       0.5235987901687622,
+       0.19095957279205322,
+       0.7330383062362671
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       0.3333333730697632,
+       0.46666669845581055,
+       0.46666669845581055
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tokens": [
+      248,
+      187,
+      187,
+      187,
+      187,
+      187,
+      187,
+      187,
+      196,
+      196,
+      196
+     ],
+     "action": {
+      "base_displacement_vector": [
+       0.537255048751831,
+       0.537255048751831
+      ],
+      "base_displacement_vertical_rotation": [
+       1.6878364086151123
+      ],
+      "gripper_closedness_action": [
+       0.46666669845581055
+      ],
+      "rotation_delta": [
+       0.7330383062362671,
+       0.7330383062362671,
+       0.7330383062362671
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       0.46666669845581055,
+       0.46666669845581055,
+       0.46666669845581055
+      ]
+     }
+    },
+    {
+     "step": 5,
+     "tokens": [
+      13,
+      130,
+      187,
+      196,
+      130,
+      130,
+      187,
+      187,
+      196,
+      196,
+      170
+     ],
+     "action": {
+      "base_displacement_vector": [
+       0.537255048751831,
+       0.3333333730697632
+      ],
+      "base_displacement_vertical_rotation": [
+       1.6878364086151123
+      ],
+      "gripper_closedness_action": [
+       0.46666669845581055
+      ],
+      "rotation_delta": [
+       0.0307999849319458,
+       0.0307999849319458,
+       0.7330383062362671
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       0.019607901573181152,
+       0.46666669845581055,
+       0.537255048751831
+      ]
+     }
+    },
+    {
+     "step": 6,
+     "tokens": [
+      217,
+      64,
+      58,
+      64,
+      58,
+      64,
+      58,
+      73,
+      73,
+      58,
+      73
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.5450980067253113,
+       -0.427450954914093
+      ],
+      "base_displacement_vertical_rotation": [
+       -1.34287691116333
+      ],
+      "gripper_closedness_action": [
+       -0.427450954914093
+      ],
+      "rotation_delta": [
+       -0.8562380075454712,
+       -0.7823181748390198,
+       -0.8562380075454712
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       -0.498039186000824,
+       -0.5450980067253113,
+       -0.498039186000824
+      ]
+     }
+    },
+    {
+     "step": 7,
+     "tokens": [
+      247,
+      127,
+      127,
+      64,
+      104,
+      127,
+      193,
+      127,
+      127,
+      127,
+      138
+     ],
+     "action": {
+      "base_displacement_vector": [
+       -0.0039215087890625,
+       0.08235299587249756
+      ],
+      "base_displacement_vertical_rotation": [
+       -0.012319803237915039
+      ],
+      "gripper_closedness_action": [
+       -0.0039215087890625
+      ],
+      "rotation_delta": [
+       -0.2895193099975586,
+       -0.0061599016189575195,
+       0.8069580793380737
+      ],
+      "terminate_episode": [
+       1,
+       0,
+       0
+      ],
+      "world_vector": [
+       -0.0039215087890625,
+       -0.0039215087890625,
+       -0.498039186000824
+      ]
+     }
+    }
+   ],
+   "open_source_vs_savedmodel": {
+    "training_checkpoint": "ckpt-660240",
+    "network_variables": 733,
+    "assert_existing_objects_matched": "ok",
+    "assert_consumed": "fail: Unresolved object in checkpoint (root).save_counter: attributes {",
+    "build_and_restore_s": 7.9,
+    "per_step": [
+     {
+      "step": 0,
+      "max_abs_action_diff": 0.0,
+      "newest_tokens_equal": true
+     },
+     {
+      "step": 1,
+      "max_abs_action_diff": 1.330557107925415,
+      "newest_tokens_equal": false
+     },
+     {
+      "step": 2,
+      "max_abs_action_diff": 1.4907166957855225,
+      "newest_tokens_equal": false
+     },
+     {
+      "step": 3,
+      "max_abs_action_diff": 3.4742319583892822,
+      "newest_tokens_equal": false
+     },
+     {
+      "step": 4,
+      "max_abs_action_diff": 1.7371159791946411,
+      "newest_tokens_equal": false
+     },
+     {
+      "step": 5,
+      "max_abs_action_diff": 1.7247962951660156,
+      "newest_tokens_equal": false
+     },
+     {
+      "step": 6,
+      "max_abs_action_diff": 3.104633092880249,
+      "newest_tokens_equal": false
+     },
+     {
+      "step": 7,
+      "max_abs_action_diff": 0.8254380226135254,
+      "newest_tokens_equal": false
+     }
+    ],
+    "near_ties": [
+     {
+      "step": 0,
+      "min_top2_logit_gap": 5.884,
+      "max_abs_logit": 2008345.38,
+      "positions_that_differ": [],
+      "top2_logit_gap_where_different": [],
+      "savedmodel_token_is_open_source_second_best": [],
+      "tokens_open_source_vs_savedmodel": []
+     },
+     {
+      "step": 1,
+      "min_top2_logit_gap": 0.0946,
+      "max_abs_logit": 547808.0,
+      "positions_that_differ": [
+       "terminate_episode",
+       "world_vector[0]",
+       "world_vector[1]",
+       "world_vector[2]",
+       "rotation_delta[0]",
+       "rotation_delta[1]",
+       "rotation_delta[2]",
+       "gripper_closedness_action",
+       "base_displacement_vertical_rotation",
+       "base_displacement_vector[0]",
+       "base_displacement_vector[1]"
+      ],
+      "top2_logit_gap_where_different": [
+       99753.9375,
+       0.5826,
+       0.9842,
+       0.1298,
+       2.7533,
+       0.2685,
+       3.1143,
+       1.1107,
+       0.0946,
+       1.7266,
+       2.2135
+      ],
+      "savedmodel_token_is_open_source_second_best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "tokens_open_source_vs_savedmodel": [
+       [
+        207,
+        248
+       ],
+       [
+        179,
+        46
+       ],
+       [
+        127,
+        45
+       ],
+       [
+        179,
+        73
+       ],
+       [
+        127,
+        46
+       ],
+       [
+        115,
+        73
+       ],
+       [
+        127,
+        46
+       ],
+       [
+        195,
+        73
+       ],
+       [
+        127,
+        73
+       ],
+       [
+        127,
+        73
+       ],
+       [
+        179,
+        73
+       ]
+      ]
+     },
+     {
+      "step": 2,
+      "min_top2_logit_gap": 0.5643,
+      "max_abs_logit": 1341893.62,
+      "positions_that_differ": [
+       "world_vector[0]",
+       "world_vector[1]",
+       "world_vector[2]",
+       "rotation_delta[0]",
+       "rotation_delta[1]",
+       "gripper_closedness_action",
+       "base_displacement_vertical_rotation",
+       "base_displacement_vector[0]",
+       "base_displacement_vector[1]"
+      ],
+      "top2_logit_gap_where_different": [
+       4.6621,
+       3.9525,
+       4.1939,
+       5.6838,
+       2.6835,
+       1.9732,
+       0.9819,
+       0.6705,
+       0.5643
+      ],
+      "savedmodel_token_is_open_source_second_best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "tokens_open_source_vs_savedmodel": [
+       [
+        187,
+        46
+       ],
+       [
+        179,
+        187
+       ],
+       [
+        179,
+        168
+       ],
+       [
+        179,
+        58
+       ],
+       [
+        167,
+        58
+       ],
+       [
+        46,
+        58
+       ],
+       [
+        199,
+        196
+       ],
+       [
+        195,
+        196
+       ],
+       [
+        198,
+        168
+       ]
+      ]
+     },
+     {
+      "step": 3,
+      "min_top2_logit_gap": 0.4984,
+      "max_abs_logit": 717987.44,
+      "positions_that_differ": [
+       "terminate_episode",
+       "world_vector[1]",
+       "world_vector[2]",
+       "rotation_delta[0]",
+       "rotation_delta[1]",
+       "rotation_delta[2]",
+       "gripper_closedness_action",
+       "base_displacement_vertical_rotation",
+       "base_displacement_vector[0]",
+       "base_displacement_vector[1]"
+      ],
+      "top2_logit_gap_where_different": [
+       4038.5,
+       1.0186,
+       0.8227,
+       0.4984,
+       5.4184,
+       4.9395,
+       4.1855,
+       6.1517,
+       4.4956,
+       1.8556
+      ],
+      "savedmodel_token_is_open_source_second_best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "tokens_open_source_vs_savedmodel": [
+       [
+        222,
+        250
+       ],
+       [
+        170,
+        187
+       ],
+       [
+        170,
+        187
+       ],
+       [
+        126,
+        170
+       ],
+       [
+        167,
+        143
+       ],
+       [
+        46,
+        187
+       ],
+       [
+        16,
+        187
+       ],
+       [
+        46,
+        187
+       ],
+       [
+        46,
+        196
+       ],
+       [
+        46,
+        73
+       ]
+      ]
+     },
+     {
+      "step": 4,
+      "min_top2_logit_gap": 0.1739,
+      "max_abs_logit": 1231443.88,
+      "positions_that_differ": [
+       "world_vector[0]",
+       "world_vector[1]",
+       "world_vector[2]",
+       "rotation_delta[0]",
+       "rotation_delta[1]",
+       "rotation_delta[2]",
+       "gripper_closedness_action",
+       "base_displacement_vertical_rotation",
+       "base_displacement_vector[0]",
+       "base_displacement_vector[1]"
+      ],
+      "top2_logit_gap_where_different": [
+       0.4778,
+       0.1739,
+       0.935,
+       3.2242,
+       2.2635,
+       0.4262,
+       3.3647,
+       2.1196,
+       1.0541,
+       3.1321
+      ],
+      "savedmodel_token_is_open_source_second_best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "tokens_open_source_vs_savedmodel": [
+       [
+        167,
+        187
+       ],
+       [
+        170,
+        187
+       ],
+       [
+        170,
+        187
+       ],
+       [
+        126,
+        187
+       ],
+       [
+        167,
+        187
+       ],
+       [
+        46,
+        187
+       ],
+       [
+        16,
+        187
+       ],
+       [
+        181,
+        196
+       ],
+       [
+        181,
+        196
+       ],
+       [
+        181,
+        196
+       ]
+      ]
+     },
+     {
+      "step": 5,
+      "min_top2_logit_gap": 0.323,
+      "max_abs_logit": 296043.53,
+      "positions_that_differ": [
+       "world_vector[0]",
+       "world_vector[1]",
+       "world_vector[2]",
+       "rotation_delta[0]",
+       "rotation_delta[1]",
+       "rotation_delta[2]",
+       "gripper_closedness_action",
+       "base_displacement_vertical_rotation",
+       "base_displacement_vector[0]",
+       "base_displacement_vector[1]"
+      ],
+      "top2_logit_gap_where_different": [
+       0.9096,
+       0.4346,
+       3.2572,
+       2.6146,
+       4.0934,
+       0.323,
+       3.3767,
+       3.9022,
+       3.8712,
+       1.0315
+      ],
+      "savedmodel_token_is_open_source_second_best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "tokens_open_source_vs_savedmodel": [
+       [
+        128,
+        130
+       ],
+       [
+        19,
+        187
+       ],
+       [
+        170,
+        196
+       ],
+       [
+        126,
+        130
+       ],
+       [
+        170,
+        130
+       ],
+       [
+        127,
+        187
+       ],
+       [
+        16,
+        187
+       ],
+       [
+        126,
+        196
+       ],
+       [
+        126,
+        196
+       ],
+       [
+        181,
+        170
+       ]
+      ]
+     },
+     {
+      "step": 6,
+      "min_top2_logit_gap": 0.1906,
+      "max_abs_logit": 1105596.12,
+      "positions_that_differ": [
+       "world_vector[0]",
+       "world_vector[1]",
+       "world_vector[2]",
+       "rotation_delta[0]",
+       "rotation_delta[1]",
+       "rotation_delta[2]",
+       "base_displacement_vertical_rotation",
+       "base_displacement_vector[0]",
+       "base_displacement_vector[1]"
+      ],
+      "top2_logit_gap_where_different": [
+       1.7989,
+       0.4469,
+       0.1906,
+       2.9579,
+       0.9254,
+       4.2312,
+       2.6252,
+       3.6414,
+       2.1242
+      ],
+      "savedmodel_token_is_open_source_second_best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "tokens_open_source_vs_savedmodel": [
+       [
+        16,
+        64
+       ],
+       [
+        126,
+        58
+       ],
+       [
+        16,
+        64
+       ],
+       [
+        126,
+        58
+       ],
+       [
+        73,
+        64
+       ],
+       [
+        16,
+        58
+       ],
+       [
+        199,
+        73
+       ],
+       [
+        199,
+        58
+       ],
+       [
+        199,
+        73
+       ]
+      ]
+     },
+     {
+      "step": 7,
+      "min_top2_logit_gap": 0.396,
+      "max_abs_logit": 1138575.12,
+      "positions_that_differ": [
+       "world_vector[0]",
+       "rotation_delta[0]",
+       "rotation_delta[1]",
+       "rotation_delta[2]",
+       "gripper_closedness_action",
+       "base_displacement_vertical_rotation",
+       "base_displacement_vector[0]",
+       "base_displacement_vector[1]"
+      ],
+      "top2_logit_gap_where_different": [
+       2.0327,
+       1.1849,
+       3.2852,
+       0.6787,
+       0.6917,
+       3.4721,
+       2.2216,
+       1.6023
+      ],
+      "savedmodel_token_is_open_source_second_best": [
+       true,
+       false,
+       true,
+       false,
+       true,
+       true,
+       true,
+       true
+      ],
+      "tokens_open_source_vs_savedmodel": [
+       [
+        126,
+        127
+       ],
+       [
+        126,
+        104
+       ],
+       [
+        126,
+        127
+       ],
+       [
+        126,
+        193
+       ],
+       [
+        126,
+        127
+       ],
+       [
+        126,
+        127
+       ],
+       [
+        126,
+        127
+       ],
+       [
+        126,
+        138
+       ]
+      ]
+     }
+    ],
+    "timing_s": {
+     "first_step_incl_trace": 6.016,
+     "steps_after_first": 7,
+     "mean": 0.3816,
+     "median": 0.3775,
+     "min": 0.362,
+     "max": 0.4113
+    },
+    "max_abs_action_diff": 3.4742319583892822,
+    "steps_with_equal_tokens": 1,
+    "smallest_top2_gap_on_equal_steps": 5.884,
+    "largest_top2_gap_where_different": 99753.9375
+   }
+  }
+ }
+}

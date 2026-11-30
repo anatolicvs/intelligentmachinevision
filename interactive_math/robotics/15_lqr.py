@@ -20,7 +20,7 @@ with app.setup:
 
 @app.function
 def cart_setup():
-    """The cart of sections 1 and 3: time step, start state, rollout lengths, settle band, section 3 weights."""
+    """The cart of sections 1 and 3: time step, start state, rollout lengths, band, section 3 weights and gain grid."""
     return {
         "dt": 0.1,
         "x0": np.array([1.0, 0.0]),
@@ -29,6 +29,7 @@ def cart_setup():
         "band": 0.02,
         "weights3": (1.0, 0.0, 1.0),
         "gain_span": 4.0,
+        "gain_step": 0.05,
     }
 
 
@@ -36,8 +37,9 @@ def cart_setup():
 def cart_model(dt):
     """A cart on a rail, sampled every dt seconds, with a constant push between samples.
 
-    State x = (position s, speed v), input u = acceleration. Exact zero-order hold:
-    s' = s + dt v + dt^2 u / 2,  v' = v + dt u.  Returns (A, B) of x' = A x + B u, PoRA (3.17).
+    State x = (position s, speed v), input u = acceleration. Exact zero-order hold of s'' = u, no Euler step:
+    s_{t+1} = s_t + dt v_t + dt^2 u_t / 2,  v_{t+1} = v_t + dt u_t (Astrom and Wittenmark,
+    Computer-Controlled Systems, chapter 2). Returns (A, B) of x_{t+1} = A x_t + B u_t, the form of PoRA (3.17).
     """
     A = np.array([[1.0, dt], [0.0, 1.0]])
     B = np.array([[0.5 * dt * dt], [dt]])
@@ -77,14 +79,16 @@ def solve_dare(A, B, Q, R, tol=1e-12, max_steps=20_000):
 
 @app.function
 def rollout(A, B, K, x0, n):
-    """The closed loop x_{t+1} = A x_t + B u_t with u_t = -K x_t for n steps. Returns (states, inputs)."""
+    """The closed loop x_{t+1} = A x_t + B u_t with u_t = -K x_t for n steps. Returns (states, inputs).
+
+    One product per step: x_{t+1} = (A - BK) x_t. The inputs follow afterwards as u_t = -K x_t.
+    """
+    Acl = A - B @ K
     xs = np.zeros((n + 1, A.shape[0]))
-    us = np.zeros((n, B.shape[1]))
     xs[0] = x0
     for t in range(n):
-        us[t] = -K @ xs[t]
-        xs[t + 1] = A @ xs[t] + B @ us[t]
-    return xs, us
+        xs[t + 1] = Acl @ xs[t]
+    return xs, -xs[:-1] @ K.T
 
 
 @app.function
@@ -104,11 +108,26 @@ def settle_time(xs, dt, band):
 
 
 @app.function
+def arrival_time(xs, dt, band):
+    """The first time at which |position| is within band times the start distance (inf if never)."""
+    s = np.abs(xs[:, 0])
+    inside = np.nonzero(s <= band * s[0])[0]
+    return math.inf if inside.size == 0 else float(inside[0] * dt)
+
+
+@app.function
+def overshoot(xs):
+    """How far the position passes the target, as a share of the start distance (0 if it never passes)."""
+    s = xs[:, 0] * np.sign(xs[0, 0])
+    return max(0.0, -float(np.min(s))) / abs(float(xs[0, 0]))
+
+
+@app.function
 def cart_lqr(q1, q2, r, n=None):
     """LQR for the cart with Q = diag(q1, q2) and R = r.
 
     Returns a dict: price P, gain K, Riccati steps, cost J = x0'Px0, a rollout of n steps from x0
-    (default: the long one of cart_setup), its error part, effort part and settle time.
+    (default: the long one of cart_setup), its error part, effort part, settle time, arrival time and overshoot.
     """
     cart = cart_setup()
     A, B = cart_model(cart["dt"])
@@ -119,12 +138,13 @@ def cart_lqr(q1, q2, r, n=None):
     return {
         "P": P, "K": K, "steps": steps, "J": float(cart["x0"] @ P @ cart["x0"]), "xs": xs, "us": us,
         "error": error, "effort": effort, "settle": settle_time(xs, cart["dt"], cart["band"]),
+        "arrive": arrival_time(xs, cart["dt"], cart["band"]), "overshoot": overshoot(xs),
     }
 
 
 @app.function
 def scalar_riccati(p, a, q, r):
-    """The Riccati right side for x' = a x + u with the cost q x^2 + r u^2: f(p) = a^2 p - (a p)^2 / (r + p) + q."""
+    """The Riccati right side for x_{t+1} = a x_t + u_t with the cost q x^2 + r u^2: f(p) = a^2 p - (a p)^2 / (r + p) + q."""
     return a * a * p - (a * p) ** 2 / (r + p) + q
 
 
@@ -196,15 +216,38 @@ def jury_stable(k1, k2, dt):
 
 
 @app.function
+def slider_values(lo, hi, step):
+    """Every value that a TangleLatex number with these bounds can send: lo + n step for n = 0, 1, ...
+
+    The widget rounds each value to two more decimals than step, so 0.05 + 19 * 0.05 arrives as exactly 1.0.
+    """
+    digits = len(f"{step:g}".partition(".")[2]) + 2
+    return [round(lo + n * step, digits) for n in range(int(round((hi - lo) / step)) + 1)]
+
+
+@app.function
+def loop_kind(radius, tol=1e-9):
+    """Name the closed loop from the largest eigenvalue modulus of A - BK.
+
+    "stable" below 1 - tol: the error dies out. "edge" within tol of 1: the error keeps its size.
+    "unstable" above 1 + tol: the error grows. Rounding puts some exact edge gains 1e-16 below 1; tol catches them.
+    """
+    if radius < 1.0 - tol:
+        return "stable"
+    return "edge" if radius <= 1.0 + tol else "unstable"
+
+
+@app.function
 def gain_cost(A, B, Q, R, K, x0):
     """Cost of the law u = -K x from x0: J(K) = x0' P_K x0.
 
-    P_K solves the Lyapunov equation P_K = Q + K'RK + (A - BK)' P_K (A - BK).
-    Returns (J, largest eigenvalue modulus of A - BK). J is inf if that modulus is 1 or more.
+    If loop_kind calls A - BK stable, P_K solves the Lyapunov equation P_K = Q + K'RK + (A - BK)' P_K (A - BK).
+    Returns (J, largest eigenvalue modulus of A - BK). On or beyond the edge J is inf: the error does not
+    die out, and a solution of the Lyapunov equation, if any, is not the cost (it can even be negative).
     """
     Acl = A - B @ K
     radius = float(np.max(np.abs(np.linalg.eigvals(Acl))))
-    if radius >= 1.0:
+    if loop_kind(radius) != "stable":
         return math.inf, radius
     n = A.shape[0]
     M = Q + K.T @ R @ K
@@ -216,13 +259,14 @@ def gain_cost(A, B, Q, R, K, x0):
 def cost_landscape(A, B, Q, R, x0, k1s, k2s):
     """J(K) of gain_cost for every gain K = (k1, k2) of a grid, in one batch (one input, two states).
 
-    Row i belongs to k2s[i], column j to k1s[j]. The entry is inf where A - BK is not stable.
+    Row i belongs to k2s[i], column j to k1s[j]. The entry is inf where loop_kind does not call A - BK stable.
     """
     n = A.shape[0]
     g1, g2 = np.meshgrid(np.asarray(k1s, float), np.asarray(k2s, float))
     Ks = np.stack([g1.ravel(), g2.ravel()], axis=1)[:, None, :]
     Acl = A[None] - np.einsum("ia,maj->mij", B, Ks)
-    stable = np.max(np.abs(np.linalg.eigvals(Acl)), axis=1) < 1.0
+    radii = np.max(np.abs(np.linalg.eigvals(Acl)), axis=1)
+    stable = np.array([loop_kind(float(x)) == "stable" for x in radii], dtype=bool)
     J = np.full(Ks.shape[0], np.inf)
     T = np.transpose(Acl[stable], (0, 2, 1))
     kron = np.einsum("mij,mkl->mikjl", T, T).reshape(-1, n * n, n * n)
@@ -243,11 +287,14 @@ def recall_cards():
         ("How do you get the LQR law from P?",
          "K = (R + B'PB)^-1 B'PA, then u = -Kx. At run time it is one matrix product."),
         ("Why does the Riccati iteration from P = 0 converge, and how fast in 1D?",
-         "Each step adds one step of horizon. Near p* each step shrinks the gap by the squared closed-loop pole."),
-        ("x' = a x + u with a = 2, and effort is very expensive. Where does LQR put the pole?",
-         "Near 1/a = 0.5, the mirror of the unstable pole. A loop that grows has an infinite cost."),
+         "P_j is the lowest cost with j steps left. It only grows with j, and the cost of any stabilizing gain "
+         "bounds it. So it converges. Near p* each step shrinks the gap by the squared closed-loop pole."),
+        ("x_{t+1} = a x_t + u_t (discrete time) with a = 2, and effort is very expensive. Where does LQR put the pole?",
+         "Near 1/a = 0.5, the mirror image of the unstable pole a in the unit circle. A loop that grows has an "
+         "infinite cost."),
         ("How do you compute the cost of any gain K?",
-         "Solve P_K = Q + K'RK + (A - BK)'P_K(A - BK), then J = x0'P_K x0. No gain beats the LQR gain."),
+         "If every eigenvalue of A - BK lies inside the unit circle: solve P_K = Q + K'RK + (A - BK)'P_K(A - BK), "
+         "then J = x0'P_K x0. Otherwise the cost is infinite. No gain beats the LQR gain."),
     ]
 
 
@@ -302,7 +349,8 @@ def test_price_matches_the_simulated_cost():
 @app.function
 def test_no_gain_beats_lqr():
     # 400 random gains near K* (seed 0), a 60 x 60 grid, and a central finite difference at K*.
-    # LQR is optimal for every gain, so no seed can make this test fail: false-failure probability 0.
+    # LQR is optimal for every gain, and gain_cost gives inf on and beyond the stability edge.
+    # So no seed can make this test fail: false-failure probability 0.
     A, B = cart_model(0.1)
     Q, R, x0 = np.diag([1.0, 0.0]), np.array([[1.0]]), np.array([1.0, 0.0])
     P, K, _ = solve_dare(A, B, Q, R)
@@ -313,7 +361,9 @@ def test_no_gain_beats_lqr():
     centers = (np.arange(60) + 0.5) * 4.0 / 60
     grid = cost_landscape(A, B, Q, R, x0, centers, centers[::-1])
     assert np.min(grid) >= best - 1e-9
-    assert abs(grid[7, 50] - gain_cost(A, B, Q, R, np.array([[centers[50], centers[::-1][7]]]), x0)[0]) < 1e-9
+    # One grid entry against the summed cost of 4,000 closed-loop steps (no Lyapunov solve): row 7 is k2, column 50 is k1.
+    xs, us = rollout(A, B, np.array([[centers[50], centers[::-1][7]]]), x0, 4000)
+    assert abs(grid[7, 50] - sum(cost_parts(xs, us, Q, R))) < 1e-9 * grid[7, 50]
     h = 1e-4
     for e in (np.array([[1.0, 0.0]]), np.array([[0.0, 1.0]])):
         slope = (gain_cost(A, B, Q, R, K + h * e, x0)[0] - gain_cost(A, B, Q, R, K - h * e, x0)[0]) / (2 * h)
@@ -321,9 +371,34 @@ def test_no_gain_beats_lqr():
 
 
 @app.function
+def test_every_slider_gain_costs_at_least_the_lqr_cost():
+    # Every (k1, k2) that the sliders of section 3 can send, rounded like the widget. Four of them lie
+    # exactly on the edge k2 = k1 dt / 2, where rounding can put the modulus 1e-16 below 1.
+    # There a 20,000-step rollout (no eigenvalues) keeps its size, so J must be inf, never negative.
+    cart = cart_setup()
+    dt, span, step = cart["dt"], cart["gain_span"], cart["gain_step"]
+    A, B = cart_model(dt)
+    q1, q2, r = cart["weights3"]
+    Q, R, x0 = np.diag([q1, q2]), np.array([[r]]), cart["x0"]
+    best = cart_lqr(q1, q2, r)["J"]
+    edge = []
+    for k1 in slider_values(step, span, step):
+        for k2 in slider_values(0.0, span, step):
+            J, radius = gain_cost(A, B, Q, R, np.array([[k1, k2]]), x0)
+            assert J == math.inf or J >= best - 1e-9
+            assert math.isfinite(J) == jury_stable(k1, k2, dt)
+            if loop_kind(radius) == "edge":
+                edge.append((k1, k2))
+    assert edge == [(1.0, 0.05), (2.0, 0.1), (3.0, 0.15), (4.0, 0.2)]
+    for k1, k2 in edge:
+        s = np.abs(rollout(A, B, np.array([[k1, k2]]), x0, 20_000)[0][:, 0])
+        assert 0.99 < np.max(s[-1000:]) / np.max(s[:1000]) < 1.01
+
+
+@app.function
 def test_cost_is_finite_exactly_inside_the_jury_region():
     # The Jury test (from the trace and the determinant) against the eigenvalues inside gain_cost.
-    # The grid avoids the exact edges.
+    # This grid stays off the edges; test_every_slider_gain_costs_at_least_the_lqr_cost covers the exact edges.
     for dt in (0.1, 0.05):
         A, B = cart_model(dt)
         Q, R, x0 = np.diag([1.0, 0.0]), np.array([[1.0]]), np.array([1.0, 0.0])
@@ -331,6 +406,77 @@ def test_cost_is_finite_exactly_inside_the_jury_region():
             for k2 in np.linspace(-0.51, 2.3 / dt, 23):
                 finite = math.isfinite(gain_cost(A, B, Q, R, np.array([[k1, k2]]), x0)[0])
                 assert finite == jury_stable(k1, k2, dt)
+
+
+@app.function
+def test_cart_model_is_the_exact_sampled_double_integrator():
+    # Zero-order hold: (A, B) are blocks of exp(M dt) with M = [[0, 1, 0], [0, 0, 1], [0, 0, 0]]
+    # (state s, v and the held push u). A Taylor series of exp gives it; M^3 = 0 makes it exact.
+    for dt in (0.1, 0.05, 0.7):
+        M = np.array([[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 0.0]]) * dt
+        E, term = np.eye(3), np.eye(3)
+        for k in range(1, 12):
+            term = term @ M / k
+            E = E + term
+        A, B = cart_model(dt)
+        assert np.max(np.abs(E[:2, :2] - A)) < 1e-15 and np.max(np.abs(E[:2, 2:] - B)) < 1e-15
+
+
+@app.function
+def test_doubling_all_weights_keeps_the_gain_and_doubles_the_price():
+    # Two separate Riccati iterations. The equation is linear in (P, Q, R) together, so P(2Q, 2R) = 2 P(Q, R).
+    A, B = cart_model(0.1)
+    for q1, q2, r in [(1.0, 0.0, 1.0), (0.3, 2.0, 0.05), (10.0, 5.0, 10.0)]:
+        Q, R = np.diag([q1, q2]), np.array([[r]])
+        P, K, _ = solve_dare(A, B, Q, R)
+        P2, K2, _ = solve_dare(A, B, 2 * Q, 2 * R)
+        assert np.max(np.abs(K2 - K)) < 1e-9 * np.max(np.abs(K))
+        assert np.max(np.abs(P2 - 2 * P)) < 1e-9 * np.max(np.abs(P))
+
+
+@app.function
+def test_settle_arrival_and_overshoot_of_known_sequences():
+    # A geometric decay rho^t first enters the band b at t = ceil(ln b / ln rho) and stays inside.
+    # The sign flip (-rho)^t has the same times and passes the target by rho at t = 1.
+    dt, band = 0.1, 0.02
+    for rho in (0.9, 0.5, 0.99):
+        t = math.ceil(math.log(band) / math.log(rho))
+        for sign in (1.0, -1.0):
+            xs = np.stack([(sign * rho) ** np.arange(3000), np.zeros(3000)], axis=1)
+            assert abs(arrival_time(xs, dt, band) - t * dt) < 1e-9
+            assert abs(settle_time(xs, dt, band) - t * dt) < 1e-9
+            assert abs(overshoot(xs) - (rho if sign < 0 else 0.0)) < 1e-12
+    # A path that enters the band at step 2, leaves it at step 3 (5 % past the target) and returns.
+    xs = np.array([[1.0, 0.0], [0.5, 0.0], [0.01, 0.0], [-0.05, 0.0], [0.001, 0.0], [0.0, 0.0]])
+    assert abs(arrival_time(xs, dt, band) - 0.2) < 1e-12 and abs(settle_time(xs, dt, band) - 0.4) < 1e-12
+    assert abs(overshoot(xs) - 0.05) < 1e-12
+
+
+@app.function
+def test_without_a_speed_price_the_overshoot_is_that_of_obc_example_3_4():
+    # OBC Example 3.4, p.3-14 (continuous time): Q = diag(q^2, 0), R = 1 gives the damping ratio 1/sqrt(2)
+    # for every q, so the overshoot is exp(-pi zeta / sqrt(1 - zeta^2)) = e^-pi. The sampled cart stays
+    # within 0.1 percentage point of it over the slider box of section 1, always outside the band.
+    # A price of speed q2 delays the arrival and shrinks the overshoot.
+    band = cart_setup()["band"]
+    for q1 in (0.1, 1.0, 10.0):
+        for r in (0.05, 1.0, 10.0):
+            runs = [cart_lqr(q1, q2, r, n=1000) for q2 in (0.0, 0.5, 2.0, 5.0)]
+            assert abs(runs[0]["overshoot"] - math.exp(-math.pi)) < 1e-3 and runs[0]["overshoot"] > band
+            assert all(a["arrive"] <= b["arrive"] for a, b in zip(runs, runs[1:]))
+            assert all(a["overshoot"] >= b["overshoot"] for a, b in zip(runs, runs[1:]))
+
+
+@app.function
+def test_the_stairs_grow_and_stay_below_the_cost_of_any_stable_gain():
+    # p_j, the lowest cost with j steps left, never falls. A stable gain k costs (q + r k^2) / (1 - (a - k)^2)
+    # from x = 1 (a geometric sum), and no p_j exceeds it. Growing and bounded: the stairs converge to p*.
+    for a, q, r in [(1.2, 1.0, 1.0), (2.0, 0.05, 20.0), (0.5, 2.0, 0.3)]:
+        ps = scalar_iterates(a, q, r, 400)
+        assert np.all(np.diff(ps) >= -1e-12 * ps[-1])
+        for k in np.linspace(a - 0.99, a + 0.99, 23):
+            assert np.max(ps) <= (q + r * k * k) / (1.0 - (a - k) ** 2) * (1 + 1e-12)
+        assert abs(ps[-1] - scalar_lqr(a, q, r)["p"]) < 1e-9 * ps[-1]
 
 
 @app.function
@@ -371,8 +517,9 @@ def test_expensive_control_mirrors_the_unstable_pole():
 
 
 @app.function
-def test_with_a_equal_to_1_the_price_is_the_kalman_variance():
+def test_with_a_equal_to_1_the_price_is_the_predicted_kalman_variance():
     # Duality with notebook 06: iterate the Kalman variance (predict adds q, update with noise r).
+    # The price is the predicted variance, just before an update, not the updated variance.
     for q, r in [(0.5, 2.0), (0.01, 5.0), (3.0, 0.1)]:
         var = 10.0
         for _ in range(5000):
@@ -431,7 +578,7 @@ def _(mo):
     mo.md(rf"""
     # LQR: cost weights, the Riccati equation and the closed loop
 
-    A robot cart on a rail must stop at its target. A hard push arrives fast but costs energy.
+    A robot cart on a rail must stop at its target. With a hard push the cart arrives fast, but the push costs energy.
     The linear quadratic regulator (LQR) writes both wishes as one cost and finds the best feedback gain.
     This notebook lets you move every number of that trade.
 
@@ -442,8 +589,14 @@ def _(mo):
     | OBC chapter 3, cross-checks with python-control | [`third_party/_digests/obc.md`](../../third_party/_digests/obc.md) |
 
     Notation: the state $x_t = (s_t, v_t)$ holds the position $s_t$ and the speed $v_t$.
-    The input $u_t$ is the push, an acceleration. The model is $x_{{t+1}} = A x_t + B u_t$, PoRA (3.17).
-    The time step is $\Delta t = {_cart["dt"]}$ s. The cart starts {_cart["x0"][0]:.0f} m from the target, at rest.
+    The input $u_t$ is the push, an acceleration. It stays constant for one time step $\Delta t = {_cart["dt"]}$ s.
+    Then the cart moves exactly: $s_{{t+1}} = s_t + \Delta t\, v_t + \Delta t^2 u_t / 2$ and $v_{{t+1}} = v_t + \Delta t\, u_t$.
+    In the form $x_{{t+1}} = A x_t + B u_t$ of PoRA (3.17), this gives
+
+    $$A = \begin{{pmatrix}} 1 & \Delta t \\ 0 & 1 \end{{pmatrix}}, \qquad B = \begin{{pmatrix}} \Delta t^2/2 \\ \Delta t \end{{pmatrix}}.$$
+
+    This is the exact sampling of $\ddot s = u$ with a held push, Åström and Wittenmark, *Computer-Controlled Systems*, chapter 2.
+    The cart starts {_cart["x0"][0]:.0f} m from the target, at rest.
     """)
     return
 
@@ -455,6 +608,7 @@ def _(mo):
 
     LQR does not ask you for a gain. It asks what you care about.
     At each step the error $x_t^\top Q x_t$ costs, and the push $u_t^\top R\, u_t$ costs.
+    Here $Q = \operatorname{diag}(q_1, q_2)$ and $R = r$, so the error costs $q_1 s_t^2 + q_2 v_t^2$ and the push costs $r\,u_t^2$.
     The cost $J$ adds both over all future steps, PoRA (3.21). LQR finds the inputs with the lowest $J$.
     They turn out to be a fixed gain times the state: $u_t = -K x_t$.
 
@@ -477,9 +631,9 @@ def _(TangleLatex, WEIGHT, mo):
                 "r": {"value": 1.0, "min_value": 0.05, "max_value": 10, "step": 0.05, "digits": 2, "color": WEIGHT},
             },
             notes={
-                "nq1": {"text": "price of distance to the target", "side": "top"},
-                "nq2": {"text": "price of speed", "side": "bottom"},
-                "nr": {"text": "price of each push", "side": "top"},
+                "nq1": {"text": "price of the squared distance", "side": "top"},
+                "nq2": {"text": "price of the squared speed", "side": "bottom"},
+                "nr": {"text": "price of the squared push", "side": "top"},
             },
             theme="light",
         )
@@ -493,7 +647,7 @@ def _(ObservablePlot, cost, mo):
     _v, _v0 = cost.values, cost.committed_values
     _n, _dt = _cart["n_plot"], _cart["dt"]
     design = cart_lqr(_v["q1"], _v["q2"], _v["r"])
-    _old = cart_lqr(_v0["q1"], _v0["q2"], _v0["r"], n=_n)
+    _old = design if _v0 == _v else cart_lqr(_v0["q1"], _v0["q2"], _v0["r"], n=_n)
 
     def _rows(run, key):
         _values = run["xs"][: _n + 1, 0] if key == "s" else run["us"][:_n, 0]
@@ -502,6 +656,7 @@ def _(ObservablePlot, cost, mo):
     position_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             y: { grid: true, label: "position s (m)" },
             x: { label: "time (s)" },
             marks: [
@@ -518,6 +673,7 @@ def _(ObservablePlot, cost, mo):
     push_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             y: { grid: true, label: "push u (m/s²)" },
             x: { label: "time (s)" },
             marks: [
@@ -544,7 +700,9 @@ def _(ObservablePlot, cost, mo):
                 $$P = \begin{{pmatrix}} {_p[0, 0]:.3f} & {_p[0, 1]:.3f} \\ {_p[1, 0]:.3f} & {_p[1, 1]:.3f} \end{{pmatrix}}, \qquad K = [{_k[0]:.3f},\ {_k[1]:.3f}].$$
 
                 The first push is $u_0 = -K x_0 = {design["us"][0, 0]:.2f}$.
-                The cart stays within {100 * _cart["band"]:.0f} % of its start distance after {design["settle"]:.1f} s.
+                The band is {100 * _cart["band"]:.0f} % of the start distance around the target.
+                The cart arrives in the band after {design["arrive"]:.1f} s and stays in it after {design["settle"]:.1f} s.
+                Its overshoot past the target is {100 * design["overshoot"]:.1f} % of the start distance.
                 """
             ),
         ],
@@ -557,21 +715,28 @@ def _(ObservablePlot, cost, mo):
 def _(cost, design, mo):
     _v = cost.values
     _twice = cart_lqr(2 * _v["q1"], 2 * _v["q2"], 2 * _v["r"], n=1)
+    # The same cart without a price of speed; 1,000 steps (100 s) hold its arrival and overshoot.
+    _free = design if _v["q2"] == 0 else cart_lqr(_v["q1"], 0.0, _v["r"], n=1000)
     mo.md(rf"""
-    **Analogy.** You carry a full cup of coffee to your desk. You want to arrive soon, but each hard step spills coffee.
-    $Q$ says how much you hate waiting. $R$ says how much you hate spills.
+    **Analogy.** You carry a full cup of coffee to your desk: hurry, and hard steps spill coffee.
+    $Q$ prices the wait, and $R$ prices the spills.
 
     **Do.** Predict first, then drag to check:
 
-    1. Double $q_1$ and double $r$. Does the motion change?
+    1. Double all three weights $q_1$, $q_2$ and $r$. Does the motion change?
     2. Drag $r$ down to 0.05. How big is the first push? When does the cart arrive?
-    3. Raise $q_2$ from 0. Does the cart arrive sooner or later? Does it overshoot?
+    3. Click Reset. Raise $q_2$ to 0.5, then to 5. Does the cart arrive sooner or later? Does it overshoot?
 
     **Observe.** The error part is $\sum x_t^\top Q x_t = {design["error"]:.3f}$ and the effort part is $\sum r\,u_t^2 = {design["effort"]:.3f}$.
     Their sum, ${design["error"] + design["effort"]:.3f}$, equals $x_0^\top P x_0 = {design["J"]:.3f}$.
     The price matrix $P$ knows the total cost before the cart moves.
     Double all three weights, and the gain stays $K = [{_twice["K"][0, 0]:.3f},\ {_twice["K"][0, 1]:.3f}]$.
     Only the cost doubles, to $J = {_twice["J"]:.3f}$.
+
+    With $q_2 = 0$ the cart arrives after {_free["arrive"]:.1f} s and overshoots by {100 * _free["overshoot"]:.1f} %.
+    For any $q_1$ and $r$ this overshoot is larger than the band (fourth derivation).
+    A small $q_2$ pulls the overshoot into the band, so the settle time can drop at first.
+    A large $q_2$ makes the cart creep, so it arrives later.
     """)
     return
 
@@ -588,8 +753,12 @@ def _(mo):
     $$P = A^\top P A - A^\top P B\,(R + B^\top P B)^{-1} B^\top P A + Q.$$
 
     Start with $P = 0$ and repeat. Each step adds one step of horizon, PoRA (3.19).
-    The limit solves the equation, PoRA (3.22). Here the state is one number: $x_{t+1} = a\,x_t + u_t$.
-    Then $P$ is one number $p$, and the price of the state $x$ is $p\,x^2$.
+    The price grows with each step. But it stays below the cost of any gain that makes the error die out.
+    So the steps converge if such a gain exists, and the limit solves the equation, PoRA (3.22).
+
+    Here the state is one number: $x_{t+1} = a\,x_t + u_t$. Then $P$ is one number $p$, and the price of the state $x$ is $p\,x^2$.
+    The push $u_t = -k\,x_t$ gives $x_{t+1} = (a - k)\,x_t$. The factor $a - k$ is the closed-loop pole.
+    If its size is below 1, the error dies out.
     """)
     return
 
@@ -604,13 +773,15 @@ def _(MODEL, TangleLatex, WEIGHT, mo):
             ),
             parameters={
                 "a": {"value": 1.2, "min_value": 0.1, "max_value": 2.0, "step": 0.05, "digits": 2, "color": MODEL},
-                "r": {"value": 1.0, "min_value": 0.05, "max_value": 20, "step": 0.05, "digits": 2, "color": WEIGHT},
+                # One pixel per step: a drag from 1 to 20 is 380 px, not 2,660 px.
+                "r": {"value": 1.0, "min_value": 0.05, "max_value": 20, "step": 0.05, "digits": 2, "color": WEIGHT,
+                      "pixels_per_step": 1},
                 "q": {"value": 1.0, "min_value": 0.05, "max_value": 5, "step": 0.05, "digits": 2, "color": WEIGHT},
             },
             notes={
-                "na": {"text": "growth per step without a push", "side": "top"},
-                "nr": {"text": "price of each push", "side": "bottom"},
-                "nq": {"text": "price of the error", "side": "top"},
+                "na": {"text": "factor per step, no push", "side": "top"},
+                "nr": {"text": "price of the squared push", "side": "bottom"},
+                "nq": {"text": "price of the squared error", "side": "top"},
             },
             theme="light",
         )
@@ -631,6 +802,7 @@ def _(ObservablePlot, mo, riccati):
     stairs_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             x: { label: "price with j steps left", domain: [0, top] },
             y: { label: "price with j + 1 steps left", domain: [0, top], grid: true },
             marks: [
@@ -656,7 +828,8 @@ def _(ObservablePlot, mo, riccati):
     pole_plot = ObservablePlot(
         """
         Plot.plot({
-            x: { type: "log", label: "price of each push r", domain: [0.01, 100], ticks: [0.01, 0.1, 1, 10, 100], tickFormat: "~g" },
+            width, height,
+            x: { type: "log", label: "price of effort r", domain: [0.01, 100], ticks: [0.01, 0.1, 1, 10, 100], tickFormat: "~g" },
             y: { label: "closed-loop pole a − k", domain: [0, 1], grid: true },
             marks: [
                 Plot.ruleY([limit], { stroke: "#888888", strokeDasharray: "4,3" }),
@@ -683,8 +856,9 @@ def _(ObservablePlot, mo, riccati):
             mo.hstack([stairs_plot, pole_plot], justify="start", gap=1),
             mo.md(
                 rf"""
-                Left: the right side $f(p)$ (blue) meets the diagonal $f(p) = p$ (gray) at $p^* = {price["p"]:.4f}$ (black dot).
+                Left: the right side $f(p)$ (blue) meets the diagonal $y = p$ (gray) at $p^* = {price["p"]:.4f}$ (black dot).
                 The blue stairs start at $p = 0$. Each stair adds one step of horizon.
+                A move up to the blue curve is one Riccati step. A move across to the diagonal makes the result the next input.
                 Right: the closed-loop pole $a - k$ for each price of effort $r$ (purple). The magenta dot marks your $r$.
                 The dashed line is the limit for large $r$: ${pole_limit(_v["a"]):.3f}$. While you drag, dashed gray curves keep the old ones.
                 """
@@ -700,8 +874,8 @@ def _(mo, price, riccati):
     _v = riccati.values
     _steps, _factor = stairs_to_the_fixed_point(_v["a"], _v["q"], _v["r"])
     mo.md(rf"""
-    **Analogy.** A chess player looks one move ahead, then two, then three.
-    At some depth, a deeper look changes nothing. The Riccati stairs do the same with the price $p$.
+    **Analogy.** A phone bill halves every month, and each stair adds one more month to the total.
+    The total grows, but the far months cost little, so it settles.
 
     **Do.** Predict first, then drag to check:
 
@@ -710,9 +884,10 @@ def _(mo, price, riccati):
     3. Drag $r$ down to 0.05. What happens to the gain $k$ and to the pole?
 
     **Observe.** Now $p^* = {price["p"]:.4f}$, the gain is $k = a\,p^*/(r + p^*) = {price["k"]:.4f}$, and the pole is $a - k = {price["pole"]:.4f}$.
-    Without a push the state would grow by the factor $a = {_v["a"]:.2f}$ at each step.
+    Without a push, each step multiplies the state by $a = {_v["a"]:.2f}$.
     The stairs reach $p^*$ to six digits after {_steps} steps.
-    Near $p^*$ each stair shrinks the gap by the factor ${_factor:.4f}$. That is $(a - k)^2 = {price["pole"] ** 2:.4f}$.
+    Near $p^*$ each stair shrinks the gap by the factor ${_factor:.4f}$.
+    That is close to $(a - k)^2 = {price["pole"] ** 2:.4f}$, the slope of $f$ at $p^*$.
     """)
     return
 
@@ -726,8 +901,12 @@ def _(mo):
 
     The price gives the gain: $K = (R + B^\top P B)^{{-1}} B^\top P A$, PoRA (3.23).
     The law $u_t = -K x_t$ closes the loop: $x_{{t+1}} = (A - BK)\,x_t$.
-    Any other gain has a cost too. Its price $P_K$ solves the Lyapunov equation
-    $P_K = Q + K^\top R K + (A - BK)^\top P_K (A - BK)$.
+    Any other gain $K$ has a cost too. Suppose every eigenvalue of $A - BK$ lies inside the unit circle.
+    Then the cost is $x_0^\top P_K x_0$, and the price $P_K$ solves the Lyapunov equation
+
+    $$P_K = Q + K^\top R K + (A - BK)^\top P_K (A - BK).$$
+
+    Otherwise the error does not die out, and the cost is infinite.
     Try to beat LQR by hand. This section keeps the weights $q_1 = {_q1:g}$, $q_2 = {_q2:g}$, $r = {_r:g}$.
     """)
     return
@@ -749,7 +928,7 @@ def _():
 
 @app.cell(hide_code=True)
 def _(TangleLatex, WEIGHT, mo):
-    _span = cart_setup()["gain_span"]
+    _span, _step = cart_setup()["gain_span"], cart_setup()["gain_step"]
     gain = mo.ui.anywidget(
         TangleLatex(
             latex=(
@@ -759,8 +938,8 @@ def _(TangleLatex, WEIGHT, mo):
                 r"\end{aligned}"
             ),
             parameters={
-                "k1": {"value": 2.0, "min_value": 0.05, "max_value": _span, "step": 0.05, "digits": 2, "color": WEIGHT},
-                "k2": {"value": 1.0, "min_value": 0.0, "max_value": _span, "step": 0.05, "digits": 2, "color": WEIGHT},
+                "k1": {"value": 2.0, "min_value": _step, "max_value": _span, "step": _step, "digits": 2, "color": WEIGHT},
+                "k2": {"value": 1.0, "min_value": 0.0, "max_value": _span, "step": _step, "digits": 2, "color": WEIGHT},
             },
             notes={
                 "nk1": {"text": "push per meter of distance", "side": "top"},
@@ -790,6 +969,7 @@ def _(ObservablePlot, game, gain, landscape, mo):
     bowl_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             x: { domain: [0, span], label: "k1: push per meter" },
             y: { domain: [0, span], label: "k2: push per m/s" },
             color: { type: "log", domain: [1, 10], range: ["#ffffff", "#5f5f5f"], clamp: true, legend: true,
@@ -799,8 +979,8 @@ def _(ObservablePlot, game, gain, landscape, mo):
                 Plot.contour(v, { width: n, height: n, x1: 0, y1: span, x2: span, y2: 0,
                                   thresholds: [1.1, 1.5, 2, 4], stroke: "#999999", fill: "none", strokeWidth: 0.8 }),
                 Plot.areaY(wedge, { x: "k1", y1: 0, y2: "k2", fill: "#222222" }),
-                Plot.text([wedge[1]], { x: "k1", y: "k2", text: () => "unstable", textAnchor: "end",
-                                        dx: -6, dy: -9, fontSize: 12, fontWeight: "bold", fill: "white" }),
+                Plot.text([label], { x: "k1", y: "k2", text: () => "unstable", textAnchor: "end",
+                                     fontSize: 10, fontWeight: "bold", fill: "white" }),
                 Plot.dot([before], { x: "k1", y: "k2", stroke: "#888888", r: 6, strokeWidth: 1.5 }),
                 Plot.dot([best], { x: "k1", y: "k2", symbol: "times", stroke: "#222222", r: 7, strokeWidth: 2.5 }),
                 Plot.dot([now], { x: "k1", y: "k2", fill: "#a23b78", stroke: "white", r: 6 }),
@@ -812,6 +992,8 @@ def _(ObservablePlot, game, gain, landscape, mo):
             "n": landscape["n"],
             "span": landscape["span"],
             "wedge": [{"k1": 0.0, "k2": 0.0}, {"k1": landscape["span"], "k2": jury_edge(landscape["span"], _cart["dt"])}],
+            # The label sits inside the black wedge, at its thick end.
+            "label": {"k1": 0.985 * landscape["span"], "k2": 0.45 * jury_edge(landscape["span"], _cart["dt"])},
             "best": {"k1": float(_best[0]), "k2": float(_best[1])},
             "now": {"k1": _v["k1"], "k2": _v["k2"]},
             "before": {"k1": _v0["k1"], "k2": _v0["k2"]},
@@ -822,6 +1004,7 @@ def _(ObservablePlot, game, gain, landscape, mo):
     track_plot = ObservablePlot(
         """
         Plot.plot({
+            width, height,
             y: { domain: [-1.5, 1.5], grid: true, label: "position s (m)" },
             x: { label: "time (s)" },
             marks: [
@@ -847,7 +1030,7 @@ def _(ObservablePlot, game, gain, landscape, mo):
             mo.md(
                 rf"""
                 Left: the cost of each gain divided by the LQR cost. Darker is worse.
-                In the black wedge below the line $k_2 = k_1 \Delta t / 2$ the loop is unstable.
+                In the black wedge below the line $k_2 = k_1 \Delta t / 2$ the loop is unstable. On the line itself the error keeps its size.
                 The black cross marks the LQR gain $K^* = [{_best[0]:.3f},\ {_best[1]:.3f}]$. The magenta dot marks your gain.
                 Right: the position with your gain (blue) and with $K^*$ (dark gray).
                 While you drag, a gray ring keeps the old gain and a dashed gray line its motion.
@@ -861,10 +1044,16 @@ def _(ObservablePlot, game, gain, landscape, mo):
 
 @app.cell(hide_code=True)
 def _(game, mo, trial):
-    if math.isfinite(trial["J"]):
+    _kind = loop_kind(trial["radius"])
+    if _kind == "stable":
         _verdict = (
             rf"Your gain costs $J(K) = {trial['J']:.3f}$. That is {100 * (trial['J'] / game['J'] - 1):.1f} % above"
             rf" $J(K^*) = {game['J']:.3f}$. The eigenvalues of $A - BK$ have the largest modulus {trial['radius']:.4f}."
+        )
+    elif _kind == "edge":
+        _verdict = (
+            rf"Your gain sits on the stability edge. The eigenvalues of $A - BK$ have the modulus {trial['radius']:.4f}."
+            r" The error neither dies out nor grows, so the cost is infinite."
         )
     else:
         _verdict = (
@@ -872,17 +1061,17 @@ def _(game, mo, trial):
             r" The error grows, and the cost is infinite."
         )
     mo.md(rf"""
-    **Analogy.** You set a shower tap. Turn it hard, and the water swings between hot and cold. Turn it softly, and you wait.
-    The gray bowl shows every way to turn the tap. LQR sits at its bottom.
+    **Analogy.** Turn a shower tap hard, and the water swings between hot and cold, but a soft turn makes you wait.
+    The gray bowl shows every way to turn the tap, and LQR sits at its bottom.
 
     **Do.** Predict first, then drag to check:
 
     1. Can any dot beat the cross? Drag $k_1$ and $k_2$ and watch the cost.
-    2. Set $k_2$ to 0. What does the cart do?
-    3. Drag $k_1$ up to 4. Is a harder push always better?
+    2. Click Reset. Drag $k_2$ down to 0.1, then to 0. What does the cart do each time?
+    3. Click Reset, then drag $k_1$ up to 4. Is a harder push always better?
 
     **Observe.** {_verdict}
-    Below 1 the error dies out. Above 1 it grows.
+    Below 1 the error dies out. At 1 it keeps its size. Above 1 it grows.
     """)
     return
 
@@ -900,12 +1089,22 @@ def _(mo):
 
             $$u = -(R + B^\top P B)^{-1} B^\top P A\, x = -Kx.$$
 
-            Put this $u$ back into $c(u)$. Every term is quadratic in $x$, and the matrix is the right side of the Riccati equation.
+            Put this $u$ back into $c(u)$. Expand the last term and collect the terms in $K$:
+
+            $$c(-Kx) = x^\top \big(Q + A^\top P A - 2 A^\top P B K + K^\top (R + B^\top P B) K\big)\, x.$$
+
+            The gain obeys $(R + B^\top P B) K = B^\top P A$.
+            So the last term is $x^\top K^\top B^\top P A\, x = x^\top A^\top P B K\, x$, and one of the two middle terms cancels:
+
+            $$c(-Kx) = x^\top \big(Q + A^\top P A - A^\top P B\,(R + B^\top P B)^{-1} B^\top P A\big)\, x.$$
+
+            The matrix in the brackets is the right side of the Riccati equation, PoRA (3.19).
             The test `test_one_bellman_step_gives_the_riccati_right_side` finds the best $u$ by brute force.
             The test `test_riccati_iteration_matches_the_eigenvector_solution` solves the equation by a second method.
+            That method uses eigenvectors, Pappas, Laub and Sandell, IEEE TAC 25(4), 1980.
             """),
             "Derivation: the scalar price, its slope and the mirror pole": mo.md(r"""
-            With $A = a$ and $B = 1$ the equation reads
+            This derivation is ours. It starts from PoRA (3.22). With $A = a$ and $B = 1$ the equation reads
 
             $$p = a^2 p - \frac{(ap)^2}{r + p} + q = q + \frac{a^2 r\,p}{r + p}.$$
 
@@ -918,25 +1117,56 @@ def _(mo):
             $$k = \frac{a\,p}{r + p}, \qquad a - k = \frac{a\,r}{r + p}.$$
 
             The price obeys $p\,(1 - (a - k)^2) = q + r\,k^2 > 0$. So the pole always lies inside the unit circle.
+
+            Why do the stairs converge? Costs are never negative, so a longer horizon never costs less: $p_{j+1} \ge p_j$.
+            A stable gain $k$ costs $(q + r\,k^2)/(1 - (a - k)^2)$ from $x = 1$, and no $p_j$ exceeds that cost.
+            A growing, bounded sequence converges.
             The slope of the right side is $f'(p) = a^2 r^2 / (r + p)^2$, which equals $(a - k)^2$ at $p^*$.
             That slope sets the speed of the stairs.
+
             For large $r$ and $a > 1$, the price grows like $p \approx r\,(a^2 - 1)$, so the pole tends to $1/a$.
-            For $a = 1$ the equation is $p^2 - q\,p - q\,r = 0$: the steady Kalman variance of [notebook 06](06_kalman_1d.py).
+            The point $1/a$ is the mirror image of $a$ in the unit circle.
+            For $a = 1$ the equation is $p^2 - q\,p - q\,r = 0$.
+            That is the steady predicted variance $\bar P_\infty$ of [notebook 06](06_kalman_1d.py), just before each update.
             Control and estimation share one equation.
-            Tests: `test_scalar_closed_form_is_the_limit_of_the_iteration`, `test_the_slope_at_the_fixed_point_is_the_squared_pole`,
-            `test_expensive_control_mirrors_the_unstable_pole` and `test_with_a_equal_to_1_the_price_is_the_kalman_variance`.
+            Tests: `test_scalar_closed_form_is_the_limit_of_the_iteration`, `test_the_stairs_grow_and_stay_below_the_cost_of_any_stable_gain`,
+            `test_the_slope_at_the_fixed_point_is_the_squared_pole`, `test_expensive_control_mirrors_the_unstable_pole`
+            and `test_with_a_equal_to_1_the_price_is_the_predicted_kalman_variance`.
             """),
             "Derivation: the cost of any gain, and the stability edge": mo.md(r"""
             With $u = -Kx$ the state follows $x_t = (A - BK)^t x_0$. Each step costs $x_t^\top (Q + K^\top R K)\, x_t$.
-            The sum is $x_0^\top P_K x_0$, where $P_K = Q + K^\top R K + (A - BK)^\top P_K (A - BK)$.
-            The sum is finite only if every eigenvalue of $A - BK$ lies inside the unit circle.
+            Suppose every eigenvalue of $A - BK$ lies inside the unit circle. Then $x_t$ dies out, and the sum is finite:
+
+            $$J(K) = x_0^\top P_K x_0, \qquad P_K = \sum_{t=0}^{\infty} \big((A - BK)^\top\big)^t (Q + K^\top R K)\,(A - BK)^t.$$
+
+            Split off the first term of the sum: $P_K = Q + K^\top R K + (A - BK)^\top P_K (A - BK)$.
+            This is the Lyapunov equation, Åström and Wittenmark, *Computer-Controlled Systems*, chapter 3.
+            If an eigenvalue lies on or outside the circle, the error of the cart does not die out. The cost is infinite.
+            The Lyapunov equation can then still have a solution, and $x_0^\top P_K x_0$ can even be negative. That number is not the cost.
             For the LQR gain, $P_K$ equals the Riccati solution $P$.
             Every other gain costs more, because LQR is the best of all input sequences, not only of linear laws.
 
-            For the sampled cart, $A - BK$ has the trace $2 - k_1 \Delta t^2/2 - k_2 \Delta t$ and the determinant $1 - k_2 \Delta t + k_1 \Delta t^2/2$.
+            For the sampled cart of the notation paragraph,
+
+            $$A - BK = \begin{pmatrix} 1 - k_1 \Delta t^2/2 & \Delta t - k_2 \Delta t^2/2 \\ -k_1 \Delta t & 1 - k_2 \Delta t \end{pmatrix}.$$
+
+            It has the trace $2 - k_1 \Delta t^2/2 - k_2 \Delta t$ and the determinant $1 - k_2 \Delta t + k_1 \Delta t^2/2$.
             The Jury test of $z^2 - \text{trace}\, z + \text{det}$ gives the stable region: $k_1 > 0$ and $k_1 \Delta t/2 < k_2 < 2/\Delta t$.
-            Tests: `test_price_matches_the_simulated_cost`, `test_no_gain_beats_lqr` and `test_cost_is_finite_exactly_inside_the_jury_region`.
+            Source of the Jury test: Åström and Wittenmark, *Computer-Controlled Systems*, chapter 3.
+            On the edge $k_2 = k_1 \Delta t / 2$ the determinant is 1.
+            Inside the slider box the eigenvalues on this edge are a complex pair on the unit circle. So the error keeps its size.
+            Tests: `test_price_matches_the_simulated_cost`, `test_no_gain_beats_lqr`, `test_every_slider_gain_costs_at_least_the_lqr_cost`
+            and `test_cost_is_finite_exactly_inside_the_jury_region`.
+            `test_cart_model_is_the_exact_sampled_double_integrator` checks $A$ and $B$.
             The gains of the repository lesson and of OBC come out again in `test_repository_and_obc_gains`.
+            """),
+            "Derivation: the overshoot without a price of speed": mo.md(rf"""
+            OBC Example 3.4 solves the continuous-time cart: $Q = \operatorname{{diag}}(q^2, 0)$ and $R = 1$ give $K = [q,\ \sqrt{{2q}}]$.
+            The closed loop $\ddot s + \sqrt{{2q}}\,\dot s + q\,s = 0$ has the damping ratio $\zeta = 1/\sqrt 2$ for every $q$.
+            From $s = 1$ at rest, its overshoot is $e^{{-\pi \zeta / \sqrt{{1 - \zeta^2}}}} = e^{{-\pi}} = {100 * math.exp(-math.pi):.1f}$ %.
+            Divide the cost by $r$: with $q_2 = 0$ the cart of section 1 is this example with $q = \sqrt{{q_1/r}}$.
+            Over the slider box, the sampled cart stays within 0.1 percentage point of this overshoot. So the cart always leaves the band again.
+            Test: `test_without_a_speed_price_the_overshoot_is_that_of_obc_example_3_4`.
             """),
         }
     )
@@ -960,13 +1190,15 @@ def _(mo):
                     A small gain lets the error part $\sum x^\top Q x$ grow. LQR finds the gain with the lowest sum.
                     The Riccati equation gives the price $P$ of the future.
                     The gain $K = (R + B^\top P B)^{-1} B^\top P A$ weighs today's push against that price.
-                    In section 3, no dot beats the cross. A gain that is too big even makes the sampled loop unstable.
+                    In section 3, no dot beats the cross.
+                    A stiff gain $k_1$ with too little speed gain $k_2$ even makes the sampled loop unstable: the black wedge.
                     """)
                 }
             ),
             mo.md(r"""
-            **Gap check.** If the answer did not come, reread section 1 and the first derivation.
-            Then read lesson 3 of [`fundamentals/closed_loop/README.md`](../../fundamentals/closed_loop/README.md), PoRA equations (3.17) to (3.23).
+            **Gap check.** If the answer did not come, reread sections 1 and 3, and the first and third derivations.
+            Then read lesson 3 of [`fundamentals/closed_loop/README.md`](../../fundamentals/closed_loop/README.md).
+            Its source is the section "Discrete-time LQR" of [PoRA chapter 3](https://porabook.com/book/closed-loop-control/), equations (3.17) to (3.23).
             For a second view, read section 6 of the [OBC digest](../../third_party/_digests/obc.md): OBC chapter 3, Theorem 3.2 and Example 3.4.
             """),
         ]

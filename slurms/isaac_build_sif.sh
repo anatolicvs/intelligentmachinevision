@@ -8,7 +8,7 @@
 #SBATCH --error=logs/%x_%j.err
 #
 # Build the Singularity (.sif) containers for TurtleBot3 Lime x Isaac Sim 6.2
-# (replaces Docker on a cluster without Docker). Submit from the repository root.
+# on a Slurm cluster (replaces Docker). Submit from the repository root.
 #
 # NOTE: Building pulls Ubuntu/ROS/Isaac Sim wheels from Docker Hub and
 # pypi.nvidia.com. If compute nodes on your partition have no internet access,

@@ -67,7 +67,7 @@ def regret_by_arm(means, counts):
 
 @app.function
 def eps_greedy_floor(eps, means):
-    """Expected regret per pull of the random pulls alone: epsilon times the mean gap."""
+    """Expected regret per pull of the random pulls alone: epsilon times the mean gap (derived in this notebook)."""
     return eps * mean_gap(means)
 
 
@@ -85,6 +85,13 @@ def late_slopes(regret_runs):
     slopes = np.array([late_slope(r) for r in np.atleast_2d(regret_runs)])
     two_se = 2.0 * slopes.std(ddof=1) / math.sqrt(len(slopes)) if len(slopes) > 1 else 0.0
     return float(slopes.mean()), float(two_se)
+
+
+@app.function
+def late_mean(per_pull):
+    """Mean of a per-pull quantity over all runs and over the second half of the pulls: the window of late_slope."""
+    per_pull = np.atleast_2d(per_pull)
+    return float(per_pull[:, per_pull.shape[1] // 2:].mean())
 
 
 @app.function
@@ -120,6 +127,48 @@ def run_eps_greedy(means, eps, horizon, runs, seed):
 
 
 @app.function
+def q_before_each_pull(actions, rewards, n_arms):
+    """Q(a) before each pull: the mean reward of the earlier pulls of arm a, 0 before its first pull.
+
+    actions and rewards have the shape (runs, T). The result has the shape (runs, T, n_arms).
+    """
+    actions = np.atleast_2d(actions)
+    rewards = np.atleast_2d(np.asarray(rewards, dtype=float))
+    hit = (actions[..., None] == np.arange(n_arms)).astype(float)
+    counts = np.cumsum(hit, axis=1) - hit
+    sums = np.cumsum(hit * rewards[..., None], axis=1) - hit * rewards[..., None]
+    return sums / np.maximum(counts, 1.0)
+
+
+@app.function
+def greedy_gap_before_each_pull(means, actions, rewards):
+    """Gap of the greedy arm before each pull, given the history: the mean Delta_a over the arms that tie for the largest Q(a)."""
+    gaps = arm_gaps(means)
+    q = q_before_each_pull(actions, rewards, len(gaps))
+    top = q == q.max(axis=-1, keepdims=True)
+    return (top * gaps).sum(axis=-1) / top.sum(axis=-1)
+
+
+@app.function
+def expected_cost_per_pull(eps, means, actions, rewards):
+    """E[Delta_{a_t} | history] of epsilon-greedy: eps times the mean gap plus (1 - eps) times the gap of the greedy arm."""
+    return eps_greedy_floor(eps, means) + (1.0 - eps) * greedy_gap_before_each_pull(means, actions, rewards)
+
+
+@app.function
+def greedy_lock_in(means):
+    """Pure greedy (epsilon = 0, Q = 0 before the first pull, random ties) keeps arm a forever with probability mu_a / sum_b mu_b."""
+    means = np.asarray(means, dtype=float)
+    return means / means.sum()
+
+
+@app.function
+def greedy_lock_in_slope(means):
+    """Expected regret per pull of pure greedy after its lock-in: sum_a Delta_a mu_a / sum_b mu_b."""
+    return float(arm_gaps(means) @ greedy_lock_in(means))
+
+
+@app.function
 def ucb_index(q, n, t, c):
     """U(a) = Q(a) + c sqrt(ln t / N(a)) (Sutton and Barto, eq. 2.10). An untried arm (N = 0) gets +inf."""
     n = np.asarray(n, dtype=float)
@@ -129,8 +178,9 @@ def ucb_index(q, n, t, c):
 
 @app.function
 def run_ucb(means, c, horizon, runs, seed, noise_free=False):
-    """UCB on Bernoulli arms: at pull t = 1, 2, ... take the arm with the largest U(a). Ties break at random.
+    """UCB on Bernoulli arms: at pull t = 1, 2, ... take the arm with the largest U(a).
 
+    An untried arm goes first. Ties break at random, among untried arms and among equal indices.
     With noise_free=True each pull pays exactly mu_a. Returns (actions, rewards), each of the shape (runs, horizon).
     """
     means = np.asarray(means, dtype=float)
@@ -141,8 +191,12 @@ def run_ucb(means, c, horizon, runs, seed, noise_free=False):
     actions = np.empty((runs, horizon), dtype=np.int64)
     rewards = np.empty((runs, horizon))
     for t in range(1, horizon + 1):
-        index = ucb_index(sums / np.maximum(counts, 1.0), counts, t, c)
-        a = np.argmax(index + 1e-9 * rng.random((runs, k)), axis=1)
+        tie = rng.random((runs, k))
+        if t <= k:
+            # Pull t takes a random untried arm, so the first k pulls try every arm once, in a random order.
+            a = np.argmax((counts == 0) * (1.0 + tie), axis=1)
+        else:
+            a = np.argmax(ucb_index(sums / np.maximum(counts, 1.0), counts, t, c) + 1e-9 * tie, axis=1)
         r = means[a] if noise_free else (rng.random(runs) < means[a]).astype(float)
         counts[rows, a] += 1.0
         sums[rows, a] += r
@@ -164,13 +218,13 @@ def ucb_snapshot(actions, rewards, t, c, n_arms):
 
 @app.function
 def hoeffding_miss_bound(c, t):
-    """For N rewards in [0, 1]: P(mu_a > Q(a) + c sqrt(ln t / N)) <= exp(-2 c^2 ln t) = t^(-2 c^2) (Hoeffding)."""
+    """For N independent rewards in [0, 1]: P(mu_a > Q(a) + c sqrt(ln t / N)) <= exp(-2 c^2 ln t) = t^(-2 c^2) (Hoeffding)."""
     return float(t) ** (-2.0 * c * c)
 
 
 @app.function
 def noise_free_pull_bound(c, gap, horizon):
-    """With exact rewards, UCB pulls an arm with the gap Delta > 0 at most c^2 ln T / Delta^2 + 1 times."""
+    """With exact rewards, UCB pulls an arm with the gap Delta > 0 at most c^2 ln T / Delta^2 + 1 times (derived here)."""
     return c * c * np.log(horizon) / gap**2 + 1.0
 
 
@@ -181,26 +235,53 @@ def noise_free_regret_bound(c, means, horizon):
 
 
 @app.function
+def noisy_regret_bound(c, means, horizon):
+    """For rewards in [0, 1] and c > 1: E[regret_T] <= sum_{a: Delta_a > 0} (4 c^2 ln T / Delta_a + c^2 / (c^2 - 1)).
+
+    Bubeck and Cesa-Bianchi (2012), theorem 2.1 and eq. 2.4, with alpha = 2 c^2: their bonus sqrt(alpha ln t / (2 N(a)))
+    is c sqrt(ln t / N(a)). The theorem needs alpha > 2, so the result is inf (no guarantee) for c <= 1.
+    """
+    if c <= 1.0:
+        return math.inf
+    return float(sum(4.0 * c * c * math.log(horizon) / d + c * c / (c * c - 1.0) for d in arm_gaps(means) if d > 0))
+
+
+@app.function
+def tex_number(x, decimals):
+    """x >= 0 as LaTeX text with at least two significant digits: `decimals` decimals, or m x 10^e below 10^(1 - decimals).
+
+    The mantissa is rounded first, so 9.98e-4 prints as 1.0 x 10^-3. Zero prints with `decimals` decimals.
+    """
+    if x == 0.0 or x >= 10.0 ** (1 - decimals):
+        return f"{x:.{decimals}f}"
+    mantissa, exponent = f"{x:.1e}".split("e")
+    return rf"{mantissa} \times 10^{{{int(exponent)}}}"
+
+
+@app.function
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What does the regret of a bandit algorithm measure?",
-         "The expected reward lost against an oracle that always pulls the best arm: "
-         "regret_T = T mu* - sum_t mu(a_t) = sum_a Delta_a N_T(a)."),
+         "The expected reward lost against an oracle that always pulls the best arm. "
+         "It equals T mu* - sum_t mu_{a_t}, and grouped by arm, sum_a Delta_a N_T(a)."),
         ("Why does epsilon-greedy with a fixed epsilon have linear regret?",
-         "A share epsilon of all pulls stays random forever. Each random pull costs the mean gap, "
-         "so the regret grows by epsilon times the mean gap per pull."),
+         "A share epsilon of all pulls stays random forever. Each random pull costs the mean gap on average. "
+         "So the regret grows by at least epsilon times the mean gap per pull. "
+         "It grows by exactly that once the greedy arm is the best arm."),
         ("Write the UCB rule and name each part.",
-         "a_t = argmax_a (Q(a) + c sqrt(ln t / N(a))). Q(a): sample mean. N(a): pulls of arm a. "
-         "c: exploration weight. t: the current pull."),
+         "a_t = argmax_a (Q(a) + c sqrt(ln t / N(a))). An untried arm goes first. Q(a): sample mean. "
+         "N(a): pulls of arm a. c: exploration weight. t: the current pull."),
         ("Why does the UCB bonus shrink with N(a) but grow with t?",
          "More pulls make Q(a) more certain, so the bonus falls like 1/sqrt(N(a)). "
-         "The slow growth of ln t lifts a neglected arm until UCB checks it again."),
+         "For c > 0, the slow growth of ln t lifts a neglected arm until UCB checks it again."),
         ("Without reward noise, how often does UCB pull a worse arm with the gap Delta?",
          "At most c^2 ln T / Delta^2 + 1 times. So its regret grows like ln T, not like T."),
         ("What goes wrong when c is too small?",
-         "The guarantee P(mu_a > U(a)) <= t^(-2 c^2) comes close to 1. After unlucky rewards, U(a) of the best arm "
-         "can stay below the mean of a worse arm for a long time. UCB then keeps the worse arm, like greedy."),
+         "For a fixed N(a), the bound P(mu_a > U(a)) <= t^(-2 c^2) comes close to 1 and guarantees little. "
+         "After unlucky rewards, U(a) of the best arm can stay below a worse mean for a long time. "
+         "UCB then keeps the worse arm, like greedy. "
+         "For c > 1, the expected regret still grows like ln T (Bubeck and Cesa-Bianchi 2012, theorem 2.1)."),
     ]
 
 
@@ -220,14 +301,68 @@ def test_regret_two_ways_match_a_plain_loop():
 
 @app.function
 def test_eps_greedy_slope_matches_the_floor():
+    # The best arm sits at index 1, so a greedy step that ignores Q(a) shows up in the slope.
     # 2,000 runs estimate the slope over pulls 1,501 to 3,000 with a standard error near 0.23 % of the floor.
+    # At the gap 0.3 greedy mistakes add nothing measurable to that slope: none in 16 seeds of 2,000 runs.
     # The 3 % tolerance is about 13 standard errors: a correct simulation fails with a probability below 1e-9.
-    means = arm_means(0.2)
+    means = arm_means(0.3)[[1, 0, 2]]
     actions, _ = run_eps_greedy(means, 0.1, 3000, 2000, seed=3)
     regret = regret_curve(means, actions).mean(axis=0)
     floor = eps_greedy_floor(0.1, means)
     assert abs(late_slope(regret) / floor - 1.0) < 0.03
     assert regret[-1] >= floor * 3000
+
+
+@app.function
+def test_greedy_pulls_follow_the_largest_q():
+    # A plain loop recomputes Q(a) before each pull, with Q(a) = 0 before the first pull of arm a.
+    # With epsilon = 0 every pull is greedy, so it must take an arm with the largest Q(a).
+    means = arm_means(0.2)[[2, 0, 1]]
+    for eps in (0.0, 0.2):
+        actions, rewards = run_eps_greedy(means, eps, 300, 20, seed=11)
+        greedy_gap = greedy_gap_before_each_pull(means, actions, rewards)
+        for run in range(20):
+            counts, sums = [0, 0, 0], [0.0, 0.0, 0.0]
+            for t in range(300):
+                q = [sums[a] / counts[a] if counts[a] else 0.0 for a in range(3)]
+                top = [a for a in range(3) if q[a] == max(q)]
+                assert abs(greedy_gap[run, t] - sum(max(means) - means[a] for a in top) / len(top)) < 1e-12
+                a = int(actions[run, t])
+                assert eps > 0.0 or a in top
+                counts[a] += 1
+                sums[a] += float(rewards[run, t])
+
+
+@app.function
+def test_greedy_locks_onto_the_first_arm_that_pays():
+    # Pure greedy: all Q(a) tie at 0 until the first reward 1, and that arm keeps the lead forever.
+    # 6,000 runs: each share has a standard error of at most 0.0065, and the late slope one near 0.002.
+    # The tolerances 0.04 and 0.012 are about 6 standard errors. Exact binomial and multinomial tails
+    # give a false-failure probability near 3e-9 for all checks together.
+    means = arm_means(0.2)[[1, 2, 0]]
+    runs = 6000
+    actions, rewards = run_eps_greedy(means, 0.0, 60, runs, seed=4)
+    assert np.all(rewards.max(axis=1) == 1.0)
+    first_success = np.argmax(rewards > 0, axis=1)
+    locked = actions[np.arange(runs), first_success]
+    after = np.arange(60)[None, :] >= first_success[:, None]
+    assert np.all((actions == locked[:, None]) | ~after)
+    assert np.all(np.abs(np.bincount(locked, minlength=3) / runs - greedy_lock_in(means)) < 0.04)
+    assert np.all(np.abs(np.bincount(actions[:, 0], minlength=3) / runs - 1.0 / 3.0) < 0.04)
+    assert abs(late_slope(regret_curve(means, actions).mean(axis=0)) - greedy_lock_in_slope(means)) < 0.012
+
+
+@app.function
+def test_expected_cost_per_pull_matches_the_measured_slope():
+    # Each late pull adds Delta_{a_t} minus its expected cost given the history: a martingale difference in [-0.1, 0.1].
+    # 400 runs x 500 late pulls: Azuma-Hoeffding bounds P(|mean| >= 0.0015) by 2 exp(-200,000 * 0.0015^2 / 0.02) < 1e-9.
+    means = arm_means(0.05)[[1, 2, 0]]
+    eps = 0.05
+    actions, rewards = run_eps_greedy(means, eps, 1000, 400, seed=8)
+    measured = late_slope(regret_curve(means, actions).mean(axis=0))
+    expected = late_mean(expected_cost_per_pull(eps, means, actions, rewards))
+    assert expected >= eps_greedy_floor(eps, means)
+    assert abs(measured - expected) < 0.0015
 
 
 @app.function
@@ -255,6 +390,25 @@ def test_noise_free_ucb_respects_the_pull_bound():
                     if d > 0:
                         assert counts[a] <= noise_free_pull_bound(c, d, horizon) + 1e-9
                 assert regret_curve(means, actions[0])[-1] <= noise_free_regret_bound(c, means, horizon) + 1e-9
+
+
+@app.function
+def test_noisy_ucb_stays_below_the_theorem_bound():
+    # Eq. 2.4 of Bubeck and Cesa-Bianchi (2012), rewards in [0, 1]: sum_a (2 alpha ln n / Delta_a + alpha / (alpha - 2)).
+    # c = sqrt 2 is alpha = 4: 8 ln n / Delta + 2. c = 2 is alpha = 8: 16 ln n / Delta + 4/3. n = 100,000 is the teach-back.
+    means = arm_means(0.2)
+    for c, scale, extra in ((math.sqrt(2.0), 8.0, 2.0), (2.0, 16.0, 4.0 / 3.0)):
+        for n in (2000, 100_000):
+            exact = sum(scale * math.log(n) / d + extra for d in (0.2, 0.4))
+            assert abs(noisy_regret_bound(c, means, n) - exact) < 1e-9
+    assert noisy_regret_bound(1.0, means, 2000) == math.inf
+    # 200 noisy runs of 2,000 pulls. The mean regret is about 61 and 97, against the bounds 460 and 915.
+    # Each pull adds a gap of at most 0.4, so a run has a regret in [0, 800]. The check at c = 2 cannot fail.
+    # At c = sqrt 2, 2,000 other runs give the mean 60.3 with a standard error of 0.24. For a true mean up to 70,
+    # Hoeffding bounds P(mean of 200 runs > 460) by exp(-2 * 200 * 390^2 / 800^2) < 1e-40.
+    for c in (math.sqrt(2.0), 2.0):
+        actions, _ = run_ucb(means, c, 2000, 200, seed=6)
+        assert regret_curve(means, actions)[:, -1].mean() <= noisy_regret_bound(c, means, 2000)
 
 
 @app.function
@@ -289,11 +443,13 @@ def test_late_slopes_and_stuck_runs_on_built_cases():
 
 
 @app.function
-def test_ucb_tries_every_arm_before_it_repeats_one():
+def test_ucb_tries_every_arm_first_in_random_order():
+    # 3,000 runs: each arm comes first about 1,000 times, with a standard deviation of 26.
+    # The tolerance 200 is about 7.7 standard deviations, so a correct simulation fails with a probability below 1e-13.
     for c in (0.0, 1.0):
-        actions, _ = run_ucb(arm_means(0.3), c, 3, 5, seed=1)
-        for run in actions:
-            assert sorted(run.tolist()) == [0, 1, 2]
+        actions, _ = run_ucb(arm_means(0.3), c, 3, 3000, seed=1)
+        assert all(sorted(run.tolist()) == [0, 1, 2] for run in actions)
+        assert np.all(np.abs(np.bincount(actions[:, 0], minlength=3) - 1000) < 200)
 
 
 @app.cell
@@ -329,8 +485,8 @@ def _(mo):
     mo.md(r"""
     # Bandits: epsilon-greedy, UCB and regret
 
-    A robot arm knows several ways to grasp a part. Each way succeeds with a probability that the robot does not know.
-    The robot must find the best way while it keeps working. Each grasp with a worse way costs expected successes.
+    A robot arm knows several ways to grasp a part, and each way succeeds with an unknown probability.
+    It must find the best way while it works: each grasp with a worse way costs expected successes.
     This notebook measures that cost, the regret, for two exploration rules.
 
     | Where this idea lives in the repository | File |
@@ -342,11 +498,13 @@ def _(mo):
     Notation: arm $a$ pays the reward 1 with probability $\mu_a$, else 0.
     The arms have the means $\mu = (\tfrac12 + \Delta,\ \tfrac12,\ \tfrac12 - \Delta)$, so arm 1 is the best arm.
     $\mu^* = \max_a \mu_a$ is its mean, and $\Delta_a = \mu^* - \mu_a$ is the gap of arm $a$.
-    $N(a)$ counts the pulls of arm $a$. $Q(a)$ is the mean reward of these pulls.
+    $N(a)$ counts the pulls of arm $a$. $Q(a)$ is the mean reward of these pulls, and 0 before the first pull.
 
     Sources: Sutton and Barto (2018), *Reinforcement Learning: An Introduction*, sections 2.2 and 2.7.
     Lattimore and Szepesvári (2020), *Bandit Algorithms*, chapters 4 and 7.
+    Bubeck and Cesa-Bianchi (2012), *Foundations and Trends in Machine Learning* 5(1), section 2.2.
     Auer, Cesa-Bianchi and Fischer (2002), *Machine Learning* 47. Hoeffding (1963), *JASA* 58.
+    This notebook derives the floor of epsilon-greedy, the lock-in of pure greedy and the noise-free UCB bound.
     """)
     return
 
@@ -356,13 +514,13 @@ def _(mo):
     mo.md(r"""
     ## 1. Regret: the price of learning
 
-    The best arm pays $\mu^*$ per pull on average. An oracle that knows this arm collects $T\mu^*$ in $T$ pulls.
+    The best arm pays $\mu^*$ per pull on average, so an oracle that knows it collects $T\mu^*$ in $T$ pulls.
     The robot pulls arm $a_t$ at pull $t$ and collects $\sum_t \mu_{a_t}$ on average.
     The difference is the regret: $\text{regret}_T = T\mu^* - \sum_t \mu_{a_t}$.
     Each pull of arm $a$ adds its gap $\Delta_a$, so the regret also equals $\sum_a \Delta_a N_T(a)$.
-
-    Epsilon-greedy pulls a random arm with probability $\varepsilon$. Otherwise it pulls the arm with the largest $Q(a)$.
-    The random pulls never stop. Each one costs the mean gap $\bar\Delta$ on average.
+    Epsilon-greedy pulls a random arm with probability $\varepsilon$, else the arm with the largest $Q(a)$.
+    Without random pulls, greedy can lock onto a worse arm. All $Q(a)$ start at 0, so the first arm that pays 1 keeps the lead.
+    The random pulls break such a lock, but they never stop. Each one costs the mean gap $\bar\Delta$ on average.
     So the regret grows by at least $\varepsilon\bar\Delta$ per pull, without end.
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -401,7 +559,7 @@ def _(HORIZON, ObservablePlot, PLOT, RUNS, SEED_EG, mo, regret_box):
     _v, _v0 = regret_box.values, regret_box.committed_values
     _T, _T0 = int(round(_v["T"])), int(round(_v0["T"]))
     means1 = arm_means(_v["gap"])
-    eg_actions, _ = run_eps_greedy(means1, _v["eps"], HORIZON, RUNS, SEED_EG)
+    eg_actions, eg_rewards = run_eps_greedy(means1, _v["eps"], HORIZON, RUNS, SEED_EG)
     eg_regret = regret_curve(means1, eg_actions)
     eg_mean = eg_regret.mean(axis=0)
     if (_v0["gap"], _v0["eps"]) == (_v["gap"], _v["eps"]):
@@ -438,7 +596,8 @@ def _(HORIZON, ObservablePlot, PLOT, RUNS, SEED_EG, mo, regret_box):
     )
     _counts = pull_counts(eg_actions[:, :_T], len(means1)).mean(axis=0)
     _gaps = arm_gaps(means1)
-    _bars = [{"arm": f"arm {a + 1}", "n": float(_counts[a]), "label": f"Δ = {_gaps[a]:.2f}"} for a in range(len(means1))]
+    _bars = [{"arm": f"arm {a + 1}", "n": float(_counts[a]), "label": f"Δ{'₁₂₃'[a]} = {_gaps[a]:.2f}"}
+             for a in range(len(means1))]
     pulls_plot = ObservablePlot(
         """
         Plot.plot({
@@ -456,8 +615,12 @@ def _(HORIZON, ObservablePlot, PLOT, RUNS, SEED_EG, mo, regret_box):
         width=250,
         height=230,
     )
-    _collected = float(expected_rewards(means1, eg_actions[:, :_T])[:, -1].mean())
-    _terms = " + ".join(f"{_gaps[a]:.2f} \\cdot {_counts[a]:.1f}" for a in range(len(means1)) if _gaps[a] > 0)
+    # The mean of 20 integer counts is a multiple of 0.05, so two decimals show N_T(a) exactly.
+    # The shown regret follows from the shown reward. It rounds the exact regret, and both lines add up on screen.
+    _best = float(means1.max())
+    _collected = round(float(expected_rewards(means1, eg_actions[:, :_T])[:, -1].mean()), 1)
+    _shown = round(_T * _best - _collected, 1)
+    _terms = " + ".join(f"{_gaps[a]:.2f} \\cdot {_counts[a]:.2f}" for a in range(len(means1)) if _gaps[a] > 0)
     mo.vstack(
         [
             regret_box,
@@ -465,28 +628,34 @@ def _(HORIZON, ObservablePlot, PLOT, RUNS, SEED_EG, mo, regret_box):
             mo.md(
                 rf"""
                 Mean of {RUNS} seeded runs after $T = {_T}$ pulls:
-                $T\mu^* - \sum_t \mu_{{a_t}} = {_T} \cdot {means1.max():.2f} - {_collected:.1f} = {eg_mean[_T - 1]:.1f}$.
-                Grouped by arm: $\sum_a \Delta_a N_T(a) = {_terms} = {float(regret_by_arm(means1, _counts)):.1f}$.
-                The random pulls alone cost $\varepsilon\bar\Delta T = {floor_rate:.3f} \cdot {_T} = {floor_rate * _T:.1f}$: the dark gray line.
-                Magenta: the regret of each run, thick for the mean. Teal bars: the mean pulls of each arm.
-                The dashed gray curve is the mean regret before your last drag.
+                $T\mu^* - \sum_t \mu_{{a_t}} = {_T} \cdot {_best:.2f} - {_collected:.1f} = {_shown:.1f}$.
+                Grouped by arm: $\sum_a \Delta_a N_T(a) = {_terms} = {_shown:.1f}$.
+                The random pulls alone cost $\varepsilon\bar\Delta T = {floor_rate:.4f} \cdot {_T} = {floor_rate * _T:.1f}$: the dark gray line.
+                Magenta: the regret of each run, thick for the mean. Teal bars: the mean pulls $N_T(a)$ of each arm, with its gap.
+                While you drag, the dashed gray curve keeps the mean from before the drag.
                 """
             ),
         ],
         gap=0.6,
     )
-    return eg_actions, eg_mean, eg_regret, floor_rate, means1
+    return eg_actions, eg_mean, eg_regret, eg_rewards, floor_rate, means1
 
 
 @app.cell(hide_code=True)
-def _(LAST, RUNS, eg_actions, eg_regret, floor_rate, means1, mo, regret_box):
+def _(LAST, RUNS, eg_actions, eg_regret, eg_rewards, floor_rate, means1, mo, regret_box):
     _T = int(round(regret_box.values["T"]))
+    _eps = regret_box.values["eps"]
     _window = min(LAST, _T)
     _stuck = stuck_runs(eg_actions[:, :_T], means1, _window)
     _slope, _two_se = late_slopes(eg_regret[:, :_T])
+    # The split of expected_cost_per_pull: the floor plus (1 - eps) times the gap of the greedy arm (0 or more).
+    _greedy_gap = late_mean(greedy_gap_before_each_pull(means1, eg_actions[:, :_T], eg_rewards[:, :_T]))
+    _greedy = (1.0 - _eps) * _greedy_gap
+    _expected = floor_rate + _greedy
+    _price = ": the price of too little exploration" if _stuck else ""
     mo.md(rf"""
-    **Analogy.** You move to a new town with several cafés. Each coffee at a worse café costs you some pleasure.
-    The regret counts that lost pleasure against a friend who knew the best café from day one.
+    **Analogy.** In a new town, each coffee at a worse café costs you some pleasure.
+    The regret counts that loss against a friend who knew the best café from day one.
 
     **Do.** Predict first, then drag to check:
 
@@ -495,8 +664,12 @@ def _(LAST, RUNS, eg_actions, eg_regret, floor_rate, means1, mo, regret_box):
     3. Look for an $\varepsilon$ that makes the thick line flat. Does such an $\varepsilon$ exist?
 
     **Observe.** Over the second half of the $T$ pulls, the regret grows by ${_slope:.4f} \pm {_two_se:.4f}$ per pull (two standard errors).
-    The floor is $\varepsilon\bar\Delta = {floor_rate:.4f}$, with the mean gap $\bar\Delta = {mean_gap(means1):.2f}$.
-    In the last {_window} pulls, {_stuck} of {RUNS} runs pulled a worse arm most often.
+    The random pulls add the floor $\varepsilon\bar\Delta = {floor_rate:.4f}$, with the mean gap $\bar\Delta = {mean_gap(means1):.2f}$.
+    The greedy pulls add $(1 - \varepsilon)\,\bar g = {tex_number(_greedy, 4)}$, where $\bar g = {tex_number(_greedy_gap, 4)}$ is the mean gap of the greedy arm.
+    So the expected slope, given the history of each run, is ${_expected:.4f}$, never below the floor.
+    The measured slope differs from it only by the luck of the random choices.
+    Pure greedy, with $\varepsilon = 0$, keeps the first arm that pays 1. Its expected late slope is ${greedy_lock_in_slope(means1):.4f}$.
+    In the last {_window} pulls, {_stuck} of {RUNS} runs pulled a worse arm most often{_price}.
     """)
     return
 
@@ -507,14 +680,14 @@ def _(mo):
     ## 2. UCB: optimism with a shrinking bonus
 
     UCB explores on purpose. It adds a bonus to each sample mean and pulls the arm with the largest sum $U(a)$:
-    $a_t = \arg\max_a \big(Q(a) + c\sqrt{\ln t / N(a)}\big)$.
-    The bonus is large for an arm with few pulls. Each pull of that arm shrinks its bonus.
-    The slow growth of $\ln t$ lifts the bonus of a neglected arm again. So UCB checks every arm forever, but ever more rarely.
-
-    For a fixed $N(a)$ and rewards in $[0, 1]$, $\mu_a$ lies above $U(a)$ with a probability of at most $t^{-2c^2}$.
+    $a_t = \arg\max_a \big(Q(a) + c\sqrt{\ln t / N(a)}\big)$. An untried arm goes first.
+    Each pull of an arm shrinks its bonus. For $c > 0$, the slow growth of $\ln t$ lifts the bonus of a neglected arm again.
+    So UCB checks every arm forever, but ever more rarely.
     Without reward noise, a worse arm stays attractive only while its bonus exceeds its gap.
-    That allows at most $c^2 \ln T / \Delta_a^2 + 1$ pulls of arm $a$.
-    So with a large enough $c$, the regret of UCB grows like $\ln T$, not like $T$. The arms are the arms of section 1.
+    That allows at most $c^2 \ln T / \Delta_a^2 + 1$ pulls of arm $a$, so the regret grows like $\ln T$, not like $T$.
+    With noise, unlucky early rewards can push $Q$ of the best arm below a worse mean.
+    A small $c$ then rarely corrects this, so the cap fails.
+    For every $c > 1$, the expected regret still grows like $\ln T$ (Bubeck and Cesa-Bianchi 2012, theorem 2.1).
     """)
     return
 
@@ -533,7 +706,7 @@ def _(HORIZON, MODEL, TangleLatex, WEIGHT, mo):
             },
             notes={
                 "cw": "exploration weight: scales every bonus",
-                "tt": "pull of run 1 in the plots",
+                "tt": "current pull; ln t lifts every bonus",
             },
             theme="light",
         )
@@ -546,18 +719,20 @@ def _(HORIZON, ObservablePlot, PLOT, RUNS, SEED_UCB, eg_mean, means1, mo, ucb_bo
     _c, _c0 = ucb_box.values["c"], ucb_box.committed_values["c"]
     ucb_t = int(round(ucb_box.values["t"]))
     ucb_actions, _rewards = run_ucb(means1, _c, HORIZON, RUNS, SEED_UCB)
-    _regret = regret_curve(means1, ucb_actions)
-    ucb_mean = _regret.mean(axis=0)
+    ucb_regret = regret_curve(means1, ucb_actions)
+    ucb_mean = ucb_regret.mean(axis=0)
     if _c0 == _c:
         _mean0 = ucb_mean
     else:
         _mean0 = regret_curve(means1, run_ucb(means1, _c0, HORIZON, RUNS, SEED_UCB)[0]).mean(axis=0)
     snap = ucb_snapshot(ucb_actions[0], _rewards[0], ucb_t, _c, len(means1))
     _next = int(ucb_actions[0, ucb_t - 1])
-    _cap = min(max(1.05, 1.1 * float(np.max(snap["u"]))), 3.0)
+    # Each bar reaches U(a). Only an untried arm (U = inf) gets a bar cut at the top of the plot.
+    _finite = snap["u"][np.isfinite(snap["u"])]
+    _cap = 1.1 * max(1.0, float(_finite.max()) if _finite.size else 1.0)
     _arms = [
         {"i": a + 1, "mu": float(means1[a]), "q": float(snap["q"][a]), "top": float(min(snap["u"][a], _cap)),
-         "label": f"U = {snap['u'][a]:.2f}", "next": a == _next}
+         "label": f"U = {snap['u'][a]:.2f}" if np.isfinite(snap["u"][a]) else "U = ∞", "next": a == _next}
         for a in range(len(means1))
     ]
     snap_plot = ObservablePlot(
@@ -582,8 +757,11 @@ def _(HORIZON, ObservablePlot, PLOT, RUNS, SEED_UCB, eg_mean, means1, mo, ucb_bo
     )
     _ts = np.unique(np.linspace(1, HORIZON, 150).astype(int))
     _bound_curve = noise_free_regret_bound(_c, means1, _ts)
-    _data_max = max(float(_regret.max()), float(eg_mean.max()), 1.0)
+    _data_max = max(float(ucb_regret.max()), float(eg_mean.max()), 1.0)
     _ymax = 1.05 * max(_data_max, min(float(_bound_curve[-1]), 2.0 * _data_max))
+    # The label of the dotted line goes on the side away from the bound line, so it cannot name the bound.
+    # It is the last mark and has a white halo, so the lines that cross it cannot hide its letters.
+    _label_dy = 14 if float(_bound_curve[-1]) > float(eg_mean[-1]) else -8
     ucb_plot = ObservablePlot(
         """
         Plot.plot({
@@ -592,17 +770,19 @@ def _(HORIZON, ObservablePlot, PLOT, RUNS, SEED_UCB, eg_mean, means1, mo, ucb_bo
             y: { label: "regret", grid: true, domain: [0, ymax] },
             marks: [
                 Plot.ruleY([0]),
-                Plot.line(runs, { x: "t", y: "regret", z: "run", stroke: colors.uncertainty, strokeOpacity: 0.25 }),
+                Plot.line(runs, { x: "t", y: "regret", z: "run", stroke: colors.weight, strokeOpacity: 0.25 }),
                 Plot.line(bound, { x: "t", y: "regret", stroke: colors.neutral, strokeWidth: 1.5, clip: true }),
-                Plot.line(eg, { x: "t", y: "regret", stroke: colors.weight, strokeWidth: 2 }),
+                Plot.line(eg, { x: "t", y: "regret", stroke: colors.neutral, strokeWidth: 2, strokeDasharray: "1,3" }),
                 Plot.line(before, { x: "t", y: "regret", stroke: colors.before, strokeDasharray: "4,4", strokeWidth: 1.5, clip: true }),
-                Plot.line(mean, { x: "t", y: "regret", stroke: colors.uncertainty, strokeWidth: 3 }),
+                Plot.line(mean, { x: "t", y: "regret", stroke: colors.weight, strokeWidth: 3 }),
                 Plot.ruleX([t], { stroke: colors.model, strokeWidth: 1.5 }),
+                Plot.text(eg.slice(-1), { x: "t", y: "regret", text: d => "ε-greedy, section 1", textAnchor: "end", dy: label_dy,
+                                          fill: colors.neutral, stroke: "white", strokeWidth: 8, paintOrder: "stroke" }),
             ],
         })
         """,
         variables={
-            "runs": [{"t": int(t), "regret": float(_regret[r, t - 1]), "run": r} for r in range(RUNS) for t in _ts],
+            "runs": [{"t": int(t), "regret": float(ucb_regret[r, t - 1]), "run": r} for r in range(RUNS) for t in _ts],
             "mean": [{"t": int(t), "regret": float(ucb_mean[t - 1])} for t in _ts],
             "before": [{"t": int(t), "regret": float(_mean0[t - 1])} for t in _ts],
             "eg": [{"t": int(t), "regret": float(eg_mean[t - 1])} for t in _ts],
@@ -610,6 +790,7 @@ def _(HORIZON, ObservablePlot, PLOT, RUNS, SEED_UCB, eg_mean, means1, mo, ucb_bo
             "t": ucb_t,
             "H": HORIZON,
             "ymax": _ymax,
+            "label_dy": _label_dy,
             "colors": PLOT,
         },
         width=440,
@@ -628,45 +809,47 @@ def _(HORIZON, ObservablePlot, PLOT, RUNS, SEED_UCB, eg_mean, means1, mo, ucb_bo
             mo.md(
                 rf"""
                 The table shows run 1 before pull $t = {ucb_t}$, from its {ucb_t - 1} earlier pulls. UCB then pulls arm {_next + 1}: its $U(a)$ is the largest.
-                Left: blue dots $Q(a)$, orange bars the bonus up to $U(a)$, black lines the true means $\mu_a$.
-                Right: the regret of {RUNS} UCB runs in orange, thick for the mean. Magenta: epsilon-greedy of section 1.
-                Dark gray: the noise-free bound $c^2 \ln t \sum_a 1/\Delta_a + \sum_a \Delta_a$. Purple: pull $t$. Dashed gray: the UCB mean before your last drag.
+                Left: blue dots $Q(a)$, orange bars the bonus from $Q(a)$ up to $U(a)$, black lines the true means $\mu_a$.
+                Right: the regret of {RUNS} UCB runs on the arms of section 1 in magenta, thick for the mean.
+                Dotted dark gray: the mean regret of epsilon-greedy from section 1. Purple: pull $t$.
+                Solid dark gray: the noise-free bound $c^2 \ln t \sum_{{a:\,\Delta_a>0}} 1/\Delta_a + \sum_a \Delta_a$.
+                While you drag, the dashed gray curve keeps the UCB mean from before the drag.
                 """
             ),
         ],
         gap=0.6,
     )
-    return snap, ucb_actions, ucb_mean, ucb_t
+    return snap, ucb_actions, ucb_mean, ucb_regret, ucb_t
 
 
 @app.cell(hide_code=True)
-def _(HORIZON, LAST, RUNS, eg_mean, means1, mo, snap, ucb_actions, ucb_box, ucb_mean, ucb_t):
-    def _sci(x):
-        if x >= 1e-3:
-            return f"{x:.3f}"
-        _e = math.floor(math.log10(x))
-        return rf"{x / 10**_e:.1f} \times 10^{{{_e}}}"
-
+def _(HORIZON, LAST, RUNS, eg_mean, means1, mo, snap, ucb_actions, ucb_box, ucb_mean, ucb_regret, ucb_t):
     _c = ucb_box.values["c"]
     _gaps = arm_gaps(means1)
     _worse = [a for a in range(len(means1)) if _gaps[a] > 0]
+    _allowed = [float(noise_free_pull_bound(_c, _gaps[a], ucb_t)) for a in _worse]
+    _over = any(snap["n"][a] > b for a, b in zip(_worse, _allowed))
     _pulls = " and ".join(f"{snap['n'][a]:.0f}" for a in _worse)
-    _allowed = " and ".join(f"{noise_free_pull_bound(_c, _gaps[a], ucb_t):.1f}" for a in _worse)
+    _mean_pulls = pull_counts(ucb_actions, len(means1)).mean(axis=0)
+    _above = int(np.sum(ucb_regret[:, -1] > noise_free_regret_bound(_c, means1, HORIZON)))
+    _noise = "Reward noise pushed run 1 above this allowance." if _over else "Run 1 stays within this allowance."
     mo.md(rf"""
-    **Analogy.** An optimist rates each café by the best coffee it could plausibly serve.
-    A café that you tried only once might still be great, so you go back.
-    Each visit narrows the doubt. A worse café soon drops out of the race.
+    **Analogy.** An optimist rates each café by the best average it could still have, given the visits so far.
+    A worse café gets ever rarer visits, but never none.
 
     **Do.** Predict first, then drag to check:
 
     1. Drag $t$ down to 10. Which arm has the longest orange bar?
-    2. Set $c$ to 0. Does UCB still find the best arm in every run?
-    3. Raise $c$ to 2. Do the worse arms get more pulls or fewer?
+    2. Drag $t$ up to {HORIZON}. Note the pulls of the worse arms. Then raise $c$ to 2. Do they get more pulls or fewer?
+    3. Set $c$ to 0. Does UCB still find the best arm in every run?
 
-    **Observe.** At pull $t = {ucb_t}$ the worse arms have {_pulls} pulls. Without noise, UCB allows at most {_allowed}.
-    After {HORIZON} pulls, the mean regret is {ucb_mean[-1]:.1f} for UCB and {eg_mean[-1]:.1f} for epsilon-greedy.
+    **Observe.** In run 1, before pull $t = {ucb_t}$, the worse arms have {_pulls} pulls.
+    Without noise, UCB allows at most {" and ".join(f"{b:.1f}" for b in _allowed)}. {_noise}
+    After all {HORIZON} pulls, the worse arms have {" and ".join(f"{_mean_pulls[a]:.1f}" for a in _worse)} pulls on average over the {RUNS} runs.
+    The final regret of {_above} of these runs lies above the noise-free bound, the solid dark gray line.
+    The mean regret is {ucb_mean[-1]:.1f} for UCB and {eg_mean[-1]:.1f} for epsilon-greedy.
     In the last {LAST} pulls, {stuck_runs(ucb_actions, means1, LAST)} of {RUNS} UCB runs pulled a worse arm most often.
-    For a fixed $N(a)$, $P\big(\mu_a > U(a)\big) \le t^{{-2c^2}} = {_sci(hoeffding_miss_bound(_c, ucb_t))}$.
+    For a fixed $N(a)$, $P\big(\mu_a > U(a)\big) \le t^{{-2c^2}} = {tex_number(hoeffding_miss_bound(_c, ucb_t), 3)}$.
     """)
     return
 
@@ -688,17 +871,32 @@ def _(mo):
             """),
             "Derivation: the floor of epsilon-greedy": mo.md(r"""
             At each pull, epsilon-greedy takes a uniformly random arm with probability $\varepsilon$.
-            That arm has the expected gap $\bar\Delta = \tfrac1K \sum_a \Delta_a$. The greedy arm has a gap of 0 or more. So
+            That arm has the expected gap $\bar\Delta = \tfrac1K \sum_a \Delta_a$.
+            Otherwise it takes the greedy arm. Let $\bar g_t$ be the gap of the greedy arm before pull $t$, averaged over ties.
+            Given the history, pull $t$ then costs
 
-            $$\mathbb{E}[\Delta_{a_t}] \ge \varepsilon\,\bar\Delta \qquad\Rightarrow\qquad
-              \mathbb{E}[\text{regret}_T] \ge \varepsilon\,\bar\Delta\,T.$$
+            $$\mathbb{E}[\Delta_{a_t} \mid \text{history}] = \varepsilon\,\bar\Delta + (1-\varepsilon)\,\bar g_t \;\ge\; \varepsilon\,\bar\Delta
+              \qquad\Rightarrow\qquad \mathbb{E}[\text{regret}_T] \ge \varepsilon\,\bar\Delta\,T.$$
 
-            When the greedy arm is the best arm, each pull costs exactly $\varepsilon\bar\Delta$ on average.
-            For the arms of this notebook, $\bar\Delta = (0 + \Delta + 2\Delta)/3 = \Delta$.
+            When the greedy arm is the best arm, $\bar g_t = 0$, and each pull costs exactly $\varepsilon\bar\Delta$ on average.
+            For the arms of this notebook, $\bar\Delta = (0 + \Delta + 2\Delta)/3 = \Delta$. This notebook derives the floor.
             The test `test_eps_greedy_slope_matches_the_floor` measures the slope by Monte Carlo.
+            The test `test_expected_cost_per_pull_matches_the_measured_slope` checks the split into random and greedy pulls.
+            """),
+            "Derivation: pure greedy locks onto the first arm that pays": mo.md(r"""
+            Take $\varepsilon = 0$. All $Q(a)$ start at 0, and a failure keeps $Q(a)$ at 0.
+            So all arms tie until the first reward 1, and each of these pulls takes a uniformly random arm.
+            After that reward, the $Q$ of its arm stays above 0, and each other $Q$ stays at 0.
+            So greedy keeps this arm forever. Arm $a$ pays first with a probability in proportion to $\mu_a / K$:
+
+            $$P(\text{lock on } a) = \frac{\mu_a}{\sum_b \mu_b}, \qquad
+              \mathbb{E}[\text{late slope}] = \frac{\sum_a \Delta_a\,\mu_a}{\sum_b \mu_b}.$$
+
+            This notebook derives the lock-in. The test `test_greedy_locks_onto_the_first_arm_that_pays` checks it by Monte Carlo.
+            The test `test_greedy_pulls_follow_the_largest_q` recomputes $Q(a)$ in a plain loop at each pull.
             """),
             "Derivation: the bonus is a confidence bound": mo.md(r"""
-            Take $N$ rewards in $[0, 1]$ with the mean $\mu_a$ and the sample mean $Q$.
+            Take $N$ independent rewards in $[0, 1]$ with the mean $\mu_a$ and the sample mean $Q$.
             Hoeffding's inequality (1963) bounds a sample mean that is too low:
 
             $$P\big(\mu_a - Q \ge w\big) \le e^{-2Nw^2}.$$
@@ -712,7 +910,7 @@ def _(mo):
             """),
             "Derivation: UCB pulls a worse arm about ln T times": mo.md(r"""
             Take exact rewards, so $Q(a) = \mu_a$ after the first pull of arm $a$.
-            UCB pulls a worse, tried arm $a$ at pull $t$ only if its index beats the index of the best arm:
+            UCB pulls a worse, tried arm $a$ at pull $t$ only if its index beats the best arm's index:
 
             $$\mu_a + c\sqrt{\ln t / N(a)} \;\ge\; \mu^* + c\sqrt{\ln t / N(a^*)} \;\ge\; \mu^*.$$
 
@@ -722,9 +920,16 @@ def _(mo):
 
             $$\text{regret}_T \le \sum_{a:\,\Delta_a > 0} \Big(\frac{c^2 \ln T}{\Delta_a} + \Delta_a\Big).$$
 
+            This notebook derives this noise-free bound.
             The test `test_noise_free_ucb_respects_the_pull_bound` runs UCB without noise and checks both bounds.
             The test `test_ucb_pulls_an_arm_with_the_largest_index` recomputes $U(a)$ in a plain loop at each pull.
-            With noisy rewards, Auer, Cesa-Bianchi and Fischer (2002, theorem 1) prove a bound of the same $\ln T$ form for $c = \sqrt2$.
+            With noisy rewards in $[0, 1]$ and $c > 1$, Bubeck and Cesa-Bianchi (2012) prove a bound of the same $\ln T$ form.
+            Their theorem 2.1 with $\alpha = 2c^2$ gives
+
+            $$\mathbb{E}[\text{regret}_T] \le \sum_{a:\,\Delta_a > 0} \Big(\frac{4c^2 \ln T}{\Delta_a} + \frac{c^2}{c^2 - 1}\Big).$$
+
+            Auer, Cesa-Bianchi and Fischer (2002, theorem 1) prove a similar bound for UCB1, which uses $c = \sqrt2$.
+            The test `test_noisy_ucb_stays_below_the_theorem_bound` compares the bound with noisy runs.
             """),
         }
     )
@@ -733,7 +938,7 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    _eps, _gap, _c, _T = 0.05, 0.2, 1.0, 100_000
+    _eps, _gap, _c, _T = 0.05, 0.2, math.sqrt(2.0), 100_000
     _means = arm_means(_gap)
     _rate = eps_greedy_floor(_eps, _means)
     _pulls = " and ".join(f"{noise_free_pull_bound(_c, d, _T):.0f}" for d in arm_gaps(_means) if d > 0)
@@ -743,17 +948,22 @@ def _(mo):
             ## 3. Teach back
 
             **Teach back.** A colleague runs epsilon-greedy with $\varepsilon = {_eps}$ on the arms of this notebook, with $\Delta = {_gap}$.
-            The robot grasps {_T:,} times. Explain to the colleague why the regret never stops growing.
-            Then explain what UCB with $c = {_c:g}$ changes. Answer aloud before you open the answer.
+            The robot grasps {_T:,} times, and each grasp succeeds or fails at random.
+            Explain to the colleague why the regret never stops growing.
+            Then explain what UCB with $c = \sqrt2$ changes. Answer aloud before you open the answer.
             """),
             mo.accordion({"Answer": mo.md(rf"""
             The random pulls cost $\varepsilon\bar\Delta = {_rate:.3f}$ per grasp on average.
-            After {_T:,} grasps that is at least {_rate * _T:.0f}, and this part grows in proportion to $T$.
-            Without noise, UCB pulls the two worse arms at most {_pulls} times.
-            So its regret without noise stays below {noise_free_regret_bound(_c, _means, _T):.0f}, and this bound grows like $\ln T$.
+            After {_T:,} grasps they cost {_rate * _T:.0f} on average, so the regret is at least {_rate * _T:.0f}.
+            This cost grows in proportion to $T$.
+            UCB with $c = \sqrt2$ has no fixed share of random pulls.
+            Even with noisy grasps, its expected regret stays below {noisy_regret_bound(_c, _means, _T):.0f}.
+            Bubeck and Cesa-Bianchi (2012, theorem 2.1) prove this bound, and it grows like $\ln T$.
+            Without noise, UCB pulls the two worse arms at most {_pulls} times, so its regret stays below {noise_free_regret_bound(_c, _means, _T):.0f}.
             """)}),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 1 and the derivation of the floor.
+            For the UCB part, reread section 2 and the derivation of the $\ln T$ bound.
             Then read Sutton and Barto (2018), sections 2.2 and 2.7, or Lattimore and Szepesvári (2020), chapter 7.
             """),
         ]

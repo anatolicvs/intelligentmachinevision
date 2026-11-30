@@ -580,6 +580,18 @@ So the clip range sets how far the KL can go. A wider clip lets the KL pass the 
 How far? A short calculation (ours) gives the scale. For a small change, KL is about one half of the mean of $`(\log r)^2`$.
 The clip stops a sample near $`\vert\log r\vert= \epsilon`$. If many samples reach this edge, the KL is about $`\epsilon^2 / 2`$.
 
+```math
+\mathrm{KL}(\pi_{\text{old}} \,\Vert\, \pi_{\text{new}}) \approx \tfrac{1}{2}\,\mathbb{E}_{\text{old}}\big[\textcolor{#c05192}{(\log r)^2}\big] \approx \frac{\textcolor{#7d6cc4}{\epsilon}^2}{2}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#c05192}{(\log r)^2} &\quad \textcolor{#c05192}{\textbf{squared log ratio}\text{: new over old action probability}}
+\\ \textcolor{#7d6cc4}{\epsilon} &\quad \textcolor{#7d6cc4}{\textbf{clip range}\text{: sets the edge where samples stop}}
+\end{aligned}
+```
+
 | `clip_ratio` | KL scale of the clip range, $`\epsilon^2/2`$ | Step-size rule acts at 2 x 0.01 | KL stop acts at 1.5 x 0.01 |
 |---|---|---|---|
 | 0.2 | 0.020 | 0.020: at the scale | 0.015: below the scale |

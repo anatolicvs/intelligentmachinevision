@@ -6,7 +6,7 @@ This directory transfers the algorithms and theory you learned across `intellige
 manipulator from [`third_party/turtlebot3-lime-isaac-sim`](../third_party/turtlebot3-lime-isaac-sim)
 (full digest: [`third_party/_digests/turtlebot3-lime-isaac-sim.md`](../third_party/_digests/turtlebot3-lime-isaac-sim.md)).
 
-Everything is engineered for the **DESY Maxwell cluster**: **Slurm** for job submission,
+Everything is engineered for an **HPC cluster**: **Slurm** for job submission,
 **Singularity** instead of Docker, and **remote viewing on macOS** (Rerun 3D web viewer,
 Isaac Sim WebRTC LiveStream, noVNC RViz2, and Foxglove Studio).
 
@@ -25,7 +25,7 @@ flowchart LR
     subgraph LAB["isaac-sim/lime_lab/ + tutorials/01..06"]
         API["Unified TurtleBot3 Lime API<br/>(URDF/USD geometry + lime_room)"]
         TWIN["--backend twin<br/>Fast CPU/GPU digital twin<br/>(pixi, runs today)"]
-        ISAAC["--backend isaac<br/>Isaac Sim 6.2 + ROS 2 Jazzy<br/>(Singularity on Maxwell RTX GPU)"]
+        ISAAC["--backend isaac<br/>Isaac Sim 6.2 + ROS 2 Jazzy<br/>(Singularity on an RTX GPU node)"]
     end
     subgraph MAC["Remote Viewing on macOS (SSH tunnel)"]
         RR["Rerun 3D Web Viewer (:9100)"]
@@ -46,7 +46,7 @@ flowchart LR
 
 Why two backends behind one API?
 - **`--backend twin`** runs immediately in the repository's `pixi` environment on any login or GPU node — no 24 GB container required to iterate, unit-test, train multi-seed RL policies, run EKF sensor-fusion ablations, or generate 3D Rerun `.rrd` recordings.
-- **`--backend isaac`** runs the **exact same tutorial scripts** inside `isaac_sim_62.sif` (Singularity Ubuntu 24.04) on Maxwell RTX GPU nodes (`L40S`, `RTX6000`, `A6000`), loading `turtlebot3_lime_tuned.usda`, RTX LiDAR, RealSense D435, physics IMU, and ROS 2 Jazzy Action Graphs.
+- **`--backend isaac`** runs the **exact same tutorial scripts** inside `isaac_sim_62.sif` (Singularity Ubuntu 24.04) on RTX GPU nodes (`L40S`, `RTX6000`, `A6000`), loading `turtlebot3_lime_tuned.usda`, RTX LiDAR, RealSense D435, physics IMU, and ROS 2 Jazzy Action Graphs.
 
 ---
 
@@ -65,10 +65,10 @@ Why two backends behind one API?
 
 ## 3. Quickstart: Run & Test Today (CPU / Pixi)
 
-From the repository root (`repository root`):
+From the repository root:
 
 ```bash
-module load maxwell pixi
+source tools/env.sh
 
 # 1. Run the full integration test suite
 pixi run pytest -q isaac-sim/tests
@@ -89,11 +89,11 @@ third_party/mujoco_playground/.venv/bin/python isaac-sim/tools/export_rerun.py i
 
 ## 4. Cluster Setup: Singularity (Replacing Docker) + Slurm
 
-Maxwell compute nodes run EL9 (glibc 2.34) without Docker, while Isaac Sim 6.2 requires
+The compute nodes run EL9 (glibc 2.34) without Docker, while Isaac Sim 6.2 requires
 Ubuntu 24.04 (glibc 2.39) and ROS 2 Jazzy. Two Singularity recipes in `isaac-sim/singularity/`
 solve this cleanly:
 
-| Image in `/data/dust/user/oezkanay/containers/` | Definition | Role | Approx. Size |
+| Image in `$SIF_DIR` (default `~/containers/`) | Definition | Role | Approx. Size |
 |---|---|---|---|
 | `isaac_sim_62.sif` | [`singularity/isaac_sim_62.def`](singularity/isaac_sim_62.def) | Ubuntu 24.04 + Python 3.12 + Isaac Sim 6.2 (`pip`) + `charset_normalizer` fix + bundled ROS 2 Jazzy bridge + `rerun-sdk` | ~24 GB |
 | `ros2_jazzy_lime.sif` | [`singularity/ros2_jazzy_lime.def`](singularity/ros2_jazzy_lime.def) | ROS 2 Jazzy + Nav2 + MoveIt 2 + `slam_toolbox` + Ultralytics YOLO + `py_trees` + `foxglove_bridge` + noVNC/RViz2 | ~9 GB |
@@ -101,11 +101,11 @@ solve this cleanly:
 ### Build the Singularity Containers (One Time)
 
 ```bash
-cd repository root
-# On a node with internet access (uses SINGULARITY_CACHEDIR=/data/dust/user/oezkanay/scache):
+# Run from the repository root.
+# On a node with internet access (uses SINGULARITY_CACHEDIR, default ~/scache):
 bash isaac-sim/singularity/build_containers.sh all
 # Or via Slurm if compute nodes have outbound internet:
-sbatch --export=ALL,TARGET=all slurms/isaac_build_sif.sh
+tools/submit.sh --export=ALL,TARGET=all slurms/isaac_build_sif.sh
 
 # Build the TurtleBot3 Lime ROS 2 workspace into a writable overlay (keeps submodule clean):
 isaac-sim/singularity/run_ros.sh build
@@ -114,37 +114,37 @@ isaac-sim/singularity/run_ros.sh build
 ### Lift Heavy Tasks via Slurm
 
 ```bash
-cd repository root
+# Run from the repository root.
 
-# Multi-seed RL training (PPO + EKF sensor fusion) on Maxwell GPU (A100/L40S/H100/H200):
-sbatch --array=0-4 --export=ALL,TASK=nav,ALGO=ppo,OBS_SOURCE=ekf_fused,ITERS=100 slurms/isaac_lime_rl.sh
+# Multi-seed RL training (PPO + EKF sensor fusion) on a GPU node (A100/L40S/H100/H200):
+tools/submit.sh --array=0-4 --export=ALL,TASK=nav,ALGO=ppo,OBS_SOURCE=ekf_fused,ITERS=100 slurms/isaac_lime_rl.sh
 
-# 6-DoF SARA arm SAC training on Maxwell GPU:
-sbatch --export=ALL,TASK=arm,ALGO=sac,ITERS=80 slurms/isaac_lime_rl.sh
+# 6-DoF SARA arm SAC training on a GPU node:
+tools/submit.sh --export=ALL,TASK=arm,ALGO=sac,ITERS=80 slurms/isaac_lime_rl.sh
 
 # Full Isaac Sim 6.2 simulation on RTX GPU (L40S / RTX6000 / A6000):
-sbatch --export=ALL,TUTORIAL=isaac-sim/tutorials/06_full_autonomy_fusion_rl.py,BACKEND=isaac slurms/isaac_lime_sim.sh
+tools/submit.sh --export=ALL,TUTORIAL=isaac-sim/tutorials/06_full_autonomy_fusion_rl.py,BACKEND=isaac slurms/isaac_lime_sim.sh
 
 # Upstream Tutorial 14 (SLAM) with both Isaac Sim 6.2 + ROS 2 Jazzy Singularity containers:
-sbatch --export=ALL,TUTORIAL=third_party/turtlebot3-lime-isaac-sim/isaac/14_slam.py,BACKEND=isaac,WITH_ROS=1,ROS_CMD="ros2 launch lime_isaac_bringup slam.launch.py rviz:=false" slurms/isaac_lime_sim.sh
+tools/submit.sh --export=ALL,TUTORIAL=third_party/turtlebot3-lime-isaac-sim/isaac/14_slam.py,BACKEND=isaac,WITH_ROS=1,ROS_CMD="ros2 launch lime_isaac_bringup slam.launch.py rviz:=false" slurms/isaac_lime_sim.sh
 ```
 
-> **GPU Partition Rule on Maxwell:**
-> - **RTX rendering (Isaac Sim 6.2 cameras, RTX LiDAR, WebRTC):** `--partition=allgpu --constraint="L40S|RTX6000|A6000"` (or `maxgpu` with `L40S`). Driver on Maxwell is `580.178.04`, matching upstream Isaac Sim 6.2 testing.
-> - **RL training on `--backend twin`:** `--partition=maxgpu --constraint="A100|L40S|H100|H200"` (never V100 — `torch 2.14+cu130` lacks `sm_70`).
+> **GPU class rule:** `tools/submit.sh` reads the marker `# imv-gpu: CLASS` of a script. It adds the partition and the constraint of that class from your site file (`tools/site.example.sh`).
+> - **RTX rendering (Isaac Sim 6.2 cameras, RTX LiDAR, WebRTC):** class `rtx`, a GPU with RT cores (`L40S`, `RTX6000`, `A6000`). The driver on our cluster is `580.178.04`, matching upstream Isaac Sim 6.2 testing.
+> - **RL training on `--backend twin`:** class `default`, one of `A100`, `L40S`, `H100`, `H200` (never V100 — `torch 2.14+cu130` lacks `sm_70`).
 
 ---
 
 ## 5. Viewing Cluster Runs Remotely on macOS
 
-Heavy simulation and training stay on Maxwell; your MacBook only opens an SSH tunnel and a browser or thin streaming client.
+Heavy simulation and training stay on the cluster; your MacBook only opens an SSH tunnel and a browser or thin streaming client.
 
 | View Mode | Best For | Cluster Command | macOS Client & URL |
 |---|---|---|---|
-| **1. Rerun 3D Web Viewer** *(works today!)* | 3D trajectories, EKF 2$`\sigma`$ ellipses, LiDAR scans, arm stick-figure, D435 RGB/depth, maps, RL curves | `sbatch --partition=maxcpu --constraint="" --export=ALL,MODE=rerun,RUN_DIR=isaac-sim/outputs slurms/isaac_lime_view.sh` | Browser: `http://localhost:9100` |
-| **2. Isaac Sim WebRTC LiveStream** | Live photorealistic Isaac Sim 6.2 RTX viewport & GUI | `sbatch --export=ALL,MODE=webrtc,TUTORIAL=third_party/turtlebot3-lime-isaac-sim/isaac/09_lidar_imu.py slurms/isaac_lime_view.sh` | [NVIDIA Isaac Sim WebRTC Streaming Client](https://docs.isaacsim.omniverse.nvidia.com/) → `127.0.0.1` |
-| **3. noVNC (RViz2 in Browser)** | Interactive RViz2, Nav2 goals, MoveIt MotionPlanning panel | `sbatch --export=ALL,MODE=novnc,ROS_LAUNCH="ros2 launch lime_isaac_bringup view_sensors.launch.py" slurms/isaac_lime_view.sh` | Browser: `http://localhost:6080/vnc.html` |
-| **4. Foxglove Studio** | Low-bandwidth live ROS 2 topics, TF, `/scan`, `/odom`, camera images | `sbatch --export=ALL,MODE=foxglove slurms/isaac_lime_view.sh` | Foxglove Studio (macOS app/web) → `ws://localhost:8765` |
+| **1. Rerun 3D Web Viewer** *(works today!)* | 3D trajectories, EKF 2 $`\sigma`$ ellipses, LiDAR scans, arm stick-figure, D435 RGB/depth, maps, RL curves | `tools/submit.sh --partition="$IMV_CPU_PARTITION" --constraint="" --export=ALL,MODE=rerun,RUN_DIR=isaac-sim/outputs slurms/isaac_lime_view.sh` | Browser: `http://localhost:9100` |
+| **2. Isaac Sim WebRTC LiveStream** | Live photorealistic Isaac Sim 6.2 RTX viewport & GUI | `tools/submit.sh --export=ALL,MODE=webrtc,TUTORIAL=third_party/turtlebot3-lime-isaac-sim/isaac/09_lidar_imu.py slurms/isaac_lime_view.sh` | [NVIDIA Isaac Sim WebRTC Streaming Client](https://docs.isaacsim.omniverse.nvidia.com/) → `127.0.0.1` |
+| **3. noVNC (RViz2 in Browser)** | Interactive RViz2, Nav2 goals, MoveIt MotionPlanning panel | `tools/submit.sh --export=ALL,MODE=novnc,ROS_LAUNCH="ros2 launch lime_isaac_bringup view_sensors.launch.py" slurms/isaac_lime_view.sh` | Browser: `http://localhost:6080/vnc.html` |
+| **4. Foxglove Studio** | Low-bandwidth live ROS 2 topics, TF, `/scan`, `/odom`, camera images | `tools/submit.sh --export=ALL,MODE=foxglove slurms/isaac_lime_view.sh` | Foxglove Studio (macOS app/web) → `ws://localhost:8765` |
 
 ### One-Command macOS Tunnel Helper
 
@@ -152,13 +152,13 @@ Copy [`tools/macos_tunnel.sh`](tools/macos_tunnel.sh) to your MacBook (or run it
 
 ```bash
 # On your MacBook:
-./macos_tunnel.sh max-wng045 rerun       # forwards port 9100 -> http://localhost:9100
-./macos_tunnel.sh max-wng045 webrtc      # forwards 8211 + 49100 -> Isaac Sim WebRTC client
-./macos_tunnel.sh max-wng045 all         # forwards Rerun, WebRTC, noVNC, Foxglove & TensorBoard
+./macos_tunnel.sh gpu-node-1 rerun       # forwards port 9100 -> http://localhost:9100
+./macos_tunnel.sh gpu-node-1 webrtc      # forwards 8211 + 49100 -> Isaac Sim WebRTC client
+./macos_tunnel.sh gpu-node-1 all         # forwards Rerun, WebRTC, noVNC, Foxglove & TensorBoard
 ```
 
-Or run the raw one-liner on macOS (e.g. for Rerun on compute node `max-wng045`):
+Or run the raw one-liner on macOS (e.g. for Rerun on compute node `gpu-node-1`):
 ```bash
-ssh -N -L 9100:max-wng045.desy.de:9100 oezkanay@max-wng022.desy.de
+ssh -N -L 9100:gpu-node-1.example.org:9100 login.example.org
 ```
 Then open `http://localhost:9100` in Safari or Chrome.

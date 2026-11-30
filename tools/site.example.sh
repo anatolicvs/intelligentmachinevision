@@ -23,4 +23,5 @@
 #
 # Login host and node domain for the SSH tunnel helpers (viewers that run on a compute node).
 # export CLUSTER_LOGIN=login.example.org
+# export CLUSTER_USER=alice                # your user name on the login host, if it differs
 # export CLUSTER_DOMAIN=example.org

@@ -25,7 +25,7 @@ The system is a double integrator with a time step of 1: position $`x_1`$, veloc
 MPC uses this model to predict the states of each plan.
 
 ```math
-\boldsymbol{x}_{k+1} = A\textcolor{#3078db}{\boldsymbol{x}_k} + B\textcolor{#3078db}{\boldsymbol{u}_k}, \qquad \textcolor{#7d6cc4}{A} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}, \qquad \textcolor{#7d6cc4}{B} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+\boldsymbol{x}_{k+1} = \textcolor{#7d6cc4}{A}\textcolor{#3078db}{\boldsymbol{x}_k} + \textcolor{#7d6cc4}{B}\textcolor{#3078db}{\boldsymbol{u}_k}, \qquad \textcolor{#7d6cc4}{A} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}, \qquad \textcolor{#7d6cc4}{B} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}
 ```
 
 ```math
@@ -75,7 +75,7 @@ The solver returns the cheapest plan that obeys all rules.
 ```math
 % legend
 \begin{aligned}
-\textcolor{#c05192}{Q_f} &\quad \textcolor{#c05192}{\textbf{terminal cost matrix}\text{: must stand for all cost after the horizon}}
+\textcolor{#c05192}{Q_f} &\quad \textcolor{#c05192}{\textbf{terminal cost matrix}\text{: weights the last state, stands for later cost}}
 \\ \textcolor{#7d6cc4}{N} &\quad \textcolor{#7d6cc4}{\textbf{horizon}\text{: steps that one plan looks ahead}}
 \\ \textcolor{#c05192}{Q} &\quad \textcolor{#c05192}{\textbf{state cost}\text{: price of a state error}}
 \\ \textcolor{#c05192}{R} &\quad \textcolor{#c05192}{\textbf{input cost}\text{: price of input effort}}
@@ -143,17 +143,19 @@ For this system, the DARE (Equation 3.22) has the solution $`P`$ below.
 Equation 3.23 turns $`P`$ into the LQR gain $`K`$.
 
 ```math
-\textcolor{#c05192}{P} = \begin{bmatrix} 3.815 & 4.869 \\ 4.869 & 13.704 \end{bmatrix}, \qquad \textcolor{#c05192}{K} = (\textcolor{#c05192}{R} + B^{\top} P B)^{-1} B^{\top} P A = \begin{bmatrix} 0.205 & 0.783 \end{bmatrix}
+\textcolor{#3078db}{P} = \begin{bmatrix} 3.815 & 4.869 \\ 4.869 & 13.704 \end{bmatrix}, \qquad \textcolor{#c05192}{K} = (\textcolor{#c05192}{R} + B^{\top} \textcolor{#3078db}{P} B)^{-1} B^{\top} \textcolor{#3078db}{P} A = \begin{bmatrix} 0.205 & 0.784 \end{bmatrix}
 ```
 
 ```math
 % legend
 \begin{aligned}
-\textcolor{#c05192}{P} &\quad \textcolor{#c05192}{\textbf{DARE solution}\text{: }\boldsymbol{x}^{\top} P \boldsymbol{x}\text{ is the optimal cost from }\boldsymbol{x}}
+\textcolor{#3078db}{P} &\quad \textcolor{#3078db}{\textbf{DARE solution}\text{: }\boldsymbol{x}^{\top} P \boldsymbol{x}\text{ is the optimal cost from }\boldsymbol{x}}
 \\ \textcolor{#c05192}{K} &\quad \textcolor{#c05192}{\textbf{LQR gain}\text{: optimal input }\boldsymbol{u} = -K\boldsymbol{x}\text{ without limits}}
 \\ \textcolor{#c05192}{R} &\quad \textcolor{#c05192}{\textbf{input cost}\text{: price of input effort}}
 \end{aligned}
 ```
+
+With $`P`$ from `scipy.linalg.solve_discrete_are`, Equation 3.23 gives $`K_2 = 0.78352`$, which rounds to 0.784.
 
 Drag the numbers in [`interactive_math/robotics/15_lqr.py`](../../interactive_math/robotics/15_lqr.py).
 
@@ -192,7 +194,7 @@ It compares them with references that do not use CVXPY: Riccati formulas, `scipy
 Run it from the repository root:
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch03-linear-mpc/check_linear_mpc.py
 ```
 
@@ -282,7 +284,7 @@ The tool sets `MPLBACKEND=Agg` by default. The executed copy then has the printe
 This command keeps the plots in the executed copy. The last run of this unit used it, so the executed copy has both plots.
 
 ```bash
-cd repository root
+# Run from the repository root.
 MPLBACKEND=module://matplotlib_inline.backend_inline .pixi/envs/pora/bin/python tools/pora_check.py --work pora_solutions run-one ch03/exercises/linear_mpc.ipynb --timeout 3000
 ```
 

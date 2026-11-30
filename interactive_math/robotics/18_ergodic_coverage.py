@@ -33,8 +33,8 @@ def cosine_shape(k, x):
 def patrol_path(a, b, n_steps=2000, passes=6):
     """Positions of a robot that patrols between a and b at constant speed, at n_steps equal time steps.
 
-    The robot starts at the smaller end and makes `passes` passes. The samples sit at the midpoints
-    t_j = (j + 1/2) T / n_steps of equal time cells. For a == b the robot stands still.
+    The robot starts at the smaller end and makes `passes` passes; passes=1 is one sweep to the larger end.
+    The samples sit at the midpoints t_j = (j + 1/2) T / n_steps of equal time cells. For a == b the robot stands still.
     """
     lo, hi = min(a, b), max(a, b)
     u = (np.arange(n_steps) + 0.5) / n_steps * passes
@@ -64,7 +64,8 @@ def running_average(values):
 def band_mean(k, a, b):
     """The mean of F_k over the band [a, b], in closed form. For a == b it is F_k(a): a robot that stands still.
 
-    A patrol at constant speed spends the same time at each point of [a, b], so its c_k is this mean.
+    A patrol at constant speed with a whole number of passes spends the same time at each point of [a, b].
+    So its c_k is this mean.
     """
     lo, hi = min(a, b), max(a, b)
     k = np.asarray(k, dtype=float)
@@ -96,7 +97,8 @@ def target_coefficients(mu, sig, n_k, n_grid=4000):
 def gaussian_coefficients(mu, sig, n_k):
     """phi_k of N(mu, sig^2) over the whole line: sqrt(2) cos(k pi mu) exp(-(k pi sig)^2 / 2) for k >= 1, and 1 for k = 0.
 
-    This is the characteristic function of the Gaussian. It equals target_coefficients when the bump is far from the walls.
+    This is sqrt(2) times the real part of the characteristic function of N(mu, sig^2) at w = k pi.
+    The integral is the real part of DLMF 7.7.3. It equals target_coefficients when the bump is far from the walls.
     """
     ks = np.arange(n_k)
     return cosine_shape(ks, mu) * np.exp(-0.5 * (ks * math.pi * sig) ** 2)
@@ -151,7 +153,8 @@ def slow_patrol(mu, sig, n_steps=2000, n_grid=4000):
     """A robot that slows down where the target is high: one pass from 0 to 1 whose time density is phi.
 
     At the equal times t_j it stands at the quantile (j + 1/2) / n_steps of phi. So the share of time in each
-    region equals the share of phi there. This construction is ours; smc.py reaches the goal with feedback.
+    region equals the share of phi there. This is the inversion method (Devroye 1986, chapter II, section 2),
+    used here as a path. smc.py reaches the same goal with feedback.
     """
     edges = np.linspace(0.0, 1.0, n_grid + 1)
     mid = 0.5 * (edges[1:] + edges[:-1])
@@ -202,6 +205,16 @@ def blurred_robot(x0, x, n_k, s):
 
 
 @app.function
+def tex_number(x, digits=4):
+    """LaTeX text for a number: `digits` decimals, or m x 10^e when the decimals would hide a small value."""
+    x = float(x)
+    if x == 0.0 or abs(x) >= 10.0 ** (1 - digits):
+        return f"{x:.{digits}f}"
+    mantissa, exponent = f"{x:.1e}".split("e")
+    return rf"{mantissa} \times 10^{{{int(exponent)}}}"
+
+
+@app.function
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
@@ -212,11 +225,13 @@ def recall_cards():
         ("What does the ergodic metric E compare?",
          "The path coefficients c_k with the target coefficients φ_k: E = Σ Λ_k (c_k − φ_k)²."),
         ("Why does the weight Λ_k fall as the index k grows?",
-         "Λ_k is (1 + |k|²) to the power −s. Coarse shapes count more than fine detail: s sets the blur."),
-        ("Which exponent s keeps the metric of a robot that stands still finite in d dimensions?",
+         "Without the fall, a point and any sampled path get a metric that grows without limit as K grows. "
+         "A fall with s > d/2 keeps the sum finite, so coarse coverage decides. "
+         "It also damps high-frequency noise (Sun et al., page 43)."),
+        ("Which exponent s keeps the metric of a still robot finite as K grows, in d dimensions?",
          "s > d/2. The usual choice s = (d + 1)/2 (Mathew and Mezić 2011) keeps a margin of 1/2."),
         ("This notebook names the path coefficient c_k. Which names does fundamentals/ergodic_control/metric.py use?",
-         "The names of Sun et al.: c_k for the target, phi_k for the path, lam_k for the weight, D for the metric."),
+         "The names of Sun et al., swapped: c_k is the target and phi_k the path. Also lam_k is the weight and D the metric."),
     ]
 
 
@@ -231,6 +246,8 @@ def test_shapes_are_orthonormal():
 @app.function
 def test_patrol_coefficients_equal_the_band_mean():
     # The time average of 2,000 path samples against the closed-form integral over [a, b].
+    # The samples act as a midpoint rule. On the 101 x 101 slider grid its error stays below 3e-6 for k < 10
+    # (largest: 2.601e-6 at a = 0.06, b = 0.94), so the tolerance 1e-5 keeps a margin of more than 3.
     ks = np.arange(10)
     for a, b in [(0.2, 0.6), (0.13, 0.91), (0.0, 1.0), (0.7, 0.3), (0.45, 0.45)]:
         assert np.max(np.abs(path_coefficients(patrol_path(a, b), 10) - band_mean(ks, a, b))) < 1e-5
@@ -238,16 +255,24 @@ def test_patrol_coefficients_equal_the_band_mean():
 
 @app.function
 def test_time_order_does_not_matter():
-    xs = patrol_path(0.1, 0.7)
-    c = path_coefficients(xs, 10)
-    shuffled = np.random.default_rng(0).permutation(xs)
-    assert np.allclose(path_coefficients(xs[::-1], 10), c, rtol=0.0, atol=1e-12)
-    assert np.allclose(path_coefficients(shuffled, 10), c, rtol=0.0, atol=1e-12)
+    # Four paths give each place of [0.1, 0.7] the same share of time, in different orders: a 6-pass patrol,
+    # a 5-pass patrol, one slow sweep from 0.7 down to 0.1, and the patrol samples in a seeded random order.
+    # Each must give the closed-form band mean. Their midpoint errors stay below 3e-6. Seeded: deterministic.
+    ks = np.arange(10)
+    patrol = patrol_path(0.1, 0.7)
+    sweep = patrol_path(0.1, 0.7, passes=1)[::-1]
+    paths = [patrol, patrol_path(0.1, 0.7, n_steps=4000, passes=5), sweep, np.random.default_rng(0).permutation(patrol)]
+    for path in paths:
+        assert np.max(np.abs(path_coefficients(path, 10) - band_mean(ks, 0.1, 0.7))) < 1e-5
+    # The orders really differ: at T/2 the sweep has seen only [0.4, 0.7], and the running average shows it.
+    half = running_average(cosine_shape(2, sweep))[len(sweep) // 2 - 1]
+    assert abs(half - band_mean(2, 0.4, 0.7)) < 1e-5
+    assert abs(band_mean(2, 0.4, 0.7) - band_mean(2, 0.1, 0.7)) > 0.5
 
 
 @app.function
 def test_gaussian_target_matches_its_fourier_transform():
-    # Textbook value: the integral of cos(w x) N(x; mu, sig^2) over the line is cos(w mu) exp(-(w sig)^2 / 2).
+    # DLMF 7.7.3, real part: the integral of cos(w x) N(x; mu, sig^2) over the line is cos(w mu) exp(-(w sig)^2 / 2).
     # Seven widths from both walls, the cut-off mass is below 1e-11, so [0, 1] acts like the whole line.
     for mu, sig in [(0.5, 0.05), (0.35, 0.05)]:
         assert np.max(np.abs(target_coefficients(mu, sig, 10) - gaussian_coefficients(mu, sig, 10))) < 1e-9
@@ -267,7 +292,7 @@ def test_metric_is_the_distance_of_two_blurred_densities():
 
 @app.function
 def test_still_robot_at_the_wall_matches_the_coth_series():
-    # Textbook series: the sum over k >= 1 of 1 / (1 + k^2) is (pi coth(pi) - 1) / 2. At x0 = 0, F_k(0)^2 = 2.
+    # DLMF 4.36.3 at z = pi: the sum over k >= 1 of 1 / (1 + k^2) is (pi coth(pi) - 1) / 2. At x0 = 0, F_k(0)^2 = 2.
     # The terms with k >= K add less than 2 / (K - 1).
     k_max = 100_000
     gap = (math.pi / math.tanh(math.pi) - 1.0) - still_metric(0.0, k_max, 1.0)
@@ -278,9 +303,25 @@ def test_still_robot_at_the_wall_matches_the_coth_series():
 def test_weight_sum_is_the_mean_price_of_standing_still():
     # Grid average over 2,000 spots: on this grid each F_k^2 with k < 40 has the mean 1 exactly.
     spots = (np.arange(2000) + 0.5) / 2000
-    for s in (0.5, 1.0, 1.5):
+    for s in (0.0, 0.5, 1.0, 1.5):
         mean = np.mean([still_metric(x0, 40, s) for x0 in spots])
         assert abs(mean - weight_sum_curve(40, s, 1)[-1]) < 1e-9
+
+
+@app.function
+def test_weight_sum_is_the_mean_price_of_standing_still_in_the_room():
+    # Grid average over 100 x 100 spots of the unit room. The room shapes are F_k1(x) F_k2(y), Sun et al. (4.1).
+    # On this grid each F_k^2 with k < 100 has the mean 1 exactly, so the average must be W for d = 2.
+    # K = 5 reads the inside of a longer curve, as the plot does. Deterministic: false-failure probability 0.
+    spots = (np.arange(100) + 0.5) / 100
+    for s in (0.0, 0.5, 1.0, 1.5):
+        curve = weight_sum_curve(12, s, 2)
+        for n_k in (5, 12):
+            sq = cosine_shape(np.arange(n_k)[None, :], spots[:, None]) ** 2  # F_k(x)^2 for each spot and index
+            ks = np.arange(n_k, dtype=float)
+            lam = (1.0 + np.add.outer(ks**2, ks**2)) ** (-s)
+            price = sq @ lam @ sq.T - 1.0  # E(x0, y0) = sum over k != 0 of Lambda_k F_k1(x0)^2 F_k2(y0)^2
+            assert abs(np.mean(price) - curve[n_k - 1]) < 1e-9
 
 
 @app.function
@@ -323,9 +364,10 @@ def _():
 
     # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
     STATE = {"light": "#246bce", "dark": "#75a7ff"}
+    UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}
     MODEL = {"light": "#6f5cbd", "dark": "#b9a8ff"}
-    return DATA, MODEL, ObservablePlot, STATE, TangleLatex, mo
+    return DATA, MODEL, ObservablePlot, STATE, TangleLatex, UNCERTAINTY, mo
 
 
 @app.cell(hide_code=True)
@@ -334,16 +376,21 @@ def _(mo):
     # Ergodic coverage: the Fourier metric
 
     A robot searches a corridor for a lost object. A target map $\phi(x)$ says where the object probably is.
-    A good search spends time at each place in proportion to $\phi$. The Fourier metric $\mathcal{E}$ turns this rule into one number.
+    Ergodic search spends time at each place in proportion to $\phi$.
+    Each place with $\phi > 0$ still gets its share of time (Sun et al., pages 32 to 33).
+    The Fourier metric $\mathcal{E}$ turns this rule into one number.
 
     | Where this idea lives in the repository | File |
     |---|---|
-    | Ergodic control lesson, stage 1: the metric | [`fundamentals/ergodic_control/README.md`](../../fundamentals/ergodic_control/README.md) |
+    | Ergodic control lesson, stage 1: the metric | [`fundamentals/ergodic_control/README.md`](../../fundamentals/ergodic_control/README.md#6-stage-1-the-ergodic-metric) |
     | Shapes, coefficients and metric in code | [`fundamentals/ergodic_control/metric.py`](../../fundamentals/ergodic_control/metric.py) |
+    | Tests of the metric, to run with pytest | [`fundamentals/ergodic_control/tests/test_ergodic_control.py`](../../fundamentals/ergodic_control/tests/test_ergodic_control.py) |
+    | A demo that runs the five stages of the lesson | [`fundamentals/ergodic_control/demo.py`](../../fundamentals/ergodic_control/demo.py) |
     | A controller that drives the metric down | [`fundamentals/ergodic_control/smc.py`](../../fundamentals/ergodic_control/smc.py) |
     | Digest of the paper | [`third_party/_digests/ergodic-control.md`](../../third_party/_digests/ergodic-control.md) |
 
-    Notation: $c_k$ belongs to the path and $\phi_k$ to the target, as in Mathew and Mezić (2011) and Miller et al. (2016).
+    Notation: $c_k$ belongs to the path and $\phi_k$ to the target, as in Miller et al. (2016).
+    Mathew and Mezić (2011) write $\mu_k$ for the target and $\phi(t)$ for the distance $\sqrt{\mathcal{E}}$.
     The lesson code follows Sun et al., arXiv 2609.13295. It swaps the two names: there `c_k` is the target and `phi_k` the path.
     The lesson code also writes `lam_k` for $\Lambda_k$ and `D` for $\mathcal{E}$.
     Positions are fractions of the corridor length, so the corridor is $[0, 1]$.
@@ -359,7 +406,7 @@ def _(mo):
     Lay cosine shapes over the corridor: $F_0(x) = 1$ and $F_k(x) = \sqrt{2}\cos(k\pi x)$ for $k \geq 1$.
     Shape $k$ has $k$ half-waves. While the robot drives, it reads the value of each shape at its position.
     The coefficient $c_k$ is the time average of these readings (Sun et al., equation (4.6); Miller et al., 2016).
-    Here the robot patrols the band $[a, b]$ at constant speed. It makes six passes in $T = 60$ s.
+    Here the robot patrols between $a$ and $b$ at constant speed. It makes six passes in $T = 60$ s.
 
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -373,7 +420,7 @@ def _(MODEL, STATE, TangleLatex, mo):
             latex=(
                 r"\begin{aligned}"
                 r"c_k &= \frac{1}{T}\int_0^T F_k\big(x(t)\big)\,dt, \qquad k = \note{kk}{\tangle{k}} \\"
-                r"x(t) &\ \text{patrols}\ \big[\note{aa}{\tangle{a}},\ \note{bb}{\tangle{b}}\big]"
+                r"x(t) &\ \text{patrols between}\ \note{aa}{\tangle{a}}\ \text{and}\ \note{bb}{\tangle{b}}"
                 r"\end{aligned}"
             ),
             parameters={
@@ -383,8 +430,8 @@ def _(MODEL, STATE, TangleLatex, mo):
             },
             notes={
                 "kk": {"text": "which shape: $k$ half-waves", "side": "top"},
-                "aa": {"text": "left turning point of the patrol", "side": "bottom"},
-                "bb": {"text": "right turning point of the patrol", "side": "bottom"},
+                "aa": {"text": "one turning point of the patrol", "side": "bottom"},
+                "bb": {"text": "the other turning point", "side": "bottom"},
             },
             theme="light",
         )
@@ -396,19 +443,22 @@ def _(MODEL, STATE, TangleLatex, mo):
 def _(ObservablePlot, coefficient, mo):
     _v, _v0 = coefficient.values, coefficient.committed_values
     k_now, _k0 = int(round(_v["k"])), int(round(_v0["k"]))
-    _lo, _hi = min(_v["a"], _v["b"]), max(_v["a"], _v["b"])
+    band_lo, band_hi = min(_v["a"], _v["b"]), max(_v["a"], _v["b"])
     _lo0, _hi0 = min(_v0["a"], _v0["b"]), max(_v0["a"], _v0["b"])
     _T = 60.0
-    _xs, _xs0 = patrol_path(_lo, _hi), patrol_path(_lo0, _hi0)
+    _xs, _xs0 = patrol_path(band_lo, band_hi), patrol_path(_lo0, _hi0)
     _t = (np.arange(len(_xs)) + 0.5) * _T / len(_xs)
     _reading = cosine_shape(k_now, _xs)
     _avg, _avg0 = running_average(_reading), running_average(cosine_shape(_k0, _xs0))
+    # One slow sweep from the larger end down to the smaller end: the same places as the patrol, in another order.
+    _sweep = patrol_path(band_lo, band_hi, n_steps=len(_xs) // 2, passes=1)[::-1]
     # Rounding to 9 digits and adding 0.0 turns a rounding residue such as -1e-17 into a clean 0.000.
     c_now = round(float(path_coefficients(_xs, k_now + 1)[k_now]), 9) + 0.0
-    _c_band = round(float(band_mean(k_now, _lo, _hi)), 9) + 0.0
-    c_rev = round(float(path_coefficients(_xs[::-1], k_now + 1)[k_now]), 9) + 0.0
-    c_full = round(float(band_mean(k_now, 0.0, 1.0)), 9) + 0.0
-    c_still = round(float(cosine_shape(k_now, _lo)), 9) + 0.0
+    _c_band = round(float(band_mean(k_now, band_lo, band_hi)), 9) + 0.0
+    c_sweep = round(float(path_coefficients(_sweep, k_now + 1)[k_now]), 9) + 0.0
+    half_patrol = round(float(_avg[len(_avg) // 2 - 1]), 9) + 0.0
+    half_sweep = round(float(running_average(cosine_shape(k_now, _sweep))[len(_sweep) // 2 - 1]), 9) + 0.0
+    c_still = round(float(cosine_shape(k_now, band_lo)), 9) + 0.0
     _c0 = float(path_coefficients(_xs0, _k0 + 1)[_k0])
     _rows = [{"t": float(a), "f": float(b), "avg": float(c)} for a, b, c in zip(_t[::4], _reading[::4], _avg[::4])]
     _before = [{"t": float(a), "avg": float(c)} for a, c in zip(_t[::4], _avg0[::4])]
@@ -455,8 +505,8 @@ def _(ObservablePlot, coefficient, mo):
         """,
         variables={
             "shape": [{"x": float(a), "f": float(b)} for a, b in zip(_x, cosine_shape(k_now, _x))],
-            "band": {"lo": _lo, "hi": _hi, "bottom": -1.6, "top": 1.6},
-            "now": {"lo": _lo, "hi": _hi, "c": c_now},
+            "band": {"lo": band_lo, "hi": band_hi, "bottom": -1.6, "top": 1.6},
+            "now": {"lo": band_lo, "hi": band_hi, "c": c_now},
             "before": {"lo": _lo0, "hi": _hi0, "c": _c0},
         },
         width=320,
@@ -477,11 +527,22 @@ def _(ObservablePlot, coefficient, mo):
         ],
         gap=0.6,
     )
-    return c_full, c_now, c_rev, c_still, k_now
+    return band_hi, band_lo, c_now, c_still, c_sweep, half_patrol, half_sweep, k_now
 
 
 @app.cell(hide_code=True)
-def _(c_full, c_now, c_rev, c_still, k_now, mo):
+def _(band_hi, band_lo, c_now, c_still, c_sweep, half_patrol, half_sweep, k_now, mo):
+    if band_hi - band_lo < 1e-9:
+        _order = (rf"The robot stands still at $x = {band_lo:.2f}$. "
+                  rf"It reads $F_{{{k_now}}}({band_lo:.2f}) = {c_still:.3f}$ all the time.")
+    else:
+        _order = (rf"A robot that drives once from ${band_hi:.2f}$ to ${band_lo:.2f}$, slowly, visits the same places in another order. "
+                  rf"Each place gets the same share of time, so it also gives $c_{{{k_now}}} = {c_sweep:.3f}$.")
+        if f"{half_sweep:.3f}" != f"{half_patrol:.3f}":
+            _order += (rf" At $t = T/2$ its running average is ${half_sweep:.3f}$, and the patrol's is ${half_patrol:.3f}$."
+                       " The order changes the way, not the end value.")
+    _whole = (r"A patrol of the whole corridor gives each place the same time, so each shape with $k \geq 1$ averages out."
+              if band_lo < 1e-9 and band_hi > 1.0 - 1e-9 and k_now >= 1 else "")
     mo.md(rf"""
     **Analogy.** You hike through hilly land with an altimeter. Your mean height depends on where you spent your time.
     The order of your stops does not change it. The shape $F_k$ is the land, and $c_k$ is your mean height.
@@ -489,13 +550,11 @@ def _(c_full, c_now, c_rev, c_still, k_now, mo):
     **Do.** Predict first, then drag to check:
 
     1. Set $k = 0$. Predict $c_0$ for any patrol. Then drag $a$ and $b$.
-    2. Drag $a$ to 0 and $b$ to 1. Predict $c_1$ and $c_2$.
-    3. Drag $b$ onto $a$. Predict what $c_k$ becomes.
+    2. Predict $c_1$ and $c_2$ for a patrol of the whole corridor. Then drag $a$ to 0 and $b$ to 1, and set $k = 1$, then $k = 2$.
+    3. Predict $c_k$ for a robot that stands still. Then set $a = 0.2$ and drag $b$ onto $a$.
 
-    **Observe.** Now $c_{{{k_now}}} = {c_now:.3f}$. The same positions in reverse time order give ${c_rev:.3f}$.
-    So the order of the visits does not matter. Only the time share of each place counts.
-    A patrol of the whole corridor gives $c_{{{k_now}}} = {c_full:.3f}$.
-    A robot that stands still at the left end of the band reads $F_{{{k_now}}} = {c_still:.3f}$ all the time.
+    **Observe.** Now $c_{{{k_now}}} = {c_now:.3f}$. {_order} {_whole}
+    Only the time share of each place counts.
     """)
     return
 
@@ -515,27 +574,27 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(DATA, STATE, TangleLatex, mo):
+def _(DATA, STATE, TangleLatex, UNCERTAINTY, mo):
     compare = mo.ui.anywidget(
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
                 r"\text{target}\quad & \phi(x) \propto \mathcal{N}\big(x;\ \note{m}{\tangle{mu}},\ \note{w}{\tangle{sig}}^2\big)\ \text{on}\ [0, 1] \\"
                 r"\text{metric}\quad & \mathcal{E} = \sum_{k=0}^{9} \Lambda_k\,\big(c_k - \phi_k\big)^2 \\"
-                r"\text{path}\quad & x(t)\ \text{patrols}\ \big[\note{aa}{\tangle{a}},\ \note{bb}{\tangle{b}}\big]"
+                r"\text{path}\quad & x(t)\ \text{patrols between}\ \note{aa}{\tangle{a}}\ \text{and}\ \note{bb}{\tangle{b}}"
                 r"\end{aligned}"
             ),
             parameters={
                 "mu": {"value": 0.45, "min_value": 0.05, "max_value": 0.95, "step": 0.01, "digits": 2, "color": DATA},
-                "sig": {"value": 0.1, "min_value": 0.02, "max_value": 0.4, "step": 0.01, "digits": 2, "color": DATA},
+                "sig": {"value": 0.1, "min_value": 0.02, "max_value": 0.4, "step": 0.01, "digits": 2, "color": UNCERTAINTY},
                 "a": {"value": 0.2, "min_value": 0.0, "max_value": 1.0, "step": 0.01, "digits": 2, "color": STATE},
                 "b": {"value": 0.6, "min_value": 0.0, "max_value": 1.0, "step": 0.01, "digits": 2, "color": STATE},
             },
             notes={
                 "m": {"text": "where the target peaks", "side": "top"},
                 "w": {"text": "how wide the target is", "side": "top"},
-                "aa": {"text": "left turning point of the patrol", "side": "bottom"},
-                "bb": {"text": "right turning point of the patrol", "side": "bottom"},
+                "aa": {"text": "one turning point of the patrol", "side": "bottom"},
+                "bb": {"text": "the other turning point", "side": "bottom"},
             },
             theme="light",
         )
@@ -554,8 +613,12 @@ def _(ObservablePlot, compare, mo):
     _c = path_coefficients(patrol_path(_lo, _hi), 10)
     _c0 = path_coefficients(patrol_path(_lo0, _hi0), 10)
     e_now, e_before = ergodic_metric(_c, _phi, _lam), ergodic_metric(_c0, _phi0, _lam)
-    _terms = _lam * (_c - _phi) ** 2
-    top_terms = [(int(k), float(_terms[k])) for k in np.argsort(_terms)[::-1][:3]]
+    _gaps = _c - _phi
+    _terms = _lam * _gaps**2
+    top_gaps = [(int(k), float(abs(_gaps[k]))) for k in np.argsort(np.abs(_gaps))[::-1][:3]]
+    top_term = (int(np.argmax(_terms)), float(np.max(_terms)))
+    patrol_state = {"lo": _lo, "hi": _hi, "mu": float(_v["mu"]), "c2": float(_c[2]), "phi2": float(_phi[2]),
+                    "moving": _v != _v0}
     best = best_patrol(_v["mu"], _v["sig"])
     e_peak = ergodic_metric(cosine_shape(_ks, _v["mu"]), _phi, _lam)
     e_slow = ergodic_metric(path_coefficients(slow_patrol(_v["mu"], _v["sig"]), 10), _phi, _lam)
@@ -622,34 +685,51 @@ def _(ObservablePlot, compare, mo):
                 rf"""
                 Left: the target $\phi$ (teal) and the time density of the patrol (blue box).
                 Right: $\phi_k$ (teal) and $c_k$ (blue) for each shape. The orange lines are the gaps $c_k - \phi_k$.
-                Now $\mathcal{{E}} = {e_now:.4f}$. While you drag, the dashed gray box and the gray rings keep the state from before the drag.
+                Now $\mathcal{{E}} = {tex_number(e_now)}$. While you drag, the dashed gray box and the gray rings keep the state from before the drag.
                 """
             ),
         ],
         gap=0.6,
     )
-    return best, e_before, e_now, e_peak, e_slow, top_terms
+    return best, e_before, e_now, e_peak, e_slow, patrol_state, top_gaps, top_term
 
 
 @app.cell(hide_code=True)
-def _(best, e_before, e_now, e_peak, e_slow, mo, top_terms):
-    _top = ", ".join(rf"$k = {k}$: ${t:.4f}$" for k, t in top_terms)
-    _mantissa, _exponent = f"{e_slow:.1e}".split("e")
+def _(best, e_before, e_now, e_peak, e_slow, mo, patrol_state, top_gaps, top_term):
+    _p = patrol_state
+    _gaps = ", ".join(rf"$k = {k}$: ${g:.3f}$" for k, g in top_gaps)
+    _before = rf" Before the drag it was ${tex_number(e_before)}$." if _p["moving"] else ""
+    _why = ""
+    if top_gaps[0][0] == 2 and (_p["lo"] + _p["hi"]) / 2 < _p["mu"] and _p["phi2"] < 0 and _p["lo"] < 0.25:
+        # F_2 = sqrt(2) cos(2 pi x) is positive on [0, 0.25): a band that starts there reads the high part of F_2.
+        _why = (rf" Here $F_2$ is low under the target: $\phi_2 = {_p['phi2']:.2f}$."
+                rf" The band also reads its high part near the wall, so $c_2 = {_p['c2']:.2f}$.")
+    _near = max(abs(_p["lo"] - best["a"]), abs(_p["hi"] - best["b"])) <= 2 * best["step"] + 1e-9
+    _found = (rf" Your band is within {2 * best['step']:.2f} of the best band $[{best['a']:.2f}, {best['b']:.2f}]$."
+              if _near else "")
+    _still = (rf" Your robot stands still. A still robot at the peak gets ${tex_number(e_peak)}$."
+              if _p["hi"] - _p["lo"] < 1e-9 else "")
+    # The slow patrol has E below 5e-9 on the whole slider grid: the error of its 2,000-step sum, not a real gap.
+    _slow = r"below $10^{-8}$" if e_slow < 1e-8 else rf"${tex_number(e_slow)}$"
+    _bump = (" A constant speed gives a box, not a bump, so no band gets that low."
+             if best["E"] > 100.0 * max(e_slow, 1e-8) else "")
     mo.md(rf"""
-    **Analogy.** Two cooks make the same soup. A judge compares the amount of each ingredient: $c_k$ against $\phi_k$.
-    The judge cares more about the main ingredients than about the spices. That care is the weight $\Lambda_k$.
+    **Analogy.** Two people describe where time goes: one for the robot, one for the target.
+    Each starts coarse, such as more time left than right ($k = 1$), then adds finer detail.
+    A judge compares the two descriptions level by level. The judge listens most to the coarse levels: that attention is $\Lambda_k$.
 
     **Do.** Predict first, then drag to check:
 
     1. Predict the best band for this target. Then drag $a$ and $b$ to make $\mathcal{{E}}$ small.
-    2. Shift the band to the left of the target. Predict which gap grows most.
-    3. Drag $a$ and $b$ both onto the peak. Predict: does standing still beat your best band?
+    2. Predict which gap $|c_k - \phi_k|$ is largest for the band $[0.05, 0.45]$, left of the target. Then drag the band there.
+    3. Predict: does a robot that stands still at the peak beat your best band? Then drag $a$ and $b$ onto the peak.
 
-    **Observe.** Now $\mathcal{{E}} = {e_now:.4f}$. While you drag, ${e_before:.4f}$ is the value from before the drag.
-    The three largest terms are {_top}.
-    On a grid of steps of {best["step"]}, the best band is $[{best["a"]:.2f}, {best["b"]:.2f}]$ with $\mathcal{{E}} = {best["E"]:.4f}$.
-    A robot that stands at the peak gets ${e_peak:.4f}$.
-    A robot that slows down where $\phi$ is high gets ${_mantissa} \times 10^{{{int(_exponent)}}}$. A constant speed cannot follow the bump.
+    **Observe.** Now $\mathcal{{E}} = {tex_number(e_now)}$.{_before}
+    The three largest gaps $|c_k - \phi_k|$ are {_gaps}.
+    Each gap is the mean of $F_k$ over the band minus its mean under the target.{_why}
+    With the weights, the largest term $\Lambda_k (c_k - \phi_k)^2$ is $k = {top_term[0]}$: ${tex_number(top_term[1])}$.
+    On a grid of steps of {best["step"]}, the best band reaches $\mathcal{{E}} = {tex_number(best["E"])}$.{_found}{_still}
+    A robot that slows down where $\phi$ is high gets $\mathcal{{E}}$ {_slow}.{_bump}
     """)
     return
 
@@ -663,30 +743,30 @@ def _(mo):
     In $d$ dimensions $k$ is a vector of $d$ indices. The usual exponent is $s = (d+1)/2$ (Mathew and Mezić, 2011).
     Why not $s = 0$? A robot that stands still puts all its time into one point. Its fine shapes never average out.
     $W$ is the metric of such a robot, as a mean over all spots, for the flat target $\phi = 1$.
+    With $s = 0$ each shape adds 1 to $W$, so $W = K - 1$ in the corridor grows without limit.
+    A real path is a list of sampled points. Its metric would then grow with $K$, whatever the coverage.
     """)
     return
 
 
 @app.cell(hide_code=True)
-def _(MODEL, TangleLatex, mo):
+def _(MODEL, TangleLatex, UNCERTAINTY, mo):
     blur = mo.ui.anywidget(
         TangleLatex(
             latex=(
                 r"\begin{aligned}"
                 r"\Lambda_k &= \big(1 + \lVert k\rVert^2\big)^{-s}, \qquad s = \note{ss}{\tangle{s}} \\"
-                r"\note{wd}{W} &= \sum_{k \neq 0,\ k_i < K} \Lambda_k, \qquad K = \note{kk}{\tangle{K}}"
+                r"\note{wd}{W} &= \sum_{k \neq 0,\ k_i < K} \Lambda_k, \qquad K = 2^{\note{kk}{\tangle{j}}}"
                 r"\end{aligned}"
             ),
             parameters={
-                "s": {"value": 1.0, "min_value": 0.0, "max_value": 2.5, "step": 0.05, "digits": 2, "color": MODEL},
-                "K": {"value": 10, "min_value": 2, "max_value": 256, "step": 1, "digits": 0, "color": MODEL,
-                      "pixels_per_step": 3},
+                "s": {"value": 2.0, "min_value": 0.0, "max_value": 2.5, "step": 0.05, "digits": 2, "color": MODEL},
+                "j": {"value": 3, "min_value": 1, "max_value": 8, "step": 1, "digits": 0, "color": MODEL},
             },
             notes={
                 "ss": {"text": "how fast fine shapes lose weight", "side": "top"},
-                "wd": {"text": "price of standing still, mean over spots", "side": "bottom",
-                       "color": {"light": "#b45b1b", "dark": "#ffad66"}},
-                "kk": {"text": "shapes in each direction", "side": "bottom"},
+                "wd": {"text": "price of standing still, mean over spots", "side": "bottom", "color": UNCERTAINTY},
+                "kk": {"text": "doublings: $2^j$ shapes in each direction", "side": "bottom"},
             },
             theme="light",
         )
@@ -697,10 +777,11 @@ def _(MODEL, TangleLatex, mo):
 @app.cell(hide_code=True)
 def _(ObservablePlot, blur, mo):
     _v, _v0 = blur.values, blur.committed_values
-    s_now, big_k = float(_v["s"]), int(round(_v["K"]))
-    _s0, _k0 = float(_v0["s"]), int(round(_v0["K"]))
+    s_now, big_k = float(_v["s"]), 2 ** int(round(_v["j"]))
+    _s0, _k0 = float(_v0["s"]), 2 ** int(round(_v0["j"]))
     robot_x0 = 0.3
-    _x = np.linspace(0.0, 1.0, 801)
+    # At least 8 samples for each half-wave of the finest shape, so the plot does not alias.
+    _x = np.linspace(0.0, 1.0, max(801, 8 * max(big_k, _k0) + 1))
     _photo = blurred_robot(robot_x0, _x, big_k, s_now)
     _photo0 = blurred_robot(robot_x0, _x, _k0, _s0)
     e_robot = still_metric(robot_x0, big_k, s_now)
@@ -767,7 +848,7 @@ def _(ObservablePlot, blur, mo):
             width, height,
             marginLeft: 44, marginRight: 14, marginTop: 26, marginBottom: 36,
             fx: { label: null },
-            x: { domain: [1, 8], ticks: [1, 2, 3, 4, 5, 6, 7, 8], tickFormat: (d) => String(2 ** d),
+            x: { domain: [0.75, 8.25], ticks: [1, 2, 3, 4, 5, 6, 7, 8], tickFormat: (d) => String(2 ** d),
                  label: "shapes in each direction K (log scale)" },
             y: { domain: [0, 10], grid: true, label: "W" },
             marks: [
@@ -804,14 +885,15 @@ def _(ObservablePlot, blur, mo):
 @app.cell(hide_code=True)
 def _(big_k, e_robot, mo, robot_x0, s_now, w_sums):
     mo.md(rf"""
-    **Analogy.** Take two photos of the corridor and blur them. Photo 1 shows the target. Photo 2 shows where the robot was.
+    **Analogy.** Take two photos of the corridor and blur them. Photo 1 shows the target.
+    Photo 2 is a long exposure of the robot: bright where it spent much time.
     The metric compares the blurred photos. A larger $s$ blurs more, so fine detail counts less.
 
     **Do.** Predict first, then drag to check:
 
-    1. Raise $s$ from 1 to 2. Predict: does the blurred robot get wider or narrower?
-    2. Set $s = 0.5$ and drag $K$ up. Predict how $W$ grows in the corridor.
-    3. Set $s = 1$. Predict: does $W$ level off in the corridor? In the room?
+    1. Lower $s$ from 2 to 1. Predict: does the blurred robot get wider or narrower?
+    2. Set $s = 0$ and drag $j$ up, so that $K$ doubles at each step. Predict $W$ in the corridor.
+    3. Set $s = 0.5$, then $s = 1$. Predict: does $W$ level off in the corridor? In the room?
 
     **Observe.** With $s = {s_now:.2f}$ and $K = {big_k}$, $W = {w_sums["corridor"]:.3f}$ in the corridor and ${w_sums["room"]:.3f}$ in the room.
     Doubling $K$ adds ${w_sums["gain_corridor"]:.3f}$ in the corridor and ${w_sums["gain_room"]:.3f}$ in the room.
@@ -837,25 +919,30 @@ def _(mo):
             $$c_k = \frac{1}{T}\int_0^T\!\!\int_0^1 F_k(x)\,\delta\big(x - x(t)\big)\,dx\,dt = \frac{1}{T}\int_0^T F_k\big(x(t)\big)\,dt.$$
 
             Only $p_T$ enters, so the order of the visits does not matter (Sun et al., page 32).
-            A patrol at constant speed has $p_T = 1/(b-a)$ on $[a, b]$. So $c_k$ is the band mean:
+            A patrol at constant speed with a whole number of passes has $p_T = 1/(b-a)$ on $[a, b]$, for $a < b$.
+            So $c_k$ is the band mean:
 
             $$c_k = \frac{1}{b-a}\int_a^b \sqrt{2}\cos(k\pi x)\,dx = \frac{\sqrt{2}\,\big(\sin k\pi b - \sin k\pi a\big)}{k\pi\,(b-a)}, \qquad k \geq 1.$$
 
             `test_patrol_coefficients_equal_the_band_mean` compares this formula with the time average of 2,000 samples.
-            `test_time_order_does_not_matter` reverses and shuffles the path.
+            `test_time_order_does_not_matter` checks four paths with the same time shares in other orders.
             """),
             "Derivation: the shapes are orthonormal": mo.md(r"""
             For $j \neq k$ the integral $\int_0^1 \cos(j\pi x)\cos(k\pi x)\,dx$ is zero. For $j = k \geq 1$ it is $1/2$.
             The factor $\sqrt{2}$ is the $1/h_k$ of Sun et al. (4.2). It gives each shape $\int_0^1 F_k^2\,dx = 1$.
+            The shapes are also complete in $L^2[0, 1]$: only the zero function is orthogonal to all of them.
             So the coefficients rebuild a density: $p(x) = \sum_k c_k F_k(x)$, Sun et al. (4.4).
             `test_shapes_are_orthonormal` checks the integrals for $j, k < 12$ on a grid.
             """),
             "Derivation: the coefficients of a Gaussian target": mo.md(r"""
             Far from the walls, the integral over $[0, 1]$ equals the integral over the whole line.
-            For a Gaussian this integral is a textbook value, the characteristic function:
+            Write $x = \mu + y$. The sine part of $\cos(\omega\mu + \omega y)$ cancels, because $\mathcal{N}(y; 0, \sigma^2)$ is even.
+            For the cosine part use the real part of DLMF 7.7.3: $\int_0^\infty e^{-at^2}\cos(2zt)\,dt = \tfrac12\sqrt{\pi/a}\,e^{-z^2/a}$.
+            Set $a = 1/(2\sigma^2)$ and $z = \omega/2$:
 
             $$\int_{-\infty}^{\infty} \cos(\omega x)\,\mathcal{N}(x; \mu, \sigma^2)\,dx = \cos(\omega\mu)\,e^{-\omega^2\sigma^2/2}.$$
 
+            This is the real part of the characteristic function $e^{i\omega\mu - \omega^2\sigma^2/2}$ of the Gaussian.
             Set $\omega = k\pi$ and multiply by $\sqrt{2}$:
 
             $$\phi_k = \sqrt{2}\cos(k\pi\mu)\,e^{-(k\pi\sigma)^2/2}.$$
@@ -884,17 +971,23 @@ def _(mo):
 
             $$\int^{\infty} r^{d-1}\, r^{-2s}\,dr,$$
 
-            and this integral is finite only for $s > d/2$. A point has a norm only in such a negative Sobolev space (Sun et al., pages 42 to 43).
-            At $s = d/2$, each doubling of $K$ adds a fixed amount: $\ln 2$ in the corridor and $\tfrac{\pi}{2}\ln 2$ in the room.
-            For $s = 1$ in the corridor, the textbook series $\sum_{k \geq 1} 1/(1+k^2) = (\pi\coth\pi - 1)/2$ is the limit of $W$.
+            and this integral is finite only for $s > d/2$.
+            With these weights, $\mathcal{E}$ is a squared distance in $H^{-s}$, a Sobolev space of negative index.
+            Mathew and Mezić (2011) define it in their equation (12). Sun et al. (pages 42 to 43) note that a point has a finite norm there.
+            The condition $s > d/2$ for that is our derivation: the integral test above.
+            At $s = d/2$ and large $K$, each doubling of $K$ adds about $\ln 2$ in the corridor.
+            In the room it adds about $\tfrac{\pi}{2}\ln 2$. The excess over these values falls like $1/K$.
+            For $s = 1$ in the corridor, $W$ tends to $\sum_{k \geq 1} 1/(1+k^2) = (\pi\coth\pi - 1)/2$, by DLMF 4.36.3 at $z = \pi$.
 
-            Tests: `test_weight_sum_is_the_mean_price_of_standing_still`, `test_independent_samples_reach_w_over_n`,
-            `test_doubling_k_adds_a_fixed_amount_at_s_equal_d_over_2` and `test_still_robot_at_the_wall_matches_the_coth_series`.
+            Tests: `test_weight_sum_is_the_mean_price_of_standing_still`, `test_weight_sum_is_the_mean_price_of_standing_still_in_the_room`,
+            `test_independent_samples_reach_w_over_n`, `test_doubling_k_adds_a_fixed_amount_at_s_equal_d_over_2`
+            and `test_still_robot_at_the_wall_matches_the_coth_series`.
             """),
             "Derivation: a robot that slows down where the target is high": mo.md(r"""
             Let $\Phi$ be the cumulative target. At the time $t_j = (j + \tfrac12)\,T/N$ the robot stands at $x_j = \Phi^{-1}\big((j + \tfrac12)/N\big)$.
             Between $x$ and $x + dx$ it then spends the time share $\phi(x)\,dx$. So its time density is $\phi$.
-            Its speed $1/\big(T\,\phi(x)\big)$ is low where $\phi$ is high. This construction is ours.
+            Its speed $1/\big(T\,\phi(x)\big)$ is low where $\phi$ is high.
+            This is the inversion method of random sampling (Devroye 1986, chapter II, section 2). Its use as a robot path is ours.
             The controller in `smc.py` reaches the same goal with feedback, in two dimensions.
             `test_slow_patrol_reaches_a_tiny_metric` shows a metric below 1/1,000 of the best constant-speed patrol.
             """),
@@ -917,7 +1010,7 @@ def _(mo):
             ## 4. Teach back
 
             **Teach back.** A robot patrols $[0.2, 0.8]$ at constant speed. The target is flat: $\phi = 1$.
-            Which shape shows the largest gap $c_k - \phi_k$, and why? Is $\mathcal{E}$ zero? Answer aloud before you open the answer.
+            Which shape shows the largest gap size $|c_k - \phi_k|$, and why? Is $\mathcal{E}$ zero? Answer aloud before you open the answer.
             """),
             mo.accordion({"Answer": mo.md(rf"""
             Shape $k = {_k}$. It is high at both ends and low in the middle. The patrol never visits the ends.
@@ -926,7 +1019,7 @@ def _(mo):
             """)}),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 1 and the first derivation.
-            Then read stage 1 of the lesson README and pages 44 to 45 of Sun et al.
+            Then read [stage 1 of the lesson README](../../fundamentals/ergodic_control/README.md#6-stage-1-the-ergodic-metric) and pages 44 to 45 of Sun et al.
             """),
         ]
     )

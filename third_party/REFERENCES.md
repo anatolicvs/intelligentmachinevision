@@ -2,7 +2,7 @@
 
 This file lists every source that `third_party/` uses. Each repository is a git submodule at the commit in the table. One exception: `bispectrum-website` holds plain files. Rows that say "clone in `$IMV_DATA`" are not submodules.
 `$IMV_DATA` is the folder for large data outside the repository. [`tools/env.sh`](../tools/env.sh) sets it. Default `~/imv_data`.
-The digest of each source is in `third_party/_digests/`.
+The digest of each source is a private note in `third_party/_digests/`. That folder is not in git.
 
 ## Repositories
 
@@ -16,7 +16,7 @@ The digest of each source is in `third_party/_digests/`.
 | examples-monorepo | <https://github.com/rerun-io/examples-monorepo> | `59b2d3a` | No root license file | Perception packages: depth, segmentation, SLAM, TensorRT export. |
 | trossen-oss | <https://github.com/rerun-io/trossen-oss> | `beebd8c` | MIT or Apache-2.0 | Rerun data pipeline: collect, refine, train. |
 | lerobot-rerun-train-viz | <https://github.com/rerun-io/lerobot> (branch `alexander/train_viz`) | `4e3c0ef` | Apache-2.0 | Pattern for training plots in Rerun. Read only. |
-| rerun | <https://github.com/rerun-io/rerun> (tag `0.44.0`) | `f346ba2` | MIT or Apache-2.0 | Source and documentation of the Rerun SDK, Viewer and CLI. Read only; LFS files are pointers. The old path `$IMV_DATA/rerun` is a link to this submodule. Digest [`rerun.md`](_digests/rerun.md). Lab `perception/object_map/`. |
+| rerun | <https://github.com/rerun-io/rerun> (tag `0.44.0`) | `f346ba2` | MIT or Apache-2.0 | Source and documentation of the Rerun SDK, Viewer and CLI. Read only; LFS files are pointers. Digest [`rerun.md`](_digests/rerun.md). Lab `perception/object_map/`. |
 | pora-exercises | <https://github.com/StanfordASL/pora-exercises> | `02ee142` | No license file | Notebooks of "Principles of Robot Autonomy". |
 | robotics | <https://github.com/gtbook/robotics> | `7b786c5` | BSD-3-Clause (code). The prose has its own terms. | Notebooks of "Introduction to Robotics and Perception". |
 | xsoma | <https://github.com/nico-bohlinger/xsoma> | `835410a` | MIT | G1 locomotion in JAX. Frontier stage. |
@@ -62,11 +62,12 @@ The digest of each source is in `third_party/_digests/`.
 | click3r & click3r-website | <https://github.com/UVA-Computer-Vision-Lab/click3r> (`main` & `gh-pages`) | `b245b6a` / `8492e85` | MIT (code), CC BY-NC-SA 4.0 (weights) | NeurIPS 2026 single-pass interactive stereo 3D pointmap refinement with $1..8$ correspondence clicks (`perception/click3r_and_bispectrum_lab.py`). |
 | bispectrum & bispectrum-website | <https://github.com/geometric-intelligence/bispectrum>, <https://johmathe.github.io/bispectrum/> | `fbda28f` | MIT | NeurIPS 2026 selective $G$-bispectra (`SO2onDisk`, `CnonCn`, `DnonDn`) for complete, invertible group-invariant perception & equivariant VLA control (`perception/click3r_and_bispectrum_lab.py`, `benchmarks/`). |
 | nemotron-vla | <https://github.com/keivalya/nemotron-vla> | `2221539` | MIT | Open-source VLA reference pairing NVIDIA RADIO + Nemotron Nano 9B v2 + Cross-Attention + Diffusion Head; combined with `nvidia/nemotron-labs-sigma` distillation in `SigmaDistilledVLA` (`benchmarks/`). |
-| robotics_transformer (RT-1) | <https://github.com/google-research/robotics_transformer> | `4569641` | Apache-2.0 | Official RT-1: FiLM-EfficientNet, TokenLearner, 256-bin action tokenizer, 3 checkpoints. The clone holds 4.2 GB. The old path `$IMV_DATA/robotics_transformer` is a link to this submodule. Digest [`rt-x.md`](_digests/rt-x.md). |
+| robotics_transformer (RT-1) | <https://github.com/google-research/robotics_transformer> | `4569641` | Apache-2.0 | Official RT-1: FiLM-EfficientNet, TokenLearner, 256-bin action tokenizer, 3 checkpoints with 6 data files in Git LFS. The clone takes 4.46 GB: 2.30 GB of files and 2.16 GB in its `.git` folder (`integrations/robotics_transformer/results/disk_usage.json`). The training checkpoint `rt1multirobot/ckpt-589960` ends early upstream; its SavedModel runs. Runs here: [`integrations/robotics_transformer/`](../integrations/robotics_transformer/README.md). Digests [`robotics_transformer.md`](_digests/robotics_transformer.md), [`rt-x.md`](_digests/rt-x.md). |
 | open_x_embodiment | <https://github.com/google-deepmind/open_x_embodiment> | `9eeb68b` | Apache-2.0 (code), CC-BY-4.0 (data) | OXE dataset colabs and Flax RT-1-X. Data used here: LeRobot port `lerobot/utokyo_xarm_pick_and_place` in `$IMV_DATA/oxe/`. |
 | openpi | <https://github.com/Physical-Intelligence/openpi> | `215abfb` | Apache-2.0 (code); the repository also has `LICENSE_GEMMA.txt` | Official pi0, pi0-FAST and pi0.5 code. `third_party/openpi` is the submodule: a real directory. The uv environment, 4 checkpoints (45 GB), FFmpeg 7 libraries and a DROID sample are in `$IMV_DATA/openpi`. Its `repo` entry is a link back to the submodule. Tests, inference and real frames: `slurms/vla_openpi_check.sh`. Digest [`iclr26_vla.md`](_digests/iclr26_vla.md). |
 | LIBERO | <https://github.com/Lifelong-Robot-Learning/LIBERO> | `f78abd6` | MIT (code), CC BY 4.0 (datasets) | Benchmark of lesson E. It is the submodule `third_party/libero` of openpi, not a submodule of this repository. Its Python 3.8 environment (5.1 GB) is in `$IMV_DATA/openpi/libero_venv`. Lesson: [`vla/libero_eval/`](../vla/libero_eval/README.md). |
 | cosmos-framework | <https://github.com/NVIDIA/cosmos-framework> | `1f17379` | OpenMDW-1.1 (code and models); vendored code Apache-2.0 | Training and serving framework of the Cosmos 3 world models. `third_party/cosmos-framework` is the submodule. The folder `$IMV_DATA/cosmos` holds the uv environment (16 GB) and 3 model checkpoints (76 GB). It also holds the LIBERO-10 data and the LIBERO simulator environment. Lesson [`integrations/cosmos3/`](../integrations/cosmos3/README.md), jobs `slurms/cosmos3_*.sh`. Digest [`cosmos-framework.md`](_digests/cosmos-framework.md). |
+| CompVLA | <https://github.com/compvla/CompVLA> | `8393e22` | Apache-2.0 (code), CC BY 4.0 (demonstrations) | Official CompVLA: model, training code and the conversion from raw Franka data to LeRobot (30 files). No trained weights and no controller. `vla/tests/test_compvla_methods.py` imports its label code. Demonstrations: `$IMV_DATA/compvla/raw_data/`. |
 
 The course base of this repository is <https://github.com/mees-robot-learning-course/ethz-course-2026>.
 
@@ -78,6 +79,7 @@ The course base of this repository is <https://github.com/mees-robot-learning-co
 | Dellaert, Hutchinson. "Introduction to Robotics and Perception". | <https://www.roboticsbook.org> | Second text for perception and estimation. |
 | Stanford AA203 and AA174A lecture recordings | <https://porabook.com/lectures/> | Lectures for the book chapters. |
 | "Introduction to Mobile Robotics", University of Freiburg, SS 2016. | <http://ais.informatik.uni-freiburg.de/teaching/ss16/robotics/index_en.php> | Probabilistic robotics, filters, SLAM. |
+| "Introduction to Mobile Robotics", University of Freiburg, SS 2023. | <http://ais.informatik.uni-freiburg.de/teaching/ss23/robotics/index_en.php> | The course of [`mobile_robotics/`](../mobile_robotics/README.md): 14 lessons. Slides, sheets, solutions and frameworks stay in a private copy; the page states no license. Digest [`freiburg_ss23.md`](_digests/freiburg_ss23.md). |
 | OpenAI Spinning Up, "Running Experiments" | <https://spinningup.openai.com/en/latest/user/running.html> | Experiment discipline: seeds and grids. |
 | Stable-Baselines3, PPO | <https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html> | Reference PPO implementation. |
 | Murray. "Optimization-Based Control", version 2.3h, 2023. Supplement to Åström and Murray, "Feedback Systems", 2nd edition. | <https://fbswiki.org/wiki/index.php/Supplement:_Optimization-Based_Control> | Second text for control and estimation. Digest [`obc.md`](_digests/obc.md). Cross-checks in `fundamentals/closed_loop/obc_crosscheck.py`. Private copy in `_web/obc/`: individual use only, no reproduction. |
@@ -102,6 +104,17 @@ The course base of this repository is <https://github.com/mees-robot-learning-co
 | NVIDIA. "GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation". Whitepaper, 2026. | [`research/gr00t2_whitepaper.pdf`](../research/gr00t2_whitepaper.pdf), [project page](https://research.nvidia.com/labs/gear/gr00t-2/) | World-action model; digest [`gr00t-2.md`](_digests/gr00t-2.md); code [`vla/vla_lab/gr00t2_methods.py`](../vla/vla_lab/gr00t2_methods.py). |
 | Schulman et al. "Proximal Policy Optimization Algorithms". 2017. | [`research/ppo_1707.06347.pdf`](../research/ppo_1707.06347.pdf), [arXiv 1707.06347](https://arxiv.org/abs/1707.06347) | Digest [`ppo.md`](_digests/ppo.md); tests `reinforcement_learning/tests/test_ppo_paper.py`. |
 | Brohan et al. "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control". 2023. | [`research/rt2_2307.15818.pdf`](../research/rt2_2307.15818.pdf), [arXiv 2307.15818](https://arxiv.org/abs/2307.15818) | Digest [`rt-x.md`](_digests/rt-x.md). |
+| Brohan et al. "RT-1: Robotics Transformer for Real-World Control at Scale". 2022. | [arXiv 2212.06817](https://arxiv.org/abs/2212.06817) | Digest [`robotics_transformer.md`](_digests/robotics_transformer.md); code `third_party/robotics_transformer`. |
+| Kim, Ha, Park, Song, Jeong, Hwang, Fu, Park. "CompVLA: A Variable Compliance Vision-Language-Action Model for Contact-rich Manipulation". CoRL 2026. | [`research/compvla_2609.23614.pdf`](../research/compvla_2609.23614.pdf), [arXiv 2609.23614](https://arxiv.org/abs/2609.23614) | Stiffness and virtual displacement as part of the action. Digest [`compvla.md`](_digests/compvla.md); code [`vla/vla_lab/compvla_methods.py`](../vla/vla_lab/compvla_methods.py). |
+| Grisetti, Stachniss, Burgard. "Improved Techniques for Grid Mapping With Rao-Blackwellized Particle Filters". IEEE Transactions on Robotics 23(1), 2007. | [Authors' PDF](https://www.ipb.uni-bonn.de/wp-content/papercite-data/pdf/grisetti07tro.pdf) | The paper behind Freiburg lecture 15. [`lecture15_grid_slam/`](../mobile_robotics/lecture15_grid_slam/README.md) compares its proposal (eq. 15-17) with the form of the deck. |
+| Grisetti, Kümmerle, Stachniss, Burgard. "A Tutorial on Graph-Based SLAM". IEEE Intelligent Transportation Systems Magazine 2(4):31-43, 2010. | [PDF](http://www2.informatik.uni-freiburg.de/~stachnis/pdf/grisetti10titsmag.pdf) | Edge error, Jacobians, $H$ and $b$, the anchor and the block count of [`lecture16_graph_slam/`](../mobile_robotics/lecture16_graph_slam/README.md). |
+| Madsen, Nielsen, Tingleff. "Methods for Non-Linear Least Squares Problems", 2nd edition. DTU, 2004. | [PDF](https://www2.imm.dtu.dk/pubdb/edoc/imm3215.pdf) | The damping update of Levenberg-Marquardt (Algorithm 3.16) in `lecture16_graph_slam`. |
+| Carlone, Censi. "From Angular Manifolds to the Integer Lattice: Guaranteed Orientation Estimation With Application to Pose Graph Optimization". IEEE Transactions on Robotics 30(2):475-492, 2014. | <https://lucacarlone.mit.edu/datasets/> | The data set page asks for this citation. It is the source of the Intel, MIT and M3500 graphs of `lecture16_graph_slam`. |
+| Olson, Leonard, Teller. "Fast Iterative Alignment of Pose Graphs with Poor Initial Estimates". ICRA 2006. | Cited on <https://lucacarlone.mit.edu/datasets/> | The Manhattan world M3500, and the idea of `simulate_manhattan` in `lecture16_graph_slam`. |
+| Arun, Huang, Blostein. "Least-Squares Fitting of Two 3-D Point Sets". IEEE Transactions on Pattern Analysis and Machine Intelligence 9(5), 1987. | DOI 10.1109/TPAMI.1987.4767965 | The reflection case of the SVD step in [`sheet10_icp/`](../mobile_robotics/sheet10_icp/README.md). |
+| Likhachev, Gordon, Thrun. "ARA*: Anytime A* with Provable Bounds on Sub-Optimality". NIPS 2003. | none | The cost bound of weighted A* in [`sheet11_planning/`](../mobile_robotics/sheet11_planning/README.md). |
+| Brock, Khatib. "High-Speed Navigation Using the Global Dynamic Window Approach". ICRA 1999. | none | The DWA of `sheet11_planning`, as Ögren and Leonard describe it. |
+| Ögren, Leonard. "A Convergent Dynamic Window Approach to Obstacle Avoidance". IEEE Transactions on Robotics 21(2), 2005. | none | Section II gives the DWA terms that `sheet11_planning` uses. |
 | Open X-Embodiment Collaboration. "Open X-Embodiment: Robotic Learning Datasets and RT-X Models". 2023. | [`research/open_x_embodiment_2310.08864.pdf`](../research/open_x_embodiment_2310.08864.pdf), [arXiv 2310.08864](https://arxiv.org/abs/2310.08864) | Digest [`rt-x.md`](_digests/rt-x.md). |
 | Pertsch et al. "FAST: Efficient Action Tokenization for Vision-Language-Action Models". 2025. | [arXiv 2501.09747](https://arxiv.org/abs/2501.09747) | DCT and byte-pair action tokens. Lesson B in [`iclr26_vla.md`](_digests/iclr26_vla.md); code [`vla/vla_lab/action_chunk_tokenizers.py`](../vla/vla_lab/action_chunk_tokenizers.py). |
 | Zhou et al. "BEAST: Efficient Tokenization of B-Splines Encoded Action Sequences for Imitation Learning". 2025. | [arXiv 2506.06072](https://arxiv.org/abs/2506.06072) | B-spline action tokens. Lesson B in [`iclr26_vla.md`](_digests/iclr26_vla.md). |
@@ -126,7 +139,7 @@ The course base of this repository is <https://github.com/mees-robot-learning-co
 | Liu, Zhu, Gao, Feng, Liu, Zhu, Stone. "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning". 2023. | [arXiv 2306.03310](https://arxiv.org/abs/2306.03310) | The benchmark of lesson E. Not opened: the facts come from the repository files. |
 | NVIDIA. "Cosmos 3: Omnimodal World Models for Physical AI". Technical report, 2026-06-22, 139 pages. | [`research/cosmos3_technical_report.pdf`](../research/cosmos3_technical_report.pdf), <https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf> | Two-tower architecture, action representation, action data, LIBERO-10 and RoboLab results. Pages 1, 7-14, 24-25, 31-32 and 65-70 read. Digest [`cosmos-framework.md`](_digests/cosmos-framework.md). |
 
-The arXiv numbers of the repository papers come from the repository files. They were not opened.
+The arXiv numbers of the repository papers come from the repository files. Nobody opened them.
 
 ## Tools and Web Pages
 
@@ -146,9 +159,13 @@ The arXiv numbers of the repository papers come from the repository files. They 
 | SASS King, Part 1 | <https://florianmattana.com/posts/sass_king/> | How to read NVIDIA SASS. |
 | NVIDIA Isaac ROS 5.0 | <https://blogs.nvidia.com/blog/isaac-ros-5-0-agentic-open-source-robotics/> | GPU perception on the robot computer. |
 | Isaac ROS Nvblox | <https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_nvblox/index.html> | 3D reconstruction and cost maps. |
-| Freiburg, Introduction to Mobile Robotics SS23 | <http://ais.informatik.uni-freiburg.de/teaching/ss23/robotics/index_en.php> | Slides and exercise sheets (private copy, no license stated). Digest [`freiburg_ss23.md`](_digests/freiburg_ss23.md). |
+| L. Carlone, 2D pose-graph data sets | <https://lucacarlone.mit.edu/datasets/> | The Intel, MIT and M3500 g2o files of `lecture16_graph_slam`. The page gives no license for the data files. |
+| SE-Sync repository, `data/` folder (commit `9b631b6`) | <https://github.com/david-m-rosen/SE-Sync> | Four more g2o graphs of `lecture16_graph_slam`. The LGPL-3.0 covers the code only. |
+| g2o, `g2o/core/robust_kernel_impl.cpp` | <https://github.com/RainerKuemmerle/g2o> | The Huber and Cauchy kernels of `lecture16_graph_slam`. |
 | GR00T 2 project page | <https://research.nvidia.com/labs/gear/gr00t-2/> | Videos and charts of GR00T 2; mirror in `$IMV_DATA/gr00t-2/site/`. |
 | PhysicalAI Human-1M-100K | <https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K> | 100,000 h egocentric human video, CC-BY-4.0; card and LeRobot v3.0 samples in `$IMV_DATA/gr00t-2/human-1m-100k/`. |
+| CompVLA article and project page | <https://www.microsoft.com/en-us/research/articles/compvla-stiffness-as-a-learnable-action-for-robots/>, <https://compvla.github.io/> | Article of Microsoft Research Asia and the project page with videos; copies in `$IMV_DATA/compvla/site/`. |
+| CompVLA demonstrations | <https://drive.google.com/drive/folders/15SLhbUN81K4f6syi3K83eudc17dwK3hx> | 442 teleoperated Franka episodes of 4 tasks with wrist force and torque. CC BY 4.0, 5.77 GB of zip files. Copy: `$IMV_DATA/compvla/raw_data/`. |
 | M. Reuss, "State of VLA Research at ICLR 2026" (blog post, October 2025) | <https://mbreuss.github.io/blog_post_iclr_26_vla.html> | Map of the ICLR 2026 VLA submissions and a guide to benchmark numbers. Digest [`iclr26_vla.md`](_digests/iclr26_vla.md); private copy in `third_party/_web/iclr26_vla/`. |
 | FAST+ action tokenizer | <https://huggingface.co/physical-intelligence/fast> | Official FAST tokenizer (Apache-2.0), revision `ec4d7aa7`; copy in `$IMV_DATA/openpi/hf_fast/`. Compared with our tokenizer in lesson B. |
 | DROID 1.0.1, LeRobot v2.1 copy | <https://huggingface.co/datasets/cadene/droid_1.0.1> | 95,600 Franka episodes, revision `56b622ac`. The dataset card has the tag `apache-2.0`. We use 40 episodes (95.5 MB) in `$IMV_DATA/openpi/droid_sample/`. Use: open-loop prediction with `pi05_droid`, lesson D, part 2 of [`iclr26_vla.md`](_digests/iclr26_vla.md). |
@@ -175,6 +192,7 @@ The arXiv numbers of the repository papers come from the repository files. They 
 
 | Item | Reason |
 |---|---|
-| `third_party/_web/` | Local copies of web pages and book chapters. They are copyrighted text of the authors. |
+| `third_party/_web/` | Local copies of web pages and book chapters. Their authors hold the copyright of the text. |
+| `third_party/_digests/` | Our digests of the sources. They are private working notes. |
 | Python environments (`.venv`, `.pixi`) | Build them with the commands in `NAVIGATION.md`. |
 | Training runs, datasets, model weights | They stay on the cluster, in `$IMV_DATA` and below the home directory. |

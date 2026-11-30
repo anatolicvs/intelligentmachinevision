@@ -82,6 +82,20 @@ Three facts about the solution that are not in the exercise text:
 
 Limit of the method: shortcutting only removes nodes. It cannot move a node, so the result is not the shortest path.
 
+Block 1 removes node B only when the direct segment from A to C is free. That segment is never longer than the detour through B.
+
+```math
+\textcolor{#7d6cc4}{\lVert C - A \rVert} \leq \lVert \textcolor{#3078db}{B} - A \rVert + \lVert C - \textcolor{#3078db}{B} \rVert
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{\lVert C - A \rVert} &\quad \textcolor{#7d6cc4}{\textbf{shortcut length}\text{: the direct segment from A to C}}
+\\ \textcolor{#3078db}{B} &\quad \textcolor{#3078db}{\textbf{middle node}\text{: the node that the shortcut removes}}
+\end{aligned}
+```
+
 ### Block 2: GeometricRRT nearest neighbor
 
 | Item | Content |
@@ -92,6 +106,21 @@ Limit of the method: shortcutting only removes nodes. It cannot move a node, so 
 | Key formula | $`i^{*} = \arg\min_i \lVert v_i - x \rVert_2`$. It is step 2 of Section 4.4.2 with the Euclidean metric $`d`$. |
 | Common mistake 1 | You return the point or the `Node`. `solve` and `solve_optimal` use the result as an index: `self.V[nn_idx]`. |
 | Common mistake 2 | You use `axis=0` in `np.linalg.norm`. That gives one norm per coordinate, not one norm per node. |
+
+Block 2 finds the tree node nearest to the target point. The tree then grows from this node.
+
+```math
+\textcolor{#3078db}{i^{*}} = \arg\min_i \lVert \textcolor{#3078db}{v_i} - \textcolor{#168874}{x} \rVert_2
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{i^{*}} &\quad \textcolor{#3078db}{\textbf{nearest index}\text{: index of the tree node to extend}}
+\\ \textcolor{#3078db}{v_i} &\quad \textcolor{#3078db}{\textbf{tree node}\text{: point of node } i \text{ in the tree}}
+\\ \textcolor{#168874}{x} &\quad \textcolor{#168874}{\textbf{target}\text{: the random sample or the goal}}
+\end{aligned}
+```
 
 The linear scan costs $`O(n)`$ for each query. Section 4.4.1 names nearest-neighbor queries as one of the two main costs.
 
@@ -106,6 +135,23 @@ The linear scan costs $`O(n)`$ for each query. Section 4.4.1 names nearest-neigh
 | Common mistake 1 | You do not divide by the distance. The step then has the length $`\epsilon \cdot`$ distance, not $`\epsilon`$. |
 | Common mistake 2 | You always step `eps`. The step then jumps over a near goal, and the test `x_new == x_goal` never succeeds. |
 | Common mistake 3 | You return `x1 + (x2 - x1)` for a near target. Rounding can then make the result differ from `x2` in the last bit. |
+
+Block 3 makes one bounded step from the nearest node toward the target. The bound keeps each tree edge short.
+
+```math
+\textcolor{#3078db}{q_{new}} = \begin{cases} \textcolor{#3078db}{q_{near}} + \textcolor{#7d6cc4}{\epsilon} \, \dfrac{\textcolor{#168874}{q_{rand}} - \textcolor{#3078db}{q_{near}}}{\lVert q_{rand} - q_{near} \rVert} & \text{if } \lVert q_{rand} - q_{near} \rVert \geq \textcolor{#7d6cc4}{\epsilon}
+\\ \textcolor{#168874}{q_{rand}} & \text{else} \end{cases}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{q_{new}} &\quad \textcolor{#3078db}{\textbf{new node}\text{: joins the tree if the motion is free}}
+\\ \textcolor{#3078db}{q_{near}} &\quad \textcolor{#3078db}{\textbf{nearest node}\text{: where the step starts}}
+\\ \textcolor{#7d6cc4}{\epsilon} &\quad \textcolor{#7d6cc4}{\textbf{maximum edge length}\text{: the longest allowed step}}
+\\ \textcolor{#168874}{q_{rand}} &\quad \textcolor{#168874}{\textbf{target}\text{: the random sample or the goal}}
+\end{aligned}
+```
 
 ## Verification
 
@@ -151,7 +197,7 @@ No planner in this workspace can return a shorter path.
 Run the checks again with this command:
 
 ```bash
-cd repository root
+# Run from the repository root.
 .pixi/envs/pora/bin/python pora_solutions/_notes/_review/ch04-rrt/check_rrt.py
 ```
 

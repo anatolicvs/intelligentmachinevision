@@ -20,7 +20,7 @@ with app.setup:
 
 @app.function
 def log_odds(p):
-    """Log odds l = log(p / (1 - p)) of a probability p in (0, 1). p can be an array.
+    """Log odds l = log(p / (1 - p)) of a probability p in (0, 1). log is the natural logarithm. p can be an array.
 
     Source: Thrun, Burgard and Fox, Probabilistic Robotics (2005), Section 4.2; Freiburg deck 12-occupancy-mapping p29.
     """
@@ -36,7 +36,7 @@ def prob_from_log_odds(l):
 
 @app.function
 def odds(p):
-    """Odds p / (1 - p): how much more likely 'occupied' is than 'free'."""
+    """Odds p / (1 - p) in favour of 'occupied': how much more likely 'occupied' is than 'free'."""
     p = np.asarray(p, dtype=float)
     return p / (1.0 - p)
 
@@ -46,6 +46,17 @@ def slope_dp_dl(l):
     """dp/dl = p (1 - p) at the log odds l: the change of p per unit of log odds."""
     p = prob_from_log_odds(l)
     return p * (1.0 - p)
+
+
+@app.function
+def largest_move(dl):
+    """Where one step dl of log odds moves p most: (p_star, jump) with p_star = p(-dl/2) and jump = 2 p(dl/2) - 1.
+
+    p(l) is prob_from_log_odds. The move f(l) = p(l + dl) - p(l) has f'(l) = p'(l + dl) - p'(l).
+    The slope p' is even and falls with |l|, so f' = 0 where l + dl = -l, that is at l = -dl/2.
+    There f = p(dl/2) - p(-dl/2) = 2 p(dl/2) - 1, because p(-l) = 1 - p(l). This equals tanh(dl/4). Ours.
+    """
+    return float(prob_from_log_odds(-0.5 * dl)), 2.0 * float(prob_from_log_odds(0.5 * dl)) - 1.0
 
 
 @app.function
@@ -62,6 +73,7 @@ def update_log_odds(l_prev, p_inv, prior):
 def corridor():
     """The 1D world of section 2 (ours). Cells of 10 cm cover 0 to 250 cm, and a wall stands at 155 cm.
 
+    The robot stands at 0 cm, and its beam points along the corridor (+x).
     A person stands in the beam at 73 to 76 cm for the first 3 readings, then leaves.
     Every later reading is 155 cm plus Gaussian noise with a standard deviation of 3 cm. Seeded.
     """
@@ -71,6 +83,7 @@ def corridor():
     return {
         "cells": np.arange(0.0, 250.0, 10.0),
         "width": 10.0,
+        "robot": 0.0,
         "wall": 155.0,
         "person": 74.0,
         "person_readings": 3,
@@ -83,9 +96,9 @@ def corridor():
 def inverse_sensor_1d(cells, z, width, p_hit, p_pass):
     """p(m_i | z) for the 1D cells [c_i, c_i + width) and one reading z. NaN means: no update.
 
-    pass: the beam crosses the whole cell (c_i + width <= z), so p_pass. hit: the cell holds the end point z, so p_hit.
-    Cells behind the end point get no update. Shape of the laser model of deck 12 p44; a 1D version of
-    scan_cells in mobile_robotics/sheet08_mapping/solution.py.
+    The beam starts at the robot at 0 cm. pass: the beam crosses the whole cell (c_i + width <= z), so p_pass.
+    hit: the cell holds the end point z, so p_hit. Cells behind the end point get no update.
+    Shape of the laser model of deck 12 p44; a 1D version of scan_cells in mobile_robotics/sheet08_mapping/solution.py.
     """
     c = np.asarray(cells, dtype=float)
     p = np.full(c.shape, np.nan)
@@ -112,16 +125,58 @@ def map_corridor(cells, readings, width, p_hit, p_pass, prior):
 
 
 @app.function
-def passes_to_turn_free(l_start, pass_step):
-    """Fewest passes that bring a cell from l_start to l < 0 (p < 0.5): floor(l_start / |s|) + 1.
+def readings_reaching(readings, x):
+    """The readings t = 1, 2, ... whose end point z_t lies at x [cm] or further. Their beams reach the cell that starts at x."""
+    return [t + 1 for t, z in enumerate(readings) if z >= x]
 
-    pass_step s = inv_sensor(pass) - l_0. Returns 0 if l_start < 0 already, and None if s >= 0 (never).
+
+@app.function
+def first_free_reading(l_series, start=1, tol=1e-9):
+    """First reading t >= start after which a cell is free: p < 0.5, so l_t < 0. None if no such reading.
+
+    l_series[t] holds the log odds after reading t, and l_series[0] holds l_0.
+    A cell at l = 0 exactly has p = 0.5, which is not free. Floats can turn that exact 0 into -2e-16.
+    So a cell counts as free only when l_t < -tol.
     """
-    if l_start < 0.0:
+    l = np.asarray(l_series, dtype=float)
+    free = np.flatnonzero(l[start:] < -tol)
+    return int(free[0]) + start if free.size else None
+
+
+@app.function
+def passes_to_turn_free(l_start, pass_step, tol=1e-9):
+    """Fewest passes that bring a cell from l_start to l < 0 (p < 0.5): floor((l_start + tol) / |s|) + 1.
+
+    pass_step s = inv_sensor(pass) - l_0. Returns 0 if the cell is free already, and None if s >= 0 (never).
+    The tolerance tol is the one of first_free_reading. At l_start = j |s| exactly, j passes give l = 0 (not free).
+    """
+    if l_start < -tol:
         return 0
     if pass_step >= 0.0:
         return None
-    return math.floor(l_start / -pass_step) + 1
+    return math.floor((l_start + tol) / -pass_step) + 1
+
+
+@app.function
+def person_cell_reading(history, col, pass_step, n_total):
+    """What section 2 says about the person's cell, from the plotted history: (kind, t).
+
+    history holds the rows l_0 ... l_n of map_corridor, and col is the column of the person's cell.
+    ('free', t): the cell is free after reading t, the first such reading of the history.
+    ('never', None): the cell is not free, and a pass does not lower it (pass_step >= 0).
+    ('not yet', None): the cell is not free, and the history stops before reading n_total.
+    ('after the run', t): the cell is not free after all n_total readings. More passes would free it after reading t.
+    The sliders keep p_pass <= 0.5 < p_hit. So a hit can lower the cell only when a pass lowers it too.
+    """
+    t = first_free_reading(history[:, col])
+    if t is not None:
+        return "free", t
+    if pass_step >= 0.0:
+        return "never", None
+    n = len(history) - 1
+    if n < n_total:
+        return "not yet", None
+    return "after the run", n + passes_to_turn_free(float(history[-1, col]), pass_step)
 
 
 @app.function
@@ -150,14 +205,34 @@ def run_filter(steps, l0, l_min=-math.inf, l_max=math.inf):
 
 @app.function
 def closed_form_log_odds(steps, l0):
-    """The unrolled update l_T = l_0 + sum_t (inv_sensor(z_t) - l_0). `steps` holds the terms in brackets."""
+    """The unrolled update without a clamp: l_T = l_0 + sum_t (inv_sensor(z_t) - l_0). `steps` holds the terms in brackets."""
     return float(l0) + float(np.sum(steps))
 
 
 @app.function
+def passes_after_opening(run, n_closed, pass_step):
+    """What section 3 says about the door cell: (k, shown). After the door opens, k passes turn the cell free.
+
+    shown is True when the plotted run holds that reading. Then k comes from first_free_reading on the run.
+    Otherwise k comes from passes_to_turn_free: the passes that a longer run would need.
+    """
+    t = first_free_reading(run, start=n_closed + 1)
+    if t is not None:
+        return t - n_closed, True
+    return passes_to_turn_free(float(run[n_closed]), pass_step), False
+
+
+@app.function
+def prob_text(p):
+    """p as text: three decimals, more near 0 or 1. The distance to 0 or 1 keeps two digits, so the text never shows 0 or 1."""
+    gap = max(min(float(p), 1.0 - float(p)), 1e-15)
+    return f"{float(p):.{max(3, math.floor(-math.log10(gap)) + 2)}f}"
+
+
+@app.function
 def teach_back_case():
-    """The numbers of the teach-back question (ours)."""
-    return {"prior": 0.5, "hits": 3, "passes": 2, "p_hit": 0.7, "p_pass": 0.4}
+    """The numbers of the teach-back question (ours). p_pass = 1 - p_hit, so a pass cancels a hit."""
+    return {"prior": 0.5, "hits": 3, "passes": 2, "p_hit": 0.7, "p_pass": 0.3}
 
 
 @app.function
@@ -165,7 +240,7 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What are the log odds of a probability p? What is p = 0.5 in log odds?",
-         "l = log(p / (1 - p)). p = 0.5 gives l = 0. The values p and 1 - p give l and -l."),
+         "l = log(p / (1 - p)) with the natural logarithm. p = 0.5 gives l = 0. The values p and 1 - p give l and -l."),
         ("Write the log-odds update of one cell for one reading.",
          "l_t = l_{t-1} + inv_sensor(z_t) - l_0 with inv_sensor(z_t) = log(p(m|z_t) / (1 - p(m|z_t))). "
          "Cells outside the beam keep l_{t-1}."),
@@ -175,16 +250,17 @@ def recall_cards():
          "p = 1 - 1/(1 + e^l) = e^l / (1 + e^l). It maps the whole real line onto (0, 1)."),
         ("Why does the order of the readings not change the map? What breaks this?",
          "The log odds are a sum of terms, and a sum ignores their order. A clamp after each update breaks the sum."),
-        ("Which inverse-sensor value leaves a cell unchanged?",
-         "p(m|z) equal to the prior p(m). Then inv_sensor(z) - l_0 = 0, so the reading adds nothing."),
+        ("When does a reading raise a cell, lower it, or leave it unchanged?",
+         "The reading adds inv_sensor(z) - l_0. This term is positive if p(m|z) > p(m) and negative if p(m|z) < p(m). "
+         "Equal values add nothing."),
     ]
 
 
 @app.function
 def test_log_odds_textbook_values_and_inverse():
     assert log_odds(0.5) == 0.0
-    assert abs(log_odds(0.75) - math.log(3.0)) < 1e-12  # odds 3 to 1
-    assert abs(log_odds(0.1) + math.log(9.0)) < 1e-12  # odds 1 to 9
+    assert abs(log_odds(0.75) - math.log(3.0)) < 1e-12  # odds 3 to 1 in favour
+    assert abs(log_odds(0.1) + math.log(9.0)) < 1e-12  # odds 1 to 9 in favour
     p = np.linspace(0.001, 0.999, 999)
     assert np.allclose(log_odds(1.0 - p), -log_odds(p), rtol=0.0, atol=1e-12)
     assert np.allclose(prob_from_log_odds(log_odds(p)), p, rtol=0.0, atol=1e-12)
@@ -204,6 +280,24 @@ def test_slope_matches_a_finite_difference():
     grid = np.linspace(-8.0, 8.0, 16_001)
     slopes = slope_dp_dl(grid)
     assert abs(slopes.max() - 0.25) < 1e-12 and abs(grid[slopes.argmax()]) < 1e-9
+
+
+@app.function
+def test_largest_move_of_a_step_matches_a_grid_search():
+    # A grid of l with a spacing of 1e-4. The move is flat at its maximum, so the grid misses that value by below 1e-9.
+    grid = np.linspace(-12.0, 12.0, 240_001)
+    for dl in (0.3, 1.0, -1.0, 3.0, -3.0):
+        move = prob_from_log_odds(grid + dl) - prob_from_log_odds(grid)
+        i = int(np.argmax(np.abs(move)))
+        p_star, jump = largest_move(dl)
+        assert abs(float(prob_from_log_odds(grid[i])) - p_star) < 1e-4
+        assert abs(float(move[i]) - jump) < 1e-8 and abs(jump - math.tanh(dl / 4.0)) < 1e-12
+    # Do task 3 of section 1: from p = 0.5 towards 0.99 a positive step moves p less and less.
+    # A negative step first moves p more, up to p_star = p(-dl/2) > 0.5.
+    p = np.linspace(0.5, 0.99, 50)
+    for dl in (0.05, 1.0, 3.0, -1.0, -3.0):
+        move = np.abs(prob_from_log_odds(log_odds(p) + dl) - p)
+        assert bool(np.all(np.diff(move) < 0.0)) == (dl > 0.0)
 
 
 @app.function
@@ -259,6 +353,64 @@ def test_corridor_map_equals_the_count_formula():
 
 
 @app.function
+def test_person_cell_reading_matches_exact_odds():
+    # Independent route: exact odds with fractions. Each update multiplies the odds by odds(p(m|z)) / odds(p(m)).
+    from fractions import Fraction
+
+    def exact_odds(q):
+        return Fraction(round(100 * q), 100 - round(100 * q))  # the sliders hold 2 decimals
+
+    world = corridor()
+    cells, width, z = world["cells"], world["width"], world["readings"]
+    col = int(world["watch"]["person"] // width)
+    kinds = ["hit" if int(r // width) == col else "pass" if int(r // width) > col else None for r in z]
+    assert kinds == ["hit"] * world["person_readings"] + ["pass"] * (len(z) - world["person_readings"])
+    # Slider corners, the defaults, priors above p_hit (a hit lowers the cell), exact ties and a reading after 40.
+    cases = [(h, a, r) for h in (0.51, 0.7, 0.99) for a in (0.01, 0.35, 0.5) for r in (0.05, 0.5, 0.95)]
+    cases += [(0.7, 0.35, 0.85), (0.7, 0.35, 0.9), (0.7, 0.3, 0.5), (0.94, 0.06, 0.5), (0.7, 0.49, 0.5), (0.99, 0.41, 0.42)]
+    for p_hit, p_pass, prior in cases:
+        ratio = {"hit": exact_odds(p_hit) / exact_odds(prior), "pass": exact_odds(p_pass) / exact_odds(prior)}
+        assert ratio["hit"] >= 1 or ratio["pass"] < 1  # a hit lowers the cell only if a pass lowers it too
+        pass_step = float(log_odds(p_pass) - log_odds(prior))
+        for n in (1, 2, 3, 4, 8, 20, len(z)):
+            value, first_free = exact_odds(prior), None
+            for t in range(1, n + 1):
+                value *= ratio[kinds[t - 1]]
+                if first_free is None and value < 1:
+                    first_free = t
+            got = person_cell_reading(map_corridor(cells, z[:n], width, p_hit, p_pass, prior), col, pass_step, len(z))
+            if first_free is not None:
+                assert got == ("free", first_free)
+            elif ratio["pass"] >= 1:
+                assert got == ("never", None)
+            elif n < len(z):
+                assert got == ("not yet", None)
+            else:
+                t = n
+                while value >= 1:  # more passes after the last reading
+                    value *= ratio["pass"]
+                    t += 1
+                assert got == ("after the run", t)
+
+
+@app.function
+def test_end_points_behind_the_wall_update_only_their_cells():
+    # Sensor noise puts end points behind the wall cell [150, 160) cm. Find them with integer cell indices.
+    world = corridor()
+    cells, width, z = world["cells"], world["width"], world["readings"]
+    wall_col = int(world["wall"] // width)
+    behind = readings_reaching(z, cells[wall_col] + width)
+    assert behind == [t + 1 for t in range(len(z)) if int(z[t] // width) > wall_col]
+    assert readings_reaching(z, world["watch"]["behind"]) == []  # no beam reaches the cell at 200 cm
+    for p_hit, p_pass, prior in ((0.7, 0.35, 0.5), (0.51, 0.01, 0.05), (0.99, 0.5, 0.95)):
+        history = map_corridor(cells, z, width, p_hit, p_pass, prior)
+        for i in range(wall_col + 1, len(cells)):
+            changed = [t for t in range(1, len(z) + 1) if history[t, i] != history[t - 1, i]]
+            assert changed == [t for t in behind if int(z[t - 1] // width) >= i]
+        assert np.all(history[:, int(world["watch"]["behind"] // width)] == history[0, 0])
+
+
+@app.function
 def test_every_order_gives_the_same_map():
     from itertools import permutations
 
@@ -294,6 +446,56 @@ def test_passes_to_turn_free_matches_a_loop():
                 k += 1
             assert passes_to_turn_free(float(l_start), step) == k
     assert passes_to_turn_free(-0.1, -0.5) == 0 and passes_to_turn_free(1.0, 0.2) is None
+    # Exact ties: with p_pass = 1 - p_hit a pass term is minus a hit term. After j hits, j passes give l = 0 exactly,
+    # so p = 0.5 and the cell is not free yet. The floats of l can end at -2e-16 there; j + 1 passes are right.
+    assert passes_to_turn_free(0.0, -0.5) == 1
+    for p_hit, p_pass in ((0.51, 0.49), (0.6, 0.4), (0.7, 0.3), (0.94, 0.06)):
+        for j in (1, 3, 6):
+            assert passes_to_turn_free(j * float(log_odds(p_hit)), float(log_odds(p_pass))) == j + 1
+
+
+@app.function
+def test_door_passes_match_the_plotted_run():
+    # Independent route for the cell without the clamp: integers. With p(m) = 0.5 a hit multiplies the odds by 7/3
+    # and a pass by 7/13. After nc hits and j passes the cell is free when 7^(nc + j) < 3^nc 13^j.
+    setup = door_setup()
+    assert (setup["p_hit"], setup["p_pass"], setup["prior"]) == (0.7, 0.35, 0.5)
+    total, l0 = setup["readings"], float(log_odds(setup["prior"]))
+    hit, miss = float(log_odds(setup["p_hit"])) - l0, float(log_odds(setup["p_pass"])) - l0
+    for nc in (1, 20, 25, 26, 40, 44, 45, 50):
+        steps = door_steps(nc, total, hit, miss)
+        j = 1
+        while 7 ** (nc + j) >= 3 ** nc * 13 ** j:
+            j += 1
+        assert passes_after_opening(run_filter(steps, l0), nc, miss) == (j, nc + j <= total)
+        for l_min, l_max in ((-3.0, 4.0), (-10.0, 10.0), (-0.5, 0.5), (-3.0, 8.0), (-10.0, 9.3)):
+            clamped = run_filter(steps, l0, l_min, l_max)
+            k, shown = passes_after_opening(clamped, nc, miss)
+            # The hits stop at l_max. Then k passes bring l below 0: k = floor(start / |pass|) + 1.
+            assert k == math.floor(min(nc * math.log(7.0 / 3.0), l_max) / math.log(13.0 / 7.0)) + 1
+            if shown:  # the plot shows the step from l >= 0 to l < 0 at reading nc + k
+                assert nc + k <= total and clamped[nc + k] < 0.0 <= clamped[nc + k - 1]
+            else:  # the run ends first, and the plotted l stays at or above 0
+                assert nc + k > total and clamped[total] >= 0.0
+
+
+@app.function
+def test_teach_back_answer_is_one_hit():
+    # Exact odds with fractions: 3 hits and 2 passes with p_pass = 1 - p_hit leave one hit.
+    from fractions import Fraction
+
+    def exact_odds(q):
+        return Fraction(round(10 * q), 10 - round(10 * q))  # the case holds 1 decimal
+
+    case = teach_back_case()
+    l0 = float(log_odds(case["prior"]))
+    hit, miss = float(log_odds(case["p_hit"])) - l0, float(log_odds(case["p_pass"])) - l0
+    l = closed_form_log_odds([hit] * case["hits"] + [miss] * case["passes"], l0)
+    ratio_hit = exact_odds(case["p_hit"]) / exact_odds(case["prior"])
+    ratio_pass = exact_odds(case["p_pass"]) / exact_odds(case["prior"])
+    value = exact_odds(case["prior"]) * ratio_hit ** case["hits"] * ratio_pass ** case["passes"]
+    assert value == exact_odds(case["p_hit"])  # one hit remains
+    assert abs(float(prob_from_log_odds(l)) - float(value / (1 + value))) < 1e-12
 
 
 @app.cell
@@ -321,11 +523,12 @@ def _(mo):
     | Where this idea lives in the repository | File |
     |---|---|
     | Mapping lesson, Freiburg sheet 08 | [`mobile_robotics/sheet08_mapping/`](../../mobile_robotics/sheet08_mapping/README.md) |
+    | Your scaffold for sheet 08 | [`mobile_robotics/sheet08_mapping/exercise.py`](../../mobile_robotics/sheet08_mapping/exercise.py) |
     | Log odds and the 1D map in our solution | [`mobile_robotics/sheet08_mapping/solution.py`](../../mobile_robotics/sheet08_mapping/solution.py) |
     | A clamped log-odds grid of the TurtleBot lab | [`isaac-sim/lime_lab/mapping.py`](../../isaac-sim/lime_lab/mapping.py) |
 
     Notation: $m$ means "an obstacle fills the cell". The inverse sensor model $p(m \mid z_t)$ gives the belief from the prior and the one reading $z_t$.
-    $l$ is the log odds of a cell, and $l_0$ is the log odds of the prior $p(m)$.
+    $l$ is the log odds of a cell, and $l_0$ is the log odds of the prior $p(m)$. $\log$ is the natural logarithm.
     """)
     return
 
@@ -336,9 +539,10 @@ def _(mo):
     ## 1. Log odds: a scale with no ends
 
     A probability $p$ lies between 0 and 1. The odds $p/(1-p)$ compare "filled" with "free" and lie between 0 and infinity.
-    Their logarithm, the log odds, can take any real value: $l = \log \frac{p}{1-p}$.
+    Their natural logarithm, the log odds, can take any real value: $l = \log \frac{p}{1-p}$.
     The inverse is $p = 1 - \frac{1}{1 + e^{l}}$, and $p = 0.5$ gives $l = 0$ (Probabilistic Robotics, Section 4.2; Freiburg deck `12-occupancy-mapping` p29).
-    On the log-odds scale one reading moves the belief by a fixed step $\Delta l$. On the probability scale the same step moves $p$ less as $p$ nears 0 or 1.
+    On the log-odds scale one reading moves the belief by a fixed step $\Delta l$. On the probability scale the slope $dp/dl = p\,(1-p)$ is largest at $p = 0.5$.
+    A step $\Delta l$ moves $p$ most when it runs from $l = -\Delta l/2$ to $l = \Delta l/2$. Towards $p = 0$ or $p = 1$ it moves $p$ less and less.
 
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -417,7 +621,7 @@ def _(ObservablePlot, mo, scale):
                 $l = \log\frac{{{_v["p"]:.2f}}}{{1 - {_v["p"]:.2f}}} = {belief_l:.3f}$. Adding $\Delta l = {_v["dl"]:.2f}$ gives
                 $l' = {belief_l + _v["dl"]:.3f}$ and $p' = {belief_next:.3f}$.
                 Gray: the curve $p(l)$. Blue: the belief before and after the step. Magenta: the step $\Delta l$.
-                The dashed gray arrow is the step before your last drag.
+                While you drag, the dashed gray arrow shows the step from before the drag.
                 """
             ),
         ],
@@ -429,20 +633,21 @@ def _(ObservablePlot, mo, scale):
 @app.cell(hide_code=True)
 def _(belief_l, belief_next, mo, scale):
     _p, _dl = scale.values["p"], scale.values["dl"]
-    _mid = float(prob_from_log_odds(_dl)) - 0.5
+    _p_star, _jump_star = largest_move(_dl)
+    _three = float(prob_from_log_odds(math.log(3.0)))
     mo.md(rf"""
-    **Analogy.** A bookmaker quotes odds, such as three to one. Each new fact multiplies the odds.
+    **Analogy.** Odds of three to one in favour of rain mean $p = {_three:.2f}$. Each new fact multiplies the odds.
     Log odds turn each multiplication into an addition, as decibels do for sound power.
 
     **Do.** Predict first, then drag to check:
 
     1. Drag $p$ to 0.50. What is $l$?
     2. Compare $p = 0.90$ with $p = 0.10$. How do their log odds relate?
-    3. Keep $\Delta l$ and drag $p$ from 0.50 towards 0.99. Does the jump of $p$ grow or shrink?
+    3. Keep a positive $\Delta l$ and drag $p$ from 0.50 towards 0.99. Does the jump of $p$ grow or shrink?
 
-    **Observe.** The odds are now ${float(odds(_p)):.2f}$ to 1. The step multiplies them by
-    $e^{{\Delta l}} = {float(odds(belief_next) / odds(_p)):.2f}$ and moves $p$ by ${belief_next - _p:+.3f}$.
-    From $p = 0.5$ the same step moves $p$ by ${_mid:+.3f}$.
+    **Observe.** The odds are now ${float(odds(_p)):.2f}$ to 1 in favour of "filled". The step multiplies them by
+    $e^{{\Delta l}} = {float(odds(belief_next) / odds(_p)):.2f}$ and moves $p$ by ${round(belief_next - _p, 3) + 0.0:+.3f}$.
+    The same step moves $p$ most from $p = {_p_star:.3f}$, by ${round(_jump_star, 3) + 0.0:+.3f}$.
     The slope $dp/dl = p\,(1-p)$ is ${float(slope_dp_dl(belief_l)):.3f}$ here. Its largest value is ${float(slope_dp_dl(0.0)):.3f}$, at $p = 0.5$.
     """)
     return
@@ -461,14 +666,16 @@ def _(mo):
     $$l_t = l_{{t-1}} + \text{{inv\_sensor}}(z_t) - l_0, \qquad \text{{inv\_sensor}}(z_t) = \log\frac{{p(m \mid z_t)}}{{1 - p(m \mid z_t)}}, \qquad l_0 = \log\frac{{p(m)}}{{1 - p(m)}}.$$
 
     The term $-l_0$ removes the prior, because $p(m \mid z_t)$ already holds it.
-    The corridor below has {len(_world["cells"])} cells of {_world["width"]:.0f} cm. A wall stands at {_world["wall"]:.0f} cm.
+    So a hit raises a cell only if $p_{{\text{{hit}}}} > p(m)$, and a pass lowers it only if $p_{{\text{{pass}}}} < p(m)$.
+    The corridor below has {len(_world["cells"])} cells of {_world["width"]:.0f} cm.
+    The robot stands at {_world["robot"]:.0f} cm, and its beam points along the corridor. A wall stands at {_world["wall"]:.0f} cm.
     A person stands in the beam at {_world["person"]:.0f} cm for the first {_world["person_readings"]} readings, then leaves.
     """)
     return
 
 
 @app.cell(hide_code=True)
-def _(DATA, MODEL, TangleLatex, WEIGHT, mo):
+def _(MODEL, TangleLatex, WEIGHT, mo):
     sensor = mo.ui.anywidget(
         TangleLatex(
             latex=(
@@ -479,10 +686,10 @@ def _(DATA, MODEL, TangleLatex, WEIGHT, mo):
                 r"\end{gathered}"
             ),
             parameters={
-                "n": {"value": 6, "min_value": 1, "max_value": 40, "step": 1, "digits": 0, "color": DATA},
+                "n": {"value": 6, "min_value": 1, "max_value": 40, "step": 1, "digits": 0, "color": MODEL},
                 "phit": {"value": 0.7, "min_value": 0.51, "max_value": 0.99, "step": 0.01, "digits": 2, "color": WEIGHT},
                 "ppass": {"value": 0.35, "min_value": 0.01, "max_value": 0.5, "step": 0.01, "digits": 2, "color": WEIGHT},
-                "prior": {"value": 0.5, "min_value": 0.05, "max_value": 0.95, "step": 0.01, "digits": 2, "color": MODEL},
+                "prior": {"value": 0.5, "min_value": 0.05, "max_value": 0.95, "step": 0.01, "digits": 2, "color": WEIGHT},
             },
             notes={
                 "nnote": "readings so far",
@@ -521,7 +728,8 @@ def _(ObservablePlot, mo, sensor):
                 Plot.rectY(bars.filter(d => d.seen), { x1: "x1", x2: "x2", y: "p", fill: "#246bce", fillOpacity: 0.85, insetLeft: 1, insetRight: 1 }),
                 Plot.rectY(bars.filter(d => !d.seen), { x1: "x1", x2: "x2", y: "p", fill: "#246bce", fillOpacity: 0.2, insetLeft: 1, insetRight: 1 }),
                 Plot.line(before, { x: "x", y: "p", stroke: "#888888", strokeDasharray: "4,4" }),
-                Plot.ruleY([prior], { stroke: "#6f5cbd", strokeWidth: 1.5 }),
+                Plot.ruleY([prior], { stroke: "#a23b78", strokeWidth: 3, strokeOpacity: 0.7 }),
+                Plot.ruleY([0.5], { stroke: "#222222", strokeWidth: 1 }),
                 Plot.ruleX([person], { y1: 0, y2: 1, stroke: "#aaaaaa", strokeWidth: 2 }),
                 Plot.ruleX([wall], { y1: 0, y2: 1, stroke: "#444444", strokeWidth: 2 }),
                 Plot.text([{ x: person, t: "person" }, { x: wall, t: "wall" }],
@@ -556,7 +764,8 @@ def _(ObservablePlot, mo, sensor):
             y: { grid: true, label: "log odds l" },
             color: { legend: true, domain: names, range: ["#173f7a", "#246bce", "#75a7ff"] },
             marks: [
-                Plot.ruleY([l0], { stroke: "#6f5cbd", strokeWidth: 1.5 }),
+                Plot.ruleY([l0], { stroke: "#a23b78", strokeWidth: 3, strokeOpacity: 0.7 }),
+                Plot.ruleY([0], { stroke: "#222222", strokeWidth: 1 }),
                 Plot.line(rows, { x: "t", y: "l", stroke: "cell", strokeWidth: 2 }),
                 Plot.dot(rows, { x: "t", y: "l", fill: "cell", r: 2.5 }),
             ],
@@ -578,8 +787,11 @@ def _(ObservablePlot, mo, sensor):
             mo.md(
                 rf"""
                 Left: the belief $p$ of each cell after $n = {_n}$ readings (blue bars). Pale bars: cells that no reading has reached yet.
-                Teal ticks at the top: the readings. Gray lines: the wall and the person. Purple: the prior.
-                The dashed gray outline is the map before your last drag. Right: the log odds of three cells. Each dot is one addition.
+                Teal ticks at the top: the readings. Gray lines: the wall and the person. Magenta: the prior.
+                Black: $p = 0.5$, so $l = 0$. Below the black line a cell is free.
+                While you drag, the dashed gray outline shows the map from before the drag. Right: the log odds of three cells.
+                Each dot shows the log odds after reading $t$, and the dot at $t = 0$ shows $l_0$.
+                A flat segment means that the reading left the cell unchanged.
                 """
             ),
         ],
@@ -591,28 +803,62 @@ def _(ObservablePlot, mo, sensor):
 @app.cell(hide_code=True)
 def _(history, mo, sensor, world):
     _v = sensor.values
+    _n, _w, _z = int(_v["n"]), world["width"], world["readings"]
     _l0 = float(log_odds(_v["prior"]))
     _hit, _pass = float(log_odds(_v["phit"])) - _l0, float(log_odds(_v["ppass"])) - _l0
-    _col = {k: int(x // world["width"]) for k, x in world["watch"].items()}
-    _l_person = _l0 + world["person_readings"] * _hit
-    _k = passes_to_turn_free(_l_person, _pass)
-    _person_text = (f"turns free after reading {world['person_readings'] + _k}" if _k is not None
-                    else "never turns free, because a pass does not lower it")
-    _free_l = float(history[-1, _col["free"]])
+    _col = {k: int(x // _w) for k, x in world["watch"].items()}
+    _p = {k: float(prob_from_log_odds(history[-1, c])) for k, c in _col.items()}
+    # The sign of each step compares p(m | z) with p(m). Say so when the sliders break p_pass < p(m) < p_hit.
+    _order = ""
+    if _hit < 0.0:
+        _order += r"Here $p_{\text{hit}} < p(m)$, so a hit lowers a cell. "
+    elif _hit == 0.0:
+        _order += r"Here $p_{\text{hit}} = p(m)$, so a hit leaves a cell unchanged. "
+    if _pass > 0.0:
+        _order += r"Here $p_{\text{pass}} > p(m)$, so a pass raises a cell. "
+    elif _pass == 0.0:
+        _order += r"Here $p_{\text{pass}} = p(m)$, so a pass leaves a cell unchanged. "
+    _kind, _t = person_cell_reading(history, _col["person"], _pass, len(_z))
+    if _kind == "free":
+        _person = f"It turned free after reading {_t}."
+        if _t <= world["person_readings"]:
+            _person += " The person still stood there."
+    elif _kind == "never":
+        _person = "It never turns free, because a pass does not lower it."
+    elif _kind == "not yet":
+        _person = "It is not free yet."
+    else:
+        _person = f"It is still not free after all {len(_z)} readings. More passes would free it after reading {_t}."
+    _wall_end = float(world["cells"][_col["wall"]] + _w)
+    _behind = readings_reaching(_z[:_n], _wall_end)
+    _noise = ""
+    if _behind:
+        _hit_cells = sorted({float(world["cells"][int(_z[t - 1] // _w)]) for t in _behind})
+        _which = ", ".join(f"{c:.0f}" for c in _hit_cells)
+        _noise = (f"Sensor noise puts {len(_behind)} of the {_n} end points behind the wall cell. "
+                  + (f"So the cell at {_which} cm gets hits" if len(_hit_cells) == 1 else f"So the cells at {_which} cm get hits")
+                  + ", and the wall cell gets passes.")
+    _far = readings_reaching(_z[:_n], world["watch"]["behind"])
+    if _far:
+        _far_text = (f"{len(_far)} readings reach the cell at {world['watch']['behind']:.0f} cm. "
+                     f"It holds $p = {_p['behind']:.3f}$.")
+    else:
+        _far_text = (f"No reading reaches the cell at {world['watch']['behind']:.0f} cm. "
+                     f"It keeps the prior, $p = {_p['behind']:.2f}$.")
     mo.md(rf"""
-    **Analogy.** Each cell keeps a tally. A hit adds points, and a pass takes points away.
-    A cell behind the wall gets no entry, so its tally stays at the start value.
+    **Analogy.** Each cell keeps a tally. With $p_{{\text{{pass}}}} < p(m) < p_{{\text{{hit}}}}$, a hit adds points and a pass takes points away.
+    A cell behind the end point gets no entry from that reading. A cell that no reading reaches keeps its start value.
 
     **Do.** Predict first, then drag to check:
 
-    1. Drag $n$ down to 3. Which cells has the robot seen, and which still hold the prior?
-    2. The person leaves after reading 3. After which reading does the person's cell turn free ($p < 0.5$)?
+    1. Drag $n$ down to {world["person_readings"]}. Which cells has the robot seen, and which still hold the prior?
+    2. The person leaves after reading {world["person_readings"]}. After which reading does the person's cell turn free ($p < 0.5$)?
     3. Set $p_{{\text{{pass}}}}$ equal to the prior $p(m)$. Do the passed cells still move?
 
-    **Observe.** Each pass adds $\text{{inv\_sensor}} - l_0 = {_pass:+.3f}$, and each hit adds ${_hit:+.3f}$.
-    After {int(_v["n"])} readings the free cell at {world["watch"]["free"]:.0f} cm holds $l = {_free_l:.2f}$, so $p = {float(prob_from_log_odds(_free_l)):.3f}$.
-    The wall cell holds $p = {float(prob_from_log_odds(history[-1, _col["wall"]])):.3f}$. The person's cell {_person_text}.
-    The cell at {world["watch"]["behind"]:.0f} cm gets no reading. It keeps the prior, $p = {float(prob_from_log_odds(history[-1, _col["behind"]])):.2f}$.
+    **Observe.** Each pass adds $\text{{inv\_sensor}} - l_0 = {_pass:+.3f}$, and each hit adds ${_hit:+.3f}$. {_order}
+    After {_n} readings the free cell at {world["watch"]["free"]:.0f} cm holds $l = {float(history[-1, _col["free"]]):.2f}$, so $p = {_p["free"]:.3f}$.
+    The wall cell holds $p = {_p["wall"]:.3f}$. The person's cell holds $p = {_p["person"]:.3f}$. {_person}
+    {_noise} {_far_text}
     """)
     return
 
@@ -623,7 +869,7 @@ def _(mo):
     mo.md(rf"""
     ## 3. The order of the readings, and the clamp
 
-    Unroll the update from $l_0$: $l_T = l_0 + \sum_{{t=1}}^{{T}}\big(\text{{inv\_sensor}}(z_t) - l_0\big)$.
+    Without a clamp, unroll the update from $l_0$: $l_T = l_0 + \sum_{{t=1}}^{{T}}\big(\text{{inv\_sensor}}(z_t) - l_0\big)$.
     A sum does not depend on the order of its terms. So every order of the readings gives the same map (sheet 08, Ex 3).
     Map libraries such as OctoMap clamp $l$ to a band $[l_{{\min}}, l_{{\max}}]$ after each update (Hornung et al., Autonomous Robots 2013).
     The TurtleBot lab does the same in `isaac-sim/lime_lab/mapping.py` lines 95 to 97.
@@ -641,11 +887,10 @@ def _(DATA, MODEL, TangleLatex, mo):
     clamp = mo.ui.anywidget(
         TangleLatex(
             latex=(
-                r"\begin{gathered}"
-                r"l_T = l_0 + \sum_{t=1}^{T} \big(\text{inv\_sensor}(z_t) - l_0\big) \\"
-                r"\text{door closed for } t \le \note{cnote}{\tangle{nclosed}}, \qquad"
-                r" l_t \in [\note{lonote}{\tangle{lmin}},\ \note{hinote}{\tangle{lmax}}]"
-                r"\end{gathered}"
+                r"\begin{aligned}"
+                r"l_t &= \min\big(\max(l_{t-1} + \text{inv\_sensor}(z_t) - l_0,\ \note{lonote}{\tangle{lmin}}),\ \note{hinote}{\tangle{lmax}}\big) \\"
+                r"& \text{door closed for } t \le \note{cnote}{\tangle{nclosed}}"
+                r"\end{aligned}"
             ),
             parameters={
                 "nclosed": {"value": 20, "min_value": 1, "max_value": 50, "step": 1, "digits": 0, "color": DATA},
@@ -669,9 +914,9 @@ def _(ObservablePlot, clamp, mo):
     _door = door_setup()
     _total, _nc = _door["readings"], int(_v["nclosed"])
     door_l0 = float(log_odds(_door["prior"]))
-    door_hit = float(log_odds(_door["p_hit"])) - door_l0
+    _hit = float(log_odds(_door["p_hit"])) - door_l0
     door_pass = float(log_odds(_door["p_pass"])) - door_l0
-    door_forward = door_steps(_nc, _total, door_hit, door_pass)
+    door_forward = door_steps(_nc, _total, _hit, door_pass)
     _runs = {
         "real": (run_filter(door_forward, door_l0), run_filter(door_forward, door_l0, _v["lmin"], _v["lmax"])),
         "reverse": (run_filter(door_forward[::-1], door_l0), run_filter(door_forward[::-1], door_l0, _v["lmin"], _v["lmax"])),
@@ -684,7 +929,7 @@ def _(ObservablePlot, clamp, mo):
             width, height, title,
             x: { domain: [0, T], label: "reading t" },
             y: { domain: ydomain, grid: true, label: "log odds l" },
-            color: { legend: true, domain: ["no clamp", "clamp"], range: ["#246bce", "#444444"] },
+            color: { legend: true, domain: ["no clamp", "clamp"], range: ["#75a7ff", "#246bce"] },
             marks: [
                 Plot.areaY(band, { x: "t", y1: "lo", y2: "hi", fill: "#6f5cbd", fillOpacity: 0.14 }),
                 Plot.ruleY([lo, hi], { stroke: "#6f5cbd", strokeWidth: 1 }),
@@ -734,37 +979,42 @@ def _(ObservablePlot, clamp, mo):
             mo.md(
                 rf"""
                 Left: the real order, with the door closed for the first {_nc} readings. Right: the same readings in reverse order.
-                Blue: no clamp. Dark gray: with the clamp. Purple band: $[l_{{\min}}, l_{{\max}}]$. The thin gray line marks the change of the door.
+                Light blue: no clamp. Blue: with the clamp. Purple band: $[l_{{\min}}, l_{{\max}}]$. Black: $l = 0$.
+                The thin gray line marks the change of the door.
                 """
             ),
         ],
         gap=0.6,
     )
-    return door_forward, door_hit, door_l0, door_pass, door_runs
+    return door_forward, door_l0, door_pass, door_runs
 
 
 @app.cell(hide_code=True)
-def _(clamp, door_forward, door_hit, door_l0, door_pass, door_runs, mo):
+def _(clamp, door_forward, door_l0, door_pass, door_runs, mo):
     _v = clamp.values
     _nc = int(_v["nclosed"])
-    _plain_open = door_l0 + _nc * door_hit
-    _clamped_open = float(door_runs["real"][1][_nc])
-    _k_plain = passes_to_turn_free(_plain_open, door_pass)
-    _k_clamp = passes_to_turn_free(_clamped_open, door_pass)
+
+    def _passes_text(label, run):
+        _k, _shown = passes_after_opening(run, _nc, door_pass)
+        if _shown:
+            return f"{label}, the cell turns free after {_k} of them."
+        return f"{label}, the cell does not turn free in the run. It would need {_k} passes."
+
     mo.md(rf"""
     **Analogy.** A tally counter with a stop at each end. Without stops, the same votes give the same total in any order.
     With stops, votes past a stop get lost, so the last votes win.
 
     **Do.** Predict first, then drag to check:
 
-    1. Do the two blue lines end at the same value? Read the end values in both plots.
+    1. Do the two light-blue lines end at the same value for every closed time? Drag the closed time to check.
     2. Drag the closed time from 20 to 40. How does the number of passes that clear the cell change, with and without the clamp?
     3. Raise $l_{{\max}}$ to 8. Does the clamped map follow the open door faster or slower?
 
-    **Observe.** Without the clamp both orders end at $l = {closed_form_log_odds(door_forward, door_l0):.2f}$.
+    **Observe.** Without the clamp both orders end at $l = {closed_form_log_odds(door_forward, door_l0):.2f}$, the sum of all terms.
     With the clamp the real order ends at ${float(door_runs["real"][1][-1]):.2f}$ and the reverse order at ${float(door_runs["reverse"][1][-1]):.2f}$.
-    After the door opens, the clamped cell turns free after {_k_clamp} passes. The plain cell needs {_k_plain} passes.
-    The clamp also keeps $p$ between ${float(prob_from_log_odds(_v["lmin"])):.3f}$ and ${float(prob_from_log_odds(_v["lmax"])):.3f}$.
+    In the real order {len(door_forward) - _nc} passes follow when the door opens. {_passes_text("With the clamp", door_runs["real"][1])}
+    {_passes_text("Without the clamp", door_runs["real"][0])}
+    The clamp also keeps $p$ between ${prob_text(prob_from_log_odds(_v["lmin"]))}$ and ${prob_text(prob_from_log_odds(_v["lmax"]))}$.
     """)
     return
 
@@ -774,7 +1024,9 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: Bayes rule becomes one addition": mo.md(r"""
-            Take one cell. Assume that the readings are independent, given the state of the cell. Bayes rule then gives
+            Take one cell. Assume that the readings are independent, given the state of the cell.
+            This holds only given the whole map, not given one cell. Grid mapping uses it anyway (deck `12-occupancy-mapping` p19).
+            Grid mapping also treats the cells as independent of each other, which is not true either (p17). Bayes rule then gives
 
             $$p(m \mid z_{1:t}) = \frac{p(z_t \mid m)\, p(m \mid z_{1:t-1})}{p(z_t \mid z_{1:t-1})}.$$
 
@@ -789,8 +1041,9 @@ def _(mo):
             Take the logarithm: $l_t = \text{inv\_sensor}(z_t) + l_{t-1} - l_0$ (Probabilistic Robotics, Section 4.2; deck `12-occupancy-mapping` p18 to p30).
             `test_update_equals_bayes_by_enumeration` compares the filter with Bayes rule over both states of the cell.
             `test_monte_carlo_frequency_matches_the_filter` compares it with 400,000 simulated cells.
+            `test_person_cell_reading_matches_exact_odds` compares the person's cell of section 2 with exact odds.
             """),
-            "Derivation: back to the probability, and the slope": mo.md(rf"""
+            "Derivation: back to the probability, the slope and the largest move": mo.md(rf"""
             Take the exponential of $l = \log(p/(1-p))$ and solve for $p$:
 
             $$e^{{l}} = \frac{{p}}{{1-p}} \quad\Longrightarrow\quad p = \frac{{e^{{l}}}}{{1 + e^{{l}}}} = 1 - \frac{{1}}{{1 + e^{{l}}}}.$$
@@ -800,16 +1053,21 @@ def _(mo):
             $$\frac{{dp}}{{dl}} = \frac{{e^{{l}}\,(1 + e^{{l}}) - e^{{l}}\,e^{{l}}}}{{(1 + e^{{l}})^2}} = \frac{{e^{{l}}}}{{(1 + e^{{l}})^2}} = p\,(1-p).$$
 
             The slope peaks at $p = 0.5$ with the value ${float(slope_dp_dl(0.0)):.2f}$. So one unit of log odds moves $p$ by a quarter at most.
-            `test_log_odds_textbook_values_and_inverse` and `test_slope_matches_a_finite_difference` check these lines.
+            A finite step $\Delta l$ moves $p$ by $f(l) = p(l + \Delta l) - p(l)$, with $f'(l) = p'(l + \Delta l) - p'(l)$.
+            The slope $p'$ is even and falls with $|l|$. So $f'(l) = 0$ where $l + \Delta l = -l$, that is at $l = -\Delta l/2$.
+            There the move is $p(\Delta l/2) - p(-\Delta l/2) = 2\,p(\Delta l/2) - 1$, because $p(-l) = 1 - p(l)$.
+            `test_log_odds_textbook_values_and_inverse`, `test_slope_matches_a_finite_difference` and `test_largest_move_of_a_step_matches_a_grid_search` check these lines.
             """),
-            "Derivation: the order, and the passes that clear a cell": mo.md(r"""
+            "Derivation: the order, the clamp and the passes that clear a cell": mo.md(r"""
             Unroll the recursion from $l_0$: $l_T = l_0 + \sum_{t=1}^{T}\big(\text{inv\_sensor}(z_t) - l_0\big)$.
             A swap of two readings swaps two terms of the sum. Any order is a chain of swaps, so every order gives the same $l_T$.
             The proof needs two conditions. Each term depends only on its own reading. Nothing changes $l$ between two updates.
-            A clamp breaks the second condition.
+            The clamp $l_t = \min\big(\max(l_{t-1} + \text{inv\_sensor}(z_t) - l_0,\ l_{\min}),\ l_{\max}\big)$ breaks the second condition.
 
             A pass adds the step $s < 0$. A cell at $l \ge 0$ turns free ($l < 0$) after $\lfloor l / |s| \rfloor + 1$ passes.
-            `test_every_order_gives_the_same_map`, `test_clamp_makes_the_order_matter` and `test_passes_to_turn_free_matches_a_loop` check these claims.
+            If $l = j\,|s|$ exactly, $j$ passes bring the cell to $l = 0$ and $p = 0.5$: not free yet. The formula gives $j + 1$.
+            Floats can turn that exact 0 into a tiny negative number. So the code counts a cell as free only when $l < -\varepsilon$, for a tiny $\varepsilon$.
+            `test_every_order_gives_the_same_map`, `test_clamp_makes_the_order_matter`, `test_passes_to_turn_free_matches_a_loop` and `test_door_passes_match_the_plotted_run` check these claims.
             """),
         }
     )
@@ -830,23 +1088,25 @@ def _(mo):
             ## 4. Teach back
 
             **Teach back.** A cell starts at the prior $p(m) = {_prior:.1f}$. It sees {_hits} hits with $p_{{\text{{hit}}}} = {_p_hit:.1f}$
-            and {_passes} passes with $p_{{\text{{pass}}}} = {_p_pass:.1f}$. What is its probability now?
+            and {_passes} passes with $p_{{\text{{pass}}}} = {_p_pass:.1f}$. What is its probability now, and why?
             Does the order of the readings matter? Answer aloud before you open the answer.
             """),
             mo.accordion(
                 {
                     "Answer": mo.md(rf"""
-                    $l = l_0 + {_hits} \cdot ({_hit:+.3f}) + {_passes} \cdot ({_pass:+.3f}) = {_l0:.3f} {_hits * _hit:+.3f} {_passes * _pass:+.3f} = {_l:.3f}$.
-                    So $p = 1 - 1/(1 + e^{{{_l:.3f}}}) = {float(prob_from_log_odds(_l)):.3f}$.
+                    With $p(m) = {_prior:.1f}$ the prior term is $l_0 = {_l0 + 0.0:.0f}$.
+                    A pass adds $\log({_p_pass:.1f}/{1 - _p_pass:.1f}) = {_pass:+.3f}$. That is minus the term of a hit, ${_hit:+.3f}$.
+                    So {_passes} passes cancel {_passes} hits, and {_hits - _passes} hit remains: $l = {_l:.3f}$.
+                    So $p = {float(prob_from_log_odds(_l)):.3f}$, which is $p_{{\text{{hit}}}}$ itself.
                     The order does not matter: the log odds are a sum, and no clamp acts.
                     """)
                 }
             ),
             mo.md(r"""
-            **Gap check.** If the answer did not come, reread sections 1 and 2 and the first derivation.
+            **Gap check.** If the answer did not come, reread sections 1 to 3 and the first and third derivations.
             Then read Probabilistic Robotics by Thrun, Burgard and Fox, Sections 4.2 and 9.2.
             The Freiburg deck `12-occupancy-mapping` covers the same steps on p27 to p31 (private copy).
-            Sheet 08, Ex 2 and Ex 3, runs this filter on the readings of the sheet.
+            Sheet 08 Ex 2 runs the same update with a wider inverse model. Ex 3 proves the order result.
             """),
         ]
     )

@@ -6,7 +6,7 @@ Implements the two dominant modern VLA action heads analyzed in
 
 1. **ActionChunkingPolicy** (ACT / OpenVLA-OFT style):
    Extends the exact ``BasePolicy(state_dim, action_dim, chunk_size)`` contract from
-   ``imitation_learning/hw3/model.py``, fusing multi-camera vision features (wrist +
+   ``imitation_learning/so100_imitation/model.py``, fusing multi-camera vision features (wrist +
    left + right), proprioceptive state, and language instruction tokens to predict
    a continuous ``(B, H, D)`` action chunk with L1 + gripper BCE loss.
 
@@ -250,7 +250,7 @@ class MultimodalVLAContext(nn.Module):
 class ActionChunkingVLA(nn.Module):
     """Parallel action-chunking VLA policy (ACT / OpenVLA-OFT style).
 
-    Mirrors ``imitation_learning/hw3/model.py::BasePolicy`` with multimodal
+    Mirrors ``imitation_learning/so100_imitation/model.py::BasePolicy`` with multimodal
     (multi-camera + proprioception + language) conditioning and L1 chunk regression.
     """
 

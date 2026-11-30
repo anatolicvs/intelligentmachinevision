@@ -1,0 +1,18 @@
+# Direct pins for the upstream RT-1 code (google-research/robotics_transformer at 4569641, last commit 2023-02-10).
+# saved_model.pb of rt1main and rt1simreal records TensorFlow 2.11.0, rt1multirobot records 2.12.0.
+# Lock: pixi exec uv pip compile --no-annotate --no-header --python-version 3.10
+#   --python-platform x86_64-unknown-linux-gnu --exclude-newer 2023-04-01T00:00:00Z requirements-rt1.in
+# Left out of the upstream requirements.txt: tensorflow-serving-api and tf-slim (no RT-1 module imports them),
+# tensor2robot (no setup.py; install_env.sh adds it with a .pth file).
+tensorflow==2.11.1
+tf-agents==0.15.0
+tensorflow-probability==0.19.0
+gin-config==0.5.0
+tensorflow-hub==0.12.0
+absl-py==1.4.0
+numpy==1.23.5
+protobuf==3.19.6
+six==1.16.0
+# Test-only packages: skimage.data images in two upstream tests, and the test runner.
+scikit-image==0.19.3
+pytest==7.2.2
