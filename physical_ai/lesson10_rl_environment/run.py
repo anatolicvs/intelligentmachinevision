@@ -149,7 +149,7 @@ def extension_part(m, h, quick: bool) -> dict:
         out["checkpoints"]["rsl_rl_7_3_equal"] = files == m.checkpoint_names(7, 3)
     import torch
     torch.set_num_threads(1)
-    iterations = 30 if quick else 150
+    iterations = 30 if quick else 200
     runs = {"reference weights": h.train_ppo(iterations=iterations, m=m),
             "alive = -1": h.train_ppo(weights={"alive": -1.0}, iterations=iterations, m=m)}
     out["ppo"] = {"iterations": iterations, "num_envs": 64, "steps_per_env": 16,

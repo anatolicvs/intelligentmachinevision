@@ -82,8 +82,8 @@ The first run on a new CPU model takes longer: Warp compiles its CPU kernels onc
 ## Tasks
 
 Each task has six parts: the idea, an analogy, a task, an observation, a teach-back question and a gap check.
-All numbers come from [`figures/results.json`](figures/results.json) (Slurm job JOB_CPU, 2026-11-30) or from the test that the text names.
-The GPU numbers come from [`figures/results_gpu.json`](figures/results_gpu.json) (Slurm job JOB_GPU).
+All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26042548, 2026-11-30) or from the test that the text names.
+The GPU numbers come from [`figures/results_gpu.json`](figures/results_gpu.json) (Slurm job 26041731).
 
 ### Ex 1: what the solver sees
 
@@ -123,7 +123,7 @@ Do not call Newton or pxr's physics parser: the tests use both as oracles.
 
 The tests compare the counts of `stage_report` with pxr's physics parser on each stage.
 `test_ex1_the_cause_predicts_what_newton_does` checks each symptom of the table in a Newton run.
-Three stages look complete in the figure. Ex 3 explains `no_scene` and the two `units` stages.
+Two broken stages look complete in the figure: `no_scene` and `centimetres`. Ex 3 explains them and the stage without units.
 
 **Teach back.** The solver steps time, but the cube does not move. Name three causes and the schema that fixes each.
 
@@ -321,16 +321,18 @@ So the frame in which a loop captures does not move the robot. Only the replays 
 **Do.** Read `helpers.graph_drop`. Predict the number of substeps after frames 1, 2 and 3 for each loop of the table. Then run `run.py --gpu` on a GPU node.
 The speed of a graph against eager steps is the topic of `throughput` in [`fundamentals/gpu_physics/mjwarp_lab.py`](../../fundamentals/gpu_physics/mjwarp_lab.py).
 
-**Observe.** On the GPU of job JOB_GPU, 8 substeps for each frame (key `graph` of `results_gpu.json`):
+**Observe.** On the H200 of job 26041731, 8 substeps for each frame (key `graph` of `results_gpu.json`):
 
 | Loop | Substeps after frames 1, 2, 3 |
 |---|---|
-| Eager, no graph | GPU_EAGER |
-| Eager first frame, then capture and replay (Core Concepts) | GPU_EVEN |
-| Capture in the first frame, then replay (Controlling a Robot) | GPU_FIRST |
+| Eager, no graph | 8, 16, 24 |
+| Eager first frame, then capture and replay (Core Concepts) | 8, 16, 24 |
+| Capture in the first frame, then replay (Controlling a Robot) | 0, 8, 16 |
 
 The capture leaves the state as it was (test `test_gpu_capture_records_and_does_not_step`).
 The replays of the Core Concepts loop equal the eager steps (test `test_gpu_replay_equals_eager_steps`).
+One call of 121 frames takes 1.176 s eagerly and 0.281 s with the graph, model build included (key `graph.timing_121_frames`).
+The Core Concepts page shows roughly 1376 ms and 167 ms for 120 frames on its own GPU.
 
 **Source pitfall.** The loop of "Controlling a Robot" captures in its first GPU frame. That frame records and does not step, so the robot shows one frame of motion less.
 `test_gpu_source_pitfall_capture_in_the_first_frame_loses_that_frame` reproduces it with the falling cube.
@@ -389,15 +391,15 @@ Public helpers for later lessons. Load them with `course.sibling("04", "helpers"
 
 | Check | Command | Result on 2026-11-30 |
 |---|---|---|
-| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 04` | VERIFY_SOLUTION |
-| Our solution, GPU tests | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --gpu --lesson 04` | VERIFY_GPU |
-| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 04` | VERIFY_SCAFFOLD |
-| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 04` | VERIFY_FIGURES |
+| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 04` | `DONE`: 23 passed in 23.5 s (CPU, job 26042548) |
+| Our solution, GPU tests | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --gpu --lesson 04` | `DONE`: 3 passed in 15.9 s (H200, job 26041731) |
+| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 04` | `OPEN`: 18 open, 5 passed, 0 failed (job 26042548) |
+| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 04` | 3 PNG files, 1 GIF and `results.json`; `run.py` 25.0 s (job 26042548) |
 | Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 04` | 12 references, every fact on its page |
-| Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 04` | VERIFY_COPY |
+| Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 04` | 0 findings in 8 files |
 | Audit | `pixi run --frozen -e pora python physical_ai/check.py audit --lesson 04` | 0 errors |
-| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="04" slurms/physical_ai.sh` | VERIFY_SLURM_CPU |
-| Slurm, GPU | `tools/submit.sh --export=ALL,LESSONS="04" slurms/physical_ai_gpu.sh` | VERIFY_SLURM_GPU |
+| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="04" slurms/physical_ai.sh` | Job 26042548: status 0 (all rows above) |
+| Slurm, GPU | `tools/submit.sh --export=ALL,LESSONS="04" slurms/physical_ai_gpu.sh` | Job 26041731: status 0; `run.py --gpu` 9.0 s |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson04_drop_test/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson04_drop_test/README.md` | 0 errors |
 

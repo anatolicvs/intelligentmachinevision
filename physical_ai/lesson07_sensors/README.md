@@ -197,7 +197,7 @@ A small error in the ray direction also moves the hit point far along the surfac
 
 </details>
 
-**Gap check.** The center pixel of a 160 x 120 image lies half a pixel from the optical axis. Its forward depth is the depth times a cosine near 1.
+**Gap check.** The center pixel of a 160 x 120 image lies 0.5 px off the optical axis in u and v. Its forward depth is the depth times a cosine near 1.
 Key `depth.forward_over_depth_center` gives 0.999995. Compute it: $`f_x = 160 \cdot 50 / 36 = 222.2`$ px and the offset is 0.71 px.
 So the cosine is $`1 - 0.71^2/(2 \cdot 222.2^2) = 0.999995`$.
 

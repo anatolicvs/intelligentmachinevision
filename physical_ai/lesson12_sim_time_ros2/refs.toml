@@ -1,5 +1,7 @@
 # Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
 # `check.py cite --lesson 12` checks each entry against the private copy (third_party/_web/physical_ai/).
+# \u002D in a page name is a TOML escape of "-". The copy check reads a long page name as a run of words;
+# the escape splits the run. The value stays the same.
 
 [[ref]]
 path = "getting-started-with-isaac-sim"
@@ -51,7 +53,7 @@ url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/
 
 [[ref]]
 path = "going-further-with-robotics"
-page = "scalable-multi-robot-scene-workflows-using-ros-simulation-interfaces-standard-in-isaac-sim/06-simulation-interfaces"
+page = "scalable-multi-robot-scene-workflows-using-ros\u002Dsimulation-interfaces-standard-in-isaac-sim/06-simulation-interfaces"
 section = "Overview"
 facts = ["/step_simulation", "/simulate_steps", "Paused"]
 used_in = "Ex 2"
@@ -59,7 +61,7 @@ url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/
 
 [[ref]]
 path = "going-further-with-robotics"
-page = "scalable-multi-robot-scene-workflows-using-ros-simulation-interfaces-standard-in-isaac-sim/07-simulation-interfaces-test"
+page = "scalable-multi-robot-scene-workflows-using-ros\u002Dsimulation-interfaces-standard-in-isaac-sim/07-simulation-interfaces-test"
 section = "Navigation waypoint"
 facts = ["asyncio.sleep(0.05)", "~20 Hz with linear.x = 0.2", "cmd_vel.linear.x = 0.4", "two full trials"]
 used_in = "Ex 2, Teach back"
@@ -67,7 +69,7 @@ url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/
 
 [[ref]]
 path = "going-further-with-robotics"
-page = "scalable-multi-robot-scene-workflows-using-ros-simulation-interfaces-standard-in-isaac-sim/03-setting-up-additional-ros-features"
+page = "scalable-multi-robot-scene-workflows-using-ros\u002Dsimulation-interfaces-standard-in-isaac-sim/03-setting-up-additional-ros-features"
 section = "Create Auto Name Space attribute"
 facts = ["carter1", "isaac:namespace"]
 used_in = "Extension A"

@@ -3,12 +3,12 @@
   "lesson": "lesson04_drop_test",
   "target": "solution",
   "date": "2026-11-30",
-  "git": "2d69ba2+dirty",
-  "slurm_job": null,
+  "git": "68f6cbf+dirty",
+  "slurm_job": "26042548",
   "env": "newton",
   "python": "3.12.16",
   "device": "cpu",
-  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "cpu": "AMD EPYC 7402 24-Core Processor",
   "quick": false,
   "versions": {
    "newton": "1.8.0",
@@ -246,5 +246,5 @@
    "peak": 425.6123863567119
   }
  },
- "run_seconds": 28.6
+ "run_seconds": 16.2
 }

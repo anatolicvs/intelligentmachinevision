@@ -110,7 +110,7 @@ def test_ex2_floor_depth_is_the_ray_plane_distance(mod, rng):
 
 
 def test_ex2_equals_mujoco_on_random_scenes(mod, rng):
-    """MuJoCo's mj_multiRay (float64) is the second engine: same first surface, same distance."""
+    """MuJoCo's mj_multiRay (float64) is the second engine: same first surface, same distance, also from inside."""
     for _ in range(4):
         scene = [Shape("plane", (0.0, 0.0, 0.0), (rng.uniform(2, 4), rng.uniform(2, 4)))]
         for _ in range(6):
@@ -129,6 +129,11 @@ def test_ex2_equals_mujoco_on_random_scenes(mod, rng):
         hit = ids >= 0
         assert np.allclose(dist[hit], mj_dist[hit], rtol=0, atol=1e-9)
         assert np.all(np.isinf(dist[~hit]))
+        for shape in scene[1:]:                                       # a ray from inside sees the far side
+            dist, ids = mod.cast(shape.pos, dirs, scene, "all")
+            mj_dist, mj_ids = helpers.mujoco_cast(scene, shape.pos, dirs, "all")
+            assert np.all(ids >= 0) and np.array_equal(ids, mj_ids)
+            assert np.allclose(dist, mj_dist, rtol=0, atol=1e-9)
 
 
 def test_ex2_a_sphere_covers_its_disk(mod):

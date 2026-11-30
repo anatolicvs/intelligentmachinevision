@@ -173,3 +173,27 @@ def test_ex3_ten_episodes_cannot_separate_50_from_70_percent(mod):
     episodes per policy to tell 50 % from 70 % with power 0.8."""
     assert mod.fisher_p(7, 10, 5, 10) == pytest.approx(0.6499, abs=1e-3)
     assert helpers.benchmark_stats().trials_needed(0.5, 0.7) == 93
+
+
+# ---------------------------------------------------------------- Extension: when a randomizer draws
+def test_ext_startup_draws_once_reset_draws_every_episode(mod):
+    lo, hi = helpers.VIAL_MASS_TRAINING
+    start = mod.draw_physics(7, 64, 10, lo, hi, "startup")
+    reset = mod.draw_physics(7, 64, 10, lo, hi, "reset")
+    assert start.shape == reset.shape == (10, 64)
+    assert np.all(start == start[0]) and len(np.unique(start[0])) == 64       # one value per environment
+    assert np.all(np.array([len(np.unique(reset[:, j])) for j in range(64)]) == 10)
+    for d in (start, reset):
+        assert d.min() >= lo and d.max() <= hi
+    nominal = mod.draw_physics(7, 64, 10, *helpers.VIAL_MASS_NOMINAL, "reset")
+    assert np.all(nominal == 0.020)
+
+
+def test_ext_the_draws_are_uniform(mod):
+    """The oracle: a Kolmogorov-Smirnov test against the uniform law on [0.015, 0.025] kg (scipy.stats.kstest)."""
+    from scipy.stats import kstest
+    lo, hi = helpers.VIAL_MASS_TRAINING
+    reset = mod.draw_physics(np.random.default_rng(3), 4096, 4, lo, hi, "reset").ravel()
+    start = mod.draw_physics(np.random.default_rng(4), 4096, 4, lo, hi, "startup")[0]
+    for sample in (reset, start):
+        assert kstest(sample, "uniform", args=(lo, hi - lo)).pvalue > 0.01

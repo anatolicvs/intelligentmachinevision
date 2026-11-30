@@ -217,6 +217,7 @@ def main() -> int:
         "max_participants_domain_232": h.max_participants(232), "ports_domain_0": h.rtps_ports(0, 0),
         "image_640x480x3_30fps_bytes_per_s": h.link_rate(640, 480, 3, 30),
         "gigabit_ethernet_bytes_per_s": 125_000_000.0,
+        "image_share_of_gigabit": round(h.link_rate(640, 480, 3, 30) / 125_000_000.0, 3),
         "limits": {"v_max": h.V_MAX, "w_max": h.W_MAX, "track_m": h.TRACK, "radius_m": h.RADIUS},
     }
     res["run_seconds"] = round(time.time() - t_start, 1)

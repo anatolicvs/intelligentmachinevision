@@ -69,7 +69,7 @@ url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/l
 path = "physical-ai-agent-bootcamp"
 page = "lab-2-simready-physics/prove-the-rehearsal"
 section = "Second Drop Test: Give the World Its Rules"
-facts = ["Relying on unstated runtime defaults"]
+facts = ["Relying on unstated runtime defaults", "two rigid bodies", "eleven collision APIs"]
 used_in = "Ex 3"
 url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-2-simready-physics/prove-the-rehearsal.html"
 

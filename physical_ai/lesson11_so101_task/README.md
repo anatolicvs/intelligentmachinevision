@@ -11,7 +11,8 @@ This lesson checks the three clauses of the SO-101 vial task of the Isaac Lab co
 | Sources | Isaac Lab, [Running Simple Agents](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/04-simple-agents.html): sections "Adding Actions", "Updating Environment Configuration" and "Zero Agent" |
 | | Isaac Lab, [SO-101 Robot](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/02-so101-robot.html): section "Describing the Action Space" |
 | | Isaac Lab, [Vial and Rack Scene](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/03-vial-and-rack.html): section "Adding Objects to the Scene" |
-| | Isaac Lab, [Train a Teacher Policy](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/05-teacher-policy.html): sections "Giving the Teacher Feedback" and "How the Reward Helpers Produce Feedback" |
+| | Isaac Lab, [Train a Teacher Policy](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/05-teacher-policy.html): sections "Preparing Training Resets" and "Giving the Teacher Feedback" |
+| | The same page: section "How the Reward Helpers Produce Feedback" |
 | | The same page: sections "What the Observation Helpers Read" and "How Placement Ends an Episode" |
 | | The same page: sections "Evaluate the Teacher Policy" and "Analyzing the Teacher’s Results" |
 | | Isaac Lab, [Distill a Student Policy](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/06-distilled-policy.html): sections "From Joint State to Proprioception", "Distillation Training Configuration", "Analyzing the Student’s Results" |
@@ -22,7 +23,7 @@ This lesson checks the three clauses of the SO-101 vial task of the Isaac Lab co
 | | Sim-to-Real SO-101, [Sim Evaluation](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/11-sim-evaluation.html): section "Watching the Evaluation" |
 | Open model | MuJoCo Menagerie `robotstudio_so101` (Apache-2.0): the arm and its floor scene |
 | | Its servo class: kp 998.22, kv 2.731, joint damping 0.60, friction loss 0.052 (key `zero_action.actuators`) |
-| Your file | [`exercise.py`](exercise.py): 10 functions in 3 tasks |
+| Your file | [`exercise.py`](exercise.py): 10 functions in 3 tasks, and 1 function in the extension |
 | Our solution | [`solution.py`](solution.py) |
 | Helpers (no task) | [`helpers.py`](helpers.py): the SO-101 at the rate of the task, the layouts, a scripted policy, the jaw sensors, the figures |
 | Deeper code in this repository | [`vla/vla_lab/benchmark_stats.py`](../../vla/vla_lab/benchmark_stats.py): Wilson intervals, interval of a difference, trials needed. [`third_party/SIM2REAL.md`](../../third_party/SIM2REAL.md): section 7.2 lists the SO-101 state observation of another task. |
@@ -70,13 +71,13 @@ pixi run --frozen -e pora python physical_ai/check.py run --lesson 11
 pixi run --frozen -e pora python physical_ai/lesson11_so101_task/run.py --target exercise --quick
 ```
 
-The first command tests your `exercise.py`. At the start it reports `OPEN` with 14 open tests.
+The first command tests your `exercise.py`. At the start it reports `OPEN` with 16 open tests.
 The second command writes your figures and results to `figures/quick/exercise/`.
 
 ## Tasks
 
 Each task has six parts: the idea, an analogy, a task, an observation, a teach-back question and a gap check.
-All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26050000, 2026-11-30) or from the test that the text names.
+All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26042765, 2026-11-30) or from the test that the text names.
 The SO-101 runs at a physics step of 1/120 s with a decimation of 4, as in the vial task.
 
 ### Ex 1: what an action means
@@ -256,6 +257,31 @@ The fixed flag is on, and no vial is in the gripper. Only the flag "both" stays 
 Its example log shows episodes 7 and 8. With 10 episodes, 5 and 7 successes give a Fisher p of 0.650.
 Such a run cannot place a policy inside that range.
 
+### Extension: when a randomizer draws
+
+The teacher of the vial task trains with a vial mass between 0.015 and 0.025 kg. The event that sets it runs at startup, not at each reset.
+So each environment draws its mass once and keeps it for the whole run. A reset draw would give each environment a new mass in every episode.
+Both cover the range when there are thousands of environments. They differ in what one environment sees over time.
+
+**Do.** Fill in `draw_physics(rng, n_envs, n_episodes, low, high, mode)` with the modes "startup" and "reset".
+
+**Observe.** 4,096 environments and 10 episodes (key `draws`):
+
+![Vial masses drawn at startup and at each reset](figures/lesson11_draws.png)
+
+With "startup" each environment sees 1 mass in 10 episodes, with "reset" it sees 10 (key `draws.distinct_per_env`).
+A Kolmogorov-Smirnov test finds both samples uniform on 0.015 to 0.025 kg (`test_ext_the_draws_are_uniform`).
+Equal bounds, as in the playback of the course (0.020 kg), give one mass everywhere.
+
+**Teach back.** A policy trained with 16 environments and a startup draw fails on a heavy vial. What would you change first?
+
+<details>
+<summary>Model answer</summary>
+
+Draw the mass at each reset, or use many more environments. With 16 startup draws the policy sees only 16 masses in the whole run.
+
+</details>
+
 ### Recall questions
 
 Later lessons ask these questions again.
@@ -289,6 +315,7 @@ Later lessons ask these questions again.
 | `progress(grasp_ok, lifted, inserted, seated, start, hold, grasp_steps)` | Ex 3 | Flags, milestone rewards, `success_step` |
 | `jaw_flags(force_fixed, force_moving, threshold)` | Ex 3 | `{"fixed", "moving", "both"}` |
 | `fisher_p(s1, n1, s2, n2)` | Ex 3 | Two-sided p-value |
+| `draw_physics(rng, n_envs, n_episodes, low, high, mode)` | Extension | Array `(n_episodes, n_envs)` |
 
 Public helpers for later lessons. Load them with `course.sibling("11", "helpers")`:
 
@@ -309,13 +336,13 @@ Public helpers for later lessons. Load them with `course.sibling("11", "helpers"
 
 | Check | Command | Result on 2026-11-30 |
 |---|---|---|
-| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 11` | `DONE`: 14 passed (job 26050000) |
-| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 11` | `OPEN`: 14 open, 0 failed |
-| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 11` | 3 PNG files and `results.json` |
-| Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 11` | 19 references, every fact on its page |
+| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 11` | `DONE`: 16 passed in 2.2 s (job 26042765) |
+| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 11` | `OPEN`: 16 open, 0 failed (job 26042765) |
+| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 11` | 4 PNG files and `results.json`; `run.py` 2.0 s (job 26042765) |
+| Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 11` | 20 references, every fact on its page |
 | Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 11` | 0 findings |
 | Audit | `pixi run --frozen -e pora python physical_ai/check.py audit --lesson 11` | 0 errors |
-| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="09 10 11" slurms/physical_ai.sh` | Job 26050000 |
+| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="09 10 11" slurms/physical_ai.sh` | Job 26042765: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson11_so101_task/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson11_so101_task/README.md` | 0 errors |
 

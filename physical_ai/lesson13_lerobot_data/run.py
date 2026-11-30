@@ -16,6 +16,7 @@ A dataset that is not downloaded is left out; the results name the missing ones.
 
 from __future__ import annotations
 
+import json
 import pathlib
 import sys
 import tempfile
@@ -86,13 +87,21 @@ def main() -> int:
     # ---------------------------------------------------------------- Ex 2: the contract
     res["stats_max_rel_error"] = {}
     for n, d in data.items():
-        import json
         written = json.loads((h.dataset_dir(n) / "meta" / "stats.json").read_text())
         got = mod.recompute_stats(d["data"], ["observation.state", "action"])
         errs = [abs(a - b) / max(abs(b), 1e-9) for key in got for stat in ("mean", "std", "min", "max")
                 for a, b in zip(got[key][stat], written[key][stat])]
         res["stats_max_rel_error"][n] = float(f"{max(errs):.3g}")
     res["contract"] = {n: mod.validate(h.dataset_dir(n), h.SO101_CONTRACT) for n in present if n != "pusht"}
+    res["download_megabytes"] = round(sum(f["bytes"] for n in present for f in json.loads(
+        (h.dataset_dir(n) / "MANIFEST.json").read_text())["files"].values()) / 1e6, 2) if present else 0.0
+    if "cosmos_70" in data:
+        d = data["cosmos_70"]
+        labels = d["data"].column("episode_index").to_numpy()
+        short = [(e["episode_index"], int((labels == e["episode_index"]).sum()) - (e["to"] - e["from"]))
+                 for e in d["episodes"] if e["to"] - e["from"] != int((labels == e["episode_index"]).sum())]
+        res["index_ranges_cosmos_70"] = {"broken": len(short), "first_episode": short[0][0] if short else None,
+                                         "rows_cut": sorted({s for _, s in short})}
     if res["contract"]:
         names = list(res["contract"])
         broken = [[any(p.startswith(rule + ":") for p in res["contract"][n]) for rule in RULES] for n in names]
@@ -161,6 +170,10 @@ def main() -> int:
         sources["diff_to_rack_left"] = "schema_diff(rack_left, X); test test_ex3_the_five_course_datasets"
     if "cosmos_extra" in res:
         sources["cosmos_extra"] = "trajectories of cosmos_70 that rack_left does not hold; frames = rows minus the 18,250 rows of rack_left"
+    if "index_ranges_cosmos_70" in res:
+        sources["index_ranges_cosmos_70"] = "rows of each cosmos_70 episode (column episode_index) against dataset_to_index - dataset_from_index"
+    if present:
+        sources["download_megabytes"] = "sum of the file sizes in MANIFEST.json of each downloaded dataset"
     sources["camera_feeds"] = "camera_feeds() with the maps of S2R 10 and S2R 11; test test_ex3_the_course_camera_maps_swap_the_inputs"
     versions = course.versions("pyarrow", "numpy")
     path = course.write_results(HERE, res, sources, target=target, quick=args.quick, versions=versions)

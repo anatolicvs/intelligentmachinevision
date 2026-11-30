@@ -152,3 +152,11 @@ section = "Watching the Evaluation"
 facts = ["between 50-70%"]
 used_in = "Ex 3, source pitfall"
 url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/11-sim-evaluation.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/05-teacher-policy"
+section = "Preparing Training Resets"
+facts = ["(0.015, 0.025)", "sees more than one physical setup"]
+used_in = "Extension"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/05-teacher-policy.html"

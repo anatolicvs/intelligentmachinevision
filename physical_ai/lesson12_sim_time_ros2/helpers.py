@@ -499,7 +499,8 @@ def plot_paths(runs: dict[str, np.ndarray], path, title: str, goal=GOAL) -> None
     fig, ax = plots.figure(6.4, 4.8)
     styles = ["-", "--", ":", "-."]
     for i, (label, odom) in enumerate(runs.items()):
-        ax.plot(odom[:, 1], odom[:, 2], styles[i % len(styles)], lw=2.4 if i == 0 else 1.4, label=label)
+        ax.plot(odom[:, 1], odom[:, 2], styles[i % len(styles)], lw=2.4 if i == 0 else 1.4, label=label,
+                marker="o", ms=6, markevery=[0, len(odom) - 1])     # start and end, so a robot that stays shows
     if goal is not None:
         ax.plot(*goal, "*", ms=14, color=plots.COLORS["data"], label="goal")
     ax.set_xlabel("x (m)")

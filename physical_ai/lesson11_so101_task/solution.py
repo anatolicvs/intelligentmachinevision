@@ -150,3 +150,23 @@ def fisher_p(s1: int, n1: int, s2: int, n2: int) -> float:
     observed = logp(s1)
     p = sum(math.exp(logp(k)) for k in range(lo, hi + 1) if logp(k) <= observed + math.log1p(1e-7))
     return min(1.0, p)
+
+
+# ---------------------------------------------------------------- Extension: when a randomizer draws
+
+
+def draw_physics(rng, n_envs: int, n_episodes: int, low: float, high: float, mode: str):
+    """Extension: one physical value (for example the vial mass) for each episode of each environment.
+
+    Returns an array (n_episodes, n_envs) of uniform draws in [low, high].
+    mode "startup"  one draw per environment, kept for every episode (an event with mode "startup")
+         "reset"    a new draw for every episode of every environment (an event with mode "reset")
+    rng is a numpy Generator or a seed. Equal bounds give the same value everywhere.
+    """
+    rng = np.random.default_rng(rng) if not isinstance(rng, np.random.Generator) else rng
+    if mode == "startup":
+        once = rng.uniform(low, high, size=n_envs)
+        return np.tile(once, (n_episodes, 1))
+    if mode == "reset":
+        return rng.uniform(low, high, size=(n_episodes, n_envs))
+    raise ValueError(f"unknown mode {mode!r}")

@@ -63,7 +63,8 @@ pixi run --frozen -e newton python physical_ai/lesson01_usd_stage/run.py --targe
 
 The first command tests your `exercise.py`. At the start it reports `OPEN` with 15 open tests and 1 passed test.
 A task ends when that command reports no open test of the task.
-The second command writes your figures and results to `figures/quick/exercise/`.
+The second command needs all tasks: it stops with `NotImplementedError` at the first open function.
+When you finish all tasks, it writes your figures and results to `figures/quick/exercise/`.
 
 ## Tasks
 
@@ -130,7 +131,8 @@ How far is that in metres in a stage with `metersPerUnit = 0.01`? $`15 \cdot 0.0
 In a stage with `metersPerUnit = 1` it is 15 m. Then reread "1. Inspect — Define the Object and Transform Contract" of the bootcamp page.
 
 **Source pitfall.** The digital-twin page says that Meters Per Unit is "usually set to 1" by default. The Isaac Sim page says that "the default unit in Isaac Sim is meters".
-Both defaults belong to the applications: they write 1 m and Z up into a new stage. They are not defaults of the file format.
+Both defaults belong to the applications: each one writes 1 m into a new stage. Isaac Sim also writes Z up.
+They are not defaults of the file format. The digital-twin page itself names Y as the default up axis.
 A file that keeps neither value is centimetres and Y up for every other tool.
 `test_ex1_fallbacks_are_centimetres_and_y_up` shows the fallbacks. `test_ex3_the_bowl_of_an_open_scene` shows the effect on a real file.
 
@@ -191,7 +193,7 @@ Keep both ops at the end of `xformOpOrder`. Write nothing into the asset file.
 The dashed outline is the asset file opened alone. The op list of the page case is `xformOp:translate`, `xformOp:rotateX:unitsResolve`, `xformOp:scale:unitsResolve`.
 The asset file keeps its SHA-256 after the stage saves.
 Over 6 asset files and 4 stages, the 24 references keep the metric size of their asset file (key `units_resolve.cases`).
-The largest relative error is 4.8e-08 (key `units_resolve.max_rel_error`). OpenUSD computes box extents in float32, so the tests allow 1e-06.
+The largest relative error is 4.7e-08 (key `units_resolve.max_rel_error`). OpenUSD computes box extents in float32, so the tests allow 1e-06.
 
 A second engine reads the same metadata in its own way (key `newton_import`).
 Newton 1.8.0 turns a Y-up stage so that its up axis becomes Z.
@@ -236,6 +238,7 @@ Compute the size that each cause predicts. The cause whose prediction matches th
 
 The last row is a real file. In RoboLab `marble/marble3.usda`, the bowl is a payload of `objects/ycb/bowl.usd` (key `diagnosis.robolab_bowl`).
 The bowl file writes `metersPerUnit = 1`. The scene writes no `metersPerUnit`, so OpenUSD reads it in centimetres.
+The scene also lists a sublayer of Kit's Metrics Assembler. OpenUSD cannot open it, so it skips the sublayer with a warning.
 The scene carries `xformOp:scale:unitsResolve` of 100 and a second scale of 0.01. Both cancel.
 So the bowl numbers stay metre numbers in a centimetre stage. Read with the fallback, the bowl measures 1.6 mm instead of 0.16 m.
 `diagnose` names the cause `stage_units_unauthored`.
@@ -250,7 +253,9 @@ The height of a Y-up asset lies along Y in a Z-up stage. So the plate shows the 
 
 </details>
 
-**Gap check.** Reread "Common Issues and Easy Fixes" of the validator page. Its row "No or invalid up axis/units" covers one of the four causes.
+**Gap check.** Predict the bowl of the RoboLab scene by hand. Its numbers are metres, and the fallback gives 0.01 m for each unit.
+So a bowl of 0.161 m measures $`0.161 \cdot 0.01 = 0.00161`$ m (key `diagnosis.robolab_bowl`).
+Reread "Common Issues and Easy Fixes" of the validator page. Its row "No or invalid up axis/units" covers one of the four causes.
 Which validator of OpenUSD flags it here? `usdGeomValidators:StageMetadataChecker` (key `metrics.validator_on_fresh_stage`).
 
 ### Recall questions

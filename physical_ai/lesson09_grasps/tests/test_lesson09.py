@@ -245,3 +245,26 @@ def test_ex3_with_gravity_off_every_box_is_held(mod):
     on = helpers.hold_trial(0.4, 0.3, gravity=True)
     off = helpers.hold_trial(0.4, 0.3, gravity=False)
     assert not mod.held(on) and mod.held(off)
+
+
+# ---------------------------------------------------------------- Extension: move a body by force, not by its pose
+def test_ext_a_critically_damped_drag_follows_the_closed_form(mod):
+    """MuJoCo moves a free 0.1 kg box under drag_force with c = critical_damping(k, m). Closed form:
+    x(t) = x_T - x_T (1 + w t) exp(-w t), w = sqrt(k / m). The semi-implicit Euler step of 1 ms stays within 1 %."""
+    assert mod.critical_damping(20.0, 0.1) == pytest.approx(2.0 * math.sqrt(2.0), rel=1e-12)
+    run = helpers.drag_run(mod.drag_force, 0.05, k=20.0, c=mod.critical_damping(20.0, 0.1))
+    w = math.sqrt(20.0 / run["mass"])
+    closed = 0.05 - 0.05 * (1 + w * run["t"]) * np.exp(-w * run["t"])
+    assert np.abs(run["x"] - closed).max() < 0.01 * 0.05
+    assert run["x"].max() <= 0.05 + 1e-6                              # no overshoot
+
+
+def test_ext_a_teleport_into_a_wall_launches_the_box(mod):
+    """The bootcamp rule: move bodies by force, never by writing their pose. A drag towards a target behind the
+    wall stops at the wall. A teleport puts the box 2 cm into the wall, and the contact solver throws it out."""
+    drag = helpers.drag_run(mod.drag_force, 0.2)
+    jump = helpers.drag_run(None, 0.12, teleport=True)
+    assert abs(drag["x"][-1] - helpers.WALL_STOP) < 0.001 and drag["final_speed_m_s"] < 1e-3
+    assert drag["penetration_m"] < 0.01
+    assert jump["penetration_m"] == pytest.approx(0.02, abs=1e-6)
+    assert jump["x"][-1] < helpers.WALL_STOP - 0.1 and jump["final_speed_m_s"] > 0.2

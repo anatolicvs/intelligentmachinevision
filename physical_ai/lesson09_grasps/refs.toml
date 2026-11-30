@@ -80,3 +80,11 @@ section = "Joint Configuration"
 facts = ["Parallel jaw gripper"]
 used_in = "Source pitfall"
 url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/04-lerobot.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-2-simready-physics/pick-and-package"
+section = "Physics-Picker Experience"
+facts = ["by writing its transform directly"]
+used_in = "Extension"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-2-simready-physics/pick-and-package.html"

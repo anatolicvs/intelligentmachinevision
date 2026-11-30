@@ -169,6 +169,12 @@ def main() -> int:
     back = logs["backlash_detection"]
     q_fit = mod.simulate_fopdt(back["q_cmd"][:, j_elbow], back["q"][0, j_elbow], p["alpha"], p["offset"], p["delay"])
     window = (back["t"] >= 5) & (back["t"] <= 10)
+    q_play = mod.backlash(q_fit, p["width"], back["q"][0, j_elbow])
+    res["backlash_window"] = {"motion": "backlash_detection", "joint": "elbow_flex", "seconds": [5, 10],
+                              **{f"{name}_range_deg": round(float(np.degrees(np.ptp(v[window]))), 2)
+                                 for name, v in (("command", back["q_cmd"][:, j_elbow]),
+                                                 ("real", back["q"][:, j_elbow]), ("model", q_fit),
+                                                 ("model_play", q_play))}}
     h.plot_motion(back["t"][window], back["q"][window, j_elbow],
                   {"command": back["q_cmd"][window, j_elbow], "fitted actuator model": q_fit[window],
                    f"model + play of {np.degrees(p['width']):.2f} deg":
@@ -222,6 +228,7 @@ def main() -> int:
         "gap_all_motions": "gap_metrics(real, Menagerie replay) of each of the 50 motions",
         "fit": "best_delay(), fit_fopdt() and fit_backlash() on the motions of helpers.TRAIN; condition number of static_holding at the same delay",
         "ledger": "mean RMSE on the held-out motions (helpers.held_out); test test_ex3_each_stage_closes_part_of_the_gap_on_held_out_motions",
+        "backlash_window": "peak-to-peak range over 5 s to 10 s of the elbow in backlash_detection (the figure lesson14_backlash.png)",
         "calibration": "workshop commit ce807d9: calibration_stats.json and sample_callibrations/; tests test_ext_z_scores_reproduce_the_check_of_s2r_07 and test_ext_the_statistics_leave_out_one_sample_file",
     }
     path = course.write_results(HERE, res, sources, target=target, quick=args.quick,

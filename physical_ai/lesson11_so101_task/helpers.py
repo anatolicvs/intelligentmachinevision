@@ -210,6 +210,10 @@ SIM_EVAL_RANGE = (0.5, 0.7)    # S2R 11: the expected success rate of the sim-on
 SIM_EVAL_EXAMPLE = 7           # S2R 11: the example log reports episode 7 at 66.7 %
 
 
+VIAL_MASS_TRAINING = (0.015, 0.025)   # kg, LAB train-a-robot-arm/05: the vial mass of teacher training
+VIAL_MASS_NOMINAL = (0.020, 0.020)    # kg, the same page: play_mode pins the nominal mass
+
+
 # ----------------------------------------------------------------------------------------------- plots
 
 
@@ -261,4 +265,16 @@ def plot_intervals(rows: list[dict], path: pathlib.Path) -> pathlib.Path:
         ax.set_ylim(-0.6, len(group) - 0.4)
         ax.set_xlim(*lim)
         ax.set_xlabel("success rate, 95 % Wilson interval")
+    return plots.save(fig, path)
+
+
+def plot_draws(draws: dict[str, np.ndarray], path: pathlib.Path, n_show: int = 6) -> pathlib.Path:
+    fig, axes = plots.figure(9.6, 3.2, ncols=2, sharey=True)
+    colors = ["#3078db", "#168874", "#7d6cc4", "#c05192", "#bd601c", "#555555"]
+    for ax, (name, d) in zip(axes, draws.items()):
+        for j in range(min(n_show, d.shape[1])):
+            ax.plot(np.arange(d.shape[0]), 1e3 * d[:, j], "o-", ms=3, lw=1, color=colors[j % len(colors)])
+        ax.set_title(f'mode "{name}": {n_show} environments', fontsize=9)
+        ax.set_xlabel("episode")
+    axes[0].set_ylabel("vial mass [g]")
     return plots.save(fig, path)

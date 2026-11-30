@@ -351,6 +351,7 @@ The other rows name their command.
 | Draggable numbers | check `drag` | 369 of 369 numbers change an output outside their formula. No formula overflows its box. 0 console errors. |
 | Pages | check `wasm` | 41 pages of 79 to 258 KiB, 7.6 MiB in total. Each page loaded in 23 to 40 s, and a drag changed an output. |
 | Pages are current | A new `marimo export html-wasm` of each notebook, compared byte for byte with `_site/` | 41 of 41 are identical. |
+| Server log, whole screenshots | `check.py --drag interactive_math/`, a second run with the server-log rule | 41 of 41 notebooks pass 7 checks. The server logs show 0 tracebacks and 0 RuntimeWarnings. The 41 screenshots are 4,500 to 6,660 px tall. |
 | Recall deck | `recall/build_deck.py` | 245 cards from 41 notebooks: 5 or 6 for each notebook. |
 | Recall app | `pytest interactive_math/recall/recall.py`, then the app in headless Chrome | 4 tests pass. The app shows "245 cards are due today, of 245 cards in the deck". |
 | Way 2 | `uvx marimo run --sandbox --headless` with an empty uv cache | The server answered after 23 s with marimo 0.26.0. The page showed the draggable numbers and 0 page errors. |

@@ -76,7 +76,8 @@ pixi run --frozen -e newton python physical_ai/lesson02_usd_assets/run.py --targ
 
 The first command tests your `exercise.py`. At the start it reports `OPEN` with 20 open tests and 2 passed tests.
 The two passed tests check that your functions ask OpenUSD for no answer. They keep passing as you fill in the tasks.
-The second command writes your figures and results to `figures/quick/exercise/`.
+The second command needs all tasks: it stops with `NotImplementedError` at the first open function.
+When you finish all tasks, it writes your figures and results to `figures/quick/exercise/`.
 
 ## Tasks
 
@@ -204,7 +205,7 @@ The prim count of $`n`$ copies of a prop with $`P`$ prims, below $`p`$ other pri
 \end{aligned}
 ```
 
-**Analogy.** A blueprint and the houses built from it. The city keeps one blueprint and one address for each house, not one blueprint for each house.
+**Analogy.** The letters of a font. The font stores the shape of the letter "e" once. Each "e" on a page holds only its own position and color, so you cannot reshape one "e" alone.
 
 **Do.** Fill in `make_copies(stage, prop_file, n, instanced)` and `prim_budget(stage)`.
 `prim_budget` must not call `pxr.UsdUtils`: the tests compare it with the stage statistics of OpenUSD (`[forbid]` in `lesson.toml`).

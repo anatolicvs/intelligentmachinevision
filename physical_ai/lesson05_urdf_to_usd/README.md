@@ -78,7 +78,7 @@ The second command writes your figures and results to `figures/quick/exercise/`.
 ## Tasks
 
 Each task has six parts: the idea, an analogy, a task, an observation, a teach-back question and a gap check.
-All numbers come from [`figures/results.json`](figures/results.json) (Slurm job JOB_CPU, 2026-11-30) or from the test that the text names.
+All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26042548, 2026-11-30) or from the test that the text names.
 
 ### Ex 1: one frame written twice
 
@@ -299,13 +299,13 @@ Public helpers for later lessons. Load them with `course.sibling("05", "helpers"
 
 | Check | Command | Result on 2026-11-30 |
 |---|---|---|
-| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 05` | VERIFY_SOLUTION |
-| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 05` | VERIFY_SCAFFOLD |
-| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 05` | VERIFY_FIGURES |
+| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 05` | `DONE`: 18 passed in 11.8 s (CPU, job 26042548) |
+| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 05` | `OPEN`: 17 open, 1 passed, 0 failed (job 26042548) |
+| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 05` | 3 PNG files and `results.json`; `run.py` 10.4 s (job 26042548) |
 | Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 05` | 10 references, every fact on its page |
-| Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 05` | VERIFY_COPY |
+| Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 05` | 0 findings in 8 files |
 | Audit | `pixi run --frozen -e pora python physical_ai/check.py audit --lesson 05` | 0 errors |
-| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="05" slurms/physical_ai.sh` | VERIFY_SLURM_CPU |
+| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="05" slurms/physical_ai.sh` | Job 26042548: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson05_urdf_to_usd/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson05_urdf_to_usd/README.md` | 0 errors |
 

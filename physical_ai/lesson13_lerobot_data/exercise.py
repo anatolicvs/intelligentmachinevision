@@ -14,8 +14,12 @@ import json  # noqa: F401
 import pathlib  # noqa: F401
 
 import numpy as np  # noqa: F401
-import pyarrow as pa  # noqa: F401
-import pyarrow.parquet as pq  # noqa: F401
+
+try:                                   # the tests run in the environment pai, which has pyarrow
+    import pyarrow as pa  # noqa: F401
+    import pyarrow.parquet as pq  # noqa: F401
+except ImportError:                    # `check.py status` reads this file in other environments
+    pa = pq = None
 
 
 # ---------------------------------------------------------------- Ex 1: the v3.0 layout

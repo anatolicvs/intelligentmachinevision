@@ -45,7 +45,7 @@ url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/
 path = "getting-started-with-newton"
 page = "newton-fundamentals/robot-control"
 section = "A Reusable Scene Builder"
-facts = ["4500, 4500, 3500, 3500", "use_targets"]
+facts = ["4500, 4500, 3500, 3500", "2000, 2000, 100, 100", "450, 450, 350, 350", "use_targets"]
 used_in = "Ex 2"
 url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/newton-fundamentals/robot-control.html"
 

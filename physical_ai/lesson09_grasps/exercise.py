@@ -91,3 +91,18 @@ def heaviest(trial, lo: float, hi: float, tol: float = 0.005) -> float:
     Halve [lo, hi] until hi - lo < tol; keep lo held and hi not held. Return lo.
     """
     raise NotImplementedError("lesson 09, Ex 3: heaviest")
+
+
+# ---------------------------------------------------------------- Extension: move a body by force, not by its pose
+
+
+def drag_force(x: float, v: float, target: float, k: float, c: float) -> float:
+    """Extension: the force [N] of a spring-damper that pulls a body at position x [m] with speed v [m/s] towards
+    target: k (target - x) - c v. The simulator then moves the body, and contacts can stop it."""
+    raise NotImplementedError("lesson 09, extension: drag_force")
+
+
+def critical_damping(k: float, mass: float) -> float:
+    """Extension: the damping [N s/m] at which a spring k [N/m] moves a mass [kg] to its target fastest without
+    overshoot: 2 sqrt(k m)."""
+    raise NotImplementedError("lesson 09, extension: critical_damping")

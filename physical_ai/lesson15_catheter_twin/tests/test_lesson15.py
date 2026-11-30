@@ -64,6 +64,12 @@ def test_ex1_affine_maps_voxel_centers(mod, mirror):
     assert np.allclose(mapped, expected, atol=1e-12)
     assert np.allclose(A[3], [0, 0, 0, 1])
     assert np.sign(np.linalg.det(A[:3, :3])) == (-1 if mirror else 1)
+    oblique = helpers.patient_to_table()[:3, :3] @ ph["direction"]          # index axes not along x, y, z
+    spacing, origin = (1.2, 0.8, 1.5), (3.0, -2.0, 5.0)
+    A = mod.affine(spacing, origin, oblique)
+    expected = helpers.voxel_centers((4, 3, 5), spacing, origin, oblique).reshape(-1, 3)
+    idx = np.stack(np.meshgrid(*[np.arange(n) for n in (4, 3, 5)], indexing="ij"), axis=-1).reshape(-1, 3)
+    assert np.allclose(idx @ A[:3, :3].T + A[:3, 3], expected, atol=1e-12)    # spacing scales the columns
 
 
 def test_ex1_the_label_table_of_the_page(mod):

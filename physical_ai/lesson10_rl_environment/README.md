@@ -77,7 +77,7 @@ The second command writes your figures and results to `figures/quick/exercise/`.
 ## Tasks
 
 Each task has six parts: the idea, an analogy, a task, an observation, a teach-back question and a gap check.
-All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26050000, 2026-11-30) or from the test that the text names.
+All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26042765, 2026-11-30) or from the test that the text names.
 
 ### Ex 1: one control step in a fixed order
 
@@ -292,13 +292,15 @@ Leaving the track after 30 steps costs only -0.517.
 
 ![Two PPO runs: the reference weights and an alive weight of -1](figures/lesson10_ppo.png)
 
-| Run, 150 iterations, 64 cart-poles | Mean return | Mean episode length |
+| Run, 200 iterations, 64 cart-poles | Mean return | Mean episode length |
 |---|---|---|
-| Reference weights | 4.905 | 298.9 steps |
+| Reference weights | 4.952 | 300.0 steps |
 | Random actions, reference weights | -17.70 | 289.0 steps |
-| Alive weight -1 | -1.254 | 55.2 steps |
+| Alive weight -1 | -1.394 | 60.9 steps |
 
 The values come from key `extension.ppo`. With the reference weights the policy balances until the time-out. With an alive weight of -1 it learns to push the cart off the track.
+PPO results differ between CPU models. In the earlier job 26042452, with 150 iterations on another CPU, the balancing episodes lasted 272.9 steps on average.
+So `test_ext_ppo_learns_what_the_ledger_pays` compares the two runs and the random baseline, not exact values.
 
 ### Recall questions
 
@@ -352,13 +354,13 @@ Public helpers for later lessons. Load them with `course.sibling("10", "helpers"
 
 | Check | Command | Result on 2026-11-30 |
 |---|---|---|
-| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 10` | `DONE`: 22 passed (job 26050000) |
-| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 10` | `OPEN`: 21 open, 1 passed, 0 failed |
-| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 10` | 5 PNG files and `results.json` |
+| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 10` | `DONE`: 22 passed in 96.9 s (job 26042765) |
+| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 10` | `OPEN`: 21 open, 1 passed, 0 failed (job 26042765) |
+| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 10` | 5 PNG files and `results.json`; `run.py` 91.0 s (job 26042765) |
 | Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 10` | 13 references, every fact on its page |
 | Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 10` | 0 findings |
 | Audit | `pixi run --frozen -e pora python physical_ai/check.py audit --lesson 10` | 0 errors |
-| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="09 10 11" slurms/physical_ai.sh` | Job 26050000 |
+| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="09 10 11" slurms/physical_ai.sh` | Job 26042765: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson10_rl_environment/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson10_rl_environment/README.md` | 0 errors |
 
@@ -367,3 +369,4 @@ Public helpers for later lessons. Load them with `course.sibling("10", "helpers"
 | The real Isaac Lab cart-pole environment | It needs the cart-pole USD and a physics backend of Isaac Lab. The order test reads the source instead. |
 | The SO-101 reward terms in a simulation | The ledger uses scripted raw values. A teacher run of Isaac Lab needs a GPU. |
 | PPO with 4,096 environments | The extension trains 64 cart-poles on one CPU core. |
+| Exact PPO numbers on another CPU model | PPO results differ between CPU models; the README gives those of job 26042765 |

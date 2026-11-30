@@ -11,6 +11,7 @@ Parts:
   2. Ex 2: the observation layouts of the vial task; a scripted policy with the training layout and with two
      swapped blocks; the privileged terms.
   3. Ex 3: Fisher's p and Wilson intervals of the course counts; the jaw flags after the arm sinks to the floor.
+  4. Extension: vial masses drawn at startup and at each reset.
 """
 
 from __future__ import annotations
@@ -99,6 +100,15 @@ def count_part(m, h) -> dict:
                       "flags": {k: bool(v) for k, v in flags.items()}}}
 
 
+def draw_part(m, h) -> tuple[dict, dict]:
+    lo, hi = h.VIAL_MASS_TRAINING
+    draws = {mode: m.draw_physics(np.random.default_rng(11), 4096, 10, lo, hi, mode) for mode in ("startup", "reset")}
+    out = {"range_kg": [lo, hi], "envs": 4096, "episodes": 10,
+           "distinct_per_env": {k: int(np.median([len(np.unique(d[:, j])) for j in range(64)])) for k, d in draws.items()},
+           "min_kg": {k: float(d.min()) for k, d in draws.items()}, "max_kg": {k: float(d.max()) for k, d in draws.items()}}
+    return out, draws
+
+
 def main() -> None:
     args = course.run_parser(__doc__).parse_args()
     target = course.target_name(args.target)
@@ -109,7 +119,8 @@ def main() -> None:
     action, action_plot = action_part(m, h)
     observation, obs_plot = observation_part(m, h)
     counts = count_part(m, h)
-    results = {"zero_action": action, "observation": observation, "counts": counts}
+    draws, draw_plot = draw_part(m, h)
+    results = {"zero_action": action, "observation": observation, "counts": counts, "draws": draws}
     sources = {
         "zero_action": "helpers.rollout of the Menagerie SO-101, dt 1/120 s, decimation 4, joint_targets() before "
                        "each physics step; tests test_ex1_zero_action_*",
@@ -128,6 +139,7 @@ def main() -> None:
                                          "separate_50_from_70_percent",
         "counts.floor": "6 s of zero action with relative targets above a floor; test "
                         "test_ex3_the_fixed_jaw_flag_fires_on_the_floor",
+        "draws": "draw_physics() for 4096 environments and 10 episodes, seed 11; tests test_ext_*",
     }
     import mujoco
     import scipy
@@ -138,8 +150,9 @@ def main() -> None:
     h.plot_swap(obs_plot["runs"], obs_plot["goal"], out / "lesson11_swap.png")
     rows = [dict(v, label=f"{k}: {v['successes']} of {v['episodes']}") for k, v in counts["intervals"].items()]
     h.plot_intervals(rows, out / "lesson11_intervals.png")
+    h.plot_draws(draw_plot, out / "lesson11_draws.png")
 
-    print(f"wrote {path.relative_to(course.REPO)} and 3 figures in {out.relative_to(course.REPO)}/")
+    print(f"wrote {path.relative_to(course.REPO)} and 4 figures in {out.relative_to(course.REPO)}/")
     print(f"  drift speed measured {np.round(action['relative']['speed_measured'], 4)}")
     print(f"  drift speed closed   {np.round(action['relative']['speed_closed_form'], 4)}")
     print(f"  sag measured {np.round(action['absolute']['offset_after_1_s_rad'], 7)}")

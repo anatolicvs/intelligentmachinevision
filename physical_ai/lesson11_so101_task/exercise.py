@@ -118,3 +118,17 @@ def fisher_p(s1: int, n1: int, s2: int, n2: int) -> float:
     Use logarithms (math.lgamma): C(2048, 2034) does not fit into a float. Do not use scipy.
     """
     raise NotImplementedError("lesson 11, Ex 3: fisher_p")
+
+
+# ---------------------------------------------------------------- Extension: when a randomizer draws
+
+
+def draw_physics(rng, n_envs: int, n_episodes: int, low: float, high: float, mode: str):
+    """Extension: one physical value (for example the vial mass) for each episode of each environment.
+
+    Returns an array (n_episodes, n_envs) of uniform draws in [low, high].
+    mode "startup"  one draw per environment, kept for every episode (an event with mode "startup")
+         "reset"    a new draw for every episode of every environment (an event with mode "reset")
+    rng is a numpy Generator or a seed. Equal bounds give the same value everywhere.
+    """
+    raise NotImplementedError("lesson 11, extension: draw_physics")

@@ -93,6 +93,8 @@ The share of a normal distribution below zero follows from its two parameters.
 \end{aligned}
 ```
 
+Drag the numbers in [`interactive_math/foundations/05_gaussians.py`](../../interactive_math/foundations/05_gaussians.py).
+
 **Analogy.** Shuffle a deck and look at it before the game. A missing ace spoils every hand that follows.
 
 **Do.** Fill in `audit`, `exposure_factor` and `reset_draws`. Use `math.erfc` for $`\Phi`$: the tests use SciPy as the oracle (`[forbid]`).
@@ -166,7 +168,7 @@ They hold 245 objects in view; the image border cuts 35 of them. The occlusion l
 
 ![Classes, boxes, occlusion and truncation of one scene](figures/lesson08_labels.png)
 
-The crate at the bottom left has the truncation 0.55, and the ball at the right edge 0.09. A ball behind another ball has the occlusion 0.55.
+The crate at the bottom left has the truncation 0.55, and the ball at the right edge 0.09. A ball behind another ball has the occlusion level 2: largely hidden.
 The KITTI lines of this scene are in key `labels.example_kitti`.
 Three tests build scenes with known answers. A box alone covers exactly the pixel centers inside the hull of its projected corners.
 A wall half behind a board has the occlusion 0.5. A board centered on the image border has the truncation 0.5.

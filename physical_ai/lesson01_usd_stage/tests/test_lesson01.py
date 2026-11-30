@@ -120,6 +120,14 @@ def test_ex2_referenced_asset_keeps_its_metric_size(mod, tmp_path, asset_mpu, as
         assert mod.metric_size(prim) == pytest.approx(expected, rel=F32), (asset_mpu, asset_up, stage_mpu, stage_up)
         up = "XYZ".index(stage_up)
         assert mod.metric_size(prim)[up] == pytest.approx(helpers.MACHINE_M[2], rel=F32)    # the height stays up
+        # The box is symmetric, so its size cannot see a turn of the wrong sign. OpenUSD's own transform of the prim
+        # must carry the up axis of the asset onto +up of the stage, not onto -up (an asset upside down).
+        world = UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(Usd.TimeCode.Default())
+        top = world.TransformDir(Gf.Vec3d(*[float(a == asset_up) for a in "XYZ"])).GetNormalized()
+        assert list(top) == pytest.approx([float(a == stage_up) for a in "XYZ"], abs=1e-12)
+        wanted = {op for op, needed in (("xformOp:scale:unitsResolve", asset_mpu != stage_mpu),
+                                        ("xformOp:rotateX:unitsResolve", asset_up != stage_up)) if needed}
+        assert set(helpers.xform_op_names(prim)) == wanted               # an op only where the asset differs
 
 
 def test_ex2_resolve_ops_come_last_and_the_source_keeps_its_bytes(mod, tmp_path):

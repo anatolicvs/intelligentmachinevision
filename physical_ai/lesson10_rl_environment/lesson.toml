@@ -4,7 +4,7 @@ title = "An RL environment is a fixed order of small terms"
 env = "pora"                      # NumPy, MuJoCo 4.0.1, torch (CPU); the oracles run in the Isaac Lab interpreter
 tier = 1
 markers = ["oracle", "slow"]
-budget_tests_s = 240              # measured 165 s on an interactive node; the PPO extension test takes 60 s
+budget_tests_s = 300              # measured 200 s on an interactive node; the PPO extension test takes 110 s
 
 [forbid]                          # the tests use these as the oracles of Ex 3
 advantages = ["reinforcement_learning", "rl.ppo_reference", "rsl_rl", "torch"]

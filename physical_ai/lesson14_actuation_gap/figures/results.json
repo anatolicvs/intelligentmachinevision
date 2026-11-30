@@ -3,12 +3,12 @@
   "lesson": "lesson14_actuation_gap",
   "target": "solution",
   "date": "2026-11-30",
-  "git": "68f6cbf+dirty",
-  "slurm_job": null,
+  "git": "0b4d8b4+dirty",
+  "slurm_job": "26043075",
   "env": "pora",
   "python": "3.11.18",
   "device": "cpu",
-  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "cpu": "AMD EPYC 7402 24-Core Processor",
   "quick": false,
   "versions": {
    "mujoco": "4.0.1",
@@ -24,6 +24,7 @@
   "gap_all_motions": "gap_metrics(real, Menagerie replay) of each of the 50 motions",
   "fit": "best_delay(), fit_fopdt() and fit_backlash() on the motions of helpers.TRAIN; condition number of static_holding at the same delay",
   "ledger": "mean RMSE on the held-out motions (helpers.held_out); test test_ex3_each_stage_closes_part_of_the_gap_on_held_out_motions",
+  "backlash_window": "peak-to-peak range over 5 s to 10 s of the elbow in backlash_detection (the figure lesson14_backlash.png)",
   "calibration": "workshop commit ce807d9: calibration_stats.json and sample_callibrations/; tests test_ext_z_scores_reproduce_the_check_of_s2r_07 and test_ext_the_statistics_leave_out_one_sample_file"
  },
  "replay_check": {
@@ -55,15 +56,15 @@
    ]
   ],
   "max_error_rad_rk4_0p5ms": [
-   8.451435107303951e-10,
-   4.955581794918729e-07,
-   1.3535483844862028e-10,
+   8.451436217526975e-10,
+   4.955581792698283e-07,
+   1.3535517151552767e-10,
    1.8157168268917445e-09,
-   1.4133250125780705e-11
+   1.4132917058873318e-11
   ],
   "max_error_rad_implicitfast_5ms": [
-   0.01900748887467671,
-   0.019710086346959366,
+   0.019007488874676765,
+   0.0197100863469592,
    0.01414420395289473,
    0.004674033224643381,
    0.005965809676219541
@@ -275,6 +276,18 @@
    0
   ]
  },
+ "backlash_window": {
+  "motion": "backlash_detection",
+  "joint": "elbow_flex",
+  "seconds": [
+   5,
+   10
+  ],
+  "command_range_deg": 4.55,
+  "real_range_deg": 0.44,
+  "model_range_deg": 1.56,
+  "model_play_range_deg": 0.56
+ },
  "calibration": {
   "files": 16,
   "stats_n": [
@@ -337,5 +350,5 @@
    "so-r-044"
   ]
  },
- "run_seconds": 54.7
+ "run_seconds": 31.4
 }

@@ -14,7 +14,7 @@ The extension computes an X-ray image of the same volume, the image that a cathe
 | | Isaac for Healthcare, [Why Convert a CT Dataset From NIfTI or DICOM to USD?](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/02-data-loading/04-why-convert-to-usd.html): section "Mesh Representation" |
 | | Isaac for Healthcare, [The Skill Library](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/agentic-workflows/08-the-skill-library.html): section "Catheter Navigation Skills" |
 | | Isaac for Healthcare, [Course Overview](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/agentic-workflows/01-overview.html): section "What Happens Under the Hood?" |
-| Your file | [`exercise.py`](exercise.py): 9 functions in 3 tasks and 1 extension |
+| Your file | [`exercise.py`](exercise.py): 8 functions in 3 tasks and 1 extension |
 | Our solution | [`solution.py`](solution.py) |
 | Helpers (no task) | [`helpers.py`](helpers.py): the label table, the phantom, the table transform, a Warp kernel for X-ray images, Newton and pxr checks, plots |
 | Related code in this repository | [`fundamentals/tsdf_mapping/mesh.py`](../../fundamentals/tsdf_mapping/mesh.py): `extract_mesh` runs marching cubes on a distance field. This lesson runs it on labels and adds the affine, the orientation and the units. |
@@ -103,6 +103,8 @@ The affine turns a voxel index into millimetres. Its columns are the index axes,
 \\ \textcolor{#168874}{\mathbf{i}} &\quad \textcolor{#168874}{\textbf{voxel index}\text{: (i, j, k)}}
 \end{aligned}
 ```
+
+Drag the entries of a matrix and watch the sign of its determinant in [`interactive_math/foundations/01_linear_maps.py`](../../interactive_math/foundations/01_linear_maps.py).
 
 **Analogy.** A seating chart. Seat numbers belong to sections, and the hall plan says where each seat stands.
 
@@ -294,9 +296,9 @@ Its list names the digital twin, the X-ray images and the catheter physics in th
 
 ### Recall questions
 
-Later lessons ask these questions again.
+This lesson comes last in the course. These questions link it to the lessons before it.
 
-| Question | Lesson that asks again |
+| Question | Related lesson |
 |---|---|
 | Which two things can turn a mesh inside out? | Any lesson that imports meshes into a simulator |
 | What does a USD viewer do with `metersPerUnit`, and what does Newton do? | Lessons 01 and 04: units of a stage |

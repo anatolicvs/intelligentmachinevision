@@ -69,7 +69,8 @@ pixi run --frozen -e newton python physical_ai/lesson03_frames/run.py --target e
 ```
 
 The first command tests your `exercise.py`. At the start it reports `OPEN` with 22 open tests.
-The second command writes your figures and results to `figures/quick/exercise/`.
+The second command needs all tasks: it stops with `NotImplementedError` at the first open function.
+When you finish all tasks, it writes your figures and results to `figures/quick/exercise/`.
 
 ## Tasks
 
@@ -157,6 +158,8 @@ Libraries that read the letters "XYZ" disagree on fixed or moving axes. In SciPy
 \end{aligned}
 ```
 
+Drag the numbers in [`interactive_math/foundations/02_rotations_transforms.py`](../../interactive_math/foundations/02_rotations_transforms.py).
+
 **Analogy.** Directions to a house. "Turn left, then go 100 m" and "go 100 m, then turn left" use the same words. They end at different doors.
 
 **Do.** Fill in `euler_to_matrix(angles_deg, order)` and `camera_axes(R)`.
@@ -214,6 +217,8 @@ A turn in the tool frame keeps the TCP in place. The same turn in the world fram
 \end{aligned}
 ```
 
+Drag the numbers in [`interactive_math/foundations/02_rotations_transforms.py`](../../interactive_math/foundations/02_rotations_transforms.py).
+
 A world turn by the angle $`\theta`$ about a unit axis moves a point by a chord.
 
 ```math
@@ -241,7 +246,8 @@ The TCP moves 0 m in the own frame. In the world frame it moves 0.136 m on each 
 For one turn of 30 degrees, the TCP moves 0.301832 m, and the chord formula gives 0.301832 m (key `frames.tool_point`).
 
 The bootcamp defines LEFT as HOME shifted by -15 along X of the parent (key `frames.named_poses`).
-HOME sits at (40, 10, 75) with a yaw of 35 degrees. LEFT lands at (25, 10, 75) each time you press it. A jog of -15 twice lands at (10, 10, 75).
+The page gives no numbers for HOME. This lesson puts HOME at (40, 10, 75) with a yaw of 35 degrees.
+LEFT lands at (25, 10, 75) each time you press it. A jog of -15 twice lands at (10, 10, 75).
 The same shift in the own frame of the cube lands at (27.712719, 1.396353, 75).
 
 The S2R camera event multiplies its random turn on the right, in the camera frame.

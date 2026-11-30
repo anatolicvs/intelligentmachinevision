@@ -3,12 +3,12 @@
   "lesson": "lesson11_so101_task",
   "target": "solution",
   "date": "2026-11-30",
-  "git": "68f6cbf+dirty",
-  "slurm_job": null,
+  "git": "0b4d8b4+dirty",
+  "slurm_job": "26042765",
   "env": "pora",
   "python": "3.11.18",
   "device": "cpu",
-  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "cpu": "AMD EPYC 7402 24-Core Processor",
   "quick": false,
   "versions": {
    "mujoco": "4.0.1",
@@ -26,7 +26,8 @@
   "counts.intervals": "Wilson intervals of vla/vla_lab/benchmark_stats.py; test test_ex3_teacher_and_student_are_not_distinguishable",
   "counts.fisher_teacher_student": "fisher_p(); test test_ex3_fisher_p_equals_scipy",
   "counts.trials_needed_50_vs_70": "benchmark_stats.trials_needed; test test_ex3_ten_episodes_cannot_separate_50_from_70_percent",
-  "counts.floor": "6 s of zero action with relative targets above a floor; test test_ex3_the_fixed_jaw_flag_fires_on_the_floor"
+  "counts.floor": "6 s of zero action with relative targets above a floor; test test_ex3_the_fixed_jaw_flag_fires_on_the_floor",
+  "draws": "draw_physics() for 4096 environments and 10 episodes, seed 11; tests test_ext_*"
  },
  "zero_action": {
   "joints": [
@@ -235,6 +236,26 @@
     "moving": false,
     "both": false
    }
+  }
+ },
+ "draws": {
+  "range_kg": [
+   0.015,
+   0.025
+  ],
+  "envs": 4096,
+  "episodes": 10,
+  "distinct_per_env": {
+   "startup": 1,
+   "reset": 10
+  },
+  "min_kg": {
+   "startup": 0.015002993938621315,
+   "reset": 0.015000169111129297
+  },
+  "max_kg": {
+   "startup": 0.02499607192014261,
+   "reset": 0.024999735417571653
   }
  }
 }

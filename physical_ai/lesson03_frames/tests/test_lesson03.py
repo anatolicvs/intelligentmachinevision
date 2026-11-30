@@ -128,7 +128,7 @@ def test_ex2_kit_writes_cameras_with_rotate_yxz(mod):
     assert cam["op"] == "xformOp:rotateYXZ"
     assert cam["op_order"] == ["xformOp:translate", "xformOp:rotateYXZ", "xformOp:scale"]
     R = mod.euler_to_matrix(cam["value"], "YXZ")
-    assert R == pytest.approx(cam["world_row_major"][:3, :3].T, abs=1e-6)          # float3 value in the file
+    assert R == pytest.approx(cam["world_row_major"][:3, :3].T, abs=TOL)           # both read the same float3 value
 
 
 def test_ex2_orders_are_six_and_distinct(mod, rng):

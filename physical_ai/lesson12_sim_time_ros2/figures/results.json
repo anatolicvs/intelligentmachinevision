@@ -3,12 +3,12 @@
   "lesson": "lesson12_sim_time_ros2",
   "target": "solution",
   "date": "2026-11-30",
-  "git": "68f6cbf+dirty",
-  "slurm_job": null,
+  "git": "0b4d8b4+dirty",
+  "slurm_job": "26043075",
   "env": "ros",
   "python": "3.12.16",
   "device": "cpu",
-  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "cpu": "AMD EPYC 7402 24-Core Processor",
   "quick": false,
   "versions": {
    "rclpy": "7.1.12",
@@ -43,7 +43,7 @@
   "stamps_equal_k_dt": true,
   "controller_clock_ns": 10000000000,
   "sim_seconds": 10.0,
-  "wall_seconds": 2.916
+  "wall_seconds": 0.96
  },
  "lockstep": {
   "steps": 2000,
@@ -54,7 +54,7 @@
    1.982732,
    0.99
   ],
-  "wall_seconds_controller_late": 3.188
+  "wall_seconds_controller_late": 1.314
  },
  "free_run": {
   "runs": 8,
@@ -70,37 +70,37 @@
    249,
    249
   ],
-  "final_spread_m": 0.000651,
+  "final_spread_m": 0.000672,
   "max_deviation_from_lockstep_m": [
-   0.018079,
-   0.01806,
-   0.01512,
-   0.018128,
-   0.018063,
-   0.018125,
-   0.018112,
-   0.021218
+   0.015084,
+   0.015044,
+   0.015044,
+   0.012047,
+   0.015139,
+   0.015043,
+   0.015084,
+   0.012058
   ],
-  "controller_late_final_deviation_m": 0.0529,
-  "first_command_step_controller_late": 106,
+  "controller_late_max_deviation_m": 0.315,
+  "first_command_step_controller_late": 105,
   "first_command_step": [
-   6,
-   6,
    5,
-   6,
-   6,
-   6,
-   6,
-   7
+   5,
+   5,
+   4,
+   5,
+   5,
+   5,
+   4
   ],
   "max_distance_to_free_run_1_m": [
-   0.000548,
-   0.003009,
-   0.000518,
-   0.000331,
-   0.00055,
-   0.000415,
-   0.003234
+   0.000448,
+   0.00046,
+   0.003042,
+   0.000535,
+   0.000485,
+   0.0,
+   0.003028
   ]
  },
  "replay": {
@@ -110,7 +110,7 @@
   "two_replays_equal": true,
   "lockstep_messages": 2353,
   "lockstep_replay_equal": true,
-  "replay_by_sent_stamp_max_error_m": 0.006642,
+  "replay_by_sent_stamp_max_error_m": 0.004197,
   "applied_changes": 250,
   "commands_sent": 249
  },
@@ -184,6 +184,7 @@
   },
   "image_640x480x3_30fps_bytes_per_s": 27648000.0,
   "gigabit_ethernet_bytes_per_s": 125000000.0,
+  "image_share_of_gigabit": 0.221,
   "limits": {
    "v_max": 2.0,
    "w_max": 3.0,
@@ -191,5 +192,5 @@
    "radius_m": 0.14
   }
  },
- "run_seconds": 66.7
+ "run_seconds": 53.2
 }

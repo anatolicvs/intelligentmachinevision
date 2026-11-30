@@ -3,12 +3,12 @@
   "lesson": "lesson10_rl_environment",
   "target": "solution",
   "date": "2026-11-30",
-  "git": "68f6cbf+dirty",
-  "slurm_job": null,
+  "git": "0b4d8b4+dirty",
+  "slurm_job": "26042765",
   "env": "pora",
   "python": "3.11.18",
   "device": "cpu",
-  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "cpu": "AMD EPYC 7402 24-Core Processor",
   "quick": false,
   "versions": {
    "numpy": "2.4.6",
@@ -192,16 +192,16 @@
    "rates": {
     "alive": 1.0,
     "terminating": -0.0,
-    "pole_pos": -0.0001163102306397939,
-    "cart_vel": -0.0006386516321563359,
-    "pole_vel": -0.0001272655247333848
+    "pole_pos": -0.00011631023063979448,
+    "cart_vel": -0.0006386516321563369,
+    "pole_vel": -0.00012726552473338505
    },
    "env_log": {
     "Episode_Reward/alive": 0.9999999999999976,
     "Episode_Reward/terminating": 0.0,
-    "Episode_Reward/pole_pos": -0.00011631023063979397,
-    "Episode_Reward/cart_vel": -0.0006386516321563356,
-    "Episode_Reward/pole_vel": -0.00012726552473338489
+    "Episode_Reward/pole_pos": -0.00011631023063979456,
+    "Episode_Reward/cart_vel": -0.0006386516321563365,
+    "Episode_Reward/pole_vel": -0.00012726552473338502
    }
   },
   "early_end_30_steps": {
@@ -570,16 +570,16 @@
    "rsl_rl_7_3_equal": true
   },
   "ppo": {
-   "iterations": 150,
+   "iterations": 200,
    "num_envs": 64,
    "steps_per_env": 16,
    "reference": {
-    "mean_return": 4.905151397884752,
-    "mean_length": 298.90625
+    "mean_return": 4.951895855231574,
+    "mean_length": 300.0
    },
    "alive_minus_one": {
-    "mean_return": -1.2543141553077377,
-    "mean_length": 55.21875
+    "mean_return": -1.3940965926191153,
+    "mean_length": 60.875
    },
    "random_reference": {
     "mean_return": -17.700111925208297,

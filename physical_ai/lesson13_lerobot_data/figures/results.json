@@ -3,12 +3,12 @@
   "lesson": "lesson13_lerobot_data",
   "target": "solution",
   "date": "2026-11-30",
-  "git": "2d69ba2+dirty",
-  "slurm_job": null,
+  "git": "0b4d8b4+dirty",
+  "slurm_job": "26043075",
   "env": "pai",
   "python": "3.12.16",
   "device": "cpu",
-  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "cpu": "AMD EPYC 7402 24-Core Processor",
   "quick": false,
   "versions": {
    "pyarrow": "26.0.1",
@@ -24,6 +24,8 @@
   "trajectories": "distinct_trajectories(): SHA-256 of the float32 actions of each episode; test test_ext_seventy_cosmos_episodes_hold_seven_trajectories",
   "diff_to_rack_left": "schema_diff(rack_left, X); test test_ex3_the_five_course_datasets",
   "cosmos_extra": "trajectories of cosmos_70 that rack_left does not hold; frames = rows minus the 18,250 rows of rack_left",
+  "index_ranges_cosmos_70": "rows of each cosmos_70 episode (column episode_index) against dataset_to_index - dataset_from_index",
+  "download_megabytes": "sum of the file sizes in MANIFEST.json of each downloaded dataset",
   "camera_feeds": "camera_feeds() with the maps of S2R 10 and S2R 11; test test_ex3_the_course_camera_maps_swap_the_inputs"
  },
  "synthetic": {
@@ -269,6 +271,19 @@
   ],
   "cosmos_70": [
    "episodes: 60 episodes have an index range that does not hold their rows, for example episode 85"
+  ]
+ },
+ "download_megabytes": 11.65,
+ "index_ranges_cosmos_70": {
+  "broken": 60,
+  "first_episode": 85,
+  "rows_cut": [
+   -53,
+   -26,
+   -6,
+   10,
+   12,
+   16
   ]
  },
  "diff_to_rack_left": {

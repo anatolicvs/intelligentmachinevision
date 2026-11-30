@@ -292,13 +292,14 @@ def test_ext_checkpoint_names_equal_the_files_rsl_rl_writes(mod):
 
 @pytest.mark.slow
 def test_ext_ppo_learns_what_the_ledger_pays(mod):
-    """A short PPO run (our helper, the Isaac Lab cart-pole agent settings, CPU). With the reference weights it
-    balances. With alive = -1 the ledger pays for an early ending, and the policy learns to leave the track."""
+    """A short PPO run (our helper, the Isaac Lab cart-pole agent settings, CPU, 200 iterations). With the reference
+    weights it beats random actions by more than 15 in return. With alive = -1 the ledger pays for an early ending:
+    the episodes of that policy end more than 100 steps earlier. PPO results differ between CPU models, so the test
+    compares the two runs and the baseline, not exact numbers (README: the values of the Slurm run)."""
     import torch
     torch.set_num_threads(1)
-    ref = helpers.train_ppo(iterations=150, m=mod)
+    ref = helpers.train_ppo(iterations=200, m=mod)
     random_ref = helpers.random_policy_return(m=mod)
+    leave = helpers.train_ppo(weights={"alive": -1.0}, iterations=200, m=mod)
     assert ref["eval"]["mean_return"] > random_ref["mean_return"] + 15.0
-    assert ref["eval"]["mean_length"] > 290
-    leave = helpers.train_ppo(weights={"alive": -1.0}, iterations=150, m=mod)
-    assert leave["eval"]["mean_length"] < 150
+    assert ref["eval"]["mean_length"] > leave["eval"]["mean_length"] + 100

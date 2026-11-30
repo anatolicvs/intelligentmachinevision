@@ -462,6 +462,63 @@ def snapshot(m, d) -> dict:
     return {"box": np.array(corners).tolist(), "jaws": jaws, "t": float(d.time)}
 
 
+# ----------------------------------------------------------------------------------------------- drag (extension)
+
+_DRAG_XML = """<mujoco><option timestep="{dt}" gravity="0 0 0"/>
+<worldbody>
+  <geom name="wall" type="box" size="0.01 0.2 0.2" pos="0.13 0 0"/>
+  <body name="box" pos="0 0 0"><freejoint/><geom name="box" type="box" size="0.02 0.02 0.02" mass="0.1"/></body>
+</worldbody></mujoco>"""
+WALL_STOP = 0.10        # m: the box centre touches the wall face (0.12) with its half size 0.02
+
+
+def drag_run(force_fn: Callable | None, target: float, k: float = 20.0, c: float | None = None,
+             seconds: float = 1.0, dt: float = 0.001, teleport: bool = False) -> dict:
+    """A free 0.1 kg box without gravity and a wall at x = 0.12 m. Either move it by a force each step,
+    force_fn(x, v, target, k, c) applied to the body, or teleport it to `target` once by writing its position.
+
+    Returns time t, positions x, the deepest penetration [m] (negative contact distance) and the final speed.
+    """
+    import mujoco
+    m = mujoco.MjModel.from_xml_string(_DRAG_XML.format(dt=dt))
+    d = mujoco.MjData(m)
+    body = m.body("box").id
+    mass = float(m.body_mass[body])
+    if c is None:
+        c = 2.0 * np.sqrt(k * mass)
+    xs, deepest = [], 0.0
+    for i in range(int(round(seconds / dt))):
+        if teleport and i == 0:
+            d.qpos[0] = target
+        elif not teleport:
+            d.xfrc_applied[body, 0] = force_fn(d.qpos[0], d.qvel[0], target, k, c)
+        mujoco.mj_step(m, d)
+        xs.append(float(d.qpos[0]))
+        for j in range(d.ncon):
+            deepest = min(deepest, float(d.contact[j].dist))
+    t = dt * np.arange(1, len(xs) + 1)
+    return {"t": t, "x": np.array(xs), "mass": mass, "k": k, "c": c, "penetration_m": -deepest,
+            "final_speed_m_s": float(abs(d.qvel[0]))}
+
+
+def plot_drag(runs: dict[str, dict], closed: np.ndarray, path: pathlib.Path) -> pathlib.Path:
+    fig, axes = plots.figure(9.6, 3.4, ncols=2)
+    axes[0].plot(runs["free"]["t"], 1e3 * runs["free"]["x"], color=plots.COLORS["state"], lw=2, label="MuJoCo, force")
+    axes[0].plot(runs["free"]["t"], 1e3 * closed, color="black", ls=":", label="closed form")
+    axes[0].set_xlabel("time [s]")
+    axes[0].set_ylabel("box position [mm]")
+    axes[0].legend(fontsize=8)
+    axes[1].plot(runs["wall_drag"]["t"], 1e3 * runs["wall_drag"]["x"], color=plots.COLORS["state"], lw=2,
+                 label="drag by force")
+    axes[1].plot(runs["wall_teleport"]["t"], 1e3 * runs["wall_teleport"]["x"], color=plots.COLORS["uncertainty"],
+                 lw=2, label="teleport into the wall")
+    axes[1].axhline(1e3 * WALL_STOP, color="#555555", ls="--", lw=1, label="box touches the wall")
+    axes[1].set_xlabel("time [s]")
+    axes[1].set_ylabel("box position [mm]")
+    axes[1].legend(fontsize=8)
+    return plots.save(fig, path)
+
+
 # ----------------------------------------------------------------------------------------------- plots
 
 

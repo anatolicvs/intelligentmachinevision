@@ -453,7 +453,7 @@ cfg = {"num_steps_per_env": 2, "save_interval": %d, "obs_groups": {"actor": ["po
                  "distribution_cfg": {"class_name": "GaussianDistribution"}},
        "critic": {"class_name": "MLPModel", "hidden_dims": [4], "activation": "elu"}}
 torch.manual_seed(0)
-with tempfile.TemporaryDirectory() as d:
+with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:   # the event writer may still hold a file
     runner = OnPolicyRunner(Env(), cfg, log_dir=d, device="cpu")
     runner.learn(num_learning_iterations=%d)
     names = [f for f in os.listdir(d) if f.startswith("model_") and f.endswith(".pt")]

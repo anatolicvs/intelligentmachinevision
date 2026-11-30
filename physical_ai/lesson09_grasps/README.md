@@ -16,8 +16,9 @@ So one grasp often fails where a set of grasps succeeds. This lesson builds that
 | | Isaac Lab, [SO-101 Robot](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/02-so101-robot.html): the page introduction and section "SO-101 Robot Configuration" |
 | | Isaac Lab, [Vial and Rack Scene](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/03-vial-and-rack.html): section "Setting the Vial Mass" |
 | | Sim-to-Real SO-101, [LeRobot: Background and Community](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/04-lerobot.html): section "Joint Configuration" |
+| | Physical AI Agent Bootcamp, [Pick Up the Physical World](https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-2-simready-physics/pick-and-package.html): section "Physics-Picker Experience" |
 | Open code and models | MuJoCo Menagerie `robotstudio_so101` (Apache-2.0): the arm, its joint limits and its jaws. Isaac Lab 3.0.0 (BSD-3-Clause): `DifferentialIKController`, the oracle of the inverse kinematics step. |
-| Your file | [`exercise.py`](exercise.py): 8 functions in 3 tasks |
+| Your file | [`exercise.py`](exercise.py): 8 functions in 3 tasks, and 2 functions in the extension |
 | Our solution | [`solution.py`](solution.py) |
 | Helpers (no task) | [`helpers.py`](helpers.py): frames, the box and its grasp set, the SO-101 kinematics, inverse kinematics, the hold trial, the figures |
 | Related code in this repository | [`tools/hero_arm_apple.py`](../../tools/hero_arm_apple.py): an SO-ARM100 picks an apple in MuJoCo, with multi-start inverse kinematics and jaw forces |
@@ -66,13 +67,13 @@ pixi run --frozen -e pora python physical_ai/check.py run --lesson 09
 pixi run --frozen -e pora python physical_ai/lesson09_grasps/run.py --target exercise --quick
 ```
 
-The first command tests your `exercise.py`. At the start it reports `OPEN` with 12 open tests.
+The first command tests your `exercise.py`. At the start it reports `OPEN` with 14 open tests.
 The second command writes your figures and results to `figures/quick/exercise/`.
 
 ## Tasks
 
 Each task has six parts: the idea, an analogy, a task, an observation, a teach-back question and a gap check.
-All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26050000, 2026-11-30) or from the test that the text names.
+All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26042765, 2026-11-30) or from the test that the text names.
 The box is 3 cm thick, 6 cm long and 5 cm tall. The jaws close across its 3 cm.
 The robot base sits as in the vial task of the Isaac Lab course. It turns +90 degrees about the world z axis.
 
@@ -250,6 +251,42 @@ Take a box of 0.4 kg at a friction coefficient of 0.3 (key `hold.trials`). It sl
 In the Menagerie model the moving jaw turns on a hinge. Between the openings 0.1 rad and 0.5 rad its face turns by 22.9 degrees (`test_fact_five_arm_joints_and_a_rotating_jaw`).
 So the jaw faces are parallel at one opening only. A box of another width meets a tilted face.
 
+### Extension: move a body by force, not by its pose
+
+The agent bootcamp builds a picker that drags a simulated object. It forbids moving the object by writing its pose: a force moves it, and the simulation keeps control.
+A spring-damper force pulls the object towards the pointer. Contacts can then stop it, as they stop a real hand.
+With the critical damping the object reaches its target fastest without overshoot.
+
+```math
+\textcolor{#3078db}{F} = \textcolor{#c05192}{k} \, (\textcolor{#168874}{x_{T}} - \textcolor{#3078db}{x}) - \textcolor{#c05192}{c} \, \textcolor{#3078db}{v}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{F} &\quad \textcolor{#3078db}{\textbf{drag force}\text{ on the body [N]}}
+\\ \textcolor{#c05192}{k} &\quad \textcolor{#c05192}{\textbf{spring}\text{: 20 N/m here}}
+\\ \textcolor{#168874}{x_{T}} &\quad \textcolor{#168874}{\textbf{target}\text{: where the pointer is}}
+\\ \textcolor{#3078db}{x} &\quad \textcolor{#3078db}{\textbf{position}\text{ of the body}}
+\\ \textcolor{#c05192}{c} &\quad \textcolor{#c05192}{\textbf{damping}\text{ of the drag [N s/m]}}
+\\ \textcolor{#3078db}{v} &\quad \textcolor{#3078db}{\textbf{speed}\text{ of the body}}
+\end{aligned}
+```
+
+The critical damping is $`c = 2\sqrt{k m}`$ for a body of mass $`m`$.
+
+**Do.** Fill in `drag_force(x, v, target, k, c)` and `critical_damping(k, mass)`. `helpers.drag_run` applies your force to a free box in MuJoCo, with a wall in its way.
+
+**Observe.** A critically damped drag of 5 cm, and a target behind a wall (key `drag`):
+
+![A drag by force against a teleport into a wall](figures/lesson09_drag.png)
+
+The critical damping is 2.83 N s/m. MuJoCo follows the closed form $`x_T - x_T (1 + \omega t) e^{-\omega t}`$ within 0.44 % of the travel (key `drag.free_max_error_of_travel`).
+The drag towards a target behind the wall stops the box at the wall (key `drag.wall_drag`). It rests at 100.2 mm with a speed near 0.
+The teleport puts the box 20 mm into the wall. The contact solver then throws it out at 0.37 m/s, and it travels on (key `drag.wall_teleport`).
+
+`test_ext_a_teleport_into_a_wall_launches_the_box` checks both runs.
+
 ### Recall questions
 
 Later lessons ask these questions again.
@@ -281,6 +318,8 @@ Later lessons ask these questions again.
 | `friction_limit(normal_forces, mu, g=9.81)` | Ex 3 | kg |
 | `held(trial, lift=0.05, slip_tol=0.002)` | Ex 3 | `bool` |
 | `heaviest(trial, lo, hi, tol=0.005)` | Ex 3 | kg |
+| `drag_force(x, v, target, k, c)` | Extension | N |
+| `critical_damping(k, mass)` | Extension | N s/m |
 
 Public helpers for later lessons. Load them with `course.sibling("09", "helpers")`:
 
@@ -302,13 +341,13 @@ Public helpers for later lessons. Load them with `course.sibling("09", "helpers"
 
 | Check | Command | Result on 2026-11-30 |
 |---|---|---|
-| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 09` | `DONE`: 15 passed (job 26050000) |
-| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 09` | `OPEN`: 12 open, 3 passed, 0 failed |
-| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 09` | 3 PNG files, 1 GIF, the grasp file and `results.json` |
-| Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 09` | 10 references, every fact on its page |
+| Our solution | `pixi run --frozen -e pora python physical_ai/check.py run --solution --strict --lesson 09` | `DONE`: 17 passed in 23.8 s (job 26042765) |
+| The scaffold | `pixi run --frozen -e pora python physical_ai/check.py run --lesson 09` | `OPEN`: 14 open, 3 passed, 0 failed (job 26042765) |
+| Figures | `pixi run --frozen -e pora python physical_ai/check.py figures --lesson 09` | 4 PNG files, 1 GIF, the grasp file and `results.json`; `run.py` 78.7 s (job 26042765) |
+| Citations | `pixi run --frozen -e pora python physical_ai/check.py cite --lesson 09` | 11 references, every fact on its page |
 | Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck --lesson 09` | 0 findings |
 | Audit | `pixi run --frozen -e pora python physical_ai/check.py audit --lesson 09` | 0 errors |
-| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="09 10 11" slurms/physical_ai.sh` | Job 26050000 |
+| Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="09 10 11" slurms/physical_ai.sh` | Job 26042765: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson09_grasps/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson09_grasps/README.md` | 0 errors |
 
@@ -316,4 +355,3 @@ Public helpers for later lessons. Load them with `course.sibling("09", "helpers"
 |---|---|
 | Collisions of the arm with the table or the box on the way | `reach` checks kinematics only |
 | The full arm lifting the box | The hold trial fixes the arm joints. It tests the jaws and friction, not the shoulder torque. |
-| A drag of the object by force | This lesson leaves out the bootcamp idea of moving bodies by force, not by pose writes |

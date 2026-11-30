@@ -9,6 +9,7 @@ Tasks in our words (sources: README.md of this folder):
   Extension  Trajectory hashes: which augmented episodes repeat a trajectory.
 
 Try exercise.py first. Compare with this file after your tests pass or when you are stuck.
+pyarrow loads inside the functions, so `check.py show` can print this file in any environment.
 """
 
 from __future__ import annotations
@@ -18,8 +19,6 @@ import json
 import pathlib
 
 import numpy as np
-import pyarrow as pa
-import pyarrow.parquet as pq
 
 
 # ---------------------------------------------------------------- Ex 1: the v3.0 layout
@@ -31,6 +30,9 @@ def read_v3(root) -> dict:
     data      every data file data/chunk-*/file-*.parquet as one table, in (chunk, file) order. The global index
               (dataset_from_index) finds an episode; the file numbers of the index can be stale (see validate).
     """
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
     root = pathlib.Path(root)
     info = json.loads((root / "meta" / "info.json").read_text(encoding="utf-8"))
     t = pq.read_table(root / "meta" / "tasks.parquet")
@@ -59,6 +61,8 @@ def split_v21(root, out) -> list[pathlib.Path]:
     """Ex 1: write the v2.1 layout: one parquet file for each episode, meta/episodes.jsonl, meta/tasks.jsonl and
     meta/info.json with codebase_version "v2.1". Returns the episode files in episode order.
     """
+    import pyarrow.parquet as pq
+
     ds = read_v3(root)
     out = pathlib.Path(out)
     size = ds["info"].get("chunks_size", 1000)
@@ -100,6 +104,8 @@ def validate(root, contract: dict) -> list[str]:
     "fps: ...", "robot_type: ...", "camera: ...", "joint: ...", "dtype: ...", "timestamp: ...", "episodes: ...",
     "task: ...". An empty list means: the dataset keeps the contract. Timestamps follow the fps of the contract.
     """
+    import pyarrow as pa
+
     ds = read_v3(root)
     info, data, problems = ds["info"], ds["data"], []
     if info["fps"] != contract["fps"]:

@@ -3,12 +3,12 @@
   "lesson": "lesson09_grasps",
   "target": "solution",
   "date": "2026-11-30",
-  "git": "68f6cbf+dirty",
-  "slurm_job": "26042452",
+  "git": "0b4d8b4+dirty",
+  "slurm_job": "26042765",
   "env": "pora",
   "python": "3.11.18",
   "device": "cpu",
-  "cpu": "AMD EPYC 9534 64-Core Processor",
+  "cpu": "AMD EPYC 7402 24-Core Processor",
   "quick": false,
   "versions": {
    "mujoco": "4.0.1",
@@ -23,6 +23,7 @@
   "reach.share": "pickable() with the grasp set of helpers.grasp_set on random upright box poses (seed 0); test test_ex2_a_bigger_set_picks_more_boxes",
   "hold.trials": "helpers.hold_trial: SO-101 jaws in MuJoCo, squeeze 0.2 N m, lift 5 cm, hold 1 s; tests test_ex3_*",
   "hold.limits": "friction_limit() with the normal forces of a 0.02 kg box in the air, and heaviest() by bisection (tolerance 0.01 kg); test test_ex3_the_heaviest_box_is_the_friction_limit",
+  "drag": "helpers.drag_run: a free 0.1 kg box in MuJoCo (1 ms), drag_force() or one pose write; tests test_ext_a_critically_damped_drag_follows_the_closed_form, test_ext_a_teleport_into_a_wall_*",
   "reach.dls_vs_isaac_lab_max_abs_diff_rad": "Isaac Lab 3.0.0 DifferentialIKController, method dls; test test_helper_dls_step_equals_isaac_lab"
  },
  "transform": {
@@ -156,13 +157,13 @@
   "arm_plane_offset_m": 0.00017780000000000573,
   "gap_of_reachable_frames": {
    "samples": 259,
-   "max_deg": 0.17994033469302018
+   "max_deg": 0.1799403346930202
   },
   "ik_complete": {
    "task_frames": 60,
    "task_found": 60,
    "random_frames": 100,
-   "random_found": 99
+   "random_found": 98
   },
   "poses": 200,
   "share": {
@@ -274,7 +275,7 @@
     "squeeze_nm": 0.2,
     "gravity": true,
     "lift_m": -0.0012121149333331575,
-    "slip_m": 0.001993109847530968,
+    "slip_m": 0.0019931098475309684,
     "slip_lift_m": 0.04923519870761386,
     "normal_before_N": [
      3.8707239485881964,
@@ -294,7 +295,7 @@
     "gravity": true,
     "lift_m": -0.0009183656888218789,
     "slip_m": 0.0020037494752611355,
-    "slip_lift_m": 0.048902629571534115,
+    "slip_lift_m": 0.04890262957153411,
     "normal_before_N": [
      5.393848927276314,
      4.30776978385196
@@ -313,7 +314,7 @@
     "gravity": true,
     "lift_m": 0.04983698174898528,
     "slip_m": 0.0012445418430447213,
-    "slip_lift_m": 0.0011262853928072974,
+    "slip_lift_m": 0.0011262853928072972,
     "normal_before_N": [
      3.1738129784613354,
      3.327844960598567
@@ -331,7 +332,7 @@
     "squeeze_nm": 0.2,
     "gravity": true,
     "lift_m": 0.04972337071934049,
-    "slip_m": 0.0013003181084434259,
+    "slip_m": 0.0013003181084434256,
     "slip_lift_m": 0.0010965145143221212,
     "normal_before_N": [
      3.530550841813332,
@@ -388,8 +389,8 @@
     "squeeze_nm": 0.2,
     "gravity": true,
     "lift_m": -0.001131782120920681,
-    "slip_m": 0.0019265278210546415,
-    "slip_lift_m": 0.049095103812196395,
+    "slip_m": 0.0019265278210546417,
+    "slip_lift_m": 0.0490951038121964,
     "normal_before_N": [
      6.546722405403438,
      4.878241471972934
@@ -408,7 +409,7 @@
     "gravity": true,
     "lift_m": -0.0010137265288067618,
     "slip_m": 0.0019370874034507837,
-    "slip_lift_m": 0.04911131541525412,
+    "slip_lift_m": 0.049111315415254125,
     "normal_before_N": [
      8.74828091747344,
      6.413255162148183
@@ -503,7 +504,7 @@
     "gravity": false,
     "lift_m": 0.05000068731519746,
     "slip_m": 0.0011063739799997226,
-    "slip_lift_m": 0.0011037175131438093,
+    "slip_lift_m": 0.001103717513143809,
     "normal_before_N": [
      3.776817743901412,
      3.802635001564307
@@ -554,6 +555,22 @@
     "heaviest_kg": 0.295625,
     "ratio": 0.9543253323821614
    }
+  }
+ },
+ "drag": {
+  "k_N_per_m": 20.0,
+  "critical_damping_N_s_per_m": 2.8284271247461903,
+  "mass_kg": 0.1,
+  "free_max_error_of_travel": 0.004411139220404786,
+  "wall_drag": {
+   "final_x_m": 0.10021044606513838,
+   "penetration_m": 0.005861396586356762,
+   "final_speed_m_s": 1.8747997074936504e-12
+  },
+  "wall_teleport": {
+   "final_x_m": -0.25184998720477836,
+   "penetration_m": 0.01999999999999999,
+   "final_speed_m_s": 0.37362927646229543
   }
  }
 }

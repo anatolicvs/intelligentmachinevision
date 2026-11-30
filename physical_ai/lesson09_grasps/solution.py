@@ -100,3 +100,18 @@ def heaviest(trial, lo: float, hi: float, tol: float = 0.005) -> float:
         else:
             hi = mid
     return lo
+
+
+# ---------------------------------------------------------------- Extension: move a body by force, not by its pose
+
+
+def drag_force(x: float, v: float, target: float, k: float, c: float) -> float:
+    """Extension: the force [N] of a spring-damper that pulls a body at position x [m] with speed v [m/s] towards
+    target: k (target - x) - c v. The simulator then moves the body, and contacts can stop it."""
+    return float(k * (target - x) - c * v)
+
+
+def critical_damping(k: float, mass: float) -> float:
+    """Extension: the damping [N s/m] at which a spring k [N/m] moves a mass [kg] to its target fastest without
+    overshoot: 2 sqrt(k m)."""
+    return float(2.0 * math.sqrt(k * mass))
