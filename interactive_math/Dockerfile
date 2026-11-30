@@ -7,10 +7,6 @@
 #   docker run --rm -p 8080:8080 interactive-math      (then open http://localhost:8080)
 # deploy/DEPLOY.md explains the build and the deployment.
 
-# ---------------------------------------------------------------------------------------------
-# Stage 1: export every notebook of curriculum.json to one HTML page, then write the index page.
-# The build fails when one export fails. marimo and uv come from a hashed lock file.
-# ---------------------------------------------------------------------------------------------
 FROM docker.io/library/python:3.12.16-slim-trixie AS build
 
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
@@ -29,11 +25,6 @@ COPY . .
 ARG BUILD_SHA=unknown
 RUN python deploy/build_site.py --out /site --build-sha "${BUILD_SHA}"
 
-# ---------------------------------------------------------------------------------------------
-# Stage 2: serve the pages. The base image runs nginx as uid 101 (not root) on port 8080.
-# The pages belong to root, so the nginx process can read them but not change them.
-# A new folder (not /usr/share/nginx/html) keeps the welcome and 50x pages of the base image out.
-# ---------------------------------------------------------------------------------------------
 FROM docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine3.24-slim
 
 COPY deploy/nginx.conf /etc/nginx/nginx.conf
