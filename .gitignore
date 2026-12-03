@@ -58,3 +58,6 @@ physical_ai/*/figures/exercise/
 
 # Session caches of marimo notebooks
 __marimo__/
+
+# Local deployment configuration and scripts
+interactive_math/deploy/
