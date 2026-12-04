@@ -37,7 +37,7 @@ The Python package keeps its historical name `hw3`.
 
 | Word | Meaning in this document |
 |---|---|
-| lesson root | `imitation_learning` |
+| lesson root | `imitation_learning/` |
 | demonstration | One recorded episode of you doing the task. |
 | state | The numbers that the policy sees: gripper position, cube position, obstacle position. |
 | action | The change of the state from one step to the next: $`a_t = s_{t+1} - s_t`$. |

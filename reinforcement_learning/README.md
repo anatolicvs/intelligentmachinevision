@@ -47,8 +47,8 @@ State of the exercise files on 2026-11-28:
 
 | Term | Meaning in this document |
 |---|---|
-| course root | `repository root` |
-| RL directory | `reinforcement_learning` |
+| course root | repository root |
+| RL directory | `reinforcement_learning/` |
 | agent | The class that you complete in one exercise file. |
 | policy | The network that maps an observation to an action. |
 | checkpoint | One saved agent: `iter_N.pt` or `dqn_cartpole.pth`. |
@@ -135,7 +135,7 @@ The guide for all repositories is [third_party/NAVIGATION.md](../third_party/NAV
 |---|---|
 | Environment tool | `pixi`. Do not create a `venv`. Do not use `pip install -r requirements.txt`. |
 | pixi on Maxwell | `module load maxwell pixi` |
-| Environment file | `pixi.toml` |
+| Environment file | `pixi.toml` at the repository root |
 | Python | 3.12 |
 | Packages | torch 2.14.0+cu130, mujoco 3.5.0, gymnasium 1.2.3, stable-baselines3 2.9.0 |
 | GPU | A100, L40S, H100 or H200. Not necessary for exercises 1 and 2. |
@@ -144,7 +144,7 @@ The guide for all repositories is [third_party/NAVIGATION.md](../third_party/NAV
 
 `requirements.txt` stays in the directory as a record of the original course setup. The pixi environment contains each of its packages.
 
-The login node `the cluster login node` has V100 GPUs. A training script there stops with `CUDA error: CUBLAS_STATUS_ARCH_MISMATCH`.
+The cluster login node has V100 GPUs. A training script there stops with `CUDA error: CUBLAS_STATUS_ARCH_MISMATCH`.
 Set `CUDA_VISIBLE_DEVICES=""` on that node. The script then uses the CPU.
 
 ## Quickstart
@@ -164,7 +164,7 @@ Start each later command with `pixi run`.
 
 ```bash
 module load maxwell pixi
-cd repository root
+cd .
 pixi run rl-smoke-a
 pixi run rl-smoke-b
 ```
@@ -202,13 +202,13 @@ pixi run python scripts/eval_dqn.py
 ### 5. Train PPO or SAC on a GPU node
 
 ```bash
-cd repository root
+cd .
 sbatch --export=ALL,ALGO=ppo slurms/course_rl.sh
 sbatch --export=ALL,ALGO=sac slurms/course_rl.sh
 ```
 
 `ALGO` is `dqn`, `ppo` or `sac`. The job writes to `reinforcement_learning/logs/$ALGO/`.
-The job log is `logs/course_rl_JOBID.out`.
+The job log is `logs/course_rl_JOBID.out` outside the repository.
 Add `--partition=hpcgwgpu` when the partition `maxgpu` is full.
 
 ### 6. Inspect and evaluate
@@ -235,7 +235,7 @@ Each script loads the newest checkpoint of the newest run directory.
 Do this step after exercise 3. It trains the playground PPO on the SO-101 pick task with five seeds:
 
 ```bash
-cd repository root
+cd .
 sbatch --array=0-4 --export=ALL,ENV_NAME=SO101PickCube slurms/playground_rl.sh
 ```
 
@@ -669,7 +669,7 @@ The $`\epsilon^2/2`$ scale is a rough calculation, not a bound. The test of it h
 | Smoke test B | `pixi run rl-smoke-b` | `OK ex3/ex4: (19,)` and one reward. The reward changes with each run. |
 | Working directory of `pixi run` | `pixi run python -c "import os; print(os.getcwd())"` in the RL directory | The RL directory. |
 | Exercise 1 with open `TODO` blocks | `pixi run python scripts/run_value_iteration.py` | `NotImplementedError: TODO: implement value iteration update`, as expected. |
-| V100 limit | `pixi run python scripts/train_dqn.py` on `the cluster login node` | `CUDA error: CUBLAS_STATUS_ARCH_MISMATCH` |
+| V100 limit | `pixi run python scripts/train_dqn.py` on the cluster login node | `CUDA error: CUBLAS_STATUS_ARCH_MISMATCH` |
 
 | Open item | State |
 |---|---|
