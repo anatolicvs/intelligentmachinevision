@@ -1,0 +1,860 @@
+{
+ "gpu": "NVIDIA H200 NVL",
+ "run": "garden_30k",
+ "scene": "garden",
+ "steps": 10,
+ "rows": [
+  {
+   "fps": 2745.819383676168,
+   "wall_s": 0.0036419001407921314,
+   "peak_mem_gb": 1.875445248,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": null,
+   "mode": "plain",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 31844.320465664638,
+   "wall_s": 0.005024443846195936,
+   "peak_mem_gb": 1.883801088,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": 39.57524108886719,
+   "mode": "plain",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 64861.816930941415,
+   "wall_s": 0.009867130313068628,
+   "peak_mem_gb": 1.912636928,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": 41.40283203125,
+   "mode": "plain",
+   "res": 128,
+   "n": 64
+  },
+  {
+   "fps": 95825.79476359011,
+   "wall_s": 0.026715144980698824,
+   "peak_mem_gb": 2.017494528,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": 42.50988006591797,
+   "mode": "plain",
+   "res": 128,
+   "n": 256
+  },
+  {
+   "fps": 111073.92747106834,
+   "wall_s": 0.0921908519230783,
+   "peak_mem_gb": 2.445313536,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": 42.1796875,
+   "mode": "plain",
+   "res": 128,
+   "n": 1024
+  },
+  {
+   "fps": 115571.3536437153,
+   "wall_s": 0.35441308515146375,
+   "peak_mem_gb": 4.156589568,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": 42.29065704345703,
+   "mode": "plain",
+   "res": 128,
+   "n": 4096
+  },
+  {
+   "fps": 2643.4797542991496,
+   "wall_s": 0.0037828925997018814,
+   "peak_mem_gb": 1.877116416,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": null,
+   "mode": "plain",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 17400.93325014989,
+   "wall_s": 0.009194909129291773,
+   "peak_mem_gb": 1.912636928,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": 38.62287139892578,
+   "mode": "plain",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 25646.004421730257,
+   "wall_s": 0.02495515439659357,
+   "peak_mem_gb": 2.017494528,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": 41.67866516113281,
+   "mode": "plain",
+   "res": 256,
+   "n": 64
+  },
+  {
+   "fps": 29561.819099658413,
+   "wall_s": 0.08659818908199668,
+   "peak_mem_gb": 2.445313536,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": 43.08953094482422,
+   "mode": "plain",
+   "res": 256,
+   "n": 256
+  },
+  {
+   "fps": 31031.13127082559,
+   "wall_s": 0.3299911920912564,
+   "peak_mem_gb": 4.156589568,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": 42.440120697021484,
+   "mode": "plain",
+   "res": 256,
+   "n": 1024
+  },
+  {
+   "fps": 31390.720651685824,
+   "wall_s": 1.3048442071303725,
+   "peak_mem_gb": 11.001693696,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": null,
+   "frame_spread": 42.627342224121094,
+   "mode": "plain",
+   "res": 256,
+   "n": 4096
+  },
+  {
+   "fps": 20.216826098900963,
+   "wall_s": 0.4946374841965735,
+   "peak_mem_gb": 3.134662144,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 1,
+   "frame_spread": null,
+   "mode": "splat",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 139.21054632772444,
+   "wall_s": 1.1493382090702653,
+   "peak_mem_gb": 20.977721344,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 16,
+   "frame_spread": 45.53225326538086,
+   "mode": "splat",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 124.12525661395459,
+   "wall_s": 5.156081988941878,
+   "peak_mem_gb": 21.13686272,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 45.73139572143555,
+   "mode": "splat",
+   "res": 128,
+   "n": 64,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py). The first run put more than 2**32/48 visible pairs in one call: wrong SH colors, or an illegal memory access",
+   "first_run": {
+    "fps": 225.2663747788935,
+    "chunk_used": 256
+   }
+  },
+  {
+   "fps": 116.5962867002986,
+   "wall_s": 21.956102312076837,
+   "peak_mem_gb": 19.807319552,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 45.58100128173828,
+   "mode": "splat",
+   "res": 128,
+   "n": 256,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py). The first run put more than 2**32/48 visible pairs in one call: wrong SH colors, or an illegal memory access",
+   "first_run": {
+    "error": "exit 1",
+    "tail": [
+     "Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, warp.cu:869)"
+    ]
+   }
+  },
+  {
+   "fps": 115.29017549431693,
+   "wall_s": 88.81936345482245,
+   "peak_mem_gb": 20.459094528,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 45.83330535888672,
+   "mode": "splat",
+   "res": 128,
+   "n": 1024,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py). The first run put more than 2**32/48 visible pairs in one call: wrong SH colors, or an illegal memory access",
+   "first_run": {
+    "error": "exit 1",
+    "tail": [
+     "Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, warp.cu:869)"
+    ]
+   }
+  },
+  {
+   "fps": 116.16113069931876,
+   "wall_s": 352.6136475550011,
+   "peak_mem_gb": 21.529555968,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 45.90333557128906,
+   "mode": "splat",
+   "res": 128,
+   "n": 4096,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py). The first run put more than 2**32/48 visible pairs in one call: wrong SH colors, or an illegal memory access",
+   "first_run": {
+    "error": "exit 1",
+    "tail": [
+     "Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, warp.cu:869)"
+    ]
+   }
+  },
+  {
+   "fps": 52.56749695361386,
+   "wall_s": 0.19023161800578237,
+   "peak_mem_gb": 3.132770304,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 1,
+   "frame_spread": null,
+   "mode": "splat",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 190.598275980202,
+   "wall_s": 0.8394619477912784,
+   "peak_mem_gb": 20.918268928,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 16,
+   "frame_spread": 46.661434173583984,
+   "mode": "splat",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 172.40094380672053,
+   "wall_s": 3.712276660837233,
+   "peak_mem_gb": 21.130337792,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.11692428588867,
+   "mode": "splat",
+   "res": 256,
+   "n": 64,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py). The first run put more than 2**32/48 visible pairs in one call: wrong SH colors, or an illegal memory access",
+   "first_run": {
+    "fps": 228.6934380543913,
+    "chunk_used": 256
+   }
+  },
+  {
+   "fps": 172.09403108135348,
+   "wall_s": 14.875588560011238,
+   "peak_mem_gb": 21.470281216,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 46.860252380371094,
+   "mode": "splat",
+   "res": 256,
+   "n": 256,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py). The first run put more than 2**32/48 visible pairs in one call: wrong SH colors, or an illegal memory access",
+   "first_run": {
+    "error": "exit 1",
+    "tail": [
+     "Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, warp.cu:869)"
+    ]
+   }
+  },
+  {
+   "fps": 168.73964258526115,
+   "wall_s": 60.68520617391914,
+   "peak_mem_gb": 21.426966016,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 47.16880416870117,
+   "mode": "splat",
+   "res": 256,
+   "n": 1024,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py). The first run put more than 2**32/48 visible pairs in one call: wrong SH colors, or an illegal memory access",
+   "first_run": {
+    "error": "exit 1",
+    "tail": [
+     "Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, warp.cu:869)"
+    ]
+   }
+  },
+  {
+   "fps": 168.41410266684773,
+   "wall_s": 243.21003616321832,
+   "peak_mem_gb": 26.086298112,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 47.211952209472656,
+   "mode": "splat",
+   "res": 256,
+   "n": 4096
+  },
+  {
+   "fps": 19.89936784791409,
+   "wall_s": 0.5025285263545811,
+   "peak_mem_gb": 3.134924288,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 1,
+   "frame_spread": null,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 94.34008639887402,
+   "wall_s": 1.6959916627965868,
+   "peak_mem_gb": 17.517770752,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.4546012878418,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 124.060452062942,
+   "wall_s": 5.158775333780795,
+   "peak_mem_gb": 21.15353856,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.32546615600586,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 64
+  },
+  {
+   "fps": 116.49812648173871,
+   "wall_s": 21.974602316040546,
+   "peak_mem_gb": 19.875035648,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 47.25240707397461,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 256
+  },
+  {
+   "fps": 115.19600844769433,
+   "wall_s": 88.89196889707819,
+   "peak_mem_gb": 20.725687296,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 47.532798767089844,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 1024
+  },
+  {
+   "fps": 116.08432107994653,
+   "wall_s": 352.8469617511146,
+   "peak_mem_gb": 22.600620032,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 47.61228942871094,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 4096
+  },
+  {
+   "fps": 50.48993461558932,
+   "wall_s": 0.19805927807465196,
+   "peak_mem_gb": 3.13381888,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 1,
+   "frame_spread": null,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 143.68657321143561,
+   "wall_s": 1.1135348030366004,
+   "peak_mem_gb": 17.480377344,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.71485137939453,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 171.65345154185746,
+   "wall_s": 3.7284423601813614,
+   "peak_mem_gb": 21.197970944,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 48.7072868347168,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 64
+  },
+  {
+   "fps": 171.47264300204608,
+   "wall_s": 14.929495196323842,
+   "peak_mem_gb": 21.737154048,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 48.60936737060547,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 256
+  },
+  {
+   "fps": 168.0488035566436,
+   "wall_s": 60.93467958876863,
+   "peak_mem_gb": 22.510260736,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 48.833465576171875,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 1024
+  },
+  {
+   "fps": 167.76281506358347,
+   "wall_s": 244.15422442974523,
+   "peak_mem_gb": 30.38637312,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 48.91234588623047,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 4096
+  },
+  {
+   "fps": 14.259772520294227,
+   "wall_s": 0.7012734590098262,
+   "peak_mem_gb": 3.134924288,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 1,
+   "frame_spread": null,
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 81.43055530252155,
+   "wall_s": 1.964864409994334,
+   "peak_mem_gb": 17.517770752,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 46.756805419921875,
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 112.27131228191381,
+   "wall_s": 5.700476702302694,
+   "peak_mem_gb": 21.154491904,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 46.78534698486328,
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 64
+  },
+  {
+   "fps": 108.2591690755884,
+   "wall_s": 23.646957776043564,
+   "peak_mem_gb": 19.875035648,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 46.71638107299805,
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 256
+  },
+  {
+   "fps": 107.85326164742095,
+   "wall_s": 94.94381387811154,
+   "peak_mem_gb": 20.723718656,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 46.96978759765625,
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 1024
+  },
+  {
+   "error": "timeout",
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 4096,
+   "note": "cell timeout of 900 s (setup of 4096 mujofil worlds plus 13 steps)"
+  },
+  {
+   "fps": 26.204729968421077,
+   "wall_s": 0.38161049596965313,
+   "peak_mem_gb": 3.13381888,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 1,
+   "frame_spread": null,
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 115.467217270079,
+   "wall_s": 1.3856746857054532,
+   "peak_mem_gb": 17.480377344,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.36143112182617,
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 149.19088684166383,
+   "wall_s": 4.289806257933378,
+   "peak_mem_gb": 21.197446656,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 48.14326095581055,
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 64
+  },
+  {
+   "fps": 153.8191670199689,
+   "wall_s": 16.642919407226145,
+   "peak_mem_gb": 21.737154048,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.992340087890625,
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 256
+  },
+  {
+   "fps": 152.18608104907622,
+   "wall_s": 67.28604829963297,
+   "peak_mem_gb": 22.503266816,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 48.28619384765625,
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 1024
+  },
+  {
+   "fps": 82.2046312250192,
+   "wall_s": 498.26876405393705,
+   "peak_mem_gb": 30.379006464,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 48.33987045288086,
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 4096
+  }
+ ],
+ "note": "chunk_used = views per gsplat call. Rows without 'rerun' and with chunk_used above the pair cap (garden: 12 to 14) were made before the cap; only rows with at most 16 views per call are kept from then (garden 30k: at most 6.1e7 visible pairs, below the 8.9e7 limit of the SH kernel)"
+}

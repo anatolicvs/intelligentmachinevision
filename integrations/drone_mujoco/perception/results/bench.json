@@ -1,0 +1,100 @@
+{
+ "settings": [
+  {
+   "processes_per_gpu": 3,
+   "mps": "on",
+   "gpus_measured": 4,
+   "images_per_s_per_gpu": 6596.726679440718,
+   "images_per_s_per_gpu_min_max": [
+    6374.05730907364,
+    6824.882796510266
+   ],
+   "peak_memory_mib_mean": 19602.0,
+   "memory_total_mib": 143771
+  },
+  {
+   "processes_per_gpu": 6,
+   "mps": "on",
+   "gpus_measured": 4,
+   "images_per_s_per_gpu": 6521.23537477261,
+   "images_per_s_per_gpu_min_max": [
+    6222.729036743638,
+    7332.278020520929
+   ],
+   "peak_memory_mib_mean": 34705.25,
+   "memory_total_mib": 143771
+  },
+  {
+   "processes_per_gpu": 10,
+   "mps": "on",
+   "gpus_measured": 4,
+   "images_per_s_per_gpu": 6118.775044094112,
+   "images_per_s_per_gpu_min_max": [
+    5878.690927133184,
+    6345.734987859475
+   ],
+   "peak_memory_mib_mean": 50116.75,
+   "memory_total_mib": 143771
+  },
+  {
+   "processes_per_gpu": 6,
+   "mps": "off",
+   "gpus_measured": 4,
+   "images_per_s_per_gpu": 4404.416441826267,
+   "images_per_s_per_gpu_min_max": [
+    4194.295844424747,
+    4919.178317409166
+   ],
+   "peak_memory_mib_mean": 36815.5,
+   "memory_total_mib": 143771
+  },
+  {
+   "processes_per_gpu": 10,
+   "mps": "off",
+   "gpus_measured": 4,
+   "images_per_s_per_gpu": 4336.948572347594,
+   "images_per_s_per_gpu_min_max": [
+    4199.980185721415,
+    4395.995693912532
+   ],
+   "peak_memory_mib_mean": 58408.5,
+   "memory_total_mib": 143771
+  },
+  {
+   "processes_per_gpu": 3,
+   "mps": "off",
+   "gpus_measured": 4,
+   "images_per_s_per_gpu": 4291.952252890905,
+   "images_per_s_per_gpu_min_max": [
+    4122.81285048709,
+    4762.036467934475
+   ],
+   "peak_memory_mib_mean": 16985.0,
+   "memory_total_mib": 143771
+  },
+  {
+   "processes_per_gpu": 1,
+   "mps": "off",
+   "gpus_measured": 4,
+   "images_per_s_per_gpu": 2448.551774658507,
+   "images_per_s_per_gpu_min_max": [
+    2443.5576716772302,
+    2451.1594976322435
+   ],
+   "peak_memory_mib_mean": 6983.0,
+   "memory_total_mib": 143771
+  }
+ ],
+ "chosen": {
+  "processes_per_gpu": 3,
+  "mps": "on",
+  "gpus_measured": 4,
+  "images_per_s_per_gpu": 6596.726679440718,
+  "images_per_s_per_gpu_min_max": [
+   6374.05730907364,
+   6824.882796510266
+  ],
+  "peak_memory_mib_mean": 19602.0,
+  "memory_total_mib": 143771
+ }
+}

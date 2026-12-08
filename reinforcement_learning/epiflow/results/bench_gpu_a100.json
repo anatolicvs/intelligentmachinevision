@@ -1,0 +1,316 @@
+{
+ "job": {
+  "slurm": 26188910,
+  "node": "1 x A100-PCIE-40GB, 128 CPU cores",
+  "window_s": 60,
+  "workload": "our EpiFlow update (critics 256x3, actor 512x4, drone shapes: 46 obs, 4 actions), synthetic 1,000,000 rows on the GPU in each process"
+ },
+ "runs": [
+  {
+   "batch": [
+    1024,
+    2048
+   ],
+   "mps": false,
+   "procs": 6,
+   "finished": 6,
+   "peak_mem_mib": 6133,
+   "mean_util": 93.12,
+   "failed_in_round": 0,
+   "updates_per_s_total": 38.25,
+   "updates_per_s_each": 6.38,
+   "critic_samples_per_s_total": 39168.79,
+   "late_s_max": 0.21,
+   "torch_mem_mib_each": 482.4
+  },
+  {
+   "batch": [
+    1024,
+    2048
+   ],
+   "mps": false,
+   "procs": 12,
+   "finished": 12,
+   "peak_mem_mib": 12265,
+   "mean_util": 93.83,
+   "failed_in_round": 0,
+   "updates_per_s_total": 37.98,
+   "updates_per_s_each": 3.16,
+   "critic_samples_per_s_total": 38888.6,
+   "late_s_max": 0.48,
+   "torch_mem_mib_each": 482.4
+  },
+  {
+   "batch": [
+    1024,
+    2048
+   ],
+   "mps": false,
+   "procs": 24,
+   "finished": 24,
+   "peak_mem_mib": 24526,
+   "mean_util": 95.28,
+   "failed_in_round": 0,
+   "updates_per_s_total": 38.19,
+   "updates_per_s_each": 1.59,
+   "critic_samples_per_s_total": 39104.37,
+   "late_s_max": 0.96,
+   "torch_mem_mib_each": 482.4
+  },
+  {
+   "batch": [
+    1024,
+    2048
+   ],
+   "mps": true,
+   "procs": 6,
+   "finished": 6,
+   "peak_mem_mib": 6142,
+   "mean_util": 94.36,
+   "failed_in_round": 0,
+   "updates_per_s_total": 73.95,
+   "updates_per_s_each": 12.32,
+   "critic_samples_per_s_total": 75721.62,
+   "late_s_max": 0.13,
+   "torch_mem_mib_each": 482.4
+  },
+  {
+   "batch": [
+    1024,
+    2048
+   ],
+   "mps": true,
+   "procs": 12,
+   "finished": 12,
+   "peak_mem_mib": 12246,
+   "mean_util": 94.17,
+   "failed_in_round": 0,
+   "updates_per_s_total": 75.72,
+   "updates_per_s_each": 6.31,
+   "critic_samples_per_s_total": 77536.21,
+   "late_s_max": 0.23,
+   "torch_mem_mib_each": 482.4
+  },
+  {
+   "batch": [
+    1024,
+    2048
+   ],
+   "mps": true,
+   "procs": 24,
+   "finished": 24,
+   "peak_mem_mib": 24451,
+   "mean_util": 95.36,
+   "failed_in_round": 0,
+   "updates_per_s_total": 74.61,
+   "updates_per_s_each": 3.11,
+   "critic_samples_per_s_total": 76395.73,
+   "late_s_max": 0.47,
+   "torch_mem_mib_each": 482.4
+  },
+  {
+   "batch": [
+    256,
+    512
+   ],
+   "mps": false,
+   "procs": 6,
+   "finished": 6,
+   "peak_mem_mib": 5785,
+   "mean_util": 87.12,
+   "failed_in_round": 0,
+   "updates_per_s_total": 66.8,
+   "updates_per_s_each": 11.13,
+   "critic_samples_per_s_total": 17099.76,
+   "late_s_max": 0.11,
+   "torch_mem_mib_each": 447.67
+  },
+  {
+   "batch": [
+    256,
+    512
+   ],
+   "mps": false,
+   "procs": 12,
+   "finished": 12,
+   "peak_mem_mib": 11569,
+   "mean_util": 93.93,
+   "failed_in_round": 0,
+   "updates_per_s_total": 67.18,
+   "updates_per_s_each": 5.6,
+   "critic_samples_per_s_total": 17198.47,
+   "late_s_max": 0.26,
+   "torch_mem_mib_each": 447.67
+  },
+  {
+   "batch": [
+    256,
+    512
+   ],
+   "mps": false,
+   "procs": 24,
+   "finished": 24,
+   "peak_mem_mib": 23134,
+   "mean_util": 93.78,
+   "failed_in_round": 0,
+   "updates_per_s_total": 67.19,
+   "updates_per_s_each": 2.8,
+   "critic_samples_per_s_total": 17201.43,
+   "late_s_max": 0.51,
+   "torch_mem_mib_each": 447.67
+  },
+  {
+   "batch": [
+    256,
+    512
+   ],
+   "mps": true,
+   "procs": 6,
+   "finished": 6,
+   "peak_mem_mib": 5794,
+   "mean_util": 88.68,
+   "failed_in_round": 0,
+   "updates_per_s_total": 151.35,
+   "updates_per_s_each": 25.23,
+   "critic_samples_per_s_total": 38746.18,
+   "late_s_max": 0.04,
+   "torch_mem_mib_each": 447.67
+  },
+  {
+   "batch": [
+    256,
+    512
+   ],
+   "mps": true,
+   "procs": 12,
+   "finished": 12,
+   "peak_mem_mib": 11550,
+   "mean_util": 95.45,
+   "failed_in_round": 0,
+   "updates_per_s_total": 244.09,
+   "updates_per_s_each": 20.34,
+   "critic_samples_per_s_total": 62487.41,
+   "late_s_max": 0.07,
+   "torch_mem_mib_each": 447.67
+  },
+  {
+   "batch": [
+    256,
+    512
+   ],
+   "mps": true,
+   "procs": 24,
+   "finished": 24,
+   "peak_mem_mib": 23059,
+   "mean_util": 95.92,
+   "failed_in_round": 0,
+   "updates_per_s_total": 250.69,
+   "updates_per_s_each": 10.45,
+   "critic_samples_per_s_total": 64175.54,
+   "late_s_max": 0.15,
+   "torch_mem_mib_each": 447.67
+  },
+  {
+   "batch": [
+    4096,
+    8192
+   ],
+   "mps": false,
+   "procs": 6,
+   "finished": 6,
+   "peak_mem_mib": 7105,
+   "mean_util": 93.08,
+   "failed_in_round": 0,
+   "updates_per_s_total": 13.98,
+   "updates_per_s_each": 2.33,
+   "critic_samples_per_s_total": 57244.26,
+   "late_s_max": 0.53,
+   "torch_mem_mib_each": 633.18
+  },
+  {
+   "batch": [
+    4096,
+    8192
+   ],
+   "mps": false,
+   "procs": 12,
+   "finished": 12,
+   "peak_mem_mib": 14209,
+   "mean_util": 94.48,
+   "failed_in_round": 0,
+   "updates_per_s_total": 13.88,
+   "updates_per_s_each": 1.16,
+   "critic_samples_per_s_total": 56871.9,
+   "late_s_max": 1.36,
+   "torch_mem_mib_each": 633.18
+  },
+  {
+   "batch": [
+    4096,
+    8192
+   ],
+   "mps": false,
+   "procs": 24,
+   "finished": 24,
+   "peak_mem_mib": 28414,
+   "mean_util": 93.65,
+   "failed_in_round": 0,
+   "updates_per_s_total": 13.97,
+   "updates_per_s_each": 0.58,
+   "critic_samples_per_s_total": 57204.39,
+   "late_s_max": 2.7,
+   "torch_mem_mib_each": 633.18
+  },
+  {
+   "batch": [
+    4096,
+    8192
+   ],
+   "mps": true,
+   "procs": 6,
+   "finished": 6,
+   "peak_mem_mib": 7114,
+   "mean_util": 94.6,
+   "failed_in_round": 0,
+   "updates_per_s_total": 19.88,
+   "updates_per_s_each": 3.31,
+   "critic_samples_per_s_total": 81422.76,
+   "late_s_max": 0.4,
+   "torch_mem_mib_each": 633.18
+  },
+  {
+   "batch": [
+    4096,
+    8192
+   ],
+   "mps": true,
+   "procs": 12,
+   "finished": 12,
+   "peak_mem_mib": 14190,
+   "mean_util": 94.76,
+   "failed_in_round": 0,
+   "updates_per_s_total": 19.9,
+   "updates_per_s_each": 1.66,
+   "critic_samples_per_s_total": 81491.05,
+   "late_s_max": 0.91,
+   "torch_mem_mib_each": 633.18
+  },
+  {
+   "batch": [
+    4096,
+    8192
+   ],
+   "mps": true,
+   "procs": 24,
+   "finished": 24,
+   "peak_mem_mib": 28339,
+   "mean_util": 96.19,
+   "failed_in_round": 0,
+   "updates_per_s_total": 19.86,
+   "updates_per_s_each": 0.83,
+   "critic_samples_per_s_total": 81350.66,
+   "late_s_max": 1.81,
+   "torch_mem_mib_each": 633.18
+  }
+ ]
+}

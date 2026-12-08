@@ -1,0 +1,22 @@
+# CUDA 13.0 compiler for the just-in-time ops of DeepSpeed 0.20.1 (FusedAdam). torch 2.14.0+cu130 needs a CUDA 13.0
+# toolkit: the nvcc 13.5 of the pip wheels does not match the 13.0 headers. install_env.sh copies this file to
+# $IMV_DATA/openrlhf/toolenv/pixi.toml and runs `pixi install`. The lock file toolenv.pixi.lock next to it fixes the versions.
+[workspace]
+name = "openrlhf-toolenv"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+cuda-version = "13.0.*"
+cuda-nvcc = "13.0.*"
+cuda-cudart-dev = "13.0.*"
+cuda-cccl = "13.0.*"
+cuda-nvrtc-dev = "13.0.*"
+cuda-profiler-api = "13.0.*"
+libcusparse-dev = "*"
+libcublas-dev = "*"
+libcusolver-dev = "*"
+libcurand-dev = "*"
+gxx_linux-64 = "13.*"
+gcc_linux-64 = "13.*"
+ninja = "*"

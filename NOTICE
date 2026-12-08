@@ -120,6 +120,48 @@ The Apache License does NOT cover the third-party material below. That material 
    and checks its SHA-512. The SO-101 meshes (MuJoCo Menagerie, Apache-2.0), Nemotron Nano 9B v2 (NVIDIA Open
    Model License) and the Nemotron-VLA checkpoint (research or evaluation only, because it needs RADIO) load
    at run time. results/ holds numbers that we measured.
+17. third_party/OpenRLHF is a plain clone, not a submodule, and not in git (OpenRLHF/OpenRLHF, commit 83b31ec,
+   2026-11-27, version 0.12.0, Apache-2.0). reinforcement_learning/openrlhf/ holds no upstream file. Only
+   patches/0001-send-tokenizer-to-each-engine-once.patch quotes context lines of two upstream files
+   (openrlhf/trainer/ppo_utils/samples_generator.py, openrlhf/trainer/ray/vllm_engine.py); its 13 new lines
+   are ours. install_env.sh exports the pinned commit outside git with `git archive` and applies this patch.
+   slurms/openrlhf_pipeline.sh runs train_rm, train_dpo and train_ppo_ray of that copy. upstream.py reads
+   named functions from the copy at run time and runs them unchanged. chat.py writes again the prompt and
+   reward-model text formats of the pinned commit (files and lines named in chat.py). No model weights and no
+   data are in git: fetch.py downloads Qwen/Qwen2.5-0.5B-Instruct (Apache-2.0),
+   HuggingFaceH4/ultrafeedback_binarized (MIT), Skywork/Skywork-Reward-V2-Qwen3-1.7B (Apache-2.0),
+   OpenAssistant/reward-model-deberta-v3-large-v2 (MIT) and the kernel kernels-community/flash-attn2
+   (BSD-3-Clause) at run time. results/ holds numbers that we measured with them. The trained weights are on
+   Hugging Face (anatolicvs/qwen2.5-0.5b-rlhf-openrlhf and anatolicvs/qwen2.5-0.5b-rm-openrlhf, Apache-2.0),
+   not in git.
+18. third_party/EpiFlow is a plain clone, not a submodule, and not in git (tau-intelligence/EpiFlow, commit
+   099bda2). It has no license file, and its data files have none either. reinforcement_learning/epiflow/
+   holds no upstream file and no copied or translated function: epiflow.py, baselines.py and toy.py are our
+   own code from the equations of the paper (arXiv 2602.08054); boat.py follows its Appendix B.1.
+   upstream_boat.py and upstream_probe.py run the upstream code unchanged, outside git. results/ holds numbers
+   that we measured; results/upstream_main_failures.png plots outcomes of our runs of that code and holds no
+   upstream code or data. No weights trained on the upstream data are in git or published.
+   integrations/drone_mujoco/safe_offline/ trains only on data that this repository makes
+   (integrations/drone_mujoco/rl/dataset.py and safe_offline/scripted.py); its policies are on Hugging Face
+   (anatolicvs/x2-gates-epiflow, Apache-2.0).
+19. third_party/AnySplat is a plain clone, not a submodule, and not in git (Sage-PhysicalAI/AnySplat, commit
+   5f5e208). Its root license is MIT, but 27 files carry CC BY-NC-SA 4.0 headers (Naver), and
+   src/model/encoder/vggt/ falls under the VGGT code license (CC BY-NC 4.0, later the VGGT License).
+   integrations/anysplat/ holds no upstream file and no copied or translated function: upstream.py imports the
+   clone at run time, and splat_math.py is our own NumPy code from the 3DGS equations, tested against gsplat
+   1.4.0 (Apache-2.0). The weights lhjiang/anysplat (MIT label, initialized from VGGT-1B, CC BY-NC 4.0) and
+   the Eyeful Tower images (MIT) download at run time and are not redistributed. results/ holds numbers that
+   we measured; the figures show MuJoCo renders only.
+20. third_party/mujofil is a plain clone, not a submodule, and not in git (tau-intelligence/mujofil, commit
+   339a0fa, Apache-2.0). integrations/mujofil/ and integrations/drone_mujoco/splat/ hold no upstream file:
+   they use the installed mujofil 0.2.6 wheel and gsplat 1.5.3 (Apache-2.0; it bundles GLM, MIT). The Mip-NeRF
+   360 captures (CC BY 4.0, Barron et al. 2022) download at run time into a folder outside git; results/ holds
+   numbers measured on them and no image. The Skydio X2 model loads from MuJoCo Menagerie (Apache-2.0).
+21. integrations/drone_mujoco/perception/ downloads the torchvision ResNet18_Weights.IMAGENET1K_V1 weights at
+   run time and does not redistribute them. Networks fine-tuned from them (the `pre` runs and their ONNX
+   export) fall under the ImageNet terms of access: non-commercial research and education only. They stay
+   outside git and are not published. The Skydio X2 model loads from MuJoCo Menagerie (Apache-2.0); no file is
+   copied.
 
 Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
 - integrations/asimov_1/: actuators.template_gains and actuators.torque_speed_limits write again the gain rule of

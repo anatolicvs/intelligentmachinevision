@@ -1,0 +1,57 @@
+# Environment of the OpenRLHF lesson (ours). The lock file uv.lock next to this file fixes every package.
+# reinforcement_learning/openrlhf/install_env.sh installs it with `uv sync --frozen` into $IMV_DATA/openrlhf/venv.
+# Then it installs openrlhf 0.12.0 from a `git archive` copy of third_party/OpenRLHF (commit 83b31ec) with --no-deps.
+# Pins follow the pinned upstream commit:
+#   third_party/OpenRLHF/requirements.txt        deepspeed 0.20.1, ray[default] 2.59.0, transformers[kernels] 5.22.2
+#   third_party/OpenRLHF/setup.py, extra "vllm"   vllm 0.34.0 (it pins torch 2.14.0)
+#   third_party/OpenRLHF/dockerfile/Dockerfile    the same three pins, CUDA 13.0
+[project]
+name = "openrlhf-lesson-env"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  # setup.py extra "vllm"
+  "vllm==0.34.0",
+  # requirements.txt, in its order
+  "accelerate",
+  "aiohttp",
+  "bitsandbytes",
+  "datasets",
+  "deepspeed==0.20.1",
+  "einops",
+  "grpcio>=1.74.0",
+  "huggingface_hub>=2.0.0",
+  "isort",
+  "jsonlines",
+  "loralib",
+  "optimum",
+  "optree>=0.15.0",
+  "packaging",
+  "peft",
+  "pylatexenc",
+  "pynvml>=12.0.0",
+  "ray[default]==2.59.0",
+  "sympy",
+  "tensorboard",
+  "torchdata",
+  "torchmetrics",
+  "tqdm",
+  "transformers[kernels]==5.22.2",
+  "transformers_stream_generator",
+  "wandb",
+  "wheel",
+  # ours: tests, the evaluation statistics and the Kaggle proof
+  "pytest",
+  "scipy",
+  "nbformat",
+  "nbclient",
+  "ipykernel",
+  "setuptools",
+  "matplotlib",
+]
+
+[tool.uv]
+package = false
+# Resolve as of the day after the pinned upstream commit (2026-11-27), so that the packages without an upstream pin
+# have versions of that time.
+exclude-newer = "2026-11-28T00:00:00Z"

@@ -1,0 +1,52 @@
+{
+ "what": "share of pixels without splat (gsplat alpha < 0.5) at drone views, 256 x 192 px, fovy 90 deg; perception_data.py holes; level = pitch -12..6 deg, capture_pitch = pitch of a capture camera +-10 deg; roll +-25 deg in both",
+ "gpu": "Tesla V100-PCIE-32GB",
+ "job": "none (login node)",
+ "splats": "runs garden_30k, room_30k of results/gsplat_scenes_h200.json",
+ "rows": [
+  {
+   "scene": "garden",
+   "views": 256,
+   "seed": 0,
+   "n_gaussians": 7940420,
+   "max_hole": 0.1,
+   "capture_pitch_deg_p10_p50_p90": [
+    -38.0,
+    -26.6,
+    -11.0
+   ],
+   "level": {
+    "mean_hole": 0.3071262836456299,
+    "views_le_5pct": 0.0,
+    "views_le_max_hole": 0.0
+   },
+   "capture_pitch": {
+    "mean_hole": 0.08610010892152786,
+    "views_le_5pct": 0.4453125,
+    "views_le_max_hole": 0.625
+   }
+  },
+  {
+   "scene": "room",
+   "views": 256,
+   "seed": 0,
+   "n_gaussians": 2353816,
+   "max_hole": 0.1,
+   "capture_pitch_deg_p10_p50_p90": [
+    -34.8,
+    -24.4,
+    -9.9
+   ],
+   "level": {
+    "mean_hole": 0.08713006973266602,
+    "views_le_5pct": 0.23828125,
+    "views_le_max_hole": 0.55859375
+   },
+   "capture_pitch": {
+    "mean_hole": 0.026101190596818924,
+    "views_le_5pct": 0.78515625,
+    "views_le_max_hole": 0.921875
+   }
+  }
+ ]
+}

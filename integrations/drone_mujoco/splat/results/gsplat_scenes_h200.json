@@ -1,0 +1,156 @@
+{
+ "what": "gsplat 1.5.3 per-scene training (train_splat.py), Mip-NeRF 360 images_4, test = every 8th view",
+ "job": "26187611",
+ "gpu_util": {
+  "0": {
+   "mean_util_pct": 93.51612903225806,
+   "peak_mem_mib": 15339.0,
+   "samples": 31
+  },
+  "1": {
+   "mean_util_pct": 35.29032258064516,
+   "peak_mem_mib": 5251.0,
+   "samples": 31
+  },
+  "2": {
+   "mean_util_pct": 6.419354838709677,
+   "peak_mem_mib": 5493.0,
+   "samples": 31
+  },
+  "3": {
+   "mean_util_pct": 3.193548387096774,
+   "peak_mem_mib": 2727.0,
+   "samples": 31
+  }
+ },
+ "rows": [
+  {
+   "scene": "garden",
+   "images": "images_4",
+   "image_size": [
+    1297,
+    840
+   ],
+   "steps": 30000,
+   "seed": 0,
+   "n_train": 161,
+   "n_test": 24,
+   "n_gaussians": 7940420,
+   "train_s": 890.0449371980503,
+   "load_s": 19.483338962774724,
+   "it_per_s": 33.70616330276871,
+   "test_psnr": 27.268641710281372,
+   "test_ssim": 0.8644891132911047,
+   "train_psnr_subset": 29.942321323213122,
+   "peak_mem_gb": 13.140377088,
+   "gpu": "NVIDIA H200 NVL",
+   "scene_scale": 4.922928355340258,
+   "log": [
+    {
+     "step": 29999,
+     "loss": 0.032729148864746094,
+     "n_gaussians": 7940420,
+     "t": 890.0447618779726
+    }
+   ],
+   "file_mb": 1873.941438,
+   "run": "garden_30k"
+  },
+  {
+   "scene": "garden",
+   "images": "images_4",
+   "image_size": [
+    1297,
+    840
+   ],
+   "steps": 7000,
+   "seed": 0,
+   "n_train": 161,
+   "n_test": 24,
+   "n_gaussians": 2092874,
+   "train_s": 88.09401438385248,
+   "load_s": 19.482831387314945,
+   "it_per_s": 79.46056322849434,
+   "test_psnr": 25.9438103834788,
+   "test_ssim": 0.8036089589198431,
+   "train_psnr_subset": 26.89587656656901,
+   "peak_mem_gb": 3.946102272,
+   "gpu": "NVIDIA H200 NVL",
+   "scene_scale": 4.922928355340258,
+   "log": [
+    {
+     "step": 6999,
+     "loss": 0.05698588490486145,
+     "n_gaussians": 2092874,
+     "t": 88.0938367806375
+    }
+   ],
+   "file_mb": 493.920574,
+   "run": "garden_7k"
+  },
+  {
+   "scene": "room",
+   "images": "images_4",
+   "image_size": [
+    779,
+    519
+   ],
+   "steps": 30000,
+   "seed": 0,
+   "n_train": 272,
+   "n_test": 39,
+   "n_gaussians": 2353816,
+   "train_s": 340.6075286027044,
+   "load_s": 19.483521663118154,
+   "it_per_s": 88.07791220314735,
+   "test_psnr": 30.28084525083884,
+   "test_ssim": 0.9043414103679168,
+   "train_psnr_subset": 34.54752035701976,
+   "peak_mem_gb": 4.123575296,
+   "gpu": "NVIDIA H200 NVL",
+   "scene_scale": 6.422796369065454,
+   "log": [
+    {
+     "step": 29999,
+     "loss": 0.015439791604876518,
+     "n_gaussians": 2353816,
+     "t": 340.60732915997505
+    }
+   ],
+   "file_mb": 555.50291,
+   "run": "room_30k"
+  },
+  {
+   "scene": "room",
+   "images": "images_4",
+   "image_size": [
+    779,
+    519
+   ],
+   "steps": 7000,
+   "seed": 0,
+   "n_train": 272,
+   "n_test": 39,
+   "n_gaussians": 718205,
+   "train_s": 46.02197647700086,
+   "load_s": 19.483004533685744,
+   "it_per_s": 152.10124674889175,
+   "test_psnr": 30.986296824919872,
+   "test_ssim": 0.928604359810169,
+   "train_psnr_subset": 32.9323824153227,
+   "peak_mem_gb": 1.561763328,
+   "gpu": "NVIDIA H200 NVL",
+   "scene_scale": 6.422796369065454,
+   "log": [
+    {
+     "step": 6999,
+     "loss": 0.0185035802423954,
+     "n_gaussians": 718205,
+     "t": 46.021781710442156
+    }
+   ],
+   "file_mb": 169.49875,
+   "run": "room_7k"
+  }
+ ]
+}

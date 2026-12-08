@@ -67,3 +67,6 @@ interactive_math/deploy/
 # Editor swap files can hold host names and paths.
 *.swp
 *.swo
+
+# verl writes its file logger output into the current folder when VERL_FILE_LOGGER_PATH is unset.
+/verl_gsm8k/

@@ -1,0 +1,63 @@
+{
+ "what": "phone-video recipe on the ViPE sample video (third_party/vipe assets/examples/DynamicRobot.mp4): ViPE output of Slurm job 26173653, setting dense (integrations/vipe) -> prepare_vipe.py -> train_splat.py 3000 steps -> perception_data.py hybrid and holes",
+ "gpu": "Tesla V100-PCIE-32GB",
+ "job": "none (login node)",
+ "prepare_vipe": {
+  "metric": true,
+  "source": "ViPE",
+  "frames": 61,
+  "every": 2,
+  "points": 22902,
+  "image_size": [
+   1920,
+   1088
+  ]
+ },
+ "train_splat": {
+  "steps": 3000,
+  "n_train": 53,
+  "n_test": 8,
+  "n_gaussians": 68123,
+  "train_s": 115.58803016785532,
+  "test_psnr": 24.283612728118896,
+  "test_ssim": 0.8866997957229614
+ },
+ "alignment": {
+  "s": 1.0,
+  "camera_height_m_median": 2.76,
+  "camera_height_m_p10_p90": [
+   2.18,
+   3.28
+  ],
+  "floor_inliers": 806,
+  "points": 22902,
+  "up_guess_vs_floor_deg": 15.1,
+  "tilt_of_lowest_15pct_points_plane_deg": 1.7
+ },
+ "hybrid_smoke": {
+  "samples": 64,
+  "placement_rate": 0.6
+ },
+ "holes": {
+  "scene": "vipe_scene",
+  "views": 256,
+  "seed": 0,
+  "n_gaussians": 68123,
+  "max_hole": 0.1,
+  "capture_pitch_deg_p10_p50_p90": [
+   -15.6,
+   -14.9,
+   -10.1
+  ],
+  "level": {
+   "mean_hole": 0.46825388073921204,
+   "views_le_5pct": 0.03125,
+   "views_le_max_hole": 0.04296875
+  },
+  "capture_pitch": {
+   "mean_hole": 0.4543546140193939,
+   "views_le_5pct": 0.05859375,
+   "views_le_max_hole": 0.08203125
+  }
+ }
+}

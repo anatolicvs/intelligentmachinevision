@@ -1,0 +1,3782 @@
+{
+ "job": {
+  "slurm": 26188119,
+  "node": "1 node, 4 x H200 NVL (141 GB), 9 processes on each GPU, no MPS",
+  "wall_s": 9857,
+  "data": "x2_gates_mixed.hdf5 (rl/dataset.py of the drone RL lesson), 1,000,000 transitions",
+  "gpu_util_mean": [
+   99.4,
+   99.1,
+   87.2,
+   73.6
+  ],
+  "gpu_mem_mib_mean": [
+   9198,
+   9201,
+   7072,
+   5108
+  ],
+  "gpu_mem_mib_max": [
+   11500.0,
+   11499.0,
+   11433.0,
+   10137.0
+  ],
+  "qs_filter_evaluation": "after the job, on CPU (run.py evaluate --qs-filter), same protocol",
+  "teacher_evaluation": "after the job, on CPU (run.py evaluate --teacher), same protocol"
+ },
+ "protocol": "heldout_v1",
+ "variants": {
+  "epiflow": {
+   "method": "epiflow",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "episodes": 1280,
+   "success": {
+    "k": 30,
+    "rate": 0.0234375,
+    "wilson95": [
+     0.016465925296885182,
+     0.03326097707073713
+    ],
+    "per_seed": [
+     0.046875,
+     0.03125,
+     0.0234375,
+     0.015625,
+     0.0
+    ],
+    "t95_over_seeds": [
+     0.0234375,
+     0.001746522615642239,
+     0.04512847738435776
+    ]
+   },
+   "crash": {
+    "k": 1250,
+    "rate": 0.9765625,
+    "wilson95": [
+     0.9667390229292628,
+     0.9835340747031148
+    ],
+    "per_seed": [
+     0.953125,
+     0.96875,
+     0.9765625,
+     0.984375,
+     1.0
+    ],
+    "t95_over_seeds": [
+     0.9765625,
+     0.9548715226156422,
+     0.9982534773843578
+    ]
+   },
+   "contact": {
+    "k": 1216,
+    "rate": 0.95,
+    "wilson95": [
+     0.936656004147904,
+     0.9606510519770952
+    ]
+   },
+   "gates_mean": 0.5765625,
+   "outcomes": {
+    "contact": 1216,
+    "finish": 30,
+    "missed_gate": 28,
+    "out_of_bounds": 6
+   },
+   "nominal_success": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    9704.0,
+    9737.9,
+    8505.1,
+    7185.9,
+    9741.1
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 6.606598377227783,
+     "z_star_mean": -12.91657543182373,
+     "z_star_at_bounds": 0.62745
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 6.588277339935303,
+     "z_star_mean": -12.687224388122559,
+     "z_star_at_bounds": 0.6134
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 6.502748489379883,
+     "z_star_mean": -12.650899887084961,
+     "z_star_at_bounds": 0.61945
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9511400651465798,
+     "v_s_negative_on_safe_labels": 0.4565073884121261,
+     "v_hat_spread_over_z": 6.597264766693115,
+     "z_star_mean": -12.573342323303223,
+     "z_star_at_bounds": 0.6129
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9511400651465798,
+     "v_s_negative_on_safe_labels": 0.4551871223277307,
+     "v_hat_spread_over_z": 6.568476676940918,
+     "z_star_mean": -13.010299682617188,
+     "z_star_at_bounds": 0.6367
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.9073486328125e-06,
+      "b1": 6.556510925292969e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 0.0
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.086162567138672e-06,
+      "b1": 5.364418029785156e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 1.9073486328125e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.3262033462524414e-06,
+      "b1": 7.748603820800781e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 2.86102294921875e-06,
+      "b1": 0.0
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.1457672119140625e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 1.1920928955078125e-07
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 1.9073486328125e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.9669532775878906e-06,
+      "b1": 8.940696716308594e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 3.2782554626464844e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 2.86102294921875e-06,
+      "b1": 2.86102294921875e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    3.9,
+    3.7,
+    3.7,
+    3.8,
+    3.6
+   ]
+  },
+  "epiflow_paper": {
+   "method": "epiflow",
+   "safety_target": "paper",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "episodes": 1280,
+   "success": {
+    "k": 84,
+    "rate": 0.065625,
+    "wilson95": [
+     0.053317236046589715,
+     0.08053220283275125
+    ],
+    "per_seed": [
+     0.04296875,
+     0.04296875,
+     0.04296875,
+     0.109375,
+     0.08984375
+    ],
+    "t95_over_seeds": [
+     0.065625,
+     0.026161725495320816,
+     0.1050882745046792
+    ]
+   },
+   "crash": {
+    "k": 1194,
+    "rate": 0.9328125,
+    "wilson95": [
+     0.9177622462044374,
+     0.9452726654157876
+    ],
+    "per_seed": [
+     0.953125,
+     0.95703125,
+     0.953125,
+     0.890625,
+     0.91015625
+    ],
+    "t95_over_seeds": [
+     0.9328125,
+     0.8950241030088301,
+     0.97060089699117
+    ]
+   },
+   "contact": {
+    "k": 1173,
+    "rate": 0.91640625,
+    "wilson95": [
+     0.8999692029492934,
+     0.9303513889163741
+    ]
+   },
+   "gates_mean": 0.77578125,
+   "outcomes": {
+    "contact": 1173,
+    "finish": 84,
+    "missed_gate": 15,
+    "out_of_bounds": 6,
+    "timeout": 2
+   },
+   "nominal_success": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    9781.0,
+    8616.7,
+    7198.3,
+    9797.3,
+    9756.6
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9674267100977199,
+     "v_s_negative_on_safe_labels": 0.6788198852384096,
+     "v_hat_spread_over_z": 6.555238246917725,
+     "z_star_mean": -17.116003036499023,
+     "z_star_at_bounds": 0.8326
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9771986970684039,
+     "v_s_negative_on_safe_labels": 0.6817143147311228,
+     "v_hat_spread_over_z": 6.551784515380859,
+     "z_star_mean": -17.26746940612793,
+     "z_star_at_bounds": 0.8319
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.685776671913878,
+     "v_hat_spread_over_z": 6.4198760986328125,
+     "z_star_mean": -16.731172561645508,
+     "z_star_at_bounds": 0.81495
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.6778550754075052,
+     "v_hat_spread_over_z": 6.535348892211914,
+     "z_star_mean": -17.10541534423828,
+     "z_star_at_bounds": 0.8304
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9674267100977199,
+     "v_s_negative_on_safe_labels": 0.6828822424211649,
+     "v_hat_spread_over_z": 6.501418113708496,
+     "z_star_mean": -16.88141632080078,
+     "z_star_at_bounds": 0.8206
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 2.562999725341797e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.086162567138672e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 1.6689300537109375e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.7434358596801758e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 3.2782554626464844e-07,
+      "b1": 4.470348358154297e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 6.67572021484375e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.5795230865478516e-06,
+      "b1": 1.5795230865478516e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 0.0
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.9073486328125e-06,
+      "b1": 2.682209014892578e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.086162567138672e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.6316771507263184e-06,
+      "b1": 1.3709068298339844e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 2.682209014892578e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 8.58306884765625e-06,
+      "b1": 1.9073486328125e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    4.2,
+    3.8,
+    4.2,
+    3.7,
+    3.9
+   ]
+  },
+  "bc": {
+   "method": "bc",
+   "safety_target": null,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "episodes": 1280,
+   "success": {
+    "k": 52,
+    "rate": 0.040625,
+    "wilson95": [
+     0.031113404915299757,
+     0.052885641957096836
+    ],
+    "per_seed": [
+     0.03515625,
+     0.0390625,
+     0.03125,
+     0.046875,
+     0.05078125
+    ],
+    "t95_over_seeds": [
+     0.040625,
+     0.030567307547152048,
+     0.050682692452847955
+    ]
+   },
+   "crash": {
+    "k": 1228,
+    "rate": 0.959375,
+    "wilson95": [
+     0.9471143580429031,
+     0.9688865950847001
+    ],
+    "per_seed": [
+     0.96484375,
+     0.9609375,
+     0.96875,
+     0.953125,
+     0.94921875
+    ],
+    "t95_over_seeds": [
+     0.959375,
+     0.949317307547152,
+     0.9694326924528479
+    ]
+   },
+   "contact": {
+    "k": 1205,
+    "rate": 0.94140625,
+    "wilson95": [
+     0.9271706360297002,
+     0.953000347842912
+    ]
+   },
+   "gates_mean": 0.7609375,
+   "outcomes": {
+    "contact": 1205,
+    "finish": 52,
+    "missed_gate": 23
+   },
+   "nominal_success": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "train_s": [
+    689.3,
+    615.3,
+    689.4,
+    680.7,
+    689.2
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 5.960464477539062e-07,
+      "b1": 9.685754776000977e-08
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 6.258487701416016e-07,
+      "b1": 1.1920928955078125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 5.662441253662109e-07,
+      "b1": 2.384185791015625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 4.3213367462158203e-07,
+      "b1": 1.1920928955078125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 5.960464477539062e-07,
+      "b1": 5.960464477539063e-08
+     }
+    }
+   ],
+   "eval_wall_s": [
+    7.4,
+    6.6,
+    7.5,
+    3.7,
+    7.6
+   ]
+  },
+  "iql": {
+   "method": "iql",
+   "safety_target": null,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "episodes": 1280,
+   "success": {
+    "k": 56,
+    "rate": 0.04375,
+    "wilson95": [
+     0.03384381498444214,
+     0.05638653088882249
+    ],
+    "per_seed": [
+     0.05078125,
+     0.04296875,
+     0.02734375,
+     0.05078125,
+     0.046875
+    ],
+    "t95_over_seeds": [
+     0.04375,
+     0.03167297491244209,
+     0.05582702508755791
+    ]
+   },
+   "crash": {
+    "k": 1224,
+    "rate": 0.95625,
+    "wilson95": [
+     0.9436134691111776,
+     0.9661561850155579
+    ],
+    "per_seed": [
+     0.94921875,
+     0.95703125,
+     0.97265625,
+     0.94921875,
+     0.953125
+    ],
+    "t95_over_seeds": [
+     0.95625,
+     0.9441729749124421,
+     0.968327025087558
+    ]
+   },
+   "contact": {
+    "k": 1203,
+    "rate": 0.93984375,
+    "wilson95": [
+     0.925454747119405,
+     0.9516005872527731
+    ]
+   },
+   "gates_mean": 0.775,
+   "outcomes": {
+    "contact": 1203,
+    "finish": 56,
+    "missed_gate": 21
+   },
+   "nominal_success": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "train_s": [
+    1242.6,
+    1398.4,
+    1430.2,
+    1333.5,
+    1241.8
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.5795230865478516e-06,
+      "b1": 2.980232238769531e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 3.6656856536865234e-06,
+      "b1": 3.6656856536865234e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.6093254089355469e-06,
+      "b1": 1.1920928955078125e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.4007091522216797e-06,
+      "b1": 2.980232238769531e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.7285346984863281e-06,
+      "b1": 1.0728836059570312e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    4.7,
+    3.2,
+    3.2,
+    3.3,
+    4.8
+   ]
+  },
+  "epiflow_tau0.7": {
+   "method": "epiflow",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 81,
+    "rate": 0.10546875,
+    "wilson95": [
+     0.08567430861360043,
+     0.12919035947726112
+    ],
+    "per_seed": [
+     0.08984375,
+     0.05859375,
+     0.16796875
+    ],
+    "t95_over_seeds": [
+     0.10546875,
+     -0.03447946710983746,
+     0.24541696710983746
+    ]
+   },
+   "crash": {
+    "k": 679,
+    "rate": 0.8841145833333334,
+    "wilson95": [
+     0.8595405678197737,
+     0.9048651183623909
+    ],
+    "per_seed": [
+     0.90234375,
+     0.92578125,
+     0.82421875
+    ],
+    "t95_over_seeds": [
+     0.8841145833333334,
+     0.7520116470065934,
+     1.0162175196600733
+    ]
+   },
+   "contact": {
+    "k": 556,
+    "rate": 0.7239583333333334,
+    "wilson95": [
+     0.6912864358243648,
+     0.7544009473055754
+    ]
+   },
+   "gates_mean": 0.88671875,
+   "outcomes": {
+    "contact": 556,
+    "finish": 81,
+    "missed_gate": 50,
+    "out_of_bounds": 73,
+    "timeout": 8
+   },
+   "nominal_success": [
+    true,
+    true,
+    true
+   ],
+   "train_s": [
+    9801.5,
+    9729.8,
+    8483.9
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.993485342019544,
+     "v_s_negative_on_safe_labels": 0.7864723505814248,
+     "v_hat_spread_over_z": 9.695476531982422,
+     "z_star_mean": -19.495468139648438,
+     "z_star_at_bounds": 0.9261
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.993485342019544,
+     "v_s_negative_on_safe_labels": 0.7765195754836745,
+     "v_hat_spread_over_z": 9.805739402770996,
+     "z_star_mean": -19.473112106323242,
+     "z_star_at_bounds": 0.92505
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.990228013029316,
+     "v_s_negative_on_safe_labels": 0.7838318184126339,
+     "v_hat_spread_over_z": 9.64210033416748,
+     "z_star_mean": -19.438190460205078,
+     "z_star_at_bounds": 0.9225
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 2.2649765014648438e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.682209014892578e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 4.76837158203125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.2649765014648438e-06,
+      "b1": 8.344650268554688e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.428889274597168e-06,
+      "b1": 8.344650268554688e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 7.62939453125e-06,
+      "b1": 4.76837158203125e-07
+     }
+    }
+   ],
+   "eval_wall_s": [
+    4.5,
+    4.4,
+    4.3
+   ]
+  },
+  "epiflow_tau0.8": {
+   "method": "epiflow",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 39,
+    "rate": 0.05078125,
+    "wilson95": [
+     0.03736764334717143,
+     0.06866638467707684
+    ],
+    "per_seed": [
+     0.06640625,
+     0.01953125,
+     0.06640625
+    ],
+    "t95_over_seeds": [
+     0.05078125,
+     -0.016447698902335342,
+     0.11801019890233534
+    ]
+   },
+   "crash": {
+    "k": 697,
+    "rate": 0.9075520833333334,
+    "wilson95": [
+     0.8849885647211789,
+     0.9260588243466771
+    ],
+    "per_seed": [
+     0.828125,
+     0.96875,
+     0.92578125
+    ],
+    "t95_over_seeds": [
+     0.9075520833333334,
+     0.7285376919679247,
+     1.086566474698742
+    ]
+   },
+   "contact": {
+    "k": 483,
+    "rate": 0.62890625,
+    "wilson95": [
+     0.5941771356460336,
+     0.662352230225269
+    ]
+   },
+   "gates_mean": 0.5364583333333334,
+   "outcomes": {
+    "contact": 483,
+    "finish": 39,
+    "missed_gate": 67,
+    "out_of_bounds": 147,
+    "timeout": 32
+   },
+   "nominal_success": [
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    7189.9,
+    9727.3,
+    9751.3
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9837133550488599,
+     "v_s_negative_on_safe_labels": 0.6500787081704159,
+     "v_hat_spread_over_z": 8.634273529052734,
+     "z_star_mean": -18.39873695373535,
+     "z_star_at_bounds": 0.8625
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.990228013029316,
+     "v_s_negative_on_safe_labels": 0.648707662621236,
+     "v_hat_spread_over_z": 8.61454963684082,
+     "z_star_mean": -18.385427474975586,
+     "z_star_at_bounds": 0.8457
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9837133550488599,
+     "v_s_negative_on_safe_labels": 0.6492662367338649,
+     "v_hat_spread_over_z": 8.557707786560059,
+     "z_star_mean": -18.18703269958496,
+     "z_star_at_bounds": 0.84375
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.6242265701293945e-06,
+      "b1": 1.5497207641601562e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 3.5762786865234375e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 7.62939453125e-06,
+      "b1": 4.76837158203125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.9669532775878906e-06,
+      "b1": 5.662441253662109e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 0.0
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 2.86102294921875e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.6093254089355469e-06,
+      "b1": 4.6193599700927734e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 0.0
+     }
+    }
+   ],
+   "eval_wall_s": [
+    4.4,
+    4.3,
+    4.1
+   ]
+  },
+  "epiflow_lam0": {
+   "method": "epiflow",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.004977005105250236
+    ],
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "t95_over_seeds": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "crash": {
+    "k": 768,
+    "rate": 1.0,
+    "wilson95": [
+     0.9950229948947498,
+     1.0
+    ],
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "t95_over_seeds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "contact": {
+    "k": 727,
+    "rate": 0.9466145833333334,
+    "wilson95": [
+     0.9283775407741569,
+     0.9604060197698515
+    ]
+   },
+   "gates_mean": 0.4427083333333333,
+   "outcomes": {
+    "contact": 727,
+    "missed_gate": 37,
+    "out_of_bounds": 4
+   },
+   "nominal_success": [
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    8602.4,
+    7255.1,
+    9799.8
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 5.938981056213379,
+     "z_star_mean": -3.9598422050476074,
+     "z_star_at_bounds": 0.267
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 5.919386386871338,
+     "z_star_mean": -4.189396381378174,
+     "z_star_at_bounds": 0.28315
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 5.841223239898682,
+     "z_star_mean": -4.054703235626221,
+     "z_star_at_bounds": 0.27575
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.8477439880371094e-06,
+      "b1": 1.6689300537109375e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 3.516674041748047e-06,
+      "b1": 9.5367431640625e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.3245811462402344e-06,
+      "b1": 9.5367431640625e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 0.0
+     }
+    }
+   ],
+   "eval_wall_s": [
+    3.8,
+    4.7,
+    3.7
+   ]
+  },
+  "epiflow_lam0.1": {
+   "method": "epiflow",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 27,
+    "rate": 0.03515625,
+    "wilson95": [
+     0.02427228500288753,
+     0.0506672744308998
+    ],
+    "per_seed": [
+     0.04296875,
+     0.03125,
+     0.03125
+    ],
+    "t95_over_seeds": [
+     0.03515625,
+     0.018349012774416164,
+     0.05196348722558383
+    ]
+   },
+   "crash": {
+    "k": 741,
+    "rate": 0.96484375,
+    "wilson95": [
+     0.9493327255691003,
+     0.9757277149971125
+    ],
+    "per_seed": [
+     0.95703125,
+     0.96875,
+     0.96875
+    ],
+    "t95_over_seeds": [
+     0.96484375,
+     0.9480365127744161,
+     0.9816509872255839
+    ]
+   },
+   "contact": {
+    "k": 711,
+    "rate": 0.92578125,
+    "wilson95": [
+     0.9050486367729113,
+     0.9422756323171492
+    ]
+   },
+   "gates_mean": 0.7317708333333334,
+   "outcomes": {
+    "contact": 711,
+    "finish": 27,
+    "missed_gate": 27,
+    "out_of_bounds": 3
+   },
+   "nominal_success": [
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    9758.3,
+    8620.3,
+    7255.3
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 6.431314468383789,
+     "z_star_mean": -11.877508163452148,
+     "z_star_at_bounds": 0.59555
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 6.45697546005249,
+     "z_star_mean": -11.858657836914062,
+     "z_star_at_bounds": 0.5819
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 6.411627292633057,
+     "z_star_mean": -12.197526931762695,
+     "z_star_at_bounds": 0.5924
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.430511474609375e-06,
+      "b1": 5.960464477539062e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 1.1920928955078125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.5497207641601562e-06,
+      "b1": 1.1026859283447266e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.337860107421875e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.4603137969970703e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 1.9073486328125e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    4.0,
+    3.8,
+    4.9
+   ]
+  },
+  "epiflow_lam1.0": {
+   "method": "epiflow",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 42,
+    "rate": 0.0546875,
+    "wilson95": [
+     0.040711009038875146,
+     0.07309663613298835
+    ],
+    "per_seed": [
+     0.0234375,
+     0.09375,
+     0.046875
+    ],
+    "t95_over_seeds": [
+     0.0546875,
+     -0.03424803984992404,
+     0.14362303984992403
+    ]
+   },
+   "crash": {
+    "k": 726,
+    "rate": 0.9453125,
+    "wilson95": [
+     0.9269033638670117,
+     0.9592889909611249
+    ],
+    "per_seed": [
+     0.9765625,
+     0.90625,
+     0.953125
+    ],
+    "t95_over_seeds": [
+     0.9453125,
+     0.8563769601500759,
+     1.034248039849924
+    ]
+   },
+   "contact": {
+    "k": 694,
+    "rate": 0.9036458333333334,
+    "wilson95": [
+     0.8807231605799416,
+     0.9225506113402991
+    ]
+   },
+   "gates_mean": 0.7981770833333334,
+   "outcomes": {
+    "contact": 694,
+    "finish": 42,
+    "missed_gate": 29,
+    "out_of_bounds": 3
+   },
+   "nominal_success": [
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    9721.4,
+    9760.2,
+    8608.0
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 6.776615619659424,
+     "z_star_mean": -13.554159164428711,
+     "z_star_at_bounds": 0.6537
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 6.7836103439331055,
+     "z_star_mean": -14.327253341674805,
+     "z_star_at_bounds": 0.6746
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 6.69551420211792,
+     "z_star_mean": -13.009435653686523,
+     "z_star_at_bounds": 0.62585
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.9669532775878906e-06,
+      "b1": 4.76837158203125e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 4.76837158203125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.5497207641601562e-06,
+      "b1": 7.748603820800781e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 1.9073486328125e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.8477439880371094e-06,
+      "b1": 3.5762786865234375e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 2.86102294921875e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    3.6,
+    4.2,
+    3.9
+   ]
+  },
+  "epiflow+qs_filter": {
+   "method": "epiflow_qs_filter",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "episodes": 1280,
+   "success": {
+    "k": 35,
+    "rate": 0.02734375,
+    "wilson95": [
+     0.019725857661476914,
+     0.03779016845723046
+    ],
+    "per_seed": [
+     0.02734375,
+     0.0546875,
+     0.02734375,
+     0.0234375,
+     0.00390625
+    ],
+    "t95_over_seeds": [
+     0.02734375,
+     0.004854065978645371,
+     0.04983343402135463
+    ]
+   },
+   "crash": {
+    "k": 1244,
+    "rate": 0.971875,
+    "wilson95": [
+     0.961309868333642,
+     0.9796162807974337
+    ],
+    "per_seed": [
+     0.97265625,
+     0.9453125,
+     0.96875,
+     0.9765625,
+     0.99609375
+    ],
+    "t95_over_seeds": [
+     0.971875,
+     0.9492809549354424,
+     0.9944690450645577
+    ]
+   },
+   "contact": {
+    "k": 1209,
+    "rate": 0.94453125,
+    "wilson95": [
+     0.9306100997083362,
+     0.9557921831651439
+    ]
+   },
+   "gates_mean": 0.584375,
+   "outcomes": {
+    "contact": 1209,
+    "finish": 35,
+    "missed_gate": 30,
+    "out_of_bounds": 5,
+    "timeout": 1
+   },
+   "nominal_success": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    9704.0,
+    9737.9,
+    8505.1,
+    7185.9,
+    9741.1
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 6.606598377227783,
+     "z_star_mean": -12.91657543182373,
+     "z_star_at_bounds": 0.62745
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 6.588277339935303,
+     "z_star_mean": -12.687224388122559,
+     "z_star_at_bounds": 0.6134
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 6.502748489379883,
+     "z_star_mean": -12.650899887084961,
+     "z_star_at_bounds": 0.61945
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9511400651465798,
+     "v_s_negative_on_safe_labels": 0.4565073884121261,
+     "v_hat_spread_over_z": 6.597264766693115,
+     "z_star_mean": -12.573342323303223,
+     "z_star_at_bounds": 0.6129
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9511400651465798,
+     "v_s_negative_on_safe_labels": 0.4551871223277307,
+     "v_hat_spread_over_z": 6.568476676940918,
+     "z_star_mean": -13.010299682617188,
+     "z_star_at_bounds": 0.6367
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.9073486328125e-06,
+      "b1": 6.556510925292969e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 0.0
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.086162567138672e-06,
+      "b1": 5.364418029785156e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 1.9073486328125e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.3262033462524414e-06,
+      "b1": 7.748603820800781e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 2.86102294921875e-06,
+      "b1": 0.0
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.1457672119140625e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 1.1920928955078125e-07
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 1.9073486328125e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.9669532775878906e-06,
+      "b1": 8.940696716308594e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 3.2782554626464844e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 2.86102294921875e-06,
+      "b1": 2.86102294921875e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    20.5,
+    12.6,
+    21.5,
+    12.6,
+    14.8
+   ]
+  },
+  "epiflow_paper+qs_filter": {
+   "method": "epiflow_qs_filter",
+   "safety_target": "paper",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "episodes": 1280,
+   "success": {
+    "k": 66,
+    "rate": 0.0515625,
+    "wilson95": [
+     0.04073349427042012,
+     0.06507509910501465
+    ],
+    "per_seed": [
+     0.07421875,
+     0.04296875,
+     0.03125,
+     0.046875,
+     0.0625
+    ],
+    "t95_over_seeds": [
+     0.0515625,
+     0.030588323081800012,
+     0.07253667691819998
+    ]
+   },
+   "crash": {
+    "k": 1213,
+    "rate": 0.94765625,
+    "wilson95": [
+     0.9340604907301042,
+     0.9585730911442438
+    ],
+    "per_seed": [
+     0.921875,
+     0.95703125,
+     0.96875,
+     0.953125,
+     0.9375
+    ],
+    "t95_over_seeds": [
+     0.94765625,
+     0.9250102047629458,
+     0.9703022952370541
+    ]
+   },
+   "contact": {
+    "k": 1184,
+    "rate": 0.925,
+    "wilson95": [
+     0.9092646454709983,
+     0.9381920186470567
+    ]
+   },
+   "gates_mean": 0.80078125,
+   "outcomes": {
+    "contact": 1184,
+    "finish": 66,
+    "missed_gate": 24,
+    "out_of_bounds": 5,
+    "timeout": 1
+   },
+   "nominal_success": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    9781.0,
+    8616.7,
+    7198.3,
+    9797.3,
+    9756.6
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9674267100977199,
+     "v_s_negative_on_safe_labels": 0.6788198852384096,
+     "v_hat_spread_over_z": 6.555238246917725,
+     "z_star_mean": -17.116003036499023,
+     "z_star_at_bounds": 0.8326
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9771986970684039,
+     "v_s_negative_on_safe_labels": 0.6817143147311228,
+     "v_hat_spread_over_z": 6.551784515380859,
+     "z_star_mean": -17.26746940612793,
+     "z_star_at_bounds": 0.8319
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.685776671913878,
+     "v_hat_spread_over_z": 6.4198760986328125,
+     "z_star_mean": -16.731172561645508,
+     "z_star_at_bounds": 0.81495
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.6778550754075052,
+     "v_hat_spread_over_z": 6.535348892211914,
+     "z_star_mean": -17.10541534423828,
+     "z_star_at_bounds": 0.8304
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9674267100977199,
+     "v_s_negative_on_safe_labels": 0.6828822424211649,
+     "v_hat_spread_over_z": 6.501418113708496,
+     "z_star_mean": -16.88141632080078,
+     "z_star_at_bounds": 0.8206
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 2.562999725341797e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.086162567138672e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 1.6689300537109375e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.7434358596801758e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 3.2782554626464844e-07,
+      "b1": 4.470348358154297e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 6.67572021484375e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.5795230865478516e-06,
+      "b1": 1.5795230865478516e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 0.0
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.9073486328125e-06,
+      "b1": 2.682209014892578e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.086162567138672e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.6316771507263184e-06,
+      "b1": 1.3709068298339844e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 2.682209014892578e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 8.58306884765625e-06,
+      "b1": 1.9073486328125e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    19.2,
+    16.7,
+    18.8,
+    14.1,
+    13.6
+   ]
+  },
+  "epiflow_tau0.7+qs_filter": {
+   "method": "epiflow_qs_filter",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 87,
+    "rate": 0.11328125,
+    "wilson95": [
+     0.09276407712921574,
+     0.1376478252568763
+    ],
+    "per_seed": [
+     0.16796875,
+     0.04296875,
+     0.12890625
+    ],
+    "t95_over_seeds": [
+     0.11328125,
+     -0.04557455862959728,
+     0.27213705862959725
+    ]
+   },
+   "crash": {
+    "k": 677,
+    "rate": 0.8815104166666666,
+    "wilson95": [
+     0.856732551718901,
+     0.9024907230315201
+    ],
+    "per_seed": [
+     0.83203125,
+     0.94140625,
+     0.87109375
+    ],
+    "t95_over_seeds": [
+     0.8815104166666666,
+     0.743823224174708,
+     1.0191976091586252
+    ]
+   },
+   "contact": {
+    "k": 388,
+    "rate": 0.5052083333333334,
+    "wilson95": [
+     0.46991036955218357,
+     0.5404544533113034
+    ]
+   },
+   "gates_mean": 0.7005208333333334,
+   "outcomes": {
+    "contact": 388,
+    "finish": 87,
+    "missed_gate": 33,
+    "out_of_bounds": 256,
+    "timeout": 4
+   },
+   "nominal_success": [
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    9801.5,
+    9729.8,
+    8483.9
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.993485342019544,
+     "v_s_negative_on_safe_labels": 0.7864723505814248,
+     "v_hat_spread_over_z": 9.695476531982422,
+     "z_star_mean": -19.495468139648438,
+     "z_star_at_bounds": 0.9261
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.993485342019544,
+     "v_s_negative_on_safe_labels": 0.7765195754836745,
+     "v_hat_spread_over_z": 9.805739402770996,
+     "z_star_mean": -19.473112106323242,
+     "z_star_at_bounds": 0.92505
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.990228013029316,
+     "v_s_negative_on_safe_labels": 0.7838318184126339,
+     "v_hat_spread_over_z": 9.64210033416748,
+     "z_star_mean": -19.438190460205078,
+     "z_star_at_bounds": 0.9225
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 2.2649765014648438e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.682209014892578e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 4.76837158203125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.2649765014648438e-06,
+      "b1": 8.344650268554688e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.428889274597168e-06,
+      "b1": 8.344650268554688e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 7.62939453125e-06,
+      "b1": 4.76837158203125e-07
+     }
+    }
+   ],
+   "eval_wall_s": [
+    19.8,
+    24.6,
+    19.8
+   ]
+  },
+  "epiflow_tau0.8+qs_filter": {
+   "method": "epiflow_qs_filter",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 30,
+    "rate": 0.0390625,
+    "wilson95": [
+     0.027497194512365583,
+     0.05521598206903698
+    ],
+    "per_seed": [
+     0.05859375,
+     0.00390625,
+     0.0546875
+    ],
+    "t95_over_seeds": [
+     0.0390625,
+     -0.03672553030509966,
+     0.11485053030509966
+    ]
+   },
+   "crash": {
+    "k": 716,
+    "rate": 0.9322916666666666,
+    "wilson95": [
+     0.9122852594244111,
+     0.947995038245008
+    ],
+    "per_seed": [
+     0.875,
+     0.984375,
+     0.9375
+    ],
+    "t95_over_seeds": [
+     0.9322916666666666,
+     0.7959790895551803,
+     1.0686042437781529
+    ]
+   },
+   "contact": {
+    "k": 496,
+    "rate": 0.6458333333333334,
+    "wilson95": [
+     0.6113594784218814,
+     0.6788555617557541
+    ]
+   },
+   "gates_mean": 0.4856770833333333,
+   "outcomes": {
+    "contact": 496,
+    "finish": 30,
+    "missed_gate": 58,
+    "out_of_bounds": 162,
+    "timeout": 22
+   },
+   "nominal_success": [
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    7189.9,
+    9727.3,
+    9751.3
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9837133550488599,
+     "v_s_negative_on_safe_labels": 0.6500787081704159,
+     "v_hat_spread_over_z": 8.634273529052734,
+     "z_star_mean": -18.39873695373535,
+     "z_star_at_bounds": 0.8625
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.990228013029316,
+     "v_s_negative_on_safe_labels": 0.648707662621236,
+     "v_hat_spread_over_z": 8.61454963684082,
+     "z_star_mean": -18.385427474975586,
+     "z_star_at_bounds": 0.8457
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9837133550488599,
+     "v_s_negative_on_safe_labels": 0.6492662367338649,
+     "v_hat_spread_over_z": 8.557707786560059,
+     "z_star_mean": -18.18703269958496,
+     "z_star_at_bounds": 0.84375
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.6242265701293945e-06,
+      "b1": 1.5497207641601562e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 3.5762786865234375e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 7.62939453125e-06,
+      "b1": 4.76837158203125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.9669532775878906e-06,
+      "b1": 5.662441253662109e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 0.0
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 2.86102294921875e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.6093254089355469e-06,
+      "b1": 4.6193599700927734e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 0.0
+     }
+    }
+   ],
+   "eval_wall_s": [
+    28.1,
+    25.1,
+    21.4
+   ]
+  },
+  "epiflow_lam0+qs_filter": {
+   "method": "epiflow_qs_filter",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 3,
+    "rate": 0.00390625,
+    "wilson95": [
+     0.0013293477925012441,
+     0.011421274460364228
+    ],
+    "per_seed": [
+     0.00390625,
+     0.0078125,
+     0.0
+    ],
+    "t95_over_seeds": [
+     0.00390625,
+     -0.005797412936524728,
+     0.013609912936524728
+    ]
+   },
+   "crash": {
+    "k": 765,
+    "rate": 0.99609375,
+    "wilson95": [
+     0.9885787255396359,
+     0.9986706522074988
+    ],
+    "per_seed": [
+     0.99609375,
+     0.9921875,
+     1.0
+    ],
+    "t95_over_seeds": [
+     0.99609375,
+     0.9863900870634753,
+     1.0057974129365248
+    ]
+   },
+   "contact": {
+    "k": 725,
+    "rate": 0.9440104166666666,
+    "wilson95": [
+     0.9254316478289406,
+     0.9581695012833242
+    ]
+   },
+   "gates_mean": 0.4348958333333333,
+   "outcomes": {
+    "contact": 725,
+    "finish": 3,
+    "missed_gate": 36,
+    "out_of_bounds": 4
+   },
+   "nominal_success": [
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    8602.4,
+    7255.1,
+    9799.8
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 5.938981056213379,
+     "z_star_mean": -3.9598422050476074,
+     "z_star_at_bounds": 0.267
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 5.919386386871338,
+     "z_star_mean": -4.189396381378174,
+     "z_star_at_bounds": 0.28315
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 5.841223239898682,
+     "z_star_mean": -4.054703235626221,
+     "z_star_at_bounds": 0.27575
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.8477439880371094e-06,
+      "b1": 1.6689300537109375e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 3.516674041748047e-06,
+      "b1": 9.5367431640625e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.3245811462402344e-06,
+      "b1": 9.5367431640625e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 0.0
+     }
+    }
+   ],
+   "eval_wall_s": [
+    12.9,
+    13.2,
+    11.3
+   ]
+  },
+  "epiflow_lam0.1+qs_filter": {
+   "method": "epiflow_qs_filter",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 32,
+    "rate": 0.041666666666666664,
+    "wilson95": [
+     0.029667103519192994,
+     0.058228484493953056
+    ],
+    "per_seed": [
+     0.02734375,
+     0.05859375,
+     0.0390625
+    ],
+    "t95_over_seeds": [
+     0.041666666666666664,
+     0.0024497798069710447,
+     0.08088355352636228
+    ]
+   },
+   "crash": {
+    "k": 736,
+    "rate": 0.9583333333333334,
+    "wilson95": [
+     0.9417715155060471,
+     0.9703328964808071
+    ],
+    "per_seed": [
+     0.97265625,
+     0.94140625,
+     0.9609375
+    ],
+    "t95_over_seeds": [
+     0.9583333333333334,
+     0.9191164464736378,
+     0.997550220193029
+    ]
+   },
+   "contact": {
+    "k": 698,
+    "rate": 0.9088541666666666,
+    "wilson95": [
+     0.8864127497256618,
+     0.9272258450580659
+    ]
+   },
+   "gates_mean": 0.7473958333333334,
+   "outcomes": {
+    "contact": 698,
+    "finish": 32,
+    "missed_gate": 32,
+    "out_of_bounds": 6
+   },
+   "nominal_success": [
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    9758.3,
+    8620.3,
+    7255.3
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 6.431314468383789,
+     "z_star_mean": -11.877508163452148,
+     "z_star_at_bounds": 0.59555
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 6.45697546005249,
+     "z_star_mean": -11.858657836914062,
+     "z_star_at_bounds": 0.5819
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 6.411627292633057,
+     "z_star_mean": -12.197526931762695,
+     "z_star_at_bounds": 0.5924
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.430511474609375e-06,
+      "b1": 5.960464477539062e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 1.1920928955078125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.5497207641601562e-06,
+      "b1": 1.1026859283447266e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.337860107421875e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.4603137969970703e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 1.9073486328125e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    12.4,
+    17.2,
+    13.6
+   ]
+  },
+  "epiflow_lam1.0+qs_filter": {
+   "method": "epiflow_qs_filter",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 37,
+    "rate": 0.048177083333333336,
+    "wilson95": [
+     0.03515221773135291,
+     0.06569939886115186
+    ],
+    "per_seed": [
+     0.02734375,
+     0.08984375,
+     0.02734375
+    ],
+    "t95_over_seeds": [
+     0.048177083333333336,
+     -0.0414615152031138,
+     0.13781568186978047
+    ]
+   },
+   "crash": {
+    "k": 731,
+    "rate": 0.9518229166666666,
+    "wilson95": [
+     0.934300601138848,
+     0.9648477822686471
+    ],
+    "per_seed": [
+     0.97265625,
+     0.91015625,
+     0.97265625
+    ],
+    "t95_over_seeds": [
+     0.9518229166666666,
+     0.8621843181302196,
+     1.0414615152031137
+    ]
+   },
+   "contact": {
+    "k": 690,
+    "rate": 0.8984375,
+    "wilson95": [
+     0.8750518589175732,
+     0.9178570901391806
+    ]
+   },
+   "gates_mean": 0.8033854166666666,
+   "outcomes": {
+    "contact": 690,
+    "finish": 37,
+    "missed_gate": 35,
+    "out_of_bounds": 6
+   },
+   "nominal_success": [
+    false,
+    false,
+    false
+   ],
+   "train_s": [
+    9721.4,
+    9760.2,
+    8608.0
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 6.776615619659424,
+     "z_star_mean": -13.554159164428711,
+     "z_star_at_bounds": 0.6537
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 6.7836103439331055,
+     "z_star_mean": -14.327253341674805,
+     "z_star_at_bounds": 0.6746
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 6.69551420211792,
+     "z_star_mean": -13.009435653686523,
+     "z_star_at_bounds": 0.62585
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.9669532775878906e-06,
+      "b1": 4.76837158203125e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 4.76837158203125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.5497207641601562e-06,
+      "b1": 7.748603820800781e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 1.9073486328125e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.8477439880371094e-06,
+      "b1": 3.5762786865234375e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 2.86102294921875e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    13.9,
+    15.5,
+    12.8
+   ]
+  },
+  "epiflow+teacher": {
+   "method": "epiflow_teacher",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "episodes": 1280,
+   "success": {
+    "k": 55,
+    "rate": 0.04296875,
+    "wilson95": [
+     0.03315972312399727,
+     0.055512797999050345
+    ],
+    "per_seed": [
+     0.04296875,
+     0.05078125,
+     0.04296875,
+     0.0390625,
+     0.0390625
+    ],
+    "t95_over_seeds": [
+     0.04296875,
+     0.03702843119612642,
+     0.04890906880387358
+    ]
+   },
+   "crash": {
+    "k": 1225,
+    "rate": 0.95703125,
+    "wilson95": [
+     0.9444872020009496,
+     0.9668402768760027
+    ],
+    "per_seed": [
+     0.95703125,
+     0.94921875,
+     0.95703125,
+     0.9609375,
+     0.9609375
+    ],
+    "t95_over_seeds": [
+     0.95703125,
+     0.9510909311961264,
+     0.9629715688038736
+    ]
+   },
+   "contact": {
+    "k": 1204,
+    "rate": 0.940625,
+    "wilson95": [
+     0.9263123811679104,
+     0.9523007779544848
+    ]
+   },
+   "gates_mean": 0.75234375,
+   "outcomes": {
+    "contact": 1204,
+    "finish": 55,
+    "missed_gate": 21
+   },
+   "nominal_success": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "train_s": [
+    9704.0,
+    9737.9,
+    8505.1,
+    7185.9,
+    9741.1
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 6.606598377227783,
+     "z_star_mean": -12.91657543182373,
+     "z_star_at_bounds": 0.62745
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 6.588277339935303,
+     "z_star_mean": -12.687224388122559,
+     "z_star_at_bounds": 0.6134
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 6.502748489379883,
+     "z_star_mean": -12.650899887084961,
+     "z_star_at_bounds": 0.61945
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9511400651465798,
+     "v_s_negative_on_safe_labels": 0.4565073884121261,
+     "v_hat_spread_over_z": 6.597264766693115,
+     "z_star_mean": -12.573342323303223,
+     "z_star_at_bounds": 0.6129
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9511400651465798,
+     "v_s_negative_on_safe_labels": 0.4551871223277307,
+     "v_hat_spread_over_z": 6.568476676940918,
+     "z_star_mean": -13.010299682617188,
+     "z_star_at_bounds": 0.6367
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.9073486328125e-06,
+      "b1": 6.556510925292969e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 0.0
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.086162567138672e-06,
+      "b1": 5.364418029785156e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 1.9073486328125e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.3262033462524414e-06,
+      "b1": 7.748603820800781e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 2.86102294921875e-06,
+      "b1": 0.0
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.1457672119140625e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 1.1920928955078125e-07
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 1.9073486328125e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.9669532775878906e-06,
+      "b1": 8.940696716308594e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 3.2782554626464844e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 2.86102294921875e-06,
+      "b1": 2.86102294921875e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    11.0,
+    9.8,
+    11.2,
+    9.7,
+    9.8
+   ]
+  },
+  "epiflow_paper+teacher": {
+   "method": "epiflow_teacher",
+   "safety_target": "paper",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "episodes": 1280,
+   "success": {
+    "k": 55,
+    "rate": 0.04296875,
+    "wilson95": [
+     0.03315972312399727,
+     0.055512797999050345
+    ],
+    "per_seed": [
+     0.04296875,
+     0.05078125,
+     0.04296875,
+     0.0390625,
+     0.0390625
+    ],
+    "t95_over_seeds": [
+     0.04296875,
+     0.03702843119612642,
+     0.04890906880387358
+    ]
+   },
+   "crash": {
+    "k": 1225,
+    "rate": 0.95703125,
+    "wilson95": [
+     0.9444872020009496,
+     0.9668402768760027
+    ],
+    "per_seed": [
+     0.95703125,
+     0.94921875,
+     0.95703125,
+     0.9609375,
+     0.9609375
+    ],
+    "t95_over_seeds": [
+     0.95703125,
+     0.9510909311961264,
+     0.9629715688038736
+    ]
+   },
+   "contact": {
+    "k": 1204,
+    "rate": 0.940625,
+    "wilson95": [
+     0.9263123811679104,
+     0.9523007779544848
+    ]
+   },
+   "gates_mean": 0.75234375,
+   "outcomes": {
+    "contact": 1204,
+    "finish": 55,
+    "missed_gate": 21
+   },
+   "nominal_success": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "train_s": [
+    9781.0,
+    8616.7,
+    7198.3,
+    9797.3,
+    9756.6
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9674267100977199,
+     "v_s_negative_on_safe_labels": 0.6788198852384096,
+     "v_hat_spread_over_z": 6.555238246917725,
+     "z_star_mean": -17.116003036499023,
+     "z_star_at_bounds": 0.8326
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9771986970684039,
+     "v_s_negative_on_safe_labels": 0.6817143147311228,
+     "v_hat_spread_over_z": 6.551784515380859,
+     "z_star_mean": -17.26746940612793,
+     "z_star_at_bounds": 0.8319
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.685776671913878,
+     "v_hat_spread_over_z": 6.4198760986328125,
+     "z_star_mean": -16.731172561645508,
+     "z_star_at_bounds": 0.81495
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.6778550754075052,
+     "v_hat_spread_over_z": 6.535348892211914,
+     "z_star_mean": -17.10541534423828,
+     "z_star_at_bounds": 0.8304
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9674267100977199,
+     "v_s_negative_on_safe_labels": 0.6828822424211649,
+     "v_hat_spread_over_z": 6.501418113708496,
+     "z_star_mean": -16.88141632080078,
+     "z_star_at_bounds": 0.8206
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 2.562999725341797e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.086162567138672e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 1.6689300537109375e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.7434358596801758e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 3.2782554626464844e-07,
+      "b1": 4.470348358154297e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 6.67572021484375e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.5795230865478516e-06,
+      "b1": 1.5795230865478516e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 0.0
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.9073486328125e-06,
+      "b1": 2.682209014892578e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.086162567138672e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.6316771507263184e-06,
+      "b1": 1.3709068298339844e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 2.682209014892578e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 8.58306884765625e-06,
+      "b1": 1.9073486328125e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    9.8,
+    9.9,
+    9.7,
+    9.4,
+    9.6
+   ]
+  },
+  "epiflow_tau0.7+teacher": {
+   "method": "epiflow_teacher",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 35,
+    "rate": 0.045572916666666664,
+    "wilson95": [
+     0.032948529683215155,
+     0.06272067547754613
+    ],
+    "per_seed": [
+     0.04296875,
+     0.05078125,
+     0.04296875
+    ],
+    "t95_over_seeds": [
+     0.045572916666666664,
+     0.034368091849610774,
+     0.056777741483722555
+    ]
+   },
+   "crash": {
+    "k": 733,
+    "rate": 0.9544270833333334,
+    "wilson95": [
+     0.937279324522454,
+     0.967051470316785
+    ],
+    "per_seed": [
+     0.95703125,
+     0.94921875,
+     0.95703125
+    ],
+    "t95_over_seeds": [
+     0.9544270833333334,
+     0.9432222585162775,
+     0.9656319081503892
+    ]
+   },
+   "contact": {
+    "k": 718,
+    "rate": 0.9348958333333334,
+    "wilson95": [
+     0.9151924423620712,
+     0.9502702667390914
+    ]
+   },
+   "gates_mean": 0.7552083333333334,
+   "outcomes": {
+    "contact": 718,
+    "finish": 35,
+    "missed_gate": 15
+   },
+   "nominal_success": [
+    true,
+    true,
+    true
+   ],
+   "train_s": [
+    9801.5,
+    9729.8,
+    8483.9
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.993485342019544,
+     "v_s_negative_on_safe_labels": 0.7864723505814248,
+     "v_hat_spread_over_z": 9.695476531982422,
+     "z_star_mean": -19.495468139648438,
+     "z_star_at_bounds": 0.9261
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.993485342019544,
+     "v_s_negative_on_safe_labels": 0.7765195754836745,
+     "v_hat_spread_over_z": 9.805739402770996,
+     "z_star_mean": -19.473112106323242,
+     "z_star_at_bounds": 0.92505
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.990228013029316,
+     "v_s_negative_on_safe_labels": 0.7838318184126339,
+     "v_hat_spread_over_z": 9.64210033416748,
+     "z_star_mean": -19.438190460205078,
+     "z_star_at_bounds": 0.9225
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 2.2649765014648438e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.682209014892578e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 4.76837158203125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.2649765014648438e-06,
+      "b1": 8.344650268554688e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.428889274597168e-06,
+      "b1": 8.344650268554688e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 7.62939453125e-06,
+      "b1": 4.76837158203125e-07
+     }
+    }
+   ],
+   "eval_wall_s": [
+    10.7,
+    10.2,
+    11.7
+   ]
+  },
+  "epiflow_tau0.8+teacher": {
+   "method": "epiflow_teacher",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 35,
+    "rate": 0.045572916666666664,
+    "wilson95": [
+     0.032948529683215155,
+     0.06272067547754613
+    ],
+    "per_seed": [
+     0.04296875,
+     0.05078125,
+     0.04296875
+    ],
+    "t95_over_seeds": [
+     0.045572916666666664,
+     0.034368091849610774,
+     0.056777741483722555
+    ]
+   },
+   "crash": {
+    "k": 733,
+    "rate": 0.9544270833333334,
+    "wilson95": [
+     0.937279324522454,
+     0.967051470316785
+    ],
+    "per_seed": [
+     0.95703125,
+     0.94921875,
+     0.95703125
+    ],
+    "t95_over_seeds": [
+     0.9544270833333334,
+     0.9432222585162775,
+     0.9656319081503892
+    ]
+   },
+   "contact": {
+    "k": 718,
+    "rate": 0.9348958333333334,
+    "wilson95": [
+     0.9151924423620712,
+     0.9502702667390914
+    ]
+   },
+   "gates_mean": 0.7552083333333334,
+   "outcomes": {
+    "contact": 718,
+    "finish": 35,
+    "missed_gate": 15
+   },
+   "nominal_success": [
+    true,
+    true,
+    true
+   ],
+   "train_s": [
+    7189.9,
+    9727.3,
+    9751.3
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9837133550488599,
+     "v_s_negative_on_safe_labels": 0.6500787081704159,
+     "v_hat_spread_over_z": 8.634273529052734,
+     "z_star_mean": -18.39873695373535,
+     "z_star_at_bounds": 0.8625
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.990228013029316,
+     "v_s_negative_on_safe_labels": 0.648707662621236,
+     "v_hat_spread_over_z": 8.61454963684082,
+     "z_star_mean": -18.385427474975586,
+     "z_star_at_bounds": 0.8457
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9837133550488599,
+     "v_s_negative_on_safe_labels": 0.6492662367338649,
+     "v_hat_spread_over_z": 8.557707786560059,
+     "z_star_mean": -18.18703269958496,
+     "z_star_at_bounds": 0.84375
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.6242265701293945e-06,
+      "b1": 1.5497207641601562e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 3.5762786865234375e-07,
+      "b1": 8.940696716308594e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 7.62939453125e-06,
+      "b1": 4.76837158203125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.9669532775878906e-06,
+      "b1": 5.662441253662109e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 0.0
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 2.86102294921875e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.6093254089355469e-06,
+      "b1": 4.6193599700927734e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 0.0
+     }
+    }
+   ],
+   "eval_wall_s": [
+    10.0,
+    10.0,
+    9.7
+   ]
+  },
+  "epiflow_lam0+teacher": {
+   "method": "epiflow_teacher",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 35,
+    "rate": 0.045572916666666664,
+    "wilson95": [
+     0.032948529683215155,
+     0.06272067547754613
+    ],
+    "per_seed": [
+     0.04296875,
+     0.05078125,
+     0.04296875
+    ],
+    "t95_over_seeds": [
+     0.045572916666666664,
+     0.034368091849610774,
+     0.056777741483722555
+    ]
+   },
+   "crash": {
+    "k": 733,
+    "rate": 0.9544270833333334,
+    "wilson95": [
+     0.937279324522454,
+     0.967051470316785
+    ],
+    "per_seed": [
+     0.95703125,
+     0.94921875,
+     0.95703125
+    ],
+    "t95_over_seeds": [
+     0.9544270833333334,
+     0.9432222585162775,
+     0.9656319081503892
+    ]
+   },
+   "contact": {
+    "k": 718,
+    "rate": 0.9348958333333334,
+    "wilson95": [
+     0.9151924423620712,
+     0.9502702667390914
+    ]
+   },
+   "gates_mean": 0.7552083333333334,
+   "outcomes": {
+    "contact": 718,
+    "finish": 35,
+    "missed_gate": 15
+   },
+   "nominal_success": [
+    true,
+    true,
+    true
+   ],
+   "train_s": [
+    8602.4,
+    7255.1,
+    9799.8
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 5.938981056213379,
+     "z_star_mean": -3.9598422050476074,
+     "z_star_at_bounds": 0.267
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 5.919386386871338,
+     "z_star_mean": -4.189396381378174,
+     "z_star_at_bounds": 0.28315
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 5.841223239898682,
+     "z_star_mean": -4.054703235626221,
+     "z_star_at_bounds": 0.27575
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.8477439880371094e-06,
+      "b1": 1.6689300537109375e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 3.516674041748047e-06,
+      "b1": 9.5367431640625e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 2.3245811462402344e-06,
+      "b1": 9.5367431640625e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 0.0
+     }
+    }
+   ],
+   "eval_wall_s": [
+    9.8,
+    10.0,
+    9.7
+   ]
+  },
+  "epiflow_lam0.1+teacher": {
+   "method": "epiflow_teacher",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 35,
+    "rate": 0.045572916666666664,
+    "wilson95": [
+     0.032948529683215155,
+     0.06272067547754613
+    ],
+    "per_seed": [
+     0.04296875,
+     0.05078125,
+     0.04296875
+    ],
+    "t95_over_seeds": [
+     0.045572916666666664,
+     0.034368091849610774,
+     0.056777741483722555
+    ]
+   },
+   "crash": {
+    "k": 733,
+    "rate": 0.9544270833333334,
+    "wilson95": [
+     0.937279324522454,
+     0.967051470316785
+    ],
+    "per_seed": [
+     0.95703125,
+     0.94921875,
+     0.95703125
+    ],
+    "t95_over_seeds": [
+     0.9544270833333334,
+     0.9432222585162775,
+     0.9656319081503892
+    ]
+   },
+   "contact": {
+    "k": 718,
+    "rate": 0.9348958333333334,
+    "wilson95": [
+     0.9151924423620712,
+     0.9502702667390914
+    ]
+   },
+   "gates_mean": 0.7552083333333334,
+   "outcomes": {
+    "contact": 718,
+    "finish": 35,
+    "missed_gate": 15
+   },
+   "nominal_success": [
+    true,
+    true,
+    true
+   ],
+   "train_s": [
+    9758.3,
+    8620.3,
+    7255.3
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 6.431314468383789,
+     "z_star_mean": -11.877508163452148,
+     "z_star_at_bounds": 0.59555
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 6.45697546005249,
+     "z_star_mean": -11.858657836914062,
+     "z_star_at_bounds": 0.5819
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 6.411627292633057,
+     "z_star_mean": -12.197526931762695,
+     "z_star_at_bounds": 0.5924
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.430511474609375e-06,
+      "b1": 5.960464477539062e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 1.1920928955078125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.5497207641601562e-06,
+      "b1": 1.1026859283447266e-06
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.337860107421875e-06,
+      "b1": 9.5367431640625e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.4603137969970703e-06,
+      "b1": 2.980232238769531e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 1.9073486328125e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    9.8,
+    10.0,
+    9.6
+   ]
+  },
+  "epiflow_lam1.0+teacher": {
+   "method": "epiflow_teacher",
+   "safety_target": "discounted_hj",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "episodes": 768,
+   "success": {
+    "k": 35,
+    "rate": 0.045572916666666664,
+    "wilson95": [
+     0.032948529683215155,
+     0.06272067547754613
+    ],
+    "per_seed": [
+     0.04296875,
+     0.05078125,
+     0.04296875
+    ],
+    "t95_over_seeds": [
+     0.045572916666666664,
+     0.034368091849610774,
+     0.056777741483722555
+    ]
+   },
+   "crash": {
+    "k": 733,
+    "rate": 0.9544270833333334,
+    "wilson95": [
+     0.937279324522454,
+     0.967051470316785
+    ],
+    "per_seed": [
+     0.95703125,
+     0.94921875,
+     0.95703125
+    ],
+    "t95_over_seeds": [
+     0.9544270833333334,
+     0.9432222585162775,
+     0.9656319081503892
+    ]
+   },
+   "contact": {
+    "k": 718,
+    "rate": 0.9348958333333334,
+    "wilson95": [
+     0.9151924423620712,
+     0.9502702667390914
+    ]
+   },
+   "gates_mean": 0.7552083333333334,
+   "outcomes": {
+    "contact": 718,
+    "finish": 35,
+    "missed_gate": 15
+   },
+   "nominal_success": [
+    true,
+    true,
+    true
+   ],
+   "train_s": [
+    9721.4,
+    9760.2,
+    8608.0
+   ],
+   "device": "NVIDIA H200 NVL",
+   "diagnostics": [
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9543973941368078,
+     "v_s_negative_on_safe_labels": 0.4559488142994973,
+     "v_hat_spread_over_z": 6.776615619659424,
+     "z_star_mean": -13.554159164428711,
+     "z_star_at_bounds": 0.6537
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9609120521172638,
+     "v_s_negative_on_safe_labels": 0.4564566089473417,
+     "v_hat_spread_over_z": 6.7836103439331055,
+     "z_star_mean": -14.327253341674805,
+     "z_star_at_bounds": 0.6746
+    },
+    {
+     "samples": 20000,
+     "unsafe_labels": 307,
+     "v_s_negative_on_unsafe_labels": 0.9576547231270358,
+     "v_s_negative_on_safe_labels": 0.4555933580460062,
+     "v_hat_spread_over_z": 6.69551420211792,
+     "z_star_mean": -13.009435653686523,
+     "z_star_at_bounds": 0.62585
+    }
+   ],
+   "onnx_parity": [
+    {
+     "policy": {
+      "dyn_batch64": 1.9669532775878906e-06,
+      "b1": 4.76837158203125e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.384185791015625e-07,
+      "b1": 7.450580596923828e-09
+     },
+     "epigraph_value": {
+      "dyn_batch64": 3.814697265625e-06,
+      "b1": 4.76837158203125e-07
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.5497207641601562e-06,
+      "b1": 7.748603820800781e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 4.172325134277344e-07,
+      "b1": 5.960464477539063e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 1.9073486328125e-06
+     }
+    },
+    {
+     "policy": {
+      "dyn_batch64": 1.8477439880371094e-06,
+      "b1": 3.5762786865234375e-07
+     },
+     "safety_value": {
+      "dyn_batch64": 2.980232238769531e-07,
+      "b1": 2.9802322387695312e-08
+     },
+     "epigraph_value": {
+      "dyn_batch64": 4.76837158203125e-06,
+      "b1": 2.86102294921875e-06
+     }
+    }
+   ],
+   "eval_wall_s": [
+    9.8,
+    9.7,
+    9.7
+   ]
+  }
+ }
+}

@@ -1,0 +1,36 @@
+# Pure-Python dependencies of the AnySplat inference and evaluation code (third_party/AnySplat at 5f5e208).
+# The install script adds torch 2.2.0, torchvision 0.17.0, xformers 0.0.24, torch_scatter 2.1.2, gsplat 1.4.0
+# and numpy 1.25.0. The resolved versions are in pins.txt.
+tqdm
+lightning
+hydra-core
+omegaconf
+jaxtyping
+beartype
+einops
+colorama
+scikit-image
+scipy
+colorspacious
+matplotlib
+moviepy==1.0.3
+imageio
+imageio-ffmpeg
+timm
+dacite
+lpips
+e3nn
+plyfile
+tabulate
+svg.py
+scikit-video
+opencv-python-headless<4.12
+Pillow
+huggingface_hub<1.0
+safetensors
+pydantic
+wandb
+trimesh
+pytest
+# gsplat 1.4.0 imports torch.utils.cpp_extension at import time, which needs setuptools
+setuptools==69.5.1

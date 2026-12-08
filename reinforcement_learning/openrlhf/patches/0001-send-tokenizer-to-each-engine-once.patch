@@ -1,0 +1,46 @@
+--- a/openrlhf/trainer/ray/vllm_engine.py
++++ b/openrlhf/trainer/ray/vllm_engine.py
+@@ -179,6 +179,10 @@
+         """Number of unfinished requests in vLLM engine."""
+         return self.llm.output_processor.get_num_unfinished_requests()
+ 
++    def set_hf_tokenizer(self, hf_tokenizer) -> None:
++        """Keep one tokenizer per engine (local patch: Ray unpickles a tokenizer argument on every call)."""
++        self._hf_tokenizer = hf_tokenizer
++
+     async def generate_responses(
+         self,
+         prompt: str,
+@@ -190,6 +194,8 @@
+         images=None,
+     ):
+         """Generate N samples for a single prompt."""
++        if hf_tokenizer is None:
++            hf_tokenizer = self._hf_tokenizer
+         tasks = [
+             self.executor.execute(
+                 prompt=prompt,
+--- a/openrlhf/trainer/ppo_utils/samples_generator.py
++++ b/openrlhf/trainer/ppo_utils/samples_generator.py
+@@ -223,6 +223,12 @@
+         if images is None:
+             images = [None] * len(prompts)
+ 
++        # Local patch: send the tokenizer to each engine once. With the tokenizer as an argument of every
++        # call, the engine spends most of its CPU time on unpickling it (about 0.5 s per prompt).
++        if not getattr(self, "_engines_have_tokenizer", False):
++            ray.get([engine.set_hf_tokenizer.remote(self.tokenizer) for engine in self.vllm_engines])
++            self._engines_have_tokenizer = True
++
+         refs = []
+         for idx, (prompt, label, img) in enumerate(zip(prompts, labels, images)):
+             # Spread work across engines/workers in load-aware order.
+@@ -232,7 +238,7 @@
+                 label=label,
+                 sampling_params=sampling_params,
+                 max_length=truncate_length,
+-                hf_tokenizer=self.tokenizer,
++                hf_tokenizer=None,
+                 num_samples=n_samples,
+                 images=img,
+             )

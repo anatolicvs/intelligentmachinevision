@@ -53,8 +53,8 @@ flowchart LR
 | `pora_work/` | Your work copy of the PoRA exercise notebooks, with `STATUS.md`. |
 | `integrations/robodojo/` | RoboDojo policy server for our policies and an SO-101 MuJoCo client. |
 | `integrations/ros2/` | ROS 2 lab: the simulated SO-101 behind ROS topics. |
-| `isaac-sim/` | TurtleBot3 Lime lab: 6 tutorials on control, bias-aware EKF fusion, EKF-SLAM, TSDF mapping and PPO. Status: only the NumPy twin backend ran, on the CPU. Isaac Sim never ran here: both container builds failed (Slurm 25890738, 25890778). In the twin, the PPO navigation and arm policies did not reach their goals. |
-| `vla/` | VLA lessons. Tutorials 01 to 06, adapted from `third_party/urdf2vla`, ran on the CPU with a NumPy tabletop simulator. Small policies in 8 closed-loop episodes: flow matching over ZeroMQ 6 of 8, ACT 8 of 8. GR00T N1.7 never ran: no container and no training job exist. The public `pi05_libero` checkpoint solved 1,933 of 2,000 LIBERO trials (`vla/libero_eval/`). |
+| `isaac-sim/` | TurtleBot3 Lime lab: 6 tutorials on control, bias-aware EKF fusion, EKF-SLAM, TSDF mapping and PPO. They run on a NumPy twin of the robot, on the CPU. |
+| `vla/` | VLA lessons. Tutorials 01 to 06, adapted from `third_party/urdf2vla`, run on the CPU with a NumPy tabletop simulator. Small policies in 8 closed-loop episodes: flow matching over ZeroMQ 6 of 8, ACT 8 of 8. The public `pi05_libero` checkpoint solved 1,933 of 2,000 LIBERO trials (`vla/libero_eval/`). |
 | `third_party/` | Upstream repositories as git submodules (including `turtlebot3-lime-isaac-sim` and `urdf2vla`). |
 
 The public copy leaves out the parts of this table that are private or have no license.

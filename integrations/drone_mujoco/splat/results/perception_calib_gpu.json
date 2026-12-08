@@ -1,0 +1,26 @@
+{
+ "what": "concurrent short trainings (1000 steps) of the corner network on one GPU each",
+ "chosen_processes_per_gpu": 4,
+ "rows": [
+  {
+   "processes": 1,
+   "steps_each": 1000,
+   "finished": 1,
+   "wall_s": 43.88431143760681,
+   "train_s_max": 14.400409698486328,
+   "steps_per_s_total": 69.44246871706109,
+   "gpu_mem_peak_gb": 6.9423828125,
+   "gpu_mem_total_gb": 95.5927734375
+  },
+  {
+   "processes": 4,
+   "steps_each": 1000,
+   "finished": 4,
+   "wall_s": 77.57187247276306,
+   "train_s_max": 46.24427032470703,
+   "steps_per_s_total": 86.49720218123781,
+   "gpu_mem_peak_gb": 27.7587890625,
+   "gpu_mem_total_gb": 95.5927734375
+  }
+ ]
+}
