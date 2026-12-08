@@ -1,0 +1,67 @@
+.pixi/
+__pycache__/
+*.pyc
+.venv/
+logs/
+# The Slurm scripts write to logs/ in the repository root, and plain sbatch does not make that folder.
+# Thus git keeps the empty folder (logs/.gitkeep) and ignores its contents.
+!/logs/
+/logs/*
+!/logs/.gitkeep
+log/
+sim/reports/
+.pytest_cache/
+
+# third_party/: cloned repositories stay out of git; keep the guides.
+# third_party/_digests and third_party/_web are local links to private notes and private copies: not in git.
+third_party/*
+!third_party/NAVIGATION.md
+!third_party/REFERENCES.md
+MUJOCO_LOG.TXT
+!third_party/TEACHING.md
+!third_party/SIM2REAL.md
+!third_party/bispectrum-website/
+
+# pora_work/: the work copy of third_party/pora-exercises (tools/pora_check.py).
+# `pora-init` copies the large upstream files again; keep them out of git.
+pora_work/_executed/
+pora_work/**/*.pt
+pora_work/**/*.ply
+pora_work/**/*cifar*
+pora_work/**/lunar_lander_outputs/
+pora_work/**/cartpole_outputs/
+
+# pora_solutions/: solved copies of the exercises. Same rule as pora_work/ for large files.
+pora_solutions/_executed/
+pora_solutions/_notes/_review/
+pora_solutions/**/*.pt
+pora_solutions/**/*.ply
+pora_solutions/**/*cifar*
+pora_solutions/**/data
+pora_solutions/**/lunar_lander_outputs/
+pora_solutions/**/cartpole_outputs/
+
+# isaac-sim/: generated tutorial plots, RL checkpoints, and Rerun recordings
+isaac-sim/outputs/
+
+# vla/: generated tutorial plots, HDF5/LeRobot datasets, VLA checkpoints, and Rerun recordings
+vla/outputs/
+
+# Short runs of the mobile_robotics lessons (run.py --quick); the README numbers come from full runs.
+mobile_robotics/*/figures/quick/
+mobile_robotics/*/figures/*_quick.*
+
+# physical_ai lessons: short runs (run.py --quick) and runs of your exercise.py (--target exercise).
+# The README numbers come from full runs of the solutions in figures/.
+physical_ai/*/figures/quick/
+physical_ai/*/figures/exercise/
+
+# Session caches of marimo notebooks
+__marimo__/
+
+# Local deployment configuration and scripts
+interactive_math/deploy/
+
+# Editor swap files can hold host names and paths.
+*.swp
+*.swo

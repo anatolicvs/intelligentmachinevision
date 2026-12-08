@@ -1,0 +1,11 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson06_joint_drives"
+title = "Joint drives: a position drive is a spring, a velocity drive is a damper"
+env = "newton"                    # pxr, Newton 1.8 (Featherstone, XPBD, MuJoCo C through SolverMuJoCo) in one interpreter
+tier = 1
+markers = ["slow"]                # the SimpleRobot on the ground for 3 s
+budget_tests_s = 240
+
+[forbid]                          # the tests use Newton's USD importer as the oracle of Ex 1
+drive_si = ["newton"]
+usd_gains = ["newton"]

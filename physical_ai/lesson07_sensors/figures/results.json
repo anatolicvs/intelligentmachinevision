@@ -1,0 +1,275 @@
+{
+ "meta": {
+  "lesson": "lesson07_sensors",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "68f6cbf+dirty",
+  "slurm_job": "26042418",
+  "env": "newton",
+  "python": "3.12.16",
+  "device": "cpu",
+  "cpu": "AMD EPYC 9534 64-Core Processor",
+  "quick": false,
+  "versions": {
+   "numpy": "2.5.5",
+   "newton": "1.8.0",
+   "warp-lang": "1.19.0+cu12",
+   "mujoco": "3.17.0",
+   "usd-core": "26.8"
+  }
+ },
+ "sources": {
+  "camera": "intrinsics() for the bootcamp camera at 640 x 480; Gf.Camera.GetFieldOfView; Newton compute_camera_rays_pinhole_usd on a USD camera prim; tests test_ex1_field_of_view_equals_gf_camera, test_ex1_rays_equal_newton_rays_of_a_usd_camera, test_ex1_two_numbers_do_not_fix_the_vertical_view",
+  "depth": "render() of helpers.room_scene() against Newton SensorCamera (cpu, float32) and MuJoCo mj_multiRay; tests test_ex2_newton_camera_agrees and test_ex2_equals_mujoco_on_random_scenes",
+  "depth.sphere_disk": "closed form R = f r / sqrt(z^2 - r^2); test test_ex2_a_sphere_covers_its_disk",
+  "scan": "scan() of the room from (0.6, 0, 0.5), 720 beams, against MuJoCo geom groups; test test_ex3_physics_lidar_and_camera_lidar_see_other_surfaces",
+  "self_hits": "scan() of helpers.robot_parts() against helpers.wheel_beams (closed form); test test_ex3_a_low_lidar_sees_its_own_wheels"
+ },
+ "camera": {
+  "square": {
+   "vertical_aperture": 27.0,
+   "fx": 888.8888888888889,
+   "fy": 888.8888888888889,
+   "fy_over_fx": 1.0,
+   "hfov_deg": 39.597752709049864,
+   "vfov_deg": 30.219150244680932,
+   "gf_hfov_deg": 39.59775161743164,
+   "gf_vfov_deg": 30.21915054321289
+  },
+  "usd_default": {
+   "vertical_aperture": 15.2908,
+   "fx": 888.8888888888889,
+   "fy": 1569.5712454547831,
+   "fy_over_fx": 1.765767651136631,
+   "hfov_deg": 39.597752709049864,
+   "vfov_deg": 17.387290887000475,
+   "gf_hfov_deg": 39.59775161743164,
+   "gf_vfov_deg": 17.387290954589844
+  },
+  "newton_usd_rays": {
+   "width": 64,
+   "height": 48,
+   "max_angle_rad": 4.4703483581542975e-08
+  }
+ },
+ "depth": {
+  "width": 160,
+  "height": 120,
+  "pixels": 19200,
+  "hit_pixels": 12255,
+  "labels_seen": [
+   "floor",
+   "crate",
+   "ball",
+   "poster"
+  ],
+  "pixels_per_label": {
+   "floor": 5124,
+   "crate": 1876,
+   "pillar": 0,
+   "ball": 1293,
+   "cabinet": 0,
+   "poster": 3962,
+   "barrier": 0
+  },
+  "mujoco": {
+   "id_mismatch": 0,
+   "max_abs_m": 2.1271873151818e-13
+  },
+  "newton_cpu": {
+   "id_mismatch": 0,
+   "id_mismatch_on_outlines": true,
+   "max_abs_m": 7.700175742009208e-05,
+   "max_rel": 2.2261647747892544e-05,
+   "max_rel_cos_over_eps32": 18.738195626523307,
+   "min_cos_incidence": 0.021951923401551443
+  },
+  "seconds": {
+   "ours_numpy": 0.0127,
+   "newton_cpu_warm": 0.0021
+  },
+  "forward_over_depth_center": 0.9999949375384429,
+  "sphere_disk": [
+   {
+    "r_m": 0.2,
+    "z_m": 3.0,
+    "R_px": 29.695693545824934,
+    "count": 2756,
+    "area_px": 2770.3638920544918,
+    "low": 2640.000198189762,
+    "high": 2903.8691785728115
+   },
+   {
+    "r_m": 0.5,
+    "z_m": 4.0,
+    "R_px": 55.99473674210773,
+    "count": 9856,
+    "area_px": 9850.182727304857,
+    "low": 9602.975463133473,
+    "high": 10100.53158412983
+   },
+   {
+    "r_m": 0.1,
+    "z_m": 1.0,
+    "R_px": 44.66834734485388,
+    "count": 6288,
+    "area_px": 6268.298099194002,
+    "low": 6071.412657226615,
+    "high": 6468.325133814979
+   }
+  ]
+ },
+ "scan": {
+  "n_beams": 720,
+  "origin": [
+   0.6,
+   0.0,
+   0.5
+  ],
+  "range_min_m": 0.05,
+  "range_max_m": 30.0,
+  "collision": {
+   "labels_hit": [
+    "ball",
+    "barrier",
+    "cabinet",
+    "crate",
+    "pillar"
+   ],
+   "beams_per_label": {
+    "crate": 50,
+    "pillar": 24,
+    "ball": 39,
+    "cabinet": 30,
+    "barrier": 131
+   },
+   "finite": 274,
+   "plus_inf": 446,
+   "minus_inf": 0,
+   "mujoco_id_mismatch": 0,
+   "mujoco_max_abs_m": 2.886579864025407e-15
+  },
+  "visual": {
+   "labels_hit": [
+    "ball",
+    "crate",
+    "pillar",
+    "poster"
+   ],
+   "beams_per_label": {
+    "crate": 50,
+    "pillar": 24,
+    "ball": 39,
+    "poster": 44
+   },
+   "finite": 157,
+   "plus_inf": 563,
+   "minus_inf": 0,
+   "mujoco_id_mismatch": 0,
+   "mujoco_max_abs_m": 2.886579864025407e-15
+  }
+ },
+ "self_hits": {
+  "wheel_radius_m": 0.1,
+  "wheel_top_m": 0.2,
+  "body_plate_m": [
+   0.2,
+   0.25
+  ],
+  "n_beams": 360,
+  "heights_m": [
+   0.0,
+   0.01,
+   0.02,
+   0.03,
+   0.04,
+   0.05,
+   0.06,
+   0.07,
+   0.08,
+   0.09,
+   0.1,
+   0.11,
+   0.12,
+   0.13,
+   0.14,
+   0.15,
+   0.16,
+   0.17,
+   0.18,
+   0.19,
+   0.26,
+   0.27,
+   0.28,
+   0.29,
+   0.3
+  ],
+  "beams_on_wheels": [
+   0,
+   76,
+   100,
+   124,
+   140,
+   148,
+   156,
+   164,
+   172,
+   172,
+   172,
+   172,
+   172,
+   164,
+   156,
+   148,
+   140,
+   124,
+   100,
+   76,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "closed_form": [
+   0,
+   76,
+   100,
+   124,
+   140,
+   148,
+   156,
+   164,
+   172,
+   172,
+   172,
+   172,
+   172,
+   164,
+   156,
+   148,
+   140,
+   124,
+   100,
+   76,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "equal_to_closed_form": true,
+  "max_beams": 172,
+  "at_wheel_center": {
+   "height_m": 0.1,
+   "finite": 172,
+   "min_range_m": 0.17202946358200072,
+   "minus_inf_with_range_min_0_2": 140
+  },
+  "inside_body_plate": {
+   "height_m": 0.225,
+   "finite": 360,
+   "max_range_m": 0.1430835951403137
+  }
+ }
+}

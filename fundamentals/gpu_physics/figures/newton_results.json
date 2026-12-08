@@ -1,0 +1,64 @@
+{
+ "target": [
+  0.0,
+  0.0,
+  0.4732,
+  1.17718,
+  1.58438,
+  0.0
+ ],
+ "steps": 200,
+ "time_step": 0.005,
+ "reference": {
+  "time_to_reach_s": 0.28500000000000003,
+  "steps_at_torque_limit": 101,
+  "mujoco": "3.17.0"
+ },
+ "solvers": {
+  "mujoco_c": {
+   "max_error_rad": 4.920192515633914e-07,
+   "final_error_rad": 1.6907597921722584e-07,
+   "time_to_reach_s": 0.28500000000000003,
+   "wall_seconds": 27.103503391030245,
+   "substeps": 1
+  },
+  "mujoco_warp": {
+   "max_error_rad": 5.1504993614504e-07,
+   "final_error_rad": 1.6907597921722584e-07,
+   "time_to_reach_s": 0.28500000000000003,
+   "wall_seconds": 17.24636260792613,
+   "substeps": 1
+  },
+  "xpbd": {
+   "max_error_rad": 1.598260051329533,
+   "final_error_rad": 0.0027658741952876695,
+   "time_to_reach_s": 0.055,
+   "wall_seconds": 20.557614514022134,
+   "substeps": 8
+  },
+  "featherstone": {
+   "max_error_rad": 2.085137383826895,
+   "final_error_rad": 1.11590180651433e-07,
+   "time_to_reach_s": 0.01,
+   "wall_seconds": 9.72178950405214,
+   "substeps": 4
+  }
+ },
+ "worlds": {
+  "worlds": 4,
+  "max_error_per_world_rad": [
+   2.149447412280736e-07,
+   1.1980840991008088,
+   1.2278135189421444,
+   1.2228784731952285
+  ],
+  "spread_between_worlds_rad": 1.2255491018295288
+ },
+ "environment": {
+  "newton": "1.8.0",
+  "mujoco": "3.17.0",
+  "warp": "1.19.0",
+  "device": "cuda:0",
+  "date": "2026-11-17"
+ }
+}

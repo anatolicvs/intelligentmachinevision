@@ -1,0 +1,483 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "dimos": "0.0.16",
+  "mujoco": "3.10.0",
+  "numpy": "2.3.5",
+  "langchain": "1.2.3",
+  "langgraph": "1.0.8",
+  "eclipse-zenoh": "1.10.2",
+  "fastapi": "0.129.0",
+  "transport": "zenoh"
+ },
+ "scene": {
+  "start_azimuth_deg": 40.0,
+  "goal_azimuth_deg": -30.0,
+  "tolerance_deg": 2.0
+ },
+ "scenes": {
+  "free": {
+   "sweep_at_start": false,
+   "success": true,
+   "reason": "goal reached",
+   "steps": 10,
+   "places": 2,
+   "refusals": 0,
+   "goal_azimuth_deg": -30.0,
+   "final_azimuth_deg": -30.1,
+   "final_error_deg": -0.1,
+   "wall_s": 0.822,
+   "build_s": 2.12,
+   "joint_states_received": 600,
+   "stages": {
+    "initialize_ms": 1.22,
+    "tools_list_ms": 0.98,
+    "tools": {
+     "home": {
+      "calls": 1,
+      "round_trip_ms": 35.82,
+      "skill_ms": 31.9,
+      "overhead_ms": 3.92
+     },
+     "look": {
+      "calls": 6,
+      "round_trip_ms": 4.0,
+      "skill_ms": 0.1,
+      "overhead_ms": 3.8
+     },
+     "pick": {
+      "calls": 2,
+      "round_trip_ms": 191.25,
+      "skill_ms": 185.3,
+      "overhead_ms": 5.95
+     },
+     "place": {
+      "calls": 2,
+      "round_trip_ms": 188.07,
+      "skill_ms": 181.75,
+      "overhead_ms": 6.32
+     }
+    }
+   },
+   "transcript": [
+    {
+     "step": 1,
+     "rule": "observe",
+     "tool": "look",
+     "arguments": {},
+     "answer": "The box lies on the table at azimuth 40.0 degrees.",
+     "refused": false,
+     "skill_ms": 0.1,
+     "round_trip_ms": 5.17
+    },
+    {
+     "step": 2,
+     "rule": "fetch",
+     "tool": "pick",
+     "arguments": {},
+     "answer": "Picked the box at azimuth 40.0 degrees. It is at height 0.115 m.",
+     "refused": false,
+     "skill_ms": 190.4,
+     "round_trip_ms": 194.32
+    },
+    {
+     "step": 3,
+     "rule": "observe",
+     "tool": "look",
+     "arguments": {},
+     "answer": "The jaw holds the box at height 0.115 m.",
+     "refused": false,
+     "skill_ms": 0.2,
+     "round_trip_ms": 4.13
+    },
+    {
+     "step": 4,
+     "rule": "put down",
+     "tool": "place",
+     "arguments": {
+      "azimuth_deg": -30.0
+     },
+     "answer": "Put the box down. It lies at azimuth -33.5 degrees, -3.5 degrees from the target.",
+     "refused": false,
+     "skill_ms": 175.8,
+     "round_trip_ms": 180.61
+    },
+    {
+     "step": 5,
+     "rule": "observe",
+     "tool": "look",
+     "arguments": {},
+     "answer": "The box lies on the table at azimuth -33.5 degrees.",
+     "refused": false,
+     "skill_ms": 0.1,
+     "round_trip_ms": 4.21
+    },
+    {
+     "step": 6,
+     "rule": "fetch",
+     "tool": "pick",
+     "arguments": {},
+     "answer": "Picked the box at azimuth -33.5 degrees. It is at height 0.116 m.",
+     "refused": false,
+     "skill_ms": 180.2,
+     "round_trip_ms": 188.19
+    },
+    {
+     "step": 7,
+     "rule": "observe",
+     "tool": "look",
+     "arguments": {},
+     "answer": "The jaw holds the box at height 0.116 m.",
+     "refused": false,
+     "skill_ms": 0.2,
+     "round_trip_ms": 3.87
+    },
+    {
+     "step": 8,
+     "rule": "put down",
+     "tool": "place",
+     "arguments": {
+      "azimuth_deg": -26.5
+     },
+     "answer": "Put the box down. It lies at azimuth -30.1 degrees, -3.6 degrees from the target.",
+     "refused": false,
+     "skill_ms": 187.7,
+     "round_trip_ms": 195.53
+    },
+    {
+     "step": 9,
+     "rule": "observe",
+     "tool": "look",
+     "arguments": {},
+     "answer": "The box lies on the table at azimuth -30.1 degrees.",
+     "refused": false,
+     "skill_ms": 0.1,
+     "round_trip_ms": 3.65
+    },
+    {
+     "step": 10,
+     "rule": "rest",
+     "tool": "home",
+     "arguments": {},
+     "answer": "The arm is at home.",
+     "refused": false,
+     "skill_ms": 31.9,
+     "round_trip_ms": 35.82
+    }
+   ]
+  },
+  "busy": {
+   "sweep_at_start": true,
+   "success": true,
+   "reason": "goal reached",
+   "steps": 13,
+   "places": 2,
+   "refusals": 1,
+   "goal_azimuth_deg": -30.0,
+   "final_azimuth_deg": -30.1,
+   "final_error_deg": -0.1,
+   "wall_s": 0.784,
+   "build_s": 1.92,
+   "joint_states_received": 630,
+   "stages": {
+    "initialize_ms": 1.85,
+    "tools_list_ms": 1.21,
+    "tools": {
+     "home": {
+      "calls": 1,
+      "round_trip_ms": 30.37,
+      "skill_ms": 27.1,
+      "overhead_ms": 3.27
+     },
+     "look": {
+      "calls": 7,
+      "round_trip_ms": 3.74,
+      "skill_ms": 0.1,
+      "overhead_ms": 3.64
+     },
+     "pick": {
+      "calls": 3,
+      "round_trip_ms": 168.31,
+      "skill_ms": 164.4,
+      "overhead_ms": 3.91
+     },
+     "place": {
+      "calls": 2,
+      "round_trip_ms": 179.19,
+      "skill_ms": 175.15,
+      "overhead_ms": 4.04
+     },
+     "stop_sweep": {
+      "calls": 1,
+      "round_trip_ms": 21.08,
+      "skill_ms": 17.3,
+      "overhead_ms": 3.78
+     }
+    }
+   },
+   "transcript": [
+    {
+     "step": 1,
+     "rule": "observe",
+     "tool": "look",
+     "arguments": {},
+     "answer": "The box lies on the table at azimuth 40.0 degrees. A sweep is running.",
+     "refused": false,
+     "skill_ms": 0.1,
+     "round_trip_ms": 3.94
+    },
+    {
+     "step": 2,
+     "rule": "fetch",
+     "tool": "pick",
+     "arguments": {},
+     "answer": "Cannot start 'pick': capability 'movement' is held by 'start_sweep'. Call the appropriate stop tool first, then retry.",
+     "refused": true,
+     "skill_ms": 0.0,
+     "round_trip_ms": 1.66
+    },
+    {
+     "step": 3,
+     "rule": "clear",
+     "tool": "stop_sweep",
+     "arguments": {},
+     "answer": "The sweep stopped.",
+     "refused": false,
+     "skill_ms": 17.3,
+     "round_trip_ms": 21.08
+    },
+    {
+     "step": 4,
+     "rule": "observe",
+     "tool": "look",
+     "arguments": {},
+     "answer": "The box lies on the table at azimuth 40.0 degrees.",
+     "refused": false,
+     "skill_ms": 0.1,
+     "round_trip_ms": 3.92
+    },
+    {
+     "step": 5,
+     "rule": "fetch",
+     "tool": "pick",
+     "arguments": {},
+     "answer": "Picked the box at azimuth 40.0 degrees. It is at height 0.115 m.",
+     "refused": false,
+     "skill_ms": 167.1,
+     "round_trip_ms": 175.32
+    },
+    {
+     "step": 6,
+     "rule": "observe",
+     "tool": "look",
+     "arguments": {},
+     "answer": "The jaw holds the box at height 0.115 m.",
+     "refused": false,
+     "skill_ms": 0.1,
+     "round_trip_ms": 3.83
+    },
+    {
+     "step": 7,
+     "rule": "put down",
+     "tool": "place",
+     "arguments": {
+      "azimuth_deg": -30.0
+     },
+     "answer": "Put the box down. It lies at azimuth -33.5 degrees, -3.5 degrees from the target.",
+     "refused": false,
+     "skill_ms": 171.4,
+     "round_trip_ms": 175.56
+    },
+    {
+     "step": 8,
+     "rule": "observe",
+     "tool": "look",
+     "arguments": {},
+     "answer": "The box lies on the table at azimuth -33.5 degrees.",
+     "refused": false,
+     "skill_ms": 0.1,
+     "round_trip_ms": 3.69
+    },
+    {
+     "step": 9,
+     "rule": "fetch",
+     "tool": "pick",
+     "arguments": {},
+     "answer": "Picked the box at azimuth -33.5 degrees. It is at height 0.116 m.",
+     "refused": false,
+     "skill_ms": 164.4,
+     "round_trip_ms": 168.31
+    },
+    {
+     "step": 10,
+     "rule": "observe",
+     "tool": "look",
+     "arguments": {},
+     "answer": "The jaw holds the box at height 0.116 m.",
+     "refused": false,
+     "skill_ms": 0.1,
+     "round_trip_ms": 3.74
+    },
+    {
+     "step": 11,
+     "rule": "put down",
+     "tool": "place",
+     "arguments": {
+      "azimuth_deg": -26.5
+     },
+     "answer": "Put the box down. It lies at azimuth -30.1 degrees, -3.6 degrees from the target.",
+     "refused": false,
+     "skill_ms": 178.9,
+     "round_trip_ms": 182.82
+    },
+    {
+     "step": 12,
+     "rule": "observe",
+     "tool": "look",
+     "arguments": {},
+     "answer": "The box lies on the table at azimuth -30.1 degrees.",
+     "refused": false,
+     "skill_ms": 0.1,
+     "round_trip_ms": 3.06
+    },
+    {
+     "step": 13,
+     "rule": "rest",
+     "tool": "home",
+     "arguments": {},
+     "answer": "The arm is at home.",
+     "refused": false,
+     "skill_ms": 27.1,
+     "round_trip_ms": 30.37
+    }
+   ]
+  }
+ },
+ "look_latency": {
+  "calls": 100,
+  "round_trip_median_ms": 2.49,
+  "round_trip_p95_ms": 3.42,
+  "skill_median_ms": 0.1
+ },
+ "tools_list_median_ms": 0.92,
+ "release_after_stop": {
+  "trials": 20,
+  "refused": 0
+ },
+ "replayed_model_agent": {
+  "question": "A sweep is running. Move the box to azimuth -30 degrees.",
+  "fixture": "fixtures/move_box.json",
+  "turn_s": 0.518,
+  "messages": 16,
+  "tool_calls": [
+   "look",
+   "pick",
+   "stop_sweep",
+   "pick",
+   "place",
+   "look",
+   "home"
+  ],
+  "refusals": 1,
+  "final_azimuth_deg": -33.5,
+  "final_error_deg": -3.5,
+  "holding": false,
+  "sweeping": false,
+  "history": [
+   {
+    "type": "HumanMessage",
+    "tool_calls": [],
+    "content": "A sweep is running. Move the box to azimuth -30 degrees."
+   },
+   {
+    "type": "AIMessage",
+    "tool_calls": [
+     "look"
+    ],
+    "content": ""
+   },
+   {
+    "type": "ToolMessage",
+    "tool_calls": [],
+    "content": "{\"message\": \"The box lies on the table at azimuth 40.0 degrees. A sweep is running.\", \"duration_ms\": 0.2, \"metadata\": {\"time_s\": 1.05, \"box_azimuth_deg\": 40.0, "
+   },
+   {
+    "type": "AIMessage",
+    "tool_calls": [
+     "pick"
+    ],
+    "content": ""
+   },
+   {
+    "type": "ToolMessage",
+    "tool_calls": [],
+    "content": "Cannot start 'pick': capability 'movement' is held by 'start_sweep'. Call the appropriate stop tool first, then retry."
+   },
+   {
+    "type": "AIMessage",
+    "tool_calls": [
+     "stop_sweep"
+    ],
+    "content": ""
+   },
+   {
+    "type": "ToolMessage",
+    "tool_calls": [],
+    "content": "{\"message\": \"The sweep stopped.\", \"duration_ms\": 45.0, \"metadata\": {\"sweeping\": false}}"
+   },
+   {
+    "type": "AIMessage",
+    "tool_calls": [
+     "pick"
+    ],
+    "content": ""
+   },
+   {
+    "type": "ToolMessage",
+    "tool_calls": [],
+    "content": "{\"message\": \"Picked the box at azimuth 40.0 degrees. It is at height 0.115 m.\", \"duration_ms\": 189.6, \"metadata\": {\"ok\": true, \"box_azimuth_deg\": 40.0, \"box_hei"
+   },
+   {
+    "type": "AIMessage",
+    "tool_calls": [
+     "place"
+    ],
+    "content": ""
+   },
+   {
+    "type": "ToolMessage",
+    "tool_calls": [],
+    "content": "{\"message\": \"Put the box down. It lies at azimuth -33.5 degrees, -3.5 degrees from the target.\", \"duration_ms\": 178.1, \"metadata\": {\"ok\": true, \"box_azimuth_deg"
+   },
+   {
+    "type": "AIMessage",
+    "tool_calls": [
+     "look"
+    ],
+    "content": ""
+   },
+   {
+    "type": "ToolMessage",
+    "tool_calls": [],
+    "content": "{\"message\": \"The box lies on the table at azimuth -33.5 degrees.\", \"duration_ms\": 0.1, \"metadata\": {\"time_s\": 15.65, \"box_azimuth_deg\": -33.5, \"box_height_m\": 0"
+   },
+   {
+    "type": "AIMessage",
+    "tool_calls": [
+     "home"
+    ],
+    "content": ""
+   },
+   {
+    "type": "ToolMessage",
+    "tool_calls": [],
+    "content": "{\"message\": \"The arm is at home.\", \"duration_ms\": 29.4, \"metadata\": {\"ok\": true, \"holding\": false}}"
+   },
+   {
+    "type": "AIMessage",
+    "tool_calls": [],
+    "content": "I stopped the sweep and moved the box. The last answer of `look` holds the measured azimuth."
+   }
+  ]
+ }
+}

@@ -1,0 +1,106 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 10` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "isaac-lab-basics/05-manager-based-workflows"
+section = "Follow One Control Step"
+facts = ["before each physics substep", "decimation of two"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/05-manager-based-workflows.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "isaac-lab-basics/05-manager-based-workflows"
+section = "How Managers Handle Terms"
+facts = ["multiplies the result by the control-step duration"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/05-manager-based-workflows.html"
+
+[[ref]]
+path = "getting-started-with-newton"
+page = "isaac-lab-newton/rl-pipeline"
+section = "Building the RL Pipeline"
+facts = ["runs a fixed pipeline", "episode_length_s = 3.0"]
+used_in = "Ex 1, extension"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/isaac-lab-newton/rl-pipeline.html"
+
+[[ref]]
+path = "getting-started-with-newton"
+page = "isaac-lab-newton/scene-and-simulation"
+section = "Part 3: Setting Up the Simulation"
+facts = ["decimation = 2", "dt=1 / 120"]
+used_in = "Extension"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/isaac-lab-newton/scene-and-simulation.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "isaac-lab-basics/07-cartpole-training"
+section = "Inspect the Terminal Metrics"
+facts = ["Mean reward: 4.94", "Episode_Reward/pole_pos: -0.0074", "Episode_Reward/cart_vel: -0.0032", "Episode_Reward/pole_vel: -0.0014", "Mean episode length: 300.00"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/07-cartpole-training.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "robot-learning-fundamentals/06-reward-design-and-policy-evaluation"
+section = "Reward Design and Task Success"
+facts = ["simple accounting check", "ending the episode early"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/robot-learning-fundamentals/06-reward-design-and-policy-evaluation.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/05-teacher-policy"
+section = "Giving the Teacher Feedback"
+facts = ["weight=200.0", "weight=10.0", "weight=0.1", "weight=-50.0"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/05-teacher-policy.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/05-teacher-policy"
+section = "How the Reward Helpers Produce Feedback"
+facts = ["control-step duration", "raw values of 1, 2, and 4"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/05-teacher-policy.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "train-a-robot-arm/04-simple-agents"
+section = "Updating Environment Configuration"
+facts = ["600 agent steps", "self.decimation = 4"]
+used_in = "Ex 2, extension"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/04-simple-agents.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "robot-learning-fundamentals/05-proximal-policy-optimization"
+section = "Returns and Advantages"
+facts = ["A time-limit truncation may still have future value"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/robot-learning-fundamentals/05-proximal-policy-optimization.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "robot-learning-fundamentals/04-reinforcement-learning"
+section = "Value Functions and Advantage Estimation"
+facts = ["bootstrapped target"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/robot-learning-fundamentals/04-reinforcement-learning.html"
+
+[[ref]]
+path = "getting-started-with-newton"
+page = "isaac-lab-newton/training-and-playback"
+section = "Training"
+facts = ["runs for 3000 iterations", "every 50 iterations"]
+used_in = "Extension, source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/isaac-lab-newton/training-and-playback.html"
+
+[[ref]]
+path = "getting-started-with-newton"
+page = "isaac-lab-newton/training-and-playback"
+section = "Playback"
+facts = ["model_399.pt"]
+used_in = "Extension, source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/isaac-lab-newton/training-and-playback.html"

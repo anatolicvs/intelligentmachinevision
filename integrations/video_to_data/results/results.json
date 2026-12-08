@@ -1,0 +1,1522 @@
+{
+ "versions": {
+  "mujoco": "3.17.0",
+  "numpy": "2.5.5"
+ },
+ "defaults": {
+  "depth_noise_m": 0.002,
+  "seed": 0,
+  "smooth_window_frames": 5
+ },
+ "demo": {
+  "control_steps": 113,
+  "control_rate_hz": 20.0,
+  "video_frames": 57,
+  "video_rate_hz": 10.0,
+  "image_size": [
+   240,
+   320
+  ],
+  "lift_cm": 9.8918,
+  "carry_cm": 15.0445,
+  "contact_first_step": 20,
+  "contact_last_step": 92,
+  "contact_steps": 73,
+  "mean_grip_force_n": {
+   "thumb": 4.1677,
+   "index": 2.3713,
+   "middle": 2.3713
+  },
+  "max_tilt_deg": 0.8628
+ },
+ "segment": {
+  "threshold_m": 0.02,
+  "rate_hz": 20.0,
+  "gap_frames_at_this_rate": 10,
+  "min_frames_at_this_rate": 20,
+  "clips": [
+   [
+    4,
+    107
+   ]
+  ],
+  "clip_frames": 103,
+  "true_contact_frames": 73,
+  "iou_clip_vs_true_contact": 0.7087,
+  "contact_frames_from_3mm_rule": 72,
+  "iou_3mm_rule_vs_true_contact": 0.9863,
+  "gap_of_14_frames_bridged": true,
+  "gap_of_15_frames_bridged": false
+ },
+ "reconstruct": {
+  "markers": [
+   "thumb",
+   "index",
+   "middle",
+   "wrist",
+   "box_a",
+   "box_b",
+   "box_c"
+  ],
+  "by_depth_noise": {
+   "0mm": {
+    "keypoint_error_seen_mm": 0.5641,
+    "keypoint_error_hidden_mm": 0.541,
+    "box_position_error_mm": 0.3713,
+    "box_position_error_max_mm": 0.7134,
+    "box_rotation_error_deg": 0.3459,
+    "box_rotation_error_max_deg": 0.7453,
+    "box_position_error_smoothed_mm": 1.8585,
+    "box_rotation_error_smoothed_deg": 0.2242,
+    "scale_error_percent": 0.5745,
+    "hand_error_before_ray_shift_mm": 50.0,
+    "hand_error_after_ray_shift_mm": 0.1323
+   },
+   "2mm": {
+    "keypoint_error_seen_mm": 0.7771,
+    "keypoint_error_hidden_mm": 0.7479,
+    "box_position_error_mm": 0.8465,
+    "box_position_error_max_mm": 1.91,
+    "box_rotation_error_deg": 1.2435,
+    "box_rotation_error_max_deg": 3.4306,
+    "box_position_error_smoothed_mm": 2.0148,
+    "box_rotation_error_smoothed_deg": 0.635,
+    "scale_error_percent": 0.542,
+    "hand_error_before_ray_shift_mm": 50.0,
+    "hand_error_after_ray_shift_mm": 0.3711
+   },
+   "5mm": {
+    "keypoint_error_seen_mm": 1.3552,
+    "keypoint_error_hidden_mm": 1.3538,
+    "box_position_error_mm": 1.8512,
+    "box_position_error_max_mm": 4.3123,
+    "box_rotation_error_deg": 2.934,
+    "box_rotation_error_max_deg": 7.8904,
+    "box_position_error_smoothed_mm": 2.2989,
+    "box_rotation_error_smoothed_deg": 1.4181,
+    "scale_error_percent": 0.7081,
+    "hand_error_before_ray_shift_mm": 50.0,
+    "hand_error_after_ray_shift_mm": 0.8031
+   },
+   "10mm": {
+    "keypoint_error_seen_mm": 2.44,
+    "keypoint_error_hidden_mm": 2.4944,
+    "box_position_error_mm": 3.6296,
+    "box_position_error_max_mm": 8.5508,
+    "box_rotation_error_deg": 5.8225,
+    "box_rotation_error_max_deg": 15.3271,
+    "box_position_error_smoothed_mm": 2.8654,
+    "box_rotation_error_smoothed_deg": 2.7041,
+    "scale_error_percent": 1.1025,
+    "hand_error_before_ray_shift_mm": 50.0,
+    "hand_error_after_ray_shift_mm": 1.5306
+   }
+  },
+  "share_of_frames_seen": {
+   "thumb": 1.0,
+   "index": 1.0,
+   "middle": 0.1053,
+   "wrist": 1.0,
+   "box_a": 1.0,
+   "box_b": 1.0,
+   "box_c": 1.0
+  },
+  "reprojection_error_px": {
+   "mean": 0.2291,
+   "max": 1.5913
+  },
+  "focal_length_px": 289.7056,
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "retarget": {
+  "joints": [
+   "gx",
+   "gy",
+   "gz",
+   "gyaw",
+   "pad_l",
+   "pad_r"
+  ],
+  "pad_error_mm": {
+   "tip_pad_l": 0.2924,
+   "tip_pad_r": 0.237
+  },
+  "pad_error_max_mm": 1.1425,
+  "wrist_error_mm": 20.0036,
+  "iterations_mean": 4.6106,
+  "iterations_max": 7,
+  "max_joint_speed": {
+   "gx": 0.002,
+   "gy": 0.1752,
+   "gz": 0.1621,
+   "gyaw": 0.0604,
+   "pad_l": 0.035,
+   "pad_r": 0.0356
+  },
+  "largest_share_of_speed_limit": 0.3505,
+  "steps_outside_joint_limits": 0,
+  "pad_to_box_gap_in_contact_frames_mm": {
+   "mean": 7.9854,
+   "min": 6.6724
+  },
+  "human_tip_radius_mm": 9.0
+ },
+ "wrench": {
+  "directions": 512,
+  "cone_edges": 8,
+  "friction": 0.1,
+  "tolerance": 0.1,
+  "variance": 0.1,
+  "object_radius_m": 0.0656,
+  "slide": {
+   "0cm": {
+    "cws": 1.0,
+    "location": 1.0
+   },
+   "1cm": {
+    "cws": 0.9904,
+    "location": 0.9394
+   },
+   "2cm": {
+    "cws": 0.9454,
+    "location": 0.7788
+   },
+   "2.9cm": {
+    "cws": 0.8875,
+    "location": 0.5912
+   },
+   "3.1cm": {
+    "cws": 0.6371,
+    "location": 0.5694
+   },
+   "4cm": {
+    "cws": 0.649,
+    "location": 0.5353
+   }
+  },
+  "step_of_table": 56,
+  "embodiments": {
+   "human_three_fingertips": {
+    "contacts": 3,
+    "directions_covered": 1.0,
+    "epsilon_exact": 0.0113,
+    "epsilon_sampled": 0.0736,
+    "cws_code_form": 1.0,
+    "cws_report_form": 1.0,
+    "cws_report_form_exponent": -0.0,
+    "missed": 0.0,
+    "location_reward": 1.0
+   },
+   "robot_two_flat_pads": {
+    "contacts": 8,
+    "directions_covered": 1.0,
+    "epsilon_exact": 0.0339,
+    "epsilon_sampled": 0.1569,
+    "cws_code_form": 0.8924,
+    "cws_report_form": 0.0,
+    "cws_report_form_exponent": 65.2289,
+    "missed": 0.0,
+    "location_reward": 0.325
+   },
+   "two_point_contacts": {
+    "contacts": 2,
+    "directions_covered": 1.0,
+    "epsilon_exact": 0.0,
+    "epsilon_sampled": 0.0465,
+    "cws_code_form": 0.9708,
+    "cws_report_form": 0.0,
+    "cws_report_form_exponent": 16.3446,
+    "missed": 0.0,
+    "location_reward": 0.6751
+   },
+   "robot_one_pad_only": {
+    "contacts": 4,
+    "directions_covered": 0.7227,
+    "epsilon_exact": 0.0,
+    "epsilon_sampled": 0.0,
+    "cws_code_form": 0.5916,
+    "cws_report_form": 0.0,
+    "cws_report_form_exponent": 521.4215,
+    "missed": 0.2734,
+    "location_reward": 0.0021
+   }
+  },
+  "epsilon_sampled_by_number_of_directions": {
+   "64": 0.1237,
+   "512": 0.0736,
+   "4096": 0.0399,
+   "32768": 0.027
+  },
+  "epsilon_exact_human": 0.0113,
+  "by_friction": {
+   "0.1": {
+    "cws_code_form": 0.8924,
+    "epsilon_exact_human": 0.0113
+   },
+   "0.5": {
+    "cws_code_form": 0.9176,
+    "epsilon_exact_human": 0.0624
+   }
+  }
+ },
+ "ground": {
+  "helper_gains": {
+   "k_lin": 50.0,
+   "d_lin": 10.0,
+   "k_ang": 1.0,
+   "d_ang": 0.02,
+   "max_force": 60.0,
+   "max_torque": 60.0
+  },
+  "helper_schedule": [
+   1.0,
+   0.75,
+   0.5,
+   0.25,
+   0.1,
+   0.05,
+   0.025,
+   0.01,
+   0.0
+  ],
+  "weights": {
+   "object": 20.0,
+   "cws": 10.0,
+   "missed": -1.0,
+   "unintended": -10.0,
+   "action": -0.002
+  },
+  "success_rule": {
+   "position_m": 0.15,
+   "rotation_deg": 40.0,
+   "solved_when_completion_above": 0.7
+  },
+  "open_loop_no_helper": {
+   "squeeze_mm": 0.0,
+   "completion": 0.5398,
+   "solved": false,
+   "keypoint_error_cm": 9.6396,
+   "final_position_error_cm": 15.1382,
+   "max_rotation_error_deg": 1.6084,
+   "object_reward": 0.4812,
+   "max_normal_force_n": 0.0,
+   "mean_helper_force_n": 0.0,
+   "action_cost": 0.0,
+   "voc_scale": 0.0,
+   "cws": 0.0,
+   "missed": 0.6372,
+   "unintended": 0.0,
+   "force_closure": 0.0,
+   "cws_in_contact": 0.0,
+   "reward_object_only": 9.6233,
+   "reward_with_contact": 8.9861,
+   "true_keypoint_error_cm": 9.6641,
+   "true_final_position_error_cm": 15.0853
+  },
+  "open_loop_full_helper": {
+   "squeeze_mm": 0.0,
+   "completion": 1.0,
+   "solved": true,
+   "keypoint_error_cm": 0.8001,
+   "final_position_error_cm": 0.0195,
+   "max_rotation_error_deg": 0.6454,
+   "object_reward": 0.9257,
+   "max_normal_force_n": 0.1914,
+   "mean_helper_force_n": 1.5413,
+   "action_cost": 0.0,
+   "voc_scale": 1.0,
+   "cws": 0.08,
+   "missed": 0.5386,
+   "unintended": 0.0,
+   "force_closure": 0.0981,
+   "cws_in_contact": 0.1255,
+   "reward_object_only": 18.5149,
+   "reward_with_contact": 18.7761,
+   "true_keypoint_error_cm": 0.858,
+   "true_final_position_error_cm": 0.0501
+  },
+  "squeeze_12mm_no_helper": {
+   "squeeze_mm": 12.0,
+   "completion": 1.0,
+   "solved": true,
+   "keypoint_error_cm": 0.1176,
+   "final_position_error_cm": 0.084,
+   "max_rotation_error_deg": 1.4774,
+   "object_reward": 0.9883,
+   "max_normal_force_n": 4.9926,
+   "mean_helper_force_n": 0.0,
+   "action_cost": 0.0003,
+   "voc_scale": 0.0,
+   "cws": 0.5674,
+   "missed": 0.0001,
+   "unintended": 0.0,
+   "force_closure": 0.6343,
+   "cws_in_contact": 0.8905,
+   "reward_object_only": 19.7663,
+   "reward_with_contact": 25.4401,
+   "true_keypoint_error_cm": 0.2081,
+   "true_final_position_error_cm": 0.0311
+  },
+  "squeeze_12mm_full_helper": {
+   "squeeze_mm": 12.0,
+   "completion": 1.0,
+   "solved": true,
+   "keypoint_error_cm": 0.0726,
+   "final_position_error_cm": 0.019,
+   "max_rotation_error_deg": 1.6511,
+   "object_reward": 0.9928,
+   "max_normal_force_n": 4.986,
+   "mean_helper_force_n": 1.4829,
+   "action_cost": 0.0003,
+   "voc_scale": 1.0,
+   "cws": 0.5676,
+   "missed": 0.0008,
+   "unintended": 0.0,
+   "force_closure": 0.6334,
+   "cws_in_contact": 0.8908,
+   "reward_object_only": 19.8555,
+   "reward_with_contact": 25.5309,
+   "true_keypoint_error_cm": 0.2201,
+   "true_final_position_error_cm": 0.0499
+  },
+  "smallest_squeeze_solved_without_helper_mm": 10.0,
+  "one_pad_pushes": {
+   "1": {
+    "completion": 1.0,
+    "solved": true,
+    "keypoint_error_cm": 1.0202,
+    "final_position_error_cm": 0.0194,
+    "max_rotation_error_deg": 0.9506,
+    "object_reward": 0.9066,
+    "max_normal_force_n": 0.6714,
+    "mean_helper_force_n": 1.733,
+    "action_cost": 0.0005,
+    "voc_scale": 1.0,
+    "cws": 0.2441,
+    "missed": 0.3355,
+    "unintended": 0.0,
+    "force_closure": 0.2959,
+    "cws_in_contact": 0.3832,
+    "reward_object_only": 18.1315,
+    "reward_with_contact": 20.2375
+   },
+   "0": {
+    "completion": 0.5398,
+    "solved": false,
+    "keypoint_error_cm": 9.624,
+    "final_position_error_cm": 15.1219,
+    "max_rotation_error_deg": 4.5906,
+    "object_reward": 0.4819,
+    "max_normal_force_n": 1.8165,
+    "mean_helper_force_n": 0.0,
+    "action_cost": 0.0005,
+    "voc_scale": 0.0,
+    "cws": 0.0921,
+    "missed": 0.5296,
+    "unintended": 0.0,
+    "force_closure": 0.1036,
+    "cws_in_contact": 0.1445,
+    "reward_object_only": 9.6378,
+    "reward_with_contact": 10.0291
+   }
+  },
+  "choice_by_helper_strength": {
+   "1": {
+    "reward_object_only": {
+     "squeeze_mm": 20.0,
+     "reward": 19.8591,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1142,
+     "max_normal_force_n": 14.1704
+    },
+    "reward_with_contact": {
+     "squeeze_mm": 12.0,
+     "reward": 25.5309,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1176,
+     "max_normal_force_n": 4.9926
+    },
+    "reward_spread": {
+     "object_term_weighted": 1.612,
+     "with_contact": 6.7806
+    }
+   },
+   "0.75": {
+    "reward_object_only": {
+     "squeeze_mm": 16.0,
+     "reward": 19.81,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1111,
+     "max_normal_force_n": 9.5503
+    },
+    "reward_with_contact": {
+     "squeeze_mm": 12.0,
+     "reward": 25.4837,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1176,
+     "max_normal_force_n": 4.9926
+    },
+    "reward_spread": {
+     "object_term_weighted": 2.01,
+     "with_contact": 7.5677
+    }
+   },
+   "0.5": {
+    "reward_object_only": {
+     "squeeze_mm": 16.0,
+     "reward": 19.8071,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1111,
+     "max_normal_force_n": 9.5503
+    },
+    "reward_with_contact": {
+     "squeeze_mm": 12.0,
+     "reward": 25.4799,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1176,
+     "max_normal_force_n": 4.9926
+    },
+    "reward_spread": {
+     "object_term_weighted": 3.1699,
+     "with_contact": 8.8483
+    }
+   },
+   "0.25": {
+    "reward_object_only": {
+     "squeeze_mm": 16.0,
+     "reward": 19.7961,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1111,
+     "max_normal_force_n": 9.5503
+    },
+    "reward_with_contact": {
+     "squeeze_mm": 12.0,
+     "reward": 25.4644,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1176,
+     "max_normal_force_n": 4.9926
+    },
+    "reward_spread": {
+     "object_term_weighted": 4.7504,
+     "with_contact": 11.0559
+    }
+   },
+   "0.1": {
+    "reward_object_only": {
+     "squeeze_mm": 16.0,
+     "reward": 19.7866,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1111,
+     "max_normal_force_n": 9.5503
+    },
+    "reward_with_contact": {
+     "squeeze_mm": 12.0,
+     "reward": 25.4515,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1176,
+     "max_normal_force_n": 4.9926
+    },
+    "reward_spread": {
+     "object_term_weighted": 10.0931,
+     "with_contact": 16.3941
+    }
+   },
+   "0.05": {
+    "reward_object_only": {
+     "squeeze_mm": 16.0,
+     "reward": 19.7829,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1111,
+     "max_normal_force_n": 9.5503
+    },
+    "reward_with_contact": {
+     "squeeze_mm": 12.0,
+     "reward": 25.4457,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1176,
+     "max_normal_force_n": 4.9926
+    },
+    "reward_spread": {
+     "object_term_weighted": 10.163,
+     "with_contact": 16.4554
+    }
+   },
+   "0.025": {
+    "reward_object_only": {
+     "squeeze_mm": 16.0,
+     "reward": 19.7811,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1111,
+     "max_normal_force_n": 9.5503
+    },
+    "reward_with_contact": {
+     "squeeze_mm": 12.0,
+     "reward": 25.443,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1176,
+     "max_normal_force_n": 4.9926
+    },
+    "reward_spread": {
+     "object_term_weighted": 10.1582,
+     "with_contact": 16.4548
+    }
+   },
+   "0.01": {
+    "reward_object_only": {
+     "squeeze_mm": 16.0,
+     "reward": 19.7799,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1111,
+     "max_normal_force_n": 9.5503
+    },
+    "reward_with_contact": {
+     "squeeze_mm": 12.0,
+     "reward": 25.4412,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1176,
+     "max_normal_force_n": 4.9926
+    },
+    "reward_spread": {
+     "object_term_weighted": 10.1598,
+     "with_contact": 16.4543
+    }
+   },
+   "0": {
+    "reward_object_only": {
+     "squeeze_mm": 16.0,
+     "reward": 19.7792,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1111,
+     "max_normal_force_n": 9.5503
+    },
+    "reward_with_contact": {
+     "squeeze_mm": 12.0,
+     "reward": 25.4401,
+     "solved_without_helper": true,
+     "keypoint_error_without_helper_cm": 0.1176,
+     "max_normal_force_n": 4.9926
+    },
+    "reward_spread": {
+     "object_term_weighted": 10.1559,
+     "with_contact": 16.4539
+    }
+   }
+  },
+  "sweep": [
+   {
+    "squeeze_mm": 0.0,
+    "voc_scale": 1.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.8001,
+    "true_keypoint_error_cm": 0.858,
+    "object_reward": 0.9257,
+    "cws": 0.08,
+    "cws_in_contact": 0.1255,
+    "missed": 0.5386,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.1914,
+    "mean_helper_force_n": 1.5413,
+    "reward_object_only": 18.5149,
+    "reward_with_contact": 18.7761
+   },
+   {
+    "squeeze_mm": 2.0,
+    "voc_scale": 1.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.8009,
+    "true_keypoint_error_cm": 0.8612,
+    "object_reward": 0.9257,
+    "cws": 0.0877,
+    "cws_in_contact": 0.1376,
+    "missed": 0.5275,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.2732,
+    "mean_helper_force_n": 1.5665,
+    "reward_object_only": 18.5138,
+    "reward_with_contact": 18.8632
+   },
+   {
+    "squeeze_mm": 4.0,
+    "voc_scale": 1.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.8208,
+    "true_keypoint_error_cm": 0.8844,
+    "object_reward": 0.9239,
+    "cws": 0.0863,
+    "cws_in_contact": 0.1355,
+    "missed": 0.527,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.3517,
+    "mean_helper_force_n": 1.599,
+    "reward_object_only": 18.4787,
+    "reward_with_contact": 18.815
+   },
+   {
+    "squeeze_mm": 6.0,
+    "voc_scale": 1.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.8493,
+    "true_keypoint_error_cm": 0.9164,
+    "object_reward": 0.9215,
+    "cws": 0.0848,
+    "cws_in_contact": 0.1331,
+    "missed": 0.5272,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.4342,
+    "mean_helper_force_n": 1.6324,
+    "reward_object_only": 18.4292,
+    "reward_with_contact": 18.7503
+   },
+   {
+    "squeeze_mm": 8.0,
+    "voc_scale": 1.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.9543,
+    "true_keypoint_error_cm": 1.0387,
+    "object_reward": 0.9124,
+    "cws": 0.3122,
+    "cws_in_contact": 0.4901,
+    "missed": 0.2647,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.8948,
+    "mean_helper_force_n": 1.6422,
+    "reward_object_only": 18.2471,
+    "reward_with_contact": 21.1049
+   },
+   {
+    "squeeze_mm": 10.0,
+    "voc_scale": 1.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.152,
+    "true_keypoint_error_cm": 0.3069,
+    "object_reward": 0.985,
+    "cws": 0.5411,
+    "cws_in_contact": 0.8493,
+    "missed": 0.027,
+    "unintended": 0.0,
+    "max_normal_force_n": 2.7306,
+    "mean_helper_force_n": 1.5498,
+    "reward_object_only": 19.7,
+    "reward_with_contact": 25.0841
+   },
+   {
+    "squeeze_mm": 12.0,
+    "voc_scale": 1.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.0726,
+    "true_keypoint_error_cm": 0.2201,
+    "object_reward": 0.9928,
+    "cws": 0.5676,
+    "cws_in_contact": 0.8908,
+    "missed": 0.0008,
+    "unintended": 0.0,
+    "max_normal_force_n": 4.986,
+    "mean_helper_force_n": 1.4829,
+    "reward_object_only": 19.8555,
+    "reward_with_contact": 25.5309
+   },
+   {
+    "squeeze_mm": 14.0,
+    "voc_scale": 1.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.0722,
+    "true_keypoint_error_cm": 0.2194,
+    "object_reward": 0.9928,
+    "cws": 0.5679,
+    "cws_in_contact": 0.8913,
+    "missed": 0.0,
+    "unintended": 0.0229,
+    "max_normal_force_n": 7.2548,
+    "mean_helper_force_n": 1.4824,
+    "reward_object_only": 19.8562,
+    "reward_with_contact": 25.3062
+   },
+   {
+    "squeeze_mm": 16.0,
+    "voc_scale": 1.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.0729,
+    "true_keypoint_error_cm": 0.2192,
+    "object_reward": 0.9927,
+    "cws": 0.568,
+    "cws_in_contact": 0.8914,
+    "missed": 0.0,
+    "unintended": 0.0473,
+    "max_normal_force_n": 9.5486,
+    "mean_helper_force_n": 1.481,
+    "reward_object_only": 19.8548,
+    "reward_with_contact": 25.0614
+   },
+   {
+    "squeeze_mm": 18.0,
+    "voc_scale": 1.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.0729,
+    "true_keypoint_error_cm": 0.2181,
+    "object_reward": 0.9927,
+    "cws": 0.568,
+    "cws_in_contact": 0.8914,
+    "missed": 0.0,
+    "unintended": 0.0718,
+    "max_normal_force_n": 11.8582,
+    "mean_helper_force_n": 1.4809,
+    "reward_object_only": 19.855,
+    "reward_with_contact": 24.8164
+   },
+   {
+    "squeeze_mm": 20.0,
+    "voc_scale": 1.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.0708,
+    "true_keypoint_error_cm": 0.2165,
+    "object_reward": 0.993,
+    "cws": 0.5678,
+    "cws_in_contact": 0.8912,
+    "missed": 0.0,
+    "unintended": 0.1057,
+    "max_normal_force_n": 14.1768,
+    "mean_helper_force_n": 1.4849,
+    "reward_object_only": 19.8591,
+    "reward_with_contact": 24.4806
+   },
+   {
+    "squeeze_mm": 0.0,
+    "voc_scale": 0.25,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 3.5581,
+    "true_keypoint_error_cm": 3.553,
+    "object_reward": 0.7523,
+    "cws": 0.0,
+    "cws_in_contact": 0.0,
+    "missed": 0.6372,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.0,
+    "mean_helper_force_n": 0.7948,
+    "reward_object_only": 15.0456,
+    "reward_with_contact": 14.4085
+   },
+   {
+    "squeeze_mm": 2.0,
+    "voc_scale": 0.25,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 3.5581,
+    "true_keypoint_error_cm": 3.553,
+    "object_reward": 0.7523,
+    "cws": 0.0,
+    "cws_in_contact": 0.0,
+    "missed": 0.6372,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.0,
+    "mean_helper_force_n": 0.7948,
+    "reward_object_only": 15.0456,
+    "reward_with_contact": 14.4085
+   },
+   {
+    "squeeze_mm": 4.0,
+    "voc_scale": 0.25,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 3.5581,
+    "true_keypoint_error_cm": 3.553,
+    "object_reward": 0.7523,
+    "cws": 0.0,
+    "cws_in_contact": 0.0,
+    "missed": 0.6372,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.0,
+    "mean_helper_force_n": 0.7948,
+    "reward_object_only": 15.0456,
+    "reward_with_contact": 14.4085
+   },
+   {
+    "squeeze_mm": 6.0,
+    "voc_scale": 0.25,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 3.5575,
+    "true_keypoint_error_cm": 3.5524,
+    "object_reward": 0.7523,
+    "cws": 0.0346,
+    "cws_in_contact": 0.0543,
+    "missed": 0.5986,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.2186,
+    "mean_helper_force_n": 0.7945,
+    "reward_object_only": 15.0467,
+    "reward_with_contact": 14.794
+   },
+   {
+    "squeeze_mm": 8.0,
+    "voc_scale": 0.25,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 3.556,
+    "true_keypoint_error_cm": 3.5506,
+    "object_reward": 0.7525,
+    "cws": 0.0971,
+    "cws_in_contact": 0.1524,
+    "missed": 0.5218,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.9975,
+    "mean_helper_force_n": 0.7942,
+    "reward_object_only": 15.0502,
+    "reward_with_contact": 15.4996
+   },
+   {
+    "squeeze_mm": 10.0,
+    "voc_scale": 0.25,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.4766,
+    "true_keypoint_error_cm": 0.5041,
+    "object_reward": 0.9543,
+    "cws": 0.5327,
+    "cws_in_contact": 0.836,
+    "missed": 0.0295,
+    "unintended": 0.0,
+    "max_normal_force_n": 2.7454,
+    "mean_helper_force_n": 0.431,
+    "reward_object_only": 19.086,
+    "reward_with_contact": 24.3831
+   },
+   {
+    "squeeze_mm": 12.0,
+    "voc_scale": 0.25,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.107,
+    "true_keypoint_error_cm": 0.2044,
+    "object_reward": 0.9894,
+    "cws": 0.5677,
+    "cws_in_contact": 0.891,
+    "missed": 0.0002,
+    "unintended": 0.0,
+    "max_normal_force_n": 4.9893,
+    "mean_helper_force_n": 0.3808,
+    "reward_object_only": 19.7872,
+    "reward_with_contact": 25.4644
+   },
+   {
+    "squeeze_mm": 14.0,
+    "voc_scale": 0.25,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.1042,
+    "true_keypoint_error_cm": 0.2026,
+    "object_reward": 0.9896,
+    "cws": 0.5672,
+    "cws_in_contact": 0.8902,
+    "missed": 0.0,
+    "unintended": 0.0226,
+    "max_normal_force_n": 7.2585,
+    "mean_helper_force_n": 0.3803,
+    "reward_object_only": 19.7928,
+    "reward_with_contact": 25.2393
+   },
+   {
+    "squeeze_mm": 16.0,
+    "voc_scale": 0.25,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.1026,
+    "true_keypoint_error_cm": 0.2015,
+    "object_reward": 0.9898,
+    "cws": 0.5673,
+    "cws_in_contact": 0.8903,
+    "missed": 0.0,
+    "unintended": 0.0477,
+    "max_normal_force_n": 9.5492,
+    "mean_helper_force_n": 0.38,
+    "reward_object_only": 19.7961,
+    "reward_with_contact": 24.9918
+   },
+   {
+    "squeeze_mm": 18.0,
+    "voc_scale": 0.25,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.1037,
+    "true_keypoint_error_cm": 0.2022,
+    "object_reward": 0.9897,
+    "cws": 0.5673,
+    "cws_in_contact": 0.8904,
+    "missed": 0.0,
+    "unintended": 0.072,
+    "max_normal_force_n": 11.8554,
+    "mean_helper_force_n": 0.3798,
+    "reward_object_only": 19.7937,
+    "reward_with_contact": 24.7467
+   },
+   {
+    "squeeze_mm": 20.0,
+    "voc_scale": 0.25,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.1062,
+    "true_keypoint_error_cm": 0.2033,
+    "object_reward": 0.9894,
+    "cws": 0.5672,
+    "cws_in_contact": 0.8902,
+    "missed": 0.0,
+    "unintended": 0.1064,
+    "max_normal_force_n": 14.1721,
+    "mean_helper_force_n": 0.3802,
+    "reward_object_only": 19.7889,
+    "reward_with_contact": 24.3977
+   },
+   {
+    "squeeze_mm": 0.0,
+    "voc_scale": 0.0,
+    "solved": false,
+    "completion": 0.5398,
+    "keypoint_error_cm": 9.6396,
+    "true_keypoint_error_cm": 9.6641,
+    "object_reward": 0.4812,
+    "cws": 0.0,
+    "cws_in_contact": 0.0,
+    "missed": 0.6372,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.0,
+    "mean_helper_force_n": 0.0,
+    "reward_object_only": 9.6233,
+    "reward_with_contact": 8.9861
+   },
+   {
+    "squeeze_mm": 2.0,
+    "voc_scale": 0.0,
+    "solved": false,
+    "completion": 0.5398,
+    "keypoint_error_cm": 9.6396,
+    "true_keypoint_error_cm": 9.6641,
+    "object_reward": 0.4812,
+    "cws": 0.0,
+    "cws_in_contact": 0.0,
+    "missed": 0.6372,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.0,
+    "mean_helper_force_n": 0.0,
+    "reward_object_only": 9.6233,
+    "reward_with_contact": 8.9861
+   },
+   {
+    "squeeze_mm": 4.0,
+    "voc_scale": 0.0,
+    "solved": false,
+    "completion": 0.5398,
+    "keypoint_error_cm": 9.6396,
+    "true_keypoint_error_cm": 9.6641,
+    "object_reward": 0.4812,
+    "cws": 0.0,
+    "cws_in_contact": 0.0,
+    "missed": 0.6372,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.0,
+    "mean_helper_force_n": 0.0,
+    "reward_object_only": 9.6233,
+    "reward_with_contact": 8.9861
+   },
+   {
+    "squeeze_mm": 6.0,
+    "voc_scale": 0.0,
+    "solved": false,
+    "completion": 0.5398,
+    "keypoint_error_cm": 9.6396,
+    "true_keypoint_error_cm": 9.6641,
+    "object_reward": 0.4812,
+    "cws": 0.0,
+    "cws_in_contact": 0.0,
+    "missed": 0.6372,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.0,
+    "mean_helper_force_n": 0.0,
+    "reward_object_only": 9.6233,
+    "reward_with_contact": 8.9861
+   },
+   {
+    "squeeze_mm": 8.0,
+    "voc_scale": 0.0,
+    "solved": false,
+    "completion": 0.5398,
+    "keypoint_error_cm": 9.6331,
+    "true_keypoint_error_cm": 9.6577,
+    "object_reward": 0.4813,
+    "cws": 0.0343,
+    "cws_in_contact": 0.0538,
+    "missed": 0.5963,
+    "unintended": 0.0,
+    "max_normal_force_n": 0.208,
+    "mean_helper_force_n": 0.0,
+    "reward_object_only": 9.6264,
+    "reward_with_contact": 9.3727
+   },
+   {
+    "squeeze_mm": 10.0,
+    "voc_scale": 0.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.7964,
+    "true_keypoint_error_cm": 0.8152,
+    "object_reward": 0.9263,
+    "cws": 0.5126,
+    "cws_in_contact": 0.8045,
+    "missed": 0.0291,
+    "unintended": 0.0,
+    "max_normal_force_n": 2.7918,
+    "mean_helper_force_n": 0.0,
+    "reward_object_only": 18.5265,
+    "reward_with_contact": 23.6236
+   },
+   {
+    "squeeze_mm": 12.0,
+    "voc_scale": 0.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.1176,
+    "true_keypoint_error_cm": 0.2081,
+    "object_reward": 0.9883,
+    "cws": 0.5674,
+    "cws_in_contact": 0.8905,
+    "missed": 0.0001,
+    "unintended": 0.0,
+    "max_normal_force_n": 4.9926,
+    "mean_helper_force_n": 0.0,
+    "reward_object_only": 19.7663,
+    "reward_with_contact": 25.4401
+   },
+   {
+    "squeeze_mm": 14.0,
+    "voc_scale": 0.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.113,
+    "true_keypoint_error_cm": 0.2051,
+    "object_reward": 0.9888,
+    "cws": 0.5671,
+    "cws_in_contact": 0.89,
+    "missed": 0.0,
+    "unintended": 0.0222,
+    "max_normal_force_n": 7.2609,
+    "mean_helper_force_n": 0.0,
+    "reward_object_only": 19.7755,
+    "reward_with_contact": 25.2241
+   },
+   {
+    "squeeze_mm": 16.0,
+    "voc_scale": 0.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.1111,
+    "true_keypoint_error_cm": 0.204,
+    "object_reward": 0.989,
+    "cws": 0.5672,
+    "cws_in_contact": 0.8901,
+    "missed": 0.0,
+    "unintended": 0.0475,
+    "max_normal_force_n": 9.5503,
+    "mean_helper_force_n": 0.0,
+    "reward_object_only": 19.7792,
+    "reward_with_contact": 24.9762
+   },
+   {
+    "squeeze_mm": 18.0,
+    "voc_scale": 0.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.1118,
+    "true_keypoint_error_cm": 0.2047,
+    "object_reward": 0.9889,
+    "cws": 0.5672,
+    "cws_in_contact": 0.8902,
+    "missed": 0.0,
+    "unintended": 0.072,
+    "max_normal_force_n": 11.855,
+    "mean_helper_force_n": 0.0,
+    "reward_object_only": 19.7777,
+    "reward_with_contact": 24.7295
+   },
+   {
+    "squeeze_mm": 20.0,
+    "voc_scale": 0.0,
+    "solved": true,
+    "completion": 1.0,
+    "keypoint_error_cm": 0.1142,
+    "true_keypoint_error_cm": 0.2055,
+    "object_reward": 0.9887,
+    "cws": 0.5671,
+    "cws_in_contact": 0.8901,
+    "missed": 0.0,
+    "unintended": 0.1064,
+    "max_normal_force_n": 14.1704,
+    "mean_helper_force_n": 0.0,
+    "reward_object_only": 19.7731,
+    "reward_with_contact": 24.3807
+   }
+  ]
+ },
+ "noise": {
+  "0mm": {
+   "runs": [
+    {
+     "seed": 0,
+     "reward_with_contact": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 4.9911,
+      "true_keypoint_error_cm": 0.2009,
+      "true_final_position_error_cm": 0.0361
+     },
+     "reward_object_only": {
+      "squeeze_mm": 20.0,
+      "solved": true,
+      "max_normal_force_n": 14.1675,
+      "true_keypoint_error_cm": 0.1984,
+      "true_final_position_error_cm": 0.0349
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.6485,
+      "true_final_position_error_cm": 15.066
+     }
+    },
+    {
+     "seed": 1,
+     "reward_with_contact": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 4.9911,
+      "true_keypoint_error_cm": 0.2009,
+      "true_final_position_error_cm": 0.0361
+     },
+     "reward_object_only": {
+      "squeeze_mm": 20.0,
+      "solved": true,
+      "max_normal_force_n": 14.1675,
+      "true_keypoint_error_cm": 0.1984,
+      "true_final_position_error_cm": 0.0349
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.6485,
+      "true_final_position_error_cm": 15.066
+     }
+    },
+    {
+     "seed": 2,
+     "reward_with_contact": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 4.9911,
+      "true_keypoint_error_cm": 0.2009,
+      "true_final_position_error_cm": 0.0361
+     },
+     "reward_object_only": {
+      "squeeze_mm": 20.0,
+      "solved": true,
+      "max_normal_force_n": 14.1675,
+      "true_keypoint_error_cm": 0.1984,
+      "true_final_position_error_cm": 0.0349
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.6485,
+      "true_final_position_error_cm": 15.066
+     }
+    }
+   ],
+   "solved_reward_with_contact": 3,
+   "solved_reward_object_only": 3,
+   "solved_open_loop": 0,
+   "true_keypoint_error_cm_reward_with_contact": 0.2009,
+   "true_keypoint_error_cm_reward_object_only": 0.1984,
+   "true_keypoint_error_cm_open_loop": 9.6485,
+   "mean_force_n_reward_with_contact": 4.9911,
+   "mean_force_n_reward_object_only": 14.1675
+  },
+  "2mm": {
+   "runs": [
+    {
+     "seed": 0,
+     "reward_with_contact": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 4.9926,
+      "true_keypoint_error_cm": 0.2081,
+      "true_final_position_error_cm": 0.0311
+     },
+     "reward_object_only": {
+      "squeeze_mm": 20.0,
+      "solved": true,
+      "max_normal_force_n": 14.1704,
+      "true_keypoint_error_cm": 0.2055,
+      "true_final_position_error_cm": 0.0321
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.6641,
+      "true_final_position_error_cm": 15.0853
+     }
+    },
+    {
+     "seed": 1,
+     "reward_with_contact": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 4.9973,
+      "true_keypoint_error_cm": 0.2082,
+      "true_final_position_error_cm": 0.0196
+     },
+     "reward_object_only": {
+      "squeeze_mm": 20.0,
+      "solved": true,
+      "max_normal_force_n": 14.1746,
+      "true_keypoint_error_cm": 0.2022,
+      "true_final_position_error_cm": 0.0175
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.6655,
+      "true_final_position_error_cm": 15.0908
+     }
+    },
+    {
+     "seed": 2,
+     "reward_with_contact": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 4.9724,
+      "true_keypoint_error_cm": 0.2239,
+      "true_final_position_error_cm": 0.0755
+     },
+     "reward_object_only": {
+      "squeeze_mm": 20.0,
+      "solved": true,
+      "max_normal_force_n": 14.133,
+      "true_keypoint_error_cm": 0.2232,
+      "true_final_position_error_cm": 0.0812
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.6729,
+      "true_final_position_error_cm": 15.0981
+     }
+    }
+   ],
+   "solved_reward_with_contact": 3,
+   "solved_reward_object_only": 3,
+   "solved_open_loop": 0,
+   "true_keypoint_error_cm_reward_with_contact": 0.2134,
+   "true_keypoint_error_cm_reward_object_only": 0.2103,
+   "true_keypoint_error_cm_open_loop": 9.6675,
+   "mean_force_n_reward_with_contact": 4.9874,
+   "mean_force_n_reward_object_only": 14.1593
+  },
+  "5mm": {
+   "runs": [
+    {
+     "seed": 0,
+     "reward_with_contact": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 5.0482,
+      "true_keypoint_error_cm": 0.2313,
+      "true_final_position_error_cm": 0.0261
+     },
+     "reward_object_only": {
+      "squeeze_mm": 20.0,
+      "solved": true,
+      "max_normal_force_n": 14.2277,
+      "true_keypoint_error_cm": 0.2371,
+      "true_final_position_error_cm": 0.047
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.6701,
+      "true_final_position_error_cm": 15.0626
+     }
+    },
+    {
+     "seed": 1,
+     "reward_with_contact": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 5.0291,
+      "true_keypoint_error_cm": 0.2483,
+      "true_final_position_error_cm": 0.0709
+     },
+     "reward_object_only": {
+      "squeeze_mm": 20.0,
+      "solved": true,
+      "max_normal_force_n": 14.2059,
+      "true_keypoint_error_cm": 0.2202,
+      "true_final_position_error_cm": 0.0162
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.6803,
+      "true_final_position_error_cm": 15.1109
+     }
+    },
+    {
+     "seed": 2,
+     "reward_with_contact": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 4.9838,
+      "true_keypoint_error_cm": 0.2432,
+      "true_final_position_error_cm": 0.1024
+     },
+     "reward_object_only": {
+      "squeeze_mm": 20.0,
+      "solved": true,
+      "max_normal_force_n": 14.1525,
+      "true_keypoint_error_cm": 0.2448,
+      "true_final_position_error_cm": 0.1209
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.6876,
+      "true_final_position_error_cm": 15.1211
+     }
+    }
+   ],
+   "solved_reward_with_contact": 3,
+   "solved_reward_object_only": 3,
+   "solved_open_loop": 0,
+   "true_keypoint_error_cm_reward_with_contact": 0.2409,
+   "true_keypoint_error_cm_reward_object_only": 0.234,
+   "true_keypoint_error_cm_open_loop": 9.6793,
+   "mean_force_n_reward_with_contact": 5.0204,
+   "mean_force_n_reward_object_only": 14.1954
+  },
+  "10mm": {
+   "runs": [
+    {
+     "seed": 0,
+     "reward_with_contact": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 5.1252,
+      "true_keypoint_error_cm": 0.2835,
+      "true_final_position_error_cm": 0.0068
+     },
+     "reward_object_only": {
+      "squeeze_mm": 20.0,
+      "solved": true,
+      "max_normal_force_n": 14.3258,
+      "true_keypoint_error_cm": 0.2997,
+      "true_final_position_error_cm": 0.0515
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.7047,
+      "true_final_position_error_cm": 15.0683
+     }
+    },
+    {
+     "seed": 1,
+     "reward_with_contact": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 5.0917,
+      "true_keypoint_error_cm": 0.3132,
+      "true_final_position_error_cm": 0.1677
+     },
+     "reward_object_only": {
+      "squeeze_mm": 12.0,
+      "solved": true,
+      "max_normal_force_n": 5.0917,
+      "true_keypoint_error_cm": 0.3132,
+      "true_final_position_error_cm": 0.1677
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.6821,
+      "true_final_position_error_cm": 15.107
+     }
+    },
+    {
+     "seed": 2,
+     "reward_with_contact": {
+      "squeeze_mm": 10.0,
+      "solved": true,
+      "max_normal_force_n": 2.8049,
+      "true_keypoint_error_cm": 0.7597,
+      "true_final_position_error_cm": 0.0412
+     },
+     "reward_object_only": {
+      "squeeze_mm": 20.0,
+      "solved": true,
+      "max_normal_force_n": 14.1847,
+      "true_keypoint_error_cm": 0.2921,
+      "true_final_position_error_cm": 0.2105
+     },
+     "open_loop": {
+      "solved": false,
+      "true_keypoint_error_cm": 9.6949,
+      "true_final_position_error_cm": 15.131
+     }
+    }
+   ],
+   "solved_reward_with_contact": 3,
+   "solved_reward_object_only": 3,
+   "solved_open_loop": 0,
+   "true_keypoint_error_cm_reward_with_contact": 0.4521,
+   "true_keypoint_error_cm_reward_object_only": 0.3017,
+   "true_keypoint_error_cm_open_loop": 9.6939,
+   "mean_force_n_reward_with_contact": 4.3406,
+   "mean_force_n_reward_object_only": 11.2008
+  }
+ },
+ "export": {
+  "layout": "v3.0",
+  "rows": 113,
+  "fps": 20,
+  "columns": [
+   "observation.state",
+   "action",
+   "episode_index",
+   "frame_index",
+   "timestamp",
+   "next.done",
+   "index",
+   "task_index"
+  ],
+  "state_size": 13,
+  "action_size": 6,
+  "files_bytes": {
+   "data/chunk-000/file-000.parquet": 14767,
+   "meta/episodes/chunk-000/file-000.parquet": 2689,
+   "meta/info.json": 1618,
+   "meta/stats.json": 2393,
+   "meta/tasks.jsonl": 79
+  },
+  "largest_action_difference_after_read": 0.0,
+  "episode_solved": true
+ },
+ "figures": [
+  "video_keypoints.png",
+  "reconstruction_error.png",
+  "wrench_vs_location.png",
+  "grounding_sweep.png",
+  "replay_frames.png",
+  "replay.gif"
+ ],
+ "seconds": 191.1
+}

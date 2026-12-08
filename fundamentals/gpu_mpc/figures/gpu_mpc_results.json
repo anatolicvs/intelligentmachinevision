@@ -1,0 +1,394 @@
+{
+ "E1_systems": {
+  "car": {
+   "steps": 25,
+   "state_size": 6,
+   "input_size": 2,
+   "step_unknowns": 206,
+   "multipliers": 156,
+   "kkt_size": 362,
+   "kkt_nonzeros": 1370,
+   "kkt_entries": 131044,
+   "schur_size": 156,
+   "schur_nonzeros": 1208,
+   "schur_entries": 24336,
+   "schur_smallest_eigenvalue": 0.00040266670527478387,
+   "kkt_smallest_eigenvalue": -0.29848694502629186,
+   "step_difference_schur_vs_kkt": 1.609823385706477e-15,
+   "model_error_of_step": 2.0816681711721685e-15
+  },
+  "iiwa": {
+   "steps": 63,
+   "state_size": 14,
+   "input_size": 7,
+   "step_unknowns": 1337,
+   "multipliers": 896,
+   "kkt_size": 2233
+  }
+ },
+ "E2_preconditioners": {
+  "random, 30 steps, 6 states": {
+   "unknowns": 186,
+   "coupling_mu_max": 0.9569120149313998,
+   "condition": {
+    "none": 336.2210816500016,
+    "jacobi": 45.41665180712984,
+    "stair": 11.85966754073945
+   },
+   "iterations_1e-6": {
+    "none": 85,
+    "jacobi": 42,
+    "stair": 22
+   },
+   "condition_jacobi_over_stair": 3.8295046341828662,
+   "one_plus_mu_max_squared": 3.8295046341828707,
+   "stair_over_jacobi_iterations": 0.5238095238095238
+  },
+  "car, 25 steps, 6 states": {
+   "unknowns": 156,
+   "coupling_mu_max": 0.9948470109156129,
+   "condition": {
+    "none": 751.9779536655724,
+    "jacobi": 387.12424541316864,
+    "stair": 97.13019963949563
+   },
+   "iterations_1e-6": {
+    "none": 126,
+    "jacobi": 71,
+    "stair": 36
+   },
+   "condition_jacobi_over_stair": 3.985621844184432,
+   "one_plus_mu_max_squared": 3.9794145969589554,
+   "stair_over_jacobi_iterations": 0.5070422535211268
+  },
+  "iiwa arm, 63 steps, 14 states (from the GPU)": {
+   "unknowns": 896,
+   "coupling_mu_max": 0.9999802151559841,
+   "condition": {
+    "none": 19575031.48333072,
+    "jacobi": 101086.47878967178,
+    "stair": 25272.11486389821
+   },
+   "iterations_1e-6": {
+    "none": 3470,
+    "jacobi": 692,
+    "stair": 346
+   },
+   "condition_jacobi_over_stair": 3.999921626427716,
+   "one_plus_mu_max_squared": 3.9999208610153762,
+   "stair_over_jacobi_iterations": 0.5
+  }
+ },
+ "E3_horizon": {
+  "longer horizon, step 0.2 s": [
+   {
+    "steps": 10,
+    "dt_s": 0.2,
+    "unknowns": 66,
+    "none": 69,
+    "jacobi": 43,
+    "stair": 22
+   },
+   {
+    "steps": 25,
+    "dt_s": 0.2,
+    "unknowns": 156,
+    "none": 126,
+    "jacobi": 71,
+    "stair": 36
+   },
+   {
+    "steps": 50,
+    "dt_s": 0.2,
+    "unknowns": 306,
+    "none": 161,
+    "jacobi": 93,
+    "stair": 47
+   },
+   {
+    "steps": 100,
+    "dt_s": 0.2,
+    "unknowns": 606,
+    "none": 174,
+    "jacobi": 121,
+    "stair": 61
+   },
+   {
+    "steps": 150,
+    "dt_s": 0.2,
+    "unknowns": 906,
+    "none": 178,
+    "jacobi": 122,
+    "stair": 61
+   }
+  ],
+  "finer step, horizon 5 s": [
+   {
+    "steps": 10,
+    "dt_s": 0.5,
+    "unknowns": 66,
+    "none": 61,
+    "jacobi": 33,
+    "stair": 17
+   },
+   {
+    "steps": 25,
+    "dt_s": 0.2,
+    "unknowns": 156,
+    "none": 126,
+    "jacobi": 71,
+    "stair": 36
+   },
+   {
+    "steps": 50,
+    "dt_s": 0.1,
+    "unknowns": 306,
+    "none": 235,
+    "jacobi": 130,
+    "stair": 66
+   },
+   {
+    "steps": 100,
+    "dt_s": 0.05,
+    "unknowns": 606,
+    "none": 476,
+    "jacobi": 260,
+    "stair": 130
+   },
+   {
+    "steps": 200,
+    "dt_s": 0.025,
+    "unknowns": 1206,
+    "none": 949,
+    "jacobi": 520,
+    "stair": 260
+   }
+  ]
+ },
+ "E4_stop_rule": {
+  "source": {
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "job": "26171347",
+   "commit": "3a55f78",
+   "solve_index": 3000,
+   "rho": 0.0184884,
+   "accepted_alpha": 0.03125
+  },
+  "rule": {
+   "abs_tol_on_eta": 5e-05,
+   "max_iter": 167
+  },
+  "start_value": {
+   "relative_residual": 0.5133292586420795,
+   "energy_error": 0.04715882467663478,
+   "relative_error": 0.016060681141416122
+  },
+  "gpu_result": {
+   "relative_residual": 0.18614749693837826,
+   "energy_error": 0.023159665294581695,
+   "relative_error": 0.00736983996206892
+  },
+  "float64": {
+   "iterations_warm": 13,
+   "iterations_cold": 168,
+   "cold_reaches_limit_of_167": true,
+   "relative_residual_at_stop": 0.18633030098235584,
+   "energy_error_at_stop": 0.023149548667743,
+   "difference_to_gpu_result": 4.596130591045254e-05,
+   "best_relative_residual_in_400_iterations": 0.0004185843687472656,
+   "best_energy_error_in_400_iterations": 2.2838930573289196e-05
+  },
+  "float32": {
+   "iterations_warm": 13,
+   "iterations_cold": 168,
+   "cold_reaches_limit_of_167": true,
+   "relative_residual_at_stop": 0.18659085655108842,
+   "energy_error_at_stop": 0.023131895664069375,
+   "difference_to_gpu_result": 0.0001601429062542454,
+   "best_relative_residual_in_400_iterations": 0.0017017960965768277,
+   "best_energy_error_in_400_iterations": 0.0005707980684540981
+  },
+  "iterations_to_residual_1e-6_float64": {
+   "none_cold": 3470,
+   "none_warm": 3441,
+   "jacobi_cold": 692,
+   "jacobi_warm": 662,
+   "stair_cold": 346,
+   "stair_warm": 344
+  }
+ },
+ "E5_car_step": {
+  "objective_schur_pcg": 122.23939322045771,
+  "cg_iterations_to_1e-11": 46,
+  "objective_qp_solver": 122.23939322052448,
+  "state_difference_m": 9.758460706166261e-11,
+  "input_difference": 1.4440892925904336e-10,
+  "qp_solver": "CLARABEL through CVXPY, limits set very wide",
+  "step_against_real_limits": {
+   "planned_acceleration_max": 0.7689137022535357,
+   "limit_acceleration": 1.0,
+   "planned_steering_max_rad": 0.858614566382914,
+   "limit_steering_rad": 0.38,
+   "planned_steering_rate_max_rad_s": 4.29307283191457,
+   "limit_steering_rate_rad_s": 0.52
+  }
+ },
+ "E6_car_lap": {
+  "1 linear system for each cycle": {
+   "reached": true,
+   "time_s": 35.800000000000004,
+   "cycles": 179,
+   "linear_systems": 179,
+   "cte_rmse_m": 0.08346922189018428,
+   "cte_max_m": 0.38167763196003285,
+   "heading_rmse_deg": 5.086158840100123,
+   "cg_iterations_per_cycle_mean": 31.34078212290503,
+   "cg_iterations_per_cycle_max": 47,
+   "full_step_share": 0.9217877094972067,
+   "rejected_steps": 0,
+   "first_input_over_limit_share": 0.01675977653631285,
+   "first_system_of_cycle": {
+    "jacobi_cold": {
+     "mean": 66.90502793296089,
+     "max": 93
+    },
+    "jacobi_warm": {
+     "mean": 60.52808988764045,
+     "max": 88
+    },
+    "none_cold": {
+     "mean": 120.08938547486034,
+     "max": 155
+    },
+    "none_warm": {
+     "mean": 108.47752808988764,
+     "max": 147
+    },
+    "stair_cold": {
+     "mean": 33.96648044692738,
+     "max": 47
+    },
+    "stair_warm": {
+     "mean": 31.320224719101123,
+     "max": 47
+    },
+    "warm_start_residual_median": 0.14866055899243036
+   }
+  },
+  "3 linear systems for each cycle": {
+   "reached": true,
+   "time_s": 35.800000000000004,
+   "cycles": 179,
+   "linear_systems": 532,
+   "cte_rmse_m": 0.08151813369709071,
+   "cte_max_m": 0.38121182062613695,
+   "heading_rmse_deg": 5.000162320934483,
+   "cg_iterations_per_cycle_mean": 62.06145251396648,
+   "cg_iterations_per_cycle_max": 103,
+   "full_step_share": 0.6466165413533834,
+   "rejected_steps": 10,
+   "first_input_over_limit_share": 0.01675977653631285,
+   "first_system_of_cycle": {
+    "jacobi_cold": {
+     "mean": 66.8659217877095,
+     "max": 93
+    },
+    "jacobi_warm": {
+     "mean": 60.58426966292135,
+     "max": 89
+    },
+    "none_cold": {
+     "mean": 120.02234636871508,
+     "max": 155
+    },
+    "none_warm": {
+     "mean": 108.71910112359551,
+     "max": 143
+    },
+    "stair_cold": {
+     "mean": 33.95530726256983,
+     "max": 47
+    },
+    "stair_warm": {
+     "mean": 31.286516853932586,
+     "max": 47
+    },
+    "warm_start_residual_median": 0.15188009402836455
+   },
+   "later_systems_of_cycle": {
+    "jacobi_cold": {
+     "mean": 66.92067988668555,
+     "max": 93
+    },
+    "jacobi_warm": {
+     "mean": 30.586402266288953,
+     "max": 69
+    },
+    "none_cold": {
+     "mean": 120.0028328611898,
+     "max": 155
+    },
+    "none_warm": {
+     "mean": 48.172804532577906,
+     "max": 117
+    },
+    "stair_cold": {
+     "mean": 33.95750708215297,
+     "max": 47
+    },
+    "stair_warm": {
+     "mean": 15.594900849858357,
+     "max": 38
+    },
+    "warm_start_residual_median": 0.0006282762183618409
+   }
+  },
+  "settings": {
+   "cg_stop": "relative residual 1e-6",
+   "limits_in_the_plan": "none",
+   "limits_on_the_car": "the first input is cut to the actuator limits"
+  },
+  "iterative_mpc_reference": {
+   "source": "fundamentals/iterative_mpc/figures/iterative_mpc_results.json, E8_frames, world frame",
+   "cte_rmse_m": 0.07978084712681005,
+   "cte_max_m": 0.3785647272669578,
+   "time_s": 35.6,
+   "cycles": 178,
+   "solve_ms_median": 3.2274234108626842,
+   "limits_in_the_plan": "speed, inputs, input rates, lane with slack"
+  }
+ },
+ "E7_numpy_time": {
+  "note": "NumPy on one CPU, float64. These times show the cost of this teaching code. They are not a result of MPCGPU.",
+  "car": {
+   "unknowns": 156,
+   "schur_build_ms": 0.3252848982810974,
+   "preconditioner_build_ms": 0.12161070480942726,
+   "pcg_ms": 2.1641054190695286,
+   "pcg_iterations": 36,
+   "dense_kkt_solve_ms": 3.266206244006753,
+   "pcg_us_per_iteration": 60.11403941859802
+  },
+  "iiwa": {
+   "unknowns": 896,
+   "schur_build_ms": 0.424444442614913,
+   "preconditioner_build_ms": 1.0596143547445536,
+   "pcg_ms": 1.6406695358455181,
+   "pcg_iterations": 13,
+   "dense_schur_solve_ms": 20.791780669242144,
+   "pcg_us_per_iteration": 126.2053489111937
+  }
+ },
+ "meta": {
+  "host": "node-2076",
+  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "date": "2026-12-08 02:21:35",
+  "wall_seconds": 29.7,
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "figure_07_drawn": true,
+  "upstream": "A2R-Lab/MPCGPU, commit 3a55f78",
+  "fixture": true
+ }
+}

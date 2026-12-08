@@ -1,0 +1,261 @@
+{
+ "meta": {
+  "lesson": "lesson11_so101_task",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "0b4d8b4+dirty",
+  "slurm_job": "26042765",
+  "env": "pora",
+  "python": "3.11.18",
+  "device": "cpu",
+  "cpu": "AMD EPYC 7402 24-Core Processor",
+  "quick": false,
+  "versions": {
+   "mujoco": "4.0.1",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1"
+  }
+ },
+ "sources": {
+  "zero_action": "helpers.rollout of the Menagerie SO-101, dt 1/120 s, decimation 4, joint_targets() before each physics step; tests test_ex1_zero_action_*",
+  "zero_action.relative.speed_closed_form": "drift_speed() with MuJoCo's bias force at 0.5 s",
+  "zero_action.absolute.sag_closed_form_rad": "sag() with MuJoCo's bias force at the start",
+  "observation.sizes": "layout() of the terms of LAB train-a-robot-arm/04, /05, /06; test test_ex2_the_layouts_of_the_course_have_their_sizes",
+  "observation.swap": "a scripted relative-action policy (gain 0.05) for 3 s; test test_ex2_a_swap_of_two_blocks_keeps_the_shape_and_breaks_the_policy",
+  "observation.privileged": "privileged() with helpers.DEPLOYABLE; test test_ex2_the_student_gets_no_privileged_term",
+  "counts.intervals": "Wilson intervals of vla/vla_lab/benchmark_stats.py; test test_ex3_teacher_and_student_are_not_distinguishable",
+  "counts.fisher_teacher_student": "fisher_p(); test test_ex3_fisher_p_equals_scipy",
+  "counts.trials_needed_50_vs_70": "benchmark_stats.trials_needed; test test_ex3_ten_episodes_cannot_separate_50_from_70_percent",
+  "counts.floor": "6 s of zero action with relative targets above a floor; test test_ex3_the_fixed_jaw_flag_fires_on_the_floor",
+  "draws": "draw_physics() for 4096 environments and 10 episodes, seed 11; tests test_ext_*"
+ },
+ "zero_action": {
+  "joints": [
+   "shoulder_pan",
+   "shoulder_lift",
+   "elbow_flex",
+   "wrist_flex",
+   "wrist_roll",
+   "gripper"
+  ],
+  "physics_dt_s": 0.008333333333333333,
+  "decimation": 4,
+  "actuators": {
+   "kp": [
+    998.22,
+    998.22,
+    998.22,
+    998.22,
+    998.22,
+    998.22
+   ],
+   "kv": [
+    2.731,
+    2.731,
+    2.731,
+    2.731,
+    2.731,
+    2.731
+   ],
+   "damping": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "frictionloss": [
+    0.052,
+    0.052,
+    0.052,
+    0.052,
+    0.052,
+    0.052
+   ]
+  },
+  "relative": {
+   "bias_at_0_5_s": [
+    0.0,
+    -0.60233940084093,
+    -0.48059078178396075,
+    -0.12883289056376274,
+    -0.006706691653934629,
+    0.0034617845728636375
+   ],
+   "speed_measured": [
+    9.055227892511904e-07,
+    0.16506320503623803,
+    0.12864422427316255,
+    0.02306118635421997,
+    0.0002243193138550114,
+    -0.00011601109725358871
+   ],
+   "speed_closed_form": [
+    -0.0,
+    0.16521747248301707,
+    0.12866730164634066,
+    0.02306601337849377,
+    0.0,
+    -0.0
+   ],
+   "moving": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "drift_after_1_s_deg": [
+    0.00017259129642480814,
+    9.281587805546534,
+    7.2262961536061905,
+    1.2849669687474061,
+    0.013020386549312648,
+    -0.006753438994978712
+   ]
+  },
+  "absolute": {
+   "bias_at_start": [
+    0.0,
+    -0.5729484192674756,
+    -0.4833264370874755,
+    -0.12992044545147563,
+    -0.006784172973658165,
+    0.0035302853838779236
+   ],
+   "offset_after_1_s_rad": [
+    2.4546828965883568e-14,
+    0.000574226721035436,
+    0.0004842050406638042,
+    0.00013015519470003077,
+    6.796283711513244e-06,
+    -3.5363577210165815e-06
+   ],
+   "sag_closed_form_rad": [
+    -0.0,
+    0.0005739700860205923,
+    0.0004841882922476764,
+    0.00013015211621834427,
+    6.796270334854205e-06,
+    -3.5365804971628735e-06
+   ]
+  }
+ },
+ "observation": {
+  "sizes": {
+   "arm04_policy": 18,
+   "arm05_policy": 60,
+   "arm05_critic": 63,
+   "arm06_proprio": 24
+  },
+  "image_shape": [
+   6,
+   48,
+   64
+  ],
+  "goal_rad": [
+   0.4,
+   -0.6,
+   0.5,
+   0.8,
+   0.3,
+   0.2
+  ],
+  "swap": {
+   "final_error_deg": {
+    "same": 0.5166129457872266,
+    "swapped": 117.91254869440806
+   },
+   "vector_length": 18
+  },
+  "privileged": {
+   "teacher": [
+    "vial",
+    "vial_in_rack",
+    "placement",
+    "progress"
+   ],
+   "teacher_values": 23,
+   "critic": [
+    "vial",
+    "vial_in_rack",
+    "placement",
+    "progress",
+    "contact"
+   ],
+   "student": []
+  }
+ },
+ "counts": {
+  "intervals": {
+   "teacher": {
+    "successes": 1020,
+    "episodes": 1024,
+    "rate": 0.99609375,
+    "low": 0.9899993755946205,
+    "high": 0.9984799188344246,
+    "remainder_mod_8": 4
+   },
+   "student": {
+    "successes": 1014,
+    "episodes": 1024,
+    "rate": 0.990234375,
+    "low": 0.9821173774373615,
+    "high": 0.9946869646952776,
+    "remainder_mod_8": 6
+   },
+   "sim_5_of_10": {
+    "successes": 5,
+    "episodes": 10,
+    "rate": 0.5,
+    "low": 0.23659309051256405,
+    "high": 0.763406909487436
+   },
+   "sim_7_of_10": {
+    "successes": 7,
+    "episodes": 10,
+    "rate": 0.7,
+    "low": 0.39677814746114537,
+    "high": 0.8922087325936989
+   }
+  },
+  "fisher_teacher_student": 0.17807090877622336,
+  "fisher_7_vs_5_of_10": 0.6499166468206679,
+  "trials_needed_50_vs_70": 93,
+  "floor": {
+   "fixed_unfiltered_N": 2.5168278665385295,
+   "moving_filtered_N": 0.0,
+   "fixed_jaw_touches": [
+    "world"
+   ],
+   "gripper_height_m": 0.08081925274774993,
+   "flags": {
+    "fixed": true,
+    "moving": false,
+    "both": false
+   }
+  }
+ },
+ "draws": {
+  "range_kg": [
+   0.015,
+   0.025
+  ],
+  "envs": 4096,
+  "episodes": 10,
+  "distinct_per_env": {
+   "startup": 1,
+   "reset": 10
+  },
+  "min_kg": {
+   "startup": 0.015002993938621315,
+   "reset": 0.015000169111129297
+  },
+  "max_kg": {
+   "startup": 0.02499607192014261,
+   "reset": 0.024999735417571653
+  }
+ }
+}

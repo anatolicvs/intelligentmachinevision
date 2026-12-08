@@ -1,0 +1,62 @@
+{
+  "upstream_commit": "1e862a8984bf28474c324c1b49db99b2da7ece80",
+  "sequence": "ego_recon/processed/sequence_id=tissue_box_simple/robot_name=sharpa_wave",
+  "device": "cpu",
+  "warp": "1.14.0",
+  "numpy": "2.4.6",
+  "frames": 390,
+  "hands": [
+    "left",
+    "right"
+  ],
+  "contact_slots_per_hand": 16,
+  "object_radius_m": 0.1408935934305191,
+  "directions": 512,
+  "cone_edges": 8,
+  "friction": 0.1,
+  "fingerprint": {
+    "values_compared": 399360,
+    "max_abs_difference": 2.8596186485430053e-07,
+    "mean_abs_difference": 2.515030604743778e-08,
+    "upstream_max": 1.258120059967041,
+    "frames_with_contact_upstream": [
+      318,
+      298
+    ],
+    "frames_with_contact_lesson": [
+      318,
+      298
+    ],
+    "active_flags_equal": true
+  },
+  "reward_terms": {
+    "cws": {
+      "pairs": 3730,
+      "max_abs_difference": 7.217767683531662e-07,
+      "upstream_min": 0.0,
+      "upstream_max": 1.0,
+      "upstream_mean": 0.6800295880508807
+    },
+    "missed": {
+      "pairs": 3730,
+      "max_abs_difference": 2.833663437229461e-08,
+      "upstream_min": 0.0,
+      "upstream_max": 1.0,
+      "upstream_mean": 0.04673285312499931
+    },
+    "unintended": {
+      "pairs": 3730,
+      "max_abs_difference": 5.364418029785156e-07,
+      "upstream_min": 0.0,
+      "upstream_max": 1.5475914478302002,
+      "upstream_mean": 0.05658260468823021
+    },
+    "force_closure": {
+      "pairs": 3730,
+      "max_abs_difference": 0.0,
+      "upstream_min": 0.0,
+      "upstream_max": 1.0,
+      "upstream_mean": 0.7600583319369973
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Direct requirements of the official CompVLA code (third_party/CompVLA/README.md:21-33, requirements_extra.txt).
+# The lock file requirements-compvla.lock.txt holds every pin: bash integrations/compvla/install_env.sh lock
+lerobot[pi] @ git+https://github.com/huggingface/lerobot.git@v0.4.3
+scipy
+# Ours: LeRobot v0.4.3 is older than pandas 3. pandas 3 changes the default string type, so we stay on pandas 2.
+pandas<3
+# Ours: figures of the training and test reports.
+matplotlib

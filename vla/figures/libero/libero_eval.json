@@ -1,0 +1,970 @@
+{
+ "confidence": 0.95,
+ "interval": "Wilson score interval; difference: Newcombe (1998) method 10; both from vla/vla_lab/benchmark_stats.py",
+ "published": {
+  "source": "third_party/openpi/examples/libero/README.md:69-71 (commit 215abfb), row 'π0.5 @ 30k (finetuned)'",
+  "percent": {
+   "libero_spatial": 98.8,
+   "libero_object": 98.2,
+   "libero_goal": 98.0,
+   "libero_10": 92.4
+  },
+  "average_percent": 96.85,
+  "trials_per_suite_assumed": 500,
+  "assumption": "The README gives no trial count. 500 = 50 trials (examples/libero/main.py:38) x 10 tasks. Each published rate x 500 is a whole number and the four counts give 96.85 %."
+ },
+ "seeds": [
+  7
+ ],
+ "suites": {
+  "libero_spatial": {
+   "successes": 492,
+   "trials": 500,
+   "rate_percent": 98.4,
+   "low_percent": 96.8749,
+   "high_percent": 99.1871,
+   "tasks": 10,
+   "trials_per_task": [
+    50
+   ],
+   "complete": true,
+   "tasks_under_90_percent": 1,
+   "tasks_with_interval_under_90_percent": 0,
+   "simulator_errors": 0,
+   "published_percent": 98.8,
+   "published_successes": 494,
+   "published_trials": 500,
+   "difference_points": -0.4,
+   "difference_low_points": -2.0574,
+   "difference_high_points": 1.2,
+   "verdict": "not distinguishable"
+  },
+  "libero_object": {
+   "successes": 488,
+   "trials": 500,
+   "rate_percent": 97.6,
+   "low_percent": 95.8523,
+   "high_percent": 98.6219,
+   "tasks": 10,
+   "trials_per_task": [
+    50
+   ],
+   "complete": true,
+   "tasks_under_90_percent": 0,
+   "tasks_with_interval_under_90_percent": 0,
+   "simulator_errors": 0,
+   "published_percent": 98.2,
+   "published_successes": 491,
+   "published_trials": 500,
+   "difference_points": -0.6,
+   "difference_low_points": -2.5435,
+   "difference_high_points": 1.286,
+   "verdict": "not distinguishable"
+  },
+  "libero_goal": {
+   "successes": 489,
+   "trials": 500,
+   "rate_percent": 97.8,
+   "low_percent": 96.1039,
+   "high_percent": 98.7672,
+   "tasks": 10,
+   "trials_per_task": [
+    50
+   ],
+   "complete": true,
+   "tasks_under_90_percent": 0,
+   "tasks_with_interval_under_90_percent": 0,
+   "simulator_errors": 0,
+   "published_percent": 98.0,
+   "published_successes": 490,
+   "published_trials": 500,
+   "difference_points": -0.2,
+   "difference_low_points": -2.1248,
+   "difference_high_points": 1.7057,
+   "verdict": "not distinguishable"
+  },
+  "libero_10": {
+   "successes": 464,
+   "trials": 500,
+   "rate_percent": 92.8,
+   "low_percent": 90.1932,
+   "high_percent": 94.7542,
+   "tasks": 10,
+   "trials_per_task": [
+    50
+   ],
+   "complete": true,
+   "tasks_under_90_percent": 1,
+   "tasks_with_interval_under_90_percent": 1,
+   "simulator_errors": 0,
+   "published_percent": 92.4,
+   "published_successes": 462,
+   "published_trials": 500,
+   "difference_points": 0.4,
+   "difference_low_points": -2.8937,
+   "difference_high_points": 3.7004,
+   "verdict": "not distinguishable"
+  }
+ },
+ "average": {
+  "successes": 1933,
+  "trials": 2000,
+  "rate_percent": 96.65,
+  "low_percent": 95.7677,
+  "high_percent": 97.3535,
+  "mean_of_suite_rates_percent": 96.65,
+  "equal_trials": true,
+  "published_percent": 96.85,
+  "published_successes": 1937,
+  "published_trials": 2000,
+  "difference_points": -0.2,
+  "difference_low_points": -1.3141,
+  "difference_high_points": 0.9109,
+  "verdict": "not distinguishable",
+  "published_average_in_readme_percent": 96.85
+ },
+ "tasks": [
+  {
+   "suite": "libero_spatial",
+   "task_id": 0,
+   "task": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 80.8,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 1,
+   "task": "pick up the black bowl next to the ramekin and place it on the plate",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 106.6,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 2,
+   "task": "pick up the black bowl from table center and place it on the plate",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 97.9,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 3,
+   "task": "pick up the black bowl on the cookie box and place it on the plate",
+   "successes": 49,
+   "trials": 50,
+   "rate_percent": 98.0,
+   "low_percent": 89.5046,
+   "high_percent": 99.6461,
+   "mean_steps_of_successes": 84.4,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 4,
+   "task": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "successes": 44,
+   "trials": 50,
+   "rate_percent": 88.0,
+   "low_percent": 76.1952,
+   "high_percent": 94.3824,
+   "mean_steps_of_successes": 126.1,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 5,
+   "task": "pick up the black bowl on the ramekin and place it on the plate",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 93.4,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 6,
+   "task": "pick up the black bowl next to the cookie box and place it on the plate",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 109.1,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 7,
+   "task": "pick up the black bowl on the stove and place it on the plate",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 121.8,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 8,
+   "task": "pick up the black bowl next to the plate and place it on the plate",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 96.9,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_spatial",
+   "task_id": 9,
+   "task": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "successes": 49,
+   "trials": 50,
+   "rate_percent": 98.0,
+   "low_percent": 89.5046,
+   "high_percent": 99.6461,
+   "mean_steps_of_successes": 121.9,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_object",
+   "task_id": 0,
+   "task": "pick up the alphabet soup and place it in the basket",
+   "successes": 49,
+   "trials": 50,
+   "rate_percent": 98.0,
+   "low_percent": 89.5046,
+   "high_percent": 99.6461,
+   "mean_steps_of_successes": 151.9,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_object",
+   "task_id": 1,
+   "task": "pick up the cream cheese and place it in the basket",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 130.6,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_object",
+   "task_id": 2,
+   "task": "pick up the salad dressing and place it in the basket",
+   "successes": 48,
+   "trials": 50,
+   "rate_percent": 96.0,
+   "low_percent": 86.5399,
+   "high_percent": 98.8961,
+   "mean_steps_of_successes": 122.8,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_object",
+   "task_id": 3,
+   "task": "pick up the bbq sauce and place it in the basket",
+   "successes": 46,
+   "trials": 50,
+   "rate_percent": 92.0,
+   "low_percent": 81.1618,
+   "high_percent": 96.845,
+   "mean_steps_of_successes": 135.8,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_object",
+   "task_id": 4,
+   "task": "pick up the ketchup and place it in the basket",
+   "successes": 47,
+   "trials": 50,
+   "rate_percent": 94.0,
+   "low_percent": 83.7829,
+   "high_percent": 97.9385,
+   "mean_steps_of_successes": 144.4,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_object",
+   "task_id": 5,
+   "task": "pick up the tomato sauce and place it in the basket",
+   "successes": 49,
+   "trials": 50,
+   "rate_percent": 98.0,
+   "low_percent": 89.5046,
+   "high_percent": 99.6461,
+   "mean_steps_of_successes": 143.1,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_object",
+   "task_id": 6,
+   "task": "pick up the butter and place it in the basket",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 161.0,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_object",
+   "task_id": 7,
+   "task": "pick up the milk and place it in the basket",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 135.1,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_object",
+   "task_id": 8,
+   "task": "pick up the chocolate pudding and place it in the basket",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 154.7,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_object",
+   "task_id": 9,
+   "task": "pick up the orange juice and place it in the basket",
+   "successes": 49,
+   "trials": 50,
+   "rate_percent": 98.0,
+   "low_percent": 89.5046,
+   "high_percent": 99.6461,
+   "mean_steps_of_successes": 123.4,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 0,
+   "task": "open the middle drawer of the cabinet",
+   "successes": 47,
+   "trials": 50,
+   "rate_percent": 94.0,
+   "low_percent": 83.7829,
+   "high_percent": 97.9385,
+   "mean_steps_of_successes": 129.2,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 1,
+   "task": "put the bowl on the stove",
+   "successes": 48,
+   "trials": 50,
+   "rate_percent": 96.0,
+   "low_percent": 86.5399,
+   "high_percent": 98.8961,
+   "mean_steps_of_successes": 85.4,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 2,
+   "task": "put the wine bottle on top of the cabinet",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 92.1,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 3,
+   "task": "open the top drawer and put the bowl inside",
+   "successes": 47,
+   "trials": 50,
+   "rate_percent": 94.0,
+   "low_percent": 83.7829,
+   "high_percent": 97.9385,
+   "mean_steps_of_successes": 192.8,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 4,
+   "task": "put the bowl on top of the cabinet",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 85.5,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 5,
+   "task": "push the plate to the front of the stove",
+   "successes": 48,
+   "trials": 50,
+   "rate_percent": 96.0,
+   "low_percent": 86.5399,
+   "high_percent": 98.8961,
+   "mean_steps_of_successes": 135.1,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 6,
+   "task": "put the cream cheese in the bowl",
+   "successes": 49,
+   "trials": 50,
+   "rate_percent": 98.0,
+   "low_percent": 89.5046,
+   "high_percent": 99.6461,
+   "mean_steps_of_successes": 93.0,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 7,
+   "task": "turn on the stove",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 76.5,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 8,
+   "task": "put the bowl on the plate",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 77.6,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 9,
+   "task": "put the wine bottle on the rack",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 147.8,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_10",
+   "task_id": 0,
+   "task": "put both the alphabet soup and the tomato sauce in the basket",
+   "successes": 46,
+   "trials": 50,
+   "rate_percent": 92.0,
+   "low_percent": 81.1618,
+   "high_percent": 96.845,
+   "mean_steps_of_successes": 278.6,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_10",
+   "task_id": 1,
+   "task": "put both the cream cheese box and the butter in the basket",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 250.0,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_10",
+   "task_id": 2,
+   "task": "turn on the stove and put the moka pot on it",
+   "successes": 47,
+   "trials": 50,
+   "rate_percent": 94.0,
+   "low_percent": 83.7829,
+   "high_percent": 97.9385,
+   "mean_steps_of_successes": 251.3,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_10",
+   "task_id": 3,
+   "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+   "successes": 49,
+   "trials": 50,
+   "rate_percent": 98.0,
+   "low_percent": 89.5046,
+   "high_percent": 99.6461,
+   "mean_steps_of_successes": 223.4,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_10",
+   "task_id": 4,
+   "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "successes": 48,
+   "trials": 50,
+   "rate_percent": 96.0,
+   "low_percent": 86.5399,
+   "high_percent": 98.8961,
+   "mean_steps_of_successes": 240.5,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_10",
+   "task_id": 5,
+   "task": "pick up the book and place it in the back compartment of the caddy",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 201.3,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_10",
+   "task_id": 6,
+   "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "successes": 46,
+   "trials": 50,
+   "rate_percent": 92.0,
+   "low_percent": 81.1618,
+   "high_percent": 96.845,
+   "mean_steps_of_successes": 230.1,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_10",
+   "task_id": 7,
+   "task": "put both the alphabet soup and the cream cheese box in the basket",
+   "successes": 50,
+   "trials": 50,
+   "rate_percent": 100.0,
+   "low_percent": 92.8652,
+   "high_percent": 100.0,
+   "mean_steps_of_successes": 271.5,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_10",
+   "task_id": 8,
+   "task": "put both moka pots on the stove",
+   "successes": 31,
+   "trials": 50,
+   "rate_percent": 62.0,
+   "low_percent": 48.1504,
+   "high_percent": 74.1372,
+   "mean_steps_of_successes": 426.4,
+   "simulator_errors": 0
+  },
+  {
+   "suite": "libero_10",
+   "task_id": 9,
+   "task": "put the yellow and white mug in the microwave and close it",
+   "successes": 47,
+   "trials": 50,
+   "rate_percent": 94.0,
+   "low_percent": 83.7829,
+   "high_percent": 97.9385,
+   "mean_steps_of_successes": 263.3,
+   "simulator_errors": 0
+  }
+ ],
+ "tasks_total": 40,
+ "tasks_under_90_percent": 2,
+ "tasks_with_interval_under_90_percent": 1,
+ "tasks_at_100_percent": 19,
+ "runtime": {
+  "libero_spatial": {
+   "episodes": 500,
+   "episode_seconds_sum": 2644.9,
+   "episode_seconds_mean": 5.29,
+   "steps_mean": 105.5,
+   "policy_calls": 10749,
+   "policy_call_ms_median": 80.8,
+   "jobs": [
+    {
+     "job": "26016088",
+     "host": "node-7edb",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "task_ids": "all",
+     "trials_per_task": 50,
+     "seed": 7,
+     "server_ready_seconds": 15,
+     "client_seconds": 2658,
+     "wall_seconds": 2673,
+     "gpu_peak_total_mib": 9403,
+     "gpu_peak_server_mib": 8652,
+     "client_exit_code": 0
+    }
+   ]
+  },
+  "libero_object": {
+   "episodes": 500,
+   "episode_seconds_sum": 2911.3,
+   "episode_seconds_mean": 5.82,
+   "steps_mean": 143.7,
+   "policy_calls": 14568,
+   "policy_call_ms_median": 80.4,
+   "jobs": [
+    {
+     "job": "26016089",
+     "host": "node-552a",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "task_ids": "all",
+     "trials_per_task": 50,
+     "seed": 7,
+     "server_ready_seconds": 15,
+     "client_seconds": 2924,
+     "wall_seconds": 2939,
+     "gpu_peak_total_mib": 9331,
+     "gpu_peak_server_mib": 8642,
+     "client_exit_code": 0
+    }
+   ]
+  },
+  "libero_goal": {
+   "episodes": 500,
+   "episode_seconds_sum": 2432.3,
+   "episode_seconds_mean": 4.86,
+   "steps_mean": 115.1,
+   "policy_calls": 11708,
+   "policy_call_ms_median": 81.3,
+   "jobs": [
+    {
+     "job": "26016090",
+     "host": "node-41d1",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "task_ids": "all",
+     "trials_per_task": 50,
+     "seed": 7,
+     "server_ready_seconds": 25,
+     "client_seconds": 2447,
+     "wall_seconds": 2472,
+     "gpu_peak_total_mib": 9315,
+     "gpu_peak_server_mib": 8640,
+     "client_exit_code": 0
+    }
+   ]
+  },
+  "libero_10": {
+   "episodes": 500,
+   "episode_seconds_sum": 5052.5,
+   "episode_seconds_mean": 10.1,
+   "steps_mean": 276.3,
+   "policy_calls": 27807,
+   "policy_call_ms_median": 80.0,
+   "jobs": [
+    {
+     "job": "26016086",
+     "host": "node-529c",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "task_ids": "all",
+     "trials_per_task": 50,
+     "seed": 7,
+     "server_ready_seconds": 26,
+     "client_seconds": 5077,
+     "wall_seconds": 5103,
+     "gpu_peak_total_mib": 9769,
+     "gpu_peak_server_mib": 8638,
+     "client_exit_code": 0
+    }
+   ]
+  }
+ },
+ "notes": [],
+ "resolution": {
+  "one_suite": {
+   "trials_each": 500,
+   "base_percent": 98.0,
+   "smallest_drop_seen_with_80_percent_power_points": 3.2586,
+   "chance_to_see_a_1_point_drop_percent": 15.5943,
+   "false_alarm_percent": 4.0352
+  },
+  "four_suites": {
+   "trials_each": 2000,
+   "base_percent": 96.85,
+   "smallest_drop_seen_with_80_percent_power_points": 1.7363,
+   "chance_to_see_a_1_point_drop_percent": 39.0046,
+   "false_alarm_percent": 4.9111
+  }
+ },
+ "episode_files": [
+  "episodes_libero_10_26016086.jsonl",
+  "episodes_libero_goal_26016090.jsonl",
+  "episodes_libero_object_26016089.jsonl",
+  "episodes_libero_spatial_26016088.jsonl"
+ ],
+ "repeat": {
+  "seeds": [
+   8
+  ],
+  "suites": {
+   "libero_spatial": {
+    "successes": 492,
+    "trials": 500,
+    "rate_percent": 98.4,
+    "low_percent": 96.8749,
+    "high_percent": 99.1871,
+    "complete": true,
+    "tasks_under_90_percent": 0,
+    "simulator_errors": 0,
+    "against_published": "not distinguishable",
+    "difference_to_published_points": -0.4,
+    "first_minus_repeat_points": 0.0,
+    "first_minus_repeat_low_points": -1.7162,
+    "first_minus_repeat_high_points": 1.7162,
+    "first_against_repeat": "not distinguishable"
+   },
+   "libero_object": {
+    "successes": 492,
+    "trials": 500,
+    "rate_percent": 98.4,
+    "low_percent": 96.8749,
+    "high_percent": 99.1871,
+    "complete": true,
+    "tasks_under_90_percent": 0,
+    "simulator_errors": 0,
+    "against_published": "not distinguishable",
+    "difference_to_published_points": 0.2,
+    "first_minus_repeat_points": -0.8,
+    "first_minus_repeat_low_points": -2.7168,
+    "first_minus_repeat_high_points": 1.0358,
+    "first_against_repeat": "not distinguishable"
+   },
+   "libero_goal": {
+    "successes": 489,
+    "trials": 500,
+    "rate_percent": 97.8,
+    "low_percent": 96.1039,
+    "high_percent": 98.7672,
+    "complete": true,
+    "tasks_under_90_percent": 0,
+    "simulator_errors": 0,
+    "against_published": "not distinguishable",
+    "difference_to_published_points": -0.2,
+    "first_minus_repeat_points": 0.0,
+    "first_minus_repeat_low_points": -1.9525,
+    "first_minus_repeat_high_points": 1.9525,
+    "first_against_repeat": "not distinguishable"
+   },
+   "libero_10": {
+    "successes": 459,
+    "trials": 500,
+    "rate_percent": 91.8,
+    "low_percent": 89.0645,
+    "high_percent": 93.8981,
+    "complete": true,
+    "tasks_under_90_percent": 1,
+    "simulator_errors": 0,
+    "against_published": "not distinguishable",
+    "difference_to_published_points": -0.6,
+    "first_minus_repeat_points": 1.0,
+    "first_minus_repeat_low_points": -2.3463,
+    "first_minus_repeat_high_points": 4.3618,
+    "first_against_repeat": "not distinguishable"
+   }
+  },
+  "average": {
+   "successes": 1932,
+   "trials": 2000,
+   "rate_percent": 96.6,
+   "low_percent": 95.7122,
+   "high_percent": 97.3092,
+   "against_published": "not distinguishable",
+   "difference_to_published_points": -0.25,
+   "first_minus_repeat_points": 0.05,
+   "first_minus_repeat_low_points": -1.082,
+   "first_minus_repeat_high_points": 1.1828,
+   "first_against_repeat": "not distinguishable"
+  },
+  "runtime": {
+   "libero_spatial": {
+    "episodes": 500,
+    "episode_seconds_sum": 2599.5,
+    "episode_seconds_mean": 5.2,
+    "steps_mean": 106.3,
+    "policy_calls": 10819,
+    "policy_call_ms_median": 80.8,
+    "jobs": [
+     {
+      "job": "26016213",
+      "host": "node-8b47",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "task_ids": "all",
+      "trials_per_task": 50,
+      "seed": 8,
+      "server_ready_seconds": 30,
+      "client_seconds": 2617,
+      "wall_seconds": 2647,
+      "gpu_peak_total_mib": 8663,
+      "gpu_peak_server_mib": 8644,
+      "client_exit_code": 0
+     }
+    ]
+   },
+   "libero_object": {
+    "episodes": 500,
+    "episode_seconds_sum": 2812.5,
+    "episode_seconds_mean": 5.62,
+    "steps_mean": 142.1,
+    "policy_calls": 14402,
+    "policy_call_ms_median": 79.8,
+    "jobs": [
+     {
+      "job": "26016230",
+      "host": "node-874b",
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "task_ids": "all",
+      "trials_per_task": 50,
+      "seed": 8,
+      "server_ready_seconds": 15,
+      "client_seconds": 2826,
+      "wall_seconds": 2841,
+      "gpu_peak_total_mib": 9337,
+      "gpu_peak_server_mib": 8648,
+      "client_exit_code": 0
+     }
+    ]
+   },
+   "libero_goal": {
+    "episodes": 500,
+    "episode_seconds_sum": 2380.2,
+    "episode_seconds_mean": 4.76,
+    "steps_mean": 113.2,
+    "policy_calls": 11499,
+    "policy_call_ms_median": 79.2,
+    "jobs": [
+     {
+      "job": "26016260",
+      "host": "node-9961",
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "task_ids": "all",
+      "trials_per_task": 50,
+      "seed": 8,
+      "server_ready_seconds": 15,
+      "client_seconds": 2394,
+      "wall_seconds": 2409,
+      "gpu_peak_total_mib": 9317,
+      "gpu_peak_server_mib": 8642,
+      "client_exit_code": 0
+     }
+    ]
+   },
+   "libero_10": {
+    "episodes": 500,
+    "episode_seconds_sum": 4891.4,
+    "episode_seconds_mean": 9.78,
+    "steps_mean": 275.2,
+    "policy_calls": 27707,
+    "policy_call_ms_median": 75.0,
+    "jobs": [
+     {
+      "job": "26016212",
+      "host": "node-b77d",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "task_ids": "all",
+      "trials_per_task": 50,
+      "seed": 8,
+      "server_ready_seconds": 16,
+      "client_seconds": 4916,
+      "wall_seconds": 4932,
+      "gpu_peak_total_mib": 9773,
+      "gpu_peak_server_mib": 8642,
+      "client_exit_code": 0
+     }
+    ]
+   }
+  },
+  "largest_task_gaps": [
+   {
+    "suite": "libero_10",
+    "task_id": 8,
+    "task": "put both moka pots on the stove",
+    "first": "31/50",
+    "repeat": "26/50",
+    "gap_points": 10.0
+   },
+   {
+    "suite": "libero_10",
+    "task_id": 3,
+    "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+    "first": "49/50",
+    "repeat": "45/50",
+    "gap_points": 8.0
+   },
+   {
+    "suite": "libero_spatial",
+    "task_id": 4,
+    "task": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "first": "44/50",
+    "repeat": "47/50",
+    "gap_points": -6.0
+   },
+   {
+    "suite": "libero_object",
+    "task_id": 3,
+    "task": "pick up the bbq sauce and place it in the basket",
+    "first": "46/50",
+    "repeat": "49/50",
+    "gap_points": -6.0
+   },
+   {
+    "suite": "libero_object",
+    "task_id": 4,
+    "task": "pick up the ketchup and place it in the basket",
+    "first": "47/50",
+    "repeat": "50/50",
+    "gap_points": -6.0
+   }
+  ],
+  "episodes_in_both_runs": 2000,
+  "episodes_with_another_result": 103,
+  "episodes_failed_in_both_runs": 16,
+  "failures_first_run": 67,
+  "failures_repeat": 68,
+  "failed_in_both_expected_with_one_rate": 2.28,
+  "failed_in_both_expected_with_task_rates": 10.7,
+  "episode_files": [
+   "episodes_libero_10_26016212.jsonl",
+   "episodes_libero_goal_26016260.jsonl",
+   "episodes_libero_object_26016230.jsonl",
+   "episodes_libero_spatial_26016213.jsonl"
+  ]
+ }
+}

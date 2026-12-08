@@ -1,0 +1,4562 @@
+{
+ "note": "Headless runs of the notebooks in empty folders (slurms/kaggle_physical_ai.sh). comparison: each value of the committed results.json against the value of the run.",
+ "classes": {
+  "exact": "equal",
+  "close": "a float within 1e-9 of its size",
+  "machine": "a wall time or a rate",
+  "known": "a difference with a cause that the lesson text names",
+  "different": "another value",
+  "missing": "the run did not produce the key"
+ },
+ "runs": [
+  {
+   "file": "physical_ai_p1_openusd.ipynb",
+   "machine": "shared",
+   "notebook": "physical-ai-openusd-stages-frames",
+   "mode": "full",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+   "cpu_count": 40,
+   "seconds": 93.9,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": true,
+   "different_values": 0,
+   "missing_values": 6,
+   "lessons": [
+    {
+     "lesson": "lesson01_usd_stage",
+     "run": {
+      "exit": 0,
+      "seconds": 25.8
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 7.8,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 416,
+      "exact": 416,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson02_usd_assets",
+     "run": {
+      "exit": 0,
+      "seconds": 13.9
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 7.9,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 132,
+      "exact": 132,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson03_frames",
+     "run": {
+      "exit": 0,
+      "seconds": 17.3
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 8.1,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 3,
+      "open": 0,
+      "skip_reasons": {
+       "missing interpreter isaaclab": 3
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 147,
+      "exact": 141,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 6,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "isaaclab_oracle.isaaclab",
+        "class": "missing",
+        "committed": "28.0.0",
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.cases",
+        "class": "missing",
+        "committed": 100,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.quat_mul",
+        "class": "missing",
+        "committed": 3.3306690738754696e-16,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.quat_apply",
+        "class": "missing",
+        "committed": 2.6645352591003757e-15,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.quat_from_euler_xyz",
+        "class": "missing",
+        "committed": 6.661338147750939e-16,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.combine_frame_transforms",
+        "class": "missing",
+        "committed": 8.881784197001252e-16,
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p1_openusd.ipynb",
+   "machine": "slurm",
+   "notebook": "physical-ai-openusd-stages-frames",
+   "mode": "full",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+   "cpu_count": 40,
+   "seconds": 94.2,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": true,
+   "different_values": 0,
+   "missing_values": 6,
+   "lessons": [
+    {
+     "lesson": "lesson01_usd_stage",
+     "run": {
+      "exit": 0,
+      "seconds": 22.0
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 6.6,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 416,
+      "exact": 416,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson02_usd_assets",
+     "run": {
+      "exit": 0,
+      "seconds": 11.7
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 6.9,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 132,
+      "exact": 132,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson03_frames",
+     "run": {
+      "exit": 0,
+      "seconds": 15.0
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 6.8,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 3,
+      "open": 0,
+      "skip_reasons": {
+       "missing interpreter isaaclab": 3
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 147,
+      "exact": 141,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 6,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "isaaclab_oracle.isaaclab",
+        "class": "missing",
+        "committed": "28.0.0",
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.cases",
+        "class": "missing",
+        "committed": 100,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.quat_mul",
+        "class": "missing",
+        "committed": 3.3306690738754696e-16,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.quat_apply",
+        "class": "missing",
+        "committed": 2.6645352591003757e-15,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.quat_from_euler_xyz",
+        "class": "missing",
+        "committed": 6.661338147750939e-16,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.combine_frame_transforms",
+        "class": "missing",
+        "committed": 8.881784197001252e-16,
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p1_openusd.ipynb",
+   "machine": "shared",
+   "notebook": "physical-ai-openusd-stages-frames",
+   "mode": "quick",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+   "cpu_count": 40,
+   "seconds": 63.3,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": null,
+   "different_values": 13,
+   "missing_values": 76,
+   "lessons": [
+    {
+     "lesson": "lesson01_usd_stage",
+     "run": {
+      "exit": 0,
+      "seconds": 9.1
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 7.5,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 1,
+      "open": 0,
+      "skip_reasons": {
+       "the submodule third_party/RoboLab is not checked out": 1
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 416,
+      "exact": 376,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 40,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "open_scenes.robolab.commit",
+        "class": "missing",
+        "committed": "dc3383888b72",
+        "here": null
+       },
+       {
+        "key": "open_scenes.robolab.files",
+        "class": "missing",
+        "committed": 70,
+        "here": null
+       },
+       {
+        "key": "open_scenes.robolab.mpu_authored",
+        "class": "missing",
+        "committed": 68,
+        "here": null
+       },
+       {
+        "key": "open_scenes.robolab.up_authored",
+        "class": "missing",
+        "committed": 70,
+        "here": null
+       },
+       {
+        "key": "open_scenes.robolab.mpu_unauthored.0",
+        "class": "missing",
+        "committed": "marble/marble3.usda",
+        "here": null
+       },
+       {
+        "key": "open_scenes.robolab.mpu_unauthored.1",
+        "class": "missing",
+        "committed": "marble/marblekitchen.usda",
+        "here": null
+       },
+       {
+        "key": "open_scenes.robolab.files_with_units_resolve.0",
+        "class": "missing",
+        "committed": "bowls_2.usda",
+        "here": null
+       },
+       {
+        "key": "open_scenes.robolab.files_with_units_resolve.1",
+        "class": "missing",
+        "committed": "bowls_5.usda",
+        "here": null
+       },
+       {
+        "key": "open_scenes.robolab.files_with_units_resolve.2",
+        "class": "missing",
+        "committed": "marble/marble3.usda",
+        "here": null
+       },
+       {
+        "key": "open_scenes.robolab.files_with_units_resolve.3",
+        "class": "missing",
+        "committed": "marble/marblekitchen.usda",
+        "here": null
+       },
+       {
+        "key": "open_scenes.robolab.units_resolve_ops.xformOp:scale:unitsResolve",
+        "class": "missing",
+        "committed": 3,
+        "here": null
+       },
+       {
+        "key": "open_scenes.robolab.units_resolve_ops.xformOp:rotateX:unitsResolve",
+        "class": "missing",
+        "committed": 3,
+        "here": null
+       },
+       {
+        "key": "diagnosis.robolab_bowl.scene",
+        "class": "missing",
+        "committed": "marble/marble3.usda",
+        "here": null
+       },
+       {
+        "key": "diagnosis.robolab_bowl.prim",
+        "class": "missing",
+        "committed": "bowl",
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 26
+     }
+    },
+    {
+     "lesson": "lesson02_usd_assets",
+     "run": {
+      "exit": 0,
+      "seconds": 9.1
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 8.2,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 132,
+      "exact": 90,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 12,
+      "missing": 30,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "layers.random_trees.trials",
+        "class": "different",
+        "committed": 50,
+        "here": 10
+       },
+       {
+        "key": "layers.random_trees.layer_order_agrees",
+        "class": "different",
+        "committed": 50,
+        "here": 10
+       },
+       {
+        "key": "layers.random_trees.winner_agrees",
+        "class": "different",
+        "committed": 50,
+        "here": 10
+       },
+       {
+        "key": "instancing.rows.1.copies",
+        "class": "different",
+        "committed": 2,
+        "here": 5
+       },
+       {
+        "key": "instancing.rows.1.instanced",
+        "class": "different",
+        "committed": 54,
+        "here": 57
+       },
+       {
+        "key": "instancing.rows.1.plain",
+        "class": "different",
+        "committed": 103,
+        "here": 256
+       },
+       {
+        "key": "instancing.rows.2.copies",
+        "class": "different",
+        "committed": 5,
+        "here": 25
+       },
+       {
+        "key": "instancing.rows.2.instanced",
+        "class": "different",
+        "committed": 57,
+        "here": 77
+       },
+       {
+        "key": "instancing.rows.2.plain",
+        "class": "different",
+        "committed": 256,
+        "here": 1276
+       },
+       {
+        "key": "instancing.rows.3.copies",
+        "class": "different",
+        "committed": 10,
+        "here": 100
+       },
+       {
+        "key": "instancing.rows.3.instanced",
+        "class": "different",
+        "committed": 62,
+        "here": 152
+       },
+       {
+        "key": "instancing.rows.3.plain",
+        "class": "different",
+        "committed": 511,
+        "here": 5101
+       },
+       {
+        "key": "instancing.rows.4.copies",
+        "class": "missing",
+        "committed": 25,
+        "here": null
+       },
+       {
+        "key": "instancing.rows.4.instanced",
+        "class": "missing",
+        "committed": 77,
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 28
+     }
+    },
+    {
+     "lesson": "lesson03_frames",
+     "run": {
+      "exit": 0,
+      "seconds": 13.4
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 8.1,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 3,
+      "open": 0,
+      "skip_reasons": {
+       "missing interpreter isaaclab": 3
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 147,
+      "exact": 139,
+      "close": 1,
+      "machine": 0,
+      "known": 0,
+      "different": 1,
+      "missing": 6,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "frames.gif.frames",
+        "class": "different",
+        "committed": 30,
+        "here": 12
+       },
+       {
+        "key": "isaaclab_oracle.isaaclab",
+        "class": "missing",
+        "committed": "28.0.0",
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.cases",
+        "class": "missing",
+        "committed": 100,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.quat_mul",
+        "class": "missing",
+        "committed": 3.3306690738754696e-16,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.quat_apply",
+        "class": "missing",
+        "committed": 2.6645352591003757e-15,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.quat_from_euler_xyz",
+        "class": "missing",
+        "committed": 6.661338147750939e-16,
+        "here": null
+       },
+       {
+        "key": "isaaclab_oracle.max_abs_diff.combine_frame_transforms",
+        "class": "missing",
+        "committed": 8.881784197001252e-16,
+        "here": null
+       },
+       {
+        "key": "frames.gif.tcp_step_world_m",
+        "class": "close",
+        "committed": 0.1362884418293247,
+        "here": 0.13628844182932465
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "newton": "1.8.0",
+        "matplotlib": "3.11.2"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p2_newton.ipynb",
+   "machine": "shared",
+   "notebook": "physical-ai-newton-drop-urdf-drives",
+   "mode": "full",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+   "cpu_count": 40,
+   "seconds": 314.2,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": true,
+   "different_values": 0,
+   "missing_values": 0,
+   "lessons": [
+    {
+     "lesson": "lesson04_drop_test",
+     "run": {
+      "exit": 0,
+      "seconds": 82.5
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 38.0,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 132,
+      "exact": 131,
+      "close": 0,
+      "machine": 1,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "run_seconds",
+        "class": "machine",
+        "committed": 16.2,
+        "here": 68.7
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson05_urdf_to_usd",
+     "run": {
+      "exit": 0,
+      "seconds": 34.8
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 18.3,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 308,
+      "exact": 296,
+      "close": 0,
+      "machine": 12,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "conversions.simple_robot.convert_s",
+        "class": "machine",
+        "committed": 0.03,
+        "here": 0.02
+       },
+       {
+        "key": "conversions.simple_robot.add_urdf_s",
+        "class": "machine",
+        "committed": 0.01,
+        "here": 0.03
+       },
+       {
+        "key": "conversions.simple_robot.add_usd_s",
+        "class": "machine",
+        "committed": 0.02,
+        "here": 0.04
+       },
+       {
+        "key": "conversions.arm.convert_s",
+        "class": "machine",
+        "committed": 0.01,
+        "here": 0.02
+       },
+       {
+        "key": "conversions.arm.add_urdf_s",
+        "class": "machine",
+        "committed": 0.01,
+        "here": 0.02
+       },
+       {
+        "key": "conversions.arm.add_usd_s",
+        "class": "machine",
+        "committed": 0.02,
+        "here": 0.03
+       },
+       {
+        "key": "conversions.cartpole.add_urdf_s",
+        "class": "machine",
+        "committed": 0.01,
+        "here": 0.02
+       },
+       {
+        "key": "conversions.cartpole.add_usd_s",
+        "class": "machine",
+        "committed": 0.02,
+        "here": 0.03
+       },
+       {
+        "key": "conversions.lime.convert_s",
+        "class": "machine",
+        "committed": 0.87,
+        "here": 2.57
+       },
+       {
+        "key": "conversions.lime.add_urdf_s",
+        "class": "machine",
+        "committed": 3.87,
+        "here": 6.5
+       },
+       {
+        "key": "conversions.lime.add_usd_s",
+        "class": "machine",
+        "committed": 0.21,
+        "here": 0.3
+       },
+       {
+        "key": "run_seconds",
+        "class": "machine",
+        "committed": 7.5,
+        "here": 30.2
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "trimesh": "5.2.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "trimesh": "5.2.1"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson06_joint_drives",
+     "run": {
+      "exit": 0,
+      "seconds": 103.1
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 27.8,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 142,
+      "exact": 141,
+      "close": 0,
+      "machine": 1,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "run_seconds",
+        "class": "machine",
+        "committed": 21.9,
+        "here": 96.8
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p2_newton.ipynb",
+   "machine": "slurm",
+   "notebook": "physical-ai-newton-drop-urdf-drives",
+   "mode": "full",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+   "cpu_count": 40,
+   "seconds": 277.0,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": true,
+   "different_values": 0,
+   "missing_values": 0,
+   "lessons": [
+    {
+     "lesson": "lesson04_drop_test",
+     "run": {
+      "exit": 0,
+      "seconds": 71.5
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 32.5,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 132,
+      "exact": 131,
+      "close": 0,
+      "machine": 1,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "run_seconds",
+        "class": "machine",
+        "committed": 16.2,
+        "here": 59.4
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson05_urdf_to_usd",
+     "run": {
+      "exit": 0,
+      "seconds": 28.6
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 15.1,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 308,
+      "exact": 299,
+      "close": 0,
+      "machine": 9,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "conversions.simple_robot.convert_s",
+        "class": "machine",
+        "committed": 0.03,
+        "here": 0.01
+       },
+       {
+        "key": "conversions.simple_robot.add_urdf_s",
+        "class": "machine",
+        "committed": 0.01,
+        "here": 0.03
+       },
+       {
+        "key": "conversions.simple_robot.add_usd_s",
+        "class": "machine",
+        "committed": 0.02,
+        "here": 0.03
+       },
+       {
+        "key": "conversions.arm.add_urdf_s",
+        "class": "machine",
+        "committed": 0.01,
+        "here": 0.02
+       },
+       {
+        "key": "conversions.arm.add_usd_s",
+        "class": "machine",
+        "committed": 0.02,
+        "here": 0.03
+       },
+       {
+        "key": "conversions.lime.convert_s",
+        "class": "machine",
+        "committed": 0.87,
+        "here": 2.11
+       },
+       {
+        "key": "conversions.lime.add_urdf_s",
+        "class": "machine",
+        "committed": 3.87,
+        "here": 5.05
+       },
+       {
+        "key": "conversions.lime.add_usd_s",
+        "class": "machine",
+        "committed": 0.21,
+        "here": 0.25
+       },
+       {
+        "key": "run_seconds",
+        "class": "machine",
+        "committed": 7.5,
+        "here": 24.8
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "trimesh": "5.2.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "trimesh": "5.2.1"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson06_joint_drives",
+     "run": {
+      "exit": 0,
+      "seconds": 86.2
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 25.1,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 142,
+      "exact": 141,
+      "close": 0,
+      "machine": 1,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "run_seconds",
+        "class": "machine",
+        "committed": 21.9,
+        "here": 81.0
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p2_newton.ipynb",
+   "machine": "shared",
+   "notebook": "physical-ai-newton-drop-urdf-drives",
+   "mode": "quick",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+   "cpu_count": 40,
+   "seconds": 275.8,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": null,
+   "different_values": 14,
+   "missing_values": 29,
+   "lessons": [
+    {
+     "lesson": "lesson04_drop_test",
+     "run": {
+      "exit": 0,
+      "seconds": 80.0
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 38.7,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 132,
+      "exact": 128,
+      "close": 1,
+      "machine": 1,
+      "known": 0,
+      "different": 2,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "accelerometer.mujoco.rest_mean",
+        "class": "different",
+        "committed": 9.809999999987744,
+        "here": 9.809974179225255
+       },
+       {
+        "key": "accelerometer.mujoco_sensor.rest_mean",
+        "class": "different",
+        "committed": 9.80999999998772,
+        "here": 9.809974179225243
+       },
+       {
+        "key": "fall.rest.mujoco_height_m",
+        "class": "close",
+        "committed": 0.2498922445798315,
+        "here": 0.24989224455257814
+       },
+       {
+        "key": "run_seconds",
+        "class": "machine",
+        "committed": 16.2,
+        "here": 68.7
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson05_urdf_to_usd",
+     "run": {
+      "exit": 0,
+      "seconds": 29.1
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 11.1,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 308,
+      "exact": 262,
+      "close": 0,
+      "machine": 9,
+      "known": 0,
+      "different": 12,
+      "missing": 25,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "audit.correct.7.worst",
+        "class": "different",
+        "committed": 2.98198159315254e-07,
+        "here": 2.9813961647029e-07
+       },
+       {
+        "key": "audit.correct.8.worst",
+        "class": "different",
+        "committed": 2.5267349982641446e-07,
+        "here": 3.5350216695071693e-07
+       },
+       {
+        "key": "audit.localRot1 = 1.7.worst",
+        "class": "different",
+        "committed": 0.5656855205634416,
+        "here": 0.5656855080218468
+       },
+       {
+        "key": "audit.localRot1 = 1.8.worst",
+        "class": "different",
+        "committed": 2.094395233405793,
+        "here": 2.0943952369664007
+       },
+       {
+        "key": "audit.limits in radians.7.worst",
+        "class": "different",
+        "committed": 2.98198159315254e-07,
+        "here": 2.9813961647029e-07
+       },
+       {
+        "key": "audit.limits in radians.8.worst",
+        "class": "different",
+        "committed": 2.5267349982641446e-07,
+        "here": 3.5350216695071693e-07
+       },
+       {
+        "key": "audit.inertia without rpy.7.worst",
+        "class": "different",
+        "committed": 2.98198159315254e-07,
+        "here": 2.9813961647029e-07
+       },
+       {
+        "key": "audit.inertia without rpy.8.worst",
+        "class": "different",
+        "committed": 2.5267349982641446e-07,
+        "here": 3.5350216695071693e-07
+       },
+       {
+        "key": "audit.floating base.7.worst",
+        "class": "different",
+        "committed": 2.98198159315254e-07,
+        "here": 2.9813961647029e-07
+       },
+       {
+        "key": "audit.floating base.8.worst",
+        "class": "different",
+        "committed": 2.5267349982641446e-07,
+        "here": 3.5350216695071693e-07
+       },
+       {
+        "key": "audit.root on the link.7.worst",
+        "class": "different",
+        "committed": 2.98198159315254e-07,
+        "here": 2.9813961647029e-07
+       },
+       {
+        "key": "audit.root on the link.8.worst",
+        "class": "different",
+        "committed": 2.5267349982641446e-07,
+        "here": 3.5350216695071693e-07
+       },
+       {
+        "key": "conversions.lime.links",
+        "class": "missing",
+        "committed": 30,
+        "here": null
+       },
+       {
+        "key": "conversions.lime.urdf_joint_types.fixed",
+        "class": "missing",
+        "committed": 19,
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "trimesh": "5.2.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "usd-core": "26.8",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "trimesh": "5.2.1"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 32
+     }
+    },
+    {
+     "lesson": "lesson06_joint_drives",
+     "run": {
+      "exit": 0,
+      "seconds": 81.6
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 24.9,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 142,
+      "exact": 137,
+      "close": 0,
+      "machine": 1,
+      "known": 0,
+      "different": 0,
+      "missing": 4,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "velocity.robot.wheel_rate_rad_s",
+        "class": "missing",
+        "committed": 0.8726646304130554,
+        "here": null
+       },
+       {
+        "key": "velocity.robot.speed_m_s",
+        "class": "missing",
+        "committed": 0.32718658447265625,
+        "here": null
+       },
+       {
+        "key": "velocity.robot.omega_r_m_s",
+        "class": "missing",
+        "committed": 0.3272492347489368,
+        "here": null
+       },
+       {
+        "key": "velocity.robot.distance_3s_m",
+        "class": "missing",
+        "committed": 0.9713107943534851,
+        "here": null
+       },
+       {
+        "key": "run_seconds",
+        "class": "machine",
+        "committed": 21.9,
+        "here": 75.3
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "usd-core": "26.8",
+        "mujoco": "3.17.0",
+        "numpy": "2.5.5"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p3_sensors.ipynb",
+   "machine": "shared",
+   "notebook": "physical-ai-sensors-synthetic-data-twin",
+   "mode": "full",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+   "cpu_count": 40,
+   "seconds": 249.9,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    },
+    "pora": {
+     "numpy": "2.4.6",
+     "scipy": "1.17.1",
+     "mujoco": "4.0.1",
+     "torch": "2.15.0+cpu",
+     "scikit-learn": "1.9.1",
+     "ultralytics": "8.4.212"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": true,
+   "different_values": 0,
+   "missing_values": 0,
+   "lessons": [
+    {
+     "lesson": "lesson07_sensors",
+     "run": {
+      "exit": 0,
+      "seconds": 22.1
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 8.0,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 189,
+      "exact": 187,
+      "close": 0,
+      "machine": 2,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "depth.seconds.ours_numpy",
+        "class": "machine",
+        "committed": 0.0127,
+        "here": 0.0274
+       },
+       {
+        "key": "depth.seconds.newton_cpu_warm",
+        "class": "machine",
+        "committed": 0.0021,
+        "here": 0.00565
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "mujoco": "3.17.0",
+        "usd-core": "26.8"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "mujoco": "3.17.0",
+        "usd-core": "26.8"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson08_synthetic_data",
+     "run": {
+      "exit": 0,
+      "seconds": 30.1
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 9.6,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 89,
+      "exact": 88,
+      "close": 0,
+      "machine": 1,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "labels.render_seconds_per_image",
+        "class": "machine",
+        "committed": 0.03502290485426784,
+        "here": 0.07966542915441095
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "ultralytics": "8.4.212"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "ultralytics": "8.4.212"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson15_catheter_twin",
+     "run": {
+      "exit": 0,
+      "seconds": 86.4
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 28.0,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 194,
+      "exact": 186,
+      "close": 0,
+      "machine": 8,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "meshes.parts.Body.seconds",
+        "class": "machine",
+        "committed": 0.0111,
+        "here": 0.0444
+       },
+       {
+        "key": "meshes.parts.Spine.seconds",
+        "class": "machine",
+        "committed": 0.0026,
+        "here": 0.0056
+       },
+       {
+        "key": "meshes.parts.Kidney.seconds",
+        "class": "machine",
+        "committed": 0.0018,
+        "here": 0.0042
+       },
+       {
+        "key": "meshes.parts.Veins.seconds",
+        "class": "machine",
+        "committed": 0.0021,
+        "here": 0.0048
+       },
+       {
+        "key": "meshes.parts.Body label 200 alone.seconds",
+        "class": "machine",
+        "committed": 0.0086,
+        "here": 0.0218
+       },
+       {
+        "key": "usd.newton_drop.seconds",
+        "class": "machine",
+        "committed": 3.16,
+        "here": 71.87
+       },
+       {
+        "key": "drr.seconds.ours_numpy",
+        "class": "machine",
+        "committed": 0.098,
+        "here": 0.209
+       },
+       {
+        "key": "drr.seconds.warp_cpu_warm",
+        "class": "machine",
+        "committed": 0.00206,
+        "here": 0.00446
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scikit-image": "0.26.0",
+        "trimesh": "5.2.1",
+        "usd-core": "26.8",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scikit-image": "0.26.0",
+        "trimesh": "5.2.1",
+        "usd-core": "26.8",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p3_sensors.ipynb",
+   "machine": "slurm",
+   "notebook": "physical-ai-sensors-synthetic-data-twin",
+   "mode": "full",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+   "cpu_count": 40,
+   "seconds": 196.3,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    },
+    "pora": {
+     "numpy": "2.4.6",
+     "scipy": "1.17.1",
+     "mujoco": "4.0.1",
+     "torch": "2.15.0+cpu",
+     "scikit-learn": "1.9.1",
+     "ultralytics": "8.4.212"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": true,
+   "different_values": 0,
+   "missing_values": 0,
+   "lessons": [
+    {
+     "lesson": "lesson07_sensors",
+     "run": {
+      "exit": 0,
+      "seconds": 18.7
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 6.6,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 189,
+      "exact": 187,
+      "close": 0,
+      "machine": 2,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "depth.seconds.ours_numpy",
+        "class": "machine",
+        "committed": 0.0127,
+        "here": 0.0204
+       },
+       {
+        "key": "depth.seconds.newton_cpu_warm",
+        "class": "machine",
+        "committed": 0.0021,
+        "here": 0.00432
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "mujoco": "3.17.0",
+        "usd-core": "26.8"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "mujoco": "3.17.0",
+        "usd-core": "26.8"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson08_synthetic_data",
+     "run": {
+      "exit": 0,
+      "seconds": 24.3
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 7.8,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 89,
+      "exact": 85,
+      "close": 3,
+      "machine": 1,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "randomizer.resets.per_env.pearson_r",
+        "class": "close",
+        "committed": 0.02279740874456536,
+        "here": 0.022797408744565355
+       },
+       {
+        "key": "randomizer.resets.per_call.ks_pvalues.0",
+        "class": "close",
+        "committed": 0.23824012754094437,
+        "here": 0.23824012754094426
+       },
+       {
+        "key": "randomizer.resets.per_call.ks_pvalues.1",
+        "class": "close",
+        "committed": 0.23824012754094437,
+        "here": 0.23824012754094426
+       },
+       {
+        "key": "labels.render_seconds_per_image",
+        "class": "machine",
+        "committed": 0.03502290485426784,
+        "here": 0.06124627387151122
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "ultralytics": "8.4.212"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "ultralytics": "8.4.212"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson15_catheter_twin",
+     "run": {
+      "exit": 0,
+      "seconds": 70.8
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 14.3,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 194,
+      "exact": 186,
+      "close": 0,
+      "machine": 8,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "meshes.parts.Body.seconds",
+        "class": "machine",
+        "committed": 0.0111,
+        "here": 0.0219
+       },
+       {
+        "key": "meshes.parts.Spine.seconds",
+        "class": "machine",
+        "committed": 0.0026,
+        "here": 0.0043
+       },
+       {
+        "key": "meshes.parts.Kidney.seconds",
+        "class": "machine",
+        "committed": 0.0018,
+        "here": 0.0032
+       },
+       {
+        "key": "meshes.parts.Veins.seconds",
+        "class": "machine",
+        "committed": 0.0021,
+        "here": 0.0036
+       },
+       {
+        "key": "meshes.parts.Body label 200 alone.seconds",
+        "class": "machine",
+        "committed": 0.0086,
+        "here": 0.0158
+       },
+       {
+        "key": "usd.newton_drop.seconds",
+        "class": "machine",
+        "committed": 3.16,
+        "here": 59.95
+       },
+       {
+        "key": "drr.seconds.ours_numpy",
+        "class": "machine",
+        "committed": 0.098,
+        "here": 0.16
+       },
+       {
+        "key": "drr.seconds.warp_cpu_warm",
+        "class": "machine",
+        "committed": 0.00206,
+        "here": 0.00396
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scikit-image": "0.26.0",
+        "trimesh": "5.2.1",
+        "usd-core": "26.8",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scikit-image": "0.26.0",
+        "trimesh": "5.2.1",
+        "usd-core": "26.8",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p3_sensors.ipynb",
+   "machine": "shared",
+   "notebook": "physical-ai-sensors-synthetic-data-twin",
+   "mode": "quick",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+   "cpu_count": 40,
+   "seconds": 199.2,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    },
+    "pora": {
+     "numpy": "2.4.6",
+     "scipy": "1.17.1",
+     "mujoco": "4.0.1",
+     "torch": "2.15.0+cpu",
+     "scikit-learn": "1.9.1",
+     "ultralytics": "8.4.212"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": null,
+   "different_values": 56,
+   "missing_values": 5,
+   "lessons": [
+    {
+     "lesson": "lesson07_sensors",
+     "run": {
+      "exit": 0,
+      "seconds": 21.9
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 8.4,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 189,
+      "exact": 173,
+      "close": 0,
+      "machine": 2,
+      "known": 0,
+      "different": 14,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "depth.width",
+        "class": "different",
+        "committed": 160,
+        "here": 96
+       },
+       {
+        "key": "depth.height",
+        "class": "different",
+        "committed": 120,
+        "here": 72
+       },
+       {
+        "key": "depth.pixels",
+        "class": "different",
+        "committed": 19200,
+        "here": 6912
+       },
+       {
+        "key": "depth.hit_pixels",
+        "class": "different",
+        "committed": 12255,
+        "here": 4417
+       },
+       {
+        "key": "depth.pixels_per_label.floor",
+        "class": "different",
+        "committed": 5124,
+        "here": 1845
+       },
+       {
+        "key": "depth.pixels_per_label.crate",
+        "class": "different",
+        "committed": 1876,
+        "here": 676
+       },
+       {
+        "key": "depth.pixels_per_label.ball",
+        "class": "different",
+        "committed": 1293,
+        "here": 470
+       },
+       {
+        "key": "depth.pixels_per_label.poster",
+        "class": "different",
+        "committed": 3962,
+        "here": 1426
+       },
+       {
+        "key": "depth.mujoco.max_abs_m",
+        "class": "different",
+        "committed": 2.1271873151818e-13,
+        "here": 1.1679546219056647e-13
+       },
+       {
+        "key": "depth.newton_cpu.max_abs_m",
+        "class": "different",
+        "committed": 7.700175742009208e-05,
+        "here": 9.418357957269308e-05
+       },
+       {
+        "key": "depth.newton_cpu.max_rel",
+        "class": "different",
+        "committed": 2.2261647747892544e-05,
+        "here": 2.7195645469760916e-05
+       },
+       {
+        "key": "depth.newton_cpu.max_rel_cos_over_eps32",
+        "class": "different",
+        "committed": 18.738195626523307,
+        "here": 22.069724377690854
+       },
+       {
+        "key": "depth.newton_cpu.min_cos_incidence",
+        "class": "different",
+        "committed": 0.021951923401551443,
+        "here": 0.021980422416071177
+       },
+       {
+        "key": "depth.forward_over_depth_center",
+        "class": "different",
+        "committed": 0.9999949375384429,
+        "here": 0.999985937796624
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12",
+        "mujoco": "3.17.0",
+        "usd-core": "26.8"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0",
+        "mujoco": "3.17.0",
+        "usd-core": "26.8"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 2
+     }
+    },
+    {
+     "lesson": "lesson08_synthetic_data",
+     "run": {
+      "exit": 0,
+      "seconds": 15.5
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 9.5,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 89,
+      "exact": 46,
+      "close": 1,
+      "machine": 1,
+      "known": 0,
+      "different": 41,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "labels.scenes",
+        "class": "different",
+        "committed": 50,
+        "here": 10
+       },
+       {
+        "key": "labels.objects_in_view",
+        "class": "different",
+        "committed": 245,
+        "here": 50
+       },
+       {
+        "key": "labels.ground_truth",
+        "class": "different",
+        "committed": 243,
+        "here": 50
+       },
+       {
+        "key": "labels.truncated",
+        "class": "different",
+        "committed": 35,
+        "here": 7
+       },
+       {
+        "key": "labels.occlusion_mean",
+        "class": "different",
+        "committed": 0.024694439873049034,
+        "here": 0.009993215827169902
+       },
+       {
+        "key": "labels.occlusion_levels.0",
+        "class": "different",
+        "committed": 228,
+        "here": 48
+       },
+       {
+        "key": "labels.occlusion_levels.1",
+        "class": "different",
+        "committed": 13,
+        "here": 2
+       },
+       {
+        "key": "labels.occlusion_levels.2",
+        "class": "different",
+        "committed": 4,
+        "here": 0
+       },
+       {
+        "key": "labels.example_scene",
+        "class": "different",
+        "committed": 10,
+        "here": 9
+       },
+       {
+        "key": "labels.example_kitti.0",
+        "class": "different",
+        "committed": "crate 0.00 0 0.00 215.00 76.00 250.00 120.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00",
+        "here": "crate 0.00 0 0.00 169.00 162.00 232.00 229.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00"
+       },
+       {
+        "key": "labels.example_kitti.1",
+        "class": "different",
+        "committed": "ball 0.00 0 0.00 137.00 86.00 168.00 117.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00",
+        "here": "crate 0.00 0 0.00 69.00 105.00 110.00 149.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00"
+       },
+       {
+        "key": "labels.example_kitti.2",
+        "class": "different",
+        "committed": "ball 0.09 0 0.00 276.00 144.00 320.00 188.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00",
+        "here": "crate 0.00 0 0.00 200.00 72.00 235.00 108.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00"
+       },
+       {
+        "key": "labels.example_kitti.3",
+        "class": "different",
+        "committed": "ball 0.00 2 0.00 143.00 76.00 171.00 99.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00",
+        "here": "ball 0.00 0 0.00 274.00 145.00 310.00 177.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00"
+       },
+       {
+        "key": "labels.example_kitti.4",
+        "class": "different",
+        "committed": "crate 0.55 0 0.00 0.00 151.00 78.00 240.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00",
+        "here": "ball 0.00 0 0.00 71.00 73.00 97.00 98.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00"
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "ultralytics": "8.4.212"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "ultralytics": "8.4.212"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 29
+     }
+    },
+    {
+     "lesson": "lesson15_catheter_twin",
+     "run": {
+      "exit": 0,
+      "seconds": 86.1
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 16.9,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 194,
+      "exact": 180,
+      "close": 0,
+      "machine": 8,
+      "known": 0,
+      "different": 1,
+      "missing": 5,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "usd.path",
+        "class": "different",
+        "committed": "$IMV_DATA/physical_ai/lesson15/phantom.usda",
+        "here": "$IMV_DATA/physical_ai/lesson15/phantom_quick.usda"
+       },
+       {
+        "key": "meshes.ellipsoid_convergence.3.spacing_mm",
+        "class": "missing",
+        "committed": 0.25,
+        "here": null
+       },
+       {
+        "key": "meshes.ellipsoid_convergence.3.mesh_rel_err",
+        "class": "missing",
+        "committed": -0.004377033635815233,
+        "here": null
+       },
+       {
+        "key": "meshes.ellipsoid_convergence.3.voxel_rel_err",
+        "class": "missing",
+        "committed": -0.0033481217966861328,
+        "here": null
+       },
+       {
+        "key": "meshes.ellipsoid_convergence.3.faces",
+        "class": "missing",
+        "committed": 22008,
+        "here": null
+       },
+       {
+        "key": "meshes.ellipsoid_convergence.3.ratio_to_previous",
+        "class": "missing",
+        "committed": 0.4817124420529722,
+        "here": null
+       },
+       {
+        "key": "meshes.parts.Body.seconds",
+        "class": "machine",
+        "committed": 0.0111,
+        "here": 0.059
+       },
+       {
+        "key": "meshes.parts.Spine.seconds",
+        "class": "machine",
+        "committed": 0.0026,
+        "here": 0.0053
+       },
+       {
+        "key": "meshes.parts.Kidney.seconds",
+        "class": "machine",
+        "committed": 0.0018,
+        "here": 0.0039
+       },
+       {
+        "key": "meshes.parts.Veins.seconds",
+        "class": "machine",
+        "committed": 0.0021,
+        "here": 0.0045
+       },
+       {
+        "key": "meshes.parts.Body label 200 alone.seconds",
+        "class": "machine",
+        "committed": 0.0086,
+        "here": 0.0215
+       },
+       {
+        "key": "usd.newton_drop.seconds",
+        "class": "machine",
+        "committed": 3.16,
+        "here": 69.92
+       },
+       {
+        "key": "drr.seconds.ours_numpy",
+        "class": "machine",
+        "committed": 0.098,
+        "here": 0.206
+       },
+       {
+        "key": "drr.seconds.warp_cpu_warm",
+        "class": "machine",
+        "committed": 0.00206,
+        "here": 0.00443
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scikit-image": "0.26.0",
+        "trimesh": "5.2.1",
+        "usd-core": "26.8",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0+cu12"
+       },
+       "cpu": "AMD EPYC 9534 64-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "numpy": "2.5.5",
+        "scikit-image": "0.26.0",
+        "trimesh": "5.2.1",
+        "usd-core": "26.8",
+        "newton": "1.8.0",
+        "warp-lang": "1.19.0"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p4_so101.ipynb",
+   "machine": "shared",
+   "notebook": "physical-ai-so101-grasps-rl-task",
+   "mode": "full",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+   "cpu_count": 40,
+   "seconds": 521.1,
+   "environments": {
+    "pora": {
+     "numpy": "2.4.6",
+     "scipy": "1.17.1",
+     "mujoco": "4.0.1",
+     "torch": "2.15.0+cpu",
+     "scikit-learn": "1.9.1",
+     "ultralytics": "8.4.212"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": true,
+   "different_values": 0,
+   "missing_values": 16,
+   "lessons": [
+    {
+     "lesson": "lesson09_grasps",
+     "run": {
+      "exit": 0,
+      "seconds": 163.3
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 48.2,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 1,
+      "open": 0,
+      "skip_reasons": {
+       "missing interpreter isaaclab": 1
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 351,
+      "exact": 341,
+      "close": 9,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 1,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "reach.dls_vs_isaac_lab_max_abs_diff_rad",
+        "class": "missing",
+        "committed": 1.9203037693316105e-07,
+        "here": null
+       },
+       {
+        "key": "reach.gap_of_reachable_frames.max_deg",
+        "class": "close",
+        "committed": 0.1799403346930202,
+        "here": 0.17994033469302018
+       },
+       {
+        "key": "hold.trials.4.slip_m",
+        "class": "close",
+        "committed": 0.0019931098475309684,
+        "here": 0.001993109847530968
+       },
+       {
+        "key": "hold.trials.5.slip_lift_m",
+        "class": "close",
+        "committed": 0.04890262957153411,
+        "here": 0.048902629571534115
+       },
+       {
+        "key": "hold.trials.6.slip_lift_m",
+        "class": "close",
+        "committed": 0.0011262853928072972,
+        "here": 0.0011262853928072974
+       },
+       {
+        "key": "hold.trials.7.slip_m",
+        "class": "close",
+        "committed": 0.0013003181084434256,
+        "here": 0.0013003181084434259
+       },
+       {
+        "key": "hold.trials.10.slip_m",
+        "class": "close",
+        "committed": 0.0019265278210546417,
+        "here": 0.0019265278210546415
+       },
+       {
+        "key": "hold.trials.10.slip_lift_m",
+        "class": "close",
+        "committed": 0.0490951038121964,
+        "here": 0.049095103812196395
+       },
+       {
+        "key": "hold.trials.11.slip_lift_m",
+        "class": "close",
+        "committed": 0.049111315415254125,
+        "here": 0.04911131541525412
+       },
+       {
+        "key": "hold.trials.16.slip_lift_m",
+        "class": "close",
+        "committed": 0.001103717513143809,
+        "here": 0.0011037175131438093
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson10_rl_environment",
+     "run": {
+      "exit": 0,
+      "seconds": 133.8
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 127.6,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 3,
+      "open": 0,
+      "skip_reasons": {
+       "missing interpreter isaaclab": 3
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 477,
+      "exact": 451,
+      "close": 6,
+      "machine": 0,
+      "known": 5,
+      "different": 0,
+      "missing": 15,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "extension.ppo.reference.mean_return",
+        "class": "known",
+        "committed": 4.951895855231574,
+        "here": 4.884876816513933
+       },
+       {
+        "key": "extension.ppo.reference.mean_length",
+        "class": "known",
+        "committed": 300.0,
+        "here": 297.53125
+       },
+       {
+        "key": "extension.ppo.alive_minus_one.mean_return",
+        "class": "known",
+        "committed": -1.3940965926191153,
+        "here": -1.2476879324184114
+       },
+       {
+        "key": "extension.ppo.alive_minus_one.mean_length",
+        "class": "known",
+        "committed": 60.875,
+        "here": 53.28125
+       },
+       {
+        "key": "extension.ppo.torch",
+        "class": "known",
+        "committed": "2.15.0+cu132",
+        "here": "2.15.0+cpu"
+       },
+       {
+        "key": "step.isaac_lab_order.0",
+        "class": "missing",
+        "committed": "process_action",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.1",
+        "class": "missing",
+        "committed": "apply_action",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.2",
+        "class": "missing",
+        "committed": "physics_step",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.3",
+        "class": "missing",
+        "committed": "apply_action",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.4",
+        "class": "missing",
+        "committed": "physics_step",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.5",
+        "class": "missing",
+        "committed": "count_step",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.6",
+        "class": "missing",
+        "committed": "compute_endings",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.7",
+        "class": "missing",
+        "committed": "compute_rewards",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.8",
+        "class": "missing",
+        "committed": "reset_idx",
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "mujoco": "4.0.1",
+        "torch": "2.15.0+cu132"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "mujoco": "4.0.1",
+        "torch": "2.15.0+cpu"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 12
+     }
+    },
+    {
+     "lesson": "lesson11_so101_task",
+     "run": {
+      "exit": 0,
+      "seconds": 4.4
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 8.0,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 148,
+      "exact": 148,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p4_so101.ipynb",
+   "machine": "slurm",
+   "notebook": "physical-ai-so101-grasps-rl-task",
+   "mode": "full",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+   "cpu_count": 40,
+   "seconds": 407.7,
+   "environments": {
+    "pora": {
+     "numpy": "2.4.6",
+     "scipy": "1.17.1",
+     "mujoco": "4.0.1",
+     "torch": "2.15.0+cpu",
+     "scikit-learn": "1.9.1",
+     "ultralytics": "8.4.212"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": true,
+   "different_values": 0,
+   "missing_values": 16,
+   "lessons": [
+    {
+     "lesson": "lesson09_grasps",
+     "run": {
+      "exit": 0,
+      "seconds": 116.6
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 32.7,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 1,
+      "open": 0,
+      "skip_reasons": {
+       "missing interpreter isaaclab": 1
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 351,
+      "exact": 350,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 1,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "reach.dls_vs_isaac_lab_max_abs_diff_rad",
+        "class": "missing",
+        "committed": 1.9203037693316105e-07,
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    },
+    {
+     "lesson": "lesson10_rl_environment",
+     "run": {
+      "exit": 0,
+      "seconds": 105.0
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 106.5,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 3,
+      "open": 0,
+      "skip_reasons": {
+       "missing interpreter isaaclab": 3
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 477,
+      "exact": 457,
+      "close": 0,
+      "machine": 0,
+      "known": 5,
+      "different": 0,
+      "missing": 15,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "extension.ppo.reference.mean_return",
+        "class": "known",
+        "committed": 4.951895855231574,
+        "here": 4.89061125385976
+       },
+       {
+        "key": "extension.ppo.reference.mean_length",
+        "class": "known",
+        "committed": 300.0,
+        "here": 296.703125
+       },
+       {
+        "key": "extension.ppo.alive_minus_one.mean_return",
+        "class": "known",
+        "committed": -1.3940965926191153,
+        "here": -1.276168637288673
+       },
+       {
+        "key": "extension.ppo.alive_minus_one.mean_length",
+        "class": "known",
+        "committed": 60.875,
+        "here": 54.1875
+       },
+       {
+        "key": "extension.ppo.torch",
+        "class": "known",
+        "committed": "2.15.0+cu132",
+        "here": "2.15.0+cpu"
+       },
+       {
+        "key": "step.isaac_lab_order.0",
+        "class": "missing",
+        "committed": "process_action",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.1",
+        "class": "missing",
+        "committed": "apply_action",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.2",
+        "class": "missing",
+        "committed": "physics_step",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.3",
+        "class": "missing",
+        "committed": "apply_action",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.4",
+        "class": "missing",
+        "committed": "physics_step",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.5",
+        "class": "missing",
+        "committed": "count_step",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.6",
+        "class": "missing",
+        "committed": "compute_endings",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.7",
+        "class": "missing",
+        "committed": "compute_rewards",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.8",
+        "class": "missing",
+        "committed": "reset_idx",
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "mujoco": "4.0.1",
+        "torch": "2.15.0+cu132"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "mujoco": "4.0.1",
+        "torch": "2.15.0+cpu"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 6
+     }
+    },
+    {
+     "lesson": "lesson11_so101_task",
+     "run": {
+      "exit": 0,
+      "seconds": 3.7
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 3.7,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 148,
+      "exact": 148,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p4_so101.ipynb",
+   "machine": "shared",
+   "notebook": "physical-ai-so101-grasps-rl-task",
+   "mode": "quick",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+   "cpu_count": 40,
+   "seconds": 304.6,
+   "environments": {
+    "pora": {
+     "numpy": "2.4.6",
+     "scipy": "1.17.1",
+     "mujoco": "4.0.1",
+     "torch": "2.15.0+cpu",
+     "scikit-learn": "1.9.1",
+     "ultralytics": "8.4.212"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": null,
+   "different_values": 68,
+   "missing_values": 172,
+   "lessons": [
+    {
+     "lesson": "lesson09_grasps",
+     "run": {
+      "exit": 0,
+      "seconds": 47.8
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 43.3,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 1,
+      "open": 0,
+      "skip_reasons": {
+       "missing interpreter isaaclab": 1
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 351,
+      "exact": 125,
+      "close": 1,
+      "machine": 0,
+      "known": 0,
+      "different": 68,
+      "missing": 157,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "reach.poses",
+        "class": "different",
+        "committed": 200,
+        "here": 40
+       },
+       {
+        "key": "reach.share.1",
+        "class": "different",
+        "committed": 0.505,
+        "here": 0.5
+       },
+       {
+        "key": "reach.share.3",
+        "class": "different",
+        "committed": 0.585,
+        "here": 0.625
+       },
+       {
+        "key": "reach.share.5",
+        "class": "different",
+        "committed": 0.585,
+        "here": 0.625
+       },
+       {
+        "key": "reach.first_grasp_counts.0",
+        "class": "different",
+        "committed": 101,
+        "here": 20
+       },
+       {
+        "key": "reach.first_grasp_counts.1",
+        "class": "different",
+        "committed": 8,
+        "here": 2
+       },
+       {
+        "key": "reach.first_grasp_counts.2",
+        "class": "different",
+        "committed": 8,
+        "here": 3
+       },
+       {
+        "key": "reach.first_grasp_counts.none",
+        "class": "different",
+        "committed": 83,
+        "here": 15
+       },
+       {
+        "key": "hold.trials.0.mass_kg",
+        "class": "different",
+        "committed": 0.05,
+        "here": 0.1
+       },
+       {
+        "key": "hold.trials.0.lift_m",
+        "class": "different",
+        "committed": 0.04985598615857099,
+        "here": 0.049695544213853304
+       },
+       {
+        "key": "hold.trials.0.slip_m",
+        "class": "different",
+        "committed": 0.0012529180946289594,
+        "here": 0.0013431901990263978
+       },
+       {
+        "key": "hold.trials.0.slip_lift_m",
+        "class": "different",
+        "committed": 0.0011300429495041291,
+        "here": 0.0010828759199873032
+       },
+       {
+        "key": "hold.trials.0.normal_before_N.0",
+        "class": "different",
+        "committed": 2.323141747097695,
+        "here": 2.46098249143961
+       },
+       {
+        "key": "hold.trials.0.normal_before_N.1",
+        "class": "different",
+        "committed": 2.4203349975974864,
+        "here": 2.6352133181511785
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 212
+     }
+    },
+    {
+     "lesson": "lesson10_rl_environment",
+     "run": {
+      "exit": 0,
+      "seconds": 92.8
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 81.6,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 3,
+      "open": 0,
+      "skip_reasons": {
+       "missing interpreter isaaclab": 3
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 477,
+      "exact": 450,
+      "close": 6,
+      "machine": 0,
+      "known": 6,
+      "different": 0,
+      "missing": 15,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "extension.ppo.iterations",
+        "class": "known",
+        "committed": 200,
+        "here": 30
+       },
+       {
+        "key": "extension.ppo.reference.mean_return",
+        "class": "known",
+        "committed": 4.951895855231574,
+        "here": 1.9056630160173555
+       },
+       {
+        "key": "extension.ppo.reference.mean_length",
+        "class": "known",
+        "committed": 300.0,
+        "here": 126.984375
+       },
+       {
+        "key": "extension.ppo.alive_minus_one.mean_return",
+        "class": "known",
+        "committed": -1.3940965926191153,
+        "here": -2.063355443859956
+       },
+       {
+        "key": "extension.ppo.alive_minus_one.mean_length",
+        "class": "known",
+        "committed": 60.875,
+        "here": 81.765625
+       },
+       {
+        "key": "extension.ppo.torch",
+        "class": "known",
+        "committed": "2.15.0+cu132",
+        "here": "2.15.0+cpu"
+       },
+       {
+        "key": "step.isaac_lab_order.0",
+        "class": "missing",
+        "committed": "process_action",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.1",
+        "class": "missing",
+        "committed": "apply_action",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.2",
+        "class": "missing",
+        "committed": "physics_step",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.3",
+        "class": "missing",
+        "committed": "apply_action",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.4",
+        "class": "missing",
+        "committed": "physics_step",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.5",
+        "class": "missing",
+        "committed": "count_step",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.6",
+        "class": "missing",
+        "committed": "compute_endings",
+        "here": null
+       },
+       {
+        "key": "step.isaac_lab_order.7",
+        "class": "missing",
+        "committed": "compute_rewards",
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "mujoco": "4.0.1",
+        "torch": "2.15.0+cu132"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "numpy": "2.4.6",
+        "mujoco": "4.0.1",
+        "torch": "2.15.0+cpu"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 13
+     }
+    },
+    {
+     "lesson": "lesson11_so101_task",
+     "run": {
+      "exit": 0,
+      "seconds": 4.3
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 4.2,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 148,
+      "exact": 148,
+      "close": 0,
+      "machine": 0,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p5_so101_data.ipynb",
+   "machine": "shared",
+   "notebook": "physical-ai-so101-data-actuation-gap",
+   "mode": "full",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+   "cpu_count": 40,
+   "seconds": 214.2,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    },
+    "pora": {
+     "numpy": "2.4.6",
+     "scipy": "1.17.1",
+     "mujoco": "4.0.1",
+     "torch": "2.15.0+cpu",
+     "scikit-learn": "1.9.1",
+     "ultralytics": "8.4.212"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": true,
+   "different_values": 0,
+   "missing_values": 74,
+   "lessons": [
+    {
+     "lesson": "lesson13_lerobot_data",
+     "run": {
+      "exit": 0,
+      "seconds": 4.1
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 4.2,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 4,
+      "open": 0,
+      "skip_reasons": {
+       "missing private copy third_party/_web/physical_ai": 4
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 213,
+      "exact": 138,
+      "close": 0,
+      "machine": 0,
+      "known": 1,
+      "different": 0,
+      "missing": 74,
+      "extra": 2,
+      "rows": [
+       {
+        "key": "download_megabytes",
+        "class": "known",
+        "committed": 11.65,
+        "here": 4.85
+       },
+       {
+        "key": "datasets.rack_left.robot_type",
+        "class": "missing",
+        "committed": "so101_follower",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.fps",
+        "class": "missing",
+        "committed": 30,
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.cameras.0",
+        "class": "missing",
+        "committed": "observation.images.ego",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.cameras.1",
+        "class": "missing",
+        "committed": "observation.images.external_D455",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.0",
+        "class": "missing",
+        "committed": "shoulder_pan.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.1",
+        "class": "missing",
+        "committed": "shoulder_lift.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.2",
+        "class": "missing",
+        "committed": "elbow_flex.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.3",
+        "class": "missing",
+        "committed": "wrist_flex.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.4",
+        "class": "missing",
+        "committed": "wrist_roll.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.5",
+        "class": "missing",
+        "committed": "gripper.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.dtype",
+        "class": "missing",
+        "committed": "float32",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.tasks.0",
+        "class": "missing",
+        "committed": "Pick up the vial and place it in the rack",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.episodes",
+        "class": "missing",
+        "committed": 75,
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "pyarrow": "26.0.1",
+        "numpy": "2.5.5"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "pyarrow": "26.0.1",
+        "numpy": "2.5.5"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 63
+     }
+    },
+    {
+     "lesson": "lesson14_actuation_gap",
+     "run": {
+      "exit": 0,
+      "seconds": 50.4
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 39.9,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 228,
+      "exact": 221,
+      "close": 3,
+      "machine": 1,
+      "known": 3,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "replay_check.max_error_rad_rk4_0p5ms.0",
+        "class": "known",
+        "committed": 8.451436217526975e-10,
+        "here": 8.451435107303951e-10
+       },
+       {
+        "key": "replay_check.max_error_rad_rk4_0p5ms.2",
+        "class": "known",
+        "committed": 1.3535517151552767e-10,
+        "here": 1.3535483844862028e-10
+       },
+       {
+        "key": "replay_check.max_error_rad_rk4_0p5ms.4",
+        "class": "known",
+        "committed": 1.4132917058873318e-11,
+        "here": 1.4133250125780705e-11
+       },
+       {
+        "key": "replay_check.max_error_rad_rk4_0p5ms.1",
+        "class": "close",
+        "committed": 4.955581792698283e-07,
+        "here": 4.955581794918729e-07
+       },
+       {
+        "key": "replay_check.max_error_rad_implicitfast_5ms.0",
+        "class": "close",
+        "committed": 0.019007488874676765,
+        "here": 0.01900748887467671
+       },
+       {
+        "key": "replay_check.max_error_rad_implicitfast_5ms.1",
+        "class": "close",
+        "committed": 0.0197100863469592,
+        "here": 0.019710086346959366
+       },
+       {
+        "key": "run_seconds",
+        "class": "machine",
+        "committed": 31.4,
+        "here": 49.8
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p5_so101_data.ipynb",
+   "machine": "slurm",
+   "notebook": "physical-ai-so101-data-actuation-gap",
+   "mode": "full",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+   "cpu_count": 40,
+   "seconds": 165.2,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    },
+    "pora": {
+     "numpy": "2.4.6",
+     "scipy": "1.17.1",
+     "mujoco": "4.0.1",
+     "torch": "2.15.0+cpu",
+     "scikit-learn": "1.9.1",
+     "ultralytics": "8.4.212"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": true,
+   "different_values": 0,
+   "missing_values": 74,
+   "lessons": [
+    {
+     "lesson": "lesson13_lerobot_data",
+     "run": {
+      "exit": 0,
+      "seconds": 3.2
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 3.4,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 4,
+      "open": 0,
+      "skip_reasons": {
+       "missing private copy third_party/_web/physical_ai": 4
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 213,
+      "exact": 138,
+      "close": 0,
+      "machine": 0,
+      "known": 1,
+      "different": 0,
+      "missing": 74,
+      "extra": 2,
+      "rows": [
+       {
+        "key": "download_megabytes",
+        "class": "known",
+        "committed": 11.65,
+        "here": 4.85
+       },
+       {
+        "key": "datasets.rack_left.robot_type",
+        "class": "missing",
+        "committed": "so101_follower",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.fps",
+        "class": "missing",
+        "committed": 30,
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.cameras.0",
+        "class": "missing",
+        "committed": "observation.images.ego",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.cameras.1",
+        "class": "missing",
+        "committed": "observation.images.external_D455",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.0",
+        "class": "missing",
+        "committed": "shoulder_pan.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.1",
+        "class": "missing",
+        "committed": "shoulder_lift.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.2",
+        "class": "missing",
+        "committed": "elbow_flex.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.3",
+        "class": "missing",
+        "committed": "wrist_flex.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.4",
+        "class": "missing",
+        "committed": "wrist_roll.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.5",
+        "class": "missing",
+        "committed": "gripper.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.dtype",
+        "class": "missing",
+        "committed": "float32",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.tasks.0",
+        "class": "missing",
+        "committed": "Pick up the vial and place it in the rack",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.episodes",
+        "class": "missing",
+        "committed": 75,
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "pyarrow": "26.0.1",
+        "numpy": "2.5.5"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "pyarrow": "26.0.1",
+        "numpy": "2.5.5"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 63
+     }
+    },
+    {
+     "lesson": "lesson14_actuation_gap",
+     "run": {
+      "exit": 0,
+      "seconds": 45.3
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 34.3,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 228,
+      "exact": 227,
+      "close": 0,
+      "machine": 1,
+      "known": 0,
+      "different": 0,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "run_seconds",
+        "class": "machine",
+        "committed": 31.4,
+        "here": 44.8
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+       "quick": false
+      },
+      "rows_cut": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "physical_ai_p5_so101_data.ipynb",
+   "machine": "shared",
+   "notebook": "physical-ai-so101-data-actuation-gap",
+   "mode": "quick",
+   "python_of_the_kernel": "3.11.18",
+   "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+   "cpu_count": 40,
+   "seconds": 188.1,
+   "environments": {
+    "newton": {
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "usd-core": "26.8",
+     "newton": "1.8.0",
+     "warp-lang": "1.19.0",
+     "mujoco": "3.17.0",
+     "trimesh": "5.2.1",
+     "pyarrow": "26.0.1",
+     "scikit-image": "0.26.0"
+    },
+    "pora": {
+     "numpy": "2.4.6",
+     "scipy": "1.17.1",
+     "mujoco": "4.0.1",
+     "torch": "2.15.0+cpu",
+     "scikit-learn": "1.9.1",
+     "ultralytics": "8.4.212"
+    }
+   },
+   "all_runs_and_tests_passed": true,
+   "all_committed_values_repeat": null,
+   "different_values": 28,
+   "missing_values": 197,
+   "lessons": [
+    {
+     "lesson": "lesson13_lerobot_data",
+     "run": {
+      "exit": 0,
+      "seconds": 2.8
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 3.8,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 4,
+      "open": 0,
+      "skip_reasons": {
+       "missing private copy third_party/_web/physical_ai": 4
+      },
+      "failures": []
+     },
+     "comparison": {
+      "values": 213,
+      "exact": 15,
+      "close": 0,
+      "machine": 0,
+      "known": 1,
+      "different": 0,
+      "missing": 197,
+      "extra": 7,
+      "rows": [
+       {
+        "key": "download_megabytes",
+        "class": "known",
+        "committed": 11.65,
+        "here": 0.0
+       },
+       {
+        "key": "datasets.rack_left.robot_type",
+        "class": "missing",
+        "committed": "so101_follower",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.fps",
+        "class": "missing",
+        "committed": 30,
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.cameras.0",
+        "class": "missing",
+        "committed": "observation.images.ego",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.cameras.1",
+        "class": "missing",
+        "committed": "observation.images.external_D455",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.0",
+        "class": "missing",
+        "committed": "shoulder_pan.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.1",
+        "class": "missing",
+        "committed": "shoulder_lift.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.2",
+        "class": "missing",
+        "committed": "elbow_flex.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.3",
+        "class": "missing",
+        "committed": "wrist_flex.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.4",
+        "class": "missing",
+        "committed": "wrist_roll.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.joints.5",
+        "class": "missing",
+        "committed": "gripper.pos",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.dtype",
+        "class": "missing",
+        "committed": "float32",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.tasks.0",
+        "class": "missing",
+        "committed": "Pick up the vial and place it in the rack",
+        "here": null
+       },
+       {
+        "key": "datasets.rack_left.episodes",
+        "class": "missing",
+        "committed": 75,
+        "here": null
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.12.16",
+       "versions": {
+        "pyarrow": "26.0.1",
+        "numpy": "2.5.5"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.12.16",
+       "versions": {
+        "pyarrow": "26.0.1",
+        "numpy": "2.5.5"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 191
+     }
+    },
+    {
+     "lesson": "lesson14_actuation_gap",
+     "run": {
+      "exit": 0,
+      "seconds": 35.5
+     },
+     "tests": {
+      "exit": 0,
+      "seconds": 39.2,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "open": 0,
+      "skip_reasons": {},
+      "failures": []
+     },
+     "comparison": {
+      "values": 228,
+      "exact": 193,
+      "close": 3,
+      "machine": 1,
+      "known": 3,
+      "different": 28,
+      "missing": 0,
+      "extra": 0,
+      "rows": [
+       {
+        "key": "ledger.held_out_motions",
+        "class": "different",
+        "committed": 46,
+        "here": 8
+       },
+       {
+        "key": "ledger.Menagerie servo.0",
+        "class": "different",
+        "committed": 0.897,
+        "here": 0.989
+       },
+       {
+        "key": "ledger.Menagerie servo.1",
+        "class": "different",
+        "committed": 2.045,
+        "here": 1.984
+       },
+       {
+        "key": "ledger.Menagerie servo.2",
+        "class": "different",
+        "committed": 3.358,
+        "here": 3.181
+       },
+       {
+        "key": "ledger.Menagerie servo.3",
+        "class": "different",
+        "committed": 0.934,
+        "here": 0.729
+       },
+       {
+        "key": "ledger.Menagerie servo.4",
+        "class": "different",
+        "committed": 0.98,
+        "here": 0.747
+       },
+       {
+        "key": "ledger.fitted actuator model.0",
+        "class": "different",
+        "committed": 0.511,
+        "here": 0.436
+       },
+       {
+        "key": "ledger.fitted actuator model.1",
+        "class": "different",
+        "committed": 1.634,
+        "here": 1.678
+       },
+       {
+        "key": "ledger.fitted actuator model.2",
+        "class": "different",
+        "committed": 2.1,
+        "here": 1.742
+       },
+       {
+        "key": "ledger.fitted actuator model.3",
+        "class": "different",
+        "committed": 0.745,
+        "here": 0.643
+       },
+       {
+        "key": "ledger.fitted actuator model.4",
+        "class": "different",
+        "committed": 0.622,
+        "here": 0.375
+       },
+       {
+        "key": "ledger.model + play.0",
+        "class": "different",
+        "committed": 0.511,
+        "here": 0.436
+       },
+       {
+        "key": "ledger.model + play.1",
+        "class": "different",
+        "committed": 1.377,
+        "here": 1.412
+       },
+       {
+        "key": "ledger.model + play.2",
+        "class": "different",
+        "committed": 1.752,
+        "here": 1.406
+       }
+      ],
+      "reference_meta": {
+       "date": "2026-11-30",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "AMD EPYC 7402 24-Core Processor",
+       "quick": false
+      },
+      "new_meta": {
+       "date": "2026-12-08",
+       "python": "3.11.18",
+       "versions": {
+        "mujoco": "4.0.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+       },
+       "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+       "quick": true
+      },
+      "rows_cut": 21
+     }
+    }
+   ]
+  }
+ ]
+}

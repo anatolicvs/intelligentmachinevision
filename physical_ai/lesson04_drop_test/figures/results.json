@@ -1,0 +1,250 @@
+{
+ "meta": {
+  "lesson": "lesson04_drop_test",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "68f6cbf+dirty",
+  "slurm_job": "26042548",
+  "env": "newton",
+  "python": "3.12.16",
+  "device": "cpu",
+  "cpu": "AMD EPYC 7402 24-Core Processor",
+  "quick": false,
+  "versions": {
+   "newton": "1.8.0",
+   "warp-lang": "1.19.0+cu12",
+   "usd-core": "26.8",
+   "mujoco": "3.17.0",
+   "numpy": "2.5.5"
+  }
+ },
+ "sources": {
+  "symptoms": "diagnose(stage_report(stage)) for each stage of helpers.CASES; Newton 1.8 XPBD on the CPU, 0.6 s; tests test_ex1_each_broken_stage_has_its_cause and test_ex1_the_cause_predicts_what_newton_does",
+  "fall.dt": "Newton free fall (no ground), 8 substeps of a 60 Hz frame; bias at t = 0.3 s; tests test_ex2_newton_falls_like_the_euler_closed_form and test_ex2_halving_the_step_halves_the_bias",
+  "fall.dt_half": "the same with 16 substeps",
+  "fall.impact": "impact_step against the first Newton step at or below 0.25 m + 1e-4 m; closed form sqrt(2 * 0.75 / 9.81); test test_ex2_impact_step_is_newtons_first_contact",
+  "fall.rest": "Newton SensorContact on the cube, mean of the last 0.25 s; MuJoCo 3.17 drop of the same cube; tests test_ex2_rest_height_and_ground_force and test_ex2_mujoco_gives_the_same_rest",
+  "units": "Newton runs of four stages, 0.6 s; resolved_gravity; tests test_ex3_*",
+  "accelerometer": "specific_force(central_accel(z)) of the Newton and the MuJoCo trace; the MuJoCo accelerometer sensor; test test_ext_accelerometer_reads_zero_in_free_fall_and_g_at_rest",
+  "run_seconds": "wall time of this run.py"
+ },
+ "symptoms": {
+  "visual_mesh": {
+   "cause": "no_rigid_body",
+   "bodies": 0,
+   "warnings": 0
+  },
+  "scene_only": {
+   "cause": "no_rigid_body",
+   "bodies": 0,
+   "warnings": 0
+  },
+  "no_ground": {
+   "cause": "no_ground",
+   "bodies": 1,
+   "warnings": 0,
+   "z_start_m": 1.0,
+   "z_end_m": -0.771932,
+   "moved_m": 1.771932
+  },
+  "complete": {
+   "cause": "ok",
+   "bodies": 1,
+   "warnings": 0,
+   "z_start_m": 1.0,
+   "z_end_m": 0.249995,
+   "moved_m": 0.750005
+  },
+  "kinematic": {
+   "cause": "kinematic",
+   "bodies": 1,
+   "warnings": 0,
+   "z_start_m": 1.0,
+   "z_end_m": 1.0,
+   "moved_m": 0.0
+  },
+  "no_collider_no_mass": {
+   "cause": "no_mass",
+   "bodies": 1,
+   "warnings": 0,
+   "z_start_m": 1.0,
+   "z_end_m": 1.0,
+   "moved_m": 0.0
+  },
+  "no_collider": {
+   "cause": "no_collider",
+   "bodies": 1,
+   "warnings": 0,
+   "z_start_m": 1.0,
+   "z_end_m": -0.771932,
+   "moved_m": 1.771932
+  },
+  "no_scene": {
+   "cause": "no_scene",
+   "bodies": 1,
+   "warnings": 0,
+   "z_start_m": 1.0,
+   "z_end_m": 0.249995,
+   "moved_m": 0.750005
+  },
+  "centimetres": {
+   "cause": "units",
+   "bodies": 1,
+   "warnings": 1,
+   "z_start_m": 1.0,
+   "z_end_m": 0.249995,
+   "moved_m": 0.750005
+  },
+  "units_unauthored": {
+   "cause": "units",
+   "bodies": 1,
+   "warnings": 0,
+   "z_start_m": 1.0,
+   "z_end_m": 0.249488,
+   "moved_m": 0.750512
+  }
+ },
+ "fall": {
+  "t_s": 0.3,
+  "dt": {
+   "dt_s": 0.0020833333333333333,
+   "newton_m": 0.003065407085418692,
+   "closed_m": 0.003065625,
+   "max_gap_to_euler_m": 3.105640411504851e-07
+  },
+  "dt_half": {
+   "dt_s": 0.0010416666666666667,
+   "newton_m": 0.00153309087753295,
+   "closed_m": 0.0015328125,
+   "max_gap_to_euler_m": 8.446216583912758e-07
+  },
+  "bias_ratio": 1.9994947007652577,
+  "impact": {
+   "closed_form_s": 0.39103094350288753,
+   "impact_step": 188,
+   "impact_step_s": 0.39166666666666666,
+   "newton_first_contact_step": 188
+  },
+  "rest": {
+   "newton_height_m": 0.24999487400054932,
+   "newton_max_gap_m": 5.125999450683594e-06,
+   "mujoco_height_m": 0.2498922445798315,
+   "mass_kg": 125.0,
+   "ground_force_N": 1226.262939453125,
+   "mg_N": 1226.25,
+   "force_rel_error": 1.0552051478083587e-05,
+   "peak_force_N": 165622.171875
+  }
+ },
+ "units": {
+  "stages": {
+   "metre stage": {
+    "gravity_newton": [
+     0.0,
+     0.0,
+     -9.81
+    ],
+    "warnings": [],
+    "fall_at_0_3s_m": 0.4445154
+   },
+   "cm stage, no scene": {
+    "gravity_newton": [
+     -0.0,
+     -0.0,
+     -9.81
+    ],
+    "warnings": [
+     "USD stages with non-unit linear units are not supported. Set metersPerUnit to 1.0 before import. Found metersPerUnit=0.01."
+    ],
+    "fall_at_0_3s_m": 0.0044451
+   },
+   "unauthored units": {
+    "gravity_newton": [
+     0.0,
+     0.0,
+     -981.00006
+    ],
+    "warnings": [],
+    "fall_at_0_3s_m": 0.7505122,
+    "impact_s": 0.03958333333333333
+   },
+   "cm stage after to_si": {
+    "gravity_newton": [
+     0.0,
+     0.0,
+     -9.81
+    ],
+    "warnings": [],
+    "fall_at_0_3s_m": 0.4445154
+   }
+  },
+  "fall_ratio_scene_vs_no_scene_cm": 100.00121482081394,
+  "to_si_max_gap_m": 0.0,
+  "resolved": {
+   "metre stage": {
+    "source": "earth",
+    "stage_units": [
+     -0.0,
+     -0.0,
+     -9.81
+    ],
+    "si": [
+     -0.0,
+     -0.0,
+     -9.81
+    ],
+    "meters_per_unit": 1.0
+   },
+   "cm stage, no scene": {
+    "source": "none",
+    "stage_units": null,
+    "si": null,
+    "meters_per_unit": 0.01
+   },
+   "unauthored units": {
+    "source": "earth",
+    "stage_units": [
+     -0.0,
+     -0.0,
+     -981.0
+    ],
+    "si": [
+     -0.0,
+     -0.0,
+     -9.81
+    ],
+    "meters_per_unit": 0.01
+   },
+   "cm stage after to_si": {
+    "source": "earth",
+    "stage_units": [
+     -0.0,
+     -0.0,
+     -9.81
+    ],
+    "si": [
+     -0.0,
+     -0.0,
+     -9.81
+    ],
+    "meters_per_unit": 1.0
+   }
+  }
+ },
+ "accelerometer": {
+  "newton": {
+   "free_fall_max_abs": 0.009030761718749503,
+   "rest_mean": 9.81
+  },
+  "mujoco": {
+   "free_fall_max_abs": 3.2455815812681976e-11,
+   "rest_mean": 9.809999999987744
+  },
+  "mujoco_sensor": {
+   "free_fall_max_abs": 0.0,
+   "rest_mean": 9.80999999998772,
+   "peak": 425.6123863567119
+  }
+ },
+ "run_seconds": 16.2
+}

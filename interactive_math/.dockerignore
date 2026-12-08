@@ -1,0 +1,29 @@
+# Docker build context of interactive_math/ (ours).
+# The build stage needs curriculum.json, site_links.py, the notebook folders (<area>/<name>.py) and deploy/build_site.py;
+# the runtime stage needs deploy/nginx.conf. Only the exported pages (/site) reach the final image.
+# This is a list of exclusions, not of inclusions: a new area folder needs no change here.
+# (An inclusion list with `*` and `!*/*.py` does not work in every builder: buildah skips the folders.)
+.git
+**/.env
+**/.env.*
+**/*.key
+**/*.log
+**/__pycache__
+**/__marimo__
+**/.ipynb_checkpoints
+**/.pytest_cache
+**/.ruff_cache
+_site
+recall
+**/*.md
+check.py
+install_env.sh
+requirements.lock.txt
+deploy/tests
+tests
+deploy/deploy.sh
+deploy/cloudbuild.yaml
+deploy/requirements-build.in
+Dockerfile
+.dockerignore
+.gcloudignore

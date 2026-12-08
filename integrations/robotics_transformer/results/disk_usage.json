@@ -1,0 +1,59 @@
+{
+ "date": "2026-11-30",
+ "unit": "bytes",
+ "command": "du -s -b (apparent) and du -s -B1 (blocks)",
+ "submodule": {
+  "path": "third_party/robotics_transformer",
+  "git_dir_inside_submodule": true,
+  "files_without_git": {
+   "apparent": 2296852979,
+   "blocks": 2300597248
+  },
+  "trained_checkpoints": {
+   "apparent": 2202580478,
+   "blocks": 2204247552
+  },
+  "git_dir": {
+   "apparent": 2162131189,
+   "blocks": 2162850304
+  },
+  "git_lfs_store": {
+   "apparent": 2113284980,
+   "blocks": 2113675264
+  },
+  "total": {
+   "apparent": 4458984168,
+   "blocks": 4463447552
+  }
+ },
+ "rt1_home": {
+  "venv": {
+   "apparent": 1908020465,
+   "blocks": 3130299904
+  },
+  "uv_python": {
+   "apparent": 80838625,
+   "blocks": 210644480
+  },
+  "uv_cache": {
+   "apparent": 1884706815,
+   "blocks": 2950973440
+  },
+  "t2r": {
+   "apparent": 1572708,
+   "blocks": 11983360
+  },
+  "downloads": {
+   "apparent": 340624,
+   "blocks": 393728
+  },
+  "tfhub_cache": {
+   "apparent": 605147027,
+   "blocks": 605292544
+  },
+  "sum_of_parts": {
+   "apparent": 4480626264,
+   "blocks": 6909587456
+  }
+ }
+}

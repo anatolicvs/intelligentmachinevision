@@ -1,0 +1,420 @@
+{
+ "source": "third_party/survey-physics-embedded-robot-learning: exports/papers.csv and bib/",
+ "made_by": "fundamentals/physics_priors/catalog.py, function counts",
+ "references": 375,
+ "by_kind": {
+  "method": 282,
+  "software": 37,
+  "survey": 13,
+  "background": 43
+ },
+ "methods": 282,
+ "added_after_manuscript": {
+  "entries": 44,
+  "methods": 44,
+  "dates": [
+   "2026-10-06"
+  ]
+ },
+ "primary_route": {
+  "guided": 36,
+  "encoded": 202,
+  "informed": 44
+ },
+ "primary_route_percent": {
+  "guided": 12.8,
+  "encoded": 71.6,
+  "informed": 15.6
+ },
+ "primary_route_manuscript": {
+  "guided": 36,
+  "encoded": 171,
+  "informed": 31
+ },
+ "primary_route_manuscript_percent": {
+  "guided": 15.1,
+  "encoded": 71.8,
+  "informed": 13.0
+ },
+ "methods_in_manuscript": 238,
+ "any_route": {
+  "guided": 41,
+  "encoded": 202,
+  "informed": 54
+ },
+ "two_routes": {
+  "methods": 15,
+  "percent": 5.3,
+  "pairs": {
+   "encoded+informed": 10,
+   "guided+encoded": 3,
+   "guided+informed": 2
+  }
+ },
+ "two_routes_manuscript": {
+  "methods": 10,
+  "percent": 4.2
+ },
+ "three_routes": 0,
+ "route_not_in_folder": {
+  "methods": 3,
+  "keys": [
+   "Lu2021_DeepONet",
+   "Sriram2023",
+   "perez2023stable"
+  ]
+ },
+ "by_family": {
+  "background": {
+   "entries": 28,
+   "methods": 0,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-encoded/hamiltonian-learning-models": {
+   "entries": 16,
+   "methods": 14,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-encoded/hybrid-physics-learning": {
+   "entries": 55,
+   "methods": 54,
+   "groups": {
+    "residual-learning": 29,
+    "learning-complex-subsystems": 19,
+    "sensor-pre-processing": 7
+   },
+   "method_groups": {
+    "residual-learning": 29,
+    "sensor-pre-processing": 7,
+    "learning-complex-subsystems": 18
+   }
+  },
+  "physics-encoded/lagrangian-learning-models": {
+   "entries": 31,
+   "methods": 30,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-encoded/model-structured-architectures": {
+   "entries": 26,
+   "methods": 26,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-encoded/neural-odes-and-variational-integrators": {
+   "entries": 12,
+   "methods": 8,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-encoded/neural-operators": {
+   "entries": 13,
+   "methods": 10,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-encoded/other-architectures": {
+   "entries": 34,
+   "methods": 32,
+   "groups": {
+    "motion-planning": 12,
+    "bio-inspired": 5,
+    "symmetry-aware": 17
+   },
+   "method_groups": {
+    "motion-planning": 12,
+    "bio-inspired": 5,
+    "symmetry-aware": 15
+   }
+  },
+  "physics-encoded/topology-learning": {
+   "entries": 22,
+   "methods": 22,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-guided/diffusion": {
+   "entries": 6,
+   "methods": 6,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-guided/features-and-data": {
+   "entries": 5,
+   "methods": 5,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-guided/frequency-domain-learning": {
+   "entries": 3,
+   "methods": 3,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-guided/geometric-learning": {
+   "entries": 5,
+   "methods": 5,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-guided/neural-operators": {
+   "entries": 5,
+   "methods": 5,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-guided/structured-inputs": {
+   "entries": 4,
+   "methods": 4,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-guided/world-representations": {
+   "entries": 8,
+   "methods": 8,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-informed/neural-networks": {
+   "entries": 34,
+   "methods": 32,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-informed/neural-operators": {
+   "entries": 8,
+   "methods": 8,
+   "groups": {},
+   "method_groups": {}
+  },
+  "physics-informed/other-loss-and-reward-functions": {
+   "entries": 10,
+   "methods": 10,
+   "groups": {},
+   "method_groups": {}
+  },
+  "software": {
+   "entries": 37,
+   "methods": 0,
+   "groups": {},
+   "method_groups": {}
+  },
+  "surveys": {
+   "entries": 13,
+   "methods": 0,
+   "groups": {},
+   "method_groups": {}
+  }
+ },
+ "by_year_primary_route": {
+  "2010": {
+   "guided": 0,
+   "encoded": 1,
+   "informed": 0
+  },
+  "2011": {
+   "guided": 0,
+   "encoded": 1,
+   "informed": 0
+  },
+  "2012": {
+   "guided": 0,
+   "encoded": 1,
+   "informed": 0
+  },
+  "2014": {
+   "guided": 0,
+   "encoded": 1,
+   "informed": 0
+  },
+  "2016": {
+   "guided": 1,
+   "encoded": 4,
+   "informed": 0
+  },
+  "2017": {
+   "guided": 0,
+   "encoded": 3,
+   "informed": 0
+  },
+  "2018": {
+   "guided": 1,
+   "encoded": 6,
+   "informed": 0
+  },
+  "2019": {
+   "guided": 1,
+   "encoded": 10,
+   "informed": 0
+  },
+  "2020": {
+   "guided": 0,
+   "encoded": 15,
+   "informed": 0
+  },
+  "2021": {
+   "guided": 2,
+   "encoded": 14,
+   "informed": 0
+  },
+  "2022": {
+   "guided": 4,
+   "encoded": 11,
+   "informed": 2
+  },
+  "2023": {
+   "guided": 5,
+   "encoded": 26,
+   "informed": 2
+  },
+  "2024": {
+   "guided": 4,
+   "encoded": 34,
+   "informed": 10
+  },
+  "2025": {
+   "guided": 10,
+   "encoded": 29,
+   "informed": 8
+  },
+  "2026": {
+   "guided": 8,
+   "encoded": 46,
+   "informed": 21
+  },
+  "2027": {
+   "guided": 0,
+   "encoded": 0,
+   "informed": 1
+  }
+ },
+ "years": {
+  "first": 2010,
+  "last": 2027,
+  "methods_2023_to_2025": 128,
+  "methods_from_2022": 221
+ },
+ "applications_by_route": {
+  "control": {
+   "guided": 11,
+   "encoded": 77,
+   "informed": 12
+  },
+  "dynamics-learning": {
+   "guided": 6,
+   "encoded": 76,
+   "informed": 16
+  },
+  "planning-and-prediction": {
+   "guided": 16,
+   "encoded": 34,
+   "informed": 13
+  },
+  "estimation": {
+   "guided": 8,
+   "encoded": 25,
+   "informed": 14
+  },
+  "other": {
+   "guided": 1,
+   "encoded": 0,
+   "informed": 0
+  }
+ },
+ "robots_by_route": {
+  "manipulators": {
+   "guided": 17,
+   "encoded": 65,
+   "informed": 15
+  },
+  "vehicles": {
+   "guided": 8,
+   "encoded": 59,
+   "informed": 14
+  },
+  "aerial-robots": {
+   "guided": 3,
+   "encoded": 15,
+   "informed": 14
+  },
+  "canonical-mechanical-systems": {
+   "guided": 2,
+   "encoded": 18,
+   "informed": 1
+  },
+  "soft-and-continuum-robots": {
+   "guided": 1,
+   "encoded": 12,
+   "informed": 6
+  },
+  "legged-robots": {
+   "guided": 3,
+   "encoded": 13,
+   "informed": 2
+  },
+  "mobile-robots": {
+   "guided": 2,
+   "encoded": 10,
+   "informed": 1
+  },
+  "other": {
+   "guided": 3,
+   "encoded": 8,
+   "informed": 2
+  },
+  "underwater-robots": {
+   "guided": 1,
+   "encoded": 6,
+   "informed": 2
+  },
+  "collaborative-robots": {
+   "guided": 2,
+   "encoded": 3,
+   "informed": 2
+  }
+ },
+ "robot_labels": {
+  "manipulators": 92,
+  "vehicles": 76,
+  "legged-robots": 18,
+  "aerial-robots": 31,
+  "canonical-mechanical-systems": 20
+ },
+ "manipulators_or_vehicles": {
+  "methods": 168,
+  "percent": 59.6
+ },
+ "legged_percent": 6.4,
+ "only_canonical_systems": 17,
+ "aerial_informed_percent": 45.2,
+ "no_robot_label": 5,
+ "manuscript_checks": {
+  "methods": 238,
+  "from_2023_to_2025": {
+   "methods": 128,
+   "percent": 53.8
+  },
+  "manipulators_or_vehicles": {
+   "methods": 147,
+   "percent": 61.8
+  },
+  "legged": {
+   "methods": 16,
+   "percent": 6.7
+  },
+  "aerial": {
+   "methods": 23,
+   "informed": 10,
+   "percent": 43.5
+  },
+  "only_canonical_systems": 17
+ },
+ "code_links": {
+  "entries": 19,
+  "methods": 0,
+  "software": 19
+ },
+ "software": 37
+}

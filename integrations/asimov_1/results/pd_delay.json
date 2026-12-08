@@ -1,0 +1,255 @@
+{
+ "meta": {
+  "upstream_commit": "ed233c1",
+  "mujoco": "4.0.1",
+  "job": "local",
+  "host": "node-2076"
+ },
+ "dt": 0.005,
+ "cases": {
+  "knee_swing_template": {
+   "inertia": 0.1519,
+   "kp": 134.05,
+   "kd": 8.534,
+   "zeta": 0.945,
+   "first_unstable_delay": 4,
+   "rows": [
+    {
+     "delay": 0,
+     "rho": 0.8782,
+     "rho_200": 0.0,
+     "sim_ratio_200": 0.0,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 1,
+     "rho": 0.89404,
+     "rho_200": 0.0,
+     "sim_ratio_200": 0.0,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 2,
+     "rho": 0.90083,
+     "rho_200": 0.0,
+     "sim_ratio_200": 0.0,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 3,
+     "rho": 0.9492,
+     "rho_200": 3e-05,
+     "sim_ratio_200": 3e-05,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 4,
+     "rho": 1.00418,
+     "rho_200": 2.30102,
+     "sim_ratio_200": 2.29011,
+     "stable_rho": false,
+     "stable_sim": false
+    },
+    {
+     "delay": 5,
+     "rho": 1.03382,
+     "rho_200": 774.22801,
+     "sim_ratio_200": 922.61831,
+     "stable_rho": false,
+     "stable_sim": false
+    },
+    {
+     "delay": 6,
+     "rho": 1.05086,
+     "rho_200": 20360.72155,
+     "sim_ratio_200": 23871.25082,
+     "stable_rho": false,
+     "stable_sim": false
+    },
+    {
+     "delay": 7,
+     "rho": 1.06102,
+     "rho_200": 139475.10494,
+     "sim_ratio_200": 163014.59779,
+     "stable_rho": false,
+     "stable_sim": false
+    },
+    {
+     "delay": 8,
+     "rho": 1.06716,
+     "rho_200": 442652.11057,
+     "sim_ratio_200": 362897.95087,
+     "stable_rho": false,
+     "stable_sim": false
+    }
+   ]
+  },
+  "knee_swing_upstream": {
+   "inertia": 0.1519,
+   "kp": 65.0,
+   "kd": 5.0,
+   "zeta": 0.796,
+   "first_unstable_delay": 7,
+   "rows": [
+    {
+     "delay": 0,
+     "rho": 0.91404,
+     "rho_200": 0.0,
+     "sim_ratio_200": 0.0,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 1,
+     "rho": 0.90021,
+     "rho_200": 0.0,
+     "sim_ratio_200": 0.0,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 2,
+     "rho": 0.86401,
+     "rho_200": 0.0,
+     "sim_ratio_200": 0.0,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 3,
+     "rho": 0.89103,
+     "rho_200": 0.0,
+     "sim_ratio_200": 0.0,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 4,
+     "rho": 0.92866,
+     "rho_200": 0.0,
+     "sim_ratio_200": 0.0,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 5,
+     "rho": 0.96835,
+     "rho_200": 0.00161,
+     "sim_ratio_200": 0.00142,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 6,
+     "rho": 0.99334,
+     "rho_200": 0.26263,
+     "sim_ratio_200": 0.26089,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 7,
+     "rho": 1.00981,
+     "rho_200": 7.04971,
+     "sim_ratio_200": 7.18737,
+     "stable_rho": false,
+     "stable_sim": false
+    },
+    {
+     "delay": 8,
+     "rho": 1.02106,
+     "rho_200": 64.59993,
+     "sim_ratio_200": 62.5539,
+     "stable_rho": false,
+     "stable_sim": false
+    }
+   ]
+  },
+  "hip_pitch_swing_upstream": {
+   "inertia": 0.7292,
+   "kp": 65.0,
+   "kd": 5.0,
+   "zeta": 0.363,
+   "first_unstable_delay": null,
+   "rows": [
+    {
+     "delay": 0,
+     "rho": 0.98271,
+     "rho_200": 0.03054,
+     "sim_ratio_200": 0.03665,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 1,
+     "rho": 0.98328,
+     "rho_200": 0.03434,
+     "sim_ratio_200": 0.03034,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 2,
+     "rho": 0.98398,
+     "rho_200": 0.03953,
+     "sim_ratio_200": 0.03818,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 3,
+     "rho": 0.9848,
+     "rho_200": 0.04675,
+     "sim_ratio_200": 0.0443,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 4,
+     "rho": 0.98578,
+     "rho_200": 0.05699,
+     "sim_ratio_200": 0.0636,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 5,
+     "rho": 0.98692,
+     "rho_200": 0.07185,
+     "sim_ratio_200": 0.08428,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 6,
+     "rho": 0.98824,
+     "rho_200": 0.09385,
+     "sim_ratio_200": 0.06549,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 7,
+     "rho": 0.98973,
+     "rho_200": 0.12697,
+     "sim_ratio_200": 0.14021,
+     "stable_rho": true,
+     "stable_sim": true
+    },
+    {
+     "delay": 8,
+     "rho": 0.99139,
+     "rho_200": 0.17737,
+     "sim_ratio_200": 0.21547,
+     "stable_rho": true,
+     "stable_sim": true
+    }
+   ]
+  }
+ },
+ "seconds": 0.3
+}

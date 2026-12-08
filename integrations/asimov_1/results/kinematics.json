@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "upstream_commit": "ed233c1",
+  "mujoco": "4.0.1",
+  "job": "local",
+  "host": "node-2076"
+ },
+ "geometry": {
+  "thigh": 0.24764000000002026,
+  "shank": 0.2946623361,
+  "ankle_height": 0.043999992,
+  "toe": 0.1205,
+  "heel": 0.04650000000000001,
+  "hip_height": 0.5863023281,
+  "hip_x": -0.0519919979
+ },
+ "fk_max_error": 1e-07,
+ "ik_max_error": 0.0,
+ "crouch": {
+  "drop": 0.06,
+  "angles": [
+   -0.5216,
+   0.9536,
+   -0.432
+  ]
+ },
+ "single_support": {
+  "left_hip_pitch_joint": {
+   "jacobian": 3.263,
+   "energy": 3.263,
+   "limit": 45.0
+  },
+  "left_hip_roll_joint": {
+   "jacobian": 32.849,
+   "energy": 32.849,
+   "limit": 45.0
+  },
+  "left_hip_yaw_joint": {
+   "jacobian": 18.875,
+   "energy": 18.875,
+   "limit": 28.0
+  },
+  "left_knee_joint": {
+   "jacobian": -33.989,
+   "energy": -33.989,
+   "limit": 45.0
+  },
+  "left_ankle_pitch_joint": {
+   "jacobian": 6.977,
+   "energy": 6.977,
+   "limit": 40.0
+  },
+  "left_ankle_roll_joint": {
+   "jacobian": -37.85,
+   "energy": -37.85,
+   "limit": 17.0
+  }
+ },
+ "double_support": {
+  "left_hip_pitch_joint": -0.345,
+  "left_hip_roll_joint": 0.035,
+  "left_hip_yaw_joint": 0.019,
+  "left_knee_joint": -16.081,
+  "left_ankle_pitch_joint": 3.369,
+  "left_ankle_roll_joint": -0.004
+ },
+ "foot_wrench": [
+  0.0,
+  0.0,
+  348.769,
+  -37.85,
+  -7.74,
+  0.0
+ ],
+ "ankle_motors_single_support": {
+  "k": {
+   "pitch": 2.019,
+   "roll": 0.8
+  },
+  "A": 25.384,
+  "B": 21.928,
+  "motor_peak": 36.0
+ },
+ "body_weight": 348.77,
+ "seconds": 1.1
+}

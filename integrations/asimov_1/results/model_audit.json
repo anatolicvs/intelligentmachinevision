@@ -1,0 +1,592 @@
+{
+ "meta": {
+  "upstream_commit": "ed233c1",
+  "mujoco": "4.0.1",
+  "job": "local",
+  "host": "node-2076"
+ },
+ "spec": {
+  "height": 1.2,
+  "mass": 35.0,
+  "dof": 25
+ },
+ "mass_25dof": 35.5524,
+ "mass_27dof": 36.7579,
+ "mass_urdf_25dof": 35.5524,
+ "sizes_25dof": {
+  "nq": 32,
+  "nv": 31,
+  "nu": 0,
+  "njnt": 26,
+  "nbody": 27,
+  "neq": 0,
+  "timestep": 0.005
+ },
+ "sizes_27dof": {
+  "nq": 39,
+  "nv": 39,
+  "nu": 2,
+  "njnt": 39,
+  "nbody": 43,
+  "neq": 10,
+  "timestep": 0.002
+ },
+ "mesh_height": 1.2535,
+ "mesh_low": -0.0003,
+ "sole_z": -0.00035,
+ "com": [
+  -0.0518,
+  -0.0,
+  0.6446
+ ],
+ "foot_sphere_radius": 0.005,
+ "foot_box": [
+  [
+   -0.045,
+   0.122
+  ],
+  [
+   -0.028,
+   0.028
+  ]
+ ],
+ "leg": {
+  "thigh": 0.2476,
+  "shank": 0.2947,
+  "ankle_height": 0.044,
+  "toe": 0.1205,
+  "heel": 0.0465,
+  "hip_height": 0.5863
+ },
+ "joints": [
+  {
+   "name": "left_hip_pitch_joint",
+   "family": "EC-A6416-P2-25",
+   "mjcf_range": [
+    -1.57,
+    1.57
+   ],
+   "manual_range": [
+    -2.09,
+    1.0
+   ],
+   "range_matches": false,
+   "mjcf_effort": 45.0,
+   "rated": 40.0,
+   "effort_over_rated": 1.125,
+   "mjcf_armature": 0.095625,
+   "manual_armature": 0.095625,
+   "armature_matches": true,
+   "urdf_velocity": 12.57
+  },
+  {
+   "name": "left_hip_roll_joint",
+   "family": "EC-A5013-H17-100",
+   "mjcf_range": [
+    -0.7854,
+    0.7854
+   ],
+   "manual_range": [
+    -0.79,
+    0.79
+   ],
+   "range_matches": true,
+   "mjcf_effort": 45.0,
+   "rated": 30.0,
+   "effort_over_rated": 1.5,
+   "mjcf_armature": 0.11,
+   "manual_armature": 0.11,
+   "armature_matches": true,
+   "urdf_velocity": 3.98
+  },
+  {
+   "name": "left_hip_yaw_joint",
+   "family": "EC-A3814-H14-107",
+   "mjcf_range": [
+    -0.7854,
+    0.7854
+   ],
+   "manual_range": [
+    -0.79,
+    0.79
+   ],
+   "range_matches": true,
+   "mjcf_effort": 28.0,
+   "rated": 20.0,
+   "effort_over_rated": 1.4,
+   "mjcf_armature": 0.038,
+   "manual_armature": 0.038,
+   "armature_matches": true,
+   "urdf_velocity": 5.45
+  },
+  {
+   "name": "left_knee_joint",
+   "family": "EC-A4315-P2-36",
+   "mjcf_range": [
+    0.0,
+    1.5
+   ],
+   "manual_range": [
+    0.0,
+    1.5
+   ],
+   "range_matches": true,
+   "mjcf_effort": 45.0,
+   "rated": 25.0,
+   "effort_over_rated": 1.8,
+   "mjcf_armature": 0.0339552,
+   "manual_armature": 0.0339552,
+   "armature_matches": true,
+   "urdf_velocity": 12.25
+  },
+  {
+   "name": "left_ankle_pitch_joint",
+   "family": "EC-A4310-P2-36",
+   "mjcf_range": [
+    -0.35,
+    0.35
+   ],
+   "manual_range": [
+    -0.35,
+    0.35
+   ],
+   "range_matches": true,
+   "mjcf_effort": 40.0,
+   "rated": 40.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0565056,
+   "manual_armature": 0.0565056,
+   "armature_matches": true,
+   "urdf_velocity": 9.32
+  },
+  {
+   "name": "left_ankle_roll_joint",
+   "family": "EC-A4310-P2-36",
+   "mjcf_range": [
+    -0.1,
+    0.1
+   ],
+   "manual_range": [
+    -0.1,
+    0.1
+   ],
+   "range_matches": true,
+   "mjcf_effort": 17.0,
+   "rated": 17.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0565056,
+   "manual_armature": 0.0565056,
+   "armature_matches": true,
+   "urdf_velocity": 9.32
+  },
+  {
+   "name": "right_hip_pitch_joint",
+   "family": "EC-A6416-P2-25",
+   "mjcf_range": [
+    -1.57,
+    1.57
+   ],
+   "manual_range": [
+    -1.0,
+    2.09
+   ],
+   "range_matches": false,
+   "mjcf_effort": 45.0,
+   "rated": 40.0,
+   "effort_over_rated": 1.125,
+   "mjcf_armature": 0.095625,
+   "manual_armature": 0.095625,
+   "armature_matches": true,
+   "urdf_velocity": 12.57
+  },
+  {
+   "name": "right_hip_roll_joint",
+   "family": "EC-A5013-H17-100",
+   "mjcf_range": [
+    -0.7854,
+    0.7854
+   ],
+   "manual_range": [
+    -0.79,
+    0.79
+   ],
+   "range_matches": true,
+   "mjcf_effort": 45.0,
+   "rated": 30.0,
+   "effort_over_rated": 1.5,
+   "mjcf_armature": 0.11,
+   "manual_armature": 0.11,
+   "armature_matches": true,
+   "urdf_velocity": 3.98
+  },
+  {
+   "name": "right_hip_yaw_joint",
+   "family": "EC-A3814-H14-107",
+   "mjcf_range": [
+    -0.7854,
+    0.7854
+   ],
+   "manual_range": [
+    -0.79,
+    0.79
+   ],
+   "range_matches": true,
+   "mjcf_effort": 28.0,
+   "rated": 20.0,
+   "effort_over_rated": 1.4,
+   "mjcf_armature": 0.038,
+   "manual_armature": 0.038,
+   "armature_matches": true,
+   "urdf_velocity": 5.45
+  },
+  {
+   "name": "right_knee_joint",
+   "family": "EC-A4315-P2-36",
+   "mjcf_range": [
+    -1.5,
+    0.0
+   ],
+   "manual_range": [
+    -1.5,
+    0.0
+   ],
+   "range_matches": true,
+   "mjcf_effort": 45.0,
+   "rated": 25.0,
+   "effort_over_rated": 1.8,
+   "mjcf_armature": 0.0339552,
+   "manual_armature": 0.0339552,
+   "armature_matches": true,
+   "urdf_velocity": 12.25
+  },
+  {
+   "name": "right_ankle_pitch_joint",
+   "family": "EC-A4310-P2-36",
+   "mjcf_range": [
+    -0.35,
+    0.35
+   ],
+   "manual_range": [
+    -0.35,
+    0.35
+   ],
+   "range_matches": true,
+   "mjcf_effort": 40.0,
+   "rated": 40.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0565056,
+   "manual_armature": 0.0565056,
+   "armature_matches": true,
+   "urdf_velocity": 9.32
+  },
+  {
+   "name": "right_ankle_roll_joint",
+   "family": "EC-A4310-P2-36",
+   "mjcf_range": [
+    -0.1,
+    0.1
+   ],
+   "manual_range": [
+    -0.1,
+    0.1
+   ],
+   "range_matches": true,
+   "mjcf_effort": 17.0,
+   "rated": 17.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0565056,
+   "manual_armature": 0.0565056,
+   "armature_matches": true,
+   "urdf_velocity": 9.32
+  },
+  {
+   "name": "waist_yaw_joint",
+   "family": "EC-A6416-P2-25",
+   "mjcf_range": [
+    -1.5708,
+    1.5708
+   ],
+   "manual_range": [
+    -1.57,
+    1.57
+   ],
+   "range_matches": true,
+   "mjcf_effort": 40.0,
+   "rated": 40.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.095625,
+   "manual_armature": 0.095625,
+   "armature_matches": true,
+   "urdf_velocity": 12.57
+  },
+  {
+   "name": "neck_yaw_joint",
+   "family": "EC-A4310-P2-36",
+   "mjcf_range": [
+    -1.57,
+    1.57
+   ],
+   "manual_range": [
+    -1.57,
+    1.57
+   ],
+   "range_matches": true,
+   "mjcf_effort": 12.0,
+   "rated": 12.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0282528,
+   "manual_armature": 0.0282528,
+   "armature_matches": true,
+   "urdf_velocity": 9.32
+  },
+  {
+   "name": "neck_pitch_joint",
+   "family": "EC-A4310-P2-36",
+   "mjcf_range": [
+    -0.34,
+    0.4
+   ],
+   "manual_range": [
+    -0.79,
+    0.79
+   ],
+   "range_matches": false,
+   "mjcf_effort": 12.0,
+   "rated": 12.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0282528,
+   "manual_armature": 0.0282528,
+   "armature_matches": true,
+   "urdf_velocity": 9.32
+  },
+  {
+   "name": "right_shoulder_pitch_joint",
+   "family": "EC-A5013-H17-100",
+   "mjcf_range": [
+    -0.87267,
+    3.1416
+   ],
+   "manual_range": [
+    -0.87,
+    3.14
+   ],
+   "range_matches": true,
+   "mjcf_effort": 30.0,
+   "rated": 30.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.11,
+   "manual_armature": 0.11,
+   "armature_matches": true,
+   "urdf_velocity": 3.98
+  },
+  {
+   "name": "right_shoulder_roll_joint",
+   "family": "EC-A4315-P2-36",
+   "mjcf_range": [
+    0.0,
+    1.5708
+   ],
+   "manual_range": [
+    0.0,
+    1.57
+   ],
+   "range_matches": true,
+   "mjcf_effort": 25.0,
+   "rated": 25.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0339552,
+   "manual_armature": 0.0339552,
+   "armature_matches": true,
+   "urdf_velocity": 12.25
+  },
+  {
+   "name": "right_shoulder_yaw_joint",
+   "family": "EC-A3814-H14-107",
+   "mjcf_range": [
+    -1.5708,
+    1.5708
+   ],
+   "manual_range": [
+    -1.57,
+    1.57
+   ],
+   "range_matches": true,
+   "mjcf_effort": 20.0,
+   "rated": 20.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.038,
+   "manual_armature": 0.038,
+   "armature_matches": true,
+   "urdf_velocity": 5.45
+  },
+  {
+   "name": "right_elbow_joint",
+   "family": "EC-A4310-P2-36",
+   "mjcf_range": [
+    -2.0944,
+    0.0
+   ],
+   "manual_range": [
+    -2.44,
+    0.0
+   ],
+   "range_matches": false,
+   "mjcf_effort": 12.0,
+   "rated": 12.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0282528,
+   "manual_armature": 0.0282528,
+   "armature_matches": true,
+   "urdf_velocity": 9.32
+  },
+  {
+   "name": "right_wrist_yaw_joint",
+   "family": "EC-A4310-P2-36",
+   "mjcf_range": [
+    -3.1416,
+    0.0
+   ],
+   "manual_range": [
+    -3.14,
+    3.14
+   ],
+   "range_matches": false,
+   "mjcf_effort": 12.0,
+   "rated": 12.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0282528,
+   "manual_armature": 0.0282528,
+   "armature_matches": true,
+   "urdf_velocity": 9.32
+  },
+  {
+   "name": "left_shoulder_pitch_joint",
+   "family": "EC-A5013-H17-100",
+   "mjcf_range": [
+    -3.1416,
+    0.87267
+   ],
+   "manual_range": [
+    -3.14,
+    0.87
+   ],
+   "range_matches": true,
+   "mjcf_effort": 30.0,
+   "rated": 30.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.11,
+   "manual_armature": 0.11,
+   "armature_matches": true,
+   "urdf_velocity": 3.98
+  },
+  {
+   "name": "left_shoulder_roll_joint",
+   "family": "EC-A4315-P2-36",
+   "mjcf_range": [
+    -1.5708,
+    0.0
+   ],
+   "manual_range": [
+    -1.57,
+    0.0
+   ],
+   "range_matches": true,
+   "mjcf_effort": 25.0,
+   "rated": 25.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0339552,
+   "manual_armature": 0.0339552,
+   "armature_matches": true,
+   "urdf_velocity": 12.25
+  },
+  {
+   "name": "left_shoulder_yaw_joint",
+   "family": "EC-A3814-H14-107",
+   "mjcf_range": [
+    -1.5708,
+    1.5708
+   ],
+   "manual_range": [
+    -1.57,
+    1.57
+   ],
+   "range_matches": true,
+   "mjcf_effort": 20.0,
+   "rated": 20.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.038,
+   "manual_armature": 0.038,
+   "armature_matches": true,
+   "urdf_velocity": 5.45
+  },
+  {
+   "name": "left_elbow_joint",
+   "family": "EC-A4310-P2-36",
+   "mjcf_range": [
+    0.0,
+    2.09443
+   ],
+   "manual_range": [
+    0.0,
+    2.44
+   ],
+   "range_matches": false,
+   "mjcf_effort": 12.0,
+   "rated": 12.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0282528,
+   "manual_armature": 0.0282528,
+   "armature_matches": true,
+   "urdf_velocity": 9.32
+  },
+  {
+   "name": "left_wrist_yaw_joint",
+   "family": "EC-A4310-P2-36",
+   "mjcf_range": [
+    0.0,
+    3.1416
+   ],
+   "manual_range": [
+    -3.14,
+    3.14
+   ],
+   "range_matches": false,
+   "mjcf_effort": 12.0,
+   "rated": 12.0,
+   "effort_over_rated": 1.0,
+   "mjcf_armature": 0.0282528,
+   "manual_armature": 0.0282528,
+   "armature_matches": true,
+   "urdf_velocity": 9.32
+  }
+ ],
+ "neck_effort_27dof": {
+  "neck_yaw_joint": 40.0,
+  "neck_pitch_joint": 40.0
+ },
+ "neck_effort_25dof": {
+  "neck_yaw_joint": 12.0,
+  "neck_pitch_joint": 12.0
+ },
+ "wrist_axis_world": [
+  0.766,
+  0.004,
+  -0.643
+ ],
+ "wrist_axis_manual": [
+  0.766,
+  0.0,
+  -0.64
+ ],
+ "ankle_ratio": {
+  "from_peak": {
+   "pitch": 2.019,
+   "roll": 0.8
+  },
+  "from_rated": {
+   "pitch": 1.667,
+   "roll": 0.708
+  }
+ },
+ "seconds": 1.4
+}

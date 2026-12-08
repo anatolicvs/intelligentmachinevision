@@ -1,0 +1,409 @@
+{
+ "meta": {
+  "lesson": "lesson13_lerobot_data",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "0b4d8b4+dirty",
+  "slurm_job": "26043075",
+  "env": "pai",
+  "python": "3.12.16",
+  "device": "cpu",
+  "cpu": "AMD EPYC 7402 24-Core Processor",
+  "quick": false,
+  "versions": {
+   "pyarrow": "26.0.1",
+   "numpy": "2.5.5"
+  }
+ },
+ "sources": {
+  "synthetic": "helpers.make_dataset (scripted pick-and-place, seed 7); tests test_ex1_*, test_ex2_each_mutation_breaks_its_own_rule",
+  "missing_datasets": "datasets that check.py fetch --lesson 13 did not provide on this machine",
+  "datasets": "read_v3() and summary() of each downloaded dataset (fetch.py pins the commits)",
+  "stats_max_rel_error": "recompute_stats() against meta/stats.json written by LeRobot; test test_ex2_recompute_stats_matches_lerobot",
+  "contract": "validate() against helpers.SO101_CONTRACT; tests test_ex2_the_downloaded_datasets_against_the_sim_contract and test_ex2_the_private_datasets_against_the_sim_contract",
+  "trajectories": "distinct_trajectories(): SHA-256 of the float32 actions of each episode; test test_ext_seventy_cosmos_episodes_hold_seven_trajectories",
+  "diff_to_rack_left": "schema_diff(rack_left, X); test test_ex3_the_five_course_datasets",
+  "cosmos_extra": "trajectories of cosmos_70 that rack_left does not hold; frames = rows minus the 18,250 rows of rack_left",
+  "index_ranges_cosmos_70": "rows of each cosmos_70 episode (column episode_index) against dataset_to_index - dataset_from_index",
+  "download_megabytes": "sum of the file sizes in MANIFEST.json of each downloaded dataset",
+  "camera_feeds": "camera_feeds() with the maps of S2R 10 and S2R 11; test test_ex3_the_course_camera_maps_swap_the_inputs"
+ },
+ "synthetic": {
+  "episodes": 6,
+  "frames": 1285,
+  "data_files_v3": 2,
+  "episode_files_v21": 6,
+  "v21_concat_equals_v3": true,
+  "contract_problems": [],
+  "mutations": {
+   "camera": [
+    "camera"
+   ],
+   "joint": [
+    "joint"
+   ],
+   "fps": [
+    "fps"
+   ],
+   "timestamp": [
+    "timestamp"
+   ],
+   "dtype": [
+    "dtype"
+   ],
+   "task": [
+    "task"
+   ]
+  }
+ },
+ "missing_datasets": [],
+ "datasets": {
+  "rack_left": {
+   "robot_type": "so101_follower",
+   "fps": 30,
+   "cameras": [
+    "observation.images.ego",
+    "observation.images.external_D455"
+   ],
+   "joints": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+   ],
+   "dtype": "float32",
+   "tasks": [
+    "Pick up the vial and place it in the rack"
+   ],
+   "episodes": 75,
+   "frames": 18250,
+   "files_on_disk": 75,
+   "files_in_index": 75,
+   "length_mean_s": 8.11,
+   "length_min": 182,
+   "length_max": 327
+  },
+  "sim_and_real": {
+   "robot_type": "so101_follower",
+   "fps": 30,
+   "cameras": [
+    "observation.images.ego",
+    "observation.images.external_D455"
+   ],
+   "joints": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+   ],
+   "dtype": "float32",
+   "tasks": [
+    "Pick up the vial and place it in the rack",
+    "Pick up the vial and place it in the yellow rack"
+   ],
+   "episodes": 80,
+   "frames": 19603,
+   "files_on_disk": 1,
+   "files_in_index": 75,
+   "length_mean_s": 8.17,
+   "length_min": 182,
+   "length_max": 327
+  },
+  "real_2": {
+   "robot_type": "so_follower",
+   "fps": 30,
+   "cameras": [
+    "observation.images.ego",
+    "observation.images.external_D455"
+   ],
+   "joints": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+   ],
+   "dtype": "float32",
+   "tasks": [
+    "Pick up the vial and place it in the yellow rack"
+   ],
+   "episodes": 5,
+   "frames": 1353,
+   "files_on_disk": 1,
+   "files_in_index": 1,
+   "length_mean_s": 9.02,
+   "length_min": 250,
+   "length_max": 305
+  },
+  "real_50": {
+   "robot_type": "so101_follower",
+   "fps": 30,
+   "cameras": [
+    "observation.images.front",
+    "observation.images.wrist"
+   ],
+   "joints": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+   ],
+   "dtype": "float32",
+   "tasks": [
+    "Pick up the vial and place it in the yellow rack"
+   ],
+   "episodes": 49,
+   "frames": 15516,
+   "files_on_disk": 1,
+   "files_in_index": 1,
+   "length_mean_s": 10.56,
+   "length_min": 261,
+   "length_max": 393
+  },
+  "augment_02": {
+   "robot_type": "so101_follower",
+   "fps": 30,
+   "cameras": [
+    "observation.images.ego",
+    "observation.images.external_D455"
+   ],
+   "joints": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+   ],
+   "dtype": "float32",
+   "tasks": [
+    "Pick up the vial and place it in the rack"
+   ],
+   "episodes": 82,
+   "frames": 20324,
+   "files_on_disk": 1,
+   "files_in_index": 75,
+   "length_mean_s": 8.26,
+   "length_min": 182,
+   "length_max": 327
+  },
+  "cosmos_70": {
+   "robot_type": "so101_follower",
+   "fps": 30,
+   "cameras": [
+    "observation.images.ego",
+    "observation.images.external_D455"
+   ],
+   "joints": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+   ],
+   "dtype": "float32",
+   "tasks": [
+    "Pick up the vial and place it in the rack"
+   ],
+   "episodes": 145,
+   "frames": 38990,
+   "files_on_disk": 1,
+   "files_in_index": 1,
+   "length_mean_s": 8.96,
+   "length_min": 182,
+   "length_max": 327
+  },
+  "pusht": {
+   "robot_type": "unknown",
+   "fps": 10,
+   "cameras": [
+    "observation.image"
+   ],
+   "joints": [
+    "motors"
+   ],
+   "dtype": "float32",
+   "tasks": [
+    "Push the T-shaped block onto the T-shaped target."
+   ],
+   "episodes": 206,
+   "frames": 25650,
+   "files_on_disk": 1,
+   "files_in_index": 1,
+   "length_mean_s": 12.45,
+   "length_min": 49,
+   "length_max": 246
+  }
+ },
+ "stats_max_rel_error": {
+  "rack_left": 7.5e-06,
+  "sim_and_real": 8.15e-06,
+  "real_2": 0.000156,
+  "real_50": 2.95e-05,
+  "augment_02": 3.67e-06,
+  "cosmos_70": 2.59e-05,
+  "pusht": 2.71e-08
+ },
+ "contract": {
+  "rack_left": [],
+  "sim_and_real": [
+   "episodes: the index names 74 data files that do not exist, for example chunk 0 file 1",
+   "task: unknown task strings ['Pick up the vial and place it in the yellow rack']"
+  ],
+  "real_2": [
+   "robot_type: 'so_follower' instead of 'so101_follower'",
+   "task: unknown task strings ['Pick up the vial and place it in the yellow rack']"
+  ],
+  "real_50": [
+   "camera: ['observation.images.front', 'observation.images.wrist'] instead of ['observation.images.ego', 'observation.images.external_D455']",
+   "task: unknown task strings ['Pick up the vial and place it in the yellow rack']"
+  ],
+  "augment_02": [
+   "episodes: the index names 74 data files that do not exist, for example chunk 0 file 1"
+  ],
+  "cosmos_70": [
+   "episodes: 60 episodes have an index range that does not hold their rows, for example episode 85"
+  ]
+ },
+ "download_megabytes": 11.65,
+ "index_ranges_cosmos_70": {
+  "broken": 60,
+  "first_episode": 85,
+  "rows_cut": [
+   -53,
+   -26,
+   -6,
+   10,
+   12,
+   16
+  ]
+ },
+ "diff_to_rack_left": {
+  "sim_and_real": {
+   "tasks": [
+    [
+     "Pick up the vial and place it in the rack"
+    ],
+    [
+     "Pick up the vial and place it in the rack",
+     "Pick up the vial and place it in the yellow rack"
+    ]
+   ]
+  },
+  "real_2": {
+   "robot_type": [
+    "so101_follower",
+    "so_follower"
+   ],
+   "tasks": [
+    [
+     "Pick up the vial and place it in the rack"
+    ],
+    [
+     "Pick up the vial and place it in the yellow rack"
+    ]
+   ]
+  },
+  "real_50": {
+   "cameras": [
+    [
+     "observation.images.ego",
+     "observation.images.external_D455"
+    ],
+    [
+     "observation.images.front",
+     "observation.images.wrist"
+    ]
+   ],
+   "tasks": [
+    [
+     "Pick up the vial and place it in the rack"
+    ],
+    [
+     "Pick up the vial and place it in the yellow rack"
+    ]
+   ]
+  },
+  "augment_02": {},
+  "cosmos_70": {}
+ },
+ "diff_real_50_after_rename": {
+  "tasks": [
+   [
+    "Pick up the vial and place it in the rack"
+   ],
+   [
+    "Pick up the vial and place it in the yellow rack"
+   ]
+  ]
+ },
+ "camera_feeds": {
+  "front": [
+   "ego",
+   "external_D455"
+  ],
+  "wrist": [
+   "external_D455",
+   "ego"
+  ]
+ },
+ "trajectories": {
+  "rack_left": {
+   "episodes": 75,
+   "distinct": 75,
+   "largest_group": 1
+  },
+  "sim_and_real": {
+   "episodes": 80,
+   "distinct": 80,
+   "largest_group": 1
+  },
+  "real_2": {
+   "episodes": 5,
+   "distinct": 5,
+   "largest_group": 1
+  },
+  "real_50": {
+   "episodes": 49,
+   "distinct": 49,
+   "largest_group": 1
+  },
+  "augment_02": {
+   "episodes": 82,
+   "distinct": 82,
+   "largest_group": 1
+  },
+  "cosmos_70": {
+   "episodes": 145,
+   "distinct": 82,
+   "largest_group": 10
+  },
+  "pusht": {
+   "episodes": 206,
+   "distinct": 206,
+   "largest_group": 1
+  }
+ },
+ "cosmos_extra": {
+  "trajectories": 7,
+  "copies": [
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "frames_augment_02": 2074,
+  "frames_cosmos_70": 20740
+ }
+}

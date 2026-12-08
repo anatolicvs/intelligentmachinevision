@@ -1,0 +1,282 @@
+{
+ "counts": {
+  "agree": 32,
+  "differ": 4,
+  "open": 3
+ },
+ "checks": [
+  {
+   "group": "tutorials",
+   "claim": "17 tutorials, 00 to 16",
+   "source": "README.md:53-69",
+   "ok": true,
+   "detail": "17 rows in the README table, 17 pages in docs/tutorials"
+  },
+  {
+   "group": "tutorials",
+   "claim": "each script that the README names is in the repository",
+   "source": "README.md:53-69",
+   "ok": true,
+   "detail": "19 scripts named, 19 in isaac/, missing: none"
+  },
+  {
+   "group": "tutorials",
+   "claim": "each Python file under isaac/ parses",
+   "source": "isaac/",
+   "ok": true,
+   "detail": "28 files parse"
+  },
+  {
+   "group": "tutorials",
+   "claim": "each script has a --test mode that prints PASS or FAIL",
+   "source": "README.md:71-72",
+   "ok": true,
+   "detail": "19 of 19 scripts print a [test] line"
+  },
+  {
+   "group": "tutorials",
+   "claim": "each launch file that the README names is in its package",
+   "source": "README.md:60-69",
+   "ok": true,
+   "detail": "8 launch files named, missing: none"
+  },
+  {
+   "group": "claims",
+   "claim": "all tutorials together take about 9 hours",
+   "source": "docs/index.md:49-54",
+   "ok": null,
+   "detail": "the four parts of the table add up to 8 h; with the 30 to 60 min of setup: 8.5 to 9 h"
+  },
+  {
+   "group": "commands",
+   "claim": "`scripts/setup_isaacsim.sh` is there, has valid shell syntax and can be executed",
+   "source": "scripts/setup_isaacsim.sh",
+   "ok": true,
+   "detail": "bash -n passes"
+  },
+  {
+   "group": "commands",
+   "claim": "`docker/run_ros.sh` is there, has valid shell syntax and can be executed",
+   "source": "docker/run_ros.sh",
+   "ok": true,
+   "detail": "bash -n passes"
+  },
+  {
+   "group": "commands",
+   "claim": "`scripts/isaac_env.sh` is there, has valid shell syntax",
+   "source": "scripts/isaac_env.sh",
+   "ok": true,
+   "detail": "bash -n passes"
+  },
+  {
+   "group": "commands",
+   "claim": "`scripts/build_ws.sh` is there, has valid shell syntax and can be executed",
+   "source": "scripts/build_ws.sh",
+   "ok": true,
+   "detail": "bash -n passes"
+  },
+  {
+   "group": "commands",
+   "claim": "`scripts/gen_urdf.sh` is there, has valid shell syntax and can be executed",
+   "source": "scripts/gen_urdf.sh",
+   "ok": true,
+   "detail": "bash -n passes"
+  },
+  {
+   "group": "commands",
+   "claim": "`tools/run_all_checks.sh` is there, has valid shell syntax and can be executed",
+   "source": "tools/run_all_checks.sh",
+   "ok": true,
+   "detail": "bash -n passes"
+  },
+  {
+   "group": "commands",
+   "claim": "`tools/stop_isaac.sh` is there, has valid shell syntax and can be executed",
+   "source": "tools/stop_isaac.sh",
+   "ok": true,
+   "detail": "bash -n passes"
+  },
+  {
+   "group": "commands",
+   "claim": "`docker/ros_clean.sh` is there, has valid shell syntax and can be executed",
+   "source": "docker/ros_clean.sh",
+   "ok": true,
+   "detail": "bash -n passes"
+  },
+  {
+   "group": "commands",
+   "claim": "the setup installs Isaac Sim 6.2 with pip",
+   "source": "scripts/setup_isaacsim.sh:33",
+   "ok": true,
+   "detail": "version in the script: 6.2.0.0"
+  },
+  {
+   "group": "commands",
+   "claim": "the ROS 2 container is ROS 2 Jazzy",
+   "source": "docker/ros_jazzy/Dockerfile:12",
+   "ok": true,
+   "detail": "osrf/ros:jazzy-desktop"
+  },
+  {
+   "group": "commands",
+   "claim": "the user accepts the NVIDIA license by hand",
+   "source": "scripts/isaac_env.sh",
+   "ok": false,
+   "detail": "scripts/isaac_env.sh:31: export OMNI_KIT_ACCEPT_EULA=YES. To source this file accepts the license of Isaac Sim (NOTICE:36-38)"
+  },
+  {
+   "group": "commands",
+   "claim": "`tools/run_all_checks.sh` runs every check",
+   "source": "README.md:72, tools/run_all_checks.sh:63-133",
+   "ok": true,
+   "detail": "20 checks (00 01 02 03 03vs 04 05 06 07 08 09 10 11 11 12 13 14 14nav 15 16) over 19 scripts; plus one tf2 check (07ros)"
+  },
+  {
+   "group": "ros",
+   "claim": "package `lime_isaac_bringup` has complete metadata",
+   "source": "ros2_ws/src/lime_isaac_bringup/package.xml",
+   "ok": true,
+   "detail": "build type ament_cmake; 18 run dependencies; 6 installed scripts, missing: none"
+  },
+  {
+   "group": "ros",
+   "claim": "package `lime_isaac_moveit` has complete metadata",
+   "source": "ros2_ws/src/lime_isaac_moveit/package.xml",
+   "ok": true,
+   "detail": "build type ament_cmake; 18 run dependencies; 1 installed scripts, missing: none"
+  },
+  {
+   "group": "ros",
+   "claim": "package `lime_yolo` has complete metadata",
+   "source": "ros2_ws/src/lime_yolo/package.xml",
+   "ok": true,
+   "detail": "build type ament_python; 4 run dependencies; 1 entry points, missing: none"
+  },
+  {
+   "group": "ros",
+   "claim": "package `turtlebot3_lime_description` has complete metadata",
+   "source": "ros2_ws/src/turtlebot3_lime/turtlebot3_lime_description/package.xml",
+   "ok": true,
+   "detail": "build type ament_cmake; 5 run dependencies; 0 installed scripts, missing: none"
+  },
+  {
+   "group": "ros",
+   "claim": "package `turtlebot3_lime_moveit_config` has complete metadata",
+   "source": "ros2_ws/src/turtlebot3_lime/turtlebot3_lime_moveit_config/package.xml",
+   "ok": true,
+   "detail": "build type ament_cmake; 19 run dependencies; 0 installed scripts, missing: none"
+  },
+  {
+   "group": "ros",
+   "claim": "each launch file parses, defines generate_launch_description, and its config files exist",
+   "source": "ros2_ws/src/lime_*/launch/",
+   "ok": true,
+   "detail": "9 launch files"
+  },
+  {
+   "group": "ros",
+   "claim": "each YAML file of the tutorial packages loads",
+   "source": "ros2_ws/src/lime_*/config/",
+   "ok": true,
+   "detail": "8 files load"
+  },
+  {
+   "group": "ros",
+   "claim": "Nav2 drives with the MPPI controller and a differential-drive model",
+   "source": "ros2_ws/src/lime_isaac_bringup/config/nav2_params.yaml:78-99",
+   "ok": true,
+   "detail": "nav2_mppi_controller::MPPIController, 2000 rollouts of 56 steps of 0.05 s, vx_max 0.3 m/s"
+  },
+  {
+   "group": "ros",
+   "claim": "the shipped map covers the room plus the walls",
+   "source": "ros2_ws/src/lime_isaac_bringup/maps/lime_room.yaml, isaac/11_make_map.py:58-61",
+   "ok": true,
+   "detail": "128 x 108 cells of 0.05 m, origin [-2.2, -2.7]; expected 128 x 108"
+  },
+  {
+   "group": "robot",
+   "claim": "the URDF has 30 links, 29 joints and 10 moving joints",
+   "source": "assets/urdf/turtlebot3_lime.urdf",
+   "ok": true,
+   "detail": "30 links, 29 joints, moving: wheel_left_joint, wheel_right_joint, joint1, joint2, joint3, joint4, joint5, joint6, gripper_left_joint, gripper_right_joint"
+  },
+  {
+   "group": "robot",
+   "claim": "WHEEL_RADIUS, WHEEL_BASE and MAX_WHEEL_SPEED are the numbers of the URDF",
+   "source": "isaac/common/lime.py:9-11",
+   "ok": true,
+   "detail": "URDF: radius 0.06 m, base 0.29425 m, speed 8.063 rad/s"
+  },
+  {
+   "group": "robot",
+   "claim": "GRIPPER_OPEN and GRIPPER_CLOSED are the limits of the finger joint",
+   "source": "isaac/common/lime.py:17-18",
+   "ok": true,
+   "detail": "URDF limits: -0.01 to 0.019 m"
+  },
+  {
+   "group": "robot",
+   "claim": "ARM_HOME is inside the joint limits",
+   "source": "isaac/common/lime.py:21-24",
+   "ok": true,
+   "detail": "joint3 = 1.8 rad, limit 1.8566812582715677 rad; the original SRDF value 1.87 is outside"
+  },
+  {
+   "group": "robot",
+   "claim": "the link lengths that the mission types by hand are the sums of the URDF joint origins",
+   "source": "ros2_ws/src/lime_isaac_bringup/scripts/mission.py:52-53",
+   "ok": true,
+   "detail": "SHOULDER_X -0.024, SHOULDER_Z 0.2065, L1 0.124, L2 0.1045, L3 0.1625"
+  },
+  {
+   "group": "audit",
+   "claim": "the two wheel joints have the same data",
+   "source": "assets/urdf/turtlebot3_lime.urdf (wheel_left_joint, wheel_right_joint)",
+   "ok": false,
+   "detail": "left dynamics {'damping': 0.7, 'friction': 1.0}, right dynamics None"
+  },
+  {
+   "group": "audit",
+   "claim": "each link has a measured inertia",
+   "source": "assets/urdf/turtlebot3_lime.urdf",
+   "ok": false,
+   "detail": "links with 0.1 kg m^2 on each axis: ['link4', 'link5', 'link6']; a solid cube of 0.098 kg with that inertia has an edge of 2.5 m"
+  },
+  {
+   "group": "audit",
+   "claim": "the wheel axes are exactly sideways",
+   "source": "assets/urdf/turtlebot3_lime.urdf (wheel joints, rpy)",
+   "ok": false,
+   "detail": "rpy [-1.57, 0.0, 0.0]: 0.80 mrad from a right angle"
+  },
+  {
+   "group": "robot",
+   "claim": "each mesh that the URDF names is in the repository",
+   "source": "assets/urdf/turtlebot3_lime.urdf",
+   "ok": true,
+   "detail": "13 mesh files, missing: none"
+  },
+  {
+   "group": "claims",
+   "claim": "Isaac Sim used at most about 3.5 GB of GPU memory",
+   "source": "docs/tutorials/00-setup.md:40",
+   "ok": null,
+   "detail": "a measurement on the author's computer; no file can confirm it"
+  },
+  {
+   "group": "claims",
+   "claim": "a 12 GB GPU is enough",
+   "source": "README.md:89",
+   "ok": null,
+   "detail": "follows from the 3.5 GB claim; not tested here"
+  },
+  {
+   "group": "license",
+   "claim": "Apache-2.0, with a NOTICE that names the third parties",
+   "source": "LICENSE, NOTICE",
+   "ok": true,
+   "detail": "NOTICE names 5 third-party sources"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 00` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "getting-started-with-newton"
+page = "getting-started/setup"
+section = "Tested Versions"
+facts = ["1.5.x", "3.10 or 3.11", "12.8", "550", "v3.0.0-beta2"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/getting-started/setup.html"
+
+[[ref]]
+path = "getting-started-with-newton"
+page = "getting-started/setup"
+section = "Newton Fundamentals"
+facts = ["basic_pendulum"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/getting-started/setup.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "06-get-the-code"
+section = "Get the Code and Models"
+facts = ["Isaac Sim 5.1.0", "Isaac Lab 2.3.0", "LeRobot 0.4.3", "Ada or Blackwell"]
+used_in = "Ex 1, Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/06-get-the-code.html"
+
+[[ref]]
+path = "getting-started-with-isaac-lab"
+page = "isaac-lab-basics/02-isaac-lab-projects"
+section = "Prerequisites"
+facts = ["CUDA 13-compatible driver", "Python 3.12"]
+used_in = "Ex 3, the GPU rule"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/02-isaac-lab-projects.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "agentic-workflows/02-setup-and-environments"
+section = "What Happens Under the Hood?"
+facts = ["v0.7.1", "f815694", "40 simulation steps"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/agentic-workflows/02-setup-and-environments.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "get-started"
+section = "How We Structure the Prompts"
+facts = ["Done when"]
+used_in = "Quickstart"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/get-started.html"

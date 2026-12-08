@@ -1,0 +1,678 @@
+{
+ "upstream_commit": "789c25a7978f16bcf15826f52f3e142a93f0dabb",
+ "python": "3.11.15",
+ "commands": {
+  "real2sim-harness --help": {
+   "exit": 0,
+   "subcommands": [
+    "task",
+    "deliver",
+    "doctor",
+    "extract-video",
+    "reopen-scene",
+    "generate",
+    "resume",
+    "cousins"
+   ]
+  },
+  "calibrated-scene-reconstruction --help": {
+   "exit": 0,
+   "subcommands": []
+  },
+  "astra-station --help": {
+   "exit": 0,
+   "subcommands": [
+    "bind",
+    "init",
+    "tools",
+    "status",
+    "heldout",
+    "prompt",
+    "handoff",
+    "exec",
+    "run",
+    "new-twin-task"
+   ]
+  },
+  "astra-e2e --help": {
+   "exit": 0,
+   "subcommands": [
+    "schemas",
+    "catalog",
+    "plan",
+    "step",
+    "recall",
+    "learn",
+    "init",
+    "status",
+    "next",
+    "verify",
+    "campaign-step",
+    "advance"
+   ]
+  },
+  "calibrated-scene-reconstruction schemas": {
+   "exit": 0,
+   "contracts": 39
+  },
+  "astra-e2e schemas": {
+   "exit": 0,
+   "contracts": [
+    "delivery_record",
+    "module_plan",
+    "request",
+    "stages"
+   ]
+  },
+  "astra-e2e catalog": {
+   "exit": 0,
+   "bytes": 64765
+  },
+  "real2sim-harness doctor": {
+   "exit": 1,
+   "report": {
+    "python": "3.11.15",
+    "blender": null,
+    "blender_ready": false,
+    "task_execution_ready": true,
+    "openai_api_key_set": false,
+    "chatgpt_plan_auth_dir": null,
+    "chatgpt_plan_auth_present": false
+   }
+  }
+ },
+ "skills": {
+  "skills": 40,
+  "names": [
+   "align-reference-camera",
+   "bake-reference-texture",
+   "calibrate-observed-physics",
+   "compose-interactive-scene",
+   "fit-multiview-geometry",
+   "generate-editable-object",
+   "generate-functional-cousins",
+   "generate-scene-cousins",
+   "improve-visual-realism",
+   "inspect-video",
+   "measure-reference-geometry",
+   "plan-scene-generation",
+   "prepare-gaussian-background",
+   "real2sim-evolve",
+   "reconstruct-environment",
+   "reconstruct-object",
+   "recover-multiview-geometry",
+   "recover-support-footprint",
+   "refine-deformable-surface",
+   "review-articulation",
+   "review-deformation",
+   "review-dynamic-contact",
+   "review-numerical-evidence",
+   "review-silhouette",
+   "review-simulation",
+   "segment-reference-views",
+   "simulate-articulated-cloth",
+   "simulate-deformable-behavior",
+   "simulate-granular-materials",
+   "simulate-impact-fracture",
+   "simulate-mating-rigid-parts",
+   "simulate-particle-materials",
+   "simulate-slender-bodies",
+   "simulate-volumetric-solids",
+   "twin-capture",
+   "twin-deliver",
+   "twin-model",
+   "use-real2sim",
+   "use-vggt-prior",
+   "work-with-task-evidence"
+  ],
+  "search 'friction from a video'": [
+   {
+    "name": "calibrate-observed-physics",
+    "description": "Task-level workflow for physical alignment to observed motion, from observation and experiment design through target-backend trials, validation and parameter writeback. Use for standalone calibration or a requested follow-on to object/scene generation.",
+    "score": 4
+   },
+   {
+    "name": "simulate-impact-fracture",
+    "description": "Prepare closed editable material volumes and review impact-triggered native PhysX fragmentation, preserving exterior materials and generating distinct fracture interiors.",
+    "score": 4
+   },
+   {
+    "name": "simulate-particle-materials",
+    "description": "Generate and review flowing or viscous materials from Blender volumes using Newton MPM, with reconstructed liquid surfaces and retained motion evidence.",
+    "score": 4
+   },
+   {
+    "name": "simulate-slender-bodies",
+    "description": "Generate and review ropes, cords or cables using native Newton rods or an optional PhysX capsule chain, selecting the target scene's backend and inspecting actual continuity, bending and contact.",
+    "score": 4
+   },
+   {
+    "name": "twin-model",
+    "description": "Author and iterate task-object Blender models against calibrated_scene_reconstruction calibrated silhouettes, visible openings and closeups, recording current OBJ reviews before S2 acceptance.",
+    "score": 4
+   }
+  ],
+  "startup layers for a twin": [
+   "common: work-with-task-evidence",
+   "task: reconstruct-object",
+   "native: generate-editable-object"
+  ]
+ },
+ "estimator": {
+  "function": "calibrated_scene_reconstruction.physics.video.fit.fit_slide",
+  "rows": [
+   {
+    "friction": 0.43129295997210015,
+    "upstream": 0.4335943121152956,
+    "ours": 0.4323225931445939,
+    "stopped": true
+   },
+   {
+    "friction": 0.2154569791924171,
+    "upstream": 0.2162536886190521,
+    "ours": 0.2169880763689505,
+    "stopped": true
+   },
+   {
+    "friction": 0.24131028849608227,
+    "upstream": 0.23700539999589063,
+    "ours": 0.23200813656597982,
+    "stopped": true
+   },
+   {
+    "friction": 0.2466043227346935,
+    "upstream": 0.2432046583332042,
+    "ours": 0.2421905222450912,
+    "stopped": true
+   },
+   {
+    "friction": 0.5637585058374242,
+    "upstream": 0.5644014779490968,
+    "ours": 0.559624152784046,
+    "stopped": true
+   },
+   {
+    "friction": 0.22462678309589756,
+    "upstream": 0.22647580183143612,
+    "ours": 0.22738566246616304,
+    "stopped": true
+   },
+   {
+    "friction": 0.45495223438841514,
+    "upstream": 0.45621816483165945,
+    "ours": 0.4579790082522597,
+    "stopped": true
+   },
+   {
+    "friction": 0.16160608166795767,
+    "upstream": 0.16200154596515084,
+    "ours": 0.16154933517804007,
+    "stopped": true
+   },
+   {
+    "friction": 0.2907586079461806,
+    "upstream": 0.2873807222304761,
+    "ours": 0.28812442500164154,
+    "stopped": true
+   },
+   {
+    "friction": 0.3175261848015496,
+    "upstream": 0.3129356259409634,
+    "ours": 0.3147002692292913,
+    "stopped": true
+   }
+  ],
+  "median_error_percent": {
+   "upstream": 0.6783726095434033,
+   "ours": 0.8116670405104822
+  },
+  "largest_difference_upstream_ours": 0.004997263429910803
+ },
+ "optimizer": {
+  "classes": "physics.replay.params.Param, Space; physics.replay.optim.CMAES, minimize",
+  "rows": [
+   {
+    "friction": 0.43129295997210015,
+    "upstream_cmaes": 0.43400576959272175,
+    "upstream_loss_m": 0.0008806752198362292,
+    "upstream_rollouts": 324,
+    "ours": 0.4350955006448699,
+    "ours_loss_m": 0.0008781064318853805,
+    "ours_rollouts": 110
+   },
+   {
+    "friction": 0.2154569791924171,
+    "upstream_cmaes": 0.2173711316549696,
+    "upstream_loss_m": 0.0008537045963722809,
+    "upstream_rollouts": 438,
+    "ours": 0.21713701185847661,
+    "ours_loss_m": 0.000854165616613986,
+    "ours_rollouts": 111
+   },
+   {
+    "friction": 0.24131028849608227,
+    "upstream_cmaes": 0.23280843195020384,
+    "upstream_loss_m": 0.0009364291752940497,
+    "upstream_rollouts": 444,
+    "ours": 0.23282521979936177,
+    "ours_loss_m": 0.0009364557950422253,
+    "ours_rollouts": 83
+   },
+   {
+    "friction": 0.2466043227346935,
+    "upstream_cmaes": 0.24241547866121282,
+    "upstream_loss_m": 0.0009408263394226323,
+    "upstream_rollouts": 432,
+    "ours": 0.24227389056538357,
+    "ours_loss_m": 0.0009400408768157073,
+    "ours_rollouts": 96
+   },
+   {
+    "friction": 0.5637585058374242,
+    "upstream_cmaes": 0.562664417999987,
+    "upstream_loss_m": 0.0009259130017490221,
+    "upstream_rollouts": 468,
+    "ours": 0.5651266758795845,
+    "ours_loss_m": 0.0009272641841369599,
+    "ours_rollouts": 73
+   },
+   {
+    "friction": 0.22462678309589756,
+    "upstream_cmaes": 0.2272858730290765,
+    "upstream_loss_m": 0.000928677458481338,
+    "upstream_rollouts": 366,
+    "ours": 0.22729887544227953,
+    "ours_loss_m": 0.0009282423021180653,
+    "ours_rollouts": 94
+   },
+   {
+    "friction": 0.45495223438841514,
+    "upstream_cmaes": 0.46018537666482395,
+    "upstream_loss_m": 0.0009055144727834061,
+    "upstream_rollouts": 438,
+    "ours": 0.46111507813911873,
+    "ours_loss_m": 0.0009088147823831935,
+    "ours_rollouts": 60
+   },
+   {
+    "friction": 0.16160608166795767,
+    "upstream_cmaes": 0.16187445457543512,
+    "upstream_loss_m": 0.0009488647642512343,
+    "upstream_rollouts": 438,
+    "ours": 0.16165786144178176,
+    "ours_loss_m": 0.0009469797379534128,
+    "ours_rollouts": 94
+   },
+   {
+    "friction": 0.2907586079461806,
+    "upstream_cmaes": 0.28844577989758124,
+    "upstream_loss_m": 0.0009208577221412302,
+    "upstream_rollouts": 420,
+    "ours": 0.2884728704779756,
+    "ours_loss_m": 0.0009209002589356284,
+    "ours_rollouts": 90
+   },
+   {
+    "friction": 0.3175261848015496,
+    "upstream_cmaes": 0.3156084650939016,
+    "upstream_loss_m": 0.001022135423691357,
+    "upstream_rollouts": 522,
+    "ours": 0.3156360970108274,
+    "ours_loss_m": 0.0010220820062329268,
+    "ours_rollouts": 77
+   }
+  ],
+  "median_error_percent": {
+   "upstream_cmaes": 0.8419306361998637,
+   "ours": 0.8338948203246528
+  },
+  "mean_rollouts": {
+   "upstream_cmaes": 429.0,
+   "ours": 88.8
+  }
+ },
+ "cousins": {
+  "function": "real2sim_harness.cousin_contract.validate_cousin",
+  "new geometry, same joints": [],
+  "same geometry": [
+   "geometry_unchanged_from_parent"
+  ],
+  "door joint changed to prismatic": [
+   "changed_joint_type:door"
+  ]
+ },
+ "ledger": {
+  "module": "calibrated_scene_reconstruction.agent.evolution",
+  "propose": "candidate",
+  "checks": {
+   "selftest": true,
+   "import": true
+  },
+  "promote": "adopted",
+  "recall for a slide": [
+   "adopted"
+  ],
+  "recall for a pendulum": [],
+  "status after an edit of the file": "stale"
+ },
+ "twins": {
+  "gear-train.usdz": {
+   "megabytes": 1.48,
+   "rigid_bodies": 4,
+   "joints": 0,
+   "collision_approximations": {
+    "sdf": 4,
+    "None": 1
+   },
+   "materials": [
+    {
+     "name": "grip_physics",
+     "static_friction": 1.2000000476837158,
+     "dynamic_friction": 1.0,
+     "restitution": 0.0
+    }
+   ],
+   "bodies": [
+    {
+     "name": "gear_large",
+     "mass_kg": 0.050998568534851074,
+     "collision_meshes": 1,
+     "volume_cm3": 41.127876761315214,
+     "density_kg_m3": 1240.0000328443944
+    },
+    {
+     "name": "gear_medium",
+     "mass_kg": 0.03163379803299904,
+     "collision_meshes": 1,
+     "volume_cm3": 25.51112849862586,
+     "density_kg_m3": 1239.9999488342105
+    },
+    {
+     "name": "gear_small",
+     "mass_kg": 0.004951419774442911,
+     "collision_meshes": 1,
+     "volume_cm3": 3.993080445205169,
+     "density_kg_m3": 1240.0000056068245
+    },
+    {
+     "name": "gear_base",
+     "mass_kg": 0.12215124815702438,
+     "collision_meshes": 1,
+     "volume_cm3": 98.50906927880193,
+     "density_kg_m3": 1240.0000228538347
+    }
+   ],
+   "settle_test": {
+    "rows": [
+     {
+      "body": "gear_large",
+      "shift_m": 0.00011577693714254224,
+      "turn_deg": 0.0,
+      "stable": true
+     },
+     {
+      "body": "gear_medium",
+      "shift_m": 0.00011583377219783851,
+      "turn_deg": 4.517745487845101e-06,
+      "stable": true
+     },
+     {
+      "body": "gear_small",
+      "shift_m": 0.00011450967084199632,
+      "turn_deg": 3.863738463122365e-05,
+      "stable": true
+     },
+     {
+      "body": "gear_base",
+      "shift_m": 6.784592112941924e-05,
+      "turn_deg": 0.0023512845614866735,
+      "stable": true
+     }
+    ],
+    "stability": 1.0,
+    "rule": "300 steps at 240 Hz; a stable body moves less than 1 cm and turns less than 5 degrees"
+   }
+  },
+  "nesting-cups.usdz": {
+   "megabytes": 0.26,
+   "rigid_bodies": 2,
+   "joints": 0,
+   "collision_approximations": {
+    "sdf": 2,
+    "None": 1
+   },
+   "materials": [
+    {
+     "name": "grip_physics",
+     "static_friction": 1.2000000476837158,
+     "dynamic_friction": 1.0,
+     "restitution": 0.0
+    }
+   ],
+   "bodies": [
+    {
+     "name": "blue_cup",
+     "mass_kg": 0.029942447319626808,
+     "collision_meshes": 1,
+     "volume_cm3": 33.26938644825233,
+     "density_kg_m3": 899.9999854580941
+    },
+    {
+     "name": "white_cup",
+     "mass_kg": 0.031195292249321938,
+     "collision_meshes": 1,
+     "volume_cm3": 34.661435503853816,
+     "density_kg_m3": 900.0000085355236
+    }
+   ],
+   "settle_test": {
+    "rows": [
+     {
+      "body": "blue_cup",
+      "shift_m": 0.0002868111358256325,
+      "turn_deg": 0.007514312867848255,
+      "stable": true
+     },
+     {
+      "body": "white_cup",
+      "shift_m": 0.00020991074620090245,
+      "turn_deg": 0.01012244376187799,
+      "stable": true
+     }
+    ],
+    "stability": 1.0,
+    "rule": "300 steps at 240 Hz; a stable body moves less than 1 cm and turns less than 5 degrees"
+   }
+  },
+  "peg-in-hole.usdz": {
+   "megabytes": 0.27,
+   "rigid_bodies": 2,
+   "joints": 0,
+   "collision_approximations": {
+    "sdf": 2,
+    "None": 1
+   },
+   "materials": [
+    {
+     "name": "grip_physics",
+     "static_friction": 1.2000000476837158,
+     "dynamic_friction": 1.0,
+     "restitution": 0.0
+    }
+   ],
+   "bodies": [
+    {
+     "name": "peg",
+     "mass_kg": 0.023330386728048325,
+     "collision_meshes": 1,
+     "volume_cm3": 25.922652694323453,
+     "density_kg_m3": 899.9999731183844
+    },
+    {
+     "name": "hole_block",
+     "mass_kg": 0.16985060274600983,
+     "collision_meshes": 1,
+     "volume_cm3": 188.72289184743528,
+     "density_kg_m3": 900.0000004414836
+    }
+   ],
+   "settle_test": {
+    "rows": [
+     {
+      "body": "peg",
+      "shift_m": 0.004118989267777368,
+      "turn_deg": 0.16151130569179217,
+      "stable": true
+     },
+     {
+      "body": "hole_block",
+      "shift_m": 0.00013772260482673284,
+      "turn_deg": 0.0,
+      "stable": true
+     }
+    ],
+    "stability": 1.0,
+    "rule": "300 steps at 240 Hz; a stable body moves less than 1 cm and turns less than 5 degrees"
+   }
+  },
+  "reed-diffuser.usdz": {
+   "megabytes": 16.82,
+   "rigid_bodies": 5,
+   "joints": 0,
+   "collision_approximations": {
+    "convexHull": 9,
+    "None": 1,
+    "sdf": 51
+   },
+   "materials": [
+    {
+     "name": "grip_physics",
+     "static_friction": 1.2000000476837158,
+     "dynamic_friction": 1.0,
+     "restitution": 0.0
+    },
+    {
+     "name": "prior_support_table_1",
+     "static_friction": 0.44999998807907104,
+     "dynamic_friction": 0.3499999940395355,
+     "restitution": 0.029999999329447746
+    },
+    {
+     "name": "bottle_physical_material",
+     "static_friction": 0.4000000059604645,
+     "dynamic_friction": 0.30000001192092896,
+     "restitution": 0.029999999329447746
+    },
+    {
+     "name": "reed_1_physical_material",
+     "static_friction": 0.4000000059604645,
+     "dynamic_friction": 0.30000001192092896,
+     "restitution": 0.029999999329447746
+    },
+    {
+     "name": "reed_2_physical_material",
+     "static_friction": 0.4000000059604645,
+     "dynamic_friction": 0.30000001192092896,
+     "restitution": 0.029999999329447746
+    },
+    {
+     "name": "reed_3_physical_material",
+     "static_friction": 0.4000000059604645,
+     "dynamic_friction": 0.30000001192092896,
+     "restitution": 0.029999999329447746
+    },
+    {
+     "name": "model_physical_material",
+     "static_friction": 0.4000000059604645,
+     "dynamic_friction": 0.30000001192092896,
+     "restitution": 0.029999999329447746
+    },
+    {
+     "name": "ReplayPairMaterial",
+     "static_friction": 0.1741718053817749,
+     "dynamic_friction": 0.14514316618442535,
+     "restitution": 0.0
+    }
+   ],
+   "bodies": [
+    {
+     "name": "bottle",
+     "mass_kg": 0.26485562324523926,
+     "collision_meshes": 1,
+     "volume_cm3": 108.10433470030965,
+     "density_kg_m3": 2450.000029873738
+    },
+    {
+     "name": "reed_1",
+     "mass_kg": 0.0007698934059590101,
+     "collision_meshes": 1,
+     "volume_cm3": 1.184451357253038,
+     "density_kg_m3": 650.000020046864
+    },
+    {
+     "name": "reed_2",
+     "mass_kg": 0.0007595669012516737,
+     "collision_meshes": 1,
+     "volume_cm3": 1.1685644873575975,
+     "density_kg_m3": 649.9999867095356
+    },
+    {
+     "name": "reed_3",
+     "mass_kg": 0.0007618754752911627,
+     "collision_meshes": 1,
+     "volume_cm3": 1.1721161232728206,
+     "density_kg_m3": 649.9999958739834
+    },
+    {
+     "name": "flower/model",
+     "mass_kg": 0.006247664336115122,
+     "collision_meshes": 50
+    }
+   ]
+  },
+  "threaded-water-bottle.usdz": {
+   "megabytes": 12.76,
+   "rigid_bodies": 2,
+   "joints": 0,
+   "collision_approximations": {
+    "convexHull": 906,
+    "sdf": 5
+   },
+   "materials": [
+    {
+     "name": "model_physical_material",
+     "static_friction": 0.5,
+     "dynamic_friction": 0.3499999940395355,
+     "restitution": 0.05000000074505806
+    },
+    {
+     "name": "model_physical_material",
+     "static_friction": 0.5,
+     "dynamic_friction": 0.3499999940395355,
+     "restitution": 0.05000000074505806
+    },
+    {
+     "name": "prior_support_task_table",
+     "static_friction": 0.5,
+     "dynamic_friction": 0.3499999940395355,
+     "restitution": 0.05000000074505806
+    }
+   ],
+   "bodies": [
+    {
+     "name": "water_bottle/model",
+     "mass_kg": 0.06844303756952286,
+     "collision_meshes": 836
+    },
+    {
+     "name": "bottle_cap/model",
+     "mass_kg": 0.019063500687479973,
+     "collision_meshes": 1,
+     "volume_cm3": 22.42764787798803,
+     "density_kg_m3": 849.999999607188
+    }
+   ]
+  }
+ },
+ "seconds": 60.03571152687073
+}

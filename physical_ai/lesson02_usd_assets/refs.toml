@@ -1,0 +1,122 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 02` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "materials-assembly/replace-asset-materials"
+section = "Create a Material Override Sublayer"
+facts = ["MaterialOverride.usd", "same directory as your machine asset", "The original asset remains unchanged"]
+used_in = "Ex 1, source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/materials-assembly/replace-asset-materials.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "optimization-data/adding-props-stage"
+section = "Creating Organized Layers for Asset Groups"
+facts = ["Name the sublayer FactoryProps.usd", "same directory as Factory.usd"]
+used_in = "Ex 1, source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/optimization-data/adding-props-stage.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "getting-started/openusd-basics"
+section = "Why Is OpenUSD Important for Digital Twins?"
+facts = ["separate working layer"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/getting-started/openusd-basics.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-1-rtx-viewport/establish-the-cube-link"
+section = "1. Inspect — Treat the Camera as a Virtual Sensor"
+facts = ["viewer-owned layer", "source hashes are unchanged"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-1-rtx-viewport/establish-the-cube-link.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "materials-assembly/managing-given-assets"
+section = "Choose What to Load"
+facts = ["remains available when geometry is unloaded", "Neither loading nor unloading changes the source file"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/materials-assembly/managing-given-assets.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "getting-started/open-factory-environment"
+section = "How Is This Useful?"
+facts = ["temporarily remove its contents"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/getting-started/open-factory-environment.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "optimization-data/asset-inventory-export"
+section = "Understanding Stage Traversal"
+facts = ["do not descend into scenegraph instances", "unloaded payload contents"]
+used_in = "Ex 2, source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/optimization-data/asset-inventory-export.html"
+
+[[ref]]
+path = "going-further-with-robotics"
+page = "best-practices-for-robotics-and-openusd/05-create-variant-ur10e-robot-2f140-gripper"
+section = "Set the Variant"
+facts = ["ee_link", "robotiq_2f_140"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/best-practices-for-robotics-and-openusd/05-create-variant-ur10e-robot-2f140-gripper.html"
+
+[[ref]]
+path = "going-further-with-robotics"
+page = "best-practices-for-robotics-and-openusd/06-assembling-robot-training-scene"
+section = "Add the UR10e to the stage"
+facts = ["to load it as a payload"]
+used_in = "Ex 2, extension"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/best-practices-for-robotics-and-openusd/06-assembling-robot-training-scene.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "optimization-data/instancing-best-practices"
+section = "What Are Instances in USD?"
+facts = ["does not guarantee compatibility"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/optimization-data/instancing-best-practices.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "optimization-data/instancing-best-practices"
+section = "Understanding the Statistics"
+facts = ["PrototypeCount", "TotalInstanceCount", "TotalPrimCount"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/optimization-data/instancing-best-practices.html"
+
+[[ref]]
+path = "going-further-with-robotics"
+page = "best-practices-for-robotics-and-openusd/03-asset-optimizations"
+section = "Update References to Use the Instanceable Mesh"
+facts = ["Instanceable"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/best-practices-for-robotics-and-openusd/03-asset-optimizations.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "getting-started/asset-validator-troubleshooting"
+section = "Fixing Kinds"
+facts = ["Model prims can only be parented under"]
+used_in = "Extension"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/getting-started/asset-validator-troubleshooting.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "getting-started/project-folder-structure"
+section = "Recommended Folder Layout"
+facts = ["Keep references relative"]
+used_in = "Extension"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/getting-started/project-folder-structure.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-2-simready-physics/inspect-simready-readiness"
+section = "Decide Before You Build"
+facts = ["Requirement ID", "authored location"]
+used_in = "Extension"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-2-simready-physics/inspect-simready-readiness.html"

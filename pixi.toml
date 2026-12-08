@@ -1,0 +1,291 @@
+[workspace]
+name = "intelligentmachinevision"
+version = "0.1.0"
+description = "Shared pixi environments of intelligentmachinevision, a non-profit, open-source robot-learning testbed: lessons, labs and integrations for control, reinforcement and imitation learning, perception, SLAM and simulation."
+channels = ["conda-forge"]
+platforms = ["linux-64", "win-64", "osx-arm64"]  # osx-64 dropped: torch>=2.3 (needed by sb3 2.7.1) ships no Intel-Mac wheels
+
+[system-requirements]
+macos = "14.0"
+
+# PYTHONNOUSERSITE=1: Python ignores the user site folder (~/.local/lib/pythonX.Y/site-packages).
+# Without it, a package that "pip install --user" put there shadows the locked one.
+# This table reaches only the environment `default`. An environment with no-default-feature = true skips it,
+# so each feature below sets the variable again.
+[activation.env]
+PYTHONNOUSERSITE = "1"
+
+[dependencies]
+python = "3.12.*"
+pip = "*"
+
+[pypi-dependencies]
+torch = ">=2.14"
+torchvision = "*"            # resolved to match the selected torch
+numpy = ">=2.4.2"           # robot_control_mdps pin; also satisfies reinforcement_learning's numpy>=1.24
+matplotlib = ">=3.7"        # reinforcement_learning
+mujoco = ">=3.5.0"                # robot_control_mdps (used by imitation_learning & reinforcement_learning too)
+gymnasium = ">=1.2.3"            # robot_control_mdps pin; satisfies reinforcement_learning's gymnasium>=0.29
+stable-baselines3 = ">=2.9.0"    # robot_control_mdps (PPO)
+dm-control = "*"                 # imitation_learning
+pyquaternion = "*"               # imitation_learning
+zarr = "*"
+opencv-python = "*"              # imported as cv2
+tensorboard = ">=2.20.0"         # robot_control_mdps & reinforcement_learning
+tqdm = "*"                       # reinforcement_learning
+moviepy = "*"                    # reinforcement_learning (video recording during eval)
+pygame = "*"                     # reinforcement_learning (CartPole rendering / interactive eval)
+pytest = "*"                     # sim/ coding-exercise tests
+
+# --- Notebooks (Jupyter tools). gtbook does not run in this env: gtbook 0.0.41 needs Python >= 3.13 and gtsam.
+#     Use slurms/gtbook_notebooks.sh (uv venv outside the repo). ---
+jupyter = "*"
+jupyterlab = "*"
+ipykernel = "*"
+
+[tasks]
+# reinforcement_learning: installation smoke tests straight from its README
+rl-smoke-a = { cmd = "python -c \"from envs.grid_world import CliffWalkingEnv; from envs.cartpole_wrapper import CartPoleWrapper; g=CliffWalkingEnv(); c=CartPoleWrapper(seed=0); s=c.reset(); ns,r,d,i=c.step(c.sample_action()); c.close(); print('OK ex1/ex2:', g.n_states, s.shape, type(r).__name__)\"", cwd = "reinforcement_learning" }
+rl-smoke-b = { cmd = "python -c \"from pathlib import Path; import numpy as np; from envs.so100_rl_env import SO100RLEnv; env=SO100RLEnv(xml_path=Path('assets/mujoco/so100_pos_ctrl.xml').resolve(), render_mode=None); obs,_=env.reset(seed=0); obs2,reward,term,trunc,info=env.step(np.zeros(env.action_dim, dtype=np.float32)); env.close(); print('OK ex3/ex4:', obs.shape, float(reward))\"", cwd = "reinforcement_learning" }
+
+# sim/: private material, not part of the public copy
+sim = { cmd = "python run_sim.py", cwd = "sim" }
+sim-test = { cmd = "python -m pytest -q 03_coding_exercises", cwd = "sim" }
+
+# --- PoRA exercises (third_party/pora-exercises): its own environment ---
+# Replaces upstream environment.yml (conda) and `sudo apt install swig ffmpeg xvfb`.
+# Guide: third_party/TEACHING.md
+[feature.pora]
+platforms = ["linux-64"]
+
+[feature.pora.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
+
+# open3d 0.19 ships manylinux_2_31 wheels. Our cluster nodes have glibc 2.34.
+[feature.pora.system-requirements]
+libc = "2.34"
+
+[feature.pora.dependencies]
+python = "3.11.*"
+pip = "*"
+swig = "*"                   # builds box2d-py for gymnasium[box2d]
+ffmpeg = "*"                 # video output of the ch18 notebooks
+
+[feature.pora.pypi-dependencies]
+jupyter = "*"
+jupyterlab = "*"
+ipykernel = "*"
+ipywidgets = "*"
+nbclient = "*"               # tools/pora_check.py runs the notebooks with it
+nbformat = "*"
+mediapy = "==1.2.7"          # fundamentals/mujoco_basics/tutorial.ipynb: show_image, show_video
+numpy = "*"
+scipy = "*"
+matplotlib = "*"
+seaborn = "*"
+shapely = "*"
+tqdm = "*"
+cvxpy = "*"
+jax = "*"
+equinox = "*"
+optax = "*"
+torch = "*"
+torchvision = "*"
+gymnasium = { version = "*", extras = ["box2d"] }
+opencv-python = "*"
+pyvirtualdisplay = "*"
+ultralytics = "*"
+open3d = ">=0.19"            # 0.18 crashes with numpy 2 (segmentation fault in PointCloud.transform)
+scikit-learn = "*"           # imported by ch08 icp and ch09 cnn; absent from environment.yml
+mujoco = ">=3.5.0"           # fundamentals/: the chapter algorithms on the SO-101 model
+pytest = "*"                 # fundamentals/ tests
+
+[feature.pora.tasks]
+pora-init = "python tools/pora_check.py init"
+pora-status = "python tools/pora_check.py status"
+pora-run = "python tools/pora_check.py run"
+pora-lab = "jupyter lab --no-browser --port 8890 --notebook-dir pora_work"
+# Solutions: pora_solutions/ holds a solved copy of each exercise. Try first, then compare.
+pora-solution = "python tools/pora_check.py solution"          # add a notebook path, and --block N or --apply
+pora-sol-status = "python tools/pora_check.py --work pora_solutions status"
+pora-sol-run = "python tools/pora_check.py --work pora_solutions run"
+fund-test = "python -m pytest -q fundamentals"
+# Freiburg "Introduction to Mobile Robotics" SS23 as lessons: mobile_robotics/README.md
+mr-status = "python mobile_robotics/check.py status"            # open functions of each exercise.py
+mr-check = "python mobile_robotics/check.py run"                 # test your exercise.py files; add --sheet NN
+mr-test = "python -m pytest -q mobile_robotics"                  # test our reference solutions
+# NVIDIA Physical AI learning paths, rebuilt with open tools: physical_ai/README.md
+pai-status = "python physical_ai/check.py status"                # open functions of each exercise.py
+pai-check = "python physical_ai/check.py run"                    # test your exercise.py files; add --lesson NN
+pai-test = "python physical_ai/check.py run --solution"          # test our reference solutions
+
+# --- ROS 2 Jazzy from RoboStack: no sudo, no Docker, no apt ---
+# Guide: third_party/_digests/ros2.md. Lab: integrations/ros2/.
+[feature.ros]
+platforms = ["linux-64"]
+channels = ["robostack-jazzy", "conda-forge"]
+
+[feature.ros.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
+
+[feature.ros.dependencies]
+python = "3.12.*"
+ros-jazzy-desktop = "*"                 # rclpy, rclcpp, ros2cli, launch, tf2, rviz2, rosbag2, demos
+ros-jazzy-rosbag2-storage-mcap = "*"    # bags in MCAP, the format of the SO-101 episode logs
+ros-jazzy-ros2-control = "*"
+ros-jazzy-ros2-controllers = "*"
+ros-jazzy-xacro = "*"
+colcon-common-extensions = "*"
+# third_party/plain_slam_ros2 (LiDAR SLAM). Its README installs these with sudo.
+sophus = "*"
+nanoflann = ">=1.6"
+yaml-cpp = "*"
+eigen = "*"
+ros-jazzy-tf2-eigen = "*"
+compilers = "*"
+cmake = "*"
+ninja = "*"
+
+[feature.ros.pypi-dependencies]
+mujoco = ">=3.5.0"                      # the simulated SO-101 behind the ROS topics
+
+[feature.ros.tasks]
+ros-smoke = "bash integrations/ros2/smoke_test.sh"
+
+# --- GPU simulation and 3D mapping lessons: Warp, MuJoCo Warp, Newton ---
+# Guide: third_party/TEACHING.md. Lessons: fundamentals/gpu_physics/, fundamentals/tsdf_mapping/.
+# No torch in this environment. The lessons run on the CPU device of Warp and on any CUDA GPU.
+# Newton is not here: Newton 1.8.0 pins MuJoCo 3.17. It has the environment `newton` below.
+[feature.gpusim]
+platforms = ["linux-64"]
+
+[feature.gpusim.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
+
+[feature.gpusim.system-requirements]
+libc = "2.34"
+
+[feature.gpusim.dependencies]
+python = "3.12.*"
+pip = "*"
+
+[feature.gpusim.pypi-dependencies]
+# The CUDA 12 build of Warp. The default PyPI wheel is a CUDA 13 build: it stops on a V100 with
+# "CUDA 13.4 requires sm_75 or higher". The CUDA 12 build runs on V100, A100, L40S, H100 and H200.
+warp-lang = { url = "https://github.com/NVIDIA/warp/releases/download/v1.19.0/warp_lang-1.19.0+cu12-py3-none-manylinux_2_28_x86_64.whl" }
+mujoco = ">=4.0.1"           # the C library: the reference for each sim-to-sim comparison
+mujoco-warp = "==4.0.1"      # same version as the submodule third_party/mujoco_warp (tag v4.0.1)
+numpy = "*"
+scipy = "*"                  # distance transform for the ESDF lesson
+scikit-image = "*"           # marching cubes for the mesh lesson
+matplotlib = "*"
+pytest = "*"
+
+[feature.gpusim.tasks]
+gpu-test = "python -m pytest -q fundamentals/gpu_physics/tests/test_gpu_physics.py fundamentals/tsdf_mapping"
+gpu-demo = "python -m fundamentals.gpu_physics.demo"
+map-demo = "python -m fundamentals.tsdf_mapping.demo"
+
+# --- Newton lessons: the Newton physics engine with the MuJoCo versions that it pins ---
+# Newton 1.8.0 pins mujoco and mujoco-warp to 3.17 (its extra "sim"). MuJoCo Warp alone is at 4.0.1.
+# Thus Newton has its own environment. Lesson: fundamentals/gpu_physics/ (the Newton part).
+[feature.newton]
+platforms = ["linux-64"]
+
+[feature.newton.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
+
+[feature.newton.system-requirements]
+libc = "2.34"
+
+[feature.newton.dependencies]
+python = "3.12.*"
+pip = "*"
+
+[feature.newton.pypi-dependencies]
+warp-lang = { url = "https://github.com/NVIDIA/warp/releases/download/v1.19.0/warp_lang-1.19.0+cu12-py3-none-manylinux_2_28_x86_64.whl" }
+newton = { version = "==1.8.0", extras = ["sim"] }   # sim: mujoco and mujoco-warp 3.17
+# The extra "importers" needs open3d >= 0.20. That wheel needs a newer glibc than the 2.34 of our cluster nodes.
+# These are the packages of "importers" without open3d: MJCF, URDF, USD and mesh import work.
+trimesh = ">=4.6.8"
+pycollada = ">=0.9"
+meshio = ">=5.3.5"
+requests = "*"
+scipy = "*"
+pillow = "*"
+resolve-robotics-uri-py = ">=0.5.1"
+usd-core = ">=25.5,<26.9"
+newton-usd-schemas = ">=0.6.0"
+viser = "*"                  # the browser viewer of Newton: works on a cluster node through a port forward
+numpy = "*"
+matplotlib = "*"
+pytest = "*"
+
+[feature.newton.tasks]
+newton-lab = "python -m fundamentals.gpu_physics.newton_lab"
+newton-test = "python -m pytest -q fundamentals/gpu_physics/tests/test_newton.py"
+
+# --- Physical AI lessons that need more than `newton`: Parquet files and marching cubes ---
+# The environment `pai` is `newton` plus this feature. Lessons: physical_ai/ (lessons 13 and 15).
+# The feature `newton` already brings the glibc 2.34 requirement.
+[feature.pai]
+platforms = ["linux-64"]
+
+[feature.pai.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
+
+[feature.pai.pypi-dependencies]
+pyarrow = "*"                # LeRobot v3 data sets are Parquet files (lesson 13)
+scikit-image = "*"           # marching cubes: from a label volume to a mesh (lesson 15)
+
+# --- Media tools: video download, frame sheets, speech-to-text for the course videos ---
+# Tool: tools/video_extract.py. The outputs stay in third_party/_web/ (not in git).
+[feature.media]
+platforms = ["linux-64"]
+
+[feature.media.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
+
+[feature.media.system-requirements]
+libc = "2.34"
+
+[feature.media.dependencies]
+python = "3.12.*"
+pip = "*"
+ffmpeg = "*"
+yt-dlp = "*"
+
+[feature.media.pypi-dependencies]
+faster-whisper = "*"         # CTranslate2 Whisper. It runs on the CPU.
+pillow = "*"
+
+# --- Publishing tools: the command lines of the Hugging Face Hub (`hf`) and of Kaggle (`kaggle`) ---
+# `hf upload` publishes a trained model. `kaggle kernels push` publishes a notebook that then runs on Kaggle.
+# Both tools read their token from the environment (HF_TOKEN, KAGGLE_API_TOKEN). No token belongs in a file of git.
+[feature.publish]
+platforms = ["linux-64"]
+
+[feature.publish.activation.env]
+PYTHONNOUSERSITE = "1"       # see [activation.env] at the top
+
+[feature.publish.system-requirements]
+libc = "2.34"
+
+[feature.publish.dependencies]
+python = "3.12.*"
+pip = "*"
+
+[feature.publish.pypi-dependencies]
+kaggle = ">=2.2"             # https://github.com/Kaggle/kaggle-cli ; 2.2.5 has `kernels push --accelerator` and `--no-run`
+huggingface-hub = ">=1.0"    # the `hf` command; hf-xet comes with it for large files
+six = "*"                    # kaggle 2.2.5 imports six (kaggle/models/upload_file.py) and does not declare it
+
+[environments]
+pora = { features = ["pora"], no-default-feature = true }
+ros = { features = ["ros"], no-default-feature = true }
+gpusim = { features = ["gpusim"], no-default-feature = true }
+# newton and pai share one solve group: pai is newton plus its extra packages, at the same versions.
+newton = { features = ["newton"], solve-group = "newton", no-default-feature = true }
+media = { features = ["media"], no-default-feature = true }
+pai = { features = ["newton", "pai"], solve-group = "newton", no-default-feature = true }
+publish = { features = ["publish"], no-default-feature = true }

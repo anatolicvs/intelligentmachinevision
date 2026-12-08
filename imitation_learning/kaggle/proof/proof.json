@@ -1,0 +1,2425 @@
+{
+ "collected": "2026-12-08",
+ "bc_dagger_notebook": {
+  "run": "headless with jupyter nbconvert, in an empty folder",
+  "quick": false,
+  "numpy": "2.4.6",
+  "python": "3.11.18",
+  "experiment_seconds": 52.3,
+  "comparison": {
+   "mode": "full",
+   "numbers_compared": 118,
+   "same_keys": true,
+   "numbers_equal": 118,
+   "largest_difference": 0.0
+  },
+  "reproduced": true,
+  "repository_file": "imitation_learning/tutorials/icml2018_il/figures/compounding_error.json"
+ },
+ "bc_dagger_notebook_kaggle_versions": {
+  "run": "headless with jupyter nbconvert, in an empty folder",
+  "quick": false,
+  "numpy": "2.1.3",
+  "python": "3.13.18",
+  "experiment_seconds": 76.8,
+  "comparison": {
+   "mode": "full",
+   "numbers_compared": 118,
+   "same_keys": true,
+   "numbers_equal": 118,
+   "largest_difference": 0.0
+  },
+  "reproduced": true,
+  "repository_file": "imitation_learning/tutorials/icml2018_il/figures/compounding_error.json"
+ },
+ "vla_samples_record": {
+  "Dispense": {
+   "frames": 8,
+   "episodes": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10
+   ],
+   "images_exact_as_uint8": true,
+   "preprocessor_largest_difference": {
+    "observation.images.end_effector": 0.0,
+    "observation.images.front": 0.0,
+    "observation.images.front_right": 0.0,
+    "observation.state": 0.0,
+    "action": 0.0,
+    "action_is_pad": 0.0,
+    "observation.language.tokens": 0.0,
+    "observation.language.attention_mask": 0.0
+   },
+   "keys_not_in_lerobot_inputs": [],
+   "same_noise_twice_largest_difference": 0.0,
+   "gpu": "Tesla V100-SXM2-32GB",
+   "megabytes": 9.87
+  },
+  "Erase": {
+   "frames": 8,
+   "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "images_exact_as_uint8": true,
+   "preprocessor_largest_difference": {
+    "observation.images.end_effector": 0.0,
+    "observation.images.front": 0.0,
+    "observation.images.front_right": 0.0,
+    "observation.state": 0.0,
+    "action": 0.0,
+    "action_is_pad": 0.0,
+    "observation.language.tokens": 0.0,
+    "observation.language.attention_mask": 0.0
+   },
+   "keys_not_in_lerobot_inputs": [],
+   "same_noise_twice_largest_difference": 0.0,
+   "gpu": "Tesla V100-SXM2-32GB",
+   "megabytes": 6.47
+  },
+  "Pivot": {
+   "frames": 8,
+   "episodes": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+   ],
+   "images_exact_as_uint8": true,
+   "preprocessor_largest_difference": {
+    "observation.images.end_effector": 0.0,
+    "observation.images.front": 0.0,
+    "observation.images.front_right": 0.0,
+    "observation.state": 0.0,
+    "action": 0.0,
+    "action_is_pad": 0.0,
+    "observation.language.tokens": 0.0,
+    "observation.language.attention_mask": 0.0
+   },
+   "keys_not_in_lerobot_inputs": [],
+   "same_noise_twice_largest_difference": 0.0,
+   "gpu": "Tesla V100-SXM2-32GB",
+   "megabytes": 9.63
+  },
+  "PnP": {
+   "frames": 8,
+   "episodes": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "images_exact_as_uint8": true,
+   "preprocessor_largest_difference": {
+    "observation.images.end_effector": 0.0,
+    "observation.images.front": 0.0,
+    "observation.images.front_right": 0.0,
+    "observation.state": 0.0,
+    "action": 0.0,
+    "action_is_pad": 0.0,
+    "observation.language.tokens": 0.0,
+    "observation.language.attention_mask": 0.0
+   },
+   "keys_not_in_lerobot_inputs": [],
+   "same_noise_twice_largest_difference": 0.0,
+   "gpu": "Tesla V100-SXM2-32GB",
+   "megabytes": 9.99
+  }
+ },
+ "vla_runs": [
+  {
+   "slurm_job": "26172270",
+   "mode": "heldout",
+   "task": "Dispense",
+   "source": "local folder",
+   "data": "local folder",
+   "gpu": "Tesla V100-SXM2-32GB",
+   "gpu_memory_gb": 31.73,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "batch": 16,
+   "load_seconds": 87.55,
+   "test_seconds": 694.71,
+   "peak_allocated_gb": 9.67,
+   "peak_reserved_gb": 10.73,
+   "peak_ram_gb": 16.93,
+   "heldout": {
+    "episodes": 11,
+    "frames": 2596,
+    "tested_frames": 523
+   },
+   "comparison": {
+    "repository_gpu": "NVIDIA H200 NVL",
+    "errors": {
+     "angular_velocity": {
+      "this_run": 0.07789519959479514,
+      "repository": 0.0778647095131564,
+      "repository_low": 0.07330934902479305,
+      "repository_high": 0.0819572614194016,
+      "inside_interval": true,
+      "relative_difference": 0.00039157767144297505,
+      "unit": "rad/s"
+     },
+     "linear_velocity": {
+      "this_run": 0.030293127053804336,
+      "repository": 0.03028929708700122,
+      "repository_low": 0.028963430637400256,
+      "repository_high": 0.031651498862112146,
+      "inside_interval": true,
+      "relative_difference": 0.0001264462094355009,
+      "unit": "m/s"
+     },
+     "gripper_wrong": {
+      "this_run": 0.01805349587817576,
+      "repository": 0.01781689914157902,
+      "repository_low": 0.013640909598735748,
+      "repository_high": 0.022145742087068102,
+      "inside_interval": true,
+      "relative_difference": 0.013279344217905935,
+      "unit": "share"
+     },
+     "stiffness_translation": {
+      "this_run": 18.905810088760088,
+      "repository": 18.921393765709784,
+      "repository_low": 14.53181710053896,
+      "repository_high": 23.511878529494748,
+      "inside_interval": true,
+      "relative_difference": 0.000823600900792901,
+      "unit": "N/m"
+     },
+     "stiffness_rotation": {
+      "this_run": 0.28662180859255576,
+      "repository": 0.2865415992525096,
+      "repository_low": 0.24621987727088893,
+      "repository_high": 0.33052275454673224,
+      "inside_interval": true,
+      "relative_difference": 0.0002799221483212028,
+      "unit": "Nm/rad"
+     },
+     "displacement": {
+      "this_run": 0.005495232107908619,
+      "repository": 0.005493846364563873,
+      "repository_low": 0.004193959227077305,
+      "repository_high": 0.006918155722349298,
+      "inside_interval": true,
+      "relative_difference": 0.0002522355473359852,
+      "unit": "m"
+     },
+     "rotation_displacement": {
+      "this_run": 0.002188727147213633,
+      "repository": 0.0021886972800283034,
+      "repository_low": 0.001938782251969186,
+      "repository_high": 0.002448803474781361,
+      "inside_interval": true,
+      "relative_difference": 1.3646101542717503e-05,
+      "unit": "rad"
+     },
+     "force": {
+      "this_run": 1.3781248394069563,
+      "repository": 1.378393895763985,
+      "repository_low": 1.0759264699734563,
+      "repository_high": 1.705224093523244,
+      "inside_interval": true,
+      "relative_difference": 0.00019519555176174635,
+      "unit": "N"
+     },
+     "torque": {
+      "this_run": 0.050755254193375315,
+      "repository": 0.05075681193379967,
+      "repository_low": 0.04538743264053564,
+      "repository_high": 0.05641412532310425,
+      "inside_interval": true,
+      "relative_difference": 3.069027318706961e-05,
+      "unit": "Nm"
+     }
+    },
+    "all_inside_interval": true,
+    "largest_relative_difference": 0.013279344217905935,
+    "baselines_largest_difference": 4.464884575838823e-06,
+    "tested_frames_equal": true
+   }
+  },
+  {
+   "slurm_job": "26172270",
+   "mode": "samples",
+   "task": "Dispense",
+   "source": "local folder",
+   "gpu": "Tesla V100-SXM2-32GB",
+   "gpu_memory_gb": 31.73,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 90.24,
+   "first_chunk_seconds": 4.56,
+   "chunk_seconds": 4.3,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.16,
+   "peak_ram_gb": 16.92,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.0,
+    "median": 0.0,
+    "percentile_99": 0.0,
+    "max": 0.0,
+    "largest_in": "angular velocity",
+    "share_over_large": 0.0,
+    "groups": {
+     "angular velocity": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "linear velocity": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "gripper command": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "rotational stiffness": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "translational stiffness": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "rotational target shift": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "translational target shift": {
+      "max": 0.0,
+      "mean": 0.0
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 0.0
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08931000437511334,
+     "reference": 0.08931000437511334,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.02905946352197135,
+     "reference": 0.02905946352197135,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.0,
+     "reference": 0.0,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 11.186867828369142,
+     "reference": 11.186867828369142,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.292925705909729,
+     "reference": 0.292925705909729,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 0.0034701259146418762,
+     "reference": 0.0034701259146418762,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.001937845767070511,
+     "reference": 0.001937845767070511,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.9183844726115382,
+     "reference": 0.9183844726115382,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.04720336940723607,
+     "reference": 0.04720336940723607,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  {
+   "slurm_job": "26172270",
+   "mode": "samples",
+   "task": "Dispense",
+   "source": "local folder",
+   "gpu": "Tesla V100-SXM2-32GB",
+   "gpu_memory_gb": 31.73,
+   "cap_gb": 15.0,
+   "dtype": "float32",
+   "torch": "2.7.1+cu126",
+   "peak_allocated_gb": 14.21,
+   "peak_reserved_gb": 14.5,
+   "peak_ram_gb": 16.92,
+   "out_of_memory": true,
+   "pass": false
+  },
+  {
+   "slurm_job": "26172270",
+   "mode": "samples",
+   "task": "Erase",
+   "source": "local folder",
+   "gpu": "Tesla V100-SXM2-32GB",
+   "gpu_memory_gb": 31.73,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 90.34,
+   "first_chunk_seconds": 4.59,
+   "chunk_seconds": 4.3,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.16,
+   "peak_ram_gb": 16.92,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.0,
+    "median": 0.0,
+    "percentile_99": 0.0,
+    "max": 0.0,
+    "largest_in": "angular velocity",
+    "share_over_large": 0.0,
+    "groups": {
+     "angular velocity": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "linear velocity": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "gripper command": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "rotational stiffness": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "translational stiffness": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "rotational target shift": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "translational target shift": {
+      "max": 0.0,
+      "mean": 0.0
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 0.0
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08705274207292632,
+     "reference": 0.08705274207292632,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.0315365498224586,
+     "reference": 0.0315365498224586,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.045,
+     "reference": 0.045,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 17.319153035481772,
+     "reference": 17.319153035481772,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.12523657162984211,
+     "reference": 0.12523657162984211,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 0.0032773625452663154,
+     "reference": 0.0032773625452663154,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.0008458308171183668,
+     "reference": 0.0008458308171183668,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.9725689097970799,
+     "reference": 0.9725689097970799,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.024090992244166064,
+     "reference": 0.024090992244166064,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  {
+   "slurm_job": "26172270",
+   "mode": "samples",
+   "task": "Pivot",
+   "source": "local folder",
+   "gpu": "Tesla V100-SXM2-32GB",
+   "gpu_memory_gb": 31.73,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 90.32,
+   "first_chunk_seconds": 4.56,
+   "chunk_seconds": 4.29,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.16,
+   "peak_ram_gb": 16.92,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.0,
+    "median": 0.0,
+    "percentile_99": 0.0,
+    "max": 0.0,
+    "largest_in": "angular velocity",
+    "share_over_large": 0.0,
+    "groups": {
+     "angular velocity": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "linear velocity": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "gripper command": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "rotational stiffness": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "translational stiffness": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "rotational target shift": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "translational target shift": {
+      "max": 0.0,
+      "mean": 0.0
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 0.0
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08570056971713991,
+     "reference": 0.08570056971713991,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.042857906057560555,
+     "reference": 0.042857906057560555,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.0,
+     "reference": 0.0,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 1.2008612823486329,
+     "reference": 1.2008612823486329,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.021848711967468265,
+     "reference": 0.021848711967468265,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 0.0002972365126897798,
+     "reference": 0.0002972365126897798,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.00041184752563995584,
+     "reference": 0.00041184752563995584,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.14521186508069445,
+     "reference": 0.14521186508069445,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.012282532054650292,
+     "reference": 0.012282532054650292,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  {
+   "slurm_job": "26172270",
+   "mode": "samples",
+   "task": "PnP",
+   "source": "local folder",
+   "gpu": "Tesla V100-SXM2-32GB",
+   "gpu_memory_gb": 31.73,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 90.35,
+   "first_chunk_seconds": 4.55,
+   "chunk_seconds": 4.29,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.16,
+   "peak_ram_gb": 16.92,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.0,
+    "median": 0.0,
+    "percentile_99": 0.0,
+    "max": 0.0,
+    "largest_in": "angular velocity",
+    "share_over_large": 0.0,
+    "groups": {
+     "angular velocity": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "linear velocity": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "gripper command": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "rotational stiffness": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "translational stiffness": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "rotational target shift": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "translational target shift": {
+      "max": 0.0,
+      "mean": 0.0
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 0.0
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08844925737310282,
+     "reference": 0.08844925737310282,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.03807455544247354,
+     "reference": 0.03807455544247354,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.025,
+     "reference": 0.025,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 0.028915863037109378,
+     "reference": 0.028915863037109378,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.009351711273193359,
+     "reference": 0.009351711273193359,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 7.394009119966173e-06,
+     "reference": 7.394009119966173e-06,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.00021562110972135975,
+     "reference": 0.00021562110972135975,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.003697054585019611,
+     "reference": 0.003697054585019611,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.006422089432203298,
+     "reference": 0.006422089432203298,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  {
+   "slurm_job": "26172304",
+   "mode": "heldout",
+   "task": "Dispense",
+   "source": "local folder",
+   "data": "local folder",
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "gpu_memory_gb": 39.49,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "batch": 16,
+   "load_seconds": 65.38,
+   "test_seconds": 60.23,
+   "peak_allocated_gb": 9.67,
+   "peak_reserved_gb": 10.64,
+   "peak_ram_gb": 16.93,
+   "heldout": {
+    "episodes": 11,
+    "frames": 2596,
+    "tested_frames": 523
+   },
+   "comparison": {
+    "repository_gpu": "NVIDIA H200 NVL",
+    "errors": {
+     "angular_velocity": {
+      "this_run": 0.07786969634442492,
+      "repository": 0.0778647095131564,
+      "repository_low": 0.07330934902479305,
+      "repository_high": 0.0819572614194016,
+      "inside_interval": true,
+      "relative_difference": 6.404481952998397e-05,
+      "unit": "rad/s"
+     },
+     "linear_velocity": {
+      "this_run": 0.030289895986583423,
+      "repository": 0.03028929708700122,
+      "repository_low": 0.028963430637400256,
+      "repository_high": 0.031651498862112146,
+      "inside_interval": true,
+      "relative_difference": 1.9772647099884212e-05,
+      "unit": "m/s"
+     },
+     "gripper_wrong": {
+      "this_run": 0.01766376061344049,
+      "repository": 0.01781689914157902,
+      "repository_low": 0.013640909598735748,
+      "repository_high": 0.022145742087068102,
+      "inside_interval": true,
+      "relative_difference": 0.008595127969330702,
+      "unit": "share"
+     },
+     "stiffness_translation": {
+      "this_run": 18.895839774166767,
+      "repository": 18.921393765709784,
+      "repository_low": 14.53181710053896,
+      "repository_high": 23.511878529494748,
+      "inside_interval": true,
+      "relative_difference": 0.0013505343136681123,
+      "unit": "N/m"
+     },
+     "stiffness_rotation": {
+      "this_run": 0.28641958898472253,
+      "repository": 0.2865415992525096,
+      "repository_low": 0.24621987727088893,
+      "repository_high": 0.33052275454673224,
+      "inside_interval": true,
+      "relative_difference": 0.0004258029832504588,
+      "unit": "Nm/rad"
+     },
+     "displacement": {
+      "this_run": 0.005491647814075269,
+      "repository": 0.005493846364563873,
+      "repository_low": 0.004193959227077305,
+      "repository_high": 0.006918155722349298,
+      "inside_interval": true,
+      "relative_difference": 0.00040018419568218393,
+      "unit": "m"
+     },
+     "rotation_displacement": {
+      "this_run": 0.0021890056630935258,
+      "repository": 0.0021886972800283034,
+      "repository_low": 0.001938782251969186,
+      "repository_high": 0.002448803474781361,
+      "inside_interval": true,
+      "relative_difference": 0.0001408979981089156,
+      "unit": "rad"
+     },
+     "force": {
+      "this_run": 1.377417342936153,
+      "repository": 1.378393895763985,
+      "repository_low": 1.0759264699734563,
+      "repository_high": 1.705224093523244,
+      "inside_interval": true,
+      "relative_difference": 0.000708471526777027,
+      "unit": "N"
+     },
+     "torque": {
+      "this_run": 0.050766239548193794,
+      "repository": 0.05075681193379967,
+      "repository_low": 0.04538743264053564,
+      "repository_high": 0.05641412532310425,
+      "inside_interval": true,
+      "relative_difference": 0.00018574086974613993,
+      "unit": "Nm"
+     }
+    },
+    "all_inside_interval": true,
+    "largest_relative_difference": 0.008595127969330702,
+    "baselines_largest_difference": 4.464884575838823e-06,
+    "tested_frames_equal": true
+   }
+  },
+  {
+   "slurm_job": "26172304",
+   "mode": "heldout",
+   "task": "Erase",
+   "source": "local folder",
+   "data": "local folder",
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "gpu_memory_gb": 39.49,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "batch": 16,
+   "load_seconds": 65.26,
+   "test_seconds": 63.61,
+   "peak_allocated_gb": 9.67,
+   "peak_reserved_gb": 10.64,
+   "peak_ram_gb": 16.94,
+   "heldout": {
+    "episodes": 7,
+    "frames": 2756,
+    "tested_frames": 553
+   },
+   "comparison": {
+    "repository_gpu": "NVIDIA H200 NVL",
+    "errors": {
+     "angular_velocity": {
+      "this_run": 0.1115925842456081,
+      "repository": 0.11159644006668905,
+      "repository_low": 0.09446493023622037,
+      "repository_high": 0.12906577973203598,
+      "inside_interval": true,
+      "relative_difference": 3.455147026774401e-05,
+      "unit": "rad/s"
+     },
+     "linear_velocity": {
+      "this_run": 0.04665506031376026,
+      "repository": 0.046654202496618946,
+      "repository_low": 0.04132097441667608,
+      "repository_high": 0.051713834276810464,
+      "inside_interval": true,
+      "relative_difference": 1.8386706778988566e-05,
+      "unit": "m/s"
+     },
+     "gripper_wrong": {
+      "this_run": 0.02693731587053393,
+      "repository": 0.027090565846399236,
+      "repository_low": 0.021092093710787675,
+      "repository_high": 0.033201984055096764,
+      "inside_interval": true,
+      "relative_difference": 0.005656949977871197,
+      "unit": "share"
+     },
+     "stiffness_translation": {
+      "this_run": 36.653026629726014,
+      "repository": 36.68076728516918,
+      "repository_low": 30.337045700865442,
+      "repository_high": 42.24985466803368,
+      "inside_interval": true,
+      "relative_difference": 0.0007562724963603468,
+      "unit": "N/m"
+     },
+     "stiffness_rotation": {
+      "this_run": 0.48860455392009355,
+      "repository": 0.48764785885049483,
+      "repository_low": 0.37090576683172866,
+      "repository_high": 0.5882744909904559,
+      "inside_interval": true,
+      "relative_difference": 0.001961856393369361,
+      "unit": "Nm/rad"
+     },
+     "displacement": {
+      "this_run": 0.008573552455206548,
+      "repository": 0.00857795567557261,
+      "repository_low": 0.006823205083035718,
+      "repository_high": 0.010064801864455665,
+      "inside_interval": true,
+      "relative_difference": 0.0005133181532519773,
+      "unit": "m"
+     },
+     "rotation_displacement": {
+      "this_run": 0.00410213038042396,
+      "repository": 0.004100044525590091,
+      "repository_low": 0.0033000553133632287,
+      "repository_high": 0.0047506526062631406,
+      "inside_interval": true,
+      "relative_difference": 0.0005087395565708026,
+      "unit": "rad"
+     },
+     "force": {
+      "this_run": 2.2094768632489794,
+      "repository": 2.211227944046249,
+      "repository_low": 1.8017084330112125,
+      "repository_high": 2.5703598056422203,
+      "inside_interval": true,
+      "relative_difference": 0.0007919042457762794,
+      "unit": "N"
+     },
+     "torque": {
+      "this_run": 0.11436629953619203,
+      "repository": 0.1143199972550529,
+      "repository_low": 0.09202418103280227,
+      "repository_high": 0.1325145878621852,
+      "inside_interval": true,
+      "relative_difference": 0.0004050234626565073,
+      "unit": "Nm"
+     }
+    },
+    "all_inside_interval": true,
+    "largest_relative_difference": 0.005656949977871197,
+    "baselines_largest_difference": 1.2063827057318122e-06,
+    "tested_frames_equal": true
+   }
+  },
+  {
+   "slurm_job": "26172304",
+   "mode": "heldout",
+   "task": "Pivot",
+   "source": "local folder",
+   "data": "local folder",
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "gpu_memory_gb": 39.49,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "batch": 16,
+   "load_seconds": 65.35,
+   "test_seconds": 77.3,
+   "peak_allocated_gb": 9.67,
+   "peak_reserved_gb": 10.64,
+   "peak_ram_gb": 16.94,
+   "heldout": {
+    "episodes": 15,
+    "frames": 3341,
+    "tested_frames": 675
+   },
+   "comparison": {
+    "repository_gpu": "NVIDIA H200 NVL",
+    "errors": {
+     "angular_velocity": {
+      "this_run": 0.10493443170467735,
+      "repository": 0.10498721186858438,
+      "repository_low": 0.09617183082170103,
+      "repository_high": 0.11531199360804179,
+      "inside_interval": true,
+      "relative_difference": 0.0005027294559750345,
+      "unit": "rad/s"
+     },
+     "linear_velocity": {
+      "this_run": 0.051445351111413906,
+      "repository": 0.051444577061105695,
+      "repository_low": 0.04725728839847632,
+      "repository_high": 0.056306730574837836,
+      "inside_interval": true,
+      "relative_difference": 1.5046295497610342e-05,
+      "unit": "m/s"
+     },
+     "gripper_wrong": {
+      "this_run": 0.03185198680758813,
+      "repository": 0.03171824647384779,
+      "repository_low": 0.022109983833256103,
+      "repository_high": 0.04191933120699817,
+      "inside_interval": true,
+      "relative_difference": 0.004216510955314169,
+      "unit": "share"
+     },
+     "stiffness_translation": {
+      "this_run": 10.157117341883696,
+      "repository": 10.1405048805828,
+      "repository_low": 7.9102014168389205,
+      "repository_high": 12.709190445115713,
+      "inside_interval": true,
+      "relative_difference": 0.0016382282239917115,
+      "unit": "N/m"
+     },
+     "stiffness_rotation": {
+      "this_run": 0.12452307196332649,
+      "repository": 0.12446946887464636,
+      "repository_low": 0.0987842595449594,
+      "repository_high": 0.15730473979692156,
+      "inside_interval": true,
+      "relative_difference": 0.00043065250590982945,
+      "unit": "Nm/rad"
+     },
+     "displacement": {
+      "this_run": 0.002126277874867343,
+      "repository": 0.002123672991704789,
+      "repository_low": 0.0016584690463716737,
+      "repository_high": 0.0026608202183869664,
+      "inside_interval": true,
+      "relative_difference": 0.0012265933468705355,
+      "unit": "m"
+     },
+     "rotation_displacement": {
+      "this_run": 0.0011954767673474154,
+      "repository": 0.0011935157914190683,
+      "repository_low": 0.0010270058839794117,
+      "repository_high": 0.001385296784132369,
+      "inside_interval": true,
+      "relative_difference": 0.0016430247026857836,
+      "unit": "rad"
+     },
+     "force": {
+      "this_run": 0.6588221497298469,
+      "repository": 0.6582554822527726,
+      "repository_low": 0.5346571748351908,
+      "repository_high": 0.7969087893764212,
+      "inside_interval": true,
+      "relative_difference": 0.0008608625258006308,
+      "unit": "N"
+     },
+     "torque": {
+      "this_run": 0.034277148107567504,
+      "repository": 0.03421915949691397,
+      "repository_low": 0.029635029257689318,
+      "repository_high": 0.03937633894020667,
+      "inside_interval": true,
+      "relative_difference": 0.0016946240499789663,
+      "unit": "Nm"
+     }
+    },
+    "all_inside_interval": true,
+    "largest_relative_difference": 0.004216510955314169,
+    "baselines_largest_difference": 1.0109844730266104e-05,
+    "tested_frames_equal": true
+   }
+  },
+  {
+   "slurm_job": "26172304",
+   "mode": "heldout",
+   "task": "PnP",
+   "source": "local folder",
+   "data": "local folder",
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "gpu_memory_gb": 39.49,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "batch": 16,
+   "load_seconds": 65.35,
+   "test_seconds": 42.45,
+   "peak_allocated_gb": 9.67,
+   "peak_reserved_gb": 10.64,
+   "peak_ram_gb": 16.94,
+   "heldout": {
+    "episodes": 9,
+    "frames": 1769,
+    "tested_frames": 358
+   },
+   "comparison": {
+    "repository_gpu": "NVIDIA H200 NVL",
+    "errors": {
+     "angular_velocity": {
+      "this_run": 0.07583368998047252,
+      "repository": 0.07583352701277185,
+      "repository_low": 0.06963149389734506,
+      "repository_high": 0.08258632936381673,
+      "inside_interval": true,
+      "relative_difference": 2.1490191355618528e-06,
+      "unit": "rad/s"
+     },
+     "linear_velocity": {
+      "this_run": 0.031896409376226356,
+      "repository": 0.031880294411149014,
+      "repository_low": 0.029598833999757414,
+      "repository_high": 0.034010607225392384,
+      "inside_interval": true,
+      "relative_difference": 0.0005054835714348489,
+      "unit": "m/s"
+     },
+     "gripper_wrong": {
+      "this_run": 0.030043231875495464,
+      "repository": 0.029704804870401794,
+      "repository_low": 0.022171287435761123,
+      "repository_high": 0.03811451601695504,
+      "inside_interval": true,
+      "relative_difference": 0.011393005494235154,
+      "unit": "share"
+     },
+     "stiffness_translation": {
+      "this_run": 0.7350724170418508,
+      "repository": 0.7353347631243321,
+      "repository_low": 0.16064253195047998,
+      "repository_high": 1.4607774775171933,
+      "inside_interval": true,
+      "relative_difference": 0.0003567709506438306,
+      "unit": "N/m"
+     },
+     "stiffness_rotation": {
+      "this_run": 0.010088361312349874,
+      "repository": 0.010086959739393666,
+      "repository_low": 0.004608920166968191,
+      "repository_high": 0.015593223197844779,
+      "inside_interval": true,
+      "relative_difference": 0.00013894899874881446,
+      "unit": "Nm/rad"
+     },
+     "displacement": {
+      "this_run": 0.00012290968378556117,
+      "repository": 0.00012315713452365056,
+      "repository_low": 3.4789839247981686e-05,
+      "repository_high": 0.00022957050821167466,
+      "inside_interval": true,
+      "relative_difference": 0.00200922779704549,
+      "unit": "m"
+     },
+     "rotation_displacement": {
+      "this_run": 0.00024036809431337796,
+      "repository": 0.00024087106115963576,
+      "repository_low": 0.00013704868774190115,
+      "repository_high": 0.000346551577957517,
+      "inside_interval": true,
+      "relative_difference": 0.0020881165376876233,
+      "unit": "rad"
+     },
+     "force": {
+      "this_run": 0.05571314239972485,
+      "repository": 0.055835608208597044,
+      "repository_low": 0.01712617322300704,
+      "repository_high": 0.10160992727198735,
+      "inside_interval": true,
+      "relative_difference": 0.00219332810730156,
+      "unit": "N"
+     },
+     "torque": {
+      "this_run": 0.007166650176823588,
+      "repository": 0.007181728714472493,
+      "repository_low": 0.004088749041672325,
+      "repository_high": 0.010332504445329368,
+      "inside_interval": true,
+      "relative_difference": 0.0020995693722765376,
+      "unit": "Nm"
+     }
+    },
+    "all_inside_interval": true,
+    "largest_relative_difference": 0.011393005494235154,
+    "baselines_largest_difference": 5.280256187178978e-06,
+    "tested_frames_equal": true
+   }
+  },
+  {
+   "slurm_job": "26172304",
+   "mode": "samples",
+   "task": "Dispense",
+   "source": "local folder",
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "gpu_memory_gb": 39.49,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 88.44,
+   "first_chunk_seconds": 2.92,
+   "chunk_seconds": 0.65,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.12,
+   "peak_ram_gb": 16.93,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.006654875818639994,
+    "median": 0.0024679042398929596,
+    "percentile_99": 0.06200913339853287,
+    "max": 0.18851780891418457,
+    "largest_in": "angular velocity",
+    "share_over_large": 0.0,
+    "groups": {
+     "angular velocity": {
+      "max": 0.18851780891418457,
+      "mean": 0.011547546833753586
+     },
+     "linear velocity": {
+      "max": 0.1176912784576416,
+      "mean": 0.012273876927793026
+     },
+     "gripper command": {
+      "max": 0.010298728942871094,
+      "mean": 0.0021780976094305515
+     },
+     "rotational stiffness": {
+      "max": 0.01981978490948677,
+      "mean": 0.002158897230401635
+     },
+     "translational stiffness": {
+      "max": 0.07642090320587158,
+      "mean": 0.003082872834056616
+     },
+     "rotational target shift": {
+      "max": 0.060208678245544434,
+      "mean": 0.006021782290190458
+     },
+     "translational target shift": {
+      "max": 0.1046532392501831,
+      "mean": 0.006336537655442953
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 5.37237548828125
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08943821783228431,
+     "reference": 0.08931000437511334,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.029030674731334447,
+     "reference": 0.02905946352197135,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.0,
+     "reference": 0.0,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 11.148785476684571,
+     "reference": 11.186867828369142,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.29409667491912844,
+     "reference": 0.292925705909729,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 0.003444579699844066,
+     "reference": 0.0034701259146418762,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.0019479553077087273,
+     "reference": 0.001937845767070511,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.9151852468329431,
+     "reference": 0.9183844726115382,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.04745420649023363,
+     "reference": 0.04720336940723607,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  {
+   "slurm_job": "26172304",
+   "mode": "samples",
+   "task": "Erase",
+   "source": "local folder",
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "gpu_memory_gb": 39.49,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 80.92,
+   "first_chunk_seconds": 1.08,
+   "chunk_seconds": 0.66,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.12,
+   "peak_ram_gb": 16.93,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.009724813513457775,
+    "median": 0.0023331791162490845,
+    "percentile_99": 0.09844623506069183,
+    "max": 1.8162240982055664,
+    "largest_in": "gripper command",
+    "share_over_large": 0.0018421052631578947,
+    "groups": {
+     "angular velocity": {
+      "max": 0.19444918632507324,
+      "mean": 0.020775970071554184
+     },
+     "linear velocity": {
+      "max": 0.1936039924621582,
+      "mean": 0.014774261973798275
+     },
+     "gripper command": {
+      "max": 1.8162240982055664,
+      "mean": 0.020174825564026833
+     },
+     "rotational stiffness": {
+      "max": 0.2844081521034241,
+      "mean": 0.003933952189981937
+     },
+     "translational stiffness": {
+      "max": 0.031454622745513916,
+      "mean": 0.002774754771962762
+     },
+     "rotational target shift": {
+      "max": 0.47623422741889954,
+      "mean": 0.00875489879399538
+     },
+     "translational target shift": {
+      "max": 0.039666831493377686,
+      "mean": 0.0038517070934176445
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 2.743499755859375
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08706809695877527,
+     "reference": 0.08705274207292632,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.031660821854495036,
+     "reference": 0.0315365498224586,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.034999999999999996,
+     "reference": 0.045,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 17.055074869791667,
+     "reference": 17.319153035481772,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.12100677569707234,
+     "reference": 0.12523657162984211,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 0.003238698517042869,
+     "reference": 0.0032773625452663154,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.0008372170426744047,
+     "reference": 0.0008458308171183668,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.9580586348744418,
+     "reference": 0.9725689097970799,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.023871589588678827,
+     "reference": 0.024090992244166064,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  {
+   "slurm_job": "26172304",
+   "mode": "samples",
+   "task": "Pivot",
+   "source": "local folder",
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "gpu_memory_gb": 39.49,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 80.91,
+   "first_chunk_seconds": 1.11,
+   "chunk_seconds": 0.66,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.12,
+   "peak_ram_gb": 16.93,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.006180343683809042,
+    "median": 0.002031169831752777,
+    "percentile_99": 0.06231503188610077,
+    "max": 0.14264178276062012,
+    "largest_in": "angular velocity",
+    "share_over_large": 0.0,
+    "groups": {
+     "angular velocity": {
+      "max": 0.14264178276062012,
+      "mean": 0.01519849430769682
+     },
+     "linear velocity": {
+      "max": 0.10633766651153564,
+      "mean": 0.014617993496358395
+     },
+     "gripper command": {
+      "max": 0.012016773223876953,
+      "mean": 0.002389504574239254
+     },
+     "rotational stiffness": {
+      "max": 0.014884710311889648,
+      "mean": 0.0016788559732958674
+     },
+     "translational stiffness": {
+      "max": 0.036944665014743805,
+      "mean": 0.0018228129483759403
+     },
+     "rotational target shift": {
+      "max": 0.04166996479034424,
+      "mean": 0.002545344177633524
+     },
+     "translational target shift": {
+      "max": 0.032061636447906494,
+      "mean": 0.0024821737315505743
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 2.170928955078125
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08596309848795025,
+     "reference": 0.08570056971713991,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.043031101154507596,
+     "reference": 0.042857906057560555,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.0,
+     "reference": 0.0,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 1.2501851654052736,
+     "reference": 1.2008612823486329,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.021985774040222165,
+     "reference": 0.021848711967468265,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 0.0003021837269761781,
+     "reference": 0.0002972365126897798,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.0004121306497081866,
+     "reference": 0.00041184752563995584,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.14757772764910088,
+     "reference": 0.14521186508069445,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.012289558335892643,
+     "reference": 0.012282532054650292,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  {
+   "slurm_job": "26172304",
+   "mode": "samples",
+   "task": "PnP",
+   "source": "local folder",
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "gpu_memory_gb": 39.49,
+   "cap_gb": 15.0,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 81.22,
+   "first_chunk_seconds": 1.07,
+   "chunk_seconds": 0.66,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.12,
+   "peak_ram_gb": 16.93,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.006435830146074295,
+    "median": 0.0022358372807502747,
+    "percentile_99": 0.051879264414310455,
+    "max": 0.8807708024978638,
+    "largest_in": "rotational target shift",
+    "share_over_large": 0.0010526315789473684,
+    "groups": {
+     "angular velocity": {
+      "max": 0.07209700345993042,
+      "mean": 0.014703601598739624
+     },
+     "linear velocity": {
+      "max": 0.06524074077606201,
+      "mean": 0.010612409561872482
+     },
+     "gripper command": {
+      "max": 0.0061675310134887695,
+      "mean": 0.0018799698445945978
+     },
+     "rotational stiffness": {
+      "max": 0.17247819900512695,
+      "mean": 0.003799956990405917
+     },
+     "translational stiffness": {
+      "max": 0.024972930550575256,
+      "mean": 0.001952262711711228
+     },
+     "rotational target shift": {
+      "max": 0.8807708024978638,
+      "mean": 0.007057275157421827
+     },
+     "translational target shift": {
+      "max": 0.02002367377281189,
+      "mean": 0.002008095383644104
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 0.06170654296875
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08883912502522232,
+     "reference": 0.08844925737310282,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.03825122553722944,
+     "reference": 0.03807455544247354,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.025,
+     "reference": 0.025,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 0.029047088623046877,
+     "reference": 0.028915863037109378,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.009657793045043946,
+     "reference": 0.009351711273193359,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 7.225102901216216e-06,
+     "reference": 7.394009119966173e-06,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.00021940418553572115,
+     "reference": 0.00021562110972135975,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.0036125850142013135,
+     "reference": 0.003697054585019611,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.006535218022767024,
+     "reference": 0.006422089432203298,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  {
+   "slurm_job": "26172333",
+   "mode": "samples",
+   "task": "Dispense",
+   "source": "local folder",
+   "gpu": "Tesla P100-PCIE-16GB",
+   "gpu_memory_gb": 15.89,
+   "cap_gb": null,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 88.09,
+   "first_chunk_seconds": 7.42,
+   "chunk_seconds": 7.14,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.16,
+   "peak_ram_gb": 16.81,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.0016993301687762141,
+    "median": 0.001313522458076477,
+    "percentile_99": 0.0064904107712209225,
+    "max": 0.015110582113265991,
+    "largest_in": "linear velocity",
+    "share_over_large": 0.0,
+    "groups": {
+     "angular velocity": {
+      "max": 0.01112973690032959,
+      "mean": 0.0019971970468759537
+     },
+     "linear velocity": {
+      "max": 0.015110582113265991,
+      "mean": 0.001870356616564095
+     },
+     "gripper command": {
+      "max": 0.006133556365966797,
+      "mean": 0.0013717352412641048
+     },
+     "rotational stiffness": {
+      "max": 0.006471157073974609,
+      "mean": 0.001323167933151126
+     },
+     "translational stiffness": {
+      "max": 0.007445812225341797,
+      "mean": 0.001423569512553513
+     },
+     "rotational target shift": {
+      "max": 0.007314667105674744,
+      "mean": 0.0019231013720855117
+     },
+     "translational target shift": {
+      "max": 0.010107755661010742,
+      "mean": 0.0017677866853773594
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 0.5234375
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08920265175833297,
+     "reference": 0.08931000437511334,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.029072098424515462,
+     "reference": 0.02905946352197135,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.0,
+     "reference": 0.0,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 11.214738235473632,
+     "reference": 11.186867828369142,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.29331169128417967,
+     "reference": 0.292925705909729,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 0.003465990389826587,
+     "reference": 0.0034701259146418762,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.0019409308173255467,
+     "reference": 0.001937845767070511,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.9163327438509876,
+     "reference": 0.9183844726115382,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.04728428858309039,
+     "reference": 0.04720336940723607,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  {
+   "slurm_job": "26172333",
+   "mode": "samples",
+   "task": "Erase",
+   "source": "local folder",
+   "gpu": "Tesla P100-PCIE-16GB",
+   "gpu_memory_gb": 15.89,
+   "cap_gb": null,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 97.71,
+   "first_chunk_seconds": 7.4,
+   "chunk_seconds": 7.15,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.16,
+   "peak_ram_gb": 16.81,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.0018034594831988215,
+    "median": 0.00125807523727417,
+    "percentile_99": 0.010044769383966923,
+    "max": 0.14189666509628296,
+    "largest_in": "gripper command",
+    "share_over_large": 0.0,
+    "groups": {
+     "angular velocity": {
+      "max": 0.030920326709747314,
+      "mean": 0.002471908228471875
+     },
+     "linear velocity": {
+      "max": 0.030713923275470734,
+      "mean": 0.0020288070663809776
+     },
+     "gripper command": {
+      "max": 0.14189666509628296,
+      "mean": 0.002164611592888832
+     },
+     "rotational stiffness": {
+      "max": 0.01103801280260086,
+      "mean": 0.0014093999052420259
+     },
+     "translational stiffness": {
+      "max": 0.013334307819604874,
+      "mean": 0.001353719155304134
+     },
+     "rotational target shift": {
+      "max": 0.01247096061706543,
+      "mean": 0.0017488948069512844
+     },
+     "translational target shift": {
+      "max": 0.011165402829647064,
+      "mean": 0.0016876442823559046
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 1.16302490234375
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08707337373159002,
+     "reference": 0.08705274207292632,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.03155418311660162,
+     "reference": 0.0315365498224586,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.045,
+     "reference": 0.045,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 17.320753682454427,
+     "reference": 17.319153035481772,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.12461834669113159,
+     "reference": 0.12523657162984211,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 0.0032773090657578666,
+     "reference": 0.0032773625452663154,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.0008455120677374208,
+     "reference": 0.0008458308171183668,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.9726232966375099,
+     "reference": 0.9725689097970799,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.02408468229792782,
+     "reference": 0.024090992244166064,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  {
+   "slurm_job": "26172333",
+   "mode": "samples",
+   "task": "Pivot",
+   "source": "local folder",
+   "gpu": "Tesla P100-PCIE-16GB",
+   "gpu_memory_gb": 15.89,
+   "cap_gb": null,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 97.42,
+   "first_chunk_seconds": 7.4,
+   "chunk_seconds": 7.14,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.16,
+   "peak_ram_gb": 16.81,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.0017157476395368576,
+    "median": 0.0012934152036905289,
+    "percentile_99": 0.00790775753557682,
+    "max": 0.01801537722349167,
+    "largest_in": "translational stiffness",
+    "share_over_large": 0.0,
+    "groups": {
+     "angular velocity": {
+      "max": 0.015154123306274414,
+      "mean": 0.0024841013364493847
+     },
+     "linear velocity": {
+      "max": 0.014882653951644897,
+      "mean": 0.0022711765486747026
+     },
+     "gripper command": {
+      "max": 0.006421566009521484,
+      "mean": 0.0015811871271580458
+     },
+     "rotational stiffness": {
+      "max": 0.00833478569984436,
+      "mean": 0.0012609261320903897
+     },
+     "translational stiffness": {
+      "max": 0.01801537722349167,
+      "mean": 0.001264901482500136
+     },
+     "rotational target shift": {
+      "max": 0.0071179866790771484,
+      "mean": 0.0015344246057793498
+     },
+     "translational target shift": {
+      "max": 0.00974416732788086,
+      "mean": 0.001523809158243239
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 1.058624267578125
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08568293784203881,
+     "reference": 0.08570056971713991,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.0428466616284079,
+     "reference": 0.042857906057560555,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.0,
+     "reference": 0.0,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 1.1978524017333985,
+     "reference": 1.2008612823486329,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.021631870269775394,
+     "reference": 0.021848711967468265,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 0.00029550466267377044,
+     "reference": 0.0002972365126897798,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.0004114795702790742,
+     "reference": 0.00041184752563995584,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.1443931026730218,
+     "reference": 0.14521186508069445,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.012271833876087969,
+     "reference": 0.012282532054650292,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  {
+   "slurm_job": "26172333",
+   "mode": "samples",
+   "task": "PnP",
+   "source": "local folder",
+   "gpu": "Tesla P100-PCIE-16GB",
+   "gpu_memory_gb": 15.89,
+   "cap_gb": null,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 100.3,
+   "first_chunk_seconds": 7.41,
+   "chunk_seconds": 7.15,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.16,
+   "peak_ram_gb": 16.81,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.0019931206479668617,
+    "median": 0.0013927817344665527,
+    "percentile_99": 0.008986061438918114,
+    "max": 0.37741580605506897,
+    "largest_in": "rotational target shift",
+    "share_over_large": 0.0002631578947368421,
+    "groups": {
+     "angular velocity": {
+      "max": 0.01842600107192993,
+      "mean": 0.002516826381906867
+     },
+     "linear velocity": {
+      "max": 0.010103583335876465,
+      "mean": 0.001833045040257275
+     },
+     "gripper command": {
+      "max": 0.005412280559539795,
+      "mean": 0.001433489378541708
+     },
+     "rotational stiffness": {
+      "max": 0.020836129784584045,
+      "mean": 0.0015403993893414736
+     },
+     "translational stiffness": {
+      "max": 0.005694262683391571,
+      "mean": 0.0015398578252643347
+     },
+     "rotational target shift": {
+      "max": 0.37741580605506897,
+      "mean": 0.0030280500650405884
+     },
+     "translational target shift": {
+      "max": 0.009892821311950684,
+      "mean": 0.001687088399194181
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 0.018768310546875
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08846986735254522,
+     "reference": 0.08844925737310282,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.038093292392370796,
+     "reference": 0.03807455544247354,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.025,
+     "reference": 0.025,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 0.03050323486328125,
+     "reference": 0.028915863037109378,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.009337863922119142,
+     "reference": 0.009351711273193359,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 7.098943168917274e-06,
+     "reference": 7.394009119966173e-06,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.00021621252210802088,
+     "reference": 0.00021562110972135975,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.0035495190779023886,
+     "reference": 0.003697054585019611,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.006439869873655341,
+     "reference": 0.006422089432203298,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  }
+ ],
+ "vla_notebook_runs": {
+  "mode samples, job 26172333": {
+   "slurm_job": "mode samples, job 26172333",
+   "mode": "samples",
+   "task": "Dispense",
+   "source": "local folder",
+   "gpu": "Tesla P100-PCIE-16GB",
+   "gpu_memory_gb": 15.89,
+   "cap_gb": null,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "frames": 8,
+   "load_seconds": 88.32,
+   "first_chunk_seconds": 7.41,
+   "chunk_seconds": 7.14,
+   "peak_allocated_gb": 8.65,
+   "peak_reserved_gb": 9.16,
+   "peak_ram_gb": 16.81,
+   "tolerance": {
+    "mean": 0.02,
+    "large": 0.25,
+    "share_over_large": 0.01
+   },
+   "pass": true,
+   "difference_to_reference": {
+    "unit": "standard deviations of each action number",
+    "numbers": 3800,
+    "mean": 0.0016993301687762141,
+    "median": 0.001313522458076477,
+    "percentile_99": 0.0064904107712209225,
+    "max": 0.015110582113265991,
+    "largest_in": "linear velocity",
+    "share_over_large": 0.0,
+    "groups": {
+     "angular velocity": {
+      "max": 0.01112973690032959,
+      "mean": 0.0019971970468759537
+     },
+     "linear velocity": {
+      "max": 0.015110582113265991,
+      "mean": 0.001870356616564095
+     },
+     "gripper command": {
+      "max": 0.006133556365966797,
+      "mean": 0.0013717352412641048
+     },
+     "rotational stiffness": {
+      "max": 0.006471157073974609,
+      "mean": 0.001323167933151126
+     },
+     "translational stiffness": {
+      "max": 0.007445812225341797,
+      "mean": 0.001423569512553513
+     },
+     "rotational target shift": {
+      "max": 0.007314667105674744,
+      "mean": 0.0019231013720855117
+     },
+     "translational target shift": {
+      "max": 0.010107755661010742,
+      "mean": 0.0017677866853773594
+     }
+    },
+    "same_run_twice_max": 0.0,
+    "max_physical": 0.5234375
+   },
+   "errors_against_demonstration": {
+    "angular_velocity": {
+     "this_run": 0.08920265175833297,
+     "reference": 0.08931000437511334,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "this_run": 0.029072098424515462,
+     "reference": 0.02905946352197135,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "this_run": 0.0,
+     "reference": 0.0,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "this_run": 11.214738235473632,
+     "reference": 11.186867828369142,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "this_run": 0.29331169128417967,
+     "reference": 0.292925705909729,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "this_run": 0.003465990389826587,
+     "reference": 0.0034701259146418762,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "this_run": 0.0019409308173255467,
+     "reference": 0.001937845767070511,
+     "unit": "rad"
+    },
+    "force": {
+     "this_run": 0.9163327438509876,
+     "reference": 0.9183844726115382,
+     "unit": "N"
+    },
+    "torque": {
+     "this_run": 0.04728428858309039,
+     "reference": 0.04720336940723607,
+     "unit": "Nm"
+    }
+   },
+   "reference_gpu": "Tesla V100-SXM2-32GB"
+  },
+  "mode heldout, job 26172334": {
+   "slurm_job": "mode heldout, job 26172334",
+   "mode": "heldout",
+   "task": "Dispense",
+   "source": "local folder",
+   "data": "local folder",
+   "gpu": "Tesla P100-PCIE-16GB",
+   "gpu_memory_gb": 15.89,
+   "cap_gb": null,
+   "dtype": "bfloat16",
+   "torch": "2.7.1+cu126",
+   "denoising_steps": 10,
+   "batch": 16,
+   "load_seconds": 85.09,
+   "test_seconds": 1099.11,
+   "peak_allocated_gb": 9.67,
+   "peak_reserved_gb": 10.73,
+   "peak_ram_gb": 16.82,
+   "heldout": {
+    "episodes": 11,
+    "frames": 2596,
+    "tested_frames": 523
+   },
+   "comparison": {
+    "repository_gpu": "NVIDIA H200 NVL",
+    "errors": {
+     "angular_velocity": {
+      "this_run": 0.07789770577315294,
+      "repository": 0.0778647095131564,
+      "repository_low": 0.07330934902479305,
+      "repository_high": 0.0819572614194016,
+      "inside_interval": true,
+      "relative_difference": 0.0004237639901677195,
+      "unit": "rad/s"
+     },
+     "linear_velocity": {
+      "this_run": 0.03029211344014905,
+      "repository": 0.03028929708700122,
+      "repository_low": 0.028963430637400256,
+      "repository_high": 0.031651498862112146,
+      "inside_interval": true,
+      "relative_difference": 9.298179286708433e-05,
+      "unit": "m/s"
+     },
+     "gripper_wrong": {
+      "this_run": 0.01781689914157902,
+      "repository": 0.01781689914157902,
+      "repository_low": 0.013640909598735748,
+      "repository_high": 0.022145742087068102,
+      "inside_interval": true,
+      "relative_difference": 0.0,
+      "unit": "share"
+     },
+     "stiffness_translation": {
+      "this_run": 18.89876666305555,
+      "repository": 18.921393765709784,
+      "repository_low": 14.53181710053896,
+      "repository_high": 23.511878529494748,
+      "inside_interval": true,
+      "relative_difference": 0.001195847564635507,
+      "unit": "N/m"
+     },
+     "stiffness_rotation": {
+      "this_run": 0.28654124121365343,
+      "repository": 0.2865415992525096,
+      "repository_low": 0.24621987727088893,
+      "repository_high": 0.33052275454673224,
+      "inside_interval": true,
+      "relative_difference": 1.249517895859237e-06,
+      "unit": "Nm/rad"
+     },
+     "displacement": {
+      "this_run": 0.0054937890741951455,
+      "repository": 0.005493846364563873,
+      "repository_low": 0.004193959227077305,
+      "repository_high": 0.006918155722349298,
+      "inside_interval": true,
+      "relative_difference": 1.042809808028365e-05,
+      "unit": "m"
+     },
+     "rotation_displacement": {
+      "this_run": 0.002188602431136606,
+      "repository": 0.0021886972800283034,
+      "repository_low": 0.001938782251969186,
+      "repository_high": 0.002448803474781361,
+      "inside_interval": true,
+      "relative_difference": 4.333577446403319e-05,
+      "unit": "rad"
+     },
+     "force": {
+      "this_run": 1.3779515691837223,
+      "repository": 1.378393895763985,
+      "repository_low": 1.0759264699734563,
+      "repository_high": 1.705224093523244,
+      "inside_interval": true,
+      "relative_difference": 0.00032089998484613236,
+      "unit": "N"
+     },
+     "torque": {
+      "this_run": 0.05075389373116513,
+      "repository": 0.05075681193379967,
+      "repository_low": 0.04538743264053564,
+      "repository_high": 0.05641412532310425,
+      "inside_interval": true,
+      "relative_difference": 5.749381262055603e-05,
+      "unit": "Nm"
+     }
+    },
+    "all_inside_interval": true,
+    "largest_relative_difference": 0.001195847564635507,
+    "baselines_largest_difference": 4.464884575838823e-06,
+    "tested_frames_equal": true
+   }
+  }
+ },
+ "read_from_logs": {
+  "bc_notebook_total_seconds": {
+   "source": "the line total time of the notebook of each executed notebook",
+   "full mode": {
+    "login node": 79,
+    "job 26172271": 60,
+    "job 26172272": 68,
+    "job 26172333": 61,
+    "job 26172334": 60,
+    "login node, Python 3.13.18 and NumPy 2.1.3": 90
+   },
+   "tests_in_the_notebook": "3 passed"
+  },
+  "vla_notebook_total_seconds": {
+   "source": "the line total time of the notebook of each executed notebook",
+   "mode samples, job 26172271": 109,
+   "mode samples, job 26172333": 109,
+   "mode heldout, job 26172272": 1217,
+   "mode heldout, job 26172334": 1193,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "environment": "installed before the run",
+   "files": "local folders with the layout of the two Hub repositories"
+  },
+  "install_cell_test": {
+   "source": "log of the install test on a login node",
+   "uv": "0.13.7",
+   "commands": "uv venv --python 3.11, uv pip sync of requirements-compvla.lock.txt",
+   "seconds": 65,
+   "package_cache": "filled",
+   "disk_gb": 7.7,
+   "lerobot": "0.4.3",
+   "torch": "2.7.1+cu126"
+  },
+  "card_snippet": {
+   "source": "step card of the Slurm jobs",
+   "job 26172333": {
+    "gpu": "Tesla P100-PCIE-16GB",
+    "chunk_shape": [
+     8,
+     25,
+     26
+    ],
+    "largest_difference": 0.0151
+   },
+   "job 26172269": {
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "chunk_shape": [
+     8,
+     25,
+     26
+    ],
+    "largest_difference": 0.1885
+   }
+  },
+  "heldout_tool_on_16gb_gpu": {
+   "source": "Slurm job 26172127, before the last change of the tool",
+   "gpu": "Tesla P100-PCIE-16GB",
+   "task": "Dispense",
+   "test_seconds": 1271.6,
+   "all_inside_interval": true,
+   "largest_relative_difference": 0.0012
+  },
+  "gpu_that_the_pinned_pytorch_cannot_use": {
+   "source": "Slurm job 26172128",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell",
+   "error": "CUDA error: no kernel image is available for execution on the device",
+   "torch": "2.7.1+cu126"
+  },
+  "negative_control": {
+   "source": "Slurm job 26172479, step control",
+   "gpu": "Tesla P100-PCIE-16GB",
+   "samples_of": "Dispense",
+   "weights_of": "Erase",
+   "test_passed": false,
+   "mean_difference": 0.632,
+   "share_over_0.25": 0.615
+  }
+ }
+}

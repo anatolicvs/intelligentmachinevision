@@ -1,0 +1,178 @@
+{
+  "run": "26172242",
+  "upstream_commit": "1e862a8984bf28474c324c1b49db99b2da7ece80",
+  "flash_chord_tests": {
+    "exit_code": 0,
+    "wall_seconds": 633,
+    "job_id": "26172242",
+    "gpu": "NVIDIA A100-PCIE-40GB, 40960 MiB, 595.91.07",
+    "total": 706,
+    "passed": 651,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 55,
+    "seconds": 612.5,
+    "skip_reasons": {
+      "optional local reference sequences are not installed": 55
+    },
+    "failed_names": []
+  },
+  "oracle_gpu": {
+    "exit_code": 0,
+    "job_id": "26172242",
+    "gpu": "NVIDIA A100-PCIE-40GB, 40960 MiB, 595.91.07",
+    "device": "cuda:0",
+    "fingerprint": {
+      "values_compared": 399360,
+      "max_abs_difference": 2.738806483826295e-07,
+      "mean_abs_difference": 2.340292064526825e-08,
+      "upstream_max": 1.258120059967041,
+      "frames_with_contact_upstream": [
+        318,
+        298
+      ],
+      "frames_with_contact_lesson": [
+        318,
+        298
+      ],
+      "active_flags_equal": true
+    },
+    "reward_terms": {
+      "cws": {
+        "pairs": 3730,
+        "max_abs_difference": 8.547096606026372e-07,
+        "upstream_min": 0.0,
+        "upstream_max": 1.0,
+        "upstream_mean": 0.6800295891494917
+      },
+      "missed": {
+        "pairs": 3730,
+        "max_abs_difference": 2.833663437229461e-08,
+        "upstream_min": 0.0,
+        "upstream_max": 1.0,
+        "upstream_mean": 0.04673285312499931
+      },
+      "unintended": {
+        "pairs": 3730,
+        "max_abs_difference": 5.364418029785156e-07,
+        "upstream_min": 0.0,
+        "upstream_max": 1.5475914478302002,
+        "upstream_mean": 0.056582604816068596
+      },
+      "force_closure": {
+        "pairs": 3730,
+        "max_abs_difference": 0.0,
+        "upstream_min": 0.0,
+        "upstream_max": 1.0,
+        "upstream_mean": 0.7600583319369973
+      }
+    }
+  },
+  "flash_sac_short_training": {
+    "exit_code": 0,
+    "requested_steps": 20000768,
+    "worlds": 1024,
+    "wall_seconds": 2206,
+    "job_id": "26172242",
+    "gpu": "NVIDIA A100-PCIE-40GB, 40960 MiB, 595.91.07",
+    "last_progress": {
+      "steps": 20000768,
+      "of": 20000768,
+      "percent": 100.0,
+      "env_steps_per_second": 9993,
+      "elapsed": "00:33:22"
+    },
+    "env_steps_per_second_median": 10032,
+    "jax_compile_seconds": 29.4,
+    "completed_steps": 20000768,
+    "last_lines": [
+      "training progress: 19,601,408/20,000,768 environment steps (98.0%); 9,993 env steps/s; elapsed 00:32:41; ETA 00:00:40",
+      "training progress: 19,801,088/20,000,768 environment steps (99.0%); 9,993 env steps/s; elapsed 00:33:02; ETA 00:00:20",
+      "training progress: 20,000,768/20,000,768 environment steps (100.0%); 9,993 env steps/s; elapsed 00:33:22; ETA 00:00:00",
+      "completed 20000768 environment steps; checkpoints: $RUN/sharpa_short"
+    ],
+    "output_files": [
+      "policy_10000384.safetensors",
+      "policy_20000768.safetensors",
+      "state_10000384.safetensors",
+      "state_20000768.safetensors"
+    ]
+  },
+  "evaluation": {
+    "exit_code": 0,
+    "checkpoint": "policy_20000768.safetensors",
+    "job_id": "26172509",
+    "wall_seconds": 184,
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 595.91.07",
+    "report": {
+      "checkpoint": "$RUN/sharpa_short/policy_20000768.safetensors",
+      "checkpoint_sha256": "d099f3c77e5c51e59430c4c372616d5e8f7a032b1ca167a262e73f201c17bb09",
+      "environment_steps": 20000768,
+      "metrics": {
+        "add_auc": 0.7027520728387427,
+        "add_auc_per_body": [
+          0.7027520728387427
+        ],
+        "add_std_m": 0.07835265598798469,
+        "add_std_per_body_m": [
+          0.07835265598798469
+        ],
+        "chord_sr": 0.4228515625,
+        "gated_causes": [
+          "wrist",
+          "object"
+        ],
+        "maniptrans_sr": 0.4833984375,
+        "mean_add_m": 0.04272253471719048,
+        "mean_per_point_error_cm": 4.190730491310933,
+        "mppe_cm": 4.190730491310934,
+        "object_body_names": [
+          "tissue_box_simple"
+        ],
+        "object_orientation_error_deg": 5.989422772617587,
+        "object_orientation_error_per_body_rad": [
+          0.10453514767610457
+        ],
+        "object_orientation_error_rad": 0.10453514767610457,
+        "object_orientation_error_std_deg": 8.857385359417052,
+        "object_orientation_error_std_rad": 0.15459053763976888,
+        "object_position_error_m": 0.041610779266185796,
+        "object_position_error_per_body_m": [
+          0.041610779266185796
+        ],
+        "object_position_error_std_m": 0.050128151650578906,
+        "position_mean_centered": false,
+        "relative_position_error_cm": 0.0,
+        "spider_position_error_centered_m": 0.03426111443233376,
+        "spider_sr_uncentered": 0.9638671875,
+        "step_count": 518,
+        "termination_cause_fraction": {
+          "object": 0.53515625,
+          "wrist": 0.5166015625
+        },
+        "world_count": 1024
+      },
+      "motion_end_frame": -1,
+      "motion_start_frame": 0,
+      "non_finite_worlds": [],
+      "object_orientation_threshold_rad": 0.5,
+      "object_position_threshold_m": 0.1,
+      "parquet": "./third_party/video_to_data/robotic_grounding/source/robotic_grounding/robotic_grounding/assets/human_motion_data/ego_recon/processed/sequence_id=tissue_box_simple/robot_name=sharpa_wave/77ed746eca2449aeb395e51151f26d3c-0.parquet",
+      "reference_tracking": {
+        "failure_cause_fraction": {
+          "object": 0.53515625,
+          "wrist": 0.5166015625
+        },
+        "reference_end_fraction": 1.0,
+        "success_rate": 0.4228515625
+      },
+      "reset_mode": "explicit",
+      "settling_steps": 0,
+      "sim_control_fps": 20.0,
+      "sim_physics_fps": 100.0,
+      "start_frame": 0,
+      "step_count": 518,
+      "world_count": 1024
+    }
+  }
+}

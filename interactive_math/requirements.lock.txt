@@ -1,0 +1,11 @@
+# Direct dependencies of interactive_math/ (checked on 2026-11-29 on our cluster, Python 3.12).
+# install_env.sh installs them; uv resolves the rest.
+marimo==0.26.0
+wigglystuff==0.6.2
+anywidget==0.11.0
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.2.0
+playwright==1.65.2
+uv==0.13.10

@@ -1,0 +1,45 @@
+{
+ "urdf": {
+  "links": 30,
+  "joints": 29,
+  "moving_joints": 10,
+  "mass_kg": 3.80971
+ },
+ "mujoco": {
+  "bodies": 18,
+  "joints": 11,
+  "actuators": 10,
+  "geoms": 19,
+  "mass_kg": 3.80971,
+  "timestep_s": 0.001667
+ },
+ "frame_error_max_m": {
+  "end_effector_link": 0.0,
+  "link5": 0.0,
+  "base_scan": 0.0,
+  "camera_color_optical_frame": 0.0,
+  "imu_link": 0.0
+ },
+ "joint_limit_error_max": 0.0,
+ "wheel": {
+  "radius_m": 0.06,
+  "base_m": 0.29425,
+  "max_wheel_speed": 8.063,
+  "max_speed_m_s": 0.48378,
+  "max_turn_rate": 3.288224
+ },
+ "arm": {
+  "shoulder_x": -0.024,
+  "shoulder_z": 0.2065,
+  "l1": 0.124,
+  "l2": 0.1045,
+  "l3": 0.1625,
+  "upstream_typed": {
+   "shoulder_x": -0.024,
+   "shoulder_z": 0.2065,
+   "l1": 0.124,
+   "l2": 0.1045,
+   "l3": 0.1625
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "model": "ours: 1 kg point mass, wall spring 50,000 N/m with critical damping, semi-implicit Euler, 0.5 ms steps, 4 s",
+ "height_error_mm": [
+  -10.0,
+  -5.0,
+  0.0,
+  5.0,
+  10.0
+ ],
+ "note": "height error above 0: the reference is above the wall. The demonstration puts it on the wall (0 mm).",
+ "controllers": {
+  "stiff, no displacement": "The controller of the baselines: k_max on each axis, target = reference",
+  "learned stiffness, no displacement": "Table 2, 'Comp w/o virtual'",
+  "fixed stiffness, learned displacement": "Table 3, 'Fixed K'",
+  "learned stiffness and displacement": "CompVLA labels"
+ },
+ "steady_force_newton": {
+  "demonstrated 5 N": {
+   "label_k_low_newton_per_m": 414.29,
+   "label_d_mm": 12.07,
+   "stiff, no displacement": [
+    4.95,
+    2.48,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "learned stiffness, no displacement": [
+    4.11,
+    2.05,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fixed stiffness, learned displacement": [
+    10.93,
+    8.45,
+    5.97,
+    3.5,
+    1.02
+   ],
+   "learned stiffness and displacement": [
+    9.07,
+    7.01,
+    4.96,
+    2.9,
+    0.85
+   ]
+  },
+  "demonstrated 15 N": {
+   "label_k_low_newton_per_m": 200.0,
+   "label_d_mm": 75.0,
+   "stiff, no displacement": [
+    4.95,
+    2.48,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "learned stiffness, no displacement": [
+    1.99,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fixed stiffness, learned displacement": [
+    42.08,
+    39.6,
+    37.13,
+    34.65,
+    32.18
+   ],
+   "learned stiffness and displacement": [
+    16.93,
+    15.94,
+    14.94,
+    13.94,
+    12.95
+   ]
+  }
+ },
+ "sliding_15_newton_friction_0.5": {
+  "soft along the normal only (CompVLA labels)": {
+   "normal_force_newton": 14.94,
+   "lag_mm": 14.91
+  },
+  "soft on each axis (200 N/m)": {
+   "normal_force_newton": 14.94,
+   "lag_mm": 37.32
+  }
+ }
+}

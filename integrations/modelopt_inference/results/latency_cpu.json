@@ -1,0 +1,332 @@
+{
+ "generated_by": "integrations/modelopt_inference/measure.py",
+ "host": "node-cf22",
+ "slurm_job": "26171641",
+ "hardware": {
+  "cpu": "AMD EPYC 9555 64-Core Processor",
+  "cpus_for_this_process": 128,
+  "device": "cpu"
+ },
+ "versions": {
+  "python": "3.12.16",
+  "torch": "2.15.0+cu132",
+  "nvidia-modelopt": "0.48.0",
+  "onnx": "1.21.0",
+  "onnxruntime": "1.30.0",
+  "numpy": "2.5.5",
+  "tensorrt": "11.5.0.63"
+ },
+ "platform": "Linux-5.14.0-687.66.1.el9_8.x86_64-x86_64-with-glibc2.34",
+ "protocol": {
+  "call": "policy.predict(numpy array) -> numpy array, with the copies to and from the device",
+  "batches": [
+   1,
+   1024
+  ],
+  "calls_at_batch_1": 5000,
+  "cpu_threads": 1,
+  "observations": "held-out observations recorded in simulation"
+ },
+ "models": {
+  "rp1_flat": {
+   "title": "RP1 humanoid, 24 joints, flat-floor walking (PPO, state MLP)",
+   "heldout_observations": 10000,
+   "action_std_heldout": 0.6278983354568481,
+   "files_differ_from_manifest": [],
+   "manifest_sha256": "a5038e87744414e5690b00e07b3f1c75a8c546b836a8de0abfdee80f7c57339a",
+   "engines": {},
+   "rows": {
+    "pytorch_fp32": {
+     "label": "PyTorch, FP32 checkpoint (baseline)",
+     "file": "model_9000.pt",
+     "device": "cpu",
+     "bytes": 8171381,
+     "load_and_first_call_s": 0.008,
+     "error_vs_baseline": {
+      "rmse": 0.0,
+      "mean_abs": 0.0,
+      "max_abs": 0.0,
+      "rmse_relative_to_action_std": 0.0
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.046304,
+       "p95_ms": 0.0472655,
+       "p99_ms": 0.05162109,
+       "mean_ms": 0.0464200036,
+       "min_ms": 0.044972,
+       "throughput_obs_per_s": 21542.436933374127
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 11.241098000000001,
+       "p95_ms": 11.285746999999999,
+       "p99_ms": 11.529978029999999,
+       "mean_ms": 11.249817148,
+       "min_ms": 11.207087,
+       "throughput_obs_per_s": 91023.7016769688
+      }
+     ]
+    },
+    "pytorch_fake_int8": {
+     "label": "PyTorch, ModelOpt restore (simulated INT8)",
+     "file": "policy.modelopt.pth",
+     "device": "cpu",
+     "bytes": 1190071,
+     "load_and_first_call_s": 3.504,
+     "error_vs_baseline": {
+      "rmse": 0.015413605251770459,
+      "mean_abs": 0.011021404213962766,
+      "max_abs": 0.14900219440460205,
+      "rmse_relative_to_action_std": 0.024547880005714205
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.5063135000000001,
+       "p95_ms": 0.512062,
+       "p99_ms": 0.5145152999999999,
+       "mean_ms": 0.5067414213999999,
+       "min_ms": 0.497161,
+       "throughput_obs_per_s": 1973.3930517012996
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 12.539072,
+       "p95_ms": 12.570434,
+       "p99_ms": 12.62541436,
+       "mean_ms": 12.549773433999999,
+       "min_ms": 12.479681,
+       "throughput_obs_per_s": 81595.09853984827
+      }
+     ]
+    },
+    "onnxruntime_fp32": {
+     "label": "ONNX Runtime, FP32",
+     "file": "policy_fp32.onnx",
+     "device": "cpu",
+     "bytes": 1172752,
+     "load_and_first_call_s": 0.004,
+     "error_vs_baseline": {
+      "rmse": 2.1597832196372847e-07,
+      "mean_abs": 1.5859187042224222e-07,
+      "max_abs": 2.1457672119140625e-06,
+      "rmse_relative_to_action_std": 3.4396948960348723e-07
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.016282,
+       "p95_ms": 0.016893,
+       "p99_ms": 0.020167110000000002,
+       "mean_ms": 0.0163146298,
+       "min_ms": 0.015291,
+       "throughput_obs_per_s": 61294.67920871854
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 3.5310435,
+       "p95_ms": 3.5361165,
+       "p99_ms": 3.5390294200000003,
+       "mean_ms": 3.531147916,
+       "min_ms": 3.523178,
+       "throughput_obs_per_s": 289990.6841512215
+      }
+     ]
+    },
+    "onnxruntime_int8": {
+     "label": "ONNX Runtime, INT8 Q/DQ",
+     "file": "policy_int8.onnx",
+     "device": "cpu",
+     "bytes": 310729,
+     "load_and_first_call_s": 0.002,
+     "error_vs_baseline": {
+      "rmse": 0.015413643175251172,
+      "mean_abs": 0.011021447855257915,
+      "max_abs": 0.1490020751953125,
+      "rmse_relative_to_action_std": 0.024547940403073468
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.047215,
+       "p95_ms": 0.047866,
+       "p99_ms": 0.052061100000000006,
+       "mean_ms": 0.0473822586,
+       "min_ms": 0.046464,
+       "throughput_obs_per_s": 21104.945807712087
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 3.7587355000000002,
+       "p95_ms": 3.7658725,
+       "p99_ms": 3.77787396,
+       "mean_ms": 3.7600486020000004,
+       "min_ms": 3.748356,
+       "throughput_obs_per_s": 272336.9052876939
+      }
+     ]
+    }
+   }
+  },
+  "so101_vision": {
+   "title": "SO-101 arm, pick a cube from a 16 x 16 camera image (PPO, CNN and MLP)",
+   "heldout_observations": 4000,
+   "action_std_heldout": 4.367169380187988,
+   "files_differ_from_manifest": [],
+   "manifest_sha256": "532f110343278880010acf36e3a167e50a709b8ecfe2d9ae37c628d7e4467c20",
+   "engines": {},
+   "rows": {
+    "pytorch_fp32": {
+     "label": "PyTorch, FP32 checkpoint (baseline)",
+     "file": "model_2999.pt",
+     "device": "cpu",
+     "bytes": 5095989,
+     "load_and_first_call_s": 0.008,
+     "error_vs_baseline": {
+      "rmse": 0.0,
+      "mean_abs": 0.0,
+      "max_abs": 0.0,
+      "rmse_relative_to_action_std": 0.0
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.109621,
+       "p95_ms": 0.114747,
+       "p99_ms": 0.11632009000000001,
+       "mean_ms": 0.11007643539999999,
+       "min_ms": 0.106195,
+       "throughput_obs_per_s": 9084.59650211384
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 19.6368375,
+       "p95_ms": 19.7939377,
+       "p99_ms": 19.84100621,
+       "mean_ms": 19.636931298000004,
+       "min_ms": 19.411458,
+       "throughput_obs_per_s": 52146.640656847085
+      }
+     ]
+    },
+    "pytorch_fake_int8": {
+     "label": "PyTorch, ModelOpt restore (simulated INT8)",
+     "file": "policy.modelopt.pth",
+     "device": "cpu",
+     "bytes": 1003295,
+     "load_and_first_call_s": 0.014,
+     "error_vs_baseline": {
+      "rmse": 0.14820837689998237,
+      "mean_abs": 0.11347478199835556,
+      "max_abs": 1.082652598619461,
+      "rmse_relative_to_action_std": 0.033936236536031145
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.711725,
+       "p95_ms": 0.71861645,
+       "p99_ms": 0.7213284,
+       "mean_ms": 0.7117233352,
+       "min_ms": 0.697325,
+       "throughput_obs_per_s": 1405.0403443902705
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 22.566086,
+       "p95_ms": 22.76578005,
+       "p99_ms": 22.8727559,
+       "mean_ms": 22.565219352,
+       "min_ms": 22.275073,
+       "throughput_obs_per_s": 45379.57216486091
+      }
+     ]
+    },
+    "onnxruntime_fp32": {
+     "label": "ONNX Runtime, FP32",
+     "file": "policy_fp32.onnx",
+     "device": "cpu",
+     "bytes": 985304,
+     "load_and_first_call_s": 0.003,
+     "error_vs_baseline": {
+      "rmse": 1.1285156835259316e-06,
+      "mean_abs": 7.245023734867573e-07,
+      "max_abs": 1.52587890625e-05,
+      "rmse_relative_to_action_std": 2.5840357995824885e-07
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.020599,
+       "p95_ms": 0.021048050000000002,
+       "p99_ms": 0.025314310000000007,
+       "mean_ms": 0.020655984800000003,
+       "min_ms": 0.019817,
+       "throughput_obs_per_s": 48412.1192808004
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 6.979729,
+       "p95_ms": 6.99159005,
+       "p99_ms": 6.9959494200000005,
+       "mean_ms": 6.980517072,
+       "min_ms": 6.959586,
+       "throughput_obs_per_s": 146694.00410285252
+      }
+     ]
+    },
+    "onnxruntime_int8": {
+     "label": "ONNX Runtime, INT8 Q/DQ",
+     "file": "policy_int8.onnx",
+     "device": "cpu",
+     "bytes": 267033,
+     "load_and_first_call_s": 0.003,
+     "error_vs_baseline": {
+      "rmse": 0.14821442414177208,
+      "mean_abs": 0.11348782795011841,
+      "max_abs": 1.0826529562473297,
+      "rmse_relative_to_action_std": 0.033937621212336615
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.050219,
+       "p95_ms": 0.052496500000000015,
+       "p99_ms": 0.0553261,
+       "mean_ms": 0.0504370958,
+       "min_ms": 0.049088,
+       "throughput_obs_per_s": 19826.676856362534
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 9.714386000000001,
+       "p95_ms": 9.7456975,
+       "p99_ms": 9.76614583,
+       "mean_ms": 9.717264752,
+       "min_ms": 9.683799,
+       "throughput_obs_per_s": 105379.448449137
+      }
+     ]
+    }
+   }
+  }
+ }
+}

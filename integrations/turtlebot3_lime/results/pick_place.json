@@ -1,0 +1,152 @@
+{
+ "ik": {
+  "targets": 216,
+  "reached": 120,
+  "position_error_max_m": 0.0,
+  "down_axis_error_max": 0.0,
+  "reach_m": {
+   "0.03": [
+    0.115,
+    0.2
+   ],
+   "0.1": [
+    0.105,
+    0.195
+   ],
+   "0.13": [
+    0.085,
+    0.18
+   ],
+   "0.15": [
+    0.065,
+    0.165
+   ]
+  },
+  "simulated_arm_error_max_m": 0.000753
+ },
+ "mission": {
+  "ok": true,
+  "first_look": {
+   "banana": [
+    0.786734,
+    -0.111875
+   ],
+   "bowl": [
+    0.955681,
+    0.414375
+   ],
+   "banana_pixels": 1496
+  },
+  "second_look": {
+   "banana": [
+    0.770101,
+    -0.148759
+   ],
+   "yaw_deg": 5.305171,
+   "error_m": 0.041485,
+   "pixels": 5021
+  },
+  "grasp": {
+   "banana_in_robot_frame": [
+    0.167703,
+    -0.00029
+   ],
+   "fingers": [
+    -0.003054,
+    -0.003054
+   ],
+   "banana_height": 0.368464
+  },
+  "bowl_look": {
+   "bowl": [
+    0.999824,
+    0.379642
+   ],
+   "radius": 0.105627,
+   "error_m": 0.020359
+  },
+  "place": {
+   "banana": [
+    1.033113,
+    0.355761,
+    0.035818
+   ],
+   "distance_to_bowl_center": 0.055258,
+   "bowl_radius": 0.12
+  },
+  "park": {
+   "reached": true,
+   "pose": [
+    2.797765,
+    -1.701464
+   ],
+   "distance_to_goal": 0.098562
+  },
+  "time_s": 85.016667,
+  "max_tilt_deg": 3.073783,
+  "steps": [
+   {
+    "step": "first look",
+    "t": 1.0,
+    "banana": [
+     0.787,
+     -0.112
+    ],
+    "bowl": [
+     0.956,
+     0.414
+    ]
+   },
+   {
+    "step": "second look",
+    "t": 17.0,
+    "banana": [
+     0.77,
+     -0.149
+    ],
+    "yaw_deg": 5.3,
+    "error_mm": 41.5
+   },
+   {
+    "step": "lifted",
+    "t": 33.25,
+    "banana_height": 0.368,
+    "fingers": [
+     -0.0031,
+     -0.0031
+    ]
+   },
+   {
+    "step": "bowl seen",
+    "t": 43.8,
+    "bowl": [
+     1.0,
+     0.38
+    ],
+    "radius": 0.106,
+    "error_mm": 20.4
+   },
+   {
+    "step": "released",
+    "t": 58.87,
+    "distance_to_bowl_center": 0.055
+   },
+   {
+    "step": "parked",
+    "t": 85.02,
+    "reached": true,
+    "distance": 0.099
+   }
+  ],
+  "wall_time_s": 2.426709,
+  "max_tilt_time_s": 30.8,
+  "end": {
+   "banana_to_bowl_center_m": 0.051804,
+   "moved_m": {
+    "mug": 0.002142,
+    "bottle": 0.002142
+   },
+   "upstream_check": "banana within 0.07 m of the bowl center, park within 0.3 m, other objects moved less than 0.01 m (isaac/13_all_together.py:121-128)"
+  }
+ }
+}

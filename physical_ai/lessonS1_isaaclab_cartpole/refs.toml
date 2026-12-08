@@ -1,0 +1,82 @@
+# The NVIDIA pages that this lesson cites. Each fact occurs on its page and has 8 words or fewer.
+# Check: pixi run --frozen -e pora python physical_ai/lessonS1_isaaclab_cartpole/run.py --cite
+
+[[ref]]
+path = "LAB"
+page = "isaac-lab-basics/07-cartpole-training"
+section = "Choose a Starting Environment Count"
+facts = ["64 environments collect 1,024 transitions", "4,096 collect 65,536"]
+used_in = "Overview, Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/07-cartpole-training.html"
+
+[[ref]]
+path = "LAB"
+page = "isaac-lab-basics/07-cartpole-training"
+section = "Train a Policy"
+facts = ["51,200", "9,830,400"]
+used_in = "Overview, Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/07-cartpole-training.html"
+
+[[ref]]
+path = "LAB"
+page = "isaac-lab-basics/07-cartpole-training"
+section = "Inspect the Terminal Metrics"
+facts = ["Mean reward: 4.94", "Mean episode length: 300.00", "Training time: 12.67 seconds", "Mean action std: 0.08", "Episode_Reward/pole_pos: -0.0074", "Episode_Reward/cart_vel: -0.0032", "Episode_Reward/pole_vel: -0.0014"]
+used_in = "Ex 3, The second check"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/07-cartpole-training.html"
+
+[[ref]]
+path = "LAB"
+page = "isaac-lab-basics/07-cartpole-training"
+section = "Check Your Understanding"
+facts = ["Additional complete-episode evaluations and seeds help assess consistency"]
+used_in = "The second check"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/07-cartpole-training.html"
+
+[[ref]]
+path = "LAB"
+page = "isaac-lab-basics/06-isaac-lab-cartpole"
+section = "Testing With the Zero Agent"
+facts = ["a five-second timeout", "cart position outside ±3 m"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/06-isaac-lab-cartpole.html"
+
+[[ref]]
+path = "LAB"
+page = "isaac-lab-basics/06-isaac-lab-cartpole"
+section = "Testing With the Random Agent"
+facts = ["the control decimation is two"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/06-isaac-lab-cartpole.html"
+
+[[ref]]
+path = "LAB"
+page = "isaac-lab-basics/06-isaac-lab-cartpole"
+section = "Key Takeaways"
+facts = ["A fallen pole does not end this task"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/06-isaac-lab-cartpole.html"
+
+[[ref]]
+path = "LAB"
+page = "isaac-lab-basics/05-manager-based-workflows"
+section = "How Managers Handle Terms"
+facts = ["multiplies the result by the control-step duration", "wraps it to the interval from -pi"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/05-manager-based-workflows.html"
+
+[[ref]]
+path = "LAB"
+page = "isaac-lab-basics/05-manager-based-workflows"
+section = "Check Your Understanding"
+facts = ["give a control interval of 1/60 second"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/05-manager-based-workflows.html"
+
+[[ref]]
+path = "NEW"
+page = "isaac-lab-newton/scene-and-simulation"
+section = "Part 3: Setting Up the Simulation"
+facts = ["three-layer physics configuration", "implicitfast"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/isaac-lab-newton/scene-and-simulation.html"

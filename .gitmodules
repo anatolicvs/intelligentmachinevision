@@ -1,0 +1,238 @@
+[submodule "third_party/awesome-robotics-projects"]
+	path = third_party/awesome-robotics-projects
+	url = https://github.com/mjyc/awesome-robotics-projects.git
+	branch = master
+[submodule "third_party/examples-monorepo"]
+	path = third_party/examples-monorepo
+	url = https://github.com/rerun-io/examples-monorepo.git
+	branch = main
+[submodule "third_party/GLASS"]
+	path = third_party/GLASS
+	url = https://github.com/A2R-Lab/GLASS.git
+	branch = main
+[submodule "third_party/isaaclab-microduck"]
+	path = third_party/isaaclab-microduck
+	url = https://github.com/kabilankb/isaaclab-microduck.git
+	branch = main
+[submodule "third_party/lerobot-rerun-train-viz"]
+	path = third_party/lerobot-rerun-train-viz
+	url = https://github.com/rerun-io/lerobot.git
+	branch = alexander/train_viz
+[submodule "third_party/mjlab-agility"]
+	path = third_party/mjlab-agility
+	url = https://github.com/nguyenvchuong/mjlab-agility.git
+	branch = main
+[submodule "third_party/ml-halo"]
+	path = third_party/ml-halo
+	url = https://github.com/apple-aiml-research/ml-halo.git
+	branch = main
+[submodule "third_party/MPCGPU"]
+	path = third_party/MPCGPU
+	url = https://github.com/A2R-Lab/MPCGPU.git
+	branch = main
+[submodule "third_party/mujoco_menagerie"]
+	path = third_party/mujoco_menagerie
+	url = https://github.com/google-deepmind/mujoco_menagerie.git
+	branch = main
+[submodule "third_party/mujoco_playground"]
+	path = third_party/mujoco_playground
+	url = https://github.com/google-deepmind/mujoco_playground.git
+	branch = main
+[submodule "third_party/physical-ai-studio"]
+	path = third_party/physical-ai-studio
+	url = https://github.com/open-edge-platform/physical-ai-studio.git
+	branch = main
+[submodule "third_party/pora-exercises"]
+	path = third_party/pora-exercises
+	url = https://github.com/StanfordASL/pora-exercises.git
+	branch = main
+[submodule "third_party/RoboDojo"]
+	path = third_party/RoboDojo
+	url = https://github.com/RoboDojo-Benchmark/RoboDojo.git
+	branch = main
+[submodule "third_party/RoboLab"]
+	path = third_party/RoboLab
+	url = https://github.com/NVlabs/RoboLab.git
+	branch = main
+[submodule "third_party/robotics"]
+	path = third_party/robotics
+	url = https://github.com/gtbook/robotics.git
+	branch = main
+[submodule "third_party/ros2srrc"]
+	path = third_party/ros2srrc
+	url = https://github.com/IFRA-Cranfield/ros2srrc.git
+	branch = jazzy
+[submodule "third_party/ros_k8s"]
+	path = third_party/ros_k8s
+	url = https://github.com/fujitatomoya/ros_k8s.git
+	branch = main
+[submodule "third_party/survey-physics-embedded-robot-learning"]
+	path = third_party/survey-physics-embedded-robot-learning
+	url = https://github.com/TUM-AVS/survey-physics-embedded-robot-learning.git
+	branch = main
+[submodule "third_party/TinySDP"]
+	path = third_party/TinySDP
+	url = https://github.com/A2R-Lab/TinySDP.git
+	branch = main
+[submodule "third_party/trossen-oss"]
+	path = third_party/trossen-oss
+	url = https://github.com/rerun-io/trossen-oss.git
+	branch = main
+[submodule "third_party/VLSplat"]
+	path = third_party/VLSplat
+	url = https://github.com/yuntaeJ/VLSplat.git
+	branch = main
+[submodule "third_party/xmimic"]
+	path = third_party/xmimic
+	url = https://github.com/nico-bohlinger/xmimic.git
+	branch = main
+[submodule "third_party/xsoma"]
+	path = third_party/xsoma
+	url = https://github.com/nico-bohlinger/xsoma.git
+	branch = main
+[submodule "third_party/splat_analyzer"]
+	path = third_party/splat_analyzer
+	url = https://github.com/nigelhartman/splat_analyzer.git
+	branch = main
+[submodule "third_party/VABAR"]
+	path = third_party/VABAR
+	url = https://github.com/BerkeleyAutomation/VABAR
+	branch = main
+[submodule "third_party/ros2_ros2"]
+	path = third_party/ros2_ros2
+	url = https://github.com/ros2/ros2.git
+	branch = rolling
+[submodule "third_party/ros2_examples"]
+	path = third_party/ros2_examples
+	url = https://github.com/ros2/examples.git
+	branch = rolling
+[submodule "third_party/plain_slam_ros2"]
+	path = third_party/plain_slam_ros2
+	url = https://github.com/NaokiAkai/plain_slam_ros2.git
+[submodule "third_party/cosmos-framework"]
+	path = third_party/cosmos-framework
+	url = https://github.com/NVIDIA/cosmos-framework.git
+[submodule "third_party/mujoco_warp"]
+	path = third_party/mujoco_warp
+	url = https://github.com/google-deepmind/mujoco_warp.git
+	branch = main
+[submodule "third_party/newton"]
+	path = third_party/newton
+	url = https://github.com/newton-physics/newton.git
+	branch = main
+[submodule "third_party/nvblox"]
+	path = third_party/nvblox
+	url = https://github.com/nvidia-isaac/nvblox.git
+	branch = public
+[submodule "third_party/isaac_ros_nvblox"]
+	path = third_party/isaac_ros_nvblox
+	url = https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_nvblox.git
+	branch = main
+[submodule "third_party/microduck-simulator"]
+	path = third_party/microduck-simulator
+	url = https://huggingface.co/spaces/pollen-robotics/microduck-simulator
+[submodule "third_party/exploy"]
+	path = third_party/exploy
+	url = https://github.com/rai-opensource/exploy.git
+[submodule "third_party/Awesome-RL-VLA"]
+	path = third_party/Awesome-RL-VLA
+	url = https://github.com/Denghaoyuan123/Awesome-RL-VLA.git
+[submodule "third_party/SmallRobotArm"]
+	path = third_party/SmallRobotArm
+	url = https://github.com/SkyentificGit/SmallRobotArm.git
+[submodule "third_party/turtlebot3-lime-isaac-sim"]
+	path = third_party/turtlebot3-lime-isaac-sim
+	url = https://github.com/an-robotics/turtlebot3-lime-isaac-sim.git
+	branch = main
+[submodule "third_party/urdf2vla"]
+	path = third_party/urdf2vla
+	url = https://github.com/momoiorg-repository/urdf2vla.git
+	branch = main
+[submodule "third_party/vipe"]
+	path = third_party/vipe
+	url = https://github.com/nv-tlabs/vipe.git
+	branch = main
+[submodule "third_party/SpatialClaw"]
+	path = third_party/SpatialClaw
+	url = https://github.com/NVlabs/SpatialClaw.git
+	branch = main
+[submodule "third_party/reBot-DevArm"]
+	path = third_party/reBot-DevArm
+	url = https://github.com/Seeed-Projects/reBot-DevArm.git
+	branch = main
+[submodule "third_party/click3r"]
+	path = third_party/click3r
+	url = https://github.com/UVA-Computer-Vision-Lab/click3r.git
+	branch = main
+[submodule "third_party/click3r-website"]
+	path = third_party/click3r-website
+	url = https://github.com/UVA-Computer-Vision-Lab/click3r.git
+	branch = gh-pages
+[submodule "third_party/bispectrum"]
+	path = third_party/bispectrum
+	url = https://github.com/geometric-intelligence/bispectrum.git
+	branch = main
+[submodule "third_party/nemotron-vla"]
+	path = third_party/nemotron-vla
+	url = https://github.com/keivalya/nemotron-vla.git
+	branch = main
+[submodule "third_party/ergodic-control-sandbox"]
+	path = third_party/ergodic-control-sandbox
+	url = https://github.com/MurpheyLab/ergodic-control-sandbox.git
+[submodule "third_party/open_x_embodiment"]
+	path = third_party/open_x_embodiment
+	url = https://github.com/google-deepmind/open_x_embodiment.git
+[submodule "third_party/openpi"]
+	path = third_party/openpi
+	url = https://github.com/Physical-Intelligence/openpi.git
+[submodule "third_party/rerun"]
+	path = third_party/rerun
+	url = https://github.com/rerun-io/rerun.git
+[submodule "third_party/robotics_transformer"]
+	path = third_party/robotics_transformer
+	url = https://github.com/google-research/robotics_transformer.git
+[submodule "third_party/RP1"]
+	path = third_party/RP1
+	url = https://github.com/Roboparty/RP1.git
+[submodule "third_party/rp1_description"]
+	path = third_party/rp1_description
+	url = https://github.com/Roboparty/RP1_description.git
+[submodule "third_party/wigglystuff"]
+	path = third_party/wigglystuff
+	url = https://github.com/koaning/wigglystuff.git
+[submodule "third_party/CompVLA"]
+	path = third_party/CompVLA
+	url = https://github.com/compvla/CompVLA.git
+[submodule "third_party/mpc_python"]
+	path = third_party/mpc_python
+	url = https://github.com/mcarfagno/mpc_python
+[submodule "third_party/real2worlds2real"]
+	path = third_party/real2worlds2real
+	url = https://github.com/real2worlds2real/real2worlds2real.git
+[submodule "third_party/python_simple_mppi"]
+	path = third_party/python_simple_mppi
+	url = https://github.com/MizuhoAOKI/python_simple_mppi
+[submodule "third_party/rua"]
+	path = third_party/rua
+	url = https://github.com/Hebbian-Robotics/rua.git
+[submodule "third_party/sketchvlm"]
+	path = third_party/sketchvlm
+	url = https://github.com/Brandon-Collins7/sketchvlm.git
+[submodule "third_party/genz-lio"]
+	path = third_party/genz-lio
+	url = https://github.com/cocel-postech/genz-lio.git
+[submodule "third_party/ai4animationpy"]
+	path = third_party/ai4animationpy
+	url = https://github.com/facebookresearch/ai4animationpy.git
+[submodule "third_party/video_to_data"]
+	path = third_party/video_to_data
+	url = https://github.com/nvidia-isaac/video_to_data.git
+[submodule "third_party/dimos"]
+	path = third_party/dimos
+	url = https://github.com/dimensionalOS/dimos.git
+[submodule "third_party/lingbot-vla"]
+	path = third_party/lingbot-vla
+	url = https://github.com/Robbyant/lingbot-vla.git
+[submodule "third_party/asimov-1"]
+	path = third_party/asimov-1
+	url = https://github.com/menloresearch/asimov-1.git

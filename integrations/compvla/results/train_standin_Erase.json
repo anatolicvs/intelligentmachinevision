@@ -1,0 +1,32 @@
+{
+ "run": "standin",
+ "task": "Erase",
+ "jobs": [
+  "26041025"
+ ],
+ "last_step": 200,
+ "log_lines": 20,
+ "log_freq": 10,
+ "loss_first_10_lines": 0.7076,
+ "loss_last_10_lines": 0.3835,
+ "lowest_logged_loss": 0.36,
+ "learning_rate_last": 2.5e-06,
+ "seconds_per_step_wall": 3.3834,
+ "update_seconds_mean": 3.3474,
+ "data_seconds_mean": 0.0177,
+ "train_hours_logged": 0.18,
+ "gpu": {
+  "gpu_count_of_the_task": [
+   1
+  ],
+  "memory_peak_mib_one_gpu": 43059,
+  "load_mean_percent": 77.8
+ },
+ "checkpoints": [
+  "000100",
+  "000200"
+ ],
+ "checkpoint_model_gigabytes": 8.17,
+ "checkpoint_training_state_gigabytes": 13.82,
+ "run_folder_gigabytes": 30.17
+}

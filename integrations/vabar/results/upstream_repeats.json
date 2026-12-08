@@ -1,0 +1,609 @@
+{
+ "source": "episode records of slurms/vabar_routine.sh, upstream code unchanged",
+ "jobs": [
+  "26172006",
+  "26172071",
+  "26172195",
+  "26172240"
+ ],
+ "instances_in_two_or_more_runs": 30,
+ "same_verdict_in_each_run": 28,
+ "same_step_count_in_each_run": 13,
+ "largest_step_spread": 42,
+ "errors": [
+  [
+   "26172071",
+   "tool_hanging/wrenches_level1#17",
+   "RuntimeError: wrench_1 left-arm IK failed at correct_pre_hook: position 1206 mm, rotation 145.6 deg"
+  ],
+  [
+   "26172240",
+   "tool_hanging/wrenches_level1#13",
+   "RuntimeError: wrench_1 left-arm IK failed at correct_pre_hook: position 134 mm, rotation 37.7 deg"
+  ],
+  [
+   "26172240",
+   "tool_hanging/wrenches_level1#17",
+   "RuntimeError: wrench_1 left-arm IK failed at correct_pre_hook: position 668 mm, rotation 115.0 deg"
+  ],
+  [
+   "26172240",
+   "tool_hanging/wrenches_level1#21",
+   "RuntimeError: wrench_1 left-arm IK failed at correct_pre_hook: position 130 mm, rotation 23.9 deg"
+  ]
+ ],
+ "instances": {
+  "tool_hanging/pliers_level1#11": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 924,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 924,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/pliers_level1#15": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 930,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 924,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/pliers_level1#19": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 923,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 924,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/pliers_level1#23": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 924,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 924,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/pliers_level1#27": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 924,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 923,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/pliers_level1#3": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 924,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 924,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/pliers_level1#7": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 924,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 929,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/scissors_level1#10": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 773,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 773,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/scissors_level1#14": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 773,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 774,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/scissors_level1#18": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 775,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 774,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/scissors_level1#2": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 772,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 774,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/scissors_level1#22": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 774,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 773,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/scissors_level1#26": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 774,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 773,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/scissors_level1#30": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 774,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 773,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/scissors_level1#6": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 773,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 773,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/screwdrivers_level1#12": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   }
+  ],
+  "tool_hanging/screwdrivers_level1#16": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   }
+  ],
+  "tool_hanging/screwdrivers_level1#20": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   }
+  ],
+  "tool_hanging/screwdrivers_level1#24": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   }
+  ],
+  "tool_hanging/screwdrivers_level1#28": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   }
+  ],
+  "tool_hanging/screwdrivers_level1#4": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   }
+  ],
+  "tool_hanging/screwdrivers_level1#8": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": false,
+    "steps": 1095,
+    "close_kind": "policy_request",
+    "error": ""
+   }
+  ],
+  "tool_hanging/wrenches_level1#1": [
+   {
+    "job": "26172006",
+    "kind": "recorded",
+    "success": true,
+    "steps": 1057,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172071",
+    "kind": "recorded",
+    "success": true,
+    "steps": 1043,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 1015,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172195",
+    "kind": "routine",
+    "success": true,
+    "steps": 1051,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 1043,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/wrenches_level1#13": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 989,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": false,
+    "steps": 0,
+    "close_kind": "error",
+    "error": "RuntimeError: wrench_1 left-arm IK failed at correct_pre_hook: position 134 mm, rotation 37.7 deg"
+   }
+  ],
+  "tool_hanging/wrenches_level1#17": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": false,
+    "steps": 0,
+    "close_kind": "error",
+    "error": "RuntimeError: wrench_1 left-arm IK failed at correct_pre_hook: position 1206 mm, rotation 145.6 deg"
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": false,
+    "steps": 0,
+    "close_kind": "error",
+    "error": "RuntimeError: wrench_1 left-arm IK failed at correct_pre_hook: position 668 mm, rotation 115.0 deg"
+   }
+  ],
+  "tool_hanging/wrenches_level1#21": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 998,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": false,
+    "steps": 0,
+    "close_kind": "error",
+    "error": "RuntimeError: wrench_1 left-arm IK failed at correct_pre_hook: position 130 mm, rotation 23.9 deg"
+   }
+  ],
+  "tool_hanging/wrenches_level1#25": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 1042,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 1053,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/wrenches_level1#29": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 1012,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 1014,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/wrenches_level1#5": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 1000,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172195",
+    "kind": "routine",
+    "success": true,
+    "steps": 998,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 994,
+    "close_kind": "success",
+    "error": ""
+   }
+  ],
+  "tool_hanging/wrenches_level1#9": [
+   {
+    "job": "26172071",
+    "kind": "routine",
+    "success": true,
+    "steps": 1000,
+    "close_kind": "success",
+    "error": ""
+   },
+   {
+    "job": "26172240",
+    "kind": "routine",
+    "success": true,
+    "steps": 995,
+    "close_kind": "success",
+    "error": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,116 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 12` checks each entry against the private copy (third_party/_web/physical_ai/).
+# \u002D in a page name is a TOML escape of "-". The copy check reads a long page name as a run of words;
+# the escape splits the run. The value stays the same.
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "developing-robots-with-sil-in-isaac-sim/02-software-in-the-loop-sil"
+section = "Looking Ahead: SIL vs. HIL"
+facts = ["Software-in-the-Loop (SIL)", "Hardware-in-the-Loop (HIL)"]
+used_in = "Overview"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/developing-robots-with-sil-in-isaac-sim/02-software-in-the-loop-sil.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "developing-robots-with-sil-in-isaac-sim/03-using-omnigraph-to-drive-a-robot-in-isaac-sim"
+section = "Configure the Differential Controller Node"
+facts = ["Max Linear Speed", "2.0", "Max Angular Speed", "3.0", "0.413", "0.14"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/developing-robots-with-sil-in-isaac-sim/03-using-omnigraph-to-drive-a-robot-in-isaac-sim.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "developing-robots-with-sil-in-isaac-sim/03-using-omnigraph-to-drive-a-robot-in-isaac-sim"
+section = "Key Points About the Graph"
+facts = ["/cmd_vel", "On Playback Tick"]
+used_in = "Ex 1, Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/developing-robots-with-sil-in-isaac-sim/03-using-omnigraph-to-drive-a-robot-in-isaac-sim.html"
+
+[[ref]]
+path = "going-further-with-robotics"
+page = "digital-twin-robotics/06-create-simulation-environment-and-clock-publisher"
+section = "Add and Configure Physics Scene"
+facts = ["Time Steps Per Second", "200"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/digital-twin-robotics/06-create-simulation-environment-and-clock-publisher.html"
+
+[[ref]]
+path = "going-further-with-robotics"
+page = "digital-twin-robotics/06-create-simulation-environment-and-clock-publisher"
+section = "Create ROS clock"
+facts = ["On Physics Step", "Reset on Stop", "ROS2 Publish Clock"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/digital-twin-robotics/06-create-simulation-environment-and-clock-publisher.html"
+
+[[ref]]
+path = "going-further-with-robotics"
+page = "digital-twin-robotics/07-run-locomotion-policy-with-teleoperation"
+section = "Set up the Controller"
+facts = ["before starting the simulation", "the robot will fall over"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/digital-twin-robotics/07-run-locomotion-policy-with-teleoperation.html"
+
+[[ref]]
+path = "going-further-with-robotics"
+page = "scalable-multi-robot-scene-workflows-using-ros\u002Dsimulation-interfaces-standard-in-isaac-sim/06-simulation-interfaces"
+section = "Overview"
+facts = ["/step_simulation", "/simulate_steps", "Paused"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/scalable-multi-robot-scene-workflows-using-ros-simulation-interfaces-standard-in-isaac-sim/06-simulation-interfaces.html"
+
+[[ref]]
+path = "going-further-with-robotics"
+page = "scalable-multi-robot-scene-workflows-using-ros\u002Dsimulation-interfaces-standard-in-isaac-sim/07-simulation-interfaces-test"
+section = "Navigation waypoint"
+facts = ["asyncio.sleep(0.05)", "~20 Hz with linear.x = 0.2", "cmd_vel.linear.x = 0.4", "two full trials"]
+used_in = "Ex 2, Teach back"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/scalable-multi-robot-scene-workflows-using-ros-simulation-interfaces-standard-in-isaac-sim/07-simulation-interfaces-test.html"
+
+[[ref]]
+path = "going-further-with-robotics"
+page = "scalable-multi-robot-scene-workflows-using-ros\u002Dsimulation-interfaces-standard-in-isaac-sim/03-setting-up-additional-ros-features"
+section = "Create Auto Name Space attribute"
+facts = ["carter1", "isaac:namespace"]
+used_in = "Extension A"
+url = "https://docs.nvidia.com/learning/physical-ai/going-further-with-robotics/latest/scalable-multi-robot-scene-workflows-using-ros-simulation-interfaces-standard-in-isaac-sim/03-setting-up-additional-ros-features.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/04-accessing-data"
+section = "Running and Visualizing in RViz"
+facts = ["Fixed Frame", "scan_lidar", "sim_lidar"]
+used_in = "Source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/04-accessing-data.html"
+
+[[ref]]
+path = "getting-started-with-isaac-ros"
+page = "accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/03-grasp-authoring"
+section = "Launching Isaac Sim and Loading the Scene"
+facts = ["0-101 or 215-232", "ROS_DOMAIN_ID"]
+used_in = "Transport facts"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-ros/latest/accelerating-ros-2-with-nvidia-gpu-powered-libraries-and-ai-models/03-grasp-authoring.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "leveraging-ros-2-and-hil-in-isaac-sim/03-setting-up-the-jetson-environment"
+section = "What You’ll Need"
+facts = ["Wi-Fi will not suffice"]
+used_in = "Transport facts"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/leveraging-ros-2-and-hil-in-isaac-sim/03-setting-up-the-jetson-environment.html"
+
+[[ref]]
+path = "getting-started-with-isaac-ros"
+page = "an-introduction-to-ai-based-robot-development-with-isaac-ros/05-what-is-nitros"
+section = "How NITROS Works"
+facts = ["sending handles between nodes"]
+used_in = "Not run here"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-ros/latest/an-introduction-to-ai-based-robot-development-with-isaac-ros/05-what-is-nitros.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-1-rtx-viewport/establish-the-cube-link"
+section = "1. Inspect — Define the Object and Transform Contract"
+facts = ["idempotence", "requestId"]
+used_in = "Extension B"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-1-rtx-viewport/establish-the-cube-link.html"

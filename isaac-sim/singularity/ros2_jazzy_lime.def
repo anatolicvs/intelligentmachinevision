@@ -1,0 +1,83 @@
+Bootstrap: docker
+From: osrf/ros:jazzy-desktop
+
+%labels
+    Author intelligentmachinevision
+    Description ROS 2 Jazzy + Nav2 + MoveIt 2 + slam_toolbox + YOLO + py_trees + Foxglove + noVNC (Singularity port of turtlebot3-lime-isaac-sim/docker/ros_jazzy)
+
+%help
+    Singularity replacement for third_party/turtlebot3-lime-isaac-sim/docker/ros_jazzy/Dockerfile.
+    Adds ros-jazzy-foxglove-bridge and Xvfb + x11vnc + noVNC for remote RViz2 viewing from macOS.
+
+    Build:
+        bash isaac-sim/singularity/build_containers.sh ros
+    Run:
+        isaac-sim/singularity/run_ros.sh ros2 topic list
+
+%post
+    set -eux
+    export DEBIAN_FRONTEND=noninteractive
+
+    apt-get update && apt-get install -y --no-install-recommends \
+        # Navigation & SLAM
+        ros-jazzy-navigation2 \
+        ros-jazzy-nav2-bringup \
+        ros-jazzy-slam-toolbox \
+        ros-jazzy-pointcloud-to-laserscan \
+        # Manipulation (MoveIt 2 + ros2_control)
+        ros-jazzy-moveit \
+        ros-jazzy-ros2-control \
+        ros-jazzy-ros2-controllers \
+        ros-jazzy-gripper-controllers \
+        ros-jazzy-joint-state-topic-hardware-interface \
+        # Robot description
+        ros-jazzy-xacro \
+        ros-jazzy-robot-state-publisher \
+        ros-jazzy-joint-state-publisher \
+        ros-jazzy-realsense2-description \
+        # Vision & Behavior Trees
+        ros-jazzy-vision-msgs \
+        ros-jazzy-vision-msgs-rviz-plugins \
+        ros-jazzy-cv-bridge \
+        ros-jazzy-rqt-image-view \
+        ros-jazzy-py-trees \
+        ros-jazzy-py-trees-ros \
+        # Remote viewing on macOS (Foxglove + headless noVNC RViz2)
+        ros-jazzy-foxglove-bridge \
+        xvfb x11vnc fluxbox novnc websockify \
+        # Tools & FastDDS
+        ros-jazzy-teleop-twist-keyboard \
+        ros-jazzy-topic-tools \
+        ros-jazzy-rmw-fastrtps-cpp \
+        python3-pip \
+        python3-colcon-common-extensions \
+        python3-rosdep \
+        git ffmpeg imagemagick \
+        && rm -rf /var/lib/apt/lists/*
+
+    # Ultralytics YOLO with CPU PyTorch (numpy<2 keeps apt cv_bridge ABI compatible)
+    pip3 install --no-cache-dir --break-system-packages \
+        --index-url https://download.pytorch.org/whl/cpu torch torchvision
+    pip3 install --no-cache-dir --break-system-packages \
+        "numpy<2" "ultralytics>=8.3"
+    pip3 uninstall -y --break-system-packages opencv-python || true
+    pip3 install --no-cache-dir --break-system-packages "opencv-python-headless<4.12" "numpy<2"
+
+    mkdir -p /lime /workspace /ros_overlay
+
+%environment
+    export LANG=C.UTF-8
+    export LC_ALL=C.UTF-8
+    export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    export FASTRTPS_DEFAULT_PROFILES_FILE=/lime/config/fastdds.xml
+    export FASTDDS_DEFAULT_PROFILES_FILE=/lime/config/fastdds.xml
+
+%runscript
+    set -e
+    . /opt/ros/jazzy/setup.sh
+    if [ -f /ros_overlay/install/setup.sh ]; then
+        . /ros_overlay/install/setup.sh
+    elif [ -f /lime/ros2_ws/install/setup.sh ]; then
+        . /lime/ros2_ws/install/setup.sh
+    fi
+    exec "$@"

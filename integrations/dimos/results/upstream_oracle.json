@@ -1,0 +1,179 @@
+{
+ "dimos": "0.0.16",
+ "initialize": {
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+   "protocolVersion": "2025-11-25",
+   "capabilities": {
+    "tools": {},
+    "logging": {}
+   },
+   "serverInfo": {
+    "name": "dimensional",
+    "version": "1.0.0"
+   }
+  }
+ },
+ "all_tool_names": [
+  "agent_send",
+  "home",
+  "joint_report",
+  "list_modules",
+  "look",
+  "pick",
+  "place",
+  "server_status",
+  "start_sweep",
+  "stop_sweep"
+ ],
+ "tools": [
+  {
+   "name": "home",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "description": "Move the arm to its home pose. A held box stays in the jaw.",
+   "_meta": {
+    "dimos/uses": [
+     "movement"
+    ],
+    "dimos/lifecycle": "instant"
+   }
+  },
+  {
+   "name": "look",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "description": "Report where the box is, whether the jaw holds it and whether a sweep runs."
+  },
+  {
+   "name": "pick",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "description": "Grasp the box where it lies on the table and lift it.",
+   "_meta": {
+    "dimos/uses": [
+     "movement"
+    ],
+    "dimos/lifecycle": "instant"
+   }
+  },
+  {
+   "name": "place",
+   "inputSchema": {
+    "properties": {
+     "azimuth_deg": {
+      "title": "Azimuth Deg",
+      "type": "number"
+     }
+    },
+    "required": [
+     "azimuth_deg"
+    ],
+    "type": "object"
+   },
+   "description": "Carry the held box to the azimuth in degrees (-100 to 100), put it down and open the jaw.",
+   "_meta": {
+    "dimos/uses": [
+     "movement"
+    ],
+    "dimos/lifecycle": "instant"
+   }
+  },
+  {
+   "name": "start_sweep",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "description": "Start a slow sweep of the pan joint that runs until stop_sweep.",
+   "_meta": {
+    "dimos/uses": [
+     "movement"
+    ],
+    "dimos/lifecycle": "background"
+   }
+  },
+  {
+   "name": "stop_sweep",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "description": "Stop the sweep of the pan joint."
+  }
+ ],
+ "unknown_tool": {
+  "jsonrpc": "2.0",
+  "id": 9,
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "Tool not found: fly"
+    }
+   ],
+   "isError": true
+  }
+ },
+ "unknown_method": {
+  "jsonrpc": "2.0",
+  "id": 10,
+  "error": {
+   "code": -32601,
+   "message": "Unknown: resources/list"
+  }
+ },
+ "lock_sequence": [
+  {
+   "tool": "start_sweep",
+   "arguments": {},
+   "refused": false,
+   "text": null
+  },
+  {
+   "tool": "pick",
+   "arguments": {},
+   "refused": true,
+   "text": "Cannot start 'pick': capability 'movement' is held by 'start_sweep'. Call the appropriate stop tool first, then retry."
+  },
+  {
+   "tool": "home",
+   "arguments": {},
+   "refused": true,
+   "text": "Cannot start 'home': capability 'movement' is held by 'start_sweep'. Call the appropriate stop tool first, then retry."
+  },
+  {
+   "tool": "start_sweep",
+   "arguments": {},
+   "refused": false,
+   "text": null
+  },
+  {
+   "tool": "stop_sweep",
+   "arguments": {},
+   "refused": false,
+   "text": null
+  },
+  {
+   "tool": "place",
+   "arguments": {
+    "azimuth_deg": 10.0
+   },
+   "refused": false,
+   "text": null
+  },
+  {
+   "tool": "stop_sweep",
+   "arguments": {},
+   "refused": false,
+   "text": null
+  }
+ ]
+}

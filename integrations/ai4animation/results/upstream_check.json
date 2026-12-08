@@ -1,0 +1,321 @@
+{
+ "upstream_commit": "0feae690aebd0a4cb47a084577a50a937dd7edd1",
+ "python": "3.12.16",
+ "numpy": "1.26.4",
+ "torch": "2.15.0+cpu",
+ "motions": {
+  "Cranberry": {
+   "files": 5,
+   "seconds": 410.4228602844749,
+   "joints": 29,
+   "framerate": 120.00062561629751,
+   "keys": [
+    "bone_names",
+    "framerate",
+    "name",
+    "parent_indices",
+    "parent_names",
+    "positions",
+    "quaternions"
+   ],
+   "megabytes": 36.485502
+  },
+  "Geno": {
+   "files": 5,
+   "seconds": 1155.0397670000002,
+   "joints": 23,
+   "framerate": 59.998800023999515,
+   "keys": [
+    "bone_names",
+    "framerate",
+    "name",
+    "parent_indices",
+    "parent_names",
+    "positions",
+    "quaternions"
+   ],
+   "megabytes": 40.586951
+  },
+  "Quadruped": {
+   "files": 5,
+   "seconds": 139.0836115,
+   "joints": 27,
+   "framerate": 59.999880000240005,
+   "keys": [
+    "bone_names",
+    "framerate",
+    "name",
+    "parent_indices",
+    "parent_names",
+    "positions",
+    "quaternions"
+   ],
+   "megabytes": 5.024874
+  }
+ },
+ "networks": {
+  "Locomotion/Quadruped/Network.pt": {
+   "megabytes": 60.224077,
+   "class": "ai4animation.AI.Models.CxM.MotionModel",
+   "parameters": 15045924,
+   "input_dim": 339,
+   "parts": {
+    "Prior": "MotionPrior",
+    "Sampler": "MotionSampler"
+   },
+   "codebook_channels": 256,
+   "codebook_classes": 4,
+   "sampler_parts": {
+    "FeatureStatistics": "RunningStatistics",
+    "Estimator": "Model",
+    "Denoiser": "LinearBlock",
+    "Codebook": "CodebookLayer"
+   },
+   "prior_parts": {
+    "FeatureStatistics": "RunningStatistics",
+    "Encoder": "SpaceTimeBlock",
+    "Decoder": "FiLMLinearBlock",
+    "Codebook": "CodebookLayer",
+    "TimeStatistics": "RunningStatistics"
+   },
+   "layer_widths": [
+    1,
+    327,
+    1024
+   ],
+   "forward_ms_cpu": 3.8901185849681497,
+   "sampled_outputs_differ": true,
+   "output_shape": [
+    1,
+    16,
+    327
+   ],
+   "output_values": 5232,
+   "output_finite": true
+  },
+  "Locomotion/Quadruped/Postprocessor.pt": {
+   "megabytes": 1.656644,
+   "class": "ai4animation.AI.Models.CategoricalEncoderDecoder.Model",
+   "parameters": 410032,
+   "input_dim": 504,
+   "parts": {
+    "InputStatistics": "RunningStatistics",
+    "OutputStatistics": "RunningStatistics",
+    "Codebook": "CodebookLayer",
+    "Encoder": "LinearBlock",
+    "Decoder": "LinearBlock"
+   },
+   "codebook_channels": 64,
+   "codebook_classes": 4,
+   "layer_widths": [
+    64,
+    256
+   ],
+   "forward_ms_cpu": 0.2520184498280287,
+   "output_shape": [
+    1,
+    64
+   ],
+   "output_values": 64,
+   "output_finite": true
+  },
+  "Locomotion/Biped/Network.pt": {
+   "megabytes": 60.668052,
+   "class": "ai4animation.AI.Models.CxM.MotionModel",
+   "parameters": 15156780,
+   "input_dim": 441,
+   "parts": {
+    "Prior": "MotionPrior",
+    "Sampler": "MotionSampler"
+   },
+   "codebook_channels": 256,
+   "codebook_classes": 4,
+   "sampler_parts": {
+    "FeatureStatistics": "RunningStatistics",
+    "Estimator": "Model",
+    "Denoiser": "LinearBlock",
+    "Codebook": "CodebookLayer"
+   },
+   "prior_parts": {
+    "FeatureStatistics": "RunningStatistics",
+    "Encoder": "SpaceTimeBlock",
+    "Decoder": "FiLMLinearBlock",
+    "Codebook": "CodebookLayer",
+    "TimeStatistics": "RunningStatistics"
+   },
+   "layer_widths": [
+    1,
+    279,
+    1024
+   ],
+   "forward_ms_cpu": 4.255544301122427,
+   "sampled_outputs_differ": true,
+   "output_shape": [
+    1,
+    16,
+    279
+   ],
+   "output_values": 4464,
+   "output_finite": true
+  },
+  "Locomotion/Biped/PostProcessor.pt": {
+   "megabytes": 1.606578,
+   "class": "ai4animation.AI.Models.CategoricalEncoderDecoder.Model",
+   "parameters": 397648,
+   "input_dim": 456,
+   "parts": {
+    "InputStatistics": "RunningStatistics",
+    "OutputStatistics": "RunningStatistics",
+    "Codebook": "CodebookLayer",
+    "Encoder": "LinearBlock",
+    "Decoder": "LinearBlock"
+   },
+   "codebook_channels": 64,
+   "codebook_classes": 4,
+   "layer_widths": [
+    64,
+    256
+   ],
+   "forward_ms_cpu": 0.37442506290972233,
+   "output_shape": [
+    1,
+    64
+   ],
+   "output_values": 64,
+   "output_finite": true
+  },
+  "Authoring/Models/Network.pt": {
+   "megabytes": 60.668052,
+   "class": "ai4animation.AI.Models.CxM.MotionModel",
+   "parameters": 15156780,
+   "input_dim": 441,
+   "parts": {
+    "Prior": "MotionPrior",
+    "Sampler": "MotionSampler"
+   },
+   "codebook_channels": 256,
+   "codebook_classes": 4,
+   "sampler_parts": {
+    "FeatureStatistics": "RunningStatistics",
+    "Estimator": "Model",
+    "Denoiser": "LinearBlock",
+    "Codebook": "CodebookLayer"
+   },
+   "prior_parts": {
+    "FeatureStatistics": "RunningStatistics",
+    "Encoder": "SpaceTimeBlock",
+    "Decoder": "FiLMLinearBlock",
+    "Codebook": "CodebookLayer",
+    "TimeStatistics": "RunningStatistics"
+   },
+   "layer_widths": [
+    1,
+    279,
+    1024
+   ],
+   "forward_ms_cpu": 4.34139131102711,
+   "sampled_outputs_differ": true,
+   "output_shape": [
+    1,
+    16,
+    279
+   ],
+   "output_values": 4464,
+   "output_finite": true
+  },
+  "Authoring/Models/PostProcessor.pt": {
+   "megabytes": 1.606578,
+   "class": "ai4animation.AI.Models.CategoricalEncoderDecoder.Model",
+   "parameters": 397648,
+   "input_dim": 456,
+   "parts": {
+    "InputStatistics": "RunningStatistics",
+    "OutputStatistics": "RunningStatistics",
+    "Codebook": "CodebookLayer",
+    "Encoder": "LinearBlock",
+    "Decoder": "LinearBlock"
+   },
+   "codebook_channels": 64,
+   "codebook_classes": 4,
+   "layer_widths": [
+    64,
+    256
+   ],
+   "forward_ms_cpu": 0.3779011080041528,
+   "output_shape": [
+    1,
+    64
+   ],
+   "output_values": 64,
+   "output_finite": true
+  }
+ },
+ "toy": {
+  "steps": 3000,
+  "MultiLayerPerceptron.Model": {
+   "error_to_nearest_answer": 0.9754942028975897,
+   "size_ratio": 0.026973408451872793,
+   "share_plus": 0.615234375
+  },
+  "CodebookMatching.DenseModel, 8 x 8": {
+   "error_to_nearest_answer": 0.4162918739729178,
+   "size_ratio": 0.5847696290643725,
+   "share_plus": 0.431640625
+  },
+  "CodebookMatching.DenseModel, 1 x 64": {
+   "error_to_nearest_answer": 0.3331131899431524,
+   "size_ratio": 0.667463474337186,
+   "share_plus": 0.8984375
+  },
+  "CodebookMatching.DenseModel, 32 x 2": {
+   "error_to_nearest_answer": 0.37771352141361336,
+   "size_ratio": 0.6229056783652507,
+   "share_plus": 0.6015625
+  }
+ },
+ "pae": {
+  "steps": 1500,
+  "error_over_variance": 0.06479024887084961,
+  "channels": [
+   {
+    "amplitude": 0.6260789632797241,
+    "frequency_hz": 1.4647703170776367,
+    "harmonic": 1,
+    "frequency_error_hz": 1.4325485896787264,
+    "frequency_jitter_hz": 0.024218525737524033,
+    "phase_error_cycles": 0.11691274018982156
+   },
+   {
+    "amplitude": 0.5837446451187134,
+    "frequency_hz": 1.4503813982009888,
+    "harmonic": 1,
+    "frequency_error_hz": 1.4475962733170213,
+    "frequency_jitter_hz": 0.02251785434782505,
+    "phase_error_cycles": 0.13135898850012473
+   }
+  ]
+ },
+ "controller": {
+  "start_error_dog": "ValueError: Actor: selected bones ['HeadSite'] absent from scene entities (full namespace has 26 entities).",
+  "device": "the network files hold CUDA tensors; mapped to the CPU in this process",
+  "file_name": "the program asks for PostProcessor.pt, the release holds Postprocessor.pt",
+  "character": "wolf",
+  "seconds": 8.0,
+  "frames": 240,
+  "stick": 0.5,
+  "wall_seconds": 3.313352396711707,
+  "frames_per_wall_second": 72.434190893243,
+  "target_speed_mps": 1.0,
+  "root_speed_mps": 1.1017535351426615,
+  "distance_m": 8.7310226152487,
+  "foot_skate_mps": 0.34028819642312286,
+  "contact_bones": [
+   "LeftHandSite",
+   "RightHandSite",
+   "LeftFootSite",
+   "RightFootSite"
+  ],
+  "guidance": "Walk",
+  "time_is": 7.999999999999981
+ }
+}

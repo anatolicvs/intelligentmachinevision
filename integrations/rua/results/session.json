@@ -1,0 +1,584 @@
+{
+ "meta": {
+  "host": "node-2076",
+  "upstream_commit": "3aca310b13071b718f7368f0d44dd48371b04a82",
+  "upstream_client": "hebbian-rua 0.1.11",
+  "python": "3.11.18",
+  "control_period_s": 0.02,
+  "physics_timestep_s": 0.005,
+  "model": "third_party/mujoco_menagerie/robotstudio_so101/scene.xml"
+ },
+ "mode_before_enable": "disabled",
+ "rest_joints_rad": [
+  0.021,
+  -1.6671,
+  1.557,
+  1.284,
+  -1.5538
+ ],
+ "enable_exit_code": 0,
+ "mode_after_enable": "holding",
+ "kinematics": {
+  "rows": [
+   {
+    "joints_degrees": [
+     0,
+     -57,
+     57,
+     29,
+     0
+    ],
+    "exit_code": 0,
+    "server_tool_mm": [
+     260.36,
+     -0.01,
+     122.31
+    ],
+    "mujoco_tool_mm": [
+     270.01,
+     -0.98,
+     139.69
+    ],
+    "distance_mm": 19.89964782204273,
+    "offset_in_tool_frame_mm": [
+     0.0,
+     0.001,
+     -19.9
+    ]
+   },
+   {
+    "joints_degrees": [
+     20,
+     -40,
+     40,
+     10,
+     0
+    ],
+    "exit_code": 0,
+    "server_tool_mm": [
+     292.39,
+     -92.3,
+     190.37
+    ],
+    "mujoco_tool_mm": [
+     295.32,
+     -94.39,
+     209.94
+    ],
+    "distance_mm": 19.89969981880983,
+    "offset_in_tool_frame_mm": [
+     0.0,
+     0.002,
+     -19.9
+    ]
+   },
+   {
+    "joints_degrees": [
+     -30,
+     -20,
+     60,
+     -20,
+     40
+    ],
+    "exit_code": 0,
+    "server_tool_mm": [
+     277.25,
+     131.73,
+     88.78
+    ],
+    "mujoco_tool_mm": [
+     275.94,
+     144.86,
+     103.67
+    ],
+    "distance_mm": 19.89806987028649,
+    "offset_in_tool_frame_mm": [
+     -0.0,
+     0.001,
+     -19.898
+    ]
+   },
+   {
+    "joints_degrees": [
+     45,
+     10,
+     20,
+     30,
+     -60
+    ],
+    "exit_code": 0,
+    "server_tool_mm": [
+     236.74,
+     -188.36,
+     19.64
+    ],
+    "mujoco_tool_mm": [
+     229.8,
+     -206.45,
+     24.18
+    ],
+    "distance_mm": 19.90173039399216,
+    "offset_in_tool_frame_mm": [
+     0.0,
+     0.001,
+     -19.902
+    ]
+   },
+   {
+    "joints_degrees": [
+     -60,
+     -80,
+     80,
+     60,
+     90
+    ],
+    "exit_code": 0,
+    "server_tool_mm": [
+     117.86,
+     120.73,
+     36.12
+    ],
+    "mujoco_tool_mm": [
+     101.06,
+     131.37,
+     36.63
+    ],
+    "distance_mm": 19.8987768560911,
+    "offset_in_tool_frame_mm": [
+     0.0,
+     -0.001,
+     -19.899
+    ]
+   },
+   {
+    "joints_degrees": [
+     10,
+     30,
+     -30,
+     40,
+     10
+    ],
+    "exit_code": 0,
+    "server_tool_mm": [
+     395.8,
+     -64.35,
+     96.58
+    ],
+    "mujoco_tool_mm": [
+     408.75,
+     -64.1,
+     111.69
+    ],
+    "distance_mm": 19.898964068558616,
+    "offset_in_tool_frame_mm": [
+     0.0,
+     0.002,
+     -19.899
+    ]
+   }
+  ],
+  "mean_offset_mm": [
+   0.0,
+   0.001,
+   -19.9
+  ],
+  "largest_deviation_from_mean_mm": 0.002333333333336185
+ },
+ "timing": {
+  "speed cap 30 deg/s": {
+   "exit_code": 0,
+   "outcome": "completed",
+   "detail": "Final joint error 0.0005 rad",
+   "limits": {
+    "max_joint_acceleration_degrees_per_second_squared": 286.5,
+    "max_joint_jerk_degrees_per_second_cubed": 4583.7,
+    "max_joint_speed_degrees_per_second": 30.0
+   },
+   "reference_seconds": 0.84,
+   "peak_reference_speed_rad_s": 0.5235987755983009,
+   "peak_joint_speed_rad_s": 0.5446357768910989,
+   "final_error_rad": 0.0004826696318257495
+  },
+  "arrival at 4 s": {
+   "exit_code": 0,
+   "outcome": "completed",
+   "detail": "Final joint error 0.0005 rad",
+   "limits": {
+    "max_joint_acceleration_degrees_per_second_squared": 286.5,
+    "max_joint_jerk_degrees_per_second_cubed": 4583.7,
+    "max_joint_speed_degrees_per_second": 143.2
+   },
+   "reference_seconds": 4.0,
+   "peak_reference_speed_rad_s": 0.08874433161916162,
+   "peak_joint_speed_rad_s": 0.08884939612079645,
+   "final_error_rad": 0.00046896820257158467
+  },
+  "no cap, no time": {
+   "exit_code": 0,
+   "outcome": "completed",
+   "detail": "Final joint error 0.0005 rad",
+   "limits": {
+    "max_joint_acceleration_degrees_per_second_squared": 286.5,
+    "max_joint_jerk_degrees_per_second_cubed": 4583.7,
+    "max_joint_speed_degrees_per_second": 143.2
+   },
+   "reference_seconds": 0.6,
+   "peak_reference_speed_rad_s": 1.1705942318948128,
+   "peak_joint_speed_rad_s": 1.1824279359022998,
+   "final_error_rad": 0.0004827089343538704
+  }
+ },
+ "two_stage": {
+  "compile_kind": "compiled",
+  "attempts": [
+   {
+    "steps": 1,
+    "exit_code": 1,
+    "outcome": "stopped",
+    "failure": {
+     "arm": "arm",
+     "detail": "Waypoints at zero-based indices [0] require a stop or reversal. End a step at each listed waypoint and resubmit for validation.",
+     "reason": "invalid_target",
+     "stage": "preparation",
+     "step": 0,
+     "stop_required_waypoint_indices": [
+      0
+     ]
+    },
+    "decision": "end a step at waypoints [0]"
+   },
+   {
+    "steps": 2,
+    "exit_code": 0,
+    "outcome": "completed",
+    "failure": null
+   }
+  ],
+  "note": "The shoulder pan goes 20, 5, 10 degrees: it must turn back at the waypoint."
+ },
+ "start_pose": {
+  "targets": "x 220 mm; y -60, 0, 60 mm; z -30, -10, 10, 30, 50 mm",
+  "starts": [
+   {
+    "start_joints_degrees": [
+     10,
+     -30,
+     30,
+     0,
+     0
+    ],
+    "previews": 15,
+    "accepted": 1,
+    "refused_for": {
+     "table guard": 6,
+     "self-collision": 8
+    }
+   },
+   {
+    "start_joints_degrees": [
+     0,
+     -57,
+     57,
+     29,
+     0
+    ],
+    "previews": 15,
+    "accepted": 6,
+    "refused_for": {
+     "table guard": 6,
+     "self-collision": 3
+    }
+   },
+   {
+    "start_joints_degrees": [
+     0,
+     -90,
+     80,
+     60,
+     0
+    ],
+    "previews": 15,
+    "accepted": 9,
+    "refused_for": {
+     "table guard": 6
+    }
+   }
+  ]
+ },
+ "table": {
+  "runs": [
+   {
+    "asked_mm": [
+     220,
+     -60,
+     -30
+    ],
+    "previews": 4,
+    "decisions": [
+     {
+      "asked_mm": [
+       220.0,
+       -60.0,
+       -30.0
+      ],
+      "within_tolerance": false,
+      "reason": "The arm would go 1.2 mm past the table surface guard's limit; raise the target; limited to the last collision-free sample on the joint path",
+      "decision": "raise the target"
+     },
+     {
+      "asked_mm": [
+       220.0,
+       -60.0,
+       -10.0
+      ],
+      "within_tolerance": false,
+      "reason": "The arm would go 0.9 mm past the table surface guard's limit; raise the target; limited to the last collision-free sample on the joint path",
+      "decision": "raise the target"
+     },
+     {
+      "asked_mm": [
+       220.0,
+       -60.0,
+       10.0
+      ],
+      "within_tolerance": false,
+      "reason": "Self-collision clearance could not be verified between shoulder_link and wrist_link; limited to the last collision-free sample on the joint path",
+      "decision": "tuck the arm, then ask again",
+      "tuck_exit_code": 0
+     },
+     {
+      "asked_mm": [
+       220.0,
+       -60.0,
+       10.0
+      ],
+      "within_tolerance": true,
+      "reason": null,
+      "decision": "run the job",
+      "exit_code": 0,
+      "outcome": "completed",
+      "achieved_mm": [
+       219.9,
+       -59.9,
+       9.9
+      ]
+     }
+    ],
+    "lowest_plant_tool_point_mm": 22.067560454932313
+   },
+   {
+    "asked_mm": [
+     220,
+     0,
+     -30
+    ],
+    "previews": 3,
+    "decisions": [
+     {
+      "asked_mm": [
+       220.0,
+       0.0,
+       -30.0
+      ],
+      "within_tolerance": false,
+      "reason": "The arm would go 0.8 mm past the table surface guard's limit; raise the target; limited to the last collision-free sample on the joint path",
+      "decision": "raise the target"
+     },
+     {
+      "asked_mm": [
+       220.0,
+       0.0,
+       -10.0
+      ],
+      "within_tolerance": false,
+      "reason": "The arm would go 1.1 mm past the table surface guard's limit; raise the target; limited to the last collision-free sample on the joint path",
+      "decision": "raise the target"
+     },
+     {
+      "asked_mm": [
+       220.0,
+       0.0,
+       10.0
+      ],
+      "within_tolerance": true,
+      "reason": null,
+      "decision": "run the job",
+      "exit_code": 0,
+      "outcome": "completed",
+      "achieved_mm": [
+       219.6,
+       0.0,
+       9.9
+      ]
+     }
+    ],
+    "lowest_plant_tool_point_mm": 22.058687757208013
+   },
+   {
+    "asked_mm": [
+     220,
+     60,
+     -30
+    ],
+    "previews": 3,
+    "decisions": [
+     {
+      "asked_mm": [
+       220.0,
+       60.0,
+       -30.0
+      ],
+      "within_tolerance": false,
+      "reason": "The arm would go 0.9 mm past the table surface guard's limit; raise the target; limited to the last collision-free sample on the joint path",
+      "decision": "raise the target"
+     },
+     {
+      "asked_mm": [
+       220.0,
+       60.0,
+       -10.0
+      ],
+      "within_tolerance": false,
+      "reason": "The arm would go 0.0 mm past the table surface guard's limit; raise the target; limited to the last collision-free sample on the joint path",
+      "decision": "raise the target"
+     },
+     {
+      "asked_mm": [
+       220.0,
+       60.0,
+       10.0
+      ],
+      "within_tolerance": true,
+      "reason": null,
+      "decision": "run the job",
+      "exit_code": 0,
+      "outcome": "completed",
+      "achieved_mm": [
+       219.9,
+       59.9,
+       9.9
+      ]
+     }
+    ],
+    "lowest_plant_tool_point_mm": 22.057666604170358
+   },
+   {
+    "asked_mm": [
+     520,
+     0,
+     150
+    ],
+    "previews": 2,
+    "decisions": [
+     {
+      "asked_mm": [
+       520.0,
+       0.0,
+       150.0
+      ],
+      "within_tolerance": false,
+      "reason": "Not reachable exactly: the pose is beyond the arm's reach; a move runs to this closest pose the solver found, 41.6 mm from the target",
+      "decision": "pull the target toward the base"
+     },
+     {
+      "asked_mm": [
+       468.0,
+       0.0,
+       150.0
+      ],
+      "within_tolerance": true,
+      "reason": null,
+      "decision": "run the job",
+      "exit_code": 0,
+      "outcome": "completed",
+      "achieved_mm": [
+       467.9,
+       -0.0,
+       149.5
+      ]
+     }
+    ],
+    "lowest_plant_tool_point_mm": 22.459592467651543
+   }
+  ]
+ },
+ "blind": {
+  "exit_code": 1,
+  "job": "stopped",
+  "failure": {
+   "detail": "A motion was limited before reaching the requested target; see the step result for details",
+   "stage": "execution",
+   "step": 0
+  },
+  "command_outcome": "completed",
+  "goal_status": "limited",
+  "path_limited": {
+   "reason": "The arm would go 0.2 mm past the table surface guard's limit; raise the target"
+  },
+  "achieved_mm": [
+   254.4,
+   -0.0,
+   7.3
+  ],
+  "lowest_plant_tool_point_mm": 22.27952020666845
+ },
+ "fence": {
+  "revision_in_state": 0,
+  "wrong revision": {
+   "sent": 1,
+   "exit_code": 1,
+   "job": "stopped",
+   "failure": {
+    "detail": "An interlock changed since revision 1; the arm is at revision 0. Read the state again and retry.",
+    "reason": "stale_revision",
+    "stage": "admission",
+    "step": 0
+   },
+   "target_travel_rad": 0.0
+  },
+  "right revision": {
+   "sent": 0,
+   "exit_code": 0,
+   "job": "completed",
+   "failure": null,
+   "target_travel_rad": 0.3490658503988659
+  }
+ },
+ "lease": {
+  "lease_while_first_runs": {
+   "holder": "agent",
+   "label": "hebbian-rua",
+   "on_interruption": "wait_for_approval"
+  },
+  "second_client_move": {
+   "exit_code": 4,
+   "error_kind": "lease_held_elsewhere"
+  },
+  "stop_from_second_client": {
+   "exit_code": 0,
+   "outcome": "completed"
+  },
+  "first_client_job": {
+   "exit_code": 1,
+   "job": "stopped",
+   "failure": {
+    "detail": "arm (move_to_joints): Stopped",
+    "stage": "execution",
+    "step": 0
+   },
+   "command_outcome": "stopped"
+  }
+ },
+ "power": {
+  "exit_code": 0,
+  "mode_after": "disabled",
+  "tool_height_before_mm": 209.94451008595325,
+  "tool_height_after_mm": 18.844112965528943,
+  "unpowered_steps": 127
+ },
+ "run": {
+  "plant_steps": 2520,
+  "simulated_seconds": 50.4,
+  "wall_seconds": 52.0
+ }
+}

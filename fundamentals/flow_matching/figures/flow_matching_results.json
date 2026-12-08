@@ -1,0 +1,487 @@
+{
+ "about": "Numbers of fundamentals/flow_matching/README.md. Made by experiments.py; each experiment has a fixed seed.",
+ "data": {
+  "points": 240,
+  "clusters": 8,
+  "radius": 2.6,
+  "cluster_sd": 0.18,
+  "seed": 0
+ },
+ "e1_lines_and_field": {
+  "pairs_of_trajectories": 28680,
+  "crossing_pairs_training_lines": 7222,
+  "crossing_pairs_field_trajectories": 302,
+  "same_time_crossings_until_t_0.99_training_lines": 59,
+  "same_time_crossings_until_t_0.99_field_trajectories": 0,
+  "same_time_crossings_all_steps_field_trajectories": 5,
+  "flow_map_determinant_at_t_0.8_min": 0.08652,
+  "flow_map_determinant_at_t_0.8_max": 58.45,
+  "detour_training_lines": 1.0,
+  "detour_field_mean": 1.253,
+  "detour_field_median": 1.168,
+  "detour_field_max": 3.536,
+  "probe_point": [
+   0.6,
+   0.3
+  ],
+  "probe_time": 0.3,
+  "probe_average_velocity": [
+   0.6865,
+   0.3773
+  ],
+  "probe_spread_of_line_velocities": 3.298
+ },
+ "e2_step_count": {
+  "starts": 2000,
+  "rows": [
+   {
+    "steps": 1,
+    "mean_distance_to_center": 2.576,
+    "share_within_3_sd": 0.0,
+    "share_within_1_of_origin": 1.0,
+    "share_on_a_training_point": 0.0,
+    "median_distance_to_training_point": 2.114,
+    "energy_distance": 1.898,
+    "population_mean_distance_to_center": 2.6,
+    "population_energy_distance": 1.897
+   },
+   {
+    "steps": 2,
+    "mean_distance_to_center": 0.8456,
+    "share_within_3_sd": 0.227,
+    "share_within_1_of_origin": 0.0605,
+    "share_on_a_training_point": 0.0,
+    "median_distance_to_training_point": 0.4619,
+    "energy_distance": 0.1509,
+    "population_mean_distance_to_center": 0.8554,
+    "population_energy_distance": 0.156
+   },
+   {
+    "steps": 3,
+    "mean_distance_to_center": 0.3706,
+    "share_within_3_sd": 0.735,
+    "share_within_1_of_origin": 0.0025,
+    "share_on_a_training_point": 0.0,
+    "median_distance_to_training_point": 0.07745,
+    "energy_distance": 0.01916,
+    "population_mean_distance_to_center": 0.3774,
+    "population_energy_distance": 0.02128
+   },
+   {
+    "steps": 4,
+    "mean_distance_to_center": 0.2449,
+    "share_within_3_sd": 0.8885,
+    "share_within_1_of_origin": 0.0,
+    "share_on_a_training_point": 0.0,
+    "median_distance_to_training_point": 0.05089,
+    "energy_distance": 0.01003,
+    "population_mean_distance_to_center": 0.2539,
+    "population_energy_distance": 0.01116
+   },
+   {
+    "steps": 5,
+    "mean_distance_to_center": 0.2182,
+    "share_within_3_sd": 0.9315,
+    "share_within_1_of_origin": 0.0,
+    "share_on_a_training_point": 0.0,
+    "median_distance_to_training_point": 0.0481,
+    "energy_distance": 0.007788,
+    "population_mean_distance_to_center": 0.2296,
+    "population_energy_distance": 0.008266
+   },
+   {
+    "steps": 8,
+    "mean_distance_to_center": 0.2028,
+    "share_within_3_sd": 0.9765,
+    "share_within_1_of_origin": 0.0,
+    "share_on_a_training_point": 0.0,
+    "median_distance_to_training_point": 0.04235,
+    "energy_distance": 0.005241,
+    "population_mean_distance_to_center": 0.2168,
+    "population_energy_distance": 0.004817
+   },
+   {
+    "steps": 10,
+    "mean_distance_to_center": 0.2045,
+    "share_within_3_sd": 0.982,
+    "share_within_1_of_origin": 0.0,
+    "share_on_a_training_point": 0.0005,
+    "median_distance_to_training_point": 0.03892,
+    "energy_distance": 0.004658,
+    "population_mean_distance_to_center": 0.2155,
+    "population_energy_distance": 0.00389
+   },
+   {
+    "steps": 20,
+    "mean_distance_to_center": 0.2144,
+    "share_within_3_sd": 0.984,
+    "share_within_1_of_origin": 0.0,
+    "share_on_a_training_point": 0.0185,
+    "median_distance_to_training_point": 0.02402,
+    "energy_distance": 0.003962,
+    "population_mean_distance_to_center": 0.2162,
+    "population_energy_distance": 0.00255
+   },
+   {
+    "steps": 50,
+    "mean_distance_to_center": 0.2212,
+    "share_within_3_sd": 0.988,
+    "share_within_1_of_origin": 0.0,
+    "share_on_a_training_point": 0.1585,
+    "median_distance_to_training_point": 0.002914,
+    "energy_distance": 0.003937,
+    "population_mean_distance_to_center": 0.2194,
+    "population_energy_distance": 0.002164
+   },
+   {
+    "steps": 100,
+    "mean_distance_to_center": 0.2239,
+    "share_within_3_sd": 0.9875,
+    "share_within_1_of_origin": 0.0,
+    "share_on_a_training_point": 0.581,
+    "median_distance_to_training_point": 3.249e-08,
+    "energy_distance": 0.003971,
+    "population_mean_distance_to_center": 0.221,
+    "population_energy_distance": 0.002117
+   },
+   {
+    "steps": 200,
+    "mean_distance_to_center": 0.2249,
+    "share_within_3_sd": 0.9875,
+    "share_within_1_of_origin": 0.0,
+    "share_on_a_training_point": 0.854,
+    "median_distance_to_training_point": 0.0,
+    "energy_distance": 0.004004,
+    "population_mean_distance_to_center": 0.2219,
+    "population_energy_distance": 0.002111
+   },
+   {
+    "steps": 1000,
+    "mean_distance_to_center": 0.2258,
+    "share_within_3_sd": 0.988,
+    "share_within_1_of_origin": 0.0,
+    "share_on_a_training_point": 0.9835,
+    "median_distance_to_training_point": 0.0,
+    "energy_distance": 0.004083,
+    "population_mean_distance_to_center": 0.2227,
+    "population_energy_distance": 0.002114
+   }
+  ],
+  "distinct_training_points_reached_1000_steps": 238,
+  "largest_group_of_starts_on_one_training_point": 24,
+  "one_step_max_distance_to_data_mean": 1.846e-14,
+  "data_mean": [
+   -0.02147,
+   0.01292
+  ],
+  "data_mean_distance_to_center": 0.2289,
+  "theory_mean_distance_to_center": 0.2256,
+  "reference_energy_distance": 0.003411,
+  "euler_error_population": {
+   "25": 0.02946,
+   "50": 0.01486,
+   "100": 0.007378,
+   "200": 0.003587,
+   "400": 0.001678
+  },
+  "euler_error_order": -1.032,
+  "figure_code_200_steps_median_distance_to_training_point": 0.01245
+ },
+ "e3_training": {
+  "training_steps": 6000,
+  "batch": 512,
+  "weights": 18306,
+  "seconds": 38.16,
+  "loss_first_100_steps": 6.473,
+  "loss_last_100_steps": 4.83,
+  "loss_conditional": {
+   "network": 4.841,
+   "exact_field": 4.729,
+   "zero_field": 8.936
+  },
+  "loss_marginal": {
+   "network": 0.1138,
+   "exact_field": 0.0,
+   "zero_field": 4.219
+  },
+  "loss_gap": {
+   "network": 4.728,
+   "exact_field": 4.729,
+   "zero_field": 4.718
+  },
+  "loss_gap_standard_error": {
+   "network": 0.02978,
+   "exact_field": 0.02991,
+   "zero_field": 0.02855
+  },
+  "loss_samples": 40000,
+  "samples": {
+   "network_10_steps": {
+    "mean_distance_to_center": 0.261,
+    "share_within_3_sd": 0.895,
+    "median_distance_to_training_point": 0.05773,
+    "share_on_a_training_point": 0.0,
+    "energy_distance": 0.005363
+   },
+   "network_50_steps": {
+    "mean_distance_to_center": 0.241,
+    "share_within_3_sd": 0.944,
+    "median_distance_to_training_point": 0.05701,
+    "share_on_a_training_point": 0.0,
+    "energy_distance": 0.003411
+   },
+   "exact_field_200_steps": {
+    "mean_distance_to_center": 0.2266,
+    "share_within_3_sd": 0.9785,
+    "median_distance_to_training_point": 0.0,
+    "share_on_a_training_point": 0.873,
+    "energy_distance": 0.004229
+   },
+   "population_field_50_steps": {
+    "mean_distance_to_center": 0.2225,
+    "share_within_3_sd": 0.983,
+    "median_distance_to_training_point": 0.05731,
+    "share_on_a_training_point": 0.0,
+    "energy_distance": 0.003842
+   },
+   "new_data": {
+    "mean_distance_to_center": 0.2268,
+    "share_within_3_sd": 0.989,
+    "median_distance_to_training_point": 0.05833,
+    "share_on_a_training_point": 0.0,
+    "energy_distance": 0.001277
+   }
+  }
+ },
+ "e4_targets": {
+  "error_sd_of_the_prediction": 0.05,
+  "times_of_10_steps": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ],
+  "largest_factor_end_point": 10.0,
+  "largest_factor_noise_after_first_step": 10.0,
+  "factor_noise_at_first_step": "no value: division by 0",
+  "noise_form_first_step_time": 0.02,
+  "noise_form_first_step_factor": 50.0,
+  "factor_at_t_0.5": 2.0,
+  "sampling_with_a_noisy_predictor": {
+   "velocity": {
+    "mean_shift_of_the_sample": 0.03126,
+    "mean_distance_to_center": 0.2171
+   },
+   "end_point": {
+    "mean_shift_of_the_sample": 0.09198,
+    "mean_distance_to_center": 0.2275
+   },
+   "noise": {
+    "mean_shift_of_the_sample": 0.6513,
+    "mean_distance_to_center": 0.2189
+   }
+  },
+  "clean_mean_distance_to_center": 0.2158
+ },
+ "e5_guidance": {
+  "classifier_free": [
+   {
+    "w": 0.0,
+    "share_in_wanted_clusters": 0.391,
+    "shares_of_the_three_clusters": [
+     0.3312,
+     0.3312,
+     0.3376
+    ],
+    "entropy_of_shares_bits": 1.585,
+    "mean_radius": 2.593
+   },
+   {
+    "w": 1.0,
+    "share_in_wanted_clusters": 0.988,
+    "shares_of_the_three_clusters": [
+     0.3249,
+     0.3517,
+     0.3234
+    ],
+    "entropy_of_shares_bits": 1.584,
+    "mean_radius": 2.605
+   },
+   {
+    "w": 2.0,
+    "share_in_wanted_clusters": 0.9895,
+    "shares_of_the_three_clusters": [
+     0.2183,
+     0.5609,
+     0.2208
+    ],
+    "entropy_of_shares_bits": 1.428,
+    "mean_radius": 2.705
+   },
+   {
+    "w": 4.0,
+    "share_in_wanted_clusters": 0.965,
+    "shares_of_the_three_clusters": [
+     0.09948,
+     0.799,
+     0.1016
+    ],
+    "entropy_of_shares_bits": 0.925,
+    "mean_radius": 2.842
+   }
+  ],
+  "velocity_form_minus_score_form": 5.329e-15,
+  "forbidden_disc": {
+   "center": [
+    2.6,
+    0.0
+   ],
+   "radius": 0.6
+  },
+  "constraint": [
+   {
+    "strength": 0.0,
+    "steps": 10,
+    "share_inside_forbidden_disc": 0.1285,
+    "share_within_3_sd_of_a_cluster": 0.964,
+    "largest_coordinate": 2.972
+   },
+   {
+    "strength": 0.0,
+    "steps": 50,
+    "share_inside_forbidden_disc": 0.13,
+    "share_within_3_sd_of_a_cluster": 0.9875,
+    "largest_coordinate": 3.101
+   },
+   {
+    "strength": 2.0,
+    "steps": 10,
+    "share_inside_forbidden_disc": 0.1285,
+    "share_within_3_sd_of_a_cluster": 0.96,
+    "largest_coordinate": 2.985
+   },
+   {
+    "strength": 2.0,
+    "steps": 50,
+    "share_inside_forbidden_disc": 0.1295,
+    "share_within_3_sd_of_a_cluster": 0.9835,
+    "largest_coordinate": 3.101
+   },
+   {
+    "strength": 10.0,
+    "steps": 10,
+    "share_inside_forbidden_disc": 0.0065,
+    "share_within_3_sd_of_a_cluster": 0.9205,
+    "largest_coordinate": 2.981
+   },
+   {
+    "strength": 10.0,
+    "steps": 50,
+    "share_inside_forbidden_disc": 0.0,
+    "share_within_3_sd_of_a_cluster": 0.858,
+    "largest_coordinate": 3.101
+   },
+   {
+    "strength": 50.0,
+    "steps": 10,
+    "share_inside_forbidden_disc": 0.0,
+    "share_within_3_sd_of_a_cluster": 0.941,
+    "largest_coordinate": 3.538
+   },
+   {
+    "strength": 50.0,
+    "steps": 50,
+    "share_inside_forbidden_disc": 0.0,
+    "share_within_3_sd_of_a_cluster": 0.971,
+    "largest_coordinate": 3.101
+   },
+   {
+    "strength": 200.0,
+    "steps": 10,
+    "share_inside_forbidden_disc": 0.0,
+    "share_within_3_sd_of_a_cluster": 0.884,
+    "largest_coordinate": 9.602
+   },
+   {
+    "strength": 200.0,
+    "steps": 50,
+    "share_inside_forbidden_disc": 0.0,
+    "share_within_3_sd_of_a_cluster": 0.9775,
+    "largest_coordinate": 3.208
+   }
+  ],
+  "predicted_end_point_at_t_0_max_distance_from_origin": 6.28e-16,
+  "time_when_half_of_the_colliding_samples_predict_the_collision": 0.46,
+  "share_predicting_the_collision_at_t_0.1": 0.0
+ },
+ "e6_action_chunk": {
+  "waypoints": 50,
+  "network_calls": {
+   "diffusion": 50,
+   "flow_matching": 10
+  },
+  "detour_diffusion_mean": 13.95,
+  "detour_diffusion_sd": 1.425,
+  "detour_flow_matching_mean": 1.0,
+  "final_error_diffusion": 2.22e-16,
+  "final_error_flow_matching": 5.551e-17,
+  "final_error_flow_matching_one_step": 4.441e-16,
+  "seeds": 20
+ },
+ "e7_time_density": {
+  "samples": 200000,
+  "area_under_the_density": 1.0,
+  "density_at_0": 1.502,
+  "share_below_0.5": 0.647,
+  "share_below_0.5_sampled": 0.6471,
+  "share_above_0.9": 0.0312,
+  "share_above_0.9_uniform": 0.1,
+  "mean": 0.3994,
+  "largest_sample": 0.9989
+ },
+ "e8_kv_cache": {
+  "largest_difference_block_mask": 1.776e-15,
+  "largest_difference_full_mask": 2.389,
+  "tokens": {
+   "prefix": 5,
+   "state": 1,
+   "action": 4
+  },
+  "integration_steps": 10,
+  "pairs_all_tokens_again": 1000,
+  "pairs_with_cache": 436
+ },
+ "e9_path_shape": {
+  "straight": {
+   "detour_mean": 1.323,
+   "detour_median": 1.204,
+   "velocity_at_time_0_largest": 3.585,
+   "energy_distance_by_steps": {
+    "1": 1.9,
+    "2": 0.1621,
+    "4": 0.01247,
+    "10": 0.004376,
+    "50": 0.002289
+   }
+  },
+  "variance_preserving": {
+   "detour_mean": 1.242,
+   "detour_median": 1.076,
+   "velocity_at_time_0_largest": 1.744e-16,
+   "energy_distance_by_steps": {
+    "1": 0.5338,
+    "2": 0.0261,
+    "4": 0.0094,
+    "10": 0.002632,
+    "50": 0.002131
+   }
+  }
+ },
+ "seconds_total": 112.9
+}

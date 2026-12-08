@@ -1,0 +1,505 @@
+# TEACHING: The Learning Pipeline
+
+One path from the book to a robot that moves. Each step has a text to read, code to run, and a check that proves you did it.
+
+---
+
+## 1. Overview
+
+| Question | Answer |
+|---|---|
+| What do I learn? | Robot fundamentals: dynamics, control, perception, estimation, decisions, learning. |
+| From which sources? | The book PoRA, its 40 notebooks, and the code of this repository. |
+| What is new here? | The notebooks run on the cluster with one command. A tool counts your progress. |
+| Where do I start? | Section 4, Quickstart. Then the path in section 6. |
+
+| Term | Meaning |
+|---|---|
+| PoRA | The book "Principles of Robot Autonomy", <https://porabook.com/>. |
+| chapter digest | Our summary of one chapter: `third_party/_digests/pora/NAME.md`. The digests are private notes, not in git. |
+| upstream | The submodule `third_party/pora-exercises`. Never edit it. |
+| work copy | The directory `pora_work/` in the repository root. You edit this one. |
+| example | A complete notebook. It must run without an error. |
+| exercise | A notebook with empty `YOUR CODE` blocks. You fill them. |
+| block | The code between `YOUR CODE STARTS HERE` and `YOUR CODE ENDS HERE`. |
+| lesson | Our own runnable code for one chapter, in `fundamentals/`. |
+| `$IMV_DATA` | The folder for large data and Python environments outside the repository. [`tools/env.sh`](../tools/env.sh) sets it. Default `~/imv_data`. |
+
+```mermaid
+flowchart LR
+    A[1: Read the chapter digest] --> B[2: Run the example notebook]
+    B --> C[3: Fill the exercise blocks]
+    C --> D[4: pora-status and pora-run: the tool checks]
+    D --> E[5: Compare with the lesson code in fundamentals]
+    E --> F[6: See the idea on the SO-101: SIM2REAL.md]
+    F --> A
+```
+
+## 2. Core Architecture
+
+```mermaid
+flowchart TD
+    UP[third_party/pora-exercises: upstream submodule, read only] -->|pora-init copies missing files| WORK[pora_work: your work copy, in git]
+    WORK -->|you edit| WORK
+    UP -->|block text| CMP{tools/pora_check.py: compare each block}
+    WORK -->|block text| CMP
+    CMP --> ST[pora_work/STATUS.md and status.json]
+    WORK -->|pora-run executes headless| EX[pora_work/_executed: notebooks with outputs]
+    EX --> ST
+    ENV[pixi environment pora: Python 3.11] --> CMP
+    ENV --> EX
+```
+
+| Part | Path | Role |
+|---|---|---|
+| Upstream | `third_party/pora-exercises/` | 40 notebooks, 15 chapter directories. Commit `02ee142`. |
+| Work copy | `pora_work/` | Your answers. Git tracks it. Large data files stay out of git. |
+| Tool | `tools/pora_check.py` | Makes the work copy, counts filled blocks, runs notebooks. |
+| Environment | `pixi.toml`, feature `pora` | All packages for all 40 notebooks, plus `mujoco` and `pytest`. |
+| Status | `pora_work/STATUS.md` | One row for each notebook. The tool writes it. |
+| Chapter digests | `third_party/_digests/pora/` | 22 files, not in git. Equations, failure modes, links to the SO-101. |
+| Lesson | `fundamentals/closed_loop/` | Chapter 3 as tested code. The first lesson. |
+| Second control text | `third_party/_digests/obc.md` | Murray, "Optimization-Based Control": digest, 28 cross-check tests, 13 notebooks run. |
+| Lesson | `fundamentals/landmark_slam/` | FastSLAM 1.0 against EKF-SLAM as tested code, with a simulator that has ground truth. |
+| Lesson | `fundamentals/mcl/` | Map-based Monte Carlo localization as tested code: beam model against likelihood field, four resampling schemes. |
+| Course | `mobile_robotics/` | The Freiburg SS23 course as 14 lessons: scaffolds, our solutions, tests, measured figures and the progress tool `check.py`. Step D5b. |
+| Lesson | `perception/object_map/` | An object-level map as tested code: Kalman filter, gate, Global Nearest Neighbor, track states. Rerun shows it, and a query script reads the recording back. |
+| Second book runner | `slurms/gtbook_notebooks.sh` | Runs the gtbook notebooks in a uv environment outside the repository. |
+| ROS 2 lab | `integrations/ros2/` | The software layer of the book's chapter "software". |
+| Interactive math | [`interactive_math/`](../interactive_math/README.md) | 41 marimo notebooks for the formulas of the path. You drag a number in a formula, and a plot answers. Each notebook links its lesson. Recall app and Anki deck: 245 cards. |
+
+The status of a notebook:
+
+| Status | Type | Meaning |
+|---|---|---|
+| PASS | example | The last run had no error. |
+| FAIL | example | The last run had an error. The environment has a defect. |
+| OPEN | exercise | One or more blocks are identical to upstream. |
+| FILLED | exercise | You changed all blocks. No run is on record. |
+| DONE | exercise | You changed all blocks and the last run had no error. |
+| ERROR | exercise | You changed all blocks and the last run had an error. |
+
+DONE proves that the notebook runs to its end. It does not prove a correct result.
+For that, compare your plots and numbers with the column "Done when" in section 6.
+
+## 3. Prerequisites
+
+| Item | Value |
+|---|---|
+| pixi | Install pixi (<https://pixi.sh>). |
+| Slurm | `tools/submit.sh slurms/NAME.sh` adds the options of your site file ([`tools/site.example.sh`](../tools/site.example.sh)). Plain `sbatch` works too with your own options, for example `sbatch -p gpu --gres=gpu:1 slurms/NAME.sh`. |
+| Internet | Only for the install and for the CIFAR-10 download of `ch09`. |
+| GPU | Not necessary. `ch09/exercises/cnn.ipynb` uses one when it is present. |
+| Display | Not necessary for the tool. The slider widgets need a browser. |
+
+The upstream setup needs conda and `sudo apt install swig ffmpeg xvfb`. The pixi environment replaces both.
+
+| Difference from the upstream `environment.yml` | Reason |
+|---|---|
+| `swig` and `ffmpeg` come from conda-forge. | No `sudo` on the cluster. |
+| `scikit-learn` added. | `ch08/exercises/icp.ipynb` and `ch09/exercises/cnn.ipynb` import it. Upstream does not list it. |
+| `open3d >= 0.19`, with `libc = "2.34"` declared. | `open3d` 0.18 with `numpy` 2 stops the kernel in `PointCloud.transform`. Found on 2026-11-13. |
+| `ipywidgets`, `nbclient` added. | Widgets in 4 notebooks; the headless run. |
+| `mujoco`, `pytest` added. | The lessons in `fundamentals/`. |
+| The tool starts each notebook with the kernel `python3`. | 9 notebooks name a kernel `python2` that does not exist. |
+
+## 4. Quickstart
+
+Run each command from the repository root.
+
+Install the environment once:
+
+```bash
+pixi install -e pora
+```
+
+Make the work copy. The command never overwrites a file that exists:
+
+```bash
+pixi run -e pora pora-init
+```
+
+Open JupyterLab on the work copy:
+
+```bash
+pixi run -e pora pora-lab
+```
+
+The command prints a URL with a token. Forward the port from your laptop with `ssh -L 8890:localhost:8890 NODE`. Use the name of your node for `NODE`.
+
+Count your progress. This command runs no notebook:
+
+```bash
+pixi run -e pora pora-status
+```
+
+Run the examples and the exercises that you filled:
+
+```bash
+pixi run -e pora pora-run
+```
+
+Run one chapter, with the open exercises too:
+
+```bash
+pixi run -e pora python tools/pora_check.py run --only ch03 --all
+```
+
+## 5. API/Interface
+
+| Command | Action |
+|---|---|
+| `pora_check.py init` | Copies each upstream file that is missing in `pora_work/`. |
+| `pora_check.py status` | Compares each block with upstream. Writes `STATUS.md`. |
+| `pora_check.py run` | Runs the examples and the exercises with all blocks filled. Then writes `STATUS.md`. |
+| `--only PREFIX` | Limits `run` to paths that start with `PREFIX`, for example `ch03` or `ch03/exercises/pid`. |
+| `--all` | Runs the OPEN exercises too. They stop at the first empty block. |
+| `--timeout N` | Seconds for one cell. Default 1800. |
+
+| Rule of the tool | Detail |
+|---|---|
+| Where is a block? | In the notebook, and in each local `.py` file that the notebook imports. |
+| When is a block "filled"? | When its text differs from the upstream text. White space does not count. |
+| What if you delete the markers? | The file counts as open. Keep the two marker lines. |
+| What if you change a block after a run? | The tool drops the old run record. Run again. |
+| Where are the run outputs? | `pora_work/_executed/`, same paths. Open them to see plots and errors. |
+
+Five exercises have their blocks in a `.py` file, not in the notebook:
+
+| Notebook | File with the blocks |
+|---|---|
+| `ch04/exercises/a_star.ipynb` | `a_star.py` (and the notebook) |
+| `ch04/exercises/rrt.ipynb` | `rrt.py` |
+| `ch06/exercises/camera_extrinsics.ipynb`, `camera_intrinsics.ipynb` | `camera_calibration.py` |
+| `ch18/exercises/cartpole_balance.ipynb` | `q_learning.py`, `reinforce.py` |
+
+## 6. The path
+
+Seven blocks. Do them in this order. The order follows the SO-101 pipeline, not the chapter numbers.
+"X" is an example. "E" is an exercise; the number is its block count.
+
+### Block A: How a robot moves and how to hold it on a path
+
+Why first: the trained policy only sends targets. A PD loop in each servo does the real work. You must know that loop.
+
+| Step | Notebook in `pora_work/` | Type | Read first | Done when | On the SO-101 |
+|---|---|---|---|---|---|
+| A0 | **Lesson:** [`fundamentals/mujoco_basics/README.md`](../fundamentals/mujoco_basics/README.md) (official MuJoCo tutorial, 49 code cells) | code | [MuJoCo Python docs](https://mujoco.readthedocs.io/en/latest/python.html) | `tools/submit.sh slurms/mujoco_tutorial.sh` prints `49/49 code cells ok` and `39 passed`. You explain the accelerometer spikes of stage 10. | Exercises 1-3: state size 13/12/6, the servo as a spring, implicitfast vs Euler at 50 ms. |
+| A1 | `ch01/numerical_integration.ipynb` | X | modeling-robot-dynamics | It runs. You can name two integration schemes. | Physics step 0.005 s inside a control step. |
+| A2 | `ch01/exercises/simulation.ipynb` | E 4 | same | Your integrators simulate the damped pendulum and the bicycle. | You wrote a small simulator. |
+| A3 | `ch01/exercises/nonholonomic_wheeled_robot_dynamics.ipynb` | E 2 | same | The wheeled robot follows its inputs in the plot. | Background. |
+| A4 | `ch01/exercises/double_integrator_dynamics.ipynb` | E 2 | same | The batched dynamics class runs for many states at once. | Many arms at once is the idea of GPU simulation. |
+| A5 | `ch03/lqr.ipynb` | X | closed-loop-control | It prints two eigenvalues with a negative real part. | Baseline for value functions. |
+| A6 | `ch03/jax_linearization.ipynb` | X | same | It prints $A$ and $B$ of the pendulum. | Linear model near a pose. |
+| A7 | `ch03/exercises/pid_control.ipynb` | E 3 | same | Closed-loop eigenvalues are stable. The pendulum settles from 80 degrees. | The servo PD loop. |
+| A8 | `ch03/exercises/cartpole_lqr_control.ipynb` | E 3 | same | $K_\infty$ has the sizes 0.73, 231.85, 4.22, 68.25. The pole balances from 45 degrees. | Gain from a model, not by hand. |
+| A9 | `ch03/exercises/cartpole_iterative_lqr.ipynb` | E 3 | same | Open loop fails the swing-up. Closed loop succeeds. | Why a plan needs feedback. |
+| A10 | `ch03/exercises/linear_mpc.ipynb` | E 1 | same | The DARE terminal cost gives a lower closed-loop cost than $Q_f = Q$. | Action chunks are a receding horizon. |
+| A11 | **Lesson:** [`fundamentals/closed_loop/README.md`](../fundamentals/closed_loop/README.md) | code | same | `pixi run --frozen -e pora fund-test` reports no failed test (2026-11-28: `220 passed, 6 skipped`). You explain the SO-101 table. | PD, PID and LQR on the arm model. |
+| A12 | **Cross-check:** `_digests/obc.md` sections 5 to 7, then `tools/submit.sh slurms/obc_check.sh` | code | `obc.md` | The job log prints `49 passed`. You explain why horizon 3 is unstable and horizon 6 is stable (OBC Exercise 4.4). | An action chunk is a short horizon. A fixed-speed gain settles in distance, not in time. |
+| A13 | **Lesson:** [`fundamentals/ergodic_control/README.md`](../fundamentals/ergodic_control/README.md) (ergodic control, arXiv 2609.13295) | code | `ergodic-control.md` | `pixi run --frozen -e pora python -m pytest -q fundamentals/ergodic_control` prints `45 passed`. You explain why iLQR reaches a lower metric than SMC. | Not on the arm. The robot is the TurtleBot3 Lime: it searches its room for one object. |
+| A14 | **Lesson:** [`fundamentals/iterative_mpc/README.md`](../fundamentals/iterative_mpc/README.md) (iterative MPC, after `mcarfagno/mpc_python`) | code | `mpc_python.md` | `pixi run --frozen -e pora python -m pytest -q fundamentals/iterative_mpc` prints `32 passed`. You explain why the tracking error hides a crude model and the plan gap shows it. | Not on the arm. The robot is a small car (MuSHR) in MuJoCo. The same loop of linear copy and QP serves each nonlinear robot. |
+| A15 | **Lesson:** [`fundamentals/mppi/README.md`](../fundamentals/mppi/README.md) (MPPI, after `MizuhoAOKI/python_simple_mppi`) | code | `python_simple_mppi.md` | `pixi run --frozen -e pora python -m pytest -q fundamentals/mppi` prints `47 passed`. You explain why more samples do not close the tracking gap to the MPC. | Not on the arm. The same car and track as A14. One notebook runs on a laptop, on the cluster and on Kaggle. |
+| A16 | **Lesson:** [`fundamentals/gpu_mpc/README.md`](../fundamentals/gpu_mpc/README.md) (MPC on the GPU with PCG, after `A2R-Lab/MPCGPU`) | code | `MPCGPU.md` | `pixi run --frozen -e pora python -m pytest -q fundamentals/gpu_mpc` prints `35 passed, 1 skipped`. You explain why the stair preconditioner halves the CG iterations. | Upstream runs the iiwa14 arm in its own simulator. Our NumPy part uses the car of A14. Limits are not in the solve. |
+| A17 | **Lesson:** [`fundamentals/lidar_inertial_odometry/README.md`](../fundamentals/lidar_inertial_odometry/README.md) (LiDAR-inertial odometry, after GenZ-LIO) | code | `genz-lio.md` | `pixi run --frozen -e pora python -m pytest -q fundamentals/lidar_inertial_odometry` prints `23 passed, 1 skipped`. You explain why a point residual helps in a corridor with clutter and does harm in a bare corridor. | Not on the arm. The sensors are a simulated spinning LiDAR and an IMU. |
+
+The numbers in A8 to A10 come from our lesson code, which solves the same problems. Do the notebook first.
+The sign of $K_\infty$ depends on the convention $u = K\tilde{s}$ or $u = -K\tilde{s}$.
+
+### Block B: Decisions and learning
+
+Why second: this is the theory under PPO, the algorithm that trains the SO-101 policy.
+
+| Step | Notebook | Type | Read first | Done when | On the SO-101 |
+|---|---|---|---|---|---|
+| B1 | `ch17/exercises/markovian_drone.ipynb` | E 3 | decision-making | Dynamic programming gives a policy. The simulated drone follows it. | The Bellman equation under every RL method. |
+| B2 | `ch18/policy_iteration.ipynb` | X | reinforcement-learning | It runs. You explain policy evaluation and policy improvement. | Actor and critic do these two jobs. |
+| B3 | `ch18/exercises/widget_sales.ipynb` | E 3 | same | Q-learning and value iteration give similar profit curves. | Learning without a model. |
+| B4 | `ch18/exercises/cartpole_balance.ipynb` | E 11 | same | Deep Q-learning and REINFORCE balance `CartPole-v1`. | `reinforcement_learning/exercises/ex2_dqn.py`. |
+| B5 | `ch18/exercises/advantage_actor_critic.ipynb` | E 3 | same | The A2C return on `LunarLanderContinuous-v3` rises in training. | PPO is A2C with a clipped step. |
+| B6 | Course code: `reinforcement_learning/exercises/ex3_ppo.py` | code | `reinforcement_learning/README.md`, `ppo.md` | Your PPO trains the SO-100 task. | The same algorithm as the playground run. |
+| B7 | [`SIM2REAL.md`](SIM2REAL.md), sections 7 to 9 | reading | | You explain each reward term and each PPO number. | The real training. |
+
+The book stops at A2C. PPO, GAE and SAC are not in it. Read the papers that `reinforcement_learning/README.md` names.
+
+### Block C: Cameras
+
+Why third: the policy for the real arm sees the cube only through the wrist camera.
+
+| Step | Notebook | Type | Read first | Done when | On the SO-101 |
+|---|---|---|---|---|---|
+| C1 | `ch06/exercises/camera_extrinsics.ipynb` | E 6 | camera-models | Your homography projects the chessboard corners onto the image. | Where the camera is. |
+| C2 | `ch06/exercises/camera_intrinsics.ipynb` | E 6 | same | You get an intrinsic matrix from the 23 chessboard images. | Focal length and center of the USB camera. |
+| C3 | `ch06/sift_feature_matching.ipynb` | X | same | It runs and draws the matches. | Background. |
+| C4 | `ch08/exercises/correlation_filter.ipynb` | E 2 | classical-perception | Your filter blurs the test image. | The image is shrunk to 16 x 16 by such a filter. |
+| C5 | `ch09/exercises/cnn.ipynb` | E 3 | deep-learning-perception | Your CNN trains on CIFAR-10. You read the confusion matrix. | The CNN encoder of the vision policy. |
+| C6 | `ch10/exercises/object_detection.ipynb` | E 2 | object-detection | Two detectors draw boxes on the three test images. | A success check from a camera. |
+| C7 | `ch08/exercises/icp.ipynb` | E 3 | classical-perception | Your ICP aligns the two bunny point clouds. | Depth camera work, later. |
+
+Hand-eye calibration is not in the book and not in any repository here. Use `cv2.calibrateHandEye`.
+
+### Block D: Noise and estimation
+
+Why fourth: real sensors are noisy, biased and late. The simulator must imitate that. Section 8 of `SIM2REAL.md` lists how.
+
+| Step | Notebook | Type | Read first | Done when | On the SO-101 |
+|---|---|---|---|---|---|
+| D1 | `ch11/discrete_bayes.ipynb` | X | localization-filtering | It runs. You explain predict and update. | Observation noise is a measurement model. |
+| D2 | `ch12/exercises/kalman_filter.ipynb` | E 2 | approximate-filters | The landmark estimates converge. The error ellipses shrink. | A filter for the joint speed. |
+| D3 | `ch12/ekf_ukf_range_bearing.ipynb` | X | same | It runs and compares the two filters. | Background. |
+| D4 | `ch15/exercises/kalman_sensor_fusion.ipynb` | E 6 | sensor-fusion | The fused position is better than each sensor alone. | Bias and delay: the two main gaps. |
+| D5 | **Cross-check:** [`fundamentals/closed_loop/kalman.py`](../fundamentals/closed_loop/kalman.py), `_digests/obc.md` sections 9 and 10 | code | `obc.md` | The steady gain is $[0.44, 0.80]$, equal to `control.dlqe`. LQG cost 0.074; without a filter 1.48. | A filter for the joint speed in place of a finite difference. |
+| D5b | **Course:** [`mobile_robotics/README.md`](../mobile_robotics/README.md) (Freiburg SS23 "Introduction to Mobile Robotics": 14 lessons, sheets 00 to 11, lectures 15 and 16) | code | freiburg_ss23; the deck and sheet pages that each lesson names | `pixi run --frozen -e pora python mobile_robotics/check.py run` shows `DONE` for all 14 lessons. You answer the teach-back questions of each lesson without notes. | None. This is a mobile-robot course. Its deeper lessons are D7 (sheets 04 to 06) and D6 (sheet 09). |
+| D6 | **Lesson:** [`fundamentals/landmark_slam/README.md`](../fundamentals/landmark_slam/README.md) (Freiburg SS23 sheet 09, lectures 13 and 14) | code | slam, freiburg_ss23, the D5b lesson [`sheet09_fastslam`](../mobile_robotics/sheet09_fastslam/README.md) | `pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam` prints `37 passed`. You explain why the NEES of FastSLAM stays far above 3 with 1000 particles. | None. This is a mobile-robot lesson. |
+| D7 | **Lesson:** [`fundamentals/mcl/README.md`](../fundamentals/mcl/README.md) (Freiburg SS23 sheets 04 to 06, lectures 06, 07 and 09) | code | robot-localization, freiburg_ss23, the D5b lessons [`sheet04_sampling_motion`](../mobile_robotics/sheet04_sampling_motion/README.md) to [`sheet06_discrete_pf`](../mobile_robotics/sheet06_discrete_pf/README.md) | `pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests` prints `53 passed`. You explain why resampling at every step can hurt. | None. This is a mobile-robot lesson. |
+| D8 | **Lesson:** [`perception/object_map/README.md`](../perception/object_map/README.md) (object map with Rerun 0.44.0) | code | approximate-filters, sensor-fusion, rerun | `$IMV_DATA/rerun_env/venv/bin/python -m pytest -q perception/object_map` prints `51 passed`. You explain why M = 1 confirms 8.2 ghosts in a run and M = 3 confirms 4.4. | The trees `/seen`, `/belief` and `/truth` fit a wrist-camera run. Not run on the SO-101. |
+| D9 | **Lesson:** [`integrations/plain_slam/README.md`](../integrations/plain_slam/README.md) (LiDAR-inertial odometry, SLAM and localization with `plain_slam_ros2`) | code | plain_slam_ros2, freiburg_ss23, the lessons `fundamentals/landmark_slam/` and `fundamentals/mcl/` | `pixi run --frozen -e ros python -m pytest -q -p no:cacheprovider integrations/plain_slam/tests` prints `40 passed`. You explain why the pose of a scan belongs to the scan end. You explain why the upstream loop test breaks the map of the building. | None. This is a mobile-robot lesson. The Lime robot has a 2D LiDAR; the node needs a 3D LiDAR. |
+
+D5b is a course of 14 lessons. Do them in the order of its course map: sheets 00 to 11, then lectures 15 and 16.
+After sheet 06, do D7 ([`fundamentals/mcl/`](../fundamentals/mcl/README.md)). After sheet 09, do D6 ([`fundamentals/landmark_slam/`](../fundamentals/landmark_slam/README.md)).
+Lecture 20 has no lesson of its own. Its value iteration is in `reinforcement_learning/exercises/ex1_mdp.py`.
+
+Work on one lesson from the repository root. `NN` is the number of the sheet or the lecture, for example `04` or `15`.
+
+1. Read the deck pages that the lesson `README.md` names. The digest freiburg_ss23 links the course page.
+2. Read the lesson `README.md`.
+3. Run `pixi run --frozen -e pora python mobile_robotics/check.py status`. It lists the open functions of each `exercise.py`.
+4. Fill in the `exercise.py` of the lesson.
+5. Run `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet NN` until the status is `DONE`.
+6. Run the `run.py` of the lesson with `--target exercise`. Compare your figures with ours.
+7. Answer the teach-back questions without notes.
+
+`pixi run --frozen -e pora python mobile_robotics/check.py run --solution` tests our solutions in the same way.
+The course material has no license, so the repository holds none of it. The lessons cite each deck and sheet by file and page.
+The private course copy `third_party/_web/freiburg_ss23/` is optional. The code reads its data files only at run time.
+Without the copy, the tests that need it skip. All other tests run.
+
+### Block E: Software
+
+Why fifth: you now have algorithms. A robot needs them as programs that talk to each other.
+
+| Step | Material | Read first | Done when |
+|---|---|---|---|
+| E1 | `_digests/ros2.md`, Quickstart | software | `pixi run -e ros ros-smoke` prints `SMOKE TEST PASSED`. |
+| E2 | ROS 2 stages R1 to R6 in the same digest | | Each stage has its own check. |
+| E3 | A state machine (Idle, Homing, Running, Stopped) around the commander node | finite-state-machines | The arm stops on each fault that you inject. |
+| E4 | `_digests/ros2srrc.md`, then `tools/submit.sh slurms/ros2srrc_build.sh` | `_digests/ros2_jazzy.md` | The job prints `RESULT PASS`. You answer the teach-back question of the digest: which station stops a `MoveJ` goal outside the joint limit? |
+
+The book has no notebook for chapter 16 (state machines). E3 is your own design.
+
+### Block F: The SO-101 pipeline
+
+| Step | Material | Done when |
+|---|---|---|
+| F1 | [`SIM2REAL.md`](SIM2REAL.md), all sections | You explain why the state policy cannot run on the real arm. |
+| F2 | `SIM2REAL.md`, section 10 | You run the sim-to-sim check and read `sim2sim_cpp.json`. |
+| F3 | `imitation_learning/`, then `slurms/physicalai_fit.sh` | ACT trains. Read imitation-learning first. |
+| F4 | [`NAVIGATION.md`](NAVIGATION.md), stages 9 to 11 | The real arm, when it arrives. |
+| F5 | `_digests/exploy.md`, then `tools/submit.sh slurms/exploy_export.sh` | You explain why the exported file has 9 inputs and the policy has 84. You answer the teach-back question of the digest. |
+| F6 | `_digests/rp1.md`, then `tools/submit.sh slurms/rp1_audit.sh` | You explain why RP1 falls after 1.4 s under the PD law alone and walks with the policy. You read the 243 policy inputs from the layout table. |
+
+### Block G: The complete picture
+
+Do these when you need them. A fixed-base arm with a learned policy does not use them directly.
+
+| Notebook | Type | Topic | Chapter digest |
+|---|---|---|---|
+| `ch02/tpbvp.ipynb`, `zermelos_problem.ipynb`, `free_final_time_optimal_control.ipynb`, `differentially_flat_planar_quadrotor.ipynb` | X | Open-loop optimal control | open-loop-control |
+| `ch02/exercises/unicycle_optimal_control.ipynb` | E 6 | Unicycle optimal control | same |
+| `ch03/exercises/unicycle_trajectory_tracking.ipynb` | E 4 | Flatness-based tracking. Our lesson has it too. | closed-loop-control |
+| `ch04/prm_star.ipynb` | X | Sampling-based planning | motion-planning |
+| `ch04/exercises/a_star.ipynb`, `rrt.ipynb` | E 5, E 4 | A* and RRT | same |
+| `ch13/exercises/ekf_localization.ipynb`, `particle_filter_localization.ipynb` | E 5, E 3 | Robot localization | robot-localization |
+| `ch14/pose_graph_slam.ipynb`, `range_bearing_ekf_slam.ipynb` | X | SLAM examples | slam |
+| `ch14/exercises/ekf_slam.ipynb` | E 6 | EKF SLAM | same |
+
+### Block H: Mobile Manipulation in Isaac Sim 6.2 (`isaac-sim/`)
+
+Transfer the algorithms from Blocks A–G onto the **TurtleBot3 Lime**. The robot has a differential drive, a 6-DoF SARA arm, a RealSense D435, a 2D LiDAR and an IMU. The source is the digest of `third_party/turtlebot3-lime-isaac-sim`. Each script runs on CPU (`--backend twin`) today and inside Singularity on an RTX GPU node (`--backend isaac`) via Slurm.
+
+| Step | Script in `isaac-sim/tutorials/` | Transfers from | Done when |
+|---|---|---|---|
+| H1 | `01_lime_physics_and_control.py` | Block A (`fundamentals/closed_loop/`), Lime 01–05 | `--test` prints `PASS`: sphere tyres fix turn scrub, PID removes arm sag, flatness tracking beats open-loop under noise. |
+| H2 | `02_sensor_fusion_ekf.py` | Block D (`pora_solutions/ch12`, `ch15`), Lime 07 & 09 | `--test` prints `PASS`: bias-aware EKF recovers the injected gyro bias and cuts pose RMSE below raw odometry and no-bias EKF. |
+| H3 | `03_lidar_slam_and_tsdf_map.py` | Block G (`pora_solutions/ch14`), `fundamentals/tsdf_mapping/`, Lime 08, 11, 14 | `--test` prints `PASS`: `scan_fix` (`-1 -> inf`) lifts occupancy map precision/recall above 90%, EKF-SLAM maps the landmarks, TSDF fuses D435 depth. |
+| H4 | `04_rl_navigation_ppo_sac.py` | Block B (`reinforcement_learning/` PPO, SAC, DQN) + Block D (EKF fusion) | `--test` prints `PASS`: `PPOAgent`/`SACAgent` trains on `LimeNavEnv` and EKF-fused observations outperform raw noisy odometry. |
+| H5 | `05_rl_arm_reaching_ppo_sac.py` | Block B (`reinforcement_learning/` PPO/SAC on SO-100) + Lime 12–13 | `--test` prints `PASS`: 6-DoF SARA arm reaching error drops during RL training and compares against analytical `top_down_ik`. |
+| H6 | `06_full_autonomy_fusion_rl.py` | Blocks A–E + Lime 13, 15, 16 | `--test` prints `PASS`: full EKF + mapping + RL/control navigation + grasp mission saves `.rrd` viewable on macOS. |
+| H7 | **Lesson:** [`integrations/turtlebot3_lime/README.md`](../integrations/turtlebot3_lime/README.md) (the robot of the 17 tutorials in MuJoCo; `pixi run --frozen -e pora python -m integrations.turtlebot3_lime.demo`) | `fundamentals/mujoco_basics/`, `fundamentals/mppi/`, Lime 01–15, digest `turtlebot3-lime-isaac-sim.md` | `pixi run --frozen -e pora python -m pytest -q integrations/turtlebot3_lime` prints `33 passed`. You explain why a caster friction of 0 changes nothing in MuJoCo without a contact priority. You also explain why a lidar reading of -1 makes a ghost point. |
+| H8 | **Lesson:** [`integrations/asimov_1/README.md`](../integrations/asimov_1/README.md) (the Asimov 1 humanoid from its MJCF to motor limits and an mjlab policy; `MUJOCO_GL=egl pixi run --frozen -e pora python -m integrations.asimov_1.demo`) | `fundamentals/mujoco_basics/`, `fundamentals/closed_loop/`, `reinforcement_learning/`, digest `asimov-1.md` | `PYTHONNOUSERSITE=1 pixi run --frozen -e pora python -m pytest -q integrations/asimov_1` prints `34 passed, 1 skipped`. With the same gains, the ankle damping ratio falls from 1.27 in the air to 0.078 on the ground. You explain why. You also explain why a forward push of 0.25 m/s makes the PD-held robot fall backwards. |
+
+### Block I: From URDF to Vision-Language-Action (VLA) Policies (`vla/`)
+
+This block joins three parts: robot kinematics and control (`robot_control_mdps/`), Isaac Sim assets (`isaac-sim/`) and imitation learning (`imitation_learning/`). The result is one workflow: **URDF → LeRobot v2.1 → Flow-Matching / GR00T N1.7 VLA**. The source is the digest of `third_party/urdf2vla`. Every tutorial runs immediately on GPU/CPU today and pairs with Singularity + Slurm jobs (`slurms/vla_*.sh`).
+
+| Step | Script in `vla/tutorials/` | Connects with | Done when |
+|---|---|---|---|
+| I1 | `01_urdf_anatomy_and_reach.py` | `third_party/urdf2vla`, `isaac-sim/` (`turtlebot3_lime.urdf`), `robot_control_mdps/` (`so100_pos_ctrl.xml`) | `--test` prints `PASS`. The script inspects Franka, Dual Franka, Lime (with D435 camera) and SO-100. It proves that long SimReady grippers shift the table inward (DLS `ReachChecker`). |
+| I2 | `02_control_ik_splines_and_checks.py` | Block A (`robot_control_mdps/` ex1–2, `isaac-sim/` T01), `urdf2vla/sim/physics_checks.py` | `--test` prints `PASS`: quintic splines smooth peak velocity vs steps; `iters=8` fails `grasp_opening`/`grasp_hold` while `iters=32/64` pass all checks. |
+| I3 | `03_scripted_collection_and_gates.py` | Block F (`imitation_learning/`), `urdf2vla/sim/collect.py` | `--test` prints `PASS`: 8-phase scripted expert collects 24 multi-object demos into HDF5 v2 passing `camera_frames_updated`, `first_frame_fresh`, and `label_replay`. |
+| I4 | `04_groot_dataset_and_tail_padding.py` | `third_party/urdf2vla` (`gr00t/convert.py`, `droid.py`, `episodes.py`) | `--test` prints `PASS`: exports LeRobot v2.1 + `modality.json` (native & DROID `eef_9d`); proves unpadded DROID fails `gripper_timing` and `hold_tail` fixes it. |
+| I5 | `05_train_vla_flow_matching_vs_act.py` | `imitation_learning/so100_imitation/model.py`, `gr00t/release_check.py` | `--test` prints `PASS`: GPU Flow-Matching VLA & ACT converge with relative-arm + absolute-gripper encoding and beat the unpadded ablation on offline `release_check`. |
+| I6 | `06_closed_loop_vla_eval_and_bridge.py` | `integrations/robodojo/`, `urdf2vla/sim/evaluate.py`, `urdf2vla/failures.py` | `--test` prints `PASS`. The ZMQ policy server passes `--replay` and the closed-loop multi-object evaluation. The script ablates `H_exec` and temporal ensembling, and writes a Rerun `.rrd` file for macOS. |
+
+### Block J: 3D Metric Perception, Equivariant Vision, Agentic Reasoning & Unified RL/VLA Benchmarking (`perception/`, `agents/`, `benchmarks/`, `hardware/`)
+
+Move from pure policy training into a **scientific real-world robotics testbed**. The target is the **Seeed Studio `reBot-Arm B601-DM`**: a 6-DoF Damiao QDD CAN-FD arm, an overhead D435i and a wrist D405. Every step states an explicit physical hypothesis, runs an ablation against baselines, and outputs publication-grade plots and JSON proofs.
+
+| Step | Runnable Lab / Module | Digests & Papers to Read First | Scientific Proof ("Done when") |
+|---|---|---|---|
+| J1 | [`hardware/rebot_b601_dm/generate_figures.py`](../hardware/rebot_b601_dm/generate_figures.py) | `rebot-b601-dm.md` | Parses `ReBot_Arm_DM.urdf` (`4.93 kg`) and maps the 6-DoF workspace (`808 mm` vs `SO-101` `444 mm`). Verifies the `1.5 kg` Damiao torque margin. Proves that `B601SafetySupervisor` latches a damped gravity hold on stale telemetry. |
+| J2 | [`perception/metrictrail_lab.py`](../perception/metrictrail_lab.py) | `metrictrail.md`, `research/metrictrail_2611.07555.pdf` | Proves that soft metric depth priors inside bounded `W=8` local BA cut monocular scale drift by `>99%`. They beat rigid noisy depth pinning on RPE smoothness. Verifies the `step-0` identity of the zero-init DINOv3 adapter and its FLOPs. |
+| J3 | [`perception/nvblox_lab.py`](../perception/nvblox_lab.py) | `isaac_ros_nvblox.md`, [`fundamentals/tsdf_mapping/`](../fundamentals/tsdf_mapping/) | `1/z^2` weighting cuts surface RMSE by `81 ± 1.4 %` (10 seeds). Same camera path for all modes: a watched intruder clears in `0.4 s` (static) or `1.1 s` (occupancy modes). Out of view, `static_tsdf` keeps it `33.3 s`. ESDF gradients fix a colliding B601-DM path (`-72.5 mm -> +42.9 mm`). |
+| J4 | [`perception/click3r_and_bispectrum_lab.py`](../perception/click3r_and_bispectrum_lab.py) | `click3r.md`, `bispectrum.md` | Proves that `K=1..8` Click3R prompts collapse the specular 3D target error in `<2 ms` (`K=0` is the exact identity). Proves that upstream `bispectrum.SO2onDisk` generalizes across $360^\circ$ wrist-camera roll from $[-15^\circ, +15^\circ]$ demos. |
+| J5 | [`agents/spatialclaw_workflow/robotics_kernel.py`](../agents/spatialclaw_workflow/robotics_kernel.py) | `SpatialClaw.md`, `research/spatialclaw_2606.13673.pdf` | AST-guarded persistent Python kernel outperforms single-pass code and rigid JSON tools across 8 cluttered/specular/rotated B601-DM manipulation scenes. |
+| J6 | [`benchmarks/unified_policy_benchmark.py`](../benchmarks/unified_policy_benchmark.py) | `nemotron-sigma-vla.md`, `RoboLab.md`, `RoboDojo.md` | Trains and benchmarks `PPO`, `SAC`, `ACT`, `FlowMatchingVLA`, `SigmaDistilledVLA` (`NFE=1..16` + `-spec`) and `BispectrumActVLA` behind the RoboDojo wire contract. The metrics are RoboLab 4-axis OOD and `ISJ`/`SPARC` smoothness. |
+| J7 | **Lesson:** [`integrations/rua/README.md`](../integrations/rua/README.md), `pixi run --frozen -e pora python -m pytest -q integrations/rua` | `rua.md`; neighbor: [`agents/spatialclaw_workflow/`](../agents/spatialclaw_workflow/) | Measured 2026-12-08. The test command prints `102 passed, 5 skipped` (107 pass with the built server). Our Python compiler gives the same decision as the server for 39 of 39 jobs. A scripted agent with 4 rules repairs 4 of 4 targets from the server texts. You explain why a compiled job can still stop in `preparation`. |
+| J8 | **Lesson:** [`integrations/dimos/README.md`](../integrations/dimos/README.md), `pixi run --frozen -e pora python -m pytest -q integrations/dimos` | `dimos.md`; neighbors: [`integrations/rua/`](../integrations/rua/README.md), [`agents/spatialclaw_workflow/`](../agents/spatialclaw_workflow/) | Measured 2026-12-08. The test command prints `28 passed, 4 skipped` (32 pass with DimOS installed). Our model of the tool path agrees with the real DimOS 0.0.16 in tool records, protocol answers and lock decisions. Scripted agent: 35 of 35 goals. Real DimOS: `look` round trip 2.49 ms. The agent with a replayed model ends -3.5 degrees from the goal: it cannot read answers. No real LLM, no hardware. |
+
+### Block K: Learning from data, checked against the papers (`imitation_learning/tutorials/`, `reinforcement_learning/offline_rl/`, `vla/`)
+
+Why here: Blocks B, F and I train policies. Block K asks why each method works and checks it against its source.
+Each step is an experiment with a measured number and a test. The CMU 16-831 lectures give the theory.
+
+| Step | Runnable lesson | Read first | Done when (measured 2026-11-28) |
+|---|---|---|---|
+| K1 | [`imitation_learning/tutorials/icml2018_il/`](../imitation_learning/tutorials/icml2018_il/README.md) | ICML 2018 IL tutorial (PDF in the folder), S28, S32 | BC cost grows with slope 1.82 in log-log, DAgger with 1.04 (theory 2 and 1). 3 tests pass. |
+| K2 | [`reinforcement_learning/offline_rl/`](../reinforcement_learning/offline_rl/README.md), `tools/submit.sh slurms/offline_rl_lab.sh` | NeurIPS 2020 offline RL slides (PDF in the folder), S40, S55; L11 notes | Naive FQI on optimal-policy data: return 0.40. CQL-v1 with alpha 0.3 to 3: 1.00 in 5 of 5 seeds. 8 tests pass. |
+| K3 | [`reinforcement_learning/tests/test_ppo_paper.py`](../reinforcement_learning/tests/test_ppo_paper.py) | `ppo.md`, `research/ppo_1707.06347.pdf`; L11 notes | 14 tests pass: the course PPO equals Eqs. 7 and 11-12. The value-loss coefficient 0.01 of the config is the c1 of Eq. 9 (`ex3_ppo.py:198`). |
+| K4 | [`vla/tools/oxe_action_tokens.py`](../vla/tools/oxe_action_tokens.py) | `rt-x.md`, `research/rt2_2307.15818.pdf` | 7490 OXE frames as RT-2 strings; round-trip error 0.7 % to 1.8 % of the action std. 8 tests pass. |
+| K5 | [`vla/vla_lab/gr00t2_methods.py`](../vla/vla_lab/gr00t2_methods.py) | `gr00t-2.md` | Bradley-Terry Elo, GRPO advantages and steering marks: 12 tests pass. |
+| K6 | `tools/submit.sh slurms/nvblox_torch_check.sh` | `isaac_ros_nvblox.md`; L13 notes for the ESDF planner | Real nvblox (H200) and the NumPy lesson give the same TSDF: 138,756 voxels, 0.000 mm difference. |
+| K7 | [`reinforcement_learning/experiments/`](../reinforcement_learning/experiments/README.md), `python -m experiments.run ppo ... --backend slurm` | Spinning Up "Running Experiments" (`_web/spinningup_running.md`), `ppo.md` | PPO clip 0.1 / 0.2 / 0.3 with 3 seeds on SO-100 (Slurm 26009180): return at 1M steps 41.8 / 33.4 / 8.5. With a fixed learning rate (26012920): 42.7 / 44.8 / 43.3. 39 tests pass. |
+| K8 | [`vla/tools/iclr26_benchmark_ci.py`](../vla/tools/iclr26_benchmark_ci.py) | `iclr26_vla.md`, lesson A | 495/500 against 490/500 is not distinguishable. A 1-point gap near 99 % needs 2,319 trials per policy. 22 tests pass. |
+| K9 | [`vla/tools/iclr26_action_tokenizers.py`](../vla/tools/iclr26_action_tokenizers.py), `tools/submit.sh slurms/vla_iclr26_lessons.sh` | `iclr26_vla.md`, lesson B; K4 | 1 s of xArm motion: 70 tokens become 15.8 at error 0.0165. Official FAST+: 17.6 tokens, the same error. 30 tests pass in the openpi environment. |
+| K10 | [`vla/tools/iclr26_discrete_diffusion.py`](../vla/tools/iclr26_discrete_diffusion.py), `tools/submit.sh slurms/vla_iclr26_lessons.sh` | `iclr26_vla.md`, lesson C | Masked decoding in random order: 98.1 % valid chunks in 12 passes. Autoregressive: 98.2 % in 32 (Slurm 26014806). "Surest first" stays near 36 % from 6 to 16 passes, also after 20,000 steps (Slurm 26015965, 26015966). 13 tests pass. |
+| K11 | `tools/submit.sh slurms/vla_openpi_check.sh` | `iclr26_vla.md`, lesson D | openpi on an A100 (Slurm 26014788): `pi05_droid` 82.7 ms per call, `pi0_fast_droid` 237.4 ms. Its own tests with FFmpeg 7: 58 passed (Slurm 26016179). Its short training test is not stable here. |
+| K12 | [`vla/tools/openpi_real_frames.py`](../vla/tools/openpi_real_frames.py), `tools/submit.sh --export=ALL,RUN_TESTS=0,RUN_CHECK=0 slurms/vla_openpi_check.sh` | `iclr26_vla.md`, lesson D, part 2 | `pi05_droid` on 320 real DROID frames, open loop (Slurm 26016177): joint velocity error 0.119. Random-noise images: 0.230. Wrong instruction: 0.165. Zero action: 0.160. Repeat the last action: 0.131. It is an error, not a success rate. 26 tests pass. |
+| K13 | [`vla/libero_eval/`](../vla/libero_eval/README.md), `tools/submit.sh --array=0-3 slurms/vla_libero_eval.sh` | `iclr26_vla.md`, lesson E; K8 for the error bars | `pi05_libero` on the 4 LIBERO task suites (Slurm 26016086, 26016088 to 26016090): 1,933 of 2,000 trials, 96.65 % (95.8 % to 97.4 %). Published 96.85 %: not distinguishable. Seed 8: 1,932. 37 tests pass. |
+| K14 | [`integrations/cosmos3/`](../integrations/cosmos3/README.md), `tools/submit.sh slurms/cosmos3_infer.sh` | `cosmos-framework.md`; K5 for the world-action idea | One clip, three modes (Slurm 26018294, 26019137): inverse dynamics action MSE 0.0055, policy 0.139, forward dynamics 26.65 dB with Cosmos3-Nano. The Edge base model has 10 trained robot rows, none for LIBERO or SO-101. 115 tests pass. |
+| K15 | `tools/submit.sh --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh` | `cosmos-framework.md`, lesson 6 of the README; K8 for the interval; K13 for pi0.5 | Cosmos3-Nano LIBERO-10 policy 476 / 500 (Slurm 26018867) against 464 / 500 for `pi05_libero`: +2.4 points (-0.6 to +5.4), not distinguishable. One task gives the gap: 49 / 50 against 31 / 50. One model call: 1.59 s against 80 ms. |
+| K16 | [`integrations/robotics_transformer/`](../integrations/robotics_transformer/README.md), `tools/submit.sh --export=ALL,RT1_HOME=$IMV_DATA/robotics_transformer_env slurms/robotics_transformer.sh` | `robotics_transformer.md`; K4 for the tokens | RT-1 on CPU (Slurm 26034618, 2026-11-30): 33 upstream tests pass, and the 3 checkpoints run. For embeddings of norm 0 or 1, the open-source code gives the SavedModel tokens at 8 of 8 steps. Our NumPy detokenize equals every SavedModel action bit for bit. In graph mode, our tokenizer is exact for up to 7 per-dimension bounds. 37 tests pass. |
+| K17 | [`vla/tools/compvla_lesson.py`](../vla/tools/compvla_lesson.py), [`vla/vla_lab/compvla_methods.py`](../vla/vla_lab/compvla_methods.py) | `compvla.md`, `research/compvla_2609.23614.pdf` | Measured 2026-11-30. The label rule of CompVLA equals the official code on 400 released demonstrations: 100,492 frames, difference 0.0. A point mass presses with 14.94 N for a 15 N label, and with 0.00 N without the virtual displacement. 32 tests pass. |
+| K18 | [`integrations/compvla/`](../integrations/compvla/README.md), `tools/submit.sh slurms/compvla_convert.sh`, `tools/submit.sh slurms/compvla_train.sh` | `compvla.md`, `third_party/CompVLA/README.md` | Measured 2026-11-30. The official conversion gives 400 training episodes and 42 held-out episodes (Slurm 26040756). The official training runs: 4.08 billion parameters, 3.36 s for each step on one H200 GPU (Slurm 26041025). The full run of 100,000 steps for each task is in progress (Slurm 26041806). 16 tests pass. |
+| K19 | **Lesson:** [`fundamentals/flow_matching/README.md`](../fundamentals/flow_matching/README.md), `pixi run --frozen -e pora python -m fundamentals.flow_matching.demo` | `flow-matching-devsangho.md`; [`interactive_math/learning/03_diffusion_flow.py`](../interactive_math/learning/03_diffusion_flow.py) for the 1-D form | Measured 2026-12-08. `pixi run --frozen -e pora python -m pytest -q fundamentals/flow_matching` prints `42 passed`. The exact field has a training loss of 4.729, the network 4.841. You explain why 10 Euler steps do not copy the training points (0.05 %) and 1,000 steps do (98.4 %). Do this step before I5 and K10. |
+| K20 | **Lesson:** [`integrations/real2worlds2real/README.md`](../integrations/real2worlds2real/README.md), `pixi run --frozen -e pora python -m integrations.real2worlds2real.experiments --quick` | `real2worlds2real.md` | Measured 2026-12-08. `pixi run --frozen -e pora python -m pytest -q integrations/real2worlds2real` prints `27 passed`. Default twin: 220.9 % friction error and 0 % transfer; twin loop: 1.36 % and 98 %. You explain why the point-mass formula gives a pendulum 5.35 % too short. You also explain why 1,000 demonstrations from 10 worlds beat 1,000 from one (99.2 % against 11.0 %). |
+| K21 | **Lesson:** [`integrations/xsoma/README.md`](../integrations/xsoma/README.md), `pixi run --frozen -e pora python -m integrations.xsoma.imagination --iterations 600 --ckpt_iters 50` | `xsoma.md` | Measured 2026-12-08. `pixi run --frozen -e pora python -m pytest -q integrations/xsoma/tests` prints `31 passed`. You explain why horizon 48 passes and 16 fails, and you name 5 proof devices. |
+| K22 | **Lesson:** [`integrations/modelopt_inference/README.md`](../integrations/modelopt_inference/README.md), `tools/submit.sh slurms/modelopt_inference.sh` | `nvidia_modelopt_save_load.md` | Measured 2026-12-08 (Slurm 26171641). The restored INT8 model equals the saved one bit for bit. You explain why weights without the ModelOpt state give the FP32 result with no error. You explain why INT8 gains only 1.11 times on a policy of 0.3 M weights. |
+| K23 | [`vla/sketchvlm.md`](../vla/sketchvlm.md), [`vla/sketch_lab/sketch.py`](../vla/sketch_lab/sketch.py) | `sketchvlm.md` | Measured 2026-12-08. `pixi run --frozen -e pora python -m pytest -q vla/sketch_lab` prints `21 passed, 1 skipped`. A sketch of 36 numbers becomes 248 action numbers. The grid floor is c / √6: 4.18 px for 50 columns on 512 px. No VLM call ran. You explain why a sketch is only the slow, high layer. |
+| K24 | **Lesson:** [`fundamentals/physics_priors/README.md`](../fundamentals/physics_priors/README.md), `pixi run --frozen -e pora python -m fundamentals.physics_priors.catalog counts` | `survey-physics-embedded-robot-learning.md`; map: [`fundamentals/physics_priors/MAP.md`](../fundamentals/physics_priors/MAP.md) | Measured 2026-12-08. `pixi run --frozen -e pora python -m pytest -q fundamentals/physics_priors` prints `30 passed`. With a prior 20 % too soft, the outside error is 3.91 (black box), 0.637 (encoded) and 1.83 rad/s² (informed). You explain why the informed learner copies a wrong prior. You also say which learners need the prior at inference. |
+| K25 | **Lesson:** [`integrations/vabar/README.md`](../integrations/vabar/README.md), `pixi run --frozen -e pora python -m integrations.vabar.demo` | `VABAR.md` | Measured 2026-12-08 (Slurm 26172071, 26172240). `pixi run --frozen -e pora python -m pytest -q integrations/vabar` prints `44 passed`. You name the six parts of a task class. You explain why 22 of 30 and 20 of 30 can be the same system. |
+| K26 | **Lesson:** [`integrations/openpi/README.md`](../integrations/openpi/README.md), `pixi run --frozen -e pora python -m integrations.openpi.train_tiny`, `tools/submit.sh slurms/openpi_lesson.sh` | `openpi.md` | Measured 2026-12-08 (Slurm 26172379, 26172423). `pixi run --frozen -e pora python -m pytest integrations/openpi/tests -q` prints `23 passed, 5 skipped`. You draw the token sequence and the mask of one call. You explain why the prefix pass runs one time and why one step loses the curve in the toy task. |
+| K27 | **Lesson:** [`imitation_learning/kaggle/README.md`](../imitation_learning/kaggle/README.md), notebook `bc_dagger_compounding_error.ipynb` | K1 | Measured 2026-12-08. The notebook runs in 60 s to 90 s without the repository and prints `this run reproduces the repository: True` (118 of 118 numbers). You explain why a public notebook carries its files in `%%writefile` cells. |
+| K28 | **Lesson:** the same README, notebook `compvla_hub_inference.ipynb`, `tools/submit.sh slurms/kaggle_imitation.sh` | [`integrations/compvla/README.md`](../integrations/compvla/README.md) | Measured 2026-12-08 (Slurm 26172333, 26172334, 26172479). On a 16 GB GPU the notebook prints `check passed: True` in 109 s. You explain why float32 does not fit and why two GPU types differ. You also explain why the test uses the mean difference. |
+| K29 | **Lesson:** [`reinforcement_learning/kaggle/README.md`](../reinforcement_learning/kaggle/README.md), notebooks `offline_rl_fqi_cql_gridworld.ipynb` and `ppo_so100_clip_and_kl_lab.ipynb`, `tools/submit.sh slurms/kaggle_rl.sh` | K3, K4 | Measured 2026-12-08 (Slurm 26172248, 26172209). `pixi run --frozen python -m pytest -q reinforcement_learning/kaggle/tests` prints `27 passed`. You explain why a public notebook cannot carry the course files. You also explain why the numbers repeat on one CPU family and drift on another. |
+| K30 | **Lesson:** [`integrations/ai4animation/README.md`](../integrations/ai4animation/README.md), `pixi run --frozen -e pora python -m integrations.ai4animation.demo` | `ai4animationpy.md` | Measured 2026-12-08. `pixi run --frozen -e pora python -m pytest -q integrations/ai4animation/tests` prints `22 passed`. You explain why a plain network lifts all four feet at the first step. You name 4 things that a kinematic motion model does not see on a robot. |
+| K31 | **Lesson:** [`integrations/video_to_data/README.md`](../integrations/video_to_data/README.md), `MUJOCO_GL=egl pixi run --frozen -e pai python -m integrations.video_to_data.run_experiments` | `video_to_data.md` | Measured 2026-12-08. `pixi run --frozen -e pai python -m pytest integrations/video_to_data/tests -q` prints `29 passed, 2 skipped`. You explain why a reward on the contact wrench fits a robot hand of another shape. You name, for each of the six stages, what a large model does upstream. |
+| K32 | **Lesson:** [`integrations/vipe/README.md`](../integrations/vipe/README.md), `PYTHONNOUSERSITE=1 .pixi/envs/pora/bin/python -m integrations.vipe.demo` | `vipe.md` | Measured 2026-12-08. `PYTHONNOUSERSITE=1 .pixi/envs/pora/bin/python -m pytest -q integrations/vipe` prints `34 passed`. You explain why a camera turn, not a forward motion, reveals the focal length. You explain how the shuttle test finds a moving object that the mask missed, without ground truth. |
+| K33 | **Lesson:** [`vla/lingbot_vla/README.md`](../vla/lingbot_vla/README.md), `marimo edit vla/lingbot_vla/explore.py`, `pixi run --frozen -e pora python -m vla.lingbot_vla.demo`, `tools/submit.sh slurms/lingbot_vla_lesson.sh` | `lingbot-vla.md` | Measured 2026-12-08 (Slurm 26173682). `pixi run --frozen -e pora python -m pytest -q vla/lingbot_vla` prints `36 passed, 2 skipped`. You draw the three blocks of the mask and say why the cache is exact. You explain why the upstream time sampler is not Beta(1.5, 1). You also explain why the real model loses the task with the top camera alone. |
+
+The CMU 16-831 lectures map onto the blocks:
+
+| Lecture | Theory | Where you run it |
+|---|---|---|
+| L11 Advanced RL | DQN, policy gradient, TRPO, PPO, SAC | `reinforcement_learning/exercises/`, K3, and K2 for the offline case |
+| L12 MBRL intro | Stability, Lyapunov, LQR, linearization, model-based RL | `fundamentals/closed_loop/` (`lqr.py`) |
+| L13 Optimal control | Trajectory optimization, MPC, LQR, iLQR, MPPI | `fundamentals/closed_loop/` (`mpc.py`, `ilqr.py`), H3 of K6's lab |
+| L21 Sim2Real | Domain randomization, system identification, adaptation | [`SIM2REAL.md`](SIM2REAL.md), `isaac-sim/` |
+
+### Second book: the same ideas in gtbook notebooks
+
+These four notebooks come from "Introduction to Robotics and Perception" (Dellaert, Hutchinson), not from PoRA.
+Read `_digests/robotics.md` first. It has the install steps and one teach-back question for each chapter.
+Run them with `tools/submit.sh slurms/gtbook_notebooks.sh`. You complete a step when its notebook passes and you answer the teach-back question.
+
+| After step | Notebook in `third_party/robotics/` | Adds |
+|---|---|---|
+| B3 | `S36_vacuum_RL.ipynb` | Q-learning in a table, before the deep Q-network of B4. |
+| C2 | `S53_diffdrive_sensing.ipynb` | Pinhole and stereo cameras. It needs internet. |
+| D1 | `S44_logistics_perception.ipynb` | Three Bayes filters on one map. |
+| D4 | `S64_driving_perception.ipynb` | PoseSLAM with a loop closure. |
+
+### Count
+
+| Block | Examples | Exercises | Blocks to fill |
+|---|---|---|---|
+| A | 3 | 7 | 18 |
+| B | 1 | 4 | 20 |
+| C | 1 | 6 | 22 |
+| D | 2 | 2 | 8 |
+| G | 7 | 7 | 33 |
+| Total | 14 | 26 | 101 |
+
+The two `ch06` exercises share the 6 blocks of `camera_calibration.py`. The count has them two times. 95 blocks are different.
+The count covers the PoRA notebooks only. The lessons and cross-checks are not in it: A11 to A17, D5, D5b, D6, D7, D8, D9. The gtbook notebooks are not in it either.
+
+## 7. What the book does not give, and where to get it
+
+| Topic | Source in this repository |
+|---|---|
+| PPO, GAE, SAC | `reinforcement_learning/`, [`SIM2REAL.md`](SIM2REAL.md) section 9 |
+| Action chunking, ACT, VLA | `imitation_learning/`, the `physical-ai-studio` digest |
+| Sim-to-real method | [`SIM2REAL.md`](SIM2REAL.md) |
+| GPU-parallel simulation | The `mujoco_playground` digest |
+| ROS 2 in practice | `_digests/ros2.md`, `integrations/ros2/` |
+| Gain schedules, terminal cost and stability, LQG separation | `_digests/obc.md`, `fundamentals/closed_loop/obc_crosscheck.py` |
+| FastSLAM, particle path degeneracy, unknown data association | [`fundamentals/landmark_slam/README.md`](../fundamentals/landmark_slam/README.md) |
+| Localization in a known map with a laser scan, global localization, the kidnapped robot | [`fundamentals/mcl/README.md`](../fundamentals/mcl/README.md) |
+| Object-level maps: track states, ghosts, belief against truth in one recording, queries on a recording | [`perception/object_map/README.md`](../perception/object_map/README.md), `_digests/rerun.md` |
+| Coverage and search: ergodic metric, SMC, ergodic iLQR, HEDAC | [`fundamentals/ergodic_control/README.md`](../fundamentals/ergodic_control/README.md), `_digests/ergodic-control.md` |
+| Nonlinear MPC in real time: linear copies around a guess, one QP for each cycle, warm start, soft corridor | [`fundamentals/iterative_mpc/README.md`](../fundamentals/iterative_mpc/README.md), `_digests/mpc_python.md` |
+| MPC by sampling: weighted rollouts, temperature, obstacles without a convex rule, JAX on an accelerator | [`fundamentals/mppi/README.md`](../fundamentals/mppi/README.md), `_digests/python_simple_mppi.md` |
+| Linear solve of MPC on a GPU: Schur complement in the multipliers, block-tridiagonal PCG, stair preconditioner, warm start | [`fundamentals/gpu_mpc/README.md`](../fundamentals/gpu_mpc/README.md), `_digests/MPCGPU.md` |
+| Flow matching: average velocity, loss floor, step count, guidance, the cache of pi0 | [`fundamentals/flow_matching/README.md`](../fundamentals/flow_matching/README.md), `_digests/flow-matching-devsangho.md` |
+| A sketch between language and action: grid tokens, strokes, Bezier fit, grid floor | [`vla/sketchvlm.md`](../vla/sketchvlm.md), `_digests/sketchvlm.md` |
+| Physics priors in a learner: guided, encoded and informed routes, Lagrangian network | [`fundamentals/physics_priors/README.md`](../fundamentals/physics_priors/README.md), [`MAP.md`](../fundamentals/physics_priors/MAP.md) |
+| A benchmark for agentic manipulation: task class, frozen instances, trial unit, failure source, feedback loop | [`integrations/vabar/README.md`](../integrations/vabar/README.md), `_digests/VABAR.md` |
+| Inside a VLA of the pi0 family. Prefix and suffix tokens, two experts with one attention, block mask, prefix cache, denoising steps, normalization, LoRA freeze filter | [`integrations/openpi/README.md`](../integrations/openpi/README.md), `_digests/openpi.md` |
+| Camera poses, focal length and metric depth from a video. Dense BA with a depth prior and a free focal length. Masks of moving objects, affine depth alignment with momentum, the shuttle test | [`integrations/vipe/README.md`](../integrations/vipe/README.md), `_digests/vipe.md` |
+| LiDAR-inertial odometry: IMU propagation, deskew, voxel size by feedback, plane and point residuals with variances, degenerate corridor | [`fundamentals/lidar_inertial_odometry/README.md`](../fundamentals/lidar_inertial_odometry/README.md), `_digests/genz-lio.md` |
+| Neural motion models. Phase from a Fourier layer, codebook matching for two valid futures, drift on own output, kinematic poses as motor targets | [`integrations/ai4animation/README.md`](../integrations/ai4animation/README.md), `_digests/ai4animationpy.md` |
+| From human video to robot data. Segment the video, rebuild hand and object, retarget to a robot hand. Reward on the contact wrench, helper wrench with a curriculum | [`integrations/video_to_data/README.md`](../integrations/video_to_data/README.md), `_digests/video_to_data.md` |
+| A trained policy as a fast inference file: quantization, save and restore of the ModelOpt state, ONNX Q/DQ, TensorRT | [`integrations/modelopt_inference/README.md`](../integrations/modelopt_inference/README.md), `_digests/nvidia_modelopt_save_load.md` |
+| A policy as a monitored service: health, readiness, batching, fault injection, replicas | [`integrations/serving_reliability/README.md`](../integrations/serving_reliability/README.md) |
+| Pose from raw 3D scans: scan matching, LiDAR-IMU fusion, drift, GICP loop closure, pose graph, localization in a point map | [`integrations/plain_slam/README.md`](../integrations/plain_slam/README.md), `_digests/plain_slam_ros2.md` |
+| Formulas that you can drag: Kalman gain, Riccati equation, Bellman equation, PPO clip, attention. Spaced recall of 245 cards. | [`interactive_math/README.md`](../interactive_math/README.md) |
+| Chapters 5, 7, 16, 19, 20 | No notebook exists. Read the chapter digest. |
+
+## 8. Verification
+
+Baseline on 2026-11-13, with all exercise blocks empty. Command: `python tools/pora_check.py run --all --timeout 900`.
+
+| Check | Result |
+|---|---|
+| Environment | `pixi install -e pora` passed. torch 2.15.0, jax 0.10.2, open3d 0.19.0, numpy 2.4.6. |
+| Work copy | `pora-init` copied 94 files. |
+| Examples | 14 of 14 PASS. The slowest takes 9 s. |
+| Exercises | 26 of 26 OPEN, 101 blocks, 0 filled. |
+| Exercises stop at the first empty block | 26 of 26 stop with `NotImplementedError`. That is the correct baseline: no import fails, no data is missing. |
+| `ch09/exercises/cnn.ipynb` | The first run stopped in the CIFAR-10 download (170 MB, slower than the 900 s limit). The data is in the work copy now. |
+| Lesson tests | `pixi run --frozen -e pora fund-test` on 2026-11-28: 220 passed, 6 skipped (7 lesson directories). On 2026-11-13 the result was 21 passed (one lesson). |
+| OBC cross-check | `tools/submit.sh slurms/obc_check.sh` (Slurm 26013654): 49 passed with python-control. 10 of 13 OBC notebooks pass. |
+| gtbook notebooks | `tools/submit.sh slurms/gtbook_notebooks.sh` (Slurm 26013600 and 26013688): 43 of 43 code notebooks pass. 18 notebooks have no code. |
+| Landmark SLAM lesson | `tools/submit.sh slurms/landmark_slam.sh` (Slurm 26014067): 37 tests pass, 6,900 runs in 7 experiments. |
+| MCL lesson | `tools/submit.sh slurms/mcl.sh` (Slurm 26014148): 53 tests pass, 3,400 runs in 280 s on 32 CPUs. |
+| Mobile robotics course (D5b) | `mobile_robotics/check.py run --solution` on 2026-11-30: 14 of 14 lessons `DONE`, 299 tests passed. `check.py run` with the empty scaffolds: 14 of 14 `OPEN`, 0 failed. The studies on Slurm (26025295, 26025317, 26025304, 26033783) ended with status 0. |
+| Object map lesson | `tools/submit.sh slurms/object_map_rerun.sh` (Slurm 26014509): 37 tests passed, 20 runs in 1 min 37 s on 8 CPUs. Precision 0.953, recall 0.954 over 5 seeds. With the web Viewer checks: 51 tests pass. |
+| Ergodic control lesson | `tools/submit.sh slurms/ergodic_control.sh` (Slurm 26015262): 45 tests pass, 710 runs in 46.8 s on 32 CPUs. 6 of 6 sandbox notebooks pass. |
+| Iterative MPC lesson | `tools/submit.sh slurms/iterative_mpc.sh` (Slurm 26171369): 32 tests pass, experiments E1 to E8 in 30 s on one CPU core. Lap error 0.0798 m with a cycle of 2.7 ms. |
+| MPPI lesson | `tools/submit.sh slurms/mppi_lesson.sh` (Slurm 26171607): 47 tests pass. Experiments E1 to E7 take 154 s. The notebook runs 29 of 29 code cells. `slurms/mppi_accelerator.sh` (Slurm 26171642): the notebook selects the GPU by itself. |
+| GPU MPC lesson | `tools/submit.sh slurms/mpcgpu_demo.sh` (Slurm 26171347, one A100, 55 min): the upstream programs build and run for 32 to 256 knots. `pixi run --frozen -e pora python -m pytest -q fundamentals/gpu_mpc`: 35 passed, 1 skipped. |
+| XSoma lesson | `tools/submit.sh slurms/xsoma_lesson.sh` (Slurm 26171488): 55 trainings in 8 min 29 s. `tools/submit.sh slurms/xsoma_repro.sh` (Slurm 26171356, evaluation 26171455): 6 of 6 upstream runs pass the target. |
+| Flow matching lesson | `pixi run --frozen -e pora python -m pytest -q fundamentals/flow_matching`: 42 tests pass in 12 s. `python -m fundamentals.flow_matching.experiments`: 9 experiments in 113 s on one CPU node (2026-12-08). |
+| plain_slam lesson | `tools/submit.sh slurms/plain_slam.sh` (Slurm 26017718): 40 tests pass, 116 runs in 23 min with 10 workers. LIO: ATE 5.2 ± 0.9 cm on 132 m over 5 seeds. SLAM with the upstream loop parameters diverged in 5 of 5 seeds. With `error_average_th` 0.2 the ATE is 3.5 ± 0.2 cm. |
+| exploy export step | `tools/submit.sh slurms/exploy_export.sh` on 2026-11-28 (Slurm 26014560): 60 exploy tests, 16 of our tests and 154 C++ tests passed. The ONNX file equals the PyTorch policy on 1,000 states (largest difference 7.63e-6). |
+| RP1 audit and sim-to-sim | `tools/submit.sh slurms/rp1_audit.sh` on 2026-11-29 (Slurm 26017571): 67 tests passed. 6 shipped policies walk in plain MuJoCo: 0 falls in 240 episodes. |
+| RP1 full training | `tools/submit.sh --export=ALL,MAX_ITERATIONS=9001 slurms/rp1_train.sh` (Slurm 26017925): 9,001 iterations in 5 h 15 min. Its policy tracks like the shipped one: forward speed error 0.034 against 0.022 m/s, not distinguishable on 20 paired commands. |
+| Interactive math | `interactive_math/check.py --drag --wasm`, one run for each notebook, 2026-11-30: 41 of 41 notebooks pass all 8 checks. 612 tests pass. 369 of 369 draggable numbers change an output. Recall deck: 245 cards. The recall app passes 4 tests. |
+
+| Note | What to do |
+|---|---|
+| CIFAR-10 download is slow from the cluster. | The data is in `pora_work/ch09/exercises/data/` on this machine. Git does not track it. On a new machine, run the download cell one time without a limit. |
+| `ch18/exercises/advantage_actor_critic.ipynb` starts a virtual display. | `Xvfb` is present on the nodes of our cluster at `/usr/bin/Xvfb`. No action is necessary. |
+| Slider widgets do not move in a headless run. | The tool runs the cell with the start value. Use JupyterLab to move the slider. |
+| The repository `pora-exercises` has no license file. | The public copy of this repository leaves `pora_work/` out. Do not publish your work copy. |
+| The lesson code in `fundamentals/closed_loop/` solves the five `ch03` exercises. | Do the notebooks first. |

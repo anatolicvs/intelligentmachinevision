@@ -1,0 +1,90 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 13` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "04-lerobot"
+section = "How We Used Hugging Face in This Course"
+facts = ["so101_teleop_vials_rack_left_real_50", "merged simulation teleop datasets"]
+used_in = "Overview, Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/04-lerobot.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "datasets-and-models"
+section = "Datasets"
+facts = ["75 sim-only teleoperation demonstrations", "5 real-world teleoperation demonstrations", "75 sim + 7 Cosmos-augmented episodes", "75 sim + 70 Cosmos-augmented episodes"]
+used_in = "Ex 3, Extension"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/datasets-and-models.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "datasets-and-models"
+section = "Models"
+facts = ["co-trained (75 sim + 50 real)"]
+used_in = "Source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/datasets-and-models.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "13-strategy2-cotraining"
+section = "What Is Co-Training?"
+facts = ["real demonstration data (5 episodes)"]
+used_in = "Source pitfall"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/13-strategy2-cotraining.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "10-groot"
+section = "Hands-On: Run GR00T Post-Training Yourself"
+facts = ["convert_v3_to_v2.py", "\"original_key\": \"observation.images.ego\"", "\"original_key\": \"observation.images.external_D455\""]
+used_in = "Ex 1, Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/10-groot.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "11-sim-evaluation"
+section = "Terminal 2 (`teleop-docker` container) — Evaluation rollout"
+facts = ["\"external_D455\": \"front\"", "\"ego\": \"wrist\"", "place it in the yellow rack"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/11-sim-evaluation.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "08-operating-so101"
+section = "Camera Setup"
+facts = ["camera assignment is critical", "the policy will fail"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/08-operating-so101.html"
+
+[[ref]]
+path = "sim-to-real-so-101"
+page = "14-strategy3-cosmos"
+section = "What Policy Are We Running?"
+facts = ["75 sim episodes + 70 Cosmos-augmented episodes"]
+used_in = "Extension"
+url = "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/14-strategy3-cosmos.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "agentic-workflows/04-data-preparation"
+section = "What Happens Under the Hood?"
+facts = ["detect dimensions and camera keys", "while preserving trajectories"]
+used_in = "Ex 2, Extension"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/agentic-workflows/04-data-preparation.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "agentic-workflows/07-build-your-own-workflow"
+section = "Choose Components"
+facts = ["is the source of truth"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/agentic-workflows/07-build-your-own-workflow.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "training-healthcare-robots-from-scratch/03-data-collection/02-state-machine"
+section = "Prepare the Collected Dataset"
+facts = ["convert_hdf5_to_lerobot.py"]
+used_in = "Not run here"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/03-data-collection/02-state-machine.html"

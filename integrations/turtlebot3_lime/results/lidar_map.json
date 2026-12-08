@@ -1,0 +1,34 @@
+{
+ "one_scan": {
+  "beams": 360,
+  "no_return": 63,
+  "nearest_m": 1.722517,
+  "farthest_m": 3.475409
+ },
+ "box_map_against_upstream_map": {
+  "cells": 13824,
+  "equal_cells": 13081,
+  "occupied_boxes": 1120,
+  "occupied_upstream": 1863,
+  "only_in_boxes": 0,
+  "only_in_upstream": 743,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "scans": 638,
+ "fixed scan, true pose": {
+  "occupied_cells": 819,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "raw scan, true pose": {
+  "occupied_cells": 1146,
+  "precision": 0.948517,
+  "recall": 1.0
+ },
+ "fixed scan, odometry": {
+  "occupied_cells": 1160,
+  "precision": 1.0,
+  "recall": 1.0
+ }
+}

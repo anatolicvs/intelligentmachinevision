@@ -1,0 +1,30 @@
+{
+ "counts": {
+  "agree": 2,
+  "differ": 0,
+  "open": 1
+ },
+ "checks": [
+  {
+   "group": "ros-env",
+   "claim": "colcon finds the packages of the workspace",
+   "source": "ros2_ws/src/",
+   "ok": true,
+   "detail": "colcon list: lime_isaac_bringup, lime_isaac_moveit, lime_yolo, turtlebot3_lime_description, turtlebot3_lime_moveit_config"
+  },
+  {
+   "group": "ros-env",
+   "claim": "the URDF parser of ROS 2 reads the robot description",
+   "source": "assets/urdf/turtlebot3_lime.urdf",
+   "ok": true,
+   "detail": "check_urdf: root link base_footprint, 30 child lines"
+  },
+  {
+   "group": "ros-env",
+   "claim": "each launch file builds its launch description",
+   "source": "ros2_ws/src/lime_*/launch/",
+   "ok": null,
+   "detail": "8 build: lime_full.launch.py, navigation.launch.py, robot_state_publisher.launch.py, slam.launch.py, tidy.launch.py, view_robot.launch.py, view_sensors.launch.py, yolo.launch.py; 1 do not: moveit.launch.py: ModuleNotFoundError No module named 'moveit_configs_utils'"
+  }
+ ]
+}

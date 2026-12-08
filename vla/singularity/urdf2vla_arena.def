@@ -1,0 +1,58 @@
+Bootstrap: docker
+From: nvcr.io/nvidia/isaac-sim:6.2.0
+
+%labels
+    Author intelligentmachinevision
+    Description urdf2vla Simulation Container (Isaac Sim 6.2.0 + Isaac Lab 3.0.0 + Isaac Lab Arena b9e37c5) for Singularity HPC clusters
+
+%help
+    Replaces urdf2vla's Docker image `urdf2vla/isaaclab_arena:b9e37c5` on EL9 HPC
+    clusters running Singularity (no Docker daemon).
+
+    Build on a node with internet access & >= 100 GB scratch:
+        bash vla/singularity/build_containers.sh arena
+    Run on an RTX GPU node (L40S / RTX6000 / A6000):
+        vla/singularity/run_sim.sh -m urdf2vla.sim.entry launch_sim --project projects/franka
+
+%post
+    set -eux
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates curl git build-essential cmake ffmpeg \
+        libgl1 libglu1-mesa libglib2.0-0 libsm6 libxext6 libxrender1 \
+        libvulkan1 libegl1 \
+        && rm -rf /var/lib/apt/lists/*
+
+    # Install uv for Isaac Lab 3.0 / Arena dependency resolution
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh
+
+    # Clone Isaac Lab Arena pinned to urdf2vla's verified commit (b9e37c5, Isaac Lab 3.0.0)
+    mkdir -p /workspaces
+    git clone --filter=blob:none https://github.com/isaac-sim/IsaacLab-Arena.git /workspaces/isaaclab_arena
+    cd /workspaces/isaaclab_arena
+    git checkout --detach b9e37c549df8985701c49b24ea454d403496bc9f
+    git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive
+
+    # Install Isaac Lab + Arena + urdf2vla sim-side deps (h5py, msgpack, pyzmq, pydantic, pyyaml, imageio-ffmpeg)
+    export ISAACSIM_PATH=/isaac-sim
+    ln -sf /isaac-sim /workspaces/isaaclab_arena/submodules/IsaacLab/_isaac_sim || true
+    /workspaces/isaaclab_arena/submodules/IsaacLab/isaaclab.sh --install || true
+    /workspaces/isaaclab_arena/submodules/IsaacLab/isaaclab.sh -p -m pip install --no-cache-dir \
+        h5py msgpack pyzmq pydantic pyyaml imageio imageio-ffmpeg rerun-sdk
+
+    # run_sim.sh binds $HOME at its host path. Singularity creates missing bind points (underlay or overlay).
+    mkdir -p /workspace /tmp/vla_sim_cache
+
+%environment
+    export ACCEPT_EULA=Y
+    export PRIVACY_CONSENT=Y
+    export OMNI_KIT_ACCEPT_EULA=YES
+    export HDF5_USE_FILE_LOCKING=FALSE
+    export ISAACSIM_PATH=/isaac-sim
+    export XDG_CACHE_HOME="${VLA_CACHE_ROOT:-/tmp/vla_sim_cache}/xdg_cache"
+    export XDG_DATA_HOME="${VLA_CACHE_ROOT:-/tmp/vla_sim_cache}/xdg_data"
+    export OMNI_CACHE_DIR="${VLA_CACHE_ROOT:-/tmp/vla_sim_cache}/omni_cache"
+    export OMNI_USER_DATA_DIR="${VLA_CACHE_ROOT:-/tmp/vla_sim_cache}/omni_data"
+
+%runscript
+    exec /workspaces/isaaclab_arena/submodules/IsaacLab/isaaclab.sh -p "$@"

@@ -1,0 +1,58 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 01` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "getting-started/workspace-preferences"
+section = "Axis, Units, and Reference Defaults"
+facts = ["from 1 to 0.001", "with a value of 10", "Scale:unitsResolve", "1 unit as 1 meter"]
+used_in = "Ex 1, Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/getting-started/workspace-preferences.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "getting-started/workspace-preferences"
+section = "Standards Reference"
+facts = ["Default is Y-up", "working with Z-up"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/getting-started/workspace-preferences.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "getting-started/course-application-access"
+section = "Workspace Preferences"
+facts = ["Up Axis: Z-Up", "Meters Per Unit: 0.001"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/getting-started/course-application-access.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/01-building-a-simple-robot"
+section = "Simulating Physics With a Ground Plane"
+facts = ["the default unit in Isaac Sim is meters"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/01-building-a-simple-robot.html"
+
+[[ref]]
+path = "getting-started-with-isaac-sim"
+page = "building-your-first-robot-in-isaac-sim/01-building-a-simple-robot"
+section = "Enabling Physics in the Scene"
+facts = ["the up/down axis is in Z"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/building-your-first-robot-in-isaac-sim/01-building-a-simple-robot.html"
+
+[[ref]]
+path = "physical-ai-agent-bootcamp"
+page = "lab-1-rtx-viewport/establish-the-cube-link"
+section = "1. Inspect — Define the Object and Transform Contract"
+facts = ["15 authored scene units"]
+used_in = "Ex 1, gap check"
+url = "https://docs.nvidia.com/learning/physical-ai/physical-ai-agent-bootcamp/latest/lab-1-rtx-viewport/establish-the-cube-link.html"
+
+[[ref]]
+path = "assembling-digital-twins"
+page = "getting-started/asset-validator-troubleshooting"
+section = "Common Issues and Easy Fixes"
+facts = ["No or invalid up axis/units"]
+used_in = "Ex 3"
+url = "https://docs.nvidia.com/learning/physical-ai/assembling-digital-twins/latest/getting-started/asset-validator-troubleshooting.html"

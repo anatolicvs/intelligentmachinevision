@@ -1,0 +1,716 @@
+{
+ "generated_by": "integrations/modelopt_inference/rollout_so101.py",
+ "model": "so101_vision",
+ "host": "node-2076",
+ "device": "cpu",
+ "env": "SO101PickCubeVision",
+ "simulation": "plain CPU MuJoCo (impl cpp), 200 steps for each episode",
+ "policy": "policy_int8.onnx",
+ "episodes": 100,
+ "seed": 0,
+ "success_rate": 0.91,
+ "successes": 91,
+ "seconds": 355.9,
+ "per_episode": [
+  {
+   "reaching_dist": 0.011315368115901947,
+   "bringing_dist": 0.02542181871831417,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.01754283905029297,
+   "bringing_dist": 0.021113304421305656,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.012502375990152359,
+   "bringing_dist": 0.0037039718590676785,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.007570086978375912,
+   "bringing_dist": 0.012276324443519115,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.019865762442350388,
+   "bringing_dist": 0.02272120490670204,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.0080213388428092,
+   "bringing_dist": 0.0071829985827207565,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.014087513089179993,
+   "bringing_dist": 0.017937764525413513,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.013224462047219276,
+   "bringing_dist": 0.09494471549987793,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.004338753409683704,
+   "bringing_dist": 0.010661485604941845,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.010209769941866398,
+   "bringing_dist": 0.02016458660364151,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.00865374505519867,
+   "bringing_dist": 0.021396106109023094,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008159861899912357,
+   "bringing_dist": 0.021012281998991966,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.016756314784288406,
+   "bringing_dist": 0.02908608503639698,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.20178067684173584,
+   "bringing_dist": 0.21950270235538483,
+   "cube_lifted": 0.0,
+   "success": 0.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008722548373043537,
+   "bringing_dist": 0.02818995527923107,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.021547961980104446,
+   "bringing_dist": 0.02016444504261017,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.0033083558082580566,
+   "bringing_dist": 0.1231788769364357,
+   "cube_lifted": 1.0,
+   "success": 0.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.007416030392050743,
+   "bringing_dist": 0.0032014695461839437,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008690626360476017,
+   "bringing_dist": 0.039630770683288574,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.007740708999335766,
+   "bringing_dist": 0.023709110915660858,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.015408114530146122,
+   "bringing_dist": 0.10415605455636978,
+   "cube_lifted": 1.0,
+   "success": 0.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.022048380225896835,
+   "bringing_dist": 0.042212795466184616,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.015804147347807884,
+   "bringing_dist": 0.04440590739250183,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.009640434756875038,
+   "bringing_dist": 0.008885945193469524,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.016175245866179466,
+   "bringing_dist": 0.04092467203736305,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008651230484247208,
+   "bringing_dist": 0.018748341128230095,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.007557372562587261,
+   "bringing_dist": 0.01628323830664158,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.016872866079211235,
+   "bringing_dist": 0.0232065562158823,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.02075449377298355,
+   "bringing_dist": 0.02028883807361126,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008393571712076664,
+   "bringing_dist": 0.036975208669900894,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.015764562413096428,
+   "bringing_dist": 0.10662467777729034,
+   "cube_lifted": 1.0,
+   "success": 0.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.00877402350306511,
+   "bringing_dist": 0.008958712220191956,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.06790046393871307,
+   "bringing_dist": 0.15142711997032166,
+   "cube_lifted": 1.0,
+   "success": 0.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.011672456748783588,
+   "bringing_dist": 0.026962315663695335,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.00916988030076027,
+   "bringing_dist": 0.029120059683918953,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008638551458716393,
+   "bringing_dist": 0.013843019492924213,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.015670396387577057,
+   "bringing_dist": 0.06962917000055313,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008492078632116318,
+   "bringing_dist": 0.06911518424749374,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008399364538490772,
+   "bringing_dist": 0.01584506221115589,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.017517026513814926,
+   "bringing_dist": 0.022562745958566666,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.011293221265077591,
+   "bringing_dist": 0.02719513140618801,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.19300630688667297,
+   "bringing_dist": 0.21203771233558655,
+   "cube_lifted": 0.0,
+   "success": 0.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.004884820897132158,
+   "bringing_dist": 0.02500586211681366,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.01653127744793892,
+   "bringing_dist": 0.03344470635056496,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.00950662512332201,
+   "bringing_dist": 0.01262672059237957,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008152195252478123,
+   "bringing_dist": 0.01716938056051731,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.00840725377202034,
+   "bringing_dist": 0.014741233550012112,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.00774070480838418,
+   "bringing_dist": 0.019312215968966484,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.010840512812137604,
+   "bringing_dist": 0.05863892287015915,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008694983087480068,
+   "bringing_dist": 0.013177529908716679,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.011126149445772171,
+   "bringing_dist": 0.039105694741010666,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.021729636937379837,
+   "bringing_dist": 0.030402153730392456,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.012857490219175816,
+   "bringing_dist": 0.021604418754577637,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.01579495705664158,
+   "bringing_dist": 0.029331820085644722,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.010698540136218071,
+   "bringing_dist": 0.14409524202346802,
+   "cube_lifted": 1.0,
+   "success": 0.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.009849452413618565,
+   "bringing_dist": 0.014456900767982006,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008701393380761147,
+   "bringing_dist": 0.00688575254753232,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.007574864663183689,
+   "bringing_dist": 0.036019135266542435,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008955511264503002,
+   "bringing_dist": 0.04348388686776161,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.018921256065368652,
+   "bringing_dist": 0.04401252418756485,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.006393875926733017,
+   "bringing_dist": 0.02467522583901882,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.01006436999887228,
+   "bringing_dist": 0.017717396840453148,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.007861281745135784,
+   "bringing_dist": 0.018493298441171646,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.017548702657222748,
+   "bringing_dist": 0.047355204820632935,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.007539715617895126,
+   "bringing_dist": 0.010116137564182281,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.004190326202660799,
+   "bringing_dist": 0.028818633407354355,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.010514451190829277,
+   "bringing_dist": 0.04404109716415405,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.009850215166807175,
+   "bringing_dist": 0.01598423533141613,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.012910449877381325,
+   "bringing_dist": 0.03580053523182869,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.013688910752534866,
+   "bringing_dist": 0.011224014684557915,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.009883761405944824,
+   "bringing_dist": 0.16995690762996674,
+   "cube_lifted": 1.0,
+   "success": 0.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.0062098721973598,
+   "bringing_dist": 0.015275315381586552,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.010639741085469723,
+   "bringing_dist": 0.03257359191775322,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.01014388632029295,
+   "bringing_dist": 0.014061717316508293,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.009009557776153088,
+   "bringing_dist": 0.0340067595243454,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.011430080980062485,
+   "bringing_dist": 0.013644592836499214,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.00740946177393198,
+   "bringing_dist": 0.03831173852086067,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.007810803130269051,
+   "bringing_dist": 0.006892617326229811,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.024233054369688034,
+   "bringing_dist": 0.026714878156781197,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.007741271052509546,
+   "bringing_dist": 0.032077498733997345,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.009179305285215378,
+   "bringing_dist": 0.040083251893520355,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.011304818093776703,
+   "bringing_dist": 0.03269451484084129,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.007630980107933283,
+   "bringing_dist": 0.004248172044754028,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.013509728945791721,
+   "bringing_dist": 0.021338090300559998,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.011294818483293056,
+   "bringing_dist": 0.005481544882059097,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.01320989616215229,
+   "bringing_dist": 0.11665717512369156,
+   "cube_lifted": 1.0,
+   "success": 0.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.004172980785369873,
+   "bringing_dist": 0.013318785466253757,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.009063268080353737,
+   "bringing_dist": 0.036361467093229294,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.010066336952149868,
+   "bringing_dist": 0.016831036657094955,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.007884837687015533,
+   "bringing_dist": 0.018540510907769203,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008788766339421272,
+   "bringing_dist": 0.00330810877494514,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008279704488813877,
+   "bringing_dist": 0.003967374097555876,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.005746533628553152,
+   "bringing_dist": 0.019131019711494446,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.01128820888698101,
+   "bringing_dist": 0.024909336119890213,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.014605939388275146,
+   "bringing_dist": 0.02214617095887661,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.017856117337942123,
+   "bringing_dist": 0.025683928281068802,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.009074256755411625,
+   "bringing_dist": 0.01764381304383278,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.01407691277563572,
+   "bringing_dist": 0.019437678158283234,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.008534829132258892,
+   "bringing_dist": 0.0259560476988554,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  },
+  {
+   "reaching_dist": 0.013721703551709652,
+   "bringing_dist": 0.01134468987584114,
+   "cube_lifted": 1.0,
+   "success": 1.0,
+   "steps": 200
+  }
+ ]
+}

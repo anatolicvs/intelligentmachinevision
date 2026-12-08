@@ -1,0 +1,7 @@
+# Extra source packages of the ros2srrc build (ours). install_env.sh clones each row at the commit.
+# Columns: directory, URL, branch, commit, license (read from the LICENSE file of the clone on 2026-11-28).
+# Why: third_party/ros2srrc/instructions/Installation.md:76-108 and ros2srrc_execution/package.xml:29.
+abb_ros2_msgs	https://github.com/gbartyzel/abb_ros2_msgs.git	rolling	071bb1fc2148a7cd850a1ff550c5987e67da6bdd	BSD-3-Clause
+IFRA_ObjectPose	https://github.com/IFRA-Cranfield/IFRA_ObjectPose.git	jazzy	2300467b7e66071cf7395e8fa56cab4258ae2e3c	Apache-2.0
+ros2_RobotiqGripper	https://github.com/IFRA-Cranfield/ros2_RobotiqGripper.git	jazzy	7e13464e60247d80b79234bc86cccaee97a1f912	Apache-2.0
+IFRA_LinkAttacher	https://github.com/IFRA-Cranfield/IFRA_LinkAttacher.git	jazzy	1a32b46e57b6c03183b277b8a174cef711ddc7b8	Apache-2.0

@@ -1,0 +1,61 @@
+{
+ "notebook": "offline_rl_fqi_cql_gridworld",
+ "mode": "full",
+ "host": {
+  "python": "3.12.14",
+  "cores": 96,
+  "cpu": "AMD EPYC 7402 24-Core Processor",
+  "torch": "2.14.0+cu130",
+  "numpy": "2.4.2",
+  "matplotlib": "3.11.1"
+ },
+ "seconds_of_the_headless_run": 74.0,
+ "cells": {
+  "code_cells": 16,
+  "code_cells_run": 16,
+  "code_cells_with_error": 0
+ },
+ "summary": {
+  "notebook": "offline_rl_fqi_cql_gridworld",
+  "mode": "full",
+  "host": {
+   "python": "3.12.14",
+   "cores": 96,
+   "cpu": "AMD EPYC 7402 24-Core Processor",
+   "torch": "2.14.0+cu130",
+   "numpy": "2.4.2",
+   "matplotlib": "3.11.1"
+  },
+  "tests": "8 passed in 12.26s",
+  "runs": 175,
+  "seconds_of_the_runs": 43.7,
+  "seconds_of_the_notebook": 70.1,
+  "comparison_with_the_repository": {
+   "numbers_compared": 3650,
+   "numbers_equal": 3650,
+   "numbers_within_1e-6_relative": 3650,
+   "median_relative_difference_of_the_unequal_numbers": 0.0,
+   "largest_relative_difference": 0.0,
+   "largest_abs_difference": 0.0,
+   "largest_difference_at": null,
+   "numbers_not_in_reference": 0,
+   "numbers_only_in_reference": 0,
+   "rows_equal": 175,
+   "rows_with_equal_return": 175,
+   "rows": 175,
+   "rows_in_reference": 175,
+   "rows_compared": 175,
+   "summary": {
+    "numbers_compared": 420,
+    "numbers_equal": 420,
+    "numbers_within_1e-6_relative": 420,
+    "median_relative_difference_of_the_unequal_numbers": 0.0,
+    "largest_relative_difference": 0.0,
+    "largest_abs_difference": 0.0,
+    "largest_difference_at": null,
+    "numbers_not_in_reference": 0,
+    "numbers_only_in_reference": 0
+   }
+  }
+ }
+}

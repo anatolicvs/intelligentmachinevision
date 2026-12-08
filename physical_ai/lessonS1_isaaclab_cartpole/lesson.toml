@@ -1,0 +1,14 @@
+# Lesson metadata in the format of physical_ai/course.py (lesson_meta). This is stretch lesson S1: its folder has
+# no lesson number, so physical_ai/check.py does not list it. Run its tests with pytest (README, Quickstart).
+id = "lessonS1_isaaclab_cartpole"
+title = "Isaac Lab cartpole without a container: check a training claim with physics you can write down"
+env = "pora"                      # the tests run here; they reach the Isaac Lab venv of integrations/rp1/ as an oracle
+tier = 2
+markers = ["data", "oracle", "slow"]
+budget_tests_s = 240              # measured in the Slurm job of the Verification table
+
+[forbid]                          # the tests use these as oracles
+accelerations = ["mujoco", "mujoco_warp", "newton", "warp", "torch", "isaaclab"]
+control_step = ["mujoco", "mujoco_warp", "newton", "warp", "torch", "isaaclab"]
+step_terms = ["torch", "isaaclab"]
+ledger = ["torch", "isaaclab"]

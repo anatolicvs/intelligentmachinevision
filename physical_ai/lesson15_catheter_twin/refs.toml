@@ -1,0 +1,58 @@
+# Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
+# `check.py cite --lesson 15` checks each entry against the private copy (third_party/_web/physical_ai/).
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "training-healthcare-robots-from-scratch/02-data-loading/05-converting-to-usd"
+section = "Converting to USD"
+facts = ["Groups 140 labels into 17 anatomical categories", "Applies smoothing and mesh reduction"]
+used_in = "Ex 1, Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/02-data-loading/05-converting-to-usd.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "training-healthcare-robots-from-scratch/utils/README_converter_fixes"
+section = "Expected Label Values"
+facts = ["Body: 200", "Right=5, Left=14", "33-56", "98-107"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/utils/README_converter_fixes.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "training-healthcare-robots-from-scratch/utils/README_converter_fixes"
+section = "3. Identify Issues"
+facts = ["Unexpected labels found", "Missing expected labels"]
+used_in = "Ex 1"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/utils/README_converter_fixes.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "training-healthcare-robots-from-scratch/02-data-loading/04-why-convert-to-usd"
+section = "Mesh Representation"
+facts = ["surface meshes", "volumetric data (voxels)"]
+used_in = "Ex 2"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/02-data-loading/04-why-convert-to-usd.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "agentic-workflows/08-the-skill-library"
+section = "Catheter Navigation Skills"
+facts = ["vasculature digital twin", "digitally reconstructed radiographs (DRRs)", "XPBD catheter physics", "This optional path"]
+used_in = "Overview, Ex 4"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/agentic-workflows/08-the-skill-library.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "agentic-workflows/01-overview"
+section = "What Happens Under the Hood?"
+facts = ["simulated X-ray fluoroscopy"]
+used_in = "Ex 4"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/agentic-workflows/01-overview.html"
+
+[[ref]]
+path = "getting-started-with-isaac-for-healthcare"
+page = "training-healthcare-robots-from-scratch/02-data-loading/03-maisi-synthetic-medical-data"
+section = "MAISI"
+facts = ["synthetic 3D medical images", "anatomical segmentations"]
+used_in = "Not run here"
+url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/02-data-loading/03-maisi-synthetic-medical-data.html"

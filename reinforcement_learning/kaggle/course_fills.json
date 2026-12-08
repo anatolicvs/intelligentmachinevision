@@ -1,0 +1,244 @@
+{
+ "repository": "mees-robot-learning-course/ethz-course-2026",
+ "commit": "2e089e97d84968182c1ffa2e1bc8177530feb6fe",
+ "folder": "hw4_reinforcement_learning",
+ "files": {
+  "exercises/ex2_dqn.py": {
+   "upstream_sha256": "222ff038b2d55c13003c1091a35c7934f6e4a74e51cfd61c1a3454519e11c586",
+   "filled_sha256": "2a1edf16d786cae20e34192a70aa874d3c86b639fb97e1c5624b49a3d1f24e9a",
+   "fills": [
+    [
+     40,
+     41,
+     [
+      "        self.buffer.append((state, action, reward, next_state, done))"
+     ]
+    ],
+    [
+     109,
+     111,
+     [
+      "        x = F.relu(self.fc1(x))",
+      "        return self.fc2(x)"
+     ]
+    ],
+    [
+     172,
+     172,
+     [
+      "        if np.random.random() < self.epsilon:",
+      "            return np.random.randint(self.action_dim)",
+      "        else:",
+      "            state_tensor = (",
+      "                torch.tensor(state, dtype=torch.float32).unsqueeze(0).to(self.device)",
+      "            )",
+      "            return self.q_net(state_tensor).argmax().item()"
+     ]
+    ],
+    [
+     227,
+     227,
+     [
+      "            next_q_values = self.target_q_net(next_states).max(1)[0].view(-1, 1)",
+      "            q_targets = rewards + self.gamma * next_q_values * (1 - dones)"
+     ]
+    ]
+   ]
+  },
+  "exercises/ex3_ppo.py": {
+   "upstream_sha256": "490f2a3c21b319fa2f4166efab5f852f93d0081529e433794e1bd4c98dcf37b5",
+   "filled_sha256": "dd8930550c39b8193ef3e4c7ef24bc9be1c8861356fc3a2095f94d64dcab7009",
+   "fills": [
+    [
+     93,
+     98,
+     [
+      "            action = self.actor.act(obs)",
+      "            action_clipped = torch.clamp(action, -1.0, 1.0)",
+      "            action_log_prob = self.actor.get_actions_log_prob(action)",
+      "            action_mu = self.actor.action_mean",
+      "            action_std = self.actor.action_std",
+      "            value = self.critic(obs)"
+     ]
+    ],
+    [
+     133,
+     135,
+     [
+      "        kl_per_dim = (",
+      "            torch.log(std_batch / old_std_batch)",
+      "            + (old_std_batch**2 + (old_mu_batch - mu_batch) ** 2) / (2.0 * std_batch**2)",
+      "            - 0.5",
+      "        )",
+      "        kl_per_sample = kl_per_dim.sum(dim=-1)"
+     ]
+    ],
+    [
+     169,
+     172,
+     [
+      "        ratio = torch.exp(logp_batch - old_logp_batch)",
+      "        clipped_ratio = torch.clamp(ratio, 1.0 - self.clip_ratio, 1.0 + self.clip_ratio)",
+      "        surrogate_loss = -torch.min(ratio * adv_batch, clipped_ratio * adv_batch).mean()"
+     ]
+    ],
+    [
+     188,
+     192,
+     [
+      "        value_loss_unclipped = (val_batch - ret_batch) ** 2",
+      "        value_clipped = old_val_batch + torch.clamp(",
+      "            val_batch - old_val_batch, -self.clip_ratio, self.clip_ratio",
+      "        )",
+      "        value_loss_clipped = (value_clipped - ret_batch) ** 2",
+      "        value_loss = torch.max(value_loss_unclipped, value_loss_clipped).mean()"
+     ]
+    ],
+    [
+     201,
+     201,
+     [
+      "        return -self.entropy_coeff * entropy_batch.mean()"
+     ]
+    ],
+    [
+     268,
+     269,
+     [
+      "            kl = self.compute_kl_mean(old_mu_batch, old_std_batch, mu_batch, std_batch)",
+      "            self.learning_rate = self.adjust_learning_rate(",
+      "                kl.item(), self.learning_rate",
+      "            )"
+     ]
+    ],
+    [
+     272,
+     275,
+     [
+      "            surrogate_loss = self.compute_surrogate_loss(",
+      "                logp_batch, old_logp_batch, adv_batch",
+      "            )",
+      "            value_loss = self.compute_value_loss(val_batch, old_val_batch, ret_batch)",
+      "            entropy_loss = self.compute_entropy_loss(entropy_batch)",
+      "            loss = surrogate_loss + value_loss + entropy_loss"
+     ]
+    ],
+    [
+     282,
+     282,
+     [
+      "            mean_kl += kl.item()"
+     ]
+    ]
+   ]
+  },
+  "exercises/ex4_sac.py": {
+   "upstream_sha256": "d5aa55029a811907b5b5f59a756c3abeeb4e22295c61fb33286e48e13b9ac8df",
+   "filled_sha256": "991003cd2a3b096c3a2b44bbfba931610eb074b8e9b340e8cfa643951f755b26",
+   "fills": [
+    [
+     52,
+     52,
+     [
+      ""
+     ]
+    ],
+    [
+     54,
+     54,
+     [
+      ""
+     ]
+    ],
+    [
+     136,
+     136,
+     [
+      "            action, _ = self.actor.act(obs)"
+     ]
+    ],
+    [
+     175,
+     178,
+     [
+      "            next_action, next_logp = self.actor.act(next_obs)",
+      "            q1_next, q2_next = self.critic_target(next_obs, next_action)",
+      "            q_next = torch.min(q1_next, q2_next)",
+      "            target_q = rew + self.gamma * (1 - done) * (q_next - self.alpha * next_logp)"
+     ]
+    ],
+    [
+     181,
+     181,
+     [
+      "        critic_loss = 0.5 * (",
+      "            F.mse_loss(q1_pred, target_q) + F.mse_loss(q2_pred, target_q)",
+      "        )"
+     ]
+    ],
+    [
+     207,
+     209,
+     [
+      "        q1_new, q2_new = self.critic(obs, act_new)",
+      "        q_new = torch.min(q1_new, q2_new)",
+      "        actor_loss = (self.alpha.detach() * logp_new - q_new).mean()"
+     ]
+    ],
+    [
+     233,
+     233,
+     [
+      "        alpha_loss = -(",
+      "            self.log_alpha * (logp_new + self.target_entropy).detach()",
+      "        ).mean()"
+     ]
+    ],
+    [
+     251,
+     251,
+     [
+      "                target_param.data.copy_(",
+      "                    (1.0 - self.tau) * target_param.data + self.tau * param.data",
+      "                )"
+     ]
+    ],
+    [
+     281,
+     281,
+     [
+      "        critic_loss = self.compute_critic_loss(obs, act, rew, next_obs, done)"
+     ]
+    ],
+    [
+     286,
+     286,
+     [
+      "        act_new, logp_new = self.actor.act(obs)"
+     ]
+    ],
+    [
+     288,
+     288,
+     [
+      "        actor_loss = self.compute_actor_loss(obs, act_new, logp_new)"
+     ]
+    ],
+    [
+     293,
+     293,
+     [
+      "        alpha_loss = self.compute_alpha_loss(logp_new)"
+     ]
+    ],
+    [
+     299,
+     299,
+     [
+      "        self.soft_update_targets()"
+     ]
+    ]
+   ]
+  }
+ }
+}

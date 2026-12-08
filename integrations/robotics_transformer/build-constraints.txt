@@ -1,0 +1,2 @@
+setuptools==67.6.1
+wheel==0.40.0

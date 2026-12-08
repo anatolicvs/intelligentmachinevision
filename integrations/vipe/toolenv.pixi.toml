@@ -1,0 +1,23 @@
+# pixi workspace of the CUDA 12.8 build tools for the ViPE extension (no conda). Copy it to $IMV_DATA/vipe/toolenv/pixi.toml.
+# It holds the packages of upstream envs/cu128.yml, from conda-forge. See slurms/vipe_upstream.sh.
+[workspace]
+name = "vipe-toolenv"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+cuda-version = "12.8.*"
+cuda-nvcc = "12.8.*"
+cuda-cudart-dev = "12.8.*"
+cuda-nvrtc-dev = "12.8.*"
+libcusparse-dev = "*"
+libcublas-dev = "*"
+libcusolver-dev = "*"
+libcurand-dev = "*"
+cuda-profiler-api = "12.8.*"
+eigen = "*"
+zlib = "*"
+gxx_linux-64 = "13.*"
+gcc_linux-64 = "13.*"
+ninja = "*"
+uv = "*"

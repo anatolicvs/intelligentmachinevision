@@ -1,0 +1,114 @@
+intelligentmachinevision
+Copyright 2026 Aytac Oezkan
+
+This repository is a non-profit, open-source testbed for current robot-learning technologies.
+Its original work is licensed under the Apache License, Version 2.0 (file LICENSE).
+Apache License 2.0 (January 2004) is the newest version of the Apache License.
+
+The Apache License does NOT cover the third-party material below. That material keeps its own terms.
+
+1. The git submodules under third_party/: each keeps its own license. third_party/REFERENCES.md lists them.
+2. The lessons in mobile_robotics/ can read a private copy of course material at run time (folder
+   third_party/_web/, not part of this repository). The code contains none of that material.
+3. fundamentals/iterative_mpc/figures/: 07_mujoco_strip.png and 08_mujoco_obstacle.gif show the MuSHR car
+   model of prl-mushr/mushr_mujoco_ros (BSD-3-Clause), loaded from third_party/mpc_python. The model files are
+   not in git.
+4. third_party/sketchvlm is a submodule: a pointer only. The upstream repository has no license file.
+   vla/sketch_lab/ holds no upstream file. Its method follows the paper (arXiv 2604.22875). Its tests import
+   the upstream code when the submodule is present.
+5. third_party/genz-lio is a submodule: a pointer only. The upstream program has the license GPL-2.0-only.
+   fundamentals/lidar_inertial_odometry/ holds no file and no translated function of it (commit 51527d0). The
+   method (leaf-size controller, residuals, variances, candidate voxels) and its default numbers follow the
+   paper GenZ-LIO (arXiv 2603.16273). The upstream program runs from its own wheel outside this repository.
+   data/upstream_results.json holds numbers that the program produced.
+6. third_party/ai4animationpy is a submodule: a pointer only. Its license is CC BY-NC 4.0: no commercial use.
+   integrations/ai4animation/ holds no upstream file and no upstream motion data. Its methods (codebook
+   matching, periodic autoencoder, run-time loop of 16 frames over 0.5 s) follow the papers of Starke et al.
+   (SIGGRAPH 2024, 2022) and facebookresearch/ai4animationpy at commit 0feae69 (Copyright (c) Meta Platforms,
+   Inc. and affiliates). We wrote the code ourselves from the equations. results/upstream_check.json holds
+   numbers that the upstream programs wrote. The figures show the Unitree Go1 model of MuJoCo Menagerie
+   (BSD-3-Clause, Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")).
+7. third_party/vipe is a submodule: a pointer only. The ViPE code has the license Apache-2.0 (Copyright
+   2025-2026 NVIDIA CORPORATION & AFFILIATES). The submodule also holds vendored code under CC BY-NC 4.0
+   (UniDepth), CC BY-NC-SA 4.0 (UniK3D), AGPL-3.0 (Segment and Track Anything) and the DINOv3 License; see its
+   THIRD_PARTY_LICENSES.md. integrations/vipe/ holds no upstream file and no translated function. We wrote the
+   code ourselves from the paper (arXiv 2508.10934). Two tests load upstream functions from the submodule at
+   run time. results/upstream_vipe.json holds numbers that the upstream program wrote for its sample video
+   assets/examples/DynamicRobot.mp4. figures/upstream_paths.png shows camera paths only, no video frame. The
+   runs used only weights with permissive licenses (MIT, Apache-2.0, BSD-3-Clause); the weights stay outside
+   the repository.
+8. third_party/lingbot-vla is a submodule: a pointer only. Its code has the license Apache-2.0 (Copyright
+   [2026] [Robbyant Team]; LEGAL.md: the Chinese comments govern when comments conflict). vla/lingbot_vla/
+   holds no upstream file and no copied function. We wrote the code from the paper (arXiv 2601.18692) and the
+   code at commit 4eb34b7. The tests import the upstream code when the submodule is present. The checkpoints
+   robbyant/lingbot-vla-4b* are not in git. Their model card says Apache-2.0; the weights continue
+   Qwen/Qwen2.5-VL-3B-Instruct (Qwen Research License). vla/lingbot_vla/results/real_model.json holds numbers
+   that the upstream model produced on frames of hxma/RoboTwin-LeRobot-v3.0 (tag apache-2.0, a conversion of
+   RoboTwin 2.0, MIT).
+9. third_party/asimov-1 is a submodule: a pointer only. Its hardware, CAD and model files have the license
+   CERN-OHL-S-2.0; its software has the license GPL-2.0. integrations/asimov_1/ holds no upstream file and no
+   translated upstream code: it reads the MJCF and the URDF from the submodule at run time. model.py holds
+   specification numbers of the manual at https://docs.asimov.inc (actuator ratings, joint ranges), each with
+   its page. demo.py draws images of the upstream meshes; this repository holds none of them.
+
+Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
+- integrations/asimov_1/: actuators.template_gains and actuators.torque_speed_limits write again the gain rule of
+  asset_zoo/robots/unitree_g1/g1_constants.py (lines 112 to 123) and the DC clip of actuator/dc_actuator.py
+  (lines 44 to 49) of mjlab 1.6.1 (Apache-2.0, The MjLab Developers). mjlab_task.py imports the mjlab G1
+  velocity task and changes only the robot items.
+- isaac-sim/: tutorials adapted from turtlebot3-lime-isaac-sim (Apache-2.0).
+- integrations/turtlebot3_lime/: model/upstream_facts.json holds the numbers of the robot description and the bounds
+  of its meshes from an-robotics/turtlebot3-lime-isaac-sim at commit 15eb2f6 (Apache-2.0, Copyright 2026 An
+  (an-robotics)); that description comes from ROBOTIS-JAPAN-GIT/turtlebot3_lime (Apache-2.0). room.py holds the
+  numbers of isaac/common/scene.py. arm.top_down_ik, perception.long_object, perception.round_object, the base laws
+  in skills.py and mission.pick_and_place follow scripts/mission.py; sensors.scan_fix follows scripts/scan_fix.py;
+  skills.follow_route and mapping.compare_maps follow isaac/14_slam.py; mission.build_patrol_tree follows
+  scripts/patrol.py. We rewrote each part for MuJoCo. No upstream file and no mesh is in this folder.
+- vla/: the curriculum adapted from urdf2vla (Apache-2.0).
+- assets/readme/: renders of the SO-ARM100 arm by The Robot Studio (Apache-2.0), model from
+  MuJoCo Menagerie (Apache-2.0). See assets/readme/CREDITS.md.
+- interactive_math/_site/: single-file exports made with marimo (Apache-2.0).
+- fundamentals/physics_priors/{results/catalog_extract.json, READING_LIST.md, MAP.md}: titles, years, venues,
+  links and labels of 73 selected references, and README line numbers, copied from the catalog
+  TUM-AVS/survey-physics-embedded-robot-learning at commit 1c59576 (Apache-2.0; authors per its CITATION.cff:
+  Piccinini et al.). The selection, the counts and the map are ours. No upstream figure is copied.
+- integrations/vabar/: the sampler follows the method of VABAR tasks/tool_hanging/layouts.py (Apache-2.0);
+  paper_data.py holds numbers of the VABAR paper (arXiv 2611.06881, CC BY 4.0).
+- integrations/dimos/: the refusal text, the protocol answers and the tool-record layout in mechanism.py, and the module
+  patterns in dimos_app.py, follow dimensionalOS/dimos at commit c9c5595 (Apache-2.0, Copyright 2025 Dimensional Inc.).
+  No upstream file is copied. The robot model comes from MuJoCo Menagerie (Apache-2.0) through its submodule.
+- integrations/video_to_data/: the functions of wrench.py, segment.py and the helper wrench in ground.py follow the
+  math of nvidia-isaac/video_to_data at commit 1e862a8 (Apache-2.0, Copyright (c) 2026 NVIDIA CORPORATION &
+  AFFILIATES). No upstream file is copied. results/upstream_oracle.json holds statistics computed from the
+  CC BY 4.0 sample sequence of that repository.
+- integrations/robotics_transformer/patches/tensor2robot-ed816f4-tf2.patch: a patch for google-research/tensor2robot
+  at commit ed816f4 (Apache-2.0, Copyright 2022 The Tensor2Robot Authors). It holds lines of utils/tensorspec_utils.py.
+- vla/vla_lab/rt_action_tokens.py: a NumPy port of tokenizers/action_tokenizer.py of
+  google-research/robotics_transformer at commit 4569641 (Apache-2.0, Copyright 2022 Google LLC).
+- fundamentals/mujoco_basics/tutorial.ipynb: the MuJoCo tutorial notebook of google-deepmind/mujoco
+  (Apache-2.0, commit 4fd02699). We changed cells 0, 2 and 92 so that it runs in the pixi environment of
+  this repository; cell 0 states the changes.
+- vla/vla_lab/compvla_methods.py: the label rule and the twist integration follow datasets_convert/utils.py and
+  models/compvla/pytorch_compvla.py of compvla/CompVLA at commit 8393e22 (Apache-2.0). We wrote the file from the
+  paper and tested it against that code.
+
+Work that follows MIT-licensed projects (their copyright notices apply to the adapted parts):
+- fundamentals/iterative_mpc/: the formulation of the controller (model, cost, limits, iteration, corridor), the
+  track and all default numbers follow mcarfagno/mpc_python at commit 540012d (MIT, Copyright (c) 2022 mcarfagno).
+  We wrote the code ourselves and tested it against that code. The folder holds no file of that project.
+- integrations/rua/: the compiler rules and diagnostic texts in jobs.py, the plant loop in plant.py and server.json
+  follow Hebbian-Robotics/rua at commit 3aca310 (MIT, Copyright (c) 2026 Hebbian Robotics). No upstream file is copied.
+- fundamentals/mppi/: the teaching order, the moving-average smoothing and the form of the animations follow
+  MizuhoAOKI/python_simple_mppi at commit ee3e3bf (MIT, Copyright (c) 2023 MizuhoAOKI). The folder holds no upstream file.
+- integrations/xsoma/: five functions follow the structure of functions of nico-bohlinger/xsoma at commit 411e629
+  (MIT, Copyright (c) 2026 Nico Bohlinger). No upstream file is copied.
+- fundamentals/gpu_mpc/: the method (Schur complement, GBD-PCG, symmetric stair preconditioner, line search) follows
+  A2R-Lab/MPCGPU at commit 3a55f78 (MIT, Copyright (c) 2026 MPCGPU contributors) and its paper. We wrote the code
+  ourselves. The folder holds no source file of that project. data/iiwa_schur_n64.npz and
+  figures/mpcgpu_upstream_results.json hold numbers that the upstream programs wrote.
+
+Results computed from CC BY 4.0 data (attribution):
+- vla/figures/compvla/labels.json and labels.png, and the files in integrations/compvla/results/ and
+  integrations/compvla/figures/: statistics, test results and plots of the CompVLA demonstration data set
+  (Kim et al., 2026, https://compvla.github.io , CC BY 4.0). The data set itself is not in git.
+  Model weights that we train from lerobot/pi0_base (Gemma license) are not in git either.

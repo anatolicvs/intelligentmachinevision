@@ -1,0 +1,566 @@
+{
+ "generated_by": "integrations/modelopt_inference/build.py",
+ "device": "cpu",
+ "host": "node-2076",
+ "versions": {
+  "python": "3.12.16",
+  "torch": "2.15.0+cu132",
+  "nvidia-modelopt": "0.48.0",
+  "onnx": "1.21.0",
+  "onnxruntime": "1.30.0",
+  "numpy": "2.5.5"
+ },
+ "models": {
+  "rp1_flat": {
+   "title": "RP1 humanoid, 24 joints, flat-floor walking (PPO, state MLP)",
+   "kind": "mlp",
+   "parameters": 292248,
+   "obs_dim": 243,
+   "action_dim": 24,
+   "training_checkpoint_bytes": 8171381,
+   "observations": {
+    "model": "rp1_flat",
+    "policy_file": "policy.onnx",
+    "episodes": 20,
+    "seconds": 10.0,
+    "simulation": "plain CPU MuJoCo, deploy timing",
+    "calib": {
+     "seed0": 1000,
+     "samples": 10000,
+     "falls": 0
+    },
+    "heldout": {
+     "seed0": 5000,
+     "samples": 10000,
+     "falls": 0
+    }
+   },
+   "action_std_heldout": 0.6278996467590332,
+   "our_module_vs_training_stack": {
+    "rmse": 1.1027868295408827e-07,
+    "mean_abs": 7.907633795790995e-08,
+    "max_abs": 1.1920928955078125e-06,
+    "rmse_relative_to_action_std": 1.756310636845259e-07
+   },
+   "recipe": {
+    "name": "int8",
+    "text": "INT8 weights for each output channel, INT8 inputs for each layer, max calibration",
+    "calibration_samples": 10000,
+    "active_quantizers": 8
+   },
+   "save_restore": {
+    "samples": 10000,
+    "quantized_vs_baseline": {
+     "bitwise_equal": false,
+     "max_abs_diff": 0.1490025520324707
+    },
+    "files": {
+     "policy.modelopt.pth": 1190071,
+     "modelopt_state.pth": 7255,
+     "weights.pth": 1182567
+    },
+    "state_dict_keys": {
+     "baseline": 12,
+     "quantized": 20,
+     "quantizer_scales": 8
+    },
+    "modelopt_modes": [
+     "quantize",
+     "max_calibrate"
+    ],
+    "cases": {
+     "full_restore": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+     },
+     "split_restore": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+     },
+     "weights_only_strict": {
+      "raised": "RuntimeError: Error(s) in loading state_dict for MlpActor: Unexpected key(s) in state_dict: \"mlp.0.input_quantizer._amax\", \"mlp.0.weight_quantizer._amax\", \"mlp.2.input_quantizer._amax\", \"mlp.2.weight_quantizer._amax\", \"mlp.4.input_quantizer._amax\", \"mlp.4.weight_quantizer._"
+     },
+     "weights_only_not_strict": {
+      "ignored_keys": 8,
+      "vs_baseline": {
+       "bitwise_equal": true,
+       "max_abs_diff": 0.0
+      },
+      "vs_quantized": {
+       "bitwise_equal": false,
+       "max_abs_diff": 0.1490025520324707
+      }
+     },
+     "state_with_old_weights": {
+      "raised": "ValueError: Negative values in amax"
+     },
+     "weights_before_state": {
+      "raised": "ValueError: Negative values in amax"
+     }
+    }
+   },
+   "fake_quant_vs_baseline": {
+    "rmse": 0.015413611910286734,
+    "mean_abs": 0.011021510493027017,
+    "max_abs": 0.1490025520324707,
+    "rmse_relative_to_action_std": 0.024547890694375993
+   },
+   "onnx": {
+    "policy_fp32.onnx": {
+     "bytes": 1172752,
+     "nodes": {
+      "Div": 1,
+      "Elu": 3,
+      "Gemm": 4,
+      "Sub": 1
+     },
+     "initializer_types": {
+      "FLOAT": 10
+     },
+     "onnxruntime_cpu_vs_pytorch_source": {
+      "rmse": 1.1027868295408827e-07,
+      "mean_abs": 7.907633795790995e-08,
+      "max_abs": 1.1920928955078125e-06,
+      "rmse_relative_to_action_std": 1.7563106368793637e-07
+     },
+     "onnxruntime_cpu_vs_baseline": {
+      "rmse": 1.1027868295408827e-07,
+      "mean_abs": 7.907633795790995e-08,
+      "max_abs": 1.1920928955078125e-06,
+      "rmse_relative_to_action_std": 1.7563106368793637e-07
+     }
+    },
+    "policy_int8.onnx": {
+     "bytes": 310729,
+     "nodes": {
+      "Constant": 16,
+      "DequantizeLinear": 8,
+      "Div": 1,
+      "Elu": 3,
+      "Gemm": 4,
+      "QuantizeLinear": 4,
+      "Sub": 1
+     },
+     "initializer_types": {
+      "FLOAT": 6,
+      "INT8": 4
+     },
+     "onnxruntime_cpu_vs_pytorch_source": {
+      "rmse": 0.00021430831215549806,
+      "mean_abs": 4.466836288823591e-06,
+      "max_abs": 0.04715806245803833,
+      "rmse_relative_to_action_std": 0.00034077439949209903
+     },
+     "onnxruntime_cpu_vs_baseline": {
+      "rmse": 0.01541364471039521,
+      "mean_abs": 0.011021448468049979,
+      "max_abs": 0.14900243282318115,
+      "rmse_relative_to_action_std": 0.02454794293219555
+     }
+    },
+    "policy_int8_qdq_weights.onnx": {
+     "bytes": 1185825,
+     "nodes": {
+      "Constant": 16,
+      "DequantizeLinear": 8,
+      "Div": 1,
+      "Elu": 3,
+      "Gemm": 4,
+      "QuantizeLinear": 8,
+      "Sub": 1
+     },
+     "initializer_types": {
+      "FLOAT": 10
+     },
+     "onnxruntime_cpu_vs_pytorch_source": {
+      "rmse": 0.00021430831215549806,
+      "mean_abs": 4.466836288823591e-06,
+      "max_abs": 0.04715806245803833,
+      "rmse_relative_to_action_std": 0.00034077439949209903
+     },
+     "onnxruntime_cpu_vs_baseline": {
+      "rmse": 0.01541364471039521,
+      "mean_abs": 0.011021448468049979,
+      "max_abs": 0.14900243282318115,
+      "rmse_relative_to_action_std": 0.02454794293219555
+     }
+    }
+   },
+   "recipes_fake_quant_vs_baseline": {
+    "int8": {
+     "active_quantizers": 8,
+     "rmse": 0.015413611910286734,
+     "mean_abs": 0.011021510493027017,
+     "max_abs": 0.1490025520324707,
+     "rmse_relative_to_action_std": 0.024547890694375993
+    },
+    "int8_fp_first_input": {
+     "active_quantizers": 7,
+     "rmse": 0.010715401932589524,
+     "mean_abs": 0.008163861732143413,
+     "max_abs": 0.07525050640106201,
+     "rmse_relative_to_action_std": 0.01706546894514484
+    },
+    "int8_weights_only": {
+     "active_quantizers": 4,
+     "rmse": 0.004337892136559513,
+     "mean_abs": 0.0032750648303777174,
+     "max_abs": 0.02211284637451172,
+     "rmse_relative_to_action_std": 0.006908575526102963
+    }
+   },
+   "calibration_study": [
+    {
+     "samples": 128,
+     "selection": "first",
+     "rmse": 0.17204696941180406,
+     "max_abs": 3.1453068256378174
+    },
+    {
+     "samples": 128,
+     "selection": "spread",
+     "rmse": 0.013391026748377886,
+     "max_abs": 0.13100934028625488
+    },
+    {
+     "samples": 512,
+     "selection": "first",
+     "rmse": 0.0585609722044971,
+     "max_abs": 1.4541105031967163
+    },
+    {
+     "samples": 512,
+     "selection": "spread",
+     "rmse": 0.014720677761724569,
+     "max_abs": 0.15583205223083496
+    },
+    {
+     "samples": 2048,
+     "selection": "first",
+     "rmse": 0.016593013595016564,
+     "max_abs": 0.9759781360626221
+    },
+    {
+     "samples": 2048,
+     "selection": "spread",
+     "rmse": 0.015245467020887105,
+     "max_abs": 0.14498960971832275
+    },
+    {
+     "samples": 10000,
+     "selection": "all",
+     "rmse": 0.015413611910286734,
+     "max_abs": 0.1490025520324707
+    }
+   ],
+   "files": {
+    "modelopt_state.pth": {
+     "bytes": 7255,
+     "sha256": "41b629e42ee3cc8a602cb6a8b52946a29cb6a26974757c0459b3ccfdb93fa73e"
+    },
+    "policy.modelopt.pth": {
+     "bytes": 1190071,
+     "sha256": "96382d652cbbf912c064309abdebe9a064150564a62aa30eb8f28fb6424b6edf"
+    },
+    "policy_fp32.onnx": {
+     "bytes": 1172752,
+     "sha256": "4b899fd413dda5d3f558a3281b7cdcdc3e463ac9bb23ba9161ff293e37e8c4cd"
+    },
+    "policy_int8.onnx": {
+     "bytes": 310729,
+     "sha256": "d95e85a4297429844cc70ef720087f508217bdcc6810065018617c4b607ea497"
+    },
+    "weights.pth": {
+     "bytes": 1182567,
+     "sha256": "0aa47a17989ee1c8582d0a00b9910a8a350a2be4dd2d647a65122ff2ed68ac98"
+    }
+   },
+   "build_seconds": 12.4
+  },
+  "so101_vision": {
+   "title": "SO-101 arm, pick a cube from a 16 x 16 camera image (PPO, CNN and MLP)",
+   "kind": "vision",
+   "parameters": 245094,
+   "obs_dim": 801,
+   "action_dim": 6,
+   "training_checkpoint_bytes": 5095989,
+   "observations": {
+    "model": "so101_vision",
+    "policy_file": "model_2999.pt",
+    "episodes": 20,
+    "simulation": "plain CPU MuJoCo (impl cpp)",
+    "calib": {
+     "seed": 100,
+     "samples": 4000,
+     "success_rate": 1.0
+    },
+    "heldout": {
+     "seed": 200,
+     "samples": 4000,
+     "success_rate": 0.9
+    }
+   },
+   "action_std_heldout": 4.367259979248047,
+   "our_module_vs_training_stack": {
+    "rmse": 1.0352789993530383e-06,
+    "mean_abs": 6.601433657730619e-07,
+    "max_abs": 1.33514404296875e-05,
+    "rmse_relative_to_action_std": 2.370545698714992e-07
+   },
+   "recipe": {
+    "name": "int8",
+    "text": "INT8 weights for each output channel, INT8 inputs for each layer, max calibration",
+    "calibration_samples": 4000,
+    "active_quantizers": 12
+   },
+   "save_restore": {
+    "samples": 4000,
+    "quantized_vs_baseline": {
+     "bitwise_equal": false,
+     "max_abs_diff": 1.0826534032821655
+    },
+    "files": {
+     "policy.modelopt.pth": 1003295,
+     "modelopt_state.pth": 9367,
+     "weights.pth": 993359
+    },
+    "state_dict_keys": {
+     "baseline": 16,
+     "quantized": 28,
+     "quantizer_scales": 12
+    },
+    "modelopt_modes": [
+     "quantize",
+     "max_calibrate"
+    ],
+    "cases": {
+     "full_restore": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+     },
+     "split_restore": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+     },
+     "weights_only_strict": {
+      "raised": "RuntimeError: Error(s) in loading state_dict for VisionActor: Unexpected key(s) in state_dict: \"cnns.camera.0.input_quantizer._amax\", \"cnns.camera.0.weight_quantizer._amax\", \"cnns.camera.2.input_quantizer._amax\", \"cnns.camera.2.weight_quantizer._amax\", \"mlp.0.input_quantize"
+     },
+     "weights_only_not_strict": {
+      "ignored_keys": 12,
+      "vs_baseline": {
+       "bitwise_equal": true,
+       "max_abs_diff": 0.0
+      },
+      "vs_quantized": {
+       "bitwise_equal": false,
+       "max_abs_diff": 1.0826534032821655
+      }
+     },
+     "state_with_old_weights": {
+      "missing_keys": 12,
+      "vs_quantized": {
+       "bitwise_equal": false,
+       "max_abs_diff": null
+      }
+     },
+     "weights_before_state": {
+      "raised": "ValueError: Negative values in amax"
+     }
+    }
+   },
+   "fake_quant_vs_baseline": {
+    "rmse": 0.14821233862315772,
+    "mean_abs": 0.11347828939580358,
+    "max_abs": 1.082653433084488,
+    "rmse_relative_to_action_std": 0.03393714443077966
+   },
+   "onnx": {
+    "policy_fp32.onnx": {
+     "bytes": 985304,
+     "nodes": {
+      "Concat": 1,
+      "Constant": 9,
+      "Conv": 2,
+      "Div": 1,
+      "Elu": 5,
+      "Flatten": 1,
+      "Gemm": 4,
+      "Reshape": 1,
+      "Slice": 2,
+      "Sub": 1
+     },
+     "initializer_types": {
+      "FLOAT": 14
+     },
+     "onnxruntime_cpu_vs_pytorch_source": {
+      "rmse": 7.506773445827595e-07,
+      "mean_abs": 5.00341954951485e-07,
+      "max_abs": 7.867813110351562e-06,
+      "rmse_relative_to_action_std": 1.7188748049373763e-07
+     },
+     "onnxruntime_cpu_vs_baseline": {
+      "rmse": 7.506773445827595e-07,
+      "mean_abs": 5.00341954951485e-07,
+      "max_abs": 7.867813110351562e-06,
+      "rmse_relative_to_action_std": 1.7188748049373763e-07
+     }
+    },
+    "policy_int8.onnx": {
+     "bytes": 267033,
+     "nodes": {
+      "Concat": 1,
+      "Constant": 33,
+      "Conv": 2,
+      "DequantizeLinear": 12,
+      "Div": 1,
+      "Elu": 5,
+      "Flatten": 1,
+      "Gemm": 4,
+      "QuantizeLinear": 6,
+      "Reshape": 1,
+      "Slice": 2,
+      "Sub": 1
+     },
+     "initializer_types": {
+      "FLOAT": 8,
+      "INT8": 6
+     },
+     "onnxruntime_cpu_vs_pytorch_source": {
+      "rmse": 0.0019411635289452139,
+      "mean_abs": 8.098886359948665e-05,
+      "max_abs": 0.09557926654815674,
+      "rmse_relative_to_action_std": 0.00044255399901829457
+     },
+     "onnxruntime_cpu_vs_baseline": {
+      "rmse": 0.14821444488208668,
+      "mean_abs": 0.11348783064257198,
+      "max_abs": 1.082653671503067,
+      "rmse_relative_to_action_std": 0.033937626714603965
+     }
+    },
+    "policy_int8_qdq_weights.onnx": {
+     "bytes": 1001963,
+     "nodes": {
+      "Concat": 1,
+      "Constant": 33,
+      "Conv": 2,
+      "DequantizeLinear": 12,
+      "Div": 1,
+      "Elu": 5,
+      "Flatten": 1,
+      "Gemm": 4,
+      "QuantizeLinear": 12,
+      "Reshape": 1,
+      "Slice": 2,
+      "Sub": 1
+     },
+     "initializer_types": {
+      "FLOAT": 14
+     },
+     "onnxruntime_cpu_vs_pytorch_source": {
+      "rmse": 0.0019411635289452139,
+      "mean_abs": 8.098886359948665e-05,
+      "max_abs": 0.09557926654815674,
+      "rmse_relative_to_action_std": 0.00044255399901829457
+     },
+     "onnxruntime_cpu_vs_baseline": {
+      "rmse": 0.14821444488208668,
+      "mean_abs": 0.11348783064257198,
+      "max_abs": 1.082653671503067,
+      "rmse_relative_to_action_std": 0.033937626714603965
+     }
+    }
+   },
+   "recipes_fake_quant_vs_baseline": {
+    "int8": {
+     "active_quantizers": 12,
+     "rmse": 0.14821233862315772,
+     "mean_abs": 0.11347828939580358,
+     "max_abs": 1.082653433084488,
+     "rmse_relative_to_action_std": 0.03393714443077966
+    },
+    "int8_fp_first_input": {
+     "active_quantizers": 11,
+     "rmse": 0.1482244976730378,
+     "mean_abs": 0.11341870943565542,
+     "max_abs": 1.1371383666992188,
+     "rmse_relative_to_action_std": 0.03393992856761843
+    },
+    "int8_weights_only": {
+     "active_quantizers": 6,
+     "rmse": 0.02398114554447745,
+     "mean_abs": 0.018924298856271587,
+     "max_abs": 0.14722824096679688,
+     "rmse_relative_to_action_std": 0.005491119076312298
+    }
+   },
+   "calibration_study": [
+    {
+     "samples": 128,
+     "selection": "first",
+     "rmse": 0.17029943254736232,
+     "max_abs": 3.190366744995117
+    },
+    {
+     "samples": 128,
+     "selection": "spread",
+     "rmse": 0.16167035583461611,
+     "max_abs": 1.8413991928100586
+    },
+    {
+     "samples": 512,
+     "selection": "first",
+     "rmse": 0.13055058239408146,
+     "max_abs": 1.9609909057617188
+    },
+    {
+     "samples": 512,
+     "selection": "spread",
+     "rmse": 0.22805674768216613,
+     "max_abs": 1.0824695825576782
+    },
+    {
+     "samples": 2048,
+     "selection": "first",
+     "rmse": 0.19396717345309397,
+     "max_abs": 0.9807025194168091
+    },
+    {
+     "samples": 2048,
+     "selection": "spread",
+     "rmse": 0.1491586756913648,
+     "max_abs": 1.0565767586231232
+    },
+    {
+     "samples": 4000,
+     "selection": "all",
+     "rmse": 0.14821233862315772,
+     "max_abs": 1.082653433084488
+    }
+   ],
+   "files": {
+    "modelopt_state.pth": {
+     "bytes": 9367,
+     "sha256": "4eb24467f1582c299674a18ec153a0f29541356c614a12cceb7b4b05b63e748a"
+    },
+    "policy.modelopt.pth": {
+     "bytes": 1003295,
+     "sha256": "b404356a2441d9d136c17da87cdd3fea7629e718923bc8b4ce182b010cbb9c88"
+    },
+    "policy_fp32.onnx": {
+     "bytes": 985304,
+     "sha256": "e649f0aa751a00cef86834d414bdb15e9fe51173c91516233c9d6412287b525a"
+    },
+    "policy_int8.onnx": {
+     "bytes": 267033,
+     "sha256": "db464a646f9584f4d2bec909b04ba247341d6d95173432c400d7df81ece027a0"
+    },
+    "weights.pth": {
+     "bytes": 993359,
+     "sha256": "e9a947a087bfd0770c1f67761e71e0159a0c6860d810956f23efc077fe20c5ad"
+    }
+   },
+   "build_seconds": 3.0
+  }
+ }
+}

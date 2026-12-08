@@ -1,0 +1,247 @@
+{
+ "label": "upstream_rt1",
+ "tests": 43,
+ "passed": 33,
+ "failed": 0,
+ "error": 0,
+ "skipped": 10,
+ "seconds": 46.87,
+ "per_file": {
+  "action_tokenizer_test": {
+   "passed": 8,
+   "skipped": 1
+  },
+  "film_conditioning_layer_test": {
+   "passed": 2,
+   "skipped": 1
+  },
+  "film_efficientnet_encoder_test": {
+   "passed": 2,
+   "skipped": 1
+  },
+  "image_tokenizer_test": {
+   "passed": 2,
+   "skipped": 1
+  },
+  "preprocessors_test": {
+   "passed": 6,
+   "skipped": 1
+  },
+  "pretrained_efficientnet_encoder_test": {
+   "passed": 2,
+   "skipped": 1
+  },
+  "sequence_agent_test": {
+   "passed": 3,
+   "skipped": 2
+  },
+  "token_learner_test": {
+   "passed": 1
+  },
+  "transformer_network_test": {
+   "passed": 5,
+   "skipped": 2
+  },
+  "transformer_test": {
+   "passed": 2
+  }
+ },
+ "skip_messages": [
+  "Not a test."
+ ],
+ "test_results": [
+  {
+   "id": "sequence_agent_test.SequenceAgentTestSetUp::testCreateAgent",
+   "result": "passed"
+  },
+  {
+   "id": "sequence_agent_test.SequenceAgentTestSetUp::test_session",
+   "result": "skipped",
+   "message": "Not a test."
+  },
+  {
+   "id": "sequence_agent_test.SequenceAgentTest::testAsTransitionType",
+   "result": "passed"
+  },
+  {
+   "id": "sequence_agent_test.SequenceAgentTest::testCreateAgent",
+   "result": "passed"
+  },
+  {
+   "id": "sequence_agent_test.SequenceAgentTest::test_session",
+   "result": "skipped",
+   "message": "Not a test."
+  },
+  {
+   "id": "transformer_network_test.TransformerNetworkTestUtils::test_session",
+   "result": "skipped",
+   "message": "Not a test."
+  },
+  {
+   "id": "transformer_network_test.TransformerNetworkTest::testLossMasks",
+   "result": "passed"
+  },
+  {
+   "id": "transformer_network_test.TransformerNetworkTest::testTransformerCausality_default",
+   "result": "passed"
+  },
+  {
+   "id": "transformer_network_test.TransformerNetworkTest::testTransformerInferenceLossCall_default",
+   "result": "passed"
+  },
+  {
+   "id": "transformer_network_test.TransformerNetworkTest::testTransformerLogging_default",
+   "result": "passed"
+  },
+  {
+   "id": "transformer_network_test.TransformerNetworkTest::testTransformerTrainLossCall_default",
+   "result": "passed"
+  },
+  {
+   "id": "transformer_network_test.TransformerNetworkTest::test_session",
+   "result": "skipped",
+   "message": "Not a test."
+  },
+  {
+   "id": "transformer_test.TransformerTest::test_transformer_forwardpass0",
+   "result": "passed"
+  },
+  {
+   "id": "transformer_test.TransformerTest::test_transformer_forwardpass1",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.film_conditioning_layer_test.FilmConditioningLayerTest::test_film_conditioning_rank_two_and_four0",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.film_conditioning_layer_test.FilmConditioningLayerTest::test_film_conditioning_rank_two_and_four1",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.film_conditioning_layer_test.FilmConditioningLayerTest::test_session",
+   "result": "skipped",
+   "message": "Not a test."
+  },
+  {
+   "id": "film_efficientnet.film_efficientnet_encoder_test.FilmEfficientnetTest::test_keras_equivalence_b30",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.film_efficientnet_encoder_test.FilmEfficientnetTest::test_keras_equivalence_b31",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.film_efficientnet_encoder_test.FilmEfficientnetTest::test_session",
+   "result": "skipped",
+   "message": "Not a test."
+  },
+  {
+   "id": "film_efficientnet.preprocessors_test.PreprocessorsTest::testConvertDtypeAndCropImages0",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.preprocessors_test.PreprocessorsTest::testConvertDtypeAndCropImages1",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.preprocessors_test.PreprocessorsTest::testConvertDtypeAndCropImages2",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.preprocessors_test.PreprocessorsTest::testConvertDtypeAndCropImages3",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.preprocessors_test.PreprocessorsTest::testConvertDtypeAndCropImagesSeeded",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.preprocessors_test.PreprocessorsTest::testConvertDtypeAndCropImagesUnseeded",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.preprocessors_test.PreprocessorsTest::test_session",
+   "result": "skipped",
+   "message": "Not a test."
+  },
+  {
+   "id": "film_efficientnet.pretrained_efficientnet_encoder_test.PretrainedEfficientnetEncoderTest::test_encoding",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.pretrained_efficientnet_encoder_test.PretrainedEfficientnetEncoderTest::test_imagenet_classification",
+   "result": "passed"
+  },
+  {
+   "id": "film_efficientnet.pretrained_efficientnet_encoder_test.PretrainedEfficientnetEncoderTest::test_session",
+   "result": "skipped",
+   "message": "Not a test."
+  },
+  {
+   "id": "tokenizers.action_tokenizer_test.ActionTokenizerTest::testDetokenize_int32",
+   "result": "passed"
+  },
+  {
+   "id": "tokenizers.action_tokenizer_test.ActionTokenizerTest::testTokenizeAndDetokenizeIsEqual",
+   "result": "passed"
+  },
+  {
+   "id": "tokenizers.action_tokenizer_test.ActionTokenizerTest::testTokenize_float",
+   "result": "passed"
+  },
+  {
+   "id": "tokenizers.action_tokenizer_test.ActionTokenizerTest::testTokenize_float_at_limits",
+   "result": "passed"
+  },
+  {
+   "id": "tokenizers.action_tokenizer_test.ActionTokenizerTest::testTokenize_float_with_time_dimension",
+   "result": "passed"
+  },
+  {
+   "id": "tokenizers.action_tokenizer_test.ActionTokenizerTest::testTokenize_int32",
+   "result": "passed"
+  },
+  {
+   "id": "tokenizers.action_tokenizer_test.ActionTokenizerTest::testTokenize_int32_not_one_hot",
+   "result": "passed"
+  },
+  {
+   "id": "tokenizers.action_tokenizer_test.ActionTokenizerTest::testTokenize_invalid_action_spec_shape",
+   "result": "passed"
+  },
+  {
+   "id": "tokenizers.action_tokenizer_test.ActionTokenizerTest::test_session",
+   "result": "skipped",
+   "message": "Not a test."
+  },
+  {
+   "id": "tokenizers.image_tokenizer_test.ImageTokenizerTest::testTokenizesample_image",
+   "result": "passed"
+  },
+  {
+   "id": "tokenizers.image_tokenizer_test.ImageTokenizerTest::testTokenizesample_image_token_learner",
+   "result": "passed"
+  },
+  {
+   "id": "tokenizers.image_tokenizer_test.ImageTokenizerTest::test_session",
+   "result": "skipped",
+   "message": "Not a test."
+  },
+  {
+   "id": "tokenizers.token_learner_test.TokenLearnerTest::testTokenLearnersample_input",
+   "result": "passed"
+  }
+ ],
+ "pytest_exit_code": 0,
+ "wall_seconds": 66,
+ "submodule_files_changed": 0,
+ "versions": {
+  "python": "3.10.22",
+  "tensorflow": "2.11.1",
+  "tf-agents": "0.15.0",
+  "tensorflow-probability": "0.19.0",
+  "numpy": "1.23.5",
+  "pytest": "7.2.2"
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "K": [
+  [
+   462.266337,
+   0.0,
+   320.0
+  ],
+  [
+   0.0,
+   462.266337,
+   240.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "focal_px": 462.266337,
+ "objects": {
+  "mug": {
+   "pixels": 3892,
+   "error_m": 0.002338,
+   "radius_m": 0.039438,
+   "true_radius_m": 0.042
+  },
+  "bottle": {
+   "pixels": 4628,
+   "error_m": 0.001461,
+   "radius_m": 0.038222,
+   "true_radius_m": 0.04
+  },
+  "bowl": {
+   "pixels": 5165,
+   "error_m": 0.046592,
+   "radius_m": 0.089746,
+   "true_radius_m": 0.12
+  }
+ },
+ "roundtrip_px": 0.0,
+ "banana_view_sweep": [
+  {
+   "view_angle_deg": 0,
+   "pixels": 3327,
+   "center_error_m": 0.022426,
+   "axis_error_deg": 2.029018
+  },
+  {
+   "view_angle_deg": 10,
+   "pixels": 3937,
+   "center_error_m": 0.041061,
+   "axis_error_deg": 13.598264
+  },
+  {
+   "view_angle_deg": 20,
+   "pixels": 4810,
+   "center_error_m": 0.043707,
+   "axis_error_deg": 15.887716
+  },
+  {
+   "view_angle_deg": 30,
+   "pixels": 5767,
+   "center_error_m": 0.03215,
+   "axis_error_deg": 11.494494
+  },
+  {
+   "view_angle_deg": 40,
+   "pixels": 6699,
+   "center_error_m": 0.026555,
+   "axis_error_deg": 8.065299
+  },
+  {
+   "view_angle_deg": 50,
+   "pixels": 7465,
+   "center_error_m": 0.02454,
+   "axis_error_deg": 5.92023
+  },
+  {
+   "view_angle_deg": 60,
+   "pixels": 8076,
+   "center_error_m": 0.023316,
+   "axis_error_deg": 4.207176
+  },
+  {
+   "view_angle_deg": 70,
+   "pixels": 8490,
+   "center_error_m": 0.022446,
+   "axis_error_deg": 2.772003
+  },
+  {
+   "view_angle_deg": 80,
+   "pixels": 8803,
+   "center_error_m": 0.021882,
+   "axis_error_deg": 1.493823
+  },
+  {
+   "view_angle_deg": 90,
+   "pixels": 8902,
+   "center_error_m": 0.021659,
+   "axis_error_deg": 0.22276
+  }
+ ]
+}

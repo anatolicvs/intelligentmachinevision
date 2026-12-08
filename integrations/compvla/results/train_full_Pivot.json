@@ -1,0 +1,40 @@
+{
+ "run": "full",
+ "task": "Pivot",
+ "jobs": [
+  "26041806"
+ ],
+ "last_step": 100000,
+ "log_lines": 10000,
+ "log_freq": 10,
+ "loss_first_10_lines": 2.1862000000000004,
+ "loss_last_10_lines": 0.027699999999999995,
+ "lowest_logged_loss": 0.02,
+ "learning_rate_last": 2.5e-06,
+ "seconds_per_step_wall": 3.3218,
+ "update_seconds_mean": 3.3069,
+ "data_seconds_mean": 0.0101,
+ "train_hours_logged": 92.26,
+ "gpu": {
+  "gpu_count_of_the_task": [
+   1
+  ],
+  "memory_peak_mib_one_gpu": 43059,
+  "load_mean_percent": 98.7
+ },
+ "checkpoints": [
+  "010000",
+  "020000",
+  "030000",
+  "040000",
+  "050000",
+  "060000",
+  "070000",
+  "080000",
+  "090000",
+  "100000"
+ ],
+ "checkpoint_model_gigabytes": 8.17,
+ "checkpoint_training_state_gigabytes": 13.82,
+ "run_folder_gigabytes": 95.56
+}

@@ -1,0 +1,172 @@
+{
+ "ideal": {
+  "distance_m": 0.9,
+  "turn_rate": 0.5
+ },
+ "wheel_drive": {
+  "upstream numbers: gain 100, limit 3 N m": {
+   "distance_m": 0.834241,
+   "heading_change_deg": 0.000227,
+   "turn_rate": 3e-06,
+   "rise_mm": 1.568838,
+   "max_tilt_deg": 1.142405,
+   "wheel_speed_min": -236.35757,
+   "wheel_speed_max": 243.078692,
+   "unstable": false
+  },
+  "gain 100, no limit": {
+   "distance_m": 17.592293,
+   "heading_change_deg": -0.343728,
+   "turn_rate": -0.001702,
+   "rise_mm": 4302.91546,
+   "max_tilt_deg": 179.872052,
+   "wheel_speed_min": 4.999604,
+   "wheel_speed_max": 5.005043,
+   "unstable": false
+  },
+  "gain 2, limit 3 N m, no armature": {
+   "distance_m": 0.888862,
+   "heading_change_deg": 0.000307,
+   "turn_rate": 2e-06,
+   "rise_mm": 0.972354,
+   "max_tilt_deg": 0.221665,
+   "wheel_speed_min": 4.869858,
+   "wheel_speed_max": 5.098254,
+   "unstable": false
+  },
+  "lesson: gain 2, limit 3 N m, armature 0.0035": {
+   "distance_m": 0.889067,
+   "heading_change_deg": 0.000194,
+   "turn_rate": 1e-06,
+   "rise_mm": 0.626275,
+   "max_tilt_deg": 0.125786,
+   "wheel_speed_min": 4.57582,
+   "wheel_speed_max": 5.005269,
+   "unstable": false
+  }
+ },
+ "caster": {
+  "caster friction 1 (as imported)": {
+   "straight": {
+    "distance_m": 0.840925,
+    "heading_change_deg": -0.0021,
+    "turn_rate": -1e-05,
+    "rise_mm": 0.450706,
+    "max_tilt_deg": 0.120717,
+    "wheel_speed_min": 4.410977,
+    "wheel_speed_max": 4.978461,
+    "unstable": false
+   },
+   "turn": {
+    "distance_m": 0.006146,
+    "heading_change_deg": 73.196949,
+    "turn_rate": 0.430566,
+    "rise_mm": 0.285354,
+    "max_tilt_deg": 0.162859,
+    "wheel_speed_min": -1.106244,
+    "wheel_speed_max": -0.85115,
+    "unstable": false
+   }
+  },
+  "caster friction 0, no priority": {
+   "straight": {
+    "distance_m": 0.840925,
+    "heading_change_deg": -0.0021,
+    "turn_rate": -1e-05,
+    "rise_mm": 0.450706,
+    "max_tilt_deg": 0.120717,
+    "wheel_speed_min": 4.410977,
+    "wheel_speed_max": 4.978461,
+    "unstable": false
+   },
+   "turn": {
+    "distance_m": 0.006146,
+    "heading_change_deg": 73.196949,
+    "turn_rate": 0.430566,
+    "rise_mm": 0.285354,
+    "max_tilt_deg": 0.162859,
+    "wheel_speed_min": -1.106244,
+    "wheel_speed_max": -0.85115,
+    "unstable": false
+   }
+  },
+  "caster friction 0 with priority (tuned)": {
+   "straight": {
+    "distance_m": 0.889067,
+    "heading_change_deg": 0.000194,
+    "turn_rate": 1e-06,
+    "rise_mm": 0.626275,
+    "max_tilt_deg": 0.125786,
+    "wheel_speed_min": 4.57582,
+    "wheel_speed_max": 5.005269,
+    "unstable": false
+   },
+   "turn": {
+    "distance_m": 0.000179,
+    "heading_change_deg": 85.437372,
+    "turn_rate": 0.498683,
+    "rise_mm": 0.044834,
+    "max_tilt_deg": 0.125291,
+    "wheel_speed_min": -1.258424,
+    "wheel_speed_max": -0.900948,
+    "unstable": false
+   }
+  }
+ },
+ "tyre": {
+  "cylinder": {
+   "distance_m": 0.003168,
+   "heading_change_deg": 82.999585,
+   "turn_rate": 0.484689,
+   "rise_mm": 0.165134,
+   "max_tilt_deg": 0.055771,
+   "wheel_speed_min": -1.223992,
+   "wheel_speed_max": -0.87744,
+   "unstable": false
+  },
+  "sphere": {
+   "distance_m": 0.000179,
+   "heading_change_deg": 85.437372,
+   "turn_rate": 0.498683,
+   "rise_mm": 0.044834,
+   "max_tilt_deg": 0.125291,
+   "wheel_speed_min": -1.258424,
+   "wheel_speed_max": -0.900948,
+   "unstable": false
+  }
+ },
+ "upstream_claims": {
+  "caster": "0.67 m instead of 0.87 m (isaac/03_tune_robot.py:115)",
+  "tyre": "0.44 -> 0.50 rad/s for a 0.5 rad/s command (isaac/03_tune_robot.py:136)"
+ },
+ "before_after": {
+  "as imported": {
+   "arm_moved_rad": 1.729814,
+   "finger_m": 2e-06,
+   "straight": {
+    "distance_m": 0.833784,
+    "heading_change_deg": -0.461216,
+    "turn_rate": -0.001475,
+    "rise_mm": 0.248538,
+    "max_tilt_deg": 0.154012,
+    "wheel_speed_min": 4.394604,
+    "wheel_speed_max": 5.044043,
+    "unstable": false
+   }
+  },
+  "tuned": {
+   "arm_moved_rad": 0.001112,
+   "finger_m": 0.019,
+   "straight": {
+    "distance_m": 0.889067,
+    "heading_change_deg": 0.000194,
+    "turn_rate": 1e-06,
+    "rise_mm": 0.626275,
+    "max_tilt_deg": 0.125786,
+    "wheel_speed_min": 4.57582,
+    "wheel_speed_max": 5.005269,
+    "unstable": false
+   }
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "eps": 0.01,
+ "horizons": [
+  10,
+  20,
+  40,
+  80,
+  160
+ ],
+ "summary": {
+  "bc_cost": {
+   "mean_by_T": {
+    "10": 0.521,
+    "20": 1.988,
+    "40": 7.142,
+    "80": 25.175,
+    "160": 80.87
+   },
+   "loglog_slope": 1.822
+  },
+  "dagger_cost": {
+   "mean_by_T": {
+    "10": 0.104,
+    "20": 0.199,
+    "40": 0.433,
+    "80": 0.893,
+    "160": 1.825
+   },
+   "loglog_slope": 1.043
+  }
+ },
+ "rows": [
+  {
+   "T": 10,
+   "seed": 0,
+   "bc_cost": 0.512,
+   "dagger_cost": 0.1025
+  },
+  {
+   "T": 10,
+   "seed": 1,
+   "bc_cost": 0.4695,
+   "dagger_cost": 0.106
+  },
+  {
+   "T": 10,
+   "seed": 2,
+   "bc_cost": 0.5715,
+   "dagger_cost": 0.0945
+  },
+  {
+   "T": 10,
+   "seed": 3,
+   "bc_cost": 0.559,
+   "dagger_cost": 0.11
+  },
+  {
+   "T": 10,
+   "seed": 4,
+   "bc_cost": 0.493,
+   "dagger_cost": 0.1075
+  },
+  {
+   "T": 20,
+   "seed": 0,
+   "bc_cost": 1.922,
+   "dagger_cost": 0.2035
+  },
+  {
+   "T": 20,
+   "seed": 1,
+   "bc_cost": 1.9165,
+   "dagger_cost": 0.207
+  },
+  {
+   "T": 20,
+   "seed": 2,
+   "bc_cost": 1.9945,
+   "dagger_cost": 0.1935
+  },
+  {
+   "T": 20,
+   "seed": 3,
+   "bc_cost": 2.1635,
+   "dagger_cost": 0.1955
+  },
+  {
+   "T": 20,
+   "seed": 4,
+   "bc_cost": 1.942,
+   "dagger_cost": 0.196
+  },
+  {
+   "T": 40,
+   "seed": 0,
+   "bc_cost": 7.087,
+   "dagger_cost": 0.4625
+  },
+  {
+   "T": 40,
+   "seed": 1,
+   "bc_cost": 7.411,
+   "dagger_cost": 0.436
+  },
+  {
+   "T": 40,
+   "seed": 2,
+   "bc_cost": 6.8125,
+   "dagger_cost": 0.4255
+  },
+  {
+   "T": 40,
+   "seed": 3,
+   "bc_cost": 7.4455,
+   "dagger_cost": 0.4105
+  },
+  {
+   "T": 40,
+   "seed": 4,
+   "bc_cost": 6.955,
+   "dagger_cost": 0.43
+  },
+  {
+   "T": 80,
+   "seed": 0,
+   "bc_cost": 25.552,
+   "dagger_cost": 1.046
+  },
+  {
+   "T": 80,
+   "seed": 1,
+   "bc_cost": 25.7725,
+   "dagger_cost": 0.8675
+  },
+  {
+   "T": 80,
+   "seed": 2,
+   "bc_cost": 24.6665,
+   "dagger_cost": 0.8415
+  },
+  {
+   "T": 80,
+   "seed": 3,
+   "bc_cost": 24.747,
+   "dagger_cost": 0.866
+  },
+  {
+   "T": 80,
+   "seed": 4,
+   "bc_cost": 25.1345,
+   "dagger_cost": 0.846
+  },
+  {
+   "T": 160,
+   "seed": 0,
+   "bc_cost": 82.0195,
+   "dagger_cost": 1.586
+  },
+  {
+   "T": 160,
+   "seed": 1,
+   "bc_cost": 81.8125,
+   "dagger_cost": 2.2535
+  },
+  {
+   "T": 160,
+   "seed": 2,
+   "bc_cost": 81.0325,
+   "dagger_cost": 1.7655
+  },
+  {
+   "T": 160,
+   "seed": 3,
+   "bc_cost": 79.458,
+   "dagger_cost": 1.556
+  },
+  {
+   "T": 160,
+   "seed": 4,
+   "bc_cost": 80.0265,
+   "dagger_cost": 1.9635
+  }
+ ]
+}
