@@ -34,6 +34,7 @@ def notebook_settings():
         "dt": repository_settings()["mujoco_dt"],  # s, RK4 step: the MuJoCo step of the homework model
         "t_end": 10.0,  # s, length of each run
         "bob_every": 0.1,  # s, time between two bob positions in the picture of section 1
+        "example_mass": 1.0,  # kg, bob mass of the joint-spring example in section 3
     }
 
 
@@ -230,6 +231,27 @@ def eigenvalues(l, b, g, top):
 
 
 @app.function
+def holding_stiffness(m, l, g):
+    """Joint stiffness k (N m/rad) above which a spring holds the upright pendulum: the gravity term m g l.
+
+    Near the top, gravity tips the bob with the torque m g l delta, and a joint spring pushes back with k delta.
+    """
+    return m * g * l
+
+
+@app.function
+def top_eigenvalues_with_spring(l, b, g, kappa):
+    """Eigenvalues at the top with a joint spring u = -kappa delta, where kappa = k / (m l^2) in 1/s^2.
+
+    delta'' = (g/l - kappa) delta - b delta', so lambda^2 + b lambda + (kappa - g/l) = 0.
+    Both real parts are negative only for kappa > g/l and b > 0. The one with + before the root comes first.
+    """
+    disc = b * b - 4.0 * (kappa - g / l)
+    root = complex(math.sqrt(disc), 0.0) if disc >= 0.0 else complex(0.0, math.sqrt(-disc))
+    return (-b + root) / 2.0, (-b - root) / 2.0
+
+
+@app.function
 def critical_damping(l, g):
     """The damping rate where the two bottom eigenvalues meet on the real axis: b^2 = 4 g/l, so b = 2 sqrt(g/l)."""
     return 2.0 * math.sqrt(g / l)
@@ -321,6 +343,9 @@ def recall_cards():
         ("Does a wide swing take longer than a narrow one?",
          "Yes. T = 4 sqrt(l/g) K(sin(theta_max/2)) grows with the largest angle. "
          "It starts at 2 pi sqrt(l/g) and grows without bound near 180 degrees."),
+        ("A joint spring of stiffness k holds a pendulum upright. How stiff must it be?",
+         "k > m g l. Near the top, gravity tips the bob with m g l delta, and the spring pushes back with k delta. "
+         "Below m g l one eigenvalue stays positive for every damping: the pendulum falls."),
     ]
 
 
@@ -564,6 +589,44 @@ def test_critical_damping_matches_numpy_eigenvalues():
 
 
 @app.function
+def test_joint_spring_holds_the_top_only_above_m_g_l():
+    # Independent routes: numpy eigenvalues of a finite-difference Jacobian of the equation of motion with the spring,
+    # and RK4 runs from a small offset. Deterministic: no random numbers.
+    g, h = 9.81, 1e-6
+    for l, b, ratio in [(1.0, 0.5, 0.5), (0.4, 0.0, 2.0), (1.7, 3.0, 1.2)]:
+        kappa = ratio * g / l
+        assert abs(holding_stiffness(2.0, l, g) / (2.0 * l * l) - g / l) < 1e-12
+        assert top_eigenvalues_with_spring(l, b, g, 0.0) == eigenvalues(l, b, g, top=True)
+
+        def accel(theta, omega, l=l, b=b, kappa=kappa):
+            return angular_acceleration(theta, omega, l, b, -kappa * (theta - math.pi), g)
+
+        jac = np.array([[0.0, 1.0], [(accel(math.pi + h, 0.0) - accel(math.pi - h, 0.0)) / (2.0 * h),
+                                     (accel(math.pi, h) - accel(math.pi, -h)) / (2.0 * h)]])
+        want = sorted(np.linalg.eigvals(jac), key=lambda z: (z.real, z.imag))
+        got = sorted(top_eigenvalues_with_spring(l, b, g, kappa), key=lambda z: (z.real, z.imag))
+        assert max(abs(a - c) for a, c in zip(got, want)) < 1e-6
+    # RK4 runs with b = 0.5 from 0.01 rad off upright: 5 % above g/l the offset dies out, 5 % below it grows.
+    l, b, dt = 1.0, 0.5, 0.002
+    for ratio, grows in [(1.05, False), (0.95, True)]:
+        kappa = ratio * g / l
+
+        def f(xx, vv, kappa=kappa):
+            return angular_acceleration(xx, vv, l, b, -kappa * (xx - math.pi), g)
+
+        x, v = math.pi + 0.01, 0.0
+        for _ in range(int(20.0 / dt)):   # classic RK4, written out as in simulate()
+            a1 = f(x, v)
+            a2 = f(x + 0.5 * dt * v, v + 0.5 * dt * a1)
+            a3 = f(x + 0.5 * dt * (v + 0.5 * dt * a1), v + 0.5 * dt * a2)
+            a4 = f(x + dt * (v + 0.5 * dt * a2), v + dt * a3)
+            x, v = (x + dt * (v + dt * (a1 + a2 + a3) / 6.0), v + dt * (a1 + 2.0 * a2 + 2.0 * a3 + a4) / 6.0)
+            if abs(x - math.pi) > 0.5:
+                break
+        assert (abs(x - math.pi) > 0.1) == grows and (grows or abs(x - math.pi) < 1e-4)
+
+
+@app.function
 def test_wrap_deg_matches_atan2():
     # Independent route: atan2(sin a, cos a) gives the same angle up to whole turns (measured gap 3e-13 degrees).
     # Fixed seed 17, so the test is deterministic. The edges: odd multiples of pi give 180, and a tiny
@@ -610,6 +673,7 @@ def _(mo):
     | Notes on that notebook, block by block | [`pora_solutions/_notes/ch01-simulation.md`](../../pora_solutions/_notes/ch01-simulation.md) |
     | The JAX Jacobian of the upright pendulum, as in section 3 | [`pora_solutions/ch03/jax_linearization.ipynb`](../../pora_solutions/ch03/jax_linearization.ipynb) |
     | PD control that makes the upright pendulum stable | [`pora_solutions/_notes/ch03-pid.md`](../../pora_solutions/_notes/ch03-pid.md) |
+    | A humanoid on its ankles: the ankle springs against the gravity term $m g h$ (`passive_balance`) | [`integrations/rp1/audit_models.py`](../../integrations/rp1/audit_models.py) |
 
     Notation: $\theta$ is the angle of the rod from the downward vertical.
     So $\theta = 0$ hangs straight down, and $\theta = 180^\circ$ stands upright.
@@ -1011,6 +1075,13 @@ def _(mo):
     A nudge there lifts the bob, so gravity pulls it back. The top is the highest point of the potential energy.
     A nudge there lowers the bob, and gravity pulls it further away.
     Source: Strogatz, sections 5.2 and 6.3.
+
+    A standing robot is an upright pendulum about its ankles. Its joint motors act like springs of stiffness $k$ in N m/rad.
+    Near the top, gravity tips the bob with $m g l\,\delta$, and the spring pushes back with $k\,\delta$.
+    Divide by $m l^2$: $\ddot\delta = (g/l - \kappa)\,\delta - b\,\dot\delta$ with $\kappa = k/(m l^2)$.
+    The top is stable only for $k > m g l$. Damping cannot replace this stiffness.
+    Below $m g l$ the product of the two eigenvalues is negative, so one of them stays positive.
+    Then the springs alone let the robot fall. A balance controller, such as a walking policy, must move the set points.
     """)
     return
 
@@ -1063,6 +1134,9 @@ def _(ObservablePlot, eigen_formula, mo):
         "doubling": doubling_time(_l, _b, _g),
         "first": first_doubling_time(_l, _b, _g),
         "gap": math.degrees(float(np.max(np.abs(_run["theta"] - _lin)))),
+        "mass": _s["example_mass"],
+        "k_hold": holding_stiffness(_s["example_mass"], _l, _g),
+        "kappa_hold": holding_stiffness(_s["example_mass"], _l, _g) / (_s["example_mass"] * _l * _l),
     }
 
     def _rows(bottom, top):
@@ -1156,6 +1230,7 @@ def _(eigen_formula, eigen_live, mo):
     1. At which damping rate does the bottom stop swinging back and forth? Drag $b$ until the two circles meet.
     2. Can any $b$ move both triangles into the left half? Drag $b$ to its largest value.
     3. Up to which start angle does the linear model stay close? Drag the start angle from small to large.
+    4. Halve $l$. Does a joint spring need more or less stiffness $k$ to hold the top? And more or less $\kappa$?
 
     **Observe.** At the bottom the largest real part is ${round(max(z.real for z in _live["bottom"]), 3) + 0.0:.3f}\ \text{{s}}^{{-1}}$.
     A negative value makes every offset shrink.
@@ -1165,6 +1240,8 @@ def _(eigen_formula, eigen_live, mo):
     From then on, a small offset from upright doubles every $\ln 2/\lambda_1 = {_live["doubling"]:.3f}$ s.
     An offset released at rest first doubles after ${_live["first"]:.3f}$ s.
     From ${eigen_formula.values["d0"]:.0f}^\circ$, the linear model misses the full pendulum by at most ${_live["gap"]:.2f}^\circ$.
+    A joint spring holds the top only above $\kappa = g/l = {_live["kappa_hold"]:.2f}\ \text{{s}}^{{-2}}$, that is $k > m g l$.
+    For a {_live["mass"]:g} kg bob on this rod, the spring needs more than {_live["k_hold"]:.2f} N m/rad.
     """)
     return
 
@@ -1263,6 +1340,13 @@ def _(mo):
             Source: Strogatz, *Nonlinear Dynamics and Chaos*, sections 5.2 and 6.3.
             The tests `test_eigenvalues_match_a_finite_difference_jacobian`, `test_linear_response_matches_the_matrix_exponential`,
             `test_critical_damping_matches_numpy_eigenvalues` and `test_doubling_times_match_a_run_near_the_top` check these steps.
+
+            Add a joint spring $u = -\kappa\,\delta$ at the top. The lower left entry of $A$ becomes $g/l - \kappa$.
+            The product of the eigenvalues is then $\kappa - g/l$.
+            For $\kappa < g/l$ the product is negative, so one eigenvalue is positive for every $b$.
+            For $\kappa > g/l$ and $b > 0$, the sum $-b$ is negative and the product positive, so both real parts are negative.
+            Multiply by $m l^2$: $\kappa > g/l$ reads $k > m g l$. The joint stiffness must exceed the gravity term.
+            The test `test_joint_spring_holds_the_top_only_above_m_g_l` checks the eigenvalues, and runs 5 % above and below the bound.
             """),
         }
     )
@@ -1297,6 +1381,7 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread sections 2 and 3 and the derivation of the eigenvalues.
             Then read Strogatz, *Nonlinear Dynamics and Chaos*, section 6.7, or Tedrake, *Underactuated Robotics*, chapter 2.
+            For a humanoid that stands on this rule, read the section Models of [`integrations/rp1/README.md`](../../integrations/rp1/README.md).
             """),
         ]
     )

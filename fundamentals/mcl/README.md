@@ -17,7 +17,7 @@ The local copy is private and not tracked: `third_party/_web/freiburg_ss23/`. Th
 |---|---|
 | What is it? | Monte Carlo localization (MCL) on a 2D occupancy grid map, as tested NumPy code with ground truth. |
 | What do you learn? | Samplers, the odometry motion model, beam and likelihood-field sensor models, four resampling schemes, MCL. |
-| What do you need first? | Python, NumPy, Bayes rule. The PoRA particle filter ([`ch13-particle-filter.md`](../../pora_solutions/_notes/ch13-particle-filter.md)) helps. |
+| What do you need first? | Python, NumPy, Bayes rule. The PoRA particle filter (`ch13-particle-filter.md`) helps. |
 | How long does it take? | One hour to run and read. One afternoon for the exercises of section 11. |
 | How do you know it is right? | 53 tests check the statements. 3,400 filter runs over 30 seeds give the tables of section 9. |
 | What does it add to the repo? | Section 1.2. The repo had a landmark particle filter only. Nothing here repeats it. |
@@ -42,7 +42,7 @@ flowchart LR
 
 | Topic | Already in the repo | New here |
 |---|---|---|
-| Particle filter | PoRA ch13 notebook: landmarks, unicycle with additive noise, multinomial resampling ([notes](../../pora_solutions/_notes/ch13-particle-filter.md)) | Map-based MCL with a laser scan, global localization, kidnapping. |
+| Particle filter | PoRA ch13 notebook: landmarks, unicycle with additive noise, multinomial resampling (notes) | Map-based MCL with a laser scan, global localization, kidnapping. |
 | Motion model | Unicycle plus Gaussian noise (PoRA ch13). Wheel-speed kinematics without noise (`isaac-sim/lime_lab/kinematics.py:47`). | Odometry model (rot1, trans, rot2), sample and density form, the missing Jacobian. |
 | Samplers | `np.random.normal` only | Sum of 12 uniforms, Box-Muller, rejection, triangular, with exact checks. |
 | Sensor model | Range-bearing landmarks (PoRA ch12, ch13) | Beam model with ray casting, likelihood field, EM fit of the beam mixture. |
@@ -201,7 +201,7 @@ The Nav2 file is `third_party/turtlebot3-lime-isaac-sim/ros2_ws/src/lime_isaac_b
 | Run flag | `pixi run --frozen`. Without `--frozen`, pixi tries a network fetch and fails. |
 | GPU | None. |
 | Course PDFs | Optional, for the page citations: `third_party/_web/freiburg_ss23/files/`. Private, not tracked. |
-| Lesson before this one | The PoRA particle filter, [`ch13-particle-filter.md`](../../pora_solutions/_notes/ch13-particle-filter.md). |
+| Lesson before this one | The PoRA particle filter, `ch13-particle-filter.md`. |
 
 ---
 

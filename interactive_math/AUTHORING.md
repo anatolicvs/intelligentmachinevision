@@ -33,7 +33,7 @@ flowchart TD
 | Header | PEP 723 block: `marimo>=0.23.3`, `wigglystuff==0.6.2`, `numpy`, and `scipy` only if needed. Then `app = marimo.App(width="medium")`. |
 | `with app.setup:` | Only `import math` and `import numpy as np` (and `scipy` modules if needed). |
 | `@app.function` helpers | All mathematics of the notebook, with a docstring. The UI cells call them. They use only setup names. |
-| `recall_cards()` | An `@app.function` that returns 4 to 6 `(question, answer)` pairs of strings. |
+| `recall_cards()` | An `@app.function` that returns 4 to 10 `(question, answer)` pairs of strings: about one for each idea of the notebook. |
 | Tests | At least 4 `@app.function` functions named `test_...`. Each test checks a closed form against an independent computation. Examples: a grid integral, a finite difference, a Monte Carlo run, a textbook value. State the false-failure probability of a random test in a comment. |
 | UI cells | `@app.cell(hide_code=True)`. One cell imports `marimo as mo`, `TangleLatex`, `ObservablePlot` and defines the role colors. |
 

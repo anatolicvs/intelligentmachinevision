@@ -237,7 +237,7 @@ It also gives a new landmark the covariance 0.5 I with no cross-covariance (`:29
 | pixi | Install pixi (<https://pixi.sh>), or load it in your site file (template `tools/site.example.sh`). |
 | Pixi flag | `--frozen`. Without it, `pixi run` fails on a network fetch. |
 | Course data (optional) | `third_party/_web/freiburg_ss23/extracted/fastSLAM_framework/data/`. Without it, 2 tests skip and the demo uses the simulator. |
-| Knowledge | Particle filter: [`pora_solutions/_notes/ch13-particle-filter.md`](../../pora_solutions/_notes/ch13-particle-filter.md). EKF-SLAM: [`pora_solutions/_notes/ch14-ekf-slam.md`](../../pora_solutions/_notes/ch14-ekf-slam.md). |
+| Knowledge | Particle filter: `pora_solutions/_notes/ch13-particle-filter.md`. EKF-SLAM: `pora_solutions/_notes/ch14-ekf-slam.md`. |
 
 ---
 

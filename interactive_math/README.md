@@ -114,7 +114,7 @@ The public copy of this repository leaves them out and shows their names without
 | 03 | [The odometry motion model and its sample cloud](robotics/03_odometry_motion_model.py) | [`mobile_robotics/sheet04_sampling_motion/`](../mobile_robotics/sheet04_sampling_motion/), [`fundamentals/mcl/motion.py`](../fundamentals/mcl/motion.py) |
 | 04 | [The beam sensor model and the likelihood field](robotics/04_beam_sensor_model.py) | [`mobile_robotics/sheet05_sensor_models/`](../mobile_robotics/sheet05_sensor_models/), [`fundamentals/mcl/sensor_models.py`](../fundamentals/mcl/sensor_models.py) |
 | 05 | [The histogram (discrete Bayes) filter](robotics/05_histogram_filter.py) | [`mobile_robotics/sheet06_discrete_pf/`](../mobile_robotics/sheet06_discrete_pf/) |
-| 06 | [Kalman filter in one dimension](robotics/06_kalman_1d.py) | [`mobile_robotics/sheet07_ekf/`](../mobile_robotics/sheet07_ekf/), [`pora_solutions/_notes/ch12-kalman-filter.md`](../pora_solutions/_notes/ch12-kalman-filter.md), [`fundamentals/closed_loop/kalman.py`](../fundamentals/closed_loop/kalman.py) |
+| 06 | [Kalman filter in one dimension](robotics/06_kalman_1d.py) | [`mobile_robotics/sheet07_ekf/`](../mobile_robotics/sheet07_ekf/), `pora_solutions/_notes/ch12-kalman-filter.md`, [`fundamentals/closed_loop/kalman.py`](../fundamentals/closed_loop/kalman.py) |
 | 07 | [EKF linearization against Monte Carlo and the unscented transform](robotics/07_ekf_linearization.py) | [`mobile_robotics/sheet07_ekf/`](../mobile_robotics/sheet07_ekf/) |
 | 08 | [Particle filter: weights, resampling, effective sample size](robotics/08_particle_filter.py) | [`mobile_robotics/sheet06_discrete_pf/`](../mobile_robotics/sheet06_discrete_pf/), [`fundamentals/mcl/resampling.py`](../fundamentals/mcl/resampling.py) |
 | 09 | [Occupancy grid mapping in log odds](robotics/09_occupancy_grid.py) | [`mobile_robotics/sheet08_mapping/`](../mobile_robotics/sheet08_mapping/) |
@@ -252,6 +252,23 @@ Click **Copy & Edit**, then **Run All**. Change a `"value"` of a formula cell an
 The slider under `play(...)` works on the static page too.
 [`kaggle/README.md`](kaggle/README.md) describes the converter, the shim and the proof of each run.
 
+### Way 5: run a notebook in a GitHub Codespace
+
+A Codespace is a Linux computer of GitHub with this repository already cloned. Your computer needs only a browser.
+
+1. Open https://codespaces.new/anatolicvs/intelligentmachinevision?quickstart=1 and click **Create codespace**.
+2. Wait until the terminal shows the line `[setup] done`. In two tests of the same image, the setup needed 65 and 90 s.
+   Then open a new terminal: it has `marimo` on `PATH`.
+3. Start the notebook:
+
+   ```bash
+   marimo edit interactive_math/robotics/06_kalman_1d.py --headless --port 2718
+   ```
+
+4. Open the page that VS Code offers for port 2718.
+
+[`../.devcontainer/README.md`](../.devcontainer/README.md) describes the setup, its limits and its test.
+
 ## API/Interface
 
 ### A notebook as a Python file
@@ -279,7 +296,7 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 
 | Item | Value |
 |---|---|
-| Cards | `recall/deck.json`: 274 cards from 46 notebooks. |
+| Cards | `recall/deck.json`: 298 cards from 46 notebooks. |
 | Schedule | 5 boxes. A known card moves up one box. It comes back after 2, 4, 8, then 16 days. A missed card goes back to box 1 and comes back the next day. |
 | Progress | `~/.interactive_math/recall_state.json`, outside the repository. |
 
@@ -297,7 +314,7 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 "$IM/venv/bin/python" interactive_math/recall/build_deck.py
 ```
 
-The script prints `274 cards from 46 notebooks` and writes `recall/deck.json` and `recall/deck.tsv`.
+The script prints `298 cards from 46 notebooks` and writes `recall/deck.json` and `recall/deck.tsv`.
 The id of a card comes from its notebook path and its question.
 Thus the recall app keeps the progress of a card when its question stays the same.
 

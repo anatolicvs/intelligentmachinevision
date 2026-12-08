@@ -238,6 +238,73 @@ def samples_for_error(cov, error):
 
 
 @app.function
+def pinhole_first_order(mu, cov, W, f):
+    """Image column of a 2D Gaussian under the pinhole u = f x / z, to first order: the splat step of 3DGS.
+
+    W turns world coordinates into camera coordinates (x to the right, z along the optical axis).
+    J = (f / z, -f x / z^2) is the Jacobian of the projection at the centre W mu.
+    Returns (f x / z, sqrt(J W Sigma W^T J^T)). Kerbl et al., 3D Gaussian Splatting, SIGGRAPH 2023, Eq. 5.
+    """
+    W = np.asarray(W, dtype=float)
+    x, z = W @ np.asarray(mu, dtype=float)
+    T = np.array([f / z, -f * x / (z * z)]) @ W
+    return f * x / z, math.sqrt(float(T @ np.asarray(cov, dtype=float) @ T))
+
+
+@app.function
+def pinhole_moments(mu, cov, W, f, n=20):
+    """Mean and standard deviation of u = f x / z for (x, z) = W p with p ~ N(mu, cov).
+
+    Gauss-Hermite rule with n nodes per axis (numpy hermegauss, weight exp(-t^2 / 2)).
+    For n = 20 the nodes reach 7.6 standard deviations. Every node must lie in front of the camera.
+    """
+    t, w = np.polynomial.hermite_e.hermegauss(n)
+    w = w / w.sum()
+    a, b = np.meshgrid(t, t, indexing="ij")
+    L = np.linalg.cholesky(np.asarray(cov, dtype=float))
+    cam = np.asarray(W, dtype=float) @ (np.asarray(mu, dtype=float)[:, None] + L @ np.stack([a.ravel(), b.ravel()]))
+    if cam[1].min() <= 0.0:
+        raise ValueError("a node lies behind the camera: use a smaller Gaussian")
+    u = f * cam[0] / cam[1]
+    weights = np.outer(w, w).ravel()
+    mean = float(weights @ u)
+    return mean, math.sqrt(float(weights @ (u - mean) ** 2))
+
+
+@app.function
+def splat_setup():
+    """The camera derivation (ours): a Gaussian 0.1 m wide at 1 m depth, an image row of 640 pixels, two lenses."""
+    return {"size": 0.1, "depth": 1.0, "width": 640.0, "lenses": (60.0, 120.0), "nodes": 20}
+
+
+@app.function
+def splat_case(fov_deg, u0, size, depth=1.0, width=640.0):
+    """A round Gaussian (std `size` m, depth `depth` m) whose centre projects to column u0 of one image row.
+
+    The row is `width` pixels wide, with u = 0 at the image centre: f = (width / 2) / tan(fov / 2).
+    Returns f, t = u0 / f, the first-order (mean, std), the exact (mean, std) and the unscented transform
+    (n = 2, lambda = 1, so n + lambda = 3) through the true projection.
+    """
+    f = 0.5 * width / math.tan(math.radians(0.5 * fov_deg))
+    mu, cov, W = np.array([u0 * depth / f, depth]), size * size * np.eye(2), np.eye(2)
+    ut_mean, ut_cov, *_ = unscented_transform(lambda p: (f * p[:, 0] / p[:, 1])[:, None], mu, cov, 1.0)
+    exact = pinhole_moments(mu, cov, W, f, splat_setup()["nodes"])
+    return {"f": f, "t": u0 / f, "first": pinhole_first_order(mu, cov, W, f), "exact": exact,
+            "ut": (float(ut_mean[0]), math.sqrt(float(ut_cov[0, 0])))}
+
+
+@app.function
+def splat_series(u0, f, s):
+    """Errors of the tangent for a round Gaussian with s = size / depth, to second order in s.
+
+    E[u] = u0 (1 + s^2) and Var[u] = f^2 (s^2 (1 + t^2) + s^4 (3 + 8 t^2)) + O(s^6), with t = u0 / f.
+    Returns (shift of the centre in pixels, relative error of the first-order std): (u0 s^2, s^2 (3 + 8 t^2) / (2 (1 + t^2))).
+    """
+    t = u0 / f
+    return u0 * s * s, 0.5 * s * s * (3.0 + 8.0 * t * t) / (1.0 + t * t)
+
+
+@app.function
 def tex_number(x):
     """x with three significant digits, as LaTeX for the live text: 0.0862, 11.2 or 1.07 \\times 10^{-13}."""
     if x == 0.0:
@@ -267,6 +334,9 @@ def recall_cards():
          "A large heading spread moves the best lambda a little below 0."),
         ("How fast does Monte Carlo converge, and why is it still the reference?",
          "Its error shrinks like 1/sqrt(N). It needs no Jacobian and no Gaussian shape, so many samples give the truth."),
+        ("Gaussian splatting draws a 3D Gaussian with J W Sigma W^T J^T. Which factor is approximate, and where is its error largest?",
+         "Only J, the tangent of u = f x / z at the centre. The rotation W is exact. "
+         "The error grows like (size / depth)^2 and with the angle off the optical axis: the edge of a wide lens is worst."),
     ]
 
 
@@ -540,6 +610,74 @@ def test_best_lambda_moves_below_0_for_a_large_heading_spread():
 
 
 @app.function
+def test_splat_tangent_is_j_w_sigma_w_j_transpose():
+    # Independent route: a finite-difference Jacobian G of the whole map p -> f (W p)_x / (W p)_z, then sqrt(G Sigma G^T).
+    rng = np.random.default_rng(21)
+    h = 1e-6
+    for _ in range(20):
+        a = rng.uniform(-0.6, 0.6)
+        W = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+        mu = W.T @ np.array([rng.uniform(-1.0, 1.0), rng.uniform(1.0, 4.0)])
+        m = rng.normal(size=(2, 2))
+        cov = 0.01 * (m @ m.T + 0.1 * np.eye(2))
+        f = rng.uniform(150.0, 900.0)
+
+        def g(p):
+            c = W @ p
+            return f * c[0] / c[1]
+
+        G = np.array([(g(mu + h * e) - g(mu - h * e)) / (2.0 * h) for e in np.eye(2)])
+        mean, std = pinhole_first_order(mu, cov, W, f)
+        assert abs(mean - g(mu)) < 1e-9 and abs(std - math.sqrt(G @ cov @ G)) < 1e-6 * max(1.0, std)
+    # A tiny Gaussian: the tangent is exact in the limit (the error falls like s^2).
+    tiny = splat_case(120.0, 320.0, 1e-4)
+    assert abs(tiny["first"][1] / tiny["exact"][1] - 1.0) < 1e-7
+
+
+@app.function
+def test_splat_moments_match_monte_carlo():
+    # 400,000 seeded points of the 120-degree edge case. The mean has a standard error of std / sqrt(n) = 0.061 px,
+    # the sample std one of about 0.05 px. Tolerances of 0.4 and 0.3 px are 6 standard errors (false failure below 1e-8).
+    # The first-order values miss by 3.3 px and 1.3 px, so the test also sees that the tangent is wrong here.
+    case = splat_case(120.0, 320.0, 0.1)
+    rng = np.random.default_rng(22)
+    p = rng.normal(size=(400_000, 2)) * 0.1 + np.array([320.0 / case["f"], 1.0])
+    u = case["f"] * p[:, 0] / p[:, 1]
+    assert abs(float(u.mean()) - case["exact"][0]) < 0.4 and abs(float(u.std(ddof=1)) - case["exact"][1]) < 0.3
+    assert abs(float(u.mean()) - case["first"][0]) > 2.0 and abs(float(u.std(ddof=1)) - case["first"][1]) > 0.8
+
+
+@app.function
+def test_splat_series_matches_the_quadrature():
+    # For a small s the quadrature errors approach the second-order series; the next terms are about s^2 smaller.
+    for fov, u0 in [(60.0, 0.0), (60.0, 200.0), (120.0, 320.0), (90.0, -150.0)]:
+        for s in (0.01, 0.02):
+            case = splat_case(fov, u0, s)
+            shift, rel = splat_series(u0, case["f"], s)
+            assert abs((case["exact"][1] / case["first"][1] - 1.0) / rel - 1.0) < 20.0 * s * s
+            if u0 != 0.0:
+                assert abs((case["exact"][0] - case["first"][0]) / shift - 1.0) < 4.0 * s * s
+            else:
+                assert abs(case["exact"][0]) < 1e-9
+
+
+@app.function
+def test_splat_error_grows_off_axis_and_with_the_field_of_view():
+    def error(fov, u0):
+        c = splat_case(fov, u0, 0.1)
+        return c["exact"][1] / c["first"][1] - 1.0, c["exact"][0] - c["first"][0]
+
+    centre_60, centre_120 = error(60.0, 0.0), error(120.0, 0.0)
+    edge_60, edge_120 = error(60.0, 320.0), error(120.0, 320.0)
+    assert abs(centre_60[0] - centre_120[0]) < 1e-12 and abs(centre_60[1]) < 1e-9   # t = 0 for every lens
+    assert centre_60[0] < edge_60[0] < edge_120[0]
+    assert abs(edge_60[1] - edge_120[1]) < 0.05                                      # the shift depends on u0, not on f
+    # Sigma points through the true projection: the centre lands within 0.01 px of the exact mean at the 120-degree edge.
+    c = splat_case(120.0, 320.0, 0.1)
+    assert abs(c["ut"][0] - c["exact"][0]) < 0.01 < abs(c["first"][0] - c["exact"][0])
+
+
+@app.function
 def test_monte_carlo_mean_error_is_the_standard_error():
     # 4,000 runs of N = 50 samples. The mean squared error has a relative standard error below
     # sqrt(2 / 4000) = 2.2 %; the tolerance 15 % is more than 6 of them (false failure below 1e-9).
@@ -586,6 +724,7 @@ def _(mo):
     | `prediction_step` with $G\Sigma G^\top$, `range_jacobian` with $H_t$ | [`mobile_robotics/sheet07_ekf/solution.py`](../../mobile_robotics/sheet07_ekf/solution.py) |
     | Monte Carlo check of the prediction | [`mobile_robotics/sheet07_ekf/tests/test_sheet07.py`](../../mobile_robotics/sheet07_ekf/tests/test_sheet07.py) |
     | EKF against UKF, `compute_sigma_points` | [`pora_solutions/ch12/ekf_ukf_range_bearing.ipynb`](../../pora_solutions/ch12/ekf_ukf_range_bearing.ipynb) |
+    | Gaussian splatting draws each 3D Gaussian with $J W \Sigma W^\top J^\top$; Task 1 checks it against samples | [`integrations/vlsplat/README.md`](../../integrations/vlsplat/README.md), [`splat.py`](../../integrations/vlsplat/splat.py) |
 
     Notation: $f$ and $g$ are nonlinear functions. $G$ is their Jacobian at the mean, and $n$ is the size of the state.
     A prime on a pose value, such as $x'$ or $\mu'$, marks the value after the drive.
@@ -811,6 +950,8 @@ def _(mo):
     Both sources also add the motion noise $Q_t$. This notebook sets $Q_t = 0$ to show the linearization alone.
     At $\mu_\theta = 0$ the heading column of $G$ is $(0, d, 1)$. So the EKF moves a heading error only sideways, along $y'$.
     The formula shows $\operatorname{Cov}[p']$, the block of $\Sigma'$ for the position $p' = (x', y')$.
+    A camera takes the same step. Gaussian splatting draws a 3D Gaussian on the image with $J\,W\,\Sigma\,W^\top J^\top$.
+    The derivation "a camera draws a 3D Gaussian with the same tangent" measures the error of that step.
     """)
     return
 
@@ -1202,6 +1343,19 @@ def _(best_lam_3, gaps_3, lam_3, mo, n_match_3, n_mc_3, nees_3, spreads_3, ut_we
 
 @app.cell(hide_code=True)
 def _(mo):
+    _cam = splat_setup()
+    _size, _depth, _width, _wide = _cam["size"], _cam["depth"], _cam["width"], max(_cam["lenses"])
+    _splat_rows = []
+    for _fov in _cam["lenses"]:
+        for _where, _u0 in [("image centre", 0.0), ("image edge", 0.5 * _width)]:
+            _c = splat_case(_fov, _u0, _size, _depth, _width)
+            _splat_rows.append(
+                f"| {_fov:.0f}° lens, {_where} | {_u0:.0f} | {math.degrees(math.atan(_c['t'])):.0f}° | {_c['first'][1]:.2f} "
+                f"| {_c['exact'][1]:.2f} | {100.0 * (1.0 - _c['first'][1] / _c['exact'][1]):.2f} % | {round(_c['exact'][0] - _c['first'][0], 2) + 0.0:.2f} |"
+            )
+    _splat_table = ("\n" + " " * 12).join(_splat_rows)  # the indent of the text below, so mo.md can dedent it
+    _edge = splat_case(_wide, 0.5 * _width, _size, _depth, _width)
+    _tail = 0.5 * math.erfc(_depth / (_size * math.sqrt(2.0)))
     mo.accordion(
         {
             "Derivation: the EKF mean misses half the curvature times the variance": mo.md(r"""
@@ -1250,6 +1404,45 @@ def _(mo):
             Stein's lemma $\mathbb{E}[(\theta - m)\,h(\theta)] = \sigma_\theta^2\,\mathbb{E}[h'(\theta)]$ gives the heading column.
             Source: Stein, *Estimation of the mean of a multivariate normal distribution*, Annals of Statistics 9(6), 1981, Lemma 1.
             The tests `test_drive_moments_match_a_grid_integral` and `test_drive_moments_match_monte_carlo` check the closed form.
+            """),
+            "Derivation: a camera draws a 3D Gaussian with the same tangent": mo.md(rf"""
+            Gaussian splatting stores a scene as 3D Gaussians. It draws each one on the image as a 2D Gaussian:
+
+            $$\Sigma_{{2D}} = J\,W\,\Sigma\,W^\top J^\top, \qquad J = \Big(\frac{{f}}{{z}},\ -\frac{{f\,x}}{{z^2}}\Big).$$
+
+            Source: Kerbl et al., *3D Gaussian Splatting for real-time radiance field rendering*, SIGGRAPH 2023, Eq. 5.
+            $W$ turns world coordinates into camera coordinates. A rotation is linear, so $W\Sigma W^\top$ is exact.
+            The pinhole column $u = f\,x/z$ is not linear, and $J$ is its tangent at the centre of the Gaussian.
+            The chain rule gives $G = J\,W$, so this is the EKF step $G\Sigma G^\top$.
+            Here one image row stands for the whole image, so $J$ has one row.
+
+            Take a round Gaussian with the spread $\sigma$ at the depth $Z$. Put $s = \sigma/Z$ and $t = u_0/f$.
+            Here $t$ is the tangent of the angle between the optical axis and the ray to the centre.
+            Write $x = Z(t + e_x)$ and $z = Z(1 + e_z)$, with $e_x, e_z \sim \mathcal{{N}}(0, s^2)$. Then $u = f\,(t + e_x)/(1 + e_z)$.
+            Expand $1/(1 + e_z)$ in powers of $e_z$ and take the means, as in the first derivation:
+
+            $$\mathbb{{E}}[u] = u_0\,(1 + s^2) + O(s^4), \qquad \operatorname{{Var}}[u] = f^2\big(s^2(1 + t^2) + s^4(3 + 8t^2)\big) + O(s^6).$$
+
+            The tangent keeps only $u_0$ and $f^2 s^2 (1 + t^2)$. So it puts the centre $u_0 s^2$ pixels too close to the image centre.
+            Its spread is too small by about $\tfrac12 s^2 (3 + 8t^2)/(1 + t^2)$.
+            That is $1.5\,s^2$ on the optical axis, and it grows towards $4 s^2$ far off the axis.
+            A wide lens has a short $f$. So the same pixel column sits at a larger angle, and the error grows.
+            The table uses $s = {_size / _depth:g}$: a Gaussian with $\sigma = {_size:g}$ m at {_depth:g} m depth, on an image row of {_width:.0f} pixels.
+
+            | Where the centre lands | Column $u_0$ [px] | Angle off the axis | Spread, tangent [px] | Spread, exact [px] | Spread too small by | Centre shift [px] |
+            |---|---|---|---|---|---|---|
+            {_splat_table}
+
+            Sigma points with $n + \lambda = 3$ (section 3) go through the true projection instead.
+            At the edge of the {_wide:.0f}° lens their centre misses by ${tex_number(abs(_edge["ut"][0] - _edge["exact"][0]))}$ px.
+            Their spread is still {100.0 * (1.0 - _edge["ut"][1] / _edge["exact"][1]):.2f} % too small.
+            The CUDA rasterizer of 3DGS builds $J$ at the centre. It first clips $x/z$ to $\pm 1.3\tan(\text{{fov}}/2)$.
+            Source: `cuda_rasterizer/forward.cu`, lines 80 to 85, of `diff-gaussian-rasterization` in VLSplat, commit `e70b805`.
+            The exact column uses a Gauss-Hermite rule with {_cam["nodes"]} nodes on each axis.
+            A Gaussian depth has a tail behind the camera, where $u$ has no value.
+            Here that tail holds the probability ${tex_number(_tail)}$, and the rule never reaches it.
+            Tests: `test_splat_tangent_is_j_w_sigma_w_j_transpose`, `test_splat_moments_match_monte_carlo`,
+            `test_splat_series_matches_the_quadrature` and `test_splat_error_grows_off_axis_and_with_the_field_of_view`.
             """),
             "Derivation: sigma points keep the mean and the covariance": mo.md(r"""
             Let $L$ satisfy $LL^\top = (n + \lambda)\Sigma$, with column $L_i$. The pairs $\mu \pm L_i$ cancel around $\mu$.
@@ -1323,6 +1516,7 @@ def _(mo):
             **Gap check.** If the answer did not come, reread sections 2 and 3 and their derivations.
             Then read Thrun, Burgard and Fox, Probabilistic Robotics, sections 3.3 and 3.4.
             The Freiburg deck `11-ekf` p12 to p15 and p18 shows the same linearization (private copy).
+            For the camera, read Task 1 of `integrations/vlsplat/README.md`. It checks $J\,W\,\Sigma\,W^\top J^\top$ against projected samples.
             """),
         ]
     )

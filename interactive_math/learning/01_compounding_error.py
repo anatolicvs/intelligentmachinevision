@@ -138,11 +138,39 @@ def off_path_runs(off):
 
 @app.function
 def lane_task():
-    """The fixed lane task of section 3: slip rate, horizon, half width of the lane, seed.
+    """The fixed lane task of section 3: slip rate, horizon, half width of the lane, seed, spread of the expert's starts.
 
     With seed 0, one episode per round (R = 1) finds exactly one side of the lane in round 1 (Do task 2).
     """
-    return {"eps": 0.05, "T": 50, "W": 50, "seed": 0}
+    return {"eps": 0.05, "T": 50, "W": 50, "seed": 0, "spread": 2}
+
+
+@app.function
+def spread_starts(rollouts, spread):
+    """Start positions of R expert episodes, evenly from -spread to spread, rounded to whole positions."""
+    return [int(round(x)) for x in np.linspace(-spread, spread, int(rollouts))]
+
+
+@app.function
+def spread_demos(eps, T, rollouts, spread, W=50):
+    """Behavior cloning on R expert episodes that start evenly spread from -spread to spread, on the lane of section 3.
+
+    The expert steers each episode back to the middle, so its labels cover the positions from each start to 0.
+    The learner is the lookup table of dagger_rounds: in a state without a label it takes its most common label.
+    Spread 0 is plain BC. Returns the exact cost, the error on the learner's own states and the labeled positions.
+    """
+    T = int(T)
+    xs = np.arange(2 * W + 1) - W
+    counts = np.zeros(2 * W + 1)
+    for x in spread_starts(rollouts, spread):
+        for _ in range(T):
+            counts[x + W] += 1
+            x -= int(np.sign(x))
+    known = counts > 0
+    votes = [counts[xs > 0].sum(), counts[xs == 0].sum(), counts[xs < 0].sum()]  # labels -1, 0, +1
+    default = int(np.argmax(votes)) - 1
+    return {"cost": lane_cost(known, default, eps, T, W), "own_error": lane_own_error(known, default, eps, T, W),
+            "known": [int(x) for x in xs[known]], "default": default}
 
 
 @app.function
@@ -309,6 +337,10 @@ def recall_cards():
         ("Why does more expert data not remove the T² growth in the path model?",
          "More data lowers ε, but the factor T² stays. In this model the expert never leaves its path. "
          "So no demonstration shows the way back. Only states that the learner reaches, with expert labels, teach the way back."),
+        ("How can demonstrations show the way back without DAgger, and what is the catch?",
+         "Start the expert's episodes at varied places, or in varied copies of the world. The labels then cover states "
+         "off the usual path before any training. The catch: the variation must cover the states that the learner "
+         "will reach. DAgger finds these states by itself."),
     ]
 
 
@@ -491,6 +523,25 @@ def test_dagger_rounds_start_at_bc_and_improve():
     assert single[1]["known"] in ([-1, 0], [0, 1])
 
 
+@app.function
+def test_spread_starts_label_the_way_back():
+    # Spread 0 is plain BC, the closed form of section 1. Ten episodes with a spread s >= 1 label every position
+    # from -s to s. The exact cost then equals that of a learner with exactly these labels (lane_cost).
+    # A wider spread never costs more. One episode labels only one side. No randomness.
+    task = lane_task()
+    eps, T, W = task["eps"], task["T"], task["W"]
+    xs = np.arange(2 * W + 1) - W
+    assert abs(spread_demos(eps, T, 10, 0, W)["cost"] - expected_cost(eps, math.inf, T)) < 1e-9
+    costs = []
+    for s in (1, 2, 3, 5):
+        out = spread_demos(eps, T, 10, s, W)
+        assert out["known"] == list(range(-s, s + 1)) and out["default"] == 0
+        assert abs(out["cost"] - lane_cost(np.abs(xs) <= s, 0, eps, T, W)) < 1e-12
+        costs.append(out["cost"])
+    assert all(b <= a + 1e-12 for a, b in zip(costs, costs[1:]))
+    assert spread_demos(eps, T, 1, 2, W)["known"] == [-2, -1, 0]
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -519,6 +570,7 @@ def _(mo):
     | Tests of the experiment | [`imitation_learning/tutorials/icml2018_il/test_compounding_error.py`](../../imitation_learning/tutorials/icml2018_il/test_compounding_error.py) |
     | Tutorial slides: S28 (BC bound), S32 (DAgger loop) | [`imitation_learning/tutorials/icml2018_il/icml2018_imitation_learning_tutorial.pdf`](../../imitation_learning/tutorials/icml2018_il/icml2018_imitation_learning_tutorial.pdf) |
     | DAgger variant with human takeover, simulated SO-101 arm. You take the controls, and the script records only your steps. | [`imitation_learning/scripts/dagger_eval.py`](../../imitation_learning/scripts/dagger_eval.py) |
+    | Real2Worlds2Real lesson, Task 5: demonstrations from a task program in a simulated twin, shared out over more and more worlds | [`integrations/real2worlds2real/README.md`](../../integrations/real2worlds2real/README.md) |
 
     Each path in the table starts at the repository root.
 
@@ -840,6 +892,12 @@ def _(mo):
     The positions go from $-{_task["W"]}$ to ${_task["W"]}$, and the car starts in the middle. The expert steers back to the middle.
     The learner is a lookup table. In a state with a label, it slips with probability $\varepsilon = {_task["eps"]}$.
     In a state without a label, it takes its most common label: keep straight. Episodes have $T = {_task["T"]}$ steps.
+
+    Labels off the path can also come before any training. Start the expert's episodes at varied places, or in varied copies of the world.
+    The demonstrations then show the way back from those places.
+    With a fixed number of episodes, the spread decides which states get labels.
+    It helps only where it covers the states that the learner will reach. DAgger needs no such guess.
+    Both methods need an expert that can act in any state. A program that plans in a simulated copy of the world is such an expert.
     """)
     return
 
@@ -956,9 +1014,11 @@ def _(ObservablePlot, loop_formula, mo):
 
 
 @app.cell(hide_code=True)
-def _(loop_history, mo):
+def _(loop_formula, loop_history, mo):
     _task = lane_task()
     _first, _last = loop_history[0], loop_history[-1]
+    _R = int(round(loop_formula.values["R"]))
+    _spread = spread_demos(_task["eps"], _task["T"], _R, _task["spread"], _task["W"])
     _N = _last["round"]
     if _N >= 1:
         _round1 = f"After round 1, the labels cover positions ${min(loop_history[1]['known'])}$ to ${max(loop_history[1]['known'])}$."
@@ -973,6 +1033,7 @@ def _(loop_history, mo):
     1. Drag the number of rounds $N$ from 0 to 1. How far does the cost fall after one round?
     2. Set $R$ to 1. Does one round still find both sides of the lane?
     3. Which positions get labels first? Predict, then check the teal cells.
+    4. Set $R$ to 1. The one spread episode starts at $-{_task["spread"]}$. Which side of the lane stays without labels?
 
     **Observe.** Round 0 errs on {_first["own_error"] * 100:.0f} % of its own states and pays {_first["cost"]:.2f} steps.
     After round {_N}, the learner errs on {_last["own_error"] * 100:.1f} % of its own states and pays {_last["cost"]:.2f} steps.
@@ -982,6 +1043,9 @@ def _(loop_history, mo):
     In round 1 the BC learner drives. After a slip it never comes back.
     So each episode of round 1 finds at most one side. An episode without a slip finds no new position.
     {_round1}
+
+    Now spread the same {_R} expert episodes evenly from $-{_task["spread"]}$ to ${_task["spread"]}$, with no DAgger round.
+    Their labels cover positions ${min(_spread["known"])}$ to ${max(_spread["known"])}$, and BC then pays {_spread["cost"]:.2f} steps.
     """)
     return
 

@@ -86,6 +86,111 @@ def read_tokens(r, theta_deg, t):
 
 
 @app.function
+def verdict_margin(q, keys, visible=None):
+    """Which visible key has the largest score q . k_i / sqrt(d), and how safe that choice is against a change of q.
+
+    The scores of keys i and j tie on the plane q . (k_i - k_j) = 0. A change of q shorter than
+    (q . k_top - q . k_j) / |k_top - k_j| cannot make key j lead. The margin is the smallest of these lengths:
+    the distance from q to the nearest tie. Returns (top, gap, margin): the index of the top key, the lead of its
+    score over the next visible score, and the margin. With one visible key, gap and margin are inf.
+    """
+    q, keys = np.asarray(q, dtype=float), np.asarray(keys, dtype=float)
+    seen = np.flatnonzero(np.ones(len(keys), dtype=bool) if visible is None else np.asarray(visible, dtype=bool))
+    scores = keys[seen] @ q / math.sqrt(keys.shape[1])
+    top = int(seen[np.argmax(scores)])
+    if len(seen) == 1:
+        return top, math.inf, math.inf
+    gap = float(np.max(scores) - np.sort(scores)[-2])
+    margin = min(float((keys[top] - keys[j]) @ q) / float(np.linalg.norm(keys[top] - keys[j]))
+                 for j in seen if j != top)
+    return top, gap, max(margin, 0.0)
+
+
+@app.function
+def causal_layer(tokens, seed):
+    """One causal self-attention layer with a residual: h = x + softmax(Q K^T / sqrt(d)) V, with Q = X W_q and so on.
+
+    The weights are seeded N(0, 1/d) matrices. The causal mask lets row t read only the tokens 1 ... t.
+    """
+    x = np.asarray(tokens, dtype=float)
+    t, d = x.shape
+    w = np.random.default_rng(seed).standard_normal((3, d, d)) / math.sqrt(d)
+    out, _ = attention(x @ w[0], x @ w[1], x @ w[2], visible=np.tril(np.ones((t, t), dtype=bool)))
+    return x + out
+
+
+@app.function
+def round_bfloat16(x):
+    """Round to bfloat16: 8 significant bits, the number format of many LLM encoders. Round to nearest, ties to even.
+
+    The float32 bit pattern keeps its upper 16 bits. Finite values of normal size only.
+    """
+    bits = np.ascontiguousarray(np.asarray(x, dtype=np.float32)).view(np.uint32)
+    bits = (bits + np.uint32(0x7FFF) + ((bits >> np.uint32(16)) & np.uint32(1))) & np.uint32(0xFFFF0000)
+    return bits.view(np.float32).astype(float)
+
+
+@app.function
+def bfloat16_mean(h, reverse=False):
+    """Mean over the rows (axis -2) of h with a bfloat16 sum: each row and each partial sum rounds to bfloat16.
+
+    reverse=True adds the rows from the last to the first. Exact arithmetic gives the same mean in both orders.
+    """
+    h = np.asarray(h, dtype=float)
+    rows = h.shape[-2]
+    total = np.zeros(h.shape[:-2] + h.shape[-1:])
+    for t in (range(rows - 1, -1, -1) if reverse else range(rows)):
+        total = round_bfloat16(total + round_bfloat16(h[..., t, :]))
+    return total / rows
+
+
+@app.function
+def pooling_example():
+    """Sizes of the mean-pooling example: tokens per instruction, head width, size of the shared centre, wordings, seed."""
+    return {"T": 11, "d": 64, "centre": 3.0, "wordings": 200, "seed": 0}
+
+
+@app.function
+def pooling_demo():
+    """The mean-pooling example of the derivations, seeded.
+
+    Two stored instructions share their first T - 1 tokens and differ in the last one ("left" and "right").
+    Every hidden state also gets one large shared centre, as the hidden states of a real encoder have.
+    The stored vectors are the exact means. A wording is the shared prefix plus a random last token.
+    Each wording is pooled twice in bfloat16: first to last and last to first. Its verdict is the nearer stored vector.
+    """
+    ex = pooling_example()
+    t, d = ex["T"], ex["d"]
+    rng = np.random.default_rng(ex["seed"])
+    prefix = rng.standard_normal((t - 1, d))
+    centre = ex["centre"] * rng.standard_normal(d)
+
+    def states(last):
+        return causal_layer(np.vstack([prefix, last]), ex["seed"] + 1) + centre
+
+    left, right = states(rng.standard_normal(d)), states(rng.standard_normal(d))
+    stored_l, stored_r = left.mean(axis=0), right.mean(axis=0)
+    middle, axis = 0.5 * (stored_l + stored_r), stored_l - stored_r
+    half, axis = 0.5 * float(np.linalg.norm(axis)), axis / np.linalg.norm(axis)
+    h = np.stack([states(rng.standard_normal(d)) for _ in range(ex["wordings"])])
+    exact, first, last = h.mean(axis=1), bfloat16_mean(h), bfloat16_mean(h, reverse=True)
+    side_exact, side_first, side_last = ((x - middle) @ axis for x in (exact, first, last))
+    flips = np.sign(side_first) != np.sign(side_last)
+    trained = [float((bfloat16_mean(x, reverse=r) - middle) @ axis) / half for x in (left, right) for r in (False, True)]
+    return {
+        **ex,
+        "equal_rows": int(sum(np.allclose(a, b, rtol=0.0, atol=1e-12) for a, b in zip(left, right))),
+        "ratio": float(np.linalg.norm(stored_l - stored_r) / np.linalg.norm(left[-1] - right[-1])),
+        "length": float(np.linalg.norm(stored_l)), "half": half,
+        "move": float(np.median(np.linalg.norm(first - last, axis=1))),
+        "across": float(np.median(np.abs(side_first - side_last))),
+        "flips": int(flips.sum()), "flip_margin": float(np.max(np.abs(side_exact[flips]), initial=0.0)),
+        "margins": np.abs(side_exact), "shift": np.maximum(np.abs(side_first - side_exact), np.abs(side_last - side_exact)),
+        "flipped": flips, "trained": trained,
+    }
+
+
+@app.function
 def dot_variance(d):
     """Var(q . k) for q, k in R^d with independent entries of mean 0 and variance 1: d terms of variance 1."""
     return float(d)
@@ -258,6 +363,10 @@ def recall_cards():
          "da_i/ds_j = a_i (delta_ij - a_j). It vanishes when one weight is 1: no gradient reaches the scores."),
         ("In softmax(Q K^T / sqrt(d)) V, what does row i of the softmax hold?",
          "The weights of query i over all keys. They sum to 1. Each weight is positive, or 0 for a key that a mask hides."),
+        ("Two instructions differ only in their last word. Why are their mean-pooled vectors of a causal encoder so close?",
+         "The causal mask hides the last word from all earlier positions, so only 1 of T hidden states differs. "
+         "The mean keeps 1/T of that difference. A small change, such as another rounding order in a batch, "
+         "can then move the vector across the plane between the stored vectors and flip the verdict."),
     ]
 
 
@@ -340,6 +449,72 @@ def test_zero_query_reads_the_mean_of_the_visible_values():
     for r, theta, t in [(4.0, 75.0, 4), (2.5, 200.0, 3), (1.0, 300.0, 2)]:
         o = read_tokens(r, theta, t)["o"]
         assert min(values[:t]) <= o <= max(values[:t])
+
+
+@app.function
+def test_verdict_margin_matches_a_brute_force_search():
+    # Independent: 4,000 seeded random changes of q a little shorter than the margin never change the leading key.
+    # A change a little longer than the margin, toward the nearest tie, changes it. The section 1 keys and random keys.
+    rng = np.random.default_rng(8)
+    keys, _ = demo_tokens()
+    cases = [(query_vector(r, th), keys, t) for r, th, t in [(1.5, 60.0, 4), (4.0, 50.0, 4), (2.0, 200.0, 3)]]
+    cases += [(rng.normal(size=5), rng.normal(size=(6, 5)), 6) for _ in range(5)]
+    for q, k, t in cases:
+        seen = np.arange(len(k)) < t
+        top, gap, margin = verdict_margin(q, k, seen)
+        scores = np.where(seen, k @ q, -np.inf)
+        assert top == int(np.argmax(scores)) and gap > 0.0
+        steps = rng.normal(size=(4000, len(q)))
+        steps *= 0.999 * margin / np.linalg.norm(steps, axis=1, keepdims=True)
+        assert np.all(np.argmax(np.where(seen, (q + steps) @ k.T, -np.inf), axis=1) == top)
+        j = min((i for i in np.flatnonzero(seen) if i != top),
+                key=lambda i: (k[top] - k[i]) @ q / np.linalg.norm(k[top] - k[i]))
+        push = q + 1.001 * margin * (k[j] - k[top]) / np.linalg.norm(k[j] - k[top])
+        assert int(np.argmax(np.where(seen, k @ push, -np.inf))) != top
+    assert verdict_margin(query_vector(0.0, 0.0), keys)[2] == 0.0
+    assert verdict_margin(query_vector(2.0, 30.0), keys, np.arange(4) < 1)[2] == math.inf
+
+
+@app.function
+def test_causal_mean_pool_keeps_one_over_t_of_the_last_token():
+    # A causal mask hides the last token from rows 1 ... T-1. Two instructions that differ only in their last
+    # token then have equal rows there, and their means differ by the last-row difference over T. No randomness.
+    rng = np.random.default_rng(4)
+    for t, d in [(5, 8), (11, 64)]:
+        prefix = rng.standard_normal((t - 1, d))
+        h1 = causal_layer(np.vstack([prefix, rng.standard_normal(d)]), seed=t)
+        h2 = causal_layer(np.vstack([prefix, rng.standard_normal(d)]), seed=t)
+        assert np.allclose(h1[:-1], h2[:-1], rtol=0.0, atol=1e-12)
+        assert np.allclose(h1.mean(axis=0) - h2.mean(axis=0), (h1[-1] - h2[-1]) / t, rtol=0.0, atol=1e-12)
+        # Mean pooling is attention with a zero query: equal weights 1/T.
+        assert np.allclose(attention(np.zeros(d), h1, h1)[0][0], h1.mean(axis=0), rtol=0.0, atol=1e-12)
+    demo = pooling_demo()
+    assert demo["equal_rows"] == demo["T"] - 1 and abs(demo["ratio"] - 1.0 / demo["T"]) < 1e-12
+
+
+@app.function
+def test_bfloat16_rounding_matches_frexp():
+    # Independent: frexp gives x = m 2^e with 0.5 <= |m| < 1. bfloat16 keeps 8 bits of m, so round m 2^8 to an
+    # integer, ties to even (np.round), and scale back. Values that float32 holds exactly, so no double rounding.
+    rng = np.random.default_rng(5)
+    x = (rng.normal(size=20_000) * np.exp(rng.uniform(-20.0, 20.0, 20_000))).astype(np.float32).astype(float)
+    m, e = np.frexp(x)
+    assert np.array_equal(round_bfloat16(x), np.ldexp(np.round(m * 256.0) / 256.0, e))
+    assert round_bfloat16(1.0 + 2.0**-8) == 1.0 and round_bfloat16(1.0 + 3.0 * 2.0**-8) == 1.0 + 2.0**-6
+    assert round_bfloat16(257.0) == 256.0
+
+
+@app.function
+def test_the_order_of_a_bfloat16_sum_moves_the_pooled_vector():
+    # Exact arithmetic gives one mean in both orders; bfloat16 does not. A verdict flips only where the plane
+    # between the stored vectors lies within the rounding change of a wording. The stored vectors keep their side.
+    demo = pooling_demo()
+    h = np.random.default_rng(6).normal(size=(3, 11, 64)) + 3.0
+    assert np.allclose(h.mean(axis=1), h[:, ::-1].mean(axis=1), rtol=0.0, atol=1e-12)
+    assert np.max(np.abs(bfloat16_mean(h) - bfloat16_mean(h, reverse=True))) > 0.0
+    assert demo["move"] > 0.0 and demo["across"] < demo["move"]
+    assert np.all(demo["margins"][demo["flipped"]] <= demo["shift"][demo["flipped"]])
+    assert demo["trained"][0] > 0.5 and demo["trained"][1] > 0.5 and demo["trained"][2] < -0.5 and demo["trained"][3] < -0.5
 
 
 @app.function
@@ -567,6 +742,7 @@ def _(mo):
     | `ChunkTransformer`: one transformer with a causal or a full attention mask. Its mask marks a hidden key with `True`, the opposite of `visible` here. | [`vla/vla_lab/discrete_diffusion.py`](../../vla/vla_lab/discrete_diffusion.py) |
     | Lesson C trains one model with each mask. A test checks that the causal model cannot see later tokens. | [`vla/tools/iclr26_discrete_diffusion.py`](../../vla/tools/iclr26_discrete_diffusion.py), [`vla/tests/test_discrete_diffusion.py`](../../vla/tests/test_discrete_diffusion.py) |
     | `TinyConvEncoder`: softmax-weighted keypoints. Its sharpness `beta` does the job of the query length $r$ of section 1. | [`vla/vla_lab/models.py`](../../vla/vla_lab/models.py) |
+    | Rerun web lesson, section 13.10: a mean-pooled instruction vector, and verdicts that a batched server can flip | [`integrations/rerun_web/README.md`](../../integrations/rerun_web/README.md) |
 
     Notation: $q$ is a query, $k_i$ is a key, and $v_i$ is a value. The width of one attention head is $d$.
     In a transformer, learned linear maps make $q$, $k$ and $v$ from each token.
@@ -592,6 +768,12 @@ def _(mo):
     In the example, each of the {len(_values)} image tokens shows one object. The keys are arrows in a plane, so $d = {_keys.shape[1]}$.
     The query has the length $r$ and the direction $\theta$.
     Each value is the position of an object on the table, in cm. So $o$ is the place that the policy reaches for.
+
+    Two limits of the formula matter in practice. With $r = 0$ all scores are equal, and $o$ is the plain mean of the visible values.
+    A text encoder with mean pooling returns such a mean: the average of its hidden states over all tokens.
+    With a long query, almost all weight goes to the key with the largest score. This is a nearest-neighbour verdict.
+    A small change of $q$, such as a rounding error, keeps that verdict while it stays below the margin.
+    The margin is the distance from $q$ to the nearest place where two scores tie.
 
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -749,6 +931,14 @@ def _(mo, read):
         )
     else:
         _ratio = rf"Only key 1 is visible, so $a_1 = {read['a'][0]:.2f}$ and $o = v_1$."
+    _top, _lead, _margin = verdict_margin(read["q"], _keys, _seen)
+    if _t == 1:
+        _verdict = "No change of $q$ can change the leading key, because no other key is visible."
+    elif _margin == 0.0:
+        _verdict = "All visible scores tie, so even a rounding error of $q$ decides which key leads."
+    else:
+        _verdict = (rf"$k_{_top + 1}$ leads the next visible key by ${_lead:.2f}$ in score. Its margin is ${_margin:.2f}$: "
+                    rf"every change of $q$ shorter than this keeps $k_{_top + 1}$ in the lead.")
     mo.md(rf"""
     **Analogy.** Each book in a library has a title (its key) and pages (its value).
     Your answer to a question mixes the pages of all books, most from the books whose titles match it.
@@ -758,11 +948,14 @@ def _(mo, read):
     1. Set $r = 1.5$ and $\theta = 45^\circ$, between $k_1$ (${_angle[0]:.0f}^\circ$) and $k_2$ (${_angle[1]:.0f}^\circ$). Does $o$ land on an object?
     2. Set $\theta = {_angle[1]:.0f}^\circ$ and drag $r$ from 0 to 4. Where does $o$ start, and where does it end?
     3. Drag $t$ from 4 to 2. Does the ratio $a_1 / a_2$ change?
+    4. Set $r = 4$ and drag $\theta$ toward ${0.5 * (_angle[0] + _angle[1]):.1f}^\circ$, the middle of $k_1$ and $k_2$. Does the margin shrink while $|q|$ stays 4?
 
     **Observe.** {_ratio}
     The largest weight is ${float(np.max(read["a"])):.2f}$. Equal weights would be ${1.0 / _t:.2f}$ each.
     The nearest visible object is ${_gap:.1f}$ cm from $o = {read["o"]:.1f}$ cm.
     A weighted average always lies between the smallest and the largest visible value.
+    {_verdict}
+    The margin is proportional to $r$. It falls to 0 where $q$ points midway between two neighbouring keys.
     """)
     return
 
@@ -942,6 +1135,7 @@ def _(head, mo, now, width_scale):
 
 @app.cell(hide_code=True)
 def _(mo):
+    _pool = pooling_demo()
     mo.accordion(
         {
             "Derivation: weights, masks and the matrix form": mo.md(r"""
@@ -958,6 +1152,42 @@ def _(mo):
             The tests `test_matrix_form_equals_a_loop_over_queries` and `test_mask_hides_keys_and_keeps_ratios` check these steps.
             The test `test_softmax_is_shift_invariant_and_does_not_overflow` checks the shift.
             The test `test_section1_matches_the_closed_form` checks the scores, weights and output of section 1.
+            """),
+            "Derivation: mean pooling, rounding and the margin of a verdict": mo.md(rf"""
+            A zero query gives every visible key the weight $1/t$, so $o$ is the plain mean of the values.
+            Mean pooling in a text encoder returns this mean of the hidden states over the $T$ tokens of an instruction.
+            Sentence-BERT uses it (Reimers and Gurevych 2019, arXiv:1908.10084).
+
+            A causal mask lets position $t$ read only the positions 1 to $t$.
+            Take two instructions that differ only in their last token, for example "... on the left" and "... on the right".
+            Their first $T - 1$ hidden states are equal. So their mean-pooled vectors differ by $(h_T - h'_T)/T$.
+            The mean keeps only $1/T$ of the difference that the last token makes.
+            A seeded causal layer of this notebook shows it with $T = {_pool["T"]}$ tokens and $d = {_pool["d"]}$.
+            {_pool["equal_rows"]} of {_pool["T"]} rows are equal, and the pooled difference is ${_pool["ratio"]:.4f}$ times the last-row difference.
+
+            The nearer stored vector gives the verdict: left or right.
+            The verdict changes only when the vector crosses the plane halfway between the two stored vectors.
+            So only the part of a change across that plane counts, as for $q$ in section 1.
+
+            A computer rounds after each addition, so the order of a sum can change the result.
+            Goldberg (1991) shows why floating-point addition is not associative.
+            The number format bfloat16 keeps 8 significant bits (Kalamkar et al. 2019, arXiv:1905.12322).
+            A server that batches requests can change the order of the sums.
+            In a real encoder the sums inside each layer change order. The example changes only the order of the pooling sum.
+            In the example every hidden state also gets a large shared centre. The pooled vectors then have a length near {_pool["length"]:.0f}.
+            The stored "left" and "right" vectors lie ${2 * _pool["half"]:.2f}$ apart.
+            Each of {_pool["wordings"]} wordings is the shared prefix with a random last token.
+            Pooled in bfloat16 from first to last and from last to first, a wording moves by ${_pool["move"]:.3f}$ (median).
+            Across the plane it moves by only ${_pool["across"]:.4f}$.
+            A random change of length $\delta$ has a part of about $\delta/\sqrt{{d}}$ along any one direction.
+            The two stored instructions keep their side in both orders.
+            {_pool["flips"]} of the {_pool["wordings"]} wordings change their verdict with the order of the sum.
+            Each of them lies closer to the plane than ${_pool["flip_margin"]:.3f}$.
+            One request at a time fixes the order, so a wording always gets the same verdict.
+            It does not move a wording away from the plane.
+            The tests `test_causal_mean_pool_keeps_one_over_t_of_the_last_token`, `test_bfloat16_rounding_matches_frexp`
+            and `test_the_order_of_a_bfloat16_sum_moves_the_pooled_vector` check these steps.
+            The test `test_verdict_margin_matches_a_brute_force_search` checks the margin of section 1.
             """),
             "Derivation: the variance of a dot product": mo.md(r"""
             Write $q \cdot k = \sum_{j=1}^{d} q_j k_j$. The entries are independent, with mean 0 and variance 1.

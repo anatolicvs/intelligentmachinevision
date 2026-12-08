@@ -121,6 +121,38 @@ def gaussian_kl(mu_old, sd_old, mu, sd):
 
 
 @app.function
+def kl_target():
+    """target_kl of the course PPO: exercises/ex3_ppo_config.py line 15.
+
+    adjust_learning_rate in exercises/ex3_ppo.py lowers the step size above twice the target and raises it below
+    two thirds of it. integrations/drone_mujoco/rl/ppo.py (line 43) uses the same target with a similar rule.
+    """
+    return 0.01
+
+
+@app.function
+def spread_examples():
+    """Old spreads sigma_old for the table of the derivation: a wide, a medium and a narrow policy."""
+    return (1.0, 0.5, 0.25)
+
+
+@app.function
+def mean_step_for_kl(sd_old, kl):
+    """Mean shift D of a Gaussian at an unchanged spread with KL(old || new) = kl: D = sd_old sqrt(2 kl)."""
+    return sd_old * math.sqrt(2.0 * kl)
+
+
+@app.function
+def clip_edge_step(sd_old, z, eps):
+    """Mean shift D at which the ratio of a sample z old spreads from the old mean first reaches 1 + eps.
+
+    At an unchanged spread, log r = z u - u^2 / 2 with u = D / sd_old. The smaller root of z u - u^2/2 = log(1 + eps)
+    is u = z - sqrt(z^2 - 2 log(1 + eps)). It exists for z^2 >= 2 log(1 + eps).
+    """
+    return sd_old * (z - math.sqrt(z * z - 2.0 * math.log1p(eps)))
+
+
+@app.function
 def clip_term(r, adv, eps):
     """One term of Eq. (7) of the PPO paper: min(r A, clip(r, 1 - eps, 1 + eps) A). r can be an array."""
     r = np.asarray(r, dtype=float)
@@ -359,6 +391,10 @@ def recall_cards():
          "No. It only removes the gradient of clipped samples. In the push task with h p_old >= 1, L^CLIP never falls "
          "on the way down to p = 0, so one large step can land far away. The course code also adapts the learning rate "
          "to target_kl."),
+        ("A PPO update keeps the KL near a target delta. How far can the mean of a Gaussian policy move?",
+         "About sigma_old sqrt(2 delta) at an unchanged spread, because KL = (mu - mu_old)^2 / (2 sigma_old^2). "
+         "The step scales with the old spread: a policy that narrowed its spread on an old task moves its mean "
+         "in shorter steps on a new task."),
     ]
 
 
@@ -455,6 +491,49 @@ def test_gaussian_kl_matches_a_grid_integral():
     for mu, sd in [(0.5, 1.0), (-1.2, 0.6), (0.3, 1.4)]:
         grid = float(np.trapezoid(gaussian_pdf(a, 0.0, 1.0) * -log_ratio(a, mu, sd), a))
         assert abs(grid - gaussian_kl(0.0, 1.0, mu, sd)) < 1e-9
+
+
+@app.function
+def test_the_kl_step_scales_with_the_old_spread():
+    # At an unchanged spread, the mean step D = sd_old sqrt(2 kl) gives exactly that KL, for every old mean.
+    # The KL and the ratio depend on (mu - mu_old) / sd_old and sd / sd_old only: a scaled copy gives the same numbers.
+    for sd_old in (2.0, 1.0, 0.5, 0.25, 0.1):
+        for kl in (0.001, kl_target(), 0.05):
+            for mu_old in (-1.0, 0.0, 3.0):
+                d = mean_step_for_kl(sd_old, kl)
+                assert abs(gaussian_kl(mu_old, sd_old, mu_old + d, sd_old) - kl) < 1e-12
+        a = np.linspace(-3.0, 3.0, 13)
+        assert np.allclose(ratio(sd_old * a, 0.4 * sd_old, 0.9 * sd_old, 0.0, sd_old), ratio(a, 0.4, 0.9), rtol=1e-12)
+        assert abs(gaussian_kl(0.0, sd_old, 0.4 * sd_old, 0.9 * sd_old) - gaussian_kl(0.0, 1.0, 0.4, 0.9)) < 1e-12
+
+
+@app.function
+def test_clip_edge_step_matches_a_scan_of_the_ratio():
+    # Brute force: move the mean in steps of 1e-6 old spreads and find the first shift at which the ratio of the
+    # sample z spreads from the old mean reaches 1 + eps. The closed form must lie within one scan step.
+    shifts = np.arange(0.0, 2.0, 1e-6)
+    for sd_old in (1.0, 0.25):
+        for z, eps in [(1.0, 0.2), (2.0, 0.2), (1.0, 0.1), (1.5, 0.3)]:
+            r = ratio(z * sd_old, shifts * sd_old, sd_old, 0.0, sd_old)
+            first = shifts[np.argmax(r >= 1.0 + eps)] * sd_old
+            assert abs(first - clip_edge_step(sd_old, z, eps)) <= 1e-6 * sd_old + 1e-12
+
+
+@app.function
+def test_a_concave_return_pulls_the_spread_down():
+    # For R(a) = -c (a - a*)^2 and a ~ N(mu, sd^2), E[R] = -c ((mu - a*)^2 + sd^2) (grid integral). Its slope in sd is
+    # -2 c sd < 0: the plain gradient never widens the policy. A spread change by the factor rho costs
+    # KL = log rho + 1/(2 rho^2) - 1/2, about (rho - 1)^2 near rho = 1 (second difference).
+    a = np.linspace(-30.0, 30.0, 600_001)
+    for c, a_star, mu, sd in [(1.0, 1.0, 0.0, 0.5), (3.0, -0.5, 0.2, 0.25), (0.5, 2.0, 2.0, 1.0)]:
+        grid = float(np.trapezoid(gaussian_pdf(a, mu, sd) * -c * (a - a_star) ** 2, a))
+        assert abs(grid + c * ((mu - a_star) ** 2 + sd**2)) < 1e-8
+        h = 1e-6
+        slope = (-c * (sd + h) ** 2 + c * (sd - h) ** 2) / (2 * h)
+        assert abs(slope + 2.0 * c * sd) < 1e-6 and slope < 0.0
+    d = 1e-4
+    kl = [gaussian_kl(0.0, 1.0, 0.0, 1.0 + k * d) for k in (-1, 0, 1)]
+    assert abs((kl[0] - 2.0 * kl[1] + kl[2]) / d**2 - 2.0) < 1e-4
 
 
 @app.function
@@ -756,6 +835,8 @@ def _(mo):
     | The paper's equations as reference functions | [`reinforcement_learning/rl/ppo_reference.py`](../../reinforcement_learning/rl/ppo_reference.py) |
     | Tests of the course code against the paper | [`reinforcement_learning/tests/test_ppo_paper.py`](../../reinforcement_learning/tests/test_ppo_paper.py) |
     | Where the advantage estimates come from | [`interactive_math/rl/07_gae.py`](07_gae.py) |
+    | PPO on a new task, started from a narrowed policy and from scratch: section 6.2 | [`integrations/drone_mujoco/rl/README.md`](../../integrations/drone_mujoco/rl/README.md) |
+    | That PPO: `target_kl`, the learned spread `log_std`, `ent_coef` | [`integrations/drone_mujoco/rl/ppo.py`](../../integrations/drone_mujoco/rl/ppo.py) |
 
     Notation: $\pi_\theta$ is the policy during the update, and $\pi_{\theta_{old}}$ is the policy that collected the batch.
     $\hat A_t$ is the advantage estimate of sample $t$. $\epsilon$ is the clip range, `clip_ratio` in the course code.
@@ -917,6 +998,8 @@ def _(mo, ratio_now, ratio_widget):
     Its variance is $\mathbb{{E}}_{{old}}[r^2] - 1 = {tex_number(_n["variance"])}$.
     So $N$ old samples count like ${tex_number(_n["share"])}$ % of $N$ fresh samples from the new policy. {_heavy}
     The KL divergence from old to new is ${gaussian_kl(0.0, 1.0, _v["mu"], _v["sd"]):.4f}$: the number that `compute_kl_mean` averages.
+    The ratio and the KL see $\mu$ and $\sigma$ only in units of the old spread, here $\sigma_{{old}} = 1$.
+    So the course target $\mathrm{{KL}} = {kl_target()}$ allows a mean step of ${mean_step_for_kl(1.0, kl_target()):.3f}\,\sigma_{{old}}$ at an unchanged spread.
     """)
     return
 
@@ -1370,6 +1453,29 @@ def _(mo):
             `test_epochs_on_the_clipped_objective_reach_its_top`, `test_best_push_matches_a_grid_search`,
             `test_bernoulli_kl_curvature_is_the_fisher_information`, `test_bernoulli_kl_is_the_mean_log_ratio_of_episodes`.
             """),
+            "Derivation: a narrow policy takes short steps": mo.md(rf"""
+            Keep the spread at $\sigma_{{old}}$ and move only the mean by $D$. The KL formula above gives $\mathrm{{KL}} = D^2 / (2\sigma_{{old}}^2)$.
+            So a KL budget $\delta$ allows the mean step $D = \sigma_{{old}}\sqrt{{2\delta}}$, in the units of the action.
+            The clip has the same scale. Take a sample $z$ old spreads from the old mean, and write $u = D / \sigma_{{old}}$.
+            At an unchanged spread, $\log r = z u - u^2 / 2$.
+            So the ratio of that sample reaches $1 + \epsilon$ at $u = z - \sqrt{{z^2 - 2\log(1 + \epsilon)}}$.
+            Both limits measure the step of the mean in units of $\sigma_{{old}}$.
+            The table uses $\delta = {kl_target()}$, $z = 1$ and $\epsilon = {paper_table1()["eps"]}$ for one action dimension.
+
+            | $\sigma_{{old}}$ | mean step at the KL target | mean shift to the clip edge | updates to move the mean by 1 |
+            |---|---|---|---|
+            {(chr(10) + 12 * " ").join(f"| {_s} | {mean_step_for_kl(_s, kl_target()):.4f} | {clip_edge_step(_s, 1.0, paper_table1()['eps']):.4f} | {1.0 / mean_step_for_kl(_s, kl_target()):.1f} |" for _s in spread_examples())}
+
+            Assume that each update uses the full budget. Then half the spread needs twice the updates for the same move.
+            Without an entropy term, a concave return also pulls the spread down.
+            For $R(a) = -c\,(a - a^\star)^2$, the mean return is $-c\,\big((\mu - a^\star)^2 + \sigma^2\big)$. Its slope in $\sigma$ is $-2c\sigma < 0$.
+            The KL also limits how fast the spread can grow back.
+            A change of the spread by the factor $\rho$ costs $\mathrm{{KL}} = \log\rho + 1/(2\rho^2) - 1/2 \approx (\rho - 1)^2$.
+            So a policy that narrowed on one task starts a new task with short steps and less exploration.
+            Schulman et al. (2017), Eq. (9), add an entropy bonus $c_2 S$ that pushes against this pull.
+            Tests: `test_the_kl_step_scales_with_the_old_spread`, `test_clip_edge_step_matches_a_scan_of_the_ratio`,
+            `test_a_concave_return_pulls_the_spread_down`.
+            """),
         }
     )
     return
@@ -1401,6 +1507,10 @@ def _(mo):
             **Gap check.** If the answer did not come, reread section 2 and the derivation of the slope.
             Then read section 3 of the PPO paper and its Figure 1, page 3: [`research/ppo_1707.06347.pdf`](../../research/ppo_1707.06347.pdf).
             `test_figure1_where_the_gradient_vanishes` in [`reinforcement_learning/tests/test_ppo_paper.py`](../../reinforcement_learning/tests/test_ppo_paper.py) checks the same four cases with autograd.
+            Then read the derivation of short steps and section 6.2 of [`integrations/drone_mujoco/rl/README.md`](../../integrations/drone_mujoco/rl/README.md).
+            There a drone policy trained on one fixed track, then on random tracks with wind.
+            It did worse on the random tracks than a policy trained on them from scratch.
+            That README names the smaller start spread as a possible reason. No run tests it yet.
             """),
         ]
     )

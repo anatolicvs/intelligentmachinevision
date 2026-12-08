@@ -138,6 +138,17 @@ def coefficients_for_energy(x, share):
 
 
 @app.function
+def dft_coefficients_for_energy(x, share):
+    """The same count for the DFT: terms |F_k|^2 / N, largest first. Parseval: they add up to sum(x^2).
+
+    A real chunk has N real numbers in its DFT, as in its DCT, so the two counts compare like for like.
+    """
+    x = np.asarray(x, dtype=float)
+    p2 = np.sort(np.abs(np.fft.fft(x)) ** 2 / len(x))[::-1]
+    return int(np.searchsorted(np.cumsum(p2) / p2.sum(), share) + 1)
+
+
+@app.function
 def coefficient_noise_sd(n_steps, k, sigma):
     """Standard deviation of the noise term sigma * sum_n eps_n c_k(n) of X_k: sigma * sqrt(c_k . c_k).
 
@@ -193,6 +204,90 @@ def oxe_roll_tokens():
 
 
 @app.function
+def rt1_number_ranges():
+    """Clip ranges of the 10 action numbers of RT-1, as (numbers, count, low, high). The mode token has no range.
+
+    Source: RT1_ACTION_SPEC in vla/vla_lab/rt_action_tokens.py, lines 41-48: the action spec of the released checkpoints.
+    """
+    return [("position (3), gripper (1), base move (2)", 6, -1.0, 1.0),
+            ("arm rotation (3)", 3, -0.5 * math.pi, 0.5 * math.pi),
+            ("base rotation (1)", 1, -math.pi, math.pi)]
+
+
+@app.function
+def zero_decoded(value_range, bins, rule="round"):
+    """The decoded value of the action 0: detokenize(tokenize(0)). An even B has no decoded value at the center."""
+    return float(detokenize(tokenize(0.0, value_range, bins, rule), value_range, bins))
+
+
+@app.function
+def int8_round_trip(w, amax, bits=8):
+    """Quantize, then dequantize, as ModelOpt's fake quantizer does: clip(round(s w), -2^(b-1), 2^(b-1) - 1) / s.
+
+    s = (2^(b-1) - 1) / amax. amax can be one number (per tensor) or one number for each row (per channel).
+    Source: _tensor_quant in modelopt/torch/quantization/tensor_quant.py, ModelOpt 0.48.0 (narrow_range off).
+    """
+    top = 2.0 ** (bits - 1) - 1.0
+    s = top / np.asarray(amax, dtype=float)
+    return np.clip(np.rint(np.asarray(w, dtype=float) * s), -top - 1.0, top) / s
+
+
+@app.function
+def toy_weights(rows, cols, ratio, seed):
+    """A seeded weight matrix: row r is Gaussian with a standard deviation from 1/ratio to 1, evenly on a log scale."""
+    rng = np.random.default_rng(seed)
+    return np.geomspace(1.0 / ratio, 1.0, rows)[:, None] * rng.standard_normal((rows, cols))
+
+
+@app.function
+def int8_errors(w):
+    """RMS error of the INT8 round trip with max calibration, one scale (per tensor) and one scale for each row.
+
+    Returns the measured values and the bin formulas: Delta / sqrt(12) and sqrt(mean_r Delta_r^2 / 12), Delta = amax / 127.
+    """
+    w = np.asarray(w, dtype=float)
+    a_tensor = float(np.abs(w).max())
+    a_rows = np.abs(w).max(axis=1, keepdims=True)
+    return {"tensor": rms(int8_round_trip(w, a_tensor) - w), "rows": rms(int8_round_trip(w, a_rows) - w),
+            "tensor_formula": rms_error_formula(a_tensor / 127.0),
+            "rows_formula": math.sqrt(float(np.mean((a_rows / 127.0) ** 2)) / 12.0)}
+
+
+@app.function
+def crowded_values(n, seed, center=0.9, spread=0.04):
+    """n seeded values on [-1, 1] in two crowds near -center and +center, half in each, like a roll angle near +-pi."""
+    rng = np.random.default_rng(seed)
+    side = rng.choice([-1.0, 1.0], n)
+    return np.clip(side * center + spread * rng.standard_normal(n), -1.0, 1.0)
+
+
+@app.function
+def nearest_entry(x, entries):
+    """Index of the nearest entry for each value. The entries must be sorted; the cell edges are the midpoints."""
+    entries = np.asarray(entries, dtype=float)
+    return np.searchsorted(0.5 * (entries[1:] + entries[:-1]), np.asarray(x, dtype=float))
+
+
+@app.function
+def lloyd_codebook(x, k, iters=60):
+    """K entries that lower the mean square error of nearest-entry coding by Lloyd's method (Lloyd 1982).
+
+    Start at K quantiles of x. Then repeat: give each value to its nearest entry; move each entry to the mean of its values.
+    Returns the sorted entries and the RMS error before each step.
+    """
+    x = np.asarray(x, dtype=float)
+    entries = np.quantile(x, (np.arange(k) + 0.5) / k)
+    history = []
+    for _ in range(iters):
+        cell = nearest_entry(x, entries)
+        history.append(rms(x - entries[cell]))
+        sums = np.bincount(cell, weights=x, minlength=k)
+        counts = np.bincount(cell, minlength=k)
+        entries = np.sort(np.where(counts > 0, sums / np.maximum(counts, 1), entries))
+    return entries, history
+
+
+@app.function
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
@@ -210,6 +305,15 @@ def recall_cards():
          "Rounding moves each coefficient by at most 1/(2s)."),
         ("Why does a smooth action chunk need few FAST tokens?",
          "Its energy sits in a few low-frequency cosines. The other coefficients round to 0, and byte-pair encoding packs the zeros."),
+        ("RT-1 puts 256 bins on the range -1 to 1. What does the action 0 decode to, and why?",
+         "An even B puts no decoded value at the center: 0 lies on the edge between tokens 127 and 128. "
+         "The floor rule picks 127, which decodes to -Delta/2 = -1/255. So 'do not move' becomes a small motion."),
+        ("Why does a scale for each output channel lower the INT8 error of a weight matrix?",
+         "One scale takes a_max from the largest weight, so every row gets the bin width Delta = a_max/127. "
+         "A row with its own a_max gets a smaller Delta_r. The RMS error is sqrt(mean(Delta_r^2)/12)."),
+        ("A learned codebook and uniform bins both have K entries. Why can the codebook have the smaller error?",
+         "Lloyd's conditions: each value goes to its nearest entry, and each entry is the mean of its values. "
+         "So the entries move to the data. Uniform bins spend entries on empty parts of the range."),
     ]
 
 
@@ -336,6 +440,24 @@ def test_largest_coefficients_hold_the_energy_share():
 
 
 @app.function
+def test_dft_leaks_at_the_jump_and_the_dct_does_not():
+    # Independent DFT: an explicit N x N matrix of e^{-2 pi i k n / N}, not np.fft.
+    for n_steps in (16, 50, 100):
+        x = reach_chunk(n_steps, 0.0)
+        k = np.arange(n_steps)
+        f = np.exp(-2j * np.pi * np.outer(k, k) / n_steps) @ x
+        assert abs(np.sum(np.abs(f) ** 2) / n_steps - np.sum(x**2)) < 1e-9 * np.sum(x**2)
+        dft = dft_coefficients_for_energy(x, 0.99)
+        p2 = np.sort(np.abs(f) ** 2 / n_steps)[::-1]
+        assert np.sum(p2[:dft]) >= 0.99 * np.sum(p2) > np.sum(p2[: dft - 1])
+        assert dft >= 3 * coefficients_for_energy(x, 0.99)
+    # Whole cycles repeat without a jump: all energy sits in the pair k = c and k = N - c.
+    t = np.arange(50) / 50
+    assert dft_coefficients_for_energy(np.sin(2.0 * np.pi * 3.0 * t), 0.99) == 2
+    assert dft_coefficients_for_energy(np.sin(2.0 * np.pi * 2.7 * t), 0.99) > 5
+
+
+@app.function
 def test_fast_error_is_the_same_in_both_domains():
     # The chunk error comes from the inverse DCT, the coefficient error from the integers: two separate computations.
     for n_steps, sigma, scale in [(10, 0.0, 5.0), (50, 0.0, 10.0), (50, 0.05, 10.0), (100, 0.02, 40.0)]:
@@ -371,6 +493,82 @@ def test_oxe_roll_runs_hold_the_used_bins():
     assert 0 <= min(tokens) and max(tokens) <= oxe["bins"] - 1
 
 
+@app.function
+def test_even_bins_miss_zero_by_half_a_bin():
+    # RT-1 has 1 mode token and 10 numbers, 11 tokens in all.
+    assert sum(count for _, count, _, _ in rt1_number_ranges()) == 10
+    # Brute force: the distance from 0 to the nearest of all B decoded values, for even and odd B.
+    for _, _, low, high in rt1_number_ranges():
+        for bins in (2, 16, 256, 257, 1023):
+            delta = bin_width(high - low, bins)
+            gap = np.min(np.abs(detokenize(np.arange(bins), high - low, bins)))
+            assert abs(gap - (0.5 * delta if bins % 2 == 0 else 0.0)) < 1e-9
+            assert abs(abs(zero_decoded(high - low, bins)) - gap) < 1e-9
+            if bins % 2 == 0:  # The floor rule takes the lower of the two values next to 0.
+                assert abs(zero_decoded(high - low, bins, "floor") + 0.5 * delta) < 1e-9
+
+
+@app.function
+def test_int8_round_trip_is_tokenize_then_detokenize():
+    # Max calibration keeps |w| <= amax, so the integers lie in -127 ... 127: B = 255 values on the range 2 amax.
+    w = toy_weights(16, 64, 10.0, 1)
+    amax = float(np.abs(w).max())
+    via_bins = detokenize(tokenize(w, 2.0 * amax, 255), 2.0 * amax, 255)
+    assert np.max(np.abs(int8_round_trip(w, amax) - via_bins)) < 1e-12
+    q = int8_round_trip(w, amax) * 127.0 / amax
+    assert np.max(np.abs(q - np.rint(q))) < 1e-9 and np.max(np.abs(q)) <= 127.0 + 1e-9
+    assert np.max(np.abs(int8_round_trip(w, amax) - w)) <= 0.5 * amax / 127.0 + 1e-12
+    # A value above amax clips to the largest integer: 127 / s = amax.
+    assert abs(float(int8_round_trip(3.0 * amax, amax)) - amax) < 1e-12
+
+
+@app.function
+def test_int8_error_follows_the_bin_formula():
+    # Monte Carlo: 4 seeded 64 x 256 matrices, 16,384 errors each. Their RMS has a standard error near 0.35 %
+    # (Var(e^2) = 0.8 E[e^2]^2 for an error spread evenly over one bin). The 3 % tolerance is about 8 standard errors:
+    # a correct formula fails with a probability below 1e-12. Measured deviation: below 0.6 %.
+    for seed in range(4):
+        out = int8_errors(toy_weights(64, 256, 10.0, seed))
+        assert abs(out["tensor"] / out["tensor_formula"] - 1.0) < 0.03
+        assert abs(out["rows"] / out["rows_formula"] - 1.0) < 0.03
+        assert out["rows"] < out["tensor"]
+
+
+@app.function
+def test_lloyd_steps_never_raise_the_error():
+    for k in (2, 8, 16):
+        _, history = lloyd_codebook(crowded_values(3000, 5), k)
+        assert all(b <= a + 1e-12 for a, b in zip(history, history[1:]))
+
+
+@app.function
+def test_lloyd_codebook_meets_both_conditions():
+    # Brute force: the nearest entry by a full search, and the mean of each cell, against lloyd_codebook.
+    x = crowded_values(3000, 6)
+    entries, _ = lloyd_codebook(x, 12, iters=200)
+    cell = np.argmin(np.abs(x[:, None] - entries[None, :]), axis=1)
+    assert np.array_equal(cell, nearest_entry(x, entries))
+    for j in range(entries.size):
+        if np.any(cell == j):
+            assert abs(entries[j] - x[cell == j].mean()) < 1e-9
+
+
+@app.function
+def test_learned_entries_beat_uniform_bins_on_crowded_values():
+    x = crowded_values(4000, 3)
+    for k in (8, 16):
+        entries, _ = lloyd_codebook(x, k)
+        learned = rms(x - entries[nearest_entry(x, entries)])
+        uniform = rms(detokenize(tokenize(x, 2.0, k), 2.0, k) - x)
+        assert learned < uniform / 3.0
+        assert np.unique(tokenize(x, 2.0, k)).size < k
+    # Two entries land on the two crowd means, and their probability-weighted mean lies between the crowds.
+    entries, _ = lloyd_codebook(x, 2)
+    assert abs(entries[0] - x[x < 0].mean()) < 1e-9 and abs(entries[1] - x[x > 0].mean()) < 1e-9
+    share = np.bincount(nearest_entry(x, entries), minlength=2) / x.size
+    assert np.min(np.abs(x - share @ entries)) > 0.5
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -400,6 +598,9 @@ def _(mo):
     | RT-style bins on Open X-Embodiment actions: bin width, error, bins in use | [`vla/tools/oxe_action_tokens.py`](../../vla/tools/oxe_action_tokens.py) |
     | RT-1 and RT-2 tokenize and detokenize, in NumPy (floor rule) | [`vla/vla_lab/rt_action_tokens.py`](../../vla/vla_lab/rt_action_tokens.py) |
     | `BinTokenizer` (round rule) and a FAST-style DCT tokenizer with byte-pair merges | [`vla/vla_lab/action_chunk_tokenizers.py`](../../vla/vla_lab/action_chunk_tokenizers.py) |
+    | RT-1 checkpoints: 11 tokens of 256 bins for each action, decoded bit for bit | [`integrations/robotics_transformer/README.md`](../../integrations/robotics_transformer/README.md) |
+    | INT8 policies with ModelOpt: a scale for each output channel, Q/DQ nodes, the action error | [`integrations/modelopt_inference/README.md`](../../integrations/modelopt_inference/README.md) |
+    | Codebook matching for a robot gait: a learned table of motions, two valid futures | [`integrations/ai4animation/README.md`](../../integrations/ai4animation/README.md) |
 
     Notation: $B$ is the number of bins and $\Delta$ is the bin width.
     $N$ is the length of an action chunk and $k$ is a frequency index.
@@ -418,8 +619,14 @@ def _(mo):
     Inside one bin the error then runs evenly from $-\Delta/2$ to $+\Delta/2$.
     The root mean square (RMS) of such an error is $\Delta/\sqrt{12}$.
     RT-1 floors instead of rounding. The dashed orange curve on the right shows what flooring costs.
+    RT-1 writes one action as 11 tokens: one mode token and 10 numbers.
+    All 10 numbers share $B = 256$, but each number keeps its own range.
+    The base rotation spans $2\pi$ radians. Its $\Delta$ is $\pi$ times the $\Delta$ of a position number that spans 2.
+    An even $B$ puts no decoded value at the center of the range.
+    So the command "do not move" decodes to $\pm\Delta/2$, not to 0.
     Sources: RT-1 clips and floors in `third_party/robotics_transformer/tokenizers/action_tokenizer.py`, lines 119 to 123.
     Its lines 151 to 153 decode token $j$ to $\text{low} + j\,\Delta$.
+    The ranges of the 10 numbers are `RT1_ACTION_SPEC` in `vla/vla_lab/rt_action_tokens.py`, lines 41 to 48.
     The round rule is `BinTokenizer` in `vla/vla_lab/action_chunk_tokenizers.py`, line 98.
     The error law: Bennett 1948, *Spectra of quantized signals*; Oppenheim and Schafer, *Discrete-Time Signal Processing*, 3rd ed., section 4.8.3.
 
@@ -468,6 +675,7 @@ def _(ObservablePlot, mo, tokens):
     rms_floor = rms_error_formula(delta, "floor")
     rms_mc = rms(monte_carlo_errors(_range, _bins, _n_mc, seed=0))
     floor_bias = float(np.mean(monte_carlo_errors(_range, _bins, _n_mc, seed=0, rule="floor")))
+    zero_now = display_value(zero_decoded(_range, _bins), 5)
 
     # Left: the error decoded - x near x. Each bin is one tooth (z = token), so no line joins two teeth.
     _xs = np.linspace(max(-0.5 * _range, _x - 3.5 * delta), min(0.5 * _range, _x + 3.5 * delta), 701)
@@ -546,11 +754,11 @@ def _(ObservablePlot, mo, tokens):
         ],
         gap=0.6,
     )
-    return delta, floor_bias, rms_floor, rms_mc, rms_round
+    return delta, floor_bias, rms_floor, rms_mc, rms_round, zero_now
 
 
 @app.cell(hide_code=True)
-def _(delta, floor_bias, mo, rms_floor, rms_mc):
+def _(delta, floor_bias, mo, rms_floor, rms_mc, zero_now):
     _oxe = oxe_roll_tokens()
     _runs = " and ".join(f"{_lo} to {_hi}" for _lo, _hi in _oxe["runs"])
     mo.md(rf"""
@@ -560,13 +768,14 @@ def _(delta, floor_bias, mo, rms_floor, rms_mc):
     **Do.** Predict first, then drag to check:
 
     1. Drag $x$ slowly to the right. Where does the error jump, and by how much?
-    2. Halve $B$ from 256 to 128. What happens to the RMS error?
+    2. Halve $B$ from 256 to 128. What happens to the RMS error? Then set $B$ to 257. Where does the action 0 decode now?
     3. Press Reset, then set the range to about 6.28, the span from $-\pi$ to $\pi$. What is the RMS error in radians?
 
     **Observe.** The Monte Carlo RMS error is ${rms_mc / delta:.3f}\,\Delta$.
     The formula gives $\Delta/\sqrt{{12}} = {rms_error_formula(1.0):.3f}\,\Delta$ for every $B$ and range.
     The floor rule of RT-1 has the RMS error $\Delta/\sqrt{{3}} = {rms_floor:.5f}$, twice the RMS error of rounding.
     Its mean error is $-\Delta/2 = {-delta / 2:.5f}$. The Monte Carlo run of the floor rule gives ${floor_bias:.5f}$.
+    The action 0 decodes to ${zero_now:+.5f}$, which is {abs(zero_now) / delta:.2f} $\Delta$ away from 0.
     Real data can leave bins empty.
     Action dimension {_oxe["dim"]} of the UTokyo xArm data uses only {_oxe["used"]} of its {_oxe["bins"]} bins.
     Lesson B of `vla/README.md` names it a roll angle near $\pm\pi$. Its values crowd into tokens {_runs}.
@@ -887,9 +1096,106 @@ def _(fast, mo, n_fast, nonzero, rms_coef, rms_time):
 
 @app.cell(hide_code=True)
 def _(mo):
+    # Numbers of the derivations on bins in practice. The cell computes them once; no drag changes them.
+    _rt1_rows = "\n    ".join(
+        f"| {_name} | ${_hi - _lo:.4f}$ | ${bin_width(_hi - _lo, 256):.5f}$ "
+        f"| ${rms_error_formula(bin_width(_hi - _lo, 256), 'floor'):.5f}$ | ${zero_decoded(_hi - _lo, 256, 'floor'):+.5f}$ |"
+        for _name, _count, _lo, _hi in rt1_number_ranges()
+    )
+    _rows, _cols, _ratio = 64, 256, 10.0
+    _int8 = int8_errors(toy_weights(_rows, _cols, _ratio, 0))
+    _n, _k = 4000, 16
+    _x = crowded_values(_n, 3)
+    _entries = lloyd_codebook(_x, _k)[0]
+    _learned = rms(_x - _entries[nearest_entry(_x, _entries)])
+    _uniform = rms(detokenize(tokenize(_x, 2.0, _k), 2.0, _k) - _x)
+    _used = int(np.unique(tokenize(_x, 2.0, _k)).size)
+    _pair = lloyd_codebook(_x, 2)[0]
+    _pmean = float(np.bincount(nearest_entry(_x, _pair), minlength=2) / _n @ _pair)
+    _gap = float(np.min(np.abs(_x - _pmean)))
+    _rt1 = mo.md(rf"""
+    For RT-1, $B = 256$ and the floor rule give these values. The ranges come from `rt1_number_ranges`.
+
+    | Numbers | Range | $\Delta$ | RMS error $\Delta/\sqrt{{3}}$ | Decoded value of the action 0 |
+    |---|---|---|---|---|
+    {_rt1_rows}
+
+    With an even $B$, the center 0 lies on the edge between tokens $B/2 - 1$ and $B/2$, at $\Delta/2$ from both.
+    The floor rule takes token $B/2 - 1$, so 0 decodes to $-\Delta/2$. An odd $B$ puts a decoded value at 0.
+    `test_even_bins_miss_zero_by_half_a_bin` checks this against a search of all $B$ decoded values.
+    """)
+    _quant = mo.md(rf"""
+    Post-training quantization stores each weight $w$ of a policy network as an 8-bit integer.
+    With max calibration, ModelOpt takes $a_{{\max}} = \max|w|$ and the scale $s = 127/a_{{\max}}$.
+    The integer is $q = \operatorname{{round}}(s\,w)$, and the layer computes with $q/s$.
+    This is the round rule of section 1 with $\text{{range}} = 2a_{{\max}}$ and $B = 255$, so $\Delta = a_{{\max}}/127$.
+    The RMS error is $\Delta/\sqrt{{12}}$ again.
+    An ONNX file stores the pair as two nodes: QuantizeLinear rounds, and DequantizeLinear scales back.
+    One scale for a whole weight matrix takes $a_{{\max}}$ from its largest weight.
+    A row of small weights then spans few bins. A scale for each output channel gives each row $r$ its own $\Delta_r$:
+
+    $$\text{{RMS error}} = \sqrt{{\tfrac{{1}}{{12}}\,\operatorname{{mean}}_r\,\Delta_r^2}}.$$
+
+    The test matrix has {_rows} x {_cols} seeded weights. Its row sizes differ by a factor of {_ratio:.0f}.
+    One scale gives an RMS error of {_int8["tensor"]:.5f}, and the formula gives {_int8["tensor_formula"]:.5f}.
+    A scale for each row gives {_int8["rows"]:.5f}, and the formula gives {_int8["rows_formula"]:.5f}.
+    That is {_int8["tensor"] / _int8["rows"]:.1f} times smaller.
+    The INT8 recipe of ModelOpt gives each output channel of a weight its own scale.
+    Each layer input gets one scale.
+    Quiet calibration data gives a small $a_{{\max}}$. Larger inputs then clip, like an action outside the clip range.
+    Source: `_tensor_quant` in `modelopt/torch/quantization/tensor_quant.py` of ModelOpt 0.48.0.
+    `test_int8_round_trip_is_tokenize_then_detokenize` and `test_int8_error_follows_the_bin_formula` check this.
+    """)
+    _codebook = mo.md(rf"""
+    Uniform bins spend entries on empty parts of the range. The roll angle of section 1 shows this.
+    A codebook has $K$ entries $c_1, \dots, c_K$ at free places. A value gets the index of its nearest entry.
+    Lloyd (1982) gives two conditions for the smallest mean square error.
+    Each value goes to its nearest entry, and each entry sits at the mean of its values.
+    Lloyd's method repeats these two steps. No step raises the error.
+    The test data has {_n:,} seeded values in two crowds near $\pm${_pair[1]:.2f}, like the roll angle near $\pm\pi$.
+    {_k} uniform bins use only {_used} of their tokens and give an RMS error of {_uniform:.4f}.
+    {_k} learned entries give {_learned:.4f}. Uniform bins need about {bins_for_rms(_learned):.0f} tokens for that error.
+
+    Codebook matching (Starke et al. 2024) learns such a table for whole motions.
+    With one channel of $K$ classes, its decoder can write only $K$ outputs: a table of $K$ entries.
+    If the encoder picks the nearest entry, the rebuild term of its loss is the mean square error above.
+    A second network predicts the probability of each entry from the input alone.
+    For two valid futures it gives each crowd about half, and a draw lands in one crowd.
+    The probability-weighted mean of the two entries is ${_pmean:+.3f}$, {_gap:.2f} from the nearest value of the data.
+    A regression with a squared error returns this mean. A softmax over bins can also put its weight on two separate tokens.
+    Sources: Lloyd 1982, *IEEE Trans. Information Theory* 28(2).
+    Starke et al. 2024, *Categorical Codebook Matching for Embodied Character Controllers*, SIGGRAPH, equations 2, 3 and 5.
+    `test_lloyd_steps_never_raise_the_error`, `test_lloyd_codebook_meets_both_conditions` and
+    `test_learned_entries_beat_uniform_bins_on_crowded_values` check this.
+    """)
+    _nl = 50
+    _reach = reach_chunk(_nl, 0.0)
+    _t = np.arange(_nl) / _nl
+    _whole, _part = np.sin(2.0 * np.pi * 3.0 * _t), np.sin(2.0 * np.pi * 2.7 * _t)
+    _leak = mo.md(rf"""
+    The discrete Fourier transform (DFT) also writes a chunk as a sum of waves.
+    It treats the chunk as one period of a signal that repeats.
+    The reach of section 3 with $N = {_nl}$ starts at {_reach[0]:.2f} and ends at {_reach[-1]:.2f}.
+    So the repeated signal jumps by {_reach[-1] - _reach[0]:.2f} at the end of each period.
+    A jump needs waves of all frequencies, and its Fourier terms fall only like $1/k$.
+    The DCT works on the chunk followed by its mirror image, $x_0, \dots, x_{{N-1}}, x_{{N-1}}, \dots, x_0$.
+    This longer signal repeats without a jump. Its terms fall like $1/k^2$ or faster.
+    A real chunk of $N$ numbers has $N$ real numbers in its DFT, as in its DCT.
+    For 99 % of the energy of the reach, the DCT needs {coefficients_for_energy(_reach, 0.99)} numbers.
+    The DFT needs {dft_coefficients_for_energy(_reach, 0.99)}.
+
+    The DFT wins when the chunk holds whole cycles of a wave, because then the period ends where it starts.
+    A sine with 3 cycles in $N = {_nl}$ steps needs {dft_coefficients_for_energy(_whole, 0.99)} DFT numbers
+    and {coefficients_for_energy(_whole, 0.99)} DCT numbers.
+    With 2.7 cycles, the DFT needs {dft_coefficients_for_energy(_part, 0.99)}.
+    A Fourier window on a gait has the same leak when it does not hold whole gait cycles.
+    Then the power-weighted mean frequency comes out too high.
+    Sources: Makhoul 1980 for the mirrored chunk; Strang 1999, *SIAM Review*, on the ends of the DCT.
+    `test_dft_leaks_at_the_jump_and_the_dct_does_not` checks the counts with a plain DFT matrix.
+    """)
     mo.accordion(
         {
-            "Derivation: the RMS error of one bin": mo.md(r"""
+            "Derivation: the RMS error of one bin": mo.vstack([mo.md(r"""
             Pick $x$ at a random place inside one bin. The error $e = \hat x - x$ then spreads evenly over $[-\Delta/2, \Delta/2]$.
             Its density is $1/\Delta$, so
 
@@ -902,7 +1208,9 @@ def _(mo):
             RT-1 floors, so its error spreads over $[-\Delta, 0]$. Then $\mathbb{E}[e^2] = \Delta^2/3$ and $\mathbb{E}[e] = -\Delta/2$.
             The RMS error of the floor rule is $\Delta/\sqrt{3}$, twice $\Delta/\sqrt{12}$.
             The tests `test_rms_error_matches_a_grid_integral`, `test_rms_error_matches_monte_carlo` and `test_floor_rule_doubles_the_rms_error` check this.
-            """),
+            """), _rt1]),
+            "Derivation: an INT8 weight uses the same bins": _quant,
+            "Derivation: a learned codebook puts the bins where the data is": _codebook,
             "Derivation: the cosines are orthogonal, so the inverse works": mo.md(r"""
             Write $c_k(n) = \cos\big(\tfrac{\pi}{N}(n + \tfrac12)k\big)$. A product of two cosines is a sum of two cosines:
             $c_k c_m = \tfrac12\,(c_{k-m} + c_{k+m})$.
@@ -928,6 +1236,7 @@ def _(mo):
             `test_noise_term_has_the_predicted_spread` checks the noise term with a Monte Carlo run.
             `test_dct_matches_the_fft_route` checks $X_k$ against the FFT of the mirrored chunk (Makhoul 1980).
             """),
+            "Derivation: the DCT mirrors the chunk, so the ends do not jump": _leak,
             "Derivation: the error of FAST": mo.md(r"""
             Write the orthonormal DCT as a matrix: $C = Mx$. Row $k$ of $M$ is $c_k$ times $\sqrt{1/N}$ or $\sqrt{2/N}$.
             The orthogonality above gives $M M^\top = I$. $M$ is square, so $M^\top = M^{-1}$, and also $M^\top M = I$.
@@ -985,6 +1294,11 @@ def _(mo):
             **Gap check.** If the error of 256 bins did not come, reread section 1 and the first derivation.
             If the scale or the few integers did not come, reread sections 2 and 3 and the last derivation.
             Then read FAST (Pertsch et al. 2025, arXiv 2501.09747), sections IV and V-B, and Strang 1999 on the DCT.
+            For bins in trained models, read the table "Real frames" of the RT-1 lesson.
+            Its gripper and base tokens stay at 127, the last token below 0.
+            The section "Accuracy cost" of the ModelOpt lesson measures INT8 bins in two policies.
+            Stage 2 of the AI4Animation lesson shows the Fourier leak on a gait window.
+            Its Stage 3 trains a learned codebook on two valid starts of a trot.
             """),
         ]
     )

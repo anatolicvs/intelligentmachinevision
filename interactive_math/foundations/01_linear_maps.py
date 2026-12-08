@@ -213,6 +213,121 @@ def nearest_rotation_angle(A):
 
 
 @app.function
+def fold_normalization(W, b, mean, std):
+    """Fold the input normalization x_hat = (x - mean) / std into the layer y = W x_hat + b.
+
+    With D = diag(1 / std): y = W D (x - mean) + b = (W D) x + (b - W D mean).
+    Column j of W D is column j of W divided by std_j. Returns (W', b') with W' = W D and b' = b - W' mean.
+    """
+    W_fold = np.asarray(W, dtype=float) / np.asarray(std, dtype=float)[None, :]
+    return W_fold, np.asarray(b, dtype=float) - W_fold @ np.asarray(mean, dtype=float)
+
+
+@app.function
+def fold_action_scale(W, b, scale, default):
+    """Fold the joint target q = default + scale * a into the last layer a = W h + b.
+
+    q = (diag(scale) W) h + (default + scale * b): row i of W and entry i of b are multiplied by scale_i.
+    Returns (W', b').
+    """
+    s = np.asarray(scale, dtype=float)
+    return s[:, None] * np.asarray(W, dtype=float), np.asarray(default, dtype=float) + s * np.asarray(b, dtype=float)
+
+
+@app.function
+def small_policy():
+    """A policy with two sensors, two hidden units and two joints (ours), for derivation 4.
+
+    Sensor 1 is a joint angle in rad, sensor 2 a joint speed in rad/s: their spreads differ by a factor of 15.
+    """
+    return {
+        "mean": np.array([0.1, 0.0]), "std": np.array([0.2, 3.0]),
+        "W1": mat(1.2, -0.4, 0.5, 0.9), "b1": np.array([0.1, -0.2]),
+        "W2": mat(0.8, -0.3, 0.2, 1.1), "b2": np.array([0.05, 0.0]),
+        "scale": np.array([0.25, 0.5]), "default": np.array([0.3, -0.6]),
+        "x": np.array([0.35, 1.5]),
+    }
+
+
+@app.function
+def run_policy(p, x, folded=False):
+    """Joint targets of the policy p for the sensor vector x.
+
+    folded=False: normalize, layer 1, tanh, layer 2, then q = default + scale * a (three steps around the network).
+    folded=True: the same network with fold_normalization and fold_action_scale applied to its two matrices.
+    """
+    x = np.asarray(x, dtype=float)
+    if folded:
+        W1, b1 = fold_normalization(p["W1"], p["b1"], p["mean"], p["std"])
+        W2, b2 = fold_action_scale(p["W2"], p["b2"], p["scale"], p["default"])
+        return W2 @ np.tanh(W1 @ x + b1) + b2
+    a = p["W2"] @ np.tanh(p["W1"] @ ((x - p["mean"]) / p["std"]) + p["b1"]) + p["b2"]
+    return p["default"] + p["scale"] * a
+
+
+@app.function
+def inertia_of_points(points, masses):
+    """Inertia tensor about the centre of mass: I = sum_i m_i (|r_i|^2 1 - r_i r_i^T), r_i measured from the centre.
+
+    Landau and Lifshitz, Mechanics (3rd edition), section 32.
+    """
+    p = np.asarray(points, dtype=float)
+    m = np.asarray(masses, dtype=float)
+    r = p - (m @ p) / m.sum()
+    return np.sum(m * np.sum(r * r, axis=1)) * np.eye(3) - (m[:, None] * r).T @ r
+
+
+@app.function
+def mass_spread(I):
+    """The mass spread C = sum_i m_i r_i r_i^T behind an inertia tensor: C = tr(I)/2 1 - I.
+
+    I = tr(C) 1 - C, so tr(I) = 2 tr(C). C is a covariance matrix times the mass.
+    """
+    I = np.asarray(I, dtype=float)
+    return 0.5 * np.trace(I) * np.eye(3) - I
+
+
+@app.function
+def inertia_verdict(I, rel_tol=1e-9):
+    """Principal moments, mass spreads along the principal axes and a verdict for a symmetric 3x3 matrix I.
+
+    The principal moments are the eigenvalues of I, ascending. The spread along principal axis k is
+    c_k = (I_i + I_j - I_k) / 2, an eigenvalue of mass_spread(I). Verdict, in the order of the rp1 model audit
+    (integrations/rp1/audit_models.py, _inertia_problem): "not positive definite" if the smallest moment is <= 0,
+    "triangle rule broken" if I_1 + I_2 < I_3 (1 - rel_tol), else "flat" if the smallest spread is about 0, else "valid".
+    """
+    moments = np.linalg.eigvalsh(np.asarray(I, dtype=float))
+    spreads = 0.5 * moments.sum() - moments
+    if moments[0] <= 0.0:
+        return moments, spreads, "not positive definite"
+    if moments[0] + moments[1] < moments[2] * (1.0 - rel_tol):
+        return moments, spreads, "triangle rule broken"
+    return moments, spreads, ("flat" if spreads.min() <= rel_tol * moments[2] else "valid")
+
+
+@app.function
+def box_inertia(m, a, b, c):
+    """Inertia of a solid box of mass m with the side lengths a, b, c about its centre: m/12 diag(b²+c², a²+c², a²+b²)."""
+    return m / 12.0 * np.diag([b * b + c * c, a * a + c * c, a * a + b * b])
+
+
+@app.function
+def inertia_examples():
+    """The bodies of derivation 5 (ours): (mass kg, sides m) of a box and a plate, the turn in degrees, a hand-typed tensor."""
+    return {"box": (2.0, 0.3, 0.2, 0.1), "turn": (35.0, 50.0), "plate": (1.0, 0.4, 0.3, 0.0), "typed": (0.010, 0.012, 0.030)}
+
+
+@app.function
+def turned_3d(I, yaw_deg, pitch_deg):
+    """R I R^T for R = R_z(yaw) R_y(pitch): the same body, turned. Its diagonal changes; its eigenvalues do not."""
+    y, t = math.radians(yaw_deg), math.radians(pitch_deg)
+    rz = np.array([[math.cos(y), -math.sin(y), 0.0], [math.sin(y), math.cos(y), 0.0], [0.0, 0.0, 1.0]])
+    ry = np.array([[math.cos(t), 0.0, math.sin(t)], [0.0, 1.0, 0.0], [-math.sin(t), 0.0, math.cos(t)]])
+    R = rz @ ry
+    return R @ np.asarray(I, dtype=float) @ R.T
+
+
+@app.function
 def unit_square():
     """Corners of the unit square, counter-clockwise: (0, 0), (1, 0), (1, 1), (0, 1)."""
     return np.array([[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]])
@@ -269,6 +384,12 @@ def recall_cards():
         ("Which part of the SVD does ICP keep, and what does the determinant guard do?",
          "ICP keeps R = U V^T, the rotation closest to W, the matrix of the point pairs. If det(U V^T) = -1, R mirrors. "
          "Then ICP flips the last singular direction."),
+        ("A policy computes W (x - mu) / sigma + b. Which single layer W' x + b' gives the same output?",
+         "W' = W diag(1/sigma): column j of W divided by sigma_j. b' = b - W' mu. "
+         "The joint target q = q0 + s * a folds into the last layer the same way: row i times s_i."),
+        ("Why must the principal moments of an inertia tensor satisfy I1 + I2 >= I3?",
+         "I = tr(C) 1 - C, with the mass spread C = sum m r r^T. So I1 + I2 - I3 = 2 c3. "
+         "c3 is a mass times a mean square spread, so it is never negative."),
     ]
 
 
@@ -589,6 +710,81 @@ def test_svd_symmetry_matches_the_entries():
 
 
 @app.function
+def test_folded_layers_give_the_same_actions():
+    # Independent route: the three steps of run_policy written out with explicit loops over the entries.
+    p = small_policy()
+    assert np.allclose(run_policy(p, p["x"], folded=True), run_policy(p, p["x"]), atol=1e-14)
+    rng = np.random.default_rng(9)
+    for n_in, n_hid, n_out in [(2, 2, 2), (5, 4, 3), (7, 16, 4)]:
+        q = {"mean": rng.normal(size=n_in), "std": rng.uniform(0.05, 5.0, n_in),
+             "W1": rng.normal(size=(n_hid, n_in)), "b1": rng.normal(size=n_hid),
+             "W2": rng.normal(size=(n_out, n_hid)), "b2": rng.normal(size=n_out),
+             "scale": rng.uniform(0.1, 2.0, n_out), "default": rng.normal(size=n_out)}
+        for x in rng.normal(size=(20, n_in)) * 3.0:
+            x_hat = [(x[j] - q["mean"][j]) / q["std"][j] for j in range(n_in)]
+            h = [math.tanh(sum(q["W1"][i, j] * x_hat[j] for j in range(n_in)) + q["b1"][i]) for i in range(n_hid)]
+            a = [sum(q["W2"][i, j] * h[j] for j in range(n_hid)) + q["b2"][i] for i in range(n_out)]
+            by_hand = [q["default"][i] + q["scale"][i] * a[i] for i in range(n_out)]
+            assert np.allclose(run_policy(q, x), by_hand, atol=1e-12)
+            assert np.allclose(run_policy(q, x, folded=True), by_hand, atol=1e-10)
+    # Section 1: column j of W D is column j of W over std_j, and the area factors multiply.
+    W1f, _ = fold_normalization(p["W1"], p["b1"], p["mean"], p["std"])
+    assert np.allclose(W1f[:, 1], p["W1"][:, 1] / p["std"][1], atol=1e-15)
+    assert abs(det2(*W1f.ravel()) - det2(*p["W1"].ravel()) / (p["std"][0] * p["std"][1])) < 1e-12
+
+
+@app.function
+def test_inertia_is_the_trace_of_the_spread_minus_the_spread():
+    # Independent route: I = sum m [r]_x^T [r]_x with the cross-product matrix [r]_x, for random point clouds.
+    rng = np.random.default_rng(10)
+    for _ in range(200):
+        pts, m = rng.normal(size=(12, 3)) @ rng.normal(size=(3, 3)), rng.uniform(0.1, 2.0, 12)
+        r = pts - (m @ pts) / m.sum()
+        cross = np.zeros((3, 3))
+        for mi, (x, y, z) in zip(m, r):
+            k = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])
+            cross += mi * k.T @ k
+        I = inertia_of_points(pts, m)
+        assert np.allclose(I, cross, atol=1e-10)
+        assert np.allclose(mass_spread(I), (m[:, None] * r).T @ r, atol=1e-10)
+        moments, spreads, kind = inertia_verdict(I)
+        assert np.allclose(np.sort(spreads), np.linalg.eigvalsh(mass_spread(I)), atol=1e-10)
+        assert kind == "valid" and spreads.min() > 0.0                # every real body passes the triangle rule
+
+
+@app.function
+def test_box_inertia_matches_sampled_points():
+    # 200,000 uniform points of equal mass in a box. Each diagonal entry is a mean of (y^2 + z^2) / 12-type terms;
+    # its relative standard error is below 0.2 %, so the 1.5 % tolerance is more than 7 standard errors (false failure < 1e-12).
+    rng = np.random.default_rng(12)
+    m, a, b, c = 2.0, 0.3, 0.2, 0.1
+    pts = (rng.random((200_000, 3)) - 0.5) * [a, b, c]
+    sampled = inertia_of_points(pts, np.full(len(pts), m / len(pts)))
+    assert np.allclose(np.diag(sampled), np.diag(box_inertia(m, a, b, c)), rtol=0.015)
+    assert np.abs(sampled - np.diag(np.diag(sampled))).max() < 2e-4
+
+
+@app.function
+def test_inertia_verdict_matches_the_rp1_audit_rule_and_ignores_turns():
+    I = box_inertia(2.0, 0.3, 0.2, 0.1)
+    moments, spreads, kind = inertia_verdict(I)
+    assert kind == "valid" and np.allclose(np.sort(spreads), 2.0 / 12.0 * np.array([0.01, 0.04, 0.09]), atol=1e-15)
+    turned = turned_3d(I, 35.0, 50.0)
+    assert np.abs(turned - np.diag(np.diag(turned))).max() > 1e-3        # a full tensor: the diagonal is not the moments
+    assert np.allclose(inertia_verdict(turned)[0], moments, atol=1e-15)
+    plate = box_inertia(1.0, 0.4, 0.3, 0.0)                              # zero thickness: I_z = I_x + I_y
+    assert inertia_verdict(plate)[2] == "flat" and abs(plate[2, 2] - plate[0, 0] - plate[1, 1]) < 1e-15
+    assert inertia_verdict(np.diag([0.01, 0.012, 0.03]))[2] == "triangle rule broken"
+    assert inertia_verdict(np.diag([-0.01, 0.02, 0.025]))[2] == "not positive definite"
+    # The rule of integrations/rp1/audit_models.py on diagonal tensors, written out.
+    rng = np.random.default_rng(11)
+    for d in rng.uniform(-0.2, 1.0, size=(500, 3)):
+        v = np.sort(d)
+        audit = "not positive definite" if v[0] <= 0 else ("triangle rule broken" if v[0] + v[1] < v[2] * (1 - 1e-9) else "ok")
+        assert (inertia_verdict(np.diag(d))[2] in ("valid", "flat")) == (audit == "ok")
+
+
+@app.function
 def test_teach_back_numbers():
     lam1, lam2, theta1 = sym_eigen(3.0, 1.0, 3.0)
     assert det2(3.0, 1.0, 1.0, 3.0) == 8.0
@@ -633,6 +829,8 @@ def _(mo):
     | Your own `rigid_transform_svd`: $R = U V^\top$ with the determinant guard | [`sheet10_icp/exercise.py`](../../mobile_robotics/sheet10_icp/exercise.py), [`run.py`](../../mobile_robotics/sheet10_icp/run.py) |
     | Our `rigid_transform_svd`, to read after your attempt | [`sheet10_icp/solution.py`](../../mobile_robotics/sheet10_icp/solution.py) |
     | `estimate_normals`: the wall normal is the eigenvector of the smallest eigenvalue | [`sheet10_icp/helpers.py`](../../mobile_robotics/sheet10_icp/helpers.py) |
+    | One exported policy file holds the input normalization and the action scale (derivation 4) | [`integrations/exploy/README.md`](../../integrations/exploy/README.md) |
+    | A humanoid model audit checks each inertia tensor: positive moments, triangle rule (derivation 5) | [`integrations/rp1/audit_models.py`](../../integrations/rp1/audit_models.py) |
 
     Notation: $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ maps the point $x = (x_1, x_2)$ to $y = (y_1, y_2)$.
     Angles in the formulas are in degrees.
@@ -650,6 +848,8 @@ def _(mo):
     So the first column $(a, c)$ shows where $(1, 0)$ lands. The second column $(b, d)$ shows where $(0, 1)$ lands.
     The unit square becomes the parallelogram with these two columns as sides.
     Its area is $|\det A|$, with $\det A = ad - bc$. A negative $\det A$ means that the map also mirrors the plane.
+    Two maps in a row act as one map, with the product of the two matrices.
+    Derivation 4 uses this to fold the input scaling of a robot policy into its first layer.
     Strang's *Introduction to Linear Algebra* (5th edition) covers this in sections 2.1 and 5.3.
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -814,6 +1014,8 @@ def _(mo):
     For wall points, $a$ and $d$ are the spreads along $x$ and $y$. The entry $b$ says how $x$ and $y$ change together.
     The points spread far along the wall and little across it.
     So the eigenvector of the smaller eigenvalue is the wall normal, as in the sheet 10 helper `estimate_normals`.
+    The inertia tensor of a rigid body comes from the same kind of spread, the spread of its mass.
+    Derivation 5 shows why its eigenvalues must obey a triangle rule.
     Strang covers eigenvalues in sections 6.1 and 6.4.
 
     Drag $\varphi$ to turn the test arrow $v$. Watch the angle between $v$ and $A\,v$.
@@ -1152,6 +1354,33 @@ def _(built, mo, parts, sigmas):
 
 @app.cell(hide_code=True)
 def _(mo):
+    def _pm(M, k=2):
+        return r"\begin{pmatrix} " + r" \\ ".join(" & ".join(num(v, k) for v in row) for row in M) + r" \end{pmatrix}"
+
+    _p = small_policy()
+    _W1f, _b1f = fold_normalization(_p["W1"], _p["b1"], _p["mean"], _p["std"])
+    _q, _q_fold = run_policy(_p, _p["x"]), run_policy(_p, _p["x"], folded=True)
+    _gap = float(np.abs(_q - _q_fold).max())
+    _agree = "The two results agree in every bit." if _gap == 0.0 else f"They differ by {_gap:.1e} rad, a rounding error."
+    _ex = inertia_examples()
+
+    def _cm(sides):
+        return " × ".join(f"{100.0 * v:.0f}" for v in sides) + " cm"
+
+    _box = box_inertia(*_ex["box"])
+    _turned = turned_3d(_box, *_ex["turn"])
+    _bodies = [
+        (f"Solid box, {_ex['box'][0]:g} kg, {_cm(_ex['box'][1:])}", _box),
+        (f"The same box, turned by {_ex['turn'][0]:g}° and {_ex['turn'][1]:g}°. Diagonal: "
+         + ", ".join(f"{v:.4f}" for v in np.diag(_turned)), _turned),
+        (f"Plate, {_ex['plate'][0]:g} kg, {_cm(_ex['plate'][1:3])}, no thickness", box_inertia(*_ex["plate"])),
+        ("diag(" + ", ".join(f"{v:.3f}" for v in _ex["typed"]) + "), typed by hand", np.diag(_ex["typed"])),
+    ]
+    _rows = []
+    for _name, _I in _bodies:
+        _mom, _spr, _kind = inertia_verdict(_I)
+        _rows.append(f"| {_name} | {', '.join(f'{v:.4f}' for v in _mom)} | {', '.join(f'{v:.4f}' for v in _spr)} | {_kind} |")
+    _inertia_table = ("\n" + " " * 12).join(_rows)  # the indent of the text below, so mo.md can dedent it
     mo.accordion(
         {
             "Derivation 1: the determinant is the signed area": mo.md(r"""
@@ -1222,6 +1451,55 @@ def _(mo):
             10. `test_svd_of_the_built_matrix_returns_its_parts`, `test_three_moves_give_the_map` and `test_svd_symmetry_matches_the_entries`
                 check the three moves of section 3 and its symmetric cases.
             """),
+            "Derivation 4: a normalization folds into the next matrix": mo.md(rf"""
+            1. A robot policy scales each sensor before its first layer: $\hat x = D\,(x - \mu)$, with $D = \operatorname{{diag}}(1/\sigma_1,\ 1/\sigma_2)$.
+               Here $\mu_j$ and $\sigma_j$ are the mean and the spread of sensor $j$ in the training data.
+            2. The first layer computes $W \hat x + b$. Insert $\hat x$:
+
+            $$W D\,(x - \mu) + b = (W D)\,x + (b - W D\,\mu).$$
+
+            3. So the two steps are one map $W' x + b'$, with $W' = W D$ and $b' = b - W' \mu$.
+               $D$ sends $(1, 0)$ to $(1/\sigma_1, 0)$. So column $j$ of $W'$ is column $j$ of $W$, divided by $\sigma_j$.
+               The product rule of derivation 1 gives $\det W' = \det W / (\sigma_1 \sigma_2)$.
+            4. The output side works the same way. The joint target is $q = q_0 + s \odot a$, for the network output $a = W_2 h + b_2$.
+               So $q = (\operatorname{{diag}}(s)\,W_2)\,h + (q_0 + s \odot b_2)$. The factor $s_i$ multiplies row $i$ of $W_2$.
+            5. A nonlinear step between the layers does not stop the fold.
+               The input scaling changes only the first matrix, and the output scaling only the last one.
+            6. Example: an angle sensor with $\sigma_1 = {_p["std"][0]:g}$ rad and a speed sensor with $\sigma_2 = {_p["std"][1]:g}$ rad/s. Then
+
+            $$W = {_pm(_p["W1"])} \quad\longrightarrow\quad W' = {_pm(_W1f)}, \qquad b' = ({num(_b1f[0])},\ {num(_b1f[1])}).$$
+
+            7. $\det W = {num(det2(*_p["W1"].ravel()), 3)}$ and $\det W' = {num(det2(*_W1f.ravel()), 3)}$, which is $\det W / {_p["std"][0] * _p["std"][1]:g}$.
+               For the reading $x = ({_p["x"][0]:g},\ {_p["x"][1]:g})$, both routes give the joint targets $q = ({num(_q[0], 4)},\ {num(_q[1], 4)})$ rad.
+               {_agree}
+            8. So one deploy file can carry the scaling with the network. The robot code then only reads sensors and writes motor targets.
+               `test_folded_layers_give_the_same_actions` checks the fold on random policies with up to 16 hidden units.
+            """),
+            "Derivation 5: when is a symmetric 3×3 matrix the inertia of a body?": mo.md(rf"""
+            1. Measure each mass $m_i$ of a rigid body from its centre of mass, at $r_i$. The mass spread is $C = \sum_i m_i\,r_i r_i^\top$.
+               It is a covariance matrix times the mass. As in section 2, its eigenvalues $c_k$ are never negative.
+            2. The same sums give the inertia tensor (Landau and Lifshitz, *Mechanics*, section 32):
+
+            $$I = \sum_i m_i\,\big(\lVert r_i \rVert^2\,\mathbf{{1}} - r_i r_i^\top\big) = \operatorname{{tr}}(C)\,\mathbf{{1}} - C.$$
+
+            3. Here $\mathbf{{1}}$ is the 3×3 identity matrix, so the term $\operatorname{{tr}}(C)\,\mathbf{{1}}$ keeps every direction. So $I$ and $C$ have the same eigenvectors, the principal axes.
+               The principal moments are $I_k = \operatorname{{tr}}(C) - c_k = c_i + c_j$: the sum of the two other spreads.
+            4. Solve for the spreads: $c_k = \tfrac12\,(I_i + I_j - I_k)$. So $c_k \ge 0$ is the triangle rule $I_i + I_j \ge I_k$.
+               A matrix that breaks the rule needs a negative mass spread, and no body has one.
+               A moment $I_k = 0$ needs two zero spreads: a thin rod, turned about its own axis.
+            5. A thin plate has no spread across it, so $c_3 = 0$. Then $I_3 = I_1 + I_2$ exactly: the plate sits on the edge of the rule.
+            6. A model file can store $I$ with off-diagonal entries. Then the diagonal entries are no principal moments, and a check needs the eigenvalues.
+
+            | Matrix | Principal moments $I_k$ [kg m²] | Spreads $c_k$ [kg m²] | Verdict |
+            |---|---|---|---|
+            {_inertia_table}
+
+            7. MuJoCo stops at a broken tensor with a compile error, unless the compiler option `balanceinertia` is on.
+               That option replaces the three moments by their mean, without a message.
+               The MJCF files of the RP1 humanoid turn it on. So their audit checks the moments in the XML text, before the compiler runs.
+            8. `test_inertia_is_the_trace_of_the_spread_minus_the_spread`, `test_box_inertia_matches_sampled_points`
+               and `test_inertia_verdict_matches_the_rp1_audit_rule_and_ignores_turns` check these steps.
+            """),
         }
     )
     return
@@ -1267,6 +1545,8 @@ def _(mo):
             If the singular values did not come, reread section 3 and derivation 3.
             Then read Strang, *Introduction to Linear Algebra* (5th edition), sections 6.1 and 6.4 and chapter 7.
             For the rotation $R(\theta)$, read deck `01-transformations` pages 2 and 3 of the Freiburg course (private copy).
+            To see derivations 4 and 5 at work, read the table "The exported file" in `integrations/exploy/README.md`.
+            Then read `_inertia_problem` in `integrations/rp1/audit_models.py`.
             """),
         ]
     )

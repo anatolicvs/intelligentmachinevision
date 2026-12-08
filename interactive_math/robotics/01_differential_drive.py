@@ -40,6 +40,31 @@ def turn_radius(v_l, v_r, l):
 
 
 @app.function
+def wheel_limit():
+    """Speed limit of each wheel motor in this notebook, in m/s. It lies below the start value of v_r in section 2."""
+    return 0.25
+
+
+@app.function
+def limit_by_scaling(v_l, v_r, limit):
+    """Both wheel speeds times one factor, so that the faster wheel runs at `limit`. Speeds within the limit stay.
+
+    The ratio v_l : v_r stays, so R and the ICC stay. limit_wheel_speeds in
+    integrations/turtlebot3_lime/diffdrive.py uses the same rule on the wheel speeds in rad/s.
+    """
+    largest = max(abs(v_l), abs(v_r))
+    if largest <= limit:
+        return v_l, v_r
+    return v_l * limit / largest, v_r * limit / largest
+
+
+@app.function
+def limit_by_clipping(v_l, v_r, limit):
+    """Each wheel speed clipped to [-limit, limit] on its own. This changes the ratio v_l : v_r, and so R."""
+    return min(max(v_l, -limit), limit), min(max(v_r, -limit), limit)
+
+
+@app.function
 def icc(x, y, theta, radius):
     """Instantaneous centre of curvature (x - R sin(theta), y + R cos(theta)) of the pose (x, y, theta).
 
@@ -249,6 +274,9 @@ def recall_cards():
          "Near v_l = v_r the ICC lies |R| = |v/omega| away, a huge distance. The ICC form subtracts this far centre "
          "and adds it back, which cancels most digits. The chord form v t sinc(omega t/2) divides only inside "
          "sinc(y) = sin(y)/y, which tends to 1 and stays accurate."),
+        ("A command asks one wheel for more than the motor limit. How do you limit it without a change of path?",
+         "Scale both wheel speeds by one factor, limit / max(|v_l|, |v_r|). R depends only on the ratio v_l : v_r, "
+         "so the ICC stays and the robot drives the same arc, slower. A clip of the fast wheel alone moves the ICC."),
     ]
 
 
@@ -363,6 +391,27 @@ def test_chord_form_stays_exact_near_a_straight_line():
     assert math.hypot(rx - straight[0], ry - straight[1]) > 1e-6
 
 
+@app.function
+def test_scaling_keeps_the_arc_and_clipping_moves_it():
+    # Seeded commands. Independent check of the arc: drive() with the scaled speeds for t / k seconds
+    # must reach the pose of the original speeds after t seconds. Same path, k times slower.
+    rng = np.random.default_rng(2)
+    l, limit, t = sheet02()["l"], wheel_limit(), 2.5
+    for v_l, v_r in rng.uniform(-0.5, 0.5, (200, 2)):
+        s_l, s_r = limit_by_scaling(v_l, v_r, limit)
+        assert max(abs(s_l), abs(s_r)) <= limit * (1.0 + 1e-12)
+        k = max(abs(s_l), abs(s_r)) / max(abs(v_l), abs(v_r))
+        assert abs(turn_radius(s_l, s_r, l) - turn_radius(v_l, v_r, l)) < 1e-9 * (1.0 + abs(turn_radius(v_l, v_r, l)))
+        end, end_scaled = drive(0.4, -0.2, 0.3, v_l, v_r, l, t), drive(0.4, -0.2, 0.3, s_l, s_r, l, t / k)
+        assert max(abs(a - b) for a, b in zip(end, end_scaled)) < 1e-9
+        c_l, c_r = limit_by_clipping(v_l, v_r, limit)
+        over = sorted([abs(v_l) - limit, abs(v_r) - limit])
+        if over[0] < 0.0 and over[1] > 0.01:   # one wheel 1 cm/s or more over the limit: the clip moves the ICC
+            assert abs(turn_radius(c_l, c_r, l) - turn_radius(v_l, v_r, l)) > 1e-4
+    # Both wheels over the limit on the same side: the clip makes them equal, and the arc becomes a straight line.
+    assert math.isfinite(turn_radius(0.4, 0.5, l)) and turn_radius(*limit_by_clipping(0.4, 0.5, limit), l) == math.inf
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -393,6 +442,7 @@ def _(mo):
     | The ICC form with $R$, and a SciPy reference of the motion | [`mobile_robotics/sheet02_locomotion/helpers.py`](../../mobile_robotics/sheet02_locomotion/helpers.py) |
     | The same circle centre in the velocity motion model | [`fundamentals/mcl/motion.py`](../../fundamentals/mcl/motion.py) |
     | Wheel speeds to $(v, \omega)$ in the Isaac Sim robot lab | [`isaac-sim/lime_lab/kinematics.py`](../../isaac-sim/lime_lab/kinematics.py) |
+    | The base of a mobile manipulator: one factor scales both wheels at the motor limit | [`integrations/turtlebot3_lime/diffdrive.py`](../../integrations/turtlebot3_lime/diffdrive.py) |
 
     Notation: $v_l$ and $v_r$ are the wheel speeds in m/s, and $l$ is the distance between the wheels in m.
     The pose $(x, y, \theta)$ belongs to the middle of the axle, and $\theta = 0$ faces along $+x$.
@@ -564,6 +614,12 @@ def _(mo):
 
     The vector $(-\sin\theta, \cos\theta)$ points to the left of the heading, so the ICC lies $R$ to the left.
     Here the robot stands at the origin. Its wheels sit $l = {_l:.2f}$ m apart, as on sheet 02.
+
+    $R$ depends only on the ratio $v_l : v_r$. Multiply both speeds by one factor: $v$ and $\omega$ change, $R$ stays.
+    This rule matters when a command asks a wheel for more than the motor limit $v_{{\max}}$.
+    Scale both speeds by $v_{{\max}} / \max(|v_l|, |v_r|)$, and the robot drives the same arc, only slower.
+    Clip only the fast wheel, and the ratio changes. Then the ICC moves, and the robot leaves the planned arc.
+    A mobile manipulator needs the first rule: its base must stop where the arm can reach the object.
     """)
     return
 
@@ -709,6 +765,7 @@ def _(SPEED, mo, s2):
     1. Stop the left wheel. Where do you expect the ICC?
     2. Drag $v_l$ from $-v_r$ to $v_r$. How does $R$ change on the way?
     3. Drag $\theta$ around. Which path does the ICC take?
+    4. Keep $v_r$ above the motor limit $v_{\max}$ and drag $v_l$. Which limit rule keeps the ICC in place?
     """)
     if math.isfinite(_R):
         _observe = mo.md(rf"""
@@ -732,8 +789,29 @@ def _(SPEED, mo, s2):
         **Observe.** Now $\omega = 0$: every axle point moves at $v = {fixed(_speed)}$ m/s, and the robot never turns.
         {_change} by ${SPEED["step"]:.2f}$ m/s, and $R$ becomes ${fixed(_next)}$ m.
         """)
+    _lim = wheel_limit()
+
+    def _radius_text(speeds):
+        """R of a limited command, or the words for a command without an ICC."""
+        radius = turn_radius(*speeds, _l)
+        if math.isfinite(radius):
+            return rf"$R = {fixed(radius)}$ m"
+        return "no ICC: the robot drives straight" if any(abs(s) > 1e-12 for s in speeds) else "no motion"
+
+    if max(abs(s2["vl"]), abs(s2["vr"])) <= _lim:
+        _limit = mo.md(rf"""
+        Both wheel speeds lie within the motor limit $v_{{\max}} = {_lim:.2f}$ m/s, so no limit acts.
+        """)
+    else:
+        _scaled = limit_by_scaling(s2["vl"], s2["vr"], _lim)
+        _clipped = limit_by_clipping(s2["vl"], s2["vr"], _lim)
+        _limit = mo.md(rf"""
+        The motor limit is $v_{{\max}} = {_lim:.2f}$ m/s. Scaling gives $(v_l, v_r) = ({fixed(_scaled[0])}, {fixed(_scaled[1])})$ m/s and {_radius_text(_scaled)}.
+        Clipping gives $({fixed(_clipped[0])}, {fixed(_clipped[1])})$ m/s and {_radius_text(_clipped)}.
+        """)
     # A block div around each part keeps the paragraph spacing of markdown; the gap separates the list from Observe.
-    mo.vstack([_analogy_do.style({"display": "block"}), _observe.style({"display": "block"})], gap=1)
+    mo.vstack([_analogy_do.style({"display": "block"}),
+               mo.vstack([_observe.style({"display": "block"}), _limit.style({"display": "block"})], gap=0)], gap=1)
     return
 
 
@@ -928,6 +1006,14 @@ def _(mo):
             From the middle $(x, y)$, go the signed distance $R$ along $\hat n$: $\mathrm{ICC} = (x - R\sin\theta,\ y + R\cos\theta)$.
             Every point $p$ of the robot then has the velocity $\omega\,\hat z \times (p - \mathrm{ICC})$: a pure turn about the ICC.
             The test `test_icc_is_the_centre_of_the_driven_circle` integrates the motion and fits a circle through three of its points.
+
+            Multiply both wheel speeds by $k > 0$. The sum and the difference both grow by $k$, so $R$ stays.
+            The robot still turns about the same ICC, at the rate $k\omega$.
+            So after $t/k$ seconds it stands where the old command put it after $t$ seconds.
+            A limit that scales both wheels thus changes only the time along the path.
+            A clip of one wheel changes the ratio $v_l : v_r$ and with it $R$.
+            Two wheels over the limit in the same direction become equal: the clip turns the arc into a straight line.
+            The test `test_scaling_keeps_the_arc_and_clipping_moves_it` checks the scaled poses with `drive`.
             """),
             "Derivation 3: the exact pose and the Euler error": mo.md(r"""
             Write a position as a complex number $z = x + iy$. Then $\dot z = v\,e^{i\theta}$ with $\theta(t) = \theta_0 + \omega t$.
@@ -986,6 +1072,7 @@ def _(mo):
             **Gap check.** If the answer did not come, reread section 2 and the first two derivations.
             Then read deck `03-locomotion` pages 4 to 6 of the Freiburg course (private copy), or Thrun et al., section 5.3.
             Then solve Ex 2a of sheet 02 in `mobile_robotics/sheet02_locomotion/exercise.py`.
+            For wheel speeds at the motor limit, read Stage 3 of [`integrations/turtlebot3_lime/README.md`](../../integrations/turtlebot3_lime/README.md).
             """),
         ]
     )

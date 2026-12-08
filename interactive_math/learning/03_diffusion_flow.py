@@ -281,6 +281,23 @@ def density_histogram(samples, lo, hi, bins):
 
 
 @app.function
+def one_side(mix, k):
+    """The actions when the input also shows the side: mode k of the mixture alone, with weight 1."""
+    means, sds, _ = (np.asarray(a, dtype=float) for a in mix)
+    return means[k : k + 1], sds[k : k + 1], np.array([1.0])
+
+
+@app.function
+def open_loop_mse(actions, mix):
+    """Mean squared error of the given actions against one recorded action x0 of mix, drawn independently.
+
+    E[(a - x0)^2] = E[(a - mu)^2] + Var(x0): the cross term is zero because E[x0 - mu] = 0.
+    """
+    mean, var = mixture_moments(mix)
+    return float(np.mean((np.asarray(actions, dtype=float) - mean) ** 2) + var)
+
+
+@app.function
 def teach_back_case(k_repo=8, k_more=40):
     """Numbers for the teach-back question: the toy actions, sampled as FlowMatchingVLA.sample_actions does.
 
@@ -322,6 +339,12 @@ def recall_cards():
         ("openpi's pi0.py and vla_lab/models.py run time in opposite directions. How do they relate?",
          "In openpi, the noise sits at t = 1 and the action at t = 0, as in this notebook. "
          "In vla_lab/models.py, tau = 1 - t, so its target A - eps equals -v."),
+        ("Why can fewer denoising steps give a smaller open-loop error?",
+         "Few steps give actions near the mean action. Against one recorded action, the mean action scores Var(x0) "
+         "and a perfect sample scores 2 Var(x0). So the open-loop error rewards the average, even when the average hits the box."),
+        ("Why does inverse dynamics match the recorded actions better than a policy?",
+         "It gets the future frames as clean input, so only one action sequence fits them. The variance of the answer falls, "
+         "and so does the error against the recording. A policy sees one frame, and several futures fit it."),
     ]
 
 
@@ -563,6 +586,58 @@ def test_equal_snr_gives_a_scaled_copy_and_the_ddpm_denoised_action():
         assert np.max(np.abs(denoised - ddpm_denoised_action(x, abar, mix))) < 1e-8
 
 
+@app.function
+def test_open_loop_error_is_var_for_the_mean_and_twice_for_a_sample():
+    # Monte Carlo: 200,000 seeded recorded actions x0, each paired with one action a. (a - x0)^2 has a mean near 2 and a
+    # variance below 8 here, so the standard error (SE) of its mean is below 0.0064. The tolerance 0.05 is 7.8 SE:
+    # each of the four comparisons fails by chance with a probability below 1e-14.
+    toy = action_modes()
+    mix = two_modes(toy["m"], toy["s"])
+    n = 200_000
+    mean, var = mixture_moments(mix)
+    record = sample_pairs(n, mix, seed=21)[0]
+    sample = sample_pairs(n, mix, seed=22)[0]
+    assert abs(np.mean((sample - record) ** 2) - 2.0 * var) < 0.05
+    assert abs(open_loop_mse(sample, mix) - 2.0 * var) < 0.05
+    # The closed form against independent records for the actions of a sampler: K = 8 Euler steps from 2,000 starts.
+    actions = np.tile(euler_paths(even_quantiles(normal_cdf, 2000), 8, mix)[-1], n // 2000)
+    assert abs(np.mean((actions - record) ** 2) - open_loop_mse(actions, mix)) < 0.05
+    # The mean action scores exactly Var(x0); for the uneven mixture too, whose mean is not 0.
+    for m in (mix, uneven_modes()):
+        assert abs(open_loop_mse([mixture_moments(m)[0]], m) - mixture_moments(m)[1]) < 1e-12
+    assert abs(np.mean((mean - record) ** 2) - var) < 0.05
+
+
+@app.function
+def test_loss_at_pure_noise_is_the_action_variance():
+    # At t = 1 the exact field is x - E[x0], so the flow-matching loss there is the variance of x0.
+    # Monte Carlo with 200,000 seeded pairs: the relative SE of a sample variance is below 0.4 % for these mixtures.
+    # The 3 % tolerance is more than 7 SE: a false failure has a probability below 1e-12 for each mixture.
+    toy = action_modes()
+    two = two_modes(toy["m"], toy["s"])
+    for mix in (two, uneven_modes(), one_side(two, 1)):
+        x0, x1 = sample_pairs(200_000, mix, seed=23)
+        mean, var = mixture_moments(mix)
+        assert np.max(np.abs(flow_velocity(x1, 1.0, mix) - (x1 - mean))) < 1e-9
+        loss = np.mean((flow_velocity(x1, 1.0, mix) - (x1 - x0)) ** 2)
+        assert abs(loss / var - 1.0) < 0.03
+
+
+@app.function
+def test_side_input_leaves_one_mode_that_one_step_reaches():
+    toy = action_modes()
+    two = two_modes(toy["m"], toy["s"])
+    right = one_side(two, 1)
+    assert np.allclose(mixture_moments(right), (toy["m"], toy["s"] ** 2), rtol=0.0, atol=1e-12)
+    starts = even_quantiles(normal_cdf, 2000)
+    one_step = euler_paths(starts, 1, right)[-1]
+    assert np.max(np.abs(one_step - toy["m"])) < 1e-9 and collision_share(one_step, toy["w"]) == 0.0
+    # Deterministic inputs: with one mode, one step lands closer to the demonstrations than with two modes.
+    w1_side = wasserstein_1(one_step, even_quantiles(lambda v: mixture_cdf(v, right), 2000))
+    w1_two = wasserstein_1(euler_paths(starts, 1, two)[-1], even_quantiles(lambda v: mixture_cdf(v, two), 2000))
+    assert w1_side < 0.5 * w1_two
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -629,6 +704,9 @@ def _(mo):
     | `FlowMatchingVLA`: the loss in `compute_loss`, the Euler steps in `sample_actions` | [`vla/vla_lab/models.py`](../../vla/vla_lab/models.py) |
     | The training run of Tutorial 05 | [`vla/tutorials/05_train_vla_flow_matching_vs_act.py`](../../vla/tutorials/05_train_vla_flow_matching_vs_act.py) |
     | $\pi_0$ in openpi: `compute_loss` from line 189, `sample_actions` from line 217 | [`third_party/openpi/src/openpi/models/pi0.py`](../../third_party/openpi/src/openpi/models/pi0.py) |
+    | One $\pi_{0.5}$ call in steps: the prefix cache, step counts on the real model and on a two-mode toy | [`integrations/openpi/README.md`](../../integrations/openpi/README.md) |
+    | Cosmos 3: clean and noisy parts of one request, inverse dynamics against a policy, action scaling | [`integrations/cosmos3/README.md`](../../integrations/cosmos3/README.md) |
+    | The Cosmos 3 action path in NumPy: `flow_interpolate`, `sigma_schedule`, `normalize_action` | [`integrations/cosmos3/cosmos3_methods.py`](../../integrations/cosmos3/cosmos3_methods.py) |
     | Linear and cosine schedules of a DiT action head (starVLA), lines 102 to 137 | [`.../DiT_modules/gaussian_diffusion.py`](../../third_party/RoboDojo/XPolicyLab/policy/Spark_0/source_starvla/starVLA/model/modules/action_model/DiT_modules/gaussian_diffusion.py) |
 
     Notation: the action is one number here, so each density fits in one plot. $x_0$ is a clean action.
@@ -650,6 +728,10 @@ def _(mo):
     Source: Ho et al. (2020), Eq. (4).
     The weight $\bar\alpha_t$ falls from 1 at $t = 0$ to almost 0 at the last step.
     The squares of the two factors add to 1. So actions with variance 1 keep variance 1 at every step.
+    Robot actions come in metres, radians and gripper flags, so training first scales each action number.
+    Cosmos 3 maps the 1st and 99th percentile of the data to $-1$ and $1$ and clips the rest.
+    Then clean actions and noise have about the same size.
+    Source: `normalize_action` in `integrations/cosmos3/cosmos3_methods.py`.
     DDPM trains a network to predict $\varepsilon$ from $x_t$ and $t$ (Ho et al. 2020, Eq. (14) and Algorithm 1).
     The sampler then removes the noise step by step (Algorithm 2).
 
@@ -956,6 +1038,14 @@ def _(mo):
     It samples with `num_steps=10` steps from `time = 1`.
     The $\pi_0$ paper counts time the other way, and so does `vla_lab/models.py`: $\tau = 1 - t$.
     Its `FlowMatchingVLA` samples with `denoise_steps=8` Euler steps.
+
+    Each Euler step calls the network once. $\pi_0$ reads the images and the prompt in one pass and keeps their keys and values.
+    Each step then runs only the small action expert on the noisy chunk, so one more step costs little.
+    Cosmos 3, a world-action model, trains on the same straight path with the same target $x_1 - x_0$.
+    A request gives some frames or actions as clean input, and the model draws the rest from noise.
+    The steps matter where the paths bend. Paths bend most where one input allows several actions.
+    More clean input leaves fewer such actions.
+    Sources: `sample_actions` in `pi0.py`; `flow_interpolate` and `sequence_plan` in `integrations/cosmos3/cosmos3_methods.py`.
     """)
     return
 
@@ -1086,14 +1176,16 @@ def _(action_quantiles, black_path, flow_box, mix, mo, sampled, starts, toy):
     _w1 = wasserstein_1(sampled, action_quantiles)
     _w1_double = wasserstein_1(euler_paths(starts, 2 * _k, mix)[-1], action_quantiles)
     _avg = float(antithetic_average(_x1, _k, mix)) + 0.0
+    _ol = open_loop_mse(sampled, mix)
+    _mean, _var = mixture_moments(mix)
     mo.md(rf"""
     **Analogy.** Walkers cross a square from all sides to two exits. At the start, their average direction points between the exits.
     Follow the average in small steps, and the walkers near you lead you to one exit.
 
     **Do.** Predict first, then drag to check:
 
-    1. Set $K = 1$. Where do all the sampled actions land?
-    2. Raise $K$ one step at a time. At which $K$ does the black path leave the obstacle?
+    1. Set $K = 1$. Where do all the sampled actions land? What is their open-loop error?
+    2. Raise $K$ one step at a time. At which $K$ does the black path leave the obstacle? Does the open-loop error rise?
     3. Drag $x_1$ from negative to positive values. Where does the black path switch from one mode to the other?
 
     **Observe.** With $K = {_k}$, {_share * 100:.1f} % of the {sampled.size} sampled actions hit the obstacle.
@@ -1106,12 +1198,53 @@ def _(action_quantiles, black_path, flow_box, mix, mo, sampled, starts, toy):
     `FlowMatchingVLA.sample_actions` in `vla_lab/models.py` averages the actions from $+\varepsilon$ and $-\varepsilon$ by default.
     For your $x_1$ that average is ${_avg:.3f}$: the mean action, {"inside" if abs(_avg) < toy["w"] else "outside"} the obstacle.
     So on mirror modes, the default sampler gives the same action as a regression policy.
+    An open-loop test scores each sampled action against one recorded demonstration.
+    Here the mean squared error is ${_ol:.3f}$. The mean action scores ${_var:.3f}$, the lowest possible value.
+    Yet the mean action, at ${_mean + 0.0:.2f}$, {"lies inside" if abs(_mean) < toy["w"] else "misses"} the obstacle.
     """)
     return
 
 
 @app.cell(hide_code=True)
-def _(mo):
+def _(action_quantiles, mix, mo, starts, toy):
+    # Numbers of the last derivation. The cell computes them once; no drag changes them.
+    _mean, _var = mixture_moments(mix)
+    _ends = {_k: euler_paths(starts, _k, mix)[-1] for _k in (1, 8, 40)}
+    _ol = {_k: open_loop_mse(_a, mix) for _k, _a in _ends.items()}
+    _right = one_side(mix, 1)
+    _m, _s2 = mixture_moments(_right)
+    # One Gaussian mode: its even quantiles are m + s z, with z the even quantiles of N(0, 1).
+    _side_quantiles = _m + math.sqrt(_s2) * starts
+    _w1_side = wasserstein_1(euler_paths(starts, 1, _right)[-1], _side_quantiles)
+    _w1_two = wasserstein_1(_ends[1], action_quantiles)
+    _open_loop = mo.md(rf"""
+    An open-loop test compares an action $a$ with one recorded action $x_0$ for the same input.
+    Given the input, $a$ and $x_0$ are independent, so the cross term is zero:
+
+    $$\mathbb{{E}}\,(a - x_0)^2 = (\mathbb{{E}}\,a - \mathbb{{E}}\,x_0)^2 + \operatorname{{Var}}(a) + \operatorname{{Var}}(x_0).$$
+
+    The mean action $a = \mathbb{{E}}\,x_0$ gives $\operatorname{{Var}}(x_0)$, the smallest value.
+    A perfect sampler draws $a$ from the same distribution as $x_0$. It gives $2\operatorname{{Var}}(x_0)$.
+    In the toy, $\operatorname{{Var}}(x_0) = {_var:.3f}$.
+    The Euler sampler scores {_ol[1]:.3f} with $K = 1$, {_ol[8]:.3f} with $K = 8$ and {_ol[40]:.3f} with $K = 40$.
+    So fewer steps look better in this test.
+    Yet with $K = 1$, {collision_share(_ends[1], toy["w"]) * 100:.0f} % of the actions hit the obstacle.
+
+    The same spread sets the floor of the training loss. At $t = 1$ the point $x_1$ tells nothing about $x_0$.
+    So $\hat v(x_1, 1) = x_1 - \mathbb{{E}}\,x_0$, and the smallest loss there is
+    $\mathbb{{E}}\,(\mathbb{{E}}\,x_0 - x_0)^2 = \operatorname{{Var}}(x_0)$.
+    A small loss near $t = 1$ means one narrow answer for each input. Then one step lands near the result of many.
+
+    A clean part of the input can narrow the answer.
+    Inverse dynamics gets the future frames as clean input, so only one action sequence fits them.
+    In the toy, give the side of the box as input. The actions then have one mode, with the variance $s^2 = {_s2:.4f}$.
+    One Euler step lands on its center ${_m:.2f}$, outside the obstacle.
+    Its $W_1$ is {_w1_side:.3f}, against {_w1_two:.3f} without the side.
+    A perfect sample now scores $2s^2 = {2.0 * _s2:.3f}$ against a recording, {_var / _s2:.1f} times less than without the side.
+    `test_open_loop_error_is_var_for_the_mean_and_twice_for_a_sample` checks the two scores with seeded samples.
+    `test_loss_at_pure_noise_is_the_action_variance` and `test_side_input_leaves_one_mode_that_one_step_reaches`
+    check the loss floor and the single mode.
+    """)
     mo.accordion(
         {
             "Derivation: many small noise steps make one jump": mo.md(r"""
@@ -1183,6 +1316,7 @@ def _(mo):
             Tests: `test_one_euler_step_returns_the_mean_action`, `test_many_euler_steps_map_noise_quantiles_to_action_quantiles`
             and `test_antithetic_average_returns_the_mean_action`.
             """),
+            "Derivation: an open-loop error prefers the mean action": _open_loop,
         }
     )
     return
@@ -1221,6 +1355,8 @@ def _(mo):
             **Gap check.** If the answer did not come, reread section 3 and the derivation of one Euler step.
             Then read `sample_actions` in `vla/vla_lab/models.py`, lines 422 to 457.
             Compare `sample_actions` in `third_party/openpi/src/openpi/models/pi0.py`, lines 217 to 279: one noise draw, no average.
+            Stage 2 of the openpi lesson counts steps on the real model. Stage 3 repeats this on a small model with two good paths.
+            Lesson 3 of the Cosmos 3 lesson compares inverse dynamics with a policy on one robot clip.
             """),
         ]
     )

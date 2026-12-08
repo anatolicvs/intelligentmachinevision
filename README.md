@@ -27,6 +27,9 @@ The work covers deep reinforcement learning, imitation learning and computer vis
 
 Status: no policy has run on a real robot yet. All closed-loop results come from simulation.
 
+To run the notebooks and the lessons that need no GPU in your browser, open a [GitHub Codespace](https://codespaces.new/anatolicvs/intelligentmachinevision?quickstart=1).
+[`.devcontainer/README.md`](.devcontainer/README.md) lists what it installs.
+
 ```mermaid
 flowchart LR
     A[Read: Principles of Robot Autonomy] --> B[Exercise: course directories, notebooks]

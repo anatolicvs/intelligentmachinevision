@@ -49,6 +49,22 @@
    "tags": "interactive_math::foundations::01_linear_maps"
   },
   {
+   "id": "a655e6e49fd7",
+   "front": "A policy computes W (x - mu) / sigma + b. Which single layer W' x + b' gives the same output?",
+   "back": "W' = W diag(1/sigma): column j of W divided by sigma_j. b' = b - W' mu. The joint target q = q0 + s * a folds into the last layer the same way: row i times s_i.",
+   "notebook": "interactive_math/foundations/01_linear_maps.py",
+   "title": "Matrices as maps: determinant, eigenvectors, singular values",
+   "tags": "interactive_math::foundations::01_linear_maps"
+  },
+  {
+   "id": "a9b5d6d24a18",
+   "front": "Why must the principal moments of an inertia tensor satisfy I1 + I2 >= I3?",
+   "back": "I = tr(C) 1 - C, with the mass spread C = sum m r r^T. So I1 + I2 - I3 = 2 c3. c3 is a mass times a mean square spread, so it is never negative.",
+   "notebook": "interactive_math/foundations/01_linear_maps.py",
+   "title": "Matrices as maps: determinant, eigenvectors, singular values",
+   "tags": "interactive_math::foundations::01_linear_maps"
+  },
+  {
    "id": "55268c28b93e",
    "front": "What are the two columns of the 2D rotation R(θ)?",
    "back": "Where the x and y axes land: (cos θ, sin θ) and (−sin θ, cos θ).",
@@ -433,6 +449,14 @@
    "tags": "interactive_math::robotics::01_differential_drive"
   },
   {
+   "id": "81d0310e1641",
+   "front": "A command asks one wheel for more than the motor limit. How do you limit it without a change of path?",
+   "back": "Scale both wheel speeds by one factor, limit / max(|v_l|, |v_r|). R depends only on the ratio v_l : v_r, so the ICC stays and the robot drives the same arc, slower. A clip of the fast wheel alone moves the ICC.",
+   "notebook": "interactive_math/robotics/01_differential_drive.py",
+   "title": "Differential drive and the instantaneous centre of curvature",
+   "tags": "interactive_math::robotics::01_differential_drive"
+  },
+  {
    "id": "62d64294aa21",
    "front": "Write the hand position p of a planar two-link arm.",
    "back": "p = (l1 cos q1 + l2 cos(q1 + q2), l1 sin q1 + l2 sin(q1 + q2)). The forearm angle is q1 + q2.",
@@ -476,6 +500,22 @@
    "id": "7ce4406c3a6d",
    "front": "Why are DLS steps bounded near a singular pose, and when do they still swing back and forth?",
    "back": "The gain sigma / (sigma^2 + lambda^2) is at most 1 / (2 lambda), so |dq| <= |e| / (2 lambda). A small lambda with a large error still allows big steps. For a target out of reach, the straight pose is unstable below a critical lambda. Slightly below it, the arm swings between two poses, and the elbow flips sides at each step. Far below it, the motion is mostly irregular.",
+   "notebook": "interactive_math/robotics/02_arm_kinematics.py",
+   "title": "Arm kinematics: forward kinematics, Jacobian, damped least squares",
+   "tags": "interactive_math::robotics::02_arm_kinematics"
+  },
+  {
+   "id": "09d9d3beaddb",
+   "front": "The hand moves at a constant speed on a straight line toward the stretched arm. How do the elbow rates grow?",
+   "back": "q2dot = -r v / (l1 l2 sin q2). Near the stretched arm |q2dot| grows like (L - r)^(-1/2) and |q2ddot| like (L - r)^(-3/2). A speed factor s scales them by s and s^2, so a planner must check the joint limits on the line.",
+   "notebook": "interactive_math/robotics/02_arm_kinematics.py",
+   "title": "Arm kinematics: forward kinematics, Jacobian, damped least squares",
+   "tags": "interactive_math::robotics::02_arm_kinematics"
+  },
+  {
+   "id": "75931d777620",
+   "front": "What does the damping lambda^2 = mu |e|^2 change in DLS, and where does it fail?",
+   "back": "The step cap |e| / (2 lambda) becomes 1 / (2 sqrt(mu)) at every step, and near a reachable target the steps become Newton steps. For a target d beyond the reach, lambda ends at sqrt(mu) d. A little beyond the reach this is below the critical damping, so the arm swings. A floor lambda_0^2 under the root removes the swing.",
    "notebook": "interactive_math/robotics/02_arm_kinematics.py",
    "title": "Arm kinematics: forward kinematics, Jacobian, damped least squares",
    "tags": "interactive_math::robotics::02_arm_kinematics"
@@ -713,6 +753,14 @@
    "tags": "interactive_math::robotics::07_ekf_linearization"
   },
   {
+   "id": "e6ddb5305a67",
+   "front": "Gaussian splatting draws a 3D Gaussian with J W Sigma W^T J^T. Which factor is approximate, and where is its error largest?",
+   "back": "Only J, the tangent of u = f x / z at the centre. The rotation W is exact. The error grows like (size / depth)^2 and with the angle off the optical axis: the edge of a wide lens is worst.",
+   "notebook": "interactive_math/robotics/07_ekf_linearization.py",
+   "title": "EKF linearization against Monte Carlo and the unscented transform",
+   "tags": "interactive_math::robotics::07_ekf_linearization"
+  },
+  {
    "id": "2e6e16bdb4da",
    "front": "After a measurement z, which weight does particle i get, and why?",
    "back": "w^[i] is proportional to p(z | x^[i]). The weight is target over proposal, and the prior cancels.",
@@ -804,6 +852,14 @@
    "id": "c742cfa9b97d",
    "front": "When does a reading raise a cell, lower it, or leave it unchanged?",
    "back": "The reading adds inv_sensor(z) - l_0. This term is positive if p(m|z) > p(m) and negative if p(m|z) < p(m). Equal values add nothing.",
+   "notebook": "interactive_math/robotics/09_occupancy_grid.py",
+   "title": "Occupancy grid mapping in log odds",
+   "tags": "interactive_math::robotics::09_occupancy_grid"
+  },
+  {
+   "id": "e8eb4e8e625c",
+   "front": "Many camera views say yes or no to 'this object is a chair'. When is a majority vote the Bayes decision?",
+   "back": "When the views are independent, each is right with the same probability q > 0.5, and the prior is 0.5. Each view adds +- log(q / (1 - q)), so the sign of the log odds is the majority.",
    "notebook": "interactive_math/robotics/09_occupancy_grid.py",
    "title": "Occupancy grid mapping in log odds",
    "tags": "interactive_math::robotics::09_occupancy_grid"
@@ -1049,6 +1105,22 @@
    "tags": "interactive_math::robotics::14_pid_control"
   },
   {
+   "id": "4d96643c62a4",
+   "front": "Read PD as a chain of two loops. Which loop must be faster, and by how much?",
+   "back": "u = Kd (v_c - y') with v_c = (Kp / Kd) e. The inner speed loop has the rate Kd / m, the outer loop Kp / Kd. zeta = 1/2 sqrt(inner / outer), so zeta = 1 needs an inner loop four times faster than the outer loop.",
+   "notebook": "interactive_math/robotics/14_pid_control.py",
+   "title": "PID control: the three terms and the step response",
+   "tags": "interactive_math::robotics::14_pid_control"
+  },
+  {
+   "id": "3c5c1b7dbf3e",
+   "front": "How does PD press on a wall with a chosen force, and why use a soft spring?",
+   "back": "At rest only the P term acts: F = Kp Delta, with the set point Delta behind the wall. A wall error delta changes F by Kp delta. A soft spring with a long Delta gives the same force and forgives position errors.",
+   "notebook": "interactive_math/robotics/14_pid_control.py",
+   "title": "PID control: the three terms and the step response",
+   "tags": "interactive_math::robotics::14_pid_control"
+  },
+  {
    "id": "e2b39050ca98",
    "front": "What do Q and R price in the LQR cost J?",
    "back": "Q prices the state error, R prices the effort. Only their ratio sets K. Scale both, and only J changes.",
@@ -1188,6 +1260,14 @@
    "id": "67da1fcb38f5",
    "front": "Does a wide swing take longer than a narrow one?",
    "back": "Yes. T = 4 sqrt(l/g) K(sin(theta_max/2)) grows with the largest angle. It starts at 2 pi sqrt(l/g) and grows without bound near 180 degrees.",
+   "notebook": "interactive_math/robotics/17_pendulum_dynamics.py",
+   "title": "Pendulum dynamics: energy, equilibria and linearization",
+   "tags": "interactive_math::robotics::17_pendulum_dynamics"
+  },
+  {
+   "id": "d2bc07cd1c16",
+   "front": "A joint spring of stiffness k holds a pendulum upright. How stiff must it be?",
+   "back": "k > m g l. Near the top, gravity tips the bob with m g l delta, and the spring pushes back with k delta. Below m g l one eigenvalue stays positive for every damping: the pendulum falls.",
    "notebook": "interactive_math/robotics/17_pendulum_dynamics.py",
    "title": "Pendulum dynamics: energy, equilibria and linearization",
    "tags": "interactive_math::robotics::17_pendulum_dynamics"
@@ -1465,6 +1545,14 @@
    "tags": "interactive_math::rl::01_mdp_bellman"
   },
   {
+   "id": "f636bb11ba95",
+   "front": "An agent calls a skill that runs k control steps. How does the Bellman equation discount the value after it?",
+   "back": "With gamma^k: Q(s, o) = E[sum_{t<k} gamma^t r_t + gamma^k V(s')], an option in a semi-Markov decision process. For a random length K use E[gamma^K]. It is larger than gamma^E[K], because gamma^k is convex in k.",
+   "notebook": "interactive_math/rl/01_mdp_bellman.py",
+   "title": "Markov decision processes and the Bellman equation",
+   "tags": "interactive_math::rl::01_mdp_bellman"
+  },
+  {
    "id": "ce6256ea0eeb",
    "front": "ex1_mdp.py puts the reward on the move. Does its policy differ from the R(s) form?",
    "back": "Not for γ > 0. Q(s,a) of the R(s) form equals R(s) + γ Q_ex(s,a): the same order of moves, the same policy. At γ = 0 the R(s) form ties all moves, but Q_ex still avoids the cliff.",
@@ -1713,6 +1801,14 @@
    "tags": "interactive_math::rl::06_policy_gradient"
   },
   {
+   "id": "37ca35078d2a",
+   "front": "A Gaussian policy a = theta + s eps explores less and less. Which gradient estimate suffers, and why?",
+   "back": "The score-function estimate (eps / s)(G - b): the score eps / s grows as s shrinks, so its variance grows about as 1/s^2. The pathwise estimate dG/da varies only through a, so its variance falls as s^2. It needs a differentiable model of the return, and a wrong model gives it a bias that more episodes keep.",
+   "notebook": "interactive_math/rl/06_policy_gradient.py",
+   "title": "Policy gradient, REINFORCE and the baseline",
+   "tags": "interactive_math::rl::06_policy_gradient"
+  },
+  {
    "id": "76cea5288545",
    "front": "What does the TD error δ_t measure, and what is its average?",
    "back": "δ_t = r_t + γ V(s_{t+1}) − V(s_t): the reward plus the discounted new guess, minus the old guess. With the true value function, its average is the advantage A(s_t, a_t).",
@@ -1804,6 +1900,14 @@
    "id": "38f1c7ff753b",
    "front": "Does the clip set a hard limit on the KL divergence of one PPO update?",
    "back": "No. It only removes the gradient of clipped samples. In the push task with h p_old >= 1, L^CLIP never falls on the way down to p = 0, so one large step can land far away. The course code also adapts the learning rate to target_kl.",
+   "notebook": "interactive_math/rl/08_ppo_clip.py",
+   "title": "PPO: the clipped objective",
+   "tags": "interactive_math::rl::08_ppo_clip"
+  },
+  {
+   "id": "82528cf71794",
+   "front": "A PPO update keeps the KL near a target delta. How far can the mean of a Gaussian policy move?",
+   "back": "About sigma_old sqrt(2 delta) at an unchanged spread, because KL = (mu - mu_old)^2 / (2 sigma_old^2). The step scales with the old spread: a policy that narrowed its spread on an old task moves its mean in shorter steps on a new task.",
    "notebook": "interactive_math/rl/08_ppo_clip.py",
    "title": "PPO: the clipped objective",
    "tags": "interactive_math::rl::08_ppo_clip"
@@ -1945,6 +2049,14 @@
    "tags": "interactive_math::rl::11_tracking_rewards_multi_critic"
   },
   {
+   "id": "048941ffcdff",
+   "front": "A reference advances one clip frame per control step. Why can a robot with the right poses lose its pay?",
+   "back": "A small tempo error makes the lag d grow with time. For a swing A sin(2 pi phi), the error has the RMS sqrt(2) A |sin(pi d)|, so pay and slope fade. A reference read at the robot's own motion phase keeps d at the error of the phase estimate, but it no longer pays for the tempo.",
+   "notebook": "interactive_math/rl/11_tracking_rewards_multi_critic.py",
+   "title": "Motion tracking rewards and multi-critic advantages (HALO)",
+   "tags": "interactive_math::rl::11_tracking_rewards_multi_critic"
+  },
+  {
    "id": "9542a7e4f9fe",
    "front": "Name the three phases of the HALO tracker.",
    "back": "PreRL: one PPO teacher for each scene. Distillation: one student copies the routed teachers (DAgger). PostRL: PPO with one critic for each teacher fine-tunes the student.",
@@ -2001,6 +2113,14 @@
    "tags": "interactive_math::learning::01_compounding_error"
   },
   {
+   "id": "60dcbf36b120",
+   "front": "How can demonstrations show the way back without DAgger, and what is the catch?",
+   "back": "Start the expert's episodes at varied places, or in varied copies of the world. The labels then cover states off the usual path before any training. The catch: the variation must cover the states that the learner will reach. DAgger finds these states by itself.",
+   "notebook": "interactive_math/learning/01_compounding_error.py",
+   "title": "Imitation learning: compounding error of behavior cloning and DAgger",
+   "tags": "interactive_math::learning::01_compounding_error"
+  },
+  {
    "id": "cc8b31501f74",
    "front": "Why is the RMS error of rounding to bins of width Delta equal to Delta / sqrt(12)?",
    "back": "Inside one bin the error spreads evenly over [-Delta/2, Delta/2]. Its mean square is Delta^2 / 12.",
@@ -2044,6 +2164,30 @@
    "id": "36896ab55cf7",
    "front": "Why does a smooth action chunk need few FAST tokens?",
    "back": "Its energy sits in a few low-frequency cosines. The other coefficients round to 0, and byte-pair encoding packs the zeros.",
+   "notebook": "interactive_math/learning/02_action_tokenization.py",
+   "title": "Action tokenization: bins and the DCT",
+   "tags": "interactive_math::learning::02_action_tokenization"
+  },
+  {
+   "id": "c7a75597d739",
+   "front": "RT-1 puts 256 bins on the range -1 to 1. What does the action 0 decode to, and why?",
+   "back": "An even B puts no decoded value at the center: 0 lies on the edge between tokens 127 and 128. The floor rule picks 127, which decodes to -Delta/2 = -1/255. So 'do not move' becomes a small motion.",
+   "notebook": "interactive_math/learning/02_action_tokenization.py",
+   "title": "Action tokenization: bins and the DCT",
+   "tags": "interactive_math::learning::02_action_tokenization"
+  },
+  {
+   "id": "bcb8a928aa59",
+   "front": "Why does a scale for each output channel lower the INT8 error of a weight matrix?",
+   "back": "One scale takes a_max from the largest weight, so every row gets the bin width Delta = a_max/127. A row with its own a_max gets a smaller Delta_r. The RMS error is sqrt(mean(Delta_r^2)/12).",
+   "notebook": "interactive_math/learning/02_action_tokenization.py",
+   "title": "Action tokenization: bins and the DCT",
+   "tags": "interactive_math::learning::02_action_tokenization"
+  },
+  {
+   "id": "35f5d9db04df",
+   "front": "A learned codebook and uniform bins both have K entries. Why can the codebook have the smaller error?",
+   "back": "Lloyd's conditions: each value goes to its nearest entry, and each entry is the mean of its values. So the entries move to the data. Uniform bins spend entries on empty parts of the range.",
    "notebook": "interactive_math/learning/02_action_tokenization.py",
    "title": "Action tokenization: bins and the DCT",
    "tags": "interactive_math::learning::02_action_tokenization"
@@ -2097,6 +2241,22 @@
    "tags": "interactive_math::learning::03_diffusion_flow"
   },
   {
+   "id": "56d1b3eb5071",
+   "front": "Why can fewer denoising steps give a smaller open-loop error?",
+   "back": "Few steps give actions near the mean action. Against one recorded action, the mean action scores Var(x0) and a perfect sample scores 2 Var(x0). So the open-loop error rewards the average, even when the average hits the box.",
+   "notebook": "interactive_math/learning/03_diffusion_flow.py",
+   "title": "Diffusion and flow matching for actions",
+   "tags": "interactive_math::learning::03_diffusion_flow"
+  },
+  {
+   "id": "048aaea72630",
+   "front": "Why does inverse dynamics match the recorded actions better than a policy?",
+   "back": "It gets the future frames as clean input, so only one action sequence fits them. The variance of the answer falls, and so does the error against the recording. A policy sees one frame, and several futures fit it.",
+   "notebook": "interactive_math/learning/03_diffusion_flow.py",
+   "title": "Diffusion and flow matching for actions",
+   "tags": "interactive_math::learning::03_diffusion_flow"
+  },
+  {
    "id": "a5233f6eb016",
    "front": "A run of n trials gives k successes. Write the 95 % Wilson interval.",
    "back": "p± = (p̂ + z²/(2n) ± z·√(p̂(1 − p̂)/n + z²/(4n²))) / (1 + z²/n), with p̂ = k/n and z = 1.96.",
@@ -2145,6 +2305,30 @@
    "tags": "interactive_math::learning::04_success_rate_intervals"
   },
   {
+   "id": "3fbae0767d08",
+   "front": "How do n latency samples give a 95 % interval for the p99 latency?",
+   "back": "The count of samples below the true p99 is Bin(n, 0.99). Its central range k_lo to k_hi gives two ranks: the p99 lies between the k_lo-th and the (k_hi + 1)-th fastest sample. Below 368 samples, no sample bounds the p99 from above.",
+   "notebook": "interactive_math/learning/04_success_rate_intervals.py",
+   "title": "Success rates and their error bars",
+   "tags": "interactive_math::learning::04_success_rate_intervals"
+  },
+  {
+   "id": "ed44dd024ff3",
+   "front": "Each layout of a benchmark carries m objects, and two objects on one layout correlate by ρ. What happens to the error bar?",
+   "back": "The variance of the rate grows by the design effect 1 + (m − 1)ρ. So n object trials count as only n / (1 + (m − 1)ρ) independent trials. Re-runs on the same frozen layouts show only the part (1 − ρ).",
+   "notebook": "interactive_math/learning/04_success_rate_intervals.py",
+   "title": "Success rates and their error bars",
+   "tags": "interactive_math::learning::04_success_rate_intervals"
+  },
+  {
+   "id": "dce3103f89f6",
+   "front": "Two policies run on the same seeded episodes. Which episodes decide the comparison, and how?",
+   "back": "Only the episodes that exactly one policy solves. If the policies are equal, A wins each of them with the probability 1/2. They differ when the Wilson interval of A's wins excludes 1/2: McNemar's test.",
+   "notebook": "interactive_math/learning/04_success_rate_intervals.py",
+   "title": "Success rates and their error bars",
+   "tags": "interactive_math::learning::04_success_rate_intervals"
+  },
+  {
    "id": "cd18b6ec949a",
    "front": "What does one attention output compute?",
    "back": "A weighted average of the values: o = sum_i a_i v_i, with the weights a = softmax(q . k_i / sqrt(d)).",
@@ -2188,6 +2372,14 @@
    "id": "efe654b25c1c",
    "front": "In softmax(Q K^T / sqrt(d)) V, what does row i of the softmax hold?",
    "back": "The weights of query i over all keys. They sum to 1. Each weight is positive, or 0 for a key that a mask hides.",
+   "notebook": "interactive_math/learning/05_attention.py",
+   "title": "Scaled dot-product attention",
+   "tags": "interactive_math::learning::05_attention"
+  },
+  {
+   "id": "00b463a6fa67",
+   "front": "Two instructions differ only in their last word. Why are their mean-pooled vectors of a causal encoder so close?",
+   "back": "The causal mask hides the last word from all earlier positions, so only 1 of T hidden states differs. The mean keeps 1/T of that difference. A small change, such as another rounding order in a batch, can then move the vector across the plane between the stored vectors and flip the verdict.",
    "notebook": "interactive_math/learning/05_attention.py",
    "title": "Scaled dot-product attention",
    "tags": "interactive_math::learning::05_attention"

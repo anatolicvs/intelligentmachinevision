@@ -1,10 +1,10 @@
 {
  "foundations/01_linear_maps": {
   "experiment_cells": 6,
-  "helpers": 23,
+  "helpers": 33,
   "kaggle_title": "Matrices as maps: determinant, eigenvectors",
   "slug": "matrices-as-maps-determinant-eigenvectors",
-  "tests": 22,
+  "tests": 26,
   "title": "Matrices as maps: determinant, eigenvectors, singular values",
   "values": 7,
   "widgets": [
@@ -112,10 +112,10 @@
  },
  "learning/01_compounding_error": {
   "experiment_cells": 6,
-  "helpers": 21,
+  "helpers": 23,
   "kaggle_title": "Imitation learning: compounding error of behavior",
   "slug": "imitation-learning-compounding-error-of-behavior",
-  "tests": 12,
+  "tests": 13,
   "title": "Imitation learning: compounding error of behavior cloning and DAgger",
   "values": 12,
   "widgets": [
@@ -126,12 +126,12 @@
  },
  "learning/02_action_tokenization": {
   "experiment_cells": 6,
-  "helpers": 22,
+  "helpers": 31,
   "kaggle_title": "Action tokenization: bins and the DCT",
   "slug": "action-tokenization-bins-and-the-dct",
-  "tests": 13,
+  "tests": 20,
   "title": "Action tokenization: bins and the DCT",
-  "values": 23,
+  "values": 24,
   "widgets": [
    "dct_formula",
    "fast",
@@ -140,10 +140,10 @@
  },
  "learning/03_diffusion_flow": {
   "experiment_cells": 6,
-  "helpers": 35,
+  "helpers": 37,
   "kaggle_title": "Diffusion and flow matching for actions",
   "slug": "diffusion-and-flow-matching-for-actions",
-  "tests": 14,
+  "tests": 17,
   "title": "Diffusion and flow matching for actions",
   "values": 12,
   "widgets": [
@@ -154,10 +154,10 @@
  },
  "learning/04_success_rate_intervals": {
   "experiment_cells": 6,
-  "helpers": 16,
+  "helpers": 31,
   "kaggle_title": "Success rates and their error bars",
   "slug": "success-rates-and-their-error-bars",
-  "tests": 15,
+  "tests": 21,
   "title": "Success rates and their error bars",
   "values": 8,
   "widgets": [
@@ -168,10 +168,10 @@
  },
  "learning/05_attention": {
   "experiment_cells": 4,
-  "helpers": 23,
+  "helpers": 29,
   "kaggle_title": "Scaled dot-product attention",
   "slug": "scaled-dot-product-attention",
-  "tests": 14,
+  "tests": 18,
   "title": "Scaled dot-product attention",
   "values": 9,
   "widgets": [
@@ -180,11 +180,11 @@
   ]
  },
  "rl/01_mdp_bellman": {
-  "experiment_cells": 6,
-  "helpers": 21,
+  "experiment_cells": 7,
+  "helpers": 25,
   "kaggle_title": "Markov decision processes and the Bellman equation",
   "slug": "markov-decision-processes-and-the-bellman-equation",
-  "tests": 20,
+  "tests": 22,
   "title": "Markov decision processes and the Bellman equation",
   "values": 11,
   "widgets": [
@@ -248,17 +248,18 @@
   ]
  },
  "rl/06_policy_gradient": {
-  "experiment_cells": 6,
-  "helpers": 26,
+  "experiment_cells": 8,
+  "helpers": 36,
   "kaggle_title": "Policy gradient, REINFORCE and the baseline",
   "slug": "policy-gradient-reinforce-and-the-baseline",
-  "tests": 13,
+  "tests": 17,
   "title": "Policy gradient, REINFORCE and the baseline",
-  "values": 17,
+  "values": 21,
   "widgets": [
    "estimator",
    "learner",
-   "policy"
+   "policy",
+   "push"
   ]
  },
  "rl/07_gae": {
@@ -277,10 +278,10 @@
  },
  "rl/08_ppo_clip": {
   "experiment_cells": 6,
-  "helpers": 32,
+  "helpers": 36,
   "kaggle_title": "PPO: the clipped objective",
   "slug": "ppo-the-clipped-objective",
-  "tests": 25,
+  "tests": 28,
   "title": "PPO: the clipped objective",
   "values": 13,
   "widgets": [
@@ -318,25 +319,26 @@
   ]
  },
  "rl/11_tracking_rewards_multi_critic": {
-  "experiment_cells": 6,
-  "helpers": 36,
+  "experiment_cells": 8,
+  "helpers": 41,
   "kaggle_title": "Motion tracking rewards and multi-critic",
   "slug": "motion-tracking-rewards-and-multi-critic",
-  "tests": 14,
+  "tests": 17,
   "title": "Motion tracking rewards and multi-critic advantages (HALO)",
-  "values": 14,
+  "values": 16,
   "widgets": [
    "body_widget",
    "critic_widget",
-   "kernel_widget"
+   "kernel_widget",
+   "swing_widget"
   ]
  },
  "robotics/01_differential_drive": {
   "experiment_cells": 6,
-  "helpers": 20,
+  "helpers": 23,
   "kaggle_title": "Differential drive and the instantaneous centre",
   "slug": "differential-drive-and-the-instantaneous-centre",
-  "tests": 8,
+  "tests": 9,
   "title": "Differential drive and the instantaneous centre of curvature",
   "values": 8,
   "widgets": [
@@ -347,10 +349,10 @@
  },
  "robotics/02_arm_kinematics": {
   "experiment_cells": 6,
-  "helpers": 32,
+  "helpers": 34,
   "kaggle_title": "Arm kinematics: forward kinematics, Jacobian",
   "slug": "arm-kinematics-forward-kinematics-jacobian",
-  "tests": 17,
+  "tests": 19,
   "title": "Arm kinematics: forward kinematics, Jacobian, damped least squares",
   "values": 12,
   "widgets": [
@@ -416,10 +418,10 @@
  },
  "robotics/07_ekf_linearization": {
   "experiment_cells": 6,
-  "helpers": 25,
+  "helpers": 30,
   "kaggle_title": "EKF linearization against Monte Carlo",
   "slug": "ekf-linearization-against-monte-carlo",
-  "tests": 21,
+  "tests": 25,
   "title": "EKF linearization against Monte Carlo and the unscented transform",
   "values": 22,
   "widgets": [
@@ -444,10 +446,10 @@
  },
  "robotics/09_occupancy_grid": {
   "experiment_cells": 6,
-  "helpers": 21,
+  "helpers": 25,
   "kaggle_title": "Occupancy grid mapping in log odds",
   "slug": "occupancy-grid-mapping-in-log-odds",
-  "tests": 13,
+  "tests": 16,
   "title": "Occupancy grid mapping in log odds",
   "values": 14,
   "widgets": [
@@ -513,10 +515,10 @@
  },
  "robotics/14_pid_control": {
   "experiment_cells": 6,
-  "helpers": 24,
+  "helpers": 30,
   "kaggle_title": "PID control: the three terms and the step response",
   "slug": "pid-control-the-three-terms-and-the-step-response",
-  "tests": 16,
+  "tests": 18,
   "title": "PID control: the three terms and the step response",
   "values": 8,
   "widgets": [
@@ -554,10 +556,10 @@
  },
  "robotics/17_pendulum_dynamics": {
   "experiment_cells": 6,
-  "helpers": 26,
+  "helpers": 28,
   "kaggle_title": "Pendulum dynamics: energy, equilibria",
   "slug": "pendulum-dynamics-energy-equilibria",
-  "tests": 14,
+  "tests": 15,
   "title": "Pendulum dynamics: energy, equilibria and linearization",
   "values": 12,
   "widgets": [

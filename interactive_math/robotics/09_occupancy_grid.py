@@ -236,6 +236,47 @@ def teach_back_case():
 
 
 @app.function
+def vote_log_odds(says_yes, q):
+    """Log odds of a yes-or-no fact after camera views say yes (True) or no (False). Prior 0.5, so l_0 = 0.
+
+    Each view is right with probability q, independent of the others. With the prior 0.5 the inverse sensor model is
+    p(m | yes) = q and p(m | no) = 1 - q, so each yes adds log(q / (1 - q)) and each no subtracts it (update_log_odds).
+    """
+    l = 0.0
+    for yes in says_yes:
+        l = float(update_log_odds(l, q if yes else 1.0 - q, 0.5))
+    return l
+
+
+@app.function
+def majority_accuracy(n, q):
+    """Probability that a plain majority of n independent views is right, when each view is right with probability q.
+
+    Binomial sum over k > n / 2 right views. A tie (even n) leaves l = 0, p = 0.5: it counts as a coin flip.
+    """
+    right = sum(math.comb(n, k) * q ** k * (1.0 - q) ** (n - k) for k in range(n // 2 + 1, n + 1))
+    if n % 2 == 0:
+        right += 0.5 * math.comb(n, n // 2) * (q * (1.0 - q)) ** (n // 2)
+    return right
+
+
+@app.function
+def label_log_likelihoods(votes, n_labels, q):
+    """log p(votes | true label c) for each label c. A view names the true label with probability q.
+
+    Its errors spread evenly over the other n_labels - 1 labels. votes holds one label index per view.
+    """
+    counts = np.bincount(np.asarray(votes, dtype=int), minlength=n_labels)
+    return counts * math.log(q) + (len(votes) - counts) * math.log((1.0 - q) / (n_labels - 1))
+
+
+@app.function
+def vote_setup():
+    """The views of the label derivation (ours): each view is right with probability q."""
+    return {"q": 0.7, "views": (1, 3, 9, 25)}
+
+
+@app.function
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
@@ -253,6 +294,9 @@ def recall_cards():
         ("When does a reading raise a cell, lower it, or leave it unchanged?",
          "The reading adds inv_sensor(z) - l_0. This term is positive if p(m|z) > p(m) and negative if p(m|z) < p(m). "
          "Equal values add nothing."),
+        ("Many camera views say yes or no to 'this object is a chair'. When is a majority vote the Bayes decision?",
+         "When the views are independent, each is right with the same probability q > 0.5, and the prior is 0.5. "
+         "Each view adds +- log(q / (1 - q)), so the sign of the log odds is the majority."),
     ]
 
 
@@ -480,6 +524,53 @@ def test_door_passes_match_the_plotted_run():
 
 
 @app.function
+def test_majority_vote_is_the_sign_of_the_log_odds():
+    # Independent route: Bayes rule over both states with the forward model p(yes | fact) = q, p(yes | not fact) = 1 - q.
+    rng = np.random.default_rng(13)
+    for q in (0.55, 0.7, 0.9):
+        for n in (1, 2, 5, 8, 15):
+            for _ in range(40):
+                says = rng.random(n) < 0.6
+                yes, no = int(says.sum()), int(n - says.sum())
+                fact, other = 0.5 * q ** yes * (1 - q) ** no, 0.5 * (1 - q) ** yes * q ** no
+                l = vote_log_odds(says, q)
+                assert abs(float(prob_from_log_odds(l)) - fact / (fact + other)) < 1e-12
+                assert abs(l - (yes - no) * math.log(q / (1 - q))) < 1e-9
+                assert (l > 1e-9) == (yes > no) and (abs(l) < 1e-9) == (yes == no)
+                assert abs(vote_log_odds(says[::-1], q) - l) < 1e-12              # the order of the views does not matter
+
+
+@app.function
+def test_majority_accuracy_matches_monte_carlo():
+    # 200,000 seeded runs for each case. The standard error of a share is below 0.0012, so the 0.006 tolerance
+    # is 5 standard errors (false failure below 1e-6 per case).
+    rng = np.random.default_rng(14)
+    for n, q in [(1, 0.7), (4, 0.7), (9, 0.7), (25, 0.6)]:
+        right = (rng.random((200_000, n)) < q).sum(axis=1)
+        wins = np.where(2 * right > n, 1.0, np.where(2 * right == n, 0.5, 0.0))
+        assert abs(float(wins.mean()) - majority_accuracy(n, q)) < 0.006
+    assert majority_accuracy(1, 0.7) == 0.7 and abs(majority_accuracy(3, 0.7) - (0.7 ** 3 + 3 * 0.7 ** 2 * 0.3)) < 1e-15
+
+
+@app.function
+def test_plurality_vote_is_the_map_label():
+    # With K labels and errors spread evenly, the label with the most votes has the largest likelihood iff q > 1/K.
+    # Independent route: the product of the per-view probabilities, label by label.
+    rng = np.random.default_rng(15)
+    for k_labels, q in [(3, 0.5), (5, 0.3), (13, 0.2), (4, 0.26)]:
+        for _ in range(200):
+            votes = rng.integers(0, k_labels, size=int(rng.integers(1, 12)))
+            direct = np.array([np.prod([q if v == c else (1 - q) / (k_labels - 1) for v in votes]) for c in range(k_labels)])
+            assert np.allclose(np.exp(label_log_likelihoods(votes, k_labels, q)), direct, rtol=1e-9, atol=0.0)
+            counts = np.bincount(votes, minlength=k_labels)
+            best = np.flatnonzero(np.isclose(direct, direct.max(), rtol=1e-9, atol=0.0))  # equal counts: equal up to rounding
+            assert set(best) == set(np.flatnonzero(counts == counts.max()))
+    # Below q = 1/K the rule turns over: the label with the fewest votes is the most likely.
+    scores = label_log_likelihoods([0, 0, 0, 1], 3, 0.2)
+    assert int(np.argmax(scores)) == 2
+
+
+@app.function
 def test_teach_back_answer_is_one_hit():
     # Exact odds with fractions: 3 hits and 2 passes with p_pass = 1 - p_hit leave one hit.
     from fractions import Fraction
@@ -526,6 +617,7 @@ def _(mo):
     | Your scaffold for sheet 08 | [`mobile_robotics/sheet08_mapping/exercise.py`](../../mobile_robotics/sheet08_mapping/exercise.py) |
     | Log odds and the 1D map in our solution | [`mobile_robotics/sheet08_mapping/solution.py`](../../mobile_robotics/sheet08_mapping/solution.py) |
     | A clamped log-odds grid of the TurtleBot lab | [`isaac-sim/lime_lab/mapping.py`](../../isaac-sim/lime_lab/mapping.py) |
+    | Camera views vote for the class of each 3D object (Task 5), after 2D masks that disagree (Task 10) | [`integrations/vlsplat/README.md`](../../integrations/vlsplat/README.md) |
 
     Notation: $m$ means "an obstacle fills the cell". The inverse sensor model $p(m \mid z_t)$ gives the belief from the prior and the one reading $z_t$.
     $l$ is the log odds of a cell, and $l_0$ is the log odds of the prior $p(m)$. $\log$ is the natural logarithm.
@@ -667,6 +759,7 @@ def _(mo):
 
     The term $-l_0$ removes the prior, because $p(m \mid z_t)$ already holds it.
     So a hit raises a cell only if $p_{{\text{{hit}}}} > p(m)$, and a pass lowers it only if $p_{{\text{{pass}}}} < p(m)$.
+    The same sum also fuses an object label from many camera views (last derivation).
     The corridor below has {len(_world["cells"])} cells of {_world["width"]:.0f} cm.
     The robot stands at {_world["robot"]:.0f} cm, and its beam points along the corridor. A wall stands at {_world["wall"]:.0f} cm.
     A person stands in the beam at {_world["person"]:.0f} cm for the first {_world["person_readings"]} readings, then leaves.
@@ -819,6 +912,13 @@ def _(history, mo, sensor, world):
     elif _pass == 0.0:
         _order += r"Here $p_{\text{pass}} = p(m)$, so a pass leaves a cell unchanged. "
     _kind, _t = person_cell_reading(history, _col["person"], _pass, len(_z))
+    # How many passes cancel one hit: the cell holds a weighted vote of its readings (derivation on labels).
+    _vote = ""
+    if _hit > 0.0 > _pass:
+        if abs(_hit + _pass) < 1e-9 and abs(_l0) < 1e-9:
+            _vote = r"A hit and a pass weigh the same, and $l_0 = 0$. So the sign of $l$ is a plain majority vote."
+        else:
+            _vote = f"One hit weighs as much as {_hit / -_pass:.2f} passes."
     if _kind == "free":
         _person = f"It turned free after reading {_t}."
         if _t <= world["person_readings"]:
@@ -855,7 +955,7 @@ def _(history, mo, sensor, world):
     2. The person leaves after reading {world["person_readings"]}. After which reading does the person's cell turn free ($p < 0.5$)?
     3. Set $p_{{\text{{pass}}}}$ equal to the prior $p(m)$. Do the passed cells still move?
 
-    **Observe.** Each pass adds $\text{{inv\_sensor}} - l_0 = {_pass:+.3f}$, and each hit adds ${_hit:+.3f}$. {_order}
+    **Observe.** Each pass adds $\text{{inv\_sensor}} - l_0 = {_pass:+.3f}$, and each hit adds ${_hit:+.3f}$. {_vote} {_order}
     After {_n} readings the free cell at {world["watch"]["free"]:.0f} cm holds $l = {float(history[-1, _col["free"]]):.2f}$, so $p = {_p["free"]:.3f}$.
     The wall cell holds $p = {_p["wall"]:.3f}$. The person's cell holds $p = {_p["person"]:.3f}$. {_person}
     {_noise} {_far_text}
@@ -1021,6 +1121,10 @@ def _(clamp, door_forward, door_l0, door_pass, door_runs, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    _votes = vote_setup()
+    _q, _views = _votes["q"], _votes["views"]
+    _shares = [f"{100.0 * majority_accuracy(n, _q):.1f} %" for n in _views[1:]]
+    _shares = ", ".join(_shares[:-1]) + " and " + _shares[-1]
     mo.accordion(
         {
             "Derivation: Bayes rule becomes one addition": mo.md(r"""
@@ -1069,6 +1173,26 @@ def _(mo):
             Floats can turn that exact 0 into a tiny negative number. So the code counts a cell as free only when $l < -\varepsilon$, for a tiny $\varepsilon$.
             `test_every_order_gives_the_same_map`, `test_clamp_makes_the_order_matter`, `test_passes_to_turn_free_matches_a_loop` and `test_door_passes_match_the_plotted_run` check these claims.
             """),
+            "Derivation: camera views that vote on a label are one log-odds sum": mo.md(rf"""
+            A cell can hold any yes-or-no fact, not only "an obstacle fills me". An example is "this 3D object is a chair".
+            Each camera view that sees the object is then one reading: its 2D mask says yes or no.
+            Mask models make mistakes, so two views of one object can disagree.
+            Say that each view is right with the probability $q > 0.5$, independent of the other views, and that $p(m) = 0.5$.
+            Then $l_0 = 0$, and the inverse sensor model gives $\pm\log\big(q/(1 - q)\big)$ for a yes or a no:
+
+            $$l_T = (n_{{\text{{yes}}}} - n_{{\text{{no}}}})\,\log\frac{{q}}{{1 - q}}.$$
+
+            The sign of $l_T$ is the majority vote, and the order of the views does not matter (section 3).
+            A view that sees too little of the object casts no vote, like a cell behind the end point.
+            With $q = {_q:g}$, one view is right {100.0 * majority_accuracy(1, _q):.0f} % of the time.
+            A majority of {", ".join(str(n) for n in _views[1:-1])} and {_views[-1]} views is right {_shares} of the time, in this order.
+            Views with different $q_t$ give a weighted vote, with the weight $\log\big(q_t/(1 - q_t)\big)$ for view $t$.
+            With $K$ labels, let each view spread its errors evenly over the $K - 1$ wrong labels.
+            Then the label with the most votes is the most likely one whenever $q > 1/K$.
+            Views of one object are not independent: one mask model repeats its mistakes.
+            Then the sum is too sure, as in a grid that treats its readings as independent.
+            `test_majority_vote_is_the_sign_of_the_log_odds`, `test_majority_accuracy_matches_monte_carlo` and `test_plurality_vote_is_the_map_label` check these claims.
+            """),
         }
     )
     return
@@ -1107,6 +1231,7 @@ def _(mo):
             Then read Probabilistic Robotics by Thrun, Burgard and Fox, Sections 4.2 and 9.2.
             The Freiburg deck `12-occupancy-mapping` covers the same steps on p27 to p31 (private copy).
             Sheet 08 Ex 2 runs the same update with a wider inverse model. Ex 3 proves the order result.
+            For labels in place of obstacles, read the last derivation. Then read Task 5 of `integrations/vlsplat/README.md`.
             """),
         ]
     )

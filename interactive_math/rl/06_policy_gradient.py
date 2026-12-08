@@ -304,6 +304,105 @@ def teach_back_case():
 
 
 @app.function
+def push_task():
+    """The continuous task at the end of section 2: a push a slides a cup by x = k a, and G = -(x - x_star)^2 + noise.
+
+    The best push is a* = x_star / k. theta is the mean push where the plot compares the spreads.
+    sigma is the return noise of task().
+    """
+    return {"k": 1.0, "x_star": 1.0, "theta": 0.5, "sigma": task()[1]}
+
+
+@app.function
+def push_settings():
+    """Steps, learning rate, start push and seed of the two learning runs at the end of section 2."""
+    return {"steps": 60, "alpha": 0.05, "theta0": 0.0, "seed": 8}
+
+
+@app.function
+def push_mean_return(theta, s, k, x_star):
+    """J(theta) = E[-(k a - x_star)^2] for a = theta + s eps: -k^2 ((theta - x_star / k)^2 + s^2)."""
+    return -k * k * ((theta - x_star / k) ** 2 + s * s)
+
+
+@app.function
+def push_gradient(theta, k, x_star):
+    """The exact gradient dJ/dtheta = -2 k^2 (theta - x_star / k). The spread s of the policy does not enter."""
+    return -2.0 * k * k * (theta - x_star / k)
+
+
+@app.function
+def pathwise_samples(theta, s, eps, k_model, x_star):
+    """One pathwise estimate for each draw eps: dG/da through a model with the gain k_model, at a = theta + s eps.
+
+    The model return is -(k_model a - x_star)^2, so dG/da = -2 k_model (k_model a - x_star), and da/dtheta = 1.
+    The return noise has no slope in a, so it drops out.
+    """
+    a = theta + s * np.asarray(eps, dtype=float)
+    return -2.0 * k_model * (k_model * a - x_star)
+
+
+@app.function
+def score_function_samples(theta, s, eps, eta, k, x_star, sigma, b):
+    """One score-function estimate for each draw: (eps / s) (G - b), with G = -(k a - x_star)^2 + sigma eta.
+
+    The score of N(theta, s^2) at a = theta + s eps is (a - theta) / s^2 = eps / s.
+    """
+    eps = np.asarray(eps, dtype=float)
+    a = theta + s * eps
+    g = -(k * a - x_star) ** 2 + sigma * np.asarray(eta, dtype=float)
+    return eps / s * (g - b)
+
+
+@app.function
+def pathwise_variance(s, k):
+    """Variance of one pathwise estimate with the true gain: 4 k^4 s^2. The return noise sigma drops out."""
+    return 4.0 * k**4 * np.asarray(s, dtype=float) ** 2
+
+
+@app.function
+def score_function_variance(theta, s, k, x_star, sigma, b):
+    """Variance of one score-function estimate: (A^2 + 2 B^2 + 15 C^2 + 6 A C + sigma^2) / s^2.
+
+    A = -k^2 d^2 - b, B = -2 k^2 d s, C = -k^2 s^2 and d = theta - x_star / k.
+    The Gaussian moments E eps^4 = 3 and E eps^6 = 15 give the factors. s and b can be arrays.
+    """
+    s, b = np.asarray(s, dtype=float), np.asarray(b, dtype=float)
+    d = theta - x_star / k
+    big_a, big_b, big_c = -k * k * d * d - b, -2.0 * k * k * d * s, -k * k * s * s
+    return (big_a**2 + 2.0 * big_b**2 + 15.0 * big_c**2 + 6.0 * big_a * big_c + sigma**2) / (s * s)
+
+
+@app.function
+def push_best_baseline(theta, s, k, x_star):
+    """The constant b with the least score-function variance: b* = -k^2 (d^2 + 3 s^2), below J = -k^2 (d^2 + s^2)."""
+    d = theta - x_star / k
+    return -k * k * (d * d + 3.0 * np.asarray(s, dtype=float) ** 2)
+
+
+@app.function
+def push_ascent(s, delta, n, steps, alpha, theta0, seed, k, x_star, sigma):
+    """Two gradient ascents on J from theta0. Each step averages n episodes; both runs use the same draws.
+
+    score: score-function estimates with the best baseline b* of the current theta and the true return.
+    pathwise: pathwise estimates through a model with the gain k (1 + delta).
+    Returns the mean push theta after each step (steps + 1 values) for both runs.
+    """
+    rng = np.random.default_rng(seed)
+    k_model = k * (1.0 + delta)
+    th_s = th_p = float(theta0)
+    path_s, path_p = [th_s], [th_p]
+    for _ in range(steps):
+        eps, eta = rng.standard_normal(n), rng.standard_normal(n)
+        b = float(push_best_baseline(th_s, s, k, x_star))
+        th_s += alpha * float(np.mean(score_function_samples(th_s, s, eps, eta, k, x_star, sigma, b)))
+        th_p += alpha * float(np.mean(pathwise_samples(th_p, s, eps, k_model, x_star)))
+        path_s.append(th_s)
+        path_p.append(th_p)
+    return {"score": np.array(path_s), "pathwise": np.array(path_p)}
+
+
+@app.function
 def before_last_change(history, values, committed):
     """The values that the dashed gray marks show: the newest committed values that differ from the current values.
 
@@ -343,6 +442,10 @@ def recall_cards():
         ("Why do the dynamics drop out of the policy gradient of an episode?",
          "log p(tau) = log p(s0) + sum_t log pi(a_t|s_t) + sum_t log p(s_t+1|s_t, a_t). "
          "Only the policy terms depend on theta. Rewards before step t do not depend on a_t: use the reward-to-go."),
+        ("A Gaussian policy a = theta + s eps explores less and less. Which gradient estimate suffers, and why?",
+         "The score-function estimate (eps / s)(G - b): the score eps / s grows as s shrinks, so its variance grows "
+         "about as 1/s^2. The pathwise estimate dG/da varies only through a, so its variance falls as s^2. "
+         "It needs a differentiable model of the return, and a wrong model gives it a bias that more episodes keep."),
     ]
 
 
@@ -545,6 +648,75 @@ def test_ppo_ratio_gradient_is_the_score_at_the_old_policy():
 
 
 @app.function
+def test_push_gradient_matches_finite_differences():
+    # Central differences of the closed form J(theta) = -k^2 ((theta - a*)^2 + s^2); J is quadratic, so the
+    # difference is exact up to rounding.
+    h = 1e-5
+    for k, x_star in [(1.0, 1.0), (2.0, -0.5), (0.5, 3.0)]:
+        for theta in (-1.0, 0.0, 0.7, 2.5):
+            for s in (0.05, 0.3, 1.0):
+                fd = (push_mean_return(theta + h, s, k, x_star) - push_mean_return(theta - h, s, k, x_star)) / (2 * h)
+                assert abs(fd - push_gradient(theta, k, x_star)) < 1e-6
+
+
+@app.function
+def test_both_push_estimates_are_unbiased_and_match_their_variances():
+    # 400,000 seeded draws per case. The mean of each estimate lies within 5 standard errors of the exact gradient,
+    # and the mean squared deviation within 5 standard errors of the closed-form variance. For 4 cases and 4 checks,
+    # a correct formula fails with a probability below 1e-5 (normal tails of means of 400,000 draws).
+    task_ = push_task()
+    k, x_star, sigma = task_["k"], task_["x_star"], task_["sigma"]
+    n = 400_000
+    rng = np.random.default_rng(31)
+    for theta, s, b in [(0.5, 0.3, 0.0), (0.5, 0.1, None), (1.2, 0.6, -1.0), (0.0, 1.0, None)]:
+        b = float(push_best_baseline(theta, s, k, x_star)) if b is None else b
+        eps, eta = rng.standard_normal(n), rng.standard_normal(n)
+        exact = push_gradient(theta, k, x_star)
+        for g, var in [(score_function_samples(theta, s, eps, eta, k, x_star, sigma, b),
+                        score_function_variance(theta, s, k, x_star, sigma, b)),
+                       (pathwise_samples(theta, s, eps, k, x_star), pathwise_variance(s, k))]:
+            assert abs(g.mean() - exact) < 5.0 * g.std() / math.sqrt(n)
+            sq = (g - exact) ** 2
+            assert abs(sq.mean() - float(var)) < 5.0 * sq.std() / math.sqrt(n)
+
+
+@app.function
+def test_push_best_baseline_is_the_grid_minimum():
+    # Brute force on a grid of b with the step 0.001, and the 1/s^2 growth: below s = 0.1 the score-function
+    # variance at its best b more than doubles when s halves, while the pathwise variance falls by 4.
+    task_ = push_task()
+    k, x_star, sigma = task_["k"], task_["x_star"], task_["sigma"]
+    grid = np.arange(-8.0, 2.0, 0.001)
+    for theta, s in [(0.5, 0.3), (0.0, 0.8), (1.4, 0.1)]:
+        v = score_function_variance(theta, s, k, x_star, sigma, grid)
+        assert abs(grid[np.argmin(v)] - float(push_best_baseline(theta, s, k, x_star))) <= 0.001
+    for s in (0.02, 0.05, 0.1):
+        best = [float(score_function_variance(0.5, x, k, x_star, sigma, push_best_baseline(0.5, x, k, x_star)))
+                for x in (s, s / 2)]
+        assert best[1] > 2.0 * best[0]
+        assert abs(float(pathwise_variance(s, k)) / float(pathwise_variance(s / 2, k)) - 4.0) < 1e-12
+
+
+@app.function
+def test_a_wrong_model_gain_moves_the_end_of_the_pathwise_run():
+    # The mean pathwise estimate through the gain k (1 + delta) is -2 k' (k' theta - x_star): zero at x_star / k',
+    # not at a* = x_star / k. The seeded runs are deterministic. With delta = 0.25 the pathwise run settles at 0.8;
+    # its last 30 steps scatter by about 0.02, so the tolerance 0.03 on their mean is loose. The true best push is 1.
+    task_, run = push_task(), push_settings()
+    k, x_star, sigma = task_["k"], task_["x_star"], task_["sigma"]
+    for delta in (-0.2, 0.0, 0.25):
+        k_model = k * (1.0 + delta)
+        eps = np.random.default_rng(5).standard_normal(400_000)
+        g = pathwise_samples(x_star / k_model, 0.3, eps, k_model, x_star)
+        assert abs(g.mean()) < 5.0 * g.std() / math.sqrt(eps.size)
+    out = push_ascent(0.3, 0.25, 16, run["steps"], run["alpha"], run["theta0"], run["seed"], k, x_star, sigma)
+    assert abs(out["pathwise"][-30:].mean() - x_star / (1.25 * k)) < 0.03
+    assert abs(out["score"][-30:].mean() - x_star / k) < 0.1
+    again = push_ascent(0.3, 0.25, 16, run["steps"], run["alpha"], run["theta0"], run["seed"], k, x_star, sigma)
+    assert np.array_equal(out["score"], again["score"]) and np.array_equal(out["pathwise"], again["pathwise"])
+
+
+@app.function
 def test_dashed_marks_keep_the_state_before_the_last_change():
     # A scripted session with the documented TangleLatex behavior: committed_values keeps the old values
     # only while a number is held, and equals values after the release or after a typed value.
@@ -566,9 +738,11 @@ def _():
 
     # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
     STATE = {"light": "#246bce", "dark": "#75a7ff"}
+    UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}
     WEIGHT = {"light": "#a23b78", "dark": "#f08bc2"}
-    return DATA, ObservablePlot, STATE, TangleLatex, WEIGHT, mo
+    MODEL = {"light": "#6f5cbd", "dark": "#b9a8ff"}
+    return DATA, MODEL, ObservablePlot, STATE, TangleLatex, UNCERTAINTY, WEIGHT, mo
 
 
 @app.cell(hide_code=True)
@@ -591,6 +765,8 @@ def _(mo):
     | PoRA chapter 18 digest: policy gradient, REINFORCE, baseline | [`third_party/_digests/pora/reinforcement-learning.md`](../../third_party/_digests/pora/reinforcement-learning.md) |
     | PoRA REINFORCE exercise: full return, reward-to-go, baseline | [`pora_solutions/ch18/exercises/reinforce.py`](../../pora_solutions/ch18/exercises/reinforce.py) |
     | PoRA cart-pole notebook: it trains the REINFORCE agent | [`pora_solutions/ch18/exercises/cartpole_balance.ipynb`](../../pora_solutions/ch18/exercises/cartpole_balance.ipynb) |
+    | Gradient through a learned world model against REINFORCE, measured on a cart: Stages 1 and 2 | [`integrations/xsoma/README.md`](../../integrations/xsoma/README.md) |
+    | `pathwise_gradient` and `score_function_gradient` of that cart | [`integrations/xsoma/imagination.py`](../../integrations/xsoma/imagination.py) |
 
     Notation: a gripper picks one of three grasps $a$: {_names[0]} (1), {_names[1]} (2) or {_names[2]} (3).
     One try is one episode with one step, and its return $G$ is the reward of that step.
@@ -960,6 +1136,167 @@ def _(b_now, b_star, g_hat, grad_true, j_now, mo, n_now, theta_now):
 
 @app.cell(hide_code=True)
 def _(mo):
+    _p = push_task()
+    mo.md(rf"""
+    The estimate $\hat g$ needs only returns. It never asks how the return changes when the action changes.
+    A robot with a smooth model of its task can ask that question.
+    Take a continuous action: the robot pushes a cup with the force $a$, and the cup slides $x = k\,a$.
+    The return is $G = -(k a - x^\star)^2 + \sigma\eta$, with $k = {_p["k"]:.1f}$ and $x^\star = {_p["x_star"]:.1f}$.
+    The noise $\sigma = {_p["sigma"]:.1f}$ is the noise of the grasps.
+    A Gaussian policy pushes with $a = \theta + s\,\varepsilon$. Both $\varepsilon$ and $\eta$ are standard normal.
+    The score of this policy is $\varepsilon / s$, so REINFORCE uses $g_{{\text{{SF}}}} = (\varepsilon / s)\,(G - b)$.
+    A second estimate follows the chain rule through a model of the push: $g_{{\text{{PW}}}} = d\hat G / da$.
+    Its name is the pathwise gradient. With the true gain, $\hat k = k$, both estimates have the mean $\nabla_\theta J$.
+    Their spreads differ. The score $\varepsilon / s$ grows when $s$ shrinks, and $g_{{\text{{PW}}}}$ changes only through $a$.
+    A wrong gain $\hat k$ moves the mean of $g_{{\text{{PW}}}}$. More episodes do not remove that bias.
+    Sources: Mohamed et al. (2020), *JMLR* 21(132), sections 3 to 5. The last derivation below gives both variances.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(DATA, MODEL, TangleLatex, UNCERTAINTY, mo):
+    push = mo.ui.anywidget(
+        TangleLatex(
+            latex=(
+                r"\begin{aligned}"
+                r"a &= \theta + \note{ps}{\tangle{s}} \cdot \varepsilon, \qquad g_{\text{SF}} = "
+                r"\tfrac{\varepsilon}{s}\,(G - b^\star) \\"
+                r"g_{\text{PW}} &= \tfrac{d}{da}\big[-(\hat k a - x^\star)^2\big] \\"
+                r"\hat k &= k \cdot (1 + \note{pd}{\tangle{delta}}\,\%), \qquad N = \note{pn}{\tangle{n}}"
+                r"\end{aligned}"
+            ),
+            parameters={
+                "s": {"value": 0.3, "min_value": 0.05, "max_value": 1.0, "step": 0.01, "digits": 2,
+                      "color": UNCERTAINTY},
+                "delta": {"value": 20, "min_value": -40, "max_value": 40, "step": 1, "digits": 0, "color": MODEL},
+                "n": {"value": 16, "min_value": 1, "max_value": 64, "step": 1, "digits": 0, "color": DATA},
+            },
+            notes={
+                "ps": "exploration noise of the push",
+                "pd": "error of the model gain",
+                "pn": "episodes in each step",
+            },
+            theme="light",
+        )
+    )
+    return (push,)
+
+
+@app.cell(hide_code=True)
+def _(ObservablePlot, mo, push):
+    _p, _run = push_task(), push_settings()
+    _k, _xs, _sig, _th = _p["k"], _p["x_star"], _p["sigma"], _p["theta"]
+    _v, _v0 = push.values, push.committed_values
+    _s, _n = _v["s"], int(round(_v["n"]))
+    _grid = np.geomspace(0.03, 1.5, 90)
+    _sf = np.sqrt(score_function_variance(_th, _grid, _k, _xs, _sig, push_best_baseline(_th, _grid, _k, _xs)))
+    _sf0 = np.sqrt(score_function_variance(_th, _grid, _k, _xs, _sig, 0.0))
+    _pw = np.sqrt(pathwise_variance(_grid, _k))
+    _names = ["score function, best b*", "score function, b = 0", "pathwise, true model"]
+    _rows = []
+    for _name, _curve in zip(_names, (_sf, _sf0, _pw)):
+        _rows += [{"s": float(_x), "spread": float(_y), "estimate": _name} for _x, _y in zip(_grid, _curve)]
+    push_now = {
+        "sf": math.sqrt(float(score_function_variance(_th, _s, _k, _xs, _sig, push_best_baseline(_th, _s, _k, _xs)))),
+        "pw": math.sqrt(float(pathwise_variance(_s, _k))),
+    }
+    _spread_push = ObservablePlot(
+        """
+        Plot.plot({
+            width, height, marginTop: 30, marginLeft: 52, marginBottom: 42, style: { fontSize: "12px" },
+            color: { legend: true, domain: names, range: ["#b45b1b", "#d9a27a", "#6f5cbd"] },
+            x: { type: "log", domain: [0.03, 1.5], tickFormat: "~g", label: "exploration noise s →", labelOffset: 36 },
+            y: { type: "log", tickFormat: "~g", grid: true, label: "↑ spread of one estimate" },
+            marks: [
+                Plot.ruleX([s], { stroke: "#444444", strokeDasharray: "4,4" }),
+                Plot.line(rows, { x: "s", y: "spread", stroke: "estimate", strokeWidth: 2 }),
+                Plot.dot(now, { x: "s", y: "spread", fill: "estimate", r: 5 }),
+            ],
+        })
+        """,
+        variables={"rows": _rows, "names": _names, "s": _s,
+                   "now": [{"s": _s, "spread": push_now["sf"], "estimate": _names[0]},
+                           {"s": _s, "spread": push_now["pw"], "estimate": _names[2]}]},
+        width=440,
+        height=300,
+    )
+    push_runs = push_ascent(_s, _v["delta"] / 100.0, _n, _run["steps"], _run["alpha"], _run["theta0"], _run["seed"],
+                            _k, _xs, _sig)
+    _before = push_ascent(_v0["s"], _v0["delta"] / 100.0, int(round(_v0["n"])), _run["steps"], _run["alpha"],
+                          _run["theta0"], _run["seed"], _k, _xs, _sig)
+    _paths = [{"t": _t, "theta": float(_x), "run": "score function"} for _t, _x in enumerate(push_runs["score"])]
+    _paths += [{"t": _t, "theta": float(_x), "run": "pathwise, model k̂"} for _t, _x in enumerate(push_runs["pathwise"])]
+    _gone = [{"t": _t, "theta": float(_x)} for _t, _x in enumerate(_before["pathwise"])]
+    _path_push = ObservablePlot(
+        """
+        Plot.plot({
+            width, height, marginTop: 30, marginLeft: 52, marginBottom: 42, style: { fontSize: "12px" },
+            color: { legend: true, domain: ["score function", "pathwise, model k̂"], range: ["#b45b1b", "#6f5cbd"] },
+            x: { domain: [0, steps], label: "update step →", labelOffset: 36 },
+            y: { domain: [-0.5, 2], grid: true, label: "↑ mean push θ" },
+            marks: [
+                Plot.ruleY([best], { stroke: "#222222", strokeDasharray: "6,4" }),
+                Plot.ruleY([model], { stroke: "#6f5cbd", strokeDasharray: "2,3" }),
+                Plot.line(gone, { x: "t", y: "theta", stroke: "#888888", strokeDasharray: "4,4", clip: true }),
+                Plot.line(paths, { x: "t", y: "theta", stroke: "run", strokeWidth: 2, clip: true }),
+            ],
+        })
+        """,
+        variables={"paths": _paths, "gone": _gone, "steps": _run["steps"], "best": _xs / _k,
+                   "model": _xs / (_k * (1.0 + _v["delta"] / 100.0))},
+        width=440,
+        height=300,
+    )
+    mo.vstack(
+        [
+            push,
+            mo.hstack([_spread_push, _path_push], justify="start", align="end", gap=1, wrap=True),
+            mo.md(
+                rf"""
+                Left: the spread of one estimate at $\theta = {_th:.1f}$ against $s$, on log axes. The dashed rule marks your $s$.
+                Dark orange: REINFORCE with its best constant baseline. Light orange: with $b = 0$. Purple: the pathwise estimate.
+                Right: two learners start at $\theta = {_run["theta0"]:.0f}$ and take {_run["steps"]} steps of size {_run["alpha"]}, with the same draws.
+                The black dashes mark the true best push $a^\star = x^\star / k$. The dotted purple line marks the best push of the model, $x^\star / \hat k$.
+                The dashed gray line is the pathwise run before your last drag.
+                """
+            ),
+        ],
+        gap=0.6,
+    )
+    return push_now, push_runs
+
+
+@app.cell(hide_code=True)
+def _(mo, push, push_now, push_runs):
+    _p = push_task()
+    _k, _xs = _p["k"], _p["x_star"]
+    _v = push.values
+    _k_hat = _k * (1.0 + _v["delta"] / 100.0)
+    _end_s, _end_p = float(push_runs["score"][-20:].mean()), float(push_runs["pathwise"][-20:].mean())
+    _miss = abs(_k * _xs / _k_hat - _xs)
+    mo.md(rf"""
+    **Analogy.** A blindfolded archer hears only the score of each arrow. He must vary his aim and compare the scores.
+    An archer who sees each arrow land knows at once which way to turn. A bent sight still gives a steady aim, at the wrong spot.
+
+    **Do.** Predict first, then drag to check:
+
+    1. Drag $s$ from 0.30 down to 0.05. Which spread grows, and which one shrinks?
+    2. Set the model error to 0. Do the two runs end at the same push?
+    3. Set the model error back to 20 % and raise $N$ to 64. Does the purple run reach the black dashes now?
+
+    **Observe.** At $s = {_v["s"]:.2f}$, one score-function estimate has the spread {push_now["sf"]:.3f}, even with $b^\star$.
+    One pathwise estimate has the spread {push_now["pw"]:.3f}.
+    So REINFORCE needs {(push_now["sf"] / push_now["pw"]) ** 2:.0f} times as many episodes for the same spread.
+    Over the last 20 steps, the score-function run sits at $\theta = {_end_s:.3f}$ on average, and the pathwise run at ${_end_p:.3f}$.
+    The model has its best push at $x^\star/\hat k = {_xs / _k_hat:.3f}$, the world at $a^\star = {_xs / _k:.3f}$.
+    There the real cup misses its target by {_miss:.3f}, whatever $N$ is.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _setup = learning_setup()
     mo.md(rf"""
     ## 3. REINFORCE learns, with and without the baseline
@@ -1204,6 +1541,35 @@ def _(mo):
             The notebook [`08_ppo_clip.py`](08_ppo_clip.py) shows what the clip does away from $\theta_{old}$.
             The test `test_ppo_ratio_gradient_is_the_score_at_the_old_policy` checks the identity for $r_t$ and for $L^{CLIP}$.
             """),
+            "Derivation: the pathwise and the score-function estimate of a push": mo.md(r"""
+            Write the push as $a = \theta + s\varepsilon$ with $\varepsilon \sim \mathcal{N}(0, 1)$.
+            Then $J(\theta) = \mathbb{E}[R(\theta + s\varepsilon)]$, and the draw of $\varepsilon$ does not depend on $\theta$.
+            So the derivative can move inside the mean: $\nabla_\theta J = \mathbb{E}[R'(\theta + s\varepsilon)]$.
+            This is the pathwise estimate. It needs the slope $R'$, so it needs a differentiable model.
+            The log-derivative trick of this notebook gives the second estimate without a slope.
+            The Gaussian has the score $\partial_\theta \log \mathcal{N}(a;\, \theta, s^2) = (a - \theta)/s^2 = \varepsilon/s$, so $\nabla_\theta J = \mathbb{E}[(\varepsilon/s)(G - b)]$.
+
+            For the push, $R(a) = -k^2 (a - a^\star)^2$ with $a^\star = x^\star/k$. Write $d = \theta - a^\star$. Then
+
+            $$g_{\text{PW}} = -2k^2 (d + s\varepsilon), \qquad \operatorname{Var} g_{\text{PW}} = 4k^4 s^2.$$
+
+            The noise $\sigma\eta$ has no slope in $a$, so it drops out. For the score function, expand the return:
+            $G - b = A + B\varepsilon + C\varepsilon^2 + \sigma\eta$, with $A = -k^2 d^2 - b$, $B = -2k^2 d s$ and $C = -k^2 s^2$.
+            The Gaussian moments $\mathbb{E}[\varepsilon^4] = 3$ and $\mathbb{E}[\varepsilon^6] = 15$ give
+
+            $$\operatorname{Var} g_{\text{SF}} = \frac{A^2 + 2B^2 + 15C^2 + 6AC + \sigma^2}{s^2}.$$
+
+            The variance is least at $A = -3C$. So $b^\star = -k^2 (d^2 + 3s^2)$, and then $\operatorname{Var} g_{\text{SF}} = 8k^4 d^2 + 6k^4 s^2 + \sigma^2/s^2$.
+            When $s$ shrinks, the score-function variance grows as $1/s^2$. The pathwise variance falls as $s^2$.
+
+            A model with the gain $\hat k$ moves the mean of $g_{\text{PW}}$ to $-2\hat k\,(\hat k\theta - x^\star)$. It is zero at $x^\star/\hat k$, not at $a^\star$.
+            Over $H$ steps of a model, the slope is a product of $H$ step slopes. A factor $1 + \delta$ in each step gives $(1 + \delta)^H$.
+            So a small error of each model step can grow along a long imagined rollout.
+            Sources: Williams (1992) for the score function. Mohamed et al. (2020), *JMLR* 21(132), sections 3 to 5, compare the two estimates.
+            Bohlinger and Peters (2026), arXiv 2611.20452, equation 1, take the pathwise gradient through a learned world model.
+            Tests: `test_push_gradient_matches_finite_differences`, `test_both_push_estimates_are_unbiased_and_match_their_variances`,
+            `test_push_best_baseline_is_the_grid_minimum` and `test_a_wrong_model_gain_moves_the_end_of_the_pathwise_run`.
+            """),
         }
     )
     return
@@ -1244,6 +1610,8 @@ def _(mo):
             Then reread the derivations "the baseline adds no bias" and "the best constant baseline".
             Then read Sutton and Barto, sections 13.3 and 13.4.
             The [PoRA digest](../../third_party/_digests/pora/reinforcement-learning.md), results 19 to 21, extends the same steps to longer episodes.
+            For the gradient through a model, read Stages 1 and 2 of [`integrations/xsoma/README.md`](../../integrations/xsoma/README.md).
+            There a learned world model of a cart replaces the push model, over many imagined steps.
             """),
         ]
     )

@@ -197,6 +197,188 @@ def libero_counts():
 
 
 @app.function
+def quantile_ranks(n, q, mass=0.95):
+    """Ranks (r, s) of the sorted samples x_(1) <= ... <= x_(n) that enclose the true q-quantile x_q.
+
+    The count K of samples at or below x_q is Bin(n, q) for every continuous distribution.
+    x_(r) <= x_q < x_(s) holds exactly when r <= K <= s - 1. So the central range (k_lo, k_hi) of score_range
+    gives r = k_lo and s = k_hi + 1, with the same probability. r = 0 means no lower end, s = n + 1 no upper end.
+    Returns (r, s, coverage).
+    """
+    k_lo, k_hi, cover = score_range(n, q, mass)
+    return k_lo, k_hi + 1, cover
+
+
+@app.function
+def quantile_interval(samples, q, mass=0.95):
+    """Interval [x_(r), x_(s)] for the q-quantile of the distribution behind the samples. No distribution is assumed.
+
+    The ranks come from quantile_ranks. A missing end is -inf or inf. Returns (low, high, coverage).
+    """
+    x = np.sort(np.asarray(samples, dtype=float))
+    r, s, cover = quantile_ranks(len(x), q, mass)
+    low = float(x[r - 1]) if r >= 1 else -math.inf
+    high = float(x[s - 1]) if s <= len(x) else math.inf
+    return low, high, cover
+
+
+@app.function
+def samples_for_upper_end(q, mass=0.95):
+    """Fewest samples whose largest value can bound the q-quantile from above: the smallest n with q^n <= (1 - mass) / 2.
+
+    q^n is the chance that all n samples lie below the true quantile, the perfect run of section 1.
+    """
+    tail = (1.0 - mass) / 2.0
+    n = max(1, math.ceil(math.log(tail) / math.log(q)))
+    while q**n > tail:  # the two loops repair a rounding error of the logarithms at the boundary
+        n += 1
+    while n > 1 and q ** (n - 1) <= tail:
+        n -= 1
+    return n
+
+
+@app.function
+def layout_example():
+    """The two-level example of section 1: m trials (objects) on each layout, correlation rho of two trials on one layout."""
+    return {"m": 5, "rho": 0.25}
+
+
+@app.function
+def design_effect(m, rho):
+    """Variance factor 1 + (m - 1) rho of the rate when the trials come in groups of m that share one layout (Kish 1965)."""
+    return 1.0 + (m - 1.0) * rho
+
+
+@app.function
+def layout_standard_errors(p, n, m, rho):
+    """Standard errors of k/n for n trials on n/m layouts, m trials on each layout, by the law of total variance.
+
+    Layout i has its own success probability p_i with the mean p and the variance rho p (1 - p).
+    "within": sqrt(E[Var(k/n | layouts)]) = sqrt(p (1 - p) (1 - rho) / n), the spread of re-runs on fixed layouts.
+    "total": sqrt(p (1 - p) (1 + (m - 1) rho) / n), the spread when each run draws new layouts.
+    "independent": sqrt(p (1 - p) / n). "worth": n / (1 + (m - 1) rho), independent trials with the same spread.
+    """
+    v = p * (1.0 - p) / n
+    return {"independent": math.sqrt(v), "within": math.sqrt(v * (1.0 - rho)),
+            "total": math.sqrt(v * design_effect(m, rho)), "worth": n / design_effect(m, rho)}
+
+
+@app.function
+def layout_rates(p, rho, layouts, seed):
+    """Seeded success probabilities of `layouts` layouts: Beta(a, b) with the mean p and a + b = 1/rho - 1.
+
+    Two trials on one layout then correlate by rho. rho = 0 gives the same p on every layout.
+    """
+    if rho <= 0.0:
+        return np.full(layouts, float(p))
+    total = 1.0 / rho - 1.0
+    return np.random.default_rng(seed).beta(p * total, (1.0 - p) * total, size=layouts)
+
+
+@app.function
+def instance_rate(p, m, rho):
+    """P(all m trials of one layout succeed) = E[p_i^m] for the Beta layout rates of layout_rates.
+
+    E[p_i^m] = prod over j < m of (a + j) / (a + b + j), with a = p (1/rho - 1) and b = (1 - p)(1/rho - 1).
+    rho = 0 gives p^m: independent objects.
+    """
+    if rho <= 0.0:
+        return p**m
+    a, total = p * (1.0 / rho - 1.0), 1.0 / rho - 1.0
+    return math.prod((a + j) / (total + j) for j in range(m))
+
+
+@app.function
+def layout_demo(p=0.9, layouts=30, runs=2000, seed=4):
+    """The two-level example of the derivation: the spread of the rate k/n over seeded runs, measured two ways.
+
+    "frozen": one draw of the layouts, then `runs` re-runs on these layouts. "fresh": new layouts in each run.
+    Also the formulas of layout_standard_errors and the instance rates. n = layouts * m trials in each run.
+    """
+    ex = layout_example()
+    m, rho = ex["m"], ex["rho"]
+    n = layouts * m
+    rng = np.random.default_rng(seed)
+    frozen = layout_rates(p, rho, layouts, seed + 1)
+    k_frozen = rng.binomial(m, np.broadcast_to(frozen, (runs, layouts))).sum(axis=1)
+    fresh = layout_rates(p, rho, layouts * runs, seed + 2).reshape(runs, layouts)
+    k_fresh = rng.binomial(m, fresh).sum(axis=1)
+    return {"p": p, "m": m, "rho": rho, "layouts": layouts, "n": n, "runs": runs,
+            "frozen": float(np.std(k_frozen / n)), "fresh": float(np.std(k_fresh / n)),
+            "frozen_mean": float(np.mean(k_frozen / n)), **layout_standard_errors(p, n, m, rho),
+            "instance": instance_rate(p, m, rho), "instance_independent": p**m}
+
+
+@app.function
+def normal_quantile(u):
+    """Phi^-1(u) for 0 < u < 1: the threshold z_for(|2u - 1|) with the sign of u - 1/2."""
+    return math.copysign(z_for(abs(2.0 * u - 1.0)), u - 0.5)
+
+
+@app.function
+def episode_outcomes(p_a, p_b, rho, n, runs, seed, same=True):
+    """Seeded outcomes of two policies in `runs` benchmarks of n episodes. Two bool arrays (runs, n), True = success.
+
+    Episode i has an ease e_i ~ N(0, 1). Policy X succeeds when sqrt(rho) e_i + sqrt(1 - rho) w_iX < Phi^-1(p_X),
+    with its own noise w_iX ~ N(0, 1). So X succeeds with the probability p_X, and rho is the share of the
+    hidden variance that the episode decides. same=False gives policy B its own episodes.
+    """
+    rng = np.random.default_rng(seed)
+    ease_a = rng.standard_normal((runs, n))
+    ease_b = ease_a if same else rng.standard_normal((runs, n))
+    own = rng.standard_normal((2, runs, n))
+    a = math.sqrt(rho) * ease_a + math.sqrt(1.0 - rho) * own[0] < normal_quantile(p_a)
+    b = math.sqrt(rho) * ease_b + math.sqrt(1.0 - rho) * own[1] < normal_quantile(p_b)
+    return a, b
+
+
+@app.function
+def paired_score(a, b):
+    """McNemar's statistic in score form for two policies on the same episodes (last axis): (w_A - w_B) / sqrt(w_A + w_B).
+
+    w_A counts the episodes that only A solves. This is the score of section 2 for w_A wins in w_A + w_B
+    disagreements at the candidate rate 1/2. It is 0 when the policies never disagree.
+    """
+    a, b = np.asarray(a, dtype=bool), np.asarray(b, dtype=bool)
+    w_a, w_b = np.sum(a & ~b, axis=-1), np.sum(~a & b, axis=-1)
+    return np.where(w_a + w_b > 0, (w_a - w_b) / np.sqrt(np.maximum(w_a + w_b, 1)), 0.0)
+
+
+@app.function
+def unpaired_score(a, b):
+    """Score of the two-proportion test for two independent runs of n trials each (last axis).
+
+    (p_A - p_B) / sqrt(p (1 - p) 2 / n), with the pooled rate p. 0 when p is 0 or 1.
+    """
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    n = a.shape[-1]
+    p_a, p_b = a.mean(axis=-1), b.mean(axis=-1)
+    pooled = 0.5 * (p_a + p_b)
+    se = np.sqrt(pooled * (1.0 - pooled) * 2.0 / n)
+    return np.where(se > 0, (p_a - p_b) / np.where(se > 0, se, 1.0), 0.0)
+
+
+@app.function
+def comparison_example():
+    """The comparison of section 2: two true rates, episodes in one benchmark, the share rho that the episode decides."""
+    return {"p_a": 0.80, "p_b": 0.70, "n": 100, "rho": 0.8, "runs": 2000, "seed": 9}
+
+
+@app.function
+def comparison_power(p_a, p_b, rho, n, runs, seed, z):
+    """Share of seeded benchmarks in which each design finds the gap: |score| > z.
+
+    "paired": both policies on the same episodes, paired_score. "unpaired": separate episodes, unpaired_score.
+    "disagree": the mean number of episodes that exactly one policy solves.
+    """
+    a, b = episode_outcomes(p_a, p_b, rho, n, runs, seed, same=True)
+    a2, b2 = episode_outcomes(p_a, p_b, rho, n, runs, seed + 1, same=False)
+    return {"paired": float(np.mean(np.abs(paired_score(a, b)) > z)),
+            "unpaired": float(np.mean(np.abs(unpaired_score(a2, b2)) > z)),
+            "disagree": float(np.mean(np.sum(a != b, axis=-1)))}
+
+
+@app.function
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     z = z_for(0.95)
@@ -218,6 +400,16 @@ def recall_cards():
          "By four: the standard error √(p(1 − p)/n) falls like 1/√n. "
          "For large n and 0 < p̂ < 1 the Wilson width does the same. "
          "At p̂ = 0 or 1 the width is z²/(n + z²). It falls like 1/n, so twice the trials nearly halve it."),
+        ("How do n latency samples give a 95 % interval for the p99 latency?",
+         "The count of samples below the true p99 is Bin(n, 0.99). Its central range k_lo to k_hi gives two ranks: "
+         "the p99 lies between the k_lo-th and the (k_hi + 1)-th fastest sample. "
+         f"Below {samples_for_upper_end(0.99)} samples, no sample bounds the p99 from above."),
+        ("Each layout of a benchmark carries m objects, and two objects on one layout correlate by ρ. What happens to the error bar?",
+         "The variance of the rate grows by the design effect 1 + (m − 1)ρ. So n object trials count as only "
+         "n / (1 + (m − 1)ρ) independent trials. Re-runs on the same frozen layouts show only the part (1 − ρ)."),
+        ("Two policies run on the same seeded episodes. Which episodes decide the comparison, and how?",
+         "Only the episodes that exactly one policy solves. If the policies are equal, A wins each of them with the "
+         "probability 1/2. They differ when the Wilson interval of A's wins excludes 1/2: McNemar's test."),
     ]
 
 
@@ -413,6 +605,96 @@ def test_libero_intervals_match_the_report():
     assert set(libero_counts().values()) <= set(report)
 
 
+@app.function
+def test_quantile_interval_covers_a_lognormal_p99():
+    # Seeded lognormal latencies with a known p99: exp(mu + sigma Phi^-1(0.99)). For 10,000 runs of n samples, the
+    # share of intervals that contain it must match the coverage of quantile_ranks. The standard error of a share
+    # near 0.96 is below 0.002, and the tolerance 0.01 is 5 of them: a correct interval fails with a probability
+    # below 1e-6 for each n. With fewer samples than samples_for_upper_end, the upper end must be missing.
+    mu, sigma, q = math.log(0.2), 0.25, 0.99
+    true_p99 = math.exp(mu + sigma * normal_quantile(q))
+    rng = np.random.default_rng(31)
+    for n in (400, 1000):
+        x = np.sort(rng.lognormal(mu, sigma, size=(10_000, n)), axis=1)
+        r, s, cover = quantile_ranks(n, q)
+        hit = (x[:, r - 1] <= true_p99) & (true_p99 < x[:, s - 1])
+        assert abs(hit.mean() - cover) < 0.01 and cover >= 0.95
+        low, high, _ = quantile_interval(x[0], q)
+        assert low == x[0, r - 1] and high == x[0, s - 1]
+    assert quantile_interval(rng.lognormal(mu, sigma, 300), q)[1] == math.inf
+
+
+@app.function
+def test_samples_for_upper_end_by_brute_force():
+    # Brute force with quantile_ranks: n samples have an upper end, n - 1 samples have none. No randomness.
+    for q in (0.9, 0.95, 0.99, 0.999):
+        for mass in (0.9, 0.95):
+            n = samples_for_upper_end(q, mass)
+            assert quantile_ranks(n, q, mass)[1] <= n
+            assert quantile_ranks(n - 1, q, mass)[1] == n
+    assert abs(normal_quantile(0.975) - 1.959964) < 1e-6 and abs(normal_quantile(0.1) + 1.281552) < 1e-6
+
+
+@app.function
+def test_layout_spread_matches_the_law_of_total_variance():
+    # Two-level Monte Carlo: Beta layout rates, then Bin(m, p_i) on each layout. 40,000 seeded runs give the spread
+    # of k/n with a relative standard error below 0.5 %. The tolerance 3 % is more than 6 of them: a correct formula
+    # fails with a probability below 1e-8. The "within" part is the mean of the exact conditional variance
+    # sum_i m p_i (1 - p_i) / n^2 over 4,000 frozen draws, with a relative standard error near 1 %; tolerance 6 %.
+    for p, m, rho, layouts in [(0.9, 5, 0.25, 30), (0.6, 8, 0.1, 20), (0.95, 2, 0.5, 30)]:
+        n = m * layouts
+        se = layout_standard_errors(p, n, m, rho)
+        rates = layout_rates(p, rho, 40_000 * layouts, seed=7).reshape(40_000, layouts)
+        k = np.random.default_rng(8).binomial(m, rates).sum(axis=1)
+        assert abs(np.std(k / n) / se["total"] - 1.0) < 0.03
+        assert abs(rates.mean() - p) < 0.005 and abs(rates.var() / (rho * p * (1.0 - p)) - 1.0) < 0.03
+        within = np.mean(np.sum(m * rates[:4000] * (1.0 - rates[:4000]), axis=1) / n**2)
+        assert abs(math.sqrt(within) / se["within"] - 1.0) < 0.06
+    # Exact ends: rho = 0 is the binomial law, rho = 1 makes each layout all or nothing (design effect m).
+    assert design_effect(5, 0.0) == 1.0 and design_effect(5, 1.0) == 5.0
+    assert layout_standard_errors(0.9, 150, 5, 0.0)["total"] == standard_error(0.9, 150)
+
+
+@app.function
+def test_instance_rate_matches_monte_carlo():
+    # E[p_i^m] for Beta layout rates against 400,000 seeded layouts (standard error below 0.001, tolerance 0.005).
+    for p, m, rho in [(0.9, 5, 0.25), (0.9, 8, 0.1), (0.7, 3, 0.5)]:
+        rates = layout_rates(p, rho, 400_000, seed=12)
+        assert abs(np.mean(rates**m) - instance_rate(p, m, rho)) < 0.005
+        assert instance_rate(p, m, rho) >= p**m  # Jensen: shared difficulty puts the failures on fewer layouts
+    assert instance_rate(0.9, 8, 0.0) == 0.9**8
+
+
+@app.function
+def test_paired_score_is_the_wilson_test_at_one_half():
+    # Brute force over all win counts: |paired score| > z exactly when 1/2 lies outside the Wilson interval of
+    # w_A wins in w_A + w_B disagreements. Both sides are the same score test. No randomness.
+    z = z_for(0.95)
+    for d in range(1, 61):
+        for w_a in range(d + 1):
+            a = np.array([True] * w_a + [False] * (d - w_a) + [True, False])  # two concordant episodes
+            b = np.array([False] * w_a + [True] * (d - w_a) + [True, False])
+            low, high = wilson_interval(w_a, d, z)
+            assert (abs(float(paired_score(a, b))) > z) == (not low <= 0.5 <= high)
+    # Var(a_i - b_i) = Var(a_i) + Var(b_i) - 2 Cov(a_i, b_i): the identity behind the gain of pairing.
+    a, b = (np.random.default_rng(1).random((2, 500)) < 0.7).astype(float)
+    assert abs(np.var(a - b) - (np.var(a) + np.var(b) - 2.0 * np.mean((a - a.mean()) * (b - b.mean())))) < 1e-12
+
+
+@app.function
+def test_episode_outcomes_have_the_stated_rates():
+    # 200,000 seeded episodes: each rate within 5 standard errors (false failure below 1e-6 per check).
+    # The share of disagreements has closed forms at the two ends: p_A (1 - p_B) + p_B (1 - p_A) for independent
+    # outcomes (rho = 0 or separate episodes), and |p_A - p_B| when the episode decides everything (rho -> 1).
+    p_a, p_b, n = 0.8, 0.7, 200_000
+    tol = 5.0 * math.sqrt(0.25 / n)
+    for rho, same, disagree in [(0.0, True, p_a * (1 - p_b) + p_b * (1 - p_a)),
+                                (0.8, False, p_a * (1 - p_b) + p_b * (1 - p_a)), (0.999999, True, p_a - p_b)]:
+        a, b = episode_outcomes(p_a, p_b, rho, n, 1, seed=3, same=same)
+        assert abs(a.mean() - p_a) < tol and abs(b.mean() - p_b) < tol
+        assert abs(np.mean(a != b) - disagree) < tol + 0.002
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -453,6 +735,9 @@ def _(mo):
     | Lesson A: error bars for the trial counts of VLA papers | [`vla/tools/iclr26_benchmark_ci.py`](../../vla/tools/iclr26_benchmark_ci.py) |
     | pi0.5 on LIBERO: every success rate with its error bar | [`vla/libero_eval/README.md`](../../vla/libero_eval/README.md) |
     | LIBERO report: `rate_row` gives each task its Wilson interval | [`vla/tools/libero_eval_report.py`](../../vla/tools/libero_eval_report.py) |
+    | VABAR lesson, Stages 2 and 4: layouts drawn first, the object or the instance as one trial | [`integrations/vabar/README.md`](../../integrations/vabar/README.md) |
+    | RL and VLA policies behind one evaluator. `evaluate_policy_across_regimes` gives each policy the same seeded episodes. | [`integrations/robodojo/README.md`](../../integrations/robodojo/README.md), [`benchmarks/unified_policy_benchmark.py`](../../benchmarks/unified_policy_benchmark.py) |
+    | Policy server: p50, p95 and p99 latency from measured requests | [`integrations/serving_reliability/README.md`](../../integrations/serving_reliability/README.md) |
 
     The counts in this notebook come from that LIBERO run. All {_n_all:,} trials together give {_k_all:,} successes.
     Their 95 % Wilson interval goes from {100 * _low:.1f} % to {100 * _high:.1f} %.
@@ -474,6 +759,19 @@ def _(mo):
     The count $k$ of successes then follows the binomial distribution $P(k \mid n, p) = \binom{n}{k}\, p^k (1-p)^{n-k}$.
     The observed rate $\hat p = k/n$ scatters around $p$. Its standard deviation is the standard error $\operatorname{SE}(\hat p) = \sqrt{p(1-p)/n}$.
     Source: Wasserman (2004), *All of Statistics*, chapters 2 and 3.
+
+    The same law counts more than successes. Take $n$ latency samples of a policy server and the level $q = 0.99$.
+    Each sample lies below the true 99th percentile, the p99, with the probability $q$.
+    So the count of samples below the p99 is $\operatorname{Bin}(n, q)$.
+    Its central range $k_{lo}$ to $k_{hi}$ gives two ranks in the sorted samples.
+    The p99 lies between the $k_{lo}$-th and the $(k_{hi}+1)$-th fastest sample.
+    The shape of the latency distribution does not enter (Conover 1999, *Practical Nonparametric Statistics*, chapter 3).
+
+    The law needs independent trials. A benchmark often draws a layout first and then runs $m$ trials on it, one for each object.
+    Trials on one layout share its difficulty, so they tend to fail together.
+    Let $\rho$ be the correlation of two trials on one layout.
+    Then the variance of $\hat p$ grows by the design effect $1 + (m - 1)\rho$ (Kish 1965, *Survey Sampling*).
+    So $n$ trials carry the information of only $n / (1 + (m-1)\rho)$ independent trials.
 
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -566,6 +864,20 @@ def _(mo, spread):
                          f"{spread['n']} of {spread['n']} in {100 * spread['perfect']:.1f} % of its runs.")
     else:
         _perfect_text = f"At this $p$ and $n$, fewer than 1 run in {1 / _rare:,.0f} is perfect."
+    # Read p as a quantile level q: the ranks of the sorted samples that enclose the true q-quantile.
+    _r, _s, _cover = quantile_ranks(spread["n"], spread["p"])
+    _q = f"The true {spread['p']:.2f}-quantile"
+    if _r >= 1 and _s <= spread["n"]:
+        _ranks = f"{_q} lies between sample {_r} and sample {_s}, with {100 * _cover:.1f} %."
+    elif _r >= 1:
+        _ranks = (f"{_q} lies above sample {_r}, with {100 * _cover:.1f} %. No sample bounds it from above: "
+                  f"that needs at least {samples_for_upper_end(spread['p'])} samples.")
+    elif _s <= spread["n"]:
+        _ranks = f"{_q} lies below sample {_s}, with {100 * _cover:.1f} %. No sample bounds it from below."
+    else:
+        _ranks = f"No sample bounds the true {spread['p']:.2f}-quantile from either side."
+    _layout = layout_example()
+    _se = layout_standard_errors(spread["p"], spread["n"], _layout["m"], _layout["rho"])
     mo.md(rf"""
     **Analogy.** Toss the same bent coin many times, then do it again. The two head counts differ, but the coin did not change.
     The policy is the coin, and one benchmark run is one series of tosses.
@@ -575,11 +887,19 @@ def _(mo, spread):
     1. Quadruple $n$ from 50 to 200. By what factor do the dark bars narrow?
     2. Drag $p$ from 0.95 towards 0.50. Does the spread grow or shrink?
     3. Set $p = 0.95$ and $n = 50$. How often does a run score 50 of 50?
+    4. Set $p = 0.99$ and $n = 300$. Read each trial as one latency sample below the true p99. Does any sample bound the p99 from above?
 
     **Observe.** Now $\operatorname{{SE}}(\hat p) = {spread["se"]:.4f}$. With $4n$ trials it is ${spread["se4"]:.4f}$, half as large.
     A perfect run, {spread["n"]} of {spread["n"]}, has the probability $p^n = {spread["perfect"]:.3f}$.
     {_perfect_text}
     The spread peaks at $p = 0.5$, where $p(1-p)$ has its maximum.
+
+    Read $p$ as a quantile level, and sort {spread["n"]} samples from the fastest to the slowest. {_ranks}
+    A perfect run means that all samples lie below the quantile. Then even the slowest sample is too fast.
+
+    Now put the {spread["n"]} trials on {spread["n"] // _layout["m"]} layouts of $m = {_layout["m"]}$, with $\rho = {_layout["rho"]}$.
+    The standard error grows from ${_se["independent"]:.4f}$ to ${_se["total"]:.4f}$.
+    That is the spread of only {_se["worth"]:.0f} independent trials.
     """)
     return
 
@@ -587,6 +907,10 @@ def _(mo, spread):
 @app.cell(hide_code=True)
 def _(mo):
     _z = z_for(0.95)
+    _ex = comparison_example()
+    pair = {**_ex, "z": _z,
+            "shared": comparison_power(_ex["p_a"], _ex["p_b"], _ex["rho"], _ex["n"], _ex["runs"], _ex["seed"], _z),
+            "alone": comparison_power(_ex["p_a"], _ex["p_b"], 0.0, _ex["n"], _ex["runs"], _ex["seed"], _z)}
     mo.md(rf"""
     ## 2. From one score back to the rate: the Wilson interval
 
@@ -600,8 +924,19 @@ def _(mo):
     Square both sides, and a quadratic inequality in $p$ appears. Its two roots are the interval ends $p_\pm$.
     The Wald interval $\hat p \pm z\sqrt{{\hat p(1-\hat p)/n}}$ puts $\hat p$ into the standard error instead.
     Brown, Cai and DasGupta (2001) compare the two methods.
+
+    The same test compares two policies A and B. Run both on the same seeded episodes.
+    Keep only the episodes that exactly one policy solves. If A and B are equally good, A wins each of them with the probability 1/2.
+    So the two policies differ when the Wilson interval of A's wins excludes 1/2. This is McNemar's test (McNemar 1947).
+    An easy episode helps both policies, so the luck of the draw cancels.
+
+    Take a seeded model in which both policies feel the difficulty of each episode.
+    A solves {100 * pair["p_a"]:.0f} % of all episodes, B {100 * pair["p_b"]:.0f} %, and one benchmark has {pair["n"]} episodes.
+    Over {pair["runs"]:,} benchmarks, the paired test finds the gap in {100 * pair["shared"]["paired"]:.0f} % of them.
+    Runs on separate episodes find it in {100 * pair["shared"]["unpaired"]:.0f} %.
+    Without shared difficulty, the two designs find it about equally often: {100 * pair["alone"]["paired"]:.0f} % and {100 * pair["alone"]["unpaired"]:.0f} %.
     """)
-    return
+    return (pair,)
 
 
 @app.cell(hide_code=True)
@@ -925,7 +1260,12 @@ def _(mo, promise):
 
 
 @app.cell(hide_code=True)
-def _(mo):
+def _(mo, pair):
+    _demo = layout_demo()
+    _q = 0.99
+    _need = samples_for_upper_end(_q)
+    _n_small, _n_large = 1000, 25_000  # two sizes of a load test
+    _small, _large = quantile_ranks(_n_small, _q), quantile_ranks(_n_large, _q)
     mo.accordion(
         {
             "Derivation: the standard error of the observed rate": mo.md(r"""
@@ -941,6 +1281,46 @@ def _(mo):
 
             The square root $\operatorname{SE}(\hat p) = \sqrt{p(1-p)/n}$ is the standard error.
             The test `test_standard_error_matches_the_binomial_moments` sums the exact distribution and gets the same value.
+            """),
+            "Derivation: an interval for the p99 latency": mo.md(rf"""
+            Let $x_q$ be the true $q$-quantile of a continuous latency distribution.
+            Each sample lies at or below $x_q$ with the probability $q$, independently of the other samples.
+            So the count $K$ of such samples is $\operatorname{{Bin}}(n, q)$.
+            Sort the samples: $x_{{(1)}} \le \dots \le x_{{(n)}}$.
+            The sample $x_{{(r)}}$ lies at or below $x_q$ exactly when at least $r$ samples do, so when $K \ge r$.
+            In the same way, $x_q < x_{{(s)}}$ exactly when $K \le s - 1$. So
+
+            $$P\big(x_{{(r)}} \le x_q < x_{{(s)}}\big) = P(r \le K \le s - 1).$$
+
+            The central range of section 1 gives $r = k_{{lo}}$ and $s = k_{{hi}} + 1$.
+            An upper end needs $k_{{hi}} \le n - 1$. So the perfect run must be rare: $q^n \le {(1 - 0.95) / 2:.3f}$ for 95 %.
+            For $q = {_q}$ this needs {_need} samples.
+            With {_n_small:,} samples the ranks are {_small[0]} and {_small[1]}. With {_n_large:,} samples they are {_large[0]:,} and {_large[1]:,}.
+            The test `test_quantile_interval_covers_a_lognormal_p99` draws seeded lognormal latencies and counts the hits.
+            The test `test_samples_for_upper_end_by_brute_force` checks the smallest $n$.
+            """),
+            "Derivation: trials that share a layout": mo.md(rf"""
+            Let layout $i$ have its own success probability $p_i$, with the mean $p$ and the variance $\rho\,p(1-p)$.
+            Two trials on one layout then correlate by $\rho$. The law of total variance splits the variance of $\hat p$ in two parts:
+
+            $$\operatorname{{Var}}(\hat p) = \underbrace{{E\big[\operatorname{{Var}}(\hat p \mid \text{{layouts}})\big]}}_{{p(1-p)(1-\rho)/n}}
+            + \underbrace{{\operatorname{{Var}}\big(E[\hat p \mid \text{{layouts}}]\big)}}_{{\rho\, p(1-p)\, m/n}}
+            = \frac{{p(1-p)}}{{n}}\big(1 + (m-1)\rho\big).$$
+
+            The first part is the luck of the trials on fixed layouts. The second part is the luck of the layout draw.
+            A benchmark that freezes its layouts and runs again measures only the first part.
+            Source of the law: Wasserman (2004), *All of Statistics*, chapter 3.
+
+            A seeded example has {_demo["layouts"]} layouts of $m = {_demo["m"]}$ objects, $p = {_demo["p"]}$ and $\rho = {_demo["rho"]}$.
+            So one run has $n = {_demo["n"]}$ trials.
+            Re-runs on one frozen draw of the layouts scatter by ${_demo["frozen"]:.4f}$ around ${_demo["frozen_mean"]:.3f}$.
+            Runs with new layouts scatter by ${_demo["fresh"]:.4f}$, and the formula gives ${_demo["total"]:.4f}$.
+            The frozen draw misses the true rate $p = {_demo["p"]}$ by ${abs(_demo["frozen_mean"] - _demo["p"]):.3f}$, and no re-run shows this.
+
+            A second unit counts a layout as solved only when all $m$ objects succeed.
+            For independent objects this happens with $p^m = {_demo["instance_independent"]:.3f}$, the perfect run of section 1.
+            With $\rho = {_demo["rho"]}$ it happens with $E[p_i^m] = {_demo["instance"]:.3f}$. Shared difficulty puts the failures on fewer layouts.
+            The tests `test_layout_spread_matches_the_law_of_total_variance` and `test_instance_rate_matches_monte_carlo` check these numbers.
             """),
             "Derivation: the Wilson interval from a quadratic": mo.md(r"""
             Start from the score test of section 2, squared: $(\hat p - p)^2 \le z^2\,p(1-p)/n$. Expand it and collect the powers of $p$:
@@ -961,6 +1341,25 @@ def _(mo):
             For $k = n$ the lower root is $n/(n + z^2)$.
             The test `test_wilson_matches_a_brute_force_inversion` keeps every $p$ of a fine grid that passes the score test.
             The test `test_wilson_matches_newcombe_1998` compares four intervals with the values that Newcombe (1998) publishes.
+            """),
+            "Derivation: two policies on the same episodes": mo.md(rf"""
+            Let $a_i, b_i \in \{{0, 1\}}$ be the outcomes of A and B in episode $i$, and $d_i = a_i - b_i$.
+            The difference of the two rates is the mean of the $d_i$. One $d_i$ has the variance
+
+            $$\operatorname{{Var}}(d_i) = \operatorname{{Var}}(a_i) + \operatorname{{Var}}(b_i) - 2\operatorname{{Cov}}(a_i, b_i).$$
+
+            On separate episodes the covariance is 0. On the same episodes an easy episode raises both outcomes.
+            So the covariance is positive, and the variance of the difference falls.
+
+            Only the episodes with $d_i \neq 0$ tell the policies apart. Let A win $w_A$ of them and B win $w_B$.
+            Given $w_A + w_B$, the count $w_A$ is $\operatorname{{Bin}}(w_A + w_B, \pi)$. Equal policies have $\pi = 1/2$.
+            The score test of section 2 at $\pi = 1/2$ gives $(w_A - w_B)/\sqrt{{w_A + w_B}}$, the statistic of McNemar (1947).
+            The Wilson interval of $w_A$ excludes 1/2 exactly when this score exceeds $z$ in size.
+
+            In the example of section 2 the policies disagree in {pair["shared"]["disagree"]:.1f} of {pair["n"]} episodes on average.
+            Without shared difficulty they disagree in {pair["alone"]["disagree"]:.1f}.
+            The expected difference stays the same, so A's share of the disagreements lies further from 1/2.
+            The tests `test_paired_score_is_the_wilson_test_at_one_half` and `test_episode_outcomes_have_the_stated_rates` check these steps.
             """),
             "Derivation: exact coverage": mo.md(r"""
             A run ends with the count $k$ with the probability $P(k \mid n, p)$. Its interval then contains $p$, or it does not.

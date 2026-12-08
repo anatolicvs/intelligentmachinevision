@@ -92,6 +92,39 @@ def path_value(step, gamma, moves):
 
 
 @app.function
+def skill_example():
+    """A generic skill for the text of section 2: control step (s), discount of one control step, skill length (s)."""
+    return {"dt": 0.02, "gamma": 0.99, "seconds": 3.0}
+
+
+@app.function
+def option_value(rewards, gamma, v_next):
+    """Value of a skill (an option) that pays `rewards` at its k control steps, then hands over to a state worth v_next.
+
+    Q(s, o) = sum_{t<k} gamma^t r_t + gamma^k V(s'): the Bellman equation of a semi-Markov decision process.
+    """
+    r = np.asarray(rewards, dtype=float)
+    return float(np.sum(discount_weights(gamma, r.size) * r) + gamma ** r.size * v_next)
+
+
+@app.function
+def mean_discount(gamma, durations, probs):
+    """E[gamma^K] for a skill whose length K takes the values `durations` with the chances `probs`."""
+    k, p = np.asarray(durations, dtype=float), np.asarray(probs, dtype=float)
+    return float(np.sum(p * gamma**k))
+
+
+@app.function
+def retry_discount(gamma, k, p):
+    """E[gamma^(k N)] for a skill of k steps that succeeds with the chance p and repeats until it succeeds.
+
+    N is geometric: P(N = j) = (1 - p)^(j - 1) p. The geometric series gives p gamma^k / (1 - (1 - p) gamma^k).
+    """
+    g = gamma**k
+    return p * g / (1.0 - (1.0 - p) * g)
+
+
+@app.function
 def cliff_world(slip, step=-1.0, cliff=-100.0, n_rows=4, n_cols=12):
     """Cliff Walking of Sutton and Barto (2018), example 6.6, changed as in grid_world.py, in the R(s) form.
 
@@ -344,6 +377,9 @@ def recall_cards():
         ("Why does a slip chance push the planned path away from the cliff?",
          "Each step next to the cliff risks a fall worth R_cliff. The max of the Bellman equation "
          "trades a longer path for less risk."),
+        ("An agent calls a skill that runs k control steps. How does the Bellman equation discount the value after it?",
+         "With gamma^k: Q(s, o) = E[sum_{t<k} gamma^t r_t + gamma^k V(s')], an option in a semi-Markov decision process. "
+         "For a random length K use E[gamma^K]. It is larger than gamma^E[K], because gamma^k is convex in k."),
         ("ex1_mdp.py puts the reward on the move. Does its policy differ from the R(s) form?",
          "Not for γ > 0. Q(s,a) of the R(s) form equals R(s) + γ Q_ex(s,a): the same order of moves, the same policy. "
          "At γ = 0 the R(s) form ties all moves, but Q_ex still avoids the cliff."),
@@ -470,6 +506,36 @@ def test_random_stop_gives_the_discounted_return():
     totals = np.concatenate([[0.0], np.cumsum(rewards)])[lives]  # undiscounted sums over t < life
     discounted = float(np.sum(discount_weights(gamma, 2000) * rewards))
     assert abs(totals.mean() - discounted) < 6.0 * totals.std() / math.sqrt(len(totals))
+
+
+@app.function
+def test_option_value_equals_k_primitive_backups():
+    # Back up a chain of k steps one control step at a time, v <- r_t + gamma v, from the state after the skill.
+    # The result must equal the option form sum_t gamma^t r_t + gamma^k V(s') up to rounding. Seeded rewards.
+    rng = np.random.default_rng(3)
+    for gamma in (0.5, 0.9, 0.99):
+        for k in (1, 2, 7, 150):
+            rewards, v_next = rng.normal(size=k), float(rng.normal() * 10.0)
+            v = v_next
+            for r in rewards[::-1]:
+                v = r + gamma * v
+            assert abs(v - option_value(rewards, gamma, v_next)) < 1e-9 * max(1.0, abs(v))
+
+
+@app.function
+def test_mean_discount_of_a_random_length_beats_the_discount_of_the_mean():
+    # Jensen: gamma^k is convex in k, so E[gamma^K] >= gamma^E[K], with equality only for a sure length.
+    # The retry form must match the series sum over 2,000 tries (the tail is below 1e-12 for these cases).
+    for gamma in (0.5, 0.9, 0.99):
+        for n in (1, 5, 40):
+            assert mean_discount(gamma, [n, 3 * n], [0.5, 0.5]) > gamma ** (2 * n)
+            assert abs(mean_discount(gamma, [n], [1.0]) - gamma**n) < 1e-15
+            for p in (0.3, 0.8, 1.0):
+                j = np.arange(1, 2001, dtype=float)
+                series = float(np.sum((1.0 - p) ** (j - 1) * p * gamma ** (n * j)))
+                assert abs(series - retry_discount(gamma, n, p)) < 1e-12
+                mean_tries = 1.0 / p
+                assert retry_discount(gamma, n, p) >= gamma ** (n * mean_tries) - 1e-15
 
 
 @app.function
@@ -638,6 +704,8 @@ def _(mo):
     | Exercise 1: value iteration and policy iteration | [`reinforcement_learning/exercises/ex1_mdp.py`](../../reinforcement_learning/exercises/ex1_mdp.py) |
     | Cliff Walking with slip: the model `P[s][a]` | [`reinforcement_learning/envs/grid_world.py`](../../reinforcement_learning/envs/grid_world.py) |
     | Value iteration on Cliff Walking, with plots. It runs after you complete exercise 1. | [`reinforcement_learning/scripts/run_value_iteration.py`](../../reinforcement_learning/scripts/run_value_iteration.py) |
+    | Robot skills that an agent calls as tools; each result reports its duration: Stages 1 and 4 | [`integrations/dimos/README.md`](../../integrations/dimos/README.md) |
+    | A job that runs in control steps until its arrival time, and an agent loop of rule repairs | [`integrations/rua/README.md`](../../integrations/rua/README.md) |
 
     Notation: $s$ is a cell and $a$ is a move. $R(s)$ is the reward in $s$.
     $P(s' \mid s, a)$ is the chance that move $a$ lands in $s'$. $\gamma$ is the discount, with $0 \le \gamma < 1$.
@@ -941,6 +1009,32 @@ def _(discount, mo):
 
 
 @app.cell(hide_code=True)
+def _(discount, mo):
+    _g, _n = discount.values["gamma"], int(round(discount.values["n"]))
+    _x = skill_example()
+    _steps = round(_x["seconds"] / _x["dt"])
+    _even = mean_discount(_g, [_n, 3 * _n], [0.5, 0.5])
+    mo.md(rf"""
+    The horizon counts decisions, not seconds.
+    A motor loop with a step of {_x["dt"]} s and $\gamma = {_x["gamma"]}$ looks about {horizon(_x["gamma"]) * _x["dt"]:.0f} s ahead.
+    A robot agent often decides less often. It calls a skill, such as a pick, and the skill runs for $k$ control steps.
+    Sutton, Precup and Singh (1999) call such a skill an option. The time between two decisions then varies.
+    The Bellman equation of this semi-Markov process discounts the value after the skill by $\gamma^k$:
+
+    $$Q(s, o) = \mathbb{{E}}\Big[\sum_{{t=0}}^{{k-1}} \gamma^t r_t + \gamma^k\, V(s')\Big].$$
+
+    A skill of {_x["seconds"]:.0f} s is {_steps} control steps. At $\gamma = {_x["gamma"]}$ the next decision keeps the weight {_x["gamma"] ** _steps:.3f}.
+
+    **Do.** Read $n$ as the length of one skill in control steps. Predict $\gamma^n$ for $n$ = the horizon, then drag to check.
+
+    **Observe.** At $\gamma = {_g:.2f}$, a skill of $n = {_n}$ steps hands the next decision the weight $\gamma^n = {_g ** _n:.3f}$.
+    A skill that takes $n$ or $3n$ steps with equal chance gives $\mathbb{{E}}[\gamma^K] = {_even:.3f}$.
+    Its mean length $2n$ would give only $\gamma^{{2n}} = {_g ** (2 * _n):.3f}$. The backup needs the mean of $\gamma^K$.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. Every cell at once: the fixed point
@@ -1194,6 +1288,19 @@ def _(mo):
             `test_horizon_share_tends_to_one_minus_one_over_e`, `test_weight_at_the_horizon_stays_below_one_over_e`
             and `test_steps_for_share_is_the_smallest_n`.
             """),
+            "Derivation: a skill of k steps, an option": mo.md(r"""
+            Let a skill $o$ run $k$ control steps from $s$ and stop in $s'$. Write the return from $s$ and split it after step $k$:
+            $G = \sum_{t=0}^{k-1}\gamma^t r_t + \gamma^k \sum_{t \ge 0}\gamma^t r_{k+t}$.
+            The second sum is the return from $s'$, so its mean is $V(s')$ by the Markov property.
+            This gives $Q(s, o) = \mathbb{E}\big[\sum_{t<k}\gamma^t r_t + \gamma^k V(s')\big]$.
+            The same result comes from $k$ backups of one step each, along the path of the skill.
+            When $k$ is random, $\gamma^K$ stays inside the mean. The function $k \mapsto \gamma^k$ is convex.
+            So Jensen's inequality gives $\mathbb{E}[\gamma^K] \ge \gamma^{\mathbb{E}[K]}$.
+            A skill that succeeds with the chance $p$ and repeats until it succeeds takes $kN$ steps, with a geometric $N$.
+            The geometric series gives $\mathbb{E}[\gamma^{kN}] = p\gamma^k / \big(1 - (1-p)\gamma^k\big)$.
+            Source: Sutton, Precup and Singh (1999), *Artificial Intelligence* 112, sections 2 and 3.
+            Tests: `test_option_value_equals_k_primitive_backups`, `test_mean_discount_of_a_random_length_beats_the_discount_of_the_mean`.
+            """),
             "Derivation: the discount as a random stop": mo.md(r"""
             Let the robot stop after each step with the chance $1-\gamma$. It still runs at step $t$ with the chance $\gamma^t$.
             So the expected sum of its rewards, with no discount, is $\sum_t \gamma^t r_t$: the discounted return.
@@ -1260,6 +1367,9 @@ def _(mo):
             **Gap check.** If the first part did not come, reread section 2 and the derivation of the geometric series.
             If the second part did not come, reread sections 1 and 3.
             Then read Sutton and Barto (2018), sections 3.3 and 3.6, or *AIMA* 3rd edition, sections 17.1 and 17.2.
+            For skills that run many control steps, read Stage 4 of [`integrations/dimos/README.md`](../../integrations/dimos/README.md).
+            There a scripted agent calls pick and place twice, because the first place misses.
+            Each result reports how long its skill ran. A retry makes the length of a skill random.
             """),
         ]
     )

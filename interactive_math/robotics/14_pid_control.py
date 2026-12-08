@@ -300,6 +300,94 @@ def lesson_loop():
 
 
 @app.function
+def cascade_rates(kp, kd, m=1.0):
+    """PD read as two loops, rates in 1/s. Inner speed loop: u = kd (v_c - y'), so y' follows v_c at the rate kd / m.
+
+    Outer position loop: v_c = (kp / kd) e. Then zeta = sqrt(inner / outer) / 2, which equals kd / (2 sqrt(kp m)).
+    With kd = 0 there is no inner loop: inner 0, outer infinite, zeta 0.
+    """
+    if kd <= 0.0:
+        return {"inner": 0.0, "outer": math.inf, "ratio": 0.0, "zeta": 0.0}
+    inner, outer = kd / m, kp / kd
+    return {"inner": inner, "outer": outer, "ratio": inner / outer, "zeta": 0.5 * math.sqrt(inner / outer)}
+
+
+@app.function
+def drone_attitude_cascade():
+    """The attitude cascade of the X2 drone lesson, read per axis as the two loops of cascade_rates.
+
+    Inner: the rate loop tau = J K (omega_des - omega) + omega x J omega, so omega follows omega_des at the rate K.
+    Outer: omega_des = -k e_R, about -k times a small angle error. Motor lag, delay and sampling are left out.
+    """
+    rate_gain = {"roll": 20.0, "pitch": 20.0, "yaw": 8.0}  # 1/s, RateController.kp in integrations/drone_mujoco/rl/physics.py
+    angle_gain = {"roll": 12.0, "pitch": 12.0, "yaw": 2.0}  # 1/s, PIDGains.k_att, k_att, k_yaw in integrations/drone_mujoco/rl/pid_baseline.py
+    rate_hz, angle_hz = 250.0, 50.0  # rate loop and policy (attitude loop) rates in integrations/drone_mujoco/rl/x2_gate_env.py
+    axes = {a: {"inner": rate_gain[a], "outer": angle_gain[a], "zeta": 0.5 * math.sqrt(rate_gain[a] / angle_gain[a])}
+            for a in rate_gain}
+    return {"axes": axes, "rate_hz": rate_hz, "angle_hz": angle_hz}
+
+
+@app.function
+def sampled_attitude_swing(inner, outer, inner_hz, outer_hz, angle0=0.1, t_end=3.0):
+    """Largest swing past zero, as a share of the start angle, of one axis of the drone cascade on a computer.
+
+    The axis obeys theta'' = tau. Each 1/outer_hz s the outer loop sets omega_des = -outer theta and holds it.
+    Each 1/inner_hz s the inner loop sets tau = inner (omega_des - theta') and holds it. Exact motion under a held tau.
+    """
+    steps = max(1, round(inner_hz / outer_hz))
+    dt = 1.0 / inner_hz
+    theta, omega, lowest = angle0, 0.0, angle0
+    for _ in range(int(round(t_end * outer_hz))):
+        omega_des = -outer * theta
+        for _ in range(steps):
+            tau = inner * (omega_des - omega)
+            theta, omega = theta + omega * dt + 0.5 * tau * dt * dt, omega + tau * dt
+            lowest = min(lowest, theta)
+    return max(0.0, -lowest / angle0)
+
+
+@app.function
+def wall_example():
+    """Fixed number of the wall example in section 2: the wall stands 1 cm nearer than planned."""
+    return {"wall_error": 0.01}  # m
+
+
+@app.function
+def wall_force(kp, depth):
+    """Force (N) with which PD presses on a rigid wall at rest: K_p times the depth (m) of the set point behind the wall.
+
+    At rest y' = 0, so the D term is zero. A set point in front of the wall (depth <= 0) gives no contact and no force.
+    """
+    return kp * max(depth, 0.0)
+
+
+@app.function
+def press_on_wall(kp, kd, m, depth, wall_stiffness=1e5, t_end=20.0, h=1e-3):
+    """Simulation of PD against a stiff wall at y = 0. The set point lies `depth` behind the wall, at y = depth.
+
+    The mass starts at rest 0.1 m in front of the wall. The wall is a spring of wall_stiffness (N/m) with critical
+    damping, and it only pushes. Classic RK4 with the step h. Returns the wall force at the end, in N.
+    """
+    c_wall = 2.0 * math.sqrt(wall_stiffness * m)
+
+    def wall(y, v):
+        return max(0.0, wall_stiffness * y + c_wall * v) if y > 0.0 else 0.0
+
+    def slope(x):
+        y, v = x
+        return np.array([v, (kp * (depth - y) - kd * v - wall(y, v)) / m])
+
+    x = np.array([-0.1, 0.0])
+    for _ in range(int(round(t_end / h))):
+        k1 = slope(x)
+        k2 = slope(x + 0.5 * h * k1)
+        k3 = slope(x + 0.5 * h * k2)
+        k4 = slope(x + h * k3)
+        x = x + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+    return wall(*x)
+
+
+@app.function
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
@@ -319,6 +407,12 @@ def recall_cards():
         ("Why does a faster control loop make the D term noisier?",
          "The D term divides the difference of two errors by dt. The difference of two noisy readings has the "
          "standard deviation sqrt(2) sigma. So sigma_D = sqrt(2) Kd sigma / dt grows when dt shrinks."),
+        ("Read PD as a chain of two loops. Which loop must be faster, and by how much?",
+         "u = Kd (v_c - y') with v_c = (Kp / Kd) e. The inner speed loop has the rate Kd / m, the outer loop Kp / Kd. "
+         "zeta = 1/2 sqrt(inner / outer), so zeta = 1 needs an inner loop four times faster than the outer loop."),
+        ("How does PD press on a wall with a chosen force, and why use a soft spring?",
+         "At rest only the P term acts: F = Kp Delta, with the set point Delta behind the wall. A wall error delta "
+         "changes F by Kp delta. A soft spring with a long Delta gives the same force and forgives position errors."),
     ]
 
 
@@ -531,6 +625,61 @@ def test_sampled_loop_approaches_the_continuous_loop():
     assert 5.0 < errors[0] / errors[1] < 20.0    # first order: ten times smaller dt, ten times smaller error
 
 
+@app.function
+def test_pd_is_a_cascade_of_two_loops():
+    # Independent routes: an RK4 run of the two loops as written (speed command, then force), the roots of the
+    # characteristic polynomial, and a sampled run of the drone axis. Deterministic: no random numbers.
+    for kp, kd, m in [(4.0, 1.0, 1.0), (4.0, 4.0, 1.0), (10.0, 2.0, 2.0), (0.5, 3.0, 5.0)]:
+        c = cascade_rates(kp, kd, m)
+        assert abs(c["zeta"] - pd_numbers(kp, kd, m)["zeta"]) < 1e-12
+        inner, outer, r, h = c["inner"], c["outer"], 1.0, 1e-3
+
+        def slope(x, inner=inner, outer=outer, m=m):
+            v_c = outer * (r - x[0])        # outer loop: position error -> speed command
+            u = m * inner * (v_c - x[1])    # inner loop: speed error -> force, with K_d = m * inner
+            return np.array([x[1], u / m])
+
+        x, ys = np.zeros(2), [0.0]
+        for _ in range(int(round(6.0 / h))):
+            k1 = slope(x)
+            k2 = slope(x + 0.5 * h * k1)
+            k3 = slope(x + 0.5 * h * k2)
+            k4 = slope(x + h * k3)
+            x = x + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+            ys.append(x[0])
+        exact = step_response(kp, 0.0, kd, m=m, r=r, t_end=6.0, h=h)
+        assert np.abs(np.array(ys) - exact["y"]).max() < 1e-9
+    assert cascade_rates(4.0, 0.0)["zeta"] == 0.0
+    # The drone axis theta'' = K (-k theta - theta'): s^2 + K s + K k. Its roots give the same zeta.
+    drone = drone_attitude_cascade()
+    for axis in drone["axes"].values():
+        roots = np.roots([1.0, axis["inner"], axis["inner"] * axis["outer"]])
+        zeta = float(-roots.real.sum()) / (2.0 * math.sqrt(float(np.prod(roots).real)))
+        assert abs(zeta - axis["zeta"]) < 1e-9
+    # Fast sampling gives the overshoot of the continuous loop. The rates of the lesson give a larger swing.
+    roll = drone["axes"]["roll"]
+    continuous = math.exp(-math.pi * roll["zeta"] / math.sqrt(1.0 - roll["zeta"] ** 2))
+    fast = sampled_attitude_swing(roll["inner"], roll["outer"], 10_000.0, 10_000.0)
+    lesson = sampled_attitude_swing(roll["inner"], roll["outer"], drone["rate_hz"], drone["angle_hz"])
+    assert abs(fast - continuous) < 1e-3 and lesson > continuous + 0.02
+
+
+@app.function
+def test_pd_presses_a_wall_with_kp_times_depth():
+    # Independent route: an RK4 run of PD against a stiff wall (a spring of k_w). At rest the P spring and the wall
+    # spring act in series, so the force is K_p depth k_w / (K_p + k_w), close to K_p depth. Deterministic.
+    k_wall, delta = 1e5, wall_example()["wall_error"]
+    for kp, depth in [(4.0, 0.5), (40.0, 0.05), (400.0, 0.005)]:   # the same 2 N, from a soft and a stiff spring
+        kd = pd_numbers(kp, 0.0)["kd_critical"]
+        series = k_wall / (kp + k_wall)
+        force = press_on_wall(kp, kd, 1.0, depth, wall_stiffness=k_wall, t_end=10.0)
+        assert abs(force - wall_force(kp, depth) * series) < 1e-6 * force
+        nearer = press_on_wall(kp, kd, 1.0, depth + delta, wall_stiffness=k_wall, t_end=10.0)
+        assert abs((nearer - force) - kp * delta * series) < 1e-6 * force
+    # A set point in front of the wall: no contact, no force.
+    assert wall_force(4.0, -0.05) == 0.0 and press_on_wall(4.0, 4.0, 1.0, -0.05, t_end=10.0) == 0.0
+
+
 @app.cell(hide_code=True)
 def _():
     import marimo as mo
@@ -560,6 +709,10 @@ def _(mo):
     | PD, PID and LQR on the SO-101 arm | [`fundamentals/closed_loop/so101.py`](../../fundamentals/closed_loop/so101.py) |
     | Tests of the PID claims of the lesson | [`fundamentals/closed_loop/tests/test_closed_loop.py`](../../fundamentals/closed_loop/tests/test_closed_loop.py) |
     | Exercise: write `pid_control` yourself | [`robot_control_mdps/exercises/ex2.py`](../../robot_control_mdps/exercises/ex2.py) |
+    | A policy that predicts a stiffness and a virtual displacement: PD with a moving set point | [`integrations/compvla/README.md`](../../integrations/compvla/README.md) |
+    | The impedance law of that policy as tested code, on a point mass at a wall | [`vla/vla_lab/compvla_methods.py`](../../vla/vla_lab/compvla_methods.py) |
+    | A cascade PID on the X2 drone: body-rate loop under the attitude loop, the baseline of a PPO policy | [`integrations/drone_mujoco/rl/README.md`](../../integrations/drone_mujoco/rl/README.md) |
+    | The gains of that cascade | [`integrations/drone_mujoco/rl/pid_baseline.py`](../../integrations/drone_mujoco/rl/pid_baseline.py) |
 
     Notation: $y$ is the position, $r$ the reference and $e = r - y$ the error. $u$ is the motor force.
     PoRA writes the gains as $k_p, k_i, k_d$. Units: $K_p$ in N/m, $K_d$ in N s/m, $K_i$ in N/(m s).
@@ -569,6 +722,8 @@ def _(mo):
     | PoRA chapter 3: equation (3.3) and Example 3.1.1 | the PID law, PD control of a unit mass |
     | Franklin, Powell and Emami-Naeini, *Feedback Control of Dynamic Systems*, sections 3.4 and 3.6 | overshoot and peak time, the Routh test |
     | Åström and Murray, *Feedback Systems*, the PID chapter | integral action, sensor noise and the filtered D term |
+    | CompVLA, arXiv 2609.23614, appendix A.2 | the impedance law $F = -K(x - x_v) - D\dot x_e$ with $D = 2\sqrt{K}$ |
+    | Lee, Leok and McClamroch, arXiv 1003.2005, equation 8 | the attitude error $e_R$ of the drone cascade |
     | The derivations of this notebook, checked by its tests | the bound of the step response, the D noise in the closed loop |
     """)
     return
@@ -587,6 +742,12 @@ def _(mo):
     The D term $K_d \dot e$ thus pushes against the speed, like a damper.
     Together they give $m\ddot e + K_d \dot e + K_p e = 0$: a mass on a spring with a damper.
     Its natural frequency is $\omega_n = \sqrt{K_p/m}$, and its damping ratio is $\zeta = K_d / (2\sqrt{K_p m})$.
+
+    PD is also a chain of two loops. Write it as $u = K_d\,(v_c - \dot y)$ with the speed command $v_c = (K_p/K_d)\,e$.
+    The inner loop makes $\dot y$ follow $v_c$ at the rate $K_d/m$.
+    The outer loop turns the error into $v_c$ at the rate $K_p/K_d$.
+    Then $\zeta = \tfrac12\sqrt{(K_d/m)/(K_p/K_d)}$. For $\zeta = 1$ the inner loop must be four times faster than the outer loop.
+    A drone has such a chain on each axis: a body-rate loop under an attitude loop.
 
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -634,6 +795,7 @@ def _(ObservablePlot, mo, pd_loop):
         "peak_time": math.inf if _peak is None else _peak[0],
         "height": math.nan if _peak is None else _peak[1],
         "height_formula": peak_height(_v["r"], pd_shape["overshoot"]),
+        "cascade": cascade_rates(_v["kp"], _v["kd"], _v["m"]),
     }
     _under = pd_shape["zeta"] < 1.0
     _swings = pd_shape["overshoot"] >= 1e-3   # below 0.1 % overshoot the peak time means little
@@ -738,6 +900,13 @@ def _(mo, pd_shape, pd_sim):
         _sim = "The simulation finds no peak."
     else:
         _sim = f"The simulation shows {num(100 * pd_sim['overshoot'], 1)} %."
+    _c = pd_sim["cascade"]
+    if _c["inner"] == 0.0:
+        _chain = "Read as two loops, $K_d = 0$ leaves no inner speed loop, and nothing damps the swing."
+    else:
+        _chain = (rf"Read as two loops, the inner speed loop has the rate $K_d/m = {num(_c['inner'], 2)}$ 1/s. "
+                  rf"The outer loop has $K_p/K_d = {num(_c['outer'], 2)}$ 1/s. "
+                  rf"Their ratio {num(_c['ratio'], 2)} gives $\zeta = \tfrac12\sqrt{{{num(_c['ratio'], 2)}}} = {num(_c['zeta'], 3)}$.")
     mo.md(rf"""
     **Analogy.** A car body rests on springs and shock absorbers. Worn shock absorbers let the car bounce many times after a bump.
     Here $K_p$ is the spring and $K_d$ is the shock absorber.
@@ -749,12 +918,14 @@ def _(mo, pd_shape, pd_sim):
     3. Press Reset: $K_p = {_start["kp"]:.1f}$, $K_d = {_start["kd"]:.1f}$ and $m = {_start["m"]:.1f}$.
        This gives $\zeta = {num(_s0["zeta"], 3)}$ and $\omega_n = {num(_s0["wn"], 2)}$ rad/s.
        Double $m$. Which gains bring both numbers back?
+    4. Make the inner rate $K_d/m$ four times the outer rate $K_p/K_d$. Which $\zeta$ do you get?
 
     **Observe.** Now $\zeta = {num(pd_shape["zeta"], 3)}$. {_os}
     {_sim}
     {_fade}
     The value $\zeta = 1$ needs $K_d = 2\sqrt{{K_p m}} = {num(pd_shape["kd_critical"], 2)}$.
     There the swing stops. Above that value, a larger $K_d$ only slows the mass.
+    {_chain}
     """)
     return
 
@@ -774,6 +945,14 @@ def _(mo):
     To see when, try $e = e^{st}$ in the loop equation. It gives $m s^3 + K_d s^2 + K_p s + K_i = 0$.
     Each root $s$ is a pole and adds a term $e^{st}$ to the error. This term fades only when the real part of $s$ is negative.
     The second derivation shows that all poles fade exactly when $K_i < K_p K_d / m$.
+
+    Read the PD offset backward: at rest the P term pushes with $K_p$ times its error.
+    A rigid wall gives such a load. Put the set point the depth $\Delta$ behind the wall, and PD presses with $F = K_p\,\Delta$.
+    Impedance control uses this on purpose. The robot policy CompVLA predicts a stiffness and a virtual displacement at each step.
+    A stiff spring with a short $\Delta$ and a soft spring with a long $\Delta$ give the same force.
+    If the wall stands $\delta$ nearer than planned, the force grows by $K_p\,\delta$. So the soft spring forgives position errors.
+    Such a controller has no I term. At the wall the error never reaches zero, so the integral would grow without bound.
+    Its damper follows the spring, $K_d = 2\sqrt{K_p m}$, so each predicted stiffness keeps $\zeta = 1$.
     """)
     return
 
@@ -948,6 +1127,15 @@ def _(mo, pid_loop, pid_result):
         _pid = "PID swings forever, because two poles lie on the imaginary axis."
     _gap = _v["ki"] - pid_result["bound"]
     _rule = "lies below" if _gap < -1e-9 else ("lies above" if _gap > 1e-9 else "equals")
+    _wall = wall_example()["wall_error"]
+    if _v["d"] > 0.0:
+        _depth = _v["d"] / _v["kp"]
+        _more = wall_force(_v["kp"], _depth + _wall) - wall_force(_v["kp"], _depth)
+        _press = (rf"On a wall, PD presses with $d = {num(_v['d'], 1)}$ N when the set point lies $d/K_p = {num(_depth, 3)}$ m behind it. "
+                  rf"A wall {100 * _wall:g} cm nearer adds $K_p \cdot {_wall:g}$ m $= {num(_more, 3)}$ N, "
+                  rf"or {num(100 * _more / _v['d'], 1)} % of the force.")
+    else:
+        _press = "With $d = 0$ the set point lies on the wall, and PD presses with no force."
     mo.md(rf"""
     **Analogy.** Cruise control climbs a hill. With P alone, the car must lose some speed to get the extra push.
     The I term keeps adding throttle while any speed is missing.
@@ -957,11 +1145,13 @@ def _(mo, pid_loop, pid_result):
     1. Halve $K_p$. What is the new PD offset?
     2. Double the load $d$. What is the PID error at the end?
     3. Raise $K_i$ above $K_p K_d / m$. Does the swing grow or fade?
+    4. Read $d$ as the force on a wall. Halve $K_p$. How deep must the set point lie, and what does a wall error do?
 
     **Observe.** {_pd}
     {_pid}
     Now $K_i = {num(_v["ki"], 1)}$ {_rule} the bound $K_p K_d / m = {num(pid_result["bound"], 2)}$.
     The largest real part of the poles is ${num(pid_result["re_max"], 3)}$, so the loop is {pid_result["verdict"]}.
+    {_press}
     """)
     return
 
@@ -1122,6 +1312,11 @@ def _(mo, noise_result):
 
 @app.cell(hide_code=True)
 def _(mo):
+    _drone = drone_attitude_cascade()
+    _roll, _yaw = _drone["axes"]["roll"], _drone["axes"]["yaw"]
+    _smooth = math.exp(-math.pi * _roll["zeta"] / math.sqrt(1.0 - _roll["zeta"] ** 2))
+    _held = sampled_attitude_swing(_roll["inner"], _roll["outer"], _drone["rate_hz"], _drone["angle_hz"])
+    _wall = wall_example()["wall_error"]
     mo.accordion(
         {
             "Derivation: overshoot and peak time of the PD step response": mo.md(r"""
@@ -1154,6 +1349,28 @@ def _(mo):
             `test_response_crosses_the_peak_curves_inside_the_bound`, `test_overdamped_error_fades_at_the_slower_root`,
             `test_critical_damping_ends_the_overshoot`.
             """),
+            "Derivation: PD as a chain of two loops": mo.md(rf"""
+            Put $v_c = (K_p/K_d)\,e$ into $u = K_d\,(v_c - \dot y)$. With $\dot e = -\dot y$ this gives $u = K_p e + K_d \dot e$.
+            Name the two rates $\omega_i = K_d/m$ and $\omega_o = K_p/K_d$. Then $K_p/m = \omega_i \omega_o$ and $K_d/m = \omega_i$, so
+
+            $$\zeta = \frac{{K_d}}{{2\sqrt{{K_p m}}}} = \frac12\sqrt{{\frac{{\omega_i}}{{\omega_o}}}}.$$
+
+            With a perfect inner loop $\dot y = v_c$, and the error fades as $e^{{-\omega_o t}}$ without a swing.
+            A slow inner loop lags behind its command, and the swing starts.
+            The X2 drone lesson has this chain on each axis.
+            Its rate loop makes the body rate follow its command at the rate $K$.
+            That is $K = {_roll["inner"]:g}$ 1/s for roll and pitch, and ${_yaw["inner"]:g}$ 1/s for yaw.
+            The attitude loop commands $\omega = -k\,e_R$, about $-k\theta$ for a small angle $\theta$.
+            Its gains are $k = {_roll["outer"]:g}$ 1/s for roll and pitch, and ${_yaw["outer"]:g}$ 1/s for yaw.
+            So $\ddot\theta = K\,(-k\theta - \dot\theta)$, and $\zeta = \tfrac12\sqrt{{K/k}}$.
+            This gives $\zeta = {_roll["zeta"]:.2f}$ for roll and pitch, and ${_yaw["zeta"]:.2f}$ for yaw.
+            The model leaves out the motor lag, the delay and the sampling.
+            The lesson runs the rate loop at {_drone["rate_hz"]:g} Hz and the attitude loop at {_drone["angle_hz"]:g} Hz.
+            Each loop holds its output until its next tick.
+            With these holds a roll step swings {100 * _held:.1f} % past zero. The continuous loop swings {100 * _smooth:.1f} %.
+            The holds act like a delay, and a delay adds swing.
+            The test `test_pd_is_a_cascade_of_two_loops` runs the two loops as written and checks $\zeta$ and both swings.
+            """),
             "Derivation: the PD offset and the PID stability rule": mo.md(r"""
             With the load, $m\ddot y = K_p e + K_i \int e\,dt + K_d \dot e - d$. At rest $\ddot y = \dot y = 0$.
             Without I, this leaves $K_p e - d = 0$, so $e_\infty = d/K_p$.
@@ -1176,6 +1393,23 @@ def _(mo):
             On the way the I term can rise above $d$.
             Tests: `test_pd_offset_equals_load_over_kp`, `test_integral_term_holds_the_load`, `test_routh_hurwitz_rule_matches_the_poles`,
             `test_bound_puts_two_poles_on_the_imaginary_axis`, `test_rest_check_and_swing_follow_the_poles`.
+            """),
+            "Derivation: PD against a wall": mo.md(rf"""
+            A rigid wall stands at $y_w$, and the set point lies at $r = y_w + \Delta$.
+            The mass comes to rest on the wall, so $\dot y = 0$ and $y = y_w$. The D term is zero there.
+            The wall pushes back with the force that balances the P term:
+
+            $$F = K_p\,(r - y_w) = K_p\,\Delta.$$
+
+            A wall at $y_w + \delta$ gives $F = K_p\,(\Delta - \delta)$. So each metre of wall error changes $F$ by $K_p$.
+            For a fixed force a soft spring needs the long depth $\Delta = F/K_p$.
+            The same wall error then changes $F$ only by the share $\delta/\Delta$.
+            The widget of section 2 uses $\delta = {_wall:g}$ m.
+            A real wall is a stiff spring $k_w$ in series with $K_p$, so $F = K_p \Delta\, k_w/(K_p + k_w)$.
+            An I term would need $e = 0$ at rest, and the wall does not allow that. The integral grows, and with it the force.
+            CompVLA writes this law in six dimensions: $F = -K\,(x - x_v) - D\,\dot x_e$.
+            Here $x_v$ is the virtual target, $\dot x_e$ the speed error, and $D = 2\sqrt{{K}}$ for a unit inertia.
+            The test `test_pd_presses_a_wall_with_kp_times_depth` presses a soft and a stiff spring with the same force.
             """),
             "Derivation: the noise of a difference": mo.md(r"""
             In the sampled loop $e_k = r - y_k - n_k$, so $e_k - e_{k-1} = -(y_k - y_{k-1}) - (n_k - n_{k-1})$.

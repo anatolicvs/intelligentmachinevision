@@ -25,6 +25,7 @@ def repository_dls_settings():
     ex1_damping, ex1_pos_gain, ex1_dt = 1e-3, 2.0, 0.1  # robot_control_mdps/exercises/ex1.py, ik_track
     ex1_qdot_clip = 2.0  # ex1.py, ik_track: qdot = np.clip(qdot, -2.0, 2.0) in rad/s
     vla_damping, vla_step_clip = 0.04, 0.35  # vla/vla_lab/control_expert.py, damped_least_squares_ik
+    lm_mu = 1.0  # integrations/video_to_data/retarget.py, LM_DAMPING: it adds LM_DAMPING * |e|^2 * I to J^T J
     return {
         "ex1_damping": ex1_damping,
         "ex1_lambda": math.sqrt(ex1_damping),  # ex1 adds damping * I, so damping = lambda^2
@@ -33,6 +34,7 @@ def repository_dls_settings():
         "ex1_step_clip": ex1_qdot_clip * ex1_dt,  # largest joint change of one ex1 step, in rad
         "vla_lambda": vla_damping,  # control_expert adds damping**2 * I, so damping = lambda
         "vla_step_clip": vla_step_clip,
+        "lm_mu": lm_mu,  # lambda^2 = mu |e|^2, so mu has the unit 1/rad^2
     }
 
 
@@ -51,6 +53,7 @@ def arm_defaults():
         "cycle_tol": 1e-4,  # a pose closer than this share of the last step to the pose p steps earlier repeats it
         "sigma_zero": 1e-6,  # a smaller sigma_2 counts as 0: a straight or folded arm
         "gain_plot_sigma_min": 1e-3,  # left edge of the gain plot in section 3
+        "line_speed": 0.1,  # m/s, hand speed of the straight-line example in section 2
     }
 
 
@@ -241,26 +244,31 @@ def dls_step_bound(e_norm, lam):
 
 
 @app.function
-def ik_dls(target, q0, l1, l2, lam, alpha, n):
-    """Run n steps of q <- q + alpha * dls_step(J(q), target - p(q), lam). Deterministic.
+def ik_dls(target, q0, l1, l2, lam, alpha, n, mu=0.0):
+    """Run n steps of q <- q + alpha * dls_step(J(q), target - p(q), lam_k). Deterministic.
 
-    Returns the poses q (n+1, 2), the hand points (n+1, 2), the errors |e| (n+1,)
-    and, for each step, the ratio |dq| / (|e| / (2 lam)), which never exceeds 1.
+    lam_k^2 = lam^2 + mu |e|^2. With mu = 0 the damping is the fixed lam. With lam = 0 and mu > 0 it is the
+    Levenberg-Marquardt damping that grows with the squared error (Sugihara, IEEE T-RO 27(5), 2011).
+    Returns the poses q (n+1, 2), the hand points (n+1, 2), the errors |e| (n+1,), the damping lam_k of each
+    step and, for each step, the ratio |dq| / (|e| / (2 lam_k)), which never exceeds 1.
     """
     target = np.asarray(target, dtype=float)
     q = np.asarray(q0, dtype=float).copy()
-    poses, hands, errors, ratios = [q.copy()], [hand_position(q, l1, l2)], [], []
+    poses, hands, errors, ratios, damping = [q.copy()], [hand_position(q, l1, l2)], [], [], []
     for _ in range(int(n)):
         e = target - hands[-1]
-        dq = dls_step(jacobian(q, l1, l2), e, lam)
         e_norm = float(np.linalg.norm(e))
+        lam_k = math.sqrt(lam * lam + mu * e_norm * e_norm)
+        dq = dls_step(jacobian(q, l1, l2), e, lam_k) if e_norm > 0.0 else np.zeros(2)
         errors.append(e_norm)
-        ratios.append(float(np.linalg.norm(dq)) / dls_step_bound(e_norm, lam) if e_norm > 0.0 else 0.0)
+        damping.append(lam_k)
+        ratios.append(float(np.linalg.norm(dq)) / dls_step_bound(e_norm, lam_k) if e_norm > 0.0 else 0.0)
         q = q + alpha * dq
         poses.append(q.copy())
         hands.append(hand_position(q, l1, l2))
     errors.append(float(np.linalg.norm(target - hands[-1])))
-    return {"q": np.array(poses), "hand": np.array(hands), "error": np.array(errors), "ratio": np.array(ratios)}
+    return {"q": np.array(poses), "hand": np.array(hands), "error": np.array(errors), "ratio": np.array(ratios),
+            "lam": np.array(damping)}
 
 
 @app.function
@@ -363,6 +371,45 @@ def critical_damping(target, l1, l2, alpha, round_off=1e-9):
 
 
 @app.function
+def lm_swing_limit(l1, l2, alpha, mu):
+    """Largest gap d beyond the reach at which the damping lambda^2 = mu |e|^2 leaves the straight pose unstable (m).
+
+    At the straight pose |e| = d, so the damping there is sqrt(mu) d. The pose is stable when sqrt(mu) d > lambda*(d).
+    Bisection on d in (0, l1 + l2]. None if sqrt(mu) d stays below lambda*(d) on the whole interval.
+    """
+    L = l1 + l2
+
+    def stable(d):
+        return math.sqrt(mu) * d > critical_damping((L + d, 0.0), l1, l2, alpha)
+
+    lo, hi = 1e-9, L
+    if not stable(hi):
+        return None
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if stable(mid):
+            hi = mid
+        else:
+            lo = mid
+    return hi
+
+
+@app.function
+def straight_out_rates(q2, l1, l2, v):
+    """Elbow speed (rad/s) and acceleration (rad/s^2) while the hand moves straight away from the base at v (m/s).
+
+    r^2 = l1^2 + l2^2 + 2 l1 l2 cos q2 gives r rdot = -l1 l2 sin(q2) q2dot, so q2dot = -r v / (l1 l2 sin q2).
+    One more time derivative, with rdot = v, gives q2ddot. None at sin q2 = 0: the straight or folded arm.
+    """
+    s, c = math.sin(q2), math.cos(q2)
+    if abs(s) < 1e-12:
+        return None
+    r = reach_by_law_of_cosines(q2, l1, l2)
+    speed = -r * v / (l1 * l2 * s)
+    return speed, -v * (v * s - r * c * speed) / (l1 * l2 * s * s)
+
+
+@app.function
 def first_step_below(errors, tol):
     """Index of the first error below tol, or None."""
     hits = np.flatnonzero(np.asarray(errors) < tol)
@@ -407,6 +454,13 @@ def recall_cards():
          "For a target out of reach, the straight pose is unstable below a critical lambda. "
          "Slightly below it, the arm swings between two poses, and the elbow flips sides at each step. "
          "Far below it, the motion is mostly irregular."),
+        ("The hand moves at a constant speed on a straight line toward the stretched arm. How do the elbow rates grow?",
+         "q2dot = -r v / (l1 l2 sin q2). Near the stretched arm |q2dot| grows like (L - r)^(-1/2) and |q2ddot| like "
+         "(L - r)^(-3/2). A speed factor s scales them by s and s^2, so a planner must check the joint limits on the line."),
+        ("What does the damping lambda^2 = mu |e|^2 change in DLS, and where does it fail?",
+         "The step cap |e| / (2 lambda) becomes 1 / (2 sqrt(mu)) at every step, and near a reachable target the steps "
+         "become Newton steps. For a target d beyond the reach, lambda ends at sqrt(mu) d. A little beyond the reach this "
+         "is below the critical damping, so the arm swings. A floor lambda_0^2 under the root removes the swing."),
     ]
 
 
@@ -662,6 +716,82 @@ def test_swing_doubles_then_turns_irregular():
 
 
 @app.function
+def test_error_scaled_damping_swings_close_beyond_the_reach():
+    # Independent routes: central differences of one step with lambda^2 = mu |e|^2, and full runs.
+    # Deterministic: no random numbers.
+    l1, l2 = 1.0, 0.7
+    L, d = l1 + l2, arm_defaults()
+    limits = (d["settle_deg"], d["max_cycle"], d["cycle_tol"])
+    start = (math.radians(-20.0), math.radians(100.0))
+    for alpha, mu in [(0.2, 1.0), (1.0, 1.0), (0.2, 4.0)]:
+        # One step at the straight pose has the matrix D of the fixed damping lambda = sqrt(mu) d.
+        for target in [(2.0, 1.2), (L + 0.03, 0.0)]:
+            gap = float(np.linalg.norm(target)) - L
+            q0 = np.array([math.atan2(target[1], target[0]), 0.0])
+
+            def step(q, target=target):
+                e = np.asarray(target) - hand_position(q, l1, l2)
+                return q + alpha * dls_step(jacobian(q, l1, l2), e, math.sqrt(mu) * float(np.linalg.norm(e)))
+
+            h = 1e-6
+            numeric = np.column_stack([(step(q0 + h * u) - step(q0 - h * u)) / (2.0 * h) for u in np.eye(2)])
+            assert np.allclose(straight_pose_step_matrix(target, l1, l2, math.sqrt(mu) * gap, alpha), numeric, atol=1e-6)
+        # Runs: below the swing limit the run cannot settle, above it the run settles on the closest point.
+        edge = lm_swing_limit(l1, l2, alpha, mu)
+        assert abs(math.sqrt(mu) * edge - critical_damping((L + edge, 0.0), l1, l2, alpha)) < 1e-9
+        for factor, settles in [(0.5, False), (2.0, True)]:
+            for angle in (0.0, 0.7, 2.0):
+                r = L + factor * edge
+                target = (r * math.cos(angle), r * math.sin(angle))
+                run = ik_dls(target, start, l1, l2, 0.0, alpha, 800, mu=mu)
+                tail = run_tail(run, float(run["lam"][-1]), alpha, *limits)
+                assert (tail["state"] == "settled") == settles
+                if settles:
+                    assert abs(run["error"][-1] - factor * edge) < 1e-9
+                    assert abs(run["lam"][-1] - math.sqrt(mu) * factor * edge) < 1e-9
+                # The step cap |e| / (2 lambda) is the constant 1 / (2 sqrt(mu)) at every step.
+                assert float(np.max(np.linalg.norm(np.diff(run["q"], axis=0), axis=1))) <= alpha / (2.0 * math.sqrt(mu)) + 1e-12
+        # A floor lambda_0 = sqrt(mu) * edge under the root makes the same targets settle.
+        for angle, factor in [(0.0, 0.5), (2.0, 0.1)]:
+            r = L + factor * edge
+            run = ik_dls((r * math.cos(angle), r * math.sin(angle)), start, l1, l2, 1.01 * math.sqrt(mu) * edge, alpha, 1500, mu=mu)
+            assert run_tail(run, float(run["lam"][-1]), alpha, *limits)["state"] == "settled"
+    # A reachable target: lambda shrinks with the error, so the run ends with Newton steps and reaches 1 mm.
+    run = ik_dls((-0.6, 1.2), start, l1, l2, 0.0, 0.2, 200, mu=1.0)
+    assert run["error"][-1] < 1e-9 and run["lam"][-1] < 1e-8
+
+
+@app.function
+def test_straight_out_rates_match_differences_and_the_power_laws():
+    # Independent routes: central differences of the closed-form elbow angle along the line, the Jacobian
+    # solve J qdot = pdot, and the slopes of log |q2dot| and log |q2ddot| against log (L - r) near the stretched arm.
+    l1, l2, v = 1.0, 0.7, 0.1
+    L = l1 + l2
+
+    def elbow(r):
+        return math.acos((r * r - l1 * l1 - l2 * l2) / (2.0 * l1 * l2))
+
+    for q2_deg in (150.0, 70.0, 30.0, 10.0):
+        q2 = math.radians(q2_deg)
+        r, h = reach_by_law_of_cosines(q2, l1, l2), 1e-4
+        speed, accel = straight_out_rates(q2, l1, l2, v)
+        assert abs(speed - (elbow(r + v * h) - elbow(r - v * h)) / (2.0 * h)) < 1e-6 * (1.0 + abs(speed))
+        assert abs(accel - (elbow(r + v * h) - 2.0 * q2 + elbow(r - v * h)) / (h * h)) < 1e-4 * (1.0 + abs(accel))
+        q = (0.4, q2)
+        p = hand_position(q, l1, l2)
+        qdot = np.linalg.solve(jacobian(q, l1, l2), v * p / np.linalg.norm(p))
+        assert abs(qdot[1] - speed) < 1e-12 * (1.0 + abs(speed))
+    gaps = np.array([1e-3, 1e-4, 1e-5])
+    rates = np.array([straight_out_rates(elbow(L - g), l1, l2, v) for g in gaps])
+    slopes = np.diff(np.log(np.abs(rates)), axis=0) / np.diff(np.log(gaps))[:, None]
+    assert np.all(np.abs(slopes[:, 0] + 0.5) < 2e-3) and np.all(np.abs(slopes[:, 1] + 1.5) < 2e-3)
+    # A speed scale s multiplies the elbow speed by s and its acceleration by s^2.
+    base, half = straight_out_rates(0.2, l1, l2, v), straight_out_rates(0.2, l1, l2, 0.5 * v)
+    assert abs(half[0] - 0.5 * base[0]) < 1e-12 and abs(half[1] - 0.25 * base[1]) < 1e-12
+    assert straight_out_rates(0.0, l1, l2, v) is None
+
+
+@app.function
 def test_tex_number_round_trips():
     # Parse the LaTeX back into a float: it must equal x to the printed digits, with no e-notation.
     for x in (0.475, 2.1, 0.0796, 12.56, 4.87, 2.349e9, 4.26e-10, 9.996, 999.6, 9999.6, -2.5, 1e-6, 0.00099):
@@ -714,6 +844,8 @@ def _(mo):
     | Robot-model anatomy of the Franka, dual Franka, TurtleBot3 Lime and SO-100; a DLS reach check of the Franka only | [`vla/tutorials/01_urdf_anatomy_and_reach.py`](../../vla/tutorials/01_urdf_anatomy_and_reach.py) |
     | The DLS solver behind that reach check | [`vla/vla_lab/control_expert.py`](../../vla/vla_lab/control_expert.py) |
     | Manipulability and a DLS solver for the model of the reBot-Arm B601-DM | [`hardware/rebot_b601_dm/kinematics_and_twin.py`](../../hardware/rebot_b601_dm/kinematics_and_twin.py) |
+    | A straight-line request to an industrial arm: planner, controller, and joint limits near the stretched pose | [`integrations/ros2srrc/README.md`](../../integrations/ros2srrc/README.md) |
+    | Human fingertips to gripper pads: DLS with damping that grows with the squared error | [`integrations/video_to_data/retarget.py`](../../integrations/video_to_data/retarget.py) |
     | Before this notebook: singular values, $A = U \Sigma V^\top$ | [`interactive_math/foundations/01_linear_maps.py`](../foundations/01_linear_maps.py) |
     | Before this notebook: the Jacobian as a local linear map | [`interactive_math/foundations/03_derivatives_jacobians.py`](../foundations/03_derivatives_jacobians.py) |
 
@@ -909,6 +1041,11 @@ def _(mo):
     The manipulability $w = \sqrt{\det(J J^\top)} = \sigma_1 \sigma_2$ measures this ellipse: its area is $\pi w$.
     For the two-link arm, $w = l_1 l_2 |\sin q_2|$.
     Sources: Yoshikawa (1985), and *Modern Robotics*, section 5.4.
+
+    An industrial arm gets requests at the hand, such as "move the tool 5 cm down on a straight line".
+    A planner samples the line and finds the joint angles of each sample. A controller then follows this joint path in time.
+    Along the line the joints need $\dot q = J^{-1} \dot p$, and in the direction of $\sigma_2$ that is a factor $1/\sigma_2$.
+    Near a singular pose, a slow hand thus needs fast joints, and the planner must check each joint limit.
     """)
     return
 
@@ -962,6 +1099,8 @@ def _(ObservablePlot, jac_formula, mo):
         "closed": manipulability_two_link(_q[1], _l1, _l2),
         "angle": column_angle_deg(_J),
         "scale": _scale,
+        "line_speed": arm_defaults()["line_speed"],
+        "line": straight_out_rates(_q[1], _l1, _l2, arm_defaults()["line_speed"]),
     }
     _grid = np.linspace(-180.0, 180.0, 361)
     _columns = []
@@ -1055,6 +1194,13 @@ def _(jac_live, mo):
         _angle = r"The first column of $J$ is zero here, so the two columns form no angle."
     else:
         _angle = rf"The two columns of $J$ meet at ${jac_live['angle']:.0f}^\circ$."
+    if jac_live["line"] is None:
+        _line = (rf"Here no joint speed moves the hand straight away from the base at {jac_live['line_speed']:g} m/s. "
+                 "A planner must not send the hand along that line from this pose.")
+    else:
+        _line = (rf"Move the hand straight away from the base at {jac_live['line_speed']:g} m/s. "
+                 rf"At this pose the elbow then turns at ${{{tex_number(abs(jac_live['line'][0]))}}}$ rad/s. "
+                 rf"It accelerates at ${{{tex_number(abs(jac_live['line'][1]))}}}$ rad/s².")
     mo.md(rf"""
     **Analogy.** Lay your straight arm flat on a table. Your hand can slide sideways.
     At this instant it can move neither further out nor back in.
@@ -1065,6 +1211,7 @@ def _(jac_live, mo):
     1. Drag $q_2$ toward 0. What happens to the ellipse and to $w$?
     2. Drag only $q_1$. Does $w$ change?
     3. Which elbow angle gives the largest $w$? Check the right plot.
+    4. Drag $q_2$ from 30° to 5°. How fast must the elbow turn for the same straight hand motion?
 
     **Observe.** Now $w = {jac_live["w"]:.3f}$.
     The short half-axis is ${jac_live["s2"] / jac_live["s1"]:.2f}$ times the long one.
@@ -1072,6 +1219,7 @@ def _(jac_live, mo):
     For $l_1 \ne l_2$ the columns line up at $q_2 = 0^\circ$ or $180^\circ$, and $\det J = 0$.
     Then no joint speed moves the hand along the line from the base to the hand.
     For $l_1 = l_2$ at $q_2 = 180^\circ$ the hand sits on the base, and the first column vanishes.
+    {_line}
     """)
     return
 
@@ -1106,6 +1254,14 @@ def _(mo):
     It stacks the rotation rows under the position rows and sets their error to zero.
     The reach check of the VLA tutorial adds `damping**2 * I`, so there `damping` is $\lambda = {_repo["vla_lambda"]:g}$ m/rad.
     That solver takes full steps. It clips each joint step at ${_repo["vla_step_clip"]:g}$ rad and each joint at its limits.
+
+    A fixed $\lambda$ damps the last small steps as much as the first big ones.
+    The Levenberg-Marquardt rule ties the damping to the error instead: $\lambda^2 = \mu\,|e|^2$.
+    Then the cap $|e|/(2\lambda) = 1/(2\sqrt{{\mu}})$ is the same at every step.
+    Near a reachable target $\lambda \to 0$, and the last steps are Newton steps.
+    Sugihara (2011) uses this rule. The retargeting of human fingertips to gripper pads uses it with $\mu = {_repo["lm_mu"]:g}$.
+    There the target is often out of reach. The gripper is longer than the hand, so pads and wrist cannot both be right.
+    Then $|e|$ ends at a gap $d > 0$, and $\lambda$ ends at $\sqrt{{\mu}}\,d$. The last derivation shows when that is too small.
     """)
     return
 
@@ -1151,6 +1307,8 @@ def _(ObservablePlot, dls_formula, mo):
     _run0 = ik_dls((_v0["tx"], _v0["ty"]), _start, _l1, _l2, _v0["lam"], _alpha, int(_v0["n"])) if _dragging else None
     _q_end = _run["q"][-1]
     _s = singular_values(jacobian(_q_end, _l1, _l2))
+    _mu = repository_dls_settings()["lm_mu"]
+    _lm = ik_dls(_target, _start, _l1, _l2, 0.0, _alpha, int(_v["n"]), mu=_mu)
     dls_live = {
         "lam": _v["lam"],
         "n": int(_v["n"]),
@@ -1166,6 +1324,11 @@ def _(ObservablePlot, dls_formula, mo):
         "s2": float(_s[1]),
         "straight": math.cos(float(_q_end[1])) > 0.0,
         "dls_gain": float(dls_gain(_s[1], _v["lam"])),
+        "mu": _mu,
+        "lm_first": first_step_below(_lm["error"], _d["tolerance"]),
+        "lm_lam": float(_lm["lam"][-1]),
+        # A floor keeps the cap of run_tail finite when the error, and so lambda, has reached exactly 0.
+        "lm_tail": run_tail(_lm, max(float(_lm["lam"][-1]), 1e-12), _alpha, _d["settle_deg"], _d["max_cycle"], _d["cycle_tol"]),
     }
     _sigma = np.geomspace(_smin, 3.0, 300)
     _path_plot = ObservablePlot(
@@ -1311,6 +1474,26 @@ def _(dls_live, mo):
             _crit += r" Your $\lambda$ lies above that value, so a small swing near that pose dies out."
         else:
             _crit += r" Your $\lambda$ lies below that value, so the arm cannot settle on the straight pose."
+    _rule = rf"The damping $\lambda = \sqrt{{\mu}}\,|e|$ with $\mu = {dls_live['mu']:g}$"
+    _lt = dls_live["lm_tail"]
+    if dls_live["closest"] == 0.0:
+        _lm = f"{_rule} shrinks with the error. "
+        if dls_live["lm_first"] is None:
+            _lm += f"In {dls_live['n']} steps it does not get the error below {dls_live['tol_mm']:g} mm."
+        else:
+            _lm += f"It gets the error below {dls_live['tol_mm']:g} mm at step {dls_live['lm_first']}. "
+            _lm += (r"Your fixed $\lambda$ does not get there in this run." if dls_live["first"] is None
+                    else rf"Your fixed $\lambda$ needs {dls_live['first']} steps.")
+    else:
+        _floor = math.sqrt(dls_live["mu"]) * dls_live["closest"]
+        _lm = rf"{_rule} cannot fall below $\sqrt{{\mu}}\,d = {_floor:.3f}$ m/rad here. "
+        if _lt["state"] == "settled":
+            _lm += rf"Its run has settled, with $\lambda = {dls_live['lm_lam']:.3f}$ m/rad at the last step."
+        elif dls_live["lam_crit"] is not None and _floor <= dls_live["lam_crit"]:
+            _lm += (r"That lies below $\lambda^*$, so its run cannot settle on the straight pose either. "
+                    rf"Its last step turned the joints by ${{{tex_number(_lt['last_deg'][-1])}}}^\circ$.")
+        else:
+            _lm += rf"Its run still moves: its last step turned the joints by ${{{tex_number(_lt['last_deg'][-1])}}}^\circ$."
     mo.md(rf"""
     **Analogy.** Picture two springs. One pulls the hand toward the target with unit stiffness.
     The other holds back each joint with stiffness $\lambda^2$. The step stops where the two forces balance.
@@ -1322,18 +1505,22 @@ def _(dls_live, mo):
     2. Keep that target and drag $\lambda$ down to 0.10. Does the arm settle?
     3. Bring the target back inside and raise $\lambda$ to 1. Does the hand need more steps or fewer?
        If the error stays above {dls_live["tol_mm"]:g} mm, raise $N$.
+    4. Set the target to $(1.70, 0.30)$, a little outside the reach. Does the damping $\sqrt{{\mu}}\,|e|$ let the arm settle?
 
     **Observe.** With $\lambda = {dls_live["lam"]:.2f}$ m/rad, no gain exceeds $1/(2\lambda) = {dls_live["cap"]:.2f}$ rad/m.
     The step closest to its cap $\alpha |e|/(2\lambda)$ used {100 * dls_live["ratio"]:.0f} % of it.
     {_status}
     {_sigma}
     {_crit}
+    {_lm}
     """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
+    _d, _repo = arm_defaults(), repository_dls_settings()
+    _edge = lm_swing_limit(_d["l1"], _d["l2"], _d["alpha"], _repo["lm_mu"])
     mo.accordion(
         {
             "Derivation: forward kinematics and the reach": mo.md(r"""
@@ -1389,6 +1576,26 @@ def _(mo):
             There $\det J \to 0$ because the first column shrinks to zero, not because the columns line up.
             The test `test_column_angle_is_the_angle_at_the_hand` checks $\theta$ and the case $l_1 = l_2$.
             """),
+            "Derivation: a straight line toward the stretched arm": mo.md(r"""
+            The hand moves straight away from the base at the speed $v$. So $r = |p|$ grows with $\dot r = v$.
+            Differentiate $r^2 = l_1^2 + l_2^2 + 2 l_1 l_2 \cos q_2$ in time: $r\,v = -l_1 l_2 \sin q_2\,\dot q_2$. So
+
+            $$\dot q_2 = -\frac{r\,v}{l_1 l_2 \sin q_2}.$$
+
+            The second row of $J^{-1} \dot p$ gives the same value.
+            Near the stretched arm $q_2$ is small, and $L - r \approx l_1 l_2\, q_2^2 / (2L)$ with $L = l_1 + l_2$. Then
+
+            $$|\dot q_2| \approx v\,\sqrt{\frac{L}{2 l_1 l_2\,(L - r)}},$$
+
+            $$|\ddot q_2| \approx \frac{v^2}{2}\,\sqrt{\frac{L}{2 l_1 l_2}}\,(L - r)^{-3/2}.$$
+
+            Each halving of the gap $L - r$ multiplies the elbow speed by $\sqrt 2$ and its acceleration by $2\sqrt 2$.
+            A speed factor $s$ on the whole path multiplies $\dot q$ by $s$ and $\ddot q$ by $s^2$.
+            So a line that ends close enough to the stretched pose breaks every joint acceleration limit, at every speed.
+            A planner of straight lines must check the joint limits along the line, and it can refuse the request.
+            A DLS tracker caps the joint step instead. Near the singular pose its hand then leaves the line.
+            The test `test_straight_out_rates_match_differences_and_the_power_laws` checks both rates, both power laws and the factor $s^2$.
+            """),
             "Derivation: the damped least-squares step": mo.md(r"""
             DLS minimizes $f(\Delta q) = |J \Delta q - e|^2 + \lambda^2 |\Delta q|^2$.
             Set the gradient to zero: $2 J^\top (J \Delta q - e) + 2 \lambda^2 \Delta q = 0$.
@@ -1438,6 +1645,17 @@ def _(mo):
             Far below $\lambda^*$, most values of $\lambda$ give an irregular motion.
             In this range, two runs from almost the same start drift apart.
             The test `test_swing_doubles_then_turns_irregular` checks the three cases at the target $(2.0, 1.2)$.
+            """ + rf"""
+            Now let the damping follow the error: $\lambda^2 = \mu\,|e|^2$.
+            At the straight pose $|e| = d$, and a small bend changes $|e|$ only by a term in $\delta^2$.
+            So one step has the same matrix $D$, with $\lambda = \sqrt{{\mu}}\,d$.
+            The straight pose is stable exactly when $\sqrt{{\mu}}\,d > \lambda^*(d)$.
+            For a small $d$ the root of the quadratic gives $\lambda^{{*2}} \propto d$, so $\lambda^*$ shrinks like $\sqrt d$.
+            But $\sqrt{{\mu}}\,d$ shrinks like $d$. So targets a little beyond the reach always make the arm swing.
+            For this arm with $\alpha = {_d["alpha"]:g}$ and $\mu = {_repo["lm_mu"]:g}$, this holds for $d < {_edge:.4f}$ m.
+            A floor removes the swing: $\lambda^2 = \lambda_0^2 + \mu\,|e|^2$ with $\lambda_0 \ge \sqrt{{\mu}}\,{_edge:.4f}$ m.
+            Sugihara (2011) adds such a floor. A clip of the joint step only bounds the size of the swing.
+            The test `test_error_scaled_damping_swings_close_beyond_the_reach` checks $D$, the swing limit and runs on both sides of it.
             """),
         }
     )
@@ -1474,6 +1692,7 @@ def _(mo):
             **Gap check.** If the answer did not come, reread section 3 and the third derivation.
             Then read the parts on the pseudoinverse and on damped least squares in Buss (2004).
             *Modern Robotics*, chapter 6, covers numerical inverse kinematics.
+            For a target that the robot cannot reach, read Task 4 of [`integrations/video_to_data/README.md`](../../integrations/video_to_data/README.md).
             """),
         ]
     )

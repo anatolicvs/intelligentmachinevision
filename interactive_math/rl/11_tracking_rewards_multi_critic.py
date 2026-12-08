@@ -50,6 +50,7 @@ def halo_sources():
         "standardize": halo_link(ext + "utils.py", 44, 67),
         "flag": halo_link(g1 + "agents/local_rsl_rl_cfg.py", 56, 68),
         "distillation": halo_link(ext + "multi_teacher_distillation.py", 7, 12),
+        "time_index": halo_link(g1 + "mdp/commands.py", 599, 603),
     }
 
 
@@ -147,6 +148,55 @@ def best_tolerance(e):
 def half_pay_error(sigma):
     """The error where the pay falls to one half: e = sigma sqrt(ln 2)."""
     return sigma * math.sqrt(math.log(2.0))
+
+
+@app.function
+def swing_setup():
+    """The swing of the timing section: amplitude (rad), period (s), control step (s), length (s) and seed.
+
+    One link swings about one axis as q = A sin(2 pi phi), so its orientation error is the angle error.
+    sigma is the std of HALO's body orientation term.
+    """
+    return {"amplitude": 0.5, "period": 1.0, "dt": 0.02, "duration": 12.0, "seed": 4,
+            "sigma": halo_std("motion_body_ori")}
+
+
+@app.function
+def lag_error(phi, d, amplitude):
+    """Error A sin(2 pi (phi - d)) - A sin(2 pi phi) of a swing that lags its reference by d cycles at the phase phi."""
+    phi, d = np.asarray(phi, dtype=float), np.asarray(d, dtype=float)
+    return amplitude * (np.sin(2.0 * np.pi * (phi - d)) - np.sin(2.0 * np.pi * phi))
+
+
+@app.function
+def lag_rms(d, amplitude):
+    """Root mean square of lag_error over one cycle: sqrt(2) A |sin(pi d)|."""
+    return math.sqrt(2.0) * amplitude * np.abs(np.sin(np.pi * np.asarray(d, dtype=float)))
+
+
+@app.function
+def cycle_mean_pay(d, amplitude, sigma):
+    """Mean kernel pay over one cycle at the lag d: exp(-k/2) I0(k/2) with k = (2 A sin(pi d) / sigma)^2."""
+    k = (2.0 * amplitude * np.sin(np.pi * np.asarray(d, dtype=float)) / sigma) ** 2
+    return np.exp(-k / 2.0) * np.i0(k / 2.0)
+
+
+@app.function
+def swing_pays(tempo, eps, setup):
+    """Pay at each control step for two references of the same swing.
+
+    time: the reference runs on the clip clock, and a tempo error of `tempo` % makes the lag d = tempo / 100 * t / T.
+    phase: the reference reads an estimate of the robot's own phase; its error is seeded noise with the std eps cycles.
+    """
+    t = np.arange(0.0, setup["duration"] + 1e-9, setup["dt"])
+    phi = t / setup["period"]
+    d_phase = eps * np.random.default_rng(setup["seed"]).standard_normal(t.size)
+    amp, sigma = setup["amplitude"], setup["sigma"]
+    return {
+        "t": t,
+        "time": kernel(lag_error(phi, tempo / 100.0 * phi, amp), sigma),
+        "phase": kernel(lag_error(phi, d_phase, amp), sigma),
+    }
 
 
 @app.function
@@ -413,6 +463,10 @@ def recall_cards():
         ("What does normalize_advantage_per_critic do, and what does it not change?",
          "It standardizes the advantages within the samples of each critic, so the pay scale of each skill cancels. "
          "It keeps the sample share: a skill with more samples still pulls harder."),
+        ("A reference advances one clip frame per control step. Why can a robot with the right poses lose its pay?",
+         "A small tempo error makes the lag d grow with time. For a swing A sin(2 pi phi), the error has the RMS "
+         "sqrt(2) A |sin(pi d)|, so pay and slope fade. A reference read at the robot's own motion phase keeps d at the "
+         "error of the phase estimate, but it no longer pays for the tempo."),
         ("Name the three phases of the HALO tracker.",
          "PreRL: one PPO teacher for each scene. Distillation: one student copies the routed teachers (DAgger). "
          "PostRL: PPO with one critic for each teacher fine-tunes the student."),
@@ -577,6 +631,48 @@ def test_learning_runs_stay_in_the_plot_box_and_per_critic_tracks_both_skills():
     assert per_critic.max() < setup["tol"] and global_mode[0] > 0.3
 
 
+@app.function
+def test_lag_error_is_a_product_and_its_rms_matches():
+    # Identity sin x - sin y = 2 cos((x + y) / 2) sin((x - y) / 2) on a grid, and the RMS over one cycle
+    # (200,000 grid points, exact for trigonometric polynomials of low degree up to rounding).
+    phi = np.linspace(0.0, 1.0, 200_001)[:-1]
+    for amp in (0.2, 0.5, 1.3):
+        for d in (0.0, 0.07, 0.25, 0.5, 0.8, 1.0):
+            e = lag_error(phi, d, amp)
+            assert np.allclose(e, -2.0 * amp * np.sin(np.pi * d) * np.cos(2.0 * np.pi * phi - np.pi * d), atol=1e-12)
+            assert abs(math.sqrt(float(np.mean(e * e))) - float(lag_rms(d, amp))) < 1e-9
+
+
+@app.function
+def test_cycle_mean_pay_matches_a_grid_average():
+    # The Bessel form against the mean of the kernel over 200,000 phases of one cycle.
+    phi = np.linspace(0.0, 1.0, 200_001)[:-1]
+    for amp, sigma in [(0.5, 0.4), (0.5, 0.3), (1.0, 1.5), (0.2, 0.05)]:
+        for d in (0.0, 0.1, 0.25, 0.5, 0.9):
+            grid = float(np.mean(kernel(lag_error(phi, d, amp), sigma)))
+            assert abs(grid - float(cycle_mean_pay(d, amp, sigma))) < 1e-9
+
+
+@app.function
+def test_time_index_pay_beats_and_phase_index_pay_does_not_drift():
+    # The seeded runs are deterministic. Without a tempo error the clip clock pays 1 everywhere. With 10 %, the lag
+    # reaches half a cycle at t = 5 T, the lowest cycle mean; at t = 10 T the swing is back in step.
+    # With eps = 0, the phase reference pays 1. With eps > 0 its pay stays the same in the first and the second half.
+    setup = swing_setup()
+    flat = swing_pays(0.0, 0.0, setup)
+    assert np.allclose(flat["time"], 1.0) and np.allclose(flat["phase"], 1.0)
+    run = swing_pays(10.0, 0.03, setup)
+    t, period = run["t"], setup["period"]
+    cycles = [float(run["time"][(t >= c * period) & (t < (c + 1) * period)].mean()) for c in range(10)]
+    assert int(np.argmin(cycles)) in (4, 5)
+    worst = float(cycle_mean_pay(0.5, setup["amplitude"], setup["sigma"]))
+    assert min(cycles) < worst + 0.05 and cycles[0] > 0.9 and cycles[9] > 0.9
+    half = t.size // 2
+    assert abs(float(run["phase"][:half].mean()) - float(run["phase"][half:].mean())) < 0.02
+    again = swing_pays(10.0, 0.03, setup)
+    assert np.array_equal(run["phase"], again["phase"])
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -606,6 +702,8 @@ def _(mo):
     |---|---|
     | HALO in the map of repositories: status and notes | [`third_party/NAVIGATION.md`](../../third_party/NAVIGATION.md) |
     | A humanoid walking policy trained with PPO | [`integrations/asimov_1/README.md`](../../integrations/asimov_1/README.md) |
+    | A motion phase learned from data, and the phase as a gait clock: Stage 2 and section 11 | [`integrations/ai4animation/README.md`](../../integrations/ai4animation/README.md) |
+    | `fft_parameters`, `manifold` and `advance` of that phase | [`integrations/ai4animation/phase.py`](../../integrations/ai4animation/phase.py) |
     | PPO, DQN and SAC by hand | [`reinforcement_learning/README.md`](../../reinforcement_learning/README.md) |
     | Score function and baseline | [`interactive_math/rl/06_policy_gradient.py`](06_policy_gradient.py) |
     | Advantage estimates with GAE | [`interactive_math/rl/07_gae.py`](07_gae.py) |
@@ -772,6 +870,117 @@ def _(kernel_widget, mo, pay_now, peak_now, slope_now):
     The [survival term]({_src["survival"]}) adds {_bonus["survival"]:.1f}.
     A [comment above the velocity terms]({_src["velocity_comment"]}) states the rule of this section.
     A wider kernel saturates near the pay of one, and then its slope fades.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    _src = halo_sources()
+    _s = swing_setup()
+    mo.md(rf"""
+    The error $e$ also has a part in time. HALO moves its reference one clip frame forward at each control step.
+    Source: [`mdp/commands.py`]({_src["time_index"]}). So the reference runs on the clock of the clip.
+    Take one link that swings about one axis as $q = A\sin(2\pi\phi)$. The motion phase $\phi$ counts cycles.
+    A robot that lags the reference by $d$ cycles has the error $e = -2A\sin(\pi d)\cos(2\pi\phi - \pi d)$.
+    Over one cycle its root mean square is $\sqrt2\,A\,|\sin(\pi d)|$.
+    A tempo error of $\Delta$ makes the lag grow: $d = \Delta\,t/T$ for the period $T$.
+    So the pay of a clock-driven reference fades, and the slope fades with it.
+    A second reference looks up the pose at an estimate $\hat\phi$ of the robot's own phase.
+    Then $d$ is only the error of that estimate, and it does not grow.
+    The price: this reference no longer pays for the tempo. Another term must ask for it.
+    DeepPhase learns such a phase from motion data. A periodic autoencoder fits $A\sin(2\pi(Ft - S)) + B$ to each latent curve.
+    The phase is the point $(A\sin 2\pi S,\ A\cos 2\pi S)$ on a circle. It turns with the frequency $F$.
+    Source: Starke, Mason and Komura (2022), DeepPhase, *ACM Transactions on Graphics* 41(4), equations 2, 3, 8 and 9.
+    The widget uses $A = {_s["amplitude"]}$ rad, $T = {_s["period"]:.0f}$ s and $\sigma = {_s["sigma"]}$ rad, the tolerance of the body orientation term.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(TangleLatex, UNCERTAINTY, mo):
+    swing_widget = mo.ui.anywidget(
+        TangleLatex(
+            latex=(
+                r"\begin{aligned}"
+                r"d_{\text{clock}}(t) &= \note{tp}{\tangle{tempo}}\,\% \cdot t / T \\"
+                r"d_{\text{phase}}(t) &= \note{pe}{\tangle{eps}} \cdot \eta_t"
+                r"\end{aligned}"
+            ),
+            parameters={
+                "tempo": {"value": 8, "min_value": 0, "max_value": 25, "step": 1, "digits": 0, "color": UNCERTAINTY},
+                "eps": {"value": 0.03, "min_value": 0.0, "max_value": 0.2, "step": 0.01, "digits": 2,
+                        "color": UNCERTAINTY},
+            },
+            notes={"tp": "tempo error of the robot", "pe": "phase estimate error, in cycles"},
+            theme="light",
+        )
+    )
+    return (swing_widget,)
+
+
+@app.cell(hide_code=True)
+def _(ObservablePlot, mo, swing_widget):
+    _s = swing_setup()
+    _v, _v0 = swing_widget.values, swing_widget.committed_values
+    swing_now = swing_pays(_v["tempo"], _v["eps"], _s)
+    _before = swing_pays(_v0["tempo"], _v0["eps"], _s)
+    _names = ["clock of the clip", "own phase of the robot"]
+    _rows = [{"t": float(a), "r": float(b), "ref": _names[0]} for a, b in zip(swing_now["t"], swing_now["time"])]
+    _rows += [{"t": float(a), "r": float(b), "ref": _names[1]} for a, b in zip(swing_now["t"], swing_now["phase"])]
+    _gone = [{"t": float(a), "r": float(b)} for a, b in zip(_before["t"], _before["time"])]
+    _plot = ObservablePlot(
+        """
+        Plot.plot({
+            width, height, marginTop: 30, marginBottom: 40, style: { fontSize: "12px" },
+            color: { legend: true, domain: names, range: ["#b45b1b", "#147a68"] },
+            x: { domain: [0, span], label: "time t in s →", labelOffset: 34 },
+            y: { domain: [0, 1.02], grid: true, label: "↑ pay r of the swing" },
+            marks: [
+                Plot.line(gone, { x: "t", y: "r", stroke: "#888888", strokeDasharray: "4,4", strokeWidth: 1 }),
+                Plot.line(rows, { x: "t", y: "r", stroke: "ref", z: "ref", strokeWidth: 1.4 }),
+            ],
+        })
+        """,
+        variables={"rows": _rows, "gone": _gone, "names": _names, "span": _s["duration"]},
+        width=680,
+        height=260,
+    )
+    mo.vstack(
+        [
+            swing_widget,
+            _plot,
+            mo.md(
+                rf"""
+                The pay $r = \exp(-e^2/\sigma^2)$ at each control step of {_s["dt"]} s, for one swing and two references.
+                Orange: the reference runs on the clock of the clip. Green: it reads the robot's phase, with a seeded error $\eta_t$.
+                The dashed gray line is the orange pay before your last drag.
+                """
+            ),
+        ],
+        gap=0.6,
+    )
+    return (swing_now,)
+
+
+@app.cell(hide_code=True)
+def _(mo, swing_now, swing_widget):
+    _s = swing_setup()
+    _tempo = swing_widget.values["tempo"]
+    _half = rf"The lag reaches half a cycle after {50.0 * _s['period'] / _tempo:.1f} s." if _tempo > 0 else "The lag stays zero."
+    mo.md(rf"""
+    **Analogy.** A dancer follows a recording of the music. If she dances a little slow, she drifts off the beat, even with perfect steps.
+    A drummer who plays to her steps never drifts. But he also never tells her to hurry.
+
+    **Do.** Predict first, then drag to check:
+
+    1. Set the tempo error to 0. Which reference pays more now?
+    2. Set the tempo error to 10 %. At which time does the orange pay reach its lowest level?
+    3. Raise the phase error until the green pay drops to the orange mean. Is that phase error large?
+
+    **Observe.** Over {_s["duration"]:.0f} s the clock reference pays {float(swing_now["time"].mean()):.3f} on average, the phase reference {float(swing_now["phase"].mean()):.3f}.
+    {_half} One cycle at that lag pays {float(cycle_mean_pay(0.5, _s["amplitude"], _s["sigma"])):.3f} on average.
+    There the error has the root mean square {float(lag_rms(0.5, _s["amplitude"])):.3f} rad, against $\sigma = {_s["sigma"]}$ rad.
     """)
     return
 
@@ -1082,6 +1291,19 @@ def _(mo):
             There the slope is $2\exp(-1)/e$.
             The tests `test_slope_peaks_at_sigma_over_root_two` and `test_best_tolerance_for_an_error_is_the_error` check both on fine grids.
             """),
+            "Derivation: a timing lag as a tracking error": mo.md(r"""
+            The reference swings as $A\sin(2\pi\phi)$ and the robot as $A\sin(2\pi(\phi - d))$.
+            The identity $\sin x - \sin y = 2\cos\frac{x + y}{2}\sin\frac{x - y}{2}$ gives $e = -2A\sin(\pi d)\cos(2\pi\phi - \pi d)$.
+            The mean of $\cos^2$ over one cycle is $1/2$, so the root mean square is $\sqrt2\,A\,|\sin(\pi d)|$.
+            Write $k = (2A\sin(\pi d)/\sigma)^2$ and $\theta = 2\pi\phi - \pi d$. The pay is $\exp(-k\cos^2\theta)$.
+            With $\cos^2\theta = (1 + \cos 2\theta)/2$, its mean over one cycle is
+            $$\bar r(d) = e^{-k/2}\,\frac{1}{2\pi}\int_0^{2\pi} e^{-(k/2)\cos u}\,du = e^{-k/2}\,I_0(k/2).$$
+            $I_0$ is the modified Bessel function of order zero, `np.i0`. The mean is lowest at $d = 1/2$.
+            Only a periodic swing gets its pay back after a full cycle of lag. A walk also moves the pelvis forward.
+            DeepPhase turns the phase forward with the learned frequency: $S(t + \Delta t) = S(t) - F\,\Delta t$, equation 9.
+            Tests: `test_lag_error_is_a_product_and_its_rms_matches`, `test_cycle_mean_pay_matches_a_grid_average`,
+            `test_time_index_pay_beats_and_phase_index_pay_does_not_drift`.
+            """),
             "Derivation: one lost body widens the kernel": mo.md(r"""
             Let one body have the error $e_h$ and the other $N-1$ bodies the error $e_r$. Then
             $$\begin{aligned} r &= \exp\Big(-\frac{e_h^2 + (N-1)\,e_r^2}{N\sigma^2}\Big) \\[4pt] &= \exp\Big(-\frac{(N-1)\,e_r^2}{N\sigma^2}\Big)\,\exp\Big(-\frac{e_h^2}{(\sigma\sqrt N)^2}\Big). \end{aligned}$$
@@ -1135,6 +1357,8 @@ def _(mo):
             mo.md(rf"""
             **Gap check.** If the answer did not come, reread section 3 and the last derivation.
             Then read the baseline part of [`rl/06_policy_gradient.py`](06_policy_gradient.py) and the [docstring of `multi_critic_ppo.py`]({_src["multi_critic"]}).
+            For the timing part of section 1, read Stage 2 of [`integrations/ai4animation/README.md`](../../integrations/ai4animation/README.md).
+            It tests how well a learned phase works as a clock. Its gap check notes that a real gait changes its frequency.
             """),
         ]
     )
