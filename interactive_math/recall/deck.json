@@ -1377,6 +1377,54 @@
    "tags": "interactive_math::robotics::21_lidar_inertial_odometry"
   },
   {
+   "id": "c38bebb9dba3",
+   "front": "Why does a pure turn of the camera show the focal length?",
+   "back": "A turn moves column u to f tan(arctan(u/f) - theta). No depth is in it. The edge moves (1 + u^2/f^2) times as far as the centre, and that ratio fixes f.",
+   "notebook": "interactive_math/robotics/22_focal_from_motion.py",
+   "title": "Which camera motion shows the focal length",
+   "tags": "interactive_math::robotics::22_focal_from_motion"
+  },
+  {
+   "id": "45071e26eb87",
+   "front": "Why can a pure forward or sideways move not show the focal length?",
+   "back": "u2 = (uZ - f t_x) / (Z - t_z). The depths are unknown, so k f, k Z, k t_z and t_x explain the same tracks for every k.",
+   "notebook": "interactive_math/robotics/22_focal_from_motion.py",
+   "title": "Which camera motion shows the focal length",
+   "tags": "interactive_math::robotics::22_focal_from_motion"
+  },
+  {
+   "id": "676e364e6bee",
+   "front": "A metric depth network gets a focal length 20 % too long. What happens to a forward flight?",
+   "back": "Every depth grows by 20 %, so the forward path grows by 20 %. Lateral positions stay right, because X = uZ/f.",
+   "notebook": "interactive_math/robotics/22_focal_from_motion.py",
+   "title": "Which camera motion shows the focal length",
+   "tags": "interactive_math::robotics::22_focal_from_motion"
+  },
+  {
+   "id": "4dac10ef0856",
+   "front": "A metric depth network gets a focal length 20 % too long. What happens to a sideways flight?",
+   "back": "The path keeps its true size: f t_x / Z stays the same when f and Z both grow by k. The depth map is still 20 % too deep.",
+   "notebook": "interactive_math/robotics/22_focal_from_motion.py",
+   "title": "Which camera motion shows the focal length",
+   "tags": "interactive_math::robotics::22_focal_from_motion"
+  },
+  {
+   "id": "5a067b2190bc",
+   "front": "How does the best possible focal error scale with the turn and the pixel noise?",
+   "back": "sigma_f is proportional to sigma / theta for small turns: twice the turn, half the error.",
+   "notebook": "interactive_math/robotics/22_focal_from_motion.py",
+   "title": "Which camera motion shows the focal length",
+   "tags": "interactive_math::robotics::22_focal_from_motion"
+  },
+  {
+   "id": "db4e70349f0d",
+   "front": "Where does ViPE give the focal length to its metric depth network?",
+   "back": "vipe/priors/depth/moge.py L147-L164: MoGe-2 gets fov_x from the current focal length.",
+   "notebook": "interactive_math/robotics/22_focal_from_motion.py",
+   "title": "Which camera motion shows the focal length",
+   "tags": "interactive_math::robotics::22_focal_from_motion"
+  },
+  {
    "id": "06126f2fed93",
    "front": "Write the Bellman equation of this notebook and name each part.",
    "back": "V(s) = R(s) + γ max_a Σ_s' P(s'|s,a) V(s') in every free cell. The parts: the reward now, the discount, the best move, the chance of each next cell, its value. In a goal or cliff cell, V(s) = R(s).",

@@ -88,7 +88,7 @@ flowchart TD
 ### Notebook map
 
 The status `done` in `curriculum.json` tells that all 8 checks pass.
-On 2026-12-08, all 45 notebooks have the status `done`.
+On 2026-12-08, all 46 notebooks have the status `done`.
 Some lessons are course files without a license, or private notes.
 The public copy of this repository leaves them out and shows their names without a link.
 
@@ -130,6 +130,7 @@ The public copy of this repository leaves them out and shows their names without
 | 19 | [MPPI: control by weighted random rollouts](robotics/19_mppi.py) | [`fundamentals/mppi/README.md`](../fundamentals/mppi/README.md) |
 | 20 | [The linear solve of MPC: Schur complement and preconditioned CG](robotics/20_pcg_mpc.py) | [`fundamentals/gpu_mpc/README.md`](../fundamentals/gpu_mpc/README.md) |
 | 21 | [LiDAR-inertial odometry: IMU drift, point-to-plane updates, degeneracy](robotics/21_lidar_inertial_odometry.py) | [`integrations/plain_slam/README.md`](../integrations/plain_slam/README.md) |
+| 22 | [Which camera motion shows the focal length](robotics/22_focal_from_motion.py) | [`integrations/vipe/README.md`](../integrations/vipe/README.md) |
 
 #### Reinforcement learning (`rl/`)
 
@@ -278,7 +279,7 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 
 | Item | Value |
 |---|---|
-| Cards | `recall/deck.json`: 268 cards from 45 notebooks. |
+| Cards | `recall/deck.json`: 274 cards from 46 notebooks. |
 | Schedule | 5 boxes. A known card moves up one box. It comes back after 2, 4, 8, then 16 days. A missed card goes back to box 1 and comes back the next day. |
 | Progress | `~/.interactive_math/recall_state.json`, outside the repository. |
 
@@ -296,7 +297,7 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 "$IM/venv/bin/python" interactive_math/recall/build_deck.py
 ```
 
-The script prints `268 cards from 45 notebooks` and writes `recall/deck.json` and `recall/deck.tsv`.
+The script prints `274 cards from 46 notebooks` and writes `recall/deck.json` and `recall/deck.tsv`.
 The id of a card comes from its notebook path and its question.
 Thus the recall app keeps the progress of a card when its question stays the same.
 

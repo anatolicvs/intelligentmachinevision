@@ -2,7 +2,7 @@
 
 ## Overview
 
-Each of the 45 marimo notebooks of `interactive_math/` has a Kaggle copy. The copy runs on a Kaggle CPU machine without marimo and without internet.
+Each of the 46 marimo notebooks of `interactive_math/` has a Kaggle copy. The copy runs on a Kaggle CPU machine without marimo and without internet.
 A learner changes the numbers of a formula in code and runs the cells again. A slider shows each number of the formula on a grid of values.
 The slider works on the static Kaggle page too, so a reader can explore without a session.
 
@@ -104,7 +104,7 @@ flowchart LR
 | [`build_kaggle.py`](build_kaggle.py) | The converter. `build(rel)` returns the notebook and its facts. |
 | [`imshim.py`](imshim.py) | The shim that each notebook writes and imports |
 | [`collect_runs.py`](collect_runs.py) | Writes `kaggle_runs.json` from the downloaded `proof.json` files |
-| [`notebooks/`](notebooks/index.json) | The 45 notebooks without outputs, and `index.json` with title, slug and counts |
+| [`notebooks/`](notebooks/index.json) | The 46 notebooks without outputs, and `index.json` with title, slug and counts |
 | [`tests/test_build_kaggle.py`](tests/test_build_kaggle.py) | Tests of the parser, the links, the layout, the shim and four notebook runs |
 
 ## Verification
@@ -122,6 +122,7 @@ On 2026-12-08, we checked the converter, the local runs and the Kaggle runs:
 | Converter, 45 notebooks | `pytest interactive_math/kaggle/tests` with `IM_KAGGLE_PYTHON` | 19 of 19 tests pass. The new test covers a cell with an f-string line at column 0, as in `rl/11`. |
 | Local runs, 45 notebooks | nbclient, Python 3.12.16, numpy 2.5.5, scipy 1.18.1, 8 notebooks at a time | 45 of 45 notebooks run without an error. 658 of 658 tests pass. 592 of 592 values agree with the marimo notebooks. The wall time of a run is 2.7 to 12.9 s. A notebook with outputs has 0.61 to 8.68 MB. |
 | Local runs as a machine account | The same, with `USER=root LOGNAME=root` | 45 of 45 notebooks run without an error. 658 of 658 tests pass. 592 of 592 values agree. |
+| Notebook 46, `robotics/22_focal_from_motion` | `build_kaggle.py --all`, the converter tests, then one nbclient run (kaggle venv) | `index.json` has 46 entries. 19 of 19 converter tests pass. The notebook runs 32 cells with 0 errors. |
 
 We did not run the 4 new notebooks on Kaggle.
 <!-- verification: end -->

@@ -4,6 +4,7 @@ A robot can learn from videos of people and of other robots. But a video is flat
 A robot needs three facts for each frame. Where was the camera? How wide was its lens? How far is each pixel?
 [ViPE][up], the Video Pose Engine of NVIDIA, gives these three things from an ordinary video.
 This lesson builds the core of ViPE in small, in NumPy. It then runs the real ViPE on a sample video of a robot.
+Last, it runs ViPE on 160 MuJoCo drone videos and compares each output with the exact ground truth.
 
 ## Overview
 
@@ -23,9 +24,9 @@ ViPE is a keyframe SLAM system in the style of DROID-SLAM. It adds three ideas f
 | Paper | [ViPE: Video Pose Engine for 3D Geometric Perception][paper], Huang, Zhou, Rabeti and others, NVIDIA, arXiv 2508.10934 |
 | Input | A video; nothing else |
 | Output | For each frame: camera pose, focal length and principal point, metric depth map, instance mask |
-| This lesson | 7 NumPy modules, 34 tests, numbers in [`results/`](results/) |
+| This lesson | 7 NumPy modules, 10 modules for the drone test in [`drone/`](drone/), 56 tests, numbers in [`results/`](results/) |
 | Lesson code | Own code from the paper. The lesson copies no upstream code |
-| Upstream runs here | 10 settings on `assets/examples/DynamicRobot.mp4`, two Slurm jobs, one A100 GPU each |
+| Upstream runs here | 10 settings on `assets/examples/DynamicRobot.mp4`, two Slurm jobs, one A100 GPU each. 480 runs on 160 drone videos with ground truth, Slurm 26188281, 4 H200 GPUs (Task 11) |
 
 ```mermaid
 flowchart LR
@@ -54,6 +55,7 @@ flowchart LR
 | Error measures | Section 4 of the paper | [`metrics.py`](metrics.py) | LightGlue points |
 | Use for a robot | Not in ViPE | [`lift.py`](lift.py) | A hand tracker |
 | Real runs | [`run.py`][runpy] | [`upstream_run.py`](upstream_run.py), [`upstream_summary.py`](upstream_summary.py) | Nothing: the real ViPE runs |
+| Ground-truth test | Not in ViPE | [`drone/`](drone/): MuJoCo drone videos, [`drone/run_vipe.py`](drone/run_vipe.py), [`drone/gt_metrics.py`](drone/gt_metrics.py) | Real camera effects: blur, rolling shutter, distortion |
 
 ### Source rule
 
@@ -70,6 +72,9 @@ A longer private note, `vipe.md` in the private digests folder, holds the full d
 | Upstream splat function | Ran as an oracle on a CPU | `test_upstream_splat_weights` |
 | Real ViPE, 9 settings | Ran: Slurm 26173653, one A100-PCIE-40GB, 379 s | [`results/upstream_vipe.json`](results/upstream_vipe.json) |
 | Real ViPE, robot mask with dense depth | Ran: Slurm 26173690, one A100-SXM4-40GB, 137.5 s | [`results/upstream_vipe.json`](results/upstream_vipe.json) |
+| Drone videos with ground truth, 160 | Rendered on a CPU in 89.8 s; PPO policy passed all gates in 32 of 48 tries | `flights.json` of the render stage, Task 11 |
+| Real ViPE on the drone videos, 3 settings | Ran: Slurm 26188281, 4 H200 NVL, 480 runs in 1525 s, all exit 0 | [`results/drone_vipe.json`](results/drone_vipe.json) |
+| Lesson BA and corner tracks on the drone videos | Ran on a CPU, 574 s with 12 worker processes | [`results/drone_vipe.json`](results/drone_vipe.json), keys `lesson_ba`, `tracks` |
 | Default dense depth (UniDepth-L, Depth Anything V2 Base) | Did not run: weights under a non-commercial license | Section "What did not run" |
 | Sparse tracks of cuVSLAM | Did not run: the package `vslam` is missing | Section "What did not run" |
 | Benchmarks of the paper | Did not run | Section "What did not run" |
@@ -136,7 +141,7 @@ Run each command in the root folder of the repository.
    PYTHONNOUSERSITE=1 .pixi/envs/pora/bin/python -m pytest -q integrations/vipe
    ```
 
-   Expected: `34 passed`.
+   Expected: `56 passed`.
 
 2. Run the short tour on one CPU core.
 
@@ -687,6 +692,258 @@ Without the prior, the scale is arbitrary.
 **Gap check.** The shuttle test measures consistency, not accuracy. Two runs can agree and both be wrong.
 The masked runs also agree with the direction in the video: right and back, while the robot gets smaller. That is an observation, not a measurement.
 
+### Task 11: ground truth from a simulator, ViPE on drone video
+
+Task 10 had no ground truth. A simulator has it for every frame: the focal length, the camera pose and the depth of each pixel.
+This task flies the Skydio X2 of the drone course in MuJoCo and records its front camera.
+Then the real ViPE runs on each video, and each output meets its true value.
+
+```mermaid
+flowchart LR
+    FL["Flights<br/>PPO policy + 4 scripted motions<br/>16 seeds each"] --> R["MuJoCo render<br/>plain and textured scene"]
+    R --> V["video.mp4<br/>640 x 480"]
+    R --> GT["gt.npz<br/>pose, K, depth"]
+    V --> VP["real ViPE<br/>dense, fixedK, gtK"]
+    VP --> EV["errors<br/>focal, ATE, RPE, scale, depth"]
+    GT --> EV
+    GT --> LB["lesson BA<br/>true flow + noise"]
+    V --> FT["feature tracks<br/>Shi-Tomasi + Lucas-Kanade"]
+    GT --> FT
+```
+
+The first card is the bridge between two camera conventions. MuJoCo and OpenGL look along -z with y up. OpenCV and ViPE look along +z with y down.
+The two frames differ by a turn of 180° about the x axis ([`conventions.py`](drone/conventions.py)).
+
+```math
+T^{\mathrm{cv}}_{wc} = \begin{bmatrix} \textcolor{#3078db}{R^{\mathrm{mj}}_{wc}}\,\textcolor{#7d6cc4}{\mathrm{diag}(1,-1,-1)} & \textcolor{#3078db}{p} \\ 0 & 1 \end{bmatrix}, \qquad \textcolor{#168874}{f} = \frac{H/2}{\tan(\textcolor{#7d6cc4}{\mathrm{fovy}}/2)}, \qquad c_x = \frac{W - 1}{2}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#3078db}{R^{\mathrm{mj}}_{wc}} &\quad \textcolor{#3078db}{\textbf{MuJoCo camera axes}\text{: columns of cam\_xmat}}
+\\ \textcolor{#7d6cc4}{\mathrm{diag}(1,-1,-1)} &\quad \textcolor{#7d6cc4}{\textbf{axis change}\text{: y and z change sign}}
+\\ \textcolor{#3078db}{p} &\quad \textcolor{#3078db}{\textbf{camera centre}\text{: cam\_xpos, metres}}
+\\ \textcolor{#168874}{f} &\quad \textcolor{#168874}{\textbf{true focal length}\text{: pixels}}
+\\ \textcolor{#7d6cc4}{\mathrm{fovy}} &\quad \textcolor{#7d6cc4}{\textbf{vertical field of view}\text{: 90 degrees on the X2}}
+\end{aligned}
+```
+
+| Item | MuJoCo camera | OpenCV and ViPE |
+|---|---|---|
+| Viewing direction | -z | +z |
+| Image up | +y | -y |
+| Image right | +x | +x |
+| Pose that the code reads or writes | `data.cam_xpos`, `data.cam_xmat` (columns: camera axes in the world) | `pose/NAME.npz`: camera to world, 4 x 4 |
+| Principal point | image centre: (W/2, H/2) with pixel edges at integers | (W - 1)/2 with pixel centres at integers; ViPE writes W/2 |
+| Depth of the depth render | distance along the viewing axis (test `test_depth_render_is_planar_depth_along_the_axis`) | the same: ViPE depth is along the camera axis |
+
+The second card holds the error measures ([`gt_metrics.py`](drone/gt_metrics.py)). I fixed the protocol before I read the first ViPE output. One measure came later (`rot_err_fit_deg`, below).
+
+```math
+\text{ATE} = \min_{\textcolor{#7d6cc4}{s},R,t}\sqrt{\frac{1}{N}\sum_{k}\left\lVert \textcolor{#168874}{p^{*}_k} - \left(\textcolor{#7d6cc4}{s}\,R\,\textcolor{#3078db}{p_k} + t\right)\right\rVert^2}, \qquad \text{AbsRel} = \frac{1}{|\Omega|}\sum_{u \in \Omega} \frac{\left|\textcolor{#3078db}{d[u]} - \textcolor{#168874}{d^{*}[u]}\right|}{\textcolor{#168874}{d^{*}[u]}}
+```
+
+```math
+% legend
+\begin{aligned}
+\textcolor{#7d6cc4}{s} &\quad \textcolor{#7d6cc4}{\textbf{scale of the fit}\text{: Sim(3); s = 1 for SE(3)}}
+\\ \textcolor{#168874}{p^{*}_k} &\quad \textcolor{#168874}{\textbf{true camera centre}\text{: MuJoCo, frame k}}
+\\ \textcolor{#3078db}{p_k} &\quad \textcolor{#3078db}{\textbf{ViPE camera centre}\text{: frame k}}
+\\ \textcolor{#3078db}{d[u]} &\quad \textcolor{#3078db}{\textbf{ViPE depth}\text{: metres, no scale fit}}
+\\ \textcolor{#168874}{d^{*}[u]} &\quad \textcolor{#168874}{\textbf{true depth}\text{: 0.1 m to 20 m only}}
+\end{aligned}
+```
+
+The scale ratio 1/s says how large the ViPE path is against the true path. A turn on the spot has no path, so it has no scale ratio.
+
+The flights and the two scenes ([`flights.py`](drone/flights.py), [`scenes.py`](drone/scenes.py)):
+
+| Motion | What the X2 does | Frames | What it tests |
+|---|---|---|---|
+| `ppo` | The PPO policy of the drone lesson flies a random track with random mass, motors and wind. Only flights that pass all gates count | 50 each second, until the finish | A real racing flight: turns and moves together |
+| `yaw` | A turn of 80° about the optical centre, no move | 120 at 25 each second | Task 5: a turn shows the focal length |
+| `forward` | 2.5 m along the camera axis, no turn | 120 at 25 each second | A move along the axis hides the focal length |
+| `sideways` | 2.0 m to the image right, no turn | 120 at 25 each second | A move across the axis hides it too |
+| `hover` | A drift of 2 cm and 0.5° | 120 at 25 each second | Almost no motion |
+
+| Scene | Floor | Walls | Why |
+|---|---|---|---|
+| `plain` | Checker floor with a mirror reflection of 0.2, as the drone lessons render it | None: a sky | The look of the drone lessons |
+| `textured` | Random noise texture, no reflection | Four walls with random noise texture | Many trackable corners in every direction |
+
+Each seed draws a new start point and heading. The two scenes use the same flights, so each scene comparison uses pairs.
+The scene change also removes the mirror reflection. So a difference between the scenes has two causes, not one.
+
+**Analogy.** A driving test on a closed track with a GPS logger. The examiner knows where the car was at each moment.
+
+**Do.**
+
+1. Run the tests of the conventions and the error measures.
+
+   ```bash
+   PYTHONNOUSERSITE=1 MUJOCO_GL=egl .pixi/envs/pora/bin/python -m pytest -q integrations/vipe/tests/test_vipe_drone.py
+   ```
+
+2. Render the videos with their ground truth. The command needs the drone lesson environment.
+
+   ```bash
+   source tools/env.sh
+   env -u PYTHONPATH PYTHONNOUSERSITE=1 PYTHONPATH=$PWD MUJOCO_GL=egl $IMV_DATA/drone_mujoco/venv/bin/python \
+     -m integrations.vipe.drone.render --out $IMV_DATA/vipe_drone/videos --seeds 16 \
+     --policy $IMV_DATA/drone_mujoco/runs/26187208/AB_s0/final.pt
+   ```
+
+3. Run ViPE on all videos, then the evaluation. The job renders the videos too, if step 2 did not run.
+
+   ```bash
+   tools/submit.sh slurms/vipe_drone.sh
+   ```
+
+4. Make the figures.
+
+   ```bash
+   source tools/env.sh
+   env -u PYTHONPATH PYTHONNOUSERSITE=1 PYTHONPATH=$PWD $IMV_DATA/vipe/venv/bin/python -m integrations.vipe.drone.plots \
+     --videos $IMV_DATA/vipe_drone/videos --runs $IMV_DATA/vipe_drone/vipe
+   ```
+
+**Observe.** Slurm job 26188281 ran all 480 ViPE runs (160 videos, 3 settings) on 4 NVIDIA H200 NVL in 1525 s. All runs exit 0.
+The numbers are in [`results/drone_vipe.json`](results/drone_vipe.json); each video is in [`results/drone_vipe_videos.json`](results/drone_vipe_videos.json).
+Each cell has 16 flights: the mean, then the 95 % t interval in brackets. A median follows where a few runs dominate the mean.
+
+| Setting | What ViPE does |
+|---|---|
+| `dense` | The default pipeline, as in [`upstream_run.py`](upstream_run.py). GeoCalib gives the first focal length. The BA frees it. MoGe-2 gives the depth prior |
+| `fixedK` | `pose_only`; the focal length stays at the GeoCalib value |
+| `gtK` | `pose_only`; the focal length stays at the true 240 px. [`run_vipe.py`](drone/run_vipe.py) replaces the GeoCalib field of view with the true 90° at run time |
+
+Focal length error in %, key `focal_err_pct` ([figure](figures/drone_focal.png)):
+
+| Motion | Scene | GeoCalib alone (`fixedK`) | ViPE (`dense`) | Lesson BA, exact flow, start +20 % |
+|---|---|---|---|---|
+| PPO racing | plain | 11.7 [8.6, 14.8] | 0.25 [0.14, 0.37] | 1.2 [-1.4, 3.8]; median 0.01 |
+| PPO racing | textured | 3.8 [1.7, 5.9] | 0.36 [0.26, 0.45] | 0.28 [-0.35, 0.91] |
+| Yaw only | plain | 11.4 [8.4, 14.3] | 0.21 [0.14, 0.28] | 0.02 [-0.01, 0.05] |
+| Yaw only | textured | -8.8 [-10.4, -7.2] | 0.03 [0.02, 0.04] | 0.01 [-0.01, 0.04] |
+| Forward only | plain | 26.2 [23.8, 28.5] | -6 [-70, 58]; median -89 | 62 [-29, 154]; median 3.8 |
+| Forward only | textured | -13.6 [-15.5, -11.8] | -55 [-102, -8]; median -98 | 171 [19, 323]; median 16 |
+| Sideways only | plain | 24.7 [21.7, 27.7] | 274 [211, 337] | 18.9 [17.8, 20.0] |
+| Sideways only | textured | -12.0 [-14.7, -9.2] | 1357 [1251, 1463] | 20.7 [19.3, 22.1] |
+| Hover | plain | 31.7 [28.4, 35.0] | 17.5 [-2.5, 37.4]; median 4.7 | 0.08 [-0.53, 0.70] |
+| Hover | textured | -13.4 [-15.9, -11.0] | 13.5 [-5.2, 32.2]; median 3.7 | 0.08 [-0.36, 0.51] |
+
+What the focal lengths say:
+
+- A turn shows the focal length, as Task 5 predicts. ViPE ends within 0.4 % on yaw and PPO flights. GeoCalib alone was 4 % to 12 % off on the same videos.
+- A pure move does not show it. All 32 forward runs end more than 50 % off. 6 of them end with a focal length of 0 px or less.
+- ViPE adds its focal step with no lower limit ([`retractor.py` L53-L64][retractor]). It also skips each camera with a focal length of 0 or less. So a focal length that crosses 0 stays there.
+- On sideways flights the focal length runs away: +274 % and +1357 %. The lesson BA keeps its first guess there (+19 %, +21 %): the BA has no reason to move it.
+- A hover wobbles by 0.5° only. The median focal error is 4.7 % and 3.7 %. But 4 plain runs and 1 textured run end more than 40 % off.
+
+Path and scale, keys `ate_sim3_m`, `ate_se3_m`, `scale_ratio` ([figure](figures/drone_paths.png)). The PPO flights are 8.3 m to 8.6 m long; forward 2.5 m, sideways 2.0 m:
+
+| Motion | Scene | Sim(3) ATE, `dense` | SE(3) ATE, `dense` | Scale ratio, `dense` | Scale ratio, `gtK` | Sim(3) ATE, `gtK` | Sim(3) ATE, lesson BA |
+|---|---|---|---|---|---|---|---|
+| PPO racing | plain | 35.0 cm [24.0, 45.9] | 117 cm [98, 135] | 1.39 [1.27, 1.51] | 1.39 [1.26, 1.51] | 39.1 cm [25.2, 52.9] | 1.15 cm [0.33, 1.96] |
+| PPO racing | textured | 10.1 cm [7.8, 12.3] | 159 cm [155, 162] | 0.38 [0.37, 0.40] | 0.38 [0.37, 0.39] | 10.0 cm [7.7, 12.2] | 0.78 cm [0.47, 1.10] |
+| Forward only | plain | 52.0 cm [42.8, 61.3] | median 68 cm | median 1.74 | 0.90 [0.61, 1.20] | 61.2 cm [57.4, 65.1] | median 0.52 cm |
+| Forward only | textured | 26.4 cm [13.7, 39.1] | median 393 cm | median 13.6 | 0.56 [0.55, 0.57] | 0.2 cm [0.2, 0.2] | median 0.33 cm |
+| Sideways only | plain | 35.0 cm [29.2, 40.9] | 52 cm [39, 64] | 1.78 [1.35, 2.22] | 0.65 [0.49, 0.80] | 41.6 cm [36.2, 46.9] | 0.16 cm [0.13, 0.19] |
+| Sideways only | textured | 0.3 cm [0.2, 0.3] | 12 cm [9, 16] | 1.21 [1.15, 1.28] | 0.52 [0.50, 0.53] | 0.1 cm [0.1, 0.1] | 0.12 cm [0.10, 0.15] |
+| Yaw only | plain | no path | 0.7 cm [0.5, 0.9] | no path | no path | no path | no path |
+| Yaw only | textured | no path | 0.1 cm [0.1, 0.1] | no path | no path | no path | no path |
+| Hover | plain | no path | 1.9 cm [0.5, 3.4] | no path | no path | no path | no path |
+| Hover | textured | no path | 1.2 cm [1.1, 1.4] | no path | no path | no path | no path |
+
+What the paths say:
+
+- On PPO flights, ViPE gets the shape of an 8.4 m path. After a Sim(3) fit, the error is 10 cm (textured) and 35 cm (plain).
+- The size in metres is wrong: 1.39 and 0.38 times the true size. With the true focal length (`gtK`) the size stays the same. So the focal length is not the cause.
+- The scale comes from MoGe-2. Its dense depth is 1.32 times (plain) and 0.36 times (textured) the true depth on the same flights (next table).
+- With the true focal length, the textured forward and sideways paths are within 0.2 cm. So the forward failure of `dense` comes from the focal length alone.
+- The lesson BA shows the rule of Task 6 on exact flow ([figure](figures/drone_focal_scale.png)). A forward path grows with the focal error: scale 1.58 [1.07, 2.09] and 1.73 [1.07, 2.39]. A sideways path keeps scale 1.000 with a focal length 19 % and 21 % too long.
+- In the plain scene, the true focal length still leaves 61 cm and 42 cm. The lesson BA, on exact flow, gets 0.52 cm and 0.16 cm there. So the plain images break the matching of ViPE, not the geometry.
+- The plain scene has three possible causes. Sky fills half of each scripted frame (share 0.47 to 0.50). The floor pattern repeats. The floor mirrors the gates. This test does not separate the three.
+
+Depth of the `dense` runs, keys `depth_abs_rel`, `depth_delta1`, `depth_abs_rel_median_scaled`, `depth_depth_scale` ([figure](figures/drone_depth.png)):
+
+| Motion | Scene | AbsRel | δ < 1.25 | AbsRel after a median scale for each frame | Depth scale: median of d / d* |
+|---|---|---|---|---|---|
+| PPO racing | plain | 0.388 [0.322, 0.455] | 0.354 [0.245, 0.462] | 0.145 [0.129, 0.162] | 1.32 [1.23, 1.41] |
+| PPO racing | textured | 0.634 [0.610, 0.659] | 0.007 [0.004, 0.010] | 0.164 [0.150, 0.178] | 0.36 [0.34, 0.39] |
+| Yaw only | plain | median 0.433 | 0.188 [0.103, 0.272] | median 0.126 | 1.38 [1.20, 1.56] |
+| Yaw only | textured | 0.587 [0.481, 0.692] | 0.041 [0.034, 0.049] | median 0.169 | 0.48 [0.46, 0.49] |
+| Sideways only | plain | 11.3 [8.2, 14.5] | 0.003 [0.000, 0.006] | 0.212 [0.159, 0.264] | 13.0 [9.8, 16.3] |
+| Sideways only | textured | 11.8 [10.8, 12.7] | 0.000 [0.000, 0.000] | 0.145 [0.124, 0.165] | 12.6 [11.7, 13.5] |
+
+What the depth says:
+
+- The shape of the depth is right to about 15 %. On PPO flights, AbsRel after a median scale is 0.145 and 0.164.
+- The metric scale is not right. MoGe-2 makes the plain scene 1.32 times too deep and the textured hall 0.36 times too shallow.
+- A wrong focal length moves the depth too. ViPE runs MoGe-2 again with each new focal length ([`buffer.py` L267-L304][update-prior], [`moge.py` L147-L164][moge-fov]). The sideways runs end with depth 13.0 and 12.6 times too large.
+- The table leaves out the forward and hover cells. A few runs with a collapsed focal length dominate them. All cells are in `results/drone_vipe.json`.
+
+The rotation error after the position fit, `rot_err_deg`, is 98° to 133° on the yaw, forward and sideways flights. The fit of camera centres cannot see a turn about a straight path. So this measure has no meaning there.
+The added measure `rot_err_fit_deg` fits the orientations instead (test `test_position_fit_leaves_the_roll_of_a_straight_path_free`).
+With it, `dense` errs 1.15° [0.42, 1.88] (plain) and 0.12° [0.10, 0.15] (textured) on PPO flights. On yaw flights it errs 0.13° and 0.02°.
+
+Texture: the same flights in two scenes, keys `tracks` and `paired_texture_effect` ([figure](figures/drone_texture.png)). Corner tracks are Shi-Tomasi corners and pyramidal Lucas-Kanade, checked against the exact flow ([`features.py`](drone/features.py)):
+
+| Motion | Good tracks each frame, plain | Good tracks each frame, textured | Tracks more than 3 px off, plain | Tracks more than 3 px off, textured | Change of the `dense` Sim(3) ATE, textured minus plain |
+|---|---|---|---|---|---|
+| PPO racing | 355 [339, 371] | 555 [540, 571] | 16.6 % [14.2, 19.0] | 2.3 % [2.1, 2.4] | -24.9 cm [-36.4, -13.4] |
+| Yaw only | 425 [406, 443] | 529 [517, 540] | 0.03 % | 0.09 % | no path |
+| Forward only | 452 [436, 467] | 562 [544, 581] | 0.54 % | 0.35 % | -25.6 cm [-38.7, -12.6] |
+| Sideways only | 459 [431, 487] | 433 [417, 449] | 0.01 % | 0.11 % | -34.8 cm [-40.6, -28.9] |
+| Hover | 418 [386, 451] | 418 [402, 434] | 0.01 % | 0.11 % | no path |
+
+On PPO flights in the plain scene, one track in six is more than 3 px off. The 90th percentile of the track error is 14.7 px there, and 0.72 px in the textured hall.
+The textured hall has no ceiling. So the sky still fills 18 % to 20 % of a scripted frame and 5 % of a PPO frame.
+
+Runtime and GPU use, key `gpu_phases`. The runner first runs one video on each GPU and measures its peak memory. Then it fills each GPU to 70 % of its memory:
+
+| Phase | Runs | Runs on each GPU | Wall time | Runs each minute | Mean GPU use | Mean GPU memory | Peak GPU memory |
+|---|---|---|---|---|---|---|---|
+| `calibrate` | 4 | 1 | 124 s | 1.94 | 1.4 % | 1.1 % | 6.4 % |
+| `fill` | 476 | 8 | 1393 s | 20.5 | 91.7 % | 47.1 % | 68.2 % |
+
+- One run spends most of its time before the GPU starts. A calibrate run took 123.9 s; ViPE processed its 120 frames in 32.6 s (key `processing_s`).
+- So the GPU idles in a single run. Eight runs on each GPU give 10.6 times the throughput.
+- The 120 frames in 32.6 s are 3.7 frames each second on one H200. The paper gives 3 to 5 frames each second at 640 x 480 on an RTX 5090 (footnote 2).
+- The whole job processed 56,232 frames in 1521 s: 37 frames each second on 4 GPUs.
+- Over the whole job, the mean use of each GPU was 81.6 % to 85.4 %. The peak memory was 64 % to 68 % (`nvidia_smi.csv`, 152 samples for each GPU).
+
+The flights: the PPO policy passed all gates in 32 of 48 tries. 15 tries ended in a contact, 1 missed a gate (`flights.json` of the render stage).
+The test uses only the 32 good flights. Rendering the 160 videos took 89.8 s on CPU cores.
+
+What you learn here, as interview questions with the measured answer:
+
+| Question | Answer from this task |
+|---|---|
+| Why does a turn give the focal length and a forward move not? | Yaw flights: 0.21 % and 0.03 % error. Forward flights: all 32 runs more than 50 % off, 6 with a focal length of 0 or less |
+| A SLAM path has the right shape. Is it right in metres? | Not here: PPO Sim(3) ATE 10 cm, but SE(3) ATE 159 cm. The path is 0.38 times the true size |
+| Where does the metric scale of a monocular SLAM come from? | From the depth network. With the MoGe-2 prior, the dense depth is 0.36 times the true depth, and the path 0.38 times |
+| How do you tell a focal-length failure from a matching failure? | Run again with the true focal length. Textured forward: 26.4 cm to 0.2 cm, so the focal length. Plain forward: 52 cm to 61 cm, so the matching |
+| What does a wrong focal length do to a depth network that takes the intrinsics? | It moves the depth: sideways runs with +274 % and +1357 % focal error give depth 13.0 and 12.6 times too large |
+| Why can a rotation error after ATE alignment lie? | A position fit leaves the turn about a straight path free: 98° to 133° there. A fit of the orientations gives 0.02° to 0.23° on yaw and sideways flights |
+| Why does texture matter for visual odometry? | PPO, plain against textured: 355 against 555 good tracks, 16.6 % against 2.3 % bad tracks, Sim(3) ATE 25 cm worse |
+| How do you fill 4 GPUs with a job that waits for its start? | Measure the peak memory of one run. Then start 8 runs on each GPU: 1.94 to 20.5 runs each minute, 91.7 % GPU use |
+| What changes between the MuJoCo and the OpenCV camera? | A turn of 180° about x: `diag(1, -1, -1)`. The principal point moves by half a pixel. Depth is along the axis in both. Tests in [`test_vipe_drone.py`](tests/test_vipe_drone.py) |
+
+The notebook [`interactive_math/robotics/22_focal_from_motion.py`](../../interactive_math/robotics/22_focal_from_motion.py) lets you drag the turn, the move and the focal guess.
+It derives why a move fits every focal length, and why a forward path then grows with the focal guess.
+
+**Teach back.** A drone flies straight forward for 10 m. ViPE starts from a focal length 20 % too long. Say what happens to the focal length, to the depth and to the path.
+Expected answer: a move along the axis does not fix the focal length, so it drifts. Here it collapsed in most forward runs (median -89 % and -98 %).
+MoGe-2 then gets a wrong field of view, so the depth and the size of the path are wrong too.
+With the true focal length, the textured forward paths are within 0.2 cm.
+
+**Gap check.** The test uses rendered images: no motion blur, no rolling shutter, no lens distortion, no auto exposure. A real drone camera has all four.
+The PPO flights are simulation only; no real flight ran.
+The numbers hold for this ViPE setup (MoGe-2, small Prior Depth Anything), not for the default models of ViPE.
+The plain and textured scenes differ in texture and in the mirror floor. So a scene difference has two causes.
+
 ## API/Interface
 
 | Module | Function | Purpose |
@@ -703,16 +960,28 @@ The masked runs also agree with the direction in the video: right and back, whil
 | [`demo.py`](demo.py) | `main` | A short tour |
 | [`upstream_run.py`](upstream_run.py) | `prefetch`, `main` | The real ViPE in 10 settings |
 | [`upstream_summary.py`](upstream_summary.py) | `main` | The outputs of the real runs as `results/upstream_vipe.json` |
+| [`drone/conventions.py`](drone/conventions.py) | `c2w_opencv`, `intrinsics`, `focal_from_fovy`, `project_opencv`, `unproject_opencv`, `sky_mask` | MuJoCo camera to OpenCV camera (Task 11) |
+| [`drone/scenes.py`](drone/scenes.py) | `build_render_model`, `noise_texture`, `scene_option`, `zfar_m` | The `plain` and `textured` drone scenes |
+| [`drone/flights.py`](drone/flights.py) | `scripted`, `ppo`, `body_from_camera` | The five motions of the X2 |
+| [`drone/render.py`](drone/render.py) | `main` | Videos with exact pose, intrinsics and depth |
+| [`drone/run_vipe.py`](drone/run_vipe.py) | `main`, `patch_true_fov` | The real ViPE on all videos, several runs on each GPU |
+| [`drone/gt_metrics.py`](drone/gt_metrics.py) | `trajectory_errors`, `depth_frame`, `depth_errors`, `t_interval` | The error measures of Task 11 |
+| [`drone/lesson_ba.py`](drone/lesson_ba.py) | `build_scene`, `run` | The lesson BA on the true flow of a drone video |
+| [`drone/features.py`](drone/features.py) | `track_stats`, `true_next` | Corner tracks against the true flow |
+| [`drone/evaluate.py`](drone/evaluate.py) | `main`: `lesson`, `vipe`, `summary` | All numbers of `results/drone_vipe.json` |
+| [`drone/plots.py`](drone/plots.py) | `main` | The figures `figures/drone_*.png` |
 
 ## Verification
 
 | Check | Command | Result |
 |---|---|---|
-| Tests | `PYTHONNOUSERSITE=1 .pixi/envs/pora/bin/python -m pytest -q integrations/vipe` | 34 passed |
+| Tests | `PYTHONNOUSERSITE=1 MUJOCO_GL=egl .pixi/envs/pora/bin/python -m pytest -q integrations/vipe` | 56 passed |
 | Experiments | `PYTHONNOUSERSITE=1 .pixi/envs/pora/bin/python -m integrations.vipe.experiments --workers 12` | `results/results.json`, 93 s |
 | Real ViPE, first 9 settings | `tools/submit.sh slurms/vipe_upstream.sh` | Slurm 26173653, one A100-PCIE-40GB, 379 s, all settings exit 0 |
 | Real ViPE, one more setting | The same script with `SETTINGS=dense_robotmask` and `EARLIER_RUNS` | Slurm 26173690, one A100-SXM4-40GB, 137.5 s, exit 0 |
 | Build of the upstream environment | `uv sync --frozen --python 3.12` in the pixi tool environment | Exit 0; it builds the CUDA extension |
+| Ground-truth test on drone videos | `tools/submit.sh slurms/vipe_drone.sh` | Slurm 26188281, 4 H200 NVL, 1525 s, 480 runs exit 0, `results/drone_vipe.json` |
+| Notebook of Task 11 | `$IMV_DATA/interactive_math/venv/bin/python interactive_math/check.py --drag --wasm interactive_math/robotics/22_focal_from_motion.py` | 8 times PASS |
 
 ### Paper against code
 
@@ -727,14 +996,16 @@ The masked runs also agree with the direction in the video: right and back, whil
 | Mask in the depth fit | Static pixels (Section 3.3) | Mask sets only the quantile bounds ([`alignment.py` L44-L55][align-mask]) | Lesson: 0.59 % against 16.2 % in a worst case |
 | Splat weights | Bilinear | Weights outside [0, 1] for half of the positions ([`depth.py` L134-L143][splat-up]) | u = 2.7: 1.3 and -0.3 |
 | `ba_residual` in `NAME_info.pkl` | Not given | Always 0.0: a default value that no code sets ([`interface.py` L196][interface]) | 0.0 in all 10 runs |
+| Focal length update | Intrinsics are BA unknowns (Section 3.2.3) | The code adds each step with no lower limit. A focal length of 0 or less gets no more steps ([`retractor.py` L53-L64][retractor]) | 6 of 32 forward drone runs end at 0 px or less (Task 11) |
+| Depth prior after a focal change | Not given | MoGe-2 runs again with the new field of view ([`buffer.py` L267-L304][update-prior], [`moge.py` L147-L164][moge-fov]) | Sideways drone runs: focal +274 % and +1357 %, depth 13.0 and 12.6 times too large |
 
 ### Claims of the paper
 
-The lesson checks none of these numbers. They need the benchmarks and the default depth models.
+The lesson checks one of these numbers: the speed (Task 11). The others need the benchmarks and the default depth models.
 
 | Claim | Where in the paper |
 |---|---|
-| 3 to 5 frames each second at 640 x 480 on one RTX 5090 | Footnote 2 |
+| 3 to 5 frames each second at 640 x 480 on one RTX 5090 | Footnote 2. Task 11: 3.7 frames each second for one run at 640 x 480 on one H200 |
 | TUM: ATE 3.6 cm and 1.5 cm; focal error 1.8° and 0.6° | Table 1 |
 | KITTI: ATE 9.2 m | Table 2 |
 | Depth: RelAbs 0.21 on Sintel, 0.16 on ETH3D | Table 3 |
@@ -747,7 +1018,9 @@ The lesson checks none of these numbers. They need the benchmarks and the defaul
 - The lesson BA uses 8 keyframes and 300 grid pixels. ViPE uses up to 1024 keyframes and a grid at 1/8 of the image.
 - The moving box of the lesson moves exactly with the camera. Real objects move in many ways.
 - The lesson has a pinhole camera only. It does not estimate lens distortion.
-- The real runs use one video without ground truth. The shuttle test shows consistency only.
+- Task 10 uses one video without ground truth. The shuttle test shows consistency only.
+- Task 11 has ground truth, but its images are renders. They have no blur, no rolling shutter, no lens distortion and no noise.
+- Task 11 flies in simulation only. No real drone flew.
 
 ## What did not run
 
@@ -771,6 +1044,8 @@ The lesson checks none of these numbers. They need the benchmarks and the defaul
 | Weights that ran here, MIT | MoGe-2 ViT-L |
 | Weights that ran here, Apache-2.0 | Video Depth Anything Small, Prior Depth Anything (small files), Depth Anything V2 Small, Grounding DINO, BERT base, SAM ViT-B, GeoCalib |
 | Weights that ran here, BSD-3-Clause | DeAOT, DROID-SLAM |
+| Drone scene of Task 11 | Skydio X2 of MuJoCo Menagerie: Apache-2.0 (`third_party/mujoco_menagerie/skydio_x2/LICENSE`). The drone course of [`integrations/drone_mujoco/`](../drone_mujoco/) |
+| Weights of Task 11 | The same files as Task 10; the job ran with the Hugging Face cache offline and downloaded nothing |
 | This lesson | Own code from the paper, no upstream code. Two tests load upstream functions from the submodule at run time |
 
 [up]: https://github.com/nv-tlabs/vipe
@@ -816,6 +1091,8 @@ The lesson checks none of these numbers. They need the benchmarks and the defaul
 [solver]: https://github.com/nv-tlabs/vipe/blob/d48641590f1431963d7b5363b7acf7dcbea6ab4d/vipe/slam/ba/solver.py#L116-L202
 
 [retractor]: https://github.com/nv-tlabs/vipe/blob/d48641590f1431963d7b5363b7acf7dcbea6ab4d/vipe/slam/maths/retractor.py#L53-L64
+
+[moge-fov]: https://github.com/nv-tlabs/vipe/blob/d48641590f1431963d7b5363b7acf7dcbea6ab4d/vipe/priors/depth/moge.py#L147-L164
 
 [interface]: https://github.com/nv-tlabs/vipe/blob/d48641590f1431963d7b5363b7acf7dcbea6ab4d/vipe/slam/interface.py#L196
 

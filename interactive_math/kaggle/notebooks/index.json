@@ -621,5 +621,19 @@
    "fusion",
    "scan"
   ]
+ },
+ "robotics/22_focal_from_motion": {
+  "experiment_cells": 6,
+  "helpers": 14,
+  "kaggle_title": "Which camera motion shows the focal length",
+  "slug": "which-camera-motion-shows-the-focal-length",
+  "tests": 7,
+  "title": "Which camera motion shows the focal length",
+  "values": 12,
+  "widgets": [
+   "bound",
+   "move",
+   "turn"
+  ]
  }
 }
