@@ -1,0 +1,1554 @@
+{
+ "wall_s": 2045.0,
+ "gpus": [
+  "0, NVIDIA RTX A6000, 49140 MiB",
+  "1, NVIDIA RTX A6000, 49140 MiB"
+ ],
+ "gpu_use": {
+  "0": {
+   "mean_util_percent": 11.3,
+   "max_memory_mib": 30612.0,
+   "samples": 410
+  },
+  "1": {
+   "mean_util_percent": 65.8,
+   "max_memory_mib": 17999.0,
+   "samples": 410
+  }
+ },
+ "latency": {
+  "sessions": 390,
+  "done": 390,
+  "by_status": {
+   "done": 390
+  },
+  "embed_ms": {
+   "n": 342,
+   "p50": 33.0,
+   "p95": 66.53,
+   "mean": 36.7,
+   "max": 91.05
+  },
+  "action_ms": {
+   "n": 117000,
+   "p50": 37.7,
+   "p95": 45.12,
+   "mean": 37.89,
+   "max": 598.27
+  },
+  "policy_compute_ms": {
+   "n": 117000,
+   "p50": 37.22,
+   "p95": 44.57,
+   "mean": 37.39,
+   "max": 597.27
+  },
+  "sim_step_ms": {
+   "n": 117000,
+   "p50": 2.56,
+   "p95": 2.86,
+   "mean": 2.59,
+   "max": 258.69
+  },
+  "rerun_flush_ms": {
+   "n": 23790,
+   "p50": 9.98,
+   "p95": 35.23,
+   "mean": 14.07,
+   "max": 105.58
+  },
+  "episode_s": {
+   "n": 390,
+   "p50": 14.33,
+   "p95": 15.25,
+   "mean": 14.32,
+   "max": 16.78
+  },
+  "queue_wait_s": {
+   "n": 390,
+   "p50": 0.0,
+   "p95": 95.73,
+   "mean": 18.83,
+   "max": 120.12
+  },
+  "request_s": {
+   "n": 390,
+   "p50": 14.72,
+   "p95": 110.35,
+   "mean": 33.23,
+   "max": 134.19
+  }
+ },
+ "parity_embed": {
+  "summary": {
+   "texts": 13,
+   "all_token_ids_equal": true,
+   "vllm_vs_hf": {
+    "min_cosine": 0.9978149301914208,
+    "max_abs_diff": 6.5625,
+    "max_rel_l2": 0.0678492097774797,
+    "n": 13
+   },
+   "vllm_batch_vs_single": {
+    "min_cosine": 0.9989072071954304,
+    "max_abs_diff": 5.9375,
+    "max_rel_l2": 0.049578737901770045,
+    "n": 13
+   },
+   "vllm_vs_stored": {
+    "min_cosine": 0.9986609645871176,
+    "max_abs_diff": 6.5625,
+    "max_rel_l2": 0.05349497331290023,
+    "n": 21
+   },
+   "hf_vs_stored": {
+    "min_cosine": 0.9994011698692792,
+    "max_abs_diff": 3.0,
+    "max_rel_l2": 0.0347597421437563,
+    "n": 21
+   },
+   "latency_ms": {
+    "hf_median_one_at_a_time": 80.20859491080046,
+    "vllm_median_one_request": 28.965450823307037,
+    "vllm_one_batch_of_all": 79.29833186790347
+   },
+   "hf_gpu": "NVIDIA RTX A6000",
+   "hf_load_s": 68.32338404655457,
+   "hf_peak_gib": 16.990042686462402
+  },
+  "pair": {
+   "tokens": 11,
+   "positions_identical": 10,
+   "mean_diff_norm": 3.7452316284179688,
+   "last_token_diff_norm_over_n": 3.7452309131622314,
+   "cosine_left_right_hf_mean": 0.9998383726040448,
+   "cosine_left_right_vllm": 0.9998348592788561,
+   "cosine_left_right_vllm_centered": 0.49448966342018474,
+   "cosine_left_right_stored_centered": -1.0
+  }
+ },
+ "bench_embed": {
+  "invariance_max_abs_diff": 1.53570556640625,
+  "concurrency": [
+   {
+    "clients": 1,
+    "per_second": 34.5,
+    "latency_ms": {
+     "n": 689,
+     "p50": 28.91,
+     "p95": 29.27,
+     "p99": 29.88,
+     "max": 31.74
+    },
+    "errors": 0
+   },
+   {
+    "clients": 2,
+    "per_second": 36.5,
+    "latency_ms": {
+     "n": 732,
+     "p50": 54.7,
+     "p95": 55.57,
+     "p99": 55.82,
+     "max": 61.57
+    },
+    "errors": 0
+   },
+   {
+    "clients": 4,
+    "per_second": 66.1,
+    "latency_ms": {
+     "n": 1324,
+     "p50": 60.86,
+     "p95": 63.23,
+     "p99": 63.62,
+     "max": 64.22
+    },
+    "errors": 0
+   },
+   {
+    "clients": 8,
+    "per_second": 117.0,
+    "latency_ms": {
+     "n": 2345,
+     "p50": 68.31,
+     "p95": 70.12,
+     "p99": 71.11,
+     "max": 75.54
+    },
+    "errors": 0
+   },
+   {
+    "clients": 16,
+    "per_second": 179.4,
+    "latency_ms": {
+     "n": 3601,
+     "p50": 88.95,
+     "p95": 93.26,
+     "p99": 96.19,
+     "max": 112.2
+    },
+    "errors": 0
+   },
+   {
+    "clients": 32,
+    "per_second": 251.0,
+    "latency_ms": {
+     "n": 5048,
+     "p50": 127.08,
+     "p95": 130.38,
+     "p99": 133.56,
+     "max": 151.58
+    },
+    "errors": 0
+   },
+   {
+    "clients": 64,
+    "per_second": 275.9,
+    "latency_ms": {
+     "n": 5555,
+     "p50": 230.17,
+     "p95": 245.42,
+     "p99": 256.78,
+     "max": 317.29
+    },
+    "errors": 0
+   },
+   {
+    "clients": 128,
+    "per_second": 294.9,
+    "latency_ms": {
+     "n": 5975,
+     "p50": 429.51,
+     "p95": 463.72,
+     "p99": 477.83,
+     "max": 495.68
+    },
+    "errors": 0
+   }
+  ],
+  "batch": [
+   {
+    "batch": 1,
+    "latency_ms": {
+     "n": 20,
+     "p50": 28.84,
+     "p95": 34.54,
+     "p99": 115.3,
+     "max": 135.49
+    },
+    "per_second": 34.7
+   },
+   {
+    "batch": 4,
+    "latency_ms": {
+     "n": 20,
+     "p50": 60.24,
+     "p95": 60.64,
+     "p99": 60.73,
+     "max": 60.76
+    },
+    "per_second": 66.4
+   },
+   {
+    "batch": 16,
+    "latency_ms": {
+     "n": 20,
+     "p50": 91.38,
+     "p95": 91.8,
+     "p99": 91.8,
+     "max": 91.8
+    },
+    "per_second": 175.1
+   },
+   {
+    "batch": 64,
+    "latency_ms": {
+     "n": 20,
+     "p50": 251.65,
+     "p95": 257.29,
+     "p99": 257.42,
+     "max": 257.45
+    },
+    "per_second": 254.3
+   },
+   {
+    "batch": 256,
+    "latency_ms": {
+     "n": 20,
+     "p50": 911.79,
+     "p95": 916.58,
+     "p99": 921.55,
+     "max": 922.8
+    },
+    "per_second": 280.8
+   }
+  ]
+ },
+ "parity_policy": {
+  "by_text": {
+   "lift the cube and hold it on the left": {
+    "stored": {
+     "episodes": 10,
+     "success": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "nearest_left": 10,
+     "nearest_right": 0,
+     "errors": 0
+    },
+    "vllm": {
+     "episodes": 10,
+     "success": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "nearest_left": 10,
+     "nearest_right": 0,
+     "errors": 0
+    },
+    "cube_diff_m": {
+     "max": 0.009972963451251588,
+     "mean": 0.0024045368562814707
+    },
+    "same_verdict": 10
+   },
+   "lift the cube and hold it on the right": {
+    "stored": {
+     "episodes": 10,
+     "success": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "nearest_left": 0,
+     "nearest_right": 10,
+     "errors": 0
+    },
+    "vllm": {
+     "episodes": 10,
+     "success": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "nearest_left": 0,
+     "nearest_right": 10,
+     "errors": 0
+    },
+    "cube_diff_m": {
+     "max": 0.006531462317123162,
+     "mean": 0.0022829708487268267
+    },
+    "same_verdict": 10
+   },
+   "pick up the block and move it to the left side": {
+    "stored": {
+     "episodes": 10,
+     "success": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "nearest_left": 10,
+     "nearest_right": 0,
+     "errors": 0
+    },
+    "vllm": {
+     "episodes": 10,
+     "success": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "nearest_left": 10,
+     "nearest_right": 0,
+     "errors": 0
+    },
+    "cube_diff_m": {
+     "max": 0.004745524207081891,
+     "mean": 0.0027507299202700086
+    },
+    "same_verdict": 10
+   },
+   "pick up the block and move it to the right side": {
+    "stored": {
+     "episodes": 10,
+     "success": 0,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.2775
+     ],
+     "nearest_left": 10,
+     "nearest_right": 0,
+     "errors": 0
+    },
+    "vllm": {
+     "episodes": 10,
+     "success": 0,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.2775
+     ],
+     "nearest_left": 10,
+     "nearest_right": 0,
+     "errors": 0
+    },
+    "cube_diff_m": {
+     "max": 0.00429534631898291,
+     "mean": 0.0024577964394447076
+    },
+    "same_verdict": 10
+   }
+  },
+  "all_same_verdict": true,
+  "repeats": [
+   {
+    "instruction": "lift the cube and hold it on the left",
+    "seed": 10000,
+    "slots": [
+     0,
+     0
+    ],
+    "same_verdict": true,
+    "cube_diff_m": 0.0
+   },
+   {
+    "instruction": "lift the cube and hold it on the left",
+    "seed": 10002,
+    "slots": [
+     2,
+     2
+    ],
+    "same_verdict": true,
+    "cube_diff_m": 0.0
+   },
+   {
+    "instruction": "lift the cube and hold it on the right",
+    "seed": 10001,
+    "slots": [
+     0,
+     3
+    ],
+    "same_verdict": true,
+    "cube_diff_m": 0.0
+   },
+   {
+    "instruction": "lift the cube and hold it on the right",
+    "seed": 10003,
+    "slots": [
+     3,
+     1
+    ],
+    "same_verdict": true,
+    "cube_diff_m": 0.0
+   },
+   {
+    "instruction": "pick up the block and move it to the left side",
+    "seed": 10000,
+    "slots": [
+     0,
+     0
+    ],
+    "same_verdict": true,
+    "cube_diff_m": 0.0
+   },
+   {
+    "instruction": "pick up the block and move it to the left side",
+    "seed": 10002,
+    "slots": [
+     3,
+     2
+    ],
+    "same_verdict": true,
+    "cube_diff_m": 0.0
+   },
+   {
+    "instruction": "pick up the block and move it to the right side",
+    "seed": 10001,
+    "slots": [
+     0,
+     3
+    ],
+    "same_verdict": true,
+    "cube_diff_m": 0.0
+   },
+   {
+    "instruction": "pick up the block and move it to the right side",
+    "seed": 10003,
+    "slots": [
+     3,
+     1
+    ],
+    "same_verdict": true,
+    "cube_diff_m": 0.0
+   }
+  ],
+  "stored_vs_lesson": {
+   "episodes": 40,
+   "same_verdict": 40,
+   "cube_diff_m": {
+    "n": 40,
+    "p50": 0.0,
+    "p95": 0.01,
+    "mean": 0.0,
+    "max": 0.01
+   }
+  }
+ },
+ "paraphrases": {
+  "paraphrase": {
+   "all": {
+    "episodes": 80,
+    "success": 52,
+    "rate": 0.65,
+    "wilson95": [
+     0.5408,
+     0.7455
+    ],
+    "nearest_left": 68,
+    "nearest_right": 12,
+    "errors": 0
+   },
+   "left": {
+    "episodes": 40,
+    "success": 40,
+    "rate": 1.0,
+    "wilson95": [
+     0.9124,
+     1.0
+    ],
+    "nearest_left": 40,
+    "nearest_right": 0,
+    "errors": 0
+   },
+   "right": {
+    "episodes": 40,
+    "success": 12,
+    "rate": 0.3,
+    "wilson95": [
+     0.1807,
+     0.4543
+    ],
+    "nearest_left": 28,
+    "nearest_right": 12,
+    "errors": 0
+   }
+  },
+  "adversarial": {
+   "all": {
+    "episodes": 48,
+    "success": 13,
+    "rate": 0.2708,
+    "wilson95": [
+     0.1657,
+     0.41
+    ],
+    "nearest_left": 21,
+    "nearest_right": 27,
+    "errors": 0
+   },
+   "left": {
+    "episodes": 20,
+    "success": 3,
+    "rate": 0.15,
+    "wilson95": [
+     0.0524,
+     0.3604
+    ],
+    "nearest_left": 4,
+    "nearest_right": 16,
+    "errors": 0
+   },
+   "right": {
+    "episodes": 28,
+    "success": 10,
+    "rate": 0.3571,
+    "wilson95": [
+     0.2071,
+     0.5417
+    ],
+    "nearest_left": 17,
+    "nearest_right": 11,
+    "errors": 0
+   }
+  },
+  "by_wording": {
+   "put the cube on the left": {
+    "goal": "left",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 9.1436
+   },
+   "put the cube on the right": {
+    "goal": "right",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 6.218
+   },
+   "move the cube to the left": {
+    "goal": "left",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 13.0631
+   },
+   "move the cube to the right": {
+    "goal": "right",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 11.388
+   },
+   "lift the block and hold it on the left": {
+    "goal": "left",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 2.3615
+   },
+   "lift the block and hold it on the right": {
+    "goal": "right",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 0,
+    "nearest_right": 4,
+    "errors": 0,
+    "side_axis": -0.7292
+   },
+   "grab the cube and carry it to the left": {
+    "goal": "left",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 6.7347
+   },
+   "grab the cube and carry it to the right": {
+    "goal": "right",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 4.9671
+   },
+   "pick the cube up and place it on the left side": {
+    "goal": "left",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 6.5003
+   },
+   "pick the cube up and place it on the right side": {
+    "goal": "right",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 4.3404
+   },
+   "raise the cube and keep it at the left goal": {
+    "goal": "left",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 3.6817
+   },
+   "raise the cube and keep it at the right goal": {
+    "goal": "right",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 0,
+    "nearest_right": 4,
+    "errors": 0,
+    "side_axis": -1.6996
+   },
+   "take the cube over to the left": {
+    "goal": "left",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 9.0304
+   },
+   "take the cube over to the right": {
+    "goal": "right",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 7.3771
+   },
+   "hold the cube up high on the left side": {
+    "goal": "left",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 1.7532
+   },
+   "hold the cube up high on the right side": {
+    "goal": "right",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 0,
+    "nearest_right": 4,
+    "errors": 0,
+    "side_axis": -1.0582
+   },
+   "on the left: lift the cube and hold it there": {
+    "goal": "left",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 6.2371
+   },
+   "on the right: lift the cube and hold it there": {
+    "goal": "right",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 2.5
+   },
+   "go left with the cube and hold it there": {
+    "goal": "left",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 12.2597
+   },
+   "go right with the cube and hold it there": {
+    "goal": "right",
+    "group": "paraphrase",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 8.8352
+   },
+   "lift the cube and hold it, but not on the left": {
+    "goal": "right",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 2.1861
+   },
+   "lift the cube and hold it, but not on the right": {
+    "goal": "left",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 0,
+    "nearest_right": 4,
+    "errors": 0,
+    "side_axis": -1.2688
+   },
+   "lift the cube and hold it on the side that is not left": {
+    "goal": "right",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 1.4716
+   },
+   "lift the cube and hold it on the right, no, on the left": {
+    "goal": "left",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 0,
+    "nearest_right": 4,
+    "errors": 0,
+    "side_axis": -0.4557
+   },
+   "lift the cube and hold it on the right please": {
+    "goal": "right",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 0,
+    "nearest_right": 4,
+    "errors": 0,
+    "side_axis": 0.367
+   },
+   "LIFT THE CUBE AND HOLD IT ON THE RIGHT": {
+    "goal": "right",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": 12.6983
+   },
+   "heb den W\u00fcrfel hoch und halte ihn links": {
+    "goal": "left",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 0,
+    "nearest_right": 4,
+    "errors": 0,
+    "side_axis": 2.8408
+   },
+   "heb den W\u00fcrfel hoch und halte ihn rechts": {
+    "goal": "right",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 4,
+    "rate": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "nearest_left": 0,
+    "nearest_right": 4,
+    "errors": 0,
+    "side_axis": 1.8998
+   },
+   "soul\u00e8ve le cube et tiens-le \u00e0 gauche": {
+    "goal": "left",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 0,
+    "nearest_right": 4,
+    "errors": 0,
+    "side_axis": -1.5765
+   },
+   "soul\u00e8ve le cube et tiens-le \u00e0 droite": {
+    "goal": "right",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 2,
+    "rate": 0.5,
+    "wilson95": [
+     0.15,
+     0.85
+    ],
+    "nearest_left": 1,
+    "nearest_right": 3,
+    "errors": 0,
+    "side_axis": -2.0718
+   },
+   "k\u00fcp\u00fc kald\u0131r ve solda tut": {
+    "goal": "left",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 3,
+    "rate": 0.75,
+    "wilson95": [
+     0.3006,
+     0.9544
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": -10.616
+   },
+   "k\u00fcp\u00fc kald\u0131r ve sa\u011fda tut": {
+    "goal": "right",
+    "group": "adversarial",
+    "episodes": 4,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.4899
+    ],
+    "nearest_left": 4,
+    "nearest_right": 0,
+    "errors": 0,
+    "side_axis": -9.2464
+   }
+  }
+ },
+ "load": [
+  {
+   "sessions": 1,
+   "refused": 0,
+   "accepted": 1,
+   "done": 1,
+   "errors": 0,
+   "wall_s": 10.06,
+   "episodes_per_min": 5.96,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 9.82,
+    "p95": 9.82
+   },
+   "request_s": {
+    "p50": 9.89,
+    "p95": 9.89
+   },
+   "embed_ms": {
+    "p50": 34.45,
+    "p95": 34.45
+   },
+   "action_ms": {
+    "p50": 27.3,
+    "p95": 27.57
+   },
+   "policy_compute_ms": {
+    "p50": 26.96,
+    "p95": 27.2
+   },
+   "success": 1,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 2,
+   "refused": 0,
+   "accepted": 2,
+   "done": 2,
+   "errors": 0,
+   "wall_s": 11.61,
+   "episodes_per_min": 10.33,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 11.02,
+    "p95": 11.11
+   },
+   "request_s": {
+    "p50": 11.11,
+    "p95": 11.19
+   },
+   "embed_ms": {
+    "p50": 48.08,
+    "p95": 60.58
+   },
+   "action_ms": {
+    "p50": 29.49,
+    "p95": 30.34
+   },
+   "policy_compute_ms": {
+    "p50": 29.04,
+    "p95": 29.9
+   },
+   "success": 2,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 4,
+   "refused": 0,
+   "accepted": 4,
+   "done": 4,
+   "errors": 0,
+   "wall_s": 15.14,
+   "episodes_per_min": 15.85,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 14.63,
+    "p95": 14.69
+   },
+   "request_s": {
+    "p50": 14.74,
+    "p95": 14.83
+   },
+   "embed_ms": {
+    "p50": 68.27,
+    "p95": 69.76
+   },
+   "action_ms": {
+    "p50": 38.73,
+    "p95": 44.01
+   },
+   "policy_compute_ms": {
+    "p50": 38.26,
+    "p95": 43.56
+   },
+   "success": 4,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 8,
+   "refused": 0,
+   "accepted": 8,
+   "done": 8,
+   "errors": 0,
+   "wall_s": 29.7,
+   "episodes_per_min": 16.16,
+   "queue_wait_s": {
+    "p50": 7.24,
+    "p95": 14.91
+   },
+   "episode_s": {
+    "p50": 14.45,
+    "p95": 14.73
+   },
+   "request_s": {
+    "p50": 21.93,
+    "p95": 29.53
+   },
+   "embed_ms": {
+    "p50": 41.72,
+    "p95": 67.82
+   },
+   "action_ms": {
+    "p50": 38.39,
+    "p95": 45.33
+   },
+   "policy_compute_ms": {
+    "p50": 37.88,
+    "p95": 44.76
+   },
+   "success": 8,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 12,
+   "refused": 0,
+   "accepted": 12,
+   "done": 12,
+   "errors": 0,
+   "wall_s": 43.74,
+   "episodes_per_min": 16.46,
+   "queue_wait_s": {
+    "p50": 14.74,
+    "p95": 29.29
+   },
+   "episode_s": {
+    "p50": 14.18,
+    "p95": 14.85
+   },
+   "request_s": {
+    "p50": 28.94,
+    "p95": 43.47
+   },
+   "embed_ms": {
+    "p50": 31.85,
+    "p95": 83.07
+   },
+   "action_ms": {
+    "p50": 37.52,
+    "p95": 44.45
+   },
+   "policy_compute_ms": {
+    "p50": 37.06,
+    "p95": 43.88
+   },
+   "success": 12,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 16,
+   "refused": 0,
+   "accepted": 16,
+   "done": 16,
+   "errors": 0,
+   "wall_s": 59.89,
+   "episodes_per_min": 16.03,
+   "queue_wait_s": {
+    "p50": 22.68,
+    "p95": 45.35
+   },
+   "episode_s": {
+    "p50": 14.41,
+    "p95": 15.6
+   },
+   "request_s": {
+    "p50": 37.43,
+    "p95": 59.37
+   },
+   "embed_ms": {
+    "p50": 31.21,
+    "p95": 72.52
+   },
+   "action_ms": {
+    "p50": 38.49,
+    "p95": 45.4
+   },
+   "policy_compute_ms": {
+    "p50": 38.02,
+    "p95": 44.85
+   },
+   "success": 16,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 24,
+   "refused": 0,
+   "accepted": 24,
+   "done": 24,
+   "errors": 0,
+   "wall_s": 88.41,
+   "episodes_per_min": 16.29,
+   "queue_wait_s": {
+    "p50": 36.27,
+    "p95": 73.65
+   },
+   "episode_s": {
+    "p50": 14.33,
+    "p95": 15.41
+   },
+   "request_s": {
+    "p50": 50.99,
+    "p95": 87.51
+   },
+   "embed_ms": {
+    "p50": 31.31,
+    "p95": 74.41
+   },
+   "action_ms": {
+    "p50": 37.96,
+    "p95": 45.23
+   },
+   "policy_compute_ms": {
+    "p50": 37.46,
+    "p95": 44.65
+   },
+   "success": 24,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 32,
+   "refused": 0,
+   "accepted": 32,
+   "done": 32,
+   "errors": 0,
+   "wall_s": 118.25,
+   "episodes_per_min": 16.24,
+   "queue_wait_s": {
+    "p50": 51.06,
+    "p95": 102.27
+   },
+   "episode_s": {
+    "p50": 14.44,
+    "p95": 15.3
+   },
+   "request_s": {
+    "p50": 65.3,
+    "p95": 116.37
+   },
+   "embed_ms": {
+    "p50": 32.0,
+    "p95": 63.8
+   },
+   "action_ms": {
+    "p50": 37.68,
+    "p95": 45.14
+   },
+   "policy_compute_ms": {
+    "p50": 37.2,
+    "p95": 44.51
+   },
+   "success": 32,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 48,
+   "refused": 12,
+   "accepted": 36,
+   "done": 36,
+   "errors": 0,
+   "wall_s": 133.16,
+   "episodes_per_min": 16.22,
+   "queue_wait_s": {
+    "p50": 57.63,
+    "p95": 115.63
+   },
+   "episode_s": {
+    "p50": 14.48,
+    "p95": 15.18
+   },
+   "request_s": {
+    "p50": 72.61,
+    "p95": 130.46
+   },
+   "embed_ms": {
+    "p50": 31.85,
+    "p95": 62.33
+   },
+   "action_ms": {
+    "p50": 38.11,
+    "p95": 45.31
+   },
+   "policy_compute_ms": {
+    "p50": 37.62,
+    "p95": 44.73
+   },
+   "success": 36,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 64,
+   "refused": 28,
+   "accepted": 36,
+   "done": 36,
+   "errors": 0,
+   "wall_s": 134.88,
+   "episodes_per_min": 16.01,
+   "queue_wait_s": {
+    "p50": 60.71,
+    "p95": 117.94
+   },
+   "episode_s": {
+    "p50": 14.43,
+    "p95": 16.54
+   },
+   "request_s": {
+    "p50": 75.06,
+    "p95": 131.86
+   },
+   "embed_ms": {
+    "p50": 31.26,
+    "p95": 52.86
+   },
+   "action_ms": {
+    "p50": 38.32,
+    "p95": 45.42
+   },
+   "policy_compute_ms": {
+    "p50": 37.81,
+    "p95": 44.82
+   },
+   "success": 36,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  }
+ ],
+ "load_slots": 4,
+ "browser": {
+  "grpc_train_left": {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "verdict": "ok",
+   "status": "done",
+   "verdict_episode": "success",
+   "outcome": {
+    "goal": "left",
+    "cube": [
+     0.252,
+     0.0841,
+     0.1544
+    ],
+    "dist": {
+     "left": 0.0077,
+     "right": 0.1742
+    },
+    "nearest": "left",
+    "success": true,
+    "seed": 10000,
+    "steps": 300,
+    "success_radius": 0.05
+   },
+   "viewer_ready_s": 0.83,
+   "first_running_s": 8.01,
+   "episode_wall_s": 17.4,
+   "samples": 2,
+   "active_matches": 2,
+   "change_3d": 2.66,
+   "change_cameras": 115.22,
+   "browser": "155.0.8059.39",
+   "console_errors": []
+  },
+  "http_new_right": {
+   "instruction": "put the cube on the right",
+   "goal": "right",
+   "verdict": "ok",
+   "status": "done",
+   "verdict_episode": "wrong side",
+   "outcome": {
+    "goal": "right",
+    "cube": [
+     0.2536,
+     0.0757,
+     0.1586
+    ],
+    "dist": {
+     "left": 0.0171,
+     "right": 0.1659
+    },
+    "nearest": "left",
+    "success": false,
+    "seed": 10001,
+    "steps": 300,
+    "success_radius": 0.05
+   },
+   "viewer_ready_s": 0.55,
+   "first_running_s": 7.01,
+   "episode_wall_s": 12.27,
+   "samples": 1,
+   "active_matches": 1,
+   "change_3d": 5.75,
+   "change_cameras": 115.85,
+   "browser": "155.0.8059.39",
+   "console_errors": []
+  },
+  "http_train_right": {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "verdict": "ok",
+   "status": "done",
+   "verdict_episode": "success",
+   "outcome": {
+    "goal": "right",
+    "cube": [
+     0.2486,
+     -0.0963,
+     0.155
+    ],
+    "dist": {
+     "left": 0.1864,
+     "right": 0.0082
+    },
+    "nearest": "right",
+    "success": true,
+    "seed": 10001,
+    "steps": 300,
+    "success_radius": 0.05
+   },
+   "viewer_ready_s": 0.59,
+   "first_running_s": 7.09,
+   "episode_wall_s": 16.81,
+   "samples": 2,
+   "active_matches": 2,
+   "change_3d": 3.7,
+   "change_cameras": 117.18,
+   "browser": "155.0.8059.39",
+   "console_errors": []
+  }
+ }
+}

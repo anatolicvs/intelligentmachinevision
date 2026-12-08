@@ -1,0 +1,199 @@
+{
+ "lifting": {
+  "with_protonce": {
+   "purity_final": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "groups_used": [
+    6,
+    6,
+    6
+   ]
+  },
+  "without_protonce": {
+   "purity_final": [
+    0.18888888888888888,
+    0.18611111111111112,
+    0.1625
+   ],
+   "groups_used": [
+    16,
+    13,
+    13
+   ]
+  }
+ },
+ "graph": {
+  "isotropic, same volume": {
+   "components": 62,
+   "kept": 485,
+   "of": 497,
+   "far_fragment_kept": 25,
+   "box_x": [
+    -0.5967137997958223,
+    2.0400506463487966
+   ]
+  },
+  "anisotropic, u = 0.5": {
+   "components": 15,
+   "kept": 461,
+   "of": 497,
+   "far_fragment_kept": 0,
+   "box_x": [
+    -0.5996391718716925,
+    0.5966519229470532
+   ]
+  },
+  "anisotropic, u = 0": {
+   "components": 273,
+   "kept": 485,
+   "of": 497,
+   "far_fragment_kept": 24,
+   "box_x": [
+    -0.5996391718716925,
+    2.024254197715855
+   ]
+  }
+ },
+ "gate": {
+  "gates": {
+   "add_true": [
+    0.813,
+    0.784,
+    0.814,
+    0.788
+   ],
+   "add_false": [
+    0.149,
+    0.149,
+    0.149
+   ]
+  },
+  "loss_first_last": [
+   0.01465,
+   0.0022
+  ],
+  "seconds": 1.2,
+  "eq6_trajectories": {
+   "gate_0.9": {
+    "start": [
+     0.9,
+     0.5,
+     0.0,
+     -0.5
+    ],
+    "after_1": [
+     0.9466,
+     0.8631,
+     0.7071,
+     0.5
+    ],
+    "after_30": [
+     0.95,
+     0.95,
+     0.95,
+     0.95
+    ]
+   },
+   "gate_0.4": {
+    "start": [
+     0.9,
+     0.5,
+     0.0,
+     -0.5
+    ],
+    "after_1": [
+     0.8941,
+     0.4849,
+     0.0476,
+     -0.189
+    ],
+    "after_30": [
+     0.5742,
+     0.1611,
+     0.05,
+     0.05
+    ]
+   }
+  }
+ },
+ "exercises": {
+  "tolerance_sweep": {
+   "0.0": {
+    "alpha": 0.32,
+    "pieces": 273,
+    "kept": 485,
+    "far_fragment_kept": 24
+   },
+   "0.25": {
+    "alpha": 0.7525,
+    "pieces": 22,
+    "kept": 486,
+    "far_fragment_kept": 25
+   },
+   "0.5": {
+    "alpha": 1.185,
+    "pieces": 15,
+    "kept": 461,
+    "far_fragment_kept": 0
+   },
+   "0.75": {
+    "alpha": 1.6175,
+    "pieces": 15,
+    "kept": 461,
+    "far_fragment_kept": 0
+   },
+   "1.0": {
+    "alpha": 2.05,
+    "pieces": 15,
+    "kept": 461,
+    "far_fragment_kept": 0
+   }
+  },
+  "gate_warm_start": {
+   "0.1": {
+    "add_true": [
+     0.323,
+     0.221,
+     0.335,
+     0.226
+    ],
+    "add_false": [
+     0.027,
+     0.027,
+     0.027
+    ]
+   },
+   "0.5": {
+    "add_true": [
+     0.813,
+     0.784,
+     0.814,
+     0.788
+    ],
+    "add_false": [
+     0.149,
+     0.149,
+     0.149
+    ]
+   },
+   "0.9": {
+    "add_true": [
+     0.978,
+     0.977,
+     0.978,
+     0.977
+    ],
+    "add_false": [
+     0.5,
+     0.499,
+     0.498
+    ]
+   }
+  }
+ },
+ "torch": "2.15.0+cu132",
+ "numpy": "2.4.6"
+}

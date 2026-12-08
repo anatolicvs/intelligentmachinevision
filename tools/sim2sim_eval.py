@@ -30,16 +30,22 @@ import inspect
 import json
 import pathlib
 import math
+import sys
 import time
 
 import mujoco
 import torch
 
-from mujoco_playground._src.rl import env_registry
-from mujoco_playground._src.rl.rsl_rl import checkpoint as checkpoint_lib
-from mujoco_playground._src.rl.rsl_rl import vecenv_wrapper
-from reaf.simulation.torch import flat_scene
-from rsl_rl import runners
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import playground_compat  # noqa: E402
+
+playground_compat.apply()  # field names of the pinned mujoco_warp; see tools/playground_compat.py
+
+from mujoco_playground._src.rl import env_registry  # noqa: E402
+from mujoco_playground._src.rl.rsl_rl import checkpoint as checkpoint_lib  # noqa: E402
+from mujoco_playground._src.rl.rsl_rl import vecenv_wrapper  # noqa: E402
+from reaf.simulation.torch import flat_scene  # noqa: E402
+from rsl_rl import runners  # noqa: E402
 
 
 def build(env_name: str, impl: str, device: str):

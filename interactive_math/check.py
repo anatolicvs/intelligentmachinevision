@@ -37,6 +37,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import textwrap
 import time
 import urllib.request
 
@@ -147,7 +148,8 @@ def markdown_of(nb: pathlib.Path) -> str:
                 parts.append(arg.value)
             elif isinstance(arg, ast.JoinedStr):
                 parts.append("".join(v.value if isinstance(v, ast.Constant) else "X" for v in arg.values))
-    return "\n\n".join(parts)
+    # mo.md text is indented with its cell. Remove the indent, else the linter reads it as a code block and skips it.
+    return "\n\n".join(textwrap.dedent(part) for part in parts)
 
 
 def check_prose(nb: pathlib.Path) -> dict:

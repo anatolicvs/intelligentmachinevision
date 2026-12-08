@@ -1266,7 +1266,7 @@ def _(epoch_runs, epoch_widget, mo):
     The best $p^*$ would give ${float(push_return(_best, _h)) - _j0:+.4f}$.
     PPO then collects a new batch with the new policy and repeats.
     Table 1 of the paper scales each task: a random policy scores {_t["random"]:.0f}, the best result {_t["best"]:.0f}.
-    No clipping or penalty scored ${_t["no_clip"]:.2f}$, because its HalfCheetah score was very negative.
+    No clipping or penalty scored ${_t["no_clip"]:.2f}$, because its HalfCheetah score was far below zero.
     Clipping with $\epsilon = {_t["eps"]:.1f}$ scored ${_t["clip"]:.2f}$ (Table 1, page 6).
     """)
     return
@@ -1325,7 +1325,7 @@ def _(mo):
             For $\epsilon > 0$ the kink lies away from $r = 1$, so near $r = 1$ the clip does nothing.
             There $L^{CLIP}$ and $L^{CPI}$ agree in value and slope (paper, page 3). For $\epsilon = 0$ the kink sits at $r = 1$.
             In every case $L_t \le r\hat A$. So $L^{CLIP}$ is a pessimistic bound of $L^{CPI}$ (paper, page 3).
-            It is no bound of the true change $J(p) - J(p_{old})$: near $p_{old}$ the blue curve of section 3 lies above the black one.
+            It is no bound of the true change $J(p) - J(p_{old})$. Near $p_{old}$, the blue curve of section 3 lies above the black one.
             Tests: `test_clip_term_slope_matches_finite_differences`, `test_side_slopes_match_one_sided_differences`,
             `test_side_slopes_hold_on_the_clip_slider_grid`, `test_clip_and_plain_agree_to_first_order_at_ratio_one`,
             `test_clip_term_is_a_lower_bound_of_the_plain_term`.

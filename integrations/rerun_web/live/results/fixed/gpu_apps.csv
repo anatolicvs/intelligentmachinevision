@@ -1,0 +1,45 @@
+gpu_bus_id, pid, process_name, used_gpu_memory [MiB]
+00000000:01:00.0, 105957, VLLM::EngineCore, 24142 MiB
+00000000:01:00.0, 106394, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:01:00.0, 106376, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:01:00.0, 106382, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:01:00.0, 106386, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:01:00.0, 106378, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:01:00.0, 106396, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:01:00.0, 106380, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:01:00.0, 106390, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:01:00.0, 106384, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:01:00.0, 106392, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:01:00.0, 106398, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:01:00.0, 106388, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103884, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103882, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103878, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103872, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103876, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103896, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103874, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103890, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103870, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103914, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103902, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103922, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103888, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103918, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103880, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103892, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103906, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103886, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103908, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103904, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103924, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103900, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103898, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103894, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103910, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103916, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103912, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+00000000:81:00.0, 103920, $IMV_DATA/nemotron_vla/venv/bin/python, 812 MiB
+index, pci.bus_id, memory.used [MiB], memory.total [MiB]
+0, 00000000:01:00.0, 36168 MiB, 49140 MiB
+1, 00000000:81:00.0, 28041 MiB, 49140 MiB

@@ -946,7 +946,7 @@ def _(mo):
             `test_many_small_turns_build_the_rotation` multiplies $2^{20}$ such steps and lands on $R(\theta)$.
             """),
             "Derivation: the chain and the closed-form inverse": mo.md(r"""
-            Frame $C$ has the pose $(R, t)$ in frame $B$: its axes are the columns of $R$, and its origin is $t$.
+            Frame $C$ has the pose $(R, t)$ in frame $B$. Its axes are the columns of $R$, and its origin is $t$.
             A point with coordinates $p_C$ in frame $C$ sits at $p_B = R\,p_C + t$ in frame $B$, as in section 2.
             With a 1 appended this reads $\tilde p_B = T_{BC}\,\tilde p_C$.
             Frame $A$ sees the point at $\tilde p_A = T_{AB}\,\tilde p_B = T_{AB}\,T_{BC}\,\tilde p_C$. So $T_{AC} = T_{AB}\,T_{BC}$.

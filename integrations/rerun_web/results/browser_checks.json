@@ -1,0 +1,507 @@
+{
+ "checks": [
+  {
+   "tag": "app_expert_left_10000",
+   "url": "https://app.rerun.io/version/0.37.1/?url=http%3A%2F%2F127.0.0.1%3A9271%2Fepisodes%2Fexpert_left_10000.rrd",
+   "browser": "155.0.8059.39",
+   "flags": [
+    "--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights,PrivateNetworkAccessRespectPreflightResults"
+   ],
+   "load_seconds": 15.38,
+   "change_3d": 2.9,
+   "change_cameras": 16.84,
+   "verdict": "ok",
+   "responses": [
+    {
+     "url": "https://app.rerun.io/version/0.37.1/re_viewer.js",
+     "status": 200,
+     "encoding": "gzip",
+     "length": "31835"
+    },
+    {
+     "url": "https://app.rerun.io/version/0.37.1/re_viewer_bg.wasm",
+     "status": 200,
+     "encoding": "gzip",
+     "length": "13393560"
+    },
+    {
+     "url": "http://127.0.0.1:9271/episodes/expert_left_10000.rrd",
+     "status": 200,
+     "encoding": "",
+     "length": "4246440"
+    }
+   ],
+   "console_errors": [],
+   "shots": [
+    {
+     "step": 0,
+     "png": "app_expert_left_10000_step000.png",
+     "flat": false
+    },
+    {
+     "step": 150,
+     "png": "app_expert_left_10000_step150.png",
+     "flat": false
+    }
+   ],
+   "state": {
+    "kind": "WebHandle",
+    "rec": "expert_left_10000",
+    "range": {
+     "min": 0,
+     "max": 300
+    }
+   }
+  },
+  {
+   "tag": "app_so101_state_train_right_10001",
+   "url": "https://app.rerun.io/version/0.37.1/?url=http%3A%2F%2F127.0.0.1%3A9271%2Fepisodes%2Fso101_state_train_right_10001.rrd",
+   "browser": "155.0.8059.39",
+   "flags": [
+    "--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights,PrivateNetworkAccessRespectPreflightResults"
+   ],
+   "load_seconds": 15.33,
+   "change_3d": 3.35,
+   "change_cameras": 14.87,
+   "verdict": "ok",
+   "responses": [
+    {
+     "url": "https://app.rerun.io/version/0.37.1/re_viewer.js",
+     "status": 200,
+     "encoding": "gzip",
+     "length": "31835"
+    },
+    {
+     "url": "https://app.rerun.io/version/0.37.1/re_viewer_bg.wasm",
+     "status": 200,
+     "encoding": "gzip",
+     "length": "13393560"
+    },
+    {
+     "url": "http://127.0.0.1:9271/episodes/so101_state_train_right_10001.rrd",
+     "status": 200,
+     "encoding": "",
+     "length": "4464566"
+    }
+   ],
+   "console_errors": [],
+   "shots": [
+    {
+     "step": 0,
+     "png": "app_so101_state_train_right_10001_step000.png",
+     "flat": false
+    },
+    {
+     "step": 150,
+     "png": "app_so101_state_train_right_10001_step150.png",
+     "flat": false
+    }
+   ],
+   "state": {
+    "kind": "WebHandle",
+    "rec": "so101_state_train_right_10001",
+    "range": {
+     "min": 0,
+     "max": 300
+    }
+   }
+  },
+  {
+   "tag": "hf_public_latest",
+   "url": "https://rerun.io/viewer?url=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Fpablovela5620%2Frrd-examples%2Fresolve%2Fmain%2Fstereo-exoego-241.rrd",
+   "browser": "155.0.8059.39",
+   "flags": [],
+   "load_seconds": null,
+   "change_3d": null,
+   "change_cameras": null,
+   "verdict": "timeout: the recording did not load",
+   "responses": [
+    {
+     "url": "https://app.rerun.io/version/0.45.0/re_viewer.js",
+     "status": 200,
+     "encoding": "gzip",
+     "length": "33633"
+    },
+    {
+     "url": "https://app.rerun.io/version/0.45.0/re_viewer_bg.wasm",
+     "status": 200,
+     "encoding": "br",
+     "length": "10475481"
+    },
+    {
+     "url": "https://huggingface.co/datasets/pablovela5620/rrd-examples/resolve/main/stereo-exoego-241.rrd",
+     "status": 302,
+     "encoding": "",
+     "length": "1058"
+    }
+   ],
+   "console_errors": [],
+   "shots": [],
+   "state": null
+  },
+  {
+   "tag": "rerunio_latest",
+   "url": "https://rerun.io/viewer?url=http%3A%2F%2F127.0.0.1%3A9271%2Fepisodes%2Fso101_state_train_right_10001.rrd",
+   "browser": "155.0.8059.39",
+   "flags": [
+    "--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights,PrivateNetworkAccessRespectPreflightResults"
+   ],
+   "load_seconds": null,
+   "change_3d": null,
+   "change_cameras": null,
+   "verdict": "timeout: the recording did not load",
+   "responses": [
+    {
+     "url": "https://app.rerun.io/version/0.45.0/re_viewer.js",
+     "status": 200,
+     "encoding": "gzip",
+     "length": "33633"
+    },
+    {
+     "url": "https://app.rerun.io/version/0.45.0/re_viewer_bg.wasm",
+     "status": 200,
+     "encoding": "br",
+     "length": "10475481"
+    },
+    {
+     "url": "http://127.0.0.1:9271/episodes/so101_state_train_right_10001.rrd",
+     "status": 200,
+     "encoding": "",
+     "length": "4464566"
+    }
+   ],
+   "console_errors": [],
+   "shots": [],
+   "state": null
+  },
+  {
+   "tag": "rerunio_v0371",
+   "url": "https://rerun.io/viewer/version/0.37.1?url=http%3A%2F%2F127.0.0.1%3A9271%2Fepisodes%2Fso101_state_train_right_10001.rrd",
+   "browser": "155.0.8059.39",
+   "flags": [
+    "--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights,PrivateNetworkAccessRespectPreflightResults"
+   ],
+   "load_seconds": 16.83,
+   "change_3d": 3.35,
+   "change_cameras": 14.87,
+   "verdict": "ok",
+   "responses": [
+    {
+     "url": "https://app.rerun.io/version/0.37.1/re_viewer.js",
+     "status": 200,
+     "encoding": "gzip",
+     "length": "31835"
+    },
+    {
+     "url": "https://app.rerun.io/version/0.37.1/re_viewer_bg.wasm",
+     "status": 200,
+     "encoding": "gzip",
+     "length": "13393560"
+    },
+    {
+     "url": "http://127.0.0.1:9271/episodes/so101_state_train_right_10001.rrd",
+     "status": 200,
+     "encoding": "",
+     "length": "4464566"
+    }
+   ],
+   "console_errors": [],
+   "shots": [
+    {
+     "step": 0,
+     "png": "rerunio_v0371_step000.png",
+     "flat": false
+    },
+    {
+     "step": 150,
+     "png": "rerunio_v0371_step150.png",
+     "flat": false
+    }
+   ],
+   "state": {
+    "kind": "WebHandle",
+    "rec": "so101_state_train_right_10001",
+    "range": {
+     "min": 0,
+     "max": 300
+    }
+   }
+  },
+  {
+   "tag": "site_expert_right_10001",
+   "url": "http://127.0.0.1:9271/?episode=expert_right_10001.rrd",
+   "browser": "155.0.8059.39",
+   "flags": [
+    "--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights,PrivateNetworkAccessRespectPreflightResults"
+   ],
+   "load_seconds": 12.31,
+   "change_3d": 4.57,
+   "change_cameras": 10.24,
+   "verdict": "ok",
+   "responses": [
+    {
+     "url": "http://127.0.0.1:9271/viewer/index.js",
+     "status": 200,
+     "encoding": "",
+     "length": "31842"
+    },
+    {
+     "url": "http://127.0.0.1:9271/viewer/re_viewer.js",
+     "status": 200,
+     "encoding": "",
+     "length": "229426"
+    },
+    {
+     "url": "http://127.0.0.1:9271/viewer/re_viewer_bg.wasm",
+     "status": 200,
+     "encoding": "",
+     "length": "49190202"
+    },
+    {
+     "url": "http://127.0.0.1:9271/episodes/expert_right_10001.rrd",
+     "status": 200,
+     "encoding": "",
+     "length": "4489978"
+    }
+   ],
+   "console_errors": [],
+   "shots": [
+    {
+     "step": 0,
+     "png": "site_expert_right_10001_step000.png",
+     "flat": false
+    },
+    {
+     "step": 150,
+     "png": "site_expert_right_10001_step150.png",
+     "flat": false
+    }
+   ],
+   "state": {
+    "kind": "WebViewer",
+    "rec": "expert_right_10001",
+    "range": {
+     "min": 0,
+     "max": 300
+    }
+   }
+  },
+  {
+   "tag": "site_so101_state_centered_train_right_10001",
+   "url": "http://127.0.0.1:9271/?episode=so101_state_centered_train_right_10001.rrd",
+   "browser": "155.0.8059.39",
+   "flags": [
+    "--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights,PrivateNetworkAccessRespectPreflightResults"
+   ],
+   "load_seconds": 12.84,
+   "change_3d": 4.56,
+   "change_cameras": 9.46,
+   "verdict": "ok",
+   "responses": [
+    {
+     "url": "http://127.0.0.1:9271/viewer/index.js",
+     "status": 200,
+     "encoding": "",
+     "length": "31842"
+    },
+    {
+     "url": "http://127.0.0.1:9271/viewer/re_viewer.js",
+     "status": 200,
+     "encoding": "",
+     "length": "229426"
+    },
+    {
+     "url": "http://127.0.0.1:9271/viewer/re_viewer_bg.wasm",
+     "status": 200,
+     "encoding": "",
+     "length": "49190202"
+    },
+    {
+     "url": "http://127.0.0.1:9271/episodes/so101_state_centered_train_right_10001.rrd",
+     "status": 200,
+     "encoding": "",
+     "length": "4517422"
+    }
+   ],
+   "console_errors": [],
+   "shots": [
+    {
+     "step": 0,
+     "png": "site_so101_state_centered_train_right_10001_step000.png",
+     "flat": false
+    },
+    {
+     "step": 150,
+     "png": "site_so101_state_centered_train_right_10001_step150.png",
+     "flat": false
+    }
+   ],
+   "state": {
+    "kind": "WebViewer",
+    "rec": "so101_state_centered_train_right_10001",
+    "range": {
+     "min": 0,
+     "max": 300
+    }
+   }
+  },
+  {
+   "tag": "site_so101_state_train_right_10001",
+   "url": "http://127.0.0.1:9271/?episode=so101_state_train_right_10001.rrd",
+   "browser": "155.0.8059.39",
+   "flags": [
+    "--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights,PrivateNetworkAccessRespectPreflightResults"
+   ],
+   "load_seconds": 10.96,
+   "change_3d": 3.35,
+   "change_cameras": 9.49,
+   "verdict": "ok",
+   "responses": [
+    {
+     "url": "http://127.0.0.1:9271/viewer/index.js",
+     "status": 200,
+     "encoding": "",
+     "length": "31842"
+    },
+    {
+     "url": "http://127.0.0.1:9271/viewer/re_viewer.js",
+     "status": 200,
+     "encoding": "",
+     "length": "229426"
+    },
+    {
+     "url": "http://127.0.0.1:9271/viewer/re_viewer_bg.wasm",
+     "status": 200,
+     "encoding": "",
+     "length": "49190202"
+    },
+    {
+     "url": "http://127.0.0.1:9271/episodes/so101_state_train_right_10001.rrd",
+     "status": 200,
+     "encoding": "",
+     "length": "4464566"
+    }
+   ],
+   "console_errors": [],
+   "shots": [
+    {
+     "step": 0,
+     "png": "site_so101_state_train_right_10001_step000.png",
+     "flat": false
+    },
+    {
+     "step": 150,
+     "png": "site_so101_state_train_right_10001_step150.png",
+     "flat": false
+    }
+   ],
+   "state": {
+    "kind": "WebViewer",
+    "rec": "so101_state_train_right_10001",
+    "range": {
+     "min": 0,
+     "max": 300
+    }
+   }
+  },
+  {
+   "tag": "site_csp",
+   "url": "http://127.0.0.1:9272/?episode=so101_state_train_right_10001.rrd",
+   "browser": "155.0.8059.39",
+   "flags": [
+    "--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights,PrivateNetworkAccessRespectPreflightResults"
+   ],
+   "load_seconds": 11.42,
+   "change_3d": 3.35,
+   "change_cameras": 9.49,
+   "verdict": "ok",
+   "responses": [
+    {
+     "url": "http://127.0.0.1:9272/viewer/index.js",
+     "status": 200,
+     "encoding": "",
+     "length": "31842"
+    },
+    {
+     "url": "http://127.0.0.1:9272/viewer/re_viewer.js",
+     "status": 200,
+     "encoding": "",
+     "length": "229426"
+    },
+    {
+     "url": "http://127.0.0.1:9272/viewer/re_viewer_bg.wasm",
+     "status": 200,
+     "encoding": "",
+     "length": "49190202"
+    },
+    {
+     "url": "http://127.0.0.1:9272/episodes/so101_state_train_right_10001.rrd",
+     "status": 200,
+     "encoding": "",
+     "length": "4464566"
+    }
+   ],
+   "console_errors": [],
+   "shots": [
+    {
+     "step": 0,
+     "png": "site_csp_step000.png",
+     "flat": false
+    },
+    {
+     "step": 150,
+     "png": "site_csp_step150.png",
+     "flat": false
+    }
+   ],
+   "state": {
+    "kind": "WebViewer",
+    "rec": "so101_state_train_right_10001",
+    "range": {
+     "min": 0,
+     "max": 300
+    }
+   }
+  },
+  {
+   "tag": "site_csp_no_wasm",
+   "url": "http://127.0.0.1:9273/?episode=so101_state_train_right_10001.rrd",
+   "browser": "155.0.8059.39",
+   "flags": [
+    "--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights,PrivateNetworkAccessRespectPreflightResults"
+   ],
+   "load_seconds": null,
+   "change_3d": null,
+   "change_cameras": null,
+   "verdict": "timeout: the recording did not load",
+   "responses": [
+    {
+     "url": "http://127.0.0.1:9273/viewer/index.js",
+     "status": 200,
+     "encoding": "",
+     "length": "31842"
+    },
+    {
+     "url": "http://127.0.0.1:9273/viewer/re_viewer.js",
+     "status": 200,
+     "encoding": "",
+     "length": "229426"
+    },
+    {
+     "url": "http://127.0.0.1:9273/viewer/re_viewer_bg.wasm",
+     "status": 200,
+     "encoding": "",
+     "length": "49190202"
+    }
+   ],
+   "console_errors": [
+    "WebViewer failure: Failed to load rerun CompileError: WebAssembly.compileStreaming(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"s"
+   ],
+   "shots": [],
+   "state": {
+    "kind": "WebViewer",
+    "rec": null
+   }
+  }
+ ]
+}

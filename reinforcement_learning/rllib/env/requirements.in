@@ -1,0 +1,20 @@
+# Direct requirements of the RLlib lesson environment (ours).
+# Install: bash reinforcement_learning/rllib/install_env.sh. Resolved versions: env/pins.txt.
+ray[rllib,default]==2.61.0
+gymnasium[mujoco]==1.2.2
+torch==2.15.0
+onnx==1.23.2
+onnxscript==0.7.2
+onnxruntime==1.32.0
+safetensors==0.7.0
+matplotlib
+pytest
+nbformat
+nbclient
+ipykernel
+# The SO-101 pick-cube task: MuJoCo Playground (installed editable from the Nemotron-VLA data folder by
+# install_env.sh) and the rsl_rl runner that loads the PPO expert for the comparison.
+rsl-rl-lib==5.4.2
+tensordict
+mujoco-warp @ git+https://github.com/google-deepmind/mujoco_warp@0f8c71b7514f986af95727bdfd2bf3f4e012bcba
+gdm-robotics @ git+https://github.com/google-deepmind/gdm_robotics@38e3f21c1c70964c28d3ea92480e5dcecf04c57f

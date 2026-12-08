@@ -1,0 +1,369 @@
+{
+ "slots": 40,
+ "max_queue": 40,
+ "runs": [
+  {
+   "sessions": 2,
+   "refused": 0,
+   "accepted": 2,
+   "done": 2,
+   "errors": 0,
+   "wall_s": 11.09,
+   "episodes_per_min": 10.82,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.01
+   },
+   "episode_s": {
+    "p50": 10.46,
+    "p95": 10.85
+   },
+   "request_s": {
+    "p50": 10.58,
+    "p95": 11.0
+   },
+   "embed_ms": {
+    "p50": 41.36,
+    "p95": 46.78
+   },
+   "action_ms": {
+    "p50": 28.65,
+    "p95": 31.9
+   },
+   "policy_compute_ms": {
+    "p50": 28.09,
+    "p95": 30.91
+   },
+   "success": 2,
+   "gpu_memory_gib": {
+    "0": 36.25,
+    "1": 28.73
+   }
+  },
+  {
+   "sessions": 4,
+   "refused": 0,
+   "accepted": 4,
+   "done": 4,
+   "errors": 0,
+   "wall_s": 11.62,
+   "episodes_per_min": 20.65,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 11.09,
+    "p95": 11.33
+   },
+   "request_s": {
+    "p50": 11.27,
+    "p95": 11.45
+   },
+   "embed_ms": {
+    "p50": 38.12,
+    "p95": 42.83
+   },
+   "action_ms": {
+    "p50": 29.69,
+    "p95": 32.73
+   },
+   "policy_compute_ms": {
+    "p50": 29.14,
+    "p95": 31.78
+   },
+   "success": 4,
+   "gpu_memory_gib": {
+    "0": 36.25,
+    "1": 28.73
+   }
+  },
+  {
+   "sessions": 8,
+   "refused": 0,
+   "accepted": 8,
+   "done": 8,
+   "errors": 0,
+   "wall_s": 15.74,
+   "episodes_per_min": 30.49,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 14.49,
+    "p95": 14.89
+   },
+   "request_s": {
+    "p50": 14.81,
+    "p95": 15.13
+   },
+   "embed_ms": {
+    "p50": 45.02,
+    "p95": 75.84
+   },
+   "action_ms": {
+    "p50": 37.24,
+    "p95": 44.37
+   },
+   "policy_compute_ms": {
+    "p50": 36.64,
+    "p95": 43.64
+   },
+   "success": 8,
+   "gpu_memory_gib": {
+    "0": 36.25,
+    "1": 28.73
+   }
+  },
+  {
+   "sessions": 12,
+   "refused": 0,
+   "accepted": 12,
+   "done": 12,
+   "errors": 0,
+   "wall_s": 21.37,
+   "episodes_per_min": 33.69,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 19.98,
+    "p95": 20.6
+   },
+   "request_s": {
+    "p50": 20.49,
+    "p95": 20.98
+   },
+   "embed_ms": {
+    "p50": 61.31,
+    "p95": 77.45
+   },
+   "action_ms": {
+    "p50": 51.68,
+    "p95": 61.68
+   },
+   "policy_compute_ms": {
+    "p50": 50.86,
+    "p95": 60.79
+   },
+   "success": 12,
+   "gpu_memory_gib": {
+    "0": 36.25,
+    "1": 28.73
+   }
+  },
+  {
+   "sessions": 16,
+   "refused": 0,
+   "accepted": 16,
+   "done": 16,
+   "errors": 0,
+   "wall_s": 28.06,
+   "episodes_per_min": 34.22,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 25.69,
+    "p95": 26.74
+   },
+   "request_s": {
+    "p50": 26.42,
+    "p95": 27.26
+   },
+   "embed_ms": {
+    "p50": 73.08,
+    "p95": 138.05
+   },
+   "action_ms": {
+    "p50": 66.22,
+    "p95": 79.67
+   },
+   "policy_compute_ms": {
+    "p50": 65.39,
+    "p95": 78.57
+   },
+   "success": 16,
+   "gpu_memory_gib": {
+    "0": 36.25,
+    "1": 28.73
+   }
+  },
+  {
+   "sessions": 24,
+   "refused": 0,
+   "accepted": 24,
+   "done": 24,
+   "errors": 0,
+   "wall_s": 40.44,
+   "episodes_per_min": 35.61,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 37.15,
+    "p95": 38.61
+   },
+   "request_s": {
+    "p50": 38.36,
+    "p95": 39.94
+   },
+   "embed_ms": {
+    "p50": 110.16,
+    "p95": 206.78
+   },
+   "action_ms": {
+    "p50": 96.8,
+    "p95": 113.93
+   },
+   "policy_compute_ms": {
+    "p50": 95.71,
+    "p95": 112.86
+   },
+   "success": 24,
+   "gpu_memory_gib": {
+    "0": 36.25,
+    "1": 28.73
+   }
+  },
+  {
+   "sessions": 32,
+   "refused": 0,
+   "accepted": 32,
+   "done": 32,
+   "errors": 0,
+   "wall_s": 63.72,
+   "episodes_per_min": 30.13,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 58.05,
+    "p95": 60.49
+   },
+   "request_s": {
+    "p50": 59.63,
+    "p95": 63.14
+   },
+   "embed_ms": {
+    "p50": 132.0,
+    "p95": 230.42
+   },
+   "action_ms": {
+    "p50": 136.62,
+    "p95": 177.37
+   },
+   "policy_compute_ms": {
+    "p50": 134.75,
+    "p95": 176.12
+   },
+   "success": 32,
+   "gpu_memory_gib": {
+    "0": 36.25,
+    "1": 28.73
+   }
+  },
+  {
+   "sessions": 40,
+   "refused": 0,
+   "accepted": 40,
+   "done": 40,
+   "errors": 0,
+   "wall_s": 89.31,
+   "episodes_per_min": 26.87,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 82.23,
+    "p95": 85.6
+   },
+   "request_s": {
+    "p50": 84.71,
+    "p95": 88.65
+   },
+   "embed_ms": {
+    "p50": 150.86,
+    "p95": 229.26
+   },
+   "action_ms": {
+    "p50": 211.71,
+    "p95": 249.86
+   },
+   "policy_compute_ms": {
+    "p50": 209.89,
+    "p95": 248.6
+   },
+   "success": 40,
+   "gpu_memory_gib": {
+    "0": 36.25,
+    "1": 28.73
+   }
+  },
+  {
+   "sessions": 80,
+   "refused": 0,
+   "accepted": 80,
+   "done": 80,
+   "errors": 0,
+   "wall_s": 139.98,
+   "episodes_per_min": 34.29,
+   "queue_wait_s": {
+    "p50": 20.06,
+    "p95": 87.79
+   },
+   "episode_s": {
+    "p50": 49.14,
+    "p95": 87.97
+   },
+   "request_s": {
+    "p50": 90.81,
+    "p95": 138.76
+   },
+   "embed_ms": {
+    "p50": 118.75,
+    "p95": 220.89
+   },
+   "action_ms": {
+    "p50": 118.04,
+    "p95": 233.59
+   },
+   "policy_compute_ms": {
+    "p50": 115.73,
+    "p95": 230.72
+   },
+   "success": 80,
+   "gpu_memory_gib": {
+    "0": 36.25,
+    "1": 28.73
+   }
+  }
+ ],
+ "wall_s": 439.4,
+ "config": {
+  "grpc_port": 9876,
+  "app_id": "imv_so101_live",
+  "viewer_version": "0.37.1",
+  "slots": 40,
+  "max_queue": 40,
+  "policy": "so101_state_centered",
+  "texts": [
+   "lift the cube and hold it on the left",
+   "lift the cube and hold it on the right",
+   "pick up the block and move it to the left side",
+   "pick up the block and move it to the right side"
+  ],
+  "goals": [
+   "left",
+   "right"
+  ],
+  "steps": 300,
+  "text_encoder": "nemotron-nano-9b-v2-mean"
+ }
+}

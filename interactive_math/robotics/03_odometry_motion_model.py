@@ -800,7 +800,7 @@ def _(mo):
             Thrun's table 5.6 has the same steps, but other noise. Its first turn gets the variance $\alpha_1\delta_{rot1}^2 + \alpha_2\delta_{trans}^2$.
             Turn noise swings the end point along a circle around the start. That bends the cloud into a banana (deck page 17).
             Drive noise makes the arc thicker along the radius.
-            The bend alone also spreads the cloud along the path, because the tips of the arc curve back towards the start.
+            The bend alone also spreads the cloud along the path. This is because the tips of the arc curve back towards the start.
             The mean of the cloud lies inside the circle, short of the noise-free end point:
 
             $$\mathbb E[x'] = x + \delta_{trans}\cos(\theta + \delta_{rot1})\exp(-\sigma_{rot1}^2/2), \qquad

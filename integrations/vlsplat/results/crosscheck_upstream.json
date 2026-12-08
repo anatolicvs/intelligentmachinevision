@@ -1,0 +1,20 @@
+{
+ "proto_nce": 0.0,
+ "norm_regularizer": 0.0,
+ "confidence_map_mismatch": 0,
+ "virtual_labels_mismatch": 0,
+ "clustering_loss": 0.0,
+ "group_assignment_mismatch": 0,
+ "anisotropic_edges_symmetric_difference": 0,
+ "roi_bbox_tight": 0.0,
+ "target_edges_symmetric_difference": 0,
+ "target_edges_count": 4,
+ "gated_opacity": 5.9605e-08,
+ "feature_update_eq6": 0.0,
+ "render_mIoU": 0.0,
+ "render_mAcc": 0.0,
+ "point_prediction_mismatch": 0,
+ "point_mIoU": 0.0,
+ "roi_thing_mask_mismatch": 0,
+ "roi_thing_mIoU": 0.0
+}

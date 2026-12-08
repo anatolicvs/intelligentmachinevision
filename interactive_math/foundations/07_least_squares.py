@@ -938,7 +938,7 @@ def _(ObservablePlot, mo, ranging):
                 rf"""
                 Left: beacons (gray squares), their range circles (teal) and the tangent lines at your start (dashed teal).
                 Blue: the Gauss-Newton path. Black cross: the true robot. Gray ring: the lowest cost on the map, $F^* = {sci(tidy(_best_cost, 12))}$.
-                While you drag, a dashed gray path shows the path from before the drag.{_note}
+                While you drag, a dashed gray path shows the path from before the drag. {_note}
                 Right: the gap $F - F^*$ after each step. The dashed line marks $10^{{{round(math.log10(_target))}}}$.
                 Gaps below $10^{{{round(math.log10(_floor))}}}$ sit on the bottom edge. The first step from your start solves
 

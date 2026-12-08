@@ -1241,6 +1241,142 @@
    "tags": "interactive_math::robotics::18_ergodic_coverage"
   },
   {
+   "id": "7d7bd15a1640",
+   "front": "What does MPPI do in one cycle?",
+   "back": "It adds noise to the plan K times, drives each try through the model and gives each rollout a cost. It turns the costs into weights and moves the plan by the weighted mean of the noise. Then it shifts the plan.",
+   "notebook": "interactive_math/robotics/19_mppi.py",
+   "title": "MPPI: control by weighted random rollouts",
+   "tags": "interactive_math::robotics::19_mppi"
+  },
+  {
+   "id": "ed7c583f6a7c",
+   "front": "Why does MPPI subtract the lowest cost before the exponential?",
+   "back": "The best try then gets exp(0) = 1. So the sum of the exponentials is at least 1, also for huge costs.",
+   "notebook": "interactive_math/robotics/19_mppi.py",
+   "title": "MPPI: control by weighted random rollouts",
+   "tags": "interactive_math::robotics::19_mppi"
+  },
+  {
+   "id": "02f705fbab65",
+   "front": "What does the temperature lambda do at its two ends?",
+   "back": "Near 0, the best try gets all the weight: N_eff = 1. Very large, all tries count the same: N_eff = K, and the plan hardly moves.",
+   "notebook": "interactive_math/robotics/19_mppi.py",
+   "title": "MPPI: control by weighted random rollouts",
+   "tags": "interactive_math::robotics::19_mppi"
+  },
+  {
+   "id": "099163624d78",
+   "front": "What is the effective sample size, and what are its bounds?",
+   "back": "N_eff = 1 / sum_k w_k^2. It lies between 1 (one try has all the weight) and K (equal weights).",
+   "notebook": "interactive_math/robotics/19_mppi.py",
+   "title": "MPPI: control by weighted random rollouts",
+   "tags": "interactive_math::robotics::19_mppi"
+  },
+  {
+   "id": "ea957b035943",
+   "front": "Linear model, quadratic cost, alpha = 0: where does MPPI go with many tries?",
+   "back": "To the LQR plan with the input price R = lambda / (2 sigma^2). Temperature and noise set this price.",
+   "notebook": "interactive_math/robotics/19_mppi.py",
+   "title": "MPPI: control by weighted random rollouts",
+   "tags": "interactive_math::robotics::19_mppi"
+  },
+  {
+   "id": "ef6613b0a82c",
+   "front": "Why can MPPI use a collision cost that counts points, and where can it fail?",
+   "back": "It needs only the cost of each try, no slope. A weighted mean of a left pass and a right pass can go through the middle, mostly at a high temperature.",
+   "notebook": "interactive_math/robotics/19_mppi.py",
+   "title": "MPPI: control by weighted random rollouts",
+   "tags": "interactive_math::robotics::19_mppi"
+  },
+  {
+   "id": "ff32ab24d5da",
+   "front": "Why can CG not solve the KKT system of one MPC step?",
+   "back": "The KKT matrix is indefinite: it has one negative eigenvalue for each multiplier. CG needs a symmetric positive definite matrix.",
+   "notebook": "interactive_math/robotics/20_pcg_mpc.py",
+   "title": "The linear solve of MPC: Schur complement and preconditioned CG",
+   "tags": "interactive_math::robotics::20_pcg_mpc"
+  },
+  {
+   "id": "8853bee6915c",
+   "front": "Write the Schur system of the KKT system [[G, C'], [C, 0]].",
+   "back": "M lambda = b with M = C G^-1 C' and b = C G^-1 g - c. The paper writes S lambda = gamma with S = -M and gamma = -b.",
+   "notebook": "interactive_math/robotics/20_pcg_mpc.py",
+   "title": "The linear solve of MPC: Schur complement and preconditioned CG",
+   "tags": "interactive_math::robotics::20_pcg_mpc"
+  },
+  {
+   "id": "a693df6647dc",
+   "front": "Why is M block tridiagonal?",
+   "back": "Model equation k+1 holds only x_k, u_k and x_{k+1}. So block row k+1 of M touches only the knots k and k+1.",
+   "notebook": "interactive_math/robotics/20_pcg_mpc.py",
+   "title": "The linear solve of MPC: Schur complement and preconditioned CG",
+   "tags": "interactive_math::robotics::20_pcg_mpc"
+  },
+  {
+   "id": "a1902353c777",
+   "front": "How many CG iterations does the kappa bound need for a relative error epsilon?",
+   "back": "About (1/2) sqrt(kappa) ln(2/epsilon). A spread 4 times smaller halves the count.",
+   "notebook": "interactive_math/robotics/20_pcg_mpc.py",
+   "title": "The linear solve of MPC: Schur complement and preconditioned CG",
+   "tags": "interactive_math::robotics::20_pcg_mpc"
+  },
+  {
+   "id": "0a459ef6a241",
+   "front": "Write the block-Jacobi and the symmetric stair preconditioner for M = D + O.",
+   "back": "P_Jacobi = D^-1 and P_stair = D^-1 - D^-1 O D^-1. Their products P M have the eigenvalues 1 + mu and 1 - mu^2.",
+   "notebook": "interactive_math/robotics/20_pcg_mpc.py",
+   "title": "The linear solve of MPC: Schur complement and preconditioned CG",
+   "tags": "interactive_math::robotics::20_pcg_mpc"
+  },
+  {
+   "id": "6d4be3e3c638",
+   "front": "Which change makes the Schur system harder: a longer horizon or a finer time step?",
+   "back": "A finer time step: the coupling mu_max moves towards 1 and kappa grows. After a point, a longer horizon at a fixed step adds almost nothing to kappa.",
+   "notebook": "interactive_math/robotics/20_pcg_mpc.py",
+   "title": "The linear solve of MPC: Schur complement and preconditioned CG",
+   "tags": "interactive_math::robotics::20_pcg_mpc"
+  },
+  {
+   "id": "96990a70ae13",
+   "front": "How does the position error of dead reckoning grow with a constant accelerometer bias b?",
+   "back": "e(t) = b t^2 / 2. Double the time, and the error grows four times.",
+   "notebook": "interactive_math/robotics/21_lidar_inertial_odometry.py",
+   "title": "LiDAR-inertial odometry: IMU drift, point-to-plane updates, degeneracy",
+   "tags": "interactive_math::robotics::21_lidar_inertial_odometry"
+  },
+  {
+   "id": "6782adfe6e56",
+   "front": "How does white accelerometer noise of density N grow into a position error?",
+   "back": "The velocity becomes a random walk. The position has the standard deviation N t^(3/2) / sqrt(3).",
+   "notebook": "interactive_math/robotics/21_lidar_inertial_odometry.py",
+   "title": "LiDAR-inertial odometry: IMU drift, point-to-plane updates, degeneracy",
+   "tags": "interactive_math::robotics::21_lidar_inertial_odometry"
+  },
+  {
+   "id": "9e741db7cbbe",
+   "front": "Write the point-to-plane residual and its derivative with respect to the translation.",
+   "back": "r_i = n_i^T (R p_i + t - q_i), dr_i / dt = n_i^T. Only a motion along the normal changes it.",
+   "notebook": "interactive_math/robotics/21_lidar_inertial_odometry.py",
+   "title": "LiDAR-inertial odometry: IMU drift, point-to-plane updates, degeneracy",
+   "tags": "interactive_math::robotics::21_lidar_inertial_odometry"
+  },
+  {
+   "id": "351cad3861a7",
+   "front": "When is scan matching degenerate, and how do you see it?",
+   "back": "When the normals do not span all directions, as in a bare corridor. J^T J then has an eigenvalue near 0. Its eigenvector is the direction that the scan cannot fix.",
+   "notebook": "interactive_math/robotics/21_lidar_inertial_odometry.py",
+   "title": "LiDAR-inertial odometry: IMU drift, point-to-plane updates, degeneracy",
+   "tags": "interactive_math::robotics::21_lidar_inertial_odometry"
+  },
+  {
+   "id": "28b916044bf3",
+   "front": "How does the IMU prior join the scan update?",
+   "back": "Information adds: Sigma+ = (Sigma_bar^-1 + J^T J / sigma^2)^-1. Where the scan adds no information, the posterior equals the IMU prior, so the IMU drift returns there.",
+   "notebook": "interactive_math/robotics/21_lidar_inertial_odometry.py",
+   "title": "LiDAR-inertial odometry: IMU drift, point-to-plane updates, degeneracy",
+   "tags": "interactive_math::robotics::21_lidar_inertial_odometry"
+  },
+  {
    "id": "06126f2fed93",
    "front": "Write the Bellman equation of this notebook and name each part.",
    "back": "V(s) = R(s) + γ max_a Σ_s' P(s'|s,a) V(s') in every free cell. The parts: the reward now, the discount, the best move, the chance of each next cell, its value. In a goal or cliff cell, V(s) = R(s).",
@@ -1719,6 +1855,54 @@
    "notebook": "interactive_math/rl/10_offline_rl.py",
    "title": "Offline RL: distribution shift and conservative values",
    "tags": "interactive_math::rl::10_offline_rl"
+  },
+  {
+   "id": "8409b6fd5247",
+   "front": "What does sigma do in the tracking pay r = exp(-e^2 / sigma^2)?",
+   "back": "It sets the tolerance. The pay falls to exp(-1) at e = sigma, and the slope |dr/de| peaks at e = sigma / sqrt(2).",
+   "notebook": "interactive_math/rl/11_tracking_rewards_multi_critic.py",
+   "title": "Motion tracking rewards and multi-critic advantages (HALO)",
+   "tags": "interactive_math::rl::11_tracking_rewards_multi_critic"
+  },
+  {
+   "id": "7ded7cee08c2",
+   "front": "Why can a sigma that is too small stop the learning?",
+   "back": "Far from the reference (e much larger than sigma) the pay and its slope are almost zero. The advantages then carry no signal about the direction to the reference.",
+   "notebook": "interactive_math/rl/11_tracking_rewards_multi_critic.py",
+   "title": "Motion tracking rewards and multi-critic advantages (HALO)",
+   "tags": "interactive_math::rl::11_tracking_rewards_multi_critic"
+  },
+  {
+   "id": "c0b6b224cf76",
+   "front": "For a typical error e, which sigma gives the largest slope of the pay?",
+   "back": "sigma = e. Then |dr/de| = 2 exp(-1) / e.",
+   "notebook": "interactive_math/rl/11_tracking_rewards_multi_critic.py",
+   "title": "Motion tracking rewards and multi-critic advantages (HALO)",
+   "tags": "interactive_math::rl::11_tracking_rewards_multi_critic"
+  },
+  {
+   "id": "d4f22e0d606d",
+   "front": "HALO averages the squared body errors inside the exponent. What does that do for one lost body?",
+   "back": "For that body the term is a kernel of width sigma sqrt(N), so the body keeps a slope far beyond sigma. The pay is never larger than the mean of one kernel for each body (Jensen).",
+   "notebook": "interactive_math/rl/11_tracking_rewards_multi_critic.py",
+   "title": "Motion tracking rewards and multi-critic advantages (HALO)",
+   "tags": "interactive_math::rl::11_tracking_rewards_multi_critic"
+  },
+  {
+   "id": "8fcd526253fc",
+   "front": "What does normalize_advantage_per_critic do, and what does it not change?",
+   "back": "It standardizes the advantages within the samples of each critic, so the pay scale of each skill cancels. It keeps the sample share: a skill with more samples still pulls harder.",
+   "notebook": "interactive_math/rl/11_tracking_rewards_multi_critic.py",
+   "title": "Motion tracking rewards and multi-critic advantages (HALO)",
+   "tags": "interactive_math::rl::11_tracking_rewards_multi_critic"
+  },
+  {
+   "id": "9542a7e4f9fe",
+   "front": "Name the three phases of the HALO tracker.",
+   "back": "PreRL: one PPO teacher for each scene. Distillation: one student copies the routed teachers (DAgger). PostRL: PPO with one critic for each teacher fine-tunes the student.",
+   "notebook": "interactive_math/rl/11_tracking_rewards_multi_critic.py",
+   "title": "Motion tracking rewards and multi-critic advantages (HALO)",
+   "tags": "interactive_math::rl::11_tracking_rewards_multi_critic"
   },
   {
    "id": "cc23ff35b00d",

@@ -726,9 +726,9 @@ def _(best, e_before, e_now, e_peak, e_slow, mo, patrol_state, top_gaps, top_ter
 
     **Observe.** Now $\mathcal{{E}} = {tex_number(e_now)}$.{_before}
     The three largest gaps $|c_k - \phi_k|$ are {_gaps}.
-    Each gap is the mean of $F_k$ over the band minus its mean under the target.{_why}
+    Each gap is the mean of $F_k$ over the band minus its mean under the target. {_why}
     With the weights, the largest term $\Lambda_k (c_k - \phi_k)^2$ is $k = {top_term[0]}$: ${tex_number(top_term[1])}$.
-    On a grid of steps of {best["step"]}, the best band reaches $\mathcal{{E}} = {tex_number(best["E"])}$.{_found}{_still}
+    On a grid of steps of {best["step"]}, the best band reaches $\mathcal{{E}} = {tex_number(best["E"])}$. {_found}{_still}
     A robot that slows down where $\phi$ is high gets $\mathcal{{E}}$ {_slow}.{_bump}
     """)
     return
@@ -973,7 +973,7 @@ def _(mo):
 
             and this integral is finite only for $s > d/2$.
             With these weights, $\mathcal{E}$ is a squared distance in $H^{-s}$, a Sobolev space of negative index.
-            Mathew and Mezić (2011) define it in their equation (12). Sun et al. (pages 42 to 43) note that a point has a finite norm there.
+            Mathew and Mezić (2011) define it in their equation (12). Sun et al. (pages 42 to 43) state that a point has a finite norm there.
             The condition $s > d/2$ for that is our derivation: the integral test above.
             At $s = d/2$ and large $K$, each doubling of $K$ adds about $\ln 2$ in the corridor.
             In the room it adds about $\tfrac{\pi}{2}\ln 2$. The excess over these values falls like $1/K$.

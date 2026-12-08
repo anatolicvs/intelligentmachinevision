@@ -1,0 +1,6244 @@
+{
+ "what": "Local runs of the notebook with jupyter nbconvert --execute; numbers from nvla_out/ of each run.",
+ "runs": [
+  {
+   "name": "gpu_user (job 26184845)",
+   "slurm_job": "26184845",
+   "user_is_root": false,
+   "device_label": "NVIDIA H200 NVL",
+   "renderer_label": "NVIDIA H200 NVL/PCIe/SSE2",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c59bf6f20df7232c531cce38ac1956323e2776d801ef84a99756186f8bf4aad5",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "cores": 256,
+   "plan": {
+    "train_per_goal": 5,
+    "paraphrase_per_goal": 1
+   },
+   "times_s": {
+    "install_s": 158.0,
+    "download_s": 12.4,
+    "episodes_s": 686.1,
+    "total_s": 872.9
+   },
+   "minutes": 14.8,
+   "wall_s": 887,
+   "summary": {
+    "train": {
+     "episodes": 10,
+     "success": 10,
+     "cluster_success": 10,
+     "same_outcome": 10,
+     "cube_equal_to_0.1_mm": 10,
+     "largest_cube_difference_mm": 0.0,
+     "cube_at_left_goal": 5
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "cluster_success": 1,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 2,
+     "largest_cube_difference_mm": 0.0,
+     "cube_at_left_goal": 2
+    }
+   },
+   "server_ms_per_action": "[serve] 3600 actions, 169.6 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "aea31d2be496dd80b3928cb94a3afb376893ef730fe16300603e5348e50c2a43",
+     "seconds": 56.75
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "2853d5eb25515c70991e1b37981765181fad55025e488359c5b1968b10a6befc",
+     "seconds": 55.34
+    },
+    {
+     "set": "train",
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "reference_cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "dc5ea2f82265a94a6f4b987475191ede6ee93178f1aa4cffac4404dbbcaeb12a",
+     "seconds": 55.27
+    },
+    {
+     "set": "train",
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "reference_cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "395f8cf551662ac7414f03cf641e862d6f4de301304a210899d3d41925de40dc",
+     "seconds": 55.32
+    },
+    {
+     "set": "train",
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "reference_cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "70266ee6fa4613d4559d7138858e8cbcf7d663e1c6b39f6c6a21581a627dbdac",
+     "seconds": 55.13
+    },
+    {
+     "set": "train",
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "reference_cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "8e8430841337c20c5fe12c3bb7feeb4e2eae59b8f46d2e38313809b3dfbf424b",
+     "seconds": 55.35
+    },
+    {
+     "set": "train",
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "reference_cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "85ca2ce6cb06365beb971ef692fe620bc4be07c1e91f6d0cc11bed9218daa246",
+     "seconds": 55.59
+    },
+    {
+     "set": "train",
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "reference_cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "834012d54b92bc45548ec2be733e6907d7cb2b8af10a0b13b24f6a69405f37e3",
+     "seconds": 55.57
+    },
+    {
+     "set": "train",
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "0d868b4868d38f90ee2ad52eede5af2d82c9129ff9612978708a850c7d380a14",
+     "seconds": 55.98
+    },
+    {
+     "set": "train",
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "reference_cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "cab0ec5da0ed5b5e92c8fb0fc6d0a63465b986bb8b210c112b370c1bf73e4df3",
+     "seconds": 55.52
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "fa2a488ae368f47f35249497dc41089115a7161b7827b7003ee95ffada280ffb",
+     "seconds": 55.45
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "b2ea16556ee0afa7a64fbe30743edb3abf70d0f45a7d5f416dbc37460fbf7620",
+     "seconds": 55.42
+    }
+   ]
+  },
+  {
+   "name": "gpu_root (job 26184845)",
+   "slurm_job": "26184845",
+   "user_is_root": false,
+   "device_label": "NVIDIA H200 NVL",
+   "renderer_label": "NVIDIA H200 NVL/PCIe/SSE2",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c59bf6f20df7232c531cce38ac1956323e2776d801ef84a99756186f8bf4aad5",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "cores": 256,
+   "plan": {
+    "train_per_goal": 5,
+    "paraphrase_per_goal": 1
+   },
+   "times_s": {
+    "install_s": 149.2,
+    "download_s": 12.2,
+    "episodes_s": 686.1,
+    "total_s": 864.4
+   },
+   "minutes": 14.4,
+   "wall_s": 866,
+   "summary": {
+    "train": {
+     "episodes": 10,
+     "success": 10,
+     "cluster_success": 10,
+     "same_outcome": 10,
+     "cube_equal_to_0.1_mm": 10,
+     "largest_cube_difference_mm": 0.0,
+     "cube_at_left_goal": 5
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "cluster_success": 1,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 2,
+     "largest_cube_difference_mm": 0.0,
+     "cube_at_left_goal": 2
+    }
+   },
+   "server_ms_per_action": "[serve] 3600 actions, 169.9 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "aea31d2be496dd80b3928cb94a3afb376893ef730fe16300603e5348e50c2a43",
+     "seconds": 56.47
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "2853d5eb25515c70991e1b37981765181fad55025e488359c5b1968b10a6befc",
+     "seconds": 55.31
+    },
+    {
+     "set": "train",
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "reference_cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "dc5ea2f82265a94a6f4b987475191ede6ee93178f1aa4cffac4404dbbcaeb12a",
+     "seconds": 55.34
+    },
+    {
+     "set": "train",
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "reference_cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "395f8cf551662ac7414f03cf641e862d6f4de301304a210899d3d41925de40dc",
+     "seconds": 55.53
+    },
+    {
+     "set": "train",
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "reference_cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "70266ee6fa4613d4559d7138858e8cbcf7d663e1c6b39f6c6a21581a627dbdac",
+     "seconds": 55.53
+    },
+    {
+     "set": "train",
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "reference_cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "8e8430841337c20c5fe12c3bb7feeb4e2eae59b8f46d2e38313809b3dfbf424b",
+     "seconds": 55.31
+    },
+    {
+     "set": "train",
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "reference_cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "85ca2ce6cb06365beb971ef692fe620bc4be07c1e91f6d0cc11bed9218daa246",
+     "seconds": 55.8
+    },
+    {
+     "set": "train",
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "reference_cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "834012d54b92bc45548ec2be733e6907d7cb2b8af10a0b13b24f6a69405f37e3",
+     "seconds": 55.6
+    },
+    {
+     "set": "train",
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "0d868b4868d38f90ee2ad52eede5af2d82c9129ff9612978708a850c7d380a14",
+     "seconds": 55.49
+    },
+    {
+     "set": "train",
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "reference_cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "cab0ec5da0ed5b5e92c8fb0fc6d0a63465b986bb8b210c112b370c1bf73e4df3",
+     "seconds": 55.34
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "fa2a488ae368f47f35249497dc41089115a7161b7827b7003ee95ffada280ffb",
+     "seconds": 55.97
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "b2ea16556ee0afa7a64fbe30743edb3abf70d0f45a7d5f416dbc37460fbf7620",
+     "seconds": 55.52
+    }
+   ]
+  },
+  {
+   "name": "gpu_repeat (job 26184845)",
+   "slurm_job": "26184845",
+   "user_is_root": false,
+   "device_label": "NVIDIA H200 NVL",
+   "renderer_label": "NVIDIA H200 NVL/PCIe/SSE2",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c59bf6f20df7232c531cce38ac1956323e2776d801ef84a99756186f8bf4aad5",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "cores": 256,
+   "plan": {
+    "train_per_goal": 5,
+    "paraphrase_per_goal": 1
+   },
+   "times_s": {
+    "install_s": 109.5,
+    "download_s": 12.1,
+    "episodes_s": 686.1,
+    "total_s": 824.5
+   },
+   "minutes": 13.8,
+   "wall_s": 826,
+   "summary": {
+    "train": {
+     "episodes": 10,
+     "success": 10,
+     "cluster_success": 10,
+     "same_outcome": 10,
+     "cube_equal_to_0.1_mm": 10,
+     "largest_cube_difference_mm": 0.0,
+     "cube_at_left_goal": 5
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "cluster_success": 1,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 2,
+     "largest_cube_difference_mm": 0.0,
+     "cube_at_left_goal": 2
+    }
+   },
+   "server_ms_per_action": "[serve] 3600 actions, 169.7 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "aea31d2be496dd80b3928cb94a3afb376893ef730fe16300603e5348e50c2a43",
+     "seconds": 56.1
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "2853d5eb25515c70991e1b37981765181fad55025e488359c5b1968b10a6befc",
+     "seconds": 55.63
+    },
+    {
+     "set": "train",
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "reference_cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "dc5ea2f82265a94a6f4b987475191ede6ee93178f1aa4cffac4404dbbcaeb12a",
+     "seconds": 55.53
+    },
+    {
+     "set": "train",
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "reference_cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "395f8cf551662ac7414f03cf641e862d6f4de301304a210899d3d41925de40dc",
+     "seconds": 55.58
+    },
+    {
+     "set": "train",
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "reference_cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "70266ee6fa4613d4559d7138858e8cbcf7d663e1c6b39f6c6a21581a627dbdac",
+     "seconds": 55.35
+    },
+    {
+     "set": "train",
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "reference_cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "8e8430841337c20c5fe12c3bb7feeb4e2eae59b8f46d2e38313809b3dfbf424b",
+     "seconds": 55.26
+    },
+    {
+     "set": "train",
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "reference_cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "85ca2ce6cb06365beb971ef692fe620bc4be07c1e91f6d0cc11bed9218daa246",
+     "seconds": 55.26
+    },
+    {
+     "set": "train",
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "reference_cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "834012d54b92bc45548ec2be733e6907d7cb2b8af10a0b13b24f6a69405f37e3",
+     "seconds": 55.68
+    },
+    {
+     "set": "train",
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "0d868b4868d38f90ee2ad52eede5af2d82c9129ff9612978708a850c7d380a14",
+     "seconds": 55.73
+    },
+    {
+     "set": "train",
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "reference_cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "cab0ec5da0ed5b5e92c8fb0fc6d0a63465b986bb8b210c112b370c1bf73e4df3",
+     "seconds": 55.59
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "fa2a488ae368f47f35249497dc41089115a7161b7827b7003ee95ffada280ffb",
+     "seconds": 55.64
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "b2ea16556ee0afa7a64fbe30743edb3abf70d0f45a7d5f416dbc37460fbf7620",
+     "seconds": 55.27
+    }
+   ]
+  },
+  {
+   "name": "gpu_full (job 26184845)",
+   "slurm_job": "26184845",
+   "user_is_root": false,
+   "device_label": "NVIDIA H200 NVL",
+   "renderer_label": "NVIDIA H200 NVL/PCIe/SSE2",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c59bf6f20df7232c531cce38ac1956323e2776d801ef84a99756186f8bf4aad5",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "cores": 256,
+   "plan": {
+    "train_per_goal": 20,
+    "paraphrase_per_goal": 20
+   },
+   "times_s": {
+    "install_s": 129.3,
+    "download_s": 12.1,
+    "episodes_s": 2388.0,
+    "total_s": 2542.9
+   },
+   "minutes": 42.4,
+   "wall_s": 2544,
+   "summary": {
+    "train": {
+     "episodes": 40,
+     "success": 40,
+     "cluster_success": 40,
+     "same_outcome": 40,
+     "cube_equal_to_0.1_mm": 40,
+     "largest_cube_difference_mm": 0.0,
+     "cube_at_left_goal": 20
+    },
+    "paraphrase": {
+     "episodes": 40,
+     "success": 20,
+     "cluster_success": 20,
+     "same_outcome": 40,
+     "cube_equal_to_0.1_mm": 40,
+     "largest_cube_difference_mm": 0.0,
+     "cube_at_left_goal": 40
+    }
+   },
+   "server_ms_per_action": "[serve] 24000 actions, 86.7 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "aea31d2be496dd80b3928cb94a3afb376893ef730fe16300603e5348e50c2a43",
+     "seconds": 55.51
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "2853d5eb25515c70991e1b37981765181fad55025e488359c5b1968b10a6befc",
+     "seconds": 55.55
+    },
+    {
+     "set": "train",
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "reference_cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "dc5ea2f82265a94a6f4b987475191ede6ee93178f1aa4cffac4404dbbcaeb12a",
+     "seconds": 55.29
+    },
+    {
+     "set": "train",
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "reference_cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "395f8cf551662ac7414f03cf641e862d6f4de301304a210899d3d41925de40dc",
+     "seconds": 55.43
+    },
+    {
+     "set": "train",
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "reference_cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "70266ee6fa4613d4559d7138858e8cbcf7d663e1c6b39f6c6a21581a627dbdac",
+     "seconds": 55.45
+    },
+    {
+     "set": "train",
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "reference_cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "8e8430841337c20c5fe12c3bb7feeb4e2eae59b8f46d2e38313809b3dfbf424b",
+     "seconds": 55.58
+    },
+    {
+     "set": "train",
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "reference_cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "85ca2ce6cb06365beb971ef692fe620bc4be07c1e91f6d0cc11bed9218daa246",
+     "seconds": 55.41
+    },
+    {
+     "set": "train",
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "reference_cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "834012d54b92bc45548ec2be733e6907d7cb2b8af10a0b13b24f6a69405f37e3",
+     "seconds": 55.48
+    },
+    {
+     "set": "train",
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "0d868b4868d38f90ee2ad52eede5af2d82c9129ff9612978708a850c7d380a14",
+     "seconds": 55.19
+    },
+    {
+     "set": "train",
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "reference_cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "cab0ec5da0ed5b5e92c8fb0fc6d0a63465b986bb8b210c112b370c1bf73e4df3",
+     "seconds": 55.74
+    },
+    {
+     "set": "train",
+     "episode": 10,
+     "goal": "left",
+     "seed": 10010,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2534,
+      0.0807,
+      0.1551
+     ],
+     "reference_cube": [
+      0.2534,
+      0.0807,
+      0.1551
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "497ed442d2a545455b82129f88b728bd80debb29d43fafdd43fb37fda1c621be",
+     "seconds": 55.62
+    },
+    {
+     "set": "train",
+     "episode": 11,
+     "goal": "right",
+     "seed": 10011,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2517,
+      -0.0885,
+      0.1523
+     ],
+     "reference_cube": [
+      0.2517,
+      -0.0885,
+      0.1523
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "14ecc604a3aff42c8b73aae6764da900e373b2e39b2f64573036ed08f4fca20f",
+     "seconds": 55.76
+    },
+    {
+     "set": "train",
+     "episode": 12,
+     "goal": "left",
+     "seed": 10012,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2531,
+      0.0843,
+      0.1519
+     ],
+     "reference_cube": [
+      0.2531,
+      0.0843,
+      0.1519
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "541d2db3eb74c7d26c23b28c0d30a9748783122df0b0e69a8df197ff39881349",
+     "seconds": 25.28
+    },
+    {
+     "set": "train",
+     "episode": 13,
+     "goal": "right",
+     "seed": 10013,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2513,
+      -0.0869,
+      0.1576
+     ],
+     "reference_cube": [
+      0.2513,
+      -0.0869,
+      0.1576
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "b0624b6f846b1c6fd74c25c5dd5cde675734f3b4e89f6b4ac59413fbfd8d8a26",
+     "seconds": 24.75
+    },
+    {
+     "set": "train",
+     "episode": 14,
+     "goal": "left",
+     "seed": 10014,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2496,
+      0.0838,
+      0.1527
+     ],
+     "reference_cube": [
+      0.2496,
+      0.0838,
+      0.1527
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "ded9fb3ab3fdc662ebae09a659dd485f66b820da47f46043213b1f9f3a68704a",
+     "seconds": 24.97
+    },
+    {
+     "set": "train",
+     "episode": 15,
+     "goal": "right",
+     "seed": 10015,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2525,
+      -0.0901,
+      0.1549
+     ],
+     "reference_cube": [
+      0.2525,
+      -0.0901,
+      0.1549
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "b357d0f91f13d16431cc9a38902872f3db9aac55c4e23b19e9f26de1cb591a73",
+     "seconds": 24.89
+    },
+    {
+     "set": "train",
+     "episode": 16,
+     "goal": "left",
+     "seed": 10016,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2513,
+      0.0821,
+      0.1514
+     ],
+     "reference_cube": [
+      0.2513,
+      0.0821,
+      0.1514
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "b51db5add70abf15fe16ff33d40417e9f8c0670292a36cd71ec3b27dcafea1d2",
+     "seconds": 25.06
+    },
+    {
+     "set": "train",
+     "episode": 17,
+     "goal": "right",
+     "seed": 10017,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2521,
+      -0.0882,
+      0.1551
+     ],
+     "reference_cube": [
+      0.2521,
+      -0.0882,
+      0.1551
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "6e117444cc6d9d40c1f515f5dc629b0a7e05381cdf139d0689ad7729f1bd871d",
+     "seconds": 24.89
+    },
+    {
+     "set": "train",
+     "episode": 18,
+     "goal": "left",
+     "seed": 10018,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.241,
+      0.0862,
+      0.1545
+     ],
+     "reference_cube": [
+      0.241,
+      0.0862,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "14204e9de99d7d313ad1964290d2259ad628fe5f0885299a98b5ef5a95b342a2",
+     "seconds": 26.58
+    },
+    {
+     "set": "train",
+     "episode": 19,
+     "goal": "right",
+     "seed": 10019,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2498,
+      -0.0896,
+      0.1546
+     ],
+     "reference_cube": [
+      0.2498,
+      -0.0896,
+      0.1546
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "8d413521f7304599e993b2885392ce732914664b755a7cfa08a6eba8a7db8ec8",
+     "seconds": 24.99
+    },
+    {
+     "set": "train",
+     "episode": 20,
+     "goal": "left",
+     "seed": 10020,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2513,
+      0.0819,
+      0.1518
+     ],
+     "reference_cube": [
+      0.2513,
+      0.0819,
+      0.1518
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "af844c0220f2c0165c095e7d3344b663af1b8a4aad8812700b986ac4b57fc3f2",
+     "seconds": 24.94
+    },
+    {
+     "set": "train",
+     "episode": 21,
+     "goal": "right",
+     "seed": 10021,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2537,
+      -0.0903,
+      0.1562
+     ],
+     "reference_cube": [
+      0.2537,
+      -0.0903,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "f88299ef5e1927f68bde54ad52ae46cc95b9ddd210a9fa16ddb4453237878609",
+     "seconds": 25.23
+    },
+    {
+     "set": "train",
+     "episode": 22,
+     "goal": "left",
+     "seed": 10022,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2506,
+      0.084,
+      0.1549
+     ],
+     "reference_cube": [
+      0.2506,
+      0.084,
+      0.1549
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "df212c7a3968f5cf5a6ad70f23a90da09746484110c0f4835979631bcf5ed698",
+     "seconds": 25.1
+    },
+    {
+     "set": "train",
+     "episode": 23,
+     "goal": "right",
+     "seed": 10023,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2529,
+      -0.0897,
+      0.1552
+     ],
+     "reference_cube": [
+      0.2529,
+      -0.0897,
+      0.1552
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "66b654aa55508a644153cec25248e8b627f9acca543d74ae595541085964da9d",
+     "seconds": 25.1
+    },
+    {
+     "set": "train",
+     "episode": 24,
+     "goal": "left",
+     "seed": 10024,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2528,
+      0.0836,
+      0.154
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0836,
+      0.154
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "627ddc94fbae598fa654ea0590fa4e97fe37b4fb2abe1dc7d4a12a2d10dfba6d",
+     "seconds": 25.12
+    },
+    {
+     "set": "train",
+     "episode": 25,
+     "goal": "right",
+     "seed": 10025,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2535,
+      -0.0901,
+      0.1563
+     ],
+     "reference_cube": [
+      0.2535,
+      -0.0901,
+      0.1563
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "c9866bea1ceba9bcd5afc1bf760a17f11bb3fd821e4583308bddecfa669f7031",
+     "seconds": 25.14
+    },
+    {
+     "set": "train",
+     "episode": 26,
+     "goal": "left",
+     "seed": 10026,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2495,
+      0.0789,
+      0.1521
+     ],
+     "reference_cube": [
+      0.2495,
+      0.0789,
+      0.1521
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "0aec6b23ae0c0e1414a401eab9db96234faf951e8da87168801e074b03d4ce81",
+     "seconds": 25.28
+    },
+    {
+     "set": "train",
+     "episode": 27,
+     "goal": "right",
+     "seed": 10027,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2522,
+      -0.0884,
+      0.1565
+     ],
+     "reference_cube": [
+      0.2522,
+      -0.0884,
+      0.1565
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "e3c27737358478f70dbff69bd9ab5206a8f60852366e3e9d43f3a63cd3b0d87e",
+     "seconds": 25.03
+    },
+    {
+     "set": "train",
+     "episode": 28,
+     "goal": "left",
+     "seed": 10028,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2512,
+      0.0822,
+      0.1552
+     ],
+     "reference_cube": [
+      0.2512,
+      0.0822,
+      0.1552
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "d39b9acac7472bb8ee38c16513f0c29f553f54a2d0e711d0679f056d6509d059",
+     "seconds": 25.19
+    },
+    {
+     "set": "train",
+     "episode": 29,
+     "goal": "right",
+     "seed": 10029,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2534,
+      -0.086,
+      0.154
+     ],
+     "reference_cube": [
+      0.2534,
+      -0.086,
+      0.154
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "3993f9fe30c40c55059a34863ccbaba9393eee5ba8b760b6f26bc75ed15520d7",
+     "seconds": 24.81
+    },
+    {
+     "set": "train",
+     "episode": 30,
+     "goal": "left",
+     "seed": 10030,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2479,
+      0.0786,
+      0.1545
+     ],
+     "reference_cube": [
+      0.2479,
+      0.0786,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "a1d7f05cefe79031e331fca34850d7c024c29790a0fec946fd9e6f061c013f7b",
+     "seconds": 24.97
+    },
+    {
+     "set": "train",
+     "episode": 31,
+     "goal": "right",
+     "seed": 10031,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2516,
+      -0.0885,
+      0.1558
+     ],
+     "reference_cube": [
+      0.2516,
+      -0.0885,
+      0.1558
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "fd8b8b7c02aa7a4fa485ad0cf1d3a912096e266afa29a52e3b0b32b378b2b8dc",
+     "seconds": 24.92
+    },
+    {
+     "set": "train",
+     "episode": 32,
+     "goal": "left",
+     "seed": 10032,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2515,
+      0.0813,
+      0.1546
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0813,
+      0.1546
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "a46fc9c0d9a25ac3936f25153f3cf55cc2fbcd5a11067b28aabfb0d43681f5e2",
+     "seconds": 24.91
+    },
+    {
+     "set": "train",
+     "episode": 33,
+     "goal": "right",
+     "seed": 10033,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2493,
+      -0.0892,
+      0.1545
+     ],
+     "reference_cube": [
+      0.2493,
+      -0.0892,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "176180681f718a52c985ba43bfba8a27c10ac9e33ad4bed2858359b5a7c2ea9b",
+     "seconds": 25.19
+    },
+    {
+     "set": "train",
+     "episode": 34,
+     "goal": "left",
+     "seed": 10034,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2522,
+      0.0841,
+      0.1551
+     ],
+     "reference_cube": [
+      0.2522,
+      0.0841,
+      0.1551
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "f8e985d860daa825b6c224a0e59dea432ee0083db5ba2e65a11845962e105bfe",
+     "seconds": 24.81
+    },
+    {
+     "set": "train",
+     "episode": 35,
+     "goal": "right",
+     "seed": 10035,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2496,
+      -0.091,
+      0.1546
+     ],
+     "reference_cube": [
+      0.2496,
+      -0.091,
+      0.1546
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "3099be1b9a1048507af3bfc8c5d800e82d85f03af04b7bbb0185be67a2a61b58",
+     "seconds": 24.88
+    },
+    {
+     "set": "train",
+     "episode": 36,
+     "goal": "left",
+     "seed": 10036,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2522,
+      0.0813,
+      0.1553
+     ],
+     "reference_cube": [
+      0.2522,
+      0.0813,
+      0.1553
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "0b40550d8e0be4c9d31b532fd3c005a9370be57f04ff7e72eff241c18e103557",
+     "seconds": 25.0
+    },
+    {
+     "set": "train",
+     "episode": 37,
+     "goal": "right",
+     "seed": 10037,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2509,
+      -0.089,
+      0.1541
+     ],
+     "reference_cube": [
+      0.2509,
+      -0.089,
+      0.1541
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "81f682a5b5f61f4a8240f91752c9b4a1fd8f288910dd6b972275cd63bd07e9f7",
+     "seconds": 24.91
+    },
+    {
+     "set": "train",
+     "episode": 38,
+     "goal": "left",
+     "seed": 10038,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2507,
+      0.0849,
+      0.1523
+     ],
+     "reference_cube": [
+      0.2507,
+      0.0849,
+      0.1523
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "92edfe5382fbea3bba807ca81177be295226b01f83fb345bf2c44bdebd66c225",
+     "seconds": 25.11
+    },
+    {
+     "set": "train",
+     "episode": 39,
+     "goal": "right",
+     "seed": 10039,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2539,
+      -0.0862,
+      0.1542
+     ],
+     "reference_cube": [
+      0.2539,
+      -0.0862,
+      0.1542
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "e7ef160a1be19a2810b691e73cf98046d7152e2375d799bc88f38a8865007dcc",
+     "seconds": 24.94
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "fa2a488ae368f47f35249497dc41089115a7161b7827b7003ee95ffada280ffb",
+     "seconds": 24.97
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "b2ea16556ee0afa7a64fbe30743edb3abf70d0f45a7d5f416dbc37460fbf7620",
+     "seconds": 24.97
+    },
+    {
+     "set": "paraphrase",
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2556,
+      0.081,
+      0.1566
+     ],
+     "reference_cube": [
+      0.2556,
+      0.081,
+      0.1566
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "757f02d05bfc330a5bd8674a9b98825d505b48bb74620a39fc747fad7ae9e3e8",
+     "seconds": 25.25
+    },
+    {
+     "set": "paraphrase",
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2525,
+      0.0826,
+      0.1543
+     ],
+     "reference_cube": [
+      0.2525,
+      0.0826,
+      0.1543
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "ed7e9e2619948f0a289f1cc7f3ab732b97a473b0204cbac79dd0a5fdad37ae92",
+     "seconds": 24.95
+    },
+    {
+     "set": "paraphrase",
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.251,
+      0.0837,
+      0.15
+     ],
+     "reference_cube": [
+      0.251,
+      0.0837,
+      0.15
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "e4de3b0037f2d9fda899021d27cd9e538d3dac42fbb82bb77fe4d500bf49eb55",
+     "seconds": 24.9
+    },
+    {
+     "set": "paraphrase",
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2531,
+      0.0819,
+      0.1548
+     ],
+     "reference_cube": [
+      0.2531,
+      0.0819,
+      0.1548
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "776cd8785ef172d255ed6df2578ccdd07cbbbc1da9ddba0491d036bbc2427129",
+     "seconds": 24.78
+    },
+    {
+     "set": "paraphrase",
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2505,
+      0.0842,
+      0.1534
+     ],
+     "reference_cube": [
+      0.2505,
+      0.0842,
+      0.1534
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "53da547a562def8278041263bf3fbcd47e11d8f095edbc4a641e5c69b2530338",
+     "seconds": 25.1
+    },
+    {
+     "set": "paraphrase",
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2451,
+      0.0782,
+      0.1549
+     ],
+     "reference_cube": [
+      0.2451,
+      0.0782,
+      0.1549
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "d3af2645a5139f5f76360576b83400ea35abca4f25b6b7d229cf6d422501699e",
+     "seconds": 24.89
+    },
+    {
+     "set": "paraphrase",
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2517,
+      0.0796,
+      0.1546
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0796,
+      0.1546
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "3c9c0bc12c9b104febc1325a8b178743279ebfabf646ed92362a96e5c08df0b7",
+     "seconds": 25.13
+    },
+    {
+     "set": "paraphrase",
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2525,
+      0.0798,
+      0.1537
+     ],
+     "reference_cube": [
+      0.2525,
+      0.0798,
+      0.1537
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "1129fdd859ad7d8dfb1ce4d82a28759f42dec66b2874fcead17532e387a5ffd5",
+     "seconds": 25.03
+    },
+    {
+     "set": "paraphrase",
+     "episode": 10,
+     "goal": "left",
+     "seed": 10010,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2533,
+      0.0806,
+      0.1526
+     ],
+     "reference_cube": [
+      0.2533,
+      0.0806,
+      0.1526
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "47d353334ef7379981fafb3f6ea6dcb44dfae628c072bdb7058862d0c69a17eb",
+     "seconds": 24.96
+    },
+    {
+     "set": "paraphrase",
+     "episode": 11,
+     "goal": "right",
+     "seed": 10011,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2525,
+      0.0783,
+      0.1534
+     ],
+     "reference_cube": [
+      0.2525,
+      0.0783,
+      0.1534
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "c0ac7891ce7f3077a7aecf6973fcf35a216e704dd5f8e2fc79e5d8d31bf2e2c8",
+     "seconds": 25.04
+    },
+    {
+     "set": "paraphrase",
+     "episode": 12,
+     "goal": "left",
+     "seed": 10012,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2535,
+      0.0852,
+      0.1525
+     ],
+     "reference_cube": [
+      0.2535,
+      0.0852,
+      0.1525
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "ae882188229da65db7b0c6bbebd39ffcadf628a0e5a55f32e02b5dbcdb893fbf",
+     "seconds": 24.89
+    },
+    {
+     "set": "paraphrase",
+     "episode": 13,
+     "goal": "right",
+     "seed": 10013,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2503,
+      0.0789,
+      0.1556
+     ],
+     "reference_cube": [
+      0.2503,
+      0.0789,
+      0.1556
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "51ce7be8b08c1804d0e3af720a9a048250a8d6a730c213d5e52047302c2f75f6",
+     "seconds": 25.24
+    },
+    {
+     "set": "paraphrase",
+     "episode": 14,
+     "goal": "left",
+     "seed": 10014,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2473,
+      0.0838,
+      0.1545
+     ],
+     "reference_cube": [
+      0.2473,
+      0.0838,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "ca4333c160ec3663375415528c3b4128f205ce32d09950d609ddc369dc912451",
+     "seconds": 25.04
+    },
+    {
+     "set": "paraphrase",
+     "episode": 15,
+     "goal": "right",
+     "seed": 10015,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.253,
+      0.083,
+      0.1533
+     ],
+     "reference_cube": [
+      0.253,
+      0.083,
+      0.1533
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "48e26936ff028021ec478bbae27f46e2886d84798c960665433b190d8eb0b6ec",
+     "seconds": 24.94
+    },
+    {
+     "set": "paraphrase",
+     "episode": 16,
+     "goal": "left",
+     "seed": 10016,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2508,
+      0.081,
+      0.1527
+     ],
+     "reference_cube": [
+      0.2508,
+      0.081,
+      0.1527
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "96d6652fdf0d79bbd4f18b6314ec343d30c146951c584aa55785275262e27eb0",
+     "seconds": 24.88
+    },
+    {
+     "set": "paraphrase",
+     "episode": 17,
+     "goal": "right",
+     "seed": 10017,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2508,
+      0.0843,
+      0.1555
+     ],
+     "reference_cube": [
+      0.2508,
+      0.0843,
+      0.1555
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "970d8eff00e3208037bb422102096758be9c0ed60035f35a68b0b1f2519be8de",
+     "seconds": 25.06
+    },
+    {
+     "set": "paraphrase",
+     "episode": 18,
+     "goal": "left",
+     "seed": 10018,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2502,
+      0.0802,
+      0.1556
+     ],
+     "reference_cube": [
+      0.2502,
+      0.0802,
+      0.1556
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "15c60bbab5e58634427306000281535fb901aec511e9a966ceced0d018ae20bd",
+     "seconds": 25.05
+    },
+    {
+     "set": "paraphrase",
+     "episode": 19,
+     "goal": "right",
+     "seed": 10019,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2537,
+      0.0829,
+      0.1544
+     ],
+     "reference_cube": [
+      0.2537,
+      0.0829,
+      0.1544
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "d588e981561d5c87a354d303b30f4e8eda03243843f74d873e88441fbbe76053",
+     "seconds": 24.84
+    },
+    {
+     "set": "paraphrase",
+     "episode": 20,
+     "goal": "left",
+     "seed": 10020,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.244,
+      0.0797,
+      0.1544
+     ],
+     "reference_cube": [
+      0.244,
+      0.0797,
+      0.1544
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "32127977a18f4c13fae2d89596272f6f88a7e7da181aa4fd4a60d964598e6eb2",
+     "seconds": 25.0
+    },
+    {
+     "set": "paraphrase",
+     "episode": 21,
+     "goal": "right",
+     "seed": 10021,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2513,
+      0.0837,
+      0.155
+     ],
+     "reference_cube": [
+      0.2513,
+      0.0837,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "fe8ab78eeb3ea30e893dca3867f2700ddeba72d4b0ee57add5a3e6c532b1e72c",
+     "seconds": 24.85
+    },
+    {
+     "set": "paraphrase",
+     "episode": 22,
+     "goal": "left",
+     "seed": 10022,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2508,
+      0.0839,
+      0.1523
+     ],
+     "reference_cube": [
+      0.2508,
+      0.0839,
+      0.1523
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "0c2ed4f6dff0c983b3029a8ecb9086acbbed045cc36481b61e118431f496f456",
+     "seconds": 24.89
+    },
+    {
+     "set": "paraphrase",
+     "episode": 23,
+     "goal": "right",
+     "seed": 10023,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2526,
+      0.0818,
+      0.1574
+     ],
+     "reference_cube": [
+      0.2526,
+      0.0818,
+      0.1574
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "b82d71510041e9eb06828c9534de7af4f714ef42ee58b7fd06c21720bfac79db",
+     "seconds": 25.15
+    },
+    {
+     "set": "paraphrase",
+     "episode": 24,
+     "goal": "left",
+     "seed": 10024,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2503,
+      0.0821,
+      0.1545
+     ],
+     "reference_cube": [
+      0.2503,
+      0.0821,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "c5970ed1039953e2468ef3cac2f5721b1419271d7c20d739bc7faabdf70b76ad",
+     "seconds": 25.09
+    },
+    {
+     "set": "paraphrase",
+     "episode": 25,
+     "goal": "right",
+     "seed": 10025,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2544,
+      0.0817,
+      0.1563
+     ],
+     "reference_cube": [
+      0.2544,
+      0.0817,
+      0.1563
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "440a5700dda0afa0cb8664e63acb6c870611798418d28712bb2a0678c90f66d1",
+     "seconds": 24.69
+    },
+    {
+     "set": "paraphrase",
+     "episode": 26,
+     "goal": "left",
+     "seed": 10026,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2507,
+      0.0851,
+      0.1484
+     ],
+     "reference_cube": [
+      0.2507,
+      0.0851,
+      0.1484
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "3560576db6c3a808702a35f21e8763790f4d199087ec242f2b42062674f4b5e6",
+     "seconds": 25.16
+    },
+    {
+     "set": "paraphrase",
+     "episode": 27,
+     "goal": "right",
+     "seed": 10027,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2528,
+      0.0817,
+      0.1561
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0817,
+      0.1561
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "38ad2528c0b37fe83912ceec209f6a441ca2550640ba4642a1f4d2bd0977a368",
+     "seconds": 25.1
+    },
+    {
+     "set": "paraphrase",
+     "episode": 28,
+     "goal": "left",
+     "seed": 10028,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2518,
+      0.0857,
+      0.1553
+     ],
+     "reference_cube": [
+      0.2518,
+      0.0857,
+      0.1553
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "4d614447e40fee86873cbdb5d8616183d93c227432c757625f53e69853305038",
+     "seconds": 25.03
+    },
+    {
+     "set": "paraphrase",
+     "episode": 29,
+     "goal": "right",
+     "seed": 10029,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2506,
+      0.0841,
+      0.1531
+     ],
+     "reference_cube": [
+      0.2506,
+      0.0841,
+      0.1531
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "aeac709f66222f072b03dbc5ea240022e74a0b5876554ddeda9b3d4a92292da1",
+     "seconds": 24.96
+    },
+    {
+     "set": "paraphrase",
+     "episode": 30,
+     "goal": "left",
+     "seed": 10030,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2547,
+      0.0846,
+      0.1564
+     ],
+     "reference_cube": [
+      0.2547,
+      0.0846,
+      0.1564
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "774068d99d63506ac2900906e9baa43815f1ffbb2fa4ba4c94dfa28ea1f68e7d",
+     "seconds": 25.16
+    },
+    {
+     "set": "paraphrase",
+     "episode": 31,
+     "goal": "right",
+     "seed": 10031,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2509,
+      0.0825,
+      0.155
+     ],
+     "reference_cube": [
+      0.2509,
+      0.0825,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "42165afc2c023e546120ada72afdaf19ed529e15a3fb2401e24ff8c37e6f74ce",
+     "seconds": 25.12
+    },
+    {
+     "set": "paraphrase",
+     "episode": 32,
+     "goal": "left",
+     "seed": 10032,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2513,
+      0.0816,
+      0.1528
+     ],
+     "reference_cube": [
+      0.2513,
+      0.0816,
+      0.1528
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "53cdb11a5672e321ba60319f7f5cd001a70c1599327023a4e280f2495755b3cb",
+     "seconds": 25.0
+    },
+    {
+     "set": "paraphrase",
+     "episode": 33,
+     "goal": "right",
+     "seed": 10033,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.252,
+      0.0812,
+      0.1523
+     ],
+     "reference_cube": [
+      0.252,
+      0.0812,
+      0.1523
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "2d9e6e290cde3bbc9c52a38fe7af785b4fb352d20a251763fac001d46ffa4434",
+     "seconds": 24.95
+    },
+    {
+     "set": "paraphrase",
+     "episode": 34,
+     "goal": "left",
+     "seed": 10034,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2527,
+      0.0846,
+      0.1558
+     ],
+     "reference_cube": [
+      0.2527,
+      0.0846,
+      0.1558
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "414ef2b8867a826aa4a73af81b402104c53446dba4a0fc0d3945aad21e388875",
+     "seconds": 25.01
+    },
+    {
+     "set": "paraphrase",
+     "episode": 35,
+     "goal": "right",
+     "seed": 10035,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2536,
+      0.081,
+      0.1547
+     ],
+     "reference_cube": [
+      0.2536,
+      0.081,
+      0.1547
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "064050fa3588c4237d06ca6dc2843a56989380fc2ce27bda2d7f6020b0a41efb",
+     "seconds": 24.9
+    },
+    {
+     "set": "paraphrase",
+     "episode": 36,
+     "goal": "left",
+     "seed": 10036,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2525,
+      0.0813,
+      0.1534
+     ],
+     "reference_cube": [
+      0.2525,
+      0.0813,
+      0.1534
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "41b530fe89ae5337b502d8a5aeeab86c4642d4e02c1b1c6e20b55ef34f009ba5",
+     "seconds": 25.06
+    },
+    {
+     "set": "paraphrase",
+     "episode": 37,
+     "goal": "right",
+     "seed": 10037,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2583,
+      0.0901,
+      0.1631
+     ],
+     "reference_cube": [
+      0.2583,
+      0.0901,
+      0.1631
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "48b2318f14734b4a10dbb9bdb79425ecb225205067cdea3110ca149322cd0113",
+     "seconds": 24.81
+    },
+    {
+     "set": "paraphrase",
+     "episode": 38,
+     "goal": "left",
+     "seed": 10038,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2545,
+      0.0836,
+      0.153
+     ],
+     "reference_cube": [
+      0.2545,
+      0.0836,
+      0.153
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "aea61048e37148c81b4b0e73c81f4e7a1b8ab96ee6e42bd9ae831ebd70d6c77c",
+     "seconds": 25.08
+    },
+    {
+     "set": "paraphrase",
+     "episode": 39,
+     "goal": "right",
+     "seed": 10039,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2533,
+      0.0839,
+      0.1528
+     ],
+     "reference_cube": [
+      0.2533,
+      0.0839,
+      0.1528
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.0,
+     "physics_digest": "0a0254a6644bb75a9c972b1c5830f5bc429b4899a21801a3cf419d6fc1e6bf85",
+     "seconds": 25.17
+    }
+   ]
+  },
+  {
+   "name": "gpu_user (job 26184846)",
+   "slurm_job": "26184846",
+   "user_is_root": false,
+   "device_label": "NVIDIA A100-PCIE-40GB",
+   "renderer_label": "NVIDIA A100-PCIE-40GB/PCIe/SSE2",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c59bf6f20df7232c531cce38ac1956323e2776d801ef84a99756186f8bf4aad5",
+   "cpu": "AMD EPYC 75F3 32-Core Processor",
+   "cores": 128,
+   "plan": {
+    "train_per_goal": 5,
+    "paraphrase_per_goal": 1
+   },
+   "times_s": {
+    "install_s": 172.1,
+    "download_s": 15.2,
+    "episodes_s": 451.4,
+    "total_s": 650.2
+   },
+   "minutes": 10.9,
+   "wall_s": 656,
+   "summary": {
+    "train": {
+     "episodes": 10,
+     "success": 10,
+     "cluster_success": 10,
+     "same_outcome": 10,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 6.4,
+     "cube_at_left_goal": 5
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "cluster_success": 1,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 1.0,
+     "cube_at_left_goal": 2
+    }
+   },
+   "server_ms_per_action": "[serve] 3600 actions, 109.5 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2506,
+      0.0837,
+      0.1524
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.1,
+     "physics_digest": "54b9936cbeda4fa7937dfc0064b499695d343fc661a6839c95f829e7cee7fdeb",
+     "seconds": 36.74
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2518,
+      -0.0894,
+      0.1569
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "6fb379eaadd850c6185c2178419eec3250363b09d627d5c67fa4d9f58eb54979",
+     "seconds": 34.96
+    },
+    {
+     "set": "train",
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2541,
+      0.0828,
+      0.1538
+     ],
+     "reference_cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 6.4,
+     "physics_digest": "42f60b2c1271192b9c67a2bc72f4d66690797ac0e29097337c44b06c0109888c",
+     "seconds": 34.68
+    },
+    {
+     "set": "train",
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2496,
+      -0.0893,
+      0.1553
+     ],
+     "reference_cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "55e6061d4b3865ed3c3ffb1cea4444ebb1e515d09deb84bdba9b1b19686165c4",
+     "seconds": 35.69
+    },
+    {
+     "set": "train",
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.25,
+      0.0839,
+      0.1483
+     ],
+     "reference_cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 4.3,
+     "physics_digest": "7b9efd4edd45e7b9aa5ea2a69e2a4abf66e481fa4421d40522467d7a807ee36a",
+     "seconds": 35.83
+    },
+    {
+     "set": "train",
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.252,
+      -0.0892,
+      0.1526
+     ],
+     "reference_cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.6,
+     "physics_digest": "f48dd5c040d1544d63b4d9f31d787f0198e1dbd95cd9999a9952e6979bdbebb8",
+     "seconds": 36.0
+    },
+    {
+     "set": "train",
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2493,
+      0.0848,
+      0.1486
+     ],
+     "reference_cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.7,
+     "physics_digest": "0401ee9575b12ecad42b1d566df7e95075d4facb27a16efce5cfd70d61d210e9",
+     "seconds": 35.72
+    },
+    {
+     "set": "train",
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2499,
+      -0.0889,
+      0.1547
+     ],
+     "reference_cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.5,
+     "physics_digest": "06204f18a97058a16ea2285a73632d3caf8ca976ea6aba23d623f0d6e03a8338",
+     "seconds": 36.51
+    },
+    {
+     "set": "train",
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2528,
+      0.0826,
+      0.1541
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.2,
+     "physics_digest": "487b2e19042e55fdd5a3c916e6779291cd8589aafe66ff6e9d535fca0b29daab",
+     "seconds": 35.86
+    },
+    {
+     "set": "train",
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2524,
+      -0.0861,
+      0.1551
+     ],
+     "reference_cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.5,
+     "physics_digest": "590b754d754791575ed7bd9abba2e7e92df7f2c4cbd9f2ffcf3315f68b7b4995",
+     "seconds": 36.37
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2518,
+      0.0823,
+      0.155
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.4,
+     "physics_digest": "4f944cb9782a2bda1eb961103d4a812fc770f07ddc2444ec716fa1b19c9e43ae",
+     "seconds": 36.79
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2531,
+      0.0781,
+      0.1562
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.0,
+     "physics_digest": "843e272174d80fc9d7641c0b91b69d8afaf927ef5618186d9b11b21c933c5c94",
+     "seconds": 36.56
+    }
+   ]
+  },
+  {
+   "name": "gpu_root (job 26184846)",
+   "slurm_job": "26184846",
+   "user_is_root": false,
+   "device_label": "NVIDIA A100-PCIE-40GB",
+   "renderer_label": "NVIDIA A100-PCIE-40GB/PCIe/SSE2",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c59bf6f20df7232c531cce38ac1956323e2776d801ef84a99756186f8bf4aad5",
+   "cpu": "AMD EPYC 75F3 32-Core Processor",
+   "cores": 128,
+   "plan": {
+    "train_per_goal": 5,
+    "paraphrase_per_goal": 1
+   },
+   "times_s": {
+    "install_s": 155.8,
+    "download_s": 15.3,
+    "episodes_s": 463.3,
+    "total_s": 643.4
+   },
+   "minutes": 10.8,
+   "wall_s": 646,
+   "summary": {
+    "train": {
+     "episodes": 10,
+     "success": 10,
+     "cluster_success": 10,
+     "same_outcome": 10,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 6.4,
+     "cube_at_left_goal": 5
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "cluster_success": 1,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 1.0,
+     "cube_at_left_goal": 2
+    }
+   },
+   "server_ms_per_action": "[serve] 3600 actions, 113.1 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2506,
+      0.0837,
+      0.1524
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.1,
+     "physics_digest": "54b9936cbeda4fa7937dfc0064b499695d343fc661a6839c95f829e7cee7fdeb",
+     "seconds": 36.32
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2518,
+      -0.0894,
+      0.1569
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "6fb379eaadd850c6185c2178419eec3250363b09d627d5c67fa4d9f58eb54979",
+     "seconds": 35.71
+    },
+    {
+     "set": "train",
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2541,
+      0.0828,
+      0.1538
+     ],
+     "reference_cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 6.4,
+     "physics_digest": "42f60b2c1271192b9c67a2bc72f4d66690797ac0e29097337c44b06c0109888c",
+     "seconds": 35.81
+    },
+    {
+     "set": "train",
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2496,
+      -0.0893,
+      0.1553
+     ],
+     "reference_cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "55e6061d4b3865ed3c3ffb1cea4444ebb1e515d09deb84bdba9b1b19686165c4",
+     "seconds": 37.27
+    },
+    {
+     "set": "train",
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.25,
+      0.0839,
+      0.1483
+     ],
+     "reference_cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 4.3,
+     "physics_digest": "7b9efd4edd45e7b9aa5ea2a69e2a4abf66e481fa4421d40522467d7a807ee36a",
+     "seconds": 38.04
+    },
+    {
+     "set": "train",
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.252,
+      -0.0892,
+      0.1526
+     ],
+     "reference_cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.6,
+     "physics_digest": "f48dd5c040d1544d63b4d9f31d787f0198e1dbd95cd9999a9952e6979bdbebb8",
+     "seconds": 37.57
+    },
+    {
+     "set": "train",
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2493,
+      0.0848,
+      0.1486
+     ],
+     "reference_cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.7,
+     "physics_digest": "0401ee9575b12ecad42b1d566df7e95075d4facb27a16efce5cfd70d61d210e9",
+     "seconds": 37.72
+    },
+    {
+     "set": "train",
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2501,
+      -0.0882,
+      0.1534
+     ],
+     "reference_cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.6,
+     "physics_digest": "664779abeb2bd121c95b54f527641549f582aae1bc562e577fee3735c25ee645",
+     "seconds": 37.74
+    },
+    {
+     "set": "train",
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2529,
+      0.0832,
+      0.1536
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "c5afa0177538fab983d97ac0a138989d2730482585e06c7c69370b64bb37298d",
+     "seconds": 37.74
+    },
+    {
+     "set": "train",
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2524,
+      -0.0861,
+      0.1551
+     ],
+     "reference_cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.5,
+     "physics_digest": "590b754d754791575ed7bd9abba2e7e92df7f2c4cbd9f2ffcf3315f68b7b4995",
+     "seconds": 37.41
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2518,
+      0.0823,
+      0.155
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.4,
+     "physics_digest": "4f944cb9782a2bda1eb961103d4a812fc770f07ddc2444ec716fa1b19c9e43ae",
+     "seconds": 38.15
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2531,
+      0.0781,
+      0.1562
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.0,
+     "physics_digest": "843e272174d80fc9d7641c0b91b69d8afaf927ef5618186d9b11b21c933c5c94",
+     "seconds": 34.82
+    }
+   ]
+  },
+  {
+   "name": "gpu_repeat (job 26184846)",
+   "slurm_job": "26184846",
+   "user_is_root": false,
+   "device_label": "NVIDIA A100-PCIE-40GB",
+   "renderer_label": "NVIDIA A100-PCIE-40GB/PCIe/SSE2",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c59bf6f20df7232c531cce38ac1956323e2776d801ef84a99756186f8bf4aad5",
+   "cpu": "AMD EPYC 75F3 32-Core Processor",
+   "cores": 128,
+   "plan": {
+    "train_per_goal": 5,
+    "paraphrase_per_goal": 1
+   },
+   "times_s": {
+    "install_s": 115.9,
+    "download_s": 15.9,
+    "episodes_s": 460.0,
+    "total_s": 600.3
+   },
+   "minutes": 10.1,
+   "wall_s": 603,
+   "summary": {
+    "train": {
+     "episodes": 10,
+     "success": 10,
+     "cluster_success": 10,
+     "same_outcome": 10,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 6.4,
+     "cube_at_left_goal": 5
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "cluster_success": 1,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 1.0,
+     "cube_at_left_goal": 2
+    }
+   },
+   "server_ms_per_action": "[serve] 3600 actions, 112.1 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2506,
+      0.0837,
+      0.1524
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.1,
+     "physics_digest": "54b9936cbeda4fa7937dfc0064b499695d343fc661a6839c95f829e7cee7fdeb",
+     "seconds": 37.3
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2518,
+      -0.0894,
+      0.1569
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "6fb379eaadd850c6185c2178419eec3250363b09d627d5c67fa4d9f58eb54979",
+     "seconds": 38.04
+    },
+    {
+     "set": "train",
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2541,
+      0.0828,
+      0.1538
+     ],
+     "reference_cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 6.4,
+     "physics_digest": "42f60b2c1271192b9c67a2bc72f4d66690797ac0e29097337c44b06c0109888c",
+     "seconds": 37.19
+    },
+    {
+     "set": "train",
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2496,
+      -0.0893,
+      0.1553
+     ],
+     "reference_cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "55e6061d4b3865ed3c3ffb1cea4444ebb1e515d09deb84bdba9b1b19686165c4",
+     "seconds": 36.56
+    },
+    {
+     "set": "train",
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.25,
+      0.0839,
+      0.1483
+     ],
+     "reference_cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 4.3,
+     "physics_digest": "7b9efd4edd45e7b9aa5ea2a69e2a4abf66e481fa4421d40522467d7a807ee36a",
+     "seconds": 36.26
+    },
+    {
+     "set": "train",
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.252,
+      -0.0892,
+      0.1526
+     ],
+     "reference_cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.6,
+     "physics_digest": "f48dd5c040d1544d63b4d9f31d787f0198e1dbd95cd9999a9952e6979bdbebb8",
+     "seconds": 36.77
+    },
+    {
+     "set": "train",
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2493,
+      0.0848,
+      0.1486
+     ],
+     "reference_cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.7,
+     "physics_digest": "0401ee9575b12ecad42b1d566df7e95075d4facb27a16efce5cfd70d61d210e9",
+     "seconds": 37.24
+    },
+    {
+     "set": "train",
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2495,
+      -0.0894,
+      0.1555
+     ],
+     "reference_cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.5,
+     "physics_digest": "24f6102db8409495e9dc0938a38580cd9914f6e1494b5ad533aded84946c99f1",
+     "seconds": 36.34
+    },
+    {
+     "set": "train",
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2528,
+      0.0828,
+      0.1536
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "85613e57b30843df2b2f4a7adfc7672a783b8948f31e90562fa4bc87ae44296f",
+     "seconds": 36.78
+    },
+    {
+     "set": "train",
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2524,
+      -0.0861,
+      0.1551
+     ],
+     "reference_cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.5,
+     "physics_digest": "590b754d754791575ed7bd9abba2e7e92df7f2c4cbd9f2ffcf3315f68b7b4995",
+     "seconds": 36.27
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2518,
+      0.0823,
+      0.155
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.4,
+     "physics_digest": "4f944cb9782a2bda1eb961103d4a812fc770f07ddc2444ec716fa1b19c9e43ae",
+     "seconds": 36.89
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2531,
+      0.0781,
+      0.1562
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.0,
+     "physics_digest": "843e272174d80fc9d7641c0b91b69d8afaf927ef5618186d9b11b21c933c5c94",
+     "seconds": 34.78
+    }
+   ]
+  },
+  {
+   "name": "gpu_full (job 26184846)",
+   "slurm_job": "26184846",
+   "user_is_root": false,
+   "device_label": "NVIDIA A100-PCIE-40GB",
+   "renderer_label": "NVIDIA A100-PCIE-40GB/PCIe/SSE2",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c59bf6f20df7232c531cce38ac1956323e2776d801ef84a99756186f8bf4aad5",
+   "cpu": "AMD EPYC 75F3 32-Core Processor",
+   "cores": 128,
+   "plan": {
+    "train_per_goal": 20,
+    "paraphrase_per_goal": 20
+   },
+   "times_s": {
+    "install_s": 135.9,
+    "download_s": 14.8,
+    "episodes_s": 1903.9,
+    "total_s": 2064.7
+   },
+   "minutes": 34.5,
+   "wall_s": 2067,
+   "summary": {
+    "train": {
+     "episodes": 40,
+     "success": 40,
+     "cluster_success": 40,
+     "same_outcome": 40,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 16.3,
+     "cube_at_left_goal": 20
+    },
+    "paraphrase": {
+     "episodes": 40,
+     "success": 19,
+     "cluster_success": 20,
+     "same_outcome": 39,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 142.7,
+     "cube_at_left_goal": 40
+    }
+   },
+   "server_ms_per_action": "[serve] 24000 actions, 71.6 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2506,
+      0.0837,
+      0.1524
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.1,
+     "physics_digest": "54b9936cbeda4fa7937dfc0064b499695d343fc661a6839c95f829e7cee7fdeb",
+     "seconds": 38.26
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2518,
+      -0.0894,
+      0.1569
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "6fb379eaadd850c6185c2178419eec3250363b09d627d5c67fa4d9f58eb54979",
+     "seconds": 38.53
+    },
+    {
+     "set": "train",
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2541,
+      0.0828,
+      0.1538
+     ],
+     "reference_cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 6.4,
+     "physics_digest": "42f60b2c1271192b9c67a2bc72f4d66690797ac0e29097337c44b06c0109888c",
+     "seconds": 37.76
+    },
+    {
+     "set": "train",
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2496,
+      -0.0893,
+      0.1553
+     ],
+     "reference_cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "55e6061d4b3865ed3c3ffb1cea4444ebb1e515d09deb84bdba9b1b19686165c4",
+     "seconds": 37.16
+    },
+    {
+     "set": "train",
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.25,
+      0.0839,
+      0.1483
+     ],
+     "reference_cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 4.3,
+     "physics_digest": "7b9efd4edd45e7b9aa5ea2a69e2a4abf66e481fa4421d40522467d7a807ee36a",
+     "seconds": 37.49
+    },
+    {
+     "set": "train",
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.252,
+      -0.0892,
+      0.1526
+     ],
+     "reference_cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.6,
+     "physics_digest": "f48dd5c040d1544d63b4d9f31d787f0198e1dbd95cd9999a9952e6979bdbebb8",
+     "seconds": 36.62
+    },
+    {
+     "set": "train",
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2493,
+      0.0848,
+      0.1486
+     ],
+     "reference_cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.7,
+     "physics_digest": "0401ee9575b12ecad42b1d566df7e95075d4facb27a16efce5cfd70d61d210e9",
+     "seconds": 37.09
+    },
+    {
+     "set": "train",
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2504,
+      -0.0884,
+      0.1535
+     ],
+     "reference_cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.5,
+     "physics_digest": "671e43f173291fa8859daf29375e5945f22e07c847ac02f80d595bf37d33684f",
+     "seconds": 36.67
+    },
+    {
+     "set": "train",
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.253,
+      0.0823,
+      0.1541
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.2,
+     "physics_digest": "00397d4be5653f394a1a61eec925c46b3da23b507ecf6c47e30c769cd2229387",
+     "seconds": 36.63
+    },
+    {
+     "set": "train",
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2527,
+      -0.0855,
+      0.1543
+     ],
+     "reference_cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "b026428ebee709336cbdd460746c3c7e9b8afca419b4c702efbc9c85e06f66a9",
+     "seconds": 36.35
+    },
+    {
+     "set": "train",
+     "episode": 10,
+     "goal": "left",
+     "seed": 10010,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2529,
+      0.082,
+      0.1527
+     ],
+     "reference_cube": [
+      0.2534,
+      0.0807,
+      0.1551
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.4,
+     "physics_digest": "70748fdc6b808d6b756ef07371c4693c9c0217cabfa21d04a59d429f67656449",
+     "seconds": 37.16
+    },
+    {
+     "set": "train",
+     "episode": 11,
+     "goal": "right",
+     "seed": 10011,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2521,
+      -0.0893,
+      0.1529
+     ],
+     "reference_cube": [
+      0.2517,
+      -0.0885,
+      0.1523
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.8,
+     "physics_digest": "9fa448e99520f90ba6b2fa9c5aea442671b352b9d48353f5876159943bfe12bd",
+     "seconds": 33.6
+    },
+    {
+     "set": "train",
+     "episode": 12,
+     "goal": "left",
+     "seed": 10012,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2532,
+      0.0842,
+      0.1518
+     ],
+     "reference_cube": [
+      0.2531,
+      0.0843,
+      0.1519
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.1,
+     "physics_digest": "d893e130e9eaf73fa7dc48c60a5214efe98b04e42096832a1addcc015032f264",
+     "seconds": 21.0
+    },
+    {
+     "set": "train",
+     "episode": 13,
+     "goal": "right",
+     "seed": 10013,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2512,
+      -0.0868,
+      0.1577
+     ],
+     "reference_cube": [
+      0.2513,
+      -0.0869,
+      0.1576
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.1,
+     "physics_digest": "63baa7d9eae6e79c5dd0c6290438c133a6e762ad67e75238d507bf6d590b47fc",
+     "seconds": 17.94
+    },
+    {
+     "set": "train",
+     "episode": 14,
+     "goal": "left",
+     "seed": 10014,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2502,
+      0.0844,
+      0.1517
+     ],
+     "reference_cube": [
+      0.2496,
+      0.0838,
+      0.1527
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.0,
+     "physics_digest": "5cb9f3d39bf847f1bf9f1cf356d62fb08a2a1f16ec18e5a4ba84e2a35f2f2c63",
+     "seconds": 17.84
+    },
+    {
+     "set": "train",
+     "episode": 15,
+     "goal": "right",
+     "seed": 10015,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2504,
+      -0.0909,
+      0.1543
+     ],
+     "reference_cube": [
+      0.2525,
+      -0.0901,
+      0.1549
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.1,
+     "physics_digest": "082f9930d6bd2343e3329368f9aa9e50e9d76d3d4843cf187562529339a6d215",
+     "seconds": 18.4
+    },
+    {
+     "set": "train",
+     "episode": 16,
+     "goal": "left",
+     "seed": 10016,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2515,
+      0.083,
+      0.1516
+     ],
+     "reference_cube": [
+      0.2513,
+      0.0821,
+      0.1514
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.9,
+     "physics_digest": "10b23362368022b37be8ac89897a5ff765d334085ea07ee487ac95068c28078f",
+     "seconds": 17.62
+    },
+    {
+     "set": "train",
+     "episode": 17,
+     "goal": "right",
+     "seed": 10017,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2525,
+      -0.0885,
+      0.157
+     ],
+     "reference_cube": [
+      0.2521,
+      -0.0882,
+      0.1551
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.9,
+     "physics_digest": "6f8f98c00744ce1e55e9685767a4bd277524b10c7fdcdd4e368dbd41b1bebc15",
+     "seconds": 20.65
+    },
+    {
+     "set": "train",
+     "episode": 18,
+     "goal": "left",
+     "seed": 10018,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2573,
+      0.0885,
+      0.1386
+     ],
+     "reference_cube": [
+      0.241,
+      0.0862,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 16.3,
+     "physics_digest": "8915aa9413e46f78e4016f3beca4c4395a816a9dddfba7e65d669695fcdbbd16",
+     "seconds": 31.51
+    },
+    {
+     "set": "train",
+     "episode": 19,
+     "goal": "right",
+     "seed": 10019,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2502,
+      -0.0895,
+      0.1531
+     ],
+     "reference_cube": [
+      0.2498,
+      -0.0896,
+      0.1546
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.5,
+     "physics_digest": "7e72d406e443e7bbd2a239360723c64d8cefa911decef11b708291d079e2153d",
+     "seconds": 37.51
+    },
+    {
+     "set": "train",
+     "episode": 20,
+     "goal": "left",
+     "seed": 10020,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2518,
+      0.081,
+      0.1515
+     ],
+     "reference_cube": [
+      0.2513,
+      0.0819,
+      0.1518
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.9,
+     "physics_digest": "51473d731257499febee9d7dac79723b5a78b3cecb1a450d86ba00d2390bbc98",
+     "seconds": 37.1
+    },
+    {
+     "set": "train",
+     "episode": 21,
+     "goal": "right",
+     "seed": 10021,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2543,
+      -0.0904,
+      0.1536
+     ],
+     "reference_cube": [
+      0.2537,
+      -0.0903,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.6,
+     "physics_digest": "aee2b4992a748c07b3583835d8cc845d9887465e7babb5abf05b4ef0f8fb22a3",
+     "seconds": 37.33
+    },
+    {
+     "set": "train",
+     "episode": 22,
+     "goal": "left",
+     "seed": 10022,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2513,
+      0.0845,
+      0.1529
+     ],
+     "reference_cube": [
+      0.2506,
+      0.084,
+      0.1549
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.0,
+     "physics_digest": "e354e4babe02f8e2386a4665960fc594529c288e096ed6afa5e0e042b7ae3389",
+     "seconds": 37.13
+    },
+    {
+     "set": "train",
+     "episode": 23,
+     "goal": "right",
+     "seed": 10023,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2519,
+      -0.0898,
+      0.1551
+     ],
+     "reference_cube": [
+      0.2529,
+      -0.0897,
+      0.1552
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.0,
+     "physics_digest": "681fe4fa56ce42c39fdff03c7b57fa78f355159a7ef818323235ed764f053f8d",
+     "seconds": 37.5
+    },
+    {
+     "set": "train",
+     "episode": 24,
+     "goal": "left",
+     "seed": 10024,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.25,
+      0.0841,
+      0.1536
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0836,
+      0.154
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.8,
+     "physics_digest": "8235d75aba6fba1a1e4f0c32630257b97ba75b1fa8c005436ebab9775c278658",
+     "seconds": 38.19
+    },
+    {
+     "set": "train",
+     "episode": 25,
+     "goal": "right",
+     "seed": 10025,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2525,
+      -0.0917,
+      0.1549
+     ],
+     "reference_cube": [
+      0.2535,
+      -0.0901,
+      0.1563
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.6,
+     "physics_digest": "aea6f95df1dfc28ca5b8252d8341f6394660b073ef130a8410bbbd5c9c66c872",
+     "seconds": 37.86
+    },
+    {
+     "set": "train",
+     "episode": 26,
+     "goal": "left",
+     "seed": 10026,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2522,
+      0.0825,
+      0.1512
+     ],
+     "reference_cube": [
+      0.2495,
+      0.0789,
+      0.1521
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 3.6,
+     "physics_digest": "3a718d5c39341896511959637f6eec74afed5d3daf11bc7d6845b8dbf9b7f719",
+     "seconds": 39.06
+    },
+    {
+     "set": "train",
+     "episode": 27,
+     "goal": "right",
+     "seed": 10027,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2529,
+      -0.0896,
+      0.1564
+     ],
+     "reference_cube": [
+      0.2522,
+      -0.0884,
+      0.1565
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.2,
+     "physics_digest": "a5010675835a2f0159d55e4bf123f7982c8b1b4c3056fa80a8a4586dddd32b0d",
+     "seconds": 38.37
+    },
+    {
+     "set": "train",
+     "episode": 28,
+     "goal": "left",
+     "seed": 10028,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2514,
+      0.0815,
+      0.1553
+     ],
+     "reference_cube": [
+      0.2512,
+      0.0822,
+      0.1552
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "61504f3e54ba9da824c86146b9087a09414db2e4394e07a2d8335a8a9c9603d2",
+     "seconds": 39.44
+    },
+    {
+     "set": "train",
+     "episode": 29,
+     "goal": "right",
+     "seed": 10029,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2526,
+      -0.0866,
+      0.1537
+     ],
+     "reference_cube": [
+      0.2534,
+      -0.086,
+      0.154
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.8,
+     "physics_digest": "78ce67ac4e648cc49732264653ca2ef027c01447c5a54ad1d30565cc5249d9f7",
+     "seconds": 40.12
+    },
+    {
+     "set": "train",
+     "episode": 30,
+     "goal": "left",
+     "seed": 10030,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2482,
+      0.0787,
+      0.1542
+     ],
+     "reference_cube": [
+      0.2479,
+      0.0786,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.3,
+     "physics_digest": "88de6f65558e71b5debca5e25efca229800d7cac11dfcb8e7a6ca4963b2c66ee",
+     "seconds": 39.11
+    },
+    {
+     "set": "train",
+     "episode": 31,
+     "goal": "right",
+     "seed": 10031,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2528,
+      -0.0856,
+      0.1544
+     ],
+     "reference_cube": [
+      0.2516,
+      -0.0885,
+      0.1558
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.9,
+     "physics_digest": "6773c38d4896813279c8be7387c7c71c5398431439f391cae0742631759c5a02",
+     "seconds": 40.68
+    },
+    {
+     "set": "train",
+     "episode": 32,
+     "goal": "left",
+     "seed": 10032,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2511,
+      0.0813,
+      0.1535
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0813,
+      0.1546
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.1,
+     "physics_digest": "7b5ec822dfbe4b1778f20b34d1db3aa29ad3ae8dd55d36f5a41875c91471b5d6",
+     "seconds": 39.85
+    },
+    {
+     "set": "train",
+     "episode": 33,
+     "goal": "right",
+     "seed": 10033,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2472,
+      -0.0887,
+      0.1513
+     ],
+     "reference_cube": [
+      0.2493,
+      -0.0892,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 3.2,
+     "physics_digest": "5c95c0999eb5c71c0c8f42ccbf8c75f470b9d0c54afe7c5319f1d6586abd1b40",
+     "seconds": 39.7
+    },
+    {
+     "set": "train",
+     "episode": 34,
+     "goal": "left",
+     "seed": 10034,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2523,
+      0.0841,
+      0.1544
+     ],
+     "reference_cube": [
+      0.2522,
+      0.0841,
+      0.1551
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "72355bec584730cee1d81705af43f6fffde37a7f7dc2be2b6628b990d8f3494e",
+     "seconds": 40.02
+    },
+    {
+     "set": "train",
+     "episode": 35,
+     "goal": "right",
+     "seed": 10035,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2505,
+      -0.09,
+      0.15
+     ],
+     "reference_cube": [
+      0.2496,
+      -0.091,
+      0.1546
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 4.6,
+     "physics_digest": "ae452e053aeb0b5b2798193ae92f758533240d18b56031a55bbf7666b066c834",
+     "seconds": 33.96
+    },
+    {
+     "set": "train",
+     "episode": 36,
+     "goal": "left",
+     "seed": 10036,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2528,
+      0.083,
+      0.1543
+     ],
+     "reference_cube": [
+      0.2522,
+      0.0813,
+      0.1553
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.7,
+     "physics_digest": "989dfa2a0721b76b5e958e500376ed07fffb0c3d03a8db1388deb306dd637a81",
+     "seconds": 33.8
+    },
+    {
+     "set": "train",
+     "episode": 37,
+     "goal": "right",
+     "seed": 10037,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.251,
+      -0.0887,
+      0.1551
+     ],
+     "reference_cube": [
+      0.2509,
+      -0.089,
+      0.1541
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.0,
+     "physics_digest": "1d96a79a74d325865c2279e0927e301fe7bdc3d144b87b5eaff9226b763dbcdc",
+     "seconds": 32.97
+    },
+    {
+     "set": "train",
+     "episode": 38,
+     "goal": "left",
+     "seed": 10038,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2503,
+      0.0844,
+      0.1531
+     ],
+     "reference_cube": [
+      0.2507,
+      0.0849,
+      0.1523
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.8,
+     "physics_digest": "c5bc82fb18b766998e27e465d56c78b98e25eef5c0580acf7883a972b41723dd",
+     "seconds": 24.81
+    },
+    {
+     "set": "train",
+     "episode": 39,
+     "goal": "right",
+     "seed": 10039,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2535,
+      -0.086,
+      0.1544
+     ],
+     "reference_cube": [
+      0.2539,
+      -0.0862,
+      0.1542
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.4,
+     "physics_digest": "d83f6f26471e6d4d5409b87edfc9158f07ae29ce8a91675e3bddc917e71e2bc6",
+     "seconds": 11.35
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2518,
+      0.0823,
+      0.155
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.4,
+     "physics_digest": "4f944cb9782a2bda1eb961103d4a812fc770f07ddc2444ec716fa1b19c9e43ae",
+     "seconds": 10.32
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2531,
+      0.0781,
+      0.1562
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.0,
+     "physics_digest": "843e272174d80fc9d7641c0b91b69d8afaf927ef5618186d9b11b21c933c5c94",
+     "seconds": 10.05
+    },
+    {
+     "set": "paraphrase",
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2553,
+      0.0812,
+      0.1565
+     ],
+     "reference_cube": [
+      0.2556,
+      0.081,
+      0.1566
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.3,
+     "physics_digest": "0d8878887c3caaaafa24e178f8a1928be958d0cbed6a2121138878435f9dba58",
+     "seconds": 10.09
+    },
+    {
+     "set": "paraphrase",
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2527,
+      0.0818,
+      0.1551
+     ],
+     "reference_cube": [
+      0.2525,
+      0.0826,
+      0.1543
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.8,
+     "physics_digest": "657e1fd6d8805971d7faa7b1b1664b673b2caaa95020e5fbc8971cde602eaf76",
+     "seconds": 10.5
+    },
+    {
+     "set": "paraphrase",
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2506,
+      0.084,
+      0.1494
+     ],
+     "reference_cube": [
+      0.251,
+      0.0837,
+      0.15
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.6,
+     "physics_digest": "b7a11e5bedf983f72c69f4f76815da059b9123972dc7b0f683270b84dd108408",
+     "seconds": 10.61
+    },
+    {
+     "set": "paraphrase",
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.253,
+      0.082,
+      0.153
+     ],
+     "reference_cube": [
+      0.2531,
+      0.0819,
+      0.1548
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.8,
+     "physics_digest": "c2569fbd656eab8c91a0530ea4a29181d052bcbf5a02a0fc46c8d00a39b182ee",
+     "seconds": 10.59
+    },
+    {
+     "set": "paraphrase",
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2504,
+      0.0838,
+      0.1544
+     ],
+     "reference_cube": [
+      0.2505,
+      0.0842,
+      0.1534
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.0,
+     "physics_digest": "12d877b72ac713e0d7fc0b71759ff76ae40553d71f014693c339a3dc3c1119d3",
+     "seconds": 20.39
+    },
+    {
+     "set": "paraphrase",
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2499,
+      0.0795,
+      0.1536
+     ],
+     "reference_cube": [
+      0.2451,
+      0.0782,
+      0.1549
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 4.8,
+     "physics_digest": "5ea00aae06698e2965332957fd0d8eb110734135bc5fc460ed8a56d4063107a6",
+     "seconds": 22.96
+    },
+    {
+     "set": "paraphrase",
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2538,
+      0.0808,
+      0.1544
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0796,
+      0.1546
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.1,
+     "physics_digest": "0da116b44bb75f4dc264f7f98bb0e196bb1a0658fa3ceff8aedc425eb46ffe96",
+     "seconds": 23.24
+    },
+    {
+     "set": "paraphrase",
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2522,
+      0.08,
+      0.1538
+     ],
+     "reference_cube": [
+      0.2525,
+      0.0798,
+      0.1537
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.3,
+     "physics_digest": "2d36ab1aa9609061978339b036c08a3a3308b719fb348c0163459e8d8048790d",
+     "seconds": 23.3
+    },
+    {
+     "set": "paraphrase",
+     "episode": 10,
+     "goal": "left",
+     "seed": 10010,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2531,
+      0.0808,
+      0.1525
+     ],
+     "reference_cube": [
+      0.2533,
+      0.0806,
+      0.1526
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.2,
+     "physics_digest": "bff120bfe465c87d37a7cca2f5f481b5f650e6d224f12dd7090aced90120cb86",
+     "seconds": 23.1
+    },
+    {
+     "set": "paraphrase",
+     "episode": 11,
+     "goal": "right",
+     "seed": 10011,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2524,
+      0.0785,
+      0.1533
+     ],
+     "reference_cube": [
+      0.2525,
+      0.0783,
+      0.1534
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.2,
+     "physics_digest": "80f4c026572a6d5d86d2bd14dabb82e8297835ed3ad202d2fddfc3238b92d0e1",
+     "seconds": 22.54
+    },
+    {
+     "set": "paraphrase",
+     "episode": 12,
+     "goal": "left",
+     "seed": 10012,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2536,
+      0.0843,
+      0.1521
+     ],
+     "reference_cube": [
+      0.2535,
+      0.0852,
+      0.1525
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.9,
+     "physics_digest": "683b1403d213d75cdd869fe75411d56cee5374252745fb9980ac0b7e8a35004a",
+     "seconds": 22.11
+    },
+    {
+     "set": "paraphrase",
+     "episode": 13,
+     "goal": "right",
+     "seed": 10013,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2508,
+      0.0788,
+      0.1553
+     ],
+     "reference_cube": [
+      0.2503,
+      0.0789,
+      0.1556
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.5,
+     "physics_digest": "c2554a87400e93cb501d56f98a07bfdfeae302af2e139b36ebc3db9e8a83cec8",
+     "seconds": 22.42
+    },
+    {
+     "set": "paraphrase",
+     "episode": 14,
+     "goal": "left",
+     "seed": 10014,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2458,
+      0.0848,
+      0.1504
+     ],
+     "reference_cube": [
+      0.2473,
+      0.0838,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 4.1,
+     "physics_digest": "c1e89e58f59e32fbb462857456112e90961ecde5d968bf2f741f5d2a8421e71a",
+     "seconds": 22.47
+    },
+    {
+     "set": "paraphrase",
+     "episode": 15,
+     "goal": "right",
+     "seed": 10015,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2531,
+      0.0819,
+      0.1553
+     ],
+     "reference_cube": [
+      0.253,
+      0.083,
+      0.1533
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.0,
+     "physics_digest": "f7f7994c3272c9b637905e288aa4d99018d37adf787edf8430eeefe2d031564f",
+     "seconds": 21.86
+    },
+    {
+     "set": "paraphrase",
+     "episode": 16,
+     "goal": "left",
+     "seed": 10016,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.25,
+      0.085,
+      0.153
+     ],
+     "reference_cube": [
+      0.2508,
+      0.081,
+      0.1527
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 4.0,
+     "physics_digest": "3eee81ac65481d63dc1378b09192e0569b60f79a248fdfbb19de2b2429aa80e5",
+     "seconds": 18.04
+    },
+    {
+     "set": "paraphrase",
+     "episode": 17,
+     "goal": "right",
+     "seed": 10017,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2515,
+      0.0829,
+      0.1564
+     ],
+     "reference_cube": [
+      0.2508,
+      0.0843,
+      0.1555
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.4,
+     "physics_digest": "86a50fdc571851eba323dd1304bff7ad23f646e9a6518aaf8df597de9168030d",
+     "seconds": 10.44
+    },
+    {
+     "set": "paraphrase",
+     "episode": 18,
+     "goal": "left",
+     "seed": 10018,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2672,
+      0.0535,
+      0.0129
+     ],
+     "reference_cube": [
+      0.2502,
+      0.0802,
+      0.1556
+     ],
+     "same_outcome": false,
+     "cube_difference_mm": 142.7,
+     "physics_digest": "58bb0b59d1cde95811a1bfed426380269652afde831f6bad93d080d0b8602ffd",
+     "seconds": 10.31
+    },
+    {
+     "set": "paraphrase",
+     "episode": 19,
+     "goal": "right",
+     "seed": 10019,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2539,
+      0.0829,
+      0.1551
+     ],
+     "reference_cube": [
+      0.2537,
+      0.0829,
+      0.1544
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "6759e7a28df4fd40a83ddda28ba04ae94ee969307ba13861cc6b97bf0c7aced0",
+     "seconds": 10.33
+    },
+    {
+     "set": "paraphrase",
+     "episode": 20,
+     "goal": "left",
+     "seed": 10020,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2515,
+      0.0808,
+      0.1534
+     ],
+     "reference_cube": [
+      0.244,
+      0.0797,
+      0.1544
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 7.5,
+     "physics_digest": "619df2e3f732c82b892d4e9a85548ac8cbf1b6a2cdd65caceb0eeded39e0e67e",
+     "seconds": 10.32
+    },
+    {
+     "set": "paraphrase",
+     "episode": 21,
+     "goal": "right",
+     "seed": 10021,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2499,
+      0.0844,
+      0.1555
+     ],
+     "reference_cube": [
+      0.2513,
+      0.0837,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.4,
+     "physics_digest": "29b3fc6e88a1d68ea258c9d69fdc1e73a2b4463724985653f4ced58fdc218be7",
+     "seconds": 10.32
+    },
+    {
+     "set": "paraphrase",
+     "episode": 22,
+     "goal": "left",
+     "seed": 10022,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2512,
+      0.0827,
+      0.1559
+     ],
+     "reference_cube": [
+      0.2508,
+      0.0839,
+      0.1523
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 3.6,
+     "physics_digest": "eeb648fc6c6b6142167687880b6f03ef971c5a82925897a2fc86208d00f951e2",
+     "seconds": 10.32
+    },
+    {
+     "set": "paraphrase",
+     "episode": 23,
+     "goal": "right",
+     "seed": 10023,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2527,
+      0.0818,
+      0.1572
+     ],
+     "reference_cube": [
+      0.2526,
+      0.0818,
+      0.1574
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.2,
+     "physics_digest": "c14f9413b544eb292e87a2d36709efb206da2d6420d44e24033b729123ce6141",
+     "seconds": 10.3
+    },
+    {
+     "set": "paraphrase",
+     "episode": 24,
+     "goal": "left",
+     "seed": 10024,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2507,
+      0.0827,
+      0.1547
+     ],
+     "reference_cube": [
+      0.2503,
+      0.0821,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.6,
+     "physics_digest": "d462abd219018000710b5a96288dee77346564e0c5f5abcf1ab8a63d5f05b176",
+     "seconds": 10.31
+    },
+    {
+     "set": "paraphrase",
+     "episode": 25,
+     "goal": "right",
+     "seed": 10025,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2552,
+      0.0816,
+      0.1566
+     ],
+     "reference_cube": [
+      0.2544,
+      0.0817,
+      0.1563
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.8,
+     "physics_digest": "e154dd4d6f5a379d4c4ec3916d116bc424fa32d4e3fb2005e234779f2cdc1759",
+     "seconds": 10.12
+    },
+    {
+     "set": "paraphrase",
+     "episode": 26,
+     "goal": "left",
+     "seed": 10026,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2542,
+      0.0871,
+      0.1544
+     ],
+     "reference_cube": [
+      0.2507,
+      0.0851,
+      0.1484
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 6.0,
+     "physics_digest": "2a81443ec61ba2316e7d9969e766533bfd486d84229810edf8d802f40e6bacc9",
+     "seconds": 9.9
+    },
+    {
+     "set": "paraphrase",
+     "episode": 27,
+     "goal": "right",
+     "seed": 10027,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2527,
+      0.0823,
+      0.1556
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0817,
+      0.1561
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.6,
+     "physics_digest": "cda33c1e9e38847868fee56e755bf2ebfb173acceb35dfcf5a280af808837691",
+     "seconds": 10.19
+    },
+    {
+     "set": "paraphrase",
+     "episode": 28,
+     "goal": "left",
+     "seed": 10028,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2477,
+      0.0814,
+      0.157
+     ],
+     "reference_cube": [
+      0.2518,
+      0.0857,
+      0.1553
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 4.3,
+     "physics_digest": "05e97d84c33c33f0c6f40694ff92ef6c9a627e1a8643bc52a16c591d44c87d11",
+     "seconds": 9.94
+    },
+    {
+     "set": "paraphrase",
+     "episode": 29,
+     "goal": "right",
+     "seed": 10029,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2504,
+      0.0842,
+      0.1538
+     ],
+     "reference_cube": [
+      0.2506,
+      0.0841,
+      0.1531
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "88ec480c756a2752fca13bade39c2323e448f440a4fa33499e158927f5a44092",
+     "seconds": 9.91
+    },
+    {
+     "set": "paraphrase",
+     "episode": 30,
+     "goal": "left",
+     "seed": 10030,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2546,
+      0.0844,
+      0.1553
+     ],
+     "reference_cube": [
+      0.2547,
+      0.0846,
+      0.1564
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.1,
+     "physics_digest": "8c7c58295a1d911542caf4c3610ec1da1808cee52dabb74dcc9b4d6bfe6f1010",
+     "seconds": 10.26
+    },
+    {
+     "set": "paraphrase",
+     "episode": 31,
+     "goal": "right",
+     "seed": 10031,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2533,
+      0.0824,
+      0.1559
+     ],
+     "reference_cube": [
+      0.2509,
+      0.0825,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.4,
+     "physics_digest": "2f16609c61ba780da815a4566d0f24224acbb9de94db61a47460b26b2460b3f5",
+     "seconds": 10.25
+    },
+    {
+     "set": "paraphrase",
+     "episode": 32,
+     "goal": "left",
+     "seed": 10032,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2514,
+      0.082,
+      0.1533
+     ],
+     "reference_cube": [
+      0.2513,
+      0.0816,
+      0.1528
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.5,
+     "physics_digest": "59435200bf94e9f12ba41100183f5491eb199c35cd0d67044d0888b3faaa490c",
+     "seconds": 10.3
+    },
+    {
+     "set": "paraphrase",
+     "episode": 33,
+     "goal": "right",
+     "seed": 10033,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2521,
+      0.0806,
+      0.1513
+     ],
+     "reference_cube": [
+      0.252,
+      0.0812,
+      0.1523
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.0,
+     "physics_digest": "c681927925e002cc0939db289dab2ff737a3b4f5c688019ce0f75e2274b41b02",
+     "seconds": 10.18
+    },
+    {
+     "set": "paraphrase",
+     "episode": 34,
+     "goal": "left",
+     "seed": 10034,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2524,
+      0.0853,
+      0.1553
+     ],
+     "reference_cube": [
+      0.2527,
+      0.0846,
+      0.1558
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "ce5cac95f99c273a42032bc80dbfb68babfb2c2bc9a5a7d93aa287d84b40066a",
+     "seconds": 10.2
+    },
+    {
+     "set": "paraphrase",
+     "episode": 35,
+     "goal": "right",
+     "seed": 10035,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2539,
+      0.0809,
+      0.1541
+     ],
+     "reference_cube": [
+      0.2536,
+      0.081,
+      0.1547
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.6,
+     "physics_digest": "ca4ab255148cb625ba66defd9d125d9608f1b1841f04abd6211ed1ccec930e12",
+     "seconds": 10.07
+    },
+    {
+     "set": "paraphrase",
+     "episode": 36,
+     "goal": "left",
+     "seed": 10036,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2511,
+      0.0808,
+      0.1556
+     ],
+     "reference_cube": [
+      0.2525,
+      0.0813,
+      0.1534
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.2,
+     "physics_digest": "40ebbc33198c6b8bc679fe7208bb486f20cf41d6b8e431c7e066fabbef2f184f",
+     "seconds": 10.32
+    },
+    {
+     "set": "paraphrase",
+     "episode": 37,
+     "goal": "right",
+     "seed": 10037,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2552,
+      0.0854,
+      0.1496
+     ],
+     "reference_cube": [
+      0.2583,
+      0.0901,
+      0.1631
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 13.5,
+     "physics_digest": "9b004c4b4a9d7895fc4e44e866338f8a61807d56bb05738c2a045e6927dbe968",
+     "seconds": 10.44
+    },
+    {
+     "set": "paraphrase",
+     "episode": 38,
+     "goal": "left",
+     "seed": 10038,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2537,
+      0.0842,
+      0.152
+     ],
+     "reference_cube": [
+      0.2545,
+      0.0836,
+      0.153
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.0,
+     "physics_digest": "83dbb4976a4722d06b6a2ac1aa0e4d8c7fda4a58573a19046266436dc539249b",
+     "seconds": 10.61
+    },
+    {
+     "set": "paraphrase",
+     "episode": 39,
+     "goal": "right",
+     "seed": 10039,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2526,
+      0.0812,
+      0.1546
+     ],
+     "reference_cube": [
+      0.2533,
+      0.0839,
+      0.1528
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.7,
+     "physics_digest": "b7a4cd2b7a45723114ce5c796d93c45373f14a23b53d5dab0da41ef815ee0500",
+     "seconds": 10.39
+    }
+   ]
+  },
+  {
+   "name": "gpu_dev_warm_cache",
+   "slurm_job": null,
+   "user_is_root": false,
+   "device_label": "Tesla V100-PCIE-32GB",
+   "renderer_label": "Tesla V100-PCIE-32GB/PCIe/SSE2",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c59bf6f20df7232c531cce38ac1956323e2776d801ef84a99756186f8bf4aad5",
+   "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+   "cores": 40,
+   "plan": {
+    "train_per_goal": 5,
+    "paraphrase_per_goal": 1
+   },
+   "times_s": {
+    "install_s": 4.1,
+    "download_s": 36.7,
+    "episodes_s": 305.1,
+    "total_s": 364.2
+   },
+   "minutes": 6.3,
+   "wall_s": 377,
+   "summary": {
+    "train": {
+     "episodes": 10,
+     "success": 10,
+     "cluster_success": 10,
+     "same_outcome": 10,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 5.1,
+     "cube_at_left_goal": 5
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "cluster_success": 1,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 4.3,
+     "cube_at_left_goal": 2
+    }
+   },
+   "server_ms_per_action": "[serve] 3600 actions, 59.8 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2514,
+      0.0838,
+      0.1534
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.1,
+     "physics_digest": "ec1dfbc08a94417187c6a9135391bbf81ca3488be5822abc0bc3b9fd4d7294e8",
+     "seconds": 27.94
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2524,
+      -0.0887,
+      0.1571
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.9,
+     "physics_digest": "9cf246118841a6c8852346b9b779abfaa0e87af0f716a018ffbe927a6dcf9bd3",
+     "seconds": 24.27
+    },
+    {
+     "set": "train",
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2545,
+      0.0814,
+      0.1545
+     ],
+     "reference_cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 5.0,
+     "physics_digest": "3ad1f59693f4dce8a22cc3e33c63cdcc7f5d537d07ceb60c1112d12319dfdf18",
+     "seconds": 19.35
+    },
+    {
+     "set": "train",
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2507,
+      -0.0885,
+      0.1542
+     ],
+     "reference_cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.2,
+     "physics_digest": "554bd6da6a91b3b56a11975f1204d082c4d8e9ca22f3475213c79449bab75e62",
+     "seconds": 19.13
+    },
+    {
+     "set": "train",
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2488,
+      0.0833,
+      0.1475
+     ],
+     "reference_cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 5.1,
+     "physics_digest": "de775db138f0c3bb0fd1546a2cccf6c99afca1c209d32d96036ff0c32d958784",
+     "seconds": 26.97
+    },
+    {
+     "set": "train",
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2503,
+      -0.0895,
+      0.153
+     ],
+     "reference_cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.5,
+     "physics_digest": "2c368ee1be72685383f96be859b44678df8a4378ff8b8f2ba8771de5bdd7a1b7",
+     "seconds": 27.78
+    },
+    {
+     "set": "train",
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2491,
+      0.0837,
+      0.1494
+     ],
+     "reference_cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.9,
+     "physics_digest": "ba5414fc4a1fc5afdb8f247e2cf0663d15715d6cc92c857aa181c7dd3f0cd39c",
+     "seconds": 18.84
+    },
+    {
+     "set": "train",
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2497,
+      -0.0886,
+      0.1548
+     ],
+     "reference_cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.8,
+     "physics_digest": "173eedc489e0a83e7fb45c3f4a1d92f7f7d578d431eabd5ff33fb564a4679137",
+     "seconds": 18.58
+    },
+    {
+     "set": "train",
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2533,
+      0.0826,
+      0.1538
+     ],
+     "reference_cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.9,
+     "physics_digest": "dc3deb88a62aed589cbfeadbe5c18d516deae2333d02eed7c82279b8f465b97b",
+     "seconds": 17.02
+    },
+    {
+     "set": "train",
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2522,
+      -0.0867,
+      0.1543
+     ],
+     "reference_cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.7,
+     "physics_digest": "f4976f85dbbb30b2c42ad6fae665f219ff2500909f5d0b7efc6614a72519c2dc",
+     "seconds": 17.09
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.252,
+      0.0837,
+      0.1552
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.3,
+     "physics_digest": "8623e8f83a3698ef4649a27d6a9edd6083fd5d6b4f4541ae2617450cc73ed82e",
+     "seconds": 17.0
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2487,
+      0.0773,
+      0.1561
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 4.3,
+     "physics_digest": "75ba70bcc1cb9ed8d20ce23d329515b337decc109c5345e684dd6d9079a73736",
+     "seconds": 16.81
+    }
+   ]
+  },
+  {
+   "name": "cpu_user (job 26184846)",
+   "slurm_job": "26184846",
+   "user_is_root": false,
+   "device_label": "CPU: AMD EPYC 75F3 32-Core Processor",
+   "renderer_label": "NVIDIA A100-PCIE-40GB/PCIe/SSE2",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c1ae9a43af6dcf9360a595e7a489e3e1ec75eb9717f2a84122c44f8e2d842685",
+   "cpu": "AMD EPYC 75F3 32-Core Processor",
+   "cores": 128,
+   "plan": {
+    "train_per_goal": 1,
+    "paraphrase_per_goal": 1
+   },
+   "times_s": {
+    "install_s": 95.9,
+    "download_s": 14.9,
+    "episodes_s": 1355.0,
+    "total_s": 1474.7
+   },
+   "minutes": 24.6,
+   "wall_s": 1477,
+   "summary": {
+    "train": {
+     "episodes": 2,
+     "success": 2,
+     "cluster_success": 2,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 5.1,
+     "cube_at_left_goal": 1
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "cluster_success": 1,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 2.8,
+     "cube_at_left_goal": 2
+    }
+   },
+   "server_ms_per_action": "[serve] 1200 actions, 1103.5 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2523,
+      0.0838,
+      0.1542
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 0.8,
+     "physics_digest": "d3d7bb79ddcb4310b989bba286dc7a0be4b3175081135673d12c67f5ebe848c3",
+     "seconds": 471.38
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2484,
+      -0.0941,
+      0.1534
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 5.1,
+     "physics_digest": "9c04ba8f31c13d59c5616f1e7792f8c65373cb0b83e81d6a6f3f0093abc46590",
+     "seconds": 41.78
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.253,
+      0.0835,
+      0.154
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.4,
+     "physics_digest": "b37e5382d9877efd77cc13348c20db90e62f355c0bf2733b8eae5ee095048693",
+     "seconds": 42.94
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2519,
+      0.0801,
+      0.154
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.8,
+     "physics_digest": "8e63037b00504e35c5e782df7a10a16a638827831044e3d6cf94497f58fdfade",
+     "seconds": 781.51
+    }
+   ]
+  },
+  {
+   "name": "cpu_user (job 26185173)",
+   "slurm_job": "26185173",
+   "user_is_root": false,
+   "device_label": "CPU: Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+   "renderer_label": "llvmpipe (LLVM 21.1.8, 256 bits)",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c1ae9a43af6dcf9360a595e7a489e3e1ec75eb9717f2a84122c44f8e2d842685",
+   "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+   "cores": 40,
+   "plan": {
+    "train_per_goal": 1,
+    "paraphrase_per_goal": 1
+   },
+   "times_s": {
+    "install_s": 184.9,
+    "download_s": 17.6,
+    "episodes_s": 802.9,
+    "total_s": 1015.1
+   },
+   "minutes": 17.0,
+   "wall_s": 1022,
+   "summary": {
+    "train": {
+     "episodes": 2,
+     "success": 2,
+     "cluster_success": 2,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 2.2,
+     "cube_at_left_goal": 1
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "cluster_success": 1,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 1.6,
+     "cube_at_left_goal": 2
+    }
+   },
+   "server_ms_per_action": "[serve] 1200 actions, 199.6 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2516,
+      0.0854,
+      0.1548
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.7,
+     "physics_digest": "8b79537b23e5fdd1f3366966fb8d35220645336d03121064d24db05be247957e",
+     "seconds": 197.71
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2519,
+      -0.0868,
+      0.1555
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.2,
+     "physics_digest": "506345685a1117817c24ce98da28e8e3c203c04adf52d5abeee3d4b03e92f2e7",
+     "seconds": 195.05
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2533,
+      0.0829,
+      0.1555
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.6,
+     "physics_digest": "b95691736cb4092bc3384f5b9fa27d0a0985d122063aaa5cb2402b6b64912f22",
+     "seconds": 193.69
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2518,
+      0.0793,
+      0.1568
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.2,
+     "physics_digest": "83cb215c235d70082bcc5ded9e434cf1e557edbea147e0e69a034aeb8510d78e",
+     "seconds": 195.52
+    }
+   ]
+  },
+  {
+   "name": "cpu_root",
+   "slurm_job": "26185173",
+   "user_is_root": false,
+   "device_label": "CPU: Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+   "renderer_label": "llvmpipe (LLVM 21.1.8, 256 bits)",
+   "render_backend": "egl",
+   "server_torch": "2.10.0+cu128",
+   "noise_sha256": "c1ae9a43af6dcf9360a595e7a489e3e1ec75eb9717f2a84122c44f8e2d842685",
+   "cpu": "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+   "cores": 40,
+   "plan": {
+    "train_per_goal": 1,
+    "paraphrase_per_goal": 1
+   },
+   "times_s": {
+    "install_s": 169.5,
+    "download_s": 16.7,
+    "episodes_s": 809.6,
+    "total_s": 1005.3
+   },
+   "minutes": 16.8,
+   "wall_s": 1007,
+   "summary": {
+    "train": {
+     "episodes": 2,
+     "success": 2,
+     "cluster_success": 2,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 2.2,
+     "cube_at_left_goal": 1
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "cluster_success": 1,
+     "same_outcome": 2,
+     "cube_equal_to_0.1_mm": 0,
+     "largest_cube_difference_mm": 1.6,
+     "cube_at_left_goal": 2
+    }
+   },
+   "server_ms_per_action": "[serve] 1200 actions, 203.2 ms per action on the server",
+   "episodes": [
+    {
+     "set": "train",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2516,
+      0.0854,
+      0.1548
+     ],
+     "reference_cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.7,
+     "physics_digest": "8b79537b23e5fdd1f3366966fb8d35220645336d03121064d24db05be247957e",
+     "seconds": 198.89
+    },
+    {
+     "set": "train",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": true,
+     "nearest": "right",
+     "cube": [
+      0.2519,
+      -0.0868,
+      0.1555
+     ],
+     "reference_cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 2.2,
+     "physics_digest": "506345685a1117817c24ce98da28e8e3c203c04adf52d5abeee3d4b03e92f2e7",
+     "seconds": 198.92
+    },
+    {
+     "set": "paraphrase",
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "success": true,
+     "nearest": "left",
+     "cube": [
+      0.2533,
+      0.0829,
+      0.1555
+     ],
+     "reference_cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.6,
+     "physics_digest": "b95691736cb4092bc3384f5b9fa27d0a0985d122063aaa5cb2402b6b64912f22",
+     "seconds": 194.74
+    },
+    {
+     "set": "paraphrase",
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "success": false,
+     "nearest": "left",
+     "cube": [
+      0.2518,
+      0.0793,
+      0.1568
+     ],
+     "reference_cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "same_outcome": true,
+     "cube_difference_mm": 1.2,
+     "physics_digest": "83cb215c235d70082bcc5ded9e434cf1e557edbea147e0e69a034aeb8510d78e",
+     "seconds": 196.62
+    }
+   ]
+  }
+ ],
+ "repeat_groups": [
+  {
+   "device": "NVIDIA H200 NVL",
+   "renderer": "NVIDIA H200 NVL/PCIe/SSE2",
+   "runs": [
+    "gpu_user (job 26184845)",
+    "gpu_root (job 26184845)",
+    "gpu_repeat (job 26184845)",
+    "gpu_full (job 26184845)"
+   ],
+   "common_episodes": 12,
+   "equal_in_all_runs": 12,
+   "differing": []
+  },
+  {
+   "device": "NVIDIA A100-PCIE-40GB",
+   "renderer": "NVIDIA A100-PCIE-40GB/PCIe/SSE2",
+   "runs": [
+    "gpu_user (job 26184846)",
+    "gpu_root (job 26184846)",
+    "gpu_repeat (job 26184846)",
+    "gpu_full (job 26184846)"
+   ],
+   "common_episodes": 12,
+   "equal_in_all_runs": 9,
+   "differing": [
+    "train 7",
+    "train 8",
+    "train 9"
+   ]
+  },
+  {
+   "device": "CPU: Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz",
+   "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+   "runs": [
+    "cpu_user (job 26185173)",
+    "cpu_root"
+   ],
+   "common_episodes": 4,
+   "equal_in_all_runs": 4,
+   "differing": []
+  }
+ ]
+}

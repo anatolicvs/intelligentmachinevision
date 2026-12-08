@@ -1,0 +1,647 @@
+{
+ "summary": {
+  "texts": 13,
+  "all_token_ids_equal": true,
+  "vllm_vs_hf": {
+   "min_cosine": 0.9978149301914208,
+   "max_abs_diff": 6.5625,
+   "max_rel_l2": 0.0678492097774797,
+   "n": 13
+  },
+  "vllm_batch_vs_single": {
+   "min_cosine": 0.9989072071954304,
+   "max_abs_diff": 5.9375,
+   "max_rel_l2": 0.049578737901770045,
+   "n": 13
+  },
+  "vllm_vs_stored": {
+   "min_cosine": 0.9986609645871176,
+   "max_abs_diff": 6.5625,
+   "max_rel_l2": 0.05349497331290023,
+   "n": 21
+  },
+  "hf_vs_stored": {
+   "min_cosine": 0.9994011698692792,
+   "max_abs_diff": 3.0,
+   "max_rel_l2": 0.0347597421437563,
+   "n": 21
+  },
+  "latency_ms": {
+   "hf_median_one_at_a_time": 80.20859491080046,
+   "vllm_median_one_request": 28.965450823307037,
+   "vllm_one_batch_of_all": 79.29833186790347
+  },
+  "hf_gpu": "NVIDIA RTX A6000",
+  "hf_load_s": 68.32338404655457,
+  "hf_peak_gib": 16.990042686462402
+ },
+ "pair": {
+  "tokens": 11,
+  "max_abs_diff_per_position": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   8.75
+  ],
+  "positions_identical": 10,
+  "mean_diff_norm": 3.7452316284179688,
+  "last_token_diff_norm_over_n": 3.7452309131622314,
+  "cosine_left_right_hf_mean": 0.9998383726040448,
+  "cosine_left_right_vllm": 0.9998348592788561,
+  "cosine_left_right_vllm_centered": 0.49448966342018474,
+  "cosine_left_right_stored_centered": -1.0
+ },
+ "side": {
+  "checkpoint": "so101_state_centered",
+  "half_axis_norm": 1.886968519035862,
+  "text_center_norm": 207.17065741286584,
+  "sources": {
+   "stored": [
+    {
+     "text": "lift the cube and hold it on the left",
+     "side": 1.0,
+     "orthogonal": 0.0,
+     "text_proj_cosine": 1.0
+    },
+    {
+     "text": "lift the cube and hold it on the right",
+     "side": -1.0,
+     "orthogonal": 0.0,
+     "text_proj_cosine": 1.0
+    },
+    {
+     "text": "pick up the block and move it to the left side",
+     "side": 4.9654,
+     "orthogonal": 35.466,
+     "text_proj_cosine": 1.0
+    },
+    {
+     "text": "pick up the block and move it to the right side",
+     "side": 4.2714,
+     "orthogonal": 35.5404,
+     "text_proj_cosine": 1.0
+    }
+   ],
+   "transformers": [
+    {
+     "text": "lift the cube and hold it on the left",
+     "side": 0.9416,
+     "orthogonal": 1.2546,
+     "text_proj_cosine": 0.99994
+    },
+    {
+     "text": "lift the cube and hold it on the right",
+     "side": -1.019,
+     "orthogonal": 1.5183,
+     "text_proj_cosine": 0.999912
+    },
+    {
+     "text": "pick up the block and move it to the left side",
+     "side": 4.9704,
+     "orthogonal": 35.7923,
+     "text_proj_cosine": 0.999995
+    },
+    {
+     "text": "pick up the block and move it to the right side",
+     "side": 4.2709,
+     "orthogonal": 35.9016,
+     "text_proj_cosine": 0.99999
+    }
+   ],
+   "vllm_single": [
+    {
+     "text": "lift the cube and hold it on the left",
+     "side": 1.1023,
+     "orthogonal": 1.7449,
+     "text_proj_cosine": 0.999877
+    },
+    {
+     "text": "lift the cube and hold it on the right",
+     "side": -0.8564,
+     "orthogonal": 1.6467,
+     "text_proj_cosine": 0.999888
+    },
+    {
+     "text": "pick up the block and move it to the left side",
+     "side": 5.0232,
+     "orthogonal": 35.333,
+     "text_proj_cosine": 0.999994
+    },
+    {
+     "text": "pick up the block and move it to the right side",
+     "side": 4.3423,
+     "orthogonal": 35.4849,
+     "text_proj_cosine": 0.999986
+    }
+   ],
+   "vllm_batch": [
+    {
+     "text": "lift the cube and hold it on the left",
+     "side": 0.9927,
+     "orthogonal": 0.5682,
+     "text_proj_cosine": 0.999986
+    },
+    {
+     "text": "lift the cube and hold it on the right",
+     "side": -0.9568,
+     "orthogonal": 0.5676,
+     "text_proj_cosine": 0.999987
+    },
+    {
+     "text": "pick up the block and move it to the left side",
+     "side": 4.9756,
+     "orthogonal": 35.5601,
+     "text_proj_cosine": 0.999997
+    },
+    {
+     "text": "pick up the block and move it to the right side",
+     "side": 4.2923,
+     "orthogonal": 35.6939,
+     "text_proj_cosine": 0.999997
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "text": "press the button from the top",
+   "tokens": 7,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9992178186967612,
+    "max_abs_diff": 6.1785736083984375,
+    "rel_l2": 0.04314200146874146
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 1.0,
+    "max_abs_diff": 0.0,
+    "rel_l2": 0.0
+   },
+   "stored": {
+    "metaworld": {
+     "vllm_vs_stored": {
+      "cosine": 0.9997882020027152,
+      "max_abs_diff": 3.1785736083984375,
+      "rel_l2": 0.022711904182718134
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9997129408712169,
+      "max_abs_diff": 3.0,
+      "rel_l2": 0.025472579614460755
+     }
+    }
+   }
+  },
+  {
+   "text": "open the door",
+   "tokens": 4,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9978149301914208,
+    "max_abs_diff": 6.5625,
+    "rel_l2": 0.0678492097774797
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.9989072071954304,
+    "max_abs_diff": 5.9375,
+    "rel_l2": 0.049578737901770045
+   },
+   "stored": {
+    "metaworld": {
+     "vllm_vs_stored": {
+      "cosine": 0.9986609645871176,
+      "max_abs_diff": 6.5625,
+      "rel_l2": 0.05349497331290023
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9994011698692792,
+      "max_abs_diff": 1.9296875,
+      "rel_l2": 0.0347597421437563
+     }
+    }
+   }
+  },
+  {
+   "text": "close the drawer",
+   "tokens": 4,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9981600590896477,
+    "max_abs_diff": 4.9375,
+    "rel_l2": 0.061034359036695546
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.9992167892883808,
+    "max_abs_diff": 4.5,
+    "rel_l2": 0.041277127577348124
+   },
+   "stored": {
+    "metaworld": {
+     "vllm_vs_stored": {
+      "cosine": 0.9992029506057553,
+      "max_abs_diff": 4.4375,
+      "rel_l2": 0.04043416058252497
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9994287792037877,
+      "max_abs_diff": 2.15625,
+      "rel_l2": 0.03386464593800629
+     }
+    }
+   }
+  },
+  {
+   "text": "open the faucet",
+   "tokens": 6,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9987455410553785,
+    "max_abs_diff": 4.71875,
+    "rel_l2": 0.05310473376209428
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.9994215385278048,
+    "max_abs_diff": 3.8489608764648438,
+    "rel_l2": 0.037090724411301894
+   },
+   "stored": {
+    "metaworld": {
+     "vllm_vs_stored": {
+      "cosine": 0.9991724183898198,
+      "max_abs_diff": 4.71875,
+      "rel_l2": 0.04298974023134534
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9996440371638873,
+      "max_abs_diff": 1.25,
+      "rel_l2": 0.02707895830050849
+     }
+    }
+   }
+  },
+  {
+   "text": "pick up the object and place it at the goal",
+   "tokens": 11,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9998725970196355,
+    "max_abs_diff": 1.43182373046875,
+    "rel_l2": 0.017250274940846747
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.9999346109527194,
+    "max_abs_diff": 2.1136474609375,
+    "rel_l2": 0.014066824638929897
+   },
+   "stored": {
+    "metaworld": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999593952355327,
+      "max_abs_diff": 1.43182373046875,
+      "rel_l2": 0.01060773707015507
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999487453477298,
+      "max_abs_diff": 0.875,
+      "rel_l2": 0.010183031556226688
+     }
+    }
+   }
+  },
+  {
+   "text": "push the object to the goal",
+   "tokens": 7,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9994490053532477,
+    "max_abs_diff": 4.6785736083984375,
+    "rel_l2": 0.036229989909051734
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.9997558516562425,
+    "max_abs_diff": 3.71429443359375,
+    "rel_l2": 0.025187740702847388
+   },
+   "stored": {
+    "metaworld": {
+     "vllm_vs_stored": {
+      "cosine": 0.9997770903296274,
+      "max_abs_diff": 3.6785736083984375,
+      "rel_l2": 0.023831277788478576
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9997858531539483,
+      "max_abs_diff": 1.5625,
+      "rel_l2": 0.021090790866214786
+     }
+    }
+   }
+  },
+  {
+   "text": "reach to the target position",
+   "tokens": 7,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9994244648372114,
+    "max_abs_diff": 3.9285736083984375,
+    "rel_l2": 0.03720790284018937
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.9997470577928914,
+    "max_abs_diff": 2.75,
+    "rel_l2": 0.02494677185166419
+   },
+   "stored": {
+    "metaworld": {
+     "vllm_vs_stored": {
+      "cosine": 0.999739200523204,
+      "max_abs_diff": 3.9285736083984375,
+      "rel_l2": 0.028265817497914545
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9998209913213766,
+      "max_abs_diff": 1.40625,
+      "rel_l2": 0.01894153624926893
+     }
+    }
+   }
+  },
+  {
+   "text": "open the window",
+   "tokens": 4,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9982166074801848,
+    "max_abs_diff": 5.9375,
+    "rel_l2": 0.06148869433335937
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.9991148119735151,
+    "max_abs_diff": 5.4375,
+    "rel_l2": 0.04487399868611594
+   },
+   "stored": {
+    "metaworld": {
+     "vllm_vs_stored": {
+      "cosine": 0.9989158451355116,
+      "max_abs_diff": 5.9375,
+      "rel_l2": 0.04822887431874312
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9995240115253368,
+      "max_abs_diff": 1.84375,
+      "rel_l2": 0.03103258769312925
+     }
+    }
+   }
+  },
+  {
+   "text": "move the red block forward",
+   "tokens": 6,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9994486521413228,
+    "max_abs_diff": 3.9583282470703125,
+    "rel_l2": 0.03660820311673728
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.9998034094333216,
+    "max_abs_diff": 2.875,
+    "rel_l2": 0.02314267879408833
+   },
+   "stored": {
+    "metaworld": {
+     "vllm_vs_stored": {
+      "cosine": 0.9998022882298767,
+      "max_abs_diff": 2.9583282470703125,
+      "rel_l2": 0.023091729170991754
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9997975758492521,
+      "max_abs_diff": 1.5,
+      "rel_l2": 0.02057431381670552
+     }
+    }
+   }
+  },
+  {
+   "text": "lift the cube and hold it on the left",
+   "tokens": 11,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9997967157393589,
+    "max_abs_diff": 3.5113677978515625,
+    "rel_l2": 0.02455482744533954
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.9999144345378121,
+    "max_abs_diff": 2.375,
+    "rel_l2": 0.01626218575481071
+   },
+   "stored": {
+    "so101_state": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999202815061714,
+      "max_abs_diff": 2.5113677978515625,
+      "rel_l2": 0.01591206546543915
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999451025819476,
+      "max_abs_diff": 1.0,
+      "rel_l2": 0.011433111502945098
+     }
+    },
+    "so101_state_centered": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999202815061714,
+      "max_abs_diff": 2.5113677978515625,
+      "rel_l2": 0.01591206546543915
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999451025819476,
+      "max_abs_diff": 1.0,
+      "rel_l2": 0.011433111502945098
+     }
+    },
+    "so101_vision": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999202815061714,
+      "max_abs_diff": 2.5113677978515625,
+      "rel_l2": 0.01591206546543915
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999451025819476,
+      "max_abs_diff": 1.0,
+      "rel_l2": 0.011433111502945098
+     }
+    }
+   }
+  },
+  {
+   "text": "lift the cube and hold it on the right",
+   "tokens": 11,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9997831745610145,
+    "max_abs_diff": 4.1477203369140625,
+    "rel_l2": 0.02661145432757275
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.9999147686458856,
+    "max_abs_diff": 2.375,
+    "rel_l2": 0.01623111372992407
+   },
+   "stored": {
+    "so101_state": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999187582674999,
+      "max_abs_diff": 2.1477203369140625,
+      "rel_l2": 0.015062638940154534
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999437449956516,
+      "max_abs_diff": 2.0,
+      "rel_l2": 0.013836364596970253
+     }
+    },
+    "so101_state_centered": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999187582674999,
+      "max_abs_diff": 2.1477203369140625,
+      "rel_l2": 0.015062638940154534
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999437449956516,
+      "max_abs_diff": 2.0,
+      "rel_l2": 0.013836364596970253
+     }
+    },
+    "so101_vision": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999187582674999,
+      "max_abs_diff": 2.1477203369140625,
+      "rel_l2": 0.015062638940154534
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999437449956516,
+      "max_abs_diff": 2.0,
+      "rel_l2": 0.013836364596970253
+     }
+    }
+   }
+  },
+  {
+   "text": "pick up the block and move it to the left side",
+   "tokens": 12,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9998913483877099,
+    "max_abs_diff": 1.2291717529296875,
+    "rel_l2": 0.015789046071878247
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.999935212344519,
+    "max_abs_diff": 2.3541717529296875,
+    "rel_l2": 0.014322363897030054
+   },
+   "stored": {
+    "so101_state": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999589780348925,
+      "max_abs_diff": 1.2291717529296875,
+      "rel_l2": 0.010117210959837713
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999549610072567,
+      "max_abs_diff": 0.75,
+      "rel_l2": 0.009575365361386238
+     }
+    },
+    "so101_state_centered": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999589780348925,
+      "max_abs_diff": 1.2291717529296875,
+      "rel_l2": 0.010117210959837713
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999549610072567,
+      "max_abs_diff": 0.75,
+      "rel_l2": 0.009575365361386238
+     }
+    },
+    "so101_vision": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999589780348925,
+      "max_abs_diff": 1.2291717529296875,
+      "rel_l2": 0.010117210959837713
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999549610072567,
+      "max_abs_diff": 0.75,
+      "rel_l2": 0.009575365361386238
+     }
+    }
+   }
+  },
+  {
+   "text": "pick up the block and move it to the right side",
+   "tokens": 12,
+   "same_token_ids": true,
+   "vllm_vs_hf": {
+    "cosine": 0.9998820399922296,
+    "max_abs_diff": 1.6458282470703125,
+    "rel_l2": 0.016782659244705858
+   },
+   "vllm_batch_vs_single": {
+    "cosine": 0.9999370764749559,
+    "max_abs_diff": 2.2708282470703125,
+    "rel_l2": 0.014070349187725954
+   },
+   "stored": {
+    "so101_state": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999505314268583,
+      "max_abs_diff": 1.6458282470703125,
+      "rel_l2": 0.011360866878155957
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999504185095793,
+      "max_abs_diff": 0.75,
+      "rel_l2": 0.010056130531977582
+     }
+    },
+    "so101_state_centered": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999505314268583,
+      "max_abs_diff": 1.6458282470703125,
+      "rel_l2": 0.011360866878155957
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999504185095793,
+      "max_abs_diff": 0.75,
+      "rel_l2": 0.010056130531977582
+     }
+    },
+    "so101_vision": {
+     "vllm_vs_stored": {
+      "cosine": 0.9999505314268583,
+      "max_abs_diff": 1.6458282470703125,
+      "rel_l2": 0.011360866878155957
+     },
+     "hf_vs_stored": {
+      "cosine": 0.9999504185095793,
+      "max_abs_diff": 0.75,
+      "rel_l2": 0.010056130531977582
+     }
+    }
+   }
+  }
+ ]
+}

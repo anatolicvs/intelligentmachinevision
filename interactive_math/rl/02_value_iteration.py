@@ -1402,7 +1402,7 @@ def _(act, cliff_run, mo):
     3. Set slip to {_case["stop_case"][0]:.2f} and $\gamma$ to {_case["stop_case"][1]:.2f}. Does the stop rule fire while some cell is still wrong?
 
     **Observe.** After $k = {_k}$ sweeps, {_now}. The error is $e_k = \lVert V_k - V^* \rVert_\infty = {tex_num(_e)}$.
-    {_settled} The stop rule fires at sweep {cliff_run["stop"]}.{_early}
+    {_settled} The stop rule fires at sweep {cliff_run["stop"]}. {_early}
     In its worst cell, the greedy policy of $V_k$ loses ${tex_num(_loss)}$ against $V^*$.
     Singh and Yee guarantee at most $2\gamma e_k/(1-\gamma) = {tex_num(greedy_loss_bound(_e, _g))}$.
     With $\Delta = {tex_num(cliff_run["gap"], 2)}$, the derivation on greedy policies guarantees optimal actions from sweep {cliff_run["gap_sweeps"]} on.

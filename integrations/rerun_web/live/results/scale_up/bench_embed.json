@@ -1,0 +1,224 @@
+{
+ "texts": 32,
+ "invariance": {
+  "repeat_alone_max_abs_diff": 0.0,
+  "in_batch": [
+   {
+    "batch": 2,
+    "position": 0,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0
+   },
+   {
+    "batch": 2,
+    "position": 1,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0
+   },
+   {
+    "batch": 8,
+    "position": 0,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0
+   },
+   {
+    "batch": 8,
+    "position": 7,
+    "max_abs_diff": 1.53570556640625,
+    "cosine": 0.9999439716339111
+   },
+   {
+    "batch": 32,
+    "position": 0,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0
+   },
+   {
+    "batch": 32,
+    "position": 31,
+    "max_abs_diff": 1.25,
+    "cosine": 0.9999486804008484
+   }
+  ],
+  "max_abs_diff": 1.53570556640625
+ },
+ "concurrency": [
+  {
+   "clients": 1,
+   "seconds": 19.98,
+   "requests": 678,
+   "errors": 0,
+   "per_second": 33.9,
+   "latency_ms": {
+    "n": 678,
+    "p50": 28.78,
+    "p95": 33.15,
+    "p99": 38.99,
+    "max": 70.17
+   },
+   "prompt_tokens_per_second": 370.3
+  },
+  {
+   "clients": 2,
+   "seconds": 20.04,
+   "requests": 736,
+   "errors": 0,
+   "per_second": 36.7,
+   "latency_ms": {
+    "n": 736,
+    "p50": 54.41,
+    "p95": 55.26,
+    "p99": 55.48,
+    "max": 68.83
+   },
+   "prompt_tokens_per_second": 401.7
+  },
+  {
+   "clients": 4,
+   "seconds": 20.02,
+   "requests": 1328,
+   "errors": 0,
+   "per_second": 66.3,
+   "latency_ms": {
+    "n": 1328,
+    "p50": 61.19,
+    "p95": 62.96,
+    "p99": 63.39,
+    "max": 63.71
+   },
+   "prompt_tokens_per_second": 724.4
+  },
+  {
+   "clients": 8,
+   "seconds": 20.02,
+   "requests": 2337,
+   "errors": 0,
+   "per_second": 116.7,
+   "latency_ms": {
+    "n": 2337,
+    "p50": 68.47,
+    "p95": 70.15,
+    "p99": 71.15,
+    "max": 72.65
+   },
+   "prompt_tokens_per_second": 1276.4
+  },
+  {
+   "clients": 16,
+   "seconds": 20.04,
+   "requests": 3793,
+   "errors": 0,
+   "per_second": 189.3,
+   "latency_ms": {
+    "n": 3793,
+    "p50": 84.36,
+    "p95": 86.37,
+    "p99": 87.56,
+    "max": 103.9
+   },
+   "prompt_tokens_per_second": 2069.2
+  },
+  {
+   "clients": 32,
+   "seconds": 20.07,
+   "requests": 5025,
+   "errors": 0,
+   "per_second": 250.4,
+   "latency_ms": {
+    "n": 5025,
+    "p50": 127.26,
+    "p95": 130.61,
+    "p99": 134.81,
+    "max": 154.45
+   },
+   "prompt_tokens_per_second": 2738.6
+  },
+  {
+   "clients": 64,
+   "seconds": 20.16,
+   "requests": 5422,
+   "errors": 0,
+   "per_second": 268.9,
+   "latency_ms": {
+    "n": 5422,
+    "p50": 236.53,
+    "p95": 250.06,
+    "p99": 260.78,
+    "max": 292.7
+   },
+   "prompt_tokens_per_second": 2940.8
+  },
+  {
+   "clients": 128,
+   "seconds": 20.36,
+   "requests": 6397,
+   "errors": 0,
+   "per_second": 314.2,
+   "latency_ms": {
+    "n": 6397,
+    "p50": 411.14,
+    "p95": 437.54,
+    "p99": 448.16,
+    "max": 478.56
+   },
+   "prompt_tokens_per_second": 3436.5
+  }
+ ],
+ "batch": [
+  {
+   "batch": 1,
+   "latency_ms": {
+    "n": 20,
+    "p50": 28.74,
+    "p95": 28.82,
+    "p99": 28.83,
+    "max": 28.83
+   },
+   "per_second": 34.8
+  },
+  {
+   "batch": 4,
+   "latency_ms": {
+    "n": 20,
+    "p50": 60.19,
+    "p95": 60.76,
+    "p99": 60.84,
+    "max": 60.86
+   },
+   "per_second": 66.5
+  },
+  {
+   "batch": 16,
+   "latency_ms": {
+    "n": 20,
+    "p50": 91.76,
+    "p95": 92.64,
+    "p99": 92.68,
+    "max": 92.69
+   },
+   "per_second": 174.4
+  },
+  {
+   "batch": 64,
+   "latency_ms": {
+    "n": 20,
+    "p50": 257.13,
+    "p95": 259.98,
+    "p99": 260.2,
+    "max": 260.25
+   },
+   "per_second": 248.9
+  },
+  {
+   "batch": 256,
+   "latency_ms": {
+    "n": 20,
+    "p50": 891.01,
+    "p95": 896.43,
+    "p99": 898.19,
+    "max": 898.62
+   },
+   "per_second": 287.3
+  }
+ ]
+}

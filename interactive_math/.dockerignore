@@ -21,6 +21,7 @@ install_env.sh
 requirements.lock.txt
 deploy/tests
 tests
+kaggle
 deploy/deploy.sh
 deploy/cloudbuild.yaml
 deploy/requirements-build.in

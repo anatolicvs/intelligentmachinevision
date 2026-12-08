@@ -568,7 +568,7 @@ def _(mo):
     | Lesson C trains one model with each mask. A test checks that the causal model cannot see later tokens. | [`vla/tools/iclr26_discrete_diffusion.py`](../../vla/tools/iclr26_discrete_diffusion.py), [`vla/tests/test_discrete_diffusion.py`](../../vla/tests/test_discrete_diffusion.py) |
     | `TinyConvEncoder`: softmax-weighted keypoints. Its sharpness `beta` does the job of the query length $r$ of section 1. | [`vla/vla_lab/models.py`](../../vla/vla_lab/models.py) |
 
-    Notation: $q$ is a query, $k_i$ is a key, $v_i$ is a value, and $d$ is the width of one attention head.
+    Notation: $q$ is a query, $k_i$ is a key, and $v_i$ is a value. The width of one attention head is $d$.
     In a transformer, learned linear maps make $q$, $k$ and $v$ from each token.
     Source: Vaswani et al. (2017), "Attention Is All You Need", arXiv:1706.03762, section 3.2.1, equation (1).
     """)
@@ -722,7 +722,7 @@ def _(ObservablePlot, mo, reader):
                 rf"""
                 Scores $s = ({_scores})$. Weights $a = ({_weights})$, with the sum ${_sum:.3f}$.
                 The output is $o = \sum_i a_i v_i = {read["o"]:.1f}$ cm.
-                Left: the blue query and the teal keys. A larger dot means a larger weight. Gray keys are hidden.
+                Left: the blue query and the teal keys. A larger dot means a larger weight. The mask hides the gray keys.
                 Right: a magenta stem of height $a_i$ stands at each value $v_i$. The black line is the output $o$.
                 While you drag, dashed gray shows the query and the output at the start of the drag.
                 """

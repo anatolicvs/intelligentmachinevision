@@ -681,7 +681,7 @@ def _(mo):
     The expected number of slips is at most $\varepsilon T$. Each slip costs at most $u$ steps on average.
     So $J(\hat\pi) - J(\pi^*) \le u\,\varepsilon\,T$.
 
-    Ross, Gordon and Bagnell (2011, Theorem 2.2) prove this bound for any learner, in any task with step costs in $[0, 1]$.
+    Ross, Gordon and Bagnell (2011, Theorem 2.2) prove this bound for any learner. The bound holds in any task with step costs in $[0, 1]$.
     Two details matter. First, $\varepsilon$ is the error on the states that the learner itself visits.
     Second, $u$ bounds the extra cost of one wrong action when the expert acts afterwards.
     In the path model even the expert needs $u$ steps on average to get back.
@@ -980,7 +980,7 @@ def _(loop_history, mo):
     DAgger pushes the error on the learner's own states toward $\varepsilon = {_task["eps"]}$.
     Theorem 2.2 measures its $\varepsilon$ on such states, so the bound of each round falls toward $u\,\varepsilon\,T$.
     In round 1 the BC learner drives. After a slip it never comes back.
-    So each episode of round 1 finds at most one side, and an episode without a slip finds no new position.
+    So each episode of round 1 finds at most one side. An episode without a slip finds no new position.
     {_round1}
     """)
     return

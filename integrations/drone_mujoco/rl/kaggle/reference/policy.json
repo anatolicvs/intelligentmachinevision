@@ -1,0 +1,11 @@
+{
+ "repo": "anatolicvs/x2-gate-ppo",
+ "revision": "main",
+ "what": "PPO stage A (nominal, fixed track) then stage B (random tracks and conditions), seed 0",
+ "sha256": {
+  "policy.onnx": "04a2938706750ec3f091a736548041df6e72c41ced2e3531510fc46a0949ee52",
+  "model.safetensors": "341af38bf58b832af19bab48372a4acba8c30f77dd2cd2afb9e0ee17f83bc9ab",
+  "config.json": "9f988c506fbce598e12bb02f2e0303a4feb1769d90cfb43f757a60a9f377f3af",
+  "io_spec.json": "ff61fa5f610d8211b3b0bb0ff81059b4410d3743d2df1d31ff028b3d2fd1f7e8"
+ }
+}

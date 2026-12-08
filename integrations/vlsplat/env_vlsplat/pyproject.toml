@@ -1,0 +1,40 @@
+# uv project of the VLSplat training environment (steps 1 to 3 and the evaluation scripts of third_party/VLSplat).
+# Upstream README: Python 3.8, torch 2.4.1 and torchvision 0.19.1 with CUDA 12.1 wheels, plyfile 0.8.1, and
+# unpinned tqdm, scipy, wandb, opencv-python, scikit-learn, lpips and open_clip_torch.
+# Changes: Python 3.10 (open_clip_torch needs 3.9 or later), wandb left out (no Python file imports it),
+# opencv-python-headless (no libGL on compute nodes), h5py for the Hypersim reader of this lesson.
+# uv.lock freezes every version. The two CUDA extensions (diff-gaussian-rasterization, simple-knn) are not in the
+# lock: integrations/vlsplat/install.sh builds them from the pinned submodule commit.
+[project]
+name = "vlsplat-lesson-env"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = [
+  "torch==2.4.1",
+  "torchvision==0.19.1",
+  "plyfile==0.8.1",
+  "numpy<2",
+  "tqdm",
+  "scipy",
+  "opencv-python-headless",
+  "scikit-learn",
+  "lpips",
+  "open_clip_torch",
+  "h5py",
+  "pillow",
+  "setuptools<81",
+  "wheel",
+  "ninja",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+torchvision = { index = "pytorch-cu121" }
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true

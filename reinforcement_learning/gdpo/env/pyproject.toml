@@ -1,0 +1,65 @@
+# Environment of the GDPO GSM8K reproduction (ours). The lock file uv.lock next to this file fixes every package.
+# reinforcement_learning/gdpo/install_gsm8k_env.sh installs it with `uv sync --frozen` into $IMV_DATA/gdpo/venv.
+# Then it installs the upstream packages trl 0.18.0-gdpo and open-r1 from a `git archive` copy of
+# third_party/GDPO (commit 4ad86b4) with --no-deps.
+# Pins follow third_party/GDPO/trl-GDPO/README.md (vllm 0.8.5.post1, flash-attn) and the dependency list of
+# third_party/GDPO/trl-GDPO/open-r1/setup.py (torch 2.6.0, transformers 4.52.3, accelerate 1.4.0, deepspeed 0.16.8,
+# the "dev" extras that the README installs).
+[project]
+name = "gdpo-gsm8k-env"
+version = "0.1.0"
+requires-python = "==3.11.*"
+dependencies = [
+  # upstream README
+  "vllm==0.8.5.post1",
+  "flash-attn==2.7.4.post1",
+  "setuptools",
+  # open-r1 setup.py, install_requires
+  "torch==2.6.0",
+  "transformers==4.52.3",
+  "accelerate==1.4.0",
+  "deepspeed==0.16.8",
+  "bitsandbytes>=0.43.0",
+  "einops>=0.8.0",
+  "datasets>=3.2.0",
+  "hf_transfer>=0.1.4",
+  "huggingface-hub[cli,hf_xet]>=0.30.2,<1.0",
+  "langdetect",
+  "latex2sympy2_extended>=1.0.6",
+  "math-verify==0.5.2",
+  "liger-kernel>=0.5.10",
+  "packaging>=23.0",
+  "safetensors>=0.3.3",
+  "sentencepiece>=0.1.99",
+  "wandb>=0.19.1",
+  "async-lru>=2.0.5",
+  # open-r1 setup.py, extras "dev" = quality + tests + eval + code
+  "ruff>=0.9.0",
+  "isort>=5.12.0",
+  "flake8>=6.0.0",
+  "pytest",
+  "parameterized>=0.9.0",
+  "jieba",
+  "e2b-code-interpreter>=1.0.5",
+  "python-dotenv",
+  "morphcloud==0.1.67",
+  "pandas>=2.2.3",
+  "aiofiles>=24.1.0",
+  # trl 0.18.0 setup.cfg: install_requires and the extras peft, vllm
+  "peft>=0.14.0",
+  "fastapi",
+  "pydantic",
+  "requests",
+  "uvicorn",
+]
+
+[tool.uv]
+package = false
+# Resolve as of the day after upstream added its TRL implementation (commit 5e4824b, 2025-12-23), so that the
+# packages without an upstream pin (datasets, peft, liger-kernel, wandb, ...) have versions of that time.
+exclude-newer = "2025-12-24T00:00:00Z"
+
+[tool.uv.sources]
+# The prebuilt wheel of the flash-attention release for torch 2.6, CUDA 12, CPython 3.11, pre-C++11 ABI
+# (the PyPI wheels of torch 2.6 use the pre-C++11 ABI).
+flash-attn = { url = "https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.6cxx11abiFALSE-cp311-cp311-linux_x86_64.whl" }

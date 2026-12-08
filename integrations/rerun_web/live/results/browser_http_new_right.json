@@ -1,0 +1,60 @@
+{
+ "url": "http://127.0.0.1:9300/?transport=http",
+ "transport": "http",
+ "instruction": "put the cube on the right",
+ "goal": "right",
+ "console_errors": [],
+ "shots": [
+  {
+   "step": 170,
+   "png": "http_new_right_step170.png",
+   "flat": false
+  },
+  {
+   "step": "final",
+   "png": "http_new_right_final.png",
+   "flat": false
+  }
+ ],
+ "active_matches": 1,
+ "samples": 1,
+ "browser": "155.0.8059.39",
+ "viewer_ready_s": 0.55,
+ "session": {
+  "id": "2d9944c6f534",
+  "recording_id": "live_2d9944c6f534",
+  "status": "queued",
+  "position": 0,
+  "seed": 10001
+ },
+ "first_running_s": 7.01,
+ "episode_wall_s": 12.27,
+ "status": "done",
+ "verdict_episode": "wrong side",
+ "outcome": {
+  "goal": "right",
+  "cube": [
+   0.2536,
+   0.0757,
+   0.1586
+  ],
+  "dist": {
+   "left": 0.0171,
+   "right": 0.1659
+  },
+  "nearest": "left",
+  "success": false,
+  "seed": 10001,
+  "steps": 300,
+  "success_radius": 0.05
+ },
+ "result_text": "Instruction\t\u201cput the cube on the right\u201d\nStatus\tdone\nResult\twrong side\nCube ended nearest to\tleft goal\nDistance left / right\t0.017 m / 0.166 m\nvLLM embedding\t58.0 ms\nAction p50 / p95\t27.6 / 28.5 ms\nQueue wait\t0.00 s\nEpisode\t10.08 s\nText vector on the left-right axis\t6.218",
+ "final_active_matches": true,
+ "stream_bytes": 6836568,
+ "opened": [
+  "live_2d9944c6f534"
+ ],
+ "change_3d": 5.75,
+ "change_cameras": 115.85,
+ "verdict": "ok"
+}

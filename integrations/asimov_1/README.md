@@ -811,6 +811,8 @@ What the tables show:
 - The reward terms are those of the G1 task. The manual describes its own reward ([reward design](https://docs.asimov.inc/guides/locomotion-training/reinforcement-learning-reward-design)).
 - No hardware test. Upstream publishes no policy to compare with.
 
+Drag the numbers in [`interactive_math/rl/11_tracking_rewards_multi_critic.py`](../../interactive_math/rl/11_tracking_rewards_multi_critic.py): the tracking kernel of HALO and its one-actor, many-critic advantages (third_party/ml-halo).
+
 ## 15. What did not run
 
 | Item | State |

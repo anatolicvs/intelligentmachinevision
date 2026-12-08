@@ -894,7 +894,7 @@ def _(mo, s3):
     **Observe.** The exact chord from start to end is $|p(t) - p_0| = {s3["chord"]:.4f}$ m long.
     Each Euler step points $|\omega| h/2 = {s3["angle"]:.4f}$ rad behind the exact chord of the same step.
     It is also longer, by the factor $(\omega h/2)/\sin(\omega h/2) = {s3["stretch"]:.4f}$.
-    So the Euler path is the exact path, turned back by ${s3["angle"]:.4f}$ rad about the start and stretched by this factor.
+    So the Euler path is the exact path, turned back by ${s3["angle"]:.4f}$ rad about the start. Then this factor stretches it.
     The turn moves the end by about ${s3["chord"]:.4f} \cdot {s3["angle"]:.4f}$ m, or ${sig(100 * s3["law"])}$ cm.
     Euler misses by ${sig(100 * s3["miss"])}$ cm.
     """)

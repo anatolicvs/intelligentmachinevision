@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SO-101 live: type an instruction, watch the VLA</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#ffffff; --text:#1b1f24; --muted:#5b6470; --line:#d9dde3; --accent:#1f6feb;
+          --ok:#1a7f37; --bad:#cf222e; --warn:#9a6700; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#8b949e; --line:#30363d; --accent:#58a6ff;
+            --ok:#3fb950; --bad:#f85149; --warn:#d29922; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; display: flex; }
+  nav { width: 340px; min-width: 340px; background: var(--panel); border-right: 1px solid var(--line);
+        overflow-y: auto; padding: 14px; }
+  nav h1 { font-size: 16px; margin: 0 0 6px; }
+  nav p { color: var(--muted); margin: 0 0 10px; font-size: 12px; }
+  nav h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 4px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 3px; }
+  textarea, select, input { width: 100%; font: inherit; color: var(--text); background: var(--bg);
+                            border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; }
+  textarea { height: 64px; resize: vertical; }
+  .row { display: flex; gap: 8px; }
+  .row > div { flex: 1; }
+  #run { margin-top: 10px; width: 100%; padding: 8px; border: 0; border-radius: 7px; background: var(--accent);
+         color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  #run:disabled { opacity: .5; cursor: wait; }
+  .chips button { border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--text);
+                  padding: 3px 8px; margin: 2px 2px 0 0; font: 12px system-ui, sans-serif; cursor: pointer; }
+  .chips button:hover { border-color: var(--accent); }
+  #result { margin-top: 12px; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; display: none; }
+  #result table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  #result td { padding: 2px 0; vertical-align: top; }
+  #result td:first-child { color: var(--muted); width: 46%; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+  .warn { color: var(--warn); font-weight: 600; }
+  main { flex: 1; min-width: 0; position: relative; }
+  /* WebViewer.start sets `position: relative` on the parent; keep it absolute so the canvas fills the page. */
+  #viewer { position: absolute !important; inset: 0; }
+  #status { position: absolute; left: 12px; bottom: 10px; color: var(--muted); font-size: 12px; pointer-events: none; }
+  footer { margin-top: 16px; font-size: 11px; color: var(--muted); }
+  @media (max-width: 760px) {
+    body { flex-direction: column; }
+    nav { width: 100%; min-width: 0; max-height: 45%; border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+</style>
+<!-- index.js of @rerun-io/web-viewer 0.37.1 loads its glue code with import("./re_viewer"): a bundler adds ".js",
+     a static server does not. This import map sends that one import to the real file. -->
+<script type="importmap">{"imports": {"./viewer/re_viewer": "./viewer/re_viewer.js"}}</script>
+</head>
+<body>
+<nav>
+  <h1>SO-101 live: type an instruction</h1>
+  <p>A vision-language-action policy (Nemotron-VLA, so101_state_centered) moves the arm in MuJoCo. vLLM turns your
+     words into the Nemotron text vector; the episode streams into the viewer while it runs (300 steps, 6 s of
+     simulated time).</p>
+  <label for="instruction">Instruction</label>
+  <textarea id="instruction" maxlength="300">lift the cube and hold it on the left</textarea>
+  <div class="chips" id="chips"></div>
+  <div class="row">
+    <div><label for="goal">Goal you mean (for the score only)</label>
+      <select id="goal"><option value="left">left</option><option value="right">right</option>
+                        <option value="">not given</option></select></div>
+    <div><label for="seed">Seed (empty: first test seed)</label><input id="seed" inputmode="numeric" placeholder="auto"></div>
+  </div>
+  <button id="run">Run one episode</button>
+  <div id="result"></div>
+  <h2>How to read the result</h2>
+  <p>The policy never sees the goal you select: only the words. The checkpoint learned two sentences; new
+     wordings are a test of the text vector. Success: the cube is within 5 cm of the meant goal at the last step.</p>
+  <footer>
+    Robot model: MuJoCo Menagerie robotstudio_so101 (Apache-2.0). Simulation: MuJoCo Playground SO101PickCube
+    (Apache-2.0). Text model: NVIDIA Nemotron Nano 9B v2 (NVIDIA Open Model License). Vision: RADIO v2.5-B
+    (NVIDIA, non-commercial). Viewer: Rerun web viewer <span id="version"></span> (MIT or Apache-2.0).
+  </footer>
+</nav>
+<main>
+  <div id="viewer"></div>
+  <div id="status">Loading the viewer…</div>
+</main>
+<script type="module">
+// The backend (backend.py) serves this page, /api/config and /api/episodes. Two ways to get the live data:
+//   ?transport=http (default)  the page reads its own session's recording from /api/episodes/ID/rrd while it grows
+//                              and pushes the bytes into a viewer channel (WebViewer.open_channel).
+//   ?transport=grpc            the page opens the backend's Rerun gRPC proxy (rerun+http://HOST:PORT/proxy), which
+//                              carries every session's recording, and shows its own one.
+const $ = (id) => document.getElementById(id);
+const status = $("status");
+const transport = new URLSearchParams(location.search).get("transport") === "grpc" ? "grpc" : "http";
+let viewer = null, config = null, wanted = null, polling = null, channel = null;
+window._live = { session: null, summary: null, opened: [], bytes: 0, transport };   // for the browser check
+
+function show(text) { status.textContent = text; }
+
+function cell(table, key, value, cls) {
+  const tr = table.insertRow();
+  tr.insertCell().textContent = key;
+  const td = tr.insertCell();
+  td.textContent = value;
+  if (cls) td.className = cls;
+}
+
+function renderResult(s) {
+  const box = $("result");
+  box.style.display = "block";
+  box.replaceChildren();
+  const t = document.createElement("table");
+  cell(t, "Instruction", "“" + s.instruction + "”");
+  cell(t, "Status", s.status + (s.status === "queued" ? ` (place ${s.position + 1})` : ""));
+  if (s.status === "running") cell(t, "Step", `${s.step} of ${config.steps}`);
+  if (s.verdict) {
+    const cls = s.verdict === "success" ? "ok" : (s.verdict === "no goal" ? "warn" : "bad");
+    cell(t, "Result", s.verdict, cls);
+    cell(t, "Cube ended nearest to", s.outcome.nearest + " goal");
+    cell(t, "Distance left / right", `${s.outcome.dist.left.toFixed(3)} m / ${s.outcome.dist.right.toFixed(3)} m`);
+  }
+  if (s.error) cell(t, "Error", s.error, "bad");
+  if (s.embed_s != null) cell(t, "vLLM embedding", (1000 * s.embed_s).toFixed(1) + " ms");
+  if (s.action_ms && s.action_ms.n) cell(t, "Action p50 / p95", `${s.action_ms.p50.toFixed(1)} / ${s.action_ms.p95.toFixed(1)} ms`);
+  if (s.queue_wait_s != null) cell(t, "Queue wait", s.queue_wait_s.toFixed(2) + " s");
+  if (s.episode_s != null) cell(t, "Episode", s.episode_s.toFixed(2) + " s");
+  if (s.text && s.text.side != null) cell(t, "Text vector on the left-right axis", s.text.side.toFixed(3));
+  box.append(t);
+}
+
+function follow(recording) {
+  // The recording appears in the viewer after its first message arrives; try until it is the active one.
+  wanted = recording;
+  const tick = () => {
+    if (wanted !== recording) return;
+    try {
+      if (viewer.get_active_recording_id() !== recording) viewer.set_active_recording_id(recording);
+    } catch (e) { /* not open yet */ }
+    if (viewer.get_active_recording_id() !== recording) setTimeout(tick, 300);
+  };
+  tick();
+}
+
+async function poll(id) {
+  const r = await fetch(`api/episodes/${id}`);
+  if (!r.ok) { show("Lost the session: HTTP " + r.status); return; }
+  const s = await r.json();
+  window._live.summary = s;
+  renderResult(s);
+  if (["done", "error", "timeout"].includes(s.status)) {
+    clearInterval(polling);
+    polling = null;
+    $("run").disabled = false;
+    show(s.status === "done" ? "Episode finished. Drag the time bar to replay it." : "Episode stopped.");
+  }
+}
+
+async function stream(data) {
+  // One viewer channel for each session; the bytes are the .rrd file that the backend writes for it.
+  if (channel) { try { channel.close(); } catch (e) { /* closed already */ } }
+  const ch = channel = viewer.open_channel("session " + data.id);
+  try {
+    const r = await fetch(`api/episodes/${data.id}/rrd`);
+    if (!r.ok) { show("No stream: HTTP " + r.status); return; }
+    // Frames: 4-byte length (little-endian), then one self-contained .rrd piece (backend.py, stream_rrd).
+    const reader = r.body.getReader();
+    let buf = new Uint8Array(0);
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const joined = new Uint8Array(buf.length + value.length);
+      joined.set(buf);
+      joined.set(value, buf.length);
+      buf = joined;
+      while (buf.length >= 4) {
+        const n = new DataView(buf.buffer, buf.byteOffset, 4).getUint32(0, true);
+        if (buf.length < 4 + n) break;
+        ch.send_rrd(buf.slice(4, 4 + n));
+        window._live.bytes += n;
+        buf = buf.slice(4 + n);
+      }
+    }
+  } catch (err) { show("The stream stopped: " + err); }
+}
+
+async function run() {
+  const body = { instruction: $("instruction").value, goal: $("goal").value || null };
+  const seed = $("seed").value.trim();
+  if (seed) body.seed = parseInt(seed, 10);
+  $("run").disabled = true;
+  const r = await fetch("api/episodes", { method: "POST", headers: { "content-type": "application/json" },
+                                          body: JSON.stringify(body) });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 429) { show("The queue is full: " + (data.error || "") + ". Try again soon."); $("run").disabled = false; return; }
+  if (!r.ok) { show("Refused: " + JSON.stringify(data.detail || data)); $("run").disabled = false; return; }
+  window._live.session = data;
+  show(`Session ${data.id}: seed ${data.seed}, place ${data.position + 1} in the queue.`);
+  follow(data.recording_id);
+  if (transport === "http") stream(data);
+  if (polling) clearInterval(polling);
+  polling = setInterval(() => poll(data.id), 500);
+}
+
+try {
+  config = await (await fetch("api/config")).json();
+  $("version").textContent = config.viewer_version;
+  const chips = $("chips");
+  for (const text of config.texts) {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.title = "an instruction of the checkpoint";
+    b.addEventListener("click", () => { $("instruction").value = text; $("goal").value = text.includes("right") ? "right" : "left"; });
+    chips.append(b);
+  }
+  const { WebViewer } = await import("./viewer/index.js");
+  viewer = new WebViewer();
+  window._viewer = viewer;
+  await viewer.start(null, $("viewer"), { width: "100%", height: "100%", hide_welcome_screen: true });
+  viewer.on("recording_open", (e) => { window._live.opened.push(e.recording_id); if (e.recording_id === wanted) follow(wanted); });
+  // Same host as the page (localhost through an SSH forward, or 127.0.0.1), the port of the gRPC server.
+  if (transport === "grpc") viewer.open(`rerun+http://${location.hostname}:${config.grpc_port}/proxy`);
+  $("run").addEventListener("click", run);
+  show(`Ready: ${config.slots} sessions at a time, queue limit ${config.max_queue}, transport ${transport}.`);
+} catch (err) {
+  show("The page did not start: " + err);
+}
+</script>
+</body>
+</html>

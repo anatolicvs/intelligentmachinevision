@@ -2,7 +2,7 @@
 
 ## Overview
 
-These 41 [marimo](https://marimo.io) notebooks teach the mathematics under robot learning.
+These 45 [marimo](https://marimo.io) notebooks teach the mathematics under robot learning.
 The topics are estimation, mapping, control, reinforcement learning and learning from demonstrations.
 In each notebook, the formula is the control.
 You drag a colored number inside the formula.
@@ -73,8 +73,8 @@ flowchart TD
 | Path | Content |
 |---|---|
 | [`foundations/`](foundations/) | 8 notebooks: matrices, rotations, derivatives, Bayes rule, Gaussians, sampling, least squares, entropy. |
-| [`robotics/`](robotics/) | 18 notebooks: motion and sensor models, filters, mapping, SLAM, scan matching, planning, control. |
-| [`rl/`](rl/) | 10 notebooks: MDPs, value iteration, bandits, TD learning, Q-learning, policy gradients, PPO, soft RL, offline RL. |
+| [`robotics/`](robotics/) | 21 notebooks: motion and sensor models, filters, mapping, SLAM, scan matching, LiDAR-inertial odometry, planning, control, MPPI. |
+| [`rl/`](rl/) | 11 notebooks: MDPs, value iteration, bandits, TD learning, Q-learning, policy gradients, PPO, soft RL, offline RL, motion tracking rewards. |
 | [`learning/`](learning/) | 5 notebooks: imitation learning, action tokens, diffusion and flow matching, success rates, attention. |
 | [`_site/`](_site/) | One single-file HTML page for each notebook. `check.py --wasm` writes them. |
 | [`recall/`](recall/) | The deck builder `build_deck.py`, the deck and the recall app `recall.py`. |
@@ -88,7 +88,7 @@ flowchart TD
 ### Notebook map
 
 The status `done` in `curriculum.json` tells that all 8 checks pass.
-On 2026-11-30, all 41 notebooks have the status `done`.
+On 2026-12-08, all 45 notebooks have the status `done`.
 Some lessons are course files without a license, or private notes.
 The public copy of this repository leaves them out and shows their names without a link.
 
@@ -127,6 +127,9 @@ The public copy of this repository leaves them out and shows their names without
 | 16 | [Model predictive control: horizon and input limits](robotics/16_mpc.py) | [`fundamentals/closed_loop/README.md`](../fundamentals/closed_loop/README.md) |
 | 17 | [Pendulum dynamics: energy, equilibria and linearization](robotics/17_pendulum_dynamics.py) | `robot_control_mdps/` |
 | 18 | [Ergodic coverage: the Fourier metric](robotics/18_ergodic_coverage.py) | [`fundamentals/ergodic_control/README.md`](../fundamentals/ergodic_control/README.md) |
+| 19 | [MPPI: control by weighted random rollouts](robotics/19_mppi.py) | [`fundamentals/mppi/README.md`](../fundamentals/mppi/README.md) |
+| 20 | [The linear solve of MPC: Schur complement and preconditioned CG](robotics/20_pcg_mpc.py) | [`fundamentals/gpu_mpc/README.md`](../fundamentals/gpu_mpc/README.md) |
+| 21 | [LiDAR-inertial odometry: IMU drift, point-to-plane updates, degeneracy](robotics/21_lidar_inertial_odometry.py) | [`integrations/plain_slam/README.md`](../integrations/plain_slam/README.md) |
 
 #### Reinforcement learning (`rl/`)
 
@@ -142,6 +145,7 @@ The public copy of this repository leaves them out and shows their names without
 | 08 | [PPO: the clipped objective](rl/08_ppo_clip.py) | `reinforcement_learning/exercises/ex3_ppo.py`, `third_party/_digests/ppo.md` |
 | 09 | [Entropy-regularized RL and the SAC temperature](rl/09_soft_rl_entropy.py) | `reinforcement_learning/README.md` |
 | 10 | [Offline RL: distribution shift and conservative values](rl/10_offline_rl.py) | [`reinforcement_learning/offline_rl/README.md`](../reinforcement_learning/offline_rl/README.md) |
+| 11 | [Motion tracking rewards and multi-critic advantages (HALO)](rl/11_tracking_rewards_multi_critic.py) | [`integrations/asimov_1/README.md`](../integrations/asimov_1/README.md) |
 
 #### Robot learning (`learning/`)
 
@@ -173,7 +177,8 @@ Each way opens the same notebook: the Kalman filter in one dimension.
 ### Way 1: open a page in a browser
 
 This way needs no Python.
-The web site https://intelligentmachinevision.xyz serves all 41 pages. Open a page there, or open a local file:
+The build of the web site makes 45 pages.
+On 2026-12-08, the web site https://intelligentmachinevision.xyz served 41 of them. Open a page there, or open a local file:
 
 1. Open the page:
 
@@ -239,6 +244,13 @@ We tested the command of step 3 and the URL of step 5 on a cluster node with hea
 We did not test the tunnel from a laptop.
 [`perception/object_map/README.md`](../perception/object_map/README.md), section 9.4, reports tests of the same tunnel between cluster nodes.
 
+### Way 4: run a notebook on Kaggle
+
+Each notebook has a Kaggle copy, for example https://www.kaggle.com/code/aytacozkan/kalman-filter-in-one-dimension.
+Click **Copy & Edit**, then **Run All**. Change a `"value"` of a formula cell and run the cells below it.
+The slider under `play(...)` works on the static page too.
+[`kaggle/README.md`](kaggle/README.md) describes the converter, the shim and the proof of each run.
+
 ## API/Interface
 
 ### A notebook as a Python file
@@ -266,7 +278,7 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 
 | Item | Value |
 |---|---|
-| Cards | `recall/deck.json`: 245 cards from 41 notebooks. |
+| Cards | `recall/deck.json`: 268 cards from 45 notebooks. |
 | Schedule | 5 boxes. A known card moves up one box. It comes back after 2, 4, 8, then 16 days. A missed card goes back to box 1 and comes back the next day. |
 | Progress | `~/.interactive_math/recall_state.json`, outside the repository. |
 
@@ -284,13 +296,13 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 "$IM/venv/bin/python" interactive_math/recall/build_deck.py
 ```
 
-The script prints `245 cards from 41 notebooks` and writes `recall/deck.json` and `recall/deck.tsv`.
+The script prints `268 cards from 45 notebooks` and writes `recall/deck.json` and `recall/deck.tsv`.
 The id of a card comes from its notebook path and its question.
 Thus the recall app keeps the progress of a card when its question stays the same.
 
 ### Anki deck
 
-`recall/deck.tsv` holds the same 245 cards for [Anki](https://apps.ankiweb.net).
+`recall/deck.tsv` holds the same 268 cards for [Anki](https://apps.ankiweb.net).
 
 1. In Anki, select File, then Import.
 2. Select `interactive_math/recall/deck.tsv`.
@@ -393,13 +405,33 @@ On 2026-12-08, we checked the link rules of a page and the web site:
 | HTTP rules | `deploy/tests/check_http.sh` on the local nginx | 57 of 57 checks pass. |
 | Live site | `deploy/deploy.sh` to Cloud Run, then `check_http.sh https://intelligentmachinevision.xyz` | https://intelligentmachinevision.xyz serves the 41 pages. 57 of 57 checks pass on the domain and on the Cloud Run address. `version.json`: content `20b2d6a97bf63eab`, 41 notebooks. `deploy/tests/test_browser.py` with `IM_PAGES=all` on the domain: 5 of 5 tests pass. 41 of 41 pages load in 16.8 to 22.8 s and react to a drag. The 14 page links open, with 0 dead links, 0 CSP violations and 0 page errors. |
 
+Later on 2026-12-08, 4 new notebooks made 45. We ran the checks again on all 45 notebooks:
+
+| Check | Command or evidence | Result (2026-12-08, 45 notebooks) |
+|---|---|---|
+| 8 checks of each notebook | `check.py --drag --wasm interactive_math/`, one run of 1 h 46 min | 45 of 45 notebooks pass all 8 checks. |
+| Tests in the notebooks | check `tests` | 658 tests pass: 6 to 25 for each notebook. |
+| Text of the notebooks | check `prose` | 0 sentences over 20 words in each of the 45 notebooks. The linter also flags 5 passive forms and 4 filler words in 7 older notebooks. The check fails only on long sentences. |
+| Draggable numbers | check `drag` | 399 of 399 numbers change an output outside their formula. No formula overflows its box. 0 console errors. The server logs show 0 tracebacks and 0 RuntimeWarnings. The 45 screenshots are 4,500 to 6,945 px tall. |
+| Pages | check `wasm` | 45 pages of 79 to 258 KiB, 8.3 MiB in total. Each page loaded in 21 to 26 s. 399 of 399 numbers change an output on the pages. |
+| Pages are current | A new `marimo export html-wasm` of each notebook, compared byte for byte with `_site/` | 45 of 45 are identical. |
+| Link rules | `pytest interactive_math/tests` | 58 tests pass. Each of the 45 copies holds no repository link and is valid Python. |
+| Recall deck | `recall/build_deck.py` | 268 cards from 45 notebooks: 5 or 6 for each notebook. |
+| Recall app | `pytest interactive_math/recall/recall.py` | 4 tests pass. |
+| Web site build | `deploy/build_site.py` | 45 pages and 45 Python sources, 10.9 MiB without the gzip copies. Two builds took 46 and 48 s and gave the same files. The leak scan of `tools/public_export.py` finds nothing in 95 files. |
+| Web site in headless Chrome | `deploy/tests/test_browser.py` with `IM_PAGES=all`, local nginx with the real rules | 5 of 5 tests pass in 17 min 24 s. 45 of 45 pages load Python in 17.0 to 22.7 s, and a drag changes an output. 26 relative links on 15 pages, 0 dead. 0 policy violations, 0 page errors. |
+| HTTP rules | `deploy/tests/check_http.sh` on the local nginx | 57 of 57 checks pass. |
+
+We did not deploy this build. The row "Live site" above gives the state of the web site.
+The table below gives the counts of the run with 45 notebooks.
+
 | Area | Notebooks | Tests | Draggable numbers | Cards |
 |---|---|---|---|---|
 | Foundations | 8 | 140 | 81 | 48 |
-| Robotics | 18 | 239 | 158 | 107 |
-| Reinforcement learning | 10 | 165 | 94 | 60 |
+| Robotics | 21 | 271 | 181 | 124 |
+| Reinforcement learning | 11 | 179 | 101 | 66 |
 | Robot learning | 5 | 68 | 36 | 30 |
-| Total | 41 | 612 | 369 | 245 |
+| Total | 45 | 658 | 399 | 268 |
 
 ## License and author
 

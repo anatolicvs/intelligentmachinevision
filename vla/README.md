@@ -14,6 +14,7 @@ connects it seamlessly with:
 - [`integrations/robodojo/`](../integrations/robodojo) — decoupled policy-server / simulator-client evaluation architecture.
 - [`integrations/openpi/`](../integrations/openpi/README.md) — the openpi model itself, opened up step by step: tokens, mask, denoising steps, cache, data path, LoRA probe.
 - [`lingbot_vla/`](lingbot_vla/README.md) — LingBot-VLA opened up. One call of the 4.2-billion-weight RoboTwin checkpoint in its steps. Experiments with steps, cameras, prompt and state. A small model with the same parts runs live in a marimo notebook.
+- [`nemotron_vla/`](nemotron_vla/README.md) — Nemotron-VLA end to end on one GPU: RADIO and Nemotron features, the upstream MetaWorld result repeated, then the SO-101 arm in MuJoCo with a PPO expert, demonstrations and a VLA server. Measured: why the VLA ignores left and right, and the fix (40/40).
 - `third_party/_digests/gr00t-2.md` — GR00T 2 (NVIDIA, 2026-11). Its weights are not public.
   Three of its algorithms run as tested code in [`vla_lab/gr00t2_methods.py`](vla_lab/gr00t2_methods.py).
   They are Bradley-Terry Elo for A/B policy comparison, GRPO advantages with memory, and visual-steering marks.

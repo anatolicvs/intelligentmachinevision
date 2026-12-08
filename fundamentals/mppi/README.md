@@ -384,6 +384,8 @@ The lesson uses the temperature 10: about 20 of 1000 rollouts carry the update.
 | The temperature has the unit of the cost | A new cost weight or a new penalty changes the right temperature. |
 | Large penalties | A penalty of 10 000 for each meter makes all costs large. Then one try gets all the weight. Section 12 shows a run that fails this way. |
 
+Drag the numbers in [`interactive_math/robotics/19_mppi.py`](../../interactive_math/robotics/19_mppi.py): the temperature, the number of tries and the noise, with the LQR answer of Stage 3 and the obstacle of Stage 6.
+
 ## 8. Stage 3: a test with an exact answer
 
 How do you know that the code is right? Use a problem that has an exact answer.

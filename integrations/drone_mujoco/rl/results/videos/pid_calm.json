@@ -1,0 +1,16 @@
+{
+ "policy": "pid",
+ "scenario": "fixed_track_calm",
+ "success": true,
+ "gates": 3,
+ "crash": "",
+ "time_s": 4.9,
+ "mean_wind_ms": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "w20_ms": 0.0,
+ "frames": 149,
+ "fps": 25
+}

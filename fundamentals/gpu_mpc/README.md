@@ -605,6 +605,8 @@ Experiment E3, car problem, stair preconditioner:
 | Iteration count is not time | The stair product is more work. On a GPU both products run in parallel, so the count decides. |
 | Limit of 4 | No preconditioner of this family gets below a quarter of the Jacobi spread. |
 
+Drag the numbers in [`interactive_math/robotics/20_pcg_mpc.py`](../../interactive_math/robotics/20_pcg_mpc.py): the horizon, the time step and the tolerance, with the spread κ and the iterations of the three preconditioners.
+
 ## 10. Stage 5: the way back and the line search
 
 The multipliers are not the plan. One small formula for each knot gives the step.

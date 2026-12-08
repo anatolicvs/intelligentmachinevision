@@ -9,6 +9,8 @@ logs/
 /logs/*
 !/logs/.gitkeep
 log/
+# outputs/: run output that tools write into the repository root (one folder for each date).
+/outputs/
 sim/reports/
 .pytest_cache/
 

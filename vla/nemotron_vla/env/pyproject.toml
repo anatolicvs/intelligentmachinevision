@@ -1,0 +1,38 @@
+# Environment of the Nemotron-VLA lesson (ours). The lock file uv.lock next to this file fixes every package.
+# vla/nemotron_vla/install_env.sh installs it with `uv sync --frozen` into $IMV_DATA/nemotron_vla/venv.
+# torch 2.10.0 with CUDA 12.8 wheels is the version of the upstream Colab run (third_party/nemotron-vla).
+# transformers 5.27.0 has NemotronH natively: no remote code and no mamba-ssm build.
+[project]
+name = "nemotron-vla-lesson-env"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "torch==2.10.0",
+  "torchvision==0.25.0",
+  "transformers==5.27.0",
+  "accelerate",
+  "huggingface_hub",
+  "safetensors",
+  "timm==1.0.31",
+  "einops==0.8.2",
+  "metaworld==3.1.2",
+  "gymnasium",
+  "imageio",
+  "imageio-ffmpeg",
+  "pillow",
+  "numpy",
+  "matplotlib",
+  "pytest",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
