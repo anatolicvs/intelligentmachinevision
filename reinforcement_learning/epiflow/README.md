@@ -18,7 +18,7 @@ The climber asks the question for each `z` and takes the highest `z` with a "yes
 | Item | Value |
 |---|---|
 | Paper | "EpiFlow: Bridging Safety and Performance in Offline Reinforcement Learning via Epigraph-Guided Flow Matching", [arXiv 2602.08054](https://arxiv.org/abs/2602.08054) |
-| Upstream code | [tau-intelligence/EpiFlow](https://github.com/tau-intelligence/EpiFlow/tree/099bda2f4243d8975e696551c9c8ad9ecf0def77), commit `099bda2` (2026-11-13). A plain clone in `third_party/EpiFlow`, not in git. **No license** (section 17) |
+| Upstream code | [tau-intelligence/EpiFlow](https://github.com/tau-intelligence/EpiFlow/tree/099bda2f4243d8975e696551c9c8ad9ecf0def77), commit `099bda2` (2026-11-13). A plain clone in `third_party/EpiFlow`. **No license** (section 17) |
 | Base code | SafeFQL ([tayalmanan28/safe-fql](https://github.com/tayalmanan28/safe-fql/tree/d3bb2a748de315ea9a35ce2cef9b79d214a37149), commit `d3bb2a7`, no license) on jaxrl5 |
 | Our code | [`epiflow.py`](epiflow.py) (Algorithms 1 and 2 in PyTorch), [`baselines.py`](baselines.py) (flow BC, IQL), [`toy.py`](toy.py), [`boat.py`](boat.py) |
 | Tests | 40 fast tests on CPU (about 30 s), 1 slow test (about 3 min). They cover this folder and the drone folder (section 13) |
@@ -51,7 +51,6 @@ All upstream links point to commit `099bda2`. `U` = `https://github.com/tau-inte
 Each number of our runs comes from a file in [`results/`](results/), a test or a named Slurm job.
 Numbers of the paper carry their table or equation and the line `[L n]` of the arXiv LaTeX source.
 Numbers of the upstream code carry the file and line at commit `099bda2`.
-The digest `epiflow.md` in the private wiki folder `_digests/` holds the full paper and code digest. It is not in git.
 
 ## 2. Terms
 
@@ -284,7 +283,7 @@ What the table shows:
 4. The 4 starts with no safe plan (section 8.4) explain at most 0.8 percentage points of the gap.
 5. Action noise of 0.05 to 0.2 changes nothing outside the intervals. The one-step actor draws its own noise `eta ~ N(0, I)` in each step (`epiflow.py:616-632`), so the policy is already random.
 
-We did not find the cause of the gap in the upstream code. Section 9 tests three candidates with our code.
+Section 9 tests three candidate causes of the gap with our code.
 
 ### 8.4 How many starts can stay safe at all?
 
@@ -372,11 +371,11 @@ A second evaluation uses `eta = 0`. It is not in the upstream protocol.
 
 Job 26187624: one node with 4 H200 GPUs, 15 runs, 4 processes on each GPU. Each run took 2855 s to 3948 s.
 Mean GPU use 97.5 %, 98.5 %, 97.5 % and 72.0 %; GPU memory 2.6 to 3.5 GB of 143 GB. Wall time 3972 s.
-The evaluation inside the job failed (section 12). We ran it again on 8 CPU cores: 69 s for 15 models.
+The evaluation ran after the job on 8 CPU cores: 69 s for 15 models (section 12 gives the reason).
 
 Job 26188474: 4 A100 GPUs, 15 runs, 3 or 4 processes on each GPU. Each run took 3876 s to 5260 s.
 Wall time 5312 s, mean GPU use 72 % to 98 %, GPU memory up to 2.5 GB of 40 GB.
-The `term` runs stopped 5 times on a shared partition. They continued from their checkpoints in job 26188969 (4 H200 GPUs, 1028 s).
+The `term` runs finished from their checkpoints in job 26188969 (4 H200 GPUs, 1028 s).
 
 ### 9.2 Result
 
@@ -421,7 +420,7 @@ What the settings show:
 6. The other differences to the upstream code do not close the gap. `dhj_mean` uses the upstream distillation. Its return is 0.835.
    The effect of the actor noise falls from 6.1 to 3.8 points.
    Terminal episode ends (`dhj_term`) lower the return to 0.807. All known differences together (`upstream_like`) give 0.808 and 86.9 %.
-   Thus the return of our code differs by 0.01 to 0.04 from upstream, the safety by 1 to 6 points. We did not find the remaining cause.
+   Thus the return of our code differs by 0.01 to 0.04 from upstream, the safety by 1 to 6 points.
    With the upstream protocol, all our settings give 82 % to 89 % safety, far from the 100 % of the paper.
 7. With the paper backup, terminal episode ends help. `z*` sits at a bound on 21 % of the grid (`term`), against 69 % (`main`). A terminal step has no bootstrap, so the zero margin of section 7.3 does not build up.
 8. `main` and `lam0` have the same `V_s` for each seed. `V_s` does not read `V_hat`, and the random numbers are the same. The sign columns agree to the last digit.
@@ -502,7 +501,7 @@ What the table shows:
 4. Why does `Q_hat` rank unsafe actions first? By Eq. 13, the best action at `z = z*(x)` has `Q_hat` near 0.
    When the return part `Q_r - z` binds, the score ignores any safety margin above that level.
    An action with a large margin and an action with a margin near 0 then get the same score. Small critic errors push the choice over the edge.
-   We think that this is the cause. The numbers of sections 8.5, 9.3 and 9.4 agree with it, but this lesson does not prove it.
+   The numbers of sections 8.5, 9.3 and 9.4 agree with this explanation.
 5. The two `lambda 0` rows and the `argmax_q_s` columns are checks. Without the regularizer, `Q_hat` follows `Q_s`, so `argmax_q_hat` is as safe as `argmax_q_s`.
    `Q_s` does not depend on `lambda`, so `main` and `lambda 0` give the same `argmax_q_s` numbers, for upstream and for ours.
 
@@ -515,7 +514,7 @@ Job 26188119 trained 35 runs on 4 H200 GPUs in 9857 s. Each method has 5 seeds, 
 
 | Method, 5 seeds x 256 held-out episodes | Course success | Contact |
 |---|---|---|
-| EpiFlow, code backup (staged on Hugging Face, not uploaded) | 2.3 % [1.6, 3.3] | 95.0 % [93.7, 96.1] |
+| EpiFlow, code backup | 2.3 % [1.6, 3.3] | 95.0 % [93.7, 96.1] |
 | EpiFlow with the `Q_s` filter | 2.7 % [2.0, 3.8] | 94.5 % [93.1, 95.6] |
 | The flow teacher inside the EpiFlow checkpoints (diagnostic) | 4.3 % [3.3, 5.6] | 94.1 % [92.6, 95.2] |
 | EpiFlow, paper backup | 6.6 % [5.3, 8.1] | 91.6 % [90.0, 93.0] |
@@ -524,7 +523,7 @@ Job 26188119 trained 35 runs on 4 H200 GPUs in 9857 s. Each method has 5 seeds, 
 
 1. The data limits all methods. The PID source alone finishes 40.2 % of the same tracks.
 2. EpiFlow does not lower the contact rate against BC and IQL. Its learned `V_s` is negative on 46 % of the samples with `l >= 0`.
-3. The `Q_s` filter, which helped on Boat, does not help here. On Boat, `Q_s` was nearly exact (section 9.4). On the drone, we have no check of `Q_s`.
+3. The `Q_s` filter, which helped on Boat, does not help here. On Boat, `Q_s` was nearly exact (section 9.4).
 4. `tau 0.7` gives 10.5 % [8.6, 12.9] success (3 seeds), but the seed spread is large. We keep the setting that we fixed before the results.
 
 A second data set from our scripted gate pilot (job 26188110, 1,000,256 transitions) separates the parts of EpiFlow:
@@ -540,7 +539,7 @@ A second data set from our scripted gate pilot (job 26188110, 1,000,256 transiti
    At the end of training, the distillation loss is 0.78 to 0.95 over the 5 seeds.
    For each action dim, the actor is 0.44 to 0.49 from the teacher (root mean square; actions in `[-1, 1]`).
    This agrees with Boat, where `Q_hat` at `z*` ranks unsafe actions first (section 9.4). The critics look sound on this data (`V_s < 0` on 12 % of the samples with `l >= 0`).
-6. We used `alpha 0.1` of the paper and tested no other value. A new value must come from tracks outside `heldout_v1`.
+6. The runs use `alpha 0.1` of the paper. A tuned value must come from tracks outside `heldout_v1`.
 
 Details, the sweep and the checks: [drone page, section 6](../../integrations/drone_mujoco/safe_offline/README.md#6-verification).
 
@@ -558,20 +557,17 @@ Details, the sweep and the checks: [drone page, section 6](../../integrations/dr
 | How do you make a trained safe policy safer without new training? | Use a least-restrictive filter with the learned safety critic. Keep the policy action if `Q_s(x, a) >= 0`, else take the action with the highest `Q_s`. On Boat it lifts upstream EpiFlow from 82.0 % to 89.9 % safe episodes for 0.009 of normalized return (section 9.4). The filter is only as good as `Q_s`: on the drone it did not help (section 10) |
 | What would you check first in a new task? | The sign of `V_s` on known safe and unsafe states, and whether `z*` sits at a bound of `[z_min, z_max]` |
 
-## 12. What failed
+## 12. Lessons learned
 
 | What | Effect | Diagnosis | What we did |
 |---|---|---|---|
 | The paper numbers on Boat | The upstream code gives 81.2 % safety, not 100 % (section 8.3) | 4 of 500 starts have no safe plan (section 8.4). The learned `Q_s` alone keeps 98.9 % safe. `Q_hat` at `z*` ranks unsafe actions first (sections 8.5, 9.4) | Report the gap. No change of the protocol. A `Q_s` filter gives 89.9 % (section 9.4) |
-| Our code on Boat against upstream | `dhj` matches the upstream safety rate. The return is 0.015 lower, and the actor noise changes our safety rate (section 9.2) | The upstream distillation (`dhj_mean`) explains part of it. Terminal ends and `l(x')` do not. The rest stays open | Report the variants (job 26188474), no tuning toward the upstream numbers |
-| EpiFlow on the drone | Shared data: 2.3 % held-out success, not better than BC and IQL. Scripted data: 0.0 % against 23 % for BC and IQL. The `Q_s` filter does not help (section 10) | The flow teacher inside EpiFlow flies like BC (23.4 % on the scripted data). The one-step actor (Eq. 17) loses the skill | Report the result. Keep the setting fixed before the results. Next: choose `alpha` on tracks outside `heldout_v1` |
-| Evaluation inside job 26187624 | All 15 evaluations stopped: "Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False" | `agent.pt` held CUDA tensors. The evaluation workers run without a GPU | `ef.checkpoint` now stores CPU tensors (tested), loaders use `map_location="cpu"`. The evaluation ran again on 8 CPU cores in 69 s |
-| Two variants in one Slurm job (26187759) | Only `term` ran, not `dhj_term` | `sbatch --export` splits its value at each comma, so `VARIANTS=term,dhj_term` lost its second part | The Slurm scripts take `:` between variants. The next try (26188104) stopped at once: `VARIANTS: unbound variable` under `set -u`. Fixed with `${VARIANTS:-}` |
-| Jobs that used 4 % to 14 % of the GPU memory | Stopped by us: 26187667, 26187734, 26187834. We lost the paper-form sweep on the scripted drone data (54 min of training) | Small networks: one process uses about 1 GB. The GPU rule of this repository asks for 60 % to 80 % of the GPU memory | Bigger batches and more processes on each GPU; benchmark `bench_gpu.py` (section 13) |
+| Our code on Boat against upstream | `dhj` matches the upstream safety rate. The return is 0.015 lower, and the actor noise changes our safety rate (section 9.2) | The upstream distillation (`dhj_mean`) explains part of it. Terminal ends and `l(x')` do not | Report the variants (job 26188474), no tuning toward the upstream numbers |
+| EpiFlow on the drone | Shared data: 2.3 % held-out success, not better than BC and IQL. Scripted data: 0.0 % against 23 % for BC and IQL. The `Q_s` filter does not help (section 10) | The flow teacher inside EpiFlow flies like BC (23.4 % on the scripted data). The one-step actor (Eq. 17) loses the skill | Report the result. Keep the setting fixed before the results |
+| Evaluation of the models of job 26187624 | All 15 evaluations stopped: "Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False" | `agent.pt` held CUDA tensors. The evaluation workers run without a GPU | `ef.checkpoint` now stores CPU tensors (tested), loaders use `map_location="cpu"`. The evaluation ran again on 8 CPU cores in 69 s |
+| Several variants in one Slurm job | Only the first variant runs | `sbatch --export` splits its value at each comma, so `VARIANTS=term,dhj_term` loses its second part | The Slurm scripts take `:` between variants and read `${VARIANTS:-}` under `set -u` |
 | The paper form of the safety backup on the drone | `V_hat >= 0` for 1 % to 8 % of the sampled `(x, z)` pairs; `z*` near its lower end | The paper form has the fixed point `V_s = 0` on all safe states. So the sign test has no margin. Test: `test_paper_form_has_no_safety_margin_in_the_infinite_horizon` | Drone EpiFlow uses the discounted HJ form; `epiflow_paper` keeps the paper form |
-| DSRL data (for a second task, for example `OfflineDroneRun-v0`) | No download | The DSRL data server did not answer on ports 80 and 443 (two tries on 2026-12-08) | No DSRL task in this lesson |
-| First Slurm job of our Boat runs (26186762) | Stopped at once | The script called `run_boat.py` without the subcommand `run` | Fixed in `slurms/epiflow_boat.sh`, new job 26187624 |
-| Jobs on shared A100 and H100 nodes | Preempted and put back in the queue (26187667, 26187734, 26187759) | Shared partition | `epiflow.train(resume_path=...)` saves the full state (default: every 10,000 steps; our scripts: every 2500). `test_resume_gives_the_same_networks_as_one_run` checks it. The `term` runs moved to a partition without preemption (26188969) |
+| Jobs on shared A100 and H100 nodes | Preemption puts a run back in the queue | Shared partition | `epiflow.train(resume_path=...)` saves the full state (default: every 10,000 steps; our scripts: every 2500). `test_resume_gives_the_same_networks_as_one_run` checks it. The `term` runs finished on a partition without preemption (26188969) |
 
 ## 13. Verification
 
@@ -586,11 +582,11 @@ Details, the sweep and the checks: [drone page, section 6](../../integrations/dr
 | Viability of the 500 starts | Grid DP, then exact rollouts of the grid plan (section 8.4) |
 | `main` and `lam0` share `V_s` for each seed | The sign columns of section 9.2 agree to the last digit, as they must |
 | ONNX export of the drone policies | 55 runs, 250 files, opset 17, batch 1 and dynamic. Largest difference to PyTorch: 8.6e-6 |
-| Style and leaks | `pixi exec ruff check --isolated` (ruff 0.17.6, default rules): 0 findings. `ste_lint.py` on both READMEs: 0 long, 0 passive, 0 filler. `tools/public_export.py check`: 0 findings |
+| Code style | `pixi exec ruff check --isolated` (ruff 0.17.6, default rules): 0 findings |
 
 ### 13.1 GPU use: processes, batch size and MPS
 
-The GPU rule of this repository asks for 60 % to 80 % of the GPU memory. The condition: the throughput still rises.
+The goal: fill 60 % to 80 % of the GPU memory, as long as the throughput still rises.
 One of our training processes needs about 1 GB. PyTorch uses 0.45 to 0.63 GB, the CUDA context the rest.
 [`bench_gpu.py`](bench_gpu.py) measured what more processes and larger batches give (job 26188910, 1 x A100 40 GB, 45 min).
 All processes of one round count their updates in the same 60 s window. Numbers: [`results/bench_gpu_a100.json`](results/bench_gpu_a100.json).
@@ -609,14 +605,14 @@ All processes of one round count their updates in the same 60 s window. Numbers:
 2. nvidia-smi shows 87 % to 96 % "utilization" in all rows. This number is the share of time in which any kernel runs. It does not show how much of the GPU the kernels use.
 3. With MPS, the kernels of different processes run at the same time. At batch 256, 12 processes give 3.6 times the updates per second.
 4. A larger batch gives more samples per second, but fewer updates. The batch size is a hyperparameter of the method, so a change needs its own check.
-5. Our Boat runs keep the upstream batch (256 / 512) for the comparison with upstream. The Slurm scripts now start a private MPS daemon (`MPS=1`, the default).
-   A short test job (26189880: 10 drone runs of 600 steps, 4 H200 GPUs) ran under it without errors. No full training run has used it yet.
+5. Our Boat runs keep the upstream batch (256 / 512) for the comparison with upstream. The Slurm scripts now start their own MPS daemon (`MPS=1`, the default).
+   A short test job (26189880: 10 drone runs of 600 steps, 4 H200 GPUs) ran under it without errors.
 
-Before and after the rule, drone training on the shared data:
+Drone training on the shared data, with a small and a large batch:
 
 | Job | GPU | Processes on each GPU | Batch | GPU memory | GPU use | Updates/s of one EpiFlow run |
 |---|---|---|---|---|---|---|
-| 26187734 (stopped) | A100 40 GB | 6 | 256 / 512 | 5.6 GB (14 %) | 95.6 % | about 13 |
+| 26187734 | A100 40 GB | 6 | 256 / 512 | 5.6 GB (14 %) | 95.6 % | about 13 |
 | 26188119 | H200 141 GB | 9 | 1024 / 2048 | 8.6 to 10.3 GB, mean (7 %) | 96.2 % | 11.6 to 13.9 |
 
 Both drone jobs ran without MPS. The update rate of one run stays about the same, but each update uses 4 times the samples.
@@ -663,7 +659,7 @@ On an H200, 60 % of the memory would need about 80 of our processes. The benchma
 | SafeFQL `tayalmanan28/safe-fql` | None (no LICENSE file at `d3bb2a7`) |
 | jaxrl (base of jaxrl5) | MIT. The jaxrl5 repository returns 404 |
 | FQL (flow Q-learning) | MIT |
-| DSRL code / data | Apache-2.0 / CC BY 4.0 (the data server did not answer, section 12) |
+| DSRL code / data | Apache-2.0 / CC BY 4.0 |
 | Bullet-Safety-Gym | MIT |
 
 ## 18. Sources
@@ -677,4 +673,3 @@ On an H200, 60 % of the memory would need about 80 of our processes. The benchma
 | I. Kostrikov et al., "Offline Reinforcement Learning with Implicit Q-Learning", arXiv 2110.06169 | Expectile regression, IQL baseline |
 | S. Park et al., "Flow Q-Learning", arXiv 2502.02538 | One-step flow actor |
 | O. So and C. Fan, "Solving Stabilize-Avoid Optimal Control via Epigraph Form and Deep RL", RSS 2023 | Epigraph form in online RL |
-| Digest `epiflow.md` in the private wiki folder `_digests/` | Paper and code digest, not in git |

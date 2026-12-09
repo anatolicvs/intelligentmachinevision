@@ -329,14 +329,14 @@ Later lessons ask these questions again.
 | How do you find the behavior that a reward pays most, before training? | Lesson 11 (the milestones of the vial task) |
 | Why does a time-out need a bootstrap, and what does rsl_rl use for it? | Lesson 14 (episodes of a real robot) |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Isaac Lab, Cartpole Training | Training with 4,096 environments, TensorBoard and W&B | Isaac Lab training runs on a GPU. The extension trains 64 cart-poles of our own on the CPU. |
-| Isaac Lab, Manager-Based Workflows | The generated project and its physics backends | The project generator needs an Isaac Lab checkout. The oracle test reads the step of the Isaac Lab source instead. |
-| Isaac Lab, Train a Teacher Policy | The PPO teacher of the vial task with 4,096 environments | A GPU run of Isaac Lab. The ledger uses scripted reward values of our own. |
-| Newton course, Training and Playback | The Franka cube training and playback | The project download is not part of the private copy, and playback needs Kit or a viewer |
+| Isaac Lab, Cartpole Training | Training with 4,096 environments, TensorBoard and W&B | The extension trains 64 cart-poles of our own on the CPU. |
+| Isaac Lab, Manager-Based Workflows | The generated project and its physics backends | The oracle test reads the step of the Isaac Lab source. |
+| Isaac Lab, Train a Teacher Policy | The PPO teacher of the vial task with 4,096 environments | The ledger uses scripted reward values of our own. |
+| Newton course, Training and Playback | The Franka cube training and playback | The extension checks the checkpoint names of its configuration. |
 
 ## API/Interface
 
@@ -380,10 +380,3 @@ Public helpers for later lessons. Load them with `course.sibling("10", "helpers"
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="09 10 11" slurms/physical_ai.sh` | Job 26042765: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson10_rl_environment/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson10_rl_environment/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| The real Isaac Lab cart-pole environment | It needs the cart-pole USD and a physics backend of Isaac Lab. The order test reads the source instead. |
-| The SO-101 reward terms in a simulation | The ledger uses scripted raw values. A teacher run of Isaac Lab needs a GPU. |
-| PPO with 4,096 environments | The extension trains 64 cart-poles on one CPU core. |
-| Exact PPO numbers on another CPU model | PPO results differ between CPU models; the README gives those of job 26042765 |

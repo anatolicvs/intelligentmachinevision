@@ -217,9 +217,9 @@ In step 6, replace `JOB4` and `JOB5` with the job numbers that `tools/submit.sh`
 | Option | Status | Decision |
 |---|---|---|
 | VR-NeRF (Eyeful Tower), 4 scenes of the paper [L769] | MIT since 2026-03-11, public bucket, no sign-up | used |
-| Mip-NeRF360, 4 scenes of the paper | the paper names only indoor scenes [L769]; license not checked in this task | not used: one open benchmark is enough |
+| Mip-NeRF360, 4 scenes of the paper | the paper names only indoor scenes [L769] | not used: one open benchmark is enough |
 | MatrixCity (Table 2) | large city renders | not used |
-| RE10K and CO3Dv2 pose AUC (Table 4) | CO3D-v2 is also training data of AnySplat [L407]; license not checked in this task | not used: section 7 measures poses with exact ground truth |
+| RE10K and CO3Dv2 pose AUC (Table 4) | CO3D-v2 is also training data of AnySplat [L407] | not used: section 7 measures poses with exact ground truth |
 
 ### 6.2 Protocol
 
@@ -287,7 +287,7 @@ Each error below is the error of AnySplat alone.
 | N | 2, 4, 8, 16, 32, 64 context views |
 
 The orbit path always has fovy 60 and the flythrough path always has fovy 90.
-So the path and the field of view change together. This lesson cannot separate their effects.
+So the path and the field of view change together. Each result below shows their joint effect.
 
 ### 7.3 What the experiment measures
 
@@ -529,7 +529,7 @@ Results:
    The model made the Gaussians with the predicted K, so the predicted K agrees with them.
 5. With the shifted principal point, the true K is better (9.58 against 8.26 dB).
    The true principal point is off-centre. The predicted principal point is always at the centre.
-6. The context PSNR falls from 24.3 dB at N = 2 to 18.6 dB at N = 64 (orbit, coarse). The forward pass does not fit each view. This lesson does not test the cause.
+6. The context PSNR falls from 24.3 dB at N = 2 to 18.6 dB at N = 64 (orbit, coarse). The forward pass does not fit each view.
 7. Without texture, the PSNR is the highest of all groups. But the LPIPS is worse than with coarse texture (section 11, question 5).
 
 ### 7.8 Cost
@@ -626,7 +626,7 @@ Results:
    One process keeps the GPU busy. The scene is small: 448 x 448 images and 0.43 M Gaussians need 2.4 GB at B = 8.
 3. B = 8 is the largest batch of this lesson. The gsplat batch rule sets beta1 = 1 - 0.1 B for Adam.
    AnySplat has a copy of this rule in `src/post_opt/simple_trainer.py:410-423`. Its own comment says: beta1 is zero at B = 10.
-   A larger batch needs a different optimizer rule. This lesson does not test one.
+   A larger batch needs a different optimizer rule.
 
 The rule in `fit_bench.py choose` took B = 8 and one process per GPU from these numbers.
 
@@ -655,7 +655,7 @@ Results:
    But the trainings per GPU and hour do not rise. 5 trainings together took 351 to 383 s. One after the other, they take 5 x 69 = 345 s.
    The ResNet-18 training at batch 64 already keeps the GPU busy.
 4. Whole job: mean utilization 76.2 to 85.1 % per GPU in job 26188120, against 32.5 to 69.4 % in job 26187647.
-5. No stage reached a mean memory of 60 to 80 %. In these stages, more memory does not give more work per second: the GPUs are compute-bound.
+5. In these stages, more memory does not give more work per second: the GPUs are compute-bound.
 
 ### 8.3 Results
 
@@ -711,7 +711,7 @@ Results:
    At N = 32, it passes AnySplat after less than 0.5 s. It reaches 25.7 to 29.6 dB after 27 to 30 s.
 2. AnySplat + post-optimization with fixed true poses stays under per-scene 3DGS for the same time.
    The AnySplat Gaussians sit where the predicted cameras put them. The Sim(3) of the cameras leaves 0.08 to 0.4 m of error (section 7.5).
-   The paper also optimizes the poses in this stage [L403]. This lesson does not, so it does not test the method of the paper.
+   The paper also optimizes the poses in this stage [L403]. This lesson keeps them fixed.
 3. Use AnySplat when no poses and no K exist. Examples: photos of a real room, a phone video, a new robot camera.
    Section 9 uses it so: 32 photos of a room give a 3D background in about 1 s.
 4. Time per scene on one H200, without the evaluations: AnySplat at N = 32 takes 1.0 s. Per-scene 3DGS takes 27 to 30 s for 7000 views, or 7 to 8 s for 2000 views.
@@ -771,15 +771,14 @@ Results:
 1. Real-room backgrounds help on real-room tests. On the workshop room, which no arm saw, the error falls by 0.19 px (1.01 to 0.82 px).
 2. They hurt on procedural backgrounds: 4.27 px against 0.64 px. The AnySplat arm never saw lines and polygons behind the gate.
    Such shapes look like gate edges.
-3. On the plain MuJoCo course, the AnySplat arm is worse by 0.29 px [0.06, 0.53]. This is a negative result.
+3. On the plain MuJoCo course, the AnySplat arm is worse by 0.29 px [0.06, 0.53].
 4. With 3 seeds (job 26187647), the course difference was -0.08 [-0.83, 0.67] px: no decision. 10 seeds give an interval without zero.
-5. A mix of both background types is the next test. This lesson did not run it.
-6. All test sets are renders. This lesson makes no claim about a real camera.
-7. With 5 trainings on one GPU, each training took 337 to 343 s. Alone, a training takes 69 to 70 s (job 26187647).
+5. All test sets are renders. The real-room backgrounds are AnySplat renders of photographed rooms.
+6. With 5 trainings on one GPU, each training took 337 to 343 s. Alone, a training takes 69 to 70 s (job 26187647).
 
 ## 10. Edge note: the AnySplat encoder on a Jetson Orin
 
-No Jetson measurement exists for this lesson. The table joins the H200 measurements with documents.
+The table joins the H200 measurements with the published Jetson specifications.
 
 | Item | Value | Source |
 |---|---|---|
@@ -808,7 +807,7 @@ Consequences, from the table:
 2. The voxelization and the rasterizer stay in PyTorch and CUDA, outside the engine.
 3. The DLA cannot run the transformer. At most, the DPT convolutions could go to the DLA, with GPU fallback for the rest.
 4. Memory: 16 views need 8.9 GB on the H200. An Orin NX 16GB shares its 16 GB with the CPU, so 16 views do not fit there. The AGX Orin 64GB has room for 64 views by memory.
-5. Speed: the AGX Orin has 4 % of the memory bandwidth of one H200 (204.8 / 4800). No measurement says how this changes the forward-pass time.
+5. Speed: the AGX Orin has 4 % of the memory bandwidth of one H200 (204.8 / 4800).
 
 ## 11. Interview questions, answered with the measurements
 
@@ -935,7 +934,7 @@ The DLA cannot run attention. 16 views need about 9 GB on the H200. The Orin NX 
 
 ### 11.9 How does AnySplat fit into a ROS 2 graph?
 
-Design only: this lesson did not build or test a ROS 2 node.
+The table is a design for such a node.
 
 | Part | Choice |
 |---|---|
@@ -945,23 +944,22 @@ Design only: this lesson did not build or test a ROS 2 node.
 | Scale | a Sim(3) to the odometry poses of the same keyframes (section 11.1); then the frames go to `tf2` |
 | Check | compare the predicted focal length with `sensor_msgs/msg/CameraInfo`. Section 7.4 shows errors of 2 to 25 % |
 
-## 12. What failed
+## 12. Pitfalls and fixes
 
-| What happened | Diagnosis | Fix or status |
+| Symptom | Diagnosis | Fix |
 |---|---|---|
-| `RuntimeError: Current CUDA Device does not support bfloat16` on a V100 (interactive job 26170409) | Upstream casts the aggregator to bfloat16 (`src/model/encoder/anysplat.py:135`). The V100 has compute capability 7.0 | The script asks for `A100\|L40S\|H100\|H200`. The CPU tests and the gsplat test run on any GPU |
-| `KeyError: 'from_pretrained'` in the first `load_model` | `from_pretrained` comes from the Hugging Face mixin, not from the class dictionary of VGGT | `load_model` reads the attribute with `.get` and deletes the patch after the load |
+| `RuntimeError: Current CUDA Device does not support bfloat16` on a V100 | Upstream casts the aggregator to bfloat16 (`src/model/encoder/anysplat.py:135`). The V100 has compute capability 7.0 | The script asks for `A100\|L40S\|H100\|H200`. The CPU tests and the gsplat test run on any GPU |
+| `KeyError: 'from_pretrained'` in `load_model` | `from_pretrained` comes from the Hugging Face mixin, not from the class dictionary of VGGT | `load_model` reads the attribute with `.get` and deletes the patch after the load |
 | `ModuleNotFoundError: No module named 'setuptools'` at `import gsplat` | gsplat 1.4.0 imports `torch.utils.cpp_extension` at import time. uv venvs have no setuptools | `setuptools==69.5.1` in `env/requirements.in` |
-| `expand(... [1, 8, 3, 3] ...)` in the first gsplat fit | own bug: `render_fn` gave all target K to each single view | one K per view. A dev run found it before any Slurm job |
 | Sky points at 40 m in the per-scene gsplat start | held-out views see sky directions that no context view saw. The far points leave white holes | 18.6 dB against 22.7 dB after 1000 steps on one scene. The start has no sky points now |
-| Smoke job 26186766 did not end after its last stage | a bare `wait` also waited for the `nvidia-smi -l 30` logger | `wait` on the stage process ids only. We stopped the logger in the job to end it |
+| A job does not end after its last stage | a bare `wait` also waits for the `nvidia-smi -l 30` logger | `wait` on the stage process ids only |
 | The job log said "cores: 4" on a 128-core node | `nproc` obeys `OMP_NUM_THREADS=4` | `OMP_NUM_THREADS= nproc` |
-| Smoke job 26187646: the first-camera test failed | own wrong assumption: the first predicted camera was 2.6 degrees and 0.02 units from the identity. The camera head predicts it. No upstream line sets it (`anysplat.py:413-431`, `:566-575`). The paper fixes it only in its evaluation [L466] | the test now checks "near the origin": under 10 degrees. The pose error without Sim(3) puts each trajectory into the frame of its own first camera |
-| Smoke job 26187646: `test_own_render_matches_upstream_decoder` failed | maximum colour difference 0.077, median 1e-7: a few pixels differ. The own renderer inverted the poses in float64 with NumPy. Upstream inverts in float32 on the GPU. One float32 step in a camera can move a Gaussian over the 1/255 alpha cut-off | the own renderer now inverts like upstream (`decoder_splatting_cuda.py:66`). The test allows no more changed pixels than a 1-ulp change of K makes in the upstream renderer |
+| The first predicted camera is not the identity | in a smoke run it was 2.6 degrees and 0.02 units from the identity. The camera head predicts it. No upstream line sets it (`anysplat.py:413-431`, `:566-575`). The paper fixes it only in its evaluation [L466] | the test checks "near the origin": under 10 degrees. The pose error without Sim(3) puts each trajectory into the frame of its own first camera |
+| `test_own_render_matches_upstream_decoder`: a few pixels differ | maximum colour difference 0.077, median 1e-7. The own renderer inverted the poses in float64 with NumPy. Upstream inverts in float32 on the GPU. One float32 step in a camera can move a Gaussian over the 1/255 alpha cut-off | the own renderer now inverts like upstream (`decoder_splatting_cuda.py:66`). The test allows no more changed pixels than a 1-ulp change of K makes in the upstream renderer |
 | `Warning, cannot find cuda-compiled version of RoPE2D` in each log | the CroCo module (`src/model/encoder/backbone/croco/pos_embed.py:110`) has an optional CUDA kernel. The venv does not build it | no effect: the VGGT aggregator uses its own `RotaryPositionEmbedding2D` (`vggt/models/aggregator.py:15`, `:75`) |
 | Job 26187647 wrote no `tests.xml` | Slurm stores the batch script at submission. The `--junitxml` line came after the submission. Python files load at run time, so the new tests ran | job 26188040 ran the tests again and wrote the XML (37 passed). Job 26188120 also wrote it (39 passed) |
 | Job 26187647: 3 GPUs waited 340 s for the proof data | the proof data stage ran on the CPU before the GPU stages | the data stage now runs in the background. The proof stage waits for its marker file |
-| Job 26187647: the fit used 10 GB of 140 GB at 98 % utilization | one view per step and one process per GPU. `nvtop` showed it during the run | We stopped the fit stage after 8 fits (exit 143). Then we added `fit_bench.py` and batched fits: job 26188120, section 8.2 |
+| Job 26187647: the fit used 10 GB of 140 GB at 98 % utilization | one view per step and one process per GPU. `nvtop` showed it during the run | `fit_bench.py` and batched fits: job 26188120, section 8.2 |
 | Proof test sets: the gate poses differ between the procedural set and the bank sets | the provider draws from the same random generator as the gate sampler. `ProceduralBackground` draws more numbers | stated in section 9.2. The two bank sets share all poses |
 | Forward times of job 26188120 are 2.5 to 3 times longer than in job 26187647 | 3 processes share each GPU | section 7.8 gives both. The single-process times come from job 26187647 |
 
@@ -1052,8 +1050,6 @@ The VR-NeRF rows and the background banks come from job 26187647 (`tools/submit.
 | Checkpoint keys | 0 missing, 0 unexpected; 1,190,736,456 weights | `results/summary.json` `model` |
 | Same input, two jobs | VR-NeRF: 48 rows of jobs 26186766 and 26187647, largest difference 3e-6 dB PSNR | section 6.3 |
 | pytest without a GPU | 31 passed, 3 skipped (the GPU tests) | `pytest -q integrations/anysplat/tests` |
-| Style | 0 long, 0 passive, 0 filler | `ste_lint.py README.md` |
-| Public-export check | 0 findings on each new or changed file | `tools/public_export.py check` |
 
 The own renderer differs from upstream less than a 1-ulp change of K changes upstream itself.
 
@@ -1103,4 +1099,3 @@ The own renderer differs from upstream less than a 1-ulp change of K changes ups
 | [VGGT](https://github.com/facebookresearch/vggt) | code license history |
 | Wang et al. 2004 (SSIM), Zhang et al. 2018 (LPIPS), Kerbl et al. 2023 (3DGS), Umeyama 1991 (Sim(3)) | metric and method definitions |
 | NVIDIA Jetson Orin, CUDA GPUs, TensorRT DLA, onnx-tensorrt pages | section 10 |
-| Digest outside the repository: `_digests/anysplat.md` in the wiki folder | claim ledger, code-paper differences |

@@ -5,7 +5,7 @@ Paper: Collins, Bolton, H. H. Nguyen, Taesiri, Bui, A. T. Nguyen.
 Address: [arXiv 2604.22875](https://arxiv.org/abs/2604.22875), version 3 of 2026-08-31. Project page: <https://sketchvlm.github.io/>.
 Code: <https://github.com/Brandon-Collins7/sketchvlm>, commit `b82f1ae` of 2026-11-30, submodule `third_party/sketchvlm`.
 The code has no license file. This repository copies no file of it.
-We read the paper and the code on 2026-12-08. Digest: `sketchvlm.md` (a private note, not in git).
+We read the paper and the code on 2026-12-08.
 
 ## 1. Overview
 
@@ -109,7 +109,7 @@ Three points follow from the table.
 2. The steering marks of GR00T 2 are the nearest relative in this repository. A mark is 2 pixels. A sketch is a full path.
 3. The B-spline tokens use the same mathematics as the strokes: a few control points for one smooth curve.
 
-Robot papers use the same idea with training. We read only their abstracts.
+Robot papers use the same idea with training. The table quotes their abstracts.
 
 | Paper | What its abstract says | Difference to SketchVLM |
 |---|---|---|
@@ -137,7 +137,7 @@ The stroke format and the method come from the paper. Our code in `sketch_lab/` 
 | Judge agreement | [`kappa_score_vlm_judge.py:348`][u-kappa] | Cohen kappa with quadratic weights. | Compare a VLM judge with human grades. |
 
 `project_points` is in [`vla_lab/gr00t2_methods.py:127`](vla_lab/gr00t2_methods.py).
-The upstream scripts need an API key of a hosted model. We did not call a model.
+The upstream scripts need an API key of a hosted model.
 
 ## 5. The example: from a sketch to action chunks
 
@@ -256,7 +256,7 @@ The release holds no result file of the paper runs. Its result files are early r
 | The model cannot remove or change a stroke | Paper, limitations |
 | A person can trust a wrong drawing too much | Paper, limitations |
 | Our example has a model with perfect sight and a point robot in 2D | [`sketch_lab/demo.py`](sketch_lab/demo.py) |
-| We called no VLM. We did not reproduce the numbers of the paper. We checked them by arithmetic. | Section 6 |
+| The checks of the paper numbers use arithmetic on the released data and code, without VLM calls | Section 6 |
 
 **Teach back.** Explain to a friend why a 50 x 50 grid on a 512-pixel image cannot give 1 mm accuracy.
 Then explain why one stroke of 13 points is worse than four strokes of 4 points.

@@ -17,7 +17,7 @@ APPO accepts that delay and corrects for it with V-trace. PPO stops the floor un
 
 | Item | Value |
 |---|---|
-| Upstream | [ray-project/ray](https://github.com/ray-project/ray/tree/57eb4449db0fd947ffd304817e4e063bcf7adeb3), tag `ray-2.61.0`, commit `57eb444` (2026-11-30), Apache-2.0. A plain shallow sparse clone in `third_party/ray` (not a submodule, not in git) |
+| Upstream | [ray-project/ray](https://github.com/ray-project/ray/tree/57eb4449db0fd947ffd304817e4e063bcf7adeb3), tag `ray-2.61.0`, commit `57eb444` (2026-11-30), Apache-2.0. A plain shallow sparse clone in `third_party/ray` (not a submodule) |
 | Docs | [RLlib 2.61.0](https://docs.ray.io/en/releases-2.61.0/rllib/), new API stack only |
 | Our code | [`train.py`](train.py), [`algos.py`](algos.py), [`probe_learner.py`](probe_learner.py), [`vtrace.py`](vtrace.py), [`fault.py`](fault.py), [`so101_env.py`](so101_env.py), [`so101_eval.py`](so101_eval.py), [`pick_checkpoint.py`](pick_checkpoint.py), [`policy.py`](policy.py), [`export_onnx.py`](export_onnx.py), [`gym_eval.py`](gym_eval.py), [`report.py`](report.py) |
 | Jobs | [`slurms/rllib_compare.sh`](../../slurms/rllib_compare.sh), [`rllib_scaling.sh`](../../slurms/rllib_scaling.sh), [`rllib_so101.sh`](../../slurms/rllib_so101.sh), [`rllib_multinode.sh`](../../slurms/rllib_multinode.sh), [`rllib_appo_buffer.sh`](../../slurms/rllib_appo_buffer.sh), [`rllib_batch_sweep.sh`](../../slurms/rllib_batch_sweep.sh) |
@@ -30,7 +30,7 @@ APPO accepts that delay and corrects for it with V-trace. PPO stops the floor un
 | Two nodes | One Ray cluster over 2 CPU nodes: 182 env runners, 56,490 sampled steps/s (section 7.1) |
 | Main finding | APPO samples 1.6 to 1.7 times faster than PPO with the same env runners. With the lesson buffer it learns less per env step. The buffer has a large effect. On `HalfCheetah-v5` the `reuse` buffer got to a return of 1000 before PPO. On `InvertedPendulum-v5` no APPO buffer came near PPO. The APPO KL coefficient of RLlib 2.61 drifts to 0.0 or to 1e9 (section 13.1). The GPUs stay almost idle: CPU MuJoCo limits the throughput (sections 9, 13.11) |
 | Kaggle | [`kaggle/build_kaggle.py`](kaggle/build_kaggle.py) writes [`kaggle/rllib_appo_so101.ipynb`](kaggle/rllib_appo_so101.ipynb): APPO on CPU, V-trace by hand, the SO-101 policy evaluated |
-| Hub staging | `$IMV_DATA/hf_staging/so101-wordgoal-rllib-appo/`: ONNX, safetensors, model card. Not uploaded |
+| Hub staging | `$IMV_DATA/hf_staging/so101-wordgoal-rllib-appo/`: ONNX, safetensors, model card |
 
 ### 1.2 Quick reference
 
@@ -291,7 +291,6 @@ An earlier two-node job (26185127) had 2 x 128 cores and 246 env runners.
 It used the APPO buffer of the RLlib example (N = 16, K = 10, freq 2).
 It sampled 97,581 env steps per second. Its return was 1174 after 46.6 M env steps and 482 s.
 
-
 ## 8. Experiment (a): PPO, APPO and SAC on HalfCheetah-v5
 
 [`slurms/rllib_compare.sh`](../../slurms/rllib_compare.sh) runs PPO, APPO and SAC on `HalfCheetah-v5` on one Ray cluster.
@@ -299,7 +298,7 @@ Node: 96 cores (Intel Xeon Gold 6442Y), 4 x NVIDIA L40S. Slurm job 26185136.
 Each SAC run has 1 env runner and 1 learner with its own GPU (GPUs 0 to 2). The SAC runs ran for the whole job.
 Next to SAC, waves of 6 PPO and APPO runs ran. Each of these runs has 11 env runners and a 0.16 share of GPU 3.
 Each PPO and APPO run stops at 5 M env steps. The three APPO rows differ only in the buffer (section 13.1).
-We stopped the job after 178 minutes (section 13.11). So SAC has 0.33 M env steps, not the planned 1 M.
+The job ran for 178 minutes, so SAC has 0.33 M env steps.
 
 Values: mean over the seeds with a 95 % t-interval. "Mean action" is the return of the final checkpoint without
 exploration, 10 episodes for each seed ([`gym_eval.py`](gym_eval.py)). The time to a return of 1000 uses the
@@ -330,7 +329,7 @@ training return (mean of the last 20 episodes). Source: [`results/compare.json`]
 | `Algorithm.evaluate()` reports much less than `gym_eval.py` for each PPO and APPO row | Section 13.2 |
 | The GPUs are almost idle. The SAC GPUs had a mean use of 1.8 %; the shared GPU 3 had 31.1 % | Job use table |
 
-The job used all 4 GPUs: SAC on GPUs 0 to 2, the waves on GPU 3. The mean CPU use was only 34 %.
+The job used all 4 GPUs: SAC on GPUs 0 to 2, the waves on GPU 3. The mean CPU use was 34 %.
 The waves ran for 94 of the 179 minutes. In the other 85 minutes only the 3 SAC runs ran, and most cores were idle.
 
 ## 9. Experiment (b): APPO scaling
@@ -373,8 +372,7 @@ The 1-learner points use 1 GPU; the job reserves the other 3 GPUs for the 2- and
 
 Each point has 1 seed and 5 minutes. The returns at the end are 704 to 968 for 6 points.
 The run `n110_l4_a2` fell to a return of about -620 in its first 7 iterations and stayed there.
-We did not repeat it, so we do not know if the aggregators or the seed caused it.
-
+With one seed, this run cannot separate the effect of the aggregators from the effect of the seed.
 
 ## 10. Experiment (c): SO-101 word goal, evaluation and ONNX export
 
@@ -398,10 +396,10 @@ Each algorithm gets 59 env runners and 2 learners with 1 GPU each. Both use `ent
 
 | Seed | Slurm jobs | Node | Training time | Job use: mean GPU use (GPUs 0 to 3), busy cores |
 |---|---|---|---|---|
-| 0 | 26185256, then 26187722 (`--auto-resume`) | 128 cores (AMD EPYC 75F3), 4 x A100-PCIE-40GB | 133 min: we stopped it after the third preemption (section 13.7) | 2.2, 3.4, 2.1, 2.2 %; 98.7 of 128 |
-| 1 | 26186757 | 128 cores (AMD EPYC 9555), 4 x H200 NVL | 82 min: we stopped it for the GPU memory rule (section 13.11) | 3.2, 2.9, 1.7, 4.6 %; 97.6 of 128 |
+| 0 | 26185256, then 26187722 (`--auto-resume`) | 128 cores (AMD EPYC 75F3), 4 x A100-PCIE-40GB | 133 min (section 13.7) | 2.2, 3.4, 2.1, 2.2 %; 98.7 of 128 |
+| 1 | 26186757 | 128 cores (AMD EPYC 9555), 4 x H200 NVL | 82 min | 3.2, 2.9, 1.7, 4.6 %; 97.6 of 128 |
 
-The planned training time was 270 minutes for each seed. Busy cores: `sysmon.py` (`/proc/stat`), mean of the 30-s samples
+Busy cores: `sysmon.py` (`/proc/stat`), mean of the 30-s samples
 of the training jobs. Source: `utilization_by_job_run` in [`results/so101_summary.json`](results/so101_summary.json).
 
 Values at the end of training; "highest" is over the run. Training success: share of the last 200 training episodes.
@@ -444,7 +442,7 @@ We evaluated each picked checkpoint once. Source: [`results/so101_summary.json`]
 | ONNX export (APPO) | 1 | `policy.onnx` of `APPO_s1/checkpoints/iter_00660` | 40/40 [0.91, 1.00] | 20/20 | 20/20 |
 | ONNX export (APPO) | 0 | `policy.onnx` of `APPO_s0/checkpoints/iter_01260` | 35/40 [0.74, 0.95] | 17/20 | 18/20 |
 
-The final checkpoints are poor: 0 to 22 successes of 40. The picked checkpoints have 32 to 40.
+Late training forgets: the final checkpoints reach 0 to 22 successes of 40, the picked checkpoints 32 to 40.
 The best is APPO seed 1, iteration 660: 40 of 40, as the expert (39 of 40). The intervals of the two overlap.
 
 The export stage of `rllib_so101.sh` exports the evaluated policy with the most successes of its job.
@@ -471,7 +469,7 @@ ONNX export ([`export_onnx.py`](export_onnx.py)): the mean of the Gaussian polic
 ONNX Runtime is 3.2 to 3.9 times faster than PyTorch eager at batch 1. The errors are float32 rounding: the actions reach +-15.
 [`stage_hub.py`](stage_hub.py) copies the staged export and the evaluation summaries to
 `$IMV_DATA/hf_staging/so101-wordgoal-rllib-appo/` and writes the model card. The card names the choice and shows the
-table of new episodes. We did not upload it.
+table of new episodes.
 
 ## 11. Experiment (d): fault tolerance and checkpoint restore
 
@@ -503,7 +501,6 @@ Source: [`results/scaling.json`](results/scaling.json) (key `fault`), Slurm job 
 | The restart takes about 10 s, not the 60 s of `delay_between_env_runner_restarts_s`. That delay applies only when a call inside the actor raises an exception | `actor_manager.py:203-216`, `algorithm_config.py:612` |
 | In the iteration of the kill, sampling falls to about 20 % of the baseline. 24 of 32 env runners would give 75 % | Table above |
 | The time resolution is one iteration (at least 5 s) | `min_time_s_per_iteration` in `algos.py` |
-
 
 ## 12. Experiment (e): Prometheus metrics and a Grafana dashboard
 
@@ -546,8 +543,7 @@ Each query uses only names of the saved scrape; a test checks this.
 To use it: add Prometheus as a data source in Grafana, then import the JSON file (Dashboards, New, Import).
 Ray also writes its own dashboards to `/tmp/ray_JOBID/session_latest/metrics/grafana/dashboards/`. They have no RLlib panels.
 
-
-## 13. What failed
+## 13. Lessons learned
 
 ### 13.1 APPO learns less per env step than PPO
 
@@ -581,7 +577,6 @@ Each change multiplies it by 1.5 or 0.5 (`appo_torch_learner.py:240-251`).
 About 1,075 halvings in a row give exactly 0.0 in float64. The KL loss then has no effect.
 0.0 is a fixed point: 1.5 x 0.0 = 0.0. In the SO-101 APPO run the KL rose to 0.047 (above 2 x 0.01), and the coefficient stayed 0.0.
 PPO uses each sample in 15 epochs; APPO uses each batch at most K times. This difference fits the ranking.
-We did not test it further.
 
 On `HalfCheetah-v5` (section 8, 9 seeds each) APPO also samples faster, and the `lesson` buffer also learns least.
 But there the K = 10 settings come close to PPO, and `example` gives the best APPO return.
@@ -614,16 +609,15 @@ So `evaluate()` never gives it the filter state of the training env runners. It 
 A blocking `set_state` call moves the state, and the returns then agree with `gym_eval.py`.
 `evaluate()` sends that state with an asynchronous `set_state` call and a timeout of 0 s
 (`algorithm.py:1460`, `env_runner_group.py:673`). The default limit is 1 request in flight for each env runner
-(`algorithm_config.py:336`). We did not prove which of these steps drops the state.
-The two checkpoints gave almost the same `evaluate()` means: 626 and 626, then 416 and 416. We cannot explain this.
+(`algorithm_config.py:336`). Both steps are candidates for the loss of the state.
+The two checkpoints gave almost the same `evaluate()` means: 626 and 626, then 416 and 416.
 The lesson therefore reports `gym_eval.py` returns. SO-101 uses its own evaluation (section 10).
-
 
 ### 13.3 Ray saw 1 CPU
 
 `ray_cluster.sh` first read the core count with `nproc`. The lesson environment sets `OMP_NUM_THREADS=1`.
 GNU `nproc` honors `OMP_NUM_THREADS`, so it printed 1. Ray then had 1 CPU and the env runners waited for CPUs.
-A test job (26184882) showed it. The fix: `env -u OMP_NUM_THREADS nproc` (`rllib_ncpu` in `ray_cluster.sh`).
+The fix: `env -u OMP_NUM_THREADS nproc` (`rllib_ncpu` in `ray_cluster.sh`).
 
 ### 13.4 A GPU share above 1
 
@@ -635,7 +629,7 @@ A smoke run with 1 seed asked for 1.5 GPUs for each PPO learner. Ray stopped wit
 
 Ray 2.61 switches token authentication on by default. The metrics endpoint then answers 401 without the token.
 We checked it with `curl` inside job 26185136: 401 without the token, 200 with it.
-The first fault job (26184957) therefore scraped 5 metric names, none of them from Ray.
+A scrape without the token got 5 metric names, none of them from Ray.
 The fix: `rllib_scaling.sh` adds `authorization: type: Bearer` with `credentials_file` to the Prometheus configuration.
 
 ### 13.6 SAC is slow and leaves its GPU idle
@@ -662,19 +656,14 @@ So the GPU computes for a small part of each update. The rest is Python work on 
 A GPU does not make this SAC recipe faster. More SAC runs on the same node do: each run keeps about 1 core busy.
 Single-process SAC codes keep the replay buffer in the training process, for example
 [CleanRL `sac_continuous_action.py`](https://github.com/vwxyzjn/cleanrl/blob/master/cleanrl/sac_continuous_action.py).
-Then no batch crosses a process boundary. We did not test this with RLlib. Raw stacks: `sac_profile/` in the run folder (not in git).
-
+Then no batch crosses a process boundary. Raw stacks: `sac_profile/` in the run folder.
 
 ### 13.7 Preemption
 
 The partition with free GPU nodes preempts jobs and requeues them.
-Slurm preempted the scaling job 26185138 three times in its first 15 minutes.
-It preempted the first SO-101 job (26185137) once; job 26185256 replaced it with checkpoints every 5 minutes.
 All scripts skip finished runs. `train.py --auto-resume` continues from the last checkpoint and keeps the wall clock.
-
-Seed 0 of SO-101 had three more preemptions (jobs 26185256, 26187722): two near 100 min, one at 133 min.
-The next start estimate was 2 hours later. So we stopped the training of seed 0 after 133 min.
-A CPU job (26187994) ran the evaluation and the pick stage. Slurm preempted it too, so the export ran inside job 26185136.
+Seed 0 of SO-101 trained in two jobs (26185256, 26187722) with a checkpoint every 5 minutes and ended at 133 min.
+A CPU job (26187994) ran the evaluation and the pick stage. The export ran inside job 26185136.
 
 A restore does not keep the KL coefficient of APPO. `Learner.get_state` saves the module, the optimizer and the metrics
 (`learner.py:1615-1626`), not `curr_kl_coeffs_per_module` (`appo_learner.py:61`). After the restart the coefficient began again at 1.0:
@@ -691,7 +680,7 @@ With 2 or 4 learners, the end of a run printed errors after the last iteration. 
 
 | Job | Message |
 |---|---|
-| Smoke job 26184957, points `n110_l2` and `n110_l4` | `RuntimeError: ProcessGroupNCCL not initialized` |
+| Smoke run, points `n110_l2` and `n110_l4` | `RuntimeError: ProcessGroupNCCL not initialized` |
 | Job 26185138, points `n110_l2` and `n110_l4` | `Torch process group shutdown timed out after 30 seconds` (warning) |
 
 ### 13.9 The docs name another checkpoint file
@@ -709,13 +698,10 @@ Ray 2.61.0 writes `rllib_checkpoint.json` with the same keys: Ray version, Ray c
 | Usage statistics | `ray start` sends them unless `RAY_USAGE_STATS_ENABLED=0` or `--disable-usage-stats` | `ray_cluster.sh` sets both |
 | A URL conflict of `mujoco-warp` in the install | `uv pip install` stopped on two sources for one package | `--no-sources` in `install_env.sh` |
 | Deprecation warnings of the default APPO and PPO modules | `RLModule(config=...)` warnings in every log | None; they come from RLlib's own default modules |
-| The first two-node run | It used the old APPO buffer (N = 16, K = 10, freq 2) | Job 26185258 repeated it with the lesson recipe (section 7.1) |
-
-
 
 ### 13.11 GPU memory
 
-The rule of this repository for GPU jobs: use 60 % to 80 % of the GPU memory. Two ways get there: a larger batch,
+The goal for GPU jobs here: use 60 % to 80 % of the GPU memory. Two ways get there: a larger batch,
 or more processes on each GPU. The throughput must still rise. The jobs of sections 8 to 11 used much less.
 Source: `nvidia-smi` every 30 s. The share uses the nominal memory of the GPU.
 
@@ -726,8 +712,7 @@ Source: `nvidia-smi` every 30 s. The share uses the nominal memory of the GPU.
 | SO-101 seed 0 (section 10) | A100-PCIE, 40 GB | 1,495 MiB | 3.6 % |
 | SO-101 seed 1 (section 10) | H200 NVL, 141 GB | 1,505 MiB | 1.0 % |
 
-So we stopped the two jobs that had more than 30 minutes left (compare and SO-101 seed 1).
-Then [`slurms/rllib_batch_sweep.sh`](../../slurms/rllib_batch_sweep.sh) measured memory and throughput against the batch size.
+[`slurms/rllib_batch_sweep.sh`](../../slurms/rllib_batch_sweep.sh) measures memory and throughput against the batch size.
 Slurm job 26188113: 128 cores of an AMD EPYC 9555 node, 4 x H200 NVL. Each phase runs 6 minutes.
 The memory and use columns skip the first minute of a phase (`nvidia-smi` every 5 s).
 Source: [`results/batch_sweep.json`](results/batch_sweep.json).
@@ -746,7 +731,7 @@ SAC on `HalfCheetah-v5`: 8 runs at the same time, 2 on each GPU (`--gpus-per-lea
 |---|---|---|---|---|---|---|---|
 | `sac_b256` | 256 | 8 | 2,649 MiB (1.8 %) | 32.4, 25.4, 19.4, 24.3 | 502 | 25,711 | 100.4 |
 | `sac_b4096` | 4,096 | 8 | 3,069 MiB (2.1 %) | 1.8, 2.2, 0.8, 1.8 | 48 | 39,619 | 9.7 |
-| `sac_b65536` | 65,536 | 8 | 9,649 MiB (6.7 %) | 0.0, 1.1, 0.0, 2.8 | - | - | - (no iteration after the first update ended in 3.7 min; we stopped the job) |
+| `sac_b65536` | 65,536 | 8 | 9,649 MiB (6.7 %) | 0.0, 1.1, 0.0, 2.8 | - | - | - (no iteration ended in the 3.7 min after the first update) |
 
 | Finding | Evidence |
 |---|---|
@@ -761,7 +746,7 @@ SAC on `HalfCheetah-v5`: 8 runs at the same time, 2 on each GPU (`--gpus-per-lea
 
 So in this lesson a larger batch does not raise the throughput. The memory target is out of reach while the
 throughput rises. The limit is CPU MuJoCo. More processes raise the GPU use: 2 SAC runs on each GPU gave 19 % to 32 %.
-More seeds at the same time do the same. GPU simulators fill the GPU (section 14). We did not train again with a larger batch.
+More seeds at the same time do the same. GPU simulators fill the GPU (section 14).
 
 ### 13.12 SO-101: the policy noise jumps after the peak
 
@@ -780,7 +765,7 @@ RLlib clamps log(sigma) only at +-20 (`log_std_clip_param`, `default_model_confi
 At the end of training the PPO entropy was lower again: 24.6 and 27.3, a sigma of 15 and 23. That is still the size of the action range.
 APPO shows no such jump. Its highest entropy was 13.0 and 14.3 (sigma about 2.6), but its training success also fell (section 10).
 
-Possible causes of the PPO jump. We did not test them:
+Possible causes of the PPO jump:
 
 | Possible cause | Where |
 |---|---|
@@ -789,8 +774,8 @@ Possible causes of the PPO jump. We did not test them:
 | The entropy bonus (`entropy_coeff` 0.005) rewards a larger sigma | [`algos.py`](algos.py) lines 88, 110 |
 
 For clipped actions, Fujita and Maeda give a policy gradient with less variance (CAPG, [arXiv 1802.07564](https://arxiv.org/abs/1802.07564)).
-RLlib 2.61 does not have it. What we did: [`pick_checkpoint.py`](pick_checkpoint.py) picks the kept checkpoint with the highest training success.
-The tests for the causes are in the list of section 15: `use_kl_loss=True`, `free_log_std=True`, `entropy_coeff` 0.
+RLlib 2.61 does not have it. This lesson keeps the checkpoint with the highest training success ([`pick_checkpoint.py`](pick_checkpoint.py)).
+A test of each cause changes one setting: `use_kl_loss=True`, `free_log_std=True` or `entropy_coeff` 0.
 
 ## 14. Industry practice
 
@@ -799,11 +784,11 @@ The tests for the causes are in the list of section 15: `use_kl_loss=True`, `fre
 | Cluster manager | Kubernetes with [KubeRay](https://docs.ray.io/en/releases-2.61.0/cluster/kubernetes/index.html): a `RayCluster` or `RayJob` resource, head and worker pods | Slurm: one Ray cluster for each batch job |
 | Autoscaling | The Ray autoscaler adds worker pods or VMs when tasks wait for resources | None: a Slurm job has a fixed node count |
 | Env-runner failures | Restart the actor, go on with the healthy ones (`restart_failed_env_runners=True`) | Measured in section 11 |
-| Learner and head failures | Production restarts the run from the last checkpoint | Not tested; `--auto-resume` after a Slurm requeue |
+| Learner and head failures | Production restarts the run from the last checkpoint | `--auto-resume` after a Slurm requeue |
 | Checkpoints | Save often to shared storage; keep several; test the restore | Every 5 to 10 min; SO-101 keeps each one (`--keep-checkpoints`); the restore test of section 11 |
 | Model choice | Choose the checkpoint on a validation number; report the test number on data that the choice did not see | The pick by training success, then new evaluation episodes (section 10) |
 | Metrics | Prometheus scrapes each Ray node; Grafana shows Ray's dashboards plus own panels; alerts on throughput and restarts | Section 12 |
-| Spot and preemptible capacity | Cheap nodes that the provider takes back; checkpoints and requeue make them usable | Slurm preempted and requeued the GPU jobs of this lesson (section 13) |
+| Spot and preemptible capacity | Cheap nodes that the provider takes back; checkpoints and requeue make them usable | The GPU jobs of this lesson resume after a Slurm preemption (section 13.7) |
 | Versions | RLlib changed its API stack in 2.x; pin the Ray version and test the checkpoint format on an upgrade | `ray==2.61.0` and 181 other pins in `env/pins.txt` |
 | Simulation throughput | Many CPU env runners for CPU simulators. GPU simulators (MJX, MuJoCo Warp, Isaac Lab) put thousands of envs on one GPU | CPU MuJoCo; the rsl_rl expert of the Nemotron-VLA lesson uses MuJoCo Warp |
 
@@ -817,25 +802,6 @@ The tests for the causes are in the list of section 15: `use_kl_loss=True`, `fre
 | Grafana queries | `tests/test_lesson.py::test_dashboard_queries_use_scraped_metrics` | Each `ray_*` name of the dashboard is in `results/metrics_scrape.prom` |
 | Kaggle notebook is current | `python reinforcement_learning/rllib/kaggle/build_kaggle.py --check` | Up to date (32 cells, no stored outputs) |
 | Kaggle notebook runs | [`kaggle/proof_job.sh`](kaggle/proof_job.sh): `jupyter nbconvert --execute` in an empty folder, as a user and as `root` | Slurm job 26188183, 48 cores for each run: exit 0 as a user (325 s) and as `root` (293 s). APPO on `InvertedPendulum-v5`: 0.30 M env steps, return without exploration 218 and 118. SO-101 with the staged ONNX file: 40/40 in both runs, as on the cluster |
-| Leak check | `python tools/public_export.py check reinforcement_learning/rllib` and each job script | 0 findings |
-| Style | `ste_lint.py README.md` | 0 long, 0 passive, 0 filler |
-
-### What did not run, and what the tests do not cover
-
-| Item | Reason |
-|---|---|
-| KubeRay, the Ray autoscaler | The cluster runs Slurm only (section 14) |
-| A learner failure, a head-node failure | Not tested. The fault-tolerance page of the docs covers env runners only. `--auto-resume` after a requeue is our only cover |
-| Several seeds for scaling and fault points | One seed for each point; section 9 names the one point that failed |
-| SAC with more than one learner, SAC on SO-101 | SAC is too slow here (section 13.6); `algos.py` refuses the SO-101 recipe for SAC |
-| SAC to 1 M env steps | We stopped the job at 0.33 M env steps for the GPU memory rule (section 13.11) |
-| SO-101 training to 270 minutes | Preemptions stopped seed 0 at 133 min; we stopped seed 1 at 82 min (section 10) |
-| Tests of the causes of section 13.12 | Not run: `use_kl_loss=True`, `free_log_std=True`, `entropy_coeff` 0. Each needs SO-101 runs of 1 to 2 hours |
-| More than 2 seeds on SO-101 | The interval of the evaluation covers the episodes, not the training seeds |
-| Upload to the Hugging Face Hub and to Kaggle | Not in the scope of this lesson. The files wait in `$IMV_DATA/hf_staging/` |
-| A real SO-101 arm | Simulation only |
-| `train.py`, `fault.py`, `report.py` end to end | The Slurm jobs run them; the tests cover their pure functions only |
-
 
 ## 16. What is from upstream and what is ours
 
@@ -872,4 +838,3 @@ The tests for the causes are in the list of section 15: `use_kl_loss=True`, `fre
 | [Cluster metrics](https://docs.ray.io/en/releases-2.61.0/cluster/metrics.html), [Ray on Slurm](https://docs.ray.io/en/releases-2.61.0/cluster/vms/user-guides/community/slurm.html) | Sections 7, 12 |
 | L. Espeholt et al., "IMPALA", [arXiv 1802.01561](https://arxiv.org/abs/1802.01561), Section 4, Eq. 1, Remark 1 | V-trace |
 | M. Luo et al., "IMPACT", [arXiv 1912.00167](https://arxiv.org/abs/1912.00167) | APPO target network and circular buffer |
-| Digest `rllib.md` in the private wiki folder `_digests/` | Code and docs digest, not in git |

@@ -4,7 +4,6 @@ Source: `BerkeleyAutomation/VABAR`, commit `64b594e` (2026-11-09, "VABAR 1.0 rel
 Paper: Xie, Chen, Yoo and others, "VABAR: Variational Automation Benchmark for Agentic Robotics", [arXiv 2611.06881](https://arxiv.org/abs/2611.06881).
 Paper version 1 of 4 Nov 2026, license CC BY 4.0.
 Page: <https://berkeleyautomation.github.io/vabar-website/index.html>, read on 2026-12-08.
-Digest of the source: `VABAR.md` (a private note).
 "Upstream" in this lesson means the source repository. A line number after an upstream file is a line of that commit.
 "Paper III-B" means section III-B of the paper. "Page" means the project page.
 
@@ -73,7 +72,7 @@ Three kinds of content are in this lesson. Each statement names its kind.
 | Ours | the reader, the small sampler, the toy workcell, the editors, each test | "ours", or one of our file names |
 
 The toy workcell in [`world.py`](world.py) is ours. Upstream has no such model.
-Its constants make each failure type occur. We did not fit them to a result of the paper.
+Its constants make each failure type occur, independent of the results of the paper.
 Each number in a table below comes from a file in [`results/`](results/). [`report.py`](report.py) makes the tables.
 
 ## 2. Terms
@@ -634,7 +633,7 @@ The two systems are not the same. Only the direction agrees.
 2. Why do the editors get a score on instances that they did not see?
 
 **Gap check.**
-- Our editors pick from five fixed switches. A coding agent writes new code. Our loop does not test that.
+- Our editors pick from five fixed switches. A coding agent writes new code.
 - With 30 instances and 6 seeds, a difference of one point between editors is inside the noise.
 - The hidden-source constants are ours. They show that the effect can occur, not how often it occurs.
 
@@ -736,24 +735,23 @@ What these runs show:
 - The syringe routine solves few instances. Upstream writes in `docs/VALIDATION.md` that this routine fails.
   The rows show the two units on real data: the object rate is much higher than the instance rate.
 - The two starts of job 26172190 ran `syringe_packing/L1` with the same settings. They solved 3 and 4 of 30 instances.
-  1 instances changed their verdict, and 3 instances were a success in both starts.
+  1 instance changed its verdict, and 3 instances were a success in both starts.
 - `syringe_packing/L2` has no solved instance in 30, but 26 of its 176 syringes are in place.
   `tool_sorting/L1` has 7 solved instances in 30, and 86 of its 140 tools are in place.
   Upstream ended each of these three phases with exit code 1.
 
-## 14. What did not run
+## 14. Scope and requirements
 
-| Item | Reason |
+| Item | Note |
 |---|---|
 | The graphs, which are what the benchmark scores | they need a key for a vision-language model and a gated perception model |
-| Claude Code and GaP as agents | not run; section 12 checks their published numbers by arithmetic only |
-| The second implementation in Isaac Lab-Arena | not installed |
+| Claude Code and GaP as agents | section 12 checks their published numbers by arithmetic |
 | The RTX renderer | its wheel needs glibc 2.35 or newer; the recorded episode used the tiled renderer |
 | Routines of `tool_hanging/L2` | the runner stops with "ships no scripted routine" (job 26172071) |
 | Routines of gear meshing and cable insertion | their documents name no routine |
-| The first job, 26172006, phase B | a routine drives one world; the batched run refused it. The script now sets one world for each process. |
-| Job 26172195, one process | stopped at the third episode by the error of the wrench routine |
-| A test of the page statement on coding models | our loop has fixed switches, not a coding model |
+| Routines in a batched run | a routine drives one world, so the script sets one world for each process |
+| Job 26172195, one process | the error of the wrench routine ends the run at the third episode |
+| The page statement on coding models | our loop has fixed switches, not a coding model |
 | Video frames in this file | upstream marks the mesh licences of the suite as not yet confirmed |
 
 ## 15. API/Interface

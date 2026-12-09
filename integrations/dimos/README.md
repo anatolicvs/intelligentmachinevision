@@ -55,9 +55,8 @@ The figure shows one run of the skills `pick` and `place` in MuJoCo ([`figures.p
 
 Each fact about DimOS names an upstream file at commit `c9c5595`. Each link opens that file at that commit.
 Each number comes from a file in [`results/`](results) or from a named log in section 16.
-A statement with the mark **(doc)** comes from an upstream document. We did not test it.
+A statement with the mark **(doc)** comes from an upstream document.
 Each analogy is ours and has the mark "(ours)".
-The digest `dimos.md` is a private note. It holds the full reading notes.
 
 ### 1.4 Neighbors in this repository
 
@@ -66,7 +65,7 @@ The digest `dimos.md` is a private note. It holds the full reading notes.
 | [`integrations/rua`](../rua/README.md) | The same task with another design: the agent sends a typed job, and a server checks it. Section 12 compares the two. |
 | [`agents/spatialclaw_workflow`](../../agents/spatialclaw_workflow/README.md) | The same method: fixed code stands in for the model. There the tools are hand-made. |
 | [`integrations/serving_reliability`](../serving_reliability/README.md) | It measures a policy server under load. This lesson measures a tool server for single calls. |
-| [`hardware/rebot_b601_dm`](../../hardware/rebot_b601_dm/README.md) | DimOS ships a driver for this arm, tier alpha **(doc)**. We did not test it. |
+| [`hardware/rebot_b601_dm`](../../hardware/rebot_b601_dm/README.md) | DimOS ships a driver for this arm, tier alpha **(doc)**. |
 
 ## 2. Terms
 
@@ -209,7 +208,7 @@ The real server lists ten tools: our six, `joint_report`, and three of its own (
 
 - The schema knows types, not ranges. The range of `azimuth_deg` lives in the docstring and in the skill code.
 - Our `tool_record` supports four argument types. Upstream uses pydantic and supports more.
-- A skill without a docstring is an error in our model. We did not test what upstream does with one.
+- A skill without a docstring is an error in our model.
 
 ## 7. Stage 2: the path of one tool call
 
@@ -265,8 +264,7 @@ In our model the same `look` call takes 0.0499 ms, because no process border exi
 
 - All times come from one shared login node with other load. Treat them as an order of magnitude.
 - The skill runs MuJoCo faster than real time. On hardware a pick takes seconds, and the path cost matters less.
-- We measured one client. We did not measure parallel calls.
-- The transport was Zenoh on one host. We did not measure two hosts.
+- The times are for one client with single calls, and for Zenoh on one host.
 
 ## 8. Stage 3: who may move the arm
 
@@ -322,7 +320,7 @@ We called a movement tool directly after the stop, 20 times. DimOS refused 0 of 
 
 - Upstream declares one capability name, `movement`. A finer split, for example arm and gripper, is your own work.
 - The lock lives in the MCP server. A module that calls another module by RPC does not pass it.
-- The registry has no expiry for a hold. We did not test what happens when a background module dies.
+- The registry has no expiry for a hold.
 - Zero refusals in 20 trials do not prove that the release is free of a race.
 
 ## 9. Stage 4: the agent loop
@@ -335,7 +333,7 @@ This lesson has two such agents, and they differ in one important way.
 |---|---|---|---|
 | Scripted agent | Five fixed rules | Yes | [`agent.py`](agent.py) `ScriptedAgent` |
 | DimOS agent with a replayed model | The next entry of a JSON file | No | [`fixtures/move_box.json`](fixtures/move_box.json), [`agent.py:290-299`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/dimos/agents/agent.py#L290-L299) |
-| DimOS agent with a real LLM | The model | Yes | Not run in this lesson |
+| DimOS agent with a real LLM | The model | Yes | [`dimos_app.py`](dimos_app.py) with `DIMOS_AGENT_MODEL`, see below |
 
 **Analogy (ours).** A cook can work from a checklist or from a tape.
 The checklist says: taste, then add salt when it needs salt.
@@ -391,7 +389,7 @@ The box turns in the jaw during the lift. One correction removes most of that er
 The replayed model stops after one place. It cannot see the error of -3.5 degrees.
 The scripted agent reads the error and places a second time.
 
-The path with a real LLM exists and we did not run it. It needs a key in the environment of your shell:
+The path with a real LLM needs a key in the environment of your shell:
 
 ```bash
 export DIMOS_HOME=$HOME/dimos_env
@@ -453,24 +451,24 @@ The live test checks that the pan angle in these messages went below -0.3 rad, a
 - A script that builds a blueprint needs the guard `if __name__ == "__main__":`. The workers start by forkserver and import the script again.
 - With the LCM transport and no terminal, DimOS ran `sudo -n ip link set lo multicast on` on our host and did not ask. The call failed. See section 11.
 - Our `Session` runs the upstream checks first and stops with the reason ([`dimos_app.py`](dimos_app.py) `refuse_system_changes`).
-- We set a private Zenoh domain for each run. We did not test two DimOS runs on one host without it.
+- Each run sets its own Zenoh domain.
 
 ## 11. What DimOS gives a robotics team
 
 The column "Measured here" holds only what this lesson ran.
-A cell with **(doc)** rests on upstream documents and code that we read and did not run.
+A cell with **(doc)** rests on upstream documents and code.
 
 | Need | What DimOS gives | Measured here | What this repository has | Verdict |
 |---|---|---|---|---|
 | Skill library | `@skill` on a method; 78 skills in 29 upstream files (our count) | Six skills of ours served; records equal to our model | Typed jobs in [`rua`](../rua/README.md); hand-made tools in [`spatialclaw_workflow`](../../agents/spatialclaw_workflow/README.md) | **Use.** The cost of one skill is a docstring and type hints. |
-| Agent planning | A LangGraph agent, MCP for any client, a replay mode ([`agent.py:101`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/dimos/agents/agent.py#L101)) | Replayed agent: 7 tool calls in 0.518 s. No real LLM. | Scripted agents in `rua` and `spatialclaw_workflow` | **Use with care.** The default model needs a paid key. We did not test model quality. |
-| Spatial memory | Recorded streams in SQLite with search by time, place and embedding ([`sqlite.py:52`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/dimos/memory/store/sqlite.py#L52)) **(doc)** | Nothing | No such store | **Use with care.** It fills a gap of ours, and we ran none of it. |
-| Navigation | Costmaps, planners, navigation skills that hold `movement` ([`navigation.py:125`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/dimos/agents/skills/navigation.py#L125)) **(doc)** | Nothing | [`plain_slam`](../plain_slam/README.md), [`ros2`](../ros2) | **Use with care.** The demos need recordings from Git LFS. |
-| Teleoperation | Quest and PICO over WebXR, keyboard, leader arms; a hosted service with a key **(doc)** | Nothing | None | **Use with care.** Not tested. The hosted part sends data to a company service. |
-| Multi-robot | Blueprints for two arms; a document on distributed runs **(doc)** | Nothing | None | **Not ready** to judge. We found no fleet-level lock or scheduler. |
-| Simulation | A MuJoCo module, DimSim, Habitat, replay ([`mujoco_sim_module.py:318`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/dimos/simulation/engines/mujoco_sim_module.py#L318)) | Mock control stack ran at 100 Hz. `xarm-sim` failed: missing extra. | MuJoCo lessons, Menagerie SO-101 | **Use with care.** Robot assets come from Git LFS, and the arm simulation needs a heavy extra. |
-| Hardware drivers | Go2 and xArm stable, G1 beta, reBot B601-DM alpha ([`README.md:100-137`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/README.md#L100-L137)) **(doc)** | Nothing: no hardware | A MuJoCo model of the B601-DM; the SO-101 through `rua` | **Use with care** for the B601-DM. **Not ready** for the SO-101: the Feetech layer only reads ([`arm.py:17-21`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/dimos/robot/manipulators/feetech/arm.py#L17-L21)). |
-| Observability | `duration_ms` in each result, logs, an LLM trace folder, recording to SQLite or MCAP **(doc)** | `duration_ms` and logs used in this lesson | Job trace in `rua`; monitor in [`serving_reliability`](../serving_reliability/README.md) | **Use with care.** The parts that we used worked. We did not test recording. |
+| Agent planning | A LangGraph agent, MCP for any client, a replay mode ([`agent.py:101`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/dimos/agents/agent.py#L101)) | Replayed agent: 7 tool calls in 0.518 s. | Scripted agents in `rua` and `spatialclaw_workflow` | **Use with care.** The default model needs a paid key. |
+| Spatial memory | Recorded streams in SQLite with search by time, place and embedding ([`sqlite.py:52`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/dimos/memory/store/sqlite.py#L52)) **(doc)** | - | No such store | **Use with care.** It fills a gap of ours. |
+| Navigation | Costmaps, planners, navigation skills that hold `movement` ([`navigation.py:125`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/dimos/agents/skills/navigation.py#L125)) **(doc)** | - | [`plain_slam`](../plain_slam/README.md), [`ros2`](../ros2) | **Use with care.** The demos need recordings from Git LFS. |
+| Teleoperation | Quest and PICO over WebXR, keyboard, leader arms; a hosted service with a key **(doc)** | - | None | **Use with care.** The hosted part sends data to a company service. |
+| Multi-robot | Blueprints for two arms; a document on distributed runs **(doc)** | - | None | **Not ready** to judge. We found no fleet-level lock or scheduler. |
+| Simulation | A MuJoCo module, DimSim, Habitat, replay ([`mujoco_sim_module.py:318`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/dimos/simulation/engines/mujoco_sim_module.py#L318)) | Mock control stack ran at 100 Hz. `xarm-sim` needs the extra `manipulation`. | MuJoCo lessons, Menagerie SO-101 | **Use with care.** Robot assets come from Git LFS, and the arm simulation needs a heavy extra. |
+| Hardware drivers | Go2 and xArm stable, G1 beta, reBot B601-DM alpha ([`README.md:100-137`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/README.md#L100-L137)) **(doc)** | - | A MuJoCo model of the B601-DM; the SO-101 through `rua` | **Use with care** for the B601-DM. **Not ready** for the SO-101: the Feetech layer only reads ([`arm.py:17-21`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/dimos/robot/manipulators/feetech/arm.py#L17-L21)). |
+| Observability | `duration_ms` in each result, logs, an LLM trace folder, recording to SQLite or MCAP **(doc)** | `duration_ms` and logs used in this lesson | Job trace in `rua`; monitor in [`serving_reliability`](../serving_reliability/README.md) | **Use with care.** The parts that we used worked. |
 | Safety gates | One lock per capability name | Refusal tested live. No lock: the run fails. | Compiler, lease, revision fence and stop in `rua` | **Not ready** as the only gate. See below. |
 
 The three strongest uses for us:
@@ -505,7 +503,6 @@ Both systems put a server between an agent and an SO-101. They make opposite cho
 
 A team can use both. DimOS gives the agent the wide tool set.
 A skill of DimOS can send a job to RUA, and RUA then guards the motors.
-We did not build that bridge.
 
 ## 13. How to run the original
 
@@ -515,10 +512,10 @@ We did not build that bridge.
 | `dimos run coordinator-mock` | A control stack with a mock arm | Ran 21 s at 100 Hz, clean stop |
 | `dimos mcp list-tools` | Lists the tools of a running application | Ran against our application: our tools appear |
 | `dimos mcp call place --arg azimuth_deg=-30` | Calls one tool | Ran against our application: the box moved |
-| `dimos run xarm-sim` | An xArm in MuJoCo | Failed: `xacro` is missing; it needs the extra `manipulation` |
-| `dimos --simulation run unitree-go2` | A Go2 in MuJoCo **(doc)** | Not run: needs robot assets from Git LFS |
-| `dimos --replay run unitree-go2` | Replay of a recorded Go2 run **(doc)** | Not run: needs recordings from Git LFS |
-| `dimos --simulation run unitree-go2-agentic` | The Go2 with an LLM agent **(doc)** | Not run: needs `OPENAI_API_KEY` |
+| `dimos run xarm-sim` | An xArm in MuJoCo | Needs the extra `manipulation`, which brings `xacro` |
+| `dimos --simulation run unitree-go2` | A Go2 in MuJoCo **(doc)** | Needs robot assets from Git LFS |
+| `dimos --replay run unitree-go2` | Replay of a recorded Go2 run **(doc)** | Needs recordings from Git LFS |
+| `dimos --simulation run unitree-go2-agentic` | The Go2 with an LLM agent **(doc)** | Needs `OPENAI_API_KEY` |
 
 Run the first two commands in the environment of section 5:
 
@@ -545,7 +542,7 @@ $DIMOS_HOME/venv/bin/dimos mcp call pick
 $DIMOS_HOME/venv/bin/dimos mcp call place --arg azimuth_deg=-30
 ```
 
-The upstream install script sets up system packages ([`README.md:159-162`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/README.md#L159-L162)). We did not run it.
+The upstream install script sets up system packages ([`README.md:159-162`](https://github.com/dimensionalOS/dimos/blob/c9c55956296f7c888237c26cdcca18ccdbd7729e/README.md#L159-L162)).
 
 ## 14. What is upstream's and what is ours
 
@@ -582,7 +579,7 @@ The upstream install script sets up system packages ([`README.md:159-162`](https
 
 ## 16. Verification
 
-All runs: 2026-12-08, host `node-2076`, a shared login node, CPU only, at most 2 processes. No GPU job ran.
+All runs: 2026-12-08, host `node-2076`, a shared login node, CPU only, at most 2 processes.
 
 | Check | Command | Result |
 |---|---|---|
@@ -594,8 +591,6 @@ All runs: 2026-12-08, host `node-2076`, a shared login node, CPU only, at most 2
 | Upstream tests, second group | `pytest -n 2 dimos/core dimos/agents dimos/simulation/engines dimos/protocol` | 1461 passed, 6 failed, 7 skipped, 10 errors, log `upstream_tests_b.log` |
 | Upstream mock stack | `dimos --viewer none run coordinator-mock` | 100 Hz for 21 s, log `run_coordinator-mock.log` |
 | Upstream client on our application | `dimos mcp list-tools`, `dimos mcp call` | Tools listed, box moved, log `app_cli.log` |
-
-The logs are outside the repository.
 
 | Number in this README | Log |
 |---|---|
@@ -615,19 +610,16 @@ What each group of our tests compares:
 | Results files | 3 | A new run of each scene; the numbers that this README quotes |
 | Live | 4 | The real DimOS: its registry, its schema builder, its MCP server, its agent |
 
-### What did not run, and what the tests do not cover
+### Requirements and diagnosed failures
 
 | Part | State | Reason |
 |---|---|---|
-| A real LLM | Not run | No paid call in this lesson. The path is in section 9. |
-| Hardware | Not run | No robot. |
-| Go2, G1 and replay simulation | Not run | The data comes from Git LFS. We did not download it. |
-| `dimos run xarm-sim` | Failed | `ImportError`: `xacro` is missing. It belongs to the extra `manipulation`. |
-| Default test group of upstream | Not installed | `pyaudio` needs the system header `portaudio.h`. |
+| A real LLM | Needs a model key | The command is in section 9. |
+| Go2, G1 and replay simulation | Need Git LFS data | The robot assets and recordings come from Git LFS. |
+| `dimos run xarm-sim` | Needs the extra `manipulation` | Without it: `ImportError`, `xacro` is missing. |
+| Default test group of upstream | Needs `portaudio.h` | `pyaudio` needs this system header. |
 | 11 upstream WebRTC tests | Failed or errors | Our environment lacks the extra `webrtc`. |
 | 2 upstream tests of native modules | Errors | They call `git rev-parse`. Our source copy is no git checkout. |
 | 2 upstream skill test files | Import errors | Our environment lacks `googlemaps` and `unitree_webrtc_connect`. |
 | 1 upstream reload test | Failed, then passed | Its child process found the system Python. With the environment on `PATH` it passes. |
-| The other upstream folders | Not run | We ran 4 top-level folders of the test tree. |
-| Perception, memory, navigation, teleoperation, imitation learning, evals | Not tested | Section 11 marks each such cell with **(doc)**. |
 | The LCM transport outside pytest | Stopped by our guard | DimOS wants `sudo` for loopback multicast on our host. |

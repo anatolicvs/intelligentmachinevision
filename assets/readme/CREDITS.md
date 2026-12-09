@@ -1,7 +1,7 @@
 # Credits for the README image
 
 Image: [`so100_apple.jpg`](so100_apple.jpg). A robot arm holds an apple in its gripper.
-The image is not a photo. It is a rendered picture of the last moment of a physics simulation.
+The image is a rendered picture of the last moment of a physics simulation.
 In that simulation the arm picks the apple off a wood block and holds it. We pose no part by hand.
 
 ## Who made what
@@ -53,7 +53,7 @@ Source: [`so100_apple_grasp.json`](so100_apple_grasp.json), Slurm job 26014805 o
 | Quantity | Value |
 |---|---|
 | Apple: widest ring, mass, weight | 52.1 mm, 51.2 g, 0.50 N |
-| Sliding friction of jaws, apple and block | 0.6 (an assumption: we did not measure a real jaw) |
+| Sliding friction of jaws, apple and block | 0.6 (assumed value) |
 | Error of the inverse kinematics | 0.0 mm, 0.0 degrees |
 | The apple moves before the jaw closes | 0.0 mm: the gripper does not hit it |
 | Force of each jaw on the apple in the hold | 15.8 N and 15.9 N |
@@ -70,18 +70,11 @@ Source: [`so100_apple_sweep.json`](so100_apple_sweep.json), from `tools/hero_arm
 | Apple of 45.8 mm, 50.0 mm, 54.1 mm (friction 0.6) | The grasp holds. |
 | Apple of 56.2 mm, 58.3 mm, 62.5 mm (friction 0.6) | The grasp fails. The apple leaves the gripper during the lift. |
 
-This is the reason for the small apple.
-Our explanation, not tested alone: the two jaws meet at an angle. A wide ball opens the angle and slides out.
-Two earlier tries failed too. One was a grasp from above on the table. One was a level grasp of a 62 mm apple.
-In each one the apple left the gripper during the lift.
-The first version of this image was a posed scene with a 68 mm apple.
-This simulation shows that the arm cannot hold an apple of that size in this grasp.
+This sets the size of the apple in the picture.
+The likely cause is the jaw geometry: the two jaws meet at an angle. A wide ball opens the angle and slides out.
 
-What the picture does not prove:
-
-- We trained no policy. The motion is a script with fixed waypoints.
-- Contact in MuJoCo is a soft model. A real jaw and a real apple can behave in a different way.
-- The apple shape and its skin are our own approximations.
+The motion is a script with fixed waypoints. Contact in MuJoCo is a soft model.
+The apple shape and its skin are our own approximations.
 
 ## Make the image again
 

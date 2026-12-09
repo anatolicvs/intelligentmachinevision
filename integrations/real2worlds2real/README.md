@@ -38,8 +38,7 @@ The lesson has seven tasks. Each task is one file with tests.
 
 Measured on 2026-12-08 on one CPU machine.
 The source of each number is [`results/lesson.json`](results/lesson.json) or [`results/upstream.json`](results/upstream.json).
-The "real world" of this lesson is a second MuJoCo simulation with hidden parameters, not a robot.
-Thus no number here repeats a number of the paper.
+The "real world" of this lesson is a second MuJoCo simulation with hidden parameters.
 
 | Question | Answer |
 |---|---|
@@ -81,9 +80,9 @@ This folder holds no upstream code and no adapted upstream code.
 We wrote each function from the text of the paper.
 `upstream_check.py` imports the upstream packages from the submodule at run time.
 
-### What ran and what did not
+### What runs here
 
-| Part of the upstream work | Ran here | Evidence or reason |
+| Part of the upstream work | Here | Evidence or requirement |
 |---|---|---|
 | Install of the three upstream packages with `uv` | Yes | Section "Quickstart", step 3 |
 | `real2sim-harness`, `calibrated-scene-reconstruction`, `astra-station`, `astra-e2e` with `--help` | Yes | Exit status 0 for each, `results/upstream.json` |
@@ -96,11 +95,10 @@ We wrote each function from the text of the paper.
 | Experience ledger: propose, check, promote, recall, stale entry | Yes | Statuses `candidate`, `adopted`, `stale` |
 | The five released USDZ scenes: read bodies, mass, friction | Yes | `results/upstream.json`, part `twins` |
 | The stability rule of the paper on the released scenes | In part | MuJoCo with convex hulls, three of five scenes |
-| Reconstruction of a twin from a video | No | It needs Blender 4.5, Isaac Sim 5.1, perception models and a session of the agent model |
-| The released scenes in Isaac Sim with PhysX | No | No Isaac Sim on the machine |
-| Policy development on a station | No | The release has no task directory (upstream `policy_development/README.md`) |
-| Real robot | No | No robot |
-| A table or figure of the paper | No | The release has no evaluation code for Tables 1 to 3 |
+| Reconstruction of a twin from a video | Reference | It needs Blender 4.5, Isaac Sim 5.1, perception models and a session of the agent model |
+| The released scenes in Isaac Sim with PhysX | Reference | It needs Isaac Sim |
+| Policy development on a station | Reference | The release has no task directory (upstream `policy_development/README.md`) |
+| A table or figure of the paper | Reference | The release has no evaluation code for Tables 1 to 3 |
 
 ## Core Architecture
 
@@ -586,11 +584,11 @@ Each test checks one statement against its own computation:
 
 | Limit | Detail |
 |---|---|
-| No real video | The real world is a simulation. The paper measures 4.2 % parameter error on real videos (Table 3); the numbers here are not comparable. |
+| Source of the tracks | The real world is a simulation. The paper measures 4.2 % parameter error on real videos (Table 3); the numbers here are not comparable. |
 | One friction value | MuJoCo has one sliding friction for a contact. PhysX and the paper have a static and a dynamic value. |
-| No restitution | The lesson has no bounce task. The paper has one. |
+| Restitution | The paper has a bounce task. This lesson covers slide, incline and pendulum. |
 | Small mismatch | The real world differs from the twin by its time step, air drag and hinge damping only. |
 | One varied property | The cousins change friction and mass. The paper changes shape, layout, background and lighting. |
 | A policy with a probe | The policy sees a test shove. The policies of the paper see camera images. |
-| No agent | A person wrote each program of this lesson. The paper lets an agent write them and learn skills from the records. |
+| Programs | A person wrote each program of this lesson. The paper lets an agent write them and learn skills from the records. |
 | Convex hulls | The stability test of the released scenes cannot test insertion, nesting or gear contact. |

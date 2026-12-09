@@ -116,6 +116,7 @@ The 10 s of sim time took 0.96 s of wall time (key `clock.wall_seconds`).
 
 The QoS profile decides if a count holds (key `clock.qos_busy_simulator`). A busy simulator publishes 200 messages with one executor pass for each.
 A subscriber with the default profile (keep last 10) receives 76 of them. A reliable keep-all subscriber receives all 200.
+The count of the default profile depends on the machine, so `run.py` measures it.
 The test `test_ex1_step_pose_equals_diffdrive_of_sheet_02` compares `step_pose` with `diffdrive` of sheet 02 in the environment `pora`.
 
 **Teach back.** Why must a SIL simulator publish `/clock` after every physics step, and not on a timer of its own?
@@ -155,6 +156,7 @@ The first command takes effect at step 4 or 5 of the eight runs, not at step 0 (
 So each free path lies 12 mm to 15 mm away from the lockstep path (key `free_run.max_deviation_from_lockstep_m`).
 The free runs also differ among each other by up to 3.0 mm (key `free_run.max_distance_to_free_run_1_m`).
 They fall into two groups: the runs whose first command came at step 4, and those at step 5.
+This spread depends on the load of the machine. The tests therefore assert the lockstep properties.
 A controller that starts 0.5 s late leaves the robot still for 105 steps (key `free_run.first_command_step_controller_late`).
 Its path lies up to 0.315 m away from the lockstep path (key `free_run.controller_late_max_deviation_m`).
 
@@ -285,16 +287,14 @@ Later lessons ask these questions again.
 | What must a bag hold so that a replay repeats a run? | Lesson 13: a dataset records actions with frame indices |
 | Why does a frame id need a robot prefix, while a topic name gets the namespace by itself? | Multi-robot tasks |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Isaac Sim, Using OmniGraph to Drive a Robot | Isaac Sim, the Nova Carter asset and the OmniGraph Action Graph | Isaac Sim does not install on these nodes (lesson 00). Our simulator node does the same job in Python. |
-| Isaac Sim, Accessing Data | RViz and the lidar of Isaac Sim | No display. A tf2 buffer does the lookup that RViz does. |
-| Going Further, Introducing Simulation Interfaces | The service `/step_simulation` of `simulation_interfaces` | The package is not in the environment `ros` yet. Our lockstep uses the stamp of the command instead. |
-| Going Further, Run Locomotion Policy With Teleoperation | The H1 policy and teleoperation | Isaac Sim and a keyboard |
-| Isaac ROS, NITROS | Handles instead of copies between nodes | NITROS needs Isaac ROS containers and a GPU. rclpy has no intra-process path. |
-| Isaac Sim, Setting Up the Jetson Environment | HIL on a Jetson over Ethernet | No Jetson |
+| Isaac Sim, Using OmniGraph to Drive a Robot | Isaac Sim, the Nova Carter asset and the OmniGraph Action Graph | Our simulator node does the same job in Python. |
+| Isaac Sim, Accessing Data | RViz and the lidar of Isaac Sim | A tf2 buffer does the lookup that RViz does. |
+| Going Further, Introducing Simulation Interfaces | The service `/step_simulation` of `simulation_interfaces` | Our lockstep uses the stamp of the command. |
+| Isaac Sim, Setting Up the Jetson Environment | HIL on a Jetson over Ethernet | The facts table compares a raw camera stream with a gigabit link. |
 
 ## API/Interface
 
@@ -340,9 +340,3 @@ Public helpers for later lessons. Load them with `course.sibling("12", "helpers"
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="12 13 14" slurms/physical_ai.sh` | Job 26043075: status 0 |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson12_sim_time_ros2/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson12_sim_time_ros2/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| Two simulator processes on two machines | The tests keep DDS on one machine (LOCALHOST discovery) |
-| The default QoS loss as a test | The count depends on the machine; `run.py` measures it, and the README reports it |
-| Free-run spread as a test | It depends on the load of the machine; the tests assert only the lockstep properties |

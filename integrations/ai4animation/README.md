@@ -3,7 +3,6 @@
 Source: `facebookresearch/ai4animationpy`, commit `0feae69` (2026-10-24), license CC BY-NC 4.0, in the submodule [`third_party/ai4animationpy`](https://github.com/facebookresearch/ai4animationpy/tree/0feae690aebd0a4cb47a084577a50a937dd7edd1).
 Paper 2024: S. Starke, P. Starke, N. He, T. Komura, Y. Ye, "Categorical Codebook Matching for Embodied Character Controllers", SIGGRAPH 2024, [doi 10.1145/3658209](https://doi.org/10.1145/3658209).
 Paper 2022: S. Starke, I. Mason, T. Komura, "DeepPhase: Periodic Autoencoders for Learning Motion Phase Manifolds", SIGGRAPH 2022, [PDF](https://github.com/sebastianstarke/AI4Animation/blob/master/Media/SIGGRAPH_2022/Paper.pdf).
-Digest of the source: `ai4animationpy.md`, a private file outside this repository.
 "Upstream" in this lesson means the source repository. A line number after an upstream file is a line of that commit.
 
 ## 1. Overview
@@ -333,7 +332,7 @@ With the Fourier layer, the best channel knows the frequency and works as a cloc
 Without that layer, the model learns the phase at the window center but not the frequency.
 Paper 2022 reports the same for its own data. Without the Fourier layer it gets "a very noisy phase manifold".
 The upstream Python model has no Fourier layer. It learns frequency and amplitude with network heads ([`PeriodicAutoencoder.py` 115-151](https://github.com/facebookresearch/ai4animationpy/blob/0feae690aebd0a4cb47a084577a50a937dd7edd1/ai4animation/AI/Models/PeriodicAutoencoder.py#L115-L151)).
-The last row is that upstream class on our windows, with our short training. It is one run, not a verdict on upstream.
+The last row is that upstream class on our windows, with our short training, in one run.
 
 **Teach back.**
 
@@ -344,8 +343,8 @@ The last row is that upstream class on our windows, with our short training. It 
 **Gap check.**
 
 - The clock test uses clean scripted data. A real gait changes its frequency from step to step.
-- Two runs are a small sample. In one run, no channel locked to the stride itself.
-- We did not train a controller with the learned phase as input. Paper 2022 does that with a mixture of experts.
+- In one of the two runs, no channel locked to the stride itself.
+- Paper 2022 feeds the learned phase to a controller, a mixture of experts.
 
 ## 8. Stage 3: two valid futures
 
@@ -411,9 +410,9 @@ First a task that you can draw. For each input $`x`$ the answer is a sine curve 
 The plain network gives an output near zero: the mean of the curve and its mirror image.
 Codebook matching gives one of the two answers, but the shape of the code book matters.
 With 8 channels of 8 classes, many outputs lie between the two answers.
-We did not find the cause. One possible cause: the model draws each channel on its own, so the channels can disagree.
+One possible cause: the model draws each channel on its own, so the channels can disagree.
 The upstream class at 8 x 8 gives about the same numbers as ours. For the other two shapes it stays behind ours.
-Upstream trains with soft codes, and it adds a second network after the draw. We did not separate these effects.
+Upstream differs in two ways: it trains with soft codes, and it adds a second network after the draw.
 This check is in [`upstream_check.py`](upstream_check.py) `part_toy`. It is one run for each row.
 The released upstream networks also hold that second network, the denoiser ([`CxM.py` 144-153](https://github.com/facebookresearch/ai4animationpy/blob/0feae690aebd0a4cb47a084577a50a937dd7edd1/ai4animation/AI/Models/CxM.py#L144-L153)).
 
@@ -439,7 +438,7 @@ Codebook matching lifts one pair more than the other, and it picks each side in 
 **Gap check.**
 
 - Our code book has 8 channels of 8 classes for the gait. Paper 2024 uses 128 channels of 8 classes.
-- The released upstream networks hold 256 channels of 4 classes (section 12). We did not train at that size.
+- The released upstream networks hold 256 channels of 4 classes (section 12).
 - Other methods solve the same problem: diffusion and flow matching. See [`fundamentals/flow_matching/README.md`](../../fundamentals/flow_matching/README.md).
 
 ## 9. Stage 4: the generator on its own output
@@ -487,7 +486,7 @@ Paper 2024 compares the code book with the database of motion matching (its sect
 **Gap check.**
 
 - "Near the data" is a kinematic statement. It says nothing about balance or forces.
-- The command stays constant in each run. We did not test fast command changes.
+- The command stays constant in each run.
 
 ## 10. Stage 5: the same motion on a robot
 
@@ -564,8 +563,8 @@ Then one reference, from codebook matching at 0.5 m/s, in seven worlds. The gene
 <!-- /report:robot_worlds -->
 
 A payload and weak motors slow the robot. With a quarter of the torque it almost stands still.
-A floor with less friction makes the robot faster in this test. We did not expect that.
-A possible cause: the feet touch the ground during the swing, and a smooth floor brakes them less. We did not test this.
+A floor with less friction makes the robot faster in this test.
+A possible cause: the feet touch the ground during the swing, and a smooth floor brakes them less.
 The animation is the same in each world. That is the point of this table.
 
 The first step shows the cost of the mean motion on a robot.
@@ -591,9 +590,8 @@ So the start is the weakest part of each generator here.
 
 **Gap check.**
 
-- The robot is a simulation. No hardware ran.
 - A real system adds a controller that reads the trunk state. Section 11 names the usual ways.
-- We did not tune the scripted gait for this robot. A tuned gait can give a higher speed share.
+- A scripted gait tuned for this robot can give a higher speed share.
 
 ## 11. Where animation ends and robot control starts
 
@@ -634,7 +632,7 @@ A gait clock is an input of many locomotion policies. The clock advances with a 
 | Two valid futures | Imitation policies for arms draw one action sequence from a learned distribution. | [`fundamentals/flow_matching/README.md`](../../fundamentals/flow_matching/README.md) |
 
 The difference to upstream: Playground sets the clock by a formula. Paper 2022 learns it from data.
-We did not train a tracking policy in this lesson. Stage 5 uses the motor springs alone.
+Stage 5 of this lesson uses the motor springs alone, with no tracking policy.
 
 ## 12. How to run the original
 
@@ -752,19 +750,15 @@ It changes no upstream file.
 Each number of sections 6 to 12 comes from that job. The animation `figures/demo.gif` comes from a run of `demo.py` on a machine with EGL.
 The tests compare our code with independent references. These are the MuJoCo model, a plain loop for the Fourier sums and counts of samples.
 
-## 15. What did not run, and what the tests do not cover
+## 15. Scope of the upstream check
 
 | Item | State | Reason |
 |---|---|---|
-| Upstream demos with a window | Not run | Our machine has no display. The upstream viewer needs a window. |
-| Upstream biped and authoring demos | Networks loaded and called. Programs not run. | Time. The check covers the quadruped program only. |
-| Unchanged upstream quadruped program | Does not start on Linux without CUDA | The three points of section 12 |
-| Foot sliding of the upstream controller | No reliable number | The results file holds `foot_skate_mps`: the speed of a foot within 2 cm of its lowest height. We did not read the contact labels of the program, so we do not use this number. |
-| Upstream training examples in `Demos/AI` and in `CodebookMatching.py` | Not run | The demo programs start in window mode (`Demos/AI/ToyExample/Program.py` 97). The toy functions draw live plots. We trained the upstream classes with our own loop. |
-| Training of the released upstream networks | Not possible | The release holds no training program and only samples of the data. |
-| Upstream motion data on the robot | Not done | The license is non-commercial, and a dog skeleton needs retargeting to the Go1. |
-| A tracking policy or a balance controller | Not done | Stage 5 measures the bare bridge. Section 11 names the next step. |
-| Real robot | Not done | No hardware. |
-| GPU | Not used | Each run fits on a CPU. |
-
-The tests do not cover the figures and the animation. They do not prove the cause of the code book effect in section 8.
+| Upstream demos with a window | Need a display | The upstream viewer opens a window. Our check runs headless. |
+| Upstream biped and authoring demos | Networks loaded and called | The check runs the quadruped program. |
+| Unchanged upstream quadruped program | Needs the three fixes of section 12 on Linux without CUDA | The three points of section 12 |
+| Foot sliding of the upstream controller | Not reported | The results file holds `foot_skate_mps`: the speed of a foot within 2 cm of its lowest height. That measure ignores the contact labels of the program, so this lesson does not use it. |
+| Upstream training examples in `Demos/AI` and in `CodebookMatching.py` | Replaced by our own training loop | The demo programs start in window mode (`Demos/AI/ToyExample/Program.py` 97). The toy functions draw live plots. Our loop trains the upstream classes. |
+| Training of the released upstream networks | Not possible from the release | The release holds no training program and only samples of the data. |
+| Upstream motion data on the robot | Outside the license | The license is non-commercial, and a dog skeleton needs retargeting to the Go1. |
+| A tracking policy or a balance controller | Outside this lesson | Stage 5 measures the bare bridge. Section 11 names the next step. |

@@ -15,51 +15,36 @@ Credits, method and measured grasp: <a href="assets/readme/CREDITS.md"><code>ass
 
 ## Overview
 
-> [!NOTE]
-> This repository is under construction.
-> Its primary purpose is to share my robot-learning experience in interactive form at [intelligentmachinevision.xyz](https://intelligentmachinevision.xyz/).
-
 This repository is a non-profit, open-source testbed for current robot-learning technologies.
-It is also a practice loop for robot learning.
-The loop is: read, simulate, train on the GPU, check in CPU MuJoCo, run on a real arm.
-The target robot is the SO-101 arm with a wrist camera and an overhead camera.
-The work covers deep reinforcement learning, imitation learning and computer vision for manipulation.
+Here I test, analyze and share what I learn from state-of-the-art research and industry tools.
+Each topic becomes runnable code: a tested lesson, a measured experiment or an interactive notebook.
+The interactive notebooks run in your browser at [intelligentmachinevision.xyz](https://intelligentmachinevision.xyz/).
 
-Status: no policy has run on a real robot yet. All closed-loop results come from simulation.
+The work covers deep reinforcement learning, imitation learning, vision-language-action models and computer vision for manipulation.
+The target robot is the SO-101 arm with a wrist camera and an overhead camera.
+Each topic follows the same loop: read, exercise, train on a GPU, inspect, and cross-check the policy in CPU MuJoCo.
 
 To run the notebooks and the lessons that need no GPU in your browser, open a [GitHub Codespace](https://codespaces.new/anatolicvs/intelligentmachinevision?quickstart=1).
 [`.devcontainer/README.md`](.devcontainer/README.md) lists what it installs.
 
-```mermaid
-flowchart LR
-    A[Read: Principles of Robot Autonomy] --> B[Exercise: course directories, notebooks]
-    B --> C[Train: PPO on GPU simulation, ACT on demonstrations]
-    C --> D[Inspect: TensorBoard, Rerun, browser viewers]
-    D --> E[Cross-check: the policy in CPU MuJoCo]
-    E --> F[Real SO-101 arm: not yet]
-    F -->|failures become data and randomization| C
-```
+<p align="center">
+  <img src="assets/readme/practice_loop.png" alt="The practice loop: read, exercise, then train on a GPU, inspect and cross-check the policy in CPU MuJoCo inside the simulation box, then the real SO-101 arm as the next step. Failures go back into training as data and randomization." width="920">
+</p>
 
 ## Core Architecture
 
 | Path | Content |
 |---|---|
-| `robot_control_mdps/` | Course part: robot control, kinematics, MDPs. |
 | `imitation_learning/` | Course part: behavior cloning, DAgger, teleoperation. |
 | `reinforcement_learning/` | Course part: DQN, PPO and SAC without an RL library. The exercise files come from the course base (see References). |
 | `slurms/` | Slurm scripts for the cluster: RL training, imitation learning, browser views. |
 | `tools/` | CPU MuJoCo cross-check of a GPU-trained policy, TensorBoard to Rerun converter, recordings page, PoRA notebook checker. |
 | `fundamentals/` | Lessons from books, courses and papers as tested code. First lesson: closed-loop control, `fundamentals/closed_loop/README.md`. |
-| `pora_work/` | Your work copy of the PoRA exercise notebooks, with `STATUS.md`. |
 | `integrations/robodojo/` | RoboDojo policy server for our policies and an SO-101 MuJoCo client. |
 | `integrations/ros2/` | ROS 2 lab: the simulated SO-101 behind ROS topics. |
 | `isaac-sim/` | TurtleBot3 Lime lab: 6 tutorials on control, bias-aware EKF fusion, EKF-SLAM, TSDF mapping and PPO. They run on a NumPy twin of the robot, on the CPU. |
 | `vla/` | VLA lessons. Tutorials 01 to 06, adapted from `third_party/urdf2vla`, run on the CPU with a NumPy tabletop simulator. Small policies in 8 closed-loop episodes: flow matching over ZeroMQ 6 of 8, ACT 8 of 8. The public `pi05_libero` checkpoint solved 1,933 of 2,000 LIBERO trials (`vla/libero_eval/`). |
 | `third_party/` | Upstream repositories as git submodules (including `turtlebot3-lime-isaac-sim` and `urdf2vla`). |
-
-The public copy leaves out the parts of this table that are private or have no license.
-These are `pora_work/` and the 152 course base files.
-Thus the public copy has no `robot_control_mdps/`. In it, `imitation_learning/` and `reinforcement_learning/` keep only our own files.
 
 ## Prerequisites
 
@@ -90,8 +75,6 @@ Start at step 1, or at the first step that is new to you. Each step builds on th
 | 1. Math | Drag the numbers of the core formulas and watch a plot answer: Gaussians, Bayes' rule, Kalman filter, LQR, PPO. | [`interactive_math/`](interactive_math/) |
 | 2. Mobile robotics | Write the algorithms of a full course yourself: motion models, filters, mapping, SLAM, scan matching. | [`mobile_robotics/`](mobile_robotics/README.md), then `pixi run --frozen -e pora mr-status` |
 | 3. Fundamentals | Read a lesson, run its tests, change one parameter and compare the figures. | [`fundamentals/`](fundamentals/), then `pixi run --frozen -e pora fund-test` |
-| 4. Book exercises | Fill the exercise blocks of the notebooks of the book "Principles of Robot Autonomy". | `pora_work/`, then `pixi run --frozen -e pora pora-status` |
-| 5. Reinforcement learning | Write DQN, PPO and SAC yourself, then train them in simulation. | `reinforcement_learning/`, then `pixi run --frozen rl-smoke-a` |
 | 6. Imitation learning | Train behavior cloning and DAgger, then action chunking and vision-language-action policies. | `imitation_learning/`, then [`vla/`](vla/README.md) |
 | 7. Toward the real arm | Check a trained policy in CPU MuJoCo, serve it, and drive the simulated arm through ROS 2. | [`integrations/`](integrations/), then `pixi run --frozen -e ros ros-smoke` |
 
@@ -124,6 +107,8 @@ The complete reference list is in [third_party/REFERENCES.md](third_party/REFERE
 | Optimal control | [TinySDP](https://github.com/A2R-Lab/TinySDP), [GLASS](https://github.com/A2R-Lab/GLASS), [MPCGPU](https://github.com/A2R-Lab/MPCGPU), [arXiv 2610.29187](https://arxiv.org/abs/2610.29187) |
 
 ## License
+
+Copyright 2026 Aytac Oezkan
 
 The [Apache License 2.0](LICENSE) covers the original work in this repository.
 Third-party material keeps its own terms. [NOTICE](NOTICE) lists each exception, for example the git submodules under `third_party/`.

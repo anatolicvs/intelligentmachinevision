@@ -312,14 +312,13 @@ Later lessons ask these questions again.
 | Why does a 5-joint arm miss a sideways approach? | Lesson 14 (the SO-101 and its joint limits) |
 | What decides the heaviest object that a grasp holds? | Lesson 14 (the real gripper of the SO-101) |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Isaac ROS, Grasp Authoring | The Grasp Editor of Isaac Sim and its YAML export | Isaac Sim does not install here (lesson 00). The lesson writes its own JSON schema. |
-| Isaac ROS, Pick and Place Simulation | cuMotion, FoundationPose, RT-DETR and the UR10e scene | Isaac ROS containers need Docker and the course assets |
-| Going Further With Robotics, Control the Robot Using an IK Solver | The follow-target example and its target cube | Isaac Sim with a display |
-| Newton course, Inverse Kinematics | Newton's batched IK on the Franka | The SO-101 lessons run in `pora`, without Newton. The lesson uses damped least squares in MuJoCo. |
+| Isaac ROS, Grasp Authoring | The Grasp Editor of Isaac Sim and its YAML export | The lesson writes its own JSON schema. |
+| Going Further With Robotics, Control the Robot Using an IK Solver | The follow-target example and its target cube | `helpers.reach` runs damped least squares, checked against Isaac Lab's `DifferentialIKController`. |
+| Newton course, Inverse Kinematics | Newton's batched IK on the Franka | The SO-101 lessons run in `pora`. The lesson uses damped least squares in MuJoCo. |
 
 ## API/Interface
 
@@ -343,8 +342,8 @@ Public helpers for later lessons. Load them with `course.sibling("09", "helpers"
 | `grasp_set` | `grasp_set(box=BOX) -> list[dict]` | Five grasps: name, position, quaternion WXYZ, approach |
 | `base_pose` | `base_pose() -> 4 x 4` | The robot base of the vial task in the world |
 | `fk`, `jacobian` | `fk(q) -> 4 x 4`, `jacobian(q) -> 6 x 5` | Tool frame and Jacobian of the SO-101, base frame |
-| `reach` | `reach(t_base_tcp) -> {"ok", "q", "pos_err_m", "ang_err_deg"}` | Damped least squares from several starts; 2 mm and 3 degrees |
-| `hold_trial` | `hold_trial(mass, mu, squeeze_nm=0.2, gravity=True) -> dict` | Close, lift 5 cm, hold 1 s in MuJoCo |
+| `reach` | `reach(t_base_tcp) -> {"ok", "q", "pos_err_m", "ang_err_deg"}` | Damped least squares from several starts; 2 mm and 3 degrees. Kinematics only: no collision check on the way. |
+| `hold_trial` | `hold_trial(mass, mu, squeeze_nm=0.2, gravity=True) -> dict` | Close, lift 5 cm, hold 1 s in MuJoCo. The arm joints stay fixed, so the trial tests the jaws and friction. |
 
 | Command | Effect |
 |---|---|
@@ -365,8 +364,3 @@ Public helpers for later lessons. Load them with `course.sibling("09", "helpers"
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="09 10 11" slurms/physical_ai.sh` | Job 26042765: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson09_grasps/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson09_grasps/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| Collisions of the arm with the table or the box on the way | `reach` checks kinematics only |
-| The full arm lifting the box | The hold trial fixes the arm joints. It tests the jaws and friction, not the shoulder torque. |

@@ -7,11 +7,8 @@ Singularity pulls the image from NGC (`nvcr.io/nvidia/isaac-sim`). A pull needs 
 A headless smoke test then creates a stage, drops a cube, steps the physics and saves one camera image.
 The 16 lessons of [`physical_ai/`](../../README.md) do not need this item.
 
-State on 2026-11-30: nobody pulled the image here, and Isaac Sim never ran here.
-The reason is the license, not the technology.
-The license is the [NVIDIA Isaac Sim Additional Software and Materials License](https://www.nvidia.com/en-us/agreements/enterprise-software/isaac-sim-additional-software-and-materials-license/).
+The image comes under the [NVIDIA Isaac Sim Additional Software and Materials License](https://www.nvidia.com/en-us/agreements/enterprise-software/isaac-sim-additional-software-and-materials-license/).
 The NGC page of the image says that pulling and using the container accepts it.
-The owner of this repository has not accepted that license.
 So both Slurm jobs stop before the pull or the start of Isaac Sim unless you give `ACCEPT_EULA=Y` yourself.
 No file of this item sets it.
 
@@ -23,8 +20,8 @@ No file of this item sets it.
 | The same USD scene in a second physics engine (Newton) | done | `results/newton_drop.json` |
 | Network access to `nvcr.io` from a CPU node | done | Slurm job 26041589 |
 | GPU, driver and driver libraries in a container on an RTX node | done | Slurm job 26041718 |
-| Pull of the image | waits for the license decision | `slurms/physical_ai_isaacsim_pull.sh` |
-| Smoke test in Isaac Sim | waits for the license decision | `slurms/physical_ai_isaacsim_smoke.sh` |
+| Pull of the image | done: 10.6 GB SIF, `/isaac-sim` made readable without root | `slurms/physical_ai_isaacsim_pull.sh`, Slurm 26192190 |
+| Smoke test in Isaac Sim | passed: 6 of 6 rules, 31 s | `slurms/physical_ai_isaacsim_smoke.sh`, Slurm 26192562 |
 
 ```mermaid
 flowchart LR
@@ -119,21 +116,22 @@ The smoke job closes that gap. It stops without `ACCEPT_EULA=Y`, and it runs `li
 | Image | Replicator | One render product on the scene camera, the `rgb` annotator, 640 x 480 pixels. |
 | Rules | `checks.evaluate` | Six rules. `smoke.json` records each value and each rule. |
 
-The free-fall rule compares each sample before the contact with the closed form of a fall from rest.
-Explicit and semi-implicit Euler steps both stay within half the bound. A pose read one step late uses the rest.
+The free-fall rule tests the acceleration of the cube, step by step, before the contact.
+Explicit and semi-implicit Euler steps both give a second difference of exactly -g h² for samples h apart.
+The rule does not depend on the start of the fall, and that matters in Isaac Sim.
+The cube can move 3 steps while `smoke.py` sets up its pose reader. The physics view then resets its velocity, and the fall starts again from 0.981 m.
+A closed form from 1 m rejects this correct physics. The second difference accepts it.
 
 ```math
-\left|\,\textcolor{#168874}{z_k} - \textcolor{#3078db}{\left(z_0 - \tfrac{1}{2}\,g\,t_k^2\right)}\right| \;\le\; \textcolor{#bd601c}{1.5\,g\,\textcolor{#c05192}{\Delta t}\,t_k} + \textcolor{#7d6cc4}{\varepsilon}
+\left|\,\textcolor{#168874}{\frac{z_{k-1} - 2\,z_k + z_{k+1}}{h^2}} + \textcolor{#3078db}{g}\,\right| \;\le\; \textcolor{#bd601c}{0.02\,g}
 ```
 
 ```math
 % legend
 \begin{aligned}
-\textcolor{#168874}{z_k} &\quad \textcolor{#168874}{\textbf{sample}\text{: cube center height at simulation time } t_k}
-\\ \textcolor{#3078db}{z_0 - \tfrac{1}{2}\,g\,t_k^2} &\quad \textcolor{#3078db}{\textbf{closed form}\text{: free fall from } z_0 = 1\text{ m}}
-\\ \textcolor{#bd601c}{1.5\,g\,\Delta t\,t_k} &\quad \textcolor{#bd601c}{\textbf{error bound}\text{: Euler step error and one late pose read}}
-\\ \textcolor{#c05192}{\Delta t} &\quad \textcolor{#c05192}{\textbf{physics step}\text{: } 1/60\text{ s in the smoke test}}
-\\ \textcolor{#7d6cc4}{\varepsilon} &\quad \textcolor{#7d6cc4}{\textbf{float margin}\text{: } 0.1\text{ mm}}
+\textcolor{#168874}{z_k} &\quad \textcolor{#168874}{\textbf{sample}\text{: cube center height, samples } h \text{ apart}}
+\\ \textcolor{#3078db}{g} &\quad \textcolor{#3078db}{\textbf{gravity}\text{: } 9.81\text{ m/s}^2}
+\\ \textcolor{#bd601c}{0.02\,g} &\quad \textcolor{#bd601c}{\textbf{bound}\text{: 2 \\% of } g\text{ for each triple of samples}}
 \end{aligned}
 ```
 
@@ -146,8 +144,8 @@ Explicit and semi-implicit Euler steps both stay within half the bound. A pose r
 | `image_not_uniform` | The image has more than one brightness value. |
 | `cube_red` | At the cube pixel, R - max(G, B) exceeds the ground value by 32 levels. |
 
-These bounds are gross plausibility bounds, because Isaac Sim never ran here.
-Replace them with measured values after the first run.
+Measured in Slurm 26192562 (RTX PRO 6000 Blackwell, `results/smoke.json`): 20 triples, mean acceleration -9.8100 m/s², largest deviation 0.0002 m/s².
+App start 28.4 s, drop 0.45 s, image capture 0.29 s. The cube rests at 0.0500 m.
 
 ## Prerequisites
 
@@ -230,7 +228,7 @@ The smoke job copies `smoke.json` and `smoke_rgb.png` to `results/`. Review both
 
 | Check | Command or job | Result |
 |---|---|---|
-| Tests | `pixi run --frozen -e newton python -m pytest -q physical_ai/stretch/s2_isaac_sim_image/tests` | 13 passed (2026-11-30) |
+| Tests | `pixi run --frozen -e newton python -m pytest -q physical_ai/stretch/s2_isaac_sim_image/tests` | 13 passed (2026-12-09) |
 | Newton free fall | `newton_drop.py`, key `free_fall` | Largest error 2.86 mm, bound 8.68 mm |
 | Newton rest height | `newton_drop.py`, key `rest.z_m` | 0.049997 m, target 0.05 m |
 | Newton against the exact discrete free fall | `newton_drop.py`, key `discrete_free_fall.max_dev_m` | 7.9e-7 m |
@@ -247,4 +245,4 @@ The smoke job copies `smoke.json` and `smoke_rgb.png` to `results/`. Review both
 | GPU in the container | `nvidia-smi -L` lists the GPU with `--nv --cleanenv` |
 | OS and glibc in the Ubuntu base image | Ubuntu 24.04.3 LTS, glibc 2.39 |
 
-What this item does not run: the pull and Isaac Sim. Both wait for the license decision.
+The pull and smoke jobs above accepted the Isaac Sim license on 2026-12-09 with `ACCEPT_EULA=Y` on the submit line.

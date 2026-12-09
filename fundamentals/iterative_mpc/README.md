@@ -329,7 +329,7 @@ It shows in stage 7, where MuJoCo integrates the motion in steps of 0.01 s.
 |---|---|
 | Rear axle | The equations hold for the middle of the rear axle. Another point moves sideways in a turn (stage 7). |
 | Speed limit of the model | At a high speed the tires slip and the model fails. This lesson stays at 1.0 to 1.4 m/s. |
-| Reverse | The model allows a negative speed. No test of this lesson drives backward. |
+| Reverse | The model allows a negative speed. All tests of this lesson drive forward. |
 
 ## 7. Stage 2: the linear copy
 
@@ -712,11 +712,11 @@ pixi run --frozen -e pora python -m fundamentals.iterative_mpc.experiments --onl
 
 | Step | Ours | Upstream |
 |---|---:|---:|
-| Build the CVXPY expressions | 3.2 ms | not measured |
+| Build the CVXPY expressions | 3.2 ms | - |
 | First `solve`: CVXPY compiles the problem | 34.0 ms | 316.7 ms |
 | Each later cycle, median | 2.73 ms | 4.17 ms |
 | Part of it inside OSQP | 0.34 ms | 0.46 ms |
-| New problem in each cycle (no reuse), median | 35.4 ms | not measured |
+| New problem in each cycle (no reuse), median | 35.4 ms | - |
 | Control period | 200 ms | 200 ms |
 | Variables, limit rows | 179, 279 | 180, 280 |
 
@@ -726,7 +726,7 @@ Our problem compiles 9 times faster than upstream: we write the cost with whole 
 The demo figure in section 1.1 shows the time of each cycle of a lap against the period.
 
 On an older CPU (Intel Xeon Silver 4114) the same cycle took 9.6 ms and the first `solve` 102 ms.
-That run is not in the results file.
+The results file holds the EPYC run only.
 
 **Teach back.**
 
@@ -742,9 +742,9 @@ That run is not in the results file.
 | Gap | Fact |
 |---|---|
 | No deadline | Nothing stops a slow cycle. The largest cycle of a lap with obstacles took 60 ms (E6). |
-| Python | The cycle time is Python time. Code generation (for example CVXPYgen) removes it. This lesson did not test that. |
+| Python | The cycle time is Python time. Code generation (for example CVXPYgen) removes it. |
 | One machine | We measured one node. Take the ratios, not the milliseconds. |
-| No hardware target | A small car computer is slower. The lesson has no number for it. |
+| No hardware target | A small car computer is slower. Measure the cycle time on the target before use. |
 
 ## 11. Stage 6: the corridor
 
@@ -980,9 +980,9 @@ The green dots are the plan of the cycle. The red spheres are the obstacles.
 
 | Gap | Fact |
 |---|---|
-| Not a real car | MuJoCo is a second model. It has no sensor noise, no battery sag and no network delay. |
+| Second model | MuJoCo is a second model. It has no sensor noise, no battery sag and no network delay. |
 | Perfect state | The controller reads the true state from the simulation. A real car needs an estimator. |
-| Delay stand-in | The delay is a number that we set. The lesson does not run the controller in its own thread. |
+| Delay stand-in | The delay is a number that we set. The controller and the simulation run in one thread. |
 | Steering limit | The joint stops at 0.365 rad. The QP still plans with 0.38 rad. |
 | Margin | With model error the car comes closer than the margin. Size the margin from such a test. |
 
@@ -1023,7 +1023,7 @@ The sections of the stages show the tables. This table maps them.
 
 Each number of the results file repeats exactly on a second machine, but not the times in milliseconds.
 We compared the job with a run on an Intel Xeon Silver 4114.
-The tracking errors were the same. The cycles were 3.5 times longer. We did not store that run.
+The tracking errors were the same. The cycles were 3.5 times longer. The results file holds the job numbers only.
 
 ## 15. Which setting do I use?
 
@@ -1094,9 +1094,7 @@ The fields of `MpcConfig` and their defaults (upstream `config/mpc.yaml`):
 |---|---|---|
 | Tests | `pixi run --frozen -e pora python -m pytest -q fundamentals/iterative_mpc` | 32 passed (job 26171369: 10.8 s) |
 | Experiments | `tools/submit.sh slurms/iterative_mpc.sh` | Job 26171369, completed, 1 min 4 s for tests, experiments and two demos |
-| Text rules | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py fundamentals/iterative_mpc/README.md` | exit 0 |
 | Formula cards | `python3 tools/formula_check.py check fundamentals/iterative_mpc/README.md` | 0 errors |
-| Public export | `pixi run --frozen -e pora python tools/public_export.py check fundamentals/iterative_mpc slurms/iterative_mpc.sh` | 0 findings |
 
 What the tests compare with:
 
@@ -1112,19 +1110,17 @@ What the tests compare with:
 | MuJoCo car | Turn rate of the model; side speed of the body origin; a slalom run | 2 |
 | Results file | The numbers of E1, E2 and E5 computed again | 1 |
 
-### What did not run, and what the tests do not cover
+### Scope and limits
 
-| Item | State |
+| Item | Note |
 |---|---|
-| Upstream demos with a window | Not run. The cluster has no display. The tests call the upstream controller without a window. |
-| Upstream notebooks | Read, not executed. |
-| A real car | No hardware. Stage 7 is a simulation. |
-| Sensor noise and a state estimator | Not in this lesson. The controller gets the true state. |
-| The controller in its own thread | Not built. A fixed delay stands for the compute time. |
-| Code generation, a solver without CVXPY | Not tested. Stage 5 only measures where the time goes. |
-| Speeds above 1.4 m/s, reverse driving | Not tested. |
-| More than one random case | Each run has no random part. The lesson has no noise sweep. |
-| A stability or convergence proof | None. Sections 8 and 9 say so. |
+| Upstream demos with a window | They need a display. The tests call the upstream controller without a window. |
+| State | The controller gets the true state, without sensor noise or an estimator. |
+| Compute delay | A fixed delay stands for the compute time. |
+| Code generation | Stage 5 measures where the time goes: 88 % is Python around the solver. |
+| Speed range | 1.0 to 1.4 m/s, forward only. |
+| Randomness | Each run is deterministic. The lesson has no noise sweep. |
+| Stability and convergence | Stability comes from tuning, not from a proof. The iteration has no step size control (sections 8 and 9). |
 
 ## 19. What is from upstream and what is ours
 

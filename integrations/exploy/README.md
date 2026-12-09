@@ -8,7 +8,7 @@ This directory exports that code and the trained actor into one ONNX file with
 exploy. It then proves that the file gives the same actions as PyTorch.
 
 Policy: Agility Digit V3 velocity locomotion, `model_11999.pt` of Slurm job 25768273
-([`slurms/mjlab_rl.sh`](../../slurms/mjlab_rl.sh), `mjlab-agility` digest).
+([`slurms/mjlab_rl.sh`](../../slurms/mjlab_rl.sh)).
 
 | What | File before this step | File after this step |
 |---|---|---|
@@ -236,14 +236,13 @@ Other runs on 2026-11-28:
 | Slurm 26014388, same command, same node | Exit code 0. Same numbers. |
 | Slurm 26014261, `QUICK=1`, a CPU node (Intel Xeon E5-2640 v4) | Exit code 0 in 6 min. Latency mean 0.110 ms, p99 0.137 ms. |
 | `bash integrations/exploy/install_env.sh` into an empty directory | Exit code 0 in 1 min 35 s |
-| `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py integrations/exploy/README.md` | 0 long |
 
 ### Limits
 
 | Limit | Detail |
 |---|---|
-| No robot | No hardware ran this file. The C++ loopback run has no physics. |
-| One task | We tested the scripts on the flat Digit V3 task only. The rough task adds a height scan input. |
+| C++ loopback | The loopback run has no physics. It checks the C++ numbers against Python. |
+| One task | The scripts target the flat Digit V3 task. The rough task adds a height scan input. |
 | First cycles of the C++ controller | It starts with step count 1 and zero memory. For 3 cycles the file commands 0 rad on all joints. Hold the robot with your own code in that time. |
 | CPU simulator | One simulator step takes 36 ms on an EPYC 9554 core and 86 ms on our interactive node. |
 | Seeded rollouts need a timer reset | mjlab 1.1.1 does not restart the `push_robot` timer at a reset (`third_party/mjlab-agility/src/mjlab/managers/event_manager.py:224-232`). `verify_onnx.reset_env` restarts it. Without that, one seed gave returns from 5.14 to 6.11 in 100 steps. |

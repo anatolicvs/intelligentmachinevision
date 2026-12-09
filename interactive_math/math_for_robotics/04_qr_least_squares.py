@@ -1,0 +1,575 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "marimo>=0.23.3",
+#     "wigglystuff==0.6.2",
+#     "numpy",
+# ]
+# ///
+
+import marimo
+
+__generated_with = "0.26.0"
+app = marimo.App(width="medium")
+
+with app.setup:
+    import math
+
+    import numpy as np
+
+
+@app.function
+def unit_roundoff():
+    """Machine epsilon of float64: 2^-52, about 2.2e-16."""
+    return float(np.finfo(float).eps)
+
+
+@app.function
+def conditioned_matrix(kappa, m=6, n=40, seed=0):
+    """A = U diag(s) V^T with seeded random orthonormal U (n x n) and V (m x m).
+
+    The singular values s fall in equal ratios from 1 to 1/kappa, so the condition number of A is kappa.
+    Returns (A, U): column m of U is a unit vector orthogonal to the range of A.
+    """
+    rng = np.random.default_rng(seed)
+    U = np.linalg.qr(rng.normal(size=(n, n)))[0]
+    V = np.linalg.qr(rng.normal(size=(m, m)))[0]
+    s = np.logspace(0.0, -math.log10(kappa), m)
+    return (U[:, :m] * s) @ V.T, U
+
+
+@app.function
+def gram_schmidt_qr(A):
+    """QR by Gram-Schmidt with normalization, in the modified order: A = Q R, R upper triangular.
+
+    After q_k is known, its part is removed from all later columns at once (modified Gram-Schmidt).
+    """
+    n, m = A.shape
+    V = np.array(A, dtype=float)
+    Q, R = np.zeros((n, m)), np.zeros((m, m))
+    for k in range(m):
+        R[k, k] = np.linalg.norm(V[:, k])
+        Q[:, k] = V[:, k] / R[k, k]
+        R[k, k + 1:] = Q[:, k] @ V[:, k + 1:]
+        V[:, k + 1:] -= np.outer(Q[:, k], R[k, k + 1:])
+    return Q, R
+
+
+@app.function
+def back_substitute(R, z):
+    """Solve R x = z for upper triangular R, from the last row up."""
+    x = np.zeros(len(z))
+    for i in range(len(z) - 1, -1, -1):
+        x[i] = (z[i] - R[i, i + 1:] @ x[i + 1:]) / R[i, i]
+    return x
+
+
+@app.function
+def ls_solutions(A, b):
+    """The least-squares answer by three routes.
+
+    Normal equations: solve (A^T A) x = A^T b. Householder QR (numpy, LAPACK geqrf): R x = Q^T b.
+    Gram-Schmidt QR: factor the extended matrix [A b]; its last column of R holds Q^T b (Björck, 1967).
+    """
+    m = A.shape[1]
+    _, Rb = gram_schmidt_qr(np.column_stack([A, b]))
+    Qh, Rh = np.linalg.qr(A)
+    return {
+        "normal equations": np.linalg.solve(A.T @ A, A.T @ b),
+        "Gram-Schmidt QR": back_substitute(Rb[:m, :m], Rb[:m, m]),
+        "Householder QR": back_substitute(Rh, Qh.T @ b),
+    }
+
+
+@app.function
+def ls_problem(kappa, resid, m=6, seed=0):
+    """A test problem with a known answer x: b = A x + resid ||A x|| u, u a unit vector orthogonal to range(A).
+
+    So resid = tan(theta), with theta the angle between b and the range of A.
+    """
+    A, U = conditioned_matrix(kappa, m, seed=seed)
+    x = np.random.default_rng(seed + 100).normal(size=m)
+    y = A @ x
+    return A, y + resid * np.linalg.norm(y) * U[:, m], x
+
+
+@app.function
+def median_errors(qs, ps, m=6, seeds=range(5)):
+    """Median relative error ||x_hat - x|| / ||x|| of each route, over seeds, for each pair (10^q, 10^p)."""
+    names = ("normal equations", "Gram-Schmidt QR", "Householder QR")
+    out = {k: [] for k in names}
+    for q, p in zip(qs, ps):
+        rows = []
+        for seed in seeds:
+            A, b, x = ls_problem(10.0 ** q, 0.0 if p is None else 10.0 ** p, m, seed)
+            sol = ls_solutions(A, b)
+            rows.append([np.linalg.norm(sol[k] - x) / np.linalg.norm(x) for k in names])
+        for name, value in zip(names, np.median(rows, axis=0)):
+            out[name].append(float(value))
+    return out
+
+
+@app.function
+def sci(value, digits=2):
+    """A number as LaTeX for the live text: plain for 0.001 <= |v| < 1000, else m \\times 10^{k}."""
+    v = float(value)
+    if not math.isfinite(v):
+        return r"\infty"
+    if v == 0.0:
+        return "0"
+    if 1e-3 <= abs(v) < 1e3:
+        return f"{v:.{digits + 1}g}"
+    mantissa, exponent = f"{v:.{digits - 1}e}".split("e")
+    return rf"{mantissa} \times 10^{{{int(exponent)}}}"
+
+
+@app.function
+def recall_cards():
+    """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
+    return [
+        ("What does the QR factorization of a tall matrix A with independent columns give?",
+         "A = Q R with Q^T Q = I (orthonormal columns) and R square, upper triangular and invertible. "
+         "Gram-Schmidt with normalization builds both: r_jk = <A_k, q_j>."),
+        ("How does QR solve a least-squares problem?",
+         "A^T A x = A^T b becomes R^T R x = R^T Q^T b, so R x = Q^T b. Back substitution solves it from the last row up."),
+        ("How does QR give the minimum-norm solution of an underdetermined A x = b?",
+         "Factor A^T = Q R. Then x = A^T (A A^T)^-1 b = Q (R^T)^-1 b: one triangular solve and one product."),
+        ("Why do the normal equations lose about twice as many digits as QR?",
+         "kappa(A^T A) = kappa(A)^2, because A^T A = V Sigma^2 V^T. Rounding errors grow with the condition number "
+         "of the system that is solved."),
+        ("What error does a stable QR solver give, as a function of kappa and the residual angle theta?",
+         "About eps (kappa + kappa^2 tan theta). With a small residual QR keeps kappa eps; with a large one the kappa^2 "
+         "term of the problem itself returns."),
+        ("When does QR stop beating the normal equations?",
+         "When tan theta is near 1: the residual is as large as the fit. Then both errors are about kappa^2 eps, "
+         "and only better data or a better model help."),
+    ]
+
+
+@app.function
+def test_gram_schmidt_matches_householder_on_a_well_conditioned_matrix():
+    A = conditioned_matrix(10.0, 6, seed=1)[0]
+    Qg, Rg = gram_schmidt_qr(A)
+    Qh, Rh = np.linalg.qr(A)
+    signs = np.sign(np.diag(Rh))                       # LAPACK may flip the sign of a column
+    assert np.allclose(Qg, Qh * signs, atol=1e-13) and np.allclose(Rg, signs[:, None] * Rh, atol=1e-13)
+
+
+@app.function
+def test_gram_schmidt_reproduces_a_with_triangular_r():
+    for kappa in (10.0, 1e6, 1e9):
+        A = conditioned_matrix(kappa, 7, seed=2)[0]
+        Q, R = gram_schmidt_qr(A)
+        assert np.allclose(np.tril(R, -1), 0.0) and np.all(np.diag(R) > 0)
+        assert np.linalg.norm(A - Q @ R) <= 1e-14 * np.linalg.norm(A)
+
+
+@app.function
+def test_qr_least_squares_equals_the_normal_equations_on_a_good_problem():
+    A, b, _ = ls_problem(10.0, 0.3, 6, seed=3)
+    ref = np.linalg.lstsq(A, b, rcond=None)[0]
+    for x in ls_solutions(A, b).values():
+        assert np.allclose(x, ref, atol=1e-12)
+
+
+@app.function
+def test_minimum_norm_solution_from_the_qr_of_a_transpose():
+    # Underdetermined A x = b with independent rows: x = Q (R^T)^-1 b, with A^T = Q R.
+    rng = np.random.default_rng(4)
+    A, b = rng.normal(size=(3, 7)), rng.normal(size=3)
+    Q, R = np.linalg.qr(A.T)
+    x = Q @ np.linalg.solve(R.T, b)
+    assert np.allclose(A @ x, b, atol=1e-12) and np.allclose(x, np.linalg.pinv(A) @ b, atol=1e-12)
+
+
+@app.function
+def test_normal_equations_square_the_condition_number():
+    for kappa in (1e2, 1e4, 1e6):
+        A = conditioned_matrix(kappa, 6, seed=5)[0]
+        assert abs(np.linalg.cond(A) / kappa - 1.0) < 1e-6
+        assert abs(np.linalg.cond(A.T @ A) / kappa ** 2 - 1.0) < 1e-3
+
+
+@app.function
+def test_error_slopes_are_two_for_normal_equations_and_one_for_qr():
+    # Zero residual, kappa from 10^2 to 10^8: fit log10(error) against log10(kappa). Seeded and deterministic.
+    qs = np.arange(2.0, 8.5, 1.0)
+    err = median_errors(qs, [None] * len(qs))
+    slope = {k: np.polyfit(qs, np.log10(v), 1)[0] for k, v in err.items()}
+    assert 1.6 < slope["normal equations"] < 2.4
+    assert 0.6 < slope["Gram-Schmidt QR"] < 1.4 and 0.6 < slope["Householder QR"] < 1.4
+
+
+@app.function
+def test_a_large_residual_brings_back_the_kappa_squared_term():
+    # kappa = 10^6. QR: 2e-10 level at tan(theta) = 1e-14, near 1e-7 at tan(theta) = 0.1. The normal equations stay near 1e-5.
+    err = median_errors([6.0, 6.0], [-14.0, -1.0])
+    assert err["Householder QR"][1] > 100 * err["Householder QR"][0]
+    assert err["Gram-Schmidt QR"][1] > 100 * err["Gram-Schmidt QR"][0]
+    assert err["normal equations"][1] < 10 * err["normal equations"][0]
+
+
+@app.function
+def test_qr_errors_stay_below_the_first_order_bound():
+    # Seeded grid; the bound eps (kappa + kappa^2 tan theta) holds here with a factor below 1 (measured: about 0.1).
+    eps = unit_roundoff()
+    qs = [2.0, 4.0, 6.0, 8.0] * 4
+    ps = [-12.0] * 4 + [-6.0] * 4 + [-2.0] * 4 + [0.0] * 4
+    err = median_errors(qs, ps)
+    for i, (q, p) in enumerate(zip(qs, ps)):
+        bound = eps * (10.0 ** q + 10.0 ** (2 * q) * 10.0 ** p)
+        assert err["Householder QR"][i] < bound and err["Gram-Schmidt QR"][i] < bound
+
+
+@app.function
+def test_back_substitution_matches_a_general_solver():
+    rng = np.random.default_rng(6)
+    R = np.triu(rng.normal(size=(8, 8))) + 4.0 * np.eye(8)
+    z = rng.normal(size=8)
+    assert np.allclose(back_substitute(R, z), np.linalg.solve(R, z), atol=1e-13)
+
+
+@app.cell
+def _():
+    import marimo as mo
+    from wigglystuff import ObservablePlot, TangleLatex
+
+    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    DATA = {"light": "#147a68", "dark": "#5ed5bd"}
+    MODEL = {"light": "#6f5cbd", "dark": "#b9a8ff"}
+    return DATA, MODEL, ObservablePlot, TangleLatex, mo
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # Least squares by QR: never square the condition number
+
+    A robot calibrates its IMU during the warm-up. Temperature and time both rise, so two columns of the regressor matrix point almost the same way.
+    A solver that forms $A^\top A$ then throws away about twice as many digits as needed.
+    The QR factorization solves the same least-squares problem and keeps those digits.
+    That holds as long as the model fits the data well.
+
+    | Where this idea lives in the repository | File |
+    |---|---|
+    | Normal equations and their cost | [`foundations/07_least_squares.py`](../foundations/07_least_squares.py) |
+    | Classical against modified Gram-Schmidt: which $Q$ stays orthonormal | [`linear_algebra/04_gram_schmidt_qr.py`](../linear_algebra/04_gram_schmidt_qr.py) |
+    | Scale and shift fit between two depth maps | [`integrations/vipe/depth_align.py`](../../integrations/vipe/depth_align.py) |
+    | Orthogonal bases of functions | [`01_projection_theorem.py`](01_projection_theorem.py) |
+
+    Notation: $A$ has $n = 40$ rows (readings) and $m$ columns (unknowns). $\kappa(A) = \sigma_{\max}/\sigma_{\min}$ is its condition number.
+    $\varepsilon = 2^{-52} \approx 2.2 \times 10^{-16}$ is the rounding unit of float64.
+    Each test matrix is $A = U \Sigma V^\top$ with seeded random orthonormal $U$ and $V$.
+    Its singular values fall in equal ratios from 1 to $1/\kappa$, so you can turn $\kappa$ like a dial.
+    The true answer $x^\star$ is known. Each curve is the median over three to five seeds.
+
+    Source: ROB 501, Mathematics for Robotics, University of Michigan ([course repository](https://github.com/michiganrobotics/rob501)).
+    The textbook by J. Grizzle (2022) proves the QR factorization by Gram-Schmidt as Theorem 4.2 (page 70).
+    Examples 4.4 and 4.5 (pages 70 and 71) solve over- and underdetermined systems with it.
+    Lecture 16 of the 2018 notes covers the same material.
+    The error rates come from Higham, Accuracy and Stability of Numerical Algorithms (2nd edition, 2002), chapters 19 and 20.
+    This notebook copies no text, code or figure of the course. The words, numbers and code are our own.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 1. QR turns the normal equations into a triangular system
+
+    Gram-Schmidt with normalization turns the columns of $A$ into orthonormal vectors, so $A = QR$ with $Q^\top Q = I$ and $R$ upper triangular.
+    Insert this into the normal equations $A^\top A\,\hat x = A^\top b$: $R^\top R\,\hat x = R^\top Q^\top b$, so $R\,\hat x = Q^\top b$.
+    Back substitution solves this triangular system from the last row up, without an inverse.
+    The point is what the computer never forms: $A^\top A$, whose condition number is $\kappa(A)^2$.
+    The solver works with $R$ instead, and $\kappa(R) = \kappa(A)$.
+    Here the readings fit the model exactly, so any error comes from rounding.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(DATA, MODEL, TangleLatex, mo):
+    exact = mo.ui.anywidget(
+        TangleLatex(
+            latex=(
+                r"\begin{aligned}"
+                r"\kappa(A) &= 10^{\note{qq}{\tangle{q}}} \\"
+                r"A &\in \mathbb{R}^{40 \times \note{mm}{\tangle{m}}},\quad b = A x^\star"
+                r"\end{aligned}"
+            ),
+            parameters={
+                "q": {"value": 6.0, "min_value": 0.0, "max_value": 12.0, "step": 0.25, "digits": 2, "color": MODEL},
+                "m": {"value": 6, "min_value": 2, "max_value": 10, "step": 1, "digits": 0, "color": DATA},
+            },
+            notes={"qq": "log10 of the condition number", "mm": "number of unknowns"},
+            theme="light",
+        )
+    )
+    return (exact,)
+
+
+@app.cell(hide_code=True)
+def _(ObservablePlot, exact, mo):
+    _q, _m = exact.values["q"], int(round(exact.values["m"]))
+    _q0, _m0 = exact.committed_values["q"], int(round(exact.committed_values["m"]))
+    _eps = unit_roundoff()
+    _qs = np.arange(0.0, 12.01, 0.5)
+    _curve = median_errors(_qs, [None] * len(_qs), _m)
+    err1 = {k: v[0] for k, v in median_errors([_q], [None], _m).items()}
+    _power = 'const power = (d) => "10" + String(Math.round(Math.log10(d))).replace("-", "⁻").replace(/[0-9]/g, (c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]);'
+    _rows = [{"k": float(10.0 ** q), "e": float(np.clip(v, 1e-17, 100.0)), "method": name}
+             for name, vals in _curve.items() for q, v in zip(_qs, vals)]
+    _guide = [{"k": float(10.0 ** q), "e": float(np.clip(g, 1e-17, 100.0)), "rule": label}
+              for q in _qs for label, g in (("κε", 10.0 ** q * _eps), ("κ²ε", 10.0 ** (2 * q) * _eps))]
+    err_plot = ObservablePlot(
+        _power + """
+        return Plot.plot({
+            width, height, marginLeft: 50,
+            x: { type: "log", domain: [1, 1e12], ticks: [1, 1e3, 1e6, 1e9, 1e12], tickFormat: power, label: "condition number κ(A)" },
+            y: { type: "log", domain: [1e-17, 100], ticks: [1e-16, 1e-12, 1e-8, 1e-4, 1], tickFormat: power, grid: true, label: "relative error of x̂" },
+            color: { legend: true, domain: ["normal equations", "Gram-Schmidt QR", "Householder QR"], range: ["#b45b1b", "#246bce", "#222222"] },
+            marks: [
+                Plot.line(guide, { x: "k", y: "e", z: "rule", stroke: "#888888", strokeDasharray: "2,3" }),
+                Plot.text(guide.filter((d) => d.k === 1e4), { x: "k", y: "e", text: "rule", dy: -8, fill: "#444444" }),
+                Plot.ruleX([k0], { stroke: "#888888", strokeDasharray: "4,4" }),
+                Plot.ruleX([k], { stroke: "#6f5cbd", strokeWidth: 1.5 }),
+                Plot.line(rows, { x: "k", y: "e", stroke: "method", strokeWidth: 2 }),
+            ],
+        });
+        """,
+        variables={"rows": _rows, "guide": _guide, "k": float(10.0 ** _q), "k0": float(10.0 ** _q0)},
+        width=560,
+        height=320,
+    )
+    _keep = {k: max(0.0, -math.log10(max(v, 1e-17))) for k, v in err1.items()}
+    mo.vstack(
+        [
+            exact,
+            err_plot,
+            mo.md(
+                rf"""
+                At $\kappa = {sci(10.0 ** _q)}$ with $m = {_m}$ unknowns, the relative errors of $\hat x$ are:
+                normal equations ${sci(err1["normal equations"])}$, Gram-Schmidt QR ${sci(err1["Gram-Schmidt QR"])}$, Householder QR ${sci(err1["Householder QR"])}$.
+                That is about {_keep["normal equations"]:.0f}, {_keep["Gram-Schmidt QR"]:.0f} and {_keep["Householder QR"]:.0f} correct digits.
+                The purple line is your $\kappa$; dashed gray is the value before your last drag. Errors above $10^2$ sit on the top edge.
+                Dotted: the rates $\kappa\varepsilon$ and $\kappa^2\varepsilon$.
+                """
+            ),
+        ],
+        gap=0.6,
+    )
+    return (err1,)
+
+
+@app.cell(hide_code=True)
+def _(err1, exact, mo):
+    _ratio = err1["normal equations"] / max(err1["Householder QR"], 1e-300)
+    mo.md(rf"""
+    **Analogy.** Squaring the condition number is like photocopying a photocopy. Each copy loses detail at the same rate, so two copies lose twice as much.
+
+    **Do.** Predict first, then drag to check:
+
+    1. Drag $\kappa$ to $10^6$. How many digits does each route keep?
+    2. Find the $\kappa$ where the normal equations give no correct digit at all.
+    3. Change the number of unknowns. Do the slopes change?
+
+    **Observe.** Here the normal equations have ${sci(_ratio)}$ times the error of Householder QR.
+    The QR curves follow the $\kappa\varepsilon$ rate; the normal equations follow $\kappa^2\varepsilon$ and reach 1 near $\kappa = 10^8$.
+    So at $\kappa = 10^{{{exact.values["q"]:.2f}}}$ the normal equations waste about $\log_{{10}}\kappa$ digits that QR keeps.
+    Gram-Schmidt QR on the extended matrix $[A\ b]$ is as good as Householder here, although its $Q$ alone is not orthonormal.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 2. A large residual brings the square back
+
+    Real readings do not fit the model exactly. Let $\theta$ be the angle between $b$ and the range of $A$, so $\tan\theta = \|b - A x^\star\|/\|A x^\star\|$.
+    Perturbation theory says that the problem itself amplifies a relative change $\varepsilon$ of the data by about $\kappa + \kappa^2\tan\theta$.
+    A stable solver such as QR reaches this limit, and no solver beats it.
+    So QR keeps its advantage only while $\tan\theta$ stays below about $1/\kappa$. Beyond that point, the data limit the answer, not the method.
+    Source: Higham (2002), chapter 20, and Golub and Van Loan, Matrix Computations (4th edition, 2013), section 5.3.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(DATA, MODEL, TangleLatex, mo):
+    resid = mo.ui.anywidget(
+        TangleLatex(
+            latex=(
+                r"\begin{aligned}"
+                r"\kappa(A) &= 10^{\note{qs}{\tangle{q}}} \\"
+                r"\tan\theta &= \|b - A x^\star\| / \|A x^\star\| = 10^{\note{pp}{\tangle{p}}}"
+                r"\end{aligned}"
+            ),
+            parameters={
+                "q": {"value": 6.0, "min_value": 1.0, "max_value": 8.0, "step": 0.25, "digits": 2, "color": MODEL},
+                "p": {"value": -3.0, "min_value": -14.0, "max_value": 0.0, "step": 0.5, "digits": 1, "color": DATA},
+            },
+            notes={"qs": "log10 of the condition number", "pp": "log10 of the relative residual: how badly the model fits"},
+            theme="light",
+        )
+    )
+    return (resid,)
+
+
+@app.cell(hide_code=True)
+def _(ObservablePlot, mo, resid):
+    _q, _p = resid.values["q"], resid.values["p"]
+    _q0 = resid.committed_values["q"]
+    _eps = unit_roundoff()
+    _ps = np.arange(-14.0, 0.01, 0.5)
+    _curve = median_errors([_q] * len(_ps), list(_ps), seeds=range(3))
+    _curve0 = (_curve if _q0 == _q else median_errors([_q0] * len(_ps), list(_ps), seeds=range(3)))["Householder QR"]
+    err2 = {k: v[0] for k, v in median_errors([_q], [_p]).items()}
+    err2["bound"] = _eps * (10.0 ** _q + 10.0 ** (2 * _q + _p))
+    err2["cross"] = -_q
+    _power = 'const power = (d) => "10" + String(Math.round(Math.log10(d))).replace("-", "⁻").replace(/[0-9]/g, (c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]);'
+    _rows = [{"t": float(10.0 ** p), "e": float(np.clip(v, 1e-17, 100.0)), "method": name}
+             for name, vals in _curve.items() for p, v in zip(_ps, vals)]
+    _bound = [{"t": float(10.0 ** p), "e": float(np.clip(_eps * (10.0 ** _q + 10.0 ** (2 * _q + p)), 1e-17, 100.0))} for p in _ps]
+    _before = [{"t": float(10.0 ** p), "e": float(np.clip(v, 1e-17, 100.0))} for p, v in zip(_ps, _curve0)]
+    res_plot = ObservablePlot(
+        _power + """
+        return Plot.plot({
+            width, height, marginLeft: 50,
+            x: { type: "log", domain: [1e-14, 1], ticks: [1e-14, 1e-10, 1e-6, 1e-2], tickFormat: power, label: "tan θ = relative residual" },
+            y: { type: "log", domain: [1e-17, 100], ticks: [1e-16, 1e-12, 1e-8, 1e-4, 1], tickFormat: power, grid: true, label: "relative error of x̂" },
+            color: { legend: true, domain: ["normal equations", "Gram-Schmidt QR", "Householder QR", "ε(κ + κ² tan θ)"], range: ["#b45b1b", "#246bce", "#222222", "#888888"] },
+            marks: [
+                Plot.line(bound, { x: "t", y: "e", stroke: "#888888", strokeDasharray: "2,3", strokeWidth: 1.5 }),
+                Plot.ruleX([cross], { stroke: "#444444", strokeDasharray: "1,4" }),
+                Plot.line(before, { x: "t", y: "e", stroke: "#888888", strokeDasharray: "4,4" }),
+                Plot.line(rows, { x: "t", y: "e", stroke: "method", strokeWidth: 2 }),
+                Plot.ruleX([t], { stroke: "#147a68", strokeWidth: 1.5 }),
+            ],
+        });
+        """,
+        variables={"rows": _rows, "bound": _bound, "before": _before, "t": float(10.0 ** _p), "cross": float(10.0 ** (-_q))},
+        width=560,
+        height=320,
+    )
+    mo.vstack(
+        [
+            resid,
+            res_plot,
+            mo.md(
+                rf"""
+                At $\kappa = {sci(10.0 ** _q)}$ and $\tan\theta = {sci(10.0 ** _p)}$, the relative errors of $\hat x$ are:
+                normal equations ${sci(err2["normal equations"])}$, Gram-Schmidt QR ${sci(err2["Gram-Schmidt QR"])}$, Householder QR ${sci(err2["Householder QR"])}$.
+                The first-order limit $\varepsilon(\kappa + \kappa^2\tan\theta)$ is ${sci(err2["bound"])}$ (dotted gray).
+                The teal line is your $\tan\theta$; the faint dotted line marks $\tan\theta = 1/\kappa$, where the $\kappa^2$ term takes over.
+                Dashed gray: Householder QR for the $\kappa$ before your last drag.
+                """
+            ),
+        ],
+        gap=0.6,
+    )
+    return (err2,)
+
+
+@app.cell(hide_code=True)
+def _(err2, mo):
+    _ratio = err2["normal equations"] / max(err2["Householder QR"], 1e-300)
+    mo.md(rf"""
+    **Analogy.** A precise ruler helps only while the part is straight. If the part is warped, a better ruler does not give a better length.
+
+    **Do.** Predict first, then drag to check:
+
+    1. Start at $\tan\theta = 10^{{-14}}$ and raise it slowly. Where does the QR error start to grow?
+    2. Lower $\kappa$ by two decades. How far does that point move?
+    3. Set $\tan\theta = 1$. How much better than the normal equations is QR now?
+
+    **Observe.** Here the normal equations have ${sci(_ratio)}$ times the error of Householder QR.
+    The QR curves stay flat at about $\kappa\varepsilon$ until $\tan\theta \approx 1/\kappa = 10^{{{err2["cross"]:.2f}}}$, then they rise with slope 1.
+    The normal equations stay near $\kappa^2\varepsilon$ for every residual. At $\tan\theta = 1$ the two meet.
+    So check the residual before you trust a fit: QR cannot rescue a model that does not fit.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.accordion(
+        {
+            "Proof idea: Gram-Schmidt gives A = QR": mo.md(r"""
+            Induction over the columns. Suppose $q_1, \dots, q_{k-1}$ are orthonormal and span the same space as $A_1, \dots, A_{k-1}$.
+            Subtract from $A_k$ its projection on that space: $v = A_k - \sum_{j<k} \langle A_k, q_j\rangle q_j$.
+            By the projection theorem, $v$ is orthogonal to every $q_j$. It is not zero, because $A_k$ is not in the span of the earlier columns.
+            So $q_k = v/\|v\|$ extends the orthonormal set, and $A_k = \sum_{j \le k} r_{jk}\,q_j$ with $r_{kk} = \|v\| > 0$.
+            The coefficients of column $k$ stop at row $k$: $R$ is upper triangular with a positive diagonal, hence invertible.
+            Tests: `test_gram_schmidt_reproduces_a_with_triangular_r` and `test_gram_schmidt_matches_householder_on_a_well_conditioned_matrix`.
+            Source: textbook Theorem 4.2 and its proof (page 70).
+            """),
+            "Derivation: QR solves over- and underdetermined systems": mo.md(r"""
+            Overdetermined, independent columns: insert $A = QR$ into $A^\top A\,\hat x = A^\top b$ to get $R^\top Q^\top Q R\,\hat x = R^\top Q^\top b$.
+            With $Q^\top Q = I$ and $R^\top$ invertible, this is $R\,\hat x = Q^\top b$.
+            Underdetermined, independent rows: the smallest solution is $\hat x = A^\top (A A^\top)^{-1} b$. Factor $A^\top = QR$.
+            Then $A A^\top = R^\top R$ and $\hat x = Q R (R^\top R)^{-1} b = Q\,(R^\top)^{-1} b$.
+            Tests: `test_qr_least_squares_equals_the_normal_equations_on_a_good_problem` and `test_minimum_norm_solution_from_the_qr_of_a_transpose`.
+            Source: textbook Examples 4.4 and 4.5 (pages 70 and 71).
+            """),
+            "Derivation: the normal equations square the condition number": mo.md(r"""
+            Write the SVD $A = U \Sigma V^\top$. Then $A^\top A = V \Sigma^2 V^\top$, whose singular values are $\sigma_i^2$.
+            So $\kappa(A^\top A) = \sigma_{\max}^2/\sigma_{\min}^2 = \kappa(A)^2$.
+            A backward-stable solver for a system with matrix $M$ gives a relative error of about $\kappa(M)\,\varepsilon$.
+            With $M = A^\top A$ that is $\kappa(A)^2\varepsilon$. QR works on $R$, and $\kappa(R) = \kappa(A)$.
+            Tests: `test_normal_equations_square_the_condition_number` and `test_error_slopes_are_two_for_normal_equations_and_one_for_qr`.
+            """),
+            "Derivation: where the residual term comes from": mo.md(r"""
+            Change $A$ to $A + \delta A$ with $\|\delta A\| \le \varepsilon\|A\|$, and keep $b$. Differentiate the normal equations $A^\top A\,x = A^\top b$.
+            To first order: $A^\top A\,\delta x = \delta A^\top r - A^\top \delta A\,x$, with the residual $r = b - Ax$.
+            The second term gives $\delta x \approx -A^{+}\delta A\,x$, of size $\kappa\varepsilon\|x\|$.
+            The first gives $\delta x \approx (A^\top A)^{-1}\delta A^\top r$, of size $\varepsilon\|A\|\,\|r\|/\sigma_{\min}^2$.
+            With $\|r\| = \tan\theta\,\|Ax\|$ and $\|Ax\| \le \|A\|\,\|x\|$, that is $\kappa^2\tan\theta\,\varepsilon\,\|x\|$.
+            A backward-stable method makes errors of this kind, so it inherits both terms.
+            Tests: `test_a_large_residual_brings_back_the_kappa_squared_term` and `test_qr_errors_stay_below_the_first_order_bound`.
+            """),
+        }
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## 3. Teach back
+
+            **Teach back.** A teammate fits 12 calibration parameters with `np.linalg.solve(A.T @ A, A.T @ b)`. The fit is good, and $\kappa(A) = 10^7$.
+            How many correct digits can the answer have, and what one change would help most?
+            Answer aloud before you open the answer.
+            """),
+            mo.accordion({"Answer": mo.md(r"""
+            $\kappa(A^\top A) = 10^{14}$, so about $16 - 14 = 2$ digits survive.
+            A QR route keeps about $16 - 7 = 9$ digits, if the residual is below $\tan\theta \approx 10^{-7}$.
+            Use `np.linalg.lstsq` (an SVD solver) or a Householder QR with back substitution.
+            Scaling the columns to equal norm often lowers $\kappa(A)$ as well.
+            """)}),
+            mo.md(r"""
+            **Gap check.** If the answer did not come, reread section 1 and the third derivation.
+            Then read Theorem 4.2 and Example 4.4 of the ROB 501 textbook (pages 70 and 71).
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md("## 4. Recall\n\nAnswer each question from memory, then open it. The recall deck repeats these questions on later days."),
+            mo.accordion({q: mo.md(a) for q, a in recall_cards()}),
+        ]
+    )
+    return
+
+
+if __name__ == "__main__":
+    app.run()

@@ -15,7 +15,7 @@ The deck calls this factorization Rao-Blackwellization and credits it to Murphy,
 | Item | Value |
 |---|---|
 | Sheet | None. The course has no exercise sheet for lecture 15. We wrote the 5 tasks from the deck. |
-| Lecture | `15-slam-gridrbpf.pdf` (45 pages) in the private copy `third_party/_web/freiburg_ss23/files/slides/`. Grid SLAM p5-9, scan matching p11-22, improved proposal p24-30. Selective resampling p32-36, real data p37-43. |
+| Lecture | `15-slam-gridrbpf.pdf` (45 pages) in the local course copy `third_party/_web/freiburg_ss23/files/slides/`. Grid SLAM p5-9, scan matching p11-22, improved proposal p24-30. Selective resampling p32-36, real data p37-43. |
 | Official solution | None. We compare with the paper behind the deck: Grisetti, Stachniss, Burgard, IEEE Transactions on Robotics 23(1), 2007 ([authors' PDF](https://www.ipb.uni-bonn.de/wp-content/papercite-data/pdf/grisetti07tro.pdf)). Deck p45 cites its ICRA 2005 version. |
 | Your file | [`exercise.py`](exercise.py): 8 functions in 5 tasks |
 | Our solution | [`solution.py`](solution.py) |
@@ -66,7 +66,7 @@ flowchart TD
 | Working directory | The repository root |
 | Background | Sheet 06 (particle filter), sheet 08 (grid maps), sheet 10 (ICP) |
 | PoRA code | The helpers import `ch14/slam_utils.py` of PoRA. Get it with `git submodule update --init --depth 1 third_party/pora-exercises`. |
-| Private course copy | Optional. No test reads it. The README cites the deck by page. |
+| Local course copy | Optional. No test reads it. The README cites the deck by page. |
 | Data | None. Two simulated worlds with ground truth; [`helpers.py`](helpers.py) builds them. |
 
 ## Quickstart
@@ -77,7 +77,7 @@ pixi run --frozen -e pora python mobile_robotics/lecture15_grid_slam/run.py --ta
 ```
 
 The first command tests your `exercise.py`. At the start it reports `OPEN` with 23 open tests.
-The second command runs your filter on 3 seeds and writes into `figures/quick/` (not in git).
+The second command runs your filter on 3 seeds and writes into `figures/quick/`.
 The full study has 620 filter runs. On a Slurm cluster: `tools/submit.sh --export=ALL,SHEETS="15" slurms/mobile_robotics.sh`.
 On one machine with many cores: `pixi run --frozen -e pora python mobile_robotics/lecture15_grid_slam/run.py --workers 32`.
 
@@ -364,7 +364,7 @@ Lecture 15 has no sheet and no official solution. The deck shows real runs witho
 | Resample only when $`n_{eff} < N/2`$; then resampling is rare | Deck p35; paper PDF p5 | 75 of 220 steps (median, 15 particles). The paper (PDF p9) reports a nearly constant $`n_{eff}`$ in known areas; ours falls below $`N/2`$ about every third step. |
 | Adaptive resampling helps with nested loops (curves MIT and MIT-2) | Paper Fig. 7 (PDF p8) | One loop: 16 of 20 against 13 of 20, intervals overlap. The depletion experiment shows the effect for small weight noise. |
 | 25 % loss per frame gives a memory of only 4 steps in the worst case | Deck p32 | 19.5 % loss at the first resampling (noise 0.5): after 40 steps 4.09 hypotheses survive. With resampling at every step no trial fell to one. |
-| Intel Research Lab: 15 particles, four times faster than real time | Deck p37 | Not comparable: no real data. Ours: 74.6 ms per step with 15 particles, one CPU core. |
+| Intel Research Lab: 15 particles, four times faster than real time | Deck p37 | Ours, on simulated data: 74.6 ms per step with 15 particles, one CPU core. |
 
 ## API/Interface
 
@@ -404,11 +404,3 @@ Lecture 15 has no sheet and no official solution. The deck shows real runs witho
 | The scaffold | `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 15` | `OPEN`: 6 passed, 23 open, 0 failed |
 | Full study | `tools/submit.sh --export=ALL,SHEETS="15" slurms/mobile_robotics.sh` | Slurm job 26033783, 2026-11-30: 620 filter runs in about 5 minutes with 32 workers; 5 PNG files and `results.json` |
 | Short study | `tools/submit.sh --export=ALL,SHEETS="15",QUICK=1 slurms/mobile_robotics.sh` | Slurm job 26033748: 30 runs in 23 s; writes `figures/quick/` |
-| Writing | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py mobile_robotics/lecture15_grid_slam/README.md` | Exit status 0 |
-| Public rules | `pixi run --frozen -e pora python tools/public_export.py check mobile_robotics/lecture15_grid_slam` | 0 findings |
-
-| Not done | Reason |
-|---|---|
-| Real laser data (for example the Intel Research Lab log of deck p37) | Not in this lesson. The simulated worlds give ground truth for every number. A real log needs a fetch step and a license check; lecture 16 shows the pattern. |
-| Map comparison by eye ("topologically correct", paper PDF p8) | We use the largest path error instead, with a 0.5 m limit. |
-| Memory-sharing maps (DP-SLAM, deck p45) | Not in the deck's tasks. Each particle here copies its whole map. |

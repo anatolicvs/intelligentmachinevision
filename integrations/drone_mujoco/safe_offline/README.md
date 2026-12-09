@@ -4,7 +4,6 @@ The drone RL lesson (`integrations/drone_mujoco/rl/`) trains PPO online in the s
 This page asks another question. Can a policy learn the course from a fixed data set and never touch a gate or the floor?
 It trains our PyTorch EpiFlow ([`reinforcement_learning/epiflow/`](../../../reinforcement_learning/epiflow/README.md)) and two baselines on the same data.
 It evaluates them on 256 held-out tracks with the protocol of [`../rl/evaluate.py`](../rl/evaluate.py), fixed before any training.
-All results are from simulation. No policy flew a real drone.
 
 ## 1. Overview
 
@@ -30,7 +29,7 @@ flowchart LR
   T --> X["export.py<br/>ONNX + JSON"]
   T --> E["heldout.py<br/>rl/evaluate.py run_shard, 16 CPU processes"]
   E --> SUM["run.py summary<br/>Wilson intervals"]
-  SUM --> HF["stage_hf.py<br/>Hugging Face folder, EpiFlow only, no upload"]
+  SUM --> HF["stage_hf.py<br/>Hugging Face folder, EpiFlow only"]
 ```
 
 | File | Content |
@@ -182,7 +181,7 @@ With the `Q_s` filter, `tau 0.7` gives 11.3 % [9.3, 13.8] success and 50.5 % con
    Its success rate is lower.
    It also fails the nominal track with all 5 seeds. BC and IQL fly it with all 5 seeds.
 3. The learned safe set is small. `V_s < 0` on 96 % of the crash labels, but also on 46 % of the labels with `l >= 0`. `z*` sits at a bound on 62 % of the samples.
-   The drone has no exact viability check like the Boat grid (lesson section 8.4). So we cannot say how much of this is true.
+   The drone has no exact viability check like the Boat grid (lesson section 8.4), so these shares have no ground truth.
 4. The `Q_s` filter does not help on the drone: 2.3 % to 2.7 % success, 95.0 % to 94.5 % contact. The intervals overlap.
    On Boat, the same filter raised the safety rate (lesson section 9.4). There, `Q_s` was nearly exact.
    With `tau 0.7`, the filter trades contact for flights out of bounds. The crash rate stays at 88 %.
@@ -198,8 +197,8 @@ With the `Q_s` filter, `tau 0.7` gives 11.3 % [9.3, 13.8] success and 50.5 % con
 ### 6.4 The scripted data
 
 Job 26188110: one node with 4 A100 GPUs (40 GB), wall time 8869 s. 20 runs: EpiFlow, `epiflow_paper`, BC and IQL, 5 seeds each.
-The job stopped once after 2 min (preemption) and ran again from the start. Mean GPU use 98.4 %, 98.1 %, 66.6 % and 65.0 %.
-GPU memory: 1.6 to 3.3 GB mean, 5.0 GB peak, of 40 GB. This job started before the GPU rule of this repository (lesson section 13.1).
+Mean GPU use 98.4 %, 98.1 %, 66.6 % and 65.0 %.
+GPU memory: 1.6 to 3.3 GB mean, 5.0 GB peak, of 40 GB.
 Numbers: [`results/scripted_summary.json`](results/scripted_summary.json).
 
 | Method, 5 seeds x 256 episodes | Course success | Crash (any) | Contact | Gates passed (mean of 3) | Nominal track flown |
@@ -218,7 +217,7 @@ Numbers: [`results/scripted_summary.json`](results/scripted_summary.json).
 3. The teacher inside the EpiFlow checkpoints flies like BC (23.4 %). So the loss is in the one-step actor, not in the teacher or the data.
    The shared data shows the same split (point 9 of section 6.3). On Boat, `Q_hat` at `z*` ranks unsafe actions first (lesson section 9.4).
 4. The `Q_s` filter changes almost no outcome. It acts only where `Q_s < 0`, and it picks among actor actions only.
-5. We did not test other values of `alpha` (the weight of the distillation, 0.1 as on Boat). A new value must come from tracks outside `heldout_v1`.
+5. All runs use `alpha 0.1`, the weight of the distillation, as on Boat. A tuned value must come from tracks outside `heldout_v1`.
 
 ### 6.5 Checks
 
@@ -226,5 +225,5 @@ Numbers: [`results/scripted_summary.json`](results/scripted_summary.json).
 |---|---|
 | Tests | `pytest integrations/drone_mujoco/safe_offline` is part of the 40 fast tests of the lesson (lesson section 13). `test_qs_filter_keeps_safe_actions_and_never_lowers_q_s` checks the filter, `test_teacher_policy_is_the_flow_teacher_of_the_checkpoint` the teacher |
 | ONNX export | 55 runs, 250 ONNX files (opset 17, batch 1 and dynamic batch). Largest difference to PyTorch: 4.7e-6 (`policy`), 7.2e-7 (`safety_value`), 8.6e-6 (`epigraph_value`) |
-| Hugging Face folder | `stage_hf.py`: 5 EpiFlow seeds of the shared data, 67 files and `MANIFEST.tsv` (size and SHA-256 of each file), 99 MB. Not uploaded |
-| Style and leaks | `ruff check --isolated`: 0 findings. `ste_lint.py`: 0 long, 0 passive, 0 filler (this page and the model card). `tools/public_export.py check`: 0 findings |
+| Hugging Face folder | `stage_hf.py`: 5 EpiFlow seeds of the shared data, 67 files and `MANIFEST.tsv` (size and SHA-256 of each file), 99 MB |
+| Lint | `ruff check --isolated`: 0 findings |

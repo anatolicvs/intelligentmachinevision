@@ -7,10 +7,10 @@ You chain two of these matrices to put a laser scan into the world. The scan of 
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet01.pdf`, pages 1 and 2, in the private copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet01.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
 | Lecture | `01-transformations.pdf` p2-7: rotation matrix, homogeneous matrix, chained matrices. `04-sensors.pdf` p5, p7, p9, p11: time of flight, sources of error, sonar timing, laser end points. |
-| Official solution | `files/exercises/solutions/01/sheet01sol.pdf`, pages 1 to 5 (private) |
-| Data | `files/exercises/download/laserscan.dat` (private, 361 ranges). The code reads it at run time. |
+| Official solution | `files/exercises/solutions/01/sheet01sol.pdf`, pages 1 to 5 (course copy) |
+| Data | `files/exercises/download/laserscan.dat` (course copy, 361 ranges). The code reads it at run time. |
 | Your file | [`exercise.py`](exercise.py): 12 functions to fill in |
 | Our solution | [`solution.py`](solution.py). Code that is not a task: [`helpers.py`](helpers.py) (ray caster, synthetic rooms, plots). |
 | Deeper lesson | None. PoRA has the same algebra on pose vectors: `pora_solutions/ch14/slam_utils.py:24-43` (`se2_compose`, `se2_inverse`, `se2_between`). A test compares the two. |
@@ -32,7 +32,7 @@ flowchart LR
 |---|---|
 | Environment | pixi environment `pora` (NumPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
-| Private course copy | Optional. Two tests and the figures of the real scan need `laserscan.dat`. Without the copy they skip. The synthetic tests still run. |
+| Local course copy | Optional. Two tests and the figures of the real scan need `laserscan.dat`. Without the copy they skip. The synthetic tests still run. |
 | Background | Sheet 00. Matrix product and matrix inverse. |
 
 ## Quickstart
@@ -42,8 +42,8 @@ pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 01
 pixi run --frozen -e pora python mobile_robotics/sheet01_transforms/run.py --target exercise
 ```
 
-The first command tests your `exercise.py`. With the private copy, it reports `OPEN` at the start: 13 open tests and 3 passed tests.
-The passed tests check the helpers and the data file. They need no task. Without the copy, the 2 private tests skip.
+The first command tests your `exercise.py`. With the local course copy, it reports `OPEN` at the start: 13 open tests and 3 passed tests.
+The passed tests check the helpers and the data file. They need no task. Without the copy, the 2 tests with the marker `private` skip.
 The second command writes your figures with the suffix `_exercise` into `figures/`.
 
 ## Tasks
@@ -186,7 +186,7 @@ On synthetic scans, the opaque room gives 0 flags. The fence room gives 50 flags
 
 Both lines of the real scan are opaque at grazing angles and partly open at steep angles. A fence or railing of posts explains this pattern.
 `test_fence_is_opaque_at_grazing_angles` proves it for the synthetic fence: no beam passes below 26.6°, and the open fraction follows $f(\varphi)$ within 0.06.
-The official solution also names glass. Our angle check does not test glass.
+The official solution also names glass as a cause.
 
 **Teach back.** A robot builds a map from this scan. What does the map show at the line y ≈ 7 m, and why is that dangerous?
 
@@ -250,4 +250,4 @@ At 0.5 m/s the robot moves 0.73 m during one scan. So the slide calls a sequenti
 | Our solution | `pixi run --frozen -e pora python mobile_robotics/check.py run --solution --sheet 01` | `DONE`: 16 passed |
 | The scaffold | `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 01` | `OPEN`: 3 passed, 13 open, 0 failed |
 | Figures | `pixi run --frozen -e pora python mobile_robotics/sheet01_transforms/run.py` | 5 PNG files and `results.json` |
-| Without the private copy | The same commands in a copy of the repository without `third_party/` | Solution: `DONE`, 14 passed, 2 skipped. Scaffold: `OPEN`, 2 passed, 12 open, 2 skipped. `run.py`: 3 PNG files. |
+| Without the local course copy | The same commands in a copy of the repository without `third_party/` | Solution: `DONE`, 14 passed, 2 skipped. Scaffold: `OPEN`, 2 passed, 12 open, 2 skipped. `run.py`: 3 PNG files. |

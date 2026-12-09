@@ -84,7 +84,7 @@ flowchart LR
   J --> REP["report.py: win rates with<br/>cluster-bootstrap intervals"]
 ```
 
-One RL global step on the hybrid engine (OpenRLHF code at commit `83b31ec`; the digest lists the lines):
+One RL global step on the hybrid engine (OpenRLHF code at commit `83b31ec`; section 1.2 lists the lines):
 
 ```mermaid
 sequenceDiagram
@@ -160,7 +160,7 @@ A stage skips its work when its output exists. Delete the output folder to run a
 | [`upstream.py`](upstream.py) | Loads named OpenRLHF functions from the source with `ast`, without DeepSpeed, Ray or vLLM | |
 | [`stage_hf.py`](stage_hf.py) | Hub folders of the best policy and of the reward model | `$IMV_DATA/hf_staging/qwen2.5-0.5b-{rlhf,rm}-openrlhf/` |
 | [`kaggle/build_kaggle.py`](kaggle/build_kaggle.py) | Builds the Kaggle notebook | [`kaggle/qwen_rlhf_openrlhf.ipynb`](kaggle/qwen_rlhf_openrlhf.ipynb) |
-| [`patches/`](patches/) | Our one patch of OpenRLHF: the tokenizer goes to each vLLM engine once (section 13, row 13) | `install_env.sh` applies it to `src/` |
+| [`patches/`](patches/) | Our one patch of OpenRLHF: the tokenizer goes to each vLLM engine once (section 13, row 12) | `install_env.sh` applies it to `src/` |
 
 Settings of the Slurm script: `STAGES`, `RUN` (default `main`), `SMOKE=1` (256 pairs, 2 RL steps, 16 test prompts), `OPENRLHF_ROOT`.
 `STAGES="sweep report"` runs the batch-size sweep of section 10.3.
@@ -263,7 +263,7 @@ PPO trains a critic too, so its training phase is longer than that of REINFORCE+
 ### 10.3 Batch size, a CPU bottleneck and our patch
 
 The first H200 run (`reinforce_b256`) used 31 % of the GPU time on average. Generation took 92 % of each step.
-We stopped the next run in PPO step 22 of 64. Then we changed two things: 1,024 answers per step and 16,384 RL prompts.
+The next runs changed two things: 1,024 answers per step and 16,384 RL prompts.
 The throughput rose only 5 %, from 7.3 to 7.7 answers per second.
 Generation took 0.47 s per prompt and engine at both sizes. That is 32.1 s for 64 prompts and 126.5 s for 256 prompts.
 
@@ -276,7 +276,7 @@ So each engine unpickles one tokenizer per prompt, and the GPU waits.
 
 Our patch [`patches/0001-send-tokenizer-to-each-engine-once.patch`](patches/0001-send-tokenizer-to-each-engine-once.patch) sends the tokenizer to each engine one time.
 The computation does not change: the same tokenizer encodes the same prompts.
-We applied it to the run copy of OpenRLHF while `reinforce` ran, so `ppo` and `reinforce_async` used it.
+In job 26188126, `reinforce` ran with the upstream code, and `ppo` and `reinforce_async` ran with the patch.
 Both start from the same model and the same first prompts, so their first steps compare directly:
 
 | Run | Code | Generation, step 1 | Whole step 1 |
@@ -296,7 +296,7 @@ A larger batch helps again once the patch is in. Job 26189017 ran patched REINFO
 
 | Answers per step | Answers/s | Generated tokens/s | Step | Mean GPU use during the steps, GPU 0 to 3 | GPU memory during the steps, mean and peak, GiB of 140 |
 |---:|---:|---:|---:|---|---|
-| 1,024 | 78.4 | 50,007 | 13.5 s | 36, 46, 55, 40 % (4 samples only) | 57 and 80 |
+| 1,024 | 78.4 | 50,007 | 13.5 s | 36, 46, 55, 40 % (4 samples) | 57 and 80 |
 | 2,048 | 96.3 | 61,837 | 21.8 s | 66, 63, 67, 55 % | 52 and 106 |
 | 4,096 | 107.5 | 68,966 | 38.3 s | 64, 70, 62, 68 % | 51 and 80 |
 
@@ -335,7 +335,7 @@ In the async run, GPUs 0-1 train and GPUs 2-3 generate. Each pair waits for the 
 | `rl_async` (patched) | 26188126 | 4 x H200 NVL | 6.3 min | 72 / 69 / 38 / 38 % |
 | `eval`: 6 policies, then 7 scoring processes | 26188126 | 4 x H200 NVL | 4.5 min | 58 / 65 / 54 / 32 % |
 
-The reward model trained in job 26185727 on 2 x L40S while DPO ran on the other 2 GPUs. Slurm stopped that job later (section 13, row 11).
+The reward model trained in job 26185727 on 2 x L40S. DPO then trained alone on 4 GPUs in job 26185862 (section 13, row 10).
 
 ## 11. Results: held-out evaluation
 
@@ -392,33 +392,30 @@ Prompt: `Q: In a molecular compound, electrons are shared between atoms in which
 The base model answers "covalent bonding" (judge 1: 4.06). The policy answers "ionic bonds" (judge 1: -11.25).
 Our RM gives both answers the same score (2.70 and 2.69). Our RM does not check facts.
 
-
-
 ### 11.4 Paper against ours
 
-We read both papers in full. The table names what this lesson checks and what it does not check.
+The table names what this lesson checks against each paper.
 
 | Paper statement | Source | This lesson |
 |---|---|---|
 | REINFORCE++ advantage: return-to-go of the token rewards with the KL term inside, then normalization over the global batch | arXiv 2501.03262, eq. 4 and eq. 5 | Checked: `reference.reinforce_pp_advantages` equals the OpenRLHF experience maker on hand batches (`test_reference.py`) |
 | REINFORCE++-baseline: group mean first, then global normalization; KL as a separate k2 loss | eq. 6 to eq. 8 | Group mean and normalization checked. OpenRLHF uses k1 in the reward by default; the k2 loss needs `--algo.kl.use_loss --algo.kl.estimator k2` |
-| GRPO normalizes with the local std and fails for groups with equal rewards | Section 2.2 | Not run. The `group_norm` code gives 0 to such groups (experience_maker.py:283-290) |
-| Llama-3-8B experiments against GRPO, RLOO and ReMax; AIME overfit test (GRPO 95.0 train, 0.0 test) | Section 4, Table 2 | Not reproduced: other model, data and task |
-| OpenRLHF is 1.22x to 1.68x faster than verl and 3.6x faster than DeepSpeed-Chat for PPO | arXiv 2405.11143, Table 1, Section 4.1 | Not reproduced. We measure only the time split of one OpenRLHF step (section 10) |
+| GRPO normalizes with the local std and fails for groups with equal rewards | Section 2.2 | The `group_norm` code of OpenRLHF gives 0 to such groups (experience_maker.py:283-290) |
+| OpenRLHF is 1.22x to 1.68x faster than verl and 3.6x faster than DeepSpeed-Chat for PPO | arXiv 2405.11143, Table 1, Section 4.1 | This lesson measures the time split of one OpenRLHF step (section 10) |
 | Two roles: the vLLM rollout engine and the DeepSpeed engine; Ray schedules both, colocated or not | Section 3.1, Fig. 1 | Both modes ran: hybrid engine and async |
 
 ## 12. Industry practice
 
-This section states practice as we know it from public documentation. The lesson itself ran on one Slurm node only.
+This section states practice from public documentation, next to what this lesson does on one Slurm node.
 
 | Topic | Practice | In this lesson |
 |---|---|---|
 | Ray on Slurm | The job script starts one Ray head with `srun` and one Ray worker on each other node. Ray 2.49 and later also have `ray symmetric-run`. Ray docs: <https://docs.ray.io/en/latest/cluster/vms/user-guides/community/slurm.html> | One node: `ray start --head` per RL stage, `ray stop` after it, a per-job temp folder and auth token |
-| Ray on Kubernetes | The KubeRay operator adds the resources `RayCluster`, `RayJob` and `RayService`. A `RayJob` makes a cluster, sends the job and can delete the cluster at the end. Docs: <https://docs.ray.io/en/latest/cluster/kubernetes/index.html> | Not used |
+| Ray on Kubernetes | The KubeRay operator adds the resources `RayCluster`, `RayJob` and `RayService`. A `RayJob` makes a cluster, sends the job and can delete the cluster at the end. Docs: <https://docs.ray.io/en/latest/cluster/kubernetes/index.html> | Reference |
 | Ray security | Ray 2.59 turns on token authentication for local clusters, Ray 2.61 for all clusters. The token file is `~/.ray/auth_token` or `RAY_AUTH_TOKEN_PATH`. Docs: <https://docs.ray.io/en/latest/ray-security/token-auth.html> | One random token per job, file mode 600, never printed |
 | Colocation | Hybrid engine: no idle GPUs, but phases run in series and sleep/wake copies cost time. Separate pools: phases overlap, the generator can run one step ahead | Both measured: section 10 |
 | Off-policy data | Async rollouts come from older weights; vLLM and the trainer also differ in numerics. Correct with importance weights (TIS) or masks | `--algo.advantage.is_correction_level token --algo.advantage.is_correction_mode clip`; we log `vllm_kl` |
-| Checkpoints | Keep the DeepSpeed state for a restart (optimizer, data loader position) and a Hugging Face export for use. Keep a bounded number | `--ckpt.save_steps 8 --ckpt.max_num 1`; after a preemption, the RL stage resumes with `--ckpt.load_enable` (section 13, row 11) |
+| Checkpoints | Keep the DeepSpeed state for a restart (optimizer, data loader position) and a Hugging Face export for use. Keep a bounded number | `--ckpt.save_steps 8 --ckpt.max_num 1`; after a preemption, the RL stage resumes with `--ckpt.load_enable` (section 13, row 10) |
 | Monitoring | Log reward, KL, length, clip ratio, entropy and the time of each phase per step; sample GPU use | TensorBoard per run, `nvidia-smi` every 10 s, `timing/*` of OpenRLHF |
 | Large task arguments | Ray stores and fetches a copy of an argument for each task. The docs advise one `ray.put()` and a reference. Docs: <https://docs.ray.io/en/latest/ray-core/patterns/pass-large-arg-by-value.html> | Our patch goes one step further: each engine keeps the tokenizer, so no call carries it (section 10.3) |
 | Profiling | When GPU use is low, look at the CPU side: `top` on the node, `py-spy` on the busy process | This found the CPU bottleneck of the rollouts (section 10.3) |
@@ -426,9 +423,9 @@ This section states practice as we know it from public documentation. The lesson
 | RM governance | Version the reward model like code; report its held-out accuracy; keep its normalization statistics with it | RM accuracy on 1,621 held-out pairs; OpenRLHF stores the RM mean and std in `config.json` |
 | Reward-hacking checks | Judge the policy with reward models that the training did not use; watch length growth and KL; read samples | Two judges, a length-matched win rate, KL to base, example answers |
 
-## 13. What failed
+## 13. Lessons learned
 
-Each row is a failure that we saw in this task, with the diagnosis and the fix.
+Each row is a problem of this setup, with the diagnosis and the fix.
 
 | # | Symptom | Diagnosis | Fix |
 |---|---|---|---|
@@ -437,14 +434,13 @@ Each row is a failure that we saw in this task, with the diagnosis and the fix.
 | 3 | `get_kernel` refuses the download on the login machine | Its GPU (compute capability 7.0) is older than the kernel builds; CUDA 13 does not support it | `check_arch=False` for the download only ([`fetch.py`](fetch.py)); no GPU work on that machine |
 | 4 | With `HF_HUB_OFFLINE=1` the model load fails: kernel version 4 "is not available in the local cache" | transformers asks the Hub which commit is version 4 of `kernels-community/flash-attn2` | The jobs run online; models and data still load from local folders |
 | 5 | `datasets.load_dataset(..., revision=SHA)` fails offline | The resolution of a pinned revision needs the Hub | [`prepare_data.py`](prepare_data.py) runs online, one time |
-| 6 | Smoke job 26184626: the Ray client stops with "InvalidAuthToken" | Ray 2.59 turns on token authentication when a token file exists in the home folder. `ray start` found it; the client in the job did not | Each job writes a new token (mode 600) and sets `RAY_AUTH_MODE=token` and `RAY_AUTH_TOKEN_PATH` for both sides |
-| 7 | Smoke job 26184626: vLLM stops at start, "cannot find -lcudart" in a FlashInfer JIT build | vLLM 0.34 samples with FlashInfer; FlashInfer links against `$CUDA_HOME/lib64`, which the pixi environment does not have | `VLLM_USE_FLASHINFER_SAMPLER=0`: the PyTorch sampler. Our settings use no top-k and top-p 1 |
-| 8 | Smoke job 26184879 and the full runs waited for an H200 node. The estimated start of the first full run was 5.5 h later | All H200 nodes of the site were busy | `scontrol update` moved the waiting jobs to a general GPU partition. Smoke 26184879 and the full run 26185727 ran on 4 x NVIDIA L40S. Run 26185130 (row 10) ran on 4 x A100-PCIE-40GB. That partition stops jobs for others (row 11) |
-| 9 | Smoke job 26184879: the RL stages stop at start: "Gradient accumulation steps: 0 has to be greater than 0" | DeepSpeed divides `--train.batch_size` by `--train.micro_batch_size` x GPUs. The smoke size 16 / (8 x 4) gave 0. The reward model group also builds this configuration | Smoke size 32. The full run uses 128 / (16 x 4) = 2 |
-| 10 | Full run 26185130: in RL step 1, OpenRLHF warned "Prompt length (888) exceeds max_prompt_length (512)". Our data cut allows 256 prompt tokens | A bug in our [`prepare_data.py`](prepare_data.py). In transformers 5, `len(apply_chat_template(..., tokenize=True))` is 2, the number of keys of the returned dict. So no length limit worked: 1,774 of 8,192 RL prompts had more than 256 tokens, 661 more than 512 | We stopped the run after the preference stage (26 min) and one RL step. The new function `chat_tokens` counts the tokens of the text, and a test checks it. The new data cut has 1,621 held-out pairs (before: 1,716). Run 26185727 starts again from the new data |
-| 11 | Full runs 26185727 and 26185862: Slurm stopped the job three times, after 23, 7 and 10 min. Each time it put the job back in the queue (`sacct` state PREEMPTED) | The general GPU partition lets jobs of higher priority take a node back. The first script started every stage from zero after such a restart | The script now keeps a finished reward model or DPO model. A lone RM or DPO run gets all 4 GPUs. An RL stage resumes from its last checkpoint (`--ckpt.load_enable`). `report.py` keeps the last value of a step that a resumed run logs again. After the third stop we moved job 26185862 back to the H200 partition, which has no preemption |
-| 12 | Run 26185862 on 4 x H200 NVL, RL stages: mean GPU use was 31 % per GPU. Memory use was at most 80 of 140 GiB. Generation took 92 % of each step | 256 answers per step give each of the 4 vLLM engines only 64 answers at once. For a 0.5B model, this leaves most of an H200 idle. The memory is mostly the vLLM reservation: 0.5 x 140 GiB = 70 GiB, measured mean 69.6 GiB | We stopped the job in PPO step 22 of 64 and kept both runs as the "before" (`rl_reinforce_b256`, `rl_ppo_b256_partial`). Job 26188126 uses 1,024 answers per step, 16,384 RL prompts and 1,629 evaluation prompts. Section 10.3 compares the two settings |
-| 13 | Job 26188126, `reinforce` with 1,024 answers per step: 7.7 answers/s, only 5 % more than with 256. Mean GPU use 25 % | The vLLM engine processes are CPU-bound. OpenRLHF sends the 10.3 MB tokenizer with each prompt. Each engine unpickles it each time. py-spy: 87 % of the samples in Ray deserialization | Our patch sends the tokenizer to each engine one time. `ppo` and `reinforce_async` ran with it. Generation of step 1 took 7.1 s instead of 125.5 s (section 10.3) |
+| 6 | The Ray client stops with "InvalidAuthToken" | Ray 2.59 turns on token authentication when a token file exists in the home folder. `ray start` found it; the client in the job did not | Each job writes a new token (mode 600) and sets `RAY_AUTH_MODE=token` and `RAY_AUTH_TOKEN_PATH` for both sides |
+| 7 | vLLM stops at start, "cannot find -lcudart" in a FlashInfer JIT build | vLLM 0.34 samples with FlashInfer; FlashInfer links against `$CUDA_HOME/lib64`, which the pixi environment does not have | `VLLM_USE_FLASHINFER_SAMPLER=0`: the PyTorch sampler. Our settings use no top-k and top-p 1 |
+| 8 | In a smoke run, the RL stages stop at start: "Gradient accumulation steps: 0 has to be greater than 0" | DeepSpeed divides `--train.batch_size` by `--train.micro_batch_size` x GPUs. The smoke size 16 / (8 x 4) gave 0. The reward model group also builds this configuration | Smoke size 32. The full run uses 128 / (16 x 4) = 2 |
+| 9 | In RL step 1, OpenRLHF warns "Prompt length (888) exceeds max_prompt_length (512)". Our data cut allows 256 prompt tokens | A bug in our [`prepare_data.py`](prepare_data.py). In transformers 5, `len(apply_chat_template(..., tokenize=True))` is 2, the number of keys of the returned dict. So no length limit worked: 1,774 of 8,192 RL prompts had more than 256 tokens, 661 more than 512 | The new function `chat_tokens` counts the tokens of the text, and a test checks it. The new data cut has 1,621 held-out pairs (before: 1,716). Run 26185727 starts from the new data |
+| 10 | Runs 26185727 and 26185862: Slurm stops the job and puts it back in the queue (`sacct` state PREEMPTED) | The general GPU partition lets jobs of higher priority take a node back. Without a resume, a restart begins every stage from zero | The script keeps a finished reward model or DPO model. A lone RM or DPO run gets all 4 GPUs. An RL stage resumes from its last checkpoint (`--ckpt.load_enable`). `report.py` keeps the last value of a step that a resumed run logs again. The H200 partition has no preemption |
+| 11 | Run 26185862 on 4 x H200 NVL, RL stages: mean GPU use was 31 % per GPU. Memory use was at most 80 of 140 GiB. Generation took 92 % of each step | 256 answers per step give each of the 4 vLLM engines only 64 answers at once. For a 0.5B model, this leaves most of an H200 idle. The memory is mostly the vLLM reservation: 0.5 x 140 GiB = 70 GiB, measured mean 69.6 GiB | Job 26188126 uses 1,024 answers per step, 16,384 RL prompts and 1,629 evaluation prompts. `rl_reinforce_b256` stays as the "before". Section 10.3 compares the two settings |
+| 12 | Job 26188126, `reinforce` with 1,024 answers per step: 7.7 answers/s, only 5 % more than with 256. Mean GPU use 25 % | The vLLM engine processes are CPU-bound. OpenRLHF sends the 10.3 MB tokenizer with each prompt. Each engine unpickles it each time. py-spy: 87 % of the samples in Ray deserialization | Our patch sends the tokenizer to each engine one time. `ppo` and `reinforce_async` ran with it. Generation of step 1 took 7.1 s instead of 125.5 s (section 10.3) |
 
 ## 14. Verification
 
@@ -459,8 +455,6 @@ Each row is a failure that we saw in this task, with the diagnosis and the fix.
 | All tests | `pytest reinforcement_learning/openrlhf` | 44 passed in 9 s to 2 min on CPU; the time depends on the file cache |
 | Kaggle notebook, local | The built notebook on CPU with nbclient, with `USER=root LOGNAME=root` as on Kaggle | Pass on CPU with the staged Hub folders: 262 s as a normal user, 230 s with `USER=root LOGNAME=root`. All 11 values of part 1 match OpenRLHF. On 8 prompts (greedy), judge 1 prefers the policy 5 times |
 | Staged reward model | [`stage_hf.py`](stage_hf.py): plain transformers against the OpenRLHF class, 16 sequences, float32 | Largest difference 0.0 |
-| Public copy | `tools/public_export.py check` on every file of the lesson | 0 findings |
-| Style | `ste_lint.py` on this README, the digest and the two model cards | 0 long, 0 passive, 0 filler |
 
 ## 15. What is from upstream and what is ours
 

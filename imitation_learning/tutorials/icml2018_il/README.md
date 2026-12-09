@@ -56,11 +56,9 @@ DAgger is the instructor in the passenger seat who says "steer left now" exactly
 
 | Item | Value | Source |
 |---|---|---|
-| Slides | `icml2018_imitation_learning_tutorial.pdf`, 149 slides, Yisong Yue and Hoang M. Le, ICML 2018 | S1 |
 | Original links | <https://www.slideshare.net/slideshow/imitation-learning-tutorial/105192070>; site <https://sites.google.com/view/icml2018-imitation-learning/>; video <https://www.youtube.com/watch?v=WjFdD7PDGw0> | site |
-| PDF origin | Google Drive file of the official tutorial site (SlideShare blocks scripted downloads) | 2026-11-28 |
+| PDF origin | Google Drive file of the official tutorial site | 2026-11-28 |
 | Experiment | [`compounding_error_lab.py`](compounding_error_lab.py): BC vs DAgger, cost vs horizon | ours |
-| Course exercise | `../../scripts/dagger_eval.py`: DAgger with a human expert on the SO-101 arm | course |
 
 `S28` = slide 28. Many slide images credit other authors; the slides state no reuse license. This folder keeps
 the PDF for study and does not copy slide images into other documents.
@@ -184,7 +182,6 @@ Drag the numbers in [`interactive_math/learning/01_compounding_error.py`](../../
 |---|---|
 | Environment | pixi default environment (numpy, matplotlib). CPU only, no GPU. |
 | pixi | Install pixi (<https://pixi.sh>), or load it in your site file (template `tools/site.example.sh`). |
-| Before this lesson | Exercise 1 of `../../README.md` (BC on the SO-101 arm) |
 
 ## Quickstart
 
@@ -234,8 +231,8 @@ What the numbers teach:
 Teach-back question: "Why does more expert data not fix BC here?" Gap check: the expert never leaves the
 centre, so more demonstrations add no off-centre state. Only data from the learner's own states helps (S19, S32).
 
-Version note: an earlier draft let the learner guess randomly in unseen states. That random walk often returned
-to the centre, and the BC slope was only 1.52. The "most common label" rule is the worst case of S28.
+Why the "most common label" rule: it is the worst case of S28. A learner that guesses randomly in unseen states
+does a random walk that often returns to the centre. With that rule the BC slope was 1.52.
 
 ## API/Interface
 
@@ -251,9 +248,8 @@ to the centre, and the BC slope was only 1.52. The "most common label" rule is t
 |---|---|---|
 | BC on a real arm | S17-S21 | `scripts/train.py`, `hw3/model.py` (ACT-style policy) |
 | DAgger with a human expert | S26-S35 | `scripts/dagger_eval.py` |
-| Offline RL can beat BC on mixed data | — | [`reinforcement_learning/offline_rl/`](../../../reinforcement_learning/offline_rl/README.md) |
-| Generative models of actions (flow matching) | — | [`vla/`](../../../vla/README.md), GR00T 2 digest |
-| Inverse RL, GAIL | S41-S73 | not implemented here |
+| Offline RL can beat BC on mixed data | None | [`reinforcement_learning/offline_rl/`](../../../reinforcement_learning/offline_rl/README.md) |
+| Generative models of actions (flow matching) | None | [`vla/`](../../../vla/README.md), GR00T 2 digest |
 
 ## Verification
 

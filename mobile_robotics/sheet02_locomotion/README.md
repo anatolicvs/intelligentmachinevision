@@ -9,12 +9,11 @@ Two extensions follow: Euler integration of the arc, and a potential-field contr
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet02.pdf`, pages 1 and 2, in the private copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet02.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
 | Lecture | `03-locomotion.pdf` p3-6 (ICC, forward kinematics), p16-18 (non-holonomic constraints). `02-paradigms.pdf` p16-20 (potential fields). |
-| Official solution | `files/exercises/solutions/02/sheet02sol.pdf`, pages 1 to 5 (private) |
+| Official solution | `files/exercises/solutions/02/sheet02sol.pdf`, pages 1 to 5 (course copy) |
 | Your file | [`exercise.py`](exercise.py): 9 functions to fill in |
 | Our solution | [`solution.py`](solution.py). Code that is not a task: [`helpers.py`](helpers.py) (SciPy reference integrator, map, plots). |
-| Deeper lesson | None. Related code: `isaac-sim/lime_lab/kinematics.py:47` (`diff_drive_forward`, wheel speeds to $v, \omega$); the Euler unicycle step of PoRA ch01 (`pora_solutions/ch01/exercises/nonholonomic_wheeled_robot_dynamics.ipynb`, cell 10). |
 | Time | About 2 hours |
 | After this sheet | You can predict the pose after a wheel command and plan short command sequences. You can judge an integrator and explain a local minimum. |
 
@@ -34,7 +33,7 @@ flowchart LR
 |---|---|
 | Environment | pixi environment `pora` (NumPy, SciPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
-| Private course copy | Not needed. No test reads it. You need it only to read the sheet and the slides. |
+| Local course copy | Not needed. No test reads it. You need it only to read the sheet and the slides. |
 | Background | Sheet 01: rotation matrices. Sine and cosine of a sum. |
 
 ## Quickstart

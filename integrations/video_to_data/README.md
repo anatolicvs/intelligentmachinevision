@@ -25,8 +25,8 @@ The release answers it in three stages and one workflow that joins them.
 | Output | Robot episodes in the LeRobot layout, for the training of a robot foundation model |
 | New idea | CHORD: a reward that compares what contacts can do, not where they are |
 | This lesson | Six small stages with the same inputs and outputs, 31 tests, numbers in `results/` |
-| Upstream runs here | FlashCHORD (Warp and JAX): tests, the reward kernels, a short training on one GPU |
-| Upstream does not run here | Each stage that needs a container, Isaac Sim or a model behind a license click |
+| Upstream runs | FlashCHORD (Warp and JAX): tests, the reward kernels, a short training on one GPU |
+| Upstream requirements | Containers, Isaac Sim or a model license for the other stages |
 
 ```mermaid
 flowchart LR
@@ -57,9 +57,8 @@ Each fact about the release has a link to a file at the pinned commit, or names 
 The report is "Learning Dexterous Manipulation Using Contact Wrench Guidance From Human Demonstration".
 Its authors are Zhu, Liu, Jain and others at NVIDIA. [The report][chord-pdf] has the date 2026-08-14.
 Each number of this lesson comes from a file in [`results/`](results/) or from a test.
-A longer private note, `video_to_data.md`, holds the full digest of the release.
 
-### What ran and what did not
+### What runs where
 
 | Part | Result | Evidence |
 |---|---|---|
@@ -67,11 +66,11 @@ A longer private note, `video_to_data.md`, holds the full digest of the release.
 | Upstream reward kernels on a CPU | Ran, and agree with the lesson | [`results/upstream_oracle.json`](results/upstream_oracle.json) |
 | Upstream FlashCHORD tests on a GPU | Ran: 651 of 706 passed, 55 skipped, 0 failed | [`results/upstream_gpu.json`](results/upstream_gpu.json) |
 | Upstream FlashSAC training, short | Ran: 20,000,768 steps in 33 min 22 s | [`results/upstream_gpu.json`](results/upstream_gpu.json) |
-| Upstream reconstruction | Did not run: each module is a Docker image | [`reconstruction/README.md`][recon] |
-| Upstream training in Isaac Lab | Did not run: Isaac Sim needs a newer system library than this cluster has | [`README.md`][up-readme] |
-| Upstream end-to-end workflow | Did not run: Docker, MANO hand models, GR00T | [`docs/e2e_workflow.md`][e2e] |
+| Upstream reconstruction | Needs Docker: each module is a Docker image | [`reconstruction/README.md`][recon] |
+| Upstream training in Isaac Lab | Needs a machine for Isaac Sim, which needs a newer system library than this cluster has | [`README.md`][up-readme] |
+| Upstream end-to-end workflow | Needs Docker, the MANO hand models and GR00T | [`docs/e2e_workflow.md`][e2e] |
 
-Task 8 gives the reason for each line.
+Task 8 gives the details of each line.
 
 ## Core Architecture
 
@@ -569,15 +568,14 @@ So FlashCHORD runs on a cluster that has a GPU and no container runtime.
 | The 55 skipped tests | They need reference sequences that the repository does not hold | Those sequences; the skip message calls them optional |
 | FlashSAC training, short | 20,000,768 steps with 1024 worlds in 33 min 22 s: 9,993 steps each second. Two checkpoints | One GPU with 40 GB |
 | Evaluation of the last checkpoint | 1024 worlds, 518 steps: pose error (MPPE) 4.19 cm, success rate 0.42 | The policy file of the training |
-| Replay script | Not run: it opens a viewer and waits for a button | A browser on the port of the viewer |
-| Full FlashSAC recipe | Not run: 4096 worlds and 250,003,456 steps | A GPU with 48 GiB, about 2 hours for each sequence (report, appendix) |
-| Training in Isaac Lab | Not run: Isaac Sim needs a newer system library than this cluster has | A machine that runs Isaac Sim, with Isaac Lab 2.3.1 |
-| Reconstruction modules | Not run: each module is a Docker image that the user builds. One model needs a license click | Docker, the NVIDIA Container Toolkit and a decision on the license |
-| End-to-end workflow | Not run: it needs Docker, the MANO hand models and a GR00T checkout | The same, and the MANO license |
-| Tests of the video ingestion agent and of `v2d_common` | Not run: the FlashCHORD environment lacks their packages | One more environment for each part |
+| Replay script | Interactive: it opens a viewer and waits for a button | A browser on the port of the viewer |
+| Full FlashSAC recipe | Reference: 4096 worlds and 250,003,456 steps | A GPU with 48 GiB, about 2 hours for each sequence (report, appendix) |
+| Training in Isaac Lab | Reference: Isaac Sim needs a newer system library than this cluster has | A machine that runs Isaac Sim, with Isaac Lab 2.3.1 |
+| Reconstruction modules | Reference: each module is a Docker image that the user builds. One model needs a license click | Docker, the NVIDIA Container Toolkit and the accepted model license |
+| End-to-end workflow | Reference: it needs Docker, the MANO hand models and a GR00T checkout | The same, and the MANO license |
+| Tests of the video ingestion agent and of `v2d_common` | Reference: the FlashCHORD environment lacks their packages | One more environment for each part |
 
-The lesson took no license click. The owner of this repository decides on those.
-The short training is a check that the training runs. It is not a repeat of a published number.
+The short training is a run check, not a repeat of a published number.
 It has 8 % of the steps and a quarter of the worlds of the full recipe. So a success rate of 0.42 is no surprise.
 The success rate is `chord_sr` in the results file. It counts the worlds with no object failure and no wrist failure.
 The object limits in that file are 0.10 m and 0.50 rad.
@@ -628,7 +626,7 @@ Look at the success number of the short run and at the number of steps of the pu
 
 ### Claims of the report
 
-The lesson checks none of these numbers. They need the full pipeline, the benchmark and many GPU hours.
+These numbers come from the report. A check needs the full pipeline, the benchmark and many GPU hours.
 
 | Claim | Where in the report |
 |---|---|

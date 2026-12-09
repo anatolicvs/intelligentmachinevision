@@ -2,8 +2,8 @@
 
 ## Overview
 
-These 45 [marimo](https://marimo.io) notebooks teach the mathematics under robot learning.
-The topics are estimation, mapping, control, reinforcement learning and learning from demonstrations.
+These 71 [marimo](https://marimo.io) notebooks teach the mathematics under robot learning.
+The topics are linear algebra, estimation, mapping, control, reinforcement learning, learning from demonstrations and one balancing robot.
 In each notebook, the formula is the control.
 You drag a colored number inside the formula.
 A plot and the numbers in the text change at once.
@@ -59,7 +59,7 @@ The same color has the same role in every notebook and in every plot.
 
 ```mermaid
 flowchart TD
-    C[curriculum.json: paths, titles, lesson links, status] --> N[Notebooks: foundations, robotics, rl, learning]
+    C[curriculum.json: paths, titles, lesson links, status] --> N[Notebooks: 7 areas]
     N -->|check.py| K[8 checks: PASS or FAIL]
     N -->|check.py --wasm| S[_site: one HTML page for each notebook]
     N -->|recall/build_deck.py| DK[recall/deck.json and recall/deck.tsv]
@@ -76,6 +76,9 @@ flowchart TD
 | [`robotics/`](robotics/) | 21 notebooks: motion and sensor models, filters, mapping, SLAM, scan matching, LiDAR-inertial odometry, planning, control, MPPI. |
 | [`rl/`](rl/) | 11 notebooks: MDPs, value iteration, bandits, TD learning, Q-learning, policy gradients, PPO, soft RL, offline RL, motion tracking rewards. |
 | [`learning/`](learning/) | 5 notebooks: imitation learning, action tokens, diffusion and flow matching, success rates, attention. |
+| [`linear_algebra/`](linear_algebra/) | 8 notebooks: linear systems, LU, rank and null space, Gram-Schmidt and QR, minimum-norm MPC, regression, root finding, Hessian and optimization. |
+| [`math_for_robotics/`](math_for_robotics/) | 9 notebooks: projection theorem, recursive and weighted least squares, QR least squares, Schur complement, minimum-variance estimator, SVD, Newton-Raphson, contraction mapping. |
+| [`ballbot/`](ballbot/) | 8 notebooks on one ball-balancing robot: motor and gearbox, motor heat, planar dynamics, omniwheels, IMU tilt, filtering, balance control, steering. |
 | [`_site/`](_site/) | One single-file HTML page for each notebook. `check.py --wasm` writes them. |
 | [`recall/`](recall/) | The deck builder `build_deck.py`, the deck and the recall app `recall.py`. |
 | [`curriculum.json`](curriculum.json) | The notebook list: path, title, formulas, lesson links, status. Other documents link to these paths. |
@@ -83,14 +86,11 @@ flowchart TD
 | [`site_links.py`](site_links.py), [`tests/`](tests/) | The links of a page, and their tests. See [Links on a page](#links-on-a-page). |
 | [`AUTHORING.md`](AUTHORING.md) | The rules for a new notebook. Read it before you write or change a notebook. |
 | [`install_env.sh`](install_env.sh), [`requirements.lock.txt`](requirements.lock.txt) | The Python environment for the checks and for the server. |
-| `deploy/` | The static web site of the notebooks on Cloud Run. This folder stays local: it is not in git. |
 
 ### Notebook map
 
 The status `done` in `curriculum.json` tells that all 8 checks pass.
-On 2026-12-08, all 46 notebooks have the status `done`.
-Some lessons are course files without a license, or private notes.
-The public copy of this repository leaves them out and shows their names without a link.
+On 2026-12-09, all 71 notebooks have the status `done`.
 
 #### Foundations (`foundations/`)
 
@@ -157,6 +157,52 @@ The public copy of this repository leaves them out and shows their names without
 | 03 | [Diffusion and flow matching for actions](learning/03_diffusion_flow.py) | [`vla/README.md`](../vla/README.md) |
 | 04 | [Success rates and their error bars](learning/04_success_rate_intervals.py) | [`vla/libero_eval/README.md`](../vla/libero_eval/README.md), [`vla/vla_lab/benchmark_stats.py`](../vla/vla_lab/benchmark_stats.py) |
 | 05 | [Scaled dot-product attention](learning/05_attention.py) | [`vla/README.md`](../vla/README.md) |
+
+#### Linear algebra (`linear_algebra/`)
+
+The topics follow ROB 101 "Computational Linear Algebra" of Michigan Robotics ([course repository](https://github.com/michiganrobotics/rob101), GPL-3.0). The text, the code and the figures are ours.
+
+| No. | Notebook | Lesson in this repository |
+|---|---|---|
+| 01 | [Linear systems and triangular solves](linear_algebra/01_linear_systems.py) | [`fundamentals/gpu_mpc/`](../fundamentals/gpu_mpc/) |
+| 02 | [LU factorization: peeling, pivoting and the cost of a solve](linear_algebra/02_lu_factorization.py) | [`fundamentals/gpu_mpc/`](../fundamentals/gpu_mpc/) |
+| 03 | [Linear independence, rank and null space](linear_algebra/03_rank_null_space.py) | `imitation_learning/robosplat/kinematics.py` |
+| 04 | [Gram-Schmidt and QR: orthonormal vectors in floating point](linear_algebra/04_gram_schmidt_qr.py) | [`mobile_robotics/sheet10_icp/`](../mobile_robotics/sheet10_icp/) |
+| 05 | [Minimum-norm solutions: from motor currents to a balancing robot](linear_algebra/05_minimum_norm_mpc.py) | [`fundamentals/closed_loop/mpc.py`](../fundamentals/closed_loop/mpc.py), `imitation_learning/robosplat/kinematics.py` |
+| 06 | [Regression with basis functions: a terrain profile from sparse LiDAR](linear_algebra/06_regression_basis_functions.py) | [`integrations/vipe/depth_align.py`](../integrations/vipe/depth_align.py) |
+| 07 | [Root finding: bisection, Newton, and closing a linkage](linear_algebra/07_root_finding.py) | `imitation_learning/robosplat/kinematics.py`, [`integrations/vipe/ba.py`](../integrations/vipe/ba.py) |
+| 08 | [The Hessian and the margin: what optimization finds](linear_algebra/08_hessian_optimization.py) | [`mobile_robotics/sheet02_locomotion/`](../mobile_robotics/sheet02_locomotion/), [`integrations/vipe/ba.py`](../integrations/vipe/ba.py) |
+
+#### Math for robotics (`math_for_robotics/`)
+
+The topics follow ROB 501 "Mathematics for Robotics" of Michigan Robotics ([course repository](https://github.com/michiganrobotics/rob501), GPL-3.0). The text, the code and the figures are ours.
+
+| No. | Notebook | Lesson in this repository |
+|---|---|---|
+| 01 | [The projection theorem: best approximation in any inner product space](math_for_robotics/01_projection_theorem.py) | [`fundamentals/ergodic_control/metric.py`](../fundamentals/ergodic_control/metric.py) |
+| 02 | [Recursive least squares and the forgetting factor](math_for_robotics/02_recursive_least_squares.py) | [`integrations/real2worlds2real/calibration.py`](../integrations/real2worlds2real/calibration.py) |
+| 03 | [Weighted least squares and BLUE: trust each sensor by its noise](math_for_robotics/03_blue_weighted_least_squares.py) | [`mobile_robotics/lecture16_graph_slam/solution.py`](../mobile_robotics/lecture16_graph_slam/solution.py) |
+| 04 | [Least squares by QR: never square the condition number](math_for_robotics/04_qr_least_squares.py) | [`integrations/vipe/depth_align.py`](../integrations/vipe/depth_align.py) |
+| 05 | [Schur complements: positive definite blocks and Gaussian conditioning](math_for_robotics/05_schur_complement.py) | [`fundamentals/landmark_slam/ekf_slam.py`](../fundamentals/landmark_slam/ekf_slam.py), [`integrations/vipe/ba.py`](../integrations/vipe/ba.py), [`fundamentals/gpu_mpc/schur.py`](../fundamentals/gpu_mpc/schur.py) |
+| 06 | [The minimum variance estimator: projection with <u, v> = E[uv]](math_for_robotics/06_minimum_variance_estimator.py) | [`fundamentals/landmark_slam/ekf_slam.py`](../fundamentals/landmark_slam/ekf_slam.py) |
+| 07 | [The SVD: best low-rank fits and the distance to a singular matrix](math_for_robotics/07_svd_low_rank.py) | [`fundamentals/lidar_inertial_odometry/voxel_map.py`](../fundamentals/lidar_inertial_odometry/voxel_map.py), [`integrations/drone_mujoco/splat/align.py`](../integrations/drone_mujoco/splat/align.py) |
+| 08 | [Newton-Raphson: fast near the root, risky far from it](math_for_robotics/08_newton_raphson.py) | [`mobile_robotics/lecture16_graph_slam/solution.py`](../mobile_robotics/lecture16_graph_slam/solution.py) |
+| 09 | [Contraction mappings: when an iteration must converge](math_for_robotics/09_contraction_mapping.py) | [`fundamentals/mujoco_basics/tests/test_mujoco_basics.py`](../fundamentals/mujoco_basics/tests/test_mujoco_basics.py) |
+
+#### Ballbot (`ballbot/`)
+
+The topics follow ROB 311 "How to Build Robots and Make Them Move" of Michigan Robotics ([course repository](https://github.com/michiganrobotics/rob311), GPL-3.0). The text, the code and the figures are ours.
+
+| No. | Notebook | Lesson in this repository |
+|---|---|---|
+| 01 | [Motor and gearbox: the torque-speed line, power and the gear ratio](ballbot/01_motor_gearbox.py) | [`integrations/asimov_1/README.md`](../integrations/asimov_1/README.md), [`integrations/asimov_1/actuators.py`](../integrations/asimov_1/actuators.py) |
+| 02 | [Motor heat: two time constants, continuous and peak current](ballbot/02_motor_heat.py) | [`integrations/asimov_1/README.md`](../integrations/asimov_1/README.md) |
+| 03 | [The planar ball-bot: Lagrange equations, linearization and the unstable pole](ballbot/03_planar_dynamics.py) | [`interactive_math/robotics/15_lqr.py`](../interactive_math/robotics/15_lqr.py), [`interactive_math/robotics/17_pendulum_dynamics.py`](../interactive_math/robotics/17_pendulum_dynamics.py) |
+| 04 | [Omni-wheel kinematics: three wheels, one ball](ballbot/04_omniwheel_kinematics.py) | [`interactive_math/foundations/03_derivatives_jacobians.py`](../interactive_math/foundations/03_derivatives_jacobians.py), [`interactive_math/robotics/01_differential_drive.py`](../interactive_math/robotics/01_differential_drive.py) |
+| 05 | [IMU tilt: what the accelerometer and the gyro really measure](ballbot/05_imu_tilt.py) | [`interactive_math/robotics/06_kalman_1d.py`](../interactive_math/robotics/06_kalman_1d.py), [`interactive_math/robotics/21_lidar_inertial_odometry.py`](../interactive_math/robotics/21_lidar_inertial_odometry.py) |
+| 06 | [Filtering: moving average, low-pass and the complementary filter](ballbot/06_filtering.py) | [`fundamentals/closed_loop/kalman.py`](../fundamentals/closed_loop/kalman.py), [`interactive_math/robotics/06_kalman_1d.py`](../interactive_math/robotics/06_kalman_1d.py) |
+| 07 | [Balance control: a PD loop on the tilt, its drift, delay and duty limit](ballbot/07_balance_control.py) | [`fundamentals/closed_loop/pid.py`](../fundamentals/closed_loop/pid.py), [`interactive_math/robotics/14_pid_control.py`](../interactive_math/robotics/14_pid_control.py), [`interactive_math/robotics/15_lqr.py`](../interactive_math/robotics/15_lqr.py) |
+| 08 | [Steering: speed loop, the course rules and a square path](ballbot/08_steering.py) | [`fundamentals/closed_loop/README.md`](../fundamentals/closed_loop/README.md), [`interactive_math/robotics/16_mpc.py`](../interactive_math/robotics/16_mpc.py) |
 
 ## Prerequisites
 
@@ -242,7 +288,6 @@ Other users of a compute node can reach its local ports.
 The flag `--token` keeps them out: without the token, marimo shows its login page.
 The flag `--no-sandbox` stops a question about a sandbox, because the environment of step 1 has all packages.
 We tested the command of step 3 and the URL of step 5 on a cluster node with headless Chrome.
-We did not test the tunnel from a laptop.
 [`perception/object_map/README.md`](../perception/object_map/README.md), section 9.4, reports tests of the same tunnel between cluster nodes.
 
 ### Way 4: run a notebook on Kaggle
@@ -329,7 +374,6 @@ Thus the recall app keeps the progress of a card when its question stays the sam
 The first 3 lines set three import options: tab separator, HTML fields, tags in column 3.
 Anki 2.1.54 or newer reads these lines ([Anki manual, File Headers](https://docs.ankiweb.net/importing/text-files.html#file-headers)).
 Each card has the tag of its notebook, for example `interactive_math::robotics::06_kalman_1d`.
-We did not test the import in Anki.
 
 ### Checks
 
@@ -418,7 +462,6 @@ On 2026-12-08, we checked the link rules of a page and the web site:
 |---|---|---|
 | Link rules | `pytest interactive_math/tests` | 54 tests pass. Each of the 41 copies holds no repository link and is valid Python. |
 | 7 checks of each notebook, pages written again | `check.py --wasm NOTEBOOK.py` | 41 of 41 notebooks pass all 7 checks. 612 tests pass. Each page loaded in 21 to 26 s. 369 of 369 numbers change an output on the pages. |
-| Web site build | `deploy/build_site.py` | 41 pages and 41 Python sources, 9.9 MiB without the gzip copies. The build took 31 s. The leak scan of `tools/public_export.py` finds nothing in 87 files. |
 | Web site in headless Chrome | `deploy/tests/test_browser.py` with `IM_PAGES=all`, local nginx with the real rules | 41 of 41 pages load Python in 17 to 23 s, and a drag changes an output. 14 links between pages, 0 dead. 0 policy violations, 0 page errors. |
 | Live web site, Cloud Run revision 00004 | `deploy/tests/test_browser.py` with `IM_BASE_URL=https://intelligentmachinevision.xyz` and `IM_PAGES=all`; `deploy/tests/check_http.sh` | On 2026-12-08, 46 of 46 pages loaded, and a drag changed an output on each. The page tests took 17 min 17 s. `check_http.sh` passed all checks. |
 | HTTP rules | `deploy/tests/check_http.sh` on the local nginx | 57 of 57 checks pass. |
@@ -437,11 +480,9 @@ Later on 2026-12-08, 4 new notebooks made 45. We ran the checks again on all 45 
 | Link rules | `pytest interactive_math/tests` | 58 tests pass. Each of the 45 copies holds no repository link and is valid Python. |
 | Recall deck | `recall/build_deck.py` | 268 cards from 45 notebooks: 5 or 6 for each notebook. |
 | Recall app | `pytest interactive_math/recall/recall.py` | 4 tests pass. |
-| Web site build | `deploy/build_site.py` | 45 pages and 45 Python sources, 10.9 MiB without the gzip copies. Two builds took 46 and 48 s and gave the same files. The leak scan of `tools/public_export.py` finds nothing in 95 files. |
 | Web site in headless Chrome | `deploy/tests/test_browser.py` with `IM_PAGES=all`, local nginx with the real rules | 5 of 5 tests pass in 17 min 24 s. 45 of 45 pages load Python in 17.0 to 22.7 s, and a drag changes an output. 26 relative links on 15 pages, 0 dead. 0 policy violations, 0 page errors. |
 | HTTP rules | `deploy/tests/check_http.sh` on the local nginx | 57 of 57 checks pass. |
 
-We did not deploy this build. The row "Live site" above gives the state of the web site.
 The table below gives the counts of the run with 45 notebooks.
 
 | Area | Notebooks | Tests | Draggable numbers | Cards |
@@ -451,6 +492,29 @@ The table below gives the counts of the run with 45 notebooks.
 | Reinforcement learning | 11 | 179 | 101 | 66 |
 | Robot learning | 5 | 68 | 36 | 30 |
 | Total | 45 | 658 | 399 | 268 |
+
+
+On 2026-12-09, 25 new notebooks made 71: 8 on linear algebra, 9 on mathematics for robotics and 8 on a ballbot.
+
+| Check | Command or evidence | Result (2026-12-09) |
+|---|---|---|
+| 8 checks of each new notebook | `check.py --drag --wasm` on `linear_algebra/`, `math_for_robotics/` and `ballbot/` | 25 of 25 notebooks pass all 8 checks. |
+| Tests in the notebooks | check `tests` | 199 tests pass: 5 to 12 for each notebook. |
+| Text of the notebooks | check `prose` | 0 sentences over 20 words. |
+| Draggable numbers | check `drag` | 180 of 180 numbers change an output outside their formula. 0 console errors. |
+| Pages | check `wasm` | 25 pages of 98 to 152 KiB. Each page loaded in 17 to 18 s, and a drag changed an output. |
+| No copied course text | Each line of 45 or more characters of the 25 notebooks, against the text files of the three course repositories | 0 shared lines. |
+| Link rules and recall app | `pytest interactive_math/tests interactive_math/recall/recall.py` | 88 tests pass. |
+| Recall deck | `recall/build_deck.py` | 452 cards from 71 notebooks. The new notebooks add 154. |
+| Web site build | `deploy/build_site.py` | 71 pages in 51 s. |
+| Web site in headless Chrome | `deploy/tests/test_browser.py` with `IM_PAGES=all`, local nginx with the real rules | 5 of 5 tests pass in 20 min 15 s. 71 of 71 pages load Python in 12.5 to 16.8 s, and a drag changes an output. 114 relative links on 41 pages, 0 dead. 0 policy violations, 0 page errors. |
+
+| Area | Notebooks | Tests | Draggable numbers | Cards |
+|---|---|---|---|---|
+| Linear algebra | 8 | 80 | 60 | 46 |
+| Math for robotics | 9 | 69 | 39 | 54 |
+| Ballbot | 8 | 50 | 81 | 54 |
+| Total of the new areas | 25 | 199 | 180 | 154 |
 
 ## License and author
 

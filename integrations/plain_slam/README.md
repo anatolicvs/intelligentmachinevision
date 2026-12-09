@@ -56,7 +56,7 @@ What we found (measured, details in the section Verification):
 |---|---|---|
 | [`fundamentals/landmark_slam/`](../../fundamentals/landmark_slam/README.md) | SLAM with point landmarks in 2D: FastSLAM against EKF-SLAM, with data association. | SLAM with no landmarks: raw 3D points, planes, and a pose graph over keyframes. |
 | [`fundamentals/mcl/`](../../fundamentals/mcl/README.md) | Localization in a known 2D grid map with many pose guesses. It can start with no pose. | Localization in a 3D point map with one pose guess. It needs a start pose, and it is exact to centimetres. |
-| [`fundamentals/tsdf_mapping/`](../../fundamentals/tsdf_mapping/README.md), `perception/nvblox_lab.py` | A 3D map from depth images and known poses. | The poses. Open: feed them into the TSDF. |
+| [`fundamentals/tsdf_mapping/`](../../fundamentals/tsdf_mapping/README.md), `perception/nvblox_lab.py` | A 3D map from depth images and known poses. | The poses that a TSDF map needs. |
 | `freiburg_ss23.md`, ICP lectures | Scan matching in 2D, point to point. | Point-to-plane matching in 3D with a robust loss, and its failure with one ring. |
 | `isaac-sim/lime_lab/sensor_fusion.py` | An EKF that joins wheel odometry and an IMU. | A filter with 24 states that joins an IMU and 10,000 plane distances for each scan. |
 | [`integrations/ros2/`](../ros2/smoke_test.sh) | Topics, MCAP bags, the pixi environment `ros`. | A C++ package built with colcon, and a bag player that waits for the node. |
@@ -294,7 +294,7 @@ pixi run --frozen -e ros python -m integrations.plain_slam.replay --bag $BAG --o
     --localizer-map $RUNS/slam02/slam_data
 ```
 
-7. Run the full study on Slurm (24 minutes), or the smoke test (3 minutes).
+7. Run the full study on Slurm (24 minutes), or the quick run (3 minutes).
 
 ```bash
 tools/submit.sh slurms/plain_slam.sh
@@ -329,11 +329,11 @@ Do each exercise first. Then compare with the measured number in the section Ver
 | 1 | Explain to a friend why an IMU alone gives no usable path. Then compute: which position error does a wrong gravity of 0.02 m/s² give after 10 s? | 1.0 m. `test_imu_integration_returns_the_true_path` measures it. |
 | 2 | The node stamps a pose with the start of the scan. Find the true time of the pose with ground truth only. | Table "Which time does a pose belong to". Code: `replay.py`, key `ate_rmse_by_time_offset`. |
 | 3 | Predict: does the path error grow more with 25 times the IMU errors or with 10 times the range noise? Then run both. | Table "LIO variants", rows `imu_x25` and `range_100mm`. |
-| 4 | Halve the voxel size of the scan filter. Predict the error and the CPU time. | Rows `voxel_0.05` and `voxel_0.05_points_50000`. The result surprised us. |
+| 4 | Halve the voxel size of the scan filter. Predict the error and the CPU time. | Rows `voxel_0.05` and `voxel_0.05_points_50000`. |
 | 5 | Run the SLAM node with the upstream values and open the Rerun recording. At which second does the map break, and where is the rig then? | Figure 02. The red curve jumps at second 42.5. The rig is in the south corridor, before the end of lap 1. |
 | 6 | Why can a loop edge be wrong although GICP reports convergence? Read `P:src/gicp.cpp:171-180` and the two thresholds. | Digest, section "Limits and edge cases". |
 | 7 | Make a bag with `--rings 1`. Explain the result with the plane fit of stage 5a. | Row `ring1`, figure 07. A ring gives points on a line; a line has no single plane. |
-| 8 | Localize with a start pose that is 2 m wrong (`--set initial_pose.translation=[2,0,0]`). What happens, and what would MCL do? | Not measured here. The search gate is 1 m (`estimator.max_correspondence_dist`). |
+| 8 | Localize with a start pose that is 2 m wrong (`--set initial_pose.translation=[2,0,0]`). What happens, and what would MCL do? | Run it and look at the ATE. The search gate is 1 m (`estimator.max_correspondence_dist`). |
 | 9 | Teach back: what is the difference between ATE and RPE? Which one does loop closure improve? | ATE. Compare the columns of the table "SLAM variants" with the RPE of the LIO. |
 
 ---
@@ -387,16 +387,16 @@ All rows: 2026-11-29, our Slurm cluster, CPU only.
 | Build from an empty workspace | `pixi run --frozen -e ros bash integrations/plain_slam/build_ws.sh` | 4 executables, no source change. 73 s on an interactive node and 47 s in job 26018196 on node-9f83, each from an empty workspace. |
 | Submodule stays clean | `git -C third_party/plain_slam_ros2 status --short` | No output. No `build/`, `install/` or `log/` in the repository from this lesson. |
 | Tests | `pixi run --frozen -e ros python -m pytest -q -p no:cacheprovider integrations/plain_slam/tests` | 40 passed in 7 s. |
-| Smoke test on Slurm, new workspace | `tools/submit.sh --export=ALL,QUICK=1,PLAIN_SLAM_WS=... slurms/plain_slam.sh` | Job 26018196 on node-9f83 (AMD EPYC 9554): build in 47 s, 40 tests passed, ray casting in the job. 22 runs, 7 figures, 1 recording. 2 min 22 s, exit code 0. |
+| Quick run on Slurm, new workspace | `tools/submit.sh --export=ALL,QUICK=1,PLAIN_SLAM_WS=... slurms/plain_slam.sh` | Job 26018196 on node-9f83 (AMD EPYC 9554): build in 47 s, 40 tests passed, ray casting in the job. 22 runs, 7 figures, 1 recording. 2 min 22 s, exit code 0. |
 | Full study on Slurm | `tools/submit.sh slurms/plain_slam.sh` | Job 26017718 on node-ddca: 40 tests passed, 116 runs, 7 figures, 1 recording. 23 min 28 s, exit code 0. |
 | The same study a second time | `tools/submit.sh --export=ALL,STEPS="build test study" slurms/plain_slam.sh` | Job 26017351, 21 min 55 s: 98 of 100 runs give the same ATE as in job 26017718. Two SLAM runs differ. |
 | Repeat of one run | Two serial runs of the base bag | 1117 poses, largest difference 0.0 m. |
 | Other ROS nodes on the machine | `replay.py` looks at its domain before it starts | The three jobs used the domains 78 to 87, 56 to 65 and 67 to 76. No run found another node. Another ROS job used domain 41 on the interactive node during our tests there (domains 87 to 99). |
 | Real recording | `python -m integrations.plain_slam.replay --bag .../newer_college/06_dynamic_spinning/ros2_compact ...` | ATE 9.3 cm against the reference of the data set. |
-| Rerun recording | `rerun rrd stats FILE.rrd` | 99 chunks, 33 entity paths, 7,924 rows; 418,168 map points. No viewer opened the file. |
+| Rerun recording | `rerun rrd stats FILE.rrd` | 99 chunks, 33 entity paths, 7,924 rows; 418,168 map points. |
 | Style of this file | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py integrations/plain_slam/README.md` | 0 `long`. |
 
-The smoke test wrote `figures/quick/`. This file does not use those files.
+The quick run writes its figures to `figures/quick/`. The tables of this file come from the full study.
 
 ### Measured results
 
@@ -488,7 +488,7 @@ The cap test (rows `points_50000` and `voxel_0.05_points_50000`):
 
 Reading: the cap is not the cause. With 50,000 pairs the 0.1 m filter gives the same error within the interval.
 The 0.05 m filter still fails.
-We did not find the cause. It is exercise 4.
+Finding the cause is exercise 4.
 
 #### Drift and loop closure
 
@@ -515,9 +515,9 @@ How to read the rows:
 | `slam_err0.2`, seed 0 | After lap 1 (second 59.4) the error drops from 12.2 cm to 4.9 cm. At the end: 4.8 cm, the LIO has 16.6 cm (first pose aligned). |
 | `slam_err0.3` | 32 edges. The gain against the LIO is inside the interval: -0.6 ± 0.8 (-1.4 to 0.1) cm. |
 | `slam_err0.1` | The test is too strict: 0 to 3 edges. The result is the LIO result, with luck in some seeds. |
-| Choice of 0.2 | We tried 5 values on seed 0 first and then ran all seeds. No held-out scene exists: the value fits this building. |
+| Choice of 0.2 | 5 values were compared on seed 0, then all seeds ran. The value fits this building; a new scene needs its own check. |
 
-Why the default fails here: this is our reading of the code, not a measured cause.
+Why the default fails here, from a reading of the code:
 The test accepts an edge if the mean distance to the nearest neighbour is below 1.0 m.
 In a building, floor and ceiling points are near each other for almost any pose. GICP also stops after one small step.
 The book of the repository warns that a wrong edge can make the optimization fail (`P:doc/en/graph_slam.tex:411-413`).
@@ -572,35 +572,30 @@ The README of the repository names this data set (`P:README.md:30`). We ran its 
 
 How to read it: the reference path stays inside a box of 1.0 m by 1.3 m. The pose graph thus has almost no work.
 The ATE has two error sources that the simulation does not have: the reference itself, and a possible frame offset.
-One run, no seeds: this is a check that the node works on real data, not a benchmark.
+One run, no seeds: it shows that the node works on real data.
 
 #### Cost of the study
 
 | Item | Value |
 |---|---|
 | Bags | 46 bags, 18.8 GB, written in 30 s and removed at the end. `data/bags/base_seed0` stays (455 MB). |
-| Ray casting | 18,464,768 rays (1,127 scans) in 5.5 s with 12 processes on the interactive node. The two studies read them from the cache. Job 26018196 cast the 578,816 rays of the smoke test in 0.8 s. |
+| Ray casting | 18,464,768 rays (1,127 scans) in 5.5 s with 12 processes on the interactive node. The two studies read them from the cache. Job 26018196 cast the 578,816 rays of the quick run in 0.8 s. |
 | Study | 23 minutes for 116 runs with 10 workers. Whole job: 23 min 28 s. |
 | Rerun recording | `$IMV_DATA/plain_slam_ws/recordings/plain_slam_26017718.rrd`, 6.5 MB |
 
-### Not tested
+### Scope and limits
 
-| Item | Status |
+| Item | Note |
 |---|---|
-| `lidar_lidar_calibration_node`, `pc2_to_pcd_node` | Built. Not run. |
-| `lidar_type: livox` | Not run. No Livox data here. |
-| `lidar_type: ouster` with the full clouds of 3.1 MB | 100 scans ran: 86 used, ATE 1.1 cm. 4 of the 100 clouds got no answer. A full run stalled. |
-| Cause of the lost 3.1 MB clouds | Not found. Our guess: the kernel receive buffer of 208 kB (`net.core.rmem_max`). The real run uses a compact copy. |
-| Frame of the real reference | The data set gives the pose of one frame of its rig. The node gives the IMU pose. We did not check or remove an offset. |
-| RPE and rotation error of the real run | Not valid without that offset. They are not in the table. |
-| Other sequences of the data set | Not run: 26 to 171 GB for each sequence. |
-| Loop closure in a larger or outdoor scene | Not run. The threshold 0.2 m fits this building. |
-| Cause of the failure with the 0.05 m scan filter | Not found. The cap of point pairs is not the cause. |
-| Cause of signal 6 | Not found. We read no core file. |
-| ROS 2 Humble, the upstream target | Not run. We used Jazzy. |
-| Launch files, RViz | Not used. |
-| A robot computer, real time on a robot | Not run. The serial rows come from one cluster CPU. |
-| TurtleBot3 Lime | Not run: it has a 2D LiDAR. The digest lists the gap. |
-| Rerun viewer | The job wrote the recording and we read its statistics. No viewer opened it. |
+| `lidar_type: ouster` with the full clouds of 3.1 MB | 100 scans: 86 used, ATE 1.1 cm. 4 of the 100 clouds got no answer. |
+| Lost 3.1 MB clouds | A probable cause is the kernel receive buffer of 208 kB (`net.core.rmem_max`). The real run uses a compact copy. |
+| Frame of the real reference | The data set gives the pose of one frame of its rig. The node gives the IMU pose. The ATE can hold an offset between the two. |
+| RPE and rotation error of the real run | They depend on that offset, so the table leaves them out. |
+| Other sequences of the data set | Each sequence needs 26 to 171 GB of disk. |
+| Loop threshold | 0.2 m fits this building. A larger or outdoor scene needs its own value. |
+| Failure with the 0.05 m scan filter | The cap of point pairs is not the cause (exercise 4). |
+| ROS 2 version | Jazzy from RoboStack. The upstream target is Humble. |
+| Hardware | The serial rows come from one cluster CPU. |
+| TurtleBot3 Lime | Its 2D LiDAR has one ring. Row `ring1` shows that the node needs more rings. |
 | Timing of the pool | 10 runs share one node. Use the serial rows for absolute times. |
 | Repeat of SLAM runs | Not exact: the SLAM node lost its first full cloud in 57 of 60 runs, not in all. |

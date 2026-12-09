@@ -9,12 +9,11 @@ Our lesson then checks every number a second way: it simulates many cases and co
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet03.pdf`, pages 1 and 2, in the private copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet03.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
 | Lecture | `05-prob-intro.pdf`: p9 (conditional probability), p14-15 (Bayes formula, normalization), p18 (causal and diagnostic). Also p20-24 (door example, recursive update, pitfall), p30 (actions), p34-35 (Bayes filter). |
-| Official solution | `files/exercises/solutions/03/sheet03sol.pdf`, pages 1 to 6 (private) |
+| Official solution | `files/exercises/solutions/03/sheet03sol.pdf`, pages 1 to 6 (course copy) |
 | Your file | [`exercise.py`](exercise.py): 7 functions to fill in |
 | Our solution | [`solution.py`](solution.py). Numbers of the sheet and plots: [`helpers.py`](helpers.py). |
-| Deeper lesson | None. The same update as text: `third_party/_digests/pora/localization-filtering.md:11`. Next step, a Bayes filter over many states: `pora_solutions/ch11/discrete_bayes.ipynb` (a 1D hallway with doors, world in cell 2). |
 | Time | About 1.5 hours |
 | After this sheet | You can apply Bayes rule with a prior, predict with an action, and check a posterior by simulation. You can spot the base-rate fallacy. |
 
@@ -32,7 +31,7 @@ flowchart LR
 |---|---|
 | Environment | pixi environment `pora` (NumPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
-| Private course copy | Not needed. No test reads it. You need it only to read the sheet and the slides. |
+| Local course copy | Not needed. No test reads it. You need it only to read the sheet and the slides. |
 | Background | Sheet 00 (seeded samples, standard error). Conditional probability $P(x\mid y)=P(x,y)/P(y)$ (05-prob-intro p9). |
 
 ## Quickstart

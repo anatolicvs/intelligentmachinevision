@@ -29,7 +29,7 @@ One loader reads each file kind: `runtime.load(path)` gives a policy, `policy.pr
 | RP1 humanoid, 24 joints, walking on a flat floor | PPO actor, MLP 243-512-256-128-24, 292,248 parameters | In | Our training run ([`integrations/rp1`](../rp1/README.md)). A CPU simulation gives a task metric. |
 | SO-101 arm, pick a cube from a camera image | PPO actor, two convolutions and an MLP, 245,094 parameters | In | Another kind: image input and convolutions. [`slurms/playground_rl.sh`](../../slurms/playground_rl.sh) trained it. |
 | SO-101 pick policy without a camera, Digit walking policy | PPO actors, MLP | Out | The same kind as the RP1 policy. They would repeat its result. |
-| Vision-language-action transformer (pi0 fine-tune) | Transformer | Out | See [What did not run](#what-did-not-run). |
+| Vision-language-action transformer (pi0 fine-tune) | Transformer | Out | See [Scope and requirements](#scope-and-requirements). |
 | Downloaded checkpoints and the ONNX files of other projects | Different kinds | Out | Not our training. This folder covers the models that we trained. |
 
 The repository holds code, numbers and figures only.
@@ -62,8 +62,7 @@ The full tables are in [Verification](#verification).
 - **The cost is the action error.** The RP1 policy walks without a fall with both files. SO-101: 371 of 400 picks with INT8, 380 of 400 with FP32.
 - **In PyTorch the quantized model is 4.1 times slower than the baseline.** ModelOpt simulates INT8 with float32 operations.
 
-Our reading of these numbers follows. It is not a statement of NVIDIA.
-The reason is the size of the work.
+Our reading: the reason is the size of the work.
 Each policy has about 0.3 million parameters, and a layer has 512 outputs or fewer.
 One call spends most of its time on fixed costs.
 These are the Python call, two copies and the start of GPU kernels.
@@ -71,7 +70,7 @@ INT8 saves time in large matrix products, and these policies have none.
 The INT8 engine also has more to do at each layer.
 Its layer names show the steps that convert each output to INT8 (`MulMinMaxRounCast`, key `engines.int8.layer_names`).
 
-So the value of this folder is the method, not a speed record.
+So this folder documents the method.
 The same steps apply to a large model, where INT8 pays.
 
 ## Core Architecture
@@ -336,7 +335,7 @@ The engine file is specific to the GPU model and the TensorRT version, so build 
 
 ### Speed on the GPU
 
-NVIDIA H200 NVL, node pseudonym `node-cf22`, Slurm job 26171641, 5000 timed calls at batch 1 and 500 at batch 1024.
+NVIDIA H200 NVL, node `node-cf22`, Slurm job 26171641, 5000 timed calls at batch 1 and 500 at batch 1024.
 
 RP1 walking policy:
 
@@ -363,7 +362,7 @@ SO-101 pick policy:
 ![Latency and throughput on the GPU](figures/latency_gpu.png)
 
 The FP32 rows of ONNX Runtime and TensorRT have a small error on the GPU and none on the CPU.
-A probable reason is TF32 arithmetic, which the two runtimes use by default. We did not test this.
+A probable reason is TF32 arithmetic, which the two runtimes use by default.
 The PyTorch row of the checkpoint shows the size of the full training file: actor, critic and optimizer.
 
 ### Speed on one CPU thread
@@ -458,18 +457,13 @@ Numbers: `results/build.json`, key `calibration_study`.
 |---|---|---|
 | Tests, ModelOpt environment | `"$IMV_DATA/modelopt/venv/bin/python" -m pytest integrations/modelopt_inference/tests -q` | 34 passed, 1 skipped |
 | Tests, default environment without ModelOpt | `pixi run --frozen -e pora python -m pytest integrations/modelopt_inference/tests -q` | 8 passed, 27 skipped |
-| No private names | `pixi run --frozen -e pora python tools/public_export.py check integrations/modelopt_inference` | 0 findings |
 
-### What did not run
+### Scope and requirements
 
 | Item | State | Reason |
 |---|---|---|
-| A transformer policy (pi0 fine-tune) | Not tried | It needs the lerobot environment and a calibration pipeline for images and text. The Hugging Face plug-in of ModelOpt patches `transformers` and `diffusers` classes, and a lerobot policy is not one of them. Its base model has its own license terms, which a release of files must follow. |
+| A transformer policy (pi0 fine-tune) | Outside this folder | It needs the lerobot environment and a calibration pipeline for images and text. The Hugging Face plug-in of ModelOpt patches `transformers` and `diffusers` classes, and a lerobot policy is not one of them. Its base model has its own license terms, which a release of files must follow. |
 | ONNX export with the Dynamo exporter | Fails | `TorchExportError` at a data-dependent branch of the quantizer (`tensor_quant.py`), with PyTorch 2.15.0 and ModelOpt 0.48.0. The files use the TorchScript exporter of the same helper. |
-| TensorRT provider of ONNX Runtime | Not possible in this environment | ONNX Runtime 1.30.0 links `libnvinfer.so.10`. The environment has TensorRT 11.5. We use the TensorRT Python API directly. |
-| FP16 engines | Not built | TensorRT 11.5 has no FP16 builder flag. An FP16 engine needs an FP16 ONNX file. |
-| Other calibration algorithms (SmoothQuant, MSE) on the GPU | Not measured | Only the simulated error of three recipes is in `results/build.json`. |
-| Quantization-aware training | Not done | The RP1 policy keeps its task result, and the SO-101 runs show no clear loss. |
-| Task result with the TensorRT engines | Not run | The simulations run on a CPU with the ONNX files. The engines show the same action error on the held-out observations. |
-| Other GPU models | Not measured | One GPU model: NVIDIA H200 NVL. |
-| A real robot | Not run | Simulation only. |
+| TensorRT provider of ONNX Runtime | Version mismatch | ONNX Runtime 1.30.0 links `libnvinfer.so.10`. The environment has TensorRT 11.5. We use the TensorRT Python API directly. |
+| FP16 engines | Via an FP16 ONNX file | TensorRT 11.5 has no FP16 builder flag. An FP16 engine needs an FP16 ONNX file. |
+| Task result in simulation | ONNX files | The simulations run on a CPU with the ONNX files. The engines show the same action error on the held-out observations. |

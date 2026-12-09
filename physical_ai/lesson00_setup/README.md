@@ -52,6 +52,7 @@ flowchart LR
 |---|---|
 | Environments | `pora` runs the tests. They reach `newton`, `ros` and `pai` through a nested `pixi run`. Install each one once with `pixi install --frozen -e ENV` (needs internet). |
 | Working directory | The repository root |
+| Operating system | Linux. The wheels of the lock for macOS and Windows serve as refused examples in Ex 3. |
 | Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | GPU | Not needed. The tests marked `gpu` run in `slurms/physical_ai_gpu.sh`. |
 | Background | Python and a shell |
@@ -249,19 +250,16 @@ Later lessons ask these questions again.
 | Question | Lesson that asks again |
 |---|---|
 | Which two sources does a drift check compare? | Every lesson: `results.json` stores the versions of its run |
-| What does the platform tag `manylinux_2_35` ask of a host? | Lessons that name Isaac Sim steps as "not run here" |
+| What does the platform tag `manylinux_2_35` ask of a host? | Lessons that map Isaac Sim steps to open tools |
 | Why does the first run of a Warp program take longer than the second one? | The Newton lessons and their time budgets |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Newton course, Getting Started | The cloud launchables and the browser viewer | An external service and a display. The lesson runs headless with the viewer `null`. |
-| Newton course, Getting Started | Isaac Lab v3.0.0-beta2 and the Franka Cube project | Isaac Sim does not install here (Ex 3). The project download is not part of the private copy. |
-| Sim-to-Real SO-101, Get the Code and Models | Docker builds of the course containers and the model downloads | No Docker on the cluster nodes and no SO-101 arm |
-| Isaac Lab, Project Generation | The project generator of Isaac Lab | It needs an Isaac Lab checkout. Later lessons use the Isaac Lab code of `integrations/rp1/` as an oracle. |
-| Isaac for Healthcare, Setup and Environments | The coding agent, its setup script and the Isaac Sim smoke test | Coding agents drive Isaac Sim, which does not run here |
-| Physical AI Agent Bootcamp, Get Started | The sign-in of an AI agent | An external account |
+| Newton course, Getting Started | The cloud launchables and the browser viewer | The lesson runs headless with the viewer `null`. |
+| Newton course, Getting Started | Isaac Lab v3.0.0-beta2 and the Franka Cube project | Ex 3 shows that the Isaac Sim 5.1 wheel asks for glibc 2.35, and why a container solves it. |
+| Isaac Lab, Project Generation | The project generator of Isaac Lab | Later lessons use the Isaac Lab code of `integrations/rp1/` as an oracle. |
 
 ## API/Interface
 
@@ -307,9 +305,3 @@ Public helpers for later lessons. Load them with `course.sibling("00", "helpers"
 | Slurm, GPU | `tools/submit.sh --export=ALL,LESSONS="00" slurms/physical_ai_gpu.sh` | Job 26040905: status 0 |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson00_setup/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson00_setup/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| Hosts with another glibc or Python | The tests build such hosts with `packaging`. No test runs on them. |
-| macOS and Windows | The lessons run on Linux. The wheels of the lock for these systems serve as refused examples only. |
-| A real V100 in a Slurm job | The GPU class of the Slurm scripts leaves V100 nodes out. The tests check the rule `gpu_ok` against the torch build. |

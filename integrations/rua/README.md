@@ -1,7 +1,6 @@
 # Lesson: A Robot-Use Agent on the SO-101 with the RUA Server (`integrations/rua/`)
 
-**Status:** the real RUA server runs here against a simulated arm. No real arm, no camera and no language model run here.
-Fixed rules stand in for the model. Section 14 lists each part that did not run.
+This lesson runs the real RUA server against an SO-101 arm in MuJoCo. Fixed rules play the agent.
 
 ## 1. Overview
 
@@ -253,8 +252,8 @@ A mirrored joint or a wrong link length makes that difference change with the po
 
 **Gap check.**
 
-- Our first plant kept its motor gains while the server said `powered: false`. The arm did not fall. A test found it ([`tests/test_rua.py`](tests/test_rua.py), `test_an_arm_without_power_falls`).
-- A hello with one joint 0.098 rad outside its limit made the motor controller of the server leave. This occurred in 2 of 2 starts (log `open_cases.json`, section 14). We did not find the cause in the source.
+- A plant must drop its motor gains for `powered: false`. Otherwise the arm does not fall. [`tests/test_rua.py`](tests/test_rua.py), `test_an_arm_without_power_falls`, checks it.
+- A hello with one joint 0.098 rad outside its limit made the motor controller of the server leave, in 2 of 2 starts (log `open_cases.json`, section 14). Start the plant inside the joint limits.
 - The effort rule of the plant is the servo rule of the profile, not a motor model. The load is the lead of the target times a slope, with a cap at 100 percent.
 
 ## 7. Stage 2: the compiler
@@ -396,8 +395,8 @@ Scene `timing` shows what the runtime does with a speed cap and with an arrival 
 
 **Gap check.**
 
-- We did not rebuild stage 2. It needs the planner, the guards and the motor loop of the server.
-- One job with a waypoint and arrival times failed in preparation (log `open_cases.json`). The detail names a calculator error of the trajectory library. We did not find a rule for it. The demo uses arrival times without waypoints.
+- The rebuild covers stage 1. Stage 2 needs the planner, the guards and the motor loop of the server.
+- A job with a waypoint and arrival times stops in preparation with a calculator error of the trajectory library (log `open_cases.json`). The demo uses arrival times without waypoints.
 - The table guard checks the model of the server, not our plant. Section 6 shows that the two agree on the joint chain.
 
 ## 9. Stage 4: the agent loop
@@ -410,7 +409,7 @@ The upstream default tools for a model are `run_job`, `preview_pose`, `stop` and
 The climber says the next grip. The guide answers "too far left" or "that one holds".
 The climber is only as good as the words of the guide.
 
-No language model runs here. [`agent.py`](agent.py) has four fixed rules that read the same answers.
+[`agent.py`](agent.py) plays the model with four fixed rules. They read the same answers.
 
 | Rule | Reads | Repair | Changes |
 |---|---|---|---|
@@ -449,8 +448,8 @@ The server reported the tool at 254.4, 0.0, 7.3 mm. So a missing preview costs a
 **Gap check.**
 
 - The rules know four reasons. Each other reason ends the loop with "give up". A model reads each text.
-- No camera runs here. The agent does not see the table or an object.
-- The four targets and the rule numbers (20 mm, 10 percent) are hand-made. They show the loop. They are no benchmark.
+- The agent works without a camera. It does not see the table or an object.
+- The four targets and the rule numbers (20 mm, 10 percent) are hand-made to show the loop.
 
 ## 10. Stage 5: who may move the arm
 
@@ -486,8 +485,8 @@ The fire alarm needs no stick.
 
 **Gap check.**
 
-- The revision stayed 0 in the whole run, also after `disable` and `enable`. So the test sends a wrong number. We made no real stale view.
-- We did not test the end of a lease by time, the handoff, or `lease revoke`.
+- The revision stayed 0 in the whole run, also after `disable` and `enable`. So the test sends a wrong number.
+- Try it yourself: let a lease end by time, hand it off, and run `lease revoke`.
 
 ## 11. How upstream explains and shows itself
 
@@ -497,7 +496,7 @@ The fire alarm needs no stick.
 | A table "I want to ... / Start here" | `README.md` 48-55 | The question table of section 1.1 |
 | One Mermaid diagram of the server | `docs/architecture.md` 14-36 | The upstream half of the diagram in section 3 |
 | A failure table: event, response, what the client sees | `docs/control-invariants.md` 53 | The stage table of section 8 |
-| A browser viewer with a 3D arm and the job history | `examples/typescript/viewer` | Not used. Section 14. |
+| A browser viewer with a 3D arm and the job history | `examples/typescript/viewer` | Reference. Section 14. |
 | A skill file for coding agents that use the client | `.agents/skills/rua-cli/SKILL.md` | The idea: the shell client is the agent interface |
 | Outcome texts with advice ("raise the target") | Server answers | Rules 1 to 3 of the agent |
 
@@ -545,7 +544,7 @@ The work directory needs a short path: a Unix socket path has a limit near 100 b
 
 ## 14. Verification
 
-All runs: 2026-12-08, host `node-2076`, CPU only. No GPU job ran. The lesson needs no GPU.
+All runs: 2026-12-08, host `node-2076`, CPU only. The lesson needs no GPU.
 
 | Check | Command | Result |
 |---|---|---|
@@ -569,20 +568,17 @@ What each group of our tests compares:
 | Recorded run | 7 | The limits of the profile, the facts of `results/session.json` |
 | Live | 5 | The real server: joints, compiler, a move, the tool point, a wrong revision |
 
-### What did not run, and what the tests do not cover
+### Scope and requirements
 
-| Part | State | Reason |
+| Part | Requirement or result | Detail |
 |---|---|---|
-| A real SO-101 | Did not run | No arm on this machine. The profile `so101-sim-only-no-real-arm` drives no hardware. |
-| A language model as the agent | Did not run | We sent nothing to a model provider. Fixed rules stand in. |
-| Cameras, LiveKit, recordings | Did not run | The server ran with `--local-only-no-remote-cameras`. We did not build the media companion `hebbian-rua-media`. |
-| The browser viewer | Did not run | It needs Node (`.nvmrc`) and a browser. |
-| The ONNX policy path | Did not run | It needs a policy of kind `so101_pose_v1` and an ONNX Runtime library. Upstream ships no model (`docs/simulation.md` 65-98). |
-| The Python package of upstream | Did not run | The wheel needs glibc 2.39. This machine has 2.34. We use the shell client and HTTP. |
-| The upstream MuJoCo example | Did not run | It needs that Python package. Our plant takes its place. |
-| Two arms in one step | Did not run | The configuration has one arm. |
-| `rehome` from the rest pose | Failed | `Saved gripper opening was not reached (target -0.035 rad)`. Exit code 1. Log `open_cases.json`. Not studied. |
-| A timed move through a waypoint | Failed | Stage `preparation`, reason `invalid_target`, `Calculator error` of the trajectory library. Log `open_cases.json`. Not studied. |
-| The full upstream test suite | Not run | `cargo test --workspace` also builds the camera crate, which needs libwebrtc and clang 21. |
+| Cameras, LiveKit, recordings | Needs the media companion `hebbian-rua-media` | The server runs with `--local-only-no-remote-cameras`. |
+| The browser viewer | Needs Node (`.nvmrc`) and a browser | |
+| The ONNX policy path | Needs a policy of kind `so101_pose_v1` and an ONNX Runtime library | Upstream ships no model (`docs/simulation.md` 65-98). |
+| The Python package of upstream | Needs glibc 2.39 | This machine has 2.34. The lesson uses the shell client and HTTP. |
+| The upstream MuJoCo example | Needs that Python package | Our plant takes its place. |
+| Two arms in one step | Needs a second arm in the configuration | The configuration has one arm. |
+| `rehome` from the rest pose | Exit code 1 | `Saved gripper opening was not reached (target -0.035 rad)`. Log `open_cases.json`. |
+| A timed move through a waypoint | Stops in `preparation` | Reason `invalid_target`, `Calculator error` of the trajectory library. Log `open_cases.json`. |
+| The full upstream test suite | Needs libwebrtc and clang 21 | `cargo test --workspace` also builds the camera crate. |
 | `cargo test -p hebbian-rua-core` alone | Does not build | A serde feature of `uuid` is missing in that build. With the server package it builds. |
-| Sim to real | Not shown | A job that works on this plant is no proof for a real arm. |

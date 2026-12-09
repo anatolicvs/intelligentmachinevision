@@ -24,7 +24,7 @@ flowchart LR
     end
     subgraph LAB["isaac-sim/lime_lab/ + tutorials/01..06"]
         API["Unified TurtleBot3 Lime API<br/>(URDF/USD geometry + lime_room)"]
-        TWIN["--backend twin<br/>Fast CPU/GPU digital twin<br/>(pixi, runs today)"]
+        TWIN["--backend twin<br/>Fast CPU/GPU digital twin<br/>(pixi)"]
         ISAAC["--backend isaac<br/>Isaac Sim 6.2 + ROS 2 Jazzy<br/>(Singularity on an RTX GPU node)"]
     end
     subgraph MAC["Remote Viewing on macOS (SSH tunnel)"]
@@ -45,7 +45,7 @@ flowchart LR
 ```
 
 Why two backends behind one API?
-- **`--backend twin`** runs immediately in the repository's `pixi` environment on any login or GPU node — no 24 GB container required to iterate, unit-test, train multi-seed RL policies, run EKF sensor-fusion ablations, or generate 3D Rerun `.rrd` recordings.
+- **`--backend twin`** runs immediately in the repository's `pixi` environment on any login or GPU node. It needs no 24 GB container to iterate, unit-test, train multi-seed RL policies, run EKF sensor-fusion ablations, or generate 3D Rerun `.rrd` recordings.
 - **`--backend isaac`** runs the **exact same tutorial scripts** inside `isaac_sim_62.sif` (Singularity Ubuntu 24.04) on RTX GPU nodes (`L40S`, `RTX6000`, `A6000`), loading `turtlebot3_lime_tuned.usda`, RTX LiDAR, RealSense D435, physics IMU, and ROS 2 Jazzy Action Graphs.
 
 ---
@@ -130,8 +130,8 @@ tools/submit.sh --export=ALL,TUTORIAL=third_party/turtlebot3-lime-isaac-sim/isaa
 ```
 
 > **GPU class rule:** `tools/submit.sh` reads the marker `# imv-gpu: CLASS` of a script. It adds the partition and the constraint of that class from your site file (`tools/site.example.sh`).
-> - **RTX rendering (Isaac Sim 6.2 cameras, RTX LiDAR, WebRTC):** class `rtx`, a GPU with RT cores (`L40S`, `RTX6000`, `A6000`). The driver on our cluster is `580.178.04`, matching upstream Isaac Sim 6.2 testing.
-> - **RL training on `--backend twin`:** class `default`, one of `A100`, `L40S`, `H100`, `H200` (never V100 — `torch 2.14+cu130` lacks `sm_70`).
+> - **RTX rendering (Isaac Sim 6.2 cameras, RTX LiDAR, WebRTC):** class `rtx`, a GPU with RT cores (`L40S`, `RTX6000`, `A6000`). Driver `580.178.04` matches the upstream Isaac Sim 6.2 tests.
+> - **RL training on `--backend twin`:** class `default`, one of `A100`, `L40S`, `H100`, `H200` (never V100: `torch 2.14+cu130` lacks `sm_70`).
 
 ---
 
@@ -141,7 +141,7 @@ Heavy simulation and training stay on the cluster; your MacBook only opens an SS
 
 | View Mode | Best For | Cluster Command | macOS Client & URL |
 |---|---|---|---|
-| **1. Rerun 3D Web Viewer** *(works today!)* | 3D trajectories, EKF 2 $`\sigma`$ ellipses, LiDAR scans, arm stick-figure, D435 RGB/depth, maps, RL curves | `tools/submit.sh --partition="$IMV_CPU_PARTITION" --constraint="" --export=ALL,MODE=rerun,RUN_DIR=isaac-sim/outputs slurms/isaac_lime_view.sh` | Browser: `http://localhost:9100` |
+| **1. Rerun 3D Web Viewer** | 3D trajectories, EKF 2 $`\sigma`$ ellipses, LiDAR scans, arm stick-figure, D435 RGB/depth, maps, RL curves | `tools/submit.sh --partition="$IMV_CPU_PARTITION" --constraint="" --export=ALL,MODE=rerun,RUN_DIR=isaac-sim/outputs slurms/isaac_lime_view.sh` | Browser: `http://localhost:9100` |
 | **2. Isaac Sim WebRTC LiveStream** | Live photorealistic Isaac Sim 6.2 RTX viewport & GUI | `tools/submit.sh --export=ALL,MODE=webrtc,TUTORIAL=third_party/turtlebot3-lime-isaac-sim/isaac/09_lidar_imu.py slurms/isaac_lime_view.sh` | [NVIDIA Isaac Sim WebRTC Streaming Client](https://docs.isaacsim.omniverse.nvidia.com/) → `127.0.0.1` |
 | **3. noVNC (RViz2 in Browser)** | Interactive RViz2, Nav2 goals, MoveIt MotionPlanning panel | `tools/submit.sh --export=ALL,MODE=novnc,ROS_LAUNCH="ros2 launch lime_isaac_bringup view_sensors.launch.py" slurms/isaac_lime_view.sh` | Browser: `http://localhost:6080/vnc.html` |
 | **4. Foxglove Studio** | Low-bandwidth live ROS 2 topics, TF, `/scan`, `/odom`, camera images | `tools/submit.sh --export=ALL,MODE=foxglove slurms/isaac_lime_view.sh` | Foxglove Studio (macOS app/web) → `ws://localhost:8765` |

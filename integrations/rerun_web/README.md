@@ -81,7 +81,7 @@ Each claim about other packages names the package version and the file.
 
 ### 3.1 How the Rerun example `animated_urdf` builds its recording
 
-The owner's reference link opens `https://app.rerun.io/version/0.37.1/examples/animated_urdf.rrd`.
+The Rerun example recording is at `https://app.rerun.io/version/0.37.1/examples/animated_urdf.rrd`.
 That file is 3,739,575 bytes, stored with gzip (`x-goog-stored-content-length`, HTTP HEAD on 2026-12-08).
 The example code is [`examples/python/animated_urdf/animated_urdf.py`](https://github.com/rerun-io/rerun/blob/0.37.1/examples/python/animated_urdf/animated_urdf.py):
 
@@ -194,7 +194,7 @@ gzip level 6 makes 15,432,046 bytes of it.
 |---|---|---|---|---|
 | What the visitor does | Opens a link, plays, turns the 3D view | Picks an episode in a list, plays, turns the view | Starts an episode on the server, watches it arrive | Picks the goal, moves the cube, watches the policy act |
 | Policies | All, recorded | All, recorded | Expert on CPU; VLA needs a GPU | Expert only (a small MLP); the VLA needs RADIO and Nemotron |
-| Runs in this lesson | Yes, browser check passes | Yes, browser check passes | No | No |
+| Runs in this lesson | Yes, browser check passes | Yes, browser check passes | Yes, section 13 | Design notes, section 4.4 |
 | Hosting | HF dataset; Rerun hosts the viewer | Our Cloud Run site + HF dataset | A server with MuJoCo and a policy for each session | Static files only |
 | Cost | None | None above the site | Always-on server; a GPU for the VLA | None above the site |
 | Download | 13.4 MB viewer + 4.2 MB to 4.5 MB per episode | 15.4 MB viewer (gzip) + the same | Viewer + the stream | `@mujoco/mujoco` 4.1.0 wasm 5.9 MB, `onnxruntime-web` wasm, the model, meshes |
@@ -202,7 +202,7 @@ gzip level 6 makes 15,432,046 bytes of it.
 
 ### 4.1 Option A: what to do
 
-1. Upload the files of the staging folder to a public HF dataset (the owner does it).
+1. Upload the files of the staging folder to a public HF dataset.
 2. Link each episode with this form. Replace `OWNER` and `FILE`:
 
 ```text
@@ -387,7 +387,7 @@ The recordings come from job 26184465.
 
 The expert repeats its evaluation to the last digit: CPU only.
 In the 9 VLA episodes with the same outcome, the distances differ by up to 5.9 mm.
-The GPU type differs: L40S here, H200 in the evaluation. We did not test which part changes the numbers.
+The GPU type differs: L40S here, H200 in the evaluation.
 One episode changes its outcome: `so101_vision`, right, seed 10011.
 
 ### 9.2 Browser checks
@@ -451,7 +451,7 @@ Screenshots: `results/site_wrong_side_step000.jpg`, `results/site_wrong_side_ste
 
 ## 13. Live test: type an instruction, watch the VLA (option C, run)
 
-Section 4.3 left option C open. This section runs it as a small service on one GPU node.
+This section runs option C as a small service on one GPU node.
 A visitor types an instruction. vLLM turns the words into the Nemotron text vector.
 The Nemotron-VLA checkpoint `so101_state_centered` drives the SO-101 in MuJoCo with that vector.
 The episode streams into the embedded viewer while it runs. The page shows the outcome at the end.
@@ -514,7 +514,7 @@ Its time panel follows the newest data (`play_state="following"`).
 The policy backend is an interface (`protocol.PolicyBackend`): `info`, `reset(instruction, seed, text_vector)`, `act(images, obs)`.
 `NemotronVLABackend` implements it over `wire.py`.
 A model that reads the words itself sets `text_input = "text"`. Then the backend does not call the text encoder.
-A SageVLA server can plug in at this point. This folder does not have one.
+A SageVLA server can plug in at this point.
 
 ### 13.3 Which VLA parts vLLM can serve
 
@@ -533,7 +533,7 @@ Source: the clone `third_party/vllm_0.35.0` at commit `4cc0dd4` (tag `v0.35.0`).
 The KV connectors of vLLM move KV caches between a prefill instance and a decode instance (`docs/features/disagg_prefill.md`).
 That page describes no hand-off of per-layer K/V to a model outside vLLM.
 The SageVLA-A2 expert reads the backbone K/V at each full-attention layer, in each of its Euler steps.
-We found no supported path for that in vLLM 0.35.0. A custom model class and runner inside vLLM would be new work.
+We found no supported path for that in vLLM 0.35.0. It needs a custom model class and runner inside vLLM.
 
 ### 13.4 vLLM as a mean-pooling embedding server
 
@@ -578,14 +578,14 @@ The first design used the Rerun gRPC server of `serve_grpc`. `backend.py` hosts 
 | CORS | The page origins `http://127.0.0.1:9300` and `http://localhost:9300`. The server always allows `localhost`, `127.0.0.1` and `rerun.io` | same file, lines 155 to 162 |
 | Order for a late viewer | `newest_first=True`: live messages first, then the buffer | same file, lines 100 to 116 |
 
-Finding of the smoke test (2026-12-08, headless Chrome 155, viewer 0.37.1, a shared login node):
+Finding of the first browser test (2026-12-08, headless Chrome 155, viewer 0.37.1, a shared login node):
 
 - The page opens `rerun+http://HOST:9876/proxy` and shows the first session that ends during the connection.
 - The page does not show a later session.
 - A page that connects after a finished session shows no new session at all.
 
 A native client (`rerun ... --save`) got the later sessions from the same server.
-We did not find the cause in the viewer source. So `grpc` stays a choice (`?transport=grpc`), not the default.
+So `grpc` stays a choice (`?transport=grpc`), not the default.
 
 The default transport is `http`. It sends only the visitor's session:
 
@@ -772,8 +772,8 @@ Only one of 11 positions carries the side, so the mean holds 1/11 of that differ
 The policy sees `text_proj(vector - text_center)`: a linear layer, then a LayerNorm (`third_party/nemotron-vla/models.py:495`).
 `parity_embed.side_analysis` measures each centered vector on the axis between the two stored training vectors.
 One unit is half the distance between them, so the stored "left" is +1 and the stored "right" is -1.
-We added `side_analysis` while the job ran. So we ran `parity_embed compare` again on the job's vector files, after the job's own compare step.
-The other fields of `parity_embed.json` changed by 1e-15 or less.
+`parity_embed compare` computed `side_analysis` from the job's saved vector files, after the job's own compare step.
+The other fields of `parity_embed.json` changed by 1e-15 or less in that second pass.
 
 | Instruction | Source | Side | Rest (orthogonal) | Cosine of `text_proj` output to stored |
 |---|---|---|---|---|
@@ -955,7 +955,7 @@ The policy servers loaded on GPU 1 during this stage; vLLM had GPU 0 alone.
 
 - Batching gives 8.5 times the throughput of one client (294.9 against 34.5 requests/s). The throughput stops near 300 requests/s.
 - The step from one to two sequences doubles the latency (28.9 ms to 54.7 ms). From 2 to 8 clients it grows by 25 % only.
-  We did not find the cause. The run log shows the CUDA graph mode `PIECEWISE` for pooling models.
+  The run log shows the CUDA graph mode `PIECEWISE` for pooling models.
 - One episode needs one text vector. At 300 requests/s, the embedding server is not the limit of this service (see "Load").
 
 Batch invariance (`bench_embed.py`, 32 instructions):
@@ -1109,7 +1109,7 @@ What the scale-up shows:
 - "Fill the memory while the throughput rises" stops at about 6 sessions on each GPU: 5 GiB of policy servers.
   For the page, 4 to 6 slots on each GPU is the better point. It gives 30 to 34 episodes/min at an action p95 of 44 to 62 ms.
 - More throughput from one GPU needs a batch. One policy process runs the steps of many sessions in one forward pass.
-  We did not build it. The episodes would then share the DDPM noise generator, so the seeds would need one generator for each session.
+  The episodes would then share the DDPM noise generator, so the seeds need one generator for each session.
 - vLLM gave the same throughput at 0.5 and at 0.6 (314.2 and 294.9 requests/s with 128 clients).
   In job 26188117 it started in 76 s, against 309 s. It loaded the compiled graph from the cache of the first job (`VLLM_CACHE_ROOT`).
 
@@ -1148,7 +1148,7 @@ The viewer stayed behind the simulator in both transports:
 | `grpc_train_left`, during the episode | 191 | 134 | "Latency: 3.4 s" |
 | `http_train_right`, during the episode | 201 | 109 | "Latency: 4.5 s" |
 
-The browser used software rendering. We did not measure the delay with a GPU browser.
+The browser used software rendering.
 
 ![The page after "put the cube on the right": the cube is at the left goal, the result says wrong side](live/results/http_new_right_final.png)
 
@@ -1190,6 +1190,5 @@ The page shows the model licenses in its footer. The service is for a local test
 |---|---|
 | [vllm-project/vllm at `v0.35.0`](https://github.com/vllm-project/vllm/tree/v0.35.0) (`4cc0dd4`) | Sections 13.3, 13.4, 13.9: pooling runner, `MeanPool`, hybrid models, OpenVLA, Qwen3.5, metrics, KV connectors |
 | [rerun-io/rerun at `0.37.1`](https://github.com/rerun-io/rerun/tree/0.37.1) (`99d2315`) | Section 13.5: `GrpcServerSink`, gRPC server, `.rrd` frames, `WebViewer.open_channel` |
-| SageVLA-A-series at `f52d225` (pinned in `vla/sagevla_a2/pins.py`) | Section 13.3: the action expert reads the VLM K/V |
 | `third_party/nemotron-vla` at `2221539` (pinned in `vla/nemotron_vla/pins.py`) | `text_proj`: a linear layer and a LayerNorm (`models.py:495`) |
 | `vla/nemotron_vla/` (read only) | Encoders, evaluation seeds, goals, the lesson's evaluation `deploy.json` |

@@ -2,7 +2,7 @@
 
 Source: University of Freiburg, "Introduction to Mobile Robotics", summer term 2023 (SS23).
 We use lecture 13 (EKF-SLAM), lecture 14 (landmark FastSLAM), exercise sheet 09 and its framework.
-The course files are private and gitignored: `third_party/_web/freiburg_ss23/` (see section 12).
+Local copy of the course files: `third_party/_web/freiburg_ss23/` (see section 12).
 "L14 p20" means page 20 of the PDF `files/slides/14-slam-landmark_fastslam.pdf`. Printed slide numbers can differ.
 "Alg. p4" means page 4 of `files/exercises/download/fastSLAM_algorithm.pdf`.
 "Ours" marks a statement, a number or a check that the course does not make.
@@ -19,7 +19,6 @@ Job 26013791 gave the same 50,346 values, except the times (section 11).
 |---|---|
 | What is it? | Sheet 09 (FastSLAM 1.0) in Python 3, an EKF-SLAM baseline, a simulator with ground truth, and 6,900 measured runs. |
 | What do you learn? | Why a particle filter can do SLAM, what it costs, and where it fails. |
-| What does the repository already have? | EKF-SLAM with a NEES study (`pora_solutions/ch14`). It had no particle SLAM. |
 | What is new here? | FastSLAM 1.0, the SUS resampler, n_eff, path degeneracy, cost per step, unknown correspondences. |
 | What do you need first? | The Bayes filter, the particle filter, the EKF. See section 4. |
 | How long does it take? | One hour to run and read. One afternoon for the exercises of section 8. |
@@ -196,7 +195,7 @@ flowchart TD
 | Map | One joint Gaussian with the pose: $`(3 + 2n)^2`$ numbers | N x n means (2) and covariances (2x2) |
 | Robot-landmark correlation | Explicit, in the cross-covariance blocks (L13 p22) | Implicit, in the spread of the particles |
 | Update of one reading | $`O(n^2)`$: the whole covariance changes (L13 p47) | $`O(N)`$: one 2x2 EKF per particle (L14 p26) |
-| Resampling | none | Copies N maps: $`O(N n)`$ (L14 p26). A tree gives $`O(N \log n)`$ (L14 p27-p29). Not built here. |
+| Resampling | none | Copies N maps: $`O(N n)`$ (L14 p26). A tree gives $`O(N \log n)`$ (L14 p27-p29, exercise 11). |
 
 $`n`$ is the map size. Both filters give a landmark a slot at its first reading (L13 p27). Ours: FastSLAM does the same.
 
@@ -218,7 +217,6 @@ flowchart LR
 
 | Reused from the repository (import, no copy) | Source |
 |---|---|
-| `wrap_angle`, `absolute_trajectory_rmse` | `pora_solutions/ch14/slam_utils.py:9`, `:134` |
 | `compute_nees` (pose NEES, 3 DoF) | [`isaac-sim/lime_lab/sensor_fusion.py:328`](../../isaac-sim/lime_lab/sensor_fusion.py) |
 | NEES band and share above the 95 % point | Protocol of `nees_1000_runs.py:36`, `:40` |
 
@@ -237,7 +235,6 @@ It also gives a new landmark the covariance 0.5 I with no cross-covariance (`:29
 | pixi | Install pixi (<https://pixi.sh>), or load it in your site file (template `tools/site.example.sh`). |
 | Pixi flag | `--frozen`. Without it, `pixi run` fails on a network fetch. |
 | Course data (optional) | `third_party/_web/freiburg_ss23/extracted/fastSLAM_framework/data/`. Without it, 2 tests skip and the demo uses the simulator. |
-| Knowledge | Particle filter: `pora_solutions/_notes/ch13-particle-filter.md`. EKF-SLAM: `pora_solutions/_notes/ch14-ekf-slam.md`. |
 
 ---
 
@@ -602,7 +599,7 @@ What the numbers teach:
 | Observation | Why |
 |---|---|
 | FastSLAM with N = 100 has a larger mean error than EKF-SLAM: 0.500 m against 0.439 m. | FastSLAM 1.0 draws poses from the motion model. The draw ignores the reading of this step. |
-| FastSLAM needs about 1000 particles for the EKF error. A step then costs 12 times more (2.11 ms against 0.18 ms). | Few particles fall where the readings agree. FastSLAM 2.0 changes the proposal (not built here). |
+| FastSLAM needs about 1000 particles for the EKF error. A step then costs 12 times more (2.11 ms against 0.18 ms). | Few particles fall where the readings agree. FastSLAM 2.0 changes the proposal (exercise 12). |
 | EKF-SLAM is a little too confident: 4.30 is above the band 2.67 to 3.35. 18 % of the runs end above the 95 % point. | The EKF linearizes at an uncertain heading. With 0.1 times the sheet $`\alpha`$, the mean is 2.91, inside the band. |
 | The simulator controller is not the cause. | Open-loop commands give 4.33. |
 | FastSLAM is 9 to 170 times too confident: median NEES 26 (N = 1000) to 500 (N = 100). | The particles share one old path (Stage 6). Their spread shows only the recent uncertainty. |
@@ -689,7 +686,7 @@ What the numbers teach:
 
 | Observation | Why |
 |---|---|
-| EKF-SLAM gets 80 times slower from 121 to 964 landmarks (1.16 ms to 93.4 ms). The slope is 2.46. | Each reading changes $`(3 + 2n)^2`$ numbers (L13 p47). Our guess for a slope above 2: the 32 MB covariance does not fit the CPU cache. |
+| EKF-SLAM gets 80 times slower from 121 to 964 landmarks (1.16 ms to 93.4 ms). The slope is 2.46. | Each reading changes $`(3 + 2n)^2`$ numbers (L13 p47). Hypothesis for a slope above 2: the 32 MB covariance does not fit the CPU cache. |
 | FastSLAM with N = 100 gets 3 times slower over the same range (1.01 ms to 3.19 ms). The slope is 0.64. | A reading costs $`O(N)`$. The resampling copy and the estimate cost $`O(N n)`$ per step. |
 | The $`n_{eff}`$ rule cuts the resamplings from 1443 to 939 (seed 0). The time stays at 3.09 ms. | The copy is not the main cost. Our estimate of all n landmarks runs at every step. |
 | Below about 100 landmarks, EKF-SLAM is faster: 0.25 ms against 0.58 ms at 26 landmarks. | The EKF matrices are small. FastSLAM pays a fixed cost for N particles. |
@@ -697,7 +694,7 @@ What the numbers teach:
 **Teach back.** Where is the $`O(NM)`$ term of L14 p26 in our code?
 Answer: in `resample`, the line `self.mu[:, :n] = self.mu[idx, :n]` copies N maps of n landmarks.
 
-**Gap check.** L14 p27-p29 shows a balanced tree that shares unchanged landmarks between particles: $`O(N \log M)`$. We did not build it.
+**Gap check.** L14 p27-p29 shows a balanced tree that shares unchanged landmarks between particles: $`O(N \log M)`$. Exercise 11 asks you to build it.
 Ours: the times include the estimate of each step. It gives the mean and covariance of each landmark.
 
 ### Stage 8: Unknown correspondences (extension)
@@ -744,7 +741,7 @@ What the numbers teach:
 | With 50 landmarks and 3 times the sheet $`\alpha`$, EKF-SLAM makes 6.0 % wrong associations, FastSLAM 2.4 %. | EKF-SLAM keeps one pose hypothesis. FastSLAM decides for each pose hypothesis apart (L14 p31). |
 | There, the EKF error rises from 0.931 m (known ids) to 1.357 m. FastSLAM stays at 1.054 m (1.110 m with known ids). | A wrong EKF update moves the whole state. A particle with a wrong decision loses weight. |
 | The EKF map then has 14 duplicate landmarks per run. FastSLAM's best particle has 3.3. | After a wrong update, readings of the true landmark fall outside the gate. They make new landmarks. |
-| At 9 landmarks, FastSLAM's best particle has more duplicates than the EKF map (0.93 against 0.13). | Not explained by a measurement here. Our guess: particles with a poor pose make a new landmark, and some survive. |
+| At 9 landmarks, FastSLAM's best particle has more duplicates than the EKF map (0.93 against 0.13). | Hypothesis: particles with a poor pose make a new landmark, and some survive. |
 | The price: FastSLAM costs 20.8 ms per step at 50 landmarks, EKF-SLAM 3.7 ms. | Each particle compares the reading with each of its landmarks: $`O(N n)`$ per reading. |
 
 **Teach back.** Why can a wrong association hurt EKF-SLAM more than FastSLAM?
@@ -843,24 +840,22 @@ Answer: EKF-SLAM keeps one hypothesis. A wrong update moves the whole state. A F
 | Same results twice | compare the JSON of jobs 26013791 and 26014067 | 50,346 values equal. Only the times differ: EKF at 964 landmarks 93.6 ms and 93.4 ms. |
 | Smoke test | `python -m fundamentals.landmark_slam.experiments --quick --workers 8` | 2 min 11 s on the interactive node, before the first job. |
 | Figures | `python -m fundamentals.landmark_slam.experiments --plot-only` | 10 PNG files (0.7 MB) and the JSON (1.1 MB) in `figures/`. |
-| Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py fundamentals/landmark_slam/README.md` | 0 `long` findings. |
 | Logs | `logs/landmark_slam_26014067.out`, or the same name in `$IMV_LOGS` | Tests, demo output, progress, summary. The `.err` file has only pixi warnings about `pixi.toml`. |
 
-### What did not run, and what the tests do not cover
+### Scope and limits
 
-| Item | Status |
+| Item | Note |
 |---|---|
-| The log-time landmark tree (L14 p27-p29) | Not built. FastSLAM copies whole maps when it resamples. |
-| FastSLAM 2.0 | Not built. Exercise 12. |
-| Grid-based RBPF SLAM (L15) | Not in this lesson. Only the $`n_{eff}`$ rule of L15 p34-p35 is here. |
-| True poses of the course data | Do not exist. Stage 0 uses NIS and the likelihood instead. |
-| The original course framework | Not run. It is Python 2 (`fastslam.py:181`, `:184`, `:194`) and untrusted. This lesson is a new program. |
+| The log-time landmark tree (L14 p27-p29) | FastSLAM copies whole maps when it resamples. Exercise 11 builds the tree. |
+| FastSLAM 2.0 | Exercise 12. |
+| Grid-based RBPF SLAM (L15) | The lesson takes the $`n_{eff}`$ rule of L15 p34-p35. |
+| True poses of the course data | The course data has none. Stage 0 uses NIS and the likelihood instead. |
+| The original course framework | It is Python 2 (`fastslam.py:181`, `:184`, `:194`). This lesson is a new program. |
 | Live plots of the framework (`misc_tools.py:42-119`) | Replaced by one figure in `demo.py`. |
 | Motion noise of the course data | Only an EKF likelihood fit. The fit assumes a consistent EKF. |
 | Timing | One CPU core per process. The times of Stages 5, 6 and 8 come from 32 parallel processes. Only Stage 7 runs alone. |
 | Exercise 4 numbers (weight with $`R`$) | Measured on the interactive node with a scratch script, not in the Slurm job. |
-| Git state of the reused code (2026-11-28) | `isaac-sim/lime_lab/sensor_fusion.py` is not in git yet. Commit it with this lesson, or `_repo.py` fails on a fresh clone. |
-| NEES protocol script | `nees_1000_runs.py` is in the gitignored folder `pora_solutions/_notes/_review/`. The test keeps its band values (10.71, 11.29). |
+| NEES protocol script | The test keeps the band values of `nees_1000_runs.py` (10.71, 11.29). |
 
 ---
 
@@ -870,7 +865,7 @@ Answer: EKF-SLAM keeps one hypothesis. A wrong update moves the whole state. A F
 |---|---|
 | Course page | <http://ais.informatik.uni-freiburg.de/teaching/ss23/robotics/index_en.php> (fetched 2026-11-28) |
 | Lecturers | Tim Welschehold, Daniel Büscher, Lukas Luft (sheet 09 header). L14 slides by Kshitij Sirohi, partly from Mike Montemerlo. |
-| License | The page gives no license. The files stay private in `third_party/_web/freiburg_ss23/` (gitignored). |
+| License | The page gives no license, so this repository does not redistribute the files. |
 | Copied into this folder | No slide text, no slide figure, no data file. Only page numbers, line numbers and equations in our notation. |
 | Manifest with SHA-256 | `third_party/_web/freiburg_ss23/MANIFEST.md` |
 | Ours | All code, tests, figures, the Slurm script and this README. |

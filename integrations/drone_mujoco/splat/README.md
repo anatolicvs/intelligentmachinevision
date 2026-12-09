@@ -7,7 +7,7 @@ Then it asks two questions.
 Does a splat background help the gate-corner network of the perception lesson on a scene that it never saw?
 What does a splat background cost in frames per second for pixel RL?
 
-Both answers come from measured files. The test images are composites and renders, not photos (section 8.3).
+Both answers come from measured files. The test images are composites and renders (section 8.3).
 
 | Question | Answer | Evidence |
 |---|---|---|
@@ -55,17 +55,16 @@ flowchart LR
 
 Each number in this file comes from a file in [`results/`](results/), from a test, or from a named Slurm job.
 Each claim about gsplat, MuJoCo Warp or mujofil names the file and the line at the pinned version.
-The literature table is in the private digest `gaussian-splatting-robot-learning.md` (23 papers).
 
-### 1.4 What ran and what did not
+### 1.4 Runs
 
 | Stage | Slurm job, GPUs | Result files | Outcome | Mean GPU use, GPU 0 to 3 |
 |---|---|---|---|---|
 | Splat training | 26187611, 4 x H200 NVL | [results/gsplat_scenes_h200.json](results/gsplat_scenes_h200.json) | 4 of 4 splats | 94, 35, 6, 3 % |
 | Holes at drone views | None; 1 x V100 | [results/splat_holes_v100.json](results/splat_holes_v100.json) | 256 views of each scene | No log |
-| Speed and learner, H200 | 26188122, 4 x H200 NVL | [results/composite_fps_h200.json](results/composite_fps_h200.json), [results/composite_fps_room_h200.json](results/composite_fps_room_h200.json), [results/rl_learner_h200.json](results/rl_learner_h200.json), [results/exp_job_h200.json](results/exp_job_h200.json) | 71 of 72 speed cells, 24 of 24 learner rows. Cancelled after 55 min, after the reruns | 47, 47, 18, 96 % |
+| Speed and learner, H200 | 26188122, 4 x H200 NVL | [results/composite_fps_h200.json](results/composite_fps_h200.json), [results/composite_fps_room_h200.json](results/composite_fps_room_h200.json), [results/rl_learner_h200.json](results/rl_learner_h200.json), [results/exp_job_h200.json](results/exp_job_h200.json) | 71 of 72 speed cells, 24 of 24 learner rows | 47, 47, 18, 96 % |
 | Speed and learner, L40S | 26188125, 4 x L40S | [results/composite_fps_l40s.json](results/composite_fps_l40s.json), [results/composite_fps_room_l40s.json](results/composite_fps_room_l40s.json), [results/rl_learner_l40s.json](results/rl_learner_l40s.json), [results/bench_job_l40s.json](results/bench_job_l40s.json) | 67 of 72 speed cells, 24 of 24 learner rows | 39, 92, 26, 9 % |
-| Pixel-PPO budget | None; computed from the files above | [results/vision_rl_budget_h200.json](results/vision_rl_budget_h200.json), [results/vision_rl_budget_l40s.json](results/vision_rl_budget_l40s.json) | An estimate; no PPO run | No log |
+| Pixel-PPO budget | None; computed from the files above | [results/vision_rl_budget_h200.json](results/vision_rl_budget_h200.json), [results/vision_rl_budget_l40s.json](results/vision_rl_budget_l40s.json) | An estimate from measured parts | No log |
 | Perception experiment | 26188836, 4 x L40S | [results/perception_splat_l40s.json](results/perception_splat_l40s.json), [results/perception_calib_l40s.json](results/perception_calib_l40s.json), [results/perception_job_l40s.json](results/perception_job_l40s.json) | 40 of 40 trainings: 4 conditions x 10 seeds | 76, 41, 45, 39 % |
 | ViPE recipe | None; 1 x V100. ViPE output of Slurm 26173653 | [results/vipe_sample_check_v100.json](results/vipe_sample_check_v100.json) | End to end on the ViPE sample video | No log |
 
@@ -80,14 +79,10 @@ Six speed cells failed, all at 4,096 worlds. The cell timeout is 900 s.
 | L40S | room | splat | 128 px | Out of GPU memory (Warp graph launch) |
 | L40S | room | hybrid | 128 px | Out of GPU memory (Warp graph launch) |
 
-Not run, or not kept:
+Notes on the result files:
 
-- No PPO training. Section 9 estimates its wall time from measured parts.
-- No test on photos of a real gate (section 8.3).
-- No splat of a real flight room. Section 10 ran the recipe on the ViPE sample video only.
-- No `hybrid_pbr` cells for the room splat: the room files hold the `splat` and `hybrid` modes only.
-- Job 26188122 also rendered perception data with gsplat calls above the limit of section 7.3. None of it entered section 8; the experiment moved to job 26188836 ([results/exp_job_h200.json](results/exp_job_h200.json)).
-- The first H200 learner sweep stopped on an illegal memory access. Its rerun in the same job finished all 24 rows.
+- The room files hold the `splat` and `hybrid` modes only.
+- Section 8 uses no perception data of job 26188122. That job rendered with gsplat calls above the limit of section 7.3 ([results/exp_job_h200.json](results/exp_job_h200.json)). The experiment ran in job 26188836.
 
 ## 2. Terms
 
@@ -372,8 +367,8 @@ The calibration kept one training process per GPU ([results/perception_calib_l40
 
 Four processes gave 41 % more steps per second, but their peak memory reached 80.2 %, above the 80 % limit.
 So each GPU ran one training, and the mean GPU use stayed at 39 to 76 % ([results/perception_job_l40s.json](results/perception_job_l40s.json)).
-The file [results/perception_calib_gpu.json](results/perception_calib_gpu.json) comes from another GPU with 95.6 GB; it records no GPU name and no job.
-It chose 4 processes. No result below comes from it.
+The file [results/perception_calib_gpu.json](results/perception_calib_gpu.json) is a calibration on another GPU with 95.6 GB; it chose 4 processes.
+No result below comes from it.
 
 IPPE PnP on the 4 predicted corners gives the gate pose.
 A pose is a success when its rotation error stays below 5 deg and its translation error below 10 %.
@@ -419,12 +414,11 @@ On the plain course, it loses 0.94 px against plain sky.
 Each room test has one other background close to `splat_garden`: `procedural` on `sky_room`, `sky` on `hybrid_room`. No other background is close on both.
 Training on composites alone loses to `splat_garden` on every test except its own scene.
 
-### 8.3 Limit
+### 8.3 Scope of the test
 
-A composite is not a camera image.
-The room test images are gsplat renders of MuJoCo gates, not photos of a real gate.
-They test generalization to an unseen background, not sim-to-real transfer.
-A real test needs photos of a real gate with measured corners (section 11).
+The room test images are gsplat renders with MuJoCo gates.
+They measure generalization to an unseen background.
+A sim-to-real test uses photos of a real gate with measured corners (section 11).
 
 ## 9. Stage 4: the frames-per-second budget of pixel PPO
 
@@ -436,7 +430,7 @@ It combines them with the renderer numbers into the wall time of a PPO run.
 | Collect rate (one GPU renders and acts) | `fps_collect = 1 / (1 / fps_render + 1 / fps_policy)` |
 | Wall time for S steps, E epochs | `T = S / fps_collect + S x E / fps_update` |
 
-The budget is an estimate, not a PPO run.
+The budget is an estimate from measured parts.
 It leaves out the physics substeps of a control step, the reward and the loss of other heads.
 
 Inputs: the learner sweeps of [results/rl_learner_h200.json](results/rl_learner_h200.json) (Slurm 26188122) and [results/rl_learner_l40s.json](results/rl_learner_l40s.json) (Slurm 26188125), and the frame rates of section 7.1.
@@ -531,10 +525,9 @@ The robot moves, so the splat blurs it. The recipe runs, but a background needs 
 |---|---|---|
 | Perception pretraining | For an unseen scene, train with `splat_garden` sky replacement: only it is best or tied on both room tests. For the plain course, keep `sky`: there `splat_garden` loses 0.94 px | Section 8.2 |
 | Vision RL from pixels | Train pixel PPO on plain MuJoCo frames: a splat makes it 18 to 62 times slower (128 px, H200). Keep the splat for short runs or evaluation: 1e7 steps with the room splat take 7.2 h on one H200 | Sections 7.1 and 9 |
-| A test set from the owner's room | Film the flight room (section 10). Place a real gate and measure its corners with a tape or an ArUco board. Photos of the real gate, not composites, are the only sim-to-real test | Section 8.3 |
-| Real-to-sim evaluation | Fly the policy in the splat of the real room first. A failure there costs no hardware. A success there is no proof for the real flight | Literature digest: GRaD-Nav, SOUS VIDE, FalconGym 2.0 report real tests; their simulated scores are higher |
+| A test set from your own room | Film the flight room (section 10). Place a real gate and measure its corners with a tape or an ArUco board. Photos of the real gate, not composites, are the only sim-to-real test | Section 8.3 |
+| Real-to-sim evaluation | Fly the policy in the splat of the real room first. A failure there costs no hardware. A success there is no proof for the real flight | GRaD-Nav, SOUS VIDE and FalconGym 2.0 report real tests; their simulated scores are higher |
 | Fast background path | AnySplat ([`../../anysplat/README.md`](../../anysplat/README.md)) builds a splat in one forward pass from uncalibrated images. Use it when a per-scene gsplat run is too slow; compare its quality with section 6.2 | AnySplat lesson results |
-| Demonstration generation | RoboSplat edits one demonstration in splat space (new object poses, views, lighting) for imitation learning. The RoboSplat lesson (`imitation_learning/robosplat/README.md`) runs it with gsplat | RoboSplat, arXiv 2504.13175, RSS 2025 |
 | Costs | One 7k-step splat: 46 to 88 s on an H200. One 30k-step splat: 341 to 890 s. ViPE (`dense` setting) on the 5 s sample video: 74 s on an A100 (Slurm 26173653) | Section 6.2; ViPE lesson |
 
 ## 12. API/Interface

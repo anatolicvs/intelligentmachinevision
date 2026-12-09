@@ -21,7 +21,7 @@ We trained it from `Qwen/Qwen2.5-0.5B-Instruct` on 30,000 UltraFeedback preferen
 It is the reward model behind [`anatolicvs/qwen2.5-0.5b-rlhf-openrlhf`](https://huggingface.co/anatolicvs/qwen2.5-0.5b-rlhf-openrlhf),
 and part of an RLHF lesson in the [intelligentmachinevision repository](https://github.com/anatolicvs/intelligentmachinevision/blob/main/reinforcement_learning/openrlhf/README.md).
 
-It is small, and it agrees with the held-out preference labels only 74 % of the time (below).
+It agrees with the held-out preference labels on 74 % of the pairs (below).
 Use it to learn how reward models behave, not as the only reward of a real system.
 
 ## Results

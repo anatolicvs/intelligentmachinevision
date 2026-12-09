@@ -397,7 +397,7 @@ A rotation does not live on a straight line. The inputs and outputs keep that sh
 | Survey | The mapping of inputs and outputs keeps the non-Euclidean geometry of the data: rotations, manifolds, SPD matrices. Source: paper Sec. 5.3; [catalog README, line 786](https://github.com/TUM-AVS/survey-physics-embedded-robot-learning/blob/1c59576/README.md#L786). |
 | Catalog | 5 methods in `physics-guided/geometric-learning`. |
 | State | Near. A lesson has a part of the idea, but no learner with this prior. |
-| Code | [`integrations/cosmos3/README.md:564`](../../integrations/cosmos3/README.md) |
+| Code | [`integrations/cosmos3/README.md:561`](../../integrations/cosmos3/README.md) |
 | What it does | The Cosmos integration documents a rotation as 6 numbers, from the upstream code. It has no measurement of it. |
 | Gap | The flow-matching lesson works in flat space. A rotation target needs the manifold form of the method. |
 

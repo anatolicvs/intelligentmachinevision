@@ -9,9 +9,9 @@ The last task is on paper: the circle that a robot drives with constant velociti
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet04.pdf` p1-3, in the private copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet04.pdf` p1-3, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
 | Lecture | `06-motion-models`: odometry model p11-13, densities p15, samplers p20-22, `sample_motion_model` p24, velocity model p29-36, rejection sampling p42-43 |
-| Official solution | `files/exercises/solutions/04/sheet04sol.pdf`, 12 pages (private) |
+| Official solution | `files/exercises/solutions/04/sheet04sol.pdf`, 12 pages (course copy) |
 | Your file | [`exercise.py`](exercise.py): 9 functions to fill in |
 | Our solution | [`solution.py`](solution.py); plots and checks in [`helpers.py`](helpers.py) |
 | Deeper lesson | [`fundamentals/mcl/`](../../fundamentals/mcl/README.md), stages 1 and 2: KS tests at $10^6$ samples, the pose density and its Jacobian |
@@ -40,7 +40,7 @@ flowchart LR
 | Environment | pixi environment `pora` (NumPy, SciPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
 | Earlier sheets | [Sheet 00](../sheet00_setup/README.md): seeded generators, mean and standard error. Sheet 03: Bayes rule. |
-| Private course copy | Optional. One test reads the official solution text and skips without it. |
+| Local course copy | Optional. One test reads the official solution text and skips without it. |
 
 ## Quickstart
 
@@ -104,7 +104,7 @@ So the minimum over several runs is the best estimate of the cost. We time two c
 
 **Do.** Fill in `time_samplers` with `timeit.repeat`. Time the three samplers, `np.random.normal` (the function that the sheet names) and `Generator.normal`.
 
-**Observe.** Machine `node-6360`, Intel Xeon Silver 4114 CPU @ 2.20 GHz, Python 3.11.18, NumPy 2.4.6. Minimum of 7 runs (`results.json`, key `timing`).
+**Observe.** Machine: Intel Xeon Silver 4114 CPU @ 2.20 GHz, Python 3.11.18, NumPy 2.4.6. Minimum of 7 runs (`results.json`, key `timing`).
 
 | Sampler | µs per call, 1 sample | ns per sample, 200,000 per call | Ratio |
 |---|---:|---:|---:|
@@ -203,7 +203,7 @@ The left cloud spans about 1.2 m to 2.9 m in $x$. The right cloud is half as wid
 **Gap check.** The depth is $1 - \cos\varepsilon \approx \varepsilon^2/2$: quadratic in the turn error. The width is $\sin\varepsilon \approx \varepsilon$.
 
 **Course pitfall.** The official code sets `a = [0.05, 0.05, 0.01, 0.01]` (solution 04 p6). Its figure (p8) shows this narrower cloud, from about 1.6 m to 2.45 m.
-The sheet asks for $\alpha = (0.1, 0.1, 0.01, 0.01)$ (sheet04.pdf p2). A private test checks the official text.
+The sheet asks for $\alpha = (0.1, 0.1, 0.01, 0.01)$ (sheet04.pdf p2). A test with the marker `private` checks the official text.
 
 ### Ex 3: the circle of the velocity model (pen and paper)
 
@@ -291,5 +291,4 @@ Sheet04.pdf p2 points to "page 30" for the circle. In the SS23 deck the circle i
 |---|---|---|
 | Our solution | `pixi run --frozen -e pora python mobile_robotics/check.py run --solution --sheet 04` | `DONE`: 29 passed, 0 failed |
 | The scaffold | `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 04` | `OPEN`: 2 passed, 27 open, 0 failed |
-| Figures | `pixi run --frozen -e pora python mobile_robotics/sheet04_sampling_motion/run.py` | 4 PNG files and `results.json` on `node-6360` |
-| Style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py mobile_robotics/sheet04_sampling_motion/README.md` | Exit status 0 |
+| Figures | `pixi run --frozen -e pora python mobile_robotics/sheet04_sampling_motion/run.py` | 4 PNG files and `results.json` |

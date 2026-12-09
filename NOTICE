@@ -176,7 +176,7 @@ Work adapted from Apache-2.0 projects (their notices apply to the adapted parts)
   in skills.py and mission.pick_and_place follow scripts/mission.py; sensors.scan_fix follows scripts/scan_fix.py;
   skills.follow_route and mapping.compare_maps follow isaac/14_slam.py; mission.build_patrol_tree follows
   scripts/patrol.py. We rewrote each part for MuJoCo. No upstream file and no mesh is in this folder.
-- vla/: the curriculum adapted from urdf2vla (Apache-2.0).
+- vla/tutorials/: the concept tutorials adapted from urdf2vla (Apache-2.0); vla/urdf2vla/: see item 31.
 - assets/readme/: renders of the SO-ARM100 arm by The Robot Studio (Apache-2.0), model from
   MuJoCo Menagerie (Apache-2.0). See assets/readme/CREDITS.md.
 - interactive_math/_site/: single-file exports made with marimo (Apache-2.0).
@@ -224,3 +224,10 @@ Results computed from CC BY 4.0 data (attribution):
   integrations/compvla/figures/: statistics, test results and plots of the CompVLA demonstration data set
   (Kim et al., 2026, https://compvla.github.io , CC BY 4.0). The data set itself is not in git.
   Model weights that we train from lerobot/pi0_base (Gemma license) are not in git either.
+
+Original work on the topics of GPL-3.0 courses (no GPL material is in this repository):
+- interactive_math/linear_algebra/, interactive_math/math_for_robotics/ and interactive_math/ballbot/: our own
+  notebooks on the topics of the University of Michigan Robotics courses ROB 101 (michiganrobotics/rob101 at commit
+  c23224a), ROB 501 (michiganrobotics/rob501 at commit 3d11b01) and ROB 311 (michiganrobotics/rob311 at commit
+  6861e24), all GPL-3.0. The notebooks cite facts and numbers of the lectures by lecture and page. The text, the code
+  and the figures are ours. No course file is copied, and the clones in third_party/ are not in git.

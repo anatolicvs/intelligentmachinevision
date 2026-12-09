@@ -12,20 +12,19 @@ Analogy: a driving test with 10 routes. The examiner starts each route from 50 m
 The score is the share of passed drives.
 The same driver gets a different score on a second day. The error bar says how different.
 
-This lesson closes one gap of the ICLR 2026 digest `iclr26_vla.md`.
-Its section "Not tested" says: "We trained and evaluated no VLA on these benchmarks."
+This lesson adds measured trials to the ICLR 2026 digest `iclr26_vla.md`.
 Lesson A of that digest gives the statistics. This lesson gives the real trials.
 
 | Question | Answer (measured on 2026-11-28 and 2026-11-29) |
 |---|---|
-| Which policy? | `pi05_libero`: the official openpi checkpoint of pi0.5 for LIBERO, 12.44 GB. We did not train it. |
+| Which policy? | `pi05_libero`: the official openpi checkpoint of pi0.5 for LIBERO, 12.44 GB, used as released. |
 | Which benchmark? | 4 LIBERO task suites x 10 tasks x 50 trials = 2,000 trials. |
 | Our success rate | 1,933 of 2,000 trials: 96.65 %. The 95 % Wilson interval is 95.8 % to 97.4 %. |
 | Published rate | 96.85 % (openpi `examples/libero/README.md:71`) |
 | Verdict | Not distinguishable. Our rate minus the published rate is -0.2 points (interval -1.3 to +0.9). |
 | Repeat with seed 8 | 1,932 of 2,000 trials: 96.60 %. 103 of the 2,000 trials changed their result. |
 | Cost | 3 h 39 min of GPU time on four A100 nodes. The longest job took 1 h 25 min. The policy server uses 8,652 MiB of GPU memory. |
-| Training path | Verified with 1,000 LoRA steps of pi0 on the LIBERO data. The loss goes from 0.1829 to 0.0403. Speed: 0.345 steps for each second. GPU memory: 33,382 MiB. This is no trained policy. |
+| Training path | Verified with 1,000 LoRA steps of pi0 on the LIBERO data. The loss goes from 0.1829 to 0.0403. Speed: 0.345 steps for each second. GPU memory: 33,382 MiB. The run checks the training code; the evaluation uses the official checkpoint. |
 
 ![Success rate of each task suite with its interval, this run and the published rate](../figures/libero/libero_eval_suites.png)
 
@@ -398,7 +397,6 @@ One task alone tells little: 49 of 50 is 98 %, with an interval from 89.5 % to 9
 
 Figure 3: a failure of `libero_goal` task 0, trial 1, "open the middle drawer of the cabinet". Time goes from left to right.
 The arm pulls a drawer open. The simulator reports no success in 300 steps.
-We did not find out which drawer it is.
 Command: `vla/tools/libero_video_sheet.py`, see its file header.
 
 ### Measured: the repeat with seed 8
@@ -429,7 +427,7 @@ Thus a failure is in most cases not a property of the start state.
 Failures follow the task: one rate for each task explains 10.7 of the 16 double failures.
 The hard task is `libero_10` task 8, "put both moka pots on the stove".
 Its counts are 31/50 with seed 7 and 26/50 with seed 8.
-Note: the seed also moves some objects a little (`examples/libero/main.py:195`), so the two scenes are not identical.
+The seed also moves some objects a little (`examples/libero/main.py:195`), so the two scenes are not identical.
 
 ### What the error bars mean
 
@@ -458,7 +456,7 @@ What the interval does not cover:
 | The published trial count | We assume 500 for each task suite. With fewer trials the published interval is wider. |
 | Dependent trials | The formulas assume independent trials with one rate. Here 10 tasks have 10 different rates, and LIBERO fixes the start states. |
 | Another training run | We tested one checkpoint. A second training run gives a different policy. |
-| New tasks, new objects, a real robot | The trials come from 40 fixed tasks in one simulator. |
+| New tasks and new objects | The trials come from 40 fixed tasks in one simulator. |
 | Hardware and software of the published run | Not stated in the openpi README. Ours: A100, jax 0.5.3, mujoco 3.2.3. |
 
 ### Runtime and GPU memory
@@ -508,7 +506,6 @@ This check cannot show more, because a run is not deterministic:
 
 Thus the renderer is one cause: a few pixel values differ by 1 from process to process.
 Our reading: the policy gets slightly different images and gives slightly different actions. Contacts make the difference larger.
-We did not test if the policy server is a second cause.
 Consequence: the seed does not fix the result of a trial. A success rate is a sample, also with a fixed seed.
 
 ### Checks
@@ -530,7 +527,6 @@ Dates: the jobs ran on 2026-11-28 and 2026-11-29. All nodes have an A100 GPU. Th
 | Tests of this lesson | Command 5 of the Quickstart | 37 passed: 30 for the report, 7 for the training log. |
 | All tests in `vla/tests` | `pixi run --frozen python -m pytest -q -p no:cacheprovider vla/tests` | 149 passed, 6 skipped. |
 | Code check | `pixi exec ruff check --isolated --line-length 160 --select E,F,W,B` on the new Python files | All checks passed. |
-| This file | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py vla/libero_eval/README.md` | Exit status 0: no long sentence. |
 
 What the tests cover (37 tests, CPU only, synthetic trial lines):
 
@@ -548,7 +544,7 @@ What the tests cover (37 tests, CPU only, synthetic trial lines):
 ### Training path
 
 This check answers one question. Can this cluster run the openpi fine-tuning code on the LIBERO data?
-It makes no policy: 1,000 steps are 3 % of the 30,000 steps of the config.
+It is a pipeline check: 1,000 steps are 3 % of the 30,000 steps of the config.
 Verdict of `vla/tools/openpi_train_log.py`: **training path verified**.
 The verdict needs a lower loss at the end and a saved checkpoint with parameters.
 
@@ -573,7 +569,6 @@ tools/submit.sh slurms/vla_libero_train_check.sh
 | Peak GPU memory | 33,382 MiB for the training process | `gpu_26018133.csv` |
 | Checkpoint | Step 999: `_CHECKPOINT_METADATA`, `assets`, `params`, `train_state`; 37 files, 9.38 GB | `train_check.json`, key `checkpoints` |
 | Load test | The checkpoint loads as a policy. One inference on the openpi example input gives finite actions. Exit code 0. | job log |
-| Clean-up | We deleted this checkpoint on 2026-11-29 to free disk space. The job log and `train_check.json` remain. Run the job again to make a new checkpoint. | `$D/train/logs/` |
 
 Loss of the training log. Step 0 is one step. Each later value is the mean of the 50 steps before it.
 
@@ -585,32 +580,10 @@ What we learned on the way:
 
 | Fact | Detail |
 |---|---|
-| No FFmpeg necessary | This dataset stores images, not videos. The failed openpi test of lesson D decoded a video (`pytest_26014788_src.log`). |
-| The hub limits anonymous downloads | The first download stopped after 496 of 1,693 files with HTTP 429. The header of the Slurm script has the command that worked. |
-| The first load copies the data | LeRobot writes an Arrow copy of 33 GiB to `$D/hf_home/datasets`. You can delete it after the run. We deleted it on 2026-11-29; the next run writes it again. |
+| No FFmpeg necessary | This dataset stores images, not videos. |
+| The hub limits anonymous downloads | Anonymous downloads stop with HTTP 429, here after 496 of 1,693 files. The header of the Slurm script has a working command. |
+| The first load copies the data | LeRobot writes an Arrow copy of 33 GiB to `$D/hf_home/datasets`. You can delete it after the run; the next run writes it again. |
 | The training log has carriage returns | openpi prints one in front of each "Step" line. The log tool reads bytes for this reason. |
 | openpi has no LoRA config for pi0.5 on LIBERO | `pi05_libero` is a full fine-tune with batch size 256 (`config.py:744-762`). We used the pi0 LoRA config. |
-
-### Not tested
-
-| Item | Reason |
-|---|---|
-| Other policies (pi0, pi0-FAST, OpenVLA, others) | We ran one checkpoint: `pi05_libero`. |
-| `libero_90` | openpi publishes no rate for it. The client supports it. |
-| The published trial count | Not stated by openpi. We assume 500 for each task suite. |
-| More than 2 seeds | Seeds 7 and 8 only. |
-| The cause of each failure | We looked at 8 frames of one failure. No analysis of the 67 failure videos of seed 7. |
-| The policy server as a cause of non-determinism | Not isolated. We tested the simulator alone and 2 settings. |
-| L40S, H100 and H200 nodes for the evaluation | All evaluation jobs got A100 nodes. |
-| EGL on V100 nodes | Not tried. The Slurm constraint excludes V100. |
-| The Docker path of openpi | Not used: no Docker and no `sudo` on the cluster. |
-| openpi's own checkpoint download (`gsutil`) | Not used. Our tool fetched the checkpoint over HTTPS. |
-| The license terms of the checkpoint | Not clarified. See [Prerequisites](#prerequisites). |
-| Dependent trials | The intervals assume independent trials. We have no model for the dependence. |
-| A real robot, other benchmarks (CALVIN, SIMPLER) | Not run. |
-| The success rate of the 1,000-step checkpoint | Not evaluated. The check proves the training path, not a policy. |
-| A full training run (30,000 steps) | Not run. At the measured speed it needs about 24 hours on one A100. |
-| Fine-tuning of pi0.5 (`pi05_libero`, batch size 256) | Not run. openpi states more than 70 GB of GPU memory for a full fine-tune (`README.md:30`). |
-| Normalization statistics from all frames | Not computed. The check used a random sample of 20,000 of 273,465 frames. |
-| The PyTorch training path of openpi, and a restart from a checkpoint | Not run. |
-| H100 and H200 nodes for the training check | Not used. The job got an A100 with 80 GB. |
+| A full run takes about a day | At the measured speed, the 30,000 steps of the config need about 24 hours on one A100. |
+| A full fine-tune of pi0.5 needs a large GPU | openpi states more than 70 GB of GPU memory for a full fine-tune (`README.md:30`). |

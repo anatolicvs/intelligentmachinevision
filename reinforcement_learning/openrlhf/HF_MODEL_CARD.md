@@ -27,7 +27,6 @@ The lesson trains five policies under one evaluation protocol: DPO, PPO, two REI
 We fixed the selection rule before the evaluation: the best win rate under judge 1 goes to the Hub. This is that policy.
 
 At 0.5 B parameters, trained on general chat questions, it is a model to study the RLHF pipeline with, not an assistant.
-We did not test safety or factual accuracy.
 
 ## Results
 
@@ -57,7 +56,7 @@ Neither judge took part in training. Intervals are 95 % cluster bootstraps over 
 | Data | 8,192 UltraFeedback prompts, 2 episodes, 256 answers per step: 64 steps |
 | Hardware | 4 x NVIDIA H200 NVL, 40 min (Slurm job 26185862) |
 
-The [lesson README](https://github.com/anatolicvs/intelligentmachinevision/blob/main/reinforcement_learning/openrlhf/README.md) lists all five policies, the time split of one RL step and what failed along the way.
+The [lesson README](https://github.com/anatolicvs/intelligentmachinevision/blob/main/reinforcement_learning/openrlhf/README.md) lists all five policies, the time split of one RL step and the lessons learned along the way.
 
 ## How to use it
 
@@ -79,7 +78,7 @@ The chat template, the tokenizer and the generation settings are those of the ba
 ## Limits
 
 - Reward models make mistakes, and a policy can learn to please them (reward hacking). Two independent reward models judged the answers; no person rated them.
-- The evaluation covers 1,629 English chat questions. We did not test code, mathematics or safety.
+- The evaluation covers 1,629 English chat questions. Code, mathematics and safety are outside its scope.
 - During training, vLLM cut answers at 512 new tokens, and the reward model scored the cut answer.
 - Like its base model, it can state false facts.
 

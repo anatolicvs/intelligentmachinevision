@@ -9,10 +9,10 @@ You build the filter in 1D for the sheet. You prove that the order of the readin
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet08.pdf`, pages 1 and 2, in the private copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet08.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
 | Lecture deck | `12-occupancy-mapping`: p10-15 cells and independence; p18-26 binary Bayes filter; p27-28 odds. Also p29-30 log odds; p31 algorithm; p33-37, p44 inverse sensor models. |
-| Counting model | Not in the SS23 deck. SS16 deck `freiburg_ss16/pdf/slides/12-occupancy-mapping.pdf` p47 and p57 (private) |
-| Official solution | `files/exercises/solutions/08/sheet08sol.pdf`, 5 pages (private) |
+| Counting model | Not in the SS23 deck. SS16 deck `freiburg_ss16/pdf/slides/12-occupancy-mapping.pdf` p47 and p57 (course copy) |
+| Official solution | `files/exercises/solutions/08/sheet08sol.pdf`, 5 pages (course copy) |
 | Your file | [`exercise.py`](exercise.py): 10 functions to fill in (7 for the sheet, 3 for the 2D extension) |
 | Our solution | [`solution.py`](solution.py). Its 2D part is a small library for the grid-based SLAM lesson (lecture 15). |
 | Helpers (no task) | [`helpers.py`](helpers.py): constants, `GridGeometry`, a 2D room with a laser simulator, map scores, plots |
@@ -44,7 +44,7 @@ flowchart LR
 |---|---|
 | Environment | pixi environment `pora` (NumPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
-| Private course copy | Not needed. All tests use the numbers of the sheet or simulated scans. |
+| Local course copy | Not needed. All tests use the numbers of the sheet or simulated scans. |
 | Background | Bayes rule (sheet 03) and the binary Bayes filter of deck 12 p18-26. |
 
 ## Quickstart
@@ -273,11 +273,5 @@ Public 2D API for later lessons. Load it with `course.load(course.ROOT / "sheet0
 | The scaffold | `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 08` | `OPEN`: 18 open, 0 failed |
 | Figures | `pixi run --frozen -e pora python mobile_robotics/sheet08_mapping/run.py` | 2 PNG files and `results.json`, 7 s on an interactive node |
 | Slurm | `tools/submit.sh --export=ALL,SHEETS="07 08 09" slurms/mobile_robotics.sh` | Job 26025295 on a CPU node: `DONE` 18 passed, `run.py` status 0, the same values as the interactive run |
-| Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py mobile_robotics/sheet08_mapping/README.md` | 0 `long` findings |
 
 Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/mobile_robotics.sh`.
-
-| Not tested | Reason |
-|---|---|
-| Real laser data | The 2D part uses simulated scans with known poses. Grid-based SLAM (lecture 15) adds unknown poses. |
-| The sonar inverse model of deck 12 p33-40 | Not part of the sheet. The 2D part uses the laser model of p44. |

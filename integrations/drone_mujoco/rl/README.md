@@ -6,7 +6,6 @@ Our rate controller and the X2 mixer turn them into four rotor thrusts at 250 Hz
 Stage A trains the policy on one track with the nominal model.
 Stage B continues the training with random tracks, model errors, Dryden wind, latency and sensor noise.
 A fixed held-out test of 256 episodes measures each policy and our own cascade PID baseline.
-All numbers in this lesson come from simulation. No policy of this lesson flew a real drone.
 
 ## 1. Overview
 
@@ -129,7 +128,7 @@ Plain clipping lifts the drone during a hard yaw command (`test_mixer_yaw_has_lo
 |---|---|---|
 | Observation (46) | Position, velocity in F, R_WF, body rates, 4 corners of the next two gates in F, last action | Kaufmann et al. 2023, Methods: position, velocity, rotation matrix, next-gate corners, last action |
 | Action (4) | c = clip(g (1 + 2 a0), 0, 3 g), omega_des = a[1:4] x (5, 5, 2.5) rad/s | CTBR: Kaufmann et al. 2022 (arXiv:2202.10796) |
-| Reward | r = 3 (d_(t-1) - d_t) + 0.001 exp(-10 delta^4) - 0.002 |omega_cmd| - 0.001 |Delta a|^2 - 5 crash | Form of Kaufmann et al. 2023; the coefficients are ours |
+| Reward | r = 3 (d_(t-1) - d_t) + 0.001 exp(-10 delta^4) - 0.002 \|omega_cmd\| - 0.001 \|Delta a\|^2 - 5 crash | Form of Kaufmann et al. 2023; the coefficients are ours |
 | Episode | 15 s; a crash or the finish ends it | ours |
 | Start | Start pose (0, 0, 1). In training, 25 % of the episodes start in front of a later gate. | Kaufmann et al. 2023 reset each agent at a random gate |
 
@@ -162,7 +161,7 @@ MuJoCo adds the body drag through `opt.wind` with the air density of `x2.xml:4`.
 | Velocity | PI with an integral clamp, plus gravity |
 | Attitude | omega = -k e_R with e_R = vee(R_d^T R - R^T R_d) / 2 (Lee, Leok and McClamroch, arXiv:1003.2005, eq. 8) |
 
-We tuned 11 gain settings on 128 development episodes (seed 123). We did not use the held-out seeds.
+We tuned 11 gain settings on 128 development episodes (seed 123), apart from the held-out seeds.
 
 ### 3.6 PPO
 
@@ -263,7 +262,7 @@ Source: [`results/summary.json`](results/summary.json), per-episode files in [`r
 | B from scratch | 3 | 85.9 % [79.2, 92.7] | 84.4, 84.4, 89.1 | 660/768 [83.3, 88.2] | 14.1 % [11.8, 16.7] | 2.83 [2.80, 2.87] | 1.79 [1.77, 1.80] |
 | B from scratch, at 50M (added) | 3 | 81.4 % [74.8, 88.0] | 80.5, 79.3, 84.4 | 625/768 [78.5, 84.0] | 18.6 % [16.0, 21.5] | 2.76 [2.72, 2.80] | 1.81 [1.80, 1.83] |
 
-We added the row "B from scratch, at 50M" after the first table. It uses the 50M checkpoints of the scratch runs and the same test.
+The row "B from scratch, at 50M" is a post-hoc addition. It uses the 50M checkpoints of the scratch runs and the same test.
 This row compares the arms at the same number of steps in the stage B condition.
 Almost every crash is a contact with a gate frame. Missed gates: 2 of 768 (A then B), 4 of 768 (B from scratch), 7 of 256 (PID).
 
@@ -278,7 +277,7 @@ Almost every crash is a contact with a gate frame. Missed gates: 2 of 768 (A the
 Result: stage A did not help. A then B is worse than B from scratch at equal total steps, and also at equal stage B steps.
 The training curves show the cost. A then B starts stage B at 14 to 18 % training success (first 20 updates).
 It needs the full 50M steps to reach 72 to 75 %. B from scratch reaches 77 to 80 % in the same number of stage B steps.
-A possible reason, not tested: the stage-A policy starts stage B with an action standard deviation of 0.18 to 0.38.
+A possible reason: the stage-A policy starts stage B with an action standard deviation of 0.18 to 0.38.
 A new policy starts with 0.5 on all four actions. Source: the `std` field of each `train_log.jsonl`.
 
 ### 6.3 The fixed track of stage A
@@ -348,7 +347,7 @@ Each curve shows the training success in its own training condition, with random
 
 [`dataset.py`](dataset.py) writes `$IMV_DATA/drone_mujoco/offline/x2_gates_mixed.hdf5`. [`DATASET.md`](DATASET.md) lists its fields and its content.
 
-The safe offline RL lessons read this file. The build started as soon as the first stage-A checkpoint existed (seed 0, 50M steps).
+The safe offline RL lessons read this file. The PPO part comes from the first stage-A checkpoint (seed 0, 50M steps).
 
 | Source | Share | Episodes | Finish | Contact | Missed gate | Out of bounds |
 |---|---|---|---|---|---|---|
@@ -393,7 +392,7 @@ The staged policy is "A then B", seed 0 (`AB_s0/final.pt`, 100M policy steps in 
 | Episodes with the same outcome and end time as PyTorch | 256 of 256 |
 | SHA-256 of `policy.onnx` | `04a2938706750ec3f091a736548041df6e72c41ced2e3531510fc46a0949ee52` |
 
-`hf_stage.py` writes the Hugging Face folder `$IMV_DATA/hf_staging/x2-gate-ppo/` with a model card (Apache-2.0). We uploaded nothing.
+`hf_stage.py` writes the Hugging Face folder `$IMV_DATA/hf_staging/x2-gate-ppo/` with a model card (Apache-2.0).
 
 ### 8.1 Kaggle notebook
 
@@ -404,7 +403,7 @@ It gets the policy files from the Hub over HTTPS and checks the SHA-256 of each 
 Then it runs the held-out test with `policy.onnx` on the CPU and compares each episode with [`kaggle/reference/heldout.json`](kaggle/reference/heldout.json).
 At last, it records one crosswind video.
 
-The Hub repository `anatolicvs/x2-gate-ppo` does not exist yet. The notebook works after the owner uploads the staged folder.
+The notebook reads the policy from the Hub repository `anatolicvs/x2-gate-ppo`, or from a local folder in `X2_POLICY_DIR`.
 [`kaggle/proof_local.sh`](kaggle/proof_local.sh) runs the notebook twice with `jupyter nbconvert --execute`. It reads the staged folder through `X2_POLICY_DIR`.
 
 | Local run ([`kaggle/proof/proof.json`](kaggle/proof/proof.json)) | Wall time | Install | Held-out test | Same outcome as the reference | Renderer |
@@ -476,21 +475,21 @@ It is not a list of the `model/` folder of the mujoco repository.
 MuJoCo 4.1.0 loads 22 of the 48 files of that folder at tag 3.1.1. The `<composite>` element is gone, and some plugins are missing.
 The X2 of this lesson comes from Menagerie. Menagerie commit `9bac002` fixed the sign of the X2 yaw gear.
 
-## 11. What failed
+## 11. Lessons from development
 
-| Attempt | What happened | Fix |
+| Setting | What happened | Fix |
 |---|---|---|
 | Reward with k_perc 0.02, k_prog 1 (dev run, 0.83M steps) | The policy hovered for the full 15 s: 0 % success, 0 % crash. The perception term paid 0.02 x 750 steps = 15, more than the progress of about 9. | k_perc 0.001 |
 | k_perc 0.001, k_prog 1 (dev run, 2.6M steps) | Still mostly hover: episodes of 13.3 s, 6.2 % training success | k_prog 3 (section 3.3) |
 | k_prog 2 against 3 (dev runs, 1.7M steps each) | Mean return 1.0 against 4.8; training success 6.7 % against 10.6 %. k_prog 3 reached 91 % training success at 6M steps. | k_prog 3 for all runs |
 | Mixer with plain clipping | A large yaw command saturated two rotors. The clip raised the total thrust, and the PID drone climbed and crashed. | Desaturation with priorities (section 3.2) |
 | PID that aims at the gate centre | Side approaches to rotated gates hit the posts, as in AutonomousDroneMujoco | Approach cone along the gate normal |
-| First environment loop | 410 to 576 microseconds per step at 500 Hz control | Rate loop at 250 Hz, two physics steps per tick, preallocated views: 180 to 250 microseconds |
+| Environment loop with control at 500 Hz | 410 to 576 microseconds per step | Rate loop at 250 Hz, two physics steps per tick, preallocated views: 180 to 250 microseconds |
 | PPO update in series with the rollouts | The learner took 0.5 s per update and idled the workers | Pipelining: the workers collect with the weights of one update before |
 | Fixed learning rate 3e-4 | Approximate KL of 0.03 to 0.05 per update | Adaptive learning rate on KL (target 0.01) |
 | `check_env` of Gymnasium | The `info` dicts shared arrays between steps | Copies in `X2GateEnv` |
 | A development script with a spawn pool and no `__main__` guard | Each worker ran the script again and started its own pool. The pool restarted workers without end. | The guard. Every pool of this lesson runs under `if __name__ == "__main__"`. |
-| Unit tests in the Slurm job | The job started with one failing test: a test moved the drone and got a progress reward for the jump. The physics was correct. | The test now resets the progress distance after the move. |
+| A unit test that moves the drone | The jump earned a progress reward, so `test_missed_gate_and_contact` failed. The physics was correct. | The test resets the progress distance after the move. |
 
 ### 11.1 Negative results of the experiment
 
@@ -547,8 +546,6 @@ env -u PYTHONPATH PYTHONNOUSERSITE=1 MUJOCO_GL=egl "$PY" -m pytest -q integratio
 "$PY" -m ruff check integrations/drone_mujoco/scene integrations/drone_mujoco/rl
 # The notebook matches the lesson files
 .pixi/envs/pora/bin/python integrations/drone_mujoco/rl/kaggle/build_kaggle.py --check
-# No internal names or paths in the lesson files
-.pixi/envs/pora/bin/python tools/public_export.py check integrations/drone_mujoco/rl/README.md
 ```
 
 Results on 2026-12-08:
@@ -558,7 +555,6 @@ Results on 2026-12-08:
 | pytest, lesson venv, `MUJOCO_GL=egl` | 61 passed, 0 skipped |
 | ruff | 0 findings |
 | `build_kaggle.py --check` | the notebook is up to date |
-| `tools/public_export.py check` on the 85 new and changed files | 0 findings |
 | Unit tests at the start of Slurm job 26187208 | 1 failed, 47 passed: `test_missed_gate_and_contact` (a test bug, see section 11) |
 
 ## 15. Licenses

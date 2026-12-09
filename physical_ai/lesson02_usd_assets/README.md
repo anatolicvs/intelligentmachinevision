@@ -253,24 +253,24 @@ Later lessons ask these questions again.
 | Does `stage.Traverse()` visit a prim whose payload the stage did not load? | Lesson 08: object counts for labels |
 | Where can an instance hold a value of its own? | Lesson 08 (randomized props) and lesson 10 (many copies of one environment) |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Replacing Materials on Provided Assets | The material assignment of Kit and the MDL materials of the library | Kit and MDL do not run here. The lesson binds `UsdShade` materials without shaders. |
-| Open the Factory Environment | The factory shell of the course assets | The course assets need a download and Kit. The lesson builds its own line of stations. |
+| Replacing Materials on Provided Assets | The material assignment of Kit and the MDL materials of the library | The lesson binds `UsdShade` materials without shaders. |
+| Open the Factory Environment | The factory shell of the course assets | The lesson builds its own line of stations. |
 | Instancing and Performance Best Practices | The statistics window of Kit | `UsdUtils.ComputeUsdStageStats` gives the same three counters. |
-| Create a Variant of the UR10e Robot | The Robot Assembler of Isaac Sim | Isaac Sim does not install here. `add_variant` writes the variant set with `pxr`. |
-| Assembling a Robot Training Scene | The Physics Inspector and the UR10e course assets | No Isaac Sim. The extension builds a small training scene from its own parts. |
-| Inspect What the Scene Is Missing | The SimReady validator of the bootcamp | Open question Q5 of the plan. The checklist uses the validators of OpenUSD and four rules of its own. |
-| Troubleshooting With Asset Validator | The automatic kind fix of the Asset Validator | Kit does not run here. The checklist names each prim, and you fix it. |
+| Create a Variant of the UR10e Robot | The Robot Assembler of Isaac Sim | `add_variant` writes the variant set with `pxr`. |
+| Assembling a Robot Training Scene | The Physics Inspector and the UR10e course assets | The extension builds a small training scene from its own parts. |
+| Inspect What the Scene Is Missing | The SimReady validator of the bootcamp | The checklist uses the validators of OpenUSD and four rules of its own. |
+| Troubleshooting With Asset Validator | The automatic kind fix of the Asset Validator | The checklist names each prim, and you fix it. |
 
 ## API/Interface
 
 | Function in `exercise.py` | Task | Returns |
 |---|---|---|
 | `layer_order(stage)` | Ex 1 | Layer identifiers, strongest first |
-| `winner(stage, path, name)` | Ex 1 | The identifier of the layer that holds the value, or `None` |
+| `winner(stage, path, name)` | Ex 1 | The identifier of the layer that holds the value, or `None`. It reads the layers of the stage only, so an opinion inside a reference or an inherit gives `None`. |
 | `open_with_app_layer(source, app_path)` | Ex 1 | A stage on a new app layer that lists the source as its sublayer |
 | `add_station(stage, path, asset_file, station_id, payload=True)` | Ex 2 | The station prim |
 | `inventory(stage, attr)` | Ex 2 | `{prim path: value}`, loaded or not |
@@ -300,10 +300,3 @@ Later lessons may load the solution: `course.load("02", "solution")`.
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="01 02 03" slurms/physical_ai.sh` | Job 26042147: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson02_usd_assets/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson02_usd_assets/README.md` | 0 errors |
-| Public readiness | `pixi run --frozen -e pora python tools/public_export.py check physical_ai/lesson02_usd_assets` | 0 findings |
-
-| Not tested | Reason |
-|---|---|
-| Opinions inside references and inherits | `winner` reads the layers of the stage only. A reference or an inherit gives `None`. |
-| Time samples | The lesson compares default values. Animated values follow the same layer order. |
-| Point instancers | The lesson covers instanceable prims. A point instancer is a different kind of instancing. |

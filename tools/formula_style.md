@@ -93,7 +93,6 @@ Use this table when a part could take two roles. The same part takes the same ro
 |---|---|
 | Python | 3.9 or newer, standard library only, for the checks without the parsers |
 | Parsers | `node` with KaTeX and `mathjax-full` (the VS Code server has both); `tools/notes_check.py` finds them |
-| Linter | `~/.agents/skills/writing-ste100/scripts/ste_lint.py` |
 
 ## Quickstart
 

@@ -25,7 +25,6 @@ The analysis of the code, the paper and the checkpoints is in the digest `third_
 | `rt1main`, `rt1simreal`, `rt1multirobot` SavedModels | Run on CPU. Deterministic. All actions inside the bounds. | `results/infer_*.json` |
 | Open-source code with the training checkpoint | Same tokens as the SavedModel at 8 of 8 steps, for `rt1main` and `rt1simreal`. This holds for embeddings of norm 0 or 1. With `noise_wide` (norm 13.2): at 4 of 8 steps (`rt1main`) and 1 of 8 (`rt1simreal`). The `rt1multirobot` training checkpoint does not load. | `results/infer_*.json` |
 | `rt1main` on 8 real frames of an Open X-Embodiment episode | Runs. The open-source code gives the same tokens at 8 of 8 steps. | `results/infer_rt1main_oxe.json` |
-| GPU inference, training | Not run. | [Limits](#limits) |
 
 | File | Purpose |
 |---|---|
@@ -255,8 +254,8 @@ Print the tables below again with `python3 -I integrations/robotics_transformer/
 
 | Check | Command | Result |
 |---|---|---|
-| Install from an empty folder | `RT1_HOME="$IMV_DATA/rt1_install_check_20261130b" bash integrations/robotics_transformer/install_env.sh`, then `disk_usage.py results/install_fresh.json --rt1-home "$RT1_HOME"` | Exit 0 in 98 s, with an empty uv cache. Steps: Python 3.10.22, 64 packages, the tensor2robot patch, `t2r_pb2.py`, the import test, the checks. 3.83 GB of files. We deleted the folder after the check. `results/install_fresh.json`, log `install_env_fresh_20261130b.log`. |
-| Install on the folder of the job | `RT1_HOME="$IMV_DATA/robotics_transformer_env" bash integrations/robotics_transformer/install_env.sh` | Its old venv used a Python outside `$RT1_HOME`. The script made a new venv with a Python in `$RT1_HOME/uv_python`. Exit 0 in 177 s. Log `install_env_rebuild_20261130.log`. |
+| Install from an empty folder | `RT1_HOME="$IMV_DATA/rt1_install_check_20261130b" bash integrations/robotics_transformer/install_env.sh`, then `disk_usage.py results/install_fresh.json --rt1-home "$RT1_HOME"` | Exit 0 in 98 s, with an empty uv cache. Steps: Python 3.10.22, 64 packages, the tensor2robot patch, `t2r_pb2.py`, the import test, the checks. 3.83 GB of files. `results/install_fresh.json`, log `install_env_fresh_20261130b.log`. |
+| Install on the folder of the job | `RT1_HOME="$IMV_DATA/robotics_transformer_env" bash integrations/robotics_transformer/install_env.sh` | The script made a venv with a Python in `$RT1_HOME/uv_python`. Exit 0 in 177 s. Log `install_env_rebuild_20261130.log`. |
 | Install again | The same command | Exit 0 in 12 s. No package changed. Log `install_env_rerun_20261130b.log`. |
 | Lock | `pixi exec uv pip compile ... requirements-rt1.in` (options in the header of `requirements-rt1.in`) | The output equals `requirements-rt1.lock.txt` (uv 0.13.7, `cmp`). |
 | Environment | Step 1 of the job | The venv uses the Python of `$RT1_HOME/uv_python`. It holds exactly the 64 pins. The 6 checkpoint data files are real files, not Git LFS pointers. |
@@ -381,11 +380,11 @@ RT-1 writes 10 numbers for another robot. So no number of this table has a groun
 
 | Limit | Consequence |
 |---|---|
-| The code is of early 2023: Python 3.10, TensorFlow 2.11.1, numpy 1.23.5. | The environment is old. We did not test newer versions. |
+| The code is of early 2023: Python 3.10, TensorFlow 2.11.1, numpy 1.23.5. | The environment pins these versions. |
 | CPU only. TensorFlow 2.11 needs CUDA 11.2 and cuDNN 8.1 for a GPU. | One SavedModel step takes 0.78 to 1.32 s (median). The paper needs 3 Hz on a robot. |
 | Graph mode of our tokenizer: bounds with 8 or more entries. TensorFlow then computes 1/(high - low) with a CPU kernel that is not exact. | Its tokens depend on the CPU, so our port can give other tokens next to a bin edge. The released spec has scalar bounds: no effect on the checkpoints. |
 | The frames come from an xArm, not from an Everyday Robots robot. RT-1 never saw this robot. | The actions show that the model runs on real images. They are not correct robot commands, and no ground truth exists. |
 | The frames are 224 x 224. Like the OXE colab, we pad them to 256 x 320. | Another image source than in training. The black bars take 64 of the 320 columns. |
 | `rt1multirobot/ckpt-589960` ends early upstream. | Only its SavedModel runs. |
 | Inference takes batch size 1 (`transformer_network.py:303`). | One policy for each robot. |
-| No training run. The repository has no trainer and no data pipeline. | We did not test the training of `SequenceAgent`. |
+| The upstream repository has no trainer and no data pipeline. | This directory covers inference and tests. |

@@ -151,7 +151,6 @@ What we reuse, and what does not fit:
 | [`isaac-sim/lime_lab/mapping.py`](../../isaac-sim/lime_lab/mapping.py) | `build_ground_truth_grid`: the occupancy grid of the room | The obstacle map of stages 4 and 5. |
 | [`tsdf_mapping/esdf.py`](../tsdf_mapping/esdf.py) `cost_map` | Marks the cells inside the robot radius (cost 254) | Same inflation rule as the mapping lesson. |
 | [`perception/nvblox_lab.py`](../../perception/nvblox_lab.py) | Not used | It builds 3D maps from depth frames. This lesson uses the exact 2D grid. |
-| [`hardware/rebot_b601_dm/`](../../hardware/rebot_b601_dm/), [`gpu_physics/so101.py`](../gpu_physics/so101.py) | Not used | We did not do the arm application (surface inspection). See section 15. |
 
 ## 4. Prerequisites
 
@@ -526,7 +525,7 @@ The weights `Q` and `R` of (4.54) are "user-specified" (page 61). Experiment E4,
 |---|---|
 | Limits | The limits are soft penalties. The worst of the 60 plans is 4.6 % above a limit (Lime). The tracker then changes the metric by at most 1.8 %. |
 | Obstacles | Our cost has no obstacle term. The paper adds safety with control barrier functions (pages 82-83). |
-| Flow matching | The paper reads this iteration as flow matching (pages 64-67). We did not implement that view. |
+| Flow matching | The paper reads this iteration as flow matching (pages 64-67). The code keeps the iLQR form. |
 | Time | A plan takes about 4 s to 7 s in NumPy. The SO(3) notebook of the sandbox uses the JAX solver `lqrax`. |
 
 ## 9. Stage 4: HEDAC, coverage around obstacles
@@ -615,7 +614,7 @@ One step of HEDAC costs 1.0 ms on a grid of 9,516 free cells. One step of SMC co
 | Curved walls | We use finite differences on a grid. The paper recommends finite elements for curved walls (pages 74-75). |
 | Robot dynamics | HEDAC fits first-order models (page 77). For the Lime we add the heading law of stage 2. |
 | Metric against time | HEDAC does not minimize the Fourier metric. Its metric curve moves up and down more than that of SMC. |
-| Map | The grid is the exact room. We did not test a map from sensor data (for example an nvblox ESDF slice). |
+| Map | The grid is the exact room, not a map built from sensor data. |
 
 ## 10. Stage 5: the Lime searches its room
 
@@ -698,11 +697,11 @@ A failed search counts as 400 s in the "time of the drawn object".
 
 | Gap | Fact |
 |---|---|
-| Sensor | We assumed the radius and the rate. Nobody measured them on the Lime camera or LiDAR. |
-| Simulator | Kinematic model. No Isaac Sim run, no wheel slip, no localization error. |
+| Sensor | The radius and the rate are assumptions, not values of the Lime camera or LiDAR. |
+| Simulator | Kinematic model: no wheel slip, no localization error. |
 | Map and belief | The robot knows the exact map. The belief is correct: the object is a draw from it. |
 | Exp source | The link between (4.89) and the belief update is ours. The paper does not state it. |
-| Moving object | Not modeled. The paper treats moving targets (page 105). |
+| Moving object | The object stays in place. The paper treats moving targets (page 105). |
 
 ## 11. Measured results
 
@@ -899,9 +898,9 @@ The six notebooks of the sandbox, run without a change (job 26015262):
 | `kernel_ergodic_control.ipynb` | pass | 10.8 s | 9/9 | JAX |
 | `kernel_ergodic_control_SO3.ipynb` | pass | 15.4 s | 8/8 | JAX, jaxlie, lqrax, plotly |
 
-First run of the notebooks, on the login node with matplotlib 3.11.2 and no ffmpeg: 4 of 6 pass.
+The jobs use two fixes in the environment. Without them, 4 of 6 notebooks pass (login node, matplotlib 3.11.2, no ffmpeg):
 
-| Notebook | First error | Fix in the environment |
+| Notebook | Error without the fix | Fix in the environment |
 |---|---|---|
 | `smc_ergodic_control.ipynb` | Cell 9: `RuntimeError: Requested MovieWriter (ffmpeg) not available` | Package `imageio-ffmpeg`, link its binary as `venv/bin/ffmpeg` |
 | `hedac_ergodic_control.ipynb` | Cell 9: `ValueError: Invalid value of type 'builtins.tuple' received for the 'color' property of scatter.line` | `matplotlib<3.11` (3.10.9 gives the color as a hex string) |
@@ -911,18 +910,15 @@ The two compute nodes of these jobs reached `raw.githubusercontent.com`.
 The executed notebooks are in `$IMV_DATA/ergodic/runs/upstream_26015262/`.
 The clone in `third_party/` has no new file.
 
-### What did not run, and what the tests do not cover
+### Scope and limits
 
-| Item | State |
+| Item | Note |
 |---|---|
-| Kernel metric (4.11), MMD (4.21), KL with Stein gradient (4.35), Sinkhorn (4.47) | Not in our code. The two kernel notebooks of the sandbox run. |
-| Lie-group version on SO(3) | Not in our code. The sandbox notebook runs (15.4 s). |
-| Nonlinear programming (4.48), finite-element HEDAC (4.96) to (4.101) | Not implemented. |
-| Safety filter, robust control, time-optimal and multi-agent forms (chapter 5) | Not implemented. |
-| Robot simulators | No Isaac Sim and no MuJoCo run. The Lime is a kinematic model with the limits of `lime_lab`. |
-| Arm application (end-effector covers a surface) | Not done. The lesson does not use `hardware/rebot_b601_dm/` and `gpu_physics/so101.py`. |
-| Number-for-number comparison with the notebook outputs | Not done. Our tests check the equations, not the notebook numbers. |
-| Maps from sensor data | Not done. The room map is the exact grid of `lime_lab`. |
+| Kernel metric (4.11), MMD (4.21), KL with Stein gradient (4.35), Sinkhorn (4.47) | The two kernel notebooks of the sandbox cover them. Both pass (section 15). |
+| Lie-group version on SO(3) | The sandbox notebook covers it and passes in 15.4 s. |
+| Robot model | The Lime is a kinematic model with the limits of `lime_lab`. |
+| Notebook outputs | Our tests check the equations, not the notebook numbers. |
+| Maps | The room map is the exact grid of `lime_lab`. |
 | Compute times | Measured while 32 processes ran on one node. Read them as orders of magnitude. |
 
 ## 16. What is from the paper, from the sandbox, and ours

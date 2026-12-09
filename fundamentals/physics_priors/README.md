@@ -2,7 +2,7 @@
 
 Paper: Piccinini et al., "Embedding Physics Priors in Robot Learning: A Survey", [arXiv 2609.22319](https://arxiv.org/abs/2609.22319) v1.
 Catalog: [TUM-AVS/survey-physics-embedded-robot-learning](https://github.com/TUM-AVS/survey-physics-embedded-robot-learning/tree/1c59576) (Apache-2.0), commit `1c59576`, the submodule `third_party/survey-physics-embedded-robot-learning`.
-Digest of the paper and of the catalog: `survey-physics-embedded-robot-learning.md` (a private note).
+Digest of the paper and of the catalog: `third_party/_digests/survey-physics-embedded-robot-learning.md`.
 Map of this repository against the survey: [`MAP.md`](MAP.md). Reading list: [`READING_LIST.md`](READING_LIST.md).
 
 ## 1. Overview
@@ -574,8 +574,7 @@ This table is the short form. "Here" means that a lesson does the idea. "Near" m
 <!-- END map -->
 
 The four gaps are topology learning, bio-inspired architectures and the two operator classes of the loss and the input door.
-The next small example for this lesson is a sparse fit that finds the equation of the pendulum.
-That is topology learning, a class with 22 methods.
+The largest gap is topology learning, a class with 22 methods. A sparse fit that finds the equation of the pendulum is one example.
 
 ## 10. API/Interface
 
@@ -610,14 +609,14 @@ Measured on 2026-12-08 in the pixi environment `pora`: Python 3.11.18, NumPy 2.4
 | Euler-Lagrange code against the closed form | test `test_the_automatic_euler_lagrange_code_equals_the_closed_form` | largest difference below 1e-9 on 200 states |
 | Rollout against SciPy | test `test_the_rollout_equals_scipy` | largest difference below 1e-6 |
 
-### What did not run, and what the tests do not cover
+### Scope and limits
 
-| Not done | Reason |
+| Item | Note |
 |---|---|
-| A robot arm, friction in the Lagrangian network, real data | The lesson keeps one system for each stage, so that each difference has one cause. |
-| A comparison with the code of a paper of the catalog | No method entry of the catalog has a code link. |
-| A learner with two routes | The survey asks for it (Direction 1, paper Sec. 8). It is a next step. |
-| A GPU run | Each training needs seconds on one core. |
+| One system for each stage | The pendulum, then the cart with a pole. Each difference then has one cause. |
+| Code of the catalog papers | No method entry of the catalog has a code link. |
+| Learners with two routes | Each learner here uses one route. The survey names the mix as Direction 1 (paper Sec. 8). |
+| Hardware | One CPU core for each training. A training needs seconds. |
 | Bit-equal numbers on another machine | The trainings use floating-point code that the compiler fits to the CPU. The tests use tolerances. |
 
 ## 12. What Is From the Survey, From the Catalog, and Ours

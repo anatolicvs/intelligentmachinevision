@@ -39,9 +39,9 @@ flowchart LR
         SC["SpatialClaw (2606.13673)<br/>Stateful Python Action Loop"]
         SG["Nemotron-Sigma / GR00T / ACT<br/>NFE-Distilled Action Chunks"]
     end
-    subgraph EVAL["Benchmarks & Physical Deployment"]
+    subgraph EVAL["Benchmarks & Hardware"]
         RD["RoboDojo + RoboLab<br/>Staged Score, ISJ, SPARC, Perturbations"]
-        RB["Seeed reBot-Arm B601-DM<br/>6+1 DoF Damiao QDD Real Arm"]
+        RB["Seeed reBot-Arm B601-DM<br/>6+1 DoF Damiao QDD arm: model, safety supervisor"]
     end
     MT --> NV
     C3 --> SC

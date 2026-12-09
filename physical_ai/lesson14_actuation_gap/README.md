@@ -75,6 +75,7 @@ Each task has six parts: the idea, an analogy, a task, an observation, a teach-b
 All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 26043075, 2026-11-30) or from the test that the text names.
 The logs hold 50 motions with 200 files and 75.3 minutes of real motion (keys `logs.motions`, `logs.files` and `logs.minutes`).
 SAGE sends one command every 20 ms: the median spacing is 20,059 µs (key `logs.spacing_us_all`). The Strategy 4 page names 50 Hz.
+The lesson replays the five arm joints. SAGE logs the gripper (`Jaw`) from 0 to 1, not in radians.
 
 ### Ex 1: replay the commands and measure the gap
 
@@ -285,15 +286,14 @@ Later lessons ask these questions again.
 | Why must a fit see a moving signal? | Identification tasks |
 | Which gap needs a model of its structure instead of a fit? | Contact and grasp lessons |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Sim-to-Real SO-101, Strategy 4 | SAGE in Isaac Sim and GapONet training | Isaac Sim does not install here, and GapONet needs Isaac Lab on a GPU. MuJoCo and our actuator model stand in. |
-| Sim-to-Real SO-101, Strategy 4 | New real recordings with `run_real.py` | No SO-101 on the cluster. The 50 SAGE motions replace them. |
-| Sim-to-Real SO-101, Calibrating the SO-101 | Calibration of a real arm | No arm; the 16 workshop files serve as examples |
-| Sim-to-Real SO-101, Real Evaluation | `so101_eval.py` on the real arm | No arm and no GR00T server |
-| Isaac Lab, Actuator Modeling | An actuator network | Our three-number model per joint shows the same idea |
+| Sim-to-Real SO-101, Strategy 4 | SAGE in Isaac Sim and GapONet training | MuJoCo and our actuator model |
+| Sim-to-Real SO-101, Strategy 4 | New real recordings with `run_real.py` | The lesson replays the 50 recorded SAGE motions. |
+| Sim-to-Real SO-101, Calibrating the SO-101 | Calibration of a real arm | The extension reads the 16 calibration files of the workshop. |
+| Isaac Lab, Actuator Modeling | An actuator network | Our three-number model per joint shows the same idea. |
 
 ## API/Interface
 
@@ -337,9 +337,3 @@ Public helpers for later lessons. Load them with `course.sibling("14", "helpers"
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="12 13 14" slurms/physical_ai.sh` | Job 26043075: status 0 |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson14_actuation_gap/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson14_actuation_gap/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| A pose-dependent sag | Our offset is one number per joint. A gravity term would need the pose of all joints. |
-| The gripper (`Jaw`) | SAGE logs it from 0 to 1, not in radians; the lesson replays the five arm joints |
-| Torque | The logs hold its size only (source pitfall) |

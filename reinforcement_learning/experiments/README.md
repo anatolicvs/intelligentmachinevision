@@ -1,10 +1,9 @@
 # Lesson: Running RL Experiments the Spinning Up Way (`reinforcement_learning/experiments/`)
 
 Source: OpenAI Spinning Up, page "Running Experiments", <https://spinningup.openai.com/en/latest/user/running.html>.
-Local copy: `third_party/_web/spinningup_running.md`. A fresh `defuddle` fetch on 2026-11-28 was identical, line for line.
 "Page §X" in this lesson names a section of that page.
 Linked pages explain three words of the page only: `progress.txt`, `config.json` and the plotter.
-OpenAI archived Spinning Up, and it needs old Python (`web_sources.md`, section "Spinning Up: Running Experiments").
+OpenAI archived Spinning Up, and it needs old Python.
 Thus this directory re-implements the method natively. It installs no `spinup` package.
 
 ---
@@ -15,7 +14,6 @@ Thus this directory re-implements the method natively. It installs no `spinup` p
 |---|---|
 | What is it? | A launcher that runs one RL algorithm over a grid of hyperparameters and seeds. |
 | What do you learn? | How to run, name, store and compare many training runs without confusion. |
-| What do you need to know first? | Exercise 2 (DQN) or exercise 3 (PPO) of `../README.md`. |
 | How long does it take? | One hour to read and run the local commands. One Slurm grid takes 15 to 50 minutes. |
 | How do you know the code is right? | 39 tests. Each test checks one rule of the page. |
 | What did it measure? | A PPO `clip_ratio` sweep on the SO-100 arm: 3 values x 3 seeds, on Slurm. A second sweep with a fixed learning rate explains the result. Section 13. |
@@ -601,10 +599,7 @@ A sweep over one flag can thus measure another part of the algorithm. An ablatio
 | Item | Paper (Table 1) | Here |
 |---|---|---|
 | Tasks | 7 MuJoCo tasks, normalized score | 1 task, SO-100 reach, raw return and error |
-| Learning rate | Adam 3e-4 (Table 3) | KL-adaptive, 1e-5 to 1e-3 (`ex3_ppo.py:142`) |
 | Network | 2 x 64, tanh | [256, 128, 128], ReLU |
-| Value loss | Not clipped | Clipped with `clip_ratio` too (`ex3_ppo.py:192`) |
-| Value-loss weight | Not needed: separate networks (p. 6) | 0.01, applied at `ex3_ppo.py:198` |
 | Minibatch, epochs | 64, 10 | 1024, 10 |
 | Entropy bonus | 0 for MuJoCo (p. 6) | 0.005 |
 | Metric | Mean of the last 100 episodes | Mean of the last 10 iterations (680 episodes) |
@@ -652,20 +647,19 @@ Here the same holds for `scripts/train_ppo.py` and `scripts/train_dqn.py`: they 
 | Check of unknown flags before the launch, check of duplicate folders | Ours |
 | `--last`, `--summary`, interpolation of unequal x grids | Ours |
 | `SO100Reach-v0` registration, the `ppo` and `dqn` thunks | Ours. The learners are exercises 2 and 3. |
-| Not here | TensorFlow, MPI, the `test_policy` viewer, a thunk given as a string |
 
 ---
 
-## 16. Exercise status of `reinforcement_learning/`
+## 16. The exercises behind the thunks
 
-The thunks build on exercises 2 and 3. Their state on 2026-11-28:
+The thunks build on exercises 2 and 3 of `reinforcement_learning/`:
 
 | Exercise | State | Effect on this lesson |
 |---|---|---|
-| 1, `ex1_mdp.py` | 7 open blocks raise `NotImplementedError` (lines 68 to 223). | No thunk. |
+| 1, `ex1_mdp.py` | 7 open blocks raise `NotImplementedError` (lines 68 to 223). | Not used. |
 | 2, `ex2_dqn.py` | Code under all 4 TODO comments. `ex2_dqn_config.py` keeps its TODO marks on the 4 values to tune. | `algos.dqn` uses it. Test passes. |
 | 3, `ex3_ppo.py` | Code under all 6 TODO comments. | `algos.ppo` uses it. 27 Slurm runs trained it. |
-| 4, `ex4_sac.py` | Code under all 7 TODO comments. | No thunk yet. A `sac` thunk would follow `algos.ppo`. |
+| 4, `ex4_sac.py` | Code under all 7 TODO comments. | Not used. A `sac` thunk can follow the pattern of `algos.ppo`. |
 
 `pixi run --frozen rl-smoke-a` printed `OK ex1/ex2: 48 (4,) float`. `rl-smoke-b` printed `OK ex3/ex4: (19,)` and one reward.
 
@@ -676,11 +670,9 @@ The thunks build on exercises 2 and 3. Their state on 2026-11-28:
 | Check | Command | Result on 2026-11-28 |
 |---|---|---|
 | Tests | `pixi run --frozen python -m pytest experiments/tests -q` | 39 passed in 8 to 26 s. |
-| Page copy | `defuddle parse URL --md` against `third_party/_web/spinningup_running.md` | Identical. |
 | Local grid | `pixi run --frozen python -m experiments.bench_dqn_cartpole --num_runs 1 --epochs 1` | 4 runs, 4 `progress.txt`, 33 s. |
 | Slurm smoke | Section 11, step 2 | Array 26009123: 2 of 2 COMPLETED. |
 | Slurm sweep | Section 11, step 3 | Arrays 26009134 and 26009180: 18 of 18 COMPLETED. |
 | Ablation | Section 13, fixed learning rate | Array 26012920: 9 of 9 COMPLETED. |
 | Figures | Section 12 | `figures/ppo_so100_clip_2m.png`, `figures/ppo_so100_clip_400it.png`, `figures/ppo_so100_clip_fixedlr.png` |
 | Final numbers | `figures/*_summary.csv` | The tables of section 13. |
-| Not tested | MPI, TensorFlow, a GPU thunk on Slurm. | Our thunks run on the CPU. |

@@ -551,7 +551,6 @@ No single goal, for example coverage or search: see [`fundamentals/ergodic_contr
 
 This code solves the same problems as five notebooks of `pora-exercises`. Do the notebook first. Then compare with this code.
 
-| Notebook in `pora_work/ch03/exercises/` | Compare with |
 |---|---|
 | `pid_control.ipynb` | `pid.py`, `systems.pendulum` |
 | `cartpole_lqr_control.ipynb` | `lqr.lqr_discrete_infinite`, test `test_lqr_balances_the_cartpole_of_problem_2c` |

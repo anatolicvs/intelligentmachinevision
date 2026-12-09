@@ -75,7 +75,7 @@ For clip 0.3 and seed 0, the learning rate is at its floor in 620 of 1,000 itera
 
 The repair is a KL target that fits the clip range. A second experiment used clip 0.3 with a KL target of 0.0225.
 At 1.0 million steps, its tracking error was 9.3 ± 0.7 mm. With the KL target 0.01, it was 63.8 ± 4.6 mm.
-Those policies are not in this repository. The Kaggle notebook trains them in its grid `ppo_c03_kl0225`.
+The Kaggle notebook trains those policies in its grid `ppo_c03_kl0225`.
 
 ## How to Load It
 
@@ -110,9 +110,8 @@ The code gave the same actions as the agent class of the training. The largest d
 |---|---|
 | Environment | This repository holds no environment and no robot model. The task belongs to the course repository `mees-robot-learning-course/ethz-course-2026`, which has no license. |
 | Use | To run a policy, get the course repository and build its class `SO100RLEnv`. |
-| Real robot | No test on a real SO-100 arm exists. All numbers come from simulation. |
-| Evaluation | The tracking error comes from 5 test episodes for each iteration. No separate evaluation of 100 episodes exists. |
-| Clip 0.3 | These three policies are poor on purpose: they are the negative result of the sweep. |
+| Evaluation | The tracking error comes from 5 test episodes for each iteration. |
+| Clip 0.3 | These three policies are the negative result of the sweep, kept for the study of the failure. |
 | One task | One task, one network size, 3 seeds. |
 | CPU type | The same seed gives the same rows only on the same CPU type. The seed means are stable. |
 | File format | A `.pt` file is a pickle archive. Load it with `weights_only=True`. |

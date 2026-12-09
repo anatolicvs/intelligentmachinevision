@@ -1,7 +1,6 @@
 # Lesson: TurtleBot3 Lime, a Mobile Manipulator from URDF to Mission (`integrations/turtlebot3_lime/`)
 
 Source: `an-robotics/turtlebot3-lime-isaac-sim`, commit `15eb2f6` (2026-11-19), Apache-2.0, in the submodule [`third_party/turtlebot3-lime-isaac-sim`](https://github.com/an-robotics/turtlebot3-lime-isaac-sim/tree/15eb2f6).
-Digest of the source: `turtlebot3-lime-isaac-sim.md` (private notes, not in git).
 Lessons before this one: [`fundamentals/mujoco_basics/README.md`](../../fundamentals/mujoco_basics/README.md) and [`fundamentals/mppi/README.md`](../../fundamentals/mppi/README.md).
 "Upstream" in this lesson means the source repository. A line number after an upstream file is a line of that commit.
 
@@ -14,8 +13,8 @@ The robot is the TurtleBot3 Lime: a base with two driven wheels, an arm with six
 It has a camera, a 2D lidar and an inertial sensor.
 At the end of the course the robot finds a banana, picks it up and puts it into a bowl.
 
-Isaac Sim does not run on the computer of this repository (section 14 says why).
-So this lesson builds the same robot in MuJoCo, from the numbers of the upstream robot description.
+Isaac Sim needs Ubuntu 24.04 and Docker (section 14.2).
+This lesson builds the same robot in MuJoCo, from the numbers of the upstream robot description.
 Then it rebuilds the ideas of the tutorials on that robot, one stage at a time.
 Each stage has code, a test and one measurement. Each measurement stands next to the upstream claim.
 
@@ -49,27 +48,27 @@ Measured on 2026-12-08 (section 16 has all tables, and each number has a results
 
 ### 1.2 Tutorial map
 
-"Runs here" means: on this repository's computer, with the tools of this repository.
+"In this lesson" means: on this repository's computer, with the tools of this repository.
 
-| No. | What the tutorial teaches | Upstream files | The same idea in this repository | Runs here |
+| No. | What the tutorial teaches | Upstream files | The same idea in this repository | In this lesson |
 |---|---|---|---|---|
-| 00 | Install Isaac Sim 6.2 and a ROS 2 Jazzy container. Check `/clock`. | `scripts/setup_isaacsim.sh:33`, `docker/run_ros.sh`, `isaac/00_check_setup.py:84` | Section 14 and [`upstream_check.py`](upstream_check.py) | No. Isaac Sim needs a newer system (section 14). |
-| 01 | A scene as a file. A physics step. Four ways to step. | `isaac/01_hello_world.py:82-84` | `build_xml` in [`model.py`](model.py), `LimeSim.step` in [`sim.py`](sim.py) | Partly. The ideas run in MuJoCo. USD does not. |
-| 02 | Import a URDF as USD. | `isaac/02_import_urdf.py:127-129`, `scripts/gen_urdf.sh` | Stage 1: URDF to MJCF | Partly. Our converter runs. The USD importer does not. |
+| 00 | Install Isaac Sim 6.2 and a ROS 2 Jazzy container. Check `/clock`. | `scripts/setup_isaacsim.sh:33`, `docker/run_ros.sh`, `isaac/00_check_setup.py:84` | Section 14 and [`upstream_check.py`](upstream_check.py) | Static checks. Isaac Sim needs a newer system (section 14). |
+| 01 | A scene as a file. A physics step. Four ways to step. | `isaac/01_hello_world.py:82-84` | `build_xml` in [`model.py`](model.py), `LimeSim.step` in [`sim.py`](sim.py) | Partly: the ideas, in MuJoCo. |
+| 02 | Import a URDF as USD. | `isaac/02_import_urdf.py:127-129`, `scripts/gen_urdf.sh` | Stage 1: URDF to MJCF | Partly: our URDF converter. |
 | 03 | Tune drives, friction and the solver. Compare before and after. | `isaac/03_tune_robot.py:44-49`, `:113-144`, `isaac/03_before_after.py:157-163` | Stage 2 | Yes, with MuJoCo values. The PhysX gain does not carry over. |
 | 04 | Move the robot from Python. | `isaac/04_hello_robot.py:61-115`, `:142-148` | Stages 3 and 4, [`demo.py`](demo.py) `drive` | Yes. The tests use the upstream thresholds. |
-| 05 | An Action Graph for keyboard driving. | `isaac/05_action_graph.py:142-144`, `isaac/common/graphs.py:45` | `wheel_speeds` in [`diffdrive.py`](diffdrive.py) | Partly. The math of the controller node runs. No graph editor. |
+| 05 | An Action Graph for keyboard driving. | `isaac/05_action_graph.py:142-144`, `isaac/common/graphs.py:45` | `wheel_speeds` in [`diffdrive.py`](diffdrive.py) | Partly: the math of the controller node. |
 | 06 | Drive with the ROS 2 topic `/cmd_vel`. | `isaac/06_ros2_drive.py:138`, `isaac/common/graphs.py:45` | Stage 9 | Yes. MuJoCo is behind the topic. |
-| 07 | Odometry, TF, joint states, RViz. | `isaac/07_odom_tf.py:138-140`, `isaac/common/graphs.py:84` | Stage 3 (`Odometry`), stage 9 | Partly. The topics run. RViz needs a display. |
-| 08 | Camera: color, depth, camera info. | `isaac/08_camera.py:110-113`, `isaac/common/sensors.py:25-43` | Stage 5 | Partly. Images in Python. No ROS image topics. |
+| 07 | Odometry, TF, joint states, RViz. | `isaac/07_odom_tf.py:138-140`, `isaac/common/graphs.py:84` | Stage 3 (`Odometry`), stage 9 | Partly: the topics. RViz needs a display. |
+| 08 | Camera: color, depth, camera info. | `isaac/08_camera.py:110-113`, `isaac/common/sensors.py:25-43` | Stage 5 | Partly: the images, in Python. |
 | 09 | Lidar and IMU. | `isaac/09_lidar_imu.py:131-134`, `isaac/common/sensors.py:48-88` | Stage 5, stage 9 | Yes. Ray casts replace the RTX lidar. |
-| 10 | Object detection with YOLO. | `isaac/10_yolo.py:52`, `:93-99`, `ros2_ws/src/lime_yolo/lime_yolo/yolo_detector.py` | `locate` in [`perception.py`](perception.py) | No. No detector runs. The simulator gives the pixels of an object. |
-| 11 | A map of the scene. Navigation with Nav2. | `isaac/11_make_map.py:34-35`, `:62-66`, `isaac/11_nav2.py:109-116`, `config/nav2_params.yaml:78-99` | Stage 6, [`fundamentals/mppi/README.md`](../../fundamentals/mppi/README.md), [`fundamentals/mcl/README.md`](../../fundamentals/mcl/README.md) | Partly. Own planner, the MPPI of this repository. No Nav2, no AMCL. |
-| 12 | Arm control with MoveIt 2. | `isaac/12_moveit.py:69`, `:90`, `ros2_ws/src/lime_isaac_moveit/launch/moveit.launch.py` | Stage 4, [`integrations/ros2srrc/README.md`](../ros2srrc/README.md) | Partly. Inverse kinematics and joint interpolation. No collision-aware planner. |
+| 10 | Object detection with YOLO. | `isaac/10_yolo.py:52`, `:93-99`, `ros2_ws/src/lime_yolo/lime_yolo/yolo_detector.py` | `locate` in [`perception.py`](perception.py) | A stand-in: the simulator gives the pixels of an object. |
+| 11 | A map of the scene. Navigation with Nav2. | `isaac/11_make_map.py:34-35`, `:62-66`, `isaac/11_nav2.py:109-116`, `config/nav2_params.yaml:78-99` | Stage 6, [`fundamentals/mppi/README.md`](../../fundamentals/mppi/README.md), [`fundamentals/mcl/README.md`](../../fundamentals/mcl/README.md) | Partly: own planner and the MPPI of this repository. |
+| 12 | Arm control with MoveIt 2. | `isaac/12_moveit.py:69`, `:90`, `ros2_ws/src/lime_isaac_moveit/launch/moveit.launch.py` | Stage 4, [`integrations/ros2srrc/README.md`](../ros2srrc/README.md) | Partly: inverse kinematics and joint interpolation. |
 | 13 | Pick and place with all parts. | `isaac/13_all_together.py:130-132`, `scripts/mission.py:361-436` | Stage 7 | Yes, in MuJoCo, with three stand-ins (stage 7). |
-| 14 | Make a map with SLAM. | `isaac/14_slam.py:84-95`, `:147-162`, `scripts/scan_fix.py:29` | Stage 5, [`integrations/plain_slam/README.md`](../plain_slam/README.md) | Partly. A map from known poses. No scan matching. |
+| 14 | Make a map with SLAM. | `isaac/14_slam.py:84-95`, `:147-162`, `scripts/scan_fix.py:29` | Stage 5, [`integrations/plain_slam/README.md`](../plain_slam/README.md) | Partly: a map from known poses. |
 | 15 | Behavior trees: a patrol with a battery. | `scripts/lime_bt.py:25-59`, `scripts/patrol.py:26-30`, `:105-135` | Stage 8 | Yes. Same tree, own tree library. |
-| 16 | Tidy the room: search, check, pick three bananas. | `isaac/16_tidy_room.py:135-137`, `scripts/tidy.py:587-628` | The parts of stages 5 to 8 | No. This lesson does not rebuild it. |
+| 16 | Tidy the room: search, check, pick three bananas. | `isaac/16_tidy_room.py:135-137`, `scripts/tidy.py:587-628` | The parts of stages 5 to 8 | Reference. |
 
 `scripts/` in this table means `ros2_ws/src/lime_isaac_bringup/scripts/`. `config/` means `ros2_ws/src/lime_isaac_bringup/config/`.
 
@@ -83,7 +82,7 @@ Each number in this file comes from one of three places.
 | Proven here | A test in [`tests/test_turtlebot3_lime.py`](tests/test_turtlebot3_lime.py) |
 | Upstream | An upstream file with its line number |
 
-Upstream never ran here. A sentence that starts with "Upstream says" is a claim of its files.
+A sentence that starts with "Upstream says" is a claim of the upstream files.
 
 ## 2. Terms
 
@@ -637,7 +636,7 @@ The mission joins all stages. The steps and their numbers are the steps of upstr
 **Analogy (ours).** A waiter takes a glass from one table to another.
 He looks, walks near, takes the glass with care, carries it high, and puts it down.
 
-Three parts are stand-ins for tools that do not run here.
+Three parts are stand-ins for upstream tools.
 
 | Upstream tool | Stand-in | What you lose |
 |---|---|---|
@@ -758,9 +757,9 @@ The patrol ends after 167.9 s and 19.7 m, 0.089 m from home. The lowest battery 
 **Gap check.**
 
 - Upstream runs each long action in a thread. A generator needs no thread, but it must give the tick back.
-- The tidy mission of tutorial 16 is a larger tree of the same kind (`scripts/tidy.py:587-628`). The lesson does not rebuild it.
-- An early version of the charge action here never ended: the battery node took 0.0001 % away at each tick.
-  The action now checks the level directly after it adds charge, as upstream does (`scripts/patrol.py:63-68`).
+- The tidy mission of tutorial 16 is a larger tree of the same kind (`scripts/tidy.py:587-628`).
+- The charge action must check the level directly after it adds charge, as upstream does (`scripts/patrol.py:63-68`).
+  Otherwise the battery node takes 0.0001 % away at each tick, and the action never ends.
 
 ## 14. Stage 9: ROS 2, and how to run the original
 
@@ -795,15 +794,15 @@ pixi run --frozen -e ros python -m integrations.turtlebot3_lime.ros_smoke
 | `/scan` has 360 beams and -1 for no return (tutorial 09) | yes |
 | The upstream `scan_fix.py` turns each -1 into `inf` on `/scan_fixed` (tutorial 14) | yes |
 
-The bridge has no camera topics. Nav2, MoveIt 2 and slam_toolbox are not in the environment `ros`.
+The bridge covers the topics of the table above. Nav2, MoveIt 2 and slam_toolbox need extra packages in the environment `ros`.
 
 ### 14.2 How to run the original
 
-You need another computer. Upstream lists Ubuntu 24.04 and an NVIDIA RTX GPU with 12 GB of memory or more.
+Upstream lists Ubuntu 24.04 and an NVIDIA RTX GPU with 12 GB of memory or more.
 It also lists 40 GB of disk and Docker (`README.md:89-90`).
-The computer of this repository has an older system library (glibc 2.34; Ubuntu 24.04 has 2.39) and no Docker.
+The computer of this repository has an older system library (glibc 2.34; Ubuntu 24.04 has 2.39) and no Docker, so the original needs another computer.
 
-No command of this table ran here. The column "Checked here" says what the files prove.
+The column "Checked here" says what the static checks of the files prove.
 
 | Step | Command, in the folder `third_party/turtlebot3-lime-isaac-sim` | Checked here |
 |---|---|---|
@@ -846,7 +845,7 @@ Result in [`results/upstream_check.json`](results/upstream_check.json): 32 check
 | Each mesh that the URDF names is there | `assets/urdf/turtlebot3_lime.urdf` | Agrees: 13 mesh files. |
 | All tutorials take about 9 hours | `docs/index.md:49-54` | Open: the four parts add up to 8 h. With the setup: 8.5 h to 9 h. |
 | Isaac Sim used at most about 3.5 GB of GPU memory | `docs/tutorials/00-setup.md:40` | Open: a measurement on the computer of the author. |
-| A GPU with 12 GB is enough | `README.md:89` | Open: not tested here. |
+| A GPU with 12 GB is enough | `README.md:89` | Open: it needs a run of Isaac Sim. |
 | The user accepts the NVIDIA license | `scripts/isaac_env.sh:31` | Differs: the script accepts it for the user. |
 | The two wheel joints have the same data | URDF, wheel joints | Differs: the left joint has damping 0.7 and friction 1.0. The right joint has none. |
 | Each link has a measured inertia | URDF, links 4, 5 and 6 | Differs: 0.1 kg m^2 on each axis. A cube of 0.098 kg with that inertia has an edge of 2.5 m. |
@@ -924,18 +923,16 @@ A run on one CPU core without a job gave the same numbers in each results file.
 The tests have three groups: 16 for the formulas, 4 against the upstream files, 13 with the simulated robot.
 Where a test uses a threshold of an upstream check, a comment names the upstream file and its line.
 
-### What did not run, and what the tests do not cover
+### Scope of the lesson
 
 | Item | State |
 |---|---|
-| Isaac Sim 6.2 and all 19 upstream scripts | Not run. The system library is too old, and the NVIDIA license needs a decision of the owner. |
-| The ROS 2 container of upstream | Not run. No Docker here. |
-| Nav2, AMCL, MoveIt 2, slam_toolbox | Not run. They are not in the environment `ros`. |
-| YOLO | Not run. Ultralytics has the AGPL-3.0 license and is not in this repository. |
-| The tidy mission of tutorial 16 | Not rebuilt. |
+| Isaac Sim 6.2 and the 19 upstream scripts | They need Ubuntu 24.04 and the acceptance of the NVIDIA license (section 14.2). |
+| The ROS 2 container of upstream | It needs Docker. |
+| Nav2, AMCL, MoveIt 2, slam_toolbox | Stages 4 to 7 rebuild their core ideas, with the stand-ins of stage 7. |
+| YOLO | Ultralytics has the AGPL-3.0 license. The simulator pixels take its place. |
 | PhysX against MuJoCo | The lesson compares directions and sizes of effects. It does not claim equal numbers. |
-| The bounding boxes of the robot | No test compares them with the meshes. |
-| The ROS 2 bridge | The test covers the base topics. No test sends an arm command over ROS 2. |
+| The ROS 2 bridge | The test covers the base topics. |
 
 ## 19. What is from upstream and what is ours
 

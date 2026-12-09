@@ -101,7 +101,7 @@ A dashed gray line shows the state before the last drag (`committed_values`).
 | Sentences | 20 words or fewer, active voice. `check.py` lints all `mo.md` text with the writing-ste100 linter. |
 | Labels | Allowed: **Analogy.**, **Do.**, **Observe.**, **Teach back.**, **Gap check.** The `labels` check of `check.py` lists the forbidden meta labels. Do not use any label or heading of that kind. |
 | Numbers in text | Every number comes from a helper function in an f-string, or from a test. No number by hand. |
-| Sources | Name the source of each formula: a textbook section, a paper, or a repository file. The Freiburg course material is private: cite deck and page, copy nothing. |
+| Sources | Name the source of each formula: a textbook section, a paper, or a repository file. For course material, cite the deck and the page, and copy nothing. |
 | Speed | One recompute after a drag takes less than 0.3 s. Seed each simulation. Keep simulations in the UI below about 20,000 steps. |
 
 ## Verification

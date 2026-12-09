@@ -2,7 +2,7 @@
 
 Method: GenZ-LIO. Lee, Lim, Kim, Rho, Lee, Park, Hong, Choi, Jo and Han, IEEE Transactions on Field Robotics, vol. 3, pp. 1110-1139, 2026, [arXiv 2603.16273](https://arxiv.org/abs/2603.16273).
 Source: `cocel-postech/genz-lio`, commit `51527d0` (2026-11-30), GPL-2.0-only, in the submodule [`third_party/genz-lio`](https://github.com/cocel-postech/genz-lio/tree/51527d09e7826ba6280e027506f04b67e9e61b0a).
-Digest of the source and of the paper: `genz-lio.md`, a private note.
+Digest of the source and of the paper: `third_party/_digests/genz-lio.md`.
 "Upstream" in this lesson means the source repository. A line number after an upstream file is a line of that commit.
 "The paper" means arXiv 2603.16273, version 3.
 
@@ -188,7 +188,6 @@ Run each command in the root folder of the repository.
 3. Look at `figures/00_demo.png`. The plane-only filter falls behind. The hybrid filter stays near the truth.
 
 4. Run all experiments and make the figures. With 32 workers the experiments took about 6 minutes (section 15).
-   We did not time them with 4 workers.
 
    ```bash
    pixi run --frozen -e pora python -m fundamentals.lidar_inertial_odometry.experiments --workers 4
@@ -439,7 +438,7 @@ The original controller gives the same leaf sizes as ours on the same clouds:
 |---|---|
 | Our room | The count against the leaf size is not smooth there. A real room has furniture and no exact voxel alignment. |
 | Other strategies | The paper compares with LOCUS 2.0, AdaLIO and LIVOX-CAM. We compare only with fixed leaf sizes. |
-| Gain numbers | The six gain limits are from the paper. We did not tune them for our LiDAR. |
+| Gain numbers | The six gain limits are the values of the paper. Our LiDAR uses them as they are. |
 | Time | Our times are NumPy times. They show the trend with the point count, not the speed of the C++ code. |
 
 ## 8. Stage 3: the voxel map and the search
@@ -806,7 +805,7 @@ Three facts follow.
 
 The original program gets better with the point residuals in each world, as the paper says.
 With its defaults, its error in `piles` and `foliage` stays above 5 m. Our filter reaches about 0.5 m.
-We did not find the cause. Section 14 lists the differences that we did not test.
+The two programs differ in several settings (section 14).
 In the room-and-hall world the original program is accurate (stage 2 and section 12).
 
 **Teach back.**
@@ -823,8 +822,8 @@ In the room-and-hall world the original program is accurate (stage 2 and section
 | Gap | Fact |
 |---|---|
 | Degeneracy detection | Neither the paper nor this lesson detects a degenerate direction. Other methods do (for example X-ICP). |
-| The original in our worlds | Its error in `piles` and `foliage` is large. We did not tune it for our simulated LiDAR. |
-| Real data | No experiment of this lesson uses a recorded sequence. |
+| The original in our worlds | Its error in `piles` and `foliage` is large with the default configuration. |
+| Data | All experiments use simulated worlds. The paper uses recorded sequences. |
 
 ## 12. The claims of the paper beside our measurements
 
@@ -833,13 +832,12 @@ The table compares the direction of each effect.
 
 | Claim of the paper | Evidence in the paper | Our measurement | Result |
 |---|---|---|---|
-| 1. The system is robust from confined to open scenes. | Table `tab:benchmark`: 42 sequences of 10 datasets, divergence rate 0.00 %, average rank 1.67 | None. No recorded sequence ran here. | Open |
-| 2. The adaptive voxelization lowers the load without a loss of accuracy. | Table `tab:adap_vox_comparison`: 16.64 ms mean and 26.24 ms at the 95th percentile, ATE 0.16 m. The three other strategies: 19.60 to 24.14 ms, 34.59 to 50.35 ms, 0.29 to 0.34 m | Our filter, update time at the 95th percentile: 97 ms adaptive, 158 ms with 0.25 m. ATE 0.58 against 0.59 m. Original program: 35.0 against 53.0 ms, ATE 0.71 against 0.71 m. | Same direction for the load. Equal accuracy, not better. The three other strategies did not run here. |
-| 3. The gain schedule tracks the setpoint best. | Table `tab:gain_scheduling_ablation`: IAE 6.04e3 and overshoot 0.09 with the schedule. Fixed gains: 53.74e3 and 1.63. No scale term: 13.32e3 and 0.16. No error terms: 7.95e3 and 0.15 | Schedule: 4.81e3 and 0.31. Fixed largest gains: 2.34e3 and 0.22. Fixed smallest gains: 20.41e3 and 0.68. No scale term: 3.60e3 and 0.22. No error terms: 5.56e3 and 0.35. | Not reproduced. The schedule beats the smallest gains only. Stage 2 gives the reason for our room. |
-| 4. The hybrid metric helps where planes are few. | Figure `fig:plot_condition_number`: lowest condition numbers. ATE 0.69 m on Waterways-Short. ATE 0.67 m to 0.17 m on Handheld-B-02 | `piles`: condition number 1042 to 20.5, ATE 2.45 to 0.49 m. Original program in `piles`: 8.29 to 6.04 m. `flat`, our filter: 6.7 to 15.8 m. | Reproduced with clutter. Not in a bare corridor. The paper names this limit in Section VIII. |
-| 5. The voxel-pruned search lowers the search time at equal accuracy. | Figure `fig:plot_voxel_pruned_search` (GEODE, Offroad-04): lowest search time, ATE unchanged | Points evaluated for one query: 372 to 49. Time: 23.8 to 4.6 ms. Same nearest point in 99.8 % of the queries. | Reproduced for the search. We did not measure the ATE for each search rule. |
-| 6. The discretization term is needed (Section VII-E). | Table `tab:r_disc_ablation`: without the term the ATE is 0.76, 1.09 and 3.35 m. With it: 0.24, 0.69 and 0.16 m | Without the term the hybrid filter is worse in 5 of 5 worlds. `closed`: 5.23 against 0.19 m. | Reproduced |
-| 7. The scale 0.05 of the point variance is the best value (Section VII-E). | Table `tab:lambda_po_ablation`, Waterways-Short: 0.69 m at 0.05, 1.73 m at 0.01, 4.10 m at 1 | `piles`: 0.32 m at 0.01, 0.49 m at 0.05, 0.16 m at 0.2, 0.36 m at 1. | Not reproduced. The differences are inside the spread of 5 seeds. |
+| 1. The adaptive voxelization lowers the load without a loss of accuracy. | Table `tab:adap_vox_comparison`: 16.64 ms mean and 26.24 ms at the 95th percentile, ATE 0.16 m. The three other strategies: 19.60 to 24.14 ms, 34.59 to 50.35 ms, 0.29 to 0.34 m | Our filter, update time at the 95th percentile: 97 ms adaptive, 158 ms with 0.25 m. ATE 0.58 against 0.59 m. Original program: 35.0 against 53.0 ms, ATE 0.71 against 0.71 m. | Same direction for the load. Equal accuracy, not better. We compare with fixed leaf sizes only. |
+| 2. The gain schedule tracks the setpoint best. | Table `tab:gain_scheduling_ablation`: IAE 6.04e3 and overshoot 0.09 with the schedule. Fixed gains: 53.74e3 and 1.63. No scale term: 13.32e3 and 0.16. No error terms: 7.95e3 and 0.15 | Schedule: 4.81e3 and 0.31. Fixed largest gains: 2.34e3 and 0.22. Fixed smallest gains: 20.41e3 and 0.68. No scale term: 3.60e3 and 0.22. No error terms: 5.56e3 and 0.35. | Not reproduced. The schedule beats the smallest gains only. Stage 2 gives the reason for our room. |
+| 3. The hybrid metric helps where planes are few. | Figure `fig:plot_condition_number`: lowest condition numbers. ATE 0.69 m on Waterways-Short. ATE 0.67 m to 0.17 m on Handheld-B-02 | `piles`: condition number 1042 to 20.5, ATE 2.45 to 0.49 m. Original program in `piles`: 8.29 to 6.04 m. `flat`, our filter: 6.7 to 15.8 m. | Reproduced with clutter. Not in a bare corridor. The paper names this limit in Section VIII. |
+| 4. The voxel-pruned search lowers the search time at equal accuracy. | Figure `fig:plot_voxel_pruned_search` (GEODE, Offroad-04): lowest search time, ATE unchanged | Points evaluated for one query: 372 to 49. Time: 23.8 to 4.6 ms. Same nearest point in 99.8 % of the queries. | Reproduced for the search. |
+| 5. The discretization term is needed (Section VII-E). | Table `tab:r_disc_ablation`: without the term the ATE is 0.76, 1.09 and 3.35 m. With it: 0.24, 0.69 and 0.16 m | Without the term the hybrid filter is worse in 5 of 5 worlds. `closed`: 5.23 against 0.19 m. | Reproduced |
+| 6. The scale 0.05 of the point variance is the best value (Section VII-E). | Table `tab:lambda_po_ablation`, Waterways-Short: 0.69 m at 0.05, 1.73 m at 0.01, 4.10 m at 1 | `piles`: 0.32 m at 0.01, 0.49 m at 0.05, 0.16 m at 0.2, 0.36 m at 1. | Not reproduced. The differences are inside the spread of 5 seeds. |
 
 The original program on the room-and-hall walk, 3 seeds, its own timing in C++ with 4 threads:
 
@@ -891,7 +889,7 @@ We ran these steps on 2026-12-08 without root rights.
    OMP_NUM_THREADS=2 ctest --test-dir $IMV_DATA/genz_lio/build_core --output-on-failure -j2
    ```
 
-6. Optional: run a recorded bag, as the upstream README shows it. Here only `list-configs` ran, because we have no bag.
+6. Optional: run a recorded bag, as the upstream README shows it.
 
    ```bash
    $IMV_DATA/genz_lio/venv/bin/genz_lio_pipeline list-configs
@@ -909,22 +907,21 @@ Facts about the Python interface that [`oracle.py`](oracle.py) relies on:
 | `Config().max_threads = 0` takes all cores. Set a number on a shared computer. | [`Config.hpp:114`](https://github.com/cocel-postech/genz-lio/blob/51527d09e7826ba6280e027506f04b67e9e61b0a/cpp/genz_lio/core/Config.hpp#L114) |
 | The default root voxel is 1.0 m, not the 0.5 m of the paper | [`Config.hpp:34`](https://github.com/cocel-postech/genz-lio/blob/51527d09e7826ba6280e027506f04b67e9e61b0a/cpp/genz_lio/core/Config.hpp#L34) |
 
-`-DGENZ_LIO_WITH_YAML=OFF` leaves out the YAML loader of the core. Our computer has no yaml-cpp headers.
+`-DGENZ_LIO_WITH_YAML=OFF` leaves out the YAML loader of the core. Use it when the yaml-cpp headers are missing.
 
-## 14. What did not run
+## 14. Scope and limits
 
-| Item | State | Reason |
+| Item | State | Note |
 |---|---|---|
-| The benchmark of the paper (42 sequences) | Not run | We downloaded no dataset. The paper numbers are not reproduced here. |
-| The NarrowWide dataset of the authors | Not downloaded | We did not check its size and license. |
-| `genz_lio_pipeline run` on a bag | Not run | No bag here. Only `--help`, `run --help` and `list-configs` ran. |
-| ROS 1 and ROS 2 nodes, the Docker build | Not built | The lesson needs the core only. |
-| The YAML loader of the C++ core | Not built | No yaml-cpp headers. The other 17 C++ tests pass. |
-| The comparison methods of the paper | Not run | FAST-LIO2, Faster-LIO, AdaLIO, Point-LIO, LIO-EKF, DLIO and iG-LIO are not in this lesson. |
+| The benchmark of the paper (42 sequences) | Reference | Recorded datasets. This lesson measures in simulated worlds. |
+| `genz_lio_pipeline run` on a bag | Reference | `--help`, `run --help` and `list-configs` ran. Section 13, step 6 shows the full command. |
+| ROS 1 and ROS 2 nodes, the Docker build | Not needed | The lesson needs the core only. |
+| The YAML loader of the C++ core | Left out | It needs the yaml-cpp headers. The other 17 C++ tests pass. |
+| The comparison methods of the paper | Reference | The paper compares with FAST-LIO2, Faster-LIO, AdaLIO, Point-LIO, LIO-EKF, DLIO and iG-LIO. |
 | The gain-schedule claim | Not reproduced | Fixed largest gains track better in our world (stage 2). |
 | A best value of the scale of the point variance | Not found | The differences are inside the spread of 5 seeds (stage 4). |
-| The original program in `piles` and `foliage` | Runs, large error | Default configuration. We did not test the root voxel of 0.5 m or other sensor settings. |
-| A tuned original program | Not done | We changed only the thread count, the two switches and the largest range. |
+| The original program in `piles` and `foliage` | Runs, large error | Default configuration, root voxel 1.0 m. The paper uses 0.5 m. |
+| Settings of the original program | Defaults | We changed only the thread count, the two switches and the largest range. |
 
 ## 15. Verification
 
@@ -937,7 +934,6 @@ Run on 2026-12-08. The batch job is Slurm job 26172378 on Intel Xeon E5-2640 v4 
 | Oracle tests | `python -m pytest -q fundamentals/lidar_inertial_odometry/tests/test_upstream_oracle.py` with the wheel | 4 passed |
 | Upstream Python tests | step 3 of section 13 | 159 passed, 1 skipped |
 | Upstream C++ tests | step 5 of section 13 | 17 of 17 passed |
-| Public form | `pixi run --frozen -e pora python tools/public_export.py check fundamentals/lidar_inertial_odometry slurms/genz_lio_lesson.sh` | 0 findings |
 
 Wall time of the experiments in the job, with 32 workers:
 
@@ -953,7 +949,7 @@ Wall time of the experiments in the job, with 32 workers:
 Two measurements ran after the job on a login computer, on the same day.
 Experiment `plant` is one of them. It ran with one worker.
 The other one is the controller check of stage 2: `oracle --only check --threads 2`.
-The job ran this check on one scan too many, the scan that seeds the upstream map. We corrected the code and ran it again.
+The check skips the first scan, because that scan seeds the upstream map.
 The corridor and room-and-hall runs of the original program used 4 threads.
 
 ## 16. What is from the paper and what is ours

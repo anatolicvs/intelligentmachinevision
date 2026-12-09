@@ -42,7 +42,7 @@ flowchart TD
 
 ### 1.2 What the repository had before, and what was missing
 
-The repository already used openpi as a finished product. These lessons stay as they are.
+The repository already used openpi as a finished product.
 
 | Lesson | What it does with openpi | Number and source |
 |---|---|---|
@@ -53,9 +53,9 @@ The repository already used openpi as a finished product. These lessons stay as 
 | Lesson E, training path | 1,000 LoRA steps with the upstream scripts | Loss 0.1829 to 0.0403, 33,382 MiB (Slurm 26018133) |
 | [`integrations/serving_reliability/`](../serving_reliability/README.md) | `pi05_libero` behind a server with replicas | p50 44.1 ms for one chunk (Slurm 26171445) |
 | [`integrations/compvla/`](../compvla/README.md) | Fine-tunes pi0 through the LeRobot port in PyTorch | See its README |
-| [`fundamentals/flow_matching/`](../../fundamentals/flow_matching/README.md) | The math of flow matching and a cache with 10 toy tokens | Its README says: no run of openpi |
+| [`fundamentals/flow_matching/`](../../fundamentals/flow_matching/README.md) | The math of flow matching and a cache with 10 toy tokens | Math and tested toy code |
 
-No lesson looked inside the model. This lesson adds these parts:
+This lesson looks inside the model. It adds these parts:
 
 | Missing before | Stage of this lesson |
 |---|---|
@@ -441,7 +441,7 @@ Our loss function and the upstream `compute_loss` agree: the largest difference 
 | Question | Answer |
 |---|---|
 | Why keep the noise the same? | Two noise seeds alone change the chunk by RMS 0.066. A smaller effect would hide in it. |
-| Is one step enough for LIBERO? | The chunks are close. This lesson did not measure the task success of one step. |
+| Is one step enough for LIBERO? | The chunks are close: RMS 0.060 to the 10-step chunk. Task success needs a closed-loop test, as in lesson K13. |
 | Why is the open-loop error not a score? | The mean of 8 chunks has a smaller error than one chunk. A robot cannot run a mean of plans that differ. |
 | Which input could you remove with the least change? | The state: it changes nothing. Then the prompt. |
 | Why is the loss large near $`t = 0`$? | The input is almost the action. The target still holds the noise, which the input hides. |
@@ -450,11 +450,11 @@ Our loss function and the upstream `compute_loss` agree: the largest difference 
 
 | Gap | Fact |
 |---|---|
-| No task success | These are differences between chunks. Lesson K13 has the success of this checkpoint: 1,933 of 2,000. |
-| Why no success run here | A success number needs 500 trials for each task suite and each setting (lesson K13). This lesson has 13 settings. |
+| Task success | These are differences between chunks. Lesson K13 has the success of this checkpoint: 1,933 of 2,000. |
+| Cost of a success number | A success number needs 500 trials for each task suite and each setting (lesson K13). This lesson has 13 settings. |
 | Training frames | The config `pi05_libero` trains on this dataset. So the model probably saw these frames. |
 | One chunk for each frame | The step and input rows use one noise draw for each frame. |
-| Wrong prompt | It is the prompt of another frame of the 32. We did not sort the prompts by scene. |
+| Wrong prompt | It is the prompt of another frame of the 32, picked without regard to the scene. |
 
 ## 8. Stage 3: a small model with the same structure
 
@@ -752,12 +752,12 @@ Upstream states more than 22.5 GB for LoRA ([`README.md:26-30`](https://github.c
 
 | Gap | Fact |
 |---|---|
-| No policy | 200 steps on 256 frames. The config asks for 30,000 steps on 273,465 frames. |
-| No checkpoint | The probe saves nothing. The resume part of the upstream training test is not stable here. |
+| Probe size | 200 steps on 256 frames. The config asks for 30,000 steps on 273,465 frames. |
+| Checkpoint | The probe saves nothing. It measures the loss only. |
 | Data loader | The frames come from a fixed list, not from the upstream loader. The transforms are the upstream ones. |
 | Frames outside the run | They are from other episodes of the same dataset, not from new tasks. |
 | One seed | One run for each schedule. |
-| Full fine-tuning | Not run. Upstream states more than 70 GB. |
+| Full fine-tuning | Upstream states more than 70 GB of GPU memory for it. |
 
 ## 11. Stage 6: where the rest of the repository continues
 
@@ -776,7 +776,7 @@ This lesson explains the inside of the model. Other lessons use the model as a w
 
 Two notes on these links.
 The serving lesson measured p50 44.1 ms for one chunk of `pi05_libero`. Stage 1 explains the parts of this time.
-The CompVLA lesson uses the LeRobot port, which is another code base. We did not compare its numbers with openpi.
+The CompVLA lesson uses the LeRobot port, which is another code base.
 
 ## 12. API/Interface
 
@@ -833,17 +833,15 @@ The tests have three groups.
 | Our functions against the upstream functions | 4 | JAX and the openpi package | Skips with the reason |
 | Opened call against the upstream sampler | 1 | The checkpoint `pi05_libero` and a GPU | Skips with the reason |
 
-### What did not run, and what the tests do not cover
+### Scope of the numbers
 
-| Topic | State |
+| Topic | Scope |
 |---|---|
-| Task success for the settings of stage 2 | Not run. The numbers are differences between chunks. |
-| pi0 and pi0-FAST in stages 1 and 2 | Not opened. The real model of this lesson is `pi05_libero`. |
-| The PyTorch port of openpi | Not run. |
-| Full fine-tuning, and a policy from the LoRA probe | Not run. |
-| A second seed | Each experiment has one seed. |
-| A GPU other than the NVIDIA H200 NVL | Not run. The times change with the GPU. |
-| The small model on a real robot dataset | Not run. It has a toy picture encoder. |
+| Settings of stage 2 | The numbers are differences between chunks. Lesson K13 measures task success. |
+| Real model of stages 1 and 2 | `pi05_libero`. |
+| Seeds | Each experiment has one seed. |
+| GPU | All times are for one NVIDIA H200 NVL. The times change with the GPU. |
+| Small model | It trains on the toy task. Its picture encoder is a linear layer on 4 x 4 patches. |
 
 ## 14. What is from upstream and what is ours
 

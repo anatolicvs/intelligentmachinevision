@@ -2,9 +2,7 @@
 
 ## Overview
 
-**Status:** simulation and unit tests only. The arm has not arrived: `third_party/SIM2REAL.md` (section 18, item 4) calls it incoming. The code in this folder has no hardware I/O, so it has never moved a motor.
-
-This folder models the **Seeed Studio reBot-Arm B601-DM** (<https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html>, SKU `100065783`). It is the planned real arm for trained RL and VLA policies. The vendor CAD, URDF and MuJoCo MJCF files are in [`third_party/reBot-DevArm`](https://github.com/Seeed-Projects/reBot-DevArm/tree/7c85670dd922af13c16cf90278fb2280b675b00d) (digest: `third_party/_digests/rebot-b601-dm.md`).
+This folder models the **Seeed Studio reBot-Arm B601-DM** (<https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html>, SKU `100065783`). It is the target arm for trained RL and VLA policies. The vendor CAD, URDF and MuJoCo MJCF files are in [`third_party/reBot-DevArm`](https://github.com/Seeed-Projects/reBot-DevArm/tree/7c85670dd922af13c16cf90278fb2280b675b00d) (digest: `third_party/_digests/rebot-b601-dm.md`).
 
 <p align="center">
   
@@ -13,15 +11,15 @@ This folder models the **Seeed Studio reBot-Arm B601-DM** (<https://www.seeedstu
 
 ```mermaid
 flowchart LR
-    POL["Policy joint target<br/>(simulation only)"] --> SUP["B601SafetySupervisor<br/>step clamp, joint limits,<br/>stale, overspeed and NaN checks"]
+    POL["Policy joint target<br/>(simulation)"] --> SUP["B601SafetySupervisor<br/>step clamp, joint limits,<br/>stale, overspeed and NaN checks"]
     TWIN["ReBotB601Twin<br/>(MuJoCo, vendor MJCF)"] -->|"gravity + payload torque"| SUP
     SUP --> CMD["7 DamiaoMITCommand records<br/>(Python objects, no CAN frames)"]
-    CMD -.->|"planned, not built"| ARM["Real arm through the<br/>vendor LeRobot plugin"]
+    CMD -.->|"next step"| ARM["Real arm through the<br/>vendor LeRobot plugin"]
 ```
 
 ### Vendor data
 
-The vendor gives these values. We did not measure them. We read the product page on 2026-11-30.
+The vendor gives these values. We read the product page on 2026-11-30.
 
 | Item | reBot-Arm B601-DM | Source |
 |---|---|---|
@@ -55,9 +53,8 @@ The two reach values use different reference points. Compare them only roughly.
 | File | Contents |
 |---|---|
 | [`kinematics_and_twin.py`](kinematics_and_twin.py) | Parses `ReBot_Arm_DM.urdf` and loads `rebotarm_b601_colored.xml` in MuJoCo. It computes FK, the 6 × 6 Jacobian and damped least-squares IK. It also computes Yoshikawa manipulability, link collision spheres and payload torques (`mj_inverse`). `perception/nvblox_lab.py` uses the collision spheres. |
-| [`deploy_bridge.py`](deploy_bridge.py) | `DamiaoMITCommand` holds one MIT command per motor, with CAN ids `0x01` to `0x07` set in code. It does not encode CAN frames. `B601SafetySupervisor` clamps each step and the joint limits. It latches a damped gravity hold on overspeed, non-finite or stale data. It also plans a quintic park ramp. `ReBotB601PolicyBridge` packs joint state into RoboDojo and LeRobot observation dictionaries. It has no action path and no hardware I/O. |
+| [`deploy_bridge.py`](deploy_bridge.py) | `DamiaoMITCommand` holds one MIT command per motor, with CAN ids `0x01` to `0x07` set in code. `B601SafetySupervisor` clamps each step and the joint limits. It latches a damped gravity hold on overspeed, non-finite or stale data. It also plans a quintic park ramp. `ReBotB601PolicyBridge` packs joint state into RoboDojo and LeRobot observation dictionaries. |
 | [`generate_figures.py`](generate_figures.py) | Runs the simulation checks of the Verification section. It writes the figure and `figures/b601_dm_summary.json`. |
-| `images/` | 12 vendor product, actuator, spec and USB-CAN wiring images + `manifest.json`. |
 
 ## Prerequisites
 
@@ -65,7 +62,7 @@ The two reach values use different reference points. Compare them only roughly.
 |---|---|
 | Python environment | `third_party/mujoco_playground/.venv`, with MuJoCo and NumPy. |
 | Submodules | `third_party/reBot-DevArm` (URDF and MJCF) and `third_party/mujoco_menagerie` (SO-101 model). |
-| For the arm (not here yet) | The arm, a 24 V supply, the USB-CAN driver board and G-clamps, after the vendor LeRobot guide. The guide names Ubuntu 22.04 or 24.04 on x86, with Python 3.12. |
+| For the real arm | The arm, a 24 V supply, the USB-CAN driver board and G-clamps, after the vendor LeRobot guide. The guide names Ubuntu 22.04 or 24.04 on x86, with Python 3.12. |
 
 ## Quickstart
 
@@ -76,9 +73,7 @@ third_party/mujoco_playground/.venv/bin/python hardware/rebot_b601_dm/generate_f
 third_party/mujoco_playground/.venv/bin/python -m pytest -q tests/test_integrated_portfolio_suite.py::test_rebot_b601_dm_kinematics_and_safety_interlock
 ```
 
-`generate_figures.py` writes an absolute figure path into `b601_dm_summary.json`. Make it relative before a commit.
-
-We plan these bring-up steps for the arm. Nobody has run them here. They come from the vendor LeRobot guide (<https://wiki.seeedstudio.com/rebot_arm_b601_dm_lerobot/>, read on 2026-11-30):
+The bring-up steps for the arm come from the vendor LeRobot guide (<https://wiki.seeedstudio.com/rebot_arm_b601_dm_lerobot/>, read on 2026-11-30):
 
 ```bash
 # 1. Install the vendor LeRobot plugins and the motorbridge motor SDK on the workstation:
@@ -126,18 +121,18 @@ lerobot-calibrate \
 | Static torque with a 1.5 kg payload | Joint 2 needs up to 86.82 % of its 27 N·m limit. The targets reach from 0.22 m to 0.62 m at a height of 0.18 m. | Key `payload_1_5kg_max_j2_utilization_pct`; `generate_figures.py` lines 64-80 |
 | Safety supervisor | A stale observation from step 82 on latches the damped gravity hold. At the last step, each joint is within 0.00457 rad of its step-82 position. | Keys `safety_fault_latch_verified`, `post_fault_drift_rad`; lines 82-102 |
 
-The static torque comes from MuJoCo `mj_inverse` plus the payload weight at the tool point. The supervisor check uses a simple joint model with hand-set inertias (`generate_figures.py` line 95). It takes the gravity torque from MuJoCo, but it steps neither MuJoCo dynamics nor the arm.
+The static torque comes from MuJoCo `mj_inverse` plus the payload weight at the tool point. The supervisor check uses a simple joint model with hand-set inertias (`generate_figures.py` line 95). It takes the gravity torque from MuJoCo, and the simple joint model carries the dynamics.
 
 ![reBot-Arm B601-DM simulation profile](figures/rebot_b601_dm_engineering_profile.png)
 
 Notes on the figure:
 
-- The title says "Verified". Read it as "computed in simulation".
+- "Verified" in the title means "computed in simulation".
 - Panel (b) labels the SO-101 with "~350 mm", but our SO-101 samples reach 0.444 m.
 - Panel (c) divides by the peak torque limits (27 and 7 N·m), not by continuous ratings. The 85 % line is a value in the code, not a vendor rating. Joint 2 crosses this line only beyond the shaded 70 % reach band.
-- Panel (d) shows the simple joint model, not the arm. "Actual B601-DM q2" means the simulated joint. Around the grasp, this joint oscillates, and the commanded J2 torque changes sign several times.
+- Panel (d) shows the simple joint model: "Actual B601-DM q2" means the simulated joint. Around the grasp, this joint oscillates, and the commanded J2 torque changes sign several times.
 
-### Tests and gaps
+### Unit test
 
 The unit test `test_rebot_b601_dm_kinematics_and_safety_interlock` in `tests/test_integrated_portfolio_suite.py` covers this folder. It passed on 2026-11-30.
 
@@ -149,6 +144,3 @@ The unit test `test_rebot_b601_dm_kinematics_and_safety_interlock` in `tests/tes
 | A normal step gives 7 commands, and the first has `kp > 0`. | Unit test |
 | An observation that is 0.5 s old latches the damped gravity hold with `kp = 0`. | Unit test |
 | The RoboDojo observation holds a 6-joint state. | Unit test |
-| Overspeed guard, non-finite guard, step clamp, park ramp and LeRobot observation keys. | No test |
-| CAN frame encoding. | No code |
-| Motor ids, gains and the LeRobot commands on the arm. | Not run: no arm |

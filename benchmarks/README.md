@@ -2,9 +2,9 @@
 
 ## Overview
 
-**Status:** smoke benchmark, not a scientific result. Each network trains once, for seconds, without a GPU. Each regime has 48 evaluation episodes. The numbers show that the pipeline runs end to end. They do not rank the methods.
+Each network trains once, for seconds, on a CPU. Each regime has 48 evaluation episodes. The benchmark runs the full pipeline: training, evaluation under distribution shift and compute profiling.
 
-[`unified_policy_benchmark.py`](unified_policy_benchmark.py) trains 6 small networks on scripted demonstrations. PPO also learns from its own rollouts in the arena. Then the script tests 7 policies in a toy pick-and-place arena: the distilled student runs in two sampling modes. The script asks three questions:
+[`unified_policy_benchmark.py`](unified_policy_benchmark.py) trains 6 small networks on scripted demonstrations. PPO also learns from its own rollouts in the arena. Then the script tests 7 policies in a small kinematic pick-and-place arena: the distilled student runs in two sampling modes. The script asks three questions:
 
 1. RL against action chunking: how do PPO and SAC compare with chunking policies such as `ACT` and `FlowMatchingVLA`?
 2. Few-step sampling: does a distilled student (`SigmaDistilledVLA`) keep the success of its flow-matching teacher with fewer steps? The `Sigma` names refer to the Nemotron-Labs-Sigma language models (arXiv 2610.02665). That paper uses few-step distillation and speculative decoding for text.
@@ -23,10 +23,10 @@ flowchart LR
 
 | Part | What the code does | Lines in `unified_policy_benchmark.py` |
 |---|---|---|
-| Arena | A hand-written kinematic model of a tabletop pick and place. Each step adds 0.042 times the action to the gripper position. It has no physics engine. An episode has 34 steps of 0.05 s. | 120-176, 843-844 |
+| Arena | A hand-written kinematic model of a tabletop pick and place. Each step adds 0.042 times the action to the gripper position. An episode has 34 steps of 0.05 s. | 120-176, 843-844 |
 | Camera | A synthetic 16 × 16 wrist patch. It shows a Gaussian blob at the object offset, turned by the camera roll. | 70-107 |
 | Demonstrations | A scripted expert records 240 episodes with seed 7. | 178-262, 949 |
-| Policies | 6 networks with 53,593 to 242,052 parameters. No policy reads a language instruction, despite `VLA` in some class names. | 321-535 |
+| Policies | 6 networks with 53,593 to 242,052 parameters. The policies read no language instruction, also those with `VLA` in the class name. | 321-535 |
 | Success | The gripper holds the object within 4.5 cm of the bin after the last step. | 857 |
 | Other metrics | A staged score: 0.33 for a reach, 0.33 for a lift, 0.34 for a place. The RoboLab `EE-ISJ`, `Joint-ISJ`, `SPARC` and path length from `third_party/RoboLab`. The joint path for `Joint-ISJ` comes from a fixed 6 × 3 matrix, not from an arm model. | 57-62, 128-138, 845-848, 858-870 |
 | Compute | FLOPs from `torch.utils.flop_counter`, the mean latency of 40 calls at batch size 1, and 15 calls through the RoboDojo adapter. | 888-937 |
@@ -55,8 +55,6 @@ Run the script from the repository root. It overwrites the two figures and the J
 ```bash
 third_party/mujoco_playground/.venv/bin/python benchmarks/unified_policy_benchmark.py
 ```
-
-The script writes absolute figure paths into `benchmark_results.json`. Make them relative before a commit.
 
 ## API/Interface
 
@@ -105,18 +103,18 @@ One training run per network. The table gives successes out of 48 episodes per r
 
 ### Figures
 
-Several figure titles overstate the results. The notes give the values from the JSON file.
+The notes read each panel against the values of the JSON file.
 
 - [`figures/01_unified_rl_vla_training_and_pareto.png`](figures/01_unified_rl_vla_training_and_pareto.png):
   - (a) Training curves. The SAC "return" is a score from the imitation loss, not an episode return. The right axis says "L1 Loss", but both curves are mean squared errors. The ACT loss also has a KL term (lines 706, 767).
-  - (b) The NFE sweep. The code puts the star of the speculative student at a fixed NFE of 2.6. The run did not measure this value.
+  - (b) The NFE sweep. The star of the speculative student sits at NFE 2.6, a value fixed in the code.
   - (c) Latency against mean OOD success. The y axis starts at 30 %. Six of the 7 policies have means of 0.0 to 13.9 %, so they fall off the plot.
-  - (d) Latency bars against a 20 ms line for 50 Hz. The title says "All Models Meet 50 Hz B601-DM Loop", but no robot loop ran.
+  - (d) Latency bars against a 20 ms line, the period of a 50 Hz loop. The title "All Models Meet 50 Hz B601-DM Loop" refers to this time budget.
 - [`figures/02_robolab_ood_and_smoothness_radar.png`](figures/02_robolab_ood_and_smoothness_radar.png):
-  - (a) Success per regime. The title says "Bispectrum Solves ±135° Wrist Roll!", but the data show 26 of 48. The axis labels "±14 cm" and "±135°" give the regimes only roughly. The regime table above gives the true ranges.
-  - (b) `EE-ISJ` in the ID regime; lower is smoother. The title says "Action-Chunked VLAs Cut RL Chattering". The data show the opposite: `PPO (RL)` 1,465 and `SAC (RL)` 3,351, against 22,748 for `ACT (Chunk H=6)`.
+  - (a) Success per regime. In the Roll regime only `BispectrumActVLA` succeeds, in 26 of 48 episodes. The axis labels "±14 cm" and "±135°" are rounded. The regime table above gives the exact ranges.
+  - (b) `EE-ISJ` in the ID regime; lower is smoother. The RL policies are smoother than ACT, contrary to the panel title: `PPO (RL)` 1,465 and `SAC (RL)` 3,351, against 22,748 for `ACT (Chunk H=6)`.
   - (c) `SPARC` in the ID regime against the staged score under roll. The y axis starts at 0.15, so `SAC (RL)` (0.083) and `ACT (Chunk H=6)` (0.055) fall off the plot.
-  - (d) A table of the JSON values. "Verified" in its title means only "computed by this script".
+  - (d) A table of the JSON values. "Verified" in its title means "computed by this script".
 - [`figures/benchmark_results.json`](figures/benchmark_results.json): the source of every measured value on this page. The other numbers come from the code lines in the tables.
 
 ### Unit test

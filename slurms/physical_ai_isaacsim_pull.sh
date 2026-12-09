@@ -89,6 +89,21 @@ else
     singularity pull "$OUT" "docker://nvcr.io/nvidia/isaac-sim@$DIGEST"
     echo "$tag pull took $(( $(date +%s) - start )) s"
 fi
+# The image keeps /isaac-sim as root:root with mode 750: Docker runs it as the image user isaac-sim, but Singularity
+# runs it as the caller, who then cannot read /isaac-sim ("Permission denied"). Repair without root or fakeroot:
+# unpack to a sandbox (the files then belong to the caller), open read and execute for all, pack a new SIF.
+if ! singularity exec --cleanenv "$OUT" test -r /isaac-sim/python.sh; then
+    SBX=$SINGULARITY_TMPDIR/isaac-sim_${TAG}_sandbox
+    start=$(date +%s)
+    [[ -d "$SBX" ]] && { chmod -R u+w "$SBX"; rm -rf "$SBX"; }
+    singularity build --sandbox "$SBX" "$OUT"
+    chmod -R u+w,a+rX "$SBX"
+    singularity build "$OUT.readable" "$SBX"
+    mv "$OUT.readable" "$OUT"
+    rm -rf "$SBX"
+    echo "$tag made /isaac-sim readable in $(( $(date +%s) - start )) s"
+fi
+singularity exec --cleanenv "$OUT" test -r /isaac-sim/python.sh || { echo "$tag /isaac-sim still unreadable" >&2; exit 5; }
 ls -l "$OUT"
 sha256sum "$OUT"
 

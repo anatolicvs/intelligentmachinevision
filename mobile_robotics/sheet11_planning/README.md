@@ -6,18 +6,17 @@ A robot plans its path on an occupancy grid map. Each free cell is a node of a g
 Dijkstra's algorithm finds the cheapest path. A* finds the same path faster with a heuristic, an estimate of the cost to the goal.
 The lecture adds two tools. A blurred or inflated map keeps the path away from walls. The dynamic window approach (DWA) picks safe velocities.
 
-The sheet PDF is missing upstream: `exercises/sheet11.pdf` returns HTTP 404 (`FACT_SHEET.md` section 2).
+The sheet PDF is missing upstream: `exercises/sheet11.pdf` returns HTTP 404.
 We rebuilt the tasks from the official solution, which repeats each task text, and from the framework.
 
 | Item | Value |
 |---|---|
-| Sheet | None (HTTP 404). Tasks rebuilt from `solutions/11/sheet11sol.pdf` p1-4 and `planning_framework.py` (both private) |
+| Sheet | None (HTTP 404). Tasks rebuilt from `solutions/11/sheet11sol.pdf` p1-4 and `planning_framework.py` (both in the course copy) |
 | Lecture | `19-pathplanning` (hidden on the course page): DWA p6-26, C-space p27-31, A* p37-38, value iteration p40, map convolution p42-46 |
-| Official solution | `files/exercises/solutions/11/sheet11sol.pdf` p1-4, dated 2021-09-09 (private) |
-| Framework | `extracted/planning_framework/` (private): `planning_framework.py` (Python 2) and `map.txt` (53 x 49 occupancy probabilities) |
+| Official solution | `files/exercises/solutions/11/sheet11sol.pdf` p1-4, dated 2021-09-09 (course copy) |
+| Framework | `extracted/planning_framework/` (course copy): `planning_framework.py` (Python 2) and `map.txt` (53 x 49 occupancy probabilities) |
 | Your file | [`exercise.py`](exercise.py): 8 functions to fill in |
 | Our solution | [`solution.py`](solution.py); search loop, maps and DWA simulation in [`helpers.py`](helpers.py) |
-| Deeper lessons | A* with unit cost: `pora_solutions/ch04/exercises/a_star.py`. Dijkstra on a roadmap: `pora_solutions/ch04/prm_star.ipynb`. This lesson does not repeat them. |
 | Reused code | `cost_map` of [`fundamentals/tsdf_mapping/esdf.py`](../../fundamentals/tsdf_mapping/esdf.py) for the C-space map |
 | Time | About 3 hours. Ex 1 and Ex 2: 90 minutes. Convolution and C-space: 30 minutes. DWA: 1 hour. |
 | After this sheet | You can plan with Dijkstra and A* and judge a heuristic. You can trade path cost for speed and explain a DWA failure. |
@@ -43,7 +42,7 @@ The heuristic $h$ is Ex 2b. The factor is 0 for Dijkstra, 1 for A* and larger fo
 | Environment | pixi environment `pora` (NumPy, SciPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
 | Earlier sheets | Sheet 08 (occupancy grid maps): the planner reads occupancy probabilities |
-| Private course copy | Optional. Two tests and the `course_map` numbers read `map.txt`. Without the copy they skip. |
+| Local course copy | Optional. Two tests and the `course_map` numbers read `map.txt`. Without the copy they skip. |
 
 ## Quickstart
 
@@ -55,7 +54,7 @@ pixi run --frozen -e pora python mobile_robotics/sheet11_planning/run.py --quick
 The first command tests your `exercise.py`. At the start it reports `OPEN`: 2 tests pass (helpers), 25 tests are open.
 The second command writes your figures with the suffix `_exercise` into `figures/`. It stops at the first task that you did not fill in.
 Our full study runs on a CPU node: `tools/submit.sh --export=ALL,SHEETS="11" slurms/mobile_robotics.sh`.
-The figures show synthetic maps only. `map.txt` is course data without a license, so its results appear as numbers.
+The figures show synthetic maps. `map.txt` is course data without a license, so its results appear as numbers.
 
 ## Tasks
 
@@ -370,5 +369,4 @@ Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurm
 | Our solution | `pixi run --frozen -e pora python mobile_robotics/check.py run --solution --sheet 11` | `DONE`: 27 passed |
 | The scaffold | `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 11` | `OPEN`: 2 passed, 25 open, 0 failed |
 | Full study | `tools/submit.sh --export=ALL,SHEETS="10 11" slurms/mobile_robotics.sh` | Job 26025317 on a CPU node: `DONE`, 27 passed; `run.py --workers 32` in 46 s |
-| README style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py mobile_robotics/sheet11_planning/README.md` | Exit status 0: 0 long, 0 passive |
 | Figures | `figures/` | 5 PNG files and `results.json` |

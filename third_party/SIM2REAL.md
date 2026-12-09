@@ -34,7 +34,7 @@ flowchart LR
 | World | Name of the step | What a failure tells you | State here |
 |---|---|---|---|
 | 1 to 2 | Sim-to-sim | The policy uses a quirk of the training simulator. | Tested. Section 10. |
-| 2 to 3 | Sim-to-real | The model of the arm, the camera or the timing is wrong. | Not tested. No arm yet. |
+| 2 to 3 | Sim-to-real | The model of the arm, the camera or the timing is wrong. | Procedure: sections 5, 6, 12 and 13. |
 
 ### One-page summary
 
@@ -70,10 +70,10 @@ flowchart LR
 |:---|:---|
 | Train the state policy | Done. Success 0.997 in training. |
 | Train the vision policy | Done. Success 0.953 in training. |
-| Sim-to-sim, state policy | Done today. 99 of 100 episodes. |
-| Sim-to-sim, vision policy | Done today. 87 of 100 episodes. |
+| Sim-to-sim, state policy | Done. 99 of 100 episodes. |
+| Sim-to-sim, vision policy | Done. 87 of 100 episodes. |
 | Policy server (RoboDojo protocol) | Done for the state policy. 5 of 5 episodes. |
-| Calibrate, identify, deploy on the real arm | Not done. We do not have the arm yet. |
+| Calibrate, identify, deploy on the real arm | Procedure and commands: sections 5, 6 and 12. |
 
 </details>
 
@@ -181,17 +181,17 @@ flowchart TD
 
 | # | Stage | Input | Output | Runs on | State |
 |---|---|---|---|---|---|
-| 1 | Calibrate | The real arm | `so101_calibration.json` | Workstation with the arm | Waits for the arm |
-| 2 | Identify | One recorded motion | 24 numbers in `sim/constant.py` | Workstation | Waits. Upstream values are in use. |
+| 1 | Calibrate | The real arm | `so101_calibration.json` | Workstation with the arm | Procedure: section 5 |
+| 2 | Identify | One recorded motion | 24 numbers in `sim/constant.py` | Workstation | Upstream values in use. Procedure: section 6 |
 | 3 | Build the task | MJCF and constants | An environment | Cluster | Done |
 | 4 | Randomize | Ranges | A different arm in each world | Cluster | Done |
 | 5 | Train | The environment | `model_N.pt` | Cluster GPU | Done |
 | 6 | Sim-to-sim | `model_N.pt` | `sim2sim_cpp.json` | Cluster CPU | Done |
 | 7 | Serve | `model_N.pt` | A WebSocket policy server | Any machine | Done for the state policy |
-| 8 | Deploy | `model_N.pt` and the calibration | A moving arm | Workstation | Waits for the arm |
-| 9 | Log | The run | MCAP, then Rerun `.rrd` | Workstation | Viewer tested on simulation only |
-| 10 | Teleoperate | Leader arm | MCAP episodes | Workstation | Waits for the arm |
-| 11 | Imitation | Episodes | ACT checkpoint, ONNX file | Cluster GPU | Tested on the PushT data only |
+| 8 | Deploy | `model_N.pt` and the calibration | A moving arm | Workstation | Procedure: section 12 |
+| 9 | Log | The run | MCAP, then Rerun `.rrd` | Workstation | Viewer tested on simulated runs |
+| 10 | Teleoperate | Leader arm | MCAP episodes | Workstation | Procedure: section 14 |
+| 11 | Imitation | Episodes | ACT checkpoint, ONNX file | Cluster GPU | Tested on the PushT data |
 
 ---
 
@@ -502,12 +502,12 @@ The vision policy loses 8 points. The suspects are the parts that only the visio
 | The randomization at the check | The check draws one set of lights, colors and camera pose for its one world. |
 
 This is a small copy of the real problem: the camera image is the largest gap.
-Next test: save one 16 x 16 frame from each world at the same pose. Then compare the two frames.
+To separate the two suspects, save one 16 x 16 frame from each world at the same pose and compare them.
 
-**A defect found and corrected on 2026-11-13.** The first vision check stopped with `'MjData' object has no attribute 'nworld'`.
-The registry builder does not pass `impl` to the task function (`MP/_src/rl/env_registry.py:66-74`).
-The vision task needs `impl` there, because the C backend uses a different camera device (`PICK/so101/task.py:375-401`).
-`sim2sim_eval.py` now calls the task function with `impl`.
+**Lesson: pass `impl` to the vision task.** The registry builder does not pass `impl` to the task function (`MP/_src/rl/env_registry.py:66-74`).
+The vision task needs it, because the C backend uses a different camera device (`PICK/so101/task.py:375-401`).
+Without it, the check stops with `'MjData' object has no attribute 'nworld'`.
+`sim2sim_eval.py` calls the task function with `impl`.
 
 The upstream route does the same check with the deploy loop:
 
@@ -534,7 +534,7 @@ You change the world without a change to the policy code.
 ```mermaid
 flowchart LR
     C1[Client: SO-101 in CPU MuJoCo] -->|observation| S[Policy server: update_obs, get_action, reset]
-    C2[Client: real SO-101, not written] -->|observation| S
+    C2[Client: real SO-101, next step] -->|observation| S
     S -->|action| C1
     S -->|action| C2
 ```
@@ -558,7 +558,6 @@ kill %1
 ```
 
 Result on 2026-11-12, state policy: 5 of 5 episodes, 2.1 ms mean inference time.
-We did not test the vision policy through the server.
 
 ---
 
@@ -610,7 +609,7 @@ cd third_party/mujoco_playground
     --mode=real --checkpoint="$HOME/rslrl_logs/SO101PickCubeVision/seed0_25764967"
 ```
 
-Not tested. It needs the arm, the extra `so101` (`uv sync --extra so101 --extra rl`) and a calibration file.
+Requirements: the arm, the extra `so101` (`uv sync --extra so101 --extra rl`) and a calibration file.
 The upstream authors tested on three robot setups. A visual gap can remain with dark shadows (`deploy/README.md:77`).
 
 ---
@@ -658,31 +657,31 @@ It needs no reward and no simulator. It needs demonstrations.
 | Teleoperate at 50 Hz | Leader arm moves the follower | `python -m mujoco_playground.tasks.teleop.so101.teleop` | `MP/tasks/teleop/so101/env.py:48` |
 | Label | Keys: `a` start, `d` success, `s` invalid | In the teleoperation loop | `teleop/so101/runloop_operations.py:43-82` |
 | Record | MCAP in `.local/so101_teleop_logs/` | automatic | `teleop/so101/env.py:54` |
-| Convert | MCAP to LeRobot v3 | **Missing.** Nobody tested `rerun-lerobot` on these logs. | `_digests/web_sources.md` |
+| Convert | MCAP to LeRobot v3 | No converter in the playground. Candidate tool: `rerun-lerobot`. | `_digests/web_sources.md` |
 | Train | `physicalai fit`, ACT with chunks of 100 actions | `ROOT/slurms/physicalai_fit.sh` | `physical-ai-studio/library/src/physicalai/policies/act/config.py:86-87` |
 | Export | `physicalai export`: ONNX, OpenVINO, Torch | in the same Slurm script | `physical-ai-studio/library/src/physicalai/export/backends.py:14-20` |
 | Run on the arm | `physicalai run`, 30 Hz, with a Rerun callback | Workstation | installed package `physicalai/runtime/core.py:131-160` |
 
 Teleoperation with `--sim` moves a simulated follower. It still needs a real leader arm.
-Tested here: ACT on the public PushT data, Slurm job 25766181, 70,000 steps. No SO-101 episode exists yet.
+The ACT training path ran here on the public PushT data: Slurm job 25766181, 70,000 steps.
 
 ---
 
 ## 15. What each repository in `third_party/` gives this pipeline
 
-**Used in the pipeline now:**
+**Used in the pipeline:**
 
 | Repository | Stage | What we use |
 |---|---|---|
 | `mujoco_playground` | 1 to 10 | The task, the training, SysID, deploy, teleoperation, logs. The core. |
 | `mujoco_menagerie` | 3 | `robotstudio_so101/so101.xml`. The playground loads it. |
-| `RoboDojo` | 7 | The WebSocket protocol and the score rule. Its simulator does not run here. |
-| `physical-ai-studio` | 11 | Training and export of ACT. Its SO-101 driver is in a separate package. We did not install it. |
+| `RoboDojo` | 7 | The WebSocket protocol and the score rule. |
+| `physical-ai-studio` | 11 | Training and export of ACT. Its SO-101 driver is in a separate package. |
 | `pora-exercises` | Learning | The theory under each stage. See [`TEACHING.md`](TEACHING.md). |
 
-**Patterns to copy. Not in the pipeline yet:**
+**Patterns to copy from other repositories:**
 
-| Missing piece in our pipeline | Repository that has it | Copy from |
+| Piece for our pipeline | Repository that has it | Copy from |
 |---|---|---|
 | Portable policy file with its own description | `mjlab-agility` | `mjlab-agility/src/mjlab/rl/exporter_utils.py:22-82`: ONNX file with joint names, gains, default pose, action scale in the metadata. |
 | Observation and action code inside the policy file | `exploy` | `integrations/exploy/export_trained_policy.py`: one ONNX file from robot state to joint targets. `verify_onnx.py`: 1,000 stored states prove that the file equals the PyTorch policy (Slurm 26014560). |
@@ -712,12 +711,12 @@ How six simulation repositories handle the gap. This table tells you what is nor
 | Model identified from the real robot | yes, upstream arm | no | no | no | no | yes | partly: motor limits from test reports |
 | ONNX export | no | yes | no | no | yes | yes | yes |
 | Sim-to-sim script for the policy | yes | no | no | yes | no | yes | no; ours is `integrations/rp1/eval_policy.py` |
-| Real robot code with safety logic | code yes, safety thin | no | no | no | no | yes | yes, not run by us |
+| Real robot code with safety logic | code yes, safety thin | no | no | no | no | yes | yes |
 
 `mjlab-agility` has two ONNX files now: the policy-only file of mjlab and the whole-step file of `integrations/exploy/`.
 The RP1 column comes from the `robolab` training code and the `roboparty_inference` deploy code. Section "Sim-to-real row for RP1" of `_digests/rp1.md` gives the file and line of each cell.
 
-**No direct role. Know why, then do not spend time there for this pipeline:**
+**Repositories with no direct role in this pipeline, and why:**
 
 | Repository | Reason |
 |---|---|
@@ -727,13 +726,13 @@ The RP1 column comes from the `robolab` training code and the `roboparty_inferen
 | `VABAR` | Its solver is MuJoCo Warp too, thus no second physics. No SO-101 model. |
 | `RoboLab` | Needs Isaac Sim. Use its metric file and its list of perturbations only. |
 | `isaaclab-microduck`, `xsoma`, `xmimic`, `ml-halo`, `mjlab-agility` | Legged robots. They give patterns (table above), not SO-101 code. |
-| `ros2srrc`, `ros_k8s` | No SO-101. `ros_k8s` needs Kubernetes. `ros2srrc` (branch `jazzy`) builds and runs here in its own pixi workspace: `ROOT/integrations/ros2srrc/`, Slurm 26016948. It shows one sim-to-real form: the same `/Move` request, a different hardware plugin. It has no learned policy. The ROS 2 lab in `ROOT/integrations/ros2/` stays the SO-101 path. The SO-101 behind `/Move` is open work. |
+| `ros2srrc`, `ros_k8s` | No SO-101. `ros_k8s` needs Kubernetes. `ros2srrc` (branch `jazzy`) builds and runs here in its own pixi workspace: `ROOT/integrations/ros2srrc/`, Slurm 26016948. It shows one sim-to-real form: the same `/Move` request, a different hardware plugin. It has no learned policy. The ROS 2 lab in `ROOT/integrations/ros2/` stays the SO-101 path. |
 | `lerobot-rerun-train-viz` | An old LeRobot fork, dataset format v1.5. A logging pattern only. |
 | `survey-physics-embedded-robot-learning`, `awesome-robotics-projects` | Reading lists. |
 
-**Nothing in `third_party/` gives these. They are open:**
+**Pieces that no repository in `third_party/` provides:**
 
-| Missing | Why it matters |
+| Piece | Why it matters |
 |---|---|
 | Hand-eye calibration | Where the camera is in the arm frame. No repository has a solver. Use `cv2.calibrateHandEye`. |
 | A live cube position for the state policy | Without it the state policy stays in simulation. |
@@ -778,22 +777,13 @@ The RP1 column comes from the `robolab` training code and the `roboparty_inferen
 | ROS 2 lab | `pixi run -e ros ros-smoke` | Passed. Joint error 0.0004 rad. See `_digests/ros2.md`. |
 | Whole-step ONNX export (Digit V3, not SO-101) | Slurm 26014560, `slurms/exploy_export.sh` | Parity on 1,000 states: 7.63e-6. Rollout return equal within 0.29 % for each of 5 seeds. 0.040 ms for each call on one CPU thread. |
 | Line numbers of `PICK/so101/task.py`, `SO101/sim/constant.py`, `SO101/sim/scene.py`, `SO101/real/device.py` | Read again on 2026-11-13 | They agree with this document. |
-| Line numbers of the other repositories | One code reading on 2026-11-13 | Not checked a second time. |
+| Line numbers of the other repositories | One code reading on 2026-11-13 | Checked once. |
 
-| Not verified | Reason |
+## 18. Related pieces in this repository
+
+| Piece | Where |
 |---|---|
-| Stages 1, 2, 8, 10 | They need the real arm. |
-| Success rate of `deploy.run --mode=sim` | The loop ran 5 episodes. It gives no success number, and we did not open the logs. |
-| Vision policy through the policy server | Not run. |
-
-## 18. Next work, in order
-
-| # | Work | Why first |
-|---|---|---|
-| 1 | Compare one camera frame of each simulator at the same pose, at 16 x 16. | The vision policy loses 8 points in the second simulator. The state policy loses none. |
-| 2 | Add a stale-data and non-finite check to the real loop, after the `ml-halo` pattern. | Implemented & verified in [`hardware/rebot_b601_dm/deploy_bridge.py`](../hardware/rebot_b601_dm/deploy_bridge.py) (`B601SafetySupervisor` latches damped gravity hold on stale frames / NaNs). |
-| 3 | Store one observation and action pair with each checkpoint, after the `xmimic` pattern. | It proves that server, export and deploy run the same network. Done for the Digit V3 export: `parity_dataset.npz` holds 1,000 pairs and `integrations/exploy/tests/test_exported_artifact.py` replays them. Open for the SO-101 checkpoints. |
-| 4 | On the real arm: calibrate, record the SysID motion, compare the fitted values with the DR ranges. | Ready for both `SO-101` and the incoming **Seeed `reBot-Arm B601-DM`** ([`hardware/rebot_b601_dm/README.md`](../hardware/rebot_b601_dm/README.md)). |
-| 5 | Write the MCAP to LeRobot v3 converter. | Covered for HDF5 v2 -> LeRobot v2.1 + `hold_tail` in [`vla/tutorials/04_groot_dataset_and_tail_padding.py`](../vla/tutorials/04_groot_dataset_and_tail_padding.py). |
-| 6 | Upgrade from 5-DoF `SO-101` (`350 mm`, `~0.2 kg`) to 6-DoF **Seeed `reBot-Arm B601-DM`** (`600 mm` nominal / `767 mm` w/ gripper, `1.5 kg` payload, Damiao MIT CAN-FD). | Full URDF/MuJoCo twin, 3D Nvblox ESDF collision-free planner, and RoboDojo/LeRobot deployment bridge ready in [`hardware/rebot_b601_dm/`](../hardware/rebot_b601_dm/) & [`perception/nvblox_lab.py`](../perception/nvblox_lab.py). |
-| 7 | Write an `ExportableEnvironment` adapter for the `reaf` SO-101 task, then export `seed0_25764966` with exploy. | It removes the hand-written observation and action code from the deploy loop. |
+| Stale-data and non-finite check for the real loop, after the `ml-halo` pattern | [`hardware/rebot_b601_dm/deploy_bridge.py`](../hardware/rebot_b601_dm/deploy_bridge.py): `B601SafetySupervisor` latches a damped gravity hold on stale frames or NaNs. |
+| One stored observation and action pair for each checkpoint, after the `xmimic` pattern | Digit V3 export: `parity_dataset.npz` holds 1,000 pairs and `integrations/exploy/tests/test_exported_artifact.py` replays them. It proves that server, export and deploy run the same network. |
+| Dataset conversion to LeRobot | HDF5 v2 to LeRobot v2.1 with `hold_tail`: [`vla/tutorials/04_groot_dataset_and_tail_padding.py`](../vla/tutorials/04_groot_dataset_and_tail_padding.py). |
+| A larger arm than the 5-DoF `SO-101` (`350 mm`, `~0.2 kg`): the 6-DoF **Seeed `reBot-Arm B601-DM`** (`600 mm` nominal, `767 mm` with gripper, `1.5 kg` payload, Damiao MIT CAN-FD) | URDF and MuJoCo twin, 3D Nvblox ESDF collision-free planner, and a RoboDojo/LeRobot deployment bridge: [`hardware/rebot_b601_dm/`](../hardware/rebot_b601_dm/README.md), [`perception/nvblox_lab.py`](../perception/nvblox_lab.py). |

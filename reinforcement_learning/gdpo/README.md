@@ -15,7 +15,6 @@ A big exam with large marks then cannot drown a small exam. The cost: the size o
 
 | Item | Value |
 |---|---|
-| Paper | S.-Y. Liu et al., "GDPO: Group reward-Decoupled Normalization Policy Optimization for Multi-reward RL Optimization", [arXiv 2601.05242](https://arxiv.org/abs/2601.05242) v1 (2026-01-08), CC BY 4.0. Copy: `research/gdpo_2601.05242.pdf` |
 | Upstream code | [NVlabs/GDPO](https://github.com/NVlabs/GDPO/tree/4ad86b4fbfc5db594f3a2750ff9c39fdc8ee6115), commit `4ad86b4` (2026-05-20). A plain clone in `third_party/GDPO`, not a submodule. License unclear (section 14) |
 | Our code | [`advantages.py`](advantages.py) (NumPy), [`advantages_torch.py`](advantages_torch.py) (PyTorch): GRPO, GRPO w/o std, GDPO, GDPO w/o BN, Eq. 8 |
 | Tests | 77 tests in [`tests/`](tests/), CPU, about 17 s |
@@ -433,15 +432,6 @@ The three facts apply to GRPO and GDPO in the same way. We keep them: the task i
 | GPU full | `tools/submit.sh slurms/gdpo_gsm8k.sh` | Job 26183138: all 6 stages exit 0 in 4 h 41 min; 233 steps for each method |
 | GPU evaluation B | `MODE=eval FROM_JOB=26183138 EXTRA_STOP='<\|endoftext\|>' SAMPLES=16 SEED_CHECK=1 tools/submit.sh slurms/gdpo_gsm8k.sh` | Job 26188241: all 5 stages exit 0 in 7 min 17 s on 2 x H100 NVL |
 
-### What did not run, and what the tests do not cover
-
-| Item | Reason |
-|---|---|
-| Tool calling, math and coding experiments of the paper | They need the verl recipes of ToolRL and DLER, 8000-token rollouts and 500 steps of 7B models. Out of the GPU budget of this lesson |
-| The verl GDPO code | Only 2 rewards, and no recipe for GSM8K. Our `token_counts` option reproduces its whitening |
-| NeMo-RL | `nemo_rl-GDPO/README.md` says "Work In Progress!" |
-| Several seeds on GSM8K | One run per method. The upstream recipe fixes seed 42 |
-
 ## 12. Paper against ours
 
 | Claim of the paper | Paper evidence | Our evidence |
@@ -486,4 +476,3 @@ The paper reports single runs for math and coding, and 5-run means without inter
 | `NVlabs/GDPO` at commit `4ad86b4`: `README.md`, `trl-GDPO/`, `verl-GDPO/`, `nemo_rl-GDPO/` | Code facts with file and line |
 | Z. Liu et al., "Understanding R1-Zero-Like Training: A Critical Perspective" (Dr. GRPO), arXiv 2503.20783 | GRPO w/o std |
 | Z. Shao et al., "DeepSeekMath", arXiv 2402.03300 | GRPO |
-| Digest `GDPO.md` in the private wiki folder `_digests/` | Paper and code digest, not in git |

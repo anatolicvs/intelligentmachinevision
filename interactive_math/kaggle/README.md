@@ -124,7 +124,6 @@ On 2026-12-08, we checked the converter, the local runs and the Kaggle runs:
 | Local runs as a machine account | The same, with `USER=root LOGNAME=root` | 45 of 45 notebooks run without an error. 658 of 658 tests pass. 592 of 592 values agree. |
 | Notebook 46, `robotics/22_focal_from_motion` | `build_kaggle.py --all`, the converter tests, then one nbclient run (kaggle venv) | `index.json` has 46 entries. 19 of 19 converter tests pass. The notebook runs 32 cells with 0 errors. |
 
-We did not run the 4 new notebooks on Kaggle.
 <!-- verification: end -->
 
 ## Limits

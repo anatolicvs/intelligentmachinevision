@@ -9,12 +9,11 @@ This lesson builds the solver: the edge error, the sparse system, the loop, robu
 | Item | Value |
 |---|---|
 | Sheet | None. The course has no exercise sheet for lecture 16. We wrote the 5 tasks from the deck. |
-| Lecture | `16-graph-slam.pdf` in the private copy `third_party/_web/freiburg_ss23/files/slides/`: pose graph p16-21, least squares p22-28, examples p29-35. `15-slam-gridrbpf.pdf` shows the Intel run (p37-38) and the MIT run (p41-43) as grid maps. |
+| Lecture | `16-graph-slam.pdf` in the local course copy `third_party/_web/freiburg_ss23/files/slides/`: pose graph p16-21, least squares p22-28, examples p29-35. `15-slam-gridrbpf.pdf` shows the Intel run (p37-38) and the MIT run (p41-43) as grid maps. |
 | Official solution | None. We compare with PoRA code, with an independent solver (SciPy) and with the Freiburg tutorial (Grisetti et al. 2010). |
 | Your file | [`exercise.py`](exercise.py): 14 functions in 5 tasks |
 | Our solution | [`solution.py`](solution.py) |
 | Helpers (no task) | [`helpers.py`](helpers.py): g2o reader, data sets, simulator, trajectory error, plots |
-| Deeper lesson | None. The earlier version in this repository is `pora_solutions/ch14/pose_graph_slam.ipynb`. The table below lists what this lesson adds. |
 | Time | About 4 hours |
 | After this lesson | You can solve a sparse pose graph, read a g2o data set and protect a map against false loop closures. |
 
@@ -65,7 +64,7 @@ What this lesson adds to the PoRA notebook (cell c8, `pose_graph_optimize`):
 | Background | Lecture 01 (homogeneous transforms) and sheet 07 (Jacobians of the EKF) |
 | PoRA code | Needed: [`helpers.py`](helpers.py) imports `ch14/slam_utils.py` of PoRA. Get it with `git submodule update --init --depth 1 third_party/pora-exercises`. |
 | Public data sets | Optional. `run.py --fetch` downloads them into the data folder below. Tests that need them skip without them. |
-| Private course copy | Optional. One test checks that deck 16 is there. |
+| Local course copy | Optional. One test checks that deck 16 is there. |
 
 The public data sets (2D pose graphs in g2o text format). Folder: `$IMV_DATA/mobile_robotics/datasets/pose_graphs_g2o/`, with the default `IMV_DATA=~/imv_data`. The variable `MR_POSE_GRAPHS` moves it.
 
@@ -290,8 +289,8 @@ The fill $9(n+2p)/(3n)^2$ falls like $1/n$. A sparse solver works on the nonzero
 | `mit` | 808 | 22,158 | 0.38 % | 80,628 | 59,874 |
 | `m3500` | 3500 | 129,654 | 0.12 % | 9,515,212 | 627,585 |
 | `csail` | 1045 | 30,483 | 0.31 % | 1,156,792 | 87,796 |
-| `city10000` | 10000 | 462,366 | 0.051 % | not run | 4,294,281 |
-| `ais2klinik` | 15115 | 437,121 | 0.021 % | not run | 1,455,419 |
+| `city10000` | 10000 | 462,366 | 0.051 % | n/a | 4,294,281 |
+| `ais2klinik` | 15115 | 437,121 | 0.021 % | n/a | 1,455,419 |
 
 The predicted count `hessian_nnz` equals the stored count on all data sets.
 MIT has only 20 loop closures, so the pose order is almost as good as COLAMD there.
@@ -301,8 +300,8 @@ MIT has only 20 loop closures, so the pose order is almost as good as COLAMD the
 | 500 | 0.0072 | 0.106 | 984,436 | 130,878 |
 | 1000 | 0.0173 | 0.683 | 4,141,722 | 322,666 |
 | 2000 | 0.0502 | 4.62 | 14,184,820 | 812,692 |
-| 4000 | 0.178 | not run | 52,959,920 | 2,347,932 |
-| 16000 | 1.48 | not run | not run | 14,217,010 |
+| 4000 | 0.178 | n/a | 52,959,920 | 2,347,932 |
+| 16000 | 1.48 | n/a | n/a | 14,217,010 |
 
 From 500 poses on, the dense time grows like $n^{2.72}$ and the sparse time like $n^{1.57}$.
 At 2000 poses one dense solve takes 92 times longer than one sparse solve.
@@ -323,7 +322,7 @@ Lecture 16 has no sheet and no official solution. The deck gives no numbers for 
 | Residual | PoRA `slam_utils.py:49` `se2_rel_residual` | Used by the notebook | Equal to 3.6e-15 |
 | Blocks of $H$ | Tutorial PDF p5 | Twice the constraints plus the nodes | Equal on all 7 data sets |
 | Minimum on a small graph | SciPy `least_squares`, MINPACK | Its own $\chi^2$ | Relative difference below 1e-8 |
-| 3D graph, poor start | Deck p32: 2200 nodes, 8600 constraints, "LU & variants fail" | A 3D case | Not comparable (3D). Our 2D trouble came from the start: MIT minima, slow LM, failed kernels (Task 3, Task 4). |
+| 3D graph, poor start | Deck p32: 2200 nodes, 8600 constraints, "LU & variants fail" | A 3D case | Ours are 2D. There the poor start decides: MIT minima, slow LM, kernel failures (Task 3, Task 4). |
 | Sign of the error | Deck p21 against deck p26 | Opposite signs | Same step; see the course pitfall in Task 1 |
 
 ## API/Interface
@@ -371,7 +370,6 @@ Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurm
 | The scaffold | `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 16` | `OPEN`: 6 passed, 35 open, 0 failed |
 | Without the data sets | `MR_POSE_GRAPHS` set to an empty folder, then `pytest` | 3 tests skip, the rest pass |
 | Full study | `tools/submit.sh --export=ALL,SHEETS="16" slurms/mobile_robotics.sh` | Job 26025304, 161 s with 32 workers: 5 PNG files and `results.json` |
-| Writing | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py mobile_robotics/lecture16_graph_slam/README.md` | Exit status 0 |
 
 | Source | Use in this lesson |
 |---|---|

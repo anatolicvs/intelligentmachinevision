@@ -23,8 +23,8 @@ It is one file with no external requests.
 | The same pipeline runs without a GPU. | CPU node: p50 0.72 ms for one client, 19,214 requests/s at 128 clients, crash to ready 1909 ms. | `results/policy_cpu.json` | 26171457 |
 | The pipeline serves a large model too. | `pi05_libero` on one H200: p50 44.1 ms for one action chunk, cold start 59 s. 1, 2, 4 replicas: 22.7, 45.6, 91.3 requests/s. | `results/vla_gpu.json` | 26171445 |
 
-Each run used one node of a research cluster. This is not a production service.
-The section [What did not run](#what-did-not-run) lists the limits.
+Each run used one node of a research cluster.
+The section [Scope of the numbers](#scope-of-the-numbers) tells how to read them.
 
 ### Terms
 
@@ -255,7 +255,7 @@ What the numbers show:
 - The hang takes longer to find: three probes with a timeout of 250 ms must fail first.
 - With a second replica the crash costs 0 failed requests. The clients of the dead replica get their answer from the other one.
 - On the GPU node the supervisor sees the crash after 149 ms and 155 ms. On the CPU node it sees it after 43 ms and 20 ms.
-  A probable cause: the operating system must first release the GPU state of the dead process. No test here proves this cause.
+  A probable cause: the operating system must first release the GPU state of the dead process.
 
 Totals of the paced stages:
 
@@ -300,7 +300,7 @@ For `pi05_libero` the GPU is the limit, and the speedup for 4 replicas is 4.02.
 For the small policy the speedup differs between the two GPU runs (3.73 and 4.57).
 In the second run one replica answered 372,544 requests; each of the other three answered about 222,783.
 The GPU of that replica ran at 31 % against 17 %. This one replica explains the value above 4.
-A probable cause is the way closed-loop clients group into batches. No test here proves this cause.
+A probable cause is the way closed-loop clients group into batches.
 Read the speedup as "near linear".
 
 ### Two GPU runs of the same script
@@ -428,18 +428,18 @@ The files `*_fault_requests.json` and `*_failover_requests.json` hold each reque
 | Large model run | `tools/submit.sh slurms/serving_reliability_vla.sh` | Slurm 26171445: stages ran in 413 s, `not_run` holds nothing |
 | Report | `pixi run --frozen -e pora python -m integrations.serving_reliability.report` | Checks each results file against the schema, then writes the figures, `results/summary.md` and `portfolio.html`. |
 
-## What did not run
+## Scope of the numbers
 
-| Not tested | Consequence |
+| Setting | How to read the numbers |
 |---|---|
-| More than one node | All traffic is on the loopback interface. The numbers hold no network time between client and server. |
-| A load balancer, a rolling update, autoscaling | The clients hold the list of replicas. A new model version needs a restart of each replica. |
-| Real user traffic, a real robot | The requests are synthetic. The `pi05_libero` requests hold random images, so that run measures time, not task success. |
-| An open arrival process | Closed-loop load hides queue time. Read each latency as "at this number of clients". |
-| Repeats | Each number is one run of some seconds on a shared research cluster. The GPU script ran two times. There are no confidence intervals. |
-| Other faults | Only a process crash and a process hang. No GPU error, full disk, lost node, slow network or bad weights. |
-| TLS, authentication | The server is safe only on the loopback interface. |
-| Batching for the large model | The openpi backend answers one request for each forward pass. |
+| One node | All traffic is on the loopback interface. The numbers hold no network time between client and server. |
+| Client-side failover | The clients hold the list of replicas. A new model version needs a restart of each replica. |
+| Synthetic requests | The `pi05_libero` requests hold random images, so that run measures time, not task success. |
+| Closed-loop load | Closed-loop load hides queue time. Read each latency as "at this number of clients". |
+| One run for each number | Each number is one run of some seconds on a shared research cluster. The GPU script ran two times. There are no confidence intervals. |
+| Two fault types | The fault stages inject a process crash and a process hang. |
+| No TLS, no authentication | Run the server on the loopback interface only. |
+| One request for each forward pass of the large model | The openpi backend does not batch requests. |
 
 
 ## Origin

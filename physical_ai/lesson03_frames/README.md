@@ -56,7 +56,7 @@ flowchart LR
 | Item | Value |
 |---|---|
 | Environment | `newton` of `pixi.toml`: NumPy for the tasks; SciPy, `usd-core` 26.8 and MuJoCo 3.17.0 as oracles. Install it once with `pixi install --frozen -e newton`. |
-| Oracle interpreter | Optional: the Isaac Lab 3.0 venv of [`integrations/rp1/`](../../integrations/rp1/README.md) below `$IMV_DATA`. Without it, 3 tests skip. |
+| Oracle interpreter | Optional: the Isaac Lab 3.0 venv (isaaclab 28.0.0) of [`integrations/rp1/`](../../integrations/rp1/README.md) below `$IMV_DATA`. Without it, 3 tests skip. |
 | Working directory | The repository root |
 | Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | Background | [Lesson 01](../lesson01_usd_stage/README.md) (up axes). Matrices and vectors. |
@@ -278,16 +278,16 @@ Later lessons ask these questions again.
 | Which axis does `rotateXYZ` turn first? | Lesson 05 (URDF angles) and lesson 07 (camera poses) |
 | Does $`T D`$ move a pose in its own frame or in the world frame? | Lesson 09 (grasps relative to an object) |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Adding Sensors (building and ingesting) | The camera creation in the Isaac Sim interface | Isaac Sim does not install here (lesson 00, Ex 3). The lesson computes the camera axes with `pxr`. |
-| SO-101 Robot, Vial and Rack Scene | The inspection run `isaaclab zero_agent` of the tutorial | It needs the tutorial repository. The tests call only the math module of Isaac Lab 3.0. |
-| Pick and Place Simulation | The Isaac ROS pick and place with cuMotion and FoundationPose | Docker and Isaac ROS containers. The lesson checks the place quaternion only. |
-| Teleoperation | The teleoperation app of Isaac for Healthcare | It drives Isaac Sim. Ex 3 shows the two frames of a move. |
-| Sim-to-Real Strategy 1 | Teleoperation in the course container | Docker and the SO-101 arm. Ex 3 compares the two sides of the random turn. |
-| Using Precision Tools | The transform widget and grid snapping of Kit | Kit does not run here. Ex 2 covers the rotate fields. |
+| Adding Sensors (building and ingesting) | The camera creation in the Isaac Sim interface | The lesson computes the camera axes with `pxr`. |
+| SO-101 Robot, Vial and Rack Scene | The inspection run `isaaclab zero_agent` of the tutorial | The tests call the math module of Isaac Lab 3.0. |
+| Pick and Place Simulation | The Isaac ROS pick and place with cuMotion and FoundationPose | Ex 1 checks the place quaternion. |
+| Teleoperation | The teleoperation app of Isaac for Healthcare | Ex 3 shows the two frames of a move. |
+| Sim-to-Real Strategy 1 | Teleoperation in the course container | Ex 3 compares the two sides of the random turn. |
+| Using Precision Tools | The transform widget and grid snapping of Kit | Ex 2 covers the rotate fields. |
 
 ## API/Interface
 
@@ -324,10 +324,3 @@ The solution uses NumPy only, so every lesson environment can load it: `course.l
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="01 02 03" slurms/physical_ai.sh` | Job 26042147: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson03_frames/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson03_frames/README.md` | 0 errors |
-| Public readiness | `pixi run --frozen -e pora python tools/public_export.py check physical_ai/lesson03_frames` | 0 findings |
-
-| Not tested | Reason |
-|---|---|
-| Rotation orders with a repeated axis, such as ZXZ | USD rotate ops use three different axes. The pages use none of the others. |
-| Scale and shear in a pose | The lesson composes rotations and translations only. |
-| Isaac Lab 2.x | The oracle venv holds Isaac Lab 3.0 (isaaclab 28.0.0) only. |

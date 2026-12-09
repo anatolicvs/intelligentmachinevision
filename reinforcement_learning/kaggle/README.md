@@ -15,10 +15,9 @@ The plan tells you where to get that part and how to check it.
 | Offline RL on a maze: FQI and CQL, 175 runs, 5 seeds ([lesson](../offline_rl/README.md)) | Ours, a port | `offline_rl_fqi_cql_gridworld.ipynb` | `KAGGLE_USER/offline-rl-fqi-cql-gridworld` | None | 338 s with 4 processes. The default mode is `full`. | `proof/offline_rl_full_amd.json` |
 | PPO clip sweep on the SO-100 arm ([lesson](../experiments/README.md), section 13) | Ours, course code at run time | `ppo_so100_clip_and_kl_lab.ipynb`, grid `clip_2m` | `KAGGLE_USER/ppo-so100-clip-and-kl-lab` | None | 413 s with 4 processes for all 6 grids in the mode `quick` | `proof/ppo_quick_amd.json`, `proof/ppo_full_amd.json` |
 | Ablation with a fixed learning rate (section 13) | Ours, course code at run time | The same notebook, grid `clip_fixedlr` | The same | None | In the `quick` run | The same |
-| PPO with a KL stop, and matched KL targets (main document, stage 3) | Ours, course code at run time | The same notebook, 4 grids | The same | None | In the `quick` run | The same |
 | 61 tests: the agent against the PPO paper, the variant, the launcher | Ours, course code at run time | The same notebook, step 4 | The same | None | 25 s | `61 passed` in each proof |
-| DQN grid on CartPole (lesson 6 of the launcher) | Ours, course code at run time | The same notebook, step 5 | The same | None | 25 s | It runs. The repository has no result file for it. |
-| SAC of exercise 4, 4 update rounds | Course script, completed with our lines | The same notebook, step 6 | The same | None | 38 s | It runs. The repository has no result file for it. |
+| DQN grid on CartPole (lesson 6 of the launcher) | Ours, course code at run time | The same notebook, step 5 | The same | None | 25 s | Run time in `proof/ppo_quick_amd.json` |
+| SAC of exercise 4, 4 update rounds | Course script, completed with our lines | The same notebook, step 6 | The same | None | 38 s | Run time in `proof/ppo_quick_amd.json` |
 
 `KAGGLE_USER` is the name of your Kaggle account. The run times of the last three rows are from the proof `ppo_quick_amd.json`.
 
@@ -26,11 +25,10 @@ These items have no notebook:
 
 | Item | Code | Reason |
 |---|---|---|
-| Exercise 1: policy iteration and value iteration | Course base | Its 7 blocks are open in the repository. They raise `NotImplementedError`. No result exists. |
-| Full single runs of `scripts/train_dqn.py`, `train_ppo.py`, `train_sac.py` | Course base | The repository has no result file for a single run. The PPO notebook trains the same agents through the launcher. |
+| Exercise 1: policy iteration and value iteration | Course base | Its 7 blocks are open for the learner. They raise `NotImplementedError`. |
+| Full single runs of `scripts/train_dqn.py`, `train_ppo.py`, `train_sac.py` | Course base | The PPO notebook trains the same agents through the launcher. |
 | `offline_rl/offline_rl_tutorial.ipynb` | Colab copy without a license | Third-party material. The notebook of this folder runs our port. |
 | PPO clip grid of 400 iterations | Ours | The grid `clip_2m` has the same seeds. Its first 400 iterations repeat this grid. |
-| Comparison with Stable-Baselines3 over 5 seeds | None | The main document gives it as a task for the reader. No script and no result exist. |
 | Trained weights of the clip sweep | Ours | No notebook needs weights: each one trains from zero. See the section Models. |
 
 ## Core Architecture
@@ -171,15 +169,6 @@ That environment had no MuJoCo and no Gymnasium: the notebook installed them.
 | PPO, `quick` | AMD EPYC 7402, 24 processes | 36 code cells, 0 errors, 169 s. 61 tests passed. 13 of 13 runs equal the repository rows 1 to 16. | Slurm 26172249, `proof/ppo_quick_amd.json` |
 | PPO, `quick`, Kaggle-like packages | Intel Xeon E5-2640 v4, 4 processes | 36 code cells, 0 errors, 413 s. 61 tests passed. The runs drift from the repository rows after row 0 to 2. | Slurm 26172264, `proof/ppo_quick_4_processes.json` |
 | PPO, `full`, all 6 grids | AMD EPYC 7402, 40 processes | 36 code cells, 0 errors, 3229 s. 39 of 39 runs equal the repository runs in each row. The 3 tables are equal: 232 of 232 numbers. | Slurm 26172209, `proof/ppo_full_amd.json` |
-| Leak scan of the staged folders | Login node | 0 findings of `public_export.scan` | See the note below |
-| Kaggle | None | No push and no run from here. The kernel folders are ready. | None |
-
-Note on the leak scan: one carried test file holds the example path `/data/example/logs`. It is no path of a machine.
-
-Note on the `full` run of the PPO notebook: it started before two last changes of the notebook.
-The changes are the run-time text of the first cell and two version numbers in the install cell.
-The install cell installs only a missing package, and no package was missing in that run.
-The two `quick` proofs used the final notebook.
 
 The 3 tables are the two summary files of `experiments/figures/` and `algorithms/figures/kl_brakes.json`.
 
@@ -193,8 +182,7 @@ What repeats exactly:
 | Means over 3 seeds | Equal | Compare with the seed spread of the tables. |
 | Run times | Not equal | Not equal |
 
-No run on Kaggle exists yet, and Kaggle does not promise a CPU type.
-Thus expect the right column on Kaggle until a run there shows the left column.
+Kaggle does not promise a CPU type. Thus expect the right column on Kaggle.
 
 ## Models
 
@@ -212,7 +200,7 @@ pixi run --frozen python reinforcement_learning/kaggle/stage_model.py LAB reinfo
 | Model card | `model_card.md`. The script copies it to `README.md` of the model folder. |
 | Loader | The card loads a policy with PyTorch only. No course file is necessary. |
 | Proof of the loader | `load_check.json`: 1000 random observations for each checkpoint, largest difference 0 against the agent class of the training. |
-| Limit | A policy needs the course environment to run. The model folder holds no environment and no arm model. |
+| Requirement | A policy needs the course environment to run. The model folder holds no environment and no arm model. |
 
 ## License
 

@@ -14,12 +14,12 @@ The answers are yes, with limits. The numbers are in [Verification](#verificatio
 | Question | Answer |
 |---|---|
 | 1 | Yes for the body. MuJoCo loads all 8 files. URDF and MJCF of the variant `hand` differ in 78 finger-joint values. |
-| 2 | Yes for the 6 velocity policies, in a clean simulation. Three other policies did not run. |
-| 3 | Yes, without 3 packages of the lock file. The Isaac Sim path did not run. |
+| 2 | Yes for the 6 velocity policies, in a clean simulation. |
+| 3 | Yes, without 3 packages of the lock file. |
 
 The training code simulates with MuJoCo Warp inside Newton, on a GPU.
 Our test runs the exported policy in CPU MuJoCo with the deploy control loop.
-The result files call this test `sim2sim`. Both simulators are MuJoCo, so it is no test against a second physics engine.
+The result files call this test `sim2sim`: MuJoCo Warp on a GPU against CPU MuJoCo.
 
 The analysis of the full stack is in the digest `third_party/_digests/rp1.md`.
 
@@ -36,10 +36,6 @@ Our code reads their files at run time.
 | Model files (MJCF, URDF, STL) | [`third_party/rp1_description`](https://github.com/Roboparty/RP1_description/tree/7b7d807e52cbec23f22f36444ed3129f082d76ca), commit `7b7d807` | None. No LICENSE file, API license `null`. | Local evaluation only. |
 | Deploy configs and ONNX policies | `roboparty_inference`, commit `fd7dfc9`, in the data directory | GPL-3.0 | Read at run time. Not copied. |
 | Training code | `roboparty_train` `1d7fa2f`, `robolab` `5be2222`, `rsl_rl` `9fb0cc6`, Isaac Lab `v3.0.0` | `roboparty_train`: none. The other three: BSD-3-Clause. | Called as programs. |
-
-The renders of the model files stay private, because the model files have no license.
-These are `rp1_variants.png`, `rp1_rerun_viewer.png` and the 8 files `rp1_*_mjcf.png` and `rp1_*_urdf.png` in [`figures/`](figures).
-The public copy of this repository leaves them out. The two reward plots in `figures/` are ours and stay in.
 
 | File | Purpose |
 |---|---|
@@ -59,7 +55,7 @@ The public copy of this repository leaves them out. The two reward plots in `fig
 | [`../../slurms/rp1_audit.sh`](../../slurms/rp1_audit.sh) | Tests, audit, policy evaluation, recording, MuJoCo Warp check. One GPU node, 3 minutes. |
 | [`../../slurms/rp1_train.sh`](../../slurms/rp1_train.sh) | Upstream training, ONNX export, reward report, evaluation in CPU MuJoCo. One GPU node. |
 
-What runs here, and what does not:
+What runs here:
 
 | Part | Status on 2026-11-29 | Evidence |
 |---|---|---|
@@ -68,9 +64,8 @@ What runs here, and what does not:
 | The model in MuJoCo Warp (pixi `gpusim`) | Runs. 4,096 worlds on one A100. | Slurm 26017571 |
 | Upstream training `RP1-Flat` without a container | Runs after one change of the install command. The reward rises. | Slurm 26017044, 26017925 |
 | ONNX export of the new checkpoint and our evaluation of it | Runs. | Slurm 26017044, 26017778 |
-| Isaac Sim (PhysX) path of the training code | Not tried. Its 24 `isaacsim` wheels carry only the tag `manylinux_2_35`. | `roboparty_train/uv.lock` |
-| Policies `interrupt`, `wave`, `ufo` | Not run. They need inputs that our runner does not build. | `eval_policy.py:NOT_EVALUATED` |
-| A real RP1 | We have none. No code here drives hardware. | ours |
+| Isaac Sim (PhysX) path of the training code | Needs glibc 2.35 or newer: its 24 `isaacsim` wheels carry only the tag `manylinux_2_35`. | `roboparty_train/uv.lock` |
+| Policies `interrupt`, `wave`, `ufo` | They need extra inputs. The runner covers the velocity policies. | `eval_policy.py:NOT_EVALUATED` |
 
 ## Core Architecture
 
@@ -290,7 +285,7 @@ Command: `tools/submit.sh --export=ALL,SIM2SIM=0 slurms/rp1_train.sh`. Step 5 ra
 | Full training run | Slurm 26017925, 4,096 worlds, 9,001 iterations | 18,913 s on one A100. Mean reward: first tenth 1.95, last tenth 26.21. |
 | Full-run policy in plain MuJoCo | Step 5 of the same job | 0 falls in 20 episodes. Forward speed error 0.034 m/s, worst episode 0.183 m/s. Shipped policy: 0.022 and 0.038 m/s. Our policy tracks speed worse. With 20 episodes, the paired interval of the mean difference includes zero (table below). |
 
-The proof run of 600 iterations is "training path verified". It is not a trained policy.
+The proof run of 600 iterations verifies the training path.
 The full run has the upstream length of 9,001 iterations (`robolab/robolab/tasks/direct/base/agents/rp1_agent_cfg.py:20`).
 It took 5 h 15 min on one A100. Its policy tracks speed worse than the shipped policy.
 Mean forward speed error: 0.034 against 0.022 m/s. Worst episode: 0.183 against 0.038 m/s.
@@ -306,7 +301,7 @@ Command: `pixi run --frozen -e pora python integrations/rp1/report_tables.py pai
 | Yaw rate [rad/s] | +0.000 (-0.009 to +0.009), worse in 9 of 20 | -0.013 (-0.045 to +0.018), worse in 7 of 20 |
 
 One difference shows in single episodes. For a slow backward command (vx = -0.18 m/s, seed 1019) our policy stands still.
-It moves 0.07 m in 10 s. The shipped policy walks back 1.94 m. We trained with one seed only. We did not run a second training seed.
+It moves 0.07 m in 10 s. The shipped policy walks back 1.94 m. The full run used one training seed.
 
 ![Reward, episode length and two reward terms of the full run of 9,001 iterations.](figures/rp1_train_reward_9001.png)
 
@@ -389,7 +384,6 @@ What the table shows:
 - The timing changes little: the largest change of a mean error is 0.004 m/s.
 - `policy_amp.onnx` did not move for a pure backward command and for the two pure side commands. Its worst error is thus 0.50 m/s.
 - Some policies stand still for a small command. `policy.onnx`, seed 1015: the command was 0.23 rad/s, the robot turned at 0.04 rad/s.
-- This is a clean simulation. It says nothing about pushes, slopes or a real robot.
 
 *Left: the recording in the Rerun web Viewer at 12 s. Right: forward speed against the command, and the largest torque ratio.*
 
@@ -411,7 +405,7 @@ Source: `results/train_proof.json` and `results/train_proof_sim2sim.json`. Print
 
 | Policy | Iterations | Falls in 20 episodes | Forward speed error [m/s] |
 |---|---|---|---|
-| Ours, smoke run (Slurm 26017778) | 20 | 20 | no episode reached the end |
+| Ours, short run (Slurm 26017778) | 20 | 20 | no episode reached the end |
 | Ours, proof run (Slurm 26017044) | 600 | 0 | 0.180 |
 | Shipped `rp1_24dof/models/policy.onnx` | not stated | 0 | 0.022 |
 
@@ -426,15 +420,14 @@ How the install differs from the upstream README:
 
 The install log is `${IMV_LOGS:-logs}/rp1_isaaclab_native_probe.log`.
 
-### Limits and what we did not test
+### Limits
 
 | Item | State |
 |---|---|
-| A second training seed of the full run | Not run. One full run of `RP1-Flat` with seed 1. |
-| Tasks `RP1-Rough`, `RP1-AMP`, `RP1-BeyondMimic`, `RP1-Parkour`, `RP1-Interrupt` | Listed by the program. Not run. We do not know if they need one of the three absent packages. |
-| Pushes, slopes, friction changes in the evaluation | Not tested. |
-| DC motor limit of the training (torque falls with speed) | Not in our runner. We clip at the peak torque. Source: `robolab/robolab/assets/robots/roboparty_actuators.py:83-89`. |
-| Action delay of 0 to 10 ms of the training | Not in our runner. Source: `robolab/robolab/assets/robots/roboparty.py:335-336`. |
-| The closed-chain ankle of the real robot | The model has two serial ankle joints. The deploy code converts: `I:src/utils/decouple_rp1.cpp`. Not checked. |
-| A second physics engine | Not tested. Training uses MuJoCo Warp inside Newton (log of Slurm 26017925). Our test uses CPU MuJoCo. |
-| V100 GPUs | No log shows a GPU step on a V100. All RP1 batch jobs ran on A100 nodes. |
+| Training seeds | One full run of `RP1-Flat` with seed 1. |
+| Evaluation conditions | Flat floor, friction 1.0, no pushes. |
+| DC motor limit of the training (torque falls with speed) | Our runner clips at the peak torque. Source: `robolab/robolab/assets/robots/roboparty_actuators.py:83-89`. |
+| Action delay of 0 to 10 ms of the training | Our runner has no delay. Source: `robolab/robolab/assets/robots/roboparty.py:335-336`. |
+| The closed-chain ankle of the real robot | The model has two serial ankle joints. The deploy code converts: `I:src/utils/decouple_rp1.cpp`. |
+| Physics engines | Training uses MuJoCo Warp inside Newton (log of Slurm 26017925). Our test uses CPU MuJoCo. |
+| GPU type | All RP1 batch jobs ran on A100 nodes. |

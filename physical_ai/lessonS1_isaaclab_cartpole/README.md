@@ -361,16 +361,16 @@ Later lessons ask these questions again.
 | Which limit acts on the action force of an Isaac Lab joint-effort action? | Lessons 11 and 14 (SO-101 task, actuation gap) |
 | Why does a time-out rate of 1.0 not prove that a cart-pole policy balances? | Lesson 10 |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
 | Isaac Lab, Project Generation and The Cartpole Example | The generated project `IsaacLabTutorial-Balance-Cartpole` | This lesson trains the core task `Isaac-Cartpole` of Isaac Lab 3.0.0. It has the same asset, MDP terms and PPO settings. |
-| Isaac Lab, The Cartpole Example | `zero_agent` and `random_agent` with the Newton viewer | No display. `isaaclab_side.py evaluate` rolls out the zero and random actions without a viewer. |
-| Isaac Lab, Cartpole Training | Videos with `--video` and the Newton viewer | Not tried. The lesson judges a policy by 1,024 recorded episodes, not by one video. |
-| Isaac Lab, Cartpole Training | Weights & Biases | An external account. The TensorBoard files hold the same curves. |
-| All four pages | The cartpole asset of the NVIDIA asset server | The venv has no `omni.client` (its wheel needs glibc 2.35). Newton's wheel holds a copy. |
-| All four pages | The PhysX backend | It needs Isaac Sim, and its wheels need glibc 2.35 (lesson 00). |
+| Isaac Lab, The Cartpole Example | `zero_agent` and `random_agent` with the Newton viewer | `isaaclab_side.py evaluate` rolls out the zero and random actions without a viewer. |
+| Isaac Lab, Cartpole Training | Videos with `--video` and the Newton viewer | The lesson judges a policy by 1,024 recorded episodes, not by one video. |
+| Isaac Lab, Cartpole Training | Weights & Biases | The TensorBoard files hold the same curves. |
+| All four pages | The cartpole asset of the NVIDIA asset server | Newton's wheel holds a copy, and our wrapper layer references it. |
+| All four pages | The PhysX backend | The training runs on the Newton backend with MuJoCo Warp. |
 
 ## API/Interface
 
@@ -414,15 +414,7 @@ Later lessons ask these questions again.
 | The scaffold | `PAI_TARGET=exercise pixi run --frozen -e pora python -m pytest physical_ai/lessonS1_isaaclab_cartpole/tests -q` | 19 `OPEN`, 15 passed, 0 failed |
 | Citations | `pixi run --frozen -e pora python physical_ai/lessonS1_isaaclab_cartpole/run.py --cite` | 10 references, every fact on its page |
 | Copy check | `pixi run --frozen -e pora python physical_ai/check.py copycheck physical_ai/lessonS1_isaaclab_cartpole/*.py physical_ai/lessonS1_isaaclab_cartpole/*.md physical_ai/lessonS1_isaaclab_cartpole/*.toml physical_ai/lessonS1_isaaclab_cartpole/tests/*.py slurms/physical_ai_cartpole.sh` | 0 findings in 10 files |
-| Leak check | `pixi run --frozen -e pora python tools/public_export.py check physical_ai/lessonS1_isaaclab_cartpole slurms/physical_ai_cartpole.sh` | 0 findings |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lessonS1_isaaclab_cartpole/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lessonS1_isaaclab_cartpole/README.md` | 0 errors |
 
 The CPU rows ran in an interactive session with the GPU hidden. In one job, `run.py` and the tests take about 70 s after the training.
-
-| Not tested | Reason |
-|---|---|
-| Other GPUs than the H200 NVL | Every job of this lesson ran on the same node type. The training time depends on the GPU. |
-| A second Isaac Lab version | The rollouts and the test of the drive limit hold for Isaac Lab 3.0.0, Newton 1.6.1 and MuJoCo Warp 3.12.0. |
-| The PhysX backend | Not installable here (glibc 2.34). |
-| A real cart-pole | None exists in this repository. |

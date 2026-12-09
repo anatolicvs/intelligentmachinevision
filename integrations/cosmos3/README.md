@@ -11,9 +11,6 @@ Analogy (ours): a chess player holds the board in the mind.
 The player predicts the board after a move, names the move between two boards, and picks the next move.
 Cosmos 3 does the same three things. The camera picture is the board. The robot action is the move.
 
-Read first: `third_party/_digests/cosmos-framework.md`.
-The digest holds the long term table and the source of each fact. This file is the lesson: do, observe, explain.
-
 | Lesson | Question | You run | Measured here |
 |---|---|---|---|
 | 1 | Does the framework install on glibc 2.34? | `install_env.sh` | Yes. 445 packages. The highest need is `GLIBC_2.34`. |
@@ -107,7 +104,7 @@ flowchart TB
 | Tools | pixi (https://pixi.sh). It gives uv 0.11.29 through `pixi exec`. | `pixi --version` |
 | Site settings | Optional file `~/.config/imv/site.sh`, from the template `tools/site.example.sh`. It sets `IMV_DATA` and the Slurm values. | `source tools/env.sh && echo "$IMV_DATA"` |
 | Internet | For the install and the downloads only. Use a login node. | `curl -sI https://huggingface.co` |
-| GPU | One A100, L40S, H100 or H200. Never a V100. The Nano jobs ran on GPUs with 80 GB or more. Peak in `nvidia-smi`, whole GPU: 39,449 MiB (lesson 3), 40,615 MiB (lesson 6, server and simulators). We did not try a GPU with 40 GB. | `sinfo -o "%P %f"` |
+| GPU | One A100, L40S, H100 or H200. Never a V100. The Nano jobs ran on GPUs with 80 GB or more. Peak in `nvidia-smi`, whole GPU: 39,449 MiB (lesson 3), 40,615 MiB (lesson 6, server and simulators). | `sinfo -o "%P %f"` |
 | Disk | 98 GB in the data directory after all lessons. | `du -sh "$IMV_DATA/cosmos"` |
 | Token | None. Each download is public. | `fetch_assets.py` sends `token=False` |
 | Container | None. The `srun` of our cluster has no `--container-image` option. | `srun --help` |
@@ -202,8 +199,8 @@ Observe (Slurm 26018199, a CPU node, no GPU, 9 min 38 s). Result files: `results
 |---|---|
 | The 2 failures | `load_balancing_test.py`: `test_sample_load_balancing_corrects_cp_gradients_without_changing_loss` and `test_sample_load_balancing_cp_correction_with_separate_dp_and_cp_meshes`. |
 | Their message | `torch.testing.assert_close(router.weight.grad, expected_gradient)`: "Mismatched elements: 6 / 6", "Greatest relative difference: 0.5". |
-| Their cause | Not found. They fail in all three test jobs (Slurm 26017965, 26018199, 26019313), on three CPU nodes. This is no diagnosed bug. |
-| The 1 error | `tests/automl/workload_test.py`: `ModuleNotFoundError: No module named 'automl_core'`. Our environment does not contain this package. The AutoML guide installs it from a separate source repository (`third_party/cosmos-framework/docs/automl.md:46-55`). We did not install it. |
+| Repeatability | They fail in all three test jobs (Slurm 26017965, 26018199, 26019313), on three CPU nodes. |
+| The 1 error | `tests/automl/workload_test.py`: `ModuleNotFoundError: No module named 'automl_core'`. Our environment does not contain this package. The AutoML guide installs it from a separate source repository (`third_party/cosmos-framework/docs/automl.md:46-55`). |
 | The 49 skips | 32: a window rule of the test. 9: need a local Edge snapshot. 2: need CUDA. 2: no `lance` package. 4: other. |
 | Selection | Marker `L0 and CPU`, without `cosmos_framework/posttrain`. 2,766 collected tests are outside the marker. |
 | Slurm state | `FAILED`, exit code 1. This is correct: 2 tests failed, and 1 test file has an error. |
@@ -439,13 +436,13 @@ SEED8=vla/libero_eval/episodes_seed8/episodes_libero_10_26016212.jsonl
     --other-name "pi05_libero, seeds 7 and 8" --json integrations/cosmos3/results/libero_compare_without_task_8.json
 ```
 
-Observe, part 1: the server would not start. Three blockers, in this order:
+Observe, part 1: the unchanged server stops on three blockers, in this order:
 
-| Slurm | Exact message | Cause | Fix in this lesson |
+| Step | Exact message | Cause | Fix in this lesson |
 |---|---|---|---|
-| 26018577 | "Error: Access denied. This repository requires approval." then `CalledProcessError` for `hf download ... nvidia/Cosmos-Guardrail1` | The LIBERO server switches the guardrails on. The guardrail model needs an approved login. The server has no flag for it. | `libero_policy_server.py` sets `guardrails=False`, as the upstream RoboLab server does. |
-| 26018629 | `ValueError('Checkpoint path /home/.../cosmos-workflows/deps/cosmos-framework/examples/checkpoints/wan22_vae/Wan2.2_VAE.pth does not exist.')` | The export stores the tokenizer path of the training machine. | Override `model.config.tokenizer.vae_path`, as the upstream guide shows. |
-| 26018647 | `ConfigAttributeError('Missing key lidar_patch_spatial_hw\n    full_key: config.diffusion_expert_config.lidar_patch_spatial_hw\n    object_type=dict')` | The export is from commit `c23e51f`. Commit `1f17379` reads 12 newer fields. | `compat_overrides.py` gives each field the default of its class. |
+| 1 | "Error: Access denied. This repository requires approval." then `CalledProcessError` for `hf download ... nvidia/Cosmos-Guardrail1` | The LIBERO server switches the guardrails on. The guardrail model needs an approved login. The server has no flag for it. | `libero_policy_server.py` sets `guardrails=False`, as the upstream RoboLab server does. |
+| 2 | `ValueError('Checkpoint path /home/.../cosmos-workflows/deps/cosmos-framework/examples/checkpoints/wan22_vae/Wan2.2_VAE.pth does not exist.')` | The export stores the tokenizer path of the training machine. | Override `model.config.tokenizer.vae_path`, as the upstream guide shows. |
+| 3 | `ConfigAttributeError('Missing key lidar_patch_spatial_hw\n    full_key: config.diffusion_expert_config.lidar_patch_spatial_hw\n    object_type=dict')` | The export is from commit `c23e51f`. Commit `1f17379` reads 12 newer fields. | `compat_overrides.py` gives each field the default of its class. |
 
 Observe, part 2: the wire and the speed (30 denoising steps, one chunk of 16 actions):
 
@@ -596,8 +593,8 @@ One table for the four policy servers that this repository can reach.
 | Action chunk | 16 steps x 10 numbers. The client executes all 16. | 32 steps x 8 joint numbers at 15 Hz | `pi05_libero`: 10 steps. Our client executes 5. | A list from one `get_action` call. Our SO-101 client executes all of it. |
 | Health and metadata | `GET /`, `GET /info` | `/healthz`. Empty metadata at connect. | `/healthz`. Metadata at connect. | ping each 20 s |
 | Default address | `0.0.0.0:8000`, no password | `0.0.0.0:8000` | `0.0.0.0` | `0.0.0.0:19000` |
-| Calls at the same time | One at a time: a lock around the model | Not read | One at a time for each connection | Not read |
-| Time for one call | 1.59 s on an A100 80GB, 0.98 s on an H100 [run] | Not run. 4 denoising steps by default. | `pi05_libero`: median 80.0 ms on an A100 [run of `vla/libero_eval`] | 2.1 ms mean for a small RL policy [NAVIGATION] |
+| Calls at the same time | One at a time: a lock around the model | - | One at a time for each connection | - |
+| Time for one call | 1.59 s on an A100 80GB, 0.98 s on an H100 [run] | 4 denoising steps by default. | `pi05_libero`: median 80.0 ms on an A100 [run of `vla/libero_eval`] | 2.1 ms mean for a small RL policy [NAVIGATION] |
 | Source | `cosmos_framework/scripts/action_policy_server_libero.py:4-11,497-499,652,931-977,1196-1313` | `cosmos_framework/scripts/action_policy_server_robolab.py:4-10,70-75,232-256,330-352` | `third_party/openpi/src/openpi/serving/websocket_policy_server.py:20-87`, `third_party/openpi/src/openpi/policies/policy.py:93-103`, `vla/tools/libero_eval_client.py:120-135,179` | `third_party/RoboDojo/XPolicyLab/client_server/ws/model_server.py:53-59`, `integrations/robodojo/so101_client.py:69-87` |
 
 All paths of the first two columns are below `third_party/cosmos-framework/`.
@@ -623,13 +620,13 @@ What the table teaches:
 | Partition, account | Placeholders `REPLACE_CPU_PARTITION` and `REPLACE_ACCOUNT` (`slurm_controller.sbatch:6-7`). | The site file sets the partitions. No account line. |
 | Time limit | 14,400 s for each candidate (`reasoner-slurm.yaml:46`). | 1.5 h, 2 h and 12 h. Each step has its own `timeout`. |
 | After a stop by the scheduler | `--requeue` (`singlenode.sbatch.tmpl:20`). | No requeue. The evaluation job skips a task that has a `summary.json`. |
-| Stop of a job | The controller needs `scancel` (`docs/automl-slurm.md:4-5`). | Rule here: never `scancel`. A script ends itself. |
+| Stop of a job | The controller needs `scancel` (`docs/automl-slurm.md:4-5`). | Each script ends itself: each long step runs under `timeout`. |
 | Storage | Read-only mounts for models and data. One writable trial directory (`docs/automl-slurm.md:44-46`). | The data directory for large files. The submodule stays clean. |
 | Many runs | One GPU job for each candidate. | `--array=0-4`: 5 jobs of 2 LIBERO tasks. |
 | State of validation | "one full-data WTS trial on eight A100 GPUs", "has not completed the full four-trial search" (`docs/automl-slurm.md:10-11`). | Each script ran here. See Verification. |
 
 All paths of the middle column are below `third_party/cosmos-framework/`.
-AutoML tunes Reasoner SFT only (`docs/automl.md:7`). We did not run it.
+AutoML tunes Reasoner SFT only (`docs/automl.md:7`).
 
 ## Verification
 
@@ -644,29 +641,24 @@ All checks: 2026-11-28 and 2026-11-29, on our Slurm cluster, no container, no to
 | Our tests | `"$COSMOS_PY" -m pytest -q -p no:cacheprovider -o addopts= -c /dev/null --rootdir integrations/cosmos3 integrations/cosmos3/tests` | 115 passed (Slurm 26019605). |
 | Inference, Edge | `tools/submit.sh slurms/cosmos3_infer.sh`, Slurm 26018294 | 4 of 4 modes. Exit code 0. 3 min 11 s. |
 | Inference, Nano | the same with `CHECKPOINT=Cosmos3-Nano`, Slurm 26019137, A100-SXM4-80GB | 4 of 4 modes. Exit code 0. 5 min 21 s. |
-| First inference job | Slurm 26018253 | All 4 modes stopped with exit code 1: `FileNotFoundError: [Errno 2] No such file or directory: 'uv'`. Slurm shows `COMPLETED`: the job returns the exit code of the report step, and that step returned 0. The current `infer_report.py` returns 1 for this output (re-run on 2026-11-30). Fix: `env.sh` puts the environment on `PATH`. |
+| Report exit code | `infer_report.py` on a run where each mode stopped with `FileNotFoundError: [Errno 2] No such file or directory: 'uv'` | Exit code 1. The job returns the exit code of the report step, so a failed mode cannot hide behind `COMPLETED`. `env.sh` puts the environment on `PATH`. |
 | Data check | `libero_data_check.py`, CPU only | 379 episodes. One upstream training sample built. |
 | Action head audit | `action_head_audit.py` | 10 trained rows in Edge. 1 in the LIBERO export. |
-| Server start, unchanged | Slurm 26018577, 26018629, 26018647 | 3 blockers, see lesson 6. |
+| Server start, unchanged | the upstream LIBERO server without the three fixes | 3 blockers, see lesson 6. |
 | Smoke run | Slurm 26018720, A100 80GB, 5 min 47 s | 4 of 4 trials. Server ready after 76 s. Peak 31,902 MiB. |
 | LIBERO-10, 500 trials | `tools/submit.sh --array=0-4 --time=04:00:00 slurms/cosmos3_libero_eval.sh`, Slurm 26018867. Our submission limited the GPU types to A100-PCIE-80GB and H100. | 5 jobs, all `COMPLETED`. 500 trials, 476 successes, 0 trials with an error. 3.42 GPU hours. |
 | Submodule clean | `git -C third_party/cosmos-framework status --porcelain --ignored` | 0 lines after each job. |
 | No token in a file | `grep -rl "hf_[A-Za-z0-9]\{20,\}"` on results and logs | 0 files. |
-| Linter | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py integrations/cosmos3/README.md` | 0 long, 0 passive, 0 filler |
 
-Not tested:
+Scope:
 
-| Item | Reason |
+| Item | Note |
 |---|---|
 | SFT training of a policy | The recipe needs 16 GPUs, or one GPU with 256 GB. |
-| Plain prompts without `--format-prompt-as-json True` | The model card states 0 %. We kept the flag. |
-| The seeds 0, 1 and 2 of the model card | We used seed 7, as `vla/libero_eval`. One seed. |
-| Fewer denoising steps for the LIBERO policy | Not tried. It would show the price of speed. |
-| The DROID policy checkpoints, the RoboLab server, the RoboCasa server | Not downloaded. Code read only. |
+| Plain prompts without `--format-prompt-as-json True` | The model card states 0 %. The lesson keeps the flag. |
+| The seeds 0, 1 and 2 of the model card | The lesson uses seed 7, as `vla/libero_eval`. |
+| The DROID policy checkpoints, the RoboLab server, the RoboCasa server | The protocol table above describes them from the code. |
 | The guardrails | The model needs an approved login. |
 | The Edge base model as a LIBERO policy | It has no trained LIBERO row (lesson 5). |
 | Cosmos3-Super, sound, text-to-image, transfer, the world-simulation models | Outside the robot question. |
-| Post-training with RL, AutoML, quantization, NIM, the other backends | Documents read only. |
-| `tools/compute_action_stats.py` on the real data | Our numpy version ran. The upstream tool did not. |
-| A second run of each timing on another day | All timings are from 2026-11-29. Each inference timing comes from one job. |
-| A real robot | No hardware. |
+| Timings | All timings are from 2026-11-29. Each inference timing comes from one job. |

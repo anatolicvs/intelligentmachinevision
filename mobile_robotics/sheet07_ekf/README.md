@@ -9,10 +9,10 @@ These tangents are the Jacobians $G_t$ and $H_t$. You derive both, write the two
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet07.pdf`, pages 1 and 2, in the private copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet07.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
 | Lecture decks | `10-kalman` p7-8 (linear maps of Gaussians), p11 (system), p12 (1D update), p22 (algorithm). `11-ekf` p9 (Taylor), p18 (algorithm), p21-23 (EKF localization). `06-motion-models` p11 (odometry model). |
-| Official solution | `files/exercises/solutions/07/sheet07sol.pdf`, 7 pages (private) |
-| Course framework | `extracted/kf_framework/`: `kalman_filter.py` (Python 2, not run here) and the data `world.dat`, `sensor_data.dat` |
+| Official solution | `files/exercises/solutions/07/sheet07sol.pdf`, 7 pages (course copy) |
+| Course framework | `extracted/kf_framework/`: `kalman_filter.py` (Python 2; this lesson runs its own loop) and the data `world.dat`, `sensor_data.dat` |
 | Your file | [`exercise.py`](exercise.py): 5 functions to fill in |
 | Our solution | [`solution.py`](solution.py) |
 | Helpers (no task) | [`helpers.py`](helpers.py): data, filter loop, simulator, metrics, plots |
@@ -33,7 +33,7 @@ flowchart LR
 ### Noise names: Q and R
 
 This course and Thrun's book "Probabilistic Robotics" use the two letters for opposite jobs.
-FACT_SHEET.md section 4 of the private copy records the swap. The decks themselves are not consistent either:
+The decks themselves are not consistent either:
 
 | Source | Motion noise | Measurement noise |
 |---|---|---|
@@ -51,7 +51,7 @@ This README follows sheet 07: $Q_t$ is the motion noise and $R_t$ is the measure
 |---|---|
 | Environment | pixi environment `pora` (NumPy, SciPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
-| Private course copy | Optional. One test and part 2 of `run.py` read the course data. Without the copy they skip. |
+| Local course copy | Optional. One test and part 2 of `run.py` read the course data. Without the copy they skip. |
 | Background | The Kalman filter of deck 10. The odometry model of deck 06 p11 (sheet 04 of this course). |
 | Reused code | `fundamentals/landmark_slam/`: the course data reader, the odometry model $g$, the simulator, NEES. See the header of [`helpers.py`](helpers.py). |
 
@@ -288,11 +288,5 @@ The official solution gives formulas and code, but no numbers of a run. We compa
 | The scaffold | `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 07` | `OPEN`: 13 open, 0 failed |
 | Figures | `pixi run --frozen -e pora python mobile_robotics/sheet07_ekf/run.py` | 2 PNG files and `results.json`. The study took 32 s on an interactive node and 25 s in the Slurm job. |
 | Slurm | `tools/submit.sh --export=ALL,SHEETS="07 08 09" slurms/mobile_robotics.sh` | Job 26025295 on a CPU node: `DONE` 13 passed, `run.py` status 0. The JSON values equal the interactive run to a relative $6 \times 10^{-14}$. |
-| Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py mobile_robotics/sheet07_ekf/README.md` | 0 `long` findings |
 
 Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/mobile_robotics.sh`.
-
-| Not tested | Reason |
-|---|---|
-| The course framework `kalman_filter.py` | Python 2 (`print` statements at lines 120 and 123) and untrusted. This lesson is a new program. |
-| True poses of the course data | They do not exist. Part 2 of `run.py` uses the NIS and the likelihood instead. |

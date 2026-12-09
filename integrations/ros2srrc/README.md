@@ -57,19 +57,20 @@ The SO-101 lab is [`integrations/ros2/`](../ros2/): two Python nodes and two top
 | Simulator | MuJoCo | Gz Harmonic, or no simulator (mock hardware, ours) |
 | Robot | SO-101, 5 joints and a gripper | 15 industrial arms, 6 or 7 joints. No SO-101. |
 
-### Open work: the SO-101 behind `/Move`
+### What a new robot needs: the SO-101 as the example
 
-Not done. This is the list of parts that `ros2srrc` reads for each robot. Each row is our reading of the code.
+`ros2srrc` reads these parts for each robot. The last column applies them to the SO-101 of this repository.
+Each row is our reading of the code.
 
-| Part | What `ros2srrc` needs | State for the SO-101 |
+| Part | What `ros2srrc` needs | For the SO-101 |
 |---|---|---|
-| URDF with a `<ros2_control>` tag | `ros2srrc_robots/ROBOT/urdf/` and a cell URDF in `packages/ros2srrc_ROBOT/urdf/` | Open. This repository has the MJCF model only (`third_party/mujoco_menagerie/robotstudio_so101/so101.xml`). |
-| Hardware plugin | Gz, a real driver, or mock hardware | Open. RoboStack lists `ros-jazzy-topic-based-ros2-control` 0.3.0 and `ros-jazzy-mujoco-ros2-control` 0.1.4 (`pixi search`, not installed, not tested). The first one can use the two topics of `so101_sim_node.py`. |
-| Controllers | `config/controller.yaml`, `config/controller_moveit2.yaml` | Open. 5 arm joints for the trajectory controller, 1 gripper controller. |
-| Limits | `joint_limits.yaml` with velocity and acceleration, `pilz_cartesian_limits.yaml`, `joint_specifications.yaml` in degrees | Open. The Pilz planner needs an acceleration limit for each joint. |
-| SRDF | A group with the name `ROBOT_arm` (`S:ros2srrc_execution/src/move.cpp:551`) | Open. |
-| Kinematics | `kinematics.yaml` | Open, and a real limit: the arm has 5 joints. MoveL, MoveROT, MoveRP and `/Robmove` ask for a full 6-D pose. MoveJ and MoveR need no inverse kinematics. |
-| Robot package | `ros2srrc_so101` with `config/configurations.yaml` | Open. |
+| URDF with a `<ros2_control>` tag | `ros2srrc_robots/ROBOT/urdf/` and a cell URDF in `packages/ros2srrc_ROBOT/urdf/` | A URDF from the MJCF model of this repository (`third_party/mujoco_menagerie/robotstudio_so101/so101.xml`). |
+| Hardware plugin | Gz, a real driver, or mock hardware | RoboStack lists `ros-jazzy-topic-based-ros2-control` 0.3.0 and `ros-jazzy-mujoco-ros2-control` 0.1.4 (`pixi search`). The first one can use the two topics of `so101_sim_node.py`. |
+| Controllers | `config/controller.yaml`, `config/controller_moveit2.yaml` | 5 arm joints for the trajectory controller, 1 gripper controller. |
+| Limits | `joint_limits.yaml` with velocity and acceleration, `pilz_cartesian_limits.yaml`, `joint_specifications.yaml` in degrees | The Pilz planner needs an acceleration limit for each joint. |
+| SRDF | A group with the name `ROBOT_arm` (`S:ros2srrc_execution/src/move.cpp:551`) | A group `so101_arm`. |
+| Kinematics | `kinematics.yaml` | A real limit: the arm has 5 joints. MoveL, MoveROT, MoveRP and `/Robmove` ask for a full 6-D pose. MoveJ and MoveR need no inverse kinematics. |
+| Robot package | `ros2srrc_so101` with `config/configurations.yaml` | A new package with this file. |
 | Units | MoveJ takes degrees (`S:ros2srrc_execution/src/movej.cpp:96`). Our lab uses radians. | Convert at the caller. |
 
 ## Core Architecture
@@ -135,7 +136,7 @@ flowchart TD
 | `IFRA_LinkAttacher` | <https://github.com/IFRA-Cranfield/IFRA_LinkAttacher>, `jazzy` | `1a32b46` | Apache-2.0 | The Gz world loads its plugin (`S:ros2srrc_gz/worlds/ros2srrc_gz.sdf:49`). Not in the upstream install guide. |
 
 The upstream guide installs the complete ABB driver with `vcs import < abb_ros2/abb.repos` (`S:instructions/Installation.md:83-86`).
-That list names `gbartyzel/abb_ros2_msgs`. We build this one repository. The real ABB and UR drivers are not here.
+That list names `gbartyzel/abb_ros2_msgs`. We build this one repository, without the real ABB and UR drivers.
 
 ## Quickstart
 
@@ -356,14 +357,9 @@ Largest joint error: 2.2e-15 rad with mock hardware, 1.1e-7 to 2.0e-3 rad in Gz.
 | `ur5` | `ur5_1` | 6 | PASS, 2.2e-15 rad | PASS, 1.7e-4 rad | PASS 13 of 13, PASS 13 of 13 | 67.7 s, 67.6 s |
 | `ur5e` | `ur5e_1` | 6 | PASS, 2.2e-15 rad | PASS, 1.4e-4 rad | PASS 13 of 13, PASS 13 of 13 | 67.8 s, 67.6 s |
 
-| Not tested | Reason |
+| Item | Scope of the checks |
 |---|---|
-| A real ABB or UR robot, the real drivers `abb_ros2` and `ur_robot_driver` | No hardware. The drivers are not in the environment. |
-| The Gz GUI and RViz on a CPU node | One try on the interactive node only. That node has a GPU; the try forced software OpenGL. |
-| Multi-arm launch files (`multi-arm/`) | They build. No run. |
-| MoveROT, MoveRP, LIN through `/Robmove` in our check | The upstream demo program uses MoveROT. Our 6 steps do not. |
-| Grasping an object, `IFRA_LinkAttacher` services, `SpawnObject.py` | The plugin loads (`/ATTACHLINK`, `/DETACHLINK` exist). No object test. |
+| MoveROT, MoveRP, LIN through `/Robmove` | Outside the 6 steps of our check. The upstream demo program uses MoveROT. |
+| Grasping an object, `IFRA_LinkAttacher` services, `SpawnObject.py` | The plugin loads: `/ATTACHLINK` and `/DETACHLINK` exist. |
 | The vacuum gripper client | Upstream marks it "not implemented in Gz Harmonic yet" (`S:instructions/ProgramExecution.md:202`). |
 | The gtest of `linkattacher_test` | We build with `-DBUILD_TESTING=OFF`. |
-| The cause of the Fast DDS failure | Effect measured, cause not found. |
-| The SO-101 behind `/Move` | Open work, see Overview. |

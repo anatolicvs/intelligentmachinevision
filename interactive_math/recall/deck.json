@@ -2383,6 +2383,1238 @@
    "notebook": "interactive_math/learning/05_attention.py",
    "title": "Scaled dot-product attention",
    "tags": "interactive_math::learning::05_attention"
+  },
+  {
+   "id": "e6de3aa98d0d",
+   "front": "What can happen with two linear equations in two unknowns?",
+   "back": "One solution (the lines cross), none (parallel lines) or infinitely many (the same line). det ≠ 0 gives exactly one solution.",
+   "notebook": "interactive_math/linear_algebra/01_linear_systems.py",
+   "title": "Linear systems and triangular solves",
+   "tags": "interactive_math::linear_algebra::01_linear_systems"
+  },
+  {
+   "id": "236b5619877d",
+   "front": "Why do two nearly parallel walls give a poor position fix?",
+   "back": "det N = sin(θ₂ − θ₁) is small. One meter of error in d₁ moves the fix by 1/|sin(θ₂ − θ₁)| meters.",
+   "notebook": "interactive_math/linear_algebra/01_linear_systems.py",
+   "title": "Linear systems and triangular solves",
+   "tags": "interactive_math::linear_algebra::01_linear_systems"
+  },
+  {
+   "id": "3e92f66d5fd4",
+   "front": "How does forward substitution solve L x = b?",
+   "back": "From the top row down: x_i = (b_i − Σ_{j<i} L_ij x_j) / L_ii. Back substitution runs the same loop from the bottom.",
+   "notebook": "interactive_math/linear_algebra/01_linear_systems.py",
+   "title": "Linear systems and triangular solves",
+   "tags": "interactive_math::linear_algebra::01_linear_systems"
+  },
+  {
+   "id": "302d80fd4d84",
+   "front": "What is the determinant of a triangular matrix, and when does a triangular solve fail?",
+   "back": "The product of the diagonal entries. A zero on the diagonal makes det = 0, and the solve divides by zero.",
+   "notebook": "interactive_math/linear_algebra/01_linear_systems.py",
+   "title": "Linear systems and triangular solves",
+   "tags": "interactive_math::linear_algebra::01_linear_systems"
+  },
+  {
+   "id": "6ee63f244e8d",
+   "front": "Does det L = 1 mean that L x = b is a safe problem?",
+   "back": "No. L of x_k = a x_{k−1} + u_k has det 1, but κ(L) ≥ |a|^(n−1). For |a| > 1 an input error grows as a^(k−1).",
+   "notebook": "interactive_math/linear_algebra/01_linear_systems.py",
+   "title": "Linear systems and triangular solves",
+   "tags": "interactive_math::linear_algebra::01_linear_systems"
+  },
+  {
+   "id": "4b5d01b1ceaa",
+   "front": "What does a triangular solve cost, against Gaussian elimination?",
+   "back": "n² flops against about 2n³/3. For n = 1000 that is 10⁶ against 6.7 × 10⁸.",
+   "notebook": "interactive_math/linear_algebra/01_linear_systems.py",
+   "title": "Linear systems and triangular solves",
+   "tags": "interactive_math::linear_algebra::01_linear_systems"
+  },
+  {
+   "id": "929695a1fc4d",
+   "front": "What is the second way to multiply two matrices, and why does LU need it?",
+   "back": "A B = Σ_k (column k of A)(row k of B): a sum of column-times-row pieces. LU peels one such piece off the matrix at each step: M = Σ C_k R_k = L U.",
+   "notebook": "interactive_math/linear_algebra/02_lu_factorization.py",
+   "title": "LU factorization: peeling, pivoting and the cost of a solve",
+   "tags": "interactive_math::linear_algebra::02_lu_factorization"
+  },
+  {
+   "id": "cdce3a80a105",
+   "front": "What does one peeling step of LU do?",
+   "back": "It takes the pivot row as R, the pivot column divided by the pivot as C, and subtracts C R. This zeros the first row and the first column of the rest.",
+   "notebook": "interactive_math/linear_algebra/02_lu_factorization.py",
+   "title": "LU factorization: peeling, pivoting and the cost of a solve",
+   "tags": "interactive_math::linear_algebra::02_lu_factorization"
+  },
+  {
+   "id": "e13213026fee",
+   "front": "Why does LU swap rows?",
+   "back": "A zero pivot stops the peeling, and a tiny pivot gives huge multipliers that wipe out digits. Partial pivoting moves the largest entry of the column into the pivot place, so |L_ij| ≤ 1.",
+   "notebook": "interactive_math/linear_algebra/02_lu_factorization.py",
+   "title": "LU factorization: peeling, pivoting and the cost of a solve",
+   "tags": "interactive_math::linear_algebra::02_lu_factorization"
+  },
+  {
+   "id": "5d1ef2d5deb9",
+   "front": "How do you solve A x = b once you have P A = L U?",
+   "back": "Forward substitution of L y = P b, then back substitution of U x = y. Each costs n² flops.",
+   "notebook": "interactive_math/linear_algebra/02_lu_factorization.py",
+   "title": "LU factorization: peeling, pivoting and the cost of a solve",
+   "tags": "interactive_math::linear_algebra::02_lu_factorization"
+  },
+  {
+   "id": "bd37cb78a92f",
+   "front": "How does LU give the determinant?",
+   "back": "det A = (−1)^(number of row swaps) times the product of the diagonal of U.",
+   "notebook": "interactive_math/linear_algebra/02_lu_factorization.py",
+   "title": "LU factorization: peeling, pivoting and the cost of a solve",
+   "tags": "interactive_math::linear_algebra::02_lu_factorization"
+  },
+  {
+   "id": "43e379004e10",
+   "front": "Why factor once and solve many times?",
+   "back": "The factorization costs about 2n³/3 flops, each pair of triangular solves 2n². A new load needs only the solves; a new matrix needs a new factorization.",
+   "notebook": "interactive_math/linear_algebra/02_lu_factorization.py",
+   "title": "LU factorization: peeling, pivoting and the cost of a solve",
+   "tags": "interactive_math::linear_algebra::02_lu_factorization"
+  },
+  {
+   "id": "8a753ea36a59",
+   "front": "What is the ROB 101 test for linear independence of the columns of A?",
+   "back": "The columns are independent exactly when AᵀA is invertible: LU of AᵀA has no zero on the diagonal of U.",
+   "notebook": "interactive_math/linear_algebra/03_rank_null_space.py",
+   "title": "Linear independence, rank and null space",
+   "tags": "interactive_math::linear_algebra::03_rank_null_space"
+  },
+  {
+   "id": "c764509cce18",
+   "front": "Why does the AᵀA test fail first in floating point?",
+   "back": "AᵀA squares the singular values. A column that is 10⁻¹⁰ away from dependent gives 10⁻²⁰ in AᵀA, below rounding. The SVD of A itself still sees 10⁻¹⁰.",
+   "notebook": "interactive_math/linear_algebra/03_rank_null_space.py",
+   "title": "Linear independence, rank and null space",
+   "tags": "interactive_math::linear_algebra::03_rank_null_space"
+  },
+  {
+   "id": "101dbdac8725",
+   "front": "What is the rank, and what is the nullity?",
+   "back": "Rank: the number of independent columns, the dimension of the column space. Nullity: the dimension of the null space. Rank + nullity = number of columns.",
+   "notebook": "interactive_math/linear_algebra/03_rank_null_space.py",
+   "title": "Linear independence, rank and null space",
+   "tags": "interactive_math::linear_algebra::03_rank_null_space"
+  },
+  {
+   "id": "8ea58403ebed",
+   "front": "When does the Jacobian of a planar three-link arm lose rank?",
+   "back": "When all three links lie on one line (each of q₂, q₃ is 0 or 180°). Then every column is perpendicular to that line, and the rank drops from 2 to 1.",
+   "notebook": "interactive_math/linear_algebra/03_rank_null_space.py",
+   "title": "Linear independence, rank and null space",
+   "tags": "interactive_math::linear_algebra::03_rank_null_space"
+  },
+  {
+   "id": "f758acf9895e",
+   "front": "What does a null-space vector of the arm Jacobian do?",
+   "back": "Joint speeds along it leave the hand still, to first order: J n = 0. The arm changes its shape but not its hand position.",
+   "notebook": "interactive_math/linear_algebra/03_rank_null_space.py",
+   "title": "Linear independence, rank and null space",
+   "tags": "interactive_math::linear_algebra::03_rank_null_space"
+  },
+  {
+   "id": "0ad71a1b745e",
+   "front": "When does J dq = v have a solution?",
+   "back": "When v lies in the column space of J: rank [J v] = rank J. At a stretched arm no joint speed moves the hand along the arm.",
+   "notebook": "interactive_math/linear_algebra/03_rank_null_space.py",
+   "title": "Linear independence, rank and null space",
+   "tags": "interactive_math::linear_algebra::03_rank_null_space"
+  },
+  {
+   "id": "1d499d4c3a7a",
+   "front": "What does one Gram-Schmidt step do?",
+   "back": "It removes from a₂ its part along q₁: v = a₂ − (q₁·a₂) q₁, then q₂ = v/|v|. The length r₂₂ = |v| = |a₂| sin θ.",
+   "notebook": "interactive_math/linear_algebra/04_gram_schmidt_qr.py",
+   "title": "Gram-Schmidt and QR: orthonormal vectors in floating point",
+   "tags": "interactive_math::linear_algebra::04_gram_schmidt_qr"
+  },
+  {
+   "id": "a187e6fd9346",
+   "front": "Why does a small r₂₂ make the new direction q₂ unreliable?",
+   "back": "Noise of size σ in a₂ turns q₂ by about σ/r₂₂ radians. When a₂ almost lines up with a₁, r₂₂ is small and q₂ wobbles.",
+   "notebook": "interactive_math/linear_algebra/04_gram_schmidt_qr.py",
+   "title": "Gram-Schmidt and QR: orthonormal vectors in floating point",
+   "tags": "interactive_math::linear_algebra::04_gram_schmidt_qr"
+  },
+  {
+   "id": "08a58c6adae8",
+   "front": "Why does the update R ← R(I + [ω]× Δt) need a fix?",
+   "back": "I + [ω]× Δt is not a rotation: it stretches the plane normal to ω by √(1 + (|ω|Δt)²) at each step. Without a fix, R scales every vector it rotates.",
+   "notebook": "interactive_math/linear_algebra/04_gram_schmidt_qr.py",
+   "title": "Gram-Schmidt and QR: orthonormal vectors in floating point",
+   "tags": "interactive_math::linear_algebra::04_gram_schmidt_qr"
+  },
+  {
+   "id": "d33fc302fab8",
+   "front": "Gram-Schmidt or the nearest rotation: which fix keeps the attitude better?",
+   "back": "The nearest rotation U Vᵀ from the SVD. Gram-Schmidt keeps column 1 exact and pushes the correction into the others, which tilts R by about θ² per step unless ω lies along a body axis.",
+   "notebook": "interactive_math/linear_algebra/04_gram_schmidt_qr.py",
+   "title": "Gram-Schmidt and QR: orthonormal vectors in floating point",
+   "tags": "interactive_math::linear_algebra::04_gram_schmidt_qr"
+  },
+  {
+   "id": "fb0affe4a6ae",
+   "front": "What does Gram-Schmidt do with a dependent vector?",
+   "back": "Its remainder v is zero, or below a tolerance. Skip it: the kept q still span the same space, and their count is the rank.",
+   "notebook": "interactive_math/linear_algebra/04_gram_schmidt_qr.py",
+   "title": "Gram-Schmidt and QR: orthonormal vectors in floating point",
+   "tags": "interactive_math::linear_algebra::04_gram_schmidt_qr"
+  },
+  {
+   "id": "d68dad84d90e",
+   "front": "Why can a robot not identify every mass parameter of its arm?",
+   "back": "Some regressor columns are equal or nearly dependent. Only their combination moves the torque, so only the combination is identifiable. A poor test motion makes more columns nearly dependent.",
+   "notebook": "interactive_math/linear_algebra/04_gram_schmidt_qr.py",
+   "title": "Gram-Schmidt and QR: orthonormal vectors in floating point",
+   "tags": "interactive_math::linear_algebra::04_gram_schmidt_qr"
+  },
+  {
+   "id": "f3b148d6e7bf",
+   "front": "What is the minimum-norm solution of a wide system A x = b?",
+   "back": "x* = Aᵀ(AAᵀ)⁻¹b. It lies in the row space of A, so it is orthogonal to every null-space vector.",
+   "notebook": "interactive_math/linear_algebra/05_minimum_norm_mpc.py",
+   "title": "Minimum-norm solutions: from motor currents to a balancing robot",
+   "tags": "interactive_math::linear_algebra::05_minimum_norm_mpc"
+  },
+  {
+   "id": "9764345bdb59",
+   "front": "How does ROB 101 compute it without forming AAᵀ?",
+   "back": "QR of Aᵀ: Aᵀ = QR, so A = RᵀQᵀ. Solve Rᵀ y = b by forward substitution, then x* = Q y.",
+   "notebook": "interactive_math/linear_algebra/05_minimum_norm_mpc.py",
+   "title": "Minimum-norm solutions: from motor currents to a balancing robot",
+   "tags": "interactive_math::linear_algebra::05_minimum_norm_mpc"
+  },
+  {
+   "id": "f527515091ff",
+   "front": "Why is every other solution longer?",
+   "back": "Any solution is x* + n with A n = 0. Since x* ⟂ n, |x|² = |x*|² + |n|² (Pythagoras).",
+   "notebook": "interactive_math/linear_algebra/05_minimum_norm_mpc.py",
+   "title": "Minimum-norm solutions: from motor currents to a balancing robot",
+   "tags": "interactive_math::linear_algebra::05_minimum_norm_mpc"
+  },
+  {
+   "id": "3bc7c429dddb",
+   "front": "How much energy does it take to move a cart a distance d from rest to rest in time T?",
+   "back": "At least 12 d²/T³ (the integral of the squared acceleration). Twice the time costs one eighth of the energy.",
+   "notebook": "interactive_math/linear_algebra/05_minimum_norm_mpc.py",
+   "title": "Minimum-norm solutions: from motor currents to a balancing robot",
+   "tags": "interactive_math::linear_algebra::05_minimum_norm_mpc"
+  },
+  {
+   "id": "2099eae9a5c2",
+   "front": "How many steps does a linear system with n states need to reach any target?",
+   "back": "At least n: the matrix M = [Aⁿ⁻¹B … B] needs n independent columns.",
+   "notebook": "interactive_math/linear_algebra/05_minimum_norm_mpc.py",
+   "title": "Minimum-norm solutions: from motor currents to a balancing robot",
+   "tags": "interactive_math::linear_algebra::05_minimum_norm_mpc"
+  },
+  {
+   "id": "1a1aef74f5c4",
+   "front": "How does the ROB 101 Segway project turn a minimum-norm solve into feedback?",
+   "back": "At every step it plans the minimum-norm inputs that bring the state to zero in N steps, applies the first, and plans again. The first input is −K s with a fixed K.",
+   "notebook": "interactive_math/linear_algebra/05_minimum_norm_mpc.py",
+   "title": "Minimum-norm solutions: from motor currents to a balancing robot",
+   "tags": "interactive_math::linear_algebra::05_minimum_norm_mpc"
+  },
+  {
+   "id": "341c8bd33e2e",
+   "front": "What does linear regression with basis functions solve?",
+   "back": "Least squares Φ w ≈ y, where column j of Φ is basis function j at the data points. The model is linear in w, not in x.",
+   "notebook": "interactive_math/linear_algebra/06_regression_basis_functions.py",
+   "title": "Regression with basis functions: a terrain profile from sparse LiDAR",
+   "tags": "interactive_math::linear_algebra::06_regression_basis_functions"
+  },
+  {
+   "id": "0a88e21fba7b",
+   "front": "Why can the training error never rise when you add a basis function?",
+   "back": "The old model is still available (set the new weight to 0), so the least-squares minimum can only fall or stay.",
+   "notebook": "interactive_math/linear_algebra/06_regression_basis_functions.py",
+   "title": "Regression with basis functions: a terrain profile from sparse LiDAR",
+   "tags": "interactive_math::linear_algebra::06_regression_basis_functions"
+  },
+  {
+   "id": "54c2fe395266",
+   "front": "How do you choose the degree or the number of basis functions?",
+   "back": "By the error on readings that the fit did not see (held-out data). It falls, reaches a minimum, then rises as the fit follows noise.",
+   "notebook": "interactive_math/linear_algebra/06_regression_basis_functions.py",
+   "title": "Regression with basis functions: a terrain profile from sparse LiDAR",
+   "tags": "interactive_math::linear_algebra::06_regression_basis_functions"
+  },
+  {
+   "id": "8217e3966c1c",
+   "front": "What goes wrong when Gaussian basis functions are too wide?",
+   "back": "Neighboring columns of Φ become nearly dependent. κ(Φ) explodes, LU of ΦᵀΦ shows tiny pivots, and the weights become huge and cancel.",
+   "notebook": "interactive_math/linear_algebra/06_regression_basis_functions.py",
+   "title": "Regression with basis functions: a terrain profile from sparse LiDAR",
+   "tags": "interactive_math::linear_algebra::06_regression_basis_functions"
+  },
+  {
+   "id": "845ee2c506e9",
+   "front": "What does ridge regression add, and how do you solve it stably?",
+   "back": "A penalty λ|w|². Solve the stacked least-squares problem [Φ; √λ I] w ≈ [y; 0] by QR.",
+   "notebook": "interactive_math/linear_algebra/06_regression_basis_functions.py",
+   "title": "Regression with basis functions: a terrain profile from sparse LiDAR",
+   "tags": "interactive_math::linear_algebra::06_regression_basis_functions"
+  },
+  {
+   "id": "f75383db7c1e",
+   "front": "What does bisection need, and what does it guarantee?",
+   "back": "A bracket [a, b] with a sign change of a continuous f. Each step halves the bracket, so after k steps the root is within (b − a)/2^(k+1).",
+   "notebook": "interactive_math/linear_algebra/07_root_finding.py",
+   "title": "Root finding: bisection, Newton, and closing a linkage",
+   "tags": "interactive_math::linear_algebra::07_root_finding"
+  },
+  {
+   "id": "ae8c0a325af3",
+   "front": "How fast does Newton converge near a simple root?",
+   "back": "Quadratically: e_{k+1} ≈ |f''/(2f')| e_k². The number of correct digits roughly doubles per step.",
+   "notebook": "interactive_math/linear_algebra/07_root_finding.py",
+   "title": "Root finding: bisection, Newton, and closing a linkage",
+   "tags": "interactive_math::linear_algebra::07_root_finding"
+  },
+  {
+   "id": "fae9f95140b3",
+   "front": "When does Newton fail on a scalar equation?",
+   "back": "Near a flat spot, f' ≈ 0: the tangent step is huge and can leave the region. It can also converge to a different root than the one you want.",
+   "notebook": "interactive_math/linear_algebra/07_root_finding.py",
+   "title": "Root finding: bisection, Newton, and closing a linkage",
+   "tags": "interactive_math::linear_algebra::07_root_finding"
+  },
+  {
+   "id": "3de825858d9b",
+   "front": "What is the loop-closure equation of a four-bar linkage?",
+   "back": "b e^{iθ₂} + c e^{iθ₃} − d e^{iθ₄} − a = 0: walking around the loop returns to the start. Two real equations for θ₃ and θ₄.",
+   "notebook": "interactive_math/linear_algebra/07_root_finding.py",
+   "title": "Root finding: bisection, Newton, and closing a linkage",
+   "tags": "interactive_math::linear_algebra::07_root_finding"
+  },
+  {
+   "id": "fbcc79d145d2",
+   "front": "When is the four-bar Jacobian singular?",
+   "back": "det J = c d sin(θ₃ − θ₄) = 0: coupler and rocker lie on one line. That is the toggle position, where the two assemblies meet.",
+   "notebook": "interactive_math/linear_algebra/07_root_finding.py",
+   "title": "Root finding: bisection, Newton, and closing a linkage",
+   "tags": "interactive_math::linear_algebra::07_root_finding"
+  },
+  {
+   "id": "4a3fa0b9944b",
+   "front": "Which assembly does Newton-Raphson find?",
+   "back": "The one whose basin holds the initial guess. A robot that tracks a linkage starts each solve from the previous solution.",
+   "notebook": "interactive_math/linear_algebra/07_root_finding.py",
+   "title": "Root finding: bisection, Newton, and closing a linkage",
+   "tags": "interactive_math::linear_algebra::07_root_finding"
+  },
+  {
+   "id": "367e5a0b459a",
+   "front": "How does the Hessian classify a critical point (∇f = 0)?",
+   "back": "All eigenvalues positive: a minimum. All negative: a maximum. Mixed signs: a saddle.",
+   "notebook": "interactive_math/linear_algebra/08_hessian_optimization.py",
+   "title": "The Hessian and the margin: what optimization finds",
+   "tags": "interactive_math::linear_algebra::08_hessian_optimization"
+  },
+  {
+   "id": "8406194cd962",
+   "front": "What does Newton's method for optimization solve, and what is its trap?",
+   "back": "It solves ∇f = 0 with steps −H⁻¹∇f. It finds any critical point, so it can converge to a saddle or a maximum.",
+   "notebook": "interactive_math/linear_algebra/08_hessian_optimization.py",
+   "title": "The Hessian and the margin: what optimization finds",
+   "tags": "interactive_math::linear_algebra::08_hessian_optimization"
+  },
+  {
+   "id": "d7d9b91ef5b6",
+   "front": "Where does a potential-field planner get stuck?",
+   "back": "At critical points other than the goal. Behind an obstacle, attraction and repulsion cancel on a saddle.",
+   "notebook": "interactive_math/linear_algebra/08_hessian_optimization.py",
+   "title": "The Hessian and the margin: what optimization finds",
+   "tags": "interactive_math::linear_algebra::08_hessian_optimization"
+  },
+  {
+   "id": "a479b0727e3a",
+   "front": "What is the signed distance of a point x to the line n·x + b = 0 with |n| = 1?",
+   "back": "n·x + b. Its sign tells the side, its size the distance.",
+   "notebook": "interactive_math/linear_algebra/08_hessian_optimization.py",
+   "title": "The Hessian and the margin: what optimization finds",
+   "tags": "interactive_math::linear_algebra::08_hessian_optimization"
+  },
+  {
+   "id": "31e63c3ff7ac",
+   "front": "What is the max-margin classifier?",
+   "back": "The separating line that keeps the largest smallest distance to the data. Only the closest points, the support vectors, decide it.",
+   "notebook": "interactive_math/linear_algebra/08_hessian_optimization.py",
+   "title": "The Hessian and the margin: what optimization finds",
+   "tags": "interactive_math::linear_algebra::08_hessian_optimization"
+  },
+  {
+   "id": "99aac5e2a50c",
+   "front": "What does the projection theorem say about the best approximation of f in a subspace M?",
+   "back": "It exists and is unique when M has finite dimension. It is the one element f_hat of M whose error f - f_hat is orthogonal to every element of M.",
+   "notebook": "interactive_math/math_for_robotics/01_projection_theorem.py",
+   "title": "The projection theorem: best approximation in any inner product space",
+   "tags": "interactive_math::math_for_robotics::01_projection_theorem"
+  },
+  {
+   "id": "9eb45e28fb82",
+   "front": "How do the normal equations follow from the projection theorem?",
+   "back": "Write f_hat = sum alpha_j y_j. Orthogonality to each basis vector y_i gives sum_j alpha_j <y_j, y_i> = <f, y_i>, that is G alpha = beta with the Gram matrix G.",
+   "notebook": "interactive_math/math_for_robotics/01_projection_theorem.py",
+   "title": "The projection theorem: best approximation in any inner product space",
+   "tags": "interactive_math::math_for_robotics::01_projection_theorem"
+  },
+  {
+   "id": "8957cc7ae8b0",
+   "front": "Why can no rival m in M beat the projection f_hat?",
+   "back": "f - m = (f - f_hat) + (f_hat - m), and the two parts are orthogonal. So ||f - m||^2 = ||f - f_hat||^2 + ||f_hat - m||^2.",
+   "notebook": "interactive_math/math_for_robotics/01_projection_theorem.py",
+   "title": "The projection theorem: best approximation in any inner product space",
+   "tags": "interactive_math::math_for_robotics::01_projection_theorem"
+  },
+  {
+   "id": "9e5649fe9e3b",
+   "front": "What changes when you change the inner product, for example with a weight w(theta)?",
+   "back": "The meaning of 'closest'. The same normal equations give a different f_hat, with smaller errors where w is large.",
+   "notebook": "interactive_math/math_for_robotics/01_projection_theorem.py",
+   "title": "The projection theorem: best approximation in any inner product space",
+   "tags": "interactive_math::math_for_robotics::01_projection_theorem"
+  },
+  {
+   "id": "1318f2ea7d72",
+   "front": "Why do the monomials 1, theta, ..., theta^n make a bad basis at a high degree?",
+   "back": "Their Gram matrix is close to a Hilbert matrix. On [0, pi/2] its condition number grows 20 to 45 times per degree, so the solve loses the digits of the fit.",
+   "notebook": "interactive_math/math_for_robotics/01_projection_theorem.py",
+   "title": "The projection theorem: best approximation in any inner product space",
+   "tags": "interactive_math::math_for_robotics::01_projection_theorem"
+  },
+  {
+   "id": "3b44a06bacb6",
+   "front": "Why does the error of the best polynomial of degree d change sign at least d + 1 times?",
+   "back": "With k <= d sign changes, a polynomial of degree k has the same signs. Its inner product with the error is then positive, but it must be zero.",
+   "notebook": "interactive_math/math_for_robotics/01_projection_theorem.py",
+   "title": "The projection theorem: best approximation in any inner product space",
+   "tags": "interactive_math::math_for_robotics::01_projection_theorem"
+  },
+  {
+   "id": "9f09a3f1e17e",
+   "front": "What does recursive least squares compute at each step?",
+   "back": "Exactly the batch least-squares answer for all data so far, but with a fixed cost per step: one gain K, one correction of the estimate, one update of P.",
+   "notebook": "interactive_math/math_for_robotics/02_recursive_least_squares.py",
+   "title": "Recursive least squares and the forgetting factor",
+   "tags": "interactive_math::math_for_robotics::02_recursive_least_squares"
+  },
+  {
+   "id": "579adca22b56",
+   "front": "Write the RLS update for a scalar measurement y = c^T x + e with forgetting factor lambda.",
+   "back": "K = P c / (lambda + c^T P c); x <- x + K (y - c^T x); P <- (P - K c^T P) / lambda.",
+   "notebook": "interactive_math/math_for_robotics/02_recursive_least_squares.py",
+   "title": "Recursive least squares and the forgetting factor",
+   "tags": "interactive_math::math_for_robotics::02_recursive_least_squares"
+  },
+  {
+   "id": "5316b89f637d",
+   "front": "What is the innovation in RLS?",
+   "back": "y_k - c_k^T x_(k-1): the part of the new reading that the old estimate did not predict.",
+   "notebook": "interactive_math/math_for_robotics/02_recursive_least_squares.py",
+   "title": "Recursive least squares and the forgetting factor",
+   "tags": "interactive_math::math_for_robotics::02_recursive_least_squares"
+  },
+  {
+   "id": "1ccdc124a91e",
+   "front": "Which identity turns the information form Q_(k+1) = Q_k + c c^T into the update of P = Q^-1?",
+   "back": "The matrix inversion lemma: (A + B C D)^-1 = A^-1 - A^-1 B (C^-1 + D A^-1 B)^-1 D A^-1.",
+   "notebook": "interactive_math/math_for_robotics/02_recursive_least_squares.py",
+   "title": "Recursive least squares and the forgetting factor",
+   "tags": "interactive_math::math_for_robotics::02_recursive_least_squares"
+  },
+  {
+   "id": "91ee3fade55b",
+   "front": "What does a forgetting factor lambda < 1 trade?",
+   "back": "Speed against noise. The memory is about 1/(1 - lambda) steps. After a change, old data keeps the weight lambda^j after j steps. The noise std scales like sqrt((1 - lambda)/(1 + lambda)).",
+   "notebook": "interactive_math/math_for_robotics/02_recursive_least_squares.py",
+   "title": "Recursive least squares and the forgetting factor",
+   "tags": "interactive_math::math_for_robotics::02_recursive_least_squares"
+  },
+  {
+   "id": "afa10929330c",
+   "front": "Why can a constant velocity not separate mass from friction in F = m a + b v?",
+   "back": "With a = 0 every regressor c = (0, v) points the same way. The sum of c c^T has rank 1, so the normal equations have no unique answer.",
+   "notebook": "interactive_math/math_for_robotics/02_recursive_least_squares.py",
+   "title": "Recursive least squares and the forgetting factor",
+   "tags": "interactive_math::math_for_robotics::02_recursive_least_squares"
+  },
+  {
+   "id": "2ebcccf30236",
+   "front": "When is a linear estimate x_hat = K y of x in y = C x + eps unbiased for every x?",
+   "back": "Exactly when K C = I. Then x_hat - x = K eps, and E[eps] = 0 gives E[x_hat - x] = 0.",
+   "notebook": "interactive_math/math_for_robotics/03_blue_weighted_least_squares.py",
+   "title": "Weighted least squares and BLUE: trust each sensor by its noise",
+   "tags": "interactive_math::math_for_robotics::03_blue_weighted_least_squares"
+  },
+  {
+   "id": "919a264bb670",
+   "front": "Write the BLUE and its error covariance.",
+   "back": "K = (C^T Q^-1 C)^-1 C^T Q^-1 with Q = E[eps eps^T]. The error covariance is (C^T Q^-1 C)^-1.",
+   "notebook": "interactive_math/math_for_robotics/03_blue_weighted_least_squares.py",
+   "title": "Weighted least squares and BLUE: trust each sensor by its noise",
+   "tags": "interactive_math::math_for_robotics::03_blue_weighted_least_squares"
+  },
+  {
+   "id": "2baa62e7ba97",
+   "front": "How are weighted least squares and BLUE related?",
+   "back": "They are the same estimate when the weight matrix is the information matrix W = Q^-1. A weight W means a silent noise model Q = W^-1.",
+   "notebook": "interactive_math/math_for_robotics/03_blue_weighted_least_squares.py",
+   "title": "Weighted least squares and BLUE: trust each sensor by its noise",
+   "tags": "interactive_math::math_for_robotics::03_blue_weighted_least_squares"
+  },
+  {
+   "id": "1488e201da7d",
+   "front": "Why can no unbiased linear estimator beat BLUE?",
+   "back": "Every unbiased K is K_BLUE plus a part D with D C = 0. In the inner product <A, B> = tr(A Q B^T) that part is orthogonal to K_BLUE, so the variances add: tr(K Q K^T) = tr(K_B Q K_B^T) + tr(D Q D^T).",
+   "notebook": "interactive_math/math_for_robotics/03_blue_weighted_least_squares.py",
+   "title": "Weighted least squares and BLUE: trust each sensor by its noise",
+   "tags": "interactive_math::math_for_robotics::03_blue_weighted_least_squares"
+  },
+  {
+   "id": "070cb7e44168",
+   "front": "Does the best weight of a noisy sensor depend on how many readings it gives?",
+   "back": "No. Each reading gets the weight 1/sigma^2 of its own noise. The count changes the result, not the weight.",
+   "notebook": "interactive_math/math_for_robotics/03_blue_weighted_least_squares.py",
+   "title": "Weighted least squares and BLUE: trust each sensor by its noise",
+   "tags": "interactive_math::math_for_robotics::03_blue_weighted_least_squares"
+  },
+  {
+   "id": "1f3598e8ad59",
+   "front": "How did ROB 501 derive BLUE from a least-squares problem?",
+   "back": "Each row k_i of K minimizes k_i Q k_i^T subject to C^T k_i^T = e_i: an underdetermined minimum-norm problem, solved by the projection theorem.",
+   "notebook": "interactive_math/math_for_robotics/03_blue_weighted_least_squares.py",
+   "title": "Weighted least squares and BLUE: trust each sensor by its noise",
+   "tags": "interactive_math::math_for_robotics::03_blue_weighted_least_squares"
+  },
+  {
+   "id": "5fbb98325d03",
+   "front": "What does the QR factorization of a tall matrix A with independent columns give?",
+   "back": "A = Q R with Q^T Q = I (orthonormal columns) and R square, upper triangular and invertible. Gram-Schmidt with normalization builds both: r_jk = <A_k, q_j>.",
+   "notebook": "interactive_math/math_for_robotics/04_qr_least_squares.py",
+   "title": "Least squares by QR: never square the condition number",
+   "tags": "interactive_math::math_for_robotics::04_qr_least_squares"
+  },
+  {
+   "id": "fd39d6dc0e13",
+   "front": "How does QR solve a least-squares problem?",
+   "back": "A^T A x = A^T b becomes R^T R x = R^T Q^T b, so R x = Q^T b. Back substitution solves it from the last row up.",
+   "notebook": "interactive_math/math_for_robotics/04_qr_least_squares.py",
+   "title": "Least squares by QR: never square the condition number",
+   "tags": "interactive_math::math_for_robotics::04_qr_least_squares"
+  },
+  {
+   "id": "dc731ee03812",
+   "front": "How does QR give the minimum-norm solution of an underdetermined A x = b?",
+   "back": "Factor A^T = Q R. Then x = A^T (A A^T)^-1 b = Q (R^T)^-1 b: one triangular solve and one product.",
+   "notebook": "interactive_math/math_for_robotics/04_qr_least_squares.py",
+   "title": "Least squares by QR: never square the condition number",
+   "tags": "interactive_math::math_for_robotics::04_qr_least_squares"
+  },
+  {
+   "id": "e48fc2483a48",
+   "front": "Why do the normal equations lose about twice as many digits as QR?",
+   "back": "kappa(A^T A) = kappa(A)^2, because A^T A = V Sigma^2 V^T. Rounding errors grow with the condition number of the system that is solved.",
+   "notebook": "interactive_math/math_for_robotics/04_qr_least_squares.py",
+   "title": "Least squares by QR: never square the condition number",
+   "tags": "interactive_math::math_for_robotics::04_qr_least_squares"
+  },
+  {
+   "id": "d9e811edca0e",
+   "front": "What error does a stable QR solver give, as a function of kappa and the residual angle theta?",
+   "back": "About eps (kappa + kappa^2 tan theta). With a small residual QR keeps kappa eps; with a large one the kappa^2 term of the problem itself returns.",
+   "notebook": "interactive_math/math_for_robotics/04_qr_least_squares.py",
+   "title": "Least squares by QR: never square the condition number",
+   "tags": "interactive_math::math_for_robotics::04_qr_least_squares"
+  },
+  {
+   "id": "5b859088a2e4",
+   "front": "When does QR stop beating the normal equations?",
+   "back": "When tan theta is near 1: the residual is as large as the fit. Then both errors are about kappa^2 eps, and only better data or a better model help.",
+   "notebook": "interactive_math/math_for_robotics/04_qr_least_squares.py",
+   "title": "Least squares by QR: never square the condition number",
+   "tags": "interactive_math::math_for_robotics::04_qr_least_squares"
+  },
+  {
+   "id": "36568e0b364a",
+   "front": "State the Schur complement test for M = [[A, B], [B^T, C]] > 0.",
+   "back": "M > 0 exactly when A > 0 and C - B^T A^-1 B > 0. Equally: C > 0 and A - B C^-1 B^T > 0.",
+   "notebook": "interactive_math/math_for_robotics/05_schur_complement.py",
+   "title": "Schur complements: positive definite blocks and Gaussian conditioning",
+   "tags": "interactive_math::math_for_robotics::05_schur_complement"
+  },
+  {
+   "id": "862acd3ea471",
+   "front": "Where does the Schur complement come from?",
+   "back": "Completing the square: minimizing x^T M x over the first block x1 leaves x2^T (C - B^T A^-1 B) x2, at x1 = -A^-1 B x2.",
+   "notebook": "interactive_math/math_for_robotics/05_schur_complement.py",
+   "title": "Schur complements: positive definite blocks and Gaussian conditioning",
+   "tags": "interactive_math::math_for_robotics::05_schur_complement"
+  },
+  {
+   "id": "511f30791179",
+   "front": "Condition a Gaussian (x1, x2) on x2. What are the mean and the covariance?",
+   "back": "Mean mu1 + S12 S22^-1 (x2 - mu2). Covariance S11 - S12 S22^-1 S21: the Schur complement of S22. The covariance does not depend on the observed value.",
+   "notebook": "interactive_math/math_for_robotics/05_schur_complement.py",
+   "title": "Schur complements: positive definite blocks and Gaussian conditioning",
+   "tags": "interactive_math::math_for_robotics::05_schur_complement"
+  },
+  {
+   "id": "af5783a30739",
+   "front": "In the information form Lambda = Sigma^-1, how do conditioning and marginalizing look?",
+   "back": "Swapped: conditioning reads the block Lambda11; marginalizing x2 out takes the Schur complement Lambda11 - Lambda12 Lambda22^-1 Lambda21.",
+   "notebook": "interactive_math/math_for_robotics/05_schur_complement.py",
+   "title": "Schur complements: positive definite blocks and Gaussian conditioning",
+   "tags": "interactive_math::math_for_robotics::05_schur_complement"
+  },
+  {
+   "id": "389cc499adbf",
+   "front": "Why does bundle adjustment use the Schur complement?",
+   "back": "The point block of the Hessian is block diagonal and cheap to invert. Eliminating it leaves a small reduced camera system; the points follow by back substitution.",
+   "notebook": "interactive_math/math_for_robotics/05_schur_complement.py",
+   "title": "Schur complements: positive definite blocks and Gaussian conditioning",
+   "tags": "interactive_math::math_for_robotics::05_schur_complement"
+  },
+  {
+   "id": "f58863221b40",
+   "front": "What is fill-in when a sliding-window estimator marginalizes an old pose?",
+   "back": "The Schur complement adds B C^-1 B^T: every pair of variables linked to the removed pose gets a new direct link.",
+   "notebook": "interactive_math/math_for_robotics/05_schur_complement.py",
+   "title": "Schur complements: positive definite blocks and Gaussian conditioning",
+   "tags": "interactive_math::math_for_robotics::05_schur_complement"
+  },
+  {
+   "id": "bd6f0d82642c",
+   "front": "Which inner product turns minimum variance estimation into a projection?",
+   "back": "<u, v> = E[u v] on zero-mean random variables. Then ||u||^2 is the variance, and the best estimate of x_i is its projection on span{y_1, ..., y_m}.",
+   "notebook": "interactive_math/math_for_robotics/06_minimum_variance_estimator.py",
+   "title": "The minimum variance estimator: projection with <u, v> = E[uv]",
+   "tags": "interactive_math::math_for_robotics::06_minimum_variance_estimator"
+  },
+  {
+   "id": "9bdaff4406f9",
+   "front": "Write the MVE gain and error covariance for y = C x + eps, x ~ (0, P), eps ~ (0, Q).",
+   "back": "K = P C^T (C P C^T + Q)^-1. Error covariance P - P C^T (C P C^T + Q)^-1 C P.",
+   "notebook": "interactive_math/math_for_robotics/06_minimum_variance_estimator.py",
+   "title": "The minimum variance estimator: projection with <u, v> = E[uv]",
+   "tags": "interactive_math::math_for_robotics::06_minimum_variance_estimator"
+  },
+  {
+   "id": "b5eef9dee033",
+   "front": "What is the Gram matrix of the readings in the MVE problem?",
+   "back": "G_ij = E[y_i y_j] = (C P C^T + Q)_ij. The readings are linearly independent as random variables exactly when G > 0.",
+   "notebook": "interactive_math/math_for_robotics/06_minimum_variance_estimator.py",
+   "title": "The minimum variance estimator: projection with <u, v> = E[uv]",
+   "tags": "interactive_math::math_for_robotics::06_minimum_variance_estimator"
+  },
+  {
+   "id": "b3c0f520d2a1",
+   "front": "Why is a linear MVE automatically unbiased?",
+   "back": "E[K y - x] = (K C - I) E[x] + K E[eps] = 0, because both means are zero. BLUE must force K C = I instead.",
+   "notebook": "interactive_math/math_for_robotics/06_minimum_variance_estimator.py",
+   "title": "The minimum variance estimator: projection with <u, v> = E[uv]",
+   "tags": "interactive_math::math_for_robotics::06_minimum_variance_estimator"
+  },
+  {
+   "id": "a5c3b5650f27",
+   "front": "How are MVE and BLUE related?",
+   "back": "In information form, MVE has covariance (P^-1 + C^T Q^-1 C)^-1 and BLUE (C^T Q^-1 C)^-1. MVE becomes BLUE as P^-1 goes to 0: no prior knowledge.",
+   "notebook": "interactive_math/math_for_robotics/06_minimum_variance_estimator.py",
+   "title": "The minimum variance estimator: projection with <u, v> = E[uv]",
+   "tags": "interactive_math::math_for_robotics::06_minimum_variance_estimator"
+  },
+  {
+   "id": "42e06f872b17",
+   "front": "Can MVE use fewer readings than unknowns?",
+   "back": "Yes. It needs only C P C^T + Q > 0. The prior fills the directions that the readings do not see.",
+   "notebook": "interactive_math/math_for_robotics/06_minimum_variance_estimator.py",
+   "title": "The minimum variance estimator: projection with <u, v> = E[uv]",
+   "tags": "interactive_math::math_for_robotics::06_minimum_variance_estimator"
+  },
+  {
+   "id": "859655338c0c",
+   "front": "Write the SVD of A as a sum, and say what the best rank-k approximation is.",
+   "back": "A = sum_i sigma_i u_i v_i^T. Keep the k largest terms: A_k. No rank-k matrix is closer, in the 2-norm (error sigma_(k+1)) or in the Frobenius norm (error sqrt(sum_(i>k) sigma_i^2)).",
+   "notebook": "interactive_math/math_for_robotics/07_svd_low_rank.py",
+   "title": "The SVD: best low-rank fits and the distance to a singular matrix",
+   "tags": "interactive_math::math_for_robotics::07_svd_low_rank"
+  },
+  {
+   "id": "c9a43202720e",
+   "front": "How does the SVD fit a plane to lidar points?",
+   "back": "Center the points at their mean and take the SVD. The last right singular vector v3 is the normal. The sum of squared distances to that plane is sigma_3^2, the smallest possible.",
+   "notebook": "interactive_math/math_for_robotics/07_svd_low_rank.py",
+   "title": "The SVD: best low-rank fits and the distance to a singular matrix",
+   "tags": "interactive_math::math_for_robotics::07_svd_low_rank"
+  },
+  {
+   "id": "62a5eed2780a",
+   "front": "Why does z = a x + b y + d fail for a wall?",
+   "back": "It measures errors along z only. For a vertical plane z does not depend on x, so the fit is ill-posed. Total least squares measures distances along the normal and has no preferred axis.",
+   "notebook": "interactive_math/math_for_robotics/07_svd_low_rank.py",
+   "title": "The SVD: best low-rank fits and the distance to a singular matrix",
+   "tags": "interactive_math::math_for_robotics::07_svd_low_rank"
+  },
+  {
+   "id": "29a7dfdc59b3",
+   "front": "What is the distance from an invertible A to the nearest singular matrix?",
+   "back": "sigma_min(A), in the 2-norm. The perturbation E = -sigma_min u_min v_min^T reaches it.",
+   "notebook": "interactive_math/math_for_robotics/07_svd_low_rank.py",
+   "title": "The SVD: best low-rank fits and the distance to a singular matrix",
+   "tags": "interactive_math::math_for_robotics::07_svd_low_rank"
+  },
+  {
+   "id": "3af189d75229",
+   "front": "Why can no perturbation with ||E|| < sigma_r lower the rank of A below r?",
+   "back": "Weyl: each singular value moves by at most ||E||. So sigma_r(A + E) >= sigma_r - ||E|| > 0.",
+   "notebook": "interactive_math/math_for_robotics/07_svd_low_rank.py",
+   "title": "The SVD: best low-rank fits and the distance to a singular matrix",
+   "tags": "interactive_math::math_for_robotics::07_svd_low_rank"
+  },
+  {
+   "id": "a5b792439fdf",
+   "front": "What is the numerical rank of a matrix?",
+   "back": "The number of singular values above a threshold delta set by the noise or the rounding level. A voxel of lidar points is a plane when one singular value is below the noise level.",
+   "notebook": "interactive_math/math_for_robotics/07_svd_low_rank.py",
+   "title": "The SVD: best low-rank fits and the distance to a singular matrix",
+   "tags": "interactive_math::math_for_robotics::07_svd_low_rank"
+  },
+  {
+   "id": "933596605636",
+   "front": "Write one Newton-Raphson step for f(x) = 0.",
+   "back": "Linearize: f(x_k) + J(x_k) dx = 0. Solve J(x_k) dx = -f(x_k), then x_(k+1) = x_k + dx.",
+   "notebook": "interactive_math/math_for_robotics/08_newton_raphson.py",
+   "title": "Newton-Raphson: fast near the root, risky far from it",
+   "tags": "interactive_math::math_for_robotics::08_newton_raphson"
+  },
+  {
+   "id": "2f5bdba63f6c",
+   "front": "What is quadratic convergence, and when does Newton have it?",
+   "back": "e_(k+1) <= M e_k^2: the correct digits about double per step. Newton has it near a root where J is invertible and Lipschitz, with M about L |J^-1| / 2.",
+   "notebook": "interactive_math/math_for_robotics/08_newton_raphson.py",
+   "title": "Newton-Raphson: fast near the root, risky far from it",
+   "tags": "interactive_math::math_for_robotics::08_newton_raphson"
+  },
+  {
+   "id": "27d03f1027c3",
+   "front": "What does damping x_(k+1) = x_k + eps dx do near the root?",
+   "back": "The error shrinks by about (1 - eps) per step: linear convergence. Damping trades speed near the root for safety far from it.",
+   "notebook": "interactive_math/math_for_robotics/08_newton_raphson.py",
+   "title": "Newton-Raphson: fast near the root, risky far from it",
+   "tags": "interactive_math::math_for_robotics::08_newton_raphson"
+  },
+  {
+   "id": "850f2cb544fc",
+   "front": "Name the three conditions that Newton-Raphson rests on.",
+   "back": "f differentiable; the Jacobian invertible at the iterates; the linearization a good model of f over the step.",
+   "notebook": "interactive_math/math_for_robotics/08_newton_raphson.py",
+   "title": "Newton-Raphson: fast near the root, risky far from it",
+   "tags": "interactive_math::math_for_robotics::08_newton_raphson"
+  },
+  {
+   "id": "b52fe7cd9cc1",
+   "front": "Why does plain Newton diverge on a saturating curve such as tanh?",
+   "back": "Far out, the slope is tiny, so the tangent hits zero far away. The step overshoots to the other flat side, where the slope is even smaller.",
+   "notebook": "interactive_math/math_for_robotics/08_newton_raphson.py",
+   "title": "Newton-Raphson: fast near the root, risky far from it",
+   "tags": "interactive_math::math_for_robotics::08_newton_raphson"
+  },
+  {
+   "id": "caf430f4e72f",
+   "front": "Why must trilateration from two beacons stay off the line through the beacons?",
+   "back": "On that line both rows of the Jacobian are parallel, so J is singular. The two mirror solutions meet there.",
+   "notebook": "interactive_math/math_for_robotics/08_newton_raphson.py",
+   "title": "Newton-Raphson: fast near the root, risky far from it",
+   "tags": "interactive_math::math_for_robotics::08_newton_raphson"
+  },
+  {
+   "id": "e181e8a8718e",
+   "front": "State the contraction mapping theorem.",
+   "back": "If T maps a complete set S into itself and |T(x) - T(y)| <= c |x - y| with c < 1, then T has exactly one fixed point in S, and x_(n+1) = T(x_n) converges to it from every start in S.",
+   "notebook": "interactive_math/math_for_robotics/09_contraction_mapping.py",
+   "title": "Contraction mappings: when an iteration must converge",
+   "tags": "interactive_math::math_for_robotics::09_contraction_mapping"
+  },
+  {
+   "id": "e59c039d0451",
+   "front": "Give the a priori error bound of a contraction.",
+   "back": "|x_n - x*| <= c^n / (1 - c) |x_1 - x_0|. It tells in advance how many steps reach a tolerance.",
+   "notebook": "interactive_math/math_for_robotics/09_contraction_mapping.py",
+   "title": "Contraction mappings: when an iteration must converge",
+   "tags": "interactive_math::math_for_robotics::09_contraction_mapping"
+  },
+  {
+   "id": "5cfb149f49b4",
+   "front": "Give the a posteriori error bound of a contraction.",
+   "back": "|x_n - x*| <= c / (1 - c) |x_n - x_(n-1)|. It uses the last step, so it is a stop rule.",
+   "notebook": "interactive_math/math_for_robotics/09_contraction_mapping.py",
+   "title": "Contraction mappings: when an iteration must converge",
+   "tags": "interactive_math::math_for_robotics::09_contraction_mapping"
+  },
+  {
+   "id": "6c7a380f30c4",
+   "front": "When does fixed-point iteration solve an implicit Euler step x = x_k + h f(x)?",
+   "back": "When h L < 1 with L a Lipschitz constant of f: then T(x) = x_k + h f(x) is a contraction. A stiff joint has a large L, so the step must be small; Newton has no such limit.",
+   "notebook": "interactive_math/math_for_robotics/09_contraction_mapping.py",
+   "title": "Contraction mappings: when an iteration must converge",
+   "tags": "interactive_math::math_for_robotics::09_contraction_mapping"
+  },
+  {
+   "id": "868c61b8be0a",
+   "front": "What is a Cauchy sequence, and why is completeness needed?",
+   "back": "Terms get arbitrarily close to each other. In a complete space every Cauchy sequence has a limit in the space; without completeness the limit can lie outside.",
+   "notebook": "interactive_math/math_for_robotics/09_contraction_mapping.py",
+   "title": "Contraction mappings: when an iteration must converge",
+   "tags": "interactive_math::math_for_robotics::09_contraction_mapping"
+  },
+  {
+   "id": "0e7f947d4ca6",
+   "front": "Give a Cauchy sequence of continuous functions without a continuous limit.",
+   "back": "tanh(n t) on [-1, 1] in the 1-norm: it is Cauchy and tends to the step sign(t). In the max norm the gaps stay near 0.3 (for k = 2), so it is not Cauchy there.",
+   "notebook": "interactive_math/math_for_robotics/09_contraction_mapping.py",
+   "title": "Contraction mappings: when an iteration must converge",
+   "tags": "interactive_math::math_for_robotics::09_contraction_mapping"
+  },
+  {
+   "id": "99bed954ecc4",
+   "front": "Write the steady torque-speed line of a brushed DC motor.",
+   "back": "v = i R + k_t w and T = k_t (i - i0), so T(w) = T_stall (1 - w / w_0). T_stall = k_t (v/R - i0) at zero speed; w_0 = (v - R i0) / k_t at zero torque.",
+   "notebook": "interactive_math/ballbot/01_motor_gearbox.py",
+   "title": "Motor and gearbox: the torque-speed line, power and the gear ratio",
+   "tags": "interactive_math::ballbot::01_motor_gearbox"
+  },
+  {
+   "id": "7c57b44c3ee4",
+   "front": "At which speed does a DC motor give its largest mechanical power?",
+   "back": "At half its no-load speed. There the torque is half the stall torque, so P_max = T_stall w_0 / 4.",
+   "notebook": "interactive_math/ballbot/01_motor_gearbox.py",
+   "title": "Motor and gearbox: the torque-speed line, power and the gear ratio",
+   "tags": "interactive_math::ballbot::01_motor_gearbox"
+  },
+  {
+   "id": "a200b29cf54e",
+   "front": "Where does a DC motor run with its best efficiency?",
+   "back": "At the current sqrt(i0 i_stall), close to no load. The best efficiency is (1 - sqrt(i0 / i_stall))^2.",
+   "notebook": "interactive_math/ballbot/01_motor_gearbox.py",
+   "title": "Motor and gearbox: the torque-speed line, power and the gear ratio",
+   "tags": "interactive_math::ballbot::01_motor_gearbox"
+  },
+  {
+   "id": "1df68f2ccdcb",
+   "front": "A load needs T_req at the speed w_req. When does some gear ratio work?",
+   "back": "When T_req w_req <= eta P_max. The ratios form a window between the two roots of eta N T_stall (1 - N w_req / w_0) = T_req.",
+   "notebook": "interactive_math/ballbot/01_motor_gearbox.py",
+   "title": "Motor and gearbox: the torque-speed line, power and the gear ratio",
+   "tags": "interactive_math::ballbot::01_motor_gearbox"
+  },
+  {
+   "id": "de5bd00f6918",
+   "front": "Which ratio in the gear window gives the largest torque margin?",
+   "back": "N = w_0 / (2 w_req): the motor then runs at half its no-load speed, at its maximum power point.",
+   "notebook": "interactive_math/ballbot/01_motor_gearbox.py",
+   "title": "Motor and gearbox: the torque-speed line, power and the gear ratio",
+   "tags": "interactive_math::ballbot::01_motor_gearbox"
+  },
+  {
+   "id": "9867086c995c",
+   "front": "How large does the rotor inertia J_m look at the gearbox output?",
+   "back": "N^2 J_m. The rotor turns N times faster, so its kinetic energy grows by N^2.",
+   "notebook": "interactive_math/ballbot/01_motor_gearbox.py",
+   "title": "Motor and gearbox: the torque-speed line, power and the gear ratio",
+   "tags": "interactive_math::ballbot::01_motor_gearbox"
+  },
+  {
+   "id": "0b4513784782",
+   "front": "Which gear ratio gives the largest start acceleration of a load J_L?",
+   "back": "N* = sqrt(J_L / J_m). Then the reflected rotor inertia N^2 J_m equals the load inertia.",
+   "notebook": "interactive_math/ballbot/01_motor_gearbox.py",
+   "title": "Motor and gearbox: the torque-speed line, power and the gear ratio",
+   "tags": "interactive_math::ballbot::01_motor_gearbox"
+  },
+  {
+   "id": "1e6417a4be9a",
+   "front": "Where does the heat of a motor come from, and how does it scale with torque?",
+   "back": "From the current in the winding resistance: q = i^2 R. Torque is k_t i, so the heat grows with the square of the torque.",
+   "notebook": "interactive_math/ballbot/02_motor_heat.py",
+   "title": "Motor heat: two time constants, continuous and peak current",
+   "tags": "interactive_math::ballbot::02_motor_heat"
+  },
+  {
+   "id": "e0f3912ef6b2",
+   "front": "How large is the steady temperature rise of a winding?",
+   "back": "q (R_wh + R_ha): the heat times the thermal resistances from winding to housing and from housing to ambient, in series.",
+   "notebook": "interactive_math/ballbot/02_motor_heat.py",
+   "title": "Motor heat: two time constants, continuous and peak current",
+   "tags": "interactive_math::ballbot::02_motor_heat"
+  },
+  {
+   "id": "6097a3121dd1",
+   "front": "Why does a motor have two thermal time constants?",
+   "back": "The winding is small and heats in seconds against the housing. The housing is large and heats in minutes against the air.",
+   "notebook": "interactive_math/ballbot/02_motor_heat.py",
+   "title": "Motor heat: two time constants, continuous and peak current",
+   "tags": "interactive_math::ballbot::02_motor_heat"
+  },
+  {
+   "id": "68f820d8f1b9",
+   "front": "Give the largest continuous current from the thermal data.",
+   "back": "i_cont = sqrt(dT_max / (R (R_wh + R_ha))). A hot winding has a larger R, so the true value is lower.",
+   "notebook": "interactive_math/ballbot/02_motor_heat.py",
+   "title": "Motor heat: two time constants, continuous and peak current",
+   "tags": "interactive_math::ballbot::02_motor_heat"
+  },
+  {
+   "id": "569ae85a2246",
+   "front": "Why can a motor carry more than its continuous current for a short time?",
+   "back": "The temperature lags the heat. For a burst of t_on, the allowed heat is dT_max / (R_wh (1 - e^{-t/tau_w}) + R_ha (1 - e^{-t/tau_h})).",
+   "notebook": "interactive_math/ballbot/02_motor_heat.py",
+   "title": "Motor heat: two time constants, continuous and peak current",
+   "tags": "interactive_math::ballbot::02_motor_heat"
+  },
+  {
+   "id": "808f0f67111d",
+   "front": "A motor runs at the peak current i_p for the share d of each period. What sets its mean temperature?",
+   "back": "The mean heat d i_p^2 R, that is the RMS current i_p sqrt(d). Periods long against tau_w add peaks above the mean.",
+   "notebook": "interactive_math/ballbot/02_motor_heat.py",
+   "title": "Motor heat: two time constants, continuous and peak current",
+   "tags": "interactive_math::ballbot::02_motor_heat"
+  },
+  {
+   "id": "2037940aedf6",
+   "front": "What does the temperature coefficient of copper do to the heat balance?",
+   "back": "R grows by about 0.39 % per kelvin. More heat makes more resistance and more heat. Above 1/sqrt(alpha R R_tot) it runs away.",
+   "notebook": "interactive_math/ballbot/02_motor_heat.py",
+   "title": "Motor heat: two time constants, continuous and peak current",
+   "tags": "interactive_math::ballbot::02_motor_heat"
+  },
+  {
+   "id": "c836d47bebf8",
+   "front": "Which coordinates describe one vertical plane of a ball-bot, and why does the wheel angle drop out?",
+   "back": "The ball angle phi and the body tilt theta. No slip at the wheel gives psi' = (r_k/r_w)(phi' - theta') - theta', so the wheel angle follows from the other two.",
+   "notebook": "interactive_math/ballbot/03_planar_dynamics.py",
+   "title": "The planar ball-bot: Lagrange equations, linearization and the unstable pole",
+   "tags": "interactive_math::ballbot::03_planar_dynamics"
+  },
+  {
+   "id": "d63e0e4a970b",
+   "front": "Write the equation of motion of the planar ball-bot.",
+   "back": "M(theta) q'' + C(theta, theta') + G(theta) = (r_k/r_w) T (1, -1), with q = (phi, theta), G = (0, -g gamma sin theta) and gamma = l m_a + (r_k + r_w) m_w.",
+   "notebook": "interactive_math/ballbot/03_planar_dynamics.py",
+   "title": "The planar ball-bot: Lagrange equations, linearization and the unstable pole",
+   "tags": "interactive_math::ballbot::03_planar_dynamics"
+  },
+  {
+   "id": "433b5a928d16",
+   "front": "Why does the motor torque appear with opposite signs in the two rows?",
+   "back": "The motor pushes between body and wheel. Its power is T (r_k/r_w)(phi' - theta'), so it drives phi and pushes theta back.",
+   "notebook": "interactive_math/ballbot/03_planar_dynamics.py",
+   "title": "The planar ball-bot: Lagrange equations, linearization and the unstable pole",
+   "tags": "interactive_math::ballbot::03_planar_dynamics"
+  },
+  {
+   "id": "7c7bc7dc0f60",
+   "front": "What happens to the ball when the body starts to fall forward with the motors off?",
+   "back": "The ball rolls backward: m12 > 0 couples the rows, so phi'' = -m12 theta'' / m11 at the start.",
+   "notebook": "interactive_math/ballbot/03_planar_dynamics.py",
+   "title": "The planar ball-bot: Lagrange equations, linearization and the unstable pole",
+   "tags": "interactive_math::ballbot::03_planar_dynamics"
+  },
+  {
+   "id": "fb76d02fe8e7",
+   "front": "Give the unstable eigenvalue of the upright ball-bot.",
+   "back": "lambda^2 = g gamma m11 / det M. It is larger than g gamma / m22 of the same body on a fixed pivot: a ball that can roll makes the fall faster.",
+   "notebook": "interactive_math/ballbot/03_planar_dynamics.py",
+   "title": "The planar ball-bot: Lagrange equations, linearization and the unstable pole",
+   "tags": "interactive_math::ballbot::03_planar_dynamics"
+  },
+  {
+   "id": "f450721df15a",
+   "front": "How must a ball-bot lean to accelerate at a?",
+   "back": "Forward, at a constant tilt with (m11 + m12) a / r_k = g gamma sin(lean). The torques cancel in the sum of the rows.",
+   "notebook": "interactive_math/ballbot/03_planar_dynamics.py",
+   "title": "The planar ball-bot: Lagrange equations, linearization and the unstable pole",
+   "tags": "interactive_math::ballbot::03_planar_dynamics"
+  },
+  {
+   "id": "20d38816ea13",
+   "front": "How fast does omni wheel i turn when the ball moves with velocity v and the body yaws at Omega?",
+   "back": "r_w psi'_i = cos(alpha) d_i . v - r_k sin(alpha) Omega, with d_i the wheel's horizontal drive direction.",
+   "notebook": "interactive_math/ballbot/04_omniwheel_kinematics.py",
+   "title": "Omni-wheel kinematics: three wheels, one ball",
+   "tags": "interactive_math::ballbot::04_omniwheel_kinematics"
+  },
+  {
+   "id": "858b162e865b",
+   "front": "Why does an omni wheel not block the ball's motion along the wheel axis?",
+   "back": "Its rollers turn freely about axes along the rim. Only the speed along the drive direction couples to the wheel.",
+   "notebook": "interactive_math/ballbot/04_omniwheel_kinematics.py",
+   "title": "Omni-wheel kinematics: three wheels, one ball",
+   "tags": "interactive_math::ballbot::04_omniwheel_kinematics"
+  },
+  {
+   "id": "23ced8a33f83",
+   "front": "How do you get the wheel torques from the torques you want on the ball?",
+   "back": "By power balance: ball torque = J^T tau. Invert: tau_i = -2/(3 cos a)(cos b_i T_x + sin b_i T_y) + T_z/(3 sin a).",
+   "notebook": "interactive_math/ballbot/04_omniwheel_kinematics.py",
+   "title": "Omni-wheel kinematics: three wheels, one ball",
+   "tags": "interactive_math::ballbot::04_omniwheel_kinematics"
+  },
+  {
+   "id": "2a270ac9fdf7",
+   "front": "What does the contact angle alpha trade?",
+   "back": "Horizontal torque per wheel torque grows with cos(alpha); ball speed per wheel speed grows with 1/cos(alpha). Yaw torque grows with sin(alpha). It acts like a gear ratio.",
+   "notebook": "interactive_math/ballbot/04_omniwheel_kinematics.py",
+   "title": "Omni-wheel kinematics: three wheels, one ball",
+   "tags": "interactive_math::ballbot::04_omniwheel_kinematics"
+  },
+  {
+   "id": "943fca8bd89f",
+   "front": "When do three omni wheels lose a direction of motion?",
+   "back": "When det J = 0: |det| is proportional to cos^2(a) sin(a), so at alpha = 0 (no yaw) and alpha = 90 deg (no tilt torque).",
+   "notebook": "interactive_math/ballbot/04_omniwheel_kinematics.py",
+   "title": "Omni-wheel kinematics: three wheels, one ball",
+   "tags": "interactive_math::ballbot::04_omniwheel_kinematics"
+  },
+  {
+   "id": "873cc845ddfb",
+   "front": "How large is the speed error of an encoder difference?",
+   "back": "sqrt(1/6) counts over the window time: q_rad / (n dt sqrt(6)). A wider window divides the error by n, not by sqrt(n), but adds a delay of n/2 samples.",
+   "notebook": "interactive_math/ballbot/04_omniwheel_kinematics.py",
+   "title": "Omni-wheel kinematics: three wheels, one ball",
+   "tags": "interactive_math::ballbot::04_omniwheel_kinematics"
+  },
+  {
+   "id": "9d7212069211",
+   "front": "How many counts per wheel turn does the ROB 311 drive give?",
+   "back": "64 per motor turn times the 70:1 gearbox: 4480, that is 713 counts per radian.",
+   "notebook": "interactive_math/ballbot/04_omniwheel_kinematics.py",
+   "title": "Omni-wheel kinematics: three wheels, one ball",
+   "tags": "interactive_math::ballbot::04_omniwheel_kinematics"
+  },
+  {
+   "id": "19576e9af08c",
+   "front": "What does an accelerometer measure?",
+   "back": "The specific force: acceleration minus gravity, a - g. At rest it reads 1 g upward, so its direction gives the tilt.",
+   "notebook": "interactive_math/ballbot/05_imu_tilt.py",
+   "title": "IMU tilt: what the accelerometer and the gyro really measure",
+   "tags": "interactive_math::ballbot::05_imu_tilt"
+  },
+  {
+   "id": "50d1edebac07",
+   "front": "How wrong is the accelerometer tilt while the robot accelerates at a?",
+   "back": "By -atan(a/g), whatever the lean. A forward push makes the body look less tilted than it is.",
+   "notebook": "interactive_math/ballbot/05_imu_tilt.py",
+   "title": "IMU tilt: what the accelerometer and the gyro really measure",
+   "tags": "interactive_math::ballbot::05_imu_tilt"
+  },
+  {
+   "id": "94287b1f72a7",
+   "front": "Why can the accelerometer not tell a pendulum on a cart its tilt in steady acceleration?",
+   "back": "At a = g tan(theta) the specific force points along the body axis. The reading says 'upright'.",
+   "notebook": "interactive_math/ballbot/05_imu_tilt.py",
+   "title": "IMU tilt: what the accelerometer and the gyro really measure",
+   "tags": "interactive_math::ballbot::05_imu_tilt"
+  },
+  {
+   "id": "23ca3dc2fc61",
+   "front": "How does a gyro tilt drift?",
+   "back": "A bias b adds b t. White noise of density N adds a random walk with standard deviation N sqrt(t).",
+   "notebook": "interactive_math/ballbot/05_imu_tilt.py",
+   "title": "IMU tilt: what the accelerometer and the gyro really measure",
+   "tags": "interactive_math::ballbot::05_imu_tilt"
+  },
+  {
+   "id": "c5de6f8fe0fa",
+   "front": "How do you remove the gyro bias?",
+   "back": "Average the gyro while the robot stands still and subtract the mean. The rest of the bias is about sigma / sqrt(n).",
+   "notebook": "interactive_math/ballbot/05_imu_tilt.py",
+   "title": "IMU tilt: what the accelerometer and the gyro really measure",
+   "tags": "interactive_math::ballbot::05_imu_tilt"
+  },
+  {
+   "id": "373e75ed3528",
+   "front": "How do you calibrate one accelerometer axis?",
+   "back": "Read it pointing up and pointing down. Bias = (m_up + m_down)/2, scale = (m_up - m_down)/2, both in g.",
+   "notebook": "interactive_math/ballbot/05_imu_tilt.py",
+   "title": "IMU tilt: what the accelerometer and the gyro really measure",
+   "tags": "interactive_math::ballbot::05_imu_tilt"
+  },
+  {
+   "id": "e4739e20af12",
+   "front": "What does a tilt bias do to a balancing ball-bot?",
+   "back": "The controller balances the wrong upright. It holds a true lean and accelerates the whole time.",
+   "notebook": "interactive_math/ballbot/05_imu_tilt.py",
+   "title": "IMU tilt: what the accelerometer and the gyro really measure",
+   "tags": "interactive_math::ballbot::05_imu_tilt"
+  },
+  {
+   "id": "3669e304749c",
+   "front": "What does an n-sample moving average do to white noise and to the timing of a signal?",
+   "back": "It divides the noise standard deviation by sqrt(n) and delays the signal by (n - 1)/2 samples.",
+   "notebook": "interactive_math/ballbot/06_filtering.py",
+   "title": "Filtering: moving average, low-pass and the complementary filter",
+   "tags": "interactive_math::ballbot::06_filtering"
+  },
+  {
+   "id": "7035c7970c95",
+   "front": "Write the first-order low-pass and the gain for a time constant tau.",
+   "back": "y_k = y_{k-1} + a (x_k - y_{k-1}) with a = dt / (tau + dt). Its cutoff is f_c = 1 / (2 pi tau).",
+   "notebook": "interactive_math/ballbot/06_filtering.py",
+   "title": "Filtering: moving average, low-pass and the complementary filter",
+   "tags": "interactive_math::ballbot::06_filtering"
+  },
+  {
+   "id": "c60a8361fef7",
+   "front": "By how much does a first-order low-pass reduce white noise?",
+   "back": "Its output variance is a / (2 - a) of the input variance.",
+   "notebook": "interactive_math/ballbot/06_filtering.py",
+   "title": "Filtering: moving average, low-pass and the complementary filter",
+   "tags": "interactive_math::ballbot::06_filtering"
+  },
+  {
+   "id": "ca104c131602",
+   "front": "A moving average and a low-pass give the same noise. Which has less delay at low frequency?",
+   "back": "Neither: both delay by (1 - a)/a samples. They differ at high frequency, where the moving average has zeros.",
+   "notebook": "interactive_math/ballbot/06_filtering.py",
+   "title": "Filtering: moving average, low-pass and the complementary filter",
+   "tags": "interactive_math::ballbot::06_filtering"
+  },
+  {
+   "id": "7439fb4801e1",
+   "front": "How large is the low-frequency delay of a second-order Butterworth filter?",
+   "back": "About sqrt(2) / (2 pi f_c): at 3 Hz that is 75 ms.",
+   "notebook": "interactive_math/ballbot/06_filtering.py",
+   "title": "Filtering: moving average, low-pass and the complementary filter",
+   "tags": "interactive_math::ballbot::06_filtering"
+  },
+  {
+   "id": "8d50c6209562",
+   "front": "What does a complementary filter do with a gyro and an accelerometer?",
+   "back": "It high-passes the integrated gyro and low-passes the accelerometer tilt with the same tau, so the two parts sum to one.",
+   "notebook": "interactive_math/ballbot/06_filtering.py",
+   "title": "Filtering: moving average, low-pass and the complementary filter",
+   "tags": "interactive_math::ballbot::06_filtering"
+  },
+  {
+   "id": "d1063a836e75",
+   "front": "What error does a gyro bias b leave in a complementary filter?",
+   "back": "A constant error b tau, instead of the growing error b t of the bare integral.",
+   "notebook": "interactive_math/ballbot/06_filtering.py",
+   "title": "Filtering: moving average, low-pass and the complementary filter",
+   "tags": "interactive_math::ballbot::06_filtering"
+  },
+  {
+   "id": "ff8a947d3325",
+   "front": "Which control law balances the ball-bot body in each plane?",
+   "back": "A PD law on the tilt: duty = K_p theta + K_d theta'. The course demo runs it at 200 Hz with K_p = 9 and K_d = 0.05.",
+   "notebook": "interactive_math/ballbot/07_balance_control.py",
+   "title": "Balance control: a PD loop on the tilt, its drift, delay and duty limit",
+   "tags": "interactive_math::ballbot::07_balance_control"
+  },
+  {
+   "id": "abfec527153d",
+   "front": "What is the smallest K_p that can hold the body up, without motor damping?",
+   "back": "K_p > m11 g gamma / ((r_k/r_w) T_s (m11 + m12)): the spring of the controller must beat gravity, seen through the rolling ball.",
+   "notebook": "interactive_math/ballbot/07_balance_control.py",
+   "title": "Balance control: a PD loop on the tilt, its drift, delay and duty limit",
+   "tags": "interactive_math::ballbot::07_balance_control"
+  },
+  {
+   "id": "d427165ac02f",
+   "front": "Why does a ball-bot with only a tilt PD drift away?",
+   "back": "Nothing measures the ball. The motor's back-EMF turns ball speed into a duty need, the PD answers with a lean, and the lean accelerates.",
+   "notebook": "interactive_math/ballbot/07_balance_control.py",
+   "title": "Balance control: a PD loop on the tilt, its drift, delay and duty limit",
+   "tags": "interactive_math::ballbot::07_balance_control"
+  },
+  {
+   "id": "c6824abd6ec6",
+   "front": "Which term removes the drift?",
+   "back": "A small feedback on the ball rate: duty = K_p theta + K_d theta' + K_v phi'. It closes the loop around the ball.",
+   "notebook": "interactive_math/ballbot/07_balance_control.py",
+   "title": "Balance control: a PD loop on the tilt, its drift, delay and duty limit",
+   "tags": "interactive_math::ballbot::07_balance_control"
+  },
+  {
+   "id": "5a271fc17faa",
+   "front": "What does a delay of d samples do to the loop?",
+   "back": "It adds d states to the discrete closed loop. The stable region in K_p and K_d shrinks; high K_d suffers first.",
+   "notebook": "interactive_math/ballbot/07_balance_control.py",
+   "title": "Balance control: a PD loop on the tilt, its drift, delay and duty limit",
+   "tags": "interactive_math::ballbot::07_balance_control"
+  },
+  {
+   "id": "d8047610c90b",
+   "front": "What limits the tilt that a ball-bot can recover from?",
+   "back": "The duty limit. The unstable mode z obeys z' = lam z + (w^T B) u, so only |z| < |w^T B| u_max / lam can return.",
+   "notebook": "interactive_math/ballbot/07_balance_control.py",
+   "title": "Balance control: a PD loop on the tilt, its drift, delay and duty limit",
+   "tags": "interactive_math::ballbot::07_balance_control"
+  },
+  {
+   "id": "423094ad581c",
+   "front": "Why does a ball-bot roll backward before it moves forward?",
+   "back": "It must lean forward to accelerate. Only the ball can tip the body, so the ball first rolls back under it: a non-minimum-phase start.",
+   "notebook": "interactive_math/ballbot/08_steering.py",
+   "title": "Steering: speed loop, the course rules and a square path",
+   "tags": "interactive_math::ballbot::08_steering"
+  },
+  {
+   "id": "a653a46cd391",
+   "front": "Why does the speed loop need a feedforward term?",
+   "back": "A steady ball speed needs the duty k_e phi' against the back-EMF. Without it, the loop settles at (K_v - f k_e)/(K_v - k_e) times the set point.",
+   "notebook": "interactive_math/ballbot/08_steering.py",
+   "title": "Steering: speed loop, the course rules and a square path",
+   "tags": "interactive_math::ballbot::08_steering"
+  },
+  {
+   "id": "bf5fde2baddd",
+   "front": "How does the ROB 311 demo combine balance and steering?",
+   "back": "In parallel: a clipped balance PD (+-0.6) plus a clipped ball-speed loop (+-0.4), summed into one planar duty per plane.",
+   "notebook": "interactive_math/ballbot/08_steering.py",
+   "title": "Steering: speed loop, the course rules and a square path",
+   "tags": "interactive_math::ballbot::08_steering"
+  },
+  {
+   "id": "7a4c89c8a6e5",
+   "front": "What does the 4 degree cut-off of the demo do?",
+   "back": "Above 4 deg of lean it switches the steering part off, so balance gets all the duty. It also limits how hard the robot can accelerate.",
+   "notebook": "interactive_math/ballbot/08_steering.py",
+   "title": "Steering: speed loop, the course rules and a square path",
+   "tags": "interactive_math::ballbot::08_steering"
+  },
+  {
+   "id": "43573b88d2bf",
+   "front": "What is the price of a deadband on the speed loop?",
+   "back": "It stops the loop from chasing encoder noise. But inside the band nothing holds the ball, so the robot wanders.",
+   "notebook": "interactive_math/ballbot/08_steering.py",
+   "title": "Steering: speed loop, the course rules and a square path",
+   "tags": "interactive_math::ballbot::08_steering"
+  },
+  {
+   "id": "6e4816d90055",
+   "front": "What limits the top speed when the steering part is clipped?",
+   "back": "At steady speed the steering duty must equal k_e phi'. So v_top = lim_steer r_k / k_e, about 0.40 m/s for the course drive.",
+   "notebook": "interactive_math/ballbot/08_steering.py",
+   "title": "Steering: speed loop, the course rules and a square path",
+   "tags": "interactive_math::ballbot::08_steering"
+  },
+  {
+   "id": "3b0684ee16a9",
+   "front": "How do you steer to a position with this structure?",
+   "back": "Put a position loop outside: v_ref = clip(k_pos (target - position)). Keep it slower than the speed loop.",
+   "notebook": "interactive_math/ballbot/08_steering.py",
+   "title": "Steering: speed loop, the course rules and a square path",
+   "tags": "interactive_math::ballbot::08_steering"
   }
  ]
 }

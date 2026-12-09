@@ -9,9 +9,9 @@ Then the filter runs on the course landmark data, and on simulated data in the s
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet06.pdf` p1-2, in the private copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet06.pdf` p1-2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
 | Lecture | `08-discrete` p4 (discrete Bayes filter); `09-pf-mcl` p16 (weight), p20-22 (particle filter), p24-25 (stochastic universal sampling); `06-motion-models` p24 |
-| Official solution | `files/exercises/solutions/06/sheet06sol.pdf`, 7 pages, dated 2020, and the notebook `Bayes_filter.ipynb` (both private) |
+| Official solution | `files/exercises/solutions/06/sheet06sol.pdf`, 7 pages, dated 2020, and the notebook `Bayes_filter.ipynb` (both in the course copy) |
 | Framework and data | `extracted/pf_framework/`: `particle_filter.py`, `world.dat` (9 landmarks), `sensor_data.dat` (331 steps) |
 | Your file | [`exercise.py`](exercise.py): 6 functions to fill in |
 | Our solution | [`solution.py`](solution.py); the filter loop, readers, simulator and plots in [`helpers.py`](helpers.py) |
@@ -36,7 +36,7 @@ flowchart LR
 | Environment | pixi environment `pora` (NumPy, SciPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
 | Earlier sheets | [Sheet 04](../sheet04_sampling_motion/README.md): the odometry motion model. [Sheet 05](../sheet05_sensor_models/README.md): likelihoods of a landmark reading. |
-| Private course copy | Needed for the course data (1 test, 4 rows of the study). Without it, these skip; the simulated data still runs. |
+| Local course copy | Needed for the course data (1 test, 4 rows of the study). Without it, these skip; the simulated data still runs. |
 | Repository code | Readers and simulator of [`fundamentals/landmark_slam/`](../../fundamentals/landmark_slam/README.md): `course_data.py`, `simulator.py` |
 
 ## Quickstart
@@ -230,7 +230,7 @@ The notebook `Bayes_filter.ipynb` cell 4 resamples with a function that loops ov
 
 | Given in `helpers.py` | Use |
 |---|---|
-| `load_course()`, `simulate(seed)` | The course data (private) or a simulated run, both read by the course reader |
+| `load_course()`, `simulate(seed)` | The course data from the local course copy, or a simulated run; the course reader reads both |
 | `run_particle_filter(m, data, n_particles, seed, start_pose)` | The framework loop with your functions |
 | `mean_pose`, `errors`, `residuals`, `dead_reckoning`, `converged_at` | Estimates and checks |
 
@@ -254,4 +254,3 @@ The notebook `Bayes_filter.ipynb` cell 4 resamples with a function that loops ov
 | The scaffold | `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 06` | `OPEN`: 1 passed, 21 open, 0 failed |
 | Study | `pixi run --frozen -e pora python mobile_robotics/sheet06_discrete_pf/run.py --workers 8` | 240 runs in 18 s on an interactive node; 3 PNG files and `results.json` |
 | Official notebook | Scratch copy of cells 0-2, one line changed for NumPy 2 | Final belief equal to ours, largest difference 0.0 |
-| Style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py mobile_robotics/sheet06_discrete_pf/README.md` | Exit status 0 |

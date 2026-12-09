@@ -9,9 +9,9 @@ We check the paper result in code: it must integrate to 1, and sampled readings 
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet05.pdf` p1-2, in the private copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet05.pdf` p1-2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
 | Lecture | `05-prob-intro` p14-16 (Bayes rule); `07-sensor-models` p5-6 (independent readings), p33-35 (landmark model, forward and inverse model) |
-| Official solution | `files/exercises/solutions/05/sheet05sol.pdf`, 6 pages, dated 2021 (private) |
+| Official solution | `files/exercises/solutions/05/sheet05sol.pdf`, 6 pages, dated 2021 (course copy) |
 | Your file | [`exercise.py`](exercise.py): 5 functions to fill in |
 | Our solution | [`solution.py`](solution.py); plots and checks in [`helpers.py`](helpers.py) |
 | Deeper lesson | [`fundamentals/mcl/`](../../fundamentals/mcl/README.md), stage 4: the beam and likelihood-field models of a laser scanner |
@@ -34,7 +34,7 @@ flowchart LR
 | Environment | pixi environment `pora` (NumPy, SciPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
 | Earlier sheets | Sheet 03: Bayes rule. [Sheet 04](../sheet04_sampling_motion/README.md): normal densities with a variance. |
-| Private course copy | Optional. One test reads the official solution text and skips without it. |
+| Local course copy | Optional. One test reads the official solution text and skips without it. |
 
 ## Quickstart
 
@@ -189,7 +189,7 @@ Each row samples 200,000 readings from the model with [`helpers.sample_range_bea
 | Plot grid | 0.05 m steps, $x \in [0, 18]$, $y \in [-2, 14]$ | 0.5 m steps, $x \in [3, 15)$, $y \in [-5, 15)$ (p3) | Not a result |
 | Ex 2 model | Product of two normal densities, bearing error wrapped | The same (p5-6, eq. 27-35) | Yes; we add the integral and sample checks |
 
-A private test (`test_official_solution_numbers_match_ours`) finds our rounded values in the official solution text.
+A test with the marker `private` (`test_official_solution_numbers_match_ours`) finds our rounded values in the official solution text.
 
 ## API/Interface
 
@@ -219,4 +219,3 @@ A private test (`test_official_solution_numbers_match_ours`) finds our rounded v
 | Our solution | `pixi run --frozen -e pora python mobile_robotics/check.py run --solution --sheet 05` | `DONE`: 15 passed, 0 failed |
 | The scaffold | `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 05` | `OPEN`: 15 open, 0 failed |
 | Figures | `pixi run --frozen -e pora python mobile_robotics/sheet05_sensor_models/run.py` | 2 PNG files and `results.json` |
-| Style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py mobile_robotics/sheet05_sensor_models/README.md` | Exit status 0 |

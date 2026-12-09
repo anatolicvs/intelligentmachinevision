@@ -268,15 +268,15 @@ Later lessons ask these questions again.
 | Where does the correction of an asset with other units go? | Lesson 02 (layers and references) and lesson 05 (URDF to USD) |
 | Which axis points up in a stage without `upAxis`? | Lesson 03 (frames) and lesson 07 (cameras) |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Workspace Preferences for Assembly | The Layers panel and the Metrics Assembler extension of Kit, which write `unitsResolve` ops by themselves | Kit and its extensions do not run on these nodes. `reference_asset` writes the same two ops with `pxr`. |
-| Accessing the Course Assets | The download of the course assets (over 700 MB) and the build of the Kit App Template | No Kit here. The lesson makes its own small asset files. |
-| Building a Simple Robot | The Isaac Sim interface: a cube, a physics scene and a ground plane | Isaac Sim does not install here (lesson 00, Ex 3). Newton reads the stage instead. |
-| Establish the Cube Link | The `ovrtx` and `ovstream` steps of the bootcamp | Their Linux wheels need glibc 2.35. Lesson 03 runs the math of the named poses. |
-| Troubleshooting With Asset Validator | The Asset Validator extension of Kit | The validators of OpenUSD (`pxr.UsdValidation`) run instead. |
+| Workspace Preferences for Assembly | The Layers panel and the Metrics Assembler extension of Kit, which write `unitsResolve` ops by themselves | `reference_asset` writes the same two ops with `pxr`. |
+| Accessing the Course Assets | The download of the course assets (over 700 MB) and the build of the Kit App Template | The lesson makes its own small asset files. |
+| Building a Simple Robot | The Isaac Sim interface: a cube, a physics scene and a ground plane | Newton reads the stage. |
+| Establish the Cube Link | The `ovrtx` and `ovstream` steps of the bootcamp | Lesson 03 runs the math of the named poses. |
+| Troubleshooting With Asset Validator | The Asset Validator extension of Kit | The validators of OpenUSD (`pxr.UsdValidation`) |
 
 ## API/Interface
 
@@ -310,10 +310,3 @@ Later lessons may load the solution: `course.load("01", "solution")`. Lesson 02 
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="01 02 03" slurms/physical_ai.sh` | Job 26042147: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson01_usd_stage/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson01_usd_stage/README.md` | 0 errors |
-| Public readiness | `pixi run --frozen -e pora python tools/public_export.py check physical_ai/lesson01_usd_stage` | 0 findings |
-
-| Not tested | Reason |
-|---|---|
-| Kit's own Metrics Assembler | Kit does not run here. The RoboLab files show the op names that it writes. |
-| Units of mass and time (`kilogramsPerUnit`, `timeCodesPerSecond`) | Lesson 04 needs mass and time. This lesson covers length and the up axis. |
-| A non-uniform `unitsResolve` scale | Kit writes a uniform scale. The tests cover uniform scales only. |

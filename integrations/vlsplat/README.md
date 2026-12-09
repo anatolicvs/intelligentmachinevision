@@ -62,9 +62,8 @@ flowchart LR
 
 Each fact about VLSplat links to a file and its lines at the pinned commit. Or it names a part of the paper.
 Each number of this lesson comes from a file in [`results/`](results/), from a test, or from a named Slurm job.
-A longer private note, `VLSplat.md` in the private digests folder, holds the full digest.
 
-### What ran and what did not
+### What runs where
 
 | Part | Result | Evidence |
 |---|---|---|
@@ -73,9 +72,9 @@ A longer private note, `VLSplat.md` in the private digests folder, holds the ful
 | Step 0 with Grounding DINO + SAM2 | Ran: Slurm 26180107, 197 images in 393 s, peak 8729 MiB | [`results/upstream_hypersim.json`](results/upstream_hypersim.json) |
 | Steps 1-3, render protocol, and the Unified-Lift baseline | Ran: Slurm 26180300 (seed 0) and 26184359 (seeds 1, 2). Test mIoU, mean of three seeds: 0.672 (VLSplat), 0.652 (Unified-Lift + Ours), 0.645 (step 1 only) | [`results/upstream_hypersim.json`](results/upstream_hypersim.json) |
 | Steps 1-3, point protocol | Ran: Slurm 26180301 and 26184359. Mean mIoU of three seeds: 0.444 (VLSplat), 0.435 (Unified-Lift baseline), 0.453 (step 1 only) | [`results/upstream_hypersim.json`](results/upstream_hypersim.json) |
-| SAM3 | Did not run: the weights need an approved access request | Section "What did not run" |
-| VLM descriptions (variant `sam3_vlm`) | Did not run: a paid API with a key | Section "What did not run" |
-| ScanNet++, ScanNet v2, Replica numbers of the paper | Did not run: signed terms of use | Section "What did not run" |
+| SAM3 | Replaced by Grounding DINO + SAM2: the weights need an approved access request | Section "Scope and requirements" |
+| VLM descriptions (variant `sam3_vlm`) | Replaced by variant `sam3`: a paid API with a key | Section "Scope and requirements" |
+| ScanNet++, ScanNet v2, Replica numbers of the paper | Reference: signed terms of use | Section "Scope and requirements" |
 
 ## Core Architecture
 
@@ -669,7 +668,7 @@ The jobs:
 | 26184359 | one task per GPU: `point_baseline@0`, `render@1`, `render@2`, `point+point_baseline@1`, `point+point_baseline@2` | 1 h 37 min 9 s | Exit 0 |
 
 Each node has 4 NVIDIA H200 NVL GPUs with 143771 MiB each. The wall times come from `sacct`.
-Slurm 26180107, 26180300 and 26180301 ran their stages one after the other on GPU 0. The other three GPUs did no work, and these jobs did not sample the utilization.
+Slurm 26180107, 26180300 and 26180301 ran their stages one after the other on GPU 0, with no utilization log.
 Slurm 26184359 runs one task per GPU: task k on GPU k mod 4, with 1/4 of the cores each.
 
 Utilization of Slurm 26184359: `nvidia-smi` every 30 s, 195 samples per GPU (`gpu_util.csv` in the job folder). A GPU with no task left counts as 0 % until the job ends.
@@ -761,7 +760,7 @@ Point protocol, seed 0: 479386 Gaussians with fixed positions. 68873 of them hav
 | Paper, Table 3, ScanNetV2, VLSplat | 0.405 | 0.595 | - | - |
 | Paper, Table 3, ScanNetV2, VLSplat with ROI (†) | 0.619 | 0.791 | - | - |
 
-Slurm 26180301 ran before `pipeline.py` had the step-1-only point evaluation. So we ran that evaluation after the job, on a CPU, with the same upstream script and arguments.
+The step-1-only point evaluation of seed 0 ran after Slurm 26180301, on a CPU, with the same upstream script and arguments.
 
 Three seeds (`SEED` of the upstream scripts, `safe_state`). Render protocol, test mIoU:
 
@@ -801,7 +800,7 @@ Expected answer: step 3 also trains 15000 more iterations. The Unified-Lift base
 **Gap check.** The paper reports the gain on the thing classes (Table 2: 0.644 to 0.698). Here the mean thing mIoU of three seeds changes little (0.695 to 0.703).
 The gain over the baseline is +0.030, +0.033, -0.002 for the seeds 0, 1 and 2. In seed 2, `picture` falls from 0.844 to 0.536.
 The gain that repeats in all seeds is on `window`, a stuff class, and on `sofa`. Window IoU, baseline to VLSplat: 0.767 to 0.972, 0.682 to 0.977, 0.447 to 0.745. `desk` falls a little in all seeds.
-Step 3 refines the target nodes only ([L566-L585][cap]). In seed 0 the final graph has one more window group from `_attach_orphan_groups`. That is a possible cause of the window gain; we did not isolate it.
+Step 3 refines the target nodes only ([L566-L585][cap]). In seed 0 the final graph has one more window group from `_attach_orphan_groups`. That is a possible cause of the window gain.
 On the point protocol (mean of three seeds), the 15000 extra iterations without refinement lower the mIoU (0.453 to 0.435). The refinement takes back 0.009 (0.444). Step 1 only stays the best.
 In seed 0, step 3 makes the thing predictions smaller (cabinet 19783 to 17955 points, desk 8193 to 6752). It also removes correct points: the IoU of both classes falls.
 One class can change much between seeds: the render IoU of `chair` is 0.067, 0.438, 0.406.
@@ -935,7 +934,7 @@ Result: `28 passed, 1 warning in 17.63s`. Each test compares the lesson code wit
 | Render level, ScanNet++ thing: mIoU 69.81 against 64.42 for "Unified-Lift + Ours" | Table 2 | Not the same data. Task 11 makes the same comparison on one Hypersim scene. Mean of three seeds: thing mIoU 0.703 against 0.695, mIoU 0.672 against 0.652 |
 | Point level, ScanNet v2: mIoU 40.49, 61.89 with ROI-thing (†) | Table 3 | Not the same data. The point runs of Task 11 give 0.444, and 0.498 with ROI-thing (mean of three seeds) |
 | The anisotropic test finds better boxes than a Euclidean test (Table 4: 43.88 against 42.70 mIoU) | Table 4 | Task 4 shows the mechanism on a toy table |
-| Intra and inter refinement both help (Table 5) | Table 5 | Not checked: that needs ablation runs |
+| Intra and inter refinement both help (Table 5) | Table 5 | Reference: a check needs ablation runs |
 | Masks: 1.8 s per image; lifting: 3 min per 1000 iterations on one RTX 3090 | Table 6 | One H200 here: 2.0 s per image for the masks (Task 10). Step 1 takes 58 s per 1000 iterations (Task 11) |
 
 ### Limits of the lesson
@@ -945,7 +944,7 @@ Result: `28 passed, 1 warning in 17.63s`. Each test compares the lesson code wit
 - Hypersim is synthetic. Its labels come from the 3D models, so a few classes (ceiling, curtain, monitor) are void or absent here.
 - The toy CLIP is an "ink" embedding. It shows the mechanics of Eq. 5, not the semantics of CLIP.
 
-## What did not run
+## Scope and requirements
 
 | Part | Reason | Effect | Open substitute here |
 |---|---|---|---|

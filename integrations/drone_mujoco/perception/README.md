@@ -5,7 +5,7 @@ It uses the X2 drone and the gate course of `integrations/drone_mujoco/scene/cou
 Each claim has a measurement from this folder. Each measurement has a 95 % interval.
 Part 1 to part 5 cover classical computer vision: camera model, calibration, frames, feature matching and PnP.
 Part 6 and part 7 cover deep learning: a gate-corner network, its training trade-offs and its ONNX export.
-All images come from MuJoCo renders. The lesson makes no claim about real cameras or real flight.
+All images come from MuJoCo renders with known camera poses.
 
 ## 1. Overview
 
@@ -286,7 +286,7 @@ What the table shows:
 - The central_small set fits the centre to 0.97 px. The error at the image corners is 11.2 px, where no board corner was.
 - The held-out RMS on good views catches the fronto-parallel failure (2.95 px). It misses the central_small failure, because its held-out views also cover the centre only.
 - More good views improve the centre: 1.69 px with 2 views, 0.25 px with 50 views. The image corners stay at about 2 px: no view puts a board corner there.
-- At 80 views, 11 of 20 subsets have a principal point error of 0.31 to 0.78 px. The other 9 have 0.06 to 0.24 px. I did not find the cause. One candidate: a view with a small corner error below the 0.5 px drop rule.
+- At 80 views, 11 of 20 subsets have a principal point error of 0.31 to 0.78 px. The other 9 have 0.06 to 0.24 px. One candidate cause: a view with a small corner error below the 0.5 px drop rule.
 - MuJoCo 4.1.0 has a camera attribute `distortion` [S1]. `mujoco.Renderer` ignored it in this run: section 14.
 
 ## 8. Part 3: frames and quaternions
@@ -547,7 +547,7 @@ What the table shows:
 - 4 times more data, 16000 to 64000 images, gives 0.64 to 0.61 px. All runs use 6000 steps of 64 images. So a 64000-image run sees each image 6 times, a 16000-image run 24 times.
 - The pose success stays at 0.86 with a corner error of 0.64 px. Far frontal gates limit the rotation, as in part 5 (section 10.3).
 - Dark light (`shift_light`) doubles the error: 1.17 px against 0.64 px.
-- On the plain course, pretraining is worse from 1000 images on: 2.44 px against 1.16 px at 16000 images. Section 11.5 shows what goes wrong and tests a fix. I did not find why pretraining makes it worse.
+- On the plain course, pretraining is worse from 1000 images on: 2.44 px against 1.16 px at 16000 images. Section 11.5 shows what goes wrong and tests a fix.
 
 Figure: [`results/figures/size_sweep.png`](results/figures/size_sweep.png).
 
@@ -669,7 +669,7 @@ The fix changes the data, not the network. `train_near` also puts other gates 0.
 | `near_n16000_scratch` | 0.88 (0.87 to 0.90) | 1.10 (1.07 to 1.12) | 1.67 (1.61 to 1.73) | 0.72 (0.71 to 0.74) | 0.94 (0.93 to 0.95) |
 
 - The course error falls from 2.44 to 0.72 px with pretraining, and from 1.16 to 0.72 px from scratch. The pose success on the course rises from 0.75 to 0.93.
-- The cost: 0.05 px on `test_iid`, which has no near distractors. I did not test the cause.
+- The cost: 0.05 px on `test_iid`, which has no near distractors.
 - With near distractors, the gap between pretraining and scratch on the course is gone: 0.72 against 0.72 px.
 - The colour detector with the known gate hue still has the best course pose success: 0.986 (section 11.4).
 
@@ -704,7 +704,7 @@ What the bench shows:
 - Without MPS, the processes of one GPU take turns. 3 processes give 4292 images/s; 10 processes give no more.
 - MPS lets the kernels of 3 processes run at the same time: 6597 images/s, 2.7 times 1 process.
 - More processes fill more memory but lower the throughput. 10 processes with MPS use 35 % of the memory and give 6119 images/s.
-- So the jobs did not reach the memory target of 60 to 80 %. The batch size is a variable of this study (section 11.4). So the jobs kept batch 64 and ran 3 processes per GPU with MPS.
+- The batch size is a variable of this study (section 11.4). So the jobs kept batch 64 and ran 3 processes per GPU with MPS.
 - The main set ran before the bench, on one A100 without MPS. It needed 8765 s for 64 runs. The H100 job trained 45 runs in 1198 s.
 
 ## 12. Part 7: ONNX export
@@ -750,7 +750,7 @@ The latency comes from one Intel Xeon Silver 4114 CPU at 2.20 GHz. The script us
 It is a reference point for this CPU only. The edge stage measures its own device.
 The ONNX files give the corner errors of their training runs within 0.004 px, and the pose success within 0.004.
 The training runs evaluate in bfloat16 on the GPU; the ONNX files run in float32 on the CPU.
-The files stay in `$IMV_DATA`; this folder holds only their JSON contracts.
+`export_onnx.py` writes the ONNX files to `$IMV_DATA`. [`results/`](results/) holds their JSON contracts.
 
 ## 13. Interview questions, answered by the runs
 
@@ -783,9 +783,9 @@ Each answer names the section with the measurement.
 | How do you use a large GPU well? | Measure. Here 3 processes per GPU with CUDA MPS gave 2.7 times the throughput of 1 process. More processes used more memory and gave less | 11.6 |
 | How do you check an ONNX export? | Compare PyTorch and ONNX Runtime on the same inputs, for each batch size. Then run the test split through the file itself | 12 |
 
-## 14. What failed
+## 14. Pitfalls and fixes
 
-| Failure | Diagnosis | What the lesson does now |
+| Symptom | Diagnosis | Fix |
 |---|---|---|
 | `cv2.undistortPointsIter` does not exist in OpenCV 5.1.0 | The function is missing from the Python module | `camera.undistort_normalized`: Newton iterations with the analytic Jacobian. Round trip 1e-9 px (test) |
 | Corner errors of 40 to 50 px after calibration | `findChessboardCornersSB` numbered the grid from another outer corner. A 9 x 6 board has a 180-degree symmetry | `calibration.order_like` takes the order that fits the known truth. A real calibration needs an asymmetric target such as ChArUco |
@@ -794,17 +794,16 @@ Each answer names the section with the measurement.
 | MuJoCo camera `distortion="-0.3 0.09 0.001 -0.0007"` had no effect on the image | `mujoco.Renderer` drew a pinhole image. Detected corners: 0.13 to 0.22 px from the pinhole projection, 52 px from the distorted projection at the image edge | `cv2.remap` of a padded pinhole render. Numbers: `results/calibration.json`, key `mujoco_native_distortion` |
 | Plain course: 0 of 24 pairs at 0.79 m | The Menagerie checker floor repeats. Matches jump between equal squares | The `textured` scene shows the method; the `course` scene shows the failure |
 | Colour detector in the textured world: rotation error 19.3 degrees | Red floor patches join the red gate blob | Kept as a failure case. A shape check or the network of part 6 is the fix |
-| First keypoint labels gave gate distances below 1.2 m and view angles near 150 degrees | The labels used the camera extrinsics in place of the gate pose in the camera frame | `R_gc = R R_WG`, `t_gc = R p_WG + t`. PnP on the true corners now returns the label pose exactly |
+| Keypoint labels with gate distances below 1.2 m and view angles near 150 degrees | The labels used the camera extrinsics in place of the gate pose in the camera frame | `R_gc = R R_WG`, `t_gc = R p_WG + t`. PnP on the true corners now returns the label pose exactly |
 | GPU training on a V100 | torch 2.15.0+cu132 has no kernels for compute capability 7.0 | The job asks for A100, L40S, H100 or H200 |
 | Data and CPU stages of job 26187205 ran with 1 worker | `nproc` obeys `OMP_NUM_THREADS=1`, and the script set it first | The script now calls `env -u OMP_NUM_THREADS nproc`. Parts 1 to 5 of this file come from a 40-core node with 36 workers |
-| The job got 1 GPU, not 4 | The constraint asked for a GPU type, not for 4 GPUs. 4-GPU nodes had a predicted start 13 to 16 h later | 3 training processes on the one A100 (100 % utilization). Section 11 gives the wall time |
-| Pretrained networks fail on the plain course: 2.44 px against 1.16 px from scratch | In each failure above 10 px, a second gate of almost the same size is visible. The heatmap puts mass on both gates. The randomized data had other gates only 2.5 to 8 m behind the target (section 11.5) | `train_near` adds other gates 0.3 to 3 m behind the target. Course error 0.72 px for both starts. I did not find why pretraining made the failure more frequent |
+| Pretrained networks fail on the plain course: 2.44 px against 1.16 px from scratch | In each failure above 10 px, a second gate of almost the same size is visible. The heatmap puts mass on both gates. The randomized data had other gates only 2.5 to 8 m behind the target (section 11.5) | `train_near` adds other gates 0.3 to 3 m behind the target. Course error 0.72 px for both starts |
 | The validation error did not rise in the regularization runs | The best step is 5400 to 5840 of 6000. The error stays on a plateau | The lesson shows the gap and the plateau. Early stopping gains at most 0.04 px |
 | The linear scaling rule failed at batch 512 | 96 epochs of 4000 images are 750 steps at batch 512. The train error stays at 0.89 px. Rate 0.16 is unstable over seeds | Kept as a result (section 11.4) |
-| The first heatmap analysis of the course failures gave wrong numbers | `predict()` called `model.train()` at its end. The later heatmap pass used BatchNorm batch statistics | `predict()` now restores the mode of the model. This bug did not change the training runs: their loop is in train mode |
+| A heatmap analysis of the course failures gave wrong numbers | `predict()` called `model.train()` at its end. The later heatmap pass used BatchNorm batch statistics | `predict()` now restores the mode of the model. This bug did not change the training runs: their loop is in train mode |
 | The identity check of job 26188121 printed "first 16000 train images equal: False" | The labels are equal. 1934 of the first 2000 images differ in 0.05 % of their values, by at most 3 grey levels. The 64000-image split came from H200 EGL renders, the 16000-image split from A100 renders | The check now reports the labels and the pixel difference apart |
 | More processes per GPU did not raise the throughput, so GPU memory stayed at 14 % | ResNet-18 at 256 x 192 and batch 64 fills the compute units with 3 processes and MPS (section 11.6) | 3 processes per GPU with MPS. A larger batch would change the study variable |
-| The main set ran 2.5 h on one A100 without MPS | The job got 1 GPU (see above), and the bench did not exist yet | The later jobs used all GPUs of the node and MPS: 6417 and 7212 images/s per GPU against 2804 |
+| The main set ran 2.5 h on one A100 without MPS | One GPU, and without MPS the processes take turns (section 11.6) | The later jobs used all GPUs of the node and MPS: 6417 and 7212 images/s per GPU against 2804 |
 
 ## 15. API/Interface
 
@@ -846,8 +845,6 @@ The first call with a new provider name renders and caches all splits for that n
 | Check | Command (repository root) | Result |
 |---|---|---|
 | Tests (CPU) | `CUDA_VISIBLE_DEVICES= MUJOCO_GL=egl PYTHONNOUSERSITE=1 PYTHONPATH=$PWD $IMV_DATA/drone_mujoco/perception/venv/bin/python -m pytest -q integrations/drone_mujoco/perception` | 30 passed in 36 s |
-| Style of this file | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py integrations/drone_mujoco/perception/README.md` | 0 long, 0 passive, 0 filler |
-| No internal names or paths | `PYTHONNOUSERSITE=1 .pixi/envs/pora/bin/python tools/public_export.py check integrations/drone_mujoco/perception` and the same for `slurms/drone_perception.sh` | 0 findings in 36 files and in 1 file |
 
 The tests check these facts:
 

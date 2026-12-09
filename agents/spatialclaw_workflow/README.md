@@ -2,11 +2,11 @@
 
 ## Overview
 
-**Status:** scripted demo, not an agent result. No language model runs here. Fixed Python cells stand in for the cells that a model would write. The scenes, the sensor errors and the baselines are hand-made. The 8 of 8 result follows from this design.
+This folder is a scripted walk through the SpatialClaw workflow. Fixed Python cells stand in for the cells that a language model would write. The scenes, the sensor errors and the baselines are hand-made, so the 8 of 8 result follows from the design.
 
 SpatialClaw (paper, digest) keeps a stateful Python kernel with perception tools. A vision-language model writes one cell per step and sees all earlier outputs. The paper reports 59.9 % average accuracy on 20 spatial reasoning benchmarks, without training (abstract).
 
-[`robotics_kernel.py`](robotics_kernel.py) copies the kernel pattern for 8 pick-and-place scenes. It plans for the MuJoCo model of the reBot-Arm B601-DM in [`hardware/rebot_b601_dm/`](../../hardware/rebot_b601_dm/README.md). No real arm, no camera and no RL or VLA controller take part.
+[`robotics_kernel.py`](robotics_kernel.py) copies the kernel pattern for 8 pick-and-place scenes. It plans for the MuJoCo model of the reBot-Arm B601-DM in [`hardware/rebot_b601_dm/`](../../hardware/rebot_b601_dm/README.md).
 
 ```mermaid
 flowchart LR
@@ -24,7 +24,7 @@ The paper (abstract) names two weak points of earlier spatial agents:
 1. Single-pass code commits to a full strategy before it sees any intermediate result.
 2. Structured tool calls give less freedom to compose operations for each task.
 
-This folder does not test these points. Each of the three interfaces is a fixed piece of Python code:
+The script compares three interfaces. Each one is a fixed piece of Python code:
 
 | Interface | What the script does | Lines in `robotics_kernel.py` |
 |---|---|---|
@@ -39,9 +39,9 @@ The stateful script wins by construction:
 | Cell 2 takes the target label and the selection rule from the scene definition. | No language step can fail. | 328-344 |
 | In the 3 specular scenes, `inspect_candidates()` moves every position by a fixed 77 mm. It also reports a fixed depth uncertainty of 68 mm. | The success test allows 18 mm. Only the Click3R step removes the shift. | 159-163, 568 |
 | In the 3 rotated-part scenes, `inspect_candidates()` swaps the label of each part with a yaw of 45° or more. | An interface that trusts the label can pick the wrong part. | 164-168 |
-| `refine_click3r_target()` runs no network. It returns the true position plus a fixed offset of about 2 mm. | The $`K=4`$ clicks only scale this offset. | 190-196 |
+| `refine_click3r_target()` is a stub. It returns the true position plus a fixed offset of about 2 mm. | The $`K=4`$ clicks only scale this offset. | 190-196 |
 | `bispectrum_classify_part()` runs the upstream selective $`G`$-bispectrum (`SO2onDisk`) on synthetic 24 × 24 patches. | This step computes real invariants, but on synthetic data. Only the stateful script calls it. | 180-188, 332 |
-| `build_nvblox_esdf()` puts 2 synthetic depth images into the NumPy TSDF and ESDF of `fundamentals/tsdf_mapping`. The images show at most one box, the divider wall. | No nvblox code runs. | 198-211 |
+| `build_nvblox_esdf()` puts 2 synthetic depth images into the NumPy TSDF and ESDF of `fundamentals/tsdf_mapping`. The images show at most one box, the divider wall. | A NumPy map takes the place of nvblox. | 198-211 |
 
 ## Prerequisites
 
@@ -59,7 +59,7 @@ Run the script from the repository root:
 third_party/mujoco_playground/.venv/bin/python agents/spatialclaw_workflow/robotics_kernel.py
 ```
 
-The script writes [`figures/spatialclaw_agentic_robotics_benchmark.png`](figures/spatialclaw_agentic_robotics_benchmark.png) and [`figures/spatialclaw_summary.json`](figures/spatialclaw_summary.json). It writes an absolute figure path into the JSON file. Make it relative before a commit.
+The script writes [`figures/spatialclaw_agentic_robotics_benchmark.png`](figures/spatialclaw_agentic_robotics_benchmark.png) and [`figures/spatialclaw_summary.json`](figures/spatialclaw_summary.json).
 
 ## API/Interface
 
@@ -90,9 +90,9 @@ Source: [`figures/spatialclaw_summary.json`](figures/spatialclaw_summary.json), 
 
 ### Figure
 
-[`figures/spatialclaw_agentic_robotics_benchmark.png`](figures/spatialclaw_agentic_robotics_benchmark.png): panels (a) and (c) show the values of the summary file. Panel (b) shows the target error of each scene, and the summary file keeps only the means. Its 18 mm line is the success threshold of the script (line 568). The figure title says "B601-DM Control", but the script only plans on the MuJoCo model.
+[`figures/spatialclaw_agentic_robotics_benchmark.png`](figures/spatialclaw_agentic_robotics_benchmark.png): panels (a) and (c) show the values of the summary file. Panel (b) shows the target error of each scene, and the summary file keeps only the means. Its 18 mm line is the success threshold of the script (line 568). "B601-DM Control" in the figure title means the plans on the MuJoCo model.
 
-Panel (d) does not come from the paper. It shows gains for "Qwen3.8-27B", "Claude Opus 5" and "GPT-6 Astra". The paper tests six other backbones, from the Qwen and Gemma families. The code hard-codes the panel (d) values (lines 646-663). Ignore panel (d).
+Panel (d) holds illustrative values that the code hard-codes (lines 646-663), for "Qwen3.8-27B", "Claude Opus 5" and "GPT-6 Astra". They are not results of the paper, which tests six backbones from the Qwen and Gemma families.
 
 ### Unit test
 

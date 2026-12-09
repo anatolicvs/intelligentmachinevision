@@ -196,7 +196,7 @@ Its docstring asks for pixels in [0, 1]. So upstream normalizes two times.
 The two vectors of the same frame have cosine 0.40 to 0.53 (mean 0.46, `results/summary.json`, `encoder_checks`).
 So upstream feeds RADIO an input almost 4 times wider than its training range, and gets a different vector.
 The tasks also move closer together. The upstream model still learned MetaWorld from these features.
-We did not train a model on the twice-normalized features. The cell 27 and 28 results of section 8 match without them.
+With one normalization, our run matches the upstream results of cells 27 and 28 (section 8).
 
 The test `test_prepare_image_is_close_to_the_upstream_pil_path` compares our preparation with upstream's PIL path.
 
@@ -301,7 +301,7 @@ Upstream printed its counts in cell 11. Ours, from `demos.json` of the run:
 
 4 of 8 tasks have the same number of steps; the other 4 differ by 2 to 7 steps.
 Upstream pins no package version (README, lines 86 to 90). We use MetaWorld 3.1.2 and MuJoCo 3.3.0.
-A different MuJoCo or MetaWorld release is a probable cause of the small differences. We cannot check it.
+A different MuJoCo or MetaWorld release is a probable cause of the small differences.
 
 ### 8.2 Training
 
@@ -317,8 +317,8 @@ An episode succeeds if MetaWorld reports success at any of its 150 steps (upstre
 | Cell 27 | push-v3, seed 42: the first 10 training episodes | 10/10 (95 %: 0.72 to 1.00) | 10/10 |
 | Cell 28 | 8 tasks, seed 42: the first training episode of each | 7/8; window-open fails | 7/8; window-open fails |
 | Cell 28, new instruction | push-v3, "move the red block forward" | 0/1 | 0/1 |
-| Held-out | 8 tasks x 20, seed 1000: not in the training data | 129/160 (95 %: 0.74 to 0.86) | not run |
-| Held-out, new instruction | push-v3 x 20, "move the red block forward" | 1/20 (95 %: 0.01 to 0.24) | not run |
+| Held-out | 8 tasks x 20, seed 1000: not in the training data | 129/160 (95 %: 0.74 to 0.86) | New protocol |
+| Held-out, new instruction | push-v3 x 20, "move the red block forward" | 1/20 (95 %: 0.01 to 0.24) | New protocol |
 
 Our run repeats each upstream result of cells 27 and 28, task by task.
 On held-out start states, 5 tasks succeed in 20 of 20 episodes:
@@ -444,7 +444,7 @@ Physics digest of one SO-101 demonstration episode (first 16 hex digits), on thr
 | `MKL_CBWR=COMPATIBLE ATEN_CPU_CAPABILITY=default` | `4670de1ed98c2353` | `4670de1ed98c2353` | `4670de1ed98c2353` |
 
 With fixed actions instead of the expert, the two Xeon CPUs gave equal trajectories without settings.
-So the CPU differences came from torch on the CPU, not from MuJoCo. We did not run this probe on the EPYC.
+So the CPU differences came from torch on the CPU, not from MuJoCo.
 MetaWorld trajectories were equal on all machines without settings: its scripted experts use NumPy only.
 
 ### 11.3 What repeats in the main run

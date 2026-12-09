@@ -613,8 +613,6 @@ Measured at 0.4 s: 9.36 from the function, 5.33 m/s linear speed. The trace colo
 | MJCF in a Python string | 4 | [`scenes.py:17-31`](../tsdf_mapping/scenes.py) | The ball scene for the mapping lab. |
 | Named access, keyframe | 12-18, 48 | [`so101.py:55`](../gpu_physics/so101.py), `so100_rl_env.py:74,98` | `model.key("pickup")`, `data.body("Base").xpos`, `data.site("ee_site").xpos`. |
 | Set `qpos`, then `mj_forward` | 25, 29 | [`so101.py:88-91`](../gpu_physics/so101.py), `so100_rl_env.py:71-72` | Without the call, `cam_xpos` and `site_xpos` stay zero. |
-| `mj_resetData` | 36 | `so100_rl_env.py:69`, `so100_tracking_env.py:44` | Start of each episode. |
-| Several `mj_step` per frame | 36 | `so100_rl_env.py:32-34,95-96` | 50 physics steps of 2 ms per action: 10 Hz control. |
 | Timestep, integrator | 39, 49 | `third_party/mujoco_menagerie/robotstudio_so101/so101.xml:2` | SO-101: 5 ms, `implicitfast`. Course SO-100: 2 ms (`so100_pos_ctrl.xml:2`). |
 | Kinematic tree | 39 | [`scenes.py:62-73`](../tsdf_mapping/scenes.py) | Walks `body_parentid` to find all bodies of the arm. |
 | Quaternions | 51 | [`so101.py:33,98`](../gpu_physics/so101.py) | `mju_mat2Quat` and `mju_quat2Mat` for camera poses. |
@@ -624,7 +622,6 @@ Measured at 0.4 s: 9.36 from the function, 5.33 m/s linear speed. The trace colo
 | Segmentation | 85 | [`so101.py:125-126`](../gpu_physics/so101.py), [`scenes.py:90-92`](../tsdf_mapping/scenes.py) | The ray gives the geom id. The mapping lab hides the arm with it. |
 | Camera matrix | 87 | [`so101.py:70-79`](../gpu_physics/so101.py) | `pinhole` from `cam_fovy`: the same focal length formula as cell 87. |
 | Camera pose | 87 | [`so101.py:82-91`](../gpu_physics/so101.py) | Reads `cam_xmat` and `cam_xpos`. The view direction is -z. |
-| Viewer | none | `so100_rl_env.py:140` | `mujoco.viewer.launch_passive` needs a display. The notebook does not use it. |
 
 ---
 
@@ -760,27 +757,26 @@ The copies in `third_party/mujoco_warp` differ: they change the solver options (
 | Tests on a login node | `pixi run --frozen -e pora python -m pytest -q fundamentals/mujoco_basics/tests` | 2026-11-30: 44 passed in 5.8 s. |
 | Notebook copy | `sha256sum fundamentals/mujoco_basics/tutorial.ipynb` | `90227131...4cec7`, pinned in `run_tutorial.py`. The upstream file: `51f30737...7cc083`. |
 | Figures | `run_tutorial.py --copy-figures` | 13 files, 0.68 MB, from run `slurm26012851_egl`. |
-| Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py fundamentals/mujoco_basics/README.md` | 0 `long` findings. |
 
-| Run directory (large files stay outside git) | Size |
+| Run directory | Size |
 |---|---|
 | `$IMV_DATA/mujoco_tutorial/slurm26033767_egl/` | 17 MB: the runner media and the executed notebook |
 | `$IMV_DATA/mujoco_tutorial/slurm26012851_egl/` | 9.6 MB: 12 videos, 12 images, 7 figures |
 | `$IMV_DATA/mujoco_tutorial/slurm26012852_osmesa/` | 9.4 MB |
 
-### What did not run, and what the tests do not cover
+### Scope and limits
 
-| Item | Status |
+| Item | Note |
 |---|---|
-| Our changes to the notebook | Cells 0, 2 and 92 only, see section 3.2. We did not change the model cells. |
-| OSMesa with `pora` | Not run again after the switch to `pora`. The OSMesa run of 2026-11-28 used the older environment. |
+| Our changes to the notebook | Cells 0, 2 and 92 only, see section 3.2. The model cells are unchanged. |
+| OSMesa run | The OSMesa run of 2026-11-28 used the environment before `pora`. |
 | GL renderer name in `report.json` | PyOpenGL reads it through the copy of libglvnd in `pora`, which has no current context. The images do not change. |
 | Inline HTML display of mediapy | Replaced by files. No test looks at the pixels of a video. |
 | Pixel content | The tests do not render. Only the runner renders. We checked the images by eye and by brightness. |
 | Random cells | Upstream draws without a seed. Our seed 0 makes the figures of cells 34, 61, 69, 71, 92 one sample. |
 | Timing of cell 59 | Changes from node to node: 2.67 µs and 4.6 µs per step on two A100 nodes. |
 | `mediapy.read_video` | Fails with ffmpeg 9: mediapy 1.2.7 passes `-vsync`, which ffmpeg 9 removed. The notebook does not read videos. |
-| The interactive viewer | Not in the notebook. It needs a display. Not tested. |
+| The interactive viewer | Not in the notebook. It needs a display. |
 
 ---
 

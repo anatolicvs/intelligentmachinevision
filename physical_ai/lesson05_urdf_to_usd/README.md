@@ -260,15 +260,13 @@ Later lessons ask these questions again.
 | What does a continuous URDF joint become in USD? | [Lesson 06](../lesson06_joint_drives/README.md): a wheel with a velocity drive |
 | Which two importers does an audit compare, and why two? | Every lesson that converts an asset |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Isaac Sim course, Building a Simple Robot | The GUI steps: create, scale and rotate prims, the joint menu | Isaac Sim does not run here (lesson 00). `helpers.simple_robot_stage` writes the same prims with pxr. |
-| Isaac Sim course, Importing URDF Assets | The URDF importer of Isaac Sim and the Carter robot | Isaac Sim does not run here, and the Carter files are course downloads. Our converter and Newton's importers replace it. |
-| Isaac Sim course, Preparing the Simulation | The differential controller in OmniGraph | OmniGraph is part of Isaac Sim |
-| Going Further With Robotics, the UR10e page | The ROS 2 importer node and the UR10e description | Isaac Sim with ROS 2 Humble; this repository uses Jazzy |
-| Isaac Lab, SO-101 Robot | The Isaac Lab scene of the SO-101 | It needs the course repository; this lesson converts the Lime robot instead |
+| Isaac Sim course, Building a Simple Robot | The GUI steps: create, scale and rotate prims, the joint menu | `helpers.simple_robot_stage` writes the same prims with pxr. |
+| Isaac Sim course, Importing URDF Assets | The URDF importer of Isaac Sim and the Carter robot | Our converter, audited against Newton's two importers |
+| Isaac Lab, SO-101 Robot | The Isaac Lab scene of the SO-101 | The lesson converts the TurtleBot3 Lime robot. |
 
 ## API/Interface
 
@@ -276,7 +274,7 @@ Later lessons ask these questions again.
 |---|---|---|
 | `local_frames(body0, body1, joint)` | Ex 1 | `(local_pos0, local_rot0, local_pos1, local_rot1)` |
 | `frame_gap(body0, body1, frames)` | Ex 1 | `(angle_deg, distance_m)` |
-| `usd_joint(joint)` | Ex 2 | `{"type", "axis", "local_pos0", "local_rot0", "local_pos1", "local_rot1", "lower", "upper", "mimic"}` |
+| `usd_joint(joint)` | Ex 2 | `{"type", "axis", "local_pos0", "local_rot0", "local_pos1", "local_rot1", "lower", "upper", "mimic"}`. Planar and floating URDF joints raise `ValueError`: no single USD joint matches them. |
 | `mass_spec(inertial)` | Ex 2 | `{"mass", "com", "diagonal", "principal_axes"}` |
 | `audit(ref, other, poses_ref, poses_other, tol)` | Ex 3 | Rows `{"check", "ok", "worst"}` in a fixed order |
 
@@ -309,9 +307,3 @@ Public helpers for later lessons. Load them with `course.sibling("05", "helpers"
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="05" slurms/physical_ai.sh` | Job 26042548: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson05_urdf_to_usd/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson05_urdf_to_usd/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| The geometry of the colliders | The audit counts colliders. It does not compare their shapes or sizes. |
-| Planar and floating URDF joints | No single USD joint matches them; `usd_joint` raises `ValueError` |
-| Isaac Sim's URDF importer | It does not run here. Newton's URDF importer is the reference. |

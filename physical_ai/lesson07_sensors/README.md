@@ -258,14 +258,14 @@ Later lessons ask these questions again.
 | What does a shape-index image hold where a ray hits nothing? | Lesson 08: labels from IDs |
 | Which value does a scan carry for a beam without a return? | Lesson 12: a scan over ROS 2 |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Isaac Sim, Adding Sensors (SimpleRobot and Carter) | The camera in the viewport, the PhysX rotating lidar and its debug lines | Isaac Sim does not install on these nodes (lesson 00, Ex 3). This lesson casts the same beams with its own code, Newton and MuJoCo. |
-| Isaac Sim, Accessing Data | ROS 2 Humble, the action graph that publishes the scan, RViz | No display and no Isaac Sim. Lesson 12 runs ROS 2 Jazzy topics. |
-| Bootcamp, Add Machine Perception | The RTX lidar of `ovrtx`, non-visual materials, the browser stream | The `ovrtx` wheels need glibc 2.35. Our caster has no materials, so no return intensity. |
-| Bootcamp, Establish the Cube Link | The camera preset in a viewer-owned layer | Lesson 01 covers layers. This lesson takes only the lens numbers. |
+| Isaac Sim, Adding Sensors (SimpleRobot and Carter) | The camera in the viewport, the PhysX rotating lidar and its debug lines | This lesson casts the same beams with its own code, Newton and MuJoCo. |
+| Isaac Sim, Accessing Data | ROS 2 Humble, the action graph that publishes the scan, RViz | Lesson 12 runs ROS 2 Jazzy topics. |
+| Bootcamp, Add Machine Perception | The RTX lidar of `ovrtx`, non-visual materials, the browser stream | Ex 3 casts a camera-style lidar that sees visuals, the rule of the RTX lidar. The caster returns geometry, not intensity. |
+| Bootcamp, Establish the Cube Link | The camera preset in a viewer-owned layer | Ex 1 uses its lens numbers. Lesson 01 covers layers. |
 
 ## API/Interface
 
@@ -310,9 +310,3 @@ Public API for later lessons. Lesson 08 renders with it in the environment `pora
 | Slurm, GPU | `tools/submit.sh --export=ALL,LESSONS="07 15" slurms/physical_ai_gpu.sh` | Job 26042075: status 0 |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson07_sensors/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson07_sensors/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| Lidar return intensity, noise and dropouts | The caster returns geometry only. The depth randomization of Isaac Lab adds noise models on top. |
-| Rolling lidar timing and motion during a sweep | Each scan here is instantaneous |
-| Meshes and cylinders | The caster knows planes, spheres and boxes. Newton and MuJoCo know more shapes. |

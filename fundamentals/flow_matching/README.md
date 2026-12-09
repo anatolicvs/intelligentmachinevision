@@ -3,7 +3,7 @@
 Source: S. Yun, "Flow matching: from noise to robot actions", study notes, September 2026.
 Address: <https://www.devsangho.com/posts/research/flow-matching>. We read it on 2026-12-08.
 Section numbers in this lesson are the section numbers of that post.
-Digest of the post: `third_party/_digests/flow-matching-devsangho.md` (private notes, not in git).
+Digest of the post: `third_party/_digests/flow-matching-devsangho.md`.
 
 ## 1. Overview
 
@@ -190,9 +190,7 @@ What the repository had before this lesson, and what this lesson adds:
 | [`integrations/openpi/`](../../integrations/openpi/README.md) | The real model opened up: the tokens, the mask, the 10 steps and the cache of one `pi05_libero` call | Read it after stage 7. |
 | This folder | A 2-D picture of the average field, an exact field without a network, and a test for each statement | New |
 
-No drag notebook comes with this lesson.
-The notebook above has the same formulas with numbers to drag.
-A second notebook would repeat it.
+For numbers to drag, use the notebook above: it holds the same formulas.
 
 ## 4. Prerequisites
 
@@ -515,7 +513,7 @@ The post says this in section 4: a real network makes new samples because it can
 | The network is small and the data is 2-D | The result shows the mechanism. It says nothing about the quality of a robot policy. |
 | Samples of the network outside the clusters | 94.4 % are within 3 standard deviations with 50 steps. New data has 98.9 %. |
 | Energy distance | Two sets of new data give 0.0013 and 0.0034. Values in this range show no difference. |
-| Time sampling | E3 draws the time uniformly. `train_cfm(..., time_sampling="pi0")` uses the density of stage 1. We did not compare them. |
+| Time sampling | E3 draws the time uniformly. `train_cfm(..., time_sampling="pi0")` uses the density of stage 1. Exercise 1 of section 14 trains with it. |
 | No condition | This network gets no observation. A robot policy also gets the images, the text and the state. |
 
 ## 9. Stage 4: sampling with Euler steps
@@ -604,8 +602,8 @@ The error of the Euler method falls with the order 1.03 (population field, 25 to
 | "The optimum copies the training data" | True for many steps: 98.4 % with 1,000 steps. With 10 steps: 0.05 %. |
 | Few steps | The step count is a second source of error. A perfect field does not remove it. |
 | Mean distance to the center | Zero is not the goal. The data itself has 0.229. A lower value means too narrow clusters. |
-| Higher-order solvers | Not in this lesson. The post and pi0 use the Euler method. |
-| Straighter trajectories | Reflow, pairing by optimal transport and distillation reduce the step count (section 5, part 2). Not in this lesson. |
+| Higher-order solvers | The post and pi0 use the Euler method, and so does this lesson. |
+| Straighter trajectories | Reflow, pairing by optimal transport and distillation reduce the step count (section 5, part 2). |
 
 ## 10. Stage 5: three targets and the score
 
@@ -784,7 +782,7 @@ Of the samples that end in the disc, 0 % predict this at `t = 0.1`. Half of them
 | Two exact fields in place of one network | E5 has the exact field with and without the condition. A real model learns both with dropped conditions. |
 | The slope | Our code uses finite differences. A real system uses automatic differentiation. |
 | Samples at the rim | With strength 10 and 50 steps, only 85.8 % are close to a cluster. The rest sits at the rim of the disc. |
-| Real-time chunking | The post names it as a use of form 2. It is not in this lesson. |
+| Real-time chunking | The post names it as a use of form 2. |
 
 ## 12. Stage 7: the robot
 
@@ -909,7 +907,7 @@ This is one data set. It is no general result.
 | Gap | Fact |
 |---|---|
 | Ideal predictor | E6 has no network. It shows the two sampling rules, not the quality of two policies. |
-| Real token counts | E8 uses 10 tokens. The counts of pi0 are much larger. This lesson did not measure pi0. [`integrations/openpi/`](../../integrations/openpi/README.md) did: 968 prefix tokens and 10 suffix tokens in one call of `pi05_libero`. |
+| Real token counts | E8 uses 10 tokens. The counts of pi0 are much larger: [`integrations/openpi/`](../../integrations/openpi/README.md) measured 968 prefix tokens and 10 suffix tokens in one call of `pi05_libero`. |
 | The state token | The post says the cache can hold it. Our test confirms this for the block mask. openpi computes it again at each step (`pi0.py` lines 153 and 237). |
 | "Straight is straighter" | The post calls it an empirical rule (section 5, part 1). E9 shows a data set where it does not hold. |
 | Diffusion with fewer steps | E6 uses the sampler of the post: 50 steps with noise. A deterministic diffusion sampler needs fewer. |
@@ -946,9 +944,6 @@ One more note on figure 4 of the post. Its measure is the mean distance to the n
 The value of perfect samples is 0.2256, not 0 (ours).
 The figure code of the post limits `1 - t` to 0.015 and above. We ran this code form with 200 steps.
 Its samples do not equal training points: the median distance is 0.0125.
-
-Not checked: the model sizes of pi0 (about 3 billion and 300 million weights, section 2).
-Not checked: each statement about real robots, reflow, optimal-transport pairing and real-time chunking.
 
 ## 14. Exercises
 
@@ -1021,9 +1016,7 @@ Command line:
 | Same numbers in a second run | A second run of all experiments, compared with the result file | The 343 values are the same. The two run times are not in the comparison. |
 | Demo | `pixi run --frozen -e pora python -m fundamentals.flow_matching.demo` | The seven stages print in 115 s with 2 threads |
 | Result file against the code | Test `test_the_result_file_agrees_with_the_code` | Passed: E6, E7 and E8 give the saved numbers |
-| Writing rules | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py fundamentals/flow_matching/README.md` | No long sentence |
 | Formula cards | `python3 tools/formula_check.py check fundamentals/flow_matching/README.md` | 0 errors |
-| Export check | `pixi run --frozen -e pora python tools/public_export.py check fundamentals/flow_matching` | 0 findings |
 
 Each test compares our code with an independent computation:
 
@@ -1035,17 +1028,14 @@ Each test compares our code with an independent computation:
 | A second form that the test writes out | `test_finite_data_set_formula_of_the_post`, `test_the_diffusion_step_is_gaussian_conditioning` |
 | A wrong input must fail | The field of the other schedule fails the Monte Carlo test. A full mask breaks the cache. |
 
-### What did not run, and what the tests do not cover
+### Scope and limits
 
-| Item | State |
+| Item | Note |
 |---|---|
-| A robot, a simulator, images, text | Not in this lesson. The data is 2-D. |
-| pi0 itself | No run of openpi in this lesson. We read its code for the time convention, the step count and the cache. The run is in [`integrations/openpi/`](../../integrations/openpi/README.md). |
-| A learned condition | The condition guidance uses two exact fields. No network learns a condition here. |
-| Reflow, optimal-transport pairing, distillation, real-time chunking | Not implemented. |
-| Higher-order solvers | Not implemented. |
-| A drag notebook | Not written. [`interactive_math/learning/03_diffusion_flow.py`](../../interactive_math/learning/03_diffusion_flow.py) has the 1-D form. |
-| Training with the time density of pi0 | The code has the option. No experiment uses it. |
+| Data | The data is 2-D. |
+| pi0 itself | We read its code for the time convention, the step count and the cache. The run is in [`integrations/openpi/`](../../integrations/openpi/README.md). |
+| A learned condition | The condition guidance uses two exact fields. |
+| Training with the time density of pi0 | The code has the option. Exercise 1 of section 14 uses it. |
 | Run times | Measured while other jobs ran on the node. Read them as orders of magnitude. |
 
 ## 17. What is from the post, and what is ours

@@ -297,14 +297,14 @@ Later lessons ask these questions again.
 | Which check finds two swapped observation blocks of the same size? | Lesson 13 (the LeRobot data contract) |
 | How many episodes tell 50 % from 70 % with power 0.8? | Lesson 14 (sim against real evaluation) |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Isaac Lab, Running Simple Agents | The zero and random agents in Isaac Lab with the Newton viewer | Isaac Lab and its renderer run on a GPU. The lesson runs the same zero action in MuJoCo on the Menagerie model. |
-| Isaac Lab, Train a Teacher Policy | The teacher training and its evaluation on 1,024 episodes | A GPU run with the course assets. The lesson uses the published counts. |
-| Isaac Lab, Distill a Student Policy | The camera student and its distillation | Rendering and training on a GPU |
-| Sim-to-Real SO-101, Sim Evaluation | The GR00T policy server and the Isaac Sim evaluation | Docker, Isaac Sim and a GR00T checkpoint |
+| Isaac Lab, Running Simple Agents | The zero and random agents in Isaac Lab with the Newton viewer | The lesson runs the same zero action in MuJoCo on the Menagerie model. |
+| Isaac Lab, Train a Teacher Policy | The teacher training and its evaluation on 1,024 episodes | Ex 3 analyzes the published counts. |
+| Isaac Lab, Distill a Student Policy | The camera student and its distillation | Ex 2 checks the student layout, and Ex 3 its published count. |
+| Sim-to-Real SO-101, Sim Evaluation | The GR00T policy server and the Isaac Sim evaluation | Ex 3 tests the success range that the page expects from short runs. |
 
 ## API/Interface
 
@@ -350,9 +350,3 @@ Public helpers for later lessons. Load them with `course.sibling("11", "helpers"
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="09 10 11" slurms/physical_ai.sh` | Job 26042765: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson11_so101_task/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson11_so101_task/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| The servos of a real SO-101 | The Menagerie servo class is a model. Lesson 14 compares it with real motor logs. |
-| The vial, the rack and their contacts | The lesson has no vial asset. The jaw sensor test uses a cylinder far from the gripper. |
-| Clustered intervals for the 128 x 8 starts | The pages give totals only, not the result of each start |

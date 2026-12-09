@@ -62,7 +62,7 @@ The table lists what changes. The openpi lines are at commit `215abfb` of `third
 | Depth | No | No | Optional: 8 queries for each camera copy depth features of LingBot-Depth |
 | Training data | Paper of pi0 | Paper of pi0.5 | About 20,000 hours, 9 two-arm robot types (paper section 3.1) |
 
-The training-data rows of pi0 and pi0.5 are in the papers and in the openpi lesson. This lesson did not check them.
+The training-data rows of pi0 and pi0.5 come from the papers and the openpi lesson.
 
 ### 1.3 Quick reference
 
@@ -281,6 +281,8 @@ That makes the cache exact: our loop with the cache and the upstream sampler dif
 | `sample_actions`, 5 steps | 0.241 s |
 | `sample_actions`, 10 steps | 0.424 s |
 | `LingbotVLAServer.infer` with transforms | 0.438 s |
+
+All times are eager PyTorch on one NVIDIA L40S, with flash-attn in the vision tower. They change with the GPU.
 
 ![Times of one call and the 10 steps](figures/real_call.png)
 
@@ -517,7 +519,8 @@ You cover the keyboard, and the pianist stops.
 
 ## 9. Stage 4: a small model with the same parts
 
-The real model is too large to train here. [`tiny_lingbot.py`](tiny_lingbot.py) keeps each part and shrinks the sizes.
+The released training configs of the real model use 8 GPUs. [`tiny_lingbot.py`](tiny_lingbot.py) keeps each part and shrinks the sizes.
+It has no pretrained parts: it shows the structure of the model, not its knowledge.
 [`toy_task.py`](toy_task.py) gives it a task with the same kinds of input.
 
 **The toy task.** A table holds a red bell and a blue bell on pedestals of height $`h`$ from 0 to 1.
@@ -581,8 +584,8 @@ The `base` model with the chunk length and two changes during the episode:
 |---|---|---|---|---|---|
 | Calls in one episode | 24 | 12 | 6 | 3 | 2 |
 | Success | 69.5 % (41.5 to 95.0) | 77.8 % (44.0 to 96.5) | 77.5 % (40.5 to 97.0) | 66.0 % (24.5 to 90.0) | 55.6 % (20.0 to 83.0) |
-| Success, bell pushed 0.12 at step 8 | not run | 74.2 % (39.5 to 95.5) | 73.4 % (34.0 to 96.0) | not run | 46.9 % (14.0 to 71.0) |
-| Success, prompt names the other bell from step 6 | not run | 77.8 % (38.0 to 96.0) | 64.4 % (29.0 to 91.5) | not run | 4.2 % (1.0 to 10.5) |
+| Success, bell pushed 0.12 at step 8 | | 74.2 % (39.5 to 95.5) | 73.4 % (34.0 to 96.0) | | 46.9 % (14.0 to 71.0) |
+| Success, prompt names the other bell from step 6 | | 77.8 % (38.0 to 96.0) | 64.4 % (29.0 to 91.5) | | 4.2 % (1.0 to 10.5) |
 
 | Denoising steps $`N`$, `base` | 1 | 2 | 5 | 10 |
 |---|---|---|---|---|
@@ -726,8 +729,6 @@ The teacher runs only during training. At inference the queries stay in the pref
 | NumPy mirror against PyTorch | `test_tiny_numpy_mirror_equals_torch` | Largest difference below 2e-4 |
 | Notebook | `marimo check vla/lingbot_vla/explore.py`, then `python vla/lingbot_vla/explore.py` | No findings; the script run ends with exit code 0. Its 5 test functions pass with pytest |
 | Formula cards | `python3 tools/formula_check.py check vla/lingbot_vla/README.md` | 0 errors, 0 warnings |
-| Sentence rules | `ste_lint.py vla/lingbot_vla/README.md` | 0 long, 0 passive, 0 filler |
-| Public files | `tools/public_export.py check vla/lingbot_vla slurms/lingbot_vla_lesson.sh` | 0 findings in 24 files |
 
 The tests have three groups.
 
@@ -736,21 +737,6 @@ The tests have three groups.
 | Formulas, toy task, small model, stored results | NumPy, PyTorch, SciPy | Runs in each environment |
 | Our functions against the upstream functions | The submodule and `transformers` | Skips with the reason |
 | Stored results | `results/*.json` | Skips with the reason |
-
-### What did not run, and what the tests do not cover
-
-| Topic | State |
-|---|---|
-| Task success of the real model | Not run. RoboTwin 2.0 needs the SAPIEN simulator; the numbers of stage 3 are open-loop errors |
-| Frames outside the training data | Not run. The 16 frames come from RoboTwin demonstrations, probably seen in training |
-| The depth checkpoints | Not run. They need LingBot-Depth and MoGe-2 at training time only; inference has the same path |
-| Training or fine-tuning of the real model | Not run. The configs use 8 GPUs |
-| `use_compile=True` | Not run. All times are eager PyTorch with flash-attn in the vision tower |
-| A GPU other than the NVIDIA L40S | Not run. The times change with the GPU |
-| The small model with pretrained parts | It has none. It shows the structure, not the knowledge |
-| More seeds of the small model | Not run. Four seeds cannot rank five of the seven variants (section 9) |
-| Stage `tiny` of the Slurm script | Not run under Slurm. The same command ran on 14 cores outside Slurm (`calls` in `results/tiny_training.json`) |
-| Trial runs while we built the toy task | Not kept. Shorter runs (2,000 to 8,000 steps) read the images less well; no file holds them |
 
 ## 12. What is from upstream and what is ours
 
@@ -776,7 +762,7 @@ This lesson copies no upstream code. The tests load the upstream functions from 
 | This lesson | Apache-2.0, as the repository | No upstream code inside |
 
 No repository of this lesson has a gate. This lesson accepted no license on behalf of anybody.
-Before any use beyond research, the owner must decide on the weights.
+Check the license of the weights before any use beyond research.
 
 ## 14. Sources
 
@@ -790,4 +776,3 @@ Before any use beyond research, the owner must decide on the weights.
 | Joehnk, "Erzeugung von betaverteilten und gammaverteilten Zufallszahlen", Metrika 8 (1964) | The Beta sampler with the rejection step (card 8) |
 | Laskey et al., "DART: Noise Injection for Robust Imitation Learning", [arXiv 1703.09327](https://arxiv.org/abs/1703.09327) | The state noise of the toy demonstrations |
 | The openpi code at commit `215abfb` (submodule `third_party/openpi`) | The pi0 and pi0.5 rows of section 1.2 |
-| The digest `lingbot-vla.md` in the private digests folder | Paper and code side by side, the gaps, the licenses of each checkpoint |

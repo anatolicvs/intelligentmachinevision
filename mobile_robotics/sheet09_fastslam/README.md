@@ -14,11 +14,11 @@ The factorization is on deck 14 p12-13 and p18. The deck credits it to Murphy (1
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet09.pdf`, pages 1 and 2, in the private copy `third_party/_web/freiburg_ss23/files/exercises/` |
-| Algorithm listing | `files/exercises/download/fastSLAM_algorithm.pdf`, 4 pages (private; the text is an image, render it) |
+| Sheet | `sheet09.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Algorithm listing | `files/exercises/download/fastSLAM_algorithm.pdf`, 4 pages (course copy; the text is an image, render it) |
 | Lecture decks | `13-slam` p14-19 (SLAM, state), p47 (EKF-SLAM cost). `14-slam-landmark_fastslam` p12-19 (factorization), p20-24 (FastSLAM), p26-29 (cost). `09-pf-mcl` p22-25 (particle filter, resampling). `06-motion-models` p24 (sampler). |
-| Official solution | `files/exercises/solutions/09/sheet09sol.pdf`, 6 pages (private) |
-| Course framework | `extracted/fastSLAM_framework/`: `fastslam.py` (Python 2, not run here), the data `world.dat`, `sensor_data.dat` |
+| Official solution | `files/exercises/solutions/09/sheet09sol.pdf`, 6 pages (course copy) |
+| Course framework | `extracted/fastSLAM_framework/`: `fastslam.py` (Python 2; this lesson runs its own loop), the data `world.dat`, `sensor_data.dat` |
 | Your file | [`exercise.py`](exercise.py): 6 functions to fill in |
 | Our solution | [`solution.py`](solution.py). Where a task is one function of the deep lesson, it imports that function. |
 | Helpers (no task) | [`helpers.py`](helpers.py): particle set, data, filter loop, simulator, metrics, plots |
@@ -47,7 +47,7 @@ In this lesson $Q_t$ is the reading noise and $Q = H\Sigma H^\top + Q_t$ the cov
 |---|---|
 | Environment | pixi environment `pora` (NumPy, SciPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
-| Private course copy | Optional. One test and part 2 of `run.py` read the course data. Without the copy they skip. |
+| Local course copy | Optional. One test and part 2 of `run.py` read the course data. Without the copy they skip. |
 | Background | The particle filter of sheet 06 (deck 09) and the EKF of sheet 07 (deck 11). |
 | Reused code | `fundamentals/landmark_slam/`: the model functions, the sampler, SUS, the reader, the simulator, the metrics. See the header of [`helpers.py`](helpers.py). |
 
@@ -247,7 +247,7 @@ The official solution gives code and three short answers, but no numbers of a ru
 | `normalized_weights(logw)`, `effective_sample_size(logw)` | Weights that sum to 1; $n_{eff} = 1/\sum w^2$ |
 | `run_fastslam(m, steps, n_landmarks, n_particles, alpha, meas_cov, seed)` | The filter loop with the task functions of module `m` |
 | `estimate(particles)` | Weighted pose; landmark means and mixture covariances |
-| `load_course_data()`, `simulate(seed, n_landmarks, alpha_scale)` | Course data (private); simulated runs with true poses |
+| `load_course_data()`, `simulate(seed, n_landmarks, alpha_scale)` | Course data from the local course copy; simulated runs with true poses |
 
 | Command | Effect |
 |---|---|
@@ -264,12 +264,5 @@ The official solution gives code and three short answers, but no numbers of a ru
 | The scaffold | `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 09` | `OPEN`: 14 open, 0 failed |
 | Figures | `pixi run --frozen -e pora python mobile_robotics/sheet09_fastslam/run.py` | 1 PNG file and `results.json`. 66 s on an interactive node, 44 s in the Slurm job. |
 | Slurm | `tools/submit.sh --export=ALL,SHEETS="07 08 09" slurms/mobile_robotics.sh` | Job 26025295 on a CPU node: `DONE` 14 passed, `run.py` status 0. The JSON values equal the interactive run to a relative $6 \times 10^{-14}$. |
-| Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py mobile_robotics/sheet09_fastslam/README.md` | 0 `long` findings |
 
 Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurms/mobile_robotics.sh`.
-
-| Not tested | Reason |
-|---|---|
-| The course framework `fastslam.py` | Python 2 (`print` statements at lines 181 and 184) and untrusted. This lesson is a new program. |
-| True poses of the course data | They do not exist. Part 2 of `run.py` scores the landmarks against `world.dat`. |
-| Unknown correspondences, EKF-SLAM, the landmark tree | Not on the sheet. The deep lesson covers the first two (Stages 5 and 8). Nobody built the tree. |

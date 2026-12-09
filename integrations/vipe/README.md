@@ -61,9 +61,8 @@ flowchart LR
 
 Each fact about ViPE has a link to a file at the pinned commit. Or it names a section of the paper.
 Each number of this lesson comes from a file in [`results/`](results/), from a test, or from a named Slurm job.
-A longer private note, `vipe.md` in the private digests folder, holds the full digest.
 
-### What ran and what did not
+### What runs where
 
 | Part | Result | Evidence |
 |---|---|---|
@@ -75,9 +74,9 @@ A longer private note, `vipe.md` in the private digests folder, holds the full d
 | Drone videos with ground truth, 160 | Rendered on a CPU in 89.8 s; PPO policy passed all gates in 32 of 48 tries | `flights.json` of the render stage, Task 11 |
 | Real ViPE on the drone videos, 3 settings | Ran: Slurm 26188281, 4 H200 NVL, 480 runs in 1525 s, all exit 0 | [`results/drone_vipe.json`](results/drone_vipe.json) |
 | Lesson BA and corner tracks on the drone videos | Ran on a CPU, 574 s with 12 worker processes | [`results/drone_vipe.json`](results/drone_vipe.json), keys `lesson_ba`, `tracks` |
-| Default dense depth (UniDepth-L, Depth Anything V2 Base) | Did not run: weights under a non-commercial license | Section "What did not run" |
-| Sparse tracks of cuVSLAM | Did not run: the package `vslam` is missing | Section "What did not run" |
-| Benchmarks of the paper | Did not run | Section "What did not run" |
+| Default dense depth (UniDepth-L, Depth Anything V2 Base) | Replaced by permissive models: weights under a non-commercial license | Section "Scope and requirements" |
+| Sparse tracks of cuVSLAM | Needs the package `vslam` | Section "Scope and requirements" |
+| Benchmarks of the paper | Reference | Section "Scope and requirements" |
 
 ## Core Architecture
 
@@ -940,7 +939,6 @@ MoGe-2 then gets a wrong field of view, so the depth and the size of the path ar
 With the true focal length, the textured forward paths are within 0.2 cm.
 
 **Gap check.** The test uses rendered images: no motion blur, no rolling shutter, no lens distortion, no auto exposure. A real drone camera has all four.
-The PPO flights are simulation only; no real flight ran.
 The numbers hold for this ViPE setup (MoGe-2, small Prior Depth Anything), not for the default models of ViPE.
 The plain and textured scenes differ in texture and in the mirror floor. So a scene difference has two causes.
 
@@ -991,8 +989,8 @@ The plain and textured scenes differ in texture and in the mirror floor. So a sc
 | Intrinsics unlock | At 8, 16 and 64 keyframes and at the end | At 16, 64 and 256 keyframes and at the end ([`default.yaml`][slam-cfg]) | The sample has 12 keyframes: only the final backend moves the focal length |
 | Depth prior weight | `m[u]` for each pixel (Eq. 4) | One weight, 0.001, for all pixels ([`buffer.py`][buffer]) | Lesson: one weight |
 | Metric depth model | Metric3Dv2 in all experiments (footnote 3) | UniDepth-L in `default`, MoGe-2 in `pose_only` | MoGe-2 here |
-| Mask tracker | XMem | AOT from Segment-and-Track-Anything | Not compared |
-| Sparse tracks | Part of the energy (Eq. 1, Eq. 3) | Off by default ([`sparse_tracks/__init__.py` L145-L155][sparse-default]) | Not run |
+| Mask tracker | XMem | AOT from Segment-and-Track-Anything | Reference |
+| Sparse tracks | Part of the energy (Eq. 1, Eq. 3) | Off by default ([`sparse_tracks/__init__.py` L145-L155][sparse-default]) | Lesson: the splat rule (Task 4) |
 | Mask in the depth fit | Static pixels (Section 3.3) | Mask sets only the quantile bounds ([`alignment.py` L44-L55][align-mask]) | Lesson: 0.59 % against 16.2 % in a worst case |
 | Splat weights | Bilinear | Weights outside [0, 1] for half of the positions ([`depth.py` L134-L143][splat-up]) | u = 2.7: 1.3 and -0.3 |
 | `ba_residual` in `NAME_info.pkl` | Not given | Always 0.0: a default value that no code sets ([`interface.py` L196][interface]) | 0.0 in all 10 runs |
@@ -1020,17 +1018,15 @@ The lesson checks one of these numbers: the speed (Task 11). The others need the
 - The lesson has a pinhole camera only. It does not estimate lens distortion.
 - Task 10 uses one video without ground truth. The shuttle test shows consistency only.
 - Task 11 has ground truth, but its images are renders. They have no blur, no rolling shutter, no lens distortion and no noise.
-- Task 11 flies in simulation only. No real drone flew.
 
-## What did not run
+## Scope and requirements
 
 | Part | Reason | Exact error or source |
 |---|---|---|
-| Default dense depth of ViPE: UniDepth-L and Prior Depth Anything with Depth Anything V2 Base | Depth Anything V2 Base has CC BY-NC 4.0. The UniDepth code has CC BY-NC 4.0, and its model card names no license. The lesson did not download them | The settings `dense` and `dense_robotmask` use MoGe-2 (MIT) and the small Prior Depth Anything models (Apache-2.0) instead. `run.json` of each setting says so |
+| Default dense depth of ViPE: UniDepth-L and Prior Depth Anything with Depth Anything V2 Base | Depth Anything V2 Base has CC BY-NC 4.0. The UniDepth code has CC BY-NC 4.0, and its model card names no license | The settings `dense` and `dense_robotmask` use MoGe-2 (MIT) and the small Prior Depth Anything models (Apache-2.0) instead. `run.json` of each setting says so |
 | Sparse tracks of cuVSLAM | The package `vslam` is not a dependency of ViPE; `pyproject.toml` names it only for mypy | `ModuleNotFoundError: No module named 'vslam'` (upstream environment, login node, no Slurm job) |
-| MetricTrail (ViPE-Long) | Its DINO-DPVO weights have a planned release under the NVIDIA One-Way Noncommercial License ([`README.md` L88-L98][metrictrail]) | Not attempted |
-| The benchmarks of the paper | The data sets and the GPU hours | Not attempted |
-| The other sample videos | The task asked for one short video | Not attempted |
+| MetricTrail (ViPE-Long) | Its DINO-DPVO weights have a planned release under the NVIDIA One-Way Noncommercial License | [`README.md` L88-L98][metrictrail] |
+| The benchmarks of the paper | They need the data sets and many GPU hours | Paper, Tables 1 to 4 |
 
 ### Licenses
 

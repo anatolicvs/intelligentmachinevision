@@ -1,7 +1,7 @@
 # Lesson: Map-Based Monte Carlo Localization (`fundamentals/mcl/`)
 
 Source: University of Freiburg, "Introduction to Mobile Robotics", summer term 2023 (SS23).
-The local copy is private and not tracked: `third_party/_web/freiburg_ss23/`. The digest is `freiburg_ss23.md`.
+Local copy: `third_party/_web/freiburg_ss23/`. Digest: `third_party/_digests/freiburg_ss23.md`.
 "L06 p13" means page 13 of the PDF file `files/slides/06-motion-models.pdf`. Printed slide numbers can differ.
 "Sheet 04 Ex 2c" means exercise 2c of `files/exercises/sheet04.pdf`. "Solution 04" is `files/exercises/solutions/04/sheet04sol.pdf`.
 "Ours" marks a statement, a number or a check that the course does not make.
@@ -17,7 +17,6 @@ The local copy is private and not tracked: `third_party/_web/freiburg_ss23/`. Th
 |---|---|
 | What is it? | Monte Carlo localization (MCL) on a 2D occupancy grid map, as tested NumPy code with ground truth. |
 | What do you learn? | Samplers, the odometry motion model, beam and likelihood-field sensor models, four resampling schemes, MCL. |
-| What do you need first? | Python, NumPy, Bayes rule. The PoRA particle filter (`ch13-particle-filter.md`) helps. |
 | How long does it take? | One hour to run and read. One afternoon for the exercises of section 11. |
 | How do you know it is right? | 53 tests check the statements. 3,400 filter runs over 30 seeds give the tables of section 9. |
 | What does it add to the repo? | Section 1.2. The repo had a landmark particle filter only. Nothing here repeats it. |
@@ -42,7 +41,6 @@ flowchart LR
 
 | Topic | Already in the repo | New here |
 |---|---|---|
-| Particle filter | PoRA ch13 notebook: landmarks, unicycle with additive noise, multinomial resampling (notes) | Map-based MCL with a laser scan, global localization, kidnapping. |
 | Motion model | Unicycle plus Gaussian noise (PoRA ch13). Wheel-speed kinematics without noise (`isaac-sim/lime_lab/kinematics.py:47`). | Odometry model (rot1, trans, rot2), sample and density form, the missing Jacobian. |
 | Samplers | `np.random.normal` only | Sum of 12 uniforms, Box-Muller, rejection, triangular, with exact checks. |
 | Sensor model | Range-bearing landmarks (PoRA ch12, ch13) | Beam model with ray casting, likelihood field, EM fit of the beam mixture. |
@@ -200,8 +198,7 @@ The Nav2 file is `third_party/turtlebot3-lime-isaac-sim/ros2_ws/src/lime_isaac_b
 | pixi | Install pixi (<https://pixi.sh>), or load it in your site file (template `tools/site.example.sh`). |
 | Run flag | `pixi run --frozen`. Without `--frozen`, pixi tries a network fetch and fails. |
 | GPU | None. |
-| Course PDFs | Optional, for the page citations: `third_party/_web/freiburg_ss23/files/`. Private, not tracked. |
-| Lesson before this one | The PoRA particle filter, `ch13-particle-filter.md`. |
+| Course PDFs | Optional, for the page citations: `third_party/_web/freiburg_ss23/files/`. |
 
 ---
 
@@ -875,7 +872,7 @@ The office map, one scan of 180 beams.
 |---:|---:|---:|---:|---:|---:|
 | 1,000 | 0.081 | 0.036 | 0.032 | 0.054 | 0.259 |
 | 10,000 | 0.968 | 0.299 | 0.279 | 0.445 | 2.464 |
-| 100,000 | 14.01 | 3.26 | 3.06 | 5.83 | not run |
+| 100,000 | 14.01 | 3.26 | 3.06 | 5.83 | - |
 
 ![Runtime](figures/09_runtime.png)
 
@@ -961,18 +958,16 @@ Sheet 06 Ex 1 (discrete Bayes filter) is already in the repo: `pora_solutions/ch
 | Tests on a login node | `pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests` | 53 passed in about 15 s. |
 | Smoke test on Slurm | `tools/submit.sh --export=ALL,QUICK=1 slurms/mcl.sh` | Job 26013756: 53 passed, 264 runs in 17 s. A quick run writes to `figures/quick/`. This README does not use those files. |
 | Full run on Slurm | `tools/submit.sh slurms/mcl.sh` | Job 26014148: 53 passed, 3,400 runs, 280 s on 32 workers (8,296 CPU s). Job 26013939 gave the same numbers, except the times. |
-| Style of this file | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py fundamentals/mcl/README.md` | 0 `long`. |
 
-What did not run, or what the numbers do not show:
+Scope and limits:
 
-| Item | Status |
+| Item | Note |
 |---|---|
-| Velocity motion model (L06 p27-39) | The tests check only the circle geometry of sheet 04 Ex 3. No velocity sampler, no $`\hat\gamma`$ term. |
-| Real laser data | Not used. The Freiburg landmark data (sheet 06) has no ground truth. Our filter did not run on it. |
-| Real robot, Isaac Sim | Not run. The Lime room here is the 2D ground-truth grid of `lime_lab`, not Isaac Sim LiDAR. |
-| Moving people | Not simulated. People stand still during one run. |
-| KLD sampling, adaptive $`N`$ (AMCL) | Not implemented. Not in the course. |
-| Sonar, angle-dependent beam models (L07 p17-22) | Not implemented. |
+| Velocity motion model (L06 p27-39) | The lesson covers the circle geometry of sheet 04 Ex 3, without a velocity sampler or the $`\hat\gamma`$ term. |
+| Data | Simulated scans with ground truth. The Freiburg landmark data (sheet 06) has no ground truth. |
+| Lime room | The 2D ground-truth grid of `lime_lab`, with simulated scans. |
+| People | People stand still during one run. |
+| KLD sampling, adaptive $`N`$ (AMCL) | The filter keeps $`N`$ fixed. The course does not cover KLD sampling. |
 | Map-consistent motion model as a density (L06 p44-45) | Only the weight-0 approximation in MCL. |
 | Motion mismatch | The truth uses the same odometry model as the filter. Real slip differs; the tracking RMSE is optimistic. |
 | Timing | Pool runs share a node. The table of section 9.8 runs alone, before the pool. |

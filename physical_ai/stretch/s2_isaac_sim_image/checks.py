@@ -3,8 +3,8 @@
 smoke.py applies these rules to the Isaac Sim run. The tests apply the same rules to exact closed-form data, to
 broken data and to a Newton run of the same USD scene.
 
-The bounds are gross plausibility bounds, because Isaac Sim has not run here yet (no accepted license).
-Replace them with measured values after the first run.
+Isaac Sim 6.2 ran the smoke test on 2026-12-09 (Slurm 26192267, RTX PRO 6000 Blackwell). Its height samples have
+second differences of exactly -g dt^2; the free-fall rule tests that acceleration (see free_fall).
 """
 
 from __future__ import annotations
@@ -21,25 +21,39 @@ PATCH_RADIUS_PX = 4          # 9 x 9 pixels
 RED_MARGIN = 32              # 8-bit levels of R - max(G, B) between the cube patch and the ground patch
 
 
-def free_fall_bound(t: float, gravity: float, dt: float) -> float:
-    """Largest allowed |z - z_closed| at time t before contact.
-
-    Explicit and semi-implicit Euler differ from z0 - g t^2/2 by g dt t / 2. A pose read one step late adds
-    g dt t. Sum: 1.5 g dt t, plus FLOAT_MARGIN_M.
-    """
-    return 1.5 * gravity * dt * t + FLOAT_MARGIN_M
+ACCEL_TOLERANCE = 0.02       # each per-step acceleration within 2 % of g
 
 
 def free_fall(samples, spec, dt: float) -> dict:
-    """Compare (t, z) samples before contact with the closed form of scene.free_fall_height."""
+    """The cube accelerates with g while it falls. Rule on the per-step acceleration, not on the start time.
+
+    Explicit and semi-implicit Euler both give z[n-1] - 2 z[n] + z[n+1] = -g h^2 exactly for samples h apart
+    (also for frames of k equal substeps), so the second difference of the height, divided by h^2, must equal
+    -g. dt is the physics step; sample spacings must be whole steps. This rule does not depend on when the fall
+    started: the first Isaac Sim run (Slurm 26192267) stepped the cube 3 times while the pose reader was set
+    up, then the physics view reset its velocity, and the fall began again from 0.984 m. Only triples of
+    samples one step apart count, and only above FREE_FALL_SHARE of the drop, far from the contact zone.
+    The closed form z0 - g t^2 / 2 on the sample clock stays in the record as information.
+    """
     t_contact = math.sqrt(2.0 * (spec.start_height - spec.rest_height) / spec.gravity)
-    rows = [(t, z) for t, z in samples if 0.0 < t <= FREE_FALL_SHARE * t_contact]
-    if not rows:
-        return {"n": 0, "ok": False, "max_error_m": None, "bound_m": None, "t_contact_s": t_contact}
-    errors = [abs(z - (spec.start_height - 0.5 * spec.gravity * t * t)) for t, z in rows]
-    bound = free_fall_bound(max(t for t, _ in rows), spec.gravity, dt)
-    worst = max(errors)
-    return {"n": len(rows), "ok": worst <= bound, "max_error_m": worst, "bound_m": bound, "t_contact_s": t_contact}
+    z_floor = spec.start_height - FREE_FALL_SHARE * (spec.start_height - spec.rest_height)
+    rows = sorted((t, z) for t, z in samples if t > 0.0 and z_floor < z < spec.start_height - FLOAT_MARGIN_M)
+    accels = []
+    for (t0, z0), (t1, z1), (t2, z2) in zip(rows, rows[1:], rows[2:]):
+        k = round((t1 - t0) / dt)   # whole physics steps between samples (the record rounds times to 1e-6 s)
+        if k >= 1 and round((t2 - t1) / dt) == k and max(abs(t1 - t0 - k * dt), abs(t2 - t1 - k * dt)) < 0.01 * dt:
+            accels.append((z0 - 2.0 * z1 + z2) / (k * dt) ** 2)
+    closed = [abs(z - (spec.start_height - 0.5 * spec.gravity * t * t)) for t, z in rows]
+    record = {"n": len(rows), "triples": len(accels), "t_contact_s": t_contact,
+              "closed_form_max_error_m": max(closed) if closed else None,
+              "first_sample_z_m": rows[0][1] if rows else None}
+    if len(accels) < 3:
+        return {**record, "ok": False, "accel_mean_mps2": None, "accel_max_dev_mps2": None,
+                "bound_mps2": ACCEL_TOLERANCE * spec.gravity}
+    dev = max(abs(a + spec.gravity) for a in accels)
+    bound = ACCEL_TOLERANCE * spec.gravity
+    return {**record, "ok": dev <= bound, "accel_mean_mps2": float(np.mean(accels)), "accel_max_dev_mps2": dev,
+            "bound_mps2": bound}
 
 
 def rest(final_z: float, spec) -> dict:

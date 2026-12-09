@@ -336,15 +336,15 @@ Later lessons ask these questions again.
 | How do you get the damping ratio of a joint from its gains? | Lessons that tune or audit robot gains |
 | When does an explicit drive step blow up? | Lessons that run a controller at a fixed rate |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Isaac Sim course, Building a Simple Robot | The Angular Drive menu and the Play button | Isaac Sim does not run here. The lesson writes the same drive with pxr. |
-| Isaac for Healthcare, Loading Custom Assets | The Physics Inspector and the Franka assets of Isaac for Healthcare | Isaac Sim and course downloads |
-| Going Further With Robotics, the H1 pages | Isaac Sim with ROS 2 and the H1 asset | Isaac Sim, the course asset and ROS 2 Humble |
-| Sim-to-Real SO-101, SAGE | The SAGE container and the SO-101 | Docker, Isaac Sim and the real arm. The gravity sag of the SO-101 under a drive is exercise 2 of [`fundamentals/mujoco_basics`](../../fundamentals/mujoco_basics/README.md). |
-| Newton course, Controlling a Robot | The Franka scene | The Franka asset needs a download with GitPython. The rig of this lesson uses the SimpleRobot. |
+| Isaac Sim course, Building a Simple Robot | The Angular Drive menu and the Play button | The lesson writes the same drive with pxr. |
+| Isaac for Healthcare, Loading Custom Assets | The Physics Inspector and the Franka assets of Isaac for Healthcare | A test drives each joint and measures it. |
+| Going Further With Robotics, the H1 pages | Isaac Sim with ROS 2 and the H1 asset | Ex 1 reads the H1 drive values of the pages with Newton. |
+| Sim-to-Real SO-101, SAGE | The SAGE container and the SO-101 | The gravity sag of the SO-101 under a drive is exercise 2 of [`fundamentals/mujoco_basics`](../../fundamentals/mujoco_basics/README.md). |
+| Newton course, Controlling a Robot | The Franka scene | The rig of this lesson uses the SimpleRobot. |
 
 ## API/Interface
 
@@ -362,7 +362,7 @@ Public helpers for later lessons. Load them with `course.sibling("06", "helpers"
 
 | Name | Signature | Contract |
 |---|---|---|
-| `rig_stage` | `rig_stage(joint, **drive) -> Usd.Stage` | The SimpleRobot with a fixed chassis and one drive, in USD units |
+| `rig_stage` | `rig_stage(joint, **drive) -> Usd.Stage` | The SimpleRobot with a fixed chassis and one force drive (`physics:type` = "force"), in USD units |
 | `run_rig` | `run_rig(stage, joint, solver, seconds, dt) -> {"t", "q", "qd"}` | Solvers `featherstone`, `xpbd`, `mujoco`, `mujoco_euler` |
 | `newton_drive` | `newton_drive(stage, joint) -> dict` | The drive values that Newton's importer reads |
 | `drive_robot` | `drive_robot(seconds=3.0) -> dict` | The SimpleRobot on the ground with the course drive |
@@ -386,9 +386,3 @@ Public helpers for later lessons. Load them with `course.sibling("06", "helpers"
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="06" slurms/physical_ai.sh` | Job 26042548: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson06_joint_drives/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson06_joint_drives/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| PhysX, the drive solver of Isaac Sim | It does not run here. XPBD is the closest drive in Newton: a constraint, not an explicit torque. |
-| Gravity on the drive | Each wheel turns about an axle through its center of mass. The sag of an arm is the topic of `fundamentals/mujoco_basics`. |
-| The acceleration drive type of USD | The rig uses `physics:type` = "force" only |

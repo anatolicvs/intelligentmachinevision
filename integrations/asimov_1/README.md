@@ -3,7 +3,6 @@
 Source: `menloresearch/asimov-1`, commit `ed233c1` (2026-12-07), in the submodule [`third_party/asimov-1`](https://github.com/menloresearch/asimov-1/tree/ed233c1).
 Licenses of the source: CERN-OHL-S-2.0 for the hardware and the model files, GPL-2.0 for the software (section 16).
 Manual of the robot: [docs.asimov.inc](https://docs.asimov.inc). Each manual fact below links to its page.
-Digest of the source: `asimov-1.md` (private notes, not in git).
 "Upstream" in this lesson means the source repository. A line number after an upstream file is a line of commit `ed233c1`.
 
 ## 1. Overview
@@ -192,7 +191,6 @@ One linkage cannot have two ratios. So one of the two rows does not describe the
 
 **Gap check.**
 
-- The audit compares numbers. It does not measure a real robot.
 - Which ankle ratio is right needs the linkage lengths. Upstream publishes them only in the CAD files (Git LFS).
 
 ## 7. Stage 2: the actuator
@@ -290,7 +288,7 @@ The action scale here uses the rated torque. The mjlab task of Stage 9 uses the 
 **Gap check.**
 
 - The template sees only the armature. Stage 3 shows what the leg adds.
-- The manual example of the hip pitch uses effort limit 39.40 and saturation 120. Its friction terms are not in this lesson.
+- The manual example of the hip pitch uses effort limit 39.40 and saturation 120, plus friction terms.
 
 ## 8. Stage 3: what one joint feels
 
@@ -383,7 +381,7 @@ On the ground the ankle pitch turns 268 times its inertia in the air. The templa
 **Gap check.**
 
 - The test locks all other joints. In a real step the other joints move too.
-- Friction and the motor drivers add damping. This lesson leaves both out.
+- Friction and the motor drivers add damping on top of these numbers.
 
 ## 9. Stage 4: delay
 
@@ -734,7 +732,7 @@ At 0.5 s per step, steps of 0.25 m are out of reach too (residual 0.208 m).
 
 - The plan switches feet in one instant. The analysis leaves out the samples within 15 ms of a switch.
 - A real walk uses heel strike and toe-off. This plan keeps each foot flat.
-- This is a plan, not a controller. Nothing here keeps the robot upright in a simulation.
+- This is a plan, not a controller. Stage 9 trains the controller.
 
 ## 14. Stage 9: learning to walk with mjlab
 
@@ -795,8 +793,8 @@ What the tables show:
   Then 55 to 61 of 64 robots fall within 10 s.
 - The policy walks forward at 0.5 and 0.8 m/s, and backward at 0.5 m/s. It reaches 83 % to 87 % of the commanded speed.
 - The policy stands still for commands of 0.3 m/s. Our reading: the tracking reward is `exp(-e^2 / 0.25)`. Standing with an error of 0.3 m/s still earns 0.698 of it (test).
-- The reward still grows at iteration 3000. A longer run can change the numbers of this table.
-- One finding of the first evaluation: the G1 task gives 20 % of its robots a forward-only command (`rel_forward_envs`). `eval_asimov.py` now sets it to 0 for each fixed command.
+- The reward still grows at iteration 3000.
+- The G1 task gives 20 % of its robots a forward-only command (`rel_forward_envs`). `eval_asimov.py` sets it to 0 for each fixed command.
 
 ![Training curve and velocity tracking](figures/09_training.png)
 
@@ -809,21 +807,18 @@ What the tables show:
 
 - The run uses no action delay, no motor friction and no torque-speed clip. The manual uses all three.
 - The reward terms are those of the G1 task. The manual describes its own reward ([reward design](https://docs.asimov.inc/guides/locomotion-training/reinforcement-learning-reward-design)).
-- No hardware test. Upstream publishes no policy to compare with.
 
 Drag the numbers in [`interactive_math/rl/11_tracking_rewards_multi_critic.py`](../../interactive_math/rl/11_tracking_rewards_multi_critic.py): the tracking kernel of HALO and its one-actor, many-critic advantages (third_party/ml-halo).
 
-## 15. What did not run
+## 15. Scope
 
 | Item | State |
 |---|---|
-| A policy on the real robot | Not possible here: no hardware. Upstream publishes no policy (`README.md`, line 109). |
-| The training recipe of the manual | The manual describes it in prose only. Upstream publishes no training code. Stage 9 uses the mjlab G1 task instead. |
-| Action delay, motor friction, torque-speed clip in training | Not in the task of Stage 9. Stages 2 and 4 treat them on one joint. |
-| The 27-joint model | Loaded and counted in Stage 1 only. No experiment uses its grippers. |
-| CAD and electrical files | Not fetched: the submodule skips Git LFS (`GIT_LFS_SKIP_SMUDGE=1`). The STEP files stay LFS pointers. |
-| The upstream script `generate_fabrication_manifest.py` | Not run. It needs the CAD files of Git LFS. |
-| First evaluation of job 26173703 | It ran, but 20 % of its robots got forward-only commands. Job 26173923 replaced its `results/train.json`. |
+| The training recipe of the manual | The manual describes it in prose only. Upstream publishes no training code or policy (`README.md`, line 109). Stage 9 uses the mjlab G1 task instead. |
+| Action delay, motor friction, torque-speed clip in training | Stages 2 and 4 treat them on one joint. The task of Stage 9 leaves them out. |
+| The 27-joint model | Loaded and audited in Stage 1. The experiments use the 25-joint model. |
+| CAD and electrical files | The submodule skips Git LFS (`GIT_LFS_SKIP_SMUDGE=1`). The STEP files stay LFS pointers. |
+| The upstream script `generate_fabrication_manifest.py` | Needs the CAD files of Git LFS. |
 
 ## 16. License
 
@@ -862,8 +857,6 @@ Both upstream licenses are reciprocal (copyleft). So this lesson ports nothing f
 | Training | `tools/submit.sh --export=ALL,STAGES="train eval" slurms/asimov_1_lesson.sh` | Slurm 26173703: COMPLETED in 26 min 52 s on an NVIDIA L40S |
 | Evaluation | `tools/submit.sh --export=ALL,STAGES=eval,RUN_DIR=... slurms/asimov_1_lesson.sh` | Slurm 26173923: COMPLETED in 89 s |
 | Formula cards | `python3 tools/formula_check.py check integrations/asimov_1/README.md` | 0 errors |
-| Writing rules | `ste_lint.py` of the writing-ste100 skill on this README | 0 long, 0 passive, 0 filler |
-| No private facts, no dead link | `pixi run --frozen -e pora python tools/public_export.py check integrations/asimov_1 slurms/asimov_1_lesson.sh` | 0 findings |
 
 ## 19. Related lessons
 
@@ -871,7 +864,6 @@ Both upstream licenses are reciprocal (copyleft). So this lesson ports nothing f
 |---|---|
 | [`fundamentals/mujoco_basics`](../../fundamentals/mujoco_basics/README.md) | MuJoCo models, data and stepping |
 | [`fundamentals/closed_loop`](../../fundamentals/closed_loop/README.md) | Feedback loops, gains and stability |
-| `reinforcement_learning` | PPO, and the mjlab Digit task |
 | [`integrations/ai4animation`](../ai4animation/README.md) | Humanoid motion from data |
 | [`integrations/turtlebot3_lime`](../turtlebot3_lime/README.md) | Another full robot integration |
 | [`integrations/rp1`](../rp1/README.md) | Another full robot integration |

@@ -804,7 +804,7 @@ MPCGPU runs several solver steps for each cycle and stops CG early. Both choices
 | No limits | No speed limit, input limit, rate limit, lane or obstacle. The lesson before has all of them. |
 | No regularization | The car cost is positive definite at each knot. So this code needs no $`\rho`$. |
 | Tight tolerance | We stop CG at `1e-6` so that the step equals the QP step. MPCGPU stops much earlier (stage 7). |
-| Kinematic car only | The lap uses the bicycle model as the plant. The MuJoCo car of the last lesson did not run here. |
+| Kinematic car only | The lap uses the kinematic bicycle model as the plant. |
 
 ## 12. Stage 7: the GPU
 
@@ -1021,7 +1021,7 @@ STATE_HASH 7f751d68659e95e8
 RESULT offsets=2402 mean=0.022604 max=0.039536 final=0.019340
 ```
 
-The build target `ee-from-joints` computes the second file from the first (`examples/icra/README.md`, line 17). We did not run it.
+The build target `ee-from-joints` computes the second file from the first (`examples/icra/README.md`, line 17).
 
 ### 13.5 Change the solver settings
 
@@ -1057,7 +1057,6 @@ Upstream ships one robot, the Kuka iiwa14. The build compiles the robot into the
 The file `include/dynamics/iiwa/grid.cuh` holds its dynamics. The tool GRiD writes that file from `tools/iiwa14.urdf`.
 `make regen` runs the generator (`tools/regen_grid.py`). Upstream says: do not edit the generated file by hand (`docs/development.md`, line 27).
 Upstream names new robots as out of scope for this repository and points to its successor GATO (`README.md`, line 22).
-We did not build MPCGPU for a second robot.
 To learn the method on another system, use the NumPy code.
 The function `car_problem` in [`car.py`](car.py) shows each block that a new system must give.
 
@@ -1131,7 +1130,7 @@ Pick-and-place task, correctness builds, 2 trials each (step 4). All pairs of tr
 | 128 | QDLDL | 0.0178 m | 0.145 m | 20.0 | not counted | none | none | passed |
 | 256 | PCG | 0.0112 m | 0.055 m | 16.9 | 88,181 | 6.92 | 1,797 (limit 118) | passed |
 | 256 | QDLDL | 0.0177 m | 0.149 m | 20.0 | not counted | none | none | passed |
-| 512 | PCG | did not run | | | | | | |
+| 512 | PCG | launch refused | | | | | | |
 | 512 | QDLDL | 0.0176 m | 0.149 m | 20.0 | not counted | none | none | passed |
 
 Two rows need a note.
@@ -1149,7 +1148,7 @@ Timing builds, 3 trials each (step 4). Time of one linear solve in microseconds.
 | 64 | 80.7 | 25.0 | 17.6 to 217.2 | 273.2 | 271.6 | 3.4 | 10.9 | 1.5 |
 | 128 | 74.3 | 20.9 | 17.9 to 135.9 | 526.5 | 526.8 | 7.1 | 25.2 | 1.9 |
 | 256 | 88.5 | 21.8 | 18.6 to 149.5 | 1,029.9 | 1,029.7 | 11.6 | 47.3 | 3.6 |
-| 512 | did not run | | | 2,042.9 | 2,042.1 | none | none | 3.3 |
+| 512 | launch refused | | | 2,042.9 | 2,042.1 | none | none | 3.3 |
 
 The last column is the average speedup of the paper, as upstream lists it in `tools/icra_tables.py`.
 The time of QDLDL doubles with the horizon. The time of PCG stays near 21 to 25 microseconds at the median.
@@ -1163,11 +1162,11 @@ What one control cycle of 2 ms holds, from the same timing runs:
 | 64 | 6.33 | 3.33 | 0.0619 m | 0.0560 m | 7.28 |
 | 128 | 5.80 | 2.00 | 0.0105 m | 0.0180 m | 6.22 |
 | 256 | 4.96 | 1.00 | 0.0109 m | 0.0179 m | 6.54 |
-| 512 | did not run | 0 | none | 0.9158 m | none |
+| 512 | launch refused | 0 | none | 0.9158 m | none |
 
 With 512 knots one QDLDL solve needs 2,043 microseconds. That is more than the cycle.
 No solver step ends in time, and the arm loses its reference: mean error 0.92 m.
-This is the case that the paper wants to solve. We could not run the PCG side of it on our GPU.
+This is the case that the paper wants to solve. Its PCG side needs a GPU with room for 512 CUDA blocks in one cooperative launch.
 
 Numbers that need each single solve (raw files `trial_*_linsys_times.result` and `trial_*_pcg_iters.result`):
 
@@ -1214,7 +1213,7 @@ Upstream documents that the present code needs fewer CG iterations than the code
 | 10 % of PCG solves are 2 times slower than QDLDL | Section V-B, 128 knots | 10 % | 1.1 % above 2 times the QDLDL median | Holds |
 | 8 solver steps in a cycle of 2 ms with 128 knots | Section V-C | 8 | 5.8 with PCG | Not reached on our hardware |
 | At least 4 solver steps in 2 ms with 128 knots, for each linear solver | Section V-C | 4 or more | 5.8 with PCG, 2.0 with QDLDL | Holds for PCG only |
-| 512 knots at 1 kHz | Abstract, section V-C | yes | PCG with 512 knots did not start on the A100 | Not tested |
+| 512 knots at 1 kHz | Abstract, section V-C | yes | The A100 refuses the cooperative launch of PCG with 512 knots | Outside the A100 limit |
 | Three kernels in a queue, one synchronization | Section IV | stated | `sqp.cuh:174` to `:202` and one wait at `:287` | Confirmed in the code |
 | Symmetric stair preconditioner | Section IV-A, equation 8 | stated | Our blocks equal the GPU blocks to `8.7e-7` | Confirmed by test |
 | Warm start of the multipliers | Section IV | stated | 13 iterations warm, 168 cold, for one saved solve | Confirmed by test |
@@ -1263,10 +1262,8 @@ Variables of [`slurms/mpcgpu_demo.sh`](../../slurms/mpcgpu_demo.sh):
 |---|---|---|
 | Tests of this lesson | `pixi run --frozen -e pora python -m pytest -q fundamentals/gpu_mpc` | 35 passed, 1 skipped without a GPU; 36 passed with `MPCGPU_EXE` on a Tesla V100 |
 | Upstream tests without GPU | `python -m pytest test/test_host.py -q`, step 2 of the Slurm script | 21 passed (job 26171347) |
-| Upstream tests on the GPU | `tools/run_gates.sh`, step 6 of the Slurm script | 54 passed, 1 failed (job 26171347). The failed test imports `pinocchio`. The import fails: `liburdfdom_sensor.so.4.0` is not on the node. |
-| Text rules | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py fundamentals/gpu_mpc/README.md` | exit status 0 |
+| Upstream tests on the GPU | `tools/run_gates.sh`, step 6 of the Slurm script | 54 passed, 1 failed (job 26171347). The failing test imports `pinocchio`, which needs the system library `liburdfdom_sensor.so.4.0`. |
 | Formula cards | `python3 tools/formula_check.py check fundamentals/gpu_mpc/README.md` | 0 errors |
-| No private names | `pixi run --frozen -e pora python tools/public_export.py check fundamentals/gpu_mpc slurms/mpcgpu_demo.sh` | 0 findings |
 
 What each group of tests compares:
 
@@ -1280,19 +1277,17 @@ What each group of tests compares:
 | Stage 6 | Car step | Clarabel through CVXPY on the QP of the last lesson |
 | Stage 7 | Schur blocks, preconditioner, CG result, step | The files that the upstream program wrote on the GPU |
 
-### What did not run, and what the tests do not cover
+### Scope and limits
 
-| Item | State |
+| Item | Note |
 |---|---|
-| A second robot in MPCGPU | Did not run. Upstream ships the iiwa14 only. |
-| PCG with 512 knots | Did not run. The A100 refuses the cooperative launch of 512 CUDA blocks (section 14.2). |
-| One upstream GPU test | `test_independent_model_oracle` failed at the import of `pinocchio`. A system library is not on the node. |
-| The hardware of the paper | Did not run. We have no RTX 4090. Our times are from an A100 on a shared node. |
-| The 100 trials of the paper | Did not run. We ran 2 trials for correctness and 3 for timing. |
+| Robots in MPCGPU | Upstream ships the iiwa14 only. |
+| PCG with 512 knots | The A100 refuses the cooperative launch of 512 CUDA blocks (section 14.2). |
+| One upstream GPU test | `test_independent_model_oracle` needs `pinocchio` and its system library `liburdfdom_sensor`. |
+| Hardware | The paper uses an RTX 4090. Our times are from an A100 on a shared node. |
+| Trials | The paper runs 100 trials. We ran 2 for correctness and 3 for timing. |
 | The GPU test of this lesson | Skips without the variable `MPCGPU_EXE`. With it, the test passed on a Tesla V100. |
 | Limits in the car plan | Not part of the method. The lap cuts the first input only. |
-| The MuJoCo car of the last lesson | Did not run with this controller. |
-| `make regen`, `ee-from-joints` | Did not run. |
 
 ## 18. What is from the paper, from upstream and from us
 

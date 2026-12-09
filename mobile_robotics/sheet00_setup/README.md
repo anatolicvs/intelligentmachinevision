@@ -7,9 +7,9 @@ The random numbers matter most: every filter of this course (particle filter, MC
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet00.pdf`, pages 1 and 2, in the private copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet00.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
 | Lecture | None. The sheet prepares lecture 05 (probability) and lecture 06 (sampling). |
-| Official solution | `files/exercises/solutions/00/myfirstscript.py` (private) |
+| Official solution | `files/exercises/solutions/00/myfirstscript.py` (course copy) |
 | Your file | [`exercise.py`](exercise.py): 5 functions to fill in |
 | Our solution | [`solution.py`](solution.py) |
 | Time | About 30 minutes |
@@ -31,7 +31,7 @@ flowchart LR
 |---|---|
 | Environment | pixi environment `pora` (NumPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
-| Private course copy | Optional for this sheet. One test reads it and skips without it. |
+| Local course copy | Optional for this sheet. One test reads it and skips without it. |
 
 ## Quickstart
 

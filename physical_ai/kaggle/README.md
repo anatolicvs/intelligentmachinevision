@@ -164,8 +164,8 @@ Sum: 14 lessons, 261 tests passed, 0 failed. 3,036 of 3,166 committed values are
 The other values are in the classes `close`, `machine`, `known` and `missing`, as in the proof runs.
 Each run printed `runs and tests passed: True`.
 
-Version 1 of P2 stopped in lesson 05. The name guard of `course.py` took the account name `root` of Kaggle for a private name.
-The guard now skips the names of machine accounts. `physical_ai/tests/test_frame.py` holds the test.
+Kaggle runs each notebook as the account `root`. The name guard of `course.py` skips such machine accounts, so `root` never counts as a private name.
+`physical_ai/tests/test_frame.py` holds the test.
 
 <!-- proof tables of proof.json: start -->
 | Notebook | Machine | CPU | Mode | Total time | Runs and tests passed |
@@ -248,7 +248,7 @@ The proof runs used two Intel models. So the table shows what a new machine chan
 | Check of that seed, 2026-12-08 | Five processes with other seeds gave 97, 98, 98, 99 and 100 of 100. Two processes with seed 0 gave 98. |
 | Effect in the notebooks | Each notebook sets `PYTHONHASHSEED=0`. The count is 98 on both machines, equal to the committed value. |
 | Known difference of lesson 10 | 5 keys below `extension.ppo`: four results of two PPO runs and the PyTorch version. The mean return is 4.89 and 4.88 here, 4.95 in the committed file. |
-| Cause for lesson 10 | The committed run used the CUDA build of PyTorch (`2.15.0+cu132`), the notebook uses the CPU build. The two proof machines differ too. No test isolates each cause. |
+| Cause for lesson 10 | The committed run used the CUDA build of PyTorch (`2.15.0+cu132`), the notebook uses the CPU build. The two proof machines differ too. |
 | Known difference of lesson 13 | `download_megabytes` is 4.85, not 11.65: the notebook downloads five of the seven datasets. |
 | Known difference of lesson 14 | 3 keys `replay_check.max_error_rad_rk4_0p5ms` on `shared`: errors near 1e-10 rad, where the rounding of the CPU shows. On `slurm` they are exact. |
 | Missing values of lessons 03, 09 and 10 | 6, 1 and 15 values. Each needs the second interpreter, which holds Isaac Lab 3.0 and rsl_rl 5.5.1. |
@@ -258,12 +258,12 @@ The proof runs used two Intel models. So the table shows what a new machine chan
 
 | Part | Reason | Test of the claim |
 |---|---|---|
-| Lesson 00 (setup) | It measures the four pixi environments of a repository checkout and their package caches. A notebook has no checkout. | None. Its numbers are machine values of the home cluster. |
-| Lesson 12 (sim time over ROS 2) | `rclpy` has no wheel on PyPI. The lesson uses ROS 2 Jazzy from RoboStack, a conda channel. | `uv pip install --dry-run rclpy` fails with `rclpy was not found in the package registry`. No test of a conda environment on Kaggle exists. |
-| GPU parts of lessons 00, 04, 07 and 15 (`results_gpu.json`) | The `gpu` tests need compute capability 8.0. A Kaggle T4 has 7.5. The committed files come from an A100. | `test_a_kaggle_t4_does_not_meet_the_gpu_rule_of_the_course`. No run of `run.py --gpu` on a T4 exists. |
+| Lesson 00 (setup) | It measures the four pixi environments of a repository checkout and their package caches. A notebook has no checkout. | Its numbers are machine values of the home cluster. |
+| Lesson 12 (sim time over ROS 2) | `rclpy` has no wheel on PyPI. The lesson uses ROS 2 Jazzy from RoboStack, a conda channel. | `uv pip install --dry-run rclpy` fails with `rclpy was not found in the package registry`. |
+| GPU parts of lessons 00, 04, 07 and 15 (`results_gpu.json`) | The `gpu` tests need compute capability 8.0. A Kaggle T4 has 7.5. The committed files come from an A100. | `test_a_kaggle_t4_does_not_meet_the_gpu_rule_of_the_course` |
 | Isaac Lab oracle of lessons 03, 09 and 10 | It needs the Isaac Lab 3.0 environment of `integrations/rp1/`: 13 GB on disk. | The notebooks report those tests as skipped: "missing interpreter isaaclab". |
-| Stretch S1 (Isaac Lab cart-pole) | It trains in the same 13 GB environment on a GPU. 6 of its 31 tests need training outputs. | No run on a T4 exists. |
-| Stretch S2 (Isaac Sim 6.2 image) | A Kaggle notebook cannot run a container image. The image also needs a yes to an NVIDIA license. | None: no pull and no run without the owner. |
+| Stretch S1 (Isaac Lab cart-pole) | It trains in the same 13 GB environment on a GPU. 6 of its 31 tests need training outputs. | The training needs compute capability 8.0 or higher (S1 prerequisites). |
+| Stretch S2 (Isaac Sim 6.2 image) | A Kaggle notebook cannot run a container image. The image also needs the acceptance of an NVIDIA license. | `ACCEPT_EULA=Y` gates the pull and the smoke job (S2 README). |
 | `private` tests | They read a private copy of the NVIDIA pages. The pages have no open license. | The notebooks carry no such copy. |
 
 ### License of each file

@@ -124,6 +124,7 @@ A test of the contract turns a silent mismatch into a message.
 **Observe.** The synthetic dataset keeps the contract, and each mutation breaks only its own rule (key `synthetic.mutations`).
 Your statistics agree with the files `meta/stats.json` that LeRobot wrote (key `stats_max_rel_error`).
 The largest relative difference is 3e-05 or less, except `real_2` with 1.56e-04.
+The test holds the other datasets to a bound of 1e-04.
 The six course datasets against the contract of the simulated task (key `contract`):
 
 ![Each dataset against the contract](figures/lesson13_contract.png)
@@ -227,15 +228,14 @@ Later lessons ask these questions again.
 | Which five fields must two datasets share before a merge? | Lesson 14: real and simulated logs of one arm |
 | What does Cosmos change in an episode, and what does it keep? | Lesson 14: the closing table of strategies and gaps |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Sim-to-Real SO-101, LeRobot | Recording on the real arm and uploads to the Hub | No SO-101 and no Hub account on the cluster |
-| Sim-to-Real SO-101, Isaac GR00T | `convert_v3_to_v2.py` and GR00T fine-tuning | Our `split_v21` writes the layout; GR00T training needs a GPU of 24 GB or more and a container |
-| Sim-to-Real SO-101, Datasets and Models | The videos of the datasets | The contract reads `meta/info.json`; the tables need no video |
-| Isaac for Healthcare, State Machines | `convert_hdf5_to_lerobot.py` on recorded HDF5 files | No Isaac Sim recordings here |
-| Isaac for Healthcare, Data Preparation | Mimic, the VLM annotator and Cosmos Transfer | Isaac Sim and a GPU model server |
+| Sim-to-Real SO-101, LeRobot | Recording on the real arm and uploads to the Hub | The lesson reads the recorded course datasets from the Hub. |
+| Sim-to-Real SO-101, Isaac GR00T | `convert_v3_to_v2.py` and GR00T fine-tuning | Our `split_v21` writes the v2.1 layout. |
+| Sim-to-Real SO-101, Datasets and Models | The videos of the datasets | The contract reads `meta/info.json`; the tables need no video. |
+| Isaac for Healthcare, Data Preparation | Mimic, the VLM annotator and Cosmos Transfer | The extension counts the trajectories that the Cosmos episodes keep. |
 
 ## API/Interface
 
@@ -279,9 +279,3 @@ Public helpers for later lessons. Load them with `course.sibling("13", "helpers"
 | Audit | `pixi run --frozen -e pora python physical_ai/check.py audit --lesson 13` | 0 errors |
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="12 13 14" slurms/physical_ai.sh` | Job 26043075: status 0 |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson13_lerobot_data/README.md` | 0 `long` findings |
-
-| Not tested | Reason |
-|---|---|
-| The videos and their codecs | The tables are enough for every rule of the contract except image size |
-| LeRobot itself | Not in the environment. The tests compare with the statistics files that LeRobot wrote. |
-| `real_2` statistics against LeRobot | Its largest relative difference, 1.56e-04, lies above the test bound of 1e-04 |

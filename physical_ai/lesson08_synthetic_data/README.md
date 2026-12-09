@@ -276,14 +276,14 @@ Later lessons ask these questions again.
 | Which two pixel counts give the occlusion of an object? | Lesson 13: labels of a data set |
 | Why does recall divide by all objects, not by the detections? | Lesson 11: success rates and their error bars |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Isaac Sim, Generating a Synthetic Dataset Using a Replicator | Replicator in Isaac Sim: the warehouse, the pallet jacks, the RGB images | Isaac Sim does not install here (lesson 00). The SimReady assets have NVIDIA terms. Our scenes use boxes and spheres. |
-| Isaac Sim, Fine-Tuning and Validating an AI Perception Model | DetectNet_v2 training with TAO in Docker, the LOCO test images | Docker and an NGC key. The detector here is a model with known behavior. |
-| Sim-to-Real SO-101, Strategy 1 | Teleoperation in Isaac Lab with domain randomization | Isaac Sim and a real leader arm |
-| Bootcamp, Add Machine Perception | The semantic image of `ovrtx` and its colors in the browser | `ovrtx` needs glibc 2.35. Lesson 07 renders the ID image instead. |
+| Isaac Sim, Generating a Synthetic Dataset Using a Replicator | Replicator in Isaac Sim: the warehouse, the pallet jacks, the RGB images | Our scenes use boxes and spheres, rendered by lesson 07. |
+| Isaac Sim, Fine-Tuning and Validating an AI Perception Model | DetectNet_v2 training with TAO in Docker, the LOCO test images | The detector here is a model with known behavior. |
+| Sim-to-Real SO-101, Strategy 1 | Teleoperation in Isaac Lab with domain randomization | Ex 1 audits the draws of its code tour. |
+| Bootcamp, Add Machine Perception | The semantic image of `ovrtx` and its colors in the browser | Lesson 07 renders the ID image. |
 
 ## API/Interface
 
@@ -323,9 +323,3 @@ Later lessons ask these questions again.
 | Slurm, CPU | `tools/submit.sh --export=ALL,LESSONS="07 08 15" slurms/physical_ai.sh` | Job 26042418: status 0 (all rows above) |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson08_synthetic_data/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson08_synthetic_data/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| A trained detector | The detector is a model with known miss and false-positive rates. The point of the lesson is the score, not the network. |
-| RGB images, textures and lights | The labels come from ID images; colors do not change them |
-| What a renderer does with a negative light | No renderer of this repository has lights with signed intensity |

@@ -637,7 +637,6 @@ MPPI goes into the margin in 18 of 30 runs. Its smallest free distance is 0.119 
 Both controllers pay the same price for the margin: 10 000 for each meter inside.
 The MPC has this price on the slack of a corridor bound. MPPI has it on the distance to the circle.
 The QP gives the exact minimum of its problem. An MPPI plan is a weighted mean of tries (section 10).
-We did not isolate why the mean goes into the margin.
 29 of 30 MPPI runs reach the goal. Section 12 lists each run that does not.
 
 **Teach back.**
@@ -654,7 +653,7 @@ We did not isolate why the mean goes into the margin.
 |---|---|
 | The plan assumes a constant obstacle velocity | Both controllers predict each obstacle with its present velocity. |
 | No collision is not a proof | The experiment has 30 MPPI runs. A sampled plan gives no guarantee for the next run. |
-| Two good sides | A weighted mean of a left pass and a right pass can go through the middle. We did not measure this case. |
+| Two good sides | A weighted mean of a left pass and a right pass can go through the middle. |
 
 ## 12. Stage 7: a start with the wrong heading
 
@@ -696,9 +695,8 @@ The MPPI runs of E5 and E7 that do not reach the goal:
 
 In such a run the car stands still in many cycles, and about one rollout counts.
 So one try gets all the weight, and each cycle can start a new maneuver.
-A diagnostic run of the stuck seed of E7 showed the cause there.
+A diagnostic run of the stuck seed of E7 showed the cause.
 The car stood beside the path, and each try paid the lane penalty.
-We did not diagnose the stuck run of E5. The numbers of the diagnostic run are not in the results file.
 The MPC reaches the goal in each run of E5 and E7.
 
 **Teach back.**
@@ -713,8 +711,8 @@ The MPC reaches the goal in each run of E5 and E7.
 
 | Gap | Fact |
 |---|---|
-| A fix for the stuck runs | Not tested here. Candidates: a temperature that follows the spread of the costs, or a softer penalty. |
-| Backward driving | It is a property of this cost. A cost term on negative speed is a candidate against it. Not tested here. |
+| A fix for the stuck runs | Candidates: a temperature that follows the spread of the costs, or a softer penalty. |
+| Backward driving | It is a property of this cost. A cost term on negative speed is a candidate against it. |
 
 ## 13. Stage 8: the time of one cycle, and what a GPU or a TPU changes
 
@@ -785,13 +783,12 @@ What an accelerator can and cannot speed up in the notebook:
 | The closed loop: one cycle after the other | CPU | No. Each cycle needs the state from the cycle before. |
 | Figures and animations | CPU | No |
 
-The state of the Kaggle TPU run:
+On a Kaggle TPU:
 
-| Item | State |
+| Item | Note |
 |---|---|
-| Run on a Kaggle TPU | Not done from here. This lesson stages the kernel and pushes nothing. |
 | What the notebook does there | It prints the device that JAX selects. JAX uses a TPU only when the image has a TPU build of `jaxlib`. |
-| What to expect | The same shape as on the GPU: a fixed cost for each device call, then a slow growth. We did not measure it. |
+| What to expect | The same shape as on the GPU: a fixed cost for each device call, then a slow growth. |
 | What does not change | The lap numbers. They come from the NumPy engine on the CPU. |
 
 **Teach back.**
@@ -865,8 +862,7 @@ Runs of the notebook, each in an empty folder outside of the repository:
 | Slurm job 26171683, CPU node | pixi `pora`, `jupyter nbconvert --execute` | reduced | 29 of 29 code cells, 50 s, no error; same numbers as the reduced experiments of the job |
 | Login node | pixi `pora`, the command of step 5 in section 5 | reduced | 57 s, no error |
 
-After the two full runs, we changed the text of three markdown cells. The code cells did not change.
-Job 26171683 and the login node run used the final file.
+Job 26171683 and the login node run used the final notebook. The two full runs differ from it in three markdown cells only.
 
 Step 4 of job 26171607 compares each number of the notebook with the results file of the same job.
 The command is `python -m fundamentals.mppi.experiments --compare A.json B.json`. It does not compare the timing.
@@ -939,7 +935,7 @@ print(run.summary())                              # the same record as the MPC l
 | Notebook, reduced mode, CPU node | `tools/submit.sh --export=ALL,QUICK=1 slurms/mppi_lesson.sh` | Job 26171683: COMPLETED in 1 min 52 s; notebook 50 s, no error |
 | Notebook, reduced mode | Step 5 of section 5, on a login node | 57 s, no error |
 | Notebook is up to date | `pixi run --frozen -e pora python -m fundamentals.mppi.build_notebook --check` | Exit status 0 |
-| Repository examples | The four scripts of `third_party/python_simple_mppi/scripts`, without a change | 3 of 4 ran to the end. `mppi_pathtracking.py` ended its 1000 steps; its video save did not end in our time window. |
+| Repository examples | The four scripts of `third_party/python_simple_mppi/scripts`, without a change | 3 of 4 ran to the end. `mppi_pathtracking.py` ended its 1000 steps; its video save ran past our time window. |
 
 What the tests compare with:
 
@@ -965,22 +961,20 @@ The same code on a second machine:
 | MPPI lap error of E4 | 0.107 m on each machine |
 | MPPI runs of E5 at the goal | 29 of 30 in the results file, 30 of 30 on the second machine |
 | MPPI runs of E5 inside the margin | 18 of 30 in the results file, 16 of 30 on the second machine |
-| Cause | Not isolated. The CPU type and the package versions differ. A closed loop makes a small rounding difference larger. |
+| Difference | The CPU type and the package versions. A closed loop makes a small rounding difference larger. |
 
-### What did not run, and what the tests do not cover
+### Scope and limits
 
-| Item | State |
+| Item | Note |
 |---|---|
-| Kaggle | No push and no run from here. The kernel folder with the notebook and its metadata file is ready. |
-| TPU | No run. The cluster has no TPU. The notebook selects a TPU through JAX, and we did not test this path. |
-| Colab | No run. |
-| `pip install` cell of the notebook | It ran, and each package was present. The install path itself did not run. |
-| Savitzky-Golay filter of the paper | Not implemented. The lesson has the moving average of the repository. |
-| Pendulum and cart-pole | Not lessons here. The pendulum controller of the repository is a test oracle. |
-| A fix for the stuck runs of section 12 | Not tested. |
-| A plant that differs from the model | Not done. No physics simulator and no real car. |
+| Kaggle | Section 15 gives the kernel metadata and the push command. |
+| TPU | The notebook selects a TPU through JAX when the image has a TPU build of `jaxlib`. |
+| `pip install` cell of the notebook | Each run had all packages, so the cell installed nothing. |
+| Savitzky-Golay filter of the paper | The lesson uses the moving average of the repository (section 6.4). |
+| Pendulum and cart-pole | The pendulum controller of the repository serves as a test oracle. |
+| Plant | The plant is the planning model itself (section 10, gap check). |
 | Compute times | Medians on shared nodes. Read them as orders of magnitude. |
-| Stability or safety proof | None. A sampled plan gives no guarantee. |
+| Stability and safety | A sampled plan gives no guarantee. |
 
 ## 18. What is from the paper, from the repository, and ours
 

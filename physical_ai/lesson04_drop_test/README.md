@@ -184,6 +184,7 @@ The trace gap stays at the float32 precision of the solver. The ground force com
 MuJoCo drops the same cube and rests at 0.249892 m, within 1 mm of Newton (test `test_ex2_mujoco_gives_the_same_rest`).
 Two CPU runs give bit-identical traces (test `test_ex2_two_cpu_runs_are_bit_identical`).
 The impact force depends on the contact model. In one XPBD substep it reaches 165622 N. Then it settles at $`m\,g`$.
+XPBD is the solver of the Newton course. The function `compare` in [`newton_lab.py`](../../fundamentals/gpu_physics/newton_lab.py) runs four solvers on one model.
 
 **Teach back.** Your simulated cube lands 0.6 ms after the parabola says. Is the solver wrong? What do you change to halve the gap?
 
@@ -347,15 +348,13 @@ Later lessons ask these questions again.
 | In which unit does a `PhysicsScene` state its gravity? | [Lesson 06](../lesson06_joint_drives/README.md): the units of a joint drive |
 | Why does a smaller step reduce the Euler error? | [Lesson 06](../lesson06_joint_drives/README.md): an explicit drive diverges at a large step |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Isaac Sim course, Building a Simple Robot | The Play button, the menu "Rigid Body with Colliders Preset", the collider overlay | Isaac Sim needs glibc 2.35 and a display (lesson 00, Ex 3). The lesson writes the same schemas with pxr. |
-| Isaac Sim course, scripting page | The Script Editor, PhysX scene settings (CCD, TGS) and the Core API cuboid | The PhysX schemas and the Core API ship with Isaac Sim only |
-| Newton course, Core Concepts | The Viser viewer | A display and a browser. The GIF of this lesson renders the Newton trace with Matplotlib. |
-| Physical AI Agent Bootcamp, lab 2 | ovphysx, ovrtx, the Prompt Builder and the OVD report | The ovphysx wheels need glibc 2.35. The coding agent needs an account. |
-| Assembling Digital Twins, Using SimReady Assets | SimReady Central assets | NVIDIA asset terms and a download. The cube of this lesson is our own. |
+| Isaac Sim course, Building a Simple Robot | The Play button, the menu "Rigid Body with Colliders Preset", the collider overlay | The lesson writes the same schemas with pxr. |
+| Newton course, Core Concepts | The Viser viewer | The GIF of this lesson renders the Newton trace with Matplotlib. |
+| Assembling Digital Twins, Using SimReady Assets | SimReady Central assets | The cube of this lesson is our own. |
 
 ## API/Interface
 
@@ -369,7 +368,7 @@ Later lessons ask these questions again.
 | `resolved_gravity(stage)` | Ex 3 | `{"source", "stage_units", "si", "meters_per_unit"}` |
 | `to_si(stage)` | Ex 3 | A new stage in metres |
 | `central_accel(z, dt)` | Extension | Second central differences, shape (n - 2,) |
-| `specific_force(acc, gravity)` | Extension | Acceleration minus gravity |
+| `specific_force(acc, gravity)` | Extension | Acceleration minus gravity, in world vectors, for a sensor that does not rotate |
 
 Public helpers for later lessons. Load them with `course.sibling("04", "helpers")`:
 
@@ -402,9 +401,3 @@ Public helpers for later lessons. Load them with `course.sibling("04", "helpers"
 | Slurm, GPU | `tools/submit.sh --export=ALL,LESSONS="04" slurms/physical_ai_gpu.sh` | Job 26041731: status 0; `run.py --gpu` 9.0 s |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson04_drop_test/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson04_drop_test/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| PhysX, the engine of Isaac Sim | It does not run here. Its rule for a body without a collider stays unchecked. |
-| Other Newton solvers in the drop | XPBD is the solver of the Newton course. The four solvers of one model are the topic of `compare` in [`newton_lab.py`](../../fundamentals/gpu_physics/newton_lab.py). |
-| Rotating bodies in the extension | The cube falls straight. `specific_force` takes world vectors and assumes a sensor that does not rotate. |

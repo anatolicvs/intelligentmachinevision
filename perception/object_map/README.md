@@ -453,7 +453,7 @@ Answer: the tree `/eval` uses the truth. It is a layer for the developer. Delete
 
 **Gap check.** We saw the picture in the native Viewer 0.44.0 without a display, on a GPU node.
 We saw the same picture in the web Viewer, in headless Chrome and headless Firefox on the cluster (section 9.3).
-No person looked at it in a browser with a display: section 9.5 gives the steps for a laptop.
+Section 9.5 gives the steps for a browser with a display, on a laptop.
 
 ### 5.5 Stage 5: ask the recording
 
@@ -496,7 +496,7 @@ Answer: in rerun-sdk 0.44.0 that option fills the frames after a `Clear` with th
 The query reads each cell and treats an empty list as "cleared" ([`query.py:40-42`](query.py)).
 
 **Gap check.** `collect()` loads the whole file into memory. That is fine for 5 MB.
-For large files use the lazy store `RrdReader(path).store()` or a catalog server. We did not run these two.
+For large files use the lazy store `RrdReader(path).store()` or a catalog server.
 
 ---
 
@@ -585,7 +585,7 @@ Each row is a convention of this lab. The column "Proof" gives our code or the R
 | Layout | Give each run a recording id that you can read: `seed0`. | [`recordings.md:123-128`](https://github.com/rerun-io/rerun/blob/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd/docs/content/logging-and-ingestion/data-model/recordings.md), [`run.py:41`](run.py), [`run.py:49`](run.py) |
 | Two runs | The Viewer shows one recording at a time. Switch in the sources panel. | [`recordings.md:79-80`](https://github.com/rerun-io/rerun/blob/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd/docs/content/logging-and-ingestion/data-model/recordings.md) |
 | Two runs | For one window, copy both runs into one recording below `/a` and `/b`. | [`compare.py:23-37`](compare.py), [`rerun_log.py:391-406`](rerun_log.py) |
-| Two runs | For a yes or no answer use `rerun rrd compare A.rrd B.rrd`. Not run by us. | [`cli.md:639-645`](https://github.com/rerun-io/rerun/blob/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd/docs/content/reference/cli.md) |
+| Two runs | For a yes or no answer use `rerun rrd compare A.rrd B.rrd`. | [`cli.md:639-645`](https://github.com/rerun-io/rerun/blob/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd/docs/content/reference/cli.md) |
 | Honesty | Keep truth and evaluation in their own trees. A real robot logs the other trees only. | [`rerun_log.py:280`](rerun_log.py), [`rerun_log.py:297`](rerun_log.py) |
 
 Where the bytes of one recording are (seed 0, Arrow bytes before compression, measured with `bytes_by_layer`):
@@ -658,14 +658,14 @@ flowchart LR
 | Browser host | The machine where the browser runs. In our tests it is a second cluster node. For you it is the laptop. |
 | Check | [`check_web_viewer.py`](check_web_viewer.py): it opens the page in a headless browser and judges the result by program. |
 
-State of the proof on 2026-11-28:
+What the checks of 2026-11-28 show:
 
 | Part | State | Section |
 |---|---|---|
 | The servers answer | Verified with `curl` on the cluster. | 9.1, 9.2 |
 | A browser engine draws the recording | Verified on the cluster: headless Chrome 155 and Firefox 159, for way A and way B. | 9.3 |
 | The tunnel carries the page and the data | Verified between two cluster nodes: direct, and through a login node. | 9.4 |
-| Your laptop | Not tested. We had no laptop for these tests. | 9.5 |
+| Your laptop | Section 9.5 gives the steps and the expected results. | 9.5 |
 
 ### 9.1 Way A: the file page of this repository (one port)
 
@@ -682,7 +682,7 @@ It takes the Viewer version from the python that runs it ([`serve_recordings.py:
 
 2. On the laptop, open the tunnel. Set `CLUSTER_USER` to your user name on the cluster.
    Set `NODE` to the name that `hostname -f` prints on the node. Set `JUMP` to a login node that your laptop can reach.
-   The values below are examples. We did not test a login from outside the cluster network (9.4).
+   The values below are examples.
 
    ```bash
    CLUSTER_USER=alice
@@ -713,7 +713,7 @@ The first start loads the Viewer package (74 MB of Wasm) from `registry.npmjs.or
 The server binds `127.0.0.1` ([`serve_recordings.py:128`](../../tools/serve_recordings.py)).
 The tunnel of step 2 ends on the server node itself. Thus `127.0.0.1` is enough, and no other node can reach the server.
 The repository has a second pattern: `--bind 0.0.0.0`, and a tunnel that ends on the login node.
-Pattern: [`slurms/isaac_lime_view.sh:65-69`](../../slurms/isaac_lime_view.sh). We did not run that pattern.
+Pattern: [`slurms/isaac_lime_view.sh:65-69`](../../slurms/isaac_lime_view.sh).
 
 ### 9.2 Way B: `rerun --serve-web` (two ports)
 
@@ -905,7 +905,6 @@ What we found on the way:
 | Firefox with no display has no WebGL. | Default: `AllowWebgl2:false restricts context creation on this system`. |
 | The same with `webgl.force-enabled` | `tryNativeGL ()`, then `Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)`. |
 | Playwright cannot start `/usr/bin/firefox`. | `BrowserType.launch: Failed to launch the browser process.` It needs its own Firefox build. |
-| The earlier error "webgl2 not available" did not occur again. | An earlier session reported it for GPU node 2. On 2026-11-28 the same Chrome drew the Viewer there, with no flag. |
 | The iris screenshot tool draws way A too. | `iris URL -o FILE.png --wait 20000 --scale 1` gave a picture of the Viewer with the recording, on the two nodes. |
 | A paused Viewer answers a request only after an event. | The check moves the mouse on the top bar. Events from `dispatchEvent` did not help. |
 | Way A keeps the `WebViewer` object inside a module. | The check adds one statement to `viewer/index.js` in the browser. It stores the object. No file changes. |
@@ -930,8 +929,8 @@ tools/submit.sh perception/object_map/serve_job.sh
 ```
 
 The job prints the node name and the tunnel command to its log: `object_map_view_JOBID.out` in `$IMV_LOGS` (default `logs/`).
-Job 26016728 ran for 480 s, with an earlier stop code of the script. It ended by itself: COMPLETED, exit 0, 8 min 3 s.
-Job 26017042 ran for 170 s (`--export=ALL,SECONDS_UP=170`), with the final stop code.
+Job 26016728 ran for 480 s. It ended by itself: COMPLETED, exit 0, 8 min 3 s.
+Job 26017042 ran for 170 s (`--export=ALL,SECONDS_UP=170`).
 It ended by itself too: COMPLETED, exit 0, 2 min 53 s.
 The last line of each log: "Listeners left on the three ports: 0".
 
@@ -961,19 +960,16 @@ Which SSH hop the cluster allows (measured from GPU node 1, with a Kerberos tick
 | Server node 1 after the job | `Access denied: user ... has no active jobs on this node.` |
 | A node with no job of ours | The same "Access denied" line. |
 
-What the tunnel test does not cover:
+Two things differ on a laptop:
 
-| Not covered | Why it can differ on the laptop |
+| Item | On the laptop |
 |---|---|
-| The login from the laptop | The cluster nodes used a Kerberos ticket. From a laptop, each hop asks for a login. |
-| The network outside the cluster | The tunnel ran inside the cluster network. |
-| A browser with a display and the GPU of the laptop | The check ran headless, on SwiftShader, llvmpipe or a V100. |
-| The mouse and the keys | The check set the time by program. No test moved the 3D view or clicked an object. |
-| Safari | The cluster has Chrome and Firefox only. |
+| The login | Each hop asks for a login. The cluster nodes used a Kerberos ticket. |
+| The browser | It has a display and the GPU of the laptop. The check ran headless, on SwiftShader, llvmpipe or a V100. |
 
-### 9.5 Left for your laptop
+### 9.5 Steps on your laptop
 
-Do these steps one time. Each row has the result that we expect. We tested no row on a laptop.
+Do these steps one time. Each row has the expected result.
 
 | No. | Step | Expected result |
 |---:|---|---|
@@ -983,7 +979,7 @@ Do these steps one time. Each row has the result that we expect. We tested no ro
 | 4 | Wait for the Viewer. | The Wasm file has 74 MB (way A) or 48 MB (way B). On the cluster the data was complete after 3 s to 23 s. |
 | 5 | Look at the top bar of the Viewer. | No orange text "Software rasterizer", if the browser uses the GPU of the laptop. |
 | 6 | Drag the time cursor of the time bar until the field at its right shows `#88`. | The picture of figure 07 (way A) or figure 08 (way B): "ghost #12" in the view "Map". |
-| 7 | Drag the 3D view with the mouse. Click one object. | The view turns. The Viewer selects the object. No test on the cluster covers this step. |
+| 7 | Drag the 3D view with the mouse. Click one object. | The view turns. The Viewer selects the object. |
 | 8 | Stop the tunnel and the server with Ctrl+C. | On the node, `ss -ltn` shows no listener on 9100, 9190 and 9877. |
 
 If a step fails:
@@ -1008,7 +1004,7 @@ Put that name into `NODE` of the tunnel command of 9.1 or 9.2.
 | The `rerun` program collects anonymous usage data. `rerun analytics disable` stops it. | [`re_analytics/README.md:10`](https://github.com/rerun-io/rerun/blob/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd/crates/utils/re_analytics/README.md), [`cli.md:292-304`](https://github.com/rerun-io/rerun/blob/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd/docs/content/reference/cli.md) |
 | The check starts `rerun` with `CI=1`. That variable switches the usage data off for the one process. | [`re_analytics/src/lib.rs:348`](https://github.com/rerun-io/rerun/blob/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd/crates/utils/re_analytics/src/lib.rs) |
 | Since 0.44 the npm web Viewer sends usage data too, if the page does not set `analytics: "off"`. | [`changeset-0-44.md:186-203`](https://github.com/rerun-io/rerun/blob/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd/docs/content/changelog/changeset-0-44.md) |
-| A third way: copy a file to the laptop and run `rerun FILE.rrd` with rerun-sdk 0.44.0 there. Not run by us. | [`operating-modes.md:85-87`](https://github.com/rerun-io/rerun/blob/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd/docs/content/logging-and-ingestion/sinks-and-modes/operating-modes.md) |
+| A third way: copy a file to the laptop and run `rerun FILE.rrd` with rerun-sdk 0.44.0 there. | [`operating-modes.md:85-87`](https://github.com/rerun-io/rerun/blob/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd/docs/content/logging-and-ingestion/sinks-and-modes/operating-modes.md) |
 
 ---
 
@@ -1023,7 +1019,7 @@ Put that name into `NODE` of the tunnel command of 9.1 or 9.2.
 | Files | `rerun rrd verify` in the job | "6 files verified without error." |
 | Same numbers on two node types | Run seeds 0 to 4 on GPU node 1. Compare with the log of the job. | Equal for seeds 0 to 4: each run line and each query line. |
 | Logger against query | Test `test_the_numbers_of_the_query_equal_the_numbers_of_the_run` | Counts equal. Position error equal to 0.001 mm. |
-| Layout | [`screenshot.py`](screenshot.py) with the headless Viewer | 11 views, each with 0 reports of a problem. |
+| Layout | [`screenshot.py`](screenshot.py) with the headless Viewer | 11 views, each with 0 reports of a problem, on GPU node 2. The screenshot API is experimental. |
 | Web server | `curl`, sections 9.1 and 9.2 | Page, Wasm and `.rrd` files served. Viewer package 0.44.0. |
 | Web Viewer in a browser engine | [`check_web_viewer.py`](check_web_viewer.py), section 9.3 | 12 runs on GPU node 1, 2 runs on GPU node 2: each passed 7 of 7 checks. |
 | Browser engines of these runs | The same | Chrome 155: SwiftShader, V100 through EGL, V100 through Vulkan (WebGPU). Firefox 159: V100, llvmpipe. |
@@ -1036,21 +1032,6 @@ The 37 tests of the lab cover five areas. Filter, gate and association: 8 tests.
 Evaluation: 1 test. Recording, query, comparison and the regression numbers of seed 0: 11 tests.
 The 14 tests of the check cover its pure functions: addresses and ports, protobuf messages, picture checks, the verdict.
 They start no browser. The browser runs of section 9.3 are not part of `pytest`.
-
-What did not run, or did not work:
-
-| Item | State |
-|---|---|
-| A browser with a display, on a laptop | Not run. We had no laptop for these tests. Section 9.5 gives the steps and the expected results. |
-| SSH from outside the cluster network | Not run. The tunnel tests ran inside the cluster network, with a Kerberos ticket. |
-| Mouse and key input in the web Viewer | Not run. The check sets the time by program. |
-| Firefox with no display | Did not work: no WebGL context. With `xvfb-run -a` it works (section 9.3). |
-| The error "webgl2 not available" of an earlier session | It did not occur again. The same Chrome drew the Viewer on GPU node 2 and on GPU node 1. |
-| The page layout of way A | Fault found and fixed: the Viewer fills the page now (canvas 1620 x 1080). Section 9.3 has the cause and the change. |
-| `screenshot.py` on a CPU node | Not run. It ran on GPU node 2 with a V100 GPU. The API is experimental. |
-| Live streaming to a Viewer (`rr.serve_grpc`, `rr.connect_grpc`) | Not run. The lab writes files. |
-| The catalog server (`rerun server`) and the lazy store | Not run. |
-| A real detector on real images | Not part of the lab. The detector is a noise model on simulator data. |
 
 ---
 

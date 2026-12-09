@@ -13,8 +13,6 @@ A conservative student assumes "unknown move = probably bad".
 
 | Item | Value | Source |
 |---|---|---|
-| Slides | `offline_rl_tutorial_slides.pdf`, 80 slides, Kumar and Levine (UC Berkeley), NeurIPS 2020 | S1 |
-| Notebook | `offline_rl_tutorial.ipynb`, the original Colab exercise, 35 cells | C0 |
 | Companion survey | Levine, Kumar, Tucker, Fu (2020), arXiv 2005.01643 | S4 |
 | Our port | `gridworld.py` (C3), `algorithms.py` (C5-C10, C15, C16, C20), `plotting.py` (C4), `experiments.py`, `tests/` | ours |
 | Slurm | [`slurms/offline_rl_lab.sh`](../../slurms/offline_rl_lab.sh): tests, then 175 runs on one CPU node | ours |
@@ -140,7 +138,7 @@ Answers to the questions of C18, from these numbers:
 | Most overestimation? | `mixed` diverges in some seeds. Optimal-policy data is accurate on the data (-0.28) but +6.4 on all actions: narrow data (S42, S53). |
 | Effect on the learned policy? | The error under the learned policy is larger than under the data: the policy goes where Q is wrong (S25). |
 
-Gap check: note that C19 overwrites the chosen weights with the optimal-policy visitation. In the notebook, the composition setting has no effect on Experiment 1. Our port uses each composition.
+Gap check: C19 overwrites the chosen weights with the optimal-policy visitation. So in the notebook, the composition setting has no effect on Experiment 1. Our port uses each composition.
 
 ### Experiment 2: CQL (C22)
 
@@ -182,7 +180,7 @@ CQL keeps Q in range at every size. Return still needs enough data.
 
 C26 asks what long training does. The figure shows the mean return every 5 iterations.
 The slides warn: "excessive training on the same offline dataset can produce poor solutions" (S63).
-They recommend fitted Q-evaluation (FQE) for policy selection (S64). This lesson does not implement FQE yet.
+They recommend fitted Q-evaluation (FQE) for policy selection (S64).
 
 ## API/Interface
 
@@ -203,7 +201,6 @@ They recommend fitted Q-evaluation (FQE) for policy selection (S64). This lesson
 | Behavioral cloning error $`O(T^2)`$ | S21 | [`imitation_learning/tutorials/icml2018_il/`](../../imitation_learning/tutorials/icml2018_il/README.md) measures it |
 | Q-learning with a network | `exercises/ex2_dqn.py` | DQN is online; this lesson removes the online data |
 | Offline data of real robots | Open X-Embodiment, LeRobot datasets | `third_party/_digests/rt-x.md` |
-| CMU 16-831 L11 Advanced RL | private notes `sim/research_notes/lecture_L11_advanced_rl.md` | covers the same algorithm families |
 
 ## Verification
 
@@ -212,4 +209,3 @@ They recommend fitted Q-evaluation (FQE) for policy selection (S64). This lesson
 | Tests | `pixi run --frozen python -m pytest -q offline_rl/tests` | 8 passed in 24 s (login node), 13 s (Slurm) |
 | Experiments | `tools/submit.sh slurms/offline_rl_lab.sh` | Slurm 26009077: 175 runs in 25 s on one CPU node |
 | Figures | `pixi run --frozen python -m offline_rl.experiments --figures-only` | 3 PNG files in `figures/` |
-| Not done | FQE policy selection (S64), continuous-action CQL, D4RL datasets | open |

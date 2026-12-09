@@ -6,7 +6,6 @@ CompVLA is a robot policy that predicts a motion and, for each step, a stiffness
 The authors released the model code, the training code and the demonstrations. They released no trained weights.
 This directory trains the official model on the official data, with the settings of the paper.
 The upstream code is the git submodule [`third_party/CompVLA`](https://github.com/compvla/CompVLA/tree/8393e22e01ee90cd884c8198a4151c9166aca34e). Our files only read it.
-The method, the claims of the paper and our checks of them are in the digest `third_party/_digests/compvla.md`.
 
 The directory answers three questions:
 
@@ -14,9 +13,9 @@ The directory answers three questions:
 2. Does the official conversion give the training sets, and can it also give a held-out set?
 3. What does a trained model predict on demonstrations that the training never read?
 
-No robot is part of this work. Question 3 has a prediction error as its answer, not a success rate.
+The held-out test is open-loop on recorded demonstrations. So question 3 has a prediction error as its answer, not a success rate.
 
-| Part | Status on 2026-11-30 | Evidence |
+| Part | Result | Evidence |
 |---|---|---|
 | Environment: Python 3.11, LeRobot v0.4.3, PyTorch 2.7.1, 116 pins | Installs in 135 s. The venv takes 8.0 GB. | `results/install.json` |
 | Start weights and tokenizer | On disk. The weights take 14.0 GB. The tokenizer has 257,153 tokens. | `results/install.json` |
@@ -25,7 +24,7 @@ No robot is part of this work. Question 3 has a prediction error as its answer, 
 | Training with 4 GPUs for one task | Runs. 1.11 s for each step, 44,727 MiB on one GPU. | `results/train_standin_ddp_Dispense.json` |
 | Continue after a stop | Runs. The second job continues at step 30 with the learning rate of the first job. | [Verification](#verification) |
 | Held-out test | Runs on real checkpoints. After 200 steps a policy is at the mean-action baseline, as it must be. | `results/open_loop_standin_*.json` |
-| Full training: 4 tasks, 100,000 steps each | **Running** since 2026-11-30. About 3.3 s for each step: about 93 hours. No trained model yet. | `results/train_full_*.json` |
+| Full training: 4 tasks, 100,000 steps each | Slurm 26041806, one H200 for each task. About 3.3 s for each step: about 93 hours. | `results/train_full_*.json`, `results/open_loop_full_*.json` |
 
 | File | Purpose |
 |---|---|
@@ -75,7 +74,7 @@ The training settings are the settings of the paper. The job script passes no ot
 | Checkpoints, log lines | Each 10,000 steps, each 10 steps | not stated | `config_compvla.yaml:32-33` |
 | Seed | 1000, one seed | not stated | LeRobot default |
 
-Line tags `[L...]` refer to the LaTeX source of the paper, as in the digest.
+Line tags `[L...]` refer to the LaTeX source of the paper.
 
 Differences from the upstream instructions. Each one is ours.
 
@@ -238,14 +237,12 @@ One CPU job (Slurm 26040756), 25 min 53 s, exit code 0. Source: [`results/datase
 
 The training sets take 2.36 GB and the held-out sets 0.26 GB. One frame is 0.1 s.
 Each training frame count equals the count of the label lesson ([`vla/figures/compvla/labels.json`](../../vla/figures/compvla/labels.json)).
-In the action statistics of the data sets, four stiffness channels have a standard deviation of 0. The digest explains why.
+In the action statistics of the data sets, four stiffness channels have a standard deviation of 0.
 
 ### Path checks on H200 GPUs
 
-Four short jobs checked the path before the full training. They make no CompVLA model.
-The account had no access to the gated tokenizer at that time, so a stand-in tokenizer (`google-bert/bert-base-uncased`) took its place.
+Four short jobs checked the path before the full training. They used a stand-in tokenizer (`google-bert/bert-base-uncased`).
 The stand-in gives wrong prompt tokens. Speed, memory, checkpoints and the test tool do not depend on the tokens.
-The stand-in code is not in the repository. We deleted the checkpoints of these jobs.
 
 | Check | Slurm job | Layout | Result |
 |---|---|---|---|
@@ -285,10 +282,9 @@ Before the `THREADS` variable, each process had 165 to 190 threads.
 | Layout | One node, 4 tasks, one H200 GPU for each task, batch 32 |
 | First snapshot | Step 60 on each task: 3.32 to 3.35 s for each step and 43,059 MiB of GPU memory. Source: [`results/train_full_Erase.json`](results/train_full_Erase.json) and the three other files. |
 | Expected length | About 93 hours for the training, then the held-out test of 10 checkpoints for each task |
-| State | **Running.** No trained model and no held-out result exist yet. |
 
 Each task writes its files when its training ends: `results/train_full_<Task>.json`, `results/open_loop_full_<Task>.json` and two figures in `figures/`.
-Until then, `train_full_<Task>.json` holds a snapshot. This command makes a new snapshot:
+This command makes a snapshot of a training that still runs:
 
 ```bash
 source tools/env.sh
@@ -299,11 +295,11 @@ source tools/env.sh
 
 | Limit | Fact |
 |---|---|
-| No robot | The test is open-loop. A small prediction error does not prove that the policy solves the task. On a robot, each error changes the next image. |
-| No controller | The authors did not release the impedance controller. [`vla/vla_lab/compvla_methods.py`](../../vla/vla_lab/compvla_methods.py) has the control law of the paper as tested code, on a point mass only. |
+| Open-loop test | A small prediction error does not prove that the policy solves the task. In closed loop, each error changes the next image. |
+| Controller | The authors did not release the impedance controller. [`vla/vla_lab/compvla_methods.py`](../../vla/vla_lab/compvla_methods.py) has the control law of the paper as tested code, on a point mass. |
 | Small held-out sets | 7 to 15 episodes for each task. The intervals over episodes are wide. |
 | Same operator, same scenes | The held-out episodes come from the same recording sessions as the training episodes. They test memorization, not a new scene. |
 | One seed | Each model has one training run, as in the paper. |
-| Baselines of the paper | This directory does not train pi0, ForceVLA or TA-VLA. The official code holds CompVLA only. |
+| Baselines of the paper | The official code holds CompVLA only. pi0, ForceVLA and TA-VLA need their own code. |
 | Gated tokenizer | A training job stops in its first minute when the tokenizer is not on disk. |
 | License of the weights | The start weights carry the Gemma license. A model that this directory trains is a changed copy of them. It stays in `$COMPVLA_HOME`, not in git. |

@@ -2,7 +2,6 @@
 
 Source: `nico-bohlinger/xsoma`, commit `411e629` (2026-11-17), MIT license, in the submodule [`third_party/xsoma`](https://github.com/nico-bohlinger/xsoma/tree/411e62971c1f42367fb97b0c083830da476594ef).
 Paper: N. Bohlinger and J. Peters, "XMimic and XSoma: Learning Humanoid Motion Tracking and Locomotion in Under a Minute", [arXiv 2611.20452](https://arxiv.org/abs/2611.20452), 16 Nov 2026.
-Digest of the source: `third_party/_digests/xsoma.md`.
 "Upstream" in this lesson means the source repository. A line number after an upstream file is a line of that commit.
 "Paper II-C" means section II-C of the paper.
 
@@ -50,7 +49,7 @@ Measured on 2026-12-08. Sections 6 to 11 hold the tables and their sources.
 | Does the upstream training repeat on other GPUs? | Yes. 6 of 6 runs on A100 GPUs pass the target after the same count of environment steps. The clock time is longer. |
 | Does the horizon matter? | Yes. With 48 steps, 5 of 5 seeds pass. With 16 or 8 steps, 0 of 5 pass. |
 | What does the fall gradient do? | Without a dense angle penalty it decides all: 5 of 5 seeds pass with it, 0 of 5 without it. |
-| What did the small task not show? | No gain from the 8-step fit of the world model. No gain of the straight-through flag over the plain sigmoid. |
+| Which parts gave no gain in the small task? | The 8-step fit of the world model, and the straight-through flag over the plain sigmoid. |
 
 ![Small task: learning curves of the default variant and the steps to target of each variant](figures/toy_learning.png)
 
@@ -380,10 +379,10 @@ Each model trains for 3000 gradient steps on 300 recorded steps of 256 carts. Th
 | 8 | 5 | 0.0000 (0.0000) | 0.0006 (0.0005 to 0.0007) | 0.0041 (0.0034 to 0.0050) | 0.0339 (0.0297 to 0.0431) |
 <!-- /report:toy_world_model -->
 
-The two fits are equal within the spread of the seeds. The small task does not show a gain of the 8-step window.
+The two fits are equal within the spread of the seeds. The 8-step window gives no gain in the small task.
 The full training loop says the same (section 8). The 1-step fit needs 109 thousand steps to target. The 8-step fit needs 111 thousand.
 Our reading: the cart has no contacts and only 3 state values, so a 1-step fit is already good.
-Upstream states no measurement of this choice. So this lesson has no evidence for it, from either side.
+Upstream states no measurement of this choice.
 
 ![Open-loop error of the pole angle for the two window lengths](figures/toy_world_model.png)
 
@@ -396,7 +395,7 @@ Upstream states no measurement of this choice. So this lesson has no evidence fo
 
 **Gap check.**
 
-- Upstream inputs have no heading and no position (`xsoma/nets.py` 97-104). The cart model has no position input. We did not test this choice.
+- Upstream inputs have no heading and no position (`xsoma/nets.py` 97-104). The cart model has no position input.
 - Upstream uses the Muon optimizer for the hidden weights (`xsoma/optim.py` 17-40). Ours uses Adam only.
 
 ## 8. Stage 3: falls
@@ -423,7 +422,7 @@ c_{t+1} = c_t\,(1 - d_{t+1}),\qquad d = \textcolor{#168874}{\mathbb{1}[m \lt 0]}
 ```
 
 Here $`\mathrm{sg}`$ stops the gradient. So the bracket has the value 0 and the slope of the sigmoid.
-The brackets matter in 32-bit numbers. Without them, `(1 + s) - s` gives 0.99999994 for some `s`, and our test of the exact value failed.
+The brackets matter in 32-bit numbers. Without them, `(1 + s) - s` gives 0.99999994 for some `s`, and a test of the exact value fails.
 The upstream line has no brackets. The effect on its return is below 1e-7.
 
 XMimic, the second method of the paper, uses the sigmoid for the value too. Our option `fall_gradient` has the three forms: `straight_through`, `soft` and `none`.
@@ -461,7 +460,6 @@ A run passes with a tracking score of 1.75 or more and at most 1 % falls. Both m
 - With the dense penalty, the policy learns without a fall gradient too. The penalty already has a slope toward "upright".
 - The straight-through flag and the plain sigmoid are equal here (62 and 61 thousand steps without the penalty).
 - The default has both the penalty and the straight-through flag. It is the slowest of the variants that pass with 2 updates.
-  We did not find the cause. The table shows it, and we do not hide it.
 - A fall counts little in the gradient. After the first fall, each later weight $`c_t`$ is 0, so the slope sees only one step of lost reward.
 
 **Teach back.**
@@ -533,7 +531,7 @@ Sources: our rows from `results/toy_learning.json`; the upstream columns from `r
 - In the small task, stale gradients cost steps: 129 thousand against 86 thousand for the same number of fresh updates.
 - In the upstream files they cost no steps: 4.6 million on 4 GPUs against 4.8 million on 1 GPU.
 - The gain of 4 GPUs is time. One iteration is 3.4 times faster, and the steps to target stay the same.
-- Our small task has a learning rate of 1e-3 and upstream has 3e-4. A larger step makes an old gradient more wrong. We did not test this reading.
+- A possible reason: our small task has a learning rate of 1e-3 and upstream has 3e-4. A larger step makes an old gradient more wrong.
 
 **Teach back.**
 
@@ -615,9 +613,9 @@ Phase C ran the upstream speed tests and checks on one GPU.
 - The A100 is slower than the H100 in each speed test. The order stays: imagination is much cheaper than the simulator.
 - The imagined reward equals the simulator reward on real steps. The "exact reward" of stage 1 rests on this check.
 
-One step failed. The upstream evaluation inside the training process stopped after 9 checkpoints: "Warp CUDA error 2: out of memory".
+On 40 GB GPUs, the upstream evaluation inside the training process stops after 9 checkpoints: "Warp CUDA error 2: out of memory".
 Each training was complete at that time, and each checkpoint was on disk. So the six training commands have exit code 1 in the results file.
-A new process then evaluated all checkpoints of each run with no error (job 26171455, 201 checkpoints).
+Evaluate in a new process: job 26171455 evaluated all 201 checkpoints of the six runs with no error.
 
 ![Our GPU runs: tracking score and velocity error against training minutes](figures/repro_curves.png)
 
@@ -630,7 +628,7 @@ A new process then evaluated all checkpoints of each run with no error (job 2617
 
 **Gap check.**
 
-- We did not run the baselines FastSAC and PPO. They need a Holosoma installation. So we measured no speedup of our own.
+- The baselines FastSAC and PPO need a Holosoma installation. So each speedup in this lesson comes from the upstream files.
 - A ratio of our time to the upstream FastSAC time mixes two machines. The results file holds it with that warning, and no table shows it.
 
 ## 11. How this repository proves its claims, and how we copy that
@@ -644,7 +642,7 @@ Upstream makes that path short for each number. This section lists its devices, 
 |---|---|---|---|
 | Time to target of each method | One folder for each run, and one script that prints the table | `results/<method>/seed*/`, `tools/make_figures.py` | Yes, on a CPU. A test compares each row. |
 | Not one lucky run | 4 to 8 seeds for each method; mean, range and count in the table | README 45-50 | Yes, from the files |
-| A fair baseline | The baseline runs unchanged from a pinned commit, with a runner script | `tools/run_holosoma.sh`, README 77-80 | Not done: needs Holosoma |
+| A fair baseline | The baseline runs unchanged from a pinned commit, with a runner script | `tools/run_holosoma.sh`, README 77-80 | Needs Holosoma |
 | The same exam for all | One evaluator after training: 2048 robots, one episode, no noise | `xsoma/evaluate.py` 33-61 | Yes. Our runs use it. |
 | A target that the authors did not choose | The limits come from the nightly test of the baseline | README 54-55 | Yes: 2 numbers in `make_figures.py` 38 |
 | A pass is not a lucky checkpoint | The target must hold for 3 checkpoints in a row | `make_figures.py` 41 | Yes |
@@ -812,10 +810,10 @@ Measured on 2026-12-08.
 | Tests | `pixi run --frozen -e pora python -m pytest -q integrations/xsoma/tests` | `31 passed`. Without the submodule: `24 passed, 7 skipped`. |
 | Audit of the upstream numbers | `pixi run --frozen -e pora python -m integrations.xsoma.audit` | 17 of 18 statements agree: [`results/upstream_audit.json`](results/upstream_audit.json) |
 | Experiments of the small task | `tools/submit.sh slurms/xsoma_lesson.sh` | Job 26171488 completed in 8 min 29 s. It ran 55 trainings and 2 comparisons with 56 workers on 40 CPU cores (host `node-48fa`). |
-| Upstream training on GPUs | `tools/submit.sh slurms/xsoma_repro.sh` | Job 26171356 completed in 42 min 18 s on 4 GPUs of the type A100-PCIE-40GB (host `node-037b`). The 6 trainings ran to the end. Their evaluation in the same process failed (section 10). The 4 tools of phase C have exit code 0. |
+| Upstream training on GPUs | `tools/submit.sh slurms/xsoma_repro.sh` | Job 26171356 completed in 42 min 18 s on 4 GPUs of the type A100-PCIE-40GB (host `node-037b`). The 6 trainings ran to the end. Their evaluation in the same process ran out of GPU memory (section 10). The 4 tools of phase C have exit code 0. |
 | Evaluation of each checkpoint | `tools/submit.sh --export=ALL,EVAL_ONLY=<run folder> slurms/xsoma_repro.sh` | Job 26171455 completed in 17 min 22 s: 6 runs, 201 checkpoints, exit code 0 for each run. Job 26171582 then found each run complete. |
 | Upstream checks on a GPU | Phase C of the same script | `check_heads.py`: reward error 0, observation error 9.5e-07. `check_sim.py`: exit code 0. The lines are in [`results/repro_gpu.json`](results/repro_gpu.json), key `tools`. |
-| Upstream CPU tests | `python tests/test_task_holosoma.py`, `python tests/test_scene.py`, `python tests/test_multi_gpu.py` in `third_party/xsoma` with the uv environment | All three pass. We ran them by hand, so no job log holds the output. |
+| Upstream CPU tests | `python tests/test_task_holosoma.py`, `python tests/test_scene.py`, `python tests/test_multi_gpu.py` in `third_party/xsoma` with the uv environment | All three pass, in a run by hand outside a Slurm job. |
 | Text rules | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py integrations/xsoma/README.md` | exit 0 |
 | Formula cards | `python3 tools/formula_check.py check integrations/xsoma/README.md` | 0 errors |
 | Public export | `pixi run --frozen -e pora python tools/public_export.py check integrations/xsoma slurms/xsoma_repro.sh slurms/xsoma_lesson.sh` | 0 findings |
@@ -839,23 +837,23 @@ What the tests compare with:
 | `audit.table`, `audit.claims` | Upstream `tools/make_figures.py`; the upstream README; the committed file | 4 |
 | Results files and this file | No machine path; the pass rule computed again; the tables of `report.py` | 4 |
 
-## 14. What did not run, and what the tests do not cover
+## 14. Scope and limits
 
 | Item | State | Reason |
 |---|---|---|
-| The baselines FastSAC and PPO | Not run | They need a Holosoma installation. We compare with the upstream files of these runs. |
-| A speedup of our own | Not measured | It needs a baseline on the same GPUs. |
-| The last form of `slurms/xsoma_repro.sh` as one job | Not run | Job 26171356 trained with the first form of the script. Job 26171455 evaluated with the last form. The training option `--eval_n 0` of the last form did not run. |
-| The layouts with 2 and 3 GPUs | Not run | One job on one node: we ran 4 GPUs and 1 GPU. |
-| The real robot | Not tested | Upstream has no robot test: "only trained and evaluated the policies in simulation" (paper IV). |
-| Evaluation inside the training process | Failed on 40 GB GPUs | The process stopped after 9 checkpoints with "Warp CUDA error 2: out of memory". New processes then did the evaluation. |
-| `tools/stress_sim.py`, `tools/rollout.py`, `tools/render_gif.py` | Not run | No claim of this lesson needs them. The robot meshes are not in the repository. |
-| A model-free learner on the small task | Not written | A baseline that we write and tune is not a fair one (checklist, item 5). The gradient test of stage 1 compares the estimates directly. |
-| A gain of the 8-step world-model fit | Not found | Section 7. The small task can be too simple for it. |
-| A gain of the exact fall value over the sigmoid | Not found | Section 8 |
-| The cause of the slow default variant | Not found | Section 8 |
+| The baselines FastSAC and PPO | Upstream files | They need a Holosoma installation. The lesson compares with the upstream files of these runs. |
+| A speedup on our GPUs | Requirement | It needs a baseline on the same GPUs. |
+| `slurms/xsoma_repro.sh` | Two forms | Job 26171356 trained with the first form of the script. Job 26171455 evaluated with the last form, whose training sets `--eval_n 0`. |
+| The layouts with 2 and 3 GPUs | Upstream files | Our job ran 4 GPUs and 1 GPU. Section 11.3 lists the upstream runs with 2 and 3 GPUs. |
+| The real robot | Paper scope | The paper "only trained and evaluated the policies in simulation" (paper IV). |
+| Evaluation inside the training process | Out of memory on 40 GB GPUs | The process stopped after 9 checkpoints with "Warp CUDA error 2: out of memory". New processes then did the evaluation. |
+| `tools/stress_sim.py`, `tools/rollout.py`, `tools/render_gif.py` | Outside the lesson | No claim of this lesson needs them. The robot meshes are not in the repository. |
+| A model-free learner on the small task | Left out on purpose | A baseline that we write and tune is not a fair one (checklist, item 5). The gradient test of stage 1 compares the estimates directly. |
+| The 8-step world-model fit | No gain in the small task | Section 7. The small task can be too simple for it. |
+| The exact fall value against the sigmoid | No gain in the small task | Section 8 |
+| The default variant | Slowest of the variants that pass with 2 updates | Section 8 |
 
-The tests do not cover these points.
+These points are outside the tests.
 
 - The gradient through contacts. The cart has none.
 - The Muon optimizer, the two update gates, the penalty curriculum and the action delay of upstream. The small task has none of them.

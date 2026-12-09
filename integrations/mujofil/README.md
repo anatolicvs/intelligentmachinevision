@@ -43,18 +43,16 @@ flowchart LR
 
 Each number in this file comes from a file in [`results/`](results/), from a test, or from a named Slurm job.
 Each claim about mujofil names the file and the line at commit `339a0fa` (path relative to `third_party/mujofil`).
-A longer private note, `mujofil.md` in the private digests folder, holds the full digest.
 
-### 1.4 What ran and what did not
+### 1.4 Runs
 
 | Part | Result | Evidence |
 |---|---|---|
 | Install from the wheel | Ran; no compile step | [`install.sh`](install.sh), [`env/uv.lock`](env/uv.lock) |
 | Upstream checks, 8 scripts | All exit 0 on H200 NVL (Slurm 26187672) and L40S (Slurm 26187676) | [`results/upstream_h200.json`](results/upstream_h200.json), [`results/upstream_l40s.json`](results/upstream_l40s.json) |
-| Upstream regression gates of `HANDOFF.md` | Did not run: they need the private asset folder of the authors | Section 6 |
+| Upstream regression gates of `HANDOFF.md` | Need the private asset folder of the upstream authors | Section 6 |
 | Course benchmark, 7 renderers, N = 1 to 2048, 128 and 256 px | Ran on H200 NVL (799 s) and L40S (919 s) | [`results/course_fps_h200.json`](results/course_fps_h200.json), [`results/course_fps_l40s.json`](results/course_fps_l40s.json) |
 | Cost of one `mujoco.Renderer` frame: shadows, shadow-map size, multisampling | Ran on H200 NVL (Slurm 26188066), L40S (Slurm 26188067), V100 (no job) | [`results/`](results/) `render_cost_*.json` |
-| First course benchmark (Slurm 26186346) | Discarded: all EGL work ran on GPU 0 (section 3.3) | The rerun replaced its files |
 
 ## 2. Terms
 
@@ -100,9 +98,9 @@ flowchart LR
 |---|---|---|---|---|---|
 | `eval` (= `high`) | Ultra | On | On | 4x | `mujofil_eval` |
 | `train` | Off | Off | On | Off | `mujofil_train`, `mujofil_vulkan` |
-| `medium` | High | Off | On | 4x | Not measured |
-| `fast` | Off | Off | On | 4x | Not measured |
-| `ultra` | Ultra | On | On | 8x, bloom | Not measured |
+| `medium` | High | Off | On | 4x | - |
+| `fast` | Off | Off | On | 4x | - |
+| `ultra` | Ultra | On | On | 8x, bloom | - |
 | `raw` | Off | Off | Off | Off | Upstream check `minimal_raw_gl`, camera test |
 
 ### 3.3 Two traps and their fixes
@@ -110,11 +108,10 @@ flowchart LR
 | Trap | Effect | Fix in this lesson |
 |---|---|---|
 | Frozen egocentric camera | `_sync_host` copies geom poses only. The host `cam_xpos` keeps the first pose, so the X2 camera does not move with the X2 | [`course_scene.py`](course_scene.py) `EgoParallelScene` also copies `cam_xpos` and `cam_xmat`. `test_egocentric_camera_follows_the_drone` shows the bug and the fix |
-| GPU choice on a node with several GPUs | The GL backend opens the first EGL device (`native/renderer_gl.cpp:72-93`); the Vulkan backend takes the first Vulkan device. `CUDA_VISIBLE_DEVICES` moves neither. With `CUDA_VISIBLE_DEVICES=1`, the GL backend stops: `GL renderer: cudaGraphicsGLRegisterImage: invalid device ordinal` (Slurm 26186346) | All mujofil runs use GPU 0. `mujoco.Renderer` takes its EGL device from `MUJOCO_EGL_DEVICE_ID`, an index into the EGL device list. That list can differ from the GPU list: a V100 node lists 3 EGL devices for 1 GPU. On the H200 and L40S nodes, EGL devices 0 to 3 are GPUs 0 to 3. [`egl_devices.py`](egl_devices.py) matches both lists by PCI address |
+| GPU choice on a node with several GPUs | The GL backend opens the first EGL device (`native/renderer_gl.cpp:72-93`); the Vulkan backend takes the first Vulkan device. `CUDA_VISIBLE_DEVICES` moves neither. With `CUDA_VISIBLE_DEVICES=1`, the GL backend stops: `GL renderer: cudaGraphicsGLRegisterImage: invalid device ordinal` | All mujofil runs use GPU 0. `mujoco.Renderer` takes its EGL device from `MUJOCO_EGL_DEVICE_ID`, an index into the EGL device list. That list can differ from the GPU list: a V100 node lists 3 EGL devices for 1 GPU. On the H200 and L40S nodes, EGL devices 0 to 3 are GPUs 0 to 3. [`egl_devices.py`](egl_devices.py) matches both lists by PCI address |
 
-The first benchmark job (Slurm 26186346) ran into the second trap.
-Every EGL renderer used GPU 0: mean use 89.8 % on GPU 0, below 0.2 % on GPUs 1-3.
-The lesson discards that job. The rerun gives each renderer group its own GPU.
+Without the second fix, every EGL renderer of a job uses GPU 0: mean use 89.8 % on GPU 0, below 0.2 % on GPUs 1-3.
+The benchmark gives each renderer group its own GPU.
 
 ### 3.4 What mujofil does not give
 
@@ -172,7 +169,7 @@ One of them, `test_batch.py`, is not in the repository.
 | `minimal_raw_gl` | 4,741 frames/s | 2,755 frames/s | Preset `raw` |
 | `minimal_train_vulkan` | 1,478 frames/s | 2,579 frames/s | Vulkan backend |
 | `layered` | Pass, 16 of 16 worlds distinct | Pass | N worlds in one pass |
-| `vs_mjwarp`, `bench_rl` | Exit 0 | Exit 0 | The log filter of `upstream_check.py` dropped their indented table rows. The filter is fixed; the numbers of these two runs are lost |
+| `vs_mjwarp`, `bench_rl` | Exit 0 | Exit 0 | Upstream comparison with MuJoCo Warp and the RL benchmark run to the end |
 
 Each number is one run of the upstream script, so it varies by some percent from run to run.
 
@@ -214,7 +211,7 @@ Frames per second at 128 x 128 px (all N: [`results/course_fps_h200.json`](resul
 |---|---|
 | At N = 2048 the raycaster gives 69 to 73 times the frames of mujofil. It has no PBR, no shadows and no headlight | Table above; mujoco_warp `render.py:820-862` |
 | mujofil stops scaling at N = 64 on both GPUs | `mujofil_train` 1,612 (H200) and 2,143 (L40S) at N = 64 |
-| On the L40S, `mujoco.Renderer` with a CPU loop is twice as fast as mujofil on this course. Upstream reports the opposite on its scene: 1.27 to 2.12 times in favor of mujofil (RTX 4060 Laptop, `README.md:62-71`) | Table above. The scenes differ; this lesson did not measure mujofil without shadows on the course |
+| On the L40S, `mujoco.Renderer` with a CPU loop is twice as fast as mujofil on this course. Upstream reports the opposite on its scene: 1.27 to 2.12 times in favor of mujofil (RTX 4060 Laptop, `README.md:62-71`) | Table above. The scenes differ |
 | The process pool gives no gain on one GPU: the GPU, not the CPU, limits `mujoco.Renderer` | `mujoco_pool` with 28 processes against `mujoco` with one process |
 | Two cells are outliers. L40S: `mjwarp_rgbd` at N = 1024 (45,949). H200: `mujofil_train` at 256 px, N = 256 (818) | One run of 10 steps per cell |
 

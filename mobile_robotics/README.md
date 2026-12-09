@@ -6,7 +6,7 @@ This course part follows "Introduction to Mobile Robotics" of the University of 
 Each exercise sheet of the course has one lesson folder here. A lesson teaches the idea, gives you a scaffold to fill in, and tests your code.
 Our reference solution and measured figures sit next to the scaffold.
 
-The course slides, sheets, official solutions and frameworks have no license. They stay in the private copy `third_party/_web/freiburg_ss23/` (not in git).
+The course slides, sheets, official solutions and frameworks have no license, so the repository does not include them. The lessons expect a local copy in `third_party/_web/freiburg_ss23/`.
 The lessons cite them by file and page. The code reads the course data files from there at run time.
 
 ```mermaid
@@ -38,7 +38,6 @@ flowchart LR
 | 11 | Path planning (sheet not public; tasks rebuilt from the official solution), convolution, C-space, DWA | 19 | [`sheet11_planning/`](sheet11_planning/README.md) | `pora_solutions/ch04/exercises/a_star.py` | done |
 | L15 | Grid-based SLAM with Rao-Blackwellized particle filters: motion and improved proposal, scan matching, selective resampling (no sheet) | 15 | [`lecture15_grid_slam/`](lecture15_grid_slam/README.md) | Reuses sheet 08 grid maps and sheet 10 `scan_match` | done |
 | L16 | Graph-based SLAM: sparse pose graphs, robust kernels (no sheet) | 16 | [`lecture16_graph_slam/`](lecture16_graph_slam/README.md) | Extends `pora_solutions/ch14/pose_graph_slam.ipynb` | done |
-| L20 | Markov decision processes, value iteration (no sheet) | 20 | none | `reinforcement_learning/exercises/ex1_mdp.py` | covered |
 
 ## Core Architecture
 
@@ -50,7 +49,7 @@ flowchart LR
 | `sheetNN_topic/run.py` | Runs all tasks and writes `figures/*.png` and `figures/results.json`. |
 | `sheetNN_topic/tests/` | Tests. They run against `solution.py`, or against `exercise.py` with `MR_TARGET=exercise`. |
 | `lectureNN_topic/` | A lecture without a sheet. The same files; we wrote the tasks. |
-| [`course.py`](course.py) | Paths into the private copy, the module loader, the target switch. |
+| [`course.py`](course.py) | Paths into the local course copy, the module loader, the target switch. |
 | [`conftest.py`](conftest.py) | Test fixture `mod`, marker `private`, and the report "OPEN" for a task that you did not fill in yet. |
 | [`check.py`](check.py) | Progress tool: `status`, `run`, `show`. Writes `STATUS.md`. |
 | `../slurms/mobile_robotics.sh` | All tests and run scripts on one CPU node. |
@@ -58,7 +57,7 @@ flowchart LR
 | Rule | Reason |
 |---|---|
 | No text, code or figure of the course goes into a lesson. A lesson states each task in our words, with sheet and page. | The course material has no license. |
-| A test that reads a course data file has the marker `private`. | Without the private copy, these tests skip; the others still run. |
+| A test that reads a course data file has the marker `private`. | Without the local course copy, these tests skip; the others still run. |
 | Each number in a lesson comes from `figures/results.json` or a test. | The lessons stay true when the code changes. |
 
 ## Prerequisites
@@ -81,7 +80,7 @@ pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 00
 Work order for one sheet:
 
 1. Read the lecture pages that the lesson names.
-2. Read the sheet in the private copy.
+2. Read the sheet in the local course copy.
 3. Read the lesson `README.md`.
 4. Fill in `exercise.py`.
 5. Run `check.py run --sheet NN` until the status is `DONE`.

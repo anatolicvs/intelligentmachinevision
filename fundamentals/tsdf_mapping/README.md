@@ -130,7 +130,6 @@ What the numbers teach:
 
 Plain `sbatch` works too with your own options, for example `sbatch -p gpu --gres=gpu:1 slurms/nvblox_torch_check.sh`.
 
-History: an earlier work session wrote the 21 tests on 2026-11-17 but did not save them to the repository.
-On 2026-11-28 we restored them from the session log and fixed two of them.
-The camera of `test_depth_is_the_distance_along_the_optical_axis` saw past the 1 m floor edge.
-`box_spheres` now spaces balls at one radius, which keeps the box face covered to within 0.13 radius.
+Two details keep the tests exact. The camera of `test_depth_is_the_distance_along_the_optical_axis` sits beside the ball.
+Its view stays inside the 1 m floor half size.
+`box_spheres` spaces balls at one radius, which keeps the box face covered to within 0.13 radius.

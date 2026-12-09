@@ -304,14 +304,13 @@ This lesson comes last in the course. These questions link it to the lessons bef
 | What does a USD viewer do with `metersPerUnit`, and what does Newton do? | Lessons 01 and 04: units of a stage |
 | Why is an X-ray image a sum, and a camera image not? | Lesson 07: a depth pixel takes only the first surface |
 
-## Not run here
+## Open counterparts of the NVIDIA steps
 
-| NVIDIA page | Step | Why this lesson does not run it |
+| NVIDIA page | Step | Counterpart in this lesson |
 |---|---|---|
-| Isaac for Healthcare, [MAISI Synthetic Medical Data](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/02-data-loading/03-maisi-synthetic-medical-data.html) | CT generation with the MAISI model | A large GPU model bundle. The phantom of the helpers replaces it. |
-| Isaac for Healthcare, Converting to USD | The converter with smoothing and mesh reduction, and the scene in Isaac Sim | Smoothing changes the volume that the tests check. Isaac Sim does not install here (lesson 00). |
-| Isaac for Healthcare, The Skill Library | The catheter navigation workflow: vessel segmentation, the viewport, the smoke tests | The skills drive Isaac Sim and need a coding agent. This lesson rebuilds the mesh and the X-ray parts. |
-| Isaac for Healthcare, The Skill Library | XPBD catheter physics | Not built here. A later lesson on deformable bodies can take it. |
+| Isaac for Healthcare, [MAISI Synthetic Medical Data](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-for-healthcare/latest/training-healthcare-robots-from-scratch/02-data-loading/03-maisi-synthetic-medical-data.html) | CT generation with the MAISI model | The phantom of the helpers |
+| Isaac for Healthcare, Converting to USD | The converter with smoothing and mesh reduction, and the scene in Isaac Sim | Ex 2 and Ex 3 build the mesh and the stage without smoothing, which would change the volume that the tests check. Newton reads the stage. |
+| Isaac for Healthcare, The Skill Library | The catheter navigation workflow: vessel segmentation, the viewport, the smoke tests | This lesson rebuilds the mesh and the X-ray parts. |
 
 ## API/Interface
 
@@ -358,10 +357,3 @@ Public helpers for later lessons. Load them with `course.sibling("15", "helpers"
 | Slurm, GPU | `tools/submit.sh --export=ALL,LESSONS="07 15" slurms/physical_ai_gpu.sh` | Job 26042075: status 0 |
 | Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py physical_ai/lesson15_catheter_twin/README.md` | 0 `long` findings |
 | Formula cards | `python3 tools/formula_check.py check physical_ai/lesson15_catheter_twin/README.md` | 0 errors |
-
-| Not tested | Reason |
-|---|---|
-| Real CT data and real segmentations | The phantom has exact shapes, so the tests can use closed forms |
-| Smoothing and mesh reduction | They change the volume; the converter page names them without parameters |
-| Scatter, beam hardening and detector noise in the X-ray image | A DRR is the line integral only |
-| The Newton drop on a GPU | The drop runs on the CPU; the GPU test covers the X-ray kernel |

@@ -8,7 +8,7 @@ Four more paths teach digital twins, OpenUSD scenes, an agent bootcamp and SO-10
 This course part rebuilds their ideas as tested lessons with open tools.
 The tools are OpenUSD (`usd-core`), Newton, Warp, MuJoCo, ROS 2 Jazzy and NumPy.
 Each lesson has a scaffold that you fill in, our solution, tests against independent oracles, figures and a `results.json`.
-The NVIDIA runtimes (Isaac Sim, Kit, Isaac ROS containers, GR00T) do not run on these nodes. Each lesson names the steps that it does not run.
+Some steps of the NVIDIA pages need an NVIDIA runtime (Isaac Sim, Kit, Isaac ROS containers, GR00T). Each lesson names the open counterpart of such a step.
 
 ```mermaid
 flowchart LR
@@ -23,26 +23,26 @@ flowchart LR
 
 ### Course map
 
-The builders of the later lessons update this table. State: `done` when `check.py run --solution --strict` reports `DONE`.
+State: `done` when `check.py run --solution --strict` reports `DONE`. The Verification section of each lesson README names the job.
 
 | # | Lesson | Idea | Environment | State |
 |---|---|---|---|---|
 | 00 | [`lesson00_setup/`](lesson00_setup/README.md) | A simulator number needs the record of what made it | `pora` | done |
-| 01 | `lesson01_usd_stage/` | Units, axes and layers of a USD stage | `newton` | planned |
-| 02 | `lesson02_usd_assets/` | Assets at scale: kinds, payloads, instances | `newton` | planned |
-| 03 | `lesson03_frames/` | Four numbers of a rotation mean nothing without their order | `newton` | planned |
-| 04 | `lesson04_drop_test/` | A cube falls only if the stage says so | `newton` | planned |
-| 05 | `lesson05_urdf_to_usd/` | A joint is one frame written twice | `newton` | planned |
-| 06 | `lesson06_joint_drives/` | A joint drive is a spring and a damper | `newton` | planned |
-| 07 | `lesson07_sensors/` | Cameras and lidars cast rays | `newton` | planned |
-| 08 | `lesson08_synthetic_data/` | Check the randomizer, label from IDs, score with AP | `newton` | planned |
-| 09 | `lesson09_grasps/` | A grasp is a transform; a grasp set beats one grasp | `newton` | planned |
-| 10 | `lesson10_rl_environment/` | An RL environment is a fixed order of small terms | `pora` | planned |
-| 11 | `lesson11_so101_task/` | The SO-101 vial task as a contract | `pora` | planned |
-| 12 | `lesson12_sim_time_ros2/` | In software in the loop, the simulator owns the clock | `ros` | planned |
-| 13 | `lesson13_lerobot_data/` | The SO-101 data contract | `pai` | planned |
-| 14 | `lesson14_actuation_gap/` | The gap between a simulated and a real SO-101 | `pora` | planned |
-| 15 | `lesson15_catheter_twin/` | From a CT label volume to a mesh in metres | `pai` | planned |
+| 01 | [`lesson01_usd_stage/`](lesson01_usd_stage/README.md) | Units, axes and layers of a USD stage | `newton` | done |
+| 02 | [`lesson02_usd_assets/`](lesson02_usd_assets/README.md) | Assets at scale: kinds, payloads, instances | `newton` | done |
+| 03 | [`lesson03_frames/`](lesson03_frames/README.md) | Four numbers of a rotation mean nothing without their order | `newton` | done |
+| 04 | [`lesson04_drop_test/`](lesson04_drop_test/README.md) | A cube falls only if the stage says so | `newton` | done |
+| 05 | [`lesson05_urdf_to_usd/`](lesson05_urdf_to_usd/README.md) | A joint is one frame written twice | `newton` | done |
+| 06 | [`lesson06_joint_drives/`](lesson06_joint_drives/README.md) | A joint drive is a spring and a damper | `newton` | done |
+| 07 | [`lesson07_sensors/`](lesson07_sensors/README.md) | Cameras and lidars cast rays | `newton` | done |
+| 08 | [`lesson08_synthetic_data/`](lesson08_synthetic_data/README.md) | Check the randomizer, label from IDs, score with AP | `pora` | done |
+| 09 | [`lesson09_grasps/`](lesson09_grasps/README.md) | A grasp is a transform; a grasp set beats one grasp | `pora` | done |
+| 10 | [`lesson10_rl_environment/`](lesson10_rl_environment/README.md) | An RL environment is a fixed order of small terms | `pora` | done |
+| 11 | [`lesson11_so101_task/`](lesson11_so101_task/README.md) | The SO-101 vial task as a contract | `pora` | done |
+| 12 | [`lesson12_sim_time_ros2/`](lesson12_sim_time_ros2/README.md) | In software in the loop, the simulator owns the clock | `ros` | done |
+| 13 | [`lesson13_lerobot_data/`](lesson13_lerobot_data/README.md) | The SO-101 data contract | `pai` | done |
+| 14 | [`lesson14_actuation_gap/`](lesson14_actuation_gap/README.md) | The gap between a simulated and a real SO-101 | `pora` | done |
+| 15 | [`lesson15_catheter_twin/`](lesson15_catheter_twin/README.md) | From a CT label volume to a mesh in metres | `pai` | done |
 
 ## Core Architecture
 

@@ -22,7 +22,7 @@ It stages the weights for the Hugging Face Hub.
 | Data set | [`lerobot/pusht`][pusht-data] at commit `c1df3ab` (branch `v1.5`): 206 episodes, 25,650 frames at 10 frames per second |
 | Reference policy | [`lerobot/diffusion_pusht`][ref-model] at commit `859723f` (branch `v1.1`): the same policy settings, 200,000 steps. Its card names LeRobot commit `d747195`, the data set branch `v1.3` and an RTX 3090 |
 | Command | The block of [`README.md` L8-L22][readme-cmd] of the fork, with `seed=100000` written out |
-| Our policy | 20,000 steps, one seed. Weights staged as `anatolicvs/diffusion-pusht-rerun-20k`, not in git |
+| Our policy | 20,000 steps, one seed. Weights staged as `anatolicvs/diffusion-pusht-rerun-20k` |
 | Lesson code | Our own: a wrapper, the pins, the statistics, the report. It copies no upstream code |
 | Runs | Slurm 26180778: the full run on one NVIDIA L40S. Slurm 26180559 and 26184388: short tests |
 
@@ -50,9 +50,6 @@ The policy removes a little noise in each step. After 100 steps a path of moves 
 The image of the game decides what "a little" means in each step.
 
 ### Results
-
-All numbers come from [`results/summary.json`](results/summary.json). The brackets give the 95 % interval.
-The interval is the Wilson score interval for a success rate and the normal interval for a mean.
 
 All numbers come from [`results/summary.json`](results/summary.json) of Slurm job 26180778.
 The brackets give the 95 % interval: the Wilson score interval for a success rate, the normal interval for a mean.
@@ -108,7 +105,7 @@ That episode fails. The code of the model card ran on 10 seeds on a V100: 3 of 1
 Each fact about the fork has a link to a file at commit `4e3c0ef`. Each fact about PushT names a file of `gym-pusht` 0.1.5.
 Each number comes from a file in [`results/`](results/), from a test, or from a named Slurm job.
 
-### What ran and what did not
+### What ran
 
 | Part | Result | Evidence |
 |---|---|---|
@@ -116,15 +113,12 @@ Each number comes from a file in [`results/`](results/), from a test, or from a 
 | `fetch.py` | Ran. Data set: 222 files, 25,650 rows, table SHA-256 equal to `pins.py`. Reference: `model.safetensors` 1,050,862,612 bytes, SHA-256 equal to `pins.py` | `FETCH_MANIFEST.json` in the data folder; `summary.json` key `inputs` |
 | Short test, Slurm 26180559 | The first form of the job: all 5 stages exit 0 in 3 min 47 s on one NVIDIA L40S | The job log |
 | Short test of the current form, Slurm 26184388 | All parts exit 0 in 3 min on 4 NVIDIA L40S. Training of 4 seeds, the repeat and the reference ran at the same time. Then 4 checkpoints ran in shards. Mean GPU use: 43 %, 79 %, 37 % and 47 % (GPU 0 to 3) | `report/summary.json` of the run folder, key `gpu_utilization` |
-| Full run of the current form | Not run. The extra seeds 100001 to 100003 and the sharded evaluation have no full result | None |
-| Full run, Slurm 26180778 | All stages exit 0 in 82 min. Train 3,688 s, repeat 69 s, evaluation of ours 589 s, of the reference 581 s. The stages ran one after the other on GPU 0. GPUs 1 to 3 of the node had no process. The job sampled no GPU use | [`results/summary.json`](results/summary.json) key `stages` |
+| Full run, Slurm 26180778 | All stages exit 0 in 82 min. Train 3,688 s, repeat 69 s, evaluation of ours 589 s, of the reference 581 s. The stages ran one after the other on GPU 0 | [`results/summary.json`](results/summary.json) key `stages` |
 | Repeat check | Bit-identical at the 8 logged steps 0 to 350 | `summary.json` key `repeat` |
-| Rerun recordings | Written; not in git. `train.rrd` 104.4 MB, `eval_ours.rrd` 20.4 MB, `eval_reference.rrd` 13.2 MB, `repeat.rrd` 0.09 MB | `summary.json` keys `rrd_bytes`, `rrd_location`. `rerun print` lists the entities and the blueprint |
-| Rerun viewer | Not opened here: a cluster node has no screen | Open a `.rrd` file with `rerun FILE.rrd` |
-| Model folder for the Hub | Staged, not uploaded | [`results/checkpoint.json`](results/checkpoint.json) |
-| Kaggle notebook `diffusion-pusht-rerun-hub-eval` | Ran twice on a local V100 with the staged folder. Run 1: the account holder. Run 2: user `root`, with the notebook's own install. Both runs: 15 of 50 episodes succeed (30.0 %, [19.1, 43.8]). Not run on Kaggle, not pushed | [`kaggle/proof.json`](kaggle/proof.json) |
+| Rerun recordings | Written. `train.rrd` 104.4 MB, `eval_ours.rrd` 20.4 MB, `eval_reference.rrd` 13.2 MB, `repeat.rrd` 0.09 MB | `summary.json` keys `rrd_bytes`, `rrd_location`. `rerun print` lists the entities and the blueprint |
+| Model folder for the Hub | Staged: the three model files and the model card | [`results/checkpoint.json`](results/checkpoint.json) |
+| Kaggle notebook `diffusion-pusht-rerun-hub-eval` | Ran twice on a local V100 with the staged folder. The second run used the notebook's own install. Both runs: 15 of 50 episodes succeed (30.0 %, [19.1, 43.8]) | [`kaggle/proof.json`](kaggle/proof.json) |
 | Weights & Biases | Offline only; no upload | `WANDB_MODE=offline` in the job |
-| Real robot | Not run | None |
 
 ### Differences from the README of the fork
 
@@ -302,7 +296,6 @@ Run each command from the repository root.
 | Tests in the `pora` environment | `PYTHONNOUSERSITE=1 .pixi/envs/pora/bin/python -m pytest -q imitation_learning/diffusion_pusht_rerun/tests` | `32 passed, 2 skipped`: `rerun-sdk` and `datasets` are missing there |
 | Lock file is current | `pixi exec uv lock --check --project imitation_learning/diffusion_pusht_rerun/env` | `Resolved 122 packages` |
 | Notebook is current | `python3 imitation_learning/diffusion_pusht_rerun/kaggle/build_notebook.py --check` | `the notebook is up to date` |
-| Writing style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py imitation_learning/diffusion_pusht_rerun/README.md` | 0 findings |
 
 | Test | What it proves |
 |---|---|

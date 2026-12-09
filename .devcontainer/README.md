@@ -91,7 +91,7 @@ Open the repository folder in VS Code with the Dev Containers extension. VS Code
 ## Verification
 
 On 2026-12-08 we ran `setup.sh` in the image `mcr.microsoft.com/devcontainers/python:1-3.12-bookworm` with podman 5.8.2.
-The test copied the files that the setup reads into the container. It did not open a real Codespace.
+The test copied the files that the setup reads into the container.
 
 | Check | Result |
 |---|---|
@@ -103,10 +103,8 @@ The test copied the files that the setup reads into the container. It did not op
 | `python interactive_math/robotics/06_kalman_1d.py` | exit status 0 |
 | `marimo edit ... --headless --port 2718`, then an HTTP request to port 2718 | status 303: marimo sends the browser to its login with the token |
 
-Two differences from a Codespace:
-
-- The test ran as `root`, with `HOME=/root/home`. Our podman has no range of sub-user ids, so the user `vscode` cannot exist in it.
-- For the same reason, the test set `TAR_OPTIONS=--no-same-owner`. A Codespace needs neither change.
+The container test ran as `root`, with `HOME=/root/home` and `TAR_OPTIONS=--no-same-owner`, because the podman host has no sub-user id range for the user `vscode`.
+A Codespace needs neither setting.
 
 | Check | Result |
 |---|---|

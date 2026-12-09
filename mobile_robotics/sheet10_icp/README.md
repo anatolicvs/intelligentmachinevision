@@ -8,13 +8,12 @@ This sheet fills in the parts of the loop. The extension turns it into `scan_mat
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet10.pdf` p1 in the private copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet10.pdf` p1 in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
 | Lecture | `18-icp`: motivation p2-3, closed form p6-10, ICP loop p12-13, the four stages p15, variants p16-35 |
-| Official solution | `files/exercises/solutions/10/sheet10sol.pdf` p1-5 and `ex10.zip` (private) |
-| Framework | `extracted/icp_framework/code/` (private): an ICP loop without matching, and a point-set generator |
+| Official solution | `files/exercises/solutions/10/sheet10sol.pdf` p1-5 and `ex10.zip` (course copy) |
+| Framework | `extracted/icp_framework/code/` (course copy): an ICP loop without matching, and a point-set generator |
 | Your file | [`exercise.py`](exercise.py): 6 functions to fill in |
 | Our solution | [`solution.py`](solution.py); data, simulator and plots in [`helpers.py`](helpers.py) |
-| Deeper lesson | 3D ICP on the Stanford bunny: `pora_solutions/ch08/exercises/icp.ipynb`, notes `pora_solutions/_notes/ch08-icp.md`. This lesson does not repeat it. |
 | Time | About 3 hours. Ex 1: 30 minutes. Ex 2 and Ex 3: 1 hour. Extension: 90 minutes. |
 | After this sheet | You can pair points, solve the rigid motion with the SVD, guard against reflections and match 2D LiDAR scans. |
 | Used by | [`lecture15_grid_slam/`](../lecture15_grid_slam/README.md): it imports `scan_match` from our `solution.py` |
@@ -40,7 +39,7 @@ The numbers 1 to 4 are the four stages of deck `18-icp` p15. Our `scan_match` gi
 | Environment | pixi environment `pora` (NumPy, SciPy, Matplotlib, pytest). Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
 | Earlier sheets | Sheet 01 (2D rotations and homogeneous transforms) |
-| Private course copy | Optional. Two tests read it and skip without it. All other tests use our own data. |
+| Local course copy | Optional. Two tests read it and skip without it. All other tests use our own data. |
 
 ## Quickstart
 
@@ -49,7 +48,7 @@ pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 10
 pixi run --frozen -e pora python mobile_robotics/sheet10_icp/run.py --quick --target exercise
 ```
 
-The first command tests your `exercise.py`. At the start it reports `OPEN`: 10 tests pass (helpers, maths checks, private copy), 27 tests are open.
+The first command tests your `exercise.py`. At the start it reports `OPEN`: 10 tests pass (helpers, maths checks, course copy), 27 tests are open.
 The second command writes your figures with the suffix `_exercise` into `figures/`. It stops at the first task that you did not fill in.
 Our full study runs on a CPU node: `tools/submit.sh --export=ALL,SHEETS="10" slurms/mobile_robotics.sh`.
 
@@ -104,7 +103,7 @@ A point of X can lose its nearest point of P to a closer pair. It then gets the 
 **Do.** Fill in `closest_point_matching(X, P)`. Raise `ValueError` for sets of different shape.
 Trap: "for each $x$ its nearest $p$" can use one $p$ twice. That is no re-ordering.
 
-**Observe.** Our generator follows the idea of the framework's generator (`misc_tools.py`, private), in our own code.
+**Observe.** Our generator follows the idea of the framework's generator (`misc_tools.py`, course copy), in our own code.
 It makes an L of 16 points and adds noise with std 0.05. It shifts the L by (1, 1) and turns it by 10 and 110 degrees.
 P1 and P2 keep the order. P3 and P4 hold the same points in a random order. Source: [`figures/results.json`](figures/results.json), keys `sheet`, `matchers`.
 
@@ -138,7 +137,7 @@ These results hold for this L of 16 points. A shape with symmetry can trap each 
 
 **Gap check.** Reread deck `18-icp` p11-13 and p26-27, and solution 10 p2-3.
 
-**Course pitfall.** The framework (`icp_framework.py`, private) names the third output of `np.linalg.svd` V. Then it multiplies U by the transpose of that output.
+**Course pitfall.** The framework (`icp_framework.py`, course copy) names the third output of `np.linalg.svd` V. Then it multiplies U by the transpose of that output.
 NumPy returns $V^\top$ as its third output, so the product is $UV$, not the $UV^\top$ of deck p10.
 For known pairs it still works. In all 600 sets with known pairs (P1 and P2, 300 seeds), the third output is a reflection.
 A reflection matrix is symmetric, so both products agree (key `svd_forms.known_pairs`).
@@ -286,7 +285,6 @@ The official solution gives no numbers. The table compares its statements with o
 | Ex 2, matching rule | Closest pair first; the last pairs can be poor matches (p2-3) | Same rule in our code. P3 and P4 aligned in 300 of 300 seeds each, with the determinant guard |
 | Ex 2, reflection | Negate the last column of the third SVD output if $\det R < 0$ (p3-4) | That form aligns P3 in 291 and P4 in 47 of 300 seeds. Our guard: 300 and 300. See the Course pitfall of Ex 2. |
 | Ex 3, proof | SVD equals EVD for a symmetric positive semi-definite $W$, so $R = I$ (p4-5) | Trace bound with full rank; a counterexample for rank-deficient $W$; numeric error at most $7.3 \cdot 10^{-15}$ |
-| Robust registration | TEASER++ and MAC as further reading (p2) | Not tested here |
 
 **Course pitfall.** Solution 10 p1 has the heading "Exercise 11 solutions", although it solves sheet 10.
 Its code uses `np.Inf` (p3). NumPy 2 removed this name; `pora` has NumPy 2.4.6, so the line fails there.
@@ -348,5 +346,4 @@ Plain `sbatch` works too with your own options, for example `sbatch -p cpu slurm
 | Our solution | `pixi run --frozen -e pora python mobile_robotics/check.py run --solution --sheet 10` | `DONE`: 37 passed |
 | The scaffold | `pixi run --frozen -e pora python mobile_robotics/check.py run --sheet 10` | `OPEN`: 10 passed, 27 open, 0 failed |
 | Full study | `tools/submit.sh --export=ALL,SHEETS="10 11" slurms/mobile_robotics.sh` | Job 26025317 on a CPU node: `DONE`, 37 passed; `run.py --workers 32` in 10 s |
-| README style | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py mobile_robotics/sheet10_icp/README.md` | Exit status 0: 0 long, 0 passive |
 | Figures | `figures/` | 5 PNG files and `results.json` |
