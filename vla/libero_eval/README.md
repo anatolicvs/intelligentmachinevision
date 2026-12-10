@@ -12,8 +12,8 @@ Analogy: a driving test with 10 routes. The examiner starts each route from 50 m
 The score is the share of passed drives.
 The same driver gets a different score on a second day. The error bar says how different.
 
-This lesson adds measured trials to the ICLR 2026 digest `iclr26_vla.md`.
-Lesson A of that digest gives the statistics. This lesson gives the real trials.
+Lesson A of `slurms/vla_iclr26_lessons.sh` gives the statistics of the blog post "State of VLA Research at ICLR 2026".
+This lesson gives the real trials.
 
 | Question | Answer (measured on 2026-11-28 and 2026-11-29) |
 |---|---|

@@ -12,7 +12,7 @@ Trial counts and their sources:
   2000 the 4 LIBERO suites together  4 x 500 (ours)
   1000 CALVIN instruction chains     BEAST, arXiv 2506.06072, CALVIN table header ("1000 chains")
   10   real-robot trials per task    BEAST, arXiv 2506.06072, real-robot appendix ("A total of 10 trials")
-  20   real-robot trials per task    GR00T 2 whitepaper p. 27, "up to 20 trials per task" (third_party/_digests/gr00t-2.md:194)
+  20   real-robot trials per task    GR00T 2 whitepaper p. 27, "up to 20 trials per task"
 """
 
 from __future__ import annotations

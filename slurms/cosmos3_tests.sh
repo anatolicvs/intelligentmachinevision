@@ -8,7 +8,7 @@
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --error=logs/%x_%j.err
 #
-# Cosmos 3 (third_party/_digests/cosmos-framework.md), step b: the tests of cosmos-framework that need
+# Cosmos 3, step b: the tests of cosmos-framework that need
 # no GPU and no model, on a CPU node. Then the tests of our integration (integrations/cosmos3/tests).
 #   1. integrations/cosmos3/run_upstream_tests.sh: pytest -m "L0 and CPU", cosmos_framework/posttrain ignored,
 #      in 5 shards at the same time, plus tools/compute_action_stats_test.py,

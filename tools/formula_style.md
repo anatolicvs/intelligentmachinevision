@@ -99,13 +99,13 @@ Use this table when a part could take two roles. The same part takes the same ro
 Check one document. Run the command in the root folder of the repository:
 
 ```bash
-python3 tools/formula_check.py check third_party/_digests/pora/localization-filtering.md
+python3 tools/formula_check.py check fundamentals/mcl/README.md
 ```
 
 Count the cards of many documents. Run the command in the root folder of the repository:
 
 ```bash
-python3 tools/formula_check.py stats fundamentals/*/README.md third_party/_digests/pora/*.md
+python3 tools/formula_check.py stats fundamentals/*/README.md
 ```
 
 ## API/Interface

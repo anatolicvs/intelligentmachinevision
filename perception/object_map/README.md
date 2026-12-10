@@ -1,7 +1,7 @@
 # Lesson: An Object Map That You Can See And Query (`perception/object_map/`)
 
-Sources: Rerun tag `0.44.0` ([`third_party/rerun`](https://github.com/rerun-io/rerun/tree/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd), digest `third_party/_digests/rerun.md`).
-Tracking method: "Principles of Robot Autonomy", chapters 12 and 15 (digests in `third_party/_digests/pora/`).
+Sources: Rerun tag `0.44.0` ([`third_party/rerun`](https://github.com/rerun-io/rerun/tree/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd)).
+Tracking method: "Principles of Robot Autonomy", chapters 12 and 15.
 "Ours" marks a statement, a number or a rule that no source gives.
 "Measured" numbers are of 2026-11-28. They come from Slurm job 26014509 on a CPU node, or from the tests.
 A number in a stage table comes from the "Do" command of that stage. Those commands ran in an interactive job.
@@ -492,7 +492,7 @@ print(table[["frame", "/belief/objects/003:StateChange:state", "/truth/objects/b
 | Run settings | Static properties, read with `index=None` | [`query.py:51-54`](query.py) |
 
 **Question.** Why does the query not use `fill_latest_at=True` to know if an object is present?
-Answer: in rerun-sdk 0.44.0 that option fills the frames after a `Clear` with the old value (measured, digest section 9).
+Answer: in rerun-sdk 0.44.0 that option fills the frames after a `Clear` with the old value (measured).
 The query reads each cell and treats an empty list as "cleared" ([`query.py:40-42`](query.py)).
 
 **Gap check.** `collect()` loads the whole file into memory. That is fine for 5 MB.
@@ -1039,9 +1039,6 @@ They start no browser. The browser runs of section 9.3 are not part of `pytest`.
 
 | Source | Use |
 |---|---|
-| `third_party/_digests/rerun.md` | All Rerun facts, with the lines of the checkout. |
-| `third_party/_digests/pora/approximate-filters.md` | Kalman filter, Algorithm 1. |
-| `third_party/_digests/pora/sensor-fusion.md` | Gate, Global Nearest Neighbor, track management, tracking metrics. |
 | [`fundamentals/tsdf_mapping/README.md`](../../fundamentals/tsdf_mapping/README.md) | The surface map: TSDF and mesh. |
 | [`fundamentals/gpu_physics/so101.py`](../../fundamentals/gpu_physics/so101.py) | Depth and object ids by ray casting. |
 | SciPy `linear_sum_assignment`, `chi2.ppf` | The assignment solver and the gate value. |

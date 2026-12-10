@@ -16,7 +16,7 @@ commands the same CTBR action through the same latency, rate loop and mixer. Thr
    The rate loop itself runs inside the environment (physics.RateController, 250 Hz).
 
 AutonomousDroneMujoco (dg7s, no license) uses Euler-angle PID loops on thrust differences; we read it
-for the comparison in the digest, but this file follows the geometric design above.
+for comparison, but this file follows the geometric design above.
 """
 
 from __future__ import annotations

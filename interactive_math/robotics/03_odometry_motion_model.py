@@ -1052,7 +1052,6 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 2 and "Derivation: the spread along and across the path".
             Then read Thrun's book, section 5.4, or the Freiburg deck `06-motion-models`, pages 11 to 24.
-            The deck is in the private copy `third_party/_web/freiburg_ss23/files/slides/`.
             Three traps remain. Thrun's table 5.6 uses $\alpha_1\delta_{rot1}^2 + \alpha_2\delta_{trans}^2$ as a variance.
             So equal $\alpha$ values give a different cloud there.
             Deck page 14 writes the noise as $\varepsilon_{\sigma^2}$, but its samplers on pages 22 and 24 take the standard deviation.

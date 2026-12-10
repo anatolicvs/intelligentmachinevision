@@ -8,8 +8,8 @@ Apache License 2.0 (January 2004) is the newest version of the Apache License.
 The Apache License does NOT cover the third-party material below. That material keeps its own terms.
 
 1. The git submodules under third_party/: each keeps its own license. third_party/REFERENCES.md lists them.
-2. The lessons in mobile_robotics/ can read a private copy of course material at run time (folder
-   third_party/_web/, not part of this repository). The code contains none of that material.
+2. The lessons in mobile_robotics/ read course material at run time from a local folder outside this
+   repository. The code contains none of that material.
 3. fundamentals/iterative_mpc/figures/: 07_mujoco_strip.png and 08_mujoco_obstacle.gif show the MuSHR car
    model of prl-mushr/mushr_mujoco_ros (BSD-3-Clause), loaded from third_party/mpc_python. The model files are
    not in git.
@@ -162,6 +162,13 @@ The Apache License does NOT cover the third-party material below. That material 
    export) fall under the ImageNet terms of access: non-commercial research and education only. They stay
    outside git and are not published. The Skydio X2 model loads from MuJoCo Menagerie (Apache-2.0); no file is
    copied.
+22. integrations/cuvslam/ calls the cuVSLAM Python wheel 17.0.1 (NVIDIA Community License, NVIDIA CORPORATION
+   & AFFILIATES, nvidia-isaac/cuVSLAM). The repository holds no cuVSLAM file: setup.sh downloads the wheel
+   from the GitHub release into a folder outside git, and third_party/cuVSLAM is a plain clone, not in git.
+   The license allows use on NVIDIA platforms only. integrations/cuvslam/ holds no upstream code; it calls the
+   public Python API. euroc.py downloads two EuRoC sequences (Burri et al. 2016, ETH Research Collection
+   doi:10.3929/ethz-b-000690084, In Copyright, non-commercial use permitted) into a folder outside git. The
+   repository holds only the error numbers measured on them, no image and no ground-truth file.
 
 Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
 - integrations/asimov_1/: actuators.template_gains and actuators.torque_speed_limits write again the gain rule of

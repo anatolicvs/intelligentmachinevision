@@ -9,7 +9,7 @@ You build the filter in 1D for the sheet. You prove that the order of the readin
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet08.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet08.pdf`, pages 1 and 2 |
 | Lecture deck | `12-occupancy-mapping`: p10-15 cells and independence; p18-26 binary Bayes filter; p27-28 odds. Also p29-30 log odds; p31 algorithm; p33-37, p44 inverse sensor models. |
 | Counting model | Not in the SS23 deck. SS16 deck `freiburg_ss16/pdf/slides/12-occupancy-mapping.pdf` p47 and p57 (course copy) |
 | Official solution | `files/exercises/solutions/08/sheet08sol.pdf`, 5 pages (course copy) |

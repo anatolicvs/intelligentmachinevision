@@ -831,7 +831,6 @@ def _(mo):
     |---|---|
     | Ratio and clipped surrogate in `compute_surrogate_loss`, lines 172 to 174 | [`reinforcement_learning/exercises/ex3_ppo.py`](../../reinforcement_learning/exercises/ex3_ppo.py) |
     | PPO paper: Schulman et al. (2017), arXiv 1707.06347 | [`research/ppo_1707.06347.pdf`](../../research/ppo_1707.06347.pdf) |
-    | PPO digest: paper, Stable-Baselines3 and course code | [`third_party/_digests/ppo.md`](../../third_party/_digests/ppo.md) |
     | The paper's equations as reference functions | [`reinforcement_learning/rl/ppo_reference.py`](../../reinforcement_learning/rl/ppo_reference.py) |
     | Tests of the course code against the paper | [`reinforcement_learning/tests/test_ppo_paper.py`](../../reinforcement_learning/tests/test_ppo_paper.py) |
     | Where the advantage estimates come from | [`interactive_math/rl/07_gae.py`](07_gae.py) |

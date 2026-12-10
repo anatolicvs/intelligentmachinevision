@@ -762,7 +762,6 @@ def _(mo):
     | PPO exercise: `compute_surrogate_loss` weights each action by its advantage | [`reinforcement_learning/exercises/ex3_ppo.py`](../../reinforcement_learning/exercises/ex3_ppo.py) |
     | The PPO paper as code: `ratio` and `l_cpi` | [`reinforcement_learning/rl/ppo_reference.py`](../../reinforcement_learning/rl/ppo_reference.py) |
     | The advantages of PPO: `compute_returns` | [`reinforcement_learning/rl/buffers.py`](../../reinforcement_learning/rl/buffers.py) |
-    | PoRA chapter 18 digest: policy gradient, REINFORCE, baseline | [`third_party/_digests/pora/reinforcement-learning.md`](../../third_party/_digests/pora/reinforcement-learning.md) |
     | PoRA REINFORCE exercise: full return, reward-to-go, baseline | [`pora_solutions/ch18/exercises/reinforce.py`](../../pora_solutions/ch18/exercises/reinforce.py) |
     | PoRA cart-pole notebook: it trains the REINFORCE agent | [`pora_solutions/ch18/exercises/cartpole_balance.ipynb`](../../pora_solutions/ch18/exercises/cartpole_balance.ipynb) |
     | Gradient through a learned world model against REINFORCE, measured on a cart: Stages 1 and 2 | [`integrations/xsoma/README.md`](../../integrations/xsoma/README.md) |
@@ -1521,7 +1520,6 @@ def _(mo):
 
             This derivation uses no discount: $\gamma = 1$.
             Sources: Williams (1992); Sutton and Barto, section 13.3, for the return $G_t$.
-            The [PoRA digest](../../third_party/_digests/pora/reinforcement-learning.md), results 19 and 21, shows $p_\theta(\tau)$, the drop of the dynamics and the reward-to-go.
             The test `test_episode_gradient_matches_finite_differences` checks this on a two-step task with every possible episode.
             """),
             "Derivation: PPO uses the same gradient": mo.md(r"""
@@ -1609,7 +1607,6 @@ def _(mo):
             **Gap check.** If the answer did not come, reread section 3.
             Then reread the derivations "the baseline adds no bias" and "the best constant baseline".
             Then read Sutton and Barto, sections 13.3 and 13.4.
-            The [PoRA digest](../../third_party/_digests/pora/reinforcement-learning.md), results 19 to 21, extends the same steps to longer episodes.
             For the gradient through a model, read Stages 1 and 2 of [`integrations/xsoma/README.md`](../../integrations/xsoma/README.md).
             There a learned world model of a cart replaces the push model, over many imagined steps.
             """),

@@ -9,7 +9,7 @@ We check the paper result in code: it must integrate to 1, and sampled readings 
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet05.pdf` p1-2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet05.pdf` p1-2 |
 | Lecture | `05-prob-intro` p14-16 (Bayes rule); `07-sensor-models` p5-6 (independent readings), p33-35 (landmark model, forward and inverse model) |
 | Official solution | `files/exercises/solutions/05/sheet05sol.pdf`, 6 pages, dated 2021 (course copy) |
 | Your file | [`exercise.py`](exercise.py): 5 functions to fill in |

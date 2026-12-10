@@ -6,7 +6,7 @@ This course part follows "Introduction to Mobile Robotics" of the University of 
 Each exercise sheet of the course has one lesson folder here. A lesson teaches the idea, gives you a scaffold to fill in, and tests your code.
 Our reference solution and measured figures sit next to the scaffold.
 
-The course slides, sheets, official solutions and frameworks have no license, so the repository does not include them. The lessons expect a local copy in `third_party/_web/freiburg_ss23/`.
+The course slides, sheets, official solutions and frameworks have no license, so the repository does not include them.
 The lessons cite them by file and page. The code reads the course data files from there at run time.
 
 ```mermaid
@@ -66,7 +66,6 @@ flowchart LR
 |---|---|
 | Environment | pixi environment `pora`. Install pixi (https://pixi.sh). |
 | Working directory | The repository root |
-| Course copy | `third_party/_web/freiburg_ss23/`: slides in `files/slides/`, sheets in `files/exercises/`, frameworks in `extracted/` |
 | PoRA code | Sheets 06, 07, 09 and lectures 15 and 16 need `ch14/slam_utils.py` of PoRA. Get it with `git submodule update --init --depth 1 third_party/pora-exercises`. |
 | Background | Python and NumPy. Sheet 00 checks both. |
 

@@ -1,7 +1,6 @@
 """Cross-checks of this lesson against R. M. Murray, "Optimization-Based Control" (OBC).
 
 OBC is the supplement to Astrom and Murray, "Feedback Systems" (version 2.3h, 12 Mar 2023).
-Digest with page and equation numbers: third_party/_digests/obc.md.
 All code in this file is ours. It uses the lesson modules lqr.py, mpc.py, systems.py and
 kalman.py, and it compares them with python-control where that library has the same function.
 
@@ -14,7 +13,6 @@ Four checks:
 Run (from the repository root):
   VENV="${IMV_DATA:-$HOME/imv_data}/obc/venv"
   $VENV/bin/python -m fundamentals.closed_loop.obc_crosscheck          # JSON and figures
-  $VENV/bin/python -m fundamentals.closed_loop.obc_crosscheck --notebooks third_party/_web/obc
   tools/submit.sh slurms/obc_check.sh                                  # all of it on Slurm
 
 Checks a and d need no python-control. Checks b and c report "skipped" without it.
@@ -769,7 +767,7 @@ def make_figures(results, out_dir):
 def run_notebooks(source, report_path, keep_dir=None, timeout=1800):
     """Runs each downloaded OBC notebook with nbclient and writes a JSON report.
 
-    source: the download folder (third_party/_web/obc). The notebooks run in a
+    source: the download folder. The notebooks run in a
     temporary copy, so the download folder does not change.
     keep_dir: when set, the executed notebooks (with plots) go there.
     """

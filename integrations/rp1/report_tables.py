@@ -1,6 +1,6 @@
 """Print the result files of the RP1 integration as Markdown tables (ours).
 
-The tables of integrations/rp1/README.md and third_party/_digests/rp1.md come from this script.
+The tables of integrations/rp1/README.md come from this script.
 
 Usage (from the repository root):
   pixi run --frozen -e pora python integrations/rp1/report_tables.py            # all tables

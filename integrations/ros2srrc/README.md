@@ -12,7 +12,6 @@ No `sudo`, no Docker, no display.
 | Item | Value | Source |
 |---|---|---|
 | Upstream | <https://github.com/IFRA-Cranfield/ros2srrc>, branch `jazzy`, commit `387b262` (2026-11-11) | `git -C third_party/ros2srrc log -1` |
-| Digests | `third_party/_digests/ros2srrc.md`, `ros2_jazzy.md` | ours |
 | Environment | pixi workspace of this directory: 903 conda packages from RoboStack Jazzy and conda-forge, 0 PyPI packages | `pixi.toml`, `pixi.lock` |
 | Workspace | `$IMV_DATA/ros2srrc_ws/`: `env/`, `src/`, `build/`, `install/`, `log/` | `install_env.sh`, `build_ws.sh` |
 | Main result | Slurm 26016948, a CPU node, 5 min 11 s: 35 of 35 packages built, mock hardware PASS, Gz Harmonic PASS | section Verification |

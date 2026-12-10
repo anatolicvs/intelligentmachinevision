@@ -3,7 +3,6 @@
 Source: S. Yun, "Flow matching: from noise to robot actions", study notes, September 2026.
 Address: <https://www.devsangho.com/posts/research/flow-matching>. We read it on 2026-12-08.
 Section numbers in this lesson are the section numbers of that post.
-Digest of the post: `third_party/_digests/flow-matching-devsangho.md`.
 
 ## 1. Overview
 

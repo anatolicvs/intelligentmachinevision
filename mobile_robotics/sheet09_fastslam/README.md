@@ -14,7 +14,7 @@ The factorization is on deck 14 p12-13 and p18. The deck credits it to Murphy (1
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet09.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet09.pdf`, pages 1 and 2 |
 | Algorithm listing | `files/exercises/download/fastSLAM_algorithm.pdf`, 4 pages (course copy; the text is an image, render it) |
 | Lecture decks | `13-slam` p14-19 (SLAM, state), p47 (EKF-SLAM cost). `14-slam-landmark_fastslam` p12-19 (factorization), p20-24 (FastSLAM), p26-29 (cost). `09-pf-mcl` p22-25 (particle filter, resampling). `06-motion-models` p24 (sampler). |
 | Official solution | `files/exercises/solutions/09/sheet09sol.pdf`, 6 pages (course copy) |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mirror Sphinx documentation sites into third_party/_web/ for offline study.
+"""Mirror Sphinx documentation sites into a local folder for offline study.
 
 Every site in SITES is a Sphinx build. The tool reads `searchindex.js` to get
 the complete page list. For each page it saves:
@@ -12,8 +12,7 @@ the complete page list. For each page it saves:
 One `manifest.json` for each site records every page and every media item.
 `PAGES.md` is the same list for a reader.
 
-The copies are copyrighted text of their authors. `third_party/_web/` stays
-out of git. Only this tool and the digests are in git.
+The copies are copyrighted text of their authors.
 
 Usage (from the repository root):
 
@@ -100,14 +99,12 @@ PAGES: dict[str, str] = {
     "pages/nvidia_news_agent_toolkit_physicsnemo": "https://nvidianews.nvidia.com/news/nvidia-expands-nvidia-agent-toolkit-with-nvidia-physicsnemo-and-cuda-x-libraries-to-transform-how-the-world-engineers-designs-and-builds",
 }
 
-# name -> (PDF URL, abstract page). Papers that a mirrored page cites and that the digests need in full.
+# name -> (PDF URL, abstract page). Papers that a mirrored page cites.
 PAPERS: dict[str, tuple[str, str]] = {
     "papers/autort_2401.12963": ("https://arxiv.org/pdf/2401.12963", "https://arxiv.org/abs/2401.12963"),
 }
 
 # name -> index page of a course that is a table of PDF slides and MP4 recordings (no Sphinx build).
-# PDFs go to third_party/_web/NAME/. The recordings are large: they go to LARGE_DATA/robotics_courses/NAME/
-# and third_party/_web/NAME/recordings is a symbolic link to that directory.
 FILE_COURSES: dict[str, str] = {
     "freiburg_ss16": "http://ais.informatik.uni-freiburg.de/teaching/ss16/robotics/index_en.php",
 }

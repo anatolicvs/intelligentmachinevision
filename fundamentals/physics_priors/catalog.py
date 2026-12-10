@@ -6,7 +6,7 @@ The catalog is the submodule third_party/survey-physics-embedded-robot-learning
   exports/papers.csv   one row for each reference, 11 columns
   bib/**/*.bib         the labels `survey_group` and `survey_added`, which the CSV does not hold
 
-Each number in the lesson and in the digest comes from `counts()`.
+Each number in the lesson comes from `counts()`.
 
 Run from the repository root:
 
@@ -207,7 +207,7 @@ def manuscript_checks(manuscript):
 
 
 def counts(entries):
-    """Each statistic that the lesson and the digest quote."""
+    """Each statistic that the lesson quotes."""
     meth = methods(entries)
     n = len(meth)
     primary = Counter(e.primary_route for e in meth)

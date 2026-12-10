@@ -8,7 +8,7 @@
 #SBATCH --error=logs/%x_%j.err
 #
 # CompVLA: convert the raw demonstrations into LeRobot v3.0 data sets with the official code. CPU only.
-# Guide: integrations/compvla/README.md. Digest: third_party/_digests/compvla.md.
+# Guide: integrations/compvla/README.md.
 # Submit from the repository root:
 #
 #   tools/submit.sh slurms/compvla_convert.sh

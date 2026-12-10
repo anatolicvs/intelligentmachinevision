@@ -16,9 +16,8 @@ Face lists for it (or the git blob hash for small files), then the whole folder 
   rack_left     sreetz-nv/so101_teleop_vials_rack_left                  none         private copy (see below)
   sim_and_real  sreetz-nv/so101_teleop_vials_rack_left_sim_and_real     none         private copy (see below)
 
-A dataset without a license tag is course material without an open license. It goes to the private copy
-third_party/_web/physical_ai_data/lesson13/ (git-ignored, like the private copy of the NVIDIA pages), or to
-$PAI_PRIVATE_DATA/lesson13/ if that variable is set. The public repository never holds it.
+A dataset without a license tag is course material without an open license. It goes to
+$PAI_PRIVATE_DATA/lesson13/ or to a local folder outside git. The public repository never holds it.
 Each dataset folder gets MANIFEST.json: repository, commit, license, date, and the size and SHA-256 of each file.
 """
 
@@ -68,7 +67,7 @@ TREE_SHA256 = {
 
 
 def private_root() -> pathlib.Path:
-    """The private data folder: $PAI_PRIVATE_DATA, else third_party/_web/physical_ai_data (git-ignored)."""
+    """The data folder for datasets without a license tag: $PAI_PRIVATE_DATA, else a local folder."""
     env = os.environ.get("PAI_PRIVATE_DATA")
     return pathlib.Path(env).expanduser() if env else course.REPO / "third_party" / "_web" / "physical_ai_data"
 

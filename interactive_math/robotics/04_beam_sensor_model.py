@@ -1242,7 +1242,6 @@ def _(mo):
             **Gap check.** If the answer did not come, reread sections 1 and 3 and the derivation of the likelihood field.
             Then read Thrun, Burgard and Fox (2005), sections 6.3 and 6.4.
             The deck `07-sensor-models` covers both models on pages 9 to 11 and 24 to 30.
-            Its private copy, not in git, is `third_party/_web/freiburg_ss23/files/slides/07-sensor-models.pdf`.
             """),
         ]
     )

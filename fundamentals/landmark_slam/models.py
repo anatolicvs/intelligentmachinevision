@@ -3,7 +3,7 @@
 All functions broadcast over leading axes: a pose array of shape (N, 3) gives N results.
 Noise is named by its role (`alpha`, `meas_cov`). The course names it Q or R, see the README, "Words".
 
-Sources (course PDF pages, third_party/_web/freiburg_ss23/files/):
+Sources (course PDF pages):
 - Odometry model and its sampler: slides/06-motion-models.pdf p24 (lines 2-7).
   `sample(b)` draws with standard deviation b (same deck p22), so `odometry_std` returns standard deviations.
 - Range-bearing model: slides/07-sensor-models.pdf p34 (lines 2-3).

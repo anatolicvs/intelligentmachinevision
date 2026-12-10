@@ -1,6 +1,6 @@
 """PPO with KL early stopping: a worked example of "develop a new algorithm" in this laboratory.
 
-Observation that started it (experiments/README.md, section 13; third_party/_digests/ppo.md): with clip 0.3 the
+Observation that started it (experiments/README.md, section 13): with clip 0.3 the
 course PPO collapses on the SO-100 task. Its rule `adjust_learning_rate` (exercises/ex3_ppo.py:142) cuts the Adam
 step after each minibatch whose KL is above 2 x target_kl. With clip 0.3 the step sits at its floor 1e-5 in 67 %
 of the iterations.

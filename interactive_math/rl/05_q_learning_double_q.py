@@ -613,7 +613,6 @@ def _(mo):
     | SAC target with the min of two critics | [`reinforcement_learning/exercises/ex4_sac.py`](../../reinforcement_learning/exercises/ex4_sac.py) |
     | Exercise 2, teach-back question 3 on Double DQN | [`reinforcement_learning/README.md`](../../reinforcement_learning/README.md#exercise-2-dqn-on-cartpole) |
     | Q-learning target without a target network, `QLearning.compute_target` | [`pora_solutions/ch18/exercises/q_learning.py`](../../pora_solutions/ch18/exercises/q_learning.py) |
-    | PoRA chapter 18, result 15: Q-learning | [`third_party/_digests/pora/reinforcement-learning.md`](../../third_party/_digests/pora/reinforcement-learning.md) |
 
     Notation: $s$ is the state, $a$ the action, $r$ the reward, $\gamma$ the discount and $\alpha$ the learning rate.
     In sections 1 and 3, $Q$ is the table that the robot learns.

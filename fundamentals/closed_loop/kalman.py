@@ -1,7 +1,7 @@
 """The linear Kalman filter in predictor-corrector form. OBC section 7.3.
 
 Source of the equations: R. M. Murray, "Optimization-Based Control" (OBC), version 2.3h,
-chapter 7, pages 7-3 to 7-7. The code is ours. Digest: third_party/_digests/obc.md.
+chapter 7, pages 7-3 to 7-7. The code is ours.
 
 Model (OBC equation 7.5):
 

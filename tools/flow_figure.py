@@ -105,6 +105,31 @@ def _icon_database(bg: str) -> str:
     return f'<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">{body}</g>'
 
 
+def _icon_drone(bg: str) -> str:
+    del bg
+    arms = '<path d="M30 34 L70 66 M70 34 L30 66" stroke-width="6"/>'
+    body = '<rect x="38" y="40" width="24" height="20" rx="5" fill="#fff"/>'
+    rotors = "".join(f'<ellipse cx="{x}" cy="{y}" rx="17" ry="6"/>' for x, y in ((22, 28), (78, 28), (22, 72), (78, 72)))
+    return (f'<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">{arms}{rotors}</g>'
+            f'<g stroke="#fff">{body}</g>')
+
+
+def _icon_stereo(bg: str) -> str:
+    housing = '<rect x="8" y="30" width="84" height="40" rx="8"/>'
+    lenses = "".join(f'<circle cx="{x}" cy="50" r="12" fill="{bg}"/><circle cx="{x}" cy="50" r="4" fill="#fff"/>'
+                     for x in (28, 72))
+    baseline = '<path d="M28 82 H72 M28 77 V87 M72 77 V87" stroke-width="3.5"/>'
+    return f'<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">{housing}{lenses}{baseline}</g>'
+
+
+def _icon_track(bg: str) -> str:
+    del bg
+    path = '<path d="M12 80 C28 80 28 52 46 50 S66 22 88 20" stroke-width="5" stroke-dasharray="9 7"/>'
+    poses = "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="#fff"/>' for x, y in ((12, 80), (46, 50), (88, 20)))
+    truth = '<path d="M12 88 C30 88 32 60 50 58 S70 30 90 28" stroke-width="3" opacity=".7"/>'
+    return f'<g fill="none" stroke="#fff" stroke-linecap="round">{truth}{path}{poses}</g>'
+
+
 ICONS = {
     "book": _icon_book,
     "exercise": _icon_exercise,
@@ -112,6 +137,9 @@ ICONS = {
     "chart": _icon_chart,
     "cube_check": _icon_cube_check,
     "database": _icon_database,
+    "drone": _icon_drone,
+    "stereo": _icon_stereo,
+    "track": _icon_track,
 }
 
 
@@ -287,7 +315,7 @@ def render(fig: Figure) -> str:
                 f'{ICONS[s.icon](color)}</g>'
             )
             if s.gpu:
-                parts.append(_gpu_badge(x0 + side - 26, y0 + side - 26, 50))
+                parts.append(_gpu_badge(x0 + side - 24, y0 + side - 40, 48))
         parts.append(_text_lines(x, label_top, s.label, 21, INK))
         if s.sub:
             sy = label_top + (len(s.label) - 1) * 21 * 1.25 + 26
@@ -317,6 +345,25 @@ FIGURES = {
             feedback=("arm", "train", "failures become data and randomization"),
         ),
         ROOT / "assets" / "readme" / "practice_loop",
+    ),
+    "cuvslam": (
+        Figure(
+            slug="cuvslam-pipeline",
+            title="cuVSLAM in the drone and room studies",
+            desc=("The flights of the ViPE drone lesson and loops through a MuJoCo room give the true path. A second "
+                  "camera and an IMU make a stereo rig. cuVSLAM tracks it on the GPU in mono, stereo, stereo-inertial "
+                  "and SLAM mode. The errors use the ViPE protocol, so both lessons share one table."),
+            stages=(
+                Stage("flights", ("Flights",), "input", "drone", "ViPE drone, room loops"),
+                Stage("render", ("Stereo + IMU",), "step", "stereo", "MuJoCo, EGL"),
+                Stage("track", ("cuVSLAM",), "step", "track", "mono, stereo, VIO, SLAM", gpu=True),
+                Stage("score", ("Score",), "step", "chart", "ATE, RPE, drift"),
+                Stage("results", ("Results",), "data", "database", "JSON, tables"),
+            ),
+            group=("render", "score", "One Slurm job"),
+            feedback=("results", "flights", "harder motion, less texture, low light"),
+        ),
+        ROOT / "integrations" / "cuvslam" / "figures" / "cuvslam_pipeline",
     ),
 }
 

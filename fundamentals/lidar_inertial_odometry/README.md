@@ -2,7 +2,6 @@
 
 Method: GenZ-LIO. Lee, Lim, Kim, Rho, Lee, Park, Hong, Choi, Jo and Han, IEEE Transactions on Field Robotics, vol. 3, pp. 1110-1139, 2026, [arXiv 2603.16273](https://arxiv.org/abs/2603.16273).
 Source: `cocel-postech/genz-lio`, commit `51527d0` (2026-11-30), GPL-2.0-only, in the submodule [`third_party/genz-lio`](https://github.com/cocel-postech/genz-lio/tree/51527d09e7826ba6280e027506f04b67e9e61b0a).
-Digest of the source and of the paper: `third_party/_digests/genz-lio.md`.
 "Upstream" in this lesson means the source repository. A line number after an upstream file is a line of that commit.
 "The paper" means arXiv 2603.16273, version 3.
 

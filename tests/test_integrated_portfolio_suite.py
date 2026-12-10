@@ -11,10 +11,10 @@ import torch
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_research_papers_and_digests_present() -> None:
-    # The papers and the digests are private material. A copy of the repository without them skips this test.
-    if not any((REPO_ROOT / "research").glob("*.pdf")) or not (REPO_ROOT / "third_party" / "_digests").is_dir():
-        pytest.skip("needs the private papers (research/*.pdf) and the private digests (third_party/_digests/)")
+def test_research_papers_present() -> None:
+    # The papers are private material. A copy of the repository without them skips this test.
+    if not any((REPO_ROOT / "research").glob("*.pdf")):
+        pytest.skip("needs the papers (research/*.pdf)")
     expected_pdfs = [
         "metrictrail_2611.07555.pdf",
         "vipe_2508.10934.pdf",
@@ -32,19 +32,6 @@ def test_research_papers_and_digests_present() -> None:
         assert p.exists() and p.stat().st_size > 100_000, f"Missing or corrupt paper: {p}"
         with p.open("rb") as fh:
             assert fh.read(4) == b"%PDF", f"Invalid PDF header in {p}"
-
-    for digest in (
-        "metrictrail.md",
-        "rebot-b601-dm.md",
-        "SpatialClaw.md",
-        "isaac_ros_nvblox.md",
-        "nemotron-sigma-vla.md",
-        "click3r.md",
-        "bispectrum.md",
-        "RoboLab.md",
-    ):
-        dp = REPO_ROOT / "third_party" / "_digests" / digest
-        assert dp.exists() and dp.stat().st_size > 1500, f"Missing digest: {dp}"
 
 
 def test_rebot_b601_dm_kinematics_and_safety_interlock() -> None:

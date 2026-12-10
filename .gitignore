@@ -12,7 +12,6 @@ sim/reports/
 .pytest_cache/
 
 # third_party/: cloned repositories stay out of git; keep the guides.
-# third_party/_digests and third_party/_web are local links to private notes and private copies: not in git.
 third_party/*
 !third_party/NAVIGATION.md
 !third_party/REFERENCES.md

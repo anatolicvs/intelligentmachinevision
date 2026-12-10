@@ -9,7 +9,7 @@ This lesson builds the solver: the edge error, the sparse system, the loop, robu
 | Item | Value |
 |---|---|
 | Sheet | None. The course has no exercise sheet for lecture 16. We wrote the 5 tasks from the deck. |
-| Lecture | `16-graph-slam.pdf` in the local course copy `third_party/_web/freiburg_ss23/files/slides/`: pose graph p16-21, least squares p22-28, examples p29-35. `15-slam-gridrbpf.pdf` shows the Intel run (p37-38) and the MIT run (p41-43) as grid maps. |
+| Lecture | `16-graph-slam.pdf`: pose graph p16-21, least squares p22-28, examples p29-35. `15-slam-gridrbpf.pdf` shows the Intel run (p37-38) and the MIT run (p41-43) as grid maps. |
 | Official solution | None. We compare with PoRA code, with an independent solver (SciPy) and with the Freiburg tutorial (Grisetti et al. 2010). |
 | Your file | [`exercise.py`](exercise.py): 14 functions in 5 tasks |
 | Our solution | [`solution.py`](solution.py) |

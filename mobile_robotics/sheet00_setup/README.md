@@ -7,7 +7,7 @@ The random numbers matter most: every filter of this course (particle filter, MC
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet00.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet00.pdf`, pages 1 and 2 |
 | Lecture | None. The sheet prepares lecture 05 (probability) and lecture 06 (sampling). |
 | Official solution | `files/exercises/solutions/00/myfirstscript.py` (course copy) |
 | Your file | [`exercise.py`](exercise.py): 5 functions to fill in |

@@ -1,9 +1,7 @@
 """Shared helpers of the course part mobile_robotics/ (ours).
 
 The course "Introduction to Mobile Robotics" (University of Freiburg, summer term 2023) has slides, exercise
-sheets, official solutions and five Python frameworks. The course page gives no license for them
-(third_party/_web/freiburg_ss23/FACT_SHEET.md, section 2). They stay in the private, git-ignored copy
-third_party/_web/freiburg_ss23/. This package never copies them into the repository. It reads them at run time.
+sheets, official solutions and five Python frameworks. The course page gives no license for them. This package never copies them into the repository. It reads them at run time.
 
 Each sheet folder has two modules with the same functions:
   exercise.py   the scaffold that you fill in (each task raises NotImplementedError)

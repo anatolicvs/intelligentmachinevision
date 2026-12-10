@@ -9,7 +9,7 @@
 #
 # Murray, "Optimization-Based Control" (OBC), on CPU: the cross-check tests, the measured numbers,
 # then a headless run of the downloaded OBC notebooks.
-# Digest: third_party/_digests/obc.md. Lesson: fundamentals/closed_loop/README.md.
+# Lesson: fundamentals/closed_loop/README.md.
 # Submit from the repository root:
 #
 #   tools/submit.sh slurms/obc_check.sh
@@ -18,7 +18,7 @@
 # Variables:
 #   VENV        uv environment with python-control. Default $IMV_DATA/obc/venv.
 #   NOTEBOOKS   1 runs the downloaded OBC notebooks with nbclient. 0 skips them. Default 1.
-#   OBC_SRC     download folder of the book and its notebooks (not in git). Default third_party/_web/obc.
+#   OBC_SRC     download folder of the book and its notebooks (not in git).
 #   NB_TIMEOUT  seconds for one notebook cell. Default 1800.
 # Outputs: fundamentals/closed_loop/figures/{obc_crosscheck.json, obc_0*.png}
 #          $OBC_SRC/run_report.json and $OBC_SRC/executed/ (the notebooks with their plots)

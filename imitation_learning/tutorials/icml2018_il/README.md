@@ -249,7 +249,7 @@ does a random walk that often returns to the centre. With that rule the BC slope
 | BC on a real arm | S17-S21 | `scripts/train.py`, `hw3/model.py` (ACT-style policy) |
 | DAgger with a human expert | S26-S35 | `scripts/dagger_eval.py` |
 | Offline RL can beat BC on mixed data | None | [`reinforcement_learning/offline_rl/`](../../../reinforcement_learning/offline_rl/README.md) |
-| Generative models of actions (flow matching) | None | [`vla/`](../../../vla/README.md), GR00T 2 digest |
+| Generative models of actions (flow matching) | None | [`vla/`](../../../vla/README.md) |
 
 ## Verification
 

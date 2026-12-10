@@ -9,7 +9,7 @@ Our lesson then checks every number a second way: it simulates many cases and co
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet03.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet03.pdf`, pages 1 and 2 |
 | Lecture | `05-prob-intro.pdf`: p9 (conditional probability), p14-15 (Bayes formula, normalization), p18 (causal and diagnostic). Also p20-24 (door example, recursive update, pitfall), p30 (actions), p34-35 (Bayes filter). |
 | Official solution | `files/exercises/solutions/03/sheet03sol.pdf`, pages 1 to 6 (course copy) |
 | Your file | [`exercise.py`](exercise.py): 7 functions to fill in |
@@ -116,7 +116,7 @@ The same test shows that the order of the witnesses does not change the result.
 **Gap check.** If the answer does not come, reread 05-prob-intro p21-23 (combining evidence, second measurement).
 
 **Course pitfall.** The official solution points to "slide 20" and "slide 21" of lecture 5 (solution 03 p3). These are the slide numbers of the 2016 deck.
-In the SS23 deck, the recursive update is on 05-prob-intro p22. The product form $\eta\prod_i P(z_i\mid x)\,P(x)$ of the 2016 slide 20 is not in the SS23 deck (2016 copy: `third_party/_web/freiburg_ss16/pdf/slides/05-prob-intro.pdf` p20).
+In the SS23 deck, the recursive update is on 05-prob-intro p22. The product form $\eta\prod_i P(z_i\mid x)\,P(x)$ of the 2016 slide 20 is not in the SS23 deck.
 
 ### Ex 2: the vacuum robot (sheet03.pdf p1-2)
 

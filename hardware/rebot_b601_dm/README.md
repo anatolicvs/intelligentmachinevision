@@ -2,7 +2,7 @@
 
 ## Overview
 
-This folder models the **Seeed Studio reBot-Arm B601-DM** (<https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html>, SKU `100065783`). It is the target arm for trained RL and VLA policies. The vendor CAD, URDF and MuJoCo MJCF files are in [`third_party/reBot-DevArm`](https://github.com/Seeed-Projects/reBot-DevArm/tree/7c85670dd922af13c16cf90278fb2280b675b00d) (digest: `third_party/_digests/rebot-b601-dm.md`).
+This folder models the **Seeed Studio reBot-Arm B601-DM** (<https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html>, SKU `100065783`). It is the target arm for trained RL and VLA policies. The vendor CAD, URDF and MuJoCo MJCF files are in [`third_party/reBot-DevArm`](https://github.com/Seeed-Projects/reBot-DevArm/tree/7c85670dd922af13c16cf90278fb2280b675b00d).
 
 <p align="center">
   

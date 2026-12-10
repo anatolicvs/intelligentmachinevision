@@ -9,7 +9,7 @@ from perception.object_map.rerun_log import CLASS_COLORS, FRAME, STATE_COLORS
 
 
 def test_the_way_b_url_is_the_url_that_rerun_prints():
-    # the line of the rerun log, measured: third_party/_digests/rerun.md, section 5.2
+    # the line of the rerun log
     assert cw.way_b_url(9190, 9877) == "http://127.0.0.1:9190?url=rerun%2Bhttp%3A%2F%2Flocalhost%3A9877%2Fproxy"
     # a tunnel with other local ports changes the two numbers and nothing else
     assert cw.way_b_url(19190, 19877) == "http://127.0.0.1:19190?url=rerun%2Bhttp%3A%2F%2Flocalhost%3A19877%2Fproxy"

@@ -7,7 +7,7 @@ You chain two of these matrices to put a laser scan into the world. The scan of 
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet01.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet01.pdf`, pages 1 and 2 |
 | Lecture | `01-transformations.pdf` p2-7: rotation matrix, homogeneous matrix, chained matrices. `04-sensors.pdf` p5, p7, p9, p11: time of flight, sources of error, sonar timing, laser end points. |
 | Official solution | `files/exercises/solutions/01/sheet01sol.pdf`, pages 1 to 5 (course copy) |
 | Data | `files/exercises/download/laserscan.dat` (course copy, 361 ranges). The code reads it at run time. |

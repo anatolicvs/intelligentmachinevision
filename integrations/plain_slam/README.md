@@ -1,7 +1,6 @@
 # Lesson: LiDAR-Inertial Odometry, SLAM and Localization (`integrations/plain_slam/`)
 
 Source: `plain_slam_ros2` by Naoki Akai, commit `0c4b610`, in [`third_party/plain_slam_ros2`](https://github.com/NaokiAkai/plain_slam_ros2/tree/0c4b610f6a486a906d51dd32e897bc787f67b208).
-The digest with each equation and each source line is `third_party/_digests/plain_slam_ros2.md`.
 `P:` means `third_party/plain_slam_ros2/`. "Ours" marks a statement, a number or a check that the repository does not make.
 "Measured" numbers come from Slurm job 26017718 (node-ddca, 2026-11-29) or from the tests.
 The file [`figures/plain_slam_results.json`](figures/plain_slam_results.json) holds each number of the tables.
@@ -29,7 +28,7 @@ SLAM is odometry plus a memory of places. Localization is the correction against
 
 ```mermaid
 flowchart LR
-    A["explain<br/>digest + this file"] --> B["do<br/>make a bag, start the nodes,<br/>change one parameter"]
+    A["explain<br/>this file"] --> B["do<br/>make a bag, start the nodes,<br/>change one parameter"]
     B --> C["observe<br/>ATE, RPE, time for each scan,<br/>figures, Rerun"]
     C -->|"teach back: exercises"| A
 ```
@@ -181,9 +180,6 @@ In the order of the code (`P:src/lio_3d_interface.cpp:119-267`):
 6. Repeat steps 4 and 5 up to 5 times.
 7. If the sensor moved 5 m, add this scan to the map and drop the oldest of 10 scans.
 
-The digest has the equations, the default values and the source lines of each step.
-See its sections "Stages of the LIO" and "Stages of the SLAM node".
-
 ### The player that waits
 
 `ros2 bag play` sends at the recorded rate. The node then loses a scan if the machine is slow for a moment.
@@ -331,7 +327,7 @@ Do each exercise first. Then compare with the measured number in the section Ver
 | 3 | Predict: does the path error grow more with 25 times the IMU errors or with 10 times the range noise? Then run both. | Table "LIO variants", rows `imu_x25` and `range_100mm`. |
 | 4 | Halve the voxel size of the scan filter. Predict the error and the CPU time. | Rows `voxel_0.05` and `voxel_0.05_points_50000`. |
 | 5 | Run the SLAM node with the upstream values and open the Rerun recording. At which second does the map break, and where is the rig then? | Figure 02. The red curve jumps at second 42.5. The rig is in the south corridor, before the end of lap 1. |
-| 6 | Why can a loop edge be wrong although GICP reports convergence? Read `P:src/gicp.cpp:171-180` and the two thresholds. | Digest, section "Limits and edge cases". |
+| 6 | Why can a loop edge be wrong although GICP reports convergence? Read `P:src/gicp.cpp:171-180` and the two thresholds. | Upstream code, `P:src/gicp.cpp:171-180`. |
 | 7 | Make a bag with `--rings 1`. Explain the result with the plane fit of stage 5a. | Row `ring1`, figure 07. A ring gives points on a line; a line has no single plane. |
 | 8 | Localize with a start pose that is 2 m wrong (`--set initial_pose.translation=[2,0,0]`). What happens, and what would MCL do? | Run it and look at the ATE. The search gate is 1 m (`estimator.max_correspondence_dist`). |
 | 9 | Teach back: what is the difference between ATE and RPE? Which one does loop closure improve? | ATE. Compare the columns of the table "SLAM variants" with the RPE of the LIO. |

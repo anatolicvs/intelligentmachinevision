@@ -1,9 +1,7 @@
 # Closed-Loop Control: From the Book Chapter to Working Code
 
 Source: PoRA chapter 3, <https://porabook.com/book/closed-loop-control/>.
-Local copy of the chapter text: `third_party/_web/pora/closed-loop-control.md`. "Line" in this lesson means a line of that file.
-Full equation digest: `third_party/_digests/pora/closed-loop-control.md`.
-Second source: R. M. Murray, "Optimization-Based Control" (OBC). Digest with cross-checks: `third_party/_digests/obc.md`.
+Second source: R. M. Murray, "Optimization-Based Control" (OBC).
 
 ---
 
@@ -575,7 +573,7 @@ The notebook workflow is in [`third_party/TEACHING.md`](../../third_party/TEACHI
 | Speed guard at $`v = 0`$ | Ours. The chapter names the problem only. |
 | SO-101 application and its gains | Ours. Model values come from the MJCF and from `mujoco_playground`. |
 | `kalman.py`, `obc_crosscheck.py` and their tests | Ours. The equations come from OBC, not from PoRA chapter 3. |
-| Not in the code | Dynamic programming and HJB (3.3.1), DDP, delta-input MPC (3.4.3). Read the digest. |
+| Not in the code | Dynamic programming and HJB (3.3.1), DDP, delta-input MPC (3.4.3). |
 
 One known print error of the chapter: the JAX listing writes `(1/m*l**2)*u`. The equation has $`1/(ml^2)`$. The code here follows the equation.
 
@@ -583,7 +581,7 @@ One known print error of the chapter: the JAX listing writes `(1/m*l**2)*u`. The
 
 ## 13. Cross-check against a second book
 
-Source: R. M. Murray, "Optimization-Based Control" (OBC). Digest: `third_party/_digests/obc.md`.
+Source: R. M. Murray, "Optimization-Based Control" (OBC).
 The code of this section is ours: [`obc_crosscheck.py`](obc_crosscheck.py), [`kalman.py`](kalman.py), [`tests/test_obc_crosscheck.py`](tests/test_obc_crosscheck.py).
 Measured on 2026-11-28 by Slurm job 26013654 (python-control 0.10.2). All numbers: [`figures/obc_crosscheck.json`](figures/obc_crosscheck.json).
 

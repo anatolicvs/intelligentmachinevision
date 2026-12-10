@@ -9,7 +9,7 @@ Then the filter runs on the course landmark data, and on simulated data in the s
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet06.pdf` p1-2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet06.pdf` p1-2 |
 | Lecture | `08-discrete` p4 (discrete Bayes filter); `09-pf-mcl` p16 (weight), p20-22 (particle filter), p24-25 (stochastic universal sampling); `06-motion-models` p24 |
 | Official solution | `files/exercises/solutions/06/sheet06sol.pdf`, 7 pages, dated 2020, and the notebook `Bayes_filter.ipynb` (both in the course copy) |
 | Framework and data | `extracted/pf_framework/`: `particle_filter.py`, `world.dat` (9 landmarks), `sensor_data.dat` (331 steps) |

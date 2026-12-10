@@ -864,4 +864,3 @@ The tests have three groups.
 | Physical Intelligence, "pi0.5: a Vision-Language-Action Model with Open-World Generalization", [arXiv 2504.16054](https://arxiv.org/abs/2504.16054) | The state as text, the time through adaptive norms |
 | Driess et al., "Knowledge Insulating Vision-Language-Action Models", [arXiv 2505.23705](https://arxiv.org/abs/2505.23705) | Named by the upstream README for pi0.5. The open training code has the flow loss only |
 | The openpi code at commit `215abfb` | Each line reference of this README |
-| The digest `openpi.md` | The three models side by side, shapes, default numbers, license |

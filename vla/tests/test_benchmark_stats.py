@@ -1,4 +1,4 @@
-"""Tests of vla/vla_lab/benchmark_stats.py (lesson A of third_party/_digests/iclr26_vla.md).
+"""Tests of vla/vla_lab/benchmark_stats.py.
 
 Run from the repository root:
   pixi run --frozen python -m pytest -q vla/tests/test_benchmark_stats.py

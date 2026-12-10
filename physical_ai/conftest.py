@@ -6,7 +6,7 @@ Fixtures
   lesson   the lesson folder (pathlib.Path)
   rng      a NumPy generator, seeded from the test name (course.seed): the same numbers on every run
 Markers (the resources that a test needs)
-  private              the private copy third_party/_web/physical_ai/; arguments: pages "folder/page" (optional)
+  private              the private copy; arguments: pages "folder/page" (optional)
   data("lessonNN/f")   files below $IMV_DATA/physical_ai/; no argument: the data folder of the lesson
   gpu                  a CUDA device with compute capability 8.0 or higher (keyword min_cc=(major, minor))
   oracle("name")       an extra interpreter: a pixi environment ("pixi:newton"), "isaaclab", "venv:REL" or
@@ -32,7 +32,7 @@ sys.dont_write_bytecode = True
 from physical_ai import course  # noqa: E402
 
 MARKER_HELP = {
-    "private": "needs the private copy third_party/_web/physical_ai/; arguments: pages 'folder/page'",
+    "private": "needs the private copy; arguments: pages 'folder/page'",
     "data": "data(*paths): needs files below $IMV_DATA/physical_ai/ (no argument: the lesson data folder)",
     "gpu": "gpu(min_cc=(8, 0)): needs a CUDA device; check.py deselects it in CPU runs",
     "oracle": "oracle(name): needs an extra interpreter, see course.interpreter()",

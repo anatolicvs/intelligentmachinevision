@@ -3,7 +3,6 @@
 Paper: Sun et al., "Ergodic Control and Controlled Diffusion for Robot Learning: Review and Tutorial", arXiv 2609.13295.
 Local copy: `research/ergodic_control_2609.13295.pdf`.
 Page numbers in this lesson are the printed page numbers. PDF page = printed page + 5.
-Digest of the paper and of the sandbox: `third_party/_digests/ergodic-control.md`.
 
 ## 1. Overview
 

@@ -531,7 +531,7 @@ def test_with_a_equal_to_1_the_price_is_the_predicted_kalman_variance():
 
 @app.function
 def test_repository_and_obc_gains():
-    # fundamentals/closed_loop/README.md section 13 and third_party/_digests/obc.md section 6:
+    # fundamentals/closed_loop/README.md section 13:
     # Problem 4 (Q = I, R = 10), OBC Exercises 4.5 and 4.4, cross-checked there against control.dlqr.
     double = (np.array([[1.0, 1.0], [0.0, 1.0]]), np.array([[0.0], [1.0]]))
     unstable = (np.array([[1.0, 0.1], [0.0, 2.0]]), np.array([[0.0], [0.5]]))
@@ -586,7 +586,6 @@ def _(mo):
     |---|---|
     | LQR lesson 3, PoRA section 3.2 | [`fundamentals/closed_loop/README.md`](../../fundamentals/closed_loop/README.md) |
     | The Riccati step and the LQR solvers | [`fundamentals/closed_loop/lqr.py`](../../fundamentals/closed_loop/lqr.py) |
-    | OBC chapter 3, cross-checks with python-control | [`third_party/_digests/obc.md`](../../third_party/_digests/obc.md) |
 
     Notation: the state $x_t = (s_t, v_t)$ holds the position $s_t$ and the speed $v_t$.
     The input $u_t$ is the push, an acceleration. It stays constant for one time step $\Delta t = {_cart["dt"]}$ s.
@@ -1199,7 +1198,7 @@ def _(mo):
             **Gap check.** If the answer did not come, reread sections 1 and 3, and the first and third derivations.
             Then read lesson 3 of [`fundamentals/closed_loop/README.md`](../../fundamentals/closed_loop/README.md).
             Its source is the section "Discrete-time LQR" of [PoRA chapter 3](https://porabook.com/book/closed-loop-control/), equations (3.17) to (3.23).
-            For a second view, read section 6 of the [OBC digest](../../third_party/_digests/obc.md): OBC chapter 3, Theorem 3.2 and Example 3.4.
+            For a second view, read OBC chapter 3, Theorem 3.2 and Example 3.4.
             """),
         ]
     )

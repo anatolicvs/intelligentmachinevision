@@ -20,7 +20,7 @@ from mobile_robotics import course  # noqa: E402
 
 
 def pytest_configure(config):
-    config.addinivalue_line("markers", "private: needs the private course copy third_party/_web/freiburg_ss23")
+    config.addinivalue_line("markers", "private: needs the private course copy")
 
 
 def pytest_collection_modifyitems(config, items):

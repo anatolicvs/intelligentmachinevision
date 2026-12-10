@@ -9,7 +9,7 @@ These tangents are the Jacobians $G_t$ and $H_t$. You derive both, write the two
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet07.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet07.pdf`, pages 1 and 2 |
 | Lecture decks | `10-kalman` p7-8 (linear maps of Gaussians), p11 (system), p12 (1D update), p22 (algorithm). `11-ekf` p9 (Taylor), p18 (algorithm), p21-23 (EKF localization). `06-motion-models` p11 (odometry model). |
 | Official solution | `files/exercises/solutions/07/sheet07sol.pdf`, 7 pages (course copy) |
 | Course framework | `extracted/kf_framework/`: `kalman_filter.py` (Python 2; this lesson runs its own loop) and the data `world.dat`, `sensor_data.dat` |

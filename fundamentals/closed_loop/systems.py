@@ -2,7 +2,7 @@
 
 Each model is a function f(x, u) that returns the state derivative dx/dt.
 
-Sources (third_party/_web/pora/closed-loop-control.md):
+Sources:
   double integrator   Example 3.1.1, Algorithm 3.2.1
   inverted pendulum   Example 3.3.1
   cart-pole           Problem 2

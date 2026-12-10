@@ -651,7 +651,6 @@ def _(mo):
     | MPC lesson, section 8 of the closed-loop lesson | [`fundamentals/closed_loop/README.md`](../../fundamentals/closed_loop/README.md) |
     | MPC with cvxpy: `solve_mpc` and `run_mpc` | [`fundamentals/closed_loop/mpc.py`](../../fundamentals/closed_loop/mpc.py) |
     | The Riccati recursion: `lqr_discrete_finite` | [`fundamentals/closed_loop/lqr.py`](../../fundamentals/closed_loop/lqr.py) |
-    | Digest of PoRA chapter 3, closed-loop control | [`third_party/_digests/pora/closed-loop-control.md`](../../third_party/_digests/pora/closed-loop-control.md) |
 
     Notation: the state $x = (p, v)$ holds the position and the speed of the cart.
     The input $u$ changes the speed. The target is $x = 0$.

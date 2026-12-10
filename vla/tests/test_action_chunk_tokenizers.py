@@ -1,4 +1,4 @@
-"""Tests of vla/vla_lab/action_chunk_tokenizers.py (lesson B of third_party/_digests/iclr26_vla.md).
+"""Tests of vla/vla_lab/action_chunk_tokenizers.py.
 
 Run from the repository root:
   pixi run --frozen python -m pytest -q vla/tests/test_action_chunk_tokenizers.py

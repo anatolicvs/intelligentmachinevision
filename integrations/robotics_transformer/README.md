@@ -15,7 +15,6 @@ The answer to questions 1 and 3 is yes. For question 3, graph mode has one limit
 For question 2, the three SavedModels run. The open-source code gives the tokens of `rt1main` and `rt1simreal` for embeddings of norm 0 or 1.
 The training checkpoint of `rt1multirobot` ends early upstream, so it cannot load.
 The numbers are in [Verification](#verification), the limits in [Limits](#limits).
-The analysis of the code, the paper and the checkpoints is in the digest `third_party/_digests/robotics_transformer.md`.
 
 | Part | Status on 2026-11-30 | Evidence |
 |---|---|---|
@@ -81,8 +80,6 @@ flowchart LR
 | 7 | `gripper_closedness_action` | -1 to 1 |
 | 8 | `base_displacement_vertical_rotation` | -π to π |
 | 9 to 10 | `base_displacement_vector` | -1 to 1 |
-
-The digest explains each stage with its file and line: `robotics_transformer.md`.
 
 ### How the scripts work
 

@@ -1,7 +1,7 @@
 """The course PPO (exercises/ex3_ppo.py, rl/buffers.py) against the PPO paper and Stable-Baselines3.
 
 Run from reinforcement_learning/:  pixi run --frozen python -m pytest -q tests/test_ppo_paper.py
-Paper: research/ppo_1707.06347.pdf. Reference functions: rl/ppo_reference.py. Digest: third_party/_digests/ppo.md.
+Paper: research/ppo_1707.06347.pdf. Reference functions: rl/ppo_reference.py.
 """
 
 from __future__ import annotations

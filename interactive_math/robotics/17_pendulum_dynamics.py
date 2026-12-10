@@ -487,8 +487,7 @@ def test_rest_angle_matches_a_long_simulation():
 @app.function
 def test_equation_of_motion_matches_newton_in_x_and_y():
     # Independent model: Newton's law F = m a for the bob in x and y. The rod force keeps |r| = l, from
-    # r . a + |v|^2 = 0. For b = u = 0 these are the Cartesian equations of PoRA chapter 1 (table "Pendulum,
-    # four derivations" in third_party/_digests/pora/modeling-robot-dynamics.md). The joint torque
+    # r . a + |v|^2 = 0. For b = u = 0 these are the Cartesian equations of PoRA chapter 1. The joint torque
     # m l^2 (u - b theta') acts on the bob as the force m l (u - b theta') across the rod, and m cancels.
     # Both models use RK4 at dt = 2 ms. They agree to 2e-6 rad over 3 s (the spinning case is the worst).
     # A wrong inertia (2 m l^2) or lever arm (l cos theta) in the angle model misses by more than 2 rad.
@@ -668,7 +667,6 @@ def _(mo):
     | Exercise: write `pid_control` yourself | [`robot_control_mdps/exercises/ex2.py`](../../robot_control_mdps/exercises/ex2.py) |
     | The loop that sends the PID torques to MuJoCo | [`robot_control_mdps/scripts/pid_control.py`](../../robot_control_mdps/scripts/pid_control.py) |
     | The arm model with torque motors and a {_s["dt"]} s step | [`robot_control_mdps/so101_gym/assets/so100_torque_ctrl.xml`](../../robot_control_mdps/so101_gym/assets/so100_torque_ctrl.xml) |
-    | Four derivations of the pendulum equation, PoRA chapter 1 | [`third_party/_digests/pora/modeling-robot-dynamics.md`](../../third_party/_digests/pora/modeling-robot-dynamics.md) |
     | The damped pendulum of section 1 with SciPy `odeint`. PoRA writes $\gamma$ for $b$. | [`pora_solutions/ch01/exercises/simulation.ipynb`](../../pora_solutions/ch01/exercises/simulation.ipynb) |
     | Notes on that notebook, block by block | [`pora_solutions/_notes/ch01-simulation.md`](../../pora_solutions/_notes/ch01-simulation.md) |
     | The JAX Jacobian of the upright pendulum, as in section 3 | [`pora_solutions/ch03/jax_linearization.ipynb`](../../pora_solutions/ch03/jax_linearization.ipynb) |

@@ -103,7 +103,7 @@ On 2026-12-09, all 71 notebooks have the status `done`.
 | 05 | [Gaussians in 1D and 2D](foundations/05_gaussians.py) | [`mobile_robotics/sheet07_ekf/`](../mobile_robotics/sheet07_ekf/), [`fundamentals/closed_loop/kalman.py`](../fundamentals/closed_loop/kalman.py) |
 | 06 | [Sampling and Monte Carlo](foundations/06_sampling_monte_carlo.py) | [`mobile_robotics/sheet00_setup/`](../mobile_robotics/sheet00_setup/), [`mobile_robotics/sheet04_sampling_motion/`](../mobile_robotics/sheet04_sampling_motion/), [`fundamentals/mcl/`](../fundamentals/mcl/) |
 | 07 | [Least squares, Gauss-Newton and gradient descent](foundations/07_least_squares.py) | [`mobile_robotics/lecture16_graph_slam/`](../mobile_robotics/lecture16_graph_slam/), [`mobile_robotics/sheet10_icp/`](../mobile_robotics/sheet10_icp/) |
-| 08 | [Entropy, cross-entropy and KL divergence](foundations/08_entropy_kl.py) | `reinforcement_learning/README.md`, `third_party/_digests/ppo.md` |
+| 08 | [Entropy, cross-entropy and KL divergence](foundations/08_entropy_kl.py) | `reinforcement_learning/README.md` |
 
 #### Robotics (`robotics/`)
 
@@ -123,7 +123,7 @@ On 2026-12-09, all 71 notebooks have the status `done`.
 | 12 | [ICP and the SVD alignment](robotics/12_icp_procrustes.py) | [`mobile_robotics/sheet10_icp/`](../mobile_robotics/sheet10_icp/) |
 | 13 | [Dijkstra, A* and weighted A*](robotics/13_path_planning.py) | [`mobile_robotics/sheet11_planning/`](../mobile_robotics/sheet11_planning/), `pora_solutions/ch04/exercises/a_star.py` |
 | 14 | [PID control: the three terms and the step response](robotics/14_pid_control.py) | [`fundamentals/closed_loop/README.md`](../fundamentals/closed_loop/README.md) |
-| 15 | [LQR: cost weights, the Riccati equation and the closed loop](robotics/15_lqr.py) | [`fundamentals/closed_loop/README.md`](../fundamentals/closed_loop/README.md), `third_party/_digests/obc.md` |
+| 15 | [LQR: cost weights, the Riccati equation and the closed loop](robotics/15_lqr.py) | [`fundamentals/closed_loop/README.md`](../fundamentals/closed_loop/README.md) |
 | 16 | [Model predictive control: horizon and input limits](robotics/16_mpc.py) | [`fundamentals/closed_loop/README.md`](../fundamentals/closed_loop/README.md) |
 | 17 | [Pendulum dynamics: energy, equilibria and linearization](robotics/17_pendulum_dynamics.py) | `robot_control_mdps/` |
 | 18 | [Ergodic coverage: the Fourier metric](robotics/18_ergodic_coverage.py) | [`fundamentals/ergodic_control/README.md`](../fundamentals/ergodic_control/README.md) |
@@ -143,7 +143,7 @@ On 2026-12-09, all 71 notebooks have the status `done`.
 | 05 | [Q-learning and the maximization bias](rl/05_q_learning_double_q.py) | `reinforcement_learning/exercises/` |
 | 06 | [Policy gradient, REINFORCE and the baseline](rl/06_policy_gradient.py) | `reinforcement_learning/README.md` |
 | 07 | [Generalized advantage estimation](rl/07_gae.py) | `reinforcement_learning/exercises/ex3_ppo.py` |
-| 08 | [PPO: the clipped objective](rl/08_ppo_clip.py) | `reinforcement_learning/exercises/ex3_ppo.py`, `third_party/_digests/ppo.md` |
+| 08 | [PPO: the clipped objective](rl/08_ppo_clip.py) | `reinforcement_learning/exercises/ex3_ppo.py` |
 | 09 | [Entropy-regularized RL and the SAC temperature](rl/09_soft_rl_entropy.py) | `reinforcement_learning/README.md` |
 | 10 | [Offline RL: distribution shift and conservative values](rl/10_offline_rl.py) | [`reinforcement_learning/offline_rl/README.md`](../reinforcement_learning/offline_rl/README.md) |
 | 11 | [Motion tracking rewards and multi-critic advantages (HALO)](rl/11_tracking_rewards_multi_critic.py) | [`integrations/asimov_1/README.md`](../integrations/asimov_1/README.md) |

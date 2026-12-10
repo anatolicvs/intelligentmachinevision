@@ -1,6 +1,5 @@
 """Read and write the landmark data format of the Freiburg sheet 09 framework (Python 3 port).
 
-Original: third_party/_web/freiburg_ss23/extracted/fastSLAM_framework/code/read_data.py:1-73 (private, gitignored).
 Format of `world.dat`: one line `id x y` per landmark (read_data.py:15).
 Format of `sensor_data.dat`: an `ODOMETRY rot1 trans rot2` line, then one `SENSOR id range bearing` line
 for each reading of that step (read_data.py:50-69).

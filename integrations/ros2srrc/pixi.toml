@@ -1,6 +1,6 @@
 # pixi workspace of the ros2srrc integration (ours). Conda packages only: RoboStack Jazzy and conda-forge.
 # No sudo, no Docker, no apt, no PyPI package.
-# Guide: integrations/ros2srrc/README.md. Digest: third_party/_digests/ros2srrc.md.
+# Guide: integrations/ros2srrc/README.md.
 #
 # Do not run pixi in this directory: pixi writes .pixi/ next to the manifest.
 # install_env.sh copies pixi.toml and pixi.lock to $ROS2SRRC_WS/env and installs there.

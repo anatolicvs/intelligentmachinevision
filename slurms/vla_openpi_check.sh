@@ -8,7 +8,7 @@
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --error=logs/%x_%j.err
 #
-# Lesson D of third_party/_digests/iclr26_vla.md: openpi (pi0, pi0-FAST, pi0.5; Apache-2.0) on a GPU node.
+# openpi (pi0, pi0-FAST, pi0.5; Apache-2.0) on a GPU node.
 #   0. FFmpeg 7 libraries for torchcodec (vla/tools/openpi_fetch_ffmpeg.py; one directory with FFmpeg libraries only),
 #   1. openpi's own tests (all tests without the "manual" mark; they build the models with random weights),
 #   2. vla/tools/iclr26_openpi_check.py: inference with pi05_droid and pi0_fast_droid on the README example input

@@ -1314,7 +1314,6 @@ def _(mo):
             **Gap check.** If the answer did not come, reread section 3 and the derivation of the rate.
             Then read Boyd and Vandenberghe (2004), section 9.3.
             For the steps of the Gauss-Newton procedure, read deck `16-graph-slam` page 27 of the Freiburg course.
-            The private copy is `third_party/_web/freiburg_ss23/files/slides/16-graph-slam.pdf`.
             """),
         ]
     )

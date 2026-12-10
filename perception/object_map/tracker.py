@@ -8,11 +8,10 @@ The map is a list of object hypotheses ("tracks"). Each frame brings new detecti
    should see, but does not see, becomes "lost". A stale hypothesis is deleted.
 
 The method is the standard one: Kalman filter, chi-square gate, Global Nearest Neighbor, M-of-N track management.
-Sources (digests of "Principles of Robot Autonomy", porabook.com):
-- Kalman filter, Algorithm 1 with the Joseph form: third_party/_digests/pora/approximate-filters.md:72-80
-- gate: third_party/_digests/pora/sensor-fusion.md:145-147
-- Global Nearest Neighbor, Algorithm 2 (gate, cost, Hungarian algorithm, update, initiation "M hits in the last N
-  frames"): third_party/_digests/pora/sensor-fusion.md:149-156
+Sources ("Principles of Robot Autonomy", porabook.com):
+- Kalman filter, Algorithm 1 with the Joseph form
+- gate
+- Global Nearest Neighbor, Algorithm 2 (gate, cost, Hungarian algorithm, update, initiation "M hits in the last N frames")
 - reference book named there: Blackman and Popoli (1999), sensor-fusion.md:259
 Ours: the visibility test, the class belief, the size filter, the state "lost" and all numbers in `TrackerConfig`.
 """

@@ -76,7 +76,7 @@ def test_the_filter_of_a_resting_object_is_the_mean_of_its_measurements():
 
 def test_the_gate_is_a_chi_square_quantile():
     assert gate_threshold(0.99, 3) == pytest.approx(11.345, abs=1e-3)
-    assert gate_threshold(0.99, 2) == pytest.approx(9.21, abs=1e-2)  # third_party/_digests/pora/sensor-fusion.md:85
+    assert gate_threshold(0.99, 2) == pytest.approx(9.21, abs=1e-2)
 
 
 def test_the_gate_distance_counts_in_units_of_the_uncertainty():

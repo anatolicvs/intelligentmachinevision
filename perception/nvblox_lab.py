@@ -159,8 +159,7 @@ def run_h1_sensor_weighting_experiment(seed: int = 11) -> dict[str, Any]:
 # The rules are those of nvblox v0.0.10 and isaac_ros_nvblox 5.0 (sources on each constant below).
 # Simplifications (ours): NumPy on a dense grid, a 10 Hz depth stream, perfect people segmentation.
 #
-# Defaults: third_party/_web/isaac_ros_nvblox/md/repositories_and_packages/isaac_ros_nvblox/isaac_ros_nvblox/api/
-# parameters.md (Isaac ROS 5.0). nvblox defaults assume a 0.05 m voxel. This lab uses 0.025 m voxels, thus
+# nvblox defaults assume a 0.05 m voxel. This lab uses 0.025 m voxels, thus
 # the metric thresholds below are scaled by H2_VOXEL / 0.05 to keep the same size in voxels.
 
 H2_VOXEL = 0.025

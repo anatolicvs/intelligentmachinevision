@@ -11,8 +11,6 @@ This tool turns those records into one catalog and makes each video readable:
     transcribe  speech-to-text with timestamps (faster-whisper, CPU)
     all         the four steps in this order
 
-Outputs go to `third_party/_web/_video/`. That directory is not in git.
-
 Usage (from the repository root):
 
     pixi run -e media python tools/video_extract.py all

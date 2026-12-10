@@ -16,7 +16,6 @@ One path from the book to a robot that moves. Each step has a text to read, code
 | Term | Meaning |
 |---|---|
 | PoRA | The book "Principles of Robot Autonomy", <https://porabook.com/>. |
-| chapter digest | Our summary of one chapter: `third_party/_digests/pora/NAME.md`. |
 | upstream | The submodule `third_party/pora-exercises`. Never edit it. |
 | example | A complete notebook. It must run without an error. |
 | exercise | A notebook with empty `YOUR CODE` blocks. You fill them. |
@@ -26,7 +25,7 @@ One path from the book to a robot that moves. Each step has a text to read, code
 
 ```mermaid
 flowchart LR
-    A[1: Read the chapter digest] --> B[2: Run the example notebook]
+    A[1: Read the chapter] --> B[2: Run the example notebook]
     B --> C[3: Fill the exercise blocks]
     C --> D[4: pora-status and pora-run: the tool checks]
     D --> E[5: Compare with the lesson code in fundamentals]
@@ -54,9 +53,8 @@ flowchart TD
 | Upstream | `third_party/pora-exercises/` | 40 notebooks, 15 chapter directories. Commit `02ee142`. |
 | Tool | `tools/pora_check.py` | Makes the work copy, counts filled blocks, runs notebooks. |
 | Environment | `pixi.toml`, feature `pora` | All packages for all 40 notebooks, plus `mujoco` and `pytest`. |
-| Chapter digests | `third_party/_digests/pora/` | 22 files. Equations, failure modes, links to the SO-101. |
 | Lesson | `fundamentals/closed_loop/` | Chapter 3 as tested code. The first lesson. |
-| Second control text | `third_party/_digests/obc.md` | Murray, "Optimization-Based Control": digest, 28 cross-check tests, 13 notebooks run. |
+| Second control text | | Murray, "Optimization-Based Control": 28 cross-check tests, 13 notebooks run. |
 | Lesson | `fundamentals/landmark_slam/` | FastSLAM 1.0 against EKF-SLAM as tested code, with a simulator that has ground truth. |
 | Lesson | `fundamentals/mcl/` | Map-based Monte Carlo localization as tested code: beam model against likelihood field, four resampling schemes. |
 | Course | `mobile_robotics/` | The Freiburg SS23 course as 14 lessons: scaffolds, our solutions, tests, measured figures and the progress tool `check.py`. Step D5b. |
@@ -191,7 +189,7 @@ Why first: the trained policy only sends targets. A PD loop in each servo does t
 | A9 | `ch03/exercises/cartpole_iterative_lqr.ipynb` | E 3 | same | Open loop fails the swing-up. Closed loop succeeds. | Why a plan needs feedback. |
 | A10 | `ch03/exercises/linear_mpc.ipynb` | E 1 | same | The DARE terminal cost gives a lower closed-loop cost than $Q_f = Q$. | Action chunks are a receding horizon. |
 | A11 | **Lesson:** [`fundamentals/closed_loop/README.md`](../fundamentals/closed_loop/README.md) | code | same | `pixi run --frozen -e pora fund-test` reports no failed test (2026-11-28: `220 passed, 6 skipped`). You explain the SO-101 table. | PD, PID and LQR on the arm model. |
-| A12 | **Cross-check:** `_digests/obc.md` sections 5 to 7, then `tools/submit.sh slurms/obc_check.sh` | code | `obc.md` | The job log prints `49 passed`. You explain why horizon 3 is unstable and horizon 6 is stable (OBC Exercise 4.4). | An action chunk is a short horizon. A fixed-speed gain settles in distance, not in time. |
+| A12 | **Cross-check:** `tools/submit.sh slurms/obc_check.sh` | code | | The job log prints `49 passed`. You explain why horizon 3 is unstable and horizon 6 is stable (OBC Exercise 4.4). | An action chunk is a short horizon. A fixed-speed gain settles in distance, not in time. |
 | A13 | **Lesson:** [`fundamentals/ergodic_control/README.md`](../fundamentals/ergodic_control/README.md) (ergodic control, arXiv 2609.13295) | code | `ergodic-control.md` | `pixi run --frozen -e pora python -m pytest -q fundamentals/ergodic_control` prints `45 passed`. You explain why iLQR reaches a lower metric than SMC. | Not on the arm. The robot is the TurtleBot3 Lime: it searches its room for one object. |
 | A14 | **Lesson:** [`fundamentals/iterative_mpc/README.md`](../fundamentals/iterative_mpc/README.md) (iterative MPC, after `mcarfagno/mpc_python`) | code | `mpc_python.md` | `pixi run --frozen -e pora python -m pytest -q fundamentals/iterative_mpc` prints `32 passed`. You explain why the tracking error hides a crude model and the plan gap shows it. | Not on the arm. The robot is a small car (MuSHR) in MuJoCo. The same loop of linear copy and QP serves each nonlinear robot. |
 | A15 | **Lesson:** [`fundamentals/mppi/README.md`](../fundamentals/mppi/README.md) (MPPI, after `MizuhoAOKI/python_simple_mppi`) | code | `python_simple_mppi.md` | `pixi run --frozen -e pora python -m pytest -q fundamentals/mppi` prints `47 passed`. You explain why more samples do not close the tracking gap to the MPC. | Not on the arm. The same car and track as A14. One notebook runs on a laptop, on the cluster and on Kaggle. |
@@ -241,7 +239,7 @@ Why fourth: real sensors are noisy, biased and late. The simulator must imitate 
 | D2 | `ch12/exercises/kalman_filter.ipynb` | E 2 | approximate-filters | The landmark estimates converge. The error ellipses shrink. | A filter for the joint speed. |
 | D3 | `ch12/ekf_ukf_range_bearing.ipynb` | X | same | It runs and compares the two filters. | Background. |
 | D4 | `ch15/exercises/kalman_sensor_fusion.ipynb` | E 6 | sensor-fusion | The fused position is better than each sensor alone. | Bias and delay: the two main gaps. |
-| D5 | **Cross-check:** [`fundamentals/closed_loop/kalman.py`](../fundamentals/closed_loop/kalman.py), `_digests/obc.md` sections 9 and 10 | code | `obc.md` | The steady gain is $[0.44, 0.80]$, equal to `control.dlqe`. LQG cost 0.074; without a filter 1.48. | A filter for the joint speed in place of a finite difference. |
+| D5 | **Cross-check:** [`fundamentals/closed_loop/kalman.py`](../fundamentals/closed_loop/kalman.py) | code | | The steady gain is $[0.44, 0.80]$, equal to `control.dlqe`. LQG cost 0.074; without a filter 1.48. | A filter for the joint speed in place of a finite difference. |
 | D5b | **Course:** [`mobile_robotics/README.md`](../mobile_robotics/README.md) (Freiburg SS23 "Introduction to Mobile Robotics": 14 lessons, sheets 00 to 11, lectures 15 and 16) | code | freiburg_ss23; the deck and sheet pages that each lesson names | `pixi run --frozen -e pora python mobile_robotics/check.py run` shows `DONE` for all 14 lessons. You answer the teach-back questions of each lesson without notes. | None. This is a mobile-robot course. Its deeper lessons are D7 (sheets 04 to 06) and D6 (sheet 09). |
 | D6 | **Lesson:** [`fundamentals/landmark_slam/README.md`](../fundamentals/landmark_slam/README.md) (Freiburg SS23 sheet 09, lectures 13 and 14) | code | slam, freiburg_ss23, the D5b lesson [`sheet09_fastslam`](../mobile_robotics/sheet09_fastslam/README.md) | `pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam` prints `37 passed`. You explain why the NEES of FastSLAM stays far above 3 with 1000 particles. | None. This is a mobile-robot lesson. |
 | D7 | **Lesson:** [`fundamentals/mcl/README.md`](../fundamentals/mcl/README.md) (Freiburg SS23 sheets 04 to 06, lectures 06, 07 and 09) | code | robot-localization, freiburg_ss23, the D5b lessons [`sheet04_sampling_motion`](../mobile_robotics/sheet04_sampling_motion/README.md) to [`sheet06_discrete_pf`](../mobile_robotics/sheet06_discrete_pf/README.md) | `pixi run --frozen -e pora python -m pytest -q fundamentals/mcl/tests` prints `53 passed`. You explain why resampling at every step can hurt. | None. This is a mobile-robot lesson. |
@@ -254,7 +252,7 @@ Lecture 20 has no lesson of its own. Its value iteration is in `reinforcement_le
 
 Work on one lesson from the repository root. `NN` is the number of the sheet or the lecture, for example `04` or `15`.
 
-1. Read the deck pages that the lesson `README.md` names. The digest freiburg_ss23 links the course page.
+1. Read the deck pages that the lesson `README.md` names.
 2. Read the lesson `README.md`.
 3. Run `pixi run --frozen -e pora python mobile_robotics/check.py status`. It lists the open functions of each `exercise.py`.
 4. Fill in the `exercise.py` of the lesson.
@@ -264,7 +262,7 @@ Work on one lesson from the repository root. `NN` is the number of the sheet or 
 
 `pixi run --frozen -e pora python mobile_robotics/check.py run --solution` tests our solutions in the same way.
 The course material has no license, so the repository holds none of it. The lessons cite each deck and sheet by file and page.
-A local copy of the course data in `third_party/_web/freiburg_ss23/` is optional. The code reads its data files only at run time.
+The code reads its data files only at run time.
 Without the copy, the tests that need it skip. All other tests run.
 
 ### Block E: Software
@@ -273,10 +271,10 @@ Why fifth: you now have algorithms. A robot needs them as programs that talk to 
 
 | Step | Material | Read first | Done when |
 |---|---|---|---|
-| E1 | `_digests/ros2.md`, Quickstart | software | `pixi run -e ros ros-smoke` prints `SMOKE TEST PASSED`. |
-| E2 | ROS 2 stages R1 to R6 in the same digest | | Each stage has its own check. |
+| E1 | Quickstart | software | `pixi run -e ros ros-smoke` prints `SMOKE TEST PASSED`. |
+| E2 | `integrations/ros2/so101_commander.py` and `so101_sim_node.py` | | You name each topic that the two nodes use. |
 | E3 | A state machine (Idle, Homing, Running, Stopped) around the commander node | finite-state-machines | The arm stops on each fault that you inject. |
-| E4 | `_digests/ros2srrc.md`, then `tools/submit.sh slurms/ros2srrc_build.sh` | `_digests/ros2_jazzy.md` | The job prints `RESULT PASS`. You answer the teach-back question of the digest: which station stops a `MoveJ` goal outside the joint limit? |
+| E4 | `tools/submit.sh slurms/ros2srrc_build.sh` | | The job prints `RESULT PASS`. You answer this question: which station stops a `MoveJ` goal outside the joint limit? |
 
 The book has no notebook for chapter 16 (state machines). E3 is your own design.
 
@@ -288,27 +286,27 @@ The book has no notebook for chapter 16 (state machines). E3 is your own design.
 | F2 | `SIM2REAL.md`, section 10 | You run the sim-to-sim check and read `sim2sim_cpp.json`. |
 | F3 | `imitation_learning/`, then `slurms/physicalai_fit.sh` | ACT trains. Read imitation-learning first. |
 | F4 | [`NAVIGATION.md`](NAVIGATION.md), stages 9 to 11 | Each stage has its own check there. |
-| F5 | `_digests/exploy.md`, then `tools/submit.sh slurms/exploy_export.sh` | You explain why the exported file has 9 inputs and the policy has 84. You answer the teach-back question of the digest. |
-| F6 | `_digests/rp1.md`, then `tools/submit.sh slurms/rp1_audit.sh` | You explain why RP1 falls after 1.4 s under the PD law alone and walks with the policy. You read the 243 policy inputs from the layout table. |
+| F5 | `tools/submit.sh slurms/exploy_export.sh` | You explain why the exported file has 9 inputs and the policy has 84. |
+| F6 | `tools/submit.sh slurms/rp1_audit.sh` | You explain why RP1 falls after 1.4 s under the PD law alone and walks with the policy. You read the 243 policy inputs from the layout table. |
 
 ### Block G: The complete picture
 
 Do these when you need them. A fixed-base arm with a learned policy does not use them directly.
 
-| Notebook | Type | Topic | Chapter digest |
-|---|---|---|---|
-| `ch02/tpbvp.ipynb`, `zermelos_problem.ipynb`, `free_final_time_optimal_control.ipynb`, `differentially_flat_planar_quadrotor.ipynb` | X | Open-loop optimal control | open-loop-control |
-| `ch02/exercises/unicycle_optimal_control.ipynb` | E 6 | Unicycle optimal control | same |
-| `ch03/exercises/unicycle_trajectory_tracking.ipynb` | E 4 | Flatness-based tracking. Our lesson has it too. | closed-loop-control |
-| `ch04/prm_star.ipynb` | X | Sampling-based planning | motion-planning |
-| `ch04/exercises/a_star.ipynb`, `rrt.ipynb` | E 5, E 4 | A* and RRT | same |
-| `ch13/exercises/ekf_localization.ipynb`, `particle_filter_localization.ipynb` | E 5, E 3 | Robot localization | robot-localization |
-| `ch14/pose_graph_slam.ipynb`, `range_bearing_ekf_slam.ipynb` | X | SLAM examples | slam |
-| `ch14/exercises/ekf_slam.ipynb` | E 6 | EKF SLAM | same |
+| Notebook | Type | Topic |
+|---|---|---|
+| `ch02/tpbvp.ipynb`, `zermelos_problem.ipynb`, `free_final_time_optimal_control.ipynb`, `differentially_flat_planar_quadrotor.ipynb` | X | Open-loop optimal control |
+| `ch02/exercises/unicycle_optimal_control.ipynb` | E 6 | Unicycle optimal control |
+| `ch03/exercises/unicycle_trajectory_tracking.ipynb` | E 4 | Flatness-based tracking. Our lesson has it too. |
+| `ch04/prm_star.ipynb` | X | Sampling-based planning |
+| `ch04/exercises/a_star.ipynb`, `rrt.ipynb` | E 5, E 4 | A* and RRT |
+| `ch13/exercises/ekf_localization.ipynb`, `particle_filter_localization.ipynb` | E 5, E 3 | Robot localization |
+| `ch14/pose_graph_slam.ipynb`, `range_bearing_ekf_slam.ipynb` | X | SLAM examples |
+| `ch14/exercises/ekf_slam.ipynb` | E 6 | EKF SLAM |
 
 ### Block H: Mobile Manipulation in Isaac Sim 6.2 (`isaac-sim/`)
 
-Transfer the algorithms from Blocks A–G onto the **TurtleBot3 Lime**. The robot has a differential drive, a 6-DoF SARA arm, a RealSense D435, a 2D LiDAR and an IMU. The source is the digest of `third_party/turtlebot3-lime-isaac-sim`. Each script runs on CPU (`--backend twin`) today and inside Singularity on an RTX GPU node (`--backend isaac`) via Slurm.
+Transfer the algorithms from Blocks A–G onto the **TurtleBot3 Lime**. The robot has a differential drive, a 6-DoF SARA arm, a RealSense D435, a 2D LiDAR and an IMU. The source is the repository `third_party/turtlebot3-lime-isaac-sim`. Each script runs on CPU (`--backend twin`) today and inside Singularity on an RTX GPU node (`--backend isaac`) via Slurm.
 
 | Step | Script in `isaac-sim/tutorials/` | Transfers from | Done when |
 |---|---|---|---|
@@ -317,12 +315,12 @@ Transfer the algorithms from Blocks A–G onto the **TurtleBot3 Lime**. The robo
 | H4 | `04_rl_navigation_ppo_sac.py` | Block B (`reinforcement_learning/` PPO, SAC, DQN) + Block D (EKF fusion) | `--test` prints `PASS`: `PPOAgent`/`SACAgent` trains on `LimeNavEnv` and EKF-fused observations outperform raw noisy odometry. |
 | H5 | `05_rl_arm_reaching_ppo_sac.py` | Block B (`reinforcement_learning/` PPO/SAC on SO-100) + Lime 12–13 | `--test` prints `PASS`: 6-DoF SARA arm reaching error drops during RL training and compares against analytical `top_down_ik`. |
 | H6 | `06_full_autonomy_fusion_rl.py` | Blocks A–E + Lime 13, 15, 16 | `--test` prints `PASS`: full EKF + mapping + RL/control navigation + grasp mission saves `.rrd` viewable on macOS. |
-| H7 | **Lesson:** [`integrations/turtlebot3_lime/README.md`](../integrations/turtlebot3_lime/README.md) (the robot of the 17 tutorials in MuJoCo; `pixi run --frozen -e pora python -m integrations.turtlebot3_lime.demo`) | `fundamentals/mujoco_basics/`, `fundamentals/mppi/`, Lime 01–15, digest `turtlebot3-lime-isaac-sim.md` | `pixi run --frozen -e pora python -m pytest -q integrations/turtlebot3_lime` prints `33 passed`. You explain why a caster friction of 0 changes nothing in MuJoCo without a contact priority. You also explain why a lidar reading of -1 makes a ghost point. |
-| H8 | **Lesson:** [`integrations/asimov_1/README.md`](../integrations/asimov_1/README.md) (the Asimov 1 humanoid from its MJCF to motor limits and an mjlab policy; `MUJOCO_GL=egl pixi run --frozen -e pora python -m integrations.asimov_1.demo`) | `fundamentals/mujoco_basics/`, `fundamentals/closed_loop/`, `reinforcement_learning/`, digest `asimov-1.md` | `PYTHONNOUSERSITE=1 pixi run --frozen -e pora python -m pytest -q integrations/asimov_1` prints `34 passed, 1 skipped`. With the same gains, the ankle damping ratio falls from 1.27 in the air to 0.078 on the ground. You explain why. You also explain why a forward push of 0.25 m/s makes the PD-held robot fall backwards. |
+| H7 | **Lesson:** [`integrations/turtlebot3_lime/README.md`](../integrations/turtlebot3_lime/README.md) (the robot of the 17 tutorials in MuJoCo; `pixi run --frozen -e pora python -m integrations.turtlebot3_lime.demo`) | `fundamentals/mujoco_basics/`, `fundamentals/mppi/`, Lime 01–15 | `pixi run --frozen -e pora python -m pytest -q integrations/turtlebot3_lime` prints `33 passed`. You explain why a caster friction of 0 changes nothing in MuJoCo without a contact priority. You also explain why a lidar reading of -1 makes a ghost point. |
+| H8 | **Lesson:** [`integrations/asimov_1/README.md`](../integrations/asimov_1/README.md) (the Asimov 1 humanoid from its MJCF to motor limits and an mjlab policy; `MUJOCO_GL=egl pixi run --frozen -e pora python -m integrations.asimov_1.demo`) | `fundamentals/mujoco_basics/`, `fundamentals/closed_loop/`, `reinforcement_learning/` | `PYTHONNOUSERSITE=1 pixi run --frozen -e pora python -m pytest -q integrations/asimov_1` prints `34 passed, 1 skipped`. With the same gains, the ankle damping ratio falls from 1.27 in the air to 0.078 on the ground. You explain why. You also explain why a forward push of 0.25 m/s makes the PD-held robot fall backwards. |
 
 ### Block I: From URDF to Vision-Language-Action (VLA) Policies (`vla/`)
 
-This block joins three parts: robot kinematics and control (`robot_control_mdps/`), Isaac Sim assets (`isaac-sim/`) and imitation learning (`imitation_learning/`). The result is one workflow: **URDF → LeRobot v2.1 → Flow-Matching / GR00T N1.7 VLA**. The source is the digest of `third_party/urdf2vla`. The scripts use a NumPy tabletop simulator; each `--test` printed `PASS` on a CPU on 2026-12-09. The real pipeline (Isaac Sim, Isaac Lab Arena, GR00T N1.7) is lesson K48 (`vla/urdf2vla/`).
+This block joins three parts: robot kinematics and control (`robot_control_mdps/`), Isaac Sim assets (`isaac-sim/`) and imitation learning (`imitation_learning/`). The result is one workflow: **URDF → LeRobot v2.1 → Flow-Matching / GR00T N1.7 VLA**. The source is the repository `third_party/urdf2vla`. The scripts use a NumPy tabletop simulator; each `--test` printed `PASS` on a CPU on 2026-12-09. The real pipeline (Isaac Sim, Isaac Lab Arena, GR00T N1.7) is lesson K48 (`vla/urdf2vla/`).
 
 | Step | Script in `vla/tutorials/` | Connects with | Done when |
 |---|---|---|---|
@@ -336,7 +334,7 @@ This block joins three parts: robot kinematics and control (`robot_control_mdps/
 
 Move from pure policy training toward a real-arm testbed. The target is the **Seeed Studio `reBot-Arm B601-DM`**: a 6-DoF Damiao QDD CAN-FD arm, an overhead D435i and a wrist D405. Each step states a physical hypothesis, runs an ablation against baselines, and writes plots and JSON results.
 
-| Step | Runnable Lab / Module | Digests & Papers to Read First | Scientific Proof ("Done when") |
+| Step | Runnable Lab / Module | Papers to Read First | Scientific Proof ("Done when") |
 |---|---|---|---|
 | J1 | [`hardware/rebot_b601_dm/generate_figures.py`](../hardware/rebot_b601_dm/generate_figures.py) | `rebot-b601-dm.md` | Parses `ReBot_Arm_DM.urdf` (`4.93 kg`) and maps the 6-DoF workspace (`808 mm` vs `SO-101` `444 mm`). Verifies the `1.5 kg` Damiao torque margin. Proves that `B601SafetySupervisor` latches a damped gravity hold on stale telemetry. |
 | J2 | [`perception/metrictrail_lab.py`](../perception/metrictrail_lab.py) | `metrictrail.md`, `research/metrictrail_2611.07555.pdf` | Proves that soft metric depth priors inside bounded `W=8` local BA cut monocular scale drift by `>99%`. They beat rigid noisy depth pinning on RPE smoothness. Verifies the `step-0` identity of the zero-init DINOv3 adapter and its FLOPs. |
@@ -384,7 +382,7 @@ Each step is an experiment with a measured number and a test. The CMU 16-831 lec
 | K28 | **Lesson:** the same README, notebook `compvla_hub_inference.ipynb`, `tools/submit.sh slurms/kaggle_imitation.sh` | [`integrations/compvla/README.md`](../integrations/compvla/README.md) | Measured 2026-12-08 (Slurm 26172333, 26172334, 26172479). On a 16 GB GPU the notebook prints `check passed: True` in 109 s. You explain why float32 does not fit and why two GPU types differ. You also explain why the test uses the mean difference. |
 | K29 | **Lesson:** [`reinforcement_learning/kaggle/README.md`](../reinforcement_learning/kaggle/README.md), notebooks `offline_rl_fqi_cql_gridworld.ipynb` and `ppo_so100_clip_and_kl_lab.ipynb`, `tools/submit.sh slurms/kaggle_rl.sh` | K3, K4 | Measured 2026-12-08 (Slurm 26172248, 26172209). `pixi run --frozen python -m pytest -q reinforcement_learning/kaggle/tests` prints `27 passed`. You explain why a public notebook cannot carry the course files. You also explain why the numbers repeat on one CPU family and drift on another. |
 | K30 | **Lesson:** [`integrations/ai4animation/README.md`](../integrations/ai4animation/README.md), `pixi run --frozen -e pora python -m integrations.ai4animation.demo` | `ai4animationpy.md` | Measured 2026-12-08. `pixi run --frozen -e pora python -m pytest -q integrations/ai4animation/tests` prints `22 passed`. You explain why a plain network lifts all four feet at the first step. You name 4 things that a kinematic motion model does not see on a robot. |
-| K31 | **Lesson:** [`integrations/video_to_data/README.md`](../integrations/video_to_data/README.md), `MUJOCO_GL=egl pixi run --frozen -e pai python -m integrations.video_to_data.run_experiments` | `video_to_data.md` | Measured 2026-12-08. `pixi run --frozen -e pai python -m pytest integrations/video_to_data/tests -q` prints `29 passed, 2 skipped`. You explain why a reward on the contact wrench fits a robot hand of another shape. You name, for each of the six stages, what a large model does upstream. |
+| K31 | **Lesson:** [`integrations/video_to_data/README.md`](../integrations/video_to_data/README.md), `MUJOCO_GL=egl pixi run --frozen -e pai python -m integrations.video_to_data.run_experiments` | `video_to_data.md` | Measured 2026-12-08. `pixi run --frozen -e pai python -m pytest integrations/video_to_data/tests -q` prints `29 passed, 3 skipped`. You explain why a reward on the contact wrench fits a robot hand of another shape. You name, for each of the six stages, what a large model does upstream. Task 9: with the contact terms, PPO lifts the box in 23 of 24 seeds. The object term alone gives 4 to 8 of 24. You explain why. You explain why a helper curriculum fails when it ends before the grip exists. |
 | K32 | **Lesson:** [`integrations/vipe/README.md`](../integrations/vipe/README.md), `PYTHONNOUSERSITE=1 .pixi/envs/pora/bin/python -m integrations.vipe.demo` | `vipe.md` | Measured 2026-12-08. `PYTHONNOUSERSITE=1 MUJOCO_GL=egl .pixi/envs/pora/bin/python -m pytest -q integrations/vipe` prints `56 passed`. You explain why a camera turn, not a forward motion, reveals the focal length: on 160 MuJoCo drone videos ViPE ends within 0.4 % on yaw and PPO flights, and all 32 forward runs end more than 50 % off. You explain why a path with the right shape can be 0.38 times the true size. You explain how the shuttle test finds a moving object that the mask missed, without ground truth. Notebook: `interactive_math/robotics/22_focal_from_motion.py`. |
 | K33 | **Lesson:** [`vla/lingbot_vla/README.md`](../vla/lingbot_vla/README.md), `marimo edit vla/lingbot_vla/explore.py`, `pixi run --frozen -e pora python -m vla.lingbot_vla.demo`, `tools/submit.sh slurms/lingbot_vla_lesson.sh` | `lingbot-vla.md` | Measured 2026-12-08 (Slurm 26173682). `pixi run --frozen -e pora python -m pytest -q vla/lingbot_vla` prints `36 passed, 2 skipped`. You draw the three blocks of the mask and say why the cache is exact. You explain why the upstream time sampler is not Beta(1.5, 1). You also explain why the real model loses the task with the top camera alone. |
 | K34 | **Lesson:** [`vla/nemotron_vla/README.md`](../vla/nemotron_vla/README.md), `vla/nemotron_vla/install_env.sh`, `tools/submit.sh slurms/nemotron_vla.sh` | `nemotron-sigma-vla.md` | Measured 2026-12-08 (Slurm 26179729, 26182898). `pytest vla/nemotron_vla/tests -q` prints `22 passed` in the lesson venv. You run the 7 stages and get the upstream MetaWorld numbers back. You explain why the upstream DDPM never starts from pure noise and why its reverse step is not the posterior. You measure why the SO-101 VLA ignores left and right. You fix it with centered text vectors (40/40) and explain why new wordings still fail. You make the SO-101 physics equal on three CPU types. The Kaggle notebook [`vla/nemotron_vla/kaggle/build_kaggle.py`](../vla/nemotron_vla/kaggle/build_kaggle.py) runs the public model again: 80 of 80 cube positions equal to 0.1 mm on the H200 (Slurm 26184845); you explain why an A100 gives millimetre differences (EGL wrist-camera pixels) although the noise stream is equal. |
@@ -400,6 +398,7 @@ Each step is an experiment with a measured number and a test. The CMU 16-831 lec
 | K44 | **Lesson:** [`integrations/anysplat/README.md`](../integrations/anysplat/README.md), `bash integrations/anysplat/install_env.sh`, `tools/submit.sh slurms/anysplat.sh` | `anysplat.md`; K35 for Gaussian splats, K43 for the gate-corner network | Measured 2026-12-08 (Slurm 26187647, 26188120). `pytest -q integrations/anysplat/tests` prints `31 passed, 3 skipped` without a GPU; 39 pass on an H200. You reproduce the VR-NeRF rows of Table 1 within their intervals. You explain why each pose comparison needs a Sim(3), and what a focal-length error does to depth. You explain why per-scene gsplat with true poses wins in simulation. You measure where AnySplat backgrounds help the gate-corner network and where they hurt. |
 | K45 | **Lesson:** [`integrations/mujofil/README.md`](../integrations/mujofil/README.md), `bash integrations/mujofil/install.sh`, `tools/submit.sh slurms/mujofil_bench.sh` | `mujofil.md`; K38 for the X2 course | Measured 2026-12-08 (Slurm 26187672, 26187676, 26188066, 26188067). `pytest -q integrations/mujofil/tests` prints `6 passed` with a GPU, `5 passed, 1 skipped` without. You measure the camera frames per second of three renderers for 1 to 2048 worlds. You explain why the H200 rasterizes slowly: two shadow maps take 95 % of a frame. You find and fix the frozen camera of the stock batch class. You choose a renderer and a GPU type for pixel RL and for PBR data. |
 | K46 | **Lesson:** [`integrations/drone_mujoco/splat/README.md`](../integrations/drone_mujoco/splat/README.md), `tools/submit.sh slurms/drone_splat_train.sh`, `tools/submit.sh slurms/drone_splat_exp.sh` | `gaussian-splatting-robot-learning.md`; K43, K44, K45 | `pytest -q integrations/drone_mujoco/splat/tests` prints `14 passed` with EGL. You train splats of two Mip-NeRF 360 scenes with gsplat. You align a splat to the course: gravity, scale and origin. You put the MuJoCo gates into the splat with a per-pixel depth test. You test whether a splat background helps the gate-corner network on an unseen scene. You measure what it costs in frames per second for pixel RL. |
+| K49 | **Lesson:** [`integrations/cuvslam/README.md`](../integrations/cuvslam/README.md), `bash integrations/cuvslam/setup.sh`, `tools/submit.sh slurms/cuvslam.sh` | `cuvslam.md` | Measured 2026-12-09. `PYTHONNOUSERSITE=1 .pixi/envs/pora/bin/python -m pytest -q integrations/cuvslam` prints `15 passed`. You explain why one camera cannot see the scale of its path and how a second camera or an IMU gives it back. You explain why an ATE needs an SE(3) fit for stereo and a Sim(3) fit for mono. You explain why loop closure lowers the error of a long loop but cannot save a scene with too few features. |
 
 The CMU 16-831 lectures map onto the blocks:
 
@@ -412,7 +411,6 @@ The CMU 16-831 lectures map onto the blocks:
 ### Second book: the same ideas in gtbook notebooks
 
 These four notebooks come from "Introduction to Robotics and Perception" (Dellaert, Hutchinson), not from PoRA.
-Read `_digests/robotics.md` first. It has the install steps and one teach-back question for each chapter.
 Run them with `tools/submit.sh slurms/gtbook_notebooks.sh`. You complete a step when its notebook passes and you answer the teach-back question.
 
 | After step | Notebook in `third_party/robotics/` | Adds |
@@ -441,39 +439,40 @@ The count covers the PoRA notebooks only. The lessons and cross-checks are not i
 | Topic | Source in this repository |
 |---|---|
 | PPO, GAE, SAC | `reinforcement_learning/`, [`SIM2REAL.md`](SIM2REAL.md) section 9 |
-| Action chunking, ACT, VLA | `imitation_learning/`, the `physical-ai-studio` digest |
+| Action chunking, ACT, VLA | `imitation_learning/`, the `physical-ai-studio` repository |
 | Sim-to-real method | [`SIM2REAL.md`](SIM2REAL.md) |
-| GPU-parallel simulation | The `mujoco_playground` digest |
-| ROS 2 in practice | `_digests/ros2.md`, `integrations/ros2/` |
-| Gain schedules, terminal cost and stability, LQG separation | `_digests/obc.md`, `fundamentals/closed_loop/obc_crosscheck.py` |
+| GPU-parallel simulation | The `mujoco_playground` repository |
+| ROS 2 in practice | `integrations/ros2/` |
+| Gain schedules, terminal cost and stability, LQG separation | `fundamentals/closed_loop/obc_crosscheck.py` |
 | FastSLAM, particle path degeneracy, unknown data association | [`fundamentals/landmark_slam/README.md`](../fundamentals/landmark_slam/README.md) |
 | Localization in a known map with a laser scan, global localization, the kidnapped robot | [`fundamentals/mcl/README.md`](../fundamentals/mcl/README.md) |
-| Object-level maps: track states, ghosts, belief against truth in one recording, queries on a recording | [`perception/object_map/README.md`](../perception/object_map/README.md), `_digests/rerun.md` |
-| Coverage and search: ergodic metric, SMC, ergodic iLQR, HEDAC | [`fundamentals/ergodic_control/README.md`](../fundamentals/ergodic_control/README.md), `_digests/ergodic-control.md` |
-| Nonlinear MPC in real time: linear copies around a guess, one QP for each cycle, warm start, soft corridor | [`fundamentals/iterative_mpc/README.md`](../fundamentals/iterative_mpc/README.md), `_digests/mpc_python.md` |
-| MPC by sampling: weighted rollouts, temperature, obstacles without a convex rule, JAX on an accelerator | [`fundamentals/mppi/README.md`](../fundamentals/mppi/README.md), `_digests/python_simple_mppi.md` |
-| Linear solve of MPC on a GPU: Schur complement in the multipliers, block-tridiagonal PCG, stair preconditioner, warm start | [`fundamentals/gpu_mpc/README.md`](../fundamentals/gpu_mpc/README.md), `_digests/MPCGPU.md` |
-| Flow matching: average velocity, loss floor, step count, guidance, the cache of pi0 | [`fundamentals/flow_matching/README.md`](../fundamentals/flow_matching/README.md), `_digests/flow-matching-devsangho.md` |
-| A sketch between language and action: grid tokens, strokes, Bezier fit, grid floor | [`vla/sketchvlm.md`](../vla/sketchvlm.md), `_digests/sketchvlm.md` |
+| Object-level maps: track states, ghosts, belief against truth in one recording, queries on a recording | [`perception/object_map/README.md`](../perception/object_map/README.md) |
+| Coverage and search: ergodic metric, SMC, ergodic iLQR, HEDAC | [`fundamentals/ergodic_control/README.md`](../fundamentals/ergodic_control/README.md) |
+| Nonlinear MPC in real time: linear copies around a guess, one QP for each cycle, warm start, soft corridor | [`fundamentals/iterative_mpc/README.md`](../fundamentals/iterative_mpc/README.md) |
+| MPC by sampling: weighted rollouts, temperature, obstacles without a convex rule, JAX on an accelerator | [`fundamentals/mppi/README.md`](../fundamentals/mppi/README.md) |
+| Linear solve of MPC on a GPU: Schur complement in the multipliers, block-tridiagonal PCG, stair preconditioner, warm start | [`fundamentals/gpu_mpc/README.md`](../fundamentals/gpu_mpc/README.md) |
+| Flow matching: average velocity, loss floor, step count, guidance, the cache of pi0 | [`fundamentals/flow_matching/README.md`](../fundamentals/flow_matching/README.md) |
+| A sketch between language and action: grid tokens, strokes, Bezier fit, grid floor | [`vla/sketchvlm.md`](../vla/sketchvlm.md) |
 | Physics priors in a learner: guided, encoded and informed routes, Lagrangian network | [`fundamentals/physics_priors/README.md`](../fundamentals/physics_priors/README.md), [`MAP.md`](../fundamentals/physics_priors/MAP.md) |
-| A benchmark for agentic manipulation: task class, frozen instances, trial unit, failure source, feedback loop | [`integrations/vabar/README.md`](../integrations/vabar/README.md), `_digests/VABAR.md` |
-| Inside a VLA of the pi0 family. Prefix and suffix tokens, two experts with one attention, block mask, prefix cache, denoising steps, normalization, LoRA freeze filter | [`integrations/openpi/README.md`](../integrations/openpi/README.md), `_digests/openpi.md` |
-| Camera poses, focal length and metric depth from a video. Dense BA with a depth prior and a free focal length. Masks of moving objects, affine depth alignment with momentum, the shuttle test | [`integrations/vipe/README.md`](../integrations/vipe/README.md), `_digests/vipe.md` |
-| Open-vocabulary 3D segmentation on Gaussian splats. 2D masks with ids that differ per view, ProtoNCE, one codebook with a Hungarian match, anisotropic grouping into object boxes, a CLIP gate on candidate Gaussians, the render and point protocols | [`integrations/vlsplat/README.md`](../integrations/vlsplat/README.md), `_digests/VLSplat.md` |
-| LiDAR-inertial odometry: IMU propagation, deskew, voxel size by feedback, plane and point residuals with variances, degenerate corridor | [`fundamentals/lidar_inertial_odometry/README.md`](../fundamentals/lidar_inertial_odometry/README.md), `_digests/genz-lio.md` |
-| Neural motion models. Phase from a Fourier layer, codebook matching for two valid futures, drift on own output, kinematic poses as motor targets | [`integrations/ai4animation/README.md`](../integrations/ai4animation/README.md), `_digests/ai4animationpy.md` |
-| From human video to robot data. Segment the video, rebuild hand and object, retarget to a robot hand. Reward on the contact wrench, helper wrench with a curriculum | [`integrations/video_to_data/README.md`](../integrations/video_to_data/README.md), `_digests/video_to_data.md` |
-| A trained policy as a fast inference file: quantization, save and restore of the ModelOpt state, ONNX Q/DQ, TensorRT | [`integrations/modelopt_inference/README.md`](../integrations/modelopt_inference/README.md), `_digests/nvidia_modelopt_save_load.md` |
+| A benchmark for agentic manipulation: task class, frozen instances, trial unit, failure source, feedback loop | [`integrations/vabar/README.md`](../integrations/vabar/README.md) |
+| Inside a VLA of the pi0 family. Prefix and suffix tokens, two experts with one attention, block mask, prefix cache, denoising steps, normalization, LoRA freeze filter | [`integrations/openpi/README.md`](../integrations/openpi/README.md) |
+| Camera poses, focal length and metric depth from a video. Dense BA with a depth prior and a free focal length. Masks of moving objects, affine depth alignment with momentum, the shuttle test | [`integrations/vipe/README.md`](../integrations/vipe/README.md) |
+| Visual odometry and SLAM on the GPU. Stereo and mono scale, IMU fusion, loop closure. ATE with an SE(3) or a Sim(3) fit; stress tests with exact ground truth | [`integrations/cuvslam/README.md`](../integrations/cuvslam/README.md) |
+| Open-vocabulary 3D segmentation on Gaussian splats. 2D masks with ids that differ per view, ProtoNCE, one codebook with a Hungarian match, anisotropic grouping into object boxes, a CLIP gate on candidate Gaussians, the render and point protocols | [`integrations/vlsplat/README.md`](../integrations/vlsplat/README.md) |
+| LiDAR-inertial odometry: IMU propagation, deskew, voxel size by feedback, plane and point residuals with variances, degenerate corridor | [`fundamentals/lidar_inertial_odometry/README.md`](../fundamentals/lidar_inertial_odometry/README.md) |
+| Neural motion models. Phase from a Fourier layer, codebook matching for two valid futures, drift on own output, kinematic poses as motor targets | [`integrations/ai4animation/README.md`](../integrations/ai4animation/README.md) |
+| From human video to robot data. Segment the video, rebuild hand and object, retarget to a robot hand. Reward on the contact wrench, helper wrench with a curriculum | [`integrations/video_to_data/README.md`](../integrations/video_to_data/README.md) |
+| A trained policy as a fast inference file: quantization, save and restore of the ModelOpt state, ONNX Q/DQ, TensorRT | [`integrations/modelopt_inference/README.md`](../integrations/modelopt_inference/README.md) |
 | A policy as a monitored service: health, readiness, batching, fault injection, replicas | [`integrations/serving_reliability/README.md`](../integrations/serving_reliability/README.md) |
-| Pose from raw 3D scans: scan matching, LiDAR-IMU fusion, drift, GICP loop closure, pose graph, localization in a point map | [`integrations/plain_slam/README.md`](../integrations/plain_slam/README.md), `_digests/plain_slam_ros2.md` |
-| RLHF on one node. Bradley-Terry reward model, DPO, PPO and REINFORCE++, the KL to the base model, hybrid engine, reward hacking | [`reinforcement_learning/openrlhf/README.md`](../reinforcement_learning/openrlhf/README.md), `_digests/openrlhf.md` |
-| Offline RL with a hard safety constraint. Epigraph value, safety critic, the best safe return `z*` by bisection, one-step flow policy, safety filter | [`reinforcement_learning/epiflow/README.md`](../reinforcement_learning/epiflow/README.md), `_digests/epiflow.md` |
+| Pose from raw 3D scans: scan matching, LiDAR-IMU fusion, drift, GICP loop closure, pose graph, localization in a point map | [`integrations/plain_slam/README.md`](../integrations/plain_slam/README.md) |
+| RLHF on one node. Bradley-Terry reward model, DPO, PPO and REINFORCE++, the KL to the base model, hybrid engine, reward hacking | [`reinforcement_learning/openrlhf/README.md`](../reinforcement_learning/openrlhf/README.md) |
+| Offline RL with a hard safety constraint. Epigraph value, safety critic, the best safe return `z*` by bisection, one-step flow policy, safety filter | [`reinforcement_learning/epiflow/README.md`](../reinforcement_learning/epiflow/README.md) |
 | Camera geometry and a learned detector on a drone. Camera model, calibration, quaternions, two-view geometry, PnP, keypoint heatmaps, pretraining, ONNX export | [`integrations/drone_mujoco/perception/README.md`](../integrations/drone_mujoco/perception/README.md) |
-| Gaussian splats from photos without poses. Sim(3) alignment, focal error against depth error, a 3D Gaussian as a 2D Gaussian, per-scene fit, background provider | [`integrations/anysplat/README.md`](../integrations/anysplat/README.md), `_digests/anysplat.md` |
-| Camera frames for many simulated worlds. PBR rasterization against raycasting, the shadow-map cost on a Hopper GPU, the EGL device of each renderer | [`integrations/mujofil/README.md`](../integrations/mujofil/README.md), `_digests/mujofil.md` |
-| A real scene behind simulated objects. Splat training, gravity, scale and origin of a splat, per-pixel depth composite, frames-per-second budget of pixel RL | [`integrations/drone_mujoco/splat/README.md`](../integrations/drone_mujoco/splat/README.md), `_digests/gaussian-splatting-robot-learning.md` |
+| Gaussian splats from photos without poses. Sim(3) alignment, focal error against depth error, a 3D Gaussian as a 2D Gaussian, per-scene fit, background provider | [`integrations/anysplat/README.md`](../integrations/anysplat/README.md) |
+| Camera frames for many simulated worlds. PBR rasterization against raycasting, the shadow-map cost on a Hopper GPU, the EGL device of each renderer | [`integrations/mujofil/README.md`](../integrations/mujofil/README.md) |
+| A real scene behind simulated objects. Splat training, gravity, scale and origin of a splat, per-pixel depth composite, frames-per-second budget of pixel RL | [`integrations/drone_mujoco/splat/README.md`](../integrations/drone_mujoco/splat/README.md) |
 | Formulas that you can drag: Kalman gain, Riccati equation, Bellman equation, PPO clip, attention. Spaced recall of 268 cards. | [`interactive_math/README.md`](../interactive_math/README.md) |
-| Chapters 5, 7, 16, 19, 20 | No notebook exists. Read the chapter digest. |
+| Chapters 5, 7, 16, 19, 20 | No notebook exists. Read the chapter. |
 
 ## 8. Verification
 

@@ -9,7 +9,6 @@ Then it asks the map one question: "how far is the arm from the nearest obstacle
 The rules are those of nvblox v0.0.10 ([`third_party/nvblox`](https://github.com/nvidia-isaac/nvblox/tree/7f4d5de40102d921460030f915a9a8deb48e35d8)).
 nvblox runs them in CUDA. This lesson runs them in NumPy, so each step is readable and testable.
 The robot experiments that use this lesson are in [`perception/nvblox_lab.py`](../../perception/nvblox_lab.py).
-The digest of the upstream stack is `third_party/_digests/isaac_ros_nvblox.md`.
 
 | Step | Idea | File | nvblox source |
 |---|---|---|---|

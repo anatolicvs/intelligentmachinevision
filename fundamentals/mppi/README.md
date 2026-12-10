@@ -2,7 +2,6 @@
 
 Paper: Williams et al., "Information Theoretic MPC for Model-Based Reinforcement Learning", arXiv 1707.02342 v1.
 Teaching form: `MizuhoAOKI/python_simple_mppi` (MIT), commit `ee3e3bf`, in [`third_party/python_simple_mppi`](https://github.com/MizuhoAOKI/python_simple_mppi/tree/ee3e3bf97f6098ddb3fe00cbe0eb3698bc2c1326).
-Digest of the paper and of the repository: `third_party/_digests/python_simple_mppi.md`.
 Lesson before this one: [`fundamentals/iterative_mpc/`](../iterative_mpc/README.md). It gives the car, the track and the baseline.
 
 ## 1. Overview

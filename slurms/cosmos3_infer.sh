@@ -8,7 +8,7 @@
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --error=logs/%x_%j.err
 #
-# Cosmos 3 (third_party/_digests/cosmos-framework.md), steps a and c: the environment check on a GPU node,
+# Cosmos 3, steps a and c: the environment check on a GPU node,
 # then inference with Cosmos3-Edge (the smallest base model, public, 9.18 GB) on one robot clip.
 #   1. integrations/cosmos3/env_check.py: the checks of docs/setup.md:271-305 and the attention packages,
 #   2. one run of cosmos_framework.scripts.inference for each mode in MODES, on the Bridge sample of the

@@ -10,7 +10,7 @@
 #
 # RoboParty RP1: run the upstream locomotion training (robolab task RP1-Flat, Isaac Lab 3.0.0,
 # Newton MJWarp physics, RSL-RL PPO) on one GPU node, without a container.
-# Guide: integrations/rp1/README.md. Digest: third_party/_digests/rp1.md.
+# Guide: integrations/rp1/README.md.
 # Submit from the repository root:
 #
 #   tools/submit.sh slurms/rp1_train.sh                                    # proof run: 4096 worlds, 600 iterations

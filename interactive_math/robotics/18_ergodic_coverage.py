@@ -387,7 +387,6 @@ def _(mo):
     | Tests of the metric, to run with pytest | [`fundamentals/ergodic_control/tests/test_ergodic_control.py`](../../fundamentals/ergodic_control/tests/test_ergodic_control.py) |
     | A demo that runs the five stages of the lesson | [`fundamentals/ergodic_control/demo.py`](../../fundamentals/ergodic_control/demo.py) |
     | A controller that drives the metric down | [`fundamentals/ergodic_control/smc.py`](../../fundamentals/ergodic_control/smc.py) |
-    | Digest of the paper | [`third_party/_digests/ergodic-control.md`](../../third_party/_digests/ergodic-control.md) |
 
     Notation: $c_k$ belongs to the path and $\phi_k$ to the target, as in Miller et al. (2016).
     Mathew and Mezić (2011) write $\mu_k$ for the target and $\phi(t)$ for the distance $\sqrt{\mathcal{E}}$.

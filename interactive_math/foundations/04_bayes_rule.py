@@ -736,7 +736,7 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread sections 1 and 2 and the two derivations.
             Then do Ex 1a and 1b of [sheet 03](../../mobile_robotics/sheet03_bayes/README.md): the same count table, for taxis.
-            Read deck `05-prob-intro` pages 14 to 24 of the Freiburg course, in the private copy `third_party/_web/freiburg_ss23/files/slides/`.
+            Read deck `05-prob-intro` pages 14 to 24 of the Freiburg course.
             Thrun et al. (2005), section 2.2, explains the same rule.
             Kahneman (2011), chapter 16, shows how often people ignore base rates.
             Gigerenzer and Hoffrage (1995) show that counts make Bayes rule easier.

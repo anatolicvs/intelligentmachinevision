@@ -581,7 +581,7 @@ One control step, 10 times each second. Source: `PICK/so101/deploy/run.py`, `dep
 
 | Item | Value | Source |
 |---|---|---|
-| Policy file | `model_N.pt`. No ONNX export exists for the SO-101 task. The pattern for one: [`integrations/exploy/`](../integrations/exploy/README.md) exports a whole control step of the Digit V3 policy and verifies it. No exploy adapter exists for the `reaf` environment of the SO-101 task. | `deploy/run.py:215-227`, `_digests/exploy.md` |
+| Policy file | `model_N.pt`. No ONNX export exists for the SO-101 task. The pattern for one: [`integrations/exploy/`](../integrations/exploy/README.md) exports a whole control step of the Digit V3 policy and verifies it. No exploy adapter exists for the `reaf` environment of the SO-101 task. | `deploy/run.py:215-227` |
 | Start | Smooth move to the hover pose in 2.0 s | `deploy/env.py:114-127` |
 | Target point | `--target_pos`, default `[0.25, 0.0, 0.15]` m in the arm base frame | `deploy/run.py:64-76` |
 | Episode | 20 s | `deploy/run.py:64-76` |
@@ -657,7 +657,7 @@ It needs no reward and no simulator. It needs demonstrations.
 | Teleoperate at 50 Hz | Leader arm moves the follower | `python -m mujoco_playground.tasks.teleop.so101.teleop` | `MP/tasks/teleop/so101/env.py:48` |
 | Label | Keys: `a` start, `d` success, `s` invalid | In the teleoperation loop | `teleop/so101/runloop_operations.py:43-82` |
 | Record | MCAP in `.local/so101_teleop_logs/` | automatic | `teleop/so101/env.py:54` |
-| Convert | MCAP to LeRobot v3 | No converter in the playground. Candidate tool: `rerun-lerobot`. | `_digests/web_sources.md` |
+| Convert | MCAP to LeRobot v3 | No converter in the playground. Candidate tool: `rerun-lerobot`. | |
 | Train | `physicalai fit`, ACT with chunks of 100 actions | `ROOT/slurms/physicalai_fit.sh` | `physical-ai-studio/library/src/physicalai/policies/act/config.py:86-87` |
 | Export | `physicalai export`: ONNX, OpenVINO, Torch | in the same Slurm script | `physical-ai-studio/library/src/physicalai/export/backends.py:14-20` |
 | Run on the arm | `physicalai run`, 30 Hz, with a Rerun callback | Workstation | installed package `physicalai/runtime/core.py:131-160` |
@@ -714,7 +714,7 @@ How six simulation repositories handle the gap. This table tells you what is nor
 | Real robot code with safety logic | code yes, safety thin | no | no | no | no | yes | yes |
 
 `mjlab-agility` has two ONNX files now: the policy-only file of mjlab and the whole-step file of `integrations/exploy/`.
-The RP1 column comes from the `robolab` training code and the `roboparty_inference` deploy code. Section "Sim-to-real row for RP1" of `_digests/rp1.md` gives the file and line of each cell.
+The RP1 column comes from the `robolab` training code and the `roboparty_inference` deploy code.
 
 **Repositories with no direct role in this pipeline, and why:**
 
@@ -774,7 +774,7 @@ The RP1 column comes from the `robolab` training code and the `roboparty_inferen
 | Sim-to-sim, state | `seed0_25764966/sim2sim_cpp.json` | 99 of 100, on 2026-11-13. The run took 634 s. |
 | Sim-to-sim, vision | `seed0_25764967/sim2sim_cpp.json` | 87 of 100, on 2026-11-13. The run took 380 s. |
 | Policy server | `integrations/robodojo/`, login node | 5 of 5, state policy. |
-| ROS 2 lab | `pixi run -e ros ros-smoke` | Passed. Joint error 0.0004 rad. See `_digests/ros2.md`. |
+| ROS 2 lab | `pixi run -e ros ros-smoke` | Passed. Joint error 0.0004 rad. |
 | Whole-step ONNX export (Digit V3, not SO-101) | Slurm 26014560, `slurms/exploy_export.sh` | Parity on 1,000 states: 7.63e-6. Rollout return equal within 0.29 % for each of 5 seeds. 0.040 ms for each call on one CPU thread. |
 | Line numbers of `PICK/so101/task.py`, `SO101/sim/constant.py`, `SO101/sim/scene.py`, `SO101/real/device.py` | Read again on 2026-11-13 | They agree with this document. |
 | Line numbers of the other repositories | One code reading on 2026-11-13 | Checked once. |

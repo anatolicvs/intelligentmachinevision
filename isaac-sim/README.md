@@ -3,8 +3,7 @@
 This directory transfers the algorithms and theory you learned across `intelligentmachinevision`
 (`fundamentals/closed_loop/`, `fundamentals/tsdf_mapping/`, `pora_solutions/ch12–ch15`,
 `robot_control_mdps/`, and `reinforcement_learning/`) onto the **TurtleBot3 Lime** mobile
-manipulator from [`third_party/turtlebot3-lime-isaac-sim`](https://github.com/an-robotics/turtlebot3-lime-isaac-sim/tree/15eb2f6abe7946cb8f9ec387d403e49c1b228ae6)
-(full digest: `third_party/_digests/turtlebot3-lime-isaac-sim.md`).
+manipulator from [`third_party/turtlebot3-lime-isaac-sim`](https://github.com/an-robotics/turtlebot3-lime-isaac-sim/tree/15eb2f6abe7946cb8f9ec387d403e49c1b228ae6).
 
 Everything is engineered for an **HPC cluster**: **Slurm** for job submission,
 **Singularity** instead of Docker, and **remote viewing on macOS** (Rerun 3D web viewer,

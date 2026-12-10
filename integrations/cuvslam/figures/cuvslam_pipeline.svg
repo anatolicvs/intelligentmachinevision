@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 446" width="1260" height="446" role="img" aria-labelledby="cuvslam-pipeline-title cuvslam-pipeline-desc">
+<title id="cuvslam-pipeline-title">cuVSLAM in the drone and room studies</title>
+<desc id="cuvslam-pipeline-desc">The flights of the ViPE drone lesson and loops through a MuJoCo room give the true path. A second camera and an IMU make a stereo rig. cuVSLAM tracks it on the GPU in mono, stereo, stereo-inertial and SLAM mode. The errors use the ViPE protocol, so both lessons share one table.</desc>
+<defs><marker id="cuvslam-pipeline-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="275.0" y="24" width="710.0" height="338.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="630.0" y="116.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="27" font-weight="700" fill="#1b1b1b" text-anchor="middle">One Slurm job</text>
+<g transform="translate(731.0 42) scale(0.8636)"><rect x="0" y="0" width="44" height="44" rx="7" fill="#2b2b2b" stroke="#fff" stroke-width="2"/><rect x="10" y="10" width="24" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 4 V10 M14 34 V40 M4 14 H10 M34 14 H40 M22 4 V10 M22 34 V40 M4 22 H10 M34 22 H40 M30 4 V10 M30 34 V40 M4 30 H10 M34 30 H40" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="22" y="25.5" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">GPU</text></g>
+<text x="779.0" y="67" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="18" fill="#1b1b1b">runs on a GPU</text>
+<line x1="190.0" y1="210.0" x2="316.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#cuvslam-pipeline-head)"/>
+<line x1="440.0" y1="210.0" x2="566.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#cuvslam-pipeline-head)"/>
+<line x1="690.0" y1="210.0" x2="816.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#cuvslam-pipeline-head)"/>
+<line x1="940.0" y1="210.0" x2="1076.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#cuvslam-pipeline-head)"/>
+<path d="M1130 348.0 V396.0 Q1130 406.0 1120 406.0 H140 Q130 406.0 130 396.0 V348.0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#cuvslam-pipeline-head)"/>
+<rect x="422.2" y="390.0" width="415.6" height="32" fill="#ffffff"/>
+<text x="630.0" y="412.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="18" font-style="italic" fill="#1b1b1b" text-anchor="middle">harder motion, less texture, low light</text>
+<rect x="70.0" y="150.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M30 34 L70 66 M70 34 L30 66" stroke-width="6"/><ellipse cx="22" cy="28" rx="17" ry="6"/><ellipse cx="78" cy="28" rx="17" ry="6"/><ellipse cx="22" cy="72" rx="17" ry="6"/><ellipse cx="78" cy="72" rx="17" ry="6"/></g><g stroke="#fff"><rect x="38" y="40" width="24" height="20" rx="5" fill="#fff"/></g></g>
+<text x="130" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Flights</text>
+<text x="130" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">ViPE drone, room loops</text>
+<rect x="320.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(339.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="30" width="84" height="40" rx="8"/><circle cx="28" cy="50" r="12" fill="#f2b200"/><circle cx="28" cy="50" r="4" fill="#fff"/><circle cx="72" cy="50" r="12" fill="#f2b200"/><circle cx="72" cy="50" r="4" fill="#fff"/><path d="M28 82 H72 M28 77 V87 M72 77 V87" stroke-width="3.5"/></g></g>
+<text x="380" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Stereo + IMU</text>
+<text x="380" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">MuJoCo, EGL</text>
+<rect x="570.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(589.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M12 88 C30 88 32 60 50 58 S70 30 90 28" stroke-width="3" opacity=".7"/><path d="M12 80 C28 80 28 52 46 50 S66 22 88 20" stroke-width="5" stroke-dasharray="9 7"/><circle cx="12" cy="80" r="7" fill="#fff"/><circle cx="46" cy="50" r="7" fill="#fff"/><circle cx="88" cy="20" r="7" fill="#fff"/></g></g>
+<g transform="translate(666.0 230.0) scale(1.0909)"><rect x="0" y="0" width="44" height="44" rx="7" fill="#2b2b2b" stroke="#fff" stroke-width="2"/><rect x="10" y="10" width="24" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 4 V10 M14 34 V40 M4 14 H10 M34 14 H40 M22 4 V10 M22 34 V40 M4 22 H10 M34 22 H40 M30 4 V10 M30 34 V40 M4 30 H10 M34 30 H40" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="22" y="25.5" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">GPU</text></g>
+<text x="630" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">cuVSLAM</text>
+<text x="630" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">mono, stereo, VIO, SLAM</text>
+<rect x="820.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(839.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="880" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Score</text>
+<text x="880" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">ATE, RPE, drift</text>
+<rect x="1080.0" y="160.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1096.0 176.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><ellipse cx="50" cy="22" rx="30" ry="10"/><path d="M20 22 V76 C20 90 80 90 80 76 V22"/><path d="M20 40 C20 54 80 54 80 40"/><path d="M20 58 C20 72 80 72 80 58"/></g></g>
+<text x="1130" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Results</text>
+<text x="1130" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">JSON, tables</text>
+</svg>

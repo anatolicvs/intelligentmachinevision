@@ -3,7 +3,7 @@
 Categorical colors in a fixed order (blue, orange, aqua, yellow). Checked with the palette validator of the
 dataviz skill on 2026-11-28: lightness band, chroma floor, colorblind separation and normal-vision floor pass.
 Three of the four colors have less than 3:1 contrast on white, so every figure has a legend and its numbers are also
-in a JSON file and in a table of third_party/_digests/iclr26_vla.md.
+in a JSON file.
 """
 
 from __future__ import annotations

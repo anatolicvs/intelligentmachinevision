@@ -525,7 +525,7 @@ Add `--count` to see each seed as its own line.
 
 **Question.** The PPO paper (Schulman et al. 2017, [arXiv 1707.06347](https://arxiv.org/abs/1707.06347), Table 1) compares clip $`\epsilon`$ = 0.1, 0.2, 0.3.
 It reports average normalized scores 0.76, 0.82 and 0.70: 7 MuJoCo tasks, 3 seeds, 1M steps.
-What does the same sweep do on our arm task? The digest of the paper is `third_party/_digests/ppo.md`.
+What does the same sweep do on our arm task?
 
 **Setup.** `algos.ppo`, all defaults of `ex3_ppo_config.py`, except `clip_ratio` and `total_iterations`.
 One iteration = 2048 steps = 68 episodes of 30 steps. `AverageEpRet` is the mean training return of these episodes.

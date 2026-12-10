@@ -542,7 +542,6 @@ def _(mo):
     |---|---|
     | PPO exercise: `compute_kl_mean` and `compute_entropy_loss` | [`reinforcement_learning/exercises/ex3_ppo.py`](../../reinforcement_learning/exercises/ex3_ppo.py) |
     | RL lesson, stage 3: the clip range and the KL brake | [`reinforcement_learning/README.md`](../../reinforcement_learning/README.md) |
-    | PPO digest: KL penalty (Eq. 8) and entropy bonus (Eq. 9) | [`third_party/_digests/ppo.md`](../../third_party/_digests/ppo.md) |
     | PPO paper and SB3 as code: `sb3_approx_kl` | [`reinforcement_learning/rl/ppo_reference.py`](../../reinforcement_learning/rl/ppo_reference.py) |
     | Behavior cloning lab: `train_bc` copies the most frequent expert action | [`imitation_learning/tutorials/icml2018_il/compounding_error_lab.py`](../../imitation_learning/tutorials/icml2018_il/compounding_error_lab.py) |
     | Cross-entropy loss on action tokens: `ar_loss` | [`vla/vla_lab/discrete_diffusion.py`](../../vla/vla_lab/discrete_diffusion.py) |

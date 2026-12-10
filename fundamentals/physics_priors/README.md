@@ -2,7 +2,6 @@
 
 Paper: Piccinini et al., "Embedding Physics Priors in Robot Learning: A Survey", [arXiv 2609.22319](https://arxiv.org/abs/2609.22319) v1.
 Catalog: [TUM-AVS/survey-physics-embedded-robot-learning](https://github.com/TUM-AVS/survey-physics-embedded-robot-learning/tree/1c59576) (Apache-2.0), commit `1c59576`, the submodule `third_party/survey-physics-embedded-robot-learning`.
-Digest of the paper and of the catalog: `third_party/_digests/survey-physics-embedded-robot-learning.md`.
 Map of this repository against the survey: [`MAP.md`](MAP.md). Reading list: [`READING_LIST.md`](READING_LIST.md).
 
 ## 1. Overview

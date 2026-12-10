@@ -1,6 +1,6 @@
 """Tests on the result files in integrations/rp1/results (ours). No simulator.
 
-They keep the numbers of the README and of the digest honest: if a result file changes,
+They keep the numbers of the README honest: if a result file changes,
 a wrong statement fails here. A test is skipped if its file is absent.
 """
 
@@ -122,7 +122,7 @@ def test_paired_difference_rejects_different_commands():
 
 
 def test_full_run_files():
-    """The statements of the README and of the digest on the full run of 9,001 iterations."""
+    """The statements of the README on the full run of 9,001 iterations."""
     report = load("train_full_9001.json")
     reward = report["series"]["mean_reward"]
     assert report["slurm_job"] == "26017925" and report["full_length"] is True

@@ -9,7 +9,7 @@
 #
 # ros2srrc (branch jazzy): build the colcon workspace and move one robot through the ros2srrc
 # interface, headless, on a CPU node. No sudo, no Docker, no display.
-# Guide: integrations/ros2srrc/README.md. Digest: third_party/_digests/ros2srrc.md.
+# Guide: integrations/ros2srrc/README.md.
 # Submit from the repository root:
 #
 #   tools/submit.sh slurms/ros2srrc_build.sh

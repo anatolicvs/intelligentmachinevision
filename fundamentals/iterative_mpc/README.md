@@ -1,7 +1,6 @@
 # Lesson: Iterative MPC for Path Tracking (`fundamentals/iterative_mpc/`)
 
 Source: `mcarfagno/mpc_python`, commit `540012d` (2026-12-07), MIT license, in the submodule [`third_party/mpc_python`](https://github.com/mcarfagno/mpc_python/tree/540012dfb715142caf992abaae5271dd89d22378).
-Digest of the source: `third_party/_digests/mpc_python.md`.
 Lesson before this one: [`fundamentals/closed_loop/README.md`](../closed_loop/README.md), lesson 5 (linear MPC).
 "Upstream" in this lesson means the source repository. A line number after an upstream file is a line of that commit.
 

@@ -1,8 +1,6 @@
 """Shared frame of the course part physical_ai/ (ours). Standard library only, Python 3.11 or newer.
 
 The NVIDIA Physical AI learning paths (https://docs.nvidia.com/learning/physical-ai/) have no open license.
-A private copy may sit in third_party/_web/physical_ai/ (git-ignored). The lessons never copy it. They cite a page
-by its folder, its page name and its public URL, and `check.py cite` reads the copy at run time.
 
 Each lesson folder lessonNN_topic/ has two modules with the same functions:
   exercise.py   the scaffold that you fill in (each task raises NotImplementedError)
@@ -408,7 +406,7 @@ def page_entry(path: str, page: str) -> dict[str, Any]:
 
 
 def page_path(path: str, page: str) -> pathlib.Path:
-    """The private markdown copy of a page: third_party/_web/physical_ai/<path>/md/<page>.md."""
+    """The local markdown file of a page."""
     return MIRROR / path_folder(path) / "md" / f"{page}.md"
 
 

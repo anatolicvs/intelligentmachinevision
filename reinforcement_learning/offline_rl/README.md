@@ -200,7 +200,7 @@ They recommend fitted Q-evaluation (FQE) for policy selection (S64).
 |---|---|---|
 | Behavioral cloning error $`O(T^2)`$ | S21 | [`imitation_learning/tutorials/icml2018_il/`](../../imitation_learning/tutorials/icml2018_il/README.md) measures it |
 | Q-learning with a network | `exercises/ex2_dqn.py` | DQN is online; this lesson removes the online data |
-| Offline data of real robots | Open X-Embodiment, LeRobot datasets | `third_party/_digests/rt-x.md` |
+| Offline data of real robots | Open X-Embodiment, LeRobot datasets | |
 
 ## Verification
 

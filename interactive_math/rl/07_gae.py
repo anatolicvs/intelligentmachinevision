@@ -438,7 +438,6 @@ def _(mo):
     | PPO paper Eqs. 10 to 12 as reference code | [`reinforcement_learning/rl/ppo_reference.py`](../../reinforcement_learning/rl/ppo_reference.py) |
     | Test: the course GAE equals Eqs. 11 and 12 | [`reinforcement_learning/tests/test_ppo_paper.py`](../../reinforcement_learning/tests/test_ppo_paper.py) |
     | The course values of $\gamma$ and $\lambda$ | [`reinforcement_learning/exercises/ex3_ppo_config.py`](../../reinforcement_learning/exercises/ex3_ppo_config.py) |
-    | PPO digest with the GAE equations | [`third_party/_digests/ppo.md`](../../third_party/_digests/ppo.md) |
 
     Notation: $r_t$ is the reward of step $t$, and $V$ is the critic. $\gamma$ is the discount, and $\lambda$ is the GAE weight.
     Sources: Schulman et al., the GAE paper (ICLR 2016, arXiv 1506.02438), Section 3, Eqs. 10 to 18.

@@ -24,7 +24,7 @@ The release answers it in three stages and one workflow that joins them.
 | Stage 3 | Robotic grounding: retargeting, then reinforcement learning with CHORD in a simulator |
 | Output | Robot episodes in the LeRobot layout, for the training of a robot foundation model |
 | New idea | CHORD: a reward that compares what contacts can do, not where they are |
-| This lesson | Six small stages with the same inputs and outputs, 31 tests, numbers in `results/` |
+| This lesson | Six small stages with the same inputs and outputs. A PPO policy on top (Task 9). 35 tests, numbers in `results/` |
 | Upstream runs | FlashCHORD (Warp and JAX): tests, the reward kernels, a short training on one GPU |
 | Upstream requirements | Containers, Isaac Sim or a model license for the other stages |
 
@@ -34,7 +34,7 @@ flowchart LR
     S1 --> S2["2 Pixels to 3D<br/>upstream: MoGe, SAM2, SAM3D,<br/>FoundationPose, hand tracker<br/>here: color markers and depth"]
     S2 --> S3["3 Retarget<br/>upstream: pink and daqp<br/>here: damped least squares"]
     S3 --> S4["4 Contact fingerprint<br/>upstream: Warp kernel<br/>here: the same math in NumPy"]
-    S4 --> S5["5 Ground in physics<br/>upstream: RL policy, 250 M steps<br/>here: a sweep of one correction"]
+    S4 --> S5["5 Ground in physics<br/>upstream: RL policy, 250 M steps<br/>here: a sweep of one correction,<br/>then PPO on 6 outputs"]
     S5 --> S6["6 Export<br/>upstream and here:<br/>LeRobot layout"]
     S6 --> D[Robot data]
 ```
@@ -66,6 +66,7 @@ Each number of this lesson comes from a file in [`results/`](results/) or from a
 | Upstream reward kernels on a CPU | Ran, and agree with the lesson | [`results/upstream_oracle.json`](results/upstream_oracle.json) |
 | Upstream FlashCHORD tests on a GPU | Ran: 651 of 706 passed, 55 skipped, 0 failed | [`results/upstream_gpu.json`](results/upstream_gpu.json) |
 | Upstream FlashSAC training, short | Ran: 20,000,768 steps in 33 min 22 s | [`results/upstream_gpu.json`](results/upstream_gpu.json) |
+| Residual policy with PPO (Task 9) | Ran on 96 CPU cores: 4 rewards and helper plans, 24 seeds each | [`results/residual_ppo_1200it.json`](results/residual_ppo_1200it.json) |
 | Upstream reconstruction | Needs Docker: each module is a Docker image | [`reconstruction/README.md`][recon] |
 | Upstream training in Isaac Lab | Needs a machine for Isaac Sim, which needs a newer system library than this cluster has | [`README.md`][up-readme] |
 | Upstream end-to-end workflow | Needs Docker, the MANO hand models and GR00T | [`docs/e2e_workflow.md`][e2e] |
@@ -119,7 +120,7 @@ Its hand has 21 keypoints for each side and its reference file has 62 fields ([d
 | Pose of the object | FoundationPose | Best rigid fit of three points | No texture, no symmetry problem |
 | Pose of the hand | A hand tracker with the MANO hand model | Three markers and one fixed offset | The hand does not turn |
 | Refine all tracks | Gaussian splats and a slam camera | A moving average | No joint optimization |
-| Find the residual | Reinforcement learning, 250,003,456 steps ([experiment file][exp]) | A sweep of 11 values | One number instead of a policy |
+| Find the residual | Reinforcement learning, 250,003,456 steps ([experiment file][exp]) | A sweep of 11 values (Task 6); PPO with 1,075,200 steps for each seed (Task 9) | One clip and 6 outputs instead of many clips and 22 joints for each hand |
 
 ## Prerequisites
 
@@ -127,6 +128,7 @@ Its hand has 21 keypoints for each side and its reference file has 62 fields ([d
 |---|---|
 | Environment of the lesson | `pai` of this repository: MuJoCo, NumPy, SciPy, pyarrow, matplotlib |
 | Other environment | `pora` runs the same tests; it has torch and no pyarrow |
+| Environment of Task 9 | Python 3.12 with torch for the CPU, outside the repository: `bash integrations/video_to_data/pipelines/install.sh` ([`requirements.lock.txt`](pipelines/requirements.lock.txt)). It runs every test of the lesson too |
 | Hardware for the lesson | One CPU core. All experiments need about 3 minutes (191 s in `results/results.json`) |
 | Renderer | EGL, only to make the video again and for one figure |
 | Submodule | `git submodule update --init third_party/video_to_data`, only for the three tests against upstream |
@@ -143,7 +145,7 @@ Run each command in the root folder of the repository.
    pixi run --frozen -e pai python -m pytest integrations/video_to_data/tests -q
    ```
 
-   Expected: `29 passed, 2 skipped`. One test that skips needs torch. The other needs the upstream package.
+   Expected: `29 passed, 3 skipped`. Two parts that skip need torch. The third needs the upstream package.
 
 2. Make the demonstration again. This step is optional: `data/` holds the two files.
 
@@ -586,6 +588,72 @@ Expected answer: FlashCHORD. It uses the Newton physics engine on Warp, and JAX 
 **Gap check.** A usual belief: "a short training shows that the method works."
 Look at the success number of the short run and at the number of steps of the published recipe.
 
+### Task 9: learn the residual with PPO
+
+Task 6 finds the correction with a sweep of one number. Upstream trains a policy instead. At each step, the policy adds a small residual to the retargeted motion (CHORD report, Sections 4.2 and 4.3).
+Here PPO trains such a policy on the scene of the lesson. The test of the report stays: does the policy lift the box when the helper is gone?
+
+| Part | In this task |
+|---|---|
+| Observation | 27 numbers. Time, joint error to the reference, box error in position and rotation, hand speed. The next reference step, count and force of the pad contacts, box error 5 steps ahead |
+| Action | 6 numbers at each control step (20 Hz), added to the retargeted joint targets. Hand x, y, z up to 2 cm, yaw up to 0.2 rad, each pad up to 12 mm |
+| Reward `object` | The keypoint kernel of the box and a small action cost |
+| Reward `chord` | The same, plus contact wrench support, missed contact and unintended contact (Task 5). Weights 20, 10, -1, -10 and -0.002 of `ground.WEIGHTS` |
+| Helper | `curriculum`: the helper of Task 6 steps from 1 down to 0 in the first 80 % of training. `no helper`: off from the start |
+| Policy | Two layers of 128 tanh units. The last layer starts at zero, so the first policy plays the retargeted motion |
+| PPO | Clipped objective ([Schulman et al. 2017](https://arxiv.org/abs/1707.06347)), GAE ([Schulman et al. 2015](https://arxiv.org/abs/1506.02438)). Clip 0.2, γ 0.99, λ 0.95, 6 epochs, minibatch 512, Adam at 3e-4, 8 episodes for each iteration |
+| Test | No helper, the mean action. Three boxes: nominal, half friction, 1.5 times the mass. Solved: more than 70 % of the clip before a failure (Task 6) |
+
+**Analogy.** The child now rides alone and learns from each fall. The question is what the coach praises: the bicycle on the road, or the grip on the handlebar.
+
+**Do.** Build the environment once, then run the study on one CPU node. Each run takes one core.
+
+```bash
+source tools/env.sh
+bash integrations/video_to_data/pipelines/install.sh
+tools/submit.sh slurms/video_to_data_pipelines.sh
+```
+
+A short run on a workstation: 2 seeds of each setup, 300 iterations, about 13 minutes on 8 cores.
+
+```bash
+source tools/env.sh
+env -u PYTHONPATH PYTHONPATH=$PWD $IMV_DATA/video_to_data/pipelines/venv/bin/python \
+  -m integrations.video_to_data.pipelines.residual_ppo --out $IMV_DATA/video_to_data/runs/local/residual_ppo.json \
+  --seeds 2 --iterations 300 --workers 8
+```
+
+Job 26213587 trained 96 policies on one node: 4 setups, 24 seeds each, 1,075,200 environment steps for each seed. An earlier job (26213458) trained 8 seeds of each setup for 300 iterations.
+Each cell counts the seeds that lift the box without the helper. The count is the same for all three test boxes.
+
+| Reward | Helper | 300 iterations, 8 seeds | 1200 iterations, 24 seeds | 95 % interval (Wilson), 1200 iterations |
+|---|---|---|---|---|
+| `object` | curriculum | 0 of 8 | 8 of 24 | 0.18 to 0.53 |
+| `chord` | curriculum | 1 of 8 | 23 of 24 | 0.80 to 0.99 |
+| `object` | none | 0 of 8 | 4 of 24 | 0.07 to 0.36 |
+| `chord` | none | 4 of 8 | 23 of 24 | 0.80 to 0.99 |
+| Task 6: retargeted motion alone | none | fails at 54 % of the clip | | |
+| Task 6: both pads 12 mm in | none | solved | | |
+
+<p align="center">
+  <img src="figures/residual_ppo.png" alt="Left: the share of seeds that lift the box without the helper. With the contact reward, 23 of 24 seeds after 1200 iterations, with or without the helper curriculum. With the object reward alone, 8 of 24 with the curriculum and 4 of 24 without it. Right: the share of the clip before a failure during training. The contact reward without a helper climbs from 0.33 at the start to 0.95 near iteration 450. With the curriculum, the share drops from 0.97 to 0.58 when the helper falls to 0.1, then climbs back to 0.97. The object reward alone stays near 0.52 without a helper and reaches 0.67 with the curriculum." width="900">
+</p>
+
+What the numbers say:
+
+1. **The contact terms decide the result.** With them, 46 of 48 seeds lift the box. With the object term alone, 12 of 48 do. The report finds the same order on 60 tasks, as the area under the success curve. It gives 0.918 with the contact terms (Table 1) and 0.774 without them (Table 2).
+2. **The helper plan matters less than the reward.** With the contact terms, both plans reach 23 of 24. With the object term alone, the curriculum doubles the count: 8 against 4.
+3. **The training budget matters.** At 300 iterations, the curriculum takes the helper away before a grip exists: 1 of 8. In the figure, the share of the clip drops from 0.97 to 0.58 when the helper falls to 0.1. With the contact terms, the policy then learns the grip in about 400 iterations.
+4. **The policies hold with half the friction and with 1.5 times the mass.** Each count is the same for the three test boxes.
+5. **A policy is less exact than the clean squeeze of Task 6.** The solved policies keep the box keypoints within about 2 cm on average. The 12 mm squeeze keeps them within 0.12 cm. The contact reward is close: 0.53 against 0.57.
+6. **Cost.** Each run took about 100 minutes on one hardware thread of a CPU. The 96 runs filled one node for 1 hour 47 minutes.
+
+**Teach back.** Say why a reward on the box alone does not teach the pads to close.
+Expected answer: until the pads press, the box slips at the same moment for each small change of the action. So the object term changes little, and no gradient points to a grip. The contact terms reward a touch at the right place before the box moves, so they point to the grip.
+
+**Gap check.** A usual belief: "a curriculum with a helper always makes training easier."
+The helper carries the box. A policy that leans on it learns no grip, and it fails when the helper goes. The curriculum needs enough training at each helper strength for the grip to grow.
+
 ## API/Interface
 
 | Module | Function | Purpose |
@@ -602,17 +670,21 @@ Look at the success number of the short run and at the number of steps of the pu
 | [`upstream_oracle.py`](upstream_oracle.py) | `main` | The lesson against the upstream kernels |
 | [`upstream_summary.py`](upstream_summary.py) | `main` | The outputs of the Slurm job as one results file |
 | [`run_experiments.py`](run_experiments.py) | `main` | All numbers and figures |
+| [`pipelines/residual_ppo.py`](pipelines/residual_ppo.py) | `ResidualEnv`, `train`, `evaluate`, `main` | Task 9: PPO learns a residual policy, then a test without the helper |
+| [`pipelines/plots.py`](pipelines/plots.py) | `main` | The figure of Task 9 |
 
 ## Verification
 
 | Check | Command | Result |
 |---|---|---|
-| Tests, environment `pai` | `pixi run --frozen -e pai python -m pytest integrations/video_to_data/tests -q` | 29 passed, 2 skipped (torch, the upstream package) |
-| Tests, environment `pora` | `pixi run --frozen -e pora python -m pytest integrations/video_to_data/tests -q` | 29 passed, 2 skipped (Warp, pyarrow) |
-| Tests, upstream environment | `$PY -m pytest integrations/video_to_data/tests -q`, with `PYTHONPATH` as in the Slurm script | 30 passed, 1 skipped (torch); the oracle test runs here |
+| Tests, environment `pai` | `pixi run --frozen -e pai python -m pytest integrations/video_to_data/tests -q` | 29 passed, 3 skipped (torch twice, the upstream package) |
+| Tests, environment `pora` | `pixi run --frozen -e pora python -m pytest integrations/video_to_data/tests -q` | 33 passed, 2 skipped (Warp, pyarrow) |
+| Tests, environment of Task 9 | `$IMV_DATA/video_to_data/pipelines/venv/bin/python -m pytest integrations/video_to_data/tests -q` | 34 passed, 1 skipped (Warp) |
+| Tests, upstream environment | `$PY -m pytest integrations/video_to_data/tests -q`, with `PYTHONPATH` as in the Slurm script | 30 passed, 2 skipped (torch twice); the oracle test runs here |
 | Oracle on a CPU | `$PY -m integrations.video_to_data.upstream_oracle --device cpu` | Largest difference 2.9e-7 on 399,360 values |
 | Upstream tests and training | `tools/submit.sh slurms/video_to_data_upstream.sh` | Slurm 26172242, one A100 with 40 GB, 48 min: 651 passed, 55 skipped; 20,000,768 steps |
 | Upstream evaluation | The same script with `PHASES=E` and `RUN` | Slurm 26172509, 3 min: MPPE 4.19 cm |
+| Residual PPO (Task 9) | `tools/submit.sh slurms/video_to_data_pipelines.sh` | Slurm 26213587, 96 CPU threads, 1 h 47 min: with the contact terms 23 of 24 seeds lift the box without the helper; with the object term alone 8 and 4 of 24 |
 
 ### Report against code
 
@@ -644,9 +716,8 @@ These numbers come from the report. A check needs the full pipeline, the benchma
 - The keypoints come from colored markers. No stage of the lesson has to find a hand in a real image.
 - The object is a box, and the lesson knows its shape. The lesson has no mesh reconstruction.
 - The hand does not turn, so one fixed offset stands for the hand model.
-- The correction is one number for the whole clip. A policy gives a correction for each joint in each step.
 - The gripper has 6 joints. The robot hands of the release have 22 joints for each hand.
-- The lesson trains no policy. It shows what the reward terms say, not how fast a policy learns from them.
+- The policy of Task 9 trains on one clip. Its test changes the mass and the friction of the box, not the clip.
 
 [up]: https://github.com/nvidia-isaac/video_to_data
 

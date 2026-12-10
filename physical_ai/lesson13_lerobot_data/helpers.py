@@ -59,7 +59,7 @@ WAYPOINTS = np.array([
 
 # ----------------------------------------------------------------------------------------------- places
 def private_root() -> pathlib.Path:
-    """$PAI_PRIVATE_DATA, else the private copy third_party/_web/physical_ai_data (git-ignored)."""
+    """$PAI_PRIVATE_DATA, else a local folder."""
     env = os.environ.get("PAI_PRIVATE_DATA")
     return pathlib.Path(env).expanduser() if env else course.REPO / "third_party" / "_web" / "physical_ai_data"
 

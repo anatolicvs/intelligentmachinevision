@@ -83,7 +83,7 @@ def read_truth(store: ChunkStore, paths: Paths, frames: int) -> list[dict]:
     """The true objects. Each one was logged one time, and cleared in the frame in which it left.
 
     We do not use `fill_latest_at=True` here. In rerun-sdk 0.44.0 that option fills the rows after a `Clear`
-    with the value from before the `Clear` (measured, see third_party/_digests/rerun.md, section 9).
+    with the value from before the `Clear` (measured).
     """
     entities = entities_with(store, paths.truth + "/objects", "ObjectTruth:class_id")
     table = store.reader(index=FRAME, contents=entities).to_pandas().set_index(FRAME)

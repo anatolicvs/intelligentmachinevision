@@ -14,8 +14,7 @@ Usage (from the repository root):
 View it:
   $PY tools/serve_recordings.py $REC --port 9100      # then: ssh -L 9100:localhost:9100 LOGIN_NODE
 
-Needs: rerun-sdk 0.44, numpy. No simulator. The pattern is the Rerun example `animated_urdf`
-(third_party/_digests/rerun.md, section 12).
+Needs: rerun-sdk 0.44, numpy. No simulator. The pattern is the Rerun example `animated_urdf`.
 """
 
 from __future__ import annotations

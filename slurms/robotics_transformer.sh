@@ -11,7 +11,7 @@
 # RT-1 (google-research/robotics_transformer, third_party/robotics_transformer) on one CPU node:
 # the upstream unit tests, our tokenizer parity tests, a check of the 3 released checkpoints, and their inference
 # on defined observations and on 8 real Open X-Embodiment frames. No GPU: TensorFlow 2.11 runs on CPU here.
-# Guide: integrations/robotics_transformer/README.md. Digest: third_party/_digests/robotics_transformer.md.
+# Guide: integrations/robotics_transformer/README.md.
 # Submit from the repository root:
 #
 #   tools/submit.sh slurms/robotics_transformer.sh

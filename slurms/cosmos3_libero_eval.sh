@@ -8,7 +8,7 @@
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --error=logs/%x_%j.err
 #
-# Cosmos 3 (third_party/_digests/cosmos-framework.md), steps d and e: a Cosmos3-Nano action policy on one LIBERO
+# Cosmos 3, steps d and e: a Cosmos3-Nano action policy on one LIBERO
 # task suite, on a GPU node. The steps are the steps of third_party/cosmos-framework/docs/action_policy_libero_posttrain.md:88-131.
 #   1. start the policy server of the framework (HTTP, Python 3.13): cosmos_framework.scripts.action_policy_server_libero,
 #      through integrations/cosmos3/libero_policy_server.py, which switches the gated guardrail models off,

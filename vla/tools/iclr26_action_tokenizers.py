@@ -9,7 +9,7 @@ Run from the repository root (the openpi environment has pyarrow, scipy and tran
 Writes vla/figures/iclr26/lesson_b_action_tokenizers.{json,png}. CPU, about 1 minute.
 
 Data: lerobot/utokyo_xarm_pick_and_place (Apache-2.0), 102 episodes, 7490 frames, 10 Hz, 7-D absolute end-effector
-action. Mirror: $IMV_DATA/oxe/utokyo_xarm_pick_and_place (see third_party/_digests/rt-x.md).
+action. Mirror: $IMV_DATA/oxe/utokyo_xarm_pick_and_place.
 Official FAST+ (Apache-2.0): Hugging Face physical-intelligence/fast, revision ec4d7aa7, local copy in --fast-dir.
 """
 

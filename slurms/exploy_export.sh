@@ -9,7 +9,7 @@
 #
 # exploy: export a trained mjlab policy (Agility Digit V3) to one ONNX file that holds the
 # observation code, the actor and the action processing. Then verify the file. CPU only.
-# Guide: integrations/exploy/README.md. Digest: third_party/_digests/exploy.md.
+# Guide: integrations/exploy/README.md.
 # Submit from the repository root:
 #
 #   tools/submit.sh slurms/exploy_export.sh

@@ -5,7 +5,7 @@ Paper: Schulman, Wolski, Dhariwal, Radford, Klimov. "Proximal Policy Optimizatio
 SB3: stable_baselines3 2.9.0, stable_baselines3/ppo/ppo.py (lines cited at each function).
 
 These functions are for teaching and testing: tests/test_ppo_paper.py checks the course implementation
-(exercises/ex3_ppo.py, rl/buffers.py) against them. Digest: third_party/_digests/ppo.md.
+(exercises/ex3_ppo.py, rl/buffers.py) against them.
 """
 
 from __future__ import annotations

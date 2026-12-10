@@ -7,7 +7,7 @@ The recording keeps four things apart:
     /map      the 3D map of the surfaces (TSDF mesh).
 Two more trees need the truth: /eval marks ghosts, /metrics holds the plots. /log holds the track events.
 
-Each Rerun call here was run with rerun-sdk 0.44.0. The digest third_party/_digests/rerun.md gives the source lines.
+Each Rerun call here was run with rerun-sdk 0.44.0.
 """
 
 from __future__ import annotations

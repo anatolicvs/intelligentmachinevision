@@ -58,7 +58,6 @@ flowchart LR
 | Environment | `pai` (pyarrow, NumPy). `check.py` starts it with `pixi run`. |
 | Data | `pixi run --frozen -e pora python physical_ai/check.py fetch --lesson 13` on a machine with internet |
 | Open datasets | `lerobot/pusht` (MIT) and four `sreetz-nv` datasets with Apache-2.0: in `$IMV_DATA/physical_ai/lesson13/` |
-| Datasets without a license tag | `so101_teleop_vials_rack_left` and `..._sim_and_real`: in the private copy `third_party/_web/physical_ai_data/lesson13/` (tests marked `private`) |
 | Private copy of the NVIDIA pages | The marker `private` needs it, so the 4 tests of the two datasets above need it too. `check.py cite` and `check.py copycheck` read it. |
 | Background | Lesson 12 (a recording repeats a run), [`vla/tutorials/04_groot_dataset_and_tail_padding.py`](../../vla/tutorials/04_groot_dataset_and_tail_padding.py) (the action encodings of GR00T) |
 

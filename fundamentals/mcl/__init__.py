@@ -2,7 +2,7 @@
 
 Source: University of Freiburg, "Introduction to Mobile Robotics", summer term 2023,
 lectures 06 (motion models), 07 (sensor models), 09 (particle filter, MCL), 15 p31-36 (n_eff),
-and exercise sheets 04-06. Local copy (private, not tracked): third_party/_web/freiburg_ss23/.
+and exercise sheets 04-06.
 Lesson: README.md in this folder. Environment: pixi `pora` (NumPy, SciPy, Matplotlib, pytest).
 
 Modules, in the order of the lesson:

@@ -6,7 +6,7 @@ GR00T 2 weights are not public (checked 2026-11-28), but these three tools need 
 2. ``grpo_advantages``: leave-one-out advantages with a running memory per start state (Eq. 12-14, p85-86).
 3. ``steering_marks`` / ``draw_marks``: grasp and release pixels from gripper events (visual steering, p102-103).
 
-Source PDF: research/gr00t2_whitepaper.pdf. Digest: third_party/_digests/gr00t-2.md.
+Source PDF: research/gr00t2_whitepaper.pdf.
 Choices that the paper does not state are marked "ours" in the docstrings.
 """
 

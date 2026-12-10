@@ -4,7 +4,7 @@
 
 This folder is a scripted walk through the SpatialClaw workflow. Fixed Python cells stand in for the cells that a language model would write. The scenes, the sensor errors and the baselines are hand-made, so the 8 of 8 result follows from the design.
 
-SpatialClaw (paper, digest) keeps a stateful Python kernel with perception tools. A vision-language model writes one cell per step and sees all earlier outputs. The paper reports 59.9 % average accuracy on 20 spatial reasoning benchmarks, without training (abstract).
+SpatialClaw (paper) keeps a stateful Python kernel with perception tools. A vision-language model writes one cell per step and sees all earlier outputs. The paper reports 59.9 % average accuracy on 20 spatial reasoning benchmarks, without training (abstract).
 
 [`robotics_kernel.py`](robotics_kernel.py) copies the kernel pattern for 8 pick-and-place scenes. It plans for the MuJoCo model of the reBot-Arm B601-DM in [`hardware/rebot_b601_dm/`](../../hardware/rebot_b601_dm/README.md).
 

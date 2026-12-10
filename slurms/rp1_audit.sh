@@ -11,7 +11,7 @@
 # RoboParty RP1: audit the model files in MuJoCo, evaluate the shipped ONNX policies in plain
 # MuJoCo, write one Rerun recording, and check that the model runs in MuJoCo Warp.
 # The physics runs on CPU cores. The GPU is for the EGL renders and for step 5.
-# Guide: integrations/rp1/README.md. Digest: third_party/_digests/rp1.md.
+# Guide: integrations/rp1/README.md.
 # Submit from the repository root:
 #
 #   tools/submit.sh slurms/rp1_audit.sh

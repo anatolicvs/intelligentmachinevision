@@ -11,7 +11,7 @@ controller (checked 2026-11-30). The parts below need no checkpoint:
 4. ``noisy_target`` / ``flow_target`` / ``euler_denoise``: the flow-matching convention of both experts (App. A.1).
 5. ``press_rollout``: a point mass that presses on a wall under this control law (ours, not in the paper).
 
-Source PDF: research/compvla_2609.23614.pdf. Official code: third_party/CompVLA. Digest: third_party/_digests/compvla.md.
+Source PDF: research/compvla_2609.23614.pdf. Official code: third_party/CompVLA.
 Vectors hold the rotation part first, then the translation part, as in the paper and in the official code.
 Choices that the paper does not state are marked "ours" in the docstrings.
 """

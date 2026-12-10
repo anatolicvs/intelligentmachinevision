@@ -8,7 +8,7 @@
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --error=logs/%x_%j.err
 #
-# Lessons A, B and C of third_party/_digests/iclr26_vla.md ("State of VLA Research at ICLR 2026"):
+# Lessons A, B and C of the blog post "State of VLA Research at ICLR 2026" (M. Reuss):
 #   A  benchmark error bars (NumPy, CPU)                      vla/tools/iclr26_benchmark_ci.py
 #   B  action-chunk tokenizers on real data, official FAST+   vla/tools/iclr26_action_tokenizers.py
 #   C  discrete diffusion against autoregressive decoding     vla/tools/iclr26_discrete_diffusion.py  (GPU)
@@ -31,7 +31,7 @@
 #   LESSONS        letters to run. Default ABC.
 #   STEPS          training steps per model in lesson C. Default 12000.
 #   SEEDS          training seeds in lesson C. Default 3.
-#   TAG            suffix of the lesson C output files. Default empty (the files that the digest cites).
+#   TAG            suffix of the lesson C output files. Default empty.
 #   OPENPI_ROOT    the openpi install with the FAST tokenizer copy. Default $IMV_DATA/openpi
 #   PIXI           a pixi binary to try first. Default empty.
 #   PIXI_FALLBACK  a pixi binary on a file system that every node sees. The script tries it after the pixi on PATH.

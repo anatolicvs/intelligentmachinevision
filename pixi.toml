@@ -120,7 +120,7 @@ pai-check = "python physical_ai/check.py run"                    # test your exe
 pai-test = "python physical_ai/check.py run --solution"          # test our reference solutions
 
 # --- ROS 2 Jazzy from RoboStack: no sudo, no Docker, no apt ---
-# Guide: third_party/_digests/ros2.md. Lab: integrations/ros2/.
+# Lab: integrations/ros2/.
 [feature.ros]
 platforms = ["linux-64"]
 channels = ["robostack-jazzy", "conda-forge"]
@@ -239,7 +239,7 @@ pyarrow = "*"                # LeRobot v3 data sets are Parquet files (lesson 13
 scikit-image = "*"           # marching cubes: from a label volume to a mesh (lesson 15)
 
 # --- Media tools: video download, frame sheets, speech-to-text for the course videos ---
-# Tool: tools/video_extract.py. The outputs stay in third_party/_web/ (not in git).
+# Tool: tools/video_extract.py.
 [feature.media]
 platforms = ["linux-64"]
 

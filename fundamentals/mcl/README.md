@@ -1,7 +1,6 @@
 # Lesson: Map-Based Monte Carlo Localization (`fundamentals/mcl/`)
 
 Source: University of Freiburg, "Introduction to Mobile Robotics", summer term 2023 (SS23).
-Local copy: `third_party/_web/freiburg_ss23/`. Digest: `third_party/_digests/freiburg_ss23.md`.
 "L06 p13" means page 13 of the PDF file `files/slides/06-motion-models.pdf`. Printed slide numbers can differ.
 "Sheet 04 Ex 2c" means exercise 2c of `files/exercises/sheet04.pdf`. "Solution 04" is `files/exercises/solutions/04/sheet04sol.pdf`.
 "Ours" marks a statement, a number or a check that the course does not make.
@@ -198,7 +197,7 @@ The Nav2 file is `third_party/turtlebot3-lime-isaac-sim/ros2_ws/src/lime_isaac_b
 | pixi | Install pixi (<https://pixi.sh>), or load it in your site file (template `tools/site.example.sh`). |
 | Run flag | `pixi run --frozen`. Without `--frozen`, pixi tries a network fetch and fails. |
 | GPU | None. |
-| Course PDFs | Optional, for the page citations: `third_party/_web/freiburg_ss23/files/`. |
+| Course PDFs | Optional. |
 
 ---
 

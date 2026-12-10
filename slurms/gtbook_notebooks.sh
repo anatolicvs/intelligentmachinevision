@@ -9,7 +9,7 @@
 #
 # Run the notebooks of the book "Introduction to Robotics and Perception" (Dellaert, Hutchinson) headless, CPU only.
 # Source: third_party/robotics. Runner: third_party/robotics/scripts/run_notebooks.py (upstream, not changed).
-# Digest: third_party/_digests/robotics.md. Submit from the repository root:
+# Submit from the repository root:
 #
 #   tools/submit.sh slurms/gtbook_notebooks.sh                                    # core, offline, online: about 2 minutes
 #   tools/submit.sh --export=ALL,STAGES=core slurms/gtbook_notebooks.sh           # 4 notebooks, about 40 seconds

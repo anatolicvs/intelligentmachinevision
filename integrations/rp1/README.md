@@ -21,8 +21,6 @@ The training code simulates with MuJoCo Warp inside Newton, on a GPU.
 Our test runs the exported policy in CPU MuJoCo with the deploy control loop.
 The result files call this test `sim2sim`: MuJoCo Warp on a GPU against CPU MuJoCo.
 
-The analysis of the full stack is in the digest `third_party/_digests/rp1.md`.
-
 Analogy (ours): the model file is the body and the policy file is the reflexes.
 The deploy config is the nerve wiring between the two.
 A policy that gets its inputs in the wrong order still gives numbers, but the robot falls.

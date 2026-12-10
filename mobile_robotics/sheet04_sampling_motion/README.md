@@ -9,7 +9,7 @@ The last task is on paper: the circle that a robot drives with constant velociti
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet04.pdf` p1-3, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet04.pdf` p1-3 |
 | Lecture | `06-motion-models`: odometry model p11-13, densities p15, samplers p20-22, `sample_motion_model` p24, velocity model p29-36, rejection sampling p42-43 |
 | Official solution | `files/exercises/solutions/04/sheet04sol.pdf`, 12 pages (course copy) |
 | Your file | [`exercise.py`](exercise.py): 9 functions to fill in |

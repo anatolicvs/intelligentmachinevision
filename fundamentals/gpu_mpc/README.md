@@ -5,7 +5,6 @@ Its title is "MPCGPU: Real-Time Nonlinear Model Predictive Control through Preco
 Source of the code: `A2R-Lab/MPCGPU`, commit `3a55f78` (2026-10-12), MIT license, in the submodule [`third_party/MPCGPU`](https://github.com/A2R-Lab/MPCGPU/tree/3a55f78f1c942b81130347290e4150591144ee22).
 Source of the preconditioner: Bu and Plancher, [arXiv 2309.06427](https://arxiv.org/abs/2309.06427), version 2.
 Its title is "Symmetric Stair Preconditioning of Linear Systems for Parallel Trajectory Optimization".
-Digest of the source: `third_party/_digests/MPCGPU.md`.
 Lesson before this one: [`fundamentals/iterative_mpc/README.md`](../iterative_mpc/README.md). This lesson solves the car problem of that lesson again.
 "The paper" in this lesson means the MPCGPU paper. "Upstream" means the source repository at the commit above.
 

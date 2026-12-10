@@ -1,5 +1,4 @@
 # Cited NVIDIA pages: path, page, section, short facts that occur on the page, the task, the public URL.
-# `check.py cite --lesson 10` checks each entry against the private copy (third_party/_web/physical_ai/).
 
 [[ref]]
 path = "getting-started-with-isaac-lab"

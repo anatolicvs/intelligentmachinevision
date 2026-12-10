@@ -8,15 +8,15 @@ This folder holds lessons on vision-language-action (VLA) models. Each lesson ha
 - [`integrations/openpi/`](../integrations/openpi/README.md): the openpi model itself, opened up step by step: tokens, mask, denoising steps, cache, data path, LoRA probe.
 - [`lingbot_vla/`](lingbot_vla/README.md): LingBot-VLA opened up. One call of the 4.2-billion-weight RoboTwin checkpoint in its steps. Experiments with steps, cameras, prompt and state. A small model with the same parts runs live in a marimo notebook.
 - [`nemotron_vla/`](nemotron_vla/README.md): Nemotron-VLA end to end on one GPU: RADIO and Nemotron features, the upstream MetaWorld result repeated, then the SO-101 arm in MuJoCo with a PPO expert, demonstrations and a VLA server. Measured: why the VLA ignores left and right, and the fix (40/40).
-- `third_party/_digests/gr00t-2.md`: GR00T 2 (NVIDIA, 2026-11). Its weights are not public.
+- GR00T 2 (NVIDIA, 2026-11). Its weights are not public.
   Three of its algorithms run as tested code in [`vla_lab/gr00t2_methods.py`](vla_lab/gr00t2_methods.py).
   They are Bradley-Terry Elo for A/B policy comparison, GRPO advantages with memory, and visual-steering marks.
   Test: `third_party/mujoco_playground/.venv/bin/python -m pytest -q vla/tests/test_gr00t2_methods.py` (12 passed).
-- `third_party/_digests/iclr26_vla.md`: "State of VLA Research at ICLR 2026" (M. Reuss, blog post, 2025) and openpi.
+- "State of VLA Research at ICLR 2026" (M. Reuss, blog post, 2025) and openpi.
   Four claims of the post run as tested lessons: benchmark error bars, action-chunk tokenizers, discrete diffusion decoding, openpi inference.
   Lesson D also runs `pi05_droid` on real DROID frames (open-loop prediction with controls).
   See [Section 3](#3-iclr-2026-vla-lessons-vla_lab--tools).
-- `third_party/_digests/compvla.md`: CompVLA (Seoul National University and Microsoft Research Asia, CoRL 2026).
+- CompVLA (Seoul National University and Microsoft Research Asia, CoRL 2026).
   Each action also holds a stiffness and a virtual displacement. Its weights and its controller are not public.
   The label rule and the control law run as tested code in [`vla_lab/compvla_methods.py`](vla_lab/compvla_methods.py).
   See [Section 4](#4-compvla-lesson-stiffness-as-an-action).
@@ -59,7 +59,6 @@ PY=third_party/mujoco_playground/.venv/bin/python
 ## 3. ICLR 2026 VLA Lessons (`vla_lab/` + `tools/`)
 
 Source: the blog post "State of VLA Research at ICLR 2026" (M. Reuss) and the one repository that it links, openpi.
-Full digest with the paper table (58 sources, code and license of each): `third_party/_digests/iclr26_vla.md`.
 Each lesson tests **one claim of the post** with code, tests and a measured number.
 All numbers are ours, measured on 2026-11-28 on A100 nodes. First run: Slurm jobs 26014806 and 26014788.
 Second run: jobs 26015965 and 26015966 (lesson C, 20,000 steps), 26016177 (real DROID frames), 26016179 (openpi tests with FFmpeg).
@@ -144,7 +143,6 @@ pixi run --frozen python vla/tools/libero_eval_report.py --repeat vla/libero_eva
 
 Source: "CompVLA: A Variable Compliance Vision-Language-Action Model for Contact-rich Manipulation" (Kim et al., CoRL 2026).
 Paper: `research/compvla_2609.23614.pdf`. Official code: [`third_party/CompVLA`](https://github.com/compvla/CompVLA/tree/8393e22e01ee90cd884c8198a4151c9166aca34e) (Apache-2.0).
-Full digest with the claim ledger: `third_party/_digests/compvla.md`.
 
 A position-only action says where the tool goes. It does not say how hard the tool presses.
 CompVLA adds a stiffness and a virtual displacement to each action, and a spring-damper controller executes them.

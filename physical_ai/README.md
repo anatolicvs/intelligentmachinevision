@@ -107,7 +107,6 @@ url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/
 
 | Marker | Needs | Without it | In strict mode (`PAI_STRICT=1`) |
 |---|---|---|---|
-| `private` | The private copy `third_party/_web/physical_ai/` | skip | fail |
 | `data("lessonNN/file")` | A file below `$IMV_DATA/physical_ai/` (`check.py fetch`) | skip | fail |
 | `gpu` | A CUDA device with compute capability 8.0 or higher (keyword `min_cc`) | `check.py run` leaves it out; `--gpu` selects it | fail without a device |
 | `oracle("name")` | An extra interpreter: `pixi:ENV`, `isaaclab`, `venv:REL` or `PAI_ORACLE_<NAME>` | skip | fail |
@@ -137,7 +136,6 @@ Keep cited facts in `refs.toml` and in constants: only `cite` and `copycheck` ne
 | Environments | `pora`, `newton`, `ros` and `pai` of `pixi.toml`. `pai` is `newton` plus `pyarrow` and `scikit-image`. Every environment sets `PYTHONNOUSERSITE=1`. |
 | Install | `pixi install --frozen -e newton` once for each environment (needs internet). `check.py run` installs a missing one on first use. |
 | Data folder | `$IMV_DATA/physical_ai/` (default `~/imv_data/physical_ai/`) for downloads |
-| Private copy | Optional. Only `check.py cite` and `check.py copycheck` read `third_party/_web/physical_ai/`. |
 | Working directory | The repository root |
 
 ## Quickstart

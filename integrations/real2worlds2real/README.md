@@ -2,7 +2,6 @@
 
 Paper: Gu et al., "Real2Worlds2Real: Self-Improving Agentic Real2Sim2Real", arXiv 2611.31098 v2, <https://arxiv.org/abs/2611.31098>.
 Upstream code: [`third_party/real2worlds2real`](https://github.com/real2worlds2real/real2worlds2real/tree/789c25a7978f16bcf15826f52f3e142a93f0dabb), commit `789c25a`, MIT license.
-Digest of the paper and of the code: `third_party/_digests/real2worlds2real.md`.
 Section and table numbers in this lesson are those of the paper.
 
 ## Overview

@@ -10,7 +10,7 @@
 # plain_slam_ros2 (Naoki Akai): LiDAR-inertial odometry, SLAM with loop closure and localization, headless.
 # The job builds the ROS 2 nodes with colcon, makes a simulated run with ground truth (MuJoCo ray casting,
 # IMU from the true motion, MCAP bag), plays it into the nodes and measures the errors. CPU only.
-# Lesson: integrations/plain_slam/README.md. Digest: third_party/_digests/plain_slam_ros2.md.
+# Lesson: integrations/plain_slam/README.md.
 # Submit from the repository root:
 #
 #   tools/submit.sh slurms/plain_slam.sh

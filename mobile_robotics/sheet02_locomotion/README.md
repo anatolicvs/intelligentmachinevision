@@ -9,7 +9,7 @@ Two extensions follow: Euler integration of the arc, and a potential-field contr
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet02.pdf`, pages 1 and 2, in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
+| Sheet | `sheet02.pdf`, pages 1 and 2 |
 | Lecture | `03-locomotion.pdf` p3-6 (ICC, forward kinematics), p16-18 (non-holonomic constraints). `02-paradigms.pdf` p16-20 (potential fields). |
 | Official solution | `files/exercises/solutions/02/sheet02sol.pdf`, pages 1 to 5 (course copy) |
 | Your file | [`exercise.py`](exercise.py): 9 functions to fill in |

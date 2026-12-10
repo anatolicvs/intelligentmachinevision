@@ -11,7 +11,7 @@ Writes vla/figures/compvla/{table_stats.json, press.json, press.png, labels.json
 
 "labels" needs the raw demonstrations (CC BY 4.0, 5.8 GB of zip files, link in third_party/CompVLA/README.md)
 in $IMV_DATA/compvla/raw_data/<Task>/<episode>/ and pandas, SciPy, OpenCV and PyTorch (pixi environment "pora").
-Change the folder with --raw. Paper: research/compvla_2609.23614.pdf. Digest: third_party/_digests/compvla.md.
+Change the folder with --raw. Paper: research/compvla_2609.23614.pdf.
 """
 
 from __future__ import annotations

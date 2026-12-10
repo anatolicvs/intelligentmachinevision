@@ -11,7 +11,7 @@
 # CompVLA: train the official model with the official script, one model for each task, on one GPU for each model.
 # The defaults are the settings of the paper (App. A.1) and of third_party/CompVLA/configs/config_compvla.yaml:
 # 100,000 steps, batch size 32, bfloat16, all three model parts trainable, start weights lerobot/pi0_base.
-# Guide: integrations/compvla/README.md. Digest: third_party/_digests/compvla.md.
+# Guide: integrations/compvla/README.md.
 # Submit from the repository root:
 #
 #   tools/submit.sh slurms/compvla_train.sh                               # 4 tasks, 100,000 steps each

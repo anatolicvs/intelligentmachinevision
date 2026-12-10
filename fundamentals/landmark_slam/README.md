@@ -2,7 +2,6 @@
 
 Source: University of Freiburg, "Introduction to Mobile Robotics", summer term 2023 (SS23).
 We use lecture 13 (EKF-SLAM), lecture 14 (landmark FastSLAM), exercise sheet 09 and its framework.
-Local copy of the course files: `third_party/_web/freiburg_ss23/` (see section 12).
 "L14 p20" means page 20 of the PDF `files/slides/14-slam-landmark_fastslam.pdf`. Printed slide numbers can differ.
 "Alg. p4" means page 4 of `files/exercises/download/fastSLAM_algorithm.pdf`.
 "Ours" marks a statement, a number or a check that the course does not make.
@@ -234,7 +233,6 @@ It also gives a new landmark the covariance 0.5 I with no cross-covariance (`:29
 | Environment | pixi environment `pora` (NumPy, SciPy, Matplotlib, pytest). No GPU. |
 | pixi | Install pixi (<https://pixi.sh>), or load it in your site file (template `tools/site.example.sh`). |
 | Pixi flag | `--frozen`. Without it, `pixi run` fails on a network fetch. |
-| Course data (optional) | `third_party/_web/freiburg_ss23/extracted/fastSLAM_framework/data/`. Without it, 2 tests skip and the demo uses the simulator. |
 
 ---
 
@@ -867,5 +865,4 @@ Answer: EKF-SLAM keeps one hypothesis. A wrong update moves the whole state. A F
 | Lecturers | Tim Welschehold, Daniel Büscher, Lukas Luft (sheet 09 header). L14 slides by Kshitij Sirohi, partly from Mike Montemerlo. |
 | License | The page gives no license, so this repository does not redistribute the files. |
 | Copied into this folder | No slide text, no slide figure, no data file. Only page numbers, line numbers and equations in our notation. |
-| Manifest with SHA-256 | `third_party/_web/freiburg_ss23/MANIFEST.md` |
 | Ours | All code, tests, figures, the Slurm script and this README. |

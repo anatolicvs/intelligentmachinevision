@@ -1,7 +1,6 @@
 """Tests of the cross-checks against Murray, "Optimization-Based Control" (OBC).
 
 Each test checks one statement of OBC, or one agreement with python-control.
-Digest: third_party/_digests/obc.md.
 
 Run (from the repository root):
   "${IMV_DATA:-$HOME/imv_data}/obc/venv/bin/python" -m pytest -q fundamentals/closed_loop/tests/test_obc_crosscheck.py

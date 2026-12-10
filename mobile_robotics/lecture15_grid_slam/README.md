@@ -15,7 +15,7 @@ The deck calls this factorization Rao-Blackwellization and credits it to Murphy,
 | Item | Value |
 |---|---|
 | Sheet | None. The course has no exercise sheet for lecture 15. We wrote the 5 tasks from the deck. |
-| Lecture | `15-slam-gridrbpf.pdf` (45 pages) in the local course copy `third_party/_web/freiburg_ss23/files/slides/`. Grid SLAM p5-9, scan matching p11-22, improved proposal p24-30. Selective resampling p32-36, real data p37-43. |
+| Lecture | `15-slam-gridrbpf.pdf` (45 pages). Grid SLAM p5-9, scan matching p11-22, improved proposal p24-30. Selective resampling p32-36, real data p37-43. |
 | Official solution | None. We compare with the paper behind the deck: Grisetti, Stachniss, Burgard, IEEE Transactions on Robotics 23(1), 2007 ([authors' PDF](https://www.ipb.uni-bonn.de/wp-content/papercite-data/pdf/grisetti07tro.pdf)). Deck p45 cites its ICRA 2005 version. |
 | Your file | [`exercise.py`](exercise.py): 8 functions in 5 tasks |
 | Our solution | [`solution.py`](solution.py) |

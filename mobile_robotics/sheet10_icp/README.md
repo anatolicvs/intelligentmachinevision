@@ -8,7 +8,6 @@ This sheet fills in the parts of the loop. The extension turns it into `scan_mat
 
 | Item | Value |
 |---|---|
-| Sheet | `sheet10.pdf` p1 in the local course copy `third_party/_web/freiburg_ss23/files/exercises/` |
 | Lecture | `18-icp`: motivation p2-3, closed form p6-10, ICP loop p12-13, the four stages p15, variants p16-35 |
 | Official solution | `files/exercises/solutions/10/sheet10sol.pdf` p1-5 and `ex10.zip` (course copy) |
 | Framework | `extracted/icp_framework/code/` (course copy): an ICP loop without matching, and a point-set generator |

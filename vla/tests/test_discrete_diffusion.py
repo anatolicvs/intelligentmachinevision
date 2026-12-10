@@ -1,4 +1,4 @@
-"""Tests of vla/vla_lab/discrete_diffusion.py (lesson C of third_party/_digests/iclr26_vla.md). CPU, about 20 s.
+"""Tests of vla/vla_lab/discrete_diffusion.py. CPU, about 20 s.
 
 Run from the repository root:
   pixi run --frozen python -m pytest -q vla/tests/test_discrete_diffusion.py
