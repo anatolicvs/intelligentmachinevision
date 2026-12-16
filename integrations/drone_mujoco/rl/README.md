@@ -183,7 +183,7 @@ A library PPO would step one Python environment per process.
 | Item | Value |
 |---|---|
 | Python environment | uv venv `$IMV_DATA/drone_mujoco/venv`, Python 3.12.16; pins in [`requirements.lock.txt`](requirements.lock.txt) |
-| Menagerie | `third_party/mujoco_menagerie` at `526cc49`, or `IMV_MENAGERIE` = a Menagerie root |
+| Menagerie | `third_party/mujoco_menagerie`, or `IMV_MENAGERIE` = a Menagerie root. The `skydio_x2` folder is the same as at `526cc49`. |
 | Rendering | `MUJOCO_GL=egl` for the videos |
 | Compute | One CPU node; 128 cores give the timings below. No GPU. |
 
