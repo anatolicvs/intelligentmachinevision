@@ -25,6 +25,7 @@ It stages the weights for the Hugging Face Hub.
 | Our policy | 20,000 steps, one seed. Weights staged as `anatolicvs/diffusion-pusht-rerun-20k` |
 | Lesson code | Our own: a wrapper, the pins, the statistics, the report. It copies no upstream code |
 | Runs | Slurm 26180778: the full run on one NVIDIA L40S. Slurm 26180559 and 26184388: short tests |
+| LeRobot 0.7 port | [`lerobot07/README.md`](lerobot07/README.md): same recipe on LeRobot 0.7.0, PyTorch 2.15.0+cu132, dataset v3.0. Four 1,000-step pilots, then a full run of 26 seeds at 20,000 steps: 33.1 % [31.6, 34.5] success on 500 episodes for each seed. The published checkpoint reaches 63.6 % in the same evaluation |
 
 ```mermaid
 flowchart LR
@@ -277,6 +278,7 @@ Run each command from the repository root.
 | [`card_snippet.py`](card_snippet.py) | The code of the model card: load the policy, run 10 episodes |
 | [`kaggle/build_notebook.py`](kaggle/build_notebook.py) | Builds [`kaggle/diffusion_pusht_rerun_hub_eval.ipynb`](kaggle/diffusion_pusht_rerun_hub_eval.ipynb). `--check` tests it, `--stage DIR` writes the Kaggle folder. The notebook downloads `anatolicvs/diffusion-pusht-rerun-20k` (or the folder in `DPR_MODEL`), plays 50 seeds, and saves a video and an `.rrd` file |
 | [`slurms/diffusion_pusht_rerun.sh`](../../slurms/diffusion_pusht_rerun.sh) | The job: stages `check train repeat eval report`. Variables `SMOKE`, `STAGES`, `RUN`, `RESULTS` |
+| [`lerobot07/`](lerobot07/README.md), [`slurms/diffusion_pusht_lerobot07.sh`](../../slurms/diffusion_pusht_lerobot07.sh) | LeRobot 0.7.0 continuation: multi-seed GPU packing, TensorBoard logging, quota-safe checkpointing, 87 tests |
 
 | Output in `results/` | Content |
 |---|---|
@@ -296,6 +298,7 @@ Run each command from the repository root.
 | Tests in the `pora` environment | `PYTHONNOUSERSITE=1 .pixi/envs/pora/bin/python -m pytest -q imitation_learning/diffusion_pusht_rerun/tests` | `32 passed, 2 skipped`: `rerun-sdk` and `datasets` are missing there |
 | Lock file is current | `pixi exec uv lock --check --project imitation_learning/diffusion_pusht_rerun/env` | `Resolved 122 packages` |
 | Notebook is current | `python3 imitation_learning/diffusion_pusht_rerun/kaggle/build_notebook.py --check` | `the notebook is up to date` |
+| LeRobot 0.7 tests | `PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 $IMV_DATA/diffusion_pusht_rerun/lerobot07/venv/bin/python -m pytest -q -p no:cacheprovider imitation_learning/diffusion_pusht_rerun/lerobot07/tests` | `87 passed` |
 
 | Test | What it proves |
 |---|---|

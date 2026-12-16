@@ -144,7 +144,7 @@ On an H200 (job 26213134), stereo ends 0.8 cm from the true 4.9 m path. Mono fin
 
 ---
 
-## Interface
+## API/Interface
 
 ### The smallest stereo tracker
 
@@ -300,10 +300,10 @@ Each cell is the ATE in cm: the median of 20 seeds, then the smallest and the la
 |---|---|---|---|---|---|---|
 | rich | 15 m | 84 (11 to 243) | 7.0 (3.6 to 132) | 3.1 (1.2 to 7.3) | 2.2 (1.1 to 3.3) | 1.8 (1.2 to 6.1) |
 | light | 15 m | 84 (11 to 243) | 9.7 (3.1 to 40) | 2.8 (1.0 to 8.0) | 2.0 (1.3 to 4.4) | 1.9 (0.8 to 5.8) |
-| fast2x | 31 m | 83 (34 to 244) | 10.6 (5.6 to 100) | 4.0 (2.0 to 15.8) | 1.9 (1.3 to 2.8) | 1.4 (1.0 to 2.8) |
+| fast2x | 31 m | 82 (34 to 243) | 10.6 (5.6 to 100) | 4.0 (2.0 to 15.8) | 1.9 (1.3 to 2.8) | 1.4 (1.0 to 2.8) |
 | fast3x | 46 m | 118 (50 to 286) | 16.0 (5.5 to 54) | 6.1 (3.8 to 28.8) | 2.4 (1.7 to 3.3) | 1.5 (1.0 to 9.7) |
-| blur | 31 m | 83 (34 to 244) | 50 (16 to 191) | 7.8 (4.3 to 19.5) | 4.3 (2.7 to 8.7) | 3.0 (2.2 to 5.1) |
-| sparse | 15 m | 84 (11 to 243) | 195 (143 to 213) | 303 (85 to 883) | 7,970 (38 to 15.8 million); 7 of 20 runs lose track | 284 (132 to 1,041) |
+| blur | 31 m | 82 (34 to 243) | 50 (16 to 191) | 7.8 (4.3 to 19.5) | 4.3 (2.7 to 8.7) | 3.0 (2.2 to 5.1) |
+| sparse | 15 m | 84 (11 to 243) | 195 (143 to 213) | 303 (84 to 883) | 7,970 (38 to 15.8 million); 7 of 20 runs lose track | 284 (132 to 1,041) |
 
 <p align="center">
   <img src="figures/cuvslam_results.png" alt="Left: the position error along one PPO drone flight. Stereo stays between 0.1 and 1 cm; mono with a fitted scale stays between 20 cm and 2.6 m. Right: the median ATE of 20 seeds for stereo, stereo plus IMU and SLAM in six room conditions, on a log scale. All textured conditions stay under 10 cm; the sparse room goes to meters, and stereo plus IMU to 80 m." width="900">
@@ -316,7 +316,7 @@ What the numbers say:
 3. **Loop closure gives the lowest error in each textured condition**, 1.4 to 3.0 cm. The path crosses itself and the rig turns more than once, so the SLAM back end sees old places again.
 4. **Light jumps from 30 % to 130 % change nothing measurable.** The rich and light rows agree within the spread of the seeds.
 5. **A sparse scene breaks every visual mode**, with 2 to 3 m of error on a 15 m loop. Stereo plus IMU diverges: 7 of 20 runs lose track, and the median error is 80 m. The IMU alone ends at 84 cm. So watch the tracked features of each frame: `tracker.get_last_observations(0)` gives them (U: `examples/kitti/track_kitti.py` L119). Do not trust the visual pose when their count drops.
-6. **cuVSLAM on the GPU does not give bit-identical results.** Two jobs (26213228 and 26213500) tracked the same 25 room loops. 44 % of the stereo runs agreed to the last digit; the median difference was 0.8 %. Mono runs differed by 20 % (median). So compare modes over many seeds, not over one run.
+6. **cuVSLAM on the GPU does not give bit-identical results.** Two jobs (26213228 and 26213500) tracked the same 25 textured room loops. 44 % of the stereo runs agreed to the last digit; the median difference was 0.8 %. Mono runs differed by 20 % (median). So compare modes over many seeds, not over one run.
 
 ### Drone flights: cuVSLAM next to ViPE
 

@@ -1,0 +1,24 @@
+# Environment of the LeRobot 0.7 part of the diffusion PushT lesson (ours). uv.lock next to this file fixes every
+# package. lerobot07/install_env.sh installs it with `uv sync --frozen` into
+# $IMV_DATA/diffusion_pusht_rerun/lerobot07/venv.
+#
+# Extras of lerobot 0.7.0 (its METADATA on PyPI): pusht = gym-pusht and the data set reader, diffusion = diffusers,
+# training = accelerate and trackio (lerobot-train calls require_package("accelerate", extra="training")).
+# exclude-newer fixes the state of PyPI at the day of the lock.
+[project]
+name = "diffusion-pusht-lerobot07-env"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "lerobot[pusht,diffusion,training]==0.7.0",
+  # Ours: TensorBoard event files of each training run (run07.py), the report figures and the tests
+  "tensorboard>=2.20",
+  "matplotlib>=3.10",
+  "pytest>=8.3",
+]
+
+[tool.uv]
+package = false
+exclude-newer = "2026-12-10T00:00:00Z"
+# Linux on x86-64 only: the GPU nodes.
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]

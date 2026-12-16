@@ -109,7 +109,7 @@ A dashed gray line shows the state before the last drag (`committed_values`).
 | Check | Command | Pass rule |
 |---|---|---|
 | All checks of one notebook | `$IM/venv/bin/python interactive_math/check.py --drag NOTEBOOK.py` | 7 times PASS |
-| Browser export | `$IM/venv/bin/python interactive_math/check.py --drag --wasm NOTEBOOK.py` | 8 times PASS; writes `interactive_math/_site/<area>/<name>.html` |
+| Browser export | `$IM/venv/bin/python interactive_math/check.py --drag --wasm NOTEBOOK.py` | 8 times PASS; writes `interactive_math/pages/<area>/<name>.html` |
 | Look at the result | Read `$IM/screens/<area>__<name>.png` | Formulas, notes and plots are complete and readable. |
 
 ### What the drag probes check

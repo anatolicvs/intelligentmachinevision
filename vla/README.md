@@ -8,6 +8,9 @@ This folder holds lessons on vision-language-action (VLA) models. Each lesson ha
 - [`integrations/openpi/`](../integrations/openpi/README.md): the openpi model itself, opened up step by step: tokens, mask, denoising steps, cache, data path, LoRA probe.
 - [`lingbot_vla/`](lingbot_vla/README.md): LingBot-VLA opened up. One call of the 4.2-billion-weight RoboTwin checkpoint in its steps. Experiments with steps, cameras, prompt and state. A small model with the same parts runs live in a marimo notebook.
 - [`nemotron_vla/`](nemotron_vla/README.md): Nemotron-VLA end to end on one GPU: RADIO and Nemotron features, the upstream MetaWorld result repeated, then the SO-101 arm in MuJoCo with a PPO expert, demonstrations and a VLA server. Measured: why the VLA ignores left and right, and the fix (40/40).
+- [`gr00t_n1/`](gr00t_n1/README.md): GR00T N1 2B read from its code, measured open loop and post-trained on CanSort with 4 seeds. Our Euler sampler gives the actions of the upstream head. The held-out MSE falls from 0.830 to 0.0036; the hold policy has 0.087.
+- [`flux3_action/`](flux3_action/README.md): FLUX 3 Action, a 7B world action model, on recorded DROID windows and in a MuJoCo Franka task. Measured: error, latency and memory of four packages. A pilot run does a service loop: collect, fine-tune a LoRA, serve, evaluate.
+- [`flow_rl_steering/`](flow_rl_steering/README.md): RL post-training of a frozen flow policy in MuJoCo: a bounded residual against noise steering (DSRL). 288 runs with 16 seeds for each cell, an oracle and a support probe.
 - GR00T 2 (NVIDIA, 2026-11). Its weights are not public.
   Three of its algorithms run as tested code in [`vla_lab/gr00t2_methods.py`](vla_lab/gr00t2_methods.py).
   They are Bradley-Terry Elo for A/B policy comparison, GRPO advantages with memory, and visual-steering marks.

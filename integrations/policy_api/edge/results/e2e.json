@@ -1,0 +1,173 @@
+{
+ "host": {
+  "node": "node-2982",
+  "python": "3.12.16",
+  "cpu": "AMD EPYC 9555 64-Core Processor",
+  "cpus_for_this_process": 128,
+  "slurm_job": "26245390",
+  "host_job_note": "dedicated 4-GPU job 26245390 on node-2982"
+ },
+ "gpu": {
+  "gpu": "NVIDIA H200 NVL",
+  "gpu_memory_gib": 139.8,
+  "compute_capability": "9.0",
+  "sm_count": 132,
+  "cuda_of_torch": "13.2",
+  "visible_devices": "2",
+  "driver": "595.112.07",
+  "max_sm_clock": "1785 MHz",
+  "max_mem_clock": "3201 MHz",
+  "power_limit": "600.00 W"
+ },
+ "frames": 64,
+ "beams": 3,
+ "image_size": [
+  1280,
+  720
+ ],
+ "variants": {
+  "torch_fp32": {
+   "pairs": 256,
+   "iou_mean": 1.0,
+   "iou_median": 1.0,
+   "iou_ge_0.5": 1.0,
+   "iou_ge_0.9": 1.0,
+   "same_box_or_none": 1.0,
+   "both_have_box": 256,
+   "per_object_iou_mean": {
+    "pile": 1.0,
+    "dump": 1.0,
+    "bucket": 1.0,
+    "machine": 1.0
+   }
+  },
+  "trt_fp32": {
+   "pairs": 256,
+   "iou_mean": 1.0,
+   "iou_median": 1.0,
+   "iou_ge_0.5": 1.0,
+   "iou_ge_0.9": 1.0,
+   "same_box_or_none": 1.0,
+   "both_have_box": 256,
+   "per_object_iou_mean": {
+    "pile": 1.0,
+    "dump": 1.0,
+    "bucket": 1.0,
+    "machine": 1.0
+   }
+  },
+  "trt_fp16": {
+   "pairs": 256,
+   "iou_mean": 0.999753166368462,
+   "iou_median": 1.0,
+   "iou_ge_0.5": 1.0,
+   "iou_ge_0.9": 1.0,
+   "same_box_or_none": 1.0,
+   "both_have_box": 256,
+   "per_object_iou_mean": {
+    "pile": 0.9999754709576139,
+    "dump": 1.0,
+    "bucket": 0.9997351961541043,
+    "machine": 0.9993019983621299
+   }
+  },
+  "trt_int8_entropy": {
+   "pairs": 256,
+   "iou_mean": 0.30774820080338694,
+   "iou_median": 0.17331585346164918,
+   "iou_ge_0.5": 0.2109375,
+   "iou_ge_0.9": 0.09765625,
+   "same_box_or_none": 1.0,
+   "both_have_box": 256,
+   "per_object_iou_mean": {
+    "pile": 0.2256320730108086,
+    "dump": 0.2918049719355545,
+    "bucket": 0.27806696775772244,
+    "machine": 0.43548879050946243
+   }
+  },
+  "trt_int8_max": {
+   "pairs": 256,
+   "iou_mean": 0.3275682342783341,
+   "iou_median": 0.25097234752940806,
+   "iou_ge_0.5": 0.26953125,
+   "iou_ge_0.9": 0.06640625,
+   "same_box_or_none": 1.0,
+   "both_have_box": 256,
+   "per_object_iou_mean": {
+    "pile": 0.2687837823053245,
+    "dump": 0.31577347097172975,
+    "bucket": 0.2693955481304171,
+    "machine": 0.4563201357058648
+   }
+  },
+  "trt_int8_max_fp32hp": {
+   "pairs": 256,
+   "iou_mean": 0.342358132089596,
+   "iou_median": 0.24992093708915308,
+   "iou_ge_0.5": 0.29296875,
+   "iou_ge_0.9": 0.08984375,
+   "same_box_or_none": 1.0,
+   "both_have_box": 256,
+   "per_object_iou_mean": {
+    "pile": 0.27803943364215716,
+    "dump": 0.32917535183945645,
+    "bucket": 0.2860418565068157,
+    "machine": 0.47617588636995484
+   }
+  },
+  "trt_int8_max_fp16_nomha": {
+   "pairs": 256,
+   "iou_mean": 0.322947436742488,
+   "iou_median": 0.22223670829375203,
+   "iou_ge_0.5": 0.2734375,
+   "iou_ge_0.9": 0.06640625,
+   "same_box_or_none": 1.0,
+   "both_have_box": 256,
+   "per_object_iou_mean": {
+    "pile": 0.2923437561687996,
+    "dump": 0.29976779239688367,
+    "bucket": 0.26819696418179384,
+    "machine": 0.43148123422247486
+   }
+  },
+  "trt_int8_max_fp32hp_nomha": {
+   "pairs": 256,
+   "iou_mean": 0.3272280991041636,
+   "iou_median": 0.2628100512309405,
+   "iou_ge_0.5": 0.24609375,
+   "iou_ge_0.9": 0.08203125,
+   "same_box_or_none": 1.0,
+   "both_have_box": 256,
+   "per_object_iou_mean": {
+    "pile": 0.271474494436729,
+    "dump": 0.3206827406933468,
+    "bucket": 0.2579088176372795,
+    "machine": 0.4588463436492993
+   }
+  },
+  "torch_fp16": {
+   "pairs": 256,
+   "iou_mean": 0.9998042631385158,
+   "iou_median": 1.0,
+   "iou_ge_0.5": 1.0,
+   "iou_ge_0.9": 1.0,
+   "same_box_or_none": 1.0,
+   "both_have_box": 256,
+   "per_object_iou_mean": {
+    "pile": 1.0,
+    "dump": 0.9997413079470199,
+    "bucket": 0.9995930342833975,
+    "machine": 0.9998827103236462
+   }
+  }
+ },
+ "memory_cap": {
+  "free_gib_at_start": 139.3,
+  "total_gib": 139.8,
+  "torch_fraction_cap": 0.925
+ },
+ "reference_s": 16.4,
+ "boxes_found_reference": 256,
+ "command": "python -m integrations.policy_api.edge.bench e2e"
+}

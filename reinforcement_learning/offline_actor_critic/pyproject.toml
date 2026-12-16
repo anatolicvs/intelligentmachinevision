@@ -1,0 +1,29 @@
+# Environment of the offline actor-critic lesson. Source: the pyproject.toml of the course starter code
+# (berkeleydeeprlcourse/homework_spring2026, commit 59e40fc, MIT). Changes: the project name, no `modal`
+# (the Modal launchers are left out), `pytest` for the tests, `tensorboard` for the training logs. uv.lock started from the upstream lock file.
+[project]
+name = "offline-actor-critic"
+version = "0.1.0"
+description = "SAC+BC, IQL and FQL on OGBench (course starter code with solutions and tests)"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "ml-collections>=1.1.0",
+    "ogbench>=1.2.0",
+    "opencv-python>=4.12.0.88",
+    "torch>=2.9.1",
+    "tqdm>=4.67.1",
+    "wandb>=0.23.1",
+    "pytest>=8",
+    "tensorboard==2.20.0",  # its generated protobuf code works with the protobuf 6.33.2 of the course lock
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

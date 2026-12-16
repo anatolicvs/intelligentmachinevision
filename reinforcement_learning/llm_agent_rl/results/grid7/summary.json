@@ -1,0 +1,485 @@
+{
+ "source": "report.py over one run folder",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "config": {
+  "size": 7,
+  "slack": 2,
+  "updates": 150,
+  "starts": 32,
+  "group": 8,
+  "epochs": 1,
+  "minibatch": 64,
+  "lr": 2e-06,
+  "critic_lr": 1e-05,
+  "head_lr": 0.0001,
+  "clip": 0.2,
+  "kl_coef": 0.01,
+  "gamma": 1.0,
+  "lam": 0.95,
+  "max_new_tokens": 8,
+  "eval_episodes": 200
+ },
+ "episodes_per_update": 256,
+ "methods": {
+  "grpo": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "final": {
+    "update": 150,
+    "episodes": 38400,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "start": {
+    "update": 0,
+    "episodes": 0,
+    "mean": 0.065,
+    "ci95": [
+     0.065,
+     0.065
+    ]
+   },
+   "final_per_seed": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "final_invalid_rate": 0.0,
+   "final_turns": 5.939,
+   "auc_mean_success": {
+    "mean": 0.8144,
+    "per_seed": [
+     0.7656,
+     0.845,
+     0.8119,
+     0.835
+    ]
+   },
+   "curve": [
+    {
+     "update": 0,
+     "episodes": 0,
+     "mean": 0.065,
+     "ci95": [
+      0.065,
+      0.065
+     ]
+    },
+    {
+     "update": 10,
+     "episodes": 2560,
+     "mean": 0.3088,
+     "ci95": [
+      0.25,
+      0.3675
+     ]
+    },
+    {
+     "update": 20,
+     "episodes": 5120,
+     "mean": 0.495,
+     "ci95": [
+      0.34,
+      0.6663
+     ]
+    },
+    {
+     "update": 30,
+     "episodes": 7680,
+     "mean": 0.6288,
+     "ci95": [
+      0.5112,
+      0.84
+     ]
+    },
+    {
+     "update": 40,
+     "episodes": 10240,
+     "mean": 0.7412,
+     "ci95": [
+      0.4825,
+      1.0
+     ]
+    },
+    {
+     "update": 50,
+     "episodes": 12800,
+     "mean": 0.9637,
+     "ci95": [
+      0.9012,
+      0.9975
+     ]
+    },
+    {
+     "update": 60,
+     "episodes": 15360,
+     "mean": 0.99,
+     "ci95": [
+      0.9762,
+      0.9988
+     ]
+    },
+    {
+     "update": 70,
+     "episodes": 17920,
+     "mean": 0.9475,
+     "ci95": [
+      0.87,
+      0.9925
+     ]
+    },
+    {
+     "update": 80,
+     "episodes": 20480,
+     "mean": 0.98,
+     "ci95": [
+      0.9475,
+      1.0
+     ]
+    },
+    {
+     "update": 90,
+     "episodes": 23040,
+     "mean": 0.925,
+     "ci95": [
+      0.7788,
+      1.0
+     ]
+    },
+    {
+     "update": 100,
+     "episodes": 25600,
+     "mean": 0.995,
+     "ci95": [
+      0.985,
+      1.0
+     ]
+    },
+    {
+     "update": 110,
+     "episodes": 28160,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "update": 120,
+     "episodes": 30720,
+     "mean": 0.995,
+     "ci95": [
+      0.985,
+      1.0
+     ]
+    },
+    {
+     "update": 130,
+     "episodes": 33280,
+     "mean": 0.995,
+     "ci95": [
+      0.985,
+      1.0
+     ]
+    },
+    {
+     "update": 140,
+     "episodes": 35840,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "update": 150,
+     "episodes": 38400,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "last_update_stats": {
+    "kl": 0.5806,
+    "clipfrac": 0.0173,
+    "zero_adv_groups": 0.9609,
+    "train_success": 0.9951
+   },
+   "throughput": {
+    "update_seconds_mean": 27.93,
+    "rollout_seconds_mean": 7.51,
+    "episodes_per_second_per_run": 9.98,
+    "action_tokens_per_update": 3031.6,
+    "max_torch_mem_gib_per_run": 28.86
+   }
+  },
+  "ppo": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "final": {
+    "update": 150,
+    "episodes": 38400,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "start": {
+    "update": 0,
+    "episodes": 0,
+    "mean": 0.065,
+    "ci95": [
+     0.065,
+     0.065
+    ]
+   },
+   "final_per_seed": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "final_invalid_rate": 0.0,
+   "final_turns": 5.33,
+   "auc_mean_success": {
+    "mean": 0.8145,
+    "per_seed": [
+     0.6903,
+     0.8606,
+     0.8559,
+     0.8509
+    ]
+   },
+   "curve": [
+    {
+     "update": 0,
+     "episodes": 0,
+     "mean": 0.065,
+     "ci95": [
+      0.065,
+      0.065
+     ]
+    },
+    {
+     "update": 10,
+     "episodes": 2560,
+     "mean": 0.2825,
+     "ci95": [
+      0.2562,
+      0.3088
+     ]
+    },
+    {
+     "update": 20,
+     "episodes": 5120,
+     "mean": 0.5088,
+     "ci95": [
+      0.35,
+      0.6787
+     ]
+    },
+    {
+     "update": 30,
+     "episodes": 7680,
+     "mean": 0.7762,
+     "ci95": [
+      0.4412,
+      0.9675
+     ]
+    },
+    {
+     "update": 40,
+     "episodes": 10240,
+     "mean": 0.79,
+     "ci95": [
+      0.4625,
+      0.9975
+     ]
+    },
+    {
+     "update": 50,
+     "episodes": 12800,
+     "mean": 0.885,
+     "ci95": [
+      0.655,
+      1.0
+     ]
+    },
+    {
+     "update": 60,
+     "episodes": 15360,
+     "mean": 0.8725,
+     "ci95": [
+      0.6562,
+      0.9912
+     ]
+    },
+    {
+     "update": 70,
+     "episodes": 17920,
+     "mean": 0.985,
+     "ci95": [
+      0.9587,
+      1.0
+     ]
+    },
+    {
+     "update": 80,
+     "episodes": 20480,
+     "mean": 0.9862,
+     "ci95": [
+      0.97,
+      1.0
+     ]
+    },
+    {
+     "update": 90,
+     "episodes": 23040,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "update": 100,
+     "episodes": 25600,
+     "mean": 0.9788,
+     "ci95": [
+      0.94,
+      1.0
+     ]
+    },
+    {
+     "update": 110,
+     "episodes": 28160,
+     "mean": 0.955,
+     "ci95": [
+      0.8688,
+      1.0
+     ]
+    },
+    {
+     "update": 120,
+     "episodes": 30720,
+     "mean": 0.9762,
+     "ci95": [
+      0.9363,
+      1.0
+     ]
+    },
+    {
+     "update": 130,
+     "episodes": 33280,
+     "mean": 0.9775,
+     "ci95": [
+      0.9325,
+      1.0
+     ]
+    },
+    {
+     "update": 140,
+     "episodes": 35840,
+     "mean": 0.9925,
+     "ci95": [
+      0.985,
+      1.0
+     ]
+    },
+    {
+     "update": 150,
+     "episodes": 38400,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "last_update_stats": {
+    "kl": 0.4542,
+    "clipfrac": 0.0041,
+    "explained_var": -9.9766,
+    "train_success": 1.0
+   },
+   "throughput": {
+    "update_seconds_mean": 43.3,
+    "rollout_seconds_mean": 7.76,
+    "episodes_per_second_per_run": 6.45,
+    "action_tokens_per_update": 3190.2,
+    "max_torch_mem_gib_per_run": 35.49
+   }
+  }
+ },
+ "ppo_minus_grpo": {
+  "final_success": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "auc_mean_success": {
+   "mean": 0.0001,
+   "ci95": [
+    -0.0839,
+    0.0625
+   ]
+  }
+ },
+ "resources": {
+  "node": "node-cc36",
+  "host_note": "Job step inside the offline actor-critic job, as clients of its CUDA MPS daemon: 176 offline RL processes used the same 4 GPUs and 128 cores, so times and GPU numbers include that work.",
+  "gpu": "NVIDIA H200 NVL",
+  "num_gpus": 4,
+  "runs_per_gpu": 2,
+  "per_gpu": {
+   "0": {
+    "util_mean_percent": 100.0,
+    "mem_mean_gib": 116.0,
+    "mem_max_gib": 139.0,
+    "mem_total_gib": 140.4,
+    "samples": 241
+   },
+   "1": {
+    "util_mean_percent": 100.0,
+    "mem_mean_gib": 95.3,
+    "mem_max_gib": 138.8,
+    "mem_total_gib": 140.4,
+    "samples": 241
+   },
+   "2": {
+    "util_mean_percent": 100.0,
+    "mem_mean_gib": 117.9,
+    "mem_max_gib": 139.3,
+    "mem_total_gib": 140.4,
+    "samples": 241
+   },
+   "3": {
+    "util_mean_percent": 100.0,
+    "mem_mean_gib": 111.9,
+    "mem_max_gib": 139.3,
+    "mem_total_gib": 140.4,
+    "samples": 241
+   }
+  },
+  "cpu_busy_mean_percent": 50.2,
+  "train_stage_hours": 2.01
+ }
+}

@@ -1,0 +1,5 @@
+# Outputs of build.py and of Marp. The images can hold frames of the site videos, which carry no license.
+/presentation.md
+/presentation.html
+/presentation.pdf
+/assets/

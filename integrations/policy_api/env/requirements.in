@@ -1,0 +1,11 @@
+# Direct requirements of integrations/policy_api (ours). install_env.sh installs the pinned set of requirements.lock.txt.
+vllm==0.35.0
+ray[serve]==2.61.0
+peft
+av
+matplotlib
+nbclient
+nbformat
+ipykernel
+pytest
+tensorboard

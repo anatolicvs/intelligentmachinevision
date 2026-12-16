@@ -31,7 +31,7 @@ dm-control = "*"                 # imitation_learning
 pyquaternion = "*"               # imitation_learning
 zarr = "*"
 opencv-python = "*"              # imported as cv2
-tensorboard = ">=2.20.0"         # robot_control_mdps & reinforcement_learning
+tensorboard = ">=2.22.0"         # 2.20 imports pkg_resources, which setuptools >= 81 no longer ships
 tqdm = "*"                       # reinforcement_learning
 moviepy = "*"                    # reinforcement_learning (video recording during eval)
 pygame = "*"                     # reinforcement_learning (CartPole rendering / interactive eval)
@@ -239,7 +239,7 @@ pyarrow = "*"                # LeRobot v3 data sets are Parquet files (lesson 13
 scikit-image = "*"           # marching cubes: from a label volume to a mesh (lesson 15)
 
 # --- Media tools: video download, frame sheets, speech-to-text for the course videos ---
-# Tool: tools/video_extract.py.
+# Tool: tools/video_extract.py. The outputs go to $IMV_SOURCES/video/ (not in git).
 [feature.media]
 platforms = ["linux-64"]
 

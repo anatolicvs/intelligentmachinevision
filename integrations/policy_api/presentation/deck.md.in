@@ -1,0 +1,725 @@
+---
+marp: true
+theme: default
+size: 16:9
+paginate: true
+title: From Site Video to the Next Action of a Construction Machine
+author: Aytac Oezkan
+description: A real-time vision-language-action system for construction machines, served on a GPU cluster
+footer: 'Aytaç Özkan · From site video to the next action'
+style: |
+  :root {
+    --ink: #1b1b1b;
+    --muted: #5b5b5b;
+    --line: #d4d4d4;
+    --soft: #f4f4f4;
+    --yellow: #f2b200;
+    --orange: #db6a2a;
+    --green: #5ba829;
+    --blue: #3b7dd8;
+  }
+  section {
+    background: #ffffff;
+    color: var(--ink);
+    font-family: Inter, 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif;
+    font-size: 26px;
+    line-height: 1.36;
+    padding: 40px 56px 56px;
+    align-content: start;
+    justify-content: normal;
+  }
+  section h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 0 0 20px;
+    padding-left: 16px;
+    border-left: 8px solid var(--yellow);
+  }
+  section p { margin: 12px 0 0; }
+  section strong { color: var(--ink); }
+  section footer { font-size: 13px; color: var(--muted); left: 56px; bottom: 16px; }
+  section::after { font-size: 14px; color: var(--muted); right: 56px; bottom: 16px; }
+  section img { background: transparent; }
+  /* The skill that a slide shows: a small tag above the title. */
+  section header { left: 56px; right: auto; top: 13px; font-size: 14px; color: var(--muted); }
+  section header strong { color: var(--orange); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  section.pic header, section.facts header { left: 40px; top: 5px; }
+
+  /* Title: a frame of the site video under a dark gradient, light text on the dark side. */
+  section.title { background-color: var(--ink); background-size: cover; background-position: center; color: #ffffff;
+                  align-content: center; padding: 56px 72px; }
+  section.title h1 { color: #ffffff; font-size: 52px; max-width: 760px; border-left: 10px solid var(--yellow);
+                     padding-left: 22px; margin-bottom: 22px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55); }
+  section.title h2 { color: var(--yellow); font-size: 28px; font-weight: 600; max-width: 720px; margin: 0 0 30px;
+                     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
+  section.title p { color: #ffffff; font-size: 22px; max-width: 720px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
+  section.title h2 + p { margin: -8px 0 30px; }
+  section.title strong { color: #ffffff; }
+
+  /* The site video fills the slide. The caption sits on a dark strip at the top. */
+  section.video { padding: 0; background: #000000; }
+  section.video video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  section.video h1 { position: absolute; left: 0; right: 0; top: 0; margin: 0; padding: 16px 40px; border: 0;
+                     background: rgba(15, 15, 15, 0.74); color: #ffffff; font-size: 30px; }
+  section.video h1 span { display: block; font-size: 17px; font-weight: 400; margin-top: 4px; color: #e6e6e6; }
+
+  /* Three cards in a row. */
+  section.cards > ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  section.cards > ul > li { margin: 0; background: var(--soft); border-top: 8px solid var(--orange); border-radius: 8px;
+                            padding: 18px 20px 20px; font-size: 23px; }
+  section.cards > ul > li:nth-child(2) { border-top-color: var(--green); }
+  section.cards > ul > li:nth-child(3) { border-top-color: var(--blue); }
+  section.cards > ul > li > strong { display: block; font-size: 28px; margin-bottom: 10px; }
+  section.cards > p { font-size: 27px; margin-top: 26px; padding: 16px 20px; background: var(--ink); color: #ffffff; border-radius: 8px; }
+  section.cards > p strong { color: var(--yellow); }
+
+  /* One large picture with a one-line title and a one-line caption. */
+  section.pic { padding: 26px 20px 46px; }
+  section.pic h1 { font-size: 31px; margin: 0 20px 10px; }
+  section.pic > p { margin: 0; text-align: center; }
+  section.pic img { width: 1240px; height: 520px; object-fit: contain; }
+  section.pic > p:last-of-type { text-align: left; font-size: 24px; margin: 10px 20px 0; color: var(--ink); }
+  /* A caption of two to four lines needs a lower picture box. A wide chart needs a low box in any case. */
+  section.pic.cap2 img { height: 496px; }
+  section.pic.cap3 img { height: 462px; }
+  section.pic.chart img { height: 396px; }
+  section.pic.cap2 > p:last-of-type, section.pic.cap3 > p:last-of-type, section.pic.chart > p:last-of-type,
+  section.pic.firstrow > p:last-of-type, section.pic.lastrow > p:last-of-type { font-size: 22px; }
+  /* One row of a picture grid, cut out and shown over the full width: two frames side by side. */
+  section.pic.firstrow img, section.pic.lastrow img { height: 369px; object-fit: cover; margin-top: 46px; }
+  section.pic.firstrow img { object-position: top; }
+  section.pic.lastrow img { object-position: bottom; }
+  section.pic.firstrow > p:last-of-type, section.pic.lastrow > p:last-of-type { margin-top: 30px; }
+  section code { white-space: nowrap; font-size: 0.92em; background: #ececec; padding: 1px 5px; border-radius: 4px; }
+
+  /* A picture with four facts under it. */
+  section.facts { padding: 26px 40px 46px; }
+  section.facts h1 { font-size: 31px; margin-bottom: 8px; }
+  section.facts > p { margin: 0; text-align: center; }
+  section.facts img { width: 1200px; height: 372px; object-fit: contain; }
+  section.facts.strip img { height: 190px; }
+  section.facts.flow img { height: 328px; }
+  section.facts > ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  section.facts > ul > li { margin: 0; background: var(--soft); border-top: 6px solid var(--yellow); border-radius: 8px;
+                            padding: 10px 14px 12px; font-size: 19px; }
+  section.facts > ul > li > strong { display: block; font-size: 23px; margin-bottom: 4px; }
+  section.facts > p:last-of-type { text-align: left; font-size: 21px; margin-top: 12px; }
+
+  /* Results on the left, limits on the right. */
+  section.close > ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  section.close > ul > li { margin: 0; background: var(--soft); border-top: 8px solid var(--green); border-radius: 8px; padding: 16px 22px 18px; }
+  section.close > ul > li:nth-child(2) { border-top-color: var(--orange); }
+  section.close > ul > li > strong { display: block; font-size: 28px; margin-bottom: 10px; }
+  section.close > ul > li > ul { padding-left: 22px; margin: 0; }
+  section.close > ul > li > ul > li { font-size: 23px; margin: 10px 0; }
+
+  section.me > ul { padding-left: 26px; margin: 0; }
+  section.me > ul > li { font-size: 27px; margin: 18px 0; }
+---
+
+<!-- _class: title -->
+<!-- _paginate: false -->
+<!-- _footer: '' -->
+
+<style scoped>
+section { background-image: linear-gradient(90deg, rgba(12, 12, 12, 0.88) 0%, rgba(12, 12, 12, 0.72) 48%, rgba(12, 12, 12, 0.10) 100%), url('{{video.title_frame}}'); }
+</style>
+
+# From site video to the next action of a construction machine
+
+## The goal: a robot drives the machine. My system tells the robot what to do next
+
+It reads the camera picture and gives the next action, in half a second.
+Built with LoRA fine-tuning of two vision models and with FLUX 3 Action, a world action model.
+Four skills: computer vision, from vision to action, PyTorch model optimization, from model to product.
+
+**Aytaç Özkan, Dr.-Ing.** · AI Research Engineer, Scientific Computing and Computer Vision
+
+<!--
+30 seconds. Say the purpose first: a robot drives a construction machine, and it must know what to do next.
+Then one sentence on this work: a camera films the machine, and my system predicts the next action, in time.
+Name the two methods that carry the work. LoRA is how I adapt a pretrained vision model to this site with few labels. FLUX 3 Action is the model that turns a target into a motion.
+The four skills are the four parts of the talk: computer vision, from vision to action, PyTorch model optimization, from model to product.
+The thread for a computer vision audience: learning for the perception, geometry for the target, and systems work for the time limit.
+The picture is a frame of the site video. The next slide plays it.
+-->
+
+---
+
+<!-- _class: video -->
+<!-- _paginate: false -->
+<!-- _footer: '' -->
+
+<video src="{{video.url}}" poster="{{video.poster}}" autoplay muted loop playsinline controls></video>
+
+# The input: one camera films a wheel loader that loads a truck. No operator sits inside<span>Video: Physical Intelligence and its partner Actor, at a real work site. Their system drives this loader, not mine.</span>
+
+<!--
+Let the video run for 10 seconds. Say what the loader does: approach the pile, scoop, drive to the truck, dump.
+No operator sits in this loader. The video comes from a post of Physical Intelligence about its partner Actor: their system drives it.
+My system does not drive it. I use the video as the camera input: pixels only. Nobody marked the objects, and nobody measured the camera.
+Why this video is hard for computer vision. The sun stands behind the scene, so the machines are dark against a bright sky.
+Dust hides edges. The loader changes its shape: the bucket moves against the body, and the truck hides a part of it.
+The pile has no sharp outline. And the camera has no calibration, so a pixel has no size in meters.
+My question: can I build the software that tells such a machine what to do next, with public models? How good and how fast is it?
+The video plays from the address of Physical Intelligence. It is not part of my repository.
+-->
+
+---
+
+<!-- _class: facts flow -->
+
+# Why predict actions? They guide the robot that drives the machine
+
+![](assets/purpose.png)
+
+- **The goal** A robot drives the construction machine. No operator sits inside
+- **Why actions** The robot must know what to do next, again and again. My system predicts it from the camera picture
+- **This work** The software from the camera picture to the action. One server with {{run.gpus}} GPUs answers {{scale.4.streams}} cameras at the same time
+- **Not in this work** The robot and a real machine. I test on recorded site video. The action model still drives a robot arm
+
+The talk has four parts: computer vision, vision to action, PyTorch optimization, product.
+
+<!--
+This slide answers "why do we predict actions". A robot drives the machine, and the predicted actions tell the robot what to do next.
+The chain has three steps. See: where are the objects. Decide: what does the machine do now, and where must it go next. Act: how to move to get there.
+In the words of the field: perception, policy and control. Each step has its own model, so I can measure and replace each one alone.
+See is object detection. Decide is a vision-language-action model. Act is a world action model.
+The intuition for the split: a detector answers "what is where" in one picture. A decision needs "what happens", so it needs time, that is two frames. A motion needs the body of the robot, so it needs the robot state.
+The last tile is the robot. It follows the actions and drives the machine: a loader, an excavator or a bulldozer.
+Say the last card before someone asks: this is a software test on recorded video. I built no robot, and no command reaches a real machine.
+If asked "what is an action here": two things. The next target, as a point on the ground in meters. And a motion plan: {{flux.actions}} moves for the next {{flux.horizon_s}} s.
+If asked "why a server and not a computer on the machine": one server answers many machines, and a new model needs no change on the machine.
+A small tag above each title names the skill and the tools of that slide.
+-->
+
+---
+
+<!-- _class: cards -->
+
+# The problem: video in, next action out, in time
+
+- **Input** One camera on a construction site, 30 pictures (frames) each second. Nobody marked the objects. Nobody measured the camera.
+- **Output** What the robot needs. The work phase: what the machine does now, such as dig or dump. Where the machine, its bucket, the pile and the unloading place are. The next target: where to go next.
+- **Time limit** The answer must arrive half a second ({{serving.deadline_ms}} ms) after the camera took the picture. A later answer shows a scene that has changed, so the system drops it.
+
+**What I solved.** One system answers {{scale.4.streams}} cameras at the same time, each within half a second, on {{run.gpus}} graphics processors (GPUs). If the model on one GPU crashes, the others keep answering.
+
+<!--
+The three cards are the whole task. Input: pixels only. Output: what is where, and where to go next. Time limit: half a second.
+The intuition for the time limit: an answer is a statement about the past. The camera took the picture, then the network, the model and the planner needed time.
+In that time the loader and the truck moved. So the age of the answer is a part of its error, like a blur in time.
+The system measures the time from the camera picture to the answer. A late answer is dropped, and a machine without a fresh answer must stop.
+The two missing things shape the work. No labels: I need a way to get training data without a person. No calibration: each distance is an estimate, and I say so.
+The pictures on the later slides use short names: phase for the work phase, dump for the unloading place.
+If asked "what happens after a crash": the system starts the model again by itself. It runs after {{kill.back_s}} s. That test has its own slide.
+-->
+
+---
+
+<!-- _class: pic cap2 -->
+
+# What I built: six steps from video to action
+
+![](assets/pipeline.png)
+
+The large model is too slow for live video, so it only teaches: it labels the frames one time.
+The small models learn from these labels with LoRA fine-tuning and answer the cameras live.
+
+<!--
+Walk the tiles from left to right.
+The idea has a name: distillation. A large model is a slow and good labeller. A small model learns to copy it on one narrow task.
+The intuition: the large model must know everything, from poems to tax law. My task is narrow: four objects on one kind of site. A narrow task needs much less capacity.
+A label is a box around an object, with its name. Fine-tuning means: a pretrained model trains a little more, on frames of this site.
+Label and Fine-tune run one time, before the service starts. Serve and Decide run for each request of a camera.
+There are two small models. The detector gives boxes only: Florence-2. The model in the service also names the work phase: Qwen3-VL-2B.
+Both learn with LoRA. That method comes on the next slide.
+Act is the action model, FLUX 3 Action: it turns a target into {{flux.actions}} moves, {{flux.horizon_s}} s of motion.
+If asked "why not serve the large model": it has {{quality.teacher_b}} billion weights, and one copy runs across all {{quality.teacher_gpus}} GPUs. The small model runs one copy on each GPU.
+-->
+
+---
+
+<!-- _class: facts flow -->
+<!-- header: '**Skill 1 of 4 · Computer vision** · Florence-2-large + LoRA, in PyTorch with PEFT' -->
+
+# LoRA fine-tuning: the recipe that teaches the detector this site
+
+![](assets/finetune.png)
+
+- **Method: LoRA** A small add-on learns the new task. The base model stays as it is
+- **Small and cheap** The add-on is {{lora.trainable_pct}} % of the model's weights, its learned numbers. Training takes {{lora.seconds}} s on one GPU
+- **Data** {{lora.train_examples}} examples: each labelled object in the {{data.train}} training frames. The model sees them {{lora.epochs}} times ({{lora.epochs}} epochs)
+- **Settings** Rank {{lora.rank}} and alpha {{lora.alpha}}: size and strength of the add-on. {{lora.batch}} examples in each step (batch). Learning rate `{{lora.lr}}`
+
+Fine-tuning: a ready model trains a little more, on frames of this site.
+
+<!--
+This is the recipe, and the recipe matters as much as the model.
+The intuition for LoRA. A pretrained vision model knows edges, textures and objects. A new site needs a small correction, not new knowledge.
+LoRA writes this correction as the product of two thin matrices: the weight W becomes W plus B times A. The rank is the number of directions that the correction can use. Here it is {{lora.rank}}.
+I put the add-on on the attention layers {{lora.targets}}. Attention decides where the model looks for a phrase like "bucket of the excavator". That is the part that must change.
+Only {{lora.trainable_pct}} % of the weights train. So {{lora.train_examples}} examples cannot erase what the model knows, and the training needs {{lora.peak_gib}} GiB and {{lora.seconds}} s.
+How the detector works. Florence-2 is a sequence model: it reads the picture and a task prompt, and it writes the box as four location tokens, from loc 0 to loc 999.
+So detection is text generation, and fine-tuning is a short text task with a cross-entropy loss on these tokens.
+The split comes first, and it is by time. Neighbouring video frames are near copies. A random split puts a copy of each test frame into the training set: the test would measure memory.
+My test frames are the end of each video, after a gap of one second.
+I keep the epoch with the lowest error on the check frames: early stopping. The test uses {{data.reference_frames}} frames with reference labels.
+The model in the service, Qwen3-VL-2B, learns from the same automatic labels, also with LoRA.
+If asked "who checked the labels": no person. That is a limit, and it is on the limits slide.
+-->
+
+---
+
+<!-- _class: pic chart -->
+<!-- header: '**Skill 1 of 4 · Computer vision** · LoRA training curves, early stopping on the validation loss' -->
+
+# LoRA training: I keep epoch {{lora.best_epoch}}, before the model memorizes
+
+![](assets/lora_curves.jpeg)
+
+Left: the error of the model (loss) after each pass over the training data (epoch).
+Yellow: on the training frames. Blue: on check frames that the training does not use (val).
+I keep epoch {{lora.best_epoch}}: blue is lowest there. After it, only yellow falls: the model starts to memorize.
+Right: the box overlap on the check frames (IoU: 1.0 is a perfect match).
+
+<!--
+The rule: I stop where the error on unused frames is lowest.
+The intuition: the yellow curve can always fall, because the model can learn its {{lora.train_examples}} examples by heart. The blue curve says if it learns the site or only these frames.
+The gap between the two curves is the overfitting. It opens after epoch {{lora.best_epoch}}. The lowest blue value is {{lora.best_val_loss}}.
+Why two plots. The loss is a token error: how sure the model is about each location token. The task measure is the box overlap.
+The two are not the same. A wrong digit in one location token costs little loss, and it can move a box far. So I look at both.
+The maker of FLUX 3 Action reports the same effect: the training loss still falls, and the task success stays flat. A loss curve alone does not select a model.
+If asked "why not train longer": more epochs fit the training frames, not new frames.
+If asked "the right curve still rises a little": the rule was set before the run, and it uses the loss. I did not pick the epoch by the test result.
+-->
+
+---
+
+<!-- _class: pic firstrow -->
+<!-- header: '**Skill 1 of 4 · Computer vision** · box IoU, average precision at 0.5, bootstrap interval' -->
+
+# Result: LoRA fine-tuning makes the detector better
+
+![](assets/detections_lora_reference.jpeg)
+
+Green: machine. Yellow: bucket. Red: pile. Blue: unloading place (dump). Number: confidence.
+Solid box: my fine-tuned detector. Dashed box: the reference label, drawn by an AI assistant.
+Box overlap (IoU, 1.0 is perfect) on {{eval.objects}} reference objects: {{eval.zero.iou}} before LoRA, {{eval.lora.iou}} after.
+On {{eval.auto.objects}} more test objects, with labels of the large model: {{eval.auto.zero.iou}} before, {{eval.auto.lora.iou}} after.
+
+<!--
+Four objects in each frame: machine (green), bucket (yellow), unloading place (blue), pile (red).
+The intuition for IoU: put the two boxes on top of each other. IoU is the shared area divided by the area that both cover together. 1.0 is the same box, 0 is no overlap.
+IoU is strict for small objects. A shift of ten pixels costs a large machine box little and a small bucket box a lot.
+That is why the bucket gains most: {{eval.bucket.zero}} to {{eval.bucket.lora}}. The base model knows a "bucket" in general. LoRA teaches it this bucket, at this size.
+How sure is the gain. On the {{eval.objects}} reference objects: {{eval.zero.iou_ci}} before, {{eval.lora.iou_ci}} after. The brackets are 95 % bootstrap intervals, and they overlap.
+So I add the larger set: {{eval.auto.objects}} test objects with labels of the large model. There it is {{eval.auto.zero.iou_ci}} before and {{eval.auto.lora.iou_ci}} after, and the intervals do not overlap.
+Average precision at IoU 0.5 goes from {{eval.zero.ap}} to {{eval.lora.ap}}. It ranks the detections by confidence and measures the area under the precision-recall curve.
+The detector returns no score for a box. I take the confidence from the probabilities of the box tokens.
+The reference labels come from an AI coding assistant, in one pass over the frames. No person checked them. Say it before someone asks.
+Weak point, on the next slide: the pile.
+-->
+
+---
+
+<!-- _class: pic lastrow -->
+<!-- header: '**Skill 1 of 4 · Computer vision** · box IoU, average precision at 0.5, bootstrap interval' -->
+
+# Result: the same detector on the wheel loader, and its weak point
+
+![](assets/detections_lora_reference.jpeg)
+
+Over both scenes, the detector finds {{eval.lora.hit}} of the {{eval.objects}} reference objects. Before fine-tuning: {{eval.zero.hit}}.
+Found means: the box and the reference box have an overlap (IoU) of 0.5 or more.
+Weak point, in red: the pile. Its box does not match the reference ({{eval.pile.objects}} piles, IoU {{eval.pile.lora}}).
+
+<!--
+The second scene of the test set: the wheel loader and the dump truck.
+Say the weak point first: the red pile box is a wide band, and it does not match the reference. IoU {{eval.pile.zero}} before, {{eval.pile.lora}} after.
+The other objects: machine {{eval.object.machine}}, unloading place {{eval.object.dump}}, bucket {{eval.object.bucket}}.
+My hypothesis for the pile, not yet tested. A machine is a thing with an outline. A pile is material: its edge fades into the ground.
+A box is a poor shape for material, and two labellers can disagree where the pile ends. A mask fits better, and the next slide shows one.
+What I know for sure: only {{eval.pile.objects}} reference boxes show a pile. More labelled piles are the next test.
+A mean over all objects hides this. So I always report the score for each object, not only the mean.
+-->
+
+---
+
+<!-- _class: pic chart -->
+<!-- header: '**Skill 1 of 4 · Computer vision** · pinhole camera model, inverse perspective mapping' -->
+
+# From a pixel to a place on the ground: the robot needs meters
+
+![](assets/mask_top_view.jpeg)
+
+Left: the detector marks the pile (red). Right: the same scene seen from above, in meters.
+Red dot: the pile, {{geo.target_ahead_m}} m ahead and {{geo.target_right_m}} m to the {{geo.target_side}}. That is the next target for the robot.
+The machines look stretched on the right: this view is correct only for points on the ground.
+Limit: I assume the camera height ({{geo.cam_height_m}} m) and its tilt ({{geo.cam_pitch_deg}} degrees). So each distance is an estimate.
+
+<!--
+A box in the picture is in pixels. A robot cannot drive to a pixel. It needs a point on the ground, in meters.
+The intuition is the pinhole camera. Each pixel is one ray that leaves the camera. I follow the ray until it meets the ground.
+Three numbers fix the ray: the height of the camera, its tilt and its focal length. With them, a pixel below the horizon gives one ground point.
+The ground point of an object is the bottom center of its box: an upright object meets the ground there.
+Why far points are uncertain. A ray just below the horizon runs almost level, so it travels far before it lands. Near the horizon one pixel row is many meters.
+I measured this. One degree of tilt moves the point by {{geo.pitch_shift_pct}} %. Ten centimeters of height move it by {{geo.height_shift_pct}} %.
+The right picture is the same frame, drawn again as a view from above. The method is inverse perspective mapping: it assumes that every pixel lies on the ground.
+A pixel on the cab is above the ground, so the mapping throws it far back. That is the stretch that you see.
+Say the limit first: the videos come without a camera calibration. Height, tilt and focal length are my assumptions.
+If asked "how would you fix it": measure the camera one time with a known pattern. That is a camera calibration.
+The red area on the left is a mask of the pile, from the same detector. A mask needs seconds, so the service uses boxes.
+-->
+
+---
+
+<!-- _class: pic lastrow -->
+<!-- header: '**Skill 2 of 4 · From vision to action** · Qwen3-VL-2B + LoRA, answer in a fixed JSON form' -->
+
+# Result: the service names the work phase and the next target
+
+![](assets/served_policy_answers.jpeg)
+
+The title of each picture is the answer of the service.
+Phase: what the machine does now. Next target: where the robot must drive next (white cross).
+A vision-language-action model writes this answer: it reads two frames and a task text.
+
+<!--
+These are live answers of the model in the service, Qwen3-VL-2B with LoRA, on test frames.
+It is the second small model. It reads two frames, one second apart.
+The intuition for two frames: one picture cannot tell "drive to the truck" from "reverse from the truck". Motion needs a pair of pictures, as optical flow does.
+Left: the excavator digs, and the next target is the unloading place. Right: the loader drives to the truck, and the truck is the next target.
+The answer has a fixed form: the phase and four boxes, as JSON. The engine allows only tokens that keep this form.
+So a program can always read the answer: {{quality.parse_errors}} unreadable answers in the evaluation.
+A planner then picks the next target from the phase. It is a small fixed rule set of the work cycle, not a model: I can test it line by line.
+The white cross is the bottom center of the target box, the point where the object meets the ground.
+The numbers for this model are on the next slide.
+-->
+
+---
+
+<!-- _class: pic chart -->
+<!-- header: '**Skill 2 of 4 · From vision to action** · LoRA rank {{quality.lora_rank}} on Qwen3-VL-2B, {{quality.seeds}} training runs, {{quality.cases}} test cases' -->
+
+# LoRA result: the small model learns the boxes of the large model
+
+![](assets/lora_bars.png)
+
+Left bars: how well the boxes match the reference. Middle bars: how often the work phase is right.
+LoRA trains {{quality.lora_pct}} % of the weights, on {{quality.lora_examples}} examples. The boxes reach {{quality.box_share_pct}} % of the large model's score.
+The large model runs across all {{quality.teacher_gpus}} GPUs. The small model gives {{quality.student_speed}} answers each second on one GPU.
+Limit: the work phase is right in only {{quality.student_phase_pct}} % of the cases. The large model reaches {{quality.teacher_phase_pct}} %.
+
+<!--
+This slide is the case for LoRA. Three models answer the same {{quality.cases}} test cases.
+The small model as downloaded cannot do the task: box overlap {{quality.base_iou}}. It knows pictures and language, and it does not know my answer form or my four objects.
+With LoRA it reaches {{quality.student_iou}}, over {{quality.seeds}} training runs with different random seeds. The large model that made its training labels reaches {{quality.teacher_iou}}.
+The price of the training: {{quality.lora_pct}} % of the weights, rank {{quality.lora_rank}}, {{quality.lora_examples}} examples. I keep epoch {{quality.lora_best_epoch}}, the one with the lowest validation loss.
+The intuition: the small model already sees the machines. It lacks the mapping from what it sees to my answer. A low-rank add-on is enough for that mapping.
+The trade-off is the same that the makers of action models describe: quality against speed. The large model has {{quality.teacher_b}} billion weights and gives {{quality.teacher_speed}} answers each second on {{quality.teacher_gpus}} GPUs.
+The small model has {{quality.student_b}} billion weights and gives {{quality.student_speed}} answers each second on one GPU.
+Say the limit first: the work phase. A student cannot learn what its labels do not hold, and the large model is right in only {{quality.teacher_phase_pct}} % of the cases.
+A phase is also hard at its borders: the last frame of "scoop" looks like the first frame of "reverse".
+Better phase labels come first. Then a longer view than two frames.
+-->
+
+---
+
+<!-- _class: pic chart -->
+<!-- header: '**Skill 2 of 4 · From vision to action** · the same LoRA recipe on a new machine' -->
+
+# {{visual.third_title}}
+
+![]({{visual.bottom_image}})
+
+{{visual.third_caption}}
+
+<!--
+The same method on a third machine with its own work phases. Only the training frames and the add-on are new.
+{{visual.machines}}
+The intuition: the base model is the shared knowledge. A LoRA add-on is a small file with the knowledge of one machine type. One base model can serve several add-ons.
+If asked "why against the large model": this video has no reference labels. The number says how well the small model copies its teacher.
+-->
+
+---
+
+<!-- _class: facts flow -->
+<!-- header: '**Skill 2 of 4 · From vision to action** · FLUX 3 Action, a world action model with 7 billion weights' -->
+
+# FLUX 3 Action turns "where to go" into "how to move"
+
+![](assets/action.png)
+
+- **Why it is here** The planner says where to go. The robot needs more: how its joints must move
+- **Why this model** It predicts the next video frames together with the moves. So it learns motion from video, not only from robot data
+- **Fast enough** One plan takes {{flux.round_trip_ms}} ms and covers {{flux.horizon_s}} s of motion. That is {{derived.flux_rtf_pct}} % of the covered time
+- **Still missing** The public model drives a robot arm, not a loader. A loader needs its own demonstrations and a LoRA fine-tuning
+
+<!--
+The planner says where to go. It does not say how the joints must move. That is the mission of the action model.
+FLUX 3 Action is a model of Black Forest Labs with 7 billion weights. Its weights are public, under a community license.
+The intuition for a world action model. To predict the next video frames, a model must learn how the world moves: contact, gravity, an object that hides another.
+Video is cheap, and robot demonstrations are rare. So the model learns motion from video first, and then it needs few demonstrations to learn the actions.
+The model starts from noise and removes the noise from the future frames and the future moves together. The package that I serve does this in one step.
+The answer is an action chunk: {{flux.actions}} moves at once. A chunk gives a smooth motion. The robot does a part of it, looks again and plans again.
+So the delay of the model hides inside the old plan. The right measure is the time of one plan against the motion that it covers: {{derived.flux_rtf_pct}} %.
+Its own service means: the model has its own program and its own GPU. A caller sends pictures over the network and gets the moves back. A new model version is a new server.
+Still missing, say it first: the public weights drive a Franka arm. A loader needs its own action space, its own demonstrations and a fine-tuning run.
+The report of the maker says the same: the fine-tuning recipe is as important as the weights. The next-stage slide shows my plan for it.
+-->
+
+---
+
+<!-- _class: facts strip -->
+<!-- header: '**Skill 2 of 4 · From vision to action** · FLUX 3 Action behind its own WebSocket API' -->
+
+# FLUX 3 Action at work: pictures in, a motion plan out
+
+![](assets/flux_action_chunk.jpeg)
+
+- **Input** 3 camera pictures, the robot pose and the task as text. Here: 3 views of one site frame
+- **Output** {{flux.actions}} moves for {{flux.horizon_s}} s: {{flux.rate_hz}} moves each second, for 7 joints and the gripper of a robot arm
+- **My measurement** One plan takes {{flux.round_trip_ms}} ms, from the request to the answer
+- **Maker's report** RoboLab benchmark: 38.3 % of the tasks succeed. Another known model, Pi0.5: 28.0 %. On a real robot arm: 28 of 30 attempts
+
+The curves are the planned joint angles of a robot arm, not of a loader. My test shows the interface and the speed.
+
+<!--
+The model has three camera slots: one at the wrist and two at the sides. The site has one camera, so I cut three views from one frame.
+That input is far from the training data of the model. So I do not judge the motion here. I measure the interface and the time.
+The curves are the answer: the joint targets of a Franka arm over the next {{flux.horizon_s}} s.
+One plan takes {{flux.round_trip_ms}} ms from request to answer, and {{flux.policy_ms}} ms of that is the model.
+The last card is not my measurement. Its source is the model report of Black Forest Labs (bfl.ai/models/flux-3-action).
+RoboLab is a public benchmark of 120 robot tasks in simulation. The 38.3 % belong to the one-step version, the fast one that I serve.
+Pi0.5 is a well-known model of Physical Intelligence, a vision-language-action model without video prediction.
+A third party ran the test on the real arm: 10 tasks, 3 attempts each. The operator did not know which model drove an attempt.
+The report also shows the way to a new robot: a small set of demonstrations and the same fine-tuning recipe.
+-->
+
+---
+
+<!-- _class: facts flow -->
+<!-- header: '**Skill 3 of 4 · PyTorch model: deployment and optimization** · PyTorch to ONNX to TensorRT' -->
+
+# How I made the PyTorch model fast: measure, convert, check
+
+![](assets/optimize.png)
+
+- **Why** A camera gives a new picture every 33 ms. My limit for the detector is {{lat.budget_ms}} ms for one picture
+- **Measure** Four boxes take {{lat.four_beams_text}} ms. Reading the picture (the encoder) is {{lat.encoder_text}} ms of that. Writing the answer is the slow part
+- **Make it faster** 16-bit numbers and a compiled engine for the encoder. A simpler search for the answer: {{lat.four_greedy_text}} ms, not {{lat.four_beams_text}} ms
+- **Check each change** The boxes must stay the same. The simpler search costs little: box overlap {{lat.iou_greedy}}, before {{lat.iou_beams}}
+
+PyTorch is the library in which these models train and run. TensorRT compiles a model for one type of GPU.
+
+<!--
+A model that is right but late has no value for a machine. So speed is a part of the model work.
+Step 1, measure: I time each part of the detector alone. The encoder reads the picture. The decoder writes the answer, one token at a time.
+The intuition for the result. The encoder is one pass over all picture patches at the same time: a GPU is made for that.
+The decoder is a loop. Each new token needs a pass, and each pass waits for the token before it. A beam search keeps 3 answers alive, so it costs more again.
+So the time grows with the length of the answer, not with the size of the picture. Four boxes take {{lat.four_beams_text}} ms, and the encoder is {{lat.encoder_text}} ms of that.
+Step 2, convert: I export the encoder from PyTorch to ONNX, a common file format for models. TensorRT compiles this file into an engine for the GPU.
+Step 3, check: I run the detector with the engine inside. I compare its boxes with the boxes of the PyTorch model, on {{edge.pairs}} test cases.
+Step 4, keep: only a change that is faster and still right stays.
+The simpler search is greedy decoding in place of a beam search with 3 beams. It saves {{derived.beam_cost_ms}} ms.
+If asked "what is still slow": the decoder. It stays in PyTorch, and it is the next part to optimize.
+If asked "why only the encoder": it runs one time for each picture and exports cleanly. The decoder runs in a loop with a search.
+-->
+
+---
+
+<!-- _class: pic chart -->
+<!-- header: '**Skill 3 of 4 · PyTorch model: deployment and optimization** · TensorRT with 16-bit and 8-bit numbers, {{edge.pairs}} test cases' -->
+
+# Result: the picture encoder runs {{edge.speedup}} times faster, same boxes
+
+![](assets/optimize_bars.png)
+
+Each bar: the time that the picture encoder needs for one camera picture. Shorter is better.
+Green: 16-bit numbers and a compiled engine (TensorRT): {{edge.engine_ms}} ms, not {{edge.fp32_ms}} ms. The boxes stay the same.
+Red: 8-bit numbers save no time for one picture, and the boxes come out wrong. I do not use them.
+Limit: I measured on the server GPU. A computer on the machine (NVIDIA Jetson) is a plan only.
+
+<!--
+Four forms of the same model part. The first row is plain PyTorch with 32-bit numbers: {{edge.fp32_ms}} ms for one picture.
+16-bit numbers alone make it {{edge.fp16_speedup}} times faster. The compiled engine gives the rest: {{edge.engine_ms}} ms, {{edge.speedup}} times faster in total.
+The intuition for 16 bits: a number needs half the memory, so half the data moves, and the GPU has fast circuits for this format. The values of this network fit into 16 bits.
+The right column is the check. I run the whole detector with each form and compare its boxes with the original, on {{edge.pairs}} test cases.
+Say the failure first: 8-bit numbers break this encoder. Box overlap with the original falls to {{edge.int8_iou}}.
+The intuition: 8 bits give 256 steps for all values of a layer. A convolution network lives with that. A transformer has a few very large values beside many small ones.
+The 256 steps then either cut the large values or blur the small ones. The picture features drift, and the decoder writes other boxes.
+I tried to keep the sensitive layers at a higher precision. The overlap stayed at {{edge.int8_iou_span}}.
+A model that is fast and wrong has no value, so I rejected it. The next step for 8-bit numbers is training with quantization.
+Each time is the median of {{edge.runs}} runs with one picture, on an {{run.gpu}}.
+If asked "does this run on the machine": not measured. From the datasheet of a Jetson I computed a best case only. No Jetson ran.
+-->
+
+---
+
+<!-- _class: pic cap2 -->
+<!-- header: '**Skill 4 of 4 · From model to product** · Ray Serve + vLLM on {{run.gpus}} x {{run.gpu}}' -->
+
+# From a model to a service: one model copy on each GPU
+
+![](assets/architecture.png)
+
+Each camera sends its newest frames to one address. Ray Serve spreads the requests over the GPUs.
+vLLM answers them in batches. In my tests a camera is the site video, replayed at camera pace.
+
+<!--
+A product needs more than a good model: one address for all cameras, a restart after a crash, a rule for overload.
+Left to right: the cameras, one address, the router, four model copies, the planner, the answer.
+The model proposes, and code outside the model decides. The engine holds the answer to its form. The planner checks it. The time limit drops an old answer.
+One model copy for each GPU keeps a crash local and makes the GPU the unit of growth.
+The intuition for a batch: a GPU can answer several requests in one pass. That pass takes less time than the same requests one after another.
+A request is small. Two pictures as JPEG are {{telemetry.payload_kb}} kB, {{derived.payload_ratio}} times smaller than the raw frames.
+Where the time goes: {{derived.engine_share_pct}} % of the answer time is the model. The network adds {{telemetry.transport_p50_ms}} ms.
+So the model is the place to save time, not the network.
+The lower lane is the action model, with its own service.
+If asked "why Ray Serve and vLLM": Ray Serve gives routing, health checks and restarts. vLLM answers the requests that arrive together in one batch.
+If asked "real cameras": no. A test client replays the site video at 30 frames each second and asks {{serving.rate_text}} times each second.
+The address is `POST /remote/infer`. A request holds two frames and the time of the camera picture.
+-->
+
+---
+
+<!-- _class: pic chart -->
+<!-- header: '**Skill 4 of 4 · From model to product** · load test at camera pace, 1, 2 and 4 GPUs' -->
+
+# Result: more GPUs serve more cameras
+
+![](assets/serving_scale.png)
+
+Left: the time from picture to answer. 95 of 100 answers are faster than each point (p95).
+Under the dashed line: within half a second. That holds for {{scale.1.streams}}, {{scale.2.streams}} and {{scale.4.streams}} cameras on 1, 2 and 4 GPUs.
+{{scale.4.over_streams}} cameras on 4 GPUs miss the limit by {{derived.over_by_ms}} ms. Right: answers each second. A replica is one model copy.
+
+<!--
+A camera asks {{serving.rate_text}} times each second. Real time means: 95 % of the answers arrive within {{serving.deadline_ms}} ms of the camera picture.
+Why the 95th percentile and not the mean: a machine acts on each answer. The mean hides the slow answers, and the slow answers are the dangerous ones.
+At {{scale.4.streams}} cameras on 4 GPUs the p95 is {{scale.4.p95_ms}} ms.
+The capacity grows with the GPUs: {{scale.1.streams}}, {{scale.2.streams}}, {{scale.4.streams}} cameras. With 4 GPUs, each GPU still gives {{derived.scale_keep_pct}} % of the answers of a single GPU.
+The limit, say it first: {{scale.4.over_streams}} cameras on 4 GPUs give {{scale.4.over_p95_ms}} ms, {{derived.over_by_ms}} ms over the time limit.
+A repeat run with {{live.streams}} cameras gave p95 {{live.p95_ms}} ms: {{live.verdict}}. So {{scale.4.streams}} cameras is the edge, not a safe value.
+If asked "why is the left axis not linear": it is a log axis, so that 400 ms and 1000 ms fit into one chart.
+-->
+
+---
+
+<!-- _class: pic chart -->
+<!-- header: '**Skill 4 of 4 · From model to product** · fault test: one model copy stopped under load' -->
+
+# Result: one model copy crashes, the service keeps answering
+
+![](assets/serving_kill.png)
+
+At second 30, I stop one of the {{kill.replicas}} model copies on purpose, while {{kill.streams}} cameras send frames.
+Red: {{kill.in_flight_failed}} requests get no answer. The other copies keep answering (green).
+Ray Serve starts a new copy by itself. It runs {{kill.back_s}} s later (dotted line).
+
+<!--
+The test: {{kill.streams}} cameras, SIGKILL to one model copy at 30 s. SIGKILL stops a program at once, like a crash.
+Only the requests inside the dead copy fail. {{kill.failed_after}} requests fail after the kill. The system notices the crash after {{kill.detected_s}} s.
+For a machine, a missing answer is a safe case: without a fresh answer it stops. A wrong answer would be the unsafe case.
+If asked "what if the network is slow": with +{{netem.rtt_ms}} ms round trip the remote answer is {{netem.remote_age_ms}} ms old. A small local model keeps it at {{netem.fallback_age_ms}} ms.
+-->
+
+---
+
+<!-- _class: pic chart -->
+<!-- header: '**Skill 4 of 4 · From model to product** · overload test: {{overload.streams}} cameras' -->
+
+# Result: with too many cameras, the system skips old frames
+
+![](assets/serving_overload.png)
+
+{{overload.streams}} cameras on a system that serves {{scale.4.streams}} in time. The lines show how late the answers are.
+Orange: every frame waits in a line (queue). 95 of 100 answers need up to {{derived.queue_p95_s}} s.
+Green (fresh): a camera keeps only its newest frame. Up to {{derived.fresh_p95_s}} s, but {{derived.fresh_dropped_pct}} % of the frames get no answer.
+Both miss the half second. The rule cuts the delay by {{derived.fresh_cut_pct}} %, but overload needs more GPUs.
+
+<!--
+The rule: a camera keeps one request on the way, and a newer frame replaces a waiting frame.
+The intuition comes from perception: the newest picture holds almost all that an older picture holds. So an old frame in a queue is waste.
+A queue answers every frame, and each answer is about the past. The rule answers fewer frames, and each answer is close to the present.
+The price: the rule answers {{overload.fresh.answered_pct}} % of the frames, the queue answers {{overload.queue.answered_pct}} %.
+Say it first: in this test both lines are over the time limit. The rule does not make an overloaded system fast. It keeps the answers close to the present.
+-->
+
+---
+
+<!-- _class: close -->
+<!-- header: '' -->
+
+# Back to the purpose: what works today, and the limits
+
+- **Works today**
+  - Computer vision: LoRA lifts the box overlap of the detector from {{eval.zero.iou}} to {{eval.lora.iou}} (1.0 is perfect)
+  - Vision to action: with LoRA, a small model reaches {{quality.box_share_pct}} % of the box score of the large model
+  - Vision to action: FLUX 3 Action plans {{flux.horizon_s}} s of motion in {{flux.round_trip_ms}} ms
+  - Optimization: the picture encoder runs {{edge.speedup}} times faster, with the same boxes
+  - Product: {{scale.4.streams}} cameras within half a second on {{run.gpus}} GPUs. A crashed copy is back after {{kill.back_s}}&nbsp;s
+- **Limits**
+  - Nobody measured the camera, so the distances on the ground are estimates
+  - AI models made all labels. A person must check a sample
+  - The work phase is right in only {{quality.student_phase_pct}} % of the test cases. The large model: {{quality.teacher_phase_pct}} %
+  - No robot and no real machine: no command leaves the software. The action model drives a robot arm, not a loader
+
+<!--
+Back to the purpose: the actions must guide a robot that drives the machine. See and decide run in time on recorded video. Act is a plan for a robot arm, not for a loader.
+The left card has one line for each skill, and two for vision to action: LoRA and FLUX 3 Action.
+Name the limits before the audience asks.
+The limits are of one kind: the system is open loop. It answers recorded pictures, and no action changes the next picture.
+So I can measure boxes and delays. I cannot yet measure the thing that counts: does the load reach the truck.
+The next slide is the plan for that.
+If asked about the work phase: the small model learns from the labels of the large model, and that model is right in {{quality.teacher_phase_pct}} % of the cases. Better labels come first.
+ROS 2: `best_effort` with depth 1 cuts stops on old data from {{ros2.stale_reliable_pct}} % to {{ros2.stale_best_effort_pct}} % under overload.
+-->
+
+---
+
+<!-- _class: facts flow -->
+<!-- header: '**Next stage** · closed loop in a simulation: MuJoCo, FLUX 3 Action + LoRA' -->
+
+# Next stage: a simulation closes the loop from action to picture
+
+![](assets/nextstage.png)
+
+- **Why a simulation** No real machine is at hand. A simulation is safe and repeatable. It gives the missing number: does the load reach the truck?
+- **Already built** The same loop for a robot arm in MuJoCo. It collects demonstrations, fine-tunes FLUX 3 Action with LoRA, serves and evaluates
+- **State of the pilot** {{loop.demos}} demonstrations, {{loop.steps}} training steps. The loss on unseen data falls from {{loop.eval_first}} to {{loop.eval_last}}. No grasp succeeds yet ({{loop.success}})
+- **Next** A simulated loader with its own controls. The full training run. Then my service drives it, with its real delay in the loop
+
+<!--
+This is the next stage, and it is a plan. Only the second and third card are done work.
+Today the system answers recorded video. In a simulation, each action changes the next picture.
+The intuition: on recorded video, a small error has no effect on the next picture. In a closed loop, the next picture is the result of the last action.
+Small errors add up, and the machine sees states that no recorded video holds. Only a closed loop shows if the policy recovers from them.
+A simulation also turns my measures into one task measure: the share of load cycles that end with the load in the truck.
+And it puts the delay of the service into the loop: the simulation runs on while the model thinks.
+What I built so far is the same loop for a robot arm in MuJoCo: a scripted expert collects demonstrations, LoRA adapts FLUX 3 Action, a gateway serves it, and test episodes measure the success.
+Say the state plainly: it is a pilot with {{loop.demos}} demonstrations and {{loop.steps}} training steps on {{loop.gpus}} GPUs. Every stage runs. The loss on unseen data falls from {{loop.eval_first}} to {{loop.eval_last}}.
+No grasp succeeds yet: {{loop.success}} test episodes. The full training run is the next step, not a result.
+The loop has a second idea: failed test runs decide which demonstrations to collect next. That is the dashed arrow.
+The maker of FLUX 3 Action reports the same path for a new robot: a small set of demonstrations and the same fine-tuning recipe.
+If asked "which simulator for the loader": the arm loop runs in MuJoCo. A loader needs a model of the machine and of loose material. That choice is open.
+-->
+
+---
+
+<!-- _class: me -->
+<!-- header: '' -->
+
+# {{profile.title}}
+
+- Dr.-Ing. in Electrical Engineering (Computer Vision), TU Berlin, 2024. Marie Skłodowska-Curie Fellow.
+- Homiro Metrology: real-time defect detection on multi-camera inspection lines. Tools: Triton (model serving), TensorRT (faster models), Kubernetes (cluster).
+- {{profile.employer}}: distributed training on many GPUs, on NVIDIA H200 NVL clusters. Tools: Slurm and Kubernetes (cluster job systems).
+
+<!--
+Close with the link between the project and my earlier work: vision, real-time serving in production, GPU clusters.
+The project shows the same three things in small: a model that I adapted with LoRA, a measured optimization, and a service under load.
+Then ask for questions.
+-->

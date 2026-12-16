@@ -66,3 +66,5 @@ interactive_math/deploy/
 
 # verl writes its file logger output into the current folder when VERL_FILE_LOGGER_PATH is unset.
 /verl_gsm8k/
+# interactive_math/check.py --wasm writes the notebook pages here.
+interactive_math/pages/

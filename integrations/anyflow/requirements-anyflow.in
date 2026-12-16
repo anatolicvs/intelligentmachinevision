@@ -1,0 +1,25 @@
+# Direct requirements of the AnyFlow 2.0 inference path (third_party/AnyFlow/AnyFlow2.0).
+# Versions: the requirements.txt of the Hugging Face Space Enderfga/AnyFlow2 at revision 598847f.
+# install_env.sh takes torch and torchvision from the PyTorch CUDA 13.0 index (uv option --torch-backend cu130).
+# The lock file requirements-anyflow.lock.txt holds every pin: bash integrations/anyflow/install_env.sh lock
+torch==2.11.0
+torchvision==0.26.0
+accelerate>=1.10.0
+av>=13.1
+diffusers==0.42.1
+einops==0.8.1
+filelock
+ftfy
+imageio
+imageio-ffmpeg
+numpy<2.0.0
+omegaconf==2.3.0
+opencv-python-headless
+peft==0.20.0
+safetensors>=0.8.0
+sentencepiece
+transformers==5.14.1
+# Ours: downloads with a pinned revision (hf CLI), the CLIP quality proxy, the tests.
+huggingface_hub
+open_clip_torch
+pytest

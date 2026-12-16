@@ -16,6 +16,7 @@ Port changes, all ours:
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -23,7 +24,9 @@ import numpy as np
 
 from ._repo import REPO_ROOT
 
-COURSE_DATA_DIR = REPO_ROOT / "third_party/_web/freiburg_ss23/extracted/fastSLAM_framework/data"
+# IMV_SOURCES: local copies of course material that this repository may not hold (default ~/imv_sources).
+SOURCES = Path(os.environ.get("IMV_SOURCES", "~/imv_sources")).expanduser()
+COURSE_DATA_DIR = SOURCES / "freiburg_ss23/extracted/fastSLAM_framework/data"
 
 
 @dataclass

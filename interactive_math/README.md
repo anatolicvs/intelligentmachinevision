@@ -47,7 +47,7 @@ The same color has the same role in every notebook and in every plot.
 | Term | Meaning in this document |
 |---|---|
 | notebook | One marimo file, for example `robotics/06_kalman_1d.py`. Python runs on your computer or on a server. |
-| page | The single-file HTML export of one notebook, for example `_site/robotics/06_kalman_1d.html`. Python runs in the browser (Pyodide). |
+| page | The single-file HTML export of one notebook, for example `pages/robotics/06_kalman_1d.html` after `check.py --wasm`. Python runs in the browser (Pyodide). |
 | draggable number | A colored number in a formula. Drag it with the mouse, or click it and type a value. |
 | lesson | A folder or file of this repository with the code of the same idea. Each notebook links to its lessons. A page shows such a link as plain text. |
 | card | One question and its answer. The function `recall_cards()` of a notebook gives 5 or 6 cards. |
@@ -61,7 +61,7 @@ The same color has the same role in every notebook and in every plot.
 flowchart TD
     C[curriculum.json: paths, titles, lesson links, status] --> N[Notebooks: 7 areas]
     N -->|check.py| K[8 checks: PASS or FAIL]
-    N -->|check.py --wasm| S[_site: one HTML page for each notebook]
+    N -->|check.py --wasm| S[pages: one HTML page for each notebook]
     N -->|recall/build_deck.py| DK[recall/deck.json and recall/deck.tsv]
     DK --> RA[recall/recall.py: the recall app]
     DK --> AN[Anki import]
@@ -79,7 +79,7 @@ flowchart TD
 | [`linear_algebra/`](linear_algebra/) | 8 notebooks: linear systems, LU, rank and null space, Gram-Schmidt and QR, minimum-norm MPC, regression, root finding, Hessian and optimization. |
 | [`math_for_robotics/`](math_for_robotics/) | 9 notebooks: projection theorem, recursive and weighted least squares, QR least squares, Schur complement, minimum-variance estimator, SVD, Newton-Raphson, contraction mapping. |
 | [`ballbot/`](ballbot/) | 8 notebooks on one ball-balancing robot: motor and gearbox, motor heat, planar dynamics, omniwheels, IMU tilt, filtering, balance control, steering. |
-| [`_site/`](_site/) | One single-file HTML page for each notebook. `check.py --wasm` writes them. |
+| `pages/` | One single-file HTML page for each notebook. `check.py --wasm` writes them; they are not in git. |
 | [`recall/`](recall/) | The deck builder `build_deck.py`, the deck and the recall app `recall.py`. |
 | [`curriculum.json`](curriculum.json) | The notebook list: path, title, formulas, lesson links, status. Other documents link to these paths. |
 | [`check.py`](check.py) | The 8 checks of a notebook. |
@@ -230,7 +230,7 @@ On 2026-12-08, the web site https://intelligentmachinevision.xyz served all 46. 
 1. Open the page:
 
    ```bash
-   xdg-open interactive_math/_site/robotics/06_kalman_1d.html
+   xdg-open interactive_math/pages/robotics/06_kalman_1d.html
    ```
 
    On macOS, use `open` in place of `xdg-open`.
@@ -391,7 +391,7 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 "$IM/venv/bin/python" interactive_math/check.py --drag --wasm interactive_math/
 ```
 
-`check.py` takes each file with a line `app = marimo.App(` as a notebook. It skips `_site/`, `recall/` and its own file.
+`check.py` takes each file with a line `app = marimo.App(` as a notebook. It skips `pages/`, `recall/` and its own file.
 
 | Check | Option | The check passes when |
 |---|---|---|
@@ -402,7 +402,7 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 | `labels` | none | The text has no meta label from the forbidden list of `check.py`. |
 | `prose` | none | The STE linter finds no sentence over 20 words in the text of the notebook. |
 | `drag` | `--drag` | In headless Chrome, each draggable number changes an output outside its formula. No formula overflows its box. The browser console shows no error. The log of the marimo server has no `Traceback` and no `RuntimeWarning`. |
-| `wasm` | `--wasm` | The page loads in headless Chrome, and a drag changes an output. `check.py` writes the page to `_site/AREA/NAME.html`. The page runs a copy of the notebook with the links of a page. |
+| `wasm` | `--wasm` | The page loads in headless Chrome, and a drag changes an output. `check.py` writes the page to `pages/AREA/NAME.html`. The page runs a copy of the notebook with the links of a page. |
 
 | Output | Value |
 |---|---|
@@ -449,7 +449,7 @@ The other rows name their command.
 | Text of the notebooks | check `prose` | 0 sentences over 20 words, 0 passive, 0 filler in each of the 41 notebooks. |
 | Draggable numbers | check `drag` | 369 of 369 numbers change an output outside their formula. No formula overflows its box. 0 console errors. |
 | Pages | check `wasm` | 41 pages of 79 to 258 KiB, 7.6 MiB in total. Each page loaded in 23 to 40 s, and a drag changed an output. |
-| Pages are current | A new `marimo export html-wasm` of each notebook, compared byte for byte with `_site/` | 41 of 41 are identical. |
+| Pages are current | A new `marimo export html-wasm` of each notebook, compared byte for byte with `pages/` | 41 of 41 are identical. |
 | Server log, whole screenshots | `check.py --drag interactive_math/`, a second run with the server-log rule | 41 of 41 notebooks pass 7 checks. The server logs show 0 tracebacks and 0 RuntimeWarnings. The 41 screenshots are 4,500 to 6,660 px tall. |
 | Recall deck | `recall/build_deck.py` | 245 cards from 41 notebooks: 5 or 6 for each notebook. |
 | Recall app | `pytest interactive_math/recall/recall.py`, then the app in headless Chrome | 4 tests pass. The app shows "245 cards are due today, of 245 cards in the deck". |
@@ -476,7 +476,7 @@ Later on 2026-12-08, 4 new notebooks made 45. We ran the checks again on all 45 
 | Text of the notebooks | check `prose` | 0 sentences over 20 words in each of the 45 notebooks. The linter also flags 5 passive forms and 4 filler words in 7 older notebooks. The check fails only on long sentences. |
 | Draggable numbers | check `drag` | 399 of 399 numbers change an output outside their formula. No formula overflows its box. 0 console errors. The server logs show 0 tracebacks and 0 RuntimeWarnings. The 45 screenshots are 4,500 to 6,945 px tall. |
 | Pages | check `wasm` | 45 pages of 79 to 258 KiB, 8.3 MiB in total. Each page loaded in 21 to 26 s. 399 of 399 numbers change an output on the pages. |
-| Pages are current | A new `marimo export html-wasm` of each notebook, compared byte for byte with `_site/` | 45 of 45 are identical. |
+| Pages are current | A new `marimo export html-wasm` of each notebook, compared byte for byte with `pages/` | 45 of 45 are identical. |
 | Link rules | `pytest interactive_math/tests` | 58 tests pass. Each of the 45 copies holds no repository link and is valid Python. |
 | Recall deck | `recall/build_deck.py` | 268 cards from 45 notebooks: 5 or 6 for each notebook. |
 | Recall app | `pytest interactive_math/recall/recall.py` | 4 tests pass. |
@@ -519,6 +519,5 @@ On 2026-12-09, 25 new notebooks made 71: 8 on linear algebra, 9 on mathematics f
 ## License and author
 
 The [Apache License 2.0](../LICENSE) covers the notebooks, the tools and the deck.
-The pages in `_site/` are exports made with marimo (Apache-2.0).
 [NOTICE](../NOTICE) lists the third-party material of this repository.
 Author: Aytac Oezkan ([github.com/anatolicvs](https://github.com/anatolicvs)).

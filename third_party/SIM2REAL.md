@@ -663,7 +663,7 @@ It needs no reward and no simulator. It needs demonstrations.
 | Run on the arm | `physicalai run`, 30 Hz, with a Rerun callback | Workstation | installed package `physicalai/runtime/core.py:131-160` |
 
 Teleoperation with `--sim` moves a simulated follower. It still needs a real leader arm.
-The ACT training path ran here on the public PushT data: Slurm job 25766181, 70,000 steps.
+The ACT training path ran here on the public PushT data with LeRobot 0.7: Slurm job 26227497, 70,000 steps for each of 16 seeds ([`imitation_learning/act_pusht/`](../imitation_learning/act_pusht/README.md)).
 
 ---
 

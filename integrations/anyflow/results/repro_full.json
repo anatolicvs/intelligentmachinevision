@@ -1,0 +1,338 @@
+{
+  "run": "full",
+  "job": "26236124",
+  "slurm_cpus_on_node": "128",
+  "prompts": [
+    {
+      "prompt_index": 3,
+      "prompt_name": "03_a_golden_retriever_playing_in_a_grassy_b",
+      "seed": 1,
+      "gpu": "NVIDIA H200 NVL",
+      "memory_after_load_mib": 65776.52294921875,
+      "student": {
+        "runs_measured": 2,
+        "warmup_generation_seconds": 19.206143424846232,
+        "nfe": 4,
+        "text_encoding_seconds": 0.029604724142700434,
+        "sampling_seconds": 15.233522834721953,
+        "seconds_per_nfe": 3.808380708680488,
+        "vae_decode_seconds": 1.9607175693381578,
+        "generation_seconds": 17.22384512820281,
+        "peak_allocated_mib": 76116.01025390625,
+        "peak_reserved_mib": 78026.0,
+        "same_frames_in_measured_runs": true,
+        "clip_score": 38.30413818359375,
+        "call": {
+          "height": 480,
+          "width": 832,
+          "num_frames": 81,
+          "num_inference_steps": 4,
+          "guidance_scale": 1.0
+        }
+      },
+      "teacher": {
+        "nfe": 100,
+        "text_encoding_seconds": 0.05664600431919098,
+        "sampling_seconds": 354.0761965131387,
+        "seconds_per_nfe": 3.540761965131387,
+        "vae_decode_seconds": 1.9607956046238542,
+        "generation_seconds": 356.09363812208176,
+        "peak_allocated_mib": 70348.193359375,
+        "clip_score": 38.57879638671875,
+        "call": {
+          "height": 480,
+          "width": 832,
+          "num_frames": 81,
+          "num_inference_steps": 50,
+          "guidance_scale": 5.0
+        }
+      },
+      "speedup_generation": 20.674456572940496,
+      "speedup_sampling": 23.24322485053087
+    },
+    {
+      "prompt_index": 8,
+      "prompt_name": "08_A_jeep_navigating_through_a_virtual_envi",
+      "seed": 1,
+      "gpu": "NVIDIA H200 NVL",
+      "memory_after_load_mib": 65776.52294921875,
+      "student": {
+        "runs_measured": 2,
+        "warmup_generation_seconds": 20.233518972992897,
+        "nfe": 4,
+        "text_encoding_seconds": 0.02955939108505845,
+        "sampling_seconds": 15.302389222662896,
+        "seconds_per_nfe": 3.825597305665724,
+        "vae_decode_seconds": 1.9613745689857751,
+        "generation_seconds": 17.29332318273373,
+        "peak_allocated_mib": 76116.01025390625,
+        "peak_reserved_mib": 78026.0,
+        "same_frames_in_measured_runs": true,
+        "clip_score": 38.5101318359375,
+        "call": {
+          "height": 480,
+          "width": 832,
+          "num_frames": 81,
+          "num_inference_steps": 4,
+          "guidance_scale": 1.0
+        }
+      },
+      "teacher": {
+        "nfe": 100,
+        "text_encoding_seconds": 0.05630189040675759,
+        "sampling_seconds": 354.7988579403609,
+        "seconds_per_nfe": 3.5479885794036092,
+        "vae_decode_seconds": 1.9609845848754048,
+        "generation_seconds": 356.81614441564307,
+        "peak_allocated_mib": 70348.193359375,
+        "clip_score": 38.64898681640625,
+        "call": {
+          "height": 480,
+          "width": 832,
+          "num_frames": 81,
+          "num_inference_steps": 50,
+          "guidance_scale": 5.0
+        }
+      },
+      "speedup_generation": 20.63317389291036,
+      "speedup_sampling": 23.185847175740534
+    },
+    {
+      "prompt_index": 13,
+      "prompt_name": "13_A_dynamic_and_action-packed_sequence_set",
+      "seed": 1,
+      "gpu": "NVIDIA H200 NVL",
+      "memory_after_load_mib": 65776.52294921875,
+      "student": {
+        "runs_measured": 2,
+        "warmup_generation_seconds": 19.031793488189578,
+        "nfe": 4,
+        "text_encoding_seconds": 0.029678574996069074,
+        "sampling_seconds": 15.370668662246317,
+        "seconds_per_nfe": 3.842667165561579,
+        "vae_decode_seconds": 1.9631683987099677,
+        "generation_seconds": 17.363515635952353,
+        "peak_allocated_mib": 76116.01025390625,
+        "peak_reserved_mib": 78026.0,
+        "same_frames_in_measured_runs": true,
+        "clip_score": 33.56781005859375,
+        "call": {
+          "height": 480,
+          "width": 832,
+          "num_frames": 81,
+          "num_inference_steps": 4,
+          "guidance_scale": 1.0
+        }
+      },
+      "teacher": {
+        "nfe": 100,
+        "text_encoding_seconds": 0.057021561078727245,
+        "sampling_seconds": 356.83950188197196,
+        "seconds_per_nfe": 3.5683950188197198,
+        "vae_decode_seconds": 1.9635824621655047,
+        "generation_seconds": 358.8601059052162,
+        "peak_allocated_mib": 70348.193359375,
+        "clip_score": 35.16693115234375,
+        "call": {
+          "height": 480,
+          "width": 832,
+          "num_frames": 81,
+          "num_inference_steps": 50,
+          "guidance_scale": 5.0
+        }
+      },
+      "speedup_generation": 20.667479641171955,
+      "speedup_sampling": 23.215613433815463
+    },
+    {
+      "prompt_index": 30,
+      "prompt_name": "30_A_koala_bear_playing_a_grand_piano_in_a_",
+      "seed": 1,
+      "gpu": "NVIDIA H200 NVL",
+      "memory_after_load_mib": 65776.52294921875,
+      "student": {
+        "runs_measured": 2,
+        "warmup_generation_seconds": 19.27576335379854,
+        "nfe": 4,
+        "text_encoding_seconds": 0.02962684421800077,
+        "sampling_seconds": 15.269715750589967,
+        "seconds_per_nfe": 3.8174289376474917,
+        "vae_decode_seconds": 1.96440463908948,
+        "generation_seconds": 17.263747233897448,
+        "peak_allocated_mib": 76116.01025390625,
+        "peak_reserved_mib": 78026.0,
+        "same_frames_in_measured_runs": true,
+        "clip_score": 40.118408203125,
+        "call": {
+          "height": 480,
+          "width": 832,
+          "num_frames": 81,
+          "num_inference_steps": 4,
+          "guidance_scale": 1.0
+        }
+      },
+      "teacher": {
+        "nfe": 100,
+        "text_encoding_seconds": 0.05645814584568143,
+        "sampling_seconds": 354.7335791126825,
+        "seconds_per_nfe": 3.547335791126825,
+        "vae_decode_seconds": 1.9644938367418945,
+        "generation_seconds": 356.75453109527007,
+        "peak_allocated_mib": 70348.193359375,
+        "clip_score": 43.08624267578125,
+        "call": {
+          "height": 480,
+          "width": 832,
+          "num_frames": 81,
+          "num_inference_steps": 50,
+          "guidance_scale": 5.0
+        }
+      },
+      "speedup_generation": 20.66495334192457,
+      "speedup_sampling": 23.231184188806978
+    }
+  ],
+  "nvidia_smi": {
+    "0": {
+      "samples": 137,
+      "util_mean_pct": 58.394160583941606,
+      "util_mean_loaded_pct": 94.11764705882354,
+      "util_max_pct": 100.0,
+      "mem_used_max_mib": 78821.0,
+      "mem_used_mean_mib": 49378.700729927004,
+      "mem_total_mib": 143771.0,
+      "mem_used_max_pct": 54.823990930020656
+    },
+    "1": {
+      "samples": 137,
+      "util_mean_pct": 59.13868613138686,
+      "util_mean_loaded_pct": 95.27058823529411,
+      "util_max_pct": 100.0,
+      "mem_used_max_mib": 78821.0,
+      "mem_used_mean_mib": 49378.700729927004,
+      "mem_total_mib": 143771.0,
+      "mem_used_max_pct": 54.823990930020656
+    },
+    "2": {
+      "samples": 137,
+      "util_mean_pct": 59.153284671532845,
+      "util_mean_loaded_pct": 95.34117647058824,
+      "util_max_pct": 100.0,
+      "mem_used_max_mib": 78821.0,
+      "mem_used_mean_mib": 49378.700729927004,
+      "mem_total_mib": 143771.0,
+      "mem_used_max_pct": 54.823990930020656
+    },
+    "3": {
+      "samples": 137,
+      "util_mean_pct": 59.12408759124087,
+      "util_mean_loaded_pct": 95.29411764705883,
+      "util_max_pct": 100.0,
+      "mem_used_max_mib": 78821.0,
+      "mem_used_mean_mib": 49378.46715328467,
+      "mem_total_mib": 143771.0,
+      "mem_used_max_pct": 54.823990930020656
+    }
+  },
+  "host": {
+    "samples": 137,
+    "load1_mean": 10.59759124087591,
+    "load1_max": 31.94,
+    "nproc": 8,
+    "ram_used_max_gib": 209.6,
+    "ram_total_gib": 1510.4
+  },
+  "site_clips": {
+    "clips": 20,
+    "scenes": [
+      "mini_excavator",
+      "wheel_loader"
+    ],
+    "conditions": [
+      "dust",
+      "low_sun",
+      "night_work_lights",
+      "overcast",
+      "rain"
+    ],
+    "generation_seconds_mean": 17.300092349364423,
+    "wall_seconds_mean": 18.014593987585975,
+    "peak_allocated_mib_max": 48806.2109375,
+    "generator": {
+      "method": "AnyFlow 2.0 flow-map student, 4 steps",
+      "code": {
+        "repo": "https://github.com/NVlabs/AnyFlow",
+        "commit": "4574824f514fbd34db6e67e4e80ba52dd31e254c"
+      },
+      "base_model": {
+        "repo": "Wan-AI/Wan2.1-T2V-14B-Diffusers",
+        "revision": "38ec498cb3208fb688890f8cc7e94ede2cbd7f68"
+      },
+      "lora": {
+        "repo": "dc-ai/AnyFlow2-LoRA-Collections",
+        "revision": "273d88cba29b9a7d66d101cbce17f615070ffe76",
+        "file": "Wan2.1-T2V-14B/AnyFlow2-Wan2.1-T2V-14B-4step.pt",
+        "sha256": "473b4b7fa6558021b5f10d52b070e5e8d50edadcda2b1bd932c1608f2e72c9d8",
+        "merged": true
+      },
+      "scheduler": {
+        "class": "FlowMapDiscreteScheduler",
+        "shift": 10.0,
+        "final_step_size_scale": 0.3
+      },
+      "dtype": "bfloat16",
+      "torch": "2.11.0+cu130",
+      "diffusers": "0.42.1"
+    },
+    "nvidia_smi": {
+      "0": {
+        "samples": 28,
+        "util_mean_pct": 62.67857142857143,
+        "util_mean_loaded_pct": 94.44444444444444,
+        "util_max_pct": 100.0,
+        "mem_used_max_mib": 51427.0,
+        "mem_used_mean_mib": 33992.642857142855,
+        "mem_total_mib": 143771.0,
+        "mem_used_max_pct": 35.770078805878796
+      },
+      "1": {
+        "samples": 28,
+        "util_mean_pct": 62.357142857142854,
+        "util_mean_loaded_pct": 94.44444444444444,
+        "util_max_pct": 100.0,
+        "mem_used_max_mib": 51427.0,
+        "mem_used_mean_mib": 33820.642857142855,
+        "mem_total_mib": 143771.0,
+        "mem_used_max_pct": 35.770078805878796
+      },
+      "2": {
+        "samples": 28,
+        "util_mean_pct": 61.607142857142854,
+        "util_mean_loaded_pct": 94.38888888888889,
+        "util_max_pct": 100.0,
+        "mem_used_max_mib": 51427.0,
+        "mem_used_mean_mib": 33772.71428571428,
+        "mem_total_mib": 143771.0,
+        "mem_used_max_pct": 35.770078805878796
+      },
+      "3": {
+        "samples": 28,
+        "util_mean_pct": 68.60714285714286,
+        "util_mean_loaded_pct": 99.94444444444444,
+        "util_max_pct": 100.0,
+        "mem_used_max_mib": 51427.0,
+        "mem_used_mean_mib": 33803.5,
+        "mem_total_mib": 143771.0,
+        "mem_used_max_pct": 35.770078805878796
+      }
+    },
+    "host": {
+      "samples": 28,
+      "load1_mean": 9.802857142857144,
+      "load1_max": 14.86,
+      "nproc": 8,
+      "ram_used_max_gib": 173.3,
+      "ram_total_gib": 1510.4
+    }
+  }
+}

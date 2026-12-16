@@ -75,7 +75,7 @@ def main() -> None:
     ax1.set_title(f"(a) X2 drone, PPO flight {args.flight}, {path_m:.1f} m in {len(gt) / fps:.1f} s", loc="left",
                   fontsize=10, color=INK)
 
-    # (b) Room: median ATE of 5 seeds for each condition and mode, log scale; whiskers: min and max.
+    # (b) Room: median ATE over the seeds for each condition and mode, log scale; whiskers: min and max.
     runs = json.loads((args.results / "cuvslam_room.json").read_text())["runs"]
     modes = ("stereo", "inertial", "slam")
     width = 0.26

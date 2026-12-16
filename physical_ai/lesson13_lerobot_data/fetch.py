@@ -67,9 +67,9 @@ TREE_SHA256 = {
 
 
 def private_root() -> pathlib.Path:
-    """The data folder for datasets without a license tag: $PAI_PRIVATE_DATA, else a local folder."""
+    """The folder for datasets without a license tag: $PAI_PRIVATE_DATA, else $IMV_SOURCES/physical_ai_data."""
     env = os.environ.get("PAI_PRIVATE_DATA")
-    return pathlib.Path(env).expanduser() if env else course.REPO / "third_party" / "_web" / "physical_ai_data"
+    return pathlib.Path(env).expanduser() if env else course.SOURCES / "physical_ai_data"
 
 
 def target_dir(name: str) -> pathlib.Path:

@@ -136,7 +136,7 @@ def make_course(root: pathlib.Path) -> pathlib.Path:
 
 
 def add_mirror(root: pathlib.Path) -> None:
-    site = root / "third_party" / "_web" / "physical_ai" / "fakepath"
+    site = root / "sources" / "physical_ai" / "fakepath"
     (site / "md" / "intro").mkdir(parents=True)
     (site / "md" / "intro" / "page.md").write_text(PAGE)
     (site / "manifest.json").write_text(json.dumps({"site": "physical_ai/fakepath", "pages": [
@@ -149,7 +149,8 @@ def check(root: pathlib.Path, *args: str, env: dict | None = None) -> tuple[int,
     if out.exists():
         out.unlink()
     extra = ["--json", str(out)] if args and args[0] == "run" else []
-    full_env = dict(os.environ, CUDA_VISIBLE_DEVICES="", IMV_DATA=str(root / "data"), PAI_STRICT="0",
+    full_env = dict(os.environ, CUDA_VISIBLE_DEVICES="", IMV_DATA=str(root / "data"), IMV_SOURCES=str(root / "sources"),
+                    PAI_STRICT="0",
                     PYTHONDONTWRITEBYTECODE="1")
     full_env.pop("PAI_ORACLE_FAKE", None)
     full_env.update(env or {})

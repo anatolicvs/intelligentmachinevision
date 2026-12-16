@@ -50,7 +50,7 @@ def missing_resources(item) -> list[str]:
     missing = []
     for mark in item.iter_markers("private"):
         if not course.have_private():
-            missing.append(f"private copy {course.MIRROR.relative_to(course.REPO)}")
+            missing.append("local copy $IMV_SOURCES/physical_ai")
         for page in mark.args:
             folder, _, name = str(page).partition("/")
             if course.have_private() and not course.page_path(folder, name).is_file():

@@ -11,6 +11,8 @@ This tool turns those records into one catalog and makes each video readable:
     transcribe  speech-to-text with timestamps (faster-whisper, CPU)
     all         the four steps in this order
 
+Outputs go to `$IMV_SOURCES/video/` (default `~/imv_sources`), outside the repository.
+
 Usage (from the repository root):
 
     pixi run -e media python tools/video_extract.py all
@@ -26,6 +28,7 @@ import argparse
 import concurrent.futures as cf
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -35,8 +38,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB = ROOT / "third_party" / "_web"
-OUT = WEB / "_video"
+WEB = Path(os.environ.get("IMV_SOURCES", "~/imv_sources")).expanduser()  # local copies, not in git
+OUT = WEB / "video"
 CATALOG = OUT / "catalog.json"
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) docs-mirror/1.0"
 KALTURA_API = "https://cdnapisec.kaltura.com/api_v3/service"

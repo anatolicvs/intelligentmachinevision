@@ -20,6 +20,7 @@
 #   ONLY      comma list of experiments: course,main,noise,particles,degeneracy,unknown_da,scaling. Default all.
 #   WORKERS   parallel processes. Default SLURM_CPUS_PER_TASK (32).
 # Outputs: fundamentals/landmark_slam/figures/{landmark_slam_results.json, 0*.png}
+# The course data is a local copy ($IMV_SOURCES/freiburg_ss23/, not in git). Without it the course parts skip.
 
 set -euo pipefail
 REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel)

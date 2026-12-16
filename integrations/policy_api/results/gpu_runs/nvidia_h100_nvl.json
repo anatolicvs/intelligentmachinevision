@@ -1,0 +1,34 @@
+{
+ "gpu": "NVIDIA H100 NVL",
+ "gpu_memory_gib": 93.1,
+ "gpus": 1,
+ "driver": "595.91.07",
+ "cpu_cores": 96,
+ "cpu": "Intel(R) Xeon(R) Gold 6442Y",
+ "slurm_job": "26253821",
+ "torch": "2.14.0+cu130",
+ "transformers": "5.25.1",
+ "date": "2026-12-13 16:44",
+ "latency_ms": {
+  "image processor (CPU)": 5.7,
+  "image encoder": 14.0,
+  "1 object, greedy": 82.8,
+  "1 object, 3 beams": 101.0,
+  "4 objects, greedy": 132.5,
+  "4 objects, 3 beams": 160.7,
+  "4 objects, 3 beams, merged LoRA": 169.4
+ },
+ "training": {
+  "examples": 827,
+  "epochs": 5,
+  "batch": 16,
+  "seconds": 133.9,
+  "examples_per_s": 30.9,
+  "peak_memory_gib": 10.1
+ },
+ "mean_iou_reference": {
+  "zero-shot": 0.646,
+  "LoRA": 0.7138,
+  "LoRA, greedy": 0.709
+ }
+}

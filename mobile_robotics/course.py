@@ -20,7 +20,9 @@ from types import ModuleType
 
 ROOT = pathlib.Path(__file__).resolve().parent              # mobile_robotics/
 REPO = ROOT.parent
-COURSE = REPO / "third_party" / "_web" / "freiburg_ss23"    # private copy, git-ignored
+# IMV_SOURCES: local copies of course material that this repository may not hold (default ~/imv_sources).
+SOURCES = pathlib.Path(os.environ.get("IMV_SOURCES", "~/imv_sources")).expanduser()
+COURSE = SOURCES / "freiburg_ss23"                          # files of the SS23 course
 FILES = COURSE / "files"
 TARGETS = ("solution", "exercise")
 FRAMEWORKS = ("pf_framework", "kf_framework", "fastSLAM_framework", "icp_framework", "planning_framework")

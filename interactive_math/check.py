@@ -54,7 +54,7 @@ MARIMO = str(VENV_BIN / "marimo")
 CHROME = pathlib.Path.home() / ".local/share/iris/chrome"
 LINT = pathlib.Path.home() / ".agents/skills/writing-ste100/scripts/ste_lint.py"
 SCREENS = IM / "screens"
-SITE = HERE / "_site"
+SITE = HERE / "pages"                      # check.py --wasm writes here; not in git
 MIN_TESTS = 3
 FORBIDDEN = re.compile(r"(?i)plain words|plain language|plain-language|in one sentence|everyday words|"
                        r"in simple terms|simply put|in a nutshell|put simply")
@@ -72,7 +72,7 @@ def notebooks(paths: list[str]) -> list[pathlib.Path]:
     for p in map(pathlib.Path, paths):
         files = sorted(p.rglob("*.py")) if p.is_dir() else [p]
         for f in files:
-            if f.name.startswith("_") or "_site" in f.parts or "__marimo__" in f.parts or "recall" in f.parts:
+            if f.name.startswith("_") or "pages" in f.parts or "__marimo__" in f.parts or "recall" in f.parts:
                 continue
             if f.is_file() and NOTEBOOK_LINE.search(f.read_text(encoding="utf-8")):
                 found.append(f.resolve())

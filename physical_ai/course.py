@@ -35,7 +35,9 @@ from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent              # physical_ai/
 REPO = ROOT.parent
-MIRROR = REPO / "third_party" / "_web" / "physical_ai"     # private copy, git-ignored
+# IMV_SOURCES: local copies of course material that this repository may not hold (default ~/imv_sources).
+SOURCES = pathlib.Path(os.environ.get("IMV_SOURCES", "~/imv_sources")).expanduser()
+MIRROR = SOURCES / "physical_ai"                            # markdown copies of the NVIDIA pages
 TARGETS = ("solution", "exercise")
 TARGET_VAR = "PAI_TARGET"
 STRICT_VAR = "PAI_STRICT"

@@ -684,7 +684,7 @@ The helper carries the box. A policy that leans on it learns no grip, and it fai
 | Oracle on a CPU | `$PY -m integrations.video_to_data.upstream_oracle --device cpu` | Largest difference 2.9e-7 on 399,360 values |
 | Upstream tests and training | `tools/submit.sh slurms/video_to_data_upstream.sh` | Slurm 26172242, one A100 with 40 GB, 48 min: 651 passed, 55 skipped; 20,000,768 steps |
 | Upstream evaluation | The same script with `PHASES=E` and `RUN` | Slurm 26172509, 3 min: MPPE 4.19 cm |
-| Residual PPO (Task 9) | `tools/submit.sh slurms/video_to_data_pipelines.sh` | Slurm 26213587, 96 CPU threads, 1 h 47 min: with the contact terms 23 of 24 seeds lift the box without the helper; with the object term alone 8 and 4 of 24 |
+| Residual PPO (Task 9) | `tools/submit.sh slurms/video_to_data_pipelines.sh` | Slurm 26213587, 96 CPU threads, 1 h 47 min. Contact terms: 23 of 24 seeds solve. Object term alone: 8 and 4 of 24 |
 
 ### Report against code
 

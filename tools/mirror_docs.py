@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mirror Sphinx documentation sites into a local folder for offline study.
+"""Mirror Sphinx documentation sites into $IMV_SOURCES (default ~/imv_sources) for offline study.
 
 Every site in SITES is a Sphinx build. The tool reads `searchindex.js` to get
 the complete page list. For each page it saves:
@@ -12,7 +12,7 @@ the complete page list. For each page it saves:
 One `manifest.json` for each site records every page and every media item.
 `PAGES.md` is the same list for a reader.
 
-The copies are copyrighted text of their authors.
+The copies are copyrighted text of their authors. They stay outside the repository.
 
 Usage (from the repository root):
 
@@ -48,7 +48,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "third_party" / "_web"
+OUT = Path(os.environ.get("IMV_SOURCES", "~/imv_sources")).expanduser()  # local copies, not in git
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) docs-mirror/1.0"
 
 PAI = "https://docs.nvidia.com/learning/physical-ai/"
@@ -105,6 +105,8 @@ PAPERS: dict[str, tuple[str, str]] = {
 }
 
 # name -> index page of a course that is a table of PDF slides and MP4 recordings (no Sphinx build).
+# PDFs go to $IMV_SOURCES/NAME/. The recordings are large: they go to LARGE_DATA/robotics_courses/NAME/
+# and $IMV_SOURCES/NAME/recordings is a symbolic link to that directory.
 FILE_COURSES: dict[str, str] = {
     "freiburg_ss16": "http://ais.informatik.uni-freiburg.de/teaching/ss16/robotics/index_en.php",
 }

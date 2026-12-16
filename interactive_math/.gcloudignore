@@ -16,7 +16,7 @@ __marimo__/
 .pytest_cache/
 .ruff_cache/
 .venv/
-_site/
+pages/
 recall/
 *.md
 check.py

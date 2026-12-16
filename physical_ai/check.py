@@ -294,7 +294,7 @@ def normalized(text: str) -> str:
 
 def cmd_cite(args) -> int:
     if not course.have_private():
-        print(f"SKIP: no private copy at {course.MIRROR.relative_to(REPO)}")
+        print("SKIP: no local copy $IMV_SOURCES/physical_ai")
         return 1 if args.strict else 0
     bad = 0
     for lesson in selected(args.lesson):
@@ -412,7 +412,7 @@ def copy_findings(path: pathlib.Path, shingles: dict[int, str], lines: dict[str,
 
 def cmd_copycheck(args) -> int:
     if not course.have_private():
-        print(f"SKIP: no private copy at {course.MIRROR.relative_to(REPO)}")
+        print("SKIP: no local copy $IMV_SOURCES/physical_ai")
         return 1 if args.strict else 0
     files: list[pathlib.Path] = [pathlib.Path(p).resolve() for p in args.paths]
     if not files:

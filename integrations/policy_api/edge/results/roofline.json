@@ -1,0 +1,1012 @@
+{
+ "model": "Florence-2-large DaViT vision encoder + projector",
+ "image_size": 768,
+ "flops_batch1": {
+  "batch": 1,
+  "parameters": 363913221,
+  "conv_flops": 70637322240,
+  "matmul_flops": 1419734155264,
+  "gemm_flops": 0,
+  "total_flops": 1490371477504,
+  "total_gflops": 1490.371,
+  "skipped_ops": 0,
+  "shape_source": "onnxruntime_concrete"
+ },
+ "arithmetic_intensity": {
+  "fp32": {
+   "1": {
+    "flops": 1490371477504,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1465094164,
+    "intensity_flop_per_byte": 1017.25
+   },
+   "2": {
+    "flops": 2980742955008,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1474535444,
+    "intensity_flop_per_byte": 2021.48
+   },
+   "4": {
+    "flops": 5961485910016,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1493418004,
+    "intensity_flop_per_byte": 3991.84
+   },
+   "8": {
+    "flops": 11922971820032,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1531183124,
+    "intensity_flop_per_byte": 7786.77
+   },
+   "16": {
+    "flops": 23845943640064,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1606713364,
+    "intensity_flop_per_byte": 14841.44
+   },
+   "32": {
+    "flops": 47691887280128,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1757773844,
+    "intensity_flop_per_byte": 27131.98
+   }
+  },
+  "tf32": {
+   "1": {
+    "flops": 1490371477504,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1465094164,
+    "intensity_flop_per_byte": 1017.25
+   },
+   "2": {
+    "flops": 2980742955008,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1474535444,
+    "intensity_flop_per_byte": 2021.48
+   },
+   "4": {
+    "flops": 5961485910016,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1493418004,
+    "intensity_flop_per_byte": 3991.84
+   },
+   "8": {
+    "flops": 11922971820032,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1531183124,
+    "intensity_flop_per_byte": 7786.77
+   },
+   "16": {
+    "flops": 23845943640064,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1606713364,
+    "intensity_flop_per_byte": 14841.44
+   },
+   "32": {
+    "flops": 47691887280128,
+    "weight_bytes": 1455652884,
+    "total_bytes": 1757773844,
+    "intensity_flop_per_byte": 27131.98
+   }
+  },
+  "fp16": {
+   "1": {
+    "flops": 1490371477504,
+    "weight_bytes": 727826442,
+    "total_bytes": 737267722,
+    "intensity_flop_per_byte": 2021.48
+   },
+   "2": {
+    "flops": 2980742955008,
+    "weight_bytes": 727826442,
+    "total_bytes": 746709002,
+    "intensity_flop_per_byte": 3991.84
+   },
+   "4": {
+    "flops": 5961485910016,
+    "weight_bytes": 727826442,
+    "total_bytes": 765591562,
+    "intensity_flop_per_byte": 7786.77
+   },
+   "8": {
+    "flops": 11922971820032,
+    "weight_bytes": 727826442,
+    "total_bytes": 803356682,
+    "intensity_flop_per_byte": 14841.44
+   },
+   "16": {
+    "flops": 23845943640064,
+    "weight_bytes": 727826442,
+    "total_bytes": 878886922,
+    "intensity_flop_per_byte": 27131.98
+   },
+   "32": {
+    "flops": 47691887280128,
+    "weight_bytes": 727826442,
+    "total_bytes": 1029947402,
+    "intensity_flop_per_byte": 46305.17
+   }
+  },
+  "int8": {
+   "1": {
+    "flops": 1490371477504,
+    "weight_bytes": 363913221,
+    "total_bytes": 373354501,
+    "intensity_flop_per_byte": 3991.84
+   },
+   "2": {
+    "flops": 2980742955008,
+    "weight_bytes": 363913221,
+    "total_bytes": 382795781,
+    "intensity_flop_per_byte": 7786.77
+   },
+   "4": {
+    "flops": 5961485910016,
+    "weight_bytes": 363913221,
+    "total_bytes": 401678341,
+    "intensity_flop_per_byte": 14841.44
+   },
+   "8": {
+    "flops": 11922971820032,
+    "weight_bytes": 363913221,
+    "total_bytes": 439443461,
+    "intensity_flop_per_byte": 27131.98
+   },
+   "16": {
+    "flops": 23845943640064,
+    "weight_bytes": 363913221,
+    "total_bytes": 514973701,
+    "intensity_flop_per_byte": 46305.17
+   },
+   "32": {
+    "flops": 47691887280128,
+    "weight_bytes": 363913221,
+    "total_bytes": 666034181,
+    "intensity_flop_per_byte": 71605.77
+   }
+  }
+ },
+ "hardware": {
+  "h200_nvl": {
+   "name": "NVIDIA H200 NVL",
+   "measured": true,
+   "memory_gb": 141.0,
+   "memory_bw_gb_s": 4800.0,
+   "peak_dense_tflops": {
+    "fp32": 60.0,
+    "tf32": 417.8,
+    "fp16": 835.5,
+    "int8": 1670.5
+   },
+   "source": "https://www.nvidia.com/en-us/data-center/h200/",
+   "ridge_flop_per_byte": {
+    "fp32": 12.5,
+    "tf32": 87.04,
+    "fp16": 174.06,
+    "int8": 348.02
+   },
+   "ceilings": {
+    "fp32": {
+     "1": {
+      "ceiling_tflops": 60.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 24.84,
+      "ideal_fps": 40.3
+     },
+     "2": {
+      "ceiling_tflops": 60.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 49.679,
+      "ideal_fps": 40.3
+     },
+     "4": {
+      "ceiling_tflops": 60.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 99.358,
+      "ideal_fps": 40.3
+     },
+     "8": {
+      "ceiling_tflops": 60.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 198.716,
+      "ideal_fps": 40.3
+     },
+     "16": {
+      "ceiling_tflops": 60.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 397.432,
+      "ideal_fps": 40.3
+     },
+     "32": {
+      "ceiling_tflops": 60.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 794.865,
+      "ideal_fps": 40.3
+     }
+    },
+    "tf32": {
+     "1": {
+      "ceiling_tflops": 417.8,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 3.567,
+      "ideal_fps": 280.3
+     },
+     "2": {
+      "ceiling_tflops": 417.8,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 7.134,
+      "ideal_fps": 280.3
+     },
+     "4": {
+      "ceiling_tflops": 417.8,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 14.269,
+      "ideal_fps": 280.3
+     },
+     "8": {
+      "ceiling_tflops": 417.8,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 28.538,
+      "ideal_fps": 280.3
+     },
+     "16": {
+      "ceiling_tflops": 417.8,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 57.075,
+      "ideal_fps": 280.3
+     },
+     "32": {
+      "ceiling_tflops": 417.8,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 114.15,
+      "ideal_fps": 280.3
+     }
+    },
+    "fp16": {
+     "1": {
+      "ceiling_tflops": 835.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 1.784,
+      "ideal_fps": 560.6
+     },
+     "2": {
+      "ceiling_tflops": 835.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 3.568,
+      "ideal_fps": 560.6
+     },
+     "4": {
+      "ceiling_tflops": 835.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 7.135,
+      "ideal_fps": 560.6
+     },
+     "8": {
+      "ceiling_tflops": 835.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 14.27,
+      "ideal_fps": 560.6
+     },
+     "16": {
+      "ceiling_tflops": 835.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 28.541,
+      "ideal_fps": 560.6
+     },
+     "32": {
+      "ceiling_tflops": 835.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 57.082,
+      "ideal_fps": 560.6
+     }
+    },
+    "int8": {
+     "1": {
+      "ceiling_tflops": 1670.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 0.892,
+      "ideal_fps": 1120.9
+     },
+     "2": {
+      "ceiling_tflops": 1670.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 1.784,
+      "ideal_fps": 1120.9
+     },
+     "4": {
+      "ceiling_tflops": 1670.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 3.569,
+      "ideal_fps": 1120.9
+     },
+     "8": {
+      "ceiling_tflops": 1670.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 7.137,
+      "ideal_fps": 1120.9
+     },
+     "16": {
+      "ceiling_tflops": 1670.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 14.275,
+      "ideal_fps": 1120.9
+     },
+     "32": {
+      "ceiling_tflops": 1670.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 28.549,
+      "ideal_fps": 1120.9
+     }
+    }
+   }
+  },
+  "jetson_agx_orin_64gb": {
+   "name": "NVIDIA Jetson AGX Orin 64GB (GPU only, datasheet)",
+   "measured": false,
+   "memory_gb": 64.0,
+   "memory_bw_gb_s": 204.8,
+   "peak_dense_tflops": {
+    "fp32": 5.3,
+    "fp16": 42.5,
+    "int8": 85.0
+   },
+   "dla_int8_dense_tops": 52.5,
+   "power_w": "15-60",
+   "source": "NVIDIA Jetson AGX Orin Series Technical Brief v1.2 (TB_10749-001_v1.2)",
+   "ridge_flop_per_byte": {
+    "fp32": 25.88,
+    "fp16": 207.52,
+    "int8": 415.04
+   },
+   "ceilings": {
+    "fp32": {
+     "1": {
+      "ceiling_tflops": 5.3,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 281.202,
+      "ideal_fps": 3.6
+     },
+     "2": {
+      "ceiling_tflops": 5.3,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 562.404,
+      "ideal_fps": 3.6
+     },
+     "4": {
+      "ceiling_tflops": 5.3,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 1124.809,
+      "ideal_fps": 3.6
+     },
+     "8": {
+      "ceiling_tflops": 5.3,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 2249.617,
+      "ideal_fps": 3.6
+     },
+     "16": {
+      "ceiling_tflops": 5.3,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 4499.235,
+      "ideal_fps": 3.6
+     },
+     "32": {
+      "ceiling_tflops": 5.3,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 8998.469,
+      "ideal_fps": 3.6
+     }
+    },
+    "fp16": {
+     "1": {
+      "ceiling_tflops": 42.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 35.068,
+      "ideal_fps": 28.5
+     },
+     "2": {
+      "ceiling_tflops": 42.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 70.135,
+      "ideal_fps": 28.5
+     },
+     "4": {
+      "ceiling_tflops": 42.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 140.27,
+      "ideal_fps": 28.5
+     },
+     "8": {
+      "ceiling_tflops": 42.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 280.541,
+      "ideal_fps": 28.5
+     },
+     "16": {
+      "ceiling_tflops": 42.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 561.081,
+      "ideal_fps": 28.5
+     },
+     "32": {
+      "ceiling_tflops": 42.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 1122.162,
+      "ideal_fps": 28.5
+     }
+    },
+    "int8": {
+     "1": {
+      "ceiling_tflops": 85.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 17.534,
+      "ideal_fps": 57.0
+     },
+     "2": {
+      "ceiling_tflops": 85.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 35.068,
+      "ideal_fps": 57.0
+     },
+     "4": {
+      "ceiling_tflops": 85.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 70.135,
+      "ideal_fps": 57.0
+     },
+     "8": {
+      "ceiling_tflops": 85.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 140.27,
+      "ideal_fps": 57.0
+     },
+     "16": {
+      "ceiling_tflops": 85.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 280.541,
+      "ideal_fps": 57.0
+     },
+     "32": {
+      "ceiling_tflops": 85.0,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 561.081,
+      "ideal_fps": 57.0
+     }
+    }
+   }
+  },
+  "jetson_orin_nano_8gb": {
+   "name": "NVIDIA Jetson Orin Nano 8GB Super (datasheet)",
+   "measured": false,
+   "memory_gb": 8.0,
+   "memory_bw_gb_s": 102.0,
+   "peak_dense_tflops": {
+    "fp32": 2.1,
+    "fp16": 16.75,
+    "int8": 33.5
+   },
+   "dla_int8_dense_tops": 0.0,
+   "power_w": "7-25",
+   "source": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson/back-to-school/",
+   "ridge_flop_per_byte": {
+    "fp32": 20.59,
+    "fp16": 164.22,
+    "int8": 328.43
+   },
+   "ceilings": {
+    "fp32": {
+     "1": {
+      "ceiling_tflops": 2.1,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 709.701,
+      "ideal_fps": 1.4
+     },
+     "2": {
+      "ceiling_tflops": 2.1,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 1419.401,
+      "ideal_fps": 1.4
+     },
+     "4": {
+      "ceiling_tflops": 2.1,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 2838.803,
+      "ideal_fps": 1.4
+     },
+     "8": {
+      "ceiling_tflops": 2.1,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 5677.606,
+      "ideal_fps": 1.4
+     },
+     "16": {
+      "ceiling_tflops": 2.1,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 11355.211,
+      "ideal_fps": 1.4
+     },
+     "32": {
+      "ceiling_tflops": 2.1,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 22710.423,
+      "ideal_fps": 1.4
+     }
+    },
+    "fp16": {
+     "1": {
+      "ceiling_tflops": 16.75,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 88.977,
+      "ideal_fps": 11.2
+     },
+     "2": {
+      "ceiling_tflops": 16.75,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 177.955,
+      "ideal_fps": 11.2
+     },
+     "4": {
+      "ceiling_tflops": 16.75,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 355.91,
+      "ideal_fps": 11.2
+     },
+     "8": {
+      "ceiling_tflops": 16.75,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 711.819,
+      "ideal_fps": 11.2
+     },
+     "16": {
+      "ceiling_tflops": 16.75,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 1423.638,
+      "ideal_fps": 11.2
+     },
+     "32": {
+      "ceiling_tflops": 16.75,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 2847.277,
+      "ideal_fps": 11.2
+     }
+    },
+    "int8": {
+     "1": {
+      "ceiling_tflops": 33.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 44.489,
+      "ideal_fps": 22.5
+     },
+     "2": {
+      "ceiling_tflops": 33.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 88.977,
+      "ideal_fps": 22.5
+     },
+     "4": {
+      "ceiling_tflops": 33.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 177.955,
+      "ideal_fps": 22.5
+     },
+     "8": {
+      "ceiling_tflops": 33.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 355.91,
+      "ideal_fps": 22.5
+     },
+     "16": {
+      "ceiling_tflops": 33.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 711.819,
+      "ideal_fps": 22.5
+     },
+     "32": {
+      "ceiling_tflops": 33.5,
+      "regime": "compute_bound",
+      "ideal_latency_ms": 1423.638,
+      "ideal_fps": 22.5
+     }
+    }
+   }
+  }
+ },
+ "h200_measured_vs_roofline": {
+  "torch_fp32": {
+   "1": {
+    "measured_fps": 17.1,
+    "achieved_tflops": 25.55,
+    "roofline_ceiling_tflops": 60.0,
+    "pct_of_roofline": 42.6,
+    "regime": "compute_bound"
+   },
+   "2": {
+    "measured_fps": 19.9,
+    "achieved_tflops": 29.72,
+    "roofline_ceiling_tflops": 60.0,
+    "pct_of_roofline": 49.5,
+    "regime": "compute_bound"
+   },
+   "4": {
+    "measured_fps": 21.7,
+    "achieved_tflops": 32.33,
+    "roofline_ceiling_tflops": 60.0,
+    "pct_of_roofline": 53.9,
+    "regime": "compute_bound"
+   },
+   "8": {
+    "measured_fps": 23.7,
+    "achieved_tflops": 35.26,
+    "roofline_ceiling_tflops": 60.0,
+    "pct_of_roofline": 58.8,
+    "regime": "compute_bound"
+   },
+   "16": {
+    "measured_fps": 25.0,
+    "achieved_tflops": 37.24,
+    "roofline_ceiling_tflops": 60.0,
+    "pct_of_roofline": 62.1,
+    "regime": "compute_bound"
+   },
+   "32": {
+    "measured_fps": 25.3,
+    "achieved_tflops": 37.76,
+    "roofline_ceiling_tflops": 60.0,
+    "pct_of_roofline": 62.9,
+    "regime": "compute_bound"
+   }
+  },
+  "torch_fp16": {
+   "1": {
+    "measured_fps": 79.0,
+    "achieved_tflops": 117.72,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 14.1,
+    "regime": "compute_bound"
+   },
+   "2": {
+    "measured_fps": 103.1,
+    "achieved_tflops": 153.69,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 18.4,
+    "regime": "compute_bound"
+   },
+   "4": {
+    "measured_fps": 120.1,
+    "achieved_tflops": 179.04,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 21.4,
+    "regime": "compute_bound"
+   },
+   "8": {
+    "measured_fps": 129.2,
+    "achieved_tflops": 192.6,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 23.1,
+    "regime": "compute_bound"
+   },
+   "16": {
+    "measured_fps": 135.6,
+    "achieved_tflops": 202.06,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 24.2,
+    "regime": "compute_bound"
+   },
+   "32": {
+    "measured_fps": 137.9,
+    "achieved_tflops": 205.5,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 24.6,
+    "regime": "compute_bound"
+   }
+  },
+  "trt_fp32": {
+   "1": {
+    "measured_fps": 72.5,
+    "achieved_tflops": 108.11,
+    "roofline_ceiling_tflops": 417.8,
+    "pct_of_roofline": 25.9,
+    "regime": "compute_bound"
+   },
+   "2": {
+    "measured_fps": 82.7,
+    "achieved_tflops": 123.2,
+    "roofline_ceiling_tflops": 417.8,
+    "pct_of_roofline": 29.5,
+    "regime": "compute_bound"
+   },
+   "4": {
+    "measured_fps": 89.1,
+    "achieved_tflops": 132.82,
+    "roofline_ceiling_tflops": 417.8,
+    "pct_of_roofline": 31.8,
+    "regime": "compute_bound"
+   },
+   "8": {
+    "measured_fps": 92.4,
+    "achieved_tflops": 137.77,
+    "roofline_ceiling_tflops": 417.8,
+    "pct_of_roofline": 33.0,
+    "regime": "compute_bound"
+   },
+   "16": {
+    "measured_fps": 99.8,
+    "achieved_tflops": 148.69,
+    "roofline_ceiling_tflops": 417.8,
+    "pct_of_roofline": 35.6,
+    "regime": "compute_bound"
+   },
+   "32": {
+    "measured_fps": 94.1,
+    "achieved_tflops": 140.27,
+    "roofline_ceiling_tflops": 417.8,
+    "pct_of_roofline": 33.6,
+    "regime": "compute_bound"
+   }
+  },
+  "trt_fp16": {
+   "1": {
+    "measured_fps": 105.9,
+    "achieved_tflops": 157.88,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 18.9,
+    "regime": "compute_bound"
+   },
+   "2": {
+    "measured_fps": 126.4,
+    "achieved_tflops": 188.42,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 22.6,
+    "regime": "compute_bound"
+   },
+   "4": {
+    "measured_fps": 144.7,
+    "achieved_tflops": 215.67,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 25.8,
+    "regime": "compute_bound"
+   },
+   "8": {
+    "measured_fps": 151.2,
+    "achieved_tflops": 225.39,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 27.0,
+    "regime": "compute_bound"
+   },
+   "16": {
+    "measured_fps": 163.4,
+    "achieved_tflops": 243.49,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 29.1,
+    "regime": "compute_bound"
+   },
+   "32": {
+    "measured_fps": 155.5,
+    "achieved_tflops": 231.83,
+    "roofline_ceiling_tflops": 835.5,
+    "pct_of_roofline": 27.7,
+    "regime": "compute_bound"
+   }
+  },
+  "trt_int8_entropy": {
+   "1": {
+    "measured_fps": 120.5,
+    "achieved_tflops": 179.65,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 10.8,
+    "regime": "compute_bound"
+   },
+   "2": {
+    "measured_fps": 145.7,
+    "achieved_tflops": 217.2,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 13.0,
+    "regime": "compute_bound"
+   },
+   "4": {
+    "measured_fps": 162.8,
+    "achieved_tflops": 242.67,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 14.5,
+    "regime": "compute_bound"
+   },
+   "8": {
+    "measured_fps": 173.3,
+    "achieved_tflops": 258.24,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 15.5,
+    "regime": "compute_bound"
+   },
+   "16": {
+    "measured_fps": 191.9,
+    "achieved_tflops": 286.05,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 17.1,
+    "regime": "compute_bound"
+   },
+   "32": {
+    "measured_fps": 181.7,
+    "achieved_tflops": 270.87,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 16.2,
+    "regime": "compute_bound"
+   }
+  },
+  "trt_int8_max": {
+   "1": {
+    "measured_fps": 120.9,
+    "achieved_tflops": 180.15,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 10.8,
+    "regime": "compute_bound"
+   },
+   "2": {
+    "measured_fps": 145.6,
+    "achieved_tflops": 217.04,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 13.0,
+    "regime": "compute_bound"
+   },
+   "4": {
+    "measured_fps": 162.4,
+    "achieved_tflops": 242.05,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 14.5,
+    "regime": "compute_bound"
+   },
+   "8": {
+    "measured_fps": 173.3,
+    "achieved_tflops": 258.32,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 15.5,
+    "regime": "compute_bound"
+   },
+   "16": {
+    "measured_fps": 191.9,
+    "achieved_tflops": 286.0,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 17.1,
+    "regime": "compute_bound"
+   },
+   "32": {
+    "measured_fps": 181.8,
+    "achieved_tflops": 270.88,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 16.2,
+    "regime": "compute_bound"
+   }
+  },
+  "trt_int8_max_fp32hp": {
+   "1": {
+    "measured_fps": 114.6,
+    "achieved_tflops": 170.8,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 10.2,
+    "regime": "compute_bound"
+   },
+   "2": {
+    "measured_fps": 136.3,
+    "achieved_tflops": 203.13,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 12.2,
+    "regime": "compute_bound"
+   },
+   "4": {
+    "measured_fps": 150.9,
+    "achieved_tflops": 224.94,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 13.5,
+    "regime": "compute_bound"
+   },
+   "8": {
+    "measured_fps": 160.7,
+    "achieved_tflops": 239.47,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 14.3,
+    "regime": "compute_bound"
+   },
+   "16": {
+    "measured_fps": 177.5,
+    "achieved_tflops": 264.57,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 15.8,
+    "regime": "compute_bound"
+   },
+   "32": {
+    "measured_fps": 168.4,
+    "achieved_tflops": 250.97,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 15.0,
+    "regime": "compute_bound"
+   }
+  },
+  "trt_int8_max_fp16_nomha": {
+   "1": {
+    "measured_fps": 122.8,
+    "achieved_tflops": 182.98,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 11.0,
+    "regime": "compute_bound"
+   },
+   "2": {
+    "measured_fps": 150.2,
+    "achieved_tflops": 223.91,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 13.4,
+    "regime": "compute_bound"
+   },
+   "4": {
+    "measured_fps": 169.6,
+    "achieved_tflops": 252.75,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 15.1,
+    "regime": "compute_bound"
+   },
+   "8": {
+    "measured_fps": 181.4,
+    "achieved_tflops": 270.38,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 16.2,
+    "regime": "compute_bound"
+   },
+   "16": {
+    "measured_fps": 198.2,
+    "achieved_tflops": 295.44,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 17.7,
+    "regime": "compute_bound"
+   },
+   "32": {
+    "measured_fps": 191.3,
+    "achieved_tflops": 285.11,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 17.1,
+    "regime": "compute_bound"
+   }
+  },
+  "trt_int8_max_fp32hp_nomha": {
+   "1": {
+    "measured_fps": 93.1,
+    "achieved_tflops": 138.79,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 8.3,
+    "regime": "compute_bound"
+   },
+   "2": {
+    "measured_fps": 109.9,
+    "achieved_tflops": 163.84,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 9.8,
+    "regime": "compute_bound"
+   },
+   "4": {
+    "measured_fps": 121.4,
+    "achieved_tflops": 180.92,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 10.8,
+    "regime": "compute_bound"
+   },
+   "8": {
+    "measured_fps": 129.4,
+    "achieved_tflops": 192.78,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 11.5,
+    "regime": "compute_bound"
+   },
+   "16": {
+    "measured_fps": 146.2,
+    "achieved_tflops": 217.84,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 13.0,
+    "regime": "compute_bound"
+   },
+   "32": {
+    "measured_fps": 135.4,
+    "achieved_tflops": 201.86,
+    "roofline_ceiling_tflops": 1670.5,
+    "pct_of_roofline": 12.1,
+    "regime": "compute_bound"
+   }
+  }
+ }
+}

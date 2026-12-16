@@ -18,7 +18,8 @@
 # Variables:
 #   VENV        uv environment with python-control. Default $IMV_DATA/obc/venv.
 #   NOTEBOOKS   1 runs the downloaded OBC notebooks with nbclient. 0 skips them. Default 1.
-#   OBC_SRC     download folder of the book and its notebooks (not in git).
+#   OBC_SRC     download folder of the book and its notebooks (not in git). Default $IMV_SOURCES/obc,
+#               with IMV_SOURCES default ~/imv_sources.
 #   NB_TIMEOUT  seconds for one notebook cell. Default 1800.
 # Outputs: fundamentals/closed_loop/figures/{obc_crosscheck.json, obc_0*.png}
 #          $OBC_SRC/run_report.json and $OBC_SRC/executed/ (the notebooks with their plots)
@@ -36,7 +37,7 @@ REPO=$(git -C "${SLURM_SUBMIT_DIR:-$PWD}" rev-parse --show-toplevel)
 source "$REPO/tools/env.sh"
 VENV=${VENV:-$IMV_DATA/obc/venv}
 NOTEBOOKS=${NOTEBOOKS:-1}
-OBC_SRC=${OBC_SRC:-$REPO/third_party/_web/obc}
+OBC_SRC=${OBC_SRC:-${IMV_SOURCES:-$HOME/imv_sources}/obc}
 NB_TIMEOUT=${NB_TIMEOUT:-1800}
 PY=$VENV/bin/python
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/obc_check_XXXXXX")

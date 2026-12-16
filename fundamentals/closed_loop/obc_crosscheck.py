@@ -13,6 +13,7 @@ Four checks:
 Run (from the repository root):
   VENV="${IMV_DATA:-$HOME/imv_data}/obc/venv"
   $VENV/bin/python -m fundamentals.closed_loop.obc_crosscheck          # JSON and figures
+  $VENV/bin/python -m fundamentals.closed_loop.obc_crosscheck --notebooks "$IMV_SOURCES/obc"
   tools/submit.sh slurms/obc_check.sh                                  # all of it on Slurm
 
 Checks a and d need no python-control. Checks b and c report "skipped" without it.
@@ -767,7 +768,7 @@ def make_figures(results, out_dir):
 def run_notebooks(source, report_path, keep_dir=None, timeout=1800):
     """Runs each downloaded OBC notebook with nbclient and writes a JSON report.
 
-    source: the download folder. The notebooks run in a
+    source: the download folder ($IMV_SOURCES/obc). The notebooks run in a
     temporary copy, so the download folder does not change.
     keep_dir: when set, the executed notebooks (with plots) go there.
     """

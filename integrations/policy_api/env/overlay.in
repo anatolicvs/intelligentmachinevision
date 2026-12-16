@@ -1,0 +1,11 @@
+# Packages that the project needs on top of the vLLM release image (install_overlay.sh solves them against the
+# image's own versions, env/image_freeze.txt, and installs only the missing ones).
+ray[serve]==2.61.0
+peft
+av
+matplotlib
+nbclient
+nbformat
+ipykernel
+pytest
+tensorboard

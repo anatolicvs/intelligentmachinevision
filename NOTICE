@@ -91,7 +91,12 @@ The Apache License does NOT cover the third-party material below. That material 
    results/ holds numbers that we measured with both, and numbers of the reference's eval_info.json and
    eval_pc_success.csv. results/eval_ours_seed100000.mp4 shows our policy in the PushT simulation of gym-pusht
    (Apache-2.0). The weights that the lesson trains (staged as anatolicvs/diffusion-pusht-rerun-20k) are not
-   in git.
+   in git. The part imitation_learning/diffusion_pusht_rerun/lerobot07/ repeats the run with LeRobot 0.7.0
+   from PyPI (Apache-2.0). It holds no file of LeRobot: run07.py changes three functions in memory. The script
+   fetch07.py downloads the same two Hub repositories at other revisions, each file with its SHA-256. The data
+   set lerobot/pusht is at tag v3.0 (commit b1c3ecb). The policy lerobot/diffusion_pusht is at branch main
+   (commit 046fc28). The folder lerobot07/results/ holds numbers that we measured with both. Its video shows
+   our policy in gym-pusht 0.1.8. The 26 policies that this part trains are not in git.
 13. integrations/drone_mujoco/scene/ and integrations/drone_mujoco/rl/: the gate sizes and the fixed-track
    coordinates are facts read from dg7s/AutonomousDroneMujoco at commit 8b1e8eb (no license); no upstream file
    or code is copied. The Skydio X2 model comes from MuJoCo Menagerie (Apache-2.0, assets from Skydio) at
@@ -169,6 +174,66 @@ The Apache License does NOT cover the third-party material below. That material 
    public Python API. euroc.py downloads two EuRoC sequences (Burri et al. 2016, ETH Research Collection
    doi:10.3929/ethz-b-000690084, In Copyright, non-commercial use permitted) into a folder outside git. The
    repository holds only the error numbers measured on them, no image and no ground-truth file.
+23. third_party/AnyFlow is a submodule: a pointer only. Its code (NVlabs/AnyFlow, commit 4574824) has the
+   license Apache-2.0. The folder integrations/anyflow/ holds no upstream file. Its file wan_anyflow.py
+   follows the settings of inference_wan_t2v in AnyFlow2.0/demo.py (lines 105 to 121). It imports the upstream
+   classes at run time. No model weights and no generated clips are in git. The script install_env.sh
+   downloads three weight sets at run time. They are Wan-AI/Wan2.1-T2V-14B-Diffusers (revision 38ec498,
+   Apache-2.0), the Wan LoRA of dc-ai/AnyFlow2-LoRA-Collections (revision 273d88c, Apache-2.0) and
+   laion/CLIP-ViT-H-14-laion2B-s32B-b79K (revision 1c2b849, MIT). The MiniMax H3 models of the upstream Space
+   have the MiniMax H3 Community License. The lesson does not use them. The folder results/ holds numbers that
+   we measured with these weights.
+24. reinforcement_learning/offline_actor_critic/src/ holds starter code of Berkeley CS 185/285, Spring 2026,
+   with our changes. It is the code of the offline RL assignment (berkeleydeeprlcourse/homework_spring2026,
+   commit 59e40fc). Its license is MIT (Copyright (c) 2026 berkeleydeeprlcourse). The license text is in
+   src/LICENSE of that lesson. The files pyproject.toml and uv.lock of the lesson come from the same commit,
+   with changes. Each change in src/ has a `Lesson change` comment. The changes are the algorithm updates of
+   the three agents, the logging and the data folder. The other files of the lesson are our own work. No data
+   and no weights are in git. The script install_env.sh downloads two OGBench data sets at run time:
+   cube-single-play-v0 and antsoccer-arena-navigate-v0. The folder results/ holds numbers that we measured.
+25. reinforcement_learning/llm_agent_rl/ holds only our own code. The script install_env.sh downloads the base
+   model Qwen/Qwen2.5-0.5B-Instruct (revision 7ae5576, Apache-2.0) at run time. No weights are in git. The
+   weights that the lesson trains stay outside git. The folder results/ holds numbers that we measured with
+   the model.
+26. reinforcement_learning/offline_to_online/src/ holds starter code of Berkeley CS 185/285, Spring 2026, with
+   our solutions. It is the code of the default final project "Offline to Online RL". The source is
+   berkeleydeeprlcourse/homework_spring2026 at commit 59e40fc, folder final_project_offline_online/problem.
+   Its license is MIT (Copyright (c) 2026 berkeleydeeprlcourse). The license text is in LICENSE-MIT of that
+   lesson. We added files to src/, for example agents/qcfql_agent.py and infrastructure/run_lock.py. The files
+   pyproject.toml and uv.lock of the lesson start from the files of the same folder, with additions. No data
+   and no weights are in git. The OGBench data sets download at run time.
+27. integrations/policy_api/ holds no third-party file. The script fetch.py downloads two videos at run time
+   and checks the SHA-256. They come from the blog post "Announcing our API beta" (Physical Intelligence,
+   2026-10-13). The videos carry no license. No video and no frame is in git. The stored notebooks show the
+   boxes on a gray canvas. The file reference/labels.json holds labels of frames of these videos. An optional
+   third video (YouTube Qxo5OFgVT4M, Earth Work KH) has a copyright. The user supplies it, and it is never in
+   git. Three models download at run time, and the repository does not redistribute them. They are
+   Qwen/Qwen3.5-397B-A17B-FP8 (revision ea5b4f8, Apache-2.0), Qwen/Qwen3-VL-2B-Instruct (revision 8964489,
+   Apache-2.0) and florence-community/Florence-2-large (revision 4271c66, MIT). The notebook demo.ipynb also
+   calls the FLUX 3 Action weights of vla/flux3_action/ (FLUX Kommunity License, gated). The LoRA adapters
+   that the folder trains stay outside git. The code uses installed packages and holds no file of them. The
+   packages are vLLM 0.35.0, Ray 2.61.0, PyAV, PEFT and Kornia. More packages are ONNX, ONNX Runtime, TensorRT
+   11.5, NVIDIA ModelOpt and ROS 2 Jazzy with Cyclone DDS. The part cv/ can download the DISK, LightGlue and
+   LoFTR weights through Kornia at run time. Each package and each weight file keeps its own license. The
+   folder results/ holds numbers that we measured.
+28. vla/flux3_action/ holds no upstream file and no model weights. The FLUX 3 Action weights have the FLUX
+   Kommunity License (gated). The script fetch.py downloads them at run time with a token of the user. They
+   are black-forest-labs/flux-3-action-droid (revision 7305ef6) and two parts of
+   black-forest-labs/flux-3-action-base (revision 62878e2): the video VAE and the text encoder. The text
+   encoder is an unmodified copy of Qwen3-VL-4B-Instruct (Apache-2.0). The code comes from LeRobot 0.7.0
+   (Apache-2.0, installed) and from black-forest-labs/flux-action (commit aea7863, Apache-2.0), archived at
+   run time. Two more sources download at run time. They are the DROID sample nvidia/Cosmos3-DROID (revision
+   5c11a20, OpenMDW-1.1) and the keep ranges of KarlP/droid (revision bcb840c, no license tag). The Franka
+   model comes from the submodule third_party/mujoco_menagerie (Apache-2.0). The LoRA adapters that the lesson
+   trains stay outside git. The folder results/ holds numbers and figures that we measured.
+29. vla/gr00t_n1/ holds no upstream file. The script install_env.sh clones NVIDIA/Isaac-GR00T outside git (tag
+   n1-release, commit 755876a, Apache-2.0). The lesson runs this code unchanged. The file flow_euler.py writes
+   the inference loop of its action head again. No model weights and no data are in git. The script fetch.py
+   downloads nvidia/GR00T-N1-2B (revision fc87958) at run time. The weights have the NVIDIA OneWay
+   Noncommercial License: use "for research or evaluation purposes only". The script also downloads the
+   CanSort subset of nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim (revision ea7ac0b, CC BY 4.0). The
+   post-trained models of the lesson derive from these weights: research or evaluation only. They stay outside
+   git. The folder results/ holds numbers and figures that we measured on these data.
 
 Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
 - integrations/asimov_1/: actuators.template_gains and actuators.torque_speed_limits write again the gain rule of
@@ -186,7 +251,6 @@ Work adapted from Apache-2.0 projects (their notices apply to the adapted parts)
 - vla/tutorials/: the concept tutorials adapted from urdf2vla (Apache-2.0); vla/urdf2vla/: see item 31.
 - assets/readme/: renders of the SO-ARM100 arm by The Robot Studio (Apache-2.0), model from
   MuJoCo Menagerie (Apache-2.0). See assets/readme/CREDITS.md.
-- interactive_math/_site/: single-file exports made with marimo (Apache-2.0).
 - fundamentals/physics_priors/{results/catalog_extract.json, READING_LIST.md, MAP.md}: titles, years, venues,
   links and labels of 73 selected references, and README line numbers, copied from the catalog
   TUM-AVS/survey-physics-embedded-robot-learning at commit 1c59576 (Apache-2.0; authors per its CITATION.cff:

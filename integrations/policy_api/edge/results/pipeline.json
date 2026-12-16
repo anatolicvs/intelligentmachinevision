@@ -1,0 +1,101 @@
+{
+ "host": {
+  "node": "node-2982",
+  "python": "3.12.16",
+  "cpu": "AMD EPYC 9555 64-Core Processor",
+  "cpus_for_this_process": 128,
+  "slurm_job": "26245390",
+  "host_job_note": "dedicated 4-GPU job 26245390 on node-2982"
+ },
+ "gpu": {
+  "gpu": "NVIDIA H200 NVL",
+  "gpu_memory_gib": 139.8,
+  "compute_capability": "9.0",
+  "sm_count": 132,
+  "cuda_of_torch": "13.2",
+  "visible_devices": "3",
+  "driver": "595.112.07",
+  "max_sm_clock": "1785 MHz",
+  "max_mem_clock": "3201 MHz",
+  "power_limit": "600.00 W"
+ },
+ "gpu_before": {
+  "util_gpu_pct": 0,
+  "util_mem_pct": 0,
+  "processes": 0,
+  "used_gib": 0.6
+ },
+ "cases": {
+  "processor_cpu_ms": {
+   "n": 30,
+   "p50_ms": 4.287798423320055,
+   "p95_ms": 4.56623095087707,
+   "p99_ms": 4.643761357292533,
+   "mean_ms": 4.317762004211545,
+   "min_ms": 4.157454706728458
+  },
+  "vision_encoder": {
+   "n": 30,
+   "p50_ms": 12.669505085796118,
+   "p95_ms": 12.707220250740647,
+   "p99_ms": 12.760538379661739,
+   "mean_ms": 12.67522390310963,
+   "min_ms": 12.639132793992758
+  },
+  "text_encoder": {
+   "n": 30,
+   "p50_ms": 2.153715118765831,
+   "p95_ms": 2.201469731517136,
+   "p99_ms": 2.2098272666335106,
+   "mean_ms": 2.1608750025431314,
+   "min_ms": 2.1358858793973923
+  },
+  "generate_1prompt_beam1": {
+   "n": 30,
+   "p50_ms": 46.622359193861485,
+   "p95_ms": 47.24831485655159,
+   "p99_ms": 47.92108101770282,
+   "mean_ms": 46.70495380026599,
+   "min_ms": 46.38482769951224
+  },
+  "generate_4prompts_batched_beam1": {
+   "n": 30,
+   "p50_ms": 72.79144553467631,
+   "p95_ms": 74.91716293152422,
+   "p99_ms": 75.70637740660459,
+   "mean_ms": 73.00022887066007,
+   "min_ms": 72.52705795690417
+  },
+  "generate_1prompt_beam3": {
+   "n": 30,
+   "p50_ms": 60.11527590453625,
+   "p95_ms": 63.370350585319095,
+   "p99_ms": 65.24368321057409,
+   "mean_ms": 60.60342397540808,
+   "min_ms": 59.837725944817066
+  },
+  "generate_4prompts_batched_beam3": {
+   "n": 30,
+   "p50_ms": 102.5705321226269,
+   "p95_ms": 103.87559742666781,
+   "p99_ms": 104.90139308851212,
+   "mean_ms": 102.71166108238201,
+   "min_ms": 102.2622687742114
+  }
+ },
+ "memory_cap": {
+  "free_gib_at_start": 139.3,
+  "total_gib": 139.8,
+  "torch_fraction_cap": 0.925
+ },
+ "prompt_tokens": 588,
+ "answer_tokens_beam1": 11,
+ "answer_tokens_beam3": 11,
+ "gpu_after": {
+  "util_gpu_pct": 76,
+  "util_mem_pct": 16,
+  "processes": 1,
+  "used_gib": 4.65
+ },
+ "command": "python -m integrations.policy_api.edge.bench pipeline"
+}

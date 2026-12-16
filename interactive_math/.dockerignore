@@ -13,7 +13,7 @@
 **/.ipynb_checkpoints
 **/.pytest_cache
 **/.ruff_cache
-_site
+pages
 recall
 **/*.md
 check.py

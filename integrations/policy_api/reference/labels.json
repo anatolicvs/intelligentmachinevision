@@ -1,0 +1,1701 @@
+{
+ "method": "Set by eye from contact sheets of the test frames by an AI coding assistant, in one pass, without a second annotator and without any model output in view. Phase: every second test clip (0.4 s apart) of the loader and every test clip (0.2 s apart) of the excavator, from the newer frame and its neighbours; null where the phase is not clear. Boxes: one test clip per second, read off a 0..1000 grid drawn over the frame and checked by drawing the boxes back; the machine box includes the bucket. A box clip between two clips of one phase has that phase. Loader frames have no pile box: the material lies as a long bank at the foot of a hill without a clear edge.",
+ "units": "boxes [x1, y1, x2, y2] in 0..1000 of the frame width and height, (0, 0) top left",
+ "frames": [
+  {
+   "id": "excavator_00270",
+   "source": "excavator",
+   "frame": 270,
+   "t": 9.0,
+   "phase": "swing_back",
+   "boxes": {
+    "pile": [
+     100,
+     790,
+     362,
+     908
+    ],
+    "dump": [
+     562,
+     793,
+     765,
+     911
+    ],
+    "bucket": [
+     160,
+     611,
+     237,
+     716
+    ],
+    "machine": [
+     160,
+     373,
+     606,
+     844
+    ]
+   }
+  },
+  {
+   "id": "excavator_00276",
+   "source": "excavator",
+   "frame": 276,
+   "t": 9.2,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00282",
+   "source": "excavator",
+   "frame": 282,
+   "t": 9.4,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00288",
+   "source": "excavator",
+   "frame": 288,
+   "t": 9.6,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00294",
+   "source": "excavator",
+   "frame": 294,
+   "t": 9.8,
+   "phase": "swing_loaded",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00300",
+   "source": "excavator",
+   "frame": 300,
+   "t": 10.0,
+   "phase": "dump",
+   "boxes": {
+    "pile": [
+     100,
+     790,
+     362,
+     908
+    ],
+    "dump": [
+     556,
+     782,
+     762,
+     911
+    ],
+    "bucket": [
+     604,
+     573,
+     715,
+     667
+    ],
+    "machine": [
+     381,
+     367,
+     715,
+     844
+    ]
+   }
+  },
+  {
+   "id": "excavator_00306",
+   "source": "excavator",
+   "frame": 306,
+   "t": 10.2,
+   "phase": "swing_back",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00312",
+   "source": "excavator",
+   "frame": 312,
+   "t": 10.4,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00318",
+   "source": "excavator",
+   "frame": 318,
+   "t": 10.6,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00324",
+   "source": "excavator",
+   "frame": 324,
+   "t": 10.8,
+   "phase": null,
+   "boxes": null
+  },
+  {
+   "id": "excavator_00330",
+   "source": "excavator",
+   "frame": 330,
+   "t": 11.0,
+   "phase": "dump",
+   "boxes": {
+    "pile": [
+     100,
+     790,
+     362,
+     908
+    ],
+    "dump": [
+     556,
+     778,
+     765,
+     911
+    ],
+    "bucket": [
+     577,
+     596,
+     685,
+     689
+    ],
+    "machine": [
+     381,
+     367,
+     685,
+     844
+    ]
+   }
+  },
+  {
+   "id": "excavator_00336",
+   "source": "excavator",
+   "frame": 336,
+   "t": 11.2,
+   "phase": "swing_back",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00342",
+   "source": "excavator",
+   "frame": 342,
+   "t": 11.4,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00348",
+   "source": "excavator",
+   "frame": 348,
+   "t": 11.6,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00354",
+   "source": "excavator",
+   "frame": 354,
+   "t": 11.8,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00360",
+   "source": "excavator",
+   "frame": 360,
+   "t": 12.0,
+   "phase": "dump",
+   "boxes": {
+    "pile": [
+     100,
+     790,
+     362,
+     908
+    ],
+    "dump": [
+     556,
+     773,
+     765,
+     911
+    ],
+    "bucket": [
+     550,
+     589,
+     648,
+     678
+    ],
+    "machine": [
+     381,
+     360,
+     648,
+     840
+    ]
+   }
+  },
+  {
+   "id": "excavator_00366",
+   "source": "excavator",
+   "frame": 366,
+   "t": 12.2,
+   "phase": "dump",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00372",
+   "source": "excavator",
+   "frame": 372,
+   "t": 12.4,
+   "phase": "swing_back",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00378",
+   "source": "excavator",
+   "frame": 378,
+   "t": 12.6,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00384",
+   "source": "excavator",
+   "frame": 384,
+   "t": 12.8,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00390",
+   "source": "excavator",
+   "frame": 390,
+   "t": 13.0,
+   "phase": "dig",
+   "boxes": {
+    "pile": [
+     100,
+     790,
+     362,
+     908
+    ],
+    "dump": [
+     550,
+     771,
+     765,
+     911
+    ],
+    "bucket": [
+     200,
+     693,
+     285,
+     778
+    ],
+    "machine": [
+     200,
+     373,
+     612,
+     844
+    ]
+   }
+  },
+  {
+   "id": "excavator_00396",
+   "source": "excavator",
+   "frame": 396,
+   "t": 13.2,
+   "phase": "dump",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00402",
+   "source": "excavator",
+   "frame": 402,
+   "t": 13.4,
+   "phase": "dump",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00408",
+   "source": "excavator",
+   "frame": 408,
+   "t": 13.6,
+   "phase": "swing_back",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00414",
+   "source": "excavator",
+   "frame": 414,
+   "t": 13.8,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00420",
+   "source": "excavator",
+   "frame": 420,
+   "t": 14.0,
+   "phase": "dig",
+   "boxes": {
+    "pile": [
+     100,
+     790,
+     362,
+     908
+    ],
+    "dump": [
+     550,
+     767,
+     769,
+     911
+    ],
+    "bucket": [
+     169,
+     767,
+     210,
+     878
+    ],
+    "machine": [
+     165,
+     373,
+     606,
+     878
+    ]
+   }
+  },
+  {
+   "id": "excavator_00426",
+   "source": "excavator",
+   "frame": 426,
+   "t": 14.2,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00432",
+   "source": "excavator",
+   "frame": 432,
+   "t": 14.4,
+   "phase": null,
+   "boxes": null
+  },
+  {
+   "id": "excavator_00438",
+   "source": "excavator",
+   "frame": 438,
+   "t": 14.6,
+   "phase": "dump",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00444",
+   "source": "excavator",
+   "frame": 444,
+   "t": 14.8,
+   "phase": null,
+   "boxes": null
+  },
+  {
+   "id": "excavator_00450",
+   "source": "excavator",
+   "frame": 450,
+   "t": 15.0,
+   "phase": "swing_back",
+   "boxes": {
+    "pile": [
+     100,
+     790,
+     362,
+     908
+    ],
+    "dump": [
+     550,
+     767,
+     769,
+     916
+    ],
+    "bucket": [
+     94,
+     644,
+     148,
+     756
+    ],
+    "machine": [
+     94,
+     373,
+     612,
+     844
+    ]
+   }
+  },
+  {
+   "id": "excavator_00456",
+   "source": "excavator",
+   "frame": 456,
+   "t": 15.2,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00462",
+   "source": "excavator",
+   "frame": 462,
+   "t": 15.4,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00468",
+   "source": "excavator",
+   "frame": 468,
+   "t": 15.6,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00474",
+   "source": "excavator",
+   "frame": 474,
+   "t": 15.8,
+   "phase": "swing_loaded",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00480",
+   "source": "excavator",
+   "frame": 480,
+   "t": 16.0,
+   "phase": "dump",
+   "boxes": {
+    "pile": [
+     100,
+     790,
+     362,
+     908
+    ],
+    "dump": [
+     550,
+     767,
+     769,
+     916
+    ],
+    "bucket": [
+     597,
+     549,
+     702,
+     656
+    ],
+    "machine": [
+     381,
+     344,
+     702,
+     844
+    ]
+   }
+  },
+  {
+   "id": "excavator_00486",
+   "source": "excavator",
+   "frame": 486,
+   "t": 16.2,
+   "phase": "swing_back",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00492",
+   "source": "excavator",
+   "frame": 492,
+   "t": 16.4,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00498",
+   "source": "excavator",
+   "frame": 498,
+   "t": 16.6,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00504",
+   "source": "excavator",
+   "frame": 504,
+   "t": 16.8,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00510",
+   "source": "excavator",
+   "frame": 510,
+   "t": 17.0,
+   "phase": null,
+   "boxes": {
+    "pile": [
+     100,
+     790,
+     362,
+     908
+    ],
+    "dump": [
+     550,
+     767,
+     769,
+     911
+    ],
+    "bucket": [
+     237,
+     707,
+     297,
+     782
+    ],
+    "machine": [
+     206,
+     373,
+     612,
+     844
+    ]
+   }
+  },
+  {
+   "id": "excavator_00516",
+   "source": "excavator",
+   "frame": 516,
+   "t": 17.2,
+   "phase": "swing_loaded",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00522",
+   "source": "excavator",
+   "frame": 522,
+   "t": 17.4,
+   "phase": "dump",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00528",
+   "source": "excavator",
+   "frame": 528,
+   "t": 17.6,
+   "phase": "swing_back",
+   "boxes": null
+  },
+  {
+   "id": "excavator_00534",
+   "source": "excavator",
+   "frame": 534,
+   "t": 17.8,
+   "phase": "dig",
+   "boxes": null
+  },
+  {
+   "id": "loader_01572",
+   "source": "loader",
+   "frame": 1572,
+   "t": 52.4,
+   "phase": "scoop",
+   "boxes": {
+    "dump": [
+     0,
+     560,
+     392,
+     950
+    ],
+    "machine": [
+     456,
+     638,
+     631,
+     893
+    ],
+    "bucket": [
+     456,
+     782,
+     494,
+     871
+    ]
+   }
+  },
+  {
+   "id": "loader_01584",
+   "source": "loader",
+   "frame": 1584,
+   "t": 52.8,
+   "phase": "scoop",
+   "boxes": null
+  },
+  {
+   "id": "loader_01596",
+   "source": "loader",
+   "frame": 1596,
+   "t": 53.2,
+   "phase": "scoop",
+   "boxes": null
+  },
+  {
+   "id": "loader_01602",
+   "source": "loader",
+   "frame": 1602,
+   "t": 53.4,
+   "phase": "scoop",
+   "boxes": {
+    "dump": [
+     0,
+     555,
+     388,
+     925
+    ],
+    "machine": [
+     425,
+     651,
+     600,
+     882
+    ],
+    "bucket": [
+     425,
+     755,
+     469,
+     845
+    ]
+   }
+  },
+  {
+   "id": "loader_01608",
+   "source": "loader",
+   "frame": 1608,
+   "t": 53.6,
+   "phase": "scoop",
+   "boxes": null
+  },
+  {
+   "id": "loader_01620",
+   "source": "loader",
+   "frame": 1620,
+   "t": 54.0,
+   "phase": "scoop",
+   "boxes": null
+  },
+  {
+   "id": "loader_01632",
+   "source": "loader",
+   "frame": 1632,
+   "t": 54.4,
+   "phase": "scoop",
+   "boxes": {
+    "dump": [
+     0,
+     533,
+     406,
+     935
+    ],
+    "machine": [
+     419,
+     640,
+     598,
+     862
+    ],
+    "bucket": [
+     419,
+     711,
+     463,
+     800
+    ]
+   }
+  },
+  {
+   "id": "loader_01644",
+   "source": "loader",
+   "frame": 1644,
+   "t": 54.8,
+   "phase": null,
+   "boxes": null
+  },
+  {
+   "id": "loader_01656",
+   "source": "loader",
+   "frame": 1656,
+   "t": 55.2,
+   "phase": null,
+   "boxes": null
+  },
+  {
+   "id": "loader_01662",
+   "source": "loader",
+   "frame": 1662,
+   "t": 55.4,
+   "phase": null,
+   "boxes": {
+    "dump": [
+     69,
+     529,
+     481,
+     913
+    ],
+    "machine": [
+     500,
+     618,
+     681,
+     852
+    ],
+    "bucket": [
+     500,
+     689,
+     550,
+     778
+    ]
+   }
+  },
+  {
+   "id": "loader_01668",
+   "source": "loader",
+   "frame": 1668,
+   "t": 55.6,
+   "phase": "reverse",
+   "boxes": null
+  },
+  {
+   "id": "loader_01680",
+   "source": "loader",
+   "frame": 1680,
+   "t": 56.0,
+   "phase": "reverse",
+   "boxes": null
+  },
+  {
+   "id": "loader_01692",
+   "source": "loader",
+   "frame": 1692,
+   "t": 56.4,
+   "phase": "reverse",
+   "boxes": {
+    "dump": [
+     56,
+     551,
+     475,
+     944
+    ],
+    "machine": [
+     569,
+     611,
+     803,
+     884
+    ],
+    "bucket": [
+     569,
+     722,
+     619,
+     822
+    ]
+   }
+  },
+  {
+   "id": "loader_01704",
+   "source": "loader",
+   "frame": 1704,
+   "t": 56.8,
+   "phase": "reverse",
+   "boxes": null
+  },
+  {
+   "id": "loader_01716",
+   "source": "loader",
+   "frame": 1716,
+   "t": 57.2,
+   "phase": "reverse",
+   "boxes": null
+  },
+  {
+   "id": "loader_01722",
+   "source": "loader",
+   "frame": 1722,
+   "t": 57.4,
+   "phase": "reverse",
+   "boxes": {
+    "dump": [
+     15,
+     544,
+     400,
+     944
+    ],
+    "machine": [
+     562,
+     573,
+     887,
+     907
+    ],
+    "bucket": [
+     562,
+     711,
+     612,
+     811
+    ]
+   }
+  },
+  {
+   "id": "loader_01728",
+   "source": "loader",
+   "frame": 1728,
+   "t": 57.6,
+   "phase": "reverse",
+   "boxes": null
+  },
+  {
+   "id": "loader_01740",
+   "source": "loader",
+   "frame": 1740,
+   "t": 58.0,
+   "phase": "reverse",
+   "boxes": null
+  },
+  {
+   "id": "loader_01752",
+   "source": "loader",
+   "frame": 1752,
+   "t": 58.4,
+   "phase": null,
+   "boxes": {
+    "dump": [
+     0,
+     533,
+     328,
+     922
+    ],
+    "machine": [
+     615,
+     529,
+     1000,
+     956
+    ],
+    "bucket": [
+     615,
+     678,
+     685,
+     844
+    ]
+   }
+  },
+  {
+   "id": "loader_01764",
+   "source": "loader",
+   "frame": 1764,
+   "t": 58.8,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_01776",
+   "source": "loader",
+   "frame": 1776,
+   "t": 59.2,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_01782",
+   "source": "loader",
+   "frame": 1782,
+   "t": 59.4,
+   "phase": "approach_truck",
+   "boxes": {
+    "dump": [
+     0,
+     596,
+     219,
+     978
+    ],
+    "machine": [
+     612,
+     562,
+     1000,
+     967
+    ],
+    "bucket": [
+     612,
+     689,
+     706,
+     844
+    ]
+   }
+  },
+  {
+   "id": "loader_01788",
+   "source": "loader",
+   "frame": 1788,
+   "t": 59.6,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_01800",
+   "source": "loader",
+   "frame": 1800,
+   "t": 60.0,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_01812",
+   "source": "loader",
+   "frame": 1812,
+   "t": 60.4,
+   "phase": "approach_truck",
+   "boxes": {
+    "dump": [
+     0,
+     573,
+     344,
+     978
+    ],
+    "machine": [
+     537,
+     533,
+     1000,
+     956
+    ],
+    "bucket": [
+     537,
+     573,
+     675,
+     733
+    ]
+   }
+  },
+  {
+   "id": "loader_01824",
+   "source": "loader",
+   "frame": 1824,
+   "t": 60.8,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_01836",
+   "source": "loader",
+   "frame": 1836,
+   "t": 61.2,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_01842",
+   "source": "loader",
+   "frame": 1842,
+   "t": 61.4,
+   "phase": "approach_truck",
+   "boxes": {
+    "dump": [
+     35,
+     582,
+     448,
+     967
+    ],
+    "machine": [
+     519,
+     540,
+     1000,
+     944
+    ],
+    "bucket": [
+     519,
+     544,
+     669,
+     689
+    ]
+   }
+  },
+  {
+   "id": "loader_01848",
+   "source": "loader",
+   "frame": 1848,
+   "t": 61.6,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_01860",
+   "source": "loader",
+   "frame": 1860,
+   "t": 62.0,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_01872",
+   "source": "loader",
+   "frame": 1872,
+   "t": 62.4,
+   "phase": "approach_truck",
+   "boxes": {
+    "dump": [
+     137,
+     544,
+     544,
+     933
+    ],
+    "machine": [
+     465,
+     493,
+     919,
+     900
+    ],
+    "bucket": [
+     465,
+     493,
+     594,
+     618
+    ]
+   }
+  },
+  {
+   "id": "loader_01884",
+   "source": "loader",
+   "frame": 1884,
+   "t": 62.8,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_01896",
+   "source": "loader",
+   "frame": 1896,
+   "t": 63.2,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_01902",
+   "source": "loader",
+   "frame": 1902,
+   "t": 63.4,
+   "phase": null,
+   "boxes": {
+    "dump": [
+     198,
+     493,
+     594,
+     867
+    ],
+    "machine": [
+     462,
+     511,
+     887,
+     844
+    ],
+    "bucket": [
+     462,
+     518,
+     587,
+     622
+    ]
+   }
+  },
+  {
+   "id": "loader_01908",
+   "source": "loader",
+   "frame": 1908,
+   "t": 63.6,
+   "phase": "dump",
+   "boxes": null
+  },
+  {
+   "id": "loader_01920",
+   "source": "loader",
+   "frame": 1920,
+   "t": 64.0,
+   "phase": "dump",
+   "boxes": null
+  },
+  {
+   "id": "loader_01932",
+   "source": "loader",
+   "frame": 1932,
+   "t": 64.4,
+   "phase": "dump",
+   "boxes": {
+    "dump": [
+     148,
+     507,
+     544,
+     893
+    ],
+    "machine": [
+     450,
+     507,
+     885,
+     856
+    ],
+    "bucket": [
+     450,
+     507,
+     550,
+     649
+    ]
+   }
+  },
+  {
+   "id": "loader_01944",
+   "source": "loader",
+   "frame": 1944,
+   "t": 64.8,
+   "phase": "return",
+   "boxes": null
+  },
+  {
+   "id": "loader_01956",
+   "source": "loader",
+   "frame": 1956,
+   "t": 65.2,
+   "phase": "return",
+   "boxes": null
+  },
+  {
+   "id": "loader_01962",
+   "source": "loader",
+   "frame": 1962,
+   "t": 65.4,
+   "phase": "return",
+   "boxes": {
+    "dump": [
+     0,
+     533,
+     379,
+     938
+    ],
+    "machine": [
+     498,
+     411,
+     923,
+     900
+    ],
+    "bucket": [
+     498,
+     411,
+     594,
+     551
+    ]
+   }
+  },
+  {
+   "id": "loader_01968",
+   "source": "loader",
+   "frame": 1968,
+   "t": 65.6,
+   "phase": "return",
+   "boxes": null
+  },
+  {
+   "id": "loader_01980",
+   "source": "loader",
+   "frame": 1980,
+   "t": 66.0,
+   "phase": "return",
+   "boxes": null
+  },
+  {
+   "id": "loader_01992",
+   "source": "loader",
+   "frame": 1992,
+   "t": 66.4,
+   "phase": "return",
+   "boxes": {
+    "dump": [
+     0,
+     533,
+     198,
+     916
+    ],
+    "machine": [
+     500,
+     573,
+     944,
+     907
+    ],
+    "bucket": [
+     500,
+     756,
+     594,
+     856
+    ]
+   }
+  },
+  {
+   "id": "loader_02004",
+   "source": "loader",
+   "frame": 2004,
+   "t": 66.8,
+   "phase": null,
+   "boxes": null
+  },
+  {
+   "id": "loader_02016",
+   "source": "loader",
+   "frame": 2016,
+   "t": 67.2,
+   "phase": null,
+   "boxes": null
+  },
+  {
+   "id": "loader_02022",
+   "source": "loader",
+   "frame": 2022,
+   "t": 67.4,
+   "phase": null,
+   "boxes": {
+    "dump": [
+     0,
+     618,
+     175,
+     893
+    ],
+    "machine": [
+     406,
+     449,
+     1000,
+     956
+    ],
+    "bucket": [
+     406,
+     556,
+     562,
+     722
+    ]
+   }
+  },
+  {
+   "id": "loader_02028",
+   "source": "loader",
+   "frame": 2028,
+   "t": 67.6,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02040",
+   "source": "loader",
+   "frame": 2040,
+   "t": 68.0,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02052",
+   "source": "loader",
+   "frame": 2052,
+   "t": 68.4,
+   "phase": "approach_truck",
+   "boxes": {
+    "dump": [
+     0,
+     556,
+     303,
+     922
+    ],
+    "machine": [
+     487,
+     444,
+     1000,
+     938
+    ],
+    "bucket": [
+     487,
+     538,
+     625,
+     689
+    ]
+   }
+  },
+  {
+   "id": "loader_02064",
+   "source": "loader",
+   "frame": 2064,
+   "t": 68.8,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02076",
+   "source": "loader",
+   "frame": 2076,
+   "t": 69.2,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02082",
+   "source": "loader",
+   "frame": 2082,
+   "t": 69.4,
+   "phase": "approach_truck",
+   "boxes": {
+    "dump": [
+     0,
+     560,
+     375,
+     922
+    ],
+    "machine": [
+     506,
+     440,
+     1000,
+     922
+    ],
+    "bucket": [
+     506,
+     493,
+     662,
+     649
+    ]
+   }
+  },
+  {
+   "id": "loader_02088",
+   "source": "loader",
+   "frame": 2088,
+   "t": 69.6,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02100",
+   "source": "loader",
+   "frame": 2100,
+   "t": 70.0,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02112",
+   "source": "loader",
+   "frame": 2112,
+   "t": 70.4,
+   "phase": "approach_truck",
+   "boxes": {
+    "dump": [
+     0,
+     562,
+     372,
+     929
+    ],
+    "machine": [
+     450,
+     489,
+     1000,
+     933
+    ],
+    "bucket": [
+     450,
+     522,
+     600,
+     671
+    ]
+   }
+  },
+  {
+   "id": "loader_02124",
+   "source": "loader",
+   "frame": 2124,
+   "t": 70.8,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02136",
+   "source": "loader",
+   "frame": 2136,
+   "t": 71.2,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02142",
+   "source": "loader",
+   "frame": 2142,
+   "t": 71.4,
+   "phase": "approach_truck",
+   "boxes": {
+    "dump": [
+     37,
+     562,
+     431,
+     907
+    ],
+    "machine": [
+     394,
+     507,
+     887,
+     907
+    ],
+    "bucket": [
+     394,
+     549,
+     556,
+     678
+    ]
+   }
+  },
+  {
+   "id": "loader_02148",
+   "source": "loader",
+   "frame": 2148,
+   "t": 71.6,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02160",
+   "source": "loader",
+   "frame": 2160,
+   "t": 72.0,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02172",
+   "source": "loader",
+   "frame": 2172,
+   "t": 72.4,
+   "phase": "approach_truck",
+   "boxes": {
+    "dump": [
+     100,
+     556,
+     550,
+     893
+    ],
+    "machine": [
+     375,
+     484,
+     810,
+     889
+    ],
+    "bucket": [
+     375,
+     484,
+     512,
+     611
+    ]
+   }
+  },
+  {
+   "id": "loader_02184",
+   "source": "loader",
+   "frame": 2184,
+   "t": 72.8,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02196",
+   "source": "loader",
+   "frame": 2196,
+   "t": 73.2,
+   "phase": "approach_truck",
+   "boxes": null
+  },
+  {
+   "id": "loader_02202",
+   "source": "loader",
+   "frame": 2202,
+   "t": 73.4,
+   "phase": null,
+   "boxes": {
+    "dump": [
+     106,
+     533,
+     550,
+     871
+    ],
+    "machine": [
+     350,
+     456,
+     778,
+     856
+    ],
+    "bucket": [
+     350,
+     456,
+     481,
+     589
+    ]
+   }
+  },
+  {
+   "id": "loader_02208",
+   "source": "loader",
+   "frame": 2208,
+   "t": 73.6,
+   "phase": "dump",
+   "boxes": null
+  },
+  {
+   "id": "loader_02220",
+   "source": "loader",
+   "frame": 2220,
+   "t": 74.0,
+   "phase": "dump",
+   "boxes": null
+  },
+  {
+   "id": "loader_02232",
+   "source": "loader",
+   "frame": 2232,
+   "t": 74.4,
+   "phase": "dump",
+   "boxes": {
+    "dump": [
+     110,
+     540,
+     550,
+     884
+    ],
+    "machine": [
+     362,
+     522,
+     778,
+     867
+    ],
+    "bucket": [
+     362,
+     522,
+     487,
+     656
+    ]
+   }
+  },
+  {
+   "id": "loader_02244",
+   "source": "loader",
+   "frame": 2244,
+   "t": 74.8,
+   "phase": "dump",
+   "boxes": null
+  },
+  {
+   "id": "loader_02256",
+   "source": "loader",
+   "frame": 2256,
+   "t": 75.2,
+   "phase": "dump",
+   "boxes": null
+  },
+  {
+   "id": "loader_02262",
+   "source": "loader",
+   "frame": 2262,
+   "t": 75.4,
+   "phase": null,
+   "boxes": {
+    "dump": [
+     0,
+     511,
+     394,
+     867
+    ],
+    "machine": [
+     337,
+     400,
+     800,
+     844
+    ],
+    "bucket": [
+     337,
+     400,
+     475,
+     544
+    ]
+   }
+  },
+  {
+   "id": "loader_02268",
+   "source": "loader",
+   "frame": 2268,
+   "t": 75.6,
+   "phase": "return",
+   "boxes": null
+  },
+  {
+   "id": "loader_02280",
+   "source": "loader",
+   "frame": 2280,
+   "t": 76.0,
+   "phase": "return",
+   "boxes": null
+  },
+  {
+   "id": "loader_02292",
+   "source": "loader",
+   "frame": 2292,
+   "t": 76.4,
+   "phase": "return",
+   "boxes": {
+    "dump": [
+     0,
+     500,
+     272,
+     862
+    ],
+    "machine": [
+     394,
+     427,
+     953,
+     856
+    ],
+    "bucket": [
+     394,
+     444,
+     544,
+     589
+    ]
+   }
+  },
+  {
+   "id": "loader_02304",
+   "source": "loader",
+   "frame": 2304,
+   "t": 76.8,
+   "phase": "return",
+   "boxes": null
+  },
+  {
+   "id": "loader_02316",
+   "source": "loader",
+   "frame": 2316,
+   "t": 77.2,
+   "phase": "return",
+   "boxes": null
+  },
+  {
+   "id": "loader_02322",
+   "source": "loader",
+   "frame": 2322,
+   "t": 77.4,
+   "phase": "return",
+   "boxes": {
+    "dump": [
+     0,
+     622,
+     162,
+     871
+    ],
+    "machine": [
+     500,
+     478,
+     1000,
+     933
+    ],
+    "bucket": [
+     500,
+     707,
+     600,
+     878
+    ]
+   }
+  },
+  {
+   "id": "loader_02328",
+   "source": "loader",
+   "frame": 2328,
+   "t": 77.6,
+   "phase": "return",
+   "boxes": null
+  }
+ ]
+}

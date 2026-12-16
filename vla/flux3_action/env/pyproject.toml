@@ -1,0 +1,38 @@
+# Environment of the FLUX 3 Action lesson (LeRobot path). The lock file uv.lock next to this file fixes every
+# package. vla/flux3_action/install_env.sh installs it with `uv sync --frozen` into $IMV_DATA/flux3_action/venv.
+# torch 2.10.0 with CUDA 12.8 and Python 3.12 are the versions of the model card. lerobot[flux3] fixes
+# transformers to 5.22; the card names 5.16.1. The native flux-action environment keeps 5.16.1.
+[project]
+name = "flux3-action-lesson-env"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "torch==2.10.0",
+  "torchvision==0.25.0",
+  "torchcodec==0.10.0",
+  "lerobot[flux3,peft,dataset,training]==0.7.0",
+  "natten==0.21.6+torch2100cu128",
+  "diffusers==0.43.0",
+  "mujoco==4.1.0",
+  "msgpack",
+  "websockets",
+  "numpy<2.3",
+  "matplotlib",
+  "tensorboard",
+  "pytest",
+]
+
+[tool.uv]
+package = false
+find-links = ["https://whl.natten.org/"]
+# The lesson runs on Linux x86-64 GPU nodes only; the natten wheel exists for this platform.
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
