@@ -14,6 +14,8 @@ import sys
 import tomllib
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parents[1]
 REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
@@ -54,8 +56,8 @@ def test_notebook_is_safe_to_publish():
     """No stored output, the license of the code, and no path, host name or token of a machine."""
     assert all(not cell.get("outputs") and cell.get("execution_count") is None
                for cell in cells() if cell["cell_type"] == "code")
-    first = "".join(cells()[0]["source"])
-    assert "| License of the code | Apache-2.0 |" in first
+    last = "".join(cells()[-1]["source"])
+    assert last.startswith("## Sources and licenses") and "| Apache-2.0 |" in last
     text = NOTEBOOK.read_text()
     assert not re.search(r"hf_[A-Za-z0-9]{20,}|KGAT_[A-Za-z0-9]{20,}", text)
     assert not re.search(r"/data/|/home/|/gpfs/|module load|max-|desy", text)
@@ -93,7 +95,15 @@ def test_pins_agree_with_the_lesson():
     recorded = subprocess.run(["git", "-C", str(REPO), "ls-tree", "HEAD", "third_party/mujoco_menagerie"],
                               capture_output=True, text=True).stdout.split()
     if len(recorded) >= 3:                       # the public copy may have no submodule entry
-        assert recorded[2] == builder.MENAGERIE["commit"]
+        # The notebook clones the menagerie at its own pin. Its model folder must be the same git tree as at the
+        # commit that this repository records, so both runs read the same SO-101 files.
+        submodule, folder = REPO / "third_party" / "mujoco_menagerie", builder.MENAGERIE["folder"]
+        trees = [subprocess.run(["git", "-C", str(submodule), "rev-parse", f"{commit}:{folder}"],
+                                capture_output=True, text=True).stdout.strip()
+                 for commit in (recorded[2], builder.MENAGERIE["commit"])]
+        if not all(trees):
+            pytest.skip("the menagerie checkout lacks one of the two commits")
+        assert trees[0] == trees[1], (recorded[2], builder.MENAGERIE["commit"])
 
 
 def test_reference_follows_the_evaluation_plan():
@@ -117,3 +127,16 @@ def test_markdown_cells_have_no_meta_labels():
     text = builder.markdown()
     assert "Plain words" not in text
     assert "TODO" not in text
+
+
+def test_notebook_reads_as_a_demo_with_hidden_plumbing():
+    """The public notebook: no lesson labels, no em dash, no machine words, plumbing hidden, checks in an appendix."""
+    text = builder.markdown()
+    for label in ("**Do.**", "**Observe.**", "Teach back", "Gap check", "\u2014", "cluster", "__RUN_MINUTES__"):
+        assert label not in text, label
+    assert "## Appendix: checks" in text
+    for cell in cells():
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "code" and (source.startswith(("%%writefile", "SERVE_REQUIREMENTS = "))
+                                            or "UV = WORK" in source):
+            assert cell["metadata"].get("_kg_hide-input") and cell["metadata"].get("_kg_hide-output"), source[:60]

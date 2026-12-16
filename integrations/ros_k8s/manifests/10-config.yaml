@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Settings for all ROS 2 containers. Each container reads both ConfigMaps as environment variables at its start.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: ros2-network}
+data:
+  RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+  ROS_DOMAIN_ID: "42"                       # only participants with the same number see each other
+  ROS_DISCOVERY_SERVER: discovery-0:11811;discovery-1:11812    # two Services; the position is the server ID
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: robot-settings}
+data:
+  CAMERA_HZ: "20"
+  CONTROL_HZ: "20"
+  MAX_AGE_S: "0.5"          # the robot stops when the newest target is older
+  INFERENCE_MS: "10"

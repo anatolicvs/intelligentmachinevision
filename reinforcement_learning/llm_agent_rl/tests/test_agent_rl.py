@@ -178,3 +178,45 @@ def test_two_updates_of_a_tiny_model(tmp_path, method):
     assert [r["kind"] for r in rows] == ["eval", "train", "train", "eval"]
     assert all(math.isfinite(r["pg_loss"]) for r in rows if r["kind"] == "train")
     assert (tmp_path / method / "examples.json").exists()
+
+
+# Weights --------------------------------------------------------------------------------------------------------
+def test_state_digest_reads_each_bit():
+    a, b = {"w": torch.zeros(2, 2), "b": torch.ones(1)}, {"b": torch.ones(1), "w": torch.zeros(2, 2)}
+    assert ar.state_digest(a) == ar.state_digest(b)   # the order of the names does not matter
+    b["w"][1, 1] = 1e-45                              # the smallest float32 number
+    assert ar.state_digest(a) != ar.state_digest(b)
+
+
+@needs_tokenizer
+def test_saved_policy_reads_back_and_plays_the_same(tmp_path):
+    # --save-weights writes bfloat16. The released loader (grid_agent.py) must play the same evaluation episodes as
+    # the training code, and two runs with --deterministic must give the same weights.
+    import grid_agent
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(MODEL)
+    tiny_model(vocab=len(tok)).save_pretrained(tmp_path / "m")
+    tok.save_pretrained(tmp_path / "m")
+    try:
+        for k in "ab":
+            ar.main(["--method", "grpo", "--model", str(tmp_path / "m"), "--out", str(tmp_path / k), "--updates", "1",
+                     "--starts", "2", "--group", "2", "--minibatch", "2", "--micro", "2", "--eval-every", "1",
+                     "--eval-episodes", "200", "--max-new-tokens", "3", "--lr", "1e-3", "--deterministic",
+                     "--save-weights", str(tmp_path / f"hub_{k}" / "grpo"), "--tag", k])
+    finally:
+        torch.use_deterministic_algorithms(False)
+    a, b = (json.loads((tmp_path / k / "weights.json").read_text()) for k in "ab")
+    assert a == b and a["digests"][0]["policy_sha256"] != a["digests"][1]["policy_sha256"]
+    model, tok2 = grid_agent.load(grid_agent.fetch(str(tmp_path / "hub_a"), "grpo"), "cpu", torch.bfloat16)
+    again = grid_agent.evaluate(model, tok2, "fixed", max_new_tokens=3)
+    assert [int(c) for c in again["outcomes"]] == a["saved"]["eval"]["successes"]
+    assert again["mean_turns"] == pytest.approx(a["saved"]["eval"]["turns"])
+
+
+def test_all_pairs_of_the_grid():
+    # 25 cells: 25 * 24 ordered pairs, minus 80 ordered neighbour pairs (40 edges of the 5 x 5 grid, two directions).
+    import grid_agent
+
+    assert len(grid_agent.pairs("all")) == 25 * 24 - 80 == 520
+    assert set(grid_agent.pairs("fixed")) <= set(grid_agent.pairs("all"))

@@ -191,17 +191,21 @@ The Apache License does NOT cover the third-party material below. That material 
    the three agents, the logging and the data folder. The other files of the lesson are our own work. No data
    and no weights are in git. The script install_env.sh downloads two OGBench data sets at run time:
    cube-single-play-v0 and antsoccer-arena-navigate-v0. The folder results/ holds numbers that we measured.
+   The final policies are on Hugging Face (anatolicvs/ogbench-offline-actor-critic, Apache-2.0, with the MIT
+   text of the starter code), not in git.
 25. reinforcement_learning/llm_agent_rl/ holds only our own code. The script install_env.sh downloads the base
    model Qwen/Qwen2.5-0.5B-Instruct (revision 7ae5576, Apache-2.0) at run time. No weights are in git. The
    weights that the lesson trains stay outside git. The folder results/ holds numbers that we measured with
-   the model.
+   the model. The trained weights are on Hugging Face (anatolicvs/qwen2.5-0.5b-grid-agent-rl, Apache-2.0), not
+   in git.
 26. reinforcement_learning/offline_to_online/src/ holds starter code of Berkeley CS 185/285, Spring 2026, with
    our solutions. It is the code of the default final project "Offline to Online RL". The source is
    berkeleydeeprlcourse/homework_spring2026 at commit 59e40fc, folder final_project_offline_online/problem.
    Its license is MIT (Copyright (c) 2026 berkeleydeeprlcourse). The license text is in LICENSE-MIT of that
    lesson. We added files to src/, for example agents/qcfql_agent.py and infrastructure/run_lock.py. The files
    pyproject.toml and uv.lock of the lesson start from the files of the same folder, with additions. No data
-   and no weights are in git. The OGBench data sets download at run time.
+   and no weights are in git. The OGBench data sets download at run time. The final policies are on Hugging
+   Face (anatolicvs/ogbench-offline-to-online, Apache-2.0, with the MIT text of the starter code), not in git.
 27. integrations/policy_api/ holds no third-party file. The script fetch.py downloads two videos at run time
    and checks the SHA-256. They come from the blog post "Announcing our API beta" (Physical Intelligence,
    2026-10-13). The videos carry no license. No video and no frame is in git. The stored notebooks show the
@@ -234,6 +238,37 @@ The Apache License does NOT cover the third-party material below. That material 
    CanSort subset of nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim (revision ea7ac0b, CC BY 4.0). The
    post-trained models of the lesson derive from these weights: research or evaluation only. They stay outside
    git. The folder results/ holds numbers and figures that we measured on these data.
+30. perception/recosplat/ holds no upstream file. The submodule third_party/ReCoSplat points to
+   peelstnac/ReCoSplat (commit 2aed81e), which states no license; all rights stay with its authors. The script
+   install_env.sh runs a git archive copy outside git, and the Kaggle notebook clones the code at run time;
+   neither copy is redistributed. The weights chfrn/ReCoSplat (revision 5d0da4d) carry the MIT tag of their
+   model card; they are downloaded at run time and are not in git. The upstream evaluation compiles
+   diff-gaussian-rasterization-w-pose (Inria and MPII, non-commercial research license) as a run-time
+   dependency. RealEstate10K frames are loaded for the evaluation and not stored. The folder results/ holds
+   numbers and figures that we measured.
+31. integrations/ros_k8s/ holds no upstream file. The questions and two ideas come from fujitatomoya/ros_k8s
+   at commit ce1f4c7 (CC BY 4.0, Tomoya Fujita): two Fast DDS discovery servers behind Service names, and the
+   node label nodetype. The lab reads the manifests of that submodule at run time. The script install.sh
+   downloads Kubernetes v1.37.4, etcd v3.7.5, CoreDNS v1.14.6 and two OpenKruise v1.9.2 CRD files (all
+   Apache-2.0) with pinned SHA-256 checks; they stay outside git. The script image_check.sh pulls the image
+   ros:jazzy at run time. The folder results/ holds numbers that we measured.
+32. perception/rememsplat/ holds no upstream file and no copied or translated function. upstream.py and
+   benchmark.py import a git archive of third_party/ReMemSplat (cvlab-kaist/ReMemSplat, commit 329e0a9,
+   Apache-2.0) and of cvg/resplat (commit cae7ddc, MIT, with its pointops extension) at run time. blend.py,
+   memory.py and flatland.py are our own NumPy code from the equations of the paper, tested against the
+   released functions. The weights honggyuAn/ReMemSplat (CC BY-NC 4.0, with the Depth Anything 3 Giant weights
+   inside) and DA3NESTED-GIANT-LARGE (CC BY-NC 4.0) download at run time and are not redistributed:
+   non-commercial use only. TartanAir and TartanAir V2 (CC BY 4.0, Carnegie Mellon University) download at run
+   time; figures/tartanair_renders.png shows cropped and resized TartanAir V2 pictures with credit. The other
+   figures show MuJoCo renders and plots of our measurements.
+33. reinforcement_learning/post_training/ holds no upstream file. recipes.py imports a git archive of
+   third_party/post-training-cookbook (togethercomputer/post-training-cookbook, commit 2c14662, Apache-2.0) at
+   run time and calls its loops unchanged. local_session.py and losses.py are our code from the documentation
+   and the papers. The models Qwen/Qwen3.5-2B, Qwen3.5-0.8B and Qwen3.5-0.8B-Base (Apache-2.0) and the
+   datasets GSM8K (MIT), HelpSteer3 (CC BY 4.0), No Robots (CC BY-NC 4.0), DeepMath-103K (MIT), RLVR-IFeval
+   (ODC-BY) and 24-game (Apache-2.0) download at run time and are not in git. The LoRA adapters stay outside
+   git; the ones trained on No Robots are non-commercial. The folder results/ holds numbers and figures that
+   we measured.
 
 Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
 - integrations/asimov_1/: actuators.template_gains and actuators.torque_speed_limits write again the gain rule of

@@ -4,6 +4,8 @@ A notebook writes the lesson files below repo/ and calls these functions:
 
   make_env      a Python environment with pinned versions (uv), or an interpreter that you name
   fetch_asset   files of an open repository at a pinned commit (sparse git; Git LFS files by HTTPS)
+  Session       a Python process of one environment that keeps its variables from cell to cell
+  register_sim  the cell magic %%sim NAME: the cell runs in the Session NAME, its pictures show in the notebook
   run_lesson    run.py and the tests of one lesson in that environment
   compare       a new results.json against the committed one, value by value
   report        a text table and a JSON file for all lessons of the notebook
@@ -214,14 +216,202 @@ def child_env(data: str | os.PathLike, target: str = "solution", gpu: bool = Fal
 
     PYTHONHASHSEED=0: Python changes hash() of text and bytes in each process. A lesson that seeds a random
     generator from hash() then gives other numbers in each run (helpers.reach of lesson 09 does this).
+    IMV_SOURCES points to an empty folder: a notebook reads no private copy of course pages or course data, even on a
+    machine that has one, so a proof run sees what a Kaggle machine sees.
     """
+    data = pathlib.Path(data).resolve()
     env = dict(os.environ, PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1", MPLBACKEND="Agg", PYTHONHASHSEED="0",
-               PAI_TARGET=target, PAI_STRICT="0", IMV_DATA=str(pathlib.Path(data).resolve()))
+               PAI_TARGET=target, PAI_STRICT="0", IMV_DATA=str(data), IMV_SOURCES=str(data / "no_private_sources"))
     if not gpu:
         env["CUDA_VISIBLE_DEVICES"] = ""
-    for key in ("PIXI_ENVIRONMENT_NAME", "PYTHONPATH", "SLURM_JOB_ID"):
+    for key in ("PIXI_ENVIRONMENT_NAME", "PYTHONPATH", "SLURM_JOB_ID", "PAI_PRIVATE_DATA"):
         env.pop(key, None)
     return env
+
+
+# ----------------------------------------------------------------------------------------- live sessions
+
+# The program of a Session process. It reads one JSON line {"code": ...} for each cell from standard input, runs the
+# code in one namespace and answers with one line: the byte 0x1e, then JSON {"ok", "error", "shown"}. Everything
+# that the code prints goes to standard output before that line, so the notebook can print it as it comes.
+SESSION_SERVER = r'''
+import ast, json, linecache, os, pathlib, sys, traceback
+OUT = pathlib.Path(sys.argv[1])
+OUT.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, os.getcwd())
+sys.stderr = sys.stdout       # Python warnings and messages show below the cell; native output of fd 2 goes to the log
+_SHOWN, _COUNT = [], [0]
+
+
+def _new_path(suffix):
+    _COUNT[0] += 1
+    return OUT / f"shown_{os.getpid()}_{_COUNT[0]:03d}{suffix}"
+
+
+def show(item, width=None):
+    """Show a Matplotlib figure, a PNG or GIF file, or an RGB array (H x W x 3) below the cell."""
+    if hasattr(item, "savefig"):
+        import matplotlib.pyplot as plt
+        path = _new_path(".png")
+        item.savefig(path, dpi=110, bbox_inches="tight")
+        plt.close(item)
+    elif isinstance(item, (str, os.PathLike)):
+        path = pathlib.Path(item)
+    else:
+        import numpy as np
+        from PIL import Image
+        a = np.asarray(item)
+        if a.dtype != np.uint8:
+            a = (np.clip(a, 0.0, 1.0) * 255.0 + 0.5).astype(np.uint8)
+        path = _new_path(".png")
+        Image.fromarray(a[..., :3]).save(path)
+    _SHOWN.append({"path": str(pathlib.Path(path).resolve()), "width": width})
+    return path
+
+
+def show_gif(frames, fps=20, width=None):
+    """Write RGB frames as a looping GIF and show it below the cell. Returns the path of the GIF."""
+    from physical_ai.common import plots
+    path = plots.gif(frames, _new_path(".gif"), fps=fps)
+    _SHOWN.append({"path": str(path.resolve()), "width": width})
+    return path
+
+
+class _QuietWarp:
+    """Sets warp.config.log_level to WARNING as soon as Warp loads it: no banner, no kernel load times."""
+
+    def find_spec(self, name, path, target=None):
+        if name != "warp.config":
+            return None
+        sys.meta_path.remove(self)
+        import importlib.util
+        spec = importlib.util.find_spec(name)
+        if spec is not None and spec.loader is not None:
+            run = spec.loader.exec_module
+
+            def exec_module(module):
+                run(module)
+                module.log_level = 30
+            spec.loader.exec_module = exec_module
+        return spec
+
+
+sys.meta_path.insert(0, _QuietWarp())
+NS = {"__name__": "__main__", "show": show, "show_gif": show_gif}
+for number, line in enumerate(sys.stdin, 1):
+    code = json.loads(line)["code"]
+    _SHOWN.clear()
+    ok, error = True, ""
+    name = f"<cell {number}>"
+    linecache.cache[name] = (len(code), None, code.splitlines(True), name)
+    try:
+        tree = ast.parse(code, name)
+        last = None
+        if tree.body and isinstance(tree.body[-1], ast.Expr):
+            last = ast.Expression(tree.body.pop().value)
+        exec(compile(tree, name, "exec"), NS)
+        if last is not None:
+            value = eval(compile(last, name, "eval"), NS)
+            if hasattr(value, "savefig"):
+                show(value)
+            elif value is not None and not (isinstance(value, pathlib.PurePath)       # the path of show() itself
+                                            and any(item["path"] == str(pathlib.Path(value).resolve())
+                                                    for item in _SHOWN)):
+                print(repr(value))
+    except BaseException:
+        kind, value, tb = sys.exc_info()
+        ok, error = False, "".join(traceback.format_exception(kind, value, tb.tb_next))
+    sys.stdout.flush()
+    sys.stdout.write("\x1e" + json.dumps({"ok": ok, "error": error, "shown": list(_SHOWN)}) + "\n")
+    sys.stdout.flush()
+'''
+
+
+# Lines of the lesson libraries that say nothing about the lesson: Warp's kernel load times and its probe for a CUDA
+# device, which this CPU notebook hides on purpose.
+NOISE = re.compile(r"^(Module \S+( [0-9a-f]{7})? load on device '[^']*' took [0-9.]+ ms.*|Warp CUDA error.*)$")
+
+
+class SessionError(RuntimeError):
+    """The code of a %%sim cell raised an exception in the Session process."""
+
+
+class Session:
+    """A Python process of one lesson environment. It keeps its variables from one notebook cell to the next.
+
+    The process runs in the folder `repo` (so `from physical_ai import course` works) with the variables of
+    child_env, and it writes the pictures of `show` and `show_gif` to `out`.
+    """
+
+    def __init__(self, name: str, python: str, repo: str | os.PathLike, data: str | os.PathLike,
+                 out: str | os.PathLike, target: str = "solution") -> None:
+        self.name = name
+        pathlib.Path(out).mkdir(parents=True, exist_ok=True)
+        self.log = pathlib.Path(out).resolve() / f"session_{name}_stderr.log"   # compiler and driver output of fd 2
+        with open(self.log, "w", encoding="utf-8") as log:
+            self.proc = subprocess.Popen([python, "-u", "-c", SESSION_SERVER, str(pathlib.Path(out).resolve())],
+                                         cwd=str(pathlib.Path(repo).resolve()), env=child_env(data, target),
+                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log,
+                                         text=True, bufsize=1)
+
+    def run(self, code: str) -> list[dict[str, Any]]:
+        """Run `code` in the process, print its output as it comes and return the list of pictures to show."""
+        if self.proc.poll() is not None:
+            raise SessionError(f"the {self.name} process has ended with exit {self.proc.returncode}")
+        self.proc.stdin.write(json.dumps({"code": code}) + "\n")
+        self.proc.stdin.flush()
+        while True:
+            line = self.proc.stdout.readline()
+            if not line:
+                tail = self.log.read_text(encoding="utf-8", errors="replace")[-3000:]
+                raise SessionError(f"the {self.name} process ended with exit {self.proc.wait()}:\n{tail}")
+            if "\x1e" in line:
+                before, _, payload = line.partition("\x1e")
+                if before:
+                    print(before, flush=True)
+                reply = json.loads(payload)
+                break
+            if not NOISE.match(line):
+                print(line, end="", flush=True)
+        if not reply["ok"]:
+            raise SessionError(f"the cell failed in the {self.name} environment:\n{reply['error']}")
+        return reply["shown"]
+
+    def close(self) -> None:
+        if self.proc.poll() is None:
+            self.proc.stdin.close()
+            try:
+                self.proc.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+
+
+def show_files(shown: list[dict[str, Any]]) -> None:
+    """Show the pictures of a %%sim cell in the notebook: a PNG as an image, a GIF as an HTML image (it loops)."""
+    import base64
+    from IPython.display import HTML, Image, display
+    for item in shown:
+        path = pathlib.Path(item["path"])
+        width = item.get("width")
+        if path.suffix.lower() == ".gif":
+            data = base64.b64encode(path.read_bytes()).decode("ascii")
+            size = f' width="{int(width)}"' if width else ""
+            display(HTML(f'<img src="data:image/gif;base64,{data}"{size} style="max-width:100%"/>'))
+        else:
+            display(Image(filename=str(path), width=width))
+
+
+def register_sim(sessions: dict[str, Session]) -> None:
+    """Register the cell magic %%sim NAME. The cell runs in sessions[NAME]; its pictures show below it."""
+    from IPython import get_ipython
+
+    def sim(line: str, cell: str) -> None:
+        name = line.strip()
+        if name not in sessions:
+            raise SessionError(f"no environment {name!r} in this notebook: {', '.join(sessions)}")
+        show_files(sessions[name].run(cell))
+
+    get_ipython().register_magic_function(sim, "cell", "sim")
 
 
 def run_lesson(repo: str | os.PathLike, lesson: str, python: str, *, quick: bool = False,

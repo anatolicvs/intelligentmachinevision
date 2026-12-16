@@ -28,7 +28,10 @@
 #   HELDOUT_TASKS  tasks for the full held-out test. Default "Dispense". Empty: no held-out test.
 #   CAP_GB         GPU memory that PyTorch gets, as on a 16 GB card. Default 15. 0: no cap.
 #   FLOAT32        1 also tries the first task in float32, to show whether it fits the cap. Default 0.
-#   NB_MODE        mode of the VLA notebook: samples (default) or heldout
+#   NB_MODE        mode of the VLA notebook: demo (default) or heldout
+#   NOTEBOOKS      default "bc_dagger_compounding_error compvla_hub_inference"
+#   AS_USERS       default "user": each notebook runs once. "user root": a second run with USER=root LOGNAME=root,
+#                  as on Kaggle, in its own folder notebook_<name>_<job>_root
 #   COMPVLA_HOME   venv, data sets and training runs of integrations/compvla/. Default $IMV_DATA/compvla
 #   STAGED         staged model repository without weights. Default $IMV_DATA/hf_staging/compvla-pi0-finetune
 #   SAMPLES        folder of the samples files. Default $IMV_DATA/hf_staging/compvla-pi0-finetune-samples/samples
@@ -45,7 +48,9 @@ TASKS=${TASKS:-Dispense Erase Pivot PnP}
 HELDOUT_TASKS=${HELDOUT_TASKS-Dispense}
 CAP_GB=${CAP_GB:-15}
 FLOAT32=${FLOAT32:-0}
-NB_MODE=${NB_MODE:-samples}
+NB_MODE=${NB_MODE:-demo}
+NOTEBOOKS=${NOTEBOOKS:-bc_dagger_compounding_error compvla_hub_inference}
+AS_USERS=${AS_USERS:-user}
 COMPVLA_HOME=${COMPVLA_HOME:-$IMV_DATA/compvla}
 STAGED=${STAGED:-$IMV_DATA/hf_staging/compvla-pi0-finetune}
 SAMPLES=${SAMPLES:-$IMV_DATA/hf_staging/compvla-pi0-finetune-samples/samples}
@@ -136,19 +141,24 @@ PYEOF
       ;;
     notebooks)
       layout
-      for name in bc_dagger_compounding_error compvla_hub_inference; do
-        RUN_DIR=$RUNS/notebook_${name}_$JOB
-        mkdir -p "$RUN_DIR"
-        cp "$KAGGLE/$name.ipynb" "$RUN_DIR/"
-        (
-          cd "$RUN_DIR"
-          env -u PYTHONPATH COMPVLA_PYTHON="$PY" COMPVLA_CODE="$REPO/third_party/CompVLA" COMPVLA_SOURCE="$LAYOUT" \
-            COMPVLA_DATA="$COMPVLA_HOME/datasets/lerobot_heldout" COMPVLA_MODE="$NB_MODE" COMPVLA_CAP_GB="$CAP_GB" \
-            COMPVLA_WORKERS="$WORKERS" \
-            pixi run --manifest-path "$REPO/pixi.toml" --frozen -e pora jupyter nbconvert --to notebook --execute \
-            "$name.ipynb" --output "$name.run.ipynb" --ExecutePreprocessor.timeout=5400
-        )
-        echo "[kaggle_imitation] notebook $name: done in $RUN_DIR"
+      for who in $AS_USERS; do
+        for name in $NOTEBOOKS; do
+          RUN_DIR=$RUNS/notebook_${name}_$JOB
+          IDENTITY=()
+          if [[ "$who" == "root" ]]; then RUN_DIR=${RUN_DIR}_root; IDENTITY=(USER=root LOGNAME=root); fi
+          mkdir -p "$RUN_DIR"
+          cp "$KAGGLE/$name.ipynb" "$RUN_DIR/"
+          start=$SECONDS
+          (
+            cd "$RUN_DIR"
+            env -u PYTHONPATH "${IDENTITY[@]}" COMPVLA_PYTHON="$PY" COMPVLA_CODE="$REPO/third_party/CompVLA" \
+              COMPVLA_SOURCE="$LAYOUT" COMPVLA_DATA="$COMPVLA_HOME/datasets/lerobot_heldout" COMPVLA_MODE="$NB_MODE" \
+              COMPVLA_CAP_GB="$CAP_GB" COMPVLA_WORKERS="$WORKERS" \
+              pixi run --manifest-path "$REPO/pixi.toml" --frozen -e pora jupyter nbconvert --to notebook --execute \
+              "$name.ipynb" --output "$name.run.ipynb" --ExecutePreprocessor.timeout=5400
+          )
+          echo "[kaggle_imitation] notebook $name as $who: $((SECONDS - start)) s, in $RUN_DIR"
+        done
       done
       ;;
     *)

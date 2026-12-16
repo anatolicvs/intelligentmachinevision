@@ -2,8 +2,9 @@
 
 ## Overview
 
-These 71 [marimo](https://marimo.io) notebooks teach the mathematics under robot learning.
-The topics are linear algebra, estimation, mapping, control, reinforcement learning, learning from demonstrations and one balancing robot.
+These 81 [marimo](https://marimo.io) notebooks teach the mathematics under robot learning.
+The topics are linear algebra, estimation, mapping, control and reinforcement learning.
+More topics are learning from demonstrations, language models, vision-language-action models and one balancing robot.
 In each notebook, the formula is the control.
 You drag a colored number inside the formula.
 A plot and the numbers in the text change at once.
@@ -147,6 +148,9 @@ On 2026-12-09, all 71 notebooks have the status `done`.
 | 09 | [Entropy-regularized RL and the SAC temperature](rl/09_soft_rl_entropy.py) | `reinforcement_learning/README.md` |
 | 10 | [Offline RL: distribution shift and conservative values](rl/10_offline_rl.py) | [`reinforcement_learning/offline_rl/README.md`](../reinforcement_learning/offline_rl/README.md) |
 | 11 | [Motion tracking rewards and multi-critic advantages (HALO)](rl/11_tracking_rewards_multi_critic.py) | [`integrations/asimov_1/README.md`](../integrations/asimov_1/README.md) |
+| 12 | [Offline actor-critic: three answers to actions that the data never shows](rl/12_offline_actor_critic.py) | [`reinforcement_learning/offline_actor_critic/README.md`](../reinforcement_learning/offline_actor_critic/README.md) |
+| 13 | [Offline to online: the unlearning dip, action chunks and the best of N draws](rl/13_offline_to_online.py) | [`reinforcement_learning/offline_to_online/README.md`](../reinforcement_learning/offline_to_online/README.md) |
+| 14 | [Language-model agents: a critic for each turn, or one score for the episode](rl/14_llm_agent_rl.py) | [`reinforcement_learning/llm_agent_rl/README.md`](../reinforcement_learning/llm_agent_rl/README.md) |
 
 #### Robot learning (`learning/`)
 
@@ -157,6 +161,31 @@ On 2026-12-09, all 71 notebooks have the status `done`.
 | 03 | [Diffusion and flow matching for actions](learning/03_diffusion_flow.py) | [`vla/README.md`](../vla/README.md) |
 | 04 | [Success rates and their error bars](learning/04_success_rate_intervals.py) | [`vla/libero_eval/README.md`](../vla/libero_eval/README.md), [`vla/vla_lab/benchmark_stats.py`](../vla/vla_lab/benchmark_stats.py) |
 | 05 | [Scaled dot-product attention](learning/05_attention.py) | [`vla/README.md`](../vla/README.md) |
+
+#### LLM post-training (`post_training/`)
+
+The notebooks carry the theory of the lesson [LLM post-training on your own GPUs](../reinforcement_learning/post_training/README.md). Its tests compare the functions of the notebooks with PyTorch.
+
+| No. | Notebook | Lesson in this repository |
+|---|---|---|
+| 01 | [Supervised fine-tuning: the loss mask and next-token cross-entropy](post_training/01_sft_masked_cross_entropy.py) | [`reinforcement_learning/post_training/README.md`](../reinforcement_learning/post_training/README.md), [`reinforcement_learning/post_training/losses.py`](../reinforcement_learning/post_training/losses.py) |
+| 02 | [LoRA: a low-rank correction of frozen weights](post_training/02_lora.py) | [`reinforcement_learning/post_training/README.md`](../reinforcement_learning/post_training/README.md), [`reinforcement_learning/post_training/local_session.py`](../reinforcement_learning/post_training/local_session.py) |
+| 03 | [DPO: the preference margin and a custom loss in two passes](post_training/03_dpo_preference_margin.py) | [`reinforcement_learning/post_training/README.md`](../reinforcement_learning/post_training/README.md), [`reinforcement_learning/post_training/losses.py`](../reinforcement_learning/post_training/losses.py) |
+| 04 | [GRPO: the group mean as baseline, and groups without a signal](post_training/04_grpo_group_advantage.py) | [`reinforcement_learning/post_training/README.md`](../reinforcement_learning/post_training/README.md), [`reinforcement_learning/llm_agent_rl/README.md`](../reinforcement_learning/llm_agent_rl/README.md) |
+| 05 | [One ratio, six policy losses: PPO, GRPO, CISPO, DRO, DPPO and importance sampling](post_training/05_policy_loss_variants.py) | [`reinforcement_learning/post_training/README.md`](../reinforcement_learning/post_training/README.md), [`reinforcement_learning/post_training/losses.py`](../reinforcement_learning/post_training/losses.py) |
+| 06 | [Distillation: forward KL, reverse KL and the per-token teacher signal](post_training/06_distillation_kl.py) | [`reinforcement_learning/post_training/README.md`](../reinforcement_learning/post_training/README.md), [`reinforcement_learning/post_training/losses.py`](../reinforcement_learning/post_training/losses.py) |
+| 07 | [Multi-turn episodes, stale policies and the price of waiting](post_training/07_multi_turn_stale_policies.py) | [`reinforcement_learning/post_training/README.md`](../reinforcement_learning/post_training/README.md), [`reinforcement_learning/post_training/losses.py`](../reinforcement_learning/post_training/losses.py) |
+| 08 | [Sampling temperature: a push that comes from the length of the answers](post_training/08_sampling_temperature.py) | [`reinforcement_learning/post_training/README.md`](../reinforcement_learning/post_training/README.md), [`reinforcement_learning/post_training/local_session.py`](../reinforcement_learning/post_training/local_session.py) |
+
+#### Vision-language-action models (`vla/`)
+
+The notebooks explain the three models of [openpi](https://github.com/Physical-Intelligence/openpi): pi0, pi0-FAST and pi0.5.
+
+| No. | Notebook | Lesson in this repository |
+|---|---|---|
+| 01 | [pi0: an action chunk as a flow from noise](vla/01_pi0_flow_policy.py) | [`integrations/openpi/README.md`](../integrations/openpi/README.md), [`integrations/openpi/tiny_pi.py`](../integrations/openpi/tiny_pi.py), [`fundamentals/flow_matching/README.md`](../fundamentals/flow_matching/README.md) |
+| 02 | [pi0-FAST: an action chunk as a short sentence](vla/02_pi0_fast_tokens.py) | [`integrations/openpi/README.md`](../integrations/openpi/README.md) |
+| 03 | [pi0.5: time in the norm layers, and knowledge insulation](vla/03_pi05_knowledge_insulation.py) | [`integrations/openpi/README.md`](../integrations/openpi/README.md), [`integrations/openpi/tiny_pi.py`](../integrations/openpi/tiny_pi.py) |
 
 #### Linear algebra (`linear_algebra/`)
 

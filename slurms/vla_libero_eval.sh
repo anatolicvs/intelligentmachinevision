@@ -52,6 +52,7 @@
 #   VIDEOS       failures (default) | all | none. Videos go to $OPENPI_ROOT/libero_eval/videos/<job>
 #   OPENPI_ROOT  Default $IMV_DATA/openpi
 #   CONFIG, CHECKPOINT   openpi config name and checkpoint directory. Default pi05_libero
+#   SERVER_ARGS  more options for vla/tools/libero_policy_server.py, for example "--norm zscore"
 # Outputs in OUT_DIR, with <tag> = <suite>_<job>:
 #   episodes_<tag>.jsonl   one JSON line for each episode (suite, task_id, task, trial, success, steps, seconds, seed, ...)
 #   run_<tag>.json         node, GPU, times, peak GPU memory, exit codes, commits
@@ -71,6 +72,7 @@ TASK_IDS=${TASK_IDS:-}
 VIDEOS=${VIDEOS:-failures}
 CONFIG=${CONFIG:-pi05_libero}
 CHECKPOINT=${CHECKPOINT:-$OPENPI_ROOT/checkpoints/$CONFIG}
+SERVER_ARGS=${SERVER_ARGS:-}
 PY=$OPENPI_ROOT/venv/bin/python
 LIBERO_PY=$OPENPI_ROOT/libero_venv/bin/python
 JOB=${SLURM_JOB_ID:-local}
@@ -128,7 +130,8 @@ trap cleanup EXIT
 # vla/tools/libero_policy_server.py makes the calls of openpi scripts/serve_policy.py, but listens on 127.0.0.1 only.
 PORT=${PORT:-$("$PY" -c "import socket; s = socket.socket(); s.bind(('127.0.0.1', 0)); print(s.getsockname()[1])")}
 T0=$(date +%s)
-"$PY" "$REPO/vla/tools/libero_policy_server.py" --config "$CONFIG" --dir "$CHECKPOINT" --port "$PORT" > "$SERVER_LOG" 2>&1 &
+# shellcheck disable=SC2086
+"$PY" "$REPO/vla/tools/libero_policy_server.py" --config "$CONFIG" --dir "$CHECKPOINT" --port "$PORT" $SERVER_ARGS > "$SERVER_LOG" 2>&1 &
 SERVER_PID=$!
 echo "[vla_libero_eval] server pid $SERVER_PID, port $PORT, log $SERVER_LOG"
 
@@ -179,7 +182,7 @@ cat > "$OUT_DIR/run_$TAG.json" <<EOF
 {
  "suite": "$SUITE", "job": "$JOB", "host": "$(hostname)", "gpu": "$GPU_NAME", "gpu_memory_total_mib": $GPU_TOTAL,
  "trials_per_task": $TRIALS, "seed": $SEED, "task_ids": "${TASK_IDS:-all}",
- "config": "$CONFIG", "checkpoint": "$CHECKPOINT", "openpi_commit": "$OPENPI_COMMIT", "libero_commit": "$LIBERO_COMMIT",
+ "config": "$CONFIG", "server_args": "$SERVER_ARGS", "checkpoint": "$CHECKPOINT", "openpi_commit": "$OPENPI_COMMIT", "libero_commit": "$LIBERO_COMMIT",
  "server_ready_seconds": $((T1 - T0)), "client_seconds": $((T2 - T1)), "wall_seconds": $((T2 - T0)),
  "gpu_peak_total_mib": $PEAK_TOTAL, "gpu_peak_server_mib": $PEAK_SERVER,
  "client_exit_code": $CLIENT_RC, "server_alive_at_end": $([[ "$SERVER_ALIVE" == "0" ]] && echo true || echo false),

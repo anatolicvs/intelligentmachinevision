@@ -11,6 +11,8 @@ paraphrases. `so101_sim.py deploy` runs the same two sets in the same order with
 DIR/deploy.json has the form of the deploy.json of `so101_sim.py deploy`. Each episode record also holds its index
 and the physics digest (SHA-256 of its observations and actions), so two runs can be compared bit for bit.
 DIR/frames.npz holds the frames of both cameras for the first episode of each goal and each set.
+DIR/cube_tracks.npz holds the cube centre (x, y, z in m) before each action of each episode, key <set>_<index>.
+Reading the cube position changes nothing in the simulation.
 """
 
 from __future__ import annotations
@@ -51,18 +53,23 @@ def main() -> int:
     goals = list(pins.SO101_GOALS)
     sets = {"train": (pins.SO101_INSTRUCTIONS, args.train), "paraphrase": (pins.SO101_PARAPHRASES, args.paraphrase)}
 
+    track = []  # the cube centre before each action of the current episode
+
     def act(obs, imgs):
+        track.append(scene.d.xpos[scene.cube].copy())
         o = obs["policy"][0].numpy().astype(np.float32)
         _, arrays = client.call({"op": "act"}, {"obs": o, **{f"images_{k}": v for k, v in imgs.items()}})
         return arrays["action"]
 
     result = {"policy": hello, "steps_per_episode": steps, "instruction_sets": {}}
-    frames = {}
+    frames, tracks = {}, {}
     for set_name, (texts, per_goal) in sets.items():
         records = []
         for i, goal, seed in data.episode_plan(pins.SO101_EVAL_SEED, per_goal, goals):
             client.call({"op": "reset", "instruction": texts[goal], "seed": seed})
+            track.clear()
             ep = so101_sim.run_episode(scene, act, goal, seed, steps, record=True, cams=True)
+            tracks[f"{set_name}_{i}"] = np.asarray(track, dtype=np.float32)
             r, arrays = ep["outcome"], ep["arrays"]
             r.update(episode=i, instruction=texts[goal],
                      physics_digest=data.digest({"obs": arrays["obs"], "actions": arrays["actions"]}))
@@ -81,6 +88,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     (out / "deploy.json").write_text(json.dumps(result, indent=1) + "\n")
     np.savez_compressed(out / "frames.npz", **frames)
+    np.savez_compressed(out / "cube_tracks.npz", **tracks)
     for set_name, block in result["instruction_sets"].items():
         s = block["summary"]["all"]
         print(f"[deploy] {set_name}: success {s['success']}/{s['episodes']}")

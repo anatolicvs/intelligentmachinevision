@@ -1,7 +1,10 @@
 """Builds the notebook mppi_path_tracking.ipynb from the files of this lesson.
 
-The notebook carries the lesson code in `%%writefile` cells. So it runs on Kaggle, on Colab and on a
-cluster node without a clone of this repository. Run from the repository root:
+The notebook is a guided demo: the track, the idea, one cycle by hand, the car driving past obstacles, the
+experiments with intervals over seeds, and a comparison with the results file of the lesson. It carries the
+lesson code in hidden `%%writefile` cells right after the intro, so it runs on Kaggle, on Colab and on a
+cluster node without a clone of this repository. The checks (exact LQR answer, controller parity) sit in an
+appendix. Run from the repository root:
 
     pixi run --frozen -e pora python -m fundamentals.mppi.build_notebook                 # writes the notebook
     pixi run --frozen -e pora python -m fundamentals.mppi.build_notebook --check         # exit 1: the notebook is old
@@ -39,40 +42,35 @@ MODULES = (
     "closed_loop/lqr.py",
 )
 
+RUN_TIME_FULL = "three to four minutes (182 to 233 s)"
+RUN_TIME_QUICK = "39 to 47 s"
+REPO_RESULTS = HERE / "figures" / "mppi_results.json"
+
 TITLE = """
-# MPPI: Steer a Car With 1000 Random Tries
+# MPPI: Steer a Car With a Thousand Random Guesses
 
-A model predictive controller (MPC) with a solver asks one hard question: which input sequence is the best?
-Model predictive path integral control (MPPI) asks 1000 easy questions: how good is this random input sequence?
-Then it takes the mean of the random sequences. A sequence with a low cost counts more.
+Picture a small car that has to follow a winding track, slow down for the bends and slip past obstacles that drift
+along its lane. A classic model predictive controller (MPC) handles this by solving an optimization problem in every
+control cycle: which sequence of accelerations and steering angles is the best one? Model predictive path integral
+control (MPPI) takes a lazier and surprisingly robust route. It invents a thousand random input sequences, drives each
+one through a model of the car, scores the result, and blends the sequences into a new plan, giving more say to the
+ones that scored well.
 
-This notebook builds MPPI from five small functions and tests it against an exact answer.
-Then it races MPPI against an iterative MPC on the same car, the same track and the same cost.
+In this notebook you build that loop from five small functions, watch it steer the car past moving obstacles, and
+then race it against an iterative MPC that solves a quadratic program in every cycle. Both controllers get the same
+car model, the same five-second horizon and the same cost, so every difference you see comes from the method.
 
-**Analogy.** A darts player aims at one point and throws 1000 darts with a shaky hand.
-A judge gives each dart a score. Then the player moves the aim to the mean position of the darts.
-A dart with a good score pulls the aim more. The next round starts at the new aim.
-The aim is the plan, the shaky hand is the noise, and the judge is the cost function.
+Everything runs on the CPU. The full set of experiments took __FULL_TIME__ in our tests with four worker processes,
+the number of cores of a free Kaggle CPU session. Set `QUICK = True` in the first code cell for a short run with
+fewer seeds (__QUICK_TIME__ in our tests). If JAX finds a GPU or a TPU, the timing section also shows what an accelerator buys.
+"""
 
-| Item | Value |
-|---|---|
-| Algorithm | Williams et al., "Information Theoretic MPC for Model-Based Reinforcement Learning", arXiv 1707.02342, Algorithms 1 and 2 |
-| Teaching form | The four steps and the animation of the sampled paths of `MizuhoAOKI/python_simple_mppi` (MIT), commit `ee3e3bf` |
-| Code | Our own, written from the equations. The notebook holds no code of that repository. |
-| License of the code | Apache-2.0 |
-| Machine | A CPU is sufficient. Section 9 tells you what a GPU or a TPU changes. |
-| Reduced mode | Set `QUICK = True` in the first code cell, or set the environment variable `MPPI_QUICK=1`. |
+SETUP_TEXT = """
+## Setting up
 
-## How to run it
-
-| Place | Steps |
-|---|---|
-| Kaggle | Upload the notebook and switch the internet on. Select an accelerator if you want one. Then select "Run All". |
-| Colab or a laptop | Open the notebook and run all cells. The second code cell installs a package only when it is missing. |
-| Cluster node | `jupyter nbconvert --to notebook --execute mppi_path_tracking.ipynb --output run.ipynb` |
-
-Each experiment cell prints its numbers and shows its figure.
-Section 11 prints the headline numbers again and writes all numbers to `mppi_out/mppi_results.json`.
+The first cell holds the switches you may want to change. The cells after it are hidden on Kaggle: they install
+CVXPY and OSQP when they are missing, ask JAX which device it sees, and write the lesson code (thirteen small Python
+files) into the folder `lesson_src`, so the notebook needs nothing but itself.
 """
 
 SETTINGS = '''
@@ -80,21 +78,20 @@ import os
 import sys
 import time
 
-T_START = time.time()
 QUICK = os.environ.get("MPPI_QUICK", "0") == "1"  # True: fewer samples, seeds and scenes
-OUT = os.environ.get("MPPI_OUT", "mppi_out")  # folder for the figures and the results file
-HOST = os.environ.get("MPPI_HOST", "notebook")  # label of this machine in the results file
+OUT = os.environ.get("MPPI_OUT", "mppi_out")  # figures, animations and the results file go here
+HOST = os.environ.get("MPPI_HOST", "notebook")  # a label for this machine in the results file
 
+T_START = time.time()
 # One thread for each process: the experiments start one process for each closed-loop run.
 for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(name, "1")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")  # JAX takes GPU memory only when it needs it
 if os.environ.get("MPPI_DEVICE", "auto") == "cpu":  # MPPI_DEVICE=cpu keeps JAX off the accelerator
     os.environ["JAX_PLATFORMS"] = "cpu"
-
 CORES = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1)
 WORKERS = int(os.environ.get("MPPI_WORKERS", max(1, min(16, CORES))))
-print(f"quick mode: {QUICK}; cores for this process: {CORES}; worker processes: {WORKERS}; output folder: {OUT}")
+print(f"quick mode: {QUICK}, {CORES} CPU cores, {WORKERS} worker processes for the experiments")
 '''
 
 INSTALL = '''
@@ -103,7 +100,7 @@ import subprocess
 
 NEEDED = {"numpy": "numpy", "scipy": "scipy", "matplotlib": "matplotlib", "PIL": "pillow", "cvxpy": "cvxpy",
           "osqp": "osqp"}
-OPTIONAL = {"jax": "jax"}  # the fast engine of section 9; the lesson runs without it
+OPTIONAL = {"jax": "jax"}  # the fast engine of the timing section; the lesson runs without it
 
 
 def install_missing(packages, needed):
@@ -135,152 +132,124 @@ def pick_device():
 
 
 DEVICE, device_text = pick_device()
-print(f"device for the JAX engine: {DEVICE}")
-print(device_text)
+print(f"device for the JAX engine: {DEVICE} ({device_text})")
 '''
-
-CODE_INTRO = """
-## 1. The lesson code
-
-The next cells write the code of the lesson to the folder `lesson_src`. Thus the notebook needs no other file.
-Read `mppi/core.py` first. It holds the five stages of one cycle.
-
-| File | Content |
-|---|---|
-| `mppi/core.py` | One MPPI cycle in NumPy: sample, roll out, cost, weights, update |
-| `mppi/car.py` | The car model, the input limits and the cost, written once for NumPy and for JAX |
-| `mppi/core_jax.py` | The same cycle in JAX: `vmap` over the samples and `jit` for the full cycle |
-| `mppi/controller.py`, `mppi/simulate.py` | The controller of the car and the closed loop |
-| `mppi/viz.py`, `mppi/experiments.py` | The drawings and the experiments E1 to E7 |
-| `iterative_mpc/*.py` | The baseline: car model, spline path, obstacles and an MPC with a solver (CVXPY and OSQP) |
-| `closed_loop/lqr.py` | The exact answer for the linear test: the Riccati recursion |
-"""
 
 IMPORTS = '''
 sys.path.insert(0, os.path.abspath("lesson_src"))
 os.environ["PYTHONPATH"] = os.path.abspath("lesson_src") + os.pathsep + os.environ.get("PYTHONPATH", "")
 
+import base64
+import json
+
 import numpy as np
-from IPython.display import Image, display
+from IPython.display import HTML, Image, display
+from scipy import stats
 
 from fundamentals.iterative_mpc import scene
 from fundamentals.iterative_mpc.model import step
 from fundamentals.iterative_mpc.path import reference
-from fundamentals.mppi import car, core
+from fundamentals.mppi import car, core, viz
 from fundamentals.mppi import experiments as E
 from fundamentals.mppi.controller import CAR_CONFIG, CarMppi
 
+os.makedirs(OUT, exist_ok=True)
 results = {}
-print("lesson code:", os.path.relpath(os.path.dirname(E.__file__)))
-print("numbers of the car controller:", CAR_CONFIG)
+
+
+def show_gif(path):
+    """Shows an animated GIF below the cell as an inline HTML image, which every notebook viewer plays."""
+    with open(path, "rb") as handle:
+        data = base64.b64encode(handle.read()).decode()
+    display(HTML(f'<img src="data:image/gif;base64,{data}">'))
+
+
+def interval95(mean, std_over_seeds, seeds):
+    """95 % t-interval of a mean over seeds. `std_over_seeds` is the plain standard deviation (ddof 0)."""
+    if seeds < 2:
+        return float("nan"), float("nan")
+    half = stats.t.ppf(0.975, seeds - 1) * std_over_seeds / np.sqrt(seeds - 1)
+    return mean - half, mean + half
 '''
 
-CYCLE = """
-## 2. One cycle has five stages
+TRACK_TEXT = """
+## The car and the track
 
-MPPI keeps one plan: one input for each of the next $`T`$ steps.
-One cycle makes the plan better and gives its first input to the car.
+The car is a kinematic bicycle: a position, a speed and a heading, driven by an acceleration and a steering angle.
+Both inputs have hard limits, and so has their rate of change, so the controller cannot simply jerk the wheel.
+The track is a spline through ten waypoints, and three round obstacles creep along it. The next cell draws the scene
+and prints the numbers the controller works with.
+"""
 
-### Stage 1: sample
+TRACK_CODE = '''
+plt = viz._pyplot()
+track, problem = E.make_track(), car.CarProblem()
+obstacles_now = scene.obstacle_states(scene.OBSTACLES, track, 0.0)
+fig, ax = plt.subplots(figsize=(8.0, 4.8), dpi=110)
+viz.draw_track(ax, track, problem.track_inner)
+viz.draw_obstacles(ax, obstacles_now, clearance=problem.clearance)
+for x, y, radius, vx, vy in obstacles_now:
+    ax.annotate("", xy=(x + 6 * vx, y + 6 * vy), xytext=(x, y), arrowprops={"arrowstyle": "->", "color": "#d64545"})
+viz.draw_car(ax, scene.START)
+ax.plot(*track.xy[:, -1], "*", color="k", markersize=12, label="goal")
+ax.set_title("The track, the lane edges, the obstacles at t = 0 (arrows: 6 s of their motion) and the car", fontsize=9)
+ax.legend(fontsize=7, loc="lower left")
+fig.tight_layout()
+fig.savefig(f"{OUT}/track.png")
+plt.close(fig)
+display(Image(f"{OUT}/track.png"))
+print(f"track length {track.length:.1f} m, target speed {scene.TARGET_SPEED} m/s, {len(scene.OBSTACLES)} obstacles")
+print(f"limits: acceleration {problem.max_acc} m/s^2, steering {np.degrees(problem.max_steer):.1f} deg, "
+      f"steering rate {np.degrees(problem.max_d_steer):.1f} deg/s")
+print(f"plan: {CAR_CONFIG.horizon} steps of {problem.dt} s, {CAR_CONFIG.samples} random tries in each cycle")
+'''
 
-The controller makes $`K`$ copies of the plan and adds random numbers to each copy.
-A larger noise searches a wider area around the plan.
+IDEA_TEXT = """
+## The idea in five lines
 
-```math
-\\textcolor{#168874}{v_t^k} = \\textcolor{#3078db}{u_t} + \\textcolor{#bd601c}{\\epsilon_t^k}, \\qquad \\epsilon_t^k \\sim \\mathcal{N}(0, \\textcolor{#bd601c}{\\Sigma})
-```
+MPPI keeps one plan, an input $`u_t`$ for each of the next $`T`$ steps, and improves it once per control cycle:
 
-```math
-% legend
-\\begin{aligned}
-\\textcolor{#168874}{v_t^k} &\\quad \\textcolor{#168874}{\\textbf{try}\\text{: input of sample k at step t}}
-\\\\ \\textcolor{#3078db}{u_t} &\\quad \\textcolor{#3078db}{\\textbf{plan}\\text{: the input sequence of the last cycle}}
-\\\\ \\textcolor{#bd601c}{\\epsilon_t^k} &\\quad \\textcolor{#bd601c}{\\textbf{noise}\\text{: the random change of one input}}
-\\\\ \\textcolor{#bd601c}{\\Sigma} &\\quad \\textcolor{#bd601c}{\\textbf{noise covariance}\\text{: how wide the search is}}
-\\end{aligned}
-```
-
-### Stages 2 and 3: roll out and cost
-
-The model drives each try for $`T`$ steps. The cost function gives each drive one number.
-A low number is good: the car stays near the path and uses small inputs.
-
-```math
-x_{t+1}^k = \\textcolor{#7d6cc4}{F}\\big(x_t^k,\\ \\textcolor{#7d6cc4}{g}(\\textcolor{#168874}{v_t^k})\\big), \\qquad \\textcolor{#168874}{S_k} = \\phi(x_T^k) + \\sum_{t=0}^{T-1} \\Big( c(x_t^k) + \\textcolor{#c05192}{\\gamma}\\, u_t^{\\top} \\Sigma^{-1} v_t^k \\Big)
-```
-
-```math
-% legend
-\\begin{aligned}
-\\textcolor{#7d6cc4}{F} &\\quad \\textcolor{#7d6cc4}{\\textbf{model}\\text{: one time step of the car}}
-\\\\ \\textcolor{#7d6cc4}{g} &\\quad \\textcolor{#7d6cc4}{\\textbf{limits}\\text{: clips the input to the car limits}}
-\\\\ \\textcolor{#168874}{v_t^k} &\\quad \\textcolor{#168874}{\\textbf{try}\\text{: input of sample k at step t}}
-\\\\ \\textcolor{#168874}{S_k} &\\quad \\textcolor{#168874}{\\textbf{cost}\\text{: one number for each rollout}}
-\\\\ \\textcolor{#c05192}{\\gamma} &\\quad \\textcolor{#c05192}{\\textbf{input price}\\text{: 0 for the car of this lesson}}
-\\end{aligned}
-```
-
-### Stage 4: weights
-
-The controller turns the $`K`$ costs into $`K`$ weights that sum to 1.
-The temperature $`\\lambda`$ sets how much the best tries dominate.
+1. Sample $`K`$ noisy copies of the plan, $`v^k_t = u_t + \\epsilon^k_t`$ with Gaussian noise $`\\epsilon^k_t`$.
+2. Drive each copy through the car model for $`T`$ steps (a rollout).
+3. Give each rollout one cost $`S_k`$: distance to the path, speed error, input size, and a stiff price for every
+   meter inside the safety distance of an obstacle or outside the lane.
+4. Turn the costs into weights that sum to one, with a temperature $`\\lambda`$:
 
 ```math
-\\textcolor{#c05192}{w_k} = \\frac{\\exp\\!\\big(-\\frac{1}{\\textcolor{#c05192}{\\lambda}}\\,(\\textcolor{#168874}{S_k} - \\textcolor{#7d6cc4}{\\rho})\\big)}{\\sum_{j=1}^{K} \\exp\\!\\big(-\\frac{1}{\\lambda}\\,(S_j - \\rho)\\big)}, \\qquad \\rho = \\min_j S_j
+w_k = \\frac{\\exp\\big(-(S_k - \\rho)/\\lambda\\big)}{\\sum_j \\exp\\big(-(S_j - \\rho)/\\lambda\\big)}, \\qquad \\rho = \\min_j S_j
 ```
 
-```math
-% legend
-\\begin{aligned}
-\\textcolor{#c05192}{w_k} &\\quad \\textcolor{#c05192}{\\textbf{weight}\\text{: the share of try k in the update}}
-\\\\ \\textcolor{#c05192}{\\lambda} &\\quad \\textcolor{#c05192}{\\textbf{temperature}\\text{: small trusts only the best tries}}
-\\\\ \\textcolor{#168874}{S_k} &\\quad \\textcolor{#168874}{\\textbf{cost}\\text{: one number for each rollout}}
-\\\\ \\textcolor{#7d6cc4}{\\rho} &\\quad \\textcolor{#7d6cc4}{\\textbf{lowest cost}\\text{: keeps the largest exponential at 1}}
-\\end{aligned}
-```
+5. Move the plan by the weighted mean of the noise, smoothed along time: $`u_t \\leftarrow u_t + \\mathrm{smooth}\\big(\\sum_k w_k \\epsilon^k_t\\big)`$.
 
-### Stage 5: update
+The car receives $`u_0`$, the plan shifts by one step, and the next cycle starts from there. Subtracting the lowest
+cost $`\\rho`$ changes nothing mathematically, but it keeps the largest exponential at exactly one, so the sum can
+never underflow to zero however large the costs get.
 
-The new plan is the old plan plus the weighted mean of the noise.
-A moving average along the time axis makes this step smooth.
-
-```math
-\\textcolor{#3078db}{u_t} \\leftarrow u_t + \\textcolor{#7d6cc4}{\\mathrm{smooth}}\\Big(\\sum_{k=1}^{K} \\textcolor{#c05192}{w_k}\\, \\textcolor{#bd601c}{\\epsilon_t^k}\\Big)
-```
-
-```math
-% legend
-\\begin{aligned}
-\\textcolor{#3078db}{u_t} &\\quad \\textcolor{#3078db}{\\textbf{plan}\\text{: the input sequence that the controller keeps}}
-\\\\ \\textcolor{#7d6cc4}{\\mathrm{smooth}} &\\quad \\textcolor{#7d6cc4}{\\textbf{moving average}\\text{: mean over some neighbor steps}}
-\\\\ \\textcolor{#c05192}{w_k} &\\quad \\textcolor{#c05192}{\\textbf{weight}\\text{: the share of try k in the update}}
-\\\\ \\textcolor{#bd601c}{\\epsilon_t^k} &\\quad \\textcolor{#bd601c}{\\textbf{noise}\\text{: the random change of one input}}
-\\end{aligned}
-```
-
-The car gets the first input $`u_0`$. Then the plan moves one step: the controller drops $`u_0`$ and repeats the last input.
-
-**Do.** Run the next cell. It computes the weights of five costs for three temperatures.
+The temperature is the knob that matters most. The next cell feeds five made-up costs through step 4 at three
+temperatures and counts how many tries effectively take part, $`1/\\sum_k w_k^2`$.
 """
 
 WEIGHTS_BY_HAND = '''
 costs = np.array([3.0, 4.0, 5.0, 9.0, 30.0])
-print("costs:              ", costs)
+print("costs:", costs)
 for temperature in (0.1, 2.0, 1000.0):
     weights = core.information_weights(costs, temperature)
     print(f"temperature {temperature:6.1f}: weights {np.round(weights, 3)}, tries that count: "
           f"{core.effective_samples(weights):.2f}")
 '''
 
-CYCLE_OBSERVE = """
-**Observe.** The lowest temperature puts all the weight on the best try. The highest temperature gives equal weights.
-The number of tries that count is $`1 / \\sum_k w_k^2`$. It is 1 for one winner and $`K`$ for equal weights.
+CYCLE_TEXT = """
+A cold temperature hands all the weight to the single best try, so the plan would jump around with the noise of one
+sample. A hot temperature averages everything equally and the plan barely moves. Somewhere in between, a few dozen
+good tries pull the plan together.
 
-**Do.** Run the next cell. It drives the car for 16 cycles. Then it runs one cycle by hand, one stage on each line.
+Now the real thing. The next cell lets the controller drive the car for 16 cycles so that it is moving and has a
+plan, then runs one full cycle by hand, one line per step, with 1000 tries over 25 steps. The picture and the short
+animation below it show that cycle in five moments: the old plan, a sample of the rollouts, their weights (dark pink
+means heavy), the new plan, and the step the car takes.
 """
 
 CYCLE_BY_HAND = '''
-track = E.make_track()
 mppi = CarMppi(seed=0)  # 1000 samples, 25 steps of 0.2 s
 state, hint = np.array(scene.START, dtype=float), None
 for _ in range(16):  # drive 16 cycles first: then the car moves and the controller has a plan
@@ -290,247 +259,258 @@ ref, hint = reference(track, state, scene.TARGET_SPEED, mppi.horizon, mppi.dt, h
 config, model = mppi.config, mppi.car
 plan_before, last_input = mppi.engine.nominal.copy(), mppi.last_input.copy()
 
-noise = core.sample_noise(np.random.default_rng(0), config.samples, config.horizon, config.sigma)  # stage 1
+noise = core.sample_noise(np.random.default_rng(0), config.samples, config.horizon, config.sigma)  # 1. sample
 tries = core.perturb(plan_before, noise)
-states, applied = car.rollout(model, state, tries, last_input)  # stage 2
-costs = car.total_cost(np, model, states, applied, ref, last_input, car.NO_OBSTACLES, car.NO_MASK)  # stage 3
-weights = core.information_weights(costs, config.temperature)  # stage 4
-plan_after = core.weighted_update(plan_before, noise, weights, config.smooth_window)  # stage 5
+states, applied = car.rollout(model, state, tries, last_input)  # 2. roll out
+costs = car.total_cost(np, model, states, applied, ref, last_input, car.NO_OBSTACLES, car.NO_MASK)  # 3. cost
+weights = core.information_weights(costs, config.temperature)  # 4. weights
+plan_after = core.weighted_update(plan_before, noise, weights, config.smooth_window)  # 5. update
 
 print("tries:", tries.shape, " rollouts:", states.shape, " costs:", costs.shape)
-print(f"cost of the best try: {costs.min():.1f}; median cost: {np.median(costs):.1f}")
+print(f"cost of the best try: {costs.min():.1f}, median cost: {np.median(costs):.1f}")
 print(f"tries that count: {core.effective_samples(weights):.1f} of {config.samples}")
-print("first input of the new plan [acceleration, steering]:", np.round(plan_after[0], 3))
-same = np.allclose(mppi.plan(state, ref, noise=noise).raw_inputs, plan_after)
-print("the controller class gives the same plan:", same)
+print("first input of the new plan [acceleration m/s^2, steering rad]:", np.round(plan_after[0], 3))
 
 E.cycle_animation(OUT)
 display(Image(filename=os.path.join(OUT, "00_one_cycle.png")))
+show_gif(os.path.join(OUT, "08_one_cycle.gif"))
+'''
+
+DRIVE_TEXT = """
+Only a small fraction of the thousand tries carries real weight, and their blend already points the car along the
+path.
+
+## Watch it drive
+
+Here is the controller in action for a stretch of the track with the moving obstacles. The car sits in the middle of
+each frame. The fan shows a sample of the rollouts of that cycle, shaded by weight, the green line is the plan it
+settles on, and the blue line is the path driven so far. On the right, a small map shows where the car is on the
+whole track, and two bars show the steering angle and the acceleration. Keep an eye on the fan when an obstacle comes
+close.
+"""
+
+DRIVE_CODE = '''
+sizes, seconds = E.drive_animation(OUT, QUICK)
+results["animations"] = {"files_bytes": sizes, "drive_seconds": seconds}
+print(f"{seconds:.0f} s of driving, animation of {sizes['09_drive.gif'] / 1e3:.0f} kB")
+show_gif(os.path.join(OUT, "09_drive.gif"))
 '''
 
 E1_TEXT = """
-**Observe.** The last line says `True`: the controller class runs the same five stages.
-The image shows this cycle in five moments. A dark pink rollout has a large weight.
+Rollouts that would cut through the safety ring of an obstacle turn pale: their cost is huge, so their weight is
+practically zero, and the plan swings to the side where the dark rollouts are. Nobody told the controller which side
+to pass on; the weights decided.
 
-## 3. The temperature decides how many tries count
+## How hot should it be?
 
-The next cell weighs the 1000 costs of one real cycle with five temperatures.
-
-**Do.** Run the cell. Read the column `effective_samples`.
+The animation used a temperature of 10. The next cell takes the thousand costs of one real cycle and weighs them at
+five temperatures, to show how many tries take part in each case.
 """
 
 E1_CODE = '''
 figure = E.run_experiment("E1", results, QUICK, WORKERS, OUT)
 for row in results["E1_weights"]["rows"]:
-    print(row)
-display(Image(filename=str(figure)))
-'''
-
-E2_TEXT = """
-**Observe.** A low temperature keeps one or two tries. Then the plan follows one noisy try, and the inputs shake.
-A high temperature keeps hundreds of tries. Then the plan is smooth, but it reacts too little to the path.
-
-## 4. A test with an exact answer
-
-How do you know that the code is right? Use a problem that has an exact answer.
-For a linear model, a quadratic cost and no limits, the Riccati recursion gives the best inputs.
-
-With many samples, MPPI goes to the plan that minimizes the cost plus a price on the inputs.
-The temperature and the noise set this price. So the exact answer is an LQR with the input price $`R`$.
-
-```math
-\\textcolor{#3078db}{U^{*}} = \\arg\\min_{V} \\Big( \\textcolor{#168874}{S(V)} + \\frac{\\textcolor{#c05192}{\\lambda}}{2} \\sum_{t=0}^{T-1} v_t^{\\top} \\textcolor{#bd601c}{\\Sigma}^{-1} v_t \\Big) \\quad\\Rightarrow\\quad \\textcolor{#c05192}{R} = \\frac{\\lambda}{2\\,\\sigma^{2}}
-```
-
-```math
-% legend
-\\begin{aligned}
-\\textcolor{#3078db}{U^{*}} &\\quad \\textcolor{#3078db}{\\textbf{target plan}\\text{: where MPPI goes with many samples}}
-\\\\ \\textcolor{#168874}{S(V)} &\\quad \\textcolor{#168874}{\\textbf{cost}\\text{: the number of one input sequence}}
-\\\\ \\textcolor{#c05192}{\\lambda} &\\quad \\textcolor{#c05192}{\\textbf{temperature}\\text{: a larger value makes inputs expensive}}
-\\\\ \\textcolor{#bd601c}{\\Sigma} &\\quad \\textcolor{#bd601c}{\\textbf{noise covariance}\\text{: a wide search makes inputs cheap}}
-\\\\ \\textcolor{#c05192}{R} &\\quad \\textcolor{#c05192}{\\textbf{input price}\\text{: the weight in the LQR cost}}
-\\end{aligned}
-```
-
-The test uses a double integrator and the setting `alpha = 0`, which gives $`\\gamma = \\lambda`$.
-
-**Do.** Run the cell. It repeats the cycle at one state and compares the plan with the LQR inputs.
-"""
-
-E2_CODE = '''
-figure = E.run_experiment("E2", results, QUICK, WORKERS, OUT)
-for row in results["E2_lqr"]["rows"]:
-    print(row)
-print("slope of log(error) against log(samples):", results["E2_lqr"]["slope_log_error_against_log_samples"])
+    print(f"temperature {row['temperature']:>7g}: tries that count {row['effective_samples']:7.1f}")
 display(Image(filename=str(figure)))
 '''
 
 E3_TEXT = """
-**Observe.** The error falls when the number of samples grows. The slope is near -0.5.
-This is the Monte Carlo rate: 100 times more samples give an error that is 10 times smaller.
+At the lowest temperature one or two tries carry the whole update, and at the highest almost all of them do. Both
+ends are bad for driving: the first makes the steering nervous, the second makes the plan sluggish.
 
-## 5. The car: samples, temperature, noise and smoothing
+## Samples, temperature, noise and smoothing on a full lap
 
-Now the car drives one lap of the track without obstacles. The cell changes one number at a time.
-
-**Do.** Run the cell. Compare the pink line with the dashed MPC line in the first panel.
+Now the car drives a full lap without obstacles, once for each setting and several seeds per setting, and we measure
+how far it strays from the path (the cross-track error, RMS over the lap). The first panel varies the number of
+samples and shows the iterative MPC as a dashed line for reference; the other panels change one knob at a time.
 """
 
 E3_CODE = '''
 figure = E.run_experiment("E3", results, QUICK, WORKERS, OUT)
-print("iterative MPC, cross-track error RMS (m):", results["E3_samples"]["mpc_cte_rmse_m"])
-for row in results["E3_samples"]["by_samples"]:
-    print({key: row[key] for key in ("samples", "cte_rmse_m", "cte_rmse_std", "steer_change_rms_deg", "reached_share")})
-for name, rows in results["E3_samples"]["knobs"].items():
-    print(name, [(row["value"], round(row["cte_rmse_m"], 4), round(row["steer_change_rms_deg"], 2)) for row in rows])
+e3 = results["E3_samples"]
+print(f"iterative MPC: cross-track error RMS {e3['mpc_cte_rmse_m']:.3f} m")
+print(f"MPPI over {e3['seeds']} seeds, mean and 95 % interval of the cross-track error RMS:")
+for row in e3["by_samples"]:
+    low, high = interval95(row["cte_rmse_m"], row["cte_rmse_std"], row["seeds"])
+    print(f"  {row['samples']:>6d} samples: {row['cte_rmse_m']:.3f} m  [{low:.3f}, {high:.3f}]   "
+          f"steering change {row['steer_change_rms_deg']:.2f} deg per cycle, laps finished {row['reached_share']:.0%}")
+for name, rows in e3["knobs"].items():
+    print(f"{name}: " + ", ".join(f"{row['value']} -> {row['cte_rmse_m']:.3f} m" for row in rows))
 display(Image(filename=str(figure)))
 '''
 
 E4_TEXT = """
-**Observe.** More samples give a smaller tracking error, and then the curve gets flat.
-The temperature and the noise each have a middle value that is best.
-A longer smoothing window gives a smoother steering input. In the full run, the error grows from a window of 3 steps on.
+More samples help at first. In the full run, which goes up to ten thousand samples, the curve flattens beyond a
+few thousand tries: the lap barely improves while each cycle gets more expensive. The temperature and the noise each have a sweet spot in the middle, and a longer
+smoothing window buys smoother steering at some cost in accuracy.
 
-## 6. MPPI against the iterative MPC
+## MPPI against the iterative MPC
 
-The baseline is an iterative MPC. It makes the car model linear around its last plan.
-Then it solves a quadratic program (QP) with the solver OSQP.
-Both controllers use the same model, the same horizon and the same cost weights.
-
-**Do.** Run the cell. The third panel repeats the planning at one state and shows the cost of the plan.
+The baseline linearizes the car around its last plan and solves one quadratic program with OSQP in every cycle.
+It is the controller of the previous lesson, with the same model, horizon and
+weights as MPPI. The cell drives one lap with each, several seeds for MPPI, and then compares the quality of a single
+plan: from a few fixed states it lets MPPI improve its plan for many rounds and prices the result with the true cost,
+next to the converged MPC plan.
 """
 
 E4_CODE = '''
 figure = E.run_experiment("E4", results, QUICK, WORKERS, OUT)
-keys = ("cte_rmse_m", "cte_max_m", "heading_rmse_deg", "time_s", "steer_change_rms_deg", "driven_cost")
-print("iterative MPC:", {key: results["E4_comparison"]["mpc"][key] for key in keys})
-print("MPPI (mean): ", {key: results["E4_comparison"]["mppi"][key] for key in keys})
-for row in results["E4_comparison"]["gap"]:
-    print("state", row["state"], "converged MPC plan cost", row["mpc_cost_converged"],
-          [(entry["samples"], entry["cost_after_all"]) for entry in row["mppi"]])
+e4 = results["E4_comparison"]
+mpc, mppi_mean = e4["mpc"], e4["mppi"]
+low, high = interval95(mppi_mean["cte_rmse_m"], mppi_mean["cte_rmse_std"], mppi_mean["seeds"])
+print(f"iterative MPC:  cross-track error RMS {mpc['cte_rmse_m']:.3f} m, largest {mpc['cte_max_m']:.2f} m, "
+      f"steering change {mpc['steer_change_rms_deg']:.2f} deg per cycle, lap time {mpc['time_s']:.1f} s")
+print(f"MPPI, {mppi_mean['seeds']} seeds: cross-track error RMS {mppi_mean['cte_rmse_m']:.3f} m "
+      f"[95 % interval {low:.3f}, {high:.3f}], largest {mppi_mean['cte_max_m']:.2f} m, "
+      f"steering change {mppi_mean['steer_change_rms_deg']:.2f} deg per cycle, lap time {mppi_mean['time_s']:.1f} s")
+for row in e4["gap"]:
+    print(f"plan from state {np.round(row['state'], 2)}: converged MPC cost {row['mpc_cost_converged']:.1f}; MPPI after "
+          f"{row['mppi'][0]['rounds']} rounds: " + ", ".join(f"{entry['samples']} samples -> {entry['cost_after_all']:.1f}"
+                                                              for entry in row["mppi"]))
 display(Image(filename=str(figure)))
 '''
 
 E5_TEXT = """
-**Observe.** Both controllers drive the lap. The MPC has the smaller tracking error and the smoother steering.
-The plan of MPPI stays more expensive than the converged MPC plan, because each plan is a noisy mean.
-More samples close only a part of this gap.
+On a clean lap the MPC wins: it tracks the path more tightly and steers more smoothly, because each of its plans is
+a real optimum, while each MPPI plan is a noisy average. In the lesson's full run even ten thousand samples left
+MPPI's plan noticeably more expensive than the converged MPC plan from the same state. That is the honest price of the sampling approach.
 
-## 7. Obstacles
+## Obstacles
 
-The MPC needs a convex problem. So a rule must select the side of the obstacle before the solver starts.
-MPPI needs no such rule. Its cost uses the true distance to the obstacle circle.
-It can also take all obstacles at once, because one more obstacle is one more term in the cost.
-
-**Do.** Run the cell. The lower panels show the free distance between the car and the nearest obstacle.
+Where MPPI earns its keep is in messy costs. The MPC needs a convex problem, so before the solver starts a rule must
+decide on which side of an obstacle the car will pass and turn that into a corridor. MPPI simply prices the true
+distance to each obstacle circle inside its cost, and it can take all obstacles into account at once, because one more
+obstacle is just one more term. The cell runs several scenes; the lower panels show the free distance between the car and
+the nearest obstacle over time, with the safety margin of 0.15 m as a line.
 """
 
 E5_CODE = '''
 figure = E.run_experiment("E5", results, QUICK, WORKERS, OUT)
 for name, entry in results["E5_obstacles"]["scenes"].items():
-    print(f"{name}: MPC smallest free distance {entry['mpc']['min_clearance_m']:.3f} m; "
-          f"MPPI nearest {entry['mppi_nearest']['min_clearance_m']}; MPPI all {entry['mppi_all']['min_clearance_m']}; "
-          f"MPPI runs that touch: {entry['mppi_nearest']['runs_that_touch']} and {entry['mppi_all']['runs_that_touch']}; "
-          f"share of the MPPI runs at the goal: {entry['mppi_nearest']['reached_share']} and "
-          f"{entry['mppi_all']['reached_share']}")
+    near, every = entry["mppi_nearest"], entry["mppi_all"]
+    print(f"{name}: smallest free distance MPC {entry['mpc']['min_clearance_m']:.3f} m; "
+          f"MPPI (nearest obstacle) {near['min_clearance_m']['min']:.3f} to {near['min_clearance_m']['max']:.3f} m; "
+          f"MPPI (all obstacles) {every['min_clearance_m']['min']:.3f} to {every['min_clearance_m']['max']:.3f} m; "
+          f"runs that touch an obstacle: {near['runs_that_touch']} and {every['runs_that_touch']}; "
+          f"runs at the goal: {near['reached_share']:.0%} and {every['reached_share']:.0%}")
 display(Image(filename=str(figure)))
 '''
 
 E7_TEXT = """
-**Observe.** Read the smallest free distance of each controller, and compare it with the safety margin of 0.15 m.
-Both controllers pay the same price for each meter inside the margin.
-The MPC has this price on the slack of a corridor bound. MPPI has it as a penalty on the distance to the circle.
-In the full run, the MPC stays out of the margin, and some MPPI runs go into it.
-Read `reached_share` too: a value below 1 means that one run did not reach the goal.
+Both controllers pay the same price per meter inside the safety margin: the MPC on the slack of its corridor bound,
+MPPI as a penalty in its cost. A penalty is a price, not a wall, so a controller may pay it when everything else is
+more expensive. In the lesson's reference run the MPC stayed out of the margin while several MPPI runs dipped a few
+centimeters into it, so the number of runs that actually touch an obstacle is the line to read first. A share of
+runs at the goal below 100 % means that a run stopped in front of an obstacle instead of passing it.
 
-## 8. A start with the wrong heading
+## A start facing the wrong way
 
-The car starts on the path, but it looks 90, 135 or 180 degrees away from the path direction.
-The MPC model is a linear copy of the car near the last plan. A large turn is far from that copy.
-MPPI drives the true model. So it can find a plan that no small change of the last plan gives.
-
-**Do.** Run the cell. The red dots mark the points where the car drives backward.
+The last driving test is nasty for a linearized controller: the car starts on the path but turned by 90, 135 or 180
+degrees. The MPC's model is a linear copy of the car around its last plan, and a U-turn is far from that copy. MPPI
+drives the true nonlinear model, so it can discover a maneuver that no small change of the last plan would give.
+Red dots mark the moments where a car drives backward.
 """
 
 E7_CODE = '''
 figure = E.run_experiment("E7", results, QUICK, WORKERS, OUT)
 for entry in results["E7_wrong_heading"]["angles"]:
-    print(entry["start_heading_deg"], "deg: MPC", entry["mpc"], "\\n     MPPI", entry["mppi"])
+    mppi_runs = entry["mppi"]
+    print(f"start turned by {entry['start_heading_deg']} deg: largest cross-track error MPC {entry['mpc']['cte_max_m']:.2f} m, "
+          f"MPPI {mppi_runs['cte_max_m']['mean']:.2f} m on average; MPPI runs at the goal {mppi_runs['reached_share']:.0%}")
 display(Image(filename=str(figure)))
 '''
 
 E6_TEXT = """
-**Observe.** MPPI drives backward first, and its largest error is smaller than the error of the MPC.
-The cost has no term against backward driving. So MPPI uses it, and the MPC makes a forward loop.
-Read `reached_share` and the list `runs`. A share below 1 means that one run did not reach the goal.
-In such a run the car stands still in many cycles, and `effective_samples` is near 1.
-All tries are expensive there. Then one try gets all the weight, and each cycle starts a new maneuver.
+MPPI happily backs up first, because nothing in the cost forbids reversing, while the MPC swings through a wide
+forward loop. If a share falls below 100 %, one MPPI run got stuck: when every try is expensive, a single try takes all
+the weight and each cycle starts a new maneuver.
 
-## 9. The time of one cycle, and what an accelerator changes
+## How long does a cycle take, and what does an accelerator change?
 
-The rollouts of one cycle do not depend on each other. So one array operation can run all of them.
-The JAX engine writes the rollout for one sample. `jax.vmap` runs it for all samples, and `jax.jit` compiles the cycle.
-JAX selects the device by itself: a TPU, a GPU or the CPU.
-
-| Part of this notebook | Where it runs | Does a GPU or a TPU help? |
-|---|---|---|
-| JAX engine: the rollouts and the cost of one cycle | The device that JAX selects | Yes, for a large number of samples |
-| NumPy engine, sections 3 to 8 | CPU | No |
-| Iterative MPC: CVXPY and OSQP | CPU | No |
-| The closed loop: one cycle after the other | CPU | No. Each cycle needs the state from the cycle before. |
-| Figures and animations | CPU | No |
-
-A device call has a fixed cost. For a small number of samples, this fixed cost is most of the cycle time.
-The first call of the JAX engine also compiles the cycle. The table below shows this time as `first_call_ms`.
-JAX computes with 32-bit numbers by default, and the NumPy engine computes with 64-bit numbers.
-
-**Do.** Run the cell. It measures one cycle for each number of samples, in this process only.
+The thousand rollouts of a cycle do not depend on each other, so one array operation can run them all. The JAX engine
+writes the rollout for a single sample, `jax.vmap` runs it for all samples, and `jax.jit` compiles the whole cycle for
+whatever device JAX found: a TPU, a GPU or the CPU. The closed loop, the MPC solver and the drawings stay on the CPU,
+because each cycle needs the state of the one before. The cell times one cycle for growing sample counts in this
+process only; the first JAX call also pays for compilation (`first_call_ms`). JAX computes in 32-bit floats here and
+NumPy in 64-bit, so their plans differ in the last digits.
 """
 
 E6_CODE = '''
 figure = E.run_experiment("E6", results, QUICK, WORKERS, OUT)
 timing = results["E6_timing"]
 for name, rows in timing["engines"].items():
-    print(name)
-    for row in rows:
-        print("   ", row)
-print("iterative MPC, median time of one cycle (ms):", timing["mpc_cycle_ms_median"])
+    print(f"{name}: " + ", ".join(f"{row['samples']} samples -> {row['cycle_ms_median']:.2f} ms" for row in rows))
+print(f"iterative MPC: {timing['mpc_cycle_ms_median']:.2f} ms per cycle")
 for lap in timing.get("jax_laps", ()):
-    print("lap with the JAX engine:", lap)
-print("largest input difference between the JAX plan and the NumPy plan, same noise:",
-      timing.get("jax_against_numpy_largest_input_difference"))
+    print(f"a full lap with the JAX engine and {lap['samples']} samples: cross-track RMS {lap['cte_rmse_m']:.3f} m, "
+          f"{lap['solve_ms_median']:.2f} ms per cycle")
 display(Image(filename=str(figure)))
 '''
 
-DRIVE_TEXT = """
-**Observe.** Find the number of samples where the JAX line goes below the NumPy line on your device.
-Compare each line with the control cycle of 200 ms. A cycle that needs more time is too slow for this car.
+COMPARE_TEXT = """
+Compare each line with the control period of 200 ms: a cycle that takes longer is too slow for this car. On a CPU the
+NumPy engine with 1000 samples is comfortably fast; the JAX lines show where an accelerator starts to pay off.
 
-## 10. Watch it drive
+## This run next to the repository
 
-The animation shows what the controller sees in each cycle, as the animations of `python_simple_mppi` do.
-The car is in the middle. The fan shows the sampled rollouts, and a dark pink rollout has a large weight.
-The green line is the plan of the cycle, and the blue line is the driven path.
-
-**Do.** Run the cell. Watch the fan when the car comes near an obstacle.
+The lesson's reference run (five seeds per setting, full mode) is stored with the lesson code. The cell puts its
+headline numbers next to the numbers of this run.
 """
 
-DRIVE_CODE = '''
-sizes, seconds = E.drive_animation(OUT, QUICK)
-results["animations"] = {"files_bytes": sizes, "drive_seconds": seconds}
-print("animation:", sizes, "bytes;", seconds, "s of driving")
-display(Image(filename=os.path.join(OUT, "09_drive.gif")))
+COMPARE_CODE = '''
+REFERENCE = json.loads(r"""__REFERENCE__""")
+rows = [("MPPI cross-track RMS, 1000 samples (m)", e4["mppi"]["cte_rmse_m"], REFERENCE["mppi_cte_rmse_m"]),
+        ("iterative MPC cross-track RMS (m)", e4["mpc"]["cte_rmse_m"], REFERENCE["mpc_cte_rmse_m"]),
+        ("MPPI steering change per cycle (deg)", e4["mppi"]["steer_change_rms_deg"], REFERENCE["mppi_steer_deg"]),
+        ("iterative MPC steering change per cycle (deg)", e4["mpc"]["steer_change_rms_deg"], REFERENCE["mpc_steer_deg"])]
+print(f"{'':48s} {'this run':>9s} {'repository':>11s}")
+for label, ours, theirs in rows:
+    print(f"{label:48s} {ours:9.3f} {theirs:11.3f}")
+low, high = interval95(e4["mppi"]["cte_rmse_m"], e4["mppi"]["cte_rmse_std"], e4["mppi"]["seeds"])
+inside = low <= REFERENCE["mppi_cte_rmse_m"] <= high
+print(f"the repository's MPPI tracking error lies {'inside' if inside else 'outside'} the 95 % interval of this run "
+      f"[{low:.3f}, {high:.3f}] m ({e4['mppi']['seeds']} seeds here, {REFERENCE['mppi_seeds']} in the repository)")
 '''
 
-SUMMARY_TEXT = """
-**Observe.** Near an obstacle, the rollouts that go through the safety distance become pale: their weight is near 0.
-The plan goes to the side where the dark rollouts are.
+CLOSING = """
+The MPC lap has no randomness, so its numbers move only a little with the CPU and the library versions. The MPPI
+numbers also move with the random seeds, which is why they come with an interval.
 
-## 11. The numbers of this run
+## What to take away
+
+MPPI is not an optimizer in the usual sense. It returns a weighted mean of random tries, and on a smooth, convex
+tracking problem a real solver beats it on accuracy and smoothness, as the lap comparison showed. Its strengths lie
+elsewhere: it needs no derivative and no convex form, it can price the true distance to every obstacle, it handles a
+start that requires a large maneuver, and its work is a batch of independent rollouts that maps directly onto an
+accelerator. Use the iterative MPC when the problem has a clean convex form and you need smooth, repeatable inputs;
+reach for MPPI when the cost or the model refuses to be convex, or when the plan must change by a large step.
 """
 
-SUMMARY_CODE = '''
+APPENDIX_TEXT = """
+## Appendix: checks
+
+Three checks back up the story above. First, the controller class must run the same five steps as the hand-written
+cycle. Second, MPPI must converge to a known answer where one exists: for a linear model with quadratic cost and no
+limits, many samples drive MPPI to the LQR solution with an input price $`R = \\lambda / (2\\sigma^2)`$ set by the
+temperature and the noise, and the error must shrink like one over the square root of the sample count (a slope near
+-0.5 on log-log axes). Third, the cell writes all numbers of this run to `mppi_out/mppi_results.json` and prints the
+headline lines.
+"""
+
+APPENDIX_CODE = '''
+same = np.allclose(mppi.plan(state, ref, noise=noise).raw_inputs, plan_after)
+print("the controller class gives the plan of the hand-written cycle:", same)
+assert same
+
+figure = E.run_experiment("E2", results, QUICK, WORKERS, OUT)
+for row in results["E2_lqr"]["rows"]:
+    print(f"{row['samples']:>7d} samples: input error against the LQR {row['error_median']:.4f} (median over the seeds)")
+slope = results["E2_lqr"]["slope_log_error_against_log_samples"]
+print(f"slope of log(error) against log(samples): {slope:.2f} (Monte Carlo rate: -0.5)")
+display(Image(filename=str(figure)))
+'''
+
+SAVE_CODE = '''
 path = E.save_results(results, OUT, HOST, quick=QUICK, workers=WORKERS, device=DEVICE,
                       wall_seconds=round(time.time() - T_START, 1))
 print("\\n".join(E.summary_lines(results)))
@@ -538,31 +518,26 @@ print(f"results file: {path}")
 print(f"run time of the notebook: {time.time() - T_START:.0f} s")
 '''
 
-CLOSING = """
-## 12. Teach back and gap check
+SOURCES = """
+## Sources and licenses
 
-**Teach back.** Explain each answer to another person without the notebook.
-
-| Question | Answer |
-|---|---|
-| Why does stage 4 subtract the lowest cost before the exponential? | The best try then has the exponent 0. So the sum is never 0, for costs of each size. |
-| The temperature goes to 0. What is the new plan? | The best try alone. The plan then jumps with the noise of one sample. |
-| The temperature goes to infinity. What is the new plan? | The plain mean of all tries. This is almost the old plan, so the car does not react. |
-| Why does the error against the LQR fall with the square root of the sample number? | The update is a mean of random samples. The error of such a mean has this rate. |
-| Why can MPPI use the true obstacle circle? | It only computes the cost of a rollout. It needs no convex problem and no derivative. |
-| Which part of the notebook does a GPU or a TPU speed up? | The rollouts and the cost of the JAX engine. The loop, the solver and the figures stay on the CPU. |
-
-**Gap check.**
-
-| Gap | Fact |
-|---|---|
-| "MPPI finds the best plan" | No. It returns a weighted mean of random tries. Section 6 shows the gap to the converged MPC plan. |
-| "MPPI always arrives" | No. When all tries are expensive, one try gets all the weight. Section 8 lists each run. |
-| "More samples always help" | The tracking error gets flat (section 5). The time of one cycle grows with the samples (section 9). |
-| "The penalty is a limit" | No. A penalty has a price, and the controller can pay it. Only the input limits in the model are hard. |
-| "MPPI needs a GPU" | No. The NumPy engine with 1000 samples drives this car on one CPU core. |
-| "The result is the same in each run" | Only with the same seed. Another seed gives other noise and another path. |
+- The algorithm: Williams et al., "Information Theoretic MPC for Model-Based Reinforcement Learning", arXiv
+  1707.02342, Algorithms 1 and 2.
+- The way of drawing it (fan of rollouts, plan, gauges) follows `MizuhoAOKI/python_simple_mppi` (MIT), commit
+  `ee3e3bf`. The notebook holds no code of that repository.
+- The track, the three obstacles and the iterative MPC baseline follow `mcarfagno/mpc_python`; the code here is our
+  own rewrite.
+- The code of this notebook is our own and carries the Apache-2.0 license.
 """
+
+def reference_numbers():
+    """The headline numbers of the lesson's results file that the notebook compares with."""
+    results = json.loads(REPO_RESULTS.read_text())
+    e4 = results["E4_comparison"]
+    return json.dumps({"mppi_cte_rmse_m": e4["mppi"]["cte_rmse_m"], "mpc_cte_rmse_m": e4["mpc"]["cte_rmse_m"],
+                       "mppi_steer_deg": e4["mppi"]["steer_change_rms_deg"],
+                       "mpc_steer_deg": e4["mpc"]["steer_change_rms_deg"], "mppi_seeds": e4["mppi_seeds"]},
+                      separators=(",", ":"))
 
 
 def to_jupyter(text):
@@ -572,37 +547,47 @@ def to_jupyter(text):
 
 
 def cells():
-    """The cells in order, as (kind, text). The text of a markdown cell has the form of the repository documents."""
-    out = [("markdown", TITLE), ("code", SETTINGS), ("code", INSTALL), ("code", DEVICE), ("markdown", CODE_INTRO)]
+    """The cells in order, as (kind, text). kind: "markdown", "code", or "code:all" / "code:input" for a code cell
+    whose input (and output) the Kaggle viewer hides. The text of a markdown cell has the form of the repository
+    documents."""
+    out = [("markdown", TITLE.replace("__FULL_TIME__", RUN_TIME_FULL).replace("__QUICK_TIME__", RUN_TIME_QUICK)),
+           ("markdown", SETUP_TEXT), ("code", SETTINGS), ("code:all", INSTALL), ("code:input", DEVICE)]
     packages = {name: (FUNDAMENTALS / name).read_text() for name in PACKAGES}
     lines = ["from pathlib import Path", "", f"PACKAGES = {json.dumps(packages, indent=4)}", "",
              "for name, text in PACKAGES.items():", f'    path = Path("{SOURCE_FOLDER}") / "fundamentals" / name',
              "    path.parent.mkdir(parents=True, exist_ok=True)", "    path.write_text(text)",
              'print("packages:", ", ".join(str(Path(name).parent) for name in PACKAGES))']
-    out.append(("code", "\n".join(lines)))
+    out.append(("code:all", "\n".join(lines)))
     for name in MODULES:
-        out.append(("code", f"%%writefile {SOURCE_FOLDER}/fundamentals/{name}\n" + (FUNDAMENTALS / name).read_text()))
+        out.append(("code:all", f"%%writefile {SOURCE_FOLDER}/fundamentals/{name}\n" + (FUNDAMENTALS / name).read_text()))
     out += [
-        ("code", IMPORTS), ("markdown", CYCLE), ("code", WEIGHTS_BY_HAND), ("markdown", CYCLE_OBSERVE),
-        ("code", CYCLE_BY_HAND), ("markdown", E1_TEXT), ("code", E1_CODE), ("markdown", E2_TEXT), ("code", E2_CODE),
-        ("markdown", E3_TEXT), ("code", E3_CODE), ("markdown", E4_TEXT), ("code", E4_CODE), ("markdown", E5_TEXT),
-        ("code", E5_CODE), ("markdown", E7_TEXT), ("code", E7_CODE), ("markdown", E6_TEXT), ("code", E6_CODE),
-        ("markdown", DRIVE_TEXT), ("code", DRIVE_CODE), ("markdown", SUMMARY_TEXT), ("code", SUMMARY_CODE),
-        ("markdown", CLOSING),
+        ("code:all", IMPORTS), ("markdown", TRACK_TEXT), ("code", TRACK_CODE), ("markdown", IDEA_TEXT),
+        ("code", WEIGHTS_BY_HAND), ("markdown", CYCLE_TEXT), ("code", CYCLE_BY_HAND), ("markdown", DRIVE_TEXT),
+        ("code", DRIVE_CODE), ("markdown", E1_TEXT), ("code", E1_CODE), ("markdown", E3_TEXT), ("code", E3_CODE),
+        ("markdown", E4_TEXT), ("code", E4_CODE), ("markdown", E5_TEXT), ("code", E5_CODE), ("markdown", E7_TEXT),
+        ("code", E7_CODE), ("markdown", E6_TEXT), ("code", E6_CODE), ("markdown", COMPARE_TEXT),
+        ("code", COMPARE_CODE.replace("__REFERENCE__", reference_numbers())), ("markdown", CLOSING),
+        ("markdown", APPENDIX_TEXT), ("code", APPENDIX_CODE), ("code", SAVE_CODE), ("markdown", SOURCES),
     ]
     return [(kind, text.strip("\n") + ("\n" if text.lstrip().startswith("%%writefile") else "")) for kind, text in out]
+
+
+HIDE = {"all": {"_kg_hide-input": True, "_kg_hide-output": True,
+                "jupyter": {"source_hidden": True, "outputs_hidden": True}},
+        "input": {"_kg_hide-input": True, "jupyter": {"source_hidden": True}}}
 
 
 def build():
     """The notebook as a dict in the nbformat 4 form."""
     notebook_cells = []
     for index, (kind, text) in enumerate(cells()):
+        kind, _, hide = kind.partition(":")
         cell = {"cell_type": kind, "metadata": {}, "id": f"cell-{index:02d}",
                 "source": (to_jupyter(text) if kind == "markdown" else text).splitlines(keepends=True)}
         if kind == "code":
             cell.update(execution_count=None, outputs=[])
-            if text.startswith("%%writefile"):
-                cell["metadata"] = {"jupyter": {"source_hidden": True}, "_kg_hide-input": True}
+            if hide:
+                cell["metadata"] = json.loads(json.dumps(HIDE[hide]))
         notebook_cells.append(cell)
     return {
         "cells": notebook_cells,

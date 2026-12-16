@@ -10,6 +10,7 @@ from pathlib import Path
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # ogbench_export.py, ogbench_policy.py
 
 import infrastructure.pytorch_util as ptu  # noqa: E402
 

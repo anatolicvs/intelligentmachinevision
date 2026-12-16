@@ -1,0 +1,102 @@
+{
+ "config": "pi0_fast_libero",
+ "checkpoint": "gs://openpi-assets/checkpoints/pi0_fast_libero",
+ "quantile": {
+  "libero_spatial": {
+   "successes": 2,
+   "trials": 10,
+   "rate": 20.0,
+   "wilson_95": [
+    5.67,
+    50.98
+   ]
+  },
+  "libero_object": {
+   "successes": 0,
+   "trials": 10,
+   "rate": 0.0,
+   "wilson_95": [
+    0.0,
+    27.75
+   ]
+  },
+  "libero_goal": {
+   "successes": 2,
+   "trials": 10,
+   "rate": 20.0,
+   "wilson_95": [
+    5.67,
+    50.98
+   ]
+  },
+  "libero_10": {
+   "successes": 0,
+   "trials": 10,
+   "rate": 0.0,
+   "wilson_95": [
+    0.0,
+    27.75
+   ]
+  },
+  "all": {
+   "successes": 4,
+   "trials": 40,
+   "rate": 10.0,
+   "wilson_95": [
+    3.96,
+    23.05
+   ]
+  },
+  "errors": 0,
+  "infer_ms_median": 207.1
+ },
+ "zscore": {
+  "libero_spatial": {
+   "successes": 49,
+   "trials": 50,
+   "rate": 98.0,
+   "wilson_95": [
+    89.5,
+    99.65
+   ]
+  },
+  "libero_object": {
+   "successes": 48,
+   "trials": 50,
+   "rate": 96.0,
+   "wilson_95": [
+    86.54,
+    98.9
+   ]
+  },
+  "libero_goal": {
+   "successes": 46,
+   "trials": 50,
+   "rate": 92.0,
+   "wilson_95": [
+    81.16,
+    96.85
+   ]
+  },
+  "libero_10": {
+   "successes": 36,
+   "trials": 50,
+   "rate": 72.0,
+   "wilson_95": [
+    58.33,
+    82.53
+   ]
+  },
+  "all": {
+   "successes": 179,
+   "trials": 200,
+   "rate": 89.5,
+   "wilson_95": [
+    84.48,
+    93.03
+   ]
+  },
+  "errors": 0,
+  "infer_ms_median": 1111.7
+ }
+}

@@ -239,3 +239,12 @@
 [submodule "third_party/AnyFlow"]
 	path = third_party/AnyFlow
 	url = https://github.com/NVlabs/AnyFlow.git
+[submodule "third_party/post-training-cookbook"]
+	path = third_party/post-training-cookbook
+	url = https://github.com/togethercomputer/post-training-cookbook.git
+[submodule "third_party/ReCoSplat"]
+	path = third_party/ReCoSplat
+	url = https://github.com/peelstnac/ReCoSplat.git
+[submodule "third_party/ReMemSplat"]
+	path = third_party/ReMemSplat
+	url = https://github.com/cvlab-kaist/ReMemSplat.git

@@ -20,6 +20,7 @@ Run: python agent_rl.py --method ppo --seed 0 --model PATH --out RUN_DIR
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -193,9 +194,29 @@ def chunks(n, size):
     return [list(range(i, min(n, i + size))) for i in range(0, n, size)]
 
 
+def use_deterministic_kernels() -> None:
+    """PyTorch then uses only kernels with a fixed order of their floating-point sums, or stops with an error.
+    Two parts of this training need it: the backward pass of the token embedding and the backward pass of the
+    memory-efficient attention. Call it before the first CUDA call: cuBLAS reads its setting at the start."""
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    torch.use_deterministic_algorithms(True)
+
+
+def state_digest(state_dict: dict) -> str:
+    """SHA-256 over the name, the type, the shape and the bytes of each tensor, in the order of the names.
+    Two runs have equal digests only if each weight is equal in each bit."""
+    h = hashlib.sha256()
+    for name in sorted(state_dict):
+        x = state_dict[name].detach().cpu().contiguous()
+        h.update(f"{name}|{x.dtype}|{tuple(x.shape)}|".encode())
+        h.update(x.reshape(-1).view(torch.uint8).numpy())
+    return h.hexdigest()
+
+
 def tensorboard_dir(a) -> Path:
-    """$TENSORBOARD_ROOT/llm_agent_rl/<method>_grid<size>_seed<k>_<job>; without TENSORBOARD_ROOT: <out>/tensorboard."""
+    """$TENSORBOARD_ROOT/llm_agent_rl/<method>_grid<size>_seed<k>_<job>[_<tag>]; without it: <out>/tensorboard."""
     name = f"{a.method}_grid{a.size}_seed{a.seed}_{os.environ.get('SLURM_JOB_ID', 'local')}"
+    name += f"_{a.tag}" if a.tag else ""
     root = os.environ.get("TENSORBOARD_ROOT")
     return Path(root) / "llm_agent_rl" / name if root else Path(a.out) / "tensorboard" / name
 
@@ -206,6 +227,8 @@ def train(a) -> None:
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    if a.deterministic:
+        use_deterministic_kernels()
     torch.manual_seed(a.seed)
     np.random.seed(a.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -240,6 +263,7 @@ def train(a) -> None:
                 tb.add_scalar(f"{kind}/{k}", v, step)
         tb.flush()
 
+    digests = []  # the hash of the policy at each evaluation: two runs of one seed show where they separate
     for it in range(a.updates + 1):
         if it % a.eval_every == 0 or it == a.updates:
             t0 = time.time()
@@ -247,6 +271,7 @@ def train(a) -> None:
             write("eval", update=it, episodes=episodes_seen, seconds=round(time.time() - t0, 2), **ev)
             print(f"[{a.method} s{a.seed}] update {it} episodes {episodes_seen} eval success {ev['success']:.3f}"
                   f" invalid {ev['invalid']:.3f}", flush=True)
+            digests.append({"update": it, "policy_sha256": state_digest(policy.state_dict())})
         if it == a.updates:
             break
         t0 = time.time()
@@ -329,8 +354,24 @@ def train(a) -> None:
         write("train", **rec)
         if it + 1 == a.updates:  # a few episodes of the last batch with their per-token advantages
             save_examples(out / "examples.json", trajs, tok, adv, values if critic is not None else None, cmask, a)
+    weights = {"digests": digests, "critic_sha256": state_digest(critic.state_dict()) if critic is not None else None}
+    if a.save_weights:
+        weights["saved"] = save_weights(policy, tok, eval_set, a, device)
+    (out / "weights.json").write_text(json.dumps(weights, indent=1))
     log.close()
     tb.close()
+
+
+def save_weights(policy, tok, eval_set, a, device) -> dict:
+    """Writes the policy as a Hugging Face folder in bfloat16, the number format of the forward passes of the
+    training. The rounding changes the weights, so the saved policy plays the fixed evaluation starts once more."""
+    policy.to(torch.bfloat16)
+    ev = evaluate(policy, tok, eval_set, a, device)
+    folder = Path(a.save_weights)
+    policy.save_pretrained(folder, safe_serialization=True)
+    tok.save_pretrained(folder)
+    h = hashlib.sha256((folder / "model.safetensors").read_bytes()).hexdigest()
+    return {"dtype": "bfloat16", "model_safetensors_sha256": h, "eval": ev}
 
 
 def save_examples(path, trajs, tok, adv, values, cmask, a):
@@ -374,6 +415,10 @@ def main(argv=None):
     p.add_argument("--eval-episodes", type=int, default=200)
     p.add_argument("--memory-fraction", type=float, default=0.0,
                    help="cap of the GPU memory of this process (0: no cap), for runs that share a GPU")
+    p.add_argument("--deterministic", action="store_true",
+                   help="deterministic GPU kernels only: an exact repeat of a run on the same GPU type")
+    p.add_argument("--save-weights", default="", help="folder for the final policy (bfloat16, 1.0 GB)")
+    p.add_argument("--tag", default="", help="suffix of the TensorBoard folder, for a second run of one seed")
     train(p.parse_args(argv))
 
 

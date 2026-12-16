@@ -603,3 +603,18 @@ def test_notebook_carries_the_current_code():
 
     stale = build_notebook.stale_files()
     assert not stale, f"run `python -m fundamentals.mppi.build_notebook`; changed: {stale}"
+
+
+def test_notebook_reads_as_a_demo_with_hidden_plumbing():
+    """The public notebook: no lesson labels, no em dash, plumbing hidden on Kaggle, checks in an appendix."""
+    from fundamentals.mppi import build_notebook
+
+    notebook = build_notebook.build()
+    text = build_notebook.markdown()
+    for label in ("**Do.**", "**Observe.**", "**Analogy.**", "Teach back", "Gap check", "—", "__FULL__", "__QUICK__"):
+        assert label not in text, label
+    assert "## Appendix: checks" in text
+    for cell in notebook["cells"]:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "code" and source.startswith(("%%writefile", "from pathlib import Path\n\nPACKAGES")):
+            assert cell["metadata"].get("_kg_hide-input") and cell["metadata"].get("_kg_hide-output"), source[:60]

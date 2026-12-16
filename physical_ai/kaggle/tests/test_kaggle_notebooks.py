@@ -3,8 +3,9 @@
 Run from the repository root:
     pixi run --frozen -e pora python -m pytest -q physical_ai/kaggle/tests
 
-The notebooks become public. So the tests check three gates: each notebook is a current build, each carried file is
-our own tracked file, and no notebook holds an output, a private path or a token.
+The notebooks become public. So the tests check four gates: each notebook is a current build, its plumbing is hidden and
+its checks come last, each carried file is our own tracked file, and no notebook holds an output, a private path or a
+token.
 """
 
 from __future__ import annotations
@@ -45,21 +46,44 @@ def test_notebook_is_a_current_build(slug):
 
 @pytest.mark.parametrize("slug", SLUGS)
 def test_each_carried_file_is_equal_to_the_repository_file(slug):
-    """Each `%%writefile` cell holds one repository file, byte for byte, and no file is missing."""
+    """Each entry of the hidden FILES cell holds one repository file, byte for byte, and no file is missing."""
     assert bn.stale_files(slug) == []
 
 
 @pytest.mark.parametrize("slug", SLUGS)
-def test_writefile_cells_have_a_body_and_a_folder(slug):
-    """IPython refuses an empty `%%writefile` cell, and it does not make folders."""
-    cells = ["".join(c["source"]) for c in notebook(slug)["cells"] if c["cell_type"] == "code"]
-    folders = next(c for c in cells if c.startswith("FOLDERS = "))
-    made = set(json.loads(folders[len("FOLDERS = "):folders.index("\nfor folder")]))
-    for text in cells:
-        if text.startswith("%%writefile"):
-            head, _, body = text.partition("\n")
-            assert body.strip(), head
-            assert pathlib.PurePosixPath(head.split()[1]).parent.as_posix() in made, head
+def test_the_plumbing_is_hidden_and_the_checks_are_an_appendix(slug):
+    """The files and the environments come from hidden cells; the story runs in %%sim cells; the checks come last."""
+    cells = notebook(slug)["cells"]
+    sources = ["".join(c["source"]) for c in cells]
+    hidden = [i for i, c in enumerate(cells) if c["metadata"].get("_kg_hide-input")]
+    files = next(i for i, text in enumerate(sources) if "\nFILES = {" in text)
+    setup = next(i for i, text in enumerate(sources) if "harness.register_sim(SIM)" in text)
+    assert files in hidden and setup in hidden and cells[files]["metadata"].get("_kg_hide-output")
+    appendix = next(i for i, text in enumerate(sources) if text.startswith("## Appendix: checks"))
+    story = [i for i, text in enumerate(sources) if text.startswith("%%sim ")]
+    assert len(story) >= 5 and setup < min(story) and max(story) < appendix
+    names = {f"%%sim {bn.SIM_NAMES[e]}" for e in bn.envs_of(slug)}
+    assert {sources[i].split("\n", 1)[0] for i in story} <= names
+    assert not any(text.startswith("%%writefile") for text in sources)
+    runs = [i for i, text in enumerate(sources) if "harness.run_lesson(" in text]
+    assert len(runs) == len(bn.NOTEBOOKS[slug]["lessons"]) and min(runs) > appendix
+
+
+# A bold lead-in label: "**Do.**", "**Decision:**", or a list item that opens with a bold phrase ending in . or :
+LABELS = re.compile(r"(?m)^\s*(?:[-*]|\d+\.)?\s*\*\*[^*\n]+[.:]\*\*|\*\*(Do|Observe|Teach back|Gap check|Analogy)\b"
+                    r"|Plain words|Teach back|Gap check")
+
+
+@pytest.mark.parametrize("slug", SLUGS)
+def test_the_text_has_no_labels_no_em_dash_and_no_private_folder(slug):
+    """The owner's rules for public notebooks: no bold lead-in labels, no em dash, no folder that starts with "_"."""
+    for cell in notebook(slug)["cells"]:
+        text = "".join(cell["source"])
+        assert "\u2014" not in text, cell["id"]
+        assert re.search(r"third_party/_(web|digests)|_digests/", text) is None, cell["id"]   # also in carried files
+        if cell["cell_type"] == "markdown":
+            assert LABELS.search(text) is None, (cell["id"], LABELS.search(text).group(0))
+            assert re.search(r"(?<![\w/.-])_[a-z]\w*/", text) is None, cell["id"]
 
 
 def test_each_lesson_with_a_number_has_a_notebook_or_a_reason():
@@ -90,8 +114,8 @@ def test_each_carried_file_is_our_own_tracked_file():
 
 @pytest.mark.parametrize("slug", SLUGS)
 def test_notebook_states_the_license_and_each_asset(slug):
-    first = "".join(notebook(slug)["cells"][0]["source"])
-    assert "| License of the code | Apache-2.0 |" in first
+    last = "".join(notebook(slug)["cells"][-1]["source"])
+    assert last.startswith("## Credits, license and limits") and "| License of the code | Apache-2.0 |" in last
     text = "\n".join("".join(c["source"]) for c in notebook(slug)["cells"] if c["cell_type"] == "markdown")
     for name in bn.NOTEBOOKS[slug]["assets"]:
         asset = bn.ASSETS[name]
@@ -221,6 +245,7 @@ def test_child_env_hides_the_gpu_and_the_user_site(tmp_path):
     assert env["CUDA_VISIBLE_DEVICES"] == "" and env["PYTHONNOUSERSITE"] == "1" and env["PAI_STRICT"] == "0"
     assert env["IMV_DATA"] == str(tmp_path.resolve()) and "PIXI_ENVIRONMENT_NAME" not in env
     assert env["PYTHONHASHSEED"] == "0"          # lesson 09 seeds a generator from hash(): fixed here
+    assert not pathlib.Path(env["IMV_SOURCES"]).exists()      # no private copy of course pages or data, as on Kaggle
 
 
 def test_the_harness_uses_the_standard_library_only():
@@ -233,6 +258,21 @@ def test_the_harness_uses_the_standard_library_only():
             "print(sorted(n for n in names if n not in sys.stdlib_module_names and n != 'h'))\n")
     out = subprocess.run([sys.executable, "-I", "-S", "-c", code], capture_output=True, text=True)
     assert out.returncode == 0 and out.stdout.strip() == "[]", out.stdout + out.stderr
+
+
+def test_a_session_keeps_its_variables_shows_pictures_and_reports_errors(tmp_path):
+    """harness.Session: the process behind %%sim cells. It runs in repo/ so that `physical_ai` imports."""
+    session = harness.Session("test", sys.executable, REPO, tmp_path / "data", tmp_path / "shown")
+    try:
+        assert session.run("x = 21\nprint('x is', x)") == []
+        shown = session.run("import numpy as np\nshow(np.zeros((4, 6, 3)))\nshow_gif([np.ones((4, 6, 3))] * 2)\nx * 2")
+        assert [pathlib.Path(item["path"]).suffix for item in shown] == [".png", ".gif"]
+        assert all(pathlib.Path(item["path"]).is_file() for item in shown)
+        with pytest.raises(harness.SessionError, match="ZeroDivisionError"):
+            session.run("1 / 0")
+        assert session.run("from physical_ai import course\nassert x == 21") == []
+    finally:
+        session.close()
 
 
 def test_readme_tables_hold_the_numbers_of_proof_json():
@@ -248,7 +288,7 @@ def test_readme_tables_hold_the_numbers_of_proof_json():
 
 
 def test_each_known_key_is_a_key_of_the_committed_results_and_has_a_cause_in_the_text():
-    """A `known` pattern must match a committed key, and the lesson text must name the cause."""
+    """A `known` pattern must match a committed key, and the note of the lesson in the appendix must name the cause."""
     for name, info in bn.LESSONS.items():
         if info["known"] is None:
             continue
@@ -256,4 +296,4 @@ def test_each_known_key_is_a_key_of_the_committed_results_and_has_a_cause_in_the
         keys = harness.flatten({k: v for k, v in committed.items() if k not in ("meta", "sources")})
         hits = [k for k in keys if re.search(info["known"], k)]
         assert 1 <= len(hits) <= 12, (name, len(hits))
-        assert "Known difference:" in info["text"], name
+        assert info["note"].strip(), name

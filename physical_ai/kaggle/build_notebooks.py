@@ -1,10 +1,13 @@
-"""Builds the Kaggle notebooks of physical_ai/ from the lesson files (ours).
+"""Builds the Kaggle notebooks of physical_ai/ from the lesson files and the story modules (ours, Apache-2.0).
 
-Each notebook carries its lesson files in `%%writefile` cells, so it runs without a clone of this repository.
-It makes a Python environment with pinned versions, runs `run.py` and the tests of each lesson, and compares
-each number with the committed `results.json`. Run from the repository root:
+Each notebook tells one story: the problem, a look at the scene or the data, the method in a few lines, a live run in
+the pinned simulators, and a rendered result. The story cells come from stories/<name>.py. Two hidden cells carry the
+lesson files and make the pinned Python environments; cells that begin with `%%sim NAME` run in such an environment
+(harness.Session). The appendix "Appendix: checks" runs `run.py` and the tests of each lesson and compares each number
+with the committed `results.json`. Run from the repository root:
 
     pixi run --frozen -e pora python -m physical_ai.kaggle.build_notebooks                  # writes the notebooks
+    pixi run --frozen -e pora python -m physical_ai.kaggle.build_notebooks --only p2_newton # writes one notebook
     pixi run --frozen -e pora python -m physical_ai.kaggle.build_notebooks --check          # exit 1: one is old
     pixi run --frozen -e pora python -m physical_ai.kaggle.build_notebooks --markdown F.md  # text cells, for the linter
     pixi run --frozen -e pora python -m physical_ai.kaggle.build_notebooks --stage DIR      # Kaggle folders in DIR
@@ -29,7 +32,7 @@ REFERENCE = "reference"                 # the committed results.json files, one 
 
 FRAME = ("physical_ai/__init__.py", "physical_ai/course.py", "physical_ai/conftest.py",
          "physical_ai/common/__init__.py", "physical_ai/common/plots.py",
-         "physical_ai/kaggle/__init__.py", "physical_ai/kaggle/harness.py")
+         "physical_ai/kaggle/__init__.py", "physical_ai/kaggle/harness.py", "physical_ai/kaggle/render.py")
 LESSON_FILES = ("lesson.toml", "helpers.py", "solution.py", "exercise.py", "run.py", "fetch.py")
 
 # Python environments. requirements/NAME.txt is the frozen list of a uv environment built from these versions.
@@ -68,130 +71,69 @@ FETCH_13 = ("import sys\nsys.path.insert(0, 'physical_ai/lesson13_lerobot_data')
 FETCH_14 = ("import sys\nsys.path.insert(0, 'physical_ai/lesson14_actuation_gap')\nimport fetch\n"
             "sys.exit(fetch.main())\n")
 
+# The lessons of the notebooks. `note`: the sentence of the appendix that explains each value that this machine does
+# not repeat. `known`: a regular expression for the keys whose difference has the cause that `note` names.
 LESSONS = {
     "lesson01_usd_stage": {
         "env": "newton", "number": "01", "title": "A USD number has no unit until the stage says so",
-        "text": """
-A USD file stores plain numbers. The stage metadata `metersPerUnit` and `upAxis` give them a unit and a direction.
-`run.py` reads one cube of 120 units under four stage settings. It resolves 24 references between unit systems.
-It diagnoses five broken scenes, and it scans the metadata of the 70 RoboLab scene files.
-""", "known": None},
+        "note": "", "known": None},
     "lesson02_usd_assets": {
         "env": "newton", "number": "02", "title": "The strongest opinion wins, and payloads and instances keep a stage small",
-        "text": """
-A stage composes many layers. For each attribute, the strongest layer wins.
-`run.py` checks our layer order against OpenUSD on random layer trees. It loads a line of 5 stations as payloads.
-It counts the prims of a 51-prim prop for 1 to 1000 copies, with and without instances.
-""", "known": None},
+        "note": "", "known": None},
     "lesson03_frames": {
         "env": "newton", "number": "03", "title": "Four numbers of a rotation mean nothing without their order",
-        "text": """
-A quaternion has two common orders, `wxyz` and `xyzw`. A wrong order gives a valid but different rotation.
-`run.py` reads the same tuples in both orders. It compares our products with MuJoCo, OpenUSD and SciPy.
-It shows a turn in the tool frame and in the world frame.
-The Isaac Lab oracle needs a second interpreter. It does not run here, so its keys are `missing`.
-""", "known": None},
+        "note": "Six values come from an Isaac Lab oracle that needs a second, 13 GB interpreter, so they stay "
+                "`missing` here.", "known": None},
     "lesson04_drop_test": {
         "env": "newton", "number": "04", "title": "Drop test: a cube falls only if the stage says so",
-        "text": """
-A cube falls only when the stage has a physics scene, a rigid body, a collider and a mass.
-`run.py` breaks the stage in several ways and names each cause from the schemas.
-It measures the fall, the impact step and the rest height in Newton and in MuJoCo.
-The GPU part of the lesson records a CUDA graph. It does not run here (see the Limits table).
-""", "known": None},
+        "note": "The GPU part of the lesson records a CUDA graph and does not run on a CPU machine.", "known": None},
     "lesson05_urdf_to_usd": {
         "env": "newton", "number": "05", "title": "URDF to USD: a joint is one frame written twice",
-        "text": """
-A USD joint stores its frame two times: one time in each body. The two copies must agree.
-`run.py` converts four robots from URDF to USD and reads each one with two importers of Newton.
-It audits one correct conversion and four conversions with one fault each.
-""", "known": None},
+        "note": "", "known": None},
     "lesson06_joint_drives": {
         "env": "newton", "number": "06", "title": "Joint drives: a position drive is a spring, a velocity drive is a damper",
-        "text": """
-A joint drive applies the torque `stiffness * position error + damping * velocity error`.
-`run.py` steps a wheel with three damping ratios and compares three solvers with the same gains.
-It finds the largest stable gain of one explicit drive step.
-""", "known": None},
+        "note": "", "known": None},
     "lesson07_sensors": {
         "env": "newton", "number": "07", "title": "Sensors: a depth pixel and a lidar beam are both one ray",
-        "text": """
-A camera and a lidar both cast rays. Only the ray pattern and the returned value differ.
-`run.py` builds the rays of a camera from its focal length and apertures.
-It compares the depth image of our ray caster with Newton and with MuJoCo. It scans a room with two lidar models.
-The GPU part renders up to 4096 rooms in one call. It does not run here (see the Limits table).
-""", "known": None},
+        "note": "The GPU part, which renders up to 4096 rooms in one call, does not run on a CPU machine.",
+        "known": None},
     "lesson08_synthetic_data": {
         "env": "pora", "number": "08", "title": "Synthetic data: check the randomizer, label from IDs, score with AP",
-        "text": """
-A synthetic dataset is only as good as its randomizer and its labels.
-`run.py` checks the randomizer values in closed form and by Monte Carlo. It renders 50 random scenes with lesson 07.
-It derives boxes, occlusion and truncation from the ID images, and it scores a detector model with average precision.
-""", "known": None},
+        "note": "", "known": None},
     "lesson15_catheter_twin": {
         "env": "newton", "number": "15", "title": "Catheter twin: a CT label volume becomes a closed mesh in metres",
-        "text": """
-A CT label volume is a grid of integers in millimetres. A simulator needs a closed mesh in metres.
-`run.py` builds a phantom, extracts closed meshes and checks each volume against the voxel count.
-It writes a USD stage, drops a sphere on it in Newton, and computes an X-ray image of the phantom.
-The GPU part runs the X-ray kernel on a CUDA device. It does not run here (see the Limits table).
-""", "known": None},
+        "note": "The GPU part runs the X-ray kernel on a CUDA device and does not run here.", "known": None},
     "lesson09_grasps": {
         "env": "pora", "number": "09", "title": "A grasp is a pose in the object frame",
-        "text": """
-A grasp is one transform from the object frame to the gripper frame. A set of grasps reaches more object poses.
-`run.py` composes the grasp frames and compares them with MuJoCo sites of the SO-101 arm.
-It measures the share of random box poses that sets of 1, 3 and 5 grasps can pick.
-It finds the heaviest box that the gripper holds, against the friction limit.
-Known difference: `reach.ik_complete.random_found` counts solved cases. The helper seeds its random starts from Python's `hash()`.
-That seed changes in each process, so the committed count came from one random seed. The notebook sets `PYTHONHASHSEED=0`.
-""", "known": r"^reach\.ik_complete\.random_found$"},
+        "note": "The count `reach.ik_complete.random_found` can differ because the helper seeds its random starts "
+                "from Python's `hash()`, which changes in each process; the notebook fixes `PYTHONHASHSEED=0`, and "
+                "the committed count came from one such seed. One value of the Isaac Lab oracle stays `missing`.",
+        "known": r"^reach\.ik_complete\.random_found$"},
     "lesson10_rl_environment": {
         "env": "pora", "number": "10", "title": "An RL environment is a fixed order of small terms",
-        "text": """
-One environment step is a fixed order of small terms: action, physics, termination, reward, reset, observation.
-`run.py` logs this order for a toy cart-pole. It builds the reward ledger of four scripted SO-101 behaviors.
-It computes return targets with a time-out for three rules, and it trains two short PPO runs on the CPU.
-The Isaac Lab oracle does not run here. The time of a PPO run depends on the machine.
-Known difference: the keys below `extension.ppo` hold the returns of the two PPO runs. They depend on the PyTorch build and on the CPU.
-""", "known": r"^extension\.ppo\."},
+        "note": "The returns of the two PPO runs below `extension.ppo` depend on the PyTorch build and the CPU: the "
+                "committed run used the CUDA build, this notebook the CPU build. The Isaac Lab oracle needs a second "
+                "interpreter, so its 15 values stay `missing`.",
+        "known": r"^extension\.ppo\."},
     "lesson11_so101_task": {
         "env": "pora", "number": "11", "title": "The SO-101 vial task as a contract: action, observation, success",
-        "text": """
-A task is a contract. It fixes the meaning of an action, the content of the observation and the success rule.
-`run.py` holds the SO-101 arm under zero action and compares drift and sag with closed forms.
-It swaps two observation blocks and measures the effect on a scripted policy.
-It computes Fisher's p and Wilson intervals for the success counts of the course.
-""", "known": None},
+        "note": "", "known": None},
     "lesson13_lerobot_data": {
         "env": "newton", "number": "13", "title": "The SO-101 data contract: LeRobot v3.0 layout, contract, schema diff",
-        "text": """
-A policy and a dataset must agree on names, shapes, units and rates. This agreement is the data contract.
-`run.py` writes a synthetic LeRobot v3.0 dataset and reads the tables of five open datasets.
-It checks the statistics against `meta/stats.json` and prints the schema difference between the datasets.
-Two course datasets have no license tag. The notebook does not download them, so their values are `missing`.
-Known difference: `download_megabytes` is smaller, because the notebook downloads five of the seven datasets.
-""", "known": r"^download_megabytes$"},
+        "note": "Two course datasets carry no license tag, so the notebook does not download them and their 74 values "
+                "stay `missing`; for the same reason `download_megabytes` is smaller than the committed value.",
+        "known": r"^download_megabytes$"},
     "lesson14_actuation_gap": {
         "env": "pora", "number": "14", "title": "The actuation gap: replay real SO-101 commands, fit the smooth part, model the structure",
-        "text": """
-A simulated servo follows a command faster and more exactly than a real one. The difference is the actuation gap.
-`run.py` replays 50 logged motions of a real SO-101 arm in MuJoCo and measures lag, sag and error.
-It fits a first-order actuator model for each joint and tests it on held-out motions.
-Known difference: the keys `replay_check.max_error_rad_rk4_0p5ms` hold errors near 1e-10 rad. At this size the rounding of the CPU shows.
-""", "known": r"^replay_check\.max_error_rad_rk4_0p5ms\."},
+        "note": "The keys `replay_check.max_error_rad_rk4_0p5ms` hold errors near 1e-10 rad, where the rounding of "
+                "the CPU shows in the last digits.",
+        "known": r"^replay_check\.max_error_rad_rk4_0p5ms\."},
 }
 
 NOTEBOOKS = {
     "physical-ai-openusd-stages-frames": {
         "file": "physical_ai_p1_openusd.ipynb", "path": "P1",
         "kaggle_title": "Physical AI OpenUSD Stages Frames",          # Kaggle derives the slug from this title
-        "title": "Physical AI Lessons 01 to 03: OpenUSD Stages, Assets and Frames",
-        "intro": """
-These three lessons rebuild ideas of the NVIDIA Physical AI learning paths with open tools.
-The topics are the units of a USD stage, the composition of assets, and the order of rotation numbers.
-Each lesson tests our code against a second library: OpenUSD, Newton, MuJoCo or SciPy.
-""",
         "tools": "OpenUSD (`usd-core` 26.8), Newton 1.8.0, MuJoCo 3.17.0, SciPy, NumPy",
         "lessons": ["lesson01_usd_stage", "lesson02_usd_assets", "lesson03_frames"],
         "assets": ["robolab"], "extra_files": [], "fetch": [], "default_mode": "full",
@@ -199,12 +141,6 @@ Each lesson tests our code against a second library: OpenUSD, Newton, MuJoCo or 
     "physical-ai-newton-drop-urdf-drives": {
         "file": "physical_ai_p2_newton.ipynb", "path": "P2",
         "kaggle_title": "Physical AI Newton Drop URDF Drives",          # Kaggle derives the slug from this title
-        "title": "Physical AI Lessons 04 to 06: Drop Test, URDF to USD, Joint Drives",
-        "intro": """
-These three lessons rebuild ideas of the NVIDIA Physical AI learning paths with open tools.
-The topics are the physics schemas of a USD stage, the conversion of a robot from URDF, and joint drives.
-Each lesson tests our code against Newton, MuJoCo or the physics parser of OpenUSD.
-""",
         "tools": "Newton 1.8.0, Warp 1.19.0, MuJoCo 3.17.0, OpenUSD (`usd-core` 26.8), NumPy",
         "lessons": ["lesson04_drop_test", "lesson05_urdf_to_usd", "lesson06_joint_drives"],
         "assets": ["lime"], "extra_files": [], "fetch": [], "default_mode": "full",
@@ -212,12 +148,6 @@ Each lesson tests our code against Newton, MuJoCo or the physics parser of OpenU
     "physical-ai-sensors-synthetic-data-twin": {
         "file": "physical_ai_p3_sensors.ipynb", "path": "P3",
         "kaggle_title": "Physical AI Sensors Synthetic Data Twin",          # Kaggle derives the slug from this title
-        "title": "Physical AI Lessons 07, 08 and 15: Sensors, Synthetic Data, Catheter Twin",
-        "intro": """
-These three lessons rebuild ideas of the NVIDIA Physical AI learning paths with open tools.
-The topics are sensor rays, labels and scores of synthetic data, and a mesh from a CT volume.
-Each lesson tests our code against Newton, MuJoCo, OpenUSD, SciPy, scikit-learn, Ultralytics or trimesh.
-""",
         "tools": "Newton 1.8.0, Warp 1.19.0, MuJoCo, OpenUSD, scikit-image, scikit-learn, Ultralytics (test oracle), NumPy",
         "lessons": ["lesson07_sensors", "lesson08_synthetic_data", "lesson15_catheter_twin"],
         "assets": [], "extra_files": [], "fetch": [], "default_mode": "full",
@@ -225,12 +155,6 @@ Each lesson tests our code against Newton, MuJoCo, OpenUSD, SciPy, scikit-learn,
     "physical-ai-so101-grasps-rl-task": {
         "file": "physical_ai_p4_so101.ipynb", "path": "P4",
         "kaggle_title": "Physical AI SO101 Grasps RL Task",          # Kaggle derives the slug from this title
-        "title": "Physical AI Lessons 09 to 11: Grasps, RL Environment, SO-101 Task",
-        "intro": """
-These three lessons rebuild ideas of the NVIDIA Physical AI learning paths with open tools.
-The topics are grasp frames, the step order of a reinforcement learning environment, and the SO-101 vial task.
-Each lesson tests our code against MuJoCo, SciPy or a closed form.
-""",
         "tools": "MuJoCo 4.0.1 with the Menagerie SO-101 model, PyTorch 2.15.0 (CPU), SciPy, NumPy",
         "lessons": ["lesson09_grasps", "lesson10_rl_environment", "lesson11_so101_task"],
         "assets": ["so101"], "fetch": [], "default_mode": "full",
@@ -240,12 +164,6 @@ Each lesson tests our code against MuJoCo, SciPy or a closed form.
     "physical-ai-so101-data-actuation-gap": {
         "file": "physical_ai_p5_so101_data.ipynb", "path": "P5",
         "kaggle_title": "Physical AI SO101 Data Actuation Gap",          # Kaggle derives the slug from this title
-        "title": "Physical AI Lessons 13 and 14: LeRobot Data Contract, Actuation Gap",
-        "intro": """
-These two lessons rebuild ideas of the NVIDIA Physical AI learning paths with open tools.
-The topics are the layout of a LeRobot v3.0 dataset and the gap between a simulated and a real servo.
-The lessons read open data of the SO-101 arm: five datasets and 50 logged motions.
-""",
         "tools": "PyArrow 26.0.1, MuJoCo 4.0.1 with the Menagerie SO-101 model, SciPy, NumPy",
         "lessons": ["lesson13_lerobot_data", "lesson14_actuation_gap"],
         "assets": ["so101"], "extra_files": [],
@@ -253,6 +171,11 @@ The lessons read open data of the SO-101 arm: five datasets and 50 logged motion
         "default_mode": "full",
     },
 }
+
+# The name of each environment in the cell magic %%sim NAME, and what it holds (for the text of the notebooks).
+SIM_NAMES = {"newton": "newton", "pora": "mujoco"}
+SIM_HOLDS = {"newton": "Python 3.12 with OpenUSD 26.8, Newton 1.8.0, Warp 1.19.0 and MuJoCo 3.17.0",
+             "pora": "Python 3.11 with MuJoCo 4.0.1, PyTorch 2.15.0 (CPU build) and SciPy"}
 
 DATA_ROWS = {
     "lesson13_lerobot_data": [
@@ -265,35 +188,6 @@ DATA_ROWS = {
         ("`isaac-sim/Sim-to-Real-SO-101-Workshop`, commit `ce807d9` (GitHub)", "Apache-2.0", "calibration files"),
     ],
 }
-
-HOW_TO_RUN = """
-## How to run it
-
-| Place | Steps |
-|---|---|
-| Kaggle | Open the notebook, switch the internet on and select "Run All". It needs no accelerator. |
-| Colab or a laptop | Open the notebook and run all cells. Linux with `git` is necessary. |
-| Cluster node | `jupyter nbconvert --to notebook --execute NOTEBOOK.ipynb --output run.ipynb` |
-
-## What the notebook does
-
-1. It writes the lesson files to the folder `repo/`.
-2. It makes a Python environment with pinned versions. The tool is `uv`.
-3. It downloads the asset files at pinned commits.
-4. For each lesson, it runs `run.py` and the tests in that environment.
-5. It compares each number with the committed `results.json` of the lesson.
-
-The lesson code runs in a child process. So the packages of the notebook image do not change the numbers.
-
-| Class | Meaning |
-|---|---|
-| `exact` | The value is equal to the committed value. |
-| `close` | A float differs by less than 1e-9 of its size. |
-| `machine` | The key holds a wall time or a rate. It depends on the machine. |
-| `known` | The value differs, and the lesson text names the cause. |
-| `different` | The value differs. The table of the lesson shows the two values. |
-| `missing` | The run did not produce the key. The lesson text gives the reason. |
-"""
 
 LIMITS = {
     "gpu": ("The GPU part of lessons 04, 07 and 15 (`run.py --gpu`)",
@@ -360,24 +254,46 @@ def carried(slug: str) -> list[tuple[str, str]]:
 # ----------------------------------------------------------------------------------------- cells
 
 
-def title_cell(slug: str) -> str:
-    spec = NOTEBOOKS[slug]
-    numbers = ", ".join(LESSONS[name]["number"] for name in spec["lessons"])
-    attribution = "; ".join(f"{ASSETS[a]['what']} of `{ASSETS[a]['url'][19:-4]}` ({ASSETS[a]['license']})"
-                            for a in spec["assets"]) or "none"
-    mode = spec["default_mode"]
-    rows = [
-        ("Lessons", f"{numbers} of the course part `physical_ai/` (path {spec['path']})"),
-        ("Tools", spec["tools"]),
-        ("Code", "Our own. The notebook holds no text, code or figure of the NVIDIA pages."),
-        ("License of the code", "Apache-2.0"),
-        ("Asset files", f"The notebook downloads them at pinned commits. Content: {attribution}"),
-        ("Machine", "A CPU with 4 cores is sufficient. The notebook asks for no accelerator."),
-        ("Mode", f'The default is `MODE = "{mode}"`. `MODE = "quick"` uses smaller runs and leaves the slow tests out.'),
-    ]
-    table = "| Item | Value |\n|---|---|\n" + "\n".join(f"| {a} | {b} |" for a, b in rows)
-    return f"# {spec['title']}\n{spec['intro']}\n{table}\n{HOW_TO_RUN}"
+def story(slug: str):
+    """The story module of a notebook: physical_ai/kaggle/stories/<short name>.py (TITLE, INTRO, CELLS)."""
+    import importlib
+    name = NOTEBOOKS[slug]["file"][len("physical_ai_"):-len(".ipynb")]
+    return importlib.import_module(f"physical_ai.kaggle.stories.{name}")
 
+
+def envs_of(slug: str) -> list[str]:
+    """The environments of a notebook: those of its lessons and those of its %%sim cells."""
+    spec = NOTEBOOKS[slug]
+    used = {LESSONS[name]["env"] for name in spec["lessons"]}
+    used |= {env for kind, *rest in story(slug).CELLS if kind == "sim" for env in rest[:1]}
+    return sorted(used)
+
+
+SETUP_NOTE = """
+A word on the machinery before the story starts. Two hidden cells below prepare the machine: the first writes the
+lesson code of the repository into the folder `repo/`, the second uses `uv` to build {holds}{fetches}. On a fresh
+Kaggle CPU machine this takes one to three minutes; a second run finds everything in place.
+
+Code cells that begin with {magics} run in {that}. It keeps its variables from one cell to the next,
+just as the notebook does, and every picture it makes appears below the cell. This way each number you see comes
+from the same package versions that produced the results in the repository.
+"""
+
+FILES_CELL = '''
+# The lesson code of this notebook. Each entry is one file of the repository, unchanged (Apache-2.0).
+import hashlib
+import pathlib
+
+FILES = {{
+{entries}
+}}
+assert hashlib.sha256("".join(FILES).encode() + "".join(FILES.values()).encode()).hexdigest() == "{digest}"
+for name, text in FILES.items():
+    path = pathlib.Path(name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+print(f"{{len(FILES)}} files written below {source}/ and {reference}/")
+'''
 
 SETUP = '''
 import os
@@ -386,9 +302,8 @@ import sys
 import time
 
 MODE = os.environ.get("PAI_KAGGLE_MODE", "{mode}")     # "full": the numbers of results.json; "quick": a short check
-TARGET = "solution"                                   # "exercise": test your own exercise.py files
-KEEP_ASSETS = False                                   # True: keep the downloaded asset files in repo/third_party/
-
+TARGET = "solution"                                   # "exercise": run the checks on your own exercise.py files
+KEEP_ASSETS = False                                   # True: keep the downloaded asset files in {source}/third_party/
 assert MODE in ("full", "quick") and TARGET in ("solution", "exercise")
 QUICK = MODE == "quick"
 ON_KAGGLE = os.path.isdir("/kaggle/working")
@@ -398,9 +313,7 @@ HEAVY_CHOICES = ([os.environ["PAI_KAGGLE_HEAVY"]] if os.environ.get("PAI_KAGGLE_
 OUT = pathlib.Path("physical_ai_out")                 # the small files that the notebook keeps
 START = time.time()
 print(f"mode {{MODE}}, target {{TARGET}}, {{os.cpu_count()}} CPU cores, Python {{sys.version.split()[0]}} in the kernel")
-'''
 
-ENVIRONMENT = '''
 sys.path.insert(0, os.path.abspath("{source}"))
 from physical_ai.kaggle import harness
 
@@ -412,9 +325,13 @@ for name, spec in ENVS.items():
     PYTHON[name] = harness.make_env(name, spec["python"], lines, HEAVY / "envs", tuple(spec["index_urls"]))
     VERSIONS[name] = harness.versions(PYTHON[name], spec["probe"])
     print("   ", ", ".join(f"{{k}} {{v}}" for k, v in VERSIONS[name].items()))
+{assets}{fetch}
+SIM = {{{sessions}}}
+harness.register_sim(SIM)
+print(f"ready after {{time.time() - START:.0f}} s")
 '''
 
-ASSET_CELL = '''
+ASSET_LINES = '''
 ASSETS = {assets}
 for spec in ASSETS:
     if QUICK and spec.get("lfs"):
@@ -423,13 +340,32 @@ for spec in ASSETS:
     harness.fetch_asset(spec, "{source}")
 '''
 
-FETCH_CELL = '''
+FETCH_LINES = '''
 FETCH = {fetch}
 for lesson, env, code in FETCH:
     print(f"{{lesson}}: download with fetch.py")
     exit_code, seconds, _ = harness.sh([PYTHON[env], "-c", code], cwd="{source}",
                                        env=harness.child_env(HEAVY / "data"), tail=8)
     print(f"    exit {{exit_code}} in {{seconds:.0f}} s")
+'''
+
+APPENDIX = """
+## Appendix: checks
+
+Everything above called the lesson code directly. This appendix runs each lesson the way the repository runs it:
+its `run.py` script and its test suite, in the same pinned environments, followed by a comparison of every number
+with the `results.json` that the repository holds for that lesson. On a 4-core Kaggle CPU it takes a few minutes.
+
+Each committed value lands in one class. `exact` values are equal. `close` floats differ by less than 1e-9 of their
+size. `machine` values are wall times or rates, which depend on the computer. `known` values differ for a reason that
+the line under the lesson names, and `missing` values need a part that a CPU notebook cannot run. A value in the class
+`different` would be a real disagreement; the last cell fails if a run or a test fails.
+"""
+
+APPENDIX_START = '''
+for session in SIM.values():                          # the story processes are done: free their memory
+    session.close()
+ROWS, DIFFS = [], []
 '''
 
 LESSON_CELL = '''
@@ -439,14 +375,6 @@ diff = harness.compare("{reference}/{lesson}/results.json", row["results"], know
 ROWS.append(row)
 DIFFS.append(diff)
 harness.show(row, diff)
-'''
-
-FIGURES_CELL = '''
-from IPython.display import Image, display
-
-for picture in sorted(pathlib.Path(ROWS[-1]["figures"]).glob("*.png")):
-    print(picture.name)
-    display(Image(filename=str(picture), width=820))
 '''
 
 SUMMARY_CELL = '''
@@ -464,77 +392,137 @@ if not KEEP_ASSETS:
 assert payload["all_runs_and_tests_passed"], "a run or a test failed: see the table and physical_ai_out/logs/"
 '''
 
+REPOSITORY = "https://github.com/anatolicvs/intelligentmachinevision"
+
+
+def credits_cell(slug: str) -> str:
+    spec = NOTEBOOKS[slug]
+    numbers = ", ".join(LESSONS[name]["number"] for name in spec["lessons"])
+    rows = [(f"`{ASSETS[a]['url'][19:-4]}`, commit `{ASSETS[a]['commit'][:7]}` (GitHub)", ASSETS[a]["license"],
+             f"{ASSETS[a]['what']}; copyright: {ASSETS[a]['holder']}") for a in spec["assets"]]
+    for lesson, _, _ in spec["fetch"]:
+        rows += DATA_ROWS[lesson]
+    downloads = ("\n\nThe notebook downloads these files at pinned commits and checks each one against a hash. "
+                 "They are not part of the notebook, and the last cell deletes them.\n\n"
+                 "| Source | License | Content |\n|---|---|---|\n"
+                 + "\n".join(f"| {a} | {b} | {c} |" for a, b, c in rows)) if rows else ""
+    limits = "\n".join(f"| {LIMITS[k][0]} | {LIMITS[k][1]} |" for k in NOTEBOOK_LIMITS[slug])
+    return f"""
+## Credits, license and limits
+
+This notebook runs lessons {numbers} of the folder [`physical_ai/`]({REPOSITORY}/tree/main/physical_ai) of the
+repository [intelligentmachinevision]({REPOSITORY}). The lessons restate ideas of the NVIDIA Physical AI learning
+paths in their own words; the notebook holds no text, code or figure of those pages.
+
+| Item | Value |
+|---|---|
+| License of the code | Apache-2.0 |
+| Tools | {spec['tools']} |
+| Machine | A Kaggle CPU machine with 4 cores; the notebook asks for no accelerator |{downloads}
+
+| Not in this notebook | Reason |
+|---|---|
+{limits}
+"""
+
+
+def py_string(text: str) -> str:
+    """A Python literal of `text` that a reader can still read: a raw triple-quoted string where possible."""
+    import ast
+    for quote in ("'''", '"""'):
+        if quote not in text and not text.endswith("\\") and "\r" not in text:
+            literal = f"r{quote}{text}{quote}"
+            break
+    else:
+        literal = repr(text)
+    assert ast.literal_eval(literal) == text
+    return literal
+
+
+def public_text(source: str) -> str:
+    """The text of a carried repository file in its public form.
+
+    The private repository's export tool (tools/public_export.py) removes each statement that points to a private
+    folder before a file goes public. The notebook applies the same rule to the files it carries, so the hidden
+    FILES cell names no private folder and its hash still holds after the export. The public copy has no export tool
+    and needs none: its files are already in that form.
+    """
+    text = (REPO / source).read_text(encoding="utf-8")
+    tool = REPO / "tools" / "public_export.py"
+    if not tool.is_file():
+        return text
+    if str(tool.parent) not in sys.path:
+        sys.path.insert(0, str(tool.parent))
+    import public_export
+    rules = public_export.load_rules(require_private=False)
+    ptr = public_export.Pointers(public_export.digest_names(REPO), rules.pointer_replace)
+    return public_export.clean_pointers(source, text, ptr)
+
+
+def files_cell(slug: str) -> str:
+    import hashlib
+    files = [(target, public_text(source)) for target, source in carried(slug)]
+    digest = hashlib.sha256("".join(t for t, _ in files).encode() + "".join(x for _, x in files).encode()).hexdigest()
+    entries = "\n".join(f"    {target!r}: {py_string(text)}," for target, text in files)
+    return FILES_CELL.format(entries=entries, digest=digest, source=SOURCE, reference=REFERENCE)
+
+
+def setup_cell(slug: str) -> str:
+    spec = NOTEBOOKS[slug]
+    envs = envs_of(slug)
+    assets = ""
+    if spec["assets"]:
+        keys = ("url", "commit", "dest", "patterns", "lfs", "what")
+        assets = ASSET_LINES.format(source=SOURCE, assets=_literal([{k: ASSETS[a][k] for k in keys}
+                                                                    for a in spec["assets"]]))
+    fetch = FETCH_LINES.format(source=SOURCE, fetch=_literal([list(f) for f in spec["fetch"]])) if spec["fetch"] else ""
+    sessions = ", ".join(f'"{SIM_NAMES[e]}": harness.Session("{SIM_NAMES[e]}", PYTHON["{e}"], "{SOURCE}", '
+                         f'HEAVY / "data", OUT / "shown", TARGET)' for e in envs)
+    return SETUP.format(mode=spec["default_mode"], source=SOURCE, envs=json.dumps({e: ENVS[e] for e in envs}, indent=4),
+                        assets=assets, fetch=fetch, sessions=sessions)
+
+
+def setup_note(slug: str) -> str:
+    spec = NOTEBOOKS[slug]
+    envs = envs_of(slug)
+    if len(envs) > 1:
+        holds = "two separate Pythons (" + ", and ".join(f"{SIM_HOLDS[e]}, for `%%sim {SIM_NAMES[e]}`"
+                                                          for e in envs) + ")"
+    else:
+        holds = "a separate " + SIM_HOLDS[envs[0]]
+    things = [ASSETS[a]["what"] for a in spec["assets"]] + [row[2] for lesson, _, _ in spec["fetch"]
+                                                             for row in DATA_ROWS[lesson][:1]]
+    fetches = (" and downloads the open files that the lessons read: " + "; ".join(things)) if things else ""
+    magics = " or ".join(f"`%%sim {SIM_NAMES[e]}`" for e in envs)
+    that = "the matching separate Python" if len(envs) > 1 else "that separate Python"
+    return SETUP_NOTE.format(holds=holds, fetches=fetches, magics=magics, that=that)
+
 
 def cells(slug: str) -> list[tuple[str, str]]:
+    """(kind, text) of each cell. Kinds: markdown, code, hidden (code with hidden input and output), helper (code
+    with hidden input)."""
     spec = NOTEBOOKS[slug]
-    envs = sorted({LESSONS[name]["env"] for name in spec["lessons"]})
-    out: list[tuple[str, str]] = [("markdown", title_cell(slug)),
-                                  ("code", SETUP.format(mode=spec["default_mode"]))]
-    out.append(("markdown", f"""
-## 1. The lesson files
-
-The next cells write the files of the lessons to `{SOURCE}/`. Each cell is equal to one file of the repository.
-The cells below `{REFERENCE}/` hold the committed `results.json` of each lesson.
-All files are our own work under the Apache-2.0 license.
-"""))
-    files = carried(slug)
-    folders = sorted({pathlib.PurePosixPath(target).parent.as_posix() for target, _ in files})
-    out.append(("code", f"FOLDERS = {json.dumps(folders, indent=4)}\nfor folder in FOLDERS:\n"
-                        "    os.makedirs(folder, exist_ok=True)\nprint(len(FOLDERS), \"folders\")"))
-    for target, source in files:
-        out.append(("code", f"%%writefile {target}\n" + (REPO / source).read_text(encoding="utf-8")))
-    out.append(("markdown", """
-## 2. The Python environment
-
-`uv` makes one environment for each Python version that the lessons use. Each package has a pinned version.
-The first run downloads the packages. A second run finds the environment and installs nothing.
-"""))
-    out.append(("code", ENVIRONMENT.format(source=SOURCE, envs=json.dumps({e: ENVS[e] for e in envs}, indent=4))))
-    section = 3
-    if spec["assets"] or spec["fetch"]:
-        rows = [(f"`{ASSETS[a]['url'][19:-4]}`, commit `{ASSETS[a]['commit'][:7]}` (GitHub)", ASSETS[a]["license"],
-                 f"{ASSETS[a]['what']}; copyright: {ASSETS[a]['holder']}") for a in spec["assets"]]
-        for lesson, _, _ in spec["fetch"]:
-            rows += DATA_ROWS[lesson]
-        table = "| Source | License | Content |\n|---|---|---|\n" + "\n".join(f"| {a} | {b} | {c} |" for a, b, c in rows)
-        out.append(("markdown", f"""
-## {section}. The asset files
-
-The notebook downloads these files at pinned commits. It checks each download against a hash.
-The files are not part of the notebook. The last cell deletes the files below `{SOURCE}/third_party/`.
-
-{table}
-"""))
-        if spec["assets"]:
-            keys = ("url", "commit", "dest", "patterns", "lfs", "what")
-            assets = [{k: ASSETS[a][k] for k in keys} for a in spec["assets"]]
-            out.append(("code", ASSET_CELL.format(source=SOURCE, assets=_literal(assets))))
-        if spec["fetch"]:
-            out.append(("code", FETCH_CELL.format(source=SOURCE, fetch=_literal([list(f) for f in spec["fetch"]]))))
-        section += 1
-    out.append(("code", "ROWS, DIFFS = [], []"))
+    module = story(slug)
+    out: list[tuple[str, str]] = [("markdown", f"# {module.TITLE}\n{module.INTRO}"),
+                                  ("markdown", setup_note(slug)),
+                                  ("hidden", files_cell(slug)),
+                                  ("hidden", setup_cell(slug))]
+    for kind, *rest in module.CELLS:
+        if kind in ("sim", "helper"):                  # helper: a %%sim cell with hidden code and visible output
+            env, text = rest
+            out.append(("code" if kind == "sim" else "helper", f"%%sim {SIM_NAMES[env]}\n" + text.strip("\n")))
+        else:
+            out.append((kind, rest[0]))
+    out.append(("markdown", APPENDIX))
+    out.append(("code", APPENDIX_START))
     for lesson in spec["lessons"]:
         info = LESSONS[lesson]
-        out.append(("markdown", f"## {section}. Lesson {info['number']}: {info['title']}\n{info['text']}"))
+        out.append(("markdown", f"### Lesson {info['number']}: {info['title']}\n\n{info['note']}"))
         out.append(("code", LESSON_CELL.format(source=SOURCE, reference=REFERENCE, lesson=lesson, env=info["env"],
                                                known=info["known"])))
-        out.append(("code", FIGURES_CELL))
-        section += 1
-    limits = "| Not in this notebook | Reason |\n|---|---|\n" + "\n".join(
-        f"| {LIMITS[k][0]} | {LIMITS[k][1]} |" for k in NOTEBOOK_LIMITS[slug])
-    out.append(("markdown", f"""
-## {section}. Summary
-
-The next cell prints one row for each lesson and writes `physical_ai_out/comparison.json`.
-It copies the new `results.json` and the figures of each lesson to `physical_ai_out/`.
-The cell fails when a run or a test fails.
-
-### Limits
-
-{limits}
-"""))
     out.append(("code", SUMMARY_CELL.format(slug=slug, source=SOURCE)))
-    return [(kind, text if text.startswith("%%writefile") else text.strip("\n")) for kind, text in out]
+    out.append(("markdown", credits_cell(slug)))
+    return [(kind, text.strip("\n")) for kind, text in out]
 
 
 def _literal(value) -> str:
@@ -546,12 +534,15 @@ def build(slug: str) -> dict:
     """The notebook as a dict in the nbformat 4 form."""
     out = []
     for index, (kind, text) in enumerate(cells(slug)):
-        cell = {"cell_type": kind, "metadata": {}, "id": f"cell-{index:03d}",
+        cell = {"cell_type": "markdown" if kind == "markdown" else "code", "metadata": {}, "id": f"cell-{index:03d}",
                 "source": text.splitlines(keepends=True)}
-        if kind == "code":
+        if kind != "markdown":
             cell.update(outputs=[], execution_count=None)
-            if text.startswith("%%writefile"):
-                cell["metadata"] = {"jupyter": {"source_hidden": True}, "_kg_hide-input": True}
+        if kind == "hidden":
+            cell["metadata"] = {"jupyter": {"source_hidden": True, "outputs_hidden": True},
+                                "_kg_hide-input": True, "_kg_hide-output": True}
+        elif kind == "helper":
+            cell["metadata"] = {"jupyter": {"source_hidden": True}, "_kg_hide-input": True}
         out.append(cell)
     return {"cells": out,
             "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
@@ -567,21 +558,30 @@ def notebook_path(slug: str) -> pathlib.Path:
     return HERE / NOTEBOOKS[slug]["file"]
 
 
+def carried_in(notebook: dict) -> dict[str, str]:
+    """{path: text} of the FILES cell of a notebook."""
+    import ast
+    for cell in notebook["cells"]:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "code" and "\nFILES = {" in source:
+            tree = ast.parse(source)
+            node = next(n for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "FILES")
+            return ast.literal_eval(node.value)
+    return {}
+
+
 def stale_files(slug: str) -> list[str]:
-    """Files whose `%%writefile` cell differs from the repository file, and files that the notebook lacks."""
+    """Files whose entry in the FILES cell differs from the public form of the repository file, and files that the
+    notebook lacks."""
     path = notebook_path(slug)
     if not path.is_file():
         return [f"{path.name} is missing"]
     wanted = dict(carried(slug))
     stale = []
-    for cell in json.loads(path.read_text(encoding="utf-8"))["cells"]:
-        source = "".join(cell["source"])
-        if cell["cell_type"] == "code" and source.startswith("%%writefile"):
-            head, _, body = source.partition("\n")
-            target = head.split(None, 1)[1].strip()
-            origin = wanted.pop(target, None)
-            if origin is None or body != (REPO / origin).read_text(encoding="utf-8"):
-                stale.append(target)
+    for target, text in carried_in(json.loads(path.read_text(encoding="utf-8"))).items():
+        origin = wanted.pop(target, None)
+        if origin is None or text != public_text(origin):
+            stale.append(target)
     return stale + sorted(wanted)
 
 
@@ -594,10 +594,10 @@ def metadata(slug: str) -> dict:
             "kernel_sources": [], "model_sources": []}
 
 
-def stage(folder: pathlib.Path) -> list[pathlib.Path]:
-    """Write FOLDER/SLUG/ with the notebook and kernel-metadata.json for each notebook."""
+def stage(folder: pathlib.Path, slugs: list[str] | None = None) -> list[pathlib.Path]:
+    """Write FOLDER/SLUG/ with the notebook and kernel-metadata.json for each notebook (or each of `slugs`)."""
     out = []
-    for slug in NOTEBOOKS:
+    for slug in slugs or NOTEBOOKS:
         target = folder / slug
         target.mkdir(parents=True, exist_ok=True)
         (target / NOTEBOOKS[slug]["file"]).write_text(text_of(build(slug)), encoding="utf-8")
@@ -727,7 +727,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--collect", help="read the proof runs below this folder and write proof.json")
     parser.add_argument("--tables", action="store_true", help="print the README tables of proof.json")
     parser.add_argument("--readme", action="store_true", help="write the tables of proof.json into the README")
+    parser.add_argument("--only", help="build or stage only this notebook: a slug or a short name such as p2_newton")
     args = parser.parse_args(argv)
+    slugs = [slug for slug, spec in NOTEBOOKS.items()
+             if not args.only or args.only in (slug, spec["file"][len("physical_ai_"):-len(".ipynb")])]
+    if not slugs:
+        parser.error(f"no notebook {args.only!r}")
     if args.collect:
         payload = collect(pathlib.Path(args.collect))
         (HERE / "proof.json").write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
@@ -749,11 +754,11 @@ def main(argv: list[str] | None = None) -> int:
                   f"{','.join(row['notebooks'])}")
         return 0
     if args.stage:
-        for target in stage(pathlib.Path(args.stage)):
+        for target in stage(pathlib.Path(args.stage), slugs):
             print(f"staged {target.name}")
         return 0
     old = []
-    for slug in NOTEBOOKS:
+    for slug in slugs:
         text, path = text_of(build(slug)), notebook_path(slug)
         if args.check:
             if not path.is_file() or path.read_text(encoding="utf-8") != text:

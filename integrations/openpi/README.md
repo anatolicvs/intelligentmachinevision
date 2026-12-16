@@ -169,6 +169,7 @@ flowchart LR
 | [`train_tiny.py`](train_tiny.py) | Trains the small model and repeats the experiments of stage 2 on it. |
 | [`figures.py`](figures.py) | Draws the figures from the result files. |
 | [`tests/test_openpi_lesson.py`](tests/test_openpi_lesson.py) | 28 tests in three groups. Section 13. |
+| [`tests/test_tiny_family.py`](tests/test_tiny_family.py) | 28 tests of the small pi0-FAST and pi0.5 (`tiny_family.py`) and of their training script (`train_family.py`). |
 
 ## 4. Prerequisites
 
@@ -814,9 +815,9 @@ The first three commands need the openpi environment. [`slurms/openpi_lesson.sh`
 
 | Check | Command | Result |
 |---|---|---|
-| Tests, pixi environment `pora` | `pixi run --frozen -e pora python -m pytest integrations/openpi/tests -q` | 23 passed, 5 skipped in 26 s |
-| Tests, openpi environment, CPU | `JAX_PLATFORMS=cpu $IMV_DATA/openpi/venv/bin/python -m pytest integrations/openpi/tests -q` | 27 passed, 1 skipped in 64 s |
-| Tests, openpi environment, GPU and weights | Stage `tests` of `slurms/openpi_lesson.sh`, Slurm job 26172423 | 28 passed in 30 s |
+| Tests, pixi environment `pora` | `pixi run --frozen -e pora python -m pytest integrations/openpi/tests -q` | 49 passed, 7 skipped in 33 s |
+| Tests, openpi environment, CPU | `JAX_PLATFORMS=cpu $IMV_DATA/openpi/venv/bin/python -m pytest integrations/openpi/tests -q` | 55 passed, 1 skipped in 120 s |
+| Tests, openpi environment, GPU and weights | Stage `tests` of `slurms/openpi_lesson.sh`, Slurm job 26172423, `tests/test_openpi_lesson.py` | 28 passed in 30 s |
 | Our steps against the upstream sampler | `results/real_model.json`, `one_call` | Largest difference 0.0020 in model units |
 | Our steps against `policy.infer` | `results/real_model.json`, `one_call` | Largest difference 0.0010 in robot units |
 | Our loss against the upstream `compute_loss` | `results/real_model.json`, `loss` | Largest difference 0 |

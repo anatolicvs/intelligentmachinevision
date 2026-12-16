@@ -36,6 +36,10 @@
 #   PILOT_SEEDS   Default "0 1 2 3 4 5": one wave
 #   TRAIN_ARGS    more options for agent_rl.py, the same for every run. Default
 #                 "--starts 32 --group 8 --minibatch 64 --micro 24 --eval-every 10 --eval-episodes 200"
+#   DETERMINISTIC 1: --deterministic for every run, an exact repeat on the same GPU type. Default 0
+#   SAVE_SEEDS    seeds whose final policy the job keeps (bfloat16, 1.0 GB each). Default "": none. The runs write
+#                 it to /dev/shm first. After the training, the job copies it to RUN/weights/METHOD_seedK.
+#   TAG           suffix of the TensorBoard folders, for a second run of the same seeds (give it its own RUN_NAME)
 #   OUT_DIR       results folder. Default reinforcement_learning/llm_agent_rl/results
 #   FIG_DIR       figures folder. Default reinforcement_learning/llm_agent_rl/figures
 #   HOST_NOTE     free text for run_info.json, for example the other work on the same GPUs. Default empty
@@ -64,6 +68,10 @@ UPDATES=${UPDATES:-100}
 TRAIN_ARGS=${TRAIN_ARGS:---starts 32 --group 8 --minibatch 64 --micro 24 --eval-every 10 --eval-episodes 200}
 OUT_DIR=${OUT_DIR:-$LESSON/results}
 FIG_DIR=${FIG_DIR:-$LESSON/figures}
+TAG=${TAG:-}
+SHM=/dev/shm/llm_agent_rl_$JOB
+[[ ${DETERMINISTIC:-0} == 1 ]] && TRAIN_ARGS+=" --deterministic"
+[[ -n $TAG ]] && TRAIN_ARGS+=" --tag $TAG"
 
 [[ -x $PY ]] || { echo "[lar] $PY is missing: run reinforcement_learning/llm_agent_rl/install_env.sh" >&2; exit 2; }
 export HF_HOME=$LAR_ROOT/hf_home HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1
@@ -104,7 +112,7 @@ cpu_sampler() {  # busy share of all cores over each 30 s, from /proc/stat, and 
 }
 cpu_sampler &
 CPU_SAMPLER=$!
-trap 'kill $GPU_SAMPLER $CPU_SAMPLER 2>/dev/null' EXIT
+trap 'kill $GPU_SAMPLER $CPU_SAMPLER 2>/dev/null; rm -rf "$SHM"' EXIT
 
 STATUS=0
 run() {  # run NAME COMMAND...: one stage; a failure does not stop the next stage
@@ -122,7 +130,7 @@ run() {  # run NAME COMMAND...: one stage; a failure does not stop the next stag
 check() { (cd "$LESSON" && CUDA_VISIBLE_DEVICES="" "$PY" -m pytest -q -p no:cacheprovider tests); }
 
 train_all() {  # waves of NGPU x RUNS_PER_GPU runs; in a wave, run i goes to GPU (i + i / NGPU) mod NGPU
-    local RUNS=() PIDS I W G CODE=0 THREADS WAVE=$((NGPU * RUNS_PER_GPU))
+    local RUNS=() PIDS I W G D SAVE CODE=0 THREADS WAVE=$((NGPU * RUNS_PER_GPU))
     for S in $SEEDS; do for M in $METHODS; do RUNS+=("$M $S"); done; done
     THREADS=$((CORES / WAVE))
     for ((W = 0; W < ${#RUNS[@]}; W += WAVE)); do
@@ -130,11 +138,14 @@ train_all() {  # waves of NGPU x RUNS_PER_GPU runs; in a wave, run i goes to GPU
         for ((I = 0; I < WAVE && W + I < ${#RUNS[@]}; I++)); do
             read -r M S <<<"${RUNS[W + I]}"
             G=$(((I + I / NGPU) % NGPU))
-            mkdir -p "$RUN/$M/seed$S"
+            D=$RUN/$M/seed$S
+            mkdir -p "$D"
+            SAVE=()
+            [[ " ${SAVE_SEEDS:-} " == *" $S "* ]] && SAVE=(--save-weights "$SHM/${M}_seed$S")
             # shellcheck disable=SC2086  # TRAIN_ARGS is a list of options
             CUDA_VISIBLE_DEVICES=$G OMP_NUM_THREADS=$THREADS "$PY" "$LESSON/agent_rl.py" --method "$M" \
-                --seed "$S" --model "$MODEL" --updates "$UPDATES" --out "$RUN/$M/seed$S" $TRAIN_ARGS \
-                >"$RUN/$M/seed$S/train.log" 2>&1 &
+                --seed "$S" --model "$MODEL" --updates "$UPDATES" --out "$D" $TRAIN_ARGS "${SAVE[@]}" \
+                >"$D/train.log" 2>&1 &
             PIDS+=($!)
             echo "[lar] wave $((W / WAVE + 1)): $M seed $S on GPU $G"
         done
@@ -146,6 +157,7 @@ train_all() {  # waves of NGPU x RUNS_PER_GPU runs; in a wave, run i goes to GPU
 if [[ $MODE != report ]]; then
     run check check
     run train train_all
+    if [[ -d $SHM ]]; then mkdir -p "$RUN/weights" && run keep_weights cp -r "$SHM/." "$RUN/weights/"; fi
 fi
 if [[ $MODE != pilot ]]; then
     run report "$PY" "$LESSON/report.py" --run "$RUN" --out "$OUT_DIR" --fig "$FIG_DIR"

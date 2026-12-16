@@ -8,8 +8,10 @@
 
 Run it from the repository root with Python 3.11 or newer and `packaging` (the pora environment has both).
 
-The notebook carries the lesson files of vla/nemotron_vla/ unchanged in `%%writefile` cells, so it runs without a
-clone of this repository. It does not carry third-party code: MuJoCo Playground, the SO-101 model of MuJoCo Menagerie,
+The notebook is a guided demo: the task, the model, the published weights, the left-right problem of the text vectors,
+the closed loop, the camera views, an animation, the cube tracks and the success rate with Wilson intervals. The
+comparison with the reference run and our test runs sit in an appendix. It carries the lesson files of vla/nemotron_vla/
+unchanged in hidden `%%writefile` cells, so it runs without a clone of this repository. It does not carry third-party code: MuJoCo Playground, the SO-101 model of MuJoCo Menagerie,
 the RADIO code and the upstream models.py come from GitHub at pinned commits, each with a check.
 The server environment gets the exact wheels of vla/nemotron_vla/env/uv.lock, each with its SHA-256 (serve_requirements).
 The reference table is the per-episode outcome of the cluster run (reference/cluster_deploy_so101_state_centered.json).
@@ -69,7 +71,8 @@ UPSTREAM = {"url": "https://github.com/keivalya/nemotron-vla.git",
             # SHA-256 of models.py at the commit of pins.py; config.json of the model stores the same value.
             "models_sha256": "4e6e2d63e1a83057d732fdc6987e05b6437147901f87cf8e316a8f4e969981f8"}
 PLAYGROUND = {"url": "https://github.com/google-deepmind/mujoco_playground.git", "extra": "rl"}
-# The menagerie commit that this repository records for third_party/mujoco_menagerie (git ls-tree HEAD).
+# The menagerie commit that the notebook clones. Its robotstudio_so101/ is the same git tree as at the commit that
+# this repository records for third_party/mujoco_menagerie (test_pins_agree_with_the_lesson).
 MENAGERIE = {"url": "https://github.com/google-deepmind/mujoco_menagerie.git",
              "commit": "526cc497b73413ecd990200b926be9357c6e6b26", "folder": "robotstudio_so101",
              # fetch.tree_digest of robotstudio_so101/ (26 files) of the lesson install at this commit
@@ -159,42 +162,323 @@ def requirements_text() -> str:
 
 # ------------------------------------------------------------------------------------------------------- the cells
 INTRO = r"""
-# Nemotron-VLA on the SO-101 Arm: Run the Public Model Again
+# Nemotron-VLA on the SO-101 Arm: A Robot Policy That Has to Read
 
-This notebook downloads our trained Nemotron-VLA policy from the Hugging Face Hub.
-The policy drives a simulated SO-101 arm in MuJoCo: it lifts a cube and holds it at a goal.
-The instruction names the goal: "... on the left" or "... on the right". No camera image shows the goal.
-The notebook runs the first episodes of our evaluation plan again.
-Then it compares each episode with the cluster run of the lesson.
+A pick-and-place policy usually sees its goal: a marker on the table, a target in the camera image. This one does
+not. A simulated SO-101 arm has to lift a cube and hold it at one of two places 18 cm apart, and the only thing that
+says which place is meant is a sentence: "lift the cube and hold it on the left", or "... on the right". The goal
+marker is invisible to the cameras. A policy that does not read the instruction can only guess the side.
 
-| Item | Value |
-|---|---|
-| Model | [`anatolicvs/nemotron-vla-so101-metaworld`](https://huggingface.co/anatolicvs/nemotron-vla-so101-metaworld/tree/b5c5c6ade1ddf2b870e3676f34035a20e9c4a4de), folder `so101_state_centered/`, revision `b5c5c6a` |
-| Cluster run (reference) | 40/40 episodes with the training instructions. 20/40 with new wordings: the cube goes to the left goal in all 40. |
-| Plan with a GPU | 5 episodes for each goal with the training instructions, then 1 episode for each goal with new wordings |
-| Plan without a GPU | 1 episode for each goal and each instruction set. RADIO on the CPU is slow. |
-| Code | Our lesson `vla/nemotron_vla/` of [`anatolicvs/intelligentmachinevision`](https://github.com/anatolicvs/intelligentmachinevision). The notebook carries its files unchanged. |
-| License of the code | Apache-2.0 |
-| Simulator | MuJoCo Playground `997cf26`, task `SO101PickCube`, CPU MuJoCo; the SO-101 model of MuJoCo Menagerie `526cc49` |
-| Accelerator | GPU T4. The server PyTorch has kernels for compute capability 7.0 and higher, thus not for the P100. Without a usable GPU, the notebook uses the CPU. |
-| Internet | Necessary. The notebook installs packages and downloads the model files. |
-| Disk | 18 GB in our test runs: two Python environments, a package cache and the model files. The notebook warns below 25 GB free. |
+The policy is a small vision-language-action model (VLA) built on two frozen NVIDIA models, the RADIO image encoder
+and the Nemotron Nano 9B v2 language model, with a trainable fusion network and a diffusion head on top. We trained it
+on demonstrations of a reinforcement-learning expert and published it on the Hugging Face Hub. In this notebook you
+download it, see why telling "left" from "right" is surprisingly hard for it, let it drive the arm in MuJoCo for a
+dozen episodes, watch them, follow the cube through each one, and measure the success rate with a confidence
+interval. Everything happens in simulation: no physical robot ran this policy.
 
-## How to run it
-
-| Place | Steps |
-|---|---|
-| Kaggle | Select "Run All". With the GPU T4 accelerator, the notebook runs the GPU plan. |
-| Linux x86-64 computer | Go to an empty folder. Run `jupyter nbconvert --to notebook --execute nemotron-vla-so101-reproduce.ipynb --output run.ipynb`. |
-
-| Environment variable | Default | Effect |
-|---|---|---|
-| `NVLA_DEVICE` | `auto` | `cuda` or `cpu` sets the device of the policy. `auto` uses a GPU when PyTorch can use it. |
-| `NVLA_TRAIN_PER_GOAL` | 5 (GPU), 1 (CPU) | Episodes for each goal with the training instructions. 20 runs the full plan of the lesson. |
-| `NVLA_PARAPHRASE_PER_GOAL` | 1 | Episodes for each goal with new wordings. |
-| `NVLA_WORK` | `/tmp/nvla` on Kaggle, else `nvla_work` | Folder for the environments and the model files |
-| `NVLA_OUT` | `nvla_out` | Folder for the results, the logs and the video |
+The notebook needs the "GPU T4" accelerator and the internet. The policy's PyTorch build needs a GPU of compute
+capability 7.0 or higher, so the P100 does not work; without a usable GPU the notebook falls back to the CPU and runs
+fewer episodes. In our tests on data-centre GPUs a complete run took __RUN_MINUTES__; most of that time goes into
+building two Python environments and simulating the episodes.
 """
+
+SETUP_TEXT = r"""
+## Setup
+
+The simulator and the policy need two different PyTorch versions, so the notebook builds two Python environments from
+lock files, just as the lesson does: one for MuJoCo Playground, which simulates the arm on the CPU, and one for the
+policy, which runs on the GPU. The two talk over a local socket, the way a robot talks to a policy server. The hidden
+cells below build both environments (two to three and a half minutes in our tests), write our lesson code to the folder
+`lesson_src` (each file unchanged from the repository), and check every download against a pinned hash. You can
+change the run with three environment variables: `NVLA_DEVICE` (`auto`, `cuda` or `cpu`), `NVLA_TRAIN_PER_GOAL`
+(5 on a GPU, 1 on the CPU; 20 runs the lesson's full plan) and `NVLA_PARAPHRASE_PER_GOAL` (1).
+"""
+
+TASK_TEXT = r"""
+## The task and the training data
+
+The scene is the `SO101PickCube` task of MuJoCo Playground with the SO-101 arm of MuJoCo Menagerie. The seed of an
+episode sets its start state. The two goals hang 15 cm above the table, at (0.25, 0.09, 0.15) m on the left and
+(0.25, -0.09, 0.15) m on the right. An episode lasts 300 control steps, 6 seconds at 50 Hz, and it counts as a success
+when the centre of the cube ends within 5 cm of the goal that the instruction named.
+
+At every step the policy gets two camera images of 224 by 224 pixels, one from the side and one from the wrist, the
+joint positions and velocities of the arm, its last action, the offset from the gripper to the cube, and the
+instruction. It answers with the next targets for the 6 joints.
+
+The demonstrations came from a PPO expert that does see the goal: its observation holds the offset from the cube to
+the goal, which the VLA never gets. The expert recorded 50 episodes for each goal, 25,000 steps in all, and succeeded
+in 39 of 40 test episodes on its own.
+
+## The model in a few lines
+
+Each camera image goes through RADIO v2.5-B, a frozen vision encoder that returns one summary vector of 2304 numbers.
+The instruction went through Nemotron Nano 9B v2 once, ahead of time: the mean of its last hidden states over the
+tokens is a text vector of 4480 numbers, and the published model file stores these vectors. Small projections map the
+image vectors, the text vector and the robot state to 256 numbers each, a self-attention layer mixes the three tokens
+into one condition vector, and a diffusion head turns random noise into an action in 20 denoising steps, conditioned
+on that vector. Only the projections, the fusion and the head are trained: 3,372,038 weights.
+
+This notebook does not train the model. Training needs the demonstrations, the RADIO features of every frame and the
+language model for the text vectors. The 9-billion-parameter language model alone takes about 18 GB in 16-bit
+precision, more than the 15 GB of a T4, and the lesson's whole pipeline, from the expert to the evaluation, took 57
+minutes on one NVIDIA H200 NVL.
+
+## Download the published policy
+
+The model repository on the Hub holds one folder per variant. The next cell downloads the folder
+`so101_state_centered` at a fixed revision and checks its files against the SHA-256 values of the model card. It also
+fetches the RADIO code and weights from NVIDIA's own repositories and the network definition `models.py` from the
+original nemotron-vla repository, each checked against a pinned hash.
+"""
+
+TEXT_PROBLEM = r"""
+## Why "left" and "right" are hard to tell apart
+
+Here is the catch. The two training instructions differ in a single word, and the text vector is an average over all
+tokens, so the vectors of "... on the left" and "... on the right" are almost identical. Our first version of this
+policy used them as they came and picked the side by chance: 22 successes in 40 episodes. The published variant
+subtracts the mean of the two training vectors before training. What remains of the left vector is $+d/2$ and of the
+right vector $-d/2$: the difference and nothing else. The policy's text projection, a linear layer followed by a
+LayerNorm, then scales that difference up to full size.
+
+The next cell reads the stored vectors from the downloaded file and measures them: their cosine before centering, and
+for each instruction its length, its component along the left-right direction, and the part across it.
+"""
+
+TEXT_RESULT = r"""
+The raw vectors of the two training instructions point in almost the same direction, with a cosine near 1, while two
+wordings of "left" are further apart than "left" and "right" are. After centering, the two training instructions sit
+at the same distance on opposite sides of the left-right direction, which is exactly the signal the policy needs. The
+two new wordings at the bottom are a warning for later: their vectors are long, almost all of their length points
+across the left-right direction, and along it both are positive. To this policy, both of them say "left".
+
+## Let the policy drive
+
+Now the policy takes over. The next cell starts the policy server on the GPU and the simulator, then runs the first
+episodes of the lesson's evaluation plan in the same order and with the same seeds: 5 episodes per goal with the
+training instructions (seeds 10000 to 10009, the goals alternating left, right, left, ...), then 1 episode per goal
+with the new wordings "pick up the block and move it to the left side" and "... to the right side". At every step the
+simulator renders both cameras, sends the images and the state to the server, gets one action back and steps MuJoCo.
+Each line below is one finished episode: the goal, the seed, whether it succeeded, the distance of the cube from that
+goal in metres, and the goal the cube ended nearer to.
+"""
+
+FRAMES_TEXT = r"""
+## What the policy sees
+
+Before judging the outcome, look through the policy's eyes. These are the two camera images of the first episode at
+five moments. The side camera shows the whole arm and the green cube, and the wrist camera looks down past the
+gripper. No image shows where the goal is.
+"""
+
+VIDEO_TEXT = r"""
+The arm reaches the cube within about half a second, grips it and lifts it, and by 0.8 seconds the cube is near the
+goal height. The rest of the episode is about holding it in the right place.
+
+## Watch three episodes
+
+The animation plays the side camera of three episodes in real time: the training instruction for the left goal, the
+training instruction for the right goal, and a new wording that asks for the right goal. Compare where the arm ends
+up in each panel.
+"""
+
+TRACKS_TEXT = r"""
+In the right-goal episode the arm holds the cube lower in the picture than in the left-goal episode. The third arm, told
+in new words to go right, ends in the pose of the left-goal episode.
+
+## Where the cube goes
+
+The camera view hides depth, so here is the cube itself. The plot follows the centre of the cube through every
+episode of this run: its sideways position on the left, where the left goal is at +0.09 m and the right goal at
+-0.09 m, and its height on the right, where both goals are at 0.15 m. Solid lines are the training instructions and
+dashed lines the new wordings; the colour is the goal that the instruction asked for.
+"""
+
+SUCCESS_TEXT = r"""
+With the training instructions, each line rises to the goal of its own colour and stays there. The dashed lines rise
+just as cleanly, but both go to the left: the dashed red line asked for the right goal.
+
+## How often does it succeed?
+
+A dozen episodes is a small sample, so the next cell reports each success rate with a 95 % Wilson interval, the usual
+interval for a proportion from few trials, next to the repository's run of all 40 episodes of each set.
+"""
+
+WHAT_TEXT = r"""
+With the training instructions every episode succeeds, in agreement with the repository's 40 of 40; ten episodes
+alone can only show that the rate is above about 0.72, which is why the interval is wide. With the new wordings the
+policy lifts the cube every time but carries it to the left whatever the sentence says, so it succeeds only when the
+sentence asked for the left goal; in the repository's run the cube ended at the left goal in all 40 such episodes.
+
+## What this shows and what it does not
+
+A small diffusion head on two frozen encoders learns to lift the cube and to follow a one-word goal once the text
+vectors are centred, and the published weights reproduce the repository's episodes. The run also shows the limit of
+that fix. Centering removes what the two training sentences share, but a new wording moves the text vector much
+further than the side word does, so the policy reads it by its overall shape, and both new wordings land on "left". A
+text encoder whose vectors keep the side word, or training with many wordings per goal, would be needed. All of this
+is simulation with one robot model, one table and one cube: no physical arm ran this policy.
+"""
+
+RESULT_TEXT = r"""
+## Appendix: checks
+
+The first check compares every episode of this run with the same episode of the repository's reference run, which ran
+the lesson's full plan on one NVIDIA H200 NVL GPU. "same outcome" means the same success and the same nearer goal;
+"cube difference" is the largest difference of the three cube coordinates at the last step. The reference stored the
+cube position with 4 decimals, so 0.0 mm means equal to within 0.1 mm.
+"""
+
+DIFF_TEXT = r"""
+A closed loop amplifies small numerical differences: a slightly different action moves the arm, which changes the
+next images, which changes the next action. An exact match therefore needs the same arithmetic. The next cell writes
+the facts of this run that decide it, among them the GPU, the OpenGL renderer and a SHA-256 of the first noise draws
+of the diffusion head, to `nvla_out/run_summary.json`. Our test runs of this notebook found the following.
+
+| Source of a difference | What our test runs found |
+|---|---|
+| GPU type | On an H200 NVL GPU, all 80 cube positions of the full plan were equal to the reference run. On V100 and A100 GPUs they differed by a few millimetres. In the full plan, 80 of 80 outcomes were equal on an A100 with 80 GB and 79 of 80 on an A100 with 40 GB, where the cube of one episode ended on the table instead of at the goal. |
+| Noise generator | The diffusion head draws its noise from the PyTorch generator of the device. The SHA-256 of the first draws was equal on V100, A100 and H200 GPUs, and different on the CPU. |
+| No GPU | RADIO and the policy run on the CPU, which rounds differently and has its own noise generator. The outcomes of the few CPU episodes were equal to the reference. |
+| CPU type | MKL and the vectorized ATen kernels pick a code path for each instruction set, and the physics then differs. The client sets `MKL_CBWR=COMPATIBLE` and `ATEN_CPU_CAPABILITY=default`, as the lesson does. |
+| Renderer | EGL on a GPU and Mesa on a CPU draw slightly different pixels, so RADIO sees other images. On A100 GPUs, EGL did not repeat the wrist camera image bit for bit, and some episodes changed from run to run. On the H200 NVL, and with Mesa on the CPU, all runs repeated bit for bit. |
+| Packages | Another version of PyTorch or MuJoCo can change the numbers. The notebook installs the versions of the two lock files. |
+"""
+
+CLOSING = r"""
+## Sources and licenses
+
+| Part | Source | License |
+|---|---|---|
+| The lesson code in this notebook | `anatolicvs/intelligentmachinevision`, `vla/nemotron_vla/` and `tools/` | Apache-2.0 |
+| The VLA weights `so101_state_centered/` | `anatolicvs/nemotron-vla-so101-metaworld` | Research or evaluation only: they need RADIO (`LICENSE.md` of the model) |
+| The text vectors in the model file | NVIDIA Nemotron Nano 9B v2 | NVIDIA Open Model License |
+| RADIO v2.5-B code and weights | `NVlabs/RADIO` `4ffaf15`, `nvidia/RADIO` `10f0448` | NVIDIA Source Code License for RADIO: non-commercial use |
+| `models.py`: the `NemotronVLA` network | `keivalya/nemotron-vla` `2221539` | MIT |
+| MuJoCo Playground | `google-deepmind/mujoco_playground` `997cf26` | Apache-2.0 |
+| SO-101 model files | `google-deepmind/mujoco_menagerie` `526cc49`, `robotstudio_so101` | Apache-2.0 |
+
+The notebook downloads each third-party part from its own source and holds no copy of third-party code. All results
+come from simulation.
+"""
+
+FRAMES = r'''
+import base64
+
+import matplotlib
+import matplotlib.pyplot as plt
+import numpy as np
+from IPython.display import HTML, Image as ShowImage, display
+
+sys.path.insert(0, str(SRC))
+from vla.nemotron_vla import pins  # goals, seconds per episode, success radius
+
+THIS = json.loads((RUN_DIR / "deploy.json").read_text())
+DT = pins.SO101_EVAL_SECONDS / THIS["steps_per_episode"]  # seconds per control step
+FRAMES = np.load(RUN_DIR / "frames.npz")
+first = THIS["instruction_sets"]["train"]["episodes"][0]
+moments = [0, 20, 40, 75, THIS["steps_per_episode"] - 1]  # control steps
+fig, axes = plt.subplots(2, len(moments), figsize=(2.0 * len(moments), 4.5), dpi=100)
+for row, (key, name) in enumerate(((f"train_{first['goal']}_side", "side camera"),
+                                   (f"train_{first['goal']}_wrist_cam", "wrist camera"))):
+    for col, step in enumerate(moments):
+        ax = axes[row, col]
+        ax.imshow(FRAMES[key][step])
+        ax.set_xticks([])
+        ax.set_yticks([])
+        if row == 0:
+            ax.set_title(f"t = {step * DT:.1f} s", fontsize=9)
+        if col == 0:
+            ax.set_ylabel(name, fontsize=9)
+fig.suptitle(f'episode 1, seed {first["seed"]}: "{first["instruction"]}"', fontsize=10)
+fig.tight_layout()
+fig.savefig(OUT / "what_the_policy_sees.png")
+plt.close(fig)
+display(ShowImage(filename=str(OUT / "what_the_policy_sees.png")))
+'''
+
+VIDEO = r'''
+from PIL import Image, ImageDraw
+
+panels = [(key, label) for key, label in (("train_left_side", "train: left"), ("train_right_side", "train: right"),
+                                         ("paraphrase_right_side", "new wording: right"))
+          if key in FRAMES.files]
+clips = [FRAMES[key][::3] for key, _ in panels]  # every third frame: 0.06 s apart, played back in real time
+n = min(len(c) for c in clips)
+pictures = []
+for i in range(n):
+    canvas = Image.new("RGB", (224 * len(clips), 244), "white")
+    draw = ImageDraw.Draw(canvas)
+    for j, ((_, label), clip) in enumerate(zip(panels, clips)):
+        canvas.paste(Image.fromarray(clip[i]), (224 * j, 20))
+        draw.text((224 * j + 6, 4), f"{label}   t = {3 * i * DT:.1f} s", fill="black")
+    pictures.append(canvas)
+gif = OUT / "so101_state_centered.gif"
+pictures[0].save(gif, save_all=True, append_images=pictures[1:], duration=round(3000 * DT), loop=0, optimize=True)
+print(f"{n} pictures, {gif.stat().st_size / 1e6:.1f} MB")
+display(HTML(f'<img src="data:image/gif;base64,{base64.b64encode(gif.read_bytes()).decode()}">'))
+'''
+
+TRACKS = r'''
+TRACKS = np.load(RUN_DIR / "cube_tracks.npz")
+colors = {"left": "#2563eb", "right": "#dc2626"}
+fig, (ax_y, ax_z) = plt.subplots(1, 2, figsize=(11.0, 3.9), dpi=100)
+for set_name, block in THIS["instruction_sets"].items():
+    for e in block["episodes"]:
+        track = TRACKS[f"{set_name}_{e['episode']}"]
+        t = np.arange(len(track)) * DT
+        dashed = set_name == "paraphrase"
+        style = dict(color=colors[e["goal"]], linestyle="--" if dashed else "-", linewidth=2.2 if dashed else 1.0,
+                     alpha=0.9 if dashed else 0.7)
+        ax_y.plot(t, track[:, 1], **style)
+        ax_z.plot(t, track[:, 2], **style)
+for goal, (x, y, z) in pins.SO101_GOALS.items():
+    ax_y.axhline(y, color=colors[goal], linestyle=":", linewidth=1)
+    ax_y.text(5.95, y + 0.012, f"{goal} goal", color=colors[goal], fontsize=8, ha="right")
+ax_z.axhline(pins.SO101_GOALS["left"][2], color="gray", linestyle=":", linewidth=1)
+ax_z.text(5.95, pins.SO101_GOALS["left"][2] + 0.012, "goal height", color="gray", fontsize=8, ha="right")
+ax_y.set(xlabel="time (s)", ylabel="cube y (m)", title="sideways: left is positive")
+ax_z.set(xlabel="time (s)", ylabel="cube height z (m)", title="height")
+handles = [matplotlib.lines.Line2D([], [], color=colors["left"], label="training instruction: left"),
+           matplotlib.lines.Line2D([], [], color=colors["right"], label="training instruction: right"),
+           matplotlib.lines.Line2D([], [], color="black", linestyle="--", linewidth=2, label="new wording (colour: goal asked for)")]
+ax_z.legend(handles=handles, fontsize=8, loc="lower right")
+fig.tight_layout()
+fig.savefig(OUT / "cube_tracks.png")
+plt.close(fig)
+display(ShowImage(filename=str(OUT / "cube_tracks.png")))
+for set_name, block in THIS["instruction_sets"].items():
+    for e in block["episodes"]:
+        track = TRACKS[f"{set_name}_{e['episode']}"]
+        lifted = np.flatnonzero(track[:, 2] > track[0, 2] + 0.05)
+        print(f"{set_name:10s} episode {e['episode']}: goal asked {e['goal']:5s}, cube ends nearer {e['nearest']:5s}, "
+              f"final y {track[-1, 1]:+.3f} m, z {track[-1, 2]:.3f} m, lifted 5 cm after "
+              + (f"{lifted[0] * DT:.2f} s" if len(lifted) else "never"))
+'''
+
+SUCCESS = r'''
+def wilson(k, n, z=1.959964):
+    """95 % Wilson score interval of k successes in n trials."""
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5 / (1 + z * z / n)
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+for set_name, label in (("train", "training instructions"), ("paraphrase", "new wordings")):
+    if set_name not in THIS["instruction_sets"]:
+        continue
+    mine = THIS["instruction_sets"][set_name]["episodes"]
+    full = REFERENCE["instruction_sets"][set_name]["episodes"]
+    k, n = sum(e["success"] for e in mine), len(mine)
+    k_ref, n_ref = sum(e["success"] for e in full), len(full)
+    print(f"{label}:")
+    print(f"  this run:          {k}/{n} successes, 95 % interval {wilson(k, n)[0]:.2f} to {wilson(k, n)[1]:.2f}; "
+          f"cube nearer the left goal in {sum(e['nearest'] == 'left' for e in mine)}/{n}")
+    print(f"  repository, all {n_ref}: {k_ref}/{n_ref} successes, 95 % interval {wilson(k_ref, n_ref)[0]:.2f} to "
+          f"{wilson(k_ref, n_ref)[1]:.2f}; cube nearer the left goal in {sum(e['nearest'] == 'left' for e in full)}/{n_ref}")
+'''
 
 SETTINGS = r'''
 import json
@@ -228,36 +512,18 @@ if free_gb < 25:
     print("WARNING: less than 25 GB free in the work folder. Set NVLA_WORK to a larger disk.")
 '''
 
-ENV_TEXT = r"""
-## 1. Two Python environments
-
-The simulator and the policy need two different PyTorch versions. Thus the notebook makes two environments, as the lesson does.
-The client runs MuJoCo on the CPU. The server runs the VLA policy on the GPU, or on the CPU without a GPU.
-
-| Environment | Packages | Source of the versions |
-|---|---|---|
-| Client | MuJoCo Playground `997cf26` with the extra `rl`: torch 2.15.0, MuJoCo, rsl-rl | `uv.lock` of Playground: `uv sync --frozen` |
-| Server | torch 2.10.0 with CUDA 12.8, torchvision 0.25.0, timm 1.0.31, safetensors | `vla/nemotron_vla/env/uv.lock`: only the wheels of the server, each with its SHA-256 |
-
-uv `0.13.7` installs Python `3.12.16` for both environments. The next cell writes the versions to `nvla_out/versions.json`.
-
-| Step | Client: MuJoCo on the CPU | Server: the VLA policy |
-|---|---|---|
-| 1 | Builds the SO-101 scene and connects to `127.0.0.1` | Loads the model folder and RADIO, then waits |
-| 2 | Sends `reset(instruction, seed)` | Selects the text vector and seeds the noise of the diffusion head |
-| 3 | Renders the `side` and the `wrist_cam` images and sends them with the state | RADIO encodes the images. The diffusion head makes one action. |
-| 4 | Steps MuJoCo with the action. Steps 3 and 4 repeat 300 times (6 s). | Sends the action back |
-"""
-
 INSTALL = r'''
 ENV = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "VIRTUAL_ENV", "PYTHONHOME")}
 ENV.update(PYTHONNOUSERSITE="1", UV_PYTHON_INSTALL_DIR=str(WORK / "uv_python"), UV_NO_PROGRESS="1", NO_COLOR="1",
            UV_CACHE_DIR=os.environ.get("UV_CACHE_DIR") or str(WORK / "uv_cache"))
 
 
-def run(args, cwd=None, env=None, capture=False, show=True):
+SHOW_COMMANDS = True  # the setup cells print each command; the story cells below switch this off
+
+
+def run(args, cwd=None, env=None, capture=False, show=None):
     """Run one command and return its standard output. Print the end of its output when it fails."""
-    if show:
+    if show if show is not None else SHOW_COMMANDS:
         shown = ["<script>" if "\n" in str(a) else str(a).replace(str(WORK), "$WORK").replace(str(SRC), "lesson_src")
                  for a in args]
         print("$", " ".join(shown)[:300], flush=True)
@@ -314,6 +580,7 @@ if not SERVE_PY.exists():
 run([UV, "pip", "install", "-q", "--python", SERVE_PY, "--no-deps", "--require-hashes", "-r", requirements])
 TIMES["install_s"] = round(time.time() - t, 1)
 print(f"environments ready in {TIMES['install_s']} s")
+SHOW_COMMANDS = False
 '''
 
 VERSIONS = r'''
@@ -331,24 +598,6 @@ for name, record in versions.items():
           ", ".join(f"{k} {v}" for k, v in sorted(found.items())))
 '''
 
-CODE_TEXT = r"""
-## 2. The lesson code
-
-The next cells write the files of the lesson to `lesson_src/`. Each file is the file of the repository, unchanged.
-A test of the repository fails when a carried file differs from the repository file.
-The notebook carries only our own code (Apache-2.0). Third-party code comes from its own source at run time.
-
-| File | Process | Task |
-|---|---|---|
-| `pins.py` | both | Versions, hashes, seeds, goals and instructions |
-| `data.py`, `wire.py` | both | Digests and Wilson intervals; the message format of the TCP link |
-| `fetch.py`, `upstream.py` | server | Download and check RADIO; read `models.py` at the upstream commit |
-| `hub.py`, `encoders.py`, `policy.py`, `serve.py` | server | Read the model folder; RADIO; the policy; the TCP server |
-| `playground_compat.py`, `sim2sim_eval.py` | client | Fix two field names of Playground `997cf26`; build the task in CPU MuJoCo |
-| `so101_sim.py` | client | The SO-101 scene with a fixed goal, one episode, the outcome |
-| `kaggle/deploy_subset.py` | client | The first episodes of the evaluation plan, with a physics digest for each episode |
-"""
-
 MAKEDIRS = r'''
 for path in __FILES__:
     (SRC / path).parent.mkdir(parents=True, exist_ok=True)
@@ -356,21 +605,6 @@ for path in __EMPTY__:          # empty files of the repository: a %%writefile c
     (SRC / path).write_text("")
 print("folders for the lesson code: ready")
 '''
-
-DOWNLOAD_TEXT = r"""
-## 3. Download and check the model files
-
-| File | Source | Check |
-|---|---|---|
-| `so101_state_centered/model.safetensors` | Hugging Face Hub, revision `b5c5c6a` | SHA-256 of the model card |
-| `so101_state_centered/config.json` | Hugging Face Hub, revision `b5c5c6a` | SHA-256 of the file at this revision |
-| RADIO v2.5-B weights, `radio-v2.5-b_half.pth.tar` | `nvidia/RADIO`, revision `10f0448` | Size and SHA-256 of `pins.py` |
-| RADIO code | GitHub `NVlabs/RADIO`, commit `4ffaf15` | SHA-256 over all files, from `pins.py` |
-| `models.py` of upstream | GitHub `keivalya/nemotron-vla`, commit `2221539` | SHA-256. `config.json` of the model holds the same value. |
-
-The model file holds the text vectors of its four instructions.
-Thus the notebook does not download Nemotron Nano 9B v2. The lesson needed it only to make the text vectors.
-"""
 
 DOWNLOAD = r'''
 t = time.time()
@@ -421,18 +655,6 @@ TIMES["download_s"] = round(time.time() - t, 1)
 print(f"downloads and checks: {TIMES['download_s']} s")
 '''
 
-TEXT_PROBLEM = r"""
-## 4. The left-right problem in the text vectors
-
-Nemotron gives one text vector for each instruction: the mean of its last hidden states over the tokens.
-The left and the right training instruction differ in one word. Thus their text vectors are almost equal.
-The model `so101_state` used the vectors as Nemotron gives them. It picked the goal side by chance: 22/40.
-
-The model of this notebook, `so101_state_centered`, subtracts the mean of the two training vectors.
-Then the two training vectors are $+d/2$ and $-d/2$. Only the side remains in them.
-The next cell computes the numbers from the downloaded file: `text_emb` holds the centered vectors, `text_center` the mean.
-"""
-
 TEXT_CHECK = r'''
 VECTORS = """
 import json, sys
@@ -461,32 +683,6 @@ print(f"\n{'instruction':50s} {'length':>8s} {'along left':>11s} {'across':>8s}"
 for row in stats["rows"]:
     print(f"{row['text']:50s} {row['length']:8.3f} {row['along_left']:+11.3f} {row['across']:8.3f}")
 '''
-
-TEXT_RESULT = r"""
-What the numbers show:
-
-1. The raw vectors of "left" and "right" have a cosine near 1. The two wordings of "left" differ more.
-2. After centering, the two training vectors have the same length and opposite signs along the left-right direction.
-   `text_proj` of the model is a linear layer and a LayerNorm. It scales this small difference to full size.
-3. The new wordings have long vectors, and most of each vector is across the left-right direction.
-   Along that direction, both are positive. Thus the policy reads both of them as "left".
-"""
-
-RUN_TEXT = r"""
-## 5. Run the closed loop
-
-The evaluation plan of the lesson uses the seeds 10000, 10001, 10002, ... The goals alternate: left, right, left, ...
-`so101_sim.py deploy` runs 20 episodes for each goal with the training instructions, then 20 with new wordings.
-This notebook runs the first episodes of both sets, in the same order, with the same code.
-
-| Set | Instructions | Episodes (GPU plan) | Expected from the cluster run |
-|---|---|---|---|
-| `train` | "lift the cube and hold it on the left" or "... on the right" | 5 for each goal, seeds 10000 to 10009 | Success in each episode |
-| `paraphrase` | "pick up the block and move it to the left side" or "... right side" | 1 for each goal, seeds 10000 and 10001 | The cube ends at the left goal both times |
-
-Success: at the last of 300 steps, the cube centre is less than 5 cm from the named goal.
-The next cell shows the reference rows of the cluster run. The cell after it starts the server and the client.
-"""
 
 REFERENCE_CELL = r'''
 REFERENCE = json.loads(__REFERENCE__)
@@ -533,7 +729,8 @@ print(json.dumps({"torch": torch.__version__, "cuda_usable": usable, "gpu": name
 server_info = json.loads(run([SERVE_PY, "-c", PROBE], env=dict(LESSON_ENV, WANT=DEVICE), capture=True).splitlines()[-1])
 RUN_ON_GPU = server_info["device"] == "cuda"
 train_per_goal = int(TRAIN_PER_GOAL) if TRAIN_PER_GOAL else (5 if RUN_ON_GPU else 1)
-print(json.dumps(server_info, indent=1))
+print(f"policy server: PyTorch {server_info['torch']} on {server_info['device']}"
+      + (f" ({server_info['gpu']})" if server_info["device"] == "cuda" else f" ({server_info['cpu']})"))
 
 # 2. The renderer of the client: EGL first; OSMesa when EGL fails (a machine without a GPU).
 RENDER = """
@@ -559,7 +756,7 @@ for backend in ("egl", "osmesa"):
     print(f"MUJOCO_GL={backend} does not work here:", done.stderr.strip().splitlines()[-1:])
 if render_info is None:
     raise RuntimeError("No renderer works: neither EGL nor OSMesa.")
-print(json.dumps(render_info, indent=1))
+print(f"camera renderer: {render_info['backend']}, {render_info['renderer']}")
 
 # 3. The server and the client, as the lesson pipeline runs them.
 RUN_DIR = OUT / "deploy"
@@ -586,7 +783,7 @@ with open(RUN_DIR / "client.log", "w") as client_log:
     for line in client.stdout:
         client_log.write(line)
         client_log.flush()
-        if line.startswith("[deploy]"):
+        if line.startswith("[deploy]") and " -> " not in line:  # the last line names a file: no news for the reader
             print(line, end="", flush=True)
 client_status = client.wait()
 try:
@@ -601,14 +798,6 @@ if client_status != 0 or server_status != 0:
     raise RuntimeError(f"client exit status {client_status}, server exit status {server_status}")
 print(f"server and client: {TIMES['episodes_s']} s")
 '''
-
-RESULT_TEXT = r"""
-## 6. This run against the cluster run
-
-For each episode the table gives the outcome of this run and of the cluster run.
-"same outcome" means: the same success and the same nearer goal. "cube difference" is the largest difference of the three cube coordinates.
-The cluster run stored the cube position with 4 decimals, so 0.0 mm means equal to 0.1 mm.
-"""
 
 RESULT = r'''
 from IPython.display import Markdown, display
@@ -629,8 +818,8 @@ for set_name, block in THIS["instruction_sets"].items():
         rows.append(f"| {set_name} | {r['episode']} | {r['goal']} | {r['seed']} | {r['dist'][r['goal']]:.3f} | "
                     f"{r['nearest']} | {r['success']} | {ref['dist'][ref['goal']]:.3f} | {ref['nearest']} | "
                     f"{ref['success']} | {'yes' if same else '**no**'} | {delta_mm:.1f} |")
-head = ("| set | episode | goal | seed | distance (m) | nearest | success | cluster: distance | cluster: nearest | "
-        "cluster: success | same outcome | cube difference (mm) |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n")
+head = ("| set | episode | goal | seed | distance (m) | nearest | success | reference: distance | reference: nearest | "
+        "reference: success | same outcome | cube difference (mm) |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n")
 display(Markdown(head + "\n".join(rows)))
 
 summary = {}
@@ -643,68 +832,12 @@ for set_name, block in THIS["instruction_sets"].items():
                          "largest_cube_difference_mm": max(c["cube_difference_mm"] for c in mine),
                          "cube_at_left_goal": sum(c["nearest"] == "left" for c in mine)}
 for set_name, s in summary.items():
-    print(f"{set_name:10s} success {s['success']}/{s['episodes']} (cluster {s['cluster_success']}/{s['episodes']}); "
+    print(f"{set_name:10s} success {s['success']}/{s['episodes']} (reference {s['cluster_success']}/{s['episodes']}); "
           f"same outcome {s['same_outcome']}/{s['episodes']}; cube equal to 0.1 mm {s['cube_equal_to_0.1_mm']}/"
           f"{s['episodes']}; largest cube difference {s['largest_cube_difference_mm']} mm; "
           f"cube at the left goal {s['cube_at_left_goal']}/{s['episodes']}")
-(OUT / "comparison.json").write_text(json.dumps({"summary": summary, "episodes": compared}, indent=1) + "\n")
+_ = (OUT / "comparison.json").write_text(json.dumps({"summary": summary, "episodes": compared}, indent=1) + "\n")
 '''
-
-VIDEO_TEXT = r"""
-## 7. The video
-
-The video shows the `side` camera of three episodes of this run, at one third of the frames.
-Left: the training instruction names the left goal. Middle: it names the right goal.
-Right: a new wording names the right goal, but the cube goes to the left goal.
-The goal marker is invisible. Only the instruction tells the policy where the goal is.
-"""
-
-VIDEO = r'''
-import numpy as np
-from IPython.display import Image as ShowImage
-from PIL import Image, ImageDraw
-
-with np.load(RUN_DIR / "frames.npz") as frames:
-    panels = [(key, label) for key, label in (("train_left_side", "train: left"), ("train_right_side", "train: right"),
-                                             ("paraphrase_right_side", "new wording: right"))
-              if key in frames.files]
-    clips = [frames[key][::3] for key, _ in panels]
-n = min(len(c) for c in clips)
-pictures = []
-for i in range(n):
-    canvas = Image.new("RGB", (224 * len(clips), 244), "white")
-    draw = ImageDraw.Draw(canvas)
-    for j, ((_, label), clip) in enumerate(zip(panels, clips)):
-        canvas.paste(Image.fromarray(clip[i]), (224 * j, 20))
-        draw.text((224 * j + 6, 4), label, fill="black")
-    pictures.append(canvas)
-gif = OUT / "so101_state_centered.gif"
-pictures[0].save(gif, save_all=True, append_images=pictures[1:], duration=60, loop=0, optimize=True)
-print(f"{gif.name}: {n} pictures, {gif.stat().st_size / 1e6:.1f} MB")
-ShowImage(filename=str(gif))
-'''
-
-DIFF_TEXT = r"""
-## 8. What can differ from the cluster run
-
-The cluster run used one NVIDIA H200 NVL GPU and an AMD EPYC 9555 CPU. EGL used the NVIDIA driver.
-Each difference below can change the numbers of an episode. A closed loop can make a small difference larger.
-This notebook prints the GPU, the OpenGL renderer and a SHA-256 of the first noise draws.
-These facts help you find the cause of a difference.
-Section 10 gives the results of our test runs of this notebook.
-
-| Source | Effect | Our test runs |
-|---|---|---|
-| GPU type | Another GPU type rounds the RADIO and policy arithmetic differently. | On an H200 NVL GPU, all 80 cube positions of the full plan were equal to the cluster run. On V100 and A100 GPUs, they differed by some millimetres. In the full plan on an A100 GPU, 79 of 80 outcomes were equal. |
-| Noise generator | The diffusion head of the policy draws its noise from the PyTorch generator of the device. | The SHA-256 of the first noise draws was equal on V100, A100 and H200 GPUs. On the CPU it was different. |
-| No GPU | RADIO and the policy run on the CPU. The CPU rounds differently and has its own noise generator. | The outcomes of the few CPU episodes were equal. |
-| CPU type | MKL and the vectorized ATen kernels pick a code path for each instruction set. Then the physics differs. | The client sets `MKL_CBWR=COMPATIBLE` and `ATEN_CPU_CAPABILITY=default` (lesson section 11.2). |
-| Renderer | EGL on a GPU, and Mesa on a CPU, draw slightly different pixels. Then RADIO sees other images. | On A100 GPUs, EGL did not repeat the image of the wrist camera bit for bit. Thus some episodes changed from run to run. On the H200 NVL and with Mesa on the CPU, all runs repeated bit for bit. |
-| Packages | Another version of PyTorch or MuJoCo can change the numbers. | The notebook installs the versions of the two lock files. |
-| Earlier episodes | The client runs all episodes in one scene, as the lesson does. | The notebook runs the episodes in the order of the lesson. |
-
-The next cell writes the facts of this run to `nvla_out/run_summary.json`.
-"""
 
 SUMMARY = r'''
 TIMES["total_s"] = round(time.time() - T0, 1)
@@ -717,27 +850,9 @@ run_summary = {"device": server_info["device"], "gpu": server_info["gpu"], "cpu"
                "server_ms_per_action": (RUN_DIR / "serve.log").read_text().strip().splitlines()[-1]}
 (OUT / "run_summary.json").write_text(json.dumps(run_summary, indent=1) + "\n")
 print(json.dumps(run_summary, indent=1))
-print("\nthis run reproduces the outcomes of the cluster run:",
+print("\nthis run reproduces the outcomes of the reference run:",
       all(s["same_outcome"] == s["episodes"] for s in summary.values()))
 '''
-
-CLOSING = r"""
-## 9. Licenses and sources
-
-| Part | Source | License |
-|---|---|---|
-| The lesson files in this notebook | `anatolicvs/intelligentmachinevision`, `vla/nemotron_vla/` and `tools/` | Apache-2.0 |
-| The VLA weights `so101_state_centered/` | `anatolicvs/nemotron-vla-so101-metaworld` | Research or evaluation only: they need RADIO (`LICENSE.md` of the model) |
-| The text vectors in the model file | NVIDIA Nemotron Nano 9B v2 | NVIDIA Open Model License |
-| RADIO v2.5-B code and weights | `NVlabs/RADIO` `4ffaf15`, `nvidia/RADIO` `10f0448` | NVIDIA Source Code License for RADIO: non-commercial use |
-| `models.py`: the `NemotronVLA` network | `keivalya/nemotron-vla` `2221539` | MIT |
-| MuJoCo Playground | `google-deepmind/mujoco_playground` `997cf26` | Apache-2.0 |
-| SO-101 model files | `google-deepmind/mujoco_menagerie` `526cc49`, `robotstudio_so101` | Apache-2.0 |
-
-The notebook downloads each third-party part from its own source. It holds no copy of third-party code.
-All results come from simulation. No physical robot ran this policy.
-__LOCAL_TEST__
-"""
 
 
 def pins_literal() -> str:
@@ -754,31 +869,37 @@ def _lesson_pin(name: str) -> str:
     return match.group(1)
 
 
+RUN_LABELS = {"gpu_user": "GPU plan", "gpu_root": "GPU plan, USER=root", "gpu_repeat": "GPU plan again",
+              "gpu_full": "full plan", "gpu_dev_warm_cache": "GPU plan, environments already installed",
+              "cpu_user": "CPU plan", "cpu_root": "CPU plan, USER=root"}
+
+
 def local_test_text() -> str:
-    """The table of the local test runs, from proof/proof.json (empty before the first --collect)."""
+    """The table of our local test runs, from proof/proof.json (empty before the first --collect)."""
     if not PROOF.exists():
         return ""
     proof = json.loads(PROOF.read_text())
-    lines = ["", "## 10. Local test of this notebook", "",
-             "We ran this notebook with `jupyter nbconvert --execute` before the upload. Source: `proof/proof.json`.", "",
-             "| Run | Device | Renderer | Noise SHA-256 | Plan (train, new wording) | Same outcome as the cluster run | "
-             "Cube equal to 0.1 mm | All cells (min) |",
-             "|---|---|---|---|---|---|---|---|"]
+    lines = ["", "Our test runs, each with `jupyter nbconvert --execute` in an empty folder (source: `proof/proof.json`). "
+             "Runs before this revision of the notebook ran the same evaluation code with the older text. Runs of one "
+             "test job ran at the same time on one machine and shared its CPU cores and GPUs, so their minutes are "
+             "longer than for one run alone.", "",
+             "| Device | Run | Episodes (training, new wording) | Same outcome as the reference | Cube equal to 0.1 mm | "
+             "Minutes |", "|---|---|---|---|---|---|"]
     for run in proof["runs"]:
         s = run["summary"]
         same = " + ".join(f"{s[k]['same_outcome']}/{s[k]['episodes']}" for k in ("train", "paraphrase") if k in s)
         equal = " + ".join(f"{s[k]['cube_equal_to_0.1_mm']}/{s[k]['episodes']}" for k in ("train", "paraphrase") if k in s)
-        lines.append(f"| {run['name']} | {run['device_label']} | {run['renderer_label']} | {run['noise_sha256'][:12]} | "
-                     f"{run['plan']['train_per_goal']}, {run['plan']['paraphrase_per_goal']} | {same} | {equal} | "
-                     f"{run['minutes']} |")
-    lines += ["", "The runs of one Slurm job ran at the same time on one machine and shared its CPU cores. "
-              "Thus the minutes are longer than for one run alone. The run `gpu_dev_warm_cache` used installed environments.",
-              "", "The physics digest of an episode is the SHA-256 of all its observations and actions. "
-              "For each device and renderer, the list counts the episodes with an equal digest in all runs:", ""]
+        device = run["device_label"].replace("CPU: ", "CPU, ")
+        kind = run["name"].split(" (")[0]
+        label = RUN_LABELS.get(kind, kind)
+        lines.append(f"| {device} | {label} | {2 * run['plan']['train_per_goal']}, {2 * run['plan']['paraphrase_per_goal']} | "
+                     f"{same} | {equal} | {run['minutes']} |")
+    lines += ["", "The physics digest of an episode is the SHA-256 of all its observations and actions. Runs on the "
+              "same device and renderer repeated these episodes bit for bit:", ""]
     for group in proof.get("repeat_groups", []):
         differing = f" (differ: {', '.join(group['differing'])})" if group["differing"] else ""
-        lines.append(f"- {group['device']}, {group['renderer']}: {len(group['runs'])} runs, "
-                     f"{group['equal_in_all_runs']}/{group['common_episodes']} episodes equal{differing}")
+        lines.append(f"- {group['device']}: {len(group['runs'])} runs, {group['equal_in_all_runs']} of "
+                     f"{group['common_episodes']} shared episodes equal{differing}")
     return "\n".join(lines)
 
 
@@ -792,33 +913,55 @@ def writefile(path: str) -> tuple[str, str]:
 
 def reference_literal() -> str:
     reference = json.loads(REFERENCE.read_text())
+    reference["what"] = ("Per-episode outcomes of the SO-101 deployment of so101_state_centered in the lesson run: "
+                         "so101_sim.py deploy, 20 episodes for each goal and each instruction set, 300 steps each.")
+    reference["source"] = ("deploy.json of the lesson run (README section 10), one NVIDIA H200 NVL GPU, AMD EPYC 9555 "
+                           "CPU, MUJOCO_GL=egl, MKL_CBWR=COMPATIBLE, ATEN_CPU_CAPABILITY=default")
     return repr(json.dumps(reference, separators=(",", ":")))
 
 
-def cells() -> list[tuple[str, str]]:
+HIDE_ALL = {"_kg_hide-input": True, "_kg_hide-output": True, "jupyter": {"source_hidden": True, "outputs_hidden": True}}
+HIDE_INPUT = {"_kg_hide-input": True, "jupyter": {"source_hidden": True}}
+
+
+def run_minutes() -> str:
+    """The run time of the GPU plan in our test runs, from proof/proof.json, for the intro."""
+    if not PROOF.exists():
+        return "about 10 to 15 minutes"
+    minutes = [run["minutes"] for run in json.loads(PROOF.read_text())["runs"]
+               if run["name"].startswith(("gpu_user", "gpu_root", "gpu_repeat"))]
+    return f"{min(minutes):.0f} to {max(minutes):.0f} minutes" if minutes else "about 10 to 15 minutes"
+
+
+def cells() -> list[tuple[str, str, dict]]:
+    """(kind, text, metadata) of each cell. Plumbing is hidden on Kaggle; the story cells are visible."""
     settings = SETTINGS.replace("__SOURCE__", SOURCE_FOLDER).replace("__PINS__", pins_literal())
     install = "SERVE_REQUIREMENTS = " + repr(requirements_text()) + "\n" + INSTALL
-    out = [("markdown", INTRO), ("code", settings), ("markdown", ENV_TEXT), ("code", install), ("code", VERSIONS),
-           ("markdown", CODE_TEXT), ("code", MAKEDIRS.replace("__FILES__", json.dumps(list(CARRIED)))
-                                     .replace("__EMPTY__", json.dumps(empty_files()))),
-           *[writefile(path) for path in CARRIED if path not in empty_files()],
-           ("markdown", DOWNLOAD_TEXT), ("code", DOWNLOAD), ("markdown", TEXT_PROBLEM), ("code", TEXT_CHECK),
-           ("markdown", TEXT_RESULT), ("markdown", RUN_TEXT),
-           ("code", REFERENCE_CELL.replace("__REFERENCE__", reference_literal())), ("code", RUN),
-           ("markdown", RESULT_TEXT), ("code", RESULT), ("markdown", VIDEO_TEXT), ("code", VIDEO),
-           ("markdown", DIFF_TEXT), ("code", SUMMARY), ("markdown", CLOSING.replace("__LOCAL_TEST__", local_test_text()))]
-    return [(kind, text.strip("\n") + ("\n" if text.startswith("%%writefile") else "")) for kind, text in out]
+    makedirs = MAKEDIRS.replace("__FILES__", json.dumps(list(CARRIED))).replace("__EMPTY__", json.dumps(empty_files()))
+    out = [("markdown", INTRO.replace("__RUN_MINUTES__", run_minutes()), {}), ("markdown", SETUP_TEXT, {}),
+           ("code", settings, HIDE_INPUT), ("code", install, HIDE_ALL), ("code", VERSIONS, HIDE_ALL),
+           ("code", makedirs, HIDE_ALL),
+           *[(*writefile(path), HIDE_ALL) for path in CARRIED if path not in empty_files()],
+           ("code", REFERENCE_CELL.replace("__REFERENCE__", reference_literal()), HIDE_ALL),
+           ("markdown", TASK_TEXT, {}), ("code", DOWNLOAD, HIDE_INPUT),
+           ("markdown", TEXT_PROBLEM, {}), ("code", TEXT_CHECK, {}), ("markdown", TEXT_RESULT, {}),
+           ("code", RUN, HIDE_INPUT), ("markdown", FRAMES_TEXT, {}), ("code", FRAMES, {}),
+           ("markdown", VIDEO_TEXT, {}), ("code", VIDEO, {}), ("markdown", TRACKS_TEXT, {}), ("code", TRACKS, {}),
+           ("markdown", SUCCESS_TEXT, {}), ("code", SUCCESS, {}), ("markdown", WHAT_TEXT, {}),
+           ("markdown", RESULT_TEXT, {}), ("code", RESULT, {}), ("markdown", DIFF_TEXT + local_test_text(), {}),
+           ("code", SUMMARY, {}), ("markdown", CLOSING, {})]
+    return [(kind, text.strip("\n") + ("\n" if text.startswith("%%writefile") else ""), meta)
+            for kind, text, meta in out]
 
 
 def build() -> dict:
     """The notebook as a dict in the nbformat 4 form, without outputs."""
     notebook_cells = []
-    for index, (kind, text) in enumerate(cells()):
-        cell = {"cell_type": kind, "id": f"cell-{index:02d}", "metadata": {}, "source": text.splitlines(keepends=True)}
+    for index, (kind, text, meta) in enumerate(cells()):
+        cell = {"cell_type": kind, "id": f"cell-{index:02d}", "metadata": dict(meta),
+                "source": text.splitlines(keepends=True)}
         if kind == "code":
             cell.update(execution_count=None, outputs=[])
-            if text.startswith("%%writefile"):
-                cell["metadata"] = {"jupyter": {"source_hidden": True}, "_kg_hide-input": True}
         notebook_cells.append(cell)
     return {"cells": notebook_cells,
             "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
@@ -864,7 +1007,7 @@ def stale_files(path: pathlib.Path | None = None) -> list[str]:
 
 
 def markdown() -> str:
-    return "\n\n".join(text for kind, text in cells() if kind == "markdown") + "\n"
+    return "\n\n".join(text for kind, text, _ in cells() if kind == "markdown") + "\n"
 
 
 def collect(runs: list[str]) -> dict:

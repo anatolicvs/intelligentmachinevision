@@ -1,0 +1,229 @@
+{
+ "source": "hub.py repeat: two runs of one seed, compared row by row (log.jsonl) and by SHA-256",
+ "pairs": {
+  "ppo_seed0_exact": {
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB",
+    "NVIDIA A100 80GB PCIe"
+   ],
+   "jobs": [
+    "26292497",
+    "26292498"
+   ],
+   "mode": [
+    "exact",
+    "exact"
+   ],
+   "log_rows": [
+    111,
+    111
+   ],
+   "equal_rows": 111,
+   "first_difference": null,
+   "policy_digests_equal": 11,
+   "policy_digests": 11,
+   "critic_equal": true,
+   "saved_file_equal": true,
+   "final_success": [
+    0.985,
+    0.985
+   ],
+   "update_seconds_mean": [
+    23.87,
+    21.83
+   ]
+  },
+  "grpo_seed0_exact": {
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB",
+    "NVIDIA A100 80GB PCIe"
+   ],
+   "jobs": [
+    "26292497",
+    "26292498"
+   ],
+   "mode": [
+    "exact",
+    "exact"
+   ],
+   "log_rows": [
+    111,
+    111
+   ],
+   "equal_rows": 111,
+   "first_difference": null,
+   "policy_digests_equal": 11,
+   "policy_digests": 11,
+   "critic_equal": true,
+   "saved_file_equal": true,
+   "final_success": [
+    0.99,
+    0.99
+   ],
+   "update_seconds_mean": [
+    20.75,
+    17.18
+   ]
+  },
+  "grpo_seed11_exact": {
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB",
+    "NVIDIA A100 80GB PCIe"
+   ],
+   "jobs": [
+    "26292497",
+    "26301127"
+   ],
+   "mode": [
+    "exact",
+    "exact"
+   ],
+   "log_rows": [
+    111,
+    111
+   ],
+   "equal_rows": 111,
+   "first_difference": null,
+   "policy_digests_equal": 11,
+   "policy_digests": 11,
+   "critic_equal": true,
+   "saved_file_equal": null,
+   "final_success": [
+    1.0,
+    1.0
+   ],
+   "update_seconds_mean": [
+    21.5,
+    17.05
+   ]
+  },
+  "ppo_seed0_default": {
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB",
+    "NVIDIA A100 80GB PCIe"
+   ],
+   "jobs": [
+    "26292500",
+    "26292501"
+   ],
+   "mode": [
+    "default",
+    "default"
+   ],
+   "log_rows": [
+    111,
+    111
+   ],
+   "equal_rows": 3,
+   "first_difference": "train 2",
+   "policy_digests_equal": 1,
+   "policy_digests": 11,
+   "critic_equal": false,
+   "saved_file_equal": null,
+   "final_success": [
+    0.52,
+    0.995
+   ],
+   "update_seconds_mean": [
+    10.54,
+    19.35
+   ]
+  },
+  "grpo_seed0_default": {
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB",
+    "NVIDIA A100 80GB PCIe"
+   ],
+   "jobs": [
+    "26292500",
+    "26292501"
+   ],
+   "mode": [
+    "default",
+    "default"
+   ],
+   "log_rows": [
+    111,
+    111
+   ],
+   "equal_rows": 6,
+   "first_difference": "train 2",
+   "policy_digests_equal": 1,
+   "policy_digests": 11,
+   "critic_equal": true,
+   "saved_file_equal": null,
+   "final_success": [
+    1.0,
+    1.0
+   ],
+   "update_seconds_mean": [
+    6.91,
+    15.88
+   ]
+  },
+  "ppo_seed0_cost_pcie": {
+   "gpu": [
+    "NVIDIA A100 80GB PCIe",
+    "NVIDIA A100 80GB PCIe"
+   ],
+   "jobs": [
+    "26292498",
+    "26292501"
+   ],
+   "mode": [
+    "exact",
+    "default"
+   ],
+   "log_rows": [
+    111,
+    111
+   ],
+   "equal_rows": 4,
+   "first_difference": "train 1",
+   "policy_digests_equal": 1,
+   "policy_digests": 11,
+   "critic_equal": false,
+   "saved_file_equal": null,
+   "final_success": [
+    0.985,
+    0.995
+   ],
+   "update_seconds_mean": [
+    21.83,
+    19.35
+   ]
+  },
+  "grpo_seed0_cost_pcie": {
+   "gpu": [
+    "NVIDIA A100 80GB PCIe",
+    "NVIDIA A100 80GB PCIe"
+   ],
+   "jobs": [
+    "26292498",
+    "26292501"
+   ],
+   "mode": [
+    "exact",
+    "default"
+   ],
+   "log_rows": [
+    111,
+    111
+   ],
+   "equal_rows": 6,
+   "first_difference": "train 1",
+   "policy_digests_equal": 1,
+   "policy_digests": 11,
+   "critic_equal": true,
+   "saved_file_equal": null,
+   "final_success": [
+    0.99,
+    1.0
+   ],
+   "update_seconds_mean": [
+    17.18,
+    15.88
+   ]
+  }
+ }
+}

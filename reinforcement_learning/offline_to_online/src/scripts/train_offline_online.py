@@ -21,6 +21,7 @@ from infrastructure.csv_rows import float_rows
 from infrastructure.run_lock import EXIT_LOCKED, RunLock, RunLocked
 from infrastructure.chunk_buffer import OfflineChunkSampler, OnlineChunkBuffer
 from infrastructure.cuda_graph import GraphedUpdate
+from infrastructure.determinism import use_builtin_kernels
 from infrastructure.tb_log import attach_grad_norms, gpu_memory, learning_rates, make_writer
 
 
@@ -368,6 +369,9 @@ def setup_arguments(args=None):
     parser.add_argument("--tf32", type=int, default=1,
                         help="1: float32 matrix products on TF32 tensor cores (10-bit mantissa), as JAX does by default")
 
+    parser.add_argument("--deterministic", type=int, default=0,
+                        help="1: no torch.compile, an exact repeat on the same GPU type and CPU type")
+
     # IFQL
     parser.add_argument("--expectile", type=float, default=None)
 
@@ -396,6 +400,8 @@ def setup_arguments(args=None):
 
 
 def main(args):
+    if args.deterministic:
+        use_builtin_kernels()
     torch.backends.cuda.matmul.allow_tf32 = bool(args.tf32)
     torch.backends.cudnn.allow_tf32 = bool(args.tf32)
     # Optional upper limit (MiB) of the PyTorch memory of this process, for a GPU that also serves other jobs.

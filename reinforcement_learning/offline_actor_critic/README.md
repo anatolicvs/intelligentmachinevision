@@ -281,3 +281,5 @@ Related lessons:
 - Offline-to-online fine-tuning: [`../offline_to_online/README.md`](../offline_to_online/README.md).
 - Actor-critic for LLM agents: [`../llm_agent_rl/README.md`](../llm_agent_rl/README.md).
 - Interactive offline RL overestimation notebook: [`../../interactive_math/rl/10_offline_rl.py`](../../interactive_math/rl/10_offline_rl.py).
+- The notebook [`interactive_math/rl/12_offline_actor_critic.py`](../../interactive_math/rl/12_offline_actor_critic.py) shows why a Gaussian policy with a BC penalty lands between two modes.
+- The 36 final policies are on the Hugging Face Hub: [`anatolicvs/ogbench-offline-actor-critic`](https://huggingface.co/anatolicvs/ogbench-offline-actor-critic). The Kaggle notebook [`../kaggle/offline_rl_ogbench_hub.ipynb`](../kaggle/offline_rl_ogbench_hub.ipynb) loads and evaluates them.

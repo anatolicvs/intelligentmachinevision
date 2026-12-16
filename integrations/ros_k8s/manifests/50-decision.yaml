@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# The decision node commands the robot, so it runs on the robot. Two decision nodes must never drive one robot:
+# `Recreate` stops the old pod before the new pod starts.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: decision, labels: {app: decision}}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: decision}}
+  template:
+    metadata: {labels: {app: decision}}
+    spec:
+      nodeSelector: {nodetype: robot}
+      terminationGracePeriodSeconds: 5
+      tolerations:                                       # stay on the robot when the cloud does not answer
+        - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute}
+        - {key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute}
+      containers:
+        - name: decision
+          image: ros:jazzy
+          command: [/bin/bash, /app/start.sh, decision_node.py]
+          envFrom:
+            - configMapRef: {name: ros2-network}
+            - configMapRef: {name: robot-settings}
+          env:
+            - {name: POD_NAME, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+            - {name: ROBOT_LOG_DIR, value: /var/log/robot}
+          ports: [{name: health, containerPort: 8080}]
+          resources: {requests: {cpu: 250m, memory: 128Mi}, limits: {memory: 512Mi}}
+          startupProbe: {httpGet: {path: /livez, port: health}, periodSeconds: 1, failureThreshold: 60}
+          livenessProbe:
+            {httpGet: {path: /livez, port: health}, periodSeconds: 2, failureThreshold: 3, terminationGracePeriodSeconds: 1}
+          readinessProbe: {httpGet: {path: /readyz, port: health}, periodSeconds: 1}
+          volumeMounts:
+            - {name: app, mountPath: /app, readOnly: true}
+            - {name: log, mountPath: /var/log/robot}
+      volumes:
+        - {name: app, configMap: {name: ros2-nodes}}
+        - {name: log, hostPath: {path: /var/log/robot, type: DirectoryOrCreate}}

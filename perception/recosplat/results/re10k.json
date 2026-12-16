@@ -1,0 +1,414 @@
+{
+ "rows": [
+  {
+   "protocol": "re10k_128",
+   "mode": "posed_calibrated",
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "num_scenes": 1648,
+   "psnr": 24.9171,
+   "psnr_se": 0.0649894,
+   "ssim": 0.864569,
+   "ssim_se": 0.0018516,
+   "lpips": 0.14205,
+   "lpips_se": 0.00141191,
+   "pose_auc@5": 0.675617,
+   "pose_auc@10": 0.827932,
+   "pose_auc@20": 0.907352,
+   "undefined_pose_errors": 13
+  },
+  {
+   "protocol": "re10k_128",
+   "mode": "unposed_calibrated",
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "num_scenes": 1648,
+   "psnr": 24.7364,
+   "psnr_se": 0.0655753,
+   "ssim": 0.845668,
+   "ssim_se": 0.00210147,
+   "lpips": 0.153537,
+   "lpips_se": 0.00159296,
+   "pose_auc@5": 0.675617,
+   "pose_auc@10": 0.827932,
+   "pose_auc@20": 0.907352,
+   "undefined_pose_errors": 13
+  },
+  {
+   "protocol": "re10k_64",
+   "mode": "posed_calibrated",
+   "gpu": "NVIDIA H200 NVL",
+   "num_scenes": 1648,
+   "psnr": 25.8159,
+   "psnr_se": 0.0604611,
+   "ssim": 0.88447,
+   "ssim_se": 0.00162421,
+   "lpips": 0.119784,
+   "lpips_se": 0.00115624,
+   "pose_auc@5": 0.726275,
+   "pose_auc@10": 0.857518,
+   "pose_auc@20": 0.926322,
+   "undefined_pose_errors": 0
+  },
+  {
+   "protocol": "re10k_64",
+   "mode": "unposed_calibrated",
+   "gpu": "NVIDIA H200 NVL",
+   "num_scenes": 1648,
+   "psnr": 25.6862,
+   "psnr_se": 0.0609435,
+   "ssim": 0.87328,
+   "ssim_se": 0.00174933,
+   "lpips": 0.127802,
+   "lpips_se": 0.00126786,
+   "pose_auc@5": 0.726275,
+   "pose_auc@10": 0.857518,
+   "pose_auc@20": 0.926322,
+   "undefined_pose_errors": 0
+  }
+ ],
+ "comparison": [
+  {
+   "protocol": "re10k_64",
+   "mode": "unposed_calibrated",
+   "metric": "psnr",
+   "published": 25.705,
+   "measured": 25.6862,
+   "difference": -0.018819,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA H200 NVL"
+  },
+  {
+   "protocol": "re10k_64",
+   "mode": "unposed_calibrated",
+   "metric": "ssim",
+   "published": 0.873,
+   "measured": 0.87328,
+   "difference": 0.000280485,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA H200 NVL"
+  },
+  {
+   "protocol": "re10k_64",
+   "mode": "unposed_calibrated",
+   "metric": "lpips",
+   "published": 0.128,
+   "measured": 0.127802,
+   "difference": -0.000197626,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA H200 NVL"
+  },
+  {
+   "protocol": "re10k_128",
+   "mode": "unposed_calibrated",
+   "metric": "psnr",
+   "published": 24.713,
+   "measured": 24.7364,
+   "difference": 0.0234396,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+   "protocol": "re10k_128",
+   "mode": "unposed_calibrated",
+   "metric": "ssim",
+   "published": 0.844,
+   "measured": 0.845668,
+   "difference": 0.00166793,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+   "protocol": "re10k_128",
+   "mode": "unposed_calibrated",
+   "metric": "lpips",
+   "published": 0.155,
+   "measured": 0.153537,
+   "difference": -0.00146349,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+   "protocol": "re10k_64",
+   "mode": "posed_calibrated",
+   "metric": "psnr",
+   "published": 25.83,
+   "measured": 25.8159,
+   "difference": -0.014149,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA H200 NVL"
+  },
+  {
+   "protocol": "re10k_64",
+   "mode": "posed_calibrated",
+   "metric": "ssim",
+   "published": 0.884,
+   "measured": 0.88447,
+   "difference": 0.000470299,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA H200 NVL"
+  },
+  {
+   "protocol": "re10k_64",
+   "mode": "posed_calibrated",
+   "metric": "lpips",
+   "published": 0.12,
+   "measured": 0.119784,
+   "difference": -0.000216127,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA H200 NVL"
+  },
+  {
+   "protocol": "re10k_128",
+   "mode": "posed_calibrated",
+   "metric": "psnr",
+   "published": 24.957,
+   "measured": 24.9171,
+   "difference": -0.0399178,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+   "protocol": "re10k_128",
+   "mode": "posed_calibrated",
+   "metric": "ssim",
+   "published": 0.864,
+   "measured": 0.864569,
+   "difference": 0.00056906,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+   "protocol": "re10k_128",
+   "mode": "posed_calibrated",
+   "metric": "lpips",
+   "published": 0.143,
+   "measured": 0.14205,
+   "difference": -0.000949703,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+   "protocol": "re10k_64",
+   "mode": "unposed_calibrated",
+   "metric": "pose_auc@5",
+   "published": 0.689,
+   "measured": 0.726275,
+   "difference": 0.0372747,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": false,
+   "gpu": "NVIDIA H200 NVL"
+  },
+  {
+   "protocol": "re10k_64",
+   "mode": "unposed_calibrated",
+   "metric": "pose_auc@10",
+   "published": 0.839,
+   "measured": 0.857518,
+   "difference": 0.0185185,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": false,
+   "gpu": "NVIDIA H200 NVL"
+  },
+  {
+   "protocol": "re10k_64",
+   "mode": "unposed_calibrated",
+   "metric": "pose_auc@20",
+   "published": 0.917,
+   "measured": 0.926322,
+   "difference": 0.00932216,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": false,
+   "gpu": "NVIDIA H200 NVL"
+  },
+  {
+   "protocol": "re10k_128",
+   "mode": "unposed_calibrated",
+   "metric": "pose_auc@5",
+   "published": 0.666,
+   "measured": 0.675617,
+   "difference": 0.00961655,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": false,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+   "protocol": "re10k_128",
+   "mode": "unposed_calibrated",
+   "metric": "pose_auc@10",
+   "published": 0.823,
+   "measured": 0.827932,
+   "difference": 0.0049317,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+   "protocol": "re10k_128",
+   "mode": "unposed_calibrated",
+   "metric": "pose_auc@20",
+   "published": 0.905,
+   "measured": 0.907352,
+   "difference": 0.00235223,
+   "scenes": 1648,
+   "published_scenes": 1648,
+   "inside_upstream_limit": true,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  }
+ ],
+ "modes_share_poses": [
+  {
+   "gpu": "NVIDIA H200 NVL",
+   "protocol": "re10k_64",
+   "pose_err_deg": {
+    "scenes": 1648,
+    "one_undefined": 0,
+    "mean_abs": 0.0,
+    "largest": 0.0,
+    "equal_share": 1.0
+   }
+  },
+  {
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "protocol": "re10k_128",
+   "pose_err_deg": {
+    "scenes": 1648,
+    "one_undefined": 0,
+    "mean_abs": 0.0,
+    "largest": 0.0,
+    "equal_share": 1.0
+   }
+  }
+ ],
+ "same_scenes_other_gpu": [
+  {
+   "gpus": [
+    "NVIDIA H200 NVL",
+    "NVIDIA A100-SXM4-40GB"
+   ],
+   "protocol": "re10k_64",
+   "mode": "posed_calibrated",
+   "psnr_db": {
+    "scenes": 1648,
+    "one_undefined": 0,
+    "mean_abs": 0.0366003,
+    "largest": 0.400814,
+    "equal_share": 0.0
+   },
+   "pose_err_deg": {
+    "scenes": 1648,
+    "one_undefined": 0,
+    "mean_abs": 0.497772,
+    "largest": 2.42381,
+    "equal_share": 0.0
+   },
+   "means": [
+    {
+     "num_scenes": 1648,
+     "psnr": 25.8159,
+     "ssim": 0.88447,
+     "lpips": 0.119784,
+     "pose_auc@5": 0.726275,
+     "pose_auc@10": 0.857518,
+     "pose_auc@20": 0.926322
+    },
+    {
+     "num_scenes": 1648,
+     "psnr": 25.8243,
+     "ssim": 0.884719,
+     "lpips": 0.119714,
+     "pose_auc@5": 0.699542,
+     "pose_auc@10": 0.844169,
+     "pose_auc@20": 0.91966
+    }
+   ]
+  },
+  {
+   "gpus": [
+    "NVIDIA A100-SXM4-80GB",
+    "NVIDIA A100-SXM4-40GB"
+   ],
+   "protocol": "re10k_128",
+   "mode": "posed_calibrated",
+   "psnr_db": {
+    "scenes": 1648,
+    "one_undefined": 0,
+    "mean_abs": 0.0,
+    "largest": 0.0,
+    "equal_share": 1.0
+   },
+   "pose_err_deg": {
+    "scenes": 1648,
+    "one_undefined": 0,
+    "mean_abs": 0.0,
+    "largest": 0.0,
+    "equal_share": 1.0
+   },
+   "means": [
+    {
+     "num_scenes": 1648,
+     "psnr": 24.9171,
+     "ssim": 0.864569,
+     "lpips": 0.14205,
+     "pose_auc@5": 0.675617,
+     "pose_auc@10": 0.827932,
+     "pose_auc@20": 0.907352
+    },
+    {
+     "num_scenes": 1648,
+     "psnr": 24.9171,
+     "ssim": 0.864569,
+     "lpips": 0.14205,
+     "pose_auc@5": 0.675617,
+     "pose_auc@10": 0.827932,
+     "pose_auc@20": 0.907352
+    }
+   ]
+  }
+ ],
+ "own_code_against_upstream": [
+  {
+   "gpu": "NVIDIA H200 NVL",
+   "protocol": "re10k_start_0_distance_None_ctx_64v_tgt_8v_sequential",
+   "mode": "posed_calibrated",
+   "scenes": 20,
+   "mean_difference_db": -0.00667718,
+   "largest_difference_db": 0.224039
+  },
+  {
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "protocol": "re10k_start_0_distance_None_ctx_64v_tgt_8v_sequential",
+   "mode": "posed_calibrated",
+   "scenes": 20,
+   "mean_difference_db": -0.0277422,
+   "largest_difference_db": 0.190245
+  }
+ ]
+}

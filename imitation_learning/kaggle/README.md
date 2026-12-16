@@ -50,12 +50,12 @@ flowchart LR
 | `build_il_notebooks.py` | The builder: both notebooks, `--check`, `--stage DIR` with `kernel-metadata.json`, `--markdown FILE`. |
 | `bc_dagger_compounding_error.ipynb` | Notebook 1: the experiment, the figure, the comparison with the repository and the 3 tests. |
 | `compvla_hub_inference.ipynb` | Notebook 2: environment, download, action chunks, comparison with the reference. |
-| `compvla_hub_check.py` | The tool of notebook 2: `fetch`, `load_policy`, `Preprocessor`, the modes `samples` and `heldout`. |
+| `compvla_hub_check.py` | The tool of notebook 2: `load_policy`, `Preprocessor` and the modes `fetch`, `samples`, `episode`, `replay` and `heldout`. |
 | `record_vla_samples.py` | Cluster tool: records 8 held-out frames of each task with the reference chunks. |
 | `card_snippet.py` | The loading code of the model card. The Slurm script runs it. |
 | `build_model_card.py` | Writes the proposed model card from the results files and `proof/proof.json`. |
 | `collect_proof.py` | Collects the results of the proof runs into `proof/proof.json`. |
-| `tests/test_il_notebooks.py` | 15 tests: current build, carried code, license gate, publish gate, expected numbers, README tables. |
+| `tests/test_il_notebooks.py` | 17 tests: current build, carried code, license gate, publish gate, expected numbers, README tables. |
 
 ### The VLA notebook in five steps
 
@@ -178,7 +178,7 @@ Step 6 publishes. Do it only when the model repository is on the Hub.
 | 1 | `IL_QUICK` | `0` | `1`: 3 horizons, 2 seeds, 1500 episodes. The comparison then checks the slopes only. |
 | 1 | `IL_OUT` | `il_out` | Folder for the figure and `bc_dagger_results.json`. |
 | 2 | `COMPVLA_TASK` | `Dispense` | `Dispense`, `Erase`, `Pivot` or `PnP`. |
-| 2 | `COMPVLA_MODE` | `samples` | `heldout`: the held-out test of the repository for one task. |
+| 2 | `COMPVLA_MODE` | `demo` | `heldout`: the appendix adds the full held-out test of the repository for one task. |
 | 2 | `COMPVLA_SOURCE` | `anatolicvs/compvla-pi0-finetune` | Model repository, or a local folder with the same layout. |
 | 2 | `COMPVLA_DATA` | `anatolicvs/compvla-heldout-lerobot` | Data set repository, or a local folder with one data set for each task. |
 | 2 | `COMPVLA_PYTHON` | not set | An interpreter that has the pinned packages. The notebook then installs nothing. |
@@ -225,7 +225,7 @@ The mode `heldout` passes when each error lies in the 95 % interval of the resul
    pixi run --frozen -e pora python -m pytest -q imitation_learning/kaggle
    ```
 
-   Expected: `15 passed`.
+   Expected: `17 passed`.
 
 2. The notebooks are the current build:
 

@@ -16,6 +16,7 @@ dependencies = [
     "wandb>=0.23.1",
     "pytest>=8",
     "tensorboard==2.20.0",  # its generated protobuf code works with the protobuf 6.33.2 of the course lock
+    "safetensors>=0.5",  # the weights for the Hugging Face Hub (hub.py)
 ]
 
 [build-system]

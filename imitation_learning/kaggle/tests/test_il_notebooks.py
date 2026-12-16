@@ -67,13 +67,31 @@ def test_notebook_is_safe_to_publish(name):
     """No stored output, the license row, and no path, host name or token of a machine."""
     cells = notebook(name)["cells"]
     assert all(not cell.get("outputs") for cell in cells if cell["cell_type"] == "code")
-    assert "| License of the code | Apache-2.0 |" in "".join(cells[0]["source"])
+    last = "".join(cells[-1]["source"])
+    assert last.startswith("## Sources and licenses") and "Apache-2.0" in last
     text = (HERE / f"{name}.ipynb").read_text()
     assert not re.search(r"hf_[A-Za-z0-9]{20,}|KGAT_[A-Za-z0-9]{20,}", text)
     assert not re.search(r"/data/|/home/|/gpfs/|module load", text)
     # The repository of the lessons is private: a public notebook names no address of it and fetches nothing from it.
     assert "intelligentmachinevision" not in text
     assert set(re.findall(r"github\.com/([\w.-]+)/", text)) <= {"compvla", "huggingface"}  # the upstream projects
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_notebook_reads_as_a_story(name):
+    """The owner's style of 2026-12-16: no lesson labels, no em dash, plumbing folded, checks in an appendix."""
+    cells = notebook(name)["cells"]
+    prose = "\n".join("".join(cell["source"]) for cell in cells if cell["cell_type"] == "markdown")
+    for label in ("**Do.**", "**Observe.**", "**Analogy.**", "Teach back", "Gap check", "%%writefile", "\u2014"):
+        assert label not in prose, label
+    assert not re.search(r"^\*\*[A-Z][^*]{0,30}\.\*\*", prose, re.M), "a bold lead-in label"
+    headings = [line for line in prose.splitlines() if line.startswith("## ")]
+    assert headings[-2:] == ["## Appendix: checks", "## Sources and licenses"]
+    for cell in cells:
+        if cell["cell_type"] == "code" and "".join(cell["source"]).startswith("%%writefile"):
+            assert cell["metadata"]["_kg_hide-input"] and cell["metadata"]["_kg_hide-output"]
+    first_story = next(i for i, cell in enumerate(cells) if cell["cell_type"] == "markdown" and i > 1)
+    assert all(not "".join(cell["source"]).startswith("%%writefile") for cell in cells[first_story:])
 
 
 def test_token_comes_only_from_the_kaggle_secret_store():

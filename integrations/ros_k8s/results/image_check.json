@@ -1,0 +1,26 @@
+{
+ "image": "ros:jazzy",
+ "reference": "docker://ros:jazzy, pulled 2026-12-16",
+ "os": "Ubuntu 24.04.5 LTS",
+ "packages": {
+  "ros-jazzy-ros-base": "0.11.0-1noble.20261105.164630",
+  "ros-jazzy-fastrtps": "2.14.7-1noble.20260911.035053",
+  "ros-jazzy-rclpy": "7.1.13-1noble.20261105.084753",
+  "python3-numpy": "1:1.26.4+ds-6ubuntu1"
+ },
+ "readyz": {
+  "camera": {
+   "status": 200,
+   "body": "ok: 270 frames, 1 readers"
+  },
+  "perception": {
+   "status": 200,
+   "body": "ok: last result 0.03 s ago, 1 readers"
+  },
+  "decision": {
+   "status": 200,
+   "body": "ok: last target 0.03 s ago"
+  }
+ },
+ "targets": 369
+}

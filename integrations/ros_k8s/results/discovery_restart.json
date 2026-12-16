@@ -1,0 +1,506 @@
+{
+ "meta": {
+  "experiment": "discovery_restart",
+  "reps": 5,
+  "date": "2026-12-16",
+  "kubernetes": "v1.37.4",
+  "ros_distro": "jazzy",
+  "rmw": "rmw_fastrtps_cpp",
+  "kernel": "5.14.0",
+  "host": "node-4377",
+  "camera_hz": 20,
+  "wall_s": 1604.8
+ },
+ "wait_s": 30.0,
+ "designs": {
+  "one_server_pod_network": {
+   "rows": [
+    {
+     "first_start_s": 4.3441267013549805,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.057268381118774414,
+     "new_client_s": null,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 4.365573167800903,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.05266976356506348,
+     "new_client_s": null,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 4.343179941177368,
+     "lost_while_server_away": 17,
+     "gap_while_server_away_s": 0.8997583389282227,
+     "new_client_s": null,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 4.331812620162964,
+     "lost_while_server_away": 16,
+     "gap_while_server_away_s": 0.8497562408447266,
+     "new_client_s": null,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 4.320493936538696,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.05097556114196777,
+     "new_client_s": null,
+     "all_at_once_s": null
+    }
+   ],
+   "first_start": {
+    "tried": 5,
+    "connected": 5,
+    "seconds": {
+     "n": 5,
+     "mean": 4.341037273406982,
+     "min": 4.320493936538696,
+     "max": 4.365573167800903,
+     "values": [
+      4.3441267013549805,
+      4.365573167800903,
+      4.343179941177368,
+      4.331812620162964,
+      4.320493936538696
+     ],
+     "ci95": [
+      4.320229964882876,
+      4.361844581931089
+     ]
+    }
+   },
+   "new_client": {
+    "tried": 5,
+    "connected": 0
+   },
+   "all_at_once": {
+    "tried": 5,
+    "connected": 0
+   },
+   "lost_while_server_away": {
+    "n": 5,
+    "mean": 6.6,
+    "min": 0.0,
+    "max": 17.0,
+    "values": [
+     0.0,
+     0.0,
+     17.0,
+     16.0,
+     0.0
+    ],
+    "ci95": [
+     -4.630025459758089,
+     17.83002545975809
+    ]
+   }
+  },
+  "one_server_headless": {
+   "rows": [
+    {
+     "first_start_s": 12.967459440231323,
+     "lost_while_server_away": 8,
+     "gap_while_server_away_s": 0.4494822025299072,
+     "new_client_s": null,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 13.136842012405396,
+     "lost_while_server_away": 6,
+     "gap_while_server_away_s": 0.35027122497558594,
+     "new_client_s": null,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 13.073059797286987,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.051068782806396484,
+     "new_client_s": null,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 13.275866985321045,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.05109238624572754,
+     "new_client_s": null,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 13.529767990112305,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.05132102966308594,
+     "new_client_s": null,
+     "all_at_once_s": null
+    }
+   ],
+   "first_start": {
+    "tried": 5,
+    "connected": 5,
+    "seconds": {
+     "n": 5,
+     "mean": 13.196599245071411,
+     "min": 12.967459440231323,
+     "max": 13.529767990112305,
+     "values": [
+      12.967459440231323,
+      13.136842012405396,
+      13.073059797286987,
+      13.275866985321045,
+      13.529767990112305
+     ],
+     "ci95": [
+      12.926967426777255,
+      13.466231063365568
+     ]
+    }
+   },
+   "new_client": {
+    "tried": 5,
+    "connected": 0
+   },
+   "all_at_once": {
+    "tried": 5,
+    "connected": 0
+   },
+   "lost_while_server_away": {
+    "n": 5,
+    "mean": 2.8,
+    "min": 0.0,
+    "max": 8.0,
+    "values": [
+     8.0,
+     6.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ci95": [
+     -2.040897454338186,
+     7.640897454338186
+    ]
+   }
+  },
+  "one_server_host_network": {
+   "rows": [
+    {
+     "first_start_s": 4.429169178009033,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.05363941192626953,
+     "new_client_s": 1.8572750091552734,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 4.373033285140991,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.05202364921569824,
+     "new_client_s": 1.8351733684539795,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 4.292419672012329,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.05116534233093262,
+     "new_client_s": 1.947693109512329,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 4.295863389968872,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.06232047080993652,
+     "new_client_s": 1.9331274032592773,
+     "all_at_once_s": 2.3376572132110596
+    },
+    {
+     "first_start_s": 4.336655378341675,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.05084657669067383,
+     "new_client_s": 2.062988519668579,
+     "all_at_once_s": null
+    }
+   ],
+   "first_start": {
+    "tried": 5,
+    "connected": 5,
+    "seconds": {
+     "n": 5,
+     "mean": 4.34542818069458,
+     "min": 4.292419672012329,
+     "max": 4.429169178009033,
+     "values": [
+      4.429169178009033,
+      4.373033285140991,
+      4.292419672012329,
+      4.295863389968872,
+      4.336655378341675
+     ],
+     "ci95": [
+      4.274321559708101,
+      4.41653480168106
+     ]
+    }
+   },
+   "new_client": {
+    "tried": 5,
+    "connected": 5,
+    "seconds": {
+     "n": 5,
+     "mean": 1.9272514820098876,
+     "min": 1.8351733684539795,
+     "max": 2.062988519668579,
+     "values": [
+      1.8572750091552734,
+      1.8351733684539795,
+      1.947693109512329,
+      1.9331274032592773,
+      2.062988519668579
+     ],
+     "ci95": [
+      1.815757218055611,
+      2.0387457459641642
+     ]
+    }
+   },
+   "all_at_once": {
+    "tried": 5,
+    "connected": 1,
+    "seconds": {
+     "n": 1,
+     "mean": 2.3376572132110596,
+     "min": 2.3376572132110596,
+     "max": 2.3376572132110596,
+     "values": [
+      2.3376572132110596
+     ]
+    }
+   },
+   "lost_while_server_away": {
+    "n": 5,
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "two_servers": {
+   "rows": [
+    {
+     "first_start_s": 4.327416181564331,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.05082106590270996,
+     "new_client_s": 1.9447658061981201,
+     "all_at_once_s": 2.329659938812256
+    },
+    {
+     "first_start_s": 4.340147018432617,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.06027555465698242,
+     "new_client_s": 1.8654656410217285,
+     "all_at_once_s": 6.5560431480407715
+    },
+    {
+     "first_start_s": 4.326321840286255,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.052588701248168945,
+     "new_client_s": 2.0481302738189697,
+     "all_at_once_s": 6.654313087463379
+    },
+    {
+     "first_start_s": 3.313953161239624,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.055420875549316406,
+     "new_client_s": 1.8358404636383057,
+     "all_at_once_s": 2.3592422008514404
+    },
+    {
+     "first_start_s": 4.34524130821228,
+     "lost_while_server_away": 0,
+     "gap_while_server_away_s": 0.051155805587768555,
+     "new_client_s": 1.945993423461914,
+     "all_at_once_s": 2.384963035583496
+    }
+   ],
+   "first_start": {
+    "tried": 5,
+    "connected": 5,
+    "seconds": {
+     "n": 5,
+     "mean": 4.130615901947022,
+     "min": 3.313953161239624,
+     "max": 4.34524130821228,
+     "values": [
+      4.327416181564331,
+      4.340147018432617,
+      4.326321840286255,
+      3.313953161239624,
+      4.34524130821228
+     ],
+     "ci95": [
+      3.5636713350789306,
+      4.697560468815112
+     ]
+    }
+   },
+   "new_client": {
+    "tried": 5,
+    "connected": 5,
+    "seconds": {
+     "n": 5,
+     "mean": 1.9280391216278077,
+     "min": 1.8358404636383057,
+     "max": 2.0481302738189697,
+     "values": [
+      1.9447658061981201,
+      1.8654656410217285,
+      2.0481302738189697,
+      1.8358404636383057,
+      1.945993423461914
+     ],
+     "ci95": [
+      1.825198049353678,
+      2.0308801939019374
+     ]
+    }
+   },
+   "all_at_once": {
+    "tried": 5,
+    "connected": 5,
+    "seconds": {
+     "n": 5,
+     "mean": 4.056844282150268,
+     "min": 2.329659938812256,
+     "max": 6.654313087463379,
+     "values": [
+      2.329659938812256,
+      6.5560431480407715,
+      6.654313087463379,
+      2.3592422008514404,
+      2.384963035583496
+     ],
+     "ci95": [
+      1.1679371632780113,
+      6.945751401022525
+     ]
+    }
+   },
+   "lost_while_server_away": {
+    "n": 5,
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "static_peers": {
+   "rows": [
+    {
+     "first_start_s": 2.3442137241363525,
+     "new_client_s": 3.3806333541870117,
+     "all_at_once_s": 2.350670576095581
+    },
+    {
+     "first_start_s": 3.3229496479034424,
+     "new_client_s": 1.2934036254882812
+    },
+    {
+     "first_start_s": 2.34757924079895,
+     "new_client_s": 3.306635856628418,
+     "all_at_once_s": 1.7944073677062988
+    },
+    {
+     "first_start_s": 2.2893736362457275,
+     "new_client_s": 1.2781498432159424,
+     "all_at_once_s": null
+    },
+    {
+     "first_start_s": 2.2786929607391357,
+     "new_client_s": 1.2745823860168457,
+     "all_at_once_s": 1.6139423847198486
+    }
+   ],
+   "first_start": {
+    "tried": 5,
+    "connected": 5,
+    "seconds": {
+     "n": 5,
+     "mean": 2.5165618419647218,
+     "min": 2.2786929607391357,
+     "max": 3.3229496479034424,
+     "values": [
+      2.3442137241363525,
+      3.3229496479034424,
+      2.34757924079895,
+      2.2893736362457275,
+      2.2786929607391357
+     ],
+     "ci95": [
+      1.955501303446872,
+      3.0776223804825715
+     ]
+    }
+   },
+   "new_client": {
+    "tried": 5,
+    "connected": 5,
+    "seconds": {
+     "n": 5,
+     "mean": 2.1066810131072997,
+     "min": 1.2745823860168457,
+     "max": 3.3806333541870117,
+     "values": [
+      3.3806333541870117,
+      1.2934036254882812,
+      3.306635856628418,
+      1.2781498432159424,
+      1.2745823860168457
+     ],
+     "ci95": [
+      0.7042163978293317,
+      3.5091456283852676
+     ]
+    }
+   },
+   "all_at_once": {
+    "tried": 4,
+    "connected": 3,
+    "seconds": {
+     "n": 3,
+     "mean": 1.9196734428405762,
+     "min": 1.6139423847198486,
+     "max": 2.350670576095581,
+     "values": [
+      2.350670576095581,
+      1.7944073677062988,
+      1.6139423847198486
+     ],
+     "ci95": [
+      0.9657490384573765,
+      2.8735978472237758
+     ]
+    }
+   }
+  }
+ }
+}

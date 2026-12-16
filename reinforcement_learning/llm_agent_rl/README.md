@@ -5,6 +5,9 @@ PPO adds a critic, a second network that predicts the return of each token.
 GRPO drops the critic and compares each episode with other episodes from the same start.
 This lesson trains `Qwen/Qwen2.5-0.5B-Instruct` on 5 x 5 and 7 x 7 multi-turn grid tasks with both methods.
 The notebook [`llm_agent_rl.ipynb`](llm_agent_rl.ipynb) explains both advantage estimators with sliders and real token outputs.
+The notebook [`interactive_math/rl/14_llm_agent_rl.py`](../../interactive_math/rl/14_llm_agent_rl.py) compares the credit, noise and bias of PPO with a critic and GRPO on an exact walk.
+
+The seed-0 PPO and GRPO models are on the Hub: [`anatolicvs/qwen2.5-0.5b-grid-agent-rl`](https://huggingface.co/anatolicvs/qwen2.5-0.5b-grid-agent-rl). Twelve new seeds with `--deterministic` agree with the table above. The notebook [`../kaggle/grid_agent_ppo_grpo_hub.ipynb`](../kaggle/grid_agent_ppo_grpo_hub.ipynb) runs them.
 
 ## Overview
 
@@ -15,7 +18,7 @@ The notebook [`llm_agent_rl.ipynb`](llm_agent_rl.ipynb) explains both advantage 
 | Model | [Qwen/Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) at revision `7ae5576`, Apache-2.0 |
 | Lesson code | [`agent_rl.py`](agent_rl.py): rollouts, advantages, update loop; [`report.py`](report.py): metrics, intervals, figures |
 | Reused code | `gae`, `ppo_clip_loss`, `kl_k3`, `whiten` from [`../openrlhf/reference.py`](../openrlhf/reference.py); `cluster_bootstrap` from [`../openrlhf/stats.py`](../openrlhf/stats.py) |
-| Tests | 15 tests in [`tests/test_agent_rl.py`](tests/test_agent_rl.py), CPU, 56.9 s |
+| Tests | 23 tests in [`tests/`](tests): 18 in `test_agent_rl.py`, 5 in `test_hub.py`; CPU, 19.5 s |
 | 5 x 5 runs | 2 methods x 12 seeds, 100 updates of 256 episodes, 4 x NVIDIA H200 NVL ([`../../slurms/llm_agent_rl.sh`](../../slurms/llm_agent_rl.sh)) |
 | 7 x 7 runs | 2 methods x 4 seeds, 150 updates of 256 episodes, 4 x NVIDIA H200 NVL (co-located CUDA MPS job step) |
 | 5 x 5 result | Both lift greedy success from 0.065 to 0.964 (PPO) and 0.992 (GRPO). PPO minus GRPO: -0.028 [-0.101, +0.015] |
@@ -105,7 +108,7 @@ Run all commands from the repository root.
 bash reinforcement_learning/llm_agent_rl/install_env.sh
 ```
 
-2. Run all 15 unit tests on CPU with the local Qwen2.5 tokenizer:
+2. Run all 23 unit tests on CPU with the local Qwen2.5 tokenizer:
 
 ```bash
 source tools/env.sh
@@ -192,7 +195,7 @@ An inference server can save at most 20 to 31 % of wall time and must sync new w
 
 ### Unit tests
 
-All 15 tests in [`tests/test_agent_rl.py`](tests/test_agent_rl.py) pass on CPU in 56.9 s with the pinned Qwen2.5 tokenizer.
+All 23 tests in [`tests/`](tests) pass on CPU in 19.5 s with the pinned Qwen2.5 tokenizer: 18 in `test_agent_rl.py`, 5 in `test_hub.py`.
 
 | Equation or invariant | Code | Test (`tests/test_agent_rl.py`) |
 |---|---|---|

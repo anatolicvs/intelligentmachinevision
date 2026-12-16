@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+# kubectl apply -k integrations/ros_k8s
+# The generator puts the node code into a ConfigMap with a hash in its name. New code gives a new name, the pod
+# templates change, and the Deployments roll out. No image build is necessary.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - manifests/10-config.yaml
+  - manifests/20-discovery.yaml
+  - manifests/30-camera.yaml
+  - manifests/40-perception.yaml
+  - manifests/50-decision.yaml
+configMapGenerator:
+  - name: ros2-nodes
+    files:
+      - nodes/start.sh
+      - nodes/robot_common.py
+      - nodes/camera_node.py
+      - nodes/perception_node.py
+      - nodes/decision_node.py

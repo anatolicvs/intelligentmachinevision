@@ -161,7 +161,7 @@ The test `test_cost_equals_the_objective_of_the_mpc_lesson` checks that both con
 
 Run each command from the repository root.
 
-1. Run the tests (47 passed).
+1. Run the tests (48 passed).
 
    ```bash
    pixi run --frozen -e pora python -m pytest -q fundamentals/mppi
@@ -924,7 +924,7 @@ print(run.summary())                              # the same record as the MPC l
 
 | Check | Command | Result on 2026-12-08 |
 |---|---|---|
-| Tests | `pixi run --frozen -e pora python -m pytest -q fundamentals/mppi` | 47 passed |
+| Tests | `pixi run --frozen -e pora python -m pytest -q fundamentals/mppi` | 48 passed |
 | Full job | `tools/submit.sh slurms/mppi_lesson.sh` | Job 26171607: COMPLETED in 5 min 35 s |
 | Experiments | Step 1 of the full job | 154 s with 32 processes |
 | Notebook, CPU node | Step 3 of the full job | 29 of 29 code cells in 162 s, no error |

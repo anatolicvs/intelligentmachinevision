@@ -1,0 +1,189 @@
+{
+ "what": "Runs of the complete notebook with jupyter nbconvert --execute",
+ "runs": [
+  {
+   "gpu": "NVIDIA H200 NVL",
+   "capability": "9.0",
+   "torch": "2.4.1+cu124",
+   "attention": "float32 fallback",
+   "user": "not root",
+   "memory_limit_gb": 14.5,
+   "weights_from": "Hugging Face",
+   "renderer": "egl",
+   "times_s": {
+    "install_s": 17,
+    "weights_s": 38,
+    "scene_s": 11,
+    "demo_s": 33,
+    "measure_s": 114,
+    "total_s": 218
+   },
+   "peak_gb": 8.430751744,
+   "stream": {
+    "gaussians": 1323683,
+    "rot_err_deg": 0.806220724951449,
+    "ate_m": 0.01715293709690852,
+    "ate_rel": 0.00356677964085306,
+    "rre_deg": 0.6081022439668754,
+    "rta_deg": 0.6791796988908996,
+    "auc5": 0.9050595238095237,
+    "auc10": 0.9517857142857142,
+    "auc20": 0.9758680555555557,
+    "held_out_psnr": 26.247734848331255,
+    "held_out_psnr_ci95": 0.32863306672820514,
+    "depth_absrel": 0.07243809486499185
+   },
+   "checks": {
+    "cache bytes in the model equal the count": true,
+    "with the render hidden, a turn changes no point": true
+   },
+   "psnr_at_most_views": {
+    "unposed_uncalibrated": 20.223,
+    "unposed_calibrated": 26.248,
+    "posed_calibrated": 30.65
+   },
+   "probe": [
+    {
+     "arm": "compare",
+     "turn_deg": 0.0,
+     "corrected_share": 0.0,
+     "kept_share": 0.4652273952960968
+    },
+    {
+     "arm": "compare",
+     "turn_deg": 1.0,
+     "corrected_share": 0.018009268021211135,
+     "kept_share": 0.4440942704677582
+    },
+    {
+     "arm": "compare",
+     "turn_deg": 2.0,
+     "corrected_share": -0.0015168462884536933,
+     "kept_share": 0.36413076519966125
+    },
+    {
+     "arm": "compare",
+     "turn_deg": 4.0,
+     "corrected_share": -0.008856844668683311,
+     "kept_share": 0.26330316066741943
+    },
+    {
+     "arm": "blind",
+     "turn_deg": 0.0,
+     "corrected_share": 0.0,
+     "kept_share": 0.5430957674980164
+    },
+    {
+     "arm": "blind",
+     "turn_deg": 1.0,
+     "corrected_share": 0.0,
+     "kept_share": 0.5430957674980164
+    },
+    {
+     "arm": "blind",
+     "turn_deg": 2.0,
+     "corrected_share": 0.0,
+     "kept_share": 0.5430957674980164
+    },
+    {
+     "arm": "blind",
+     "turn_deg": 4.0,
+     "corrected_share": 0.0,
+     "kept_share": 0.5430957674980164
+    }
+   ]
+  },
+  {
+   "gpu": "NVIDIA H200 NVL",
+   "capability": "9.0",
+   "torch": "2.4.1+cu124",
+   "attention": "float32 fallback",
+   "user": "root",
+   "memory_limit_gb": 14.5,
+   "weights_from": "Hugging Face",
+   "renderer": "egl",
+   "times_s": {
+    "install_s": 18,
+    "weights_s": 37,
+    "scene_s": 12,
+    "demo_s": 33,
+    "measure_s": 114,
+    "total_s": 218
+   },
+   "peak_gb": 8.430751744,
+   "stream": {
+    "gaussians": 1323683,
+    "rot_err_deg": 0.806220724951449,
+    "ate_m": 0.01715293709690852,
+    "ate_rel": 0.00356677964085306,
+    "rre_deg": 0.6081022439668754,
+    "rta_deg": 0.6791796988908996,
+    "auc5": 0.9050595238095237,
+    "auc10": 0.9517857142857142,
+    "auc20": 0.9758680555555557,
+    "held_out_psnr": 26.247734848331255,
+    "held_out_psnr_ci95": 0.32863306672820514,
+    "depth_absrel": 0.07243809486499185
+   },
+   "checks": {
+    "cache bytes in the model equal the count": true,
+    "with the render hidden, a turn changes no point": true
+   },
+   "psnr_at_most_views": {
+    "unposed_uncalibrated": 20.223,
+    "unposed_calibrated": 26.248,
+    "posed_calibrated": 30.65
+   },
+   "probe": [
+    {
+     "arm": "compare",
+     "turn_deg": 0.0,
+     "corrected_share": 0.0,
+     "kept_share": 0.4652273952960968
+    },
+    {
+     "arm": "compare",
+     "turn_deg": 1.0,
+     "corrected_share": 0.018009268021211135,
+     "kept_share": 0.4440942704677582
+    },
+    {
+     "arm": "compare",
+     "turn_deg": 2.0,
+     "corrected_share": -0.0015168462884536933,
+     "kept_share": 0.36413076519966125
+    },
+    {
+     "arm": "compare",
+     "turn_deg": 4.0,
+     "corrected_share": -0.008856844668683311,
+     "kept_share": 0.26330316066741943
+    },
+    {
+     "arm": "blind",
+     "turn_deg": 0.0,
+     "corrected_share": 0.0,
+     "kept_share": 0.5430957674980164
+    },
+    {
+     "arm": "blind",
+     "turn_deg": 1.0,
+     "corrected_share": 0.0,
+     "kept_share": 0.5430957674980164
+    },
+    {
+     "arm": "blind",
+     "turn_deg": 2.0,
+     "corrected_share": 0.0,
+     "kept_share": 0.5430957674980164
+    },
+    {
+     "arm": "blind",
+     "turn_deg": 4.0,
+     "corrected_share": 0.0,
+     "kept_share": 0.5430957674980164
+    }
+   ]
+  }
+ ]
+}

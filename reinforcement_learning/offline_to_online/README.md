@@ -6,6 +6,9 @@ A policy first learns from a fixed offline dataset for 500k updates.
 Then the policy acts in MuJoCo for 100k online steps.
 At step 500k, the data distribution shifts from offline demonstrations to online rollouts.
 This shift causes a sharp drop in success rate, called the unlearning dip.
+The notebook [`interactive_math/rl/13_offline_to_online.py`](../../interactive_math/rl/13_offline_to_online.py) derives the unlearning dip, the chunk backup and best-of-N selection in exact small models.
+
+The 112 policies of Part III are on the Hugging Face Hub: [`anatolicvs/ogbench-offline-to-online`](https://huggingface.co/anatolicvs/ogbench-offline-to-online). The notebook [`../kaggle/offline_to_online_ogbench_hub.ipynb`](../kaggle/offline_to_online_ogbench_hub.ipynb) evaluates them.
 
 This lesson compares eight offline-to-online methods on three OGBench MuJoCo tasks.
 Seven methods come from the handout. The eighth method is our own chunked FQL agent (`QCFQLAgent`).
@@ -17,7 +20,7 @@ It combines action chunking, best-of-N selection and symmetric offline-online ba
 | Tasks | `cube-single`, `cube-double`, `antsoccer-arena-navigate`, task 1 each, 1M transitions | U1, P1 |
 | Algorithms | SAC+BC, FQL, FQL + offline data, FQL + WSRL, IFQL, DSRL, QSM, QCFQL | U1, ours |
 | Code | `src/` from the course starter (MIT) with all TODOs solved; `src/agents/qcfql_agent.py` | U2, ours |
-| Tests | `tests/`: 67 unit tests covering losses, targets, chunks, runner claims, run locks, CUDA graphs | ours |
+| Tests | `tests/`: 70 unit tests covering losses, targets, chunks, runner claims, run locks, CUDA graphs, released policies | ours |
 | Presentation | [`offline_to_online.ipynb`](offline_to_online.ipynb): interactive sliders, results, reveal.js slides | ours |
 | Deployment | [`deploy.py`](deploy.py): unseen episode seeds, MuJoCo videos, GPU and CPU latency | ours |
 | Slurm | [`slurms/offline_to_online.sh`](../../slurms/offline_to_online.sh), [`slurms/offline_to_online_deploy.sh`](../../slurms/offline_to_online_deploy.sh) | ours |
@@ -229,8 +232,8 @@ Several jobs can work on the same stage folder. Two rules keep each run folder w
 
 ### Unit Tests
 
-All 67 unit tests in `tests/` pass on GPU (0 skipped).
-On a CPU-only node, 66 tests pass and 1 CUDA-graph parity test skips.
+All 70 unit tests in `tests/` pass on GPU (0 skipped).
+On a CPU-only node, 69 tests pass and 1 CUDA-graph parity test skips.
 
 | Test file | Count | Checks |
 |---|---|---|

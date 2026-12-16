@@ -1,6 +1,6 @@
 # Environment of the offline-to-online lesson. It starts from the pyproject.toml of the course starter code
 # (berkeleydeeprlcourse/homework_spring2026, commit 59e40fc, folder final_project_offline_online/problem, MIT).
-# Additions: `tensorboard` for the training logs and the dependency group `notebook`.
+# Additions: `tensorboard` for the training logs, `safetensors` for the published weights and the dependency group `notebook`.
 [project]
 name = "offline-to-online-project"
 version = "0.1.0"
@@ -12,6 +12,7 @@ dependencies = [
     "ml-collections>=1.1.0",
     "modal>=1.3.0.post1",
     "ogbench>=1.2.0",
+    "safetensors>=0.5",
     "opencv-python>=4.12.0.88",
     "tensorboard==2.20.0",
     "torch>=2.9.1",

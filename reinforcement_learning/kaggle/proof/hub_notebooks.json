@@ -1,0 +1,137 @@
+{
+ "offline_rl_ogbench_hub": {
+  "cpu": "AMD EPYC 7402 24-Core Processor",
+  "seconds": 268,
+  "seconds_as_root": 271,
+  "cores": 4,
+  "cells_with_error": 0,
+  "same_result_as_root": true,
+  "source": "hub",
+  "emulated_t4": false,
+  "python": "Python 3.13.18",
+  "absent_before_the_run": [
+   "ogbench",
+   "dm-control",
+   "dm_control",
+   "labmaze",
+   "mujoco",
+   "gymnasium"
+  ],
+  "install_cell": "installed: ['mujoco==3.4.0', 'gymnasium==1.2.3', 'imageio', 'absl-py', 'dm-env', 'dm-tree', 'glfw', 'lxml', 'pyopengl', 'dm-control==1.0.34', 'ogbench==1.2.0']",
+  "versions": {
+   "torch": "2.15.0+cpu",
+   "numpy": "2.5.5",
+   "mujoco": "3.4.0",
+   "ogbench": "1.2.0",
+   "gymnasium": "1.2.3"
+  },
+  "parity": {
+   "torch": "2.15.0+cpu",
+   "torch_repository": "2.9.1",
+   "same": 720,
+   "episodes": 720
+  },
+  "each_rate_inside_the_stored_interval": true,
+  "episodes_per_policy": 20
+ },
+ "offline_to_online_ogbench_hub": {
+  "cpu": "AMD EPYC 7402 24-Core Processor",
+  "seconds": 243,
+  "seconds_as_root": 314,
+  "cores": 4,
+  "cells_with_error": 0,
+  "same_result_as_root": true,
+  "source": "hub",
+  "emulated_t4": false,
+  "python": "Python 3.13.18",
+  "absent_before_the_run": [
+   "ogbench",
+   "dm-control",
+   "dm_control",
+   "labmaze",
+   "mujoco",
+   "gymnasium"
+  ],
+  "install_cell": "installed: ['mujoco==3.4.0', 'gymnasium==1.2.3', 'imageio', 'absl-py', 'dm-env', 'dm-tree', 'glfw', 'lxml', 'pyopengl', 'dm-control==1.0.34', 'ogbench==1.2.0']",
+  "versions": {
+   "torch": "2.15.0+cpu",
+   "numpy": "2.5.5",
+   "mujoco": "3.4.0",
+   "ogbench": "1.2.0",
+   "gymnasium": "1.2.3"
+  },
+  "parity": {
+   "torch": "2.15.0+cpu",
+   "torch_repository": "2.9.1",
+   "same": 287,
+   "episodes": 384
+  },
+  "each_rate_inside_the_stored_interval": true,
+  "episodes_per_policy": 8
+ },
+ "grid_agent_ppo_grpo_hub": {
+  "cpu": "Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz",
+  "seconds": 313,
+  "seconds_as_root": 312,
+  "cores": 64,
+  "cells_with_error": 0,
+  "same_result_as_root": true,
+  "source": "hub",
+  "emulated_t4": true,
+  "python": "Python 3.13.18",
+  "absent_before_the_run": [
+   "ogbench",
+   "dm-control",
+   "dm_control",
+   "labmaze",
+   "mujoco",
+   "gymnasium"
+  ],
+  "install_cell": "installed: nothing, all packages were there",
+  "gpu_memory_peak_gib": 4.4,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "torch": "2.15.0+cu132",
+  "rows": [
+   {
+    "model": "ppo",
+    "tasks": "fixed",
+    "file_sha256_equal": true,
+    "here": 0.98,
+    "stored": 0.985,
+    "same_outcome": 199,
+    "episodes": 200,
+    "dtype": "float32"
+   },
+   {
+    "model": "ppo",
+    "tasks": "all",
+    "file_sha256_equal": true,
+    "here": 0.9730769230769231,
+    "stored": 0.9769230769230769,
+    "same_outcome": 518,
+    "episodes": 520,
+    "dtype": "float32"
+   },
+   {
+    "model": "grpo",
+    "tasks": "fixed",
+    "file_sha256_equal": true,
+    "here": 0.99,
+    "stored": 0.99,
+    "same_outcome": 200,
+    "episodes": 200,
+    "dtype": "float32"
+   },
+   {
+    "model": "grpo",
+    "tasks": "all",
+    "file_sha256_equal": true,
+    "here": 0.9980769230769231,
+    "stored": 0.9980769230769231,
+    "same_outcome": 520,
+    "episodes": 520,
+    "dtype": "float32"
+   }
+  ]
+ }
+}
