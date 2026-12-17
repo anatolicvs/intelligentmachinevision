@@ -610,7 +610,7 @@ A sweep over one flag can thus measure another part of the algorithm. An ablatio
 
 | Name | Default here | Effect | Origin |
 |---|---|---|---|
-| `DEFAULT_DATA_DIR` | `reinforcement_learning/logs/experiments` | Parent folder without `--data_dir`. `logs/` is in `.gitignore`. | Page, Config Flags |
+| `DEFAULT_DATA_DIR` | `reinforcement_learning/logs/experiments` | Parent folder without `--data_dir`. Git ignores it. | Page, Config Flags |
 | `FORCE_DATESTAMP` | `False` | `True` acts as `--dt` on every run. | Page, Quickstart |
 | `DEFAULT_SHORTHAND` | `True` | `False`: a key without a user shorthand appears with its full name. | run_utils docs, `add()` |
 | `WAIT_BEFORE_LAUNCH` | `5` | Seconds of countdown after the grid printout. Ctrl+C stops the launch. | run_utils source, `ExperimentGrid.run` |

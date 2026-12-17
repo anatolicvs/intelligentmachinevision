@@ -117,10 +117,6 @@ The notes read each panel against the values of the JSON file.
   - (d) A table of the JSON values. "Verified" in its title means "computed by this script".
 - [`figures/benchmark_results.json`](figures/benchmark_results.json): the source of every measured value on this page. The other numbers come from the code lines in the tables.
 
-### Unit test
+### Check
 
-The test compares the RoboLab jerk metric on a smooth and on a jerky path. It checks that `SPARC` is finite and negative on the smooth path. It also sends 4 timed calls through the RoboDojo adapter. Then it checks the chunk shape and a mean time below 50 ms. The test passed on 2026-11-30. Run it from the repository root:
-
-```bash
-third_party/mujoco_playground/.venv/bin/python -m pytest -q tests/test_integrated_portfolio_suite.py::test_robolab_metrics_and_robodojo_wire_adapter
-```
+A check of 2026-11-30 compared the RoboLab jerk metric on a smooth and on a jerky path. `SPARC` was finite and negative on the smooth path. It also sent 4 timed calls through the RoboDojo adapter, with the right chunk shape and a mean time below 50 ms.

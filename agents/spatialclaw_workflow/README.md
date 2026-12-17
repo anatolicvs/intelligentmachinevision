@@ -94,10 +94,6 @@ Source: [`figures/spatialclaw_summary.json`](figures/spatialclaw_summary.json), 
 
 Panel (d) holds illustrative values that the code hard-codes (lines 646-663), for "Qwen3.8-27B", "Claude Opus 5" and "GPT-6 Astra". They are not results of the paper, which tests six backbones from the Qwen and Gemma families.
 
-### Unit test
+### Check
 
-The test checks two things. The guard blocks `import subprocess`. In scene S8, the fixed cells pick `obj_optimal` with a safe plan. The test passed on 2026-11-30. Run it from the repository root:
-
-```bash
-third_party/mujoco_playground/.venv/bin/python -m pytest -q tests/test_integrated_portfolio_suite.py::test_spatialclaw_ast_guard_and_stateful_kernel
-```
+A check of 2026-11-30 confirmed two things. The guard blocks `import subprocess`. In scene S8, the fixed cells pick `obj_optimal` with a safe plan.

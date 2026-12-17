@@ -8,7 +8,6 @@ H2  The mapping modes static_tsdf, dynamic and human_with_static_tsdf on the SAM
 H3  ESDF sphere-gradient trajectory optimization on the reBot B601-DM twin.
 
 Run:  pixi run --frozen -e gpusim python perception/nvblox_lab.py   (writes figures/nvblox_summary.json and a PNG)
-Test: third_party/mujoco_playground/.venv/bin/python -m pytest -q tests/test_integrated_portfolio_suite.py -k nvblox
 
 References:
   - Docs: https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_nvblox/index.html

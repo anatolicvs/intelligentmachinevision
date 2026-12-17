@@ -66,11 +66,10 @@ The two reach values use different reference points. Compare them only roughly.
 
 ## Quickstart
 
-Run the simulation checks and the unit test from the repository root:
+Run the simulation checks from the repository root:
 
 ```bash
 third_party/mujoco_playground/.venv/bin/python hardware/rebot_b601_dm/generate_figures.py
-third_party/mujoco_playground/.venv/bin/python -m pytest -q tests/test_integrated_portfolio_suite.py::test_rebot_b601_dm_kinematics_and_safety_interlock
 ```
 
 The bring-up steps for the arm come from the vendor LeRobot guide (<https://wiki.seeedstudio.com/rebot_arm_b601_dm_lerobot/>, read on 2026-11-30):
@@ -134,7 +133,7 @@ Notes on the figure:
 
 ### Unit test
 
-The unit test `test_rebot_b601_dm_kinematics_and_safety_interlock` in `tests/test_integrated_portfolio_suite.py` covers this folder. It passed on 2026-11-30.
+A unit test checked the items below on 2026-11-30.
 
 | Item | Status |
 |---|---|
