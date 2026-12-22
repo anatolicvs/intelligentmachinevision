@@ -89,3 +89,10 @@ The header of [`slurms/hero_image.sh`](../../slurms/hero_image.sh) has the one-t
 Other views: `tools/hero_render_blender.py --camera X Y Z --look-at X Y Z --lens MM`. Another moment: `--frame N` (30 frames for each second).
 
 Test: `third_party/mujoco_playground/.venv/bin/python -m pytest -q tools/tests/test_hero_arm_apple.py` (8 tests, no display, no GPU).
+
+## The book cover
+
+[`interactive_math/assets/cover.jpg`](../../interactive_math/assets/cover.jpg) shows the same grasp in another room, with other lights and another camera.
+The poses of the arm and the apple come from the same simulation.
+The scripts are in [`interactive_math/assets/cover/`](../../interactive_math/assets/cover/).
+The letters are Barlow and Barlow Condensed by The Barlow Project Authors, with the SIL Open Font License 1.1.

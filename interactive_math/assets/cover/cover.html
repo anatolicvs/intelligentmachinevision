@@ -1,10 +1,22 @@
-<!doctype html><meta charset=utf-8><style>
-@font-face{font-family:A;src:url(archivo-black.woff2)}@font-face{font-family:S;src:url(space-grotesk.woff2);font-weight:300 700}
-*{box-sizing:border-box;margin:0}body{width:1200px;height:1700px;background:#17130e;color:#fffdf6;padding:110px 95px 90px;display:flex;flex-direction:column}
-h1{font:400 126px/1.0 A;letter-spacing:-.02em}h1 span{display:block}h1 .v{color:#ffc400}
-img{display:block;width:1010px;height:633px;object-fit:cover;border-radius:22px;margin:62px 0 50px}
-p{font:500 41px/1.32 S}.b{margin-top:auto;display:flex;justify-content:space-between;align-items:end;font:700 50px/1 S}
-.r{width:210px;height:20px;background:linear-gradient(90deg,#fffdf6 0 33.3%,#e2340b 33.3% 66.6%,#ffc400 66.6%)}</style>
-<h1><span>Intelligent</span><span class=v>Machine</span><span class=v>Vision</span><span>for Robots</span></h1><img src=arm.jpg>
+<!doctype html><meta charset="utf-8"><title>Book cover</title><style>
+@font-face{font-family:C;font-weight:700;src:url(barlow-condensed-latin-700-normal.woff2)}
+@font-face{font-family:B;font-weight:500;src:url(barlow-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:2400px;height:3610px;padding:215px 190px 190px;background:#141416;color:#f4f2ee;display:flex;flex-direction:column}
+h1{font:700 100px/1 C;text-transform:uppercase}
+h1 span{display:block;width:max-content;white-space:nowrap}
+.pic{position:relative;height:1290px;margin:64px 0 70px;border-radius:40px;overflow:hidden}
+.pic img{display:block;width:2020px;height:1290px}
+.pic::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 110% at 52% 48%,transparent 55%,rgba(12,8,16,.62));box-shadow:inset 0 0 90px rgba(10,8,14,.55)}
+p{font:500 98px/1.3 B;max-width:2020px;text-wrap:balance}
+.by{margin-top:auto;font:500 104px/1 B;text-align:right}
+</style>
+<h1><span>Intelligent</span><span>Machine Vision</span><span>for Robots</span></h1>
+<div class="pic"><img src="arm.png" alt=""></div>
 <p>From the first pixel to a robot that sees, decides and moves. Every formula runs in your browser.</p>
-<div class=b><span>Aytac Oezkan</span><i class=r></i></div>
+<div class="by">Aytac Oezkan</div>
+<script>
+// Each line of the title fills the width of the picture. Capital letters are 0.7 em high.
+document.fonts.load('700 100px C').then(() => { for (const s of document.querySelectorAll('h1 span')) {
+  const px = 100 * 2020 / s.getBoundingClientRect().width; s.style.font = `700 ${px}px/.8 C`; s.style.marginBottom = '22px'; } });
+</script>
