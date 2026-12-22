@@ -831,7 +831,7 @@
   "kaggle_title": "GDPO: one normalization for each reward",
   "slug": "gdpo-one-normalization-for-each-reward",
   "tests": 11,
-  "title": "GDPO: one normalization for each reward",
+  "title": "GDPO: one normalization for each reward, and the reward scale as a hidden weight",
   "values": 12,
   "widgets": [
    "scale_widget",
@@ -1022,7 +1022,7 @@
   "kaggle_title": "From a splat to a USD stage: one Gaussian as data",
   "slug": "from-a-splat-to-a-usd-stage-one-gaussian-as-data",
   "tests": 8,
-  "title": "From a splat to a USD stage: one Gaussian as data",
+  "title": "From a splat to a USD stage: one Gaussian as data, and the frame change",
   "values": 10,
   "widgets": [
    "lobe",
@@ -1128,10 +1128,10 @@
  "real2sim2real/31_3dgrt_ray_tracing": {
   "experiment_cells": 4,
   "helpers": 26,
-  "kaggle_title": "Ray tracing Gaussian particles (3DGRT)",
-  "slug": "ray-tracing-gaussian-particles-3dgrt",
+  "kaggle_title": "Ray tracing Gaussian particles (3DGRT): hits, hit",
+  "slug": "ray-tracing-gaussian-particles-3dgrt-hits-hit",
   "tests": 9,
-  "title": "Ray tracing Gaussian particles (3DGRT)",
+  "title": "Ray tracing Gaussian particles (3DGRT): hits, hit order, transmittance",
   "values": 6,
   "widgets": [
    "order_widget",
@@ -1168,10 +1168,10 @@
  "real2sim2real/34_artifixer_opacity_mixing": {
   "experiment_cells": 4,
   "helpers": 23,
-  "kaggle_title": "Flow matching from an opacity-mixed source",
-  "slug": "flow-matching-from-an-opacity-mixed-source",
+  "kaggle_title": "Flow matching from an opacity-mixed source: keep",
+  "slug": "flow-matching-from-an-opacity-mixed-source-keep",
   "tests": 8,
-  "title": "Flow matching from an opacity-mixed source",
+  "title": "Flow matching from an opacity-mixed source: keep the seen, fill the empty",
   "values": 10,
   "widgets": [
    "mixing",
@@ -1184,7 +1184,7 @@
   "kaggle_title": "Chunks, KV cache, sinks and drift",
   "slug": "chunks-kv-cache-sinks-and-drift",
   "tests": 7,
-  "title": "Chunks, KV cache, sinks and drift",
+  "title": "Chunks, KV cache, sinks and drift of the autoregressive video fixer",
   "values": 9,
   "widgets": [
    "drift",
@@ -1194,10 +1194,10 @@
  "real2sim2real/36_artifixer3d_distillation": {
   "experiment_cells": 4,
   "helpers": 17,
-  "kaggle_title": "ArtiFixer3D: distilling generated views back into",
-  "slug": "artifixer3d-distilling-generated-views-back-into",
+  "kaggle_title": "ArtiFixer3D distillation: generated views back",
+  "slug": "artifixer3d-distillation-generated-views-back",
   "tests": 7,
-  "title": "ArtiFixer3D: distilling generated views back into one splat",
+  "title": "ArtiFixer3D distillation: generated views back into one splat",
   "values": 4,
   "widgets": [
    "edge_w",

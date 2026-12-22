@@ -111,7 +111,7 @@ def recall_cards():
         ("How often does our rollout ask the policy server, and how many actions does it run?",
          "When its queue is empty: it keeps 5 of the 10 actions of each chunk, so it looks every 0.5 s."),
         ("Why does looking more often cut the drift?",
-         "The error grows between two looks and starts again at each look. The mean square error grows like R^2 b^2 + R s^2."),
+         "The error grows between two looks and starts again at each look. The mean square error grows like $R^{2}$ $b^{2}$ + R $s^{2}$."),
         ("When does the rollout stop early with a success?",
          "When two success checks in a row, 5 ticks apart, say yes. Otherwise it runs to its tick budget."),
         ("What does the success check of the pick and place task ask?",

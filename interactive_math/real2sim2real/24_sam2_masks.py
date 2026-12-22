@@ -166,7 +166,7 @@ def given_truths():
     """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
     return [
         ("T1", "Logit above 0, p above half",
-         "The logistic function 1 / (1 + e^(-l)) is above 1/2 exactly when the logit l is above 0."),
+         "The logistic function 1 / (1 + $e^{-l}$) is above 1/2 exactly when the logit l is above 0."),
         ("T2", "Three masks, three scores",
          "For one box prompt with multimask output, SAM 2.1 returns three candidate masks and one predicted IoU for each."),
         ("T3", "IoU: overlap over union",

@@ -220,9 +220,9 @@ def recall_cards():
         ("What is the 'opacity' of a novel view in this notebook?",
          "The share of its pixels whose surface point at least two training cameras see. ArtiFixer reads the rendered opacity map."),
         ("How does the stereo depth error grow with depth z and baseline B?",
-         "delta z = z^2 e / (f B): four times larger at twice the depth, half as large at twice the baseline."),
+         "delta z = $z^{2}$ e / (f B): four times larger at twice the depth, half as large at twice the baseline."),
         ("What is the GP posterior variance at a training input, and far from all inputs?",
-         "Near the noise variance at a training input; the prior variance k(x, x) far away, since k_x goes to 0."),
+         "Near the noise variance at a training input; the prior variance k(x, x) far away, since $k_{x}$ goes to 0."),
         ("Why do more cameras on the same arc not fix a view from the other side?",
          "They see the same parts of the room. The back of the table and the wall behind them stay unseen."),
         ("How does ArtiFixer's Algorithm 1 make sparse training captures?",
@@ -240,7 +240,7 @@ def given_truths():
         ("T2", "Stereo depth from disparity",
          "A rectified stereo pair with focal length f and baseline B sees a point at depth z with disparity d = f B / z."),
         ("T3", "Gaussian process variance",
-         "The posterior variance of a Gaussian process at x is k(x, x) - k_x^T (K + sigma_n^2 I)^-1 k_x "
+         "The posterior variance of a Gaussian process at x is k(x, x) - $k_{x}^{\\top}$ (K + $\\sigma_{n}^{2}$ I)${}^{-1}$ $k_{x}$ "
          "(Rasmussen and Williams 2006, eq. 2.26)."),
     ]
 
@@ -274,8 +274,8 @@ def quiz_cards():
          "Near x the curve is close to its tangent line, so a small step e moves y by g'(x) e. "
          "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
         ("footing", "x and y are jointly Gaussian. You learn x exactly. What happens to the variance of y?",
-         "It drops by Cov(x, y)^2 / Var(x)",
-         ["It stays the same", "It grows by Cov(x, y)^2 / Var(x)", "It drops to zero"],
+         "It drops by Cov(x, y)² / Var(x)",
+         ["It stays the same", "It grows by Cov(x, y)² / Var(x)", "It drops to zero"],
          "Conditioning subtracts a Schur complement term. It never adds doubt, and it removes all of it only "
          "if x and y are perfectly correlated. "
          "If this was new, read [The Schur complement](../math_for_robotics/05_schur_complement.py), section 2."),
@@ -288,15 +288,15 @@ def quiz_cards():
          "New cameras on the same arc see the same parts of the room. Only a wider arc reaches new parts."),
         (2, "The depth doubles from 2 m to 4 m. Baseline and disparity error stay. How does the depth error change?",
          "It grows 4 times", ["It doubles", "It stays the same", "It halves"],
-         "delta z = z^2 e / (f B) grows with the square of the depth. The answer 'it doubles' forgets that the "
+         "delta z = $z^{2}$ e / (f B) grows with the square of the depth. The answer 'it doubles' forgets that the "
          "disparity itself shrinks as 1/z."),
         (2, "Two cameras 10 cm apart, f = 500 px, a wall 4 m away, disparity error 0.5 px. How large is the depth error?",
          "About 16 cm", ["About 4 cm", "About 1.6 cm", "About 64 cm"],
-         "delta z = 4^2 * 0.5 / (500 * 0.1) = 0.16 m. The answer 4 cm uses z instead of z^2."),
+         "delta z = $4^{2}$ * 0.5 / (500 * 0.1) = 0.16 m. The answer 4 cm uses z instead of $z^{2}$."),
         (3, "Two training cameras stand 2 kernel lengths apart. How does the GP spread midway compare with the spread far away?",
          "About 0.6 against 1", ["About 1 against 1", "About 0 against 1", "About 1 against 0.6"],
          "Midway each camera has the kernel value exp(-1/2). Together they remove part of the prior variance 1. "
-         "Far away k_x is 0 and the full prior stays (T3)."),
+         "Far away $k_{x}$ is 0 and the full prior stays (T3)."),
     ]
 
 

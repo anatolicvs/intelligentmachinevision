@@ -177,17 +177,17 @@ def recall_cards():
         ("What does recursive least squares compute at each step?",
          "Exactly the batch least-squares answer for all data so far, but with a fixed cost per step: "
          "one gain K, one correction of the estimate, one update of P."),
-        ("Write the RLS update for a scalar measurement y = c^T x + e with forgetting factor lambda.",
-         "K = P c / (lambda + c^T P c); x <- x + K (y - c^T x); P <- (P - K c^T P) / lambda."),
+        ("Write the RLS update for a scalar measurement y = $c^{\\top}$ x + e with forgetting factor lambda.",
+         "K = P c / (lambda + $c^{\\top}$ P c); x <- x + K (y - $c^{\\top}$ x); P <- (P - K $c^{\\top}$ P) / lambda."),
         ("What is the innovation in RLS?",
-         "y_k - c_k^T x_(k-1): the part of the new reading that the old estimate did not predict."),
-        ("Which identity turns the information form Q_(k+1) = Q_k + c c^T into the update of P = Q^-1?",
-         "The matrix inversion lemma: (A + B C D)^-1 = A^-1 - A^-1 B (C^-1 + D A^-1 B)^-1 D A^-1."),
+         "$y_{k}$ - $c_{k}^{\\top}$ $x_{k-1}$: the part of the new reading that the old estimate did not predict."),
+        ("Which identity turns the information form $Q_{k+1}$ = $Q_{k}$ + c $c^{\\top}$ into the update of P = $Q^{-1}$?",
+         "The matrix inversion lemma: (A + B C D)${}^{-1}$ = $A^{-1}$ - $A^{-1}$ B ($C^{-1}$ + D $A^{-1}$ B)${}^{-1}$ D $A^{-1}$."),
         ("What does a forgetting factor lambda < 1 trade?",
          "Speed against noise. The memory is about 1/(1 - lambda) steps. After a change, old data keeps the weight "
-         "lambda^j after j steps. The noise std scales like sqrt((1 - lambda)/(1 + lambda))."),
+         "$\\lambda^{j}$ after j steps. The noise std scales like sqrt((1 - lambda)/(1 + lambda))."),
         ("Why can a constant velocity not separate mass from friction in F = m a + b v?",
-         "With a = 0 every regressor c = (0, v) points the same way. The sum of c c^T has rank 1, so the normal "
+         "With a = 0 every regressor c = (0, v) points the same way. The sum of c $c^{\\top}$ has rank 1, so the normal "
          "equations have no unique answer."),
     ]
 
@@ -227,12 +227,12 @@ def quiz_cards():
     Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
     """
     return [
-        ("footing", "Three readings of one constant x are 1, 2 and 3, each with c_i = 1. What is the least-squares estimate?",
+        ("footing", "Three readings of one constant x are 1, 2 and 3, each with $c_{i}$ = 1. What is the least-squares estimate?",
          "2", ["3", "6", "1"],
          r"Here $Q = 3$ and $r = 1 + 2 + 3 = 6$, so $x = 6/3 = 2$: the mean. "
          "The answer 3 keeps only the last reading, and 6 forgets to divide by Q. "
          "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
-        ("footing", "Every regressor c_i points along (1, 0). What is the rank of Q, the sum of the c_i c_iᵀ?",
+        ("footing", "Every regressor $c_{i}$ points along (1, 0). What is the rank of Q, the sum of the $c_{i}$ $c_{i}$ᵀ?",
          "1", ["2", "The number of readings"],
          r"Each $c_i c_i^\top$ maps every vector onto the line of $(1, 0)$, and so does their sum. "
          "More readings along the same line add no new direction. "
@@ -248,7 +248,7 @@ def quiz_cards():
          ["An approximation that drifts over time", "An average of the latest readings only"],
          "RLS rewrites the batch answer exactly (first derivation), so the only gap is rounding. "
          "A drift appears only from an asymmetric P with forgetting, and the code removes it (second derivation)."),
-        (1, "You double the sensor noise σ_e. What happens to the standard deviation of the mass estimate at 6 s?",
+        (1, "You double the sensor noise $\\sigma_{e}$. What happens to the standard deviation of the mass estimate at 6 s?",
          "It doubles", ["It stays the same", "It grows by √2", "It quadruples"],
          r"The estimate is linear in the readings, so its standard deviation is $\sigma_e \sqrt{P_{00}}$ (T4). "
          r"$P$ depends only on the regressors. The answer √2 treats the variance as if it doubled."),

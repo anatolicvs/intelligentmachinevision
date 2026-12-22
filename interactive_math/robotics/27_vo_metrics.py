@@ -173,9 +173,9 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("How does the lateral error of a constant heading bias grow with the distance L?",
-         "With L^2: after n steps of length s it is s eps n (n + 1) / 2 for a small bias eps per step."),
+         "With $L^{2}$: after n steps of length s it is s eps n (n + 1) / 2 for a small bias eps per step."),
         ("How does it grow for a random heading error per step?",
-         "Its standard deviation grows like L^1.5: the variance is s^2 sigma^2 n (n + 1)(2n + 1) / 6."),
+         "Its standard deviation grows like $L^{1}$.5: the variance is $s^{2}$ $\\sigma^{2}$ n (n + 1)(2n + 1) / 6."),
         ("What does the rigid alignment before the ATE forgive?",
          "Any error that turns or shifts the whole path, for example a wrong turn near the start."),
         ("Why does the RPE count a wrong turn only once?",
@@ -241,7 +241,7 @@ def quiz_cards():
          "accumulates; 17.5 m drops the factor 1/2."),
         (1, "You drive twice as far with the same heading bias. By what factor does the lateral error grow?",
          "About 4", ["About 2", "About 1.4", "About 8"],
-         "The error grows with n (n + 1) / 2, close to n^2: twice the steps gives about four times the error. "
+         "The error grows with n (n + 1) / 2, close to $n^{2}$: twice the steps gives about four times the error. "
          "That is why a drift in percent of the distance still grows with the distance."),
         (2, "A wrong turn of 2 degrees happens at frame 10 of 100. Which of the three numbers is the largest?",
          "ATE without a fit", ["ATE after a rigid fit", "RPE over 5 frames"],

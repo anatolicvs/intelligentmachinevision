@@ -142,16 +142,16 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("How many RANSAC samples give confidence p, with inlier ratio w and samples of s matches?",
-         "k = log(1 - p) / log(1 - w^s): each sample is clean with probability w^s."),
+         "k = log(1 - p) / log(1 - $w^{s}$): each sample is clean with probability $w^{s}$."),
         ("Why does a minimal solver with fewer points need fewer RANSAC samples?",
-         "The clean-sample probability w^s falls fast with s. At w = 0.5 a 3-point sample is clean 8 times as "
+         "The clean-sample probability $w^{s}$ falls fast with s. At w = 0.5 a 3-point sample is clean 8 times as "
          "often as a 6-point sample."),
         ("OpenCV caps solvePnPRansac at 100 iterations with 5-point samples. What does the cap mean at half outliers?",
-         "The real confidence is 1 - (1 - 0.5^5)^100, about 0.96, not the 0.999 that twin_vo asks for."),
+         "The real confidence is 1 - (1 - $0.5^{5}$)${}^{100}$, about 0.96, not the 0.999 that twin_vo asks for."),
         ("A true match has pixel noise sigma on each axis. What share does a threshold t reject?",
-         "exp(-t^2 / (2 sigma^2)): the squared error over sigma^2 is chi-square with 2 degrees of freedom."),
+         "exp(-$t^{2}$ / (2 $\\sigma^{2}$)): the squared error over $\\sigma^{2}$ is chi-square with 2 degrees of freedom."),
         ("Wrong matches spread over a disk of radius R. What share passes a threshold t?",
-         "(t / R)^2: the share of the disk area inside the circle of radius t."),
+         "(t / R)${}^{2}$: the share of the disk area inside the circle of radius t."),
         ("Why is a stereo VO step in metres while a single camera step has no scale?",
          "Scaling a scene and the motion by one factor leaves every pixel the same. Stereo depth z = f b / d fixes "
          "the factor with the baseline b."),
@@ -165,7 +165,7 @@ def given_truths():
         ("T1", "Independent events: multiply the chances",
          "The probability that several independent events all happen is the product of their probabilities."),
         ("T2", "Chi-square with 2 degrees",
-         "For a 2-D error with independent N(0, sigma^2) parts, the squared length over sigma^2 exceeds c "
+         "For a 2-D error with independent N(0, $\\sigma^{2}$) parts, the squared length over $\\sigma^{2}$ exceeds c "
          "with probability exp(-c/2)."),
         ("T3", "Pinhole divides by depth",
          "A pinhole camera maps the point (X, Y, Z) to the pixel (f X / Z + cx, f Y / Z + cy)."),
@@ -200,7 +200,7 @@ def quiz_cards():
          "The SVD of their cross-covariance matrix",
          ["The inverse of their cross-covariance matrix", "The difference of their two mean points",
           "Gauss-Newton steps that start at the identity"],
-         "Kabsch: the SVD of W = sum q p^T gives R = U V^T, with a sign guard against a mirror. "
+         "Kabsch: the SVD of W = sum q $p^{\\top}$ gives R = U $V^{\\top}$, with a sign guard against a mirror. "
          "The means give only the shift. If this was new, read [ICP and Procrustes](12_icp_procrustes.py), section 2."),
         ("footing", "A pinhole camera with f = 240 px sees a point 4 m deep and 1 m to the side. "
                     "How far from the image centre is its column?",
@@ -209,21 +209,21 @@ def quiz_cards():
          "If this was new, read [focal length from motion](22_focal_from_motion.py), section 1."),
         ("footing", "Each of 3 independent draws is good with probability 0.5. How likely are all 3 good?",
          "0.125", ["0.5", "0.25", "0.167"],
-         "Independent events multiply: 0.5^3 = 0.125. The answer 0.5 forgets the other two draws. "
+         "Independent events multiply: $0.5^{3}$ = 0.125. The answer 0.5 forgets the other two draws. "
          "If this was new, read [sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
         (1, "Half the matches are wrong. How many 3-point samples give 99.9 % confidence?",
          "52", ["8", "10", "100"],
-         "log(0.001) / log(1 - 0.5^3) = 51.7. The answer 8 is the mean wait for the first clean sample, 1 / 0.125; "
+         "log(0.001) / log(1 - $0.5^{3}$) = 51.7. The answer 8 is the mean wait for the first clean sample, 1 / 0.125; "
          "10 forgets the power s."),
         (1, "OpenCV draws 5-point samples and stops at 100. Half the matches are wrong. What confidence does it reach?",
          "about 96 %", ["99.9 %", "above 99.99 %"],
-         "1 - (1 - 0.5^5)^100 = 0.958. Asking for 0.999 does not lift the cap; above 99.99 % holds for 3-point samples."),
+         "1 - (1 - $0.5^{5}$)${}^{100}$ = 0.958. Asking for 0.999 does not lift the cap; above 99.99 % holds for 3-point samples."),
         (2, "The pixel noise is 0.5 px on each axis and the threshold is 1 px. What share of true matches does RANSAC reject?",
          "about 14 %", ["about 5 %", "0 %"],
          "exp(-1 / (2 x 0.25)) = exp(-2) = 0.135. The 5 % of a 2-sigma rule holds for one axis, not for a 2-D error."),
         (2, "You double the spread R of the wrong matches. What happens to the share that passes the threshold?",
          "It falls to a quarter", ["It falls to a half", "It stays the same", "It doubles"],
-         "The share is (t / R)^2: an area ratio. Double R and the disk area grows 4 times."),
+         "The share is (t / R)${}^{2}$: an area ratio. Double R and the disk area grows 4 times."),
         (3, "The calibration says the baseline is 2 % longer than it is. What does the VO report for a 10 m flight?",
          "10.2 m", ["10 m", "9.8 m", "10.4 m"],
          "Every stereo depth z = f b / d grows by 2 %, and the fitted steps grow with them. The answer 10 m "

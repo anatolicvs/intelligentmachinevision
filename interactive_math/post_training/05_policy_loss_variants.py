@@ -165,20 +165,20 @@ def recall_cards():
          "It is the push on the log-probability of the sampled token. The update follows the sum of c times grad log p over all tokens. "
          "A positive c makes the token more likely. With c = 0 the token no longer trains."),
         ("Why does the importance-sampling loss -r A give the push r A?",
-         "r = exp(log p - log p_old), so dr/dlog p = r. For A > 0 each step raises r, and the larger r raises the next push."),
+         "r = exp(log p - log $p_{\\mathrm{old}}$), so dr/dlog p = r. For A > 0 each step raises r, and the larger r raises the next push."),
         ("When does the PPO and GRPO clip stop a token?",
          "Only on the side of A. For A > 0 it stops above the high bound, for A < 0 below the low bound. The push is then 0."),
         ("What does CISPO do with a ratio above its upper bound?",
          "It keeps the push at high times A. The clipped ratio is a constant weight, so no token loses its gradient."),
         ("At which ratio does the DRO push vanish?",
          "c = A - beta log r is 0 at r = exp(A / beta). Beyond it, the push turns around and pulls the token back."),
-        ("How far can a token with p_old = 0.01 rise under the ratio rule and under the probability rule?",
+        ("How far can a token with $p_{\\mathrm{old}}$ = 0.01 rise under the ratio rule and under the probability rule?",
          "Ratio rule with the bound 1.2: to 0.012. Probability rule with delta = 0.15: to 0.16, so to a ratio of 16."),
         ("Which tokens does only the probability rule stop?",
          "Common tokens with a large move in probability. A fall from 0.99 to 0.80 has the ratio 0.81, inside the band, "
          "but it moves 0.19 of probability."),
         ("What is the weight of one token under FIXED_HORIZON, TOKEN_MEAN and SEQUENCE_MEAN?",
-         "1/(B T), 1/(n_1 + ... + n_B) and 1/(B n_i). T counts prompt and padding. "
+         "1/(B T), 1/($n_{1}$ + ... + $n_{B}$) and 1/(B $n_{i}$). T counts prompt and padding. "
          "Only SEQUENCE_MEAN gives each sequence the same total weight."),
         ("Why do you keep the aggregation fixed when you compare runs?",
          "It changes the size of the gradient, so it acts like another learning rate. FIXED_HORIZON also changes with the padding."),
@@ -192,7 +192,7 @@ def given_truths():
         ("T1", "Chain rule splits the gradient",
          "Chain rule: the gradient of a loss of log p is dL/dlog p times the gradient of log p."),
         ("T2", "Ratio: trainer over generator",
-         "The ratio of a token is r = p / p_old, and this equals exp(log p - log p_old)."),
+         "The ratio of a token is r = p / $p_{\\mathrm{old}}$, and this equals exp(log p - log $p_{\\mathrm{old}}$)."),
         ("T3", "Constant factors stay factors",
          "A constant has the derivative 0, and a constant factor stays a factor of the derivative."),
         ("T4", "Probabilities lie between 0 and 1",
@@ -223,7 +223,7 @@ def quiz_cards():
     return [
         ("footing", "A token had the probability 0.2 under the old policy and has 0.3 now. What is the ratio r?",
          "1.5", ["0.67", "0.1", "1.1"],
-         "r = p / p_old = 0.3 / 0.2 = 1.5. The answer 0.67 divides the wrong way round. "
+         "r = p / $p_{\\mathrm{old}}$ = 0.3 / 0.2 = 1.5. The answer 0.67 divides the wrong way round. "
          "The answer 0.1 is the move in probability, the measure of DPPO in section 2. "
          "If this was new, read [PPO: the clipped objective](../rl/08_ppo_clip.py), section 1."),
         ("footing", "PPO clips with epsilon = 0.2. A token has A > 0 and the ratio 1.5. What does the clipped objective do?",
@@ -248,10 +248,10 @@ def quiz_cards():
          "Only the ratio rule", ["Only the probability rule", "Both rules", "Neither rule"],
          "The ratio is 10, far above 1.2. The move is only 0.09, below delta = 0.15. "
          "A percent limit holds rare tokens tight, and a limit in points holds common tokens tight."),
-        (2, "With delta = 0.15, a token starts at p_old = 0.05. Up to which ratio may it rise under the probability rule?",
+        (2, "With delta = 0.15, a token starts at $p_{\\mathrm{old}}$ = 0.05. Up to which ratio may it rise under the probability rule?",
          "4", ["1.15", "1.2", "20"],
-         "The rule allows p up to p_old + delta = 0.20. Divide by p_old: 1 + 0.15/0.05 = 4. "
-         "The answer 1.15 reads delta as a percent. The answer 20 is 1/p_old, the limit p = 1 (T4)."),
+         "The rule allows p up to $p_{\\mathrm{old}}$ + delta = 0.20. Divide by $p_{\\mathrm{old}}$: 1 + 0.15/0.05 = 4. "
+         "The answer 1.15 reads delta as a percent. The answer 20 is 1/$p_{\\mathrm{old}}$, the limit p = 1 (T4)."),
         (3, "Two completions have 400 and 50 trained tokens. Under SEQUENCE_MEAN, what share of the update does the short one decide?",
          "50 %", ["11 %", "89 %"],
          "SEQUENCE_MEAN gives each sequence the total weight 1/B, here one half (T5). "

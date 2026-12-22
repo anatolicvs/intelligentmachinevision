@@ -145,13 +145,13 @@ def recall_cards():
         ("Why does a stereo pair give a path in metres, and one camera does not?",
          "The baseline b is a known length in metres. It enters every depth Z = f b / d, so points and motion are in metres."),
         ("How does the depth error grow with the distance?",
-         "sigma_Z = Z^2 sigma_d / (f b). Twice the distance gives four times the error."),
+         "$\\sigma_{Z}$ = $Z^{2}$ $\\sigma_{d}$ / (f b). Twice the distance gives four times the error."),
         ("What sets the farthest useful depth of a stereo rig?",
-         "The product f b and the matching noise: Z_max = eps f b / sigma_d for a relative error eps."),
+         "The product f b and the matching noise: $Z_{\\mathrm{max}}$ = eps f b / $\\sigma_{d}$ for a relative error eps."),
         ("What shape has the error of a stereo point in 3D?",
-         "A thin cigar along the viewing ray: the depth error grows like Z^2, the sideways error like Z."),
+         "A thin cigar along the viewing ray: the depth error grows like $Z^{2}$, the sideways error like Z."),
         ("Why does a far stereo point come out too far on average?",
-         "Z = f b / d curves upward in d, so noise on d raises the mean depth by about Z (sigma_d / d)^2."),
+         "Z = f b / d curves upward in d, so noise on d raises the mean depth by about Z ($\\sigma_{d}$ / d)${}^{2}$."),
     ]
 
 
@@ -166,7 +166,7 @@ def given_truths():
         ("T3", "Slope: change over change",
          "The derivative g'(x) is the limit of the change of g divided by the change of x."),
         ("T4", "Independent variances add, scaled",
-         "For independent x and y, the variance of a x + c y is a^2 var(x) + c^2 var(y)."),
+         "For independent x and y, the variance of a x + c y is $a^{2}$ var(x) + $c^{2}$ var(y)."),
     ]
 
 
@@ -197,7 +197,7 @@ def quiz_cards():
          "If this was new, read [Focal length from motion](22_focal_from_motion.py), section 1."),
         ("footing", "y = 1 / x. Near x = 2, x grows by 0.1. About how much does y change?",
          "It falls by 0.025", ["It falls by 0.05", "It grows by 0.025", "It falls by 0.1"],
-         "The slope of 1 / x is -1 / x^2 = -0.25 at x = 2, and -0.25 x 0.1 = -0.025. "
+         "The slope of 1 / x is -1 / $x^{2}$ = -0.25 at x = 2, and -0.25 x 0.1 = -0.025. "
          "The trap 0.05 uses -1 / x as the slope. "
          "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
         ("footing", "x and y are independent, with variances 4 and 1. What is the variance of 2 x + y?",
@@ -210,13 +210,13 @@ def quiz_cards():
          "Z = f b / d = 18 / 6 = 3 m. The answer 300 m takes the baseline in centimetres; 18 m forgets to divide by d."),
         (1, "The point moves twice as far away. What happens to its disparity?",
          "It halves", ["It doubles", "It falls to a quarter", "It stays the same"],
-         "d = f b / Z, so d falls like 1 / Z. A quarter would hold for 1 / Z^2, which is the error law of section 2."),
+         "d = f b / Z, so d falls like 1 / Z. A quarter would hold for 1 / $Z^{2}$, which is the error law of section 2."),
         (2, "With the same matching noise, a point moves from 2 m to 6 m. How much larger is its depth error?",
          "9 times", ["3 times", "6 times", "27 times"],
-         "sigma_Z grows like Z^2, and 3^2 = 9. The answer 3 times treats the error as a fixed share of the depth."),
+         "$\\sigma_{Z}$ grows like $Z^{2}$, and $3^{2}$ = 9. The answer 3 times treats the error as a fixed share of the depth."),
         (2, "You double the baseline of the rig. What happens to the depth error at a fixed depth?",
          "It halves", ["It falls to a quarter", "It doubles", "It stays the same"],
-         "sigma_Z = Z^2 sigma_d / (f b): b sits once in the denominator, so twice b gives half the error."),
+         "$\\sigma_{Z}$ = $Z^{2}$ $\\sigma_{d}$ / (f b): b sits once in the denominator, so twice b gives half the error."),
         (3, "The drone rig sees a point 3 m straight ahead, with 0.5 px noise on each column. "
          "About how many times longer is the cloud of 3D guesses along the ray than across it?",
          "About 80 times", ["About 1 time", "About 3 times", "About 6400 times"],

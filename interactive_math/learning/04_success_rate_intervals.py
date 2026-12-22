@@ -401,8 +401,8 @@ def recall_cards():
          "For large n and 0 < p̂ < 1 the Wilson width does the same. "
          "At p̂ = 0 or 1 the width is z²/(n + z²). It falls like 1/n, so twice the trials nearly halve it."),
         ("How do n latency samples give a 95 % interval for the p99 latency?",
-         "The count of samples below the true p99 is Bin(n, 0.99). Its central range k_lo to k_hi gives two ranks: "
-         "the p99 lies between the k_lo-th and the (k_hi + 1)-th fastest sample. "
+         "The count of samples below the true p99 is Bin(n, 0.99). Its central range $k_{\\mathrm{lo}}$ to $k_{\\mathrm{hi}}$ gives two ranks: "
+         "the p99 lies between the $k_{\\mathrm{lo}}$-th and the ($k_{\\mathrm{hi}}$ + 1)-th fastest sample. "
          f"Below {samples_for_upper_end(0.99)} samples, no sample bounds the p99 from above."),
         ("Each layout of a benchmark carries m objects, and two objects on one layout correlate by ρ. What happens to the error bar?",
          "The variance of the rate grows by the design effect 1 + (m − 1)ρ. So n object trials count as only "

@@ -124,7 +124,7 @@ def recall_cards():
         ("Why is a GEMV (batch 1) of a policy network memory bound on any GPU?",
          "Each weight is read once and used once: about 1 FLOP per byte in FP16, far below every GPU ridge point."),
         ("For FP16 and a wide layer, what is the arithmetic intensity of a GEMM with batch m?",
-         "About m FLOP per byte: I = 2 m k^2 / (2 (2 m k + k^2)) tends to m when k is much larger than m."),
+         "About m FLOP per byte: I = 2 m $k^{2}$ / (2 (2 m k + $k^{2}$)) tends to m when k is much larger than m."),
     ]
 
 

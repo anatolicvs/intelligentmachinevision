@@ -201,25 +201,25 @@ def teach_back_case():
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("What are Delta_w, Delta_l and the margin m in DPO?",
-         "Delta_w = log pi(y_w) - log pi_ref(y_w), the shift of the chosen response. Delta_l is the same for the "
-         "rejected response. m = Delta_w - Delta_l."),
+        ("What are $\\Delta_{w}$, $\\Delta_{l}$ and the margin m in DPO?",
+         "$\\Delta_{w}$ = log pi($y_{w}$) - log $\\pi_{\\mathrm{ref}}$($y_{w}$), the shift of the chosen response. $\\Delta_{l}$ is the same for the "
+         "rejected response. m = $\\Delta_{w}$ - $\\Delta_{l}$."),
         ("How does DPO turn the policy into a reward model?",
-         "It sets the reward to beta log(pi / pi_ref). The Bradley-Terry model then gives P(chosen wins) = sigma(beta m), "
+         "It sets the reward to beta log(pi / $\\pi_{\\mathrm{ref}}$). The Bradley-Terry model then gives P(chosen wins) = sigma(beta m), "
          "and the loss is the negative log of that probability."),
         ("What is dL/dDelta_w of the DPO loss without label smoothing, and what is its largest size?",
          "-beta sigma(-beta m). Its size is below beta. At m = 0 it is beta / 2, and it fades when the margin grows."),
         ("The margin grows and the loss falls. Is the chosen response now more probable than before training?",
          "Not always. Both responses can lose probability, if the rejected one loses more. Read the mean chosen shift too."),
-        ("Which policy maximizes E[R] - beta KL(pi || pi_ref), and what does a larger beta do?",
-         "pi* = pi_ref exp(R / beta) / Z. A larger beta keeps pi* closer to the reference."),
+        ("Which policy maximizes E[R] - beta KL(pi || $\\pi_{\\mathrm{ref}}$), and what does a larger beta do?",
+         "pi* = $\\pi_{\\mathrm{ref}}$ exp(R / beta) / Z. A larger beta keeps pi* closer to the reference."),
         ("With label smoothing eps, where does the DPO loss have its minimum?",
          "At beta m = log((1 - eps) / eps). There sigma(beta m) = 1 - eps. Without smoothing the loss has no finite minimum."),
         ("Why does a custom loss need two forward passes?",
-         "Pass 1 returns the log-probabilities l_t. Your code returns g_t = dL/dl_t. Pass 2 runs the model again and "
-         "backpropagates the sum of g_t l_t with g_t constant."),
+         "Pass 1 returns the log-probabilities $l_{t}$. Your code returns $g_{t}$ = dL/dl_t. Pass 2 runs the model again and "
+         "backpropagates the sum of $g_{t}$ $l_{t}$ with $g_{t}$ constant."),
         ("When does the two-pass gradient equal the gradient of the loss?",
-         "When the weights are the same in both passes. Then the sum of g_t dl_t/dtheta is the chain rule."),
+         "When the weights are the same in both passes. Then the sum of $g_{t}$ dl_t/dtheta is the chain rule."),
         ("Why is the preference accuracy 0 before the first update?",
          "The policy equals the reference, so every margin is 0. A tie counts as wrong."),
     ]
@@ -233,11 +233,11 @@ def given_truths():
          "The log-probability of a response is the sum of the log-probabilities of its tokens, "
          "each given the tokens before it."),
         ("T2", "Bradley-Terry: sigmoid of reward gap",
-         "The Bradley-Terry model sets the probability that a person prefers y_w to y_l to sigma(r(y_w) - r(y_l))."),
+         "The Bradley-Terry model sets the probability that a person prefers $y_{w}$ to $y_{l}$ to sigma(r($y_{w}$) - r($y_{l}$))."),
         ("T3", "Log never above its tangent",
          "For every positive number u, log u is at most u - 1. The two are equal only at u = 1."),
         ("T4", "Chain rule of derivatives",
-         "The derivative of L(l_1(theta), ..., l_T(theta)) by theta is the sum over t of dL/dl_t times dl_t/dtheta."),
+         "The derivative of L($l_{1}$(theta), ..., $l_{T}$(theta)) by theta is the sum over t of dL/dl_t times dl_t/dtheta."),
     ]
 
 
@@ -261,7 +261,7 @@ def quiz_cards():
     Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
     """
     return [
-        ("footing", "pi = (1, 0) and pi_ref = (0.5, 0.5). What is KL(pi || pi_ref)?",
+        ("footing", "pi = (1, 0) and $\\pi_{\\mathrm{ref}}$ = (0.5, 0.5). What is KL(pi || $\\pi_{\\mathrm{ref}}$)?",
          "0.69 nats", ["0.00 nats", "0.50 nats", "infinite"],
          r"$\mathrm{KL}(\pi \,\|\, \pi_{ref}) = 1 \cdot \log(1 / 0.5) = \log 2 = 0.69$ nats. The term with $\pi = 0$ adds 0. "
          r"The answer infinite mixes up the direction: $\mathrm{KL}(\pi_{ref} \,\|\, \pi)$ is the infinite one. "
@@ -277,29 +277,29 @@ def quiz_cards():
          "The chain rule multiplies the two slopes: -0.5 x 2 = -1. The answer 1.5 adds them. "
          "The answer -0.25 divides them. "
          "If this was new, read [Supervised fine-tuning](01_sft_masked_cross_entropy.py), section 2."),
-        (1, "The margin is m = 0 and beta = 0.1, without smoothing. How large is the pull on log pi(y_w)?",
+        (1, "The margin is m = 0 and beta = 0.1, without smoothing. How large is the pull on log pi($y_{w}$)?",
          "0.05", ["0.10", "0.00", "0.50"],
          r"The pull is $\beta\,\sigma(-\beta m) = 0.1 \cdot 0.5 = 0.05$. The answer 0.00 expects no pull at a tie. "
          r"But the loss falls fastest there. The answer 0.10 forgets the factor $\sigma(0) = 0.5$. The answer 0.50 forgets $\beta$."),
-        (1, "A pair has Delta_w = -10 and Delta_l = -18. How does the preference accuracy count it?",
+        (1, "A pair has $\\Delta_{w}$ = -10 and $\\Delta_{l}$ = -18. How does the preference accuracy count it?",
          "As correct", ["As wrong", "As a tie"],
          "The accuracy reads only the margin: m = -10 - (-18) = 8 > 0. "
          "Yet the chosen response lost probability. Its shift is -10. The loss equals the loss of the shifts 0 and -8."),
         (2, "All three rewards grow by 1. What happens to the best policy pi*?",
          "It stays where it is", ["It moves to the best response", "It moves to the reference"],
-         "A common term in the rewards becomes a common factor e^(1/beta). Z divides it out again. "
+         "A common term in the rewards becomes a common factor $e^{1/\\beta}$. Z divides it out again. "
          "Only reward differences move pi*, as only margins move the DPO loss."),
         (2, "beta grows from 1 to 5, and the rewards stay. Where does pi* move?",
          "Closer to the reference", ["Closer to the best response", "It stays where it is"],
          "beta is the price of one nat of KL divergence. A higher price buys less distance from the reference. "
          "The answer \"closer to the best response\" holds when beta falls."),
-        (3, "The chosen response has three tokens. Which g_t does DPO return for them?",
-         "The same g_t for all three", ["Its own g_t for each token", "A g_t for the last token only"],
+        (3, "The chosen response has three tokens. Which $g_{t}$ does DPO return for them?",
+         "The same gₜ for all three", ["Its own gₜ for each token", "A gₜ for the last token only"],
          r"$\Delta_w$ is a plain sum over the tokens (T1), so $\partial L / \partial l_t$ is the same for each of them. "
          "The sum holds every token, not only the last one."),
         (3, "The weights change between the two passes. What does the two-pass result give?",
          "A mix of two models", ["The gradient of the old model", "The gradient of the new model"],
-         "The numbers g_t come from the first pass, and the slopes from the second. "
+         "The numbers $g_{t}$ come from the first pass, and the slopes from the second. "
          "The chain rule (T4) needs both at the same weights, so the sum matches neither model."),
     ]
 

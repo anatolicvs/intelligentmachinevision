@@ -188,7 +188,7 @@ def fewest_pieces(radius, height, wall, eps, most=200):
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("What does the sign of a_x b_y - a_y b_x tell you?",
+        ("What does the sign of $a_{x}$ $b_{y}$ - $a_{y}$ $b_{x}$ tell you?",
          "Positive: b turns left (counter-clockwise) from a. Zero: a and b are parallel. Negative: a right turn."),
         ("How does the monotone chain build the lower hull?",
          "Sort by x, then y. Push each point; before the push, pop the top while the last turn is not a left turn."),
@@ -197,7 +197,7 @@ def recall_cards():
         ("How do you get the volume of a convex polyhedron from its faces?",
          "Pick one inside point. Add the tetrahedra from it to each face triangle: |det| / 6 each."),
         ("How does CoACD define the concavity of a shape?",
-         "max(H_b, H_i): Hausdorff distances between shape and hull, on the boundary and inside. It computes max(H_b, 0.3 R_v)."),
+         "max($H_{b}$, $H_{i}$): Hausdorff distances between shape and hull, on the boundary and inside. It computes max($H_{b}$, 0.3 $R_{v}$)."),
         ("What length does the CoACD threshold 0.05 mean for a mug 10 cm tall?",
          "CoACD scales the longest side to 2, so 0.05 is 2.5 % of the longest side: 2.5 mm."),
         ("What does CoACD 1.0.14 do when the cuts give more parts than max_convex_hull?",
@@ -210,7 +210,7 @@ def given_truths():
     """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
     return [
         ("T1", "Cross product sign: left turn",
-         "For 2D vectors a and b, a_x b_y - a_y b_x is positive exactly when b turns counter-clockwise from a."),
+         "For 2D vectors a and b, $a_{x}$ $b_{y}$ - $a_{y}$ $b_{x}$ is positive exactly when b turns counter-clockwise from a."),
         ("T2", "Hull: smallest convex superset",
          "The convex hull of a finite point set is the smallest convex set that holds all points; its corners are points of the set."),
         ("T3", "Tetrahedron: determinant over six",

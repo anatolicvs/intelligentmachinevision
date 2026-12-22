@@ -221,7 +221,7 @@ def recall_cards():
         ("How many steps does one PPO round of the G1 training give, with n worlds?",
          "n times 20: every world takes 20 steps of 20 ms. With 16,384 worlds that is 327,680 steps."),
         ("Why does doubling the worlds not halve the training time?",
-         "The GPU fills up. The rate R n / (n + n_half) climbs towards a top speed R and levels off."),
+         "The GPU fills up. The rate R n / (n + $n_{\\mathrm{half}}$) climbs towards a top speed R and levels off."),
         ("What does the ONNX file of the walker compute?",
          "It scales the 89 inputs, runs dense layers of 512, 256 and 128 outputs with swish, "
          "then a dense layer of 15 outputs and tanh."),
@@ -231,9 +231,9 @@ def recall_cards():
          "The first 15 are the means of the actions. The other 15 set the spread of the random tries of training."),
         ("Why is the ONNX check never exactly zero?",
          "float32 keeps 24 significant bits. Two programs add in a different order and round differently. "
-         "Our run: 1.85e-6, exactly 31 times 2^-24."),
+         "Our run: 1.85e-6, exactly 31 times $2^{-24}$."),
         ("Why does export.py ask the GPU for full float32 matrix products?",
-         "The GPU default TF32 keeps 10 bits: neighbours near 1 lie 2^-10 apart, above the gate of 1e-4."),
+         "The GPU default TF32 keeps 10 bits: neighbours near 1 lie $2^{-10}$ apart, above the gate of 1e-4."),
     ]
 
 

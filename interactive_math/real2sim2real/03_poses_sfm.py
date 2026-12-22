@@ -148,7 +148,7 @@ def recall_cards():
         ("What does bundle adjustment minimize?",
          "The sum of squared reprojection residuals over all observations, by moving poses and points together."),
         ("How does the depth error of two parallel cameras grow with depth Z and baseline b?",
-         "sigma_Z = Z^2 sigma_d / (f b): with the square of the depth, and inversely with the baseline."),
+         "$\\sigma_{Z}$ = $Z^{2}$ $\\sigma_{d}$ / (f b): with the square of the depth, and inversely with the baseline."),
         ("Why does structure from motion return no metres?",
          "Scale points and camera centres by s: every camera point scales by s, and X/Z keeps every pixel."),
         ("How many numbers of the world can SfM never fix from photos alone?",
@@ -213,11 +213,11 @@ def quiz_cards():
          "The answer 0.36 degrees reads pixels as degrees."),
         (2, "You double the depth Z and keep the baseline. What happens to the depth error?",
          "It grows 4 times", ["It doubles", "It stays the same", "It halves"],
-         "sigma_Z = Z^2 sigma_d / (f b) holds the square of the depth. Twice the depth gives 4 times the error. "
+         "$\\sigma_{Z}$ = $Z^{2}$ $\\sigma_{d}$ / (f b) holds the square of the depth. Twice the depth gives 4 times the error. "
          "Doubling is the first-power guess."),
         (2, "Which change halves the depth error of a point 3 m away?",
          "Double the baseline", ["Halve the baseline", "Double the depth", "Halve the focal length"],
-         "The baseline b sits in the denominator of Z^2 sigma_d / (f b). A shorter baseline makes the rays almost parallel."),
+         "The baseline b sits in the denominator of $Z^{2}$ $\\sigma_{d}$ / (f b). A shorter baseline makes the rays almost parallel."),
         (3, "You scale every point and every camera centre of an SfM result by 10. How do the pixels change?",
          "They stay the same", ["They move 10 times farther out", "They move 10 times closer in",
                                 "They shift by 10 pixels"],

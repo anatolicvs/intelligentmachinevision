@@ -128,9 +128,9 @@ def recall_cards():
         ("Why is the cost per chunk constant in a rolling KV cache?",
          "Eviction keeps at most window - 1 finished chunks, so each chunk reads the same number of keys."),
         ("How does the error variance grow without any condition (c = 0, rho = 1)?",
-         "Linearly: V_k = k s^2, since independent errors add their variances. The spread grows as sqrt(k) s."),
+         "Linearly: $V_{k}$ = k $s^{2}$, since independent errors add their variances. The spread grows as sqrt(k) s."),
         ("Where does the error variance settle with a condition of strength c > 0?",
-         "At s^2 / (1 - a^2) with a = rho (1 - c): a geometric series in a^2."),
+         "At $s^{2}$ / (1 - $a^{2}$) with a = rho (1 - c): a geometric series in $a^{2}$."),
     ]
 
 
@@ -141,9 +141,9 @@ def given_truths():
         ("T1", "VAE packs four frames",
          "The Wan 2.1 video VAE maps the first frame to one latent frame and each next group of 4 frames to one latent frame."),
         ("T2", "Independent variances add",
-         "For independent X and Y and a fixed number a, Var(a X + Y) = a^2 Var(X) + Var(Y)."),
+         "For independent X and Y and a fixed number a, Var(a X + Y) = $a^{2}$ Var(X) + Var(Y)."),
         ("T3", "Geometric sum closed form",
-         "For r different from 1, 1 + r + r^2 + ... + r^(n-1) = (1 - r^n) / (1 - r)."),
+         "For r different from 1, 1 + r + $r^{2}$ + ... + $r^{n-1}$ = (1 - $r^{n}$) / (1 - r)."),
     ]
 
 
@@ -169,7 +169,7 @@ def quiz_cards():
     return [
         ("footing", "X and Y are independent, Var(X) = 4, Var(Y) = 1. What is Var(0.5 X + Y)?",
          "2", ["3", "1.5", "5"],
-         "0.5^2 * 4 + 1 = 2. A factor enters the variance squared; the answer 3 uses 0.5 * 4 + 1. "
+         "$0.5^{2}$ * 4 + 1 = 2. A factor enters the variance squared; the answer 3 uses 0.5 * 4 + 1. "
          "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
         ("footing", "What is 1 + 0.5 + 0.25 + 0.125 + ..., summed forever?",
          "2", ["1.875", "No finite value", "1.5"],
@@ -188,10 +188,10 @@ def quiz_cards():
          "the current chunk; 28 adds the sink on top."),
         (2, "No condition (c = 0, rho = 1) and an error of s = 0.1 per chunk. What is the error spread after 100 chunks?",
          "1.0", ["10", "0.1", "0.01"],
-         "The variance grows to 100 * 0.1^2 = 1 (T2), so the spread is sqrt(1) = 1.0. Spreads do not add; variances do."),
-        (2, "rho = 1 and c = 0.2. Where does the error variance settle, in units of s^2?",
+         "The variance grows to 100 * $0.1^{2}$ = 1 (T2), so the spread is sqrt(1) = 1.0. Spreads do not add; variances do."),
+        (2, "rho = 1 and c = 0.2. Where does the error variance settle, in units of $s^{2}$?",
          "About 2.8", ["It never settles", "About 1.25", "About 5"],
-         "a = 0.8, so the variance settles at 1 / (1 - 0.64) = 2.78 (T3 with r = a^2). The answer 5 uses 1 / (1 - a)."),
+         "a = 0.8, so the variance settles at 1 / (1 - 0.64) = 2.78 (T3 with r = $a^{2}$). The answer 5 uses 1 / (1 - a)."),
     ]
 
 

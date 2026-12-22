@@ -116,13 +116,13 @@ def recall_cards():
     return [
         ("State the contraction mapping theorem.",
          "If T maps a complete set S into itself and |T(x) - T(y)| <= c |x - y| with c < 1, then T has exactly one "
-         "fixed point in S, and x_(n+1) = T(x_n) converges to it from every start in S."),
+         "fixed point in S, and $x_{n+1}$ = T($x_{n}$) converges to it from every start in S."),
         ("Give the a priori error bound of a contraction.",
-         "|x_n - x*| <= c^n / (1 - c) |x_1 - x_0|. It tells in advance how many steps reach a tolerance."),
+         "|$x_{n}$ - x*| <= $c^{n}$ / (1 - c) |$x_{1}$ - $x_{0}$|. It tells in advance how many steps reach a tolerance."),
         ("Give the a posteriori error bound of a contraction.",
-         "|x_n - x*| <= c / (1 - c) |x_n - x_(n-1)|. It uses the last step, so it is a stop rule."),
-        ("When does fixed-point iteration solve an implicit Euler step x = x_k + h f(x)?",
-         "When h L < 1 with L a Lipschitz constant of f: then T(x) = x_k + h f(x) is a contraction. "
+         "|$x_{n}$ - x*| <= c / (1 - c) |$x_{n}$ - $x_{n-1}$|. It uses the last step, so it is a stop rule."),
+        ("When does fixed-point iteration solve an implicit Euler step x = $x_{k}$ + h f(x)?",
+         "When h L < 1 with L a Lipschitz constant of f: then T(x) = $x_{k}$ + h f(x) is a contraction. "
          "A stiff joint has a large L, so the step must be small; Newton has no such limit."),
         ("What is a Cauchy sequence, and why is completeness needed?",
          "Terms get arbitrarily close to each other. In a complete space every Cauchy sequence has a limit in the space; "
@@ -192,7 +192,7 @@ def quiz_cards():
          "Below 0.0252 s", ["Below 0.0510 s", "Below 0.0500 s"],
          r"$c = h\,\max(1, g/l + b) < 1$ gives $h < 1/39.62 = 0.0252$ s. "
          "The answer 0.0510 s forgets the damping. Stiff damping shrinks the safe step."),
-        (2, "You double n. What happens to the 1-norm gap between f_n and f_2n, for large n?",
+        (2, "You double n. What happens to the 1-norm gap between $f_{n}$ and $f_{2n}$, for large n?",
          "It halves", ["It stays the same", "It doubles"],
          r"The gap is about $\frac{2\ln 2}{n}(1 - \tfrac1k)$ (third derivation), so it halves when $n$ doubles. "
          "The answer 'It stays the same' describes the max-norm gap."),

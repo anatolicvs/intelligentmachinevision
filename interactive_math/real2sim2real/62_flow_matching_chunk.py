@@ -167,8 +167,8 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("In openpi, which time is pure noise and which is the action chunk?",
-         "t = 1 is pure noise, t = 0 is the chunk. The blend is x_t = t noise + (1 - t) chunk."),
-        ("What arrow does the network learn to output for the blend x_t?",
+         "t = 1 is pure noise, t = 0 is the chunk. The blend is $x_{t}$ = t noise + (1 - t) chunk."),
+        ("What arrow does the network learn to output for the blend $x_{t}$?",
          "u = noise - chunk. It is the same at every t of one straight path."),
         ("Two chunks are possible for one picture. What does the best arrow do?",
          "It averages the arrows of all pairs that pass through x at time t: (x - E[a | x]) / t."),
@@ -228,10 +228,10 @@ def quiz_cards():
          "1", ["3", "-2", "0"],
          "x + dt v = 2 + 0.25 x (-4) = 1 (T3). The answer 3 adds the step instead of the product. "
          "If this was new, read [diffusion and flow](../learning/03_diffusion_flow.py), section 3."),
-        (1, "At t = 0.25, where does the blend x_t lie?",
+        (1, "At t = 0.25, where does the blend $x_{t}$ lie?",
          "A quarter of the way from the chunk to the noise",
          ["Three quarters of the way from the chunk to the noise", "Halfway between the chunk and the noise"],
-         "x_t = 0.25 noise + 0.75 chunk: a quarter of the way from the chunk (T1). "
+         "$x_{t}$ = 0.25 noise + 0.75 chunk: a quarter of the way from the chunk (T1). "
          "The answer three quarters uses the time convention of the pi0 paper, where t = 1 is the chunk."),
         (1, "Along one straight path, how does the arrow u change from t = 1 to t = 0?",
          "It stays the same", ["It grows as t falls", "It shrinks to zero at t = 0"],

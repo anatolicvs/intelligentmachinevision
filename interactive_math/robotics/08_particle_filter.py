@@ -225,21 +225,21 @@ def recall_cards():
     """
     return [
         ("After a measurement z, which weight does particle i get, and why?",
-         "w^[i] is proportional to p(z | x^[i]). The weight is target over proposal, and the prior cancels."),
+         "$w^{[i]}$ is proportional to p(z | $x^{[i]}$). The weight is target over proposal, and the prior cancels."),
         ("Write the effective sample size and its range.",
-         "n_eff = 1 / sum_i (w^[i])² for normalized weights. It lies between 1 (one particle holds all) and n (equal weights)."),
+         "$n_{\\mathrm{eff}}$ = 1 / $\\sum_{i}$ ($w^{[i]}$)² for normalized weights. It lies between 1 (one particle holds all) and n (equal weights)."),
         ("When does a filter with selective resampling resample?",
-         "When n_eff drops below a threshold, typically n/2 (deck 15-slam-gridrbpf p35). "
+         "When $n_{\\mathrm{eff}}$ drops below a threshold, typically n/2 (deck 15-slam-gridrbpf p35). "
          "Resampling can lose important particles: the particle depletion problem (p33). So the filter resamples only when it must."),
         ("How does systematic resampling place its n pointers?",
-         "One random number s in (0, 1]. u_1 = s/n and u_j = u_1 + (j - 1)/n. Each pointer copies the particle whose slice it hits."),
+         "One random number s in (0, 1]. $u_{1}$ = s/n and $u_{j}$ = $u_{1}$ + (j - 1)/n. Each pointer copies the particle whose slice it hits."),
         ("How many copies does particle i get from systematic and from multinomial resampling?",
-         "Systematic: floor(n w^[i]) or ceil(n w^[i]), with variance f(1 - f) <= 1/4 and f = n w^[i] - floor(n w^[i]). "
-         "Multinomial: Binomial(n, w^[i]), with variance n w^[i] (1 - w^[i])."),
-        ("You halve the noise sigma of a sharp sensor. What happens to n_eff, and why?",
+         "Systematic: floor(n $w^{[i]}$) or ceil(n $w^{[i]}$), with variance f(1 - f) <= 1/4 and f = n $w^{[i]}$ - floor(n $w^{[i]}$). "
+         "Multinomial: Binomial(n, $w^{[i]}$), with variance n $w^{[i]}$ (1 - $w^{[i]}$)."),
+        ("You halve the noise sigma of a sharp sensor. What happens to $n_{\\mathrm{eff}}$, and why?",
          "It falls: fewer particles fit the narrower likelihood. "
-         "For many particles and small sigma, n_eff/n is about 2 sqrt(pi) sigma p(z), with p the prior density. "
-         "So n_eff about halves if z sits near a peak of the prior and n_eff >> 1. "
+         "For many particles and small sigma, $n_{\\mathrm{eff}}$/n is about 2 sqrt(pi) sigma p(z), with p the prior density. "
+         "So $n_{\\mathrm{eff}}$ about halves if z sits near a peak of the prior and $n_{\\mathrm{eff}}$ >> 1. "
          "Between two peaks it can fall by more, but it never drops below 1."),
     ]
 
@@ -298,18 +298,18 @@ def quiz_cards():
          r"The weight is target over proposal (T2): $p(x \mid z)/p(x)$. "
          r"Bayes rule (T1) turns this into $\eta\, p(z \mid x)$. "
          "The posterior as weight forgets that the particles already follow the prior: the prior would count twice."),
-        (1, "The sensor is sharp and z sits at a door. You halve sigma. What happens to n_eff for many particles?",
+        (1, "The sensor is sharp and z sits at a door. You halve sigma. What happens to $n_{\\mathrm{eff}}$ for many particles?",
          "It about halves", ["It falls to a quarter", "It stays the same", "It about doubles"],
          r"The sharp-sensor law gives $n_{\text{eff}}/n \approx 2\sqrt{\pi}\,\sigma\, p(z)$ (third derivation): "
          r"linear in $\sigma$. The answer a quarter follows the variance $\sigma^2$, not $\sigma$."),
-        (2, "Four particles have the weights 0.5, 0.5, 0 and 0. What is n_eff?",
+        (2, "Four particles have the weights 0.5, 0.5, 0 and 0. What is $n_{\\mathrm{eff}}$?",
          "2", ["4", "1", "0.5"],
          r"$\sum_i (w^{[i]})^2 = 0.25 + 0.25 = 0.5$, so $n_{\text{eff}} = 1/0.5 = 2$. "
          "Two particles share all the weight. The answer 4 counts the particles, not their weight."),
-        (2, "You multiply all four likelihoods by 3. What happens to n_eff?",
+        (2, "You multiply all four likelihoods by 3. What happens to $n_{\\mathrm{eff}}$?",
          "It stays the same", ["It triples", "It falls to a third"],
          r"The formula normalizes the likelihoods first (T3). One common factor cancels in $w^{[i]} = \ell_i / \sum_k \ell_k$. "
-         "The answer 'it triples' reads n_eff as a sum of likelihoods."),
+         "The answer 'it triples' reads $n_{\\mathrm{eff}}$ as a sum of likelihoods."),
         (3, "Ten new particles, and particle 2 has the weight 0.25. How many copies can systematic resampling give it?",
          "2 or 3", ["Any number from 0 to 10", "Always exactly 3"],
          r"$n\,w = 2.5$. A slice of length 0.25 holds 2 or 3 pointers of a grid with spacing 0.1 (fourth derivation). "

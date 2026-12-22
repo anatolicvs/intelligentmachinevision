@@ -234,9 +234,9 @@ def quiz_cards():
         (2, "A bowl is wider at its rim than at its foot. What does the copied footprint add?",
          "Volume under the rim", ["Nothing: the hull stays exact", "Volume inside the foot only"],
          "The footprint is the shadow of the widest ring, the rim. Copied down, it makes a cylinder of the rim radius."),
-        (3, "The kitchen table prism holds 0.6736 m^3 and stands 0.75 m high. What is its footprint area?",
-         "About 0.90 m^2", ["About 0.51 m^2", "About 1.10 m^2", "About 0.67 m^2"],
-         "Area = volume / height = 0.6736 / 0.75 = 0.898 m^2 (T3). The answer 0.51 multiplies instead of dividing; "
+        (3, "The kitchen table prism holds 0.6736 $m^{3}$ and stands 0.75 m high. What is its footprint area?",
+         "About 0.90 m²", ["About 0.51 m²", "About 1.10 m²", "About 0.67 m²"],
+         "Area = volume / height = 0.6736 / 0.75 = 0.898 $m^{2}$ (T3). The answer 0.51 multiplies instead of dividing; "
          "1.10 is the box around the kept points."),
         (3, "One stray point lies 0.5 m past the short edge of the table top. What happens to the footprint?",
          "It grows to the point", ["It keeps its shape", "It shrinks"],

@@ -131,11 +131,11 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write one Newton-Raphson step for f(x) = 0.",
-         "Linearize: f(x_k) + J(x_k) dx = 0. Solve J(x_k) dx = -f(x_k), then x_(k+1) = x_k + dx."),
+         "Linearize: f($x_{k}$) + J($x_{k}$) dx = 0. Solve J($x_{k}$) dx = -f($x_{k}$), then $x_{k+1}$ = $x_{k}$ + dx."),
         ("What is quadratic convergence, and when does Newton have it?",
-         "e_(k+1) <= M e_k^2: the correct digits about double per step. Newton has it near a root where J is invertible "
-         "and Lipschitz, with M about L |J^-1| / 2."),
-        ("What does damping x_(k+1) = x_k + eps dx do near the root?",
+         "$e_{k+1}$ <= M $e_{k}^{2}$: the correct digits about double per step. Newton has it near a root where J is invertible "
+         "and Lipschitz, with M about L |$J^{-1}$| / 2."),
+        ("What does damping $x_{k+1}$ = $x_{k}$ + eps dx do near the root?",
          "The error shrinks by about (1 - eps) per step: linear convergence. Damping trades speed near the root "
          "for safety far from it."),
         ("Name the three conditions that Newton-Raphson rests on.",

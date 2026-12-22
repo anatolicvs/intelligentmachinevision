@@ -284,12 +284,12 @@ def recall_cards():
         ("Why does MPPI subtract the lowest cost before the exponential?",
          "The best try then gets exp(0) = 1. So the sum of the exponentials is at least 1, also for huge costs."),
         ("What does the temperature lambda do at its two ends?",
-         "Near 0, the best try gets all the weight: N_eff = 1. Very large, all tries count the same: "
-         "N_eff = K, and the plan hardly moves."),
+         "Near 0, the best try gets all the weight: $N_{\\mathrm{eff}}$ = 1. Very large, all tries count the same: "
+         "$N_{\\mathrm{eff}}$ = K, and the plan hardly moves."),
         ("What is the effective sample size, and what are its bounds?",
-         "N_eff = 1 / sum_k w_k^2. It lies between 1 (one try has all the weight) and K (equal weights)."),
+         "$N_{\\mathrm{eff}}$ = 1 / $\\sum_{k}$ $w_{k}^{2}$. It lies between 1 (one try has all the weight) and K (equal weights)."),
         ("Linear model, quadratic cost, alpha = 0: where does MPPI go with many tries?",
-         "To the LQR plan with the input price R = lambda / (2 sigma^2). Temperature and noise set this price."),
+         "To the LQR plan with the input price R = lambda / (2 $\\sigma^{2}$). Temperature and noise set this price."),
         ("Why can MPPI use a collision cost that counts points, and where can it fail?",
          "It needs only the cost of each try, no slope. A weighted mean of a left pass and a right pass "
          "can go through the middle. This happens mostly at a high temperature."),

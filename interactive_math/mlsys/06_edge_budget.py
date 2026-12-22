@@ -134,7 +134,7 @@ def recall_cards():
         ("How does INT4 change the floor against FP16?",
          "It divides P e by 4, so the floor falls to a quarter, if the kernels read packed INT4 weights."),
         ("Write the average power of a duty-cycled device.",
-         "d P_active + (1 - d) P_idle. Battery hours = capacity / average power."),
+         "d $P_{\\mathrm{active}}$ + (1 - d) $P_{\\mathrm{idle}}$. Battery hours = capacity / average power."),
         ("Why can a microcontroller fail before latency matters?",
          "Its memory holds a few hundred KiB: the weights P e must fit before any timing counts."),
     ]

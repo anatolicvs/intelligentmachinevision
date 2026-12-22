@@ -98,20 +98,20 @@ def sci(value, digits=2):
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("When is a linear estimate x_hat = K y of x in y = C x + eps unbiased for every x?",
-         "Exactly when K C = I. Then x_hat - x = K eps, and E[eps] = 0 gives E[x_hat - x] = 0."),
+        ("When is a linear estimate $x_{\\mathrm{hat}}$ = K y of x in y = C x + eps unbiased for every x?",
+         "Exactly when K C = I. Then $x_{\\mathrm{hat}}$ - x = K eps, and E[eps] = 0 gives E[$x_{\\mathrm{hat}}$ - x] = 0."),
         ("Write the BLUE and its error covariance.",
-         "K = (C^T Q^-1 C)^-1 C^T Q^-1 with Q = E[eps eps^T]. The error covariance is (C^T Q^-1 C)^-1."),
+         "K = ($C^{\\top}$ $Q^{-1}$ C)${}^{-1}$ $C^{\\top}$ $Q^{-1}$ with Q = E[eps $\\epsilon^{\\top}$]. The error covariance is ($C^{\\top}$ $Q^{-1}$ C)${}^{-1}$."),
         ("How are weighted least squares and BLUE related?",
-         "They are the same estimate when the weight matrix is the information matrix W = Q^-1. "
-         "A weight W means a silent noise model Q = W^-1."),
+         "They are the same estimate when the weight matrix is the information matrix W = $Q^{-1}$. "
+         "A weight W means a silent noise model Q = $W^{-1}$."),
         ("Why can no unbiased linear estimator beat BLUE?",
-         "Every unbiased K is K_BLUE plus a part D with D C = 0. In the inner product <A, B> = tr(A Q B^T) that part "
-         "is orthogonal to K_BLUE, so the variances add: tr(K Q K^T) = tr(K_B Q K_B^T) + tr(D Q D^T)."),
+         "Every unbiased K is $K_{\\mathrm{BLUE}}$ plus a part D with D C = 0. In the inner product <A, B> = tr(A Q $B^{\\top}$) that part "
+         "is orthogonal to $K_{\\mathrm{BLUE}}$, so the variances add: tr(K Q $K^{\\top}$) = tr($K_{B}$ Q $K_{B}^{\\top}$) + tr(D Q $D^{\\top}$)."),
         ("Does the best weight of a noisy sensor depend on how many readings it gives?",
-         "No. Each reading gets the weight 1/sigma^2 of its own noise. The count changes the result, not the weight."),
+         "No. Each reading gets the weight 1/$\\sigma^{2}$ of its own noise. The count changes the result, not the weight."),
         ("How did ROB 501 derive BLUE from a least-squares problem?",
-         "Each row k_i of K minimizes k_i Q k_i^T subject to C^T k_i^T = e_i: an underdetermined minimum-norm "
+         "Each row $k_{i}$ of K minimizes $k_{i}$ Q $k_{i}^{\\top}$ subject to $C^{\\top}$ $k_{i}^{\\top}$ = $e_{i}$: an underdetermined minimum-norm "
          "problem, solved by the projection theorem."),
     ]
 
@@ -700,7 +700,7 @@ def _(check_detour, mo):
 def _(mo):
     mo.accordion(
         {
-            "Derivation: unbiased means K C = I": mo.md(r"""
+            "Derivation: unbiased means $K C = I$": mo.md(r"""
             Why ask for unbiasedness? We want an estimate that is right on average, wherever the robot stands.
             Insert the model: $\hat x - x = K(Cx + \varepsilon) - x = (KC - I)\,x + K\varepsilon$.
             Its mean is $(KC - I)\,x$ by T1, because $E[\varepsilon] = 0$ and $x$ is fixed.

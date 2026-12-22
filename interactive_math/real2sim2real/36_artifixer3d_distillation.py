@@ -118,7 +118,7 @@ def recall_cards():
         ("What does ArtiFixer3D train, and on which images?",
          "A new 3DGUT splat, on the real anchor photos and on the ArtiFixer images of the target cameras."),
         ("Many generated views disagree by independent noise. What does one fitted texture do with the noise?",
-         "It averages it: the error variance falls as sigma^2 / m, a PSNR gain of 10 log10(m) dB."),
+         "It averages it: the error variance falls as $\\sigma^{2}$ / m, a PSNR gain of 10 log10(m) dB."),
         ("Many generated views place the same edge at slightly different spots. What does a pixel loss do?",
          "It averages the shifted copies, which is a convolution with the shift spread: the edge gets blurred."),
         ("Which loss does the upstream ArtiFixer3D config put on generated views?",
@@ -135,9 +135,9 @@ def given_truths():
     """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
     return [
         ("T1", "Least squares gives the mean",
-         "The number that minimizes the sum of squared differences to y_1, ..., y_m is their mean."),
+         "The number that minimizes the sum of squared differences to $y_{1}$, ..., $y_{m}$ is their mean."),
         ("T2", "Averaging divides variance by m",
-         "The mean of m independent errors, each with variance sigma^2, has variance sigma^2 / m."),
+         "The mean of m independent errors, each with variance $\\sigma^{2}$, has variance $\\sigma^{2}$ / m."),
         ("T3", "One splat renders every camera",
          "A splat renders each camera from the same set of Gaussians."),
         ("T4", "Averaged shifts are a convolution",
@@ -165,13 +165,13 @@ def quiz_cards():
     Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
     """
     return [
-        ("footing", "Which number minimizes (u - 2)^2 + (u - 4)^2 + (u - 9)^2?",
+        ("footing", "Which number minimizes (u - 2)${}^{2}$ + (u - 4)${}^{2}$ + (u - 9)${}^{2}$?",
          "5", ["4", "2", "9"],
          "The mean (2 + 4 + 9) / 3 = 5 minimizes a sum of squares. The median 4 minimizes a sum of absolute values. "
          "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
         ("footing", "Four independent errors each have variance 1. What is the variance of their mean?",
          "0.25", ["1.00", "0.50", "4.00"],
-         "Var(mean) = sigma^2 / m = 1 / 4. The answer 0.5 divides the standard deviation instead of the variance. "
+         "Var(mean) = $\\sigma^{2}$ / m = 1 / 4. The answer 0.5 divides the standard deviation instead of the variance. "
          "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
         ("footing", "What does ArtiFixer write for a target camera?",
          "A new image", ["A new set of Gaussians", "A new depth map", "A new camera pose"],

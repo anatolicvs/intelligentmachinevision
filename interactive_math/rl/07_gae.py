@@ -221,13 +221,13 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     gamma, lam = course_values()
     return [
-        ("What does the TD error δ_t measure, and what is its average?",
-         "δ_t = r_t + γ V(s_{t+1}) − V(s_t): the reward plus the discounted new guess, minus the old guess. "
-         "With the true value function, its average is the advantage A(s_t, a_t)."),
+        ("What does the TD error $\\delta_{t}$ measure, and what is its average?",
+         "$\\delta_{t}$ = $r_{t}$ + γ V($s_{t+1}$) − V($s_{t}$): the reward plus the discounted new guess, minus the old guess. "
+         "With the true value function, its average is the advantage A($s_{t}$, $a_{t}$)."),
         ("Write GAE as a sum and as a backward loop.",
-         "Sum: A_t = Σ_l (γλ)^l δ_{t+l}. Loop: A_t = δ_t + γλ A_{t+1}, from the last step back, with A = 0 after the end."),
+         "Sum: $A_{t}$ = $\\Sigma_{l}$ (γλ)${}^{l}$ $\\delta_{t+l}$. Loop: $A_{t}$ = $\\delta_{t}$ + γλ $A_{t+1}$, from the last step back, with A = 0 after the end."),
         ("What does GAE give for λ = 0 and for λ = 1?",
-         "λ = 0: A_t = δ_t, one TD error. λ = 1: A_t = G_t − V(s_t), because the sum of discounted TD errors telescopes."),
+         "λ = 0: $A_{t}$ = $\\delta_{t}$, one TD error. λ = 1: $A_{t}$ = $G_{t}$ − V($s_{t}$), because the sum of discounted TD errors telescopes."),
         ("Why not always λ = 1?",
          "λ = 1 sums the noise of every later TD error. A smaller λ cuts this noise, but critic errors leak in. "
          "λ trades variance against bias."),
@@ -235,8 +235,8 @@ def recall_cards():
          f"The weights (γλ)^l sum to 1/(1 − γλ) = {weight_sum(gamma, lam):.1f} steps. "
          f"They halve every {half_life(gamma, lam):.1f} steps."),
         ("What does rl/buffers.py do at an episode end, and what happens at a time limit?",
-         "The done flag sets γ V(s_{t+1}) and γλ A_{t+1} to 0. So no credit flows across the end of an episode. "
-         "A time limit is not a true end: scripts/train_ppo.py first adds γ V(s_{t+1}) to the reward."),
+         "The done flag sets γ V($s_{t+1}$) and γλ $A_{t+1}$ to 0. So no credit flows across the end of an episode. "
+         "A time limit is not a true end: scripts/train_ppo.py first adds γ V($s_{t+1}$) to the reward."),
     ]
 
 
@@ -1162,7 +1162,7 @@ def _(mo):
             Tests: `test_backward_loop_equals_the_explicit_sum`, `test_episode_end_stops_the_credit`
             and `test_time_out_bootstrap_equals_a_cut_rollout`.
             """),
-            "Derivation: noise part, critic part and the best λ": mo.md(r"""
+            r"Derivation: noise part, critic part and the best $\lambda$": mo.md(r"""
             Why split the critic? Its errors and the reward noise behave differently, so each needs its own term.
             Write the critic as $V = V^\pi + e$ with $e_k = e(s_k)$. Then $\delta_k = \delta^\pi_k + \gamma e_{k+1} - e_k$.
             Regroup the sum by the critic errors:

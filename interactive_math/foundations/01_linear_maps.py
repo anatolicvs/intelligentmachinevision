@@ -375,20 +375,20 @@ def recall_cards():
          "|det A| is the factor by which A scales every area. A negative sign means A mirrors the plane. "
          "det A = 0 means A squashes it flat."),
         ("How do you find the eigenvalues of a 2x2 matrix, and what are their sum and product?",
-         "Solve det(A - lambda I) = lambda^2 - (a + d) lambda + (ad - bc) = 0. The sum is the trace a + d, the product is det A."),
+         "Solve det(A - lambda I) = $\\lambda^{2}$ - (a + d) lambda + (ad - bc) = 0. The sum is the trace a + d, the product is det A."),
         ("Why does a rotation by 90 degrees have no real eigenvector?",
-         "It turns every direction by 90 degrees, so no line stays put. lambda^2 + 1 = 0 has no real root."),
-        ("What does A = U Sigma V^T do to the unit circle?",
-         "V^T turns it, and Sigma stretches it along the axes. U turns the ellipse. Its half-axes are sigma1 and sigma2. "
+         "It turns every direction by 90 degrees, so no line stays put. $\\lambda^{2}$ + 1 = 0 has no real root."),
+        ("What does A = U Sigma $V^{\\top}$ do to the unit circle?",
+         "$V^{\\top}$ turns it, and Sigma stretches it along the axes. U turns the ellipse. Its half-axes are sigma1 and sigma2. "
          "A mirror map (det A < 0) also flips once, in U or in V."),
         ("Which part of the SVD does ICP keep, and what does the determinant guard do?",
-         "ICP keeps R = U V^T, the rotation closest to W, the matrix of the point pairs. If det(U V^T) = -1, R mirrors. "
+         "ICP keeps R = U $V^{\\top}$, the rotation closest to W, the matrix of the point pairs. If det(U $V^{\\top}$) = -1, R mirrors. "
          "Then ICP flips the last singular direction."),
         ("A policy computes W (x - mu) / sigma + b. Which single layer W' x + b' gives the same output?",
-         "W' = W diag(1/sigma): column j of W divided by sigma_j. b' = b - W' mu. "
-         "The joint target q = q0 + s * a folds into the last layer the same way: row i times s_i."),
+         "W' = W diag(1/sigma): column j of W divided by $\\sigma_{j}$. b' = b - W' mu. "
+         "The joint target q = q0 + s * a folds into the last layer the same way: row i times $s_{i}$."),
         ("Why must the principal moments of an inertia tensor satisfy I1 + I2 >= I3?",
-         "I = tr(C) 1 - C, with the mass spread C = sum m r r^T. So I1 + I2 - I3 = 2 c3. "
+         "I = tr(C) 1 - C, with the mass spread C = sum m r $r^{\\top}$. So I1 + I2 - I3 = 2 c3. "
          "c3 is a mass times a mean square spread, so it is never negative."),
     ]
 
@@ -1662,7 +1662,7 @@ def _(mo):
             6. Why do area factors multiply? A map that first does $B$ and then $A$ scales areas first by $\det B$ and then by $\det A$.
                So $\det(AB) = \det A \cdot \det B$. `test_area_factors_multiply` checks this product rule.
             """),
-            "Derivation 2: eigenvalues from det(A - λI) = 0": mo.md(r"""
+            r"Derivation 2: eigenvalues from $\det(A - \lambda I) = 0$": mo.md(r"""
             1. Why move $\lambda\,v$ to the left? Then the eigenvector question (T3) is a question about one matrix.
                $A\,v = \lambda\,v$ means $(A - \lambda I)\,v = 0$ for some $v \neq 0$.
             2. So $A - \lambda I$ squashes a whole direction to zero. Its area factor must be zero (section 1):
@@ -1695,7 +1695,7 @@ def _(mo):
                Golub and Van Loan, *Matrix Computations* (4th edition), section 8.2, treat this power iteration.
                `test_power_iteration_finds_the_top_eigenvector` checks both cases.
             """),
-            "Derivation 3: the SVD of a 2×2 matrix": mo.md(r"""
+            r"Derivation 3: the SVD of a $2 \times 2$ matrix": mo.md(r"""
             1. Why look at $A^\top A$? It is symmetric, so section 2 and derivation 2 apply to it.
                $A = U\,\Sigma\,V^\top$ gives $A^\top A = V\,\Sigma^2\,V^\top$, since $U^\top U = I$.
                So the columns of $V$ are the eigenvectors of $A^\top A$, and $\sigma_1^2, \sigma_2^2$ are its eigenvalues.
@@ -1748,7 +1748,7 @@ def _(mo):
             8. So one deploy file can carry the scaling with the network. The robot code then only reads sensors and writes motor targets.
                `test_folded_layers_give_the_same_actions` checks the fold on random policies with up to 16 hidden units.
             """),
-            "Derivation 5: when is a symmetric 3×3 matrix the inertia of a body?": mo.md(rf"""
+            r"Derivation 5: when is a symmetric $3 \times 3$ matrix the inertia of a body?": mo.md(rf"""
             1. Why start from the spread of the mass? Section 2 showed that a spread has no negative eigenvalue.
                Measure each mass $m_i$ of a rigid body from its centre of mass, at $r_i$. The mass spread is $C = \sum_i m_i\,r_i r_i^\top$.
                It is a covariance matrix times the mass. As in section 2, its eigenvalues $c_k$ are never negative.

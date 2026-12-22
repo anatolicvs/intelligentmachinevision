@@ -255,27 +255,27 @@ def wheel_arrows(x, y, theta, v_l, v_r, l, seconds=1.0):
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("A differential drive has the wheel speeds v_l, v_r and the wheel distance l. Write v and omega.",
-         "v = (v_l + v_r)/2 and omega = (v_r - v_l)/l. The sum of the speeds moves the robot, their difference turns it."),
+        ("A differential drive has the wheel speeds $v_{l}$, $v_{r}$ and the wheel distance l. Write v and omega.",
+         "v = ($v_{l}$ + $v_{r}$)/2 and omega = ($v_{r}$ - $v_{l}$)/l. The sum of the speeds moves the robot, their difference turns it."),
         ("Where is the ICC of a differential drive, and what is R?",
-         "R = (l/2)(v_l + v_r)/(v_r - v_l) = v/omega. The ICC lies on the axle line, R from the middle: "
+         "R = (l/2)($v_{l}$ + $v_{r}$)/($v_{r}$ - $v_{l}$) = v/omega. The ICC lies on the axle line, R from the middle: "
          "ICC = (x - R sin theta, y + R cos theta). R > 0 puts it on the left."),
-        ("What are R and the ICC for v_l = v_r, for v_l = -v_r, and for v_l = 0?",
-         "With v_l = v_r (not zero), R is infinite: a straight line, no ICC. With v_l = -v_r (not zero), R = 0: "
-         "a turn on the spot. With v_l = 0 and v_r not zero, R = l/2: a pivot on the left wheel. "
+        ("What are R and the ICC for $v_{l}$ = $v_{r}$, for $v_{l}$ = -$v_{r}$, and for $v_{l}$ = 0?",
+         "With $v_{l}$ = $v_{r}$ (not zero), R is infinite: a straight line, no ICC. With $v_{l}$ = -$v_{r}$ (not zero), R = 0: "
+         "a turn on the spot. With $v_{l}$ = 0 and $v_{r}$ not zero, R = l/2: a pivot on the left wheel. "
          "With both speeds zero, nothing moves."),
         ("Why is each wheel speed proportional to its distance from the ICC?",
-         "The robot is rigid and turns about the ICC at one rate omega. So v_l = omega (R - l/2) and v_r = omega (R + l/2)."),
+         "The robot is rigid and turns about the ICC at one rate omega. So $v_{l}$ = omega (R - l/2) and $v_{r}$ = omega (R + l/2)."),
         ("How does Euler integration fail on a constant-speed turn, and by how much?",
          "Each step goes along the old heading, omega h/2 behind the exact chord. So the Euler path is the exact path, "
-         "turned by -omega h/2 about the start and stretched by (omega h/2)/sin(omega h/2), about 1 + (omega h)^2/24. "
+         "turned by -omega h/2 about the start and stretched by (omega h/2)/sin(omega h/2), about 1 + (omega h)${}^{2}$/24. "
          "End error = chord * |omega| h/2: first order in h."),
-        ("Why should code not use the ICC formula with an exact test v_l == v_r?",
-         "Near v_l = v_r the ICC lies |R| = |v/omega| away, a huge distance. The ICC form subtracts this far centre "
+        ("Why should code not use the ICC formula with an exact test $v_{l}$ == $v_{r}$?",
+         "Near $v_{l}$ = $v_{r}$ the ICC lies |R| = |v/omega| away, a huge distance. The ICC form subtracts this far centre "
          "and adds it back, which cancels most digits. The chord form v t sinc(omega t/2) divides only inside "
          "sinc(y) = sin(y)/y, which tends to 1 and stays accurate."),
         ("A command asks one wheel for more than the motor limit. How do you limit it without a change of path?",
-         "Scale both wheel speeds by one factor, limit / max(|v_l|, |v_r|). R depends only on the ratio v_l : v_r, "
+         "Scale both wheel speeds by one factor, limit / max(|$v_{l}$|, |$v_{r}$|). R depends only on the ratio $v_{l}$ : $v_{r}$, "
          "so the ICC stays and the robot drives the same arc, slower. A clip of the fast wheel alone moves the ICC."),
     ]
 
@@ -327,7 +327,7 @@ def quiz_cards():
          r"The gap between a curve and its tangent grows like $h^2$, so half the step leaves a quarter of the gap. "
          "The answer half mixes up one step with a whole run of steps (section 3). "
          "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
-        (1, "v_l = 0.2 m/s, v_r = 0.4 m/s and l = 0.5 m. What is the turn rate omega?",
+        (1, "$v_{l}$ = 0.2 m/s, $v_{r}$ = 0.4 m/s and l = 0.5 m. What is the turn rate omega?",
          "0.4 rad/s", ["0.8 rad/s", "1.2 rad/s", "0.1 rad/s"],
          r"$\omega = (v_r - v_l)/l = 0.2/0.5 = 0.4$ rad/s. The option 0.8 rad/s divides by $l/2$, the arm of one wheel. "
          r"But one wheel leads the middle by only half the gap: $(0.2/2)/(0.5/2) = 0.4$ rad/s. "

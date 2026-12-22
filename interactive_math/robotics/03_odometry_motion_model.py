@@ -228,21 +228,21 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Which three numbers does the odometry model take from two odometry poses?",
-         "The first turn delta_rot1 = atan2(y_bar' - y_bar, x_bar' - x_bar) - theta_bar. "
-         "The drive delta_trans is the distance. The second turn is delta_rot2 = theta_bar' - theta_bar - delta_rot1."),
+         "The first turn $\\delta_{\\mathrm{rot1}}$ = atan2($y_{\\mathrm{bar}}$' - $y_{\\mathrm{bar}}$, $x_{\\mathrm{bar}}$' - $x_{\\mathrm{bar}}$) - $\\theta_{\\mathrm{bar}}$. "
+         "The drive $\\delta_{\\mathrm{trans}}$ is the distance. The second turn is $\\delta_{\\mathrm{rot2}}$ = $\\theta_{\\mathrm{bar}}$' - $\\theta_{\\mathrm{bar}}$ - $\\delta_{\\mathrm{rot1}}$."),
         ("Write the noisy first turn of the odometry model. What is b in eps(b)?",
-         "delta_rot1_hat = delta_rot1 + eps(alpha1 |delta_rot1| + alpha2 delta_trans). Here b is a standard deviation. "
+         "delta_rot1_hat = $\\delta_{\\mathrm{rot1}}$ + eps(alpha1 |$\\delta_{\\mathrm{rot1}}$| + alpha2 $\\delta_{\\mathrm{trans}}$). Here b is a standard deviation. "
          "The deck's algorithms (p15, p22, p24) use it so, although p14 writes a variance. "
-         "Thrun's table 5.6 uses the variance alpha1 delta_rot1^2 + alpha2 delta_trans^2 instead."),
+         "Thrun's table 5.6 uses the variance alpha1 $\\delta_{\\mathrm{rot1}}^{2}$ + alpha2 $\\delta_{\\mathrm{trans}}^{2}$ instead."),
         ("Why does the sample cloud bend into a banana?",
          "Turn noise swings the end point along a circle around the start: that bends the cloud. "
          "Drive noise makes the arc thicker along the radius. "
          "The bend also spreads the cloud along the path, because the tips of the arc curve back."),
         ("Where does the mean of the cloud lie?",
-         "Inside the circle: delta_trans * exp(-sigma_rot1^2 / 2) from the start, short of the noise-free end point."),
+         "Inside the circle: $\\delta_{\\mathrm{trans}}$ * exp(-$\\sigma_{\\mathrm{rot1}}^{2}$ / 2) from the start, short of the noise-free end point."),
         ("The odometry reports a short move backwards. What does the model make of it?",
          "A move straight backwards, with the same heading, becomes two turns near pi around a forward drive. "
-         "The turn noise alpha1 |delta_rot1| becomes large."),
+         "The turn noise alpha1 |$\\delta_{\\mathrm{rot1}}$| becomes large."),
         ("Does one 2 m drive give the same spread as two 1 m drives?",
          "No. With drive noise alone, one step gives sigma = 2 alpha3 and two steps give sqrt(2) alpha3. "
          "Tune the alphas for the odometry rate."),
@@ -295,7 +295,7 @@ def quiz_cards():
          r"$\operatorname{atan2}(1, -1)$ gives it, since it reads the signs of both coordinates. "
          r"The answer $-\pi/4$ comes from $\arctan(1/(-1))$, which loses the sign of $x$. "
          "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
-        ("footing", "A sampler draws eps ~ N(0, b^2). What is b?",
+        ("footing", "A sampler draws eps ~ N(0, $b^{2}$). What is b?",
          "The standard deviation, sigma", ["The variance, sigma squared", "The mean of the error"],
          r"$\mathcal N(\mu, \sigma^2)$ writes the variance second, so $b$ is the standard deviation. "
          "Deck page 14 writes a variance there, but the samplers of the deck take the standard deviation (section 2). "
@@ -314,8 +314,8 @@ def quiz_cards():
          r"With $\alpha_2 = 0$ the turn noise $\sigma_{rot1}$ stays the same. "
          r"The end points lie on a circle of radius $\delta_{trans}$ (T2): the same angle on a twice as long lever. "
          r"The answer 4 holds near $\alpha_1 = 0$, where $\alpha_2$ also doubles $\sigma_{rot1}$."),
-        (2, "delta_rot1 = 0, alpha1 = 0.1 and alpha2 = 0.1. Does a straight 1 m drive get turn noise?",
-         "Yes: sigma_rot1 = 0.1 rad", ["No: sigma_rot1 = 0 rad", "Yes: sigma_rot1 = 0.2 rad"],
+        (2, "$\\delta_{\\mathrm{rot1}}$ = 0, alpha1 = 0.1 and alpha2 = 0.1. Does a straight 1 m drive get turn noise?",
+         "Yes: sigmaᵣₒₜ₁ = 0.1 rad", ["No: sigmaᵣₒₜ₁ = 0 rad", "Yes: sigmaᵣₒₜ₁ = 0.2 rad"],
          r"$\sigma_{rot1} = \alpha_1 \cdot 0 + \alpha_2 \cdot 1 = 0.1$ rad. The $\alpha_2$ term adds turn noise for each meter driven. "
          r"The answer 0.2 rad adds $\alpha_1$ although the turn is 0."),
         (3, "Turn noise is large and drive noise is small. Where does the mean of the cloud lie?",

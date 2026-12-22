@@ -424,15 +424,15 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Why do you subtract the centroids before you build W?",
-         "For each R, the best t is mu_x - R mu_p. With that t, each residual is x_i' - R p_i'. Only R remains."),
+         "For each R, the best t is $\\mu_{x}$ - R $\\mu_{p}$. With that t, each residual is $x_{i}$' - R $p_{i}$'. Only R remains."),
         ("What is W, and how does its SVD give the rotation?",
-         "W = sum_i x_i' p_i'^T, the cross-covariance of the pairs. With W = U Sigma V^T, the best rotation is U V^T if det(U V^T) = +1."),
-        ("Why is t not equal to mu_x - mu_p?",
-         "R turns the whole plane about the origin, mu_p too. So t starts from the turned centroid: t = mu_x - R mu_p."),
-        ("When does U V^T mirror, and what does the guard do?",
-         "When det W < 0, for example for points near one line with noise. The guard diag(1, det(U V^T)) then flips the second singular direction."),
+         "W = $\\sum_{i}$ $x_{i}$' $p_{i}$'${}^{\\top}$, the cross-covariance of the pairs. With W = U Sigma $V^{\\top}$, the best rotation is U $V^{\\top}$ if det(U $V^{\\top}$) = +1."),
+        ("Why is t not equal to $\\mu_{x}$ - $\\mu_{p}$?",
+         "R turns the whole plane about the origin, $\\mu_{p}$ too. So t starts from the turned centroid: t = $\\mu_{x}$ - R $\\mu_{p}$."),
+        ("When does U $V^{\\top}$ mirror, and what does the guard do?",
+         "When det W < 0, for example for points near one line with noise. The guard diag(1, det(U $V^{\\top}$)) then flips the second singular direction."),
         ("In 2D, how do you get the best rotation angle from W without an SVD?",
-         "phi = atan2(W21 - W12, W11 + W22). It maximizes tr(R(phi) W^T) = (W11 + W22) cos phi + (W21 - W12) sin phi."),
+         "phi = atan2(W21 - W12, W11 + W22). It maximizes tr(R(phi) $W^{\\top}$) = (W11 + W22) cos phi + (W21 - W12) sin phi."),
         ("Why does the ICP error never rise, and why can ICP still fail?",
          "The SVD step and the new pairing each can only lower the error (Besl and McKay 1992). From a far start, ICP stops in a local minimum."),
     ]
@@ -491,7 +491,7 @@ def quiz_cards():
          r"Set the slope to zero: $-2\,(1 - c) - 2\,(2 - c) - 2\,(6 - c) = 0$ gives $3c = 9$, so $c = 3$. "
          "The median 2 is the trap: it makes the sum of absolute distances smallest, not the sum of squares. "
          "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
-        (1, "You drag the true shift t_x. What happens to the entries of W?",
+        (1, "You drag the true shift $t_{x}$. What happens to the entries of W?",
          "They stay the same", ["They grow with the shift", "They flip sign for a negative shift"],
          r"$W$ uses only centred points. A shift moves each $x_i$ and the centroid $\mu_x$ by the same amount, "
          r"so each $x_i'$ stays. The mean (T2) removed the shift before $W$ appears."),

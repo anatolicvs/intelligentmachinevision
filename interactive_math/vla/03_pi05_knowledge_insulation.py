@@ -204,7 +204,7 @@ def recall_cards():
          "So the feature moves for a fault of the expert."),
         ("Why is a gradient stop alone not enough?",
          "Without a token loss the VLM gets no gradient and stays frozen. It can then lack features that the actions need."),
-        ("What does alpha do in L_token + alpha L_flow, with and without the stop?",
+        ("What does alpha do in $L_{\\mathrm{token}}$ + alpha $L_{\\mathrm{flow}}$, with and without the stop?",
          "Without the stop, alpha trades the two tasks. With the stop, the VLM update does not depend on alpha."),
         ("Does the open training code of openpi insulate the VLM?",
          "No. At commit 215abfb, pi0.py and gemma.py hold no gradient stop, and the loss of pi0.5 is the flow loss alone."),
@@ -247,7 +247,7 @@ def quiz_cards():
     Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
     """
     return [
-        ("footing", "Many training pairs fit one noisy point x_t. Which answer does a squared error reward there?",
+        ("footing", "Many training pairs fit one noisy point $x_{t}$. Which answer does a squared error reward there?",
          "The mean of their targets", ["The target of the likeliest pair", "The target of the nearest pair"],
          r"A squared error is smallest at the mean of the targets, so $v^* = \mathbb{E}[\varepsilon - a \mid x_t]$. "
          "'The likeliest pair' would need a loss that rewards the mode. "
@@ -262,7 +262,7 @@ def quiz_cards():
          "The query of the action token meets the keys of the prefix, and the weights mix their values. "
          "'Its value alone' forgets that the key sets the weights. The query belongs to the reader. "
          "If this was new, read [Attention](../learning/05_attention.py), section 1."),
-        (1, "Actions come from N(m, s^2). Which gain and offset does the best velocity have at t = 1?",
+        (1, "Actions come from N(m, $s^{2}$). Which gain and offset does the best velocity have at t = 1?",
          "Gain 1 and offset -m", ["Gain -1 and offset 0", "Gain 0 and offset m", "Gain 1 and offset 0"],
          r"At $t = 1$, $c^2 = 1$, so the gain is $1$ and the offset is $-m$: $v^* = x - m$. "
          "'Gain -1 and offset 0' is the value at t = 0, the other end of the way."),

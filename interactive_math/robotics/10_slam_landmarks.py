@@ -343,22 +343,22 @@ def ellipse_points(center, cov, scale=2.0, n=64):
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("What do the blocks Sigma_RM of the EKF-SLAM covariance hold?",
+        ("What do the blocks $\\Sigma_{\\mathrm{RM}}$ of the EKF-SLAM covariance hold?",
          "The error that the robot pose and the landmarks share. A landmark seen from an uncertain pose inherits that error."),
         ("A robot with pose variance P sees a new landmark: z = m - x + v, v ~ N(0, r). What are Var(m) and Cov(x, m)?",
          "Var(m) = P + r and Cov(x, m) = P. The new row of Sigma copies the robot row."),
         ("Why does a loop closure also shrink landmarks that the robot does not see at that moment?",
-         "Landmark j shrinks by K_j^2 S = (Sigma_j1 - Sigma_jR)^2 / S. So it shrinks when its error correlates "
-         "with the innovation, that is, when Sigma_j1 != Sigma_jR. On our loop Sigma_j1 = 0, so Sigma_jR carries the whole correction."),
+         "Landmark j shrinks by $K_{j}^{2}$ S = ($\\Sigma_{j1}$ - $\\Sigma_{\\mathrm{jR}}$)${}^{2}$ / S. So it shrinks when its error correlates "
+         "with the innovation, that is, when $\\Sigma_{j1}$ != $\\Sigma_{\\mathrm{jR}}$. On our loop $\\Sigma_{j1}$ = 0, so $\\Sigma_{\\mathrm{jR}}$ carries the whole correction."),
         ("State the FastSLAM factorization and the reason it holds.",
-         "p(x_1:t, m | z, u, c) = p(x_1:t | z, u, c) prod_i p(m_i | x_1:t, z, c), with known correspondences c. "
+         "p($x_{1}$:t, m | z, u, c) = p($x_{1}$:t | z, u, c) prod_i p($m_{i}$ | $x_{1}$:t, z, c), with known correspondences c. "
          "Given the whole path, each reading involves one known landmark, so the landmarks are independent."),
         ("Where does the correlation of EKF-SLAM go in FastSLAM?",
-         "Into the spread of the particles: Cov(m_a, m_b) = E[Cov(m_a, m_b | path)] + Cov(E[m_a | path], E[m_b | path]). "
+         "Into the spread of the particles: Cov($m_{a}$, $m_{b}$) = E[Cov($m_{a}$, $m_{b}$ | path)] + Cov(E[$m_{a}$ | path], E[$m_{b}$ | path]). "
          "The first term is 0 for a != b."),
         ("Why does FastSLAM need many particles to close a large loop?",
          "The closure weighs whole paths. When L q is large against 2r, the paths spread much wider than "
-         "the reading allows. For many particles, n_eff / N tends to at most 4r(Lq + r) / (Lq + 2r)^2."),
+         "the reading allows. For many particles, $n_{\\mathrm{eff}}$ / N tends to at most 4r(Lq + r) / (Lq + 2r)${}^{2}$."),
     ]
 
 
@@ -409,12 +409,12 @@ def quiz_cards():
          r"Information adds: $1/0.8 + 1/0.4 = 3.75$, so the blend has the variance $1/3.75 = 0.27$, below both. "
          "The answer 0.60 averages the variances. The answer 0.40 keeps only the better estimate. "
          "If this was new, read [Kalman filter in one dimension](06_kalman_1d.py), section 1."),
-        ("footing", "Four particles have the weights 0.5, 0.5, 0 and 0. What is n_eff = 1 / sum of w^2?",
+        ("footing", "Four particles have the weights 0.5, 0.5, 0 and 0. What is $n_{\\mathrm{eff}}$ = 1 / sum of $w^{2}$?",
          "2", ["4", "1", "0.5"],
          r"$1/(0.5^2 + 0.5^2) = 2$: two particles carry the weight. "
          "The answer 4 counts every particle, also the ones with zero weight. "
          "If this was new, read [Particle filter](08_particle_filter.py), section 2."),
-        (1, "Before the closure, Sigma_51 = 0. Does the closure reading of landmark 1 move landmark 5?",
+        (1, "Before the closure, $\\Sigma_{51}$ = 0. Does the closure reading of landmark 1 move landmark 5?",
          "Yes, through its covariance with the robot",
          ["No, the reading does not involve it", "Yes, by as much as landmark 1"],
          r"The gain is $K_5 = (\Sigma_{51} - \Sigma_{5R})/S$. Here $\Sigma_{51} = 0$, but $\Sigma_{5R} = 4q \neq 0$. "
@@ -429,7 +429,7 @@ def quiz_cards():
          "Given the path, each reading touches one landmark (T5), so the posterior splits per landmark (T4). "
          "A particle holds one path, so its small EKFs have no cross terms. "
          "The correlation of EKF-SLAM is real, but it lives in the spread between the particles."),
-        (2, "L q stays 0.8, and r falls from 0.2 to 0.01. What happens to the limit of n_eff / N?",
+        (2, "L q stays 0.8, and r falls from 0.2 to 0.01. What happens to the limit of $n_{\\mathrm{eff}}$ / N?",
          "It falls", ["It rises", "It stays the same"],
          r"The closure weight has the variance $2r$, and the end poses spread with $Lq$. "
          r"A sharp reading leaves few paths with a real weight: $4r(Lq + r)/(Lq + 2r)^2$ falls from 0.556 to 0.048. "

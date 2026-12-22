@@ -194,18 +194,18 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("How fast does omni wheel i turn when the ball moves with velocity v and the body yaws at Omega?",
-         "r_w psi'_i = cos(alpha) d_i . v - r_k sin(alpha) Omega, with d_i the wheel's horizontal drive direction."),
+         "$r_{w}$ $\\psi'_{i}$ = cos(alpha) $d_{i}$ . v - $r_{k}$ sin(alpha) Omega, with $d_{i}$ the wheel's horizontal drive direction."),
         ("Why does an omni wheel not block the ball's motion along the wheel axis?",
          "Its rollers turn freely about axes along the rim. Only the speed along the drive direction couples to the wheel."),
         ("How do you get the wheel torques from the torques you want on the ball?",
-         "By power balance: ball torque = J^T tau. Invert: tau_i = -2/(3 cos a)(cos b_i T_x + sin b_i T_y) + T_z/(3 sin a)."),
+         "By power balance: ball torque = $J^{\\top}$ tau. Invert: $\\tau_{i}$ = -2/(3 cos a)(cos $b_{i}$ $T_{x}$ + sin $b_{i}$ $T_{y}$) + $T_{z}$/(3 sin a)."),
         ("What does the contact angle alpha trade?",
          "Horizontal torque per wheel torque grows with cos(alpha); ball speed per wheel speed grows with 1/cos(alpha). "
          "Yaw torque grows with sin(alpha). It acts like a gear ratio."),
         ("When do three omni wheels lose a direction of motion?",
          "When det J = 0: |det| is proportional to cos^2(a) sin(a), so at alpha = 0 (no yaw) and alpha = 90 deg (no tilt torque)."),
         ("How large is the speed error of an encoder difference?",
-         "sqrt(1/6) counts over the window time: q_rad / (n dt sqrt(6)). A wider window divides the error by n, not by sqrt(n), "
+         "sqrt(1/6) counts over the window time: $q_{\\mathrm{rad}}$ / (n dt sqrt(6)). A wider window divides the error by n, not by sqrt(n), "
          "but adds a delay of n/2 samples."),
         ("How many counts per wheel turn does the ROB 311 drive give?",
          "64 per motor turn times the 70:1 gearbox: 4480, that is 713 counts per radian."),

@@ -244,13 +244,13 @@ def recall_cards():
         ("About which point does MJCF fullinertia give the tensor, and where does that point go?",
          "About the centre of mass. The inertial pos attribute places that point in the body frame."),
         ("Write the parallel-axis shift from the centre of mass C to a point O.",
-         "I_O = I_C + m (c.c E - c c^T), with c the vector from O to C. The tensor about C is the smallest."),
+         "$I_{O}$ = $I_{C}$ + m (c.c E - c $c^{\\top}$), with c the vector from O to C. The tensor about C is the smallest."),
         ("In which order does fullinertia list the six numbers?",
          "M11, M22, M33, M12, M13, M23: first the diagonal, then the upper off-diagonal entries."),
         ("Which quaternion order do scene.xml and scene_layout.json use?",
          "scene.xml: w, x, y, z (MuJoCo). scene_layout.json: x, y, z, w (export.py, lines 194 to 196)."),
         ("What happens to the inertia tensor when the body turns by R, and what stays the same?",
-         "It becomes R I R^T. Its eigenvalues stay: MuJoCo stores them as body_inertia."),
+         "It becomes R I $R^{\\top}$. Its eigenvalues stay: MuJoCo stores them as body_inertia."),
     ]
 
 

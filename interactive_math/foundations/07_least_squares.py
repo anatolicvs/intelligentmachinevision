@@ -421,7 +421,7 @@ def quiz_cards():
          r"$v$ lies on the second axis, so $H$ scales it by the second diagonal entry: $H v = 0.5\,v$. "
          "So $v$ is an eigenvector with the eigenvalue 0.5. The answer (4, 0.5) copies the diagonal. "
          "If this was new, read [Matrices as maps](01_linear_maps.py), section 2."),
-        ("footing", "Which value does the tangent line of e(x) = x^2 at x = 3 give at x = 3.1?",
+        ("footing", "Which value does the tangent line of e(x) = $x^{2}$ at x = 3 give at x = 3.1?",
          "9.6", ["9.61", "9.3", "9.1"],
          r"The tangent line is $e(3) + e'(3)\,\Delta x = 9 + 6 \cdot 0.1 = 9.6$. "
          r"The answer 9.61 is the curve itself. The line drops the rest $\Delta x^2 = 0.01$. "

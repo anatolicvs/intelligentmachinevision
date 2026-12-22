@@ -230,7 +230,7 @@ def recall_cards():
         ("What does a group method such as GRPO use as the advantage of one turn?",
          "The reward of the whole episode minus the mean of its group. Every turn of the episode gets the same number."),
         ("What does an exact critic give as the advantage of one turn, and what is the sum over the episode?",
-         "The change of the chance of success, V(s_{k+1}) - V(s_k). The sum is R - V(s_0), the credit that a group method gives to every turn."),
+         "The change of the chance of success, V($s_{k+1}$) - V($s_{k}$). The sum is R - V($s_{0}$), the credit that a group method gives to every turn."),
         ("A failed episode holds five right moves and two slips. Who blames the right moves?",
          "The group method: all turns get a negative advantage. An exact critic gives right moves a credit of zero or more."),
         ("Both methods have the same mean gradient. What is the difference?",
@@ -244,7 +244,7 @@ def recall_cards():
         ("What does a critic cost, beside time and memory?",
          "It must learn first. A critic that knows only the mean gives a biased gradient for lambda < 1."),
         ("PPO takes 26 % more time per update. When does the critic still pay?",
-         "When it lowers the error of the gradient for the same compute: bias^2 + 1.26 n_critic / M below n_group / M."),
+         "When it lowers the error of the gradient for the same compute: $\\mathrm{bias}^{2}$ + 1.26 $n_{\\mathrm{critic}}$ / M below $n_{\\mathrm{group}}$ / M."),
         ("The explained variance of the critic falls to zero late in training. Is the critic broken?",
          "Not necessarily. If almost every episode succeeds, the reward hardly varies, so there is nothing left to explain."),
     ]
@@ -261,7 +261,7 @@ def given_truths():
         ("T3", "Score of a move averages zero",
          "The score of a move, 1[right] - q, has the mean 0 under the policy: q (1 - q) + (1 - q) (0 - q) = 0."),
         ("T4", "Bias stays, noise falls with M",
-         "The mean of M independent copies of an estimate has the mean squared error bias^2 + variance / M."),
+         "The mean of M independent copies of an estimate has the mean squared error $\\mathrm{bias}^{2}$ + variance / M."),
     ]
 
 
@@ -290,7 +290,7 @@ def quiz_cards():
          "The group method subtracts the group mean 0.5 from the reward 1. The answer 1 forgets the baseline. "
          "If this was new, read [GRPO: the group advantage](../post_training/04_grpo_group_advantage.py), section 1."),
         ("footing", "What does GAE with λ = 1 give as the advantage of step t?",
-         "The return minus V(s_t)", ["The TD error of step t alone", "The return alone"],
+         "The return minus V(sₜ)", ["The TD error of step t alone", "The return alone"],
          r"With $\lambda = 1$ the critic guesses in the middle cancel: $\hat A_t = G_t - V(s_t)$. "
          r"The TD error alone is the case $\lambda = 0$. "
          "If this was new, read [Generalized advantage estimation](07_gae.py), section 2."),
@@ -305,11 +305,11 @@ def quiz_cards():
          r"The answer +0.09 is the credit of the exact critic: turn 1 raised the chance of success. "
          "The answer 0 assumes that a right move is never blamed."),
         (1, "What do the credits of the exact critic add up to over one episode?",
-         "R - V(s_0)", ["0 in every episode", "R, the full reward"],
+         "R - V(s₀)", ["0 in every episode", "R, the full reward"],
          r"The credits $V(s_{k+1}) - V(s_k)$ telescope (T2), and the last value is the reward (T1). "
          "The answer 0 mixes this up with the mean credit of one state, which is 0. "
          "The answer R forgets the chance of success at the start."),
-        (2, "The critic knows only V(s_0), so κ = 0. You lower λ from 1 to 0 (D = 4, q = 0.6). What does the bias do?",
+        (2, "The critic knows only V($s_{0}$), so κ = 0. You lower λ from 1 to 0 (D = 4, q = 0.6). What does the bias do?",
          "It grows", ["It stays at 0", "It falls"],
          r"For $\lambda < 1$ the advantage uses $\hat V(s_{k+1})$, and this value depends on the move. "
          "A wrong critic then moves the mean: the bias grows from 0 to 0.90. "

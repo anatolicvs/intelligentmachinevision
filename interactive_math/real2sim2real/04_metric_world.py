@@ -205,7 +205,7 @@ def recall_cards():
         ("Why can SfM camera centres be aligned to ARKit centres by one similarity?",
          "SfM is right up to scale, rotation and shift (03). ARKit centres are metric and gravity-aligned."),
         ("How many RANSAC draws give a clean triple with confidence p when a share w lies on the plane?",
-         "N = log(1 - p) / log(1 - w^3). Halving w multiplies N by about 8."),
+         "N = log(1 - p) / log(1 - $w^{3}$). Halving w multiplies N by about 8."),
         ("How does the plugin pick the floor of an ARKit capture?",
          "The lowest large horizontal plane at least 0.9 m under the lowest camera (plugins/metric.py, lines 141 to 143)."),
         ("What does the kitchen scan use instead of a floor plane, and why?",
@@ -220,11 +220,11 @@ def given_truths():
     """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
     return [
         ("T1", "SVD: rotate, stretch, rotate",
-         "Every real matrix M equals U S V^T with orthogonal U and V and a diagonal S of non-negative numbers."),
+         "Every real matrix M equals U S $V^{\\top}$ with orthogonal U and V and a diagonal S of non-negative numbers."),
         ("T2", "Plane: unit normal and offset",
          "A plane is the set of points x with n . x + d = 0 for one unit normal n and one offset d."),
         ("T3", "Independent draws multiply",
-         "If each of k independent draws succeeds with probability w, all k succeed with probability w^k."),
+         "If each of k independent draws succeeds with probability w, all k succeed with probability $w^{k}$."),
     ]
 
 
@@ -249,9 +249,9 @@ def quiz_cards():
     Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
     """
     return [
-        ("footing", "Every real matrix has an SVD, M = U S V^T. What holds for U and V?",
+        ("footing", "Every real matrix has an SVD, M = U S $V^{\\top}$. What holds for U and V?",
          "They are orthogonal", ["They are diagonal", "They are equal", "They hold the singular values"],
-         "U and V are orthogonal, U^T U = I; the singular values sit in the diagonal S (T1). "
+         "U and V are orthogonal, $U^{\\top}$ U = I; the singular values sit in the diagonal S (T1). "
          "If this was new, read [ICP and the SVD alignment](../robotics/12_icp_procrustes.py), section 1."),
         ("footing", "An SVD alignment of two point sets returns a mirror, det R = -1. What should the fit do?",
          "Flip the sign of the last singular direction",
@@ -269,11 +269,11 @@ def quiz_cards():
          "A quarter would need a spread like 1/n."),
         (2, "Half of the points lie on the floor (w = 0.5). How many draws give a clean triple with 99 % confidence?",
          "35", ["7", "200", "3"],
-         "N = log(0.01) / log(1 - 0.5^3) = 34.5, so 35 draws (T3). "
-         "The answer 7 uses w instead of w^3: one clean point is not a clean triple."),
+         "N = log(0.01) / log(1 - $0.5^{3}$) = 34.5, so 35 draws (T3). "
+         "The answer 7 uses w instead of $w^{3}$: one clean point is not a clean triple."),
         (2, "The floor share drops from 0.5 to 0.25. How many times as many draws does the same confidence need?",
          "About 8 times", ["About 2 times", "About 4 times", "About 64 times"],
-         "The chance of a clean triple falls with w^3: from 0.125 to 0.0156, a factor of 8. "
+         "The chance of a clean triple falls with $w^{3}$: from 0.125 to 0.0156, a factor of 8. "
          "Twice would hold for single points, not triples."),
         (3, "A tabletop scan shows one large plane and no plane 0.4 m below it. Where does the plugin put the floor?",
          "0.75 m below the table top",

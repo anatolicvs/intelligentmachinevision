@@ -283,16 +283,16 @@ def recall_cards():
         ("What are the log odds of a probability p? What is p = 0.5 in log odds?",
          "l = log(p / (1 - p)) with the natural logarithm. p = 0.5 gives l = 0. The values p and 1 - p give l and -l."),
         ("Write the log-odds update of one cell for one reading.",
-         "l_t = l_{t-1} + inv_sensor(z_t) - l_0 with inv_sensor(z_t) = log(p(m|z_t) / (1 - p(m|z_t))). "
-         "Cells outside the beam keep l_{t-1}."),
-        ("Why does the update subtract l_0?",
-         "The inverse sensor model p(m|z_t) already holds the prior. Without -l_0 the prior would count once per reading."),
+         "$l_{t}$ = $l_{t-1}$ + inv_sensor($z_{t}$) - $l_{0}$ with inv_sensor($z_{t}$) = log(p(m|$z_{t}$) / (1 - p(m|$z_{t}$))). "
+         "Cells outside the beam keep $l_{t-1}$."),
+        ("Why does the update subtract $l_{0}$?",
+         "The inverse sensor model p(m|$z_{t}$) already holds the prior. Without -$l_{0}$ the prior would count once per reading."),
         ("How do you get the probability back from the log odds l?",
-         "p = 1 - 1/(1 + e^l) = e^l / (1 + e^l). It maps the whole real line onto (0, 1)."),
+         "p = 1 - 1/(1 + $e^{l}$) = $e^{l}$ / (1 + $e^{l}$). It maps the whole real line onto (0, 1)."),
         ("Why does the order of the readings not change the map? What breaks this?",
          "The log odds are a sum of terms, and a sum ignores their order. A clamp after each update breaks the sum."),
         ("When does a reading raise a cell, lower it, or leave it unchanged?",
-         "The reading adds inv_sensor(z) - l_0. This term is positive if p(m|z) > p(m) and negative if p(m|z) < p(m). "
+         "The reading adds inv_sensor(z) - $l_{0}$. This term is positive if p(m|z) > p(m) and negative if p(m|z) < p(m). "
          "Equal values add nothing."),
         ("Many camera views say yes or no to 'this object is a chair'. When is a majority vote the Bayes decision?",
          "When the views are independent, each is right with the same probability q > 0.5, and the prior is 0.5. "
@@ -357,19 +357,19 @@ def quiz_cards():
          "The cell at p = 0.5", ["The cell at p = 0.99", "Both by the same amount"],
          r"The slope $dp/dl = p\,(1-p)$ is largest at $p = 0.5$ (second derivation). "
          "Near 1 the same step barely moves p. Equal moves would hold on the log-odds scale, not on the p scale."),
-        (2, "The prior is p(m) = 0.3, and p_hit = 0.3. What does a hit do to a cell?",
+        (2, "The prior is p(m) = 0.3, and $p_{\\mathrm{hit}}$ = 0.3. What does a hit do to a cell?",
          "It changes nothing", ["It raises the cell", "It lowers the cell"],
          r"A hit adds $\text{inv\_sensor} - l_0 = \log(0.3/0.7) - \log(0.3/0.7) = 0$. "
          r"The inverse model already holds the prior. A hit raises a cell only if $p_{\text{hit}} > p(m)$."),
-        (2, "p_hit = 0.7, p_pass = 0.35 and p(m) = 0.5. How many passes undo one hit?",
+        (2, "$p_{\\mathrm{hit}}$ = 0.7, $p_{\\mathrm{pass}}$ = 0.35 and p(m) = 0.5. How many passes undo one hit?",
          "About 1.4", ["Exactly 1", "About 0.7"],
          r"A hit adds $\log(0.7/0.3) = 0.85$ and a pass adds $\log(0.35/0.65) = -0.62$. "
-         "So one hit weighs as much as 1.37 passes. Exactly 1 would need p_pass = 1 - p_hit."),
+         "So one hit weighs as much as 1.37 passes. Exactly 1 would need $p_{\\mathrm{pass}}$ = 1 - $p_{\\mathrm{hit}}$."),
         (3, "No clamp. You shuffle the 60 readings of the door cell. What happens to its final log odds?",
          "They stay the same", ["The last readings decide them", "They move towards 0"],
          r"Without a clamp, $l_T = l_0 + \sum_t (\text{inv\_sensor}(z_t) - l_0)$, and a sum ignores the order (T4). "
          "The last readings win only with a clamp."),
-        (3, "The door stays closed for 40 readings, then opens. Compared with no clamp, when does l_max = 4 free the cell?",
+        (3, "The door stays closed for 40 readings, then opens. Compared with no clamp, when does $l_{\\mathrm{max}}$ = 4 free the cell?",
          "After fewer passes", ["After more passes", "After the same number of passes"],
          r"The clamp stops the hits at $l_{\max} = 4$. Then 7 passes clear the cell. "
          "Without the clamp, 40 hits pile up 33.9, and 55 passes would be needed: more than the run holds."),

@@ -211,18 +211,18 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What is the second way to multiply two matrices, and why does LU need it?",
-         "A B = Σ_k (column k of A)(row k of B): a sum of column-times-row pieces. "
-         "LU peels one such piece off the matrix at each step: M = Σ C_k R_k = L U."),
+         "A B = $\\Sigma_{k}$ (column k of A)(row k of B): a sum of column-times-row pieces. "
+         "LU peels one such piece off the matrix at each step: M = Σ $C_{k}$ $R_{k}$ = L U."),
         ("What does one peeling step of LU do?",
          "It takes the pivot row as R, the pivot column divided by the pivot as C, and subtracts C R. "
          "This zeros the first row and the first column of the rest."),
         ("Why does LU swap rows?",
          "A zero pivot stops the peeling, and a tiny pivot gives huge multipliers that wipe out digits. "
-         "Partial pivoting moves the largest entry of the column into the pivot place, so |L_ij| ≤ 1."),
+         "Partial pivoting moves the largest entry of the column into the pivot place, so |$L_{ij}$| ≤ 1."),
         ("How do you solve A x = b once you have P A = L U?",
          "Forward substitution of L y = P b, then back substitution of U x = y. Each costs n² flops."),
         ("How does LU give the determinant?",
-         "det A = (−1)^(number of row swaps) times the product of the diagonal of U."),
+         "det A = (−1)${}^{number of row swaps}$ times the product of the diagonal of U."),
         ("Why factor once and solve many times?",
          "The factorization costs about 2n³/3 flops, each pair of triangular solves 2n². "
          "A new load needs only the solves; a new matrix needs a new factorization."),
@@ -281,11 +281,11 @@ def quiz_cards():
          r"Entry $(i, j)$ is row $i$ of $A$ times column $j$ of $B$ (T1). "
          "Column times row gives a whole matrix, not one entry: section 1 uses exactly that. "
          "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 1."),
-        (1, "M_11 = 2 and M_21 = 4. What is the first multiplier L_21?",
+        (1, "$M_{11}$ = 2 and $M_{21}$ = 4. What is the first multiplier $L_{21}$?",
          "2", ["0.5", "4", "8"],
          r"$C_1$ is column 1 divided by the pivot, so $L_{21} = 4 / 2 = 2$. "
          "The answer 0.5 divides the pivot by the entry. The answer 4 forgets to divide."),
-        (1, "Set M_11 = 0. The matrix keeps det M = -42. What does plain peeling do?",
+        (1, "Set $M_{11}$ = 0. The matrix keeps det M = -42. What does plain peeling do?",
          "It stops at peel 1", ["It runs through all three peels", "It stops at peel 3"],
          r"Peel 1 divides column 1 by the pivot $M_{11} = 0$. "
          r"If you expected all three peels, you trusted $\det M \ne 0$ to protect the peeling. "

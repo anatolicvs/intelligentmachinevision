@@ -339,19 +339,19 @@ def recall_cards():
         ("What does MPC do at every time step?",
          "It measures the state and solves the N-step problem from it. It applies only the first input, then repeats."),
         ("Which terminal cost makes the horizon length irrelevant when no limit binds?",
-         "P = P_inf, the solution of the DARE. The Riccati recursion then stays at P_inf, so K^(N) = K_inf for every N."),
+         "P = $P_{\\mathrm{inf}}$, the solution of the DARE. The Riccati recursion then stays at $P_{\\mathrm{inf}}$, so $K^{N}$ = $K_{\\mathrm{inf}}$ for every N."),
         ("Why does N = 2 without a terminal cost not bring the cart to the target?",
          "The input reaches the position only two steps later. "
-         "The gain K^(2) = [0, 1/(1+r)] brakes the speed and ignores the position."),
-        ("When does MPC with the limit |u_k| <= u_max and P = P_inf pick the clipped LQR input?",
+         "The gain $K^{2}$ = [0, 1/(1+r)] brakes the speed and ignores the position."),
+        ("When does MPC with the limit |$u_{k}$| <= $u_{\\mathrm{max}}$ and P = $P_{\\mathrm{inf}}$ pick the clipped LQR input?",
          "When its plan has no active limit after the first input. The rest of the plan is then plain LQR. "
-         "So J is one parabola in u_0, and the limits cut it at the clip. N = 1 is one such case. "
+         "So J is one parabola in $u_{0}$, and the limits cut it at the clip. N = 1 is one such case. "
          "MPC differs only when a plan meets the limit later, for example while braking."),
         ("What problem does linear MPC with input limits solve at each step?",
          "A convex quadratic program: quadratic cost, linear model, box limits on u. "
          "R = r > 0 makes it strictly convex, so it has exactly one minimizer."),
         ("Why can a longer horizon reduce the overshoot under a tight limit?",
-         "The tail cost x'P_inf x assumes braking without a limit, so it underprices the tail. "
+         "The tail cost x'$P_{\\mathrm{inf}}$ x assumes braking without a limit, so it underprices the tail. "
          "A longer plan sees that the weak motor cannot brake hard later. So it stops pushing earlier."),
     ]
 
@@ -422,14 +422,14 @@ def quiz_cards():
          r"With $\theta \le 1$ the tail underprices the future. The plan promises 76.02, below $x_0^\top P_\infty x_0 = 78.06$. "
          "No loop pays less than 78.06, and this one pays 78.53 (second derivation). "
          r"The trap 'what the loop pays' holds only for $\theta = 1$. Then every $N$ gives LQR, and both are 78.06."),
-        (2, "At u_max = 0.2 and d = 10 you raise N from 1 to 15, one step at a time. What does the overshoot do?",
+        (2, "At $u_{\\mathrm{max}}$ = 0.2 and d = 10 you raise N from 1 to 15, one step at a time. What does the overshoot do?",
          "It shrinks until N = 7, then stays flat",
          ["It shrinks at every step up to N = 15", "It stays the same for every N", "It grows with N"],
          "A longer plan sees the weak brakes earlier, so it stops pushing earlier. "
          "The overshoot falls from 1.95 at N = 1 to 0.31 at N = 7. At the start values the top speed is 1.4. "
          "Each step removes at most 0.2 of speed (T4), so braking takes 7 steps. "
          "A plan of 7 steps sees the whole braking. The trap 'every step' misses this end."),
-        (2, "At u_max = 1 and d = 10 the limit binds only while the cart speeds up. "
+        (2, "At $u_{\\mathrm{max}}$ = 1 and d = 10 the limit binds only while the cart speeds up. "
             "How do MPC and clipped LQR compare?",
          "They move the same way", ["MPC passes the target by less", "MPC passes the target by more"],
          "MPC differs from the clip only when a plan meets the limit after its first input. "

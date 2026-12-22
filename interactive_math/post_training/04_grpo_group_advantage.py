@@ -191,18 +191,18 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("How does GRPO compute the advantage of completion i, and what is the sum over the group?",
-         "A_i = R_i - mean(R) over the G completions of one prompt. The sum is always 0. "
+         "$A_{i}$ = $R_{i}$ - mean(R) over the G completions of one prompt. The sum is always 0. "
          "The GRPO paper also divides by the standard deviation of the group; the cookbook does not."),
         ("k of G completions are right, with rewards 1 and 0. What are the advantages?",
          "Right: 1 - k/G. Wrong: -k/G. After a division by the standard deviation, right: sqrt((1 - q)/q) with q = k/G. "
          "So a rare success gets a much larger advantage."),
         ("The group mean holds the sample itself. What does that do to the expected gradient?",
          "It shrinks the gradient by the factor 1 - 1/G and keeps its direction. "
-         "The G - 1 other rewards are independent of y_i and add nothing; its own reward adds -1/G."),
+         "The G - 1 other rewards are independent of $y_{i}$ and add nothing; its own reward adds -1/G."),
         ("When does a group carry no signal, and how often does it happen for binary rewards?",
-         "When all rewards are equal: every advantage is 0. With success probability p the chance is p^G + (1 - p)^G."),
+         "When all rewards are equal: every advantage is 0. With success probability p the chance is $p^{G}$ + (1 - p)${}^{G}$."),
         ("Your log shows accuracy 50 % and a skip ratio of 60 %. What do the prompts look like?",
-         "They are a mix of easy and hard prompts. The skip probability p^G + (1 - p)^G is convex in p. "
+         "They are a mix of easy and hard prompts. The skip probability $p^{G}$ + (1 - p)${}^{G}$ is convex in p. "
          "So a mix skips at least as many groups as its mean p predicts."),
         ("What does dynamic sampling do, what does it cost, and does it turn the gradient?",
          "It draws new prompts until B groups have a signal or a cap is reached. Skipped groups still cost generation time. "

@@ -181,7 +181,7 @@ def given_truths():
         ("T3", "A box contains its content",
          "A ray that misses a box misses everything inside that box."),
         ("T4", "k halvings reach one",
-         "A set of 2^k items has one item left after k halvings."),
+         "A set of $2^{k}$ items has one item left after k halvings."),
     ]
 
 

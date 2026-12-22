@@ -199,17 +199,17 @@ def recall_cards():
         ("What are the two columns of the 2D rotation R(θ)?",
          "Where the x and y axes land: (cos θ, sin θ) and (−sin θ, cos θ)."),
         ("Why is the inverse of a rotation its transpose?",
-         "Entry (i, j) of R^T R is the dot product of columns i and j. The columns have unit length "
-         "and stand at a right angle, so R^T R = I. Thus R^T undoes R."),
-        ("T_AB takes a point from which frame to which frame?",
-         "It takes the coordinates in frame B to the coordinates in frame A: p̃_A = T_AB p̃_B, with p̃ = (p_x, p_y, 1). "
-         "In a chain the inner letters cancel: T_AC = T_AB T_BC."),
+         "Entry (i, j) of $R^{\\top}$ R is the dot product of columns i and j. The columns have unit length "
+         "and stand at a right angle, so $R^{\\top}$ R = I. Thus $R^{\\top}$ undoes R."),
+        ("$T_{AB}$ takes a point from which frame to which frame?",
+         "It takes the coordinates in frame B to the coordinates in frame A: $\\tilde{p}_{A}$ = $T_{AB}$ $\\tilde{p}_{B}$, with p̃ = ($p_{x}$, $p_{y}$, 1). "
+         "In a chain the inner letters cancel: $T_{AC}$ = $T_{AB}$ $T_{BC}$."),
         ("Write the inverse of T = [R t; 0 1] in closed form.",
-         "T^-1 = [R^T, −R^T t; 0 1]. The offset −R^T t is the old origin, seen from the moved frame."),
-        ("You know T_WB and T_WL. Which product gives T_BL, the laser seen from the robot?",
-         "T_BL = T_WB^-1 T_WL = T_BW T_WL: back from B to the world, then forward to L. The inner letters W cancel."),
+         "$T^{-1}$ = [$R^{\\top}$, −$R^{\\top}$ t; 0 1]. The offset −$R^{\\top}$ t is the old origin, seen from the moved frame."),
+        ("You know $T_{WB}$ and $T_{WL}$. Which product gives $T_{BL}$, the laser seen from the robot?",
+         "$T_{BL}$ = $T_{WB}^{-1}$ $T_{WL}$ = $T_{BW}$ $T_{WL}$: back from B to the world, then forward to L. The inner letters W cancel."),
         ("Do two rotations commute?",
-         "In the plane, yes: R(a) R(b) = R(a + b). In 3D, not in general: R_x(α) R_y(β) ≠ R_y(β) R_x(α) "
+         "In the plane, yes: R(a) R(b) = R(a + b). In 3D, not in general: $R_{x}$(α) $R_{y}$(β) ≠ $R_{y}$(β) $R_{x}$(α) "
          "unless an angle is 0, or both are 180°. Turns about one axis still commute. "
          "For small angles the two orders differ by about |αβ|, with both angles in radians."),
     ]
@@ -272,7 +272,7 @@ def quiz_cards():
          r"So $R\,p = 1 \cdot (0, 1) + 2 \cdot (-1, 0) = (-2, 1)$ (T2). "
          r"The answer (2, -1) turns clockwise: that is $R^\top p$. The answer (2, 1) swaps the coordinates, a mirror."),
         (1, "You know R p for a turn R by 30°. Which product gives back p?",
-         "R^T times R p", ["R times R p", "-R times R p"],
+         "Rᵀ times R p", ["R times R p", "-R times R p"],
          r"The columns of $R$ have unit length and stand at a right angle (T3). So $R^\top R = I$. "
          r"The answer $R\,R\,p$ turns twice as far: it returns $p$ only for a half turn. "
          r"The minus sign adds a half turn, so $-R\,R\,p$ misses $p$ as well."),
@@ -281,7 +281,7 @@ def quiz_cards():
          r"The inverse pose has the offset $-R^\top t$ (second derivation). Here $R^\top t = (0, -1)$, so $-R^\top t = (0, 1)$. "
          r"The answer $(-1, 0)$ is $-t$: it forgets to turn the offset into the robot frame. "
          "The answer (0, -1) drops the minus sign."),
-        (2, "You swap the product: T_BL T_WB instead of T_WB T_BL. What changes?",
+        (2, "You swap the product: $T_{BL}$ $T_{WB}$ instead of $T_{WB}$ $T_{BL}$. What changes?",
          "Only the offset", ["Only the heading", "Nothing"],
          "Turns in the plane commute, so the headings add in both orders. "
          r"The offsets differ: $R_1 t_2 + t_1$ against $R_2 t_1 + t_2$ (second derivation). "
@@ -1196,7 +1196,7 @@ def _(check_order, mo):
 def _(mo):
     mo.accordion(
         {
-            "Derivation: the columns of R(θ)": mo.md(r"""
+            r"Derivation: the columns of $R(\theta)$": mo.md(r"""
             Why start with the two axes? A turn keeps sums and multiples (T2), so the axes fix every point.
             The x axis $e_1 = (1, 0)$ turned by $\theta$ lands at $(\cos\theta, \sin\theta)$.
             This is the definition of cosine and sine on the unit circle (T1).

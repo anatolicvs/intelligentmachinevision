@@ -348,20 +348,20 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What does one attention output compute?",
-         "A weighted average of the values: o = sum_i a_i v_i, with the weights a = softmax(q . k_i / sqrt(d))."),
+         "A weighted average of the values: o = $\\sum_{i}$ $a_{i}$ $v_{i}$, with the weights a = softmax(q . $k_{i}$ / sqrt(d))."),
         ("Why does attention divide the scores by sqrt(d)?",
          "Entries of mean 0 and variance 1 give Var(q . k) = d. The scale brings the variance back to 1, "
          "so the softmax does not saturate."),
         ("What does a mask do to the attention weights?",
          "A hidden key gets the score -infinity and the weight 0. The visible weights grow but keep their ratios "
-         "e^(s_i - s_j), and they still sum to 1."),
+         "$e^{s_i - s_j}$, and they still sum to 1."),
         ("What happens when a query gets longer?",
          "Each score is proportional to |q|, so the gaps between the scores grow and the softmax sharpens. "
-         "The weights move to the key with the largest q . k_i. Tied keys share them equally. "
+         "The weights move to the key with the largest q . $k_{i}$. Tied keys share them equally. "
          "A zero query gives equal weights."),
         ("What is the Jacobian of the softmax, and when does it vanish?",
-         "da_i/ds_j = a_i (delta_ij - a_j). It vanishes when one weight is 1: no gradient reaches the scores."),
-        ("In softmax(Q K^T / sqrt(d)) V, what does row i of the softmax hold?",
+         "$da_{i}$/$ds_{j}$ = $a_{i}$ ($\\delta_{ij}$ - $a_{j}$). It vanishes when one weight is 1: no gradient reaches the scores."),
+        ("In softmax(Q $K^{\\top}$ / sqrt(d)) V, what does row i of the softmax hold?",
          "The weights of query i over all keys. They sum to 1. Each weight is positive, or 0 for a key that a mask hides."),
         ("Two instructions differ only in their last word. Why are their mean-pooled vectors of a causal encoder so close?",
          "The causal mask hides the last word from all earlier positions, so only 1 of T hidden states differs. "

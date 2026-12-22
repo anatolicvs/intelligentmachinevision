@@ -238,11 +238,11 @@ def quiz_cards():
          r"$-\nabla f$ points downhill the fastest, so a small step lowers $f$. "
          "Moving to the nearest critical point of any type is what Newton does, the trap of section 1. "
          "If this was new, read [Least squares](../foundations/07_least_squares.py), section 3."),
-        (1, "k_r = 6. At the stop behind the obstacle, H has the eigenvalues −2.32 and 8.39. What kind of point is it?",
+        (1, "$k_{r}$ = 6. At the stop behind the obstacle, H has the eigenvalues −2.32 and 8.39. What kind of point is it?",
          "A saddle", ["A minimum", "A maximum"],
          "Mixed signs: f climbs along one eigenvector and falls along the other. "
          "A minimum needs every eigenvalue positive. A zero gradient alone does not make the goal."),
-        (1, "k_r = 6. Newton starts a little off the axis, behind the obstacle. Where does it end?",
+        (1, "$k_{r}$ = 6. Newton starts a little off the axis, behind the obstacle. Where does it end?",
          "On the saddle", ["On the goal", "On the maximum"],
          r"Newton solves $\nabla f = 0$, and the saddle is the nearest solution. "
          "Gradient descent from the same start escapes sideways and reaches the goal. Newton does not tell a minimum from a saddle."),

@@ -182,13 +182,13 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What does bisection need, and what does it guarantee?",
-         "A bracket [a, b] with a sign change of a continuous f. Each step halves the bracket, so after k steps the root is within (b − a)/2^(k+1)."),
+         "A bracket [a, b] with a sign change of a continuous f. Each step halves the bracket, so after k steps the root is within (b − a)/$2^{k+1}$."),
         ("How fast does Newton converge near a simple root?",
-         "Quadratically: e_{k+1} ≈ |f''/(2f')| e_k². The number of correct digits roughly doubles per step."),
+         "Quadratically: $e_{k+1}$ ≈ |f''/(2f')| $e_{k}$². The number of correct digits roughly doubles per step."),
         ("When does Newton fail on a scalar equation?",
          "Near a flat spot, f' ≈ 0: the tangent step is huge and can leave the region. It can also converge to a different root than the one you want."),
         ("What is the loop-closure equation of a four-bar linkage?",
-         "b e^{iθ₂} + c e^{iθ₃} − d e^{iθ₄} − a = 0: walking around the loop returns to the start. Two real equations for θ₃ and θ₄."),
+         "b $e^{i\\theta ₂}$ + c $e^{i\\theta ₃}$ − d $e^{i\\theta ₄}$ − a = 0: walking around the loop returns to the start. Two real equations for θ₃ and θ₄."),
         ("When is the four-bar Jacobian singular?",
          "det J = c d sin(θ₃ − θ₄) = 0: coupler and rocker lie on one line. That is the toggle position, where the two assemblies meet."),
         ("Which assembly does Newton-Raphson find?",

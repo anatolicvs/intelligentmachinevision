@@ -15,6 +15,7 @@ import hashlib
 import importlib.util
 import json
 import pathlib
+import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -37,6 +38,8 @@ def cards_of(path: pathlib.Path) -> list[tuple[str, str]]:
 
 
 def tsv_field(text: str) -> str:
+    """One field for Anki, which writes a formula as \\(...\\) and not as $...$."""
+    text = re.sub(r"\$([^$]+)\$", r"\\(\1\\)", text)
     return text.replace("\t", " ").replace("\r", " ").replace("\n", "<br>")
 
 

@@ -152,7 +152,7 @@ def recall_cards():
         ("Why does multiplying a raw quaternion by 2 change nothing?",
          "The renderer divides q by its length before it builds R."),
         ("A rigid motion A, t moves a Gaussian. What happens to mean, quaternion and scales?",
-         "Mean becomes A mu + t, quaternion becomes q_A q, scales stay. The covariance becomes A Sigma A^T."),
+         "Mean becomes A mu + t, quaternion becomes $q_{A}$ q, scales stay. The covariance becomes A Sigma $A^{\\top}$."),
         ("Why does the export put the turn into a USD prim transform instead of into the arrays?",
          "The renderer applies the prim transform to the whole Gaussian, its view directions included. Baked arrays also need a rotation of the SH."),
         ("How does the degree-1 SH band change under a turn A of the world?",
@@ -197,9 +197,9 @@ def quiz_cards():
     """
     return [
         ("footing", "A Gaussian has covariance Sigma. You apply the linear map A to all its points. What is the new covariance?",
-         "A Sigma A^T", ["A Sigma", "Sigma, unchanged", "A^T Sigma A"],
-         "A linear map of a Gaussian gives a Gaussian with covariance A Sigma A^T (T2). The order matters: "
-         "A^T Sigma A belongs to the inverse direction. If this was new, read "
+         "A Sigma Aᵀ", ["A Sigma", "Sigma, unchanged", "Aᵀ Sigma A"],
+         "A linear map of a Gaussian gives a Gaussian with covariance A Sigma $A^{\\top}$ (T2). The order matters: "
+         "$A^{\\top}$ Sigma A belongs to the inverse direction. If this was new, read "
          "[Gaussian splatting](30_gaussian_splatting.py), section 1."),
         ("footing", "The testbed world is +Z up. An ARKit world is +Y up. Which axis of the testbed is ARKit up?",
          "+z", ["+y", "-y", "-z"],
@@ -211,12 +211,12 @@ def quiz_cards():
          "The size of a raw quaternion carries no meaning."),
         (1, "The file stores the log scale -3 for one axis. What is the standard deviation along that axis?",
          "0.0498 m", ["-3 m", "0.001 m", "0.95 m"],
-         "The activation is exp: e^-3 = 0.0498 m. Reading -3 as metres skips the activation; 0.95 is the sigmoid of 3, "
+         "The activation is exp: $e^{-3}$ = 0.0498 m. Reading -3 as metres skips the activation; 0.95 is the sigmoid of 3, "
          "the opacity rule."),
         (2, "You turn the world by 90 degrees about z. What happens to the three standard deviations of a Gaussian?",
          "They stay the same", ["They swap x and y", "They turn into negative numbers", "They grow by the factor sqrt(2)"],
          "A rigid turn moves the axes of the Gaussian, not their lengths: s stays and the quaternion takes the turn. "
-         "Swapping s_x and s_y would also need a change of R: that bookkeeping is the quaternion's job."),
+         "Swapping $s_{x}$ and $s_{y}$ would also need a change of R: that bookkeeping is the quaternion's job."),
         (3, "You turn the arrays of a splat by 90 degrees but keep its SH coefficients. A camera looks from where the bright side now is. What does it see?",
          "The colour of a side 90 degrees away",
          ["The bright side, as before the turn", "A black spot where the lobe was", "The mean colour from every side"],

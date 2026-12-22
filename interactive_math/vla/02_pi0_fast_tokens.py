@@ -364,7 +364,7 @@ def quiz_cards():
          "A smooth curve looks like a few slow cosines, so the low frequencies carry its energy. "
          "'Evenly' holds for white noise, not for a smooth motion. "
          "If this was new, read [Action tokenization](../learning/02_action_tokenization.py), section 2."),
-        ("footing", "FAST rounds γ times C_k to an integer, with γ = 10. How far can one coefficient C_k move at most?",
+        ("footing", "FAST rounds γ times $C_{k}$ to an integer, with γ = 10. How far can one coefficient $C_{k}$ move at most?",
          "0.05", ["0.10", "0.50", "1.00"],
          r"The integers lie $1/\gamma = 0.1$ apart in units of $C_k$. Rounding moves by at most half of that: 0.05 (T2). "
          "0.1 is a full step, the error of a floor rule. "

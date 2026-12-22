@@ -394,7 +394,7 @@ def recall_cards():
         ("What does each of the three PID terms look at?",
          "P: the error now. I: the sum of the past errors. D: the speed of the error."),
         ("PD control moves a mass m. What are the natural frequency and the damping ratio?",
-         "omega_n = sqrt(Kp / m) and zeta = Kd / (2 sqrt(Kp m)). At zeta = 1 the swing stops. "
+         "$\\omega_{n}$ = sqrt(Kp / m) and zeta = Kd / (2 sqrt(Kp m)). At zeta = 1 the swing stops. "
          "Above Kd = 2 sqrt(Kp m), a larger Kd only slows the mass."),
         ("What is the overshoot of an underdamped step response, and what sets how fast the peaks fade?",
          "Overshoot = exp(-pi zeta / sqrt(1 - zeta^2)). The peaks fade as exp(-Kd t / (2m)), so only Kd / m sets the fade."),
@@ -402,13 +402,13 @@ def recall_cards():
          "PD stops d / Kp short. With I, the mass can rest only where e = 0. There Ki times the integral equals d. "
          "On the way the I term can overshoot d."),
         ("When is PID on a mass m stable?",
-         "When all gains are positive and Ki < Kp Kd / m. This is the Routh-Hurwitz test on m s^3 + Kd s^2 + Kp s + Ki. "
+         "When all gains are positive and Ki < Kp Kd / m. This is the Routh-Hurwitz test on m $s^{3}$ + Kd $s^{2}$ + Kp s + Ki. "
          "In a swing the I term acts like negative damping. At the bound it cancels Kd."),
         ("Why does a faster control loop make the D term noisier?",
          "The D term divides the difference of two errors by dt. The difference of two noisy readings has the "
-         "standard deviation sqrt(2) sigma. So sigma_D = sqrt(2) Kd sigma / dt grows when dt shrinks."),
+         "standard deviation sqrt(2) sigma. So $\\sigma_{D}$ = sqrt(2) Kd sigma / dt grows when dt shrinks."),
         ("Read PD as a chain of two loops. Which loop must be faster, and by how much?",
-         "u = Kd (v_c - y') with v_c = (Kp / Kd) e. The inner speed loop has the rate Kd / m, the outer loop Kp / Kd. "
+         "u = Kd ($v_{c}$ - y') with $v_{c}$ = (Kp / Kd) e. The inner speed loop has the rate Kd / m, the outer loop Kp / Kd. "
          "zeta = 1/2 sqrt(inner / outer), so zeta = 1 needs an inner loop four times faster than the outer loop."),
         ("How does PD press on a wall with a chosen force, and why use a soft spring?",
          "At rest only the P term acts: F = Kp Delta, with the set point Delta behind the wall. A wall error delta "
@@ -470,34 +470,34 @@ def quiz_cards():
          "The noise does not cancel: the two readings carry independent noise, not the same noise. "
          "The answer 2σ adds the standard deviations instead of the variances. "
          "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
-        (1, "PD moves a mass of 2 kg with K_p = 8 N/m. Which K_d gives the damping ratio ζ = 1?",
+        (1, "PD moves a mass of 2 kg with $K_{p}$ = 8 N/m. Which $K_{d}$ gives the damping ratio ζ = 1?",
          "8 N s/m", ["4 N s/m", "16 N s/m", "5.66 N s/m"],
          r"$\zeta = K_d / (2\sqrt{K_p m}) = 1$ needs $K_d = 2\sqrt{8 \cdot 2} = 8$ N s/m. There the swing stops. "
          r"The answer 4 forgets the factor 2, and 16 takes $2 K_p$ without the square root. "
          r"The answer 5.66 is $2\sqrt{8}$: it forgets the mass."),
-        (1, "At K_p = 4, K_d = 1 and m = 1 the mass swings. You raise K_p to 9. How fast do the peaks fade now?",
+        (1, "At $K_{p}$ = 4, $K_{d}$ = 1 and m = 1 the mass swings. You raise $K_{p}$ to 9. How fast do the peaks fade now?",
          "As fast as before", ["Faster than before", "Slower than before"],
          r"While $\zeta < 1$ the peaks fade at the rate $K_d/(2m) = 0.5$ per second, for any $K_p$. "
          r"The stiffer spring swings faster: $\omega_n$ goes from 2 to 3 rad/s. "
          r"It also overshoots more, as $\zeta$ falls from 0.25 to 0.17. "
          "Faster swings are not faster fading: only the damper and the mass set the fade."),
-        (2, "A load d = 3 N acts on a mass under PD with K_p = 12 N/m. Where does the mass stop?",
+        (2, "A load d = 3 N acts on a mass under PD with $K_{p}$ = 12 N/m. Where does the mass stop?",
          "0.25 m short of r", ["Right at r", "4 m short of r", "36 m short of r"],
          r"At rest the state is constant (T3), so $\dot e = 0$ and the D term vanishes. "
          r"The P term alone holds the load: $K_p e = d$ gives $e = 3/12 = 0.25$ m. "
          "Right at r is the promise of the I term, not of PD. The answer 4 m divides the wrong way, and 36 m multiplies."),
-        (2, "PID moves a mass of 2 kg with K_p = 6 N/m and K_d = 4 N s/m. Which K_i keeps the loop stable?",
-         "0 < K_i < 12", ["0 < K_i < 6", "0 < K_i < 24", "Any K_i > 0"],
+        (2, "PID moves a mass of 2 kg with $K_{p}$ = 6 N/m and $K_{d}$ = 4 N s/m. Which $K_{i}$ keeps the loop stable?",
+         "0 < Kᵢ < 12", ["0 < Kᵢ < 6", "0 < Kᵢ < 24", "Any Kᵢ > 0"],
          r"The Routh-Hurwitz test gives $0 < K_i < K_p K_d / m = 6 \cdot 4 / 2 = 12$ (second derivation). "
          r"Above 12 a pole has a positive real part, and its term grows (T2). "
-         "The answer Any K_i > 0 treats the I term as harmless. In a swing it acts like negative damping. "
+         "The answer Any $K_{i}$ > 0 treats the I term as harmless. In a swing it acts like negative damping. "
          r"The bound 6 compares $K_i$ with $K_p$ alone, and the bound 24 forgets the mass."),
-        (3, "K_d = 2 N s/m, σ = 0.02 m and Δt = 0.005 s. How large is the D-term noise of the readings?",
+        (3, "$K_{d}$ = 2 N s/m, σ = 0.02 m and Δt = 0.005 s. How large is the D-term noise of the readings?",
          "11.31 N", ["8.00 N", "16.00 N", "0.06 N"],
          r"$\sigma_D = \sqrt 2\,K_d\,\sigma/\Delta t = \sqrt 2 \cdot 2 \cdot 0.02 / 0.005 \approx 11.31$ N. "
          r"The answer 16 adds the standard deviations of the two readings; the variances add (T4). "
          r"The answer 8 forgets the second reading, and 0.06 forgets the division by $\Delta t$."),
-        (3, "K_p = 4 and K_d = 3. The loop runs ten times faster: Δt goes from 0.01 s to 0.001 s. "
+        (3, "$K_{p}$ = 4 and $K_{d}$ = 3. The loop runs ten times faster: Δt goes from 0.01 s to 0.001 s. "
             "What happens to the ratio of D-term noise to P-term noise?",
          "It grows ten times", ["It shrinks ten times", "It stays the same"],
          r"The ratio is $\sqrt 2\,K_d/(K_p\,\Delta t)$. It goes from 106 to 1061. "

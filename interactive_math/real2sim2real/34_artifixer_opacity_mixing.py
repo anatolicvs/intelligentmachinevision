@@ -174,16 +174,16 @@ def refine_defaults():
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("What is ArtiFixer's opacity-mixed source z_0?",
-         "z_0 = O z_deg + (1 - O) eps: the latent of the render where the opacity O is high, Gaussian noise where it is low."),
+        ("What is ArtiFixer's opacity-mixed source $z_{0}$?",
+         "$z_{0}$ = O $z_{\\mathrm{deg}}$ + (1 - O) eps: the latent of the render where the opacity O is high, Gaussian noise where it is low."),
         ("Why does starting from the render alone (O = 1 everywhere) fail in empty regions?",
          "The empty render is 0 for every sample, a Dirac mass. A deterministic flow maps it to one value: no variety."),
         ("Why does starting from pure noise (O = 0) lose consistency in seen regions?",
          "The source then carries no trace of the render, so the generated value is a fresh draw of the target."),
         ("What does a flow-matching network learn, in one formula?",
-         "v(z, t) = E[z_1 - z_0 given z_t = z]: the mean straight-line velocity of all pairs that pass through z at time t."),
+         "v(z, t) = E[$z_{1}$ - $z_{0}$ given $z_{t}$ = z]: the mean straight-line velocity of all pairs that pass through z at time t."),
         ("What does one step of ArtiFixer's few-step sampler do?",
-         "Predict the clean value z_hat = z_t + sigma v(z_t, t), then re-noise it toward a fresh opacity-mixed draw at the next sigma."),
+         "Predict the clean value $z_{\\mathrm{hat}}$ = $z_{t}$ + sigma v($z_{t}$, t), then re-noise it toward a fresh opacity-mixed draw at the next sigma."),
         ("Why does the opacity map pass through a max pool before the mixing?",
          "A latent cell counts as seen if any of its pixels is seen, so no rendered content is lost in the mix."),
     ]
@@ -194,12 +194,12 @@ def given_truths():
     """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
     return [
         ("T1", "Straight path, constant velocity",
-         "The path z_t = (1 - t) z_0 + t z_1 moves with the constant velocity z_1 - z_0."),
+         "The path $z_{t}$ = (1 - t) $z_{0}$ + t $z_{1}$ moves with the constant velocity $z_{1}$ - $z_{0}$."),
         ("T2", "Conditional mean minimizes squared error",
-         "Among all functions of z_t and t, the conditional mean of z_1 - z_0 given z_t and t has the smallest "
-         "expected squared error to z_1 - z_0."),
+         "Among all functions of $z_{t}$ and t, the conditional mean of $z_{1}$ - $z_{0}$ given $z_{t}$ and t has the smallest "
+         "expected squared error to $z_{1}$ - $z_{0}$."),
         ("T3", "Mixed source mean and variance",
-         "For eps ~ N(0, 1), a fixed number a and a fixed o in [0, 1], o a + (1 - o) eps has mean o a and variance (1 - o)^2."),
+         "For eps ~ N(0, 1), a fixed number a and a fixed o in [0, 1], o a + (1 - o) eps has mean o a and variance (1 - o)${}^{2}$."),
         ("T4", "Gaussian conditioning is linear",
          "For a jointly Gaussian pair (X, Y) with Var(X) > 0, the mean of Y given X = x is E[Y] + Cov(X, Y) / Var(X) (x - E[X])."),
     ]
@@ -224,11 +224,11 @@ def quiz_cards():
     Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
     """
     return [
-        ("footing", "On the path z_t = (1 - t) z_0 + t z_1, what is the velocity dz_t / dt?",
-         "z_1 - z_0", ["z_1", "(1 - t) z_0", "z_t / t"],
-         "Differentiate in t: -z_0 + z_1. It does not depend on t, so every point of the path moves at the same speed. "
+        ("footing", "On the path $z_{t}$ = (1 - t) $z_{0}$ + t $z_{1}$, what is the velocity dz_t / dt?",
+         "z₁ - z₀", ["z₁", "(1 - t) z₀", "zₜ / t"],
+         "Differentiate in t: -$z_{0}$ + $z_{1}$. It does not depend on t, so every point of the path moves at the same speed. "
          "If this was new, read [Diffusion and flow matching](../learning/03_diffusion_flow.py), section 3. "
-         "That notebook names the noise x_1 and the data x_0, the other way round."),
+         "That notebook names the noise $x_{1}$ and the data $x_{0}$, the other way round."),
         ("footing", "A network predicts y from x and trains on squared error. What does it learn for one x?",
          "The mean of y at that x",
          ["The most frequent y at that x", "The median of y at that x", "One random y at that x"],
@@ -248,7 +248,7 @@ def quiz_cards():
          "The error grows to the gap between two random draws."),
         (2, "One step from t = 0 on an empty pixel with O < 1. Where do all samples land?",
          "On the mean of the target", ["On the nearest mode", "Spread over both modes", "On the render value 0"],
-         "One step returns z_hat = E[z_1 given z_0]. In an empty pixel z_0 says nothing about z_1, so z_hat is the target mean (T2)."),
+         "One step returns $z_{\\mathrm{hat}}$ = E[$z_{1}$ given $z_{0}$]. In an empty pixel $z_{0}$ says nothing about $z_{1}$, so $z_{\\mathrm{hat}}$ is the target mean (T2)."),
         (2, "The code default is 4 steps with shift 5. At which time t does the last step start?",
          "t = 0.375", ["t = 0.75", "t = 0.25", "t = 0.9375"],
          "The raw levels are 1, 0.75, 0.5, 0.25. The shift maps 0.25 to 5 * 0.25 / (1 + 4 * 0.25) = 0.625, "
@@ -823,7 +823,7 @@ def _(mo):
             The sum of weight times conditional mean is $v(z_t, t)$ (T2).
             The test `test_velocity_matches_a_binned_regression` compares it with 400,000 sampled pairs.
             """),
-            "Derivation: why O = 1 on an empty pixel gives one value": mo.md(r"""
+            "Derivation: why $O = 1$ on an empty pixel gives one value": mo.md(r"""
             Why does variety vanish? With $O = 1$ and $z_{\text{deg}} = 0$, T3 gives a source with mean 0 and variance 0.
             Every sample starts at the same point. The flow is an ordinary differential equation, so one start has one end.
             Which end? At $t = 0$ the start says nothing about $z_1$, so $v = E[z_1] - 0$.

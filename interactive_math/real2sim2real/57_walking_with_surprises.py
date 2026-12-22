@@ -166,7 +166,7 @@ def recall_cards():
     m, c = measured(), code_constants()
     return [
         ("What is the centre of mass of a robot made of parts?",
-         "The mass-weighted mean of the centres of the parts: x = sum m_i x_i / sum m_i."),
+         "The mass-weighted mean of the centres of the parts: x = sum $m_{i}$ $x_{i}$ / sum $m_{i}$."),
         ("The G1 raises its right arm straight forward. How far does its whole centre of mass move?",
          f"About {m['com_dx_arm_m'] * 100:.1f} cm: {m['arm_kg']} kg of arm moves {m['arm_dx_m']} m, "
          f"divided by {m['total_kg']} kg."),

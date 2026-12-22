@@ -88,7 +88,7 @@ def recall_cards():
         ("What does a depth buffer do at each pixel?",
          "It keeps the smallest depth so far and the color or object id of that surface."),
         ("How does the step of a classic b-bit depth buffer grow with depth?",
-         "With the square of z: about z^2 / (near 2^b) when far is large."),
+         "With the square of z: about $z^{2}$ / (near $2^{b}$) when far is large."),
         ("Two surfaces flicker through each other in a simulated camera. What do you change first?",
          "Move the near plane away from the camera. The step falls in proportion to 1/near."),
     ]
@@ -105,7 +105,7 @@ def given_truths():
         ("T3", "Plane: one linear equation",
          "The points of a plane satisfy a X + b Y + c Z = h with four fixed numbers a, b, c and h."),
         ("T4", "b bits, 2^b values",
-         "A number with b bits has exactly 2^b different values."),
+         "A number with b bits has exactly $2^{b}$ different values."),
     ]
 
 
@@ -150,7 +150,7 @@ def quiz_cards():
          "With equal corner depths both blends give the same number. A tilt in depth makes them differ."),
         (3, "You move the near plane from 1 cm to 10 cm. The far plane is very far away. What happens to the depth step?",
          "It becomes 10 times smaller", ["It becomes 10 times larger", "It stays the same", "It becomes 100 times smaller"],
-         "The step is about z squared over near times 2^b. The near plane is the strongest handle on it."),
+         "The step is about z squared over near times $2^{b}$. The near plane is the strongest handle on it."),
         (3, "A finger covers half of a cup in a rendered image. What does the object mask of the cup hold?",
          "Only the visible half of the cup", ["The whole outline of the cup", "The finger and the cup together"],
          "The mask holds the pixels where the cup won the depth test. The hidden half lost to the finger."),

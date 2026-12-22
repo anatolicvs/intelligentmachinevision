@@ -320,22 +320,22 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the forward process of DDPM in one jump. Why the square roots?",
-         "x_t = sqrt(abar_t) x_0 + sqrt(1 - abar_t) eps. The squares of the two factors add to 1, "
+         "$x_{t}$ = sqrt($\\bar\\alpha_{t}$) $x_{0}$ + sqrt(1 - $\\bar\\alpha_{t}$) eps. The squares of the two factors add to 1, "
          "so actions with variance 1 keep variance 1."),
         ("What is SNR(t), and why does it matter more than the step t?",
-         "SNR(t) = abar_t / (1 - abar_t): signal power over noise power. "
-         "Within DDPM schedules, equal SNR gives the same density of x_t. "
+         "SNR(t) = $\\bar\\alpha_{t}$ / (1 - $\\bar\\alpha_{t}$): signal power over noise power. "
+         "Within DDPM schedules, equal SNR gives the same density of $x_{t}$. "
          "The straight path gives a scaled copy of that density (Kingma et al. 2021). "
          "A schedule only maps the step t to an SNR."),
-        ("Two action modes at -m and +m with spread s, and m > s. Below which SNR does x_t show only one peak?",
-         "Below SNR = 1 / (m^2 - s^2). The threshold depends on the actions only, not on the schedule. "
-         "For m <= s, x_t has one peak at every SNR."),
+        ("Two action modes at -m and +m with spread s, and m > s. Below which SNR does $x_{t}$ show only one peak?",
+         "Below SNR = 1 / ($m^{2}$ - $s^{2}$). The threshold depends on the actions only, not on the schedule. "
+         "For m <= s, $x_{t}$ has one peak at every SNR."),
         ("What does a flow-matching network learn at a point (x, t)?",
-         "The average velocity of all straight paths through that point: E[x_1 - x_0 | x_t = x]. "
+         "The average velocity of all straight paths through that point: E[$x_{1}$ - $x_{0}$ | $x_{t}$ = x]. "
          "Not the velocity of one pair."),
         ("Why does one Euler step from t = 1 give the mean action?",
-         "With independent training pairs, the point at t = 1 is pure noise and tells nothing about x_0. "
-         "So vhat(x, 1) = x - E[x_0], and x - vhat(x, 1) = E[x_0] for every start."),
+         "With independent training pairs, the point at t = 1 is pure noise and tells nothing about $x_{0}$. "
+         "So vhat(x, 1) = x - E[$x_{0}$], and x - vhat(x, 1) = E[$x_{0}$] for every start."),
         ("openpi's pi0.py and vla_lab/models.py run time in opposite directions. How do they relate?",
          "In openpi, the noise sits at t = 1 and the action at t = 0, as in this notebook. "
          "In vla_lab/models.py, tau = 1 - t, so its target A - eps equals -v."),
@@ -403,26 +403,26 @@ def quiz_cards():
          "0 takes a step of length 1. "
          "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1: "
          "an Euler step follows the tangent line."),
-        (1, "ᾱ = 0.64, x0 = 1 and ε = 0.5. What is x_t?",
+        (1, "ᾱ = 0.64, x0 = 1 and ε = 0.5. What is $x_{t}$?",
          "1.1", ["0.82", "0.8", "1.3"],
          r"$\sqrt{0.64} \cdot 1 + \sqrt{0.36} \cdot 0.5 = 0.8 + 0.3 = 1.1$. "
          r"0.82 uses $\bar\alpha_t$ and $1 - \bar\alpha_t$ without the square roots. "
          "1.3 forgets the factor in front of the noise."),
-        (1, "The demonstrations have variance 1. You lower ᾱ from 0.9 to 0.3. What happens to the variance of x_t?",
+        (1, "The demonstrations have variance 1. You lower ᾱ from 0.9 to 0.3. What happens to the variance of $x_{t}$?",
          "It stays 1", ["It grows", "It shrinks"],
          r"$\bar\alpha_t \cdot 1 + (1 - \bar\alpha_t) \cdot 1 = 1$ (T1). The weights move power from the action to the noise. "
          "'It grows' assumes that more noise adds power on top of the action."),
         (2, "A linear and a cosine schedule reach the same SNR at different steps t. "
-            "How do their noisy actions x_t compare there?",
+            "How do their noisy actions $x_{t}$ compare there?",
          "They have the same density", ["The later step has more noise", "The cosine one keeps more signal"],
          r"The SNR fixes $\bar\alpha_t$ (T2), and $\bar\alpha_t$ alone fixes the density of $x_t$. "
          "The step t is only a label. 'The later step has more noise' reads the clock as the noise level."),
-        (2, "Two modes sit at -0.96 and +0.96, each with spread 0.28. Below which SNR does x_t have one peak?",
+        (2, "Two modes sit at -0.96 and +0.96, each with spread 0.28. Below which SNR does $x_{t}$ have one peak?",
          "About 1.19", ["About 0.84", "About 1.09", "About 1.47"],
          r"$1/(m^2 - s^2) = 1/(0.9216 - 0.0784) = 1.19$ (second derivation). "
          r"0.84 is $m^2 - s^2$ without the inverse. 1.09 is $1/m^2$: it ignores the spread of each mode."),
-        (3, "K = 1: one Euler step from any noise draw x_1. Where does the sampled action land?",
-         "At the mean action", ["At the nearest mode", "At x_1 itself", "At a random demonstration"],
+        (3, "K = 1: one Euler step from any noise draw $x_{1}$. Where does the sampled action land?",
+         "At the mean action", ["At the nearest mode", "At x₁ itself", "At a random demonstration"],
          r"At $t = 1$ the noise tells nothing about $x_0$, so $\hat v(x, 1) = x - \mathbb{E}[x_0]$ (T3). "
          r"One step lands on $\mathbb{E}[x_0]$ from every start (T4). "
          "'The nearest mode' expects a choice that only many steps make."),

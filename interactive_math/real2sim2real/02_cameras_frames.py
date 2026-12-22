@@ -159,7 +159,7 @@ def recall_cards():
         ("An image shrinks by s. How do fx and cx change under the OpenCV pixel-centre rule?",
          "fx' = s fx and cx' = (cx + 0.5) s - 0.5. The edge -0.5 stays at -0.5."),
         ("How do you invert a rigid pose [R, t] without a general matrix inverse?",
-         "[R^T, -R^T t]. The inverse of a rotation is its transpose."),
+         "[$R^{\\top}$, -$R^{\\top}$ t]. The inverse of a rotation is its transpose."),
         ("How do OpenGL camera axes differ from OpenCV camera axes?",
          "OpenGL: x right, y up, looks along -z. OpenCV: x right, y down, looks along +z. The map is diag(1, -1, -1)."),
         ("Map a y-up (ARKit) point into the z-up testbed.",
@@ -176,7 +176,7 @@ def given_truths():
         ("T1", "Pinhole: divide by depth",
          "The pinhole model maps a camera point (X, Y, Z) with Z > 0 to the pixel (fx X/Z + cx, fy Y/Z + cy)."),
         ("T2", "Rotation inverse is its transpose",
-         "Every rotation matrix R keeps lengths and angles, and its inverse is its transpose R^T."),
+         "Every rotation matrix R keeps lengths and angles, and its inverse is its transpose $R^{\\top}$."),
         ("T3", "Poses chain by multiplication",
          "The pose T_a_from_b maps points of frame b into frame a, and T_a_from_c = T_a_from_b T_b_from_c."),
     ]
@@ -204,7 +204,7 @@ def quiz_cards():
     return [
         ("footing", "A rotation matrix R turns a vector. Which matrix turns it back?",
          "R transposed", ["R itself, applied again", "Minus R", "R with its diagonal negated"],
-         "Rotations keep lengths, so R^T R = I and R^T undoes R (T2). Applying R again turns further. "
+         "Rotations keep lengths, so $R^{\\top}$ R = I and $R^{\\top}$ undoes R (T2). Applying R again turns further. "
          "If this was new, read [Rotations and homogeneous transforms](../foundations/02_rotations_transforms.py), section 1."),
         ("footing", "A camera has f = 800 px. A point lies 2 m ahead and 0.5 m to the right. "
                     "How far right of the principal point is its pixel?",
@@ -229,8 +229,8 @@ def quiz_cards():
          "An OpenGL camera looks along its -z axis, so negative z lies in front. In OpenCV axes the same point "
          "has z = +1 (core/frames.py, lines 31 to 34). The answer 'behind' reads the OpenGL z as OpenCV z."),
         (2, "You invert T_world_from_camera = [R, t]. What is the translation of T_camera_from_world?",
-         "-R^T t", ["-t", "R^T t", "-R t"],
-         "Solve p_w = R p_c + t for p_c: p_c = R^T p_w - R^T t (T2). The answer -t forgets that the camera axes are turned."),
+         "-Rᵀ t", ["-t", "Rᵀ t", "-R t"],
+         "Solve $p_{w}$ = R $p_{c}$ + t for $p_{c}$: $p_{c}$ = $R^{\\top}$ $p_{w}$ - $R^{\\top}$ t (T2). The answer -t forgets that the camera axes are turned."),
     ]
 
 

@@ -256,7 +256,7 @@ def recall_cards():
          "A stereo factor touches one pose and one landmark, so the landmark block of H is block diagonal: one 3 x 3 "
          "inverse per landmark."),
         ("Write the Schur complement that removes the landmarks.",
-         "S = Hpp - Hpl Hll^-1 Hlp, g = bp - Hpl Hll^-1 bl. Solve S dp = -g, then dl = Hll^-1 (-bl - Hlp dp)."),
+         "S = Hpp - Hpl ${H_{ll}}^{-1}$ Hlp, g = bp - Hpl ${H_{ll}}^{-1}$ bl. Solve S dp = -g, then dl = ${H_{ll}}^{-1}$ (-bl - Hlp dp)."),
         ("How large is the reduced system of a window with N poses?",
          "6N x 6N, however many landmarks there are."),
         ("What does marginalization keep when a frame leaves the window?",
@@ -274,14 +274,14 @@ def given_truths():
     """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
     return [
         ("T1", "Gauss-Newton: H dx = -b",
-         "A Gauss-Newton step solves H dx = -b, with H the sum of J^T J and b the sum of J^T r over the factors."),
+         "A Gauss-Newton step solves H dx = -b, with H the sum of $J^{\\top}$ J and b the sum of $J^{\\top}$ r over the factors."),
         ("T2", "A factor fills only its blocks",
-         "A factor adds J^T J only to the blocks of H that belong to the variables it touches."),
+         "A factor adds $J^{\\top}$ J only to the blocks of H that belong to the variables it touches."),
         ("T3", "Schur complement eliminates a block",
-         "Eliminating an invertible block D with S = A - B D^-1 B^T leaves the solution of the other variables "
-         "unchanged, and S^-1 is their block of the inverse of the whole matrix."),
+         "Eliminating an invertible block D with S = A - B $D^{-1}$ $B^{\\top}$ leaves the solution of the other variables "
+         "unchanged, and $S^{-1}$ is their block of the inverse of the whole matrix."),
         ("T4", "Huber cost: slope at most k",
-         "The Huber cost is s^2/2 up to k and k s - k^2/2 beyond it, so its slope never exceeds k."),
+         "The Huber cost is $s^{2}$/2 up to k and k s - $k^{2}$/2 beyond it, so its slope never exceeds k."),
     ]
 
 
@@ -311,10 +311,10 @@ def quiz_cards():
          "Edges see only pose differences, so a common shift changes no error. This is the gauge freedom that a "
          "prior on one pose removes. If this was new, read [pose graph](11_pose_graph.py), section 1."),
         ("footing", "A residual r has the Jacobian J. Which system does one Gauss-Newton step solve?",
-         "J^T J dx = -J^T r", ["J^T J dx = J^T r", "J J^T dx = -J^T r", "J dx = -r"],
-         "Set the gradient of |r + J dx|^2 to zero: J^T (r + J dx) = 0. If this was new, read "
+         "Jᵀ J dx = -Jᵀ r", ["Jᵀ J dx = Jᵀ r", "J Jᵀ dx = -Jᵀ r", "J dx = -r"],
+         "Set the gradient of |r + J dx|${}^{2}$ to zero: $J^{\\top}$ (r + J dx) = 0. If this was new, read "
          "[least squares](../foundations/07_least_squares.py), section 2."),
-        ("footing", "A Gaussian over (x1, x2) has covariance S and information L = S^-1. What is the variance of x1 alone?",
+        ("footing", "A Gaussian over (x1, x2) has covariance S and information L = $S^{-1}$. What is the variance of x1 alone?",
          "The (1, 1) entry of S", ["One over the (1, 1) entry of L", "The (1, 1) entry of L", "The sum of the first row of S"],
          "Marginals read the covariance. One over L11 is the variance of x1 when x2 is known: that is conditioning. "
          "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 2."),
@@ -323,7 +323,7 @@ def quiz_cards():
          "Each pose has 6 numbers, so S is 6N x 6N = 60 x 60. 1560 is the size of the whole H; 1500 is the landmark block."),
         (1, "Each landmark is seen by 4 poses. How many 6 x 6 blocks of S can one landmark fill?",
          "16", ["4", "10", "8"],
-         "Its term Hpl Hll^-1 Hlp couples every ordered pair of its 4 poses: 4 x 4 = 16 blocks. The answer 4 counts "
+         "Its term Hpl ${H_{ll}}^{-1}$ Hlp couples every ordered pair of its 4 poses: 4 x 4 = 16 blocks. The answer 4 counts "
          "only the diagonal blocks; 10 counts each symmetric pair once."),
         (2, "A window holds its oldest pose fixed. After many frames, what does it report for the newest pose?",
          "A smaller variance than the truth", ["The same variance as the truth", "A larger variance than the truth"],

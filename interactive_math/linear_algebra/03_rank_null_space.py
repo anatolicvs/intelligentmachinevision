@@ -946,7 +946,7 @@ def _(check_self, mo):
 def _(mo):
     mo.accordion(
         {
-            "Derivation: why A^T A squares the ratio": mo.md(r"""
+            r"Derivation: why $A^\top A$ squares the ratio": mo.md(r"""
             Why multiply by $x^\top$? It turns the vector equation into one number, a squared length (T2).
             $A^\top A x = 0$ gives $x^\top A^\top A x = \lVert A x \rVert^2 = 0$, so $A x = 0$. The converse is clear.
             So $A^\top A$ is invertible exactly when the columns of $A$ are independent (ROB 101, section 7.5.4).

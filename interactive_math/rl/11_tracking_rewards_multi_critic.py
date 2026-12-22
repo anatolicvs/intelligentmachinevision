@@ -450,7 +450,7 @@ def teach_back_case():
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("What does sigma do in the tracking pay r = exp(-e^2 / sigma^2)?",
+        ("What does sigma do in the tracking pay r = exp(-$e^{2}$ / $\\sigma^{2}$)?",
          "It sets the tolerance. The pay falls to exp(-1) at e = sigma, and the slope |dr/de| peaks at e = sigma / sqrt(2)."),
         ("Why can a sigma that is too small stop the learning?",
          "Far from the reference (e much larger than sigma) the pay and its slope are almost zero. "
@@ -478,7 +478,7 @@ def given_truths():
     """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
     return [
         ("T1", "Policy gradient weighs by advantage",
-         "The policy-gradient step sums A_i times grad log pi(a_i) over the samples of the batch."),
+         "The policy-gradient step sums $A_{i}$ times grad log pi($a_{i}$) over the samples of the batch."),
         ("T2", "A gradient step follows the slope",
          "A gradient step changes the weights by the step size times the slope. Zero slope, no change."),
         ("T3", "Exp turns sums into products",
@@ -513,7 +513,7 @@ def quiz_cards():
          r"The step is the mean of $\hat A_i\,\nabla \log \pi(a_i)$, so it is linear in the advantages. "
          "Only a normalization would remove the factor 10. "
          "If this was new, read [Policy gradient](06_policy_gradient.py), section 2."),
-        ("footing", "What does exp(-e^2 / σ^2) give at the error e = σ?",
+        ("footing", "What does exp(-$e^{2}$ / $\\sigma^{2}$) give at the error e = σ?",
          "About 0.37", ["About 0.61", "0.5"],
          r"$e^2/\sigma^2 = 1$, so the value is $e^{-1} \approx 0.37$. "
          r"0.61 is $e^{-1/2}$: the Gaussian bell divides by $2\sigma^2$, and this kernel has no factor 2. "

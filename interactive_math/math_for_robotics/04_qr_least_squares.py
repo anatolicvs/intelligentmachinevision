@@ -137,20 +137,20 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What does the QR factorization of a tall matrix A with independent columns give?",
-         "A = Q R with Q^T Q = I (orthonormal columns) and R square, upper triangular and invertible. "
-         "Gram-Schmidt with normalization builds both: r_jk = <A_k, q_j>."),
+         "A = Q R with $Q^{\\top}$ Q = I (orthonormal columns) and R square, upper triangular and invertible. "
+         "Gram-Schmidt with normalization builds both: $r_{jk}$ = <$A_{k}$, $q_{j}$>."),
         ("How does QR solve a least-squares problem?",
-         "A^T A x = A^T b becomes R^T R x = R^T Q^T b, so R x = Q^T b. Back substitution solves it from the last row up."),
+         "$A^{\\top}$ A x = $A^{\\top}$ b becomes $R^{\\top}$ R x = $R^{\\top}$ $Q^{\\top}$ b, so R x = $Q^{\\top}$ b. Back substitution solves it from the last row up."),
         ("How does QR give the minimum-norm solution of an underdetermined A x = b?",
-         "Factor A^T = Q R. Then x = A^T (A A^T)^-1 b = Q (R^T)^-1 b: one triangular solve and one product."),
+         "Factor $A^{\\top}$ = Q R. Then x = $A^{\\top}$ (A $A^{\\top}$)${}^{-1}$ b = Q ($R^{\\top}$)${}^{-1}$ b: one triangular solve and one product."),
         ("Why do the normal equations lose about twice as many digits as QR?",
-         "kappa(A^T A) = kappa(A)^2, because A^T A = V Sigma^2 V^T. Rounding errors grow with the condition number "
+         "kappa($A^{\\top}$ A) = kappa(A)${}^{2}$, because $A^{\\top}$ A = V $\\Sigma^{2}$ $V^{\\top}$. Rounding errors grow with the condition number "
          "of the system that is solved."),
         ("What error does a stable QR solver give, as a function of kappa and the residual angle theta?",
-         "About eps (kappa + kappa^2 tan theta). With a small residual QR keeps kappa eps; with a large one the kappa^2 "
+         "About eps (kappa + $\\kappa^{2}$ tan theta). With a small residual QR keeps kappa eps; with a large one the $\\kappa^{2}$ "
          "term of the problem itself returns."),
         ("When does QR stop beating the normal equations?",
-         "When tan theta is near 1: the residual is as large as the fit. Then both errors are about kappa^2 eps, "
+         "When tan theta is near 1: the residual is as large as the fit. Then both errors are about $\\kappa^{2}$ eps, "
          "and only better data or a better model help."),
     ]
 
@@ -734,7 +734,7 @@ def _(check_residual, mo):
 def _(mo):
     mo.accordion(
         {
-            "Proof idea: Gram-Schmidt gives A = QR": mo.md(r"""
+            "Proof idea: Gram-Schmidt gives $A = QR$": mo.md(r"""
             Why induction over the columns? Gram-Schmidt builds $Q$ one column at a time, so the proof follows the same steps.
             Suppose $q_1, \dots, q_{k-1}$ are orthonormal and span the same space as $A_1, \dots, A_{k-1}$.
             Subtract from $A_k$ its projection on that space: $v = A_k - \sum_{j<k} \langle A_k, q_j\rangle q_j$.

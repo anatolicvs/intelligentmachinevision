@@ -428,18 +428,18 @@ def recall_cards():
         ("You average n independent samples with standard deviation sigma. What is the standard error, and how do you halve it?",
          "SE = sigma / sqrt(n). Take four times as many samples to halve it. One more decimal digit costs 100 times as many."),
         ("How do you turn a uniform number u into a sample with the CDF F?",
-         "Take x = F^-1(u) with F^-1(u) = inf{x : F(x) >= u}. Then P(x <= a) = P(u <= F(a)) = F(a). "
+         "Take x = $F^{-1}$(u) with $F^{-1}$(u) = inf{x : F(x) >= u}. Then P(x <= a) = P(u <= F(a)) = F(a). "
          "For the exponential with rate lambda: x = -ln(1 - u) / lambda."),
         ("In Box-Muller, x = sqrt(-2 ln u1) cos(2 pi u2). What do u1 and u2 do?",
-         "The angle 2 pi u2 is uniform. The radius comes from u1: r^2 = -2 ln u1 is exponential with mean 2. "
-         "Two standard normals have this law for x^2 + y^2."),
+         "The angle 2 pi u2 is uniform. The radius comes from u1: $r^{2}$ = -2 ln u1 is exponential with mean 2. "
+         "Two standard normals have this law for $x^{2}$ + $y^{2}$."),
         ("Why does a sample from the proposal q need the weight w = p(x) / q(x)?",
-         "E_p[f] = E_q[f w] with w = p / q. The weight corrects for sampling where q puts its mass, not p. In MCL it is the measurement likelihood, up to a constant."),
-        ("What does n_eff = 1 / (sum of the squared normalized weights) measure? What are its extremes?",
+         "$E_{p}$[f] = $E_{q}$[f w] with w = p / q. The weight corrects for sampling where q puts its mass, not p. In MCL it is the measurement likelihood, up to a constant."),
+        ("What does $n_{\\mathrm{eff}}$ = 1 / (sum of the squared normalized weights) measure? What are its extremes?",
          "How many equally weighted samples the weighted set is worth. It is n for equal weights and 1 when one sample holds all the weight."),
         ("Why is a proposal much narrower than the target dangerous?",
-         "For Gaussians, E_q[w^2] is infinite when sigma_q <= sigma_p / sqrt(2). Then n_eff / n sinks towards 0 and estimates jump. "
-         "A short run can hide this: it misses the rare huge weights, so n_eff looks too good. Prefer a proposal a bit wider than the target."),
+         "For Gaussians, $E_{q}$[$w^{2}$] is infinite when $\\sigma_{q}$ <= $\\sigma_{p}$ / sqrt(2). Then $n_{\\mathrm{eff}}$ / n sinks towards 0 and estimates jump. "
+         "A short run can hide this: it misses the rare huge weights, so $n_{\\mathrm{eff}}$ looks too good. Prefer a proposal a bit wider than the target."),
     ]
 
 
@@ -513,11 +513,11 @@ def quiz_cards():
          f"{u_r2:.3f}", [f"{u_wrong:.3f}", f"{u_r1:.3f}"],
          rf"Solve $r = \sqrt{{-2\ln u_1}}$ for $u_1$: $u_1 = e^{{-r^2/2}} = e^{{-2}} = {u_r2:.3f}$. "
          rf"The answer {u_wrong:.3f} forgets the square: $e^{{-r/2}}$. The value {u_r1:.3f} gives the radius 1."),
-        (3, "The target sits at μ = 2.5, the proposal is N(0, 1). For large n, which share of n counts in n_eff?",
+        (3, "The target sits at μ = 2.5, the proposal is N(0, 1). For large n, which share of n counts in $n_{\\mathrm{eff}}$?",
          f"About {100.0 * limit:.1f} %", ["About 10 %", "About 50 %", "About 2 %"],
          rf"For $\sigma_q = 1$ the last derivation gives $\mathbb{{E}}_q[w^2] = e^{{\mu^2}} = {1.0 / limit:.0f}$. "
          rf"So $n_{{\text{{eff}}}}/n$ tends to {100.0 * limit:.2f} %. Most samples of $q$ lie where $p$ is tiny."),
-        (3, "Keep μ = 2.5 and widen q, starting at σq = 1. What does the large-n share n_eff/n do?",
+        (3, "Keep μ = 2.5 and widen q, starting at σq = 1. What does the large-n share $n_{\\mathrm{eff}}$/n do?",
          "It rises, then falls", ["It keeps rising", "It keeps falling", "It stays the same"],
          r"A wider $q$ first reaches the target, so the share rises. Too wide, it wastes samples where $p$ is small. "
          rf"The peak lies at $\sigma_q^* = {best:.2f}$ (last derivation)."),
@@ -1687,7 +1687,7 @@ def _(mo):
             Sheet 04 names the two uniforms the other way round. Both are uniform, so the result is the same.
             The test `test_box_muller_jacobian_gives_the_normal_density` checks the density with finite differences.
             """),
-            "Derivation: importance weights and n_eff": mo.md(rf"""
+            r"Derivation: importance weights and $n_{\mathrm{eff}}$": mo.md(rf"""
             Why multiply and divide by $q$? A mean under $p$ is an integral of $f\,p$ (T4), but the samples come from $q$.
             For any function $f$, multiply and divide by $q$:
 

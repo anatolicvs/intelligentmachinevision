@@ -107,22 +107,22 @@ def sci(value, digits=2):
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("State the Schur complement test for M = [[A, B], [B^T, C]] > 0.",
-         "M > 0 exactly when A > 0 and C - B^T A^-1 B > 0. Equally: C > 0 and A - B C^-1 B^T > 0."),
+        ("State the Schur complement test for M = [[A, B], [$B^{\\top}$, C]] > 0.",
+         "M > 0 exactly when A > 0 and C - $B^{\\top}$ $A^{-1}$ B > 0. Equally: C > 0 and A - B $C^{-1}$ $B^{\\top}$ > 0."),
         ("Where does the Schur complement come from?",
-         "Completing the square: minimizing x^T M x over the first block x1 leaves x2^T (C - B^T A^-1 B) x2, "
-         "at x1 = -A^-1 B x2."),
+         "Completing the square: minimizing $x^{\\top}$ M x over the first block x1 leaves ${x_{2}}^{\\top}$ (C - $B^{\\top}$ $A^{-1}$ B) x2, "
+         "at x1 = -$A^{-1}$ B x2."),
         ("Condition a Gaussian (x1, x2) on x2. What are the mean and the covariance?",
-         "Mean mu1 + S12 S22^-1 (x2 - mu2). Covariance S11 - S12 S22^-1 S21: the Schur complement of S22. "
+         "Mean mu1 + S12 ${S_{22}}^{-1}$ (x2 - mu2). Covariance S11 - S12 ${S_{22}}^{-1}$ S21: the Schur complement of S22. "
          "The covariance does not depend on the observed value."),
-        ("In the information form Lambda = Sigma^-1, how do conditioning and marginalizing look?",
+        ("In the information form Lambda = $\\Sigma^{-1}$, how do conditioning and marginalizing look?",
          "Swapped: conditioning reads the block Lambda11; marginalizing x2 out takes the Schur complement "
          "Lambda11 - Lambda12 Lambda22^-1 Lambda21."),
         ("Why does bundle adjustment use the Schur complement?",
          "The point block of the Hessian is block diagonal and cheap to invert. Eliminating it leaves a small "
          "reduced camera system; the points follow by back substitution."),
         ("What is fill-in when a sliding-window estimator marginalizes an old pose?",
-         "The Schur complement adds B C^-1 B^T: every pair of variables linked to the removed pose gets a new direct link."),
+         "The Schur complement adds B $C^{-1}$ $B^{\\top}$: every pair of variables linked to the removed pose gets a new direct link."),
     ]
 
 

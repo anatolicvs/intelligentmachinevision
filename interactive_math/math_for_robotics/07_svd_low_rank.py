@@ -119,18 +119,18 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the SVD of A as a sum, and say what the best rank-k approximation is.",
-         "A = sum_i sigma_i u_i v_i^T. Keep the k largest terms: A_k. No rank-k matrix is closer, in the 2-norm "
-         "(error sigma_(k+1)) or in the Frobenius norm (error sqrt(sum_(i>k) sigma_i^2))."),
+         "A = $\\sum_{i}$ $\\sigma_{i}$ $u_{i}$ $v_{i}^{\\top}$. Keep the k largest terms: $A_{k}$. No rank-k matrix is closer, in the 2-norm "
+         "(error $\\sigma_{k+1}$) or in the Frobenius norm (error sqrt(sum_(i>k) $\\sigma_{i}^{2}$))."),
         ("How does the SVD fit a plane to lidar points?",
          "Center the points at their mean and take the SVD. The last right singular vector v3 is the normal. "
-         "The sum of squared distances to that plane is sigma_3^2, the smallest possible."),
+         "The sum of squared distances to that plane is $\\sigma_{3}^{2}$, the smallest possible."),
         ("Why does z = a x + b y + d fail for a wall?",
          "It measures errors along z only. For a vertical plane z does not depend on x, so the fit is ill-posed. "
          "Total least squares measures distances along the normal and has no preferred axis."),
         ("What is the distance from an invertible A to the nearest singular matrix?",
-         "sigma_min(A), in the 2-norm. The perturbation E = -sigma_min u_min v_min^T reaches it."),
-        ("Why can no perturbation with ||E|| < sigma_r lower the rank of A below r?",
-         "Weyl: each singular value moves by at most ||E||. So sigma_r(A + E) >= sigma_r - ||E|| > 0."),
+         "$\\sigma_{\\mathrm{min}}$(A), in the 2-norm. The perturbation E = -$\\sigma_{\\mathrm{min}}$ $u_{\\mathrm{min}}$ $v_{\\mathrm{min}}^{\\top}$ reaches it."),
+        ("Why can no perturbation with ||E|| < $\\sigma_{r}$ lower the rank of A below r?",
+         "Weyl: each singular value moves by at most ||E||. So $\\sigma_{r}$(A + E) >= $\\sigma_{r}$ - ||E|| > 0."),
         ("What is the numerical rank of a matrix?",
          "The number of singular values above a threshold delta set by the noise or the rounding level. "
          "A voxel of lidar points is a plane when one singular value is below the noise level."),
@@ -727,7 +727,7 @@ def _(mo):
             Tests: `test_tls_normal_minimizes_the_squared_distances`, `test_eckart_young_beats_random_low_rank_fits`, `test_ols_fails_for_a_vertical_wall_and_tls_does_not`.
             Source: textbook Remark 4.11 (page 74); Eckart and Young (1936).
             """),
-            "Proof idea: sigma_min is the distance to singularity": mo.md(r"""
+            r"Proof idea: $\sigma_{\min}$ is the distance to singularity": mo.md(r"""
             Why aim at $u_r v_r^\top$? Removing one term of the sum (T1) removes one direction of the range.
             The aimed perturbation: $A - \sigma_r u_r v_r^\top = \sum_{i \ne r} \sigma_i u_i v_i^\top$ has one term less, so its rank drops by one.
             Its 2-norm is $\sigma_r$, because $u_r v_r^\top$ has norm 1.

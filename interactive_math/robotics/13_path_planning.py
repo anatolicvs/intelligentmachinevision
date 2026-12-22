@@ -342,7 +342,7 @@ def quiz_cards():
          r"Each step costs at least its length (T3). A path costs the sum of its steps (T2), so at least its length. "
          r"That length is at least the straight line (T1). Mud raises the true cost, so $h$ falls further below it. "
          r"The claim that mud makes $h$ overestimate swaps the two sides of the inequality."),
-        (3, "Take the two roads with ε = 4. Below which cost c_B of the direct road does the search take the direct road?",
+        (3, "Take the two roads with ε = 4. Below which cost $c_{B}$ of the direct road does the search take the direct road?",
          "37", ["40", "13", "10"],
          r"After $s$ closes, $f(a) = 1 + 4 \cdot 9 = 37$ and $f(t) = c_B$. The search closes $t$ first when $c_B < 37$ (T4). "
          r"The answer 40 is the bound $\varepsilon\, c^*$: it caps the ratio, but the edge sits lower, at $f(a)$. "

@@ -136,10 +136,10 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("When does a finger contact stick, in the Coulomb model?",
-         "When its sliding force is at most mu times its pressing force: |f_t| <= mu f_n. The force lies inside "
+         "When its sliding force is at most mu times its pressing force: |$f_{t}$| <= mu $f_{n}$. The force lies inside "
          "the friction cone."),
         ("What is the friction use that robots/hold.py logs?",
-         "The sliding force the hand gives over the most it could give: sum |f_t| / sum mu f_n. 1 means the grasp "
+         "The sliding force the hand gives over the most it could give: sum |$f_{t}$| / sum mu $f_{n}$. 1 means the grasp "
          "is at the edge of its cones."),
         ("Two pads squeeze an object of mass m while the hand accelerates by a. What must friction give?",
          "m |g + a|: the weight plus the push for the acceleration, added as vectors. It holds if this is at most "
@@ -199,7 +199,7 @@ def quiz_cards():
          "If this was new, read [A grasp by friction alone](09_friction_grasp.py) first."),
         (1, "mu = 0.5 and the finger presses with 10 N. What is the largest sliding force it holds?",
          "5 N", ["10 N", "20 N", "0.5 N"],
-         "mu f_n = 0.5 x 10 N = 5 N. The answer 20 N divides by mu instead of multiplying."),
+         "mu $f_{n}$ = 0.5 x 10 N = 5 N. The answer 20 N divides by mu instead of multiplying."),
         (1, "The hold needs 3 N along the pad, mu = 0.5 and the press is 10 N. What is the friction use?",
          "0.6", ["0.3", "1.67", "0.15"],
          "Use = 3 / (0.5 x 10) = 0.6: the grasp spends 60 % of its friction. The answer 0.3 forgets mu."),

@@ -329,16 +329,16 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("How does the position error of dead reckoning grow with a constant accelerometer bias b?",
-         "e(t) = b t^2 / 2. Double the time, and the error grows four times."),
+         "e(t) = b $t^{2}$ / 2. Double the time, and the error grows four times."),
         ("How does white accelerometer noise of density N grow into a position error?",
-         "The velocity becomes a random walk. The position has the standard deviation N t^(3/2) / sqrt(3)."),
+         "The velocity becomes a random walk. The position has the standard deviation N $t^{3/2}$ / sqrt(3)."),
         ("Write the point-to-plane residual and its derivative with respect to the translation.",
-         "r_i = n_i^T (R p_i + t - q_i), dr_i / dt = n_i^T. Only a motion along the normal changes it."),
+         "$r_{i}$ = $n_{i}^{\\top}$ (R $p_{i}$ + t - $q_{i}$), dr_i / dt = $n_{i}^{\\top}$. Only a motion along the normal changes it."),
         ("When is scan matching degenerate, and how do you see it?",
-         "When the normals do not span all directions, as in a bare corridor. J^T J then has an eigenvalue "
+         "When the normals do not span all directions, as in a bare corridor. $J^{\\top}$ J then has an eigenvalue "
          "near 0. Its eigenvector is the direction that the scan cannot fix."),
         ("How does the IMU prior join the scan update?",
-         "Information adds: Sigma+ = (Sigma_bar^-1 + J^T J / sigma^2)^-1. Where the scan adds no information, "
+         "Information adds: Sigma+ = ($\\Sigma_{\\mathrm{bar}}^{-1}$ + $J^{\\top}$ J / $\\sigma^{2}$)${}^{-1}$. Where the scan adds no information, "
          "the posterior equals the IMU prior, so the IMU drift returns there."),
     ]
 

@@ -145,9 +145,9 @@ def recall_cards():
         ("What probability does the masked sum of the loss measure?",
          "With weights 0 and 1 it is -log p(response | prompt), by the chain rule of probability."),
         ("What is the gradient of L = -w log softmax(z)_y with respect to the logits?",
-         "dL/dz_k = w (p_k - 1[k = y]). The components sum to 0. The target logit gets the push w (1 - p_y)."),
+         "dL/dz_k = w ($p_{k}$ - 1[k = y]). The components sum to 0. The target logit gets the push w (1 - $p_{y}$)."),
         ("What is the lowest expected cross-entropy on fresh data that follow q?",
-         "The entropy H(q), because E_q[L] = H(q) + KL(q || p) and KL >= 0. Only p = q reaches it."),
+         "The entropy H(q), because $E_{q}$[L] = H(q) + KL(q || p) and KL >= 0. Only p = q reaches it."),
         ("Why must the mean loss divide by the sum of the weights and not by the row length?",
          "Prompt slots add 0 to the sum but 1 to the row length. "
          "The mean then falls with a longer prompt, and the model is no better."),
@@ -164,7 +164,7 @@ def given_truths():
          "The probability of a token sequence is the product of the probability of each token, "
          "given all tokens before it."),
         ("T2", "Softmax turns logits into probabilities",
-         "The softmax turns logits into probabilities: p_k is exp(z_k) divided by the sum of all exp(z_j)."),
+         "The softmax turns logits into probabilities: $p_{k}$ is exp($z_{k}$) divided by the sum of all exp($z_{j}$)."),
         ("T3", "Slot loss: weight times surprise",
          "The loss of one slot is its weight times minus the log-probability of its target token."),
         ("T4", "Log never above its tangent",
@@ -217,7 +217,7 @@ def quiz_cards():
          "The first response token", ["The stop token", "The last prompt token"],
          "mask[:-1] gives slot i the mask of its input token. The slot that predicts the first response token "
          "reads a prompt token, so its weight becomes 0. The other error, the double shift, loses the stop token."),
-        (2, "The target token has p_y = 0.25, and the weight is 1. What push does its logit get?",
+        (2, "The target token has $p_{y}$ = 0.25, and the weight is 1. What push does its logit get?",
          "+0.75", ["+0.25", "+1.39", "+1.00"],
          r"The push is $w\,(1 - p_y) = 1 - 0.25 = 0.75$: the missing share of probability. "
          r"The answer 0.25 takes the probability itself. The answer 1.39 is the loss $-\log 0.25$, not its slope."),

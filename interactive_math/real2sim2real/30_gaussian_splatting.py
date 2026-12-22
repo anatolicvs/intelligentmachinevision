@@ -237,7 +237,7 @@ def recall_cards():
     no, yes = measured_summary(0.0, "absrel"), measured_summary(0.1, "absrel")
     return [
         ("What is the EWA covariance of a 3D Gaussian in camera coordinates?",
-         "Σ_2D = J Σ Jᵀ with J = [[f/z, 0, −f x/z²], [0, f/z, −f y/z²]]: the Jacobian of the pinhole at the centre "
+         "$\\Sigma_{2D}$ = J Σ Jᵀ with J = [[f/z, 0, −f x/z²], [0, f/z, −f y/z²]]: the Jacobian of the pinhole at the centre "
          "(Kerbl et al. 2023, Sec. 4, Eq. 5)."),
         ("Why is the image of a 3D Gaussian not exactly a Gaussian?",
          "The pinhole divides by the depth z. That map is not linear, and only a linear map keeps a Gaussian a Gaussian."),
@@ -245,9 +245,9 @@ def recall_cards():
          "It is of second order in s/z. On the axis the true spread is larger by about (3/2)(s/z)². "
          "It matters for large Gaussians close to the camera."),
         ("Write the colour of a pixel as a front-to-back blend.",
-         "C = Σ_i α_i c_i Π_{k<i} (1 − α_k), with α_i = o_i exp(−½ dᵀ Σ_2D⁻¹ d) and the splats sorted by depth."),
+         "C = $\\Sigma_{i}$ $\\alpha_{i}$ $c_{i}$ Π_{k<i} (1 − $\\alpha_{k}$), with $\\alpha_{i}$ = $o_{i}$ exp(−½ dᵀ $\\Sigma_{2D}$⁻¹ d) and the splats sorted by depth."),
         ("What do the blend weights sum to, and what is the opacity map?",
-         "They sum to 1 − T, with T = Π (1 − α_k) the light that passes all splats. "
+         "They sum to 1 − T, with T = Π (1 − $\\alpha_{k}$) the light that passes all splats. "
          "1 − T is the opacity map: gsplat returns it, and ArtiFixer reads it."),
         ("When does the order of two splats not matter?",
          "When they have the same colour: then C = c (1 − T), and the product T ignores the order."),
@@ -310,9 +310,9 @@ def quiz_cards():
          "d(1/z)/dz = −1/z², so du/dz = −f x / z². The answer f / z is the derivative with respect to x. "
          "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 2."),
         (1, "A Gaussian on the optical axis moves from 2 m to 4 m depth. Its size stays the same. "
-         "What happens to its spread σ_u on the image?",
+         "What happens to its spread $\\sigma_{u}$ on the image?",
          "It halves", ["It stays the same", "It falls to a quarter", "It doubles"],
-         "To first order σ_u = f s / z (T1, T2), so twice the depth gives half the spread. "
+         "To first order $\\sigma_{u}$ = f s / z (T1, T2), so twice the depth gives half the spread. "
          "A quarter is the factor of the variance, not of the standard deviation."),
         (1, "For which Gaussian is the EWA ellipse furthest from the exact image?",
          "A large one close to the camera", ["A small one far from the camera", "Any one on the optical axis",

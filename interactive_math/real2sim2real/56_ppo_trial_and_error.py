@@ -282,7 +282,7 @@ def quiz_cards():
         (2, "You raise γ from 0.97 to 0.99. How much does a fall 50 steps ahead count now?",
          "More: 0.61 instead of 0.22", ["Less: 0.05 instead of 0.22", "The same: 0.22",
                                         "All of it: 1.0"],
-         "0.99^50 = 0.61 and 0.97^50 = 0.22. A γ closer to 1 forgets more slowly. "
+         "$0.99^{50}$ = 0.61 and $0.97^{50}$ = 0.22. A γ closer to 1 forgets more slowly. "
          "The tempting answer thinks a larger number shrinks faster when raised to a power."),
         (3, "The advantage is positive and the ratio is already 1.3, with ε = 0.2. What does the objective do?",
          "It stops pushing the ratio up", ["It pushes the ratio up harder", "It pushes the ratio back down",

@@ -174,7 +174,7 @@ def recall_cards():
         ("What foot height does the clock ask for at phase 0, and at phase -pi or pi?",
          "At 0 the top of the bump, 0.15 m. At -pi and pi the floor."),
         ("Write the tracking reward. Where does it fall to one half?",
-         "r = exp(-e^2 / sigma) with sigma = 0.25. It halves at e = sqrt(sigma ln 2), about 0.42 m/s."),
+         "r = exp(-$e^{2}$ / sigma) with sigma = 0.25. It halves at e = sqrt(sigma ln 2), about 0.42 m/s."),
         ("What is the segment error of the walking test?",
          "The distance from the mean speed of a command segment to the command, after 1 s to settle. The mean removes the sway."),
     ]

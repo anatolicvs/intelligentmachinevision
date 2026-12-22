@@ -171,16 +171,16 @@ def recall_cards():
     return [
         ("Why does a pure turn of the camera show the focal length?",
          "A turn moves column u to f tan(arctan(u/f) - theta). No depth is in it. "
-         "The edge moves (1 + u^2/f^2) times as far as the centre, and that ratio fixes f."),
+         "The edge moves (1 + $u^{2}$/$f^{2}$) times as far as the centre, and that ratio fixes f."),
         ("Why can a pure forward or sideways move not show the focal length?",
-         "u2 = (uZ - f t_x) / (Z - t_z). The depths are unknown, so k f, k Z, k t_z and t_x explain the same tracks "
+         "u2 = (uZ - f $t_{x}$) / (Z - $t_{z}$). The depths are unknown, so k f, k Z, k $t_{z}$ and $t_{x}$ explain the same tracks "
          "for every k."),
         ("A metric depth network gets a focal length 20 % too long. What happens to a forward flight?",
          "Every depth grows by 20 %, so the forward path grows by 20 %. Lateral positions stay right, because X = uZ/f."),
         ("A metric depth network gets a focal length 20 % too long. What happens to a sideways flight?",
-         "The path keeps its true size: f t_x / Z stays the same when f and Z both grow by k. The depth map is still 20 % too deep."),
+         "The path keeps its true size: f $t_{x}$ / Z stays the same when f and Z both grow by k. The depth map is still 20 % too deep."),
         ("How does the best possible focal error scale with the turn and the pixel noise?",
-         "sigma_f is proportional to sigma / theta for small turns: twice the turn, half the error."),
+         "$\\sigma_{f}$ is proportional to sigma / theta for small turns: twice the turn, half the error."),
         ("Where does ViPE give the focal length to its metric depth network?",
          "vipe/priors/depth/moge.py L147-L164: MoGe-2 gets fov_x from the current focal length."),
     ]

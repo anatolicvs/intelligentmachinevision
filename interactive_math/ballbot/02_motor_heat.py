@@ -208,19 +208,19 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Where does the heat of a motor come from, and how does it scale with torque?",
-         "From the current in the winding resistance: q = i^2 R. Torque is k_t i, so the heat grows with the square of the torque."),
+         "From the current in the winding resistance: q = $i^{2}$ R. Torque is $k_{t}$ i, so the heat grows with the square of the torque."),
         ("How large is the steady temperature rise of a winding?",
-         "q (R_wh + R_ha): the heat times the thermal resistances from winding to housing and from housing to ambient, in series."),
+         "q ($R_{\\mathrm{wh}}$ + $R_{\\mathrm{ha}}$): the heat times the thermal resistances from winding to housing and from housing to ambient, in series."),
         ("Why does a motor have two thermal time constants?",
          "The winding is small and heats in seconds against the housing. The housing is large and heats in minutes against the air."),
         ("Give the largest continuous current from the thermal data.",
-         "i_cont = sqrt(dT_max / (R (R_wh + R_ha))). A hot winding has a larger R, so the true value is lower."),
+         "$i_{\\mathrm{cont}}$ = sqrt($dT_{\\mathrm{max}}$ / (R ($R_{\\mathrm{wh}}$ + $R_{\\mathrm{ha}}$))). A hot winding has a larger R, so the true value is lower."),
         ("Why can a motor carry more than its continuous current for a short time?",
-         "The temperature lags the heat. For a burst of t_on, the allowed heat is dT_max / (R_wh (1 - e^{-t/tau_w}) + R_ha (1 - e^{-t/tau_h}))."),
-        ("A motor runs at the peak current i_p for the share d of each period. What sets its mean temperature?",
-         "The mean heat d i_p^2 R, that is the RMS current i_p sqrt(d). Periods long against tau_w add peaks above the mean."),
+         "The temperature lags the heat. For a burst of $t_{\\mathrm{on}}$, the allowed heat is $dT_{\\mathrm{max}}$ / ($R_{\\mathrm{wh}}$ (1 - $e^{-t/\\tau _w}$) + $R_{\\mathrm{ha}}$ (1 - $e^{-t/\\tau _h}$))."),
+        ("A motor runs at the peak current $i_{p}$ for the share d of each period. What sets its mean temperature?",
+         "The mean heat d $i_{p}^{2}$ R, that is the RMS current $i_{p}$ sqrt(d). Periods long against $\\tau_{w}$ add peaks above the mean."),
         ("What does the temperature coefficient of copper do to the heat balance?",
-         "R grows by about 0.39 % per kelvin. More heat makes more resistance and more heat. Above 1/sqrt(alpha R R_tot) it runs away."),
+         "R grows by about 0.39 % per kelvin. More heat makes more resistance and more heat. Above 1/sqrt(alpha R $R_{\\mathrm{tot}}$) it runs away."),
     ]
 
 
@@ -261,12 +261,12 @@ def quiz_cards():
     Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
     """
     return [
-        ("footing", "A motor gives the torque k_t i. To double the torque, what must the current do?",
+        ("footing", "A motor gives the torque $k_{t}$ i. To double the torque, what must the current do?",
          "Double", ["Grow four times", "Grow by the root of 2", "Stay the same"],
          r"The torque is linear in the current: $T = k_t\,i$. Twice the torque needs twice the current. "
          "The answer four times mixes up the torque with the heat, which grows with the square. "
          "If this was new, read [Motor and gearbox](01_motor_gearbox.py), section 1."),
-        ("footing", "After one time constant, how far has 1 - e^(-t/τ) risen toward its end value 1?",
+        ("footing", "After one time constant, how far has 1 - $e^{-t/\\tau}$ risen toward its end value 1?",
          "About 63 %", ["About 37 %", "About 50 %", "All the way"],
          r"At $t = \tau$ the term $e^{-1} \approx 0.37$ still remains, so the rise has covered $1 - 0.37 = 0.63$. "
          "The answer 37 % gives the part still left. "

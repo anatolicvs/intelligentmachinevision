@@ -283,19 +283,19 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     rules = step_rules()
     return [
-        ("What does the Jacobian J of a map f from R^n to R^m hold?",
-         "The m x n matrix of partial derivatives J_ij = df_i / dx_j. Column j says how the output moves per unit of input j."),
+        ("What does the Jacobian J of a map f from $R^{n}$ to $R^{m}$ hold?",
+         "The m x n matrix of partial derivatives $J_{ij}$ = $df_{i}$ / $dx_{j}$. Column j says how the output moves per unit of input j."),
         ("Write the first-order model of f near x. How fast does its error shrink?",
-         "f(x + h) ~ f(x) + J h. The error is O(h^2): halve h, and the error drops about 4 times. "
+         "f(x + h) ~ f(x) + J h. The error is O($h^{2}$): halve h, and the error drops about 4 times. "
          "Where the second derivative along h is zero, it drops faster: 8 times for d sin(theta) at theta = 0."),
         ("Why is the central difference more accurate than the forward difference?",
-         "In (f(x+h) - f(x-h)) / (2h) the even Taylor terms cancel. The error is f''' h^2 / 6 instead of f'' h / 2."),
+         "In (f(x+h) - f(x-h)) / (2h) the even Taylor terms cancel. The error is f''' $h^{2}$ / 6 instead of f'' h / 2."),
         ("Which step h suits a central-difference check in float64? Why not a smaller one?",
          f"About eps^(1/3) = {rules['central']:.1e}. A smaller h divides the rounding error eps |f| by h, so the error grows again."),
         ("A robot drives d meters at heading theta. What is dp/dtheta, and what does it mean?",
          "d (-sin theta, cos theta): a heading step dtheta moves the end point about d dtheta sideways."),
-        ("Where do G_t and H_t of the EKF in sheet 07 come from, and how do you test them?",
-         "G_t = dg/dx at the old mean, H_t = dh/dx at the predicted mean. Central differences test both."),
+        ("Where do $G_{t}$ and $H_{t}$ of the EKF in sheet 07 come from, and how do you test them?",
+         "$G_{t}$ = dg/dx at the old mean, $H_{t}$ = dh/dx at the predicted mean. Central differences test both."),
     ]
 
 
@@ -373,7 +373,7 @@ def quiz_cards():
          r"The central error is $\tfrac16 f'''\,h^2$. Ten times less $h$ gives a hundred times less error. "
          r"The answer 10 is the order of the forward difference."),
         (3, "In float64 you shrink the central step from 1e-5 to 1e-12. What happens to the error?",
-         "It grows by a factor near 10^7", ["It falls by a factor near 10^14", "It stays near the same level"],
+         "It grows by a factor near 10⁷", ["It falls by a factor near 10¹⁴", "It stays near the same level"],
          r"Rounding adds an error near $\varepsilon\,|p|/h$ (T4). That error grows as $h$ shrinks. "
          r"The answer $10^{14}$ counts only the $h^2$ term and forgets the rounding."),
     ]

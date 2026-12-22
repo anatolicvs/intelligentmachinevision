@@ -224,15 +224,15 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the training sample of pi0 in the time convention of the openpi code.",
-         "x_t = t eps + (1 - t) a with the target u = eps - a. t = 1 is pure noise and t = 0 is the action."),
+         "$x_{t}$ = t eps + (1 - t) a with the target u = eps - a. t = 1 is pure noise and t = 0 is the action."),
         ("How do the pi0 paper and the openpi code differ in time?",
          "The paper has noise at 0 and the action at 1: tau = 1 - t. Its target a - eps is the negative of the target in the code. "
          "Both describe the same path and the same Euler step."),
-        ("One x_t fits a left action and a right action. What does a perfect network answer?",
-         "The conditional mean E[eps - a | x_t]. It is the average over all pairs that can stand behind x_t, "
+        ("One $x_{t}$ fits a left action and a right action. What does a perfect network answer?",
+         "The conditional mean E[eps - a | $x_{t}$]. It is the average over all pairs that can stand behind $x_{t}$, "
          "so it can differ from every single target."),
         ("Why does the flow loss of a perfect network stay above 0?",
-         "Many pairs (a, eps) give the same x_t. The floor is Var(a | x_t) / t^2, averaged over x_t."),
+         "Many pairs (a, eps) give the same $x_{t}$. The floor is Var(a | $x_{t}$) / $t^{2}$, averaged over $x_{t}$."),
         ("Regression and a flow policy with one step give the same action. Which one, and why?",
          "The mean action. At t = 1 the input is pure noise, so v* = eps - E[a], and one full step gives E[a]."),
         ("When is one Euler step enough?",
@@ -281,7 +281,7 @@ def quiz_cards():
     Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
     """
     return [
-        ("footing", "A flow-matching network sees only a point x_t and the time t. Many straight training lines "
+        ("footing", "A flow-matching network sees only a point $x_{t}$ and the time t. Many straight training lines "
                     "cross that point. What does a squared error teach the network there?",
          "The mean velocity of those lines", ["The velocity of the likeliest line", "The velocity of one random line",
                                                "A velocity of zero"],
@@ -294,8 +294,8 @@ def quiz_cards():
          r"Prior times likelihood, scaled to sum 1 (T2): $\frac{0.5 \cdot 2}{0.5 \cdot 2 + 0.5 \cdot 1} = 2/3$. "
          "1/2 ignores the data. 2 forgets to scale to sum 1. "
          "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 1."),
-        (1, "t = 0.25, noise ε = 1 and action a = -1, in the convention of the code. What are x_t and the target u?",
-         "x_t = -0.5 and u = 2", ["x_t = 0.5 and u = 2", "x_t = -0.5 and u = -2"],
+        (1, "t = 0.25, noise ε = 1 and action a = -1, in the convention of the code. What are $x_{t}$ and the target u?",
+         "xₜ = -0.5 and u = 2", ["xₜ = 0.5 and u = 2", "xₜ = -0.5 and u = -2"],
          r"$x_t = 0.25 \cdot 1 + 0.75 \cdot (-1) = -0.5$ and $u = \varepsilon - a = 2$. "
          r"$x_t = 0.5$ swaps the roles of action and noise. $u = -2$ is the target $a - \varepsilon$ of the paper."),
         (1, "At t = 1, which direction does the best velocity v* point to?",
@@ -303,7 +303,7 @@ def quiz_cards():
                                                        "To the action a of this training pair"],
          r"At $t = 1$ the input is pure noise, so it says nothing about the side (T2). "
          r"$v^* = \varepsilon - \mathbb{E}[a]$ points to the mean action (T1). "
-         "'The nearer side' needs a smaller t, where x_t shows the side."),
+         "'The nearer side' needs a smaller t, where $x_{t}$ shows the side."),
         (2, "Two sides at -1 and +1, and the sampler takes N = 1 step. Where do the sampled actions land?",
          "All at 0, inside the obstacle", ["Half near -1, half near +1", "Each at its own noise draw"],
          r"One step from $t = 1$ gives $\varepsilon - v^* = \mathbb{E}[a] = 0$ for every draw (T3). "

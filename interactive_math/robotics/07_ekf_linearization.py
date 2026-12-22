@@ -321,22 +321,22 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("How does the EKF push a Gaussian through a nonlinear function f?",
-         "It replaces f by its tangent at the mean: f(x) ≈ f(mu) + G (x - mu). So E[f(x)] ≈ f(mu) and Cov[f(x)] ≈ G Sigma G^T."),
+         "It replaces f by its tangent at the mean: f(x) ≈ f(mu) + G (x - mu). So E[f(x)] ≈ f(mu) and Cov[f(x)] ≈ G Sigma $G^{\\top}$."),
         ("Why does the EKF mean miss the true mean, and by about how much in 1D?",
-         "It drops the curvature. E[f(x)] ≈ f(mu) + f''(mu) sigma^2 / 2 while sigma is small against the bend of f. "
-         "Then the gap grows like sigma^2."),
+         "It drops the curvature. E[f(x)] ≈ f(mu) + f''(mu) $\\sigma^{2}$ / 2 while sigma is small against the bend of f. "
+         "Then the gap grows like $\\sigma^{2}$."),
         ("A robot with a large heading spread drives straight ahead. Where is the true mean of its position?",
          "Behind the EKF mean, inside the bend. The EKF mean g(mu) lies on the circle of radius d around the start."),
         ("Which points does the unscented transform use in n dimensions, with which weights?",
          "2n + 1 sigma points: mu and mu +- the columns of sqrt((n + lambda) Sigma). Weights lambda/(n + lambda) and 1/(2(n + lambda))."),
         ("Why is n + lambda = 3 a good choice for a Gaussian?",
-         "Along each axis the sigma points then match the fourth moment 3 sigma^4 of a Gaussian. For the drive the error of the mean then starts at sigma^6. "
+         "Along each axis the sigma points then match the fourth moment 3 $\\sigma^{4}$ of a Gaussian. For the drive the error of the mean then starts at $\\sigma^{6}$. "
          "A large heading spread moves the best lambda a little below 0."),
         ("How fast does Monte Carlo converge, and why is it still the reference?",
          "Its error shrinks like 1/sqrt(N). It needs no Jacobian and no Gaussian shape, so many samples give the truth."),
-        ("Gaussian splatting draws a 3D Gaussian with J W Sigma W^T J^T. Which factor is approximate, and where is its error largest?",
+        ("Gaussian splatting draws a 3D Gaussian with J W Sigma $W^{\\top}$ $J^{\\top}$. Which factor is approximate, and where is its error largest?",
          "Only J, the tangent of u = f x / z at the centre. The rotation W is exact. "
-         "The error grows like (size / depth)^2 and with the angle off the optical axis: the edge of a wide lens is worst."),
+         "The error grows like (size / depth)${}^{2}$ and with the angle off the optical axis: the edge of a wide lens is worst."),
     ]
 
 

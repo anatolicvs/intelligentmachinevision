@@ -144,18 +144,18 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What does the projection theorem say about the best approximation of f in a subspace M?",
-         "It exists and is unique when M has finite dimension. It is the one element f_hat of M "
-         "whose error f - f_hat is orthogonal to every element of M."),
+         "It exists and is unique when M has finite dimension. It is the one element $f_{\\mathrm{hat}}$ of M "
+         "whose error f - $f_{\\mathrm{hat}}$ is orthogonal to every element of M."),
         ("How do the normal equations follow from the projection theorem?",
-         "Write f_hat = sum alpha_j y_j. Orthogonality to each basis vector y_i gives "
-         "sum_j alpha_j <y_j, y_i> = <f, y_i>, that is G alpha = beta with the Gram matrix G."),
-        ("Why can no rival m in M beat the projection f_hat?",
-         "f - m = (f - f_hat) + (f_hat - m), and the two parts are orthogonal. "
-         "So ||f - m||^2 = ||f - f_hat||^2 + ||f_hat - m||^2."),
+         "Write $f_{\\mathrm{hat}}$ = sum $\\alpha_{j}$ $y_{j}$. Orthogonality to each basis vector $y_{i}$ gives "
+         "$\\sum_{j}$ $\\alpha_{j}$ <$y_{j}$, $y_{i}$> = <f, $y_{i}$>, that is G alpha = beta with the Gram matrix G."),
+        ("Why can no rival m in M beat the projection $f_{\\mathrm{hat}}$?",
+         "f - m = (f - $f_{\\mathrm{hat}}$) + ($f_{\\mathrm{hat}}$ - m), and the two parts are orthogonal. "
+         "So ||f - m||${}^{2}$ = ||f - $f_{\\mathrm{hat}}$||${}^{2}$ + ||$f_{\\mathrm{hat}}$ - m||${}^{2}$."),
         ("What changes when you change the inner product, for example with a weight w(theta)?",
-         "The meaning of 'closest'. The same normal equations give a different f_hat, "
+         "The meaning of 'closest'. The same normal equations give a different $f_{\\mathrm{hat}}$, "
          "with smaller errors where w is large."),
-        ("Why do the monomials 1, theta, ..., theta^n make a bad basis at a high degree?",
+        ("Why do the monomials 1, theta, ..., $\\theta^{n}$ make a bad basis at a high degree?",
          "Their Gram matrix is close to a Hilbert matrix. On [0, pi/2] its condition number grows 20 to 45 times per degree, "
          "so the solve loses the digits of the fit."),
         ("Why does the error of the best polynomial of degree d change sign at least d + 1 times?",

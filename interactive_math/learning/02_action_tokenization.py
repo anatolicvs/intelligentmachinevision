@@ -292,15 +292,15 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Why is the RMS error of rounding to bins of width Delta equal to Delta / sqrt(12)?",
-         "Inside one bin the error spreads evenly over [-Delta/2, Delta/2]. Its mean square is Delta^2 / 12."),
+         "Inside one bin the error spreads evenly over [-Delta/2, Delta/2]. Its mean square is $\\Delta^{2}$ / 12."),
         ("RT-1 floors instead of rounding. What does that change?",
          "The error spreads over [-Delta, 0]. The RMS error doubles to Delta / sqrt(3), and the mean error is -Delta/2."),
-        ("Write the DCT-II of a chunk x_0 ... x_(N-1).",
-         "X_k = sum_n x_n cos(pi/N (n + 1/2) k) for k = 0 ... N-1. Cosine k makes k half waves over the chunk."),
+        ("Write the DCT-II of a chunk $x_{0}$ ... $x_{N-1}$.",
+         "$X_{k}$ = $\\sum_{n}$ $x_{n}$ cos(pi/N (n + 1/2) k) for k = 0 ... N-1. Cosine k makes k half waves over the chunk."),
         ("Why does the inverse DCT give back the chunk exactly?",
-         "The N cosines c_k(n) = cos(pi/N (n + 1/2) k) are orthogonal, with dot products N, N/2 or 0. They form a basis, "
-         "so x_n = X_0/N + (2/N) sum_{k=1}^{N-1} X_k cos(pi/N (n + 1/2) k)."),
-        ("FAST rounds s * C_k. Why is the RMS error of the chunk at most 1/(2s)?",
+         "The N cosines $c_{k}$(n) = cos(pi/N (n + 1/2) k) are orthogonal, with dot products N, N/2 or 0. They form a basis, "
+         "so $x_{n}$ = $X_{0}$/N + (2/N) $\\sum_{k=1}^{N-1}$ $X_{k}$ cos(pi/N (n + 1/2) k)."),
+        ("FAST rounds s * $C_{k}$. Why is the RMS error of the chunk at most 1/(2s)?",
          "The orthonormal DCT keeps lengths, so the chunk error equals the coefficient error. "
          "Rounding moves each coefficient by at most 1/(2s)."),
         ("Why does a smooth action chunk need few FAST tokens?",
@@ -309,8 +309,8 @@ def recall_cards():
          "An even B puts no decoded value at the center: 0 lies on the edge between tokens 127 and 128. "
          "The floor rule picks 127, which decodes to -Delta/2 = -1/255. So 'do not move' becomes a small motion."),
         ("Why does a scale for each output channel lower the INT8 error of a weight matrix?",
-         "One scale takes a_max from the largest weight, so every row gets the bin width Delta = a_max/127. "
-         "A row with its own a_max gets a smaller Delta_r. The RMS error is sqrt(mean(Delta_r^2)/12)."),
+         "One scale takes $a_{\\mathrm{max}}$ from the largest weight, so every row gets the bin width Delta = $a_{\\mathrm{max}}$/127. "
+         "A row with its own $a_{\\mathrm{max}}$ gets a smaller $\\Delta_{r}$. The RMS error is sqrt(mean($\\Delta_{r}^{2}$)/12)."),
         ("A learned codebook and uniform bins both have K entries. Why can the codebook have the smaller error?",
          "Lloyd's conditions: each value goes to its nearest entry, and each entry is the mean of its values. "
          "So the entries move to the data. Uniform bins spend entries on empty parts of the range."),
@@ -382,13 +382,13 @@ def quiz_cards():
          r"Flooring spreads the error over $[-\Delta, 0]$, a full bin. Its mean square is $\Delta^2/3$, "
          r"so the RMS error is $\Delta/\sqrt{3}$, twice $\Delta/\sqrt{12}$. "
          "'Four times' compares the mean squares, not the RMS errors."),
-        (2, "N = 32, no noise, and the chunk is cosine 3 itself (f = 3). What is X_3?",
+        (2, "N = 32, no noise, and the chunk is cosine 3 itself (f = 3). What is $X_{3}$?",
          "16", ["32", "1", "0"],
          r"$X_3 = c_3 \cdot c_3 = N/2 = 16$ (first derivation on orthogonality). "
          "32 is the value N that holds only for k = 0. "
          "1 is the answer of the orthonormal DCT, not of the plain sum."),
         (2, "You add noise with σ = 0.3 to a chunk of N = 32 actions. "
-            "What is the standard deviation of the noise part of X_3?",
+            "What is the standard deviation of the noise part of $X_{3}$?",
          "1.2", ["0.3", "1.7", "9.6"],
          r"The noise part is $\sigma \sum_n \varepsilon_n c_3(n)$, with variance $\sigma^2\,c_3 \cdot c_3 = 0.09 \cdot 16$. "
          r"Its standard deviation is $0.3 \cdot 4 = 1.2$. "

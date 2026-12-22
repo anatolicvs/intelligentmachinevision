@@ -317,7 +317,7 @@ def recall_cards():
         ("Write the prediction step of the histogram filter. What does it do to the belief?",
          "bel_bar(x) = sum over x' of p(x | u, x') bel(x'). It shifts the belief by the move and blurs it. The sum stays 1."),
         ("Write the update step. What is eta?",
-         "bel(x) = eta p(z | x) bel_bar(x). eta = 1 / sum_x p(z | x) bel_bar(x) = 1 / p(z). It rescales the sum to 1."),
+         "bel(x) = eta p(z | x) bel_bar(x). eta = 1 / $\\sum_{x}$ p(z | x) bel_bar(x) = 1 / p(z). It rescales the sum to 1."),
         ("Away from the end wall, how do the mean and the variance of the belief change over k moves?",
          "The mean moves by k E[S], and the variance grows by k Var[S]. Independent move lengths S add their means "
          "and their variances. From a sure start in x0 this gives x0 + k E[S] and k Var[S]."),
@@ -384,7 +384,7 @@ def quiz_cards():
          r"Variances of independent terms add: $0.5 + 0.5 = 1$. "
          "The answer 2 adds the standard deviations and then squares the sum. "
          "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
-        (1, "You set p_0 = p_2 = 0. Where is the belief after 4 moves from cell 3?",
+        (1, "You set $p_{0}$ = $p_{2}$ = 0. Where is the belief after 4 moves from cell 3?",
          "All of it in cell 7", ["Spread around cell 7", "Spread over cells 3 to 7"],
          r"Without slip every move has the length 1, so $\operatorname{Var}[S] = 0$ and the belief stays one spike. "
          "It moves 4 cells, from 3 to 7. The answers with a spread assume that every move blurs. Only slip blurs."),

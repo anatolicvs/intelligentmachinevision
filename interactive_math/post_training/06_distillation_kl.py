@@ -198,12 +198,12 @@ def recall_cards():
         ("A teacher has two modes and the student only one. Where do the two KL directions put the student?",
          "Forward KL: over both modes, also in the gap between them. Reverse KL: on one mode, with a KL near log(1/w) "
          "for a mode of weight w."),
-        ("What is the per-token signal A_t of on-policy distillation?",
-         "A_t = log T(x_t) - log S(x_t) for a token x_t that the student sampled. Its mean under the student is -KL(S || T)."),
-        ("Why is the policy gradient with the advantage A_t a descent on the reverse KL of one position?",
-         "grad KL(S || T) = E_S[(log S - log T) grad log S], because E_S[grad log S] = 0. That is -E_S[A grad log S]."),
+        ("What is the per-token signal $A_{t}$ of on-policy distillation?",
+         "$A_{t}$ = log T($x_{t}$) - log S($x_{t}$) for a token $x_{t}$ that the student sampled. Its mean under the student is -KL(S || T)."),
+        ("Why is the policy gradient with the advantage $A_{t}$ a descent on the reverse KL of one position?",
+         "grad KL(S || T) = $E_{S}$[(log S - log T) grad log S], because $E_{S}$[grad log S] = 0. That is -$E_{S}$[A grad log S]."),
         ("What does the per-token signal leave out?",
-         "A token also changes the later positions. The full gradient adds S_k (K_k - mean K), where K_k is the reverse KL "
+         "A token also changes the later positions. The full gradient adds $S_{k}$ ($K_{k}$ - mean K), where $K_{k}$ is the reverse KL "
          "that follows token k."),
         ("Why does the forward KL have no such missing term?",
          "The teacher writes the sequences, so their probabilities do not depend on the student's weights."),

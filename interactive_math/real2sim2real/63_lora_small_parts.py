@@ -225,9 +225,9 @@ def recall_cards():
         ("How many bytes does one trained weight cost in our run, and one frozen weight?",
          "16 bytes: weight, gradient, Adam m and v in float32. A frozen weight costs 2 bytes in bfloat16."),
         ("How does openpi start A and B, and how does the LoRA paper start them?",
-         "openpi: both from N(0, 0.01^2), so the first change is small but not zero. The paper: B = 0, so the change starts at zero."),
+         "openpi: both from N(0, $0.01^{2}$), so the first change is small but not zero. The paper: B = 0, so the change starts at zero."),
         ("How does the first change grow with the rank r?",
-         "Like the square root of r: its spread is std^2 sqrt(r d) for inputs with entries of size 1."),
+         "Like the square root of r: its spread is $\\mathrm{std}^{2}$ sqrt(r d) for inputs with entries of size 1."),
     ]
 
 
@@ -291,10 +291,10 @@ def quiz_cards():
          "12 forgets one of the two Adam numbers."),
         (3, "In openpi, how big is the LoRA change x A B at step 0?",
          "Small, but not zero", ["Exactly zero", "As large as x W"],
-         "openpi starts A and B both from N(0, 0.01^2). The LoRA paper starts B at zero, which gives exactly zero."),
+         "openpi starts A and B both from N(0, $0.01^{2}$). The LoRA paper starts B at zero, which gives exactly zero."),
         (3, "You make the rank r 4 times larger. How does the spread of the first change grow?",
          "2 times", ["4 times", "16 times", "It stays the same"],
-         "The spread is std^2 sqrt(r d), so 4 times the rank gives sqrt(4) = 2 times the spread (T4)."),
+         "The spread is $\\mathrm{std}^{2}$ sqrt(r d), so 4 times the rank gives sqrt(4) = 2 times the spread (T4)."),
     ]
 
 

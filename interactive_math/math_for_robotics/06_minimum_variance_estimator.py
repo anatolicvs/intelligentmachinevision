@@ -101,19 +101,19 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Which inner product turns minimum variance estimation into a projection?",
-         "<u, v> = E[u v] on zero-mean random variables. Then ||u||^2 is the variance, and the best estimate of x_i "
-         "is its projection on span{y_1, ..., y_m}."),
+         "<u, v> = E[u v] on zero-mean random variables. Then ||u||${}^{2}$ is the variance, and the best estimate of $x_{i}$ "
+         "is its projection on span{$y_{1}$, ..., $y_{m}$}."),
         ("Write the MVE gain and error covariance for y = C x + eps, x ~ (0, P), eps ~ (0, Q).",
-         "K = P C^T (C P C^T + Q)^-1. Error covariance P - P C^T (C P C^T + Q)^-1 C P."),
+         "K = P $C^{\\top}$ (C P $C^{\\top}$ + Q)${}^{-1}$. Error covariance P - P $C^{\\top}$ (C P $C^{\\top}$ + Q)${}^{-1}$ C P."),
         ("What is the Gram matrix of the readings in the MVE problem?",
-         "G_ij = E[y_i y_j] = (C P C^T + Q)_ij. The readings are linearly independent as random variables exactly when G > 0."),
+         "$G_{ij}$ = E[$y_{i}$ $y_{j}$] = (C P $C^{\\top}$ + Q)_ij. The readings are linearly independent as random variables exactly when G > 0."),
         ("Why is a linear MVE automatically unbiased?",
          "E[K y - x] = (K C - I) E[x] + K E[eps] = 0, because both means are zero. BLUE must force K C = I instead."),
         ("How are MVE and BLUE related?",
-         "In information form, MVE has covariance (P^-1 + C^T Q^-1 C)^-1 and BLUE (C^T Q^-1 C)^-1. "
-         "MVE becomes BLUE as P^-1 goes to 0: no prior knowledge."),
+         "In information form, MVE has covariance ($P^{-1}$ + $C^{\\top}$ $Q^{-1}$ C)${}^{-1}$ and BLUE ($C^{\\top}$ $Q^{-1}$ C)${}^{-1}$. "
+         "MVE becomes BLUE as $P^{-1}$ goes to 0: no prior knowledge."),
         ("Can MVE use fewer readings than unknowns?",
-         "Yes. It needs only C P C^T + Q > 0. The prior fills the directions that the readings do not see."),
+         "Yes. It needs only C P $C^{\\top}$ + Q > 0. The prior fills the directions that the readings do not see."),
     ]
 
 

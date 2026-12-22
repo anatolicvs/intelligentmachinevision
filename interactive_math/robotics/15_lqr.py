@@ -283,18 +283,18 @@ def recall_cards():
         ("What do Q and R price in the LQR cost J?",
          "Q prices the state error, R prices the effort. Only their ratio sets K. Scale both, and only J changes."),
         ("Write the discrete Riccati equation. What does x'Px mean?",
-         "P = A'PA - A'PB (R + B'PB)^-1 B'PA + Q. x'Px is the lowest total cost from the state x."),
+         "P = A'PA - A'PB (R + B'PB)${}^{-1}$ B'PA + Q. x'Px is the lowest total cost from the state x."),
         ("How do you get the LQR law from P?",
-         "K = (R + B'PB)^-1 B'PA, then u = -Kx. At run time it is one matrix product."),
+         "K = (R + B'PB)${}^{-1}$ B'PA, then u = -Kx. At run time it is one matrix product."),
         ("Why does the Riccati iteration from P = 0 converge, and how fast in 1D?",
-         "P_j is the lowest cost with j steps left. It only grows with j, and the cost of any stabilizing gain "
+         "$P_{j}$ is the lowest cost with j steps left. It only grows with j, and the cost of any stabilizing gain "
          "bounds it. So it converges. Near p* each step shrinks the gap by the squared closed-loop pole."),
-        ("x_{t+1} = a x_t + u_t (discrete time) with a = 2, and effort is very expensive. Where does LQR put the pole?",
+        ("$x_{t+1}$ = a $x_{t}$ + $u_{t}$ (discrete time) with a = 2, and effort is very expensive. Where does LQR put the pole?",
          "Near 1/a = 0.5, the mirror image of the unstable pole a in the unit circle. A loop that grows has an "
          "infinite cost."),
         ("How do you compute the cost of any gain K?",
-         "If every eigenvalue of A - BK lies inside the unit circle: solve P_K = Q + K'RK + (A - BK)'P_K(A - BK), "
-         "then J = x0'P_K x0. Otherwise the cost is infinite. No gain beats the LQR gain."),
+         "If every eigenvalue of A - BK lies inside the unit circle: solve $P_{K}$ = Q + K'RK + (A - BK)'$P_{K}$(A - BK), "
+         "then J = x0'$P_{K}$ x0. Otherwise the cost is infinite. No gain beats the LQR gain."),
     ]
 
 
@@ -376,7 +376,7 @@ def quiz_cards():
          r"So LQR keeps the pole inside, even for an expensive push. It moves the pole to the mirror image $1/a = 0.5$. "
          "The trap 2.0 means no push at all, and then the state doubles forever. "
          "A pole near 0.0 is the limit for a cheap push."),
-        (2, "With a = 1.2 and q = r = 1, the stairs start at p = 0. What do the prices p_j do as j grows?",
+        (2, "With a = 1.2 and q = r = 1, the stairs start at p = 0. What do the prices $p_{j}$ do as j grows?",
          "They grow and settle at p*", ["They grow without end", "They overshoot p*, then fall back"],
          r"Each extra step adds a cost that is never negative, so $p_j$ never falls. "
          r"A stable gain bounds every $p_j$ (T3). A growing, bounded sequence converges (T4), here to $p^* = 1.952$. "

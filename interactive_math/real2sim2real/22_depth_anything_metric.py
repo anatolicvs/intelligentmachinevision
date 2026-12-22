@@ -187,7 +187,7 @@ def recall_cards():
          f"The spread of the ratios. Kitchen: {measured()['ratio_mad_rel']:.3f}; for Gaussian ratios that is "
          f"sigma = {measured()['ratio_mad_rel'] / mad_over_sigma():.3f}."),
         ("What does the plugin do with the depth map of frame k after the scale?",
-         "It multiplies it by s / s_k, with s_k the median ratio of frame k alone. Then every frame agrees with one world."),
+         "It multiplies it by s / $s_{k}$, with $s_{k}$ the median ratio of frame k alone. Then every frame agrees with one world."),
     ]
 
 
@@ -232,9 +232,9 @@ def quiz_cards():
          "Every pixel stays", ["Every pixel moves outward", "The image shrinks to half"],
          "Each camera sees the same rays, only longer. So structure from motion cannot see the scale. "
          "If this was new, read [Poses from photos](03_poses_sfm.py), section 3."),
-        (1, "A perfect network sees a wall 2 m away at f_p = 600 px. What does it output?",
+        (1, "A perfect network sees a wall 2 m away at $f_{p}$ = 600 px. What does it output?",
          "1.0", ["2.0", "4.0", "0.5"],
-         "o = 300 Z / f_p = 300 x 2 / 600 = 1.0. The answer 2.0 assumes the output is in metres already."),
+         "o = 300 Z / $f_{p}$ = 300 x 2 / 600 = 1.0. The answer 2.0 assumes the output is in metres already."),
         (1, "You scale the kitchen output with the photo focal, not the processed one. The world comes out:",
          f"{kf['factor']:.2f} times too large", [f"{kf['factor']:.2f} times too small", "Exactly right"],
          f"Z = f o / 300 with f = {measured()['focal_px']:.1f} instead of {kf['f_p']:.1f} px multiplies every depth by "
@@ -246,9 +246,9 @@ def quiz_cards():
         (2, "The kitchen ratios have MAD / s = 0.0963. If they were Gaussian, what spread sigma is that?",
          "0.143", ["0.0963", "0.065"],
          "For a Gaussian, MAD = 0.6745 sigma, so sigma = 0.0963 / 0.6745 = 0.143. The answer 0.0963 takes MAD for sigma."),
-        (3, "Frame k has the median ratio s_k = 1.1 s. What does the plugin multiply its depth map by?",
+        (3, "Frame k has the median ratio $s_{k}$ = 1.1 s. What does the plugin multiply its depth map by?",
          "0.909", ["1.100", "1.000"],
-         "s / s_k = 1 / 1.1 = 0.909. Multiplying by 1.1 doubles the error instead of removing it."),
+         "s / $s_{k}$ = 1 / 1.1 = 0.909. Multiplying by 1.1 doubles the error instead of removing it."),
         (3, "World up in camera axes is (0.9, 0.1, 0.4). How many quarter turns does upright_turns return?",
          "1", ["3", "0", "2"],
          "Up points to the image right (a > 0 and larger than b), so one counter-clockwise turn brings it to the top. "

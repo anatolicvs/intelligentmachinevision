@@ -216,20 +216,20 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Which coordinates describe one vertical plane of a ball-bot, and why does the wheel angle drop out?",
-         "The ball angle phi and the body tilt theta. No slip at the wheel gives psi' = (r_k/r_w)(phi' - theta') - theta', "
+         "The ball angle phi and the body tilt theta. No slip at the wheel gives psi' = ($r_{k}$/$r_{w}$)(phi' - theta') - theta', "
          "so the wheel angle follows from the other two."),
         ("Write the equation of motion of the planar ball-bot.",
-         "M(theta) q'' + C(theta, theta') + G(theta) = (r_k/r_w) T (1, -1), with q = (phi, theta), "
-         "G = (0, -g gamma sin theta) and gamma = l m_a + (r_k + r_w) m_w."),
+         "M(theta) q'' + C(theta, theta') + G(theta) = ($r_{k}$/$r_{w}$) T (1, -1), with q = (phi, theta), "
+         "G = (0, -g gamma sin theta) and gamma = l $m_{a}$ + ($r_{k}$ + $r_{w}$) $m_{w}$."),
         ("Why does the motor torque appear with opposite signs in the two rows?",
-         "The motor pushes between body and wheel. Its power is T (r_k/r_w)(phi' - theta'), so it drives phi and pushes theta back."),
+         "The motor pushes between body and wheel. Its power is T ($r_{k}$/$r_{w}$)(phi' - theta'), so it drives phi and pushes theta back."),
         ("What happens to the ball when the body starts to fall forward with the motors off?",
          "The ball rolls backward: m12 > 0 couples the rows, so phi'' = -m12 theta'' / m11 at the start."),
         ("Give the unstable eigenvalue of the upright ball-bot.",
-         "lambda^2 = g gamma m11 / det M. It is larger than g gamma / m22 of the same body on a fixed pivot: "
+         "$\\lambda^{2}$ = g gamma m11 / det M. It is larger than g gamma / m22 of the same body on a fixed pivot: "
          "a ball that can roll makes the fall faster."),
         ("How must a ball-bot lean to accelerate at a?",
-         "Forward, at a constant tilt with (m11 + m12) a / r_k = g gamma sin(lean). The torques cancel in the sum of the rows."),
+         "Forward, at a constant tilt with (m11 + m12) a / $r_{k}$ = g gamma sin(lean). The torques cancel in the sum of the rows."),
     ]
 
 

@@ -356,21 +356,21 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What is the error of one edge in a pose graph without headings?",
-         "e_ij = z_ij - (x_j - x_i): the measured move minus the move that the poses predict. It is linear in x."),
-        ("One loop has edges with the variances sigma_k^2. Which share of the gap does edge k keep at the optimum?",
-         "sigma_k^2 / sum sigma^2. The edges act like springs in series: the softest spring stretches most. "
-         "The minimum cost is F* = |d|^2 / sum sigma^2."),
+         "$e_{ij}$ = $z_{ij}$ - ($x_{j}$ - $x_{i}$): the measured move minus the move that the poses predict. It is linear in x."),
+        ("One loop has edges with the variances $\\sigma_{k}^{2}$. Which share of the gap does edge k keep at the optimum?",
+         "$\\sigma_{k}^{2}$ / sum $\\sigma^{2}$. The edges act like springs in series: the softest spring stretches most. "
+         "The minimum cost is F* = |d|${}^{2}$ / sum $\\sigma^{2}$."),
         ("Why is H singular without an anchor?",
          "A common shift of all poses changes no error. In the plane the shifts along x and y give two zero "
-         "eigenvalues. A fixed x_0 or a prior on x_0 removes them."),
+         "eigenvalues. A fixed $x_{0}$ or a prior on $x_{0}$ removes them."),
         ("Why does one Gauss-Newton step solve a pose graph without headings?",
-         "J_i = I and J_j = -I do not depend on x, so F is an exact quadratic. H dx = -b jumps to its bottom. "
+         "$J_{i}$ = I and $J_{j}$ = -I do not depend on x, so F is an exact quadratic. H dx = -b jumps to its bottom. "
          "Headings make e nonlinear, and then the steps repeat."),
         ("How does the Huber kernel limit the damage of a false loop closure?",
          "Beyond delta, rho grows only linearly, so the pull of one edge stays at 2 delta. "
-         "IRLS gives that edge the weight delta / r. Here r = sqrt(e^T Omega e) is the whitened error length."),
+         "IRLS gives that edge the weight delta / r. Here r = sqrt($e^{\\top}$ Omega e) is the whitened error length."),
         ("What does a step size alpha do on an exact quadratic?",
-         "Each step multiplies F - F* by (1 - alpha)^2. alpha = 1 lands at once, alpha = 2 bounces, alpha > 2 diverges."),
+         "Each step multiplies F - F* by (1 - alpha)${}^{2}$. alpha = 1 lands at once, alpha = 2 bounces, alpha > 2 diverges."),
     ]
 
 
@@ -414,14 +414,14 @@ def quiz_cards():
          r"The weight is the information $1/\sigma^2$, so half the sigma gives four times the weight. "
          r"The answer 'it doubles' weighs by $1/\sigma$ instead of $1/\sigma^2$. "
          "If this was new, read [Weighted least squares and BLUE](../math_for_robotics/03_blue_weighted_least_squares.py), section 1."),
-        ("footing", "Each error e has Gaussian noise with variance sigma^2. Which poses make all readings most likely?",
-         "Those with the least sum of e^2 / sigma^2",
+        ("footing", "Each error e has Gaussian noise with variance $\\sigma^{2}$. Which poses make all readings most likely?",
+         "Those with the least sum of e² / sigma²",
          ["Those with the least sum of abs(e)", "Those with the least largest abs(e)"],
          r"The log of each density is $-e^2/(2\sigma^2)$ plus a constant (T2). "
          r"Maximum likelihood maximizes the sum of these logs, so it minimizes $\sum e^2/\sigma^2$. "
          "The options with abs(e) drop the square that the Gaussian puts in its exponent. "
          "If this was new, read [Entropy and KL divergence](../foundations/08_entropy_kl.py), section 3."),
-        ("footing", "F(t) = a t^2 + 2 b t + c with a > 0. Where is its minimum?",
+        ("footing", "F(t) = a $t^{2}$ + 2 b t + c with a > 0. Where is its minimum?",
          "t = -b/a", ["t = -b/(2a)", "t = b/a", "t = -2b/a"],
          r"Set the slope to zero (T3): $2at + 2b = 0$, so $t = -b/a$. "
          r"The school formula $-B/(2A)$ needs $B = 2b$ here. Reading $B = b$ gives the trap $-b/(2a)$. "

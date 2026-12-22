@@ -143,7 +143,7 @@ def recall_cards():
         ("A hull is 20 % bigger than the object. What happens to the mass estimate?",
          "It grows by 20 %: the mass is linear in the volume."),
         ("Give the inertia of a solid cylinder about its axis and about a tumble axis.",
-         "m r^2 / 2 about the axis; m (3 r^2 + h^2) / 12 about an axis through the centre, across the cylinder."),
+         "m $r^{2}$ / 2 about the axis; m (3 $r^{2}$ + $h^{2}$) / 12 about an axis through the centre, across the cylinder."),
         ("Which code computes the inertia of an exported object, and with which assumption?",
          "plugins/export.py _inertia: trimesh on the collision parts, uniform density mass / volume."),
         ("When does an object on a support tilted by theta start to slide?",
@@ -151,7 +151,7 @@ def recall_cards():
         ("When does it tip?",
          "When tan(theta) > a / c: the plumb line through the centre of mass passes the downhill edge."),
         ("Scale a body by s in every direction at the same density. What happens to mass, inertia and tip angle?",
-         "Mass grows by s^3, inertia by s^5, and the tip angle stays: a / c does not change."),
+         "Mass grows by $s^{3}$, inertia by $s^{5}$, and the tip angle stays: a / c does not change."),
     ]
 
 
@@ -207,10 +207,10 @@ def quiz_cards():
          "Mass is density times hull volume (T1), so it is linear in the volume. 44 % squares the error, as for an area."),
         (2, "A cylinder keeps its mass, and its radius doubles. What happens to its inertia about its axis?",
          "It grows 4 times", ["It doubles", "It stays the same", "It grows 8 times"],
-         "I = m r^2 / 2: the radius enters squared. 8 times would hold if the mass grew with the volume as well."),
+         "I = m $r^{2}$ / 2: the radius enters squared. 8 times would hold if the mass grew with the volume as well."),
         (2, "Two tins have the same mass and radius. One is twice as tall. Which inertia changes?",
          "Only the tumble inertia", ["Only the axis inertia", "Both inertias", "Neither inertia"],
-         "The height enters only m (3 r^2 + h^2) / 12. About the axis, each point keeps its distance from the axis."),
+         "The height enters only m (3 $r^{2}$ + $h^{2}$) / 12. About the axis, each point keeps its distance from the axis."),
         (3, "An object has mu 0.5, half width 5 cm and its centre of mass 5 cm high. The support tilts 20 degrees.",
          "It stays", ["It slides", "It tips", "It slides and tips"],
          "tan 20 degrees = 0.36. That is below mu = 0.5 and below a / c = 1, so both limits hold."),

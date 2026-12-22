@@ -341,12 +341,12 @@ def recall_cards():
          "The greedy pick is the argmax of noisy estimates, so it favors lucky errors. "
          "Rarely logged actions have the largest errors, and no new data corrects them."),
         ("Write the CQL term and say what each part does.",
-         "alpha (E_pi[Q_theta] - E_D[Q_theta]), with Q_theta the learned value. "
-         "The first part pushes Q_theta down at the actions of the policy. "
-         "The second part pushes Q_theta up at the logged actions."),
-        ("One state, a table, a fixed policy pi: where does the CQL loss put the learned value Q_theta(a)?",
-         "Q_theta(a) = Qhat(a) - alpha (pi(a) / beta(a) - 1). The data average of Q_theta stays. "
-         "The value of pi drops by alpha sum_a (pi - beta)^2 / beta."),
+         "alpha ($E_{\\pi}$[$Q_{\\theta}$] - $E_{D}$[$Q_{\\theta}$]), with $Q_{\\theta}$ the learned value. "
+         "The first part pushes $Q_{\\theta}$ down at the actions of the policy. "
+         "The second part pushes $Q_{\\theta}$ up at the logged actions."),
+        ("One state, a table, a fixed policy pi: where does the CQL loss put the learned value $Q_{\\theta}$(a)?",
+         "$Q_{\\theta}$(a) = Qhat(a) - alpha (pi(a) / beta(a) - 1). The data average of $Q_{\\theta}$ stays. "
+         "The value of pi drops by alpha $\\sum_{a}$ (pi - beta)${}^{2}$ / beta."),
         ("What does CQL do with a very large alpha?",
          "The policy copies the data distribution beta. Its value tends to the value of the logged behavior, "
          "so CQL no longer beats the data."),

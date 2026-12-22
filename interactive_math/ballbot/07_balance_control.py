@@ -244,17 +244,17 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Which control law balances the ball-bot body in each plane?",
-         "A PD law on the tilt: duty = K_p theta + K_d theta'. The course demo runs it at 200 Hz with K_p = 9 and K_d = 0.05."),
-        ("What is the smallest K_p that can hold the body up, without motor damping?",
-         "K_p > m11 g gamma / ((r_k/r_w) T_s (m11 + m12)): the spring of the controller must beat gravity, seen through the rolling ball."),
+         "A PD law on the tilt: duty = $K_{p}$ theta + $K_{d}$ theta'. The course demo runs it at 200 Hz with $K_{p}$ = 9 and $K_{d}$ = 0.05."),
+        ("What is the smallest $K_{p}$ that can hold the body up, without motor damping?",
+         "$K_{p}$ > m11 g gamma / (($r_{k}$/$r_{w}$) $T_{s}$ (m11 + m12)): the spring of the controller must beat gravity, seen through the rolling ball."),
         ("Why does a ball-bot with only a tilt PD drift away?",
          "Nothing measures the ball. The motor's back-EMF turns ball speed into a duty need, the PD answers with a lean, and the lean accelerates."),
         ("Which term removes the drift?",
-         "A small feedback on the ball rate: duty = K_p theta + K_d theta' + K_v phi'. It closes the loop around the ball."),
+         "A small feedback on the ball rate: duty = $K_{p}$ theta + $K_{d}$ theta' + $K_{v}$ phi'. It closes the loop around the ball."),
         ("What does a delay of d samples do to the loop?",
-         "It adds d states to the discrete closed loop. The stable region in K_p and K_d shrinks; high K_d suffers first."),
+         "It adds d states to the discrete closed loop. The stable region in $K_{p}$ and $K_{d}$ shrinks; high $K_{d}$ suffers first."),
         ("What limits the tilt that a ball-bot can recover from?",
-         "The duty limit. The unstable mode z obeys z' = lam z + (w^T B) u, so only |z| < |w^T B| u_max / lam can return."),
+         "The duty limit. The unstable mode z obeys z' = lam z + ($w^{\\top}$ B) u, so only |z| < |$w^{\\top}$ B| $u_{\\mathrm{max}}$ / lam can return."),
     ]
 
 
@@ -312,15 +312,15 @@ def quiz_cards():
          "It drifts away, ever faster", ["It stays where it is", "It rolls back to its start"],
          "Nothing in the law looks at the ball. The back voltage asks for duty at any ball speed (T1). "
          "The PD answers with a lean, and the lean accelerates the ball. The answer stays forgets the back voltage."),
-        (1, "Without motor damping, you set K_p a little below its threshold. What does the body do?",
+        (1, "Without motor damping, you set $K_{p}$ a little below its threshold. What does the body do?",
          "It falls", ["It sways but stands", "It stands, but slower"],
          r"Below the threshold the bracket $m_{11}g\gamma - \tfrac{r_k}{r_w}T_s K_p(m_{11}+m_{12})$ is positive. "
          "Then one eigenvalue is real and positive (T2). The answer sways treats every spring as strong enough."),
         (2, "Which change removes the drift of section 1?",
-         "A feedback on the ball rate", ["A larger tilt damper K_d", "A larger tilt spring K_p"],
+         "A feedback on the ball rate", ["A larger tilt damper K_d", "A larger tilt spring Kₚ"],
          r"The drift mode moves the ball, not the tilt. Only $K_v\,\dot\varphi$ supplies the duty that the back voltage asks for. "
-         "A larger K_d leaves the drift mode growing."),
-        (2, "The delay at 200 Hz grows from 0 to 20 ms. What does the stable region of K_p and K_d do?",
+         "A larger $K_{d}$ leaves the drift mode growing."),
+        (2, "The delay at 200 Hz grows from 0 to 20 ms. What does the stable region of $K_{p}$ and $K_{d}$ do?",
          "It shrinks", ["It grows", "It stays the same"],
          "Each sample of delay adds a state to the loop. Its eigenvalues leave the unit circle sooner (T3). "
          "The answer the same treats the delay as harmless because it is short."),
@@ -1034,7 +1034,7 @@ def _(mo):
             """),
             "Derivation: the sampled loop and the recoverable region": mo.md(r"""
             Why hold the duty? The computer sets one duty per sample and keeps it until the next sample.
-            Hold the duty over each sample: $x_{k+1} = A_d x_k + B_d u_k$ with $[A_d\ B_d] $ from the exponential of $\begin{bmatrix}A & B\\ 0 & 0\end{bmatrix}\Delta t$.
+            Hold the duty over each sample: $x_{k+1} = A_d x_k + B_d u_k$ with $[A_d\ B_d]$ from the exponential of $\begin{bmatrix}A & B\\ 0 & 0\end{bmatrix}\Delta t$.
             A delay of $d$ samples stores the last $d$ duties as extra states. The tests `test_discretization_matches_an_rk4_step`,
             `test_closed_loop_matrix_matches_a_step_by_step_run` and `test_nonlinear_run_matches_the_linear_loop_at_small_tilt` check the loop.
             Why a left eigenvector? It turns the four states into the one number $z$ that grows (T4).

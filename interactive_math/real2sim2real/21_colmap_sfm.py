@@ -238,7 +238,7 @@ def recall_cards():
         ("Why does the ratio test beat a fixed distance threshold?",
          "Some descriptors are more distinctive than others. The second best measures how crowded that region is."),
         ("Write the epipolar constraint and the essential matrix.",
-         "x2^T E x1 = 0 for normalized coordinates, with E = [t]x R of cam2_from_cam1."),
+         "${x_{2}}^{\\top}$ E x1 = 0 for normalized coordinates, with E = [t]x R of cam2_from_cam1."),
         ("Which match errors can the epipolar constraint not see?",
          "Errors along the epipolar line. Only the distance across the line shows."),
         ("How does incremental mapping grow a model?",
@@ -306,7 +306,7 @@ def quiz_cards():
          "cannot separate the groups at that noise; the ratio can, while the rival stays far."),
         (2, "You shift the match along its epipolar line by 20 px. What does the epipolar residual show?",
          "Zero", ["20 px", "10 px", "4 px"],
-         "Every point of the line satisfies x2^T E x1 = 0. Only a shift across the line shows. "
+         "Every point of the line satisfies ${x_{2}}^{\\top}$ E x1 = 0. Only a shift across the line shows. "
          "The two-view check cannot catch a wrong match that lies on the line."),
         (2, "The second camera only turns; its centre stays. What is E?",
          "The zero matrix", ["The rotation R", "The identity", "The cross matrix of R"],

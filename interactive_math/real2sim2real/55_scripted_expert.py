@@ -159,7 +159,7 @@ def recall_cards():
         ("Why does the training set keep only the successful demos?",
          "Behaviour cloning copies the actions of its data and has no reward. Failed demos teach the failure in the same share."),
         ("A copy learns the wrong share f at each of k decision states. How often does it get all k right?",
-         "(1 - f)^k: the same as the teacher at those states. Without the failed demos, the wrong share is 0."),
+         "(1 - f)${}^{k}$: the same as the teacher at those states. Without the failed demos, the wrong share is 0."),
         ("How much of the table does one pixel cover?",
          "D * 2 tan(fovy / 2) / N at distance D, field of view fovy and N pixels across, seen straight on."),
         ("What does the teacher know that the student never gets?",

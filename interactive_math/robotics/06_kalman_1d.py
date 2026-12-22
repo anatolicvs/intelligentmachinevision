@@ -82,13 +82,13 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("In 1D, what does the Kalman gain K tell you?",
-         "The share of the gap z - mu that the update takes: K = sigma^2 / (sigma^2 + r), between 0 and 1."),
+         "The share of the gap z - mu that the update takes: K = $\\sigma^{2}$ / ($\\sigma^{2}$ + r), between 0 and 1."),
         ("Why is the posterior variance smaller than the prior variance and smaller than r?",
-         "Information adds: 1/sigma'^2 = 1/sigma^2 + 1/r. Each term is positive."),
+         "Information adds: 1/$\\sigma'^{2}$ = 1/$\\sigma^{2}$ + 1/r. Each term is positive."),
         ("A random walk is measured at every step. What does the steady-state gain depend on?",
          "Only on the ratio q/r. Scale q and r by the same factor, and K stays the same."),
         ("Write the prediction step for x' = x + u + w, w ~ N(0, q).",
-         "mu_bar = mu + u, sigma_bar^2 = sigma^2 + q. Prediction moves the mean and adds doubt."),
+         "$\\mu_{\\mathrm{bar}}$ = mu + u, $\\sigma_{\\mathrm{bar}}^{2}$ = $\\sigma^{2}$ + q. Prediction moves the mean and adds doubt."),
         ("Which noise is Q and which is R in the Freiburg SS23 slides, and in Thrun's book?",
          "SS23 slides: Q motion noise, R measurement noise. Thrun's book: R motion, Q measurement."),
     ]

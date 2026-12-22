@@ -363,11 +363,11 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the Bellman equation of this notebook and name each part.",
-         "V(s) = R(s) + γ max_a Σ_s' P(s'|s,a) V(s') in every free cell. The parts: the reward now, the discount, "
+         "V(s) = R(s) + γ $\\max_{a}$ $\\Sigma_{s}$' P(s'|s,a) V(s') in every free cell. The parts: the reward now, the discount, "
          "the best move, the chance of each next cell, its value. In a goal or cliff cell, V(s) = R(s)."),
         ("At one cell, with fixed neighbor values, why do R(s) and γ > 0 not change the best move?",
          "R(s) adds the same amount to every move, and γ scales every move by the same factor. "
-         "Only Σ_s' P(s'|s,a) V(s') decides. In a full grid, γ and R also change V(s'), so the best move can change."),
+         "Only $\\Sigma_{s}$' P(s'|s,a) V(s') decides. In a full grid, γ and R also change V(s'), so the best move can change."),
         ("What is the horizon of a discount γ < 1, and what is a reward r at every step worth?",
          f"About 1/(1-γ) steps, because the weights γ^t sum to 1/(1-γ). For γ = 0.9 it is {horizon(0.9):.0f} steps. "
          "A reward r at every step, forever, is worth r/(1-γ): the reward times the horizon."),
@@ -375,14 +375,14 @@ def recall_cards():
          "The next cell depends only on the current cell and the move, not on the earlier path. "
          "So the best plan from the next cell s' is the same problem again, worth V(s')."),
         ("Why does a slip chance push the planned path away from the cliff?",
-         "Each step next to the cliff risks a fall worth R_cliff. The max of the Bellman equation "
+         "Each step next to the cliff risks a fall worth $R_{\\mathrm{cliff}}$. The max of the Bellman equation "
          "trades a longer path for less risk."),
         ("An agent calls a skill that runs k control steps. How does the Bellman equation discount the value after it?",
-         "With gamma^k: Q(s, o) = E[sum_{t<k} gamma^t r_t + gamma^k V(s')], an option in a semi-Markov decision process. "
-         "For a random length K use E[gamma^K]. It is larger than gamma^E[K], because gamma^k is convex in k."),
+         "With $\\gamma^{k}$: Q(s, o) = E[$\\sum_{t<k}$ $\\gamma^{t}$ $r_{t}$ + $\\gamma^{k}$ V(s')], an option in a semi-Markov decision process. "
+         "For a random length K use E[$\\gamma^{K}$]. It is larger than $\\gamma^{E}$[K], because $\\gamma^{k}$ is convex in k."),
         ("ex1_mdp.py puts the reward on the move. Does its policy differ from the R(s) form?",
-         "Not for γ > 0. Q(s,a) of the R(s) form equals R(s) + γ Q_ex(s,a): the same order of moves, the same policy. "
-         "At γ = 0 the R(s) form ties all moves, but Q_ex still avoids the cliff."),
+         "Not for γ > 0. Q(s,a) of the R(s) form equals R(s) + γ $Q_{\\mathrm{ex}}$(s,a): the same order of moves, the same policy. "
+         "At γ = 0 the R(s) form ties all moves, but $Q_{\\mathrm{ex}}$ still avoids the cliff."),
     ]
 
 
@@ -443,7 +443,7 @@ def quiz_cards():
          r"A larger $\gamma$ stretches both lines by the same positive factor. That keeps the same move on top (T4). "
          r"So the crossing stays at $p^* = (V_{\text{north}} - V_{\text{cliff}})/(V_{\text{east}} - V_{\text{cliff}})$. "
          r"A higher p would mean that a far-sighted robot fears the cliff more. But $\gamma$ scales the safe move too."),
-        (1, "V_east = 10, V_cliff = -90 and V_north = 5. Above which chance p does east win?",
+        (1, "$V_{\\mathrm{east}}$ = 10, $V_{\\mathrm{cliff}}$ = -90 and $V_{\\mathrm{north}}$ = 5. Above which chance p does east win?",
          "0.95", ["0.05", "0.5"],
          r"Set the expected next values equal: $p \cdot 10 + (1-p) \cdot (-90) = 5$, so $p^* = 95/100 = 0.95$. "
          r"The answer 0.05 is the chance of a fall at $p^*$, not $p^*$ itself. "

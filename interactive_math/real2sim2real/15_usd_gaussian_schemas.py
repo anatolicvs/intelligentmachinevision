@@ -108,13 +108,13 @@ def best_gaussian_width(n, grid=None):
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("How far apart are float16 values between 4 and 8?", "2^(2 - 10) = 2^-8, about 3.9 mm when the unit is metres."),
+        ("How far apart are float16 values between 4 and 8?", "$2^{2 - 10}$ = $2^{-8}$, about 3.9 mm when the unit is metres."),
         ("Why does the float16 position error of a splat grow with the distance from the origin?",
          "The spacing doubles at every power of two; rounding moves a value by half the spacing."),
         ("Which values does the NuRec file store, and which the ParticleField file?",
          "NuRec: raw log scale, logit and quaternion in float16, plus the activation names. ParticleField: activated values, float32."),
         ("Why does a log scale survive float16 better for very small Gaussians?",
-         "Below 2^-14 float16 has only subnormal numbers with a fixed step of 2^-24; a log of the scale stays a normal number."),
+         "Below $2^{-14}$ float16 has only subnormal numbers with a fixed step of $2^{-24}$; a log of the scale stays a normal number."),
         ("Why can a ParticleField not hold a 3DGRT model exactly?",
          "Its kernel is the Gaussian (degree 2); 3DGRT trains a degree-4 kernel. The NuRec template keeps the degree."),
     ]
@@ -155,7 +155,7 @@ def quiz_cards():
     return [
         ("footing", "A splat file stores the log scale -3. What standard deviation does the renderer use?",
          "0.0498 m", ["-3 m", "0.001 m", "0.95 m"],
-         "The scale activation is exp: e^-3 = 0.0498 m. 0.95 is the sigmoid of 3, the opacity rule. "
+         "The scale activation is exp: $e^{-3}$ = 0.0498 m. 0.95 is the sigmoid of 3, the opacity rule. "
          "If this was new, read [Splat to USD](14_splat_to_usd.py), section 1."),
         ("footing", "Where does the export put a frame change of a splat?",
          "On the USD prim, the arrays stay", ["Into the positions only", "Into positions and scales", "Into the SH only"],
@@ -163,15 +163,15 @@ def quiz_cards():
          "If this was new, read [Splat to USD](14_splat_to_usd.py), section 3."),
         (1, "A Gaussian sits 5.5 m from the origin. What is the largest float16 error of one coordinate?",
          "1.95 mm", ["0.98 mm", "3.9 mm", "0.0 mm"],
-         "5.5 lies between 4 and 8, so the spacing is 2^-8 = 3.9 mm (T1) and rounding moves at most half: 1.95 mm (T2). "
+         "5.5 lies between 4 and 8, so the spacing is $2^{-8}$ = 3.9 mm (T1) and rounding moves at most half: 1.95 mm (T2). "
          "3.9 mm forgets the half step; 0.98 mm uses the octave below."),
         (1, "You move the whole scene 100 m away from the origin before the export. What happens to the position error?",
          "It grows about 16-fold", ["It stays the same", "It shrinks", "It grows about 100-fold"],
-         "Near 5.5 m the spacing is 2^-8; near 100 m it is 2^-4 (T1), a factor 16. The error follows the octave, "
+         "Near 5.5 m the spacing is $2^{-8}$; near 100 m it is $2^{-4}$ (T1), a factor 16. The error follows the octave, "
          "not the distance itself."),
         (2, "An opacity is 0.9999. Float16 stores the opacity itself. What reaches the renderer?",
          "Exactly 1.0", ["0.9999 exactly", "0.9995", "0.5"],
-         "Just below 1 the float16 spacing is 2^-11 = 0.00049 (T1); 0.9999 is closer to 1.0 than to 0.99951 (T2). "
+         "Just below 1 the float16 spacing is $2^{-11}$ = 0.00049 (T1); 0.9999 is closer to 1.0 than to 0.99951 (T2). "
          "The logit 9.21 stays apart from infinity, so raw storage keeps the opacity below 1."),
         (3, "A 3DGRT checkpoint (kernel degree 4) goes into a ParticleField with its scales unchanged. What do the Gaussians do?",
          "They look softer, with wider tails",

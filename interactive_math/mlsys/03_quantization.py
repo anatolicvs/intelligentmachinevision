@@ -102,16 +102,16 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the step of symmetric b-bit quantization.",
-         "step = max|w| / (2^(b-1) - 1): 127 levels on each side for INT8, 7 for INT4."),
+         "step = max|w| / ($2^{b-1}$ - 1): 127 levels on each side for INT8, 7 for INT4."),
         ("How far can rounding move a value, and what is the mean squared error?",
-         "At most step/2. If the values span many steps, the error is uniform: MSE = step^2 / 12."),
+         "At most step/2. If the values span many steps, the error is uniform: MSE = $\\mathrm{step}^{2}$ / 12."),
         ("By how much does the MSE grow from INT8 to INT4 at the same range?",
-         "(127/7)^2, about 329 times: the step grows 18 times and the MSE with its square."),
+         "(127/7)${}^{2}$, about 329 times: the step grows 18 times and the MSE with its square."),
         ("What does a zero point buy?",
          "An asymmetric grid covers [min, max] with all 256 codes and still hits 0 exactly. One-sided data gain a factor 2 in step."),
         ("Why do per-channel scales help?",
          "Rows with a small range get a small step. With one scale, rows below half a step round to zero."),
-        ("When does the step^2 / 12 model fail?",
+        ("When does the $\\mathrm{step}^{2}$ / 12 model fail?",
          "When the values span only a few steps, or when clipping cuts off values: then the error is not uniform."),
     ]
 
@@ -123,7 +123,7 @@ def given_truths():
         ("T1", "Rounding moves half a step",
          "Rounding a value to the nearest point of a grid with step s moves it by at most s/2."),
         ("T2", "n bits give 2^n codes",
-         "An integer of n bits has exactly 2^n distinct codes."),
+         "An integer of n bits has exactly $2^{n}$ distinct codes."),
         ("T3", "Uniform width s has variance s²/12",
          "A uniform distribution on an interval of width s has the variance s²/12."),
     ]
@@ -150,7 +150,7 @@ def quiz_cards():
     """
     return [
         ("footing", "How many distinct codes does a 4-bit integer have?", "16", ["8", "4", "15"],
-         "2^4 = 16 (T2). The answer 15 is the largest unsigned value, not the number of codes. "
+         "$2^{4}$ = 16 (T2). The answer 15 is the largest unsigned value, not the number of codes. "
          "If this was new, read about number formats in [Iron Law and roofline](01_iron_law_roofline.py), section 3."),
         ("footing", "0.37 is rounded to the nearest multiple of 0.1. How far does it move?",
          "0.03", ["0.07", "0.05", "0.37"],
@@ -163,7 +163,7 @@ def quiz_cards():
         (1, "From INT8 to INT4 at the same range: how does the mean squared error change?",
          "329 times larger", ["2 times larger", "16 times larger", "4 times larger"],
          "The step grows from max/127 to max/7, 18.1 times, and the MSE grows with the square: 329 times (T3). "
-         "The answer 16 counts the lost bits as a factor 2^4 of error instead of step."),
+         "The answer 16 counts the lost bits as a factor $2^{4}$ of error instead of step."),
         (2, "ReLU outputs lie in [0, 6]. Asymmetric INT8: what is the step?", "0.0235", ["0.0472", "0.0118", "6"],
          "6 / 255 = 0.0235: all 256 codes cover the one-sided range. The answer 0.0472 is the symmetric step 6 / 127, "
          "which leaves half the codes for negative values that never occur."),
@@ -753,7 +753,7 @@ def _(check_gran, mo):
 def _(mo):
     mo.accordion(
         {
-            "Derivation: the step^2 / 12 rule": mo.md(r"""
+            r"Derivation: the $\mathrm{step}^2 / 12$ rule": mo.md(r"""
             Why uniform? A weight lands somewhere between two grid points. If the weights spread over many steps,
             no position inside one step is special. So the error $e$ is uniform on $[-s/2, s/2]$.
             Its variance is $\int_{-s/2}^{s/2} e^2\,\frac{de}{s} = \frac{1}{s}\cdot\frac{2}{3}\left(\frac{s}{2}\right)^3 = \frac{s^2}{12}$ (T3).

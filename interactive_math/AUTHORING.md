@@ -38,6 +38,9 @@ The color tells the role of a number. It is the same in every chapter:
 | weight | `#a23b78` pink | gain, learning rate, probability |
 | model | `#6f5cbd` purple | length, horizon, discount |
 
+A formula in a text or in the title of a fold-out stands between dollar signs: `$J_m = 2$`.
+The answer options of a quiz show plain text only. Use characters there: `Jₘ`, `N²`, `Aᵀ`.
+
 ## The tests
 
 Compare a formula with a second way to get the number: a sum, a simulation or a value from a book.

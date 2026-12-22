@@ -263,16 +263,16 @@ def recall_cards():
          "K / (K + t). It falls during the run. Symmetric sampling keeps a fixed share instead, for example one half."),
         ("Why is a plain h-step backup biased, and a chunk backup not?",
          "The plain target books the later actions of the data under the first action alone. "
-         "A chunk critic Q(s, a_1..a_h) takes all h actions as its input, so the rewards belong to its input."),
+         "A chunk critic Q(s, $a_{1}$..$a_{h}$) takes all h actions as its input, so the rewards belong to its input."),
         ("What do longer chunks buy, and what do they cost?",
-         "Fewer backups, so less error from bootstrapping: delta / (1 - gamma^h). "
+         "Fewer backups, so less error from bootstrapping: delta / (1 - $\\gamma^{h}$). "
          "The robot does not react inside a chunk, so drift costs more. The best length is near sqrt(2 delta / kappa)."),
         ("What is the winner's curse in best-of-N selection?",
          "The winner is often the draw with the luckiest critic error. The critic value of the winner lies above its true value on average. "
-         "With true spread s and critic noise sigma, only the part s^2 / (s^2 + sigma^2) is real."),
+         "With true spread s and critic noise sigma, only the part $s^{2}$ / ($s^{2}$ + $\\sigma^{2}$) is real."),
         ("When does a larger N hurt?",
          "If a share f of the draws lies where the critic promises a false value. "
-         "The chance to meet at least one such draw is 1 - (1 - f)^N, and the maximum picks it."),
+         "The chance to meet at least one such draw is 1 - (1 - f)${}^{N}$, and the maximum picks it."),
     ]
 
 
@@ -325,11 +325,11 @@ def quiz_cards():
          "No batch holds that action, so no target ever reaches its entry (T3). Its error stays as it was. "
          "The penalty keeps the actor away from it, but it does not fix the critic. "
          "If this was new, read [Offline actor-critic](12_offline_actor_critic.py), section 1."),
-        (1, "Critic too low: e_d = -0.6, e_u = -0.8. Raise rho from 0 to 0.5. What happens to the dip?",
+        (1, "Critic too low: $e_{d}$ = -0.6, $e_{u}$ = -0.8. Raise rho from 0 to 0.5. What happens to the dip?",
          "It disappears", ["It gets deeper", "It stays the same"],
          "Offline data holds go on at every step. So the value of the goal travels back while the robot uses the tray. "
          "The lowest success rises from about 1 % to 100 %. The tempting answer treats old data as a brake in every case."),
-        (1, "Critic too high: e_d = 0.6, e_u = 0.8. Raise rho from 0 to 0.9. What happens to the lowest success?",
+        (1, "Critic too high: $e_{d}$ = 0.6, $e_{u}$ = 0.8. Raise rho from 0 to 0.9. What happens to the lowest success?",
          "It falls from 27 % to 0 %", ["It rises to near 100 %", "It stays near 27 %"],
          "Offline data never shows the tray, so only own trials remove its false promise (T3). "
          "Each offline sample delays these trials. The tempting answer transfers the cure of the low critic to the high one."),

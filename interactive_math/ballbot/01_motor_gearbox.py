@@ -248,21 +248,21 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the steady torque-speed line of a brushed DC motor.",
-         "v = i R + k_t w and T = k_t (i - i0), so T(w) = T_stall (1 - w / w_0). "
-         "T_stall = k_t (v/R - i0) at zero speed; w_0 = (v - R i0) / k_t at zero torque."),
+         "v = i R + $k_{t}$ w and T = $k_{t}$ (i - i0), so T(w) = $T_{\\mathrm{stall}}$ (1 - w / $w_{0}$). "
+         "$T_{\\mathrm{stall}}$ = $k_{t}$ (v/R - i0) at zero speed; $w_{0}$ = (v - R i0) / $k_{t}$ at zero torque."),
         ("At which speed does a DC motor give its largest mechanical power?",
-         "At half its no-load speed. There the torque is half the stall torque, so P_max = T_stall w_0 / 4."),
+         "At half its no-load speed. There the torque is half the stall torque, so $P_{\\mathrm{max}}$ = $T_{\\mathrm{stall}}$ $w_{0}$ / 4."),
         ("Where does a DC motor run with its best efficiency?",
-         "At the current sqrt(i0 i_stall), close to no load. The best efficiency is (1 - sqrt(i0 / i_stall))^2."),
-        ("A load needs T_req at the speed w_req. When does some gear ratio work?",
-         "When T_req w_req <= eta P_max. The ratios form a window between the two roots of "
-         "eta N T_stall (1 - N w_req / w_0) = T_req."),
+         "At the current sqrt(i0 $i_{\\mathrm{stall}}$), close to no load. The best efficiency is (1 - sqrt(i0 / $i_{\\mathrm{stall}}$))${}^{2}$."),
+        ("A load needs $T_{\\mathrm{req}}$ at the speed $w_{\\mathrm{req}}$. When does some gear ratio work?",
+         "When $T_{\\mathrm{req}}$ $w_{\\mathrm{req}}$ <= eta $P_{\\mathrm{max}}$. The ratios form a window between the two roots of "
+         "eta N $T_{\\mathrm{stall}}$ (1 - N $w_{\\mathrm{req}}$ / $w_{0}$) = $T_{\\mathrm{req}}$."),
         ("Which ratio in the gear window gives the largest torque margin?",
-         "N = w_0 / (2 w_req): the motor then runs at half its no-load speed, at its maximum power point."),
-        ("How large does the rotor inertia J_m look at the gearbox output?",
-         "N^2 J_m. The rotor turns N times faster, so its kinetic energy grows by N^2."),
-        ("Which gear ratio gives the largest start acceleration of a load J_L?",
-         "N* = sqrt(J_L / J_m). Then the reflected rotor inertia N^2 J_m equals the load inertia."),
+         "N = $w_{0}$ / (2 $w_{\\mathrm{req}}$): the motor then runs at half its no-load speed, at its maximum power point."),
+        ("How large does the rotor inertia $J_{m}$ look at the gearbox output?",
+         "$N^{2}$ $J_{m}$. The rotor turns N times faster, so its kinetic energy grows by $N^{2}$."),
+        ("Which gear ratio gives the largest start acceleration of a load $J_{L}$?",
+         "N* = sqrt($J_{L}$ / $J_{m}$). Then the reflected rotor inertia $N^{2}$ $J_{m}$ equals the load inertia."),
     ]
 
 
@@ -329,7 +329,7 @@ def quiz_cards():
          "12.5 W", ["50.0 W", "25.0 W"],
          r"At half speed the torque is half the stall torque: $P_{\max} = T_{\text{stall}}\,\omega_0/4 = 12.5$ W. "
          "The answer 50.0 W multiplies the two ends of the line. They never occur together."),
-        (2, "The need asks for more power than η P_max. Which gear ratio delivers it?",
+        (2, "The need asks for more power than η $P_{\\mathrm{max}}$. Which gear ratio delivers it?",
          "No ratio delivers it",
          ["A huge ratio delivers it", "A tiny ratio delivers it", "The middle ratio delivers it"],
          r"A gearbox trades speed for torque, but it adds no power (T3, T4). "
@@ -340,11 +340,11 @@ def quiz_cards():
          r"The best ratio is $N = \omega_0/(2\,\omega_{\text{req}})$. "
          "A faster need leaves less room to gear the motor down. "
          "The answer higher carries the rule for torque over to speed."),
-        (3, "The gear ratio is 10. How large does the rotor inertia J_m look at the output?",
-         "100 times J_m", ["10 times J_m", "1/100 of J_m", "Exactly J_m"],
+        (3, "The gear ratio is 10. How large does the rotor inertia $J_{m}$ look at the output?",
+         "100 times Jₘ", ["10 times Jₘ", "1/100 of Jₘ", "Exactly Jₘ"],
          r"The rotor turns 10 times faster than the output (T4). Its kinetic energy counts $10^2 = 100$ times (T5). "
          "The answer 10 times forgets that the speed enters squared."),
-        (3, "The load has J_L = 25 kg cm² and the rotor J_m = 10 g cm². Which ratio gives the fastest start?",
+        (3, "The load has $J_{L}$ = 25 kg cm² and the rotor $J_{m}$ = 10 g cm². Which ratio gives the fastest start?",
          "N = 50", ["N = 2500", "N = 1.6"],
          r"$N^* = \sqrt{J_L/J_m} = \sqrt{25 \cdot 10^{-4} / 10^{-6}} = 50$. There $N^2 J_m$ equals $J_L$. "
          "The answer 2500 forgets the square root. The answer 1.6 mixes kg cm² with g cm²."),

@@ -63,11 +63,11 @@ def recall_cards():
         ("Which two numbers fix the angle of view of a pinhole camera?",
          "The sensor size s and the focal length f: the angle is 2 atan(s / 2f)."),
         ("How many pixels cover an object of size D at distance Z?",
-         "n = f D / (Z p), with the pixel pitch p. The focal length in pixels is f / p, so n = f_px D / Z."),
+         "n = f D / (Z p), with the pixel pitch p. The focal length in pixels is f / p, so n = $f_{px}$ D / Z."),
         ("Why can no lens give a wider scene and more pixels on a defect at once?",
          "W = N D / n. The pixel count N of the row is fixed, so a larger W means a smaller n."),
         ("A renderer gives a vertical angle of view and an image height H. What is the focal length in pixels?",
-         "f_px = H / (2 tan(angle / 2))."),
+         "$f_{px}$ = H / (2 tan(angle / 2))."),
     ]
 
 
@@ -123,7 +123,7 @@ def quiz_cards():
          "Each pixel covers 0.05 mm, and 200 / 0.05 is 4,000. No lens changes this number."),
         (3, "The hand halves its distance to a cube. What happens to the width of the cube in the image?",
          "It doubles", ["It grows by half", "It grows fourfold", "It stays the same"],
-         "The width in pixels is f_px D / Z. Half the distance doubles it. The area grows fourfold."),
+         "The width in pixels is $f_{px}$ D / Z. Half the distance doubles it. The area grows fourfold."),
     ]
 
 
@@ -685,7 +685,7 @@ def _(mo):
             The test `test_scene_width_equals_traced_rays` shoots both outer rays and measures the gap on the wall.
             The model is the basic pinhole camera of Hartley and Zisserman, *Multiple View Geometry*, section 6.1.
             """),
-            "Derivation: why no lens beats W n = N D": mo.md(r"""
+            "Derivation: why no lens beats $W n = N D$": mo.md(r"""
             Why multiply the two results? Each one contains $Z / f$, once above and once below the line.
             The sensor is $s = N p$ wide (T3), so $W = Z N p / f$. The scratch covers $n = f D / (Z p)$ pixels.
             In the product, the lens, the distance and the pitch all cancel:

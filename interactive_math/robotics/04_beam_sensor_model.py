@@ -327,19 +327,19 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Name the four causes of a range reading in the beam model, and the density of each.",
-         "hit: Gaussian around z_exp. short: exponential before z_exp. max: point mass at r_max. "
-         "rand: uniform on [0, r_max)."),
-        ("Why is p_short exponential, and what does eta do?",
+         "hit: Gaussian around $z_{\\mathrm{exp}}$. short: exponential before $z_{\\mathrm{exp}}$. max: point mass at $r_{\\mathrm{max}}$. "
+         "rand: uniform on [0, $r_{\\mathrm{max}}$)."),
+        ("Why is $p_{\\mathrm{short}}$ exponential, and what does eta do?",
          "People stand at random along the beam, lambda per meter. Nobody in the first z meters has the chance "
-         "e^(-lambda z). The factor eta = 1/(1 - e^(-lambda z_exp)) gives the part before the wall the area 1."),
-        ("Why must z_rand stay above 0 in a particle filter?",
-         "It puts the floor z_rand/r_max under p(z). Without it, one surprising reading can push the weight "
+         "$e^{-\\lambda  z}$. The factor eta = 1/(1 - $e^{-\\lambda  z_{exp}}$) gives the part before the wall the area 1."),
+        ("Why must $z_{\\mathrm{rand}}$ stay above 0 in a particle filter?",
+         "It puts the floor $z_{\\mathrm{rand}}$/$r_{\\mathrm{max}}$ under p(z). Without it, one surprising reading can push the weight "
          "of the right particle to almost 0."),
         ("What does the likelihood field look at, and what does it ignore?",
          "Only the end point of each beam and its distance d to the nearest wall. "
          "It ignores the path of the beam, so it sees through walls."),
         ("You halve sigma in the likelihood field. What happens to ln w of a particle?",
-         "ln w = -sum d_k^2 / (2 sigma^2) becomes 4 times as large in size. The weights get much sharper."),
+         "ln w = -sum $d_{k}^{2}$ / (2 $\\sigma^{2}$) becomes 4 times as large in size. The weights get much sharper."),
         ("Why is the peak of w along x narrower than sigma, and by how much?",
          "Only the n beams whose miss changes with x vote on x. Their misses end on walls along y or at wall ends. "
          "They give a Gaussian in x with the spread sigma / sqrt(n). It halves at sigma sqrt(2 ln 2 / n). "
@@ -399,11 +399,11 @@ def quiz_cards():
          r"The density falls as $\exp(-d^2/(2\sigma^2))$. At $d = \sigma$ this is $e^{-1/2} = 0.61$. "
          r"The answer $e^{-1}$ forgets the factor 2 under $\sigma^2$. "
          "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1."),
-        (1, "z_rand = 0.05 and r_max = 8 m. What is the lowest value of p(z) for readings below r_max?",
+        (1, "$z_{\\mathrm{rand}}$ = 0.05 and $r_{\\mathrm{max}}$ = 8 m. What is the lowest value of p(z) for readings below $r_{\\mathrm{max}}$?",
          "0.00625 per m", ["0 per m", "0.05 per m", "0.4 per m"],
          r"The random part adds $z_{rand}/r_{max} = 0.05/8$ at every reading below $r_{max}$. "
          r"The answer 0 forgets this floor. The answer 0.05 forgets that $p_{rand}$ spreads its area over $r_{max}$."),
-        (1, "A reading lies exactly on the mapped wall, z = z_exp. Which cause gets the largest share?",
+        (1, "A reading lies exactly on the mapped wall, z = $z_{\\mathrm{exp}}$. Which cause gets the largest share?",
          "The hit", ["The short part", "The random part"],
          r"At $z_{exp}$ the hit density peaks, and $z_{hit}$ is the largest weight. "
          r"The answer 'short part' forgets that $p_{short}$ is 0 from $z_{exp}$ on: people stand before the wall."),
@@ -411,7 +411,7 @@ def quiz_cards():
          "Closer to the robot", ["Farther from the robot", "Nowhere: they stay put"],
          "More people per meter means the first person stands nearer. The mean short reading of the Observe paragraph falls. "
          r"The answer 'farther' reads $\lambda$ as a distance, not as people per meter."),
-        (2, "lambda = 0.5 per m and z_exp = 5 m. What share of the beams do people cut?",
+        (2, "lambda = 0.5 per m and $z_{\\mathrm{exp}}$ = 5 m. What share of the beams do people cut?",
          "About 92 %", ["About 8 %", "About 50 %", "100 %"],
          r"The share is $1 - e^{-\lambda z_{exp}} = 1 - e^{-2.5} = 0.92$. "
          r"The answer 8 % is $e^{-2.5}$, the chance that nobody stands in the way. The answer 50 % reads $\lambda$ as a share."),

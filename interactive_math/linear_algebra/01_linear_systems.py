@@ -203,11 +203,11 @@ def recall_cards():
         ("Why do two nearly parallel walls give a poor position fix?",
          "det N = sin(θ₂ − θ₁) is small. One meter of error in d₁ moves the fix by 1/|sin(θ₂ − θ₁)| meters."),
         ("How does forward substitution solve L x = b?",
-         "From the top row down: x_i = (b_i − Σ_{j<i} L_ij x_j) / L_ii. Back substitution runs the same loop from the bottom."),
+         "From the top row down: $x_{i}$ = ($b_{i}$ − $\\Sigma_{j<i}$ $L_{ij}$ $x_{j}$) / $L_{ii}$. Back substitution runs the same loop from the bottom."),
         ("What is the determinant of a triangular matrix, and when does a triangular solve fail?",
          "The product of the diagonal entries. A zero on the diagonal makes det = 0, and the solve divides by zero."),
         ("Does det L = 1 mean that L x = b is a safe problem?",
-         "No. L of x_k = a x_{k−1} + u_k has det 1, but κ(L) ≥ |a|^(n−1). For |a| > 1 an input error grows as a^(k−1)."),
+         "No. L of $x_{k}$ = a $x_{k-1}$ + $u_{k}$ has det 1, but κ(L) ≥ |a|${}^{n-1}$. For |a| > 1 an input error grows as $a^{k-1}$."),
         ("What does a triangular solve cost, against Gaussian elimination?",
          "n² flops against about 2n³/3. For n = 1000 that is 10⁶ against 6.7 × 10⁸."),
     ]
@@ -262,7 +262,7 @@ def quiz_cards():
          "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 1."),
         ("footing", "How do you get entry i of the product A x?",
          "Row i of A times x, as a dot product",
-         ["Column i of A times x, as a dot product", "The diagonal entry A_ii times x_i", "The sum of row i of A, times x_i"],
+         ["Column i of A times x, as a dot product", "The diagonal entry Aᵢᵢ times xᵢ", "The sum of row i of A, times xᵢ"],
          r"$y_1 = a\,x_1 + b\,x_2$: row 1 of $A$ meets every entry of $x$. "
          r"Column $i$ is where the unit vector $e_i$ lands, a different thing. "
          "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 1."),
@@ -286,7 +286,7 @@ def quiz_cards():
          r"$\det L$ is the product of the diagonal ones, so it stays 1 (T3). "
          r"The condition number is at least $|a|^{n-1}$, and it grows with $a$. "
          "If you picked both, you expected the determinant to measure error growth. It does not."),
-        (3, "U_33 = 0 in the 5 x 5 system. Which unknowns does back substitution still find?",
+        (3, "$U_{33}$ = 0 in the 5 x 5 system. Which unknowns does back substitution still find?",
          "x5 and x4", ["x1 and x2", "None of them", "All except x3"],
          r"Back substitution starts at the bottom row, so it finds $x_5$, then $x_4$. "
          r"Row 3 divides by $U_{33} = 0$, and the loop stops. "

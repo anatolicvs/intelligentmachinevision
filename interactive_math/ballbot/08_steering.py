@@ -212,7 +212,7 @@ def recall_cards():
         ("Why does a ball-bot roll backward before it moves forward?",
          "It must lean forward to accelerate. Only the ball can tip the body, so the ball first rolls back under it: a non-minimum-phase start."),
         ("Why does the speed loop need a feedforward term?",
-         "A steady ball speed needs the duty k_e phi' against the back-EMF. Without it, the loop settles at (K_v - f k_e)/(K_v - k_e) times the set point."),
+         "A steady ball speed needs the duty $k_{e}$ phi' against the back-EMF. Without it, the loop settles at ($K_{v}$ - f $k_{e}$)/($K_{v}$ - $k_{e}$) times the set point."),
         ("How does the ROB 311 demo combine balance and steering?",
          "In parallel: a clipped balance PD (+-0.6) plus a clipped ball-speed loop (+-0.4), summed into one planar duty per plane."),
         ("What does the 4 degree cut-off of the demo do?",
@@ -220,9 +220,9 @@ def recall_cards():
         ("What is the price of a deadband on the speed loop?",
          "It stops the loop from chasing encoder noise. But inside the band nothing holds the ball, so the robot wanders."),
         ("What limits the top speed when the steering part is clipped?",
-         "At steady speed the steering duty must equal k_e phi'. So v_top = lim_steer r_k / k_e, about 0.40 m/s for the course drive."),
+         "At steady speed the steering duty must equal $k_{e}$ phi'. So $v_{\\mathrm{top}}$ = lim_steer $r_{k}$ / $k_{e}$, about 0.40 m/s for the course drive."),
         ("How do you steer to a position with this structure?",
-         "Put a position loop outside: v_ref = clip(k_pos (target - position)). Keep it slower than the speed loop."),
+         "Put a position loop outside: $v_{\\mathrm{ref}}$ = clip($k_{\\mathrm{pos}}$ (target - position)). Keep it slower than the speed loop."),
     ]
 
 
@@ -296,7 +296,7 @@ def quiz_cards():
          "The robot overshoots them", ["The lap gets faster at no cost", "The robot stops short of them"],
          "The outer loop then asks for speed changes faster than the speed loop can follow. "
          "The robot comes in too fast and overshoots. The answer no cost ignores the inner loop."),
-        (3, "The robot is 0.4 m from the corner, with k_pos = 0.5 per second and v_max = 0.3 m/s. Which set point results?",
+        (3, "The robot is 0.4 m from the corner, with $k_{\\mathrm{pos}}$ = 0.5 per second and $v_{\\mathrm{max}}$ = 0.3 m/s. Which set point results?",
          "0.2 m/s", ["0.3 m/s", "0.8 m/s"],
          r"$k_{\text{pos}} \cdot 0.4 = 0.2$ m/s lies below $v_{\max}$, so the clip passes it (T4). "
          "The answer 0.3 m/s applies the clip when it does not bind. The answer 0.8 m/s divides by the gain."),

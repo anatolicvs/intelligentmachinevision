@@ -466,15 +466,15 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What does it mean that the Bellman backup T is a gamma-contraction in the max norm?",
-         "For any two value tables U and V: max_s |TU(s) - TV(s)| <= gamma * max_s |U(s) - V(s)|. "
+         "For any two value tables U and V: $\\max_{s}$ |TU(s) - TV(s)| <= gamma * $\\max_{s}$ |U(s) - V(s)|. "
          "One sweep multiplies the largest gap by gamma or less."),
         ("Why does value iteration reach the same optimal table from every start table?",
-         "V* is the only fixed point, V* = TV*. The error obeys ||V_k - V*|| <= gamma^k ||V_0 - V*||, and gamma^k goes to 0."),
+         "V* is the only fixed point, V* = TV*. The error obeys ||$V_{k}$ - V*|| <= $\\gamma^{k}$ ||$V_{0}$ - V*||, and $\\gamma^{k}$ goes to 0."),
         ("How many sweeps does the bound need to bring the error from e0 down to tol?",
          "k = ceil(ln(tol / e0) / ln(gamma)). For gamma near 1 this is about ln(e0 / tol) / (1 - gamma) sweeps."),
         ("Value iteration stops when one sweep changes no value by theta or more. How far from V* can the values still be?",
          "At most gamma * theta / (1 - gamma). With gamma = 0.9 and theta = 0.001 that is 0.009."),
-        ("How do value iteration and policy iteration use pi(s) = argmax_a Q(s, a)?",
+        ("How do value iteration and policy iteration use pi(s) = $\\arg\\max_{a}$ Q(s, a)?",
          "Value iteration uses it once, after the values converge. Policy iteration uses it in every round: "
          "evaluate the policy, then act greedily. It stops when the greedy policy repeats."),
         ("Why is the greedy policy often optimal long before the values converge?",
@@ -532,7 +532,7 @@ def quiz_cards():
          "The max norm takes the largest absolute entry: |-5| = 5. The answer 3 forgets the absolute value. "
          "The answer 9 adds all gaps. "
          "If this was new, read [Contraction mappings](../math_for_robotics/09_contraction_mapping.py), section 1."),
-        (1, "γ = 0.9, and V_0 starts 10 away from V*. After 10 sweeps, how large can the error still be?",
+        (1, "γ = 0.9, and $V_{0}$ starts 10 away from V*. After 10 sweeps, how large can the error still be?",
          "About 3.5", ["About 9", "About 0"],
          r"The bound is $\gamma^k e_0 = 0.9^{10} \cdot 10 = 3.49$. The answer 9 shrinks only once. "
          "The answer 0 subtracts 10 % of the start error per sweep. "
@@ -543,7 +543,7 @@ def quiz_cards():
          r"The contraction (T1, T2) bounds only the largest gap, the max norm. Try $V_0 = (16, 60)$ at $\gamma = 0.9$. "
          "The error of the high state rises from 0.95 to 7.37. The largest error falls from 44.7 to 39.7. "
          "The trap reads the bound as a rule for each state."),
-        (2, "V_k still has an error. When is every greedy action optimal for sure?",
+        (2, "$V_{k}$ still has an error. When is every greedy action optimal for sure?",
          "Once the error is below Δ/(2γ)", ["Only once the error is exactly 0", "Once the error is below Δ"],
          r"Each Q-value can move by $\gamma e_k$. A worse action needs $\Delta \le 2\gamma e_k$ to tie with the best one. "
          "The answer Δ forgets that the best value can move down as well. "

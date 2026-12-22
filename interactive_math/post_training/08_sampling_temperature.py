@@ -205,22 +205,22 @@ def measured_logs():
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("The generator samples at temperature T, and the loss uses log pi_1. What is the mean push of one sampled token?",
-         "pi_T - pi_1, because d log pi_1(y)/dz = e_y - pi_1 and the mean of e_y over y ~ pi_T is pi_T. It is 0 only for T = 1."),
+        ("The generator samples at temperature T, and the loss uses log $\\pi_{1}$. What is the mean push of one sampled token?",
+         "$\\pi_{T}$ - $\\pi_{1}$, because d log $\\pi_{1}$(y)/dz = $e_{y}$ - $\\pi_{1}$ and the mean of $e_{y}$ over y ~ $\\pi_{T}$ is $\\pi_{T}$. It is 0 only for T = 1."),
         ("Why does the ratio stay at 1 when the sampling temperature is wrong for the loss?",
-         "At the first update the trainer and the generator have the same weights, and both give log pi_1. The temperature only chooses the tokens."),
+         "At the first update the trainer and the generator have the same weights, and both give log $\\pi_{1}$. The temperature only chooses the tokens."),
         ("Which metric shows the drift, and what is its expected value?",
-         "mean_logprob, the mean log pi_1 of the generator's own samples: -H(pi_T) - KL(pi_T || pi_1). It falls when the model becomes random."),
+         "mean_logprob, the mean log $\\pi_{1}$ of the generator's own samples: -H($\\pi_{T}$) - KL($\\pi_{T}$ || $\\pi_{1}$). It falls when the model becomes random."),
         ("What is the mean push of one group with G answers, if every position has the same logits?",
-         "(G - 1) Cov(R, L) (pi_T - pi_1). For a reward of 0 or 1: Cov(R, L) = s (1 - s) (l_right - l_wrong)."),
+         "(G - 1) Cov(R, L) ($\\pi_{T}$ - $\\pi_{1}$). For a reward of 0 or 1: Cov(R, L) = s (1 - s) ($l_{\\mathrm{right}}$ - $l_{\\mathrm{wrong}}$)."),
         ("T is below 1, and the wrong answers are longer. Which way does the entropy go?",
          "Up. Cov(R, L) < 0 turns the push against the sharpening. Random answers fail more often and run longer: a loop."),
-        ("What changes if the trainer computes the loss with log pi_T?",
-         "The mean push is 0, and the trained policy is softmax(z/T). Greedy evaluation stays. The generator must record log pi_T too."),
-        ("What is the price of the importance weight pi_1/pi_T?",
-         "A cap leaves part of the push, and the answers still come from pi_T. The weight of a whole answer has the variance (1 + chi^2)^L - 1."),
+        ("What changes if the trainer computes the loss with log $\\pi_{T}$?",
+         "The mean push is 0, and the trained policy is softmax(z/T). Greedy evaluation stays. The generator must record log $\\pi_{T}$ too."),
+        ("What is the price of the importance weight $\\pi_{1}$/$\\pi_{T}$?",
+         "A cap leaves part of the push, and the answers still come from $\\pi_{T}$. The weight of a whole answer has the variance (1 + chi^2)${}^{L}$ - 1."),
         ("Why does a clip on the ratio not stop the drift?",
-         "Each batch starts at r = 1, so every loss gives the full push. The clip limits one batch to a factor h, and N batches to h^N."),
+         "Each batch starts at r = 1, so every loss gives the full push. The clip limits one batch to a factor h, and N batches to $h^{N}$."),
     ]
 
 
@@ -229,10 +229,10 @@ def given_truths():
     """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
     return [
         ("T1", "Temperature divides the logits",
-         "At temperature T, the sampler gives token k the probability exp(z_k / T) divided by the sum of all exp(z_j / T). "
+         "At temperature T, the sampler gives token k the probability exp($z_{k}$ / T) divided by the sum of all exp($z_{j}$ / T). "
          "T = 1 gives the model itself."),
         ("T2", "Mean of one-hot is the distribution",
-         "For a token y drawn from a distribution p, the mean of the one-hot vector e_y is p."),
+         "For a token y drawn from a distribution p, the mean of the one-hot vector $e_{y}$ is p."),
         ("T3", "Covariance: mean product minus product",
          "The covariance of two random variables is the mean of their product minus the product of their means."),
         ("T4", "Independent means multiply",
@@ -276,11 +276,11 @@ def quiz_cards():
          "The advantage is the reward minus the group mean: 0 - 0.5 = -0.5. "
          "The answer 0.0 takes the reward itself, so a wrong answer would teach nothing. "
          "If this was new, read [GRPO](04_grpo_group_advantage.py), section 1."),
-        (1, "The sampler uses T = 0.7, and the loss uses log pi_1. What ratio r does the first update log?",
+        (1, "The sampler uses T = 0.7, and the loss uses log $\\pi_{1}$. What ratio r does the first update log?",
          "1.000", ["0.700", "1.429"],
          r"The ratio compares the trainer with the generator. At the first update both have the same weights and report $\log \pi_1$. "
          "So r = 1 for every token. The answer 1.429 = 1 / 0.7 assumes that the ratio sees the temperature."),
-        (1, "The sampler uses T = 0.7, and the loss uses log pi_1. What does the mean push alone do to the model?",
+        (1, "The sampler uses T = 0.7, and the loss uses log $\\pi_{1}$. What does the mean push alone do to the model?",
          "It makes the model sharper", ["It makes the model more random", "It leaves the model unchanged"],
          r"The mean push $\pi_T - \pi_1$ raises the tokens that the sampler favors (T1, T2). For $T < 1$ these are the likely ones. "
          "The push is 0 only at T = 1, so the model does not stay unchanged."),
@@ -292,13 +292,13 @@ def quiz_cards():
          "Up: the model becomes more random", ["Down: the model becomes sharper", "Nowhere: the length push is 0"],
          r"Longer wrong answers make $\operatorname{Cov}(R, L) < 0$ (T3). This factor turns the sharpening push of section 1 around. "
          "The length push is 0 only at T = 1 or with equal lengths."),
-        (3, "Each sampled token gets the weight pi_1 / pi_T, without a cap. What is the mean push now?",
+        (3, "Each sampled token gets the weight $\\pi_{1}$ / $\\pi_{T}$, without a cap. What is the mean push now?",
          "0 for every token", ["The same push as without the weight", "The push with the opposite sign"],
          r"The weight turns a mean under $\pi_T$ into a mean under $\pi_1$. "
          r"Under $\pi_1$ the mean of $e_y - \pi_1$ is 0 (T2). A weight does not flip a sign: it only rescales each token."),
         (3, "A clip with h = 1.2 acts in each of 50 batches. By what factor can a token's probability grow at most?",
          "About 9,100", ["Exactly 1.2", "About 60"],
-         "Each batch starts again at r = 1 with a new generator. The clip limits one batch to 1.2, and 50 batches to 1.2^50. "
+         "Each batch starts again at r = 1 with a new generator. The clip limits one batch to 1.2, and 50 batches to $1.2^{50}$. "
          "The answer 1.2 assumes that one clip holds for the whole run. The answer 60 adds where the factors multiply."),
     ]
 

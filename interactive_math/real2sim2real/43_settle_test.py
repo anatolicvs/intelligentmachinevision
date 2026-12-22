@@ -194,10 +194,10 @@ def recall_cards():
     return [
         ("How many steps does the settle check take, and how does the code count them?",
          f"{n}: int(round({r['seconds']:g} / {r['timestep']:g})). The round guards against a quotient such as 2.9999999999999996."),
-        ("Which constant acceleration from rest sits at the limit of a settle test of length T and shift limit s_max?",
-         "a* = 2 s_max / T^2. Doubling T cuts it to a quarter."),
+        ("Which constant acceleration from rest sits at the limit of a settle test of length T and shift limit $s_{\\mathrm{max}}$?",
+         "a* = 2 $s_{\\mathrm{max}}$ / $T^{2}$. Doubling T cuts it to a quarter."),
         ("How does line 144 turn two unit quaternions into an angle?",
-         "theta = 2 arccos(min(1, |q . q0|)). The dot product is the w part of the relative turn q0^-1 * q."),
+         "theta = 2 arccos(min(1, |q . q0|)). The dot product is the w part of the relative turn ${q_{0}}^{-1}$ * q."),
         ("Why the absolute value, and why the min(1, ...)?",
          "q and -q are one orientation. Rounding can push |q . q0| a little above 1, and arccos would fail there."),
         ("How far does a turn by theta move a point at distance r from the turn axis?",
@@ -264,7 +264,7 @@ def quiz_cards():
          "A plain int() would cut 0.3 / 0.1 = 2.9999999999999996 down to 2."),
         (1, "You double the settle time from 5 s to 10 s. What happens to the smallest constant acceleration it catches?",
          "It falls to a quarter", ["It falls to a half", "It stays the same", "It doubles"],
-         "a* = 2 s_max / T², and T enters squared (T1). A half holds for a constant speed, v* = s_max / T."),
+         "a* = 2 $s_{\\mathrm{max}}$ / T², and T enters squared (T1). A half holds for a constant speed, v* = $s_{\\mathrm{max}}$ / T."),
         (2, "A body turns by 200 degrees about one axis. What angle does line 144 report?",
          "160 degrees", ["200 degrees", "20 degrees", "340 degrees"],
          "The formula gives the smallest angle between the two orientations. A turn by 200° in one direction "

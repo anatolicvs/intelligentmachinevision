@@ -159,7 +159,7 @@ def quiz_cards():
          "If this was new, read [Iron Law and roofline](01_iron_law_roofline.py), section 3, on bytes per value."),
         ("footing", "A layer computes y = W x. Which forward value does the gradient with respect to W need?",
          "The input x", ["The output y only", "No forward value", "The old gradient of W"],
-         "dL/dW = (dL/dy) x^T, so the input x must stay in memory until backward (T2). "
+         "dL/dW = (dL/dy) $x^{\\top}$, so the input x must stay in memory until backward (T2). "
          "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 2."),
         (1, "A model of 1 billion parameters trains with FP32 Adam. How much do weights, gradients and states take?",
          "16 GB", ["4 GB", "8 GB", "12 GB"],

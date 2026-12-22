@@ -412,15 +412,15 @@ def recall_cards():
         ("Why can CG not solve the KKT system of one MPC step?",
          "The KKT matrix is indefinite: it has one negative eigenvalue for each multiplier. CG needs a symmetric positive definite matrix."),
         ("Write the Schur system of the KKT system [[G, C'], [C, 0]].",
-         "M lambda = b with M = C G^-1 C' and b = C G^-1 g - c. The paper writes S lambda = gamma with S = -M and gamma = -b."),
+         "M lambda = b with M = C $G^{-1}$ C' and b = C $G^{-1}$ g - c. The paper writes S lambda = gamma with S = -M and gamma = -b."),
         ("Why is M block tridiagonal?",
-         "Model equation k+1 holds only x_k, u_k and x_{k+1}. So block row k+1 of M touches only the knots k and k+1."),
+         "Model equation k+1 holds only $x_{k}$, $u_{k}$ and $x_{k+1}$. So block row k+1 of M touches only the knots k and k+1."),
         ("How many CG iterations does the kappa bound need for a relative error epsilon?",
          "About (1/2) sqrt(kappa) ln(2/epsilon). A spread 4 times smaller halves the count."),
         ("Write the block-Jacobi and the symmetric stair preconditioner for M = D + O.",
-         "P_Jacobi = D^-1 and P_stair = D^-1 - D^-1 O D^-1. Their products P M have the eigenvalues 1 + mu and 1 - mu^2."),
+         "$P_{\\mathrm{Jacobi}}$ = $D^{-1}$ and $P_{\\mathrm{stair}}$ = $D^{-1}$ - $D^{-1}$ O $D^{-1}$. Their products P M have the eigenvalues 1 + mu and 1 - $\\mu^{2}$."),
         ("Which change makes the Schur system harder: a longer horizon or a finer time step?",
-         "A finer time step: the coupling mu_max moves towards 1 and kappa grows. "
+         "A finer time step: the coupling $\\mu_{\\mathrm{max}}$ moves towards 1 and kappa grows. "
          "After a point, a longer horizon at a fixed step adds almost nothing to kappa."),
     ]
 
@@ -501,7 +501,7 @@ def quiz_cards():
          "0.19, twice", ["0.81, twice", "1.9 and 0.1"],
          r"The stair form gives $1 - \mu^2$ (T4). Both $+0.9$ and $-0.9$ give $1 - 0.81 = 0.19$: the pair folds into one value. "
          r"The answer 0.81 is $\mu^2$ and forgets the $1 -$. The answer 1.9 and 0.1 treats the stair form as block Jacobi."),
-        (3, "Near μ_max = 1, the stair form cuts κ by about 4. What does that do to the CG count?",
+        (3, "Near $\\mu_{\\mathrm{max}}$ = 1, the stair form cuts κ by about 4. What does that do to the CG count?",
          "It halves", ["It falls to a quarter", "It stays the same"],
          r"The count grows like $\sqrt{\kappa}$ (section 2), and a quarter of $\kappa$ halves $\sqrt{\kappa}$. "
          "At the start values of section 3, PCG needs 52 iterations with block Jacobi and 26 with the stair form. "

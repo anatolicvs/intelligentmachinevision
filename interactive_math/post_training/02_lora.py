@@ -152,22 +152,22 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the weight matrix of a layer with a LoRA adapter. What is frozen, and what trains?",
-         "W' = W + (alpha / r) B A. W is frozen. A (r x d_in) and B (d_out x r) train."),
+         "W' = W + (alpha / r) B A. W is frozen. A (r x $d_{\\mathrm{in}}$) and B ($d_{\\mathrm{out}}$ x r) train."),
         ("How many numbers does a LoRA adapter train, and from which rank on does it save nothing?",
-         "r (d_in + d_out). It reaches the d_in d_out of the full matrix at r = d_in d_out / (d_in + d_out)."),
+         "r ($d_{\\mathrm{in}}$ + $d_{\\mathrm{out}}$). It reaches the $d_{\\mathrm{in}}$ $d_{\\mathrm{out}}$ of the full matrix at r = $d_{\\mathrm{in}}$ $d_{\\mathrm{out}}$ / ($d_{\\mathrm{in}}$ + $d_{\\mathrm{out}}$)."),
         ("Why does B start at zero and A at random values?",
          "B = 0 makes W' = W at the start. A must not be zero too, because then both gradients are zero for ever."),
         ("Which of A and B gets a gradient in the first step?",
-         "Only B: dL/dB = s G A^T. dL/dA = s B^T G is zero while B = 0."),
+         "Only B: dL/dB = s G $A^{\\top}$. dL/dA = s $B^{\\top}$ G is zero while B = 0."),
         ("How does the first change of W' scale with s = alpha / r, for SGD and for Adam?",
-         "SGD: with s^2, because the gradient of B has one factor s and the product s B A has a second one. "
+         "SGD: with $s^{2}$, because the gradient of B has one factor s and the product s B A has a second one. "
          "Adam: with s, because it normalises the gradient."),
         ("Why does a larger lora_alpha alone act like a higher learning rate?",
          "The first Adam step of W' is proportional to eta * alpha / r. Twice alpha gives the same first step as twice eta."),
         ("The rank goes up, and alpha stays. What happens to the scale and to the first Adam step?",
          "The scale alpha / r falls with 1 / r. The first step falls with about 1 / sqrt(r), because r random rows add up."),
         ("How well can an adapter of rank r copy a wanted change D of the weights?",
-         "At best it keeps the share sum_{i<=r} s_i^2 / sum_i s_i^2 of the squared norm of D (Eckart-Young). "
+         "At best it keeps the share $\\sum_{i<=r}$ $s_{i}^{2}$ / $\\sum_{i}$ $s_{i}^{2}$ of the squared norm of D (Eckart-Young). "
          "The scale alpha / r does not change this limit."),
     ]
 
@@ -177,7 +177,7 @@ def given_truths():
     """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
     return [
         ("T1", "Thin product: rank at most r",
-         "A d_out x r matrix times an r x d_in matrix gives a d_out x d_in matrix. Its rank is at most r."),
+         "A $d_{\\mathrm{out}}$ x r matrix times an r x $d_{\\mathrm{in}}$ matrix gives a $d_{\\mathrm{out}}$ x $d_{\\mathrm{in}}$ matrix. Its rank is at most r."),
         ("T2", "Gradient: loss change per weight",
          "The gradient G holds, for each weight, the change of the loss per small change of that weight."),
         ("T3", "SGD steps against the gradient",
@@ -186,7 +186,7 @@ def given_truths():
          "Adam divides the bias-corrected running mean of each gradient entry by the root of the bias-corrected "
          "running mean of its square, plus a small constant eps."),
         ("T5", "Every matrix has an SVD",
-         "Every matrix is a sum of rank-one terms s_i u_i v_i^T, with orthonormal u_i and v_i and s_i >= 0."),
+         "Every matrix is a sum of rank-one terms $s_{i}$ $u_{i}$ $v_{i}^{\\top}$, with orthonormal $u_{i}$ and $v_{i}$ and $s_{i}$ >= 0."),
     ]
 
 

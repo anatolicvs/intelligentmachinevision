@@ -68,11 +68,11 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Which direction does the ray of pixel (u, v) have?",
-         "((u - c_x)/f, (v - c_y)/f, 1) in the camera frame. Every point that the pixel can show lies on it."),
+         "((u - $c_{x}$)/f, (v - $c_{y}$)/f, 1) in the camera frame. Every point that the pixel can show lies on it."),
         ("You know the z-depth Z of a pixel. Where is the 3D point?",
-         "Z times ((u - c_x)/f, (v - c_y)/f, 1)."),
+         "Z times ((u - $c_{x}$)/f, (v - $c_{y}$)/f, 1)."),
         ("How do the distance along the ray t and the z-depth Z of a pixel relate?",
-         "t = Z sqrt(1 + (r/f)^2), where r is the pixel distance from the image centre."),
+         "t = Z sqrt(1 + (r/f)${}^{2}$), where r is the pixel distance from the image centre."),
         ("A flat wall faces the camera. What shape appears if you read ray distances as z-depths?",
          "A bowl: the centre is right, and the edges bend away from the camera."),
         ("Where in the image does a mix-up of the two depths do no harm?",
@@ -85,7 +85,7 @@ def given_truths():
     """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
     return [
         ("T1", "Pinhole projection",
-         "A pinhole camera draws the point (X, Y, Z) at u = c_x + f X / Z and v = c_y + f Y / Z."),
+         "A pinhole camera draws the point (X, Y, Z) at u = $c_{x}$ + f X / Z and v = $c_{y}$ + f Y / Z."),
         ("T2", "Pythagoras",
          "In a right-angled triangle, the square of the long side is the sum of the squares of the other two."),
         ("T3", "Scaling stays on the line",

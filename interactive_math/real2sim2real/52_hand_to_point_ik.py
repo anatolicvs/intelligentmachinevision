@@ -178,9 +178,9 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the damped least squares step and the cost it minimizes.",
-         "dq = J^T (J J^T + lambda^2 I)^-1 e. It minimizes |J dq - e|^2 + lambda^2 |dq|^2."),
+         "dq = $J^{\\top}$ (J $J^{\\top}$ + $\\lambda^{2}$ I)${}^{-1}$ e. It minimizes |J dq - e|${}^{2}$ + $\\lambda^{2}$ |dq|${}^{2}$."),
         ("How large can one damped step be, for an error e?",
-         "At most |e| / (2 lambda): each singular value s gives the gain s / (s^2 + lambda^2) <= 1 / (2 lambda)."),
+         "At most |e| / (2 lambda): each singular value s gives the gain s / ($s^{2}$ + $\\lambda^{2}$) <= 1 / (2 lambda)."),
         ("Which damping, step clip and tolerances does the TidyBot ArmIK use?",
          "TidyBot: lambda = 0.02, clip 0.25 rad, 0.5 mm and 5 mrad. G1: 0.03, 0.2 rad, 1 mm and 10 mrad."),
         ("How does the 6D error mix position and turn?",
@@ -188,7 +188,7 @@ def recall_cards():
         ("What does the term (I - J+ J) k (rest - q) do?",
          "It pulls the joints toward the rest posture only along directions that do not move the hand."),
         ("Why does ready_posture try 200 random starts?",
-         "One start can get stuck at a joint limit. With chance p each, 200 starts fail together only with (1 - p)^200."),
+         "One start can get stuck at a joint limit. With chance p each, 200 starts fail together only with (1 - p)${}^{200}$."),
     ]
 
 
@@ -1152,7 +1152,7 @@ def _(mo):
             The identity $\big(J^\top J + \lambda^2 I\big)^{-1}J^\top = J^\top\big(J J^\top + \lambda^2 I\big)^{-1}$ gives the code's form.
             The test `test_damped_step_minimizes_the_penalized_cost` checks both forms and the minimum.
             """),
-            "Derivation: one step is at most |e| / (2λ)": mo.md(r"""
+            r"Derivation: one step is at most $\lvert e \rvert / (2\lambda)$": mo.md(r"""
             Why look at singular values? They split $J$ into independent directions.
             Along a direction with singular value $\sigma$, the damped step multiplies the error by $\sigma/(\sigma^2 + \lambda^2)$.
             Why is this at most $1/(2\lambda)$? Because $\sigma^2 + \lambda^2 \ge 2\sigma\lambda$, since $(\sigma - \lambda)^2 \ge 0$.

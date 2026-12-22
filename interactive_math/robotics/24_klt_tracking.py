@@ -180,19 +180,19 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What does one Lucas-Kanade step compute in one dimension?",
-         "d_new = d + sum I0'(x) (I0(x) - I1(x + d)) / sum I0'(x)^2: a least-squares fit of the linear brightness model."),
+         "$d_{\\mathrm{new}}$ = d + sum I0'(x) (I0(x) - I1(x + d)) / sum I0'(x)${}^{2}$: a least-squares fit of the linear brightness model."),
         ("On a sine of wavelength lambda, which shifts does Lucas-Kanade find?",
          "Shifts below lambda / 2. A larger shift lands on d - lambda: the iterations lock onto the wrong period."),
         ("Why does a pyramid widen the reach of the tracker?",
-         "Each level halves the motion in pixels. With L levels above the image the reach grows 2^(L+1) - 1 times."),
+         "Each level halves the motion in pixels. With L levels above the image the reach grows $2^{L+1}$ - 1 times."),
         ("What is the aperture problem, in terms of the matrix G?",
          "On a straight edge all gradients are parallel, so G has one eigenvalue 0: the motion along the edge is unknown."),
         ("What is the covariance of the 2-D flow estimate?",
-         "sigma^2 G^-1: the half-axes of its ellipse are sigma / sqrt(lambda) along the eigenvectors of G."),
+         "$\\sigma^{2}$ $G^{-1}$: the half-axes of its ellipse are sigma / sqrt(lambda) along the eigenvectors of G."),
         ("Which corner score does twin_vo use, and which one does our NumPy tracker use?",
          "twin_vo: FAST with threshold 20. Our NumPy tracker: Shi-Tomasi, the smaller eigenvalue of G."),
         ("What share of good tracks fails a round trip with threshold t?",
-         "exp(-t^2 / (4 s^2)) for a per-axis error s on each pass: a 2-D Gaussian with variance 2 s^2 per axis."),
+         "exp(-$t^{2}$ / (4 $s^{2}$)) for a per-axis error s on each pass: a 2-D Gaussian with variance 2 $s^{2}$ per axis."),
     ]
 
 
@@ -233,12 +233,12 @@ def quiz_cards():
     Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
     """
     return [
-        ("footing", "f(x) = x^2. To first order, how much does f change from x = 3 to x = 3.1?",
+        ("footing", "f(x) = $x^{2}$. To first order, how much does f change from x = 3 to x = 3.1?",
          "0.6", ["0.09", "6", "0.61"],
          "The slope at 3 is 6, so the change is 6 times 0.1. The exact change is 0.61; first order drops 0.01. "
          "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
-        ("footing", "You fit one number d to minimise the sum of (a_i d - r_i)^2. Which d is best?",
-         "sum(a r) / sum(a^2)", ["sum(r) / sum(a)", "mean of r / a", "sum(a^2) / sum(a r)"],
+        ("footing", "You fit one number d to minimise the sum of ($a_{i}$ d - $r_{i}$)${}^{2}$. Which d is best?",
+         "sum(a r) / sum(a²)", ["sum(r) / sum(a)", "mean of r / a", "sum(a²) / sum(a r)"],
          "Set the derivative to zero: sum a (a d - r) = 0. Plain ratios of sums ignore the weights a. "
          "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
         ("footing", "Two independent errors each have variance 1. What is the standard deviation of their difference?",

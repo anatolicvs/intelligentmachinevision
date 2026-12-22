@@ -211,7 +211,7 @@ def given_truths():
         ("T1", "IoU: intersection over union",
          "The IoU of two masks is the area of their intersection divided by the area of their union."),
         ("T2", "Pinhole: point to pixel",
-         "A camera sees a 3D point in front of it at the pixel u = f_x X / Z + c_x, v = f_y Y / Z + c_y."),
+         "A camera sees a 3D point in front of it at the pixel u = $f_{x}$ X / Z + $c_{x}$, v = $f_{y}$ Y / Z + $c_{y}$."),
         ("T3", "Pasting: the last mask wins",
          "When masks are pasted into one label image in turn, each pixel keeps the label of the last mask that covers it."),
     ]
@@ -236,9 +236,9 @@ def quiz_cards():
     Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
     """
     return [
-        ("footing", "A camera with f_x = 500 px and c_x = 320 px sees a point at X = 0.1 m, Z = 1 m. Which column?",
+        ("footing", "A camera with $f_{x}$ = 500 px and $c_{x}$ = 320 px sees a point at X = 0.1 m, Z = 1 m. Which column?",
          "370", ["320", "820", "50"],
-         "u = f_x X / Z + c_x = 500 x 0.1 / 1 + 320 = 370. The answer 50 forgets the principal point c_x. "
+         "u = $f_{x}$ X / Z + $c_{x}$ = 500 x 0.1 / 1 + 320 = 370. The answer 50 forgets the principal point $c_{x}$. "
          "If this was new, read [Cameras and frames](02_cameras_frames.py), section 1."),
         ("footing", "Two masks have 30 px in common. One has 50 px, the other 40 px. How many pixels are in their union?",
          "60", ["90", "120", "30"],

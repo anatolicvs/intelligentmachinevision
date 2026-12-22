@@ -218,20 +218,20 @@ def tex_number(x, digits=4):
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("What is the coefficient c_k of a robot path?",
-         "The time average of the cosine shape F_k along the path: c_k = (1/T) ∫ F_k(x(t)) dt."),
-        ("The robot visits the same places in the opposite order. Does c_k change?",
-         "No. c_k depends only on the time share of each place, not on the order of the visits."),
+        ("What is the coefficient $c_{k}$ of a robot path?",
+         "The time average of the cosine shape $F_{k}$ along the path: $c_{k}$ = (1/T) ∫ $F_{k}$(x(t)) dt."),
+        ("The robot visits the same places in the opposite order. Does $c_{k}$ change?",
+         "No. $c_{k}$ depends only on the time share of each place, not on the order of the visits."),
         ("What does the ergodic metric E compare?",
-         "The path coefficients c_k with the target coefficients φ_k: E = Σ Λ_k (c_k − φ_k)²."),
-        ("Why does the weight Λ_k fall as the index k grows?",
+         "The path coefficients $c_{k}$ with the target coefficients $\\phi_{k}$: E = Σ $\\Lambda_{k}$ ($c_{k}$ − $\\phi_{k}$)²."),
+        ("Why does the weight $\\Lambda_{k}$ fall as the index k grows?",
          "Without the fall, a point and any sampled path get a metric that grows without limit as K grows. "
          "A fall with s > d/2 keeps the sum finite, so coarse coverage decides. "
          "It also damps high-frequency noise (Sun et al., page 43)."),
         ("Which exponent s keeps the metric of a still robot finite as K grows, in d dimensions?",
          "s > d/2. The usual choice s = (d + 1)/2 (Mathew and Mezić 2011) keeps a margin of 1/2."),
-        ("This notebook names the path coefficient c_k. Which names does fundamentals/ergodic_control/metric.py use?",
-         "The names of Sun et al., swapped: c_k is the target and phi_k the path. Also lam_k is the weight and D the metric."),
+        ("This notebook names the path coefficient $c_{k}$. Which names does fundamentals/ergodic_control/metric.py use?",
+         "The names of Sun et al., swapped: $c_{k}$ is the target and $\\phi_{k}$ the path. Also lam_k is the weight and D the metric."),
     ]
 
 
@@ -1243,7 +1243,7 @@ def _(mo):
             Large weights keep the coarse shapes. Small weights erase the fine detail.
             `test_metric_is_the_distance_of_two_blurred_densities` checks this with a grid integral.
             """),
-            "Derivation: the price of standing still, and the rule s > d/2": mo.md(r"""
+            "Derivation: the price of standing still, and the rule $s > d/2$": mo.md(r"""
             Why a robot that stands still? Its time sits in one point, so its fine shapes never average out.
             A robot that stands at $x_0$ has $c_k = F_k(x_0)$. The flat target has $\phi_0 = 1$ and $\phi_k = 0$ otherwise:
 

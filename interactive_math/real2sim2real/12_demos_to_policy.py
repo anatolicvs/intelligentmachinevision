@@ -168,7 +168,7 @@ def quiz_cards():
          "If this was new, read [LoRA](../post_training/02_lora.py), section 1."),
         ("footing", "A robot wins 0 of 8 tries. Is its true success rate surely 0?",
          "No, up to about 0.3 fits", ["Yes, it is exactly 0", "No, it is exactly 1/8"],
-         "Eight misses in a row also happen at a rate of 0.25: the chance is 0.75^8, about 0.10. "
+         "Eight misses in a row also happen at a rate of 0.25: the chance is $0.75^{8}$, about 0.10. "
          "If this was new, read [Evaluation](13_evaluation.py), section 1."),
         (1, "The teacher plays 50 episodes. 49 succeed, and those average 140 ticks. How many frames go into the set?",
          "6860", ["7000", "686"],

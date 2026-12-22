@@ -237,20 +237,20 @@ def recall_cards():
          "The average surprise -log p of the outcomes. In bits it is the floor for the average number of "
          "yes/no questions. Equal probabilities give the maximum, log m for m outcomes. "
          f"1 bit = ln 2 nats, about {math.log(2.0):.3f} nats."),
-        ("Write D_KL(p || q). When is it zero?",
-         "D_KL(p || q) = sum p log(p/q) = H(p, q) - H(p). It is never negative, and it is zero only for q = p. "
+        ("Write $D_{\\mathrm{KL}}$(p || q). When is it zero?",
+         "$D_{\\mathrm{KL}}$(p || q) = sum p log(p/q) = H(p, q) - H(p). It is never negative, and it is zero only for q = p. "
          "The order of p and q matters."),
-        ("Give D_KL(N(mu1, s1^2) || N(mu2, s2^2)).",
-         "ln(s2/s1) + (s1^2 + (mu1 - mu2)^2) / (2 s2^2) - 1/2 nats. "
+        ("Give $D_{\\mathrm{KL}}$(N(mu1, ${s_{1}}^{2}$) || N(mu2, ${s_{2}}^{2}$)).",
+         "ln(s2/s1) + (${s_{1}}^{2}$ + (mu1 - mu2)${}^{2}$) / (2 ${s_{2}}^{2}$) - 1/2 nats. "
          "PPO's compute_kl_mean sums it over the action dimensions."),
         ("Why is maximum likelihood the same as minimum cross-entropy?",
-         "The average NLL -1/n sum ln q(x_i) equals H(p_hat, q). For large n it tends to h(p) + D_KL(p || q). "
+         "The average NLL -1/n sum ln q($x_{i}$) equals H($p_{\\mathrm{hat}}$, q). For large n it tends to h(p) + $D_{\\mathrm{KL}}$(p || q). "
          "The differential entropy h(p) does not depend on q."),
         ("SB3's PPO estimates its KL from samples. From which policy do the samples come?",
-         "From the old policy, so SB3 estimates D_KL(pi_old || pi_new). "
-         "It averages (r - 1) - ln r with r = pi_new / pi_old. The course PPO uses the closed form instead."),
+         "From the old policy, so SB3 estimates $D_{\\mathrm{KL}}$($\\pi_{\\mathrm{old}}$ || $\\pi_{\\mathrm{new}}$). "
+         "It averages (r - 1) - ln r with r = $\\pi_{\\mathrm{new}}$ / $\\pi_{\\mathrm{old}}$. The course PPO uses the closed form instead."),
         ("Can the entropy of a Gaussian policy be negative?",
-         "Yes. Its differential entropy h = 1/2 ln(2 pi e sigma^2) nats is negative for "
+         "Yes. Its differential entropy h = 1/2 ln(2 pi e $\\sigma^{2}$) nats is negative for "
          f"sigma < {sigma_of_zero_entropy():.3f}. It counts no yes/no questions. The KL keeps its meaning."),
     ]
 
@@ -299,7 +299,7 @@ def quiz_cards():
          r"The expected value weights each payoff by its probability (T2): $0.5 \cdot 2 + 0.25 \cdot 4 + 0.25 \cdot 8 = 4$. "
          "The answer 4.67 is the plain mean: it treats the three payoffs as equally likely. "
          "If this was new, read Bishop, *Pattern Recognition and Machine Learning*, section 1.2.2."),
-        ("footing", "A policy is N(1, 0.4^2). What is its variance?",
+        ("footing", "A policy is N(1, $0.4^{2}$). What is its variance?",
          "0.16", ["0.40", "0.80", "1.00"],
          r"The second number of $\mathcal{N}(\mu, \sigma^2)$ is the variance: $0.4^2 = 0.16$. "
          r"The answer 0.40 is the standard deviation $\sigma$. "
@@ -322,7 +322,7 @@ def quiz_cards():
          r"$D_{KL}(\mathcal{N}_1 \Vert \mathcal{N}_2)$ averages over the wide $\mathcal{N}_1$. "
          r"There the narrow $\mathcal{N}_2$ has almost no mass, so $\ln(p/q)$ is huge. "
          "Here it is 459 nats against 2.9 nats. The two orders agree only for equal spreads."),
-        (3, "You fit q = N(μ, σ^2) to the 20 expert actions by the lowest NLL. Where does μ land?",
+        (3, "You fit q = N(μ, $\\sigma^{2}$) to the 20 expert actions by the lowest NLL. Where does μ land?",
          "At 1.10, the sample mean", ["At 1.00, the expert mean", "At 1.12, the sample median"],
          r"The NLL sees only the data, so its minimum is the sample mean $\hat\mu$ (last derivation). "
          "The expert mean 1.00 is the limit for endless data, not the best fit to 20 actions."),

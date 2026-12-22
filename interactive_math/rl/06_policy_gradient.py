@@ -422,29 +422,29 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What is the score of a softmax policy, and why do its parts sum to zero?",
-         "grad log pi_theta(a) = e_a - pi_theta: 1 - pi_a on its own preference, -pi_k on each other one. "
+         "grad log $\\pi_{\\theta}$(a) = $e_{a}$ - $\\pi_{\\theta}$: 1 - $\\pi_{a}$ on its own preference, -$\\pi_{k}$ on each other one. "
          "The probabilities sum to 1, so a gain for one action is a loss for the others."),
         ("Write the policy gradient with a baseline b. How does REINFORCE estimate it?",
-         "grad J = E[grad log pi_theta(a|s) (G - b)]. Each episode gives one sample: the score of the tried action "
+         "grad J = E[grad log $\\pi_{\\theta}$(a|s) (G - b)]. Each episode gives one sample: the score of the tried action "
          "times G - b. REINFORCE averages the samples. "
          "The first PPO step uses the same gradient, with the advantage as G - b."),
         ("Why does a constant baseline add no bias?",
-         "E[grad log pi] = sum_a pi_a grad log pi_a = sum_a grad pi_a = grad 1 = 0. "
+         "E[grad log pi] = $\\sum_{a}$ $\\pi_{a}$ grad log $\\pi_{a}$ = $\\sum_{a}$ grad $\\pi_{a}$ = grad 1 = 0. "
          "So b times the score has the mean zero. A baseline b(s) of the state works the same way."),
         ("Which constant baseline gives the least variance?",
-         "b* = sum_a w_a mu_a / sum_a w_a with w_a = pi_a ||e_a - pi||^2: a weighted mean return. "
+         "b* = $\\sum_{a}$ $w_{a}$ $\\mu_{a}$ / $\\sum_{a}$ $w_{a}$ with $w_{a}$ = $\\pi_{a}$ ||$e_{a}$ - pi||${}^{2}$: a weighted mean return. "
          "It equals J when all probabilities are equal. For a nearly certain policy, it moves toward the returns "
-         "of the rare grasps, because their scores are long. No baseline removes the noise sigma^2 of the return."),
+         "of the rare grasps, because their scores are long. No baseline removes the noise $\\sigma^{2}$ of the return."),
         ("A bonus c is added to every reward. What happens to REINFORCE with and without a baseline?",
-         "The gradient stays the same. With b = 0, each tried action gets a push of about (c + mu_a) times its "
+         "The gradient stays the same. With b = 0, each tried action gets a push of about (c + $\\mu_{a}$) times its "
          "score: much more noise, and robots can lock onto a wrong action. "
          "The average of earlier returns contains c, so G - b removes it exactly."),
         ("Why do the dynamics drop out of the policy gradient of an episode?",
-         "log p(tau) = log p(s0) + sum_t log pi(a_t|s_t) + sum_t log p(s_t+1|s_t, a_t). "
-         "Only the policy terms depend on theta. Rewards before step t do not depend on a_t: use the reward-to-go."),
+         "log p(tau) = log p(s0) + $\\sum_{t}$ log pi($a_{t}$|$s_{t}$) + $\\sum_{t}$ log p($s_{t}$+1|$s_{t}$, $a_{t}$). "
+         "Only the policy terms depend on theta. Rewards before step t do not depend on $a_{t}$: use the reward-to-go."),
         ("A Gaussian policy a = theta + s eps explores less and less. Which gradient estimate suffers, and why?",
          "The score-function estimate (eps / s)(G - b): the score eps / s grows as s shrinks, so its variance grows "
-         "about as 1/s^2. The pathwise estimate dG/da varies only through a, so its variance falls as s^2. "
+         "about as 1/$s^{2}$. The pathwise estimate dG/da varies only through a, so its variance falls as $s^{2}$. "
          "It needs a differentiable model of the return, and a wrong model gives it a bias that more episodes keep."),
     ]
 

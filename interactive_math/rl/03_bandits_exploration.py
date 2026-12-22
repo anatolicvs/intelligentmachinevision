@@ -264,21 +264,21 @@ def recall_cards():
     return [
         ("What does the regret of a bandit algorithm measure?",
          "The expected reward lost against an oracle that always pulls the best arm. "
-         "It equals T mu* - sum_t mu_{a_t}, and grouped by arm, sum_a Delta_a N_T(a)."),
+         "It equals T mu* - $\\sum_{t}$ $\\mu_{a_t}$, and grouped by arm, $\\sum_{a}$ $\\Delta_{a}$ $N_{T}$(a)."),
         ("Why does epsilon-greedy with a fixed epsilon have linear regret?",
          "A share epsilon of all pulls stays random forever. Each random pull costs the mean gap on average. "
          "So the regret grows by at least epsilon times the mean gap per pull. "
          "It grows by exactly that once the greedy arm is the best arm."),
         ("Write the UCB rule and name each part.",
-         "a_t = argmax_a (Q(a) + c sqrt(ln t / N(a))). An untried arm goes first. Q(a): sample mean. "
+         "$a_{t}$ = $\\arg\\max_{a}$ (Q(a) + c sqrt(ln t / N(a))). An untried arm goes first. Q(a): sample mean. "
          "N(a): pulls of arm a. c: exploration weight. t: the current pull."),
         ("Why does the UCB bonus shrink with N(a) but grow with t?",
          "More pulls make Q(a) more certain, so the bonus falls like 1/sqrt(N(a)). "
          "For c > 0, the slow growth of ln t lifts a neglected arm until UCB checks it again."),
         ("Without reward noise, how often does UCB pull a worse arm with the gap Delta?",
-         "At most c^2 ln T / Delta^2 + 1 times. So its regret grows like ln T, not like T."),
+         "At most $c^{2}$ ln T / $\\Delta^{2}$ + 1 times. So its regret grows like ln T, not like T."),
         ("What goes wrong when c is too small?",
-         "For a fixed N(a), the bound P(mu_a > U(a)) <= t^(-2 c^2) comes close to 1 and guarantees little. "
+         "For a fixed N(a), the bound P($\\mu_{a}$ > U(a)) <= $t^{-2 c^2}$ comes close to 1 and guarantees little. "
          "After unlucky rewards, U(a) of the best arm can stay below a worse mean for a long time. "
          "UCB then keeps the worse arm, like greedy. "
          "For c > 1, the expected regret still grows like ln T (Bubeck and Cesa-Bianchi 2012, theorem 2.1)."),

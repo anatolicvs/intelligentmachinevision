@@ -306,23 +306,23 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the Q-learning update and name its parts.",
-         "Q(s,a) <- Q(s,a) + alpha (r + gamma max_a' Q(s',a') - Q(s,a)). The bracket is the TD error. "
+         "Q(s,a) <- Q(s,a) + alpha (r + gamma $\\max_{a}$' Q(s',a') - Q(s,a)). The bracket is the TD error. "
          "alpha is the share of it that one update takes."),
         ("Why is Q-learning off-policy?",
-         "Its target uses max_a' Q(s',a'): the greedy action at s', not the action that the behavior policy takes next."),
-        ("Each estimate Qhat(a) is unbiased. Why does max_a Qhat(a) lie too high on average?",
-         "The max prefers the estimate with the largest positive error. For every b, max_a Qhat(a) >= Qhat(b), "
+         "Its target uses $\\max_{a}$' Q(s',a'): the greedy action at s', not the action that the behavior policy takes next."),
+        ("Each estimate Qhat(a) is unbiased. Why does $\\max_{a}$ Qhat(a) lie too high on average?",
+         "The max prefers the estimate with the largest positive error. For every b, $\\max_{a}$ Qhat(a) >= Qhat(b), "
          "so E[max Qhat] >= max E[Qhat]."),
         ("M actions tie, and each estimate has noise sigma. How large is the bias of the max?",
-         "sigma e_M, with e_M the mean of the max of M standard normals: e_2 = 1/sqrt(pi) = 0.564, e_10 = 1.539. "
-         "e_M stays below sqrt(2 ln M), so the bias grows much slower than M."),
+         "sigma $e_{M}$, with $e_{M}$ the mean of the max of M standard normals: $e_{2}$ = 1/sqrt(pi) = 0.564, $e_{10}$ = 1.539. "
+         "$e_{M}$ stays below sqrt(2 ln M), so the bias grows much slower than M."),
         ("How does double Q-learning remove the overestimation?",
-         "Table A picks a_star = argmax Q_A(s', .), table B judges it: y = r + gamma Q_B(s', a_star). "
-         "If the errors of A and B are independent, E[Q_B(a_star)] = sum_a P(a_star = a) Q(a) <= max Q. "
+         "Table A picks $a_{\\mathrm{star}}$ = argmax $Q_{A}$(s', .), table B judges it: y = r + gamma $Q_{B}$(s', $a_{\\mathrm{star}}$). "
+         "If the errors of A and B are independent, E[$Q_{B}$($a_{\\mathrm{star}}$)] = $\\sum_{a}$ P($a_{\\mathrm{star}}$ = a) Q(a) <= max Q. "
          "So it can underestimate instead."),
         ("Where do the exercises of this repository meet the max target and its repair?",
-         "ex2_dqn.py: the DQN target r + gamma (1 - done) max Q_target(s', a'). "
-         "Double DQN lets q_net choose a_star and target_q_net judge it. "
+         "ex2_dqn.py: the DQN target r + gamma (1 - done) max $Q_{\\mathrm{target}}$(s', a'). "
+         "Double DQN lets $q_{\\mathrm{net}}$ choose $a_{\\mathrm{star}}$ and target_q_net judge it. "
          "ex4_sac.py: the min of two critics, the clipped double-Q target of TD3."),
     ]
 
@@ -380,7 +380,7 @@ def quiz_cards():
          r"The target is $1 + 0.9 \cdot 4 = 4.6$, so $\delta = 2.6$ and $Q = 2 + 0.5 \cdot 2.6 = 3.3$ (T2). "
          r"The answer 4.6 copies the target, as if $\alpha = 1$. The answer 3.5 forgets $\gamma$. "
          r"The answer 1.3 is the step $\alpha\,\delta$ alone."),
-        (1, "α = 0.5 stays fixed, and the targets scatter with σ_r = 1. What spread does Q keep in the long run?",
+        (1, "α = 0.5 stays fixed, and the targets scatter with $\\sigma_{r}$ = 1. What spread does Q keep in the long run?",
          "0.58", ["0", "1", "0.50"],
          r"The spread settles at $\sigma_r \sqrt{\alpha/(2-\alpha)} = \sqrt{0.5/1.5} = 0.58$ (first derivation). "
          "The answer 0 expects Q to settle, but each update still jumps by α times a noisy error. "

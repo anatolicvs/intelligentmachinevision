@@ -226,12 +226,12 @@ def quiz_cards():
          r"Then the band is $\lvert u \rvert \le 2$ for every $\mu$ and $\sigma$ (first derivation). "
          rf"Its share is $\operatorname{{erf}}(2/\sqrt{{2}})$ = {two:.1f} %. The {one:.1f} % belong to the band $k = 1$."),
         (2, "ρ = 0.6, σx = 1.5 m, σy = 0.7 m. Reading A lies at the gap (2, 1) m from μ, "
-            "reading B at (2, -1) m. Which has the larger d_M?",
+            "reading B at (2, -1) m. Which has the larger $d_{M}$?",
          "Reading B", ["Reading A", "Both have the same d_M"],
          r"With $\rho > 0$, an error to the right comes with an error upwards. Reading B breaks this pattern. "
          rf"B has $d_M = {d_against:.2f}$, A has $d_M = {d_with:.2f}$. Both lie {math.hypot(2.0, 1.0):.2f} m from $\mu$. "
          "The answer \"the same\" measures the gap in meters, not in spreads."),
-        (2, "Which holds more probability: the 2D ellipse d_M = 2 or the 1D band μ ± 2σ?",
+        (2, "Which holds more probability: the 2D ellipse $d_{M}$ = 2 or the 1D band μ ± 2σ?",
          "The 1D band", ["The 2D ellipse", "Both hold the same share"],
          r"In 2D both whitened coordinates must be small at once: $w_1^2 + w_2^2 \le 4$ is stricter than $\lvert w_1 \rvert \le 2$. "
          rf"The ellipse holds $1 - e^{{-2}}$ = {100.0 * ellipse_mass(4.0):.1f} %, the band {two:.1f} %."),
@@ -1188,7 +1188,7 @@ def _(mo):
     _g = gate(0.95)
     mo.accordion(
         {
-            "Derivation: the bell has area 1, and the band ignores μ and σ": mo.md(r"""
+            r"Derivation: the bell has area 1, and the band ignores $\mu$ and $\sigma$": mo.md(r"""
             Why check the area? A density must have the whole area 1 (T1).
             Why substitute? The gap from $\mu$, counted in units of $\sigma$, removes both numbers.
             So substitute $u = (x - \mu)/\sigma$, with $dx = \sigma\,du$:
@@ -1202,7 +1202,7 @@ def _(mo):
             Two derivatives give $p''(x) = p(x)\,\big((x-\mu)^2 - \sigma^2\big)/\sigma^4$: the curve bends down only between $\mu - \sigma$ and $\mu + \sigma$.
             `test_density_has_area_one_mean_mu_and_variance_sigma2`, `test_band_probability_matches_a_grid_integral_and_the_table` and `test_peak_and_bend_points` check this.
             """),
-            "Derivation: Σ from σx, σy and ρ": mo.md(r"""
+            r"Derivation: $\Sigma$ from $\sigma_x$, $\sigma_y$ and $\rho$": mo.md(r"""
             Why start from independent numbers? They share no link, so the recipe alone sets the link between $x$ and $y$.
             Build two linked errors from two independent standard normal numbers $u_1$ and $u_2$:
 

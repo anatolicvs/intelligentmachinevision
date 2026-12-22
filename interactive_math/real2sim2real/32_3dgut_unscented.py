@@ -228,9 +228,9 @@ def recall_cards():
     c = projector_constants()
     return [
         ("Which sigma points does 3DGUT use for a 3D Gaussian?",
-         "Seven: the centre μ and μ ± δ s_i r_i for the three axes, with δ = sqrt(α² (D + κ)) and r_i column i of R."),
+         "Seven: the centre μ and μ ± δ $s_{i}$ $r_{i}$ for the three axes, with δ = sqrt(α² (D + κ)) and $r_{i}$ column i of R."),
         ("Write the weights of the scaled unscented transform.",
-         "λ = α² (D + κ) − D. Mean: w₀ = λ / (D + λ), w_i = 1 / (2 (D + λ)). "
+         "λ = α² (D + κ) − D. Mean: w₀ = λ / (D + λ), $w_{i}$ = 1 / (2 (D + λ)). "
          "Spread: the centre gets w₀ + (1 − α² + β)."),
         ("What are λ, δ and the centre weights with the 3DGUT defaults α = 1, β = 2, κ = 0?",
          f"λ = {w['lam']:g}, δ = sqrt(3) = {w['delta']:.3f}, mean weight {w['w0_mean']:g}, spread weight {w['w0_cov']:g}, "

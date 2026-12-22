@@ -135,7 +135,7 @@ def recall_cards():
         ("How do you remove the gyro bias?",
          "Average the gyro while the robot stands still and subtract the mean. The rest of the bias is about sigma / sqrt(n)."),
         ("How do you calibrate one accelerometer axis?",
-         "Read it pointing up and pointing down. Bias = (m_up + m_down)/2, scale = (m_up - m_down)/2, both in g."),
+         "Read it pointing up and pointing down. Bias = ($m_{\\mathrm{up}}$ + $m_{\\mathrm{down}}$)/2, scale = ($m_{\\mathrm{up}}$ - $m_{\\mathrm{down}}$)/2, both in g."),
         ("What does a tilt bias do to a balancing ball-bot?",
          "The controller balances the wrong upright. It holds a true lean and accelerates the whole time."),
     ]

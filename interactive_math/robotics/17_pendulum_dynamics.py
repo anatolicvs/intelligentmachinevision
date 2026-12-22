@@ -327,21 +327,21 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the equation of motion of a damped pendulum with a motor input.",
-         "theta'' = -(g/l) sin(theta) - b theta' + u. It is m l^2 theta'' = -m g l sin(theta) - c theta' + tau, "
-         "divided by the inertia m l^2."),
+         "theta'' = -(g/l) sin(theta) - b theta' + u. It is m $l^{2}$ theta'' = -m g l sin(theta) - c theta' + tau, "
+         "divided by the inertia m $l^{2}$."),
         ("Why does the mass m not appear in the motion of the pendulum?",
-         "The gravity torque m g l sin(theta) and the inertia m l^2 both grow with m. Their ratio g/l has no m. "
-         "Friction and motor enter per inertia: b = c/(m l^2), u = tau/(m l^2)."),
+         "The gravity torque m g l sin(theta) and the inertia m $l^{2}$ both grow with m. Their ratio g/l has no m. "
+         "Friction and motor enter per inertia: b = c/(m $l^{2}$), u = tau/(m $l^{2}$)."),
         ("How does the energy E change along a run? What does damping do to it?",
-         "dE/dt = m l^2 theta' (u - b theta'). Without the motor, damping removes m l^2 b theta'^2 per second, "
+         "dE/dt = m $l^{2}$ theta' (u - b theta'). Without the motor, damping removes m $l^{2}$ b $\\theta'^{2}$ per second, "
          "so E only falls."),
         ("Which kick at the bottom carries an undamped pendulum over the top?",
-         "1/2 m l^2 theta'^2 > 2 m g l, so theta'(0) > 2 sqrt(g/l). The mass cancels again."),
+         "1/2 m $l^{2}$ $\\theta'^{2}$ > 2 m g l, so theta'(0) > 2 sqrt(g/l). The mass cancels again."),
         ("Give the eigenvalues at the bottom and at the top. Which equilibrium is stable?",
-         "Bottom: (-b +- sqrt(b^2 - 4g/l))/2, real parts below 0 for b > 0: stable. "
-         "Top: (-b +- sqrt(b^2 + 4g/l))/2, one eigenvalue above 0 for every b: unstable."),
+         "Bottom: (-b +- sqrt($b^{2}$ - 4g/l))/2, real parts below 0 for b > 0: stable. "
+         "Top: (-b +- sqrt($b^{2}$ + 4g/l))/2, one eigenvalue above 0 for every b: unstable."),
         ("Does a wide swing take longer than a narrow one?",
-         "Yes. T = 4 sqrt(l/g) K(sin(theta_max/2)) grows with the largest angle. "
+         "Yes. T = 4 sqrt(l/g) K(sin($\\theta_{\\mathrm{max}}$/2)) grows with the largest angle. "
          "It starts at 2 pi sqrt(l/g) and grows without bound near 180 degrees."),
         ("A joint spring of stiffness k holds a pendulum upright. How stiff must it be?",
          "k > m g l. Near the top, gravity tips the bob with m g l delta, and the spring pushes back with k delta. "

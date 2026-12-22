@@ -441,26 +441,26 @@ def recall_cards():
         ("Write the hand position p of a planar two-link arm.",
          "p = (l1 cos q1 + l2 cos(q1 + q2), l1 sin q1 + l2 sin(q1 + q2)). The forearm angle is q1 + q2."),
         ("Which joint angle sets the distance from the base to the hand?",
-         "Only the elbow angle: |p|^2 = l1^2 + l2^2 + 2 l1 l2 cos q2. The shoulder angle q1 only turns the arm."),
+         "Only the elbow angle: |p|${}^{2}$ = ${l_{1}}^{2}$ + ${l_{2}}^{2}$ + 2 l1 l2 cos q2. The shoulder angle q1 only turns the arm."),
         ("What does column i of the Jacobian J mean?",
          "The hand velocity when only joint i turns at 1 rad/s. Both joints together give pdot = J qdot."),
         ("Give the manipulability w of the two-link arm. Where is it zero?",
-         "w = sqrt(det(J J^T)) = l1 l2 |sin q2|. It is zero at q2 = 0 and 180 degrees: a straight or folded arm."),
+         "w = sqrt(det(J $J^{\\top}$)) = l1 l2 |sin q2|. It is zero at q2 = 0 and 180 degrees: a straight or folded arm."),
         ("Write the damped least-squares step and the cost that it minimizes.",
-         "dq = J^T (J J^T + lambda^2 I)^-1 e. It minimizes |J dq - e|^2 + lambda^2 |dq|^2."),
+         "dq = $J^{\\top}$ (J $J^{\\top}$ + $\\lambda^{2}$ I)${}^{-1}$ e. It minimizes |J dq - e|${}^{2}$ + $\\lambda^{2}$ |dq|${}^{2}$."),
         ("Why are DLS steps bounded near a singular pose, and when do they still swing back and forth?",
-         "The gain sigma / (sigma^2 + lambda^2) is at most 1 / (2 lambda), so |dq| <= |e| / (2 lambda). "
+         "The gain sigma / ($\\sigma^{2}$ + $\\lambda^{2}$) is at most 1 / (2 lambda), so |dq| <= |e| / (2 lambda). "
          "A small lambda with a large error still allows big steps. "
          "For a target out of reach, the straight pose is unstable below a critical lambda. "
          "Slightly below it, the arm swings between two poses, and the elbow flips sides at each step. "
          "Far below it, the motion is mostly irregular."),
         ("The hand moves at a constant speed on a straight line toward the stretched arm. How do the elbow rates grow?",
-         "q2dot = -r v / (l1 l2 sin q2). Near the stretched arm |q2dot| grows like (L - r)^(-1/2) and |q2ddot| like "
-         "(L - r)^(-3/2). A speed factor s scales them by s and s^2, so a planner must check the joint limits on the line."),
-        ("What does the damping lambda^2 = mu |e|^2 change in DLS, and where does it fail?",
+         "q2dot = -r v / (l1 l2 sin q2). Near the stretched arm |q2dot| grows like (L - r)${}^{-1/2}$ and |q2ddot| like "
+         "(L - r)${}^{-3/2}$. A speed factor s scales them by s and $s^{2}$, so a planner must check the joint limits on the line."),
+        ("What does the damping $\\lambda^{2}$ = mu |e|${}^{2}$ change in DLS, and where does it fail?",
          "The step cap |e| / (2 lambda) becomes 1 / (2 sqrt(mu)) at every step, and near a reachable target the steps "
          "become Newton steps. For a target d beyond the reach, lambda ends at sqrt(mu) d. A little beyond the reach this "
-         "is below the critical damping, so the arm swings. A floor lambda_0^2 under the root removes the swing."),
+         "is below the critical damping, so the arm swings. A floor $\\lambda_{0}^{2}$ under the root removes the swing."),
     ]
 
 
@@ -512,8 +512,8 @@ def quiz_cards():
          r"The image is an ellipse with the half-axes 3 and 0.5. Its area is $\pi \cdot 3 \cdot 0.5 = 1.5\pi$. "
          "The option pi forgets the stretch, and 3.5 pi adds the half-axes instead of multiplying them. "
          "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 3."),
-        ("footing", "Which equation does the x with the smallest |A x - b|^2 solve?",
-         "A^T A x = A^T b", ["A x = b", "A A^T x = A^T b", "A^T A x = b"],
+        ("footing", "Which equation does the x with the smallest |A x - b|${}^{2}$ solve?",
+         "Aᵀ A x = Aᵀ b", ["A x = b", "A Aᵀ x = Aᵀ b", "Aᵀ A x = b"],
          r"Set the gradient to zero: $2A^\top(Ax - b) = 0$, so $A^\top A\,x = A^\top b$. "
          "The option A x = b asks for an exact fit. Noisy data with more rows than unknowns has none. "
          "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
@@ -530,7 +530,7 @@ def quiz_cards():
          "It falls to zero", ["It reaches its largest value", "It stays the same"],
          r"$w = l_1 l_2 |\sin q_2|$ is zero at $q_2 = 0$. The two columns of $J$ line up. "
          "Then no joint speed moves the hand along the arm. The answer 'largest' mixes up the longest reach with mobility."),
-        (2, "Along sigma_2 = 0.01 m/rad, the hand must move at 0.01 m/s. How fast must the joints turn?",
+        (2, "Along $\\sigma_{2}$ = 0.01 m/rad, the hand must move at 0.01 m/s. How fast must the joints turn?",
          "1 rad/s", ["0.0001 rad/s", "0.01 rad/s"],
          r"Joint speeds are $J^{-1}$ times hand speeds. Along $\sigma_2$ this is the factor $1/\sigma_2$: $0.01/0.01 = 1$ rad/s. "
          r"The option 0.0001 rad/s multiplies by $\sigma_2$ where it should divide."),

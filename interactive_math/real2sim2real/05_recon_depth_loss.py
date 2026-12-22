@@ -202,7 +202,7 @@ def given_truths():
         ("T2", "AbsRel: relative depth error",
          r"Depth AbsRel is the mean of $\lvert \hat d - d \rvert / d$ over the pixels with a valid true depth $d > 0$; $\hat d$ is the rendered depth."),
         ("T3", "Two quadratics: weighted mean",
-         "For a, b, w > 0 the function a (x - p)^2 + w b (x - q)^2 has its minimum at x = (a p + w b q) / (a + w b)."),
+         "For a, b, w > 0 the function a (x - p)${}^{2}$ + w b (x - q)${}^{2}$ has its minimum at x = (a p + w b q) / (a + w b)."),
     ]
 
 
@@ -227,27 +227,27 @@ def quiz_cards():
     return [
         ("footing", "Pixel noise has the standard deviation 0.1. What is its variance?",
          "0.01", ["0.1", "0.316", "0.2"],
-         "The variance is the square of the standard deviation: 0.1^2 = 0.01. The value 0.316 takes the square root. "
+         "The variance is the square of the standard deviation: $0.1^{2}$ = 0.01. The value 0.316 takes the square root. "
          "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1."),
         ("footing", "What is log10 of 1/100?",
          "-2", ["2", "-100", "0.01"],
-         "1/100 = 10^-2, so log10 gives -2. A logarithm counts powers of ten, so tenfold steps add equal steps. "
+         "1/100 = $10^{-2}$, so log10 gives -2. A logarithm counts powers of ten, so tenfold steps add equal steps. "
          "If this was new, read [Entropy and KL](../foundations/08_entropy_kl.py), section 1."),
         ("footing", "You fit x to two readings p = 0 and q = 1 with equal weight. Where is the least-squares x?",
          "0.5", ["0", "1", "0.25"],
-         "The minimum of (x - p)^2 + (x - q)^2 is the mean of p and q. Picking one reading ignores the other. "
+         "The minimum of (x - p)${}^{2}$ + (x - q)${}^{2}$ is the mean of p and q. Picking one reading ignores the other. "
          "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
         (1, "Rendered colours carry noise with sigma = 0.01. What PSNR does the stage report?",
          "40 dB", ["20 dB", "80 dB"],
-         "MSE = 0.01^2 = 1e-4 and 10 log10(1e4) = 40 dB. The answer 20 dB forgets that MSE squares the noise."),
+         "MSE = $0.01^{2}$ = 1e-4 and 10 log10(1e4) = 40 dB. The answer 20 dB forgets that MSE squares the noise."),
         (1, "Seed by seed, the depth loss costs about 0.30 dB. How much larger is the RMSE?",
          "About 3.5 % larger", ["About 30 % larger", "About 0.3 % larger", "About 7 % larger"],
-         "RMSE scales as 10^(-PSNR/20), so 0.30 dB is a factor 10^(0.015) = 1.035. "
+         "RMSE scales as $10^{-PSNR/20}$, so 0.30 dB is a factor $10^{0.015}$ = 1.035. "
          "The answer 7 % divides by 10: that rule holds for powers, not for amplitudes."),
         (2, "In the toy, w rises from 0 to a small value. How does the photo error start to grow?",
          "Like w squared: almost flat", ["Linearly, as fast as the depth error falls", "Not at all until w reaches 1"],
-         "The photo error is (w / (1 + w))^2 (q - p)^2. At w = 0 its slope is zero (T3, second derivation). "
-         "The depth error falls with slope -2 (q - p)^2, so the first small weights buy depth almost for free."),
+         "The photo error is (w / (1 + w))${}^{2}$ (q - p)${}^{2}$. At w = 0 its slope is zero (T3, second derivation). "
+         "The depth error falls with slope -2 (q - p)${}^{2}$, so the first small weights buy depth almost for free."),
         (2, "Toy with p = 0, q = 1. You double w from 0.1 to 0.2. Where does x* move?",
          "From 9 % to 17 % of the way to q", ["From 9 % to 18 % of the way to q",
                                              "From 9 % to 50 % of the way to q"],

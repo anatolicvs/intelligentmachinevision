@@ -191,15 +191,15 @@ def recall_cards():
         ("What is sim2sim, in our G1 walker?",
          "A test of the policy in a second simulator: trained in MJX on a GPU (float32), tested in CPU MuJoCo (float64)."),
         ("Why do tiny float32 and float64 differences not pile up in the walker?",
-         "In a stable closed loop every difference shrinks like e^(lambda t), with a negative real part of lambda."),
+         "In a stable closed loop every difference shrinks like $e^{\\lambda  t}$, with a negative real part of lambda."),
         ("When is the loop delta'' = (g/h) delta - kp delta - kd delta' stable?",
-         "When kp > g/h and kd > 0: then both roots of lambda^2 + kd lambda + kp - g/h = 0 have negative real parts."),
+         "When kp > g/h and kd > 0: then both roots of $\\lambda^{2}$ + kd lambda + kp - g/h = 0 have negative real parts."),
         ("How does the walker get down in its pelvis frame?",
-         "g_b = R^T (0, 0, -1), with R the rotation matrix of the pelvis sensor: its columns are the pelvis axes."),
-        ("Why does a test that only turns the robot about the vertical miss an R versus R^T mix-up?",
-         "For a pure turn about z, R (0, 0, -1) and R^T (0, 0, -1) are both (0, 0, -1)."),
+         "$g_{b}$ = $R^{\\top}$ (0, 0, -1), with R the rotation matrix of the pelvis sensor: its columns are the pelvis axes."),
+        ("Why does a test that only turns the robot about the vertical miss an R versus $R^{\\top}$ mix-up?",
+         "For a pure turn about z, R (0, 0, -1) and $R^{\\top}$ (0, 0, -1) are both (0, 0, -1)."),
         ("0 falls in n walks: what is the 95 % upper bound of the fall chance?",
-         "1 - 0.05^(1/n), close to 3/n (rule of three). The Wilson upper end of the code is z^2 / (n + z^2)."),
+         "1 - $0.05^{1/n}$, close to 3/n (rule of three). The Wilson upper end of the code is $z^{2}$ / (n + $z^{2}$)."),
         ("What did the test walks of the selected walker show?",
          "0 falls in 100 walks of 20 s without load and 0 in 100 with 0.3 kg in one hand. Wilson upper end 0.037."),
     ]
@@ -245,7 +245,7 @@ def quiz_cards():
     return [
         ("footing", "A fair coin shows heads with chance 1/2. What is the chance of 3 heads in 3 throws?",
          "1/8", ["3/2", "1/2", "1/6"],
-         "Independent chances multiply: (1/2)^3 = 1/8. The answer 3/2 adds them and gives more than 1. "
+         "Independent chances multiply: (1/2)${}^{3}$ = 1/8. The answer 3/2 adds them and gives more than 1. "
          "If this was new, read [Success-rate intervals](../learning/04_success_rate_intervals.py), section 1."),
         ("footing", "A robot turns 90 degrees to its left. A door was straight ahead. Where is the door now, "
          "seen from the robot?",
@@ -279,7 +279,7 @@ def quiz_cards():
         (3, "0 falls in 100 walks. What does the Wilson interval of the code say?",
          "The fall chance is below 0.037, at 95 %",
          ["The fall chance is exactly 0", "The fall chance is below 0.0037, at 95 %", "The fall chance is exactly 0.037"],
-         "0 falls rule out large fall chances, not small ones. The Wilson upper end is z^2 / (n + z^2) = 0.037."),
+         "0 falls rule out large fall chances, not small ones. The Wilson upper end is $z^{2}$ / (n + $z^{2}$) = 0.037."),
         (3, "With 0 falls, how many walks bring the rule-of-three bound down to 1 %?",
          "300", ["100", "30", "3,000"],
          "3/n = 0.01 gives n = 300. The answer 100 forgets the 3 in the rule."),

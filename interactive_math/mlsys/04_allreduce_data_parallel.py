@@ -138,9 +138,9 @@ def recall_cards():
         ("When does a tree beat a ring?",
          "For small messages: its startup term grows with log2 N, the ring's with N."),
         ("Write the step time of data parallelism with a fixed batch per GPU.",
-         "T(N) = T_compute + T_comm(N) - T_overlap; efficiency T(1) / T(N)."),
+         "T(N) = $T_{\\mathrm{compute}}$ + $T_{\\mathrm{comm}}$(N) - $T_{\\mathrm{overlap}}$; efficiency T(1) / T(N)."),
         ("How does DistributedDataParallel raise the efficiency?",
-         "It starts the AllReduce of finished gradient buckets during the backward pass, so part of T_comm hides."),
+         "It starts the AllReduce of finished gradient buckets during the backward pass, so part of $T_{\\mathrm{comm}}$ hides."),
     ]
 
 

@@ -151,19 +151,19 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("What does solref = (timeconst, dampratio) set in MuJoCo?",
-         "The spring and damper of the reference acceleration a_ref = -b v - k r: b = 2/(d_w tc), k = d(r)/(d_w^2 tc^2 zeta^2)."),
+         "The spring and damper of the reference acceleration $a_{\\mathrm{ref}}$ = -b v - k r: b = 2/($d_{w}$ tc), k = d(r)/($d_{w}^{2}$ $tc^{2}$ zeta^2)."),
         ("What does the impedance d of solimp do?",
-         "It blends: in the idealized case a_c = d a_ref + (1 - d) a_u. solimp makes d a function of the penetration."),
+         "It blends: in the idealized case $a_{c}$ = d $a_{\\mathrm{ref}}$ + (1 - d) $a_{u}$. solimp makes d a function of the penetration."),
         ("How deep does one idealized contact rest under gravity?",
-         "p = (1 - d) g / (d k) = (1 - d) g d_w^2 tc^2 zeta^2 / d^2, with d = d(p)."),
+         "p = (1 - d) g / (d k) = (1 - d) g $d_{w}^{2}$ $tc^{2}$ zeta^2 / $d^{2}$, with d = d(p)."),
         ("Why does export.py use solref 0.004 at a time step of 0.002 s?",
-         "0.004 s is the stiffest time constant that refsafe allows (2 x time step); the resting sink scales with tc^2."),
+         "0.004 s is the stiffest time constant that refsafe allows (2 x time step); the resting sink scales with $tc^{2}$."),
         ("How much friction does the condim 3 pyramid allow in tangent direction phi?",
          "mu N / (|cos phi| + |sin phi|): mu N on the axes, mu N / sqrt(2) halfway between them."),
         ("What does impratio do?",
-         "It divides the regularizer of the friction rows: R_f = R / impratio. Friction gets stiffer at the same mu."),
+         "It divides the regularizer of the friction rows: $R_{f}$ = R / impratio. Friction gets stiffer at the same mu."),
         ("How does impratio change the creep of one idealized contact?",
-         "The steady slip speed (1 - d) a_t / (d impratio b) falls as 1 / impratio."),
+         "The steady slip speed (1 - d) $a_{t}$ / (d impratio b) falls as 1 / impratio."),
     ]
 
 
@@ -226,7 +226,7 @@ def quiz_cards():
          "On an axis, |cos| + |sin| = 1, and the pyramid edge reaches mu N. Between the axes the pyramid is smaller."),
         (3, "impratio goes from 1 to 10. What happens to the creep speed of one idealized contact?",
          "It falls to a tenth", ["It stays the same", "It grows ten times", "It falls to a third"],
-         "(1 - d_f) / d_f = (1 - d) / (d impratio), so the steady speed scales as 1 / impratio. "
+         "(1 - $d_{f}$) / $d_{f}$ = (1 - d) / (d impratio), so the steady speed scales as 1 / impratio. "
          "A third would come from the square root in the regularized mu of the source, which sets no speed."),
         (3, "What does impratio change in a MuJoCo contact?",
          "How stiff friction is at the same mu", ["The friction coefficient mu", "The stiffness of the normal push",

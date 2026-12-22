@@ -346,18 +346,18 @@ def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
         ("Write the Boltzmann policy of the values Q(a) at the temperature alpha.",
-         "pi(a) = exp(Q(a)/alpha) / sum_b exp(Q(b)/alpha). A small alpha gives an almost greedy policy, "
+         "pi(a) = exp(Q(a)/alpha) / $\\sum_{b}$ exp(Q(b)/alpha). A small alpha gives an almost greedy policy, "
          "a large alpha an almost uniform one."),
-        ("Which policy maximizes E_pi[Q] + alpha H(pi), and what is the maximum?",
+        ("Which policy maximizes $E_{\\pi}$[Q] + alpha H(pi), and what is the maximum?",
          "The Boltzmann policy, pi(a) proportional to exp(Q(a)/alpha). "
-         "The maximum is the soft value V = alpha log sum_a exp(Q(a)/alpha)."),
+         "The maximum is the soft value V = alpha log $\\sum_{a}$ exp(Q(a)/alpha)."),
         ("Between which two numbers lies the soft value V of n actions?",
          "max Q <= V <= max Q + alpha log n. As alpha goes to 0, V becomes max Q: the hard Bellman backup."),
         ("At the Boltzmann policy, what does one sample of Q(a) - alpha log pi(a) give?",
          "Exactly V, for every sampled a. For any other policy the mean lies below V. "
          "If every pi(a) > 0, the samples also spread. A greedy policy has no spread, but its mean is below V too."),
         ("The policy entropy is below the target entropy. What does the SAC temperature rule do?",
-         "It raises alpha: log alpha <- log alpha - lambda (H - H_bar), and H - H_bar < 0. "
+         "It raises alpha: log alpha <- log alpha - lambda (H - $H_{\\mathrm{bar}}$), and H - $H_{\\mathrm{bar}}$ < 0. "
          "Randomness then gets more weight, so the entropy rises."),
         ("Why does SAC learn alpha from a target entropy, and not use a fixed alpha?",
          "Only Q/alpha sets the policy. Rewards c times larger need an alpha c times larger. "
@@ -374,7 +374,7 @@ def given_truths():
         ("T2", "Policy chances add to one",
          "The probabilities of a policy are at least 0, and they add up to 1."),
         ("T3", "Exp turns sums into products",
-         "For all numbers x and y, e^(x + y) = e^x e^y, and e^x > 0."),
+         "For all numbers x and y, $e^{x + y}$ = $e^{x}$ $e^{y}$, and $e^{x}$ > 0."),
         ("T4", "A gradient step follows the slope",
          "A gradient descent step changes a parameter by minus the step size times the slope of the loss."),
     ]

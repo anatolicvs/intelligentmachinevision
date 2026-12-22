@@ -241,8 +241,8 @@ def recall_cards():
         ("What can a critic say about an action that the data never shows?",
          "Nothing reliable. No training target corrects it there, so the error can be large and positive. "
          "A policy that maximizes the critic looks for exactly these errors."),
-        ("SAC+BC adds alpha E[(a_pi - a)^2]. What does this penalty know about the demonstrations?",
-         "Only their mean. The penalty equals (mu - mean)^2 plus terms that do not depend on mu. "
+        ("SAC+BC adds alpha E[($a_{\\pi}$ - a)${}^{2}$]. What does this penalty know about the demonstrations?",
+         "Only their mean. The penalty equals (mu - mean)${}^{2}$ plus terms that do not depend on mu. "
          "With two ways to act, a large alpha puts the policy between them."),
         ("How does IQL avoid the critic outside the data?",
          "Its target uses V(s'), an expectile of Q over the actions of the data. No policy action enters a target. "
@@ -251,7 +251,7 @@ def recall_cards():
          "The actor fits one Gaussian to the weighted data, so its mean is a weighted mean of the actions. "
          "It lies between two ways to act until the weights remove one of them."),
         ("FQL also uses a squared distance. Why does it not average two ways to act?",
-         "It compares the two policies at the same noise draw: ||pi_omega(s, z) - pi_v(s, z)||^2. "
+         "It compares the two policies at the same noise draw: ||$\\pi_{\\omega}$(s, z) - $\\pi_{v}$(s, z)||${}^{2}$. "
          "Each draw stays near its own copied action, not near the mean of all actions."),
         ("What happens to FQL when alpha grows without limit?",
          "It becomes the copy of the data, with both ways to act and their average value. It loses the improvement, but it is no bad average."),
@@ -270,9 +270,9 @@ def given_truths():
         ("T1", "Offline data is fixed",
          "In offline RL, every reward and every next state that training sees comes from one fixed data set."),
         ("T2", "Squared distance: offset plus variance",
-         "For every number c and random number X, the mean of (X - c)^2 is (E[X] - c)^2 + Var(X)."),
+         "For every number c and random number X, the mean of (X - c)${}^{2}$ is (E[X] - c)${}^{2}$ + Var(X)."),
         ("T3", "Expectile: asymmetric squared loss",
-         "The tau-expectile of X is the v that minimizes the mean of w (X - v)^2. The weight w is tau above v, 1 - tau below."),
+         "The tau-expectile of X is the v that minimizes the mean of w (X - v)${}^{2}$. The weight w is tau above v, 1 - tau below."),
         ("T4", "Free terms: maximize each alone",
          "If each term of a sum has its own free choice, the sum is largest when each term is largest."),
     ]
@@ -303,7 +303,7 @@ def quiz_cards():
          "The maximum picks the largest score, and the largest positive error sits where no data corrects it. "
          "In the toy below, the critic is highest near a = 1, in the hole. The best pass is at a = 0.5. "
          "If this was new, read [Offline RL](10_offline_rl.py), section 1."),
-        ("footing", "X and X' are independent draws of one distribution with variance 0.01. What is the mean of (X - X')^2?",
+        ("footing", "X and X' are independent draws of one distribution with variance 0.01. What is the mean of (X - X')${}^{2}$?",
          "0.02", ["0", "0.01"],
          "X - X' has the mean 0, and the variances of independent terms add: 0.01 + 0.01 = 0.02. "
          "The answer 0 forgets that two draws of one distribution still differ. "

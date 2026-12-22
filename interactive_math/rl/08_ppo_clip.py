@@ -377,22 +377,22 @@ def teach_back_case():
 def recall_cards():
     """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
     return [
-        ("What is the probability ratio r_t, and what is its value before the first update step?",
-         "r_t = pi_theta(a_t|s_t) / pi_theta_old(a_t|s_t). Before the first step theta = theta_old, so r_t = 1."),
-        ("Why is the average of r_t under the old policy always 1?",
-         "E_old[r] = integral of pi_old * pi_new / pi_old = integral of pi_new = 1. The ratio only moves weight between actions."),
+        ("What is the probability ratio $r_{t}$, and what is its value before the first update step?",
+         "$r_{t}$ = $\\pi_{\\theta}$($a_{t}$|$s_{t}$) / pi_theta_old($a_{t}$|$s_{t}$). Before the first step theta = $\\theta_{\\mathrm{old}}$, so $r_{t}$ = 1."),
+        ("Why is the average of $r_{t}$ under the old policy always 1?",
+         "$E_{\\mathrm{old}}$[r] = integral of $\\pi_{\\mathrm{old}}$ * $\\pi_{\\mathrm{new}}$ / $\\pi_{\\mathrm{old}}$ = integral of $\\pi_{\\mathrm{new}}$ = 1. The ratio only moves weight between actions."),
         ("For an advantage A > 0, where is the clipped term flat, and what is its gradient there?",
          "For r > 1 + eps. The term equals (1 + eps) A, so its gradient is 0. Pushing r further earns nothing."),
         ("Which changes of r does PPO never clip away?",
          "Changes that make the term worse: A > 0 with r < 1 - eps, and A < 0 with r > 1 + eps. The min keeps r A."),
-        ("Why can many epochs of gradient ascent on L^CPI hurt?",
-         "L^CPI keeps the old advantages and the old state visits: a first-order model. Far from theta_old it promises false gains."),
+        ("Why can many epochs of gradient ascent on $L^{\\mathrm{CPI}}$ hurt?",
+         "$L^{\\mathrm{CPI}}$ keeps the old advantages and the old state visits: a first-order model. Far from $\\theta_{\\mathrm{old}}$ it promises false gains."),
         ("Does the clip set a hard limit on the KL divergence of one PPO update?",
-         "No. It only removes the gradient of clipped samples. In the push task with h p_old >= 1, L^CLIP never falls "
+         "No. It only removes the gradient of clipped samples. In the push task with h $p_{\\mathrm{old}}$ >= 1, $L^{\\mathrm{CLIP}}$ never falls "
          "on the way down to p = 0, so one large step can land far away. The course code also adapts the learning rate "
          "to target_kl."),
         ("A PPO update keeps the KL near a target delta. How far can the mean of a Gaussian policy move?",
-         "About sigma_old sqrt(2 delta) at an unchanged spread, because KL = (mu - mu_old)^2 / (2 sigma_old^2). "
+         "About $\\sigma_{\\mathrm{old}}$ sqrt(2 delta) at an unchanged spread, because KL = (mu - $\\mu_{\\mathrm{old}}$)${}^{2}$ / (2 $\\sigma_{\\mathrm{old}}^{2}$). "
          "The step scales with the old spread: a policy that narrowed its spread on an old task moves its mean "
          "in shorter steps on a new task."),
     ]
@@ -457,7 +457,7 @@ def quiz_cards():
          r"$n_{\text{eff}} \to N / \mathbb{E}_{old}[r^2]$, and here $\mathbb{E}_{old}[r^2] = e^{1} \approx 2.72$. "
          r"The answer 1.6 is $e^{\mathrm{KL}} = e^{0.5}$: the KL divergence is not the loss of the batch. "
          r"An average ratio of 1 does not mean that every sample still counts."),
-        (2, "A sample has A = 1, ε = 0.2 and its ratio grew to r = 1.5. What is the slope of L_t in r?",
+        (2, "A sample has A = 1, ε = 0.2 and its ratio grew to r = 1.5. What is the slope of $L_{t}$ in r?",
          "0", ["1", "1.2"],
          r"The clipped copy $(1 + \epsilon)\hat A = 1.2$ is smaller than $r\hat A = 1.5$. "
          "So the minimum is a constant, and its slope is 0 (T4: no push). "
@@ -467,12 +467,12 @@ def quiz_cards():
          r"Here $r\hat A = 0.6$ is smaller than the clipped copy $0.8$, so the minimum keeps the plain term. "
          "A change that made the term worse always counts in full. "
          "The answer 0 assumes that the clip cuts both sides of the band."),
-        (3, "Take h = 1.5, p_old = 0.2 and 30 epochs. Where does the plain run end?",
+        (3, "Take h = 1.5, $p_{\\mathrm{old}}$ = 0.2 and 30 epochs. Where does the plain run end?",
          "Near p = 0.77", ["At p* = 0.33", "Near p = 0.24"],
          r"$L^{CPI}$ is a straight line with the slope $J'(p_{old}) = 0.4$. A line has no top inside $(0, 1)$. "
          r"So each epoch raises $p$, far past $p^* = 1/3$, and the true change is negative. "
          "The answer p* assumes that the surrogate knows where J has its top. 0.24 is where the clipped run ends."),
-        (3, "Take h = 2 and p_old = 0.6, so h p_old = 1.2. Does L^CLIP pull a run back to p_old?",
+        (3, "Take h = 2 and $p_{\\mathrm{old}}$ = 0.6, so h $p_{\\mathrm{old}}$ = 1.2. Does $L^{\\mathrm{CLIP}}$ pull a run back to $p_{\\mathrm{old}}$?",
          "No, it is flat from p = 0 to 0.48", ["Yes, its top lies near p_old", "Yes, its top lies at p* = 0.25"],
          r"With $h\,p_{old} \ge 1$, every push advantage is $\le 0$ and every wait advantage is $\ge 0$. "
          "So each term gains as p falls, until its clip makes it flat. Nothing pulls the run back. "
