@@ -85,7 +85,7 @@ Read from left to right: the dispatcher picks the Python environment of the plug
 | Stage | Plugins | Environment |
 |---|---|---|
 | capture | `capture.synthetic`, `capture.bundle`, `capture.polycam`, `capture.images` | core |
-| poses | `poses.arkit` (core), `poses.colmap` (pycolmap), `poses.colmap_model`: the shipped COLMAP model of a public scan | core, gsplat |
+| poses | `poses.arkit` (core), `poses.colmap` (pycolmap), `poses.lingbot`: network poses, then a checked refinement; `poses.colmap_model`: the shipped COLMAP model of a public scan | core, gsplat, lingbot |
 | metric | `metric.gravity_floor` (ARKit + LiDAR), `metric.mono_depth` (Depth Anything 3 metric) | core, gsplat |
 | recon | `recon.gsplat`: fixed poses, LiDAR start, dense depth loss, every 8th frame held out; `recon.splat_depth`: the splat depth in every view | gsplat |
 | segment | `segment.florence_sam2`: text label to box to mask; `segment.truth` | seg, core |
@@ -144,6 +144,10 @@ Read each row from left to right. It shows the reference, what the benchmark com
 
 The folder [`benchmarks/omniworld/`](benchmarks/omniworld/README.md) tests the video path against exact truth on 49 game sequences.
 COLMAP finds a good camera path in 33 of 49 scenes. The metric stage finishes 38 of 49: it needs a flat floor or table in view.
+The plugin `poses.lingbot` finds a good path in 44 of the same 49 scenes.
+
+The folder [`benchmarks/nabla/`](benchmarks/nabla/README.md) compares MuJoCo C, MuJoCo Warp and NablaEngine on exported scenes.
+NablaEngine is about 3 times as fast as MuJoCo Warp on scenes with a few objects. MuJoCo C stays the engine of the testbed.
 
 ### 2.7 Remove and hold on a scanned counter (Mip-NeRF 360)
 
@@ -304,6 +308,7 @@ The idea comes from the Metamorphysics paper ([arXiv 2612.29337](https://arxiv.o
 | First approach of the longer list | 77 % | 83 % | 100 % | 100 % |
 | Preview in Metamorphysics | 99.0 % | 98.3 % | 100 % | 100 % |
 
+"Scene from video" comes from an earlier version of the test room.
 "Perturbed" gives the planner a wrong pose, with a standard deviation of 5 mm and 0.05 rad. It also changes mass and friction by up to 30 %.
 In the true scene the longer list alone gives the gain. In the scene from video the preview adds 22 and 15 points to it.
 One pick needs about 104 core seconds of preview, so it fits a choice before the motion.

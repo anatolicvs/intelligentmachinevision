@@ -380,6 +380,13 @@ The Apache License does NOT cover the third-party material below. That material 
    2612.29337 (Coumans, Heiden, Birchfield; paper CC BY-NC-ND 4.0, no text or figure copied). envs/mmp.sh
    installs the PyPI wheels metamorphysics 0.1.27 (Zlib), pytinydiffsim 0.9.19 and pytinydiffsim-cubins 0.9.19
    (Apache-2.0). The repository holds no file of them.
+44. third_party/NablaEngine is a submodule: a pointer only (sailab-ai/NablaEngine commit 906577d, Apache-2.0).
+   real2sim2real/benchmarks/nabla/ is our own code and holds no upstream file. It calls the package at run
+   time.
+45. real2sim2real/plugins/poses_lingbot.py is our own code. At run time it calls LingBot-Map 1.0
+   (Robbyant/lingbot-map commit 238d9d7, Apache-2.0) with the weights robbyant/lingbot-map, revision
+   832df2c9083d335a0b0eb02859a35ae577ad37ed (Apache-2.0). The idea came from FeedForward for LichtFeld Studio
+   (Draftmode25, commit 1f7f06e, GPL-3.0). We read that plugin and copied no code from it.
 
 Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
 - integrations/asimov_1/: actuators.template_gains and actuators.torque_speed_limits write again the gain rule of

@@ -1,0 +1,12 @@
+# NablaEngine benchmark and friction calibration (real2sim2real/benchmarks/nabla): differentiable GPU physics.
+# NablaEngine 1.0.5 needs MuJoCo 3.17.0 exactly. The cu124 wheels of torch have kernels for sm_70 to sm_90.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+mujoco==3.17.0
+numpy>=2.2
+scipy
+pyyaml>=6.0
+pytest>=8.3
+# MuJoCo Warp, the GPU engine of the MuJoCo project, as the second reference; Warp built for CUDA 12 (V100 to H200).
+mujoco-warp==3.17.0
+warp-lang @ https://github.com/NVIDIA/warp/releases/download/v1.18.0/warp_lang-1.18.0+cu12-py3-none-manylinux_2_28_x86_64.whl

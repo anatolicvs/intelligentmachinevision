@@ -105,6 +105,14 @@
   license: Apache-2.0 (own code; pycolmap BSD-3)
   description: Structure from motion (SIFT, exhaustive matching, incremental mapping, one PINHOLE camera).
   defaults: {camera_model: PINHOLE, max_features: 8192}
+- name: poses.lingbot
+  stage: poses
+  env: lingbot
+  gpu: true
+  entry: real2sim2real.plugins.poses_lingbot:run
+  license: Apache-2.0 (own code; LingBot-Map 1.0 code and weights Apache-2.0, pycolmap BSD-3)
+  description: Feed-forward poses for every video frame (LingBot-Map 1.0), then a checked refinement with SIFT and bundle adjustment.
+  defaults: {refine: true, shared_intrinsics: true, scale_frames: 8, pairs_per_frame: 20, max_features: 8192}
 - name: poses.colmap_model
   stage: poses
   env: gsplat

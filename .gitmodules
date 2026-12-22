@@ -308,3 +308,6 @@
 [submodule "third_party/pelorus"]
 	path = third_party/pelorus
 	url = https://github.com/uos/pelorus.git
+[submodule "third_party/NablaEngine"]
+	path = third_party/NablaEngine
+	url = https://github.com/sailab-ai/NablaEngine.git

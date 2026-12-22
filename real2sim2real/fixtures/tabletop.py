@@ -36,8 +36,31 @@ def _texture_block() -> str:
     <material name="wall" texture="wall" texrepeat="4 4"/>
     <texture name="wood" type="2d" builtin="gradient" rgb1=".55 .38 .22" rgb2=".42 .28 .15" width="256" height="256" mark="random" random="0.15" markrgb=".25 .15 .08"/>
     <material name="wood" texture="wood" texrepeat="3 3"/>
+    <material name="picture" texture="speckle" texrepeat="2 2"/>
     <texture name="speckle" type="2d" builtin="checker" rgb1="1 1 1" rgb2=".7 .7 .7" width="128" height="128" mark="random" random="0.2" markrgb="0 0 0"/>
     """
+
+
+def _wall_pictures(per_wall: int = 14) -> str:
+    """Flat gray pictures on the walls, different on each wall.
+
+    Without them the four walls look the same, and a camera pose method can confuse the sides of the room.
+    They are gray because the objects are found by color words: a yellow picture becomes part of the "yellow block".
+    """
+    rng = np.random.default_rng(7)
+    out = []
+    for wall, axis, side in (("n", 1, 1), ("s", 1, -1), ("e", 0, 1), ("w", 0, -1)):
+        for i in range(per_wall):
+            along, z = rng.uniform(-2.2, 2.2), rng.uniform(0.3, 2.3)
+            half_w, half_h = rng.uniform(0.08, 0.35), rng.uniform(0.08, 0.28)
+            depth = 2.475 - 0.001 * i  # the wall surface is at 2.48 m; one depth per picture, so none flicker
+            pos = (along, side * depth, z) if axis == 1 else (side * depth, along, z)
+            size = (half_w, 0.002, half_h) if axis == 1 else (0.002, half_w, half_h)
+            rgba = (*[rng.uniform(0.1, 0.95)] * 3, 1)
+            out.append(f'<geom name="picture_{wall}{i}" type="box" contype="0" conaffinity="0" '
+                       f'pos="{" ".join(f"{v:.4f}" for v in pos)}" size="{" ".join(f"{v:.4f}" for v in size)}" '
+                       f'rgba="{" ".join(f"{v:.3f}" for v in rgba)}" material="picture"/>')
+    return "\n    ".join(out)
 
 
 def scene_xml() -> str:
@@ -68,6 +91,7 @@ def scene_xml() -> str:
     <geom name="wall_s" type="box" size="3 0.02 1.3" pos="0 -2.5 1.3" material="wall"/>
     <geom name="wall_e" type="box" size="0.02 3 1.3" pos="2.5 0 1.3" material="wall"/>
     <geom name="wall_w" type="box" size="0.02 3 1.3" pos="-2.5 0 1.3" material="wall"/>
+    {_wall_pictures()}
     <body name="table" pos="{TABLE['pos'][0]} {TABLE['pos'][1]} 0">
       <geom name="table_top" type="box" size="{hx} {hy} {hz}" pos="0 0 {top - hz:.4f}" material="wood"/>
       {legs}

@@ -69,3 +69,14 @@ def test_manifest_records_every_stage(scene):
     assert m["selected"] == {"capture": "capture.synthetic", "poses": "poses.arkit", "metric": "metric.gravity_floor"}
     assert all(r["status"] == "done" and r["code"]["repository"] for r in m["records"])
     assert not (scene.capture_dir / "result.json").exists()  # the capture folder stays a clean bundle
+
+
+def test_no_wall_of_the_room_looks_like_another():
+    """Equal walls let a camera pose method confuse the sides of the room (a quarter turn looks the same)."""
+    import re
+    from real2sim2real.fixtures import tabletop
+    walls = {w: sorted(re.findall(rf'name="picture_{w}\d+".*? size="[^"]*" rgba="([^"]*)"', tabletop.scene_xml()))
+             for w in "nsew"}
+    assert all(len(v) >= 10 for v in walls.values())
+    assert len({tuple(v) for v in walls.values()}) == 4
+    assert all(len(set(rgba.split()[:3])) == 1 for v in walls.values() for rgba in v)  # gray: no color word fits

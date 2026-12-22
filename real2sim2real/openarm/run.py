@@ -5,6 +5,7 @@
 Stages (each one is a plugin of real2sim2real/plugins.yaml; the dispatcher starts the right Python environment):
   capture.images       video frames, evenly sampled, into capture/images
   poses.colmap         camera poses from the frames (structure from motion)
+                       (--poses poses.lingbot: a network finds the first path, for videos where COLMAP fails)
   metric.mono_depth    metres and "up": Depth Anything 3 metric depth against the COLMAP points (GPU);
                        the floor is the lowest large plane (--no-floor: the table height sets it)
   recon.gsplat         Gaussian splat of the room (GPU)
@@ -42,7 +43,7 @@ ROBOT_CHAIN = ("robot.openarm", "demos.openarm_pick")
 
 
 def chain(video: Path | None, labels: list[str], target: str, max_frames: int, recon_steps: int,
-          episodes: int, table_height: float = 0.75, floor: bool = True) -> list[tuple[str, dict]]:
+          episodes: int, table_height: float = 0.75, floor: bool = True, poses: str = "poses.colmap") -> list[tuple[str, dict]]:
     if video is None:
         steps = [(p, {}) for p in TRUTH_CHAIN]
     else:
@@ -54,7 +55,7 @@ def chain(video: Path | None, labels: list[str], target: str, max_frames: int, r
                   "recon.gsplat": {"steps": recon_steps, "depth_weight": 0.05},
                   "segment.florence_sam2": {"labels": labels},
                   "curate.geometric": {"target": target}}
-        steps = [(p, params.get(p, {})) for p in VIDEO_CHAIN]
+        steps = [(p, params.get(p, {})) for p in (poses if q == "poses.colmap" else q for q in VIDEO_CHAIN)]
     return steps + [("robot.openarm", {}), ("demos.openarm_pick", {"n_episodes": episodes})]
 
 
@@ -69,6 +70,7 @@ def main(argv=None) -> int:
     ap.add_argument("--table-height", type=float, default=0.75,
                     help="your table height in metres; sets the scale when the video shows no floor")
     ap.add_argument("--no-floor", action="store_true", help="the video does not show the floor")
+    ap.add_argument("--poses", default="poses.colmap", choices=["poses.lingbot", "poses.colmap"], help="where the camera poses come from")
     ap.add_argument("--max-frames", type=int, default=150)
     ap.add_argument("--recon-steps", type=int, default=7000)
     ap.add_argument("--episodes", type=int, default=10)
@@ -92,7 +94,7 @@ def main(argv=None) -> int:
     b = SceneBundle(scene)
     if not b.manifest_path.exists():
         b.create(meta={"source": str(a.video.name) if a.video else "fixtures/tabletop.py"})
-    steps = chain(a.video, labels, target, a.max_frames, a.recon_steps, a.episodes, a.table_height, not a.no_floor)
+    steps = chain(a.video, labels, target, a.max_frames, a.recon_steps, a.episodes, a.table_height, not a.no_floor, a.poses)
     if a.from_stage:
         steps = steps[[p for p, _ in steps].index(a.from_stage):]
     res = {}

@@ -12,6 +12,14 @@ gsplat:
   python: ${IMV_DATA}/real2sim2real/envs/gsplat/bin/python
   install: real2sim2real/envs/gsplat.sh
   note: CPython 3.10, torch 2.4.1+cu124, gsplat 1.5.3; needs a GPU
+lingbot:
+  python: ${IMV_DATA}/real2sim2real/envs/lingbot/bin/python
+  install: real2sim2real/envs/lingbot.sh
+  note: CPython 3.12, torch 2.6.0+cu124, LingBot-Map 1.0 (Apache-2.0), pycolmap 3.12; needs a GPU
+nabla:
+  python: ${IMV_DATA}/real2sim2real/envs/nabla/bin/python
+  install: real2sim2real/envs/nabla.sh
+  note: CPython 3.12, torch 2.6.0+cu124, NablaEngine 1.0.5 (Apache-2.0), MuJoCo 3.17.0; needs a GPU and nvcc of CUDA 12 (NVCC)
 seg:
   python: ${IMV_DATA}/real2sim2real/envs/seg/bin/python
   install: real2sim2real/envs/seg.sh

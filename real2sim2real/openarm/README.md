@@ -22,7 +22,7 @@ You can swap any stage for another plugin of the same stage. The scene folder is
 | Does the arm stand at the table without touching it? | Yes. After 2 s with both arms in the ready pose, no robot part touches the scene. The objects move 4.4 µm at most (`results/openarm_truth.json`) |
 | How much of the table can it reach? | 37.7 % of a 0.90 m x 0.70 m table top, from one long side. Left arm 32.9 %, right arm 14.7 % (`results/openarm_truth.json`) |
 | Can it pick by friction alone? | 46 of 50 picks, Wilson 95 % 0.812 to 0.968; the 4 failures were out of reach. With a hand friction of 0.02 it picks 0 of 50 (`results/openarm_benchmark_openarm_truth.json`) |
-| Does a video work as the input? | Yes. The synthetic test video goes through the whole chain on one H200 in about 3 min. The table comes out 0.755 m high (truth 0.74 m). OpenArm picks the tin in 9 of 10 tries (`results/openarm_video_synthetic.json`, section 6.2) |
+| Does a video work as the input? | Yes. The synthetic test video goes through the whole chain on one H200 in about 3 min. The table comes out 0.742 m high (truth 0.74 m). OpenArm picks the tin in 46 of 50 tries, as often as in the exact scene (`results/openarm_benchmark_video_synthetic.json`, section 6) |
 
 ### 1.1 Cause and effect
 
@@ -189,6 +189,7 @@ MUJOCO_GL=egl PYTHONPATH=$PWD "$IMV_DATA/real2sim2real/envs/core/bin/python" -m 
 ```
 
 Name the table first in `--labels`. The target word must occur in one label.
+Choose words that fit only one thing in the room. If a yellow picture hangs on the wall, "yellow block" can match it too.
 
 ### Published files
 
@@ -205,6 +206,7 @@ pixi run --frozen -e publish python tools/hf_backup.py verify openarm_r2s_scenes
 ```
 
 The check prints the number of files and `0 problems`.
+The published video scene comes from an earlier version of the test room. Its pick rates differ from section 6.1.
 The [browser playground](https://huggingface.co/spaces/anatolicvs/real2sim2real-playground) runs both scenes without an installation.
 
 ## 5. API/Interface
@@ -214,6 +216,7 @@ The [browser playground](https://huggingface.co/spaces/anatolicvs/real2sim2real-
 | Command | Does | Output |
 |---|---|---|
 | `python -m real2sim2real.openarm.run --video FILE.mp4 --labels ... --target WORD` | The whole chain on a video | `real2sim2real/results/openarm_<video name>.json` |
+| `python -m real2sim2real.openarm.run --video FILE.mp4 --poses poses.lingbot` | The same chain. A network finds the first camera path. Use it if COLMAP places few frames or the path jumps (GPU) | the same summary |
 | `python -m real2sim2real.openarm.run --truth-scene` | The synthetic scene with exact assets, then OpenArm | `real2sim2real/results/openarm_truth.json` |
 | `python -m real2sim2real.openarm.run ... --from-stage robot.openarm` | Only the stages from this plugin on | the same summary |
 | `python -m real2sim2real.openarm.benchmark --scene DIR` | 50 picks at five finger frictions | `real2sim2real/results/openarm_benchmark_<scene>.json` |
@@ -257,50 +260,52 @@ A slippery hand must lose the object; otherwise something other than friction ho
 | truth | 0.05 | 46 of 50 | 0.812 to 0.968 | 4 out of reach | same file |
 | truth | 0.02 | 0 of 50 | 0.000 to 0.071 | 46 not lifted, 4 out of reach | same file |
 | truth | 0.01 | 0 of 50 | 0.000 to 0.071 | 46 not lifted, 4 out of reach | same file |
-| video | 1.0 (upstream) | 38 of 50 | 0.626 to 0.857 | 7 not lifted, 3 slipped, 2 out of reach | `results/openarm_benchmark_video_synthetic.json` |
-| video | 0.2 | 44 of 50 | 0.762 to 0.944 | 4 not lifted, 2 out of reach | same file |
-| video | 0.05 | 36 of 50 | 0.583 to 0.825 | 12 not lifted, 2 out of reach | same file |
-| video | 0.02 | 0 of 50 | 0.000 to 0.071 | 48 not lifted, 2 out of reach | same file |
-| video | 0.01 | 0 of 50 | 0.000 to 0.071 | 48 not lifted, 2 out of reach | same file |
+| video | 1.0 (upstream) | 46 of 50 | 0.812 to 0.968 | 4 out of reach | `results/openarm_benchmark_video_synthetic.json` |
+| video | 0.2 | 24 of 50 | 0.348 to 0.615 | 22 not lifted, 4 out of reach | same file |
+| video | 0.05 | 0 of 50 | 0.000 to 0.071 | 46 not lifted, 4 out of reach | same file |
+| video | 0.02 | 0 of 50 | 0.000 to 0.071 | 46 not lifted, 4 out of reach | same file |
+| video | 0.01 | 0 of 50 | 0.000 to 0.071 | 46 not lifted, 4 out of reach | same file |
 
-The friction rows follow one rule. The pads hold the object while friction times squeeze force exceeds its weight.
+The friction rows of the truth scene follow one rule. The pads hold the object while friction times squeeze force exceeds its weight.
 The tin weighs 2.45 N. With friction 1.0 the fingers squeeze it with 134 N in total. With 0.05 they squeeze with 78 N (mean of the successful picks, same file).
 At 0.05 the friction force is 0.05 x 78 N = 3.9 N: above the weight, so the tin stays.
 At 0.02 the fingers would need 123 N, and the gripper does not reach it on a slippery surface. Every pick fails.
 
-The video scene picks less often than the truth scene: 38 of 50 against 46 of 50.
-Its tin hull is a cone-like convex shape, taller and heavier than the tin (section 6.2).
-The arm, the script and the seeds are the same in both scenes. So the gap comes from the scene that the video gave.
-In the failed picks the tin stays low in the hand (not lifted) or leaves the fingers (slipped).
+With the robot's own pads both scenes give 46 of 50 picks.
+With slippery pads the video scene is worse. At friction 0.2 it gives 24 picks against 46, and at 0.05 none against 46.
+The arm, the script and the seeds are the same in both scenes. So this gap comes from the scene that the video gave.
+Its tin is 28 % heavier than the real one, and its hull is not an exact cylinder (section 6.2).
+We did not measure how much each of the two adds to the gap.
 
 ### 6.2 The video chain on the synthetic test video
 
 The test video is a hand-held orbit around the synthetic table: 60 frames, 640 x 480, 10 frames per second.
+Each wall of the room has its own gray pictures. If all four walls look the same, a pose program can confuse the sides of the room.
 Its truth file says: table 0.74 m high, tin 0.07 m wide and 0.12 m tall, 0.25 kg.
-The stage numbers come from two job logs on one H200: 26326915 (capture, poses) and 26326934 (metric to export).
+The stage numbers come from one run on one H200 (job 26346785).
 
 | Stage | Result | Truth |
 |---|---|---|
-| poses.colmap | 60 of 60 frames placed, 0.62 px mean error, focal length 466.8 px in 10 s | focal length 467.0 px |
-| metric.mono_depth | Floor from the lowest plane; table top at 0.755 m | 0.74 m |
-| recon.gsplat | 33.0 dB PSNR, depth AbsRel 0.036, 47 s | none |
-| segment.florence_sam2 | All 5 labels found in all 60 frames | 5 objects |
-| assets.hull_visible | 5 objects. Tin points 0.080 x 0.079 x 0.126 m; tin hull 0.172 m tall, 0.341 kg | 0.07 x 0.07 x 0.12 m, 0.25 kg |
-| export.mujoco_urdf | 4 movable bodies; they move 4.9 µm at most in the 5 s settle test | none |
-| robot.openarm | Target reachable; reach map 34.2 % of the table top | none |
-| demos.openarm_pick | 9 of 10 picks; 1 slipped | none |
+| poses.colmap | 60 of 60 frames placed, 0.51 px mean error, focal length 467.3 px in 13 s. The camera path is 3.8 mm off (RMS, after alignment) | focal length 467.0 px |
+| metric.mono_depth | Floor from the lowest plane | none |
+| recon.gsplat | 36.1 dB PSNR, depth AbsRel 0.030, 47 s | none |
+| segment.florence_sam2 | All 5 labels found in all 60 frames. 94 % of the tin pixels are on the tin | 5 objects |
+| assets.hull_visible | 5 objects, table top at 0.742 m. Tin points 0.092 x 0.082 x 0.127 m; tin hull 0.142 m tall, 0.321 kg | table 0.74 m; tin 0.07 x 0.07 x 0.12 m, 0.25 kg |
+| export.mujoco_urdf | 4 movable bodies; they move 5.7 µm at most in the 5 s settle test | none |
+| robot.openarm | Target reachable; reach map 34.4 % of the table top | none |
+| demos.openarm_pick | 9 of 10 picks; 1 out of reach | none |
 
 The tin hull is taller than the tin. The hull fills the gap between the lowest seen points and the table.
-Its volume is 7.6e-4 m3 against 4.6e-4 m3 for the real tin (`assets_report.json` of the scene).
+Its volume is 7.1e-4 m3 against 4.6e-4 m3 for the real tin (`assets_report.json` of the scene).
 The label word "tin" gives the density of a metal container, 450 kg/m3 (`plugins/segment_assets.py`, `MATERIALS`).
-So the hull weighs 0.341 kg, 36 % more than the tin.
-The pick still works, because the squeeze force (about 80 N) is far above the weight.
+So the hull weighs 0.321 kg, 28 % more than the tin.
+The pick still works with the robot's own pads. Their squeeze force (101 N in total) is far above the weight.
 
 Two settings of the chain matter for a room video, and the first runs showed both:
 
 | Setting | Without it | With it |
 |---|---|---|
-| `floor_plane: lowest` of `metric.mono_depth` | The floor is the largest plane, so the stage takes it for the table. The table top lands at 1.49 m (job 26326894) | The lowest plane is the floor; the table top lands at 0.755 m |
+| `floor_plane: lowest` of `metric.mono_depth` | The floor is the largest plane, so the stage can take it for the table. In an earlier run the table top landed at 1.49 m (job 26326894) | The lowest plane is the floor; the table top lands at 0.742 m |
 | `assets.hull_visible` on the splat depth | `assets.hull` keeps 1 of 5 objects; the others have fewer than 50 points (job 26326894) | 5 of 5 objects |
 
 ### 6.3 Checks

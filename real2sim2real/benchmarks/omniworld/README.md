@@ -164,7 +164,32 @@ The second run had no thread limit, and 8 of its COLMAP processes crashed. So it
 Some difference can come from the crash fault, and some from the random choices inside COLMAP. The two runs cannot separate them.
 So look at the camera path of your own video before you trust the scene. If it looks wrong, run COLMAP again.
 
-### 6.4 Checks
+### 6.4 Poses from a network: `poses.lingbot`
+
+The plugin [`poses.lingbot`](../../plugins/poses_lingbot.py) asks the network LingBot-Map 1.0 for a first path. Then it refines this path with matched image details.
+It ran on the same frames as COLMAP. A scene is good under the same rule as above.
+
+| Method | Good scenes of 49 | Mean path error (95 % interval) | Median | Worst scene |
+|---|---|---|---|---|
+| `poses.colmap` | 33 | 4.5 % (2.5 to 6.8) | 0.28 % | 29.6 % |
+| Network alone | 40 | 0.71 % (0.60 to 0.84) | 0.60 % | 2.5 % |
+| `poses.lingbot`: network, then refinement | 44 | 0.35 % (0.21 to 0.53) | 0.15 % | 3.2 % |
+| COLMAP, and `poses.lingbot` only if COLMAP loses frames | 35 | 4.2 % (2.2 to 6.4) | 0.28 % | 29.6 % |
+
+The last row shows why a fallback is not enough. COLMAP often places all frames and still gets the path wrong, so nothing triggers the fallback.
+The refinement passed its own check in 48 scenes. It improved the path in 43 of them and made it worse in 5.
+One scene takes 239 s on average, of which the network takes 16 s. The network needs 11.2 GiB of GPU memory.
+
+The authors trained the network on 31 sources. OmniWorld is not in their list, but a private game dataset is. Some games can be in both.
+
+All numbers come from [`omniworld_lingbot.json`](../../results/omniworld_lingbot.json). To run it again:
+
+```bash
+bash real2sim2real/envs/lingbot.sh
+tools/submit.sh slurms/omniworld_lingbot.sh
+```
+
+### 6.5 Checks
 
 | Check | Command | Expected |
 |---|---|---|
