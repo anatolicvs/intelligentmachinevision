@@ -9,13 +9,11 @@ This folder models the **Seeed Studio reBot-Arm B601-DM** (<https://www.seeedstu
   
 </p>
 
-```mermaid
-flowchart LR
-    POL["Policy joint target<br/>(simulation)"] --> SUP["B601SafetySupervisor<br/>step clamp, joint limits,<br/>stale, overspeed and NaN checks"]
-    TWIN["ReBotB601Twin<br/>(MuJoCo, vendor MJCF)"] -->|"gravity + payload torque"| SUP
-    SUP --> CMD["7 DamiaoMITCommand records<br/>(Python objects, no CAN frames)"]
-    CMD -.->|"next step"| ARM["Real arm through the<br/>vendor LeRobot plugin"]
-```
+<p align="center">
+  <img src="assets/flow_b601-supervisor.png" alt="A policy joint target from the simulation and the gravity and payload torque of the ReBotB601Twin (MuJoCo, vendor MJCF) go into the B601SafetySupervisor: step clamp, joint limits, and stale, overspeed and NaN checks. It writes 7 DamiaoMITCommand records, which are Python objects and no CAN frames. The next step sends them to the real arm through the vendor LeRobot plugin." width="690">
+</p>
+
+*Read from left to right; the supervisor also checks for stale, overspeed and NaN input, and the dashed arrow is the next step.*
 
 ### Vendor data
 

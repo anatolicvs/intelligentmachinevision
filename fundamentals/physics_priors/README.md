@@ -34,21 +34,11 @@ This lesson does three things.
 Then [`MAP.md`](MAP.md) places each class of the survey in this repository.
 For each class it names the lesson that does it, its measured number, and the gap.
 
-```mermaid
-flowchart LR
-    P["Physics prior<br/>nominal pendulum,<br/>20 % too soft, no friction"]
-    P -->|"one more input"| G["Guided<br/>network(x, prior(x))"]
-    P -->|"fixed part of the output"| E["Encoded<br/>prior(x) + network(x)"]
-    P -->|"one more loss term"| I["Informed<br/>network(x)"]
-    D["60 noisy samples<br/>from small swings"] --> G
-    D --> E
-    D --> I
-    D --> B["Black box<br/>network(x)"]
-    G --> T["Test outside the data:<br/>large swings"]
-    E --> T
-    I --> T
-    B --> T
-```
+<p align="center">
+  <img src="assets/flow_fun-physics-priors-doors.png" alt="The physics prior is the nominal pendulum: 20 % too soft and without friction. It enters the guided learner network(x, prior(x)) as one more input, the encoded learner prior(x) + network(x) as a fixed part of the output, and the informed learner network(x) as one more loss term. The black box network(x) gets no prior. All four learn from 60 noisy samples of small swings, and all four are tested outside the data, on large swings." width="890">
+</p>
+
+*Read from the top: the prior enters three learners in three ways (the blue line under each learner), the samples feed all four, and all four meet the same test outside the data.*
 
 The main results, each from [`results/physics_priors_results.json`](results/physics_priors_results.json):
 
@@ -113,25 +103,11 @@ Section 12 lists each part and its origin.
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart TD
-    S["Submodule of the catalog<br/>exports/papers.csv, bib/"] --> C["catalog.py<br/>load, counts, select"]
-    C --> ST["results/catalog_stats.json"]
-    C --> EX["results/catalog_extract.json<br/>rows of the selected references"]
-    R["routes.py<br/>pendulum, four learners"] --> X["experiments.py<br/>E1 to E7, one process for each training"]
-    L["lagrangian.py<br/>cart with a pole, two learners"] --> X
-    N["nets.py<br/>perceptron, Adam loop"] --> R
-    N --> L
-    X --> RES["results/physics_priors_results.json<br/>results/curves.json, figures/"]
-    M["repo_map.py<br/>one row for each class"] --> REP["report.py"]
-    ST --> REP
-    EX --> REP
-    RES --> REP
-    O["Results files of 5 other lessons"] --> REP
-    REP --> MAP["MAP.md"]
-    REP --> RL["READING_LIST.md"]
-    REP --> RM["Tables of this README"]
-```
+<p align="center">
+  <img src="assets/flow_fun-physics-priors-architecture.png" alt="catalog.py loads, counts and selects the catalog of the survey (a submodule: exports/papers.csv and bib/) and writes results/catalog_stats.json and results/catalog_extract.json, the rows of the selected references. nets.py (perceptron, Adam loop) feeds routes.py (pendulum, four learners) and lagrangian.py (cart with a pole, two learners); both feed experiments.py (E1 to E7, one process for each training), which writes results/physics_priors_results.json, results/curves.json and figures/. report.py takes the two catalog files, the results, repo_map.py (one row for each class) and the results files of 5 other lessons, and writes MAP.md, READING_LIST.md and the tables of this README." width="920">
+</p>
+
+*Read from left to right: the catalog files (top) and the experiment results (middle) meet in report.py, which writes MAP.md, the reading list and the README tables.*
 
 | File | Role |
 |---|---|

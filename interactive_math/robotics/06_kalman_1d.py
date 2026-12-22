@@ -95,6 +95,112 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Gaussian: mean and variance",
+         "A Gaussian density is fixed by two numbers: its mean and its variance."),
+        ("T2", "Bayes: multiply the evidence",
+         "Bayes rule: the updated density is the prior density times the likelihood, scaled to area 1."),
+        ("T3", "Independent variances add",
+         "The variance of a sum of two independent random variables is the sum of their variances."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("U", "Update: a weighted mean", ["T1", "T2"]),
+        ("P", "Prediction adds q", ["T1", "T3"]),
+        ("S", "Gain settles, set by q/r", ["U", "P"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A sensor reading is modeled as N(z, r). What does r describe?",
+         "The spread of the readings around the truth",
+         ["The average offset of the readings from the truth", "The spread of the robot's motion between readings"],
+         "r is the variance of the sensor noise. A constant offset is a bias, and the spread of the motion is q. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1."),
+        ("footing", "A prior belief meets a measurement. Up to scale, what is the updated density?",
+         "The prior times the likelihood",
+         ["The prior plus the likelihood", "The likelihood alone", "The mean of prior and likelihood"],
+         "Bayes rule multiplies the two. With a sum, either source could win alone. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 1."),
+        ("footing", "x and w are independent, with variances 4 and 1. What is the variance of x + w?",
+         "5", ["3", "4", "2.5"],
+         "Variances of independent terms add: 4 + 1 = 5. Standard deviations do not add, so 2 + 1 = 3 is the trap. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        (1, "The belief has variance 4 and the sensor has variance 1. Where does the updated mean land?",
+         "80 % of the way from the belief to the reading",
+         ["20 % of the way from the belief to the reading", "50 % of the way from the belief to the reading",
+          "Right at the reading"],
+         "K = 4 / (4 + 1) = 0.8. The mean moves towards the source with less doubt, here the sensor. "
+         "The answer 20 % swaps the roles of the two variances; 50 % ignores them."),
+        (1, "You drag z far away from the belief. What happens to the updated variance?",
+         "It stays the same", ["It grows with the distance", "It shrinks with the distance"],
+         "The updated variance is (1 - K) times the prior variance. K uses only the two variances (T1, T2), never z."),
+        (2, "You double both q and r. What happens to the steady gain?",
+         "It stays the same", ["It doubles as well", "It falls to half"],
+         "The steady gain depends only on q/r (second derivation). Doubling both keeps the ratio."),
+        (2, "A belief with variance 2 goes through one prediction with q = 0.5. What is the predicted variance?",
+         "2.5", ["1.5", "2", "1"],
+         "Prediction adds the motion noise: 2 + 0.5 = 2.5 (T3). Doubt only grows between two measurements."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_update_is_a_weighted_average():
     for mu, var, z, r in [(0.0, 1.0, 2.0, 1.0), (5.0, 0.1, -3.0, 4.0), (-1.0, 9.0, 1.0, 0.01)]:
         post, _, k = kalman_update(mu, var, z, r)
@@ -141,6 +247,31 @@ def test_simulated_error_matches_the_steady_state_variance():
     assert abs(mse / steady_state(q, r)["p"] - 1.0) < 0.10
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(): gain 0.8, predicted variance 2.5, the ratio rule, the variance of a sum.
+    assert abs(kalman_update(0.0, 4.0, 3.0, 1.0)[2] - 0.8) < 1e-12
+    assert abs(kalman_predict(0.0, 2.0, 0.0, 0.5)[1] - 2.5) < 1e-12
+    assert abs(steady_state(1.0, 2.0)["k"] - steady_state(2.0, 4.0)["k"]) < 1e-12
+    # Variance of x + w with variances 4 and 1 from 400,000 seeded draws. The sample variance has a relative
+    # standard error of about sqrt(2 / 400,000) = 0.22 %; a 2 % tolerance fails a correct claim with p < 1e-12.
+    rng = np.random.default_rng(11)
+    total = rng.normal(0.0, 2.0, 400_000) + rng.normal(0.0, 1.0, 400_000)
+    assert abs(float(np.var(total)) / 5.0 - 1.0) < 0.02
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -174,11 +305,56 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The update: two opinions become one
 
-    The belief is a Gaussian with mean $\mu$ and variance $\sigma^2$. The measurement $z$ is a second Gaussian with variance $r$.
-    The product of the two is again a Gaussian. Its mean lies between $\mu$ and $z$, closer to the one with less doubt.
+    The robot holds two opinions about one position: its belief and a sensor reading. Which one should it keep?
+    Both carry information, so dropping one wastes it. Bayes rule (T2) says what to do: multiply the two densities.
+    The belief is a Gaussian with mean $\mu$ and variance $\sigma^2$ (T1). The reading $z$ is a Gaussian with variance $r$.
+    Their product is again a Gaussian. Its mean lies between $\mu$ and $z$, closer to the one with less doubt.
     The gain $K$ says how far the mean moves towards $z$.
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -284,12 +460,27 @@ def _(belief, gain, mo, post_var):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_update = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_update])
+    return (check_update,)
+
+
+@app.cell(hide_code=True)
+def _(check_update, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_update.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Predict, then update: the gain settles
 
-    Between two measurements the robot moves. The move adds doubt $q$ to the variance.
-    Each update then removes doubt again. After some steps the two effects balance.
-    At that balance the predicted variance $\bar P_\infty$ solves $\bar P^2 - q\,\bar P - q\,r = 0$.
+    Updates alone would make the robot more and more certain. But the robot moves between two readings.
+    Each move adds independent noise to the position. Independent variances add (T3), so the variance grows by $q$.
+    Each update then removes doubt again. Does this tug of war settle, and where?
+    At a balance, one prediction and one update return the same variance.
+    That predicted variance $\bar P_\infty$ solves $\bar P^2 - q\,\bar P - q\,r = 0$.
     """)
     return
 
@@ -392,14 +583,30 @@ def _(fixed, mo, noise):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_steady = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_steady])
+    return (check_steady,)
+
+
+@app.cell(hide_code=True)
+def _(check_steady, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_steady.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the product of two Gaussians": mo.md(r"""
+            Why multiply? Bayes rule (T2): the updated density is the prior times the likelihood.
             Multiply the two densities and keep only the exponent:
 
             $$-\frac{1}{2}\left(\frac{(x-\mu)^2}{\sigma^2} + \frac{(x-z)^2}{r}\right)
               = -\frac{1}{2}\left(\frac{1}{\sigma^2} + \frac{1}{r}\right)x^2 + \left(\frac{\mu}{\sigma^2} + \frac{z}{r}\right)x + c.$$
 
+            Why compare with a Gaussian? The exponent is a quadratic in $x$, and so is the exponent of a Gaussian (T1).
+            So the product is a Gaussian, and its coefficients give its mean and variance.
             A Gaussian with mean $\mu'$ and variance $\sigma'^2$ has the exponent $-\tfrac{1}{2}x^2/\sigma'^2 + x\,\mu'/\sigma'^2 + c'$.
             Compare the two lines term by term:
 
@@ -409,6 +616,8 @@ def _(mo):
             The test `test_update_equals_the_product_of_two_gaussians` checks this on a fine grid.
             """),
             "Derivation: the steady state": mo.md(r"""
+            Why look for a balance? When the variance stops changing, the gain stops changing too.
+            The filter then becomes a fixed blend of old estimate and new reading.
             At the balance, one predict and one update return the same predicted variance:
             $\bar P = \dfrac{\bar P\,r}{\bar P + r} + q$. Multiply by $\bar P + r$: $\bar P^2 - q\,\bar P - q\,r = 0$.
             The positive root is $\bar P_\infty = \tfrac{1}{2}\big(q + \sqrt{q^2 + 4qr}\big)$.

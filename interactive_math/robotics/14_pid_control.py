@@ -417,6 +417,139 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Newton: force sets acceleration",
+         r"Newton's second law: a net force $F$ on a mass $m$ gives the acceleration $\ddot y = F/m$."),
+        ("T2", "Fade needs a negative real part",
+         r"A term $e^{st}$ shrinks to 0 as $t$ grows exactly when the real part of $s$ is negative."),
+        ("T3", "At rest nothing changes",
+         r"A loop at rest has a constant state: $y$, $\dot y$ and $\int e\,dt$ do not change."),
+        ("T4", "Independent variances add",
+         "The variance of the difference of two independent random variables is the sum of their variances."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "PD acts as spring and damper", ["T1"]),
+        ("Z", "Damping ratio sets the swing", ["S", "T2"]),
+        ("I", "I term cancels a constant load", ["S", "T3"]),
+        ("R", "Stability needs Ki below Kp Kd/m", ["I", "Z", "T2"]),
+        ("N", "D term amplifies sensor noise", ["S", "T4"]),
+        ("G", "Choose the three PID gains", ["R", "N"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "The reference stays at r = 1 m. The mass moves up at 0.5 m/s. "
+                    "How fast does the error e = r - y change?",
+         "-0.5 m/s", ["+0.5 m/s", "0 m/s"],
+         r"The error is $e = r - y$, and $r$ does not move, so $\dot e = -\dot y = -0.5$ m/s. "
+         "The error shrinks while the mass climbs towards r. The answer 0 m/s sees only the fixed r and forgets y. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
+        ("footing", "The error stays at 0.5 m for 4 s. By how much does the integral of e grow in that time?",
+         "2 m s", ["0.5 m", "0.125 m s"],
+         r"The integral adds the area under the error curve: a rectangle of height 0.5 m and width 4 s. "
+         r"Its area is $0.5 \cdot 4 = 2$ m s. The answer 0.5 m is the error now: that is what the P term sees. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1, which reads areas under a curve."),
+        ("footing", "Two independent readings each have the standard deviation σ. "
+                    "What is the standard deviation of their difference?",
+         "√2 σ", ["0, the noise cancels", "2σ", "σ"],
+         r"The variances add (T4): $\sigma^2 + \sigma^2 = 2\sigma^2$, so the standard deviation is $\sqrt 2\,\sigma$. "
+         "The noise does not cancel: the two readings carry independent noise, not the same noise. "
+         "The answer 2σ adds the standard deviations instead of the variances. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        (1, "PD moves a mass of 2 kg with K_p = 8 N/m. Which K_d gives the damping ratio ζ = 1?",
+         "8 N s/m", ["4 N s/m", "16 N s/m", "5.66 N s/m"],
+         r"$\zeta = K_d / (2\sqrt{K_p m}) = 1$ needs $K_d = 2\sqrt{8 \cdot 2} = 8$ N s/m. There the swing stops. "
+         r"The answer 4 forgets the factor 2, and 16 takes $2 K_p$ without the square root. "
+         r"The answer 5.66 is $2\sqrt{8}$: it forgets the mass."),
+        (1, "At K_p = 4, K_d = 1 and m = 1 the mass swings. You raise K_p to 9. How fast do the peaks fade now?",
+         "As fast as before", ["Faster than before", "Slower than before"],
+         r"While $\zeta < 1$ the peaks fade at the rate $K_d/(2m) = 0.5$ per second, for any $K_p$. "
+         r"The stiffer spring swings faster: $\omega_n$ goes from 2 to 3 rad/s. "
+         r"It also overshoots more, as $\zeta$ falls from 0.25 to 0.17. "
+         "Faster swings are not faster fading: only the damper and the mass set the fade."),
+        (2, "A load d = 3 N acts on a mass under PD with K_p = 12 N/m. Where does the mass stop?",
+         "0.25 m short of r", ["Right at r", "4 m short of r", "36 m short of r"],
+         r"At rest the state is constant (T3), so $\dot e = 0$ and the D term vanishes. "
+         r"The P term alone holds the load: $K_p e = d$ gives $e = 3/12 = 0.25$ m. "
+         "Right at r is the promise of the I term, not of PD. The answer 4 m divides the wrong way, and 36 m multiplies."),
+        (2, "PID moves a mass of 2 kg with K_p = 6 N/m and K_d = 4 N s/m. Which K_i keeps the loop stable?",
+         "0 < K_i < 12", ["0 < K_i < 6", "0 < K_i < 24", "Any K_i > 0"],
+         r"The Routh-Hurwitz test gives $0 < K_i < K_p K_d / m = 6 \cdot 4 / 2 = 12$ (second derivation). "
+         r"Above 12 a pole has a positive real part, and its term grows (T2). "
+         "The answer Any K_i > 0 treats the I term as harmless. In a swing it acts like negative damping. "
+         r"The bound 6 compares $K_i$ with $K_p$ alone, and the bound 24 forgets the mass."),
+        (3, "K_d = 2 N s/m, σ = 0.02 m and Δt = 0.005 s. How large is the D-term noise of the readings?",
+         "11.31 N", ["8.00 N", "16.00 N", "0.06 N"],
+         r"$\sigma_D = \sqrt 2\,K_d\,\sigma/\Delta t = \sqrt 2 \cdot 2 \cdot 0.02 / 0.005 \approx 11.31$ N. "
+         r"The answer 16 adds the standard deviations of the two readings; the variances add (T4). "
+         r"The answer 8 forgets the second reading, and 0.06 forgets the division by $\Delta t$."),
+        (3, "K_p = 4 and K_d = 3. The loop runs ten times faster: Δt goes from 0.01 s to 0.001 s. "
+            "What happens to the ratio of D-term noise to P-term noise?",
+         "It grows ten times", ["It shrinks ten times", "It stays the same"],
+         r"The ratio is $\sqrt 2\,K_d/(K_p\,\Delta t)$. It goes from 106 to 1061. "
+         "A faster loop follows the continuous law more closely. But its D term divides by a smaller step. "
+         "The answer It shrinks expects a faster loop to win on every count, but its D noise grows."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_expm_matches_the_rotation_closed_form():
     w, t = 2.3, 0.7
     got = expm(np.array([[0.0, 1.0], [-w * w, 0.0]]) * t)
@@ -680,6 +813,54 @@ def test_pd_presses_a_wall_with_kp_times_depth():
     assert wall_force(4.0, -0.05) == 0.0 and press_on_wall(4.0, 4.0, 1.0, -0.05, t_end=10.0) == 0.0
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Footing 1: with r fixed, e' = -y' (central differences of an exact run), so a
+    # mass that climbs at 0.5 m/s gives e' = -0.5 m/s. Footing 2: no force, r = 0.5 m for 4 s: the integral is 2 m s.
+    run = step_response(4.0, 0.0, 1.0, t_end=3.0, h=0.001)
+    slope = np.gradient(run["e"], run["t"])
+    assert np.abs(slope[1:-1] + run["v"][1:-1]).max() < 1e-5
+    _, states = rk4_loop(0.0, 0.0, 0.0, 1.0, 0.5, 0.0, t_end=4.0, h=0.01)
+    assert abs(states[-1, 2] - 2.0) < 1e-12 and abs(states[-1, 0]) < 1e-12
+    # Footing 3: the difference of two readings has sqrt(2) sigma. 200,000 seeded differences estimate it to about
+    # 0.2 %; a 2 % tolerance fails a correct formula with a probability far below 1e-12.
+    assert abs(d_term_noise(1.0, 1.0, 1.0) - math.sqrt(2.0)) < 1e-12
+    assert abs(d_noise_monte_carlo(1.0, 1.0, 1.0, n=200_000, seed=6) / math.sqrt(2.0) - 1.0) < 0.02
+    # Section 1: zeta = 1 at K_d = 8 for K_p = 8, m = 2 (5.66 without the mass). Raising K_p from 4 to 9 at K_d = 1 keeps the fade rate 0.5,
+    # moves omega_n from 2 to 3 rad/s and zeta from 0.25 to 0.17, and raises the overshoot.
+    assert pd_numbers(8.0, 0.0, 2.0)["kd_critical"] == 8.0 and pd_numbers(8.0, 8.0, 2.0)["zeta"] == 1.0
+    assert f"{pd_numbers(8.0, 0.0, 1.0)['kd_critical']:.2f}" == "5.66"
+    soft, stiff = pd_numbers(4.0, 1.0, 1.0), pd_numbers(9.0, 1.0, 1.0)
+    assert soft["decay"] == stiff["decay"] == 0.5 and (soft["wn"], stiff["wn"]) == (2.0, 3.0)
+    assert (soft["zeta"], round(stiff["zeta"], 2)) == (0.25, 0.17) and stiff["overshoot"] > soft["overshoot"]
+    # Section 2: PD stops d / K_p = 3 / 12 = 0.25 m short (an exact run agrees). PID with K_p = 6, K_d = 4, m = 2
+    # is stable for 0 < K_i < 12: also at K_i = 7, above the wrong bound 6, and not at 13, below the wrong bound 24.
+    assert pd_offset(12.0, 3.0) == 0.25 and 12.0 / 3.0 == 4.0 and 12.0 * 3.0 == 36.0
+    assert abs(step_response(12.0, 0.0, 6.0, d=3.0, t_end=60.0, h=0.01)["e"][-1] - 0.25) < 1e-6
+    assert pid_ki_limit(6.0, 4.0, 2.0) == 12.0 and pid_ki_limit(6.0, 4.0, 1.0) == 24.0
+    assert pid_is_stable(6.0, 7.0, 4.0, 2.0) and pid_is_stable(6.0, 11.9, 4.0, 2.0) and not pid_is_stable(6.0, 13.0, 4.0, 2.0)
+    assert pid_poles(6.0, 13.0, 4.0, 2.0).real.max() > 0.0 > pid_poles(6.0, 11.9, 4.0, 2.0).real.max()
+    # Section 3: sigma_D = sqrt(2) 2 0.02 / 0.005 = 11.31 N; the wrong answers 8, 16 and 0.06 N.
+    assert f"{d_term_noise(2.0, 0.02, 0.005):.2f}" == "11.31"
+    assert abs(d_term_noise(2.0, 0.02, 0.005) / math.sqrt(2.0) - 8.0) < 1e-12 and 2.0 * 2.0 * 0.02 / 0.005 == 16.0
+    assert f"{d_term_noise(2.0, 0.02, 1.0):.2f}" == "0.06"
+    # The ratio sigma_D / sigma_P grows ten times, from 106 to 1061, when dt falls from 0.01 s to 0.001 s.
+    slow, fast = d_to_p_noise_ratio(4.0, 3.0, 0.01), d_to_p_noise_ratio(4.0, 3.0, 0.001)
+    assert abs(fast / slow - 10.0) < 1e-9 and (round(slow), round(fast)) == (106, 1061)
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell(hide_code=True)
 def _():
     import marimo as mo
@@ -731,19 +912,67 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. P and D: a spring and a damper
 
-    Take a mass $m$ that the motor pushes with the force $u$: $m\ddot y = u$.
+    The motor must move a mass to $r$ and hold it there. Which force $u$ should it apply?
+    Newton's law (T1) links the force to the motion: $m\ddot y = u$.
     PoRA Example 3.1.1 uses $m = 1$ and the target 0. Here we add the mass $m$ and the target $r$.
     The mass starts at rest at $y = 0$, and the reference jumps to $r$ at $t = 0$.
+    Why a spring? A force that grows with the error pulls hardest where the mass is farthest from $r$.
     The P term $K_p e$ pulls the mass toward $r$, like a spring with the stiffness $K_p$.
     The reference stays at $r$ after the jump, so $\dot e = -\dot y$.
     The D term $K_d \dot e$ thus pushes against the speed, like a damper.
     Together they give $m\ddot e + K_d \dot e + K_p e = 0$: a mass on a spring with a damper.
     Its natural frequency is $\omega_n = \sqrt{K_p/m}$, and its damping ratio is $\zeta = K_d / (2\sqrt{K_p m})$.
+    The roots $s$ of $m s^2 + K_d s + K_p$ give the terms $e^{st}$ of the error.
+    For $\zeta < 1$ these terms swing, and they fade when $K_d > 0$ (T2).
 
-    PD is also a chain of two loops. Write it as $u = K_d\,(v_c - \dot y)$ with the speed command $v_c = (K_p/K_d)\,e$.
+    How much faster must the damper act than the spring? Read PD as a chain of two loops.
+    Write it as $u = K_d\,(v_c - \dot y)$ with the speed command $v_c = (K_p/K_d)\,e$.
     The inner loop makes $\dot y$ follow $v_c$ at the rate $K_d/m$.
     The outer loop turns the error into $v_c$ at the rate $K_p/K_d$.
     Then $\zeta = \tfrac12\sqrt{(K_d/m)/(K_p/K_d)}$. For $\zeta = 1$ the inner loop must be four times faster than the outer loop.
@@ -932,21 +1161,37 @@ def _(mo, pd_shape, pd_sim):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_spring = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_spring])
+    return (check_spring,)
+
+
+@app.cell(hide_code=True)
+def _(check_spring, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_spring.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The I term: a memory that cancels a constant load
 
-    Now a constant load $d$ pulls the mass back, for example gravity on an arm: $m\ddot y = u - d$, with $m = r = 1$.
-    At rest $\dot e = 0$, so PD holds the load with the P term alone. It stops short of $r$ by $e_\infty = d/K_p$.
+    Section 1 lets only the motor push the mass. Now a constant load $d$ pulls the mass back, for example gravity on an arm.
+    Newton's law (T1) becomes $m\ddot y = u - d$, with $m = r = 1$.
+    At rest the state is constant (T3), so $\dot e = 0$, and PD holds the load with the P term alone.
+    It stops short of $r$ by $e_\infty = d/K_p$. How can the controller hold the load with no error left?
     The I term adds $K_i \int e\,dt$: $K_i$ times the area under the error curve.
     This area changes while any error remains. So the mass can rest only at $e = 0$, where the I term holds the load.
 
     The I term has a price. In a swing it lags the error by a quarter period, so it acts like negative damping.
     Too much $K_i$ beats the damper $K_d$, and the swing grows.
     To see when, try $e = e^{st}$ in the loop equation. It gives $m s^3 + K_d s^2 + K_p s + K_i = 0$.
-    Each root $s$ is a pole and adds a term $e^{st}$ to the error. This term fades only when the real part of $s$ is negative.
+    Each root $s$ is a pole and adds a term $e^{st}$ to the error. This term fades only when the real part of $s$ is negative (T2).
     The second derivation shows that all poles fade exactly when $K_i < K_p K_d / m$.
 
-    Read the PD offset backward: at rest the P term pushes with $K_p$ times its error.
+    What if the robot must press on a wall with a chosen force? Read the PD offset backward.
+    At rest the P term pushes with $K_p$ times its error.
     A rigid wall gives such a load. Put the set point the depth $\Delta$ behind the wall, and PD presses with $F = K_p\,\Delta$.
     Impedance control uses this on purpose. The robot policy CompVLA predicts a stiffness and a virtual displacement at each step.
     A stiff spring with a short $\Delta$ and a soft spring with a long $\Delta$ give the same force.
@@ -1158,14 +1403,28 @@ def _(mo, pid_loop, pid_result):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_load = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_load])
+    return (check_load,)
+
+
+@app.cell(hide_code=True)
+def _(check_load, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_load.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _loop = lesson_loop()
     mo.md(rf"""
     ## 3. On a computer: the D term amplifies sensor noise
 
+    Sections 1 and 2 use a perfect sensor and a law that acts at every instant. A real controller has neither.
     A computer runs the law once every $\Delta t$ seconds, as `pid.py` does.
     It replaces the integral with a sum and $\dot e$ with a difference of two errors.
     The sensor adds noise $n_k$ with the standard deviation $\sigma$ to each position reading.
-    The difference of two independent readings has the standard deviation $\sqrt{{2}}\,\sigma$.
+    Variances of independent readings add (T4), so their difference has the standard deviation $\sqrt{{2}}\,\sigma$.
     So the readings put the noise $\sigma_D = \sqrt{{2}}\,K_d\,\sigma/\Delta t$ into the D term, but only $K_p\,\sigma$ into the P term.
     A faster loop makes the D noise larger, not smaller. In the loop the noise also pushes the mass, which adds a little more.
 
@@ -1312,6 +1571,19 @@ def _(mo, noise_result):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_noise = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_noise])
+    return (check_noise,)
+
+
+@app.cell(hide_code=True)
+def _(check_noise, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_noise.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _drone = drone_attitude_cascade()
     _roll, _yaw = _drone["axes"]["roll"], _drone["axes"]["yaw"]
     _smooth = math.exp(-math.pi * _roll["zeta"] / math.sqrt(1.0 - _roll["zeta"] ** 2))
@@ -1320,6 +1592,7 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: overshoot and peak time of the PD step response": mo.md(r"""
+            Why write the loop in $e$? The reference does not move, so the error carries the whole motion.
             The reference stays at $r$ after the jump, so $\dot e = -\dot y$ and $\ddot e = -\ddot y$.
             Put $u = K_p e + K_d \dot e$ into $m\ddot y = u$:
 
@@ -1337,7 +1610,8 @@ def _(mo):
             So $|e(t)| \le r\,e^{-\zeta\omega_n t}/\sqrt{1-\zeta^2}$ at every time, and $|e|$ touches this bound.
             The first peak gives the peak time $t_p = \pi/\omega_d$ and the overshoot $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$.
 
-            Try $e = e^{st}$: the loop gives $m s^2 + K_d s + K_p = 0$.
+            Why try $e = e^{st}$? Each time derivative gives one factor $s$, so the loop becomes a polynomial.
+            The loop gives $m s^2 + K_d s + K_p = 0$, and the sign of the real part of each root decides its fade (T2).
             For $\zeta \ge 1$ both roots are real and negative, so the error has no peaks.
             The slower root sets the fade rate $\big(K_d - \sqrt{K_d^2 - 4K_p m}\big)/(2m)$.
 
@@ -1350,6 +1624,7 @@ def _(mo):
             `test_critical_damping_ends_the_overshoot`.
             """),
             "Derivation: PD as a chain of two loops": mo.md(rf"""
+            Why split PD? The split shows which loop must be faster, and by how much.
             Put $v_c = (K_p/K_d)\,e$ into $u = K_d\,(v_c - \dot y)$. With $\dot e = -\dot y$ this gives $u = K_p e + K_d \dot e$.
             Name the two rates $\omega_i = K_d/m$ and $\omega_o = K_p/K_d$. Then $K_p/m = \omega_i \omega_o$ and $K_d/m = \omega_i$, so
 
@@ -1372,8 +1647,10 @@ def _(mo):
             The test `test_pd_is_a_cascade_of_two_loops` runs the two loops as written and checks $\zeta$ and both swings.
             """),
             "Derivation: the PD offset and the PID stability rule": mo.md(r"""
-            With the load, $m\ddot y = K_p e + K_i \int e\,dt + K_d \dot e - d$. At rest $\ddot y = \dot y = 0$.
+            Why look at rest? At rest the state is constant (T3), so every derivative drops out.
+            With the load, Newton's law (T1) gives $m\ddot y = K_p e + K_i \int e\,dt + K_d \dot e - d$. At rest $\ddot y = \dot y = 0$.
             Without I, this leaves $K_p e - d = 0$, so $e_\infty = d/K_p$.
+            Why one more derivative? The load $d$ is constant, so its derivative is zero.
             With I, put $\ddot y = -\ddot e$ and take one more time derivative. The constant $d$ drops out:
 
             $$m\,\frac{d^3 e}{dt^3} + K_d\,\frac{d^2 e}{dt^2} + K_p\,\frac{de}{dt} + K_i\,e = 0.$$
@@ -1382,6 +1659,7 @@ def _(mo):
             Its roots are the poles. Each pole adds a term $e^{st}$ to $e(t)$, and this term fades only when $\operatorname{Re} s < 0$.
             With $K_i = 0$ the I state does not act on $y$, so only the roots of $m s^2 + K_d s + K_p$ matter.
 
+            Why the Routh-Hurwitz test? It finds the signs of the real parts without solving the cubic.
             The Routh-Hurwitz test for a cubic $a_3 s^3 + a_2 s^2 + a_1 s + a_0$ with $a_3 > 0$ reads as follows.
             All roots lie in the left half plane exactly when all $a_i > 0$ and $a_2 a_1 > a_3 a_0$.
             Here this gives $K_d K_p > m K_i$.
@@ -1395,6 +1673,7 @@ def _(mo):
             `test_bound_puts_two_poles_on_the_imaginary_axis`, `test_rest_check_and_swing_follow_the_poles`.
             """),
             "Derivation: PD against a wall": mo.md(rf"""
+            Why look at rest again? The force at rest is the force that the robot keeps on the wall (T3).
             A rigid wall stands at $y_w$, and the set point lies at $r = y_w + \Delta$.
             The mass comes to rest on the wall, so $\dot y = 0$ and $y = y_w$. The D term is zero there.
             The wall pushes back with the force that balances the P term:
@@ -1413,7 +1692,8 @@ def _(mo):
             """),
             "Derivation: the noise of a difference": mo.md(r"""
             In the sampled loop $e_k = r - y_k - n_k$, so $e_k - e_{k-1} = -(y_k - y_{k-1}) - (n_k - n_{k-1})$.
-            For independent readings the variances add: $\operatorname{Var}(n_k - n_{k-1}) = \sigma^2 + \sigma^2 = 2\sigma^2$.
+            Why look at the noise of a difference? The D term divides exactly this difference by $\Delta t$.
+            For independent readings the variances add (T4): $\operatorname{Var}(n_k - n_{k-1}) = \sigma^2 + \sigma^2 = 2\sigma^2$.
             The readings alone thus give $\sigma_D = \sqrt{2}\,K_d\,\sigma/\Delta t$, and the P term gives $\sigma_P = K_p\,\sigma$.
             Their ratio $\sqrt{2}\,K_d/(K_p\,\Delta t)$ does not depend on $\sigma$.
 

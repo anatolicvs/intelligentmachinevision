@@ -17,17 +17,11 @@ This sheet fills in the parts of the loop. The extension turns it into `scan_mat
 | After this sheet | You can pair points, solve the rigid motion with the SVD, guard against reflections and match 2D LiDAR scans. |
 | Used by | [`lecture15_grid_slam/`](../lecture15_grid_slam/README.md): it imports `scan_match` from our `solution.py` |
 
-```mermaid
-flowchart LR
-    S[1 Select points of the current scan] --> A[3 Pair each point with its closest reference point]
-    A --> R[4 Reject pairs: distance or trimmed]
-    R --> W[2 Weight the pairs]
-    W --> M[Solve the motion: SVD or point-to-line]
-    M --> P[Move the current scan]
-    P --> E{Error still falls?}
-    E -->|yes| A
-    E -->|no| O[Output the pose]
-```
+<p align="center">
+  <img src="assets/flow_mr-s10-icp.png" alt="1 select points of the current scan. 3 pair each point with its closest reference point. 4 reject pairs by distance or by trimming. 2 weight the pairs. Solve the motion with the SVD or point-to-line, and move the current scan. While the error still falls, pair again; then output the pose." width="840">
+</p>
+
+*Read the top row from left to right, then the lower row from right to left. The numbers are the four stages of the deck; while the error falls, the arrow goes back to the pairing.*
 
 The numbers 1 to 4 are the four stages of deck `18-icp` p15. Our `scan_match` gives all pairs the same weight.
 

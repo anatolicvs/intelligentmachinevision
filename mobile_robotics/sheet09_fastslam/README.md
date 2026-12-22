@@ -26,16 +26,11 @@ The factorization is on deck 14 p12-13 and p18. The deck credits it to Murphy (1
 | Time | About 2 hours, then the deep lesson |
 | After this sheet | You can write FastSLAM 1.0 and explain each step's difference to the particle filter of sheet 06. |
 
-```mermaid
-flowchart TD
-    S["particle set at t-1<br/>N x (pose, one 2x2 EKF per landmark, log weight)"] --> A["(a) sample_motion_model<br/>each pose moves with its own odometry noise"]
-    A --> R{"for each reading<br/>(id j, range, bearing)"}
-    R -->|"landmark j new"| I["(b) init_landmark<br/>mu = h^-1(z, x), Sigma = H^-1 Q_t H^-T"]
-    R -->|"landmark j seen"| U["(b) update_landmark<br/>EKF update, log w += log N(z - z_hat; 0, Q)"]
-    I --> C["(c) resample_particles<br/>stochastic universal sampling, copy the maps"]
-    U --> C
-    C --> S2["particle set at t"]
-```
+<p align="center">
+  <img src="assets/flow_mr-s09-fastslam.png" alt="The particle set at t-1 holds N times a pose, one 2x2 EKF for each landmark and a log weight. (a) sample_motion_model moves each pose with its own odometry noise. For each reading (id j, range, bearing): a new landmark j gets (b) init_landmark with mu = h^-1(z, x) and Sigma = H^-1 Q_t H^-T; a landmark seen before gets (b) update_landmark, the EKF update with log w += log N(z - z_hat; 0, Q). Then (c) resample_particles uses stochastic universal sampling and copies the maps. The result is the particle set at t." width="920">
+</p>
+
+*Read the top row from left to right, then down: a new landmark is initialized, a landmark seen before gets the EKF update, and both go to resampling.*
 
 **Noise names.** Sheet 09 calls the measurement noise $Q_t$ (sheet09.pdf p2, eq. (2)), as the algorithm listing does.
 Sheet 07 and decks 10-11 call the measurement noise $R_t$ and the motion noise $Q_t$. The table in [`../sheet07_ekf/README.md`](../sheet07_ekf/README.md) lists all sources.

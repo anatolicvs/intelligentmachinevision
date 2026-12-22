@@ -19,11 +19,11 @@ Our lesson then checks every number a second way: it simulates many cases and co
 
 Ex 2 is one step of the Bayes filter (05-prob-intro p34-35). Ex 1 is the same step without the action.
 
-```mermaid
-flowchart LR
-    P["Prior P(x0)"] -->|"action u: sum over x0 of P(x1 given u, x0) P(x0)"| B["Prediction P(x1 given u)"]
-    B -->|"reading z: multiply by P(z given x1), normalize"| Q["Posterior P(x1 given z, u)"]
-```
+<p align="center">
+  <img src="assets/flow_mr-s03-bayes-step.png" alt="The action u turns the prior P(x0) into the prediction P(x1 given u): the sum over x0 of P(x1 given u, x0) P(x0). The reading z turns the prediction into the posterior P(x1 given z, u): multiply by P(z given x1) and normalize." width="570">
+</p>
+
+*Read from left to right: the action predicts, the reading corrects. The blue lines give the formula of each step.*
 
 ## Prerequisites
 

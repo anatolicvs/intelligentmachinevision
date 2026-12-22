@@ -27,17 +27,11 @@ So one grasp often fails where a set of grasps succeeds. This lesson builds that
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    G[grasp set: tool frames in the box frame] --> W[Ex 1: box pose in the world]
-    W --> B[target in the base frame, and its pre-grasp]
-    B --> P{Ex 2: approach gap small?}
-    P -->|no| X[skip: no joint vector reaches it]
-    P -->|yes| K[inverse kinematics: grasp and pre-grasp]
-    K -->|both reached| H[Ex 3: close, lift, hold]
-    K -->|missed| N[next grasp of the set]
-    H -->|friction holds| S[pick]
-```
+<p align="center">
+  <img src="assets/flow_pai-l09-grasp.png" alt="A grasp set holds tool frames in the box frame. Ex 1 puts the box pose into the world, which gives the target in the base frame and its pre-grasp. Ex 2 asks whether the approach gap is small. If not, skip the grasp: no joint vector reaches it. If yes, inverse kinematics solves the grasp and the pre-grasp. When both are reached, Ex 3 closes, lifts and holds; when friction holds, the result is a pick. When one is missed, try the next grasp of the set." width="920">
+</p>
+
+*Read the top row from left to right; the arrows down lead to a skipped grasp and to the next grasp of the set.*
 
 | Term | Meaning in this lesson |
 |---|---|

@@ -36,23 +36,11 @@ Results of Slurm job 26187208 (one node, 128 cores, 42 min 40 s). Each policy fl
 
 ### 1.2 Stage map
 
-```mermaid
-flowchart LR
-  S["scene/course.py<br/>X2 + 3 mocap gates<br/>front and chase cameras"] --> E["x2_gate_env.py<br/>CTBR action, rate loop, mixer<br/>wind, model errors, noise"]
-  E --> PID["pid_baseline.py<br/>cascade PID"]
-  E --> A["PPO stage A<br/>nominal, fixed track"]
-  A --> B["PPO stage B<br/>random tracks and conditions"]
-  E --> SC["PPO from scratch<br/>stage B conditions"]
-  PID --> EV["evaluate.py<br/>heldout_v1, 256 episodes"]
-  A --> EV
-  B --> EV
-  SC --> EV
-  A --> D["dataset.py<br/>1M transitions + h"]
-  PID --> D
-  B --> X["export.py<br/>safetensors, ONNX"]
-  X --> K["kaggle/<br/>CPU notebook"]
-  X --> H["HF staging folder<br/>model card"]
-```
+<p align="center">
+  <img src="assets/flow_int-drone-rl-stages.png" alt="scene/course.py builds the X2 with 3 mocap gates and the front and chase cameras. x2_gate_env.py adds the CTBR action, the rate loop and the mixer, wind, model errors and noise. Three trainings start from the environment: pid_baseline.py (a cascade PID), PPO stage A (nominal model, fixed track) and PPO from scratch in the stage B conditions. PPO stage B continues stage A on random tracks and conditions. evaluate.py tests all four policies on heldout_v1, 256 episodes. dataset.py records 1M transitions with h from stage A and the PID. export.py writes stage B as safetensors and ONNX for the CPU notebook in kaggle/ and for the Hugging Face staging folder with the model card." width="840">
+</p>
+
+*Read from left to right: the environment trains three policies, stage A goes on to stage B. evaluate.py tests all four, dataset.py records stage A and the PID, export.py ships stage B.*
 
 ## 2. Terms
 
@@ -95,21 +83,11 @@ The test `test_observation_frames` checks that the first gate lies ahead (+x_F) 
 
 ### 3.2 Control loop rates
 
-```mermaid
-sequenceDiagram
-  participant P as Policy (50 Hz)
-  participant L as Latency buffer
-  participant R as Rate loop + mixer (250 Hz)
-  participant M as MuJoCo (500 Hz)
-  P->>L: action a_t (CTBR)
-  L->>R: a_(t - latency), latency 0 to 40 ms
-  loop 5 ticks
-    R->>R: tau = J K (omega_des - omega_gyro) + omega x J omega
-    R->>M: 4 rotor thrust commands, desaturated
-    M->>M: 2 physics steps, first-order motor lag
-  end
-  M->>P: observation (noisy)
-```
+<p align="center">
+  <img src="assets/flow_int-drone-rl-rates.png" alt="The policy runs at 50 Hz and sends the action a_t (CTBR) to the latency buffer. The buffer passes a_(t - latency), with a latency of 0 to 40 ms, to the rate loop and mixer at 250 Hz. For 5 ticks, the rate loop computes tau = J K (omega_des - omega_gyro) + omega x J omega and sends 4 desaturated rotor thrust commands to MuJoCo, which runs 2 physics steps at 500 Hz with a first-order motor lag. Then MuJoCo returns a noisy observation to the policy." width="740">
+</p>
+
+*Read from left to right. The inner dashed arrow repeats 5 ticks of 2 physics steps; the outer dashed arrow returns the noisy observation to the policy.*
 
 | Loop | Rate | Why |
 |---|---|---|

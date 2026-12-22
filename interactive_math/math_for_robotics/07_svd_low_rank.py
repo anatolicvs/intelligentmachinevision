@@ -138,6 +138,117 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Every matrix has an SVD",
+         r"Every real matrix is $A = U \Sigma V^\top = \sum_i \sigma_i u_i v_i^\top$ with orthonormal $U$, $V$ and $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$."),
+        ("T2", "Orthogonal maps keep lengths",
+         r"Every orthogonal matrix $V$ keeps lengths: $\lVert V^\top w\rVert = \lVert w\rVert$ for every vector $w$."),
+        ("T3", "Triangle inequality",
+         r"For all vectors $a$ and $b$: $\lVert a + b\rVert \ge \lVert a\rVert - \lVert b\rVert$."),
+        ("T4", "Plane distance is a dot product",
+         r"The distance from a point $x$ to the plane through 0 with unit normal $n$ is $\lvert n^\top x\rvert$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "Squared distances weigh σ² by w²", ["T1", "T2", "T4"]),
+        ("N", "Normal v3 with cost σ3 squared", ["S"]),
+        ("A", "Aimed error σ3 drops the rank", ["T1"]),
+        ("W", "Weyl: smaller errors keep rank", ["T3"]),
+        ("G", "Smallest singular value: fit and margin", ["N", "A", "W"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A maps the unit circle to an ellipse with the half-axes 3 and 0.5. What are the singular values of A?",
+         "3 and 0.5", ["9 and 0.25", "6 and 1"],
+         r"The singular values are the half-axes of the image of the unit circle. "
+         r"The answer 9 and 0.25 gives the eigenvalues of $A^\top A$, the squares. The answer 6 and 1 uses the full axes. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 3."),
+        ("footing", "Ordinary least squares fits y = a x + b. Along which direction does it measure the errors?",
+         "Along y only", ["Along the normal of the line", "Along x only"],
+         "Ordinary least squares compares each reading y with the line at the same x. So its errors are vertical. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        ("footing", "A 3 × 3 matrix has the singular values 2, 1 and 0. What is its rank?",
+         "2", ["3", "1"],
+         "The rank is the number of nonzero singular values. The answer 3 counts the size of the matrix. "
+         "If this was new, read [Rank and null space](../linear_algebra/03_rank_null_space.py), section 1."),
+        (1, "You tilt the patch from a floor to a wall at a fixed noise. What happens to the normal error of the SVD plane?",
+         "It stays the same", ["It grows towards the wall", "It shrinks towards the wall"],
+         r"The SVD has no preferred axis. With the same seeds the error is 0.430° at 0°, 45° and 89.5°. "
+         "The answer 'grows' describes the OLS plane, which reaches 20.8° at 89.5°."),
+        (1, "Which plane has the smaller sum of squared distances to the centered points?",
+         "The SVD plane, at every tilt",
+         ["The OLS plane, at every tilt", "The OLS plane on a floor, the SVD plane on a wall"],
+         r"$\sigma_3^2$ is the minimum of $\lVert Xn\rVert^2$ over all unit normals (first proof). No plane goes below it. "
+         r"On a floor the two planes almost agree: 0.056770 against 0.056770 m², with OLS a hair above."),
+        (2, "σ3(A) = 0.2. What is the smallest model error ‖E‖₂ that can make A + E singular?",
+         "0.2", ["0.04", "0.6", "1"],
+         r"The aimed error $-\sigma_3 u_3 v_3^\top$ has the norm 0.2 and removes one axis. "
+         r"Weyl's bound keeps every smaller error away from singular. The answer 0.04 squares $\sigma_3$."),
+        (2, "σ3 = 0.2 and ‖E‖₂ = 0.15. You try 40 random directions of E. How low does σmin(A + E) get?",
+         "Not below 0.05", ["Down to 0", "Not below 0.2"],
+         r"Weyl: $\sigma_{\min}(A + E) \ge 0.2 - 0.15 = 0.05$. Here the random errors stay at 0.083 or above. "
+         "The answer 'Not below 0.2' assumes that an error cannot lower a singular value at all."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_svd_is_a_sum_of_rank_one_pieces():
     rng = np.random.default_rng(2)
     A = rng.normal(size=(6, 4))
@@ -205,6 +316,47 @@ def test_singular_values_move_at_most_by_the_norm_of_e():
         assert np.all(np.abs(np.linalg.svd(A + 0.25 * E, compute_uv=False) - s) <= 0.25 + 1e-12)
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: half-axes are singular values; OLS minimizes vertical errors; rank = count of nonzero singular values.
+    R = np.array([[math.cos(0.4), -math.sin(0.4)], [math.sin(0.4), math.cos(0.4)]])
+    assert np.allclose(np.linalg.svd(R @ np.diag([3.0, 0.5]) @ R.T, compute_uv=False), [3.0, 0.5], atol=1e-12)
+    P = lidar_patch(45.0, 0.02)
+    c, v3, _ = tls_plane(P)
+    A = np.column_stack([P[:, 0], P[:, 1], np.ones(len(P))])
+    ols_vertical = np.sum((A @ np.linalg.lstsq(A, P[:, 2], rcond=None)[0] - P[:, 2]) ** 2)
+    tls_vertical = np.sum(((P - c) @ v3 / v3[2]) ** 2)               # vertical gaps to the TLS plane
+    assert ols_vertical <= tls_vertical
+    assert np.linalg.matrix_rank(np.diag([2.0, 1.0, 0.0])) == 2
+    # Section 1: the TLS error is 0.430 deg at every tilt; OLS reaches 20.8 deg at 89.5 deg; no plane beats sigma_3^2.
+    err = normal_errors([0.0, 45.0, 89.5], 0.02)
+    assert all(abs(e - 0.430) < 5e-4 for e in err["TLS (SVD)"]) and abs(err["OLS (z on x, y)"][2] - 20.8) < 0.05
+    for tilt in (0.0, 45.0, 89.5):
+        P = lidar_patch(tilt, 0.02)
+        c, v3, _ = tls_plane(P)
+        X = P - c
+        assert np.sum((X @ ols_plane(P)) ** 2) >= np.sum((X @ v3) ** 2)
+    P = lidar_patch(0.0, 0.02)
+    c, v3, _ = tls_plane(P)
+    assert abs(np.sum(((P - c) @ v3) ** 2) - 0.056770) < 1e-6 and abs(np.sum(((P - c) @ ols_plane(P)) ** 2) - 0.056770) < 1e-6
+    # Section 2: the aimed error of norm 0.2 makes A singular; 40 random errors of norm 0.15 keep sigma_min >= 0.083.
+    A = imu_matrix(0.2)
+    assert np.linalg.matrix_rank(A + worst_perturbation(A, 0.2)) == 2
+    low = min(np.linalg.svd(A + 0.15 * E, compute_uv=False)[-1] for E in unit_perturbations(40))
+    assert low >= 0.05 and abs(low - 0.083) < 5e-4
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -247,10 +399,56 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. A plane is the best rank-2 fit of the centered points
 
-    Stack the lidar points, minus their mean, as the rows of $X \in \mathbb{R}^{N \times 3}$. A plane through the mean with unit normal $n$ has the squared distances $\|X n\|^2$.
+    Is this voxel a plane, and what is its normal? We want the plane with the smallest squared distances to the points.
+    Stack the lidar points, minus their mean, as the rows of $X \in \mathbb{R}^{N \times 3}$.
+    A distance to a plane is a dot product with its unit normal $n$ (T4). So the squared distances are $\|X n\|^2$.
+    Write $X = U\Sigma V^\top$ (T1). With the unit vector $w = V^\top n$ (T2), $\|Xn\|^2 = \sum_i \sigma_i^2 w_i^2$.
     The smallest value over all unit $n$ is $\sigma_3^2$, at $n = v_3$, the last right singular vector.
     Projecting the points on that plane gives $X_2 = \sigma_1 u_1 v_1^\top + \sigma_2 u_2 v_2^\top$, the best rank-2 approximation of $X$.
     This is total least squares: it measures errors along the normal. Ordinary least squares $z = ax + by + d$ measures them along $z$ only.
@@ -381,13 +579,27 @@ def _(fit1, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_plane = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_plane])
+    return (check_plane,)
+
+
+@app.cell(hide_code=True)
+def _(check_plane, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_plane.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. $\sigma_{\min}$ is the distance to the nearest singular matrix
 
+    Section 1 read $\sigma_3$ as the thickness of a point cloud. The same number also measures how safe a matrix is.
     A 3-axis IMU maps its raw readings to body axes with a calibration matrix $A$. If $A$ becomes singular, two axes merge and one direction is lost.
     How large must a model error $E$ be to cause this? The answer is $\sigma_3$, in the 2-norm.
-    No perturbation with $\|E\|_2 < \sigma_3$ can do it, because each singular value moves by at most $\|E\|_2$ (Weyl's inequality).
-    The perturbation $E = -\sigma_3 u_3 v_3^\top$ does it with $\|E\|_2 = \sigma_3$ exactly. So $\sigma_3$ is a guaranteed margin.
+    No perturbation with $\|E\|_2 < \sigma_3$ can do it. The triangle inequality (T3) shows why: each singular value moves by at most $\|E\|_2$ (Weyl's inequality).
+    The perturbation $E = -\sigma_3 u_3 v_3^\top$ removes one term of the sum (T1). It does it with $\|E\|_2 = \sigma_3$ exactly. So $\sigma_3$ is a guaranteed margin.
     Below, $A = U \operatorname{diag}(1, 0.6, \sigma_3) V^\top$, and the cloud shows $\sigma_{\min}(A + E)$ for 40 random $E$ of each size.
     """)
     return
@@ -491,19 +703,35 @@ def _(marg2, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_margin = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_margin])
+    return (check_margin,)
+
+
+@app.cell(hide_code=True)
+def _(check_margin, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_margin.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Proof idea: the SVD plane minimizes the squared distances": mo.md(r"""
+            Why rotate by $V$? In the basis of the right singular vectors, $X^\top X$ is diagonal (T1), so the cost becomes a weighted sum.
             For a unit normal $n$, the squared distances are $\|Xn\|^2 = n^\top X^\top X\,n$. Write $X^\top X = V \Sigma^2 V^\top$.
-            With $w = V^\top n$, also a unit vector, $\|Xn\|^2 = \sum_i \sigma_i^2 w_i^2 \ge \sigma_3^2 \sum_i w_i^2 = \sigma_3^2$.
+            With $w = V^\top n$, also a unit vector (T2), $\|Xn\|^2 = \sum_i \sigma_i^2 w_i^2 \ge \sigma_3^2 \sum_i w_i^2 = \sigma_3^2$.
             Equality holds for $w = e_3$, that is $n = v_3$. The best offset is the mean: the derivative of the sum of squared offsets is zero there.
             The projection $X(I - v_3 v_3^\top) = \sigma_1 u_1 v_1^\top + \sigma_2 u_2 v_2^\top$ is the truncated SVD.
             Tests: `test_tls_normal_minimizes_the_squared_distances`, `test_eckart_young_beats_random_low_rank_fits`, `test_ols_fails_for_a_vertical_wall_and_tls_does_not`.
             Source: textbook Remark 4.11 (page 74); Eckart and Young (1936).
             """),
             "Proof idea: sigma_min is the distance to singularity": mo.md(r"""
+            Why aim at $u_r v_r^\top$? Removing one term of the sum (T1) removes one direction of the range.
             The aimed perturbation: $A - \sigma_r u_r v_r^\top = \sum_{i \ne r} \sigma_i u_i v_i^\top$ has one term less, so its rank drops by one.
             Its 2-norm is $\sigma_r$, because $u_r v_r^\top$ has norm 1.
+            Why the triangle inequality? It bounds how far any error can pull $\|Ax\|$ down (T3).
             The lower bound: for any $E$ and unit $x$, $\|(A + E)x\| \ge \|Ax\| - \|E\|_2$. Minimize over $x$: $\sigma_{\min}(A + E) \ge \sigma_{\min}(A) - \|E\|_2$.
             So $\|E\|_2 < \sigma_{\min}(A)$ keeps $A + E$ invertible.
             Tests: `test_the_worst_perturbation_makes_a_singular`, `test_smaller_perturbations_keep_full_rank`, `test_singular_values_move_at_most_by_the_norm_of_e`.

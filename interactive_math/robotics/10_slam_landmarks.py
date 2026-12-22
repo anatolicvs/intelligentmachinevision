@@ -363,6 +363,124 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Independent variances add",
+         "The variance of a sum of two independent random variables is the sum of their variances."),
+        ("T2", "Covariance: linear, zero if independent",
+         "Covariance is linear in each argument, and two independent random variables have covariance zero."),
+        ("T3", "Bayes: multiply the evidence",
+         "Bayes rule: the updated density is the prior density times the likelihood, scaled to area 1."),
+        ("T4", "Chain rule: joint from conditionals",
+         r"For any two random variables $a$ and $b$, the chain rule gives $p(a, b) = p(a)\, p(b \mid a)$."),
+        ("T5", "A reading sees one landmark",
+         "Each reading depends only on the current pose and the one landmark that it sees."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("N", "New landmark copies robot row", ["T1", "T2"]),
+        ("C", "Closure corrects correlated landmarks", ["N", "T3"]),
+        ("F", "Given the path, landmarks independent", ["T4", "T5"]),
+        ("P", "Particle spread carries the correlation", ["C", "F"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "x and w are independent, with variances 0.5 and 0.2. What is Cov(x + w, x)?",
+         "0.5", ["0.7", "0", "0.2"],
+         r"Covariance is linear: $\operatorname{Cov}(x + w, x) = \operatorname{Var}(x) + \operatorname{Cov}(w, x) = 0.5 + 0$. "
+         r"The answer 0.7 is $\operatorname{Var}(x + w)$, the diagonal entry, not the cross entry. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 2."),
+        ("footing", "Two independent estimates of one position have the variances 0.8 and 0.4. "
+                    "What variance does their best blend have?",
+         "0.27", ["0.60", "1.20", "0.40"],
+         r"Information adds: $1/0.8 + 1/0.4 = 3.75$, so the blend has the variance $1/3.75 = 0.27$, below both. "
+         "The answer 0.60 averages the variances. The answer 0.40 keeps only the better estimate. "
+         "If this was new, read [Kalman filter in one dimension](06_kalman_1d.py), section 1."),
+        ("footing", "Four particles have the weights 0.5, 0.5, 0 and 0. What is n_eff = 1 / sum of w^2?",
+         "2", ["4", "1", "0.5"],
+         r"$1/(0.5^2 + 0.5^2) = 2$: two particles carry the weight. "
+         "The answer 4 counts every particle, also the ones with zero weight. "
+         "If this was new, read [Particle filter](08_particle_filter.py), section 2."),
+        (1, "Before the closure, Sigma_51 = 0. Does the closure reading of landmark 1 move landmark 5?",
+         "Yes, through its covariance with the robot",
+         ["No, the reading does not involve it", "Yes, by as much as landmark 1"],
+         r"The gain is $K_5 = (\Sigma_{51} - \Sigma_{5R})/S$. Here $\Sigma_{51} = 0$, but $\Sigma_{5R} = 4q \neq 0$. "
+         "The answer 'no' assumes that an update moves only the entries that the reading names (derivation 2)."),
+        (1, "L = 8, q = 0.1 and r = 0.2. Which landmark has the largest variance after the closure?",
+         "Landmark 7", ["Landmark 8", "Landmark 5", "Landmark 1"],
+         r"The variance after the closure is a parabola in $i - 1$ with its top at $L/2 + r/q = 4 + 2 = 6$: landmark 7. "
+         r"Landmark 5 is the top of the Brownian bridge for $r \to 0$. "
+         "Landmark 8 forgets that the closure ties the end of the loop to its start."),
+        (2, "Inside one FastSLAM particle, how do landmarks 3 and 5 relate?",
+         "They are independent", ["They are correlated as in EKF-SLAM", "They are fully correlated"],
+         "Given the path, each reading touches one landmark (T5), so the posterior splits per landmark (T4). "
+         "A particle holds one path, so its small EKFs have no cross terms. "
+         "The correlation of EKF-SLAM is real, but it lives in the spread between the particles."),
+        (2, "L q stays 0.8, and r falls from 0.2 to 0.01. What happens to the limit of n_eff / N?",
+         "It falls", ["It rises", "It stays the same"],
+         r"The closure weight has the variance $2r$, and the end poses spread with $Lq$. "
+         r"A sharp reading leaves few paths with a real weight: $4r(Lq + r)/(Lq + 2r)^2$ falls from 0.556 to 0.048. "
+         "The answer 'it rises' assumes that a better sensor always helps the particle filter."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_first_sighting_copies_the_robot_row():
     # Monte Carlo of the errors e_m = e_x + v. With 400,000 draws each entry has a standard error near
     # 0.002; the tolerance 0.02 is about 10 standard errors and fails a correct formula with a
@@ -589,6 +707,36 @@ def test_ellipse_points_lie_at_two_sigma():
     assert np.allclose(np.einsum("ni,ij,nj->n", d, np.linalg.inv(cov), d), 4.0)
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Closed forms and seeded particles: deterministic, no false failure.
+    sighting = first_sighting(np.array([[0.5]]), 0.2)  # Cov(x + w, x) and Var(x + w)
+    assert abs(sighting[1, 0] - 0.5) < 1e-12 and abs(sighting[1, 1] - 0.7) < 1e-12
+    blend = robot_variance_after_closure(8, 0.1, 0.2)  # dead reckoning 0.8 and landmark 1 with 2 r = 0.4
+    assert abs(blend - 1.0 / 3.75) < 1e-12 and f"{blend:.2f}" == "0.27"
+    mix = mixture_moments(np.zeros((4, 1)), np.zeros((4, 1)), np.array([0.0, 0.0, -np.inf, -np.inf]))
+    assert abs(mix["n_eff"] - 2.0) < 1e-12
+    cov = loop_covariances(8, 0.1, 0.2)
+    assert cov["before"][5, 1] == 0.0 and abs(cov["before"][5, 0] - 0.4) < 1e-12 and abs(cov["gain"][5]) > 0.1
+    assert int(np.argmax(variance_after_closure(8, 0.1, 0.2))) + 1 == 7
+    assert int(np.argmax(bridge_variance(8, 0.1))) + 1 == 5
+    _, mix = particle_mixture(loop_world(8, 0.1, 0.2), 0.1, 0.2, 500)
+    assert mix["within"][3, 5] == 0.0 and mix["between"][3, 5] > 0.01
+    assert abs(effective_share(8, 0.1, 0.2) - 0.556) < 5e-4 and abs(effective_share(8, 0.1, 0.01) - 0.048) < 5e-4
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -627,16 +775,61 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. One Gaussian for the robot and the map
 
-    EKF-SLAM puts the robot pose $x$ and all landmarks $m_1, \dots, m_L$ into one state with one covariance:
+    A robot needs the map to find itself, and its pose to place each landmark. Can two separate filters do this?
+    The robot sees each landmark from an uncertain pose, so the two errors are linked.
+    EKF-SLAM therefore puts the robot pose $x$ and all landmarks $m_1, \dots, m_L$ into one state with one covariance:
 
     $$\Sigma = \begin{bmatrix} \Sigma_{RR} & \Sigma_{RM} \\ \Sigma_{MR} & \Sigma_{MM} \end{bmatrix}.$$
 
-    The robot sees each new landmark from an uncertain pose, so the landmark inherits the pose error.
+    A new landmark is the pose plus a reading, so it inherits the pose error (T1, T2).
     The block $\Sigma_{RM}$ records this shared error. At a loop closure the robot reads an old landmark again.
-    The update then corrects the robot and, through $\Sigma_{RM}$ and $\Sigma_{MM}$, every landmark on the loop.
+    The Kalman update (T3) then corrects the robot and, through $\Sigma_{RM}$ and $\Sigma_{MM}$, every landmark on the loop.
 
     Our robot only translates, and it reads the offset $z_i = m_i - x_t + v_i$ of a landmark.
     So the EKF is an exact Kalman filter. The x and y axes are independent and have the same covariance.
@@ -845,11 +1038,25 @@ def _(ekf, loop, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_ekf = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_ekf])
+    return (check_ekf,)
+
+
+@app.cell(hide_code=True)
+def _(check_ekf, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_ekf.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Given the path, the landmarks are independent
 
-    Each reading links one pose and one landmark. If you knew the whole path, each landmark would be a separate small problem.
-    The correspondences $c$ say which landmark each reading sees. With known $c$, this gives the Rao-Blackwellized factorization:
+    Section 1 keeps a covariance entry for every pair of landmarks. Can the map split into small pieces instead?
+    Each reading links one pose and one landmark (T5). If you knew the whole path, each landmark would be a separate small problem.
+    The correspondences $c$ say which landmark each reading sees. With known $c$, the chain rule (T4) gives the Rao-Blackwellized factorization:
 
     $$p(x_{1:t}, m \mid z, u, c) = p(x_{1:t} \mid z, u, c) \prod_{i=1}^{L} p(m_i \mid x_{1:t}, z, c).$$
 
@@ -1074,14 +1281,28 @@ def _(ekf, loop, mix, mo, pair, rbpf, world):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_fast = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_fast])
+    return (check_fast,)
+
+
+@app.cell(hide_code=True)
+def _(check_fast, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_fast.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: a first sighting copies the robot row": mo.md(r"""
+            Why a copy? The new landmark is the old pose plus a fresh reading, and covariance is linear (T2).
             The filter places a new landmark at $\hat m = \hat x + z$. Its error is $e_m = e_x + v$, and $v$ is independent of the state:
 
             $$\operatorname{Cov}(e_m, e_s) = \operatorname{Cov}(e_x, e_s), \qquad \operatorname{Var}(e_m) = \operatorname{Var}(e_x) + r.$$
 
-            So the new row of $\Sigma$ copies the robot row, and its diagonal entry adds $r$.
+            So the new row of $\Sigma$ copies the robot row, and its diagonal entry adds $r$ (T1).
             Deck `13-slam` p27 gives the general form for a new landmark $m_{\text{new}} = g(x, z)$.
             The Jacobians are $G_R = \partial g / \partial x$ and $G_z = \partial g / \partial z$. For each old block $s \in \lbrace R, m_1, \dots, m_L \rbrace$:
 
@@ -1091,6 +1312,7 @@ def _(mo):
             The test `test_first_sighting_copies_the_robot_row` checks this with sampled errors.
             """),
             "Derivation: the loop closure reaches every landmark": mo.md(r"""
+            Why can a far landmark move? The gain of each entry is its covariance with the innovation, over $S$ (T3).
             The closure reads $z = m_1 - x + v$, so $H = e_1 - e_R$ and
 
             $$S = \Sigma_{11} + \Sigma_{RR} - 2\,\Sigma_{R1} + r, \qquad K = \Sigma H^\top / S, \qquad K_j = (\Sigma_{j1} - \Sigma_{jR}) / S.$$
@@ -1106,11 +1328,12 @@ def _(mo):
             Row 1 becomes $\Sigma'_{1i} = r\,(i-1)\,q/S > 0$ and $\Sigma'_{1R} = Lqr/S > 0$; before the closure both were zero.
             `test_closure_fills_row_one_and_fades_the_robot_row` checks this, and that the rest of the robot row falls.
 
-            Before the closure the robot has the variance $Lq$. Landmark 1 and the reading give a second estimate with the variance $2r$.
+            Why does the robot end more certain than either estimate? Before the closure the robot has the variance $Lq$. Landmark 1 and the reading give a second estimate with the variance $2r$.
             The two estimates have independent errors, so their information adds, as in the Kalman update of `06_kalman_1d.py`:
             $1/\sigma_R'^2 = 1/(Lq) + 1/(2r)$ (`test_robot_after_closure_combines_two_estimates`).
             Source: Thrun, Burgard and Fox (2005), section 3.2.
 
+            Why let $r$ go to zero? Then the closure reading is exact, and only the motion noise is left.
             For $r \to 0$ the closure fixes the sum $W_L$ of all motion noises. Let $W_k$ be the sum of the first $k$ of them.
             Then $\operatorname{Cov}(W_k, W_L) = kq$ and $\operatorname{Var}(W_L) = Lq$.
             Gaussian conditioning (Bishop, *Pattern Recognition and Machine Learning*, 2006, section 2.3.1) gives
@@ -1121,10 +1344,11 @@ def _(mo):
             The filter also equals the least-squares solution of all readings at once (`test_ekf_slam_equals_batch_least_squares`).
             """),
             "Derivation: why the factorization holds": mo.md(r"""
+            Why split the posterior? One small filter per landmark replaces one large covariance.
             FastSLAM assumes known correspondences $c$: it knows which landmark $c_t$ each reading $z_t$ sees.
-            The chain rule gives $p(x_{1:t}, m \mid z, u, c) = p(x_{1:t} \mid z, u, c)\, p(m \mid x_{1:t}, z, u, c)$, with no assumption.
+            The chain rule (T4) gives $p(x_{1:t}, m \mid z, u, c) = p(x_{1:t} \mid z, u, c)\, p(m \mid x_{1:t}, z, u, c)$, with no assumption.
             Given the path, the controls $u$ tell nothing more about the map, so the second factor drops $u$.
-            A reading $z_t$ depends only on $x_t$ and the landmark $c_t$ that it sees.
+            A reading $z_t$ depends only on $x_t$ and the landmark $c_t$ that it sees (T5).
             Bayes rule with independent landmark priors then gives one factor per landmark:
 
             $$p(m \mid x_{1:t}, z, c) \propto \prod_i \Big[ p(m_i) \prod_{t:\, c_t = i} p(z_t \mid x_t, m_i) \Big].$$
@@ -1135,6 +1359,7 @@ def _(mo):
             `test_particle_maps_are_the_conditionals_of_the_joint_posterior` shows that the small EKFs of one particle give exactly this conditional.
             """),
             "Derivation: the particles carry the correlation": mo.md(r"""
+            Why can independent landmarks show a correlation? Each particle shifts all its landmarks with its own path.
             Write $\operatorname{Cov}(m_a, m_b) = \mathbb{E}[m_a m_b] - \mathbb{E}[m_a]\,\mathbb{E}[m_b]$.
             Insert $\mathbb{E}[m_a m_b \mid x_{1:t}] = \operatorname{Cov}(m_a, m_b \mid x_{1:t}) + \mathbb{E}[m_a \mid x_{1:t}]\,\mathbb{E}[m_b \mid x_{1:t}]$, and average over the path.
             This is the law of total covariance (Brillinger 1969). It splits each entry into a within term and a between term:
@@ -1146,6 +1371,7 @@ def _(mo):
             `test_fastslam_mixture_equals_ekf_slam` compares the whole covariance of many particles with EKF-SLAM.
             """),
             "Derivation: how many particles keep a weight": mo.md(r"""
+            Why count particles? Only particles with a real weight shape the estimate, and $n_{\text{eff}}$ counts them.
             Per axis, the end poses $x_L$ of the paths spread with the variance $A = Lq$.
             So the closure innovation $\nu$ spreads with $A$ around its mean $m$, the innovation of EKF-SLAM.
             The weight of one axis is $w = \mathcal{N}(\nu;\ 0,\ B)$, with $B = \Sigma_1 + r = 2r$.

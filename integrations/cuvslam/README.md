@@ -98,6 +98,20 @@ The error measures come from [`integrations/vipe/drone/gt_metrics.py`](../vipe/d
 | Disk | About 3 GB in `$IMV_DATA/cuvslam` | Wheel 116 MB, CUDA libraries, container 50 MB, renders |
 | MuJoCo renders | The drone lesson environment (`$IMV_DATA/drone_mujoco/venv`), `MUJOCO_GL=egl` | Same MuJoCo (4.1.0) as the ViPE drone videos |
 | ViPE drone videos | `$IMV_DATA/vipe_drone/videos` from [`slurms/vipe_drone.sh`](../../slurms/vipe_drone.sh) | Only for the drone comparison |
+| Rendered sequences on the Hub | [160 drone flights](https://huggingface.co/datasets/anatolicvs/drone-stereo-flights-160/tree/ebcb6ef88a3a93c7f5abba67b1921ab02133639a) (5.0 GB), [120 room loops](https://huggingface.co/datasets/anatolicvs/mujoco-room-stereo-imu-loops-120/tree/7ddc457de8d46b09226467cb35e0aa53235ba935) (21.8 GB) | Skip the render stage |
+
+The rendered sequences are public, one tar file for each sequence (without the cuVSLAM estimates).
+Fetch them instead of rendering, check each file against `backup.json`, then unpack:
+
+```bash
+hf download anatolicvs/drone-stereo-flights-160 --repo-type dataset \
+  --revision ebcb6ef88a3a93c7f5abba67b1921ab02133639a --local-dir drone_tars
+pixi run --frozen -e publish python tools/hf_backup.py verify drone_tars
+mkdir -p $IMV_DATA/cuvslam/drone
+for t in drone_tars/sequences/*.tar; do tar -xf "$t" -C $IMV_DATA/cuvslam/drone; done
+```
+
+The room loops work the same way: repository `anatolicvs/mujoco-room-stereo-imu-loops-120`, commit `7ddc457de8d46b09226467cb35e0aa53235ba935`, folder `$IMV_DATA/cuvslam/room`.
 
 **License.** cuVSLAM is under the NVIDIA Community License (U: `LICENSE`, version of 2026-02-25).
 It allows commercial use and derivative works, but only on NVIDIA platforms (Section 2).

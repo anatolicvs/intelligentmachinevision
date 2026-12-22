@@ -484,6 +484,123 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Chances: nonnegative, sum to one",
+         r"The chances $P(s' \mid s, a)$ of one state and one action are zero or more, and they add up to one."),
+        ("T2", "The max beats each entry",
+         "The maximum of a list is at least as large as each of its entries."),
+        ("T3", "V star is a fixed point",
+         r"The optimal table is a fixed point of one sweep: $V^* = TV^*$."),
+        ("T4", "Argmax sees only the order",
+         "The argmax of a list depends only on the order of its entries, not on their sizes."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("C", "One sweep shrinks gaps by gamma", ["T1", "T2"]),
+        ("E", "Error falls at least geometrically", ["C", "T3"]),
+        ("G", "Greedy is right before values settle", ["E", "T4"]),
+        ("P", "Both methods reach the optimal policy", ["E", "G"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Each step multiplies an error by 0.5 or less. The error starts at 8. How large can it be after 3 steps?",
+         "1", ["4", "6.5"],
+         r"Three halvings: $8 \cdot 0.5^3 = 1$. The answer 6.5 subtracts 0.5 per step instead of multiplying. "
+         "The answer 4 halves only once. "
+         "If this was new, read [Contraction mappings](../math_for_robotics/09_contraction_mapping.py), section 1."),
+        ("footing", "A cell pays -1 now. Its best move lands on a cell worth 10 for sure. With γ = 0.9, what is the cell worth?",
+         "8", ["9", "8.1"],
+         r"The Bellman equation gives $-1 + 0.9 \cdot 10 = 8$. The answer 9 forgets the reward now. "
+         "The answer 8.1 discounts the reward now as well. "
+         "If this was new, read [Markov decision processes](01_mdp_bellman.py), section 1."),
+        ("footing", "Two value tables differ by 3, -5 and 1 in their three states. What is their max-norm distance?",
+         "5", ["3", "9"],
+         "The max norm takes the largest absolute entry: |-5| = 5. The answer 3 forgets the absolute value. "
+         "The answer 9 adds all gaps. "
+         "If this was new, read [Contraction mappings](../math_for_robotics/09_contraction_mapping.py), section 1."),
+        (1, "γ = 0.9, and V_0 starts 10 away from V*. After 10 sweeps, how large can the error still be?",
+         "About 3.5", ["About 9", "About 0"],
+         r"The bound is $\gamma^k e_0 = 0.9^{10} \cdot 10 = 3.49$. The answer 9 shrinks only once. "
+         "The answer 0 subtracts 10 % of the start error per sweep. "
+         "A contraction multiplies, so its bound never reaches 0 after finitely many sweeps."),
+        (1, "Can one sweep raise the error of one single state?",
+         "Yes, while the largest error still falls",
+         ["No, the error of every state falls", "Yes, and the largest error rises too"],
+         r"The contraction (T1, T2) bounds only the largest gap, the max norm. Try $V_0 = (16, 60)$ at $\gamma = 0.9$. "
+         "The error of the high state rises from 0.95 to 7.37. The largest error falls from 44.7 to 39.7. "
+         "The trap reads the bound as a rule for each state."),
+        (2, "V_k still has an error. When is every greedy action optimal for sure?",
+         "Once the error is below Δ/(2γ)", ["Only once the error is exactly 0", "Once the error is below Δ"],
+         r"Each Q-value can move by $\gamma e_k$. A worse action needs $\Delta \le 2\gamma e_k$ to tie with the best one. "
+         "The answer Δ forgets that the best value can move down as well. "
+         r"The greedy rule needs only the order (T4). At slip 0.1 and $\gamma = 0.9$ it settles at sweep 14, "
+         "while the error is still 0.97."),
+        (2, "Slip 0.01 and γ = 0.5. The stop rule fires once no value changes by 0.001. Is the greedy policy optimal there?",
+         "No, some cells still rank a worse action first",
+         ["Yes, a tiny last change means optimal actions", "Yes, the stop rule waits for the exact V*"],
+         "The stop rule fires at sweep 11, and 4 cells are still wrong there. The policy settles only at sweep 14. "
+         r"A small last change bounds the error by $\gamma\theta/(1-\gamma)$. That bound does not see the action gap."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def random_mdp(seed, n_states=4, n_actions=3):
     """A random finite task for the tests: Dirichlet rows for P, normal rewards. Seeded."""
     rng = np.random.default_rng(seed)
@@ -903,6 +1020,42 @@ def test_policy_iteration_improves_every_round():
         assert sup_norm(backup(mdp, v_star, gamma) - v_star) < 1e-9  # V* = T V*
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Footing: three halvings of 8 give 1 (one halving gives 4), the backup
+    # -1 + 0.9 * 10 = 8 on a two-state task, the max norm 5 of the gaps (3, -5, 1).
+    assert sweeps_needed(8.0, 0.5, 1.0) == 3 and sweeps_needed(8.0, 0.5, 4.0) == 1
+    P = np.zeros((2, 1, 2))
+    P[0, 0, 1] = P[1, 0, 1] = 1.0
+    tiny = {"P": P, "R": np.array([[-1.0], [0.0]]), "allowed": np.ones((2, 1), dtype=bool),
+            "terminal": np.zeros(2, dtype=bool)}
+    assert abs(backup(tiny, np.array([0.0, 10.0]), 0.9)[0] - 8.0) < 1e-12
+    assert sup_norm([3.0, -5.0, 1.0]) == 5.0
+    # Section 1: the bound 0.9^10 * 10 = 3.49 drops below 3.5 at sweep 10; from (16, 60) one state's error rises.
+    assert abs(10.0 * 0.9**10 - 3.49) < 5e-3 and sweeps_needed(10.0, 0.9, 3.5) == 10
+    run = contraction_run(0.9, (16, 60), 1, 1e-3)
+    per_state = np.abs(run["tables"] - run["v_star"])
+    assert np.allclose(per_state[:, 0], [0.95, 7.37], atol=5e-3) and np.allclose(run["errors"], [44.7, 39.7], atol=0.05)
+    # Section 2: at slip 0.1 and gamma 0.9 the policy settles at sweep 14 with the error 0.97, before the gap guarantee.
+    run = greedy_run(0.1, 0.9, 80, 1e-3)
+    assert run["settled"] == 14 < run["gap_sweeps"] and abs(run["errors"][14] - 0.97) < 5e-3
+    # Slip 0.01, gamma 0.5: the stop rule fires at sweep 11 with 4 wrong cells; the policy settles at sweep 14.
+    run = greedy_run(0.01, 0.5, 60, 1e-3)
+    assert run["stop"] == 11 and run["stop_wrong"] == 4 and run["settled"] == 14
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -929,7 +1082,7 @@ def _(mo):
 
     | Where this idea lives in the repository | File |
     |---|---|
-    | Exercise 1: `PolicyIteration` and `ValueIteration` with open TODO blocks | [`reinforcement_learning/exercises/ex1_mdp.py`](../../reinforcement_learning/exercises/ex1_mdp.py) |
+    | Exercise 1: `PolicyIteration` and `ValueIteration` with open `TODO` blocks | [`reinforcement_learning/exercises/ex1_mdp.py`](../../reinforcement_learning/exercises/ex1_mdp.py) |
     | Cliff Walking: the model `P[s][a]` with a slip chance | [`reinforcement_learning/envs/grid_world.py`](../../reinforcement_learning/envs/grid_world.py) |
     | The value iteration run: $\gamma = {_c["gamma"]}$, $\theta = {_c["theta"]}$ | [`reinforcement_learning/scripts/run_value_iteration.py`](../../reinforcement_learning/scripts/run_value_iteration.py) |
     | The policy iteration run: the same $\gamma$ and $\theta$ | [`reinforcement_learning/scripts/run_policy_iteration.py`](../../reinforcement_learning/scripts/run_policy_iteration.py) |
@@ -942,17 +1095,63 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _p = robot_parameters()
     mo.md(rf"""
     ## 1. One sweep shrinks the largest gap by $\gamma$ or less
 
-    Value iteration repeats one sweep, the Bellman backup $T$:
+    Value iteration starts from any guess $V_0$ and repeats one sweep, the Bellman backup $T$:
 
     $$(TV)(s) = \max_a \sum_{{s'}} P(s' \mid s,a)\,\big(r(s,a,s') + \gamma\,V(s')\big).$$
 
-    Take any two tables $U$ and $V$. One sweep multiplies their largest gap by $\gamma$ or less:
+    Why should the sweeps settle, and why at the right table? Compare what one sweep does to two tables $U$ and $V$.
+    Each new value is a max over averages. The chances are weights of zero or more that add up to one (T1).
+    So an average never widens a gap, and a max never widens it either (T2).
+    Only the factor $\gamma$ is left. One sweep multiplies the largest gap by $\gamma$ or less:
     $\lVert TU - TV \rVert_\infty \le \gamma\,\lVert U - V \rVert_\infty$.
-    The optimal table does not move, $V^* = TV^*$, so each sweep multiplies the distance to $V^*$ by $\gamma$ or less.
+    The optimal table does not move, $V^* = TV^*$ (T3), so each sweep multiplies the distance to $V^*$ by $\gamma$ or less.
     Write $e_j = \lVert V_j - V^* \rVert_\infty$ for the error after $j$ sweeps. Then $e_k \le \gamma^k e_0$.
     For $\gamma$ near 1, this bound reaches a tolerance $\theta$ after about $\ln(e_0/\theta)/(1-\gamma)$ sweeps, because $-\ln\gamma \approx 1-\gamma$.
     Sources: Sutton and Barto, *Reinforcement Learning: An Introduction*, 2nd ed., section 4.4; Szepesvári, *Algorithms for Reinforcement Learning*, appendix A.
@@ -1129,7 +1328,7 @@ def _(mo, robot_run, shrink):
     From this $V_0$, the bound needs {_n1} sweeps at $\gamma = {_g1:.2f}$ and {_n2} at $\gamma = {_g2:.2f}$: {_n2 / _n1:.1f} times more.
     The ratio $\ln {_g1:.2f} / \ln {_g2:.2f} = {math.log(_g1) / math.log(_g2):.1f}$ is one factor of it.
     The other factor comes from $e_0$, which grows from ${_e1:.2f}$ to ${_e2:.2f}$.
-    `ex1_mdp.py` leaves its convergence check as a TODO. The usual rule stops when no value changes by $\theta$ or more.
+    `ex1_mdp.py` leaves its convergence check as a `TODO`. The usual rule stops when no value changes by $\theta$ or more.
     This stop rule fires at sweep {robot_run["stop"]}.
     There the error is ${tex_num(robot_run["stop_error"])}$, below $\gamma\theta/(1-\gamma) = {tex_num(robot_run["stop_bound"])}$.
     The best action in the low state is {["search", "wait", "recharge"][int(robot_run["policy"][1])]}.
@@ -1139,16 +1338,31 @@ def _(mo, robot_run, shrink):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_contraction = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_contraction])
+    return (check_contraction,)
+
+
+@app.cell(hide_code=True)
+def _(check_contraction, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_contraction.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _c = cliff_settings()
     mo.md(rf"""
     ## 2. Act greedily: $\pi(s) = \arg\max_a Q(s, a)$
 
-    A value table becomes a policy through one rule: score every action, then pick the best.
+    The robot needs a move in every cell, but a value table holds only numbers.
+    One rule turns values into moves: score every action, then pick the best.
 
     $$Q(s,a) = \sum_{{s'}} P(s' \mid s,a)\,\big(r(s,a,s') + \gamma\,V(s')\big), \qquad \pi(s) = \arg\max_a Q(s,a).$$
 
     Value iteration applies the rule once, at the end. Policy iteration applies it in every round, after it evaluates the current policy.
-    The rule needs only the order of the Q-values, not their exact size.
+    Must the values converge before the moves are right? The rule needs only the order of the Q-values, not their exact size (T4).
+    Section 1 bounds how far the values can still move, so it also bounds when the order is safe.
     When several actions share the top value, the first of them wins, in the order up, down, left, right.
     The action gap $\Delta$ is the smallest step, in any cell, from the best $Q^*$-value down to a worse one.
     Sources: Sutton and Barto, sections 4.2 and 4.3 and example 6.6; Singh and Yee (1994) for the loss bound.
@@ -1413,20 +1627,35 @@ def _(act, cliff_run, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_greedy = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_greedy])
+    return (check_greedy,)
+
+
+@app.cell(hide_code=True)
+def _(check_greedy, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_greedy.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _c = cliff_settings()
     mo.accordion(
         {
             "Derivation: the contraction and the stop rule": mo.vstack([mo.md(r"""
             #### One sweep shrinks the largest gap by $\gamma$ or less
 
+            Why look at one state? The max norm takes the worst state, so a bound for each state is enough.
             Fix one state $s$. Let $a_1$ be the best action for $U$. Then
-            $(TU)(s) - (TV)(s) \le Q_U(s,a_1) - Q_V(s,a_1)$, because $(TV)(s) \ge Q_V(s,a_1)$.
+            $(TU)(s) - (TV)(s) \le Q_U(s,a_1) - Q_V(s,a_1)$, because $(TV)(s) \ge Q_V(s,a_1)$ (T2).
             Swap $U$ and $V$ for the other sign. Both action values share the reward, so it cancels:
 
             $$|(TU)(s) - (TV)(s)| \le \max_a \gamma \sum_{s'} P(s' \mid s,a)\,|U(s') - V(s')| \le \gamma\,\lVert U - V \rVert_\infty.$$
 
-            The last step holds because the weights $P(s' \mid s,a)$ are zero or more and add up to one.
+            The last step holds because the weights $P(s' \mid s,a)$ are zero or more and add up to one (T1).
             Take the largest left side over all states: $\lVert TU - TV \rVert_\infty \le \gamma\,\lVert U - V \rVert_\infty$.
+            Why compare with $V^*$? The optimal table does not move under a sweep (T3).
             Now put $U = V_{k-1}$ and $V = V^*$, and use $V^* = TV^*$:
 
             $$\lVert V_k - V^* \rVert_\infty \le \gamma\,\lVert V_{k-1} - V^* \rVert_\infty \le \dots \le \gamma^k\,\lVert V_0 - V^* \rVert_\infty.$$
@@ -1441,7 +1670,8 @@ def _(mo):
             """), mo.md(rf"""
             #### The stop rule: no value changes by $\theta$ or more
 
-            `ex1_mdp.py` leaves its convergence check as a TODO. The usual rule stops when one sweep changes no value by $\theta$ or more.
+            Why a rule on the last change? During a run $V^*$ is unknown, so the error itself cannot be measured.
+            `ex1_mdp.py` leaves its convergence check as a `TODO`. The usual rule stops when one sweep changes no value by $\theta$ or more.
             Use the contraction once, then the triangle inequality:
 
             $$\lVert V_{{k+1}} - V^* \rVert_\infty \le \gamma\,\lVert V_k - V^* \rVert_\infty \le \gamma\,\big(\lVert V_k - V_{{k+1}} \rVert_\infty + \lVert V_{{k+1}} - V^* \rVert_\infty\big).$$
@@ -1455,6 +1685,7 @@ def _(mo):
             "Derivation: greedy policies and policy iteration": mo.vstack([mo.md(r"""
             #### The greedy policy is right before the values are
 
+            Why compare Q-values and not values? The greedy rule reads only the order of the Q-values (T4).
             Write $e_k = \lVert V_k - V^* \rVert_\infty$. The action values $Q_k$ of $V_k$ and $Q^*$ of $V^*$ differ by at most $\gamma e_k$:
 
             $$|Q_k(s,a) - Q^*(s,a)| \le \gamma \sum_{s'} P(s' \mid s,a)\,|V_k(s') - V^*(s')| \le \gamma e_k.$$
@@ -1469,7 +1700,8 @@ def _(mo):
             """), mo.md(r"""
             #### Policy iteration stops at $V^*$
 
-            Let $\pi'$ be greedy for $V^\pi$. The best action is at least as good as the average over $\pi$:
+            Why can a greedy step not hurt? Let $\pi'$ be greedy for $V^\pi$.
+            The best action is at least as good as the average over $\pi$ (T2):
             $Q^\pi(s, \pi'(s)) \ge V^\pi(s)$ in every state.
             Follow $\pi'$ for one step and $\pi$ after that, then repeat the argument one step later.
             This is the policy improvement theorem: $V^{\pi'} \ge V^\pi$ (Sutton and Barto, section 4.2).
@@ -1479,6 +1711,7 @@ def _(mo):
             The tests `test_policy_iteration_improves_every_round` and `test_policy_iteration_matches_brute_force` check this.
             """)]),
             "Derivation: the error rate on Cliff Walking": mo.md(r"""
+            Why look beyond the bound $\gamma^k e_0$? It holds for every task, so it ignores what one task does.
             Once the greedy policy $\pi$ of $V_k$ is optimal, one sweep is $V_{k+1} = r_\pi + \gamma P_\pi V_k$.
             Here $r_\pi$ holds the expected rewards and $P_\pi$ the moves of $\pi$.
             The optimal table obeys the same equation, $V^* = r_\pi + \gamma P_\pi V^*$. Subtract the two lines:
@@ -1539,7 +1772,7 @@ def _(mo):
             ),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread sections 1 and 2 and the derivation on greedy policies.
-            Then read Sutton and Barto, sections 4.3 and 4.4, and fill the TODO blocks of `ex1_mdp.py`.
+            Then read Sutton and Barto, sections 4.3 and 4.4, and fill the `TODO` blocks of `ex1_mdp.py`.
             """),
         ]
     )

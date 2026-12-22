@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 596" width="1130" height="596" role="img" aria-labelledby="pai-l14-gap-title pai-l14-gap-desc">
+<title id="pai-l14-gap-title">Lesson 14: measure, fit and model the actuation gap</title>
+<desc id="pai-l14-gap-desc">50 real motions hold commands and joint angles. The same commands drive the Menagerie SO-101 in MuJoCo, and Ex 1 measures the gap per joint: lag, sag and RMSE. Ex 2 fits the smooth part (time constant, offset) on the motions, Ex 3 models the structure (dead time, play), and the gap ledger scores it on 46 held-out motions.</desc>
+<defs><marker id="pai-l14-gap-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M180.0 146.0 L356.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l14-gap-head)"/><rect x="203.5" y="116.0" width="129.0" height="22" fill="#ffffff"/><text x="268.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">same commands</text>
+<path d="M480.0 146.0 L646.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l14-gap-head)"/>
+<path d="M180.0 146.0 L265.0 146.0 Q275.0 146.0 275.0 156.0 L275.0 426.0 Q275.0 436.0 285.0 436.0 L356.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l14-gap-head)"/>
+<path d="M480.0 436.0 L646.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l14-gap-head)"/>
+<path d="M770.0 436.0 L946.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l14-gap-head)"/>
+<rect x="80.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(96.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><ellipse cx="50" cy="22" rx="30" ry="10"/><path d="M20 22 V76 C20 90 80 90 80 76 V22"/><path d="M20 40 C20 54 80 54 80 40"/><path d="M20 58 C20 72 80 72 80 58"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">50 real motions</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">commands, joint angles</text>
+<rect x="360.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(379.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M44 10 L78 28 L44 46 L10 28 Z"/><path d="M10 28 V66 L44 86 V46"/><path d="M78 28 V44"/><circle cx="72" cy="70" r="20" fill="#f2b200"/><path d="M62 70 L70 78 L83 62" stroke-width="6"/></g></g>
+<text x="420" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">SO-101 in MuJoCo</text>
+<text x="420" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Menagerie model</text>
+<rect x="650.0" y="86.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(669.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="710" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 1: gap</text>
+<text x="710" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">per joint: lag, sag, RMSE</text>
+<rect x="360.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(379.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><text x="50" y="66" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="44" font-style="italic" font-weight="700" fill="#fff" stroke="none" text-anchor="middle">f(x)</text></g></g>
+<text x="420" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 2: fit</text>
+<text x="420" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">time constant, offset</text>
+<rect x="650.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(669.2 395.2) scale(0.8160)"><g stroke="none"><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(0 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(45 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(90 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(135 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(180 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(225 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(270 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="28" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#f2b200"/></g></g>
+<text x="710" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 3: structure</text>
+<text x="710" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">dead time, play</text>
+<rect x="950.0" y="386.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(966.0 402.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="4"/><path d="M8 34 H92 M8 52 H92 M8 70 H92 M38 14 V86 M64 14 V86" stroke-width="3.5"/></g></g>
+<text x="1000" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Gap ledger</text>
+<text x="1000" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">46 held-out motions</text>
+</svg>

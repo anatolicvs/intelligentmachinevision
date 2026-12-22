@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 628" width="1130" height="628" role="img" aria-labelledby="pai-l01-units-title pai-l01-units-desc">
+<title id="pai-l01-units-title">Lesson 01: from bare numbers to a metric size</title>
+<desc id="pai-l01-units-desc">A USD file holds bare numbers. The stage metadata metersPerUnit and upAxis turn them into a metric size in metres (Ex 1). An asset file with its own units and up axis enters through a reference on a prim; the unitsResolve ops of Ex 2 bring it to the same metric size. Ex 3 compares the size with the expected size and names the cause: ok, units, up axis or stage units.</desc>
+<defs><marker id="pai-l01-units-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L356.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l01-units-head)"/>
+<path d="M480.0 146.0 L656.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l01-units-head)"/><rect x="544.0" y="116.0" width="48.0" height="22" fill="#ffffff"/><text x="568.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">Ex 1</text>
+<path d="M760.0 146.0 L936.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l01-units-head)"/><rect x="783.5" y="116.0" width="129.0" height="22" fill="#ffffff"/><text x="848.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">Ex 3: compare</text>
+<path d="M190.0 468.0 L356.0 468.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l01-units-head)"/><rect x="226.5" y="438.0" width="93.0" height="22" fill="#ffffff"/><text x="273.0" y="454.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">reference</text>
+<path d="M420.0 408.0 L420.0 336.0 Q420.0 326.0 430.0 326.0 L700.0 326.0 Q710.0 326.0 710.0 316.0 L710.0 288.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l01-units-head)"/><rect x="460.0" y="317.0" width="210.0" height="22" fill="#ffffff"/><text x="565.0" y="333.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">Ex 2: unitsResolve ops</text>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8 H60 L80 28 V92 H20 Z M60 8 V28 H80"/><path d="M32 44 H68 M32 58 H68 M32 72 H56" stroke-width="4"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">File</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">bare numbers</text>
+<rect x="360.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(379.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="24" r="6" fill="#fff"/><path d="M32 24 H86"/><circle cx="18" cy="50" r="6" fill="#fff"/><path d="M32 50 H72"/><circle cx="18" cy="76" r="6" fill="#fff"/><path d="M32 76 H80"/></g></g>
+<text x="420" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Stage metadata</text>
+<text x="420" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">metersPerUnit, upAxis</text>
+<rect x="660.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(676.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="34" width="88" height="32" rx="4"/><path d="M18 34 V54" stroke-width="3.5"/><path d="M30 34 V48" stroke-width="3.5"/><path d="M42 34 V54" stroke-width="3.5"/><path d="M54 34 V48" stroke-width="3.5"/><path d="M66 34 V54" stroke-width="3.5"/><path d="M78 34 V48" stroke-width="3.5"/></g></g>
+<text x="710" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Metric size</text>
+<text x="710" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">in metres</text>
+<rect x="940.0" y="86.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(959.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="26"/><path d="M62 62 L88 88" stroke-width="9"/></g></g>
+<text x="1000" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Cause or ok</text>
+<text x="1000" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">units, up axis, stage units</text>
+<rect x="70.0" y="408.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 427.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L90 28 V72 L50 92 L10 72 V28 Z M10 28 L50 48 L90 28 M50 48 V92"/><path d="M30 18 L70 38 V54" stroke-width="4"/></g></g>
+<text x="130" y="568.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Asset file</text>
+<text x="130" y="594.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">own units, own up axis</text>
+<rect x="360.0" y="408.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(379.2 427.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 50 L50 70 L92 50"/><path d="M8 70 L50 90 L92 70"/><path d="M50 10 L92 30 L50 50 L8 30 Z" fill="#fff"/></g></g>
+<text x="420" y="568.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Referencing prim</text>
+</svg>

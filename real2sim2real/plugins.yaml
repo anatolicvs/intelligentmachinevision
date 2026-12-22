@@ -1,0 +1,234 @@
+# One entry for each plugin: <stage>.<tool>. Entry functions: run(scene, out, params) -> dict.
+- name: capture.synthetic
+  stage: capture
+  env: core
+  entry: real2sim2real.plugins.capture:synthetic
+  license: Apache-2.0 (own code)
+  description: Synthetic tabletop rendered in MuJoCo, with ARKit-style poses, depth and exact truth.
+  defaults: {n_frames: 48, width: 640, height: 480, yaw_deg: 37.0, depth: true}
+- name: capture.bundle
+  stage: capture
+  env: core
+  entry: real2sim2real.plugins.capture:bundle
+  license: Apache-2.0 (own code)
+  description: Import a capture bundle folder or ZIP (images, per-frame intrinsics, optional ARKit poses, optional depth).
+- name: poses.arkit
+  stage: poses
+  env: core
+  entry: real2sim2real.plugins.poses:arkit
+  license: Apache-2.0 (own code)
+  description: The ARKit trajectory of the capture, metric and gravity-aligned.
+- name: metric.gravity_floor
+  stage: metric
+  env: core
+  entry: real2sim2real.plugins.metric:gravity_floor
+  license: Apache-2.0 (own code)
+  description: Sim(3) into a metric +Z-up world with the floor at z = 0; support planes for curation.
+  defaults: {stride: 4, plane_thresh_m: 0.015, min_plane_share: 0.03, floor_below_camera_m: 0.9}
+- name: assets.truth
+  stage: assets
+  env: core
+  entry: real2sim2real.plugins.oracle:assets_truth
+  license: Apache-2.0 (own code)
+  description: Synthetic scenes only. Exact object meshes and room parts from the truth (upper bound).
+- name: physics.truth
+  stage: physics
+  env: core
+  entry: real2sim2real.plugins.oracle:physics_truth
+  license: Apache-2.0 (own code)
+  description: Synthetic scenes only. Exact masses and friction from the truth (upper bound).
+- name: curate.truth
+  stage: curate
+  env: core
+  entry: real2sim2real.plugins.oracle:curate_truth
+  license: Apache-2.0 (own code)
+  description: Synthetic scenes only. Exact simulation roles and task roles from the truth (upper bound).
+- name: export.mujoco_urdf
+  stage: export
+  env: core
+  entry: real2sim2real.plugins.export:mujoco_urdf
+  license: Apache-2.0 (own code)
+  description: MuJoCo scene.xml, URDF per object with scene_layout.json, 5 s settle report.
+  defaults: {settle_seconds: 5.0}
+- name: capture.polycam
+  stage: capture
+  env: core
+  entry: real2sim2real.plugins.capture:polycam
+  license: Apache-2.0 (own code; format read as in nerfstudio polycam_utils.py, Apache-2.0)
+  description: Import a Polycam raw-data export (iPhone with LiDAR) with its ARKit poses and depth maps.
+  defaults: {corrected: true, min_blur_score: 0.0}
+- name: recon.gsplat
+  stage: recon
+  env: gsplat
+  gpu: true
+  entry: real2sim2real.plugins.recon_gsplat:run
+  license: Apache-2.0 (own code; gsplat 1.5.3 library, Apache-2.0)
+  description: 3D Gaussian splat with fixed metric poses, LiDAR start and dense depth loss; held-out PSNR.
+  defaults: {steps: 7000, max_side: 960, depth_weight: 0.1, init_points: 300000, test_every: 8, sh_degree: 3}
+- name: segment.truth
+  stage: segment
+  env: core
+  entry: real2sim2real.plugins.segment_assets:segment_truth
+  license: Apache-2.0 (own code)
+  description: Synthetic scenes only. The rendered instance masks (upper bound).
+- name: assets.hull
+  stage: assets
+  env: core
+  entry: real2sim2real.plugins.segment_assets:assets_hull
+  license: Apache-2.0 (own code)
+  description: Object points from depth and masks, support-aware bottom fill, convex hull mesh.
+  defaults: {erode_px: 2}
+- name: physics.table
+  stage: physics
+  env: core
+  entry: real2sim2real.plugins.segment_assets:physics_table
+  license: Apache-2.0 (own code)
+  description: Label words to material, density and friction; mass = density x hull volume. No VLM.
+- name: curate.geometric
+  stage: curate
+  env: core
+  entry: real2sim2real.plugins.segment_assets:curate_geometric
+  license: Apache-2.0 (own code)
+  description: Support from planes, Movable for small objects on a support; target by label.
+  defaults: {target: "tea tin", max_movable_m3: 0.05}
+- name: capture.images
+  stage: capture
+  env: core
+  entry: real2sim2real.plugins.capture:images
+  license: Apache-2.0 (own code)
+  description: Import a folder of photos or one video, without poses or depth; intrinsics are a guess.
+  defaults: {max_frames: 300, max_side: 1920, focal_factor: 1.2}
+- name: poses.colmap
+  stage: poses
+  env: gsplat
+  entry: real2sim2real.plugins.poses_colmap:run
+  license: Apache-2.0 (own code; pycolmap BSD-3)
+  description: Structure from motion (SIFT, exhaustive matching, incremental mapping, one PINHOLE camera).
+  defaults: {camera_model: PINHOLE, max_features: 8192}
+- name: poses.colmap_model
+  stage: poses
+  env: gsplat
+  entry: real2sim2real.plugins.poses_colmap_model:run
+  license: Apache-2.0 (own code; pycolmap BSD-3)
+  description: Poses and points of a shipped COLMAP model (for example sparse/0 of Mip-NeRF 360), K scaled to the capture frames.
+  defaults: {max_frames: 300}
+- name: recon.splat_depth
+  stage: recon
+  env: gsplat
+  gpu: true
+  entry: real2sim2real.plugins.splat_depth:run
+  license: Apache-2.0 (own code; gsplat 1.5.3 library, Apache-2.0)
+  description: Expected depth of the recon.gsplat splat in every capture view (one consistent geometry for assets.hull_visible).
+  defaults: {min_alpha: 0.5}
+- name: assets.hull_visible
+  stage: assets
+  env: core
+  entry: real2sim2real.plugins.assets_visible:run
+  license: Apache-2.0 (own code)
+  description: Hulls for cluttered scenes. Occlusion-aware carving on splat depth, support height from its own points.
+  defaults: {depth_from: recon/recon.splat_depth, min_inside: 0.5}
+- name: metric.mono_depth
+  stage: metric
+  env: gsplat
+  gpu: true
+  entry: real2sim2real.plugins.metric_mono:mono_depth
+  license: Apache-2.0 (own code; Depth Anything 3 code and DA3METRIC-LARGE weights Apache-2.0)
+  description: Scale from DA3 metric depth against SfM points, up from the support plane, floor or table-height prior.
+  defaults: {process_res: 504, table_height_m: 0.75, max_point_error_px: 2.0}
+- name: segment.florence_sam2
+  stage: segment
+  env: seg
+  gpu: true
+  entry: real2sim2real.plugins.segment_florence_sam2:run
+  license: Apache-2.0 (own code; Florence-2-large MIT, SAM 2.1 Apache-2.0, transformers Apache-2.0)
+  description: Text labels to boxes (Florence-2 phrase grounding) to masks (SAM 2.1), one instance per label.
+- name: robot.tidybot
+  stage: robot
+  env: core
+  entry: real2sim2real.plugins.robot_tidybot:robot
+  upstream: mujoco_menagerie
+  license: Apache-2.0 (own code; TidyBot model from MuJoCo Menagerie loaded at run time, base MIT, Kinova Gen3 and Robotiq 2F-85 BSD)
+  description: TidyBot beside the support of the target, exterior camera, goal disk, task.json, audit of the composed scene.
+  defaults: {lift_m: 0.12, fovy: 60.0}
+- name: demos.tidybot_expert
+  stage: demos
+  env: core
+  entry: real2sim2real.plugins.robot_tidybot:demos
+  license: Apache-2.0 (own code)
+  description: Scripted pick and place by pad friction under GuardedSim, 10 Hz, exterior and wrist RGB 224, one npz per episode.
+  defaults: {n_episodes: 50, seed: 0, record: true}
+- name: assets.r2s2r
+  stage: assets
+  env: core
+  entry: real2sim2real.plugins.objects_r2s2r:add_distractors
+  license: Apache-2.0 (own code); objects CC BY 4.0 (InSpatio R2S2R), downloaded at run time
+  description: Base assets plus N R2S2R products on the support, no overlap (3 cm), 5 cm from the edge; task_hint distractor.
+  defaults: {base: assets.truth, n: 4, seed: 0, margin_m: 0.03, edge_margin_m: 0.05}
+- name: physics.r2s2r
+  stage: physics
+  env: core
+  entry: real2sim2real.plugins.objects_r2s2r:physics_library
+  license: Apache-2.0 (own code)
+  description: Base physics plugin, then catalog mass and mapped friction for R2S2R objects.
+- name: curate.r2s2r
+  stage: curate
+  env: core
+  entry: real2sim2real.plugins.objects_r2s2r:curate_library
+  license: Apache-2.0 (own code)
+  description: Base curation plugin, then the roles of the task hints in instances.json.
+- name: robot.g1
+  stage: robot
+  env: core
+  entry: real2sim2real.plugins.robot_g1:robot
+  upstream: mujoco_menagerie
+  license: Apache-2.0 (own code; Unitree G1 with Dex3-1 hands from MuJoCo Menagerie, BSD-3-Clause, loaded at run time; walking policy robots/g1_loco)
+  description: G1 with hands and the trained walking policy, hand contacts (friction 1.0, condim 4), exterior and wrist cameras, goal disk on the next table side, task.json, audit.
+  defaults: {lift_m: 0.08, fovy: 70.0}
+- name: demos.g1_expert
+  stage: demos
+  env: core
+  entry: real2sim2real.plugins.robot_g1:demos
+  license: Apache-2.0 (own code)
+  description: Scripted walk, friction grasp, carry around the table corner, place, step back under GuardedSim; 10 Hz, exterior and wrist RGB 224, one npz per episode.
+  defaults: {n_episodes: 50, seed: 0, record: true, robot: robot.g1}
+- name: export.isaac_usd
+  stage: export
+  env: core
+  entry: real2sim2real.plugins.export_isaac:isaac_usd
+  upstream: 3DGRUT-ArtiFixer
+  license: Apache-2.0 (own code; 3DGRUT NuRec exporter functions called from the submodule at run time, Apache-2.0)
+  description: Isaac Sim / Omniverse stage simulation_isaac_usd/ (metres, +Z up) with the splat as ParticleField3DGaussianSplat and as NuRec USDZ, rigid bodies from the curated assets, the held-out recon cameras.
+  defaults: {formats: [particle_field, nurec], default_format: nurec, test_every: 8, objects: true, show_meshes: false, pixel_centre: 0.5}
+- name: recon.3dgrut
+  stage: recon
+  env: artifixer
+  gpu: true
+  entry: real2sim2real.plugins.recon_3dgrut:run
+  upstream: ArtiFixer
+  license: Apache-2.0 (own code; ArtiFixer scene preparation and 3DGRUT-ArtiFixer called in the container, Apache-2.0; captioner Qwen3-VL-4B Apache-2.0)
+  description: 3DGUT splat (unscented transform, MCMC) through the upstream ArtiFixer scene preparation; one shared pinhole camera, renders and opacity of every frame, caption; held-out PSNR, SSIM, LPIPS.
+  defaults: {steps: 10000, max_side: 960, test_every: 8, points_per_view: 4000, seed: 0}
+- name: refine.artifixer
+  stage: refine
+  env: artifixer
+  gpu: true
+  entry: real2sim2real.plugins.refine_artifixer:run
+  upstream: ArtiFixer
+  license: Apache-2.0 (own code; ArtiFixer code Apache-2.0). Weights nvidia/ArtiFixer under the NVIDIA OneWay Noncommercial License (research use only); Wan2.1 base Apache-2.0
+  description: ArtiFixer repairs the held-out renders of recon.3dgrut (4-step causal video diffusion), ArtiFixer3D distills them into a new 3DGUT splat, ArtiFixer3D+ repairs its renders again.
+  defaults: {checkpoint: artifixer-1.3b.pt, model_id: Wan-AI/Wan2.1-T2V-1.3B-Diffusers, num_inference_steps: 4, seed: 42, render_trajectory: all_frames, distill_steps: 30000, plus: true}
+- name: robot.openarm
+  stage: robot
+  env: core
+  entry: real2sim2real.plugins.robot_openarm:robot
+  upstream: openarm_mujoco
+  license: Apache-2.0 (own code; OpenArm 2.0 pedestal model of enactic/openarm_mujoco, Apache-2.0, loaded at run time)
+  description: OpenArm 2.0 bimanual pedestal on a riser at the table, target in front of one shoulder, audit, reach map, 2 s settle, camera views, task.json.
+  defaults: {shoulder_above_m: 0.25, back_m: 0.16, reach_step_m: 0.05, settle_s: 2.0, fovy: 60.0}
+- name: demos.openarm_pick
+  stage: demos
+  env: core
+  entry: real2sim2real.plugins.robot_openarm:demos
+  license: Apache-2.0 (own code)
+  description: Scripted pick of the target with one OpenArm arm under GuardedSim (open, approach, descend, close, lift, hold); seed 0 at the scanned layout, then the target moved by up to jitter_m.
+  defaults: {n_episodes: 10, jitter_m: 0.03}

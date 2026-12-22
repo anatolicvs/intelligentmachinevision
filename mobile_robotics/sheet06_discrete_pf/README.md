@@ -19,15 +19,11 @@ Then the filter runs on the course landmark data, and on simulated data in the s
 | Time | About 3 hours |
 | After this sheet | You can run a discrete Bayes filter with walls. You can write a particle filter and judge it without ground truth. |
 
-```mermaid
-flowchart LR
-    S["particles<br/>(global start)"] --> A["Ex 2a: move<br/>odometry + noise"]
-    A --> B["Ex 2b: weight<br/>range-only p(z given x)"]
-    B --> C["Ex 2c: resample<br/>stochastic universal sampling"]
-    C -->|next step| A
-    C --> E["mean pose"]
-    E --> R["course data: residuals<br/>simulated data: error to the truth"]
-```
+<p align="center">
+  <img src="assets/flow_mr-s06-particle-filter.png" alt="The particles start global. Ex 2a moves them with the odometry and noise, Ex 2b weights them with the range-only p(z given x), and Ex 2c resamples them with stochastic universal sampling; then the next step moves them again. The mean pose is judged with residuals on the course data and with the error to the truth on simulated data." width="920">
+</p>
+
+*Read from left to right; the arrow under the row is the next step of the filter.*
 
 ## Prerequisites
 

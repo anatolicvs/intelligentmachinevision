@@ -39,18 +39,11 @@ It combines action chunking, best-of-N selection and symmetric offline-online ba
 
 ## Core Architecture
 
-```mermaid
-flowchart LR
-    D["OGBench dataset<br/>1M transitions"] --> OFF["Offline phase<br/>500k updates"]
-    OFF --> CKPT["agent_offline.pt"]
-    CKPT --> W2["Wave 2 variants<br/>retain K / WSRL W"]
-    CKPT --> ON["Online phase<br/>100k env steps"]
-    W2 --> ON
-    ON --> OUT["eval.csv + agent.pt<br/>+ done.json"]
-    OUT --> W3["Wave 3 fresh seeds<br/>8 seeds + ablation"]
-    W3 --> REP["report.py<br/>results/ tables + plots"]
-    W3 --> DEP["deploy.py<br/>unseen seeds + latency + GIFs"]
-```
+<p align="center">
+  <img src="assets/flow_rl-offline-to-online-waves.png" alt="The OGBench dataset has 1M transitions. The offline phase runs 500k updates and writes agent_offline.pt. The online phase runs 100k env steps from it, directly or through the wave 2 variants (retain K, WSRL W). It writes eval.csv, agent.pt and done.json. Wave 3 runs 8 fresh seeds and an ablation; report.py makes the tables and plots in results/, deploy.py tests unseen seeds, the latency and makes GIFs." width="770">
+</p>
+
+*Read the top row from left to right, then the lower rows from right to left. The arrow over wave 2 is the direct way to the online phase.*
 
 ### Algorithms
 

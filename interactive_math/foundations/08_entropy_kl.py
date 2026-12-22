@@ -256,6 +256,129 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Logarithm turns products into sums",
+         r"For all positive $a$ and $b$, $\log(a b) = \log a + \log b$."),
+        ("T2", "Expectation: probability-weighted average",
+         r"The expected value of $f$ under $p$ is $E_p[f] = \sum_i p_i\, f(x_i)$, the sum over all outcomes $i$."),
+        ("T3", "Logarithm is concave",
+         "The natural logarithm is concave: its graph never rises above any of its tangent lines."),
+        ("T4", "Probabilities add up to 1",
+         "Every probability distribution gives each outcome a probability of at least 0, and these add up to 1."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "Surprise: minus log probability", ["T1"]),
+        ("H", "Entropy: the average surprise", ["S", "T2"]),
+        ("K", "KL: extra surprise, never negative", ["H", "T3", "T4"]),
+        ("M", "Max likelihood equals min cross-entropy", ["K", "T1"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "What is log2(4 · 8)?",
+         "5", ["6", "12"],
+         r"$\log_2(4 \cdot 8) = \log_2 4 + \log_2 8 = 2 + 3 = 5$ (T1). The answer 6 multiplies the two logs. "
+         "If this was new, read the section 'Inverse Functions and Logarithms' "
+         "of Stewart, *Calculus: Early Transcendentals*."),
+        ("footing", "An action pays 2, 4 or 8, with the probabilities 0.5, 0.25 and 0.25. What is the expected payoff?",
+         "4", ["4.67", "8", "2"],
+         r"The expected value weights each payoff by its probability (T2): $0.5 \cdot 2 + 0.25 \cdot 4 + 0.25 \cdot 8 = 4$. "
+         "The answer 4.67 is the plain mean: it treats the three payoffs as equally likely. "
+         "If this was new, read Bishop, *Pattern Recognition and Machine Learning*, section 1.2.2."),
+        ("footing", "A policy is N(1, 0.4^2). What is its variance?",
+         "0.16", ["0.40", "0.80", "1.00"],
+         r"The second number of $\mathcal{N}(\mu, \sigma^2)$ is the variance: $0.4^2 = 0.16$. "
+         r"The answer 0.40 is the standard deviation $\sigma$. "
+         "If this was new, read [Gaussians](05_gaussians.py), section 1."),
+        (1, "Four actions are equally likely. What is the entropy H?",
+         "2 bits", ["4 bits", "1 bit", "0.25 bits"],
+         r"$H = -4 \cdot 0.25 \log_2 0.25 = 2$ bits $= \log_2 4$, the maximum for four outcomes. "
+         "The answer 4 bits counts the outcomes. Two yes/no questions find one of four."),
+        (1, "Weights 6, 3, 2 and 0. The push weight goes from 0 to 0.01, and its bar grows tall. How much does H grow?",
+         "By about 0.01 bits", ["By about 10 bits", "By about 2 bits"],
+         r"The new bar is about 10 bits tall, but only 0.0009 wide. Its area adds almost nothing. "
+         r"$H$ grows from 1.435 to 1.445 bits. The answer 10 bits reads the bar height, not its area."),
+        (2, "Both spreads are 0.5. How far can μ2 move from μ1 before the KL passes the PPO brake of 0.02 nats?",
+         "0.10", ["0.14", "0.07", "0.02"],
+         r"With equal spreads the KL keeps only $(\mu_1 - \mu_2)^2 / (2\sigma^2)$. "
+         r"$(\mu_1 - \mu_2)^2 / 0.5 = 0.02$ gives $|\mu_1 - \mu_2| = 0.1$. "
+         r"The answer 0.14 drops the $2\sigma^2$. The answer 0.07 drops only the 2."),
+        (2, "Old policy N1: σ1 = 3. New policy N2: σ2 = 0.1. The means are 0 and 0.5. Which KL is larger?",
+         "D_KL(N1 || N2)", ["D_KL(N2 || N1)", "Both are equal"],
+         r"$D_{KL}(\mathcal{N}_1 \Vert \mathcal{N}_2)$ averages over the wide $\mathcal{N}_1$. "
+         r"There the narrow $\mathcal{N}_2$ has almost no mass, so $\ln(p/q)$ is huge. "
+         "Here it is 459 nats against 2.9 nats. The two orders agree only for equal spreads."),
+        (3, "You fit q = N(μ, σ^2) to the 20 expert actions by the lowest NLL. Where does μ land?",
+         "At 1.10, the sample mean", ["At 1.00, the expert mean", "At 1.12, the sample median"],
+         r"The NLL sees only the data, so its minimum is the sample mean $\hat\mu$ (last derivation). "
+         "The expert mean 1.00 is the limit for endless data, not the best fit to 20 actions."),
+        (3, "On its 20 training actions, the fit has an NLL below the expert's h(p). What does that mean?",
+         "It describes the samples, not the expert",
+         ["It describes the expert better than p does", "Its KL to the expert is negative"],
+         r"On endless data $H(p, q) = h(p) + D_{KL}(p \Vert q) \ge h(p)$, and the KL is never negative. "
+         r"These 20 actions lie closer together than the expert's: $\hat\sigma = 0.30 < 0.4$. "
+         "The fit describes them, not the expert."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_entropy_textbook_values():
     # Cover and Thomas, example 2.1.1: a fair coin has 1 bit, and a sure outcome has 0 bits.
     # Theorem 2.6.4: m equal outcomes give the maximum, log2 m bits.
@@ -515,6 +638,47 @@ def test_nll_approaches_the_cross_entropy():
         assert abs(average_nll(x, mu, sigma) - cross_entropy_gauss(mu_star, sigma_star, mu, sigma)) < 5.0 * se
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). All deterministic (expert_actions is seeded).
+    # Footing: log2(4 * 8) = 5, not 2 * 3; the expected payoff 4, not the plain mean 4.67; the variance 0.4^2.
+    assert abs(math.log2(4.0 * 8.0) - 5.0) < 1e-12 and math.log2(4.0) * math.log2(8.0) == 6.0
+    payoff, probs = np.array([2.0, 4.0, 8.0]), np.array([0.5, 0.25, 0.25])
+    assert abs(payoff @ probs - 4.0) < 1e-12 and f"{payoff.mean():.2f}" == "4.67"
+    assert abs(0.4 ** 2 - 0.16) < 1e-12
+    # Section 1: four equal actions give 2 bits; a push weight of 0.01 adds a 10-bit bar of width 0.0009.
+    assert abs(entropy(np.full(4, 0.25)) - 2.0) < 1e-12
+    h0, h1 = entropy(normalize([6.0, 3.0, 2.0, 0.0])), entropy(normalize([6.0, 3.0, 2.0, 0.01]))
+    assert (f"{h0:.3f}", f"{h1:.3f}", f"{h1 - h0:.2f}") == ("1.435", "1.445", "0.01")
+    push = surprise_bars(normalize([6.0, 3.0, 2.0, 0.01]), ["top", "side", "pinch", "push"])[-1]
+    assert round(push["s"]) == 10 and f"{push['x2'] - push['x1']:.4f}" == "0.0009"
+    # Section 2: equal spreads 0.5 and a mean gap of 0.1 reach the brake 0.02; the wrong gaps miss it.
+    brake = ppo_course_kl_brake()
+    assert abs(kl_gauss(0.0, 0.5, 0.1, 0.5) - brake) < 1e-12 and abs(brake - 0.02) < 1e-12
+    assert abs(math.sqrt(brake) - 0.14) < 0.005 and abs(0.5 * math.sqrt(brake) - 0.07) < 0.005
+    assert kl_gauss(0.0, 0.5, 0.14, 0.5) > brake > kl_gauss(0.0, 0.5, 0.07, 0.5)
+    # sigma1 = 3, sigma2 = 0.1, means 0 and 0.5: 459 nats against 2.9 nats.
+    assert f"{kl_gauss(0.0, 3.0, 0.5, 0.1):.0f}" == "459" and f"{kl_gauss(0.5, 0.1, 0.0, 3.0):.1f}" == "2.9"
+    # Section 3: the fit to 20 actions has mean 1.10 (median 1.12) and spread 0.30; its NLL lies below h(p).
+    x = expert_actions(20)
+    mu_hat, sigma_hat = gaussian_ml_fit(x)
+    assert (f"{mu_hat:.2f}", f"{float(np.median(x)):.2f}", f"{sigma_hat:.2f}") == ("1.10", "1.12", "0.30")
+    assert expert_params() == (1.0, 0.4)
+    assert average_nll(x, mu_hat, sigma_hat) < entropy_gauss(expert_params()[1])
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -555,15 +719,62 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _dyadic = [0.5, 0.25, 0.125, 0.125]
     _p_text = ", ".join(f"{_v:g}" for _v in _dyadic)
     _questions = int(huffman_lengths(_dyadic)[-1])
     mo.md(rf"""
     ## 1. Entropy: the average surprise
 
-    An outcome with probability $p$ surprises you by $-\log_2 p$ bits. A sure outcome gives 0 bits, a fair coin 1 bit.
-    The logarithm makes surprises add: two independent outcomes give $-\log_2(p_a p_b) = -\log_2 p_a - \log_2 p_b$.
-    Entropy is the average surprise over all outcomes: $H(p) = -\sum_i p_i \log_2 p_i$, with $0 \cdot \log 0 = 0$.
+    A grasp policy can be sure of its action, or torn between several. How can one number measure that doubt?
+    Start with the surprise of one outcome. A rare outcome should surprise you more than a common one.
+    Two independent outcomes should add their surprises, but their probabilities multiply.
+    The logarithm turns products into sums (T1). So an outcome with probability $p$ surprises you by $-\log_2 p$ bits.
+    A sure outcome gives 0 bits, a fair coin 1 bit.
+    Two independent outcomes give $-\log_2(p_a p_b) = -\log_2 p_a - \log_2 p_b$.
+    Entropy is the average surprise over all outcomes (T2): $H(p) = -\sum_i p_i \log_2 p_i$, with $0 \cdot \log 0 = 0$.
     In bits it is a floor: no strategy of yes/no questions finds the outcome with fewer questions on average.
     For $p = ({_p_text})$ the best strategy finds an action with $p = {_dyadic[-1]:g}$ in {_questions} questions.
     Its surprise is $-\log_2 {_dyadic[-1]:g} = {-math.log2(_dyadic[-1]):g}$ bits, the same number.
@@ -685,11 +896,27 @@ def _(h_bits, mo, p_now):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_entropy = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_entropy])
+    return (check_entropy,)
+
+
+@app.cell(hide_code=True)
+def _(check_entropy, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_entropy.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. KL divergence: the cost of the wrong distribution
 
-    You expect $q$, but the world follows $p$. Your average surprise is the cross-entropy $H(p, q) = -\sum_i p_i \log q_i$.
-    Gibbs' inequality says $H(p, q) \ge H(p)$. The extra surprise is the Kullback-Leibler divergence:
+    You expect $q$, but the world follows $p$. What does the wrong model cost you?
+    Your average surprise is now the cross-entropy $H(p, q) = -\sum_i p_i \log q_i$: the surprise of $q$, averaged over $p$ (T2).
+    Can a wrong model surprise you less on average than the true one? No.
+    Gibbs' inequality says $H(p, q) \ge H(p)$. It rests on a concave logarithm (T3) and on probabilities that add up to 1 (T4).
+    The extra surprise is the Kullback-Leibler divergence:
 
     $$D_{KL}(p \Vert q) = \sum_i p_i \log \frac{p_i}{q_i} = H(p, q) - H(p) \ \ge\ 0.$$
 
@@ -853,15 +1080,30 @@ def _(kl_12, mo, policies):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_kl = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_kl])
+    return (check_kl,)
+
+
+@app.cell(hide_code=True)
+def _(check_kl, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_kl.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(rf"""
     ## 3. Maximum likelihood is minimum cross-entropy
 
     Behavior cloning fits a Gaussian policy $q = \mathcal{{N}}(\mu, \sigma^2)$ to $n$ expert actions $x_1, \dots, x_n$.
+    It never sees the expert's distribution $p$, only these samples. Which $q$ should it pick?
     Maximum likelihood picks the $q$ with the largest product $\prod_i q(x_i)$.
-    Take the logarithm of that product and divide it by $-n$. You get the average surprise of the data under $q$.
+    A product of many small numbers is hard to handle, but its logarithm is a sum (T1).
+    Take the logarithm of that product and divide it by $-n$. You get the average surprise of the data under $q$ (T2).
     This negative log-likelihood (NLL) equals the cross-entropy $H(\hat p, q)$. Here $\hat p$ puts mass $1/n$ on each action.
     So maximum likelihood is minimum cross-entropy: $\arg\max_q \prod_i q(x_i) = \arg\min_q H(\hat p, q)$.
-    For large $n$, $H(\hat p, q)$ approaches $h(p) + D_{{KL}}(p \Vert q)$, and only the KL depends on $q$.
+    For large $n$, $H(\hat p, q)$ approaches $h(p) + D_{{KL}}(p \Vert q)$, and only the KL of section 2 depends on $q$.
 
     For a density, $h(p) = -\int p \ln p \, dx$ is the differential entropy, in nats.
     It counts no yes/no questions, because an exact real number needs endless questions.
@@ -1018,9 +1260,23 @@ def _(h_expert, mo, model, mu_star, n_now, sigma_star):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_likelihood = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_likelihood])
+    return (check_likelihood,)
+
+
+@app.cell(hide_code=True)
+def _(check_likelihood, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_likelihood.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: entropy is largest for equal probabilities": mo.md(r"""
+            Why compare with equal probabilities? They look like the most doubt, and the KL measures the gap to them.
             Compare $p$ with the uniform distribution $u_i = 1/m$ on $m$ outcomes:
 
             $$D_{KL}(p \Vert u) = \sum_i p_i \log_2 (m\, p_i) = \log_2 m - H(p) \ \ge\ 0.$$
@@ -1029,36 +1285,43 @@ def _(mo):
             The tests `test_entropy_textbook_values` and `test_entropy_is_at_most_log_m` check this.
             """),
             "Derivation: the KL divergence is never negative": mo.md(r"""
-            The logarithm is concave, so Jensen's inequality moves it outside the average:
+            Why can no model beat the truth? The average of a concave function never exceeds the function of the average.
+            The logarithm is concave (T3), so Jensen's inequality moves it outside the average:
 
             $$-D_{KL}(p \Vert q) = \sum_i p_i \log \frac{q_i}{p_i} \le \log \sum_i p_i \frac{q_i}{p_i} = \log \sum_{i:\,p_i>0} q_i \le \log 1 = 0.$$
 
-            Equality needs $q_i / p_i = c$ for all $i$ with $p_i > 0$, and $\sum_{i:\,p_i>0} q_i = 1$. Then $c = 1$, so $q = p$.
+            The last step holds because the $q_i$ with $p_i > 0$ add up to at most 1 (T4).
+            When is the bound reached? Equality needs $q_i / p_i = c$ for all $i$ with $p_i > 0$, and $\sum_{i:\,p_i>0} q_i = 1$. Then $c = 1$, so $q = p$.
             This is theorem 2.6.3 of Cover and Thomas.
             The test `test_cross_entropy_is_smallest_at_q_equal_p` searches a fine grid of $q$ and finds the minimum at $q = p$.
             """),
             "Derivation: the KL divergence of two Gaussians": mo.md(r"""
+            Why subtract? The KL averages $\ln(p/q)$, and the log of a ratio is a difference of logs (T1).
             Subtract the two log-densities:
 
             $$\ln \frac{\mathcal{N}_1(x)}{\mathcal{N}_2(x)} = \ln\frac{\sigma_2}{\sigma_1} - \frac{(x-\mu_1)^2}{2\sigma_1^2} + \frac{(x-\mu_2)^2}{2\sigma_2^2}.$$
 
+            Why average over $\mathcal{N}_1$? The KL is an expected value under $p = \mathcal{N}_1$ (T2).
             Average over $x \sim \mathcal{N}_1$. There $E[(x-\mu_1)^2] = \sigma_1^2$ and $E[(x-\mu_2)^2] = \sigma_1^2 + (\mu_1-\mu_2)^2$.
             The middle term becomes $-\tfrac12$, and the formula of section 2 follows.
             With $\sigma_1 = \sigma_2 = \sigma$ only $(\mu_1 - \mu_2)^2 / (2\sigma^2)$ is left, so both orders agree.
             The tests `test_gaussian_kl_matches_the_grid_integral` and `test_gaussian_kl_matches_monte_carlo` check the formula.
             The test `test_kl_orders_agree_only_for_equal_spreads` checks that the orders differ for $\sigma_1 \neq \sigma_2$.
 
+            Why estimate at all? Of the old policy, SB3 keeps only the sampled actions and their log-probabilities.
             Stable-Baselines3 estimates the same KL from samples with $(r - 1) - \ln r$, where $r = q(x)/p(x)$.
             The estimator comes from J. Schulman, "Approximating KL Divergence" (2020).
             Each term is at least 0, and $E_p[r] = 1$, so the mean is again the KL.
             The test `test_sb3_estimate_has_the_same_mean` checks this for a small policy change.
             """),
             "Derivation: maximum likelihood is minimum cross-entropy": mo.md(r"""
+            Why take the log? It turns the product into a sum (T1), and a sum divided by $n$ is an average (T2).
             Write the log-likelihood as an average over the empirical distribution $\hat p$:
 
             $$\frac{1}{n} \ln \prod_{i=1}^{n} q(x_i) = \frac{1}{n}\sum_{i=1}^{n} \ln q(x_i) = -H(\hat p, q).$$
 
             The largest likelihood is therefore the smallest cross-entropy.
+            Where is the smallest NLL? At the bottom every slope is zero.
             For a Gaussian $q$, set both derivatives of the NLL to 0:
 
             $$\hat\mu = \frac{1}{n}\sum_i x_i, \qquad \hat\sigma^2 = \frac{1}{n}\sum_i (x_i - \hat\mu)^2, \qquad \text{NLL} = \tfrac12 \ln(2\pi e\, \hat\sigma^2).$$
@@ -1069,6 +1332,7 @@ def _(mo):
             The test `test_slider_minimum_is_the_fit_not_the_expert` checks that the sliders of section 3 show the fit.
             """),
             "Derivation: the entropy of a density": mo.md(r"""
+            Why does a density need care? A density value is no probability. So turn the density into probabilities first.
             Cut the line into bins of width $d$. Bin $k$ has the probability $p_k \approx p(x_k)\, d$.
             The discrete entropy of the bins is
 

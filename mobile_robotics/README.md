@@ -9,16 +9,11 @@ Our reference solution and measured figures sit next to the scaffold.
 The course slides, sheets, official solutions and frameworks have no license, so the repository does not include them.
 The lessons cite them by file and page. The code reads the course data files from there at run time.
 
-```mermaid
-flowchart LR
-    S[Slides: lecture deck] --> L[Lesson README: idea, analogy]
-    L --> E[exercise.py: you fill in]
-    E --> C[check.py run]
-    C -->|OPEN or FAIL| E
-    C -->|DONE| R[run.py: figures, numbers]
-    R --> T[Teach back, gap check]
-    T --> N[Next sheet]
-```
+<p align="center">
+  <img src="assets/flow_mr-course-loop.png" alt="Read the lecture deck, then the lesson README with the idea and an analogy. Fill in exercise.py and run check.py. OPEN or FAIL sends you back to exercise.py; DONE lets you run run.py for the figures and numbers. Then teach back and do the gap check, and go on to the next sheet." width="920">
+</p>
+
+*Read from left to right; the arrow under the row sends an OPEN or FAIL result back to exercise.py.*
 
 ### Course map
 

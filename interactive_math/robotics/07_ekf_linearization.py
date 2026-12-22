@@ -341,6 +341,132 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "A line keeps a Gaussian",
+         r"Every linear map $x \mapsto Ax + c$ sends $\mathcal{N}(\mu, \Sigma)$ to the Gaussian $\mathcal{N}(A\mu + c, A\Sigma A^\top)$."),
+        ("T2", "Tangent: first two Taylor terms",
+         r"The tangent of $f$ at $\mu$ is $f(\mu) + f'(\mu)(x - \mu)$: the first two terms of the Taylor series."),
+        ("T3", "Means are linear",
+         r"The mean of a weighted sum is the weighted sum of the means: $\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]$."),
+        ("T4", "Gaussian moments: σ² and 3σ⁴",
+         r"For $x \sim \mathcal{N}(\mu, \sigma^2)$: $\mathbb{E}[x - \mu] = 0$, $\mathbb{E}[(x - \mu)^2] = \sigma^2$ "
+         r"and $\mathbb{E}[(x - \mu)^4] = 3\sigma^4$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("E", "EKF: push the tangent through", ["T1", "T2"]),
+        ("B", "EKF mean misses the bend", ["E", "T3", "T4"]),
+        ("S", "Sigma points keep mean and covariance", ["T3"]),
+        ("R", "Rule: n + lambda = 3", ["S", "T4"]),
+        ("G", "Sigma points beat the tangent", ["B", "R"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "x ~ N(0, 1) goes through the line y = 2x + 1. What is the variance of y?",
+         "4", ["2", "5", "1"],
+         r"$\operatorname{Var}[ax + c] = a^2 \operatorname{Var}[x] = 4$. The offset $c$ moves only the mean. "
+         "The answer 2 scales the variance by a instead of by its square. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        ("footing", "f(x) = x². What does the tangent at x = 1 predict for f(1.2)?",
+         "1.4", ["1.44", "1.2", "2.4"],
+         r"The tangent is $f(1) + f'(1)(x - 1) = 1 + 2 \cdot 0.2 = 1.4$. "
+         "The true value 1.44 holds the curvature term that the tangent drops. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
+        ("footing", "You average 100 times more random samples. What happens to the typical error of the mean?",
+         "It falls to a tenth", ["It falls to a hundredth", "It stays the same"],
+         r"The typical error shrinks like $1/\sqrt{N}$, and $\sqrt{100} = 10$. "
+         "The answer 'a hundredth' takes the error to shrink like 1/N. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        (1, "mu = 0.7 m and b = 1 m. You halve sigma from 0.2 to 0.1 m. What happens to the gap of the EKF mean?",
+         "It falls to about a quarter", ["It falls to about half", "It stays the same"],
+         r"The gap is about $\tfrac12 f''(\mu)\,\sigma^2$ (first derivation), so it scales with $\sigma^2$. "
+         r"Half of $\sigma$ leaves a quarter. The answer 'half' takes the gap to grow like $\sigma$."),
+        (1, "Compare the EKF range f(mu) with the true mean range. Which one is larger?",
+         "The true mean, for every belief", ["The EKF range, for every belief", "It depends on the side of the beacon"],
+         r"The range bends up on both sides of every tangent: $f'' > 0$. "
+         r"Jensen's inequality then gives $\mathbb{E}[f(x)] > f(\mu)$. "
+         "The answer 'it depends on the side' mixes up the slope, which changes sign, with the curvature, which never does."),
+        (2, "The heading spread is large. Where is the true mean of the moved position?",
+         "Inside the bend, behind the EKF mean", ["On the circle, at the EKF mean",
+                                                  "Outside the circle, ahead of the EKF mean"],
+         r"From a sure start, every end point lies on the circle of radius $d$. So their mean lies inside it: "
+         r"$d\,e^{-\sigma_\theta^2/2} < d$. The EKF keeps its mean at $g(\mu)$ on the circle. "
+         "The answer 'at the EKF mean' trusts the tangent."),
+        (2, "The mean heading is 0. In which direction does the EKF move a heading error?",
+         "Only sideways, along y'", ["Only along the drive, along x'", "Along both x' and y'"],
+         r"At $\mu_\theta = 0$ the heading column of $G$ is $(0, d, 1)$. "
+         r"So $G\Sigma G^\top$ adds $d^2\sigma_\theta^2$ to the variance of $y'$ only. "
+         "The answer 'along both' describes the true banana, not the EKF."),
+        (3, "n + lambda = 3. You halve a small heading spread. What happens to the gap of the UT mean?",
+         "It falls to about 1/64", ["It falls to about 1/16", "It falls to about 1/4"],
+         r"With $n + \lambda = 3$ the gap starts at $d\,\sigma_\theta^6/120$ (fourth derivation), and $2^6 = 64$. "
+         r"The answer 1/16 holds for any other $\lambda$, where the gap starts at $\sigma_\theta^4$. "
+         "The answer 1/4 is the EKF."),
+        (3, "n = 3 and lambda = 0. What weight does the center sigma point get?",
+         "0", ["1/7", "1/6", "1/3"],
+         r"$w_0 = \lambda/(n + \lambda) = 0/3 = 0$. The six other points get $1/(2 \cdot 3) = 1/6$ each. "
+         "The answer 1/7 gives all seven points the same weight."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_range_slope_and_curvature_match_finite_differences():
     # Central differences: errors of about h^2 times a higher derivative plus round-off; the tolerances are wide.
     h = 1e-4
@@ -694,6 +820,40 @@ def test_monte_carlo_mean_error_is_the_standard_error():
         assert mc_mean_error(exact_cov[:2, :2], k) <= error < mc_mean_error(exact_cov[:2, :2], k - 1)
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Grid integrals and closed forms only: no random numbers, no false failure.
+    mean, cov, *_ = unscented_transform(lambda p: 2.0 * p + 1.0, np.zeros(1), np.eye(1), 2.0)
+    assert abs(float(mean[0]) - 1.0) < 1e-12 and abs(float(cov[0, 0]) - 4.0) < 1e-12  # exact for a line (T1)
+    assert abs((1.0 + 2.0 * 0.2) - 1.4) < 1e-12 and abs(1.2 ** 2 - 1.44) < 1e-12        # tangent of x^2 at 1
+    assert abs(mc_mean_error(np.eye(2), 50) / mc_mean_error(np.eye(2), 5000) - 10.0) < 1e-12
+    gaps = [range_moments(0.7, s, 1.0)[0] - ekf_range(0.7, s, 1.0)[0] for s in (0.2, 0.1)]
+    assert 3.8 < gaps[0] / gaps[1] < 4.2
+    for mu, sigma, b in [(-1.0, 0.5, 0.3), (0.0, 0.2, 1.0), (2.0, 1.0, 0.5)]:
+        assert range_moments(mu, sigma, b)[0] > ekf_range(mu, sigma, b)[0]
+    big = np.diag([0.05 ** 2, 0.05 ** 2, 1.0])
+    assert drive_moments(np.zeros(3), big, 1.0)[0][0] < ekf_drive(np.zeros(3), big, 1.0)[0][0] < 1.0 + 1e-12
+    _, ekf_cov = ekf_drive(np.zeros(3), big, 1.0)
+    assert abs(ekf_cov[0, 0] - 0.05 ** 2) < 1e-15 and abs(ekf_cov[1, 1] - (0.05 ** 2 + 1.0)) < 1e-12
+    small = [unscented_drive(np.zeros(3), np.diag([0.01, 0.01, s * s]), 1.0, 0.0)[0][:2]
+             - drive_moments(np.zeros(3), np.diag([0.01, 0.01, s * s]), 1.0)[0][:2] for s in (0.2, 0.1)]
+    assert 55.0 < np.linalg.norm(small[0]) / np.linalg.norm(small[1]) < 70.0
+    _, weights = sigma_points(np.zeros(3), np.eye(3), 0.0)
+    assert weights[0] == 0.0 and np.allclose(weights[1:], 1.0 / 6.0)
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -734,13 +894,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. One reading: the tangent at the mean
 
+    The filter keeps one Gaussian, but the range sensor is not linear. Which Gaussian should the reading get?
     A robot drives along a corridor. A beacon stands $b$ meters beside the corridor, at $x = 0$.
     The robot believes its position is $x \sim \mathcal{N}(\mu, \sigma^2)$. Its sensor reads the range $z = f(x) = \sqrt{x^2 + b^2}$.
-    The EKF replaces $f$ by its tangent at $\mu$: $f(x) \approx f(\mu) + f'(\mu)\,(x - \mu)$.
-    A line maps a Gaussian to a Gaussian.
+    The EKF replaces $f$ by its tangent at $\mu$ (T2): $f(x) \approx f(\mu) + f'(\mu)\,(x - \mu)$.
+    A line maps a Gaussian to a Gaussian (T1).
     So the mean of $z$ is $\mu_z \approx f(\mu)$, and its variance is $\sigma_z^2 \approx f'(\mu)^2\,\sigma^2$.
     Sheet 07 writes these as $\hat z = h(\bar\mu)$ and $H\bar\Sigma H^\top$ (deck `11-ekf` p9 and p18).
 
@@ -935,9 +1139,23 @@ def _(curvature_term_1, ekf_mean_1, ekf_std_1, mo, spread_to_range_1, true_mean_
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_reading = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_reading])
+    return (check_reading,)
+
+
+@app.cell(hide_code=True)
+def _(check_reading, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_reading.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. One move: the banana and $G\Sigma G^\top$
 
+    A move is nonlinear too: an unsure heading bends the drive into an arc. Does the tangent of section 1 still serve?
     Now the robot starts at the origin and faces along $x$. Its pose $(x, y, \theta)$ has the covariance
     $\Sigma = \operatorname{diag}(\sigma_p^2, \sigma_p^2, \sigma_\theta^2)$, with the position spread $\sigma_p$.
     It drives $d$ meters: $g(x, y, \theta) = (x + d\cos\theta,\ y + d\sin\theta,\ \theta)$.
@@ -946,7 +1164,8 @@ def _(mo):
     $$G = \begin{pmatrix} 1 & 0 & -d\sin\mu_\theta \\ 0 & 1 & d\cos\mu_\theta \\ 0 & 0 & 1 \end{pmatrix}.$$
 
     The moved pose $(x', y', \theta')$ has the true mean $\mu'$ and the true covariance $\Sigma'$.
-    The EKF predicts $\mu' \approx g(\mu)$ and $\Sigma' \approx G\Sigma G^\top$ (deck `11-ekf` p18, sheet 07 Ex 2).
+    The EKF uses the tangent (T2) and the linear rule (T1): $\mu' \approx g(\mu)$ and $\Sigma' \approx G\Sigma G^\top$.
+    Sources: deck `11-ekf` p18, sheet 07 Ex 2.
     Both sources also add the motion noise $Q_t$. This notebook sets $Q_t = 0$ to show the linearization alone.
     At $\mu_\theta = 0$ the heading column of $G$ is $(0, d, 1)$. So the EKF moves a heading error only sideways, along $y'$.
     The formula shows $\operatorname{Cov}[p']$, the block of $\Sigma'$ for the position $p' = (x', y')$.
@@ -1094,14 +1313,28 @@ def _(consistent_2, ekf_cov_2, ekf_mean_2, mo, nees_ekf_2, true_cov_2, true_mean
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_drive = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_drive])
+    return (check_drive,)
+
+
+@app.cell(hide_code=True)
+def _(check_drive, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_drive.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Sigma points: the unscented transform
 
+    The tangent misses the bend in sections 1 and 2. Can a few well-chosen points do better than one tangent?
     The unscented transform does not linearize. It picks $2n + 1$ sigma points:
     the mean $\mu$, and $\mu \pm$ each column of $\sqrt{(n + \lambda)\Sigma}$.
     Each point goes through the true $g$. The weighted mean and covariance of the images give the new Gaussian.
     Here $n = 3$: the pose $(x, y, \theta)$ (Thrun, Burgard and Fox, Probabilistic Robotics, section 3.4).
-    Julier and Uhlmann (1997) choose $n + \lambda = 3$: then the points match the fourth moment of a Gaussian.
+    Julier and Uhlmann (1997) choose $n + \lambda = 3$: then the points match the fourth moment of a Gaussian (T4).
     Monte Carlo does the same with $N$ random samples and equal weights.
     Its typical error shrinks like $1/\sqrt{N}$ (Owen 2013, *Monte Carlo theory, methods and examples*, chapter 2).
     This section reuses the drive and the spreads of section 2. Press Reset under the section 2 formula to start from its defaults.
@@ -1343,6 +1576,19 @@ def _(best_lam_3, gaps_3, lam_3, mo, n_match_3, n_mc_3, nees_3, spreads_3, ut_we
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_sigma = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_sigma])
+    return (check_sigma,)
+
+
+@app.cell(hide_code=True)
+def _(check_sigma, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_sigma.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _cam = splat_setup()
     _size, _depth, _width, _wide = _cam["size"], _cam["depth"], _cam["width"], max(_cam["lenses"])
     _splat_rows = []
@@ -1359,11 +1605,12 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: the EKF mean misses half the curvature times the variance": mo.md(r"""
+            Why go to second order? The tangent keeps the first order only (T2). The next term shows what it drops.
             Expand $f$ to second order around $\mu$:
 
             $$f(x) \approx f(\mu) + f'(\mu)(x - \mu) + \tfrac12 f''(\mu)(x - \mu)^2.$$
 
-            Take the mean. $\mathbb{E}[x - \mu] = 0$ and $\mathbb{E}[(x - \mu)^2] = \sigma^2$, so
+            Take the mean term by term (T3). $\mathbb{E}[x - \mu] = 0$ and $\mathbb{E}[(x - \mu)^2] = \sigma^2$ (T4), so
 
             $$\mathbb{E}[f(x)] \approx f(\mu) + \tfrac12 f''(\mu)\,\sigma^2.$$
 
@@ -1388,6 +1635,7 @@ def _(mo):
             `test_the_ekf_range_is_always_too_short` checks Jensen's inequality.
             """),
             "Derivation: the true moments of the drive": mo.md(r"""
+            Why the characteristic function? It gives the means of $\cos\theta$ and $\sin\theta$ in one step.
             For $\theta \sim \mathcal{N}(m, \sigma_\theta^2)$ the characteristic function gives $\mathbb{E}[e^{i\theta}] = e^{im - \sigma_\theta^2/2}$.
             Its real and imaginary parts give
 
@@ -1406,6 +1654,7 @@ def _(mo):
             The tests `test_drive_moments_match_a_grid_integral` and `test_drive_moments_match_monte_carlo` check the closed form.
             """),
             "Derivation: a camera draws a 3D Gaussian with the same tangent": mo.md(rf"""
+            Why a camera? Its projection is nonlinear too, and Gaussian splatting uses the EKF tangent for it.
             Gaussian splatting stores a scene as 3D Gaussians. It draws each one on the image as a 2D Gaussian:
 
             $$\Sigma_{{2D}} = J\,W\,\Sigma\,W^\top J^\top, \qquad J = \Big(\frac{{f}}{{z}},\ -\frac{{f\,x}}{{z^2}}\Big).$$
@@ -1445,6 +1694,7 @@ def _(mo):
             `test_splat_series_matches_the_quadrature` and `test_splat_error_grows_off_axis_and_with_the_field_of_view`.
             """),
             "Derivation: sigma points keep the mean and the covariance": mo.md(r"""
+            Why these points? Their weighted mean and covariance must return $\mu$ and $\Sigma$ exactly (T3).
             Let $L$ satisfy $LL^\top = (n + \lambda)\Sigma$, with column $L_i$. The pairs $\mu \pm L_i$ cancel around $\mu$.
             So the weighted mean is $\mu$, and the weighted covariance is
 
@@ -1470,6 +1720,7 @@ def _(mo):
             `test_unscented_mean_error_is_fourth_order_unless_n_plus_lambda_is_3`, `test_best_lambda_moves_below_0_for_a_large_heading_spread`.
             """),
             "Derivation: the mean NEES": mo.md(r"""
+            Why one score? A filter needs one number that says whether its claimed covariance fits its errors.
             Take any random vector $p'$ and an estimate $\mathcal{N}(m, P)$ of it. Then
 
             $$\mathbb{E}\big[(p' - m)^\top P^{-1}(p' - m)\big] = \operatorname{tr}\big(P^{-1}\operatorname{Cov}[p']\big) +

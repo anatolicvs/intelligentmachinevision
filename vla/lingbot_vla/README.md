@@ -27,21 +27,11 @@ The small model runs live in a notebook.
 
 The path of one call, with the measured numbers of job 26173682:
 
-```mermaid
-flowchart TD
-  IMG["3 camera images, 480 x 640<br/>squashed to 224 x 224"] --> VIT["Qwen2.5-VL vision tower<br/>256 patches -> 64 tokens per image"]
-  TXT["'&lt;bos&gt;' + task + newline<br/>16 real tokens in 72 slots"] --> PRE
-  VIT --> PRE["prefix: 264 tokens, 208 real<br/>width 2048"]
-  PRE --> VLM["VLM expert, 36 layers<br/>one pass: 0.059 s"]
-  VLM --> KV["cache: keys and values<br/>of the prefix"]
-  STA["state: 14 joints in 75 slots"] --> SUF["suffix: 1 state token + 50 action tokens<br/>width 768"]
-  NOI["noise: 50 x 75"] --> SUF
-  SUF --> ACT["action expert, 36 layers, AdaRMSNorm<br/>one step: 0.036 s"]
-  KV --> ACT
-  ACT --> EUL["x = x + dt v, dt = -0.1"]
-  EUL -->|"10 steps"| SUF
-  EUL --> OUT["chunk 50 x 75 -> 14 real joints<br/>back to robot units"]
-```
+<p align="center">
+  <img src="assets/flow_vla-lingbot-vla-call.png" alt="3 camera images of 480 x 640, squashed to 224 x 224, go through the Qwen2.5-VL vision tower: 256 patches become 64 tokens per image. With the text '&lt;bos&gt;' + task + newline (16 real tokens in 72 slots) they form the prefix: 264 tokens, 208 real, width 2048. The VLM expert (36 layers) runs one pass in 0.059 s and keeps the keys and values of the prefix in a cache. The state (14 joints in 75 slots) and the noise (50 x 75) form the suffix: 1 state token and 50 action tokens, width 768. The action expert (36 layers, AdaRMSNorm) reads the suffix and the cache in 0.036 s per step. An Euler step x = x + dt v with dt = -0.1 updates the chunk; after 10 steps the chunk of 50 x 75 gives 14 real joints, back in robot units." width="920">
+</p>
+
+*Read the top row (prefix) and the lower row (suffix) from left to right. The cache feeds the action expert; the dashed arrow repeats the Euler step 10 times.*
 
 ### 1.2 Where LingBot-VLA sits next to pi0, pi0.5 and openpi
 
@@ -121,20 +111,11 @@ Numbers of the paper carry their table or section. Numbers of a config carry the
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart LR
-  MECH["mechanisms.py<br/>NumPy: masks, time, flow, norms, data"] --> TINY["tiny_lingbot.py<br/>PyTorch model"]
-  TOY["toy_task.py<br/>3 cameras, 2 arms, 2 bells"] --> TRAIN["train.py<br/>7 variants"]
-  TINY --> TRAIN
-  TRAIN --> RES["results/*.json<br/>tiny_lingbot_base.npz"]
-  RES --> NP["tiny_numpy.py<br/>NumPy mirror"]
-  NP --> NB["explore.py<br/>marimo notebook"]
-  UP["third_party/lingbot-vla"] --> REAL["real_model.py<br/>the released model, opened"]
-  REAL --> RES
-  RES --> FIG["figures.py -> figures/"]
-  MECH --> TEST["tests/<br/>against upstream functions"]
-  UP --> TEST
-```
+<p align="center">
+  <img src="assets/flow_vla-lingbot-vla-files.png" alt="mechanisms.py holds the NumPy formulas: masks, time, flow, norms, data. tiny_lingbot.py builds the PyTorch model on them. toy_task.py gives the toy task: 3 cameras, 2 arms, 2 bells. train.py trains 7 variants and writes results/*.json and tiny_lingbot_base.npz. tiny_numpy.py mirrors the model in NumPy for the marimo notebook explore.py. real_model.py opens the released model of third_party/lingbot-vla and writes results too. figures.py draws figures/ from the results. tests/ check mechanisms.py against the upstream functions." width="920">
+</p>
+
+*Read the top row from left to right. The upstream code feeds the real model and, with the mechanisms, the tests in the left column.*
 
 | File | Role |
 |---|---|

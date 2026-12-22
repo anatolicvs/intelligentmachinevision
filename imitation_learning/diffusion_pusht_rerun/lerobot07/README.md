@@ -23,14 +23,11 @@ The fork run reached 33.8 % with one seed, so the LeRobot 0.7 port repeats the f
 | Result | 26 seeds: 33.1 % [31.6, 34.5] success. Published policy in the same evaluation: 63.6 % [59.3, 67.7]. Source: [`results/summary.json`](results/summary.json). |
 | Tests | [`tests/test_lerobot07.py`](tests/test_lerobot07.py): 87 CPU tests pass in the lesson environment. |
 
-```mermaid
-flowchart LR
-    I["install_env.sh<br/>uv sync --frozen<br/>ENV_MANIFEST.json"] --> F["fetch07.py<br/>dataset v3.0 and published main<br/>SHA-256 checks, FETCH_MANIFEST.json"]
-    F --> C["check<br/>manifests, dataset hashes,<br/>87 pytest checks"]
-    C --> T["train (pool07.py -> run07.py)<br/>NSEEDS runs across all GPUs<br/>one AV1 thread, no optimizer save"]
-    T --> E["eval (eval07.py)<br/>lerobot-eval shards across GPUs<br/>seeds 100000 to 100499, merge"]
-    E --> P["report (report07.py)<br/>summary.json, 3 figures, 1 video"]
-```
+<p align="center">
+  <img src="assets/flow_il-lerobot07-pipeline.png" alt="install_env.sh runs uv sync --frozen and writes ENV_MANIFEST.json. fetch07.py gets the dataset v3.0 and the published main policy, checks SHA-256 and writes FETCH_MANIFEST.json. The check stage tests the manifests and the dataset hashes and runs 87 pytest checks. The train stage (pool07.py calls run07.py) puts NSEEDS runs across all GPUs, with one AV1 thread and no optimizer save. The eval stage (eval07.py) runs lerobot-eval shards across the GPUs over seeds 100000 to 100499 and merges them. report07.py writes summary.json, 3 figures and 1 video." width="920">
+</p>
+
+*Read from left to right: each tile is one stage of the job, from the locked environment to the report.*
 
 ### Differences from the fork run
 
@@ -170,6 +167,14 @@ The pipeline isolates all writes:
 | Internet | Needed only for `install_env.sh` and `fetch07.py`. The Slurm job runs offline (`HF_HUB_OFFLINE=1`). |
 | Tools | `pixi` (runs `uv` via `pixi exec`), `git`, and submodule `third_party/lerobot-rerun-train-viz` for recipe comparison tests. |
 | Data folder | `$IMV_DATA/diffusion_pusht_rerun/lerobot07` (set by `tools/env.sh`, override `LEROBOT07_ROOT`). |
+| Trained weights | The kept checkpoint (seed 100000, step 20,000) is public: [`anatolicvs/diffusion-pusht-lerobot07-20k`](https://huggingface.co/anatolicvs/diffusion-pusht-lerobot07-20k/tree/1d7730b98646041c72952f843eee13dd125bc63c), commit `1d7730b`. The other 25 seeds kept only their evaluations. |
+
+Fetch the checkpoint, then check each file against `backup.json`:
+
+```bash
+hf download anatolicvs/diffusion-pusht-lerobot07-20k --revision 1d7730b98646041c72952f843eee13dd125bc63c --local-dir pusht_lerobot07
+pixi run --frozen -e publish python tools/hf_backup.py verify pusht_lerobot07
+```
 
 ## Quickstart
 

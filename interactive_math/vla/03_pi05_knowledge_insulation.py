@@ -212,6 +212,127 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Chain rule multiplies derivatives",
+         "The derivative of a function of a function is the product of the two derivatives."),
+        ("T2", "A stop: same value, zero derivative",
+         "A gradient stop passes its input forward unchanged and passes the derivative 0 back."),
+        ("T3", "Gaussian conditioning is linear",
+         r"For jointly Gaussian $a$ and $x$, the mean $\mathbb{E}[a \mid x]$ is a linear function of $x$."),
+        ("T4", "Descent steps against the gradient",
+         "A gradient descent step moves each weight by minus the step size times the derivative of the loss in that weight."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("V", "Best velocity: gain and offset", ["T3"]),
+        ("N", "Norm layers take the time", ["V"]),
+        ("H", "Flow gradient moves the VLM", ["T1", "T4"]),
+        ("S", "The stop protects the feature", ["T2", "H"]),
+        ("A", "Without stop, alpha trades tasks", ["H"]),
+        ("G", "Insulate the VLM, teach with tokens", ["N", "S", "A"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Many training pairs fit one noisy point x_t. Which answer does a squared error reward there?",
+         "The mean of their targets", ["The target of the likeliest pair", "The target of the nearest pair"],
+         r"A squared error is smallest at the mean of the targets, so $v^* = \mathbb{E}[\varepsilon - a \mid x_t]$. "
+         "'The likeliest pair' would need a loss that rewards the mode. "
+         "If this was new, read [pi0 flow policy](01_pi0_flow_policy.py), section 1."),
+        ("footing", "h = w x and v = a h. What is the derivative of v with respect to w?",
+         "a x", ["a", "x", "w x"],
+         r"The chain rule multiplies $\partial v/\partial h = a$ and $\partial h/\partial w = x$ (T1). "
+         "The answer a stops after the first factor. "
+         "If this was new, read the last derivation of [Attention](../learning/05_attention.py), section 2."),
+        ("footing", "An action token reads prefix tokens through attention. Which parts of a prefix token does it use?",
+         "Its key and its value", ["Its value and its query", "Its key and its query", "Its value alone"],
+         "The query of the action token meets the keys of the prefix, and the weights mix their values. "
+         "'Its value alone' forgets that the key sets the weights. The query belongs to the reader. "
+         "If this was new, read [Attention](../learning/05_attention.py), section 1."),
+        (1, "Actions come from N(m, s^2). Which gain and offset does the best velocity have at t = 1?",
+         "Gain 1 and offset -m", ["Gain -1 and offset 0", "Gain 0 and offset m", "Gain 1 and offset 0"],
+         r"At $t = 1$, $c^2 = 1$, so the gain is $1$ and the offset is $-m$: $v^* = x - m$. "
+         "'Gain -1 and offset 0' is the value at t = 0, the other end of the way."),
+        (1, "A state number q = 0.25 goes into the prompt of pi0.5. Which bin number does the VLM read?",
+         "160", ["32", "64", "159"],
+         r"$\lfloor 128 \cdot (0.25 + 1) \rfloor = 160$. 32 forgets the shift by 1, so it measures from 0, not from -1. "
+         "64 uses 256 bins on the range 0 to 1."),
+        (2, "a0 = -1.5, u = 1 and w = 1. What is the first flow gradient in w?",
+         "3.75", ["0", "-2.5"],
+         r"$a_0\,(a_0 w - u) = -1.5 \cdot (-2.5) = 3.75$ (T1). "
+         "0 assumes that a correct pretrained feature gets no gradient. -2.5 is the error alone, without the factor a."),
+        (2, "Knowledge insulation is on. From which loss does the VLM weight w learn?",
+         "The token loss only", ["The flow loss only", "Both losses, weighted by α"],
+         "The stop sets the flow gradient into the VLM to 0 (T2), so only the token loss moves w. "
+         "'Both losses' describes the training without the stop."),
+        (3, "α = 1 and θ = 50 degrees, without the stop. At which angle φ does the feature end?",
+         "25 degrees", ["0 degrees", "50 degrees", "45 degrees"],
+         r"For $\alpha = 1$ the formula gives $\varphi = \theta/2 = 25$ degrees: both needs pull equally. "
+         "0 degrees is the end with the stop. 50 degrees lets the actions win alone."),
+        (3, "The stop is on. You raise α from 1 to 10. What happens to the update of the VLM?",
+         "It stays the same", ["It grows ten times", "It shrinks ten times"],
+         r"With the stop the VLM follows the token loss alone (T2), and $\alpha$ does not appear in it. "
+         "'Ten times larger' holds without the stop."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def numeric_gradient(f, x, h=1e-6):
     """Central differences of f at the point x, one entry at a time."""
     x = np.asarray(x, dtype=float)
@@ -357,6 +478,49 @@ def test_attention_has_two_ways_back():
         assert np.allclose(numeric_gradient(lambda z: attention_read(z, h, q, k, v), h), by_key, atol=1e-7)
 
 
+@app.function
+def test_quiz_answers():
+    # Footing 1: at one x, the mean target (x - a) / t over a grid posterior is the best velocity (gain x + offset).
+    a = np.linspace(-6.0, 6.0, 120_001)
+    log_weight = -0.5 * ((a - 1.0) / 0.3) ** 2 - 0.5 * ((0.4 - 0.5 * a) / 0.5) ** 2
+    p = np.exp(log_weight - log_weight.max())
+    gain, offset = gain_and_offset(0.5, 1.0, 0.3)
+    assert abs(np.sum(p / p.sum() * (0.4 - a) / 0.5) - (gain * 0.4 + offset)) < 1e-6
+    # Footing 2: d(a w x)/dw = a x, by central differences.
+    a0, x0 = 1.7, -0.6
+    assert abs(numeric_gradient(lambda w: a0 * w[0] * x0, [0.3])[0] - a0 * x0) < 1e-6
+    # Footing 3: the output moves with both the key path and the value path.
+    by_value, by_key = attention_gradient(np.array([0.5, -1.0, 1.5]), 1.0, 1.0, 1.0)
+    assert np.any(np.abs(by_value) > 0.0) and np.any(np.abs(by_key) > 0.0)
+    # Section 1: at t = 1 the gain is 1 and the offset is -m; at t = 0 the gain is -1 and the offset 0.
+    assert np.allclose(gain_and_offset(1.0, 0.7, 0.3), (1.0, -0.7), atol=1e-12)
+    assert np.allclose(gain_and_offset(0.0, 0.7, 0.3), (-1.0, 0.0), atol=1e-12)
+    # Section 1: q = 0.25 gives bin 160; 128 q = 32; 256 q = 64.
+    assert int(state_bins(0.25)) == 160 and 128 * 0.25 == 32.0 and 256 * 0.25 == 64.0
+    # Section 2: the first flow gradient in w is 3.75 at a0 = -1.5, u = 1, w = 1; the error alone is -2.5.
+    by_token, by_flow, by_expert = gradients(pretrained(), -1.5, np.array([1.0, 0.0]))
+    assert abs(by_flow[0] - 3.75) < 1e-12 and abs(-1.5 * 1.0 - 1.0 + 2.5) < 1e-12
+    # Section 2: with the stop, w follows the token loss alone: the same path as a training without any flow loss.
+    u = action_need(50.0)
+    assert np.array_equal(train(-1.5, u, token=True, stop=True)[:, :2], train(-1.5, u, token=True, stop=True, alpha=0.0)[:, :2])
+    # Section 3: alpha = 1 and theta = 50 give phi = 25 degrees; with the stop the VLM path does not depend on alpha.
+    assert abs(best_angle(1.0, 50.0) - 25.0) < 1e-9
+    assert np.array_equal(train(-1.5, u, token=True, stop=True, alpha=1.0)[:, :2],
+                          train(-1.5, u, token=True, stop=True, alpha=10.0)[:, :2])
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -404,9 +568,53 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The time and the state take new ways
 
+    The action expert must answer differently at each time $t$. Where should the time enter the network?
     openpi builds $\pi_0$ and $\pi_{0.5}$ with one class. A comment in
     [`pi0_config.py`, lines 28 to 30](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/models/pi0_config.py#L28-L30),
     names two differences.
@@ -421,8 +629,8 @@ def _(mo):
     A small linear layer makes $\gamma$, $\beta$ and a gate $g$ from the time feature. The layer output counts with the weight $g$: $z + g\, f(y)$.
     These linear layers start at 0. So at first each norm is a plain norm, and each gate is closed.
 
-    A gain and an offset are a natural form for a flow policy. Let the right action come from one Gaussian $\mathcal{N}(m, s^2)$.
-    Then the best velocity is exactly a gain times $x$ plus an offset. For given $m$ and $s$, only the time sets the two numbers:
+    Why a gain and an offset? Let the right action come from one Gaussian $\mathcal{N}(m, s^2)$.
+    Gaussian conditioning is linear (T3), so the best velocity is exactly a gain times $x$ plus an offset. For given $m$ and $s$, only the time sets the two numbers:
 
     $$v^*(x, t) = \frac{t - (1 - t)\,s^2}{c^2}\; x - \frac{m\,t}{c^2}, \qquad c^2 = (1 - t)^2 s^2 + t^2.$$
 
@@ -585,9 +793,23 @@ def _(mo, norm_gain, norm_offset, norm_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_norm = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_norm])
+    return (check_norm,)
+
+
+@app.cell(hide_code=True)
+def _(check_norm, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_norm.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The gradient that damages pretrained features
 
+    Section 1 joined the time to the expert. But the expert also reads the VLM, and reading has a price in training.
     In each layer the action tokens read the keys and values of the VLM. In the backward pass, a gradient runs along the same way back.
     So the flow loss of the expert also changes the weights of the VLM.
 
@@ -598,12 +820,12 @@ def _(mo):
 
     The token loss of a real VLM is a cross-entropy. The toy takes a squared error with the same lowest point.
     The pretrained feature already holds all that the action needs: with $a = u$ both losses are 0.
-    But the expert starts at a random $a_0$. The chain rule gives two gradients of the flow loss:
+    But the expert starts at a random $a_0$. The chain rule (T1) gives two gradients of the flow loss:
 
     $$\frac{\partial L_{\text{flow}}}{\partial a} = (a\,w - u)\,w, \qquad \frac{\partial L_{\text{flow}}}{\partial w} = a\,(a\,w - u).$$
 
     The second one carries the random weight $a$ and the large first error into the VLM.
-    Knowledge insulation stops it: the forward pass stays the same, and the backward pass sets this term to 0.
+    Knowledge insulation stops it (T2): the forward pass stays the same, and the backward pass sets this term to 0.
     The VLM then learns from the token loss alone. Driess et al. (2025) put the stop on the keys and the values, Eqs. (5) and (6).
     """)
     return
@@ -757,9 +979,23 @@ def _(harm_losses, harm_paths, harm_widget, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_harm = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_harm])
+    return (check_harm,)
+
+
+@app.cell(hide_code=True)
+def _(check_harm, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_harm.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. One weight for two losses, or no conflict
 
+    Section 2 protected a feature that already served the actions. What if the actions need something else?
     Both papers train with a sum of two losses. The token loss covers text and FAST action tokens, and $\alpha$ weights the flow loss:
 
     $$L = L_{\text{token}} + \alpha\, L_{\text{flow}}.$$
@@ -928,6 +1164,19 @@ def _(mo, trade_angle, trade_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_alpha = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_alpha])
+    return (check_alpha,)
+
+
+@app.cell(hide_code=True)
+def _(check_alpha, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_alpha.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 4. Derivations
     """)
@@ -942,7 +1191,8 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: the best velocity is a gain and an offset": mo.md(r"""
-            Let $a \sim \mathcal{N}(m, s^2)$ and $x_t = t\,\varepsilon + (1 - t)\,a$. Both are jointly Gaussian.
+            Why condition? The best velocity is the mean target at $x$, and the target holds $a$.
+            Let $a \sim \mathcal{N}(m, s^2)$ and $x_t = t\,\varepsilon + (1 - t)\,a$. Both are jointly Gaussian (T3).
             The mean of $x_t$ is $(1 - t)\,m$, its variance is $c^2 = (1 - t)^2 s^2 + t^2$, and its covariance with $a$ is $(1 - t)\,s^2$.
             Gaussian conditioning gives
 
@@ -961,6 +1211,7 @@ def _(mo):
             Test: `test_gain_and_offset_match_a_grid_posterior`.
             """),
             "Derivation: the weights of the adaptive norms, and the closed gate": mo.md(rf"""
+            Why count the weights? The count checks the formula against the real checkpoint.
             A plain RMS norm has one scale for each of the 1024 channels. The adaptive norm has a linear layer instead.
             It maps the time feature with 1024 numbers to $3 \cdot 1024$ numbers: scale, shift and gate.
             With its bias it has $1024 \cdot 3072 + 3072 = {1024 * 3072 + 3072:,}$ weights.
@@ -978,6 +1229,7 @@ def _(mo):
             Tests: `test_expert_weight_count_matches_the_checkpoint`, `test_adaptive_norm_starts_as_a_plain_norm_and_an_empty_block`.
             """),
             "Derivation: the two gradients, and what the stop removes": mo.md(r"""
+            Why follow the chain? Each step of the forward pass adds one factor to the gradient (T1).
             Write the forward pass in three steps: $h = w \cdot x$, then $v = a\,h$, then $L_{\text{flow}} = \tfrac12\,\mathbb{E}[(v - u \cdot x)^2]$.
             The chain rule goes back through the same steps:
 
@@ -987,13 +1239,14 @@ def _(mo):
 
             The last step uses inputs with unit covariance. For the expert weight, the chain ends earlier: $\partial v/\partial a = h$ gives $(a\,w - u) \cdot w$.
 
-            The stop, written $\mathrm{sg}(h)$, has the value $h$ and the derivative 0. So $v = a\,\mathrm{sg}(h)$ has the same value as before.
+            The stop, written $\mathrm{sg}(h)$, has the value $h$ and the derivative 0 (T2). So $v = a\,\mathrm{sg}(h)$ has the same value as before.
             The factor $\partial h/\partial w$ becomes 0, and with it the whole first gradient. The gradient in $a$ does not change.
             The VLM then follows $w - e$, the gradient of the token loss, and $\alpha$ does not appear in it.
             Tests: `test_gradients_match_finite_differences_on_samples`, `test_the_stop_protects_the_vlm_for_every_alpha`.
             """),
             "Derivation: where the flow loss alone leaves the feature": mo.md(r"""
-            Take small steps, so training follows $\dot w = -a\,r$ and $\dot a = -w\,r$ with the error $r = a\,w - u$. Then
+            Why look for a conserved number? It fixes where the path ends without running the steps.
+            Take small steps, so training follows $\dot w = -a\,r$ and $\dot a = -w\,r$ with the error $r = a\,w - u$ (T4). Then
 
             $$\frac{d}{dt}\big(w^2 - a^2\big) = 2\,w\,\dot w - 2\,a\,\dot a = -2\,a\,w\,r + 2\,a\,w\,r = 0.$$
 
@@ -1008,6 +1261,7 @@ def _(mo):
             Tests: `test_flow_only_end_matches_small_steps`, `test_random_starts_flip_the_feature_as_often_as_predicted`.
             """),
             "Derivation: the angle between two needs": mo.md(r"""
+            Why split length and angle? The expert can fix the length, so only the angle costs.
             Let the feature have the length $r$ and the angle $\varphi$ from $e$. The best expert weight puts $a\,w$ at the foot of the perpendicular from $u$.
             The rest of the flow loss is $\tfrac12 \sin^2(\theta - \varphi)$ for $|u| = 1$, and it does not depend on $r$.
 
@@ -1020,6 +1274,7 @@ def _(mo):
             Test: `test_final_losses_match_a_grid_search_and_gradient_descent`.
             """),
             "Derivation: attention has two ways back": mo.md(rf"""
+            Why two ways? The feature enters the output twice: once in the value, once in the attention weight.
             One action token with the query $q$ reads prefix tokens with the features $h_j$. Their keys are $k\,h_j$ and their values are $\nu\,h_j$:
 
             $$o = \sum_j p_j\, \nu\, h_j, \qquad p = \mathrm{{softmax}}(q\,k\,h).$$

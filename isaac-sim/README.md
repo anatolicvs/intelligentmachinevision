@@ -13,35 +13,11 @@ Isaac Sim WebRTC LiveStream, noVNC RViz2, and Foxglove Studio).
 
 ## 1. Architecture & Dual-Backend Design
 
-```mermaid
-flowchart LR
-    subgraph LEARNED["Learned Modules in intelligentmachinevision"]
-        CL["fundamentals/closed_loop<br/>PID, Flat Tracking, LQR"]
-        FU["PoRA Ch. 12-15<br/>Bias-Aware EKF, EKF-SLAM, NIS/NEES"]
-        MP["fundamentals/tsdf_mapping<br/>TSDF + ESDF depth fusion"]
-        RL["reinforcement_learning/<br/>PPOAgent, SACAgent, DQN"]
-    end
-    subgraph LAB["isaac-sim/lime_lab/ + tutorials/01..06"]
-        API["Unified TurtleBot3 Lime API<br/>(URDF/USD geometry + lime_room)"]
-        TWIN["--backend twin<br/>Fast CPU/GPU digital twin<br/>(pixi)"]
-        ISAAC["--backend isaac<br/>Isaac Sim 6.2 + ROS 2 Jazzy<br/>(Singularity on an RTX GPU node)"]
-    end
-    subgraph MAC["Remote Viewing on macOS (SSH tunnel)"]
-        RR["Rerun 3D Web Viewer (:9100)"]
-        WR["Isaac Sim WebRTC (:8211/:49100)"]
-        NV["noVNC RViz2 (:6080) / Foxglove (:8765)"]
-    end
-    CL --> API
-    FU --> API
-    MP --> API
-    RL --> API
-    API --> TWIN
-    API --> ISAAC
-    TWIN --> RR
-    ISAAC --> WR
-    ISAAC --> RR
-    ISAAC --> NV
-```
+<p align="center">
+  <img src="assets/flow_isaac-dual-backend.png" alt="Four learned modules feed the unified TurtleBot3 Lime API (URDF/USD geometry and lime_room): fundamentals/closed_loop (PID, flat tracking, LQR), PoRA chapters 12 to 15 (bias-aware EKF, EKF-SLAM, NIS and NEES), fundamentals/tsdf_mapping (TSDF and ESDF depth fusion) and reinforcement_learning/ (PPOAgent, SACAgent, DQN). The API runs on two backends: --backend twin, a fast CPU or GPU digital twin in pixi, and --backend isaac, Isaac Sim 6.2 with ROS 2 Jazzy in Singularity on an RTX GPU node. The twin shows in the Rerun 3D web viewer (:9100). Isaac Sim shows in Rerun, in its WebRTC stream (:8211, :49100) and in noVNC RViz2 (:6080) or Foxglove (:8765), all seen on macOS through an SSH tunnel." width="760">
+</p>
+
+*Read from left to right: the learned modules feed one API, the API runs on two backends, and each backend streams to viewers on macOS through an SSH tunnel.*
 
 Why two backends behind one API?
 - **`--backend twin`** runs immediately in the repository's `pixi` environment on any login or GPU node. It needs no 24 GB container to iterate, unit-test, train multi-seed RL policies, run EKF sensor-fusion ablations, or generate 3D Rerun `.rrd` recordings.

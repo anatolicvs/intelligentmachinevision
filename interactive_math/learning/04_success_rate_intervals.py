@@ -414,6 +414,132 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "A trial: 0 or 1",
+         r"A trial with the success probability $p$ is a variable that is 1 with the probability $p$ and 0 otherwise. "
+         r"Its mean is $p$ and its variance $p(1-p)$."),
+        ("T2", "Independent variances add",
+         "The variance of a sum of independent variables is the sum of their variances."),
+        ("T3", "Normal band: 95 percent within 1.96",
+         r"A standard normal variable $Z$ has $P(\lvert Z \rvert \le 1.96) = 0.950$, to three digits."),
+        ("T4", "Total probability: sum over cases",
+         "The probability of an event is the sum, over all separate cases, "
+         "of the chance of the case times the chance of the event in that case."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "Rate spread shrinks like root n", ["T1", "T2"]),
+        ("W", "Wilson keeps every unsurprising rate", ["S", "T3"]),
+        ("C", "Coverage: an exact sum over counts", ["W", "T4"]),
+        ("G", "Honest error bars near 100 percent", ["W", "C"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A trial succeeds with the chance 0.9 and fails otherwise. What is the variance of its 0 or 1 outcome?",
+         "0.09", ["0.9", "0.81", "0.3"],
+         r"The variance is $p(1-p) = 0.9 \cdot 0.1 = 0.09$ (T1). 0.81 is $p^2$, the square of the mean. "
+         "0.3 is the standard deviation, the square root of the variance. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1."),
+        ("footing", "You average 100 independent samples, each with the standard deviation 2. "
+                    "What is the standard deviation of the average?",
+         "0.2", ["0.02", "2", "20"],
+         r"Variances add (T2), so the average has the variance $4/100$ and the standard deviation $2/\sqrt{100} = 0.2$. "
+         "0.02 divides by n instead of the square root of n. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        ("footing", "Z is a standard normal variable. With what probability does it land between -1.96 and 1.96?",
+         "0.95", ["0.975", "0.68", "0.99"],
+         r"$P(|Z| \le 1.96) = 0.95$ (T3). 0.975 is the one-sided $P(Z \le 1.96)$. "
+         "0.68 belongs to the band of one standard deviation. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1."),
+        (1, "p = 0.95 and n = 50. You quadruple n to 200. What happens to the standard error?",
+         "It halves", ["It falls to a quarter", "It stays the same", "It doubles"],
+         r"$\sqrt{p(1-p)/n}$ falls like $1/\sqrt{n}$, so four times the trials halve it. "
+         "'A quarter' forgets the square root: that is what happens to the variance."),
+        (1, "A policy fails 5 % of its trials. How often does a run of 50 trials score 50 of 50?",
+         "About 8 %", ["About 95 %", "Never", "About 50 %"],
+         r"$0.95^{50} = 0.077$: each trial must succeed, and the chances multiply. "
+         "'About 95 %' reads the rate of one trial as the rate of a perfect run."),
+        (2, "A run scores 50 of 50. Where does its 95 % Wilson interval start?",
+         "About 93 %", ["At 100 %", "About 98 %"],
+         r"$n/(n + z^2) = 50/(50 + 1.96^2) = 0.929$. "
+         "'At 100 %' is the Wald interval: it takes the standard error at p̂ = 1, which is 0."),
+        (2, "Policies A and B run on the same seeded episodes. Which episodes decide McNemar's test?",
+         "Those that exactly one policy solves", ["Those that both policies solve", "All episodes, weighted evenly"],
+         r"An episode that both solve, or both fail, says nothing about which policy is better. "
+         "In the others, equal policies win with the chance 1/2 each. "
+         "'All episodes' ignores that an easy episode helps both policies."),
+        (3, "n = 50 trials and the true rate p = 0.99. About how often does the 95 % Wald interval contain p?",
+         "About 39 %", ["About 95 %", "About 61 %", "About 99 %"],
+         r"A run with 50 of 50 gets the Wald interval [1, 1], which misses p. "
+         r"That run has the chance $0.99^{50} = 0.61$. So Wald covers at most $1 - 0.61 = 0.39$. "
+         "61 % is the chance of the perfect run itself. 95 % trusts the label of the method."),
+        (3, "What does the promise of a 95 % interval say?",
+         "About 95 % of runs give an interval with p", ["This one interval holds p with 95 % chance",
+                                                         "95 % of the trials succeed", "p lies in the middle 95 % of it"],
+         "The promise is about the method over many runs, as section 3 counts them. "
+         "One interval either holds p or it does not. "
+         "'This one interval holds p with 95 % chance' is the most common misreading."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_binomial_pmf_matches_math_comb():
     # Exact terms C(n, k) p^k (1 - p)^(n - k) from math.comb: a brute force with no randomness.
     for n, p in [(1, 0.3), (12, 0.3), (50, 0.95), (200, 0.5)]:
@@ -695,6 +821,51 @@ def test_episode_outcomes_have_the_stated_rates():
         assert abs(np.mean(a != b) - disagree) < tol + 0.002
 
 
+@app.function
+def test_quiz_answers():
+    z = z_for(0.95)
+    # Footing 1: one trial with p = 0.9 has the variance 0.09; p^2 = 0.81; the standard deviation 0.3.
+    assert abs(standard_error(0.9, 1) ** 2 - 0.09) < 1e-12 and abs(standard_error(0.9, 1) - 0.3) < 1e-12
+    # Footing 2: the average of 100 samples with sd 2 has sd 0.2. 20,000 seeded averages estimate it with a relative
+    # standard error of 1/sqrt(40,000) = 0.5 %. A 5 % tolerance is 10 standard errors: p < 1e-20.
+    averages = np.random.default_rng(41).normal(0.0, 2.0, (20_000, 100)).mean(axis=1)
+    assert abs(float(np.std(averages)) / 0.2 - 1.0) < 0.05
+    # Footing 3: P(|Z| <= 1.96) = 0.950; one-sided 0.975; one sd 0.68.
+    assert abs(confidence_of(1.96) - 0.95) < 1e-4 and abs((1.0 + confidence_of(1.96)) / 2.0 - 0.975) < 1e-4
+    assert abs(confidence_of(1.0) - 0.68) < 0.005 and abs(z - 1.96) < 0.001
+    # Section 1: quadruple n halves the standard error; 50 of 50 at p = 0.95 has the chance 0.077.
+    assert abs(standard_error(0.95, 200) / standard_error(0.95, 50) - 0.5) < 1e-12
+    assert abs(float(binomial_pmf(50, 0.95)[-1]) - 0.077) < 0.001
+    # Section 2: Wilson starts at 0.929 for 50 of 50; Wald gives [1, 1]; 49/50 = 0.98.
+    assert abs(float(wilson_interval(50, 50, z)[0]) - 0.929) < 0.001
+    assert float(wald_interval(50, 50, z)[0]) == 1.0 and float(wald_interval(50, 50, z)[1]) == 1.0
+    # Section 2: McNemar's score ignores the episodes where both policies agree.
+    rng = np.random.default_rng(42)
+    a, b = rng.random(200) < 0.8, rng.random(200) < 0.7
+    agree = a == b
+    a2, b2 = np.where(agree, True, a), np.where(agree, True, b)
+    assert float(paired_score(a, b)) == float(paired_score(a2, b2))
+    # Section 3: Wald covers p = 0.99 at n = 50 with 0.395; the perfect run has the chance 0.605.
+    assert abs(float(coverage(50, z, 0.99, "wald")[0]) - 0.39) < 0.01 and abs(0.99**50 - 0.61) < 0.01
+    # Section 3: over many seeded runs, the share of Wilson intervals that hold p matches the exact coverage.
+    # 20,000 runs: standard error sqrt(0.94 * 0.06 / 20,000) = 0.0017; the 0.01 tolerance is 5.9 of them, p < 1e-8.
+    counts = simulate_runs(0.7, 100, 20_000, seed=3)
+    low, high = wilson_interval(counts, 100, z)
+    assert abs(float(np.mean((low <= 0.7) & (0.7 <= high))) - float(coverage(100, z, 0.7)[0])) < 0.01
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -752,12 +923,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. One policy, many scores
 
-    Each trial is a coin toss with the heads probability $p$.
+    A score such as 49 of 50 looks exact. How far would a second run of the same policy move it?
+    To answer, model each trial as a coin toss with the heads probability $p$ (T1).
     The count $k$ of successes then follows the binomial distribution $P(k \mid n, p) = \binom{n}{k}\, p^k (1-p)^{n-k}$.
-    The observed rate $\hat p = k/n$ scatters around $p$. Its standard deviation is the standard error $\operatorname{SE}(\hat p) = \sqrt{p(1-p)/n}$.
+    The observed rate $\hat p = k/n$ scatters around $p$. Variances of independent trials add (T2).
+    So its standard deviation is the standard error $\operatorname{SE}(\hat p) = \sqrt{p(1-p)/n}$.
     Source: Wasserman (2004), *All of Statistics*, chapters 2 and 3.
 
     The same law counts more than successes. Take $n$ latency samples of a policy server and the level $q = 0.99$.
@@ -906,6 +1122,19 @@ def _(mo, spread):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_spread = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_spread])
+    return (check_spread,)
+
+
+@app.cell(hide_code=True)
+def _(check_spread, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_spread.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _z = z_for(0.95)
     _ex = comparison_example()
     pair = {**_ex, "z": _z,
@@ -914,13 +1143,14 @@ def _(mo):
     mo.md(rf"""
     ## 2. From one score back to the rate: the Wilson interval
 
-    A run gives one count. Which true rates $p$ explain it?
+    Section 1 went from a true rate to the scores. A benchmark needs the way back: a run gives one count.
+    Which true rates $p$ explain it?
     Wilson (1927) keeps every $p$ for which the count is no surprise.
     No surprise means that $\hat p$ lies within $z$ standard errors of $p$: $|\hat p - p| \le z\sqrt{{p(1-p)/n}}$.
     This standard error uses the candidate $p$ itself, not $\hat p$. This test is the score test.
     For large $n$ the score $(\hat p - p)/\sqrt{{p(1-p)/n}}$ is close to a standard normal variable $Z$.
     This is the central limit theorem (Wasserman 2004, chapter 5).
-    So the true $p$ passes the test with a probability close to $P(|Z| \le z)$: {100 * confidence_of(_z):.0f} % for $z = {_z:.2f}$.
+    So the true $p$ passes the test with a probability close to $P(|Z| \le z)$ (T3): {100 * confidence_of(_z):.0f} % for $z = {_z:.2f}$.
     Square both sides, and a quadratic inequality in $p$ appears. Its two roots are the interval ends $p_\pm$.
     The Wald interval $\hat p \pm z\sqrt{{\hat p(1-\hat p)/n}}$ puts $\hat p$ into the standard error instead.
     Brown, Cai and DasGupta (2001) compare the two methods.
@@ -1093,12 +1323,26 @@ def _(interval, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_wilson = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_wilson])
+    return (check_wilson,)
+
+
+@app.cell(hide_code=True)
+def _(check_wilson, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_wilson.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Does the 95 % promise hold? Coverage
 
+    Section 2 used a normal approximation, and counts are whole numbers. Does the 95 % promise survive both?
     A 95 % interval makes a promise about the method, not about one interval.
     Repeat the run many times: about 95 % of the intervals must contain the true $p$.
-    That share is the coverage $C(p)$. A sum over the $n + 1$ possible counts gives it exactly.
+    That share is the coverage $C(p)$. A sum over the $n + 1$ possible counts gives it exactly (T4).
     The coverage is not exactly 95 %: the normal approximation is not exact, and the count $k$ is a whole number.
     Brown, Cai and DasGupta (2001) show that the Wald coverage collapses near $p = 0$ and $p = 1$.
     Wilson swings around 95 %, with deep dips near 0 and 1. Robot success rates often lie near 1.
@@ -1260,6 +1504,19 @@ def _(mo, promise):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    check_coverage = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_coverage])
+    return (check_coverage,)
+
+
+@app.cell(hide_code=True)
+def _(check_coverage, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_coverage.value)})
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo, pair):
     _demo = layout_demo()
     _q = 0.99
@@ -1269,9 +1526,10 @@ def _(mo, pair):
     mo.accordion(
         {
             "Derivation: the standard error of the observed rate": mo.md(r"""
-            One trial is a variable $X_i$ that is 1 with the probability $p$ and 0 otherwise.
+            Why start from one trial? The count is a sum of trials, and a sum inherits its moments from its terms.
+            One trial is a variable $X_i$ that is 1 with the probability $p$ and 0 otherwise (T1).
             Its mean is $p$. Its variance is $E[X_i^2] - p^2 = p - p^2 = p(1-p)$.
-            The count $k = X_1 + \dots + X_n$ adds $n$ independent trials. Means add, and variances of independent variables add too:
+            The count $k = X_1 + \dots + X_n$ adds $n$ independent trials. Means add, and variances of independent variables add too (T2):
 
             $$E[k] = np, \qquad \operatorname{Var}[k] = np(1-p).$$
 
@@ -1283,6 +1541,7 @@ def _(mo, pair):
             The test `test_standard_error_matches_the_binomial_moments` sums the exact distribution and gets the same value.
             """),
             "Derivation: an interval for the p99 latency": mo.md(rf"""
+            Why does the binomial law appear here? Each sample is a trial: it lies below the quantile, or it does not.
             Let $x_q$ be the true $q$-quantile of a continuous latency distribution.
             Each sample lies at or below $x_q$ with the probability $q$, independently of the other samples.
             So the count $K$ of such samples is $\operatorname{{Bin}}(n, q)$.
@@ -1300,6 +1559,7 @@ def _(mo, pair):
             The test `test_samples_for_upper_end_by_brute_force` checks the smallest $n$.
             """),
             "Derivation: trials that share a layout": mo.md(rf"""
+            Why split the variance? Two kinds of luck add up: the luck of the trials and the luck of the layout draw.
             Let layout $i$ have its own success probability $p_i$, with the mean $p$ and the variance $\rho\,p(1-p)$.
             Two trials on one layout then correlate by $\rho$. The law of total variance splits the variance of $\hat p$ in two parts:
 
@@ -1323,6 +1583,7 @@ def _(mo, pair):
             The tests `test_layout_spread_matches_the_law_of_total_variance` and `test_instance_rate_matches_monte_carlo` check these numbers.
             """),
             "Derivation: the Wilson interval from a quadratic": mo.md(r"""
+            Why a quadratic? The candidate $p$ sits on both sides of the score test.
             Start from the score test of section 2, squared: $(\hat p - p)^2 \le z^2\,p(1-p)/n$. Expand it and collect the powers of $p$:
 
             $$\Big(1 + \frac{z^2}{n}\Big)p^2 - \Big(2\hat p + \frac{z^2}{n}\Big)p + \hat p^2 \le 0.$$
@@ -1343,6 +1604,7 @@ def _(mo, pair):
             The test `test_wilson_matches_newcombe_1998` compares four intervals with the values that Newcombe (1998) publishes.
             """),
             "Derivation: two policies on the same episodes": mo.md(rf"""
+            Why the same episodes? An easy episode helps both policies, so its luck cancels in the difference.
             Let $a_i, b_i \in \{{0, 1\}}$ be the outcomes of A and B in episode $i$, and $d_i = a_i - b_i$.
             The difference of the two rates is the mean of the $d_i$. One $d_i$ has the variance
 
@@ -1362,8 +1624,9 @@ def _(mo, pair):
             The tests `test_paired_score_is_the_wilson_test_at_one_half` and `test_episode_outcomes_have_the_stated_rates` check these steps.
             """),
             "Derivation: exact coverage": mo.md(r"""
+            Why sum over counts? The count decides the interval, so each count is one case.
             A run ends with the count $k$ with the probability $P(k \mid n, p)$. Its interval then contains $p$, or it does not.
-            The law of total probability sums over all counts:
+            The law of total probability (T4) sums over all counts:
 
             $$C(p) = \sum_{k=0}^{n} P(k \mid n, p)\, \mathbf{1}\big[p_-(k) \le p \le p_+(k)\big].$$
 

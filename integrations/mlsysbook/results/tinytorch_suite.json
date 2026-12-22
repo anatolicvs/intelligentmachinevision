@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "kind": "tinytorch_suite",
+  "job": "26318199",
+  "node": "node-4a59",
+  "python": "3.12.16",
+  "date_utc": "2026-12-18T16:58:48Z",
+  "submodule_commit": "5d08bfc05fd8be79cfcd8481ade6a800cdb9242b",
+  "numpy": "2.5.5"
+ },
+ "settings": {
+  "workers": "48",
+  "cpus": "48",
+  "export_status": "0",
+  "export_seconds": "66",
+  "tinytorch_version": "0.2.3",
+  "mlsysim_version": "0.3.3"
+ },
+ "suites": {
+  "unit": {
+   "tests": 1942,
+   "failed": 0,
+   "errors": 0,
+   "skipped": 1,
+   "seconds": 125.954,
+   "not_passed": [],
+   "passed": 1941
+  },
+  "milestones_smoke": {
+   "tests": 30,
+   "failed": 0,
+   "errors": 0,
+   "skipped": 3,
+   "seconds": 1.947,
+   "not_passed": [],
+   "passed": 27
+  },
+  "milestones_slow": {
+   "tests": 33,
+   "failed": 1,
+   "errors": 0,
+   "skipped": 0,
+   "seconds": 927.649,
+   "not_passed": [
+    "tests.milestones.test_milestones_run.TestMilestoneRuns::test_milestone_04_cnn_tinydigits"
+   ],
+   "passed": 32
+  },
+  "mlsysim": {
+   "tests": 5309,
+   "failed": 0,
+   "errors": 0,
+   "skipped": 29,
+   "seconds": 51.259,
+   "not_passed": [],
+   "passed": 5280
+  }
+ }
+}

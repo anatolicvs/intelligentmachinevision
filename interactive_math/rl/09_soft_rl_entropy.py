@@ -366,6 +366,126 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Entropy: the average surprise",
+         "The entropy of a policy is H(π) = -Σ π(a) log π(a), summed over all actions a: the average surprise -log π(a)."),
+        ("T2", "Policy chances add to one",
+         "The probabilities of a policy are at least 0, and they add up to 1."),
+        ("T3", "Exp turns sums into products",
+         "For all numbers x and y, e^(x + y) = e^x e^y, and e^x > 0."),
+        ("T4", "A gradient step follows the slope",
+         "A gradient descent step changes a parameter by minus the step size times the slope of the loss."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("P", "Temperature turns values into policy", ["T2", "T3"]),
+        ("V", "Soft value: best value plus entropy", ["P", "T1"]),
+        ("R", "Rule steers entropy to set point", ["P", "T1", "T4"]),
+        ("G", "SAC: soft values, learned temperature", ["V", "R"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A softmax policy has the preferences (0, 0, 1). You add 5 to every preference. What happens?",
+         "The probabilities stay the same", ["The largest probability grows", "The probabilities move towards equal"],
+         r"$e^{\theta_a + 5} = e^5 e^{\theta_a}$, and the factor $e^5$ cancels in the ratio of the softmax. "
+         "A shared shift changes no probability. Only differences of preferences count. "
+         "If this was new, read [Policy gradient](06_policy_gradient.py), section 1."),
+        ("footing", "A policy picks one of 4 actions, each with probability 1/4. What is its entropy in nats?",
+         "1.39", ["4", "0.25"],
+         r"Each action has the surprise $-\log(1/4) = \log 4$. The entropy is the average surprise, so $\log 4 = 1.386$. "
+         "The answer 4 counts the actions and forgets the log. "
+         "If this was new, read [Entropy, cross-entropy and KL divergence](../foundations/08_entropy_kl.py), section 1."),
+        ("footing", "Each step pays 1, forever, with the discount 0.9. What is the discounted sum?",
+         "10", ["9", "0.9", "No finite number"],
+         r"The geometric series gives $\sum_t 0.9^t = 1/(1 - 0.9) = 10$. "
+         "The answer 'no finite number' forgets that the discount shrinks the late steps. "
+         "If this was new, read [Markov decision processes](01_mdp_bellman.py), section 2."),
+        (1, "Values (1, 1.5, 2) at α = 0.5. You double the values and double α. What happens to π?",
+         "It stays the same", ["It becomes greedier", "It becomes more uniform"],
+         r"Only $Q/\alpha$ sets the policy, and doubling both keeps every ratio (T3). "
+         "The answer 'greedier' looks only at the larger gaps between the values."),
+        (1, "Values (1, 1.5, 2) at α = 0.5. What are the odds of pinch against top?",
+         "About 7.4", ["About 2.7", "2"],
+         r"$\pi(3)/\pi(1) = e^{(Q(3) - Q(1))/\alpha} = e^{1/0.5} = e^2 = 7.39$ (T3). "
+         r"The answer 2.7 is $e^1$: it forgets to divide by $\alpha$. The answer 2 is the ratio of the values, not of their exponentials."),
+        (2, "Two grasps have the same value Q, and α = 0.5. How far does V lie above max Q?",
+         "0.35", ["0.00", "0.50"],
+         r"$V = \alpha \log(2 e^{Q/\alpha}) = Q + \alpha \log 2 = Q + 0.347$. Equal values reach the upper bound. "
+         "The answer 0 treats V as the hard maximum. The answer 0.5 drops the factor log 2."),
+        (2, "Values Q(top) = 1 and Q(side) = 1.5, α = 0.5. Which π(top) gives the largest F?",
+         "π(top) = 0.27", ["π(top) = 0", "π(top) = 0.5"],
+         r"The Boltzmann policy maximizes $F$: $\pi(\text{top}) = 1/(1 + e^{1}) = 0.269$. "
+         "The answer 0 maximizes the value part alone. The answer 0.5 maximizes the entropy alone."),
+        (3, "Near α*, each step multiplies the error of log α by 1 - λ H'. When do the steps zigzag?",
+         "For λ above 1/H'", ["For λ above 2/H'", "For λ below 1/H'"],
+         r"For $\lambda H' > 1$ the factor $1 - \lambda H'$ is negative, so the error flips its sign at each step. "
+         r"It still shrinks up to $\lambda H' = 2$. The answer $2/H'$ mixes up the zigzag with a run that never settles."),
+        (3, "compute_alpha_loss detaches log π. Where does the temperature rule stop?",
+         "Where H(π) meets the target", ["At the minimum of the loss L", "Where α equals init_alpha"],
+         r"With $\log\pi$ fixed, the slope of $L$ in $\log\alpha$ is $\mathcal{H}(\pi) - \bar{\mathcal{H}}$ (T4). "
+         r"A step is zero only where the gap is zero. With the policy moving, $L$ has a slope there, not 0 "
+         "(derivation of the temperature rule). So the stop is no minimum of the loss."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_boltzmann_limits_are_greedy_and_uniform():
     # Textbook limits: a cold policy is greedy with entropy 0, a hot policy is uniform with entropy log n.
     q = grasp_values()
@@ -591,6 +711,48 @@ def test_squashed_target_needs_more_sigma_and_fails_near_a_joint_limit():
     assert peak < h and squashed_sigma_for_entropy(2.0, h) is None
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: a shared shift leaves the softmax alone; the uniform policy of 4 actions has entropy log 4 = 1.39;
+    # one-hot pays 1 per step with no entropy, so J = 1 / (1 - 0.9) = 10.
+    base = np.array([0.0, 0.0, 1.0])
+    assert np.allclose(boltzmann(base + 5.0, 1.0), boltzmann(base, 1.0), rtol=0.0, atol=1e-15)
+    assert f"{float(entropy(np.full(4, 0.25))):.2f}" == "1.39"
+    one_hot = np.array([1.0, 0.0, 0.0])
+    assert abs(soft_return(one_hot, 0.5, 0.9, one_hot) - 10.0) < 1e-12
+    # Section 1: doubling Q and alpha keeps pi; the odds of pinch against top at alpha = 0.5 are e^2 = 7.39.
+    q = grasp_values()
+    assert np.allclose(boltzmann(2.0 * q, 1.0), boltzmann(q, 0.5), rtol=1e-12)
+    pi = boltzmann(q, 0.5)
+    assert f"{pi[2] / pi[0]:.1f}" == "7.4" and f"{math.e:.1f}" == "2.7"
+    # Section 2: equal values give V - max Q = alpha log 2 = 0.35; the best pi(top) for Q = (1, 1.5) is 0.27.
+    assert f"{float(soft_value(np.array([1.0, 1.0]), 0.5)) - 1.0:.2f}" == "0.35"
+    p, _, f = two_grasp_curve(1.0, 1.5, 0.5, n=200_001)
+    assert f"{float(boltzmann(np.array([1.0, 1.5]), 0.5)[0]):.2f}" == "0.27" and abs(p[np.argmax(f)] - 0.269) < 1e-3
+    # Section 3: below lambda = 1/H' the error keeps its sign; above it the sign flips at each step.
+    alpha_star = temperature_for_entropy(q, 0.6)
+    slope = entropy_slope(q, alpha_star)
+    for factor, flips in [(0.8, False), (1.2, True)]:
+        alphas, _ = temperature_run(q, 0.6, factor / slope, 1.05 * alpha_star, 10)
+        signs = np.sign(np.log(alphas) - math.log(alpha_star))
+        assert bool(np.all(signs[1:] != signs[:-1])) == flips and bool(np.all(signs == 1.0)) != flips
+    # The detached rule stops where H = target; there the loss with a moving policy has a slope, not 0.
+    assert abs(float(entropy(boltzmann(q, alpha_star))) - 0.6) < 1e-10
+    assert abs(math.log(alpha_star) * slope) > 0.1
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -631,16 +793,63 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Temperature turns values into a policy
 
-    The Boltzmann policy gives each grasp a probability that grows with its value:
+    A greedy robot takes the grasp with the largest value every time. It never learns if another grasp is better.
+    So the policy should prefer good grasps, but give every grasp a chance.
+    The exponential $e^{Q(a)/\alpha}$ grows with the value and is always above zero (T3).
+    Divide by the sum, so that the probabilities add up to 1 (T2). This is the Boltzmann policy:
 
     $$\pi(a) \propto \exp\big(Q(a)/\alpha\big), \qquad \pi(a) = \frac{e^{Q(a)/\alpha}}{\sum_b e^{Q(b)/\alpha}}.$$
 
     A small temperature $\alpha$ makes the policy almost greedy. A large $\alpha$ makes it almost uniform.
     Every grasp keeps a probability above zero, so the robot keeps trying each grasp.
-    The entropy $\mathcal{H}(\pi) = -\sum_a \pi(a) \log \pi(a)$ measures the randomness of the policy.
+    The entropy $\mathcal{H}(\pi) = -\sum_a \pi(a) \log \pi(a)$ measures the randomness of the policy (T1).
+    Since $e^{x + y} = e^x e^y$ (T3), a shift of all values cancels in the ratio.
     The formula below also adds a shift $s$ to every value.
 
     Sources: Haarnoja et al. (2017), arXiv:1702.08165, theorem 1. Sutton and Barto, 2nd ed., equation 2.11.
@@ -788,11 +997,25 @@ def _(alpha_now, h_now, mo, pi_now, q_now):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_policy = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_policy])
+    return (check_policy,)
+
+
+@app.cell(hide_code=True)
+def _(check_policy, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_policy.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The soft value: the best mix of value and entropy
 
-    Give each policy a one-step objective: its mean value plus an entropy bonus, $F(\pi) = \mathbb{E}_\pi[Q] + \alpha\,\mathcal{H}(\pi)$.
-    The Boltzmann policy of section 1 has the largest $F$ of all policies. That largest $F$ is the soft value:
+    Section 1 chose the Boltzmann policy by hand. Is it the best policy in some exact sense?
+    To ask this, give each policy a one-step score: its mean value plus an entropy bonus (T1).
+    So $F(\pi) = \mathbb{E}_\pi[Q] + \alpha\,\mathcal{H}(\pi)$. The Boltzmann policy of section 1 has the largest $F$ of all policies. That largest $F$ is the soft value:
 
     $$V = \alpha \log \sum_a e^{Q(a)/\alpha} = \max_\pi \big(\mathbb{E}_\pi[Q] + \alpha\,\mathcal{H}(\pi)\big).$$
 
@@ -917,10 +1140,24 @@ def _(alpha_two, mo, p_star, q_two, v_two):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_soft_value = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_soft_value])
+    return (check_soft_value,)
+
+
+@app.cell(hide_code=True)
+def _(check_soft_value, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_soft_value.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. The objective over time, and the SAC temperature
 
-    A robot acts at every step $t$ of an episode. Entropy-regularized RL maximizes the objective
+    Sections 1 and 2 looked at one decision. But a robot acts at every step $t$ of an episode.
+    So the bonus must count at every step. Entropy-regularized RL maximizes the objective
 
     $$J = \mathbb{E}\Big[\sum_t \gamma^t \big(r_t + \alpha\,\mathcal{H}(\pi(\cdot \mid s_t))\big)\Big].$$
 
@@ -928,7 +1165,7 @@ def _(mo):
     The critic of SAC learns this sum for a fixed first action, without the bonus of that first step.
     The best $\alpha$ depends on the reward scale, because only $Q/\alpha$ counts (section 1).
     So SAC fixes a target entropy $\bar{\mathcal{H}}$, a set point, and learns $\alpha$ with the loss $L(\alpha)$ of `compute_alpha_loss`.
-    Each gradient step lowers $\alpha$ when the policy is more random than $\bar{\mathcal{H}}$. It raises $\alpha$ when the policy is less random.
+    Each gradient step (T4) lowers $\alpha$ when the policy is more random than $\bar{\mathcal{H}}$. It raises $\alpha$ when the policy is less random.
 
     In this notebook the actor is ideal. At step $k$ it plays the Boltzmann policy $\pi_k$ of the grasps at $\alpha_k$.
     The gradient of $L$ holds $\pi_k$ fixed, because `compute_alpha_loss` detaches $\log \pi$.
@@ -1093,6 +1330,19 @@ def _(alpha_star, mo, q_scaled, rule, run_steps, slope):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_temperature = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_temperature])
+    return (check_temperature,)
+
+
+@app.cell(hide_code=True)
+def _(check_temperature, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_temperature.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _settings = exercise_settings()
     _target = default_target_entropy(_settings["act_dim"])
     _per_joint = _target / _settings["act_dim"]
@@ -1108,8 +1358,10 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: the Boltzmann policy maximizes F": mo.md(r"""
+            Why maximize $F$? Section 2 claims that the Boltzmann policy is the best mix of value and entropy.
+            The probabilities must add up to 1 (T2), so this is a maximum under a constraint.
             Maximize $F(\pi) = \sum_a \pi(a)\,Q(a) - \alpha \sum_a \pi(a) \log \pi(a)$ under the constraint $\sum_a \pi(a) = 1$.
-            Add a multiplier $\nu$ for the constraint. Set the derivative in $\pi(a)$ to zero:
+            Why a multiplier? It puts the constraint into the function. Add $\nu$ times the constraint, then set the derivative in $\pi(a)$ to zero:
 
             $$Q(a) - \alpha\,\big(\log \pi(a) + 1\big) + \nu = 0 \quad\Longrightarrow\quad \pi(a) = e^{Q(a)/\alpha}\, e^{\nu/\alpha - 1}.$$
 
@@ -1122,6 +1374,7 @@ def _(mo):
             The tests `test_boltzmann_maximizes_value_plus_entropy` and `test_two_grasp_peak_is_the_soft_value` search fine grids of policies.
             """),
             "Derivation: V is a soft maximum, and its slope is the policy": mo.md(r"""
+            Why bound $V$? Section 2 calls $V$ a soft maximum. The bounds say how close it stays to $\max_a Q(a)$.
             The largest term bounds the sum from both sides: $e^{\max Q/\alpha} \le \sum_a e^{Q(a)/\alpha} \le n\,e^{\max Q/\alpha}$.
             Take $\alpha \log$ of all three parts: $\max_a Q(a) \le V \le \max_a Q(a) + \alpha \log n$.
             For $\alpha \to 0$, the soft value becomes the hard maximum. The slope of $V$ in one value is the policy:
@@ -1132,6 +1385,7 @@ def _(mo):
             Tests: `test_soft_value_gradient_is_the_policy` and `test_soft_value_lies_between_the_max_and_the_max_plus_alpha_log_n`.
             """),
             "Derivation: the soft target of the SAC critic": mo.md(r"""
+            Why look at single samples? The SAC critic never sees $V$ itself. It sees one sampled action in each state.
             The soft value of a policy $\pi$ in the state $s'$ is $\mathbb{E}_{a' \sim \pi}\big[Q(s', a') - \alpha \log \pi(a' \mid s')\big] = F(\pi)$.
             `compute_critic_loss` estimates it with one sampled action $a'$: `q_next - self.alpha * next_logp`.
             At the Boltzmann policy, $\alpha \log \pi(a') = Q(a') - V$. So every sample gives the same number:
@@ -1145,13 +1399,14 @@ def _(mo):
             For a third policy, it checks the mean and the spread of the samples by Monte Carlo.
             """),
             "Derivation: the temperature rule and its speed": mo.md(rf"""
+            Why a loss for $\alpha$? SAC changes $\alpha$ by gradient steps (T4), so it needs a loss whose slope is the entropy gap.
             `compute_alpha_loss` minimizes $L = -\log\alpha \cdot \frac{{1}}{{N}} \sum_i \big(\log \pi(a_i \mid s_i) + \bar{{\mathcal{{H}}}}\big)$.
             Its slope in $\log\alpha$ is $-\frac{{1}}{{N}} \sum_i \big(\log \pi(a_i \mid s_i) + \bar{{\mathcal{{H}}}}\big)$, a Monte Carlo estimate of $\mathcal{{H}}(\pi) - \bar{{\mathcal{{H}}}}$.
             A gradient step with the step size $\lambda$ gives the rule of section 3.
             Equation 18 of Haarnoja et al. (2018b) writes $\alpha$ where the code writes $\log\alpha$.
             The slope then gets the factor $\alpha > 0$: same sign, same fixed point.
 
-            The rule stops where $\mathcal{{H}}(\pi_{{\alpha^*}}) = \bar{{\mathcal{{H}}}}$. Write $\beta = 1/\alpha$, so $\mathcal{{H}} = -\beta\,\mathbb{{E}}_\pi[Q] + \log Z$.
+            Why is the fixed point unique? The rule stops where $\mathcal{{H}}(\pi_{{\alpha^*}}) = \bar{{\mathcal{{H}}}}$. Write $\beta = 1/\alpha$, so $\mathcal{{H}} = -\beta\,\mathbb{{E}}_\pi[Q] + \log Z$.
             The derivative is $d\mathcal{{H}}/d\beta = -\beta \operatorname{{Var}}_\pi[Q]$, and so
 
             $$H' = \frac{{d\mathcal{{H}}}}{{d \log\alpha}} = \frac{{\operatorname{{Var}}_\pi[Q]}}{{\alpha^2}} > 0.$$
@@ -1160,7 +1415,7 @@ def _(mo):
             Near the fixed point, $e_{{k+1}} \approx (1 - \lambda H')\,e_k$. The error shrinks for $0 < \lambda H' < 2$.
             It changes its sign at each step for $\lambda H' > 1$.
 
-            The slope above treats $\log \pi$ as a constant: the code detaches `logp_new + self.target_entropy`.
+            Why does the detach matter? The slope above treats $\log \pi$ as a constant: the code detaches `logp_new + self.target_entropy`.
             So the rule finds the root of $\mathcal{{H}}(\pi_\alpha) = \bar{{\mathcal{{H}}}}$.
             It does not minimize $g(\alpha) = \log\alpha\,\big(\mathcal{{H}}(\pi_\alpha) - \bar{{\mathcal{{H}}}}\big)$, in which the policy moves with $\alpha$.
             At $\alpha^*$, the product rule gives $g$ the slope $\log\alpha^* \cdot H'$ in $\log\alpha$.
@@ -1170,6 +1425,7 @@ def _(mo):
             and `test_alpha_star_is_no_minimum_of_the_loss_with_a_moving_policy`.
             """),
             "Derivation: J of the repeated grasp, and the soft Bellman backup": mo.md(r"""
+            Why a task with one state? Then $J$ has a closed form to check against.
             The repeated grasp has one state. So each step adds the same mean term $F(\pi)$. The geometric series gives
 
             $$J = \sum_t \gamma^t F(\pi) = \frac{F(\pi)}{1-\gamma}, \qquad \max_\pi J = \frac{V}{1-\gamma}.$$
@@ -1182,6 +1438,7 @@ def _(mo):
             `test_soft_value_iteration_reaches_the_closed_form` runs the backup.
             """),
             "Derivation: the target entropy of the exercise": mo.md(rf"""
+            Why a continuous action? The exercise sets its target in nats for six joints, not for three grasps.
             A continuous action has a differential entropy. A Gaussian $\mathcal{{N}}(\mu, \sigma^2)$ has $\mathcal{{H}} = \tfrac12 \log(2\pi e\,\sigma^2)$.
             This entropy is negative for $\sigma < 1/\sqrt{{2\pi e}} = {gaussian_sigma_for_entropy(0.0):.3f}$.
             `SACAgent` sets $\bar{{\mathcal{{H}}}} = -\dim(a) = {_target:.0f}$ when `target_entropy` is `None`.

@@ -20,14 +20,11 @@ You build the filter in 1D for the sheet. You prove that the order of the readin
 | Time | About 2 hours |
 | After this sheet | You can update a map in log odds. You can prove why the order of readings does not matter. You can ray-cast a laser scan into a 2D grid. |
 
-```mermaid
-flowchart LR
-    Z["reading z_t at known pose x_t"] --> F["perceptual field:<br/>which cells does the beam touch?"]
-    F --> I["inverse sensor model<br/>p(m_i | z_t, x_t) per cell"]
-    I --> L["log odds update per cell<br/>l_t = l_t-1 + l(p) - l_0"]
-    L --> M["map: p = 1 - 1 / (1 + e^l)"]
-    L -->|"next reading"| F
-```
+<p align="center">
+  <img src="assets/flow_mr-s08-log-odds.png" alt="A reading z_t at a known pose x_t gives the perceptual field: the cells that the beam touches. The inverse sensor model gives p(m_i | z_t, x_t) for each cell, and the log odds update for each cell is l_t = l_t-1 + l(p) - l_0. The map is p = 1 - 1 / (1 + e^l). The next reading starts again at the perceptual field." width="870">
+</p>
+
+*Read from left to right; the arrow under the row brings the next reading back to the perceptual field.*
 
 | Term | Meaning in this lesson |
 |---|---|

@@ -226,6 +226,128 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Response log-probability is a token sum",
+         "The log-probability of a response is the sum of the log-probabilities of its tokens, "
+         "each given the tokens before it."),
+        ("T2", "Bradley-Terry: sigmoid of reward gap",
+         "The Bradley-Terry model sets the probability that a person prefers y_w to y_l to sigma(r(y_w) - r(y_l))."),
+        ("T3", "Log never above its tangent",
+         "For every positive number u, log u is at most u - 1. The two are equal only at u = 1."),
+        ("T4", "Chain rule of derivatives",
+         "The derivative of L(l_1(theta), ..., l_T(theta)) by theta is the sum over t of dL/dl_t times dl_t/dtheta."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("L", "Loss: minus log sigmoid of margin", ["T2"]),
+        ("O", "Best policy tilts the reference", ["T3"]),
+        ("R", "Scaled margin equals reward gap", ["L", "O"]),
+        ("G", "Two passes give the exact gradient", ["T1", "T4"]),
+        ("D", "Train and read a DPO run", ["R", "G"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "pi = (1, 0) and pi_ref = (0.5, 0.5). What is KL(pi || pi_ref)?",
+         "0.69 nats", ["0.00 nats", "0.50 nats", "infinite"],
+         r"$\mathrm{KL}(\pi \,\|\, \pi_{ref}) = 1 \cdot \log(1 / 0.5) = \log 2 = 0.69$ nats. The term with $\pi = 0$ adds 0. "
+         r"The answer infinite mixes up the direction: $\mathrm{KL}(\pi_{ref} \,\|\, \pi)$ is the infinite one. "
+         "The answer 0.50 subtracts probabilities instead of taking the log of their ratio. "
+         "If this was new, read [Entropy, cross-entropy and KL divergence](../foundations/08_entropy_kl.py), section 2."),
+        ("footing", "A response has two tokens with the probabilities 0.5 and 0.2. What is its log-probability?",
+         "-2.30", ["-0.36", "-1.15"],
+         r"The probabilities multiply, so the logs add: $\log 0.5 + \log 0.2 = \log 0.1 = -2.30$. "
+         r"The answer -0.36 is $\log 0.7$: it adds the probabilities. The answer -1.15 takes the mean of the two logs. "
+         "If this was new, read [Supervised fine-tuning](01_sft_masked_cross_entropy.py), section 1."),
+        ("footing", "L depends on l, and l depends on theta. dL/dl = -0.5 and dl/dtheta = 2. What is dL/dtheta?",
+         "-1", ["1.5", "-0.25", "2"],
+         "The chain rule multiplies the two slopes: -0.5 x 2 = -1. The answer 1.5 adds them. "
+         "The answer -0.25 divides them. "
+         "If this was new, read [Supervised fine-tuning](01_sft_masked_cross_entropy.py), section 2."),
+        (1, "The margin is m = 0 and beta = 0.1, without smoothing. How large is the pull on log pi(y_w)?",
+         "0.05", ["0.10", "0.00", "0.50"],
+         r"The pull is $\beta\,\sigma(-\beta m) = 0.1 \cdot 0.5 = 0.05$. The answer 0.00 expects no pull at a tie. "
+         r"But the loss falls fastest there. The answer 0.10 forgets the factor $\sigma(0) = 0.5$. The answer 0.50 forgets $\beta$."),
+        (1, "A pair has Delta_w = -10 and Delta_l = -18. How does the preference accuracy count it?",
+         "As correct", ["As wrong", "As a tie"],
+         "The accuracy reads only the margin: m = -10 - (-18) = 8 > 0. "
+         "Yet the chosen response lost probability. Its shift is -10. The loss equals the loss of the shifts 0 and -8."),
+        (2, "All three rewards grow by 1. What happens to the best policy pi*?",
+         "It stays where it is", ["It moves to the best response", "It moves to the reference"],
+         "A common term in the rewards becomes a common factor e^(1/beta). Z divides it out again. "
+         "Only reward differences move pi*, as only margins move the DPO loss."),
+        (2, "beta grows from 1 to 5, and the rewards stay. Where does pi* move?",
+         "Closer to the reference", ["Closer to the best response", "It stays where it is"],
+         "beta is the price of one nat of KL divergence. A higher price buys less distance from the reference. "
+         "The answer \"closer to the best response\" holds when beta falls."),
+        (3, "The chosen response has three tokens. Which g_t does DPO return for them?",
+         "The same g_t for all three", ["Its own g_t for each token", "A g_t for the last token only"],
+         r"$\Delta_w$ is a plain sum over the tokens (T1), so $\partial L / \partial l_t$ is the same for each of them. "
+         "The sum holds every token, not only the last one."),
+        (3, "The weights change between the two passes. What does the two-pass result give?",
+         "A mix of two models", ["The gradient of the old model", "The gradient of the new model"],
+         "The numbers g_t come from the first pass, and the slopes from the second. "
+         "The chain rule (T4) needs both at the same weights, so the sum matches neither model."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_dpo_grads_match_finite_differences():
     rng = np.random.default_rng(0)
     for _ in range(200):
@@ -353,6 +475,42 @@ def test_a_weight_change_between_the_passes_breaks_the_gradient():
     assert errors[0] < 1e-8 and errors[1] > 1e-5 and errors[1] < errors[2] < errors[3]
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Every check is exact arithmetic or a deterministic toy run: no false failure.
+    # Footing: KL((1, 0) || (0.5, 0.5)) = log 2; log 0.5 + log 0.2 = -2.30 (not log 0.7 or the mean); chain rule -1.
+    assert round(float(kl([1.0, 0.0], [0.5, 0.5])), 2) == 0.69 and abs(float(kl([1.0, 0.0], [0.5, 0.5])) - math.log(2.0)) < 1e-12
+    assert round(math.log(0.5) + math.log(0.2), 2) == -2.30 and round(math.log(0.7), 2) == -0.36
+    assert round((math.log(0.5) + math.log(0.2)) / 2.0, 2) == -1.15
+    assert abs(numeric_slope(lambda t: -0.5 * (2.0 * t), 0.3) + 1.0) < 1e-9
+    # Section 1: the pull at m = 0 is beta / 2 = 0.05; the shifts -10 and -18 give m = 8 > 0 and the loss of 0 and -8.
+    assert abs(-float(dpo_grads(0.0, 0.0, 0.1, 0.0)[0]) - 0.05) < 1e-12
+    assert -10.0 - (-18.0) == 8.0 and abs(float(dpo_loss(-10.0, -18.0, 0.1, 0.0)) - float(dpo_loss(0.0, -8.0, 0.1, 0.0))) < 1e-12
+    # Section 2: rewards + 1 leave pi* in place; beta 1 -> 5 brings pi* closer to the reference.
+    ref = reference_policy()
+    assert np.allclose(optimal_policy(ref, (2.0, 1.0, 3.0), 1.0), optimal_policy(ref, (1.0, 0.0, 2.0), 1.0), atol=1e-12)
+    near, far = (float(kl(optimal_policy(ref, (1.0, 0.0, 2.0), b), ref)) for b in (5.0, 1.0))
+    assert 0.0 < near < far
+    # Section 3: one g_t for all tokens of a response; a weight change between the passes matches neither model.
+    rows = two_pass((0.6, -0.4), 1.0)["rows"]
+    assert len({round(r["g"], 12) for r in rows if r["response"] == "chosen"}) == 1
+    mixed = two_pass((0.6, -0.4), 1.0, 0.5)["grad"][0]
+    for t1 in (0.6, 1.1):
+        assert abs(mixed - numeric_slope(lambda x: pair_loss((x, -0.4), 1.0), t1)) > 1e-3
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -401,18 +559,64 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The preference margin
 
+    People label pairs, not rewards. How can a loss learn from the single word "better"?
+    The Bradley-Terry model (T2) turns a difference of two rewards into a preference probability.
+    But DPO has no reward model, so it needs a reward that the policy itself provides.
     One preference pair holds a prompt $x$, a chosen response $y_w$ and a rejected response $y_l$.
     The reference policy $\pi_{ref}$ is a frozen copy of the model from before the training.
-    DPO measures how far training moved each response away from this copy:
+    DPO measures how far training moved each response away from this copy. Each log-probability is a sum over tokens (T1):
 
     $$\Delta_w = \log \frac{\pi_\theta(y_w \mid x)}{\pi_{ref}(y_w \mid x)}, \qquad
       \Delta_l = \log \frac{\pi_\theta(y_l \mid x)}{\pi_{ref}(y_l \mid x)}, \qquad m = \Delta_w - \Delta_l.$$
 
-    The difference $m$ is the margin. The Bradley-Terry model turns a difference of two rewards into a probability.
-    It says that a person prefers $y_w$ with probability $\sigma\big(r(y_w) - r(y_l)\big)$, where $\sigma(u) = 1/(1 + e^{-u})$.
+    The difference $m$ is the margin. The Bradley-Terry model
+    says that a person prefers $y_w$ with probability $\sigma\big(r(y_w) - r(y_l)\big)$, where $\sigma(u) = 1/(1 + e^{-u})$.
     DPO uses the policy itself as the reward: $r(y) = \beta \log \big(\pi_\theta(y \mid x) / \pi_{ref}(y \mid x)\big)$.
     So the model predicts the label with probability $\sigma(\beta m)$. The loss is $-\log \sigma(\beta m)$.
     Label smoothing $\epsilon$ gives a small weight to the reversed preference, because some labels are wrong.
@@ -582,11 +786,25 @@ def _(loss_now, margin_now, margin_widget, mo, pull_l, pull_w):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_margin = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_margin])
+    return (check_margin,)
+
+
+@app.cell(hide_code=True)
+def _(check_margin, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_margin.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The policy that DPO aims at
 
+    Section 1 used $\beta \log(\pi_\theta/\pi_{ref})$ as a reward, without a reason. Why this form, and where does training end?
     Suppose that each response has a true reward $R(y)$. We want a high average reward, but we want to stay near the reference.
-    The KL divergence measures how far a policy is from the reference, in nats. It is 0 only for equal policies.
+    The KL divergence measures how far a policy is from the reference, in nats. It is 0 only for equal policies (T3, third derivation).
     The number $\beta$ is the price of one nat:
 
     $$J(\pi) = \mathbb{E}_{y \sim \pi}[R(y)] - \beta\, \mathrm{KL}(\pi \,\|\, \pi_{ref}), \qquad
@@ -738,9 +956,24 @@ def _(mo, target_kl, target_policy, target_reward, target_rewards, target_widget
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_target = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_target])
+    return (check_target,)
+
+
+@app.cell(hide_code=True)
+def _(check_target, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_target.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. A custom loss in two passes
 
+    Sections 1 and 2 give the loss. But the service computes gradients only on its own GPUs.
+    How can a loss in your own process train the model there?
     The trainer is the copy of the model that gets gradients. It runs on remote GPUs. Your loss runs in your own process.
     DPO needs no generator, the copy of the model that samples. The documentation describes four steps for a custom loss:
 
@@ -751,7 +984,7 @@ def _(mo):
     | `custom_forward_backward` | trainer | It runs the model again and backpropagates $\sum_t g_t\, l_t$ with $g_t$ constant. |
     | `optim_step` | trainer | It changes the weights. |
 
-    The chain rule says that this is enough. The loss depends on the weights only through the numbers $l_t$:
+    The chain rule (T4) says that this is enough. The loss depends on the weights only through the numbers $l_t$:
 
     $$\frac{\partial L}{\partial \theta} = \sum_t \frac{\partial L}{\partial l_t}\, \frac{\partial l_t}{\partial \theta}
       = \sum_t g_t\, \frac{\partial l_t}{\partial \theta}.$$
@@ -872,7 +1105,7 @@ def _(mo, pass_widget, passes, true_slope):
     **Observe.** The shifts are $\Delta_w = {_dw:.3f}$ and $\Delta_l = {_dl:.3f}$, so $m = {_m:.3f}$.
     The accuracy counts this pair as {_correct}.
     Two passes give $\partial L/\partial\theta_1 = {_g:+.4f}$. A central difference of the loss gives ${true_slope:+.4f}$. {_verdict}
-    Each $\Delta$ is a plain sum over tokens, so DPO gives one $g_t$ to all tokens of a response.
+    Each $\Delta$ is a plain sum over tokens (T1). So DPO gives one $g_t$ to all tokens of a response.
     Both responses hold the token "end". The chosen response pushes it up, and the rejected response pushes it down.
 
     A built-in loss needs one forward pass and one backward pass. A custom loss needs a second forward pass.
@@ -881,6 +1114,19 @@ def _(mo, pass_widget, passes, true_slope):
     Source: the documentation on [loss functions](https://docs.together.ai/docs/post-training/loss-functions) and
     [custom loss functions](https://docs.together.ai/docs/post-training/custom-loss-functions).
     """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    check_passes = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_passes])
+    return (check_passes,)
+
+
+@app.cell(hide_code=True)
+def _(check_passes, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_passes.value)})
     return
 
 
@@ -897,13 +1143,15 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: the pull on the two responses": mo.md(r"""
+            Why differentiate by $u$? The loss depends on the two shifts only through $u$.
             Write $u = \beta(\Delta_w - \Delta_l)$. The logistic function has the slope $\sigma'(u) = \sigma(u)\,\sigma(-u)$.
             So $\frac{d}{du}\big[-\log\sigma(u)\big] = -\sigma(-u)$ and $\frac{d}{du}\big[-\log\sigma(-u)\big] = \sigma(u)$.
             The smoothed loss adds them with the weights $1 - \epsilon$ and $\epsilon$:
 
             $$\frac{dL}{du} = -(1 - \epsilon)\,\sigma(-u) + \epsilon\,\sigma(u) = \sigma(u) - (1 - \epsilon).$$
 
-            The last step uses $\sigma(-u) = 1 - \sigma(u)$. The chain rule gives the factor $\beta$ for $\Delta_w$ and $-\beta$ for $\Delta_l$:
+            The last step uses $\sigma(-u) = 1 - \sigma(u)$. Why the chain rule (T4)? The shifts reach the loss only through $u$.
+            The chain rule gives the factor $\beta$ for $\Delta_w$ and $-\beta$ for $\Delta_l$:
 
             $$\frac{\partial L}{\partial \Delta_w} = \beta\big(\sigma(u) - 1 + \epsilon\big) = -\frac{\partial L}{\partial \Delta_l}.$$
 
@@ -913,6 +1161,7 @@ def _(mo):
             Tests: `test_dpo_grads_match_finite_differences`, `test_loss_is_the_bradley_terry_likelihood`.
             """),
             "Derivation: the finite optimum under label smoothing": mo.md(r"""
+            Why look for a zero slope? Without smoothing, the slope never vanishes. With smoothing it can.
             Set $dL/du = \sigma(u) - (1 - \epsilon) = 0$. Then $\sigma(u) = 1 - \epsilon$. Solve $1/(1 + e^{-u}) = 1 - \epsilon$ for $u$:
 
             $$e^{-u} = \frac{\epsilon}{1 - \epsilon} \quad \Longrightarrow \quad \beta m = \log\frac{1 - \epsilon}{\epsilon}.$$
@@ -923,17 +1172,19 @@ def _(mo):
             Tests: `test_smoothed_loss_has_its_minimum_at_the_closed_form`, `test_smoothing_is_the_mean_loss_under_flipped_labels`.
             """),
             "Derivation: the best policy for a reward and a price": mo.md(r"""
+            Why solve for the reward? Then $J$ becomes a distance to $\pi^*$, and a distance has a clear minimum.
             Take $\pi^*(y) = \pi_{ref}(y)\,e^{R(y)/\beta}/Z$ and solve it for the reward: $R(y) = \beta\log\frac{\pi^*(y)}{\pi_{ref}(y)} + \beta\log Z$.
             Insert this into $J(\pi)$. The two terms with $\log\pi_{ref}$ cancel:
 
             $$J(\pi) = \mathbb{E}_{\pi}\Big[\beta\log\frac{\pi^*}{\pi_{ref}} + \beta\log Z - \beta\log\frac{\pi}{\pi_{ref}}\Big]
               = \beta\log Z - \beta\,\mathrm{KL}(\pi \,\|\, \pi^*).$$
 
-            A KL divergence is never negative, and it is 0 only for $\pi = \pi^*$. So $\pi^*$ is the only maximum, with $J(\pi^*) = \beta\log Z$.
+            Why is a KL divergence never negative? T3 with $u = \pi^*(y)/\pi(y)$ gives $-\mathrm{KL}(\pi \,\|\, \pi^*) \le \sum_y (\pi^*(y) - \pi(y)) = 0$.
+            So a KL divergence is never negative, and it is 0 only for $\pi = \pi^*$. So $\pi^*$ is the only maximum, with $J(\pi^*) = \beta\log Z$.
             Take any small change of the policy at $\pi^*$. $J$ does not change to first order, so $d\,\mathbb{E}[R] = \beta\, d\,\mathrm{KL}$.
             That is the slope of the magenta line on the frontier.
 
-            Now take many Bradley-Terry labels for one pair. The first response wins with the share $\sigma(R_1 - R_2)$.
+            Why does training on pairs find $\pi^*$? Take many Bradley-Terry labels (T2) for one pair. The first response wins with the share $\sigma(R_1 - R_2)$.
             The mean loss is the smoothed loss with $1 - \epsilon = \sigma(R_1 - R_2)$. Its minimum is $\beta m = R_1 - R_2$.
             $\pi^*$ reaches this minimum for every pair at the same time.
             A real model shares weights between responses, so it can miss this point.
@@ -941,8 +1192,10 @@ def _(mo):
             `test_beta_is_the_slope_of_the_frontier`.
             """),
             "Derivation: why the two passes are exact": mo.md(r"""
+            Why a helper function? The trainer can only backpropagate a weighted sum of log-probabilities.
             The loss is a function of the numbers $l_1, \dots, l_T$, and each $l_t$ is a function of the weights $\theta$.
             Define the helper $H(\theta) = \sum_t g_t\, l_t(\theta)$ with constant numbers $g_t$. Its gradient is $\sum_t g_t\, \partial l_t/\partial\theta$.
+            Why choose these $g_t$? The chain rule (T4) needs the slopes of $L$ at the same weights.
             Choose $g_t = \partial L/\partial l_t$ at the weights $\theta_0$ of the first pass. Then at $\theta_0$
 
             $$\nabla H(\theta_0) = \sum_t \frac{\partial L}{\partial l_t}\bigg|_{\theta_0} \frac{\partial l_t}{\partial\theta}\bigg|_{\theta_0} = \nabla L(\theta_0).$$

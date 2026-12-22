@@ -2,7 +2,7 @@
 
 ## Overview
 
-These 81 [marimo](https://marimo.io) notebooks teach the mathematics under robot learning.
+These 146 [marimo](https://marimo.io) notebooks teach the mathematics under robot learning.
 The topics are linear algebra, estimation, mapping, control and reinforcement learning.
 More topics are learning from demonstrations, language models, vision-language-action models and one balancing robot.
 In each notebook, the formula is the control.
@@ -23,16 +23,11 @@ Each notebook follows the Feynman technique: explain, compare, do, observe, teac
 | **Gap check.** | Read again the part that you could not explain. |
 | Recall | Answer 5 or 6 questions from memory. The recall app asks them again after some days. |
 
-```mermaid
-flowchart LR
-    I[Idea and formula] --> D[Drag a number in the formula]
-    D --> P[Plot and live numbers change]
-    P --> T[Analogy, Do, Observe]
-    T --> V[Derivation and its test]
-    V --> B[Teach back, then Gap check]
-    B -->|a gap| I
-    B --> R[Recall cards: recall app or Anki]
-```
+<p align="center">
+  <img src="assets/flow_im-learning-loop.png" alt="Start with the idea and its formula, drag a number in the formula, watch the plot and the live numbers change, work through Analogy, Do and Observe, open the derivation and its test, then Teach back and Gap check. A gap sends you back to the idea; the recall cards (recall app or Anki) come last." width="920">
+</p>
+
+*Read from left to right; a gap found in the teach-back step sends you back to the idea.*
 
 The color of a draggable number gives its role.
 The same color has the same role in every notebook and in every plot.
@@ -58,28 +53,25 @@ The same color has the same role in every notebook and in every plot.
 
 ## Core Architecture
 
-```mermaid
-flowchart TD
-    C[curriculum.json: paths, titles, lesson links, status] --> N[Notebooks: 7 areas]
-    N -->|check.py| K[8 checks: PASS or FAIL]
-    N -->|check.py --wasm| S[pages: one HTML page for each notebook]
-    N -->|recall/build_deck.py| DK[recall/deck.json and recall/deck.tsv]
-    DK --> RA[recall/recall.py: the recall app]
-    DK --> AN[Anki import]
-    C -->|deploy/build_site.py| W[Static web site]
-    L[site_links.py: the links of a page] --> S
-    L --> W
-```
+<p align="center">
+  <img src="assets/flow_im-architecture.png" alt="curriculum.json holds the paths, titles, lesson links and status of the notebooks in 7 areas. check.py runs the checks of a notebook (PASS or FAIL); check.py --wasm builds one HTML page for each notebook; recall/build_deck.py writes recall/deck.json and deck.tsv for the recall app and Anki; deploy/build_site.py builds the static web site. site_links.py gives the links of a page." width="770">
+</p>
+
+*Read from left to right: the notebooks give the checks, the pages and the recall deck; curriculum.json and site_links.py also feed the web site.*
 
 | Path | Content |
 |---|---|
 | [`foundations/`](foundations/) | 8 notebooks: matrices, rotations, derivatives, Bayes rule, Gaussians, sampling, least squares, entropy. |
-| [`robotics/`](robotics/) | 21 notebooks: motion and sensor models, filters, mapping, SLAM, scan matching, LiDAR-inertial odometry, planning, control, MPPI. |
-| [`rl/`](rl/) | 11 notebooks: MDPs, value iteration, bandits, TD learning, Q-learning, policy gradients, PPO, soft RL, offline RL, motion tracking rewards. |
+| [`robotics/`](robotics/) | 27 notebooks: motion and sensor models, filters, mapping, SLAM, scan matching, LiDAR-inertial odometry, planning, control, MPPI, stereo visual odometry. |
+| [`rl/`](rl/) | 14 notebooks: MDPs, value iteration, bandits, TD learning, Q-learning, policy gradients, PPO, soft RL, offline RL, motion tracking rewards. |
 | [`learning/`](learning/) | 5 notebooks: imitation learning, action tokens, diffusion and flow matching, success rates, attention. |
 | [`linear_algebra/`](linear_algebra/) | 8 notebooks: linear systems, LU, rank and null space, Gram-Schmidt and QR, minimum-norm MPC, regression, root finding, Hessian and optimization. |
 | [`math_for_robotics/`](math_for_robotics/) | 9 notebooks: projection theorem, recursive and weighted least squares, QR least squares, Schur complement, minimum-variance estimator, SVD, Newton-Raphson, contraction mapping. |
 | [`ballbot/`](ballbot/) | 8 notebooks on one ball-balancing robot: motor and gearbox, motor heat, planar dynamics, omniwheels, IMU tilt, filtering, balance control, steering. |
+| [`post_training/`](post_training/) | 9 notebooks: SFT, LoRA, DPO, GRPO, policy losses, distillation, multi-turn episodes, sampling temperature, GDPO. |
+| [`vla/`](vla/) | 3 notebooks: pi0, pi0-FAST and pi0.5 of openpi. |
+| [`mlsys/`](mlsys/) | 6 notebooks: roofline, training memory, quantization, all-reduce, serving queues, edge budget. |
+| [`real2sim2real/`](real2sim2real/) | 46 notebooks: the stages and tools of the real-to-sim-to-real testbed, the robots and the policy. |
 | `pages/` | One single-file HTML page for each notebook. `check.py --wasm` writes them; they are not in git. |
 | [`recall/`](recall/) | The deck builder `build_deck.py`, the deck and the recall app `recall.py`. |
 | [`curriculum.json`](curriculum.json) | The notebook list: path, title, formulas, lesson links, status. Other documents link to these paths. |
@@ -132,6 +124,11 @@ On 2026-12-09, all 71 notebooks have the status `done`.
 | 20 | [The linear solve of MPC: Schur complement and preconditioned CG](robotics/20_pcg_mpc.py) | [`fundamentals/gpu_mpc/README.md`](../fundamentals/gpu_mpc/README.md) |
 | 21 | [LiDAR-inertial odometry: IMU drift, point-to-plane updates, degeneracy](robotics/21_lidar_inertial_odometry.py) | [`integrations/plain_slam/README.md`](../integrations/plain_slam/README.md) |
 | 22 | [Which camera motion shows the focal length](robotics/22_focal_from_motion.py) | [`integrations/vipe/README.md`](../integrations/vipe/README.md) |
+| 23 | [Stereo depth: disparity, metres and the square law](robotics/23_stereo_depth.py) | [`integrations/stereo_vo/README.md`](../integrations/stereo_vo/README.md), [`integrations/stereo_vo/numpy_vo/geometry.py`](../integrations/stereo_vo/numpy_vo/geometry.py) |
+| 24 | [Lucas-Kanade tracking: following a corner from frame to frame](robotics/24_klt_tracking.py) | [`integrations/stereo_vo/numpy_vo/frontend.py`](../integrations/stereo_vo/numpy_vo/frontend.py), [`integrations/stereo_vo/README.md`](../integrations/stereo_vo/README.md) |
+| 25 | [Motion from stereo points: RANSAC and the inlier threshold](robotics/25_ransac_pnp.py) | [`integrations/stereo_vo/README.md`](../integrations/stereo_vo/README.md), [`integrations/stereo_vo/numpy_vo/pnp.py`](../integrations/stereo_vo/numpy_vo/pnp.py) |
+| 26 | [Sliding-window bundle adjustment: Schur complement and marginalization](robotics/26_sliding_window_ba.py) | [`integrations/stereo_vo/README.md`](../integrations/stereo_vo/README.md), [`integrations/stereo_vo/numpy_vo/window_ba.py`](../integrations/stereo_vo/numpy_vo/window_ba.py) |
+| 27 | [Measuring a visual odometry: drift, ATE and RPE](robotics/27_vo_metrics.py) | [`integrations/stereo_vo/evaluate.py`](../integrations/stereo_vo/evaluate.py), [`integrations/vipe/drone/gt_metrics.py`](../integrations/vipe/drone/gt_metrics.py) |
 
 #### Reinforcement learning (`rl/`)
 
@@ -176,6 +173,7 @@ The notebooks carry the theory of the lesson [LLM post-training on your own GPUs
 | 06 | [Distillation: forward KL, reverse KL and the per-token teacher signal](post_training/06_distillation_kl.py) | [`reinforcement_learning/post_training/README.md`](../reinforcement_learning/post_training/README.md), [`reinforcement_learning/post_training/losses.py`](../reinforcement_learning/post_training/losses.py) |
 | 07 | [Multi-turn episodes, stale policies and the price of waiting](post_training/07_multi_turn_stale_policies.py) | [`reinforcement_learning/post_training/README.md`](../reinforcement_learning/post_training/README.md), [`reinforcement_learning/post_training/losses.py`](../reinforcement_learning/post_training/losses.py) |
 | 08 | [Sampling temperature: a push that comes from the length of the answers](post_training/08_sampling_temperature.py) | [`reinforcement_learning/post_training/README.md`](../reinforcement_learning/post_training/README.md), [`reinforcement_learning/post_training/local_session.py`](../reinforcement_learning/post_training/local_session.py) |
+| 09 | [GDPO: one normalization for each reward, and the reward scale as a hidden weight](post_training/09_gdpo_multi_reward.py) | [`reinforcement_learning/gdpo/README.md`](../reinforcement_learning/gdpo/README.md), [`reinforcement_learning/gdpo/advantages.py`](../reinforcement_learning/gdpo/advantages.py) |
 
 #### Vision-language-action models (`vla/`)
 
@@ -232,6 +230,76 @@ The topics follow ROB 311 "How to Build Robots and Make Them Move" of Michigan R
 | 06 | [Filtering: moving average, low-pass and the complementary filter](ballbot/06_filtering.py) | [`fundamentals/closed_loop/kalman.py`](../fundamentals/closed_loop/kalman.py), [`interactive_math/robotics/06_kalman_1d.py`](../interactive_math/robotics/06_kalman_1d.py) |
 | 07 | [Balance control: a PD loop on the tilt, its drift, delay and duty limit](ballbot/07_balance_control.py) | [`fundamentals/closed_loop/pid.py`](../fundamentals/closed_loop/pid.py), [`interactive_math/robotics/14_pid_control.py`](../interactive_math/robotics/14_pid_control.py), [`interactive_math/robotics/15_lqr.py`](../interactive_math/robotics/15_lqr.py) |
 | 08 | [Steering: speed loop, the course rules and a square path](ballbot/08_steering.py) | [`fundamentals/closed_loop/README.md`](../fundamentals/closed_loop/README.md), [`interactive_math/robotics/16_mpc.py`](../interactive_math/robotics/16_mpc.py) |
+
+#### Machine learning systems (`mlsys/`)
+
+The topics follow the book Machine Learning Systems (harvard-edge/cs249r_book). The notebooks cite the book and hold no book text.
+
+| No. | Notebook | Lesson in this repository |
+|---|---|---|
+| 01 | [Iron Law and roofline: which wall stops a kernel](mlsys/01_iron_law_roofline.py) | [`integrations/mlsysbook/README.md`](../integrations/mlsysbook/README.md), [`integrations/policy_api/edge/roofline.py`](../integrations/policy_api/edge/roofline.py) |
+| 02 | [Training memory: what fills the GPU](mlsys/02_training_memory.py) | [`integrations/mlsysbook/README.md`](../integrations/mlsysbook/README.md), [`vla/lingbot_vla/README.md`](../vla/lingbot_vla/README.md) |
+| 03 | [Quantization: step, zero point and rounding error](mlsys/03_quantization.py) | [`integrations/mlsysbook/README.md`](../integrations/mlsysbook/README.md), [`integrations/modelopt_inference/README.md`](../integrations/modelopt_inference/README.md) |
+| 04 | [Data parallelism and the ring AllReduce](mlsys/04_allreduce_data_parallel.py) | [`integrations/mlsysbook/README.md`](../integrations/mlsysbook/README.md), [`integrations/serving_reliability/README.md`](../integrations/serving_reliability/README.md) |
+| 05 | [Serving: batching, queues and Little's law](mlsys/05_serving_queues.py) | [`integrations/mlsysbook/README.md`](../integrations/mlsysbook/README.md), [`integrations/serving_reliability/README.md`](../integrations/serving_reliability/README.md) |
+| 06 | [On the robot: latency budget, bandwidth floor and power](mlsys/06_edge_budget.py) | [`integrations/mlsysbook/README.md`](../integrations/mlsysbook/README.md), [`integrations/policy_api/edge/README.md`](../integrations/policy_api/edge/README.md) |
+
+#### Real-to-sim-to-real (`real2sim2real/`)
+
+The notebooks teach the testbed of [`real2sim2real/`](../real2sim2real/README.md), stage by stage and tool by tool. Its section "Learn the theory" gives the reading order.
+
+| No. | Notebook | Lesson in this repository |
+|---|---|---|
+| 01 | [The real2sim2real benchmark: one question for each stage](real2sim2real/01_benchmark_map.py) | [`real2sim2real/README.md`](../real2sim2real/README.md), [`real2sim2real/core/bundle.py`](../real2sim2real/core/bundle.py) |
+| 02 | [Cameras and frames: intrinsics, camera_from_world, y-up against z-up](real2sim2real/02_cameras_frames.py) | [`real2sim2real/core/frames.py`](../real2sim2real/core/frames.py), [`real2sim2real/plugins/capture.py`](../real2sim2real/plugins/capture.py) |
+| 03 | [Poses from photos: reprojection error, triangulation and the lost scale](real2sim2real/03_poses_sfm.py) | [`real2sim2real/plugins/poses_colmap.py`](../real2sim2real/plugins/poses_colmap.py), [`real2sim2real/plugins.yaml`](../real2sim2real/plugins.yaml) |
+| 04 | [The metric world: Umeyama scale, RANSAC floor, gravity](real2sim2real/04_metric_world.py) | [`real2sim2real/core/geometry.py`](../real2sim2real/core/geometry.py), [`real2sim2real/plugins/metric.py`](../real2sim2real/plugins/metric.py) |
+| 05 | [Reconstruction in the chain: PSNR, depth AbsRel and the dense depth loss](real2sim2real/05_recon_depth_loss.py) | [`real2sim2real/plugins/recon_gsplat.py`](../real2sim2real/plugins/recon_gsplat.py), [`real2sim2real/experiments/recon_sweep.py`](../real2sim2real/experiments/recon_sweep.py) |
+| 06 | [Segmentation: text to box to mask, and IoU](real2sim2real/06_segmentation_masks.py) | [`real2sim2real/plugins/segment_florence_sam2.py`](../real2sim2real/plugins/segment_florence_sam2.py), [`real2sim2real/plugins/segment_assets.py`](../real2sim2real/plugins/segment_assets.py) |
+| 07 | [Assets: carving, the support prism and convex parts](real2sim2real/07_assets_convex.py) | [`real2sim2real/plugins/segment_assets.py`](../real2sim2real/plugins/segment_assets.py), [`real2sim2real/tests/test_assets_hull.py`](../real2sim2real/tests/test_assets_hull.py) |
+| 08 | [Physics: mass from density, inertia, and the settle test](real2sim2real/08_physics_mass_settle.py) | [`real2sim2real/plugins/segment_assets.py`](../real2sim2real/plugins/segment_assets.py), [`real2sim2real/plugins/export.py`](../real2sim2real/plugins/export.py) |
+| 09 | [A grasp by friction alone: the lift rule, the friction test and the safety factor](real2sim2real/09_friction_grasp.py) | [`real2sim2real/robots/g1.py`](../real2sim2real/robots/g1.py), [`real2sim2real/experiments/g1_manip.py`](../real2sim2real/experiments/g1_manip.py) |
+| 10 | [The no-shortcut audit: what a shortcut is and how the guard finds it](real2sim2real/10_no_shortcut_audit.py) | [`real2sim2real/core/audit.py`](../real2sim2real/core/audit.py), [`real2sim2real/tests/test_export_audit.py`](../real2sim2real/tests/test_export_audit.py) |
+| 11 | [The G1 walking controller: observation, gait clock and tracking error](real2sim2real/11_g1_walking.py) | [`real2sim2real/robots/g1_loco/layout.py`](../real2sim2real/robots/g1_loco/layout.py), [`real2sim2real/robots/g1_loco/env.py`](../real2sim2real/robots/g1_loco/env.py) |
+| 12 | [From demonstrations to a policy: the data, the baselines and the pilot](real2sim2real/12_demos_to_policy.py) | [`real2sim2real/robots/tidybot.py`](../real2sim2real/robots/tidybot.py), [`real2sim2real/plugins/robot_tidybot.py`](../real2sim2real/plugins/robot_tidybot.py) |
+| 13 | [Evaluation: success rates, Wilson intervals and held-out seeds](real2sim2real/13_evaluation.py) | [`real2sim2real/policy/rollout.py`](../real2sim2real/policy/rollout.py), [`real2sim2real/robots/g1_loco/evaluate.py`](../real2sim2real/robots/g1_loco/evaluate.py) |
+| 14 | [From a splat to a USD stage: one Gaussian as data, and the frame change](real2sim2real/14_splat_to_usd.py) | [`real2sim2real/core/gaussian_data.py`](../real2sim2real/core/gaussian_data.py), [`real2sim2real/plugins/export_isaac.py`](../real2sim2real/plugins/export_isaac.py) |
+| 15 | [Two Gaussian formats for Isaac Sim: NuRec volume and ParticleField](real2sim2real/15_usd_gaussian_schemas.py) | [`real2sim2real/plugins/export_isaac.py`](../real2sim2real/plugins/export_isaac.py), [`real2sim2real/results/isaac_usd_export_kitchen.json`](../real2sim2real/results/isaac_usd_export_kitchen.json) |
+| 20 | [ARKit poses and LiDAR depth: what a phone capture delivers](real2sim2real/20_arkit_lidar_capture.py) | [`real2sim2real/core/capture.py`](../real2sim2real/core/capture.py), [`real2sim2real/plugins/capture.py`](../real2sim2real/plugins/capture.py) |
+| 21 | [COLMAP structure from motion: matches, the epipolar constraint, incremental mapping](real2sim2real/21_colmap_sfm.py) | [`real2sim2real/plugins/poses_colmap.py`](../real2sim2real/plugins/poses_colmap.py), [`real2sim2real/plugins.yaml`](../real2sim2real/plugins.yaml) |
+| 22 | [Depth Anything 3 metric depth: canonical depth, focal scaling and the median ratio](real2sim2real/22_depth_anything_metric.py) | [`real2sim2real/plugins/metric_mono.py`](../real2sim2real/plugins/metric_mono.py), [`real2sim2real/plugins.yaml`](../real2sim2real/plugins.yaml) |
+| 23 | [Florence-2 phrase grounding: a box written as words](real2sim2real/23_florence2_grounding.py) | [`real2sim2real/plugins/segment_florence_sam2.py`](../real2sim2real/plugins/segment_florence_sam2.py), [`real2sim2real/plugins.yaml`](../real2sim2real/plugins.yaml) |
+| 24 | [SAM 2.1 masks from a box: logits, three candidates and the choice](real2sim2real/24_sam2_masks.py) | [`real2sim2real/plugins/segment_florence_sam2.py`](../real2sim2real/plugins/segment_florence_sam2.py), [`real2sim2real/plugins.yaml`](../real2sim2real/plugins.yaml) |
+| 30 | [Gaussian splatting: project a 3D Gaussian, blend the splats](real2sim2real/30_gaussian_splatting.py) | [`real2sim2real/README.md`](../real2sim2real/README.md), [`real2sim2real/plugins/recon_gsplat.py`](../real2sim2real/plugins/recon_gsplat.py) |
+| 31 | [Ray tracing Gaussian particles (3DGRT): hits, hit order, transmittance](real2sim2real/31_3dgrt_ray_tracing.py) | [`real2sim2real/README.md`](../real2sim2real/README.md), [`real2sim2real/plugins/artifixer_scene.py`](../real2sim2real/plugins/artifixer_scene.py) |
+| 32 | [The unscented transform of 3DGUT for a distorted camera](real2sim2real/32_3dgut_unscented.py) | [`real2sim2real/README.md`](../real2sim2real/README.md), [`real2sim2real/plugins/artifixer_scene.py`](../real2sim2real/plugins/artifixer_scene.py) |
+| 33 | [Why sparse captures fail on extrapolated views](real2sim2real/33_sparse_views.py) | [`real2sim2real/README.md`](../real2sim2real/README.md), [`real2sim2real/plugins/artifixer_scene.py`](../real2sim2real/plugins/artifixer_scene.py) |
+| 34 | [Flow matching from an opacity-mixed source: keep the seen, fill the empty](real2sim2real/34_artifixer_opacity_mixing.py) | [`real2sim2real/README.md`](../real2sim2real/README.md), [`real2sim2real/plugins/artifixer_scene.py`](../real2sim2real/plugins/artifixer_scene.py) |
+| 35 | [Chunks, KV cache, sinks and drift of the autoregressive video fixer](real2sim2real/35_artifixer_autoregressive.py) | [`real2sim2real/README.md`](../real2sim2real/README.md), [`real2sim2real/plugins/artifixer_scene.py`](../real2sim2real/plugins/artifixer_scene.py) |
+| 36 | [ArtiFixer3D distillation: generated views back into one splat](real2sim2real/36_artifixer3d_distillation.py) | [`real2sim2real/plugins/refine_artifixer.py`](../real2sim2real/plugins/refine_artifixer.py), [`real2sim2real/plugins/recon_3dgrut.py`](../real2sim2real/plugins/recon_3dgrut.py) |
+| 40 | [MuJoCo soft contact: solref, solimp, the cone and impratio](real2sim2real/40_mujoco_soft_contact.py) | [`real2sim2real/plugins/export.py`](../real2sim2real/plugins/export.py), [`real2sim2real/robots/g1.py`](../real2sim2real/robots/g1.py) |
+| 41 | [Convex hulls and convex parts: monotone chain, volume, CoACD](real2sim2real/41_convex_hull_decomposition.py) | [`real2sim2real/robots/tidybot.py`](../real2sim2real/robots/tidybot.py), [`real2sim2real/plugins/segment_assets.py`](../real2sim2real/plugins/segment_assets.py) |
+| 42 | [MJCF and URDF export: free joints, inertia and quaternion order](real2sim2real/42_mjcf_urdf_export.py) | [`real2sim2real/plugins/export.py`](../real2sim2real/plugins/export.py), [`real2sim2real/plugins/segment_assets.py`](../real2sim2real/plugins/segment_assets.py) |
+| 43 | [The settle test: 5 s of physics as a scene check](real2sim2real/43_settle_test.py) | [`real2sim2real/plugins/export.py`](../real2sim2real/plugins/export.py), [`real2sim2real/plugins/segment_assets.py`](../real2sim2real/plugins/segment_assets.py) |
+| 50 | [Where the robot stands: the table box, the reach ring and a random layout](real2sim2real/50_where_the_robot_stands.py) | [`real2sim2real/robots/tidybot.py`](../real2sim2real/robots/tidybot.py), [`real2sim2real/plugins/robot_tidybot.py`](../real2sim2real/plugins/robot_tidybot.py) |
+| 51 | [Turning without fear: quaternions, slerp and a frame that looks at a point](real2sim2real/51_rotations_quaternions.py) | [`real2sim2real/robots/tidybot.py`](../real2sim2real/robots/tidybot.py), [`real2sim2real/robots/g1.py`](../real2sim2real/robots/g1.py) |
+| 52 | [Moving the hand to a point: small steps, a damper and a resting pose](real2sim2real/52_hand_to_point_ik.py) | [`real2sim2real/robots/tidybot.py`](../real2sim2real/robots/tidybot.py), [`real2sim2real/robots/g1.py`](../real2sim2real/robots/g1.py) |
+| 53 | [Soft motors: a spring, a damper and the sag of a heavy hand](real2sim2real/53_soft_motors_pd.py) | [`real2sim2real/robots/tidybot.py`](../real2sim2real/robots/tidybot.py), [`real2sim2real/robots/g1.py`](../real2sim2real/robots/g1.py) |
+| 54 | [Holding by friction: two fingers, the friction cone, remove and hold](real2sim2real/54_friction_hold.py) | [`real2sim2real/robots/hold.py`](../real2sim2real/robots/hold.py), [`real2sim2real/robots/tidybot.py`](../real2sim2real/robots/tidybot.py) |
+| 55 | [The scripted teacher: a plan of phases, and why only good examples count](real2sim2real/55_scripted_expert.py) | [`real2sim2real/robots/tidybot.py`](../real2sim2real/robots/tidybot.py), [`real2sim2real/robots/g1.py`](../real2sim2real/robots/g1.py) |
+| 56 | [Learning to walk by trial and error: a score card, a coach and small steps](real2sim2real/56_ppo_trial_and_error.py) | [`real2sim2real/robots/g1_loco/env.py`](../real2sim2real/robots/g1_loco/env.py), [`real2sim2real/robots/g1_loco/train.py`](../real2sim2real/robots/g1_loco/train.py) |
+| 57 | [Walking with surprises: moving arms, a heavy hand and a push](real2sim2real/57_walking_with_surprises.py) | [`real2sim2real/robots/g1_loco/env.py`](../real2sim2real/robots/g1_loco/env.py), [`real2sim2real/robots/g1_loco/arms.py`](../real2sim2real/robots/g1_loco/arms.py) |
+| 58 | [Practice in many worlds at once, then pack the walker into a small file](real2sim2real/58_many_worlds_onnx.py) | [`real2sim2real/robots/g1_loco/train.py`](../real2sim2real/robots/g1_loco/train.py), [`real2sim2real/robots/g1_loco/bench.py`](../real2sim2real/robots/g1_loco/bench.py) |
+| 59 | [Sim2sim: the walker meets a second simulator](real2sim2real/59_sim2sim.py) | [`real2sim2real/robots/g1_loco/player.py`](../real2sim2real/robots/g1_loco/player.py), [`real2sim2real/robots/g1_loco/evaluate.py`](../real2sim2real/robots/g1_loco/evaluate.py) |
+| 60 | [From recorded episodes to a training set: frames, changes and a common scale](real2sim2real/60_lerobot_dataset.py) | [`real2sim2real/policy/to_lerobot.py`](../real2sim2real/policy/to_lerobot.py), [`real2sim2real/policy/openpi_r2s.py`](../real2sim2real/policy/openpi_r2s.py) |
+| 61 | [pi0.5 in one picture: a model that sees and reads, and an expert for motion](real2sim2real/61_pi05_picture.py) | [`real2sim2real/policy/openpi_r2s.py`](../real2sim2real/policy/openpi_r2s.py), [`real2sim2real/policy/rollout.py`](../real2sim2real/policy/rollout.py) |
+| 62 | [Flow matching: an action chunk drawn out of noise](real2sim2real/62_flow_matching_chunk.py) | [`real2sim2real/policy/openpi_r2s.py`](../real2sim2real/policy/openpi_r2s.py), [`real2sim2real/policy/rollout.py`](../real2sim2real/policy/rollout.py) |
+| 63 | [LoRA: teach a big model with small extra parts](real2sim2real/63_lora_small_parts.py) | [`real2sim2real/policy/openpi_r2s.py`](../real2sim2real/policy/openpi_r2s.py) |
+| 64 | [The closed loop: look, act, look again, and count only real successes](real2sim2real/64_closed_loop_rollout.py) | [`real2sim2real/policy/rollout.py`](../real2sim2real/policy/rollout.py), [`real2sim2real/robots/tidybot.py`](../real2sim2real/robots/tidybot.py) |
+| 70 | [A soft rope from springs: the PhysTwin spring-mass model](real2sim2real/70_spring_mass_soft_body.py) | [`real2sim2real/softbody_eval/README.md`](../real2sim2real/softbody_eval/README.md), [`real2sim2real/softbody_eval/run_eval.py`](../real2sim2real/softbody_eval/run_eval.py) |
+| 71 | [Splats that follow the springs: skinning a soft object](real2sim2real/71_splats_follow_the_springs.py) | [`real2sim2real/softbody_eval/README.md`](../real2sim2real/softbody_eval/README.md) |
+| 72 | [Does the simulator rank policies like the robot? Intervals, Pearson r and MMRV](real2sim2real/72_sim_real_rank_agreement.py) | [`real2sim2real/softbody_eval/README.md`](../real2sim2real/softbody_eval/README.md), [`real2sim2real/softbody_eval/metrics.py`](../real2sim2real/softbody_eval/metrics.py) |
+
 
 ## Prerequisites
 
@@ -370,7 +438,7 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 
 | Item | Value |
 |---|---|
-| Cards | `recall/deck.json`: 298 cards from 46 notebooks. |
+| Cards | `recall/deck.json`: 948 cards from 146 notebooks. |
 | Schedule | 5 boxes. A known card moves up one box. It comes back after 2, 4, 8, then 16 days. A missed card goes back to box 1 and comes back the next day. |
 | Progress | `~/.interactive_math/recall_state.json`, outside the repository. |
 
@@ -388,13 +456,13 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 "$IM/venv/bin/python" interactive_math/recall/build_deck.py
 ```
 
-The script prints `298 cards from 46 notebooks` and writes `recall/deck.json` and `recall/deck.tsv`.
+The script prints `948 cards from 146 notebooks` and writes `recall/deck.json` and `recall/deck.tsv`.
 The id of a card comes from its notebook path and its question.
 Thus the recall app keeps the progress of a card when its question stays the same.
 
 ### Anki deck
 
-`recall/deck.tsv` holds the same 268 cards for [Anki](https://apps.ankiweb.net).
+`recall/deck.tsv` holds the same 948 cards for [Anki](https://apps.ankiweb.net).
 
 1. In Anki, select File, then Import.
 2. Select `interactive_math/recall/deck.tsv`.

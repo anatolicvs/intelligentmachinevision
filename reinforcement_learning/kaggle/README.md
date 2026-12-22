@@ -33,18 +33,11 @@ These items have no notebook:
 
 ## Core Architecture
 
-```mermaid
-flowchart LR
-    R["Files of the repository<br/>(ours, Apache-2.0)"] --> B["build_notebooks.py"]
-    B --> N["Notebook<br/>%%writefile cells,<br/>no stored output"]
-    N --> W["lesson_src/<br/>our files"]
-    C["Course repository<br/>one fixed commit,<br/>no license"] -->|download at run time| L
-    W --> L["Laboratory folder<br/>in the temporary folder"]
-    F["course_fills.json<br/>our lines"] --> L
-    L --> T["Tests, grids,<br/>reports"]
-    T --> K["compare_results.py<br/>against the numbers<br/>of the repository"]
-    K --> O["results/<br/>summary JSON, figures,<br/>progress files"]
-```
+<p align="center">
+  <img src="assets/flow_rl-kaggle-build.png" alt="build_notebooks.py reads files of the repository (ours, Apache-2.0) and writes a notebook with %%writefile cells and no stored output. The notebook writes our files to lesson_src/, which goes into the laboratory folder in the temporary folder. The course repository, at one fixed commit and with no license, is downloaded at run time into the same folder; course_fills.json adds our lines. The laboratory runs the tests, grids and reports. compare_results.py compares them with the numbers of the repository and writes results/: summary JSON, figures and progress files." width="920">
+</p>
+
+*Read the top row from left to right: it holds only our files. The lower row adds the course files for the PPO notebook.*
 
 The offline RL notebook uses only the top row: all its code is ours.
 The PPO notebook needs the exercises, the environment and the arm model of the course.

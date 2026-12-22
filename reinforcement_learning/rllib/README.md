@@ -83,32 +83,11 @@ Numbers of the upstream code carry the file and line. Facts of the docs carry th
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart LR
-  subgraph Job["Slurm job: one Ray cluster"]
-    subgraph Driver["Driver: Algorithm.train()"]
-      TS["training_step()"]
-    end
-    subgraph ER["Env runners (1 CPU each)"]
-      E1["MuJoCo env + RLModule (inference)<br/>MeanStdFilter connector"]
-      E2["... N env runners"]
-    end
-    subgraph LG["LearnerGroup (1 GPU each)"]
-      L1["Learner 1: loss + optimizer"]
-      L2["Learner M: DDP copy"]
-    end
-    TS -- "sample (PPO, SAC: wait;<br/>APPO: no wait)" --> E1
-    TS --> E2
-    E1 -- "episodes" --> L1
-    E2 -- "episodes" --> L2
-    L1 <-- "all-reduce" --> L2
-    L1 -- "weights + weights_seq_no" --> TS
-    TS -- "weights" --> E1
-  end
-  ER -. "Ray metrics agent :8090" .-> P["Prometheus (Bearer token)"]
-  LG -.-> P
-  P --> G["Grafana dashboard<br/>grafana/rllib_dashboard.json"]
-```
+<p align="center">
+  <img src="assets/flow_rl-rllib-architecture.png" alt="One Slurm job holds one Ray cluster. The driver runs Algorithm.train() and training_step(). It asks the env runners (1 CPU each: a MuJoCo env, the RLModule for inference and the MeanStdFilter connector) for samples: PPO and SAC wait for them, APPO does not wait. It also sends them the weights. The env runners send episodes to the learners of the LearnerGroup (1 GPU each): learner 1 has the loss and the optimizer, learner M is a DDP copy, and the learners all-reduce their gradients. Learner 1 sends the weights and weights_seq_no back to the driver. The Ray metrics agent on port 8090 gives the metrics of env runners and learners to Prometheus (Bearer token), and the Grafana dashboard grafana/rllib_dashboard.json shows them." width="660">
+</p>
+
+*Solid arrows run inside the Slurm job; dashed arrows carry the metrics of env runners and learners. PPO and SAC wait for the samples, APPO does not.*
 
 PPO samples from all env runners, waits, trains several epochs, then sends new weights.
 APPO does not wait. Each env runner samples with the weights it has. The learner trains on what arrives.

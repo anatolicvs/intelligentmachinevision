@@ -216,6 +216,132 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Unit circle: cos and sin",
+         r"On the unit circle, the point at the angle $\theta$ counterclockwise from the x axis is $(\cos\theta, \sin\theta)$."),
+        ("T2", "A turn keeps sums and multiples",
+         r"A turn $R$ about the origin sends $p_x e_1 + p_y e_2$ to $p_x\,R e_1 + p_y\,R e_2$."),
+        ("T3", "Dot product: cosine of the angle",
+         "The dot product of two unit vectors is the cosine of the angle between them."),
+        ("T4", "Pose: origin and turned axes",
+         r"A frame with the pose $(x, y, \theta)$ has its origin at $t = (x, y)$ and its axes along $R(\theta)\,e_1$ and $R(\theta)\,e_2$."),
+        ("T5", "Product: the right factor acts first",
+         r"Every matrix product acts on a vector from the right: $A\,B\,x = A\,(B\,x)$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("R", "Columns of R: the turned axes", ["T1", "T2"]),
+        ("I", "Transpose undoes the turn", ["R", "T3"]),
+        ("C", "Pose matrix: chain and invert", ["I", "T4", "T5"]),
+        ("O", "Order matters, even for 3D turns", ["C", "T5"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Where on the unit circle is the point at 90° counterclockwise from the x axis?",
+         "(0, 1)", ["(1, 0)", "(0, -1)"],
+         r"The point at the angle $\theta$ is $(\cos\theta, \sin\theta)$ (T1), with $\cos 90^\circ = 0$ and $\sin 90^\circ = 1$. "
+         "The answer (1, 0) swaps cosine and sine. The answer (0, -1) turns clockwise. "
+         "If this was new, read Strang, *Introduction to Linear Algebra* (5th edition), section 1.2."),
+        ("footing", "Two unit vectors stand at a right angle. What is their dot product?",
+         "0", ["1", "-1"],
+         r"The dot product of two unit vectors is the cosine of their angle (T3), and $\cos 90^\circ = 0$. "
+         "The answer 1 is the dot product of a unit vector with itself. The answer -1 belongs to opposite vectors. "
+         "If this was new, read Strang, *Introduction to Linear Algebra* (5th edition), section 1.2."),
+        ("footing", "A = R(90°) turns, and B = diag(2, 1) stretches along x. Where does A B send (1, 0)?",
+         "(0, 2)", ["(0, 1)", "(2, 0)"],
+         r"$A\,B\,x = A\,(B\,x)$ (T5): $B$ stretches $(1, 0)$ to $(2, 0)$, then $A$ turns it to $(0, 2)$. "
+         r"The answer (0, 1) lets $A$ act first: that is $B\,A\,x$. The answer (2, 0) forgets $A$. "
+         "If this was new, read [Matrices as maps](01_linear_maps.py), section 1."),
+        (1, "R(90°) turns the point p = (1, 2). Where does it land?",
+         "(-2, 1)", ["(2, -1)", "(2, 1)"],
+         r"$R(90^\circ)$ has the columns $(0, 1)$ and $(-1, 0)$ (T1). "
+         r"So $R\,p = 1 \cdot (0, 1) + 2 \cdot (-1, 0) = (-2, 1)$ (T2). "
+         r"The answer (2, -1) turns clockwise: that is $R^\top p$. The answer (2, 1) swaps the coordinates, a mirror."),
+        (1, "You know R p for a turn R by 30°. Which product gives back p?",
+         "R^T times R p", ["R times R p", "-R times R p"],
+         r"The columns of $R$ have unit length and stand at a right angle (T3). So $R^\top R = I$. "
+         r"The answer $R\,R\,p$ turns twice as far: it returns $p$ only for a half turn. "
+         r"The minus sign adds a half turn, so $-R\,R\,p$ misses $p$ as well."),
+        (2, "A robot stands at (1, 0) with heading 90°. Where is the world origin in the robot frame?",
+         "(0, 1)", ["(-1, 0)", "(0, -1)"],
+         r"The inverse pose has the offset $-R^\top t$ (second derivation). Here $R^\top t = (0, -1)$, so $-R^\top t = (0, 1)$. "
+         r"The answer $(-1, 0)$ is $-t$: it forgets to turn the offset into the robot frame. "
+         "The answer (0, -1) drops the minus sign."),
+        (2, "You swap the product: T_BL T_WB instead of T_WB T_BL. What changes?",
+         "Only the offset", ["Only the heading", "Nothing"],
+         "Turns in the plane commute, so the headings add in both orders. "
+         r"The offsets differ: $R_1 t_2 + t_1$ against $R_2 t_1 + t_2$ (second derivation). "
+         "The answer 'nothing' holds for plane turns, not for poses."),
+        (3, "Both angles are 10°, with the gap φ. You set both angles to 5°. What happens to φ?",
+         "It drops to about a quarter", ["It drops to about a half", "It stays the same"],
+         r"For small angles $\varphi \approx |\alpha\beta|$, the small-angle law. Halve both factors, and the product drops to a quarter. "
+         "The answer 'a half' treats the gap as linear in the angles."),
+        (3, "Which pair of turns in space commutes for every choice of the two angles?",
+         "Two turns about one axis", ["A turn about x and one about y", "Any two small turns"],
+         "Two turns about one axis add their angles, as turns in the plane do. "
+         "Turns about x and y commute only in the exceptions of section 3. "
+         r"Small turns nearly commute, but their gap is about $|\alpha\beta|$, not 0."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_rotation_matches_complex_multiplication():
     # Independent route: a turn by theta multiplies x + iy by e^(i theta).
     # Seeded points and exact identities: a correct helper never fails (false-failure probability 0).
@@ -425,6 +551,56 @@ def test_tips_differ_by_less_than_the_gap():
             assert tip_angle_deg(alpha, beta) <= order_gap_deg(alpha, beta) + 1e-9
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the point at 90 degrees, and the two misreadings (cosine and sine swapped, clockwise turn).
+    e1 = np.array([1.0, 0.0])
+    assert np.allclose(rotation(90.0) @ e1, (0.0, 1.0), atol=1e-15)
+    assert np.allclose(rotation(-90.0) @ e1, (0.0, -1.0), atol=1e-15)
+    # Footing: the columns of a turn are unit vectors at a right angle, so their dot product is 0.
+    R = rotation(37.0)
+    assert abs(R[:, 0] @ R[:, 1]) < 1e-15 and abs(R[:, 0] @ R[:, 0] - 1.0) < 1e-15 and abs(R[:, 0] @ -R[:, 0] + 1.0) < 1e-15
+    # Footing: A B (1, 0) with A = R(90), B = diag(2, 1) is (0, 2); B A (1, 0) is (0, 1).
+    A, B = rotation(90.0), np.diag([2.0, 1.0])
+    assert np.allclose(A @ B @ e1, (0.0, 2.0), atol=1e-15) and np.allclose(B @ A @ e1, (0.0, 1.0), atol=1e-15)
+    # Section 1: R(90) (1, 2) = (-2, 1); R^T (1, 2) = (2, -1).
+    p = np.array([1.0, 2.0])
+    assert np.allclose(rotation(90.0) @ p, (-2.0, 1.0), atol=1e-15)
+    assert np.allclose(rotation(90.0).T @ p, (2.0, -1.0), atol=1e-15)
+    # Section 1: R^T undoes R(30); R and -R do not; R R gives back p only for a half turn.
+    R = rotation(30.0)
+    assert np.allclose(R.T @ R @ p, p, atol=1e-15)
+    assert not np.allclose(R @ R @ p, p, atol=1e-3) and not np.allclose(-R @ R @ p, p, atol=1e-3)
+    assert np.allclose(rotation(180.0) @ rotation(180.0) @ p, p, atol=1e-12)
+    # Section 2: the robot at (1, 0) with heading 90. R^T t = (0, -1), and the world origin sits at (0, 1).
+    T = se2(1.0, 0.0, 90.0)
+    assert np.allclose(T[:2, :2].T @ T[:2, 2], (0.0, -1.0), atol=1e-15)
+    assert np.allclose(invert(T)[:2, 2], (0.0, 1.0), atol=1e-15)
+    assert np.allclose(apply(invert(T), (0.0, 0.0)), (0.0, 1.0), atol=1e-15)
+    # Section 2: the swapped product of the start poses has the same heading but another offset.
+    t_wb, t_bl = se2(1.0, 0.5, 45.0), se2(0.2, 0.0, 180.0)
+    turn = (pose_of(t_wb @ t_bl)[2] - pose_of(t_bl @ t_wb)[2]) % 360.0
+    assert min(turn, 360.0 - turn) < 1e-9 and np.linalg.norm(swap_shift(t_wb, t_bl)) > 0.1
+    # Section 3: halving both angles from 10 to 5 degrees cuts the gap to about a quarter.
+    assert abs(order_gap_deg(5.0, 5.0) / order_gap_deg(10.0, 10.0) - 0.25) < 2e-3
+    # Section 3: two turns about x commute for every pair of angles; turns about x and y, also small ones, do not.
+    for a, b in [(30.0, 70.0), (-45.0, 120.0), (5.0, 5.0)]:
+        assert np.max(np.abs(rot_x(a) @ rot_x(b) - rot_x(b) @ rot_x(a))) < 1e-12
+    assert order_gap_deg(60.0, 40.0) > 1.0 and order_gap_deg(5.0, 5.0) > 0.1
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -461,13 +637,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the text to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. A rotation turns every point and keeps its length
 
+    The robot turns, and the points it sees must turn with it. Which matrix turns every point by one angle?
     A rotation $R(\theta)$ turns every point about the origin by the same angle $\theta$, counterclockwise.
-    The x axis $e_1$ lands at $R e_1 = (\cos\theta, \sin\theta)$. The y axis $e_2$ lands at $R e_2 = (-\sin\theta, \cos\theta)$.
-    These two vectors are the columns of $R(\theta)$. They keep unit length and stay at a right angle.
-    Entry $(i, j)$ of $R^\top R$ is the dot product of columns $i$ and $j$: 1 on the diagonal, 0 elsewhere.
+    The x axis $e_1$ lands at $R e_1 = (\cos\theta, \sin\theta)$ (T1). The y axis $e_2$ lands at $R e_2 = (-\sin\theta, \cos\theta)$.
+    A turn keeps sums and multiples (T2), so these two vectors are the columns of $R(\theta)$.
+    They keep unit length and stay at a right angle. How do you undo the turn?
+    Entry $(i, j)$ of $R^\top R$ is the dot product of columns $i$ and $j$ (T3): 1 on the diagonal, 0 elsewhere.
     So $R^\top R = I$, and the transpose undoes the turn: $R^{-1} = R^\top = R(-\theta)$.
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -592,16 +813,31 @@ def _(mo, turn_R, turn_p, turn_rp):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_turn = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_turn])
+    return (check_turn,)
+
+
+@app.cell(hide_code=True)
+def _(check_turn, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_turn.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. One matrix for a pose: chain frames, invert a pose
 
-    A robot at the pose $(x, y, \theta)$ has its origin at $t = (x, y)$ in the world.
+    The laser reports a point in its own frame, but the map needs it in the world frame. How do you get there?
+    A robot at the pose $(x, y, \theta)$ has its origin at $t = (x, y)$ in the world (T4).
     Its x and y axes point along $R e_1$ and $R e_2$, the columns of $R(\theta)$ from section 1.
     A point $p = (p_x, p_y)$ in the robot frame sits at $t + p_x\,R e_1 + p_y\,R e_2 = R\,p + t$ in the world.
     So the pose turns the coordinates by $R(\theta)$, then shifts them by $t$.
+    A turn and a shift are two steps, and a chain of frames would pile them up. One matrix for both would help.
     Append a 1 to the point, $\tilde p = (p_x, p_y, 1)$. Then one 3x3 matrix does both steps: $T\,\tilde p = (R\,p + t,\ 1)$.
     $T_{AB}$ takes coordinates in frame $B$ to coordinates in frame $A$.
-    Frames chain by one product, and the inner letters cancel. The closed form of the inverse goes back:
+    Frames chain by one product (T5), and the inner letters cancel. The closed form of the inverse goes back:
 
     $$T = \begin{bmatrix} R & t \\ 0 & 1 \end{bmatrix}, \qquad T_{AC} = T_{AB}\,T_{BC}, \qquad T^{-1} = \begin{bmatrix} R^\top & -R^\top t \\ 0 & 1 \end{bmatrix}.$$
 
@@ -785,10 +1021,25 @@ def _(l_w, mo, t_bl, t_wb):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_pose = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_pose])
+    return (check_pose,)
+
+
+@app.cell(hide_code=True)
+def _(check_pose, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_pose.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. In 3D the order of two turns matters
 
-    In space a rotation turns about an axis. $R_x(\alpha)$ turns about the x axis, and $R_y(\beta)$ about the y axis:
+    Section 2 showed that the order of two poses matters. In the plane, the order of two turns does not.
+    Is that still true in space? In space a rotation turns about an axis.
+    $R_x(\alpha)$ turns about the x axis, and $R_y(\beta)$ about the y axis:
 
     $$R_x(\alpha) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\alpha & -\sin\alpha \\ 0 & \sin\alpha & \cos\alpha \end{bmatrix}, \qquad R_y(\beta) = \begin{bmatrix} \cos\beta & 0 & \sin\beta \\ 0 & 1 & 0 \\ -\sin\beta & 0 & \cos\beta \end{bmatrix}.$$
 
@@ -796,7 +1047,7 @@ def _(mo):
     Your fingers then curl in the direction of a positive turn.
     In the plane two turns commute: $R(a)\,R(b) = R(a + b) = R(b)\,R(a)$. In space they do not commute in general.
     The exceptions are two turns about one axis, a turn by $0^\circ$, and two half turns about perpendicular axes.
-    The product $R_x R_y\,p$ turns $p$ about the y axis first, then about the fixed x axis.
+    The product $R_x R_y\,p$ turns $p$ about the y axis first (T5), then about the fixed x axis.
     The two orders differ by a turn of angle $\varphi$, the gap.
     For small angles, $\varphi \approx |\alpha\beta|$ with both angles in radians. This is the small-angle law.
     A tool points straight up, along $e_z$. Where does its tip end after each order?
@@ -930,27 +1181,42 @@ def _(gap, mo, order, tip_xy, tip_yx):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_order = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_order])
+    return (check_order,)
+
+
+@app.cell(hide_code=True)
+def _(check_order, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_order.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the columns of R(θ)": mo.md(r"""
+            Why start with the two axes? A turn keeps sums and multiples (T2), so the axes fix every point.
             The x axis $e_1 = (1, 0)$ turned by $\theta$ lands at $(\cos\theta, \sin\theta)$.
-            This is the definition of cosine and sine on the unit circle.
+            This is the definition of cosine and sine on the unit circle (T1).
             The y axis is the x axis turned by $90^\circ$. It lands at $(\cos(\theta + 90^\circ), \sin(\theta + 90^\circ)) = (-\sin\theta, \cos\theta)$.
-            A turn is linear, so it sends $p = p_x e_1 + p_y e_2$ to the same mix of the turned axes:
+            A turn is linear (T2), so it sends $p = p_x e_1 + p_y e_2$ to the same mix of the turned axes:
 
             $$R(\theta)\,p = p_x \begin{bmatrix} \cos\theta \\ \sin\theta \end{bmatrix} + p_y \begin{bmatrix} -\sin\theta \\ \cos\theta \end{bmatrix}.$$
 
-            In the complex plane the same turn is a product: $(p_x + i\,p_y)\,e^{i\theta}$.
+            Is there a second route to check this? In the complex plane the same turn is a product: $(p_x + i\,p_y)\,e^{i\theta}$.
             `test_rotation_matches_complex_multiplication` checks $R(\theta)\,p$ against this product.
-            A small turn $d\theta$ moves $p$ at a right angle to its radius: $dp = J\,p\,d\theta$ with $J = R(90^\circ)$.
+            A third route builds the turn from many small ones. A small turn $d\theta$ moves $p$ at a right angle to its radius: $dp = J\,p\,d\theta$ with $J = R(90^\circ)$.
             `test_many_small_turns_build_the_rotation` multiplies $2^{20}$ such steps and lands on $R(\theta)$.
             """),
             "Derivation: the chain and the closed-form inverse": mo.md(r"""
-            Frame $C$ has the pose $(R, t)$ in frame $B$. Its axes are the columns of $R$, and its origin is $t$.
+            Why a product? Each frame knows only its pose in the next frame, so a point must pass through them in turn.
+            Frame $C$ has the pose $(R, t)$ in frame $B$. Its axes are the columns of $R$, and its origin is $t$ (T4).
             A point with coordinates $p_C$ in frame $C$ sits at $p_B = R\,p_C + t$ in frame $B$, as in section 2.
             With a 1 appended this reads $\tilde p_B = T_{BC}\,\tilde p_C$.
-            Frame $A$ sees the point at $\tilde p_A = T_{AB}\,\tilde p_B = T_{AB}\,T_{BC}\,\tilde p_C$. So $T_{AC} = T_{AB}\,T_{BC}$.
-            Multiply the blocks:
+            Frame $A$ sees the point at $\tilde p_A = T_{AB}\,\tilde p_B = T_{AB}\,T_{BC}\,\tilde p_C$ (T5). So $T_{AC} = T_{AB}\,T_{BC}$.
+            What does the product hold? Multiply the blocks:
 
             $$\begin{bmatrix} R_1 & t_1 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} R_2 & t_2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} R_1 R_2 & R_1 t_2 + t_1 \\ 0 & 1 \end{bmatrix}.$$
 
@@ -958,6 +1224,7 @@ def _(mo):
             The offsets differ: $T_1 T_2$ has $R_1 t_2 + t_1$, and $T_2 T_1$ has $R_2 t_1 + t_2$.
             So the swapped product shifts every point by the same vector, $(R_2 - I)\,t_1 - (R_1 - I)\,t_2$.
             `test_swapped_order_only_shifts_the_point` checks this shift with complex numbers.
+            Why no general 3x3 inverse? Section 1 already undoes the turn with $R^\top$.
             For the inverse, solve $p_A = R\,p_B + t$ for $p_B$: $p_B = R^\top (p_A - t) = R^\top p_A - R^\top t$.
             Read off the blocks: $T^{-1}$ has $R^\top$ in the corner and $-R^\top t$ as its offset.
             In PoRA, `se2_compose(a, b)` returns the pose of $T(a)\,T(b)$, and `se2_inverse(p)` returns the pose of $T(p)^{-1}$.
@@ -965,7 +1232,8 @@ def _(mo):
             `test_plane_turns_commute_but_poses_do_not` checks the order effect on a case you can do by hand.
             """),
             "Derivation: the order gap in 3D": mo.md(r"""
-            Start with small turns. All angles are in radians here.
+            Why start with small turns? Their products expand into short sums, and the sums compare term by term.
+            All angles are in radians here.
             A small turn by $\alpha$ about x moves a point $p$ by $\alpha\,e_x \times p$.
             Write this as $\alpha\,J_x\,p$. $J_y$ and $J_z$ do the same for the y and z axes.
             On the x-y plane, $J_z$ acts like $J$ in the first derivation.
@@ -979,7 +1247,7 @@ def _(mo):
             The gap is about $|\alpha\beta|$: halve both angles, and the gap drops to a quarter.
             `test_commutator_of_small_turns_is_a_turn_about_z` checks $J_x J_y - J_y J_x = J_z$ and this limit with the helpers.
 
-            Unit quaternions give the exact gap.
+            Why quaternions? The expansion holds only for small angles. Unit quaternions give the exact gap.
             A unit quaternion $q = (\cos\tfrac{\alpha}{2},\ \sin\tfrac{\alpha}{2}\,u)$ turns by $\alpha$ about the unit axis $u$.
             The product of two quaternions turns like the product of the two matrices (Solà 2017, arXiv:1711.02508).
             Write $c_a = \cos\tfrac{\alpha}{2}$, $s_a = \sin\tfrac{\alpha}{2}$, and the same for $\beta$. The Hamilton product gives

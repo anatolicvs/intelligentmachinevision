@@ -371,6 +371,124 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Softmax weights: positive, sum 1",
+         r"The softmax weights $a_i = e^{s_i} / \sum_j e^{s_j}$ are positive and sum to 1."),
+        ("T2", "Dot product: lengths times cosine",
+         r"$q \cdot k = \lvert q \rvert\,\lvert k \rvert \cos\theta$, where $\theta$ is the angle between $q$ and $k$."),
+        ("T3", "Independent variances add",
+         r"The variance of a sum of independent variables is the sum of their variances, "
+         r"and $\operatorname{Var}(cX) = c^2 \operatorname{Var}(X)$."),
+        ("T4", "Chain rule multiplies derivatives",
+         "The derivative of a function of a function is the product of the two derivatives."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("O", "Output is a weighted average", ["T1"]),
+        ("S", "Longer query, sharper weights", ["T1", "T2"]),
+        ("V", "Raw score variance grows like d", ["T3"]),
+        ("J", "One-hot softmax passes no gradient", ["T1", "T4"]),
+        ("G", "Scaled scores keep attention trainable", ["O", "S", "V", "J"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Two scores, 0 and ln 3, go through a softmax. What weight does the second score get?",
+         "0.75", ["1", "0.50", "3"],
+         r"$e^{\ln 3} / (e^0 + e^{\ln 3}) = 3/4$ (T1). The answer 1 gives all weight to the larger score. "
+         "3 forgets to divide by the sum. "
+         "If this was new, read [Policy gradient](../rl/06_policy_gradient.py), section 1."),
+        ("footing", "q has length 2 and k has length 3. The angle between them is 60 degrees. What is q · k?",
+         "3", ["6", "5.2", "0"],
+         r"$2 \cdot 3 \cdot \cos 60^\circ = 6 \cdot 0.5 = 3$ (T2). 6 forgets the angle. 5.2 uses the sine. "
+         "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
+        ("footing", "Four independent terms each have the variance 1. What is the variance of their sum?",
+         "4", ["2", "1", "16"],
+         "Variances of independent terms add: 1 + 1 + 1 + 1 = 4 (T3). "
+         "2 is the standard deviation of the sum. 16 squares the count. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        (1, "Four keys are visible. The mask now hides keys 3 and 4. What happens to the ratio a1 / a2?",
+         "It stays the same", ["It becomes larger than before", "It becomes smaller than before"],
+         r"$a_1/a_2 = e^{s_1 - s_2}$ needs only the two scores. "
+         "The mask removes terms from the shared denominator, so both weights grow by the same factor. "
+         "'Larger than before' assumes that key 1 takes the freed weight alone."),
+        (1, "You drag the query length r to 0. Where does the output o land?",
+         "At the mean of the visible values", ["At the value of the nearest key", "At the largest visible value",
+                                               "At 0 cm"],
+         r"With $q = 0$ every score is 0, so every visible weight is $1/t$ (T1). "
+         "The output is the plain mean of the visible values. "
+         "'The nearest key' is the opposite limit: a long query."),
+        (2, "q and k have d = 256 independent entries with mean 0 and variance 1. "
+            "What is the standard deviation of q · k?",
+         "16", ["256", "1", "128"],
+         r"$\operatorname{Var}(q \cdot k) = d = 256$ (T3), so the standard deviation is $\sqrt{256} = 16$. "
+         "256 is the variance, not the standard deviation. 1 is the value after the scale by the square root of d."),
+        (2, "A colleague widens a head from d = 64 to d = 256 and removes the scale. "
+            "What happens to the gradient through the softmax for most queries?",
+         "It shrinks", ["It grows", "It stays the same"],
+         r"The scores spread $\sqrt{d}$ times more, so most softmax rows become almost one-hot. "
+         "Then the Jacobian is almost 0 (last derivation, T4). "
+         "'It grows' looks at the few queries with two close top scores."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_matrix_form_equals_a_loop_over_queries():
     # Brute force: one query at a time, with math.exp and plain Python sums.
     rng = np.random.default_rng(0)
@@ -712,6 +830,43 @@ def test_top_weight_matches_an_independent_sampler():
     assert weight_stats(query_key_scores(1024, 40_000, 16, seed=7)[0], 1024, 0.0)["top"] > 0.95
 
 
+@app.function
+def test_quiz_answers():
+    # Footing 1: softmax of (0, ln 3) gives (0.25, 0.75).
+    assert np.allclose(softmax([0.0, math.log(3.0)]), [0.25, 0.75], rtol=0.0, atol=1e-12)
+    # Footing 2: |q| |k| cos 60 deg = 3 with explicit vectors; 6 without the angle; 5.2 with the sine.
+    q, k = query_vector(2.0, 0.0), query_vector(3.0, 60.0)
+    assert abs(float(q @ k) - 3.0) < 1e-12 and abs(6.0 * math.sin(math.radians(60.0)) - 5.2) < 0.01
+    # Footing 3: the variance of a sum of four independent terms of variance 1 is 4 (dot_variance counts them).
+    assert dot_variance(4) == 4.0 and math.sqrt(dot_variance(4)) == 2.0
+    # Section 1: hiding keys 3 and 4 keeps a1 / a2; r = 0 gives the mean of the visible values.
+    full, masked = read_tokens(1.5, 60.0, 4), read_tokens(1.5, 60.0, 2)
+    assert abs(full["a"][0] / full["a"][1] - masked["a"][0] / masked["a"][1]) < 1e-12
+    _, values = demo_tokens()
+    assert abs(read_tokens(0.0, 60.0, 4)["o"] - float(np.mean(values))) < 1e-12
+    assert abs(read_tokens(0.0, 60.0, 2)["o"] - float(np.mean(values[:2]))) < 1e-12
+    # Section 2: d = 256 gives the raw spread 16 and the variance 256; the scale brings it to 1.
+    assert score_spread(256, 0.0) == 16.0 and dot_variance(256) == 256.0 and score_spread(256, 0.5) == 1.0
+    # Section 2: without the scale, the median score gradient at d = 256 lies far below that at d = 64 with the scale.
+    # Seeded samples of 2,000 queries; the medians differ by a factor near 90, so no sampling error can swap them.
+    s6, l6 = query_key_scores(64, 2000, 16, seed=64)
+    s8, l8 = query_key_scores(256, 2000, 16, seed=256)
+    u6, u8 = np.random.default_rng(206).standard_normal((2, 2000, 16))
+    assert gradient_stats(s8, l8, u8, 256, 0.0)["score"] < 0.1 * gradient_stats(s6, l6, u6, 64, 0.5)["score"]
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -753,14 +908,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _keys, _values = demo_tokens()
     mo.md(rf"""
     ## 1. One query reads the keys
 
+    A reader must pick the tokens that matter, yet a hard pick has no gradient. So mix all tokens with soft weights.
     Each token offers a key $k_i$, what it shows, and a value $v_i$, what it gives.
     The query $q$ says what the reader looks for.
-    The score $s_i = q \cdot k_i / \sqrt{{d}}$ is large when $q$ and $k_i$ point the same way.
-    The softmax turns the scores into weights $a_i = e^{{s_i}} / \sum_j e^{{s_j}}$, positive and with the sum 1.
+    The score $s_i = q \cdot k_i / \sqrt{{d}}$ is large when $q$ and $k_i$ point the same way (T2).
+    The softmax turns the scores into weights $a_i = e^{{s_i}} / \sum_j e^{{s_j}}$, positive and with the sum 1 (T1).
     The output is the weighted average $o = \sum_i a_i v_i$.
     A mask hides a key: its score becomes $-\infty$ and its weight 0. The visible weights still sum to 1.
     With all queries as the rows of $Q$, one product gives every output: $\operatorname{{softmax}}(Q K^\top / \sqrt{{d}})\, V$.
@@ -962,13 +1161,26 @@ def _(mo, read):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_read = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_read])
+    return (check_read,)
+
+
+@app.cell(hide_code=True)
+def _(check_read, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_read.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Why divide by $\sqrt{d}$
 
-    Real attention heads are wider than the plane of section 1.
+    Section 1 used a plane, $d = 2$. Real attention heads are wider. What happens to the scores when $d$ grows?
     The action expert in `models.py` gives each head the width `d_model / n_heads`.
     Take a query and a key with $d$ independent entries of mean 0 and variance 1.
-    Each product $q_j k_j$ has variance 1, and the $d$ variances add: $\operatorname{Var}(q \cdot k) = d$.
+    Each product $q_j k_j$ has variance 1, and the $d$ variances add (T3): $\operatorname{Var}(q \cdot k) = d$.
     So the scores spread like $\sqrt{d}$. For most queries, the softmax then becomes almost one-hot: one key takes nearly all the weight.
     An almost one-hot softmax passes almost no gradient back to the scores.
     Only queries with two close top scores still pass a large one.
@@ -1135,10 +1347,24 @@ def _(head, mo, now, width_scale):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_scale = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_scale])
+    return (check_scale,)
+
+
+@app.cell(hide_code=True)
+def _(check_scale, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_scale.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _pool = pooling_demo()
     mo.accordion(
         {
             "Derivation: weights, masks and the matrix form": mo.md(r"""
+            Why check the weights first? The output is only an average if the weights are positive and sum to 1 (T1).
             Every $e^{s_i}$ is positive, so every $a_i > 0$. The sum is $\sum_i a_i = \sum_i e^{s_i} / \sum_j e^{s_j} = 1$.
             So $o = \sum_i a_i v_i$ is a weighted average. It lies between the smallest and the largest value.
 
@@ -1154,6 +1380,7 @@ def _(mo):
             The test `test_section1_matches_the_closed_form` checks the scores, weights and output of section 1.
             """),
             "Derivation: mean pooling, rounding and the margin of a verdict": mo.md(rf"""
+            Why look at a zero query? It is the limit $r = 0$ of section 1, and a text encoder uses it on purpose.
             A zero query gives every visible key the weight $1/t$, so $o$ is the plain mean of the values.
             Mean pooling in a text encoder returns this mean of the hidden states over the $T$ tokens of an instruction.
             Sentence-BERT uses it (Reimers and Gurevych 2019, arXiv:1908.10084).
@@ -1190,11 +1417,12 @@ def _(mo):
             The test `test_verdict_margin_matches_a_brute_force_search` checks the margin of section 1.
             """),
             "Derivation: the variance of a dot product": mo.md(r"""
+            Why a variance? It measures how far the scores spread, and the spread decides how sharp the softmax is.
             Write $q \cdot k = \sum_{j=1}^{d} q_j k_j$. The entries are independent, with mean 0 and variance 1.
 
             1. Each term has the mean $E[q_j]\,E[k_j] = 0$.
             2. Each term has the variance $E[q_j^2 k_j^2] = E[q_j^2]\,E[k_j^2] = 1$.
-            3. Terms with different $j$ are independent, so the variances add: $\operatorname{Var}(q \cdot k) = d$.
+            3. Terms with different $j$ are independent, so the variances add (T3): $\operatorname{Var}(q \cdot k) = d$.
             4. Division by $d^p$ divides the variance by $d^{2p}$: $d / d^{2p} = d^{1-2p}$. Only $p = 1/2$ gives 1 for every $d$.
 
             Source of these sums: Wasserman, *All of Statistics* (2004), chapter 3.
@@ -1221,6 +1449,7 @@ def _(mo):
             The test `test_standard_error_from_the_exact_fourth_moment` checks this with exact Gauss-Hermite quadrature.
             """),
             "Derivation: the gradient through the softmax and on to q and k": mo.md(r"""
+            Why differentiate the softmax? Training moves $q$ and $k$ only through the gradient that passes it (T4).
             Differentiate $a_i = e^{s_i} / \sum_k e^{s_k}$ with the quotient rule
             (Bishop, *Pattern Recognition and Machine Learning*, 2006, section 4.3.4, equation 4.106):
 
@@ -1237,7 +1466,7 @@ def _(mo):
             For two tied keys and no other weight, both are $1/2$.
             So a query with two close top scores keeps a large gain, even when the other weights vanish.
 
-            The chain rule carries the score gradient on to $q$ and $k_i$. With $s_i = q \cdot k_i / d^{p}$:
+            The chain rule (T4) carries the score gradient on to $q$ and $k_i$. With $s_i = q \cdot k_i / d^{p}$:
 
             $$\frac{\partial L}{\partial q} = \sum_i \frac{\partial L}{\partial s_i}\,\frac{k_i}{d^{p}}, \qquad \frac{\partial L}{\partial k_i} = \frac{\partial L}{\partial s_i}\,\frac{q}{d^{p}}.$$
 

@@ -18,14 +18,11 @@ We check the paper result in code: it must integrate to 1, and sampled readings 
 | Time | About 90 minutes |
 | After this sheet | You can write a likelihood, tell it from a density, add a prior, and handle the wrap of an angle. |
 
-```mermaid
-flowchart LR
-    M["place m or pose x"] --> H["expected reading:<br/>distance, bearing"]
-    H --> L["likelihood p(z given m):<br/>product of normal densities"]
-    Z["reading z"] --> L
-    L --> P["Bayes rule with a prior:<br/>p(m given z)"]
-    L --> C["checks: integral over z = 1,<br/>samples follow the density"]
-```
+<p align="center">
+  <img src="assets/flow_mr-s05-likelihood.png" alt="A place m or a pose x gives the expected reading: distance and bearing. With the reading z it gives the likelihood p(z given m), a product of normal densities. The likelihood goes into Bayes rule with a prior, p(m given z), and into two checks: the integral over z is 1, and samples follow the density." width="670">
+</p>
+
+*Read from left to right: the expected reading and the real reading meet in the likelihood.*
 
 ## Prerequisites
 

@@ -22,14 +22,11 @@ An asset from another tool brings its own units and up axis. The stage corrects 
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    F[file: bare numbers] --> M[stage metadata: metersPerUnit, upAxis]
-    M -->|Ex 1| S[metric size in metres]
-    A[asset file: own units, own up axis] -->|reference| P[referencing prim]
-    P -->|Ex 2: unitsResolve ops| S
-    S -->|Ex 3: compare with the expected size| C[cause: ok, units, up axis, stage units]
-```
+<p align="center">
+  <img src="assets/flow_pai-l01-units.png" alt="A USD file holds bare numbers. The stage metadata metersPerUnit and upAxis turn them into a metric size in metres (Ex 1). An asset file with its own units and up axis enters through a reference on a prim; the unitsResolve ops of Ex 2 bring it to the same metric size. Ex 3 compares the size with the expected size and names the cause: ok, units, up axis or stage units." width="690">
+</p>
+
+*Read the top row from left to right; the lower row reaches the same metric size through the unitsResolve ops of Ex 2.*
 
 | Term | Meaning in this lesson |
 |---|---|

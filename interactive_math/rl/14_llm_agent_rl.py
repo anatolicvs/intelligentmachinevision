@@ -251,6 +251,130 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Value: chance of success",
+         "V(s) is the chance that an episode in state s still succeeds. At the end of an episode, V is the reward R."),
+        ("T2", "Differences telescope to last minus first",
+         "In a sum of differences x(k+1) - x(k), every inner term cancels. The sum is the last x minus the first x."),
+        ("T3", "Score of a move averages zero",
+         "The score of a move, 1[right] - q, has the mean 0 under the policy: q (1 - q) + (1 - q) (0 - q) = 0."),
+        ("T4", "Bias stays, noise falls with M",
+         "The mean of M independent copies of an estimate has the mean squared error bias^2 + variance / M."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("K", "Critic credit: change of V", ["T1", "T2"]),
+        ("U", "Same mean gradient at lambda one", ["K", "T3"]),
+        ("N", "Lambda trades noise against bias", ["U", "T4"]),
+        ("S", "Small groups add baseline noise", ["T3", "T4"]),
+        ("G", "When the critic pays off", ["N", "S"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A group of 4 episodes from one start earns the rewards 1, 0, 0, 1. What is the advantage of the first one?",
+         "0.5", ["1", "-0.5"],
+         "The group method subtracts the group mean 0.5 from the reward 1. The answer 1 forgets the baseline. "
+         "If this was new, read [GRPO: the group advantage](../post_training/04_grpo_group_advantage.py), section 1."),
+        ("footing", "What does GAE with λ = 1 give as the advantage of step t?",
+         "The return minus V(s_t)", ["The TD error of step t alone", "The return alone"],
+         r"With $\lambda = 1$ the critic guesses in the middle cancel: $\hat A_t = G_t - V(s_t)$. "
+         r"The TD error alone is the case $\lambda = 0$. "
+         "If this was new, read [Generalized advantage estimation](07_gae.py), section 2."),
+        ("footing", "REINFORCE subtracts a constant b from every return. What happens to the mean of the gradient?",
+         "It stays the same", ["It shrinks as b grows", "It grows as b grows"],
+         r"The score $\nabla_\theta \log \pi_\theta(a)$ has the mean 0, so b times the score has the mean 0. "
+         "The baseline changes only the spread of the estimate. "
+         "If this was new, read [Policy gradient](06_policy_gradient.py), section 2."),
+        (1, "Start values: q = 0.8, D = 4, slips in turns 2 and 4, so R = 0. Which credit does the group method give turn 1?",
+         "-0.67", ["+0.09", "0"],
+         r"The group method gives every turn $R - V(s_0) = 0 - 0.67$. "
+         r"The answer +0.09 is the credit of the exact critic: turn 1 raised the chance of success. "
+         "The answer 0 assumes that a right move is never blamed."),
+        (1, "What do the credits of the exact critic add up to over one episode?",
+         "R - V(s_0)", ["0 in every episode", "R, the full reward"],
+         r"The credits $V(s_{k+1}) - V(s_k)$ telescope (T2), and the last value is the reward (T1). "
+         "The answer 0 mixes this up with the mean credit of one state, which is 0. "
+         "The answer R forgets the chance of success at the start."),
+        (2, "The critic knows only V(s_0), so κ = 0. You lower λ from 1 to 0 (D = 4, q = 0.6). What does the bias do?",
+         "It grows", ["It stays at 0", "It falls"],
+         r"For $\lambda < 1$ the advantage uses $\hat V(s_{k+1})$, and this value depends on the move. "
+         "A wrong critic then moves the mean: the bias grows from 0 to 0.90. "
+         "The answer 0 assumes that a critic can only remove noise."),
+        (2, "The critic is exact, so κ = 1 (D = 4, q = 0.6). Which explained variance does its log show?",
+         "About 0.24", ["Exactly 1", "Exactly 0"],
+         r"Even $\hat V = V$ leaves the variance $V(1 - V)$ of the next moves in each state. "
+         "Nobody predicts that luck. The answer 1 assumes that a perfect critic predicts every reward."),
+        (3, "You shrink the group from G = 8 to G = 2 (D = 4, q = 0.6). What happens to the noise of one episode?",
+         "It about doubles", ["It stays the same", "It grows seven times"],
+         r"The noise is $n_\infty + \text{const}/(G - 1)$: 11.9 at $G = 8$, 24.8 at $G = 2$. "
+         "Only the baseline part grows seven times. The luck of the turns stays. "
+         "The answer 'the same' assumes that an unbiased baseline adds no noise."),
+        (3, "Start values of section 3: G = 8, κ = 0.5, c = 1.26, q = 0.6. D grows from 4 to 10. Which method loses more?",
+         "The group method", ["The critic", "Both lose the same share"],
+         "The group error grows from 0.22 to 0.72, the critic error from 0.19 to 0.50. "
+         "Each group advantage carries the luck of all other turns, and a long walk has more of them. "
+         "The tempting answer 'the critic' counts its price, but the price is a fixed factor c."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def all_episodes(D, q):
     """Every possible episode: (probability, moves, states before each move, reward)."""
     done, open_ones = [], [(1.0, [], [(0, 0)])]
@@ -408,6 +532,61 @@ def test_grid_distances_match_sampled_starts():
         assert abs(d[d >= 2].mean() - float(np.arange(share.size) @ share)) < 0.04
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the group advantage of rewards 1, 0, 0, 1; GAE with lambda = 1 is the return minus the value and with
+    # lambda = 0 one TD error; any baseline R - V_hat(s) keeps the mean gradient (no bias, the same |grad J|).
+    rewards = np.array([1.0, 0.0, 0.0, 1.0])
+    assert abs(rewards[0] - rewards.mean() - 0.5) < 1e-12
+    V = walk_values(4, 0.6)
+    guess = lambda s: float(V[s])  # noqa: E731
+    for _, _, states, reward in all_episodes(4, 0.6):
+        after = [guess(s) for s in states[1:]] + [reward]
+        assert np.allclose(gae_of(states, reward, guess, 1.0), [reward - guess(s) for s in states], atol=1e-12)
+        assert np.allclose(gae_of(states, reward, guess, 0.0), np.subtract(after, [guess(s) for s in states]), atol=1e-12)
+    base = gradient_stats(4, 0.6, 1.0, 0.0)
+    for kappa in (0.5, 1.0):
+        s = gradient_stats(4, 0.6, 1.0, kappa)
+        assert s["bias"] < 1e-12 and abs(s["grad2"] - base["grad2"]) < 1e-12
+    assert abs(0.6 * (1.0 - 0.6) + (1.0 - 0.6) * (0.0 - 0.6)) < 1e-12
+    # Section 1: start values q = 0.8, D = 4, slips in turns 2 and 4. The episode fails; the group credit of every turn
+    # is -0.67, the critic credit of turn 1 is +0.09, and the critic credits add up to R - V(s_0).
+    moves, reward = play_moves({2, 4}, 4)
+    chance, group, critic = credits(moves, 4, 0.8)
+    assert reward == 0.0 and f"{group[0]:.2f}" == "-0.67" and f"{critic[0]:+.2f}" == "+0.09"
+    assert abs(critic.sum() - (reward - chance[0])) < 1e-12 and np.allclose(group, critic.sum())
+    # Section 2: D = 4, q = 0.6. With kappa = 0 the bias grows from 0 at lambda = 1 to 0.90 at lambda = 0.
+    # An exact critic shows the explained variance 0.24, not 1.
+    assert gradient_stats(4, 0.6, 1.0, 0.0)["bias"] < 1e-12 and f"{gradient_stats(4, 0.6, 0.0, 0.0)['bias']:.2f}" == "0.90"
+    assert f"{gradient_stats(4, 0.6, 1.0, 1.0)['explained']:.2f}" == "0.24"
+    # Section 3: G = 8 to G = 2 at D = 4, q = 0.6: the noise goes from 11.9 to 24.8, about twice; the baseline part
+    # grows by (8 - 1) / (2 - 1) = 7. At the start values the group error grows from 0.22 to 0.72 as D goes from 4 to 10,
+    # the critic error from 0.19 to 0.50.
+    n8, n2, exact = group_noise(4, 0.6, 8), group_noise(4, 0.6, 2), gradient_stats(4, 0.6, 1.0, 0.0)["noise"]
+    assert f"{n8:.1f}" == "11.9" and f"{n2:.1f}" == "24.8" and 1.9 < n2 / n8 < 2.2
+    assert abs((n2 - exact) / (n8 - exact) - 7.0) < 1e-9
+    M, c = lesson_settings()["batch"], cost_ratio()
+    assert f"{c:.2f}" == "1.26" and lesson_settings()["G"] == 8
+    errors = {}
+    for D in (4, 10):
+        s = gradient_stats(D, 0.6, turn_lambda(), 0.5)
+        errors[D] = (batch_error(group_noise(D, 0.6, 8), 0.0, M), batch_error(c * s["noise"], s["bias"], M))
+    assert [f"{x:.2f}" for x in (*errors[4], *errors[10])] == ["0.22", "0.19", "0.72", "0.50"]
+    assert errors[10][0] / errors[4][0] > errors[10][1] / errors[4][1]
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -455,9 +634,54 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(rf"""
     ## 1. Credit: one number for all turns, or one for each
 
+    The reward arrives only at the end, but training changes the probability of every turn. Which turns earned it?
+    A turn helps if it raises the chance of success $V(s)$ (T1). So first we need that chance in the middle of an episode.
     The goal is $D$ moves away, and the robot has $D + {lesson_settings()["slack"]}$ turns, as in the lesson.
     A right move brings it one cell closer. A slip leads one cell away, so it costs two turns. One slip is allowed, the second one is fatal.
     Let each move be right with probability $q$. Then the chance of success at the start is $V(s_0) = q^D + D\,q^{{D+1}}(1-q)$.
@@ -466,7 +690,8 @@ def _(mo):
 
     $$A_k^{{\text{{group}}}} = R - V(s_0) \quad \text{{for every turn }} k.$$
 
-    An exact critic knows the chance of success after every turn. Its credit is the change of this chance:
+    An exact critic knows the chance of success after every turn. Its credit is the change of this chance.
+    The credits are differences, so their sum keeps only the two ends (T2):
 
     $$A_k^{{\text{{critic}}}} = V(s_{{k+1}}) - V(s_k), \qquad \sum_k A_k^{{\text{{critic}}}} = R - V(s_0).$$
 
@@ -586,11 +811,25 @@ def _(credit_widget, episode, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_credit = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_credit])
+    return (check_credit,)
+
+
+@app.cell(hide_code=True)
+def _(check_credit, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_credit.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(rf"""
     ## 2. Noise against bias: how far to trust the critic
 
+    Section 1 ends with a puzzle: both methods are right on average (T3). So what does the critic buy?
     Training averages the policy gradient over a batch. Two errors can spoil this average.
-    *Noise* falls with more episodes. *Bias* stays.
+    *Noise* falls with more episodes. *Bias* stays (T4). A critic can lower the first and add the second.
 
     The critic is a network in training. The toy gives it a share $\kappa$ of the truth. With $\kappa = 0$ it knows only $V(s_0)$, like a group mean.
     Generalized advantage estimation (GAE) mixes the real outcome and the critic with a factor $\lambda$:
@@ -718,13 +957,28 @@ def _(mo, trust_stats, trust_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_trust = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_trust])
+    return (check_trust,)
+
+
+@app.cell(hide_code=True)
+def _(check_trust, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_trust.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _c = measured_costs()
     mo.md(rf"""
     ## 3. The price: a small group, or a second network
 
-    The two methods pay in different places.
+    Section 2 compared the methods for the same number of episodes. But the two methods pay in different places.
+    A fair comparison puts both on the same compute.
 
-    The group method estimates $V(s_0)$ from the other $G - 1$ episodes. This estimate adds noise in proportion to $1/(G-1)$.
+    The group method estimates $V(s_0)$ from the other $G - 1$ episodes. A mean of $G - 1$ rewards keeps some noise (T4).
+    This estimate adds noise in proportion to $1/(G-1)$.
     It also spends $G$ episodes on one start. But it needs no training of its own.
 
     PPO needs a second network. In the lesson, one update takes {_c["PPO"]["seconds"]:.2f} s with the critic and {_c["GRPO"]["seconds"]:.2f} s without it.
@@ -854,6 +1108,19 @@ def _(mo, price_now, price_widget, trust_widget):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    check_price = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_price])
+    return (check_price,)
+
+
+@app.cell(hide_code=True)
+def _(check_price, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_price.value)})
+    return
+
+
+@app.cell(hide_code=True)
 def _(ObservablePlot, mo):
     _curves, _c, _set = measured_curves(), measured_costs(), lesson_settings()
     _names, _plots = ["GRPO", "PPO"], []
@@ -920,12 +1187,14 @@ def _(ObservablePlot, mo):
 def _(mo):
     mo.accordion({
         "Derivation: the chance of success, and why the credits add up": mo.md(r"""
+        Why count slips? The credit of a turn needs the chance of success after every turn (T1).
         A slip costs two turns: the turn itself and one more to undo it. With a budget of $D + 2$, one slip is allowed.
         Without any slip, the robot needs $D$ right moves: $q^D$.
         With exactly one slip, it needs $D + 1$ right moves. The slip can happen in any of the first $D$ turns, because after $D$ right moves the episode is over.
         So $V(s_0) = q^D + D\,q^{D+1}(1-q)$. With $m$ cells left and no slip so far, put $m$ for $D$. After one slip, only right moves help: $q^{m+1}$.
 
-        The credits form a telescope sum. Each value appears once with a plus and once with a minus:
+        Why do the credits add up to the same number on every path? They form a telescope sum (T2).
+        Each value appears once with a plus and once with a minus:
 
         $$\sum_{k=0}^{K-1} \big[V(s_{k+1}) - V(s_k)\big] = V(s_K) - V(s_0) = R - V(s_0).$$
 
@@ -934,8 +1203,9 @@ def _(mo):
         Tests: `test_the_chance_of_success_matches_all_episodes`, `test_the_credits_of_all_turns_add_up`.
         """),
         "Derivation: which advantages are unbiased": mo.md(r"""
+        Why care about the mean? More episodes shrink the noise, but a wrong mean stays (T4).
         Each state $s$ has its own logit $\theta_s$, and $\pi(\text{right}) = q$ is the sigmoid of $\theta_s$. The score of a move is $\psi = \mathbf 1[\text{right}] - q$.
-        Its mean is 0. The slope of the success with respect to $\theta_s$ is
+        Its mean is 0 (T3). The slope of the success with respect to $\theta_s$ is
 
         $$\frac{\partial J}{\partial \theta_s} = P(s)\, q(1-q)\,\big[V(s, \text{right}) - V(s, \text{slip})\big].$$
 
@@ -948,6 +1218,7 @@ def _(mo):
         Test: `test_the_mean_gradient_is_the_slope_of_the_success`.
         """),
         "Derivation: exact noise without a simulation": mo.md(r"""
+        Why compute the noise exactly? A simulation would add its own sampling noise to the comparison of section 2.
         The gradient of one episode has one entry for each visited state: $g_s = \psi_s \hat A_s$. A walk never returns to the same state, because the number of turns grows.
         The total variance is the sum over the states:
 
@@ -963,6 +1234,7 @@ def _(mo):
         Tests: `test_noise_bias_and_explained_variance_match_all_episodes`, `test_the_batch_error_matches_simulated_batches`.
         """),
         "Derivation: the price of a small group": mo.md(r"""
+        Why does a small group cost noise? Its baseline is a mean of only $G - 1$ rewards (T4).
         Write $\rho_i = R_i - V(s_0)$, and let $S_i$ be the vector of all scores of episode $i$. Both have the mean 0.
         With the mean of the other episodes as baseline, the estimate of one group is
 
@@ -980,6 +1252,7 @@ def _(mo):
         Test: `test_the_price_of_a_small_group_matches_all_groups` lists every possible group.
         """),
         "Derivation: the explained variance": mo.md(r"""
+        Why look at this number? The log of PPO reports it while the critic trains.
         The explained variance is $1 - \operatorname{Var}(R - \hat V)/\operatorname{Var}(R)$ over all turns. It is 1 if the critic predicts every reward, and 0 for a constant.
         Rewards are 0 or 1 here, so $\mathbb E[R \mid s] = \mathbb E[R^2 \mid s] = V(s)$. This gives $\mathbb E[(R - \hat V)^2 \mid s] = V(1 - 2\hat V) + \hat V^2$.
         Even $\hat V = V$ leaves the variance $V(1-V)$ in each state. So a perfect critic stays below 1.

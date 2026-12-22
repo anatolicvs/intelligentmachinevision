@@ -28,19 +28,11 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 The bootcamp page says it well: a motionless frame is a symptom and needs a diagnosis.
 The Digital Twins page adds that a scene with an asset in it proves nothing about its simulation.
 
-```mermaid
-flowchart LR
-    S[stage: prims and schemas] --> R[Ex 1: stage_report]
-    R --> D[diagnose: the first missing part]
-    S --> I[Newton add_usd]
-    I --> M[model: bodies, shapes, gravity]
-    M --> L[loop: clear, collide, step, swap]
-    L --> Z[height of the cube]
-    Z --> E[Ex 2: the Euler closed form]
-    S --> GR[Ex 3: gravity in stage units]
-    GR --> SI[to_si: the stage in metres]
-    SI --> I
-```
+<p align="center">
+  <img src="assets/flow_pai-l04-drop-test.png" alt="A stage holds prims and schemas. Ex 1 writes a stage_report and diagnoses the first missing part. Newton add_usd imports the stage into a model of bodies, shapes and gravity; the loop clears, collides, steps and swaps, and gives the height of the cube, which Ex 2 checks against the Euler closed form. Ex 3 reads the gravity in stage units, and to_si brings the stage to metres before the import." width="920">
+</p>
+
+*Read the middle row from left to right; Ex 1 branches up, and Ex 3 brings the stage to metres before the import.*
 
 | Term | Meaning in this lesson |
 |---|---|

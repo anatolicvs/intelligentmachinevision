@@ -328,6 +328,129 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Action value: return after the action",
+         r"The value $Q(s,a)$ is the expected return after action $a$ in state $s$, with the best actions after it."),
+        ("T2", "Step size: share of the gap",
+         r"The update $Q \leftarrow Q + \alpha\,(y - Q)$ moves $Q$ the share $\alpha$ of the way to the target $y$."),
+        ("T3", "The max beats every entry",
+         "The max of a list is at least as large as each entry of the list."),
+        ("T4", "Weighted mean never exceeds the max",
+         "A mean with weights that are not negative and sum to 1 never exceeds the largest value."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("U", "Q-learning steps towards the max target", ["T1", "T2"]),
+        ("B", "The max of noisy guesses overshoots", ["U", "T3"]),
+        ("D", "One table chooses, the other judges", ["B", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A guess is 2, its target is 4, and the step size is 0.5. Where does the guess land after one step?",
+         "3", ["4", "1"],
+         r"The step moves the guess half of the gap: $2 + 0.5 \cdot (4 - 2) = 3$. "
+         r"The answer 4 copies the target, as if the step size were 1. The answer 1 is the step $\alpha\,(y - Q)$ alone. "
+         "If this was new, read [TD learning](04_td_learning.py), section 1."),
+        ("footing", "A step pays r = 1, γ = 0.9, and the best next action is worth 4. What is the target?",
+         "4.6", ["5", "3.6"],
+         r"The target is the reward plus the discounted best next value: $1 + 0.9 \cdot 4 = 4.6$. "
+         "The answer 5 forgets the discount. The answer 3.6 forgets the reward of this step. "
+         "If this was new, read [Markov decision processes](01_mdp_bellman.py), section 1."),
+        ("footing", "An ε-greedy policy with ε = 0.1 has two actions. How often does it take the action that is not greedy?",
+         "5 %", ["10 %", "0 %"],
+         r"With the chance $\varepsilon$ it picks a random action, and half of those picks hit the greedy one anyway. "
+         r"So it leaves the greedy action in $\varepsilon/2 = 5$ % of the steps. The answer 10 % forgets these lucky hits. "
+         "If this was new, read [Bandits](03_bandits_exploration.py), section 1."),
+        (1, "Q = 2, α = 0.5, r = 1, γ = 0.9 and the best next value is 4. Where does Q land after one update?",
+         "3.3", ["4.6", "3.5", "1.3"],
+         r"The target is $1 + 0.9 \cdot 4 = 4.6$, so $\delta = 2.6$ and $Q = 2 + 0.5 \cdot 2.6 = 3.3$ (T2). "
+         r"The answer 4.6 copies the target, as if $\alpha = 1$. The answer 3.5 forgets $\gamma$. "
+         r"The answer 1.3 is the step $\alpha\,\delta$ alone."),
+        (1, "α = 0.5 stays fixed, and the targets scatter with σ_r = 1. What spread does Q keep in the long run?",
+         "0.58", ["0", "1", "0.50"],
+         r"The spread settles at $\sigma_r \sqrt{\alpha/(2-\alpha)} = \sqrt{0.5/1.5} = 0.58$ (first derivation). "
+         "The answer 0 expects Q to settle, but each update still jumps by α times a noisy error. "
+         "The answer 1 forgets that each update averages old targets in."),
+        (2, "Two actions tie at the true value 0, and each estimate has noise σ = 1. What is the mean of the larger estimate?",
+         "0.56", ["0.00", "1.00"],
+         r"The max picks the luckier error: its mean is $1/\sqrt{\pi} = 0.56$. "
+         r"The answer 0.00 assumes that a max of fair estimates is fair too. But the max is at least each estimate (T3). "
+         "The answer 1.00 adds a full σ."),
+        (2, "For 2 tied actions the bias of the max is 0.56 σ. About how large is it for 20 tied actions?",
+         "About 1.9 σ", ["About 5.6 σ", "About 0.56 σ"],
+         r"The bias is $\sigma\,e_{20} = 1.87\,\sigma$. It stays below $\sigma\sqrt{2 \ln M}$, so it grows much slower than $M$. "
+         "The answer 5.6 σ lets the bias grow like M. The answer 0.56 σ forgets that more actions give the max more chances."),
+        (3, "Action 1 leads by 0.5, four other actions are worth 0, and σ = 1. Where does the double estimate lie on average?",
+         "Below 0.5", ["Above 0.5", "At 0.5"],
+         "Table A picks a worse action in 67 % of the draws. Table B judges each pick fairly. "
+         "So the mean is a weighted mean of the true values, 0.17 here, below the max (T4). "
+         "The answer 'above' carries the upward push of the single max over to the double estimate."),
+        (3, "The trap has 10 actions in B. Which method goes left more often in its first 50 episodes?",
+         "Q-learning", ["Double Q-learning", "Both about equally"],
+         "The target of left takes the max of 10 noisy estimates in B. The max finds a lucky error (section 2). "
+         "So left looks better than right. In the demo, Q-learning goes left in 83 % of the first 50 episodes. "
+         "Double Q-learning goes left in 28 %."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_repeated_updates_match_a_loop_of_single_updates():
     q0, alpha, y = 2.0, 0.3, 4.6
     looped = [q0]
@@ -583,6 +706,49 @@ def test_trap_runs_match_a_plain_loop():
             assert abs(float(ref.mean()) - value) < 6.0 * se
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Footing: the step lands at 3 (traps: the target 4, the step 1), the target 4.6
+    # (traps 5 and 3.6), and epsilon-greedy leaves the greedy action in 5 % of the steps.
+    new, delta, _ = q_update(2.0, 0.5, 4.0, 0.0, 0.0)
+    assert abs(new - 3.0) < 1e-12 and abs(q_update(2.0, 1.0, 4.0, 0.0, 0.0)[0] - 4.0) < 1e-12 and abs(0.5 * delta - 1.0) < 1e-12
+    assert abs(q_update(0.0, 1.0, 1.0, 0.9, 4.0)[2] - 4.6) < 1e-12
+    assert abs(q_update(0.0, 1.0, 1.0, 1.0, 4.0)[2] - 5.0) < 1e-12 and abs(q_update(0.0, 1.0, 0.0, 0.9, 4.0)[2] - 3.6) < 1e-12
+    assert abs(optimal_left_share(0.1) - 0.05) < 1e-15
+    # Section 1: one update lands at 3.3 (traps 4.6, 3.5 without gamma, the step 1.3); the long-run spread 0.58.
+    new, delta, target = q_update(2.0, 0.5, 1.0, 0.9, 4.0)
+    assert abs(new - 3.3) < 1e-12 and abs(target - 4.6) < 1e-12 and abs(0.5 * delta - 1.3) < 1e-12
+    assert abs(q_update(2.0, 0.5, 1.0, 1.0, 4.0)[0] - 3.5) < 1e-12
+    assert round(stationary_spread(0.5, 1.0), 2) == 0.58
+    # Section 2: two tied actions give a mean max of 1/sqrt(pi) = 0.56; twenty give 1.87, below sqrt(2 ln 20).
+    assert abs(expected_max(np.zeros(2), 1.0) - 1.0 / math.sqrt(math.pi)) < 1e-9 and round(1.0 / math.sqrt(math.pi), 2) == 0.56
+    e20 = expected_max(np.zeros(20), 1.0)
+    assert round(e20, 1) == 1.9 and e20 < math.sqrt(2.0 * math.log(20.0))
+    # Section 3: with a lead of 0.5 and four actions at 0, table A picks a worse action in 67 % of the draws,
+    # and the double estimate is 0.17 on average: below 0.5, while the single max lies above it.
+    means = one_best(0.5, 5)
+    assert round(1.0 - float(pick_probabilities(means, 1.0)[0]), 2) == 0.67
+    assert round(double_estimate(means, 1.0), 2) == 0.17 and expected_max(means, 1.0) > 0.5
+    # The trap with the demo settings of section 3 (seeded, so exact): Q-learning 83 % left, double Q-learning 28 %.
+    s = demo_settings()
+    args = {"n_b": 10, "mu_b": -0.1, "sd_b": 1.0, "alpha": s["alpha"], "eps": s["eps"], "gamma": s["gamma"],
+            "n_episodes": s["episodes"], "n_runs": s["runs"], "seed": 3, "window": s["window"]}
+    assert round(100 * trap_runs(double=False, **args)["first_left"]) == 83
+    assert round(100 * trap_runs(double=True, **args)["first_left"]) == 28
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -623,13 +789,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The update: a step towards a target
 
-    Q-learning keeps a table of numbers $Q(s,a)$: the value of action $a$ in state $s$.
+    To act on state values, the robot must know where each action leads. Without a model it does not.
+    So Q-learning keeps a table of numbers $Q(s,a)$: the value of action $a$ in state $s$ (T1).
     After one step the robot knows the reward $r$ and the next state $s'$.
-    It builds a target from the reward and from its best guess at $s'$.
-    Then it moves $Q(s,a)$ a share $\alpha$ of the way to that target:
+    After $a$, the best actions follow (T1). So the target is the reward plus the best guess at $s'$.
+    One target is noisy. So the robot moves $Q(s,a)$ only the share $\alpha$ of the way to it (T2):
 
     $$Q(s,a) \leftarrow Q(s,a) + \alpha\,\big(r + \gamma \max_{a'} Q(s',a') - Q(s,a)\big).$$
 
@@ -745,13 +955,28 @@ def _(mo, q_new, td_error, td_target, update_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_update = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_update])
+    return (check_update,)
+
+
+@app.cell(hide_code=True)
+def _(check_update, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_update.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The max of noisy guesses lies too high
 
+    Section 1 showed that $Q$ never settles under a constant $\alpha$: every entry keeps some noise.
+    The target then takes the max over such noisy entries. Does that max stay fair?
     Each table entry is only an estimate $\hat Q(a)$ of the true value $Q(a)$: $\hat Q(a) = Q(a) + \sigma\,z_a$.
     The noise terms $z_a$ are independent standard normals, so each estimate alone is fair: $\mathbb{E}[\hat Q(a)] = Q(a)$.
     The target of section 1 does not use one estimate. It uses the largest one.
-    The max prefers estimates with a lucky positive error, so on average it lies too high:
+    The max is at least each entry (T3). It prefers estimates with a lucky positive error, so on average it lies too high:
 
     $$\mathbb{E}\big[\max_a \hat Q(a)\big] \;\ge\; \max_a \mathbb{E}\big[\hat Q(a)\big].$$
 
@@ -916,10 +1141,26 @@ def _(bias_single, bias_widget, e_double, e_max, mc_check, mo, p_wrong):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_max = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_max])
+    return (check_max,)
+
+
+@app.cell(hide_code=True)
+def _(check_max, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_max.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s = demo_settings()
     mo.md(rf"""
     ## 3. Double Q-learning: one table chooses, the other judges
 
+    The bias of section 2 comes from one table that both chooses and judges. The same lucky error does both jobs.
+    So split the jobs. If the judge has its own noise, its score of the chosen action is fair.
+    Then the mean target is a weighted mean of true values, and that never exceeds the max (T4).
     Double Q-learning keeps two tables, $Q_A$ and $Q_B$. A coin picks the table that learns at each step.
     That table chooses the best next action, and the other table judges it:
 
@@ -1103,9 +1344,23 @@ def _(d_trap, mo, q_trap, trap_truth, trap_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_double = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_double])
+    return (check_double,)
+
+
+@app.cell(hide_code=True)
+def _(check_double, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_double.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the update is a running average": mo.md(r"""
+            Why rewrite the update? As a blend of the old value and the target (T2), it unrolls into a sum.
             Write the update as $Q_{k+1} = (1-\alpha)\,Q_k + \alpha\,y_k$. Unroll it $k$ times:
 
             $$Q_k = (1-\alpha)^k Q_0 + \sum_{i=0}^{k-1} \alpha\,(1-\alpha)^{k-1-i}\, y_i.$$
@@ -1115,6 +1370,7 @@ def _(mo):
             With one fixed target $y$: $Q_k - y = (1-\alpha)^k\,(Q_0 - y)$.
             The test `test_repeated_updates_match_a_loop_of_single_updates` compares this with a loop of single updates.
 
+            Why look at the variance? Real targets are noisy, and the noise decides how much $Q$ still wiggles.
             Now let the targets scatter with variance $\sigma_r^2$, independent of each other and of $Q_k$.
             Then $\operatorname{Var} Q_{k+1} = (1-\alpha)^2 \operatorname{Var} Q_k + \alpha^2 \sigma_r^2$.
             From a fixed $Q_0$, a geometric sum gives $\operatorname{Var} Q_k = \alpha\,\sigma_r^2\,\big(1 - (1-\alpha)^{2k}\big)/(2 - \alpha)$.
@@ -1125,6 +1381,7 @@ def _(mo):
             The test `test_q_learning_reaches_value_iteration` runs the update on a corridor and reaches the $Q^*$ of value iteration.
             """),
             "Derivation: the max lies too high": mo.md(r"""
+            Why start with one action $b$? The max is at least each entry (T3), and that holds in every draw.
             For every action $b$, the max is at least the estimate of $b$: $\max_a \hat Q(a) \ge \hat Q(b)$.
             Take the expectation of both sides: $\mathbb{E}[\max_a \hat Q(a)] \ge \mathbb{E}[\hat Q(b)] = Q(b)$.
             This holds for every $b$, so it also holds for the best one:
@@ -1133,6 +1390,7 @@ def _(mo):
 
             Equality needs the best action to win in every draw. With Gaussian noise and two or more actions, the inequality is strict.
 
+            Why the distribution of the max? The inequality gives only a direction, not the size of the bias.
             Let $\Phi$ be the standard normal CDF. The distribution of the max gives the exact size:
             $P(\max_a \hat Q(a) \le x) = \prod_a \Phi\big((x - Q(a))/\sigma\big)$.
             Differentiate it for the density, then integrate $x$ times the density on a grid.
@@ -1142,7 +1400,7 @@ def _(mo):
             Tests: `test_expected_max_matches_textbook_values` (Harter 1961), `test_expected_max_of_two_matches_clark` (Clark 1961),
             `test_max_pdf_is_the_derivative_of_max_cdf` and `test_bias_curves_match_expected_max_and_monte_carlo`.
 
-            A bound shows how slowly $e_M$ grows. Fix $\lambda > 0$.
+            Why a bound? The grid integral gives numbers, but not how $e_M$ grows with $M$. Fix $\lambda > 0$.
             Use Jensen's inequality, bound the max by the sum, and use $\mathbb{E}[e^{\lambda z}] = e^{\lambda^2/2}$ for a standard normal $z$:
 
             $$e^{\lambda e_M} \le \mathbb{E}\big[e^{\lambda \max_a z_a}\big] \le \sum_a \mathbb{E}\big[e^{\lambda z_a}\big] = M\,e^{\lambda^2/2}.$$
@@ -1154,13 +1412,14 @@ def _(mo):
             """),
             "Derivation: the double estimator does not overestimate": mo.md(r"""
             Take the setting of section 2 with two tables of estimates, $\hat Q_A(a)$ and $\hat Q_B(a)$.
+            Why two tables? The bias came from one lucky error that both chooses and judges.
             Table $A$ picks $\hat a = \arg\max_a \hat Q_A(a)$. This choice depends only on the noise of table $A$.
             Assume that table $B$ has its own noise, independent of table $A$.
             Then for each fixed choice, $\mathbb{E}[\hat Q_B(\hat a) \mid \hat a] = Q(\hat a)$. Average over the choices:
 
             $$\mathbb{E}\big[\hat Q_B(\hat a)\big] = \sum_a P(\hat a = a)\, Q(a) \;\le\; \max_a Q(a).$$
 
-            A weighted mean never exceeds the largest value. It equals the max when all actions tie.
+            A weighted mean never exceeds the largest value (T4). It equals the max when all actions tie.
             Each pick of a worse action pulls the mean of the double estimate down.
             Its mean never drops below the smallest true value.
             In double Q-learning the independence holds only roughly.

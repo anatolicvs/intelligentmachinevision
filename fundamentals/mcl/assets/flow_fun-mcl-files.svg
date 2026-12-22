@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820 1360" width="1820" height="1360" role="img" aria-labelledby="fun-mcl-files-title fun-mcl-files-desc">
+<title id="fun-mcl-files-title">The files of the MCL lesson</title>
+<desc id="fun-mcl-files-desc">sampling.py (uniform to normal) feeds motion.py (the odometry model). world.py (grid, ray casting, scanner, paths) feeds sensor_models.py (beam, likelihood field, EM) and mcl.make_scenario (truth, odometry and scans), which also takes motion.py. mcl.MCL.step (move, weight, resample, inject) takes motion.py, sensor_models.py and resampling.py (4 schemes, n_eff, exact variances). mcl.run_filter takes the scenario and the step and gives errors, success, n_eff and timings to experiments.py (3,400 runs, JSON, figures) and demo.py (one run with knobs). Two dashed links: a test checks that fundamentals/tsdf_mapping/esdf.py gives the same distance transform as world.py, and isaac-sim/lime_lab/mapping.py:142 gives the Lime room grid.</desc>
+<defs><marker id="fun-mcl-files-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M220.0 504.0 L396.0 504.0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M220.0 862.0 L300.0 862.0 Q310.0 862.0 310.0 852.0 L310.0 514.0 Q310.0 504.0 320.0 504.0 L396.0 504.0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M520.0 504.0 L696.0 504.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M820.0 504.0 L996.0 504.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M520.0 1176.0 L696.0 1176.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M820.0 1176.0 L900.0 1176.0 Q910.0 1176.0 910.0 1166.0 L910.0 872.0 Q910.0 862.0 920.0 862.0 L996.0 862.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M820.0 1176.0 L900.0 1176.0 Q910.0 1176.0 910.0 1166.0 L910.0 514.0 Q910.0 504.0 920.0 504.0 L996.0 504.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M1120.0 504.0 L1200.0 504.0 Q1210.0 504.0 1210.0 514.0 L1210.0 852.0 Q1210.0 862.0 1220.0 862.0 L1296.0 862.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M1120.0 862.0 L1296.0 862.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M1420.0 862.0 L1606.0 862.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M1420.0 862.0 L1500.0 862.0 Q1510.0 862.0 1510.0 872.0 L1510.0 1166.0 Q1510.0 1176.0 1520.0 1176.0 L1596.0 1176.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M1060.0 310.0 L1060.0 440.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-files-head)"/>
+<path d="M460.0 668.0 L460.0 682.0 Q460.0 692.0 470.0 692.0 L1050.0 692.0 Q1060.0 692.0 1060.0 702.0 L1060.0 798.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-files-head)"/>
+<rect x="1000.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(1019.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="72" height="72" rx="12"/><circle cx="32" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="68" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="68" r="6" fill="#fff" stroke="none"/></g></g>
+<text x="1060" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">resampling.py</text>
+<text x="1060" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">4 schemes, n_eff, variances</text>
+<rect x="100.0" y="444.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(119.2 463.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 50 L50 70 L92 50"/><path d="M8 70 L50 90 L92 70"/><path d="M50 10 L92 30 L50 50 L8 30 Z" fill="#fff"/></g></g>
+<text x="160" y="604.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">esdf.py</text>
+<text x="160" y="630.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">distance transform (test)</text>
+<text x="160" y="654.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">fundamentals/tsdf_mapping</text>
+<rect x="400.0" y="444.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(419.2 463.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 L36 12 L64 22 L92 12 V78 L64 88 L36 78 L8 88 Z M36 12 V78 M64 22 V88"/></g></g>
+<text x="460" y="604.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">world.py</text>
+<text x="460" y="630.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">grid, rays, scanner, paths</text>
+<rect x="700.0" y="444.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(719.2 463.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50 L12 20 M50 50 L50 8 M50 50 L88 20" stroke-width="3.5" stroke-dasharray="6 6"/><path d="M22 30 C34 16 66 16 78 30" stroke-width="4"/><rect x="36" y="58" width="28" height="30" rx="4" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#f2b200"/></g></g>
+<text x="760" y="604.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">sensor_models.py</text>
+<text x="760" y="630.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">beam, likelihood field, EM</text>
+<rect x="1000.0" y="444.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1019.2 463.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 40 C72 18 40 10 22 30 M20 60 C28 82 60 90 78 70"/><path d="M80 18 V40 H58 M20 82 V60 H42"/></g></g>
+<text x="1060" y="604.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">mcl.MCL.step</text>
+<text x="1060" y="630.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">move, weight, resample, inject</text>
+<rect x="100.0" y="802.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(119.2 821.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 50 V36 L40 20 L58 10 M66 6 L58 10 L64 18"/><rect x="10" y="50" width="80" height="26" rx="6"/><circle cx="28" cy="82" r="8" fill="#db6a2a"/><circle cx="72" cy="82" r="8" fill="#db6a2a"/></g></g>
+<text x="160" y="962.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">mapping.py:142</text>
+<text x="160" y="988.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Lime room grid</text>
+<text x="160" y="1012.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">isaac-sim/lime_lab</text>
+<rect x="1000.0" y="802.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1019.2 821.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M12 88 C30 88 32 60 50 58 S70 30 90 28" stroke-width="3" opacity=".7"/><path d="M12 80 C28 80 28 52 46 50 S66 22 88 20" stroke-width="5" stroke-dasharray="9 7"/><circle cx="12" cy="80" r="7" fill="#fff"/><circle cx="46" cy="50" r="7" fill="#fff"/><circle cx="88" cy="20" r="7" fill="#fff"/></g></g>
+<text x="1060" y="962.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">mcl.make_scenario</text>
+<text x="1060" y="988.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">truth, odometry, scans</text>
+<rect x="1300.0" y="802.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1319.2 821.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="1360" y="962.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">mcl.run_filter</text>
+<text x="1360" y="988.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">errors, success, n_eff, timings</text>
+<rect x="1610.0" y="812.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1626.0 828.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><ellipse cx="50" cy="22" rx="30" ry="10"/><path d="M20 22 V76 C20 90 80 90 80 76 V22"/><path d="M20 40 C20 54 80 54 80 40"/><path d="M20 58 C20 72 80 72 80 58"/></g></g>
+<text x="1660" y="962.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">experiments.py</text>
+<text x="1660" y="988.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">3,400 runs, JSON, figures</text>
+<rect x="400.0" y="1116.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(419.2 1135.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="72" height="72" rx="12"/><circle cx="32" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="68" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="68" r="6" fill="#fff" stroke="none"/></g></g>
+<text x="460" y="1276.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">sampling.py</text>
+<text x="460" y="1302.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">uniform to normal</text>
+<rect x="700.0" y="1116.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(719.2 1135.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 66 V50 L20 46 L32 28 H66 L80 46 L92 50 V66 Z" fill="#fff"/><path d="M38 34 H50 V46 H28 Z M56 34 H64 L72 46 H56 Z" fill="#f2b200" stroke="none"/><circle cx="28" cy="68" r="11" fill="#f2b200"/><circle cx="72" cy="68" r="11" fill="#f2b200"/></g></g>
+<text x="760" y="1276.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">motion.py</text>
+<text x="760" y="1302.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">odometry model</text>
+<rect x="1600.0" y="1116.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1619.2 1135.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38"/><path d="M50 14 V22" transform="rotate(-120 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(-80 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(-40 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(0 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(40 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(80 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(120 50 50)" stroke-width="4"/><path d="M50 50 L72 28" stroke-width="6"/><circle cx="50" cy="50" r="7" fill="#fff"/></g></g>
+<text x="1660" y="1276.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">demo.py</text>
+<text x="1660" y="1302.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">one run with knobs</text>
+</svg>

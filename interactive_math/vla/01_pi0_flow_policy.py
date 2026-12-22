@@ -246,6 +246,127 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Squared error picks the mean",
+         "For each input, the guess with the smallest mean squared error is the mean of the targets for that input."),
+        ("T2", "Bayes: prior times likelihood",
+         "Bayes rule: the probability of a cause, given the data, is its prior times the likelihood of the data, "
+         "scaled to sum 1."),
+        ("T3", "Euler follows the current velocity",
+         r"One Euler step of length $\Delta$ moves $x$ by $\Delta$ times the velocity at the current point."),
+        ("T4", "Beta of alpha and 1",
+         r"A variable $b \sim \mathrm{Beta}(\alpha, 1)$ has $P(b \le x) = x^\alpha$ for every $x$ in $[0, 1]$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("V", "Best velocity is a conditional mean", ["T1", "T2"]),
+        ("O", "One step gives the mean action", ["V", "T3"]),
+        ("B", "Two sides bend the paths", ["V", "T3"]),
+        ("W", "Beta times favour noisy samples", ["T4"]),
+        ("G", "Choose steps and training times", ["O", "B", "W"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A flow-matching network sees only a point x_t and the time t. Many straight training lines "
+                    "cross that point. What does a squared error teach the network there?",
+         "The mean velocity of those lines", ["The velocity of the likeliest line", "The velocity of one random line",
+                                               "A velocity of zero"],
+         "A squared error is smallest at the mean of the targets (T1). The network cannot tell the lines apart. "
+         "'The likeliest line' would need a loss that rewards the mode, not the mean. "
+         "If this was new, read [Diffusion and flow matching](../learning/03_diffusion_flow.py), section 3."),
+        ("footing", "Two causes have the same prior. The data is twice as likely under cause A as under cause B. "
+                    "What is P(A | data)?",
+         "2/3", ["1/2", "2", "1"],
+         r"Prior times likelihood, scaled to sum 1 (T2): $\frac{0.5 \cdot 2}{0.5 \cdot 2 + 0.5 \cdot 1} = 2/3$. "
+         "1/2 ignores the data. 2 forgets to scale to sum 1. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 1."),
+        (1, "t = 0.25, noise ε = 1 and action a = -1, in the convention of the code. What are x_t and the target u?",
+         "x_t = -0.5 and u = 2", ["x_t = 0.5 and u = 2", "x_t = -0.5 and u = -2"],
+         r"$x_t = 0.25 \cdot 1 + 0.75 \cdot (-1) = -0.5$ and $u = \varepsilon - a = 2$. "
+         r"$x_t = 0.5$ swaps the roles of action and noise. $u = -2$ is the target $a - \varepsilon$ of the paper."),
+        (1, "At t = 1, which direction does the best velocity v* point to?",
+         "To the mean action of all demonstrations", ["To the side of the nearer demonstration",
+                                                       "To the action a of this training pair"],
+         r"At $t = 1$ the input is pure noise, so it says nothing about the side (T2). "
+         r"$v^* = \varepsilon - \mathbb{E}[a]$ points to the mean action (T1). "
+         "'The nearer side' needs a smaller t, where x_t shows the side."),
+        (2, "Two sides at -1 and +1, and the sampler takes N = 1 step. Where do the sampled actions land?",
+         "All at 0, inside the obstacle", ["Half near -1, half near +1", "Each at its own noise draw"],
+         r"One step from $t = 1$ gives $\varepsilon - v^* = \mathbb{E}[a] = 0$ for every draw (T3). "
+         "'Half near each side' is what many steps do."),
+        (2, "One right action only: exactly 0.8, with no spread. How many Euler steps reach it exactly?",
+         "One step", ["Ten steps", "No finite number"],
+         r"The velocity $\varepsilon - 0.8$ stays constant along the straight path, so one Euler step is exact (T3). "
+         "'Ten steps' copies the default of openpi, which is for bent paths."),
+        (3, "openpi draws training times with α = 1.5. What share of the samples has t > 0.5?",
+         "About 65 %", ["About 50 %", "About 35 %", "About 75 %"],
+         r"$P(t > 0.5) = 1 - (0.499/0.999)^{1.5} = 0.65$ (T4). 50 % holds for uniform times, $\alpha = 1$. "
+         "35 % is the share below 0.5."),
+        (3, "The sampler takes N = 10 steps. Below which training time do samples never help it?",
+         "Below t = 0.1", ["Below t = 0.001", "Below t = 0.9", "Below t = 0.01"],
+         r"The last question of the sampler is at $t = 1/N = 0.1$. "
+         "0.001 is the lower cut of the training times, not the last time that the sampler asks."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def grid_posterior(x, t, mix):
     """For the tests: a grid of actions and the weight of each one given x_t = x, from Bayes' rule without any Gaussian formula."""
     a = np.linspace(-4.0, 4.0, 80_001)
@@ -395,6 +516,41 @@ def test_loss_floor_matches_sampled_losses():
         assert abs(loss_floor(t, one_side(task["d"], s)) - s * s / ((1.0 - t) ** 2 * s * s + t * t)) < 1e-9
 
 
+@app.function
+def test_quiz_answers():
+    # Footing 1: the mean of the targets (x - a) / t over a grid posterior equals best_velocity (T1).
+    mix = two_sides(1.0, 0.2)
+    a, p = grid_posterior(0.3, 0.6, mix)
+    assert abs(float(np.sum(p * (0.3 - a) / 0.6)) - float(best_velocity(0.3, 0.6, mix))) < 1e-6
+    # Footing 2: equal priors and a likelihood ratio of 2 give 2/3.
+    assert abs(0.5 * 2.0 / (0.5 * 2.0 + 0.5 * 1.0) - 2.0 / 3.0) < 1e-12
+    # Section 1: x_t = -0.5, u = 2; with the roles swapped x_t = 0.5; the paper's target is -2.
+    assert abs(noisy_action(-1.0, 1.0, 0.25) + 0.5) < 1e-12 and abs(noisy_action(1.0, -1.0, 0.25) - 0.5) < 1e-12
+    assert 1.0 - (-1.0) == 2.0 and -1.0 - 1.0 == -2.0
+    # Section 1: at t = 1 the mean action given x is E[a] = 0 for every x.
+    assert np.allclose(mean_action(np.array([-2.0, 0.3, 1.7]), 1.0, mix), 0.0, atol=1e-12)
+    # Section 2: one step lands every draw at 0, inside the obstacle; one exact action is reached in one step.
+    ends = euler_path(even_noise(50), 1, mix)[-1]
+    assert np.allclose(ends, 0.0, atol=1e-12) and hit_share(ends, obstacle_task()["w"]) == 1.0
+    assert np.allclose(euler_path(np.array([-1.3, 0.4, 2.0]), 1, one_side(0.8, 0.0))[-1], 0.8, atol=1e-12)
+    # Section 3: P(t > 0.5) = 0.65 for alpha = 1.5, 0.50 for alpha = 1; the last asked time for N = 10 is 0.1.
+    assert abs(share_above(0.5, 1.5) - 0.65) < 0.005 and abs(share_above(0.5, 1.0) - 0.50) < 0.005
+    assert abs(1.0 - share_above(0.5, 1.5) - 0.35) < 0.005
+    assert abs(float(step_times(10).min()) - 0.1) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -439,11 +595,55 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _task = obstacle_task()
     mo.md(rf"""
     ## 1. One training sample, and the best answer
 
-    Training takes one action $a$ of a demonstration, one noise draw $\varepsilon$ and one time $t$.
+    Often two actions are right. A regression to one number lands between them, so $\pi_0$ learns a way from noise to an action.
+    What can one training sample teach about that way? Training takes one action $a$ of a demonstration, one noise draw $\varepsilon$ and one time $t$.
     It mixes the action and the noise. The network sees the mixture $x_t$, the time and the observation.
     It must name the direction from the action to the noise:
 
@@ -461,7 +661,7 @@ def _(mo):
     | One step of the sampler | $x - v/N$ | $x + \delta\,v$ |
 
     The network never sees $a$ and $\varepsilon$ apart. One mixture $x_t$ can come from a left pass or from a right pass.
-    A squared error then rewards the average over all pairs that fit:
+    A squared error then rewards the average over all pairs that fit (T1). Bayes rule (T2) weighs the pairs:
 
     $$v^*(x, t) = \mathbb{{E}}[\varepsilon - a \mid x_t = x] = \frac{{x - \mathbb{{E}}[a \mid x_t = x]}}{{t}}.$$
 
@@ -618,12 +818,26 @@ def _(mo, sample_floor, sample_mean, sample_shares, sample_v, sample_widget, sam
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_sample = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_sample])
+    return (check_sample,)
+
+
+@app.cell(hide_code=True)
+def _(check_sample, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_sample.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _m = measured_call()
     mo.md(rf"""
     ## 2. From noise to an action in N steps
 
-    The sampler starts at $t = 1$ with a noise draw and walks to $t = 0$.
-    Each Euler step asks the network for the velocity and moves $1/N$ of the way against it:
+    Section 1 gives the best velocity at every point. How does a sampler turn velocities into an action?
+    It starts at $t = 1$ with a noise draw and walks to $t = 0$.
+    Each Euler step asks the network for the velocity and moves $1/N$ of the way against it (T3):
 
     $$x \leftarrow x - \tfrac1N\, v^*(x, t), \qquad t = 1,\; 1 - \tfrac1N,\; \dots,\; \tfrac1N.$$
 
@@ -819,15 +1033,29 @@ def _(error_now, mo, noise_draws, step_ends, step_mine, steps_widget, velocity_r
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_steps = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_steps])
+    return (check_steps,)
+
+
+@app.cell(hide_code=True)
+def _(check_steps, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_steps.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _u = upstream_time()
     mo.md(rf"""
     ## 3. Which times the training sees
 
-    Each training sample needs a time $t$. openpi does not draw it uniformly. It takes a number $b$ from a Beta distribution and maps it:
+    Each training sample needs a time $t$, and the budget of samples is fixed. Which times deserve the most samples?
+    openpi does not draw the time uniformly. It takes a number $b$ from a Beta distribution and maps it:
 
     $$t = {_u["low"]} + {_u["width"]}\, b, \qquad b \sim \mathrm{{Beta}}(\alpha, 1), \qquad \alpha = {_u["alpha"]}.$$
 
-    The density of $b$ is $\alpha\, b^{{\alpha - 1}}$. For $\alpha = {_u["alpha"]}$ it grows like $\sqrt{{t}}$, and the mean time is {mean_time(_u["alpha"]):.3f}.
+    The cumulative distribution of $b$ is $b^\alpha$ (T4), so its density is $\alpha\, b^{{\alpha - 1}}$. For $\alpha = {_u["alpha"]}$ it grows like $\sqrt{{t}}$, and the mean time is {mean_time(_u["alpha"]):.3f}.
     So training sees noisy samples more often than nearly clean ones. Source:
     [`pi0.py`, line 197](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/models/pi0.py#L197).
 
@@ -982,6 +1210,19 @@ def _(floor_curves, floor_times, mo, time_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_times = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_times])
+    return (check_times,)
+
+
+@app.cell(hide_code=True)
+def _(check_times, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_times.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 4. Derivations
     """)
@@ -993,6 +1234,7 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: the best velocity is a conditional mean": mo.md(r"""
+            Why a mean? The network sees only $x$ and $t$, and a squared error picks the mean of the targets (T1).
             Fix $x_t = x$ and $t$. Many pairs $(a, \varepsilon)$ give this $x$. Let $v^*$ be the mean of their targets $u = \varepsilon - a$.
             Write the error of a guess $v$ as $v - u = (v - v^*) + (v^* - u)$ and square it.
             The mixed term has the mean 0, because $\mathbb{E}[v^* - u \mid x] = 0$:
@@ -1009,6 +1251,7 @@ def _(mo):
             Tests: `test_best_velocity_and_floor_match_a_grid_posterior`, `test_training_pairs_average_to_the_best_velocity`.
             """),
             "Derivation: the closed form for two sides": mo.md(r"""
+            Why Bayes rule? Each side is a cause that can produce the point $x$ (T2).
             Let side $k$ have the mean $\mu_k$ and the spread $s$. Then $x_t = t\,\varepsilon + (1 - t)\,a$ is Gaussian for each side.
             Its mean is $(1 - t)\,\mu_k$, and its variance is $c^2 = (1 - t)^2 s^2 + t^2$.
 
@@ -1026,6 +1269,7 @@ def _(mo):
             Test: `test_best_velocity_and_floor_match_a_grid_posterior` uses Bayes' rule on a grid, also for three unequal modes.
             """),
             "Derivation: one step gives the regression answer, and when paths are straight": mo.md(r"""
+            Why look at $t = 1$? A sampler with $N = 1$ asks the network only there.
             At $t = 1$ the input is $x = \varepsilon$, and $\mathbb{E}[a \mid x] = \mathbb{E}[a]$. So $v^* = \varepsilon - \mathbb{E}[a]$.
             One step with $N = 1$ gives $\varepsilon - v^* = \mathbb{E}[a]$ for every noise draw.
             Regression with a squared error has the same answer, because $\mathbb{E}[(a - g)^2]$ is lowest at $g = \mathbb{E}[a]$.
@@ -1039,6 +1283,7 @@ def _(mo):
             `test_the_euler_error_halves_when_the_steps_double`.
             """),
             "Derivation: the exact end of a path without any step": mo.md(r"""
+            Why an exact path? The error plot of section 2 needs a reference without any step error.
             The flow carries the distribution of $x_t$ from the noise at $t = 1$ to the demonstrations at $t = 0$.
             In one dimension two paths cannot cross, because one point has only one velocity. So the order of the points never changes.
             A path that starts with 70 % of the noise below it always has 70 % of the points below it.
@@ -1053,12 +1298,13 @@ def _(mo):
             Test: `test_exact_path_solves_the_flow_equation` integrates the velocity with a Runge-Kutta method and gets the same points.
             """),
             "Derivation: the training times in both conventions": mo.md(r"""
+            Why two conventions? The paper and the code count the time in opposite directions.
             The paper defines the time $\tau$ through $p(\tau) = \mathrm{Beta}\big(\tfrac{s - \tau}{s};\, 1.5,\, 1\big)$ with $s = 0.999$ (appendix B).
             So $b = (s - \tau)/s$ has the distribution $\mathrm{Beta}(1.5, 1)$, and $\tau = s\,(1 - b)$. Turn the time around:
 
             $$t = 1 - \tau = 1 - 0.999\,(1 - b) = 0.001 + 0.999\,b.$$
 
-            This is line 197 of `pi0.py`. The cumulative distribution of $b$ is $b^{\alpha}$, so $P(t > T) = 1 - \big(\tfrac{T - 0.001}{0.999}\big)^{\alpha}$.
+            This is line 197 of `pi0.py`. The cumulative distribution of $b$ is $b^{\alpha}$ (T4), so $P(t > T) = 1 - \big(\tfrac{T - 0.001}{0.999}\big)^{\alpha}$.
             The mean of $b$ is $\int_0^1 b \cdot \alpha\, b^{\alpha - 1}\,db = \alpha/(\alpha + 1)$, which is 0.6 for $\alpha = 1.5$.
 
             The other rows of the table in section 1 follow in the same way. The velocity changes its sign and the step changes its sign.

@@ -21,17 +21,11 @@ This lesson writes three records. They cover each lesson environment, one Newton
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    L[pixi.lock] --> R1[Ex 1: record of an environment]
-    E[environment: pora, newton, ros, pai] --> R1
-    E --> R2[Ex 2: record of a run]
-    D[device: cpu or cuda:0] --> R2
-    H[host: Python, glibc] --> W[Ex 3: which wheels install]
-    W -->|decides what can go into| E
-    R1 --> N[a number in results.json]
-    R2 --> N
-```
+<p align="center">
+  <img src="assets/flow_pai-l00-records.png" alt="The host (Python, glibc) decides in Ex 3 which wheels install, and that decides what can go into an environment (pora, newton, ros, pai). Ex 1 makes a record of an environment from pixi.lock and the environment. Ex 2 makes a record of a run from the environment and the device (cpu or cuda:0). Both records end as a number in results.json." width="820">
+</p>
+
+*Read from left to right: Ex 3 decides what can go into an environment; Ex 1 and Ex 2 record the environment and the run as numbers.*
 
 | Term | Meaning in this lesson |
 |---|---|

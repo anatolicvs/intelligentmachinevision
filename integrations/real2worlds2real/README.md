@@ -103,22 +103,11 @@ We wrote each function from the text of the paper.
 
 ### Data flow
 
-```mermaid
-flowchart LR
-  R["Real world<br/>hidden friction, hidden length"] -->|"camera: track with noise"| O["Observed track"]
-  O --> F["Closed form<br/>one formula"]
-  O --> L["Twin loop<br/>simulate, compare, refine"]
-  P["Prior<br/>default or handbook value"] --> L
-  L -->|"apply and read back"| T["Calibrated twin"]
-  F --> T
-  T --> C["Cousins<br/>same structure, new physics"]
-  T --> G["Task program<br/>search the shove in simulation"]
-  C --> D["Demonstrations"]
-  G --> D
-  D --> N["Policy<br/>behavior cloning"]
-  G -->|"do the shove"| R
-  N -->|"unseen worlds"| E["Success rate"]
-```
+<p align="center">
+  <img src="assets/flow_int-real2worlds2real-flow.png" alt="A camera tracks the real world, which has a hidden friction and a hidden length, and gives an observed track with noise. A closed form finds the values with one formula. The twin loop starts from a prior, a default or handbook value, and simulates, compares and refines; it applies the values and reads them back. Both give the calibrated twin. The twin gives cousins with the same structure and new physics, and a task program that searches the shove in simulation and then does the shove in the real world. Cousins and the task program give demonstrations; behavior cloning turns them into a policy, and the success rate of the policy in unseen worlds is the result." width="920">
+</p>
+
+*Read from left to right: the closed form and the twin loop both calibrate the twin, the twin feeds the task program and the cousins, and the arrow over the top row is the shove in the real world.*
 
 ### Terms
 

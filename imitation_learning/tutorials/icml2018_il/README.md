@@ -18,13 +18,11 @@ demonstrations" (S2). A policy is the function that maps what the robot senses t
 | Loss function | Distance between the policy action and your action |
 | Learning algorithm | Behavioral cloning (`scripts/train.py`), DAgger (`scripts/dagger_eval.py`) |
 
-```mermaid
-flowchart LR
-  E["Expert shows the task<br/>(teleoperation, video)"] --> D["Demonstrations:<br/>pairs of state and action"]
-  D --> L["Learning:<br/>fit a policy to the pairs"]
-  L --> P["Policy:<br/>state -> action"]
-  P --> R["Robot does the task alone"]
-```
+<p align="center">
+  <img src="assets/flow_il-icml-idea.png" alt="An expert shows the task by teleoperation or video. The demonstrations are pairs of state and action. Learning fits a policy to the pairs. The policy maps a state to an action, and the robot does the task alone." width="770">
+</p>
+
+*Read from left to right: from the expert to the robot that does the task alone.*
 
 ### Why it matters for robotics
 
@@ -83,16 +81,11 @@ The landscape of the tutorial (S24, verbatim table):
 | Direct policy learning (interactive IL) | Yes | No | Yes | Yes | Optional |
 | Inverse reinforcement learning | No | Yes | Yes | No | Yes |
 
-```mermaid
-flowchart TD
-  Q1{"Can the expert label<br/>states the learner reaches?"} -- "no" --> Q2{"Do small mistakes<br/>stay small? (S21)"}
-  Q2 -- "yes: reactive task,<br/>demos cover the states" --> BC["Behavioral cloning<br/>(S17-S21)"]
-  Q2 -- "no: errors compound" --> IRL["Inverse RL: learn the reward,<br/>then RL (S41-S73)"]
-  Q1 -- "yes" --> DA["DAgger: aggregate expert<br/>labels on learner states (S32)"]
-  IRL --> Q3{"Known dynamics,<br/>small MDP?"}
-  Q3 -- "yes" --> MG["Model-given IRL:<br/>max-margin, MaxEnt (S45-S60)"]
-  Q3 -- "no" --> MF["Model-free IRL:<br/>guided cost learning, GAIL (S61-S72)"]
-```
+<p align="center">
+  <img src="assets/flow_il-icml-choose-method.png" alt="Can the expert label the states that the learner reaches? Yes: DAgger aggregates expert labels on the learner states (S32). No: do small mistakes stay small (S21)? Yes, for a reactive task where the demonstrations cover the states: behavioral cloning (S17-S21). No, the errors compound: inverse RL learns the reward, then runs RL (S41-S73). With known dynamics and a small MDP: model-given IRL, max-margin or MaxEnt (S45-S60). Otherwise: model-free IRL, guided cost learning or GAIL (S61-S72)." width="920">
+</p>
+
+*Answer each dark question: "no" leads to the right, "yes" leads down to the method.*
 
 The flowchart is ours. The slides give the rules but no chart: S21 (use BC when), S23, S47, S60, S61, S73.
 

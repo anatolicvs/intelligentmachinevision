@@ -31,19 +31,13 @@ The paper does not name robots. The link to VLA in this document is our reading.
 | Tasks | 7 image tasks: paths of a ball, mazes, counting, part labels, shapes, dots | Paper, section 4.1 |
 | Release | Code, prompts, evaluation scripts, 7 data sets. No license on the code. | Section 6 |
 
-```mermaid
-flowchart LR
-  I["Image and task"] --> G["Image with a grid"]
-  G --> V["VLM<br/>(no training)"]
-  V --> X["Stroke text<br/>cells and t values"]
-  X --> B["Bezier fit"]
-  B --> O["SVG overlay<br/>a person checks it"]
-  B -. ours .-> W["Waypoints"]
-  W -. ours .-> A["Action chunks"]
-  A -. ours .-> R["Robot"]
-```
+<p align="center">
+  <img src="assets/flow_vla-sketchvlm-flow.png" alt="SketchVLM puts a grid on the image of the task, asks a VLM (no training) for stroke text with grid cells and t values, fits Bezier curves and draws an SVG overlay that a person checks. Our example turns the Bezier curves into waypoints, then into action chunks for the robot." width="920">
+</p>
 
-The solid arrows are SketchVLM. The dotted arrows are our example in [`sketch_lab/`](sketch_lab/sketch.py).
+*Read the top row from left to right, then the lower row from right to left.*
+
+The solid arrows are SketchVLM. The dashed arrows are our example in [`sketch_lab/`](sketch_lab/sketch.py).
 
 ## 2. What a sketch adds between language and action
 

@@ -1,0 +1,310 @@
+{
+ "kind": "isaac_usd_check",
+ "scene": "kitchen_vggt",
+ "commit": "4b4ddd7cf0fb",
+ "job": "26317699",
+ "image": "isaac-sim_6.2.0.sif",
+ "gpu": "NVIDIA L40S",
+ "gsplat": "1.5.3+pt24cu124",
+ "gaussians": 481308,
+ "sh_degree": 3,
+ "splat_files": {
+  "particle_field": {
+   "file": "splat_particle_field.usdc",
+   "prim": "/World/splat",
+   "gaussians": 481308,
+   "sh_degree": 3,
+   "bytes": 113590151,
+   "kernel_matches_schema": true
+  },
+  "nurec": {
+   "file": "splat_nurec.usdz",
+   "prim": "/World/gauss/gauss",
+   "gaussians": 481308,
+   "sh_degree": 3,
+   "bytes": 56803913,
+   "nurec_bytes": 56800540,
+   "kernel_degree": 2,
+   "float16": {
+    "max_abs_coordinate_m": 5.526071071624756,
+    "position_error_max_m": 0.001953125,
+    "position_error_mean_m": 8.904852813287719e-05,
+    "scale_relative_error_max": 0.003913889338347747,
+    "opacity_error_max": 0.00010219118806804872,
+    "share_of_linear_scales_below_float16_normal": 0.015034032262085816,
+    "share_of_opacities_rounding_to_one_in_float16": 0.008742842421069253
+   }
+  }
+ },
+ "objects": [
+  {
+   "id": "wooden_table",
+   "role": "Support",
+   "friction": 0.7,
+   "parts": 1
+  },
+  {
+   "id": "lego_bulldozer",
+   "role": "Movable",
+   "friction": 0.5,
+   "parts": 1,
+   "mass_kg": 1.4640720603112618,
+   "com": [
+    0.02150282619806022,
+    -0.025632483397814876,
+    0.06855790352381355
+   ],
+   "diagonal_inertia": [
+    0.006022931877295276,
+    0.013779643266581662,
+    0.014276728009486917
+   ]
+  },
+  {
+   "id": "background",
+   "role": "Fixed",
+   "friction": 0.8,
+   "parts": 1
+  }
+ ],
+ "cameras": [
+  {
+   "camera": "test_000",
+   "frame": 0,
+   "size": [
+    779,
+    520
+   ],
+   "psnr_gsplat_vs_photo": 14.082005027201262,
+   "psnr_nurec_vs_gsplat": null,
+   "psnr_particle_field_vs_gsplat": null
+  },
+  {
+   "camera": "test_008",
+   "frame": 8,
+   "size": [
+    779,
+    520
+   ],
+   "psnr_gsplat_vs_photo": 21.751968257430285,
+   "psnr_nurec_vs_gsplat": 23.677419837554208,
+   "psnr_nurec_vs_photo": 19.603530995883503,
+   "mean_abs_diff_nurec_vs_gsplat": 0.04297322422358552,
+   "psnr_particle_field_vs_gsplat": 19.52688843672566,
+   "psnr_particle_field_vs_photo": 19.078555669725535,
+   "mean_abs_diff_particle_field_vs_gsplat": 0.05834716688304208
+  },
+  {
+   "camera": "test_016",
+   "frame": 16,
+   "size": [
+    779,
+    520
+   ],
+   "psnr_gsplat_vs_photo": 20.778279592142866,
+   "psnr_nurec_vs_gsplat": 22.50137341270427,
+   "psnr_nurec_vs_photo": 18.5538800756324,
+   "mean_abs_diff_nurec_vs_gsplat": 0.048653629213537754,
+   "psnr_particle_field_vs_gsplat": 15.248180080915981,
+   "psnr_particle_field_vs_photo": 16.701924724318864,
+   "mean_abs_diff_particle_field_vs_gsplat": 0.09714057874887552
+  }
+ ],
+ "summary": {
+  "psnr_nurec_vs_gsplat_mean": 23.08939662512924,
+  "psnr_particle_field_vs_gsplat_mean": 17.38753425882082,
+  "psnr_nurec_vs_photo_mean": 19.07870553575795,
+  "psnr_particle_field_vs_photo_mean": 17.8902401970222,
+  "psnr_gsplat_vs_photo_mean": 18.870750958924805
+ },
+ "isaac": {
+  "nurec": {
+   "variant": "nurec",
+   "tag": "",
+   "job": "26317699",
+   "gpu": "NVIDIA L40S",
+   "driver": "595.112.13",
+   "image": "isaac-sim_6.2.0.sif",
+   "warmup": 800,
+   "rendermode": null,
+   "settle_frames": 120,
+   "startup_s": 97.79364235699904,
+   "versions": {
+    "isaac_sim_file": "6.2.0-rc.14+release.52805.02189a84.gl",
+    "python": "3.12.14"
+   },
+   "stage_kinds": {
+    "particle_field": false,
+    "nurec_volume": true,
+    "spg": false
+   },
+   "render_setup": {
+    "ok": true,
+    "nurec": true,
+    "spg": false,
+    "problems": []
+   },
+   "renders": [
+    {
+     "camera": "test_000",
+     "frame": 0,
+     "seconds": 4.70313447800072,
+     "error": "no frame"
+    },
+    {
+     "camera": "test_008",
+     "frame": 8,
+     "seconds": 130.0983415130031,
+     "file": "test_008.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 114.39055330634278
+    },
+    {
+     "camera": "test_016",
+     "frame": 16,
+     "seconds": 1.8672150849997706,
+     "file": "test_016.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 98.0023394555808
+    }
+   ],
+   "settle": {
+    "seconds_requested": 5.0,
+    "sim_time_s": 5.01,
+    "dt_s": 0.005,
+    "drop_test": {
+     "body": "lego_bulldozer",
+     "lift_m": 0.05,
+     "seconds": 1.0,
+     "z_start_m": 0.7963212728500366,
+     "z_end_m": 0.7499999403953552,
+     "fall_m": 0.046321332454681396
+    },
+    "updates": 299,
+    "physics_steps": 0,
+    "reader": "omni.physx",
+    "engine": "physx",
+    "device": "cpu",
+    "wall_s": 4.872726074001548,
+    "bodies": [
+     {
+      "body": "lego_bulldozer",
+      "shift_m": 1.501712528671799e-08,
+      "turn_deg": 0.0,
+      "start_z_m": 0.7499999403953552,
+      "end_z_m": 0.7499999403953552,
+      "stable": true
+     }
+    ],
+    "all_stable": true,
+    "thresholds": {
+     "shift_m": 0.005,
+     "turn_deg": 3.0
+    }
+   },
+   "total_s": 240.7645515660006
+  },
+  "particle_field": {
+   "variant": "particle_field",
+   "tag": "",
+   "job": "26317699",
+   "gpu": "NVIDIA L40S",
+   "driver": "595.112.13",
+   "image": "isaac-sim_6.2.0.sif",
+   "warmup": 800,
+   "rendermode": null,
+   "settle_frames": 120,
+   "startup_s": 97.29388569100047,
+   "versions": {
+    "isaac_sim_file": "6.2.0-rc.14+release.52805.02189a84.gl",
+    "python": "3.12.14"
+   },
+   "stage_kinds": {
+    "particle_field": true,
+    "nurec_volume": false,
+    "spg": false
+   },
+   "render_setup": {
+    "ok": true,
+    "nurec": true,
+    "spg": false,
+    "problems": []
+   },
+   "renders": [
+    {
+     "camera": "test_000",
+     "frame": 0,
+     "seconds": 4.561483950001275,
+     "error": "no frame"
+    },
+    {
+     "camera": "test_008",
+     "frame": 8,
+     "seconds": 84.12293938400035,
+     "file": "test_008.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 122.84317830222837
+    },
+    {
+     "camera": "test_016",
+     "frame": 16,
+     "seconds": 1.267935005002073,
+     "file": "test_016.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 118.61693410355156
+    }
+   ],
+   "settle": {
+    "seconds_requested": 5.0,
+    "sim_time_s": 5.01,
+    "dt_s": 0.005,
+    "drop_test": {
+     "body": "lego_bulldozer",
+     "lift_m": 0.05,
+     "seconds": 1.0,
+     "z_start_m": 0.7963212728500366,
+     "z_end_m": 0.7499999403953552,
+     "fall_m": 0.046321332454681396
+    },
+    "updates": 299,
+    "physics_steps": 0,
+    "reader": "omni.physx",
+    "engine": "physx",
+    "device": "cpu",
+    "wall_s": 2.0640478959976463,
+    "bodies": [
+     {
+      "body": "lego_bulldozer",
+      "shift_m": 1.501712528671799e-08,
+      "turn_deg": 0.0,
+      "start_z_m": 0.7499999403953552,
+      "end_z_m": 0.7499999403953552,
+      "stable": true
+     }
+    ],
+    "all_stable": true,
+    "thresholds": {
+     "shift_m": 0.005,
+     "turn_deg": 3.0
+    }
+   },
+   "total_s": 190.97940426399873
+  }
+ }
+}

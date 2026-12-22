@@ -474,6 +474,127 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Policy gradient weighs by advantage",
+         "The policy-gradient step sums A_i times grad log pi(a_i) over the samples of the batch."),
+        ("T2", "A gradient step follows the slope",
+         "A gradient step changes the weights by the step size times the slope. Zero slope, no change."),
+        ("T3", "Exp turns sums into products",
+         "exp(x + y) = exp(x) exp(y) for all real numbers x and y."),
+        ("T4", "Scaling scales mean and spread",
+         "Multiplying every value by c > 0 multiplies their mean and their standard deviation by c."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("K", "Tolerance sigma sets the slope", ["T2"]),
+        ("L", "Clock lag fades the pay", ["K"]),
+        ("B", "One lost body widens the kernel", ["K", "T3"]),
+        ("N", "Per-critic scaling cancels pay scale", ["T1", "T4"]),
+        ("G", "One actor tracks every skill", ["L", "B", "N"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Every advantage of a batch is multiplied by 10. What happens to the plain policy-gradient step?",
+         "It grows ten times", ["It stays the same", "It flips its direction"],
+         r"The step is the mean of $\hat A_i\,\nabla \log \pi(a_i)$, so it is linear in the advantages. "
+         "Only a normalization would remove the factor 10. "
+         "If this was new, read [Policy gradient](06_policy_gradient.py), section 2."),
+        ("footing", "What does exp(-e^2 / σ^2) give at the error e = σ?",
+         "About 0.37", ["About 0.61", "0.5"],
+         r"$e^2/\sigma^2 = 1$, so the value is $e^{-1} \approx 0.37$. "
+         r"0.61 is $e^{-1/2}$: the Gaussian bell divides by $2\sigma^2$, and this kernel has no factor 2. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1."),
+        ("footing", "A group of rewards is standardized: minus the mean, divided by the standard deviation. "
+         "Then every reward is multiplied by 10. What happens to the standardized values?",
+         "They stay the same", ["They grow ten times", "They shrink ten times"],
+         "The factor 10 multiplies both the gap to the mean and the standard deviation, so it cancels. "
+         "If this was new, read [GRPO](../post_training/04_grpo_group_advantage.py), section 1."),
+        (1, "Your error is e = 0.5. Which tolerance σ gives the largest slope of the pay at this error?",
+         "σ = 0.5", ["σ = 0.71", "The smallest σ, 0.05"],
+         r"For a fixed error the slope $2e\,u\,e^{-e^2 u}$ with $u = 1/\sigma^2$ peaks at $\sigma = e$. "
+         r"0.71 mixes this up with the peak error $\sigma/\sqrt2$ of a fixed $\sigma$. "
+         "A tiny σ gives almost no pay and no slope far from the reference."),
+        (1, "The robot is 10 % slow and the clip swings once per second. When does the clock reference pay least?",
+         "After about 5 s", ["After about 10 s", "Right at the start"],
+         r"The lag grows as $d = 0.1\,t/T$ and reaches half a cycle at $t = 5$ s. There the swing is out of step. "
+         "At 10 s the lag is a full cycle, and the swing is back in step."),
+        (2, "14 bodies, σ = 0.3 m, and only the hand drifts away. How wide is HALO's kernel for the hand?",
+         "About 1.12 m", ["0.3 m", "About 0.08 m"],
+         r"By T3 the term splits into a factor for the hand: a kernel of width $\sigma\sqrt N = 0.3\sqrt{14} \approx 1.12$ m. "
+         r"0.3 m treats the hand as a term of its own. 0.08 m divides by $\sqrt N$ instead of multiplying."),
+        (2, "Can HALO's term pay more than the mean of one kernel for each body?",
+         "No, never", ["Yes, when one body is lost", "Yes, when all errors are equal"],
+         r"$\exp(-x)$ is convex, so Jensen gives $\exp(-\bar x) \le \overline{\exp(-x)}$ for every set of errors. "
+         "With equal errors the two pays are equal. The larger slope of HALO's term is no larger pay."),
+        (3, "Pay ratio c2/c1 = 10 and equal shares. With per-critic normalization, how much of the first update comes from skill 2?",
+         "About 51 %", ["About 93 %", "About 9 %"],
+         "Per critic, the pay scale cancels (T4), so skill 2 gives about as much as skill 1. "
+         "93 % is the global normalization, where the loud skill steers. 9 % assumes that the normalization turns the order around."),
+        (3, "Pay ratio c2/c1 = 1, but skill 1 has 90 % of the batch. Does per-critic normalization balance the skills?",
+         "No, skill 1 gives about 90 %", ["Yes, each skill gives about 50 %", "No, skill 2 gives about 90 %"],
+         r"Per-critic normalization cancels the pay scale, not the share $p_k$ (last derivation). "
+         "A skill with more samples still pulls harder."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_kernel_slope_matches_finite_differences():
     h = 1e-6
     for e, sigma in [(0.1, 0.3), (0.5, 0.3), (1.2, 1.5), (0.02, 0.05)]:
@@ -673,6 +794,56 @@ def test_time_index_pay_beats_and_phase_index_pay_does_not_drift():
     assert np.array_equal(run["phase"], again["phase"])
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the plain batch gradient is linear in the advantages; exp(-1) = 0.37 and exp(-1/2) = 0.61;
+    # standardization ignores a common factor of the rewards.
+    setup = toy_setup()
+    batch = sample_batch(np.array([0.1, -0.2]), 1.0, 0.5, 2000, 3, setup)
+    plain = (batch["adv"][:, None] * batch["score"]).mean(axis=0)
+    assert np.allclose((10.0 * batch["adv"][:, None] * batch["score"]).mean(axis=0), 10.0 * plain, rtol=1e-12)
+    assert f"{float(kernel(0.3, 0.3)):.2f}" == "0.37" and f"{math.exp(-0.5):.2f}" == "0.61"
+    rewards, groups = np.array([2.0, 4.0, 6.0, 1.0]), np.zeros(4, dtype=int)
+    assert np.allclose(standardize_groups(10.0 * rewards, groups, 1), standardize_groups(rewards, groups, 1), atol=1e-8)
+    # Section 1: the best tolerance for e = 0.5 is 0.5, not 0.5 sqrt(2) = 0.71. With 10 % tempo error and T = 1 s
+    # the lag is half a cycle at 5 s, and the lowest cycle mean of the clock pay is cycle 4 or 5.
+    assert best_tolerance(0.5)["sigma"] == 0.5 and f"{0.5 * math.sqrt(2.0):.2f}" == "0.71"
+    assert np.max(np.abs(kernel_slope(0.5, np.linspace(0.05, 1.5, 2901)))) <= abs(float(kernel_slope(0.5, 0.5))) + 1e-12
+    swing = swing_setup()
+    assert 50.0 * swing["period"] / 10.0 == 5.0
+    run, t = swing_pays(10.0, 0.0, swing), swing_pays(10.0, 0.0, swing)["t"]
+    cycles = [float(run["time"][(t >= c) & (t < c + 1)].mean()) for c in range(10)]
+    assert int(np.argmin(cycles)) in (4, 5) and cycles[0] > 0.9 and cycles[9] > 0.9
+    # Section 2: 14 bodies with sigma 0.3 m: width 0.3 sqrt(14) = 1.12 m (0.3 / sqrt(14) = 0.08). Jensen on seeded
+    # draws holds for every draw, so this part cannot fail by chance.
+    sigma, n = halo_std("motion_body_pos"), len(halo_tracked_bodies())
+    assert n == 14 and f"{sigma * math.sqrt(n):.2f}" == "1.12" and f"{sigma / math.sqrt(n):.2f}" == "0.08"
+    e = np.linspace(0.0, 2.0, 201)
+    lost = np.zeros((e.size, n))
+    lost[:, 0] = e
+    assert np.allclose(mean_inside(lost, sigma), kernel(e, sigma * math.sqrt(n)), rtol=1e-12, atol=0.0)
+    errors = np.random.default_rng(8).uniform(0.0, 1.0, size=(2000, n))
+    assert np.all(mean_inside(errors, sigma) <= mean_outside(errors, sigma) + 1e-15)
+    # Section 3: c2/c1 = 10, equal shares: skill 2 gives 51 % per critic and 93 % globally (and 1/11 = 9 %).
+    # c2/c1 = 1 with share 0.9: per critic, skill 2 gives 10 %, so skill 1 gives 90 %.
+    first = first_update_summary(10.0, 0.5, setup)
+    assert f"{first['per_critic']['share2']:.0f}" == "51" and f"{first['global']['share2']:.0f}" == "93"
+    assert f"{100.0 / 11.0:.0f}" == "9"
+    assert f"{100.0 - first_update_summary(1.0, 0.9, setup)['per_critic']['share2']:.0f}" == "90"
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -727,13 +898,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _src = halo_sources()
     mo.md(rf"""
     ## 1. The tracking kernel: tolerance and slope
 
+    How should a reward pay for copying a motion? The policy learns from changes of the pay: a gradient step follows the slope (T2).
     Each tracking term compares one quantity of the robot with the reference motion: a position, an orientation or a velocity.
     The term pays $r = \exp(-e^2/\sigma^2)$ for the error $e$. The pay lies between zero and one.
-    The policy gets a learning signal only where the pay changes with the error.
+    So the policy gets a learning signal only where the pay changes with the error.
     That change is the slope $dr/de = -(2e/\sigma^2)\,r$.
     Source: the anchor position term in [`mdp/rewards.py`]({_src["anchor_term"]}).
     The header of that file names BeyondMimic `whole_body_tracking` as its base.
@@ -879,7 +1095,8 @@ def _(mo):
     _src = halo_sources()
     _s = swing_setup()
     mo.md(rf"""
-    The error $e$ also has a part in time. HALO moves its reference one clip frame forward at each control step.
+    A robot with the right poses can still lose its pay. Why? The error $e$ also has a part in time.
+    HALO moves its reference one clip frame forward at each control step.
     Source: [`mdp/commands.py`]({_src["time_index"]}). So the reference runs on the clock of the clip.
     Take one link that swings about one axis as $q = A\sin(2\pi\phi)$. The motion phase $\phi$ counts cycles.
     A robot that lags the reference by $d$ cycles has the error $e = -2A\sin(\pi d)\cos(2\pi\phi - \pi d)$.
@@ -987,14 +1204,28 @@ def _(mo, swing_now, swing_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_kernel = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_kernel])
+    return (check_kernel,)
+
+
+@app.cell(hide_code=True)
+def _(check_kernel, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_kernel.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _src = halo_sources()
     _n = len(halo_tracked_bodies())
     mo.md(rf"""
     ## 2. Many bodies in one term: the mean sits inside the exponent
 
+    The slope of section 1 fades far beyond $\sigma$. A body term must pay for many bodies, and one of them can drift far.
     The body terms track {_n} bodies of the G1 at once ([body list]({_src["bodies"]})).
     The code averages the squared errors first and then applies the kernel:
-    $r = \exp\big(-\tfrac{{1}}{{N}}\sum_b \|e_b\|^2/\sigma^2\big)$.
+    $r = \exp\big(-\tfrac{{1}}{{N}}\sum_b \|e_b\|^2/\sigma^2\big)$. By T3 this is a product of one factor for each body.
     Another choice is the mean of $N$ kernels, one kernel for each body.
     Let one hand drift away while the other bodies stay close. Which choice still pulls the hand back?
     Source: [`mdp/rewards.py`]({_src["body_term"]}), with $\sigma = {halo_std("motion_body_pos"):.1f}$ m for the body positions.
@@ -1119,17 +1350,33 @@ def _(body_now, body_widget, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_bodies = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_bodies])
+    return (check_bodies,)
+
+
+@app.cell(hide_code=True)
+def _(check_bodies, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_bodies.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _src = halo_sources()
     _setup = toy_setup()
     mo.md(rf"""
     ## 3. One actor, many critics: advantages for each critic
 
-    In the PostRL phase one actor plays every motion, and each motion routes to the critic of its teacher.
+    One actor learns all motions, so the advantages of all skills enter one policy gradient (T1).
+    Can one loud skill drown the others? In the PostRL phase one actor plays every motion.
+    Each motion routes to the critic of its teacher.
     The skills earn different pay: a box push adds the [object terms]({_src["object_terms"]}).
     So a box push pays up to {step_pay_bound(True):.1f} per step, a motion without object up to {step_pay_bound(False):.1f}.
     The policy gradient sums $\hat A_i\,\nabla_w \log\pi(a_i)$ over the batch.
     With one global normalization, the skill with the larger pay has the larger advantages and steers the shared weights.
     HALO normalizes within the samples of each critic: $\hat A_i = (A_i - \mu_k)/\sigma_k$.
+    A pay scale multiplies both $A_i - \mu_k$ and $\sigma_k$ (T4), so it cancels.
     Sources: [`compute_returns`]({_src["compute_returns"]}), [`standardize`]({_src["standardize"]}),
     and the flag `normalize_advantage_per_critic` in [`local_rsl_rl_cfg.py`]({_src["flag"]}).
 
@@ -1279,19 +1526,35 @@ def _(critic_widget, mo, runs):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_critics = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_critics])
+    return (check_critics,)
+
+
+@app.cell(hide_code=True)
+def _(check_critics, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_critics.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: where the slope peaks": mo.md(r"""
+            Why find the peak? The slope is the learning signal (T2), so its peak shows the errors that learn fastest.
             The slope magnitude is $f(e) = \tfrac{2e}{\sigma^2}\exp(-e^2/\sigma^2)$. Its derivative is
             $f'(e) = \tfrac{2}{\sigma^2}\exp(-e^2/\sigma^2)\,(1 - 2e^2/\sigma^2)$.
             It is zero at $e = \sigma/\sqrt2$. There $f = \sqrt2\,\exp(-1/2)\,/\,\sigma$.
 
+            Why also vary $\sigma$? The designer picks $\sigma$, and the robot shows a typical error.
             Now fix the error and vary $\sigma$. Put $u = 1/\sigma^2$: $f = 2e\,u\exp(-e^2 u)$.
             The derivative in $u$ is zero at $u = 1/e^2$, so the best tolerance is $\sigma = e$.
             There the slope is $2\exp(-1)/e$.
             The tests `test_slope_peaks_at_sigma_over_root_two` and `test_best_tolerance_for_an_error_is_the_error` check both on fine grids.
             """),
             "Derivation: a timing lag as a tracking error": mo.md(r"""
+            Why write the lag as an error? Then the kernel of section 1 tells how much pay a lag costs.
             The reference swings as $A\sin(2\pi\phi)$ and the robot as $A\sin(2\pi(\phi - d))$.
             The identity $\sin x - \sin y = 2\cos\frac{x + y}{2}\sin\frac{x - y}{2}$ gives $e = -2A\sin(\pi d)\cos(2\pi\phi - \pi d)$.
             The mean of $\cos^2$ over one cycle is $1/2$, so the root mean square is $\sqrt2\,A\,|\sin(\pi d)|$.
@@ -1305,6 +1568,7 @@ def _(mo):
             `test_time_index_pay_beats_and_phase_index_pay_does_not_drift`.
             """),
             "Derivation: one lost body widens the kernel": mo.md(r"""
+            Why split the exponent? T3 turns its sum into a product, and one factor holds the lost body.
             Let one body have the error $e_h$ and the other $N-1$ bodies the error $e_r$. Then
             $$\begin{aligned} r &= \exp\Big(-\frac{e_h^2 + (N-1)\,e_r^2}{N\sigma^2}\Big) \\[4pt] &= \exp\Big(-\frac{(N-1)\,e_r^2}{N\sigma^2}\Big)\,\exp\Big(-\frac{e_h^2}{(\sigma\sqrt N)^2}\Big). \end{aligned}$$
             The first factor does not depend on $e_h$. For the hand, the term is a kernel of width $\sigma\sqrt N$.
@@ -1313,6 +1577,7 @@ def _(mo):
             Tests: `test_one_lost_body_acts_like_a_kernel_of_width_sigma_root_n`, `test_mean_inside_never_pays_more_than_the_mean_of_kernels`.
             """),
             "Derivation: the expected pay of a Gaussian policy": mo.md(r"""
+            Why an expected pay? The toy of section 3 follows the mean update of a random policy.
             For $a \sim \mathcal{N}(m, s^2)$, the expected kernel is an integral of two Gaussian shapes:
             $$J(m) = \mathbb{E}\big[e^{-(a - a^\star)^2/\sigma^2}\big] = \frac{\sigma}{\sqrt{\sigma^2 + 2s^2}}\,\exp\Big(-\frac{(m - a^\star)^2}{\sigma^2 + 2s^2}\Big).$$
             The exploration widens the kernel from $\sigma^2$ to $\sigma^2 + 2s^2$. The square of the kernel is the kernel with $\sigma/\sqrt2$.
@@ -1321,9 +1586,10 @@ def _(mo):
             Tests: `test_expected_pay_matches_monte_carlo`, `test_expected_pay_slope_matches_finite_differences`.
             """),
             "Derivation: why the pay scale cancels for each critic": mo.md(r"""
+            Why compare the expected updates? They show which numbers steer the shared weights.
             Skill $k$ has the advantage $A = c_k\,(\kappa - J_k)$. The score has mean zero, so a baseline changes no expectation
             (see [`rl/06_policy_gradient.py`](06_policy_gradient.py)). Thus $\mathbb{E}[A\,\nabla_w\log\pi] = c_k\,\nabla_w J_k$.
-            Per critic, $\sigma_k = c_k\,\mathrm{sd}_k$, and the expected update is
+            Per critic, $\sigma_k = c_k\,\mathrm{sd}_k$ (T4), and the expected update is
             $$g_{\text{critic}} = \sum_k p_k\,\frac{c_k\,\nabla_w J_k}{c_k\,\mathrm{sd}_k} = \sum_k p_k\,\frac{\nabla_w J_k}{\mathrm{sd}_k}.$$
             The pay scale $c_k$ cancels; the share $p_k$ stays. One global normalization divides by one number for all skills:
             $$g_{\text{global}} = \frac{\sum_k p_k\,c_k\,\nabla_w J_k}{\sqrt{\sum_k p_k\,c_k^2\,\mathrm{sd}_k^2}}.$$

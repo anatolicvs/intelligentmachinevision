@@ -19,13 +19,11 @@ Two extensions follow: Euler integration of the arc, and a potential-field contr
 
 One command moves the robot in four steps:
 
-```mermaid
-flowchart LR
-    C["Command (v_l, v_r, t)"] --> VW["v = (v_r + v_l) / 2, omega = (v_r - v_l) / l"]
-    VW --> T["Turn: dtheta = omega t"]
-    T --> M["Move the chord: v t sinc(dtheta / 2) along theta + dtheta / 2"]
-    M --> P["New pose (x', y', theta + dtheta)"]
-```
+<p align="center">
+  <img src="assets/flow_mr-s02-command.png" alt="The command (v_l, v_r, t) gives the speed v = (v_r + v_l) / 2 and the turn rate omega = (v_r - v_l) / l. The robot turns by dtheta = omega t and moves the chord v t sinc(dtheta / 2) along theta + dtheta / 2. The result is the new pose (x', y', theta + dtheta)." width="840">
+</p>
+
+*Read from left to right: from the wheel speeds to the new pose.*
 
 ## Prerequisites
 

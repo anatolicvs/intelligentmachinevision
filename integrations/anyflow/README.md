@@ -61,19 +61,11 @@ The Space uses longer H3 captions for those scenes.
 
 ## Core Architecture
 
-```mermaid
-flowchart LR
-    P["Prompt + CPU Seed"] --> E["UMT5 Text Encoder\n(text_encoding)"]
-    E --> S["Student: WanAnyFlow2\n4 NFE + 128-basis head\n(sampling_step)"]
-    E --> T["Teacher: WanPipeline\n50 CFG steps = 100 NFE\n(sampling_step)"]
-    S --> V["Shared Wan VAE Decode\n(vae_decode)"]
-    T --> V
-    V --> M["MP4 Writer + SHA-256\n(postprocess, video_write)"]
-    M --> C["OpenCLIP ViT-H-14\n16 frames -> clip_scores.json"]
-    M --> J["site_clips.py merge\n-> manifest.json"]
-    C --> R["summarize.py\n-> results/repro_*.json"]
-    J --> R
-```
+<p align="center">
+  <img src="assets/flow_int-anyflow-architecture.png" alt="A prompt and a CPU seed go to the UMT5 text encoder (timer text_encoding). The student WanAnyFlow2 samples with 4 network calls and a 128-basis head; the teacher WanPipeline uses 50 CFG steps, that is 100 calls (timer sampling_step). Both decode with the shared Wan VAE (vae_decode). The MP4 writer saves the clip with its SHA-256 (postprocess, video_write). OpenCLIP ViT-H-14 scores 16 frames into clip_scores.json, site_clips.py merges the clips into manifest.json, and summarize.py writes results/repro_*.json." width="920">
+</p>
+
+*Read the top row from left to right. The lower row holds the teacher, which shares the encoder and the decoder, and the merge of the clips for the web page.*
 
 | # | Stage of one clip | Calls of the 14B network | Timer name |
 |---|---|---:|---|

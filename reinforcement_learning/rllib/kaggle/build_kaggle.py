@@ -24,7 +24,7 @@ RESULTS = HERE.parent / "results" / "so101_summary.json"
 SOURCE_FOLDER = "lesson_src"
 KAGGLE_USER = "aytacozkan"
 HUB_OWNER = "anatolicvs"   # placeholder repository ids until the owner uploads the model
-TITLE_TEXT = "RLlib APPO: V-trace by hand and an SO-101 policy in MuJoCo"
+TITLE_TEXT = "RLlib APPO: V-trace by hand, SO-101 in MuJoCo"
 SLUG = re.sub(r"[^a-z0-9]+", "-", TITLE_TEXT.lower()).strip("-")
 
 PACKAGES = ("vla/nemotron_vla/__init__.py", "reinforcement_learning/rllib/__init__.py")

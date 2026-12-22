@@ -394,6 +394,130 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Matrix times vector, by definition",
+         r"By definition, $y = A\,x$ has the entries $y_1 = a\,x_1 + b\,x_2$ and $y_2 = c\,x_1 + d\,x_2$."),
+        ("T2", "Parallelogram area: base times height",
+         "The area of every parallelogram is its base times its height."),
+        ("T3", "Eigenvector: a direction A keeps",
+         r"An eigenvector of $A$ is a vector $v \neq 0$ with $A\,v = \lambda\,v$. The number $\lambda$ is its eigenvalue."),
+        ("T4", "Rotations keep lengths and angles",
+         "Every rotation keeps the length of every vector and the angle between every two vectors."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("C", "Columns: where the axes land", ["T1"]),
+        ("D", "Determinant: the area factor", ["C", "T2"]),
+        ("E", "Eigenvalues: roots of a quadratic", ["D", "T3"]),
+        ("S", "Any matrix: turn, stretch, turn", ["E", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A = [[2, 1], [0, 3]] and x = (1, 2). What is A x?",
+         "(4, 6)", ["(2, 7)", "(2, 6)"],
+         r"Row 1 gives $2 \cdot 1 + 1 \cdot 2 = 4$, row 2 gives $0 \cdot 1 + 3 \cdot 2 = 6$ (T1). "
+         "The answer (2, 7) reads the columns as rows. The answer (2, 6) drops the entry b. "
+         "If this was new, read Strang, *Introduction to Linear Algebra* (5th edition), section 2.1."),
+        ("footing", "A parallelogram has the sides (3, 0) and (1, 2). What is its area?",
+         "6", ["6.7", "3"],
+         "The base is 3 and the height is 2, so the area is 6 (T2). "
+         r"The product of the side lengths, $3 \cdot \sqrt{5} \approx 6.7$, fits only a rectangle. 3 is the area of a triangle. "
+         "If this was new, read Euclid, *Elements*, book I, propositions 35 and 41."),
+        ("footing", "The rotation R(30°) turns x = (3, 4). How long is R x?",
+         "5", ["4.33", "7"],
+         r"A rotation keeps every length (T4): $\sqrt{3^2 + 4^2} = 5$ before and after the turn. "
+         r"$5 \cos 30^\circ \approx 4.33$ is the shadow of $R\,x$ on $x$, not its length. "
+         "If this was new, read [Rotations and transforms](02_rotations_transforms.py), section 1."),
+        (1, "You set c = 0 and drag b. What happens to the area of the purple square?",
+         "It stays the same", ["It grows with b", "It shrinks with b"],
+         r"With $c = 0$, $\det A = a\,d - b \cdot 0 = a\,d$: $b$ drops out. "
+         "The square leans over, but its base and height stay (T2). "
+         "The answer 'grows' takes the slanted side for the height."),
+        (1, "det A = 2 and det B = 3. By which factor does the map A B scale areas?",
+         "6", ["5", "3"],
+         r"$A\,B$ does $B$ first, then $A$. $B$ scales every area by 3, then $A$ by 2: $3 \cdot 2 = 6$. "
+         "Derivation 1, step 6, proves this product rule. "
+         "The answer 5 adds the factors, as if the two maps acted side by side."),
+        (2, "A symmetric A has the trace a + d = 3 and det A = 2. What are its eigenvalues?",
+         "2 and 1", ["3 and 2", "1.5 and 1.5"],
+         "The eigenvalues add up to the trace and multiply to the determinant. Here 2 + 1 = 3 and 2 · 1 = 2. "
+         "The answer 3 and 2 takes the trace and the determinant themselves. "
+         "The answer 1.5 and 1.5 halves the trace but breaks the product."),
+        (2, "Wall points spread far along the x axis and little along y. Which eigenvector is the wall normal?",
+         "The one of the smaller eigenvalue", ["The one of the larger eigenvalue", "The sum of the two eigenvectors"],
+         "The eigenvalue along a unit eigenvector is the mean square spread in that direction. "
+         "The small spread lies across the wall: that is the normal, as in `estimate_normals`. "
+         "The larger eigenvalue belongs to the direction along the wall."),
+        (3, "You set σ1 = σ2 = 1 in section 3. What kind of map is A?",
+         "A rotation", ["The identity", "A mirror"],
+         r"With $\Sigma = I$, $A = U\,V^\top = R(\theta_U - \theta_V)$: two turns make one turn. "
+         r"It is the identity only for $\theta_U = \theta_V$. "
+         r"No mirror appears: here $U$ and $V$ are rotations, so $\det A = 1$."),
+        (3, "In section 3, σ1 = 2 and σ2 = 0.5. By which factor does A scale areas?",
+         "1", ["2.5", "4"],
+         r"The rotations $U$ and $V$ keep every area (T4). Only $\Sigma$ scales it: $2 \cdot 0.5 = 1 = \det A$. "
+         r"The ratio $\sigma_1 / \sigma_2 = 4$ says how flat the ellipse is, not how large."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_columns_are_where_the_axes_land():
     # Independent route: the row formulas y1 = a x1 + b x2 and y2 = c x1 + d x2, written out by hand.
     rng = np.random.default_rng(0)
@@ -799,6 +923,53 @@ def test_teach_back_numbers():
     assert (f"{s1:.2f}", f"{s2:.2f}") == ("1.63", "0.92") and abs(s1 * s2 - det2(*B)) < 1e-12
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: A x by the row formula, and the two misreadings (columns as rows, entry b dropped).
+    assert np.allclose(apply_map(mat(2.0, 1.0, 0.0, 3.0), [[1.0, 2.0]]), [[4.0, 6.0]], atol=1e-15)
+    assert np.allclose(apply_map(mat(2.0, 0.0, 1.0, 3.0), [[1.0, 2.0]]), [[2.0, 7.0]], atol=1e-15)
+    assert np.allclose(apply_map(mat(2.0, 0.0, 0.0, 3.0), [[1.0, 2.0]]), [[2.0, 6.0]], atol=1e-15)
+    # Footing: the parallelogram with the sides (3, 0) and (1, 2), its side lengths and the triangle on the same sides.
+    sides = np.array([[0.0, 0.0], [3.0, 0.0], [4.0, 2.0], [1.0, 2.0]])
+    assert abs(shoelace_area(sides) - 6.0) < 1e-12 and abs(det2(3.0, 1.0, 0.0, 2.0) - 6.0) < 1e-12
+    assert f"{3.0 * math.hypot(1.0, 2.0):.1f}" == "6.7" and abs(shoelace_area(sides[[0, 1, 3]]) - 3.0) < 1e-12
+    # Footing: R(30 degrees) keeps the length 5 of (3, 4); 5 cos 30 degrees is 4.33, the sum of the coordinates is 7.
+    turned = rot(math.radians(30.0)) @ np.array([3.0, 4.0])
+    assert abs(np.linalg.norm(turned) - 5.0) < 1e-12 and f"{5.0 * math.cos(math.radians(30.0)):.2f}" == "4.33"
+    # Section 1: with c = 0 the area factor does not depend on b; the product rule gives 2 * 3 = 6.
+    assert all(abs(det2(1.5, b, 0.0, 1.0) - 1.5) < 1e-12 for b in np.linspace(-2.0, 2.0, 41))
+    A, B = mat(2.0, 0.7, 0.0, 1.0), mat(1.0, 0.0, -0.4, 3.0)
+    assert abs(det2(*A.ravel()) - 2.0) < 1e-12 and abs(det2(*B.ravel()) - 3.0) < 1e-12
+    assert abs(det2(*(A @ B).ravel()) - 6.0) < 1e-12
+    # Section 2: trace 3 and determinant 2 give the eigenvalues 2 and 1.
+    lam1, lam2, _ = sym_eigen(1.5, 0.5, 1.5)
+    assert abs(1.5 + 1.5 - 3.0) < 1e-12 and abs(det2(1.5, 0.5, 0.5, 1.5) - 2.0) < 1e-12
+    assert abs(lam1 - 2.0) < 1e-12 and abs(lam2 - 1.0) < 1e-12
+    # Section 2: points along the x axis. The eigenvector of the smaller eigenvalue is perpendicular to the wall.
+    # Seeded. Over seeds, the tilt of line 1 has a standard deviation of about 0.0009 rad; the bound 0.01 is
+    # more than 10 of them, so a correct claim fails with a probability far below 1e-12.
+    rng = np.random.default_rng(13)
+    wall = np.stack([rng.uniform(-2.0, 2.0, 400), rng.normal(0.0, 0.02, 400)], axis=1)
+    C = np.cov(wall.T)
+    big, small, theta1 = sym_eigen(C[0, 0], C[0, 1], C[1, 1])
+    assert big > 100.0 * small and abs(math.sin(theta1)) < 0.01     # line 1 along the wall, line 2 its normal
+    # Section 3: sigma1 = sigma2 = 1 gives the rotation R(theta_U - theta_V); sigma1 = 2, sigma2 = 0.5 give det A = 1.
+    assert np.allclose(from_svd(75.0, 1.0, 1.0, 30.0), rot(math.radians(45.0)), atol=1e-12)
+    assert abs(det2(*from_svd(75.0, 2.0, 0.5, 30.0).ravel()) - 1.0) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -840,14 +1011,59 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the text to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. A matrix moves every point: $y = A\,x$ and $\det A = ad - bc$
 
+    A robot must move thousands of scan points into another frame. Can four numbers say where every point lands?
     A 2×2 matrix $A$ moves each point $x = (x_1, x_2)$ of the plane to $y = A\,x$.
-    Each new coordinate mixes both old ones: $y_1 = a\,x_1 + b\,x_2$ and $y_2 = c\,x_1 + d\,x_2$.
-    So the first column $(a, c)$ shows where $(1, 0)$ lands. The second column $(b, d)$ shows where $(0, 1)$ lands.
-    The unit square becomes the parallelogram with these two columns as sides.
-    Its area is $|\det A|$, with $\det A = ad - bc$. A negative $\det A$ means that the map also mirrors the plane.
+    Each new coordinate mixes both old ones: $y_1 = a\,x_1 + b\,x_2$ and $y_2 = c\,x_1 + d\,x_2$ (T1).
+    Put in $x = (1, 0)$: the first column $(a, c)$ shows where it lands. The second column $(b, d)$ shows where $(0, 1)$ lands.
+    So the unit square becomes the parallelogram with these two columns as sides.
+    How much does the map stretch areas? Base times height (T2) gives the area $|\det A|$, with $\det A = ad - bc$.
+    A negative $\det A$ means that the map also mirrors the plane.
     Two maps in a row act as one map, with the product of the two matrices.
     Derivation 4 uses this to fold the input scaling of a robot policy into its first layer.
     Strang's *Introduction to Linear Algebra* (5th edition) covers this in sections 2.1 and 5.3.
@@ -1003,11 +1219,26 @@ def _(det_a, map_a, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_area = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_area])
+    return (check_area,)
+
+
+@app.cell(hide_code=True)
+def _(check_area, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_area.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Directions that only stretch: $A\,v = \lambda\,v$
 
-    A matrix turns most directions. A few special directions only stretch: $A\,v = \lambda\,v$.
-    Such a $v$ is an eigenvector, and its stretch factor $\lambda$ is the eigenvalue.
+    A robot sees the points of a wall and needs the direction of the wall. Which direction does a matrix single out?
+    Section 1 showed that a matrix turns most arrows. A few special directions only stretch: $A\,v = \lambda\,v$.
+    Such a $v$ is an eigenvector, and its stretch factor $\lambda$ is the eigenvalue (T3).
+    How do you find them? $A - \lambda I$ squashes $v$ to zero, so its area factor $\det(A - \lambda I)$ is 0 (section 1).
     A negative $\lambda$ flips the arrow but keeps it on its line.
     Here $A$ is symmetric, $c = b$, like every covariance matrix.
     If $\lambda_1 \neq \lambda_2$, its two eigenvectors are perpendicular. For $A = \lambda I$, every direction is an eigenvector.
@@ -1193,9 +1424,24 @@ def _(eig, mo, stretch):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_eigen = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_eigen])
+    return (check_eigen,)
+
+
+@app.cell(hide_code=True)
+def _(check_eigen, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_eigen.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Every matrix turns, stretches, turns, and perhaps mirrors: $A = U\,\Sigma\,V^\top$
 
+    Section 2 found two perpendicular eigenvectors for a symmetric matrix. The shear of section 1 is not symmetric.
+    Its eigenvector lines are not perpendicular (teach back). What does such a matrix do to the plane?
     Any matrix, symmetric or not, maps the unit circle to an ellipse, perhaps a flat one.
     The singular value decomposition $A = U\,\Sigma\,V^\top$ says how, in three moves.
     First $V^\top$ turns the plane, so the input direction $v_1$ lands on the $x$ axis.
@@ -1206,6 +1452,7 @@ def _(mo):
     Strang covers the SVD in chapter 7. Deck `18-icp` pages 9 and 10 and Arun, Huang and Blostein (1987) show the ICP use.
 
     Here $U = R(\theta_U)$ and $V = R(\theta_V)$ are rotations, with the matrix $R$ of sheet 01. So $\det A = \sigma_1 \sigma_2 > 0$.
+    The rotations keep every length (T4), so only $\Sigma$ changes the shape of the circle.
     The ranges of $\sigma_1$ and $\sigma_2$ meet only at 1, so $\sigma_1 \ge \sigma_2$ always holds.
     """)
     return
@@ -1354,6 +1601,19 @@ def _(built, mo, parts, sigmas):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_svd = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_svd])
+    return (check_svd,)
+
+
+@app.cell(hide_code=True)
+def _(check_svd, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_svd.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     def _pm(M, k=2):
         return r"\begin{pmatrix} " + r" \\ ".join(" & ".join(num(v, k) for v in row) for row in M) + r" \end{pmatrix}"
 
@@ -1384,86 +1644,99 @@ def _(mo):
     mo.accordion(
         {
             "Derivation 1: the determinant is the signed area": mo.md(r"""
-            1. The map sends the unit square to the parallelogram with the sides $(a, c)$ and $(b, d)$.
+            1. Why look at one square? Every shape is a set of tiny grid squares, and $A$ moves each the same way.
+               The map sends the unit square to the parallelogram with the sides $(a, c)$ and $(b, d)$ (T1).
                `test_columns_are_where_the_axes_land` checks the two sides.
-            2. Write each side with its length and angle: $(a, c) = r_1(\cos\alpha, \sin\alpha)$ and $(b, d) = r_2(\cos\beta, \sin\beta)$.
-            3. Multiply out:
+            2. Why lengths and angles? Base times height (T2) needs the side lengths and the angle between the sides.
+               Write each side with its length and angle: $(a, c) = r_1(\cos\alpha, \sin\alpha)$ and $(b, d) = r_2(\cos\beta, \sin\beta)$.
+            3. Multiply out, and the sine of the angle between the sides appears:
 
             $$ad - bc = r_1 r_2\,(\cos\alpha \sin\beta - \sin\alpha \cos\beta) = r_1 r_2 \sin(\beta - \alpha).$$
 
-            4. Base times height is $r_1 r_2\,|\sin(\beta - \alpha)|$, so $|ad - bc|$ is the area.
+            4. Now use T2: base times height is $r_1 r_2\,|\sin(\beta - \alpha)|$, so $|ad - bc|$ is the area.
                `test_determinant_is_the_area_of_the_image_square` counts random points inside the image square.
-            5. The sign is positive when the second side lies counter-clockwise from the first. Then the map keeps the orientation.
+            5. Why keep the sign? It tells whether the map mirrors.
+               The sign is positive when the second side lies counter-clockwise from the first. Then the map keeps the orientation.
                `test_shoelace_area_matches_the_determinant` checks the sign with the shoelace formula.
                O'Rourke, *Computational Geometry in C*, section 1.3, derives that formula.
-            6. A map that first does $B$ and then $A$ scales areas first by $\det B$ and then by $\det A$.
+            6. Why do area factors multiply? A map that first does $B$ and then $A$ scales areas first by $\det B$ and then by $\det A$.
                So $\det(AB) = \det A \cdot \det B$. `test_area_factors_multiply` checks this product rule.
             """),
             "Derivation 2: eigenvalues from det(A - λI) = 0": mo.md(r"""
-            1. $A\,v = \lambda\,v$ means $(A - \lambda I)\,v = 0$ for some $v \neq 0$.
-            2. So $A - \lambda I$ squashes a whole direction to zero. Its area factor must be zero:
+            1. Why move $\lambda\,v$ to the left? Then the eigenvector question (T3) is a question about one matrix.
+               $A\,v = \lambda\,v$ means $(A - \lambda I)\,v = 0$ for some $v \neq 0$.
+            2. So $A - \lambda I$ squashes a whole direction to zero. Its area factor must be zero (section 1):
 
             $$\det(A - \lambda I) = (a - \lambda)(d - \lambda) - bc = \lambda^2 - (a + d)\,\lambda + (ad - bc) = 0.$$
 
-            3. The roots are $\lambda = \tfrac{1}{2}\operatorname{tr} A \pm \sqrt{\tfrac{1}{4}(\operatorname{tr} A)^2 - \det A}$, with $\operatorname{tr} A = a + d$.
+            3. This is a quadratic in $\lambda$, so the quadratic formula gives its two roots:
+               $\lambda = \tfrac{1}{2}\operatorname{tr} A \pm \sqrt{\tfrac{1}{4}(\operatorname{tr} A)^2 - \det A}$, with $\operatorname{tr} A = a + d$.
                Their sum is $\operatorname{tr} A$, and their product is $\det A$. `test_eigenvalues_match_numpy` checks both.
-            4. For a symmetric matrix ($c = b$) the root term is $\tfrac{1}{4}(a - d)^2 + b^2 \ge 0$. So both eigenvalues are real.
-            5. Write $A = R(\theta)\operatorname{diag}(\lambda_1, \lambda_2)R(\theta)^\top$ and compare the entries:
+            4. Why are the eigenvalues of section 2 real? For a symmetric matrix ($c = b$) the root term is $\tfrac{1}{4}(a - d)^2 + b^2 \ge 0$.
+               So both eigenvalues are real.
+            5. Where do the eigenvectors point? Write $A = R(\theta)\operatorname{diag}(\lambda_1, \lambda_2)R(\theta)^\top$ and compare the entries:
                $a - d = (\lambda_1 - \lambda_2)\cos 2\theta$ and $2b = (\lambda_1 - \lambda_2)\sin 2\theta$.
                If $\lambda_1 \neq \lambda_2$, the eigenvector of $\lambda_1$ has the angle $\theta_1 = \tfrac{1}{2}\operatorname{atan2}(2b,\ a - d)$.
                The second eigenvector is perpendicular to it. If $\lambda_1 = \lambda_2$, then $A = \lambda_1 I$, and every direction is an eigenvector.
                `test_eigen_closed_form_matches_a_brute_force_scan` scans 200,001 directions for $A\,v \parallel v$.
-            6. Put $v$ at a small angle $\varepsilon$ from the line of $\lambda_k$, and let $\lambda_j$ be the other eigenvalue.
+            6. Why does section 2 not judge by the turn alone? Look at the turn near an eigenvector line.
+               Put $v$ at a small angle $\varepsilon$ from the line of $\lambda_k$, and let $\lambda_j$ be the other eigenvalue.
                Then $A\,v = \lambda_k \cos\varepsilon\,q_k + \lambda_j \sin\varepsilon\,q_j$ for the unit eigenvectors $q_k$ and $q_j$.
                So the angle from $v$ to $A\,v$ is about $(\lambda_j / \lambda_k - 1)\,\varepsilon$.
                It changes fastest near the line of the smaller $|\lambda|$, and at $\lambda = 0$ it has no meaning.
                So section 2 measures the angle from $v$ to the nearest eigenvector line instead.
                `test_turn_rates_match_a_finite_difference` and `test_eigen_verdict_matches_the_residual` check both steps.
-            7. A rotation $R(\theta)$ has $\operatorname{tr} = 2\cos\theta$ and $\det = 1$, so the root term is $-\sin^2\theta$.
+            7. Why has a rotation no eigenvector? It turns every direction, and step 3 shows why.
+               A rotation $R(\theta)$ has $\operatorname{tr} = 2\cos\theta$ and $\det = 1$, so the root term is $-\sin^2\theta$.
                For $\theta \neq 0^\circ, 180^\circ$ the term is negative: no real eigenvector. `test_rotation_has_no_real_eigenvector` checks this.
-            8. Apply $A$ again and again. If one $|\lambda|$ is strictly the largest, almost every start direction turns towards its eigenvector.
+            8. How does a solver find an eigenvector without step 3? Apply $A$ again and again.
+               If one $|\lambda|$ is strictly the largest, almost every start direction turns towards its eigenvector.
                If $\lambda_1 = -\lambda_2$, most start directions jump between two lines forever.
                Golub and Van Loan, *Matrix Computations* (4th edition), section 8.2, treat this power iteration.
                `test_power_iteration_finds_the_top_eigenvector` checks both cases.
             """),
             "Derivation 3: the SVD of a 2×2 matrix": mo.md(r"""
-            1. $A^\top A$ is symmetric, and $A = U\,\Sigma\,V^\top$ gives $A^\top A = V\,\Sigma^2\,V^\top$.
+            1. Why look at $A^\top A$? It is symmetric, so section 2 and derivation 2 apply to it.
+               $A = U\,\Sigma\,V^\top$ gives $A^\top A = V\,\Sigma^2\,V^\top$, since $U^\top U = I$.
                So the columns of $V$ are the eigenvectors of $A^\top A$, and $\sigma_1^2, \sigma_2^2$ are its eigenvalues.
-            2. Two facts give them without a solver:
+            2. Why no solver? The sum and the product of two eigenvalues fix them (derivation 2, step 3):
 
             $$\sigma_1^2 + \sigma_2^2 = \operatorname{tr}(A^\top A) = a^2 + b^2 + c^2 + d^2 = S, \qquad \sigma_1 \sigma_2 = |\det A|.$$
 
-            3. So $\sigma_1^2 = \tfrac{1}{2}\big(S + \sqrt{S^2 - 4 \det^2 A}\big)$ and $\sigma_2 = |\det A| / \sigma_1$.
-            4. Near $\sigma_1 = \sigma_2$ this root subtracts two close numbers and loses about half of the digits.
+            3. Solve the quadratic: $\sigma_1^2 = \tfrac{1}{2}\big(S + \sqrt{S^2 - 4 \det^2 A}\big)$ and $\sigma_2 = |\det A| / \sigma_1$.
+            4. Why a second form? Near $\sigma_1 = \sigma_2$ this root subtracts two close numbers and loses about half of the digits.
                The factors $S - 2\det A = (a - d)^2 + (b + c)^2$ and $S + 2\det A = (a + d)^2 + (b - c)^2$ avoid the subtraction:
 
             $$\sigma_1 = \tfrac{1}{2}\big(\lVert (a + d,\ b - c) \rVert + \lVert (a - d,\ b + c) \rVert\big).$$
 
             5. `test_closed_form_singular_values_match_numpy` compares this form with LAPACK, also at $\sigma_1 = \sigma_2$.
-            6. The length $|A\,v|$ of a unit vector $v$ runs from $\sigma_2$ to $\sigma_1$. These are the half-axes of the ellipse.
+            6. Why call them stretches? The length $|A\,v|$ of a unit vector $v$ runs from $\sigma_2$ to $\sigma_1$. These are the half-axes of the ellipse.
                `test_singular_values_are_the_longest_and_shortest_stretch` measures $|A\,v|$ for 200,001 directions.
-            7. Measure the distance between two matrices with the Frobenius norm: $\lVert M \rVert_F^2$ is the sum of the squared entries of $M$.
+            7. Why a distance? ICP wants the rotation closest to $A$, and closest needs a measure.
+               Measure the distance between two matrices with the Frobenius norm: $\lVert M \rVert_F^2$ is the sum of the squared entries of $M$.
                For a rotation $R$, $\lVert A - R \rVert_F^2 = \lVert A \rVert_F^2 + 2 - 2\operatorname{tr}(R^\top A)$.
                So the closest rotation makes $\operatorname{tr}(R^\top A) = \operatorname{tr}(V^\top R^\top U\,\Sigma)$ as large as possible.
             8. With $V^\top R^\top U = R(\psi)$ this trace is $(\sigma_1 + \sigma_2)\cos\psi$. It peaks at $\psi = 0$, so $R = U\,V^\top$.
                Arun, Huang and Blostein (1987) use this step for point sets. `test_nearest_rotation_is_u_v_transpose` searches 360,001 angles.
-            9. If $\det(U\,V^\top) = -1$, this $R$ mirrors. Sheet 10 then flips the last singular direction (Umeyama, 1991).
+            9. Why the determinant guard? If $\det(U\,V^\top) = -1$, this $R$ mirrors. Sheet 10 then flips the last singular direction (Umeyama, 1991).
             10. `test_svd_of_the_built_matrix_returns_its_parts`, `test_three_moves_give_the_map` and `test_svd_symmetry_matches_the_entries`
                 check the three moves of section 3 and its symmetric cases.
             """),
             "Derivation 4: a normalization folds into the next matrix": mo.md(rf"""
-            1. A robot policy scales each sensor before its first layer: $\hat x = D\,(x - \mu)$, with $D = \operatorname{{diag}}(1/\sigma_1,\ 1/\sigma_2)$.
+            1. Why fold? Then one deploy file carries the scaling with the network (step 8).
+               A robot policy scales each sensor before its first layer: $\hat x = D\,(x - \mu)$, with $D = \operatorname{{diag}}(1/\sigma_1,\ 1/\sigma_2)$.
                Here $\mu_j$ and $\sigma_j$ are the mean and the spread of sensor $j$ in the training data.
-            2. The first layer computes $W \hat x + b$. Insert $\hat x$:
+            2. Why can two steps merge? Two maps in a row act as one map (section 1).
+               The first layer computes $W \hat x + b$. Insert $\hat x$:
 
             $$W D\,(x - \mu) + b = (W D)\,x + (b - W D\,\mu).$$
 
             3. So the two steps are one map $W' x + b'$, with $W' = W D$ and $b' = b - W' \mu$.
                $D$ sends $(1, 0)$ to $(1/\sigma_1, 0)$. So column $j$ of $W'$ is column $j$ of $W$, divided by $\sigma_j$.
                The product rule of derivation 1 gives $\det W' = \det W / (\sigma_1 \sigma_2)$.
-            4. The output side works the same way. The joint target is $q = q_0 + s \odot a$, for the network output $a = W_2 h + b_2$.
+            4. What about the output side? It works the same way. The joint target is $q = q_0 + s \odot a$, for the network output $a = W_2 h + b_2$.
                So $q = (\operatorname{{diag}}(s)\,W_2)\,h + (q_0 + s \odot b_2)$. The factor $s_i$ multiplies row $i$ of $W_2$.
-            5. A nonlinear step between the layers does not stop the fold.
+            5. Why does the $\tanh$ between the layers not matter? A nonlinear step between the layers does not stop the fold.
                The input scaling changes only the first matrix, and the output scaling only the last one.
             6. Example: an angle sensor with $\sigma_1 = {_p["std"][0]:g}$ rad and a speed sensor with $\sigma_2 = {_p["std"][1]:g}$ rad/s. Then
 
@@ -1476,7 +1749,8 @@ def _(mo):
                `test_folded_layers_give_the_same_actions` checks the fold on random policies with up to 16 hidden units.
             """),
             "Derivation 5: when is a symmetric 3×3 matrix the inertia of a body?": mo.md(rf"""
-            1. Measure each mass $m_i$ of a rigid body from its centre of mass, at $r_i$. The mass spread is $C = \sum_i m_i\,r_i r_i^\top$.
+            1. Why start from the spread of the mass? Section 2 showed that a spread has no negative eigenvalue.
+               Measure each mass $m_i$ of a rigid body from its centre of mass, at $r_i$. The mass spread is $C = \sum_i m_i\,r_i r_i^\top$.
                It is a covariance matrix times the mass. As in section 2, its eigenvalues $c_k$ are never negative.
             2. The same sums give the inertia tensor (Landau and Lifshitz, *Mechanics*, section 32):
 
@@ -1484,7 +1758,8 @@ def _(mo):
 
             3. Here $\mathbf{{1}}$ is the 3×3 identity matrix, so the term $\operatorname{{tr}}(C)\,\mathbf{{1}}$ keeps every direction. So $I$ and $C$ have the same eigenvectors, the principal axes.
                The principal moments are $I_k = \operatorname{{tr}}(C) - c_k = c_i + c_j$: the sum of the two other spreads.
-            4. Solve for the spreads: $c_k = \tfrac12\,(I_i + I_j - I_k)$. So $c_k \ge 0$ is the triangle rule $I_i + I_j \ge I_k$.
+            4. Why solve for the spreads? Each spread is never negative, and that gives a rule for $I$.
+               Solve for the spreads: $c_k = \tfrac12\,(I_i + I_j - I_k)$. So $c_k \ge 0$ is the triangle rule $I_i + I_j \ge I_k$.
                A matrix that breaks the rule needs a negative mass spread, and no body has one.
                A moment $I_k = 0$ needs two zero spreads: a thin rod, turned about its own axis.
             5. A thin plate has no spread across it, so $c_3 = 0$. Then $I_3 = I_1 + I_2$ exactly: the plate sits on the edge of the rule.
@@ -1494,7 +1769,7 @@ def _(mo):
             |---|---|---|---|
             {_inertia_table}
 
-            7. MuJoCo stops at a broken tensor with a compile error, unless the compiler option `balanceinertia` is on.
+            7. Why audit the XML text? MuJoCo stops at a broken tensor with a compile error, unless the compiler option `balanceinertia` is on.
                That option replaces the three moments by their mean, without a message.
                The MJCF files of the RP1 humanoid turn it on. So their audit checks the moments in the XML text, before the compiler runs.
             8. `test_inertia_is_the_trace_of_the_spread_minus_the_spread`, `test_box_inertia_matches_sampled_points`

@@ -40,43 +40,11 @@ Terms of this lesson. One term for each concept:
 
 The lesson on the cluster. Dashed lines: the code that the jobs read.
 
-```mermaid
-flowchart TB
-  subgraph LOGIN["Login node, with internet"]
-    I1["install_env.sh<br/>uv sync, hf command, FFmpeg, glibc audit"]
-    I2["install_libero_env.sh<br/>Python 3.10, robosuite, LIBERO"]
-    F1["fetch_assets.py<br/>size check, then download"]
-    F2["fetch_inputs.sh<br/>3 sample files with SHA-256"]
-  end
-  subgraph DATA["Data directory"]
-    V["venv<br/>Python 3.13, torch 2.10"]
-    LV["libero_venv<br/>Python 3.10, mujoco 2.3.7"]
-    HF["hf_home, checkpoints, data, inputs"]
-    OUT["outputs, libero_eval, logs"]
-  end
-  I1 --> V
-  I2 --> LV
-  F1 --> HF
-  F2 --> HF
-  subgraph JOBS["Slurm jobs, no internet necessary"]
-    T["cosmos3_tests.sh<br/>CPU node, no GPU"]
-    N["cosmos3_infer.sh<br/>GPU node, 1 GPU"]
-    E["cosmos3_libero_eval.sh<br/>GPU node, 1 GPU with 80 GB"]
-  end
-  V --> T
-  V --> N
-  V --> E
-  LV --> E
-  HF --> N
-  HF --> E
-  T --> OUT
-  N --> OUT
-  E --> OUT
-  OUT --> RES["integrations/cosmos3/results<br/>JSON, JSONL, PNG"]
-  SUB["third_party/cosmos-framework<br/>read only"] -.-> T
-  SUB -.-> N
-  SUB -.-> E
-```
+<p align="center">
+  <img src="assets/flow_int-cosmos3-cluster.png" alt="On the login node, with internet: install_env.sh runs uv sync and installs the hf command and FFmpeg, then the glibc audit; install_libero_env.sh installs Python 3.10, robosuite and LIBERO; fetch_assets.py checks the size, then downloads; fetch_inputs.sh gets 3 sample files with SHA-256. They write into the data directory: venv (Python 3.13, torch 2.10), libero_venv (Python 3.10, mujoco 2.3.7), and hf_home, checkpoints, data and inputs. The Slurm jobs need no internet: cosmos3_tests.sh on a CPU node without GPU, cosmos3_infer.sh on a GPU node with 1 GPU, cosmos3_libero_eval.sh on a GPU node with 1 GPU with 80 GB. All three use the venv; the inference and the LIBERO evaluation also use the downloads, and the evaluation uses libero_venv. Dashed arrows: each job reads the code of third_party/cosmos-framework, read only. The jobs write outputs, libero_eval and logs into the data directory, and the lesson keeps JSON, JSONL and PNG files in integrations/cosmos3/results." width="920">
+</p>
+
+*Read from left to right: the login node fills the data directory, and the Slurm jobs run without internet. Dashed arrows carry the framework code that each job reads.*
 
 | File | Role | Tests |
 |---|---|---|
@@ -291,15 +259,11 @@ Answer to check: the actions start as pure noise. Each call estimates the direct
 A dataset stores an action in the units of the robot controller. A model wants numbers of one size.
 This lesson does each step by hand on the real LIBERO-10 data.
 
-```mermaid
-flowchart LR
-  A["Stored action<br/>7 numbers:<br/>position 3, axis-angle 3, gripper 1"] --> B["Rotation as a matrix"]
-  B --> C["rot6d: first 2 columns<br/>10 numbers"]
-  C --> D["Scale with q01 and q99<br/>to -1 ... 1, then clamp"]
-  D --> E["Pad to 64 slots"]
-  E --> F["Row 5 of the action table<br/>64 numbers to 4,096"]
-  F --> G["One token for each step<br/>16 tokens"]
-```
+<p align="center">
+  <img src="assets/flow_int-cosmos3-action-numbers.png" alt="A stored LIBERO action has 7 numbers: position 3, axis-angle 3, gripper 1. The rotation becomes a matrix; rot6d keeps its first 2 columns, so the action has 10 numbers. Each number is scaled with q01 and q99 to -1 ... 1 and clamped, then padded to 64 slots. Row 5 of the action table maps the 64 numbers to 4,096. Each step becomes one token: 16 tokens." width="920">
+</p>
+
+*Read from left to right: each step changes the 7 numbers of a recorded action until they are 16 tokens of the model.*
 
 Do:
 
@@ -387,18 +351,11 @@ Answer to check: an id is a row number. Training must fill the row. Our audit fi
 Open-loop numbers say little about a policy. In a closed loop the policy acts on its own results.
 A server holds the model. A client holds the simulator. They talk over HTTP.
 
-```mermaid
-sequenceDiagram
-  participant C as Client (Python 3.10, MuJoCo, 8 simulators)
-  participant S as Policy server (Python 3.13, 1 GPU)
-  C->>S: GET / (wait until the model is in memory)
-  loop until success or 520 steps
-    C->>S: POST /predict_batch: one picture of 256 x 512 for each simulator, the instruction
-    S->>S: 30 denoising steps
-    S-->>C: one chunk of 16 actions x 10 numbers for each simulator
-    C->>C: rot6d to axis-angle, gripper to -1 ... 1, then 16 simulator steps
-  end
-```
+<p align="center">
+  <img src="assets/flow_int-cosmos3-closed-loop.png" alt="The client (Python 3.10, MuJoCo, 8 simulators) first sends GET / and waits until the model is in memory. Then, until success or 520 steps: it sends POST /predict_batch with one picture of 256 x 512 for each simulator and the instruction; the policy server (Python 3.13, 1 GPU) runs 30 denoising steps and answers with one chunk of 16 actions x 10 numbers for each simulator; the client turns rot6d into axis-angle and the gripper into -1 ... 1, then runs 16 simulator steps." width="770">
+</p>
+
+*Read the numbered steps from left to right. The frame holds the server side, the other steps run in the client; the dashed arrow repeats steps 2 to 5.*
 
 Do:
 

@@ -109,31 +109,11 @@ The symbols are those of the paper. The notebooks swap `c_k` and `phi_k`.
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart LR
-  subgraph Repo["Reused parts of this repository"]
-    LL["isaac-sim/lime_lab<br/>kinematics, constants, mapping"]
-    CL["fundamentals/closed_loop<br/>lqr_affine, riccati_step,<br/>tracking_control, euler_step"]
-    TS["fundamentals/tsdf_mapping<br/>esdf.cost_map"]
-  end
-  M["maps.py<br/>room, target density q"] --> F["metric.py<br/>coefficients c_k"]
-  F --> S2["smc.py<br/>Stage 2"]
-  F --> S3["trajopt.py<br/>Stage 3"]
-  M --> S4["hedac.py<br/>Stage 4"]
-  S2 --> SIM["systems.simulate<br/>limits, walls"]
-  S3 --> SIM
-  S4 --> SIM
-  BL["baselines.py"] --> SIM
-  SIM --> MEAS["metric.py<br/>phi_k, D"]
-  SIM --> SE["search.py<br/>Stage 5"]
-  MEAS --> EX["experiments.py<br/>JSON, figures"]
-  SE --> EX
-  LL --> M
-  LL --> SIM
-  TS --> M
-  CL --> S3
-  CL --> SIM
-```
+<p align="center">
+  <img src="assets/flow_fun-ergodic-architecture.png" alt="Three reused parts of this repository feed the lesson: isaac-sim/lime_lab (kinematics, constants, mapping), fundamentals/closed_loop (lqr_affine, riccati_step, tracking_control, euler_step) and fundamentals/tsdf_mapping (esdf.cost_map). maps.py builds the room and the target density q from lime_lab and tsdf_mapping. metric.py computes the coefficients c_k for smc.py (stage 2) and trajopt.py (stage 3); hedac.py (stage 4) uses the map directly. The three stages and baselines.py go to systems.simulate with limits and walls, which also uses lime_lab and closed_loop. metric.py measures phi_k and D, search.py runs stage 5, and experiments.py writes the JSON and the figures." width="920">
+</p>
+
+*Read from top left. The reused parts in the frame feed the lesson files from above; the lesson files run from maps.py on the left to experiments.py on the right.*
 
 What we reuse, and what does not fit:
 
@@ -454,15 +434,11 @@ The terms `a` and `b` are the cost gradients.
 
 One iteration of our code:
 
-```mermaid
-flowchart LR
-  U["controls u"] --> R["roll out the path<br/>trajopt.rollout"]
-  R --> G["gradients a, b<br/>ErgodicCost (4.56)"]
-  G --> L["LQR problem (4.54)<br/>closed_loop.lqr.lqr_affine"]
-  L --> V["change v of the controls"]
-  V --> LS["backtracking line search<br/>u + alpha v (page 61)"]
-  LS --> U
-```
+<p align="center">
+  <img src="assets/flow_fun-ergodic-iteration.png" alt="Start from the controls u. Roll out the path (trajopt.rollout). Compute the gradients a and b of ErgodicCost (4.56). Solve the LQR problem (4.54) with closed_loop.lqr.lqr_affine. That gives the change v of the controls. A backtracking line search takes u + alpha v (page 61), and the next iteration starts from the new controls." width="920">
+</p>
+
+*Read from left to right; the arrow under the row starts the next iteration with the new controls u + alpha v.*
 
 Our cost adds three terms to the metric.
 They are control effort, a soft wall, and a soft limit for speed and acceleration.

@@ -11,17 +11,11 @@ The appendix "Appendix: checks" runs `run.py` and the tests of each lesson.
 Then it compares each number with the committed `results.json` of the lesson.
 Each notebook is ready for a public Kaggle page. The license of the code is Apache-2.0.
 
-```mermaid
-flowchart LR
-    B[build_notebooks.py] --> N[Notebook]
-    S[stories/NAME.py: text and story code] --> B
-    N --> H[Hidden cells: lesson files, uv environment, asset files]
-    H --> T["Story cells: %%sim NAME in a harness.Session"]
-    T --> P[Pictures and GIFs of render.py and the lessons]
-    H --> A[Appendix: run.py and the tests of each lesson]
-    A --> C[harness.compare against the committed results.json]
-    C --> J[physical_ai_out/comparison.json]
-```
+<p align="center">
+  <img src="assets/flow_pai-kaggle-notebook.png" alt="stories/NAME.py holds the text and the story code. build_notebooks.py turns it into a notebook. The hidden cells of the notebook carry the lesson files, the uv environment and the asset files. The story cells run %%sim NAME in a harness.Session and show pictures and GIFs of render.py and the lessons. The appendix runs run.py and the tests of each lesson; harness.compare checks the numbers against the committed results.json and writes physical_ai_out/comparison.json." width="920">
+</p>
+
+*Read from left to right: the hidden cells feed the story cells (top row) and the appendix that checks each number (lower row).*
 
 <!-- overview tables of proof.json: start -->
 | # | Lesson | Notebook | Kaggle slug | Accelerator | Default run time of the notebook | Proof: values of `results.json` in the full mode |

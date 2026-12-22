@@ -264,6 +264,127 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Offline data is fixed",
+         "In offline RL, every reward and every next state that training sees comes from one fixed data set."),
+        ("T2", "Squared distance: offset plus variance",
+         "For every number c and random number X, the mean of (X - c)^2 is (E[X] - c)^2 + Var(X)."),
+        ("T3", "Expectile: asymmetric squared loss",
+         "The tau-expectile of X is the v that minimizes the mean of w (X - v)^2. The weight w is tau above v, 1 - tau below."),
+        ("T4", "Free terms: maximize each alone",
+         "If each term of a sum has its own free choice, the sum is largest when each term is largest."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("H", "Critic guesses where data lacks", ["T1"]),
+        ("P", "Penalty sees only the data mean", ["H", "T2"]),
+        ("V", "IQL value stays inside data", ["H", "T3"]),
+        ("F", "FQL: one problem per draw", ["P", "T4"]),
+        ("G", "Near the data, both modes kept", ["V", "F"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A critic learned only from logged actions. A policy maximizes it over all actions. Where does it end?",
+         "Where the critic's error is largest", ["At the best logged action", "At the mean of the logged actions"],
+         "The maximum picks the largest score, and the largest positive error sits where no data corrects it. "
+         "In the toy below, the critic is highest near a = 1, in the hole. The best pass is at a = 0.5. "
+         "If this was new, read [Offline RL](10_offline_rl.py), section 1."),
+        ("footing", "X and X' are independent draws of one distribution with variance 0.01. What is the mean of (X - X')^2?",
+         "0.02", ["0", "0.01"],
+         "X - X' has the mean 0, and the variances of independent terms add: 0.01 + 0.01 = 0.02. "
+         "The answer 0 forgets that two draws of one distribution still differ. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        ("footing", "A flow policy copies demonstrations that pass left or right. Where do its actions land?",
+         "On both passes", ["At the mean of the passes", "On the more common pass only"],
+         "A flow turns each noise draw into an action of the data distribution, so it keeps both passes. "
+         "A single Gaussian fit would sit at the mean instead. "
+         "If this was new, read [Diffusion and flow matching](../learning/03_diffusion_flow.py), section 3."),
+        (1, "Two passes at -0.5 and +0.5, or one narrow cloud at 0: same mean. How does the penalty pull mu?",
+         "The same for both", ["Harder for the two passes", "Harder for the narrow cloud"],
+         r"$\mathbb E[(a_\pi - a)^2] = (\mu - \mathbb E[a])^2 + \sigma^2 + \operatorname{Var}(a)$ (T2). "
+         r"Only the first term depends on $\mu$, and it sees only the mean of the data. "
+         "The tempting answer assumes that the penalty sees the shape of the data."),
+        (1, "Half the demonstrations pass left, half right, and alpha = 20. Where does the SAC+BC policy stand?",
+         "At the post, near a = 0", ["On the right pass, at a = 0.5", "In the hole, at a = 1"],
+         r"A large $\alpha$ pulls $\mu$ to the mean of the data, here 0. That is the post, with a true value near 0.07. "
+         "The answer 0.5 assumes that the penalty pulls towards the better pass."),
+        (2, "tau = 0.9, and the data holds the values 0.6 and 1.0, half each. What is V?",
+         "0.96", ["0.80", "1.00"],
+         r"$V = \dfrac{0.9 \cdot 0.5 \cdot 1.0 + 0.1 \cdot 0.5 \cdot 0.6}{0.9 \cdot 0.5 + 0.1 \cdot 0.5} = 0.96$ (T3). "
+         "0.80 is the mean, the expectile for tau = 0.5. 1.00 is the limit for tau near 1."),
+        (2, "p = 0.3, tau = 0.9, alpha = 3: the weights put 57 % of the mass on the right pass. Where is the Gaussian mean?",
+         "Near a = 0.07, at the post", ["Near a = 0.5, on the right pass", "Near a = -0.5, on the left pass"],
+         "A Gaussian actor fits the weighted mean of all actions. Both passes still carry weight, so the mean lands between them. "
+         "The answer 0.5 confuses the weighted demonstrations with the Gaussian fit to them."),
+        (3, "Half and half, false promise 1.4, alpha = 20. Where do the one-step actions of FQL go?",
+         "Close to their copied actions", ["Close to the mean of the data", "Into the hole at the edge"],
+         r"Each draw solves its own problem (T4). A large $\alpha$ keeps it near its own copied action, on its own pass. "
+         "The answer at the mean applies the SAC+BC partner, a random demonstration, to FQL."),
+        (3, "A perfect copy of the data or the exact mean: which has the smaller squared distance to the data?",
+         "The mean of the data", ["The perfect copy", "Both have the same"],
+         r"The copy scores $2\operatorname{Var}(a)$, the mean scores $\operatorname{Var}(a)$ (T2). "
+         "The tempting answer assumes that a smaller distance means a better copy."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_the_penalty_sees_only_the_mean_of_the_data():
     # A double sum over a policy grid and a data grid, against (mu - mean)^2 + sigma^2 + Var(a).
     x = np.linspace(-2.0, 2.0, 2001)
@@ -453,6 +574,59 @@ def test_a_perfect_copy_scores_twice_the_variance():
         assert abs(float(np.mean((a - mean) ** 2)) - var) < 0.01
 
 
+@app.function
+def test_quiz_answers():
+    k, grid = push_task(), action_grid()
+    # Footing: the critic with the false promise 1.4 is highest near a = 1, in the hole; the true value peaks at a = 0.5.
+    assert float(grid[np.argmax(critic_value(grid, 1.4))]) > 0.9 and float(grid[np.argmax(true_value(grid))]) == k["d"]
+    # Footing: two independent draws with variance 0.01 from 400,000 seeded pairs. (X - X')^2 / 0.02 is chi-square with
+    # one degree of freedom, so the relative standard error is sqrt(2 / 400,000) = 0.22 %; a 2 % tolerance fails a
+    # correct claim with a probability below 1e-12.
+    rng = np.random.default_rng(5)
+    gap = rng.normal(0.0, 0.1, 400_000) - rng.normal(0.0, 0.1, 400_000)
+    assert abs(float(np.mean(gap**2)) / 0.02 - 1.0) < 0.02
+    # Footing: the copied flow actions sit on both passes and never at the post.
+    copied = flow_action(even_noise(400), 0.5)
+    assert shares(copied)["post"] == 0.0 and np.mean(copied > 0.0) == 0.5
+    # Section 1: the pull on mu, d/dmu E[(mu - a)^2] = 2 (mu - E[a]), is the same for two passes and a narrow cloud at 0.
+    x = np.linspace(-2.0, 2.0, 2001)
+    passes, cloud = demo_density(x, 0.5), np.exp(-0.5 * (x / k["spread"]) ** 2)
+    pulls = []
+    for data in (passes / passes.sum(), cloud / cloud.sum()):
+        cost = lambda mu: float(data @ (mu - x) ** 2)  # noqa: B023
+        pulls.append([(cost(mu + 1e-5) - cost(mu - 1e-5)) / 2e-5 for mu in (-0.6, 0.3, 0.9)])
+    assert np.allclose(pulls[0], pulls[1], atol=1e-6)
+    # Section 1: half and half, alpha = 20: mu at the post near 0, true value near 0.07.
+    mu = float(gaussian_policy(20.0, 1.4, 0.5))
+    assert abs(mu) < k["post"] and f"{mu:.0f}" in ("0", "-0") and f"{float(true_value(mu)):.2f}" == "0.07"
+    # Section 2: tau = 0.9 on 0.6 and 1.0, half each, gives 0.96; tau = 0.5 gives the mean 0.80; tau -> 1 gives 1.00.
+    assert f"{two_level_expectile(0.6, 1.0, 0.5, 0.9):.2f}" == "0.96"
+    assert f"{two_level_expectile(0.6, 1.0, 0.5, 0.5):.2f}" == "0.80" and f"{two_level_expectile(0.6, 1.0, 0.5, 0.99999):.2f}" == "1.00"
+    # Section 2: p = 0.3, tau = 0.9, alpha = 3: 57 % of the weighted mass on the right, the Gaussian mean near 0.07.
+    r = extraction(0.3, 0.9, 3.0, 1.4)
+    assert f"{100 * r['right']:.0f}" == "57" and f"{r['mean']:.2f}" == "0.07" and abs(r["mean"]) < k["post"]
+    # Section 3: alpha = 20 keeps each one-step action near its copied action: no draw at the post or in the hole.
+    draws = flow_action(even_noise(200), 0.5)
+    moved = one_step_policy(draws, 20.0, 1.4)
+    assert float(np.sqrt(np.mean((moved - draws) ** 2))) < 0.05 and shares(moved)["post"] == shares(moved)["hole"] == 0.0
+    # Section 3: over all pairs of the even copy, the mean squared distance is 2 Var(a); the mean of the data scores Var(a).
+    var = float(np.var(copied))
+    assert abs(float(np.mean((copied[:, None] - copied[None, :]) ** 2)) - 2.0 * var) < 1e-12
+    assert abs(float(np.mean((copied - copied.mean()) ** 2)) - var) < 1e-12 and var > 0.0
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -504,12 +678,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _k, _c = push_task(), lesson_constants()
     mo.md(rf"""
     ## 1. SAC+BC: a penalty on the distance to the data
 
     The right pass works with probability {_k["q_right"]:.1f}, the left pass with {_k["q_left"]:.1f}, and a push near 0 hits the post.
-    The critic is right where the data is. At the edge $a = 1$ it promises a value that is not real.
+    No demonstration pushes at the edge $a = 1$, so no reward there corrects the critic (T1).
+    The critic is right where the data is. At the edge it promises a value that is not real.
+    An actor that maximizes the critic walks into this hole. How can it stay near the data?
     SAC+BC maximizes the critic and pays for the distance to a demonstrated action $a$ of the same state:
 
     $$\max_\pi\ \mathbb E[\hat Q(a_\pi)] - \alpha\, \mathbb E\big[(a_\pi - a)^2\big], \qquad a_\pi \sim \mathcal N(\mu, \sigma^2).$$
@@ -518,7 +737,7 @@ def _(mo):
     The toy leaves out the $\tanh$ of the lesson and takes the best $\mu$ of the whole range.
     The lesson evaluates the policy at the center of its Gaussian, so the true value below is $Q(\mu)$.
 
-    In training, a wrong score does not stay alone. The next Bellman target contains it again.
+    Why does one false score matter so much? In training, it does not stay alone. The next Bellman target contains it again.
     An error $e$ at every step adds up to $e/(1-\gamma)$, which is ${loop_error(1.0, _c["gamma"]):.0f}\,e$ for the $\gamma = {_c["gamma"]}$ of the lesson.
 
     Sources: the actor loss in the lesson, and the BC term of [Fujimoto and Gu (2021)](https://arxiv.org/abs/2106.06860), Eq. 2.
@@ -637,7 +856,7 @@ def _(mo, penalty_widget):
     {_range}
     The estimate of the first derivation for this edge is $\alpha \approx {leave_hole_weight(_b, _p):.2f}$.
 
-    The penalty has a simple form, because the policy draws $a_\pi$ without a look at the demonstration $a$:
+    The penalty has a simple form (T2), because the policy draws $a_\pi$ without a look at the demonstration $a$:
 
     $$\mathbb E\big[(a_\pi - a)^2\big] = (\mu - \mathbb E[a])^2 + \sigma^2 + \operatorname{{Var}}(a) = (\mu - ({_mean:+.2f}))^2 + {entropy_spread() ** 2:.3f} + {_var:.3f}.$$
 
@@ -649,16 +868,32 @@ def _(mo, penalty_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_penalty = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_penalty])
+    return (check_penalty,)
+
+
+@app.cell(hide_code=True)
+def _(check_penalty, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_penalty.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _c = lesson_constants()
     mo.md(rf"""
     ## 2. IQL: learn the best value that the data shows
 
+    Section 1 sits between two failures. Too little penalty lets the hole win. With two passes, too much ends at the post.
+    The false promise enters through the Bellman target. Can the target avoid the actions of the policy?
     IQL never asks the critic about an action of the policy. It learns a value $V$ from the demonstrated actions alone.
-    $V$ is an *expectile* of $\hat Q$: the minimum of a squared loss with the weight $\tau$ above and $1 - \tau$ below.
+    $V$ is an *expectile* of $\hat Q$ (T3). It minimizes a squared loss with the weight $\tau$ above and $1 - \tau$ below.
     For $\tau = 0.5$ it is the mean. For $\tau \to 1$ it goes to the best value in the data.
     The critic target is $r + \gamma V(s')$, so no false promise enters it.
 
-    The actor then copies the demonstrations with weights. A better action counts more:
+    The actor must still improve on the data without leaving it. So it copies the demonstrations with weights.
+    A better action counts more:
 
     $$w(a) = \min\big(e^{{\alpha\,(\hat Q(a) - V)}},\ {_c["weight_cap"]:.0f}\big), \qquad \max_\pi\ \mathbb E_{{a \sim \mathcal D}}\big[w(a)\,\log \pi(a)\big].$$
 
@@ -792,10 +1027,25 @@ def _(iql_widget, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_iql = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_iql])
+    return (check_iql,)
+
+
+@app.cell(hide_code=True)
+def _(check_iql, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_iql.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. FQL: compare with your own copy, not with the mean
 
-    FQL trains two policies. A *flow policy* $\pi_v$ copies the demonstrations. It turns a noise draw $z$ into an action, with both passes.
+    Section 2 keeps the critic safe, but its Gaussian actor still lands between two passes.
+    The cause sits in section 1: a squared distance to all demonstrations sees only their mean (T2).
+    Can each action keep its own pass? FQL trains two policies. A *flow policy* $\pi_v$ copies the demonstrations. It turns a noise draw $z$ into an action, with both passes.
     [Notebook 03 on flows](../learning/03_diffusion_flow.py) shows how. No critic touches this policy.
     A *one-step policy* $\pi_\omega$ gets the same noise. It maximizes the critic and stays close to the copied action:
 
@@ -803,7 +1053,7 @@ def _(mo):
 
     The penalty is again a squared distance. The difference is the partner.
     SAC+BC compares its action with a random demonstration. FQL compares it with the copied action of the same $z$.
-    So each noise draw solves its own small problem, and a left draw never pays for the right pass.
+    So each noise draw solves its own small problem (T4), and a left draw never pays for the right pass.
 
     The toy uses the exact flow: in one dimension, $z$ goes to the action with the same quantile.
     Source: [Park et al. (2025)](https://arxiv.org/abs/2502.02538), Eqs. 7 to 9. The lesson uses 10 Euler steps for $\pi_v$.
@@ -950,6 +1200,19 @@ def _(fql_actions, fql_mu, fql_widget, mo, noise_draws):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    check_fql = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_fql])
+    return (check_fql,)
+
+
+@app.cell(hide_code=True)
+def _(check_fql, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_fql.value)})
+    return
+
+
+@app.cell(hide_code=True)
 def _(ObservablePlot, mo):
     _sweep, _final = measured_sweep(), measured_final()
     _agents, _tasks = ["SAC+BC", "IQL", "FQL"], ["cube-single", "antsoccer"]
@@ -1019,14 +1282,16 @@ def _(mo):
     _k = push_task()
     mo.accordion({
         "Derivation: the penalty knows only the mean, and the weight that leaves the hole": mo.md(rf"""
+        Why expand the penalty? Its pull on $\mu$ shows what the actor learns from the data.
         The policy action is $a_\pi = \mu + \sigma\varepsilon$, with $\varepsilon \sim \mathcal N(0, 1)$. The demonstration $a$ is independent of it.
-        Add and subtract the means, then square. The mixed terms have the mean 0:
+        Apply T2 twice: first with $c = a_\pi$ over the demonstration, then over the policy draw. Equivalently, add and subtract the means, then square. The mixed terms have the mean 0:
 
         $$\mathbb E[(a_\pi - a)^2] = (\mu - \mathbb E[a])^2 + \sigma^2 + \operatorname{{Var}}(a).$$
 
         Two data sets with the same mean give the same pull on $\mu$, whatever their shape is.
 
-        Now compare two places for $\mu$: the hole at $h = {_k["hole"]:.0f}$ and the right pass at $d = {_k["d"]}$.
+        Why compare two places? The policy jumps from one to the other at some weight.
+        Compare the hole at $h = {_k["hole"]:.0f}$ and the right pass at $d = {_k["d"]}$.
         Write $\bar Q$ for the critic, averaged over the spread $\sigma$. The policy leaves the hole when
 
         $$\bar Q(h) - \alpha (h - \mathbb E[a])^2 < \bar Q(d) - \alpha (d - \mathbb E[a])^2
@@ -1038,6 +1303,7 @@ def _(mo):
         `test_the_leave_hole_weight_matches_a_scan`.
         """),
         "Derivation: the spread from the entropy target, and the error in the Bellman loop": mo.md(r"""
+        Why fix the spread? The toy needs the $\sigma$ that the actor of the lesson ends with.
         A Gaussian in one dimension has the entropy $\frac12 \ln(2\pi e\,\sigma^2)$.
         The lesson tunes the entropy to $-\lvert A\rvert/2$, so each action number gets $-\frac12$ if all of them share it equally:
 
@@ -1045,11 +1311,12 @@ def _(mo):
 
         The lesson squeezes the action with $\tanh$, which changes the entropy. The toy ignores this.
 
-        For the loop, let the target use an action whose score is too high by $e$ at every step.
+        Why does a small error grow? Each target reuses the critic. Let it use an action whose score is too high by $e$ at every step.
         The error of the critic then follows $E \leftarrow \gamma E + e$. Its fixed point is $E = e/(1-\gamma)$.
         Tests: `test_the_spread_has_the_entropy_of_the_lesson`, `test_the_bellman_loop_sums_the_error`.
         """),
         "Derivation: the expectile between the mean and the best value": mo.md(r"""
+        Why set a slope to 0? The expectile is the minimum of a loss (T3).
         The loss $\mathbb E\big[\lvert\tau - \mathbf 1(x < v)\rvert (x - v)^2\big]$ is convex in $v$. Set its slope to 0:
 
         $$\tau\, \mathbb E\big[(x - v)_+\big] = (1-\tau)\, \mathbb E\big[(v - x)_+\big].$$
@@ -1067,7 +1334,8 @@ def _(mo):
         Tests: `test_the_expectile_minimizes_its_loss`, `test_the_hole_moves_the_maximum_but_not_the_expectile`.
         """),
         "Derivation: exponential weights, and what a Gaussian makes of them": mo.md(r"""
-        Take the best policy that stays near the data in the sense of the KL divergence:
+        Why exponential weights? They come from a clear goal: the best policy that stays near the data.
+        Measure "near" with the KL divergence:
 
         $$\max_\pi\ \mathbb E_{a\sim\pi}[\hat Q(a)] - \tfrac1\alpha D_{KL}(\pi\,\Vert\,\mathcal D).$$
 
@@ -1077,7 +1345,7 @@ def _(mo):
 
         An action without data has $\mathcal D(a) = 0$ and stays at 0. No false promise can change that.
 
-        The actor must now fit $\pi^*$. The weighted log-likelihood of a Gaussian, $-\sum_i w_i \frac{(a_i - \mu)^2}{2\sigma^2} - \dots$, has its maximum at
+        Why does the Gaussian still fail? The actor must now fit $\pi^*$. The weighted log-likelihood of a Gaussian, $-\sum_i w_i \frac{(a_i - \mu)^2}{2\sigma^2} - \dots$, has its maximum at
 
         $$\mu = \frac{\sum_i w_i a_i}{\sum_i w_i}.$$
 
@@ -1085,13 +1353,14 @@ def _(mo):
         Tests: `test_the_weights_solve_the_constrained_problem`, `test_the_gaussian_actor_fits_the_weighted_mean`.
         """),
         "Derivation: one problem for each noise draw, and the Wasserstein distance": mo.md(r"""
-        The FQL objective is a mean over $z$. If $\pi_\omega$ can give each $z$ its own action, the mean is largest when each term is largest:
+        Why one problem for each draw? The FQL objective is a mean over $z$. If $\pi_\omega$ can give each $z$ its own action, the mean is largest when each term is largest:
 
         $$\pi_\omega(z) = \arg\max_a\ \hat Q(a) - \alpha\,(a - \pi_v(z))^2.$$
 
         For $\alpha \to \infty$ the answer is $\pi_v(z)$: the copy, with both modes. For $\alpha = 0$ all draws go to the maximum of the critic.
         A left draw changes to the right pass only if the gain in $\hat Q$ beats the penalty. The way is 1, so the penalty is about $\alpha$.
 
+        Why does the log of the distance mislead? It depends on the pairing.
         The squared Wasserstein distance $W_2^2$ is the cheapest mean squared way that turns one distribution into another.
         The pairing by the same $z$ is one possible way, so the distillation loss is an upper bound on $W_2^2$.
         This is Eq. 8 of the paper. The pairing of SAC+BC is the random one. It costs $2\operatorname{Var}(a)$ even for a perfect copy:

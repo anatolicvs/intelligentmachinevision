@@ -23,22 +23,11 @@ Then it builds a small model with the same structure that trains on one CPU core
 
 The path of one call, with the measured numbers of `pi05_libero`:
 
-```mermaid
-flowchart TD
-  IMG["2 camera images and 1 empty slot<br/>224 x 224 x 3 each"] --> SIG["image encoder SigLIP<br/>3 x 256 tokens"]
-  TXT["prompt<br/>20 real tokens in 200 slots"] --> EMB["token embedding"]
-  SIG --> PRE["prefix: 968 tokens, 532 real<br/>width 2048"]
-  EMB --> PRE
-  PRE --> VLM["VLM expert, 18 layers<br/>one pass: 18.6 ms"]
-  VLM --> KV["cache: keys and values<br/>of the prefix"]
-  NOI["noise<br/>10 x 32 numbers"] --> SUF["suffix: 10 action tokens<br/>width 1024"]
-  SUF --> ACT["action expert, 18 layers<br/>one step: 2.17 ms"]
-  KV --> ACT
-  ACT --> VEL["velocity v"]
-  VEL --> EUL["x = x - 0.1 v"]
-  EUL -->|"10 steps"| SUF
-  EUL --> OUT["chunk: 10 actions<br/>back to robot units"]
-```
+<p align="center">
+  <img src="assets/flow_int-openpi-one-call.png" alt="2 camera images and 1 empty slot, 224 x 224 x 3 each, go through the SigLIP image encoder: 3 x 256 tokens. The prompt has 20 real tokens in 200 slots and goes through the token embedding. Both form the prefix: 968 tokens, 532 real, width 2048. The VLM expert, 18 layers, reads the prefix once in 18.6 ms and keeps the keys and values of the prefix in a cache. Noise of 10 x 32 numbers forms the suffix: 10 action tokens of width 1024. The action expert, 18 layers, reads the suffix and the cache in 2.17 ms for each step and gives the velocity v. The Euler step x = x - 0.1 v goes back to the suffix for 10 steps; then the chunk of 10 actions goes back to robot units." width="920">
+</p>
+
+*Read the top two rows from left to right: the prefix runs once and fills the cache. The cache drops into the action expert; the dashed arrow repeats the Euler step 10 times.*
 
 ### 1.2 What the repository had before, and what was missing
 
@@ -132,32 +121,11 @@ This lesson uses the time of the code in each formula.
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart LR
-  subgraph GPU["GPU, through slurms/openpi_lesson.sh"]
-    RM["real_model.py<br/>one call in steps, experiments"]
-    DP["data_path.py<br/>one frame through each transform"]
-    FP["finetune_probe.py<br/>200 LoRA steps, two schedules"]
-  end
-  subgraph CPU["one CPU core"]
-    TT["train_tiny.py<br/>trains and tests the small model"]
-    TP["tiny_pi.py<br/>the small model"]
-    TK["toy_task.py<br/>picture, sentence, state, chunk"]
-  end
-  UP["third_party/openpi<br/>classes and methods"] --> RM
-  UP --> DP
-  UP --> FP
-  TP --> TT
-  TK --> TT
-  FM["fundamentals/flow_matching<br/>time draw, block mask, Euler"] --> TP
-  RM --> R1["results/real_model.json"]
-  DP --> R2["results/data_path.json"]
-  FP --> R3["results/finetune_probe.json"]
-  TT --> R4["results/tiny_pi.json"]
-  R1 --> FIG["figures.py<br/>5 figures"]
-  R3 --> FIG
-  R4 --> FIG
-```
+<p align="center">
+  <img src="assets/flow_int-openpi-files.png" alt="The GPU job slurms/openpi_lesson.sh runs scripts on the classes and methods of third_party/openpi: real_model.py runs one call in steps and the experiments, data_path.py sends one frame through each transform, finetune_probe.py runs 200 LoRA steps with two schedules. One CPU core runs the small model: toy_task.py gives the picture, sentence, state and chunk, tiny_pi.py is the small model built on fundamentals/flow_matching (time draw, block mask, Euler), and train_tiny.py trains and tests it. Each script writes one JSON file in results/; figures.py draws 5 figures from real_model.json, finetune_probe.json and tiny_pi.json." width="650">
+</p>
+
+*Read from left to right: the upper frame is the GPU job, the lower frame runs on one CPU core, and figures.py reads the result files of the real model, the probe and the small model.*
 
 | File | Role |
 |---|---|
@@ -759,6 +727,28 @@ Upstream states more than 22.5 GB for LoRA ([`README.md:26-30`](https://github.c
 | Frames outside the run | They are from other episodes of the same dataset, not from new tasks. |
 | One seed | One run for each schedule. |
 | Full fine-tuning | Upstream states more than 70 GB of GPU memory for it. |
+
+### 10.1 The full LIBERO fine-tunes on the Hub
+
+`slurms/openpi_finetune.sh` trained all three models for 30,000 steps on 4 H200 GPUs.
+The final weights are public in [`anatolicvs/openpi-libero-finetunes`](https://huggingface.co/anatolicvs/openpi-libero-finetunes/tree/c025ae1a5d9c90f789f2c98d9ed172fabef68e92), one folder for each config.
+Each folder holds `params/`, `assets/` (normalization statistics), `results.json` and `SHA256SUMS`.
+
+| Folder | Model | Success, 2,000 LIBERO trials, 95 % Wilson | Source |
+|---|---|---|---|
+| `pi0_libero/` | pi0 | 92.25 % [91.00, 93.34] | `results/finetune_pi0_libero.json` |
+| `pi0_fast_libero/` | pi0-FAST | 93.5 % [92.33, 94.5] | `results/finetune_pi0_fast_libero.json` |
+| `pi05_libero/` | pi0.5 | 97.0 % [96.16, 97.66] | `results/finetune_pi05_libero.json` |
+
+Fetch one model at the pinned Hub commit, then check every file against its hash:
+
+```bash
+hf download anatolicvs/openpi-libero-finetunes --revision c025ae1a5d9c90f789f2c98d9ed172fabef68e92 \
+  --include "pi05_libero/*" --local-dir openpi_libero
+(cd openpi_libero/pi05_libero && sha256sum -c --quiet SHA256SUMS && echo "all files match")
+```
+
+The weights derive from Gemma, so the Gemma Terms of Use apply. The Hub repository holds the terms and the notice.
 
 ## 11. Stage 6: where the rest of the repository continues
 

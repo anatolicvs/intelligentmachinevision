@@ -186,6 +186,123 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Independent variances add",
+         "The variance of a sum of two independent random variables is the sum of their variances."),
+        ("T2", "Variance scales with c squared",
+         r"Every random variable $X$ and number $c$ give $\operatorname{Var}(cX) = c^2 \operatorname{Var}(X)$."),
+        ("T3", "Delay is phase lag over 2πf",
+         r"The delay of a filter at the frequency $f$ is its phase lag divided by $2\pi f$."),
+        ("T4", "Linear: sums in, sums out",
+         "Every linear filter answers the sum of two inputs with the sum of its two answers."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("M", "Moving average: noise over root n", ["T1", "T2", "T3"]),
+        ("L", "Same noise costs same delay", ["M", "T3"]),
+        ("C", "Complementary filter joins both sensors", ["L", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Over a run of a minute, which IMU sensor gives the better tilt?",
+         "The accelerometer", ["The gyro", "Both are equally good"],
+         "The gyro integral drifts with the bias times the time. The accelerometer has no drift, only noise and the error of motion. "
+         "The answer gyro holds for short times only. "
+         "If this was new, read [IMU tilt](05_imu_tilt.py), section 2."),
+        ("footing", "x and w are independent, with variances 4 and 1. What is the variance of x + w?",
+         "5", ["3", "4", "2.5"],
+         "Variances of independent terms add: 4 + 1 = 5. Standard deviations do not add, so 2 + 1 = 3 is the trap. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        ("footing", "A filter blends a prediction with a reading. Its gain K is close to 0. What does the update follow?",
+         "The prediction", ["The reading", "Their plain mean"],
+         r"The update moves the share $K$ of the way to the reading. With $K$ near 0 it stays at the prediction. "
+         "The answer reading swaps the roles of K and 1 - K. "
+         "If this was new, read [Kalman filter in 1D](../robotics/06_kalman_1d.py), section 1."),
+        (1, "The moving-average window grows from 4 to 16 samples. What does the noise do?",
+         "It halves", ["It falls to a quarter", "It stays the same"],
+         r"The mean of $n$ independent samples has the spread $\sigma/\sqrt n$ (T1, T2). $\sqrt{16/4} = 2$. "
+         r"The answer a quarter uses $1/n$ in place of $1/\sqrt n$."),
+        (1, "A moving average of 9 samples runs at 200 Hz. How long does it delay a slow signal?",
+         "20 ms", ["45 ms", "22.5 ms"],
+         r"The weights centre on the age $(n-1)/2 = 4$ samples of 5 ms each, that is 20 ms. "
+         "The answer 45 ms takes the whole window. The answer 22.5 ms takes n/2 instead of (n - 1)/2."),
+        (2, "A moving average and a first-order low-pass leave the same noise. Which delays slow signals more?",
+         "Both delay the same", ["The moving average delays more", "The low-pass delays more"],
+         r"With $n = (2-a)/a$ both leave the same noise, and both delay slow signals by $(1-a)/a$ samples. "
+         "The answer low-pass delays more assumes that its long tail must cost extra delay."),
+        (2, "You halve the cutoff of a first-order low-pass. What does the delay of slow signals do?",
+         "It doubles", ["It halves", "It stays the same"],
+         r"The delay of slow signals is $(1-a)/a$ samples, that is $\tau = 1/(2\pi f_c)$ (T3). "
+         "Half the cutoff doubles τ. The answer halves mixes up the cutoff with the speed of the filter."),
+        (3, "The gyro has a bias b. Which tilt error does the complementary filter leave?",
+         "A constant b τ", ["A growing b t", "No error at all"],
+         r"Each step adds $c\,b\,\Delta t$ and the filter keeps the share $c$. The error settles at $b\tau$. "
+         "The answer b t is the error of the bare gyro integral."),
+        (3, "You shrink τ toward zero. Whose errors reach the filter output?",
+         "The accelerometer errors", ["The gyro errors", "The errors of neither sensor"],
+         r"For small $\tau$, $c$ goes to 0, and the output becomes the accelerometer tilt. "
+         "Its noise and its error of motion pass. The answer gyro errors holds for a long τ."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def sine_fit(y, f, fs):
     """Least-squares fit of y to A sin(w t) + B cos(w t). Returns A + jB.
 
@@ -286,6 +403,53 @@ def test_complementary_filter_bias_and_noise():
     assert abs(float(out.var()) / ((1 - c) / (1 + c)) - 1.0) < 0.05
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the variance of a sum of independent terms (4 + 1 = 5) from 400,000 seeded draws. The sample variance
+    # has a relative standard error of about sqrt(2 / 400,000) = 0.22 %; a 2 % tolerance fails with p < 1e-12.
+    rng = np.random.default_rng(41)
+    total = rng.normal(0.0, 2.0, 400_000) + rng.normal(0.0, 1.0, 400_000)
+    assert abs(float(np.var(total)) / 5.0 - 1.0) < 0.02
+    # Footing: a gyro bias drifts without bound, the accelerometer tilt does not (tilt_scenario of a still body is close).
+    sc = tilt_scenario(0.5, 0.25, seed=12)
+    gyro_only = sc["acc"][0] + np.cumsum(sc["gyro"]) * sc["dt"]
+    assert abs(float(gyro_only[-1] - sc["true"][-1])) > 5.0 * abs(float(np.mean(sc["acc"] - sc["true"])))
+    # Footing: a gain of 0 keeps the prediction (lowpass with a = 0 never moves from its start).
+    assert np.allclose(lowpass(np.ones(10), 0.0, y0=3.0), 3.0)
+    # Section 1: 16 samples halve the noise of 4 samples. 200,000 seeded samples; the sample standard deviations of the
+    # averaged noise have a relative spread near 0.6 %, so a 5 % tolerance fails a correct claim with p < 1e-12.
+    noise = rng.standard_normal(200_000)
+    ratio = float(np.std(moving_average(noise, 16)[100:]) / np.std(moving_average(noise, 4)[100:]))
+    assert abs(ratio - 0.5) < 0.025
+    # Section 1: 9 samples at 200 Hz delay slow signals by 4 samples = 20 ms.
+    assert abs(float(delay_of(ma_response([0.01], 9, 200.0), [0.01], 200.0)[0]) - 0.020) < 1e-6
+    # Section 2: n = 9 and a = 0.2 leave the same noise and the same delay; half the cutoff doubles the delay.
+    a = 2.0 / (9 + 1.0)
+    assert abs(math.sqrt(a / (2 - a)) - 1.0 / 3.0) < 1e-12 and abs((1 - a) / a - (9 - 1) / 2) < 1e-12
+    fs = 200.0
+    d5, d25 = ((1 - lowpass_gain(1 / (2 * math.pi * fc), 1 / fs)) / lowpass_gain(1 / (2 * math.pi * fc), 1 / fs) / fs
+               for fc in (5.0, 2.5))
+    assert abs(d25 / d5 - 2.0) < 1e-9
+    # Section 3: a bias b settles at b tau; a very short tau passes the accelerometer tilt through.
+    tau, dt = 0.4, 0.005
+    out = complementary(np.full(int(40 * tau / dt), 0.7), np.zeros(int(40 * tau / dt)), [tau], dt)[0]
+    assert abs(out[-1] - 0.7 * tau) < 1e-9
+    short = complementary(sc["gyro"], sc["acc"], [1e-6], sc["dt"])[0]
+    assert np.allclose(short, sc["acc"], atol=1e-2)
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -325,12 +489,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The moving average: less noise, more delay
 
+    Each sample carries its own noise, but a slow signal hardly changes from one sample to the next.
+    So why not average a few samples?
     The moving average replaces each sample by the mean of the last $n$ samples.
-    Independent noise adds up slower than the signal, so its standard deviation falls by $\sqrt n$.
-    But the mean describes the middle of the window, so the output lags by $(n-1)/2$ samples:
+    Independent noise adds up slower than the signal (T1, T2), so its standard deviation falls by $\sqrt n$.
+    But the mean describes the middle of the window, so the output lags by $(n-1)/2$ samples (T3):
 
     $$y_k = \frac1n\sum_{i=0}^{n-1}x_{k-i},\qquad \sigma_y = \frac{\sigma_x}{\sqrt n},\qquad \text{delay} = \frac{n-1}{2}\,\Delta t.$$
 
@@ -436,12 +645,26 @@ def _(ma_formula, ma_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_average = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_average])
+    return (check_average,)
+
+
+@app.cell(hide_code=True)
+def _(check_average, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_average.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Low-pass filters: the same noise costs the same delay
 
+    Section 1 bought less noise with more delay. Can another filter buy the same noise with less delay?
     The first-order low-pass moves its output a small step toward each new sample:
     $y_k = y_{k-1} + a\,(x_k - y_{k-1})$ with $a = \Delta t/(\tau + \Delta t)$. Its cutoff is $f_c = 1/(2\pi\tau)$.
-    It reduces the noise variance to $a/(2-a)$.
+    It adds up past samples with the weights $a(1-a)^k$, so it reduces the noise variance to $a/(2-a)$ (T1, T2).
     A moving average with $n = (2-a)/a$ samples gives the same noise. At low frequency it also gives the same delay: $(1-a)/a$ samples.
     The second-order Butterworth filter falls faster above the cutoff, but it delays the slow signals by about $\sqrt2/(2\pi f_c)$.
     Sources: ROB 311 Lecture 23, p. 24 (cutoff and phase) and p. 26 (Butterworth design); the course demo uses order 2 at 3 Hz.
@@ -575,16 +798,30 @@ def _(lp_formula, lp_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_lowpass = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_lowpass])
+    return (check_lowpass,)
+
+
+@app.cell(hide_code=True)
+def _(check_lowpass, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_lowpass.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. The complementary filter: gyro for fast, accelerometer for slow
 
+    Sections 1 and 2 showed that filtering one sensor always costs delay. Two sensors with opposite errors can do better.
     The gyro is good for short times; the accelerometer is good for long times (notebook 05).
     The complementary filter uses each where it is good. It integrates the gyro, and it pulls the result slowly toward the accelerometer:
 
     $$\hat\theta_k = c\,\big(\hat\theta_{k-1} + \omega_k\,\Delta t\big) + (1-c)\,\theta_{\text{acc},k},\qquad c = \frac{\tau}{\tau + \Delta t}.$$
 
     The gyro part passes a high-pass filter and the accelerometer part a low-pass with the same $\tau$. The two add up to one.
-    So a perfect pair of sensors gives the true tilt, for any $\tau$.
+    The filter is linear and treats each part on its own (T4). So a perfect pair of sensors gives the true tilt, for any $\tau$.
     A gyro bias $b$ now leaves the constant error $b\,\tau$ instead of $b\,t$.
     A short $\tau$ lets the accelerometer's noise and its acceleration error through. A long $\tau$ lets the bias error grow.
     Source: Mahony, Hamel and Pflimlin 2008, section II (the linear complementary filter).
@@ -709,9 +946,23 @@ def _(comp_formula, comp_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_complementary = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_complementary])
+    return (check_complementary,)
+
+
+@app.cell(hide_code=True)
+def _(check_complementary, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_complementary.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: noise and delay of the two simple filters": mo.md(r"""
+            Why the variance first? The noise of a sum is the sum of the variances (T1), and a factor enters squared (T2).
             The moving average is a sum of $n$ independent samples divided by $n$: variance $\sigma^2 n/n^2 = \sigma^2/n$.
             Its weights are symmetric about the age $(n-1)/2$. So its phase is linear, and it delays every frequency by $(n-1)/2$ samples.
             The low-pass has the impulse response $h_k = a(1-a)^k$. So $\sum h_k^2 = a^2/(1-(1-a)^2) = a/(2-a)$.
@@ -720,6 +971,7 @@ def _(mo):
             and `test_equal_noise_filters_have_equal_low_frequency_delay` check these steps.
             """),
             "Derivation: the second-order Butterworth filter": mo.md(r"""
+            Why a second order? Its gain falls faster above the cutoff than the gain of the low-pass of section 2.
             The analog filter $\omega_c^2/(s^2 + \sqrt2\,\omega_c s + \omega_c^2)$ has a flat gain and $-3$ dB at $\omega_c$.
             Its phase near zero is $-\sqrt2\,\omega/\omega_c$, so slow signals lag by $\sqrt2/\omega_c = \sqrt2/(2\pi f_c)$.
             The bilinear transform $s \to 2 f_s (1 - z^{-1})/(1 + z^{-1})$ maps it to a digital filter.
@@ -727,6 +979,7 @@ def _(mo):
             The test `test_butterworth_gain_and_delay` checks the gain at $f_c$, the DC gain and the delay.
             """),
             "Derivation: why the complementary filter needs no tuning of the sum": mo.md(r"""
+            Why test perfect sensors first? Any error that the filter makes on its own would show there.
             Write the update with the shift $z^{-1}$: $\hat\theta = c z^{-1}\hat\theta + c\,\omega\Delta t + (1-c)\theta_{\text{acc}}$.
             If $\omega\Delta t = (1 - z^{-1})\theta$ and $\theta_{\text{acc}} = \theta$, then $(1 - c z^{-1})\hat\theta = (1 - c z^{-1})\theta$.
             So the output equals the tilt. A constant bias adds $c\,b\,\Delta t$ per step and decays by $c$: the error settles at $c\,b\,\Delta t/(1-c) = b\tau$.

@@ -21,19 +21,11 @@ Thus this directory re-implements the method natively. It installs no `spinup` p
 **The one idea of the page.** An RL result from one run is an anecdote.
 Run each setting several times with different seeds. Give each run a predictable folder. Then average.
 
-```mermaid
-flowchart LR
-    CLI["Command line<br/>--clip_ratio 0.1 0.2 0.3<br/>--seed 0 10 20"] --> P["Parse<br/>eval, shortcuts,<br/>shorthands"]
-    S["Script<br/>ExperimentGrid.add()"] --> G
-    P --> G["ExperimentGrid<br/>3 x 3 = 9 experiments"]
-    G --> M["Manifest<br/>_grids/TIME-NAME.json"]
-    M --> L["Local backend<br/>one process after another"]
-    M --> A["Slurm backend<br/>one array task each"]
-    L --> E["run_entrypoint<br/>call_experiment(thunk)"]
-    A --> E
-    E --> D["Output directory<br/>config.json, progress.txt,<br/>pyt_save/model.pt"]
-    D --> PL["Plot<br/>group by exp_name,<br/>mean ± std over seeds"]
-```
+<p align="center">
+  <img src="assets/flow_rl-experiments-pipeline.png" alt="A command line such as --clip_ratio 0.1 0.2 0.3 --seed 0 10 20 is parsed (eval, shortcuts, shorthands); a script calls ExperimentGrid.add() instead. The ExperimentGrid holds 3 x 3 = 9 experiments and writes a manifest TIME-NAME.json. The local backend runs one process after another; the Slurm backend runs one array task for each. Both call run_entrypoint, which calls call_experiment(thunk). Each run writes an output folder with config.json, progress.txt and pyt_save/model.pt. The plot groups by exp_name and shows the mean and std over the seeds." width="920">
+</p>
+
+*Read from left to right: two ways in, one grid and one manifest, two backends, one entry point, then the folder and the plot.*
 
 The page runs the experiments in series on one machine (page §"Launching Multiple Experiments at Once").
 Our cluster runs jobs through Slurm. Thus the Slurm backend is ours: one array task for each experiment.
@@ -181,13 +173,11 @@ Give two values to one flag and three to another. The launcher starts 2 x 3 = 6 
 **Rule.** "An experiment for each possible combination of values will be launched" (page §"Launching Multiple Experiments at Once").
 The page runs them "in series", because one run already uses the machine.
 
-```mermaid
-flowchart LR
-    A["--clip_ratio 0.1 0.2 0.3"] --> X(("x"))
-    B["--seed 0 10 20"] --> X
-    C["--total_iterations 1000"] --> X
-    X --> N["3 x 3 x 1 = 9 experiments<br/>3 variants (names)<br/>3 seeds each"]
-```
+<p align="center">
+  <img src="assets/flow_rl-experiments-product.png" alt="--clip_ratio 0.1 0.2 0.3, --seed 0 10 20 and --total_iterations 1000 combine as a product: 3 x 3 x 1 = 9 experiments, that is 3 variants (names) with 3 seeds each." width="510">
+</p>
+
+*Read from left to right: the value lists of the three flags multiply.*
 
 **Code.** [`run_utils.py:303`](run_utils.py) `flat_variants` is `itertools.product` over the value lists.
 The first key changes slowest, as in the original recursion.
@@ -217,16 +207,11 @@ A few flags are not hyperparameters. They choose the environment, the CPU budget
 
 **Rule.** Page §"Special Flags". Our parser follows the passes of `spinup/run.py` in this order:
 
-```mermaid
-flowchart TD
-    T["Tokens after ALGO"] --> P1["1. --key starts a key.<br/>Each later token is a value, through eval()."]
-    P1 --> P2["2. A key without values gets True."]
-    P2 --> P3["3. --key[sh]: keep the shorthand sh."]
-    P3 --> P4["4. Shortcuts: env, hid, act, cpu, dt<br/>become env_name, ac_kwargs:..., num_cpu, datestamp."]
-    P4 --> P5["5. Config flags: num_cpu, data_dir, datestamp, exp_name<br/>(ours: backend, sbatch_args). One value each."]
-    P5 --> P6["6. Check: each key is an argument of the thunk.<br/>Each env_name is in the Gymnasium registry."]
-    P6 --> G["ExperimentGrid.add(key, values, shorthand)"]
-```
+<p align="center">
+  <img src="assets/flow_rl-experiments-parser.png" alt="The tokens after ALGO go through six passes. 1. --key starts a key; each later token is a value, through eval(). 2. A key without values gets True. 3. --key[sh] keeps the shorthand sh. 4. The shortcuts env, hid, act, cpu, dt become env_name, ac_kwargs:..., num_cpu, datestamp. 5. The config flags num_cpu, data_dir, datestamp, exp_name (ours: backend, sbatch_args) take one value each. 6. Check: each key is an argument of the thunk, each env_name is in the Gymnasium registry. Then ExperimentGrid.add(key, values, shorthand)." width="650">
+</p>
+
+*Read the top row from left to right, then the lower row from right to left.*
 
 | Flag | Becomes | Page | Here |
 |---|---|---|---|
@@ -272,14 +257,11 @@ data_dir/[outer_prefix]exp_name[suffix]/[inner_prefix]exp_name[suffix]_s[seed]
 
 "Suffixes [...] only include references to hyperparameters that differ across experiments, except for random seed" (page §"How is Suffix Determined?").
 
-```mermaid
-flowchart LR
-    N["exp_name<br/>ppo_so100_clip_2m"] --> V["+ suffix: shorthand + value<br/>for each key with several values<br/>_cli0-1"]
-    V --> O["outer folder<br/>[YYYY-MM-DD_]ppo_so100_clip_2m_cli0-1"]
-    O --> I["inner folder<br/>[YYYY-MM-DD_HH-MM-SS-]ppo_so100_clip_2m_cli0-1_s10"]
-    S["seed 10"] --> I
-    I --> F["config.json<br/>progress.txt<br/>pyt_save/model.pt"]
-```
+<p align="center">
+  <img src="assets/flow_rl-experiments-folders.png" alt="The exp_name ppo_so100_clip_2m gets a suffix: shorthand plus value for each key with several values, here _cli0-1. That gives the outer folder [YYYY-MM-DD_]ppo_so100_clip_2m_cli0-1. With seed 10, the inner folder is [YYYY-MM-DD_HH-MM-SS-]ppo_so100_clip_2m_cli0-1_s10. It holds config.json, progress.txt and pyt_save/model.pt." width="840">
+</p>
+
+*Read from left to right; the seed joins at the inner folder. An optional date prefix comes before each folder name.*
 
 **Code.** [`run_utils.py:70`](run_utils.py) `setup_logger_kwargs` builds the path. [`run_utils.py:287`](run_utils.py) `variant_name` builds the suffix.
 [`run_utils.py:43`](run_utils.py) `valid_str` makes a value safe for a folder: `0.1` gives `0-1`, `[32,32]` gives `32-32`.
@@ -413,21 +395,11 @@ Array task `i` runs experiment `i` of the file.
 
 **Analogy.** A teacher gives a numbered worksheet to each student. All students work at the same time.
 
-```mermaid
-sequenceDiagram
-    participant U as You (login node)
-    participant R as experiments.run
-    participant S as Slurm
-    participant T as Array task i (compute node)
-    U->>R: ppo --clip_ratio 0.1 0.2 0.3 --seed 0 10 20 --backend slurm
-    R->>R: grid: 9 experiments, one clock
-    R->>R: write _grids/2026-11-28_15-42-54-ppo_so100_clip_2m.json
-    R->>S: sbatch --array=0-8 --cpus-per-task=1 --export=ALL,MANIFEST=... rl_experiment_grid.sh
-    S-->>U: Submitted batch job 26009180
-    S->>T: SLURM_ARRAY_TASK_ID=i
-    T->>T: pixi shell-hook --frozen, then python -m experiments.run_entrypoint MANIFEST i
-    T->>T: call_experiment(experiment i): config.json, progress.txt, model.pt
-```
+<p align="center">
+  <img src="assets/flow_rl-experiments-slurm.png" alt="1. You call experiments.run on the login node: ppo --clip_ratio 0.1 0.2 0.3 --seed 0 10 20 --backend slurm. 2. It builds the grid: 9 experiments, one clock. 3. It writes the manifest JSON. 4. It calls sbatch --array=0-8 --cpus-per-task=1 with the manifest and rl_experiment_grid.sh. 5. Slurm answers: Submitted batch job 26009180. 6. Slurm starts array task i with SLURM_ARRAY_TASK_ID=i on a compute node. 7. The task runs pixi shell-hook --frozen, then python -m experiments.run_entrypoint MANIFEST i. 8. call_experiment runs experiment i and writes config.json, progress.txt and model.pt." width="820">
+</p>
+
+*Follow the numbers: solid arrows are calls, the dashed arrow is the answer of Slurm; steps 2, 3, 7 and 8 stay inside one participant.*
 
 **Code.** [`run_utils.py:371`](run_utils.py) `write_manifest`, [`run_utils.py:398`](run_utils.py) `sbatch_command`.
 The job script [`../../slurms/rl_experiment_grid.sh`](../../slurms/rl_experiment_grid.sh) follows `course_rl.sh`.

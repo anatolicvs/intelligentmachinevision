@@ -27,19 +27,11 @@ This lesson measures all three facts on a wheel of the SimpleRobot of lesson 05.
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 The healthcare page drives each joint by hand in the Physics Inspector. Here a test drives each joint and measures it.
 
-```mermaid
-flowchart LR
-    U[USD drive: per degree] --> S[Ex 1: drive_si]
-    U --> N[Newton importer: per radian]
-    G[Ex 2: pd_gains] --> U
-    N --> R[rig: one SimpleRobot wheel]
-    R --> F[Featherstone: explicit]
-    R --> M[MuJoCo C: implicit damper]
-    R --> X[XPBD: drive as a constraint]
-    F --> C[step_metrics, velocity_step]
-    M --> C
-    F --> E[Extension: spectral radius]
-```
+<p align="center">
+  <img src="assets/flow_pai-l06-drives.png" alt="Ex 2 (pd_gains) sets the USD drive, which counts per degree. Ex 1 (drive_si) converts it; the Newton importer reads it per radian. The rig is one SimpleRobot wheel. Featherstone steps it explicitly, MuJoCo C with an implicit damper, and XPBD as a constraint. step_metrics and velocity_step measure Featherstone and MuJoCo; the extension finds the spectral radius of Featherstone." width="920">
+</p>
+
+*Read from left to right: the rig fans out to three solvers; Featherstone and MuJoCo go on to the step metrics.*
 
 | Term | Meaning in this lesson |
 |---|---|

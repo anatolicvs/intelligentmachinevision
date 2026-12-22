@@ -41,21 +41,11 @@ The held-out test is open-loop on recorded demonstrations. So question 3 has a p
 
 ## Core Architecture
 
-```mermaid
-flowchart LR
-  ZIP["Released demonstrations<br/>4 tasks, 442 episodes"] --> CONV["convert.sh<br/>official code, CPU"]
-  CONV --> TRAIN_SET["Training sets<br/>first 100 episodes of a task"]
-  CONV --> HELD["Held-out sets<br/>the other 7 to 15 episodes"]
-  PI0["Start weights<br/>lerobot/pi0_base"] --> JOB
-  TOK["PaliGemma tokenizer<br/>gated"] --> JOB
-  TRAIN_SET --> JOB["slurms/compvla_train.sh<br/>official train.py<br/>one GPU for each task"]
-  JOB --> CKPT["Checkpoints<br/>each 10,000 steps"]
-  JOB --> REP["train_report.py<br/>loss, speed, memory"]
-  CKPT --> EVAL["open_loop_eval.py<br/>predicted chunk against<br/>the demonstration"]
-  HELD --> EVAL
-  EVAL --> RES["results/*.json<br/>figures/*.png"]
-  REP --> RES
-```
+<p align="center">
+  <img src="assets/flow_int-compvla-architecture.png" alt="convert.sh runs the official conversion code on the CPU over the released demonstrations (4 tasks, 442 episodes). It writes the training sets (the first 100 episodes of a task) and the held-out sets (the other 7 to 15 episodes). slurms/compvla_train.sh runs the official train.py on one GPU for each task, from the training set, the start weights lerobot/pi0_base and the gated PaliGemma tokenizer. The job writes a checkpoint each 10,000 steps, and train_report.py reports loss, speed and memory. open_loop_eval.py compares the predicted chunk of each checkpoint against the held-out demonstration. Both write results/*.json and figures/*.png." width="920">
+</p>
+
+*Read the middle row from left to right. The start weights and the tokenizer join the training job; the held-out sets go straight to the open-loop test.*
 
 The training settings are the settings of the paper. The job script passes no other value to `train.py`.
 

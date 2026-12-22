@@ -399,6 +399,131 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Average: chance times value",
+         "The average of f under a policy π is the sum of π(a) f(a) over all actions a. For a density it is an integral."),
+        ("T2", "Policy chances add to one",
+         "The probabilities of all actions of a policy add up to 1. A density integrates to 1."),
+        ("T3", "Advantage: Q minus V",
+         "The advantage of action a in state s is A(s, a) = Q(s, a) - V(s): its value minus the average value of s."),
+        ("T4", "A gradient step follows the slope",
+         "A gradient ascent step changes θ by the step size times the slope of the objective. Zero slope, no change."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("W", "Ratio reweights old samples", ["T1", "T2"]),
+        ("C", "Clip flattens gains past the band", ["T3", "T4"]),
+        ("S", "Plain surrogate is a tangent", ["W", "T3"]),
+        ("G", "Many epochs on one batch", ["C", "S"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Samples come from q, but you want an average under p. Which weight does a sample x get?",
+         "p(x) / q(x)", ["q(x) / p(x)", "p(x) - q(x)", "1 for every sample"],
+         "The weight p/q turns the q-average into the p-average: the q in the weight cancels the q of the samples. "
+         "The swap q/p turns the correction upside down. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 3."),
+        ("footing", "A policy acts in state s. What is the average advantage of its actions there?",
+         "0", ["V(s)", "The largest Q(s, a)"],
+         r"$A = Q - V$, and $V(s)$ is the policy's own average of $Q(s, a)$. So the advantages average to 0. "
+         "A positive advantage means better than the policy's average, not a positive reward. "
+         "If this was new, read [Generalized advantage estimation](07_gae.py), section 1."),
+        ("footing", "A sample has a positive advantage. What does a policy-gradient step do to the chance of its action?",
+         "It rises", ["It falls", "It stays the same"],
+         r"The gradient of $\log \pi_\theta(a)\,A$ points to a larger $\pi_\theta(a)$ when $A > 0$. "
+         "A negative advantage pushes the other way. "
+         "If this was new, read [Policy gradient](06_policy_gradient.py), section 2."),
+        (1, "You drag μ and σ to any values. What happens to the old policy's average of the ratio r?",
+         "It stays at 1", ["It grows as μ moves away", "It falls as σ shrinks"],
+         r"$\mathbb{E}_{old}[r] = \int \pi_{old}\,\pi_{new}/\pi_{old} = \int \pi_{new} = 1$ (T1, T2). "
+         "Large ratios on some actions come with small ratios on others. "
+         "Only the second moment grows."),
+        (1, "Old policy N(0, 1), new policy N(1, 1). By about what factor does the useful batch shrink?",
+         "About 2.7 times", ["About 1.6 times", "It does not shrink"],
+         r"$n_{\text{eff}} \to N / \mathbb{E}_{old}[r^2]$, and here $\mathbb{E}_{old}[r^2] = e^{1} \approx 2.72$. "
+         r"The answer 1.6 is $e^{\mathrm{KL}} = e^{0.5}$: the KL divergence is not the loss of the batch. "
+         r"An average ratio of 1 does not mean that every sample still counts."),
+        (2, "A sample has A = 1, ε = 0.2 and its ratio grew to r = 1.5. What is the slope of L_t in r?",
+         "0", ["1", "1.2"],
+         r"The clipped copy $(1 + \epsilon)\hat A = 1.2$ is smaller than $r\hat A = 1.5$. "
+         "So the minimum is a constant, and its slope is 0 (T4: no push). "
+         "The answer 1 assumes that the minimum keeps the plain term. 1.2 is the value of the term, not its slope."),
+        (2, "A sample has A = 1, ε = 0.2 and its ratio fell to r = 0.6. Does it still push r up?",
+         "Yes, with slope 1", ["No, its slope is 0", "No, it pushes r down"],
+         r"Here $r\hat A = 0.6$ is smaller than the clipped copy $0.8$, so the minimum keeps the plain term. "
+         "A change that made the term worse always counts in full. "
+         "The answer 0 assumes that the clip cuts both sides of the band."),
+        (3, "Take h = 1.5, p_old = 0.2 and 30 epochs. Where does the plain run end?",
+         "Near p = 0.77", ["At p* = 0.33", "Near p = 0.24"],
+         r"$L^{CPI}$ is a straight line with the slope $J'(p_{old}) = 0.4$. A line has no top inside $(0, 1)$. "
+         r"So each epoch raises $p$, far past $p^* = 1/3$, and the true change is negative. "
+         "The answer p* assumes that the surrogate knows where J has its top. 0.24 is where the clipped run ends."),
+        (3, "Take h = 2 and p_old = 0.6, so h p_old = 1.2. Does L^CLIP pull a run back to p_old?",
+         "No, it is flat from p = 0 to 0.48", ["Yes, its top lies near p_old", "Yes, its top lies at p* = 0.25"],
+         r"With $h\,p_{old} \ge 1$, every push advantage is $\le 0$ and every wait advantage is $\ge 0$. "
+         "So each term gains as p falls, until its clip makes it flat. Nothing pulls the run back. "
+         "The tempting answer treats the clip as a hard limit on the step."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_ratio_averages_to_one_under_the_old_policy():
     for mu, sd in [(0.0, 1.0), (1.5, 0.5), (-2.0, 1.3), (0.7, 0.3)]:
         assert abs(ratio_mean_under_old(mu, sd) - 1.0) < 1e-9
@@ -802,6 +927,47 @@ def test_best_push_matches_a_grid_search():
         assert abs(float(p[np.argmax(push_return(p, h))]) - best_push(h)) < 1e-4
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the weight p/q is the ratio of the two densities; the advantages of one state average to 0 under
+    # the policy; a positive advantage gives a positive slope in r, so gradient ascent raises the action's chance.
+    a = np.linspace(-3.0, 3.0, 61)
+    assert np.allclose(ratio(a, 0.5, 0.8), gaussian_pdf(a, 0.5, 0.8) / gaussian_pdf(a, 0.0, 1.0), rtol=1e-12)
+    for p_old, h in [(0.2, 1.5), (0.6, 2.0)]:
+        (w_push, a_push, _), (w_wait, a_wait, _) = push_terms(p_old, h)[:2]
+        assert abs(w_push * a_push + w_wait * a_wait) < 1e-12
+    assert float(clip_term_slope(1.0, 0.5, 0.2)) == 0.5
+    # Section 1: E_old[r] = 1 for any new policy; N(0, 1) to N(1, 1) gives E_old[r^2] = e, and e^KL = e^0.5 = 1.65.
+    for mu, sd in [(1.5, 0.5), (-2.0, 1.3)]:
+        assert abs(ratio_mean_under_old(mu, sd) - 1.0) < 1e-9
+    assert f"{ratio_second_moment(1.0, 1.0):.1f}" == "2.7" and abs(ratio_second_moment(1.0, 1.0) - math.e) < 1e-12
+    assert f"{math.exp(gaussian_kl(0.0, 1.0, 1.0, 1.0)):.1f}" == "1.6"
+    # Section 2: A = 1, eps = 0.2. At r = 1.5 the term is 1.2 and flat; at r = 0.6 it is 0.6 with slope 1.
+    assert abs(float(clip_term(1.5, 1.0, 0.2)) - 1.2) < 1e-12 and float(clip_term_slope(1.5, 1.0, 0.2)) == 0.0
+    assert abs(float(clip_term(0.6, 1.0, 0.2)) - 0.6) < 1e-12 and float(clip_term_slope(0.6, 1.0, 0.2)) == 1.0
+    assert abs(float(np.clip(0.6, 0.8, 1.2)) - 0.8) < 1e-12
+    # Section 3: h = 1.5, p_old = 0.2, 30 epochs: the plain run ends near 0.77, past p* = 1/3, with a negative
+    # true change; the clipped run ends near 0.24. h = 2, p_old = 0.6: L^CLIP is flat from 0 to 0.48, p* = 0.25.
+    runs = push_epochs(0.2, 1.5, 0.2, 30, epoch_settings()["step"])
+    assert f"{runs['plain'][-1]:.2f}" == "0.77" and f"{runs['clipped'][-1]:.2f}" == "0.24"
+    assert abs(push_slopes(0.2, 0.2, 1.5, 0.2)[0] - 0.4) < 1e-12 and f"{best_push(1.5):.2f}" == "0.33"
+    assert float(push_return(runs["plain"][-1], 1.5)) < float(push_return(0.2, 1.5))
+    top = clip_top(0.6, 2.0, 0.2)
+    assert top["lo"] == 0.0 and abs(top["hi"] - 0.48) < 1e-12 and best_push(2.0) == 0.25
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -845,11 +1011,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The ratio: how much more likely the action became
 
-    The old policy $\pi_{\theta_{old}}$ collected the batch. Then the optimizer changes the parameters $\theta$.
-    For each stored action $a_t$, the ratio compares the new probability with the old one:
+    A batch of simulated steps costs time, so PPO wants many gradient steps from one batch.
+    After the first step, the policy differs from the old policy $\pi_{\theta_{old}}$ that collected the batch.
+    The stored actions then come from the wrong policy. How can they still score the new one?
+    An average weighs each action by its probability (T1).
+    So give each stored action $a_t$ the weight of its new probability over its old one:
 
     $$r_t = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{old}}(a_t \mid s_t)}.$$
 
@@ -993,7 +1205,7 @@ def _(mo, ratio_now, ratio_widget):
 
     **Observe.** Now $r_t = {tex_number(ratio_now, 4)}$. The old policy's average of the ratio is
     $\mathbb{{E}}_{{old}}[r] = {ratio_mean_under_old(_v["mu"], _v["sd"]):.4f}$, whatever you drag.
-    The ratio only moves weight between actions. Its second moment grows fast: $\mathbb{{E}}_{{old}}[r^2] = {tex_number(_n["m2"], 4)}$.
+    The new probabilities still add up to 1 (T2), so the ratio only moves weight between actions. Its second moment grows fast: $\mathbb{{E}}_{{old}}[r^2] = {tex_number(_n["m2"], 4)}$.
     Its variance is $\mathbb{{E}}_{{old}}[r^2] - 1 = {tex_number(_n["variance"])}$.
     So $N$ old samples count like ${tex_number(_n["share"])}$ % of $N$ fresh samples from the new policy. {_heavy}
     The KL divergence from old to new is ${gaussian_kl(0.0, 1.0, _v["mu"], _v["sd"]):.4f}$: the number that `compute_kl_mean` averages.
@@ -1005,12 +1217,28 @@ def _(mo, ratio_now, ratio_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_ratio = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_ratio])
+    return (check_ratio,)
+
+
+@app.cell(hide_code=True)
+def _(check_ratio, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_ratio.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The clip: one sample, one advantage
 
-    The advantage $\hat A_t$ says if action $a_t$ did better ($\hat A_t > 0$) or worse ($\hat A_t < 0$) than average.
-    The plain surrogate $L^{CPI} = \mathbb{E}[r_t \hat A_t]$ rewards any growth of $r_t$ when $\hat A_t > 0$.
-    PPO takes the minimum of this term and a clipped copy:
+    The ratio of section 1 turns old samples into a score for the new policy: $L^{CPI} = \mathbb{E}[r_t \hat A_t]$.
+    The advantage $\hat A_t$ says if action $a_t$ did better ($\hat A_t > 0$) or worse ($\hat A_t < 0$) than average (T3).
+    But $L^{CPI}$ rewards any growth of $r_t$ when $\hat A_t > 0$, without a limit.
+    Far from the old policy, the old advantages no longer hold, and fewer samples count (section 1).
+    So the score must stop paying beyond some ratio. A gradient step follows the slope (T4), so a flat term stops the push.
+    PPO takes the minimum of the plain term and a clipped copy:
 
     $$L^{CLIP} = \mathbb{E}\big[\min\big(r_t \hat A_t,\ \operatorname{clip}(r_t, 1-\epsilon, 1+\epsilon)\,\hat A_t\big)\big].$$
 
@@ -1145,22 +1373,37 @@ def _(clip_widget, mo, plain_now, term_now):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_clip = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_clip])
+    return (check_clip,)
+
+
+@app.cell(hide_code=True)
+def _(check_clip, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_clip.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Many epochs on one batch: why the clip matters
 
-    PPO runs many gradient epochs on one batch (Algorithm 1, page 5). This toy task has exact expectations, so no sampling noise hides the effect.
+    Section 2 stops the push of one sample. But PPO runs many gradient epochs on one batch (Algorithm 1, page 5).
+    Does the clip also keep the whole update near the old policy? A toy task answers this exactly.
+    Its expectations have closed forms, so no sampling noise hides the effect.
     A robot pushes a box towards a wall. One parameter $\theta$ sets the push probability $p$ in both phases.
     In phase 1 a push earns reward 1 and starts phase 2. A wait in phase 1 ends the episode without reward.
     Phase 2 is the last step. A push there hits the wall and costs $h$. A wait there costs nothing.
     The true return is $J(p) = p - h\,p^2$. The factor $p^2$ is the chance to reach phase 2 times the chance to push there.
 
-    The surrogate sums over the four (state, action) pairs of the old policy.
-    Each pair counts with its expected visits per episode, its old advantage and its ratio $r$.
+    Where do many epochs on $L^{CPI}$ lead? Its shape decides. It sums over the four (state, action) pairs of the old policy.
+    Each pair counts with its expected visits per episode, its old advantage (T3) and its ratio $r$ (section 1).
     It changes one factor $p$ at a time and keeps the other at $p_{old}$.
     So $L^{CPI}$ is a straight line: the tangent of $J$ at $p_{old}$. A sloped straight line has no top inside $(0, 1)$.
     At $p_{old} = p^*$ the line is flat, and the plain run does not move.
 
-    The clip removes the gain of each term beyond its kink.
+    The clip removes the gain of each term beyond its kink (section 2).
     If $h\,p_{old} < 1$, the top of $L^{CLIP}$ lies within $\epsilon \max(p_{old}, 1 - p_{old})$ of $p_{old}$.
     If $h\,p_{old} \ge 1$, a push is no better than a wait in either phase.
     Then every term gains when $p$ falls, until its clip makes it flat.
@@ -1356,10 +1599,24 @@ def _(epoch_runs, epoch_widget, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_epochs = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_epochs])
+    return (check_epochs,)
+
+
+@app.cell(hide_code=True)
+def _(check_epochs, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_epochs.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the ratio reweights old samples": mo.md(r"""
-            Write the average under the old policy as an integral and insert the ratio:
+            Why insert the ratio? The samples come from $\pi_{\theta_{old}}$, but we want averages under $\pi_\theta$.
+            An average is an integral of probability times value (T1). Write it so and insert the ratio:
 
             $$\mathbb{E}_{old}[r\,f] = \int \pi_{\theta_{old}}(a)\,\frac{\pi_\theta(a)}{\pi_{\theta_{old}}(a)}\,f(a)\,da
               = \int \pi_\theta(a)\,f(a)\,da = \mathbb{E}_{new}[f].$$
@@ -1370,6 +1627,7 @@ def _(mo):
             `test_importance_weights_turn_old_averages_into_new_ones` checks the second with a seeded Monte Carlo run.
             """),
             "Derivation: how much of the batch still counts": mo.md(r"""
+            Why count the useful samples? A few large weights make a weighted average noisy, even when it stays right on average.
             Kish's effective sample size of weights $w_i$ is $n_{\text{eff}} = (\sum_i w_i)^2 / \sum_i w_i^2$.
             Sources: Kish (1965), *Survey Sampling*, and Owen (2013), *Monte Carlo theory, methods and examples*, chapter 9.
             Divide by $N$: $n_{\text{eff}} / N = \bar w^2 / \overline{w^2}$, with the sample means $\bar w$ and $\overline{w^2}$.
@@ -1387,6 +1645,7 @@ def _(mo):
             The sample mean $\overline{w^2}$ has a finite variance only if $\mathbb{E}_{old}[r^4]$ is finite: $\sigma^2 < \frac{4}{3}\,\sigma_{old}^2$.
             For a wider new policy, a real batch usually shows a larger share than the large-$N$ limit of section 1.
 
+            Why also the KL divergence? The course code adapts its learning rate to keep it near `target_kl`.
             The KL divergence of `compute_kl_mean` is $\mathbb{E}_{old}\big[\log \pi_{\theta_{old}}(a) - \log \pi_\theta(a)\big]$.
             Insert the two Gaussian log densities. Under the old policy, $\mathbb{E}_{old}[(a - \mu_{old})^2] = \sigma_{old}^2$.
             Also $\mathbb{E}_{old}[(a - \mu)^2] = \sigma_{old}^2 + (\mu_{old} - \mu)^2$. So
@@ -1398,6 +1657,8 @@ def _(mo):
             `test_section_1_numbers_hold_on_the_slider_grid` computes the live numbers of section 1 at every slider setting.
             """),
             "Derivation: the slope of one clipped term": mo.md(r"""
+            Why look at the slope? A gradient step moves $\theta$ only where the slope is not zero (T4).
+            So the slope says which samples still move the policy.
             Take $\hat A > 0$ and $\epsilon > 0$. For $r \le 1 + \epsilon$ the plain term is the smaller one or equal, so $L_t = r\hat A$ with slope $\hat A$.
             For $r > 1 + \epsilon$ the clipped copy $(1+\epsilon)\hat A$ is smaller and constant, so the slope is 0.
             For $\hat A < 0$ the roles swap: $L_t = (1-\epsilon)\hat A$ is flat for $r < 1 - \epsilon$.
@@ -1413,6 +1674,8 @@ def _(mo):
             `test_clip_term_is_a_lower_bound_of_the_plain_term`.
             """),
             "Derivation: the plain surrogate of the push task is a tangent": mo.md(r"""
+            Why compute the surrogate exactly? Its shape decides where many epochs end.
+            The surrogate needs the old advantages (T3), so start with the values of the old policy.
             The old policy pushes with probability $p_{old}$. Its values are
             $V(s_2) = -h\,p_{old}$, $Q(s_1, \text{push}) = 1 + V(s_2)$ and $V(s_1) = p_{old}\,Q(s_1, \text{push})$.
             Each advantage is $A = Q - V$. The old policy visits $s_1$ once and reaches $s_2$ with probability $p_{old}$.
@@ -1439,6 +1702,7 @@ def _(mo):
             Gradient ascent with small steps climbs to its top, or to the near end of a flat top.
             The widget uses one fixed step $\alpha$. A step can jump over a kink, so a run can zigzag or land far out on a flat top.
 
+            Why a KL divergence here? The Observe text uses it to measure how far each run moved from $p_{old}$.
             Both phases use one Bernoulli policy, so the mean KL divergence over the visited states is one Bernoulli KL.
             Write $p = p_{old} + \delta$ and expand each logarithm to second order:
 
@@ -1453,6 +1717,7 @@ def _(mo):
             `test_bernoulli_kl_curvature_is_the_fisher_information`, `test_bernoulli_kl_is_the_mean_log_ratio_of_episodes`.
             """),
             "Derivation: a narrow policy takes short steps": mo.md(rf"""
+            Why look at the spread? Both the KL target and the clip measure a step against the old policy.
             Keep the spread at $\sigma_{{old}}$ and move only the mean by $D$. The KL formula above gives $\mathrm{{KL}} = D^2 / (2\sigma_{{old}}^2)$.
             So a KL budget $\delta$ allows the mean step $D = \sigma_{{old}}\sqrt{{2\delta}}$, in the units of the action.
             The clip has the same scale. Take a sample $z$ old spreads from the old mean, and write $u = D / \sigma_{{old}}$.

@@ -25,6 +25,8 @@ A big exam with large marks then cannot drown a small exam. The cost: the size o
 | GPU run | [`slurms/gdpo_gsm8k.sh`](../../slurms/gdpo_gsm8k.sh): upstream TRL GRPO and GDPO on GSM8K, Qwen2.5-1.5B-Instruct, 1 epoch. Smoke job 26181208 and full job 26183138 (4 h 41 min) on 4 x NVIDIA L40S. Job 26188241 scores the models again |
 | GSM8K result | The training curves are within 0.033 of the upstream figure. GDPO ends higher on the integer (+0.020) and format (+0.009) rewards. On the test set (greedy), GRPO and GDPO do not differ: correctness 0.725 and 0.723, base 0.567 (section 10.2) |
 | Live notebook | [`explore.py`](explore.py), marimo: drag the rewards of 4 rollouts and see both advantages |
+| Trained models | [`anatolicvs/qwen2.5-1.5b-gsm8k-grpo-gdpo`](https://huggingface.co/anatolicvs/qwen2.5-1.5b-gsm8k-grpo-gdpo/tree/dadeeea85e89b571dcca1f108b184ed1424b7164) on Hugging Face: folders `grpo/` and `gdpo/`, the final weights of job 26183138 (section 5, "Use the trained models") |
+| Course notebook | [`interactive_math/post_training/09_gdpo_multi_reward.py`](../../interactive_math/post_training/09_gdpo_multi_reward.py): collapse, effective weight $`w_k / s_k`$, live GRPO and GDPO training, the gate of Eq. 8 |
 
 ### 1.2 Quick reference
 
@@ -71,16 +73,11 @@ Numbers of the paper carry their table, figure or section. Numbers of the upstre
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart LR
-  R["rewards r_k,j<br/>(B groups, G rollouts, n rewards)"] --> S["GRPO: r = sum_k w_k r_k<br/>(Eq. 1)"]
-  S --> GN["(r - group mean) / group std<br/>(Eq. 2)"]
-  R --> PN["GDPO: (r_k - group mean_k) / group std_k<br/>for each reward (Eq. 4)"]
-  PN --> AS["A_sum = sum_k w_k A_k<br/>(Eq. 5, Eq. 7)"]
-  AS --> BN["(A_sum - batch mean) / (batch std + eps)<br/>(Eq. 6)"]
-  GN --> L["clipped objective, token mean<br/>(Eq. 3)"]
-  BN --> L
-```
+<p align="center">
+  <img src="assets/flow_rl-gdpo-normalization.png" alt="The rewards r_k,j come for B groups, G rollouts and n rewards. GRPO first sums them with weights, r = sum_k w_k r_k (Eq. 1), then normalizes in the group: (r - group mean) / group std (Eq. 2). GDPO first normalizes each reward in its group: (r_k - group mean_k) / group std_k (Eq. 4), then sums the advantages, A_sum = sum_k w_k A_k (Eq. 5, Eq. 7), then normalizes over the batch: (A_sum - batch mean) / (batch std + eps) (Eq. 6). Both feed the clipped objective with the token mean (Eq. 3)." width="820">
+</p>
+
+*Read from left to right: GRPO sums first and normalizes once; GDPO normalizes each reward, sums, then normalizes over the batch.*
 
 ```math
 \text{GRPO:}\quad A_j = \frac{r_j - \operatorname{mean}_g(r)}{\operatorname{std}_g(r)},\qquad r_j = \sum_k w_k\, r_{k,j}
@@ -135,6 +132,17 @@ tools/submit.sh slurms/gdpo_gsm8k.sh
 # score the trained models again: also stop at <|endoftext|>, 16 sampled answers (section 10.2)
 MODE=eval FROM_JOB=JOBID EXTRA_STOP='<|endoftext|>' SAMPLES=16 SEED_CHECK=1 tools/submit.sh slurms/gdpo_gsm8k.sh
 ```
+
+Use the trained models without a GPU run. The command pins a Hub commit, and the hashes check each weight file:
+
+```bash
+hf download anatolicvs/qwen2.5-1.5b-gsm8k-grpo-gdpo --revision dadeeea85e89b571dcca1f108b184ed1424b7164 --local-dir gdpo_models
+sha256sum gdpo_models/grpo/model.safetensors gdpo_models/gdpo/model.safetensors
+# 1e605e93a37d3f9e291e5e743dbe493f83453c6db71c27333b97dff14622f393  gdpo_models/grpo/model.safetensors
+# c3bf42b75f713f62745eb0de693727b47cae4d1e835dbed3aba1e6f27aad7fc0  gdpo_models/gdpo/model.safetensors
+```
+
+The `generation_config.json` of each Hub folder lists both end tokens, `<|im_end|>` and `<|endoftext|>`. So a plain `generate` call matches evaluation B of section 10.2.
 
 `tools/submit.sh` picks the partition from the `# imv-gpu: default` line.
 To use another GPU class, set `IMV_GPU_PARTITION_DEFAULT` and `IMV_GPU_CONSTRAINT_DEFAULT` for one call.

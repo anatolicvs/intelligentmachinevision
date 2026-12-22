@@ -19,12 +19,11 @@ You chain two of these matrices to put a laser scan into the world. The scan of 
 
 A point travels through the frames in this order. Each arrow is one matrix product.
 
-```mermaid
-flowchart LR
-    S["Range r and beam angle a"] -->|"r (cos a, sin a)"| L["Point in the laser frame"]
-    L -->|"T_robot_laser = T(0.2, 0, pi)"| R["Point in the robot frame"]
-    R -->|"T_world_robot = T(1.0, 0.5, pi/4)"| W["Point in the world frame"]
-```
+<p align="center">
+  <img src="assets/flow_mr-s01-frames.png" alt="The range r and the beam angle a give the point r (cos a, sin a) in the laser frame. T_robot_laser = T(0.2, 0, pi) takes it into the robot frame, and T_world_robot = T(1.0, 0.5, pi/4) into the world frame. Each arrow is one matrix product." width="920">
+</p>
+
+*Read from left to right; each arrow is one matrix product, written on the arrow.*
 
 ## Prerequisites
 

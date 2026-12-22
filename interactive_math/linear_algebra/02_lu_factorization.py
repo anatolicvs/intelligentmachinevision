@@ -230,6 +230,131 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Product: row times column",
+         r"Entry $(i, j)$ of $A B$ is the dot product of row $i$ of $A$ and column $j$ of $B$."),
+        ("T2", "Swapping equations keeps solutions",
+         "Swapping two equations of a system, in A and in b alike, keeps every solution."),
+        ("T3", "Doubles keep 53 binary digits",
+         "A double-precision number keeps at most 53 binary digits, about 16 decimal digits. Rounding drops every digit beyond them."),
+        ("T4", "A joint at rest: zero force",
+         "Every joint of a bridge at rest has zero net force, in x and in y."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("P", "Peeling gives M = L U", ["T1"]),
+        ("Z", "Zero pivot stops the peeling", ["P"]),
+        ("S", "Tiny pivot wipes out digits", ["P", "T3"]),
+        ("W", "Row swaps keep multipliers small", ["Z", "S", "T2"]),
+        ("B", "Bridge: two equations per joint", ["T4"]),
+        ("G", "Factor once, solve each load", ["W", "B"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Forward substitution solves L y = b. Which unknown does it find first?",
+         "y1, from the top row", ["yn, from the bottom row", "All of them at once", "The largest one first"],
+         r"Row 1 of a lower triangular $L$ holds only $y_1$, so $y_1 = b_1 / L_{11}$. "
+         "The answer yn describes back substitution on an upper triangular matrix. "
+         "If this was new, read [Linear systems](01_linear_systems.py), section 2."),
+        ("footing", "What does one triangular solve with n unknowns cost?",
+         "n² flops", ["n flops", "n³ flops", "2n³/3 flops"],
+         r"Row $i$ needs $i - 1$ multiplications, $i - 1$ subtractions and one division. The sum is $n^2$. "
+         r"The answer $\tfrac23 n^3$ is the cost of elimination on a full matrix. "
+         "If this was new, read [Linear systems](01_linear_systems.py), section 3."),
+        ("footing", "Which parts of A and B give entry (2, 3) of the product A B?",
+         "Row 2 of A and column 3 of B",
+         ["Column 2 of A and row 3 of B", "Row 2 of A and row 3 of B", "Column 3 of A and row 2 of B"],
+         r"Entry $(i, j)$ is row $i$ of $A$ times column $j$ of $B$ (T1). "
+         "Column times row gives a whole matrix, not one entry: section 1 uses exactly that. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 1."),
+        (1, "M_11 = 2 and M_21 = 4. What is the first multiplier L_21?",
+         "2", ["0.5", "4", "8"],
+         r"$C_1$ is column 1 divided by the pivot, so $L_{21} = 4 / 2 = 2$. "
+         "The answer 0.5 divides the pivot by the entry. The answer 4 forgets to divide."),
+        (1, "Set M_11 = 0. The matrix keeps det M = -42. What does plain peeling do?",
+         "It stops at peel 1", ["It runs through all three peels", "It stops at peel 3"],
+         r"Peel 1 divides column 1 by the pivot $M_{11} = 0$. "
+         r"If you expected all three peels, you trusted $\det M \ne 0$ to protect the peeling. "
+         "It does not. A row swap fixes this matrix: section 2."),
+        (2, "No row swap and ε = 10⁻⁶. What is the growth factor max|U| / max|A|?",
+         "About one million", ["About one", "About one millionth", "About two"],
+         r"$U_{22} = 1 - 1/\varepsilon = -999{,}999$, and the largest entry of $A$ is 1. "
+         "If you picked about one, you expected the factors to stay as small as the matrix. "
+         "The tiny pivot makes them huge."),
+        (2, "ε = 10⁻¹². Which solve keeps every digit of x?",
+         "Only the solve with the row swap", ["Only the solve without a swap", "Both solves", "Neither solve"],
+         "With the swap, the pivot is 1 and no entry grows. "
+         r"Without it, the error of $x_1$ is about $2.2 \times 10^{-16} / \varepsilon$ (second derivation). "
+         "If you picked both solves, you trusted the harmless matrix. The order of the rows matters too."),
+        (3, "You double the robot weight W. What happens to every member force?",
+         "It doubles", ["It stays the same", "It grows four times", "Only the forces near the robot double"],
+         r"$A f = -P$ is linear in $P$, and $P$ doubles with $W$. "
+         "The answer about the forces near the robot forgets that every joint equation shares the load."),
+        (3, "The robot moves to a new position s. What must the computer redo?",
+         "Only the two triangular solves", ["The factorization and the two solves", "Only the factorization"],
+         r"The position changes only the load $P(s)$, not the matrix $A$. So $P A = L U$ stays valid. "
+         "Only a new matrix, for example a new height h, needs a new factorization."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_peeling_rebuilds_the_matrix():
     M = demo_matrix(2.0)
     L, U, rest, failed = peel(M, 3)
@@ -331,6 +456,42 @@ def test_lu_flop_formula_matches_counted_loops():
     assert abs(lu_flops(1000) / (2 * 1000 ** 3 / 3) - 1.0) < 0.003
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(), all deterministic: no random draw, so no false failure.
+    L = np.array([[2.0, 0.0, 0.0], [1.0, 3.0, 0.0], [4.0, -1.0, 5.0]])
+    b = np.array([4.0, 5.0, 6.0])
+    assert abs(forward_substitution(L, b)[0] - b[0] / L[0, 0]) < 1e-12          # footing 1: y1 from row 1 alone
+    for n in (1, 7, 50):
+        assert sum(2 * i + 1 for i in range(n)) == n * n                       # footing 2: n^2 flops
+    A, B = demo_matrix(2.0), demo_matrix(-0.7).T
+    assert abs((A @ B)[1, 2] - A[1] @ B[:, 2]) < 1e-12                         # footing 3: row 2 times column 3
+    assert abs((A @ B)[1, 2] - A[:, 1] @ B[2]) > 1e-3
+    assert abs(peel(demo_matrix(2.0), 1)[0][1, 0] - 2.0) < 1e-12                # section 1: L21 = 4 / 2
+    assert abs(np.linalg.det(demo_matrix(0.0)) + 42.0) < 1e-9 and peel(demo_matrix(0.0), 3)[3] == 0
+    assert abs(tiny_pivot_errors(6.0)[2] - 999_999.0) < 1e-3                    # section 2: growth factor
+    plain, swapped, _ = tiny_pivot_errors(12.0)
+    assert plain > 1e-6 and swapped < 1e-15
+    factors = lu_partial(truss_matrix(1.5))                                     # section 3: one factorization
+    f10, f20 = lu_solve(factors, -robot_load(3.0, 10.0)), lu_solve(factors, -robot_load(3.0, 20.0))
+    assert np.allclose(f20, 2.0 * f10, atol=1e-12)
+    for s in (1.0, 6.5):                                                        # the same factors for a new s
+        assert np.allclose(lu_solve(factors, -robot_load(s, 10.0)),
+                           np.linalg.solve(truss_matrix(1.5), -robot_load(s, 10.0)), atol=1e-10)
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell(hide_code=True)
 def _():
     import marimo as mo
@@ -374,12 +535,59 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Peeling the onion: LU as a sum of column-times-row pieces
 
-    A product $A B$ is also a sum of pieces: column $k$ of $A$ times row $k$ of $B$.
+    Notebook 01 solved a triangular system in $n^2$ flops. A full matrix $M$ is not triangular.
+    Can we write $M$ as a product of two triangular matrices, and then solve twice?
+    First look at a product from a new side. Entry $(i, j)$ of $A B$ is row $i$ of $A$ times column $j$ of $B$ (T1).
+    Collect the terms with the same $k$. Then $A B$ is a sum of pieces: column $k$ of $A$ times row $k$ of $B$.
     LU runs this backwards. Take the pivot row of $M$ as $R_1$, and the pivot column divided by the pivot as $C_1$.
-    Then $M - C_1 R_1$ has zeros in its first row and its first column. Repeat on the rest.
+    Why divide by the pivot? Then $C_1 R_1$ copies row 1 and column 1 of $M$ exactly.
+    So $M - C_1 R_1$ has zeros in its first row and its first column. Repeat on the rest.
     After $n$ peels, $M = \sum_k C_k R_k = L U$: the columns $C_k$ form $L$, and the rows $R_k$ form $U$.
     Source: ROB 101 textbook, sections 4.5 and 5.3; the textbook credits a lecture of G. Strang for this view.
 
@@ -481,13 +689,28 @@ def _(mo, peeling):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_peel = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_peel])
+    return (check_peel,)
+
+
+@app.cell(hide_code=True)
+def _(check_peel, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_peel.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Pivoting: why LU swaps rows
 
+    Each peel of section 1 divides by a pivot. A zero pivot stops the peeling. What does a tiny pivot do?
     Take $\begin{bmatrix} \varepsilon & 1 \\ 1 & 1 \end{bmatrix} x = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$ with a tiny $\varepsilon$.
     Its answer is close to $x = (1, 1)$, and the matrix is well conditioned.
     Without a swap, the multiplier is $1/\varepsilon$, and $U_{22} = 1 - 1/\varepsilon$ is huge.
-    The computer rounds $1 - 1/\varepsilon$ and loses the 1, so $x_1$ comes out wrong.
+    The computer keeps only about 16 digits (T3). It rounds $1 - 1/\varepsilon$ and loses the 1, so $x_1$ comes out wrong.
+    How can we avoid the tiny pivot? Swapping two equations keeps every solution (T2).
     Partial pivoting first swaps the row with the largest entry of the column to the top. Then every multiplier has $|L_{ij}| \le 1$.
     Source: ROB 101 textbook, sections 5.6 to 5.8; Trefethen and Bau (1997), lecture 22.
     """)
@@ -584,14 +807,29 @@ def _(mo, pivot):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_pivot = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_pivot])
+    return (check_pivot,)
+
+
+@app.cell(hide_code=True)
+def _(check_pivot, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_pivot.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Factor once, solve many: a robot crosses a truss bridge
 
     A delivery robot drives across a small truss bridge. At each position $s$ we want the force in every member.
+    The bridge stands still, so every joint has zero net force (T4).
     Each joint gives two balance equations, so $A f = -P(s)$ with 18 equations and 18 unknowns.
     $f$ holds 15 member forces and 3 support reactions. Only the load $P(s)$ changes with the robot position.
-    So we factor $P A = L U$ once, then solve two triangular systems for each $s$.
-    The matrix has zeros on its diagonal, so plain LU stops at once. Partial pivoting handles it.
+    Why factor again at every $s$? The matrix stays the same.
+    So we factor $P A = L U$ once (section 1), then solve two triangular systems for each $s$.
+    The matrix has zeros on its diagonal, so plain LU stops at once. Partial pivoting handles it (section 2).
     Source: ROB 101 textbook, section 5.10, for the idea; Hibbeler, *Structural Analysis*, chapter 3, for the method of joints.
     """)
     return
@@ -730,13 +968,29 @@ def _(bridge, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_bridge = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_bridge])
+    return (check_bridge,)
+
+
+@app.cell(hide_code=True)
+def _(check_bridge, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_bridge.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: why peeling gives L U": mo.md(r"""
-            Write $A B = \sum_k a_k^{\text{col}} b_k^{\text{row}}$: entry $(i, j)$ of the sum is $\sum_k A_{ik} B_{kj}$, the usual product.
+            Why write a product as a sum? Peeling removes one piece at a time, so it needs the product in pieces.
+            Write $A B = \sum_k a_k^{\text{col}} b_k^{\text{row}}$: entry $(i, j)$ of the sum is $\sum_k A_{ik} B_{kj}$, the usual product (T1).
 
+            Why divide by $M_{11}$? The piece $C_1 R_1$ must copy row 1 and column 1 of $M$, and $M_{11}$ appears in both.
             Peel 1 sets $R_1$ = row 1 of $M$ and $C_1$ = column 1 of $M$ divided by $M_{11}$. Then $C_1 R_1$ matches $M$ in row 1 and column 1.
             So $M - C_1 R_1$ is zero there. Peel $k$ does the same on the rest, whose first $k - 1$ rows and columns are already zero.
+            Why are the factors triangular? The zeros of the rest carry over into each new piece.
             So $C_k$ is zero above entry $k$ and holds a 1 at entry $k$. $R_k$ is zero left of entry $k$.
             Stacked, $L = [C_1 \cdots C_n]$ is unit lower triangular, and $U$ with the rows $R_k$ is upper triangular. $M = \sum_k C_k R_k = L U$.
             $\det M = \det L \det U = \prod_k U_{kk}$.
@@ -746,13 +1000,16 @@ def _(mo):
             Source: ROB 101 textbook, sections 4.5, 5.3 and 5.4.
             """),
             "Derivation: the tiny pivot": mo.md(r"""
+            Why write out the factors? The rounding happens inside them, so we must see their entries.
             Without a swap: $L = \begin{bmatrix} 1 & 0 \\ 1/\varepsilon & 1 \end{bmatrix}$, $U = \begin{bmatrix} \varepsilon & 1 \\ 0 & 1 - 1/\varepsilon \end{bmatrix}$.
 
+            Why does $U_{22}$ lose digits? It mixes the 1 with the huge $1/\varepsilon$, and only about 16 digits survive (T3).
             In double precision, $1 - 1/\varepsilon$ rounds to $-1/\varepsilon$ once $\varepsilon < 2.2 \times 10^{-16}$.
             Before that, it carries a relative rounding error of about $2.2 \times 10^{-16}$.
-            Back substitution then computes $x_1 = (1 - x_2)/\varepsilon$: it divides the small error of $x_2$ by $\varepsilon$.
+            Why does $x_1$ suffer most? Back substitution computes $x_1 = (1 - x_2)/\varepsilon$: it divides the small error of $x_2$ by $\varepsilon$.
             So the error of $x_1$ is about $2.2 \times 10^{-16} / \varepsilon$.
 
+            Why does the swap help? It puts the 1 in the pivot place, and swapping keeps the solution (T2).
             With the swap, the pivot is 1 and the multiplier is $\varepsilon$. No entry grows, and the solve keeps every digit.
             Partial pivoting keeps $|L_{ij}| \le 1$. The growth factor $\max |U| / \max |A|$ then stays small in practice.
 
@@ -760,13 +1017,16 @@ def _(mo):
             Source: Trefethen and Bau (1997), lectures 20 to 22.
             """),
             "Derivation: the truss checks and the cost": mo.md(r"""
+            Why check the solve from outside? A bug in the joint equations would also hide in a check built from them.
             Global balance: the reactions carry the weight, $R_{0y} + R_{4y} = W$, and the moments about joint 0 cancel, $8 R_{4y} = W s$.
             Neither uses the joint equations, so they check the solve.
 
+            Why cut the bridge? A cut through three members lets one moment equation pick out a single force.
             Method of sections: cut the bridge through the top chord member over $x = 4$ m, a diagonal and the bottom chord.
             The diagonal and the bottom chord meet at joint 2, at $(4, 0)$. Moments about joint 2 leave only the top chord, with the lever $h$.
             So $f_{\text{top}} = -M(4)/h$, with the moment $M$ of a simple beam under the same load.
 
+            Why count flops? The count shows what factoring once saves.
             The LU factorization costs $\sum_{m=1}^{n-1} (m + 2m^2) \approx \tfrac23 n^3$ flops. Two triangular solves cost $2n^2$.
 
             Tests: `test_truss_matrix_needs_row_swaps`, `test_truss_solution_is_in_global_equilibrium`,

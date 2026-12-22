@@ -1,0 +1,18 @@
+{
+ "kind": "isaac_usd_converter_oracle",
+ "scene": "kitchen_vggt",
+ "commit": "4b4ddd7cf0fb",
+ "converter": "usd_convert_gsplat 0.1.26",
+ "gaussians": 481308,
+ "sh_degree": [
+  3,
+  3
+ ],
+ "max_abs_difference": {
+  "positions": 0.0,
+  "scales": 0.0,
+  "opacities": 0.0,
+  "sh": 0.0,
+  "orientations": 1.1920928955078125e-07
+ }
+}

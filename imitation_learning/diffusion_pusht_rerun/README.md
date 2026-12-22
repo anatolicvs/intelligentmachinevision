@@ -27,15 +27,11 @@ It stages the weights for the Hugging Face Hub.
 | Runs | Slurm 26180778: the full run on one NVIDIA L40S. Slurm 26180559 and 26184388: short tests |
 | LeRobot 0.7 port | [`lerobot07/README.md`](lerobot07/README.md): same recipe on LeRobot 0.7.0, PyTorch 2.15.0+cu132, dataset v3.0. Four 1,000-step pilots, then a full run of 26 seeds at 20,000 steps: 33.1 % [31.6, 34.5] success on 500 episodes for each seed. The published checkpoint reaches 63.6 % in the same evaluation |
 
-```mermaid
-flowchart LR
-    I["install_env.sh<br/>uv environment, fork exported<br/>from the pinned commit"] --> F["fetch.py<br/>data set and reference policy<br/>at pinned commits, SHA-256"]
-    F --> C["check<br/>manifests, digest, tests"]
-    C --> T["train, all GPUs at once<br/>GPU 0: seed 100000, train.rrd<br/>GPU 1-3: seeds 100001-100003,<br/>repeat check, reference evaluation"]
-    T --> E["eval<br/>eval.py of the fork in shards<br/>seeds 100000-100499, 4 GPUs"]
-    E --> P["report<br/>results/summary.json,<br/>figures, video"]
-    P --> H["stage_release.py<br/>model folder and card<br/>no upload"]
-```
+<p align="center">
+  <img src="assets/flow_il-pusht-pipeline.png" alt="install_env.sh builds the uv environment with the fork exported from the pinned commit. fetch.py gets the data set and the reference policy at pinned commits and checks their SHA-256. The check stage tests the manifests, the hash of the fork and the tests. The train stage uses all GPUs at once: GPU 0 trains seed 100000 and writes train.rrd; GPUs 1 to 3 train seeds 100001 to 100003, run the repeat check and the reference evaluation. The eval stage runs eval.py of the fork in shards over seeds 100000 to 100499 on 4 GPUs. The report writes results/summary.json, figures and a video. stage_release.py writes the model folder and its card, with no upload." width="920">
+</p>
+
+*Read from left to right: each tile is one stage of the job, from the environment to the staged model folder.*
 
 ### The four ideas
 
@@ -158,21 +154,11 @@ The full run in `results/` comes from the first form of the job, Slurm 26180778.
 
 `run_upstream.py` changes no file of the fork. It patches two objects in memory, then starts the fork's script with `runpy`.
 
-```mermaid
-sequenceDiagram
-    participant J as Slurm stage
-    participant W as run_upstream.py
-    participant RR as rerun (module)
-    participant F as train.py or eval.py of the fork
-    J->>W: run_upstream.py train --rrd train.rrd --deterministic -- OVERRIDES
-    W->>RR: replace rr.init: spawn=False, then rr.save(train.rrd)
-    W->>W: wrap Logger.log_dict: append each dict to train_log.jsonl
-    W->>W: deterministic kernels, benchmark switch ignored
-    W->>F: runpy.run_module("lerobot.scripts.train"), sys.argv = OVERRIDES
-    F->>RR: rr.init("lerobot", spawn=True) at L468
-    RR-->>F: no viewer; every rr.log goes to train.rrd
-    F->>RR: rr.log(...) during training and evaluation
-```
+<p align="center">
+  <img src="assets/flow_il-pusht-wrapper.png" alt='1. The Slurm stage calls run_upstream.py train with --rrd train.rrd, --deterministic and the overrides. 2. The wrapper replaces rr.init of the rerun module: spawn=False, then rr.save(train.rrd). 3. It wraps Logger.log_dict, so that each dict goes to train_log.jsonl. 4. It sets deterministic kernels and ignores the benchmark switch. 5. It starts lerobot.scripts.train of the fork with runpy and the overrides as sys.argv. 6. The fork calls rr.init("lerobot", spawn=True) at L468. 7. No viewer starts; every rr.log goes to train.rrd. 8. The fork calls rr.log during training and evaluation.' width="850">
+</p>
+
+*Follow the numbers: the solid arrows are calls, the dashed arrow is the reply of the patched rerun module; steps 3 and 4 stay inside the wrapper.*
 
 `eval.py` calls no `rr.init`. Its `rr.log` calls at [L370-L371][eval-log] need a recording, so the wrapper opens one: `rr.init("lerobot_eval", spawn=True)`, patched as above.
 

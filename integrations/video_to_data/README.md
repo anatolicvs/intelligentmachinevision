@@ -28,16 +28,11 @@ The release answers it in three stages and one workflow that joins them.
 | Upstream runs | FlashCHORD (Warp and JAX): tests, the reward kernels, a short training on one GPU |
 | Upstream requirements | Containers, Isaac Sim or a model license for the other stages |
 
-```mermaid
-flowchart LR
-    V[Video of a person] --> S1["1 Cut the clip<br/>upstream: vision language model<br/>here: distance rule"]
-    S1 --> S2["2 Pixels to 3D<br/>upstream: MoGe, SAM2, SAM3D,<br/>FoundationPose, hand tracker<br/>here: color markers and depth"]
-    S2 --> S3["3 Retarget<br/>upstream: pink and daqp<br/>here: damped least squares"]
-    S3 --> S4["4 Contact fingerprint<br/>upstream: Warp kernel<br/>here: the same math in NumPy"]
-    S4 --> S5["5 Ground in physics<br/>upstream: RL policy, 250 M steps<br/>here: a sweep of one correction,<br/>then PPO on 6 outputs"]
-    S5 --> S6["6 Export<br/>upstream and here:<br/>LeRobot layout"]
-    S6 --> D[Robot data]
-```
+<p align="center">
+  <img src="assets/flow_int-video-to-data-stages.png" alt="A video of a person goes through six stages. 1 Cut the clip: upstream a vision language model, here a distance rule. 2 Pixels to 3D: upstream MoGe, SAM2, SAM3D, FoundationPose and a hand tracker, here color markers and depth. 3 Retarget: upstream pink and daqp, here damped least squares. 4 Contact fingerprint: upstream a Warp kernel, here the same math in NumPy. 5 Ground in physics: upstream an RL policy with 250 M steps, here a sweep of one correction, then PPO on 6 outputs. 6 Export: the LeRobot layout, upstream and here. The result is robot data." width="690">
+</p>
+
+*Read the top row from left to right, then the lower row from left to right. Each tile names the upstream tool first and the small version of this lesson second.*
 
 ### Quick reference
 

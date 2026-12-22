@@ -360,6 +360,129 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Offline: a fixed log only",
+         "Offline RL learns from a fixed log. It collects no new data while it learns."),
+        ("T2", "Independent variances add",
+         "The variance of a sum of independent random variables is the sum of their variances."),
+        ("T3", "Greedy takes the largest estimate",
+         "The greedy policy takes the action with the largest estimated value."),
+        ("T4", "Zero slope at an optimum",
+         "At a minimum or maximum of a smooth function of free real variables, every partial derivative is zero."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("M", "The max picks lucky errors", ["T2", "T3"]),
+        ("D", "Distribution shift goes uncorrected", ["M", "T1"]),
+        ("C", "CQL lowers values off the data", ["D", "T4"]),
+        ("B", "TD3+BC pulls to the logged action", ["D", "T4"]),
+        ("G", "Trust only values the log checks", ["C", "B"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "One return has the noise σ = 0.8. What is the standard error of the mean of 16 returns?",
+         "0.2", ["0.05", "0.8"],
+         r"The variance of the mean is $\sigma^2 / n$, so the standard error is $0.8 / \sqrt{16} = 0.2$. "
+         r"The answer 0.05 divides by $n$ instead of $\sqrt n$. 0.8 forgets that averaging removes noise. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        ("footing", "Three actions all have the true value 0, with unbiased noisy estimates. Where does the largest estimate lie on average?",
+         "Above 0", ["Exactly at 0", "Below 0"],
+         r"The max picks whichever error is largest, so its average is positive: $3/(2\sqrt\pi) \approx 0.85$ for unit noise. "
+         "Each single estimate is unbiased, but the max of them is not. "
+         "If this was new, read [Q-learning and double Q-learning](05_q_learning_double_q.py), section 2."),
+        ("footing", "What does the soft value τ log Σ exp(Q(a) / τ) approach as τ goes to 0?",
+         "The largest Q(a)", ["The mean of the Q(a)", "The sum of the Q(a)"],
+         r"As $\tau \to 0$ the largest term dominates the sum, and $\tau \log e^{\max Q / \tau} = \max Q$. "
+         "A small τ puts all the weight on the best action, not equal weights on all. "
+         "If this was new, read [Entropy-regularized RL](09_soft_rl_entropy.py), section 2."),
+        (1, "Take the default log and multiply N by ten. What happens to the overestimation of the greedy pick?",
+         "It shrinks", ["It stays the same", "It grows"],
+         r"Ten times the grasps cut each standard error by about $\sqrt{10}$ (T2). "
+         "Smaller errors give the max less luck to pick: the gap falls from 0.45 to 0.12. "
+         "The answer 'stays the same' treats the bias as a property of the max alone."),
+        (1, "Default log: σ = 0.8, N = 200, w = 1.2. Does the greedy policy beat the logged behavior?",
+         "No, it gets 0.79 against 0.84", ["Yes, it gets 1.24 against 0.84", "They tie at 0.84"],
+         "The greedy policy believes in 1.24, but that is the max of lucky errors. Its true value is 0.79. "
+         "The tempting answer reads the belief as the truth. "
+         "In 42 % of the logs the pick has fewer than 5 logged grasps."),
+        (2, "A fixed policy has π(a) = 0.3 where the log has β(a) = 0.1, and α = 0.2. How far does CQL lower Q(a)?",
+         "By 0.4", ["By 0.6", "By 0.04"],
+         r"The shift is $\alpha\,(\pi/\beta - 1) = 0.2 \cdot (3 - 1) = 0.4$. "
+         r"The answer 0.6 drops the push-up term, as variant v1 does. 0.04 uses $\pi - \beta$ instead of $\pi / \beta$."),
+        (2, "You drag α to its largest values. Which policy does CQL approach?",
+         "The share of each angle in the log", ["The greedy pick of the plain estimates", "The best angle a = 1"],
+         r"A large $\alpha$ lowers every action that $\pi$ uses more than $\beta$ until $\pi \to \beta$. "
+         "Its value then tends to the logged behavior, so CQL no longer beats the data. "
+         "Conservative does not mean best."),
+        (3, "You multiply the reward scale c by ten. What happens to the TD3+BC action?",
+         "It stays where it is", ["It moves ten times further from a", "It moves back to a"],
+         r"$\lambda = \alpha / \overline{|\hat Q|}$ divides by the size of the critic. "
+         r"The factor $c$ cancels, so $\pi(s)$ stays. The tempting answer forgets this normalization."),
+        (3, "Critic optimism b = 0.5. Which α gives π(s) the best true value?",
+         "4", ["2.5", "20"],
+         r"At $\kappa b = 1$ the cloning term cancels the optimism, so $\alpha = |Q_0(a)| / b = 2 / 0.5 = 4$. "
+         "2.5 is the paper's default for all tasks. 20 assumes that more trust in the critic is always better."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_standard_error_matches_monte_carlo():
     # 20,000 logs of n = 7 returns. The sample SD of 20,000 means has a relative error of about 0.5 %.
     # A 4 % tolerance is 8 standard errors: a correct formula fails with a probability below 1e-12.
@@ -575,6 +698,53 @@ def test_td3_exact_critic_gains_from_every_alpha():
     assert np.all(np.diff(dense) > 0.0)
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: 0.8 / sqrt(16) = 0.2; the mean max of three tied unit-noise estimates is 3 / (2 sqrt(pi)) = 0.85 > 0;
+    # the soft value tends to the largest value as tau shrinks.
+    assert abs(float(standard_errors(0.8, [16])[0]) - 0.2) < 1e-12 and abs(0.8 / 16 - 0.05) < 1e-12
+    assert f"{greedy_pick_stats(np.zeros(3), np.ones(3))['believed']:.2f}" == "0.85"
+    q = np.array([0.2, 1.0, -0.5])
+    assert abs(soft_value(q, 1e-3) - 1.0) < 1e-6 and soft_value(q, 1.0) > 1.0
+    # Section 1, default log (sigma 0.8, w 1.2): the gap of the greedy pick falls from 0.45 (N = 200) to 0.12
+    # (N = 2000). At N = 200 it believes 1.24, gets 0.79, the log earns 0.84, 42 % of picks are rare angles.
+    stats = {}
+    for n_total in (200, 2000):
+        counts = logged_counts(n_total, 1.2)
+        stats[n_total] = (greedy_pick_stats(true_values(), standard_errors(0.8, counts)), counts)
+    gaps = [st["believed"] - st["true"] for st, _ in stats.values()]
+    assert f"{gaps[0]:.2f}" == "0.45" and f"{gaps[1]:.2f}" == "0.12"
+    st, counts = stats[200]
+    assert f"{st['believed']:.2f}" == "1.24" and f"{st['true']:.2f}" == "0.79"
+    assert f"{float(data_shares(counts) @ true_values()):.2f}" == "0.84"
+    assert f"{float(st['p'][counts < demo_settings()['rare_count']].sum()):.0%}" == "42%"
+    # Section 2: pi = 0.3, beta = 0.1, alpha = 0.2: v2 lowers by 0.4, v1 by 0.6, and alpha (pi - beta) = 0.04.
+    shift = float(cql_shift(np.array([0.3]), np.array([0.1]), 0.2)[0])
+    assert abs(shift - 0.4) < 1e-12
+    assert abs(float(cql_shift(np.array([0.3]), np.array([0.1]), 0.2, push_up=False)[0]) - 0.6) < 1e-12
+    assert abs(0.2 * (0.3 - 0.1) - 0.04) < 1e-12
+    # A huge alpha drives the CQL policy to the data shares of the default log.
+    beta = data_shares(counts)
+    q_hat = seeded_estimates(0.8, counts, demo_settings()["seed"])
+    assert np.max(np.abs(softmax(cql_solution(q_hat, beta, 1000.0, 0.1), 0.1) - beta)) < 1e-3
+    # Section 3: the action ignores c; with b = 0.5 the best alpha is |Q0(0)| / b = 2 / 0.5 = 4.
+    assert abs(float(td3_action(2.5, 0.5, 1.0)) - float(td3_action(2.5, 0.5, 10.0))) < 1e-12
+    assert abs(float(td3_true_value(0.0)) - 2.0) < 1e-12 and td3_best_alpha(0.5) == 4.0
+    assert demo_settings()["td3_paper_alpha"] == 2.5 and demo_settings()["td3_alpha_max"] == 20.0
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -617,18 +787,63 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s = demo_settings()
     _a = grasp_angles()
     mo.md(rf"""
     ## 1. Distribution shift: the max finds the holes in the data
 
+    A policy learned from the log must choose a grasp angle. The greedy policy takes the largest estimate (T3).
+    Can it trust that estimate? Each estimate is a mean of noisy returns, and the log holds few of some angles.
     The robot can grasp at {_a.size} angles $a = {_a[0]}, \dots, {_a[-1]}$, with the true values $Q(a) = 1 - \big((a - {_s["best_angle"]:g}) / {_s["value_width"]:g}\big)^2$.
     So angle ${_s["best_angle"]:g}$ is best. The operator preferred the middle angles, with the habit $\rho(a)$ of the formula below.
     The log holds $n_a$ grasps of angle $a$, and their shares $\beta(a) = n_a / \sum_b n_b$ form the behavior policy.
-    The estimate $\hat Q(a)$ is the mean return of these grasps, with the standard error $\sigma / \sqrt{{n_a}}$.
+    The estimate $\hat Q(a)$ is the mean return of these grasps, with the standard error $\sigma / \sqrt{{n_a}}$ (T2).
     The greedy policy takes $\hat a = \arg\max_a \hat Q(a)$, and the max prefers estimates with a lucky positive error.
     The largest errors sit where the log is thin, here at the edge angles.
-    So the policy acts where the log has little data: this is distribution shift. Offline, no new grasp corrects the error.
+    So the policy acts where the log has little data: this is distribution shift. Offline, no new grasp corrects the error (T1).
     Sources: Levine, Kumar, Tucker and Fu (2020); tutorial slides S40 and S42; Smith and Winkler (2006).
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -783,13 +998,28 @@ def _(log_widget, mo, s1):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_shift = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_shift])
+    return (check_shift,)
+
+
+@app.cell(hide_code=True)
+def _(check_shift, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_shift.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. CQL: push the learned value down where the policy leaves the data
 
+    Section 1 showed the danger: the max lands on values that the log barely checks.
+    One repair lowers the learned values where the policy leaves the data.
     Conservative Q-learning (CQL) learns a table $Q_\theta$ from the log.
     It adds the term $\alpha\,\big(\mathbb E_{a \sim \pi}[Q_\theta(a)] - \mathbb E_{a \sim \mathcal D}[Q_\theta(a)]\big)$ to the regression loss.
     The first part lowers $Q_\theta$ at the actions of the policy $\pi$. The second part raises it at the logged actions.
-    For one state and a fixed $\pi$, the minimum is $Q_\theta(a) = \hat Q(a) - \alpha\,\big(\pi(a)/\beta(a) - 1\big)$.
+    For one state and a fixed $\pi$, the slope of the loss is zero at its minimum (T4). There $Q_\theta(a) = \hat Q(a) - \alpha\,\big(\pi(a)/\beta(a) - 1\big)$.
     So an action that the policy takes more often than the log ($\pi > \beta$) loses value. An action with $\pi < \beta$ gains value.
     CQL(H) uses the policy that maximizes $\mathbb E_\pi[Q_\theta] + \tau H(\pi)$: the soft-greedy $\pi \propto e^{Q_\theta/\tau}$.
     Then the first part becomes the soft value $\tau \log \sum_a e^{Q_\theta(a)/\tau}$ of notebook 09.
@@ -977,11 +1207,25 @@ def _(mo, s1, s2):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_cql = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_cql])
+    return (check_cql,)
+
+
+@app.cell(hide_code=True)
+def _(check_cql, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_cql.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s = demo_settings()
     mo.md(rf"""
     ## 3. TD3+BC: stay close to the logged action
 
-    CQL changes the critic, and TD3+BC changes the actor instead.
+    Section 2 lowered the critic's values off the data. Can the actor avoid the holes of the log instead?
+    TD3+BC keeps the critic and holds the actor near the logged actions.
     For a continuous action, the actor maximizes $\mathbb E_{{(s, a) \sim \mathcal D}}\big[\lambda\, \hat Q(s, \pi(s)) - (\pi(s) - a)^2\big]$ over the logged pairs.
     The second term is behavior cloning: it pulls $\pi(s)$ back to the logged action $a$.
     The weight $\lambda = \alpha / \tfrac1M \sum_i |\hat Q(s_i, a_i)|$ divides by the mean size of $\hat Q$ on the $M$ logged pairs.
@@ -1153,10 +1397,24 @@ def _(bc_widget, mo, s3):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_bc = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_bc])
+    return (check_bc,)
+
+
+@app.cell(hide_code=True)
+def _(check_bc, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_bc.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s = demo_settings()
     mo.accordion(
         {
             "Derivation: the greedy pick lies too high on average": mo.md(r"""
+            Why can the pick lie too high when each estimate is right on average? The pick depends on the errors (T3).
             Write each estimate as $\hat Q(a) = Q(a) + \varepsilon_a$, with independent errors and $\mathbb E[\varepsilon_a] = 0$.
             The overestimation of the pick $\hat a = \arg\max_a \hat Q(a)$ splits into one term for each action:
 
@@ -1167,6 +1425,7 @@ def _(mo):
             This is Chebyshev's association inequality: Boucheron, Lugosi and Massart (2013), section 2.10.
             `test_greedy_pick_never_underestimates` checks the sign on 200 random cases.
 
+            Why compute the chance of each pick? It shows how often the policy lands on a thin angle.
             Angle $a$ wins when its estimate lies above all others. With the density $\phi_a$ and the CDF $\Phi_b$ of the estimates:
 
             $$p(a) = \int \phi_a(x) \prod_{b \ne a} \Phi_b(x)\,dx, \qquad \mathbb E\big[\max_a \hat Q(a)\big] = \int x \sum_a \phi_a(x) \prod_{b \ne a} \Phi_b(x)\,dx.$$
@@ -1177,11 +1436,12 @@ def _(mo):
             David and Nagaraja (2003), chapter 3, treat such expected values of order statistics.
             """),
             "Derivation: the CQL minimum in a table": mo.md(r"""
+            Why solve for the minimum? It shows which values CQL lowers, and by how much.
             For one state, write the loss with the data shares $\beta(a)$ and a fixed policy $\pi$:
 
             $$L(Q_\theta) = \alpha \sum_a \big(\pi(a) - \beta(a)\big)\,Q_\theta(a) + \tfrac12 \sum_a \beta(a)\,\big(Q_\theta(a) - \hat Q(a)\big)^2.$$
 
-            Set $\partial L / \partial Q_\theta(a) = \alpha\,\big(\pi(a) - \beta(a)\big) + \beta(a)\,\big(Q_\theta(a) - \hat Q(a)\big) = 0$:
+            At the minimum every slope is zero (T4). Set $\partial L / \partial Q_\theta(a) = \alpha\,\big(\pi(a) - \beta(a)\big) + \beta(a)\,\big(Q_\theta(a) - \hat Q(a)\big) = 0$:
 
             $$Q_\theta(a) = \hat Q(a) - \alpha\Big(\frac{\pi(a)}{\beta(a)} - 1\Big).$$
 
@@ -1189,6 +1449,7 @@ def _(mo):
             Average it under the policy: $\sum_a \pi(a)\,\big(\pi(a)/\beta(a) - 1\big) = \sum_a (\pi(a) - \beta(a))^2 / \beta(a) = D_{CQL}(\pi, \beta) \ge 0$.
             So the value of $\pi$ drops by $\alpha\,D_{CQL}(\pi, \beta)$. `test_cql_closed_form_matches_a_grid_search` checks all three lines.
 
+            Why compare with the truth? Section 1 found a belief above the truth, and CQL should remove that gap.
             Subtract the true value $\mathbb E_\pi[Q]$ from the belief $\mathbb E_\pi[Q_\theta]$:
 
             $$\mathbb E_\pi[Q_\theta] - \mathbb E_\pi[Q] = -\alpha\,D_{CQL}(\pi, \beta) + \mathbb E_\pi\big[\hat Q - Q\big].$$
@@ -1197,20 +1458,24 @@ def _(mo):
             `test_cql_solution_is_stationary` checks the split. Kumar et al. (2020), Theorem 3.2, give the general condition.
             There, $\alpha$ must exceed a bound on the error of the log, divided by $D_{CQL}(\pi, \beta)$.
 
+            Why a soft value? CQL(H) needs a policy that follows the learned values themselves.
             CQL(H) replaces $\mathbb E_\pi[Q_\theta]$ by the soft value $\tau \log \sum_a e^{Q_\theta(a)/\tau} = \max_\pi \big(\mathbb E_\pi[Q_\theta] + \tau H(\pi)\big)$.
             Its gradient is $\pi = \operatorname{softmax}(Q_\theta/\tau)$. So the same equation holds, with $\pi$ the soft-greedy policy of the solution itself.
             The loss is strictly convex, so the solution is unique. `cql_solution` finds it with Newton's method.
             `test_cql_solution_is_stationary` and `test_cql_solution_matches_gradient_descent` check it.
 
+            Why compare with the lesson code? Its weight has another scale, so the numbers differ.
             With $\tau = 1$, `project_qvalues_cql(variant="v2")` in `algorithms.py` has the same two terms, but its weight `cql_alpha` has another scale.
             That code averages the loss over all $S A$ entries of a table with $S$ states and $A$ actions.
             Per state, the $\alpha$ here is `cql_alpha` $/\,2$ for v1 and `cql_alpha` $\cdot\, S A / 2$ for v2.
 
+            Why look at v1? The lesson code has it, and it drops one of the two terms.
             Variant v1 drops the term $-\mathbb E_{\mathcal D}[Q_\theta]$. Then $Q_\theta(a) = \hat Q(a) - \alpha\,\pi(a)/\beta(a)$, so every value drops.
             A constant shift leaves the softmax unchanged. In this one-state table, v1 equals v2 minus $\alpha$, with the same policy.
             `test_cql_v1_shifts_v2_down_by_alpha` checks it. For a large $\alpha$ the policy tends to $\beta$: `test_cql_policy_tends_to_the_data`.
             """),
             "Derivation: the TD3+BC action": mo.md(rf"""
+            Why solve for the action? It shows how $\alpha$ trades the critic against the logged action.
             The one logged pair gives $\tfrac1M \sum_i |\hat Q(s_i, a_i)| = c\,|Q_0(a)|$, with $M = 1$. Write $\kappa = \lambda c = \alpha / |Q_0(a)|$.
             The paper takes this mean on the logged pairs. The reference code takes $|\hat Q|$ at the actions $\pi(s_i)$ of the actor instead.
             Put the critic $\hat Q = c\,\big(Q_0 + b\,(\pi - a)^2\big)$ into the objective. The factor $c$ meets $\lambda$, and the objective reads
@@ -1218,7 +1483,7 @@ def _(mo):
             $$\kappa\,\big(Q_0(\pi) + b\,(\pi - a)^2\big) - (\pi - a)^2, \qquad Q_0(\pi) = q^* - (\pi - a^*)^2.$$
 
             Here $q^* = {_s["td3_q_best"]:g}$, $a^* = {_s["td3_best_action"]:g}$ and $a = {_s["td3_logged_action"]:g}$.
-            The derivative is $-2\kappa\,(\pi - a^*) + 2\,(\kappa b - 1)\,(\pi - a)$. Set it to zero:
+            The derivative is $-2\kappa\,(\pi - a^*) + 2\,(\kappa b - 1)\,(\pi - a)$. At the maximum it is zero (T4):
 
             $$\pi(s) = \frac{{\kappa\,a^* + (1 - \kappa b)\,a}}{{1 + \kappa\,(1 - b)}}.$$
 

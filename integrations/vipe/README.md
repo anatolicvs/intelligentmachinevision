@@ -28,19 +28,11 @@ ViPE is a keyframe SLAM system in the style of DROID-SLAM. It adds three ideas f
 | Lesson code | Own code from the paper. The lesson copies no upstream code |
 | Upstream runs here | 10 settings on `assets/examples/DynamicRobot.mp4`, two Slurm jobs, one A100 GPU each. 480 runs on 160 drone videos with ground truth, Slurm 26188281, 4 H200 GPUs (Task 11) |
 
-```mermaid
-flowchart LR
-    V[Video] --> I["1 First focal length<br/>upstream: GeoCalib<br/>here: a guess 20 % too long"]
-    I --> K["2 Keyframes<br/>upstream: flow motion<br/>here: 8 fixed keyframes"]
-    K --> F["3 Frontend<br/>keyframes one by one<br/>focal length fixed"]
-    F --> B["4 Backend<br/>all keyframes<br/>focal length free"]
-    B --> D["5 Dense depth<br/>scale and offset, Eq. 6"]
-    D --> O[Poses, focal length,<br/>metric depth]
-    M["Mask of moving objects"] --> F
-    M --> B
-    P["Metric depth prior"] --> F
-    P --> B
-```
+<p align="center">
+  <img src="assets/flow_int-vipe-stages.png" alt="A video goes through the stages. 1 First focal length: upstream GeoCalib, here a guess 20 % too long. 2 Keyframes: upstream flow motion, here 8 fixed keyframes. 3 Frontend: keyframes one by one, focal length fixed. 4 Backend: all keyframes, focal length free. 5 Dense depth: scale and offset, Eq. 6. The output is the poses, the focal length and the metric depth. The mask of moving objects and the metric depth prior go into the frontend and the backend." width="920">
+</p>
+
+*Read the middle row from left to right. The mask from above and the depth prior from below go into both the frontend and the backend; the output sits under the last stage.*
 
 ### Quick reference
 
@@ -697,18 +689,11 @@ Task 10 had no ground truth. A simulator has it for every frame: the focal lengt
 This task flies the Skydio X2 of the drone course in MuJoCo and records its front camera.
 Then the real ViPE runs on each video, and each output meets its true value.
 
-```mermaid
-flowchart LR
-    FL["Flights<br/>PPO policy + 4 scripted motions<br/>16 seeds each"] --> R["MuJoCo render<br/>plain and textured scene"]
-    R --> V["video.mp4<br/>640 x 480"]
-    R --> GT["gt.npz<br/>pose, K, depth"]
-    V --> VP["real ViPE<br/>dense, fixedK, gtK"]
-    VP --> EV["errors<br/>focal, ATE, RPE, scale, depth"]
-    GT --> EV
-    GT --> LB["lesson BA<br/>true flow + noise"]
-    V --> FT["feature tracks<br/>Shi-Tomasi + Lucas-Kanade"]
-    GT --> FT
-```
+<p align="center">
+  <img src="assets/flow_int-vipe-drone-task.png" alt="Flights of the PPO policy and 4 scripted motions, 16 seeds each, are rendered in MuJoCo in a plain and a textured scene. The render gives video.mp4 at 640 x 480 and gt.npz with the pose, K and the depth. The real ViPE runs on the videos in the settings dense, fixedK and gtK on a GPU; its errors in focal length, ATE, RPE, scale and depth come from a comparison with gt.npz. gt.npz also feeds the lesson bundle adjustment (true flow plus noise), and the video and gt.npz feed the feature tracks (Shi-Tomasi and Lucas-Kanade)." width="820">
+</p>
+
+*Read from left to right: the render gives a video and its ground truth; the video goes to the real ViPE and down to the feature tracks, and the ground truth feeds the tracks, the errors of ViPE and the lesson BA.*
 
 The first card is the bridge between two camera conventions. MuJoCo and OpenGL look along -z with y up. OpenCV and ViPE look along +z with y down.
 The two frames differ by a turn of 180° about the x axis ([`conventions.py`](drone/conventions.py)).

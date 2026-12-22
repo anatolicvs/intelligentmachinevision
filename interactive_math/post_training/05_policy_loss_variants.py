@@ -186,6 +186,127 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Chain rule splits the gradient",
+         "Chain rule: the gradient of a loss of log p is dL/dlog p times the gradient of log p."),
+        ("T2", "Ratio: trainer over generator",
+         "The ratio of a token is r = p / p_old, and this equals exp(log p - log p_old)."),
+        ("T3", "Constant factors stay factors",
+         "A constant has the derivative 0, and a constant factor stays a factor of the derivative."),
+        ("T4", "Probabilities lie between 0 and 1",
+         "Every probability lies between 0 and 1."),
+        ("T5", "Divisor sets each term weight",
+         "A sum divided by D gives each of its terms the weight 1/D."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("P", "The push c tells losses apart", ["T1", "T2", "T3"]),
+        ("R", "Percent rule or points rule", ["P", "T4"]),
+        ("W", "Aggregation sets each token weight", ["T5"]),
+        ("G", "Choose and read a policy loss", ["R", "W"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A token had the probability 0.2 under the old policy and has 0.3 now. What is the ratio r?",
+         "1.5", ["0.67", "0.1", "1.1"],
+         "r = p / p_old = 0.3 / 0.2 = 1.5. The answer 0.67 divides the wrong way round. "
+         "The answer 0.1 is the move in probability, the measure of DPPO in section 2. "
+         "If this was new, read [PPO: the clipped objective](../rl/08_ppo_clip.py), section 1."),
+        ("footing", "PPO clips with epsilon = 0.2. A token has A > 0 and the ratio 1.5. What does the clipped objective do?",
+         "It stops pushing the token", ["It pushes the token back to 1.2", "It keeps the full push"],
+         "Above 1 + epsilon the minimum takes the clipped term (1 + epsilon) A. That term is constant, so its slope is 0. "
+         "The clip never pulls a token back: it only stops the push. "
+         "If this was new, read [PPO: the clipped objective](../rl/08_ppo_clip.py), section 2."),
+        ("footing", "Samples come from q, but you want a mean under p. What weight does each sample get?",
+         "p(x) / q(x)", ["q(x) / p(x)", "p(x) - q(x)"],
+         "Multiply and divide the mean under p by q: each sample gets the weight p(x)/q(x). "
+         "The ratio r of this notebook is this weight: the trainer over the generator. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 3."),
+        (1, "A token has A = 0.5 and r = 1.5, with the PPO bounds [0.8, 1.2]. What push does PPO give it?",
+         "0.00", ["0.60", "0.75"],
+         "Above h with A > 0, the minimum takes the constant term h A, so the push is 0 (T3). "
+         "The answer 0.60 is the cap h A: CISPO caps the push, PPO stops it. The answer 0.75 is the plain push r A."),
+        (1, "The trainer has not moved yet, so r = 1. How do the pushes of the six losses compare?",
+         "All six give the push A", ["Each loss gives its own push", "Only the clipped losses give A"],
+         "At r = 1, log r = 0, the move is 0, and no bound is active. So every push in the table reduces to A. "
+         "The losses differ only after the trainer leaves the generator."),
+        (2, "A token rises from 0.01 to 0.10. Which rule stops it, with h = 1.2 and delta = 0.15?",
+         "Only the ratio rule", ["Only the probability rule", "Both rules", "Neither rule"],
+         "The ratio is 10, far above 1.2. The move is only 0.09, below delta = 0.15. "
+         "A percent limit holds rare tokens tight, and a limit in points holds common tokens tight."),
+        (2, "With delta = 0.15, a token starts at p_old = 0.05. Up to which ratio may it rise under the probability rule?",
+         "4", ["1.15", "1.2", "20"],
+         "The rule allows p up to p_old + delta = 0.20. Divide by p_old: 1 + 0.15/0.05 = 4. "
+         "The answer 1.15 reads delta as a percent. The answer 20 is 1/p_old, the limit p = 1 (T4)."),
+        (3, "Two completions have 400 and 50 trained tokens. Under SEQUENCE_MEAN, what share of the update does the short one decide?",
+         "50 %", ["11 %", "89 %"],
+         "SEQUENCE_MEAN gives each sequence the total weight 1/B, here one half (T5). "
+         "The answer 11 % is the share under the token mean and the fixed horizon: 50 of 450 tokens."),
+        (3, "You double the padded row length T and change no trained token. What happens to the step under FIXED_HORIZON?",
+         "It halves", ["It stays the same", "It doubles"],
+         "Each token gets the weight 1/(B T), so a doubled T halves every weight (T5). "
+         "The token mean and the sequence mean ignore padding. Only they keep the step."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_push_matches_finite_differences_of_each_loss():
     # Central differences of the loss itself. Points closer than 1e-3 to a bound are left out: the push jumps there.
     rng = np.random.default_rng(0)
@@ -316,6 +437,47 @@ def test_adam_removes_a_constant_factor_but_not_a_changing_one():
     assert np.max(np.abs(adam_steps(jumps * g) - adam_steps(g))) > 1e-4
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Every check is exact arithmetic, so no check can fail by chance.
+    d = defaults()
+    # Footing: the ratio 0.3 / 0.2 = 1.5 is the importance-sampling push for A = 1; PPO stops it above 1.2;
+    # the weight p/q turns a mean under q into the mean under p, the inverse q/p does not.
+    assert abs(push("is", 0.3, 0.2, 1.0, 0.8, 1.2, 0.0, 0.15) - 1.5) < 1e-12 and round(0.2 / 0.3, 2) == 0.67
+    assert push("ppo", 0.3, 0.2, 1.0, 0.8, 1.2, 0.0, 0.15) == 0.0
+    q, p, f = np.array([0.5, 0.5]), np.array([0.8, 0.2]), np.array([1.0, 0.0])
+    assert abs(float(np.sum(q * (p / q) * f)) - float(np.sum(p * f))) < 1e-12
+    assert abs(float(np.sum(q * (q / p) * f)) - float(np.sum(p * f))) > 0.1
+    # Section 1: A = 0.5 and r = 1.5 give PPO 0, the CISPO cap h A = 0.60 and the plain push 0.75; at r = 1 all give A.
+    assert push("ppo", 0.3, 0.2, 0.5, *d["ppo"], 0.0, d["delta"]) == 0.0
+    assert abs(push("cispo", 0.3, 0.2, 0.5, *d["ppo"], 0.0, d["delta"]) - 0.60) < 1e-12
+    assert abs(push("is", 0.3, 0.2, 0.5, *d["ppo"], 0.0, d["delta"]) - 0.75) < 1e-12
+    for loss in ("is", "ppo", "cispo", "dro", "dppo"):
+        assert abs(push(loss, 0.3, 0.3, 0.5, *d["ppo"], 0.5, d["delta"]) - 0.5) < 1e-12
+    # Section 2: 0.01 -> 0.10 is stopped by the ratio rule only; the probability rule allows the ratio 4 at p_old = 0.05.
+    assert push("ppo", 0.10, 0.01, 1.0, *d["ppo"], 0.0, d["delta"]) == 0.0
+    assert push("dppo", 0.10, 0.01, 1.0, *d["ppo"], 0.0, d["delta"]) > 0.0
+    assert abs(float(ratio_limit(0.05, d["delta"])) - 4.0) < 1e-12 and abs(1.0 / 0.05 - 20.0) < 1e-12
+    # Section 3: 400 and 50 tokens; the short one decides 50 % under the sequence mean, 11 % under the token mean;
+    # a doubled T halves the fixed-horizon weight.
+    n = [400, 50]
+    assert abs(n[1] * token_weight("SEQUENCE_MEAN", n, 1024)[1] - 0.5) < 1e-12
+    assert round(100 * n[1] * token_weight("TOKEN_MEAN", n, 1024)[1]) == 11
+    assert abs(token_weight("FIXED_HORIZON", n, 2048)[0] / token_weight("FIXED_HORIZON", n, 1024)[0] - 0.5) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -366,14 +528,59 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The push on one token
 
-    Every loss is a sum of terms, one for each sampled token. The chain rule splits the gradient of one term:
+    Six losses look different on paper. How can you compare them on one scale?
+    Every loss is a sum of terms, one for each sampled token. The chain rule (T1) splits the gradient of one term:
 
     $$-\frac{\partial L}{\partial \theta} = c\;\nabla_\theta \log p, \qquad c = -\frac{\partial L}{\partial \log p}.$$
 
     The factor $\nabla_\theta \log p$ belongs to the model and is the same for all six losses. Only the push $c$ differs.
+    Each push depends on the ratio $r$ (T2): the gap between trainer and generator for this token.
     A positive $c$ makes the token more likely. With $c = 0$ the token no longer trains.
 
     | Loss | Loss of one token | Push $c$ |
@@ -385,6 +592,7 @@ def _(mo):
     | DPPO | $-M\, r A$ | $r A$, but 0 if $A > 0$ and $p - p_{old} > \delta$, or $A < 0$ and $p_{old} - p > \delta$ |
 
     Here $l$ and $h$ are the low and high bound of the ratio. The sign $\operatorname{sg}$ marks a factor without a gradient.
+    Such a factor acts as a constant (T3), and so does a clipped term that no longer depends on $r$.
     $M$ is 1 for a kept token and 0 for a stopped one.
     PPO and GRPO have the same push. GRPO adds a choice of aggregation (section 3) and an optional KL penalty, which is zero here.
     The [API reference](https://docs.together.ai/reference/post-training/operations-forward-backward-create) names no default for $\beta$. Its example value is 0.05, a weak pull.
@@ -560,10 +768,25 @@ def _(mo, push_widget, r_now):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_push = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_push])
+    return (check_push,)
+
+
+@app.cell(hide_code=True)
+def _(check_push, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_push.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Percent or points: which tokens each rule stops
 
+    Section 1 shows that PPO and DPPO stop tokens at different places. Which tokens does each one stop?
     PPO and GRPO measure the move as a ratio. DPPO measures it as a difference of probabilities.
+    Every probability lies between 0 and 1 (T4). So one ratio means a tiny move for a rare token and a large one for a common token.
     A token at $p_{old} = 0.01$ reaches $r = 10$ with a move of only 0.09.
     The ratio rule stops it long before. The probability rule with $\delta = 0.15$ does not even notice it.
 
@@ -738,11 +961,25 @@ def _(mo, plane_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_rules = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_rules])
+    return (check_rules,)
+
+
+@app.cell(hide_code=True)
+def _(check_rules, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_rules.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. From many tokens to one number
 
+    Sections 1 and 2 look at one token. But one step trains on a whole batch, and the loss must become one number.
     A batch is a table with $B$ rows of $T$ positions. Prompt and padding positions have the mask 0.
-    The loss must become one number, and the divisor decides how much each token counts.
+    A sum divided by a number gives each term the weight one over that number (T5). So the divisor decides how much each token counts.
     For GRPO the [documentation](https://docs.together.ai/docs/post-training/grpo-recipes) describes three types:
 
     | `loss_agg_type` | What it divides by | Weight of one token of sequence $i$ |
@@ -895,6 +1132,19 @@ def _(mo, weight_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_weights = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_weights])
+    return (check_weights,)
+
+
+@app.cell(hide_code=True)
+def _(check_weights, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_weights.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s, _d = reuse_settings(), defaults()
     _rows = []
     for _label, _loss, _why in [
@@ -908,16 +1158,17 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: the five pushes": mo.md(r"""
-            Write $x = \log p$ and $r = e^{x - x_{old}}$. The generator's $x_{old}$ is a constant, so $\partial r/\partial x = r$.
+            Why differentiate by $\log p$? The chain rule (T1) puts the whole model into the factor $\nabla_\theta \log p$.
+            Write $x = \log p$ and $r = e^{x - x_{old}}$ (T2). The generator's $x_{old}$ is a constant, so $\partial r/\partial x = r$.
 
             1. Importance sampling: $L = -rA$, so $c = rA$.
             2. PPO and GRPO: inside the band both terms of the minimum equal $rA$, so $c = rA$.
-               For $A > 0$ and $r > h$ the smaller term is $hA$. It is constant, so $c = 0$.
+               For $A > 0$ and $r > h$ the smaller term is $hA$. It is constant, so $c = 0$ (T3).
                For $A > 0$ and $r < l$ the smaller term is $rA$, so $c = rA$: a bad move always gets its correction.
                For $A < 0$ the roles of $l$ and $h$ swap.
-            3. CISPO: the clipped ratio carries no gradient. The only variable is $\log p$, so $c = \operatorname{clip}(r, l, h)\,A$.
+            3. CISPO: the clipped ratio carries no gradient (T3). The only variable is $\log p$, so $c = \operatorname{clip}(r, l, h)\,A$.
             4. DRO: $\partial (\log r)^2/\partial x = 2 \log r$, so $c = A - \beta \log r$.
-            5. DPPO: the mask $M$ carries no gradient. So $c = M r A$.
+            5. DPPO: the mask $M$ carries no gradient (T3). So $c = M r A$.
 
             The factor $\frac12$ of the DRO penalty is our reading. The documentation says only "quadratic log-ratio penalty".
             Eq. (8) of the DRO paper has the same factor, after a division by its temperature $\tau$. The authors recommend this division.
@@ -928,6 +1179,7 @@ def _(mo):
             `test_dro_rests_at_the_top_of_its_objective` finds the resting point $r = e^{A/\beta}$ by a grid search.
             """),
             "Derivation: one batch, many updates": mo.md(rf"""
+            Why repeat updates on one sample? PPO reuses one batch for many epochs ([PPO](../rl/08_ppo_clip.py), section 3).
             Let one parameter set the probability of one token, $p = 1/(1 + e^{{-\theta}})$. Then $\partial \log p/\partial\theta = 1 - p$.
             Repeat the update $\theta \leftarrow \theta + \eta\, c\,(1 - p)$ on the same sample, with a fixed $p_{{old}}$ and $A$.
             Each loss goes to the point where its push vanishes.
@@ -942,11 +1194,13 @@ def _(mo):
             `test_reusing_one_batch_stops_where_each_rule_says` checks the five end points.
             """),
             "Derivation: the limits in the plane": mo.md(r"""
+            Why divide by $p_{old}$? The ratio rule speaks in ratios, so the probability limit must become a ratio, too.
             The probability rule stops a rise at $p = p_{old} + \delta$. Divide by $p_{old}$: $r_{max} = 1 + \delta/p_{old}$.
             The ratio rule stops it at $p = h\,p_{old}$. The two are equal at $h\,p_{old} = p_{old} + \delta$, so at $p_{old} = \delta/(h-1)$.
             With the defaults this is $0.15/0.2 = 0.75$. For a fall, the same step gives $\delta/(1-l) = 0.75$.
-            A rising token with $p_{old} > 1/h$ never meets the ratio rule, because $p \le 1$.
+            A rising token with $p_{old} > 1/h$ never meets the ratio rule, because $p \le 1$ (T4).
 
+            Why a distance between policies? It gives the probability rule a reason in theory.
             Take all sets $S$ of tokens, and compare the probability of each set under the two policies.
             The largest difference is the total variation distance:
             $\mathrm{TV} = \max_S |\pi(S) - \pi_{old}(S)| = \frac12 \sum_k |\pi_k - \pi_{old,k}|$.
@@ -957,6 +1211,7 @@ def _(mo):
             `test_the_probability_move_bounds_the_total_variation`.
             """),
             "Derivation: the weight of one token": mo.md(r"""
+            Why a derivative by one token loss? It says how much the result moves when that one loss moves (T5).
             Let $L_{it}$ be the loss of token $t$ in sequence $i$, and $m_{it}$ its mask. All three types are linear in $L_{it}$:
 
             $$\frac{\sum_{it} m_{it} L_{it}}{B\,T}, \qquad \frac{\sum_{it} m_{it} L_{it}}{\sum_{it} m_{it}}, \qquad
@@ -967,6 +1222,7 @@ def _(mo):
             For the first two types it is proportional to $n_i$. For the third it is $1/B$.
             `test_token_weight_matches_the_slope_of_an_explicit_reduction` moves one entry of a padded table and reads the change.
 
+            Why look at the optimizer? A factor on every token weight scales the gradient, like a learning rate.
             Adam computes $m/\sqrt{v}$ from running means of $g$ and $g^2$. Replace $g$ by $s\,g$: $m$ grows by $s$, and $\sqrt v$ grows by $s$.
             The quotient stays if $s$ is constant. `test_adam_removes_a_constant_factor_but_not_a_changing_one` shows both cases.
             """),

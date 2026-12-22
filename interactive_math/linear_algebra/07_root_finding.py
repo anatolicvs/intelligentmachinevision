@@ -197,6 +197,120 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Root: where f is zero",
+         r"A root of $f$ is a point $x$ with $f(x) = 0$."),
+        ("T2", "Sign change: a root between",
+         r"Every continuous $f$ with opposite signs at $a$ and $b$ has a root between $a$ and $b$."),
+        ("T3", "Tangent: the line of the slope",
+         r"The tangent of $f$ at $x_k$ is the line $f(x_k) + f'(x_k)\,(x - x_k)$."),
+        ("T4", "Closed loop: vectors sum to zero",
+         "Walking around a closed chain of links returns to the start, so the link vectors add up to zero."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("B", "Bisection: halve the bracket", ["T1", "T2"]),
+        ("N", "Newton: root of the tangent", ["T1", "T3"]),
+        ("Q", "Quadratic near roots, wild on flats", ["N"]),
+        ("L", "Loop closure: two equations", ["T4"]),
+        ("R", "Newton-Raphson: Jacobian replaces slope", ["N", "L"]),
+        ("G", "Pick the solver and the start", ["B", "Q", "R"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "f(x) = x². What is the slope of its tangent at x = 3?",
+         "6", ["9", "3", "2"],
+         r"$f'(x) = 2x$, so the slope at 3 is 6. The answer 9 is the value $f(3)$, not the slope. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
+        ("footing", "The symmetric difference (f(x+h) − f(x−h)) / 2h: its truncation error shrinks like which power of h?",
+         "h²", ["h", "h³", "It does not shrink"],
+         r"In $f(x+h) - f(x-h)$ the even terms of the two Taylor series cancel. "
+         r"Divided by $2h$, the first error term is $h^2 f^{(3)}/6$. "
+         "The answer h belongs to the one-sided difference (f(x+h) − f(x)) / h. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 3."),
+        ("footing", "A 2 x 2 system J Δ = r has det J = 0. What does that mean for Δ?",
+         "No unique solution exists", ["Δ = 0 is the only solution", "Δ is unique but large"],
+         r"With $\det J = 0$ the two rows are parallel lines: they never meet or they coincide. "
+         r"A unique but large $\Delta$ belongs to a small, nonzero $\det J$. "
+         "If this was new, read [Linear systems](01_linear_systems.py), section 1."),
+        (1, "How many bisection steps buy one more correct decimal digit?",
+         "About 3.3", ["About 1", "About 10", "About 2"],
+         r"Each step halves the bracket, and $2^{3.3} \approx 10$. "
+         "One decimal digit means a factor 10 in the error. The answer about 10 confuses that factor with a count of steps."),
+        (1, "Newton starts at 39.5 degrees, near the top of the range curve. Where does the first step land?",
+         "Far outside 0 to 90 degrees", ["Close to the flat throw", "Close to the lob", "Exactly at the top"],
+         r"Near the top $f' \approx 0$, so the step $f/f'$ is huge. "
+         "Here it lands near -637 degrees, which is no throw. Close to a root is where Newton is fast, not near a flat spot."),
+        (2, "Where is the loop Jacobian singular?",
+         "Coupler and rocker on one line", ["Crank and coupler on one line", "Crank and ground on one line"],
+         r"$\det J = c\, d \sin(\theta_3 - \theta_4)$ vanishes when $\theta_3 - \theta_4$ is 0 or 180 degrees. "
+         r"The crank angle $\theta_2$ does not appear in $J$, so a line through the crank does not make $J$ singular."),
+        (2, "You start Newton-Raphson close to the cross of assembly 1. Which assembly does it reach?",
+         "Assembly 1", ["Assembly 2", "Either one, by chance"],
+         "Newton is deterministic, and near a solution it converges to that solution quadratically. "
+         "The colors of the map change only near the boundary where J is singular."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+
+@app.function
 def test_hits_the_target_at_both_roots():
     D = 3.5
     lo, hi = bisection(lambda t: miss(t, D), 0.0, 39.8)[-1], bisection(lambda t: miss(t, D), 39.8, 90.0)[-1]
@@ -297,6 +411,39 @@ def test_basin_map_agrees_with_single_runs():
     assert 1 in labels and 2 in labels
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(), all deterministic: no random draw, so no false failure.
+    assert abs(symmetric_slope(lambda x: x * x, 3.0) - 6.0) < 1e-8                  # footing 1: slope 6
+    e1, e2 = (abs(symmetric_slope(math.sin, 0.7, h) - math.cos(0.7)) for h in (1e-2, 5e-3))
+    assert abs(e1 / e2 - 4.0) < 0.01                                                 # footing 2: h^2
+    assert abs(np.linalg.det(loop_jacobian(3.5, 0.4, 0.4))) < 1e-12                  # footing 3: det J = 0
+    assert np.linalg.matrix_rank(loop_jacobian(3.5, 0.4, 0.4)) == 1
+    assert abs(math.log2(10.0) - 3.3) < 0.03                                         # section 1: 3.3 steps a digit
+    step = newton_1d(lambda t: miss(t, 3.5), 39.5, steps=1)[1]
+    assert step < -600.0                                                             # far outside 0 to 90 degrees
+    for t3 in (0.4, 2.0, -1.3):                                                      # section 2: singular at t3 = t4
+        assert abs(np.linalg.det(loop_jacobian(3.5, t3, t3))) < 1e-12
+        assert abs(np.linalg.det(loop_jacobian(3.5, t3, t3 + math.pi))) < 1e-12
+    t2, c = math.radians(40.0), 3.5
+    assert abs(np.linalg.det(loop_jacobian(c, t2, 1.0))) > 1.0                        # crank along the coupler: fine
+    s3, s4 = assemblies(t2, c)[0]
+    end = newton_loop(t2, c, s3 + 0.1, s4 - 0.1)[-1]
+    assert abs(wrap(end[0] - s3)) < 1e-9 and abs(wrap(end[1] - s4)) < 1e-9            # reaches assembly 1
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell(hide_code=True)
 def _():
     import marimo as mo
@@ -339,12 +486,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Bisection against Newton: the angle of a throw
 
-    A robot arm releases a ball 0.8 m above the ground at 6 m/s. It must land $D$ meters away.
-    The miss $f(\theta) = R(\theta) - D$ has two roots: a flat throw and a lob. The range peaks near 40°.
-    Bisection needs a bracket $[a, b]$ where $f$ changes sign. Each step keeps the half that still holds the sign change.
+    A robot arm releases a ball 0.8 m above the ground at 6 m/s. It must land $D$ meters away. Which release angle hits?
+    The right angle makes the miss $f(\theta) = R(\theta) - D$ zero: it is a root of $f$ (T1).
+    The miss has two roots: a flat throw and a lob. The range peaks near 40°. How can a program close in on one?
+    A sign change of $f$ on $[a, b]$ traps a root inside (T2). So bisection needs a bracket $[a, b]$ where $f$ changes sign.
+    Each step keeps the half that still holds the sign change.
+    Can the slope get us there faster? Near a point, $f$ is close to its tangent, and a line has an easy root (T3).
     Newton follows the tangent: $\theta \leftarrow \theta - f(\theta)/f'(\theta)$, with $f'$ from a symmetric difference.
     Source: ROB 101 textbook, sections 11.2 to 11.4.
 
@@ -490,15 +683,30 @@ def _(mo, throw):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_throw = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_throw])
+    return (check_throw,)
+
+
+@app.cell(hide_code=True)
+def _(check_throw, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_throw.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Newton-Raphson closes a linkage: which assembly do you get?
 
     A four-bar linkage has a fixed ground link $a$, a crank $b$, a coupler $c$ and a rocker $d$.
-    A motor sets the crank angle $\theta_2$. Walking once around the loop must return to the start:
+    A motor sets the crank angle $\theta_2$. Where do the coupler and the rocker sit?
+    Walking once around the loop must return to the start (T4):
     $b\, e^{i\theta_2} + c\, e^{i\theta_3} - d\, e^{i\theta_4} - a = 0$, two real equations for $\theta_3$ and $\theta_4$.
     For one crank angle there are two solutions. The coupler joint sits on either side of the line from crank tip to rocker pivot.
+    Section 1 had one unknown and one slope. Here two equations meet two unknowns, so the Jacobian $J$ takes the place of the slope (T3).
     Newton-Raphson solves $J\, \Delta = -f$ and repeats, with $\det J = c\, d \sin(\theta_3 - \theta_4)$.
-    The map colors every start guess by the assembly that Newton reaches.
+    Which assembly does it reach? The map colors every start guess by the assembly that Newton reaches.
     Source: ROB 101 textbook, sections 11.5 and 11.6; Norton (2012), chapter 4.
     """)
     return
@@ -645,12 +853,27 @@ def _(loop, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_loop = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_loop])
+    return (check_loop,)
+
+
+@app.cell(hide_code=True)
+def _(check_loop, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_loop.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the rates of bisection and Newton": mo.md(r"""
+            Why can bisection promise a bound? The root stays inside the bracket (T2), and the bracket halves at each step.
             Bisection keeps a bracket that holds a root and halves it. After $k$ steps the midpoint is within $(b - a) / 2^{k+1}$ of a root.
             One decimal digit needs $\log_2 10 \approx 3.3$ steps, whatever $f$ looks like.
 
+            Why expand around the root? The tangent step (T3) ignores the curvature, and the Taylor rest term measures what it ignores.
             Newton: Taylor at the root $r$ gives $0 = f(x_k) + f'(x_k)(r - x_k) + \tfrac12 f''(\xi)(r - x_k)^2$.
             Divide by $f'(x_k)$ and use $x_{k+1} = x_k - f(x_k)/f'(x_k)$: $x_{k+1} - r = \tfrac{f''(\xi)}{2 f'(x_k)} (x_k - r)^2$.
             So $e_{k+1} \approx |f''/(2f')|\, e_k^2$ near a simple root, and a flat $f'$ makes the step huge.
@@ -660,9 +883,12 @@ def _(mo):
             Source: ROB 101 textbook, sections 11.2 and 11.4; Nocedal and Wright (2006), section 11.1.
             """),
             "Derivation: the loop closure and its Jacobian": mo.md(r"""
+            Why split the complex equation? Newton-Raphson works on real equations, and one complex equation holds two of them.
             Real and imaginary parts of the loop equation: $f_1 = b \cos\theta_2 + c \cos\theta_3 - d \cos\theta_4 - a$ and $f_2 = b \sin\theta_2 + c \sin\theta_3 - d \sin\theta_4$.
             $J = \begin{bmatrix} -c \sin\theta_3 & d \sin\theta_4 \\ c \cos\theta_3 & -d \cos\theta_4 \end{bmatrix}$, so $\det J = c\,d\,(\sin\theta_3 \cos\theta_4 - \cos\theta_3 \sin\theta_4) = c\,d \sin(\theta_3 - \theta_4)$.
 
+            Why a closed form as well? It gives both assemblies exactly, so it checks where Newton lands.
+            The coupler joint lies at distance $c$ from the crank tip and at distance $d$ from the rocker pivot.
             The closed form intersects two circles: radius $c$ about the crank tip, radius $d$ about the rocker pivot. Two points, one point (toggle) or none.
 
             Tests: `test_closed_form_assemblies_close_the_loop`, `test_jacobian_matches_finite_differences_and_its_determinant`,

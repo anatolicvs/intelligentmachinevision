@@ -152,31 +152,11 @@ Both forms give the same samples.
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart LR
-  P["paths.py<br/>line, line velocity,<br/>targets, time density"] --> F["fields.py<br/>average velocity,<br/>Euler sampler, measures"]
-  P --> T["train.py<br/>network, regression loss"]
-  F --> T
-  F --> G["guidance.py<br/>condition, constraint"]
-  P --> G
-  A["action_chunk.py<br/>diffusion against<br/>flow matching"]
-  K["kv_cache.py<br/>block mask, cache"]
-  F --> E["experiments.py<br/>E1 to E9"]
-  T --> E
-  G --> E
-  A --> E
-  K --> E
-  E --> R["figures/<br/>result file, 6 figures"]
-  E --> D["demo.py<br/>numbers of one stage"]
-  subgraph Repo["Related parts of this repository"]
-    NB["interactive_math/learning/<br/>03_diffusion_flow.py<br/>1-D, numbers to drag"]
-    VLA["vla/vla_lab/models.py<br/>FlowMatchingVLA<br/>the real action head"]
-    OP["third_party/openpi<br/>the code of pi0"]
-  end
-  F -.same formulas.-> NB
-  T -.same loss.-> VLA
-  P -.time convention.-> OP
-```
+<p align="center">
+  <img src="assets/flow_fun-flow-matching-architecture.png" alt="paths.py (line, line velocity, targets, time density) feeds fields.py (average velocity, Euler sampler, measures), train.py (network, regression loss) and guidance.py (condition, constraint). fields.py also feeds train.py, guidance.py and experiments.py. experiments.py (E1 to E9) also takes train.py, guidance.py, action_chunk.py (diffusion against flow matching) and kv_cache.py (block mask, cache), and writes figures/ (a result file, 6 figures) and demo.py (the numbers of one stage). Dashed arrows link three related parts of this repository: fields.py has the same formulas as the notebook interactive_math/learning/03_diffusion_flow.py, train.py the same loss as FlowMatchingVLA in vla/vla_lab/models.py, and paths.py the time convention of third_party/openpi, the code of pi0." width="910">
+</p>
+
+*Read from paths.py on the left to experiments.py and its outputs on the right. The dashed arrows go up to related parts of this repository.*
 
 What the repository had before this lesson, and what this lesson adds:
 

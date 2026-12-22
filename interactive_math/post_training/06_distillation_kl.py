@@ -217,6 +217,127 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "KL: mean log ratio",
+         r"$\mathrm{KL}(P \,\Vert\, Q)$ is the mean of $\log P(x) - \log Q(x)$ over tokens $x$ drawn from $P$."),
+        ("T2", "Probabilities add up to 1",
+         "At one position, the probabilities of all tokens add up to 1."),
+        ("T3", "Log of a product: a sum",
+         "The log of a product is the sum of the logs of its factors."),
+        ("T4", "Gradient of S: S times score",
+         "For every positive probability S(x), the gradient of S(x) is S(x) times the gradient of log S(x)."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("D", "Forward covers, reverse picks one", ["T1", "T3"]),
+        ("G", "Token signal: one-position gradient", ["T1", "T2", "T4"]),
+        ("M", "Signal misses later positions", ["G", "T3"]),
+        ("C", "Clip keeps the teacher target", ["G", "T2"]),
+        ("R", "Distill a student, read its log", ["D", "M", "C"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "P = (0.5, 0.5) and Q = (0.9, 0.1). Which value is larger?",
+         "KL(P || Q)", ["KL(Q || P)", "Neither, the two are equal"],
+         r"$\mathrm{KL}(P \,\|\, Q) = 0.51$ nats and $\mathrm{KL}(Q \,\|\, P) = 0.37$ nats. "
+         "The KL divergence is not symmetric: the first argument decides whose tokens the mean runs over (T1). "
+         "If this was new, read [Entropy, cross-entropy and KL divergence](../foundations/08_entropy_kl.py), section 2."),
+        ("footing", "Tokens x come from T. What is the mean of -log S(x)?",
+         "H(T) + KL(T || S)", ["KL(T || S)", "H(S) + KL(S || T)"],
+         r"The mean is the cross-entropy: $H(T) + \mathrm{KL}(T \,\|\, S)$. "
+         "The answer KL(T || S) forgets the entropy of the teacher, the floor that no student goes below. "
+         "If this was new, read [Entropy, cross-entropy and KL divergence](../foundations/08_entropy_kl.py), section 2."),
+        ("footing", "Tokens x come from S. What is the mean of the gradient of log S(x)?",
+         "0", ["1", "The gradient of the entropy of S"],
+         r"$\mathbb{E}_S[\nabla \log S] = \sum_x \nabla S(x) = \nabla 1 = 0$ (T2, T4). "
+         "This zero mean makes a baseline free in a policy gradient. "
+         "If this was new, read [Policy gradient](../rl/06_policy_gradient.py), section 2."),
+        (1, "The teacher has two modes, and the student is one bell. Where does the best forward-KL student sit?",
+         "Between the two modes", ["On the heavier mode", "On the lighter mode"],
+         "The forward KL averages over teacher tokens (T1). A teacher token where the student is near 0 costs a lot. "
+         "So the student covers both modes and copies their mean. The heavier mode is the answer of the reverse KL."),
+        (1, "The heavier mode of the teacher has the weight 0.6. What reverse KL does the best one-mode student reach?",
+         "0.51 nats", ["0.40 nats", "0.00 nats", "0.92 nats"],
+         r"On one mode the teacher is about $0.6\,S$, so the KL is about $\log(1/0.6) = 0.51$ nats. "
+         "The answer 0.40 is the missing weight, not its log. The answer 0.92 sits on the lighter mode."),
+        (2, "The student gives a sampled token the probability 0.1, and the teacher gives it 0.4. What is its signal?",
+         "+1.39", ["-1.39", "+0.30", "+4.00"],
+         r"$A_t = \log 0.4 - \log 0.1 = \log 4 = +1.39$. The teacher likes the token more, so the sign is positive. "
+         "The answer -1.39 swaps the two models. The answer 0.30 subtracts the probabilities, not their logs."),
+        (2, "The student equals the teacher here, but token 1 leads to a later error. What does the per-token signal do to token 1?",
+         "It leaves token 1 alone", ["It pushes token 1 down", "It pushes token 1 up"],
+         r"$S = T$ gives $A_k = 0$ for every token, so the signal is silent. "
+         r"The full gradient would push token 1 down. That is the left-out part $S_k(K_k - \bar K)$."),
+        (3, "A raw signal is -9.0, and the clip is c = 5. Which signal enters the loss?",
+         "-5.0", ["-9.0", "0.0", "+5.0"],
+         "The clip limits each signal to the range from -5 to 5 and keeps its sign. "
+         "The answer 0.0 drops the token, but the clip keeps it at the edge of the range."),
+        (3, "Domain 1 answers have 800 tokens, and domain 2 answers have 100. Signals have equal size. "
+         "What share of the summed loss does domain 1 hold?",
+         "89 %", ["50 %", "11 %"],
+         "A sum over tokens gives domain 1 the share 800 / 900 = 89 %. "
+         "The answer 50 % holds only for a mean over each answer first."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_sampled_cross_entropy_is_entropy_plus_forward_kl():
     # Sample 400,000 tokens from the teacher and average -log S. The standard error comes from the same samples.
     # The tolerance is 6 standard errors, so a false failure has a probability near 2e-9 for each of the 3 cases.
@@ -351,6 +472,44 @@ def test_token_advantages_on_known_numbers():
                        [-1.3862943611198906, 0.0, 1.3862943611198906, -5.0], atol=1e-12)
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Every check is deterministic, so no check can fail by chance.
+    # Footing: the two KL directions 0.51 and 0.37; cross-entropy = H(T) + KL(T || S); the score has mean 0.
+    assert round(float(kl([0.5, 0.5], [0.9, 0.1])), 2) == 0.51 and round(float(kl([0.9, 0.1], [0.5, 0.5])), 2) == 0.37
+    teacher, student = two_mode_teacher(0.3), bell(0.5, 1.4)
+    assert abs(float(np.sum(teacher * -np.log(student))) - entropy(teacher) - float(kl(teacher, student))) < 1e-12
+    z = np.array([0.3, -1.0, 0.8])
+    scores = [numeric_gradient(lambda x, k=k: math.log(softmax(x)[k]), z) for k in range(3)]
+    assert np.allclose(sum(softmax(z)[k] * scores[k] for k in range(3)), 0.0, atol=1e-8)
+    # Section 1 (teacher weight 0.4 on the left mode): the forward student sits between the modes,
+    # the reverse student on the heavier right mode with a KL of log(1/0.6) = 0.51; the lighter mode gives 0.92.
+    mu_forward, _, _ = best_student(two_mode_teacher(0.4), "forward")
+    mu_reverse, _, value = best_student(two_mode_teacher(0.4), "reverse")
+    assert -1.0 < mu_forward < 1.0 and mu_reverse == teacher_shape()["right"] and round(value, 2) == 0.51
+    assert round(math.log(1.0 / 0.4), 2) == 0.92
+    # Section 2: the signal log 0.4 - log 0.1 = +1.39; at S = T the signal is silent, the full gradient pushes token 1 down.
+    assert round(float(token_advantages([math.log(0.1)], [math.log(0.4)], 1.0, None)[0]), 2) == 1.39
+    z = np.array(toy_teacher_logits())
+    push = -reverse_kl_grad(z, softmax(z))
+    assert np.max(np.abs(push)) < 1e-12 and (push - missing_term(z, (1.0, 0.0, 0.0)))[0] < -0.1
+    # Section 3: the clip turns -9.0 into -5.0; 800 against 100 tokens gives domain 1 the share 8/9 = 89 %.
+    assert float(token_advantages([0.0], [-9.0], 1.0, cookbook_clip())[0]) == -5.0
+    assert round(100.0 * float(domain_shares((800, 100), (1.0, 1.0))[0])) == 89
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -400,10 +559,54 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Two directions of the KL divergence
 
-    The KL divergence compares two distributions, but it is not symmetric:
+    The student must copy the teacher. So the loss needs one number for the distance between two distributions.
+    The KL divergence (T1) gives that number. But it averages over the tokens of one model, so it has two directions:
 
     $$\mathrm{KL}(T \,\|\, S) = \sum_x T(x) \log\frac{T(x)}{S(x)}, \qquad
       \mathrm{KL}(S \,\|\, T) = \sum_x S(x) \log\frac{S(x)}{T(x)}.$$
@@ -413,7 +616,7 @@ def _(mo):
     Both are 0 only for $S = T$. With the natural logarithm, the unit is the nat.
 
     In off-policy distillation the teacher writes the text, and the student trains with cross-entropy.
-    The mean loss is $H(T) + \mathrm{KL}(T \,\|\, S)$. The entropy $H(T)$ does not depend on the student, so training lowers the forward KL.
+    The mean loss is $H(T) + \mathrm{KL}(T \,\|\, S)$ (T3, first derivation). The entropy $H(T)$ does not depend on the student, so training lowers the forward KL.
     In on-policy distillation the student writes the text, and the teacher scores it.
     Then both directions are possible if the code sees all probabilities of both models.
     Agarwal et al. (2023) define on-policy distillation with the forward KL at each position, and they also test the reverse KL.
@@ -569,8 +772,24 @@ def _(best_forward, best_reverse, forward_now, mo, reverse_now, shape_student, s
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_directions = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_directions])
+    return (check_directions,)
+
+
+@app.cell(hide_code=True)
+def _(check_directions, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_directions.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. One signal for each token
+
+    Section 1 needs every probability of both models at each position. The cookbook gets less from the teacher.
+    It gets one log-probability for each token that the student sampled. Can one number per token still give a gradient?
 
     The generator is the copy of the student that samples. The trainer is the copy that gets gradients.
     The generator writes a completion, and the teacher reports its own log-probability for each of these tokens.
@@ -583,7 +802,7 @@ def _(mo):
     A positive $A_t$ says: the teacher likes this token more than the student does. Its mean over student samples is $-\mathrm{KL}(S \,\|\, T)$.
     The built-in importance-sampling loss is $-r_t A_t$, with the ratio $r_t$ of the trainer's probability to the generator's probability.
     While both copies hold the same weights, $r_t = 1$, and the gradient of the loss is $-A_t \nabla \log S(x_t)$.
-    For one position, the mean of this gradient is exactly the gradient of the reverse KL:
+    For one position, the mean of this gradient is exactly the gradient of the reverse KL (T4, second derivation):
 
     $$\nabla\, \mathrm{KL}(S \,\|\, T) = \mathbb{E}_{x \sim S}\big[(\log S(x) - \log T(x))\, \nabla \log S(x)\big].$$
 
@@ -732,13 +951,28 @@ def _(mo, signal_a, signal_full, signal_push, signal_s, signal_t, signal_widget)
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_signal = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_signal])
+    return (check_signal,)
+
+
+@app.cell(hide_code=True)
+def _(check_signal, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_signal.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s, _t = clip_domains()["domain 2"]
     mo.md(rf"""
     ## 3. The clip and the share of each domain
 
-    Suppose that the student samples a token that the teacher finds almost impossible. Then $A_t$ is a large negative number.
+    The signal of section 2 has no bound. Suppose that the student samples a token that the teacher finds almost impossible.
+    Then $A_t$ is a large negative number.
     A few such tokens can dominate a batch. The cookbook clips each signal to the range from $-c$ to $c$.
     Its default is $c = {cookbook_clip():.0f}$. Ma et al. (2026) name the same default for their per-token form.
+    Does the clipped signal still rest only at the teacher? The fourth derivation proves it with T2.
 
     With several teachers, each prompt belongs to a domain, and the teacher of that domain scores the answer.
     The loss of the cookbook is a sum over all tokens of the batch. So a domain with long answers holds more terms of the sum.
@@ -888,6 +1122,19 @@ def _(clip_now, clip_raw, mo, share_rows, share_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_clip = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_clip])
+    return (check_clip,)
+
+
+@app.cell(hide_code=True)
+def _(check_clip, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_clip.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 4. Derivations
     """)
@@ -899,17 +1146,20 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: cross-entropy on teacher text, and the two best students": mo.md(r"""
-            Add and subtract $\log T(x)$ in the mean loss:
+            Why add and subtract $\log T(x)$? It splits the loss into a part that the student cannot change and the forward KL.
+            The log of a ratio is a difference of logs (T3). Add and subtract $\log T(x)$ in the mean loss:
 
             $$\mathbb{E}_{x \sim T}[-\log S(x)] = \mathbb{E}_T[-\log T(x)] + \mathbb{E}_T\Big[\log\frac{T(x)}{S(x)}\Big]
               = H(T) + \mathrm{KL}(T \,\|\, S).$$
 
+            Why look at the derivatives? The best student sits where the loss stops falling in $\mu$ and in $\sigma$.
             For a bell with center $\mu$ and spread $\sigma$, the loss is
             $\mathbb{E}_T\big[(x - \mu)^2\big]/(2\sigma^2) + \log\sigma$ plus a constant.
             Its derivative in $\mu$ is 0 at the mean of the teacher. Its derivative in $\sigma$ is 0 at $\sigma^2 = \mathbb{E}_T[(x - \mu)^2]$.
             So the best forward student copies the mean and the variance. With the two modes at $\pm 2$ the variance is
             $0.6^2 + w(1 - w)\,4^2$.
 
+            Why one mode for the reverse KL? It averages over student tokens (T1), and a teacher gap there costs a lot.
             For the reverse KL, put the student on one mode with the weight $w$. The other mode is almost 0 there, so $T(x) \approx w\,S(x)$.
             Then $\mathrm{KL}(S \,\|\, T) \approx \mathbb{E}_S[\log(1/w)] = \log(1/w)$. The heavier mode gives the lower value.
             The lighter mode is still a valley. Gradient descent that starts near it can stay there.
@@ -918,12 +1168,13 @@ def _(mo):
             `test_reverse_minimum_sits_on_the_heavier_mode`.
             """),
             "Derivation: the per-token signal gives the gradient of one position": mo.md(r"""
+            Why differentiate the KL itself? The signal is useful only if its mean push matches this gradient.
             Differentiate $\mathrm{KL}(S \,\|\, T) = \sum_x S(x)\,\big(\log S(x) - \log T(x)\big)$ with the product rule.
-            Use $\nabla S = S\, \nabla\log S$ in the first term. The teacher has no gradient:
+            Use $\nabla S = S\, \nabla\log S$ (T4) in the first term. The teacher has no gradient:
 
             $$\nabla\,\mathrm{KL} = \sum_x S(x)\,\nabla\log S(x)\,\big(\log S(x) - \log T(x)\big) + \sum_x S(x)\,\nabla\log S(x).$$
 
-            The second sum is $\sum_x \nabla S(x) = \nabla 1 = 0$. The first sum is $-\mathbb{E}_S[A\,\nabla\log S]$.
+            The second sum is $\sum_x \nabla S(x) = \nabla 1 = 0$ (T2). The first sum is $-\mathbb{E}_S[A\,\nabla\log S]$.
             For logits $z$, $\partial\log S(x)/\partial z_k = \mathbf{1}[x = k] - S_k$. Insert it:
 
             $$\frac{\partial\,\mathrm{KL}}{\partial z_k} = S_k\big(\log S_k - \log T_k\big) - S_k \sum_x S(x)\big(\log S(x) - \log T(x)\big)
@@ -934,7 +1185,8 @@ def _(mo):
             `test_policy_gradient_with_the_signal_is_descent_on_the_reverse_kl`, `test_token_advantages_on_known_numbers`.
             """),
             "Derivation: the part that the signal leaves out": mo.md(r"""
-            Take a sequence of two tokens $a$ and $b$. The log of a product is a sum, so the reverse KL of the sequence splits:
+            Why two tokens? Two positions are the smallest case where one token decides what comes next.
+            Take a sequence of two tokens $a$ and $b$. The log of a product is a sum (T3), so the reverse KL of the sequence splits:
 
             $$\mathrm{KL}_{seq} = \mathrm{KL}\big(S(a) \,\|\, T(a)\big) + \sum_a S(a)\, K_a, \qquad
               K_a = \mathrm{KL}\big(S(b \mid a) \,\|\, T(b \mid a)\big).$$
@@ -954,16 +1206,18 @@ def _(mo):
             Tests: `test_two_token_enumeration_shows_the_missing_term`, `test_the_forward_kl_has_no_missing_term`.
             """),
             "Derivation: the clip keeps the target": mo.md(r"""
+            Why prove a resting point? The clipped push is no gradient of a KL, so the KL does not tell where it stops.
             The mean push of the clipped signal on the logit $z_k$ is $S_k\big(\hat A_k - \mathbb{E}_S[\hat A]\big)$.
             It is 0 for all $k$ only if every $\hat A_k$ is the same number $a$, because every $S_k$ is positive.
 
-            Suppose that $a = c$. Then $A_k \ge c$ for all $k$, so $T_k \ge S_k\,e^{c}$. The sum over $k$ gives $1 \ge e^{c}$, which is false for $c > 0$.
+            Suppose that $a = c$. Then $A_k \ge c$ for all $k$, so $T_k \ge S_k\,e^{c}$. The sum over $k$ gives $1 \ge e^{c}$ (T2), which is false for $c > 0$.
             The case $a = -c$ fails in the same way. So $-c < a < c$, and no signal is clipped: $A_k = a$ for all $k$.
             Then $T_k = e^{a} S_k$, and the sum over $k$ gives $e^{a} = 1$. So $a = 0$ and $S = T$.
 
             The clipped push is not the gradient of the reverse KL. This proof covers the mean push, not the noise of a small batch.
             Test: `test_the_clipped_signal_rests_only_at_the_teacher` follows the mean push from seeded students.
 
+            Why count shares? A sum over tokens gives each domain as much weight as its terms carry.
             For the shares, let domain $d$ have answers of $n_d$ tokens and a mean signal size $a_d = \mathbb{E}_S|\hat A|$.
             A sum over tokens gives domain 1 the share $n_1 a_1/(n_1 a_1 + n_2 a_2)$. Equal sizes $a_1 = a_2$ leave $n_1/(n_1 + n_2)$.
             In a real model, the size of a signal is not the size of its gradient. So this share is only a guide.

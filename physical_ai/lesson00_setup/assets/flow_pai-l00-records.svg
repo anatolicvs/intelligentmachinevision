@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 886" width="1340" height="886" role="img" aria-labelledby="pai-l00-records-title pai-l00-records-desc">
+<title id="pai-l00-records-title">Lesson 00: records of an environment and of a run</title>
+<desc id="pai-l00-records-desc">The host (Python, glibc) decides in Ex 3 which wheels install, and that decides what can go into an environment (pora, newton, ros, pai). Ex 1 makes a record of an environment from pixi.lock and the environment. Ex 2 makes a record of a run from the environment and the device (cpu or cuda:0). Both records end as a number in results.json.</desc>
+<defs><marker id="pai-l00-records-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 436.0 L336.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l00-records-head)"/>
+<path d="M460.0 436.0 L606.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l00-records-head)"/><rect x="495.5" y="406.0" width="75.0" height="22" fill="#ffffff"/><text x="533.0" y="422.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">decides</text>
+<path d="M720.0 146.0 L876.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l00-records-head)"/>
+<path d="M730.0 436.0 L795.0 436.0 Q805.0 436.0 805.0 426.0 L805.0 156.0 Q805.0 146.0 815.0 146.0 L876.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l00-records-head)"/>
+<path d="M730.0 436.0 L795.0 436.0 Q805.0 436.0 805.0 446.0 L805.0 716.0 Q805.0 726.0 815.0 726.0 L876.0 726.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l00-records-head)"/>
+<path d="M730.0 726.0 L876.0 726.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l00-records-head)"/>
+<path d="M1000.0 146.0 L1065.0 146.0 Q1075.0 146.0 1075.0 156.0 L1075.0 426.0 Q1075.0 436.0 1085.0 436.0 L1156.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l00-records-head)"/>
+<path d="M1000.0 726.0 L1065.0 726.0 Q1075.0 726.0 1075.0 716.0 L1075.0 446.0 Q1075.0 436.0 1085.0 436.0 L1156.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l00-records-head)"/>
+<rect x="620.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(636.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8 H60 L80 28 V92 H20 Z M60 8 V28 H80"/><path d="M32 44 H68 M32 58 H68 M32 72 H56" stroke-width="4"/></g></g>
+<text x="670" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">pixi.lock</text>
+<rect x="70.0" y="376.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="76" height="22" rx="4"/><rect x="12" y="39" width="76" height="22" rx="4"/><rect x="12" y="66" width="76" height="22" rx="4"/><circle cx="26" cy="23" r="4" fill="#fff" stroke="none"/><path d="M44 23 H74" stroke-width="4"/><circle cx="26" cy="50" r="4" fill="#fff" stroke="none"/><path d="M44 50 H74" stroke-width="4"/><circle cx="26" cy="77" r="4" fill="#fff" stroke="none"/><path d="M44 77 H74" stroke-width="4"/></g></g>
+<text x="130" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Host</text>
+<text x="130" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Python, glibc</text>
+<rect x="340.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(359.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="26"/><path d="M62 62 L88 88" stroke-width="9"/></g></g>
+<text x="400" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 3</text>
+<text x="400" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">which wheels install</text>
+<rect x="610.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(629.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L90 28 V72 L50 92 L10 72 V28 Z M10 28 L50 48 L90 28 M50 48 V92"/><path d="M30 18 L70 38 V54" stroke-width="4"/></g></g>
+<text x="670" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Environment</text>
+<text x="670" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">pora, newton, ros, pai</text>
+<rect x="610.0" y="666.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(629.2 685.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 8 V20 M36 80 V92 M8 36 H20 M80 36 H92" stroke-width="4"/><path d="M50 8 V20 M50 80 V92 M8 50 H20 M80 50 H92" stroke-width="4"/><path d="M64 8 V20 M64 80 V92 M8 64 H20 M80 64 H92" stroke-width="4"/><rect x="24" y="24" width="52" height="52" rx="5" fill="#fff"/><rect x="38" y="38" width="24" height="24" rx="2" fill="#db6a2a" stroke="none"/></g></g>
+<text x="670" y="826.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Device</text>
+<text x="670" y="852.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">cpu or cuda:0</text>
+<rect x="880.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8 H60 L80 28 V92 H20 Z M60 8 V28 H80"/><path d="M32 44 H68 M32 58 H68 M32 72 H56" stroke-width="4"/></g></g>
+<text x="940" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 1</text>
+<text x="940" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">record of an environment</text>
+<rect x="880.0" y="666.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 685.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 30 H92" stroke-width="4"/><path d="M22 46 L36 56 L22 66 M44 68 H66"/></g></g>
+<text x="940" y="826.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 2</text>
+<text x="940" y="852.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">record of a run</text>
+<rect x="1160.0" y="386.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1176.0 402.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><ellipse cx="50" cy="22" rx="30" ry="10"/><path d="M20 22 V76 C20 90 80 90 80 76 V22"/><path d="M20 40 C20 54 80 54 80 40"/><path d="M20 58 C20 72 80 72 80 58"/></g></g>
+<text x="1210" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Number</text>
+<text x="1210" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">in results.json</text>
+</svg>

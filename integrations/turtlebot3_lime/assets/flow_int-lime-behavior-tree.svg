@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1586" width="1560" height="1586" role="img" aria-labelledby="int-lime-behavior-tree-title int-lime-behavior-tree-desc">
+<title id="int-lime-behavior-tree-title">The patrol behavior tree of Lime</title>
+<desc id="int-lime-behavior-tree-desc">The root is the sequence Lime patrol, which asks again at each tick. Its children: Battery, which drains 5 % for each meter, and the selector What now?. The selector tries the sequence Recharge first: Battery below 30 %?, Go to the charger, Charge. Then the sequence Patrol: For each lookout, the selector Visit it with Been there? and the sequence go there, look around, check it off; then Go home.</desc>
+<defs><marker id="int-lime-behavior-tree-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 774.0 L250.0 774.0 Q260.0 774.0 260.0 764.0 L260.0 156.0 Q260.0 146.0 270.0 146.0 L326.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<path d="M190.0 774.0 L250.0 774.0 Q260.0 774.0 260.0 784.0 L260.0 1078.0 Q260.0 1088.0 270.0 1088.0 L326.0 1088.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<path d="M450.0 1088.0 L510.0 1088.0 Q520.0 1088.0 520.0 1078.0 L520.0 470.0 Q520.0 460.0 530.0 460.0 L586.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<path d="M450.0 1088.0 L510.0 1088.0 Q520.0 1088.0 520.0 1098.0 L520.0 1392.0 Q520.0 1402.0 530.0 1402.0 L586.0 1402.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<path d="M710.0 460.0 L770.0 460.0 Q780.0 460.0 780.0 450.0 L780.0 156.0 Q780.0 146.0 790.0 146.0 L846.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<path d="M710.0 460.0 L846.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<path d="M710.0 460.0 L770.0 460.0 Q780.0 460.0 780.0 470.0 L780.0 764.0 Q780.0 774.0 790.0 774.0 L846.0 774.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<path d="M710.0 1402.0 L770.0 1402.0 Q780.0 1402.0 780.0 1392.0 L780.0 1098.0 Q780.0 1088.0 790.0 1088.0 L846.0 1088.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<path d="M710.0 1402.0 L846.0 1402.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<path d="M970.0 1088.0 L1106.0 1088.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<path d="M1230.0 1088.0 L1366.0 1088.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<path d="M1230.0 1088.0 L1290.0 1088.0 Q1300.0 1088.0 1300.0 1098.0 L1300.0 1392.0 Q1300.0 1402.0 1310.0 1402.0 L1366.0 1402.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-lime-behavior-tree-head)"/>
+<rect x="70.0" y="714.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 733.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 40 C72 18 40 10 22 30 M20 60 C28 82 60 90 78 70"/><path d="M80 18 V40 H58 M20 82 V60 H42"/></g></g>
+<text x="130" y="874.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Lime patrol</text>
+<text x="130" y="900.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">sequence</text>
+<text x="130" y="924.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">asks again at each tick</text>
+<rect x="330.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(349.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 6 L22 56 H48 L40 94 L78 42 H52 Z" fill="#fff"/></g></g>
+<text x="390" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Battery</text>
+<text x="390" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">drain 5 % for each meter</text>
+<rect x="330.0" y="1028.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(349.2 1047.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6 L94 50 L50 94 L6 50 Z"/><path d="M38 38 C38 24 62 24 62 38 C62 48 50 48 50 58" stroke-width="6"/><circle cx="50" cy="71" r="4.5" fill="#fff" stroke="none"/></g></g>
+<text x="390" y="1188.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">What now?</text>
+<text x="390" y="1214.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">selector</text>
+<rect x="590.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(609.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 6 L22 56 H48 L40 94 L78 42 H52 Z" fill="#fff"/></g></g>
+<text x="650" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Recharge</text>
+<text x="650" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">sequence</text>
+<rect x="590.0" y="1342.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(609.2 1361.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 L36 12 L64 22 L92 12 V78 L64 88 L36 78 L8 88 Z M36 12 V78 M64 22 V88"/></g></g>
+<text x="650" y="1502.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Patrol</text>
+<text x="650" y="1528.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">sequence</text>
+<rect x="850.0" y="86.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(869.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6 L94 50 L50 94 L6 50 Z"/><path d="M38 38 C38 24 62 24 62 38 C62 48 50 48 50 58" stroke-width="6"/><circle cx="50" cy="71" r="4.5" fill="#fff" stroke="none"/></g></g>
+<text x="910" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Battery below 30 %?</text>
+<rect x="850.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(869.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 92 C30 64 20 50 20 36 C20 18 34 8 50 8 C66 8 80 18 80 36 C80 50 70 64 50 92 Z" fill="#fff"/><circle cx="50" cy="36" r="11" fill="#f2b200" stroke="none"/></g></g>
+<text x="910" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Go to the charger</text>
+<rect x="850.0" y="714.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(869.2 733.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 6 L22 56 H48 L40 94 L78 42 H52 Z" fill="#fff"/></g></g>
+<text x="910" y="874.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Charge</text>
+<rect x="850.0" y="1028.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(869.2 1047.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 40 C72 18 40 10 22 30 M20 60 C28 82 60 90 78 70"/><path d="M80 18 V40 H58 M20 82 V60 H42"/></g></g>
+<text x="910" y="1188.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">For each lookout</text>
+<rect x="850.0" y="1342.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(869.2 1361.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 50 V36 L40 20 L58 10 M66 6 L58 10 L64 18"/><rect x="10" y="50" width="80" height="26" rx="6"/><circle cx="28" cy="82" r="8" fill="#f2b200"/><circle cx="72" cy="82" r="8" fill="#f2b200"/></g></g>
+<text x="910" y="1502.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Go home</text>
+<rect x="1110.0" y="1028.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(1129.2 1047.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6 L94 50 L50 94 L6 50 Z"/><path d="M38 38 C38 24 62 24 62 38 C62 48 50 48 50 58" stroke-width="6"/><circle cx="50" cy="71" r="4.5" fill="#fff" stroke="none"/></g></g>
+<text x="1170" y="1188.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Visit it</text>
+<text x="1170" y="1214.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">selector</text>
+<rect x="1370.0" y="1028.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(1389.2 1047.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6 L94 50 L50 94 L6 50 Z"/><path d="M38 38 C38 24 62 24 62 38 C62 48 50 48 50 58" stroke-width="6"/><circle cx="50" cy="71" r="4.5" fill="#fff" stroke="none"/></g></g>
+<text x="1430" y="1188.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Been there?</text>
+<rect x="1370.0" y="1342.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1389.2 1361.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 50 C24 20 76 20 94 50 C76 80 24 80 6 50 Z"/><circle cx="50" cy="50" r="17" fill="#fff"/><circle cx="50" cy="50" r="7" fill="#f2b200" stroke="none"/></g></g>
+<text x="1430" y="1502.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Go and look</text>
+<text x="1430" y="1528.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">sequence: go there,</text>
+<text x="1430" y="1552.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">look around, check it off</text>
+</svg>

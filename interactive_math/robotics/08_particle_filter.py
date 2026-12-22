@@ -245,6 +245,126 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Bayes: multiply the evidence",
+         "Bayes rule: the posterior density is the prior density times the likelihood, scaled to area 1."),
+        ("T2", "Weight: target over proposal",
+         "The importance weight of a sample is the target density divided by the proposal density at that sample."),
+        ("T3", "Normalized weights sum to 1",
+         "Normalized weights are nonnegative numbers that sum to 1."),
+        ("T4", "A uniform number hits slices",
+         "A uniform random number in (0, 1] falls into a slice of length w with probability w."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("W", "Weight equals the likelihood", ["T1", "T2"]),
+        ("N", "n_eff: particles that still count", ["W", "T3"]),
+        ("R", "Resample when n_eff below n/2", ["N"]),
+        ("S", "Systematic: floor or ceiling copies", ["R", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "You average n independent samples. How does the error of the mean shrink as n grows?",
+         "Like 1 over sqrt(n)", ["Like 1 over n", "It does not shrink"],
+         r"The variance of a mean of $n$ independent samples is $\sigma^2/n$, so its error is $\sigma/\sqrt{n}$. "
+         "Four times the samples halve the error, not quarter it. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        ("footing", "Samples x come from q, but you want a mean under p. Which weight does each sample get?",
+         "p(x) / q(x)", ["q(x) / p(x)", "p(x) alone", "p(x) - q(x)"],
+         r"Target over proposal: $\mathbb{E}_p[f] = \mathbb{E}_q[f\,p/q]$. "
+         "The ratio q/p turns the correction upside down: it would favor the samples that q already makes often. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 3."),
+        ("footing", "A belief p(x) meets a reading z with the sensor model p(z | x). What is the posterior, up to scale?",
+         "p(z | x) times p(x)", ["p(z | x) plus p(x)", "p(z | x) alone", "p(x) alone"],
+         r"Bayes rule multiplies: $p(x \mid z) = \eta\, p(z \mid x)\, p(x)$. "
+         "With a sum, a position that the sensor rules out could keep weight. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 1."),
+        (1, "The particles come from the prior. After a reading z, which weight does particle x get, up to scale?",
+         "The likelihood p(z | x)", ["The posterior p(x | z)", "The prior density p(x)"],
+         r"The weight is target over proposal (T2): $p(x \mid z)/p(x)$. "
+         r"Bayes rule (T1) turns this into $\eta\, p(z \mid x)$. "
+         "The posterior as weight forgets that the particles already follow the prior: the prior would count twice."),
+        (1, "The sensor is sharp and z sits at a door. You halve sigma. What happens to n_eff for many particles?",
+         "It about halves", ["It falls to a quarter", "It stays the same", "It about doubles"],
+         r"The sharp-sensor law gives $n_{\text{eff}}/n \approx 2\sqrt{\pi}\,\sigma\, p(z)$ (third derivation): "
+         r"linear in $\sigma$. The answer a quarter follows the variance $\sigma^2$, not $\sigma$."),
+        (2, "Four particles have the weights 0.5, 0.5, 0 and 0. What is n_eff?",
+         "2", ["4", "1", "0.5"],
+         r"$\sum_i (w^{[i]})^2 = 0.25 + 0.25 = 0.5$, so $n_{\text{eff}} = 1/0.5 = 2$. "
+         "Two particles share all the weight. The answer 4 counts the particles, not their weight."),
+        (2, "You multiply all four likelihoods by 3. What happens to n_eff?",
+         "It stays the same", ["It triples", "It falls to a third"],
+         r"The formula normalizes the likelihoods first (T3). One common factor cancels in $w^{[i]} = \ell_i / \sum_k \ell_k$. "
+         "The answer 'it triples' reads n_eff as a sum of likelihoods."),
+        (3, "Ten new particles, and particle 2 has the weight 0.25. How many copies can systematic resampling give it?",
+         "2 or 3", ["Any number from 0 to 10", "Always exactly 3"],
+         r"$n\,w = 2.5$. A slice of length 0.25 holds 2 or 3 pointers of a grid with spacing 0.1 (fourth derivation). "
+         "Any number from 0 to 10 is the multinomial answer: ten independent spins."),
+        (3, "Ten new particles, and one has the weight 0.14. What is the chance that systematic resampling skips it?",
+         "0", ["0.6", "0.22"],
+         r"$n\,w = 1.4 \ge 1$: the slice is longer than the pointer spacing, so a pointer always hits it. "
+         r"0.22 is $(1 - 0.14)^{10}$, the multinomial chance. 0.6 is the chance of the floor, 1 copy, not of 0 copies."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_exact_posterior_matches_a_grid_integral():
     z, sigma = 5.5, 0.7
     x = np.linspace(-15.0, 25.0, 400_001)
@@ -401,6 +521,47 @@ def test_multinomial_counts_match_the_closed_forms_by_monte_carlo():
         assert abs(float((counts[:, 0] == k).mean()) - binomial_pmf(k, n, w[0])) < 0.006
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards().
+    # Error of a mean: 20,000 seeded means of 16 and of 64 draws. Each sample standard deviation has a relative
+    # standard error of about 0.5 %, the ratio about 0.7 %. A 5 % tolerance fails a correct law with p < 1e-11.
+    rng = np.random.default_rng(12)
+    spread = [float(np.std(rng.normal(0.0, 1.0, (20_000, n)).mean(axis=1))) for n in (16, 64)]
+    assert abs(spread[0] / spread[1] - 2.0) < 0.1
+    # Target over proposal: posterior / prior, normalized, is the normalized likelihood. Deterministic.
+    x, z, sigma = corridor_particles(), 6.5, 0.7
+    ratio = mixture_pdf(x, *exact_posterior(z, sigma)) / mixture_pdf(x, *door_prior())
+    assert np.allclose(ratio / ratio.sum(), importance_weights(x, z, sigma), atol=1e-12)
+    # Sharp sensor at a door: halving sigma about halves the limit of n_eff / n, not a quarter.
+    mus = door_prior()[1]
+    assert abs(neff_fraction_limit(mus[0], 0.01) / neff_fraction_limit(mus[0], 0.02) - 0.5) < 0.01
+    assert abs(effective_sample_size([0.5, 0.5, 0.0, 0.0]) - 2.0) < 1e-12
+    likes = np.array([1.0, 0.6, 0.3, 0.1])
+    assert abs(effective_sample_size(3.0 * likes) - effective_sample_size(likes)) < 1e-12
+    # Weight 0.25 of ten new particles: 2 or 3 copies for every s, both cases occur.
+    w = np.array([0.4, 0.25, 0.2, 0.15])
+    assert {int(systematic_counts(w, s, 10)[1]) for s in np.linspace(0.01, 1.0, 100)} == {2, 3}
+    # Weight 0.14 of ten: systematic never skips it, multinomial skips it with 0.22, the floor (1 copy) has 0.6.
+    w = np.array([0.14, 0.86])
+    assert prob_no_copy(w, 10, "systematic")[0] == 0.0
+    assert abs(prob_no_copy(w, 10, "multinomial")[0] - 0.22) < 0.005
+    lo, hi = count_bounds(w, 10)
+    assert (lo[0], hi[0]) == (1, 2) and abs((hi[0] - 10 * w[0]) - 0.6) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -436,12 +597,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _pis, _mus, _vs = door_prior()
     mo.md(rf"""
     ## 1. Weights: the measurement grades each particle
 
-    Before the measurement, the particles follow the prior. Here the robot stands at one of two doors, at {_mus[0]:.1f} m or {_mus[1]:.1f} m.
-    A sensor reads the position $z$ with Gaussian noise $\sigma$. Each particle gets a weight from its likelihood:
+    Here the robot stands at one of two doors, at {_mus[0]:.1f} m or {_mus[1]:.1f} m. The belief has two peaks.
+    One Gaussian, as in the Kalman filter, cannot hold two peaks. So the filter keeps samples: the particles.
+    Before the measurement, the particles follow the prior. A sensor reads the position $z$ with Gaussian noise $\sigma$.
+    How should the reading change the particles? They come from the prior, but we want the posterior.
+    The importance weight corrects that: target over proposal (T2). Bayes rule (T1) turns this ratio into the likelihood:
     $w^{{[i]}} \propto p(z \mid x^{{[i]}})$. The weights sum to 1.
     Particles and weights together approximate the posterior $p(x \mid z) \propto p(z \mid x)\, p(x)$.
     Sources: deck `09-pf-mcl` p16 of the Freiburg course and Thrun et al. 2005, Table 4.3.
@@ -602,10 +809,25 @@ def _(mean_exact1, mean_hat1, mo, neff1, post1, sensor, weights1):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_weights = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_weights])
+    return (check_weights,)
+
+
+@app.cell(hide_code=True)
+def _(check_weights, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_weights.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Effective sample size: how many particles still count
 
-    After a sharp measurement, a few particles hold most of the weight. The others cost compute time but add almost nothing.
+    After a sharp measurement (section 1), a few particles hold most of the weight. The others cost compute time but add almost nothing.
+    When is the cloud too thin? One number should say it: $n$ for equal weights, 1 for a single winner.
+    The weights are nonnegative and sum to 1 (T3), so their sum of squares lies between $1/n$ and 1.
     The effective sample size $n_{\text{eff}} = 1/\sum_i (w^{[i]})^2$ counts the particles that still count (deck `15-slam-gridrbpf` p34).
     It equals $n$ for equal weights and 1 when one particle holds all the weight.
     Below, you set the likelihoods $p(z \mid x^{[i]})$ of four particles. The formula divides them by their sum first.
@@ -736,9 +958,23 @@ def _(mo, neff2, weights2):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_neff = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_neff])
+    return (check_neff,)
+
+
+@app.cell(hide_code=True)
+def _(check_neff, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_neff.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Systematic resampling: one random number, $n$ pointers
 
+    Section 2 says when the cloud is too thin. How can the filter renew it and still follow the weights?
     Resampling draws $n$ new particles from the old ones (deck `09-pf-mcl` p23).
     Heavy particles get many copies and light ones often get none, so the particles gather where the weight is.
     Each resampling can also lose important particles: the particle depletion problem (deck `15-slam-gridrbpf` p32-33).
@@ -746,6 +982,7 @@ def _(mo):
 
     Particle $i$ should get $n\,w^{[i]}$ copies on average.
     Lay the weights end to end on $(0, 1]$: particle $i$ owns the slice $(c_{i-1}, c_i]$, with $c_i = \sum_{k \le i} w^{[k]}$.
+    A uniform pointer hits slice $i$ with probability $w^{[i]}$ (T4).
     Systematic resampling draws one random number $s \in (0, 1]$. It sets $n$ pointers, $1/n$ apart:
     $u_j = u_1 + (j-1)/n$ with $u_1 = s/n$. Each pointer copies the particle whose slice it hits.
     Sources: deck `09-pf-mcl` p24-25 and Thrun et al. 2005, Table 4.4.
@@ -939,17 +1176,32 @@ def _(counts3, mo, n3, weights3):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_resample = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_resample])
+    return (check_resample,)
+
+
+@app.cell(hide_code=True)
+def _(check_resample, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_resample.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: why the weight is the likelihood": mo.md(r"""
+            Why a correction factor? The particles come from one density, and the question asks about another (T2).
             The particles come from the prior $p(x)$, the proposal. In a filter, the prior is the predicted belief $\overline{bel}(x_t)$.
             Expectations under the posterior, the target, need a correction factor:
 
             $$\mathbb{E}_{p(x \mid z)}[f] = \int f(x)\, \frac{p(x \mid z)}{p(x)}\, p(x)\, dx \approx \sum_i w^{[i]} f(x^{[i]}), \qquad w^{[i]} \propto \frac{p(x^{[i]} \mid z)}{p(x^{[i]})}.$$
 
-            Bayes rule gives $p(x \mid z) = \eta\, p(z \mid x)\, p(x)$. The prior cancels, so $w^{[i]} \propto p(z \mid x^{[i]})$.
+            Why Bayes rule? It writes the target through the prior (T1): $p(x \mid z) = \eta\, p(z \mid x)\, p(x)$. The prior cancels, so $w^{[i]} \propto p(z \mid x^{[i]})$.
             The normalization removes $\eta$. The weight is target over proposal (deck `09-pf-mcl` p22).
 
+            Why an exact posterior? It is the yardstick for the weighted particles of section 1.
             The prior of section 1 gives door $k$ the weight $\pi_k$, the mean $\mu_k$ and the variance $v_k$.
             Its exact posterior is again two Gaussians, one per door.
             Door $k$ gets the weight $\propto \pi_k\, \mathcal{N}(z;\, \mu_k,\, v_k + \sigma^2)$ and a 1D Kalman update with $K_k = v_k / (v_k + \sigma^2)$:
@@ -961,13 +1213,15 @@ def _(mo):
             `test_weighted_particles_estimate_the_posterior` checks the weighted mean of 400,000 particles against it.
             """),
             "Derivation: the range of the effective sample size": mo.md(r"""
-            The weights sum to 1 and each $w^{[i]} \le 1$. So $\sum_i (w^{[i]})^2 \le \sum_i w^{[i]} = 1$, and $n_{\text{eff}} \ge 1$.
+            Why bound the sum of squares? A count of particles must lie between 1 and $n$.
+            The weights sum to 1 (T3) and each $w^{[i]} \le 1$. So $\sum_i (w^{[i]})^2 \le \sum_i w^{[i]} = 1$, and $n_{\text{eff}} \ge 1$.
             Equality needs one weight equal to 1. The Cauchy-Schwarz inequality gives the upper bound:
 
             $$1 = \Big(\sum_{i=1}^{n} 1 \cdot w^{[i]}\Big)^2 \le n \sum_{i=1}^{n} \big(w^{[i]}\big)^2 \quad\Longrightarrow\quad n_{\text{eff}} \le n.$$
 
             Equality needs equal weights. With $k$ weights $1/k$ and the rest 0, the sum of squares is $1/k$, so $n_{\text{eff}} = k$.
 
+            Why raw likelihoods? The sliders of section 2 set them, not the weights.
             Raw likelihoods $\ell_i$ give the same value. Write $\bar\ell$ for their mean.
             Write $s^2 = \frac{1}{n} \sum_i (\ell_i - \bar\ell)^2$ for their variance with $1/n$, not with $1/(n-1)$. Then
 
@@ -978,6 +1232,7 @@ def _(mo):
             `test_effective_sample_size_textbook_values` checks all of these.
             """),
             "Derivation: a sharper sensor shrinks the effective sample size": mo.md(r"""
+            Why many particles? Then $n_{\text{eff}}/n$ no longer depends on the seed, and it has a closed form.
             Write $\ell_i = \exp\!\big(-(z - x^{[i]})^2 / (2\sigma^2)\big)$. Then $n_{\text{eff}}/n = \bar\ell^{\,2} / \overline{\ell^2}$: the squared mean over the mean square.
             For many particles, both means become expectations under the prior. One door $\mathcal{N}(\mu, v)$ gives two Gaussian integrals:
 
@@ -1000,9 +1255,10 @@ def _(mo):
             The limit then falls to 0.52 of its value at a door, but to 0.40 midway between the doors.
             """),
             "Derivation: systematic counts are floor or ceiling": mo.md(r"""
+            Why count grid points? Each pointer copies the particle whose slice it hits (section 3).
             Particle $i$ owns the slice $(c_{i-1}, c_i]$ of length $w^{[i]}$. The pointers form a grid with spacing $1/n$.
             A slice of length $w^{[i]}$ holds $\lfloor n w^{[i]} \rfloor$ or $\lceil n w^{[i]} \rceil$ grid points, wherever it sits.
-            The random number $s$ shifts the grid uniformly, so the mean count is $n w^{[i]}$.
+            The random number $s$ shifts the grid uniformly, so the mean count is $n w^{[i]}$ (T4).
             So $N_i = \lfloor n w^{[i]} \rfloor + B_i$, with $B_i$ a coin that shows 1 with probability $f_i = n w^{[i]} - \lfloor n w^{[i]} \rfloor$.
             Hence $\operatorname{Var}(N_i) = f_i (1 - f_i) \le 1/4$.
 

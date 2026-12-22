@@ -65,6 +65,15 @@ def back_substitute(R, z):
 
 
 @app.function
+def solve_or_inf(M, z):
+    """np.linalg.solve(M, z), or a vector of inf when M is singular in float64: that route then gives no answer."""
+    try:
+        return np.linalg.solve(M, z)
+    except np.linalg.LinAlgError:
+        return np.full(len(z), math.inf)
+
+
+@app.function
 def ls_solutions(A, b):
     """The least-squares answer by three routes.
 
@@ -75,7 +84,7 @@ def ls_solutions(A, b):
     _, Rb = gram_schmidt_qr(np.column_stack([A, b]))
     Qh, Rh = np.linalg.qr(A)
     return {
-        "normal equations": np.linalg.solve(A.T @ A, A.T @ b),
+        "normal equations": solve_or_inf(A.T @ A, A.T @ b),
         "Gram-Schmidt QR": back_substitute(Rb[:m, :m], Rb[:m, m]),
         "Householder QR": back_substitute(Rh, Qh.T @ b),
     }
@@ -144,6 +153,121 @@ def recall_cards():
          "When tan theta is near 1: the residual is as large as the fit. Then both errors are about kappa^2 eps, "
          "and only better data or a better model help."),
     ]
+
+
+@app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Orthonormal columns: QᵀQ = I",
+         r"A matrix $Q$ has orthonormal columns exactly when $Q^\top Q = I$."),
+        ("T2", "Every matrix has an SVD",
+         r"Every real matrix is $A = U \Sigma V^\top$ with orthonormal $U$, $V$ and singular values $\sigma_i \ge 0$ on the diagonal of $\Sigma$."),
+        ("T3", "κ bounds the growth of errors",
+         r"For an invertible $M$ in $M x = z$, a relative change of $z$ changes $x$ by at most $\kappa(M)$ times that relative amount."),
+        ("T4", "Floats round at 2.2e-16",
+         r"A 64-bit float has the machine epsilon $\varepsilon = 2^{-52} \approx 2.2 \times 10^{-16}$: the gap from 1 to the next float."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("Q", "Gram-Schmidt gives A = QR", ["T1"]),
+        ("N", "Triangular solve R x = Qᵀb", ["Q"]),
+        ("S", "Normal equations square κ", ["T2", "T3"]),
+        ("W", "QR keeps κε, not κ²ε", ["N", "S", "T4"]),
+        ("R", "A large residual brings κ² back", ["W"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Back substitution solves R x = z with R = [[2, 1], [0, 4]] and z = (5, 8). What is x?",
+         "(1.5, 2)", ["(2.5, 2)", "(2, 1.5)"],
+         r"Start at the last row: $x_2 = 8/4 = 2$. Then $x_1 = (5 - 1 \cdot 2)/2 = 1.5$. "
+         r"The answer (2.5, 2) forgets to subtract the known $x_2$ term. "
+         "If this was new, read [Linear systems](../linear_algebra/01_linear_systems.py), section 3."),
+        ("footing", "Gram-Schmidt keeps q1 = (1, 0) and then takes a2 = (3, 4). What is the next unit vector q2?",
+         "(0, 1)", ["(0.6, 0.8)", "(0, 4)"],
+         r"Remove the part of $a_2$ along $q_1$: $(3, 4) - 3\,(1, 0) = (0, 4)$. Then scale to length 1. "
+         "The answer (0.6, 0.8) scales a2 without the removal, so it is not orthogonal to q1. "
+         "If this was new, read [Gram-Schmidt and QR](../linear_algebra/04_gram_schmidt_qr.py), section 1."),
+        ("footing", "A has the singular values 10 and 0.001. What is its condition number κ(A)?",
+         "10,000", ["10", "0.0001"],
+         r"$\kappa = \sigma_{\max}/\sigma_{\min} = 10/0.001 = 10{,}000$. The answer 10 reads off the largest stretch alone. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 3, "
+         "and [Least squares](../foundations/07_least_squares.py), section 3."),
+        (1, "κ(A) = 10⁴. What is the condition number of AᵀA?",
+         "10⁸", ["10⁴", "10²", "2 × 10⁴"],
+         r"$A^\top A = V \Sigma^2 V^\top$ (T2). Every singular value is squared, and so is their ratio. "
+         "Squaring doubles the exponent: 10⁴ becomes 10⁸. The answer 2 × 10⁴ doubles the value instead."),
+        (1, "κ(A) = 10⁶ and the readings fit the model exactly. Which route keeps more correct digits, and by how many?",
+         "QR, by about 6 digits",
+         ["QR, by about 12 digits", "Neither, both keep the same"],
+         r"QR errs at about $\kappa\varepsilon$, the normal equations at about $\kappa^2\varepsilon$. "
+         r"The gap is one factor $\kappa$, so about $\log_{10}\kappa = 6$ digits. "
+         "The answer 12 counts the digits of κ² as the gap."),
+        (2, "κ(A) = 10⁶. Up to which residual tan θ does QR keep its small error?",
+         "Up to about 10⁻⁶", ["Up to about 10⁻¹²", "Up to about 1"],
+         r"The limit $\varepsilon(\kappa + \kappa^2\tan\theta)$ has two terms. They are equal at $\tan\theta = 1/\kappa$. "
+         r"Above that point the $\kappa^2$ term rules. The answer $10^{-12}$ uses $1/\kappa^2$."),
+        (2, "κ(A) = 10⁶ and tan θ = 1. Which change makes the answer most accurate?",
+         "A model that fits the data better",
+         ["Householder QR in place of the normal equations", "Gram-Schmidt QR in place of Householder QR"],
+         r"At $\tan\theta = 1$ the $\kappa^2$ term belongs to the problem itself. "
+         r"QR gains only about a factor 10 there. A smaller residual brings QR back to $\kappa\varepsilon$."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
 
 
 @app.function
@@ -222,11 +346,52 @@ def test_qr_errors_stay_below_the_first_order_bound():
 
 
 @app.function
+def test_a_singular_normal_matrix_gives_an_infinite_error():
+    # kappa = 10^12, m = 2, seed 2: A^T A is singular in float64, so np.linalg.solve raises inside solve_or_inf.
+    A, b, x = ls_problem(1e12, 0.0, 2, seed=2)
+    sol = ls_solutions(A, b)
+    assert np.all(np.isinf(sol["normal equations"]))
+    assert np.linalg.norm(sol["Householder QR"] - x) < 1e-2 * np.linalg.norm(x)
+
+
+@app.function
 def test_back_substitution_matches_a_general_solver():
     rng = np.random.default_rng(6)
     R = np.triu(rng.normal(size=(8, 8))) + 4.0 * np.eye(8)
     z = rng.normal(size=8)
     assert np.allclose(back_substitute(R, z), np.linalg.solve(R, z), atol=1e-13)
+
+
+@app.function
+def test_quiz_answers():
+    # Footing: back substitution, one Gram-Schmidt step, a condition number from singular values.
+    assert np.allclose(back_substitute(np.array([[2.0, 1.0], [0.0, 4.0]]), np.array([5.0, 8.0])), [1.5, 2.0])
+    Q, _ = gram_schmidt_qr(np.array([[1.0, 3.0], [0.0, 4.0]]))
+    assert np.allclose(Q[:, 1], [0.0, 1.0], atol=1e-15)
+    assert abs(np.linalg.cond(np.diag([10.0, 0.001])) - 1e4) < 1e-6
+    # Section 1: kappa(A^T A) = 10^8 for kappa(A) = 10^4; at kappa = 10^6, QR keeps about 6 more digits.
+    A = conditioned_matrix(1e4, 6, seed=0)[0]
+    assert abs(np.linalg.cond(A.T @ A) / 1e8 - 1.0) < 1e-3
+    err = {k: v[0] for k, v in median_errors([6.0], [None]).items()}
+    gain = math.log10(err["normal equations"] / err["Householder QR"])
+    assert 5.0 < gain < 7.0
+    # Section 2 (kappa = 10^6): flat up to tan(theta) = 10^-6, then the kappa^2 term rules.
+    err = median_errors([6.0] * 4, [-14.0, -6.0, -3.0, 0.0])["Householder QR"]
+    assert err[1] < 3.0 * err[0] and err[2] > 30.0 * err[0]
+    assert err[3] > 1e4 * err[1]
+    ne = median_errors([6.0], [0.0])["normal equations"][0]
+    assert 3.0 < ne / err[3] < 30.0
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
 
 
 @app.cell
@@ -275,13 +440,59 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. QR turns the normal equations into a triangular system
 
-    Gram-Schmidt with normalization turns the columns of $A$ into orthonormal vectors, so $A = QR$ with $Q^\top Q = I$ and $R$ upper triangular.
-    Insert this into the normal equations $A^\top A\,\hat x = A^\top b$: $R^\top R\,\hat x = R^\top Q^\top b$, so $R\,\hat x = Q^\top b$.
+    The normal equations $A^\top A\,\hat x = A^\top b$ form the matrix $A^\top A$. Is that harmless?
+    Its singular values are the squares $\sigma_i^2$ (T2), so its condition number is $\kappa(A)^2$.
+    A solve can grow the rounding $\varepsilon$ (T4) by that factor (T3). Can we skip $A^\top A$?
+    Gram-Schmidt with normalization turns the columns of $A$ into orthonormal vectors, so $A = QR$ with $Q^\top Q = I$ (T1) and $R$ upper triangular.
+    Insert this into the normal equations: $R^\top R\,\hat x = R^\top Q^\top b$, so $R\,\hat x = Q^\top b$.
     Back substitution solves this triangular system from the last row up, without an inverse.
-    The point is what the computer never forms: $A^\top A$, whose condition number is $\kappa(A)^2$.
+    The point is what the computer never forms: $A^\top A$.
     The solver works with $R$ instead, and $\kappa(R) = \kappa(A)$.
     Here the readings fit the model exactly, so any error comes from rounding.
     """)
@@ -384,10 +595,24 @@ def _(err1, exact, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_qr = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_qr])
+    return (check_qr,)
+
+
+@app.cell(hide_code=True)
+def _(check_qr, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_qr.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. A large residual brings the square back
 
-    Real readings do not fit the model exactly. Let $\theta$ be the angle between $b$ and the range of $A$, so $\tan\theta = \|b - A x^\star\|/\|A x^\star\|$.
+    Section 1 used readings that fit the model exactly. Real readings do not. Does QR keep its advantage then?
+    Let $\theta$ be the angle between $b$ and the range of $A$, so $\tan\theta = \|b - A x^\star\|/\|A x^\star\|$.
     Perturbation theory says that the problem itself amplifies a relative change $\varepsilon$ of the data by about $\kappa + \kappa^2\tan\theta$.
     A stable solver such as QR reaches this limit, and no solver beats it.
     So QR keeps its advantage only while $\tan\theta$ stays below about $1/\kappa$. Beyond that point, the data limit the answer, not the method.
@@ -494,10 +719,24 @@ def _(err2, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_residual = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_residual])
+    return (check_residual,)
+
+
+@app.cell(hide_code=True)
+def _(check_residual, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_residual.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Proof idea: Gram-Schmidt gives A = QR": mo.md(r"""
-            Induction over the columns. Suppose $q_1, \dots, q_{k-1}$ are orthonormal and span the same space as $A_1, \dots, A_{k-1}$.
+            Why induction over the columns? Gram-Schmidt builds $Q$ one column at a time, so the proof follows the same steps.
+            Suppose $q_1, \dots, q_{k-1}$ are orthonormal and span the same space as $A_1, \dots, A_{k-1}$.
             Subtract from $A_k$ its projection on that space: $v = A_k - \sum_{j<k} \langle A_k, q_j\rangle q_j$.
             By the projection theorem, $v$ is orthogonal to every $q_j$. It is not zero, because $A_k$ is not in the span of the earlier columns.
             So $q_k = v/\|v\|$ extends the orthonormal set, and $A_k = \sum_{j \le k} r_{jk}\,q_j$ with $r_{kk} = \|v\| > 0$.
@@ -506,6 +745,7 @@ def _(mo):
             Source: textbook Theorem 4.2 and its proof (page 70).
             """),
             "Derivation: QR solves over- and underdetermined systems": mo.md(r"""
+            Why insert $A = QR$? The factor $Q^\top Q = I$ (T1) cancels, and only the triangular $R$ remains.
             Overdetermined, independent columns: insert $A = QR$ into $A^\top A\,\hat x = A^\top b$ to get $R^\top Q^\top Q R\,\hat x = R^\top Q^\top b$.
             With $Q^\top Q = I$ and $R^\top$ invertible, this is $R\,\hat x = Q^\top b$.
             Underdetermined, independent rows: the smallest solution is $\hat x = A^\top (A A^\top)^{-1} b$. Factor $A^\top = QR$.
@@ -514,13 +754,16 @@ def _(mo):
             Source: textbook Examples 4.4 and 4.5 (pages 70 and 71).
             """),
             "Derivation: the normal equations square the condition number": mo.md(r"""
-            Write the SVD $A = U \Sigma V^\top$. Then $A^\top A = V \Sigma^2 V^\top$, whose singular values are $\sigma_i^2$.
+            Why look at $A^\top A$? The normal equations solve a system with it, so its condition number decides the rounding (T3).
+            Write the SVD $A = U \Sigma V^\top$ (T2). Then $A^\top A = V \Sigma^2 V^\top$, whose singular values are $\sigma_i^2$.
             So $\kappa(A^\top A) = \sigma_{\max}^2/\sigma_{\min}^2 = \kappa(A)^2$.
             A backward-stable solver for a system with matrix $M$ gives a relative error of about $\kappa(M)\,\varepsilon$.
             With $M = A^\top A$ that is $\kappa(A)^2\varepsilon$. QR works on $R$, and $\kappa(R) = \kappa(A)$.
             Tests: `test_normal_equations_square_the_condition_number` and `test_error_slopes_are_two_for_normal_equations_and_one_for_qr`.
             """),
             "Derivation: where the residual term comes from": mo.md(r"""
+            Why perturb $A$? A backward-stable solver returns the exact answer of a nearby problem.
+            So the error of the answer is the sensitivity of the problem to such a change.
             Change $A$ to $A + \delta A$ with $\|\delta A\| \le \varepsilon\|A\|$, and keep $b$. Differentiate the normal equations $A^\top A\,x = A^\top b$.
             To first order: $A^\top A\,\delta x = \delta A^\top r - A^\top \delta A\,x$, with the residual $r = b - Ax$.
             The second term gives $\delta x \approx -A^{+}\delta A\,x$, of size $\kappa\varepsilon\|x\|$.

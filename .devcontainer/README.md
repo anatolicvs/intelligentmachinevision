@@ -10,13 +10,11 @@ After the setup, you can change a notebook, run its tests and run the lessons th
 Open one here: [new Codespace](https://codespaces.new/anatolicvs/intelligentmachinevision?quickstart=1).
 Your running and stopped Codespaces are on https://github.com/codespaces.
 
-```mermaid
-flowchart LR
-  link["codespaces.new link"] --> image["image: devcontainers/python 3.12"]
-  image --> setup["setup.sh: pixi, then the notebook environment"]
-  setup --> nb["marimo edit NOTEBOOK.py: port 2718"]
-  setup --> lesson["pixi run --frozen TASK: the lesson environment installs on first use"]
-```
+<p align="center">
+  <img src="assets/flow_devc-codespace.png" alt="The codespaces.new link starts the image devcontainers/python 3.12. setup.sh installs pixi, then the notebook environment. Then marimo edit NOTEBOOK.py serves a notebook on port 2718, and pixi run --frozen TASK runs a lesson; the lesson environment installs on first use." width="650">
+</p>
+
+*Read from left to right; after the setup, the Codespace opens a notebook or runs a lesson task.*
 
 ## Core Architecture
 

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1750 958" width="1750" height="958" role="img" aria-labelledby="research-dataflow-title research-dataflow-desc">
+<title id="research-dataflow-title">From the research papers to the robot</title>
+<desc id="research-dataflow-desc">Geometric and equivariant perception: MetricTrail (2611.07555, streaming metric SLAM) feeds Nvblox (2211.00714, GPU TSDF, ESDF and decay). Nvblox and Click3R (2611.12875, one-click stereo correction) feed SpatialClaw (2606.13673, a stateful Python action loop). SpatialClaw and Bispectrum (2605.07270, SO(2) and SO(3) invariants) feed NFE-distilled action chunks of Nemotron-Sigma, GR00T and ACT. These go to RoboDojo and RoboLab (staged score, ISJ, SPARC, perturbations), then to the Seeed reBot-Arm B601-DM, a 6+1 DoF Damiao QDD arm with a model and a safety supervisor.</desc>
+<defs><marker id="research-dataflow-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="21.0" y="22.0" width="548.0" height="924.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="295.0" y="66.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">Geometric, equivariant perception</text>
+<rect x="601.0" y="336.0" width="548.0" height="296.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="875.0" y="380.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">Agentic and VLA control</text>
+<rect x="1181.0" y="336.0" width="548.0" height="296.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="1455.0" y="380.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">Benchmarks and hardware</text>
+<path d="M210.0 146.0 L376.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<path d="M500.0 146.0 L575.0 146.0 Q585.0 146.0 585.0 156.0 L585.0 450.0 Q585.0 460.0 595.0 460.0 L666.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<path d="M500.0 460.0 L666.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<path d="M500.0 774.0 L865.0 774.0 Q875.0 774.0 875.0 764.0 L875.0 470.0 Q875.0 460.0 885.0 460.0 L956.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<path d="M790.0 460.0 L956.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<path d="M1080.0 460.0 L1246.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<path d="M1370.0 460.0 L1536.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<rect x="90.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(109.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 L36 12 L64 22 L92 12 V78 L64 88 L36 78 L8 88 Z M36 12 V78 M64 22 V88"/></g></g>
+<text x="150" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">MetricTrail</text>
+<text x="150" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">streaming metric SLAM</text>
+<text x="150" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">2611.07555</text>
+<rect x="380.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(399.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 50 L50 70 L92 50"/><path d="M8 70 L50 90 L92 70"/><path d="M50 10 L92 30 L50 50 L8 30 Z" fill="#fff"/></g></g>
+<text x="440" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Nvblox</text>
+<text x="440" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">GPU TSDF, ESDF, decay</text>
+<text x="440" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">2211.00714</text>
+<rect x="380.0" y="400.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(399.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="30" width="84" height="40" rx="8"/><circle cx="28" cy="50" r="12" fill="#db6a2a"/><circle cx="28" cy="50" r="4" fill="#fff"/><circle cx="72" cy="50" r="12" fill="#db6a2a"/><circle cx="72" cy="50" r="4" fill="#fff"/><path d="M28 82 H72 M28 77 V87 M72 77 V87" stroke-width="3.5"/></g></g>
+<text x="440" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Click3R</text>
+<text x="440" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">1-click stereo correction</text>
+<text x="440" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">2611.12875</text>
+<rect x="380.0" y="714.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(399.2 733.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 40 C72 18 40 10 22 30 M20 60 C28 82 60 90 78 70"/><path d="M80 18 V40 H58 M20 82 V60 H42"/></g></g>
+<text x="440" y="874.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Bispectrum</text>
+<text x="440" y="900.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">SO(2), SO(3) invariants</text>
+<text x="440" y="924.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">2605.07270</text>
+<rect x="670.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(689.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 30 H92" stroke-width="4"/><path d="M22 46 L36 56 L22 66 M44 68 H66"/></g></g>
+<text x="730" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">SpatialClaw</text>
+<text x="730" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">stateful Python action loop</text>
+<text x="730" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">2606.13673</text>
+<rect x="960.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(979.2 419.2) scale(0.8160)"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><line x1="16" y1="26" x2="50" y2="16"/><line x1="16" y1="26" x2="50" y2="38"/><line x1="16" y1="26" x2="50" y2="62"/><line x1="16" y1="26" x2="50" y2="84"/><line x1="16" y1="50" x2="50" y2="16"/><line x1="16" y1="50" x2="50" y2="38"/><line x1="16" y1="50" x2="50" y2="62"/><line x1="16" y1="50" x2="50" y2="84"/><line x1="16" y1="74" x2="50" y2="16"/><line x1="16" y1="74" x2="50" y2="38"/><line x1="16" y1="74" x2="50" y2="62"/><line x1="16" y1="74" x2="50" y2="84"/><line x1="50" y1="16" x2="84" y2="36"/><line x1="50" y1="16" x2="84" y2="64"/><line x1="50" y1="38" x2="84" y2="36"/><line x1="50" y1="38" x2="84" y2="64"/><line x1="50" y1="62" x2="84" y2="36"/><line x1="50" y1="62" x2="84" y2="64"/><line x1="50" y1="84" x2="84" y2="36"/><line x1="50" y1="84" x2="84" y2="64"/></g><g fill="#fff"><circle cx="16" cy="26" r="8"/><circle cx="16" cy="50" r="8"/><circle cx="16" cy="74" r="8"/><circle cx="50" cy="16" r="8"/><circle cx="50" cy="38" r="8"/><circle cx="50" cy="62" r="8"/><circle cx="50" cy="84" r="8"/><circle cx="84" cy="36" r="8"/><circle cx="84" cy="64" r="8"/></g></g>
+<text x="1020" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">NFE-distilled chunks</text>
+<text x="1020" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Nemotron-Sigma, GR00T, ACT</text>
+<rect x="1250.0" y="400.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(1269.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="1310" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">RoboDojo, RoboLab</text>
+<text x="1310" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">staged score, ISJ, SPARC</text>
+<rect x="1540.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1559.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 90 H62 M24 90 V80 H52 V90"/><path d="M38 80 V66 L26 38 L66 20"/><circle cx="38" cy="66" r="6" fill="#fff"/><circle cx="26" cy="38" r="6" fill="#fff"/><path d="M66 20 L76 16 M84 6 L74 10 L80 26 L90 22"/></g></g>
+<text x="1600" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">reBot-Arm B601-DM</text>
+<text x="1600" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">6+1 DoF Damiao QDD arm</text>
+</svg>

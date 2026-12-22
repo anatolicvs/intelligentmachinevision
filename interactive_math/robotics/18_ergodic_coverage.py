@@ -236,6 +236,140 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Order does not change a mean",
+         "A mean of numbers has the same value in every order of the numbers."),
+        ("T2", "Shapes are orthonormal on the corridor",
+         r"The shapes $F_0 = 1$ and $F_k = \sqrt{2}\cos(k\pi x)$ are orthonormal on $[0, 1]$: "
+         r"$\int_0^1 F_j F_k\,dx$ is 1 for $j = k$ and 0 for $j \neq k$."),
+        ("T3", "Zero sum of squares: each zero",
+         "A square is never negative. So a sum of squares with positive weights is 0 only when every square is 0."),
+        ("T4", "Power integral finite only past 1",
+         r"The integral $\int_1^\infty r^{-p}\,dr$ is finite exactly when $p > 1$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("C", "Coefficients depend on time shares only", ["T1"]),
+        ("P", "Coefficients rebuild the time density", ["C", "T2"]),
+        ("E", "Zero metric: time spent like target", ["P", "T3"]),
+        ("W", "Standing still costs the weight sum", ["E", "T2"]),
+        ("G", "Finite price needs s above d/2", ["W", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A target is the Gaussian N(0.45, 0.1²). Which share of it lies between 0.25 and 0.65?",
+         "About 95 %", ["About 68 %", "About 50 %"],
+         r"The band $0.45 \pm 0.2$ reaches two standard deviations to each side. That band holds about 95 % of a Gaussian. "
+         "The answer 68 % belongs to one standard deviation: the band from 0.35 to 0.55. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1."),
+        ("footing", "The shapes F₁ and F₂ are orthonormal on [0, 1], and f = 2 F₁ − 3 F₂. "
+                    "What is the integral of f · F₂ over [0, 1]?",
+         "It is −3", ["It is 0", "It is −1"],
+         r"Expand: $\int f F_2\,dx = 2\int F_1 F_2\,dx - 3\int F_2^2\,dx = 2 \cdot 0 - 3 \cdot 1 = -3$. "
+         "With orthonormal shapes, each coefficient is one integral. "
+         r"The answer 0 lets orthogonality remove $F_2$ too. The answer $-1$ adds the two coefficients. "
+         "If this was new, read [The projection theorem](../math_for_robotics/01_projection_theorem.py), section 2."),
+        ("footing", "One reading has the variance 1. What is the variance of the mean of 50 independent readings?",
+         "0.02", ["0.14", "1"],
+         r"The variances of the 50 readings add up to 50. The factor $1/50$ scales the variance by $1/50^2$. "
+         r"So the mean has the variance $1/50 = 0.02$. "
+         r"The answer 0.14 is $1/\sqrt{50}$: the standard error, the square root of that variance. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        (1, "Robot B visits the same places as robot A in another order, with the same time at each place. "
+            "How do their coefficients cₖ compare?",
+         "Equal for every k", ["Equal only for k = 0", "Different for every k ≥ 1"],
+         r"Each $c_k$ is a mean of readings at equal time steps. A mean does not depend on the order (T1). "
+         r"Only the time share of each place enters. The answer with $k = 0$ alone sees that $c_0 = 1$ for every path. "
+         r"It misses that the order never counts. The running averages do differ on the way, as at $t = T/2$."),
+        (1, "A robot patrols the whole corridor [0, 1] at constant speed. What is its coefficient c₂?",
+         "0", ["1", "1.41"],
+         r"The shape $F_2 = \sqrt{2}\cos(2\pi x)$ has as much area above 0 as below it on $[0, 1]$. "
+         r"The patrol gives each place the same time, so the readings average out: $c_2 = 0$. "
+         r"The answer 1 is the mean of $F_2^2$ (T2), not of $F_2$. "
+         r"The answer 1.41 is the reading $F_2(0) = \sqrt{2}$ at a turning point."),
+        (2, "The band matches the target on every shape k = 0 to 9 except k = 3, where c₃ − φ₃ = 0.2. "
+            "What is E with Λₖ = 1/(1 + k²)?",
+         "0.004", ["0.02", "0.04"],
+         r"Only one term is not zero: $\Lambda_3\,(c_3 - \phi_3)^2 = \tfrac{1}{10} \cdot 0.2^2 = 0.004$. "
+         r"The answer 0.02 forgets the square. The answer 0.04 forgets the weight $\Lambda_3 = 1/10$."),
+        (2, "The target is a Gaussian bump at 0.45 with the width 0.1. Which robot reaches the smallest E?",
+         "One that slows down where φ is high", ["One that patrols the best band", "One that stands still at the peak"],
+         r"A small $\mathcal{E}$ needs every gap $c_k - \phi_k$ small (T3). "
+         r"The slow robot spends its time like $\phi$, so it reaches $\mathcal{E} = 3.4 \times 10^{-9}$. "
+         r"The best constant-speed band $[0.30, 0.60]$ gets $\mathcal{E} = 0.0029$: a constant speed gives a box, not a bump. "
+         r"The still robot at the peak gets $\mathcal{E} = 0.124$. Its fine shapes never average out."),
+        (3, "With s = 0, the corridor uses K = 16 shapes. What is W, the mean price of standing still?",
+         "15", ["16", "4"],
+         r"With $s = 0$ every weight is 1. Each shape $k \neq 0$ adds the mean of $F_k^2$, which is 1 (T2). "
+         r"So $W = K - 1 = 15$. The answer 16 counts $k = 0$ too, but $c_0 = \phi_0 = 1$ for every path. "
+         r"The answer 4 is $j = \log_2 16$, the number of doublings."),
+        (3, "In the room (d = 2), which exponents s keep W finite as K grows?",
+         "Every s above 1", ["Every s above 0.5", "Only s = 1.5"],
+         r"In the room, the number of index vectors with $\lVert k\rVert \approx r$ grows like $r$. "
+         r"So $W$ grows like $\int r \cdot r^{-2s}\,dr$. That is finite exactly when $2s - 1 > 1$ (T4), so for $s > 1$. "
+         r"The answer 0.5 uses the corridor rule $s > d/2$ with $d = 1$. "
+         r"The usual $s = 1.5$ keeps a margin of 1/2, but it is not the only choice."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_shapes_are_orthonormal():
     # Grid integral: the midpoint rule on 4,000 cells integrates these cosine products exactly.
     x = (np.arange(4000) + 0.5) / 4000
@@ -357,6 +491,63 @@ def test_slow_patrol_reaches_a_tiny_metric():
         assert ergodic_metric(path_coefficients(slow_patrol(mu, sig), 10), phi, lam) < 1e-3 * best["E"]
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: N(0.45, 0.1^2) holds 95 % of its mass in [0.25, 0.65] and 68 % in [0.35, 0.55] (midpoint rule on
+    # 4,000 cells). With orthonormal shapes the integral of (2 F_1 - 3 F_2) F_2 is -3. The mean of 50 independent
+    # readings of variance 1 has the variance 1/50 = 0.02; 1/sqrt(50) = 0.14.
+    x = (np.arange(4000) + 0.5) / 4000
+    p = target_density(x, 0.45, 0.1)
+    assert round(float(np.sum(p[(x > 0.25) & (x < 0.65)])) / 4000, 2) == 0.95
+    assert round(float(np.sum(p[(x > 0.35) & (x < 0.55)])) / 4000, 2) == 0.68
+    f = 2.0 * cosine_shape(1, x) - 3.0 * cosine_shape(2, x)
+    assert abs(float(np.mean(f * cosine_shape(2, x))) + 3.0) < 1e-12
+    assert abs(50 * 1.0 / 50**2 - 0.02) < 1e-15 and f"{1.0 / math.sqrt(50):.2f}" == "0.14"
+    # The same with the helpers: c_1 of 50 uniform samples, 20,000 seeded sets. F_1 of a uniform sample has the
+    # mean 0 and the variance 1, so c_1 has the variance 0.02. The sample variance has a relative standard error
+    # of about sqrt(2 / 20,000) = 1 %; the 6 % tolerance is 6 of those, so a correct claim fails with p < 1e-8.
+    c1 = np.array([path_coefficients(xs, 2)[1] for xs in np.random.default_rng(3).random((20_000, 50))])
+    assert abs(float(np.var(c1)) / 0.02 - 1.0) < 0.06
+    # Section 1: a 6-pass patrol of [0.2, 0.6] and one slow sweep down the same band give the same c_k for k < 10
+    # (midpoint errors below 3e-6). The whole corridor gives c_2 = 0; F_2^2 has the mean 1; F_2(0) = 1.41.
+    sweep = patrol_path(0.2, 0.6, passes=1)[::-1]
+    assert np.max(np.abs(path_coefficients(patrol_path(0.2, 0.6), 10) - path_coefficients(sweep, 10))) < 1e-5
+    assert abs(float(path_coefficients(patrol_path(0.0, 1.0), 3)[2])) < 1e-9
+    assert abs(float(np.mean(cosine_shape(2, x) ** 2)) - 1.0) < 1e-12 and f"{float(cosine_shape(2, 0.0)):.2f}" == "1.41"
+    # Section 2: one gap of 0.2 at k = 3 gives E = 0.2^2 / 10 = 0.004 (0.02 without the square, 0.04 without
+    # the weight). For the bump at 0.45 with the width 0.1: the slow robot 3.4e-9, the best band [0.30, 0.60]
+    # 0.0029, a still robot at the peak 0.124.
+    ks, phi, lam = np.arange(10), target_coefficients(0.45, 0.1, 10), weights(10, 1.0)
+    c = phi.copy()
+    c[3] += 0.2
+    assert abs(lam[3] - 0.1) < 1e-15 and abs(ergodic_metric(c, phi, lam) - 0.004) < 1e-15
+    best = best_patrol(0.45, 0.1)
+    e_slow = ergodic_metric(path_coefficients(slow_patrol(0.45, 0.1), 10), phi, lam)
+    e_peak = ergodic_metric(cosine_shape(ks, 0.45), phi, lam)
+    assert f"{e_slow:.1e}" == "3.4e-09" and f"{best['E']:.4f}" == "0.0029" and f"{e_peak:.3f}" == "0.124"
+    assert f"{best['a']:.2f}" == "0.30" and f"{best['b']:.2f}" == "0.60" and e_slow < best["E"] < e_peak
+    # Section 3: with s = 0 and K = 16, W = 15. In the room the gain of one doubling of K grows for s = 0.75,
+    # stays near (pi/2) ln 2 for s = 1, and shrinks for s = 1.25: W stays finite only for s > 1.
+    assert abs(weight_sum_curve(16, 0.0, 1)[-1] - 15.0) < 1e-12
+    for s, trend in [(0.75, 1.0), (1.25, -1.0)]:
+        w = weight_sum_curve(512, s, 2)
+        assert trend * ((w[511] - w[255]) - (w[255] - w[127])) > 0.0
+    w = weight_sum_curve(512, 1.0, 2)
+    assert abs((w[511] - w[255]) - 0.5 * math.pi * math.log(2.0)) < 5e-3
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -399,12 +590,59 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. A coefficient is a time average
 
+    A path lives in time, and the target map lives in space. How can one number compare them?
+    First describe both with the same list of numbers.
     Lay cosine shapes over the corridor: $F_0(x) = 1$ and $F_k(x) = \sqrt{2}\cos(k\pi x)$ for $k \geq 1$.
+    The shapes are orthonormal (T2), so each number is one overlap, like a coordinate along a unit vector.
     Shape $k$ has $k$ half-waves. While the robot drives, it reads the value of each shape at its position.
     The coefficient $c_k$ is the time average of these readings (Sun et al., equation (4.6); Miller et al., 2016).
+    A mean does not depend on the order of its terms (T1). So only the time at each place counts.
     Here the robot patrols between $a$ and $b$ at constant speed. It makes six passes in $T = 60$ s.
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -560,12 +798,27 @@ def _(band_hi, band_lo, c_now, c_still, c_sweep, half_patrol, half_sweep, k_now,
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_average = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_average])
+    return (check_average,)
+
+
+@app.cell(hide_code=True)
+def _(check_average, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_average.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The metric compares two lists
 
-    The target has its own coefficients $\phi_k = \int_0^1 F_k(x)\,\phi(x)\,dx$ (Sun et al., equation (4.3)).
-    Compare the two lists shape by shape. The metric adds the squared gaps, each with a weight $\Lambda_k$ (Sun et al., equation (4.7)).
-    With all shapes, $\mathcal{E} = 0$ means that the path spends its time like the target.
+    Section 1 turns a path into a list $c_k$. Does the path spend its time like the target?
+    The target gets a list too: its own coefficients $\phi_k = \int_0^1 F_k(x)\,\phi(x)\,dx$ (Sun et al., equation (4.3)).
+    Compare the two lists shape by shape. Why square the gaps? A square is never negative (T3), so gaps cannot cancel.
+    The metric adds the squared gaps, each with a weight $\Lambda_k$ (Sun et al., equation (4.7)).
+    With all shapes, $\mathcal{E} = 0$ means that the path spends its time like the target (T2, T3).
     Here the metric uses the shapes $k = 0$ to $9$ and the weights $\Lambda_k = 1/(1 + k^2)$.
     These shapes cannot see detail finer than about a tenth of the corridor. The target is a Gaussian bump.
     """)
@@ -735,15 +988,30 @@ def _(best, e_before, e_now, e_peak, e_slow, mo, patrol_state, top_gaps, top_ter
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_metric = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_metric])
+    return (check_metric,)
+
+
+@app.cell(hide_code=True)
+def _(check_metric, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_metric.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. The weights: coarse shapes count more
 
+    Section 2 gave the fine shapes small weights. Why not weigh every shape the same?
     The weight $\Lambda_k = (1 + \lVert k\rVert^2)^{-s}$ falls with the index, so coarse shapes count more than fine detail.
     In $d$ dimensions $k$ is a vector of $d$ indices. The usual exponent is $s = (d+1)/2$ (Mathew and Mezić, 2011).
     Why not $s = 0$? A robot that stands still puts all its time into one point. Its fine shapes never average out.
     $W$ is the metric of such a robot, as a mean over all spots, for the flat target $\phi = 1$.
-    With $s = 0$ each shape adds 1 to $W$, so $W = K - 1$ in the corridor grows without limit.
+    With $s = 0$ each shape adds the mean of $F_k^2$, which is 1 (T2). So $W = K - 1$ in the corridor grows without limit.
     A real path is a list of sampled points. Its metric would then grow with $K$, whatever the coverage.
+    How fast must the weights fall? The integral test (T4) answers it in the last derivation.
     """)
     return
 
@@ -905,20 +1173,34 @@ def _(big_k, e_robot, mo, robot_x0, s_now, w_sums):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_weights = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_weights])
+    return (check_weights,)
+
+
+@app.cell(hide_code=True)
+def _(check_weights, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_weights.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: a coefficient is a time average": mo.md(r"""
+            Why a time density? It records how long the robot stays at each place, and nothing about the order.
             The time density of a path gives each place its share of the time:
 
             $$p_T(x) = \frac{1}{T}\int_0^T \delta\big(x - x(t)\big)\,dt.$$
 
-            Its coefficient on shape $k$ is the overlap $\int_0^1 F_k(x)\,p_T(x)\,dx$. Swap the two integrals.
-            The delta picks the value at the robot:
+            Its coefficient on shape $k$ is the overlap $\int_0^1 F_k(x)\,p_T(x)\,dx$.
+            Why swap the two integrals? Then the inner integral runs over $x$, and the delta picks the value at the robot:
 
             $$c_k = \frac{1}{T}\int_0^T\!\!\int_0^1 F_k(x)\,\delta\big(x - x(t)\big)\,dx\,dt = \frac{1}{T}\int_0^T F_k\big(x(t)\big)\,dt.$$
 
             Only $p_T$ enters, so the order of the visits does not matter (Sun et al., page 32).
-            A patrol at constant speed with a whole number of passes has $p_T = 1/(b-a)$ on $[a, b]$, for $a < b$.
+            Why does a patrol give a closed form? A patrol at constant speed with a whole number of passes has $p_T = 1/(b-a)$ on $[a, b]$, for $a < b$.
             So $c_k$ is the band mean:
 
             $$c_k = \frac{1}{b-a}\int_a^b \sqrt{2}\cos(k\pi x)\,dx = \frac{\sqrt{2}\,\big(\sin k\pi b - \sin k\pi a\big)}{k\pi\,(b-a)}, \qquad k \geq 1.$$
@@ -927,6 +1209,7 @@ def _(mo):
             `test_time_order_does_not_matter` checks four paths with the same time shares in other orders.
             """),
             "Derivation: the shapes are orthonormal": mo.md(r"""
+            Why check this (T2)? Orthonormal shapes make each coefficient one overlap integral.
             For $j \neq k$ the integral $\int_0^1 \cos(j\pi x)\cos(k\pi x)\,dx$ is zero. For $j = k \geq 1$ it is $1/2$.
             The factor $\sqrt{2}$ is the $1/h_k$ of Sun et al. (4.2). It gives each shape $\int_0^1 F_k^2\,dx = 1$.
             The shapes are also complete in $L^2[0, 1]$: only the zero function is orthogonal to all of them.
@@ -934,8 +1217,9 @@ def _(mo):
             `test_shapes_are_orthonormal` checks the integrals for $j, k < 12$ on a grid.
             """),
             "Derivation: the coefficients of a Gaussian target": mo.md(r"""
+            Why a closed form? It shows how fast $\phi_k$ falls with $k$, and it checks the grid integral.
             Far from the walls, the integral over $[0, 1]$ equals the integral over the whole line.
-            Write $x = \mu + y$. The sine part of $\cos(\omega\mu + \omega y)$ cancels, because $\mathcal{N}(y; 0, \sigma^2)$ is even.
+            Why shift by $\mu$? Then the bump sits at 0. Write $x = \mu + y$. The sine part of $\cos(\omega\mu + \omega y)$ cancels, because $\mathcal{N}(y; 0, \sigma^2)$ is even.
             For the cosine part use the real part of DLMF 7.7.3: $\int_0^\infty e^{-at^2}\cos(2zt)\,dt = \tfrac12\sqrt{\pi/a}\,e^{-z^2/a}$.
             Set $a = 1/(2\sigma^2)$ and $z = \omega/2$:
 
@@ -950,8 +1234,9 @@ def _(mo):
             `test_gaussian_target_matches_its_fourier_transform` checks this formula.
             """),
             "Derivation: the metric compares two blurred densities": mo.md(r"""
+            Why blur? The blurred densities turn $\mathcal{E}$ into a plain squared distance.
             Blur a density with the weights: $(Bp)(x) = \sum_k \sqrt{\Lambda_k}\,c_k\,F_k(x)$.
-            The shapes are orthonormal. So the squared distance of two blurred densities is a sum of squares:
+            The shapes are orthonormal (T2). So the squared distance of two blurred densities is a sum of squares:
 
             $$\int_0^1 \big((Bp)(x) - (B\phi)(x)\big)^2\,dx = \sum_k \Lambda_k\,(c_k - \phi_k)^2 = \mathcal{E}.$$
 
@@ -959,18 +1244,20 @@ def _(mo):
             `test_metric_is_the_distance_of_two_blurred_densities` checks this with a grid integral.
             """),
             "Derivation: the price of standing still, and the rule s > d/2": mo.md(r"""
+            Why a robot that stands still? Its time sits in one point, so its fine shapes never average out.
             A robot that stands at $x_0$ has $c_k = F_k(x_0)$. The flat target has $\phi_0 = 1$ and $\phi_k = 0$ otherwise:
 
             $$\mathcal{E}(x_0) = \sum_{k \neq 0} \Lambda_k\,F_k(x_0)^2.$$
 
-            Each $F_k^2$ has the mean 1 over the corridor or the room. So the mean over all spots is $W = \sum_{k \neq 0}\Lambda_k$.
+            Each $F_k^2$ has the mean 1 over the corridor or the room (T2). So the mean over all spots is $W = \sum_{k \neq 0}\Lambda_k$.
             $N$ independent samples of the flat target average $N$ such robots. Their metric has the mean $W/N$.
 
+            Why count index vectors? $W$ sums over them, so their number sets how fast $W$ grows.
             The number of index vectors with $\lVert k\rVert \approx r$ grows like $r^{d-1}$. So $W$ grows like
 
             $$\int^{\infty} r^{d-1}\, r^{-2s}\,dr,$$
 
-            and this integral is finite only for $s > d/2$.
+            and this integral is finite only for $s > d/2$ (T4 with $p = 2s - d + 1$).
             With these weights, $\mathcal{E}$ is a squared distance in $H^{-s}$, a Sobolev space of negative index.
             Mathew and Mezić (2011) define it in their equation (12). Sun et al. (pages 42 to 43) state that a point has a finite norm there.
             The condition $s > d/2$ for that is our derivation: the integral test above.
@@ -983,6 +1270,7 @@ def _(mo):
             and `test_still_robot_at_the_wall_matches_the_coth_series`.
             """),
             "Derivation: a robot that slows down where the target is high": mo.md(r"""
+            Why slow down? A slow robot spends more time at a place, so its speed can shape its time density.
             Let $\Phi$ be the cumulative target. At the time $t_j = (j + \tfrac12)\,T/N$ the robot stands at $x_j = \Phi^{-1}\big((j + \tfrac12)/N\big)$.
             Between $x$ and $x + dx$ it then spends the time share $\phi(x)\,dx$. So its time density is $\phi$.
             Its speed $1/\big(T\,\phi(x)\big)$ is low where $\phi$ is high.

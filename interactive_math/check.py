@@ -13,6 +13,10 @@ Checks for each notebook:
   structure  recall_cards() gives at least 3 (question, answer) pairs; TangleLatex and the Feynman labels are there
   labels     no meta label such as "Plain words" (AUTHORING.md, section Writing)
   prose      the text of all mo.md(...) cells passes the STE linter: no sentence over 20 words
+  learning   given_truths(), idea_map() and quiz_cards() follow AUTHORING.md, section "Learning design":
+             caveat-free truths, a small dependency map with one goal, a footing quiz and a quiz for each idea,
+             options as bare claims of even length
+  signs      the scanner of the ai-writing-signs skill finds no high and no medium sign in the notebook text
   drag       (--drag) in headless Chrome, open shadow roots included: no formula has a horizontal scrollbar,
              each draggable number and note lies inside its formula box, stage and widget (not clipped),
              each draggable number changes a Python output (text, plot, image) outside its widget,
@@ -20,6 +24,16 @@ Checks for each notebook:
              The screenshot ($IM/screens) shows the whole notebook, also below 4200 px.
   wasm       (--wasm) the single-file WASM export loads in headless Chrome and a drag changes an output;
              the page runs a copy of the notebook with the links of a page (site_links.py)
+Checks of the teaching methods, only with --methods (design after the LearnHarness method; not in the default run):
+  predict    each idea section N has a prediction card (where "predict N"), shown before the check of N;
+             a cell shows the footing quiz and the check of each section
+  notes      misconception_cards() gives one note for each wrong option, and quiz_feedback() shows it
+  sure       confidence_levels() beside each check; a cell calls answer_summary() and summary_markdown()
+  practice   practice_cards(): 2 to 4 problems for a later day, 2 modes or more, targets on the map,
+             no target named in the statement, 3 hints, a solution, and test_practice_answers()
+  cues       cue_cards() gives recall_cards() and the map id of each card; every map node has a cue;
+             no yes/no question, no answer in its question, answers of 45 words or fewer
+  cardprose  the card text of these functions passes the STE linter (no sentence over 20 words)
 Exit status 1 if one check fails.
 """
 
@@ -53,6 +67,12 @@ PY = str(VENV_BIN / "python") if (VENV_BIN / "python").exists() else sys.executa
 MARIMO = str(VENV_BIN / "marimo")
 CHROME = pathlib.Path.home() / ".local/share/iris/chrome"
 LINT = pathlib.Path.home() / ".agents/skills/writing-ste100/scripts/ste_lint.py"
+SIGNS = pathlib.Path.home() / ".agents/skills/ai-writing-signs/scripts/ai_signs.py"
+# Words that make a truth conditional: a given truth holds as it stands (AUTHORING.md, Learning design).
+HEDGE = re.compile(r"(?i)\b(usually|often|mostly|typically|in most cases|generally|may|might|can be|sometimes|roughly)\b")
+# Words that put a reason into a quiz option. The reason belongs in the explanation, else it marks the right answer.
+REASON = re.compile(r"(?i)\b(because|since|so that|which means|due to)\b")
+MAX_MAP_NODES = 10
 SCREENS = IM / "screens"
 SITE = HERE / "pages"                      # check.py --wasm writes here; not in git
 MIN_TESTS = 3
@@ -136,6 +156,87 @@ def check_structure(nb: pathlib.Path) -> dict:
 def check_labels(nb: pathlib.Path) -> dict:
     hits = sorted({m.group(0) for m in FORBIDDEN.finditer(nb.read_text(encoding="utf-8"))})
     return ok(not hits, ", ".join(hits) or "none")
+
+
+def check_learning(nb: pathlib.Path) -> dict:
+    """The learning design of AUTHORING.md: truths, dependency map and quizzes (data of the notebook)."""
+    try:
+        m = load_module(nb)
+        truths, nodes, cards = m.given_truths(), m.idea_map(), m.quiz_cards()
+        m.quiz_options(cards[0]), m.quiz_feedback(cards[0][0], [None]), m.map_mermaid()
+    except Exception as error:  # noqa: BLE001
+        return ok(False, f"learning functions: {error!r}"[:300])
+    problems = []
+    tids = [t[0] for t in truths]
+    if not 2 <= len(truths) <= 5:
+        problems.append(f"{len(truths)} given truths, need 2 to 5")
+    for tid, label, statement in truths:
+        if HEDGE.search(statement):
+            problems.append(f"{tid} is conditional: '{HEDGE.search(statement).group(0)}'")
+        if "|" in statement:  # the truths show as a Markdown table: a bare | splits the row
+            problems.append(f"{tid}: '|' breaks the truth table; write \\lvert ... \\rvert or \\lVert ... \\rVert")
+    seen, used = set(tids), set()
+    for nid, label, parents in nodes:
+        missing = [p for p in parents if p not in seen]
+        if missing or not parents:
+            problems.append(f"map node {nid}: parents {missing or 'none'} not defined before it")
+        if len(label.split()) > 6 or re.search(r"[\"\[\]{}$\\]", label):
+            problems.append(f"map node {nid}: label must be plain text of at most 6 words")
+        used |= set(parents)
+        seen.add(nid)
+    for tid, label, _ in truths:
+        if len(label.split()) > 6 or re.search(r"[\"\[\]{}$\\]", label):
+            problems.append(f"map root {tid}: label must be plain text of at most 6 words")
+    sinks = [n[0] for n in nodes if n[0] not in used]
+    if len(sinks) != 1:
+        problems.append(f"map has {len(sinks)} goals, need exactly 1")
+    if set(tids) - used:
+        problems.append(f"truths not used in the map: {sorted(set(tids) - used)}")
+    if len(truths) + len(nodes) > MAX_MAP_NODES:
+        problems.append(f"map has {len(truths) + len(nodes)} boxes, keep it at {MAX_MAP_NODES} or fewer")
+    groups = {}
+    for card in cards:
+        where, question, right, wrongs, why = card
+        groups[where] = groups.get(where, 0) + 1
+        options = [right, *wrongs]
+        tag = f"quiz '{question[:40]}'"
+        if not 2 <= len(wrongs) <= 3 or len(set(options)) != len(options):
+            problems.append(f"{tag}: needs 3 or 4 distinct options")
+        if any(REASON.search(o) for o in options):
+            problems.append(f"{tag}: an option gives a reason; move it to the explanation")
+        if any(("**" in o or "__" in o) for o in options):
+            problems.append(f"{tag}: bold in an option")
+        if len(right) > 1.3 * max(len(w) for w in wrongs):
+            problems.append(f"{tag}: the right option is much longer than the others")
+        if not why.strip():
+            problems.append(f"{tag}: no explanation")
+    if groups.get("footing", 0) < 2:
+        problems.append("need at least 2 footing questions")
+    if sum(1 for k in groups if k != "footing") < 2:
+        problems.append("need quiz questions for at least 2 idea sections")
+    return ok(not problems, "; ".join(problems[:6]) or
+              f"{len(truths)} truths, {len(nodes)} map nodes, {len(cards)} quiz questions")
+
+
+def card_text(nb: pathlib.Path) -> str:
+    """The strings of the *_cards(), given_truths() and idea_map() functions: prose the reader sees."""
+    parts = []
+    for node in ast.walk(ast.parse(nb.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.FunctionDef) and (node.name.endswith("_cards") or node.name == "given_truths"):
+            parts += [n.value for n in ast.walk(node) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+                      and len(n.value.split()) >= 3]
+    return "\n\n".join(parts)
+
+
+def check_signs(nb: pathlib.Path) -> dict:
+    if not SIGNS.exists():
+        return ok(True, f"skipped: {SIGNS} not installed")
+    with tempfile.TemporaryDirectory() as tmp:
+        md = pathlib.Path(tmp) / f"{nb.stem}.md"
+        md.write_text(markdown_of(nb) + "\n\n" + card_text(nb), encoding="utf-8")
+        p = run([sys.executable, str(SIGNS), "--strict", str(md)])
+    found = [l.split(": ", 1)[-1][:100] for l in p.stdout.splitlines()]
+    return ok(p.returncode == 0, (p.stderr.strip().splitlines() or [""])[-1] + ("; " + " | ".join(found[:3]) if found else ""))
 
 
 def markdown_of(nb: pathlib.Path) -> str:
@@ -449,19 +550,269 @@ def check_wasm(nb: pathlib.Path) -> dict:
               + (f"; error: {errors[0]}" if errors else ""))
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Teaching methods (check.py --methods). Ideas from the LearnHarness teaching method; our own code.
+# The default run does not call these checks. The notebook functions they read are described in the design of
+# the methods: prediction cards, a note for each wrong option, confidence with a live summary, practice problems
+# for a later day, and recall cues tied to the map.
+# ---------------------------------------------------------------------------------------------------------------
+
+PRACTICE_MODES = ("recall", "discrimination", "composition")
+MAX_CUE_ANSWER_WORDS = 45
+# A question that a bare yes or no answers asks for recognition, not for production of the fact.
+YES_NO = re.compile(r"(?i)^(is|are|was|were|does|do|did|can|could|will|would|should|has|have|must)\b")
+
+
+def _cell_calls(nb: pathlib.Path, name: str) -> list[tuple[int, list]]:
+    """(line, positional arguments) of each call of `name` inside an @app.cell function of the notebook."""
+    found = []
+    for node in ast.parse(nb.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.FunctionDef) and any(
+                getattr(getattr(d, "func", d), "attr", "") == "cell" for d in node.decorator_list):
+            for call in ast.walk(node):
+                if isinstance(call, ast.Call) and getattr(call.func, "id", "") == name:
+                    found.append((call.lineno, call.args))
+    return found
+
+
+def _constant(node):
+    return node.value if isinstance(node, ast.Constant) else None
+
+
+def _sections(cards) -> list[int]:
+    return sorted({c[0] for c in cards if isinstance(c[0], int)})
+
+
+def check_predict(nb: pathlib.Path) -> dict:
+    """Each idea section opens with a graded prediction: cards with where = "predict N", shown before the check of N.
+
+    The footing quiz and the check of each section must be shown by a cell, too.
+    """
+    try:
+        cards = load_module(nb).quiz_cards()
+    except Exception as error:  # noqa: BLE001
+        return ok(False, f"quiz_cards(): {error!r}"[:300])
+    shown = {}
+    for line, args in _cell_calls(nb, "quiz_group"):
+        if args:
+            shown.setdefault(_constant(args[0]), line)
+    problems, sections = [], _sections(cards)
+    for n in ["footing", *sections]:
+        if n not in shown:
+            problems.append(f"no cell shows quiz_group({n!r})")
+    for n in sections:
+        where = f"predict {n}"
+        if not any(c[0] == where for c in cards):
+            problems.append(f"section {n}: no prediction card (where = '{where}')")
+        elif where not in shown:
+            problems.append(f"section {n}: no cell shows quiz_group('{where}')")
+        elif n in shown and shown[where] > shown[n]:
+            problems.append(f"section {n}: the prediction comes after the check")
+    for where in {c[0] for c in cards if isinstance(c[0], str) and c[0].startswith("predict ")}:
+        if not where[8:].isdigit() or int(where[8:]) not in sections:
+            problems.append(f"'{where}': no idea section with this number")
+    if not sections:
+        problems.append("no idea section with a quiz")
+    return ok(not problems, "; ".join(problems[:6]) or f"{len(sections)} sections, each with a prediction before its check")
+
+
+def check_notes(nb: pathlib.Path) -> dict:
+    """Each wrong option has one note: the wrong model behind it. A wrong pick shows its note in the feedback."""
+    try:
+        m = load_module(nb)
+        cards, notes = m.quiz_cards(), m.misconception_cards()
+    except Exception as error:  # noqa: BLE001
+        return ok(False, f"misconception_cards(): {error!r}"[:300])
+    wrong = {(c[1], w): c for c in cards for w in c[3]}
+    problems, seen = [], set()
+    for item in notes:
+        if not (isinstance(item, tuple) and len(item) == 3 and all(isinstance(s, str) for s in item)):
+            problems.append(f"not a (question, wrong option, note) tuple: {str(item)[:60]}")
+            continue
+        question, option, note = item
+        if (question, option) not in wrong:
+            problems.append(f"note for an unknown wrong option '{option[:30]}' of '{question[:30]}'")
+        elif (question, option) in seen:
+            problems.append(f"two notes for '{option[:30]}'")
+        if not note.strip():
+            problems.append(f"empty note for '{option[:30]}'")
+        seen.add((question, option))
+    missing = [k for k in wrong if k not in seen]
+    problems += [f"no note for '{o[:30]}' of '{q[:30]}'" for q, o in missing[:3]]
+    for (question, option), card in list(wrong.items())[:50]:
+        if (question, option) not in seen:
+            continue
+        group = [c for c in cards if c[0] == card[0]]
+        values = [option if c is card else None for c in group]
+        note = next(n for q, o, n in notes if (q, o) == (question, option))
+        if not any(note.strip() in text for _, text in m.quiz_feedback(card[0], values)):
+            problems.append(f"quiz_feedback() does not show the note of '{option[:30]}'")
+            break
+    return ok(not problems, "; ".join(problems[:6]) or f"{len(seen)} notes for {len(wrong)} wrong options")
+
+
+def check_sure(nb: pathlib.Path) -> dict:
+    """A confidence choice beside each check, and a live summary of the visit (answer_summary in a cell)."""
+    try:
+        m = load_module(nb)
+        cards, levels = m.quiz_cards(), list(m.confidence_levels())
+    except Exception as error:  # noqa: BLE001
+        return ok(False, f"confidence_levels(): {error!r}"[:300])
+    problems = []
+    if not 3 <= len(levels) <= 5 or len(set(levels)) != len(levels):
+        problems.append(f"{len(levels)} confidence levels, need 3 to 5 distinct ones")
+    groups = ["footing", *_sections(cards)]
+    calls = _cell_calls(nb, "answer_summary")
+    if not calls:
+        problems.append("no cell calls answer_summary()")
+    else:
+        listed = [_constant(t.elts[0]) for arg in calls[0][1][:1] if isinstance(arg, ast.List)
+                  for t in arg.elts if isinstance(t, ast.Tuple) and t.elts]
+        if sorted(map(str, listed)) != sorted(map(str, groups)):
+            problems.append(f"answer_summary() reads {listed}, need {groups}")
+    if not _cell_calls(nb, "summary_markdown"):
+        problems.append("no cell calls summary_markdown()")
+    try:
+        first = next(c for c in cards if c[0] == "footing")
+        n = _sections(cards)[0]
+        group = [c for c in cards if c[0] == n]
+        wrong = [next(iter(c[3])) for c in group]       # the first wrong option; wrongs are a list or a dict
+        visit = [("footing", [first[2]] + [None] * (sum(c[0] == "footing" for c in cards) - 1),
+                  [levels[-1]] + [None] * (sum(c[0] == "footing" for c in cards) - 1)),
+                 (n, wrong, [levels[-1]] * len(group))]
+        s = m.answer_summary(visit)
+        if (s["right"], s["wrong"]) != (1, len(group)) or len(s["confident_errors"]) != len(group) or n not in s["reread"]:
+            problems.append(f"answer_summary() sorts a test visit wrongly: {str(s)[:120]}")
+        if not isinstance(m.summary_markdown(s), str) or not isinstance(m.summary_markdown(m.answer_summary([])), str):
+            problems.append("summary_markdown() gives no text")
+    except Exception as error:  # noqa: BLE001
+        problems.append(f"answer_summary(): {error!r}"[:200])
+    return ok(not problems, "; ".join(problems[:6]) or f"{len(levels)} levels; the summary reads {len(groups)} quiz groups")
+
+
+def check_practice(nb: pathlib.Path) -> dict:
+    """2 to 4 problems for a later day: a mode, targets on the map, a statement that names no target, 3 hints, a solution."""
+    try:
+        m = load_module(nb)
+        problems_ = m.practice_cards()
+        labels = {t[0]: t[1] for t in m.given_truths()} | {n[0]: n[1] for n in m.idea_map()}
+    except Exception as error:  # noqa: BLE001
+        return ok(False, f"practice_cards(): {error!r}"[:300])
+    problems = []
+    if not 2 <= len(problems_) <= 4:
+        problems.append(f"{len(problems_)} practice problems, need 2 to 4")
+    modes = set()
+    for k, item in enumerate(problems_, start=1):
+        if not (isinstance(item, tuple) and len(item) == 5):
+            problems.append(f"problem {k}: not (mode, targets, statement, hints, solution)")
+            continue
+        mode, targets, statement, hints, solution = item
+        modes.add(mode)
+        if mode not in PRACTICE_MODES:
+            problems.append(f"problem {k}: mode '{mode}' not in {PRACTICE_MODES}")
+        if not targets or any(t not in labels for t in targets):
+            problems.append(f"problem {k}: targets {targets} must be ids of given_truths() or idea_map()")
+        for t in targets:
+            # A label in the text, or an id such as (T2) or (B), or a bare id with a digit such as T2, names the target.
+            named = re.search(rf"\({re.escape(t)}\)", statement) or (any(ch.isdigit() for ch in t) and
+                                                                     re.search(rf"\b{re.escape(t)}\b", statement))
+            if t in labels and (labels[t].lower() in statement.lower() or named):
+                problems.append(f"problem {k}: the statement names its target {t}")
+        if not (isinstance(hints, tuple) and len(hints) == 3 and all(isinstance(h, str) and h.strip() for h in hints)):
+            problems.append(f"problem {k}: needs a tuple of 3 hints, from the least to the most revealing")
+        if not (isinstance(solution, str) and solution.strip()):
+            problems.append(f"problem {k}: no solution")
+    if len(modes) < 2:
+        problems.append("use at least 2 modes")
+    if not hasattr(m, "test_practice_answers"):
+        problems.append("no test_practice_answers()")
+    if not any(True for _ in _cell_calls(nb, "practice_cards")):
+        problems.append("no cell shows practice_cards()")
+    return ok(not problems, "; ".join(problems[:6]) or f"{len(problems_)} problems, modes {sorted(modes)}")
+
+
+def check_cues(nb: pathlib.Path) -> dict:
+    """Recall cues tied to the map: cue_cards() gives recall_cards() and names the truth or map node of each card."""
+    try:
+        m = load_module(nb)
+        cues, cards = m.cue_cards(), m.recall_cards()
+        ids = {t[0] for t in m.given_truths()} | {n[0] for n in m.idea_map()}
+        nodes = [n[0] for n in m.idea_map()]
+    except Exception as error:  # noqa: BLE001
+        return ok(False, f"cue_cards(): {error!r}"[:300])
+    problems = []
+    if [(q, a) for _, q, a in cues] != list(cards):
+        problems.append("recall_cards() must be [(question, answer) for _, question, answer in cue_cards()]")
+    covered = set()
+    for target, question, answer in cues:
+        tag = f"cue '{question[:40]}'"
+        if target not in ids:
+            problems.append(f"{tag}: target {target} is no id of the map")
+        covered.add(target)
+        if YES_NO.match(question.strip()):
+            problems.append(f"{tag}: a yes/no question; ask for the fact itself")
+        if len(answer.split()) > MAX_CUE_ANSWER_WORDS:
+            problems.append(f"{tag}: answer of {len(answer.split())} words, keep it at {MAX_CUE_ANSWER_WORDS} or fewer")
+        head = re.split(r"(?<=[.!?])\s", answer.strip(), maxsplit=1)[0].rstrip(".").lower()
+        if len(head.split()) >= 3 and head in question.lower():
+            problems.append(f"{tag}: the question contains its answer")
+    if len({q for _, q, _ in cues}) != len(cues):
+        problems.append("two cues with the same question")
+    missing = [n for n in nodes if n not in covered]
+    if missing:
+        problems.append(f"map nodes without a cue: {missing}")
+    return ok(not problems, "; ".join(problems[:6]) or f"{len(cues)} cues for {len(covered)} of {len(ids)} map ids")
+
+
+def method_text(nb: pathlib.Path) -> str:
+    """The card text of the methods: quiz questions and explanations, notes, practice problems, cue answers."""
+    m = load_module(nb)
+    parts = [t for c in m.quiz_cards() for t in (c[1], c[4])]
+    parts += [note for _, _, note in getattr(m, "misconception_cards", list)()]
+    for _, _, statement, hints, solution in getattr(m, "practice_cards", list)():
+        parts += [statement, *hints, solution]
+    parts += [a for _, _, a in getattr(m, "cue_cards", list)()]
+    return "\n\n".join(" ".join(p.split()) for p in parts)
+
+
+def check_cardprose(nb: pathlib.Path) -> dict:
+    """The card text of the methods passes the STE linter: no sentence over 20 words."""
+    with tempfile.TemporaryDirectory() as tmp:
+        md = pathlib.Path(tmp) / f"{nb.stem}_cards.md"
+        md.write_text(method_text(nb), encoding="utf-8")
+        p = run([sys.executable, str(LINT), str(md)])
+    summary = (p.stderr.strip().splitlines() or [""])[-1]
+    long = [l.split(": ", 1)[-1][:120] for l in p.stdout.splitlines() if "[long]" in l]
+    return ok(p.returncode == 0, summary + ("; " + " | ".join(long[:3]) if long else ""))
+
+
+METHOD_CHECKS = [("predict", check_predict), ("notes", check_notes), ("sure", check_sure),
+                 ("practice", check_practice), ("cues", check_cues), ("cardprose", check_cardprose)]
+
+
+def selected_checks(drag: bool = False, wasm: bool = False, methods: bool = False) -> list:
+    """The checks of one run, in order. Without flags: the 8 default checks."""
+    checks = [("script", check_script), ("lint", check_lint), ("tests", check_tests), ("structure", check_structure),
+              ("labels", check_labels), ("prose", check_prose), ("learning", check_learning), ("signs", check_signs)]
+    if drag:
+        checks.append(("drag", check_drag))
+    if wasm:
+        checks.append(("wasm", check_wasm))
+    if methods:
+        checks += METHOD_CHECKS
+    return checks
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("paths", nargs="+", help="notebooks or folders")
     parser.add_argument("--drag", action="store_true", help="drag each number in headless Chrome")
     parser.add_argument("--wasm", action="store_true", help="export single-file WASM HTML into interactive_math/_site/ and test it")
+    parser.add_argument("--methods", action="store_true",
+                        help="also check the teaching methods: predictions, option notes, confidence, practice, cues")
     parser.add_argument("--json", type=pathlib.Path, help="write the results as JSON")
     args = parser.parse_args()
-    checks = [("script", check_script), ("lint", check_lint), ("tests", check_tests), ("structure", check_structure),
-              ("labels", check_labels), ("prose", check_prose)]
-    if args.drag:
-        checks.append(("drag", check_drag))
-    if args.wasm:
-        checks.append(("wasm", check_wasm))
+    checks = selected_checks(drag=args.drag, wasm=args.wasm, methods=args.methods)
     results, failed = {}, False
     for nb in notebooks(args.paths):
         rel = str(nb.relative_to(REPO))

@@ -241,6 +241,129 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Value: expected discounted future reward",
+         r"The value $V(s)$ of a policy is the expected discounted sum of rewards from state $s$ on."),
+        ("T2", "Advantage: Q minus V",
+         r"The advantage of action $a$ in state $s$ is $A(s, a) = Q(s, a) - V(s)$: action value minus state value."),
+        ("T3", "Geometric series has a finite sum",
+         r"For $0 \le x < 1$, the sum $1 + x + x^2 + \dots$ equals $1/(1-x)$."),
+        ("T4", "Independent variances add, weights squared",
+         "The variance of a weighted sum of independent random variables is the sum of their variances times the squared weights."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("D", "TD error estimates the advantage", ["T1", "T2"]),
+        ("G", "GAE: fading sum of TD errors", ["D", "T3"]),
+        ("E", "Sum telescopes at lambda one", ["G"]),
+        ("M", "Noise part against critic part", ["G", "T3", "T4"]),
+        ("L", "Best lambda balances both errors", ["E", "M"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "The rewards 1, 0 and 2 follow, then the episode ends. With γ = 0.5, what is the return from the first step?",
+         "1.5", ["3.0", "2.0"],
+         r"$G = 1 + 0.5 \cdot 0 + 0.5^2 \cdot 2 = 1.5$. The answer 3.0 ignores the discount. "
+         "The answer 2.0 discounts the last reward only once. "
+         "If this was new, read [MDPs and the Bellman equation](01_mdp_bellman.py), section 2."),
+        ("footing", "TD(0) moves the guess V(s) toward a target after each step. Which target?",
+         "r + γ V(s')", ["The full return G", "V(s') alone"],
+         "TD(0) uses one real reward, then the next guess. The full return is the Monte Carlo target. "
+         "V(s') alone forgets the reward of the step. "
+         "If this was new, read [TD learning](04_td_learning.py), section 1."),
+        ("footing", "A policy-gradient estimate uses G - b(s), with a baseline b(s) that ignores the action. "
+                    "What does b(s) do to its mean?",
+         "It leaves the mean unchanged", ["It lowers the mean by b(s)", "It adds a bias that grows with b(s)"],
+         "The score of the policy has the mean zero, so b(s) times the score adds nothing on average. "
+         "The baseline changes only the spread. "
+         "If this was new, read [Policy gradient](06_policy_gradient.py), section 2."),
+        (1, "r = 0.2, γ = 0.99, V(next) = 1.6 and V(now) = 1.5. What is the TD error?",
+         "0.284", ["0.300", "1.784"],
+         r"$\delta_t = 0.2 + 0.99 \cdot 1.6 - 1.5 = 0.284$. The answer 0.300 drops the discount of the new guess. "
+         "The answer 1.784 forgets to subtract the old guess."),
+        (1, "The critic is exact. What is the mean of the TD error, given the state and the action?",
+         "The advantage of the action", ["Zero for every action", "The value of the state"],
+         r"Given $s_t$ and $a_t$, the mean of $r_t + \gamma V(s_{t+1})$ is $Q(s_t, a_t)$ (T1). "
+         r"Subtract $V(s_t)$: the mean is the advantage (T2). "
+         "'Zero for every action' holds only for the average over the actions of the policy."),
+        (2, "γ = 0.99 and λ = 0.95, the course values. What do all GAE weights sum to?",
+         "16.8", ["100.0", "20.0"],
+         r"The weights $(\gamma\lambda)^l$ form a geometric series (T3): $1/(1 - 0.99 \cdot 0.95) = 16.8$ steps. "
+         r"The answer 100 is $1/(1-\gamma)$: it forgets the fade of $\lambda$. The answer 20 is $1/(1-\lambda)$: it forgets $\gamma$."),
+        (2, "You set λ = 1. What does the GAE estimate become?",
+         "The return minus the value guess", ["The TD error of step t alone", "The return alone, with no value guess"],
+         r"At $\lambda = 1$ the weights are $\gamma^l$, and every inner guess $V(s_{t+l})$ cancels. What stays is $G_t - V(s_t)$. "
+         r"The first guess $V(s_t)$ has no partner, so it stays. The TD error alone is the case $\lambda = 0$."),
+        (3, "σ = 0.1 and γ = 0.99. The critic error ε drops from 1.0 to 0.01. Where does the best λ go?",
+         "Down to about 0.01", ["Up to about 1.00", "It stays at 0.91"],
+         r"$\lambda^*$ depends only on $\gamma$ and $\rho = \sigma^2/\varepsilon^2$. Here $\rho$ grows from 0.01 to 100, "
+         r"and $\lambda^*$ falls from 0.91 to 0.01. An almost exact critic leaks almost no error, so trusting it early is cheap. "
+         r"'Up to 1' takes $\lambda = 1$ as the safe choice in every case."),
+        (3, "You double both σ and ε. What happens to the best λ?",
+         "It stays at 0.91", ["It moves toward 1", "It moves toward 0"],
+         r"Only $\gamma$ and the ratio $\sigma^2/\varepsilon^2$ enter $\lambda^*$. Doubling both keeps the ratio. "
+         "More noise pushes toward 0, a worse critic pushes toward 1, and here the two pushes cancel."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_td_error_averages_to_the_advantage():
     # A random MDP, solved exactly: V from its Bellman equation, Q from its own Bellman equation.
     rng = np.random.default_rng(11)
@@ -407,6 +530,50 @@ def test_best_lambda_beats_a_fine_grid():
         assert abs(best_lambda(gamma, 2 * sigma, 2 * eps) - star) < 1e-12    # only sigma^2 / eps^2 counts
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the return 1.5 of the rewards 1, 0, 2 with gamma = 0.5; the traps 3.0 (no discount) and 2.0 (one discount).
+    assert abs(discounted_returns([1.0, 0.0, 2.0], 0.0, 0.5)[0] - 1.5) < 1e-12
+    assert abs(discounted_returns([1.0, 0.0, 2.0], 0.0, 1.0)[0] - 3.0) < 1e-12
+    assert abs(1.0 + 0.5 * (0.0 + 2.0) - 2.0) < 1e-12
+    # Section 1: the TD error 0.284 at the start values of the widget; the traps 0.300 (no gamma) and 1.784 (the target).
+    assert abs(td_error(0.2, 0.99, 1.6, 1.5) - 0.284) < 1e-12 and abs(td_error(0.2, 1.0, 1.6, 1.5) - 0.3) < 1e-12
+    assert abs(td_target(0.2, 0.99, 1.6) - 1.784) < 1e-12 and course_values()[0] == 0.99
+    # Section 1: with exact values, the mean TD error of each action is its advantage, not 0. One decision state,
+    # two actions with sure outcomes: reward 1 then a state worth 2, or reward 0 then a state worth 5; pi = (1/2, 1/2).
+    gamma = 0.9
+    q = np.array([1.0 + gamma * 2.0, 0.0 + gamma * 5.0])
+    v = 0.5 * q.sum()
+    deltas = np.array([td_error(1.0, gamma, 2.0, v), td_error(0.0, gamma, 5.0, v)])
+    assert np.allclose(deltas, q - v, atol=1e-12) and np.all(np.abs(deltas) > 0.1) and abs(deltas.mean()) < 1e-12
+    # Section 2: the weights sum to 16.8 at the course values; the traps 1 / (1 - gamma) = 100 and 1 / (1 - lam) = 20.
+    g, lam = course_values()
+    assert round(weight_sum(g, lam), 1) == 16.8
+    assert abs(weight_sum(g, 1.0) - 100.0) < 1e-9 and abs(weight_sum(1.0, lam) - 20.0) < 1e-9
+    # Section 2: lambda = 1 gives return minus value, lambda = 0 the TD errors alone (the demo rollout).
+    run = demo_rollout(g)
+    d = td_errors(run["rewards"], run["values"], run["last_value"], g, run["dones"])
+    returns = discounted_returns(run["rewards"], run["last_value"], g)
+    assert np.allclose(gae_sum(d, g, 1.0), returns - run["values"], atol=1e-12)
+    assert np.allclose(gae_sum(d, g, 0.0), d, atol=1e-15)
+    # Section 3: the best lambda 0.91 at sigma = 0.1, eps = 1.0; 0.01 at eps = 0.01; the ratio 0.01 against 100.
+    assert round(best_lambda(0.99, 0.1, 1.0), 2) == 0.91 and round(best_lambda(0.99, 0.1, 0.01), 2) == 0.01
+    assert abs(noise_ratio(0.1, 1.0) - 0.01) < 1e-12 and abs(noise_ratio(0.1, 0.01) - 100.0) < 1e-9
+    assert abs(best_lambda(0.99, 0.2, 2.0) - best_lambda(0.99, 0.1, 1.0)) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -448,10 +615,56 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The TD error: the surprise of one step
 
-    Before a step, the critic guesses the value $V(s_t)$: the discounted sum of rewards still to come.
+    PPO must rate each action: better or worse than usual? That rating is the advantage $Q - V$ (T2).
+    But the robot never sees $Q$ of its action. It sees one reward and the next state.
+    Can one step already rate the action?
+    Before a step, the critic guesses the value $V(s_t)$ (T1): the discounted sum of rewards still to come.
     The step pays the reward $r_t$ and ends in the state $s_{t+1}$. There the critic guesses $V(s_{t+1})$.
     The TD error compares the two views of the same future (Sutton and Barto, Section 6.1):
     $\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$.
@@ -571,12 +784,28 @@ def _(delta_now, mo, step):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_td = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_td])
+    return (check_td,)
+
+
+@app.cell(hide_code=True)
+def _(check_td, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_td.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _run = demo_rollout(course_values()[0])
     mo.md(rf"""
     ## 2. GAE: a discounted sum of surprises
 
-    One TD error trusts the critic after a single real reward. GAE also adds the later TD errors, with fading weights:
+    One TD error trusts the critic after a single real reward. A wrong critic makes $\delta_t$ wrong too (section 1).
+    The later TD errors hold more real rewards. Why not add them as well?
+    GAE adds the later TD errors, with fading weights:
     $\hat A_t = \sum_{{l \ge 0}} (\gamma\lambda)^l\, \delta_{{t+l}}$ (GAE paper, Eq. 16; PPO paper, Eq. 11).
+    The weights form a geometric series, so their sum stays finite (T3).
     For $\lambda = 0$ only $\delta_t$ remains. For $\lambda = 1$ the critic guesses in the middle cancel: $\hat A_t = G_t - V(s_t)$.
     Here $G_t = r_t + \gamma r_{{t+1}} + \gamma^2 r_{{t+2}} + \dots$ is the return.
     If the rollout stops before the episode ends, $G_t$ ends with the critic guess $\gamma^{{T-t}} V(s_T)$ (PPO paper, Eq. 10).
@@ -722,9 +951,23 @@ def _(adv_mc, adv_now, blend, deltas_now, mo, rollout):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_gae = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_gae])
+    return (check_gae,)
+
+
+@app.cell(hide_code=True)
+def _(check_gae, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_gae.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Why not always λ = 1: noise against critic error
 
+    Section 2 allows every $\lambda$ from 0 to 1. Which one should PPO use?
     Two errors pull $\lambda$ in opposite directions. Each later TD error adds the noise of one more step.
     So a large $\lambda$ sums much noise. A small $\lambda$ leans on the critic, so critic errors leak in.
     A simple model of our own puts both parts in one formula. The TD errors of the true value function carry noise with variance $\sigma^2$.
@@ -732,7 +975,8 @@ def _(mo):
     The formula below is the mean squared error (MSE) of $\hat A_t$ without its term $-e(s_t)$.
     That term does not depend on the action, so it adds no bias to the policy gradient.
     With it, the MSE is $\varepsilon^2$ larger for every $\lambda$, so the best $\lambda$ stays the same.
-    The derivation is at the end.
+    Independent variances add with squared weights (T4), and the weights form geometric series (T3).
+    The derivation at the end uses both facts.
     """)
     return
 
@@ -854,9 +1098,23 @@ def _(lam_star, mo, mse_now, mse_star, tradeoff):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_lambda = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_lambda])
+    return (check_lambda,)
+
+
+@app.cell(hide_code=True)
+def _(check_lambda, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_lambda.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the TD error averages to the advantage": mo.md(r"""
+            Why average? One $\delta_t$ is random, and the advantage is a difference of two means (T2).
             Fix $s_t$ and $a_t$, and take the true value function $V^\pi$. Average over the reward and the next state:
 
             $$\mathbb{E}[\delta_t \mid s_t, a_t] = \mathbb{E}[r_t + \gamma V^\pi(s_{t+1}) \mid s_t, a_t] - V^\pi(s_t)
@@ -868,16 +1126,18 @@ def _(mo):
             The test `test_td_error_averages_to_the_advantage` solves a random MDP exactly and checks the identity.
             """),
             "Derivation: the sum telescopes": mo.md(r"""
+            Why add TD errors? Each one holds one real reward, so a sum of them holds many.
             Add the first $n$ TD errors with the weights $\gamma^l$.
-            Each inner guess $V(s_{t+l})$ with $0 < l < n$ appears twice, with opposite signs:
+            Why do the guesses vanish? Each inner guess $V(s_{t+l})$ with $0 < l < n$ appears twice, with opposite signs:
 
             $$\sum_{l=0}^{n-1} \gamma^l \delta_{t+l} = r_t + \gamma r_{t+1} + \dots + \gamma^{n-1} r_{t+n-1} + \gamma^n V(s_{t+n}) - V(s_t)
               = \hat A_t^{(n)}.$$
 
             $\hat A_t^{(n)}$ is the $n$-step advantage: $n$ real rewards, then the critic (GAE paper, Eqs. 11 to 14).
             For large $n$ it becomes $G_t - V(s_t)$ (Eq. 15).
+            Why mix them? A short $n$ leans on the critic, and a long $n$ sums much noise (section 3).
             GAE averages all $n$-step advantages with the weights $(1-\lambda)\lambda^{n-1}$ (Eq. 16).
-            For $\lambda < 1$ these weights sum to 1:
+            For $\lambda < 1$ these weights sum to 1 (T3):
 
             $$(1-\lambda) \sum_{n \ge 1} \lambda^{n-1} \hat A_t^{(n)} = \sum_{l \ge 0} (\gamma\lambda)^l \delta_{t+l}.$$
 
@@ -887,6 +1147,7 @@ def _(mo):
             Tests: `test_lambda_one_gives_return_minus_value` and `test_gae_mixes_the_n_step_advantages`.
             """),
             "Derivation: the backward loop and episode ends": mo.md(r"""
+            Why a loop? $\hat A_t$ and $\hat A_{t+1}$ share all terms but the first one.
             Split the first term off the sum:
             $\hat A_t = \delta_t + \gamma\lambda \sum_{l \ge 0} (\gamma\lambda)^l \delta_{t+1+l} = \delta_t + \gamma\lambda\, \hat A_{t+1}$.
             One pass from the last step back to the first gives all advantages in $O(T)$ time.
@@ -902,6 +1163,7 @@ def _(mo):
             and `test_time_out_bootstrap_equals_a_cut_rollout`.
             """),
             "Derivation: noise part, critic part and the best λ": mo.md(r"""
+            Why split the critic? Its errors and the reward noise behave differently, so each needs its own term.
             Write the critic as $V = V^\pi + e$ with $e_k = e(s_k)$. Then $\delta_k = \delta^\pi_k + \gamma e_{k+1} - e_k$.
             Regroup the sum by the critic errors:
 
@@ -913,13 +1175,15 @@ def _(mo):
             The model adds two assumptions. Each true TD error has the noise variance $\sigma^2$.
             The critic errors $e_k$ have mean 0 and variance $\varepsilon^2$.
             They are independent of each other and of the true TD errors and advantages.
-            Two geometric series then give
+            Why square the weights? Independent variances add with squared weights (T4).
+            Two geometric series (T3) then give
 
             $$\text{MSE}(\lambda) = \sigma^2 \sum_{l \ge 0} (\gamma\lambda)^{2l} + \varepsilon^2 (1-\lambda)^2 \sum_{m \ge 1} \gamma^{2m} \lambda^{2m-2}
               = \frac{\sigma^2 + \gamma^2 (1-\lambda)^2 \varepsilon^2}{1 - \gamma^2 \lambda^2}.$$
 
             The full MSE of $\hat A_t$ also counts $-e_t$: $\mathbb{E}[(D_t - e_t)^2] = \text{MSE}(\lambda) + \varepsilon^2$.
             This extra $\varepsilon^2$ is the same for every $\lambda$, so it does not move the best $\lambda$.
+            Why set the derivative to zero? The best $\lambda$ sits where the MSE stops falling.
             Set the derivative to zero. With $\rho = \sigma^2/\varepsilon^2$ the condition is $(1-\lambda)(1-\gamma^2\lambda) = \rho\,\lambda$.
             Its root in $[0, 1]$ is
 

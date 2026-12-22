@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 644" width="1130" height="644" role="img" aria-labelledby="fun-tsdf-pipeline-title fun-tsdf-pipeline-desc">
+<title id="fun-tsdf-pipeline-title">From depth images to a cost map and the arm clearance</title>
+<desc id="fun-tsdf-pipeline-desc">Depth images and camera poses (scenes.py: MuJoCo ray casting) and the robot mask (so101_map.build_map with hide_arm=True) go into step 1, the TSDF (tsdf.integrate). Step 2 computes the ESDF (esdf.esdf), and step 3 extracts the mesh (mesh.extract_mesh). From the ESDF come the 2D cost map (esdf.obstacle_slice and cost_map) and step 4, the arm clearance (collision.clearance).</desc>
+<defs><marker id="fun-tsdf-pipeline-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L356.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-tsdf-pipeline-head)"/>
+<path d="M190.0 460.0 L265.0 460.0 Q275.0 460.0 275.0 450.0 L275.0 156.0 Q275.0 146.0 285.0 146.0 L356.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-tsdf-pipeline-head)"/>
+<path d="M480.0 146.0 L646.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-tsdf-pipeline-head)"/>
+<path d="M480.0 146.0 L555.0 146.0 Q565.0 146.0 565.0 156.0 L565.0 450.0 Q565.0 460.0 575.0 460.0 L646.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-tsdf-pipeline-head)"/>
+<path d="M770.0 146.0 L946.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-tsdf-pipeline-head)"/>
+<path d="M770.0 146.0 L845.0 146.0 Q855.0 146.0 855.0 156.0 L855.0 450.0 Q855.0 460.0 865.0 460.0 L936.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-tsdf-pipeline-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 32 H32 L40 20 H60 L68 32 H90 V82 H10 Z"/><circle cx="50" cy="56" r="17" fill="#db6a2a"/><circle cx="50" cy="56" r="7"/><path d="M76 42 H82" stroke-width="4"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Depth images</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">and camera poses</text>
+<text x="130" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">scenes.py: MuJoCo ray casting</text>
+<rect x="70.0" y="400.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="80" height="76" rx="4" stroke-dasharray="9 7" stroke-width="4"/><path d="M30 74 C22 58 30 34 48 30 C66 26 78 40 72 56 C68 68 60 76 46 78 C38 79 33 78 30 74 Z" fill="#fff"/></g></g>
+<text x="130" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Robot mask</text>
+<text x="130" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">so101_map.build_map</text>
+<text x="130" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">hide_arm=True</text>
+<rect x="360.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(379.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 50 L50 70 L92 50"/><path d="M8 70 L50 90 L92 70"/><path d="M50 10 L92 30 L50 50 L8 30 Z" fill="#fff"/></g></g>
+<text x="420" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">1. TSDF</text>
+<text x="420" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">tsdf.integrate</text>
+<rect x="650.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(669.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 L36 12 L64 22 L92 12 V78 L64 88 L36 78 L8 88 Z M36 12 V78 M64 22 V88"/></g></g>
+<text x="710" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">2. ESDF</text>
+<text x="710" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">esdf.esdf</text>
+<rect x="650.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(669.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L90 28 V72 L50 92 L10 72 V28 Z M10 28 L50 48 L90 28 M50 48 V92"/><path d="M30 18 L70 38 V54" stroke-width="4"/></g></g>
+<text x="710" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">3. Mesh</text>
+<text x="710" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">mesh.extract_mesh</text>
+<rect x="950.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(966.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="4"/><path d="M8 34 H92 M8 52 H92 M8 70 H92 M38 14 V86 M64 14 V86" stroke-width="3.5"/></g></g>
+<text x="1000" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">2D cost map</text>
+<text x="1000" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">obstacle_slice + cost_map</text>
+<rect x="940.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(959.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L86 20 V48 C86 70 70 86 50 94 C30 86 14 70 14 48 V20 Z" fill="#fff"/><path d="M34 50 L46 62 L68 38" stroke="#f2b200" stroke-width="8"/></g></g>
+<text x="1000" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">4. Arm clearance</text>
+<text x="1000" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">collision.clearance</text>
+</svg>

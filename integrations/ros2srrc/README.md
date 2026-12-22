@@ -74,35 +74,11 @@ Each row is our reading of the code.
 
 ## Core Architecture
 
-```mermaid
-flowchart TD
-  subgraph CLIENTS["Clients (this directory)"]
-    CHK["check_motion.py<br/>6 requests, joint error, time"]
-    PRG["run_program.py<br/>upstream ExecuteProgram.py, 17 steps"]
-  end
-  subgraph SRRC["ros2srrc_execution (upstream C++)"]
-    MOVE["move<br/>action /Move"]
-    ROBMOVE["robmove<br/>action /Robmove"]
-    ROBPOSE["robpose<br/>topic /Robpose, 20 Hz"]
-  end
-  CHK -->|"MoveJ, MoveR, MoveL"| MOVE
-  CHK -->|"PTP pose"| ROBMOVE
-  PRG --> MOVE
-  ROBPOSE --> CHK
-  MOVE -->|"MoveGroupInterface"| MG["move_group (MoveIt 2.12.4)<br/>Pilz planner: PTP, LIN"]
-  ROBMOVE --> MG
-  MG -->|"FollowJointTrajectory"| JTC["joint_trajectory_controller<br/>250 Hz"]
-  JTC --> CM["controller manager (ros2_control 4.49.0)"]
-  CM --> HW{"hardware:="}
-  HW -->|"mock"| MOCK["mock_components/GenericSystem<br/>command becomes state"]
-  HW -->|"gz"| GZ["gz_ros2_control in gz sim -s<br/>Gz Harmonic 8.10.0, DART physics"]
-  MOCK --> JSB["joint_state_broadcaster<br/>topic /joint_states"]
-  GZ --> JSB
-  JSB --> MG
-  JSB -->|"measured joints"| CHK
-  URDF["xacro of the robot package<br/>+ to_mock_hardware() for mock"] --> RSP["robot_state_publisher<br/>topic /robot_description"]
-  RSP --> CM
-```
+<p align="center">
+  <img src="assets/flow_int-ros2srrc-arch.png" alt="The clients of this directory: check_motion.py sends 6 requests and measures the joint error and the time; run_program.py runs the upstream ExecuteProgram.py with 17 steps. The upstream C++ package ros2srrc_execution has the nodes move (action /Move), robmove (action /Robmove) and robpose (topic /Robpose at 20 Hz). check_motion.py sends MoveJ, MoveR and MoveL to move and a PTP pose to robmove; run_program.py sends to move. move and robmove call move_group (MoveIt 2.12.4, Pilz planner with PTP and LIN) through MoveGroupInterface. move_group sends a FollowJointTrajectory to the joint_trajectory_controller at 250 Hz, which runs in the controller manager (ros2_control 4.49.0). The argument hardware:= selects mock (mock_components/GenericSystem: the command becomes the state) or gz (gz_ros2_control in gz sim -s, Gz Harmonic 8.10.0 with DART physics). Both feed the joint_state_broadcaster on /joint_states, which goes back to move_group and, as measured joints, to check_motion.py; robpose goes to check_motion.py too. The xacro of the robot package, with to_mock_hardware() for mock, goes to robot_state_publisher (/robot_description) and from there to the controller manager." width="920">
+</p>
+
+*Read the top row from left to right. The controller manager picks the hardware below it; both kinds feed the state broadcaster, whose measured joints go back up to move_group and to the motion check.*
 
 | Stage | What happens | Source |
 |---|---|---|

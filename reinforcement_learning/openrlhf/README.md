@@ -69,34 +69,19 @@ Numbers of the papers carry their table, figure or equation. Numbers of the upst
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart LR
-  D["UltraFeedback binarized<br/>30,000 train pairs<br/>16,384 RL prompts<br/>1,621 test pairs, 1,629 test prompts"] --> RM["prefs: reward model<br/>Bradley-Terry, GPUs 0-1"]
-  D --> DPO["prefs: DPO, beta 0.1<br/>GPUs 2-3"]
-  RM --> R1["rl_reinforce<br/>REINFORCE++, hybrid engine<br/>4 GPUs"]
-  RM --> R2["rl_ppo<br/>PPO + critic (GAE), hybrid engine<br/>4 GPUs"]
-  RM --> R3["rl_async<br/>REINFORCE++, async<br/>2 GPUs train, 2 GPUs vLLM"]
-  DPO --> E["eval: 1,629 held-out prompts x 2 samples<br/>6 policies on 4 GPUs"]
-  R1 --> E
-  R2 --> E
-  R3 --> E
-  E --> J["scores: judge 1, judge 2, our RM,<br/>KL to base, length"]
-  J --> REP["report.py: win rates with<br/>cluster-bootstrap intervals"]
-```
+<p align="center">
+  <img src="assets/flow_rl-openrlhf-pipeline.png" alt="UltraFeedback binarized gives 30,000 train pairs, 16,384 RL prompts, 1,621 test pairs and 1,629 test prompts. The reward model (Bradley-Terry, GPUs 0-1) and DPO (beta 0.1, GPUs 2-3) train on the preferences. The reward model drives three RL runs: rl_reinforce (REINFORCE++, hybrid engine, 4 GPUs), rl_ppo (PPO with a GAE critic, hybrid engine, 4 GPUs) and rl_async (REINFORCE++, async, 2 GPUs train and 2 GPUs vLLM). The evaluation runs 1,629 held-out prompts x 2 samples for 6 policies on 4 GPUs. The scores are judge 1, judge 2, our RM, KL to base and length. report.py gives win rates with cluster-bootstrap intervals." width="920">
+</p>
+
+*Read from left to right: one data set, two preference models, three RL runs, then one evaluation of all six policies.*
 
 One RL global step on the hybrid engine (OpenRLHF code at commit `83b31ec`; section 1.2 lists the lines):
 
-```mermaid
-sequenceDiagram
-  participant C as PPOTrainer (Ray, single controller)
-  participant V as 4 vLLM engines (0.2 GPU each)
-  participant M as policy, reference, RM, critic (DeepSpeed ZeRO-3, 0.2 GPU each)
-  C->>V: wake_up, generate 1,024 answers, sleep
-  C->>M: reload, forward: log-probs, reference log-probs, rewards, values
-  C->>C: KL in the reward, advantages, whitening
-  C->>M: fit (8 optimizer steps of 128 answers), offload
-  C->>V: wake_up(weights), weights over CUDA IPC, 512 MiB chunks
-```
+<p align="center">
+  <img src="assets/flow_rl-openrlhf-hybrid-step.png" alt="The PPOTrainer is a Ray single controller. 1. It wakes the 4 vLLM engines (0.2 GPU each), they generate 1,024 answers and sleep. 2. It reloads the policy, reference, reward model and critic (DeepSpeed ZeRO-3, 0.2 GPU each) and runs the forward pass: log-probs, reference log-probs, rewards, values. 3. It puts the KL in the reward and computes advantages with whitening. 4. The models fit (8 optimizer steps of 128 answers) and are offloaded. 5. It wakes the vLLM engines with the weights, sent over CUDA IPC in 512 MiB chunks." width="620">
+</p>
+
+*Follow the numbers from the controller in the middle; step 3 stays inside the controller.*
 
 The REINFORCE++ advantage (Hu et al., arXiv 2501.03262, eq. 4 and eq. 5), with the KL estimate k1 per token:
 

@@ -259,11 +259,14 @@ The method is the Feynman technique: you learn an idea when you can explain it i
 
 | Step | What you do |
 |---|---|
-| 1. Predict | Read a **Do.** item. Write down what you expect before you change a number. |
-| 2. Change | In a formula cell, set a `"value"` of `parameters`. Then run that cell and the cells below it. |
-| 3. Observe | Compare the plot and the numbers with your prediction. The slider under `play(...)` shows each number of the formula on a grid. |
-| 4. Teach back | Explain the result in two sentences, as to a friend. |
-| 5. Gap check | The tests and the recall questions show what you still miss. |
+| 1. Footing | Answer the questions under "Before you start", then open each answer. A wrong answer names the notebook to read first. |
+| 2. Map | Read the facts that the notebook takes as given, and the map of the ideas that rest on them. |
+| 3. Predict | Read a **Do.** item. Write down what you expect before you change a number. |
+| 4. Change | In a formula cell, set a `"value"` of `parameters`. Then run that cell and the cells below it. |
+| 5. Observe | Compare the plot and the numbers with your prediction. The slider under `play(...)` shows each number of the formula on a grid. |
+| 6. Quiz | After each section, choose an answer for each question. Then open its answer. |
+| 7. Teach back | Explain the result in two sentences, as to a friend. |
+| 8. Gap check | The tests and the recall questions show what you still miss. |
 
 Where the text says *drag*, change the number in the code cell, or use the slider.
 Run all cells once first (**Run All**). The first cells write the lesson module and run its tests.
@@ -279,6 +282,26 @@ Each formula names its source in the text above. Web page of this notebook: {url
 """
 
 
+def dataflow_order(cells: list[dict]) -> list[dict]:
+    """The UI cells in file order, but each cell after the cells that define its parameters.
+
+    marimo runs cells by data flow, so a notebook may read a widget above the cell that defines it. Jupyter runs top
+    down. The sort is stable: a cell moves only when it reads a name that a later cell defines. A cycle keeps the order.
+    """
+    producer = {d: i for i, c in enumerate(cells) for d in c["defs"]}
+    placed, order, remaining = set(), [], list(range(len(cells)))
+    while remaining:
+        for k, i in enumerate(remaining):
+            if {producer[p] for p in cells[i]["params"] if p in producer and producer[p] != i} <= placed:
+                break
+        else:
+            k = 0
+        i = remaining.pop(k)
+        placed.add(i)
+        order.append(cells[i])
+    return order
+
+
 def build(rel: str) -> tuple[dict, dict]:
     """The notebook and its facts for `rel` = AREA/NAME (for example robotics/06_kalman_1d)."""
     area, stem = rel.split("/")
@@ -292,7 +315,7 @@ def build(rel: str) -> tuple[dict, dict]:
     module = f"{area}_{stem}"
     url = f"{SITE}/{page}"
 
-    cells, widgets = nb["cells"], set()
+    cells, widgets = dataflow_order(nb["cells"]), set()
     dependent = {}                                    # cell index -> widgets that it reads, directly or through others
     defined_by = {}
     for i, cell in enumerate(cells):

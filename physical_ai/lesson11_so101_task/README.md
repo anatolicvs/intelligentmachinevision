@@ -32,15 +32,11 @@ This lesson checks the three clauses of the SO-101 vial task of the Isaac Lab co
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    P[policy weights] -->|6 values| A[Ex 1: action meaning<br/>relative joint targets]
-    A --> R[SO-101: servos, gravity, contacts]
-    R --> O[Ex 2: observation layout<br/>names, sizes, order]
-    O --> P
-    R --> S[Ex 3: success rule<br/>latched milestones, 10 steps]
-    S --> N[count: m of n, with its interval]
-```
+<p align="center">
+  <img src="assets/flow_pai-l11-task.png" alt="The policy weights give 6 values. Ex 1 fixes their meaning: relative joint targets. The SO-101 with its servos, gravity and contacts moves, and Ex 2 fixes the observation layout (names, sizes, order) that goes back to the policy. Ex 3 fixes the success rule (latched milestones, 10 steps), and the count gives m of n with its interval." width="840">
+</p>
+
+*Read the top row from left to right; the arrow above the row takes the observation back to the policy, and the lower row counts the successes.*
 
 | Term | Meaning in this lesson |
 |---|---|

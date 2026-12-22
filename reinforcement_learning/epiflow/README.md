@@ -80,23 +80,11 @@ Numbers of the upstream code carry the file and line at commit `099bda2`.
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart TB
-  D["offline data (x, a, r, l, x')"] --> QR["Q_r, V_r<br/>IQL (Eq. 30-31)"]
-  D --> QS["Q_s, V_s<br/>safety backup + expectile (Eq. 32-33)"]
-  D --> Z["z ~ U[z_min, z_max]<br/>z' = (z - r) / gamma (Eq. 4)"]
-  Z --> QH["Q_hat(x, z, a)<br/>target min{l, gamma V_hat(x', z')} (Eq. 8-9)"]
-  QH --> VH["V_hat(x, z)<br/>expectile (Eq. 10)"]
-  QR --> REG["regularizer relu(V_hat - min{V_r - z, V_s})<br/>(Eq. 11-12)"]
-  QS --> REG
-  REG --> VH
-  VH --> BS["z*(x) by bisection (Eq. 13)"]
-  D --> TE["flow teacher (Eq. 15)"]
-  BS --> AC["one-step actor<br/>-Q_hat(x, z*, a) + alpha distill (Eq. 16-17)"]
-  TE --> AC
-  QH --> AC
-  AC --> RUN["deployment: one forward pass"]
-```
+<p align="center">
+  <img src="assets/flow_rl-epiflow-architecture.png" alt="Offline data (x, a, r, l, x') trains three things. Q_r and V_r with IQL (Eq. 30-31). Q_s and V_s with a safety backup and an expectile (Eq. 32-33). And the epigraph value: z is sampled uniformly in [z_min, z_max] and moves as z' = (z - r) / gamma (Eq. 4); Q_hat(x, z, a) has the target min{l, gamma V_hat(x', z')} (Eq. 8-9); V_hat(x, z) is its expectile (Eq. 10). The regularizer relu(V_hat - min{V_r - z, V_s}) (Eq. 11-12) joins Q_r and Q_s into the V_hat loss. Bisection finds z*(x) (Eq. 13). A flow teacher (Eq. 15) learns from the data. The one-step actor minimizes -Q_hat(x, z*, a) plus alpha times the distillation from the teacher (Eq. 16-17). Deployment needs one forward pass." width="920">
+</p>
+
+*Read from left to right: the data trains four parts, the regularizer and Q_hat feed V_hat, and the actor takes z*, Q_hat and the teacher. Deployment sits under the actor.*
 
 Three ideas carry the method.
 

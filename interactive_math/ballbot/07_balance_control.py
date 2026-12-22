@@ -259,6 +259,126 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Back voltage grows with speed",
+         "A turning DC motor makes a back voltage in proportion to its speed, against its supply."),
+        ("T2", "Continuous eigenvalue gives a mode",
+         r"For each eigenvalue $\lambda$ of $A$ with eigenvector $v$, $x(t) = e^{\lambda t} v$ solves $\dot x = A x$."),
+        ("T3", "Sampled eigenvalue gives a mode",
+         r"For each eigenvalue $\mu$ of $F$ with eigenvector $v$, $x_k = \mu^k v$ solves $x_{k+1} = F x_k$."),
+        ("T4", "Left eigenvector picks one mode",
+         r"A left eigenvector $w$ of $A$ with the eigenvalue $\lambda$ satisfies $w^\top A = \lambda\,w^\top$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("P", "PD stands the body up", ["T2"]),
+        ("D", "Back voltage makes the ball drift", ["P", "T1"]),
+        ("S", "Delay shrinks the stable gains", ["D", "T3"]),
+        ("R", "Duty limit bounds the tilt", ["T2", "T4"]),
+        ("G", "Balance within delay and duty limits", ["S", "R"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A P term pulls a mass toward its target like a spring. What does a D term add?",
+         "A damper against the speed", ["A memory of past errors", "A second, stiffer spring"],
+         r"The D term $K_d\,\dot e$ pushes against the speed, like a damper. "
+         "The answer memory describes the I term. "
+         "If this was new, read [PID control](../robotics/14_pid_control.py), section 1."),
+        ("footing", "The upright ball-bot has an unstable pole λ > 0. What does a small tilt do without control?",
+         "It grows like e^(λt)", ["It swings at a fixed size", "It fades away"],
+         r"A positive eigenvalue gives a mode $e^{\lambda t}$ that grows. "
+         "The answer swings holds for the hanging pendulum, not the upright one. "
+         "If this was new, read [Planar dynamics](03_planar_dynamics.py), section 2."),
+        ("footing", "A DC motor at a fixed duty spins faster. What does its torque do?",
+         "It falls", ["It rises", "It stays the same"],
+         r"The back voltage grows with the speed, so less current flows: the torque falls along the line. "
+         "The answer the same treats the motor as a pure torque source. "
+         "If this was new, read [Motor and gearbox](01_motor_gearbox.py), section 1."),
+        (1, "The tilt PD holds the body upright. What does the ball do over time?",
+         "It drifts away, ever faster", ["It stays where it is", "It rolls back to its start"],
+         "Nothing in the law looks at the ball. The back voltage asks for duty at any ball speed (T1). "
+         "The PD answers with a lean, and the lean accelerates the ball. The answer stays forgets the back voltage."),
+        (1, "Without motor damping, you set K_p a little below its threshold. What does the body do?",
+         "It falls", ["It sways but stands", "It stands, but slower"],
+         r"Below the threshold the bracket $m_{11}g\gamma - \tfrac{r_k}{r_w}T_s K_p(m_{11}+m_{12})$ is positive. "
+         "Then one eigenvalue is real and positive (T2). The answer sways treats every spring as strong enough."),
+        (2, "Which change removes the drift of section 1?",
+         "A feedback on the ball rate", ["A larger tilt damper K_d", "A larger tilt spring K_p"],
+         r"The drift mode moves the ball, not the tilt. Only $K_v\,\dot\varphi$ supplies the duty that the back voltage asks for. "
+         "A larger K_d leaves the drift mode growing."),
+        (2, "The delay at 200 Hz grows from 0 to 20 ms. What does the stable region of K_p and K_d do?",
+         "It shrinks", ["It grows", "It stays the same"],
+         "Each sample of delay adds a state to the loop. Its eigenvalues leave the unit circle sooner (T3). "
+         "The answer the same treats the delay as harmless because it is short."),
+        (3, "You halve the duty limit. What does the largest recoverable start tilt do?",
+         "It halves", ["It stays the same", "It falls to a quarter"],
+         r"The bound is $|z| < |w^\top B|\,u_{\max}/\lambda$ (T4), linear in $u_{\max}$. "
+         "The answer the same assumes that a good controller makes up for a weak motor."),
+        (3, "The start tilt lies beyond the bound of section 3. Which controller can still save the robot?",
+         "No controller can", ["A faster one can", "One with higher gains can"],
+         r"Beyond the bound, $\lambda |z|$ exceeds $|w^\top B|\,u_{\max}$, so $|z|$ grows for every allowed duty (T4). "
+         "The answer higher gains forgets that the clip caps the duty."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_discretization_matches_an_rk4_step():
     # Independent route: RK4 with 2,000 substeps of the linear model over one sample, input held constant.
     p = course_ballbot()
@@ -368,6 +488,47 @@ def test_recoverable_tilt_splits_bang_bang_runs():
         assert (abs(float(w @ x)) < 0.5 * z0) == returns
 
 
+@app.function
+def test_quiz_answers():
+    p, c = course_ballbot(), course_gains()
+    k_e = back_emf_gain(p)
+    # Footing: a positive open-loop pole grows; the drive torque falls with speed (T_s (D - k_e rel), rel > 0).
+    a, b = linear_model(p, k_e)
+    assert float(np.linalg.eigvals(a).real.max()) > 0.0
+    assert p["t_s"] * (0.5 - k_e * 10.0) < p["t_s"] * (0.5 - k_e * 1.0)
+    # Section 1: the course PD has a growing real drift mode; just below the P threshold the body falls.
+    assert modes(c["kp"], c["kd"], 0.0, 1, c["rate"], p, k_e)[0].real > 0.0
+    a0, b0 = linear_model(p, 0.0)
+    m11, m12, _, gamma = mass_terms(0.0, p)
+    kp_min = m11 * p["g"] * gamma / (p["r_k"] / p["r_w"] * p["t_s"] * (m11 + m12))
+    assert float(np.linalg.eigvals(a0 + np.outer(b0, [0.0, 0.98 * kp_min, 0.0, 0.0])).real.max()) > 1e-6
+    # Section 2: K_v = 0.15 removes the drift, K_d = 0.5 does not; 4 samples of delay shrink the stable region.
+    assert modes(c["kp"], c["kd"], 0.15, 1, c["rate"], p, k_e)[0].real < 0.0
+    assert modes(c["kp"], 0.5, 0.0, 1, c["rate"], p, k_e)[0].real > 0.0
+    kps, kds = np.linspace(0.5, 30.0, 30), np.linspace(0.0, 0.6, 25)
+    share = [float(np.mean(stability_map(kps, kds, 0.15, d, 200.0, p, k_e) < 1.0)) for d in (0, 4)]
+    assert share[1] < share[0]
+    # Section 3: half the duty limit halves the bound; beyond the bound the unstable mode grows for any duty.
+    assert abs(recoverable_tilt(0.3, p, k_e) / recoverable_tilt(0.6, p, k_e) - 0.5) < 1e-12
+    vals, vecs = np.linalg.eig(a.T)
+    i = int(np.argmax(vals.real))
+    lam, w = float(vals[i].real), np.real(vecs[:, i])
+    x = np.array([0.0, 1.02 * recoverable_tilt(0.6, p, k_e), 0.0, 0.0])
+    assert lam * abs(float(w @ x)) > abs(float(w @ b)) * 0.6
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -409,11 +570,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. PD on the tilt: the body stands, the ball drifts
 
+    A small tilt grows with the unstable pole of notebook 03. What is the simplest push that holds the body up?
+    Push against the tilt, harder the further it leans, and against its rate.
     The law $D = K_p\,\theta + K_d\,\dot\theta$ acts like a spring and a damper on the tilt (Lecture 20, p. 9).
-    The motor turns the duty into torque, but its back-EMF takes some away: $T = T_s\,(D - k_e\,(\dot\varphi - \dot\theta))$.
+    Each eigenvalue of the closed loop gives a mode $e^{\lambda t}$ (T2), so the eigenvalues show whether the body stands.
+    The motor turns the duty into torque, but its back-EMF takes some away (T1): $T = T_s\,(D - k_e\,(\dot\varphi - \dot\theta))$.
     That line comes from notebook 01; three motors at 45° share it as $k_e = \tfrac32\cos^2\alpha\,\tfrac{r_k}{r_w}/\omega_0$.
     Without motor damping, the spring must beat gravity: $K_p > m_{11}\,g\gamma\,/\,(\tfrac{r_k}{r_w}T_s\,(m_{11}+m_{12}))$.
     The tilt law never looks at the ball. To roll at a steady speed, the motors need duty against their back-EMF.
@@ -529,13 +736,28 @@ def _(mo, pd_formula, pd_live):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_pd = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_pd])
+    return (check_pd,)
+
+
+@app.cell(hide_code=True)
+def _(check_pd, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_pd.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Sampling and delay: the stable region shrinks
 
     A small feedback on the ball rate, $K_v\,\dot\varphi$, removes the drift of section 1. Notebook 08 builds it into a steering loop.
-    With it, the whole loop can be stable. Whether it is depends on how often the loop runs and how old its data are.
+    With it, the whole loop can be stable. But a computer runs the loop at fixed samples, with data of some age.
+    Does the loop stay stable? That depends on how often the loop runs and how old its data are.
     The loop computes the duty from the state at sample $k$ and applies it $d$ samples later.
-    In the discrete closed loop, each sample of delay adds one state. The loop is stable when all eigenvalues lie inside the unit circle.
+    In the discrete closed loop, each sample of delay adds one state.
+    Each eigenvalue $\mu$ scales its mode by $\mu$ per sample (T3). So the loop is stable when all eigenvalues lie inside the unit circle.
     The map shows this for a grid of $K_p$ and $K_d$. A filter on the tilt adds its own delay (notebook 06).
     Sources: Lecture 21, p. 15 (the four steps of the 200 Hz loop) and p. 17 (the discrete PID).
     """)
@@ -652,11 +874,26 @@ def _(map_formula, map_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_delay = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_delay])
+    return (check_delay,)
+
+
+@app.cell(hide_code=True)
+def _(check_delay, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_delay.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. The duty limit: how far can the robot lean and still return?
 
+    Sections 1 and 2 let the motors give any duty. They cannot.
     The motors cannot give more than full voltage, and the course clips the balance duty at ±0.6 (Lecture 24, p. 23).
-    The open-loop model has one unstable mode $z = w^\top x$ with $\dot z = \lambda z + (w^\top B)\,u$.
+    How far may the robot lean before no allowed duty can save it?
+    The open-loop model has one unstable mode. Its left eigenvector $w$ (T4) picks it out: $z = w^\top x$ with $\dot z = \lambda z + (w^\top B)\,u$.
     A bounded duty can pull it back only while $|z| < |w^\top B|\,u_{\max}/\lambda$.
     Beyond that line no controller can save the robot. Inside it, a good controller can, but the PD may waste part of the room.
     The run uses the course gains, $K_v = 0.15$, 200 Hz and one sample of delay, on the nonlinear model.
@@ -761,9 +998,23 @@ def _(limit_formula, limit_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_limit = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_limit])
+    return (check_limit,)
+
+
+@app.cell(hide_code=True)
+def _(check_limit, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_limit.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: one planar motor from three real ones": mo.md(r"""
+            Why one planar motor? The model of notebook 03 has one torque per plane, but the robot has three motors.
             Notebook 04 shares a planar duty $D$ as $d_i = -\tfrac{2}{3\cos\alpha}\cos\beta_i\,D$. The course demo uses the same split.
             Each motor gives $\tau_i = T_s\,(d_i - \dot\psi_i/\omega_0)$ (notebook 01), with $\dot\psi_i = \tfrac{r_k}{r_w}(-\cos\alpha\cos\beta_i)(\dot\varphi - \dot\theta)$.
             The planar torque is $T = \sum_i \tau_i\,(-\cos\alpha\cos\beta_i)$. With $\sum_i\cos^2\beta_i = 3/2$:
@@ -773,16 +1024,20 @@ def _(mo):
             The test `test_planar_drive_matches_three_motors` checks this against three separate motors.
             """),
             "Derivation: the P threshold and the drift mode": mo.md(r"""
+            Why look at the sign of the bracket? A positive sign gives a real positive eigenvalue, a mode that grows (T2).
             Without damping and with $D = K_p\theta$, the model gives $\ddot\theta = \tfrac{1}{\det M}\big(m_{11}g\gamma - \tfrac{r_k}{r_w}T_s K_p (m_{11} + m_{12})\big)\theta$.
             The bracket must be negative, which gives the threshold of section 1. The test `test_p_only_threshold_without_motor_damping` checks it.
+            Why does the ball drift? The back-EMF (T1) asks for duty whenever the ball rolls.
             With back-EMF, a steady ball rate $\dot\varphi$ needs $D = k_e\dot\varphi$ for zero torque. The PD makes that duty only through $\theta = k_e\dot\varphi/K_p$.
             That lean accelerates the ball (notebook 03, section 3), so the ball rate feeds itself. The mode is slow because $k_e/K_p$ is small.
             A term $K_v\dot\varphi$ provides the duty directly and breaks the loop.
             """),
             "Derivation: the sampled loop and the recoverable region": mo.md(r"""
+            Why hold the duty? The computer sets one duty per sample and keeps it until the next sample.
             Hold the duty over each sample: $x_{k+1} = A_d x_k + B_d u_k$ with $[A_d\ B_d] $ from the exponential of $\begin{bmatrix}A & B\\ 0 & 0\end{bmatrix}\Delta t$.
             A delay of $d$ samples stores the last $d$ duties as extra states. The tests `test_discretization_matches_an_rk4_step`,
             `test_closed_loop_matrix_matches_a_step_by_step_run` and `test_nonlinear_run_matches_the_linear_loop_at_small_tilt` check the loop.
+            Why a left eigenvector? It turns the four states into the one number $z$ that grows (T4).
             For the bound, take the left eigenvector $w$ of $A$ for its unstable eigenvalue $\lambda$. Then $\dot z = \lambda z + (w^\top B)u$ for $z = w^\top x$.
             With $|u| \le u_{\max}$, $z$ can shrink only while $\lambda|z| < |w^\top B|u_{\max}$.
             The test `test_recoverable_tilt_splits_bang_bang_runs` pushes back with full duty from 2 % inside and 2 % outside the bound.

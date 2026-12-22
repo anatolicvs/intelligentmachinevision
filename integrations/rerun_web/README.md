@@ -38,21 +38,11 @@ What the runs measured:
 
 ### 1.2 Flow
 
-```mermaid
-flowchart LR
-  subgraph S1["Stage 1: rollout.py, Playground environment"]
-    EX["PPO expert<br/>CPU"] --> SC["SO101PickCube<br/>CPU MuJoCo<br/>so101_sim.Scene"]
-    VS["VLA server<br/>vla/nemotron_vla/serve.py<br/>one per GPU"] --> SC
-    SC --> NPZ["episode .npz<br/>body poses, camera poses,<br/>joints, actions, images, meshes"]
-  end
-  subgraph S2["Stage 2: write_rrd.py, rerun-sdk 0.37.1"]
-    NPZ --> RRD[".rrd recording<br/>static meshes, poses per step,<br/>blueprint"]
-  end
-  RRD --> A["Option A<br/>HF dataset +<br/>app.rerun.io/version/0.37.1 link"]
-  RRD --> B["Option B<br/>build_site.py page +<br/>@rerun-io/web-viewer 0.37.1"]
-  A --> CB["check_browser.py<br/>headless Chrome,<br/>screenshots at two steps"]
-  B --> CB
-```
+<p align="center">
+  <img src="assets/flow_int-rerun-web-flow.png" alt="Stage 1, rollout.py in the Playground environment: a PPO expert on the CPU or a VLA server from vla/nemotron_vla/serve.py, one for each GPU, drives SO101PickCube in CPU MuJoCo (so101_sim.Scene). Each episode becomes an .npz file with body poses, camera poses, joints, actions, images and meshes. Stage 2, write_rrd.py with rerun-sdk 0.37.1, writes an .rrd recording with static meshes, poses for each step and a blueprint. Option A puts it in an HF dataset with an app.rerun.io/version/0.37.1 link; option B serves it on a build_site.py page with @rerun-io/web-viewer 0.37.1. check_browser.py opens both in headless Chrome and takes screenshots at two steps." width="920">
+</p>
+
+*Read from left to right: stage 1 records an episode, stage 2 (write_rrd.py) turns it into an .rrd file, and both ways to the browser end in the same check.*
 
 ### 1.3 Source rule
 
@@ -477,22 +467,11 @@ The policy server uses the lesson's torch 2.10, vLLM uses torch 2.14, the simula
 The backend has no torch.
 All ports bind `127.0.0.1`. A computer outside the node reaches the page through an SSH port forward (section 13.7).
 
-```mermaid
-flowchart LR
-  P["Page<br/>live/site/index.html<br/>+ web viewer 0.37.1"] -- "POST /api/episodes<br/>GET /api/episodes/ID" --> B
-  subgraph B["backend.py: FastAPI, live_venv"]
-    Q["queue<br/>limit, timeouts"] --> SL["slot threads"]
-    SL --> LOG["LiveEpisode<br/>rerun-sdk 0.37.1"]
-    M["/metrics<br/>Prometheus"]
-  end
-  SL -- "HTTP /v1/embeddings" --> V["vLLM 0.35.0<br/>Nemotron Nano 9B v2<br/>MEAN pooling, GPU 0"]
-  SL -- "wire.py: reset, act" --> PS["policy_server.py<br/>RADIO + DDPM head<br/>all GPUs, several per GPU"]
-  SL -- "wire.py: reset, step" --> SW["sim_worker.py<br/>SO101PickCube, CPU MuJoCo<br/>EGL cameras"]
-  LOG --> F[".rrd file<br/>for each session"]
-  LOG --> G["Rerun gRPC server<br/>127.0.0.1:9876"]
-  F -- "transport http:<br/>GET /api/episodes/ID/rrd" --> P
-  G -. "transport grpc:<br/>rerun+http://HOST:9876/proxy" .-> P
-```
+<p align="center">
+  <img src="assets/flow_int-rerun-web-live.png" alt="The page live/site/index.html with web viewer 0.37.1 sends POST /api/episodes and GET /api/episodes/ID to backend.py (FastAPI, live_venv). In the backend a queue with a limit and timeouts feeds the slot threads, and /metrics serves Prometheus. A slot asks vLLM 0.35.0 (Nemotron Nano 9B v2, MEAN pooling, GPU 0) over HTTP /v1/embeddings, the policy server policy_server.py (RADIO and a DDPM head, on all GPUs, several on each GPU) with wire.py reset and act, and the simulator sim_worker.py (SO101PickCube, CPU MuJoCo, EGL cameras) with wire.py reset and step. LiveEpisode logs with rerun-sdk 0.37.1 to one .rrd file for each session and to a Rerun gRPC server on 127.0.0.1:9876. The page reads the file through transport http (GET /api/episodes/ID/rrd) or the stream through transport grpc (rerun+http://HOST:9876/proxy)." width="890">
+</p>
+
+*Start at the page on the left: the request goes into the backend frame, a slot calls the workers on the right, and LiveEpisode returns the recording to the page as a file or as a stream.*
 
 One session runs these steps:
 

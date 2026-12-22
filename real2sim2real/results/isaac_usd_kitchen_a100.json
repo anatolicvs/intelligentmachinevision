@@ -1,0 +1,369 @@
+{
+ "kind": "isaac_usd_check",
+ "scene": "kitchen_vggt",
+ "commit": "4b4ddd7cf0fb",
+ "job": "",
+ "image": "isaac-sim_6.2.0.sif",
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "gsplat": "1.5.3+pt24cu124",
+ "gaussians": 481308,
+ "sh_degree": 3,
+ "splat_files": {
+  "particle_field": {
+   "file": "splat_particle_field.usdc",
+   "prim": "/World/splat",
+   "gaussians": 481308,
+   "sh_degree": 3,
+   "bytes": 113590151,
+   "kernel_matches_schema": true
+  },
+  "nurec": {
+   "file": "splat_nurec.usdz",
+   "prim": "/World/gauss/gauss",
+   "gaussians": 481308,
+   "sh_degree": 3,
+   "bytes": 56803913,
+   "nurec_bytes": 56800540,
+   "kernel_degree": 2,
+   "float16": {
+    "max_abs_coordinate_m": 5.526071071624756,
+    "position_error_max_m": 0.001953125,
+    "position_error_mean_m": 8.904852813287719e-05,
+    "scale_relative_error_max": 0.003913889338347747,
+    "opacity_error_max": 0.00010219118806804872,
+    "share_of_linear_scales_below_float16_normal": 0.015034032262085816,
+    "share_of_opacities_rounding_to_one_in_float16": 0.008742842421069253
+   }
+  }
+ },
+ "objects": [
+  {
+   "id": "wooden_table",
+   "role": "Support",
+   "friction": 0.7,
+   "parts": 1
+  },
+  {
+   "id": "lego_bulldozer",
+   "role": "Movable",
+   "friction": 0.5,
+   "parts": 1,
+   "mass_kg": 1.4640720603112618,
+   "com": [
+    0.02150282619806022,
+    -0.025632483397814876,
+    0.06855790352381355
+   ],
+   "diagonal_inertia": [
+    0.006022931877295276,
+    0.013779643266581662,
+    0.014276728009486917
+   ]
+  },
+  {
+   "id": "background",
+   "role": "Fixed",
+   "friction": 0.8,
+   "parts": 1
+  }
+ ],
+ "cameras": [
+  {
+   "camera": "test_000",
+   "frame": 0,
+   "size": [
+    779,
+    520
+   ],
+   "psnr_gsplat_vs_photo": 14.082005027201262,
+   "psnr_none_isaac_converter_vs_gsplat": 8.125883224066197,
+   "psnr_none_isaac_converter_vs_photo": 9.503997824845312,
+   "mean_abs_diff_none_isaac_converter_vs_gsplat": 0.3138812130769985,
+   "psnr_nurec_vs_gsplat": 28.143179145557827,
+   "psnr_nurec_vs_photo": 13.87992390777542,
+   "mean_abs_diff_nurec_vs_gsplat": 0.023268530338108762,
+   "psnr_particle_field_vs_gsplat": 8.125894513484921,
+   "psnr_particle_field_vs_photo": 9.504011386913763,
+   "mean_abs_diff_particle_field_vs_gsplat": 0.31388022624031536
+  },
+  {
+   "camera": "test_008",
+   "frame": 8,
+   "size": [
+    779,
+    520
+   ],
+   "psnr_gsplat_vs_photo": 21.751968257430285,
+   "psnr_none_isaac_converter_vs_gsplat": 9.868018378430726,
+   "psnr_none_isaac_converter_vs_photo": 9.87973823704538,
+   "mean_abs_diff_none_isaac_converter_vs_gsplat": 0.25808370308600326,
+   "psnr_nurec_vs_gsplat": 23.7926477745285,
+   "psnr_nurec_vs_photo": 19.64194846778327,
+   "mean_abs_diff_nurec_vs_gsplat": 0.04248157270130618,
+   "psnr_particle_field_vs_gsplat": 9.868018378430726,
+   "psnr_particle_field_vs_photo": 9.87973823704538,
+   "mean_abs_diff_particle_field_vs_gsplat": 0.25808370308600326
+  },
+  {
+   "camera": "test_016",
+   "frame": 16,
+   "size": [
+    779,
+    520
+   ],
+   "psnr_gsplat_vs_photo": 20.778279592142866,
+   "psnr_none_isaac_converter_vs_gsplat": 9.046182629624385,
+   "psnr_none_isaac_converter_vs_photo": 9.50175860868052,
+   "mean_abs_diff_none_isaac_converter_vs_gsplat": 0.300583381850016,
+   "psnr_nurec_vs_gsplat": 22.674755228754776,
+   "psnr_nurec_vs_photo": 18.63283552691129,
+   "mean_abs_diff_nurec_vs_gsplat": 0.047915381798671726,
+   "psnr_particle_field_vs_gsplat": 9.046182629624385,
+   "psnr_particle_field_vs_photo": 9.50175860868052,
+   "mean_abs_diff_particle_field_vs_gsplat": 0.300583381850016
+  }
+ ],
+ "summary": {
+  "psnr_none_isaac_converter_vs_gsplat_mean": 9.013361410707104,
+  "psnr_nurec_vs_gsplat_mean": 24.8701940496137,
+  "psnr_particle_field_vs_gsplat_mean": 9.013365173846678,
+  "psnr_none_isaac_converter_vs_photo_mean": 9.628498223523737,
+  "psnr_nurec_vs_photo_mean": 17.38490263415666,
+  "psnr_particle_field_vs_photo_mean": 9.628502744213222,
+  "psnr_gsplat_vs_photo_mean": 18.870750958924805
+ },
+ "isaac": {
+  "none_isaac_converter": {
+   "variant": "none",
+   "tag": "isaac_converter",
+   "job": "",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "driver": "595.112.13",
+   "image": "isaac-sim_6.2.0.sif",
+   "warmup": 800,
+   "rendermode": null,
+   "settle_frames": 120,
+   "startup_s": 73.11881110300055,
+   "versions": {
+    "isaac_sim_file": "6.2.0-rc.14+release.52805.02189a84.gl",
+    "python": "3.12.14"
+   },
+   "stage_kinds": {
+    "particle_field": true,
+    "nurec_volume": false,
+    "spg": false
+   },
+   "render_setup": {
+    "ok": true,
+    "nurec": true,
+    "spg": false,
+    "problems": []
+   },
+   "renders": [
+    {
+     "camera": "test_000",
+     "frame": 0,
+     "seconds": 4.5142164080007205,
+     "file": "test_000.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 181.8710147789737
+    },
+    {
+     "camera": "test_008",
+     "frame": 8,
+     "seconds": 4.089436590998957,
+     "file": "test_008.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 181.86591290609263
+    },
+    {
+     "camera": "test_016",
+     "frame": 16,
+     "seconds": 2.3616504530000384,
+     "file": "test_016.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 181.86693657219973
+    }
+   ],
+   "total_s": 88.43823987200085
+  },
+  "nurec": {
+   "variant": "nurec",
+   "tag": "",
+   "job": "",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "driver": "595.112.13",
+   "image": "isaac-sim_6.2.0.sif",
+   "warmup": 800,
+   "rendermode": null,
+   "settle_frames": 120,
+   "startup_s": 73.86005754899998,
+   "versions": {
+    "isaac_sim_file": "6.2.0-rc.14+release.52805.02189a84.gl",
+    "python": "3.12.14"
+   },
+   "stage_kinds": {
+    "particle_field": false,
+    "nurec_volume": true,
+    "spg": false
+   },
+   "render_setup": {
+    "ok": true,
+    "nurec": true,
+    "spg": false,
+    "problems": []
+   },
+   "renders": [
+    {
+     "camera": "test_000",
+     "frame": 0,
+     "seconds": 8.500995787999273,
+     "file": "test_000.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 103.84778068529673
+    },
+    {
+     "camera": "test_008",
+     "frame": 8,
+     "seconds": 11.437503898001523,
+     "file": "test_008.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 114.54087423060466
+    },
+    {
+     "camera": "test_016",
+     "frame": 16,
+     "seconds": 7.333494095000788,
+     "file": "test_016.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 98.22660791284027
+    }
+   ],
+   "settle": {
+    "seconds_requested": 5.0,
+    "sim_time_s": 5.01,
+    "dt_s": 0.005,
+    "drop_test": {
+     "body": "lego_bulldozer",
+     "lift_m": 0.05,
+     "seconds": 1.0,
+     "z_start_m": 0.7963212728500366,
+     "z_end_m": 0.7499999403953552,
+     "fall_m": 0.046321332454681396
+    },
+    "updates": 299,
+    "physics_steps": 0,
+    "reader": "omni.physx",
+    "engine": "physx",
+    "device": "cpu",
+    "wall_s": 14.842968119000943,
+    "bodies": [
+     {
+      "body": "lego_bulldozer",
+      "shift_m": 1.501712528671799e-08,
+      "turn_deg": 0.0,
+      "start_z_m": 0.7499999403953552,
+      "end_z_m": 0.7499999403953552,
+      "stable": true
+     }
+    ],
+    "all_stable": true,
+    "thresholds": {
+     "shift_m": 0.005,
+     "turn_deg": 3.0
+    }
+   },
+   "total_s": 211.72539879599935
+  },
+  "particle_field": {
+   "variant": "particle_field",
+   "tag": "",
+   "job": "",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "driver": "595.112.13",
+   "image": "isaac-sim_6.2.0.sif",
+   "warmup": 800,
+   "rendermode": null,
+   "settle_frames": 120,
+   "startup_s": 71.09174180700029,
+   "versions": {
+    "isaac_sim_file": "6.2.0-rc.14+release.52805.02189a84.gl",
+    "python": "3.12.14"
+   },
+   "stage_kinds": {
+    "particle_field": true,
+    "nurec_volume": false,
+    "spg": false
+   },
+   "render_setup": {
+    "ok": true,
+    "nurec": true,
+    "spg": false,
+    "problems": []
+   },
+   "renders": [
+    {
+     "camera": "test_000",
+     "frame": 0,
+     "seconds": 2.2015510519995587,
+     "file": "test_000.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 181.87055067311806
+    },
+    {
+     "camera": "test_008",
+     "frame": 8,
+     "seconds": 2.245725613000104,
+     "file": "test_008.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 181.86591290609263
+    },
+    {
+     "camera": "test_016",
+     "frame": 16,
+     "seconds": 2.050827097000365,
+     "file": "test_016.png",
+     "shape": [
+      520,
+      779,
+      3
+     ],
+     "mean": 181.86693657219973
+    }
+   ],
+   "total_s": 80.58462396300092
+  }
+ }
+}

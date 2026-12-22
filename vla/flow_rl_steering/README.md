@@ -67,23 +67,11 @@ Feasibility alone does not guarantee learning: off-policy SAC fails even where t
 
 ### 3.1 Pipeline and action adapters
 
-```mermaid
-flowchart LR
-  EXP["Scripted expert<br/>nominal scene (h = 0.25)<br/>narrow or wide noise"] --> BC["pretrain.py<br/>flow-matching BC<br/>30k steps -> base.pt (frozen)"]
-  BC --> ORA["oracle.py<br/>box heights 0.25 to 0.60<br/>noise & residual feasibility"]
-  BC --> RL["sweep.py + run.py<br/>288 runs, 2M steps each<br/>nominal & blocked (h = 0.55)"]
-  subgraph AD["Chunk adapters (steering.py)"]
-    direction TB
-    RES["Residual: a = clip(Phi(s, w) + beta y, -1, 1)"]
-    NOI["Noise (DSRL): a = Phi(s, b y), b y in [-b, b]^16"]
-  end
-  RL --> AD
-  AD --> SIM["NavBatch (env.py)<br/>MuJoCo 3.5 rollout in C threads"]
-  SIM --> PRB["probe.py<br/>flow inversion + Adam box refine<br/>distance e_b(s, a)"]
-  ORA --> REP["report.py<br/>results/summary.json, figures, tables"]
-  PRB --> REP
-  RL --> TB["tb.py<br/>TensorBoard events<br/>290 run dirs"]
-```
+<p align="center">
+  <img src="assets/flow_vla-flow-rl-steering-pipeline.png" alt="A scripted expert in the nominal scene (h = 0.25) with narrow or wide noise gives the demonstrations. pretrain.py trains a flow-matching behavior cloning policy for 30k steps and freezes it as base.pt. oracle.py tests the noise and residual feasibility for box heights 0.25 to 0.60. sweep.py and run.py run 288 RL runs of 2M steps each, nominal and blocked (h = 0.55), through the chunk adapters of steering.py: the residual a = clip(Phi(s, w) + beta y, -1, 1) and the noise (DSRL) a = Phi(s, b y) with b y in [-b, b]^16. NavBatch (env.py) rolls out MuJoCo 3.5 in C threads. probe.py inverts the flow and refines the box with Adam to get the distance e_b(s, a). report.py writes results/summary.json, figures and tables from the oracle and the probe. tb.py writes TensorBoard events for 290 run dirs." width="920">
+</p>
+
+*Read from left to right along the middle row. The oracle in the top row and the probe both feed the report; the frame holds the two chunk adapters of steering.py.*
 
 ### 3.2 Task
 
@@ -218,6 +206,15 @@ Episode i uses the same start and goal in every method.
 | CPU tests | Any Linux or macOS CPU; runs 24 tests in 27 to 89 s |
 | Full sweep | One GPU node with 4 GPUs and 128 CPU cores (`slurms/flow_rl_steering.sh`, ~2 h wall-clock for 288 runs) |
 | Storage | Set `IMV_DATA` via `tools/env.sh` for checkpoints, raw run JSONs and TensorBoard logs |
+| Trained weights | Both base policies and all RL runs of the main sweep are public: [`anatolicvs/flow-rl-steering-point-robot`](https://huggingface.co/anatolicvs/flow-rl-steering-point-robot/tree/200672cb16bec0be8bafb5c9d54e3f32dfafab19), commit `200672c` |
+
+Fetch them instead of training, then check each file against `backup.json`:
+
+```bash
+hf download anatolicvs/flow-rl-steering-point-robot --revision 200672cb16bec0be8bafb5c9d54e3f32dfafab19 \
+  --local-dir $IMV_DATA/flow_rl_steering/main
+pixi run --frozen -e publish python tools/hf_backup.py verify $IMV_DATA/flow_rl_steering/main
+```
 
 ## 5. Quickstart
 

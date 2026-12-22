@@ -27,14 +27,11 @@ Job 26013791 gave the same 50,346 values, except the times (section 11).
 If you knew the path, each landmark would be a small, separate problem (L14 p17).
 FastSLAM guesses the path with particles. Each particle then maps each landmark with its own 2x2 EKF (L14 p20).
 
-```mermaid
-flowchart LR
-    P["SLAM posterior<br/>p(x_1:t, l_1..l_M ∣ z, u)"] -->|"Rao-Blackwellization<br/>L14 p12-p19"| A["path posterior<br/>p(x_1:t ∣ z, u)<br/>N particles"]
-    P --> B["landmark 1<br/>p(l_1 ∣ x_1:t, z)<br/>2x2 EKF"]
-    P --> C["landmark 2<br/>2x2 EKF"]
-    P --> D["landmark M<br/>2x2 EKF"]
-    A -.->|"each particle carries<br/>its own M EKFs"| B
-```
+<p align="center">
+  <img src="assets/flow_fun-landmark-slam-factorization.png" alt="The SLAM posterior p(x_1:t, l_1..l_M | z, u) splits by Rao-Blackwellization (L14 p12-p19) into the path posterior p(x_1:t | z, u), held by N particles, and one small posterior for each landmark: landmark 1 is p(l_1 | x_1:t, z), a 2x2 EKF, and so are landmark 2 up to landmark M. Each particle carries its own M EKFs." width="690">
+</p>
+
+*Read from the top: the arrow down the left is the Rao-Blackwellization; the dashed arrow says that each particle carries its own M EKFs.*
 
 ```math
 \textcolor{#3078db}{p(x_{1:t}, l_{1:M} \mid z_{1:t}, u_{1:t})} = \textcolor{#3078db}{p(x_{1:t} \mid z_{1:t}, u_{1:t})} \textcolor{#7d6cc4}{\prod_{i=1}^{M}} \textcolor{#3078db}{p(l_i \mid x_{1:t}, z_{1:t})}
@@ -170,21 +167,11 @@ Drag the numbers in [`interactive_math/foundations/05_gaussians.py`](../../inter
 
 Move every particle, let every particle update its own map, then keep the good particles.
 
-```mermaid
-flowchart TD
-    S["particle set at t-1<br/>N x (pose, M landmark EKFs, weight)"] --> P["1. sample a pose for each particle<br/>x_t ~ p(x_t ∣ x_t-1, u_t)<br/>Alg. p2 line 4, L06 p24"]
-    P --> R{"for each reading<br/>(id j, range, bearing)"}
-    R -->|"landmark j new"| I["2a. initialize mean and covariance<br/>mu = h^-1(z, x), Sigma = H^-1 R H^-T<br/>weight factor p0 (Alg. p2 lines 7-10)"]
-    R -->|"landmark j seen before"| U["2b. EKF update of landmark j<br/>Q = H Sigma H^T + R<br/>w = w * N(z - h; 0, Q) (Alg. p4 lines 12-18)"]
-    I --> E["estimate: weighted mean and covariance<br/>(ours, for NEES)"]
-    U --> E
-    E --> D{"resampling policy"}
-    D -->|"always (course)"| X["3. SUS: N pointers, one random number<br/>copy the maps of the drawn particles<br/>L09 p25, sheet 09 (c)"]
-    D -->|"n_eff below N/2 (L15 p35)"| X
-    D -->|"else"| K["keep the weights"]
-    X --> S2["particle set at t"]
-    K --> S2
-```
+<p align="center">
+  <img src="assets/flow_fun-landmark-slam-step.png" alt="Start from the particle set at t-1: N times a pose, M landmark EKFs and a weight. 1 sample a pose for each particle, x_t ~ p(x_t | x_t-1, u_t) (Alg. p2 line 4, L06 p24). For each reading (id j, range, bearing): if landmark j is new, 2a initializes its mean mu = h^-1(z, x) and its covariance Sigma = H^-1 R H^-T with the weight factor p0 (Alg. p2 lines 7-10); if it was seen before, 2b runs the EKF update with Q = H Sigma H^T + R and w = w * N(z - h; 0, Q) (Alg. p4 lines 12-18). Our code then computes the estimate, the weighted mean and covariance, for NEES. The resampling policy decides: always (the course) or when n_eff is below N/2 (L15 p35), 3 SUS draws N pointers with one random number and copies the maps of the drawn particles (L09 p25, sheet 09 (c)); else the weights stay. The result is the particle set at t." width="920">
+</p>
+
+*Read the top row from left to right, then down: a new landmark is initialized, a known one gets an EKF update, and the policy decides whether SUS resamples.*
 
 ### 3.2 What each filter stores
 
@@ -200,19 +187,11 @@ $`n`$ is the map size. Both filters give a landmark a slot at its first reading 
 
 ### 3.3 Files
 
-```mermaid
-flowchart LR
-    CD["course_data.py<br/>read_data.py port"] --> DEMO["demo.py<br/>sheet 09 on the course data"]
-    SIM["simulator.py<br/>worlds with ground truth"] --> EXP["experiments.py<br/>7 experiments, process pool"]
-    MOD["models.py<br/>motion, sensor, Jacobians"] --> FS["fastslam.py<br/>FastSLAM1, FastSLAM1ML, SUS"]
-    MOD --> EKF["ekf_slam.py<br/>EKFSLAM, EKFSLAMNN, noise fit"]
-    FS --> EXP
-    EKF --> EXP
-    MET["metrics.py<br/>ATE, RMSE, NEES"] --> EXP
-    REPO["_repo.py<br/>wrap_angle, ATE, compute_nees<br/>from pora_solutions and isaac-sim"] --> MET
-    EXP --> PL["plots.py<br/>figures/0*.png"]
-    EXP --> J["figures/landmark_slam_results.json"]
-```
+<p align="center">
+  <img src="assets/flow_fun-landmark-slam-files.png" alt="models.py (motion, sensor, Jacobians) feeds fastslam.py (FastSLAM1, FastSLAM1ML, SUS) and ekf_slam.py (EKFSLAM, EKFSLAMNN, noise fit). _repo.py takes wrap_angle, ATE and compute_nees from pora_solutions and isaac-sim and feeds metrics.py (ATE, RMSE, NEES). fastslam.py, ekf_slam.py, simulator.py (worlds with ground truth) and metrics.py feed experiments.py (7 experiments, process pool), which feeds plots.py (figures/0*.png) and writes figures/landmark_slam_results.json. Apart from that, course_data.py (a port of read_data.py) feeds demo.py, which runs sheet 09 on the course data." width="740">
+</p>
+
+*Read from left to right: four files feed experiments.py, which gives the plots and the results file. course_data.py and demo.py at the bottom right run on their own.*
 
 | Reused from the repository (import, no copy) | Source |
 |---|---|

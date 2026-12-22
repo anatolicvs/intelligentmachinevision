@@ -1,7 +1,8 @@
 """Run the cells of an interactive_math notebook in Jupyter or on Kaggle, without marimo (ours, Apache-2.0).
 
 The marimo notebooks of interactive_math use a small part of marimo and wigglystuff:
-`mo.md`, `mo.vstack`, `mo.hstack`, `mo.accordion`, `mo.state`, `mo.ui.checkbox`, `mo.ui.anywidget`,
+`mo.md`, `mo.vstack`, `mo.hstack`, `mo.accordion`, `mo.state`, `mo.mermaid`, `mo.ui.checkbox`, `mo.ui.radio`,
+`mo.ui.array`, `mo.ui.anywidget`,
 `TangleLatex` (a formula with draggable numbers) and `ObservablePlot` (Observable Plot code with Python data).
 This module gives the same names, so the cells of a notebook run unchanged in a Jupyter kernel.
 
@@ -76,6 +77,22 @@ class Md:
         show(self.tree())
 
 
+class Html:
+    """`mo.Html`: raw HTML, for example an inline SVG flow figure."""
+
+    def __init__(self, text: str):
+        self.text = str(text)
+
+    def tree(self):
+        return {"t": "html", "text": self.text}
+
+    def style(self, *_args, **_kwargs):
+        return self
+
+    def _ipython_display_(self):
+        show(self.tree())
+
+
 class Stack:
     def __init__(self, items, direction: str, **_layout):
         self.items, self.direction = list(items), direction
@@ -115,6 +132,88 @@ class Checkbox:
         show(self.tree())
 
 
+class Radio:
+    """`mo.ui.radio`: no click here. Set `.value` to one of the options in code and run the cells again."""
+
+    def __init__(self, options, value=None, label: str = "", **_options):
+        self.options = list(options.keys() if isinstance(options, dict) else options)
+        self.label, self.value = label, value
+
+    def tree(self):
+        letters = "ABCDEFGH"
+        rows = "\n".join(f"- {letters[i]}. {o}" for i, o in enumerate(self.options))
+        return {"t": "md", "text": f"{self.label}\n\n{rows}"}
+
+    def _ipython_display_(self):
+        show(self.tree())
+
+
+class Array:
+    """`mo.ui.array`: a list of UI elements. `.value` is the list of their values."""
+
+    def __init__(self, elements, label: str = "", **_options):
+        self.elements, self.label = list(elements), label
+
+    @property
+    def value(self):
+        return [e.value for e in self.elements]
+
+    def __getitem__(self, i):
+        return self.elements[i]
+
+    def __len__(self):
+        return len(self.elements)
+
+    def tree(self):
+        items = ([{"t": "md", "text": self.label}] if self.label else []) + [to_tree(e) for e in self.elements]
+        return {"t": "stack", "dir": "v", "items": items}
+
+    def _ipython_display_(self):
+        show(self.tree())
+
+
+_MERMAID_EDGE = re.compile(r"^(\w+)\s*-->\s*(\w+)$")
+_MERMAID_NODE = re.compile(r'^(\w+)\(?\["(.*)"\]\)?$')
+
+
+def mermaid_table(code: str) -> str:
+    """The dependency map of `map_mermaid()` as a Markdown table: no JavaScript, so it shows on a static page.
+
+    Other Mermaid code stays a code block.
+    """
+    labels, parents, order = {}, {}, []
+    for line in code.splitlines()[1:]:
+        line = line.strip()
+        if m := _MERMAID_EDGE.match(line):
+            parents.setdefault(m.group(2), []).append(m.group(1))
+        elif m := _MERMAID_NODE.match(line):
+            labels[m.group(1)] = m.group(2).replace("|", "\\|")
+            order.append(m.group(1))
+    if not order or not code.lstrip().startswith("graph"):
+        return "```mermaid\n" + code + "\n```"
+    needed = {p for ps in parents.values() for p in ps}
+    short = {n: (n if re.match(r"T\d+:", labels[n]) else labels[n]) for n in order}   # a truth by its id
+    rows = ["| Box of the map | Rests on |", "|:---|:---|"]
+    for n in order:
+        rests = ", ".join(short.get(p, p) for p in parents.get(n, [])) or "given"
+        rows.append(f"| {labels[n]}{' (goal)' if n not in needed else ''} | {rests} |")
+    return ("This page shows the map as a table. Each arrow of the map is one entry under *Rests on*.\n\n"
+            + "\n".join(rows))
+
+
+class Mermaid:
+    """`mo.mermaid`: a dependency map shows as a Markdown table (`mermaid_table`), other diagrams as code."""
+
+    def __init__(self, diagram: str):
+        self.code = textwrap.dedent(diagram).strip()
+
+    def tree(self):
+        return {"t": "md", "text": mermaid_table(self.code)}
+
+    def _ipython_display_(self):
+        show(self.tree())
+
+
 def _state(initial):
     """`mo.state`: a getter and a setter. Without marimo, a set does not run other cells."""
     box = {"value": initial}
@@ -130,11 +229,13 @@ def _state(initial):
 
 mo = SimpleNamespace(
     md=Md,
+    Html=Html,
     vstack=lambda items, **kw: Stack(items, "v", **kw),
     hstack=lambda items, **kw: Stack(items, "h", **kw),
     accordion=Accordion,
     state=_state,
-    ui=SimpleNamespace(anywidget=lambda widget: widget, checkbox=Checkbox),
+    mermaid=Mermaid,
+    ui=SimpleNamespace(anywidget=lambda widget: widget, checkbox=Checkbox, radio=Radio, array=Array),
 )
 
 
@@ -297,6 +398,8 @@ def show(node) -> None:
         display(Markdown(node["text"]))
     elif kind == "tex":
         display(Markdown(_tex_markdown(node)))
+    elif kind == "html":
+        display(HTML(node["text"]))
     elif kind == "plot":
         display(HTML(browser_html({"t": "stack", "dir": "v", "items": [node]})))
     elif kind == "stack":
@@ -339,6 +442,8 @@ _JS = r"""
     const draw = async (node, el) => {
       if (node.t === "md") {
         const div = document.createElement("div"); div.innerHTML = md(node.text); el.appendChild(div);
+      } else if (node.t === "html") {
+        const div = document.createElement("div"); div.innerHTML = node.text; el.appendChild(div);
       } else if (node.t === "tex") {
         const div = document.createElement("div"); div.innerHTML = tex(node.latex, true);
         if (node.notes.length) {
@@ -568,8 +673,11 @@ def value_of(namespace: dict, name: str):
     return scalar_values(namespace, [name]).get(name)
 
 
-def check_values(expected: dict, namespace: dict, rel: float = 1e-9, abs_: float = 1e-9) -> dict:
-    """Compare the values of this run with the values of the marimo notebook (start values of all numbers)."""
+def check_values(expected: dict, namespace: dict, rel: float = 1e-4, abs_: float = 1e-9) -> dict:
+    """Compare the values of this run with the values of the marimo notebook (start values of all numbers).
+
+    rel = 1e-4: ill-conditioned demos (normal equations) change in the fifth digit with the BLAS build.
+    """
     rows, report = [], {}
     for name, want in expected.items():
         got = value_of(namespace, name)

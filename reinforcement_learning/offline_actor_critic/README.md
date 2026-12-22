@@ -32,17 +32,11 @@ The notebook [`offline_actor_critic.ipynb`](offline_actor_critic.ipynb) illustra
 
 ## Core Architecture
 
-```mermaid
-flowchart LR
-    D["OGBench offline dataset<br/>1M transitions per task"] --> A1["SAC+BC<br/>Q max + alpha * BC MSE"]
-    D --> A2["IQL<br/>Expectile V + AWR actor"]
-    D --> A3["FQL<br/>10-step flow + 1-step distill"]
-    A1 --> L["experiments.py launch<br/>4 GPUs with CUDA MPS"]
-    A2 --> L
-    A3 --> L
-    L --> SEL["experiments.py select<br/>best alpha on seeds 0, 1"]
-    SEL --> REP["report.py<br/>held-out seeds 10 to 15,<br/>cluster bootstrap, figures"]
-```
+<p align="center">
+  <img src="assets/flow_rl-offline-actor-critic-sweep.png" alt="The OGBench offline dataset has 1M transitions per task. Three agents learn from it: SAC+BC (Q max + alpha * BC MSE), IQL (expectile V and an AWR actor) and FQL (a 10-step flow and a 1-step distill). experiments.py launch runs them on 4 GPUs with CUDA MPS. experiments.py select picks the best alpha on seeds 0 and 1. report.py uses the held-out seeds 10 to 15, the cluster bootstrap and the figures." width="770">
+</p>
+
+*Read from left to right: one dataset, three agents, one launch, then the selection seeds and the report seeds.*
 
 All three agents use two critics $`Q_{\phi_1}, Q_{\phi_2}`$ and target networks $`\bar Q_1, \bar Q_2`$ with Polyak rate 0.005.
 

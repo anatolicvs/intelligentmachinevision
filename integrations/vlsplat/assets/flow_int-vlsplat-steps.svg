@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 1774" width="1140" height="1774" role="img" aria-labelledby="int-vlsplat-steps-title int-vlsplat-steps-desc">
+<title id="int-vlsplat-steps-title">Inside steps 0 to 3 of VL-Splat</title>
+<desc id="int-vlsplat-steps-desc">Step 0: images/ give sam3_masks/ and sam3_json/ with the labels of 14 prompts, and sam2_masks/ with automatic masks; merge_sam2_sam3.py merges them into object_mask/ and object_mask_json/. Step 1, iterations 0 to 15000: 3DGS with a feature f for each Gaussian, render F and compare it with object_mask, then ProtoNCE on f with Hungarian labels, CE and clustering on C. Step 2: group = argmax f . C_k; a group is eligible with at least 100 Gaussians at cos &gt;= 0.9; the anisotropic graph of Eq. 1 gives pieces, 90 % mass and a box; view votes give the class and a target for a thing class. Step 3, iterations 15000 to 30000: every 500 iterations refit the boxes, then intra (G_in, G_add in the box), inter (groups of no node in the expanded box), and the CLIP gate of Eq. 5 with the feature update of Eq. 6.</desc>
+<defs><marker id="int-vlsplat-steps-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="26.0" y="22.0" width="808.0" height="654.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="430.0" y="66.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">Step 0</text>
+<rect x="306.0" y="694.0" width="808.0" height="340.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="334.0" y="738.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b">Step 1: 0 to 15000</text>
+<rect x="26.0" y="1052.0" width="1088.0" height="340.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="570.0" y="1096.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">Step 2</text>
+<rect x="26.0" y="1410.0" width="1088.0" height="296.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="570.0" y="1454.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">Step 3: 15000 to 30000</text>
+<path d="M210.0 146.0 L376.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M210.0 146.0 L280.0 146.0 Q290.0 146.0 290.0 156.0 L290.0 494.0 Q290.0 504.0 300.0 504.0 L376.0 504.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M480.0 146.0 L656.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M480.0 504.0 L560.0 504.0 Q570.0 504.0 570.0 494.0 L570.0 156.0 Q570.0 146.0 580.0 146.0 L656.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M490.0 818.0 L646.0 818.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M770.0 818.0 L926.0 818.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M930.0 1176.0 L774.0 1176.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M650.0 1176.0 L494.0 1176.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M370.0 1176.0 L214.0 1176.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M210.0 1534.0 L366.0 1534.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M490.0 1534.0 L646.0 1534.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M770.0 1534.0 L926.0 1534.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M710.0 310.0 L710.0 754.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M990.0 982.0 L990.0 1112.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<path d="M150.0 1340.0 L150.0 1470.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vlsplat-steps-head)"/>
+<rect x="90.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(109.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 32 H32 L40 20 H60 L68 32 H90 V82 H10 Z"/><circle cx="50" cy="56" r="17" fill="#db6a2a"/><circle cx="50" cy="56" r="7"/><path d="M76 42 H82" stroke-width="4"/></g></g>
+<text x="150" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">images/</text>
+<rect x="380.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(396.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="80" height="76" rx="4" stroke-dasharray="9 7" stroke-width="4"/><path d="M30 74 C22 58 30 34 48 30 C66 26 78 40 72 56 C68 68 60 76 46 78 C38 79 33 78 30 74 Z" fill="#fff"/></g></g>
+<text x="430" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">SAM3 masks</text>
+<text x="430" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">sam3_masks/, sam3_json/</text>
+<text x="430" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">labels of 14 prompts</text>
+<rect x="380.0" y="454.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(396.0 470.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="80" height="76" rx="4" stroke-dasharray="9 7" stroke-width="4"/><path d="M30 74 C22 58 30 34 48 30 C66 26 78 40 72 56 C68 68 60 76 46 78 C38 79 33 78 30 74 Z" fill="#fff"/></g></g>
+<text x="430" y="604.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">SAM2 masks</text>
+<text x="430" y="630.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">sam2_masks/</text>
+<text x="430" y="654.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">automatic masks</text>
+<rect x="660.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(676.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="80" height="76" rx="4" stroke-dasharray="9 7" stroke-width="4"/><path d="M30 74 C22 58 30 34 48 30 C66 26 78 40 72 56 C68 68 60 76 46 78 C38 79 33 78 30 74 Z" fill="#fff"/></g></g>
+<text x="710" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Object masks</text>
+<text x="710" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">object_mask/ + json</text>
+<text x="710" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">merge_sam2_sam3.py</text>
+<rect x="370.0" y="758.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(389.2 777.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="3.5"><ellipse cx="36" cy="40" rx="24" ry="12" transform="rotate(-30 36 40)" fill="#fff" fill-opacity="0.35"/><ellipse cx="62" cy="36" rx="20" ry="10" transform="rotate(25 62 36)" fill="#fff" fill-opacity="0.5"/><ellipse cx="50" cy="62" rx="28" ry="13" transform="rotate(10 50 62)" fill="#fff" fill-opacity="0.3"/><ellipse cx="30" cy="70" rx="14" ry="8" transform="rotate(50 30 70)" fill="#fff" fill-opacity="0.6"/><ellipse cx="72" cy="66" rx="15" ry="9" transform="rotate(-40 72 66)" fill="#fff" fill-opacity="0.45"/></g></g>
+<text x="430" y="918.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">3DGS + feature</text>
+<text x="430" y="944.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">f per Gaussian</text>
+<rect x="650.0" y="758.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(669.2 777.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 50 C24 20 76 20 94 50 C76 80 24 80 6 50 Z"/><circle cx="50" cy="50" r="17" fill="#fff"/><circle cx="50" cy="50" r="7" fill="#f2b200" stroke="none"/></g></g>
+<g transform="translate(746.0 838.0) scale(1.0909)"><rect x="0" y="0" width="44" height="44" rx="7" fill="#2b2b2b" stroke="#fff" stroke-width="2"/><rect x="10" y="10" width="24" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 4 V10 M14 34 V40 M4 14 H10 M34 14 H40 M22 4 V10 M22 34 V40 M4 22 H10 M34 22 H40 M30 4 V10 M30 34 V40 M4 30 H10 M34 30 H40" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="22" y="25.5" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">GPU</text></g>
+<text x="710" y="918.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Render F</text>
+<text x="710" y="944.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">compare with object_mask</text>
+<rect x="930.0" y="758.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(949.2 777.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 18 H22 L54 50 L22 82 H80" stroke-width="7"/></g></g>
+<text x="990" y="918.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">ProtoNCE on f</text>
+<text x="990" y="944.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Hungarian labels, CE</text>
+<text x="990" y="968.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">clustering on C</text>
+<rect x="930.0" y="1116.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(949.2 1135.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="58" width="36" height="30" rx="3"/><rect x="54" y="58" width="36" height="30" rx="3"/><rect x="32" y="18" width="36" height="30" rx="3"/></g></g>
+<text x="990" y="1276.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Groups</text>
+<text x="990" y="1302.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">argmax f . C_k</text>
+<rect x="650.0" y="1116.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(669.2 1135.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14 H92 L60 52 V84 L40 92 V52 Z"/></g></g>
+<text x="710" y="1276.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Eligible</text>
+<text x="710" y="1302.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">&gt;= 100 Gaussians</text>
+<text x="710" y="1326.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">with cos &gt;= 0.9</text>
+<rect x="370.0" y="1116.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(389.2 1135.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 24 L50 52 L78 20 M50 52 L18 80 M50 52 L82 78 M20 24 L18 80" stroke-width="4"/><circle cx="20" cy="24" r="9" fill="#fff" stroke="none"/><circle cx="78" cy="20" r="9" fill="#fff" stroke="none"/><circle cx="50" cy="52" r="9" fill="#fff" stroke="none"/><circle cx="18" cy="80" r="9" fill="#fff" stroke="none"/><circle cx="82" cy="78" r="9" fill="#fff" stroke="none"/></g></g>
+<text x="430" y="1276.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Anisotropic graph</text>
+<text x="430" y="1302.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Eq. 1: pieces, 90 % mass</text>
+<text x="430" y="1326.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">box</text>
+<rect x="90.0" y="1116.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(109.2 1135.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="24" r="6" fill="#fff"/><path d="M32 24 H86"/><circle cx="18" cy="50" r="6" fill="#fff"/><path d="M32 50 H72"/><circle cx="18" cy="76" r="6" fill="#fff"/><path d="M32 76 H80"/></g></g>
+<g transform="translate(186.0 1196.0) scale(1.0909)"><rect x="0" y="0" width="44" height="44" rx="7" fill="#2b2b2b" stroke="#fff" stroke-width="2"/><rect x="10" y="10" width="24" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 4 V10 M14 34 V40 M4 14 H10 M34 14 H40 M22 4 V10 M22 34 V40 M4 22 H10 M34 22 H40 M30 4 V10 M30 34 V40 M4 30 H10 M34 30 H40" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="22" y="25.5" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">GPU</text></g>
+<text x="150" y="1276.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">View votes</text>
+<text x="150" y="1302.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">class</text>
+<text x="150" y="1326.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">target if thing class</text>
+<rect x="90.0" y="1474.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(109.2 1493.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 40 C72 18 40 10 22 30 M20 60 C28 82 60 90 78 70"/><path d="M80 18 V40 H58 M20 82 V60 H42"/></g></g>
+<text x="150" y="1634.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Refit boxes</text>
+<text x="150" y="1660.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">every 500 it.</text>
+<rect x="370.0" y="1474.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(389.2 1493.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="26"/><path d="M62 62 L88 88" stroke-width="9"/></g></g>
+<text x="430" y="1634.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Intra</text>
+<text x="430" y="1660.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">G_in, G_add in box</text>
+<rect x="650.0" y="1474.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(669.2 1493.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="70" r="7" fill="#fff" stroke="none"/><circle cx="30" cy="52" r="5" fill="#fff" stroke="none"/><circle cx="42" cy="66" r="5" fill="#fff" stroke="none"/><circle cx="50" cy="40" r="7" fill="#fff" stroke="none"/><circle cx="60" cy="58" r="5" fill="#fff" stroke="none"/><circle cx="70" cy="30" r="5" fill="#fff" stroke="none"/><circle cx="80" cy="48" r="7" fill="#fff" stroke="none"/><circle cx="36" cy="34" r="5" fill="#fff" stroke="none"/><circle cx="64" cy="78" r="5" fill="#fff" stroke="none"/><circle cx="84" cy="70" r="7" fill="#fff" stroke="none"/><circle cx="24" cy="30" r="5" fill="#fff" stroke="none"/><circle cx="52" cy="84" r="5" fill="#fff" stroke="none"/><circle cx="14" cy="50" r="7" fill="#fff" stroke="none"/><circle cx="88" cy="24" r="5" fill="#fff" stroke="none"/></g></g>
+<text x="710" y="1634.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Inter</text>
+<text x="710" y="1660.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">groups of no node</text>
+<text x="710" y="1684.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">in the expanded box</text>
+<rect x="930.0" y="1474.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(949.2 1493.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L86 20 V48 C86 70 70 86 50 94 C30 86 14 70 14 48 V20 Z" fill="#fff"/><path d="M34 50 L46 62 L68 38" stroke="#3f3f3f" stroke-width="8"/></g></g>
+<g transform="translate(1026.0 1554.0) scale(1.0909)"><rect x="0" y="0" width="44" height="44" rx="7" fill="#2b2b2b" stroke="#fff" stroke-width="2"/><rect x="10" y="10" width="24" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 4 V10 M14 34 V40 M4 14 H10 M34 14 H40 M22 4 V10 M22 34 V40 M4 22 H10 M34 22 H40 M30 4 V10 M30 34 V40 M4 30 H10 M34 30 H40" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="22" y="25.5" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">GPU</text></g>
+<text x="990" y="1634.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">CLIP gate</text>
+<text x="990" y="1660.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Eq. 5</text>
+<text x="990" y="1684.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">feature update, Eq. 6</text>
+<g transform="translate(90 1724.0) scale(0.8636)"><rect x="0" y="0" width="44" height="44" rx="7" fill="#2b2b2b" stroke="#fff" stroke-width="2"/><rect x="10" y="10" width="24" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 4 V10 M14 34 V40 M4 14 H10 M34 14 H40 M22 4 V10 M22 34 V40 M4 22 H10 M34 22 H40 M30 4 V10 M30 34 V40 M4 30 H10 M34 30 H40" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="22" y="25.5" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">GPU</text></g>
+<text x="138" y="1750.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="18" fill="#1b1b1b">runs on a GPU</text>
+</svg>

@@ -33,23 +33,11 @@ Everything in this directory is ours. The submodules `third_party/exploy` and `t
 
 ## Core Architecture
 
-```mermaid
-flowchart TD
-  CKPT["model_11999.pt<br/>trained actor, 84 -> 128 -> 128 -> 128 -> 20"]
-  ENV["mjlab play environment<br/>Mjlab-Velocity-Flat-Digit-V3, 1 world, CPU"]
-  CKPT --> LOAD["digit_export.build_policy_bundle<br/>runner.load + weight check"]
-  ENV --> LOAD
-  LOAD --> EXP["export_trained_policy.py<br/>exploy export_environment_as_onnx"]
-  EXP --> ONNX["digit_v3_flat_policy.onnx<br/>217 kB, 9 inputs, 7 outputs"]
-  ONNX --> EV["exploy evaluate()<br/>2 episodes x 100 steps"]
-  ONNX --> V1["verify: parity<br/>N states, PyTorch against ONNX Runtime"]
-  ONNX --> V2["verify: rollouts<br/>same seed, PyTorch and ONNX drive the simulator"]
-  ONNX --> V3["verify: latency<br/>1 CPU thread"]
-  ONNX --> V4["verify: cross-check<br/>obs output -> mjlab policy-only file"]
-  ONNX --> CPP["C++ OnnxRLController<br/>loopback, 100 cycles"]
-  CPP --> CHK["check_cpp_loopback.py<br/>C++ numbers against Python"]
-  ONNX --> T["tests/test_exported_artifact.py<br/>ONNX Runtime only"]
-```
+<p align="center">
+  <img src="assets/flow_int-exploy-architecture.png" alt="The checkpoint model_11999.pt holds the trained actor (84 -&gt; 128 -&gt; 128 -&gt; 128 -&gt; 20). With the mjlab play environment Mjlab-Velocity-Flat-Digit-V3 (1 world, CPU), digit_export.build_policy_bundle loads it with runner.load and a weight check. export_trained_policy.py calls exploy export_environment_as_onnx and writes digit_v3_flat_policy.onnx: 217 kB, 9 inputs, 7 outputs. Seven checks use the file: the exploy evaluate() with 2 episodes x 100 steps; parity on N states, PyTorch against ONNX Runtime; rollouts with the same seed, where PyTorch and ONNX drive the simulator; latency on 1 CPU thread; a cross-check of the obs output against the mjlab policy-only file; the C++ OnnxRLController in a loopback of 100 cycles, which check_cpp_loopback.py compares with Python; and tests/test_exported_artifact.py with ONNX Runtime only." width="920">
+</p>
+
+*Read the top row from left to right. The arrows under the ONNX file fan out to the checks in the middle row; the C++ controller has its own check below.*
 
 | Check | Question | Pass rule |
 |---|---|---|

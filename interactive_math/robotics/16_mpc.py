@@ -357,6 +357,132 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "MPC: plan, apply first input, repeat",
+         "MPC solves an N-step plan from the measured state, applies only its first input, then plans again."),
+        ("T2", "Best cost: today plus best tomorrow",
+         r"Bellman: the best cost $V_k$ from plan step $k$ obeys $V_k(x) = \min_u \big(c(x, u) + V_{k+1}(x')\big)$, "
+         r"where $u$ leads from $x$ to $x'$."),
+        ("T3", "Parabola on an interval: clip vertex",
+         r"On an interval $[l, h]$, the parabola $a u^2 + b u$ with $a > 0$ is lowest at its vertex $-b/(2a)$ "
+         r"clipped to $[l, h]$."),
+        ("T4", "Speed changes by u per step",
+         r"In the model of this notebook, $v_{t+1} = v_t + u_t$: each step changes the speed by exactly the input."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("K", "Riccati recursion gives the plan gains", ["T2"]),
+        ("L", "Loop runs the first plan gain", ["K", "T1"]),
+        ("D", "DARE tail: every horizon gives LQR", ["K", "L"]),
+        ("C", "No later limit: MPC equals clip", ["D", "T3"]),
+        ("G", "Longer plan brakes early, overshoots less", ["C", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "LQR gives a price matrix P∞. What does xᵀP∞x tell you about a state x?",
+         "The lowest total cost from x", ["The cost of the next step from x", "The cost of the next N steps from x"],
+         r"$P_\infty$ is the limit of the Riccati steps. Each step adds one step of horizon, so the limit covers "
+         "the whole future. The trap 'next N steps' mixes up the infinite price with a plan of N steps. "
+         "If this was new, read [LQR](15_lqr.py), section 2."),
+        ("footing", "A cart obeys p(t+1) = p(t) + v(t) and v(t+1) = v(t) + u(t). It starts at rest at p = 0. "
+                    "The inputs are u(0) = 1 and u(1) = 0. Where is it at t = 2?",
+         "1", ["1.5", "2"],
+         r"The input changes $v_1$ to 1, but $p_1 = p_0 + v_0 = 0$. Then $p_2 = p_1 + v_1 = 1$. "
+         "The answer 2 lets the input move the position at once. "
+         "The answer 1.5 uses the exact model of the LQR notebook. There the push moves the position in its own step. "
+         "If this was new, read [Minimum-norm solutions](../linear_algebra/05_minimum_norm_mpc.py), section 2."),
+        ("footing", "Which u with -1 ≤ u ≤ 1 makes (u - 3)² smallest?",
+         "1", ["3", "0", "-1"],
+         r"Without the limit, the slope $2(u - 3)$ is zero at $u = 3$. Across the whole interval the slope is negative, "
+         "so the parabola keeps falling up to the end u = 1. The answer 3 ignores the limit. "
+         "The answer 0 takes the middle of the interval. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        (1, "N = 2, θ = 0 and r = 10. The cart starts at x0 = (-5.5, 3). Which position does the loop approach?",
+         "27.5", ["0", "-2.5", "24.5"],
+         r"The gain $K^{(2)} = [0,\ 1/(1 + r)]$ brakes only the speed, by the factor $r/(1 + r)$ per step. "
+         r"The positions add up to $p_0 + v_0 (1 + r) = -5.5 + 3 \cdot 11 = 27.5$ (third derivation). "
+         "The answer 0 expects every MPC loop to reach the target. The answer 24.5 uses r in place of 1 + r."),
+        (1, "N = 3, r = 10 and θ = 0.5. How does the cost that the first plan promises compare with the loop's cost?",
+         "It promises less than the loop pays",
+         ["It promises more than the loop pays", "It promises what the loop pays"],
+         r"With $\theta \le 1$ the tail underprices the future. The plan promises 76.02, below $x_0^\top P_\infty x_0 = 78.06$. "
+         "No loop pays less than 78.06, and this one pays 78.53 (second derivation). "
+         r"The trap 'what the loop pays' holds only for $\theta = 1$. Then every $N$ gives LQR, and both are 78.06."),
+        (2, "At u_max = 0.2 and d = 10 you raise N from 1 to 15, one step at a time. What does the overshoot do?",
+         "It shrinks until N = 7, then stays flat",
+         ["It shrinks at every step up to N = 15", "It stays the same for every N", "It grows with N"],
+         "A longer plan sees the weak brakes earlier, so it stops pushing earlier. "
+         "The overshoot falls from 1.95 at N = 1 to 0.31 at N = 7. At the start values the top speed is 1.4. "
+         "Each step removes at most 0.2 of speed (T4), so braking takes 7 steps. "
+         "A plan of 7 steps sees the whole braking. The trap 'every step' misses this end."),
+        (2, "At u_max = 1 and d = 10 the limit binds only while the cart speeds up. "
+            "How do MPC and clipped LQR compare?",
+         "They move the same way", ["MPC passes the target by less", "MPC passes the target by more"],
+         "MPC differs from the clip only when a plan meets the limit after its first input. "
+         "Here the plans meet the limit only while the cart speeds up, and there both push with the full limit. "
+         "Otherwise the rest of the plan is LQR, and the limit cuts the parabola in u at the clip (T3). "
+         "The trap 'by less' expects MPC to win every time."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_dare_matches_scipy():
     # The Riccati fixed point against the Schur-method solver of scipy.
     A, B = cart_model()
@@ -624,6 +750,65 @@ def test_problem_4_cost_matches_the_lesson():
         assert np.all(plan_x <= upper) and np.all(plan_x >= lower)
 
 
+@app.function
+def test_quiz_answers():
+    # All tests here are deterministic: none can fail by chance.
+    # Footing: x0'P_inf x0 is the cost of the whole LQR future (3000 simulated steps), more than the cost of the
+    # next step and more than a plan of N = 3 steps without a tail promises.
+    s = numbers()
+    x0, r = np.array(s["x0"]), s["r"]
+    K, P = lqr_gain(r)
+    best = float(x0 @ P @ x0)
+    xs, us = run_feedback(x0, K, 3000)
+    assert abs(loop_stage_cost(xs, us, r) - best) < 1e-9 * best
+    assert float(x0 @ x0) + r * float(us[0]) ** 2 < best
+    assert plan_cost(x0, plan_inputs(x0, r, np.zeros((2, 2)), 3), r, np.zeros((2, 2))) < best
+    # Footing: from rest at p = 0 with u(0) = 1 and u(1) = 0 the Euler cart is at p = 1 at t = 2. The exact model
+    # of the LQR notebook (time step 1, B = (1/2, 1)) gives 1.5.
+    assert np.allclose(rollout((0.0, 0.0), [1.0, 0.0])[2], [1.0, 1.0])
+    A_exact, B_exact = np.array([[1.0, 1.0], [0.0, 1.0]]), np.array([0.5, 1.0])
+    assert abs((A_exact @ (A_exact @ np.zeros(2) + B_exact * 1.0))[0] - 1.5) < 1e-15
+    # Footing: on -1 <= u <= 1 the parabola (u - 3)^2 is lowest at the clipped vertex 1 (a grid of step 1e-4).
+    u = np.linspace(-1.0, 1.0, 20_001)
+    assert abs(u[np.argmin((u - 3.0) ** 2)] - 1.0) < 1e-12 and float(np.clip(3.0, -1.0, 1.0)) == 1.0
+    # Section 1: N = 2 without a tail approaches p0 + v0 (1 + r) = 27.5; p0 + v0 = -2.5 and p0 + v0 r = 24.5.
+    assert abs(two_step_stop(x0, r) - 27.5) < 1e-12
+    assert abs(run_feedback(x0, first_gain(np.zeros((2, 2)), r, 2), 2000)[0][-1, 0] - 27.5) < 1e-6
+    assert abs(x0[0] + x0[1] + 2.5) < 1e-12 and abs(x0[0] + x0[1] * r - 24.5) < 1e-12
+    # Section 1: N = 3, theta = 0.5 promises 76.02 < 78.06 = x0'P_inf x0 < 78.53, the cost the loop pays.
+    # With theta = 1 the promise and the pay both equal 78.06.
+    promise = plan_cost(x0, plan_inputs(x0, r, 0.5 * P, 3), r, 0.5 * P)
+    pays = loop_cost(x0, first_gain(0.5 * P, r, 3), r)
+    assert abs(promise - 76.02) < 0.005 and abs(best - 78.06) < 0.005 and abs(pays - 78.53) < 0.005
+    assert abs(plan_cost(x0, plan_inputs(x0, r, P, 3), r, P) - best) < 1e-9 * best
+    assert abs(loop_cost(x0, first_gain(P, r, 3), r) - best) < 1e-9 * best
+    # Section 2: at u_max = 0.2 and d = 10 the overshoot falls strictly from 1.95 (N = 1) to 0.31 (N = 7), then
+    # stays; the top speed of the default run (N = 6) is 1.4, and braking from it takes 7 steps.
+    runs = [run_limited_mpc((-10.0, 0.0), r, N, 0.2, s["long_2"])[0] for N in range(1, 16)]
+    peaks = [overshoot(xs) for xs in runs]
+    assert all(b < a - 1e-6 for a, b in zip(peaks[:7], peaks[1:7]))
+    assert all(abs(p - peaks[6]) < 1e-9 for p in peaks[6:])
+    assert abs(peaks[0] - 1.95) < 0.005 and abs(peaks[6] - 0.31) < 0.005
+    top = float(np.max(runs[5][:, 1]))
+    assert abs(top - 1.4) < 1e-9 and braking_steps(top, 0.2) == 7
+    # Section 2: at u_max = 1 and d = 10, MPC and clipped LQR move the same way for every N.
+    clip_x, _ = run_clipped_lqr((-10.0, 0.0), r, 1.0, s["long_2"])
+    for N in (1, 6, 15):
+        assert np.max(np.abs(run_limited_mpc((-10.0, 0.0), r, N, 1.0, s["long_2"])[0] - clip_x)) < 1e-9
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -667,15 +852,62 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The horizon: how far the plan looks
 
+    LQR finds one gain for the whole infinite future, but its problem has no motor limit.
+    A plan of a few steps can hold a limit (section 2). But is a short plan enough?
+    MPC (T1) plans $N$ steps from the measured state, applies the first input and plans again.
     At each step MPC solves one optimization problem from the measured state $x_0$:
 
     $$\min_{u_{0:N-1}} \sum_{k=0}^{N-1} \big(x_k^\top Q x_k + u_k^\top R u_k\big) + x_N^\top P x_N$$
 
     Call this cost $J$. The sum prices the next $N$ steps. The terminal cost $x_N^\top P x_N$ prices all later steps: the tail.
-    Without limits the best first input is a feedback, $u_0 = -K^{(N)} x_0$.
+    What must the tail know, and how long must the plan be?
+    Without limits the Riccati recursion (T2) gives the best first input as a feedback, $u_0 = -K^{(N)} x_0$.
     MPC applies only this input, measures again and plans again.
     So the loop is $x_{t+1} = (A - B K^{(N)})\,x_t$. Source: PoRA section 3.4.2, Equation 3.57.
 
@@ -861,11 +1093,26 @@ def _(best, growth, horizon, k_inf, k_n, loop_x, mo, p_inf, pays, promise, rho_i
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_horizon = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_horizon])
+    return (check_horizon,)
+
+
+@app.cell(hide_code=True)
+def _(check_horizon, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_horizon.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Input limits: plan with the limit
 
+    With the tail $P_\infty$, section 1 found that every horizon gives LQR. So why plan at all?
     A real motor has a limit: $|u_k| \le u_{\max}$. MPC adds the limit to the problem of section 1.
     A quadratic program (QP) solver then finds the plan, and $u_0$ becomes a nonlinear function of $x_0$.
+    Each step changes the speed by at most $u_{\max}$ (T4), so braking takes time.
     The tail cost $x^\top P_\infty x$ assumes braking without a limit.
     With the limit it underprices the tail, so $N$ matters again.
     As our own baseline, LQR clips its input: $u = \operatorname{clip}(-K_\infty x,\ -u_{\max},\ u_{\max})$.
@@ -1028,6 +1275,19 @@ def _(clip_u, clip_x, limits, mo, mpc_late, mpc_u, mpc_x):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_limits = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_limits])
+    return (check_limits,)
+
+
+@app.cell(hide_code=True)
+def _(check_limits, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_limits.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s = numbers()
     _xs, _us, _ = run_limited_mpc(_s["x0"], _s["r"], _s["N"], _s["u_max"], _s["steps"])
     _cost = loop_stage_cost(_xs, _us, _s["r"])
@@ -1035,6 +1295,7 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: the plan as one least-squares problem": mo.md(r"""
+            Why stack the plan? Each predicted state is linear in the inputs, so the whole cost is one sum of squares.
             The model gives each predicted state from $x_0$ and the inputs:
 
             $$x_k = A^k x_0 + \sum_{j=0}^{k-1} A^{k-1-j} B\, u_j, \qquad \text{so} \qquad \mathbf{x} = S_x x_0 + S_u \mathbf{u}.$$
@@ -1054,6 +1315,7 @@ def _(mo):
             Tests: `test_batch_plan_equals_the_riccati_recursion`, `test_plan_cost_equals_the_cost_to_go`.
             """),
             "Derivation: the Riccati recursion and the DARE terminal cost": mo.md(r"""
+            Why go backward? Bellman (T2): the best cost from plan step $k$ needs the best cost from step $k + 1$.
             Dynamic programming solves the same problem backward.
             Let $V_k(x) = x^\top P_k x$ be the best cost from plan step $k$ to step $N$, with $P_N = P$.
             One step back, the best input minimizes a quadratic in $u$:
@@ -1068,6 +1330,7 @@ def _(mo):
             If $P_N = P_\infty$, the fixed point of the DARE (PoRA Equation 3.22), each step returns $P_\infty$.
             Then $K^{(N)} = K_\infty$ for every $N$.
 
+            Why compare two tails? A smaller tail must give a smaller promise, and the monotone step shows it.
             The step is monotone in the Loewner order. Here $M \preceq M'$ means that $M' - M$ has no negative eigenvalue.
             For a gain $K$, let $M_K(P) = Q + K^\top R K + (A - BK)^\top P (A - BK)$. It grows with $P$.
             It also equals $P_k + (K - K_k)^\top (R + B^\top P B)(K - K_k)$ for $P = P_{k+1}$.
@@ -1085,6 +1348,7 @@ def _(mo):
             `test_plan_cost_brackets_the_best_cost`, `test_loop_cost_matches_a_long_run`, `test_rho_is_the_long_run_rate_not_a_step_factor`.
             """),
             "Derivation: why two steps without a tail stop short": mo.md(r"""
+            Why does the short plan ignore the position? The input changes the speed first (T4), and the position only one step later.
             Take $N = 2$ and $\theta = 0$. The cost is $x_0^\top x_0 + r u_0^2 + x_1^\top x_1 + r u_1^2$.
             The input $u_1$ only adds cost, so $u_1 = 0$.
             The input $u_0$ changes $v_1 = v_0 + u_0$, but not $p_1 = p_0 + v_0$.
@@ -1095,6 +1359,7 @@ def _(mo):
             Test: `test_two_step_plan_without_tail_stops_short`.
             """),
             "Derivation: input limits and the optimality conditions": mo.md(rf"""
+            Why can MPC and the clip agree? A parabola cut by limits is lowest at its clipped vertex (T3).
             With limits, the plan solves $\min J(\mathbf{{u}})$ subject to $-u_{{\max}} \le u_k \le u_{{\max}}$.
             $R = r > 0$ makes $J$ strictly convex, so it has exactly one minimizer.
             The KKT conditions hold at the minimizer. For a convex problem they also prove a minimum.
@@ -1107,7 +1372,7 @@ def _(mo):
             | at $-u_{{\max}}$ | $\ge 0$ |
 
             For $N = 1$ and $P = P_\infty$, $J$ is a parabola in $u_0$ with its lowest point at $-K_\infty x_0$.
-            The limits cut the parabola, so the best input is the clip. One-step MPC equals clipped LQR.
+            The limits cut the parabola, so the best input is the clip (T3). One-step MPC equals clipped LQR.
 
             The same holds for every $N$ at a state where the plan has no active limit after $u_0$.
             Remove the limits of $u_1, \dots, u_{{N-1}}$. The minimizer still meets the conditions of the table, so it stays.
@@ -1116,8 +1381,9 @@ def _(mo):
             MPC can differ from the clip only when its plan meets the limit after the first input.
             In section 2 at $u_{{\max}} = 1$ and $d = 10$, plans meet the limit only while the cart speeds up.
             There MPC and the clip both push with $u_{{\max}}$. So the two loops agree.
-            Braking from the speed $v$ takes at least $\lceil |v| / u_{{\max}} \rceil$ steps, because each step changes $v$ by at most $u_{{\max}}$.
+            Braking from the speed $v$ takes at least $\lceil |v| / u_{{\max}} \rceil$ steps, because each step changes $v$ by at most $u_{{\max}}$ (T4).
 
+            Why skip the solve near the target? There the limit cannot bind.
             Where $x^\top P_\infty x$ stays below `lqr_safe_level`, the LQR loop never asks for more than $u_{{\max}}$.
             There the best plan is plain LQR, so `run_limited_mpc` skips the solve.
 

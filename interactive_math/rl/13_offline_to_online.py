@@ -277,6 +277,125 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Bellman target: reward plus next value",
+         "The Bellman target of an action is its reward plus gamma times the value of the next state."),
+        ("T2", "Greedy: play the highest score",
+         "A greedy policy plays the action with the highest critic value."),
+        ("T3", "Entries learn only from their samples",
+         "A table critic changes an entry only when a batch holds that state and action."),
+        ("T4", "Independent variances add",
+         "The variance of a sum of independent random numbers is the sum of their variances."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("D", "Uneven correction makes the dip", ["T1", "T2", "T3"]),
+        ("C", "Chunks: fewer backups, no reaction", ["T1", "T4"]),
+        ("W", "Best of N picks lucky errors", ["T2", "T4"]),
+        ("G", "Three tools for the switch", ["D", "C", "W"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "An entry holds 0.5. Its reward is 0, the next state is worth 1, and gamma = 0.99. What is its target?",
+         "0.99", ["1", "0.5", "1.49"],
+         "The target is the reward plus gamma times the next value: 0 + 0.99 times 1 = 0.99 (T1). "
+         "The old entry 0.5 is not part of the target. It only moves toward it. "
+         "If this was new, read [TD learning](04_td_learning.py), section 1."),
+        ("footing", "Ten actions all have the true value 0, and each estimate has its own noise. Where is the largest estimate on average?",
+         "Above 0", ["Exactly at 0", "Below 0"],
+         "The maximum picks the draw with the luckiest noise. With ten standard normal errors, its mean is about 1.54 noise units. "
+         "The answer 0 assumes that the noise averages out in the maximum, as it does in the mean. "
+         "If this was new, read [Q-learning and the maximization bias](05_q_learning_double_q.py), section 2."),
+        ("footing", "During offline training, what corrects the critic on an action that no demonstration shows?",
+         "Nothing", ["Its Bellman target", "The penalty on the distance to the data"],
+         "No batch holds that action, so no target ever reaches its entry (T3). Its error stays as it was. "
+         "The penalty keeps the actor away from it, but it does not fix the critic. "
+         "If this was new, read [Offline actor-critic](12_offline_actor_critic.py), section 1."),
+        (1, "Critic too low: e_d = -0.6, e_u = -0.8. Raise rho from 0 to 0.5. What happens to the dip?",
+         "It disappears", ["It gets deeper", "It stays the same"],
+         "Offline data holds go on at every step. So the value of the goal travels back while the robot uses the tray. "
+         "The lowest success rises from about 1 % to 100 %. The tempting answer treats old data as a brake in every case."),
+        (1, "Critic too high: e_d = 0.6, e_u = 0.8. Raise rho from 0 to 0.9. What happens to the lowest success?",
+         "It falls from 27 % to 0 %", ["It rises to near 100 %", "It stays near 27 %"],
+         "Offline data never shows the tray, so only own trials remove its false promise (T3). "
+         "Each offline sample delays these trials. The tempting answer transfers the cure of the low critic to the high one."),
+        (2, "delta = 0.1 and kappa = 0.01. Which chunk length h gives the smallest error budget E(h)?",
+         "h = 5", ["h = 1", "h = 20"],
+         r"The rule $\sqrt{2\delta/\kappa} = \sqrt{20} \approx 4.5$, and the exact search gives $h = 5$. "
+         "The answer h = 1 counts only the missing reaction. h = 20 counts only the backups."),
+        (2, "Data actions are right with q = 0.8. How wrong is the plain 5-step target on average?",
+         "0.8 steps too low", ["0.8 steps too high", "No error at all"],
+         r"The error is $-(h-1)(1-q) = -4 \cdot 0.2 = -0.8$ steps. Each wrong data action costs a step that the policy would not pay. "
+         "The answer of no error holds only for the chunk critic, which takes all h actions as input."),
+        (3, "No holes, s = 1 and sigma = 1. Which share of the winner's promised value is real?",
+         "50 %", ["100 %", "71 %"],
+         r"The real share is $s^2/(s^2 + \sigma^2) = 1/2$ for every $N$. The variances of $x$ and the noise add (T4). "
+         r"71 % is $s/\sqrt{s^2 + \sigma^2}$, the share of the spread, not of the value."),
+        (3, "f = 0.01 and N = 64. How likely is it that at least one draw lies in a hole?",
+         "About 47 %", ["About 1 %", "About 64 %"],
+         r"$1 - (1 - f)^N = 1 - 0.99^{64} \approx 0.47$. The maximum then picks the hole (T2). "
+         "1 % is the chance of one draw. 64 % adds the chances of all draws, which counts overlaps twice."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_go_values_solve_the_bellman_equation():
     k, v = chain_task(), 1.0
     for s in range(k["H"] - 1, -1, -1):
@@ -456,6 +575,45 @@ def test_selection_kl_matches_a_finite_policy():
         assert abs(float(np.sum(pmf * np.log(pmf * M))) - selection_kl(n)) < 1e-2
 
 
+@app.function
+def test_quiz_answers():
+    k = chain_task()
+    # Footing: reward 0 plus gamma times the next value 1 is 0.99, the go value one step before the goal.
+    assert abs(0.0 + k["gamma"] * 1.0 - 0.99) < 1e-12 and abs(go_values()[-2] - 0.99) < 1e-12
+    # Footing: the largest of ten standard normal errors has the mean 1.54 (e_10), above 0.
+    assert f"{expected_max(10):.2f}" == "1.54"
+    # Footing: with only offline batches (rho = 1) the tray entry never moves from its offline value 0.5 + 0.3.
+    tray = run_switch(0.0, 0.3, 1.0)[1][0, :, :, 1]
+    assert np.allclose(tray, k["tray"] + 0.3, atol=1e-12)
+    # Section 1: too low (-0.6, -0.8): rho = 0 falls to about 1 %, rho = 0.5 keeps 100 %.
+    low = [dip_summary(run_switch(-0.6, -0.8, rho)[0][0])["low"] for rho in (0.0, 0.5)]
+    assert f"{100 * low[0]:.0f}" == "1" and f"{100 * low[1]:.0f}" == "100"
+    # Section 1: too high (0.6, 0.8): the lowest success falls from 27 % at rho = 0 to 0 % at rho = 0.9.
+    high = [dip_summary(run_switch(0.6, 0.8, rho)[0][0])["low"] for rho in (0.0, 0.9)]
+    assert f"{100 * high[0]:.0f}" == "27" and f"{100 * high[1]:.0f}" == "0"
+    # Section 2: delta = 0.1, kappa = 0.01: the best h is 5, the rule gives 4.5; q = 0.8, h = 5: 0.8 steps too low.
+    best, rule = best_chunk(0.1, 0.01)
+    assert best == 5 and f"{rule:.1f}" == "4.5"
+    assert abs(plain_backup_bias(5, 0.8) + 0.8) < 1e-12
+    # Section 3: s = sigma = 1, no holes: the true value of the winner is half of its critic value, for every N.
+    critic, true = selection_curve([2, 16, 64], 1.0, 1.0, 0.0)
+    assert np.allclose(true / critic, 0.5, atol=1e-9) and f"{100 / math.sqrt(2.0):.0f}" == "71"
+    # Section 3: f = 0.01, N = 64: at least one hole with 47 %; the sum of the chances would be 64 %.
+    assert f"{100 * (1.0 - 0.99**64):.0f}" == "47" and abs(64 * 0.01 - 0.64) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -502,9 +660,56 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _k = chain_task()
     mo.md(rf"""
     ## 1. The unlearning dip: new data corrects the critic unevenly
+
+    Offline training leaves errors in the critic. Online data corrects them. So why can the success fall first?
+    A greedy policy compares two critic values (T2). A batch corrects only the entries that it holds (T3).
+    So the two values can move at different speeds, and their order can flip. A small chain shows this exactly.
 
     A robot carries a cube over $H = {_k["H"]}$ control steps to a goal. The goal pays 1.
     At each step the robot can also drop the cube into a tray. The tray pays {_k["tray"]} at once and ends the episode.
@@ -516,7 +721,7 @@ def _(mo):
 
     After the switch, the robot plays one episode per round, with {100 * _k["explore"]:.0f} % random actions.
     Then the critic learns from a batch. A share $\rho$ of the batch comes from the demonstrations, the rest from the own episodes.
-    Each entry of the critic moves toward its target in proportion to its share of the batch.
+    Each entry of the critic moves toward its target (T1) in proportion to its share of the batch.
 
     The sources describe two mechanisms. A critic that is too low gets corrected first on poor actions
     ([Nakamoto et al. 2023](https://arxiv.org/abs/2303.05479), section 4.1).
@@ -672,17 +877,31 @@ def _(mo, switch_history, switch_success, switch_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_dip = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_dip])
+    return (check_dip,)
+
+
+@app.cell(hide_code=True)
+def _(check_dip, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_dip.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Action chunks: fewer backups, less reaction
 
-    In section 1, the value of the goal travels back one step for each backup.
+    In section 1, the value of the goal travels back one step for each backup (T1).
+    A long task needs many backups, and each one adds an error. Can one backup cover several steps?
     A policy over *chunks* chooses $h$ actions at once and plays them without a new look. Its critic $\hat Q(s, a_{1:h})$ takes all $h$ actions.
     One backup then covers $h$ steps:
 
     $$\hat Q(s_t, a_{t:t+h}) \leftarrow \sum_{k=0}^{h-1} \gamma^k r_{t+k} + \gamma^h\, \hat Q(s_{t+h}, a_{t+h:t+2h}).$$
 
     Two effects pull in opposite directions. Each backup adds an error, and $1/(1-\gamma^h)$ of them add up.
-    During a chunk the robot does not react, so disturbances grow until the next look.
+    During a chunk the robot does not react, so disturbances grow until the next look (T4).
     The toy adds both. $\delta$ is the error of one backup, and $\kappa j$ is the cost of acting $j$ steps after the last look.
 
     Why not keep a critic for one action and sum $h$ rewards of the data? That target is biased.
@@ -808,12 +1027,27 @@ def _(chunk_widget, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_chunks = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_chunks])
+    return (check_chunks,)
+
+
+@app.cell(hide_code=True)
+def _(check_chunks, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_chunks.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _k = hole_values()
     mo.md(rf"""
     ## 3. The best of N draws, and the winner's curse
 
-    At run time, the agent of the lesson draws $N$ chunks from its policy. It plays the one with the highest critic value.
+    Sections 1 and 2 shape the critic. How should the agent use it at run time?
+    The agent of the lesson draws $N$ chunks from its policy. It plays the one with the highest critic value (T2).
     The draws differ in their true value $x$, with a spread $s$. The critic sees $y = x + \text{{noise}}$, with the noise level $\sigma$.
+    Independent variances add (T4), so $y$ has the spread $\sqrt{{s^2 + \sigma^2}}$.
     The mean of the largest of $N$ standard normal numbers is $e_N$. So without other errors
 
     $$\mathbb E[y_{{\text{{win}}}}] = e_N \sqrt{{s^2 + \sigma^2}}, \qquad \mathbb E[x_{{\text{{win}}}}] = e_N\,\frac{{s^2}}{{\sqrt{{s^2 + \sigma^2}}}}.$$
@@ -821,7 +1055,7 @@ def _(mo):
     The winner is partly good and partly lucky. The gap between the two means is the *winner's curse*.
 
     A second error is worse. With probability $f$, a draw lands in a hole of the data. There the critic promises a high value, and the true one is low.
-    More draws find the hole more often, and the maximum takes it. Here the hole promises about {_k["promise"]:+.0f} and gives {_k["truth"]:.0f}. The mean draw has the value 0.
+    More draws find the hole more often, and the maximum takes it (T2). Here the hole promises about {_k["promise"]:+.0f} and gives {_k["truth"]:.0f}. The mean draw has the value 0.
 
     Source of the method: [Li et al. (2025)](https://arxiv.org/abs/2507.07969), section 4.2. The model with $s$, $\sigma$ and $f$ is ours.
     Notebook [05](05_q_learning_double_q.py) treats the same bias inside the Q-learning target.
@@ -948,6 +1182,19 @@ def _(best_now, best_sample, best_widget, mo):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    check_draws = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_draws])
+    return (check_draws,)
+
+
+@app.cell(hide_code=True)
+def _(check_draws, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_draws.value)})
+    return
+
+
+@app.cell(hide_code=True)
 def _(ObservablePlot, mo):
     _dips, _kept, _abl = measured_dip(), measured_retained(), measured_ablation()
     dip_plot = ObservablePlot("""
@@ -1041,6 +1288,7 @@ def _(mo):
     _k = chain_task()
     mo.accordion({
         "Derivation: when a dip can start": mo.md(rf"""
+        Why look for a bound? A dip needs the order of the two values to flip at some step (T2).
         Let $v_s = \gamma^{{H-1-s}}$ be the true value of going on and $x = {_k["tray"]}$ the value of the tray. All $v_s$ lie above $x$.
         The policy goes on if $\hat Q(s, \text{{go on}}) > \hat Q(s, \text{{tray}})$. Follow both values during the online phase:
 
@@ -1062,6 +1310,7 @@ def _(mo):
         `test_offline_data_helps_one_error_and_hurts_the_other`.
         """),
         "Derivation: the share of offline data": mo.md(r"""
+        Why count the share? Only offline data refreshes the entries that the robot no longer visits (T3).
         A buffer starts with $K$ offline transitions, and the robot adds one transition in each step.
         After $t$ steps, a uniform draw is offline with probability $K/(K+t)$. The share is 1 at the switch and one half at $t = K$.
         *Symmetric sampling* ([Ball et al. 2023](https://arxiv.org/abs/2302.02948)) draws half of each batch from each source. The share stays at one half.
@@ -1072,11 +1321,12 @@ def _(mo):
         Test: `test_retained_share_matches_draws_from_a_buffer`.
         """),
         "Derivation: the error budget of a chunk": mo.md(r"""
+        Why add two errors? A longer chunk lowers one and raises the other (section 2).
         Let each backup add an error of at most $\delta$. The critic error then obeys $\epsilon \leftarrow \gamma^h \epsilon + \delta$, because the next value counts with $\gamma^h$.
         The fixed point is $\epsilon = \delta/(1-\gamma^h)$. For $h = 1$ and $\gamma = 0.99$ this is $100\,\delta$.
 
         Let a disturbance with the variance $\sigma_w^2$ push the state in each step. The policy corrects it only at the start of a chunk.
-        After $j$ steps the deviation has the variance $j\sigma_w^2$. A quadratic cost then grows like $\kappa j$.
+        Independent pushes add their variances (T4). After $j$ steps the deviation has the variance $j\sigma_w^2$. A quadratic cost then grows like $\kappa j$.
         One chunk costs $\kappa \sum_{j<h} \gamma^j j$, and all chunks together cost this number divided by $1-\gamma^h$.
 
         For $\gamma^h$ close to 1, $1-\gamma^h \approx h(1-\gamma)$ and $\sum_{j<h} j = h(h-1)/2$. So
@@ -1087,6 +1337,7 @@ def _(mo):
         Tests: `test_chunk_error_matches_a_time_loop`, `test_the_square_root_rule_finds_the_best_chunk`.
         """),
         "Derivation: the biased target, the chunk target, and data that reacts": mo.md(rf"""
+        Why is the plain target biased? A corridor makes the bookkeeping exact.
         In a corridor, each step costs 1. A right action moves one cell toward the goal, a wrong action stands still.
         The policy is always right, so its true value at the distance $D$ is $-D$.
         The data starts with a right action. Each of the next $h-1$ actions is right with probability $q$, and $m$ of them are wrong.
@@ -1102,7 +1353,8 @@ def _(mo):
         Tests: `test_plain_backup_is_biased_and_the_chunk_backup_is_not`, `test_a_reactive_data_set_flatters_a_chunk`.
         """),
         "Derivation: the winner's curse and the KL divergence": mo.md(r"""
-        $y = x + \text{noise}$ is normal with the variance $s^2 + \sigma^2$. So the largest of $N$ values has the mean $e_N\sqrt{s^2+\sigma^2}$.
+        Why does the winner disappoint? The choice looks at $y$, but the robot gets $x$.
+        $y = x + \text{noise}$ is normal with the variance $s^2 + \sigma^2$ (T4). So the largest of $N$ values has the mean $e_N\sqrt{s^2+\sigma^2}$.
         For jointly normal numbers, $\mathbb E[x \mid y] = \frac{s^2}{s^2+\sigma^2}\,y$. The choice looks only at $y$, so this rule also holds for the winner:
 
         $$\mathbb E[x_{\text{win}}] = \frac{s^2}{s^2+\sigma^2}\,\mathbb E[y_{\text{win}}].$$

@@ -23,16 +23,11 @@ No file of this item sets it.
 | Pull of the image | done: 10.6 GB SIF, `/isaac-sim` made readable without root | `slurms/physical_ai_isaacsim_pull.sh`, Slurm 26192190 |
 | Smoke test in Isaac Sim | passed: 6 of 6 rules, 31 s | `slurms/physical_ai_isaacsim_smoke.sh`, Slurm 26192562 |
 
-```mermaid
-flowchart LR
-    M[inspect_meta.py: registry facts, no pull] --> D{You read the license. Do you accept it?}
-    D -->|no| S[Stop: nothing pulled, nothing run]
-    D -->|yes| P[pull job, ACCEPT_EULA=Y: image.sif and inspection log]
-    P --> G[smoke job, ACCEPT_EULA=Y: license.sh, then python.sh smoke.py]
-    G --> R[results/smoke.json and smoke_rgb.png]
-    N[newton_drop.py: same USD scene in Newton] --> C[compare the two drop curves]
-    R --> C
-```
+<p align="center">
+  <img src="assets/flow_pai-s2-isaac-image.png" alt="inspect_meta.py reads the registry facts without a pull. Then you read the license and decide. If you do not accept it, stop: nothing is pulled and nothing runs. If you accept, the pull job with ACCEPT_EULA=Y writes image.sif and an inspection log, and the smoke job with ACCEPT_EULA=Y runs license.sh, then python.sh smoke.py on a GPU. It writes results/smoke.json and smoke_rgb.png. newton_drop.py runs the same USD scene in Newton, and the two drop curves are compared." width="920">
+</p>
+
+*Read the top row from left to right; a no at the license gate stops everything, and the Newton drop joins at the comparison.*
 
 ### What the license covers
 

@@ -33,16 +33,11 @@ A conservative student assumes "unknown move = probably bad".
 
 ## Core Architecture
 
-```mermaid
-flowchart LR
-  D["Fixed dataset D<br/>(s, a, r, s') from pi_beta"] --> B["Bellman target<br/>y = r + gamma max_a' Q(s', a')"]
-  B --> R["Regress Q onto y<br/>on (s, a) in D"]
-  R --> M{"max_a' picks an<br/>action not in D?"}
-  M -- "yes: no data corrects it" --> O["Overestimation grows<br/>each iteration (S24, S40)"]
-  M -- "CQL: push down logsumexp Q,<br/>push up Q on data (S56)" --> C["Conservative Q:<br/>below Q* (S55)"]
-  O --> P1["Policy follows the fantasy"]
-  C --> P2["Policy stays near the data"]
-```
+<p align="center">
+  <img src="assets/flow_rl-offline-rl-overestimation.png" alt="A fixed dataset D of (s, a, r, s') comes from pi_beta. The Bellman target is y = r + gamma max_a' Q(s', a'). Q is regressed onto y on the (s, a) in D. Does max_a' pick an action that is not in D? Yes: no data corrects it, and the overestimation grows each iteration (S24, S40); the policy follows the fantasy. CQL pushes down logsumexp Q and pushes up Q on the data (S56): the conservative Q stays below Q* (S55), and the policy stays near the data." width="920">
+</p>
+
+*Read the top row from left to right: the yes branch is the failure. The arrow down is the CQL repair.*
 
 The three ideas of the tutorial, one line each:
 

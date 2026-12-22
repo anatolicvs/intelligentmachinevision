@@ -1,0 +1,628 @@
+{
+ "job": "26327037",
+ "source_paper": "arXiv 2511.04665 v1, Figure 4 (results/paper_figure4.json)",
+ "tasks": {
+  "rope": {
+   "paper_task": "rope_routing",
+   "policy": "ACT",
+   "checkpoints": [
+    {
+     "iteration": 300,
+     "policy": "act-insert-rope",
+     "ours": {
+      "successes": 6,
+      "episodes": 27,
+      "rate": 0.2222222222222222,
+      "wilson95": [
+       0.10607239452360037,
+       0.4075692886663257
+      ],
+      "clopper_pearson95": [
+       0.08621693994756671,
+       0.42258306004437896
+      ],
+      "seconds_per_episode": 756.0,
+      "per_episode": [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     },
+     "paper_sim": {
+      "successes": 5,
+      "episodes": 27,
+      "rate": 0.18518518518518517,
+      "clopper_pearson95": [
+       0.0630000065376768,
+       0.38082987909399446
+      ]
+     },
+     "paper_real": {
+      "successes": 10,
+      "episodes": 27,
+      "rate": 0.37037037037037035
+     }
+    },
+    {
+     "iteration": 500,
+     "policy": "act-insert-rope",
+     "ours": {
+      "successes": 8,
+      "episodes": 27,
+      "rate": 0.2962962962962963,
+      "wilson95": [
+       0.1585304046977976,
+       0.4848068296414814
+      ],
+      "clopper_pearson95": [
+       0.13752655394057922,
+       0.5018136663700014
+      ],
+      "seconds_per_episode": 1053.2,
+      "per_episode": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     },
+     "paper_sim": {
+      "successes": 10,
+      "episodes": 27,
+      "rate": 0.37037037037037035,
+      "clopper_pearson95": [
+       0.1940071587151351,
+       0.5763204274957041
+      ]
+     },
+     "paper_real": {
+      "successes": 12,
+      "episodes": 27,
+      "rate": 0.4444444444444444
+     }
+    },
+    {
+     "iteration": 700,
+     "policy": "act-insert-rope",
+     "ours": {
+      "successes": 16,
+      "episodes": 27,
+      "rate": 0.5925925925925926,
+      "wilson95": [
+       0.4072670096806468,
+       0.7548524292560443
+      ],
+      "clopper_pearson95": [
+       0.3879839302596818,
+       0.7761027086494185
+      ],
+      "seconds_per_episode": 1501.6,
+      "per_episode": [
+       1,
+       1,
+       0,
+       0,
+       1,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1
+      ]
+     },
+     "paper_sim": {
+      "successes": 15,
+      "episodes": 27,
+      "rate": 0.5555555555555556,
+      "clopper_pearson95": [
+       0.35326423032200543,
+       0.7452011933682622
+      ]
+     },
+     "paper_real": {
+      "successes": 15,
+      "episodes": 27,
+      "rate": 0.5555555555555556
+     }
+    },
+    {
+     "iteration": 1000,
+     "policy": "act-insert-rope",
+     "ours": {
+      "successes": 18,
+      "episodes": 27,
+      "rate": 0.6666666666666666,
+      "wilson95": [
+       0.47824760507320074,
+       0.8135673850128435
+      ],
+      "clopper_pearson95": [
+       0.46039271390774283,
+       0.8348118203126843
+      ],
+      "seconds_per_episode": 1563.7,
+      "per_episode": [
+       1,
+       1,
+       1,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "paper_sim": {
+      "successes": 19,
+      "episodes": 27,
+      "rate": 0.7037037037037037,
+      "clopper_pearson95": [
+       0.4981863336299986,
+       0.8624734460594208
+      ]
+     },
+     "paper_real": {
+      "successes": 21,
+      "episodes": 27,
+      "rate": 0.7777777777777778
+     }
+    },
+    {
+     "iteration": 4000,
+     "policy": "act-insert-rope",
+     "ours": {
+      "successes": 19,
+      "episodes": 27,
+      "rate": 0.7037037037037037,
+      "wilson95": [
+       0.5151931703585185,
+       0.8414695953022023
+      ],
+      "clopper_pearson95": [
+       0.4981863336299986,
+       0.8624734460594208
+      ],
+      "seconds_per_episode": 1553.3,
+      "per_episode": [
+       1,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     },
+     "paper_sim": {
+      "successes": 20,
+      "episodes": 27,
+      "rate": 0.7407407407407407,
+      "clopper_pearson95": [
+       0.5371512577238284,
+       0.8888554371545576
+      ]
+     },
+     "paper_real": {
+      "successes": 26,
+      "episodes": 27,
+      "rate": 0.9629629629629629
+     }
+    },
+    {
+     "iteration": 7000,
+     "policy": "act-insert-rope",
+     "ours": {
+      "successes": 19,
+      "episodes": 27,
+      "rate": 0.7037037037037037,
+      "wilson95": [
+       0.5151931703585185,
+       0.8414695953022023
+      ],
+      "clopper_pearson95": [
+       0.4981863336299986,
+       0.8624734460594208
+      ],
+      "seconds_per_episode": 1550.3,
+      "per_episode": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "paper_sim": {
+      "successes": 22,
+      "episodes": 27,
+      "rate": 0.8148148148148148,
+      "clopper_pearson95": [
+       0.6191701209060056,
+       0.9369999934623232
+      ]
+     },
+     "paper_real": {
+      "successes": 26,
+      "episodes": 27,
+      "rate": 0.9629629629629629
+     }
+    }
+   ],
+   "agreement": {
+    "ours_vs_paper_real": {
+     "pearson": 0.9092933779078981,
+     "mmrv": 0.0,
+     "pearson_bootstrap95": [
+      0.5325428773832978,
+      0.9749103986022949
+     ]
+    },
+    "ours_vs_paper_sim": {
+     "pearson": 0.9734460297977612,
+     "mmrv": 0.012345679012345678,
+     "pearson_bootstrap95": [
+      0.6279802849356972,
+      0.9834654622012606
+     ]
+    },
+    "paper_sim_vs_paper_real": {
+     "pearson": 0.9481189202643663,
+     "mmrv": 0.0
+    }
+   }
+  },
+  "pusht": {
+   "paper_task": "t_block_pushing",
+   "policy": "DP",
+   "checkpoints": [
+    {
+     "iteration": 1000,
+     "policy": "dp-pusht",
+     "ours": {
+      "successes": 5,
+      "episodes": 16,
+      "rate": 0.3125,
+      "wilson95": [
+       0.14164643854782039,
+       0.5559564416525933
+      ],
+      "clopper_pearson95": [
+       0.11016995471711757,
+       0.5866206364513586
+      ],
+      "seconds_per_episode": 1205.8,
+      "per_episode": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1
+      ]
+     },
+     "paper_sim": {
+      "successes": 5,
+      "episodes": 16,
+      "rate": 0.3125,
+      "clopper_pearson95": [
+       0.11016995471711757,
+       0.5866206364513586
+      ]
+     },
+     "paper_real": {
+      "successes": 5,
+      "episodes": 16,
+      "rate": 0.3125
+     }
+    },
+    {
+     "iteration": 3000,
+     "policy": "dp-pusht",
+     "ours": {
+      "successes": 13,
+      "episodes": 16,
+      "rate": 0.8125,
+      "wilson95": [
+       0.5699111903802586,
+       0.9340840092857187
+      ],
+      "clopper_pearson95": [
+       0.5435434537683883,
+       0.9595262660940541
+      ],
+      "seconds_per_episode": 1108.4,
+      "per_episode": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0
+      ]
+     },
+     "paper_sim": {
+      "successes": 12,
+      "episodes": 16,
+      "rate": 0.75,
+      "clopper_pearson95": [
+       0.4762291801038727,
+       0.9273379617471178
+      ]
+     },
+     "paper_real": {
+      "successes": 12,
+      "episodes": 16,
+      "rate": 0.75
+     }
+    },
+    {
+     "iteration": 5000,
+     "policy": "dp-pusht",
+     "ours": {
+      "successes": 12,
+      "episodes": 16,
+      "rate": 0.75,
+      "wilson95": [
+       0.5050168346449122,
+       0.8981793250878696
+      ],
+      "clopper_pearson95": [
+       0.4762291801038727,
+       0.9273379617471178
+      ],
+      "seconds_per_episode": 1041.4,
+      "per_episode": [
+       0,
+       0,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "paper_sim": {
+      "successes": 12,
+      "episodes": 16,
+      "rate": 0.75,
+      "clopper_pearson95": [
+       0.4762291801038727,
+       0.9273379617471178
+      ]
+     },
+     "paper_real": {
+      "successes": 13,
+      "episodes": 16,
+      "rate": 0.8125
+     }
+    },
+    {
+     "iteration": 7000,
+     "policy": "dp-pusht",
+     "ours": {
+      "successes": 15,
+      "episodes": 16,
+      "rate": 0.9375,
+      "wilson95": [
+       0.7167126242970107,
+       0.9888806552353576
+      ],
+      "clopper_pearson95": [
+       0.697679261565468,
+       0.9984188882772341
+      ],
+      "seconds_per_episode": 989.2,
+      "per_episode": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "paper_sim": {
+      "successes": 14,
+      "episodes": 16,
+      "rate": 0.875,
+      "clopper_pearson95": [
+       0.6165237631507364,
+       0.9844863961845861
+      ]
+     },
+     "paper_real": {
+      "successes": 15,
+      "episodes": 16,
+      "rate": 0.9375
+     }
+    }
+   ],
+   "agreement": {
+    "ours_vs_paper_real": {
+     "pearson": 0.9823788546255506,
+     "mmrv": 0.03125,
+     "pearson_bootstrap95": [
+      0.6117714875460699,
+      0.9973270626193531
+     ]
+    },
+    "ours_vs_paper_sim": {
+     "pearson": 0.9949932377979667,
+     "mmrv": 0.0,
+     "pearson_bootstrap95": [
+      0.5891892204900128,
+      0.9972820205796495
+     ]
+    },
+    "paper_sim_vs_paper_real": {
+     "pearson": 0.9949932377979667,
+     "mmrv": 0.015625
+    }
+   }
+  }
+ }
+}

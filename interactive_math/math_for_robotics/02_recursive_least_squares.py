@@ -193,6 +193,122 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Least squares: smallest squared error",
+         r"A least-squares estimate is an $x$ that minimizes the sum of squared errors $\sum_i (F_i - c_i^\top x)^2$."),
+        ("T2", "Running sums grow by one term",
+         r"A sum over all readings so far grows by one term per new reading: $Q_{k+1} = Q_k + c_{k+1} c_{k+1}^\top$."),
+        ("T3", "Geometric weights sum to 1/(1-λ)",
+         r"For every $\lambda$ with $0 < \lambda < 1$, the weights $1, \lambda, \lambda^2, \dots$ sum to $1/(1 - \lambda)$."),
+        ("T4", "Variance of a weighted noise sum",
+         r"For independent noises $e_i$ of variance $\sigma^2$: $\operatorname{Var}\big(\sum_i w_i e_i\big) = \sigma^2 \sum_i w_i^2$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("N", "Normal equations, Q x = r", ["T1"]),
+        ("R", "Update: gain times innovation", ["N", "T2"]),
+        ("L", "Inversion lemma removes the inverse", ["R"]),
+        ("F", "Forgetting: memory 1/(1-λ)", ["L", "T3"]),
+        ("S", "Short memory follows, long memory averages", ["F", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Three readings of one constant x are 1, 2 and 3, each with c_i = 1. What is the least-squares estimate?",
+         "2", ["3", "6", "1"],
+         r"Here $Q = 3$ and $r = 1 + 2 + 3 = 6$, so $x = 6/3 = 2$: the mean. "
+         "The answer 3 keeps only the last reading, and 6 forgets to divide by Q. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        ("footing", "Every regressor c_i points along (1, 0). What is the rank of Q, the sum of the c_i c_iᵀ?",
+         "1", ["2", "The number of readings"],
+         r"Each $c_i c_i^\top$ maps every vector onto the line of $(1, 0)$, and so does their sum. "
+         "More readings along the same line add no new direction. "
+         "If this was new, read [Rank and null space](../linear_algebra/03_rank_null_space.py), section 1."),
+        ("footing", "You average n independent readings, each with standard deviation σ. "
+                    "What is the standard deviation of the average?",
+         "σ divided by √n", ["σ divided by n", "σ", "σ times √n"],
+         r"The variance of the sum is $n\sigma^2$, so the mean has the variance $\sigma^2/n$. "
+         r"The answer $\sigma/n$ divides the standard deviation like a variance. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        (1, "RLS has used 300 readings, and a new one arrives. How does its estimate compare with a batch solve on all 301 readings?",
+         "Equal to it up to rounding",
+         ["An approximation that drifts over time", "An average of the latest readings only"],
+         "RLS rewrites the batch answer exactly (first derivation), so the only gap is rounding. "
+         "A drift appears only from an asymmetric P with forgetting, and the code removes it (second derivation)."),
+        (1, "You double the sensor noise σ_e. What happens to the standard deviation of the mass estimate at 6 s?",
+         "It doubles", ["It stays the same", "It grows by √2", "It quadruples"],
+         r"The estimate is linear in the readings, so its standard deviation is $\sigma_e \sqrt{P_{00}}$ (T4). "
+         r"$P$ depends only on the regressors. The answer √2 treats the variance as if it doubled."),
+        (2, "You make the box three times heavier at λ = 0.98. What happens to the lag after the jump, in steps?",
+         "It stays the same", ["It triples", "It falls to a third"],
+         "The noise-free estimate is linear in the data, and the 10 % band scales with the jump. "
+         "So the lag is 107 steps for a 1 kg box and for a 3 kg box. "
+         "The answer 'It triples' assumes that a larger jump takes longer to close."),
+        (2, "You lower λ from 0.99 to 0.96. What happens to the noise std of the mass estimate before the jump?",
+         "It grows", ["It shrinks", "It stays the same"],
+         r"A shorter memory (T3) averages fewer readings, so less noise cancels (T4). "
+         "The std grows from 0.0168 kg to 0.0334 kg. "
+         "The answer 'It shrinks' assumes that fresh readings carry less noise than old ones."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_rls_equals_the_batch_answer_at_every_step():
     # Seeded noise, so the test is deterministic.
     _, C = regressors(0.5)
@@ -284,6 +400,42 @@ def test_constant_velocity_cannot_separate_mass_and_friction():
     assert np.linalg.matrix_rank(regressors(0.5)[1][:3].T @ regressors(0.5)[1][:3]) == 2
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the least-squares mean, the rank of a sum of parallel outer products, the std of a mean.
+    ones = np.ones((3, 1))
+    assert abs(float(np.linalg.lstsq(ones, np.array([1.0, 2.0, 3.0]), rcond=None)[0][0]) - 2.0) < 1e-12
+    parallel = np.array([[1.0, 0.0], [2.0, 0.0], [-0.5, 0.0]])
+    assert np.linalg.matrix_rank(parallel.T @ parallel) == 1
+    # Mean of n = 16 readings with sigma = 1, 200,000 seeded runs: the sample std has a relative standard error
+    # of sqrt(1 / 400,000) = 0.16 %; a 2 % tolerance fails a correct claim with a probability below 1e-30.
+    means = np.random.default_rng(12).normal(0.0, 1.0, (200_000, 16)).mean(axis=1)
+    assert abs(float(np.std(means)) / (1.0 / 4.0) - 1.0) < 0.02
+    # Section 1: RLS equals the batch answer at step 300; the std of the estimate is linear in sigma_e.
+    s = setting()
+    _, C = regressors(0.5)
+    y = forces(C, true_params(0.0), 0.5, seed=9)
+    assert np.allclose(rls(C, y)[0][300], weighted_batch(C, y, 300), atol=1e-9)
+    assert abs(estimate_std(C, 1.0, s["n"] - 1, 1.0) / estimate_std(C, 1.0, s["n"] - 1, 0.5) - 2.0) < 1e-12
+    # Section 2: the lag (noise-free runs, lambda = 0.98) is 107 steps for 1 kg and for 3 kg; the noise std grows.
+    for dm in (1.0, 3.0):
+        clean = rls(C, np.sum(C * true_params(dm), axis=1), 0.98)[0]
+        assert lag_steps(clean[:, 0], s["m0"] + dm, s["jump"], dm) == 107
+    assert abs(estimate_std(C, 0.99, s["jump"] - 1, 0.5) - 0.0168) < 5e-5
+    assert abs(estimate_std(C, 0.96, s["jump"] - 1, 0.5) - 0.0334) < 5e-5
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -327,13 +479,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. One reading at a time, and still the batch answer
 
-    The batch answer at step $k$ solves the normal equations $Q_k\,\hat x_k = \sum_{i \le k} c_i F_i$ with $Q_k = \sum_{i \le k} c_i c_i^\top$.
-    Each new reading adds one term: $Q_{k+1} = Q_k + c_{k+1} c_{k+1}^\top$. So the new answer is the old one plus a correction.
+    A new force reading arrives every 10 ms. A batch solve from all readings costs more at every step. Can we reuse the last answer?
+    The least-squares answer (T1) at step $k$ solves the normal equations $Q_k\,\hat x_k = \sum_{i \le k} c_i F_i$ with $Q_k = \sum_{i \le k} c_i c_i^\top$.
+    Each new reading adds one term to each sum (T2): $Q_{k+1} = Q_k + c_{k+1} c_{k+1}^\top$. So the new answer is the old one plus a correction.
     The correction is a gain times the innovation: $\hat x_{k+1} = \hat x_k + K_{k+1}\,(F_{k+1} - c_{k+1}^\top \hat x_k)$.
-    The matrix inversion lemma updates $P_k = Q_k^{-1}$ without an inverse: $K = P_k c/(1 + c^\top P_k c)$ and $P_{k+1} = P_k - K c^\top P_k$.
+    The gain still needs $P_k = Q_k^{-1}$. A fresh inverse at every step would cost a solve again.
+    The matrix inversion lemma updates $P_k$ without an inverse: $K = P_k c/(1 + c^\top P_k c)$ and $P_{k+1} = P_k - K c^\top P_k$.
     RLS needs a start: the batch answer of the first two readings, where $Q$ first has full rank.
     """)
     return
@@ -457,13 +654,28 @@ def _(batch, final1, gap1, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_batch = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_batch])
+    return (check_batch,)
+
+
+@app.cell(hide_code=True)
+def _(check_batch, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_batch.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Forget the past, follow the change
 
     At $t = 3$ s the arm picks up a box, and $m$ jumps. Plain RLS weighs the old readings as much as the new ones.
-    Its estimate crawls towards the new mass. A forgetting factor $\lambda < 1$ discounts a reading of age $j$ by $\lambda^j$.
+    Its estimate crawls towards the new mass. How can old readings count less than new ones?
+    A forgetting factor $\lambda < 1$ discounts a reading of age $j$ by $\lambda^j$.
     Only two lines change: $K = P c/(\lambda + c^\top P c)$ and $P \leftarrow (P - K c^\top P)/\lambda$.
-    The memory is about $1/(1 - \lambda)$ readings. A short memory follows fast, but it averages less noise away.
+    The weights sum to $1/(1 - \lambda)$ (T3), so the memory is about $1/(1 - \lambda)$ readings.
+    A short memory follows fast. But it averages fewer readings, so less noise cancels (T4).
     """)
     return
 
@@ -595,9 +807,23 @@ def _(mo, track):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_forget = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_forget])
+    return (check_forget,)
+
+
+@app.cell(hide_code=True)
+def _(check_forget, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_forget.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: from the batch answer to the recursion": mo.md(r"""
+            Why look for a recursion? Each new reading adds one term to each sum (T2), so the answer should change by one step.
             The batch answer solves $Q_k \hat x_k = r_k$ with $Q_k = \sum_{i \le k} c_i c_i^\top$ and $r_k = \sum_{i \le k} c_i F_i$.
             Both sums grow by one term: $Q_{k+1} = Q_k + c\,c^\top$ and $r_{k+1} = r_k + c\,F$, with $c = c_{k+1}$ and $F = F_{k+1}$.
             Write $r_k = Q_k \hat x_k = (Q_{k+1} - c\,c^\top)\hat x_k$. Then $Q_{k+1}\hat x_{k+1} = Q_{k+1}\hat x_k + c\,(F - c^\top \hat x_k)$.
@@ -606,6 +832,8 @@ def _(mo):
             Source: textbook Proposition 3.92, step 2 (page 65).
             """),
             "Derivation: the update of P with the matrix inversion lemma": mo.md(r"""
+            Why the lemma? The recursion needs $Q_{k+1}^{-1}$, and a fresh inverse at every step costs a solve.
+            The lemma turns the inverse of a rank-one update into one scalar division.
             The lemma: $(A + BCD)^{-1} = A^{-1} - A^{-1}B\,(C^{-1} + DA^{-1}B)^{-1} DA^{-1}$.
             Put $A = Q_k$, $B = c$, $C = 1$, $D = c^\top$. The inner inverse is the scalar $1/(1 + c^\top P_k c)$.
             So $P_{k+1} = P_k - P_k c\,c^\top P_k/(1 + c^\top P_k c)$, and $P_{k+1}c = P_k c/(1 + c^\top P_k c) = K$.
@@ -618,8 +846,9 @@ def _(mo):
             The test `test_an_asymmetric_p_drifts_without_symmetrizing` shows the drift without this line.
             """),
             "Derivation: the noise std and the lag with forgetting": mo.md(r"""
+            Why compute the noise? A short memory follows a jump fast, and we want to know its price.
             The estimate is $\hat x_k = Q_k^{-1}\sum_i \lambda^{k-i} c_i F_i$, a weighted sum of the readings.
-            Its noise part is $Q_k^{-1}\sum_i \lambda^{k-i} c_i e_i$, with covariance $\sigma_e^2\,Q_k^{-1} S_k Q_k^{-1}$ and $S_k = \sum_i \lambda^{2(k-i)} c_i c_i^\top$.
+            By T4, its noise part is $Q_k^{-1}\sum_i \lambda^{k-i} c_i e_i$, with covariance $\sigma_e^2\,Q_k^{-1} S_k Q_k^{-1}$ and $S_k = \sum_i \lambda^{2(k-i)} c_i c_i^\top$.
             For a long run, $Q_k \approx R/(1-\lambda)$ and $S_k \approx R/(1-\lambda^2)$ with $R$ the mean of $c\,c^\top$.
             This gives the covariance $\sigma_e^2\,R^{-1}(1-\lambda)/(1+\lambda)$.
             After a jump, the readings before it keep the share $\lambda^j$ of the weight after $j$ steps.

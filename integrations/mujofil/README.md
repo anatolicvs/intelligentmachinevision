@@ -30,14 +30,11 @@ It also fixes one bug: the stock batch class freezes a camera that rides on a mo
 
 ### 1.2 Stage map
 
-```mermaid
-flowchart LR
-  I["install.sh<br/>uv venv from env/uv.lock<br/>copy of the upstream tree"] --> U["upstream_check.py<br/>doctor, minimal_render,<br/>test_layered, 2 benchmarks"]
-  I --> B["bench_course.py<br/>X2 course, 7 renderers,<br/>N = 1 to 2048, 128 and 256 px"]
-  B --> R["results/course_fps_TAG.json"]
-  U --> R2["results/upstream_TAG.json"]
-  B --> S["splat lesson<br/>hybrid_pbr foreground"]
-```
+<p align="center">
+  <img src="assets/flow_int-mujofil-stages.png" alt="install.sh builds a uv venv from env/uv.lock and a copy of the upstream tree. upstream_check.py runs doctor, minimal_render, test_layered and 2 benchmarks on a GPU and writes results/upstream_TAG.json. bench_course.py renders the X2 course with 7 renderers, N = 1 to 2048 worlds, at 128 and 256 px on a GPU. It writes results/course_fps_TAG.json and gives the hybrid_pbr foreground to the splat lesson." width="650">
+</p>
+
+*Read from left to right: install.sh prepares both scripts, each script writes its results file, and the arrow under the lower row takes the course benchmark to the splat lesson.*
 
 ### 1.3 Source rule
 
@@ -71,14 +68,11 @@ Each claim about mujofil names the file and the line at commit `339a0fa` (path r
 
 ### 3.1 The path of a frame
 
-```mermaid
-flowchart LR
-  P["MuJoCo Warp step<br/>N worlds"] -->|"geom_xpos, geom_xmat<br/>.numpy(), GPU to CPU"| H["N host MjData"]
-  H -->|"C++ loop over worlds"| B["SceneBridge<br/>view folding"]
-  B --> F["Filament instanced draw<br/>EGL, one GPU"]
-  F -->|"one flushAndWait"| C["CUDA-GL interop<br/>device-to-device copy"]
-  C -->|"DLPack"| T["torch.cuda (N, H, W, 4)"]
-```
+<p align="center">
+  <img src="assets/flow_int-mujofil-frame-path.png" alt="MuJoCo Warp steps N worlds on the GPU. geom_xpos and geom_xmat go to N host MjData through .numpy(), from the GPU to the CPU. A C++ loop over the worlds fills the SceneBridge, which folds the view of each world into the instance transforms. Filament draws all worlds in one instanced draw through EGL on one GPU. After one flushAndWait, CUDA-GL interop copies the images from device to device, and DLPack hands them to torch.cuda as one (N, H, W, 4) tensor." width="920">
+</p>
+
+*Read from left to right. The labels on the arrows name the call that moves the data; only the host MjData step leaves the GPU.*
 
 | Step | Fact | Source |
 |---|---|---|

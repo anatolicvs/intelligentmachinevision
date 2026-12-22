@@ -34,16 +34,11 @@ The SO-101 labs stay hands-on, for three reasons:
 
 ## Core Architecture
 
-```mermaid
-flowchart LR
-  F["Lesson files of the repository"] --> B["build_il_notebooks.py"]
-  R["Results files of the repository"] --> B
-  B --> N["Two notebooks:<br/>code in %%writefile cells,<br/>expected numbers inside"]
-  N --> K["Kaggle: Run All"]
-  N --> C["Cluster: jupyter nbconvert<br/>in an empty folder"]
-  C --> P["proof/proof.json"]
-  H["Hugging Face Hub:<br/>weights, samples,<br/>held-out episodes"] --> K
-```
+<p align="center">
+  <img src="assets/flow_il-kaggle-build.png" alt="build_il_notebooks.py reads the lesson files and the results files of the repository and writes two notebooks: the code sits in %%writefile cells and the expected numbers are inside. A notebook runs on Kaggle with Run All, with the weights, samples and held-out episodes from the Hugging Face Hub. On the cluster, jupyter nbconvert runs it in an empty folder and the result goes to proof/proof.json." width="820">
+</p>
+
+*Read from left to right: the builder writes two notebooks with the expected numbers inside; Kaggle runs them with files from the Hub, the cluster writes the proof file.*
 
 | File | Content |
 |---|---|

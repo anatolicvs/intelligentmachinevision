@@ -34,7 +34,9 @@ def test_parse_splits_setup_helpers_tests_and_ui_cells():
     nb = build_kaggle.parse(KALMAN.read_text())
     assert "import numpy as np" in nb["setup"]
     assert [n for n, _ in nb["helpers"]][:3] == ["gaussian_pdf", "kalman_update", "kalman_predict"]
-    assert len(nb["tests"]) == 6 and all(n.startswith("test_") for n, _ in nb["tests"])
+    assert len(nb["tests"]) == 8 and all(n.startswith("test_") for n, _ in nb["tests"])
+    names = [n for n, _ in nb["helpers"]]
+    assert {"given_truths", "idea_map", "quiz_cards", "quiz_group", "quiz_feedback", "map_mermaid"} <= set(names)
     assert all(not c["code"].lstrip().startswith("return") for c in nb["cells"])
     widget = [c for c in nb["cells"] if build_kaggle.widget_names(c)]
     assert [sorted(build_kaggle.widget_names(c)) for c in widget] == [["belief"], ["noise"]]
@@ -101,6 +103,21 @@ def test_built_notebook_has_the_layout_and_no_repository_address(rel):
     assert cells[0]["cell_type"] == "markdown" and cells[0]["source"].startswith("# ")
     assert facts["expected"] and all(isinstance(v, float) for v in facts["expected"].values())
     assert len(facts["kaggle_title"]) <= 50
+
+
+def test_dataflow_order_puts_a_reader_after_its_widget_and_keeps_the_rest():
+    # marimo allows a reader above its widget (real2sim2real/54); Jupyter runs top down.
+    cells = [cell("a", defs=("x",)), cell("b", params=("mo", "w")), cell("c", defs=("w",)), cell("d", params=("x",))]
+    order = [c["code"] for c in build_kaggle.dataflow_order(cells)]
+    assert order == ["a", "c", "b", "d"]
+    loop = [cell("p", params=("q",), defs=("p",)), cell("q", params=("p",), defs=("q",))]
+    assert [c["code"] for c in build_kaggle.dataflow_order(loop)] == ["p", "q"]
+
+
+def test_html_shows_raw_html_in_the_tree():
+    node = imshim.mo.Html("<svg></svg>").tree()
+    assert node == {"t": "html", "text": "<svg></svg>"}
+    assert imshim.mo.vstack([imshim.mo.Html("<b>x</b>")]).tree()["items"][0]["t"] == "html"
 
 
 def test_grid_holds_the_start_value_and_stays_in_range_on_the_step():

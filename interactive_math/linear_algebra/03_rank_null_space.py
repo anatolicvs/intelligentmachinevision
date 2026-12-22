@@ -146,6 +146,132 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Null space: inputs that give zero",
+         r"The null space of $A$ is the set of all $x$ with $A x = 0$. "
+         r"The columns of $A$ are independent if it holds only $x = 0$."),
+        ("T2", "Zero length only for zero",
+         r"Every vector $y$ has $y^\top y = \lVert y \rVert^2 \ge 0$, and $y^\top y = 0$ holds only for $y = 0$."),
+        ("T3", "Jacobian column: one joint alone",
+         r"Column $j$ of the Jacobian $J$ is the hand velocity that joint $j$ makes alone, at unit speed."),
+        ("T4", "Doubles keep 53 binary digits",
+         "A double-precision number keeps at most 53 binary digits, about 16 decimal digits. "
+         "Rounding drops every digit beyond them."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("N", "Independent iff AᵀA is invertible", ["T1", "T2"]),
+        ("S", "AᵀA squares the ratio: use SVD", ["N", "T4"]),
+        ("R", "Rank plus nullity equals columns", ["T1", "T3"]),
+        ("K", "Aligned links lose a direction", ["R", "T3"]),
+        ("M", "Self-motion follows the null space", ["R"]),
+        ("G", "Arm motions from rank, computed safely", ["S", "K", "M"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "LU with row swaps factors a square matrix M. What is |det M|?",
+         "The product of U's diagonal, up to sign",
+         ["The sum of U's diagonal", "The product of L's diagonal", "The largest entry of U's diagonal"],
+         r"$\det M = \pm \det L \det U$, and $\det L = 1$. So $|\det M| = \prod_i |U_{ii}|$. "
+         "The diagonal of L holds only ones, so its product says nothing about M. "
+         "If this was new, read [LU factorization](02_lu_factorization.py), section 1."),
+        ("footing", "A 2 x 2 matrix has the singular values 3 and 0. What does it do to the plane?",
+         "It flattens the plane onto a line",
+         ["It stretches every direction by 3", "It turns the plane and keeps areas", "It mirrors the plane"],
+         r"$\sigma_2 = 0$ crushes one direction to nothing, so the unit circle becomes a segment. "
+         r"Stretching every direction by 3 needs both singular values equal to 3. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 3."),
+        ("footing", "A map takes 3 joint angles to a 2D hand position. What shape has its Jacobian?",
+         "2 rows and 3 columns", ["3 rows and 2 columns", "3 rows and 3 columns", "2 rows and 2 columns"],
+         "The Jacobian has one row for each output and one column for each input. "
+         "The swapped shape, 3 rows and 2 columns, belongs to a map from 2 inputs to 3 outputs. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 2."),
+        (1, "One decade smaller δ, from 10⁻³ to 10⁻⁴. How far does the pivot ratio of AᵀA fall?",
+         "Two decades", ["One decade", "Four decades", "Not at all"],
+         r"$A^\top A$ has the eigenvalues $\sigma_i^2$, so its ratio is the square of the SVD ratio. "
+         "One decade of the SVD ratio becomes two decades. One decade is the slope of the SVD line."),
+        (1, "δ = 10⁻¹⁰. Which test still sees three independent columns?",
+         "Only the SVD test", ["Only the AᵀA test", "Both tests", "Neither test"],
+         r"The SVD ratio stays far above the tolerance of about $10^{-15}$. "
+         r"The $A^\top A$ ratio would be its square, far below the rounding unit (T4), so rounding noise replaces it. "
+         "Both tests agree only with exact numbers."),
+        (2, "All three links lie on one line. What are the rank and the nullity of J?",
+         "Rank 1, nullity 2", ["Rank 2, nullity 1", "Rank 1, nullity 1", "Rank 0, nullity 3"],
+         "Every column is perpendicular to the line of the links, so all columns share one direction. "
+         "Rank 1, nullity 1 forgets that rank + nullity is always 3, the number of columns."),
+        (2, "The arm stretches out straight at 20 degrees. Which hand velocity can no joint speed make?",
+         "Along the arm", ["Across the arm", "None: every velocity works"],
+         "Each column turns a vector along the arm by 90 degrees, so every column points across the arm (T3). "
+         "A velocity along the arm lies outside the column space."),
+        (3, "The hand must stay at p. How many numbers are free to pick the posture?",
+         "One", ["Zero", "Two", "Three"],
+         r"Three joints minus two hand coordinates leave nullity 1: the angle $\varphi$ of the last link. "
+         "Three counts the joints but forgets that the hand fixes two numbers."),
+        (3, "You move the joints a small step h along the null-space vector. How does the hand drift scale?",
+         "Like h squared", ["Like h", "It stays exactly still", "Like the square root of h"],
+         r"$J n = 0$ removes the first-order term, so $p(q + h n) = p(q) + O(h^2)$. "
+         "Exactly still holds only along the curved family of section 3, not along the straight null-space step."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_both_tests_agree_on_clear_cases():
     clear = independence_tests(near_dependent_columns(0.0))
     assert clear["ata_count"] == 3 and clear["svd_count"] == 3
@@ -248,6 +374,48 @@ def test_velocity_along_a_stretched_arm_is_out_of_reach():
     assert np.linalg.matrix_rank(np.column_stack([J, along])) == 2 and np.linalg.matrix_rank(J) == 1
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(), all deterministic: no random draw, so no false failure.
+    M = np.array([[0.0, 2.0, 1.0], [4.0, 7.0, 3.0], [-2.0, 1.0, 6.0]])
+    assert abs(np.prod(lu_pivots(M)) - abs(np.linalg.det(M))) < 1e-9             # footing 1: |det| from U
+    t = math.radians(30.0)
+    R = np.array([[math.cos(t), -math.sin(t)], [math.sin(t), math.cos(t)]])
+    flat = R @ np.diag([3.0, 0.0]) @ R.T                                           # footing 2: singular values 3, 0
+    assert np.allclose(np.linalg.svd(flat, compute_uv=False), [3.0, 0.0], atol=1e-12)
+    assert np.linalg.matrix_rank(flat) == 1
+    assert arm_jacobian(np.radians([10.0, 20.0, 30.0])).shape == (2, 3)           # footing 3: 2 rows, 3 columns
+    r3, r4 = independence_tests(near_dependent_columns(3.0)), independence_tests(near_dependent_columns(4.0))
+    assert abs(math.log10(r3["ata_ratio"] / r4["ata_ratio"]) - 2.0) < 0.01        # section 1: two decades
+    assert abs(math.log10(r3["svd_ratio"] / r4["svd_ratio"]) - 1.0) < 0.01        # against one for the SVD
+    t10, eps = independence_tests(near_dependent_columns(10.0)), float(np.finfo(float).eps)
+    assert t10["svd_count"] == 3 and t10["ata_count"] < 3
+    assert t10["svd_ratio"] > 1e3 * 5 * eps and t10["svd_ratio"] ** 2 < eps
+    s, rank, N, _ = rank_and_null(arm_jacobian(np.radians([20.0, 0.0, 0.0])))    # section 2: rank 1, nullity 2
+    assert rank == 1 and N.shape[1] == 2
+    J = arm_jacobian(np.radians([20.0, 0.0, 0.0]))
+    along = np.array([math.cos(math.radians(20.0)), math.sin(math.radians(20.0))])
+    assert column_space_residual(J, along)[0] > 0.99
+    assert column_space_residual(J, np.array([-along[1], along[0]]))[0] < 1e-12
+    q = self_motion_posture(np.array([1.2, 0.8]), math.radians(-30.0))            # section 3: nullity 1
+    assert rank_and_null(arm_jacobian(q))[2].shape[1] == 1
+    n = rank_and_null(arm_jacobian(q))[2][:, 0]
+    drift = [np.linalg.norm(arm_points(q + h * n)[-1] - arm_points(q)[-1]) for h in (1e-2, 5e-3)]
+    assert abs(drift[0] / drift[1] - 4.0) < 0.05 and drift[1] > 1e-6               # like h squared, not zero
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell(hide_code=True)
 def _():
     import marimo as mo
@@ -292,13 +460,59 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Testing independence: through $A^\top A$ or through the SVD
 
-    The columns of $A$ are independent when $A x = 0$ has only the solution $x = 0$.
+    How can a program decide whether the columns of $A$ are independent?
+    They are when $A x = 0$ has only the solution $x = 0$ (T1). But no program can try every $x$.
+    $A$ need not be square, so the LU of notebook 02 cannot test it directly.
     ROB 101 tests this with $A^\top A$: the columns are independent exactly when $A^\top A$ is invertible.
+    Why does that work? $A^\top A x = 0$ gives $\lVert A x \rVert^2 = 0$, so $A x = 0$ (T2).
     LU of $A^\top A$ then has no zero on the diagonal of $U$. With exact numbers, a zero pivot appears exactly when the columns are dependent.
-    On a computer, nothing is exactly zero, so each test needs a tolerance.
+    On a computer, nothing is exactly zero (T4), so each test needs a tolerance.
     Here $v_3 = v_1 + v_2 + \delta w$: drag $\delta$ toward 0, and the third column becomes nearly dependent.
     Source: ROB 101 textbook, sections 7.5.4 and 7.6, and appendix A.4.3.
 
@@ -404,13 +618,28 @@ def _(independence, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_tests = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_tests])
+    return (check_tests,)
+
+
+@app.cell(hide_code=True)
+def _(check_tests, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_tests.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Rank and nullity of an arm Jacobian
 
+    Section 1 tested a matrix of numbers. A robot arm asks a sharper question: which hand motions can my joints make?
     A planar arm with three links moves its hand in the plane: $\dot p = J \dot q$, with a $2 \times 3$ Jacobian $J$.
-    Column $j$ of $J$ is the hand velocity that joint $j$ makes alone.
-    The rank of $J$ is the number of independent hand directions. The nullity is the dimension of the null space: joint motions that leave the hand still.
-    The rank-nullity theorem says rank + nullity = 3, the number of columns.
+    Column $j$ of $J$ is the hand velocity that joint $j$ makes alone (T3).
+    So the rank of $J$ is the number of independent hand directions.
+    The nullity is the dimension of the null space (T1): joint motions that leave the hand still.
+    How do the three joint directions split between the two? The rank-nullity theorem says rank + nullity = 3, the number of columns.
     A hand velocity $v$ is possible only if it lies in the column space of $J$: rank $[J\ v]$ = rank $J$.
     Source: ROB 101 textbook, sections 7.8, 10.4 and 10.5; Siciliano et al. (2009), section 3.5.
     """)
@@ -546,12 +775,26 @@ def _(jacobian, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_rank = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_rank])
+    return (check_rank,)
+
+
+@app.cell(hide_code=True)
+def _(check_rank, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_rank.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Self-motion: the null space as a family of postures
 
-    The arm has three joints but its hand has only two coordinates, so nullity is at least 1.
+    Section 2 found joint motions that leave the hand still, to first order. Can the arm follow them for a large motion?
+    The arm has three joints but its hand has only two coordinates, so nullity is at least 1 (section 2).
     The postures that put the hand at one point $p$ form a curve in joint space. Its tangent is the null-space vector.
-    Name each posture by the angle $\varphi = q_1 + q_2 + q_3$ of the last link.
+    How do we walk along that curve? Name each posture by the angle $\varphi = q_1 + q_2 + q_3$ of the last link.
     Then the wrist must sit at $w = p - l_3 (\cos\varphi, \sin\varphi)$, and the first two links reach $w$ by the law of cosines.
     Source: Siciliano et al. (2009), section 3.5; ROB 101 textbook, section 10.4, for the null space.
     """)
@@ -688,14 +931,30 @@ def _(mo, selfmotion):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_self = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_self])
+    return (check_self,)
+
+
+@app.cell(hide_code=True)
+def _(check_self, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_self.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: why A^T A squares the ratio": mo.md(r"""
+            Why multiply by $x^\top$? It turns the vector equation into one number, a squared length (T2).
             $A^\top A x = 0$ gives $x^\top A^\top A x = \lVert A x \rVert^2 = 0$, so $A x = 0$. The converse is clear.
             So $A^\top A$ is invertible exactly when the columns of $A$ are independent (ROB 101, section 7.5.4).
 
+            Why bring in the SVD? It names the size of each direction of $A$, so it shows what $A^\top A$ does to those sizes.
             With the SVD $A = U \Sigma V^\top$: $A^\top A = V \Sigma^2 V^\top$. Its eigenvalues are $\sigma_i^2$.
             So the ratio smallest over largest of $A^\top A$ is the square of the ratio of $A$.
+            Why does the square hurt? Rounding keeps only about 16 digits (T4).
             Rounding perturbs $A^\top A$ by about $2.2 \times 10^{-16}$ times its size. Rounding erases a ratio below that.
             The SVD works on $A$ itself and loses the ratio only near $10^{-16}$.
 
@@ -704,13 +963,16 @@ def _(mo):
             Source: ROB 101 textbook, sections 7.5 and 7.6, appendix A.4.3; Golub and Van Loan (2013), section 5.4.1.
             """),
             "Derivation: the arm Jacobian and its rank": mo.md(r"""
+            Why start from the hand position? Each column of $J$ is the rate of change of $p$ for one joint (T3).
             The hand is $p = \sum_k l_k (\cos\theta_k, \sin\theta_k)$ with $\theta_k = q_1 + \dots + q_k$.
             Joint $j$ turns every link from $j$ on, so column $j$ of $J$ is $r_j$ turned by $90^\circ$. Here $r_j$ points from joint $j$ to the hand.
 
+            Why look for parallel columns? Parallel columns share one direction, so they count once in the rank.
             Two columns are parallel when their $r_j$ are parallel. All three are parallel when all links lie on one line.
             That needs $\sin q_2 = 0$ and $\sin q_3 = 0$: each of $q_2, q_3$ is $0^\circ$ or $180^\circ$.
             There the rank is 1. Elsewhere at least two columns are independent, so the rank is 2.
 
+            Why does the hand still drift a little? $J$ only describes the first-order change.
             A null-space vector $n$ has $J n = 0$. So $p(q + h n) = p(q) + O(h^2)$: halving $h$ quarters the drift.
             $v$ lies in the column space of $J$ exactly when rank $[J\ v]$ = rank $J$ (ROB 101, section 7.8).
 
@@ -720,10 +982,12 @@ def _(mo):
             Source: ROB 101 textbook, sections 10.4 and 10.5; Siciliano et al. (2009), section 3.5.
             """),
             "Derivation: the self-motion curve": mo.md(r"""
+            Why fix $\varphi$? Nullity 1 leaves one free number. Fixing it leaves a two-link problem with a known answer.
             Fix the angle $\varphi$ of the last link. Then the wrist is at $w = p - l_3 (\cos\varphi, \sin\varphi)$.
             The law of cosines gives $\cos q_2 = (\lVert w \rVert^2 - l_1^2 - l_2^2) / (2 l_1 l_2)$, and $q_1$ follows from the angle of $w$.
             Then $q_3 = \varphi - q_1 - q_2$. A posture exists when $|\cos q_2| \le 1$.
 
+            Why is the tangent a null-space vector? Along the curve the hand does not move at all.
             Along the curve $q(\varphi)$ the hand stays at $p$, so $J\, dq/d\varphi = 0$.
             With nullity 1, $dq/d\varphi$ must be a multiple of the null-space vector.
 

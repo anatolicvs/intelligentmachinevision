@@ -31,15 +31,11 @@ The motion model is the choreographer. The robot controller is the dancer.
 | 4. Own output | The generator reads its own last pose. Errors can grow or stay small. | [`generator.py`](generator.py) `rollout` | `Demos/Locomotion/Quadruped/Program.py` |
 | 5. Robot | The generated poses become motor targets. Physics decides the result. | [`track.py`](track.py) | none: upstream has no dynamics |
 
-```mermaid
-flowchart LR
-    C[Scripted trot clips<br/>12 joint angles at 60 Hz] --> P[Phase<br/>Fourier transform]
-    C --> G[Generator<br/>pose + command to next 0.5 s]
-    G -->|feeds on its own output| G
-    G --> A[Animation playback<br/>poses are the result]
-    G --> R[Robot in MuJoCo<br/>poses are motor targets]
-    R --> M[Measured: speed, foot sliding,<br/>tilt, torque at the limit]
-```
+<p align="center">
+  <img src="assets/flow_int-ai4animation-overview.png" alt="Scripted trot clips hold 12 joint angles at 60 Hz. A Fourier transform finds their phase. The generator reads a pose and a command and writes the next 0.5 s; it feeds on its own output. Its poses go two ways: as animation playback, where the poses are the result, and to the robot in MuJoCo, where they are motor targets. The robot run is measured: speed, foot sliding, tilt and torque at the limit." width="670">
+</p>
+
+*Read the top row from left to right: the generator drives the robot. The lower row shows the phase of the clips and the animation playback of the same poses.*
 
 ![Three panels: the generated trot as animation, on the robot, and on a robot with weak motors](figures/demo.gif)
 
@@ -106,25 +102,11 @@ The motion data is ours: a script writes each clip. No recorded motion of upstre
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart TD
-    subgraph Data
-        S[gaits.py<br/>scripted trot, 80 clips] --> X[generator.samples<br/>X: pose, velocity, command<br/>Y: next 16 poses]
-    end
-    subgraph Learn
-        X --> PN[models.Regressor<br/>plain network]
-        X --> CM[models.CodebookMatching<br/>encoder, estimator, decoder]
-        S --> PA[models.PeriodicAutoencoder<br/>phase of the gait]
-    end
-    subgraph Run
-        PN --> RO[generator.rollout<br/>predict each 0.1 s, blend]
-        CM --> RO
-        RO --> PB[track.playback<br/>animation]
-        RO --> TR[track.track<br/>MuJoCo, motor targets]
-    end
-    TR --> ME[track.metrics<br/>results/results.json]
-    PB --> ME
-```
+<p align="center">
+  <img src="assets/flow_int-ai4animation-architecture.png" alt="In the data part, gaits.py scripts 80 trot clips and generator.samples cuts them into inputs X (pose, velocity, command) and outputs Y (the next 16 poses). In the learn part, models.Regressor is the plain network, models.CodebookMatching has an encoder, an estimator and a decoder, and models.PeriodicAutoencoder finds the phase of the gait from the clips. In the run part, generator.rollout predicts each 0.1 s and blends; track.playback shows the animation and track.track drives the MuJoCo robot with motor targets. track.metrics writes results/results.json for both." width="840">
+</p>
+
+*Read the columns from left to right: data, learn, run. The dark line under a tile names the code, the blue line says what it does.*
 
 The loop of `rollout` follows the upstream controller: one prediction each 0.1 s, 16 poses over 0.5 s.
 Upstream sets these numbers in [`Program.py` 45-48](https://github.com/facebookresearch/ai4animationpy/blob/0feae690aebd0a4cb47a084577a50a937dd7edd1/Demos/Locomotion/Quadruped/Program.py#L45-L48).

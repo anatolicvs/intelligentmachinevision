@@ -262,6 +262,129 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Independent events: probabilities multiply",
+         "The probability that independent events all happen is the product of their probabilities."),
+        ("T2", "Next-token probabilities add up to 1",
+         "Under one policy, the probabilities of all possible next tokens add up to 1."),
+        ("T3", "Independent variances add",
+         "The variance of a sum of independent random variables is the sum of their variances."),
+        ("T4", "One set of pairs, one count",
+         "Counting the same set of pairs group by group or version by version gives the same total."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("C", "Shared reward blurs each call", ["T1"]),
+        ("M", "Mean ratio hides the age", ["T2"]),
+        ("V", "Product variance grows with T", ["T3", "M"]),
+        ("A", "Age count forces the drops", ["T4"]),
+        ("G", "Train fast on fresh samples", ["C", "V", "A"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A group of 4 episodes earns the rewards 1, 0, 0 and 1. What advantage does a failed episode get?",
+         "-0.5", ["0.0", "-1.0"],
+         "The advantage is the reward minus the group mean: 0 - 0.5 = -0.5. "
+         "The answer -1.0 forgets the baseline. The answer 0.0 treats a failure as no signal. "
+         "If this was new, read [GRPO](04_grpo_group_advantage.py), section 1."),
+        ("footing", "Ten independent numbers each have the variance 0.01. What is the variance of their sum?",
+         "0.1", ["0.01", "1.0"],
+         "Variances of independent terms add: 10 times 0.01 = 0.1 (T3). "
+         "The answer 1.0 is the variance of 10 times one number, a sum of ten equal copies. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        ("footing", "Importance weights have the mean 1 and the mean square 4. About which share of n samples still counts?",
+         "25 %", ["100 %", "50 %"],
+         r"The effective share is $\mathbb{E}[w]^2 / \mathbb{E}[w^2] = 1/4$. "
+         "A mean of 1 removes the bias. It does not make every sample count fully. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 3."),
+        (1, "Each call is right with probability 0.8, and an episode needs 4 right calls. "
+         "How often does a right first call end in a failed episode?",
+         "49 %", ["59 %", "20 %", "0 %"],
+         r"After a right first call, the other 3 calls must be right (T1): $1 - 0.8^3 = 0.49$. "
+         "The answer 59 % counts the first call again. The answer 20 % looks only at one later call."),
+        (1, "Take q = 0.8 and K = 4. Over many groups, which sign has the mean advantage of a right first call?",
+         "Positive", ["Negative", "Zero"],
+         r"$\mathbb{E}[A \mid \text{right}] = q^{K-1}(1 - q) = 0.512 \cdot 0.2 = +0.10$. "
+         "Single episodes give it a negative advantage in 49 % of the cases, but the mean stays positive."),
+        (2, "A policy is 4 optimizer steps old. What is the mean of its token ratio over the sampled tokens?",
+         "Exactly 1 at every age", ["Below 1, falling with the age", "Above 1, rising with the age"],
+         r"$\mathbb{E}_{old}[r_t] = \sum_x \pi_\theta(x) = 1$ (T2). The age never enters the sum. "
+         "That is why the mean of the ratio hides the age, and its spread shows it."),
+        (2, "Each log ratio has the variance 0.005, and a sequence has 200 action tokens. "
+         "Which share of n sequences counts with the product as weight?",
+         "37 %", ["100 %", "99.5 %"],
+         r"The log of the product has the variance $200 \cdot 0.005 = 1$ (T3), so the share is $e^{-1} = 0.37$. "
+         "The answer 99.5 % uses one token ratio, $e^{-0.005}$. The answer 100 % trusts the mean of 1."),
+        (3, "A run has 8 groups in flight, a batch of 4 and the cap m = 1. Can fast rollouts avoid all drops?",
+         "No, drops are certain", ["Yes, with fast rollouts", "Yes, with a slow trainer"],
+         "The ages add up to at least W = 8 per step (T4). Trained groups carry at most m B = 4 away. "
+         "So dropped groups must carry the rest, at any speed of the rollouts."),
+        (3, "Training takes 20 s, a rollout 60 s, the batch is 4 and 8 groups are in flight. "
+         "What is the lower limit of the step time?",
+         "30 s", ["20 s", "60 s", "240 s"],
+         "The limit is max(20, 4 x 60 / 8) = 30 s: the workers share the 4 rollouts of a step. "
+         "The answer 20 s forgets the workers. The answer 240 s runs the rollouts one after another."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_episode_mask_matches_growing_prompts():
     # Independent build: render the full history as token ids before each action, as the sampler sees it. If the new
     # prompt extends the tokens so far, only its new part is context. If not, a new sequence starts (a strip of 2 tokens).
@@ -437,6 +560,42 @@ def test_step_time_meets_its_limits():
         assert abs(times.max(axis=1).mean() + 20.0 - lockstep_step(20.0, 60.0, batch)) < 0.6
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). The simulation runs are seeded, so every check is fixed and cannot fail by chance.
+    # Footing: advantage -0.5 in the group 1, 0, 0, 1; variance 10 x 0.01 = 0.1; effective share 1/4 for E[w^2] = 4.
+    rewards = np.array([1.0, 0.0, 0.0, 1.0])
+    assert float((rewards - rewards.mean())[1]) == -0.5
+    assert abs(product_log_moments(10, 0.1)[1] - 0.1) < 1e-12 and abs(effective_share(math.log(4.0)) - 0.25) < 1e-12
+    # Section 1: q = 0.8, K = 4 gives 1 - 0.8^3 = 49 % against 1 - 0.8^4 = 59 %, and a positive mean advantage 0.10.
+    n = credit_numbers(0.8, 4)
+    assert round(100 * n["wrong_sign"]) == 49 and round(100 * (1.0 - 0.8**4)) == 59
+    assert n["good"] > 0.0 and round(n["good"], 2) == 0.10
+    # Section 2: the start values of the widget, k = 2 and sigma_1 = 0.05, give sigma^2 = 0.005; T = 200 gives the
+    # log variance 1 and the share e^-1 = 37 %; one token alone keeps 99.5 %.
+    sigma = drift_sigma(2, 0.05)
+    assert abs(sigma**2 - 0.005) < 1e-12
+    assert round(100 * effective_share(product_log_moments(200, sigma)[1])) == 37
+    assert round(100 * effective_share(sigma**2), 1) == 99.5
+    # Section 3: 8 groups in flight, batch 4, cap 1 drop groups at every speed; the step limit is max(20, 4 x 60 / 8) = 30 s.
+    for train, rollout in [(60.0, 10.0), (20.0, 60.0), (5.0, 120.0)]:
+        run = run_queue(train, rollout_durations(rollout, 6000), 8, 1, 4, 60)
+        assert queue_summary(run)["dropped"] > 0.0
+    assert float(step_bound(20.0, 60.0, 8, 4)) == 30.0
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -477,16 +636,61 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(rf"""
     ## 1. An episode is one token stream
 
+    An agent acts in several turns, but it gets one reward at the end. Which tokens should learn from it, and how much?
     In each turn, the model samples an *action*: a reply that can hold tool calls.
     The environment runs the tools and returns their results as text. The episode ends after the last action, with one reward $R$.
     The trainer reads the episode as one flat stream. The prompt and the tool results are context with loss weight 0.
     The action tokens have loss weight 1. Every action token carries the advantage of the whole episode, $A = R - \bar R$.
     Here $\bar R$ is the mean reward of a *group*: {toy_settings()["group"]} episodes of the same task.
 
-    The toy agent makes one call per turn, and each call is right with probability $q$. The episode earns $R = 1$ only if all $K$ calls are right. A real agent can also repair a wrong call.
+    The toy agent makes one call per turn, and each call is right with probability $q$. The episode earns $R = 1$ only if all $K$ calls are right.
+    The calls are independent, so $\mathbb{{E}}[R] = q^K$ (T1). A real agent can also repair a wrong call.
 
     Sources: the docs page [Multi-turn GRPO](https://docs.together.ai/docs/post-training/multi-turn-environments) and `flatten_episode` in
     [`grpo/multi_turn.py`](https://github.com/togethercomputer/post-training-cookbook/blob/2c14662349b2487a4f369ee4176f2729a9e989d8/post_training_cookbook/grpo/multi_turn.py).
@@ -624,15 +828,31 @@ def _(group_adv, group_calls, mo, stream_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_credit = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_credit])
+    return (check_credit,)
+
+
+@app.cell(hide_code=True)
+def _(check_credit, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_credit.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The ratios of a stale policy
+
+    Long episodes make the trainer wait. A trainer that does not wait learns from samples of an older policy.
+    How far off are these samples, and what does a correction cost?
 
     A *rollout* is the sampling of one group of episodes. The trainer can take some optimizer steps during a rollout. Then the tokens come from an old policy $\pi_{old}$, and the trainer holds a newer policy $\pi_\theta$.
     The importance ratio of one action token compares the two: $r_t = \pi_\theta(x_t \mid x_{<t}) / \pi_{old}(x_t \mid x_{<t})$.
 
     The model of this section: each optimizer step adds an independent normal change to $\log r_t$, with the spread $\sigma_1$.
-    After $k$ steps, $\log r_t \sim \mathcal{N}(-\sigma^2/2,\ \sigma^2)$ with $\sigma^2 = k\,\sigma_1^2$.
-    The mean $-\sigma^2/2$ is no free choice. It gives $\mathbb{E}[r_t] = 1$, and every pair of policies obeys this rule.
+    After $k$ steps, $\log r_t \sim \mathcal{N}(-\sigma^2/2,\ \sigma^2)$ with $\sigma^2 = k\,\sigma_1^2$: independent variances add (T3).
+    The mean $-\sigma^2/2$ is no free choice. It gives $\mathbb{E}[r_t] = 1$, and every pair of policies obeys this rule (T2, second derivation).
     If all steps push the same way, $\sigma$ grows with $k$ instead of $\sqrt{k}$.
 
     Three weights can correct a sequence with $T$ action tokens:
@@ -767,17 +987,31 @@ def _(mo, ratio_widget, seeded_logs):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_ratios = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_ratios])
+    return (check_ratios,)
+
+
+@app.cell(hide_code=True)
+def _(check_ratios, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_ratios.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s = toy_settings()
     mo.md(rf"""
     ## 3. Waiting against staleness
 
+    Fresh samples cost waiting time. Old samples cost variance, as section 2 shows. Which settings balance the two?
     In *lockstep*, each optimizer step first waits for its $B$ groups and then trains. The slowest group sets the wait.
     Async training does both at the same time. Each of $W$ workers samples one group, puts it in a queue and starts the next one.
     The trainer takes $B = {_s["batch"]}$ groups from the queue for each step. The *age* of a group is the number of optimizer steps since its rollout started. The log calls it staleness.
     The trainer drops a group older than the cap $m$. The config names are `batch_size` ($B$), `groups_in_flight` ($W$) and `max_steps_off_policy` ($m$).
 
     Two limits set the step time. The trainer needs $\tau_{{train}}$ for each step. The workers need $B\,\tau_{{roll}} / W$, because they share the collect work of $B$ rollouts.
-    The age follows from a count. Each optimizer step makes $W$ groups at the workers and $Q$ groups in the queue one step older. If $n_{{out}}$ groups leave the queue per step, they carry this age away. So their mean age is $(W + Q) / n_{{out}}$.
+    The age follows from a count (T4, last derivation). Each optimizer step makes $W$ groups at the workers and $Q$ groups in the queue one step older. If $n_{{out}}$ groups leave the queue per step, they carry this age away. So their mean age is $(W + Q) / n_{{out}}$.
 
     The simulation copies the queue rules of
     [`grpo/async_loop.py`](https://github.com/togethercomputer/post-training-cookbook/blob/2c14662349b2487a4f369ee4176f2729a9e989d8/post_training_cookbook/grpo/async_loop.py).
@@ -965,22 +1199,37 @@ def _(mo, queue_net, queue_speed, queue_stats, queue_widget, ratio_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_queue = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_queue])
+    return (check_queue,)
+
+
+@app.cell(hide_code=True)
+def _(check_queue, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_queue.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _b = toy_settings()["batch"]
     mo.accordion({
         "Derivation: the advantage of one call in an episode": mo.md(r"""
-        All $K$ calls must be right, and the calls are independent. So $\mathbb{E}[R] = q^K$.
+        Why condition on the first call? Its advantage depends on what the later calls do.
+        All $K$ calls must be right, and the calls are independent. So $\mathbb{E}[R] = q^K$ (T1).
         After a right first call, the other $K - 1$ calls decide: $\mathbb{E}[R \mid \text{right}] = q^{K-1}$. After a wrong first call, $R = 0$.
         In a large group, $\bar R = q^K$. Subtract it:
         $$\mathbb{E}[A \mid \text{right}] = q^{K-1}(1 - q) > 0, \qquad \mathbb{E}[A \mid \text{wrong}] = -q^K.$$
 
         The difference is $q^{K-1}$. A right first call gets $A < 0$ when a later call fails: probability $1 - q^{K-1}$.
 
-        The shared advantage gives no wrong direction on average. Let $z_k$ be the gradient of $\log \pi$ of call $k$. For a constant $b$,
+        Why does the noise not mislead the training? The shared advantage gives no wrong direction on average. Let $z_k$ be the gradient of $\log \pi$ of call $k$. For a constant $b$,
         $\mathbb{E}\big[\sum_k z_k (R - b)\big] = \nabla\,\mathbb{E}[R]$. This is the policy gradient of [`rl/06_policy_gradient.py`](../rl/06_policy_gradient.py).
         Tests: `test_episode_mask_matches_growing_prompts`, `test_episode_credit_matches_an_enumeration`.
         """),
         "Derivation: why the mean ratio is 1 at every age": mo.md(r"""
-        Average over the next token, for a fixed text before it. The sampling policy is $\pi_{old}$:
+        Why average under $\pi_{old}$? The tokens come from $\pi_{old}$, so a batch mean estimates this average.
+        Average over the next token, for a fixed text before it. The probabilities of $\pi_\theta$ add up to 1 (T2):
 
         $$\mathbb{E}_{old}[r_t \mid x_{<t}] = \sum_{x} \pi_{old}(x \mid x_{<t})\, \frac{\pi_\theta(x \mid x_{<t})}{\pi_{old}(x \mid x_{<t})} = \sum_x \pi_\theta(x \mid x_{<t}) = 1.$$
 
@@ -995,11 +1244,13 @@ def _(mo):
         Test: `test_ratio_facts_hold_without_the_normal_model` enumerates random policies that read the token before.
         """),
         "Derivation: the variance of the product and the effective sample size": mo.md(r"""
+        Why take the log first? The log of a product is a sum, and independent variances add (T3).
         A sum of $T$ independent normal numbers is normal: $\log \prod_t r_t \sim \mathcal{N}(-T\sigma^2/2,\ T\sigma^2)$.
         For $X \sim \mathcal{N}(\mu, v)$, $\mathbb{E}[e^{2X}] = e^{2\mu + 2v}$. Insert $\mu = -v/2$ and $v = T\sigma^2$:
 
         $$\mathbb{E}\big[(\textstyle\prod_t r_t)^2\big] = e^{T\sigma^2}, \qquad \operatorname{Var}\big[\textstyle\prod_t r_t\big] = e^{T\sigma^2} - 1.$$
 
+        Why an effective sample size? It turns a variance into a count of fresh samples.
         Kish's effective sample size is $n_{\text{eff}} = (\sum_i w_i)^2 / \sum_i w_i^2$. For a large $n$ it goes to $n\,\mathbb{E}[w]^2 / \mathbb{E}[w^2] = n\,e^{-T\sigma^2}$.
         A batch must hold many more than $e^{T\sigma^2}$ sequences before it shows this limit.
         Without the normal model, independent tokens give $\operatorname{Var}[\prod_t r_t] = \mathbb{E}[r^2]^T - 1$. The growth with $T$ is the same.
@@ -1008,6 +1259,7 @@ def _(mo):
         Tests: `test_lognormal_moments_match_grid_integrals`, `test_three_weights_match_monte_carlo`, `test_kish_share_matches_monte_carlo`.
         """),
         "Derivation: the GSPO ratio is below 1 on average": mo.md(r"""
+        Why check the mean of $s$? A weight that corrects the sampling must have the mean 1, as the product has.
         The mean of $T$ independent log ratios keeps the mean $-\sigma^2/2$ and divides the variance by $T$. So
 
         $$\mathbb{E}[s] = \exp\Big(-\frac{\sigma^2}{2} + \frac{\sigma^2}{2T}\Big) = \exp\Big(-\frac{\sigma^2}{2}\Big(1 - \frac{1}{T}\Big)\Big).$$
@@ -1023,6 +1275,7 @@ def _(mo):
         Tests: `test_three_weights_match_monte_carlo`, `test_ratio_facts_hold_without_the_normal_model`.
         """),
         "Derivation: the step time of lockstep and of async training": mo.md(rf"""
+        Why two limits? The trainer and the workers each need their own time, and neither waits for nothing.
         In lockstep, $B$ rollouts run in parallel and the slowest one ends the wait.
         A rollout takes $\tau_{{roll}}\,(\tfrac{{1}}{{2}} + U)$ with $U$ uniform on $[0, 1]$. The largest of $B$ such numbers has the mean $B / (B + 1)$.
         So the mean step takes $\tau_{{roll}}\big(\tfrac{{1}}{{2}} + \tfrac{{B}}{{B+1}}\big) + \tau_{{train}}$. With $B = {_b}$, the collect time is ${lockstep_step(0.0, 1.0, _b):.1f}\,\tau_{{roll}}$.
@@ -1034,6 +1287,7 @@ def _(mo):
         Tests: `test_step_time_meets_its_limits`, `test_event_simulation_matches_a_tick_by_tick_replay`.
         """),
         "Derivation: the age count and the certain drops": mo.md(rf"""
+        Why count pairs? The same pairs, counted in two orders, give the same total (T4). One order gives the ages.
         Count the pairs (group, new weight version during the life of the group). Its life starts with the rollout and ends when the trainer takes it.
         Group by group, the count is the sum of the ages. Version by version, it is the number of groups that are alive.
         Each worker always holds exactly one group, so $W + Q$ groups are alive at each new version. Over a long run, per step:

@@ -1,10 +1,122 @@
 {
+ "ballbot/01_motor_gearbox": {
+  "experiment_cells": 6,
+  "helpers": 27,
+  "kaggle_title": "Motor and gearbox: the torque-speed line, power",
+  "slug": "motor-and-gearbox-the-torque-speed-line-power",
+  "tests": 9,
+  "title": "Motor and gearbox: the torque-speed line, power and the gear ratio",
+  "values": 10,
+  "widgets": [
+   "gear_formula",
+   "inertia_formula",
+   "line_formula"
+  ]
+ },
+ "ballbot/02_motor_heat": {
+  "experiment_cells": 6,
+  "helpers": 22,
+  "kaggle_title": "Motor heat: two time constants, continuous",
+  "slug": "motor-heat-two-time-constants-continuous",
+  "tests": 8,
+  "title": "Motor heat: two time constants, continuous and peak current",
+  "values": 6,
+  "widgets": [
+   "burst_formula",
+   "duty_formula",
+   "heat_formula"
+  ]
+ },
+ "ballbot/03_planar_dynamics": {
+  "experiment_cells": 6,
+  "helpers": 23,
+  "kaggle_title": "The planar ball-bot: Lagrange equations",
+  "slug": "the-planar-ball-bot-lagrange-equations",
+  "tests": 9,
+  "title": "The planar ball-bot: Lagrange equations, linearization and the unstable pole",
+  "values": 8,
+  "widgets": [
+   "fall_formula",
+   "lean_formula",
+   "pole_formula"
+  ]
+ },
+ "ballbot/04_omniwheel_kinematics": {
+  "experiment_cells": 6,
+  "helpers": 23,
+  "kaggle_title": "Omni-wheel kinematics: three wheels, one ball",
+  "slug": "omni-wheel-kinematics-three-wheels-one-ball",
+  "tests": 8,
+  "title": "Omni-wheel kinematics: three wheels, one ball",
+  "values": 10,
+  "widgets": [
+   "encoder_formula",
+   "speed_formula",
+   "torque_formula"
+  ]
+ },
+ "ballbot/05_imu_tilt": {
+  "experiment_cells": 6,
+  "helpers": 18,
+  "kaggle_title": "IMU tilt: what the accelerometer and the gyro",
+  "slug": "imu-tilt-what-the-accelerometer-and-the-gyro",
+  "tests": 7,
+  "title": "IMU tilt: what the accelerometer and the gyro really measure",
+  "values": 8,
+  "widgets": [
+   "accel_formula",
+   "calib_formula",
+   "gyro_formula"
+  ]
+ },
+ "ballbot/06_filtering": {
+  "experiment_cells": 6,
+  "helpers": 23,
+  "kaggle_title": "Filtering: moving average, low-pass",
+  "slug": "filtering-moving-average-low-pass",
+  "tests": 8,
+  "title": "Filtering: moving average, low-pass and the complementary filter",
+  "values": 10,
+  "widgets": [
+   "comp_formula",
+   "lp_formula",
+   "ma_formula"
+  ]
+ },
+ "ballbot/07_balance_control": {
+  "experiment_cells": 6,
+  "helpers": 23,
+  "kaggle_title": "Balance control: a PD loop on the tilt, its drift",
+  "slug": "balance-control-a-pd-loop-on-the-tilt-its-drift",
+  "tests": 8,
+  "title": "Balance control: a PD loop on the tilt, its drift, delay and duty limit",
+  "values": 6,
+  "widgets": [
+   "limit_formula",
+   "map_formula",
+   "pd_formula"
+  ]
+ },
+ "ballbot/08_steering": {
+  "experiment_cells": 6,
+  "helpers": 20,
+  "kaggle_title": "Steering: speed loop, the course rules",
+  "slug": "steering-speed-loop-the-course-rules",
+  "tests": 9,
+  "title": "Steering: speed loop, the course rules and a square path",
+  "values": 6,
+  "widgets": [
+   "rules_formula",
+   "square_formula",
+   "step_formula"
+  ]
+ },
  "foundations/01_linear_maps": {
   "experiment_cells": 6,
-  "helpers": 33,
+  "helpers": 40,
   "kaggle_title": "Matrices as maps: determinant, eigenvectors",
   "slug": "matrices-as-maps-determinant-eigenvectors",
-  "tests": 26,
+  "tests": 28,
   "title": "Matrices as maps: determinant, eigenvectors, singular values",
   "values": 7,
   "widgets": [
@@ -15,10 +127,10 @@
  },
  "foundations/02_rotations_transforms": {
   "experiment_cells": 6,
-  "helpers": 21,
+  "helpers": 28,
   "kaggle_title": "Rotations and homogeneous transforms",
   "slug": "rotations-and-homogeneous-transforms",
-  "tests": 14,
+  "tests": 16,
   "title": "Rotations and homogeneous transforms",
   "values": 7,
   "widgets": [
@@ -29,10 +141,10 @@
  },
  "foundations/03_derivatives_jacobians": {
   "experiment_cells": 6,
-  "helpers": 24,
+  "helpers": 31,
   "kaggle_title": "Derivatives, Jacobians and linearization",
   "slug": "derivatives-jacobians-and-linearization",
-  "tests": 16,
+  "tests": 18,
   "title": "Derivatives, Jacobians and linearization",
   "values": 11,
   "widgets": [
@@ -43,10 +155,10 @@
  },
  "foundations/04_bayes_rule": {
   "experiment_cells": 4,
-  "helpers": 12,
+  "helpers": 25,
   "kaggle_title": "Bayes rule and base rates",
   "slug": "bayes-rule-and-base-rates",
-  "tests": 11,
+  "tests": 15,
   "title": "Bayes rule and base rates",
   "values": 10,
   "widgets": [
@@ -56,10 +168,10 @@
  },
  "foundations/05_gaussians": {
   "experiment_cells": 6,
-  "helpers": 16,
+  "helpers": 23,
   "kaggle_title": "Gaussians in 1D and 2D",
   "slug": "gaussians-in-1d-and-2d",
-  "tests": 14,
+  "tests": 16,
   "title": "Gaussians in 1D and 2D",
   "values": 14,
   "widgets": [
@@ -70,10 +182,10 @@
  },
  "foundations/06_sampling_monte_carlo": {
   "experiment_cells": 6,
-  "helpers": 40,
+  "helpers": 47,
   "kaggle_title": "Sampling and Monte Carlo",
   "slug": "sampling-and-monte-carlo",
-  "tests": 22,
+  "tests": 24,
   "title": "Sampling and Monte Carlo",
   "values": 12,
   "widgets": [
@@ -84,10 +196,10 @@
  },
  "foundations/07_least_squares": {
   "experiment_cells": 6,
-  "helpers": 32,
+  "helpers": 39,
   "kaggle_title": "Least squares, Gauss-Newton and gradient descent",
   "slug": "least-squares-gauss-newton-and-gradient-descent",
-  "tests": 24,
+  "tests": 26,
   "title": "Least squares, Gauss-Newton and gradient descent",
   "values": 14,
   "widgets": [
@@ -98,10 +210,10 @@
  },
  "foundations/08_entropy_kl": {
   "experiment_cells": 6,
-  "helpers": 23,
+  "helpers": 30,
   "kaggle_title": "Entropy, cross-entropy and KL divergence",
   "slug": "entropy-cross-entropy-and-kl-divergence",
-  "tests": 17,
+  "tests": 19,
   "title": "Entropy, cross-entropy and KL divergence",
   "values": 16,
   "widgets": [
@@ -112,10 +224,10 @@
  },
  "learning/01_compounding_error": {
   "experiment_cells": 6,
-  "helpers": 23,
+  "helpers": 30,
   "kaggle_title": "Imitation learning: compounding error of behavior",
   "slug": "imitation-learning-compounding-error-of-behavior",
-  "tests": 13,
+  "tests": 15,
   "title": "Imitation learning: compounding error of behavior cloning and DAgger",
   "values": 12,
   "widgets": [
@@ -126,10 +238,10 @@
  },
  "learning/02_action_tokenization": {
   "experiment_cells": 6,
-  "helpers": 31,
+  "helpers": 38,
   "kaggle_title": "Action tokenization: bins and the DCT",
   "slug": "action-tokenization-bins-and-the-dct",
-  "tests": 20,
+  "tests": 22,
   "title": "Action tokenization: bins and the DCT",
   "values": 24,
   "widgets": [
@@ -140,10 +252,10 @@
  },
  "learning/03_diffusion_flow": {
   "experiment_cells": 6,
-  "helpers": 37,
+  "helpers": 44,
   "kaggle_title": "Diffusion and flow matching for actions",
   "slug": "diffusion-and-flow-matching-for-actions",
-  "tests": 17,
+  "tests": 19,
   "title": "Diffusion and flow matching for actions",
   "values": 12,
   "widgets": [
@@ -154,10 +266,10 @@
  },
  "learning/04_success_rate_intervals": {
   "experiment_cells": 6,
-  "helpers": 31,
+  "helpers": 38,
   "kaggle_title": "Success rates and their error bars",
   "slug": "success-rates-and-their-error-bars",
-  "tests": 21,
+  "tests": 23,
   "title": "Success rates and their error bars",
   "values": 8,
   "widgets": [
@@ -168,10 +280,10 @@
  },
  "learning/05_attention": {
   "experiment_cells": 4,
-  "helpers": 29,
+  "helpers": 36,
   "kaggle_title": "Scaled dot-product attention",
   "slug": "scaled-dot-product-attention",
-  "tests": 18,
+  "tests": 20,
   "title": "Scaled dot-product attention",
   "values": 9,
   "widgets": [
@@ -179,12 +291,1079 @@
    "width_scale"
   ]
  },
+ "linear_algebra/01_linear_systems": {
+  "experiment_cells": 6,
+  "helpers": 26,
+  "kaggle_title": "Linear systems and triangular solves",
+  "slug": "linear-systems-and-triangular-solves",
+  "tests": 14,
+  "title": "Linear systems and triangular solves",
+  "values": 10,
+  "widgets": [
+   "backsub",
+   "recursion",
+   "walls"
+  ]
+ },
+ "linear_algebra/02_lu_factorization": {
+  "experiment_cells": 6,
+  "helpers": 23,
+  "kaggle_title": "LU factorization: peeling, pivoting and the cost",
+  "slug": "lu-factorization-peeling-pivoting-and-the-cost",
+  "tests": 14,
+  "title": "LU factorization: peeling, pivoting and the cost of a solve",
+  "values": 8,
+  "widgets": [
+   "bridge",
+   "peeling",
+   "pivot"
+  ]
+ },
+ "linear_algebra/03_rank_null_space": {
+  "experiment_cells": 6,
+  "helpers": 18,
+  "kaggle_title": "Linear independence, rank and null space",
+  "slug": "linear-independence-rank-and-null-space",
+  "tests": 13,
+  "title": "Linear independence, rank and null space",
+  "values": 8,
+  "widgets": [
+   "independence",
+   "jacobian",
+   "selfmotion"
+  ]
+ },
+ "linear_algebra/04_gram_schmidt_qr": {
+  "experiment_cells": 6,
+  "helpers": 24,
+  "kaggle_title": "Gram-Schmidt and QR: orthonormal vectors",
+  "slug": "gram-schmidt-and-qr-orthonormal-vectors",
+  "tests": 11,
+  "title": "Gram-Schmidt and QR: orthonormal vectors in floating point",
+  "values": 10,
+  "widgets": [
+   "gyro",
+   "ident",
+   "step"
+  ]
+ },
+ "linear_algebra/05_minimum_norm_mpc": {
+  "experiment_cells": 6,
+  "helpers": 24,
+  "kaggle_title": "Minimum-norm solutions: from motor currents",
+  "slug": "minimum-norm-solutions-from-motor-currents",
+  "tests": 13,
+  "title": "Minimum-norm solutions: from motor currents to a balancing robot",
+  "values": 10,
+  "widgets": [
+   "mpc",
+   "split",
+   "steer"
+  ]
+ },
+ "linear_algebra/06_regression_basis_functions": {
+  "experiment_cells": 4,
+  "helpers": 17,
+  "kaggle_title": "Regression with basis functions: a terrain profile",
+  "slug": "regression-with-basis-functions-a-terrain-profile",
+  "tests": 10,
+  "title": "Regression with basis functions: a terrain profile from sparse LiDAR",
+  "values": 8,
+  "widgets": [
+   "bumps",
+   "poly"
+  ]
+ },
+ "linear_algebra/07_root_finding": {
+  "experiment_cells": 4,
+  "helpers": 21,
+  "kaggle_title": "Root finding: bisection, Newton, and closing",
+  "slug": "root-finding-bisection-newton-and-closing",
+  "tests": 11,
+  "title": "Root finding: bisection, Newton, and closing a linkage",
+  "values": 8,
+  "widgets": [
+   "loop",
+   "throw"
+  ]
+ },
+ "linear_algebra/08_hessian_optimization": {
+  "experiment_cells": 4,
+  "helpers": 19,
+  "kaggle_title": "The Hessian and the margin: what optimization",
+  "slug": "the-hessian-and-the-margin-what-optimization",
+  "tests": 10,
+  "title": "The Hessian and the margin: what optimization finds",
+  "values": 4,
+  "widgets": [
+   "field",
+   "margin"
+  ]
+ },
+ "math_for_robotics/01_projection_theorem": {
+  "experiment_cells": 4,
+  "helpers": 20,
+  "kaggle_title": "The projection theorem: best approximation in any",
+  "slug": "the-projection-theorem-best-approximation-in-any",
+  "tests": 10,
+  "title": "The projection theorem: best approximation in any inner product space",
+  "values": 6,
+  "widgets": [
+   "approx",
+   "basis"
+  ]
+ },
+ "math_for_robotics/02_recursive_least_squares": {
+  "experiment_cells": 4,
+  "helpers": 21,
+  "kaggle_title": "Recursive least squares and the forgetting factor",
+  "slug": "recursive-least-squares-and-the-forgetting-factor",
+  "tests": 11,
+  "title": "Recursive least squares and the forgetting factor",
+  "values": 9,
+  "widgets": [
+   "batch",
+   "forget"
+  ]
+ },
+ "math_for_robotics/03_blue_weighted_least_squares": {
+  "experiment_cells": 4,
+  "helpers": 18,
+  "kaggle_title": "Weighted least squares and BLUE: trust each sensor",
+  "slug": "weighted-least-squares-and-blue-trust-each-sensor",
+  "tests": 8,
+  "title": "Weighted least squares and BLUE: trust each sensor by its noise",
+  "values": 6,
+  "widgets": [
+   "noise",
+   "sweep"
+  ]
+ },
+ "math_for_robotics/04_qr_least_squares": {
+  "experiment_cells": 4,
+  "helpers": 17,
+  "kaggle_title": "Least squares by QR: never square the condition",
+  "slug": "least-squares-by-qr-never-square-the-condition",
+  "tests": 12,
+  "title": "Least squares by QR: never square the condition number",
+  "values": 4,
+  "widgets": [
+   "exact",
+   "resid"
+  ]
+ },
+ "math_for_robotics/05_schur_complement": {
+  "experiment_cells": 4,
+  "helpers": 18,
+  "kaggle_title": "Schur complements: positive definite blocks",
+  "slug": "schur-complements-positive-definite-blocks",
+  "tests": 9,
+  "title": "Schur complements: positive definite blocks and Gaussian conditioning",
+  "values": 8,
+  "widgets": [
+   "blocks",
+   "cond"
+  ]
+ },
+ "math_for_robotics/06_minimum_variance_estimator": {
+  "experiment_cells": 4,
+  "helpers": 17,
+  "kaggle_title": "The minimum variance estimator: projection",
+  "slug": "the-minimum-variance-estimator-projection",
+  "tests": 10,
+  "title": "The minimum variance estimator: projection with $\\langle u, v\\rangle = E[uv]$",
+  "values": 8,
+  "widgets": [
+   "fade",
+   "one"
+  ]
+ },
+ "math_for_robotics/07_svd_low_rank": {
+  "experiment_cells": 4,
+  "helpers": 18,
+  "kaggle_title": "The SVD: best low-rank fits and the distance",
+  "slug": "the-svd-best-low-rank-fits-and-the-distance",
+  "tests": 9,
+  "title": "The SVD: best low-rank fits and the distance to a singular matrix",
+  "values": 6,
+  "widgets": [
+   "margin",
+   "patch"
+  ]
+ },
+ "math_for_robotics/08_newton_raphson": {
+  "experiment_cells": 4,
+  "helpers": 19,
+  "kaggle_title": "Newton-Raphson: fast near the root, risky far from",
+  "slug": "newton-raphson-fast-near-the-root-risky-far-from",
+  "tests": 10,
+  "title": "Newton-Raphson: fast near the root, risky far from it",
+  "values": 8,
+  "widgets": [
+   "motor",
+   "start"
+  ]
+ },
+ "math_for_robotics/09_contraction_mapping": {
+  "experiment_cells": 4,
+  "helpers": 19,
+  "kaggle_title": "Contraction mappings: when an iteration must",
+  "slug": "contraction-mappings-when-an-iteration-must",
+  "tests": 9,
+  "title": "Contraction mappings: when an iteration must converge",
+  "values": 8,
+  "widgets": [
+   "joint",
+   "ramps"
+  ]
+ },
+ "mlsys/01_iron_law_roofline": {
+  "experiment_cells": 6,
+  "helpers": 15,
+  "kaggle_title": "Iron Law and roofline: which wall stops a kernel",
+  "slug": "iron-law-and-roofline-which-wall-stops-a-kernel",
+  "tests": 7,
+  "title": "Iron Law and roofline: which wall stops a kernel",
+  "values": 10,
+  "widgets": [
+   "gemm",
+   "law",
+   "roof"
+  ]
+ },
+ "mlsys/02_training_memory": {
+  "experiment_cells": 6,
+  "helpers": 14,
+  "kaggle_title": "Training memory: what fills the GPU",
+  "slug": "training-memory-what-fills-the-gpu",
+  "tests": 7,
+  "title": "Training memory: what fills the GPU",
+  "values": 11,
+  "widgets": [
+   "act",
+   "ckpt",
+   "state"
+  ]
+ },
+ "mlsys/03_quantization": {
+  "experiment_cells": 6,
+  "helpers": 16,
+  "kaggle_title": "Quantization: step, zero point and rounding error",
+  "slug": "quantization-step-zero-point-and-rounding-error",
+  "tests": 8,
+  "title": "Quantization: step, zero point and rounding error",
+  "values": 16,
+  "widgets": [
+   "gran",
+   "grid",
+   "zero"
+  ]
+ },
+ "mlsys/04_allreduce_data_parallel": {
+  "experiment_cells": 6,
+  "helpers": 14,
+  "kaggle_title": "Data parallelism and the ring AllReduce",
+  "slug": "data-parallelism-and-the-ring-allreduce",
+  "tests": 7,
+  "title": "Data parallelism and the ring AllReduce",
+  "values": 10,
+  "widgets": [
+   "eff",
+   "ring",
+   "tree"
+  ]
+ },
+ "mlsys/05_serving_queues": {
+  "experiment_cells": 6,
+  "helpers": 16,
+  "kaggle_title": "Serving: batching, queues and Little's law",
+  "slug": "serving-batching-queues-and-little-s-law",
+  "tests": 7,
+  "title": "Serving: batching, queues and Little's law",
+  "values": 12,
+  "widgets": [
+   "bat",
+   "lit",
+   "que"
+  ]
+ },
+ "mlsys/06_edge_budget": {
+  "experiment_cells": 6,
+  "helpers": 16,
+  "kaggle_title": "On the robot: latency budget, bandwidth floor",
+  "slug": "on-the-robot-latency-budget-bandwidth-floor",
+  "tests": 6,
+  "title": "On the robot: latency budget, bandwidth floor and power",
+  "values": 11,
+  "widgets": [
+   "flo",
+   "loop",
+   "pwr"
+  ]
+ },
+ "post_training/01_sft_masked_cross_entropy": {
+  "experiment_cells": 6,
+  "helpers": 21,
+  "kaggle_title": "Supervised fine-tuning: the loss mask",
+  "slug": "supervised-fine-tuning-the-loss-mask",
+  "tests": 14,
+  "title": "Supervised fine-tuning: the loss mask and next-token cross-entropy",
+  "values": 11,
+  "widgets": [
+   "floor_widget",
+   "grad_widget",
+   "run_widget"
+  ]
+ },
+ "post_training/02_lora": {
+  "experiment_cells": 6,
+  "helpers": 24,
+  "kaggle_title": "LoRA: a low-rank correction of frozen weights",
+  "slug": "lora-a-low-rank-correction-of-frozen-weights",
+  "tests": 12,
+  "title": "LoRA: a low-rank correction of frozen weights",
+  "values": 13,
+  "widgets": [
+   "rank_widget",
+   "size_widget",
+   "step_widget"
+  ]
+ },
+ "post_training/03_dpo_preference_margin": {
+  "experiment_cells": 6,
+  "helpers": 29,
+  "kaggle_title": "DPO: the preference margin and a custom loss",
+  "slug": "dpo-the-preference-margin-and-a-custom-loss",
+  "tests": 12,
+  "title": "DPO: the preference margin and a custom loss in two passes",
+  "values": 17,
+  "widgets": [
+   "margin_widget",
+   "pass_widget",
+   "target_widget"
+  ]
+ },
+ "post_training/04_grpo_group_advantage": {
+  "experiment_cells": 6,
+  "helpers": 26,
+  "kaggle_title": "GRPO: the group mean as baseline, and groups",
+  "slug": "grpo-the-group-mean-as-baseline-and-groups",
+  "tests": 14,
+  "title": "GRPO: the group mean as baseline, and groups without a signal",
+  "values": 12,
+  "widgets": [
+   "length_widget",
+   "reward_widget",
+   "signal_widget"
+  ]
+ },
+ "post_training/05_policy_loss_variants": {
+  "experiment_cells": 6,
+  "helpers": 19,
+  "kaggle_title": "One ratio, six policy losses: PPO, GRPO, CISPO",
+  "slug": "one-ratio-six-policy-losses-ppo-grpo-cispo",
+  "tests": 11,
+  "title": "One ratio, six policy losses: PPO, GRPO, CISPO, DRO, DPPO and importance sampling",
+  "values": 11,
+  "widgets": [
+   "plane_widget",
+   "push_widget",
+   "weight_widget"
+  ]
+ },
+ "post_training/06_distillation_kl": {
+  "experiment_cells": 6,
+  "helpers": 30,
+  "kaggle_title": "Distillation: forward KL, reverse KL",
+  "slug": "distillation-forward-kl-reverse-kl",
+  "tests": 12,
+  "title": "Distillation: forward KL, reverse KL and the per-token teacher signal",
+  "values": 14,
+  "widgets": [
+   "shape_widget",
+   "share_widget",
+   "signal_widget"
+  ]
+ },
+ "post_training/07_multi_turn_stale_policies": {
+  "experiment_cells": 7,
+  "helpers": 32,
+  "kaggle_title": "Multi-turn episodes, stale policies and the price",
+  "slug": "multi-turn-episodes-stale-policies-and-the-price",
+  "tests": 11,
+  "title": "Multi-turn episodes, stale policies and the price of waiting",
+  "values": 14,
+  "widgets": [
+   "queue_widget",
+   "ratio_widget",
+   "stream_widget"
+  ]
+ },
+ "post_training/08_sampling_temperature": {
+  "experiment_cells": 6,
+  "helpers": 26,
+  "kaggle_title": "Sampling temperature: a push that comes from",
+  "slug": "sampling-temperature-a-push-that-comes-from",
+  "tests": 10,
+  "title": "Sampling temperature: a push that comes from the length of the answers",
+  "values": 16,
+  "widgets": [
+   "cure_widget",
+   "group_widget",
+   "token_widget"
+  ]
+ },
+ "post_training/09_gdpo_multi_reward": {
+  "experiment_cells": 7,
+  "helpers": 24,
+  "kaggle_title": "GDPO: one normalization for each reward",
+  "slug": "gdpo-one-normalization-for-each-reward",
+  "tests": 11,
+  "title": "GDPO: one normalization for each reward",
+  "values": 12,
+  "widgets": [
+   "scale_widget",
+   "train_widget",
+   "tuple_widget"
+  ]
+ },
+ "real2sim2real/01_benchmark_map": {
+  "experiment_cells": 4,
+  "helpers": 15,
+  "kaggle_title": "The real2sim2real benchmark: one question for each",
+  "slug": "the-real2sim2real-benchmark-one-question-for-each",
+  "tests": 8,
+  "title": "The real2sim2real benchmark: one question for each stage",
+  "values": 5,
+  "widgets": [
+   "rates",
+   "swap"
+  ]
+ },
+ "real2sim2real/02_cameras_frames": {
+  "experiment_cells": 4,
+  "helpers": 23,
+  "kaggle_title": "Cameras and frames: intrinsics, camera_from_world",
+  "slug": "cameras-and-frames-intrinsics-camera-from-world",
+  "tests": 8,
+  "title": "Cameras and frames: intrinsics, camera_from_world, y-up against z-up",
+  "values": 6,
+  "widgets": [
+   "frames",
+   "pinhole"
+  ]
+ },
+ "real2sim2real/03_poses_sfm": {
+  "experiment_cells": 6,
+  "helpers": 22,
+  "kaggle_title": "Poses from photos: reprojection error",
+  "slug": "poses-from-photos-reprojection-error",
+  "tests": 8,
+  "title": "Poses from photos: reprojection error, triangulation and the lost scale",
+  "values": 12,
+  "widgets": [
+   "gauge",
+   "resid",
+   "tri"
+  ]
+ },
+ "real2sim2real/04_metric_world": {
+  "experiment_cells": 6,
+  "helpers": 25,
+  "kaggle_title": "The metric world: Umeyama scale, RANSAC floor",
+  "slug": "the-metric-world-umeyama-scale-ransac-floor",
+  "tests": 10,
+  "title": "The metric world: Umeyama scale, RANSAC floor, gravity",
+  "values": 14,
+  "widgets": [
+   "gravity",
+   "ransac",
+   "sim3"
+  ]
+ },
+ "real2sim2real/05_recon_depth_loss": {
+  "experiment_cells": 6,
+  "helpers": 24,
+  "kaggle_title": "Reconstruction in the chain: PSNR, depth AbsRel",
+  "slug": "reconstruction-in-the-chain-psnr-depth-absrel",
+  "tests": 8,
+  "title": "Reconstruction in the chain: PSNR, depth AbsRel and the dense depth loss",
+  "values": 16,
+  "widgets": [
+   "heldout",
+   "noise",
+   "tradeoff"
+  ]
+ },
+ "real2sim2real/06_segmentation_masks": {
+  "experiment_cells": 6,
+  "helpers": 24,
+  "kaggle_title": "Segmentation: text to box to mask, and IoU",
+  "slug": "segmentation-text-to-box-to-mask-and-iou",
+  "tests": 8,
+  "title": "Segmentation: text to box to mask, and IoU",
+  "values": 13,
+  "widgets": [
+   "carve",
+   "overlap",
+   "paste"
+  ]
+ },
+ "real2sim2real/07_assets_convex": {
+  "experiment_cells": 6,
+  "helpers": 19,
+  "kaggle_title": "Assets: carving, the support prism and convex",
+  "slug": "assets-carving-the-support-prism-and-convex",
+  "tests": 7,
+  "title": "Assets: carving, the support prism and convex parts",
+  "values": 13,
+  "widgets": [
+   "bottom",
+   "notch",
+   "prism"
+  ]
+ },
+ "real2sim2real/08_physics_mass_settle": {
+  "experiment_cells": 6,
+  "helpers": 21,
+  "kaggle_title": "Physics: mass from density, inertia",
+  "slug": "physics-mass-from-density-inertia",
+  "tests": 9,
+  "title": "Physics: mass from density, inertia, and the settle test",
+  "values": 12,
+  "widgets": [
+   "inertia_widget",
+   "mass_widget",
+   "tilt_widget"
+  ]
+ },
+ "real2sim2real/09_friction_grasp": {
+  "experiment_cells": 9,
+  "helpers": 17,
+  "kaggle_title": "A grasp by friction alone: the lift rule",
+  "slug": "a-grasp-by-friction-alone-the-lift-rule",
+  "tests": 7,
+  "title": "A grasp by friction alone: the lift rule, the friction test and the safety factor",
+  "values": 9,
+  "widgets": [
+   "lift_widget",
+   "move_widget",
+   "safety_widget"
+  ]
+ },
+ "real2sim2real/10_no_shortcut_audit": {
+  "experiment_cells": 9,
+  "helpers": 15,
+  "kaggle_title": "The no-shortcut audit: what a shortcut is and how",
+  "slug": "the-no-shortcut-audit-what-a-shortcut-is-and-how",
+  "tests": 7,
+  "title": "The no-shortcut audit: what a shortcut is and how the guard finds it",
+  "values": 8,
+  "widgets": [
+   "cap_widget",
+   "glue_widget",
+   "guard_widget"
+  ]
+ },
+ "real2sim2real/11_g1_walking": {
+  "experiment_cells": 4,
+  "helpers": 23,
+  "kaggle_title": "The G1 walking controller: observation, gait clock",
+  "slug": "the-g1-walking-controller-observation-gait-clock",
+  "tests": 9,
+  "title": "The G1 walking controller: observation, gait clock and tracking error",
+  "values": 6,
+  "widgets": [
+   "clock",
+   "pay"
+  ]
+ },
+ "real2sim2real/12_demos_to_policy": {
+  "experiment_cells": 3,
+  "helpers": 15,
+  "kaggle_title": "From demonstrations to a policy: the data",
+  "slug": "from-demonstrations-to-a-policy-the-data",
+  "tests": 8,
+  "title": "From demonstrations to a policy: the data, the baselines and the pilot",
+  "values": 4,
+  "widgets": [
+   "clocks",
+   "demos"
+  ]
+ },
+ "real2sim2real/13_evaluation": {
+  "experiment_cells": 3,
+  "helpers": 18,
+  "kaggle_title": "Evaluation: success rates, Wilson intervals",
+  "slug": "evaluation-success-rates-wilson-intervals",
+  "tests": 9,
+  "title": "Evaluation: success rates, Wilson intervals and held-out seeds",
+  "values": 6,
+  "widgets": [
+   "count",
+   "seeds"
+  ]
+ },
+ "real2sim2real/14_splat_to_usd": {
+  "experiment_cells": 6,
+  "helpers": 23,
+  "kaggle_title": "From a splat to a USD stage: one Gaussian as data",
+  "slug": "from-a-splat-to-a-usd-stage-one-gaussian-as-data",
+  "tests": 8,
+  "title": "From a splat to a USD stage: one Gaussian as data",
+  "values": 10,
+  "widgets": [
+   "lobe",
+   "motion",
+   "raw"
+  ]
+ },
+ "real2sim2real/15_usd_gaussian_schemas": {
+  "experiment_cells": 6,
+  "helpers": 18,
+  "kaggle_title": "Two Gaussian formats for Isaac Sim: NuRec volume",
+  "slug": "two-gaussian-formats-for-isaac-sim-nurec-volume",
+  "tests": 9,
+  "title": "Two Gaussian formats for Isaac Sim: NuRec volume and ParticleField",
+  "values": 14,
+  "widgets": [
+   "kern",
+   "pos",
+   "rawact"
+  ]
+ },
+ "real2sim2real/20_arkit_lidar_capture": {
+  "experiment_cells": 6,
+  "helpers": 23,
+  "kaggle_title": "ARKit poses and LiDAR depth: what a phone capture",
+  "slug": "arkit-poses-and-lidar-depth-what-a-phone-capture",
+  "tests": 10,
+  "title": "ARKit poses and LiDAR depth: what a phone capture delivers",
+  "values": 10,
+  "widgets": [
+   "gravity",
+   "pulse",
+   "resize"
+  ]
+ },
+ "real2sim2real/21_colmap_sfm": {
+  "experiment_cells": 6,
+  "helpers": 28,
+  "kaggle_title": "COLMAP structure from motion: matches",
+  "slug": "colmap-structure-from-motion-matches",
+  "tests": 9,
+  "title": "COLMAP structure from motion: matches, the epipolar constraint, incremental mapping",
+  "values": 9,
+  "widgets": [
+   "count",
+   "epi",
+   "ratio"
+  ]
+ },
+ "real2sim2real/22_depth_anything_metric": {
+  "experiment_cells": 6,
+  "helpers": 21,
+  "kaggle_title": "Depth Anything 3 metric depth: canonical depth",
+  "slug": "depth-anything-3-metric-depth-canonical-depth",
+  "tests": 9,
+  "title": "Depth Anything 3 metric depth: canonical depth, focal scaling and the median ratio",
+  "values": 9,
+  "widgets": [
+   "frames",
+   "lens",
+   "ratios"
+  ]
+ },
+ "real2sim2real/23_florence2_grounding": {
+  "experiment_cells": 4,
+  "helpers": 18,
+  "kaggle_title": "Florence-2 phrase grounding: a box written as",
+  "slug": "florence-2-phrase-grounding-a-box-written-as",
+  "tests": 8,
+  "title": "Florence-2 phrase grounding: a box written as words",
+  "values": 5,
+  "widgets": [
+   "bins",
+   "cost"
+  ]
+ },
+ "real2sim2real/24_sam2_masks": {
+  "experiment_cells": 4,
+  "helpers": 20,
+  "kaggle_title": "SAM 2.1 masks from a box: logits, three candidates",
+  "slug": "sam-2-1-masks-from-a-box-logits-three-candidates",
+  "tests": 8,
+  "title": "SAM 2.1 masks from a box: logits, three candidates and the choice",
+  "values": 6,
+  "widgets": [
+   "choice",
+   "logits"
+  ]
+ },
+ "real2sim2real/30_gaussian_splatting": {
+  "experiment_cells": 4,
+  "helpers": 28,
+  "kaggle_title": "Gaussian splatting: project a 3D Gaussian, blend",
+  "slug": "gaussian-splatting-project-a-3d-gaussian-blend",
+  "tests": 11,
+  "title": "Gaussian splatting: project a 3D Gaussian, blend the splats",
+  "values": 4,
+  "widgets": [
+   "blend",
+   "gauss"
+  ]
+ },
+ "real2sim2real/31_3dgrt_ray_tracing": {
+  "experiment_cells": 4,
+  "helpers": 26,
+  "kaggle_title": "Ray tracing Gaussian particles (3DGRT)",
+  "slug": "ray-tracing-gaussian-particles-3dgrt",
+  "tests": 9,
+  "title": "Ray tracing Gaussian particles (3DGRT)",
+  "values": 6,
+  "widgets": [
+   "order_widget",
+   "ray"
+  ]
+ },
+ "real2sim2real/32_3dgut_unscented": {
+  "experiment_cells": 4,
+  "helpers": 28,
+  "kaggle_title": "The unscented transform of 3DGUT for a distorted",
+  "slug": "the-unscented-transform-of-3dgut-for-a-distorted",
+  "tests": 10,
+  "title": "The unscented transform of 3DGUT for a distorted camera",
+  "values": 6,
+  "widgets": [
+   "lens",
+   "ut"
+  ]
+ },
+ "real2sim2real/33_sparse_views": {
+  "experiment_cells": 6,
+  "helpers": 26,
+  "kaggle_title": "Why sparse captures fail on extrapolated views",
+  "slug": "why-sparse-captures-fail-on-extrapolated-views",
+  "tests": 7,
+  "title": "Why sparse captures fail on extrapolated views",
+  "values": 13,
+  "widgets": [
+   "coverage",
+   "gp",
+   "stereo"
+  ]
+ },
+ "real2sim2real/34_artifixer_opacity_mixing": {
+  "experiment_cells": 4,
+  "helpers": 23,
+  "kaggle_title": "Flow matching from an opacity-mixed source",
+  "slug": "flow-matching-from-an-opacity-mixed-source",
+  "tests": 8,
+  "title": "Flow matching from an opacity-mixed source",
+  "values": 10,
+  "widgets": [
+   "mixing",
+   "steps"
+  ]
+ },
+ "real2sim2real/35_artifixer_autoregressive": {
+  "experiment_cells": 4,
+  "helpers": 17,
+  "kaggle_title": "Chunks, KV cache, sinks and drift",
+  "slug": "chunks-kv-cache-sinks-and-drift",
+  "tests": 7,
+  "title": "Chunks, KV cache, sinks and drift",
+  "values": 9,
+  "widgets": [
+   "drift",
+   "frames"
+  ]
+ },
+ "real2sim2real/36_artifixer3d_distillation": {
+  "experiment_cells": 4,
+  "helpers": 17,
+  "kaggle_title": "ArtiFixer3D: distilling generated views back into",
+  "slug": "artifixer3d-distilling-generated-views-back-into",
+  "tests": 7,
+  "title": "ArtiFixer3D: distilling generated views back into one splat",
+  "values": 4,
+  "widgets": [
+   "edge_w",
+   "views_w"
+  ]
+ },
+ "real2sim2real/40_mujoco_soft_contact": {
+  "experiment_cells": 6,
+  "helpers": 19,
+  "kaggle_title": "MuJoCo soft contact: solref, solimp, the cone",
+  "slug": "mujoco-soft-contact-solref-solimp-the-cone",
+  "tests": 10,
+  "title": "MuJoCo soft contact: solref, solimp, the cone and impratio",
+  "values": 13,
+  "widgets": [
+   "cone",
+   "creep",
+   "soft"
+  ]
+ },
+ "real2sim2real/41_convex_hull_decomposition": {
+  "experiment_cells": 6,
+  "helpers": 22,
+  "kaggle_title": "Convex hulls and convex parts: monotone chain",
+  "slug": "convex-hulls-and-convex-parts-monotone-chain",
+  "tests": 7,
+  "title": "Convex hulls and convex parts: monotone chain, volume, CoACD",
+  "values": 14,
+  "widgets": [
+   "chain",
+   "coacd",
+   "cup"
+  ]
+ },
+ "real2sim2real/42_mjcf_urdf_export": {
+  "experiment_cells": 6,
+  "helpers": 35,
+  "kaggle_title": "MJCF and URDF export: free joints, inertia",
+  "slug": "mjcf-and-urdf-export-free-joints-inertia",
+  "tests": 11,
+  "title": "MJCF and URDF export: free joints, inertia and quaternion order",
+  "values": 11,
+  "widgets": [
+   "shift",
+   "spin",
+   "turn"
+  ]
+ },
+ "real2sim2real/43_settle_test": {
+  "experiment_cells": 6,
+  "helpers": 30,
+  "kaggle_title": "The settle test: 5 s of physics as a scene check",
+  "slug": "the-settle-test-5-s-of-physics-as-a-scene-check",
+  "tests": 10,
+  "title": "The settle test: 5 s of physics as a scene check",
+  "values": 14,
+  "widgets": [
+   "creep",
+   "pivot",
+   "tilt"
+  ]
+ },
+ "real2sim2real/50_where_the_robot_stands": {
+  "experiment_cells": 9,
+  "helpers": 22,
+  "kaggle_title": "Where the robot stands: the table box, the reach",
+  "slug": "where-the-robot-stands-the-table-box-the-reach",
+  "tests": 11,
+  "title": "Where the robot stands: the table box, the reach ring and a random layout",
+  "values": 12,
+  "widgets": [
+   "base_widget",
+   "box_widget",
+   "layout_widget"
+  ]
+ },
+ "real2sim2real/51_rotations_quaternions": {
+  "experiment_cells": 9,
+  "helpers": 27,
+  "kaggle_title": "Turning without fear: quaternions, slerp",
+  "slug": "turning-without-fear-quaternions-slerp",
+  "tests": 10,
+  "title": "Turning without fear: quaternions, slerp and a frame that looks at a point",
+  "values": 12,
+  "widgets": [
+   "blend",
+   "frame",
+   "quat"
+  ]
+ },
+ "real2sim2real/52_hand_to_point_ik": {
+  "experiment_cells": 9,
+  "helpers": 21,
+  "kaggle_title": "Moving the hand to a point: small steps, a damper",
+  "slug": "moving-the-hand-to-a-point-small-steps-a-damper",
+  "tests": 10,
+  "title": "Moving the hand to a point: small steps, a damper and a resting pose",
+  "values": 12,
+  "widgets": [
+   "pull",
+   "reach",
+   "starts"
+  ]
+ },
+ "real2sim2real/53_soft_motors_pd": {
+  "experiment_cells": 9,
+  "helpers": 19,
+  "kaggle_title": "Soft motors: a spring, a damper and the sag",
+  "slug": "soft-motors-a-spring-a-damper-and-the-sag",
+  "tests": 8,
+  "title": "Soft motors: a spring, a damper and the sag of a heavy hand",
+  "values": 13,
+  "widgets": [
+   "load",
+   "move",
+   "servo"
+  ]
+ },
+ "real2sim2real/54_friction_hold": {
+  "experiment_cells": 9,
+  "helpers": 18,
+  "kaggle_title": "Holding by friction: two fingers, the friction",
+  "slug": "holding-by-friction-two-fingers-the-friction",
+  "tests": 9,
+  "title": "Holding by friction: two fingers, the friction cone, remove and hold",
+  "values": 10,
+  "widgets": [
+   "cone_widget",
+   "hold_widget",
+   "move_widget"
+  ]
+ },
+ "real2sim2real/55_scripted_expert": {
+  "experiment_cells": 9,
+  "helpers": 21,
+  "kaggle_title": "The scripted teacher: a plan of phases, and why",
+  "slug": "the-scripted-teacher-a-plan-of-phases-and-why",
+  "tests": 10,
+  "title": "The scripted teacher: a plan of phases, and why only good examples count",
+  "values": 10,
+  "widgets": [
+   "mix_widget",
+   "plan_widget",
+   "view_widget"
+  ]
+ },
+ "real2sim2real/56_ppo_trial_and_error": {
+  "experiment_cells": 9,
+  "helpers": 25,
+  "kaggle_title": "Learning to walk by trial and error: a score card",
+  "slug": "learning-to-walk-by-trial-and-error-a-score-card",
+  "tests": 9,
+  "title": "Learning to walk by trial and error: a score card, a coach and small steps",
+  "values": 13,
+  "widgets": [
+   "clip_widget",
+   "horizon_widget",
+   "score_widget"
+  ]
+ },
+ "real2sim2real/57_walking_with_surprises": {
+  "experiment_cells": 9,
+  "helpers": 20,
+  "kaggle_title": "Walking with surprises: moving arms, a heavy hand",
+  "slug": "walking-with-surprises-moving-arms-a-heavy-hand",
+  "tests": 9,
+  "title": "Walking with surprises: moving arms, a heavy hand and a push",
+  "values": 14,
+  "widgets": [
+   "com_widget",
+   "push_widget",
+   "wrench_widget"
+  ]
+ },
+ "real2sim2real/58_many_worlds_onnx": {
+  "experiment_cells": 9,
+  "helpers": 30,
+  "kaggle_title": "Practice in many worlds at once, then pack",
+  "slug": "practice-in-many-worlds-at-once-then-pack",
+  "tests": 13,
+  "title": "Practice in many worlds at once, then pack the walker into a small file",
+  "values": 8,
+  "widgets": [
+   "net_widget",
+   "rate_widget",
+   "round_widget"
+  ]
+ },
+ "real2sim2real/59_sim2sim": {
+  "experiment_cells": 9,
+  "helpers": 25,
+  "kaggle_title": "Sim2sim: the walker meets a second simulator",
+  "slug": "sim2sim-the-walker-meets-a-second-simulator",
+  "tests": 10,
+  "title": "Sim2sim: the walker meets a second simulator",
+  "values": 6,
+  "widgets": [
+   "frame_widget",
+   "loop_widget",
+   "walks_widget"
+  ]
+ },
+ "real2sim2real/60_lerobot_dataset": {
+  "experiment_cells": 9,
+  "helpers": 20,
+  "kaggle_title": "From recorded episodes to a training set: frames",
+  "slug": "from-recorded-episodes-to-a-training-set-frames",
+  "tests": 10,
+  "title": "From recorded episodes to a training set: frames, changes and a common scale",
+  "values": 9,
+  "widgets": [
+   "scale_widget",
+   "size_widget",
+   "sweep_widget"
+  ]
+ },
+ "real2sim2real/61_pi05_picture": {
+  "experiment_cells": 9,
+  "helpers": 23,
+  "kaggle_title": "pi0.5 in one picture: a model that sees and reads",
+  "slug": "pi0-5-in-one-picture-a-model-that-sees-and-reads",
+  "tests": 7,
+  "title": "pi0.5 in one picture: a model that sees and reads, and an expert for motion",
+  "values": 7,
+  "widgets": [
+   "mask_widget",
+   "size_widget",
+   "tokens"
+  ]
+ },
+ "real2sim2real/62_flow_matching_chunk": {
+  "experiment_cells": 9,
+  "helpers": 24,
+  "kaggle_title": "Flow matching: an action chunk drawn out of noise",
+  "slug": "flow-matching-an-action-chunk-drawn-out-of-noise",
+  "tests": 8,
+  "title": "Flow matching: an action chunk drawn out of noise",
+  "values": 13,
+  "widgets": [
+   "path_widget",
+   "time_widget",
+   "two_widget"
+  ]
+ },
+ "real2sim2real/63_lora_small_parts": {
+  "experiment_cells": 9,
+  "helpers": 20,
+  "kaggle_title": "LoRA: teach a big model with small extra parts",
+  "slug": "lora-teach-a-big-model-with-small-extra-parts",
+  "tests": 7,
+  "title": "LoRA: teach a big model with small extra parts",
+  "values": 7,
+  "widgets": [
+   "change_widget",
+   "memory_widget",
+   "rank_widget"
+  ]
+ },
+ "real2sim2real/64_closed_loop_rollout": {
+  "experiment_cells": 9,
+  "helpers": 16,
+  "kaggle_title": "The closed loop: look, act, look again, and count",
+  "slug": "the-closed-loop-look-act-look-again-and-count",
+  "tests": 10,
+  "title": "The closed loop: look, act, look again, and count only real successes",
+  "values": 14,
+  "widgets": [
+   "drift_widget",
+   "droid_widget",
+   "hold_widget"
+  ]
+ },
  "rl/01_mdp_bellman": {
   "experiment_cells": 7,
-  "helpers": 25,
+  "helpers": 32,
   "kaggle_title": "Markov decision processes and the Bellman equation",
   "slug": "markov-decision-processes-and-the-bellman-equation",
-  "tests": 22,
+  "tests": 24,
   "title": "Markov decision processes and the Bellman equation",
   "values": 11,
   "widgets": [
@@ -195,10 +1374,10 @@
  },
  "rl/02_value_iteration": {
   "experiment_cells": 4,
-  "helpers": 39,
+  "helpers": 46,
   "kaggle_title": "Value iteration and policy iteration",
   "slug": "value-iteration-and-policy-iteration",
-  "tests": 18,
+  "tests": 20,
   "title": "Value iteration and policy iteration: the contraction",
   "values": 10,
   "widgets": [
@@ -208,10 +1387,10 @@
  },
  "rl/03_bandits_exploration": {
   "experiment_cells": 4,
-  "helpers": 27,
+  "helpers": 34,
   "kaggle_title": "Bandits: epsilon-greedy, UCB and regret",
   "slug": "bandits-epsilon-greedy-ucb-and-regret",
-  "tests": 11,
+  "tests": 13,
   "title": "Bandits: epsilon-greedy, UCB and regret",
   "values": 10,
   "widgets": [
@@ -221,10 +1400,10 @@
  },
  "rl/04_td_learning": {
   "experiment_cells": 6,
-  "helpers": 21,
+  "helpers": 34,
   "kaggle_title": "Temporal-difference learning against Monte Carlo",
   "slug": "temporal-difference-learning-against-monte-carlo",
-  "tests": 13,
+  "tests": 17,
   "title": "Temporal-difference learning against Monte Carlo",
   "values": 15,
   "widgets": [
@@ -235,10 +1414,10 @@
  },
  "rl/05_q_learning_double_q": {
   "experiment_cells": 6,
-  "helpers": 28,
+  "helpers": 35,
   "kaggle_title": "Q-learning and the maximization bias",
   "slug": "q-learning-and-the-maximization-bias",
-  "tests": 18,
+  "tests": 20,
   "title": "Q-learning and the maximization bias",
   "values": 16,
   "widgets": [
@@ -249,10 +1428,10 @@
  },
  "rl/06_policy_gradient": {
   "experiment_cells": 8,
-  "helpers": 36,
+  "helpers": 43,
   "kaggle_title": "Policy gradient, REINFORCE and the baseline",
   "slug": "policy-gradient-reinforce-and-the-baseline",
-  "tests": 17,
+  "tests": 19,
   "title": "Policy gradient, REINFORCE and the baseline",
   "values": 21,
   "widgets": [
@@ -264,10 +1443,10 @@
  },
  "rl/07_gae": {
   "experiment_cells": 6,
-  "helpers": 21,
+  "helpers": 28,
   "kaggle_title": "Generalized advantage estimation",
   "slug": "generalized-advantage-estimation",
-  "tests": 12,
+  "tests": 14,
   "title": "Generalized advantage estimation",
   "values": 12,
   "widgets": [
@@ -278,10 +1457,10 @@
  },
  "rl/08_ppo_clip": {
   "experiment_cells": 6,
-  "helpers": 36,
+  "helpers": 43,
   "kaggle_title": "PPO: the clipped objective",
   "slug": "ppo-the-clipped-objective",
-  "tests": 28,
+  "tests": 30,
   "title": "PPO: the clipped objective",
   "values": 13,
   "widgets": [
@@ -292,10 +1471,10 @@
  },
  "rl/09_soft_rl_entropy": {
   "experiment_cells": 6,
-  "helpers": 28,
+  "helpers": 35,
   "kaggle_title": "Entropy-regularized RL and the SAC temperature",
   "slug": "entropy-regularized-rl-and-the-sac-temperature",
-  "tests": 18,
+  "tests": 20,
   "title": "Entropy-regularized RL and the SAC temperature",
   "values": 18,
   "widgets": [
@@ -306,10 +1485,10 @@
  },
  "rl/10_offline_rl": {
   "experiment_cells": 6,
-  "helpers": 31,
+  "helpers": 38,
   "kaggle_title": "Offline RL: distribution shift and conservative",
   "slug": "offline-rl-distribution-shift-and-conservative",
-  "tests": 17,
+  "tests": 19,
   "title": "Offline RL: distribution shift and conservative values",
   "values": 14,
   "widgets": [
@@ -320,10 +1499,10 @@
  },
  "rl/11_tracking_rewards_multi_critic": {
   "experiment_cells": 8,
-  "helpers": 41,
+  "helpers": 48,
   "kaggle_title": "Motion tracking rewards and multi-critic",
   "slug": "motion-tracking-rewards-and-multi-critic",
-  "tests": 17,
+  "tests": 19,
   "title": "Motion tracking rewards and multi-critic advantages (HALO)",
   "values": 16,
   "widgets": [
@@ -333,12 +1512,54 @@
    "swing_widget"
   ]
  },
+ "rl/12_offline_actor_critic": {
+  "experiment_cells": 6,
+  "helpers": 32,
+  "kaggle_title": "Offline actor-critic: three answers to actions",
+  "slug": "offline-actor-critic-three-answers-to-actions",
+  "tests": 15,
+  "title": "Offline actor-critic: three answers to actions that the data never shows",
+  "values": 17,
+  "widgets": [
+   "fql_widget",
+   "iql_widget",
+   "penalty_widget"
+  ]
+ },
+ "rl/13_offline_to_online": {
+  "experiment_cells": 6,
+  "helpers": 33,
+  "kaggle_title": "Offline to online: the unlearning dip, action",
+  "slug": "offline-to-online-the-unlearning-dip-action",
+  "tests": 14,
+  "title": "Offline to online: the unlearning dip, action chunks and the best of N draws",
+  "values": 20,
+  "widgets": [
+   "best_widget",
+   "chunk_widget",
+   "switch_widget"
+  ]
+ },
+ "rl/14_llm_agent_rl": {
+  "experiment_cells": 6,
+  "helpers": 26,
+  "kaggle_title": "Language-model agents: a critic for each turn, or",
+  "slug": "language-model-agents-a-critic-for-each-turn-or",
+  "tests": 9,
+  "title": "Language-model agents: a critic for each turn, or one score for the episode",
+  "values": 16,
+  "widgets": [
+   "credit_widget",
+   "price_widget",
+   "trust_widget"
+  ]
+ },
  "robotics/01_differential_drive": {
   "experiment_cells": 6,
-  "helpers": 23,
+  "helpers": 30,
   "kaggle_title": "Differential drive and the instantaneous centre",
   "slug": "differential-drive-and-the-instantaneous-centre",
-  "tests": 9,
+  "tests": 11,
   "title": "Differential drive and the instantaneous centre of curvature",
   "values": 8,
   "widgets": [
@@ -349,10 +1570,10 @@
  },
  "robotics/02_arm_kinematics": {
   "experiment_cells": 6,
-  "helpers": 34,
+  "helpers": 41,
   "kaggle_title": "Arm kinematics: forward kinematics, Jacobian",
   "slug": "arm-kinematics-forward-kinematics-jacobian",
-  "tests": 19,
+  "tests": 21,
   "title": "Arm kinematics: forward kinematics, Jacobian, damped least squares",
   "values": 12,
   "widgets": [
@@ -363,10 +1584,10 @@
  },
  "robotics/03_odometry_motion_model": {
   "experiment_cells": 6,
-  "helpers": 21,
+  "helpers": 28,
   "kaggle_title": "The odometry motion model and its sample cloud",
   "slug": "the-odometry-motion-model-and-its-sample-cloud",
-  "tests": 11,
+  "tests": 13,
   "title": "The odometry motion model and its sample cloud",
   "values": 8,
   "widgets": [
@@ -377,10 +1598,10 @@
  },
  "robotics/04_beam_sensor_model": {
   "experiment_cells": 6,
-  "helpers": 26,
+  "helpers": 33,
   "kaggle_title": "The beam sensor model and the likelihood field",
   "slug": "the-beam-sensor-model-and-the-likelihood-field",
-  "tests": 13,
+  "tests": 15,
   "title": "The beam sensor model and the likelihood field",
   "values": 20,
   "widgets": [
@@ -391,10 +1612,10 @@
  },
  "robotics/05_histogram_filter": {
   "experiment_cells": 6,
-  "helpers": 27,
+  "helpers": 34,
   "kaggle_title": "The histogram (discrete Bayes) filter",
   "slug": "the-histogram-discrete-bayes-filter",
-  "tests": 12,
+  "tests": 14,
   "title": "The histogram (discrete Bayes) filter",
   "values": 10,
   "widgets": [
@@ -405,10 +1626,10 @@
  },
  "robotics/06_kalman_1d": {
   "experiment_cells": 4,
-  "helpers": 7,
+  "helpers": 14,
   "kaggle_title": "Kalman filter in one dimension",
   "slug": "kalman-filter-in-one-dimension",
-  "tests": 6,
+  "tests": 8,
   "title": "Kalman filter in one dimension",
   "values": 9,
   "widgets": [
@@ -418,10 +1639,10 @@
  },
  "robotics/07_ekf_linearization": {
   "experiment_cells": 6,
-  "helpers": 30,
+  "helpers": 37,
   "kaggle_title": "EKF linearization against Monte Carlo",
   "slug": "ekf-linearization-against-monte-carlo",
-  "tests": 25,
+  "tests": 27,
   "title": "EKF linearization against Monte Carlo and the unscented transform",
   "values": 22,
   "widgets": [
@@ -432,10 +1653,10 @@
  },
  "robotics/08_particle_filter": {
   "experiment_cells": 7,
-  "helpers": 22,
+  "helpers": 29,
   "kaggle_title": "Particle filter: weights, resampling, effective",
   "slug": "particle-filter-weights-resampling-effective",
-  "tests": 9,
+  "tests": 11,
   "title": "Particle filter: weights, resampling, effective sample size",
   "values": 17,
   "widgets": [
@@ -446,10 +1667,10 @@
  },
  "robotics/09_occupancy_grid": {
   "experiment_cells": 6,
-  "helpers": 25,
+  "helpers": 32,
   "kaggle_title": "Occupancy grid mapping in log odds",
   "slug": "occupancy-grid-mapping-in-log-odds",
-  "tests": 16,
+  "tests": 18,
   "title": "Occupancy grid mapping in log odds",
   "values": 14,
   "widgets": [
@@ -460,10 +1681,10 @@
  },
  "robotics/10_slam_landmarks": {
   "experiment_cells": 4,
-  "helpers": 23,
+  "helpers": 30,
   "kaggle_title": "Landmark SLAM: correlations in EKF-SLAM",
   "slug": "landmark-slam-correlations-in-ekf-slam",
-  "tests": 16,
+  "tests": 18,
   "title": "Landmark SLAM: correlations in EKF-SLAM and the Rao-Blackwellized factorization",
   "values": 10,
   "widgets": [
@@ -473,10 +1694,10 @@
  },
  "robotics/11_pose_graph": {
   "experiment_cells": 6,
-  "helpers": 32,
+  "helpers": 39,
   "kaggle_title": "Pose-graph SLAM as least squares",
   "slug": "pose-graph-slam-as-least-squares",
-  "tests": 16,
+  "tests": 18,
   "title": "Pose-graph SLAM as least squares",
   "values": 14,
   "widgets": [
@@ -487,10 +1708,10 @@
  },
  "robotics/12_icp_procrustes": {
   "experiment_cells": 6,
-  "helpers": 36,
+  "helpers": 43,
   "kaggle_title": "ICP and the SVD alignment",
   "slug": "icp-and-the-svd-alignment",
-  "tests": 14,
+  "tests": 16,
   "title": "ICP and the SVD alignment",
   "values": 16,
   "widgets": [
@@ -501,10 +1722,10 @@
  },
  "robotics/13_path_planning": {
   "experiment_cells": 6,
-  "helpers": 19,
+  "helpers": 26,
   "kaggle_title": "Dijkstra, A* and weighted A*",
   "slug": "dijkstra-a-and-weighted-a",
-  "tests": 6,
+  "tests": 8,
   "title": "Dijkstra, A* and weighted A*",
   "values": 10,
   "widgets": [
@@ -515,10 +1736,10 @@
  },
  "robotics/14_pid_control": {
   "experiment_cells": 6,
-  "helpers": 30,
+  "helpers": 37,
   "kaggle_title": "PID control: the three terms and the step response",
   "slug": "pid-control-the-three-terms-and-the-step-response",
-  "tests": 18,
+  "tests": 20,
   "title": "PID control: the three terms and the step response",
   "values": 8,
   "widgets": [
@@ -529,10 +1750,10 @@
  },
  "robotics/15_lqr": {
   "experiment_cells": 6,
-  "helpers": 24,
+  "helpers": 31,
   "kaggle_title": "LQR: cost weights, the Riccati equation",
   "slug": "lqr-cost-weights-the-riccati-equation",
-  "tests": 17,
+  "tests": 19,
   "title": "LQR: cost weights, the Riccati equation and the closed loop",
   "values": 12,
   "widgets": [
@@ -543,10 +1764,10 @@
  },
  "robotics/16_mpc": {
   "experiment_cells": 4,
-  "helpers": 28,
+  "helpers": 35,
   "kaggle_title": "Model predictive control: horizon and input limits",
   "slug": "model-predictive-control-horizon-and-input-limits",
-  "tests": 19,
+  "tests": 21,
   "title": "Model predictive control: horizon and input limits",
   "values": 14,
   "widgets": [
@@ -556,10 +1777,10 @@
  },
  "robotics/17_pendulum_dynamics": {
   "experiment_cells": 6,
-  "helpers": 28,
+  "helpers": 35,
   "kaggle_title": "Pendulum dynamics: energy, equilibria",
   "slug": "pendulum-dynamics-energy-equilibria",
-  "tests": 15,
+  "tests": 17,
   "title": "Pendulum dynamics: energy, equilibria and linearization",
   "values": 12,
   "widgets": [
@@ -570,10 +1791,10 @@
  },
  "robotics/18_ergodic_coverage": {
   "experiment_cells": 6,
-  "helpers": 19,
+  "helpers": 26,
   "kaggle_title": "Ergodic coverage: the Fourier metric",
   "slug": "ergodic-coverage-the-fourier-metric",
-  "tests": 11,
+  "tests": 13,
   "title": "Ergodic coverage: the Fourier metric",
   "values": 30,
   "widgets": [
@@ -584,10 +1805,10 @@
  },
  "robotics/19_mppi": {
   "experiment_cells": 6,
-  "helpers": 20,
+  "helpers": 27,
   "kaggle_title": "MPPI: control by weighted random rollouts",
   "slug": "mppi-control-by-weighted-random-rollouts",
-  "tests": 10,
+  "tests": 12,
   "title": "MPPI: control by weighted random rollouts",
   "values": 13,
   "widgets": [
@@ -598,10 +1819,10 @@
  },
  "robotics/20_pcg_mpc": {
   "experiment_cells": 6,
-  "helpers": 33,
+  "helpers": 40,
   "kaggle_title": "The linear solve of MPC: Schur complement",
   "slug": "the-linear-solve-of-mpc-schur-complement",
-  "tests": 12,
+  "tests": 14,
   "title": "The linear solve of MPC: Schur complement and preconditioned CG",
   "values": 16,
   "widgets": [
@@ -612,10 +1833,10 @@
  },
  "robotics/21_lidar_inertial_odometry": {
   "experiment_cells": 6,
-  "helpers": 27,
+  "helpers": 34,
   "kaggle_title": "LiDAR-inertial odometry: IMU drift, point-to-plane",
   "slug": "lidar-inertial-odometry-imu-drift-point-to-plane",
-  "tests": 10,
+  "tests": 12,
   "title": "LiDAR-inertial odometry: IMU drift, point-to-plane updates, degeneracy",
   "values": 12,
   "widgets": [
@@ -626,16 +1847,124 @@
  },
  "robotics/22_focal_from_motion": {
   "experiment_cells": 6,
-  "helpers": 14,
+  "helpers": 21,
   "kaggle_title": "Which camera motion shows the focal length",
   "slug": "which-camera-motion-shows-the-focal-length",
-  "tests": 7,
+  "tests": 9,
   "title": "Which camera motion shows the focal length",
   "values": 12,
   "widgets": [
    "bound",
    "move",
    "turn"
+  ]
+ },
+ "robotics/23_stereo_depth": {
+  "experiment_cells": 6,
+  "helpers": 24,
+  "kaggle_title": "Stereo depth: disparity, metres and the square law",
+  "slug": "stereo-depth-disparity-metres-and-the-square-law",
+  "tests": 9,
+  "title": "Stereo depth: disparity, metres and the square law",
+  "values": 15,
+  "widgets": [
+   "noise_widget",
+   "point_widget",
+   "rig_widget"
+  ]
+ },
+ "robotics/24_klt_tracking": {
+  "experiment_cells": 6,
+  "helpers": 24,
+  "kaggle_title": "Lucas-Kanade tracking: following a corner from",
+  "slug": "lucas-kanade-tracking-following-a-corner-from",
+  "tests": 9,
+  "title": "Lucas-Kanade tracking: following a corner from frame to frame",
+  "values": 12,
+  "widgets": [
+   "corner",
+   "step",
+   "trip"
+  ]
+ },
+ "robotics/25_ransac_pnp": {
+  "experiment_cells": 6,
+  "helpers": 21,
+  "kaggle_title": "Motion from stereo points: RANSAC and the inlier",
+  "slug": "motion-from-stereo-points-ransac-and-the-inlier",
+  "tests": 9,
+  "title": "Motion from stereo points: RANSAC and the inlier threshold",
+  "values": 12,
+  "widgets": [
+   "samples",
+   "scale",
+   "threshold"
+  ]
+ },
+ "robotics/26_sliding_window_ba": {
+  "experiment_cells": 6,
+  "helpers": 21,
+  "kaggle_title": "Sliding-window bundle adjustment: Schur complement",
+  "slug": "sliding-window-bundle-adjustment-schur-complement",
+  "tests": 8,
+  "title": "Sliding-window bundle adjustment: Schur complement and marginalization",
+  "values": 11,
+  "widgets": [
+   "huber_widget",
+   "schur_widget",
+   "window_widget"
+  ]
+ },
+ "robotics/27_vo_metrics": {
+  "experiment_cells": 6,
+  "helpers": 25,
+  "kaggle_title": "Measuring a visual odometry: drift, ATE and RPE",
+  "slug": "measuring-a-visual-odometry-drift-ate-and-rpe",
+  "tests": 8,
+  "title": "Measuring a visual odometry: drift, ATE and RPE",
+  "values": 9,
+  "widgets": [
+   "drift",
+   "scale",
+   "turn"
+  ]
+ },
+ "vla/01_pi0_flow_policy": {
+  "experiment_cells": 6,
+  "helpers": 33,
+  "kaggle_title": "pi0: an action chunk as a flow from noise",
+  "slug": "pi0-an-action-chunk-as-a-flow-from-noise",
+  "tests": 12,
+  "title": "pi0: an action chunk as a flow from noise",
+  "values": 18,
+  "widgets": [
+   "sample_widget",
+   "steps_widget",
+   "time_widget"
+  ]
+ },
+ "vla/02_pi0_fast_tokens": {
+  "experiment_cells": 0,
+  "helpers": 37,
+  "kaggle_title": "pi0-FAST: an action chunk as a short sentence",
+  "slug": "pi0-fast-an-action-chunk-as-a-short-sentence",
+  "tests": 11,
+  "title": "pi0-FAST: an action chunk as a short sentence",
+  "values": 26,
+  "widgets": []
+ },
+ "vla/03_pi05_knowledge_insulation": {
+  "experiment_cells": 6,
+  "helpers": 28,
+  "kaggle_title": "pi0.5: time in the norm layers, and knowledge",
+  "slug": "pi0-5-time-in-the-norm-layers-and-knowledge",
+  "tests": 12,
+  "title": "pi0.5: time in the norm layers, and knowledge insulation",
+  "values": 17,
+  "widgets": [
+   "harm_widget",
+   "norm_widget",
+   "trade_widget"
   ]
  }
 }

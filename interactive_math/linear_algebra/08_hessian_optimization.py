@@ -188,6 +188,120 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Critical point: zero gradient",
+         r"A critical point of $f$ is a point where the gradient $\nabla f$ is zero."),
+        ("T2", "Hessian: the second derivatives",
+         r"The Hessian $H$ of $f$ is the matrix of second partial derivatives, $H_{ij} = \partial^2 f / \partial p_i \partial p_j$."),
+        ("T3", "Symmetric: real eigenvalues, orthonormal eigenvectors",
+         "Every symmetric matrix has real eigenvalues and an orthonormal basis of eigenvectors."),
+        ("T4", "Dot with a unit vector",
+         r"For a unit vector $n$, the dot product $n \cdot q$ is the signed length of the part of $q$ along $n$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("C", "Hessian signs: minimum, maximum, saddle", ["T1", "T2", "T3"]),
+        ("N", "Newton finds any critical point", ["T1", "T2"]),
+        ("S", "Strong obstacle adds a saddle", ["C"]),
+        ("D", "Signed distance tells the side", ["T4"]),
+        ("M", "Widest gap: two or three supports", ["D"]),
+        ("G", "Check what the optimizer found", ["S", "N", "M"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Newton's method solves g(x) = 0. What is its step?",
+         "x ← x − g(x) / g'(x)", ["x ← x − g'(x) / g(x)", "x ← x − g(x)", "x ← x − g'(x)"],
+         r"The step goes to the root of the tangent $g(x) + g'(x)\,\Delta = 0$. "
+         "The answer x − g(x) forgets to divide by the slope, so it ignores how steep g is. "
+         "If this was new, read [Root finding](07_root_finding.py), section 1."),
+        ("footing", "What are the eigenvalues of the symmetric matrix with the rows (1, 2) and (2, 1)?",
+         "3 and −1", ["1 and 1", "2 and 2", "3 and 1"],
+         r"The matrix stretches $(1, 1)$ by $1 + 2 = 3$ and $(1, -1)$ by $1 - 2 = -1$. "
+         "The answer 1 and 1 reads the diagonal, which gives the eigenvalues only when the other entries are zero. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 2."),
+        ("footing", "Which way does gradient descent move from a point?",
+         "Against the gradient", ["Along the gradient", "Across the gradient", "To the nearest critical point"],
+         r"$-\nabla f$ points downhill the fastest, so a small step lowers $f$. "
+         "Moving to the nearest critical point of any type is what Newton does, the trap of section 1. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 3."),
+        (1, "k_r = 6. At the stop behind the obstacle, H has the eigenvalues −2.32 and 8.39. What kind of point is it?",
+         "A saddle", ["A minimum", "A maximum"],
+         "Mixed signs: f climbs along one eigenvector and falls along the other. "
+         "A minimum needs every eigenvalue positive. A zero gradient alone does not make the goal."),
+        (1, "k_r = 6. Newton starts a little off the axis, behind the obstacle. Where does it end?",
+         "On the saddle", ["On the goal", "On the maximum"],
+         r"Newton solves $\nabla f = 0$, and the saddle is the nearest solution. "
+         "Gradient descent from the same start escapes sideways and reaches the goal. Newton does not tell a minimum from a saddle."),
+        (2, "The line n · x + b = 0 has |n| = 1, and n · q + b = −1.5 for a patch q. What does that say?",
+         "Blocked side, 1.5 units away", ["Drivable side, 1.5 units away", "Blocked side, 2.25 units away", "On the line itself"],
+         r"$n \cdot q + b$ is the signed distance (T4): its size is the distance, its sign the side. "
+         "Here the drivable patches give positive values. The answer 2.25 squares the distance."),
+        (2, "You move one drivable patch that is no support vector deeper into its cluster. What does the line do?",
+         "It stays the same", ["It moves toward that patch", "It moves away from that patch"],
+         "Only the closest points, the support vectors, decide the widest line. "
+         "Every other point can move freely as long as it stays farther away than the margin."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+
+@app.function
 def test_gradient_and_hessian_match_finite_differences():
     rng = np.random.default_rng(2)
     h = 1e-6
@@ -268,6 +382,46 @@ def test_signed_distance_is_the_euclidean_distance_to_the_line():
     assert abs(n @ foot + b) < 1e-12 and abs(np.linalg.norm(q - foot) - abs(n @ q + b)) < 1e-12
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). The terrain patches are seeded, so no check can fail by chance.
+    assert len(newton_path((-1.0, 2.0), 0.0)) == 2                                   # footing 1: one Newton step
+    assert np.allclose(np.linalg.eigvalsh(np.array([[1.0, 2.0], [2.0, 1.0]])), [-1.0, 3.0])   # footing 2
+    p = np.array([0.6, 0.4])                                                         # footing 3: against the gradient
+    assert potential(p - 0.01 * gradient(p, 6.0), 6.0) < potential(p, 6.0) < potential(p + 0.01 * gradient(p, 6.0), 6.0)
+    saddle = next(q for q, k in critical_points(6.0) if k == "saddle")               # section 1: -2.32 and 8.39
+    lam = np.linalg.eigvalsh(hessian(saddle, 6.0))
+    assert abs(lam[0] + 2.32) < 0.005 and abs(lam[1] - 8.39) < 0.005 and classify(hessian(saddle, 6.0)) == "saddle"
+    start = saddle + np.array([0.15, 0.3])
+    assert np.linalg.norm(newton_path(start, 6.0)[-1] - saddle) < 1e-9               # Newton: the saddle
+    goal_min = next(q for q, k in critical_points(6.0) if k == "minimum")
+    assert np.linalg.norm(descent_path(start, 6.0)[-1] - goal_min) < 1e-3            # descent: the goal
+    good, bad = terrain_patches()                                                    # section 2
+    X, y = np.vstack([good, bad]), np.array([1.0] * 10 + [-1.0] * 10)
+    n, b, m = max_margin_line(X, y)
+    assert min(good @ n + b) > 0 > max(bad @ n + b)                                  # drivable side: positive
+    foot = X[0] - (n @ X[0] + b) * n
+    q = foot - 1.5 * n
+    assert abs(n @ q + b + 1.5) < 1e-12 and abs(np.linalg.norm(q - foot) - 1.5) < 1e-12
+    assert y[0] * (X[0] @ n + b) > m + 1.0                                           # patch 0 is no support vector
+    moved = X.copy()
+    moved[0] = X[0] + 1.0 * n                                                        # one unit deeper into its cluster
+    n2, b2, m2 = max_margin_line(moved, y)
+    assert np.allclose(n2, n, atol=1e-12) and abs(b2 - b) < 1e-12 and abs(m2 - m) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell(hide_code=True)
 def _():
     import marimo as mo
@@ -311,12 +465,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Minimum, maximum or saddle: a potential field with one obstacle
 
     A mobile robot follows a potential. A bowl $\tfrac12 \lVert p - g \rVert^2$ pulls it to the goal $g$. A bump of height $k_r$ pushes it off the obstacle.
-    At a critical point the gradient vanishes. The Hessian $H$ then decides its type by the signs of its eigenvalues.
-    Gradient descent steps downhill, $p \leftarrow p - \alpha \nabla f$. Newton's method solves $\nabla f = 0$ with steps $p \leftarrow p - H^{-1} \nabla f$.
+    The robot stops where the gradient vanishes, at a critical point (T1). Is every stop the goal? Behind an obstacle it need not be.
+    The first derivatives are all zero there, so the second derivatives must decide (T2).
+    The Hessian $H$ is symmetric, so its eigenvalues are real (T3). It decides the type of the point by their signs.
+    Gradient descent steps downhill, $p \leftarrow p - \alpha \nabla f$.
+    Newton's method solves $\nabla f = 0$ with steps $p \leftarrow p - H^{-1} \nabla f$: the Newton-Raphson of notebook 07, applied to the gradient.
     Newton does not care whether the point is a minimum. It goes to the nearest critical point of any type.
     Source: ROB 101 textbook, sections 12.2 to 12.6; Khatib (1986).
 
@@ -447,12 +647,27 @@ def _(field, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_field = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_field])
+    return (check_field,)
+
+
+@app.cell(hide_code=True)
+def _(check_field, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_field.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The widest gap: a max-margin line between drivable and blocked terrain
 
+    Section 1 searched a smooth function for its lowest point. A different question has an optimum too: which line separates two classes best?
     A robot labels LiDAR patches by two features: the slope and the height of the largest step.
-    A line $n \cdot x + b = 0$ with $\lVert n \rVert = 1$ separates the classes. The signed distance $n \cdot x + b$ of a point tells its side.
-    Many lines separate the data. The max-margin line keeps the smallest distance to the data as large as possible.
+    A line $n \cdot x + b = 0$ with $\lVert n \rVert = 1$ separates the classes.
+    $n \cdot x$ is the signed length of $x$ along $n$ (T4), so $n \cdot x + b$ is the signed distance to the line. Its sign tells the side.
+    Many lines separate the data. Which one leaves the most room for new patches? The max-margin line keeps the smallest distance to the data as large as possible.
     Only the closest points decide it: the support vectors. In the plane there are two or three of them, so a short enumeration finds the line.
     Source: ROB 101 textbook, sections 13.1 to 13.3; Cortes and Vapnik (1995).
     """)
@@ -582,12 +797,28 @@ def _(margin, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_margin = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_margin])
+    return (check_margin,)
+
+
+@app.cell(hide_code=True)
+def _(check_margin, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_margin.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the Hessian test and Newton's trap": mo.md(r"""
+            Why look at the second-order term? At a critical point the first-order term of Taylor is zero (T1).
             Near a critical point $p^*$, Taylor gives $f(p^* + h) \approx f(p^*) + \tfrac12 h^\top H h$, because $\nabla f(p^*) = 0$.
+            Why the eigenvectors? In them the quadratic becomes a weighted sum of squares (T3).
             Write $h$ in the eigenvectors of the symmetric $H$: $h^\top H h = \sum_i \lambda_i c_i^2$. All $\lambda_i > 0$: every direction climbs, a minimum. Mixed signs: a saddle.
 
+            Why does Newton fall into the trap? A saddle solves $\nabla f = 0$ as well as the goal does.
             Newton's step $-H^{-1} \nabla f$ is the Newton-Raphson step for the equation $\nabla f = 0$. It jumps to the critical point of the local quadratic model, whatever its type.
             Without the obstacle, $f$ is exactly quadratic with $H = I$, and Newton lands on the goal in one step.
 
@@ -596,8 +827,10 @@ def _(mo):
             Source: ROB 101 textbook, sections 12.5 and 12.6; Koditschek and Rimon (1990).
             """),
             "Derivation: why two or three support vectors suffice": mo.md(r"""
+            Why fix the direction first? For a fixed $n$ the best offset is easy, so only the direction remains to search.
             For a unit normal $n$, the best offset puts the line halfway between the two classes along $n$. The margin is
             $m(n) = \tfrac12 (\min_{y_i = 1} n \cdot x_i - \max_{y_i = -1} n \cdot x_i)$.
+            Why only a few points? Turning $n$ a little helps unless the closest points block every turn.
             At the best $n$ the active points balance. Either one point of each class is active, and $n$ points from one to the other.
             Or two points of one class are active, and the line runs parallel to them. Enumeration covers both cases.
             The signed distance of $q$ to $n \cdot x + b = 0$ is $n \cdot q + b$, because $q - (n \cdot q + b)\, n$ lies on the line.

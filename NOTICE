@@ -269,6 +269,98 @@ The Apache License does NOT cover the third-party material below. That material 
    (ODC-BY) and 24-game (Apache-2.0) download at run time and are not in git. The LoRA adapters stay outside
    git; the ones trained on No Robots are non-commercial. The folder results/ holds numbers and figures that
    we measured.
+34. real2sim2real/ holds no upstream file. At run time it calls, and never copies: gsplat 1.5.3 (Apache-2.0),
+   pycolmap (BSD-3-Clause), Depth Anything 3 (ByteDance-Seed/Depth-Anything-3, commit 3d835ec, Apache-2.0)
+   with the DA3METRIC-LARGE weights (Apache-2.0), Florence-2-large (MIT) and SAM 2.1 hiera-large (Apache-2.0)
+   through transformers (Apache-2.0), SPZ (nianticlabs/spz, MIT, built from the submodule), openpi and
+   openpi-client (Apache-2.0) with the pi05_base and pi05_droid weights (Gemma Terms of Use, which also cover
+   LoRA adapters trained from them), and the MuJoCo Menagerie TidyBot (base MIT; Kinova Gen3 and Robotiq 2F-85
+   BSD) from the submodule at commit c78175e. Robot meshes are copied into scene folders outside git. 3D
+   object packages from R2S2R by the InSpatio Team (https://huggingface.co/datasets/inspatio/R2S2R), release
+   2026.12.14.1-rc5, revision b55ed8110c49dcb213a4a52eba2279dbb91ef213, CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/). They are not in this repository:
+   real2sim2real/plugins/objects_r2s2r.py downloads them. Changes: converted from USD to OBJ, textures baked
+   into one atlas per object, collision recomputed with CoACD, friction mapped for MuJoCo. The object IDs are
+   listed in SELECTION in that file. The capture layout follows the public SpAItial capture bundle
+   documentation and spaitial-ai/spaitial-capture-prototype (MIT-0); the file names of the simulation export
+   follow the public Proxima-1 export documentation. No SpAItial code or data is included. The no-shortcut
+   audit follows the build rules of NVlabs/Recova (Apache-2.0). Ideas from PointsCoder/OpenReal2Sim (MIT: mask
+   choice by box fit, support slab, CoACD scene build) and inspatio/InSpatio-R2S2R (Apache-2.0: settle and
+   grip gates) are our own code. The Polycam reader follows the file format that nerfstudio (Apache-2.0) reads
+   in polycam_utils.py. The public scan third_party/vggt/examples/kitchen (the Mip-NeRF 360 "kitchen" scene,
+   shipped with VGGT) is read at run time; no picture of it is in git. The SpAItial benchmark
+   (real2sim2real/experiments/spaitial_bench*.py) downloads the kitchen scene of the Eyeful Tower dataset
+   (facebookresearch/EyefulTower, VR-NeRF; README licence MIT since 2026-03-11) at run time: undistorted
+   COLMAP images, poses, splits.json and the reference mesh. No picture or mesh of it is in git; the results
+   file holds numbers only. Its metrics use lpips 0.1.4 (BSD-2-Clause) with the torchvision AlexNet weights
+   (BSD-3-Clause) and embreex (Apache-2.0) through trimesh (MIT). The capture validator of
+   spaitial-ai/spaitial-capture-prototype (MIT-0) runs from a copy outside git. The SpAItial Echo-3
+   reconstruction is a paid API call (SpAItial terms apply); its outputs stay outside git. The G1 walking
+   controller (real2sim2real/robots/g1_loco/) imports MuJoCo Playground (google-deepmind/ mujoco_playground,
+   rss2025 tree of the submodule, Apache-2.0): its Joystick environment, reward terms, gait clock, training
+   wrapper and PPO settings; the joint gains and the knees_bent pose come from its g1_mjx_feetonly.xml. The
+   robot model is unitree_g1/g1_with_hands.xml of MuJoCo Menagerie (BSD-3-Clause), changed in code through
+   MjSpec. The trained weights stay outside git.
+35. third_party/openarm, third_party/openarm_description and third_party/openarm_mujoco are submodules:
+   pointers only (enactic/openarm commit 2f5eaf8, enactic/openarm_description commit 1717c4f,
+   enactic/openarm_mujoco commit e7deade). Their code, robot descriptions and meshes have the license
+   Apache-2.0 (Copyright 2025-2026 Enactic, Inc.). real2sim2real/robots/openarm.py loads the OpenArm 2.0 MJCF
+   from the submodule at run time and copies the meshes of v2/assets into scene folders outside git.
+   real2sim2real/openarm/urdf.py expands the xacro files with xacro (BSD-3-Clause) in a temporary environment;
+   the URDF stays outside git. No OpenArm file is in this repository. ArtiFixer and 3DGRUT-ArtiFixer
+   (nv-tlabs, Apache-2.0) are submodules (commits 753543c and 6e91363), called at run time and never copied.
+   The plugins recon.3dgrut and refine.artifixer, artifixer_scene.py, experiments/artifixer_bench*.py,
+   envs/artifixer.sh and slurms/artifixer_bench.sh follow their interfaces; no code is copied. The ArtiFixer
+   weights (nvidia/ArtiFixer, revision 4d82a14) have the NVIDIA OneWay Noncommercial License:
+   envs/artifixer.sh downloads them at run time; they and their outputs are never redistributed. The container
+   ghcr.io/nv-tlabs/artifixer is pulled at run time. plugins/colmap_bin.py reads and writes the COLMAP binary
+   format from its public description (https://colmap.github.io/format.html); no code is copied.
+   export.isaac_usd loads the USDZ exporter of 3DGRUT-ArtiFixer (threedgrut/export/) at run time.
+   tools/view_splat.py and tools/train_3dgrut_live.py follow the render loop of threedgrut_playground (own
+   code). tools/isaac_usd_check.py runs inside the Isaac Sim 6.2 image and calls
+   isaacsim.replicator.nurec_utils (Apache-2.0 headers); tools/isaac_converter_oracle.py imports
+   usd_convert_gsplat 0.1.26 (Apache-2.0) from a folder that the user copies out of the image. The user pulls
+   the image under the NVIDIA Isaac Sim license. viser (Apache-2.0) runs the viewer. The remove-and-hold
+   scenario reads the Mip-NeRF 360 scene counter (Barron et al., CVPR 2022,
+   https://jonbarron.info/mipnerf360/, no license stated) at run time. Its photos, splats, meshes,
+   demonstrations and trained weights stay outside git and off the Hub; the files
+   real2sim2real/results/mipnerf360_*.json and pi05_*_mip360hold*.json hold numbers only.
+36. integrations/mlsysbook/ and interactive_math/mlsys/ hold no upstream file and no copied text, figure or
+   code. They cite the book "Machine Learning Systems" (Vijay Janapa Reddi, harvard-edge/cs249r_book, commit
+   5d08bfc05, text CC BY-NC-ND 4.0; labs, slides and the remaining curriculum CC BY-NC-SA 4.0) by volume,
+   chapter, section and line, and write the standard formulas as own code. At run time install_env.sh makes a
+   git archive of the submodule folders tinytorch/ (TinyTorch, MIT, President and Fellows of Harvard College
+   and the TinyTorch contributors) and mlsysim/ (MLSys·im, Apache-2.0, Vijay Janapa Reddi and contributors)
+   outside git; the jobs run them unchanged. The notebook test test_tinytorch_docstring_example and the lesson
+   test of the same name check one example of the TinyTorch module 15 docstring (scale 0.0118, zero point
+   -43). results/datasheets_mlsysim.json holds datasheet values read from the MLSys·im hardware registry, with
+   the source that the registry names for each device. Tiny Shakespeare (public domain) downloads at run time.
+   The folder results/ holds numbers that we measured.
+37. third_party/Stereo_VO is a submodule: a pointer only. Its code and course text have the license MIT
+   (Copyright 2026 Timothée Fréville). integrations/stereo_vo/ holds no upstream file: build.sh links the
+   submodule into a workspace outside the repository. integrations/stereo_vo/numpy_vo/ is our own NumPy code;
+   it follows the stages and the default parameters of twin_vo (commit 374efde) and names the upstream lines
+   it follows. The KITTI images and KITTI-derived files of the submodule (course/assets/img/,
+   course/labs/lab09_ros_camera/calibration/) are CC BY-NC-SA 3.0; this repository uses no KITTI data.
+38. third_party/InternNav is a submodule: a pointer only (InternRobotics/InternNav commit 7a5c624, MIT).
+   integrations/internnav/ copies no InternNav code. It downloads part of the dataset
+   InternRobotics/InternData-N1 (commit 7b05993; Hub tag CC BY-SA 4.0, license form CC BY-NC-SA 4.0, treated
+   as CC BY-NC-SA 4.0) at run time. No dataset file, feature file or trained weight is in this repository; the
+   results files hold numbers only. CLIP ViT-B/32 (openai/CLIP, MIT) and the ResNet-18 weights of torchvision
+   (BSD-3-Clause) are downloaded at run time.
+39. third_party/real2sim-eval is a submodule: a pointer only (kywind/real2sim-eval commit 8bd7091, MIT). Its
+   nested submodule policy/ is shuosha/policy_training (commit 32abb1a, MIT). Its
+   third-party/diff-gaussian-rasterization-w-depth has the Gaussian-Splatting License of Inria and MPII
+   (research and evaluation only, no commercial use). real2sim2real/softbody_eval/install_env.sh builds it
+   outside the repository. run_eval.py writes the episode loop of experiments/eval_policy.py again and imports
+   the success rules at run time. No upstream file is in this repository. The policies, twins and scans of
+   shashuo0104 on the Hugging Face Hub (MIT) stay outside git. real2sim2real/softbody_eval/assets/episodes.png
+   shows four frames that we rendered from those scans. results/paper_figure4.json holds success counts read
+   from Figure 4 of arXiv 2511.04665 (CC BY 4.0).
+40. third_party/pelorus is a submodule: a pointer only (uos/pelorus commit a660b4f, MIT OR Apache-2.0,
+   Osnabrück University). integrations/pelorus/ holds no upstream file. serve.py follows the idea of the
+   upstream web/serve.py. integrations/pelorus/assets/browser_sim_loop.png shows the upstream web page with
+   our own simulated recording.
 
 Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
 - integrations/asimov_1/: actuators.template_gains and actuators.torque_speed_limits write again the gain rule of

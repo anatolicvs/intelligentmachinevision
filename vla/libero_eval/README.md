@@ -67,30 +67,11 @@ Source of the step limits: `third_party/openpi/examples/libero/main.py:60-67`.
 
 One Slurm job runs one task suite. The job has two processes on one GPU node.
 
-```mermaid
-flowchart LR
-    subgraph JOB["Slurm job: slurms/vla_libero_eval.sh, one task suite, one GPU"]
-        direction LR
-        subgraph SRV["Policy server: openpi environment, Python 3.11, JAX"]
-            CKPT[("checkpoint pi05_libero<br/>12.44 GB")] --> POL["libero_policy_server.py<br/>pi0.5, flow matching"]
-        end
-        subgraph CLI["Client: LIBERO environment, Python 3.8"]
-            SIM["LIBERO simulator<br/>MuJoCo, EGL rendering"]
-            CL["libero_eval_client.py"]
-            SIM -- "2 images 256 x 256, gripper pose" --> CL
-            CL -- "1 action = 7 numbers" --> SIM
-        end
-        CL -- "websocket on 127.0.0.1:<br/>2 images 224 x 224, 8 state numbers, task sentence" --> POL
-        POL -- "action chunk: 10 actions" --> CL
-    end
-    CL --> EP[/"episodes_SUITE_JOB.jsonl<br/>one line for each trial"/]
-    JOB --> RUN[/"run_SUITE_JOB.json<br/>gpu_SUITE_JOB.csv"/]
-    CL --> VID[/"failure videos<br/>IMV_DATA folder"/]
-    EP --> REP["libero_eval_report.py<br/>statistics of lesson A"]
-    RUN --> REP
-    PUB["published rates<br/>openpi README"] --> REP
-    REP --> OUT[/"vla/figures/libero/<br/>libero_eval.json, 2 figures"/]
-```
+<p align="center">
+  <img src="assets/flow_vla-libero-eval-job.png" alt="The Slurm job slurms/vla_libero_eval.sh runs one task suite on one GPU. It holds two processes. The client (LIBERO environment, Python 3.8) has the LIBERO simulator (MuJoCo, EGL rendering), which sends 2 images of 256 x 256 and the gripper pose to libero_eval_client.py and gets 1 action of 7 numbers back. The policy server (openpi environment, Python 3.11, JAX) loads the checkpoint pi05_libero (12.44 GB) into libero_policy_server.py (pi0.5, flow matching). Over a websocket on 127.0.0.1 the client sends 2 images of 224 x 224, 8 state numbers and the task sentence, and gets an action chunk of 10 actions. The client writes episodes_SUITE_JOB.jsonl (one line for each trial) and failure videos in the IMV_DATA folder; the job writes run_SUITE_JOB.json and gpu_SUITE_JOB.csv. libero_eval_report.py takes the episodes, the run files and the published rates of the openpi README, computes the statistics of lesson A and writes vla/figures/libero/: libero_eval.json and 2 figures." width="920">
+</p>
+
+*The Slurm job (top left) runs the client and the policy server of the top row; the arrows under the row carry the actions back and the files down to the report.*
 
 | Component | What it does | Code |
 |---|---|---|

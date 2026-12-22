@@ -23,18 +23,11 @@ Source: University of Freiburg, "Introduction to Mobile Robotics", summer term 2
 **The one idea of MCL.** Keep many guesses of the pose. Move each guess with the odometry and some noise.
 Ask the map how well each guess explains the laser scan. Copy good guesses, drop bad ones. Repeat.
 
-```mermaid
-flowchart LR
-    P["particles<br/>(pose guesses)"] -->|"1. move: sample the odometry model<br/>L06 p24"| Q["moved particles"]
-    Q -->|"2. weight: p(z given x, m)<br/>beam L07 p11 or likelihood field L07 p25"| W["weighted particles"]
-    W -->|"n_eff below N/2? (L15 p35)"| D{"resample?"}
-    D -->|"yes: systematic L09 p25"| R["N copies, equal weights"]
-    D -->|no| K["keep weights"]
-    R --> I["3. inject random particles<br/>(L09 p66, optional)"]
-    K --> I
-    I --> P
-    W -->|"weighted mean near the heaviest bin"| E["pose estimate"]
-```
+<p align="center">
+  <img src="assets/flow_fun-mcl-loop.png" alt="The particles are pose guesses. 1 move: sample the odometry model (L06 p24) to get the moved particles. 2 weight: p(z given x, m), with the beam model (L07 p11) or the likelihood field (L07 p25), gives the weighted particles. If n_eff is below N/2 (L15 p35), resample: systematic resampling (L09 p25) gives N copies with equal weights; if not, keep the weights. 3 inject random particles (L09 p66, optional) and start again. The pose estimate is the weighted mean near the heaviest bin of the weighted particles." width="920">
+</p>
+
+*Read from left to right; the arrow above the row starts the next step. The arrows down give the pose estimate and the branch that keeps the weights.*
 
 ### 1.2 What this lesson adds to the repository
 
@@ -126,41 +119,21 @@ The column "Test" names a function in [`tests/test_mcl.py`](tests/test_mcl.py). 
 
 ### 3.1 Files and data flow
 
-```mermaid
-flowchart TD
-    S["sampling.py<br/>uniform to normal"] --> M["motion.py<br/>odometry model"]
-    W["world.py<br/>grid, ray casting, scanner, paths"] --> SM["sensor_models.py<br/>beam, likelihood field, EM"]
-    W --> SC["mcl.make_scenario<br/>truth + odometry + scans"]
-    M --> SC
-    M --> F["mcl.MCL.step<br/>move, weight, resample, inject"]
-    SM --> F
-    R["resampling.py<br/>4 schemes, n_eff, exact variances"] --> F
-    SC --> RF["mcl.run_filter<br/>errors, success, n_eff, timings"]
-    F --> RF
-    RF --> X["experiments.py<br/>3,400 runs, JSON, figures"]
-    RF --> D["demo.py<br/>one run with knobs"]
-    E["fundamentals/tsdf_mapping/esdf.py"] -.->|"same distance transform (test)"| W
-    L["isaac-sim/lime_lab/mapping.py:142"] -.->|"Lime room grid"| W
-```
+<p align="center">
+  <img src="assets/flow_fun-mcl-files.png" alt="sampling.py (uniform to normal) feeds motion.py (the odometry model). world.py (grid, ray casting, scanner, paths) feeds sensor_models.py (beam, likelihood field, EM) and mcl.make_scenario (truth, odometry and scans), which also takes motion.py. mcl.MCL.step (move, weight, resample, inject) takes motion.py, sensor_models.py and resampling.py (4 schemes, n_eff, exact variances). mcl.run_filter takes the scenario and the step and gives errors, success, n_eff and timings to experiments.py (3,400 runs, JSON, figures) and demo.py (one run with knobs). Two dashed links: a test checks that fundamentals/tsdf_mapping/esdf.py gives the same distance transform as world.py, and isaac-sim/lime_lab/mapping.py:142 gives the Lime room grid." width="920">
+</p>
+
+*Read from left to right: world.py and motion.py feed the scenario and the filter step, and mcl.run_filter feeds the experiments and the demo. The dashed arrows come from other lessons.*
 
 ### 3.2 Beam model versus likelihood field
 
 Both models ask "does the scan fit the map at this pose?". They ask in two different ways.
 
-```mermaid
-flowchart LR
-    subgraph Beam["beam model (L07 p9-11)"]
-      B1["particle pose + beam angle"] --> B2["ray casting in the map<br/>about 40 cells per beam"]
-      B2 --> B3["expected range z_exp"]
-      B3 --> B4["mixture at z:<br/>hit + short + max + rand"]
-    end
-    subgraph LF["likelihood field (L07 p24-25)"]
-      L1["particle pose + beam angle + z"] --> L2["end point of the beam"]
-      L2 --> L3["one table lookup:<br/>distance d to the nearest obstacle"]
-      L3 --> L4["z_hit N(d; 0, sigma) + z_rand / z_max"]
-    end
-    T["distance field, once per map<br/>scipy distance_transform_edt"] --> L3
-```
+<p align="center">
+  <img src="assets/flow_fun-mcl-beam-vs-field.png" alt="Beam model (L07 p9-11): the particle pose and the beam angle go into ray casting in the map, about 40 cells per beam; that gives the expected range z_exp, and the mixture hit + short + max + rand is evaluated at z. Likelihood field (L07 p24-25): the particle pose, the beam angle and z give the end point of the beam; one table lookup gives the distance d to the nearest obstacle; the result is z_hit N(d; 0, sigma) + z_rand / z_max. The distance field is computed once per map with scipy distance_transform_edt and feeds the table lookup." width="730">
+</p>
+
+*Read each frame from left to right. The beam model casts a ray for each beam; the likelihood field looks the distance up in a table that is built once per map.*
 
 | Property | Beam model | Likelihood field |
 |---|---|---|

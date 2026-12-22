@@ -281,6 +281,127 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Wheels roll along the heading",
+         "Each wheel rolls along the heading of the robot at its own speed and never slides sideways."),
+        ("T2", "Rigid body: one turn rate",
+         r"Every point of a rigid robot has the velocity of the middle plus $\omega$ times its offset turned by $90^\circ$."),
+        ("T3", "Euler: follow the start heading",
+         r"An Euler step of length $h$ moves along the heading at the start of the step, then turns by $\omega h$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("V", "Speed and turn rate", ["T1", "T2"]),
+        ("C", "ICC set by the speed ratio", ["V", "T2"]),
+        ("A", "Exact pose: a turn about ICC", ["C"]),
+        ("E", "Euler error: first order in h", ["A", "T3"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A robot faces along (cos theta, sin theta). Which unit vector points to its left?",
+         "(-sin theta, cos theta)", ["(sin theta, -cos theta)", "(-cos theta, -sin theta)"],
+         r"A turn by $+90^\circ$ maps the heading $(\cos\theta, \sin\theta)$ to $(-\sin\theta, \cos\theta)$. "
+         r"The option $(\sin\theta, -\cos\theta)$ turns by $-90^\circ$: it points to the right. "
+         "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
+        ("footing", "A body turns at 0.5 rad/s about a fixed point. How fast does a point 2 m from it move?",
+         "1 m/s", ["4 m/s", "0.25 m/s", "2.5 m/s"],
+         "In one second the point sweeps 0.5 rad on a circle of radius 2 m. "
+         r"An arc is the radius times the angle in radians: $2 \cdot 0.5 = 1$ m. The option 4 m/s divides the radius by the rate. "
+         "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
+        ("footing", "A tangent line predicts f(x0 + h). You halve h. What happens to the error of the prediction?",
+         "It falls to about a quarter", ["It falls to about half", "It stays the same"],
+         r"The gap between a curve and its tangent grows like $h^2$, so half the step leaves a quarter of the gap. "
+         "The answer half mixes up one step with a whole run of steps (section 3). "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
+        (1, "v_l = 0.2 m/s, v_r = 0.4 m/s and l = 0.5 m. What is the turn rate omega?",
+         "0.4 rad/s", ["0.8 rad/s", "1.2 rad/s", "0.1 rad/s"],
+         r"$\omega = (v_r - v_l)/l = 0.2/0.5 = 0.4$ rad/s. The option 0.8 rad/s divides by $l/2$, the arm of one wheel. "
+         r"But one wheel leads the middle by only half the gap: $(0.2/2)/(0.5/2) = 0.4$ rad/s. "
+         "The option 1.2 rad/s uses the sum of the speeds, but the sum only moves the robot."),
+        (1, "You double l and keep both wheel speeds. What happens to omega?",
+         "It falls to half", ["It doubles", "It stays the same"],
+         r"$\omega = (v_r - v_l)/l$: the same lead of the right wheel turns a longer axle by a smaller angle. "
+         "The answer 'it doubles' treats the axle as a lever that helps the turn."),
+        (2, "The left wheel stands still and the right wheel drives forward. Where is the ICC?",
+         "At the left wheel", ["At the middle of the axle", "At the right wheel", "Infinitely far away"],
+         r"$R = \frac{l}{2}\cdot\frac{0 + v_r}{v_r - 0} = l/2$: the ICC sits at the wheel that stands still. "
+         r"The middle of the axle is the ICC of $v_l = -v_r$, a turn on the spot."),
+        (2, "The right wheel asks for twice the motor limit. Which rule keeps the planned arc?",
+         "Scale both wheel speeds by one factor", ["Clip the right wheel to the limit",
+                                                    "Subtract one offset from both wheels"],
+         r"$R$ depends only on the ratio $v_l : v_r$ (derivation 2), and one factor keeps the ratio. "
+         r"A clip changes the ratio and moves the ICC. One offset keeps $v_r - v_l$ and $\omega$. "
+         r"But it changes $v$, and with it $R = v/\omega$."),
+        (3, "You halve the Euler step from 0.5 s to 0.25 s. What happens to the miss at the end?",
+         "It falls to about half", ["It falls to about a quarter", "It stays the same"],
+         r"The end error is the chord times $|\omega| h/2$ (derivation 3): first order in $h$. "
+         r"One step misses by a term in $h^2$, as the tangent of the footing quiz. "
+         "Half the step needs twice as many steps, so the miss falls to half, not to a quarter."),
+        (3, "Both wheel speeds stay constant and differ. Which path does the middle of the axle trace?",
+         "A circle about the ICC", ["A straight line along the heading", "A spiral about the ICC"],
+         "Constant speeds keep R and the ICC in place (section 2). The robot turns about that fixed point, "
+         "so the middle keeps its distance to it. A spiral needs a radius that changes, and so speeds that change."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_axle_points_move_at_v_minus_omega_s():
     # Central differences of drive(): the left wheel moves at the input speed v_l and the right wheel at the input v_r,
     # along the heading. Each axle point moves at v - omega s, the ICC point not at all.
@@ -412,6 +533,48 @@ def test_scaling_keeps_the_arc_and_clipping_moves_it():
     assert math.isfinite(turn_radius(0.4, 0.5, l)) and turn_radius(*limit_by_clipping(0.4, 0.5, limit), l) == math.inf
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). No random numbers: no false failure.
+    theta = 0.7
+    assert np.allclose(icc(0.0, 0.0, theta, 1.0), (-math.sin(theta), math.cos(theta)))  # R = 1 m to the left
+    # A turn at 0.5 rad/s with R = 1 m: the axle point at s = -1 m lies 2 m from the ICC and moves at 1 m/s.
+    assert np.allclose(body_rates(0.375, 0.625, 0.5), (0.5, 0.5)) and abs(turn_radius(0.375, 0.625, 0.5) - 1.0) < 1e-12
+    assert abs(float(axle_speed(-1.0, 0.375, 0.625, 0.5)) - 1.0) < 1e-12
+    # Tangent of sin at 0.4: half the step leaves about a quarter of the gap.
+    gap = [abs(math.sin(0.4 + h) - math.sin(0.4) - math.cos(0.4) * h) for h in (0.02, 0.01)]
+    assert 3.8 < gap[0] / gap[1] < 4.2
+    assert abs(body_rates(0.2, 0.4, 0.5)[1] - 0.4) < 1e-12 and abs(body_rates(0.2, 0.4, 1.0)[1] - 0.2) < 1e-12
+    assert abs(turn_radius(0.0, 0.3, 0.5) - 0.25) < 1e-12  # R = l/2: the ICC sits at the left wheel
+    # Twice the motor limit on the right wheel: scaling keeps R; a clip and one offset for both wheels move it.
+    limit = wheel_limit()
+    radius = turn_radius(0.1, 2.0 * limit, 0.5)
+    assert abs(turn_radius(*limit_by_scaling(0.1, 2.0 * limit, limit), 0.5) - radius) < 1e-12
+    assert abs(turn_radius(*limit_by_clipping(0.1, 2.0 * limit, limit), 0.5) - radius) > 0.1
+    assert abs(turn_radius(0.1 - limit, limit, 0.5) - radius) > 0.1
+    # Command c3 of sheet 02 for 6 s from the pose after c2: half the Euler step, about half the miss.
+    sheet, start = sheet02(), sheet_poses()[2]
+    v_l, v_r, _ = sheet["commands"][2]
+    miss = [euler_end_error(*start, v_l, v_r, sheet["l"], 6.0, dt) for dt in (0.5, 0.25)]
+    assert 1.9 < miss[0] / miss[1] < 2.1
+    # Constant speeds: the middle keeps its distance to the ICC, so it traces a circle.
+    cx, cy = icc(*start, turn_radius(v_l, v_r, sheet["l"]))
+    x, y, _ = drive(*start, v_l, v_r, sheet["l"], np.linspace(0.0, 12.0, 49))
+    assert np.ptp(np.hypot(x - cx, y - cy)) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -458,11 +621,56 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Two wheel speeds become one speed and one turn rate
 
-    Each wheel rolls straight ahead along the heading, at its own speed.
-    The middle of the axle moves at the mean speed $v = (v_l + v_r)/2$.
+    The motors take two wheel speeds, but a planner asks for a forward speed and a turn rate.
+    How do the two pairs relate? Each wheel rolls straight ahead along the heading, at its own speed (T1).
+    The robot is rigid (T2), so the forward speed changes linearly across the axle.
+    The middle of the axle thus moves at the mean speed $v = (v_l + v_r)/2$.
     Each second, the right wheel gets $v_r - v_l$ metres ahead of the left wheel.
     Across the axle length $l$, this lead turns the robot at the rate $\omega = (v_r - v_l)/l$.
     So a wide robot turns slower than a narrow one with the same speed difference.
@@ -600,12 +808,26 @@ def _(mo, rates, s1):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_rates = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_rates])
+    return (check_rates,)
+
+
+@app.cell(hide_code=True)
+def _(check_rates, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_rates.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _l = sheet02()["l"]
     mo.md(rf"""
     ## 2. One point stands still: the instantaneous centre of curvature
 
-    Let $s$ be the offset of an axle point from the middle, positive to the left.
-    The robot is rigid, so a turn at the rate $\omega$ adds the forward speed $-\omega s$ at the offset $s$.
+    Section 1 gives the speed of the middle and the turn rate. A planner draws arcs, so it needs their centre.
+    Where does the robot turn about? Let $s$ be the offset of an axle point from the middle, positive to the left.
+    The robot is rigid (T2). A turn at the rate $\omega$ adds the forward speed $-\omega s$ at the offset $s$.
     So the forward speed $v - \omega s$ changes linearly along the axle.
     If $\omega \neq 0$, one point on the axle line has speed zero. The whole robot turns about this point at the rate $\omega$.
     This point is the instantaneous centre of curvature (ICC). Its signed distance from the middle is $R = v/\omega$:
@@ -817,13 +1039,28 @@ def _(SPEED, mo, s2):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_icc = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_icc])
+    return (check_icc,)
+
+
+@app.cell(hide_code=True)
+def _(check_icc, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_icc.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _v_l, _v_r, _t = sheet02()["commands"][2]
     mo.md(rf"""
     ## 3. Drive for $t$ seconds: a turn about the ICC
 
-    With constant wheel speeds, the ICC stays in place. So the middle of the axle moves on a circle about it.
+    A planner needs the pose after $t$ seconds, not only the rates. Where does one command put the robot?
+    With constant wheel speeds, the ICC stays in place (section 2). So the middle of the axle moves on a circle about it.
     After $t$ seconds the pose is the start pose, turned by $\omega t$ about the ICC.
-    Many simulators take Euler steps instead: move straight along the current heading for $h$ seconds, then turn.
+    Many simulators take Euler steps instead (T3): move straight along the current heading for $h$ seconds, then turn.
+    How far does that drift from the circle?
     As on sheet 02, you set a step $\Delta t$, and the code takes $n = \max(1, \mathrm{{round}}(t/\Delta t))$ steps.
     Each step lasts $h = t/n$, so the last step ends exactly at $t$.
     So $h = \Delta t$ whenever $t/\Delta t$ is a whole number.
@@ -981,12 +1218,26 @@ def _(mo, s3):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_euler = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_euler])
+    return (check_euler,)
+
+
+@app.cell(hide_code=True)
+def _(check_euler, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_euler.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation 1: speed and turn rate from the two wheels": mo.md(r"""
+            Why start from one axle point? The two wheels are axle points, and T1 gives their speeds.
             Let $s$ be the offset of an axle point from the middle, positive to the left.
             The heading is $\hat h = (\cos\theta, \sin\theta)$, and $\hat n = (-\sin\theta, \cos\theta)$ points left.
-            The robot is rigid. The point at $s$ moves with the velocity of the middle plus $\omega\,\hat z \times s\,\hat n$:
+            The robot is rigid (T2). The point at $s$ moves with the velocity of the middle plus $\omega\,\hat z \times s\,\hat n$:
 
             $$v\,\hat h + \omega\,\hat z \times s\,\hat n = (v - \omega s)\,\hat h.$$
 
@@ -999,6 +1250,7 @@ def _(mo):
             The wheels must move at the input speeds $v_l$ and $v_r$, and every axle point at $v - \omega s$.
             """),
             "Derivation 2: the radius and the ICC": mo.md(r"""
+            Why set the speed to zero? The centre of a turn is the one point that does not move.
             The ICC is the axle point that stands still: $v - \omega R = 0$, so $R = v/\omega$. Insert the two rates:
 
             $$R = \frac{(v_l + v_r)/2}{(v_r - v_l)/l} = \frac{l}{2}\,\frac{v_l + v_r}{v_r - v_l}.$$
@@ -1007,6 +1259,7 @@ def _(mo):
             Every point $p$ of the robot then has the velocity $\omega\,\hat z \times (p - \mathrm{ICC})$: a pure turn about the ICC.
             The test `test_icc_is_the_centre_of_the_driven_circle` integrates the motion and fits a circle through three of its points.
 
+            Why scale both wheels? A motor limit must not move the planned arc (section 2).
             Multiply both wheel speeds by $k > 0$. The sum and the difference both grow by $k$, so $R$ stays.
             The robot still turns about the same ICC, at the rate $k\omega$.
             So after $t/k$ seconds it stands where the old command put it after $t$ seconds.
@@ -1016,6 +1269,7 @@ def _(mo):
             The test `test_scaling_keeps_the_arc_and_clipping_moves_it` checks the scaled poses with `drive`.
             """),
             "Derivation 3: the exact pose and the Euler error": mo.md(r"""
+            Why complex numbers? A turn by the angle $\varphi$ is a product with $e^{i\varphi}$, so the integral fits in one line.
             Write a position as a complex number $z = x + iy$. Then $\dot z = v\,e^{i\theta}$ with $\theta(t) = \theta_0 + \omega t$.
             Integrate:
 
@@ -1028,6 +1282,7 @@ def _(mo):
             Near a straight line, $|R|$ is huge. Subtracting and adding back this far point cancels most digits.
             The test `test_chord_form_stays_exact_near_a_straight_line` compares both forms at $v_r - v_l = 10^{-13}$ m/s.
 
+            Why a geometric series? Each Euler step turns the heading by the same angle $\omega h$ (T3).
             Euler takes $n$ steps of length $h = t/n$ along $\theta_k = \theta_0 + k\omega h$. Sum the geometric series:
 
             $$z_n - z_0 = v h\,e^{i\theta_0}\,\frac{e^{i\omega t} - 1}{e^{i\omega h} - 1} = c\,\big(z(t) - z_0\big), \qquad c = \frac{\omega h/2}{\sin(\omega h/2)}\,e^{-i\omega h/2}.$$

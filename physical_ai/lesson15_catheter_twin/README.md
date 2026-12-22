@@ -24,16 +24,11 @@ The extension computes an X-ray image of the same volume, the image that a cathe
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 The phantom is our own: analytic shapes, no patient data.
 
-```mermaid
-flowchart LR
-    V[label volume: one number per voxel] --> G[Ex 1: groups]
-    A[affine: index to millimetres] --> M
-    G --> M[Ex 2: closed, outward mesh in metres]
-    M --> U[Ex 3: USD stage, Z up, metres]
-    U --> N[Newton: a sphere rests on the body]
-    H[CT values in HU] --> X[Ex 4: line integral per X-ray]
-    A --> X
-```
+<p align="center">
+  <img src="assets/flow_pai-l15-twin.png" alt="A label volume holds one number per voxel. Ex 1 groups the labels; Ex 2 builds a closed, outward mesh in metres with the affine from index to millimetres; Ex 3 writes a USD stage with Z up in metres; in Newton a sphere rests on the body. Ex 4 takes the CT values in HU and the affine and computes the line integral of each X-ray." width="820">
+</p>
+
+*Read the top row from left to right; the affine feeds both the mesh and the X-ray of the lower row.*
 
 | Term | Meaning in this lesson |
 |---|---|

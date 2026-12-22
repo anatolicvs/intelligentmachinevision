@@ -443,6 +443,130 @@ def recall_cards():
     ]
 
 
+@app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Independent variances add",
+         r"The variance of a sum of independent random variables is the sum of their variances. "
+         r"A constant factor $c$ scales a variance by $c^2$."),
+        ("T2", "CDF: probability up to a",
+         r"The CDF of $x$ is $F(a) = P(x \le a)$: the probability that $x$ is at most $a$."),
+        ("T3", "Uniform: chance below c is c",
+         r"A uniform number $u$ on $[0, 1)$ has $P(u \le c) = c$ for every $c$ in $[0, 1]$."),
+        ("T4", "Mean: integral of f times p",
+         r"The mean of $f(x)$ under a density $p$ is $\int f(x)\,p(x)\,dx$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "Standard error shrinks like root n", ["T1"]),
+        ("I", "Inverse CDF shapes uniform numbers", ["T2", "T3"]),
+        ("B", "Box-Muller: radius and angle", ["I"]),
+        ("W", "Weights and effective sample size", ["T4"]),
+        ("G", "Particle filter: sample, weight, count", ["S", "B", "W"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    tail1, tail2 = 20.0 * two_sided_tail(1.0), 20.0 * two_sided_tail(2.0)
+    median2, mean2 = float(exp_inverse_cdf(0.5, 2.0)), exp_mean(2.0)
+    u_r2, u_r1, u_wrong = u1_for_radius(2.0), u1_for_radius(1.0), math.exp(-1.0)
+    limit, best = neff_fraction_limit(2.5, 1.0), best_proposal_width(2.5)
+    return [
+        ("footing", "x and w are independent, each with variance 4. What is the variance of x + w?",
+         "8", ["16", "4"],
+         "Variances of independent terms add: 4 + 4 = 8. Standard deviations do not add, so (2 + 2)² = 16 is the trap. "
+         "If this was new, read [Gaussians](05_gaussians.py), section 3."),
+        ("footing", "A density equals 0.5 on the interval from 0 to 2, and 0 elsewhere. What is P(x ≤ 0.5)?",
+         "0.25", ["0.5", "0.75"],
+         r"A probability is an area under the density: $0.5 \cdot 0.5 = 0.25$. "
+         "The answer 0.5 reads the height of the density as a probability. "
+         "If this was new, read [Gaussians](05_gaussians.py), section 1."),
+        ("footing", "A prior P(x) meets a reading z with the likelihood P(z | x). Up to a constant, what is the posterior?",
+         "The likelihood times the prior", ["The likelihood plus the prior", "The likelihood alone"],
+         r"Bayes rule: $P(x \mid z) = \eta\,P(z \mid x)\,P(x)$. With a sum, either source could win alone. "
+         "Section 3 needs this product: the likelihood becomes the weight of a particle. "
+         "If this was new, read [Bayes rule](04_bayes_rule.py), section 1."),
+        (1, "σ = 2 and n = 100 give SE = 0.2. How many samples give SE = 0.1?",
+         f"{samples_for_error(2.0, 0.1)}", ["200", "10,000"],
+         r"$\text{SE} = \sigma/\sqrt{n}$ (T1). Half the SE needs twice the $\sqrt{n}$, so four times the samples. "
+         r"The answer 200 treats the SE like $\sigma/n$."),
+        (1, "20 runs average n samples each. About how many runs end outside μ ± 2 SE?",
+         "About 1", ["None", "About 6"],
+         rf"The average is close to normal (central limit theorem). Outside $\pm 2\,\text{{SE}}$ lie {100 * two_sided_tail(2.0):.2f} %: "
+         rf"$20 \cdot {two_sided_tail(2.0):.4f} = {tail2:.2f}$. About 6 runs end outside $\pm 1\,\text{{SE}}$: ${tail1:.2f}$."),
+        (2, "λ = 2. Which sample x splits the exponential samples in half?",
+         f"{median2:.3f}", [f"{mean2:.3f}", f"{math.log(2.0):.3f}", f"{2.0 * math.log(2.0):.3f}"],
+         rf"Solve $F(x) = 0.5$ (T2): $x = \ln 2/\lambda = {median2:.3f}$. The mean $1/\lambda = {mean2:.3f}$ lies higher. "
+         "The long right tail pulls the mean up, but not the median."),
+        (2, "In Box-Muller, which u1 gives the radius r = 2?",
+         f"{u_r2:.3f}", [f"{u_wrong:.3f}", f"{u_r1:.3f}"],
+         rf"Solve $r = \sqrt{{-2\ln u_1}}$ for $u_1$: $u_1 = e^{{-r^2/2}} = e^{{-2}} = {u_r2:.3f}$. "
+         rf"The answer {u_wrong:.3f} forgets the square: $e^{{-r/2}}$. The value {u_r1:.3f} gives the radius 1."),
+        (3, "The target sits at μ = 2.5, the proposal is N(0, 1). For large n, which share of n counts in n_eff?",
+         f"About {100.0 * limit:.1f} %", ["About 10 %", "About 50 %", "About 2 %"],
+         rf"For $\sigma_q = 1$ the last derivation gives $\mathbb{{E}}_q[w^2] = e^{{\mu^2}} = {1.0 / limit:.0f}$. "
+         rf"So $n_{{\text{{eff}}}}/n$ tends to {100.0 * limit:.2f} %. Most samples of $q$ lie where $p$ is tiny."),
+        (3, "Keep μ = 2.5 and widen q, starting at σq = 1. What does the large-n share n_eff/n do?",
+         "It rises, then falls", ["It keeps rising", "It keeps falling", "It stays the same"],
+         r"A wider $q$ first reaches the target, so the share rises. Too wide, it wastes samples where $p$ is small. "
+         rf"The peak lies at $\sigma_q^* = {best:.2f}$ (last derivation)."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
 # --- Tests: each closed form against an independent computation ------------------------------------
 
 
@@ -814,6 +938,52 @@ def test_plot_helpers_by_brute_force():
     assert percent_text(3.41e-32) == r"$3.41 \times 10^{-30}$"
 
 
+@app.function
+def test_quiz_answers():
+    # Footing 1: variance of x + w with variances 4 and 4 from 400,000 seeded draws. The sample variance has a relative
+    # standard error of about sqrt(2 / 400,000) = 0.22 %; a 2 % tolerance fails a correct claim with p < 1e-12.
+    rng = np.random.default_rng(11)
+    total = rng.normal(0.0, 2.0, 400_000) + rng.normal(0.0, 2.0, 400_000)
+    assert abs(float(np.var(total)) / 8.0 - 1.0) < 0.02
+    # Footing 2: the area of the density 0.5 over [0, 0.5].
+    grid = np.linspace(0.0, 0.5, 101)
+    assert abs(float(np.trapezoid(np.full_like(grid, 0.5), grid)) - 0.25) < 1e-12
+    # Section 1: SE = 0.2 at n = 100, and SE = 0.1 needs 400 samples. Of 20 runs, 0.91 end outside 2 SE, 6.35 outside 1 SE.
+    assert abs(standard_error(2.0, 100) - 0.2) < 1e-12 and samples_for_error(2.0, 0.1) == 400
+    assert standard_error(2.0, 200) > 0.14 and samples_for_error(2.0, 0.2) == 100  # 200 samples miss the target
+    assert round(20 * two_sided_tail(2.0)) == 1 and round(20 * two_sided_tail(1.0)) == 6
+    # Section 2: the median of the exponential with rate 2 is ln 2 / 2 = 0.347; its mean 0.5 lies higher.
+    # Check the median by bisection of F(x) = 0.5, without a logarithm.
+    lo, hi = 0.0, 10.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if float(exp_cdf(mid, 2.0)) < 0.5 else (lo, mid)
+    median = float(exp_inverse_cdf(0.5, 2.0))
+    assert abs(median - 0.5 * (lo + hi)) < 1e-12 and f"{median:.3f}" == "0.347" and exp_mean(2.0) > median
+    # Section 2: u1 = exp(-2) = 0.135 gives the Box-Muller radius 2; u1 = exp(-1/2) = 0.607 gives the radius 1.
+    assert abs(float(box_muller_polar(u1_for_radius(2.0), 0.0)[0]) - 2.0) < 1e-12
+    assert (f"{u1_for_radius(2.0):.3f}", f"{u1_for_radius(1.0):.3f}", f"{math.exp(-1.0):.3f}") == ("0.135", "0.607", "0.368")
+    # Section 3: for mu = 2.5 and sigma_q = 1, the limit of n_eff / n is exp(-mu^2) = 0.19 %.
+    limit = neff_fraction_limit(2.5, 1.0)
+    assert abs(limit - math.exp(-6.25)) < 1e-12 and f"{100 * limit:.1f}" == "0.2" and f"{1 / limit:.0f}" == "518"
+    # Section 3: from sigma_q = 1 the limit rises to its peak at the best width, then falls towards sigma_q = 6.
+    best = best_proposal_width(2.5)
+    assert 1.0 < best < 6.0
+    assert neff_fraction_limit(2.5, 1.0) < neff_fraction_limit(2.5, best) > neff_fraction_limit(2.5, 6.0)
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -866,12 +1036,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Average many samples: the error shrinks like $1/\sqrt{n}$
 
     A particle filter can report the robot position as the mean of its particles.
+    But how many particles make that mean trustworthy?
     Simple Monte Carlo works this way: draw $n$ independent samples $x_i$ and average them.
-    The average $\hat\mu_n$ is random too. Its standard deviation is the standard error $\text{SE} = \sigma/\sqrt{n}$.
+    The average $\hat\mu_n$ is random too, so its error has a spread of its own.
+    The variances of the $n$ samples add. The factor $1/n$ then scales this variance by $1/n^2$ (T1).
+    So the standard deviation of the average is the standard error $\text{SE} = \sigma/\sqrt{n}$.
     Sources: the sheet 00 README, Ex 3, and Owen (2013), *Monte Carlo theory, methods and examples*, chapter 2.
     Here the samples come from $\mathcal{N}(\mu, \sigma^2)$ with $\mu = 5$, as in sheet 00.
 
@@ -1004,13 +1220,29 @@ def _(mo, run1):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_average = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_average])
+    return (check_average,)
+
+
+@app.cell(hide_code=True)
+def _(check_average, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_average.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Make samples of any shape from uniform numbers
 
     A computer gives uniform numbers $u$ in $[0, 1)$. A filter needs other shapes, such as exponential or normal noise.
-    The inverse CDF turns $u$ into $x = F^{-1}(u)$.
+    How can a uniform number take another shape?
+    The CDF $F(a) = P(x \le a)$ runs from 0 to 1 (T2), over the same range as $u$ (T3).
+    So read the CDF backwards: the inverse CDF turns $u$ into $x = F^{-1}(u)$.
     For the exponential with rate $\lambda$, $F(x) = 1 - e^{-\lambda x}$ and $F^{-1}(u) = -\ln(1-u)/\lambda$.
-    Box-Muller turns two uniforms into two independent normal samples.
+    For the normal, Box-Muller takes a path through polar coordinates.
+    It turns two uniforms into two independent normal samples.
     The first one is $x = \sqrt{-2\ln u_1}\,\cos(2\pi u_2)$, and the second one uses the sine.
     Sources: Devroye (1986), *Non-Uniform Random Variate Generation*, chapter II, and Box and Muller (1958).
     """)
@@ -1177,15 +1409,31 @@ def _(mo, sampled):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_shapes = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_shapes])
+    return (check_shapes,)
+
+
+@app.cell(hide_code=True)
+def _(check_shapes, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_shapes.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Importance sampling: samples from the wrong distribution
 
+    MCL needs samples of the posterior, but it draws its particles from the motion model.
     Often you cannot sample the target $p$, but you can sample a proposal $q$.
-    Give each sample the weight $w = p(x)/q(x)$. Then weighted averages estimate averages under $p$.
+    Can samples of $q$ still give averages under $p$? A mean under $p$ is an integral of $f\,p$ (T4).
+    Multiply and divide by $q$: it becomes a mean under $q$.
+    So give each sample the weight $w = p(x)/q(x)$. Then weighted averages estimate averages under $p$.
     MCL uses this at every step: the motion model is the proposal, and the posterior is the target.
     Their ratio is the measurement likelihood $p(z \mid x)$, up to a constant.
 
-    When $q$ misses $p$, a few samples take almost all the weight.
+    When $q$ misses $p$, a few samples take almost all the weight. How many samples still matter then?
     The effective sample size $n_{\text{eff}} = 1/\sum_i \tilde w_i^2$ counts the samples that still matter.
     Here the target has standard deviation 1 and the proposal has mean 0.
     Sources: deck `09-pf-mcl`, pages 8 and 22, and deck `15-slam-gridrbpf`, page 34, of the Freiburg course (private copy).
@@ -1373,33 +1621,52 @@ def _(mo, run3):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_weights = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_weights])
+    return (check_weights,)
+
+
+@app.cell(hide_code=True)
+def _(check_weights, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_weights.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _inside2 = 100.0 * (1.0 - two_sided_tail(2.0))
     _settle1, _settle2 = neff_settle_size(1.0, 1.0), neff_settle_size(2.0, 1.0)
     mo.accordion(
         {
             "Derivation: the standard error": mo.md(rf"""
+            Why work with the variance? Over independent samples variances add (T1), and standard deviations do not.
             The samples are independent, each with variance $\sigma^2$. Variances of independent terms add.
             A constant factor $c$ scales a variance by $c^2$:
 
             $$\operatorname{{Var}}(\hat\mu_n) = \operatorname{{Var}}\Big(\frac{{1}}{{n}}\sum_{{i=1}}^{{n}} x_i\Big) = \frac{{1}}{{n^2}}\sum_{{i=1}}^{{n}} \sigma^2 = \frac{{\sigma^2}}{{n}}.$$
 
             The square root gives $\text{{SE}} = \sigma/\sqrt{{n}}$. The proof needs independence and a finite $\sigma$, not a normal shape.
+            Why do {_inside2:.1f} % of the runs end inside $\pm 2\,\text{{SE}}$? The variance gives only the width, not the shape.
             The central limit theorem adds the bell shape: {_inside2:.1f} % of the runs end inside $\pm 2\,\text{{SE}}$.
             The test `test_standard_error_matches_the_spread_of_repeated_estimates` checks the formula with uniform samples.
+            Why ask how noisy $s$ is? Section 1 compares the spread of a few runs with the SE.
             A standard deviation $s$ of $m$ normal values is random too: $\operatorname{{Var}}(s^2) = 2\sigma^4/(m-1)$.
             The delta method gives $s$ a standard deviation of about $\sigma/\sqrt{{2(m-1)}}$.
             The test `test_sd_noise_matches_the_chi_law` checks this against the exact law of $s$.
             """),
             "Derivation: the inverse CDF": mo.md(r"""
+            Why invert $F$? The CDF $F(a) = P(x \le a)$ (T2) takes values in $[0, 1]$, the range of $u$.
             $F$ rises from 0 to 1 and is right-continuous. Define $F^{-1}(u) = \inf\{x : F(x) \ge u\}$.
+            Why the infimum? $F$ can jump or stay flat, and then a plain inverse does not exist.
             Then $F^{-1}(u) \le a$ holds exactly when $u \le F(a)$.
-            Take $u$ uniform on $[0, 1)$ and $x = F^{-1}(u)$. For every $a$:
+            Take $u$ uniform on $[0, 1)$ and $x = F^{-1}(u)$. The last step uses $P(u \le c) = c$ (T3). For every $a$:
 
             $$P(x \le a) = P\big(F^{-1}(u) \le a\big) = P\big(u \le F(a)\big) = F(a).$$
 
             So $x$ has the CDF $F$, even if $F$ has jumps or flat parts (Devroye 1986, chapter II, section 2).
             For a continuous and strictly increasing $F$, such as the exponential, $F^{-1}$ is the ordinary inverse.
             Solve $u = 1 - e^{-\lambda x}$ for $x$: $x = -\ln(1-u)/\lambda$.
+            Why a bound on the gap? It tells a correct sampler from a broken one.
             The empirical CDF of $n$ correct samples stays within $\sqrt{\ln(2/\alpha)/(2n)}$ of $F$ with a probability of at least $1 - \alpha$.
             This is the Dvoretzky-Kiefer-Wolfowitz inequality with the constant of Massart (1990).
             The test `test_inverse_cdf_inverts_the_cdf_by_bisection` solves $F(x) = u$ without a logarithm.
@@ -1407,9 +1674,12 @@ def _(mo):
             The tests `test_cdf_gap_matches_a_dense_scan` and `test_dkw_bound_holds_in_seeded_runs` check the gap $D$ and its bound.
             """),
             "Derivation: Box-Muller": mo.md(r"""
+            Why go through two dimensions? One normal alone needs the inverse of its CDF, and a pair has a simpler form.
             Two independent standard normals $(x, y)$ have the density $\frac{1}{2\pi}e^{-(x^2+y^2)/2}$.
+            Why polar coordinates? This density depends only on the radius $r$.
             Polar coordinates give $dx\,dy = r\,dr\,d\theta$. So $(r, \theta)$ has the density $\frac{1}{2\pi}\cdot r\,e^{-r^2/2}$.
             The density factors. The angle $\theta$ is uniform on $[0, 2\pi)$, so $\theta = 2\pi u_2$.
+            Why square the radius? Then the radius part becomes an exponential, and section 2 samples that.
             Set $s = r^2$. Then $ds = 2r\,dr$, so $r\,e^{-r^2/2}\,dr = \tfrac12 e^{-s/2}\,ds$.
             So $s$ has the density $\tfrac12 e^{-s/2}$: an exponential with rate $\lambda = \tfrac12$.
             The inverse CDF of section 2 gives $s = -2\ln(1 - u_1)$.
@@ -1418,19 +1688,23 @@ def _(mo):
             The test `test_box_muller_jacobian_gives_the_normal_density` checks the density with finite differences.
             """),
             "Derivation: importance weights and n_eff": mo.md(rf"""
+            Why multiply and divide by $q$? A mean under $p$ is an integral of $f\,p$ (T4), but the samples come from $q$.
             For any function $f$, multiply and divide by $q$:
 
             $$\mathbb{{E}}_p[f(x)] = \int f(x)\,p(x)\,dx = \int f(x)\,\frac{{p(x)}}{{q(x)}}\,q(x)\,dx = \mathbb{{E}}_q[f(x)\,w(x)].$$
 
             This needs $q(x) > 0$ wherever $p(x) > 0$ (deck `09-pf-mcl`, page 8; Owen 2013, chapter 9).
+            Why a count of samples? Equal weights make every sample count, and one dominant weight makes one count.
             The normalized weights give $n_{{\text{{eff}}}} = (\sum_i w_i)^2 / \sum_i w_i^2$.
             For large $n$ the law of large numbers gives the limit, since $\mathbb{{E}}_q[w] = 1$:
 
             $$\frac{{n_{{\text{{eff}}}}}}{{n}} = \frac{{\big(\frac{{1}}{{n}}\sum_i w_i\big)^2}}{{\frac{{1}}{{n}}\sum_i w_i^2}} \to \frac{{(\mathbb{{E}}_q[w])^2}}{{\mathbb{{E}}_q[w^2]}} = \frac{{1}}{{\mathbb{{E}}_q[w^2]}}.$$
 
+            Why can a run differ from this limit? The mean of $w^2$ over $n$ samples is random too.
             The mean of $w^2$ has the relative standard deviation $\sqrt{{(\mathbb{{E}}_q[w^4]/\mathbb{{E}}_q[w^2]^2 - 1)/n}}$.
             So the limit needs $n \gg \mathbb{{E}}_q[w^4]/\mathbb{{E}}_q[w^2]^2$.
             With fewer samples, a run usually misses the rare huge weights. Then $n_{{\text{{eff}}}}/n$ lies above its limit.
+            Why compute $\mathbb{{E}}_q[w^k]$? The limit needs $k = 2$, and the settling size needs $k = 4$.
             For $p = \mathcal{{N}}(\mu, 1)$ and $q = \mathcal{{N}}(0, \sigma_q^2)$, complete the square in $\int p^k/q^{{k-1}}\,dx$:
 
             $$\mathbb{{E}}_q[w^k] = \frac{{\sigma_q^k}}{{\sqrt{{k\sigma_q^2 - k + 1}}}}\,\exp\Big(\frac{{k(k-1)\,\mu^2}}{{2\,(k\sigma_q^2 - k + 1)}}\Big), \qquad k\sigma_q^2 > k - 1.$$
@@ -1439,6 +1713,7 @@ def _(mo):
             For $\sigma_q \le 1/\sqrt{{2}}$ the integral diverges: the weights have infinite variance.
             For $\sigma_q = 1$ the ratio $\mathbb{{E}}_q[w^4]/\mathbb{{E}}_q[w^2]^2$ is $e^{{4\mu^2}}$: ${tex_number(_settle1)}$ for $\mu = 1$ and ${tex_number(_settle2)}$ for $\mu = 2$.
             For a target with standard deviation $\sigma_p$, measure $x$ in units of $\sigma_p$: use $\sigma_q/\sigma_p$ and $\mu/\sigma_p$.
+            Why set a derivative to zero? The best width makes $\mathbb{{E}}_q[w^2]$ smallest, so the limit $1/\mathbb{{E}}_q[w^2]$ is largest.
             Set the derivative of $\mathbb{{E}}_q[w^2]$ to zero: $t = 2\sigma_q^2 - 1$ solves $t^2 - (1 + 2\mu^2)\,t - 2\mu^2 = 0$.
             Its positive root gives the best width $\sigma_q^*$. For $\mu = 0$ it is $\sigma_q^* = 1$: the proposal equals the target.
             Tests: `test_weight_moments_match_a_grid_integral`, `test_neff_fraction_matches_a_long_monte_carlo_run`,

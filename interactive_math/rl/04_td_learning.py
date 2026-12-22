@@ -260,23 +260,314 @@ def n_step_curves(start, gamma, eps, n_max, n_states=5):
 
 
 @app.function
-def recall_cards():
-    """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
+def cue_cards():
+    """Recall cues: (map id, question, answer). Each cue reaches one truth or node of the map from its own situation.
+
+    recall_cards() gives the same questions and answers to interactive_math/recall/build_deck.py.
+    """
     return [
-        ("Write the TD(0) update. Which part is the TD target, and which part is the TD error?",
+        ("D", "Write the TD(0) update. Which part is the TD target, and which part is the TD error?",
          "V(s) <- V(s) + alpha (r + gamma V(s') - V(s)). Target: r + gamma V(s'). TD error: delta = r + gamma V(s') - V(s)."),
-        ("Why can TD update before the episode ends, while Monte Carlo cannot?",
+        ("D", "Why can TD update before the episode ends, while Monte Carlo cannot?",
          "The TD target needs only the next reward and the guess V(s'). The return G_t needs every reward until the end."),
-        ("Compare the TD target and the Monte Carlo target: bias and variance.",
+        ("M", "Towards which target does constant-alpha Monte Carlo move V(s), and when can it make the move?",
+         "Towards the return G_t, the discounted sum of the rewards until the end. It moves only after the episode ends."),
+        ("C", "Compare the TD target and the Monte Carlo target: bias and variance.",
          "TD: biased while V is wrong. Its variance comes from one random step, so it is usually small. "
          "With V = v_pi it is never larger than Var(G_t). "
          "Monte Carlo: unbiased. Its variance comes from the whole random episode."),
-        ("Write the n-step return. Which n gives the TD target, and which n gives the Monte Carlo return?",
+        ("N", "Write the n-step return. Which n gives the TD target, and which n gives the Monte Carlo return?",
          "G_t^(n) = sum_{k<n} gamma^k r_{t+k} + gamma^n V(s_{t+n}). n = 1 gives the TD target. An n past the end of the episode gives G_t."),
-        ("How large can the bias of the n-step target be?",
+        ("N", "How large can the bias of the n-step target be?",
          "At most gamma^n max_s |V(s) - v_pi(s)|: the error reduction property, eq. 7.3 of Sutton and Barto (2018)."),
-        ("In this notebook, r_t is the reward of which step? How do Sutton and Barto write it?",
+        ("T2", "In this notebook, r_t is the reward of which step? How do Sutton and Barto write it?",
          "The step from s_t to s_{t+1}. Sutton and Barto call the same reward R_{t+1}."),
+    ]
+
+
+@app.function
+def recall_cards():
+    """Questions for spaced recall. interactive_math/recall/build_deck.py collects them. They come from cue_cards()."""
+    return [(question, answer) for _, question, answer in cue_cards()]
+
+
+@app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Value: the expected return",
+         r"The value $v_\pi(s)$ of a state is the expected return from that state under the policy $\pi$."),
+        ("T2", "Return: first reward plus rest",
+         r"Every return is its first reward plus the discounted return from the next step: $G_t = r_t + \gamma G_{t+1}$."),
+        ("T3", "Step size: share of the gap",
+         r"The update $V \leftarrow V + \alpha\,(y - V)$ moves $V$ the share $\alpha$ of the way to the target $y$."),
+        ("T4", "Bias: mean minus truth",
+         "The bias of a random target is its mean minus the true value."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("D", "TD steps towards the next guess", ["T1", "T2", "T3"]),
+        ("M", "Monte Carlo waits for the return", ["T1", "T3"]),
+        ("C", "TD learns faster in the corridor", ["D", "M"]),
+        ("N", "n steps trade bias against variance", ["C", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on), "predict N" (a guess before section N teaches the step),
+    or the number N of the section that the question checks. The wrong answers map each wrong option to its note:
+    the wrong model that picks it. quiz_feedback() shows the note of a wrong pick. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A state pays 0 now. Its next state is worth 0.8 for sure, and γ = 0.9. What is the state worth?",
+         "0.72", {"0.8": "This forgets the discount. The next state pays its value one step later.",
+                  "0.08": r"This reads $\gamma = 0.9$ as a 90 % cut. But $\gamma$ is the share that stays."},
+         r"The Bellman equation gives $0 + 0.9 \cdot 0.8 = 0.72$. The answer 0.8 forgets the discount. "
+         r"The answer 0.08 reads $\gamma = 0.9$ as a 90 % cut, but $\gamma$ is the share that stays. "
+         "If this was new, read [Markov decision processes](01_mdp_bellman.py), section 1."),
+        ("footing", "With γ = 0.9, which weight does a reward two steps ahead get?",
+         "0.81", {"1.80": r"This adds $\gamma$ once per step. Discounts multiply.",
+                  "0.90": r"This discounts every future reward by the same $\gamma$."},
+         r"Each step multiplies by $\gamma$: $0.9^2 = 0.81$. The answer 1.80 adds $\gamma$ once per step. "
+         "The answer 0.90 discounts all future rewards alike. "
+         "If this was new, read [Markov decision processes](01_mdp_bellman.py), section 2."),
+        ("footing", "You average 100 independent samples, each with standard deviation 2. "
+                    "What is the standard deviation of the average?",
+         "0.2", {"2": "This expects an average to keep the spread of one sample.",
+                 "0.02": r"This divides by $n$. The spread falls with $\sqrt{n}$."},
+         r"The standard error is $\sigma/\sqrt{n} = 2/\sqrt{100} = 0.2$. The answer 2 assumes that averaging keeps the spread. "
+         r"The answer 0.02 divides by $n$, not by $\sqrt{n}$. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        ("predict 1", "V(s) = 0.5. The robot steps from s to s', gets r = 0, and holds the guess V(s') = 0.9. "
+                      "Take γ = 1. The episode goes on. What should happen to V(s) now?",
+         "It moves up, towards 0.9",
+         {"It moves down, towards 0": "This takes the reward of one step for the whole return. "
+                                      "The rest of the return still lies ahead, and V(s') = 0.9 guesses it.",
+          "It waits for the episode end": "This is the Monte Carlo rule. It needs every reward until the end."},
+         r"Section 1 shows why: the guess $V(s')$ stands in for the rest of the return. "
+         r"The target is $0 + 1 \cdot 0.9 = 0.9$, above $V(s) = 0.5$. "
+         "Waiting for the end is the Monte Carlo rule of section 2."),
+        (1, "V(s) = 0.2, r = 0, γ = 0.9, V(s') = 0.8 and α = 0.3. Where does V(s) land after one TD step?",
+         "0.356", {"0.72": r"This copies the target, as if $\alpha = 1$.",
+                   "0.38": r"This forgets $\gamma$ in the target.",
+                   "0.156": r"This is the step $\alpha\,\delta$ alone. It still needs the old value."},
+         r"The target is $0 + 0.9 \cdot 0.8 = 0.72$, so $\delta = 0.52$ and $V(s) = 0.2 + 0.3 \cdot 0.52 = 0.356$. "
+         r"The answer 0.72 copies the target, as if $\alpha = 1$. The answer 0.38 forgets $\gamma$. "
+         r"The answer 0.156 is the step $\alpha\,\delta$ alone (T3)."),
+        (1, "The target stays fixed and α = 0.5. Which share of the first gap is left after 3 steps?",
+         "1/8", {"0": "This adds up the steps. But each step closes only a share of what is left.",
+                 "1/2": "This counts one step only."},
+         r"Each step keeps the share $1 - \alpha$ of the gap, so 3 steps keep $0.5^3 = 1/8$. "
+         "The answer 0 adds the steps: two halves would close the gap. But each step halves what is left. "
+         "The answer 1/2 counts only one step."),
+        ("predict 2", "TD and Monte Carlo learn the five cells of a corridor from the same 20 runs of 100 random walks. "
+                      "Both start from the same guess. Which method ends with the lower error?",
+         "TD", {"Monte Carlo": "This expects the unbiased target to win. But its target carries the noise of the whole walk.",
+                "Both end equal": "This mixes up the limit with the race. Both aim at the true values, at different speeds."},
+         "Section 2 runs this race. TD ends lower than Monte Carlo with every Monte Carlo step size on the slider. "
+         "The answer Monte Carlo trusts the missing bias more than the noise."),
+        (2, "Both methods start at V = 0.5 with α = 0.5 and γ = 1. "
+            "The first episode walks C, D, E, dock. Which values does TD change?",
+         "Only V(E)",
+         {"V(C), V(D) and V(E)": r"This is the Monte Carlo answer. For C and D the TD target equals the old guess: $\delta = 0$.",
+          "None until the episode ends": "This is the Monte Carlo rule. TD updates after each step."},
+         r"For C and D the target is $0 + 1 \cdot 0.5$, the old guess, so $\delta = 0$. "
+         r"Only the step into the dock pays 1: $V(E) = 0.5 + 0.5 \cdot (1 - 0.5) = 0.75$. "
+         "Monte Carlo changes all three cells, towards the return 1. "
+         "The answer 'none' describes Monte Carlo, which waits for the end."),
+        (2, "With γ = 1, what is the true value of cell B, the second of the five cells?",
+         "1/3", {"2/5": "This counts cells. But the walk has six gaps between its two ends.",
+                 "1/2": "This forgets where the walk starts. The start sets the chances."},
+         "With γ = 1 the value is the chance to reach the dock: 1/6, 2/6, ... 5/6 from A to E. "
+         "So B has 2/6 = 1/3. The answer 2/5 counts cells, but the walk has six gaps between its two ends. "
+         "The answer 1/2 forgets that the start sets the odds."),
+        ("predict 3", "The guess is off by the same error in every cell, γ = 0.9, and the walk starts in C. "
+                      "A target takes 2 real rewards, then the guess. How does its bias compare with the TD target?",
+         "Smaller than the TD bias",
+         {"Larger than the TD bias": "This expects more steps to add more error. The real rewards add no bias.",
+          "Equal to the TD bias": r"This forgets the discount. The guess comes one step later and gets one more $\gamma$."},
+         r"Section 3 shows why: the guess error enters with the weight $\gamma^n$. "
+         r"Here the bias falls from $0.9\,\varepsilon$ at $n = 1$ to $0.81\,\varepsilon$ at $n = 2$."),
+        (3, "The guess has the error ε = 0.4 in every cell, γ = 0.9 and n = 2. What is the bias of the target from C?",
+         "0.324", {"0.4": "This forgets that the guess comes n steps later.",
+                   "0.36": "This discounts the guess only once.",
+                   "0": r"This treats the guess as correct. Its error $\varepsilon$ reaches the target."},
+         r"No walk from C ends within 2 steps, so every target uses the guess. "
+         r"The bias is $\gamma^n \varepsilon = 0.81 \cdot 0.4 = 0.324$ (T4). "
+         r"The answer 0.4 forgets that the guess comes $n$ steps later. The answer 0.36 discounts it only once."),
+        (3, "The guess is correct, ε = 0. What does the variance of the target do as n grows from 1?",
+         "It never falls",
+         {"It falls as real rewards come in": "This treats real rewards as extra samples that average out. "
+                                              "Each real step adds a random draw instead.",
+          "It stays the same": "This ignores the randomness of each real step."},
+         r"The guess $v_\pi(s_{t+n})$ already averages over the rest of the walk. "
+         "Each extra real step replaces part of that average by one random draw. "
+         r"The law of total variance gives $\operatorname{Var} G_t^{(n)} \le \operatorname{Var} G_t^{(n+1)}$ (last derivation). "
+         "The tempting answer treats real rewards as extra samples that average out noise."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet).
+
+    A wrong pick shows the note of its option first: the wrong model that picks it (misconception_cards).
+    """
+    cards = [c for c in quiz_cards() if c[0] == where]
+    notes = {(question, option): note for question, option, note in misconception_cards()}
+    kind = "Prediction" if str(where).startswith("predict") else "Question"
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"{kind} {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"{kind} {k}: right", why))
+        else:
+            note = notes.get((card[1], value), "")
+            out.append((f"{kind} {k}: not this one", f"You picked: {value}. {note}\n\nThe answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def misconception_cards():
+    """(question, wrong option, note) for each wrong option of quiz_cards(): the wrong model that picks it."""
+    return [(c[1], option, note) for c in quiz_cards() if isinstance(c[3], dict) for option, note in c[3].items()]
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
+def confidence_levels():
+    """The choices of "How sure are you?" beside each check. The first one says: no answer, a gap."""
+    return ("I do not know", "A guess", "Fairly sure", "Sure")
+
+
+@app.function
+def answer_summary(groups):
+    """Sort the answers of one visit. groups: [(where, chosen options, chosen confidence levels)].
+
+    "I do not know" counts as a gap, whatever the pick. A wrong pick marked "Fairly sure" or "Sure" is a
+    confident error: the note of its option names the wrong model. A right pick marked "A guess" is a lucky hit:
+    the idea is not held yet. Each group with a miss, a gap or a lucky hit goes on the list to reread.
+    """
+    levels = confidence_levels()
+    out = {"right": 0, "wrong": 0, "open": 0, "gap": 0, "confident_errors": [], "lucky": [], "reread": []}
+    for where, chosen, sure in groups:
+        cards = [c for c in quiz_cards() if c[0] == where]
+        for k, (card, value, level) in enumerate(zip(cards, chosen, sure), start=1):
+            if level == levels[0]:
+                out["gap"] += 1
+                miss = True
+            elif value is None:
+                out["open"] += 1
+                miss = False
+            elif value == card[2]:
+                out["right"] += 1
+                miss = level == levels[1]
+                if miss:
+                    out["lucky"].append((where, k))
+            else:
+                out["wrong"] += 1
+                miss = True
+                if level in levels[2:]:
+                    out["confident_errors"].append((where, k))
+            if miss and where not in out["reread"]:
+                out["reread"].append(where)
+    return out
+
+
+@app.function
+def summary_markdown(summary):
+    """The live text of the gap check: counts, confident errors, lucky hits and the parts to reread."""
+    def place(where, k=None):
+        name = "the footing quiz" if where == "footing" else f"section {where}"
+        return name if k is None else f"{name}, question {k}"
+
+    s = summary
+    if s["right"] + s["wrong"] + s["gap"] == 0:
+        return "No check answered yet. Answer the checks above, and say how sure you are."
+    parts = ["| Right | Wrong | I do not know | Not answered |\n|---|---|---|---|\n"
+             f"| {s['right']} | {s['wrong']} | {s['gap']} | {s['open']} |"]
+    if s["confident_errors"]:
+        parts.append("Sure, but wrong: " + "; ".join(place(w, k) for w, k in s["confident_errors"])
+                     + ". Read the note of the option you picked: it names the wrong idea.")
+    if s["lucky"]:
+        parts.append("Right, but by a guess: " + "; ".join(place(w, k) for w, k in s["lucky"])
+                     + ". Read the reason in the answer line.")
+    if s["reread"]:
+        parts.append("Reread: " + ", ".join(place(w) for w in s["reread"]) + ".")
+    else:
+        parts.append("Each answered check is right, and you were sure of it.")
+    return "\n\n".join(parts)
+
+
+@app.function
+def practice_cards():
+    """Problems for a later day: (mode, map ids, statement, hints, solution).
+
+    The mode is recall, discrimination or composition. The statement never names the idea that it needs.
+    The 3 hints go from the least to the most revealing. test_practice_answers checks the numbers.
+    """
+    return [
+        ("recall", ["D"],
+         "A delivery robot learns the value of each street corner. At corner K its guess is 4.0. "
+         "It drives one block, gets the reward -1 and reaches corner L, whose guess is 6.0. "
+         "There is no discount, and the step size is 0.25. The delivery is not over. What is the new guess at K?",
+         ("Reread the last sentence. What does the robot know right now?",
+          "It knows one reward and its own guess for the next corner.",
+          r"Section 1 applies: move the guess the share $\alpha$ towards $r + \gamma V(s')$."),
+         r"The target is $-1 + 6.0 = 5.0$, so $\delta = 1.0$. The new guess is $4.0 + 0.25 \cdot 1.0 = 4.25$. "
+         "The robot need not wait for the end of the delivery."),
+        ("discrimination", ["M", "D"],
+         "A patrol robot circles a building and never stops, so its experience has no end. "
+         "It must learn the value of each door from this experience. "
+         "Which of the two learning rules of this notebook can learn at all?",
+         ("Reread the first sentence. What never comes?",
+          "One of the two targets needs something that a patrol never gives.",
+          "Compare the targets of sections 1 and 2. Which one needs every reward until the end?"),
+         r"Only TD. Its target $r + \gamma V(s')$ needs one step and a guess. "
+         r"The Monte Carlo target $G_t$ needs every reward until the end, and a patrol has no end."),
+        ("composition", ["N"],
+         "A walk in the corridor starts in C. The guess is off by 0.2 in every cell, and the discount is 0.8. "
+         "A target takes 2 real rewards and then the guess. What is its bias? Compare it with the target of one step.",
+         ("Can a walk from C end within 2 steps?",
+          "The target trusts the guess after the real steps. Which weight does that guess get?",
+          r"Section 3 applies: the guess error enters with the weight $\gamma^n$, for each walk that still runs."),
+         r"No walk from C ends within 2 steps, so every target uses the guess. "
+         r"The bias is $0.8^2 \cdot 0.2 = 0.128$. The target of one step has $0.8 \cdot 0.2 = 0.160$: the later guess hurts less."),
     ]
 
 
@@ -461,6 +752,92 @@ def test_mc_error_scan_matches_the_episode_loop():
             assert np.allclose(row, learning_curves(walks, 0.1, alpha, v0)["mc"], rtol=0.0, atol=1e-12)
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Footing: the value 0.72 (traps 0.8 and 0.08), the weight 0.81 two steps ahead.
+    assert abs(td_update(0.0, 1.0, 0.0, 0.9, 0.8)[1] - 0.72) < 1e-12
+    assert abs(td_update(0.0, 1.0, 0.0, 1.0, 0.8)[1] - 0.8) < 1e-12 and abs(0.8 * (1.0 - 0.9) - 0.08) < 1e-12
+    assert abs(episode_returns([0.0, 0.0, 1.0], 0.9)[0] - 0.81) < 1e-12
+    # The standard deviation 0.2 of an average of 100 samples with standard deviation 2, from 20,000 seeded averages.
+    # The sample standard deviation has a relative standard error of about 1/sqrt(2 * 20,000) = 0.5 %;
+    # a 5 % tolerance is 10 standard errors, so a correct claim fails with a probability below 1e-20.
+    rng = np.random.default_rng(15)
+    means = rng.normal(0.0, 2.0, (20_000, 100)).mean(axis=1)
+    assert abs(float(means.std()) / 0.2 - 1.0) < 0.05
+    # Section 1: one TD step lands at 0.356 (traps: the target 0.72, 0.38 without gamma, the step 0.156).
+    new, target, delta = td_update(0.2, 0.3, 0.0, 0.9, 0.8)
+    assert abs(new - 0.356) < 1e-12 and abs(target - 0.72) < 1e-12 and abs(0.3 * delta - 0.156) < 1e-12
+    assert abs(td_update(0.2, 0.3, 0.0, 1.0, 0.8)[0] - 0.38) < 1e-12
+    assert abs(gap_after(0.5, 3) - 0.125) < 1e-15 and abs(gap_after(0.5, 1) - 0.5) < 1e-15
+    # Section 2: after C D E dock, TD changes only V(E) to 0.75, Monte Carlo changes C, D and E. B is worth 1/3.
+    curves = learning_curves([[[3, 4, 5, 6]]], 0.5, 0.5, 0.5)
+    assert np.allclose(curves["td_run"], [0.5, 0.5, 0.5, 0.5, 0.75], rtol=0.0, atol=1e-12)
+    assert np.allclose(curves["mc_run"], [0.5, 0.5, 0.75, 0.75, 0.75], rtol=0.0, atol=1e-12)
+    assert abs(corridor_values(1.0)[1] - 1.0 / 3.0) < 1e-12
+    # Section 3: from C with eps = 0.4, gamma = 0.9, n = 2 the bias is 0.324 = 0.9^2 * 0.4 (traps 0.4 and 0.36).
+    moments = n_step_moments(3, 2, 0.9, 0.4)
+    assert alive_probability(3, 2) == 1.0 and abs(moments["bias"] - 0.324) < 1e-12
+    assert abs(moments["bound"] - 0.324) < 1e-12 and abs(0.9 * 0.4 - 0.36) < 1e-12
+    # With eps = 0 the variance never falls as n grows, and it does grow from n = 1.
+    for gamma in (0.5, 0.9, 1.0):
+        var = n_step_curves(3, gamma, 0.0, 30)["var"]
+        assert np.all(np.diff(var) >= -1e-12) and var[-1] > var[0]
+    # Prediction 1: from V(s) = 0.5 the target 0 + 1 * 0.9 = 0.9 lies above, so the guess moves up.
+    assert td_update(0.5, 0.1, 0.0, 1.0, 0.9)[1] == 0.9 and td_update(0.5, 0.1, 0.0, 1.0, 0.9)[2] > 0.0
+    # Prediction 2: on the 20 seeded runs of section 2, TD (step size 0.10) ends below every Monte Carlo step size.
+    walks = corridor_walks(n_runs=20, n_episodes=100, seed=1)
+    td_end = learning_curves(walks, 0.10, 0.02, 0.5)["td"][-1]
+    assert td_end < mc_error_scan(walks, np.arange(1, 51) / 100, 0.5)[:, -1].min()
+    # Prediction 3: from C with gamma = 0.9 the bias falls from 0.9 eps at n = 1 to 0.81 eps at n = 2.
+    one, two = n_step_moments(3, 1, 0.9, 0.4)["bias"], n_step_moments(3, 2, 0.9, 0.4)["bias"]
+    assert two < one and abs(one - 0.9 * 0.4) < 1e-9 and abs(two - 0.81 * 0.4) < 1e-9
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+    # Each wrong option has a note. Each cue and each practice problem names ids of the map; every node has a cue.
+    assert all(isinstance(c[3], dict) and all(n.strip() for n in c[3].values()) for c in quiz_cards())
+    ids = {t[0] for t in given_truths()} | {n[0] for n in idea_map()}
+    assert {t for t, _, _ in cue_cards()} <= ids and {n[0] for n in idea_map()} <= {t for t, _, _ in cue_cards()}
+    assert all(set(p[1]) <= ids for p in practice_cards())
+
+
+@app.function
+def test_practice_answers():
+    # Delivery robot: target -1 + 6.0 = 5.0, delta 1.0, new guess 4.0 + 0.25 * 1.0 = 4.25.
+    assert td_update(4.0, 0.25, -1.0, 1.0, 6.0) == (4.25, 5.0, 1.0)
+    # Corridor from C, error 0.2, discount 0.8: bias 0.128 at n = 2 and 0.160 at n = 1; no walk ends within 2 steps.
+    assert alive_probability(3, 2) == 1.0
+    assert abs(n_step_moments(3, 2, 0.8, 0.2)["bias"] - 0.128) < 1e-9
+    assert abs(n_step_moments(3, 1, 0.8, 0.2)["bias"] - 0.160) < 1e-9
+
+
+@app.function
+def test_answer_summary():
+    # One visit: a sure right footing answer, a lucky guess, an open question, a confident error and a gap.
+    levels = confidence_levels()
+    footing = [c for c in quiz_cards() if c[0] == "footing"]
+    first = [c for c in quiz_cards() if c[0] == 1]
+    wrong = next(iter(first[0][3]))
+    visit = [("footing", [footing[0][2], footing[1][2], None], [levels[3], levels[1], None]),
+             (1, [wrong, first[1][2]], [levels[2], levels[0]])]
+    s = answer_summary(visit)
+    assert (s["right"], s["wrong"], s["open"], s["gap"]) == (2, 1, 1, 1)
+    assert s["confident_errors"] == [(1, 1)] and s["lucky"] == [("footing", 2)] and s["reread"] == ["footing", 1]
+    assert summary_markdown(answer_summary([])).startswith("No check answered yet")
+    assert "section 1, question 1" in summary_markdown(s) and "the footing quiz, question 2" in summary_markdown(s)
+    # The note of a wrong pick comes first in the feedback.
+    assert quiz_feedback(1, [wrong, None])[0][1].startswith(f"You picked: {wrong}. {first[0][3][wrong]}")
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -500,17 +877,88 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    ## 1. One TD step: a guess learns from the next guess
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    sure_footing = mo.ui.array(
+        [mo.ui.radio(options=confidence_levels(), label="How sure are you?", inline=True) for _ in footing_quiz]
+    )
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
 
+            These questions check what this notebook builds on. Pick an answer and say how sure you are.
+            Then open its line below. A wrong answer names the notebook to read first.
+            """),
+            *[_x for _pair in zip(footing_quiz, sure_footing) for _x in _pair],
+        ]
+    )
+    return footing_quiz, sure_footing
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    predict_td = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("predict 1")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## 1. One TD step: a guess learns from the next guess
+
+            Predict before you read on. A wrong guess is fine: this section answers it.
+            """),
+            *predict_td,
+        ]
+    )
+    return (predict_td,)
+
+
+@app.cell(hide_code=True)
+def _(mo, predict_td):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("predict 1", predict_td.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Without a model, the robot cannot sum over the next states. It learns from its own steps.
+    The value is an expected return (T1), but a return is complete only at the end of the episode.
+    Must the robot wait that long? Every return is the first reward plus the discounted rest (T2).
     The robot stands in state $s$. It takes one step, gets the reward $r$ and lands in state $s'$.
-    TD does not wait for the end of the episode. Its target is the reward plus the discounted guess for $s'$.
-    Then TD moves $V(s)$ a share $\alpha$ of the way towards this target:
+    The rest is still unknown, but the robot holds a guess for it: $V(s')$.
+    So the TD target is the reward plus the discounted guess for $s'$. TD does not wait for the end of the episode.
+    One target is noisy. So TD moves $V(s)$ only the share $\alpha$ of the way towards it (T3):
 
     $$V(s) \leftarrow V(s) + \alpha\,\big(r + \gamma V(s') - V(s)\big)$$
 
     The bracket is the TD error $\delta$. Sources: Sutton and Barto (2018), Section 6.1, eq. 6.2; Sutton (1988).
 
+    The formula below answers the prediction: the guess moves towards the target before the episode ends.
     Drag the colored numbers sideways. Click a number to type a value.
     """)
     return
@@ -653,17 +1101,61 @@ def _(delta, mo, step):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    check_td = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    sure_td = mo.ui.array(
+        [mo.ui.radio(options=confidence_levels(), label="How sure are you?", inline=True) for _ in check_td]
+    )
+    mo.vstack(
+        [
+            mo.md("Check section 1 before you go on. Answer, say how sure you are, then open the line below."),
+            *[_x for _pair in zip(check_td, sure_td) for _x in _pair],
+        ]
+    )
+    return check_td, sure_td
+
+
+@app.cell(hide_code=True)
+def _(check_td, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_td.value)})
+    return
+
+
+@app.cell(hide_code=True)
 def _():
     walks = corridor_walks(n_runs=20, n_episodes=100, seed=1)
     return (walks,)
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    predict_race = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("predict 2")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## 2. TD against Monte Carlo in a corridor
+
+            Predict before you read on. A wrong guess is fine: this section answers it.
+            """),
+            *predict_race,
+        ]
+    )
+    return (predict_race,)
+
+
+@app.cell(hide_code=True)
+def _(mo, predict_race):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("predict 2", predict_race.value)})
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo, walks):
     _truth = corridor_values(1.0)
     mo.md(rf"""
-    ## 2. TD against Monte Carlo in a corridor
-
+    The TD target of section 1 leans on a guess that can be wrong. Monte Carlo avoids guesses.
+    It waits for the full return, whose mean is the value (T1). Which method learns faster?
+    A fair race needs the true values, so take a world where we know them.
     A robot drives in a corridor with the cells A to E and starts at C. Its wheels slip.
     Each step goes left or right with equal chance. Both ends stop the episode.
     The right end is the charging dock: reward 1. The left end is a stairwell: reward 0.
@@ -679,6 +1171,7 @@ def _(mo, walks):
 
     TD updates after every step, with the rule of section 1. Both methods learn from the same {len(walks)} seeded runs of {len(walks[0])} episodes.
     Sources: Sutton and Barto (2018), eq. 6.1 and Example 6.2 (right graph).
+    The plots below answer the prediction.
     """)
     return
 
@@ -813,22 +1306,66 @@ def _(curves, mo, race, walks):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    ## 3. n-step returns: the road from TD to Monte Carlo
+    check_corridor = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    sure_corridor = mo.ui.array(
+        [mo.ui.radio(options=confidence_levels(), label="How sure are you?", inline=True) for _ in check_corridor]
+    )
+    mo.vstack(
+        [
+            mo.md("Check section 2 before you go on. Answer, say how sure you are, then open the line below."),
+            *[_x for _pair in zip(check_corridor, sure_corridor) for _x in _pair],
+        ]
+    )
+    return check_corridor, sure_corridor
 
+
+@app.cell(hide_code=True)
+def _(check_corridor, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_corridor.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    predict_nstep = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("predict 3")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## 3. n-step returns: the road from TD to Monte Carlo
+
+            Predict before you read on. A wrong guess is fine: this section answers it.
+            """),
+            *predict_nstep,
+        ]
+    )
+    return (predict_nstep,)
+
+
+@app.cell(hide_code=True)
+def _(mo, predict_nstep):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("predict 3", predict_nstep.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     TD trusts its guess after one step. Monte Carlo never trusts a guess.
+    Section 2 raced only these two extremes. Is there a road between them?
+    Split the return after $n$ steps instead of one (T2).
     The n-step return uses $n$ real rewards and then trusts the guess:
 
     $$G_t^{(n)} = \sum_{k=0}^{n-1} \gamma^k r_{t+k} + \gamma^n V(s_{t+n})$$
 
     With $n = 1$ it is the TD target. If the episode ends before step $n$, the guess term drops out and $G_t^{(n)} = G_t$.
-    Each real step brings in the randomness of the walk. The guess adds its own error, shrunk by $\gamma^n$.
+    Each real step brings in the randomness of the walk. The guess adds its own error, shrunk by $\gamma^n$: a bias (T4).
     Here the guess has the same error $\varepsilon$ in every cell. Both plots start in cell C.
     The left plot shows every possible target and its probability.
     From C, $n = 1$ gives the smallest variance for every $\gamma$ and $\varepsilon$ on the sliders.
     With a correct guess, the variance never falls as $n$ grows, from any cell.
     With a wrong guess, it can fall. From other cells, a longer target can then have less variance than $n = 1$.
     Sources: Sutton and Barto (2018), Section 7.1, eq. 7.1, and the error reduction property, eq. 7.3.
+    Drag $n$ between 1 and 2 below, and watch the bias: it answers the prediction.
     """)
     return
 
@@ -969,21 +1506,46 @@ def _(mo, moments, nstep, parts):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_nstep = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    sure_nstep = mo.ui.array(
+        [mo.ui.radio(options=confidence_levels(), label="How sure are you?", inline=True) for _ in check_nstep]
+    )
+    mo.vstack(
+        [
+            mo.md("Check section 3 before you go on. Answer, say how sure you are, then open the line below."),
+            *[_x for _pair in zip(check_nstep, sure_nstep) for _x in _pair],
+        ]
+    )
+    return check_nstep, sure_nstep
+
+
+@app.cell(hide_code=True)
+def _(check_nstep, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_nstep.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: why the TD target aims at the truth": mo.md(r"""
-            The value is the expected return: $v_\pi(s) = \mathbb{E}[G_t \mid s_t = s]$. Split off the first reward: $G_t = r_t + \gamma G_{t+1}$.
+            Why start from the value? A good target must have the value as its mean.
+            The value is the expected return (T1): $v_\pi(s) = \mathbb{E}[G_t \mid s_t = s]$.
+            Why split off the first reward? Every return is the first reward plus the discounted rest (T2): $G_t = r_t + \gamma G_{t+1}$.
             The expected rest is the value of the next state. This gives the Bellman equation:
 
             $$v_\pi(s) = \mathbb{E}\big[r_t + \gamma\, v_\pi(s_{t+1}) \mid s_t = s\big].$$
 
             So with $V = v_\pi$ the TD target has the mean $v_\pi(s)$.
+            Why look at the error of the guess? A real guess is wrong, and its error sets the bias (T4).
             Let $e = V - v_\pi$ be the error of the guess, with $e = 0$ in the stairwell and the dock.
             Then the mean of the TD target is off by $\gamma\,\mathbb{E}[e(s_{t+1}) \mid s_t = s]$.
             `test_corridor_values_match_the_textbook` checks the corridor values against Sutton and Barto (2018), Example 6.2.
             `test_discounted_values_match_monte_carlo` checks the values for $\gamma < 1$ against simulated returns.
             """),
             "Derivation: a fixed target closes the gap by the factor 1 − α": mo.md(r"""
+            Why follow the gap? Each step moves $V$ the share $\alpha$ of the gap (T3), so the gap obeys a simple rule.
             Write $y$ for the fixed target. One step gives $V_{m+1} - y = V_m + \alpha\,(y - V_m) - y = (1-\alpha)\,(V_m - y)$.
             Repeat the step $m$ times:
 
@@ -993,8 +1555,11 @@ def _(mo):
             `test_repeated_updates_close_the_gap_geometrically` checks the closed form against the loop.
             """),
             "Derivation: the Monte Carlo error is a sum of TD errors": mo.md(r"""
-            The episode ends at step $T$, in the stairwell or the dock. Keep $V$ fixed during the episode, with $V = 0$ at both ends. Then
-            $G_t - V(s_t) = r_t + \gamma G_{t+1} - V(s_t) = \delta_t + \gamma\,\big(G_{t+1} - V(s_{t+1})\big)$. Unroll this up to $G_T = 0$:
+            Why compare the two corrections? Monte Carlo moves by $G_t - V(s_t)$, TD by $\delta_t$, and both come from one walk.
+            The episode ends at step $T$, in the stairwell or the dock. Keep $V$ fixed during the episode, with $V = 0$ at both ends.
+            Split the return (T2) and add $\gamma V(s_{t+1}) - \gamma V(s_{t+1}) = 0$. Then
+            $G_t - V(s_t) = r_t + \gamma G_{t+1} - V(s_t) = \delta_t + \gamma\,\big(G_{t+1} - V(s_{t+1})\big)$.
+            Why unroll? The bracket has the same form one step later. Unroll this up to $G_T = 0$:
 
             $$G_t - V(s_t) = \sum_{k=0}^{T-t-1} \gamma^k\, \delta_{t+k}.$$
 
@@ -1002,6 +1567,7 @@ def _(mo):
             `test_mc_error_is_the_sum_of_td_errors` checks the identity on random walks with random guesses.
             """),
             "Derivation: bias and variance of the n-step target": mo.md(r"""
+            Why split the target? The part with the true values has no bias, so all the bias sits in the guess error (T4).
             Split the target into a return with the true values and the error of the guess:
 
             $$G_t^{(n)} = \Big(\sum_{k=0}^{n-1} \gamma^k r_{t+k} + \gamma^n v_\pi(s_{t+n})\Big) + \gamma^n\, e(s_{t+n}).$$
@@ -1013,6 +1579,7 @@ def _(mo):
             `test_n_step_law_matches_monte_carlo` checks the exact law against sampled targets.
             `test_n_step_return_spans_td_and_mc` checks that $n = 1$ gives the TD target and a long $n$ gives $G_t$.
 
+            Why use the law of total variance? It compares a variable with its own conditional mean.
             Now the variance. With $V = v_\pi$, the n-step target is the mean of the (n+1)-step target, given the walk up to step $t + n$.
             The law of total variance then gives $\operatorname{Var} G_t^{(n)} \le \operatorname{Var} G_t^{(n+1)}$, from every cell.
             A wrong guess can break this order. `test_with_the_true_values_the_variance_never_falls` checks both facts.
@@ -1051,7 +1618,37 @@ def _(mo):
             Reread section 2 and the third derivation for Monte Carlo.
             Reread section 3 and the last derivation for the bias and the variance of the targets.
             Then read Sutton and Barto (2018), Sections 6.1 to 6.3 and Section 7.1.
+            The table below lists the checks of this visit that you missed, did not know or only guessed.
             """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(
+    check_corridor,
+    check_nstep,
+    check_td,
+    footing_quiz,
+    mo,
+    sure_corridor,
+    sure_footing,
+    sure_nstep,
+    sure_td,
+):
+    _visit = answer_summary(
+        [
+            ("footing", footing_quiz.value, sure_footing.value),
+            (1, check_td.value, sure_td.value),
+            (2, check_corridor.value, sure_corridor.value),
+            (3, check_nstep.value, sure_nstep.value),
+        ]
+    )
+    mo.vstack(
+        [
+            mo.md("Your answers in this visit. The table follows the checks above as you answer them."),
+            mo.md(summary_markdown(_visit)),
         ]
     )
     return
@@ -1063,6 +1660,33 @@ def _(mo):
         [
             mo.md("## 5. Recall\n\nAnswer each question from memory, then open it. The recall deck repeats these questions on later days."),
             mo.accordion({q: mo.md(a) for q, a in recall_cards()}),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    _items = []
+    for _k, (_mode, _ids, _statement, _hints, _solution) in enumerate(practice_cards(), start=1):
+        _items += [
+            mo.md(f"### Problem {_k}\n\n{_statement}"),
+            mo.accordion(
+                {"Hint 1": mo.md(_hints[0]), "Hint 2": mo.md(_hints[1]), "Hint 3": mo.md(_hints[2]),
+                 "Solution": mo.md(_solution)}
+            ),
+        ]
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## 6. Practice on a later day
+
+            Come back in a day or more, when this notebook has left your mind.
+            Each problem needs an idea of this notebook, but it does not name the idea.
+            Recall after a pause makes a memory last longer than recall at once (Cepeda et al. 2006).
+            Solve each problem on paper first. If you are stuck, open one hint at a time, and the solution last.
+            """),
+            *_items,
         ]
     )
     return

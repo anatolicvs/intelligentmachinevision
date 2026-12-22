@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 958" width="1260" height="958" role="img" aria-labelledby="int-pelorus-paths-title int-pelorus-paths-desc">
+<title id="int-pelorus-paths-title">One bag, two ways to run Pelorus</title>
+<desc id="int-pelorus-paths-desc">The simulated rig of the plain_slam lesson writes one ROS 2 bag with laser scans, IMU data and the true pose. The upper branch compiles Pelorus to WebAssembly and runs it in a browser tab. The lower branch runs the Pelorus wheel and our own filter on the CPU, each on its own. Both branches end in the same metrics, which compare each path with the true path and write results.json.</desc>
+<defs><marker id="int-pelorus-paths-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 460.0 L245.0 460.0 Q255.0 460.0 255.0 450.0 L255.0 156.0 Q255.0 146.0 265.0 146.0 L316.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-pelorus-paths-head)"/>
+<path d="M440.0 146.0 L566.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-pelorus-paths-head)"/>
+<path d="M190.0 460.0 L370.0 460.0 Q380.0 460.0 380.0 470.0 L380.0 764.0 Q380.0 774.0 390.0 774.0 L441.0 774.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-pelorus-paths-head)"/>
+<path d="M690.0 146.0 L745.0 146.0 Q755.0 146.0 755.0 156.0 L755.0 450.0 Q755.0 460.0 765.0 460.0 L816.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-pelorus-paths-head)"/>
+<path d="M565.0 774.0 L745.0 774.0 Q755.0 774.0 755.0 764.0 L755.0 470.0 Q755.0 460.0 765.0 460.0 L816.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-pelorus-paths-head)"/>
+<path d="M940.0 460.0 L1076.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-pelorus-paths-head)"/>
+<rect x="70.0" y="400.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50 L12 20 M50 50 L50 8 M50 50 L88 20" stroke-width="3.5" stroke-dasharray="6 6"/><path d="M22 30 C34 16 66 16 78 30" stroke-width="4"/><rect x="36" y="58" width="28" height="30" rx="4" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#db6a2a"/></g></g>
+<text x="130" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Bag</text>
+<text x="130" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">scans, IMU, truth</text>
+<text x="130" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">make_bag.py</text>
+<rect x="320.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(339.2 105.2) scale(0.8160)"><g stroke="none"><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(0 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(45 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(90 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(135 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(180 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(225 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(270 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="28" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#f2b200"/></g></g>
+<text x="380" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Build</text>
+<text x="380" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Rust to WebAssembly</text>
+<text x="380" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">build_web.sh</text>
+<rect x="570.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(589.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 32 H92" stroke-width="4"/><circle cx="18" cy="23" r="3.5" fill="#fff" stroke="none"/><circle cx="29" cy="23" r="3.5" fill="#fff" stroke="none"/><circle cx="40" cy="23" r="3.5" fill="#fff" stroke="none"/><path d="M20 48 H54 M20 60 H48 M20 72 H58" stroke-width="4"/><rect x="62" y="46" width="20" height="28" rx="2"/></g></g>
+<text x="630" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Browser tab</text>
+<text x="630" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">odometry in the page</text>
+<text x="630" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">serve_web.sh</text>
+<rect x="445.0" y="714.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(464.2 733.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 30 H92" stroke-width="4"/><path d="M22 46 L36 56 L22 66 M44 68 H66"/></g></g>
+<text x="505.0" y="874.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Native runs</text>
+<text x="505.0" y="900.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Pelorus and our filter</text>
+<text x="505.0" y="924.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">benchmark.py</text>
+<rect x="820.0" y="400.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(839.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="34" width="88" height="32" rx="4"/><path d="M18 34 V54" stroke-width="3.5"/><path d="M30 34 V48" stroke-width="3.5"/><path d="M42 34 V54" stroke-width="3.5"/><path d="M54 34 V48" stroke-width="3.5"/><path d="M66 34 V54" stroke-width="3.5"/><path d="M78 34 V48" stroke-width="3.5"/></g></g>
+<text x="880" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Score</text>
+<text x="880" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">ATE and RPE</text>
+<text x="880" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">plain_slam/metrics.py</text>
+<rect x="1080.0" y="410.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1096.0 426.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="1130" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Results</text>
+<text x="1130" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">5 seeds, 95 % intervals</text>
+<text x="1130" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">results.json</text>
+</svg>

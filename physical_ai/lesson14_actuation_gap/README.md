@@ -29,14 +29,11 @@ This lesson replays 50 real SO-101 motions of SAGE in MuJoCo and closes the gap 
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    M[50 real motions: commands and joint angles] -->|same commands| S[Menagerie SO-101 in MuJoCo]
-    S --> G[Ex 1: gap per joint: lag, sag, RMSE]
-    M --> F[Ex 2: fit the smooth part: time constant, offset]
-    F --> T[Ex 3: model the structure: dead time, play]
-    T --> L[gap ledger on 46 held-out motions]
-```
+<p align="center">
+  <img src="assets/flow_pai-l14-gap.png" alt="50 real motions hold commands and joint angles. The same commands drive the Menagerie SO-101 in MuJoCo, and Ex 1 measures the gap per joint: lag, sag and RMSE. Ex 2 fits the smooth part (time constant, offset) on the motions, Ex 3 models the structure (dead time, play), and the gap ledger scores it on 46 held-out motions." width="690">
+</p>
+
+*Read both rows from left to right: the top row measures the gap, the lower row fits and models it.*
 
 | Term | Meaning in this lesson |
 |---|---|

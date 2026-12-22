@@ -100,31 +100,11 @@ Each analogy is ours and has the mark "(ours)".
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart TB
-    subgraph OURS["Ours (Python)"]
-        AG["agent.py<br/>4 fixed rules"]
-        JB["jobs.py<br/>compiler rebuild"]
-        PL["plant.py<br/>MuJoCo, Menagerie SO-101"]
-    end
-    subgraph UP["Upstream (Rust, third_party/rua)"]
-        CLI["hebbian-rua<br/>command-line client"]
-        API["Server HTTP interface"]
-        CMP["Robot Use Compiler<br/>stage 1: structure"]
-        ART["Compiled job<br/>immutable"]
-        RUN["Robot Use Runtime<br/>stage 2: live state"]
-        ADM["Admission<br/>lease, revision"]
-        CTL["Motor controller process<br/>50 Hz, guards"]
-    end
-    AG -->|"preview, job (mm, deg)"| CLI
-    CLI -->|"HTTP + lease"| API
-    API --> CMP --> ART --> RUN --> ADM --> CTL
-    CTL -->|"step: targets, seconds, powered"| PL
-    PL -->|"state: positions, velocities, efforts"| CTL
-    CTL -.->|"outcome"| API
-    API -.->|"typed outcome, trace"| AG
-    JB -.->|"same decision? test"| CMP
-```
+<p align="center">
+  <img src="assets/flow_int-rua-arch.png" alt="Ours, in Python: agent.py with 4 fixed rules, jobs.py for the compiler rebuild, and plant.py with MuJoCo and the Menagerie SO-101. Upstream, in Rust (third_party/rua): the agent sends a preview or a job in mm and deg to the command-line client hebbian-rua, which calls the server HTTP interface with a lease. The Robot Use Compiler (stage 1: structure) makes an immutable compiled job; the Robot Use Runtime (stage 2: live state) passes it to admission (lease, revision) and then to the motor controller process (50 Hz, guards). The controller sends a step (targets, seconds, powered) to the plant and gets the state back (positions, velocities, efforts). The outcome goes back to the server, and the agent gets a typed outcome and a trace. jobs.py tests whether the compiler gives the same decision." width="850">
+</p>
+
+*Read the middle row from left to right, then the lower row from right to left. Dashed arrows carry outcomes back; the plant answers with its state. Agent, plant and compiler test are ours.*
 
 The upstream part of the diagram follows `docs/architecture.md` 14-36.
 

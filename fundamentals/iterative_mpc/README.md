@@ -136,40 +136,19 @@ Section 19 lists what is from upstream and what is ours.
 
 One control cycle. The numbers are the defaults.
 
-```mermaid
-flowchart TD
-  M["Measure the state<br/>x, y, v, heading"] --> R["Reference<br/>26 path points, 0.2 s apart<br/>path.py reference"]
-  R --> E["Ego frame<br/>car at the origin<br/>path.py to_ego"]
-  S["Sensor<br/>nearest obstacle<br/>scene.py detect"] --> C["Corridor<br/>side bounds for 26 steps<br/>scene.py corridor_bounds"]
-  E --> C
-  E --> G["Guess<br/>last plan, moved one step<br/>controller.py initial_guess"]
-  G --> L["25 linear copies<br/>A_k, B_k, c_k<br/>model.py linearize"]
-  L --> Q["QP with OSQP<br/>179 variables, 279 limits<br/>controller.py solve"]
-  C --> Q
-  Q --> T{"Change below<br/>the tolerance,<br/>or last QP?"}
-  T -- no --> L
-  T -- yes --> U["Apply the first input<br/>a, steering angle"]
-  U --> P["Car: model or MuJoCo<br/>0.2 s"]
-  P --> M
-  Q -. "next cycle" .-> G
-```
+<p align="center">
+  <img src="assets/flow_fun-iterative-mpc-cycle.png" alt="Measure the state (x, y, v, heading). Build the reference: 26 path points, 0.2 s apart (path.py reference). Move it into the ego frame with the car at the origin (path.py to_ego). The sensor finds the nearest obstacle (scene.py detect); with the ego frame it gives the corridor, the side bounds for 26 steps (scene.py corridor_bounds). The guess is the last plan, moved one step (controller.py initial_guess). Make 25 linear copies A_k, B_k, c_k (model.py linearize) and solve the QP with OSQP inside the corridor: 179 variables, 279 limits (controller.py solve). While the change is above the tolerance and it is not the last QP, linearize again. Then apply the first input (a, steering angle) to the car (the model or MuJoCo) for 0.2 s and measure again. The QP solution is also the guess of the next cycle." width="920">
+</p>
+
+*Read the middle row from left to right. The corridor joins the QP from above; the dashed arrow carries the plan to the next cycle, and the car closes the loop back to the measurement.*
 
 The files and what they need:
 
-```mermaid
-flowchart LR
-  model["model.py<br/>car, linear copy"] --> controller["controller.py<br/>QP, cycle"]
-  scene["scene.py<br/>lane, obstacles, sensor"] --> controller
-  path["path.py<br/>path, reference, frames"] --> scene
-  path --> simulate["simulate.py<br/>loop on the model"]
-  controller --> simulate
-  simulate --> mujoco["mujoco_car.py<br/>loop in MuJoCo"]
-  simulate --> experiments["experiments.py<br/>E1 to E8"]
-  mujoco --> experiments
-  viz["viz.py<br/>drawing"] --> experiments
-  viz --> demo["demo.py"]
-  simulate --> demo
-```
+<p align="center">
+  <img src="assets/flow_fun-iterative-mpc-files.png" alt="path.py (path, reference, frames) feeds scene.py (lane, obstacles, sensor) and simulate.py. model.py (car, linear copy) and scene.py feed controller.py (QP, cycle). controller.py feeds simulate.py, the loop on the model. simulate.py feeds mujoco_car.py (the loop in MuJoCo), experiments.py (E1 to E8) and demo.py. mujoco_car.py also feeds experiments.py. viz.py (drawing) feeds experiments.py and demo.py." width="920">
+</p>
+
+*Read the top row from left to right. The arrow above the row joins path.py to simulate.py; the arrows under it take simulate.py to experiments.py and demo.py.*
 
 ## 4. Prerequisites
 

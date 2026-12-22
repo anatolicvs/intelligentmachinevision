@@ -234,6 +234,131 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Lagrange: energies give motion",
+         r"For any coordinates $q$, the motion obeys "
+         r"$\tfrac{d}{dt}\tfrac{\partial T}{\partial \dot q} - \tfrac{\partial T}{\partial q} + \tfrac{\partial V}{\partial q} = f$, "
+         r"with the generalized force $f$."),
+        ("T2", "Rolling without slip",
+         "Two surfaces that roll on each other without slip pass equal arc lengths at the contact."),
+        ("T3", "Energy of a rigid body",
+         r"The kinetic energy of a rigid body is $\tfrac12 m v^2$ of its mass centre plus $\tfrac12 \Theta \omega^2$ of its spin. "
+         r"Gravity adds the potential energy $m g h$."),
+        ("T4", "Each eigenvalue gives a mode",
+         r"For each eigenvalue $\lambda$ of $A$ with eigenvector $v$, $x(t) = e^{\lambda t} v$ solves $\dot x = A x$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("E", "Energies from two angles", ["T2", "T3"]),
+        ("M", "Equation of motion of the plane", ["E", "T1"]),
+        ("U", "Upright pose: one unstable pole", ["M", "T4"]),
+        ("L", "Lean to accelerate", ["M"]),
+        ("G", "Fall rate and lean to drive", ["U", "L"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Near θ = 0, which simple term is sin θ close to?",
+         "θ itself", ["1", "0", "θ squared"],
+         r"The tangent of $\sin$ at 0 has the slope $\cos 0 = 1$, so $\sin\theta \approx \theta$. "
+         r"The answer 1 mixes up $\sin$ with $\cos$. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
+        ("footing", "An undamped pendulum stands upright on a fixed pivot. Its rod gets four times longer. What does its unstable pole do?",
+         "It halves", ["It doubles", "It falls four times", "It stays the same"],
+         r"Upright, a point mass has $\lambda = \sqrt{g/l}$. Four times $l$ gives $1/\sqrt 4 = 1/2$ of $\lambda$. "
+         "The answer four times forgets the square root. "
+         "If this was new, read [Pendulum dynamics](../robotics/17_pendulum_dynamics.py), section 3."),
+        ("footing", "A mode of x' = A x has the eigenvalue -2 per second. What does this mode do over time?",
+         "It fades away", ["It grows without bound", "It keeps its size"],
+         r"The mode is $e^{-2t}$ times its start. A negative real part makes it shrink. "
+         "The answer grows reads the size of the eigenvalue and drops its sign. "
+         "If this was new, read [Pendulum dynamics](../robotics/17_pendulum_dynamics.py), section 3."),
+        (1, "The body starts to fall forward with the motors off. What does the ball do at first?",
+         "It rolls backward", ["It rolls forward", "It stays in place"],
+         r"The entry $m_{12} > 0$ couples the rows: at the start $\ddot\varphi = -(m_{12}/m_{11})\,\ddot\theta$. "
+         "The answer stays in place treats the ball as a fixed pivot."),
+        (1, "The motor pushes between the body and the wheel. Where does its torque enter the model?",
+         "With +1 in the ball row and -1 in the body row",
+         ["With +1 in the ball row and +1 in the body row", "Only in the ball row, with +1"],
+         r"The motor power is $T_m\,\tfrac{r_k}{r_w}(\dot\varphi - \dot\theta)$. "
+         r"Lagrange's equation (T1) reads the force per coordinate from it: $\tfrac{r_k}{r_w}T_m\,(1, -1)$. "
+         "The answer with two plus signs forgets that the body feels the reaction."),
+        (2, "The same body sits on a fixed pivot instead of a rolling ball. How does its unstable pole compare?",
+         "It is smaller", ["It is larger", "It is the same"],
+         r"On the ball, $\lambda^2 = g\gamma\,m_{11}/\det M$ with $\det M < m_{11} m_{22}$. "
+         r"So $\lambda^2 > g\gamma/m_{22}$, the pinned value. The answer the same ignores that the ball rolls away."),
+        (2, "The unstable pole is λ = 10 per second. How long does a small tilt take to double?",
+         "About 69 ms", ["About 100 ms", "About 200 ms"],
+         r"The tilt grows like $e^{\lambda t}$ (T4). It doubles when $\lambda t = \ln 2 \approx 0.69$. "
+         r"The answer 100 ms is $1/\lambda$: in that time the tilt grows by $e \approx 2.7$."),
+        (3, "The robot must speed up forward. Which way does the body lean while it does?",
+         "Forward, into the motion", ["Backward, against the motion", "Neither, it stays upright"],
+         r"Add the two rows: the motor torque cancels, and $(m_{11} + m_{12})\,a/r_k = g\gamma\sin\theta$. "
+         "A forward acceleration needs a forward lean. The answer upright assumes the motor pushes the body alone."),
+        (3, "At the same lean, how does the ball acceleration compare with g tan(lean)?",
+         "It is smaller", ["It is larger", "It is equal"],
+         r"$g\tan\theta$ holds for a cart under a pendulum with no inertia. "
+         "Here the motor must also spin up the ball and the wheel, so less acceleration remains."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_equations_match_the_euler_lagrange_of_the_lagrangian():
     # Independent route: central differences of the Lagrangian, written from body positions and speeds,
     # give M (second derivatives in q') and C + G (the other terms of d/dt dL/dq' - dL/dq). They must
@@ -346,6 +471,46 @@ def test_the_ball_rolls_backward_when_the_body_falls_forward():
     assert abs(a1 / a2 + m12 / m11) < 1e-12
 
 
+@app.function
+def test_quiz_answers():
+    p = course_ballbot()
+    # Footing: sin(theta) is close to theta near 0; a point mass upright on a pivot has lambda = sqrt(g/l), so four
+    # times the length halves it (pinned_pole without wheel and body inertia); a mode e^(-2t) fades.
+    assert abs(math.sin(0.01) - 0.01) < 1e-6 and abs(math.sin(0.01) - 1.0) > 0.9
+    point = with_values(p, m_w=0.0, i_w=0.0, i_a=0.0)
+    assert abs(pinned_pole(with_values(point, l=0.2)) - math.sqrt(p["g"] / 0.2)) < 1e-12
+    assert abs(pinned_pole(with_values(point, l=0.8)) / pinned_pole(with_values(point, l=0.2)) - 0.5) < 1e-12
+    assert math.exp(-2.0 * 5.0) < math.exp(-2.0 * 1.0) < 1.0
+    # Section 1: the ball rolls backward (m12 > 0); the torque enters with (+1, -1) times r_k / r_w.
+    m11, m12, m22 = mass_matrix(0.0, p)
+    assert m12 > 0.0
+    a1, a2 = accelerations(math.radians(2.0), 0.0, 0.0, 0.0, p)
+    assert a2 > 0.0 and a1 < 0.0
+    _, b = linear_model(p)
+    force = np.array([[m11, m12], [m12, m22]]) @ b[2:] * p["r_w"] / p["r_k"]  # M B = (r_k / r_w) (1, -1)
+    assert np.allclose(force, [1.0, -1.0], atol=1e-12)
+    # Section 2: the rolling ball falls faster than the fixed pivot; lambda = 10 doubles the tilt in ln 2 / 10 = 69 ms.
+    assert unstable_pole(p) > pinned_pole(p)
+    assert abs(1e3 * math.log(2.0) / 10.0 - 69.0) < 0.5 and abs(1e3 / 10.0 - 100.0) < 1e-12
+    # Section 3: a forward lean holds a forward acceleration, below g tan(lean).
+    lean = math.radians(4.0)
+    acc = steady_lean(lean, p)["acc"]
+    assert 0.0 < acc < p["g"] * math.tan(lean)
+    assert steady_lean(-lean, p)["acc"] < 0.0
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -388,14 +553,60 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Lagrange's method: energies in, equations of motion out
 
+    How does the body move when the motors push, or when they rest? We need its equations of motion.
+    Newton's law would need every contact force between ball, wheel and body.
+    Lagrange's method (T1) needs only the energies, and they follow from the positions.
     One plane holds three rigid bodies: the ball, one virtual wheel and the body.
     Two angles fix them all: the ball angle $\varphi$ and the body tilt $\theta$.
-    The ball rolls without slip, so its centre moves by $r_k\varphi$.
+    The ball rolls without slip (T2), so its centre moves by $r_k\varphi$.
     The wheel rolls on the ball, so its spin follows as $\dot\psi = \tfrac{r_k}{r_w}(\dot\varphi - \dot\theta) - \dot\theta$.
-    Write the kinetic energy $T$ and the potential energy $V = g\,\gamma\cos\theta$ of all three bodies.
+    Write the kinetic energy $T$ and the potential energy $V = g\,\gamma\cos\theta$ of all three bodies (T3).
     Then Lagrange's equation $\tfrac{d}{dt}\tfrac{\partial T}{\partial \dot q} - \tfrac{\partial T}{\partial q} + \tfrac{\partial V}{\partial q} = f$ gives
 
     $$M(\theta)\,\ddot q + C(\theta, \dot\theta) + G(\theta) = \frac{r_k}{r_w}\,T_m \begin{bmatrix} 1 \\ -1 \end{bmatrix},\qquad q = \begin{bmatrix} \varphi \\ \theta \end{bmatrix}.$$
@@ -534,11 +745,27 @@ def _(fall_formula, fall_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_lagrange = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_lagrange])
+    return (check_lagrange,)
+
+
+@app.cell(hide_code=True)
+def _(check_lagrange, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_lagrange.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Linearization: the unstable pole
 
+    The run of section 1 shows the fall, but it gives no single number for its speed.
+    How fast does a small tilt grow? A controller must act faster than that.
     Near the upright pose, $\sin\theta \approx \theta$ and $\cos\theta \approx 1$, and the term with $\dot\theta^2$ vanishes.
     With the state $x = (\varphi, \theta, \dot\varphi, \dot\theta)$ the model becomes $\dot x = A\,x + B\,T_m$.
+    Each eigenvalue of $A$ gives a mode $e^{\lambda t}$ (T4), so the eigenvalues answer the question.
     The eigenvalues of $A$ are $0, 0, -\lambda, +\lambda$, with
 
     $$\lambda^2 = \frac{g\,\gamma\,m_{11}}{m_{11}\,m_{22} - m_{12}^2}.$$
@@ -653,10 +880,25 @@ def _(mo, pole_live):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_pole = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_pole])
+    return (check_pole,)
+
+
+@app.cell(hide_code=True)
+def _(check_pole, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_pole.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Lean to accelerate
 
+    Section 2 says how fast the robot falls. But the robot must also drive. How does it speed up?
     A ball-bot cannot push the ground sideways with its body. To accelerate, it must lean.
+    The model of section 1 shows how far.
     Hold the body at a constant lean: $\dot\theta = \ddot\theta = 0$. Add the two rows of the model.
     The motor torque cancels, because it enters with $+1$ and $-1$. What remains links the lean to the ball acceleration:
 
@@ -761,9 +1003,23 @@ def _(lean_formula, lean_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_lean = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_lean])
+    return (check_lean,)
+
+
+@app.cell(hide_code=True)
+def _(check_lean, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_lean.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the energies and the mass matrix": mo.md(r"""
+            Why positions first? The energy of each body (T3) needs the speed of its mass centre, and speeds come from positions.
             The ball centre moves by $x_k = r_k\varphi$. The wheel centre sits at $(x_k + r_t\sin\theta,\ r_t\cos\theta)$ with $r_t = r_k + r_w$.
             The body's mass centre sits at $(x_k + l\sin\theta,\ l\cos\theta)$. Square the speeds:
 
@@ -775,12 +1031,14 @@ def _(mo):
             $$m_{11} = m_{\text{tot}} r_k^2 + \Theta_k + \tfrac{r_k^2}{r_w^2}\Theta_w,\quad m_{12} = \gamma r_k\cos\theta - \tfrac{r_k r_t}{r_w^2}\Theta_w,\quad m_{22} = \tfrac{r_t^2}{r_w^2}\Theta_w + \Theta_a + m_a l^2 + m_w r_t^2.$$
 
             The derivative of $m_{12}$ in time gives $C = (-r_k\gamma\sin\theta\,\dot\theta^2,\ 0)$. The height gives $G = (0, -g\gamma\sin\theta)$.
+            Why the motor power? Lagrange's equation (T1) takes a force as the power it delivers per coordinate speed.
             The motor power is $T_m\,\tfrac{r_k}{r_w}(\dot\varphi - \dot\theta)$, so its generalized force is $\tfrac{r_k}{r_w}T_m\,(1, -1)$.
             The test `test_equations_match_the_euler_lagrange_of_the_lagrangian` rebuilds $M$, $C$ and $G$ from the Lagrangian by finite differences.
             The tests `test_energy_is_conserved_without_torque_and_follows_the_motor_power` and
             `test_the_ball_rolls_backward_when_the_body_falls_forward` check runs of the model.
             """),
             "Derivation: the eigenvalues of the upright pose": mo.md(r"""
+            Why the eigenvalues? Each one gives a mode $e^{\lambda t}$ (T4), and a positive one grows.
             At $\theta = 0$ the model reads $M_0\ddot q = (0,\ g\gamma\theta) + \tfrac{r_k}{r_w}T_m(1, -1)$.
             Without torque, $\ddot\theta = (M_0^{-1})_{22}\,g\gamma\,\theta = \tfrac{m_{11}}{\det M_0}\,g\gamma\,\theta$.
             So $\lambda^2 = g\gamma\,m_{11}/\det M_0$. The ball angle adds two zero eigenvalues: nothing pulls the ball back to a place.
@@ -790,6 +1048,7 @@ def _(mo):
             and `test_a_ball_that_cannot_roll_gives_the_pinned_pole` check these steps.
             """),
             "Derivation: the lean for a steady acceleration": mo.md(r"""
+            Why add the rows? The motor torque enters them with opposite signs, so their sum is free of it.
             Add the two rows of the model. The torque terms $+\tfrac{r_k}{r_w}T_m$ and $-\tfrac{r_k}{r_w}T_m$ cancel:
             $(m_{11} + m_{12})\ddot\varphi + (m_{12} + m_{22})\ddot\theta + C_1 - g\gamma\sin\theta = 0$.
             With $\dot\theta = \ddot\theta = 0$ this gives the formula of section 3.

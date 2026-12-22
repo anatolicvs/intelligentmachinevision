@@ -27,21 +27,11 @@ The deck calls this factorization Rao-Blackwellization and credits it to Murphy,
 
 One step of one particle:
 
-```mermaid
-flowchart TD
-    P["particle i at t-1: pose x, map m, log weight"] --> G["guess = x (+) u (odometry)"]
-    G --> S{"Task 3: scan matcher in map m"}
-    S -->|fails| M["Task 2: draw x_t from the motion model; weight += log p(z | x_t, m)"]
-    S -->|"x*"| K["Task 4: K points around the maximum; Gaussian N(mu, Sigma); draw x_t; weight += log(eta dV)"]
-    L["Task 1: p(z | x, m) in the particle's own map"] -.-> M
-    L -.-> K
-    M --> U["map m += scan at x_t (sheet 08)"]
-    K --> U
-    U --> R{"Task 5: n_eff < N/2?"}
-    R -->|yes| C["resample: copy poses and maps"]
-    R -->|no| N["next step"]
-    C --> N
-```
+<p align="center">
+  <img src="assets/flow_mr-l15-particle-step.png" alt="A particle at t-1 has a pose x, a map m and a log weight. The guess is x (+) u from the odometry. Task 3 runs the scan matcher in the map m. If it fails, task 2 draws x_t from the motion model and adds log p(z | x_t, m) to the weight. If it finds x*, task 4 takes K points around the maximum, fits a Gaussian N(mu, Sigma), draws x_t and adds log(eta dV) to the weight. Both use task 1, p(z | x, m) in the particle's own map. The scan at x_t goes into the map m (sheet 08). Task 5: if n_eff &lt; N/2, resample and copy the poses and maps; then the next step." width="920">
+</p>
+
+*Read the top row from left to right. A failed scan match takes the motion model, a found maximum x* the Gaussian proposal below; the dashed arrows show where task 1 is used.*
 
 | Term | Meaning in this lesson |
 |---|---|

@@ -214,6 +214,136 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Each equation is a line",
+         r"Every equation $n^\top p = d$ with a unit vector $n$ describes a straight line in the plane."),
+        ("T2", "A solution fits every equation",
+         "A solution of a system of equations is a point that satisfies every equation of the system."),
+        ("T3", "Triangular: zeros on one side",
+         "A lower triangular matrix has only zeros above its diagonal. An upper triangular matrix has only zeros below it."),
+        ("T4", "A flop is one arithmetic step",
+         "One flop is one addition, subtraction, multiplication or division of two numbers."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("W", "Two lines: one, none or many", ["T1", "T2"]),
+        ("F", "Forward substitution: top row down", ["T2", "T3"]),
+        ("E", "det 1, yet errors grow", ["F"]),
+        ("B", "Back substitution: bottom row up", ["T2", "T3"]),
+        ("C", "One solve costs n squared flops", ["F", "B", "T4"]),
+        ("G", "Which systems solve, safely and fast", ["W", "E", "C"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "What is the determinant of the matrix with the rows (2, 1) and (4, 3)?",
+         "2", ["10", "-2", "5"],
+         r"$\det A = ad - bc = 2 \cdot 3 - 1 \cdot 4 = 2$. The answer 10 adds the two products instead of subtracting. "
+         "The answer -2 subtracts in the wrong order, and 5 adds the diagonal. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 1."),
+        ("footing", "A 2 x 2 matrix has det A = 0. What does y = A x do to the unit square?",
+         "It flattens it onto a line or a point",
+         ["It keeps its area and its shape", "It turns it by a right angle", "It mirrors it across a line"],
+         r"The image has the area $|\det A|$ times the area of the square, here 0. "
+         r"A mirror image has $\det A < 0$, not 0. A turn keeps $|\det A| = 1$. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 1."),
+        ("footing", "How do you get entry i of the product A x?",
+         "Row i of A times x, as a dot product",
+         ["Column i of A times x, as a dot product", "The diagonal entry A_ii times x_i", "The sum of row i of A, times x_i"],
+         r"$y_1 = a\,x_1 + b\,x_2$: row 1 of $A$ meets every entry of $x$. "
+         r"Column $i$ is where the unit vector $e_i$ lands, a different thing. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 1."),
+        (1, "The two wall normals differ by 30 degrees. How far does 1 m of error in d1 move the fix?",
+         "2 m", ["0.5 m", "1 m", "1.15 m"],
+         r"The fix moves $1/|\sin(\theta_2 - \theta_1)| = 1/\sin 30^\circ = 2$ m. "
+         "The answer 0.5 m multiplies by the sine instead of dividing. "
+         r"The answer 1.15 m uses the cosine. A small angle gap gives a small $\det N$, and the fix moves far."),
+        (1, "The walls are parallel, and the two readings disagree. How many positions fit both readings?",
+         "None", ["Exactly one", "Infinitely many"],
+         "Two parallel lines that are not the same line never meet. So no point satisfies both equations (T2). "
+         r"Infinitely many needs the two readings to describe the same line. In both cases $\det N = 0$."),
+        (2, "a = 1.2, and the first push is misread by 0.5 m/s. What is the speed error at step 3?",
+         "0.72 m/s", ["0.5 m/s", "0.6 m/s", "0.864 m/s"],
+         r"The gap at step $k$ is $a^{k-1}\varepsilon = 1.2^2 \cdot 0.5 = 0.72$ m/s. "
+         "The answer 0.864 m/s counts one factor too many: step 1 already holds the error. "
+         r"The answer 0.5 m/s forgets that each step multiplies the old speed by $a$."),
+        (2, "You raise a from 0.9 to 1.2, with n = 30. Which number grows?",
+         "Only the condition number of L",
+         ["Only the determinant of L", "Both the determinant and the condition number", "Neither of the two"],
+         r"$\det L$ is the product of the diagonal ones, so it stays 1 (T3). "
+         r"The condition number is at least $|a|^{n-1}$, and it grows with $a$. "
+         "If you picked both, you expected the determinant to measure error growth. It does not."),
+        (3, "U_33 = 0 in the 5 x 5 system. Which unknowns does back substitution still find?",
+         "x5 and x4", ["x1 and x2", "None of them", "All except x3"],
+         r"Back substitution starts at the bottom row, so it finds $x_5$, then $x_4$. "
+         r"Row 3 divides by $U_{33} = 0$, and the loop stops. "
+         "The answer x1 and x2 runs the loop from the top, as forward substitution does. "
+         r"All except x3 forgets that rows 2 and 1 need $x_3$."),
+        (3, "You double the number of unknowns n. By what factor does one triangular solve get more expensive?",
+         "4", ["2", "8", "16"],
+         r"A triangular solve costs $n^2$ flops, and $(2n)^2 = 4n^2$. "
+         r"The answer 8 is the factor of elimination, which costs about $\tfrac23 n^3$. "
+         "The answer 2 counts one flop per unknown."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_wall_fix_matches_numpy_solve():
     # Deterministic: a fixed list of wall pairs, so the test cannot fail by chance.
     for t1, t2, d1, d2 in [(0, 70, 2.0, 1.5), (10, 100, -1.0, 2.5), (45, 46, 1.0, 1.1), (0, 179, 0.5, -0.4)]:
@@ -329,6 +459,45 @@ def test_flop_formulas_match_counted_loops():
     assert abs(elimination_flops(1000) / (2 * 1000 ** 3 / 3) - 1.0) < 0.003
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(), all deterministic: no random draw, so no false failure.
+    A = np.array([[2.0, 1.0], [4.0, 3.0]])
+    assert abs(np.linalg.det(A) - 2.0) < 1e-12                                   # footing 1: ad - bc
+    assert abs(A[0, 0] * A[1, 1] + A[0, 1] * A[1, 0] - 10.0) < 1e-12              # the trap: ad + bc
+    flat = np.array([[1.0, 2.0], [2.0, 4.0]])
+    assert abs(np.linalg.det(flat)) < 1e-12 and np.linalg.matrix_rank(flat) == 1    # footing 2: a flat image
+    x = np.array([1.0, -2.0])
+    assert np.allclose(A @ x, [A[0] @ x, A[1] @ x])                                 # footing 3: rows, not columns
+    assert not np.allclose(A @ x, [A[:, 0] @ x, A[:, 1] @ x])
+    assert abs(fix_shift_per_meter(0, 30) - 2.0) < 1e-12                           # section 1: 1 / sin 30
+    assert abs(math.sin(math.radians(30)) - 0.5) < 1e-12
+    assert abs(1.0 / math.cos(math.radians(30)) - 1.15) < 0.005
+    assert wall_fix(30, 30, 1.0, 2.0)[0] == "none"                                 # parallel, disagreeing
+    gap = speed_run(1.2, 3, 0.5) - speed_run(1.2, 3)                               # section 2: a^(k-1) eps
+    assert abs(gap[2] - 0.72) < 1e-12 and abs(gap[1] - 0.6) < 1e-12 and abs(gap[0] - 0.5) < 1e-12
+    assert abs(1.2 ** 3 * 0.5 - 0.864) < 1e-12
+    for a in (0.9, 1.2):
+        assert abs(np.linalg.det(recursion_matrix(a, 30)) - 1.0) < 1e-9
+    assert np.linalg.cond(recursion_matrix(1.2, 30)) > 10.0 * np.linalg.cond(recursion_matrix(0.9, 30))
+    x, failed = back_substitution(*demo_upper(0.0))                                # section 3: zero pivot
+    assert failed == 2 and np.isnan(x[:3]).all() and not np.isnan(x[3:]).any()
+    assert triangular_flops(200) == 4 * triangular_flops(100)                      # cost factor 4
+    assert abs(elimination_flops(2000) / elimination_flops(1000) - 8.0) < 0.01
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell(hide_code=True)
 def _():
     import marimo as mo
@@ -371,13 +540,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Two walls, two equations: one, none or many solutions
 
-    A robot measures its distance to two straight walls. Wall $i$ has the unit normal $n_i = (\cos\theta_i, \sin\theta_i)$.
-    The reading $d_i$ says that the robot position $p$ lies on the line $n_i^\top p = d_i$.
-    Two readings give two equations, $N p = d$, with the rows $n_1^\top$ and $n_2^\top$ in $N$.
-    If $\det N = \sin(\theta_2 - \theta_1) \ne 0$, the lines cross in exactly one point.
+    A robot needs its position $p$, but a wall sensor gives only one distance. Where can the robot stand?
+    Wall $i$ has the unit normal $n_i = (\cos\theta_i, \sin\theta_i)$.
+    The reading $d_i$ puts $p$ on the line $n_i^\top p = d_i$ (T1). One reading leaves a whole line of positions.
+    A second wall gives a second line, and $p$ must lie on both lines (T2).
+    So two readings give two equations, $N p = d$, with the rows $n_1^\top$ and $n_2^\top$ in $N$.
+    When do two lines share exactly one point? If $\det N = \sin(\theta_2 - \theta_1) \ne 0$, they cross once.
     Parallel walls give $\det N = 0$. Then the readings either disagree (no solution) or describe one line (infinitely many).
     Source: ROB 101 textbook, sections 1.2 and 2.6.
 
@@ -510,15 +724,32 @@ def _(mo, walls):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_walls = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_walls])
+    return (check_walls,)
+
+
+@app.cell(hide_code=True)
+def _(check_walls, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_walls.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Forward substitution: the simulation loop is a triangular solve
 
+    Section 1 solved two equations at once. A simulation has one equation for each time step.
+    Must a computer solve them all at once, or is there a shortcut?
     A robot with drag keeps the share $a$ of its speed from one step to the next. Its motor adds the push $u_k$:
     $v_k = a\, v_{k-1} + u_k$, with $v_0 = 0$. Write all $n$ steps as one system $L v = u$.
-    $L$ has ones on its diagonal and $-a$ directly below it: it is lower triangular.
-    Forward substitution solves it from the top row down: $v_i = (u_i - \sum_{j<i} L_{ij} v_j) / L_{ii}$.
+    $L$ has ones on its diagonal and $-a$ directly below it: it is lower triangular (T3).
+    So row 1 holds only $v_1$. Row 2 holds $v_1$ and $v_2$, and row 1 already gave $v_1$.
+    Forward substitution uses this from the top row down: $v_i = (u_i - \sum_{j<i} L_{ij} v_j) / L_{ii}$.
     For this $L$ that is exactly the simulation loop.
     The determinant of a triangular matrix is the product of its diagonal, so $\det L = 1$ for every $a$.
+    Does $\det L = 1$ make the solve safe? Drag $a$ and watch the error.
     Source: ROB 101 textbook, sections 3.3 to 3.5; ROB 101 Julia homework 2, problems 4 and 5.
     """)
     return
@@ -643,14 +874,31 @@ def _(mo, recursion):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_loop = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_loop])
+    return (check_loop,)
+
+
+@app.cell(hide_code=True)
+def _(check_loop, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_loop.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Back substitution, a zero on the diagonal, and the cost of a solve
 
-    Back substitution solves an upper triangular system $U x = b$ from the bottom row up: $x_i = (b_i - \sum_{j>i} U_{ij} x_j) / U_{ii}$.
-    Each row costs one division and a short dot product, so a triangular solve costs $n^2$ flops.
-    Gaussian elimination of a full matrix costs about $\tfrac23 n^3$ flops before that.
+    A full system has no row with a single unknown. Gaussian elimination makes one: it turns the system into $U x = b$.
+    $U$ is upper triangular, so its bottom row holds only $x_n$ (T3).
+    Back substitution runs the loop of section 2 from the bottom row up: $x_i = (b_i - \sum_{j>i} U_{ij} x_j) / U_{ii}$.
+    Each step divides by $U_{ii}$. What if that entry is zero?
     A zero diagonal entry stops the loop: then $\det U = 0$, and $U x = b$ has no unique solution.
     A good solver checks each $U_{ii}$ and reports the row, as ROB 101 Julia homework 4 asks.
+    How much work is one solve? Count the flops (T4).
+    Each row costs one division and a short dot product, so a triangular solve costs $n^2$ flops.
+    Gaussian elimination of a full matrix costs about $\tfrac23 n^3$ flops before that.
     Source: ROB 101 textbook, section 3.6; Golub and Van Loan (2013), sections 3.1 and 3.2.
     """)
     return
@@ -779,17 +1027,34 @@ def _(backsub, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_backsub = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_backsub])
+    return (check_backsub,)
+
+
+@app.cell(hide_code=True)
+def _(check_backsub, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_backsub.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the 2 x 2 determinant and the fix": mo.md(r"""
+            Why the determinant? The test $\det N \ne 0$ separates one solution from none or many (section 1).
             $N = \begin{bmatrix} \cos\theta_1 & \sin\theta_1 \\ \cos\theta_2 & \sin\theta_2 \end{bmatrix}$, so
             $\det N = \cos\theta_1 \sin\theta_2 - \sin\theta_1 \cos\theta_2 = \sin(\theta_2 - \theta_1)$.
 
+            Why invert $N$? The fix is $p = N^{-1} d$, so $N^{-1}$ shows how an error in $d$ reaches $p$.
             For $\det N \ne 0$, $N^{-1} = \frac{1}{\det N} \begin{bmatrix} \sin\theta_2 & -\sin\theta_1 \\ -\cos\theta_2 & \cos\theta_1 \end{bmatrix}$.
 
+            Why change $d_1$ alone? A reading error of one wall is a change of one entry of $d$.
             A change $\delta$ of $d_1$ moves the fix by $\delta N^{-1} e_1 = \frac{\delta}{\det N} (\sin\theta_2, -\cos\theta_2)$.
             That vector lies along wall 2 and has the length $|\delta| / |\sin(\theta_2 - \theta_1)|$.
 
+            Why an area? Both readings carry noise at once, so the fix can land anywhere in a region.
             The orange region is the image of the square $|e_1|, |e_2| \le \sigma$ under $N^{-1}$.
             A linear map scales areas by $|\det|$, so its area is $(2\sigma)^2 / |\det N|$.
 
@@ -799,13 +1064,17 @@ def _(mo):
             Source: ROB 101 textbook, sections 1.2 and 2.6.
             """),
             "Derivation: the error of the recursion and the condition number": mo.md(r"""
+            Why subtract the two runs? Their difference is the error that the misread push causes, and nothing else.
             The misread run solves $L \tilde v = u + \varepsilon e_1$. Subtract $L v = u$: $L (\tilde v - v) = \varepsilon e_1$.
 
+            Why forward substitution again? The error solves a lower triangular system too (T3).
             Forward substitution of $\varepsilon e_1$ gives $\varepsilon, a\varepsilon, a^2\varepsilon, \dots$: the gap at step $k$ is $a^{k-1}\varepsilon$.
 
+            Why look at $L^{-1}$? Every input error reaches the speeds through $L^{-1}$, so its size bounds the damage.
             The same steps show that $L^{-1}$ holds $a^{i-j}$ at row $i$, column $j \le i$. Its corner entry is $a^{n-1}$.
             So $\lVert L^{-1} \rVert_2 \ge |a|^{n-1}$. With $\lVert L \rVert_2 \ge 1$, $\kappa(L) \ge |a|^{n-1}$.
 
+            Why an upper bound as well? It shows that with drag, $|a| < 1$, the solve stays safe at any length.
             For $|a| < 1$: $\lVert L \rVert_2 \le 1 + |a|$ and $\lVert L^{-1} \rVert_2 \le \sum_k |a|^k \le 1/(1 - |a|)$.
             So $\kappa(L) \le (1 + |a|)/(1 - |a|)$, at any length $n$.
             $\det L = 1$ in both cases: the determinant does not measure how much a solve amplifies errors.
@@ -815,9 +1084,11 @@ def _(mo):
             Source: Higham (2002), chapter 8; ROB 101 textbook, section 3.4.
             """),
             "Derivation: the flop counts": mo.md(r"""
+            Why count row by row? Each row of the loop does the same kinds of flops (T4), only more of them further down.
             Row $i$ of a triangular solve needs $i - 1$ multiplications, $i - 1$ subtractions and one division.
             The sum over $i = 1, \dots, n$ is $n(n-1) + n = n^2$.
 
+            Why count elimination as well? A full system needs it before any triangular solve can start (section 3).
             Step $k$ of elimination clears $m = n - k$ rows below the pivot. Each row needs one division for the multiplier.
             It needs $2m$ flops for the rest of the row of $A$, and 2 for $b$.
             The sum $\sum_{m=1}^{n-1} m(2m + 3) = \frac{(n-1)n(2n-1)}{3} + \frac{3n(n-1)}{2}$ is about $\tfrac23 n^3$.

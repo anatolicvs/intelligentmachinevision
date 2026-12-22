@@ -25,16 +25,11 @@ Then it casts a lidar scan in the form that ROS expects.
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    L[USD camera: focal length, apertures] --> R[Ex 1: one ray per pixel]
-    R --> C[Ex 2: first surface of each ray]
-    S[scene: planes, spheres, boxes; visual and collider flags] --> C
-    C --> D[depth image, shape-index image]
-    B[lidar: beams in a plane] --> C2[Ex 3: the same cast, other rays]
-    S --> C2
-    C2 --> SC[scan: ranges, +inf for no return]
-```
+<p align="center">
+  <img src="assets/flow_pai-l07-rays.png" alt="A USD camera with a focal length and apertures gives one ray per pixel (Ex 1). Ex 2 finds the first surface of each ray in a scene of planes, spheres and boxes with visual and collider flags, and gives a depth image and a shape-index image. A lidar with beams in a plane uses the same cast with other rays (Ex 3) and gives a scan of ranges, +inf where a beam has no return." width="650">
+</p>
+
+*Read the top row (camera) and the lower row (lidar) from left to right; the scene in the middle feeds both casts.*
 
 | Term | Meaning in this lesson |
 |---|---|

@@ -75,26 +75,11 @@ The same steps apply to a large model, where INT8 pays.
 
 ## Core Architecture
 
-```mermaid
-flowchart TD
-    A[Training checkpoint of the actor] --> B[policies.py: the original model in plain PyTorch]
-    O[record_rp1.py and rollout_so101.py: observations from simulation] --> C
-    B --> C[optimize.quantize: ModelOpt INT8, max calibration]
-    C --> D[mto.save: policy.modelopt.pth]
-    C --> E[modelopt_state.pth and weights.pth]
-    C --> F[ONNX export: policy_int8.onnx with Q/DQ nodes]
-    B --> G[ONNX export: policy_fp32.onnx]
-    D --> H[checks.py: restore into a new model, compare the bits]
-    E --> H
-    F --> I[runtime.build_engine: TensorRT engine with INT8 layers]
-    G --> J[TensorRT engine, FP32]
-    D --> K[runtime.load and predict]
-    F --> K
-    I --> K
-    J --> K
-    K --> L[measure.py: latency, throughput, error]
-    F --> M[rollout_rp1.py and rollout_so101.py: task result in simulation]
-```
+<p align="center">
+  <img src="assets/flow_int-modelopt-architecture.png" alt="policies.py rebuilds the original model of the training checkpoint of the actor in plain PyTorch. optimize.quantize applies ModelOpt INT8 with max calibration on observations that record_rp1.py and rollout_so101.py take from simulation. It writes three files: mto.save gives policy.modelopt.pth, a split save gives modelopt_state.pth and weights.pth, and the ONNX export gives policy_int8.onnx with Q/DQ nodes. The original model also goes to an ONNX export, policy_fp32.onnx. checks.py restores both saves into a new model and compares the bits. runtime.build_engine makes a TensorRT engine with INT8 layers from the INT8 ONNX file, and a TensorRT engine in FP32 comes from the FP32 file. runtime.load and predict run the ModelOpt file, the INT8 ONNX file and both engines; measure.py records latency, throughput and error. rollout_rp1.py and rollout_so101.py run the INT8 ONNX file for the task result in simulation." width="920">
+</p>
+
+*Read from left to right: quantize writes three INT8 files, the checks restore two of them, and runtime runs the files and both engines for measure.py.*
 
 | File | Role |
 |---|---|

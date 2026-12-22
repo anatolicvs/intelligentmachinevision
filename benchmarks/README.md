@@ -10,14 +10,11 @@ Each network trains once, for seconds, on a CPU. Each regime has 48 evaluation e
 2. Few-step sampling: does a distilled student (`SigmaDistilledVLA`) keep the success of its flow-matching teacher with fewer steps? The `Sigma` names refer to the Nemotron-Labs-Sigma language models (arXiv 2610.02665). That paper uses few-step distillation and speculative decoding for text.
 3. Camera roll: does a selective $`G`$-bispectrum encoder (`SO2onDisk` in `BispectrumActVLA`) help when the wrist camera rolls?
 
-```mermaid
-flowchart LR
-    EXP["Scripted expert<br/>240 episodes"] --> TRAIN["Train 6 small networks<br/>(seconds each, no GPU)"]
-    TRAIN --> EVAL["Evaluate in 4 regimes<br/>48 episodes each"]
-    TRAIN --> PROF["Profile: FLOPs, latency,<br/>RoboDojo msgpack loopback"]
-    EVAL --> OUT["figures/benchmark_results.json<br/>+ 2 figures"]
-    PROF --> OUT
-```
+<p align="center">
+  <img src="assets/flow_bench-pipeline.png" alt="A scripted expert gives 240 episodes. They train 6 small networks, in seconds each and without a GPU. Each network is evaluated in 4 regimes with 48 episodes each, and profiled for FLOPs, latency and the RoboDojo msgpack loopback. Both write figures/benchmark_results.json and 2 figures." width="670">
+</p>
+
+*Read from left to right: the trained networks go to evaluation (top) and to profiling (bottom), and both feed one results file.*
 
 ## Core Architecture
 
@@ -120,3 +117,11 @@ The notes read each panel against the values of the JSON file.
 ### Check
 
 A check of 2026-11-30 compared the RoboLab jerk metric on a smooth and on a jerky path. `SPARC` was finite and negative on the smooth path. It also sent 4 timed calls through the RoboDojo adapter, with the right chunk shape and a mean time below 50 ms.
+
+## Other benchmarks of the repository
+
+| Topic | Folder | Test data | Main numbers |
+|---|---|---|---|
+| Soft-body policy evaluation | [`real2sim2real/softbody_eval/`](../real2sim2real/softbody_eval/README.md) | 226 episodes, 10 checkpoints | Pearson r with the real robot: rope 0.909, T-block 0.982 |
+| Navigation (VLN), offline | [`integrations/internnav/`](../integrations/internnav/README.md) | InternData-N1: 5 held-out VLN-CE homes, 3 held-out Replica homes, 5 seeds | Next move: macro F1 0.446, success proxy 0.246. Waypoints: mean error 0.099 m, 0.077 m without text |
+| LiDAR-inertial odometry | [`integrations/pelorus/`](../integrations/pelorus/README.md) | Simulated 132 m loop with a known path, 5 seeds | ATE: our filter 3.3 cm, Pelorus 4.7 cm, plain_slam 5.2 cm |

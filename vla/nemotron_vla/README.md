@@ -35,19 +35,11 @@ What the run measured on one NVIDIA H200 NVL. Slurm job 26179729 ran all stages.
 
 ### 1.2 Stage map
 
-```mermaid
-flowchart LR
-  F["fetch.py<br/>RADIO, Nemotron<br/>SHA-256 of each file"] --> C
-  subgraph C["collect (CPU)"]
-    MW["MetaWorld<br/>8 tasks x 30 episodes<br/>scripted experts"]
-    SO["SO-101 in MuJoCo<br/>2 goals x 50 episodes<br/>PPO expert"]
-  end
-  E["expert<br/>PPO, MuJoCo Warp, GPU"] --> SO
-  C --> X["features (GPU)<br/>RADIO for each frame<br/>Nemotron for each text"]
-  X --> T["train (GPU)<br/>4 models, each 2 times"]
-  T --> V["eval<br/>MetaWorld closed loop<br/>SO-101: VLA server + MuJoCo client"]
-  V --> R["report<br/>tables, figures, videos"]
-```
+<p align="center">
+  <img src="assets/flow_vla-nemotron-vla-stages.png" alt="fetch.py downloads RADIO and Nemotron and checks the SHA-256 of each file. The collect stage runs on the CPU: MetaWorld with 8 tasks x 30 episodes of scripted experts, and the SO-101 in MuJoCo with 2 goals x 50 episodes of a PPO expert, trained with MuJoCo Warp on a GPU. The features stage (GPU) runs RADIO for each frame and Nemotron for each text. The train stage (GPU) trains 4 models, each 2 times. The eval stage runs MetaWorld in closed loop and the SO-101 with a VLA server and a MuJoCo client. The report gives tables, figures and videos." width="920">
+</p>
+
+*Read from left to right; the frame holds the two collect jobs, and the PPO expert feeds the SO-101 demonstrations.*
 
 ### 1.3 Source rule
 
@@ -76,19 +68,11 @@ Each claim about upstream names the file and the line at commit `2221539`.
 
 The model, as upstream builds it (`models.py`, lines 221 to 560):
 
-```mermaid
-flowchart TD
-  I["image 224 x 224"] --> R["RADIO v2.5-B, frozen<br/>summary: 2304"]
-  W["instruction"] --> N["Nemotron Nano 9B v2, frozen<br/>mean of last hidden states: 4480"]
-  S["robot state"] --> SE["StateEncoder<br/>MLP -> 256"]
-  R --> VP["vision_proj<br/>Linear + LayerNorm -> 256"]
-  N --> TP["text_proj<br/>Linear + LayerNorm -> 256"]
-  VP --> FU["CrossAttentionFusion<br/>3 tokens, self-attention, 4 heads<br/>mean of the 3 tokens -> 256"]
-  TP --> FU
-  SE --> FU
-  FU --> D["DiffusionPolicyHead<br/>DDPM, T = 20, MLP denoiser"]
-  D --> A["one action"]
-```
+<p align="center">
+  <img src="assets/flow_vla-nemotron-vla-model.png" alt="The image (224 x 224) goes through RADIO v2.5-B, frozen, to a summary of 2304 numbers, and vision_proj (Linear + LayerNorm) makes 256. The instruction goes through Nemotron Nano 9B v2, frozen: the mean of the last hidden states has 4480 numbers, and text_proj (Linear + LayerNorm) makes 256. The robot state goes through the StateEncoder (MLP) to 256. CrossAttentionFusion takes the 3 tokens, runs self-attention with 4 heads and takes the mean of the 3 tokens: 256. The DiffusionPolicyHead (DDPM, T = 20, MLP denoiser) makes one action." width="920">
+</p>
+
+*Read from left to right: three inputs, each projected to 256 numbers, meet in the fusion; the diffusion head turns the fused token into one action. Blue lines name the upstream classes.*
 
 The files of the lesson:
 
@@ -114,22 +98,11 @@ Two environments are necessary. The lesson needs torch 2.10 and transformers 5.2
 Playground locks its own torch, MuJoCo and MuJoCo Warp. One process cannot hold both.
 So the deployment is two processes. The VLA serves actions; the simulator asks for them:
 
-```mermaid
-sequenceDiagram
-  participant M as so101_sim.py deploy (Playground env, CPU MuJoCo)
-  participant V as serve.py (lesson env, GPU)
-  V->>V: load checkpoint, RADIO; bind 127.0.0.1:0; write port file
-  M->>V: hello
-  loop each episode
-    M->>V: reset(instruction, seed)
-    loop 300 control steps (6 s at 50 Hz)
-      M->>V: act(side image, wrist image, state)
-      V-->>M: action (6 joint targets)
-      M->>M: MuJoCo step
-    end
-  end
-  M->>V: bye
-```
+<p align="center">
+  <img src="assets/flow_vla-nemotron-vla-deploy.png" alt="The server serve.py runs in the lesson environment on a GPU; the client so101_sim.py deploy runs in the Playground environment with CPU MuJoCo. 1. The server loads the checkpoint and RADIO, binds 127.0.0.1:0 and writes a port file. 2. The client sends hello. For each episode: 3. the client sends reset(instruction, seed). For 300 control steps (6 s at 50 Hz): 4. the client sends act(side image, wrist image, state), 5. the server answers with an action (6 joint targets), 6. the client runs a MuJoCo step. 7. At the end the client sends bye." width="920">
+</p>
+
+*Read the numbers in order: the top frame is the server, the lower frame the client. The dashed arrows repeat the control step and the episode.*
 
 ## 4. Prerequisites
 

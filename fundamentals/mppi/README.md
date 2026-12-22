@@ -119,18 +119,11 @@ The same seed gives the same numbers on the same machine. On a second machine wi
 
 One cycle, as [`core.py`](core.py) runs it:
 
-```mermaid
-flowchart TD
-  X["Measured state"] --> S1
-  P["Plan: 25 inputs<br/>from the last cycle"] --> S1["1. Sample<br/>try = plan + noise, 1000 times<br/>sample_noise, perturb"]
-  S1 --> S2["2. Roll out<br/>the model drives each try<br/>inside the input limits<br/>car.rollout"]
-  S2 --> S3["3. Cost<br/>one number for each rollout<br/>car.total_cost"]
-  S3 --> S4["4. Weights<br/>low cost, large weight<br/>information_weights"]
-  S4 --> S5["5. Update<br/>plan + smoothed weighted mean of the noise<br/>weighted_update"]
-  S5 --> A["The car gets the first input"]
-  S5 --> SH["Shift: drop the first input,<br/>repeat the last input"]
-  SH --> P
-```
+<p align="center">
+  <img src="assets/flow_fun-mppi-cycle.png" alt="The measured state and the plan, 25 inputs from the last cycle, go into 1 sample: each try is the plan plus noise, 1000 times (sample_noise, perturb). 2 roll out: the model drives each try inside the input limits (car.rollout). 3 cost: one number for each rollout (car.total_cost). 4 weights: a low cost gives a large weight (information_weights). 5 update: the plan plus the smoothed weighted mean of the noise (weighted_update). The car gets the first input. The shift drops the first input and repeats the last one, and that gives the plan of the next cycle." width="730">
+</p>
+
+*Read the top row from left to right, then the middle row from right to left. The update gives the car its first input, and the shift makes the plan of the next cycle.*
 
 | File | Role | Uses |
 |---|---|---|
@@ -832,15 +825,11 @@ Use MPPI when the cost or the model has no such form. Use it also when the plan 
 [`mppi_path_tracking.ipynb`](mppi_path_tracking.ipynb) teaches this lesson from top to bottom.
 It carries the lesson code in `%%writefile` cells, so it needs no clone of this repository.
 
-```mermaid
-flowchart LR
-  A["Lesson code<br/>mppi, iterative_mpc, closed_loop/lqr.py"] --> B["build_notebook.py"]
-  B --> C["mppi_path_tracking.ipynb"]
-  C --> D["Kaggle or Colab<br/>CPU, GPU or TPU"]
-  C --> E["Cluster node<br/>slurms/mppi_lesson.sh<br/>slurms/mppi_accelerator.sh"]
-  D --> F["mppi_out/mppi_results.json<br/>figures, two animations"]
-  E --> F
-```
+<p align="center">
+  <img src="assets/flow_fun-mppi-notebook.png" alt="build_notebook.py puts the lesson code (mppi, iterative_mpc, closed_loop/lqr.py) into mppi_path_tracking.ipynb. The notebook runs on Kaggle or Colab (CPU, GPU or TPU) or on a cluster node with slurms/mppi_lesson.sh and slurms/mppi_accelerator.sh; the second script runs on a GPU. Both write mppi_out/mppi_results.json, the figures and two animations." width="870">
+</p>
+
+*Read from left to right: one notebook carries the lesson code and runs in the cloud or on a cluster node; both write the same results.*
 
 | Property | How the notebook does it |
 |---|---|

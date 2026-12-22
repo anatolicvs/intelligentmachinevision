@@ -113,14 +113,130 @@ def recall_cards():
         ("What does linear regression with basis functions solve?",
          "Least squares Φ w ≈ y, where column j of Φ is basis function j at the data points. The model is linear in w, not in x."),
         ("Why can the training error never rise when you add a basis function?",
-         "The old model is still available (set the new weight to 0), so the least-squares minimum can only fall or stay."),
+         "The old model is still available: set the new weight to 0. So the least-squares minimum can only fall or stay."),
         ("How do you choose the degree or the number of basis functions?",
          "By the error on readings that the fit did not see (held-out data). It falls, reaches a minimum, then rises as the fit follows noise."),
         ("What goes wrong when Gaussian basis functions are too wide?",
-         "Neighboring columns of Φ become nearly dependent. κ(Φ) explodes, LU of ΦᵀΦ shows tiny pivots, and the weights become huge and cancel."),
+         "Neighboring columns of Φ become nearly dependent. κ(Φ) explodes, and LU of ΦᵀΦ shows tiny pivots. "
+         "The weights become huge and cancel."),
         ("What does ridge regression add, and how do you solve it stably?",
          "A penalty λ|w|². Solve the stacked least-squares problem [Φ; √λ I] w ≈ [y; 0] by QR."),
     ]
+
+
+@app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Least squares: smallest squared error",
+         r"Least squares picks the weights $w$ that make the squared error $\lVert \Phi w - y \rVert^2$ smallest."),
+        ("T2", "Model: a weighted sum of functions",
+         r"A basis-function model is a weighted sum $h(x) = \sum_j w_j \varphi_j(x)$, linear in the weights."),
+        ("T3", "More choices: minimum never larger",
+         "The minimum over a set is never larger than the minimum over a part of that set."),
+        ("T4", "Held-out: readings the fit never saw",
+         "Held-out readings are readings that the fit never used."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "Training error never rises", ["T1", "T2", "T3"]),
+        ("H", "Held-out error picks the degree", ["S", "T4"]),
+        ("C", "Wide bumps: nearly equal columns", ["T2"]),
+        ("R", "Ridge tames the huge weights", ["T1", "C"]),
+        ("G", "A fit that predicts unseen heights", ["H", "R"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Least squares fits a line to points. What does it make smallest?",
+         "The sum of squared errors",
+         ["The largest single error", "The sum of the signed errors", "The number of points off the line"],
+         "Squares are never negative, so errors of both signs count (T1). "
+         "A sum of signed errors lets large errors cancel, so a bad line could score zero. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        ("footing", "Which equations give the least-squares weights w for Φ w ≈ y?",
+         "Φᵀ Φ w = Φᵀ y", ["Φ w = y, solved exactly", "Φ Φᵀ w = y", "w = Φᵀ y"],
+         r"The best residual $\Phi w - y$ is perpendicular to every column of $\Phi$: the normal equations. "
+         r"$\Phi w = y$ has no exact solution when there are more readings than weights. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        ("footing", "A matrix A has the condition number 1000. What is the condition number of AᵀA?",
+         "10⁶", ["10³", "2 × 10³", "31.6"],
+         r"$A^\top A$ has the eigenvalues $\sigma_i^2$, so it squares the ratio of the largest to the smallest: $1000^2 = 10^6$. "
+         "The answer 10³ expects the product to keep the condition number. "
+         "If this was new, read [Rank and null space](03_rank_null_space.py), section 1."),
+        (1, "You raise the degree d from 5 to 6. What can the training error do?",
+         "Fall or stay the same", ["Rise or stay the same", "Anything, it depends on the data"],
+         "Degree 6 can copy every degree-5 fit with the new weight 0 (T3). So its least-squares minimum is never larger. "
+         "The data decide how much it falls, not whether it can rise."),
+        (1, "20 readings with 3 cm noise. You set d = 19. What is the training error?",
+         "Zero, up to rounding", ["About the noise level, 3 cm", "The same as the held-out error"],
+         r"With 20 distinct readings, $\Phi$ is square and invertible, so the fit passes through every reading. "
+         "It follows the noise too. The held-out error at d = 19 is far larger: the curve swings between the readings."),
+        (2, "You widen the bumps from s = 0.5 m to s = 3 m. What happens to κ(Φ)?",
+         "It grows by orders of magnitude", ["It shrinks by orders of magnitude", "It stays about the same"],
+         r"Wide bumps overlap, so neighboring columns of $\Phi$ become nearly equal. "
+         r"Here $\kappa(\Phi)$ goes from about 8 to about $2 \times 10^{12}$. "
+         "Smoother bumps give a smoother fit, but not a better conditioned matrix."),
+        (2, "Bumps of width 2 m. You raise λ from 10⁻¹² to 10⁻⁶. What happens to the largest weight?",
+         "It shrinks", ["It grows", "It stays the same"],
+         r"The penalty $\lambda \lVert w \rVert^2$ charges for large weights. Among the many near-equal fits it picks a tame one. "
+         "Here the largest weight falls from about 10,000 to about 60."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
 
 
 @app.function
@@ -183,6 +299,37 @@ def test_wide_basis_hides_huge_cancelling_weights():
     assert lu_pivot_ratio(rbf_features(x, 12, 0.5).T @ rbf_features(x, 12, 0.5)) > 1e-3
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). The readings are seeded, so no check can fail by chance.
+    x, y = lidar_samples(30, 0.03)
+    Phi = monomials(x, 3)
+    normal = np.linalg.solve(Phi.T @ Phi, Phi.T @ y)                                # footing 2: normal equations
+    assert np.allclose(fit_qr(Phi, y), normal, atol=1e-9)
+    A = np.diag([1.0, 1e-3])                                                        # footing 3: kappa squared
+    assert abs(np.linalg.cond(A) - 1e3) < 1e-6 and abs(np.linalg.cond(A.T @ A) - 1e6) < 1e-3
+    train, test = degree_sweep(20, 0.03)
+    assert train[6] <= train[5] + 1e-12                                             # section 1: 5 -> 6 cannot rise
+    assert train[19] < 1e-8 and test[19] > 100.0 * 0.03                              # d = 19 interpolates
+    kappa = [np.linalg.cond(rbf_features(x, 12, s)) for s in (0.5, 3.0)]           # section 2: kappa grows
+    assert 5.0 < kappa[0] < 12.0 and 1e12 < kappa[1] < 4e12
+    Phi = rbf_features(x, 12, 2.0)
+    w12, w6 = (np.max(np.abs(fit_qr(Phi, y, lam))) for lam in (1e-12, 1e-6))
+    assert 5e3 < w12 < 2e4 and 40.0 < w6 < 90.0                                     # the largest weight shrinks
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell(hide_code=True)
 def _():
     import marimo as mo
@@ -227,12 +374,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Polynomials: training error against held-out error
 
+    The robot needs heights between its readings. Which function should it fit? Start with the simplest family, polynomials.
     Take the basis $1, t, t^2, \dots, t^d$, with $t$ the position scaled to $[-1, 1]$. Column $j$ of $\Phi$ holds $t^j$ at every reading.
-    Least squares picks $w$ to minimize $\lVert \Phi w - y \rVert^2$. We solve it by QR, as in the previous notebooks.
-    A higher degree always fits the readings better. The real test is the error on readings that the fit never saw.
+    The model is a weighted sum of these functions (T2).
+    Least squares picks $w$ to minimize $\lVert \Phi w - y \rVert^2$ (T1). We solve it by QR, as in the previous notebooks.
+    How high a degree? A higher degree contains every lower one, so it always fits the readings at least as well (T3).
+    So the training error cannot choose the degree. The real test is the error on readings that the fit never saw (T4).
     Source: ROB 101 textbook, sections 8.2 and 8.3; Hastie et al. (2009), section 7.2.
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -362,14 +555,29 @@ def _(mo, poly):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_degree = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_degree])
+    return (check_degree,)
+
+
+@app.cell(hide_code=True)
+def _(check_degree, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_degree.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Gaussian bumps: width, condition number and ridge
 
+    A monomial is nonzero almost everywhere, so each weight moves the whole curve. Can a basis act locally instead?
     Now use $M$ bumps $\varphi_j(x) = \exp(-(x - c_j)^2 / (2 s^2))$ with centers $c_j$ spread over the path.
     Narrow bumps act locally. Wide bumps overlap, and neighboring columns of $\Phi$ become nearly equal.
     Then $\kappa(\Phi)$ explodes, and the LU of $\Phi^\top \Phi$ shows tiny pivots: ROB 101 Project 2 warns about exactly this.
     The fit can still look fine, while the weights grow huge and cancel each other.
-    Ridge regression adds the penalty $\lambda \lVert w \rVert^2$. We solve it by QR of $[\Phi;\ \sqrt\lambda\, I]$.
+    How can we pick a tame weight vector among the many that fit? Ridge regression adds the penalty $\lambda \lVert w \rVert^2$ to the squared error (T1).
+    We solve it by QR of $[\Phi;\ \sqrt\lambda\, I]$.
     Source: ROB 101 Project 2; Hastie et al. (2009), section 3.4.1; Schaback (1995).
     """)
     return
@@ -498,12 +706,27 @@ def _(bumps, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_bumps = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_bumps])
+    return (check_bumps,)
+
+
+@app.cell(hide_code=True)
+def _(check_bumps, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_bumps.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: why training error cannot rise": mo.md(r"""
+            Why compare the two minima? Degree $d + 1$ offers every choice of degree $d$, and more (T3).
             Let $\Phi_d$ have the columns $t^0, \dots, t^d$. Every $w$ for degree $d$ is also a valid $w$ for degree $d + 1$, with $w_{d+1} = 0$.
             So $\min_w \lVert \Phi_{d+1} w - y \rVert \le \min_w \lVert \Phi_d w - y \rVert$. With $n$ distinct readings and $d = n - 1$, $\Phi$ is square and invertible: the fit interpolates.
 
+            Why does the held-out error behave differently? The fit never used those readings (T4), so no minimum covers them.
             The held-out error has no such bound. Past some degree the fit spends its freedom on the noise of the $n$ readings.
 
             Tests: `test_training_error_never_grows_with_degree`, `test_degree_n_minus_one_interpolates`, `test_held_out_error_has_an_interior_minimum`,
@@ -511,10 +734,13 @@ def _(mo):
             Source: ROB 101 textbook, sections 8.2 and 8.3; Hastie et al. (2009), section 7.2.
             """),
             "Derivation: ridge as one more least-squares problem": mo.md(r"""
+            Why stack the matrices? Then the penalty becomes part of one squared error (T1), and QR applies as before.
             $\lVert \Phi w - y \rVert^2 + \lambda \lVert w \rVert^2 = \left\lVert \begin{bmatrix} \Phi \\ \sqrt\lambda\, I \end{bmatrix} w - \begin{bmatrix} y \\ 0 \end{bmatrix} \right\rVert^2$.
             Its normal equations are $(\Phi^\top \Phi + \lambda I) w = \Phi^\top y$. QR of the stacked matrix solves it without forming $\Phi^\top \Phi$.
+            Why does the penalty help? It works on exactly the small singular values that cause the trouble.
             The singular values of the stacked matrix are $\sqrt{\sigma_i^2 + \lambda}$. So the penalty lifts the tiny ones and caps the condition number.
 
+            Why do wide bumps cause that trouble? Two neighbors overlap more and more.
             Wide Gaussian bumps: the difference of two neighbors shrinks as $s$ grows. So their columns become nearly equal, and $\kappa(\Phi)$ grows fast.
 
             Tests: `test_ridge_by_stacked_qr_matches_the_closed_form`, `test_condition_number_grows_with_the_width`, `test_ridge_shrinks_the_weights`,

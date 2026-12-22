@@ -1,0 +1,12 @@
+# Segmentation environment: Florence-2-large (MIT) boxes from text, SAM 2.1 (Apache-2.0) masks from boxes,
+# both through their native transformers ports (Florence-2 as in integrations/policy_api/pins.py).
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+transformers==5.25.1
+accelerate>=1.2
+huggingface-hub>=0.30
+numpy>=1.26,<2.3
+pillow>=11.0
+scipy>=1.13
+pyyaml>=6.0

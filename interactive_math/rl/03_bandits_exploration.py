@@ -286,6 +286,123 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Expected value: outcomes times chances",
+         "The expected value of a random outcome is the sum of each outcome times its chance."),
+        ("T2", "Means add up over sums",
+         "The expected value of a sum of random numbers is the sum of their expected values."),
+        ("T3", "Averages: spread shrinks by root N",
+         r"The mean of $N$ independent samples with spread $\sigma$ has the spread $\sigma/\sqrt{N}$."),
+        ("T4", "Log grows without end, but slowly",
+         r"$\ln t$ grows without bound, and $\ln t / t^p$ goes to 0 for every power $p > 0$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("R", "Regret sums the gaps of pulls", ["T2"]),
+        ("F", "Random pulls set a linear floor", ["R", "T1"]),
+        ("B", "Bonus is a confidence width", ["T3"]),
+        ("U", "Worse arms: about log T pulls", ["B", "T4"]),
+        ("G", "Log regret beats the linear floor", ["F", "U"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "An arm pays 1 with chance 0.7, else 0. What does one pull pay on average?",
+         "0.7", ["1", "0.5"],
+         r"Weigh each outcome by its chance: $0.7 \cdot 1 + 0.3 \cdot 0 = 0.7$. "
+         "The answer 1 takes the most likely outcome. The answer 0.5 gives both outcomes the same weight. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        ("footing", "One reward has the standard deviation 0.5. What is the standard deviation of the mean of 100 rewards?",
+         "0.05", ["0.005", "0.5"],
+         r"The spread of a mean falls like $1/\sqrt{N}$: $0.5/\sqrt{100} = 0.05$. "
+         "The answer 0.005 divides by N instead of its square root. The answer 0.5 forgets that averaging cancels noise. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        ("footing", "t grows from 100 to 10,000. By which factor does ln t grow?",
+         "2", ["100", "10"],
+         r"$\ln 10^4 = 2 \ln 10^2$: a logarithm turns the factor 100 into a sum. "
+         r"The answer 100 is the factor of t itself. The answer 10 is the factor of $\sqrt{t}$. "
+         "If this was new, read [Entropy and KL divergence](../foundations/08_entropy_kl.py), section 1."),
+        (1, "ε = 0.1 on arms with the mean gap 0.2. How fast does the regret grow per pull, at least, forever?",
+         "0.02", ["0.00", "0.20", "0.10"],
+         r"A share $\varepsilon$ of the pulls stays random, and each one costs the mean gap 0.2 on average (T1). "
+         r"So the floor is $0.1 \cdot 0.2 = 0.02$. The answer 0.00 forgets that the random pulls never stop. "
+         "The answer 0.20 charges the mean gap on every pull. The answer 0.10 counts only the share of random pulls."),
+        (1, "Pure greedy, ε = 0, on the arms 0.7, 0.5 and 0.3. What does it do?",
+         "It keeps the first arm that pays 1",
+         ["It finds the best arm after a few pulls", "It switches arm after every failure"],
+         "All Q(a) start at 0, and a failure keeps them at 0. The first arm that pays 1 keeps the lead forever. "
+         "It is the best arm only with the chance 0.7/1.5 = 0.47. "
+         "The trap assumes that greedy pulls teach it which arm is best."),
+        (2, "At the same pull t, arm 2 has N = 4 pulls and arm 3 has N = 16. How do their bonuses compare?",
+         "Arm 2 has twice the bonus of arm 3",
+         ["Arm 2 has four times the bonus of arm 3", "Both arms have the same bonus"],
+         r"The bonus is $c\sqrt{\ln t / N(a)}$, so four times the pulls halve it (T3). "
+         "The answer four times forgets the square root. The same bonus would ignore N(a)."),
+        (2, "No reward noise, c = 1, and an arm with the gap 0.2. At most how many pulls of 1,000 does UCB give it?",
+         "About 174", ["About 36", "About 333"],
+         r"A worse arm wins only while its bonus covers its gap: $c\sqrt{\ln T / N} \ge \Delta$. "
+         r"So $N \le c^2 \ln T / \Delta^2 + 1 = 6.91/0.04 + 1 \approx 174$. "
+         r"The answer 36 divides by $\Delta$ instead of $\Delta^2$. The answer 333 spreads the pulls evenly over the arms."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_regret_two_ways_match_a_plain_loop():
     rng = np.random.default_rng(0)
     for _ in range(20):
@@ -452,6 +569,40 @@ def test_ucb_tries_every_arm_first_in_random_order():
         assert np.all(np.abs(np.bincount(actions[:, 0], minlength=3) - 1000) < 200)
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Footing: one pull of a 0.7 arm pays 0.7 on average; ln t grows by the factor 2.
+    assert abs(float(expected_rewards([0.7, 0.3], [0])[-1]) - 0.7) < 1e-12
+    ln_ratio = (noise_free_pull_bound(1.0, 1.0, 10_000) - 1.0) / (noise_free_pull_bound(1.0, 1.0, 100) - 1.0)
+    assert abs(ln_ratio - 2.0) < 1e-12
+    # The mean of 100 rewards with the standard deviation 0.5: 20,000 seeded means. The sample standard deviation
+    # has a relative standard error of about 1 / sqrt(2 * 20,000) = 0.5 %; a 5 % tolerance fails with p < 1e-20.
+    rng = np.random.default_rng(5)
+    spread = float((rng.random((20_000, 100)) < 0.5).mean(axis=1).std())
+    assert abs(spread / 0.05 - 1.0) < 0.05
+    # Section 1: the mean gap 0.2, the floor 0.02 at epsilon 0.1, the lock-in chance 0.47 of the best arm.
+    means = arm_means(0.2)
+    assert abs(mean_gap(means) - 0.2) < 1e-12 and abs(eps_greedy_floor(0.1, means) - 0.02) < 1e-12
+    assert abs(greedy_lock_in(means)[0] - 0.47) < 5e-3
+    # Section 2: four times the pulls halve the bonus; the noise-free allowance 174 (the traps 36 and 333).
+    u = ucb_index([0.0, 0.0], [4, 16], 100, 1.0)
+    assert abs(u[0] / u[1] - 2.0) < 1e-12
+    assert round(float(noise_free_pull_bound(1.0, 0.2, 1000))) == 174 and abs(math.log(1000) / 0.04 - 172.69) < 0.01
+    assert round(math.log(1000) / 0.2 + 1.0) == 36 and round(1000 / 3) == 333
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -511,16 +662,61 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Regret: the price of learning
 
-    The best arm pays $\mu^*$ per pull on average, so an oracle that knows it collects $T\mu^*$ in $T$ pulls.
-    The robot pulls arm $a_t$ at pull $t$ and collects $\sum_t \mu_{a_t}$ on average.
+    How do you score a rule that must learn while it works? Compare it with an oracle that knows the best arm.
+    The best arm pays $\mu^*$ per pull on average, so the oracle collects $T\mu^*$ in $T$ pulls.
+    The robot pulls arm $a_t$ at pull $t$. The mean of a sum is the sum of the means (T2).
+    So the robot collects $\sum_t \mu_{a_t}$ on average.
     The difference is the regret: $\text{regret}_T = T\mu^* - \sum_t \mu_{a_t}$.
     Each pull of arm $a$ adds its gap $\Delta_a$, so the regret also equals $\sum_a \Delta_a N_T(a)$.
-    Epsilon-greedy pulls a random arm with probability $\varepsilon$, else the arm with the largest $Q(a)$.
-    Without random pulls, greedy can lock onto a worse arm. All $Q(a)$ start at 0, so the first arm that pays 1 keeps the lead.
-    The random pulls break such a lock, but they never stop. Each one costs the mean gap $\bar\Delta$ on average.
+    Which rule keeps this sum small? Epsilon-greedy pulls a random arm with probability $\varepsilon$, else the arm with the largest $Q(a)$.
+    Why random pulls? Without them, greedy can lock onto a worse arm. All $Q(a)$ start at 0, so the first arm that pays 1 keeps the lead.
+    The random pulls break such a lock, but they never stop. Each one costs the mean gap $\bar\Delta$ on average (T1).
     So the regret grows by at least $\varepsilon\bar\Delta$ per pull, without end.
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -676,12 +872,28 @@ def _(LAST, RUNS, eg_actions, eg_regret, eg_rewards, floor_rate, means1, mo, reg
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_regret = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_regret])
+    return (check_regret,)
+
+
+@app.cell(hide_code=True)
+def _(check_regret, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_regret.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. UCB: optimism with a shrinking bonus
 
+    Section 1 leaves a dilemma. Random pulls cost a fixed share forever, and no random pulls risk a lock-in.
+    Can exploration fade out by itself, where it is no longer needed?
     UCB explores on purpose. It adds a bonus to each sample mean and pulls the arm with the largest sum $U(a)$:
     $a_t = \arg\max_a \big(Q(a) + c\sqrt{\ln t / N(a)}\big)$. An untried arm goes first.
-    Each pull of an arm shrinks its bonus. For $c > 0$, the slow growth of $\ln t$ lifts the bonus of a neglected arm again.
+    Why this bonus? The spread of a sample mean shrinks like $1/\sqrt{N(a)}$ (T3), and so does the bonus.
+    Each pull of an arm shrinks its bonus. For $c > 0$, the slow growth of $\ln t$ lifts the bonus of a neglected arm again (T4).
     So UCB checks every arm forever, but ever more rarely.
     Without reward noise, a worse arm stays attractive only while its bonus exceeds its gap.
     That allows at most $c^2 \ln T / \Delta_a^2 + 1$ pulls of arm $a$, so the regret grows like $\ln T$, not like $T$.
@@ -856,9 +1068,23 @@ def _(HORIZON, LAST, RUNS, eg_mean, means1, mo, snap, ucb_actions, ucb_box, ucb_
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_ucb = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_ucb])
+    return (check_ucb,)
+
+
+@app.cell(hide_code=True)
+def _(check_ucb, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_ucb.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the regret grouped by arm": mo.md(r"""
+            Why group by arm? A pull costs only through the arm it picks, so all pulls of one arm cost the same gap.
             Write the regret as a sum over the pulls. Then group the pulls by arm:
 
             $$\text{regret}_T = T\mu^* - \sum_{t=1}^{T}\mu_{a_t} = \sum_{t=1}^{T}\big(\mu^* - \mu_{a_t}\big)
@@ -870,6 +1096,7 @@ def _(mo):
             The test `test_regret_two_ways_match_a_plain_loop` checks both forms against a loop over random pulls.
             """),
             "Derivation: the floor of epsilon-greedy": mo.md(r"""
+            Why split each pull in two? Epsilon-greedy picks by one of two rules, and an expected cost weighs each rule by its chance (T1).
             At each pull, epsilon-greedy takes a uniformly random arm with probability $\varepsilon$.
             That arm has the expected gap $\bar\Delta = \tfrac1K \sum_a \Delta_a$.
             Otherwise it takes the greedy arm. Let $\bar g_t$ be the gap of the greedy arm before pull $t$, averaged over ties.
@@ -878,13 +1105,15 @@ def _(mo):
             $$\mathbb{E}[\Delta_{a_t} \mid \text{history}] = \varepsilon\,\bar\Delta + (1-\varepsilon)\,\bar g_t \;\ge\; \varepsilon\,\bar\Delta
               \qquad\Rightarrow\qquad \mathbb{E}[\text{regret}_T] \ge \varepsilon\,\bar\Delta\,T.$$
 
+            Why may the bounds of single pulls add up? The mean of a sum is the sum of the means (T2).
+
             When the greedy arm is the best arm, $\bar g_t = 0$, and each pull costs exactly $\varepsilon\bar\Delta$ on average.
             For the arms of this notebook, $\bar\Delta = (0 + \Delta + 2\Delta)/3 = \Delta$. This notebook derives the floor.
             The test `test_eps_greedy_slope_matches_the_floor` measures the slope by Monte Carlo.
             The test `test_expected_cost_per_pull_matches_the_measured_slope` checks the split into random and greedy pulls.
             """),
             "Derivation: pure greedy locks onto the first arm that pays": mo.md(r"""
-            Take $\varepsilon = 0$. All $Q(a)$ start at 0, and a failure keeps $Q(a)$ at 0.
+            Why does greedy stop exploring? Take $\varepsilon = 0$. All $Q(a)$ start at 0, and a failure keeps $Q(a)$ at 0.
             So all arms tie until the first reward 1, and each of these pulls takes a uniformly random arm.
             After that reward, the $Q$ of its arm stays above 0, and each other $Q$ stays at 0.
             So greedy keeps this arm forever. Arm $a$ pays first with a probability in proportion to $\mu_a / K$:
@@ -896,6 +1125,7 @@ def _(mo):
             The test `test_greedy_pulls_follow_the_largest_q` recomputes $Q(a)$ in a plain loop at each pull.
             """),
             "Derivation: the bonus is a confidence bound": mo.md(r"""
+            Why a bonus of this size? It must cover the likely error of a sample mean, and that error shrinks like $1/\sqrt{N}$ (T3).
             Take $N$ independent rewards in $[0, 1]$ with the mean $\mu_a$ and the sample mean $Q$.
             Hoeffding's inequality (1963) bounds a sample mean that is too low:
 
@@ -909,13 +1139,14 @@ def _(mo):
             The test `test_bonus_bound_against_exact_binomial_tails` compares the bound with exact binomial sums.
             """),
             "Derivation: UCB pulls a worse arm about ln T times": mo.md(r"""
-            Take exact rewards, so $Q(a) = \mu_a$ after the first pull of arm $a$.
+            Why start without noise? Then $Q(a) = \mu_a$ after the first pull of arm $a$, and only the bonus can make a worse arm win.
             UCB pulls a worse, tried arm $a$ at pull $t$ only if its index beats the best arm's index:
 
             $$\mu_a + c\sqrt{\ln t / N(a)} \;\ge\; \mu^* + c\sqrt{\ln t / N(a^*)} \;\ge\; \mu^*.$$
 
             So $c\sqrt{\ln t / N(a)} \ge \Delta_a$, which gives $N(a) \le c^2 \ln t / \Delta_a^2$ before the pull.
             The count grows only at a pull, and $\ln t \le \ln T$. So $N_T(a) \le c^2 \ln T / \Delta_a^2 + 1$.
+            This count grows like $\ln T$, slower than any power of $T$ (T4).
             Insert this into the regret decomposition:
 
             $$\text{regret}_T \le \sum_{a:\,\Delta_a > 0} \Big(\frac{c^2 \ln T}{\Delta_a} + \Delta_a\Big).$$

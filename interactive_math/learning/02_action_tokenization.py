@@ -318,6 +318,139 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Rounding error: at most half step",
+         r"Rounding a number to the nearest point of a grid with spacing $\Delta$ moves it by at most $\Delta/2$."),
+        ("T2", "Even spread: mean is an integral",
+         "For a value spread evenly over an interval, the mean of any function of it is "
+         "the integral of the function divided by the length of the interval."),
+        ("T3", "Orthonormal matrices keep lengths",
+         r"Every square matrix $M$ with $M M^\top = I$ keeps the length of every vector: $\lVert Mx \rVert = \lVert x \rVert$."),
+        ("T4", "Orthogonal vectors form a basis",
+         r"$N$ orthogonal vectors in $\mathbb{R}^N$, none of them zero, form a basis: "
+         "each vector is exactly one weighted sum of them."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("B", "Bin error: Delta over root 12", ["T1", "T2"]),
+        ("D", "DCT rebuilds the chunk exactly", ["T4"]),
+        ("E", "Smooth chunks: energy at low k", ["D"]),
+        ("F", "FAST chunk error equals coefficient error", ["T3", "D"]),
+        ("G", "Few tokens at a bounded error", ["B", "E", "F"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A square matrix M has M times its transpose equal to I, like a rotation. "
+                    "An error vector e has length 0.3. How long is M e?",
+         "0.3", ["0.09", "0.6", "It depends on the entries of M"],
+         r"$\lVert Me \rVert^2 = e^\top M^\top M e = e^\top e$, so the length stays 0.3 (T3). "
+         "The answer 'it depends on the entries' holds for a general matrix, not for this kind. "
+         "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
+        ("footing", "u and v have length 1 and the dot product u · v = 0. You write x = 2u + 3v. What is x · u?",
+         "2", ["5", "3", "0"],
+         r"$x \cdot u = 2\,u \cdot u + 3\,v \cdot u = 2 \cdot 1 + 3 \cdot 0 = 2$. "
+         "One dot product finds one weight of an orthogonal basis (T4). "
+         "The answer 5 adds all weights, as if v · u were 1. "
+         "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
+        ("footing", "A value spreads evenly over the interval from 0 to 2. What is the mean of its square?",
+         "4/3", ["1", "2", "8/3"],
+         r"The mean is $\frac{1}{2}\int_0^2 x^2\,dx = \frac{1}{2}\cdot\frac{8}{3} = \frac{4}{3}$ (T2). "
+         "The answer 1 squares the mean value 1: the mean of a square is not the square of the mean. "
+         "8/3 forgets to divide by the length 2. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1."),
+        (1, "B = 256 bins on the range from -1 to 1. You halve B to 128. What happens to the RMS error?",
+         "It about doubles", ["It halves", "It grows four times", "It stays the same"],
+         r"$\Delta = 2/(B-1)$ grows from $2/255$ to $2/127$, about twice as large. "
+         r"The RMS error $\Delta/\sqrt{12}$ follows $\Delta$. "
+         "'Four times' mixes up the RMS error with the mean square error, which grows four times."),
+        (1, "RT-1 floors the value instead of rounding it. How does its RMS error compare with rounding?",
+         "Twice as large", ["The same", "Four times as large", "Half as large"],
+         r"Flooring spreads the error over $[-\Delta, 0]$, a full bin. Its mean square is $\Delta^2/3$, "
+         r"so the RMS error is $\Delta/\sqrt{3}$, twice $\Delta/\sqrt{12}$. "
+         "'Four times' compares the mean squares, not the RMS errors."),
+        (2, "N = 32, no noise, and the chunk is cosine 3 itself (f = 3). What is X_3?",
+         "16", ["32", "1", "0"],
+         r"$X_3 = c_3 \cdot c_3 = N/2 = 16$ (first derivation on orthogonality). "
+         "32 is the value N that holds only for k = 0. "
+         "1 is the answer of the orthonormal DCT, not of the plain sum."),
+        (2, "You add noise with σ = 0.3 to a chunk of N = 32 actions. "
+            "What is the standard deviation of the noise part of X_3?",
+         "1.2", ["0.3", "1.7", "9.6"],
+         r"The noise part is $\sigma \sum_n \varepsilon_n c_3(n)$, with variance $\sigma^2\,c_3 \cdot c_3 = 0.09 \cdot 16$. "
+         r"Its standard deviation is $0.3 \cdot 4 = 1.2$. "
+         r"1.7 is $\sigma\sqrt{N}$, the value for $k = 0$ only. 0.3 forgets that $X_3$ adds 32 noisy terms."),
+        (3, "FAST uses the scale s = 10. What bound holds for the RMS error of the decoded chunk?",
+         "At most 0.05", ["At most 0.1", "At most 0.029", "At most 0.5"],
+         r"Rounding $s \cdot C_k$ moves $C_k$ by at most $1/(2s) = 0.05$ (T1). "
+         "The orthonormal DCT keeps lengths (T3), so the chunk error is the same. "
+         r"0.029 is $(1/s)/\sqrt{12}$, the typical error of noisy coefficients, not a bound."),
+        (3, "A smooth reach of N = 50 actions has 7 non-zero integers at s = 10. "
+            "You add noise σ = 0.05 and keep s. What happens to that count?",
+         "It grows", ["It stays the same", "It shrinks"],
+         r"White noise spreads over all coefficients with standard deviation $\sigma$ (T3). "
+         r"Many $|C_k|$ then pass $1/(2s) = 0.05$ and round to non-zero integers. "
+         "'Stays the same' assumes that noise stays in the time domain."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_round_rule_picks_the_nearest_decoded_value():
     # Brute force: search all B decoded values for the nearest one, and for the largest one below x (floor).
     rng = np.random.default_rng(4)
@@ -569,6 +702,46 @@ def test_learned_entries_beat_uniform_bins_on_crowded_values():
     assert np.min(np.abs(x - share @ entries)) > 0.5
 
 
+@app.function
+def test_quiz_answers():
+    # Footing 1: the orthonormal DCT keeps the length 0.3 of a seeded error vector.
+    e = np.random.default_rng(3).standard_normal(16)
+    e *= 0.3 / np.linalg.norm(e)
+    assert abs(np.linalg.norm(dct_ortho(e)) - 0.3) < 1e-12
+    # Footing 2: two orthonormal cosines u, v; x = 2u + 3v gives x . u = 2, and 2 + 3 = 5.
+    u, v = cosine_basis(8, 1) / 2.0, cosine_basis(8, 2) / 2.0
+    assert abs(u @ u - 1.0) < 1e-12 and abs(u @ v) < 1e-12
+    assert abs((2.0 * u + 3.0 * v) @ u - 2.0) < 1e-12
+    # Footing 3: the mean of x^2 for x spread evenly over [0, 2]: a grid integral gives 4/3; 8/3 without the division.
+    x = np.linspace(0.0, 2.0, 200_001)
+    assert abs(np.trapezoid(x**2, x) / 2.0 - 4.0 / 3.0) < 1e-9 and abs(np.trapezoid(x**2, x) - 8.0 / 3.0) < 1e-9
+    # Section 1: halving B from 256 to 128 multiplies the RMS error by 255/127, about 2. The floor rule doubles it.
+    ratio = rms_error_formula(bin_width(2.0, 128)) / rms_error_formula(bin_width(2.0, 256))
+    assert abs(ratio - 2.0) < 0.01
+    assert abs(rms_error_formula(1.0, "floor") / rms_error_formula(1.0) - 2.0) < 1e-12
+    # Section 2: X_3 of cosine 3 with N = 32 is 16; the noise part of X_3 has sd 1.2, and sigma sqrt(N) is 1.7.
+    assert abs(dct2(wave_chunk(32, 3, 0.0))[3] - 16.0) < 1e-9
+    assert abs(coefficient_noise_sd(32, 3, 0.3) - 1.2) < 1e-12
+    assert abs(coefficient_noise_sd(32, 0, 0.3) - 1.7) < 0.01
+    # Section 3: s = 10 bounds the RMS error by 0.05; (1/s)/sqrt(12) is 0.029; noise raises the non-zero count from 7.
+    q, decoded = fast_round_trip(reach_chunk(50, 0.0), 10.0)
+    assert rms(decoded - reach_chunk(50, 0.0)) <= 0.05 and abs(rms_error_formula(0.1) - 0.029) < 0.001
+    q_noisy, _ = fast_round_trip(reach_chunk(50, 0.05), 10.0)
+    assert np.count_nonzero(q) == 7 and np.count_nonzero(q_noisy) > 7
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -610,14 +783,59 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Bins: one token for each number
 
+    A model with a finite vocabulary cannot write every real number. So each action value must become one of $B$ tokens.
+    How much precision does that cost? The simplest answer: cut the range into equal bins.
     The tokenizer clips an action value $x$ to the range from $\text{low} = -\text{range}/2$ to $\text{high} = \text{range}/2$.
     It places $B$ decoded values on that range, $\Delta = \text{range}/(B-1)$ apart.
     This notebook rounds: the token is the index of the nearest decoded value.
-    Inside one bin the error then runs evenly from $-\Delta/2$ to $+\Delta/2$.
-    The root mean square (RMS) of such an error is $\Delta/\sqrt{12}$.
+    Inside one bin the error then runs evenly from $-\Delta/2$ to $+\Delta/2$ (T1).
+    The root mean square (RMS) of such an error is $\Delta/\sqrt{12}$ (T2, first derivation).
     RT-1 floors instead of rounding. The dashed orange curve on the right shows what flooring costs.
     RT-1 writes one action as 11 tokens: one mode token and 10 numbers.
     All 10 numbers share $B = 256$, but each number keeps its own range.
@@ -786,13 +1004,28 @@ def _(delta, floor_bias, mo, rms_floor, rms_mc, zero_now):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_bins = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_bins])
+    return (check_bins,)
+
+
+@app.cell(hide_code=True)
+def _(check_bins, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_bins.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The DCT: a chunk as a sum of cosines
 
     A robot at 50 Hz sends 50 actions per second for each joint.
     Neighbouring actions are almost equal, so each new bin token adds little information.
     The FAST paper shows that this added information approaches zero as the control rate grows.
+    Can other coordinates describe a smooth chunk with fewer large numbers? Slow waves are smooth, so try a sum of waves.
     The discrete cosine transform (DCT) writes a chunk $x_0, \dots, x_{N-1}$ as a sum of $N$ cosines.
+    The $N$ cosines are orthogonal, so they form a basis (T4), and the DCT loses nothing.
     Cosine $k$ makes $k$ half waves over the chunk.
     $X_k$ multiplies the chunk step by step with cosine $k$ and adds up the products.
     So $X_k$ is large when the chunk looks like cosine $k$.
@@ -938,9 +1171,24 @@ def _(chunk, dct_formula, k_now, mo, n_chunk, spectrum):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_dct = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_dct])
+    return (check_dct,)
+
+
+@app.cell(hide_code=True)
+def _(check_dct, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_dct.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. FAST: round the cosine coefficients, not the actions
 
+    Section 2 put the energy of a smooth chunk into a few coefficients. So round the coefficients, not the actions.
+    Does the rounding error grow on the way back to the actions? No: the orthonormal DCT keeps lengths (T3).
     FAST maps the 1st and 99th percentile of each action dimension to $-1$ and $1$.
     Then it takes the orthonormal DCT of the chunk: $C_0 = X_0/\sqrt{N}$ and $C_k = \sqrt{2/N}\,X_k$.
     FAST rounds $s \cdot C_k$ to integers $q_k$.
@@ -1096,6 +1344,19 @@ def _(fast, mo, n_fast, nonzero, rms_coef, rms_time):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_fast = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_fast])
+    return (check_fast,)
+
+
+@app.cell(hide_code=True)
+def _(check_fast, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_fast.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     # Numbers of the derivations on bins in practice. The cell computes them once; no drag changes them.
     _rt1_rows = "\n    ".join(
         f"| {_name} | ${_hi - _lo:.4f}$ | ${bin_width(_hi - _lo, 256):.5f}$ "
@@ -1125,6 +1386,7 @@ def _(mo):
     `test_even_bins_miss_zero_by_half_a_bin` checks this against a search of all $B$ decoded values.
     """)
     _quant = mo.md(rf"""
+    Why INT8 here? A policy network meets the same problem: its weights must fit into few bits.
     Post-training quantization stores each weight $w$ of a policy network as an 8-bit integer.
     With max calibration, ModelOpt takes $a_{{\max}} = \max|w|$ and the scale $s = 127/a_{{\max}}$.
     The integer is $q = \operatorname{{round}}(s\,w)$, and the layer computes with $q/s$.
@@ -1147,7 +1409,7 @@ def _(mo):
     `test_int8_round_trip_is_tokenize_then_detokenize` and `test_int8_error_follows_the_bin_formula` check this.
     """)
     _codebook = mo.md(rf"""
-    Uniform bins spend entries on empty parts of the range. The roll angle of section 1 shows this.
+    Why move the bins? Uniform bins spend entries on empty parts of the range. The roll angle of section 1 shows this.
     A codebook has $K$ entries $c_1, \dots, c_K$ at free places. A value gets the index of its nearest entry.
     Lloyd (1982) gives two conditions for the smallest mean square error.
     Each value goes to its nearest entry, and each entry sits at the mean of its values.
@@ -1173,6 +1435,7 @@ def _(mo):
     _t = np.arange(_nl) / _nl
     _whole, _part = np.sin(2.0 * np.pi * 3.0 * _t), np.sin(2.0 * np.pi * 2.7 * _t)
     _leak = mo.md(rf"""
+    Why cosines and not the usual Fourier waves? The two differ at the ends of the chunk.
     The discrete Fourier transform (DFT) also writes a chunk as a sum of waves.
     It treats the chunk as one period of a signal that repeats.
     The reach of section 3 with $N = {_nl}$ starts at {_reach[0]:.2f} and ends at {_reach[-1]:.2f}.
@@ -1196,6 +1459,7 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: the RMS error of one bin": mo.vstack([mo.md(r"""
+            Why an integral? The error spreads evenly over one bin, so its mean square is an integral over the bin (T2).
             Pick $x$ at a random place inside one bin. The error $e = \hat x - x$ then spreads evenly over $[-\Delta/2, \Delta/2]$.
             Its density is $1/\Delta$, so
 
@@ -1212,6 +1476,7 @@ def _(mo):
             "Derivation: an INT8 weight uses the same bins": _quant,
             "Derivation: a learned codebook puts the bins where the data is": _codebook,
             "Derivation: the cosines are orthogonal, so the inverse works": mo.md(r"""
+            Why prove orthogonality? Orthogonal cosines form a basis (T4), and one dot product then finds each weight.
             Write $c_k(n) = \cos\big(\tfrac{\pi}{N}(n + \tfrac12)k\big)$. A product of two cosines is a sum of two cosines:
             $c_k c_m = \tfrac12\,(c_{k-m} + c_{k+m})$.
             With $\theta = \pi j/N$, the geometric sum is
@@ -1238,15 +1503,16 @@ def _(mo):
             """),
             "Derivation: the DCT mirrors the chunk, so the ends do not jump": _leak,
             "Derivation: the error of FAST": mo.md(r"""
+            Why look at lengths? FAST rounds the coefficients, but the robot feels the error of the chunk.
             Write the orthonormal DCT as a matrix: $C = Mx$. Row $k$ of $M$ is $c_k$ times $\sqrt{1/N}$ or $\sqrt{2/N}$.
             The orthogonality above gives $M M^\top = I$. $M$ is square, so $M^\top = M^{-1}$, and also $M^\top M = I$.
-            $M$ can turn or mirror a vector, but it never changes its length.
+            $M$ can turn or mirror a vector, but it never changes its length (T3).
             FAST decodes the coefficients $\hat C = q/s$ to the chunk $\hat x = M^\top \hat C$, so
 
             $$\lVert \hat x - x \rVert = \lVert M^\top(\hat C - C) \rVert = \lVert \hat C - C \rVert.$$
 
             The RMS error of the chunk therefore equals the RMS error of the coefficients.
-            Rounding $s \cdot C_k$ to an integer moves $C_k$ by at most $1/(2s)$. So the RMS error is at most $1/(2s)$.
+            Rounding $s \cdot C_k$ to an integer moves $C_k$ by at most $1/(2s)$ (T1). So the RMS error is at most $1/(2s)$.
             A coefficient below $1/(2s)$ rounds to 0, so its error is $|C_k|$ itself.
             Noise spreads the coefficients over many integer steps. Each error then spreads evenly over one step $1/s$.
             The RMS error comes near $(1/s)/\sqrt{12}$, as in section 1 and Bennett 1948.

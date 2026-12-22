@@ -268,6 +268,139 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Straight line is the shortest path",
+         "No path between two points is shorter than the straight line between them."),
+        ("T2", "Path cost sums its step costs",
+         "The cost of a path is the sum of the costs of its steps."),
+        ("T3", "Step costs its length plus mud",
+         r"A step into a free cell costs its length, 1 or $\sqrt 2$, plus $w \ge 0$ if the cell is mud."),
+        ("T4", "Search closes the smallest key",
+         r"Each step of the search closes the open cell with the smallest key $f = g + \varepsilon\, h$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("H", "Straight line never overestimates", ["T1", "T2", "T3"]),
+        ("O", "Weights up to 1 find cheapest", ["H", "T4"]),
+        ("B", "Cost at most weight times cheapest", ["H", "T4"]),
+        ("G", "Two roads make the bound tight", ["B", "O"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A robot steps from cell (0, 0) to the diagonal cell (1, 1). How long is the step?",
+         "√2, about 1.41", ["1, like a straight step", "2, one step in x and one in y"],
+         r"Pythagoras: the step moves 1 in $x$ and 1 in $y$, so its length is $\sqrt{1^2 + 1^2} = \sqrt 2 \approx 1.41$. "
+         "The answer 2 adds the two moves along the axes: that is the detour over (1, 0). "
+         "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
+        ("footing", "A path runs from (0, 0) over (4, 0) to (4, 3). How long is the path, "
+                    "and how long is the straight line from (0, 0) to (4, 3)?",
+         "7 and 5", ["7 and 7", "5 and 5", "5 and 7"],
+         r"The path has the legs 4 and 3, so it is 7 long. The straight line is $\sqrt{4^2 + 3^2} = 5$. "
+         "No path between two points is shorter than the straight line (T1). "
+         "The answer 7 and 7 measures the straight line along the axes, as on a city map. "
+         "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
+        ("footing", "An occupancy grid stores p = 0.9 for a cell. What does 0.9 say?",
+         "The chance that an obstacle fills the cell",
+         ["The share of the cell that an obstacle covers", "The share of beams that ended in the cell"],
+         "Each cell of an occupancy grid holds one probability: the chance that an obstacle fills the cell. "
+         "The map treats each cell as full or free, so the answer about cover mixes a probability with an area. "
+         "Sheet 11 adds this chance to the step cost, as the mud of section 2 does. "
+         "If this was new, read [Occupancy grid mapping](09_occupancy_grid.py), section 1."),
+        (1, "Two cells are open: n with g = 4 and h = 10, m with g = 8 and h = 5. "
+            "Which one closes first at ε = 0, and which at ε = 1?",
+         "n at ε = 0, m at ε = 1", ["n at both weights", "m at both weights", "m at ε = 0, n at ε = 1"],
+         r"At $\varepsilon = 0$ the keys are $f(n) = 4$ and $f(m) = 8$, so $n$ closes first. "
+         r"At $\varepsilon = 1$ they are $f(n) = 4 + 10 = 14$ and $f(m) = 8 + 5 = 13$, so $m$ closes first (T4). "
+         r"The answer n at both weights forgets that $\varepsilon$ weighs the cost still ahead."),
+        (1, "On the start map you raise ε from 0 to 1. What happens to the cost of the path?",
+         "It stays the same", ["It rises with ε", "It falls with ε"],
+         r"With a consistent $h$, every weight from 0 to 1 returns the cheapest path (first derivation). "
+         "On the start map the path costs 29.80 for each of these weights. Only the work changes: "
+         "Dijkstra closes 601 cells and A* closes 286. "
+         r"A falling cost would mean that A* finds a cheaper path than Dijkstra, but both return $c^*$."),
+        (2, "A planner runs weighted A* with ε = 2 and the straight-line h. The cheapest path costs 25. "
+            "Which path cost can it return?",
+         "Any cost from 25 to 50", ["Only 25, the cheapest cost", "Any cost from 12.5 to 25", "Any cost above 25"],
+         r"No path costs less than $c^* = 25$, and the bound caps the cost at $\varepsilon\, c^* = 2 \cdot 25 = 50$. "
+         r"The cost 25 alone is the promise of weights up to 1 (section 1). A weight above 1 trades cost for fewer closed cells."),
+        (2, "You raise the mud cost w. Does the straight-line h still never overestimate the cost to the goal?",
+         "Yes, for every w ≥ 0", ["Only while w stays below 1", "No, it overestimates in the mud"],
+         r"Each step costs at least its length (T3). A path costs the sum of its steps (T2), so at least its length. "
+         r"That length is at least the straight line (T1). Mud raises the true cost, so $h$ falls further below it. "
+         r"The claim that mud makes $h$ overestimate swaps the two sides of the inequality."),
+        (3, "Take the two roads with ε = 4. Below which cost c_B of the direct road does the search take the direct road?",
+         "37", ["40", "13", "10"],
+         r"After $s$ closes, $f(a) = 1 + 4 \cdot 9 = 37$ and $f(t) = c_B$. The search closes $t$ first when $c_B < 37$ (T4). "
+         r"The answer 40 is the bound $\varepsilon\, c^*$: it caps the ratio, but the edge sits lower, at $f(a)$. "
+         r"The answer 13 puts the weight on the first step instead of on the cost ahead. The answer 10 is $c^*$."),
+        (3, "The road over a costs 10 in two steps. Which split makes the search lose the most at ε = 2?",
+         "A cheap first step and a costly second step",
+         ["A costly first step and a cheap second step", "Two steps of equal cost"],
+         r"The direct road wins while $c_B < f(a) = c(s, a) + \varepsilon\, c(a, t)$. "
+         r"Only the cost ahead of $a$ gets the weight $\varepsilon$. "
+         r"At $\varepsilon = 2$ the split 1 + 9 lets the ratio come up to 1.9. The split 5 + 5 gives 1.5, and 9 + 1 gives 1.1. "
+         r"A costly first step lies behind $a$, where $\varepsilon$ does not weigh it."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_grid_graph_counts_the_8_neighborhood():
     # Closed form for an all-free r x c grid: r(c-1) + c(r-1) straight and 2(r-1)(c-1) diagonal neighbor pairs.
     for rows, cols in [(1, 5), (4, 4), (5, 7), (21, 31)]:
@@ -412,6 +545,58 @@ def test_two_roads_reach_the_bound():
             assert abs(run["cost"] / 10.0 - (eps - delta * (eps - 1.0) / 10.0)) < 1e-6
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). No random numbers: no false failure.
+    # Footing: a diagonal step costs sqrt(2) = 1.41; the path over (4, 0) to (4, 3) is 7 long, the straight line 5,
+    # and the cheapest grid path (3 diagonal steps and 1 straight step) is not shorter than the straight line.
+    diagonal = dict(grid_graph(np.ones((2, 2), bool), np.zeros((2, 2), bool), 0.0)[0])[3]
+    assert abs(diagonal - math.sqrt(2.0)) < 1e-12 and round(diagonal, 2) == 1.41
+    free, mud = np.ones((4, 5), bool), np.zeros((4, 5), bool)
+    adj, goal = grid_graph(free, mud, 0.0), 3 * 5 + 4
+    path = [0, 1, 2, 3, 4, 9, 14, 19]
+    assert abs(sum(dict(adj[p])[q] for p, q in zip(path, path[1:])) - 7.0) < 1e-12
+    assert abs(straight_line(free.shape, goal)[0] - 5.0) < 1e-12
+    assert 5.0 <= bellman_ford(adj, 0)[goal] <= 7.0
+    # Section 1: the keys 4 and 8 at eps = 0, 14 and 13 at eps = 1. On the start map every eps from 0 to 1
+    # returns the cost 29.80; Dijkstra closes 601 cells and A* 286.
+    assert (priority(4.0, 10.0, 0.0), priority(8.0, 5.0, 0.0)) == (4.0, 8.0)
+    assert (priority(4.0, 10.0, 1.0), priority(8.0, 5.0, 1.0)) == (14.0, 13.0)
+    free, mud, start, goal = wall_map(10, 6)
+    adj, h = grid_graph(free, mud, 0.0), straight_line(free.shape, goal)
+    runs = {eps: best_first(adj, h, start, goal, eps) for eps in np.round(np.arange(0.0, 1.0001, 0.1), 1)}
+    assert all(abs(r["cost"] - runs[0.0]["cost"]) < 1e-9 for r in runs.values()) and f"{runs[0.0]['cost']:.2f}" == "29.80"
+    assert len(runs[0.0]["closed"]) == 601 and len(runs[1.0]["closed"]) == 286
+    # Section 2: the bound 2 * 25 = 50; the straight line stays below the true cost h* for every mud cost.
+    assert cost_bound(2.0, 25.0) == 50.0 and cost_bound(1.0, 25.0) == 25.0
+    free, mud, start, goal = swamp_map()
+    h = straight_line(free.shape, goal)
+    for w in (0.0, 0.5, 2.0, 6.0):
+        assert np.all(h <= bellman_ford(grid_graph(free, mud, w), goal, reverse=True) + 1e-9)
+    # Section 3: at eps = 4 the edge is f(a) = 1 + 4 * 9 = 37, the bound eps c* is 40, the wrong weighting 4 * 1 + 9 = 13,
+    # and c* = 10. The splits 1 + 9, 5 + 5 and 9 + 1 of the road over a give the edge ratios 1.9, 1.5 and 1.1 at eps = 2.
+    assert two_roads_threshold(4.0) == 37.0 and cost_bound(4.0, sum(two_roads_costs())) == 40.0
+    assert priority(two_roads_costs()[1], two_roads_costs()[0], 4.0) == 13.0 and sum(two_roads_costs()) == 10.0
+    assert best_first(*two_roads(36.5), 0, 2, 4.0)["path"] == [0, 2]
+    assert best_first(*two_roads(37.5), 0, 2, 4.0)["path"] == [0, 1, 2]
+    for costs, ratio in [((1.0, 9.0), 1.9), ((5.0, 5.0), 1.5), ((9.0, 1.0), 1.1)]:
+        assert abs(two_roads_threshold(2.0, costs) / 10.0 - ratio) < 1e-12
+        run = best_first(*two_roads(two_roads_threshold(2.0, costs) - 1e-6, costs), 0, 2, 2.0)
+        assert run["path"] == [0, 2] and ratio - 1e-6 < run["cost"] / 10.0 < ratio
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -446,15 +631,60 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. One key picks the next cell
 
+    A grid holds many paths from the start to the goal. Which cell should the planner look at next?
     The planner keeps a set of open cells: cells that it reached but did not close yet.
-    Each step closes the open cell $n$ with the smallest key $f(n) = g(n) + \varepsilon\, h(n)$.
-    Then it checks each neighbor $n'$ of $n$ that is not closed yet.
+    Each step closes the open cell $n$ with the smallest key $f(n) = g(n) + \varepsilon\, h(n)$ (T4).
+    Why two terms? $g(n)$ adds up the step costs so far (T2), and $h(n)$ guesses the cost still ahead.
+    Then the planner checks each neighbor $n'$ of $n$ that it did not close yet.
     If $g(n) + c(n, n') < g(n')$, it stores that sum as $g(n')$ and makes $n$ the parent of $n'$.
     Sheet 11 writes this update in Ex 1 (c).
-    A step to one of the 8 neighbors costs its length, 1 or $\sqrt 2$. Here $h$ is the straight-line distance to the goal.
+    A step to one of the 8 neighbors costs its length, 1 or $\sqrt 2$ (T3). Here $h$ is the straight-line distance to the goal.
     $\varepsilon = 0$ gives Dijkstra (1959). $\varepsilon = 1$ gives A* (Hart, Nilsson and Raphael 1968).
     $\varepsilon > 1$ gives weighted A* (Pohl 1970, Artificial Intelligence 1). PoRA chapter 4 writes the A* key as equation (4.4).
 
@@ -607,14 +837,28 @@ def _(mo, s1):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_key = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_key])
+    return (check_key,)
+
+
+@app.cell(hide_code=True)
+def _(check_key, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_key.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The price of a large weight
 
+    Section 1 showed that every weight up to 1 returns the cheapest path. Why take a larger weight at all?
     A large $\varepsilon$ often closes fewer cells, but the path can cost more. How much more?
     For a consistent $h$ the answer fits in one line: $c(\text{path}) \le \varepsilon\, c^*$ for $\varepsilon \ge 1$.
-    The map below adds mud. A step into a mud cell costs its length plus $w$.
+    The map below adds mud. A step into a mud cell costs its length plus $w$ (T3).
     Sheet 11 uses the same step cost, with the occupancy probability in place of mud.
-    The straight line still never overestimates, because no step costs less than its length.
+    The straight line still never overestimates, because no step costs less than its length (T1, T3).
     """)
     return
 
@@ -799,11 +1043,25 @@ def _(mo, s2):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_bound = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_bound])
+    return (check_bound,)
+
+
+@app.cell(hide_code=True)
+def _(check_bound, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_bound.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _sa, _at = two_roads_costs()
     mo.md(rf"""
     ## 3. The bound is tight: two roads
 
-    Is the bound loose? On the small graph below, the search loses almost the whole factor $\varepsilon$.
+    Section 2 caps the cost of the path at $\varepsilon\, c^*$. Is that cap loose, or can a search come close to it?
+    On the small graph below, the search loses almost the whole factor $\varepsilon$.
     The road from $s$ over $a$ to the goal $t$ costs ${_sa:g} + {_at:g} = {_sa + _at:g}$. It is the cheapest road.
     The heuristic is exact: $h(a) = {_at:g}$ and $h(s) = {_sa + _at:g}$. The direct road from $s$ to $t$ costs $c_B > {_sa + _at:g}$.
     After $s$ closes, $a$ and $t$ are open. The search compares their keys $f = g + \varepsilon\, h$:
@@ -982,10 +1240,25 @@ def _(mo, s3):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_roads = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_roads])
+    return (check_roads,)
+
+
+@app.cell(hide_code=True)
+def _(check_roads, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_roads.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _sa, _at = two_roads_costs()
     mo.accordion(
         {
             "Derivation: every weight from 0 to 1 returns the cheapest path": mo.md(r"""
+            Why ask more of $h$ than a guess? The search never opens a closed cell again.
+            So each cell must close with its final $g$.
             The straight-line $h$ is consistent: $h(n) \le c(n, n') + h(n')$ for each step $n \to n'$, and $h(\text{goal}) = 0$.
             Hart, Nilsson and Raphael (1968) call this the consistency assumption.
             Sheet 11 defines it in [Ex 2 (a)](../../mobile_robotics/sheet11_planning/README.md#ex-2-a-the-properties-of-the-heuristic).
@@ -993,11 +1266,13 @@ def _(mo):
 
             $$\varepsilon\, h(n) \le \varepsilon\, c(n, n') + \varepsilon\, h(n') \le c(n, n') + \varepsilon\, h(n').$$
 
+            Why follow one path? Any path to a cell competes with its $g$, and its cost adds up step by step (T2).
             Take a path $P$ from the start, and let $P(x)$ be its cost up to a cell $x$ on it.
             Add $P(x)$ to both sides of the line above: the key $P(x) + \varepsilon\, h(x)$ never falls along $P$.
+            Why induction? The cells close one at a time, so check them in that order.
             The start closes first, with $g = 0$. Assume that every cell closed so far has its final $g$.
             Let $n$ be the next cell to close, and $P$ any path from the start to $n$.
-            Let $m$ be the first cell of $P$ that is not closed, and $p$ the cell before $m$ on $P$.
+            Let $m$ be the first cell of $P$ that the search did not close. Let $p$ be the cell before $m$ on $P$.
             By the assumption, $g(p) \le P(p)$. When $p$ closed, the update made $g(m) \le g(p) + c(p, m) \le P(m)$.
             The search picks $n$, and $m$ is open, so $f(n) \le f(m)$. The key of $P$ grows from $m$ to $n$:
 
@@ -1008,14 +1283,17 @@ def _(mo):
             The tests `test_dijkstra_g_equals_bellman_ford` and `test_small_weights_return_the_optimum` compare with Bellman-Ford.
             """),
             "Derivation: the straight line never overestimates": mo.md(r"""
+            Why compare costs with lengths? $h$ is a length, and no step costs less than its length (T3).
             Each step costs $\lVert q - p\rVert + w\,\text{mud}(q) \ge \lVert q - p\rVert$, because $w \ge 0$.
-            Add the steps of any path from $n$ to the goal. Its cost is at least its length.
-            Its length is at least the straight line. So $h(n) \le h^*(n)$, the true cost to the goal: $h$ is admissible.
+            Add the steps of any path from $n$ to the goal (T2). Its cost is at least its length.
+            Its length is at least the straight line (T1). So $h(n) \le h^*(n)$, the true cost to the goal: $h$ is admissible.
             The triangle inequality gives $h(n) \le \lVert n' - n\rVert + h(n') \le c(n, n') + h(n')$: $h$ is consistent.
             Sheet 11 gives the same argument in Ex 2 (b).
             The test `test_straight_line_is_admissible_and_consistent` computes $h^*$ with Bellman-Ford and checks every step.
             """),
             "Derivation: the bound on the path cost": mo.md(r"""
+            Why look at a cheapest path? Until the goal closes, one cell of that path stays open.
+            So the goal closes with a key no larger than the key of that cell (T4).
             Take a cheapest path $\pi^*$. Before the goal closes, some cell $n$ of $\pi^*$ is open with its cheapest cost $g^*(n)$.
             Admissibility and $\varepsilon \ge 1$ give
 
@@ -1030,6 +1308,8 @@ def _(mo):
             The test `test_weighted_search_keeps_the_bound` checks it on seeded random maps with mud.
             """),
             "Derivation: the two roads reach the bound": mo.md(rf"""
+            Why two roads? The key counts the cost ahead $\varepsilon$ times, and the cost behind only once.
+            So a road with most of its cost ahead looks worse than it is.
             After $s$ closes, $a$ is open with $f(a) = {_sa:g} + {_at:g}\,\varepsilon$, and $t$ is open with $f(t) = c_B$.
             The search closes $t$ first and takes the direct road if $c_B < {_sa:g} + {_at:g}\,\varepsilon$.
             Then the ratio is $c_B / c^* < ({_sa:g} + {_at:g}\,\varepsilon) / {_sa + _at:g} \le \varepsilon$, because $\varepsilon \ge 1$.

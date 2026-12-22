@@ -1,0 +1,44 @@
+# pixi workspace of the Stereo_VO integration (ours). Conda packages only: RoboStack Jazzy and conda-forge.
+# No sudo, no Docker, no apt, no PyPI package. Guide: integrations/stereo_vo/README.md.
+#
+# Do not run pixi in this directory: pixi writes .pixi/ next to the manifest.
+# install_env.sh copies pixi.toml and pixi.lock to $STEREO_VO_WS/env and installs there.
+#   STEREO_VO_WS default: $IMV_DATA/stereo_vo
+[workspace]
+name = "stereo_vo"
+version = "0.1.0"
+description = "ROS 2 Jazzy, GTSAM 4.3 and OpenCV for third_party/Stereo_VO (package twin_vo)."
+channels = ["robostack-jazzy", "conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.12.*"
+# --- ROS 2 Jazzy: the packages of twin_vo/CMakeLists.txt:10-17 ---
+ros-jazzy-ros-base = "*"            # rclcpp, rclpy, launch, tf2_ros, sensor_msgs, geometry_msgs, nav_msgs
+ros-jazzy-cv-bridge = "*"
+ros-jazzy-visualization-msgs = "*"
+ros-jazzy-nav-msgs = "*"
+ros-jazzy-tf2-ros = "*"
+ros-jazzy-rosbag2 = "*"             # ros2 bag record of the odometry topic
+ros-jazzy-rosbag2-storage-mcap = "*"
+ros-jazzy-rmw-cyclonedds-cpp = "*"
+ros-jazzy-ament-cmake = "*"
+# --- GTSAM 4.3: the code needs its std::shared_ptr API (twin_vo/package.xml:20-22) ---
+gtsam = "4.3.*"
+libboost-devel = "*"                # GTSAMConfig.cmake finds Boost
+tbb-devel = "*"
+eigen = "*"
+# OpenCV 4: twin_vo/CMakeLists.txt:18 asks for the module calib3d. OpenCV 5 moves solvePnPRansac into the module 3d.
+libopencv = "4.*"
+# --- build tools ---
+colcon-common-extensions = "*"
+compilers = "*"
+cmake = "*"
+ninja = "*"
+make = "*"
+pkg-config = "*"
+# --- our scripts and tests ---
+numpy = "*"
+scipy = "*"
+pillow = "*"
+pytest = "*"

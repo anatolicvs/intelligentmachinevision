@@ -187,6 +187,145 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Pinhole: u is fX over Z",
+         r"A pinhole camera has the focal length $f$. It shows a point at the side offset $X$ and the depth $Z$ "
+         r"in the column $u = f\,X/Z$."),
+        ("T2", "A turn shifts every direction",
+         r"Take the plane of the image row. A turn of the camera by $\theta$ about its centre "
+         r"shifts the direction angle of every point by $\theta$."),
+        ("T3", "A common factor cancels",
+         r"Multiplying the numerator and the denominator of a fraction by the same number $k \neq 0$ keeps its value."),
+        ("T4", "Inverse of a 2x2 matrix",
+         r"Let $a\,d \neq b^2$. The matrix with the rows $(a, b)$ and $(b, d)$ has the inverse with the rows "
+         r"$(d, -b)$ and $(-b, a)$, divided by $a\,d - b^2$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("A", "Turn flow has no depth", ["T1", "T2"]),
+        ("E", "Only true f fits a turn", ["A"]),
+        ("C", "A move fits every focal length", ["T1", "T3"]),
+        ("S", "Wrong f stretches forward paths", ["C"]),
+        ("K", "Focal spread falls as turn grows", ["A", "T4"]),
+        ("G", "Turn the camera to fix f", ["E", "S", "K"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A pinhole camera with f = 240 px sees a point 4 m deep and 1 m to the side. "
+                    "In which column is it?",
+         "60 px", ["240 px", "960 px"],
+         r"$u = f\,X/Z = 240 \cdot 1/4 = 60$ px (T1). The answer 240 px forgets the depth. "
+         "The answer 960 px swaps the side offset and the depth. "
+         "If this was new, read [the EKF linearization](07_ekf_linearization.py), section 2 and its camera derivation."),
+        ("footing", "The camera turns 10° about its centre. Point A is 2 m away, point B is 20 m away. "
+                    "How do their direction angles change?",
+         "Both by 10°", ["A by more than 10°", "B by more than 10°"],
+         "A rotation turns every point about the centre by the same angle and keeps its distance. "
+         "So the distance does not enter. The near point A moves more only when the camera moves, not when it turns. "
+         "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
+        ("footing", "An information matrix has the rows (4, 2) and (2, 2). "
+                    "What is the smallest variance of the first unknown?",
+         "0.5", ["0.25", "4"],
+         r"The inverse has the top-left entry $2/(4 \cdot 2 - 2^2) = 0.5$ (T4). "
+         r"The answer 0.25 is $1/4$: it treats the second unknown as known. The answer 4 reads the information as a variance. "
+         "If this was new, read [Schur complements](../math_for_robotics/05_schur_complement.py), section 2 "
+         "and its derivation of the information form."),
+        (1, "f = 240 px, and the camera turns a little. How far does the column u = 240 px shift, "
+            "compared with the centre column?",
+         "2 times as far", ["Equally far", "1.41 times as far"],
+         r"For a small turn the shift is $\theta\,(f + u^2/f) = \theta f\,(1 + u^2/f^2)$. At $u = f$ the factor is 2. "
+         "The answer equally far treats a turn like a shift of the whole image. "
+         r"The answer 1.41 is $1/\cos 45^\circ$, but the shift goes with its square."),
+        (1, "You set the turn θ to 0. What does the profile of the best residual do?",
+         "It goes flat", ["It keeps its valley at 0 %", "It rises for every guess"],
+         r"Without a turn, $\hat\theta = 0$ explains the tracks for every guess: $\hat f\tan(\arctan(u/\hat f)) = u$. "
+         r"So every guess leaves only the noise. At $\sigma = 1$ px the profile then spans less than 0.01 px. "
+         "The valley needs the edge-to-centre ratio, and only a turn makes that ratio."),
+        (2, "A drone flies 10 m straight forward. The depth network gets a focal guess 20 % too long. "
+            "How long is the estimated path?",
+         "12 m", ["10 m", "8.3 m"],
+         "The tracks fit every focal length (T3), so the guess stays. "
+         "The network then returns depths 1.2 times too large, and the forward move grows with them. "
+         "The answer 10 m assumes that the tracks fix the scale. "
+         "The answer 8.3 m scales the wrong way: a longer focal guess makes every depth larger."),
+        (2, "The same drone flies 10 m sideways instead, with the same 20 % error. How long is the estimated path?",
+         "10 m", ["12 m", "8.3 m"],
+         r"The side move keeps its size: $f\,t_x/Z$ stays when $f$ and $Z$ both grow by 1.2. "
+         "The depth map is still 20 % too deep. "
+         "The answer 12 m scales every move, but the factor reaches only the depths and the forward move."),
+        (3, "The turn doubles from 1° to 2°. What happens to the smallest spread of f?",
+         "It falls to half", ["It falls to a quarter", "It stays the same"],
+         r"The focal column of $J$ grows with $\theta$, so the information about $f$ grows with $\theta^2$. "
+         r"The spread is one over its square root: it falls as $1/\theta$. "
+         "The answer a quarter mixes up the spread and the variance. The exact bound gives the factor 2.00 here."),
+        (3, "Take σ = 1 px and 40 columns. At f = 240 px, a 1 % spread of f needs a turn of 7.15°. "
+            "What does a narrow lens with f = 900 px need?",
+         "A larger turn", ["A smaller turn", "The same turn"],
+         r"A narrow lens sees small $u/f$, so the edge shifts almost as far as the centre. "
+         r"Then the focal column of $J$ is nearly proportional to the turn column. "
+         r"The Schur complement $I_{ff} - I_{f\theta}^2/I_{\theta\theta}$ (T4) becomes small. "
+         "At f = 900 px no turn up to 25° reaches 1 %."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_turn_flow_matches_the_3d_rotation_for_any_depth():
     u = pixels(25, 640.0)
     for f, deg in [(240.0, 7.0), (500.0, -12.0), (900.0, 20.0)]:
@@ -261,6 +400,53 @@ def test_metric_prior_scales_forward_paths_only():
     assert abs(out["path_ratio"] - 1.2) < 1e-12
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the column 60 px at f = 240 px and the depth 4 m lies 1 m to the side (960 px swaps X and Z).
+    # A turn by 10 degrees shifts the direction angle of near and far points by exactly 10 degrees.
+    # The matrix with rows (4, 2) and (2, 2) has the top-left inverse entry 0.5, against 1/4 = 0.25.
+    # All checks are deterministic: false-failure probability 0.
+    f = 240.0
+    assert abs(explain_translation(np.array([60.0]), np.array([4.0]), f, 0.0, 0.5, f)["x"][0] - 1.0) < 1e-12
+    assert abs(f * 4.0 / 1.0 - 960.0) < 1e-12
+    u = np.array([0.0, 120.0, -300.0])
+    for z in (2.0, 20.0):
+        u2, _ = move_points(u, np.full(3, z), f, math.radians(10.0))
+        assert np.allclose(np.degrees(np.arctan(u / f) - np.arctan(u2 / f)), 10.0, atol=1e-9)
+    assert abs(np.linalg.inv(np.array([[4.0, 2.0], [2.0, 2.0]]))[0, 0] - 0.5) < 1e-12
+    # Section 1: for a small turn the column u = f shifts 2 times as far as the centre column (1 / cos 45 = 1.41).
+    # Without a turn the profile spans less than 0.01 px at sigma = 1 px; with 5 degrees it has a valley.
+    t = math.radians(0.001)
+    ratio = (turn_flow(np.array([f]), f, t)[0] - f) / turn_flow(np.array([0.0]), f, t)[0]
+    assert abs(ratio - 2.0) < 1e-3 and abs(1.0 / math.cos(math.radians(45.0)) - 1.41) < 0.005
+    assert turn_profile(f, 0.0, 1.0, 20.0)["spread"] < 0.01 and turn_profile(f, 5.0, 1.0, 20.0)["spread"] > 1.0
+    # Section 2: with a focal guess 20 % too long, 10 m forward come out as 12 m and 10 m sideways stay 10 m.
+    # Both maps fit the tracks exactly, and every depth grows by 1.2.
+    assert abs(10.0 * path_ratio(20.0, 0.0, 10.0) - 12.0) < 1e-12
+    assert abs(10.0 * path_ratio(20.0, 10.0, 0.0) - 10.0) < 1e-12
+    uu, zz = pixels(24, 640.0), depths(24, 2)
+    for tx, tz in ((0.0, 1.5), (1.5, 0.0)):
+        out = explain_translation(uu, zz, f, tx, tz, 1.2 * f)
+        assert out["rms"] < 1e-9 and np.allclose(out["z"] / zz, 1.2)
+    # Section 3: from 1 to 2 degrees the exact bound falls by 2.00 (the small-turn formula by exactly 2).
+    # A 1 % spread needs 7.15 degrees at f = 240 px; at f = 900 px no turn up to 25 degrees reaches it.
+    assert abs(focal_sigma(f, 1.0, 1.0, 40) / focal_sigma(f, 2.0, 1.0, 40) - 2.0) < 0.005
+    assert abs(focal_sigma_small_turn(f, 1.0, 1.0, 40) / focal_sigma_small_turn(f, 2.0, 1.0, 40) - 2.0) < 1e-12
+    assert abs(turn_for_target(f, 1.0, 40, 1.0) - 7.15) < 0.005 and turn_for_target(900.0, 1.0, 40, 1.0) is None
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -298,10 +484,55 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. A turn shows the focal length
 
-    Turn the camera by $\theta$. A pixel at angle $\arctan(u/f)$ from the axis then sits at angle $\arctan(u/f) - \theta$.
+    A video gives tracks of pixels, but no focal length. Which motion of the camera makes $f$ visible?
+    Try a turn by $\theta$. The pinhole (T1) puts a pixel at the angle $\arctan(u/f)$ from the axis.
+    The turn shifts that angle to $\arctan(u/f) - \theta$ (T2).
     The new column is $u' = f\tan(\arctan(u/f) - \theta)$. The depth of the point is not in this formula.
     So a bundle adjustment can test a focal guess $\hat f$. It fits the best turn $\hat\theta$ and reads the residual.
     The edge of the image moves more than the centre. Only the right $f$ gets this ratio right.
@@ -430,15 +661,29 @@ def _(mo, prof, turn):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_turn = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_turn])
+    return (check_turn,)
+
+
+@app.cell(hide_code=True)
+def _(check_turn, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_turn.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. A move hides the focal length, and a depth network turns it into a size error
 
-    Move the camera by $t_x$ to the side and $t_z$ forward, with no turn. A point at column $u$ and depth $Z$
-    sits at $X = uZ/f$. The new column is $u' = (uZ - f\,t_x)/(Z - t_z)$.
-    Multiply $f$, every $Z$ and $t_z$ by the same factor $k$. The column $u'$ stays the same.
-    So the tracks cannot tell $f$ from $k f$.
+    Section 1 needed a turn. What do the tracks show when the camera moves without a turn?
+    Move the camera by $t_x$ to the side and $t_z$ forward. A point at column $u$ and depth $Z$
+    sits at $X = uZ/f$ (T1). The new column is $u' = (uZ - f\,t_x)/(Z - t_z)$.
+    Multiply $f$, every $Z$ and $t_z$ by the same factor $k$. The numerator and the denominator both grow by $k$.
+    So the column $u'$ stays the same (T3), and the tracks cannot tell $f$ from $k f$.
 
-    A metric depth network, such as MoGe-2 in ViPE, needs the focal length to turn image size into metres.
+    Why does a hidden $f$ matter? A metric depth network, such as MoGe-2 in ViPE, needs the focal length to turn image size into metres.
     With a guess $k f$, it returns depths $k Z$. The forward move then grows by $k$, and the side move stays.
     """)
     return
@@ -567,11 +812,25 @@ def _(mo, move, recon):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_move = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_move])
+    return (check_move,)
+
+
+@app.cell(hide_code=True)
+def _(check_move, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_move.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. How much turn is enough
 
-    Pixel noise $\sigma$ limits every estimate. The Cramér-Rao bound gives the smallest possible spread of $\hat f$.
-    The turn is unknown too, so the bound uses the Schur complement of the information matrix $I = J^\top J$.
+    A turn shows $f$ (section 1), but pixel noise $\sigma$ limits every estimate. How large must the turn be?
+    The Cramér-Rao bound gives the smallest possible spread of $\hat f$.
+    The turn is unknown too, so the bound uses the Schur complement of the information matrix $I = J^\top J$ (T4).
     For a small turn the flow is $u' - u \approx -\theta\,(f + u^2/f)$. The focal part grows with $\theta$.
     So the spread of $\hat f$ falls as $1/\theta$.
     """)
@@ -678,17 +937,33 @@ def _(bound, mo, need_1, spread_pct):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_bound = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_bound])
+    return (check_bound,)
+
+
+@app.cell(hide_code=True)
+def _(check_bound, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_bound.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the turn has no depth in it": mo.md(r"""
+            Why work with angles? The pinhole ties each column to a direction (T1), and a turn shifts directions (T2).
             A point at depth $Z$ in column $u$ has the direction angle $\alpha = \arctan(u/f)$.
             A turn by $\theta$ changes only the direction: the new angle is $\alpha - \theta$.
             The new column is $u' = f\tan(\alpha - \theta)$, and $Z$ cancels.
+            Why expand for a small turn? The first-order form shows how far each column moves.
             For a small turn, $\tan(\alpha - \theta) \approx \tan\alpha - \theta\,(1 + \tan^2\alpha)$.
             So $u' - u \approx -\theta\,(f + u^2/f)$.
             The test `test_turn_flow_matches_the_3d_rotation_for_any_depth` turns 3D points and compares.
             """),
             "Derivation: the move fits every focal length": mo.md(r"""
+            Why scale everything by one factor? Each new column is a fraction, and a common factor cancels (T3).
             The point is $X = uZ/f$. After the move, $u' = f\,(X - t_x)/(Z - t_z) = (uZ - f t_x)/(Z - t_z)$.
             Put $\hat f = k f$, $\hat Z = k Z$, $\hat t_z = k t_z$ and $\hat t_x = t_x$.
             Then $(u\,kZ - kf\,t_x)/(kZ - k t_z) = u'$. Every track fits, for every $k$.
@@ -696,6 +971,8 @@ def _(mo):
             The test `test_a_wrong_focal_length_explains_any_move_exactly` checks this with a 3D projection.
             """),
             "Derivation: the bound with an unknown turn": mo.md(r"""
+            Why not $\sigma/\sqrt{I_{ff}}$? The turn is unknown too, and part of the focal signal looks like a turn.
+            The top-left entry of the inverse (T4) removes that part.
             Stack the derivatives of each track $u'_i$ by $f$ and by $\theta$ into $J$. Gaussian noise gives the information $J^\top J/\sigma^2$.
             The inverse of a 2 x 2 matrix has the entry $1/(I_{ff} - I_{f\theta}^2/I_{\theta\theta})$ at the top left.
             The small-turn flow makes the $f$ column proportional to $\theta$. So the bound is proportional to $\sigma/\theta$.

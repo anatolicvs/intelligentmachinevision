@@ -1,0 +1,21 @@
+# G1 locomotion training environment: MJX (JAX) physics, Brax PPO, ONNX export.
+# The MuJoCo version is the version of the core environment, so training and the CPU player use one engine.
+jax[cuda12]==0.12.0.1  # the version of the rss2025 uv.lock of MuJoCo Playground
+brax==0.14.2
+flax==0.12.12
+optax==0.2.9
+orbax-checkpoint==0.12.13
+ml-collections==1.1.0
+mujoco==4.0.1
+mujoco-mjx==4.0.1
+mujoco-warp==4.0.1
+warp-lang==1.20.0
+etils
+lxml
+mediapy
+tqdm
+tensorboardX==2.6.5
+onnx==1.23.2
+onnxruntime==1.32.0
+pyyaml>=6.0
+pytest>=8.3

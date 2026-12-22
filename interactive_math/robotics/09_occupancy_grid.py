@@ -301,6 +301,125 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Odds: p over 1 minus p",
+         r"The odds of an event with probability $p$ are $p/(1-p)$."),
+        ("T2", "Bayes rule for one cell",
+         r"Bayes rule: $p(m \mid z) = p(z \mid m)\, p(m) / p(z)$, the likelihood times the prior over the evidence."),
+        ("T3", "Log turns products into sums",
+         "The logarithm of a product of positive numbers is the sum of their logarithms."),
+        ("T4", "A sum ignores the order",
+         "A sum of numbers has the same value in every order of its terms."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("L", "Log odds: a scale without ends", ["T1", "T3"]),
+        ("A", "One addition per reading", ["L", "T2"]),
+        ("O", "Order free until a clamp acts", ["A", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Prior 0.5. A hit comes with probability 0.8 from a filled cell and 0.3 from a free one. "
+         "What is p(filled) after one hit?",
+         "0.73", ["0.8", "0.5", "0.55"],
+         r"Bayes rule: $0.8 \cdot 0.5 / (0.8 \cdot 0.5 + 0.3 \cdot 0.5) = 0.4/0.55 = 0.73$. "
+         "The option 0.8 takes the likelihood of a hit for the posterior. 0.55 is the evidence, not the posterior. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 1."),
+        ("footing", "The prior odds are 1 to 4. A reading has the likelihood ratio 8. What are the posterior odds?",
+         "2 to 1", ["8.25 to 1", "1 to 32"],
+         r"Posterior odds are the likelihood ratio times the prior odds: $8 \cdot 1/4 = 2$. "
+         "The option 8.25 adds the ratio to the odds; 1 to 32 divides by it. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 2."),
+        ("footing", "What is log 2 + log 8?",
+         "log 16", ["log 10", "log 4"],
+         r"The logarithm turns a product into a sum: $\log 2 + \log 8 = \log(2 \cdot 8)$. "
+         "The option log 10 adds the numbers inside the logarithm. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 2."),
+        (1, "What are the log odds of p = 0.5?",
+         "0", ["0.5", "1", "-0.69"],
+         r"The odds of 0.5 are $0.5/0.5 = 1$ (T1), and $\log 1 = 0$. "
+         r"The option $-0.69$ is $\log 0.5$: the log of the probability, not of the odds."),
+        (1, "One reading adds the log-odds step 1 to a cell at p = 0.5 and to a cell at p = 0.99. Which p moves more?",
+         "The cell at p = 0.5", ["The cell at p = 0.99", "Both by the same amount"],
+         r"The slope $dp/dl = p\,(1-p)$ is largest at $p = 0.5$ (second derivation). "
+         "Near 1 the same step barely moves p. Equal moves would hold on the log-odds scale, not on the p scale."),
+        (2, "The prior is p(m) = 0.3, and p_hit = 0.3. What does a hit do to a cell?",
+         "It changes nothing", ["It raises the cell", "It lowers the cell"],
+         r"A hit adds $\text{inv\_sensor} - l_0 = \log(0.3/0.7) - \log(0.3/0.7) = 0$. "
+         r"The inverse model already holds the prior. A hit raises a cell only if $p_{\text{hit}} > p(m)$."),
+        (2, "p_hit = 0.7, p_pass = 0.35 and p(m) = 0.5. How many passes undo one hit?",
+         "About 1.4", ["Exactly 1", "About 0.7"],
+         r"A hit adds $\log(0.7/0.3) = 0.85$ and a pass adds $\log(0.35/0.65) = -0.62$. "
+         "So one hit weighs as much as 1.37 passes. Exactly 1 would need p_pass = 1 - p_hit."),
+        (3, "No clamp. You shuffle the 60 readings of the door cell. What happens to its final log odds?",
+         "They stay the same", ["The last readings decide them", "They move towards 0"],
+         r"Without a clamp, $l_T = l_0 + \sum_t (\text{inv\_sensor}(z_t) - l_0)$, and a sum ignores the order (T4). "
+         "The last readings win only with a clamp."),
+        (3, "The door stays closed for 40 readings, then opens. Compared with no clamp, when does l_max = 4 free the cell?",
+         "After fewer passes", ["After more passes", "After the same number of passes"],
+         r"The clamp stops the hits at $l_{\max} = 4$. Then 7 passes clear the cell. "
+         "Without the clamp, 40 hits pile up 33.9, and 55 passes would be needed: more than the run holds."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_log_odds_textbook_values_and_inverse():
     assert log_odds(0.5) == 0.0
     assert abs(log_odds(0.75) - math.log(3.0)) < 1e-12  # odds 3 to 1 in favour
@@ -589,6 +708,46 @@ def test_teach_back_answer_is_one_hit():
     assert abs(float(prob_from_log_odds(l)) - float(value / (1 + value))) < 1e-12
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). No random numbers: no false failure.
+    # One hit from the prior 0.5 with the likelihoods 0.8 and 0.3: the odds 1 times 8/3 give p = 0.73.
+    assert abs(float(prob_from_log_odds(log_odds(0.5) + math.log(0.8 / 0.3))) - 0.73) < 0.005
+    # Prior odds 1 to 4 (p = 0.2) times the ratio 8: posterior odds 2 to 1.
+    assert abs(float(odds(prob_from_log_odds(log_odds(0.2) + math.log(8.0)))) - 2.0) < 1e-9
+    assert abs(math.log(2.0) + math.log(8.0) - math.log(16.0)) < 1e-12
+    assert log_odds(0.5) == 0.0 and abs(math.log(0.5) + 0.69) < 0.005
+    # The step 1 from p = 0.5 moves p more than from p = 0.99.
+    move = [float(prob_from_log_odds(log_odds(p) + 1.0)) - p for p in (0.5, 0.99)]
+    assert move[0] > 10.0 * move[1] > 0.0
+    # p_hit equal to the prior: a hit changes nothing.
+    assert abs(float(update_log_odds(1.3, 0.3, 0.3)) - 1.3) < 1e-12
+    # One hit weighs as much as 1.37 passes for p_hit = 0.7, p_pass = 0.35, p(m) = 0.5.
+    hit, miss = float(log_odds(0.7)), float(log_odds(0.35))
+    assert abs(hit - 0.85) < 0.005 and abs(miss + 0.62) < 0.005 and abs(hit / -miss - 1.37) < 0.005
+    # The door cell: shuffled readings give the same final log odds without a clamp.
+    steps = door_steps(20, 60, hit, miss)
+    shuffled = steps[np.random.default_rng(3).permutation(len(steps))]
+    assert abs(run_filter(shuffled, 0.0)[-1] - run_filter(steps, 0.0)[-1]) < 1e-11
+    # Closed for 40 readings: l_max = 4 frees the cell after 7 passes; without it, 33.9 needs 55 passes, beyond the run.
+    steps = door_steps(40, 60, hit, miss)
+    assert passes_after_opening(run_filter(steps, 0.0, -3.0, 4.0), 40, miss) == (7, True)
+    assert passes_after_opening(run_filter(steps, 0.0), 40, miss) == (55, False)
+    assert abs(closed_form_log_odds(steps[:40], 0.0) - 33.9) < 0.05
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -627,11 +786,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Log odds: a scale with no ends
 
-    A probability $p$ lies between 0 and 1. The odds $p/(1-p)$ compare "filled" with "free" and lie between 0 and infinity.
+    Each reading makes a cell more or less likely to be filled. How can the map pile up many readings?
+    A probability $p$ lies between 0 and 1, so equal steps on it soon hit an end.
+    The odds $p/(1-p)$ (T1) compare "filled" with "free" and lie between 0 and infinity.
     Their natural logarithm, the log odds, can take any real value: $l = \log \frac{p}{1-p}$.
+    The logarithm also turns a product of odds into a sum (T3).
     The inverse is $p = 1 - \frac{1}{1 + e^{l}}$, and $p = 0.5$ gives $l = 0$ (Probabilistic Robotics, Section 4.2; Freiburg deck `12-occupancy-mapping` p29).
     On the log-odds scale one reading moves the belief by a fixed step $\Delta l$. On the probability scale the slope $dp/dl = p\,(1-p)$ is largest at $p = 0.5$.
     A step $\Delta l$ moves $p$ most when it runs from $l = -\Delta l/2$ to $l = \Delta l/2$. Towards $p = 0$ or $p = 1$ it moves $p$ less and less.
@@ -747,13 +952,28 @@ def _(belief_l, belief_next, mo, scale):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_scale = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_scale])
+    return (check_scale,)
+
+
+@app.cell(hide_code=True)
+def _(check_scale, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_scale.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _world = corridor()
     mo.md(rf"""
     ## 2. One addition per reading
 
+    Each reading touches many cells, so the update of one cell should be cheap. How cheap can Bayes rule (T2) get?
     The robot updates each cell on its own. A reading $z_t$ ends in one cell: a hit. The beam crosses the cells before it: a pass.
     Cells behind the end point get no update. The inverse sensor model gives $p_{{\text{{hit}}}} = p(m \mid \text{{hit}})$ and $p_{{\text{{pass}}}} = p(m \mid \text{{pass}})$.
-    In log odds, Bayes rule becomes one addition per cell (Probabilistic Robotics, Table 9.1; deck `12-occupancy-mapping` p30 and p31):
+    Bayes rule multiplies the odds of a cell by one factor per reading. On the log-odds scale of section 1, that factor becomes a term (T3).
+    So Bayes rule becomes one addition per cell (Probabilistic Robotics, Table 9.1; deck `12-occupancy-mapping` p30 and p31):
 
     $$l_t = l_{{t-1}} + \text{{inv\_sensor}}(z_t) - l_0, \qquad \text{{inv\_sensor}}(z_t) = \log\frac{{p(m \mid z_t)}}{{1 - p(m \mid z_t)}}, \qquad l_0 = \log\frac{{p(m)}}{{1 - p(m)}}.$$
 
@@ -965,12 +1185,26 @@ def _(history, mo, sensor, world):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_update = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_update])
+    return (check_update,)
+
+
+@app.cell(hide_code=True)
+def _(check_update, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_update.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _door = door_setup()
     mo.md(rf"""
     ## 3. The order of the readings, and the clamp
 
+    Does the order of the readings change the map? Section 2 makes each update one addition.
     Without a clamp, unroll the update from $l_0$: $l_T = l_0 + \sum_{{t=1}}^{{T}}\big(\text{{inv\_sensor}}(z_t) - l_0\big)$.
-    A sum does not depend on the order of its terms. So every order of the readings gives the same map (sheet 08, Ex 3).
+    A sum does not depend on the order of its terms (T4). So every order of the readings gives the same map (sheet 08, Ex 3).
     Map libraries such as OctoMap clamp $l$ to a band $[l_{{\min}}, l_{{\max}}]$ after each update (Hornung et al., Autonomous Robots 2013).
     The TurtleBot lab does the same in `isaac-sim/lime_lab/mapping.py` lines 95 to 97.
     The clamp lets the map forget old readings, for example when a door opens. A clamped map is no longer a sum, so the order matters.
@@ -1121,6 +1355,19 @@ def _(clamp, door_forward, door_l0, door_pass, door_runs, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_order = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_order])
+    return (check_order,)
+
+
+@app.cell(hide_code=True)
+def _(check_order, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_order.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _votes = vote_setup()
     _q, _views = _votes["q"], _votes["views"]
     _shares = [f"{100.0 * majority_accuracy(n, _q):.1f} %" for n in _views[1:]]
@@ -1128,6 +1375,7 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: Bayes rule becomes one addition": mo.md(r"""
+            Why look at one cell? Each cell gets its own update, so one cell shows the whole rule.
             Take one cell. Assume that the readings are independent, given the state of the cell.
             This holds only given the whole map, not given one cell. Grid mapping uses it anyway (deck `12-occupancy-mapping` p19).
             Grid mapping also treats the cells as independent of each other, which is not true either (p17). Bayes rule then gives
@@ -1138,16 +1386,19 @@ def _(mo):
 
             $$p(m \mid z_{1:t}) = \frac{p(m \mid z_t)\, p(z_t)\, p(m \mid z_{1:t-1})}{p(m)\, p(z_t \mid z_{1:t-1})}.$$
 
+            Why divide? The terms $p(z_t)$ and $p(z_t \mid z_{1:t-1})$ are unknown, and a ratio of two lines cancels them.
             Write the same line for $\neg m$ and divide. The unknown terms $p(z_t)$ and $p(z_t \mid z_{1:t-1})$ cancel:
 
             $$\frac{p(m \mid z_{1:t})}{p(\neg m \mid z_{1:t})} = \frac{p(m \mid z_t)}{p(\neg m \mid z_t)} \cdot \frac{p(m \mid z_{1:t-1})}{p(\neg m \mid z_{1:t-1})} \cdot \frac{p(\neg m)}{p(m)}.$$
 
+            Why the logarithm? It turns this product of three factors into a sum (T3).
             Take the logarithm: $l_t = \text{inv\_sensor}(z_t) + l_{t-1} - l_0$ (Probabilistic Robotics, Section 4.2; deck `12-occupancy-mapping` p18 to p30).
             `test_update_equals_bayes_by_enumeration` compares the filter with Bayes rule over both states of the cell.
             `test_monte_carlo_frequency_matches_the_filter` compares it with 400,000 simulated cells.
             `test_person_cell_reading_matches_exact_odds` compares the person's cell of section 2 with exact odds.
             """),
             "Derivation: back to the probability, the slope and the largest move": mo.md(rf"""
+            Why go back to $p$? The plots and the test for a free cell, $p < 0.5$, use probabilities.
             Take the exponential of $l = \log(p/(1-p))$ and solve for $p$:
 
             $$e^{{l}} = \frac{{p}}{{1-p}} \quad\Longrightarrow\quad p = \frac{{e^{{l}}}}{{1 + e^{{l}}}} = 1 - \frac{{1}}{{1 + e^{{l}}}}.$$
@@ -1163,17 +1414,20 @@ def _(mo):
             `test_log_odds_textbook_values_and_inverse`, `test_slope_matches_a_finite_difference` and `test_largest_move_of_a_step_matches_a_grid_search` check these lines.
             """),
             "Derivation: the order, the clamp and the passes that clear a cell": mo.md(r"""
+            Why unroll? A plain sum shows at once what the order can change (T4).
             Unroll the recursion from $l_0$: $l_T = l_0 + \sum_{t=1}^{T}\big(\text{inv\_sensor}(z_t) - l_0\big)$.
             A swap of two readings swaps two terms of the sum. Any order is a chain of swaps, so every order gives the same $l_T$.
             The proof needs two conditions. Each term depends only on its own reading. Nothing changes $l$ between two updates.
             The clamp $l_t = \min\big(\max(l_{t-1} + \text{inv\_sensor}(z_t) - l_0,\ l_{\min}),\ l_{\max}\big)$ breaks the second condition.
 
+            Why count passes? They tell how fast a cell that has cleared shows up as free (section 3).
             A pass adds the step $s < 0$. A cell at $l \ge 0$ turns free ($l < 0$) after $\lfloor l / |s| \rfloor + 1$ passes.
             If $l = j\,|s|$ exactly, $j$ passes bring the cell to $l = 0$ and $p = 0.5$: not free yet. The formula gives $j + 1$.
             Floats can turn that exact 0 into a tiny negative number. So the code counts a cell as free only when $l < -\varepsilon$, for a tiny $\varepsilon$.
             `test_every_order_gives_the_same_map`, `test_clamp_makes_the_order_matter`, `test_passes_to_turn_free_matches_a_loop` and `test_door_passes_match_the_plotted_run` check these claims.
             """),
             "Derivation: camera views that vote on a label are one log-odds sum": mo.md(rf"""
+            Why labels? The update of section 2 needs only a yes-or-no fact per cell.
             A cell can hold any yes-or-no fact, not only "an obstacle fills me". An example is "this 3D object is a chair".
             Each camera view that sees the object is then one reading: its 2D mask says yes or no.
             Mask models make mistakes, so two views of one object can disagree.

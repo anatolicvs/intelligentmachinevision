@@ -132,20 +132,11 @@ Section 16 lists what is from the paper and what is our own choice.
 
 One cycle handles one scan. [`odometry.py`](odometry.py) `register_scan` runs it. Upstream: [`GenZLIO.cpp:197-291`](https://github.com/cocel-postech/genz-lio/blob/51527d09e7826ba6280e027506f04b67e9e61b0a/cpp/genz_lio/core/GenZLIO.cpp#L197-L291).
 
-```mermaid
-flowchart TD
-    A["IMU samples of one scan"] --> B["Stage 1: propagate the state and the covariance to the scan end"]
-    B --> C["Stage 1: deskew, all points in the frame of the scan end"]
-    C --> D["Stage 2: probe with the leaf size of the last scan"]
-    D --> E["Stage 2: scale indicator, setpoint, PD step, new leaf size d"]
-    E --> F["Stage 2: map cloud at d/2, update cloud at d"]
-    F --> G["Stage 3: search a plane for each point, else the nearest stored point"]
-    G --> H["Stage 4: residuals, Jacobians and variances of both kinds"]
-    H --> I["Stage 5: iterated Kalman update, up to 4 passes"]
-    I -->|"not converged"| G
-    I --> J["Insert the map cloud into the voxel map"]
-    J --> A
-```
+<p align="center">
+  <img src="assets/flow_fun-lio-cycle.png" alt="Take the IMU samples of one scan. Stage 1 propagates the state and the covariance to the scan end, then deskews: all points go into the frame of the scan end. Stage 2 probes with the leaf size of the last scan, computes the scale indicator, the setpoint and a PD step to get the new leaf size d, and builds the map cloud at d/2 and the update cloud at d. Stage 3 searches a plane for each point, else the nearest stored point. Stage 4 computes the residuals, Jacobians and variances of both kinds. Stage 5 runs the iterated Kalman update, up to 4 passes; while it has not converged, it goes back to stage 3. Then the map cloud goes into the voxel map, and the next scan starts." width="920">
+</p>
+
+*Read the top row from left to right, then the lower row from right to left. The arrow under the lower row repeats stage 3 until the update converges; the arrow above it starts the next scan.*
 
 The state has 18 error numbers: position, rotation, velocity, gyro bias, accelerometer bias and gravity.
 The simulated sensors of [`scene.py`](scene.py):

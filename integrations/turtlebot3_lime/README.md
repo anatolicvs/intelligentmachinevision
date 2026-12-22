@@ -102,24 +102,11 @@ A sentence that starts with "Upstream says" is a claim of the upstream files.
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart LR
-    U[upstream URDF] -->|urdf.py| F[model/upstream_facts.json]
-    F -->|model.py| M[MuJoCo model]
-    R[room.py: walls, objects] --> M
-    M --> S[sim.py: LimeSim]
-    S -->|wheel angles| D[diffdrive.py: odometry]
-    S -->|depth image| P[perception.py]
-    S -->|scan| N[navigation.py: cost map, A*, MPPI]
-    S -->|scan| G[mapping.py]
-    A[arm.py: inverse kinematics] --> K[skills.py]
-    P --> K
-    N --> K
-    K --> X[mission.py: pick and place]
-    B[bt.py: behavior tree] --> Y[mission.py: patrol]
-    N --> Y
-    S --> O[ros_bridge.py: ROS 2 topics]
-```
+<p align="center">
+  <img src="assets/flow_int-lime-arch.png" alt="urdf.py reads the upstream URDF into model/upstream_facts.json; model.py and room.py (walls, objects) build the MuJoCo model. sim.py (LimeSim) runs it and gives the wheel angles to diffdrive.py (odometry), the depth image to perception.py, the scan to navigation.py (cost map, A*, MPPI) and to mapping.py, and its topics to ros_bridge.py. skills.py uses arm.py (inverse kinematics), perception and navigation; mission.py runs pick and place with the skills and a patrol with bt.py (behavior tree) and navigation." width="920">
+</p>
+
+*Read from left to right: the URDF and the room become the MuJoCo model, the simulator feeds the modules in the middle column, and the skills and the behavior tree end in the missions.*
 
 The folder `model/` holds one file: the numbers of the URDF as JSON, 17 kB.
 The lesson runs without the submodule. The tests against the upstream files skip without it.
@@ -704,21 +691,11 @@ Each node answers SUCCESS, FAILURE or RUNNING. Two node types make the decisions
 **Analogy (ours).** A cook follows a recipe step by step. That is a sequence.
 The smoke alarm rings. The cook drops the spoon and turns off the stove. That is a selector with a priority.
 
-```mermaid
-flowchart TD
-    R["Sequence: Lime patrol (asks again at each tick)"] --> B[Battery: drain 5 % for each meter]
-    R --> W["Selector: What now?"]
-    W --> C["Sequence: Recharge"]
-    C --> C1{"Battery below 30 %?"}
-    C --> C2[Go to the charger]
-    C --> C3[Charge]
-    W --> P["Sequence: Patrol"]
-    P --> F["For each lookout"]
-    F --> V["Selector: Visit it"]
-    V --> V1{"Been there?"}
-    V --> V2["Sequence: go there, look around, check it off"]
-    P --> H[Go home]
-```
+<p align="center">
+  <img src="assets/flow_int-lime-behavior-tree.png" alt="The root is the sequence Lime patrol, which asks again at each tick. Its children: Battery, which drains 5 % for each meter, and the selector What now?. The selector tries the sequence Recharge first: Battery below 30 %?, Go to the charger, Charge. Then the sequence Patrol: For each lookout, the selector Visit it with Been there? and the sequence go there, look around, check it off; then Go home." width="920">
+</p>
+
+*Read the tree from the root on the left. The children of each node run from top to bottom in their order; a selector takes the first child that does not fail.*
 
 The tree is the tree of upstream, node for node (`scripts/patrol.py:105-135`). Upstream takes the node types from the library `py_trees`.
 [`bt.py`](bt.py) has them in 155 lines. A long action is a Python generator: each tick runs it to its next `yield`.

@@ -1,0 +1,389 @@
+{
+ "scene": "counter",
+ "source": "360_v2/counter",
+ "labels": [
+  "kitchen counter",
+  "white candle",
+  "tin can",
+  "red gravy tub",
+  "coconut oil jar",
+  "wooden fruit bowl"
+ ],
+ "stages": {
+  "capture.images": {
+   "result": {
+    "frames": 240,
+    "width": 779,
+    "height": 519,
+    "trajectory": null,
+    "depth": false,
+    "intrinsics": "guess",
+    "source": "images_4"
+   },
+   "params": {
+    "max_frames": 300,
+    "max_side": 1920,
+    "focal_factor": 1.2
+   },
+   "seconds": 6.0,
+   "code": {
+    "repository": "4b4ddd7cf0fb"
+   }
+  },
+  "poses.colmap_model": {
+   "result": {
+    "registered": 240,
+    "frames": 240,
+    "missing": [],
+    "points": 155767,
+    "mean_reprojection_error_px": 0.7399930269421289,
+    "camera_model": "PINHOLE",
+    "model_size": [
+     3115,
+     2076
+    ],
+    "capture_size": [
+     779,
+     519
+    ],
+    "focal_px": 798.4757658607095,
+    "pycolmap": "3.12.6"
+   },
+   "params": {
+    "max_frames": 300
+   },
+   "seconds": 3.0,
+   "code": {
+    "repository": "4b4ddd7cf0fb"
+   }
+  },
+  "metric.mono_depth": {
+   "result": {
+    "scale": 0.24258044409340115,
+    "ratio_mad_rel": 0.09232208177625575,
+    "floor_source": "table_height_prior",
+    "support_heights_m": [
+     0.9000000000000001,
+     0.987150560038736
+    ],
+    "up_correction_deg": 5.601690009765865
+   },
+   "params": {
+    "process_res": 504,
+    "table_height_m": 0.9,
+    "max_point_error_px": 2.0
+   },
+   "seconds": 75.7,
+   "code": {
+    "repository": "4b4ddd7cf0fb"
+   }
+  },
+  "recon.gsplat": {
+   "result": {
+    "fit_seconds": 146.46712722499979,
+    "n_gaussians": 606502,
+    "psnr_mean": 26.067807088295524,
+    "ssim_mean": 0.8146162033081055,
+    "depth_absrel_mean": 0.06920574009418487,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+   },
+   "params": {
+    "steps": 7000,
+    "max_side": 960,
+    "depth_weight": 0.05,
+    "init_points": 300000,
+    "test_every": 8,
+    "sh_degree": 3
+   },
+   "seconds": 172.4,
+   "code": {
+    "repository": "4b4ddd7cf0fb"
+   }
+  },
+  "recon.splat_depth": {
+   "result": {
+    "frames": 240,
+    "size": [
+     779,
+     519
+    ],
+    "gaussians": 606502,
+    "min_alpha": 0.5,
+    "recon": "recon.gsplat",
+    "sfm_log_error_median": {
+     "splat_depth": 0.018299314313083674,
+     "metric_depth": 0.05606163221305023
+    }
+   },
+   "params": {
+    "min_alpha": 0.5
+   },
+   "seconds": 53.9,
+   "code": {
+    "repository": "4b4ddd7cf0fb"
+   }
+  },
+  "segment.florence_sam2": {
+   "result": {
+    "frames": 240,
+    "found_per_label": {
+     "kitchen counter": 240,
+     "white candle": 240,
+     "tin can": 240,
+     "red gravy tub": 240,
+     "coconut oil jar": 240,
+     "wooden fruit bowl": 240
+    }
+   },
+   "params": {
+    "labels": [
+     "kitchen counter",
+     "white candle",
+     "tin can",
+     "red gravy tub",
+     "coconut oil jar",
+     "wooden fruit bowl"
+    ]
+   },
+   "seconds": 750.9,
+   "code": {
+    "repository": "4b4ddd7cf0fb"
+   }
+  },
+  "physics.table": {
+   "result": {
+    "objects": 4
+   },
+   "params": {},
+   "seconds": 0.0,
+   "code": {
+    "repository": "4b4ddd7cf0fb"
+   }
+  },
+  "curate.geometric": {
+   "result": {
+    "movable": 3,
+    "targets": 1
+   },
+   "params": {
+    "target": "candle",
+    "max_movable_m3": 0.05
+   },
+   "seconds": 0.0,
+   "code": {
+    "repository": "4b4ddd7cf0fb"
+   }
+  },
+  "export.mujoco_urdf": {
+   "result": {
+    "bodies": 3,
+    "all_stable": true,
+    "max_shift_m": 4.519449067151656e-06
+   },
+   "params": {
+    "settle_seconds": 5.0
+   },
+   "seconds": 0.6,
+   "code": {
+    "repository": "4b4ddd7cf0fb"
+   }
+  },
+  "assets.hull_visible": {
+   "result": {
+    "objects": 4,
+    "skipped": 2,
+    "depth": "recon/recon.splat_depth",
+    "supports": [
+     [
+      "kitchen_counter",
+      0.9284
+     ]
+    ],
+    "metric_planes_m": [
+     0.9,
+     0.9872
+    ]
+   },
+   "params": {
+    "depth_from": "recon/recon.splat_depth",
+    "min_inside": 0.5,
+    "exclude": [
+     "oil_jar",
+     "gravy_tub"
+    ]
+   },
+   "seconds": 46.6,
+   "code": {
+    "repository": "4b4ddd7cf0fb"
+   }
+  },
+  "robot.tidybot": {
+   "result": {
+    "scene_xml": "scene_robot.xml",
+    "audit_ok": true,
+    "target": "white_candle",
+    "distractors": [
+     "fruit_bowl",
+     "tin_can"
+    ],
+    "base_pose": {
+     "x": 0.5138212588663327,
+     "y": 0.0757763495357136,
+     "yaw": -2.3110732806408514,
+     "frame": "world, floor z = 0"
+    },
+    "reach_m": [
+     0.37399999999999994,
+     0.5800000000000003
+    ],
+    "goal": null,
+    "table_edge_half_m": 0.278545230218025,
+    "task_type": "remove_and_hold"
+   },
+   "params": {
+    "lift_m": 0.12,
+    "fovy": 60.0,
+    "task_type": "remove_and_hold",
+    "target": "white_candle"
+   },
+   "seconds": 31.9,
+   "code": {
+    "repository": "4b4ddd7cf0fb"
+   }
+  }
+ },
+ "assets": [
+  {
+   "name": "oil_jar",
+   "skipped": "excluded (params)"
+  },
+  {
+   "name": "gravy_tub",
+   "skipped": "excluded (params)"
+  },
+  {
+   "name": "kitchen_counter",
+   "points_raw": 11768135,
+   "points": 95141,
+   "extent_m": [
+    1.2363188089434114,
+    1.2793935039133029,
+    0.06428624883538114
+   ],
+   "mesh_extent_m": [
+    1.5278379727246472,
+    1.4638311345929536,
+    0.9284092274592712
+   ],
+   "volume_m3": 0.8070997294740092,
+   "support_top_z_m": 0.9284092274592712,
+   "objects_on_it": [
+    "fruit_bowl",
+    "tin_can",
+    "white_candle"
+   ],
+   "rests_at_z_m": 0.0
+  },
+  {
+   "name": "fruit_bowl",
+   "points_raw": 4019242,
+   "points": 76732,
+   "extent_m": [
+    0.2631832743371386,
+    0.2324156875994457,
+    0.08268576890994273
+   ],
+   "mesh_extent_m": [
+    0.2631832743371386,
+    0.2324156875994457,
+    0.09792428302797251
+   ],
+   "volume_m3": 0.0038225175842647972,
+   "support_top_z_m": null,
+   "objects_on_it": null,
+   "rests_at_z_m": 0.9284092274592712
+  },
+  {
+   "name": "tin_can",
+   "points_raw": 990302,
+   "points": 22455,
+   "extent_m": [
+    0.0496808323552162,
+    0.0628620915496617,
+    0.09148586665359548
+   ],
+   "mesh_extent_m": [
+    0.0496808323552162,
+    0.0628620915496617,
+    0.09648710449405651
+   ],
+   "volume_m3": 0.00019155492756225265,
+   "support_top_z_m": null,
+   "objects_on_it": null,
+   "rests_at_z_m": 0.9284092274592712
+  },
+  {
+   "name": "white_candle",
+   "points_raw": 796782,
+   "points": 104926,
+   "extent_m": [
+    0.061674308479798906,
+    0.07794506205259077,
+    0.08952268586888357
+   ],
+   "mesh_extent_m": [
+    0.061674308479798906,
+    0.07794506205259077,
+    0.09452280044858785
+   ],
+   "volume_m3": 0.0002821623939512086,
+   "support_top_z_m": null,
+   "objects_on_it": null,
+   "rests_at_z_m": 0.9284092274592712
+  }
+ ],
+ "settle": {
+  "seconds": 5.0,
+  "timestep": 0.002,
+  "bodies": [
+   {
+    "body": "fruit_bowl",
+    "shift_m": 4.519449067151656e-06,
+    "turn_deg": 0.0008050121196376281,
+    "start_penetration_m": 2.0360774311001304e-07,
+    "stable": true
+   },
+   {
+    "body": "tin_can",
+    "shift_m": 4.23123645460253e-06,
+    "turn_deg": 0.0012504108945794918,
+    "start_penetration_m": 2.1381033843414813e-07,
+    "stable": true
+   },
+   {
+    "body": "white_candle",
+    "shift_m": 4.266431558105428e-06,
+    "turn_deg": 0.001994291699813512,
+    "start_penetration_m": 2.1955352025315738e-07,
+    "stable": true
+   }
+  ],
+  "all_stable": true,
+  "thresholds": {
+   "shift_m": 0.005,
+   "turn_deg": 3.0,
+   "start_penetration_m": 0.002
+  }
+ },
+ "data": {
+  "sparse_0": {
+   "cameras.bin": "ab164f2053cca128cc86ddc5a44a7831238ba38c039e508ed9276a168a9db8da",
+   "images.bin": "b32fc828de395bb7f4445d82ead15c1f27067b479dfdd8338788ea2e541957fd",
+   "points3D.bin": "1554c1df3569ea8526e272247f4e55215e80dfeb2c34e31e4bff46f4287600e3"
+  },
+  "images_4_listing_sha256": "114edf4b8dad941ff441d2b773fafda860d1ca041c3dce092fab67192314bea7",
+  "images_4": 240
+ },
+ "run": "session node GPU (all Slurm GPU nodes drained for a reboot)",
+ "commit": "4b4ddd7cf0fb"
+}

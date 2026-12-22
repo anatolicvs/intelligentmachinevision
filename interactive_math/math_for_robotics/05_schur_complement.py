@@ -127,6 +127,117 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Positive definite: xᵀMx above zero",
+         r"A symmetric $M$ is positive definite when $x^\top M x > 0$ for every $x \neq 0$."),
+        ("T2", "Completing the square",
+         r"Completing the square: $a t^2 + 2 b t = a\,(t + b/a)^2 - b^2/a$ for every $a \neq 0$."),
+        ("T3", "Uncorrelated Gaussians are independent",
+         r"Jointly Gaussian variables with zero covariance are independent."),
+        ("T4", "Covariance is linear",
+         r"Covariance is linear in each argument: $\operatorname{cov}(x - K y, z) = \operatorname{cov}(x, z) - K\,\operatorname{cov}(y, z)$ for every fixed $K$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("F", "Valley floor is the Schur complement", ["T2"]),
+        ("P", "Schur test for positive definiteness", ["F", "T1"]),
+        ("E", "Rest e uncorrelated with x2", ["T4"]),
+        ("G", "Conditioning leaves a Schur complement", ["P", "E", "T3"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Which of these matrices is positive definite?",
+         "diag(3, 1)", ["diag(3, -1)", "diag(3, 0)"],
+         r"$x^\top \operatorname{diag}(3, 1)\,x = 3x_1^2 + x_2^2 > 0$ for every $x \neq 0$. "
+         r"diag(3, 0) gives 0 at $x = (0, 1)$: it is only semidefinite. One positive entry is not enough either. "
+         "If this was new, read [The Hessian and the margin](../linear_algebra/08_hessian_optimization.py), section 1."),
+        ("footing", "What is the smallest value of q(t) = t² + 4t?",
+         "-4", ["-2", "0", "4"],
+         r"Complete the square: $t^2 + 4t = (t + 2)^2 - 4$. The minimum is $-4$, at $t = -2$. "
+         "The answer -2 gives the place of the minimum, not its value. "
+         "If this was new, read [Derivatives](../foundations/03_derivatives_jacobians.py), section 1."),
+        ("footing", "Two Gaussian variables have the std 1 and 0.5 and the correlation 0.8. What is their covariance?",
+         "0.4", ["0.8", "1.6"],
+         r"$\operatorname{cov} = \rho\,\sigma_1\sigma_2 = 0.8 \cdot 1 \cdot 0.5 = 0.4$. The answer 0.8 takes the correlation for the covariance. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 2."),
+        (1, "a = 1 and c = 1. From which coupling b on is M no longer positive definite?",
+         "From |b| = 1 on", ["From |b| = 2 on", "Never, the diagonal stays positive"],
+         r"The Schur complement is $c - b^2/a = 1 - b^2$. It reaches 0 at $|b| = 1$. "
+         "The answer 'Never' assumes that a positive diagonal is enough. A strong coupling lowers the valley floor below zero."),
+        (1, "a = -0.5 and c = 2. Can any coupling b make M positive definite?",
+         "No value of b can", ["Yes, b = 0 can", "Yes, a large enough b can"],
+         r"Take $x = (1, 0)$: $x^\top M x = a = -0.5 < 0$ (T1). The first block must be positive before the Schur complement matters. "
+         r"The answer b = 0 looks only at the trace $a + c > 0$."),
+        (2, "ρ = 0.8, σ1 = 1 m and σ2 = 0.5 m. The survey puts the landmark 0.5 m beyond its prior mean. "
+            "How far does the robot estimate move?",
+         "0.8 m", ["0.4 m", "0.5 m"],
+         r"The gain is $\rho\,\sigma_1/\sigma_2 = 0.8 \cdot 1 / 0.5 = 1.6$ m per meter, so $1.6 \cdot 0.5 = 0.8$ m. "
+         "The answer 0.4 m multiplies the offset by ρ alone and forgets the ratio of the two stds."),
+        (2, "At ρ = 0.8 you move the observed landmark position. What happens to the std of the robot estimate?",
+         "It stays at 0.6 m", ["It grows with the offset", "It shrinks with the offset"],
+         r"The conditional covariance $\Sigma_{11} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21} = 1 - 0.8^2 = 0.36$ uses only covariances. "
+         "Its square root is 0.6 m for every observed value. A surprising reading moves the mean, not the width."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_schur_test_agrees_with_the_eigenvalues():
     # 3,000 seeded random symmetric matrices with blocks of size 3 and 2; about a third are positive definite.
     rng = np.random.default_rng(1)
@@ -209,6 +320,38 @@ def test_marginalizing_a_pose_links_its_neighbours():
     assert abs(reduced[0, 1]) > 0.3 and is_pd(reduced)
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: positive definite diagonals, the minimum of t^2 + 4t, the covariance 0.4.
+    assert is_pd(np.diag([3.0, 1.0])) and not is_pd(np.diag([3.0, -1.0])) and not is_pd(np.diag([3.0, 0.0]))
+    t = np.linspace(-6.0, 2.0, 80_001)
+    q = t ** 2 + 4.0 * t
+    assert abs(float(np.min(q)) + 4.0) < 1e-6 and abs(float(t[np.argmin(q)]) + 2.0) < 1e-3
+    assert abs(joint_cov(0.8)[0, 1] - 0.4) < 1e-12
+    # Section 1: with a = c = 1 the Schur test fails from |b| = 1 on; with a = -0.5 no b helps.
+    assert schur_test(np.array([[1.0, 0.99], [0.99, 1.0]]), 1)
+    assert not any(schur_test(np.array([[1.0, b], [b, 1.0]]), 1) for b in (1.0, -1.0, 1.5, 2.0))
+    assert not any(is_pd(np.array([[-0.5, b], [b, 2.0]])) for b in np.linspace(-2.0, 2.0, 81))
+    # Section 2: the gain 1.6 m per meter moves the estimate 0.8 m; the std stays 0.6 m for every reading.
+    p = prior()
+    mu = np.array([p["mu1"], p["mu2"]])
+    m, S = condition(mu, joint_cov(0.8), 1, p["mu2"] + 0.5)
+    assert abs(m[0] - 0.8) < 1e-12 and abs(math.sqrt(S[0, 0]) - 0.6) < 1e-12
+    for x2 in (4.2, 5.9):
+        assert abs(math.sqrt(condition(mu, joint_cov(0.8), 1, x2)[1][0, 0]) - 0.6) < 1e-12
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -251,11 +394,56 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The Schur complement decides positive definiteness
 
-    Take the quadratic form $q(x) = x^\top M x$ and fix the second block $x_2$. As a function of $x_1$ it is a bowl when $A > 0$.
-    Its lowest point is $x_1 = -A^{-1}B\,x_2$, and the value there is $x_2^\top (C - B^\top A^{-1}B)\,x_2$.
+    Is a symmetric block matrix $M$ positive definite (T1)? Eigenvalues answer that, but they need the whole matrix at once.
+    Can we test it block by block? Take the quadratic form $q(x) = x^\top M x$ and fix the second block $x_2$.
+    As a function of $x_1$ it is a bowl when $A > 0$. Complete the square (T2) to find its lowest point.
+    That point is $x_1 = -A^{-1}B\,x_2$, and the value there is $x_2^\top (C - B^\top A^{-1}B)\,x_2$.
     So $q$ is positive everywhere exactly when the bowl opens upward ($A > 0$) and its floor rises in every direction ($C - B^\top A^{-1}B > 0$).
     The picture below uses scalar blocks $a$, $b$, $c$. The theorem holds for blocks of any size; the tests use blocks of size 3 and 2.
     """)
@@ -379,11 +567,27 @@ def _(mo, pd1):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_schur = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_schur])
+    return (check_schur,)
+
+
+@app.cell(hide_code=True)
+def _(check_schur, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_schur.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Conditioning a Gaussian is a Schur complement
 
+    The survey map fixes the landmark. How much does that teach the robot about itself?
     Let $x = (x_1, x_2)$ be jointly Gaussian with mean $(\mu_1, \mu_2)$ and covariance $\begin{bmatrix} \Sigma_{11} & \Sigma_{12} \\ \Sigma_{21} & \Sigma_{22} \end{bmatrix}$.
-    If we learn $x_2$, then $x_1$ stays Gaussian with mean $\mu_1 + \Sigma_{12}\Sigma_{22}^{-1}(x_2 - \mu_2)$.
+    Split $x_1$ into the part that $x_2$ explains and a rest $e$. Covariance is linear (T4), so one gain makes $e$ uncorrelated with $x_2$.
+    Uncorrelated Gaussians are independent (T3): learning $x_2$ leaves $e$ alone.
+    So after we learn $x_2$, $x_1$ stays Gaussian with mean $\mu_1 + \Sigma_{12}\Sigma_{22}^{-1}(x_2 - \mu_2)$.
     Its covariance is $\Sigma_{11} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}$: the Schur complement of $\Sigma_{22}$.
     Here $x_1$ is the robot position, with prior std 1 m.
     $x_2$ is the landmark position, with prior mean 5 m and std 0.5 m.
@@ -522,10 +726,24 @@ def _(cond2, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_condition = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_condition])
+    return (check_condition,)
+
+
+@app.cell(hide_code=True)
+def _(check_condition, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_condition.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Proof idea: the Schur complement test": mo.md(r"""
-            Complete the square. For $A > 0$, write $x_1 = u - A^{-1}B\,x_2$. Then $x^\top M x = u^\top A u + x_2^\top (C - B^\top A^{-1} B)\,x_2$.
+            Why complete the square? It splits $q$ into a part in $u$ alone and a part in $x_2$ alone (T2). Each part can then be checked on its own.
+            For $A > 0$, write $x_1 = u - A^{-1}B\,x_2$. Then $x^\top M x = u^\top A u + x_2^\top (C - B^\top A^{-1} B)\,x_2$.
             If $A > 0$ and the Schur complement $S > 0$, both terms are positive unless $u = 0$ and $x_2 = 0$, so $M > 0$.
             If $M > 0$, then $A > 0$ (take $x_2 = 0$). Take $u = 0$: $x_2^\top S\,x_2 = x^\top M x > 0$ for $x_2 \ne 0$, so $S > 0$.
             In matrix form this is a block factorization: $M = L\,\operatorname{diag}(A, S)\,L^\top$ with $L$ lower block triangular and unit diagonal.
@@ -534,12 +752,14 @@ def _(mo):
             Source: textbook Theorem 3.87 (page 61).
             """),
             "Derivation: the conditional Gaussian": mo.md(r"""
-            Put $e = x_1 - \mu_1 - \Sigma_{12}\Sigma_{22}^{-1}(x_2 - \mu_2)$. A direct product shows $\operatorname{cov}(e, x_2) = \Sigma_{12} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{22} = 0$.
-            Jointly Gaussian and uncorrelated means independent. So knowing $x_2$ does not change the distribution of $e$.
+            Why build $e$? We want the part of $x_1$ that $x_2$ cannot explain.
+            Put $e = x_1 - \mu_1 - \Sigma_{12}\Sigma_{22}^{-1}(x_2 - \mu_2)$. A direct product (T4) shows $\operatorname{cov}(e, x_2) = \Sigma_{12} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{22} = 0$.
+            Jointly Gaussian and uncorrelated means independent (T3). So knowing $x_2$ does not change the distribution of $e$.
             Then $x_1 = \mu_1 + \Sigma_{12}\Sigma_{22}^{-1}(x_2 - \mu_2) + e$, with $\operatorname{cov}(e) = \Sigma_{11} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}$.
             Test: `test_conditional_gaussian_matches_monte_carlo`. Source: textbook section 5.6, Key Fact 1 (page 103).
             """),
             "Derivation: the information form and bundle adjustment": mo.md(r"""
+            Why look at $\Lambda = \Sigma^{-1}$? Bundle adjustment and the sliding window of the teach back work with information matrices.
             The block inverse formula gives $(\Sigma^{-1})_{11} = (\Sigma_{11} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21})^{-1}$.
             So in the information form $\Lambda = \Sigma^{-1}$, conditioning on $x_2$ only reads the block $\Lambda_{11}$.
             Marginalizing $x_2$ out is the Schur complement $\Lambda_{11} - \Lambda_{12}\Lambda_{22}^{-1}\Lambda_{21}$. The two forms swap the roles.

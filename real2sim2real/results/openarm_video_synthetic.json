@@ -1,0 +1,158 @@
+{
+ "scene": "tabletop_synthetic",
+ "source": "video",
+ "stages": {
+  "robot.openarm": {
+   "result": {
+    "audit_ok": true,
+    "target": "red_tin",
+    "arm": "left",
+    "target_reachable": true,
+    "grasp_tilt_deg": 45.0,
+    "reach_coverage": {
+     "left": 0.2977941176470588,
+     "right": 0.11764705882352941,
+     "either": 0.34191176470588236
+    },
+    "reach_points": 272,
+    "reach_seconds": 141.5,
+    "settle_s": 2.0,
+    "object_drift_max_m": 4.909827038953845e-06,
+    "robot_scene_contacts_at_rest": [],
+    "ready_tracking_error_max_rad": 0.0001231985651763967,
+    "pedestal_z_m": 0.30844208288192887,
+    "table_z_m": 0.7554420828819288,
+    "views": [
+     "exterior.png",
+     "camera_head_left.png",
+     "camera_wrist_left.png",
+     "camera_wrist_right.png"
+    ]
+   },
+   "seconds": 147.7
+  },
+  "demos.openarm_pick": {
+   "result": {
+    "episodes": 10,
+    "successes": 9,
+    "success_rate": 0.9,
+    "jitter_m": 0.03,
+    "finger_friction": "upstream (1.0)",
+    "failure_modes": {
+     "success": 9,
+     "slipped": 1
+    },
+    "lift_m_mean": 0.053107764905328224,
+    "seconds": 32.4,
+    "guard": "GuardedSim (core/audit.py)"
+   },
+   "seconds": 32.5
+  }
+ },
+ "table_height_m": 0.7554420828819288,
+ "truth": {
+  "table_height_m": 0.74,
+  "table_half_m": [
+   0.45,
+   0.35
+  ],
+  "objects": [
+   {
+    "name": "tea_tin",
+    "shape": "cylinder",
+    "size_m": [
+     0.035,
+     0.06
+    ],
+    "mass_kg": 0.25,
+    "role": "target"
+   },
+   {
+    "name": "mug",
+    "shape": "cylinder",
+    "size_m": [
+     0.04,
+     0.05
+    ],
+    "mass_kg": 0.3,
+    "role": "distractor"
+   },
+   {
+    "name": "box",
+    "shape": "box",
+    "size_m": [
+     0.05,
+     0.035,
+     0.03
+    ],
+    "mass_kg": 0.2,
+    "role": "distractor"
+   },
+   {
+    "name": "block",
+    "shape": "box",
+    "size_m": [
+     0.025,
+     0.025,
+     0.025
+    ],
+    "mass_kg": 0.08,
+    "role": "distractor"
+   }
+  ],
+  "labels": [
+   "wooden table",
+   "red tin",
+   "blue mug",
+   "green box",
+   "yellow block"
+  ],
+  "target": "tin",
+  "focal_px": 466.9894938344401,
+  "frames": 60,
+  "width": 640,
+  "height": 480,
+  "fps": 10
+ },
+ "robot": {
+  "audit_ok": true,
+  "target": "red_tin",
+  "arm": "left",
+  "target_reachable": true,
+  "grasp_tilt_deg": 45.0,
+  "reach_coverage": {
+   "left": 0.2977941176470588,
+   "right": 0.11764705882352941,
+   "either": 0.34191176470588236
+  },
+  "reach_points": 272,
+  "reach_seconds": 141.5,
+  "settle_s": 2.0,
+  "object_drift_max_m": 4.909827038953845e-06,
+  "robot_scene_contacts_at_rest": [],
+  "ready_tracking_error_max_rad": 0.0001231985651763967,
+  "pedestal_z_m": 0.30844208288192887,
+  "table_z_m": 0.7554420828819288,
+  "views": [
+   "exterior.png",
+   "camera_head_left.png",
+   "camera_wrist_left.png",
+   "camera_wrist_right.png"
+  ]
+ },
+ "demos": {
+  "episodes": 10,
+  "successes": 9,
+  "success_rate": 0.9,
+  "jitter_m": 0.03,
+  "finger_friction": "upstream (1.0)",
+  "failure_modes": {
+   "success": 9,
+   "slipped": 1
+  },
+  "lift_m_mean": 0.053107764905328224,
+  "seconds": 32.4,
+  "guard": "GuardedSim (core/audit.py)"
+ },
+ "table_height_error_m": 0.015442082881928831
+}

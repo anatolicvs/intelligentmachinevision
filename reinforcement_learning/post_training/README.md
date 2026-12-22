@@ -50,22 +50,11 @@ The notebooks also run in the browser: <https://intelligentmachinevision.xyz>, a
 
 ## Core Architecture
 
-```mermaid
-flowchart LR
-  subgraph loop["cookbook, unchanged: the loop"]
-    D[dataset] --> P[prompts]
-    S[score] --> A[advantages] --> B[samples]
-  end
-  subgraph gpu["local_session.py: one GPU"]
-    G["generator: vLLM"]
-    T["trainer: PyTorch, LoRA, AdamW"]
-  end
-  P -->|sample| G
-  G -->|"tokens and log-probabilities"| S
-  B -->|forward_backward| T
-  T -->|optim_step| T
-  T -->|"weights_sync: adapter file"| G
-```
+<p align="center">
+  <img src="assets/flow_rl-post-training-local-session.png" alt="The loop of the cookbook stays unchanged: the dataset gives prompts, the score gives advantages, the advantages give samples. local_session.py puts the work on one GPU. The prompts go to the vLLM generator (sample), which returns tokens and log-probabilities for the score. The samples go to the PyTorch trainer with LoRA and AdamW (forward_backward); the trainer runs optim_step on itself and sends the weights to the generator as an adapter file (weights_sync)." width="920">
+</p>
+
+*The top frame is the cookbook loop, the lower frame the local GPU. Follow the arrows from the prompts down to the generator and round the circle.*
 
 One GRPO step has six parts. The right column names the code that does the part here.
 

@@ -118,6 +118,116 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Projection theorem: orthogonal error",
+         r"In every inner product space, the closest point of a finite-dimensional subspace leaves an error orthogonal to the subspace."),
+        ("T2", "Mean of a product: inner product",
+         r"On zero-mean random variables, $\langle u, v\rangle = E[uv]$ is an inner product, and $\langle u, u\rangle$ is the variance of $u$."),
+        ("T3", "Expectation is linear",
+         r"Expectation is linear: $E[K x + b] = K\,E[x] + b$ for every fixed matrix $K$ and vector $b$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("V", "Variance is a squared length", ["T2"]),
+        ("P", "MVE estimate is a projection", ["V", "T1"]),
+        ("K", "Normal equations give the gain", ["P", "T3"]),
+        ("I", "Information adds: prior plus readings", ["K"]),
+        ("B", "Prior fades: MVE becomes BLUE", ["I"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "f̂ is the best approximation of f in a subspace M. What holds for the error f - f̂?",
+         "It is orthogonal to every element of M",
+         ["It is orthogonal to f, not to M", "It is an element of M itself"],
+         "The projection theorem: the best error is orthogonal to all of M. An error inside M could still be removed. "
+         "If this was new, read [The projection theorem](01_projection_theorem.py), section 1."),
+        ("footing", "x has the covariance P. What is the covariance of C x for a fixed matrix C?",
+         "C P Cᵀ", ["Cᵀ P C", "C² P"],
+         r"$\operatorname{Cov}(Cx) = E[C x x^\top C^\top] = C P C^\top$. The answer $C^\top P C$ puts the transpose on the wrong side. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        ("footing", "One reading of a 2D position arrives. What does BLUE give?",
+         "No unique estimate", ["An estimate with zero error", "An estimate of both coordinates"],
+         r"BLUE needs $C^\top Q^{-1} C$ to have an inverse. One reading makes it rank 1 for 2 unknowns. "
+         "If this was new, read [Weighted least squares and BLUE](03_blue_weighted_least_squares.py), section 1."),
+        (1, "The prior has std 2 m along 30° and 0.5 m across. One reading with σ = 0.3 m arrives. "
+            "Which direction lowers the trace of the error covariance most?",
+         "30°, along the corridor", ["120°, across the corridor", "Every direction does the same"],
+         "A reading shrinks the ellipse only along its own direction, so it pays to measure where the prior is weakest. "
+         "At 30° the trace falls from 4.25 m² to 0.338 m², at 120° only to 4.07 m². "
+         "The answer 120° confirms what the robot already knows."),
+        (1, "e = x̂ - x is the MVE error and y a reading. What is E[e y]?",
+         "0", ["The variance of y", "The variance of e"],
+         r"With $\langle u, v\rangle = E[uv]$ (T2), the projection theorem (T1) makes the error orthogonal to every reading. "
+         "If E[e y] were not 0, a multiple of y could still remove some of the error."),
+        (2, "Three readings, and you raise the prior scale s to 10⁴. Which covariance does MVE approach?",
+         "The BLUE covariance", ["The prior covariance", "The zero matrix"],
+         r"In information form the covariance is $(P^{-1} + C^\top Q^{-1} C)^{-1}$. As $s$ grows, $P^{-1} \to 0$. "
+         "The answer 'prior covariance' assumes a large prior dominates. A weak prior adds almost no information."),
+        (2, "One reading, two unknowns. Which estimator still gives an answer?",
+         "MVE only", ["BLUE only", "Both of them", "Neither of them"],
+         r"MVE needs only $C P C^\top + Q > 0$. The prior covers the direction that the reading does not see. "
+         r"BLUE needs as many independent readings as unknowns."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_projection_gain_matches_monte_carlo_gram_matrices():
     # 400,000 seeded draws. Sample Gram matrix and cross terms, then the normal equations; tolerance about 5 standard errors.
     P = prior_cov()
@@ -198,6 +308,43 @@ def test_one_reading_is_enough_for_mve_but_not_for_blue():
     assert np.all(np.isfinite(K)) and np.trace(S) < np.trace(prior_cov())
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the covariance C P C^T, BLUE with one reading.
+    P = prior_cov()
+    C1, Q1 = reading_set(1)
+    x, _ = draw(P, Q1, 200_000, seed=12)
+    Cm = np.array([[1.0, 2.0], [0.5, -1.0]])
+    # 200,000 seeded draws: entries of the sample covariance have a relative standard error near 0.5 %;
+    # the 5 % tolerance fails a correct formula with a probability far below 1e-9.
+    assert np.allclose(np.cov((x @ Cm.T).T), Cm @ P @ Cm.T, rtol=0.05, atol=0.05)
+    assert blue_cov(C1, Q1) is None
+    # Section 1: the best direction is 30 deg with trace 0.338 m^2; 120 deg gives 4.07 m^2; the prior has 4.25 m^2.
+    angles = np.arange(0.0, 180.0, 1.0)
+    tr = trace_vs_angle(P, 0.3, angles)
+    assert angles[np.argmin(tr)] == 30.0 and abs(float(np.min(tr)) - 0.338) < 5e-4
+    assert abs(float(trace_vs_angle(P, 0.3, [120.0])[0]) - 4.07) < 5e-3 and abs(np.trace(P) - 4.25) < 1e-12
+    # Section 1: E[e y^T] = K G - P C^T = 0, exactly.
+    C2, Q2 = reading_set(2)
+    K, _ = mve(C2, P, Q2)
+    assert np.allclose(K @ (C2 @ P @ C2.T + Q2) - P @ C2.T, 0.0, atol=1e-12)
+    # Section 2: with three readings and s = 10^4 MVE is within 1e-5 of BLUE; with one reading only MVE exists.
+    C3, Q3 = reading_set(3)
+    assert np.max(np.abs(mve(C3, prior_cov(1e4), Q3)[1] - blue_cov(C3, Q3))) < 1e-5
+    assert np.all(np.isfinite(mve(C1, P, Q1)[0]))
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -241,12 +388,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. MVE projects each unknown on the span of the readings
 
-    Zero-mean random variables form an inner product space with $\langle u, v\rangle = E[uv]$. The squared norm $\langle u, u\rangle$ is the variance.
-    So the minimum variance estimate of $x_i$ is the point of $\operatorname{span}\{y_1, \dots, y_m\}$ closest to $x_i$: a projection.
-    The normal equations need the Gram matrix $G_{jk} = E[y_j y_k] = (C P C^\top + Q)_{jk}$ and the cross terms $E[y_j\,x] = C_j P$.
+    One range reading arrives. How should the robot blend it with its prediction? It wants the error with the smallest variance.
+    Zero-mean random variables form an inner product space with $\langle u, v\rangle = E[uv]$ (T2). The squared norm $\langle u, u\rangle$ is the variance.
+    So the smallest variance is a shortest distance, and the projection theorem answers it (T1).
+    The minimum variance estimate of $x_i$ is the point of $\operatorname{span}\{y_1, \dots, y_m\}$ closest to $x_i$: a projection.
+    By linearity of expectation (T3), the normal equations need the Gram matrix $G_{jk} = E[y_j y_k] = (C P C^\top + Q)_{jk}$ and the cross terms $E[y_j\,x] = C_j P$.
     The result is $\hat x = K y$ with $K = P C^\top (C P C^\top + Q)^{-1}$. The error $\hat x - x$ is orthogonal to every reading: $E[(\hat x - x)\,y^\top] = 0$.
     Its covariance is $P - K C P$. The part $K C P$ is what the reading is worth.
     """)
@@ -379,9 +571,23 @@ def _(mo, one1):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_projection = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_projection])
+    return (check_projection,)
+
+
+@app.cell(hide_code=True)
+def _(check_projection, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_projection.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. MVE and BLUE: what the prior adds
 
+    Section 1 used a prior. BLUE in [notebook 03](03_blue_weighted_least_squares.py) used none. How do the two relate?
     The matrix inversion lemma turns the MVE covariance into the information form $(P^{-1} + C^\top Q^{-1} C)^{-1}$.
     The prior information $P^{-1}$ and the reading information $C^\top Q^{-1} C$ add.
     BLUE uses the readings alone: its covariance is $(C^\top Q^{-1} C)^{-1}$. It needs at least as many independent readings as unknowns.
@@ -517,18 +723,33 @@ def _(fade, fade2, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_prior = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_prior])
+    return (check_prior,)
+
+
+@app.cell(hide_code=True)
+def _(check_prior, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_prior.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: MVE from the normal equations": mo.md(r"""
+            Why one unknown at a time? The projection theorem (T1) works on one vector, and the rows of $K$ stack afterwards.
             Fix one unknown $x_i$. Its estimate is $\hat x_i = \sum_j \alpha_j y_j$, the projection of $x_i$ on the span of the readings.
             The normal equations read $G\alpha = \beta$ with $G_{jk} = E[y_j y_k]$ and $\beta_j = E[y_j x_i]$.
-            Insert $y = Cx + \varepsilon$ and use $E[\varepsilon x^\top] = 0$: $G = C P C^\top + Q$ and $\beta = C P e_i$.
+            Insert $y = Cx + \varepsilon$, use linearity (T3) and $E[\varepsilon x^\top] = 0$: $G = C P C^\top + Q$ and $\beta = C P e_i$.
             So $\alpha^\top = e_i^\top P C^\top G^{-1}$. Stack the rows for all $i$: $K = P C^\top (C P C^\top + Q)^{-1}$.
             The readings are independent vectors in this space exactly when $G > 0$; that is the only condition.
             Test: `test_projection_gain_matches_monte_carlo_gram_matrices` builds $G$ and $\beta$ from samples.
             Source: textbook pages 94 to 96.
             """),
             "Derivation: the error covariance and the Pythagoras rule": mo.md(r"""
+            Why compute the covariance? It says what the reading is worth, and it shows why no other gain wins.
             The error is $\hat x - x = (KC - I)\,x + K\varepsilon$, so its covariance is $(KC - I)P(KC - I)^\top + KQK^\top$.
             With the MVE gain this simplifies to $P - KCP = P - PC^\top G^{-1} CP$: the Schur complement of $G$ in the joint covariance of $(x, y)$.
             For any other gain $K + D$ the trace grows by exactly $\operatorname{tr}(D\,G\,D^\top) \ge 0$. The cross term vanishes, because the error is orthogonal to $y$.
@@ -536,6 +757,7 @@ def _(mo):
             Source: textbook Theorem 5.27 (page 96) and Remark 5.28 (page 97).
             """),
             "Derivation: information form and the limit BLUE": mo.md(r"""
+            Why the information form? It shows the prior and the readings as two terms that add, so the prior can fade.
             The matrix inversion lemma gives $P - PC^\top (CPC^\top + Q)^{-1} CP = (P^{-1} + C^\top Q^{-1} C)^{-1}$ when $P > 0$ and $Q > 0$.
             Replace $P$ by $sP$. As $s \to \infty$, $(sP)^{-1} \to 0$ and the covariance tends to $(C^\top Q^{-1} C)^{-1}$, the BLUE covariance.
             Tests: `test_information_form_equals_covariance_form`, `test_mve_tends_to_blue_as_the_prior_fades`, `test_one_reading_is_enough_for_mve_but_not_for_blue`.

@@ -225,6 +225,128 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Temperature divides the logits",
+         "At temperature T, the sampler gives token k the probability exp(z_k / T) divided by the sum of all exp(z_j / T). "
+         "T = 1 gives the model itself."),
+        ("T2", "Mean of one-hot is the distribution",
+         "For a token y drawn from a distribution p, the mean of the one-hot vector e_y is p."),
+        ("T3", "Covariance: mean product minus product",
+         "The covariance of two random variables is the mean of their product minus the product of their means."),
+        ("T4", "Independent means multiply",
+         "The mean of a product of independent random variables is the product of their means."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("P", "Token push: sampler minus model", ["T1", "T2"]),
+        ("G", "Group push: covariance sets the sign", ["P", "T3", "T4"]),
+        ("C", "Cures: match or reweight the sampler", ["P", "T4"]),
+        ("D", "Sample without a hidden drift", ["G", "C"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Two tokens have the logits 2 and 1. The sampler uses T = 0.5. What probability does the first token get?",
+         "0.88", ["0.73", "0.62", "1.00"],
+         r"The sampler divides the logits by $T$: $e^{4} / (e^{4} + e^{2}) = 0.88$. "
+         "The answer 0.73 ignores the temperature, and 0.62 multiplies by T instead of dividing. "
+         "A low temperature sharpens, but every token keeps a chance, so 1.00 is wrong. "
+         "If this was new, read [Soft RL and entropy](../rl/09_soft_rl_entropy.py), section 1."),
+        ("footing", "A model gives three tokens the probabilities 0.5, 0.3 and 0.2. The sampler draws token 1. "
+         "What is the slope of its log-probability for its own logit?",
+         "+0.5", ["+1.0", "+2.0", "-0.5"],
+         r"The slope of $\log \pi(y)$ for the logits is $e_y - \pi$, so it is $1 - 0.5 = 0.5$ on the drawn token. "
+         r"The answer 1.0 forgets the $-\pi$ part. The answer 2.0 is $1/p$, the slope for the probability, not the logit. "
+         "If this was new, read [Supervised fine-tuning](01_sft_masked_cross_entropy.py), section 2."),
+        ("footing", "A group of four answers gets the rewards 1, 0, 0 and 1. What is the advantage of a wrong answer?",
+         "-0.5", ["0.0", "-1.0"],
+         "The advantage is the reward minus the group mean: 0 - 0.5 = -0.5. "
+         "The answer 0.0 takes the reward itself, so a wrong answer would teach nothing. "
+         "If this was new, read [GRPO](04_grpo_group_advantage.py), section 1."),
+        (1, "The sampler uses T = 0.7, and the loss uses log pi_1. What ratio r does the first update log?",
+         "1.000", ["0.700", "1.429"],
+         r"The ratio compares the trainer with the generator. At the first update both have the same weights and report $\log \pi_1$. "
+         "So r = 1 for every token. The answer 1.429 = 1 / 0.7 assumes that the ratio sees the temperature."),
+        (1, "The sampler uses T = 0.7, and the loss uses log pi_1. What does the mean push alone do to the model?",
+         "It makes the model sharper", ["It makes the model more random", "It leaves the model unchanged"],
+         r"The mean push $\pi_T - \pi_1$ raises the tokens that the sampler favors (T1, T2). For $T < 1$ these are the likely ones. "
+         "The push is 0 only at T = 1, so the model does not stay unchanged."),
+        (2, "The success rate is 0.5. Right answers have 300 tokens, and wrong ones 400. What is Cov(R, L)?",
+         "-25 tokens", ["+25 tokens", "-50 tokens", "-100 tokens"],
+         r"$\operatorname{Cov}(R, L) = s(1-s)(\ell_r - \ell_w) = 0.5 \cdot 0.5 \cdot (300 - 400) = -25$. "
+         "The answer +25 swaps the two lengths. The answers -50 and -100 drop one or both factors of s(1 - s)."),
+        (2, "T = 0.7, and the wrong answers are longer than the right ones. Which way does the length push move the entropy?",
+         "Up: the model becomes more random", ["Down: the model becomes sharper", "Nowhere: the length push is 0"],
+         r"Longer wrong answers make $\operatorname{Cov}(R, L) < 0$ (T3). This factor turns the sharpening push of section 1 around. "
+         "The length push is 0 only at T = 1 or with equal lengths."),
+        (3, "Each sampled token gets the weight pi_1 / pi_T, without a cap. What is the mean push now?",
+         "0 for every token", ["The same push as without the weight", "The push with the opposite sign"],
+         r"The weight turns a mean under $\pi_T$ into a mean under $\pi_1$. "
+         r"Under $\pi_1$ the mean of $e_y - \pi_1$ is 0 (T2). A weight does not flip a sign: it only rescales each token."),
+        (3, "A clip with h = 1.2 acts in each of 50 batches. By what factor can a token's probability grow at most?",
+         "About 9,100", ["Exactly 1.2", "About 60"],
+         "Each batch starts again at r = 1 with a new generator. The clip limits one batch to 1.2, and 50 batches to 1.2^50. "
+         "The answer 1.2 assumes that one clip holds for the whole run. The answer 60 adds where the factors multiply."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_token_push_matches_the_mean_of_finite_differences():
     # Exact mean over the vocabulary of a central difference of log softmax(z)[y]. No randomness in the check itself.
     rng, d = np.random.default_rng(0), 1e-6
@@ -363,6 +485,43 @@ def test_the_toy_loop_drifts_only_when_the_temperature_is_not_1():
     assert cold[-1]["success"] < 0.5 * cold[0]["success"] and cold[-1]["entropy"] > cold[0]["entropy"]
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Every check is exact arithmetic or a deterministic helper, so none fails by chance.
+    # Footing: T = 0.5 gives 0.88; T ignored gives 0.73; T multiplied gives 0.62.
+    assert [round(float(softmax([2.0, 1.0], t)[0]), 2) for t in (0.5, 1.0, 2.0)] == [0.88, 0.73, 0.62]
+    # Footing: the slope of log pi(y) for the logits is e_y - pi; a central difference agrees. 1/p = 2.0 is the other slope.
+    z, d = np.log([0.5, 0.3, 0.2]), 1e-6
+    slope = (math.log(softmax(z + [d, 0, 0])[0]) - math.log(softmax(z - [d, 0, 0])[0])) / (2 * d)
+    assert abs(slope - 0.5) < 1e-8 and abs((np.eye(3)[0] - softmax(z))[0] - 0.5) < 1e-12 and abs(1.0 / 0.5 - 2.0) < 1e-12
+    # Footing: rewards 1, 0, 0, 1 give a wrong answer the advantage -0.5.
+    rewards = np.array([1.0, 0.0, 0.0, 1.0])
+    assert abs((rewards - rewards.mean())[1] + 0.5) < 1e-12
+    # Section 1: the ratio of two equal log pi_1 is 1, and 1 / 0.7 rounds to 1.429; the mean push at T = 0.7 sharpens.
+    logits = toy_logits()
+    assert all(math.exp(math.log(p) - math.log(p)) == 1.0 for p in softmax(logits)) and round(1.0 / 0.7, 3) == 1.429
+    assert entropy_slope(logits, token_push(logits, 0.7)) < 0.0
+    # Section 2: Cov(R, L) = 0.5 * 0.5 * (300 - 400) = -25; the length push at T = 0.7 with longer wrong answers adds entropy.
+    assert abs(reward_length_cov(0.5, 300, 400) + 25.0) < 1e-12 and abs(0.5 * (300 - 400) + 50.0) < 1e-12
+    assert entropy_slope(logits, group_push(logits, 0.7, 8, reward_length_cov(0.6, 310, 420))) > 0.0
+    # Section 3: the uncapped weight leaves no mean push; a clip of 1.2 over 50 batches allows 1.2^50, about 9,100.
+    assert np.max(np.abs(importance_push(logits, 0.7, 1e9))) < 1e-12
+    h, n = clip_example()["high"], clip_example()["batches"]
+    assert round(h**n, -2) == 9100.0 and abs(h * n - 60.0) < 1e-9
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -440,19 +599,64 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. One token: the sampler and the loss use two policies
 
-    The generator draws each token from the softmax of the logits at temperature $T$:
+    Our run at $T = 0.7$ got worse, but its ratio stayed near 1. Where does the temperature enter the update?
+    Start with a single token. The generator draws it from the softmax of the logits at temperature $T$ (T1):
 
     $$\pi_T(k) = \frac{e^{z_k/T}}{\sum_j e^{z_j/T}}.$$
 
     For $T < 1$ the likely tokens become even more likely. For $T = 1$ this is the model itself, $\pi_1$.
-    A loss that uses the log-probabilities at temperature 1 has this gradient for the logits:
+    The loss sees only $\log \pi_1(y)$ of the drawn token. Its gradient for the logits follows from T1 (first derivation):
 
     $$\frac{\partial \log \pi_1(y)}{\partial z} = e_y - \pi_1.$$
 
-    Here $e_y$ is 1 at token $y$ and 0 elsewhere. Take the mean over the tokens that the generator draws:
+    Here $e_y$ is 1 at token $y$ and 0 elsewhere. One token is noise, but a batch holds many.
+    So the mean over the drawn tokens decides the drift. The mean of $e_y$ is $\pi_T$ (T2):
 
     $$\bar c = \mathbb{E}_{y \sim \pi_T}\big[e_y - \pi_1\big] = \pi_T - \pi_1.$$
 
@@ -572,18 +776,34 @@ def _(mo, token_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_token = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_token])
+    return (check_token,)
+
+
+@app.cell(hide_code=True)
+def _(check_token, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_token.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _t = toy()
     mo.md(rf"""
     ## 2. One group: the length of the answers sets the size and the sign
 
-    GRPO multiplies the push of every token of answer $i$ by the advantage $A_i = R_i - \bar R$ of notebook 04.
+    Section 1 found a push in every sampled token. But GRPO does not train on bare tokens.
+    It multiplies the push of every token of answer $i$ by the advantage $A_i = R_i - \bar R$ of notebook 04.
+    Does the push survive this weighting, and which way does it point?
+    Why split the gradient? One part depends on the drawn token, and the other part does not.
     Split each token gradient in two parts: $e_y - \pi_1 = (e_y - \pi_T) + (\pi_T - \pi_1)$.
     The first part has the mean 0 under the sampler. It carries what the reward teaches.
     The second part does not depend on the sampled token. Let every position have the same logits $z$. Then a group gives
 
     $$\sum_{{i=1}}^{{G}} A_i \sum_{{t=1}}^{{L_i}} (e_{{y_{{it}}}} - \pi_1) = \underbrace{{\sum_i A_i \sum_t (e_{{y_{{it}}}} - \pi_T)}}_{{\text{{what the reward teaches}}}} + \underbrace{{\Big(\sum_i A_i L_i\Big)(\pi_T - \pi_1)}}_{{\text{{length push}}}}.$$
 
-    The mean of the last factor is $(G - 1)\operatorname{{Cov}}(R, L)$. For a reward of 1 (right) or 0 (wrong) with the success rate $s$:
+    The answers of a group are independent (T4). So the mean of the last factor is $(G - 1)\operatorname{{Cov}}(R, L)$ (T3, second derivation). For a reward of 1 (right) or 0 (wrong) with the success rate $s$:
 
     $$\operatorname{{Cov}}(R, L) = s\,(1 - s)\,(\ell_r - \ell_w),$$
 
@@ -744,8 +964,24 @@ def _(group_widget, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_group = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_group])
+    return (check_group,)
+
+
+@app.cell(hide_code=True)
+def _(check_group, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_group.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Three cures and their price
+
+    Sections 1 and 2 trace the drift to one mismatch: the sampler uses $\pi_T$, and the loss uses $\pi_1$.
+    So a cure must remove the mismatch on one side. Three cures do, and each one has a price:
 
     | Cure | Mean push of a sampled token | Price |
     |---|---|---|
@@ -758,9 +994,9 @@ def _(mo):
     Greedy evaluation picks the largest logit, so it gives the same answer for every $T$.
     Sampling at $T$ after the training reproduces the trained policy. Sampling at $T = 1$ gives a more random policy than the trained one, if $T < 1$.
 
-    The third cure keeps the loss at temperature 1. The weight $w$ makes a token drawn from $\pi_T$ count as if $\pi_1$ had drawn it.
+    The third cure keeps the loss at temperature 1. The weight $w$ makes a token drawn from $\pi_T$ count as if $\pi_1$ had drawn it (T2).
     The weight only repairs the push of the drawn tokens. The groups and their advantages still describe the sampler.
-    An exact repair of a whole answer needs the product of its token weights. Its variance grows with the length $L$.
+    An exact repair of a whole answer needs the product of its token weights. Its variance grows with the length $L$ (T4).
     """)
     return
 
@@ -895,6 +1131,19 @@ def _(cure_widget, mo):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    check_cures = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_cures])
+    return (check_cures,)
+
+
+@app.cell(hide_code=True)
+def _(check_cures, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_cures.value)})
+    return
+
+
+@app.cell(hide_code=True)
 def _(ObservablePlot, mo):
     _runs, _logs = measured_runs(), measured_logs()
 
@@ -976,29 +1225,33 @@ def _(mo):
     mo.accordion(
         {
             "Derivation: the mean push of one token": mo.md(r"""
+            Why differentiate $\log \pi_1$? The loss uses it, so its slope sets the push on each logit.
             Write $\log \pi_1(y) = z_y - \log \sum_j e^{z_j}$. The derivative for $z_k$ is $\mathbf 1[k = y] - \pi_1(k)$.
             So $\partial \log \pi_1(y)/\partial z = e_y - \pi_1$.
 
+            Why a mean under $\pi_T$? The generator, not the model, chooses the tokens.
             The generator draws $y$ with the probability $\pi_T(y)$. The mean of $e_y$ is then $\sum_y \pi_T(y)\, e_y = \pi_T$.
             So the mean push is $\pi_T - \pi_1$. For $T = 1$ it is 0: this is the well-known fact $\mathbb{E}_\pi[\nabla \log \pi] = 0$.
 
-            The ratio $r = \exp(\log \pi_\theta(y) - \log \pi_{old}(y))$ uses two numbers at temperature 1.
+            Why does the usual alarm stay silent? The ratio $r = \exp(\log \pi_\theta(y) - \log \pi_{old}(y))$ uses two numbers at temperature 1.
             At the first update both come from the same weights, so $r = 1$ for every token. The temperature enters neither number.
 
-            `mean_logprob` has the mean $\sum_k \pi_T(k) \log \pi_1(k)$.
+            Why watch `mean_logprob`? It is a logged number that mixes both policies. It has the mean $\sum_k \pi_T(k) \log \pi_1(k)$.
             Add and subtract $\sum_k \pi_T(k) \log \pi_T(k)$: the result is $-H(\pi_T) - \mathrm{KL}(\pi_T \,\|\, \pi_1)$.
 
             `test_token_push_matches_the_mean_of_finite_differences` builds the mean from numerical slopes of $\log \pi_1(y)$.
             """),
             "Derivation: the push of one group": mo.md(r"""
+            Why split? The second part does not depend on the drawn token, so it adds up over a whole answer.
             Split $e_y - \pi_1 = (e_y - \pi_T) + (\pi_T - \pi_1)$. With the same logits at every position, the second part is a constant vector.
             Its sum over answer $i$ is $L_i (\pi_T - \pi_1)$. So the second sum of the group is $(\sum_i A_i L_i)(\pi_T - \pi_1)$, exactly.
 
-            The answers of a group are independent and have the same distribution. With $\bar R = \frac1G \sum_j R_j$:
+            Why does a covariance appear? The answers of a group are independent and have the same distribution.
+            So $\mathbb{E}[R_i L_j] = \mathbb{E}[R]\,\mathbb{E}[L]$ for $i \ne j$ (T4). With $\bar R = \frac1G \sum_j R_j$:
 
             $$\mathbb{E}\Big[\sum_i (R_i - \bar R) L_i\Big] = G\,\mathbb{E}[RL] - \tfrac1G\big(G\,\mathbb{E}[RL] + G(G-1)\,\mathbb{E}[R]\,\mathbb{E}[L]\big) = (G-1)\operatorname{Cov}(R, L).$$
 
-            For $R \in \{0, 1\}$: $\mathbb{E}[RL] = s\,\ell_r$ and $\mathbb{E}[L] = s\,\ell_r + (1-s)\,\ell_w$, so $\operatorname{Cov}(R, L) = s(1-s)(\ell_r - \ell_w)$.
+            The last step is the covariance (T3). For $R \in \{0, 1\}$: $\mathbb{E}[RL] = s\,\ell_r$ and $\mathbb{E}[L] = s\,\ell_r + (1-s)\,\ell_w$, so $\operatorname{Cov}(R, L) = s(1-s)(\ell_r - \ell_w)$.
 
             The first sum: $e_y - \pi_T = T\,\partial \log \pi_T(y)/\partial z$. The sum over an answer is $T$ times the score of the whole answer under the sampler.
             Its mean is 0, also when the length depends on the tokens. Put this sum in place of $L_i$ above.
@@ -1010,6 +1263,7 @@ def _(mo):
             sums over all $2^G$ outcomes of a group.
             """),
             "Derivation: the toy loop": mo.md(rf"""
+            Why a toy? It shows the loop alone: fixed lengths, one rule for the reward, and no sampling noise.
             In the toy, an answer is right if its first $K = {_t["decisive"]}$ tokens are token 1. With $a = \pi_T(1)$, the success rate is $s = a^K$.
             The gradient of $\pi_T(1)$ for the logits is $\frac1T\, a\,(e_1 - \pi_T)$. So $T \nabla_z s = K s\,(e_1 - \pi_T)$, and the mean update of a group is
 
@@ -1021,6 +1275,7 @@ def _(mo):
             `test_the_toy_loop_drifts_only_when_the_temperature_is_not_1` checks that the length part is 0 at $T = 1$, and that the loop drifts at $T = 0.7$.
             """),
             "Derivation: the push makes the model sharper or more random": mo.md(r"""
+            Why the entropy? Sharper or more random is a statement about the entropy, so take its slope along the push.
             The entropy $H = -\sum_k p_k \log p_k$ with $p = \operatorname{softmax}(z)$ has the gradient $-p \odot (z - \bar z)$, where $\bar z = \sum_k p_k z_k$.
             A move of the logits along $d$ changes $H$ at the rate $-\sum_k p_k (z_k - \bar z)\, d_k$.
 
@@ -1030,19 +1285,22 @@ def _(mo):
             `test_entropy_slope_matches_finite_differences_and_has_the_sign_of_t_minus_1` runs this search.
             """),
             "Derivation: the three cures": mo.md(r"""
+            Why does each cure work? Each one makes the policy of the loss match the policy of the sampler, on average.
             Loss at temperature $T$: $\partial \log \pi_T(y)/\partial z = (e_y - \pi_T)/T$. Its mean under $\pi_T$ is 0.
             The largest entry of $z/T$ is the largest entry of $z$, so greedy decoding does not change.
             `test_a_loss_at_temperature_t_has_no_mean_push_and_keeps_the_greedy_token` checks both with numerical slopes.
 
-            Weight on each token: $\sum_y \pi_T(y)\,\frac{\pi_1(y)}{\pi_T(y)}\,(e_y - \pi_1) = \sum_y \pi_1(y)(e_y - \pi_1) = 0$.
+            Weight on each token: the weight turns a mean under $\pi_T$ into a mean under $\pi_1$. T2 does the rest.
+            $\sum_y \pi_T(y)\,\frac{\pi_1(y)}{\pi_T(y)}\,(e_y - \pi_1) = \sum_y \pi_1(y)(e_y - \pi_1) = 0$.
             With a cap, the tokens with $\pi_1/\pi_T > C$ keep a part of their push.
 
+            Why does the variance grow with $L$? The tokens are independent, so the mean of the squared product is a product (T4).
             A whole answer of $L$ independent tokens has the weight $W = \prod_t w_t$ with $\mathbb{E}[W] = 1$ and
             $\mathbb{E}[W^2] = (\sum_k \pi_1(k)^2/\pi_T(k))^L = (1 + \chi^2)^L$.
             Kish's effective sample size of $n$ answers then goes to $n / (1 + \chi^2)^L$.
             `test_importance_weights_by_simulation_and_by_enumeration` checks the cap by simulation and the variance over all $V^L$ answers.
 
-            The clip: in batch $n$ the generator has the weights that the trainer had after batch $n-1$. So $r$ starts at 1.
+            Why does the clip not stop the drift? In batch $n$ the generator has the weights that the trainer had after batch $n-1$. So $r$ starts at 1.
             Within the batch the clip stops a token with $A > 0$ once $r > h$ (notebook 05). Over $N$ batches the probability can grow by up to $h^N$.
             """),
         }

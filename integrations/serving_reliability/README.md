@@ -44,44 +44,19 @@ The section [Scope of the numbers](#scope-of-the-numbers) tells how to read them
 
 ## Core Architecture
 
-```mermaid
-flowchart LR
-    subgraph JOB["One Slurm job, one node"]
-        EXP["experiment.py<br/>stages and fault injection"]
-        subgraph LOAD["loadgen.py"]
-            C1["client processes<br/>closed loop or paced<br/>retry and failover"]
-        end
-        subgraph FLEET["one replica for each GPU"]
-            SUP["supervisor.py<br/>probe /readyz, start, kill"]
-            SRV["server.py<br/>event loop + model worker<br/>dynamic batching"]
-            SUP -->|"spawn, SIGKILL"| SRV
-            SRV -->|"/readyz"| SUP
-        end
-        MON["monitor.py<br/>nvidia-smi, /proc, /metrics"]
-        C1 -->|"POST /act"| SRV
-        EXP -->|"SIGKILL, SIGSTOP"| SRV
-        EXP --> C1
-        MON -.->|"samples"| SRV
-    end
-    EXP --> RES["results/*.json"]
-    MON --> RES
-    C1 --> RES
-    RES --> REP["report.py<br/>figures, summary.md, portfolio.html"]
-```
+<p align="center">
+  <img src="assets/flow_int-serving-architecture.png" alt="One Slurm job on one node. experiment.py runs the stages and injects faults: it starts the clients and sends SIGKILL or SIGSTOP to the servers. The client processes of loadgen.py run a closed loop or a paced loop with retry and failover and send POST /act. monitor.py samples nvidia-smi, /proc and /metrics of the servers. The fleet has one replica for each GPU: supervisor.py probes /readyz, starts and kills server.py, which has an event loop, a model worker and dynamic batching. experiment.py, the clients and monitor.py write results/*.json, and report.py makes the figures, summary.md and portfolio.html." width="600">
+</p>
+
+*Read from the left: the experiment, the clients and the monitor each act on the server and write the results; the supervisor and the server form one replica for each GPU.*
 
 The supervisor is a state machine. Tests drive it with numbers, without a process or a socket.
 
-```mermaid
-stateDiagram-v2
-    [*] --> STARTING: spawn
-    STARTING --> READY: /readyz answers 200
-    STARTING --> BACKOFF: process ends, or start timeout (kill)
-    READY --> BACKOFF: process ends (crash)
-    READY --> BACKOFF: 3 failed probes in a row (hang, kill)
-    BACKOFF --> STARTING: wait is over (spawn)
-    BACKOFF --> FAILED: more than 5 restarts in 60 s
-    FAILED --> [*]
-```
+<p align="center">
+  <img src="assets/flow_int-serving-supervisor-states.png" alt="spawn starts a replica in STARTING. When /readyz answers 200, it goes to READY. A process that ends, or a start timeout (kill), goes from STARTING to BACKOFF. From READY, a process that ends (crash) or 3 failed probes in a row (hang, kill) go to BACKOFF. When the wait is over, BACKOFF spawns again and goes to STARTING. More than 5 restarts in 60 s go from BACKOFF to FAILED, the end." width="920">
+</p>
+
+*Read from left to right. The arrow above the row is a failed start, the arrow under it is the next spawn after the wait, and more than 5 restarts in 60 s end in FAILED.*
 
 | File | Content |
 |---|---|

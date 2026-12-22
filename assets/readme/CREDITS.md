@@ -31,12 +31,11 @@ Source: <https://www.blender.org/about/license/>. Thus `tools/hero_render_blende
 
 ## How the picture is made
 
-```mermaid
-flowchart LR
-    A["tools/hero_arm_apple.py<br/>MuJoCo physics, 11.7 s simulated"] -->|"logs/hero/so100_apple_scene.npz<br/>meshes and poses of each frame"| B["tools/hero_render_blender.py<br/>Blender Cycles, last frame"]
-    B --> C["assets/readme/so100_apple.jpg"]
-    A --> D["so100_apple_grasp.json<br/>so100_apple_sweep.json"]
-```
+<p align="center">
+  <img src="flow_credits-hero-picture.png" alt="tools/hero_arm_apple.py simulates 11.7 s of MuJoCo physics and writes so100_apple_scene.npz with the meshes and poses of each frame, and the JSON files so100_apple_grasp.json and so100_apple_sweep.json. tools/hero_render_blender.py renders the last frame with Blender Cycles into assets/readme/so100_apple.jpg." width="710">
+</p>
+
+*Read from left to right: the simulation writes the scene file and the JSON results; Blender renders the picture.*
 
 1. The arm starts in the `home` pose of the model. The apple lies on the block.
 2. Inverse kinematics gives joint angles for a level gripper: the fingers and the closing direction are parallel to the table.

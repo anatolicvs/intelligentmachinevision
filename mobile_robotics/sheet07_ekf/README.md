@@ -20,15 +20,11 @@ These tangents are the Jacobians $G_t$ and $H_t$. You derive both, write the two
 | Time | About 2 hours |
 | After this sheet | You can derive a Jacobian, check it with finite differences, run an EKF, and test its consistency with NEES. |
 
-```mermaid
-flowchart LR
-    B0["belief N(mu, Sigma)<br/>at t-1"] --> P["prediction<br/>mu_bar = g(u, mu)<br/>Sigma_bar = G Sigma G^T + Q"]
-    U["odometry u_t<br/>(rot1, trans, rot2)"] --> P
-    P --> C["correction<br/>K = Sigma_bar H^T (H Sigma_bar H^T + R)^-1<br/>mu = mu_bar + K (z - h(mu_bar))"]
-    Z["ranges z_t to known landmarks"] --> C
-    C --> B1["belief N(mu, Sigma)<br/>at t"]
-    B1 --> B0
-```
+<p align="center">
+  <img src="assets/flow_mr-s07-ekf.png" alt="The belief N(mu, Sigma) at t-1 and the odometry u_t (rot1, trans, rot2) give the prediction mu_bar = g(u, mu) and Sigma_bar = G Sigma G^T + Q. The ranges z_t to known landmarks give the correction K = Sigma_bar H^T (H Sigma_bar H^T + R)^-1 and mu = mu_bar + K (z - h(mu_bar)). The result is the belief N(mu, Sigma) at t, which starts the next step." width="920">
+</p>
+
+*Read from left to right: the odometry joins the prediction, the ranges join the correction, and the arrow above the row starts the next step.*
 
 ### Noise names: Q and R
 

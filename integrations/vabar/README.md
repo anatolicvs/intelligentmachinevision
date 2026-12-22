@@ -29,18 +29,11 @@ The paper calls this agentic robotics (paper I).
 | Systems in the paper | a graph that a person wrote, Claude Code, and GaP with a graph of its own | paper VII-C, Table II |
 | Outputs | success rate, cycle time, and the source of each failure | paper VII-B |
 
-```mermaid
-flowchart LR
-    T["Task class<br/>(E, R, A, O, p, S)"] --> P["Sampler<br/>level + seed"]
-    P --> I["30 frozen instances"]
-    I --> X["Robot program<br/>(code or skill graph)"]
-    X --> Rec["Execution record<br/>s, o, estimate, a, contacts, event"]
-    Rec --> S["Success condition S"]
-    S --> Rate["Success rate<br/>with an interval"]
-    Rec --> F["Failure source"]
-    F --> Ed["Editor: person or agent"]
-    Ed --> X
-```
+<p align="center">
+  <img src="assets/flow_int-vabar-loop.png" alt="A task class (E, R, A, O, p, S) goes to the sampler, which uses a level and a seed to make 30 frozen instances. The robot program, code or a skill graph, runs each instance and writes an execution record: s, o, the estimate, a, contacts and the event. The success condition S turns the records into a success rate with an interval. The failure source of a record goes to an editor, a person or an agent, who changes the robot program." width="920">
+</p>
+
+*Read the top row from left to right. The lower row is the repair loop: the failure source goes to an editor, who changes the robot program.*
 
 This lesson builds each box of the diagram in small Python files and runs it on a CPU.
 It reads the real task documents of upstream. It runs the upstream code on a GPU node.
@@ -111,32 +104,11 @@ Each number in a table below comes from a file in [`results/`](results/). [`repo
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart TB
-    subgraph upstream["third_party/VABAR (upstream, not changed)"]
-        docs["1,096 task documents"]
-        lay["layouts.py: sampler of tool hanging"]
-        run["python -m vabar bench"]
-    end
-    subgraph ours["integrations/vabar (ours)"]
-        td["taskdoc.py: reader"]
-        sm["sampler.py: levels, rejection sampling"]
-        wd["world.py: toy workcell, record, diagnosis"]
-        fb["feedback.py: three editors"]
-        sc["scoring.py: units, Wilson interval, Fisher test"]
-        gl["goal.py: leaves, hold"]
-        ex["experiments.py: E1 to E8"]
-        rp["report.py: tables of this file"]
-    end
-    docs --> td
-    lay -. "test oracle" .-> sm
-    run -- "slurms/vabar_routine.sh" --> ur["upstream_runs.py: collector"]
-    td --> ex
-    sm --> wd --> fb --> ex
-    sc --> ex
-    gl --> ex
-    ur --> ex --> res["results/*.json, figures/*.png"] --> rp
-```
+<p align="center">
+  <img src="assets/flow_int-vabar-files.png" alt="The upstream submodule third_party/VABAR stays unchanged: 1,096 task documents, layouts.py with the sampler of tool hanging, and the command python -m vabar bench, which runs on a GPU. Our taskdoc.py reads the task documents. Our sampler.py (levels, rejection sampling) uses layouts.py as a test oracle and feeds world.py (toy workcell, record, diagnosis) and feedback.py (three editors). slurms/vabar_routine.sh runs the upstream bench, and upstream_runs.py collects its output. experiments.py (E1 to E8) uses taskdoc.py, feedback.py, scoring.py (units, Wilson interval, Fisher test), goal.py (leaves, hold) and upstream_runs.py, and writes results/*.json and figures/*.png; report.py makes the tables of the README." width="920">
+</p>
+
+*Read from left to right. The frame holds the unchanged upstream files, the dashed arrow is a test oracle, and all other tiles are files of the lesson; experiments.py gathers their output.*
 
 | File | Content |
 |---|---|

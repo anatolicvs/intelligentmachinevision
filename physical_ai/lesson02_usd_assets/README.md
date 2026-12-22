@@ -31,18 +31,11 @@ Payloads decide what loads, variants decide which version composes, and instance
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart TB
-    S[session layer] --> A[app layer: your edits]
-    A --> R[source file: protected]
-    R --> SUB[its sublayers, first listed first]
-    SUB --> REF[references and payloads]
-    REF --> V[variant: one choice composes]
-    REF --> I[instances: one shared prototype]
-    S -.->|Ex 1: the strongest layer wins each value| A
-    REF -.->|Ex 2: payloads load on request| L[load set]
-    I -.->|Ex 3: prims grow with n, not with n times P| C[prim count]
-```
+<p align="center">
+  <img src="assets/flow_pai-l02-layers.png" alt="The session layer is the strongest, then the app layer with your edits, then the protected source file, then its sublayers (the first listed is the first), then references and payloads. From them a variant composes one choice, and instances share one prototype. Ex 1 shows that the strongest layer wins each value. Ex 2 shows that payloads load on request into a load set. Ex 3 shows that the prim count grows with n, not with n times P." width="920">
+</p>
+
+*Read from the strongest layer on the left to the weakest on the right; the dashed arrows lead to the results of Ex 2 and Ex 3.*
 
 | Term | Meaning in this lesson |
 |---|---|

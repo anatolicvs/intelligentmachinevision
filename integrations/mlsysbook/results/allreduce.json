@@ -1,0 +1,185 @@
+{
+ "meta": {
+  "kind": "allreduce",
+  "job": "26317654",
+  "node": "node-4c47",
+  "python": "3.12.16",
+  "date_utc": "2026-12-18T21:18:23Z",
+  "submodule_commit": "5d08bfc05fd8be79cfcd8481ade6a800cdb9242b",
+  "numpy": "2.5.5",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA H100 NVL",
+  "gpu_memory_gib": 93.09,
+  "sm_count": 132,
+  "gpus": [
+   "NVIDIA H100 NVL",
+   "NVIDIA H100 NVL"
+  ]
+ },
+ "world": 2,
+ "sweeps": {
+  "default": [
+   {
+    "bytes": 1024,
+    "ms": 0.021025920286774635,
+    "bus_bandwidth_gb_s": 0.048701792170500094
+   },
+   {
+    "bytes": 4096,
+    "ms": 0.020024321973323822,
+    "bus_bandwidth_gb_s": 0.20455124550317585
+   },
+   {
+    "bytes": 16384,
+    "ms": 0.020757760852575302,
+    "bus_bandwidth_gb_s": 0.7892951516476946
+   },
+   {
+    "bytes": 65536,
+    "ms": 0.021077120676636696,
+    "bus_bandwidth_gb_s": 3.109343112156896
+   },
+   {
+    "bytes": 262144,
+    "ms": 0.03344256058335304,
+    "bus_bandwidth_gb_s": 7.8386342261868975
+   },
+   {
+    "bytes": 1048576,
+    "ms": 0.06144127994775772,
+    "bus_bandwidth_gb_s": 17.066311133029505
+   },
+   {
+    "bytes": 4194304,
+    "ms": 0.16854014992713928,
+    "bus_bandwidth_gb_s": 24.886082051150527
+   },
+   {
+    "bytes": 16777216,
+    "ms": 0.5968223810195923,
+    "bus_bandwidth_gb_s": 28.11090289767341
+   },
+   {
+    "bytes": 67108864,
+    "ms": 2.3454079627990723,
+    "bus_bandwidth_gb_s": 28.61287463180201
+   },
+   {
+    "bytes": 268435456,
+    "ms": 9.30912971496582,
+    "bus_bandwidth_gb_s": 28.835719795422957
+   },
+   {
+    "bytes": 1073741824,
+    "ms": 36.980594635009766,
+    "bus_bandwidth_gb_s": 29.035277409614224
+   }
+  ],
+  "Ring": [
+   {
+    "bytes": 1024,
+    "ms": 0.02023616060614586,
+    "bus_bandwidth_gb_s": 0.05060248433139062
+   },
+   {
+    "bytes": 4096,
+    "ms": 0.020078079774975777,
+    "bus_bandwidth_gb_s": 0.2040035723488374
+   },
+   {
+    "bytes": 16384,
+    "ms": 0.019306879490613937,
+    "bus_bandwidth_gb_s": 0.8486094300202734
+   },
+   {
+    "bytes": 65536,
+    "ms": 0.019595520570874214,
+    "bus_bandwidth_gb_s": 3.3444378149059935
+   },
+   {
+    "bytes": 262144,
+    "ms": 0.033207040280103683,
+    "bus_bandwidth_gb_s": 7.894229590737302
+   },
+   {
+    "bytes": 1048576,
+    "ms": 0.06151103973388672,
+    "bus_bandwidth_gb_s": 17.046956197398412
+   },
+   {
+    "bytes": 4194304,
+    "ms": 0.1690988689661026,
+    "bus_bandwidth_gb_s": 24.80385602603165
+   },
+   {
+    "bytes": 16777216,
+    "ms": 0.5952140688896179,
+    "bus_bandwidth_gb_s": 28.18686062192412
+   },
+   {
+    "bytes": 67108864,
+    "ms": 2.340787172317505,
+    "bus_bandwidth_gb_s": 28.669357382695594
+   },
+   {
+    "bytes": 268435456,
+    "ms": 9.268899917602539,
+    "bus_bandwidth_gb_s": 28.960875442210252
+   },
+   {
+    "bytes": 1073741824,
+    "ms": 36.97418975830078,
+    "bus_bandwidth_gb_s": 29.04030706336013
+   }
+  ]
+ },
+ "fits": {
+  "default": {
+   "intercept_s": 3.3072443785024867e-05,
+   "slope_s_per_byte": 3.4418561230445674e-11,
+   "alpha_s": 1.6536221892512433e-05,
+   "bandwidth_gb_s": 29.054090707180073,
+   "smallest_message_ms": 0.021025920286774635,
+   "fit_range_bytes": [
+    1048576,
+    1073741824
+   ]
+  },
+  "Ring": {
+   "intercept_s": 2.5856973198358842e-05,
+   "slope_s_per_byte": 3.441231345894241e-11,
+   "alpha_s": 1.2928486599179421e-05,
+   "bandwidth_gb_s": 29.059365659710952,
+   "smallest_message_ms": 0.02023616060614586,
+   "fit_range_bytes": [
+    1048576,
+    1073741824
+   ]
+  }
+ },
+ "ddp": [
+  {
+   "world": 1,
+   "params": 268500992,
+   "no_overlap_step_ms": 16.854753494262695,
+   "overlap_step_ms": 16.829891204833984
+  },
+  {
+   "world": 2,
+   "params": 268500992,
+   "no_overlap_step_ms": 54.2883186340332,
+   "overlap_step_ms": 45.57927322387695
+  }
+ ],
+ "ddp_settings": {
+  "width": 4096,
+  "layers": 16,
+  "batch": 2048,
+  "steps": 10,
+  "job": "26317654",
+  "dtype": "fp32, TF32 matmul",
+  "optimizer": "SGD",
+  "gradient_bytes": 1074003968
+ }
+}

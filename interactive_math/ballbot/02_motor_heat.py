@@ -225,6 +225,124 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Joule heat: i squared R",
+         r"A current $i$ through a resistance $R$ turns the power $i^2 R$ into heat."),
+        ("T2", "Thermal resistance passes heat",
+         r"A thermal resistance $R$ passes the heat flow $\Delta T / R$, with $\Delta T$ the temperature difference across it."),
+        ("T3", "Thermal capacitance stores heat",
+         r"A thermal capacitance $C$ stores heat: the heat flow that it keeps is $C$ times its rate of warming."),
+        ("T4", "Heat in: stored or passed on",
+         "The heat that flows into a part equals the heat it stores plus the heat it passes on."),
+        ("T5", "Linear: sums in, sums out",
+         "Every linear system answers the sum of two inputs with the sum of its two answers."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "Each stage is a lag", ["T2", "T3", "T4"]),
+        ("C", "Continuous current from steady rise", ["T1", "S"]),
+        ("B", "Short bursts allow more current", ["S", "T5"]),
+        ("D", "RMS current sets the mean", ["T1", "T5"]),
+        ("G", "How long the motor can push", ["C", "B", "D"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A motor gives the torque k_t i. To double the torque, what must the current do?",
+         "Double", ["Grow four times", "Grow by the root of 2", "Stay the same"],
+         r"The torque is linear in the current: $T = k_t\,i$. Twice the torque needs twice the current. "
+         "The answer four times mixes up the torque with the heat, which grows with the square. "
+         "If this was new, read [Motor and gearbox](01_motor_gearbox.py), section 1."),
+        ("footing", "After one time constant, how far has 1 - e^(-t/τ) risen toward its end value 1?",
+         "About 63 %", ["About 37 %", "About 50 %", "All the way"],
+         r"At $t = \tau$ the term $e^{-1} \approx 0.37$ still remains, so the rise has covered $1 - 0.37 = 0.63$. "
+         "The answer 37 % gives the part still left. "
+         "If this was new, read [PID control](../robotics/14_pid_control.py), section 2: a term $e^{st}$ fades when $s < 0$."),
+        (1, "The winding current doubles. How does the steady winding rise change?",
+         "It grows four times", ["It grows two times", "It grows eight times"],
+         r"The heat is $i^2 R$ (T1). The steady rise is $q\,(R_{wh} + R_{ha})$, so it grows with $i^2$. "
+         "The answer two times forgets that the current enters squared."),
+        (1, "You make the housing time constant ten times smaller. What happens to the steady winding rise?",
+         "It stays the same", ["It falls ten times", "It grows ten times"],
+         r"The steady rise $q\,(R_{wh} + R_{ha})$ holds no time constant. "
+         r"$\tau_h$ only sets how fast the rise comes. The answer ten times smaller mixes up speed with height."),
+        (2, "From a cold start, which burst may use the larger current: 1 s long or 100 s long?",
+         "The 1 s burst", ["The 100 s burst", "Both the same"],
+         "The temperature lags the heat (section 1). A short burst ends before the winding warms up. "
+         "The answer both the same treats the limit as a fixed current, not a fixed temperature."),
+        (2, "The motor runs at a base current before the burst. What does that do to the allowed burst current?",
+         "It lowers it", ["It raises it", "It leaves it unchanged"],
+         r"The base current has already warmed both stages: $x_k(0) = q_b R_k$. "
+         "The burst starts with less room below the limit. The answer unchanged assumes a cold start."),
+        (3, "The current is 20 A for a quarter of each period and zero otherwise. What is the RMS current?",
+         "10 A", ["5 A", "20 A"],
+         r"The mean heat is $d\,i_p^2 R$ (T1). The steady current with this heat is $i_p\sqrt{d} = 20 \cdot 0.5 = 10$ A. "
+         "The answer 5 A averages the current, but the heat follows its square."),
+        (3, "Same duty and peak current, but the period grows from 1 s to 60 s. What do the winding peaks do?",
+         "They rise", ["They stay the same", "They fall"],
+         r"The mean $d\,i_p^2 R\,R_{tot}$ does not change (T5). "
+         r"A long period lets the winding, with $\tau_w$ near 2 s, follow each push. "
+         "The answer the same forgets the fast stage."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_step_response_matches_an_rk4_run_of_the_node_equations():
     # Independent route: RK4 on the two node equations of Lecture 6, p. 15, written with capacitances C = tau / R:
     # C_wh (x_w)' + x_w / R_wh = q and C_ha (x_h)' + x_h / R_ha = q, with x_w = T_w - T_h and x_h = T_h - T_a.
@@ -331,6 +449,41 @@ def test_periodic_extremes_match_a_long_run():
         assert abs(float((xw + xh)[-periods * n // 2:].mean()) - ext["mean"]) < 2e-3 * ext["mean"]
 
 
+@app.function
+def test_quiz_answers():
+    m = datasheet_motor()
+    args = (m["r_wh"], m["r_ha"], m["tau_w"], m["tau_h"])
+    # Footing: the step 1 - e^(-t/tau) of a single lag reaches 63 % at t = tau (two_node_run, housing stage only).
+    _, xh = two_node_run(np.full(100, 1.0), m["tau_h"] / 100, 0.0, 1.0, m["tau_w"], m["tau_h"])
+    assert abs(float(xh[-1]) - 0.63) < 0.005
+    # Section 1: twice the current gives four times the steady rise; a smaller tau_h leaves the steady rise alone.
+    late = 1e7
+    assert abs(float(winding_rise(late, 4.0 * m["r"], *args)) / float(winding_rise(late, m["r"], *args)) - 4.0) < 1e-9
+    fast_housing = (m["r_wh"], m["r_ha"], m["tau_w"], m["tau_h"] / 10.0)
+    assert abs(float(winding_rise(late, 9.0, *fast_housing)) - float(winding_rise(late, 9.0, *args))) < 1e-9
+    # Section 2: a 1 s burst may use more than a 100 s burst; a base current lowers the burst current.
+    rise_max = m["t_max"] - notebook_settings()["t_amb"]
+    assert burst_current(1.0, 0.0, rise_max, m["r"], *args) > burst_current(100.0, 0.0, rise_max, m["r"], *args)
+    assert burst_current(10.0, 6.0, rise_max, m["r"], *args) < burst_current(10.0, 0.0, rise_max, m["r"], *args)
+    # Section 3: 20 A for a quarter of the time has the mean heat of a steady 10 A; a longer period raises the peaks.
+    ext = periodic_extremes(20.0**2 * m["r"], 0.25, 4.0, *args)
+    assert abs(ext["mean"] - 10.0**2 * m["r"] * (m["r_wh"] + m["r_ha"])) < 1e-9
+    short, long = (periodic_extremes(22.0**2 * m["r"], 0.25, p, *args) for p in (1.0, 60.0))
+    assert long["top"] > short["top"] and abs(long["mean"] - short["mean"]) < 1e-9
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -371,13 +524,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Two stages: a fast winding and a slow housing
 
-    The current $i$ heats the winding with $q = i^2 R$.
-    The heat flows from the winding to the housing through the thermal resistance $R_{wh}$.
+    The winding has a temperature limit. So we must know how hot it gets, and how fast.
+    The current $i$ heats the winding with $q = i^2 R$ (T1).
+    The heat flows from the winding to the housing through the thermal resistance $R_{wh}$ (T2).
     From the housing it flows to the air through $R_{ha}$.
-    Each part also stores heat, like a capacitor stores charge.
+    Each part also stores heat, like a capacitor stores charge (T3).
+    What flows in is either stored or passed on (T4).
     So each stage is a first-order lag $R/(\tau s + 1)$, and the winding rise is their sum:
 
     $$\Delta T_w(t) = q R_{wh}\,(1 - e^{-t/\tau_w}) + q R_{ha}\,(1 - e^{-t/\tau_h}).$$
@@ -508,12 +706,27 @@ def _(heat_formula, heat_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_stages = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_stages])
+    return (check_stages,)
+
+
+@app.cell(hide_code=True)
+def _(check_stages, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_stages.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Peak current: the lag buys time
 
-    The temperature lags the heat, so a short burst can use far more current than the continuous value.
+    Section 1 gives a current that is safe forever. But a balancing robot needs strong, short pushes.
+    May such a push use more current?
+    The temperature lags the heat (section 1), so a short burst can use far more current than the continuous value.
     Each stage relaxes on its own toward $q R_k$.
-    So the rise at the end of a burst is linear in the burst heat $q$.
+    The stages are linear (T5): the rise at the end of a burst is linear in the burst heat $q$.
     Set it equal to the limit and solve for $q$, then $i = \sqrt{q/R}$.
     A motor that already runs warm, at a base current $i_b$, has less room for the burst.
     Source: ROB 311 Lecture 6, p. 19: a thermal model lets a design exceed the continuous rating for short times.
@@ -631,12 +844,27 @@ def _(burst_formula, burst_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_burst = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_burst])
+    return (check_burst,)
+
+
+@app.cell(hide_code=True)
+def _(check_burst, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_burst.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. A duty cycle: the RMS current sets the mean, the period sets the peaks
 
-    A balancing motor switches between strong pushes and rest.
+    Section 2 looked at one burst. A balancing motor repeats them: it switches between strong pushes and rest.
+    Which current then sets the temperature?
     Let the current be $i_p$ for the share $d$ of each period $P$, and zero otherwise.
-    The mean heat is $d\,i_p^2 R$, so the mean temperature follows the RMS current $i_p\sqrt{d}$.
+    The mean heat is $d\,i_p^2 R$ (T1). The model is linear (T5), so the mean temperature follows the mean heat.
+    That is the heat of the RMS current $i_p\sqrt{d}$.
     The housing is far too slow to follow single periods.
     The winding follows each period when $P$ is long against $\tau_w$: its peaks then rise above the mean.
     Sources: the lags of Lecture 6, p. 17 and their review in Lecture 7, pp. 5 to 9.
@@ -738,9 +966,23 @@ def _(duty_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_duty = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_duty])
+    return (check_duty,)
+
+
+@app.cell(hide_code=True)
+def _(check_duty, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_duty.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: two lags in series": mo.md(r"""
+            Why two nodes? The winding and the housing each store heat (T3), and heat flows between them (T2).
             A thermal resistance passes the heat flow $(T_1 - T_2)/R_\sigma$. A thermal capacitance $C = m c_p$ stores heat: $q = C\,\dot T$.
             Lecture 6, p. 15 puts each capacitance in parallel with its resistance, and the two pairs in series.
             Then the same heat $q$ enters both stages:
@@ -753,13 +995,16 @@ def _(mo):
             The test `test_sampled_run_matches_the_closed_form_step` checks the exact sampled update.
             """),
             "Derivation: continuous current and the hot winding": mo.md(r"""
+            Why the steady state? A current that runs forever ends there, so the steady rise must stay below the limit.
             At steady state $\Delta T = i^2 R\,R_{tot}$. Set $\Delta T = \Delta T_{\max}$: $i = \sqrt{\Delta T_{\max}/(R\,R_{tot})}$.
+            Why does the hot winding need a second look? Its resistance, and with it the heat $i^2 R$ (T1), grows.
             Copper resistance grows with temperature: $R(T) = R_{25}\,(1 + \alpha\,\Delta T)$, with $\alpha \approx 0.0039$ per kelvin.
             Then $\Delta T = a\,(1 + \alpha\,\Delta T)$ with $a = i^2 R_{25} R_{tot}$, so $\Delta T = a/(1 - \alpha a)$.
             For $\alpha a \ge 1$ no steady state exists: $i \ge 1/\sqrt{\alpha R_{25} R_{tot}}$.
             The tests `test_time_to_limit_and_continuous_current_agree` and `test_hot_resistance_matches_a_fixed_point_iteration` check these steps.
             """),
             "Derivation: burst and periodic heat": mo.md(r"""
+            Why treat each stage alone? Each stage is a lag of its own, and the winding rise is their sum (T5).
             During a burst of heat $q$, stage $k$ moves as $x_k(t) = q R_k + (x_k(0) - q R_k)\,e^{-t/\tau_k}$.
             Before the burst, a steady base current gives $x_k(0) = q_b R_k$.
             The sum at $t_{on}$ is linear in $q$, which gives the formula of section 2.

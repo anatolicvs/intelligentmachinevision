@@ -19,15 +19,11 @@ Second source: R. M. Murray, "Optimization-Based Control" (OBC).
 **The one idea of the chapter.** A robot that only replays a plan fails when the world differs from the plan.
 A robot that measures its state and corrects its input does not. That correction is feedback.
 
-```mermaid
-flowchart LR
-    R[Reference: where I want to be] --> E((error = reference - measurement))
-    E --> C[Controller: computes the input u]
-    C --> P[Robot: moves]
-    P --> M[Sensor: measures the state x]
-    M --> E
-    D[Disturbance: push, friction, wrong model] --> P
-```
+<p align="center">
+  <img src="assets/flow_fun-closed-loop-feedback.png" alt="The reference says where the robot should be. The error is the reference minus the measurement. The controller turns the error into the input u, and the robot moves. The sensor measures the state x and sends the measurement back to the error. A disturbance (a push, friction or a wrong model) acts on the robot." width="770">
+</p>
+
+*Read from left to right. The arrow above the row is the feedback from the sensor; the disturbance pushes on the robot from below.*
 
 Open loop has no arrow from the sensor back to the controller. Closed loop has it.
 
@@ -332,17 +328,11 @@ An accelerating cart must tilt the pole. LQR tracking needs a plan that obeys th
 
 **Idea.** Guess a plan. Make a linear model around the plan. Solve LQR for a better plan. Repeat.
 
-```mermaid
-flowchart TD
-    S1[1: Start: zero inputs, roll the model forward] --> S2[2: Linearize the dynamics along the plan]
-    S2 --> S3[3: Expand the cost along the plan]
-    S3 --> S4[4: Backward pass: affine LQR gives K_t and k_t]
-    S4 --> S5[5: Forward pass: roll out with the new law]
-    S5 --> S6[6: The rollout becomes the new plan]
-    S6 --> S7{7: Did the inputs change?}
-    S7 -->|yes| S2
-    S7 -->|no| DONE[Result: plan and feedback gains]
-```
+<p align="center">
+  <img src="assets/flow_fun-closed-loop-ilqr.png" alt="1 start with zero inputs and roll the model forward. 2 linearize the dynamics along the plan. 3 expand the cost along the plan. 4 the backward pass solves an affine LQR and gives K_t and k_t. 5 the forward pass rolls out with the new law. 6 the rollout becomes the new plan. 7 if the inputs changed, go back to step 2; if not, the result is the plan and the feedback gains." width="620">
+</p>
+
+*Read the top row from left to right, then the lower row from right to left. While the inputs change, the arrow goes back up to step 2.*
 
 **Rule.** Source: section 3.3.3, line 575. The forward pass uses:
 
@@ -521,17 +511,11 @@ The cures are the same as in [`third_party/SIM2REAL.md`](../../third_party/SIM2R
 
 ## 10. Which method do I use?
 
-```mermaid
-flowchart TD
-    Q1{Do you have a model?} -->|no| PID[PID]
-    Q1 -->|yes| Q2{Hard limits on state or input?}
-    Q2 -->|yes| MPC[MPC]
-    Q2 -->|no| Q3{Is the model linear near the task?}
-    Q3 -->|yes| LQR[LQR]
-    Q3 -->|no| Q4{Is the system differentially flat?}
-    Q4 -->|yes| FLAT[Flat tracking with PD]
-    Q4 -->|no| ILQR[iLQR]
-```
+<p align="center">
+  <img src="assets/flow_fun-closed-loop-choose.png" alt="Without a model, use PID. With a model and hard limits on the state or the input, use MPC. Without limits and with a model that is linear near the task, use LQR. If the model is not linear and the system is differentially flat, use flat tracking with PD; if it is not flat, use iLQR." width="770">
+</p>
+
+*Answer the questions from left to right; each arrow down gives the method for that answer.*
 
 | Method | Needs a model | Handles limits | Compute for each step | Fails when |
 |---|---|---|---|---|

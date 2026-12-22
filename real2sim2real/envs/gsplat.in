@@ -1,0 +1,31 @@
+# Reconstruction environment: gsplat 1.5.3 with its prebuilt CUDA wheel (CPython 3.10 only).
+# torch 2.4.1+cu124 has kernels for sm_70 to sm_90 (V100 to H200), as in integrations/mujofil/env.
+--extra-index-url https://download.pytorch.org/whl/cu124
+--extra-index-url https://docs.gsplat.studio/whl/pt24cu124
+torch==2.4.1+cu124
+gsplat==1.5.3+pt24cu124
+numpy>=1.26,<2.1
+pillow>=10.4
+pyyaml>=6.0
+plyfile>=1.1
+pytest>=8.3
+setuptools<80  # torch.utils.cpp_extension imports it; gsplat imports that module
+tensorboard>=2.17
+# Structure from motion (BSD-3) and the imports of depth_anything_3.api.
+torchvision==0.19.1+cu124
+pycolmap>=3.11,<3.13
+addict
+einops
+evo
+huggingface-hub>=0.24
+imageio
+moviepy==1.0.3
+omegaconf
+requests
+safetensors
+trimesh
+opencv-python-headless<4.12
+# Benchmark metrics (experiments/spaitial_bench_eval.py): LPIPS (BSD-2, AlexNet weights of torchvision)
+# and Embree ray casting for the depth of the reference mesh (embreex, Apache-2.0, used through trimesh).
+lpips==0.1.4
+embreex>=2.17

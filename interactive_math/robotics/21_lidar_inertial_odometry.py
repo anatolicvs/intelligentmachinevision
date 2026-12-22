@@ -344,6 +344,141 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Position integrates acceleration twice",
+         "From rest at the origin, velocity is the time integral of acceleration, "
+         "and position is the time integral of velocity."),
+        ("T2", "Independent variances add",
+         "The variance of a sum of independent random variables is the sum of their variances."),
+        ("T3", "Signed distance to a line",
+         r"For a unit normal $n$, the signed distance of a point $x$ to the line $n^\top x = c$ is $n^\top x - c$."),
+        ("T4", "Bayes: multiply the evidence",
+         "Bayes rule: the updated density is the prior density times the likelihood, scaled to area 1."),
+        ("T5", "Eigenvector: only stretched by H",
+         r"A nonzero vector $v$ with $H\,v = \lambda\,v$ is an eigenvector of the matrix $H$. "
+         r"The number $\lambda$ is its eigenvalue."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("D", "IMU alone drifts without bound", ["T1", "T2"]),
+        ("R", "Residual sees only normal motion", ["T3"]),
+        ("W", "Small eigenvalue marks weak direction", ["R", "T5"]),
+        ("I", "Information adds in the update", ["T4"]),
+        ("G", "Corridor: the IMU drift returns", ["D", "W", "I"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Two independent errors have the standard deviations 3 mm and 4 mm. "
+                    "What is the standard deviation of their sum?",
+         "5 mm", ["7 mm", "25 mm"],
+         "Variances add: 9 + 16 = 25 mm², and its square root is 5 mm. "
+         "Adding the standard deviations gives 7 mm: that is the trap. The number 25 is the variance, not the spread. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        ("footing", "A least-squares fit has the information matrix H = diag(100, 1). "
+                    "What are the standard deviations of its two unknowns?",
+         "0.1 and 1", ["100 and 1", "0.01 and 1", "10 and 1"],
+         r"The covariance is the inverse of the information: $\Sigma = H^{-1} = \operatorname{diag}(0.01, 1)$. "
+         "The standard deviations are its square roots: 0.1 and 1. "
+         "The answer 0.01 forgets the square root; 100 and 10 forget the inverse. "
+         "If this was new, read [Weighted least squares and BLUE](../math_for_robotics/03_blue_weighted_least_squares.py), "
+         "section 1."),
+        ("footing", "A prior with the variance 4 meets a reading with the variance 4. What is the updated variance?",
+         "2", ["8", "4", "0"],
+         "Informations add: 1/4 + 1/4 = 1/2, so the updated variance is 2. "
+         "The answer 8 adds the variances: a prediction does that, an update does not. "
+         "If this was new, read [the Kalman filter in one dimension](06_kalman_1d.py), section 1."),
+        (1, "Without scans, the bias part of the error is 2.5 m after 10 s. What is it after 20 s?",
+         "10 m", ["5 m", "7.1 m", "20 m"],
+         r"The bias part $\tfrac{1}{2} b\,t^2$ grows with the square of the time: twice the time, four times the error. "
+         r"The answer 7.1 m uses the factor $2^{3/2} = 2.83$ of the noise part. The answer 5 m assumes a linear growth."),
+        (1, "The rig draws a bias of 0.05 m/s². How large is the bias part after one scan period of 0.1 s?",
+         "0.25 mm", ["0.5 mm", "5 mm"],
+         r"$\tfrac{1}{2} \cdot 0.05 \cdot 0.1^2 = 0.00025$ m, so 0.25 mm. The answer 0.5 mm forgets the factor 1/2. "
+         r"The answer 5 mm integrates only once: $b\,t = 0.005$ m/s is a velocity, not a position (T1). "
+         "So each scan finds the IMU still close to the truth."),
+        (2, "All walls are parallel (α = 0). Which motion does the scan leave free?",
+         "A shift along the walls", ["A shift across the walls", "A turn about the sensor"],
+         r"A residual is a distance along the normal (T3). A shift along the walls moves no point off its wall. "
+         r"So every residual stays, and $J^\top J$ has the eigenvalue 0 for this shift (T5). "
+         "A turn moves the points off the walls, so even parallel walls fix the heading."),
+        (2, "At α = 60°, what is the ratio of the two eigenvalues of the translation block, large over small?",
+         "3", ["1.73", "1"],
+         r"The eigenvalues are $n\,(1 \mp \cos\alpha)/(2\sigma^2)$, so the ratio is $(1 + 0.5)/(1 - 0.5) = 3$. "
+         r"The numbers $n$ and $\sigma$ cancel. The answer 1.73 is the ratio of the ellipse axes. "
+         r"A standard deviation goes with $1/\sqrt{\lambda}$. The ratio 1 holds only at $\alpha = 90^\circ$."),
+        (3, "In a bare corridor (α = 0), what is the fused position spread along the walls?",
+         "Equal to the spread of the IMU alone",
+         ["Equal to the spread across the walls", "A little below the spread of the IMU alone"],
+         r"Along the walls the scan adds the information $\lambda_{\min} = 0$. Informations add (T4). "
+         "So the posterior equals the IMU prior: after 20 s both spreads are 10.0 m. "
+         "The trap is the belief that each scan helps a little in every direction. It helps only along its normals."),
+        (3, "Each scan measures only the position. Which parts of the state does the update correct?",
+         "Position, velocity and bias", ["Only the position", "Position and velocity, not the bias"],
+         r"The prediction couples the three: the velocity moves the position, and the bias moves the velocity. "
+         r"So the prior has entries off its diagonal. The gain $K = \lambda\,\bar P h^\top/(1 + \lambda\,h \bar P h^\top)$ "
+         "then has three nonzero entries. At the start values the bias spread falls from 0.05 to below 0.001 m/s² in 20 s. "
+         "A sensor corrects more than it measures when the prior links the states."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_bias_error_is_half_b_t_squared_at_every_step():
     # Without noise the step rule gives dt^2 b sum_m (m - 1/2) = b (n dt)^2 / 2: no discretization error.
     # The independent side is the loop of integrate_steps, one sample at a time.
@@ -479,6 +614,68 @@ def test_fused_errors_match_the_filter_variance():
         assert abs(run["err_imu"][-1].var(ddof=1) / run["std_imu"][-1] ** 2 - 1.0) < 0.12
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the spread of a sum of independent errors of 3 mm and 4 mm is 5 mm. 400,000 seeded draws: the
+    # sample standard deviation has a relative standard error of about sqrt(1 / 800,000) = 0.11 %; a 1 % tolerance
+    # (9 standard errors) fails a correct claim with p < 1e-15. The information diag(100, 1) gives the standard
+    # deviations 0.1 and 1, and the variances 4 and 4 fuse to 2.
+    rng = np.random.default_rng(11)
+    total = rng.normal(0.0, 3.0, 400_000) + rng.normal(0.0, 4.0, 400_000)
+    assert abs(float(np.std(total)) / 5.0 - 1.0) < 0.01
+    assert np.allclose(np.sqrt(np.diag(np.linalg.inv(np.diag([100.0, 1.0])))), [0.1, 1.0])
+    _, post = scan_update(np.zeros((1, 3)), np.diag([4.0, 1.0, 1.0]), np.zeros(1), 0.25)
+    assert abs(post[0, 0] - 2.0) < 1e-12
+    # Section 1: the bias part grows from 2.5 m after 10 s to 10 m after 20 s; the noise part grows by 2.83.
+    # The rig bias 0.05 m/s^2 gives 0.25 mm over one scan period of 0.1 s.
+    assert abs(drift_mean(0.05, 10.0) - 2.5) < 1e-12 and abs(drift_mean(0.05, 20.0) - 10.0) < 1e-12
+    assert abs(drift_std(1.0, 20.0) / drift_std(1.0, 10.0) - 2.83) < 0.005
+    assert scan_period() == 0.1 and rig_imu()["bias"] == 0.05
+    assert abs(1000.0 * drift_mean(rig_imu()["bias"], scan_period()) - 0.25) < 1e-12
+    # Section 2: parallel walls leave only the shift along them free; the shift across and the turn move the
+    # residuals. At alpha = 60 degrees the eigenvalue ratio is 3 for every n and sigma, the axis ratio sqrt(3).
+    points, normals, offsets = wall_scan(0.0, 40)
+    assert np.max(np.abs(line_residuals(np.array([0.5, 0.0, 0.0]), points, normals, offsets))) < 1e-12
+    assert np.min(np.abs(line_residuals(np.array([0.0, 0.1, 0.0]), points, normals, offsets))) > 0.05
+    assert np.max(np.abs(line_residuals(np.array([0.0, 0.0, 0.1]), points, normals, offsets))) > 0.05
+    assert np.linalg.eigvalsh(information_matrix(0.0, 40, 0.02))[1] > 1e4
+    for n, sigma in ((8, 0.005), (40, 0.02), (200, 0.1)):
+        lam = np.linalg.eigvalsh(information_matrix(60.0, n, sigma)[:2, :2])
+        assert abs(lam[1] / lam[0] - 3.0) < 1e-9
+    var = np.linalg.eigvalsh(np.linalg.inv(information_matrix(60.0, 40, 0.02))[:2, :2])
+    assert abs(math.sqrt(var[1] / var[0]) - 1.73) < 0.005
+    # Section 3: at alpha = 0 the fused spread along the walls equals the IMU alone, 10.0 m after 20 s.
+    # One scan lowers all three variances; at the start values (alpha = 10 degrees) the bias spread falls from
+    # 0.05 to below 0.001 m/s^2 in 20 s, along and across.
+    imu, scene = rig_imu(), fusion_scene()
+    lam0 = translation_eigenvalues(0.0, scene["n_points"], scene["sigma"])
+    run = fuse_axis(float(lam0[0]), 20.0, imu["density"], imu["bias"], 0.05, scene["seed_weak"])
+    assert lam0[0] == 0.0 and np.max(np.abs(run["std"] - run["std_imu"])) < 1e-9
+    assert abs(run["std"][-1] - 10.0) < 0.05
+    f, q = imu_error_model(scan_period(), imu["density"])
+    prior = np.diag([0.0, 0.0, imu["bias"] ** 2])
+    for _ in range(5):
+        prior = f @ prior @ f.T + q
+    _, post = scan_update(np.zeros((1, 3)), prior, np.zeros(1), 100.0)
+    assert np.all(np.diag(post) < (1.0 - 1e-3) * np.diag(prior))
+    assert imu["bias"] == 0.05
+    for lam in translation_eigenvalues(10.0, scene["n_points"], scene["sigma"]):
+        run = fuse_axis(float(lam), 20.0, imu["density"], imu["bias"], 0.05, scene["seed_strong"])
+        assert math.sqrt(run["cov"][2, 2]) < 0.001
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -524,12 +721,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The IMU alone: a bias drifts like $t^2$, noise like $t^{3/2}$
 
-    Between two scans the robot integrates the accelerometer twice: to the velocity, then to the position.
+    Between two scans, only the IMU tells the robot where it is. How fast does that guess go wrong?
+    The accelerometer measures acceleration. So the robot integrates it twice: to the velocity, then to the position (T1).
     A constant bias $b$ in the reading adds $b\,t$ to the velocity and $\tfrac{1}{2} b\,t^2$ to the position.
-    White noise with the density $N$ makes the velocity a random walk with the variance $N^2 t$.
+    White noise with the density $N$ gives the velocity independent kicks. Their variances add (T2).
+    So the velocity is a random walk with the variance $N^2 t$.
     The position integrates that walk once more. Its variance is $N^2 t^3/3$, so its spread grows like $t^{3/2}$.
     The integration rule is the one of plain_slam_ros2, reduced to one axis
     ([`imu_preintegrator.cpp`](https://github.com/NaokiAkai/plain_slam_ros2/blob/0c4b610f6a486a906d51dd32e897bc787f67b208/src/imu_preintegrator.cpp#L59-L78)).
@@ -684,11 +926,25 @@ def _(drift, drift_out, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_drift = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_drift])
+    return (check_drift,)
+
+
+@app.cell(hide_code=True)
+def _(check_drift, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_drift.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. One scan: point-to-plane residuals and the information matrix
 
+    The IMU alone drifts (section 1). So the robot needs a sensor that sees the walls. Which motions can one scan fix?
     The scan matcher pairs each scan point $p_i$ with a plane of the map. Each plane has a point $q_i$ and a normal $n_i$.
-    The residual $r_i = n_i^\top(R\,p_i + t - q_i)$ is the distance of the moved point to its plane.
+    The residual $r_i = n_i^\top(R\,p_i + t - q_i)$ is the distance of the moved point to its plane (T3).
     A shift along the plane changes no residual. Only the part of the motion along $n_i$ counts.
     Gauss-Newton stacks the rows $J_i = \partial r_i / \partial(t_x, t_y, \theta)$ and solves $J^\top J\,\delta = -J^\top r$.
     With the point noise $\sigma$, the estimate has the covariance $\Sigma = (J^\top J/\sigma^2)^{-1}$.
@@ -697,6 +953,8 @@ def _(mo):
     [step](https://github.com/NaokiAkai/plain_slam_ros2/blob/0c4b610f6a486a906d51dd32e897bc787f67b208/doc/en/scan_matching.tex#L189-L198)).
     It calls a scene degenerate when $J^\top J$ has a tiny eigenvalue
     ([degeneracy](https://github.com/NaokiAkai/plain_slam_ros2/blob/0c4b610f6a486a906d51dd32e897bc787f67b208/doc/en/scan_matching.tex#L240-L247)).
+    Why does a tiny eigenvalue matter? A step along a unit eigenvector $v$ changes the residuals by $J v$.
+    Its squared length is $\lVert J v \rVert^2 = v^\top J^\top J\,v = \lambda$ (T5). So the scan barely sees that step.
 
     Here the scan sees four walls in two directions. Direction 2 is direction 1, turned by the angle $\alpha$.
     """)
@@ -870,10 +1128,26 @@ def _(mo, scan, scan_out):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_scan = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_scan])
+    return (check_scan,)
+
+
+@app.cell(hide_code=True)
+def _(check_scan, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_scan.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. IMU and scan together: information adds, and a corridor brings the drift back
 
+    The IMU drifts in every direction (section 1). A scan fixes only the directions that its normals see (section 2).
+    What does the robot know when it uses both?
     The IMU prediction is a prior with the covariance $\bar\Sigma$. The scan adds its information $J^\top J/\sigma^2$.
+    Bayes rule multiplies the two Gaussian densities (T4). Their exponents add, and with them the informations.
     The filter adds the two informations and inverts the sum: $\Sigma^+ = (\bar\Sigma^{-1} + J^\top J/\sigma^2)^{-1}$.
     This is the update of the iterated Kalman filter of plain_slam_ros2
     ([book](https://github.com/NaokiAkai/plain_slam_ros2/blob/0c4b610f6a486a906d51dd32e897bc787f67b208/doc/en/tight_coupling.tex#L182-L219),
@@ -1022,14 +1296,30 @@ def _(fusion, fusion_out, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_fusion = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_fusion])
+    return (check_fusion,)
+
+
+@app.cell(hide_code=True)
+def _(check_fusion, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_fusion.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the two drift laws": mo.md(r"""
+            Why integrate twice? The reading is an acceleration, and the position is its double integral (T1).
             Integrate the reading $a = b + w$ twice from rest. The bias part gives $v = b\,t$ and $e = \tfrac{1}{2} b\,t^2$.
+            Why does the variance become an integral? The noise at different times is independent, so its variances add (T2).
             The noise part gives the position as one integral over the noise:
 
             $$e_w(t) = \int_0^t (t - s)\, w(s)\, ds, \qquad \operatorname{Var} e_w(t) = N^2 \int_0^t (t - s)^2\, ds = \frac{N^2 t^3}{3}.$$
 
+            Why check the steps as well? The code integrates in steps of $\Delta t$, not continuously.
             The step rule $p \mathrel{+}= v\,\Delta t + \tfrac{1}{2} a\,\Delta t^2$, $v \mathrel{+}= a\,\Delta t$ gives after $n$ steps
 
             $$p_n = \Delta t^2 \sum_{m=1}^{n} \big(m - \tfrac{1}{2}\big)\, a_{n-m}.$$
@@ -1040,6 +1330,7 @@ def _(mo):
             The tests `test_bias_error_is_half_b_t_squared_at_every_step` and `test_noise_spread_matches_the_t_three_halves_law` check both laws.
             """),
             "Derivation: the Jacobian and the eigenvalues": mo.md(r"""
+            Why differentiate? Gauss-Newton needs the slope of each residual in $(t_x, t_y, \theta)$.
             Write the turn by $90^\circ$ as $S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, so $\partial R(\theta)/\partial\theta = S\,R(\theta)$. Then
 
             $$\frac{\partial r_i}{\partial t} = n_i^\top, \qquad \frac{\partial r_i}{\partial \theta} = n_i^\top S\,R\,p_i.$$
@@ -1050,12 +1341,14 @@ def _(mo):
 
             $$H_{tt} = \frac{1}{\sigma^2} \sum_i n_i n_i^\top = \frac{n}{2\sigma^2}\big(n_1 n_1^\top + n_2 n_2^\top\big).$$
 
+            Why the eigenvalues? Along a unit eigenvector $v$, the information is $v^\top H\,v = \lambda$ (T5).
             The matrix $n_1 n_1^\top + n_2 n_2^\top$ has the eigenvectors $n_1 \pm n_2$ and the eigenvalues $1 \pm n_1^\top n_2 = 1 \pm \cos\alpha$.
             For $\alpha = 0$ the smaller one is 0: the shift along the walls is free.
             The tests `test_jacobian_matches_central_differences`, `test_translation_eigenvalues_match_the_closed_form`,
             `test_parallel_walls_leave_the_corridor_direction_unobservable` and `test_gauss_newton_spread_matches_the_inverse_information` check these steps.
             """),
             "Derivation: information adds": mo.md(r"""
+            Why an information form? Bayes rule multiplies the prior and the likelihood (T4), so their exponents add.
             One scan measures the position $z = h\,x + \nu$ with $h = (1, 0, 0)$ and $\operatorname{Var}\nu = 1/\lambda$. The Kalman form is
 
             $$K = \frac{\bar P h^\top}{h \bar P h^\top + 1/\lambda} = \frac{\lambda\,\bar P h^\top}{1 + \lambda\,h \bar P h^\top}, \qquad P^+ = (I - K h)\,\bar P.$$
@@ -1067,7 +1360,7 @@ def _(mo):
             and `test_fused_errors_match_the_filter_variance` check this.
             """),
             "Derivation: why the filter iterates": mo.md(r"""
-            The residual is linear in $t$ but not in $\theta$. One Gauss-Newton step from a wrong heading leaves an error of second order.
+            Why iterate? The residual is linear in $t$ but not in $\theta$. One Gauss-Newton step from a wrong heading leaves an error of second order.
             A second step from the new point removes most of it, as Newton's method does near the answer.
             The upstream filter therefore repeats the update up to `num_max_iteration` times
             ([configuration](https://github.com/NaokiAkai/plain_slam_ros2/blob/0c4b610f6a486a906d51dd32e897bc787f67b208/config/lio_3d_params.yaml#L32-L38)).

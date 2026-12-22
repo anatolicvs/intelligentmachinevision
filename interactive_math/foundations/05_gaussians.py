@@ -164,6 +164,132 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Area under a density is probability",
+         "A density gives probability as area: the area above an interval is the probability of that interval. "
+         "The whole area is 1."),
+        ("T2", "Variance: mean of squared gaps",
+         r"The variance of $x$ is the mean of $(x - \mu)^2$. "
+         r"The covariance of $x$ and $y$ is the mean of $(x - \mu_x)(y - \mu_y)$."),
+        ("T3", "The mean is linear",
+         "The mean of a sum is the sum of the means. A constant factor moves out of the mean."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("B", "Bell: a center and a width", ["T1", "T2"]),
+        ("C", "Covariance matrix links two errors", ["T2", "T3"]),
+        ("D", "Mahalanobis distance and its ellipse", ["B", "C"]),
+        ("L", "A linear map keeps Gaussians", ["C", "T3"]),
+        ("G", "Gate a reading, predict a belief", ["D", "L"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    mu, cov = belief_mean(), covariance_2d(1.5, 0.7, 0.6)
+    d_with, d_against = (math.sqrt(mahalanobis2(mu + np.array(g), mu, cov)) for g in ([2.0, 1.0], [2.0, -1.0]))
+    one, two = (100.0 * band_probability(k) for k in (1.0, 2.0))
+    return [
+        ("footing", "A reading is 1 m or 3 m, each with probability one half. What is its variance?",
+         "1 m²", ["0 m²", "2 m²", "4 m²"],
+         "The mean is 2 m. Both gaps from the mean are 1 m, so the mean squared gap is 1 m². "
+         "The answer 0 averages the signed gaps, and these always cancel. "
+         "If this was new, read Thrun, Burgard and Fox, Probabilistic Robotics, section 2.2."),
+        ("footing", "The matrix A has the rows (1, 1) and (0, 1). Where does A send the point (1, 1)?",
+         "(2, 1)", ["(1, 2)", "(1, 1)"],
+         "Each new coordinate is one row times the point: 1 + 1 = 2 and 0 + 1 = 1. "
+         "The answer (1, 2) reads the rows as columns. This A is the start map of section 3. "
+         "If this was new, read [Matrices as maps](01_linear_maps.py), section 1."),
+        ("footing", "A map has det A = 2. A shape of area 3 goes through it. What is the area of the image?",
+         "6", ["12", "5", "1.5"],
+         r"The map scales every area by $\lvert \det A \rvert$: $2 \cdot 3 = 6$. "
+         r"The answer 12 uses $(\det A)^2$, the factor of $\det(A \Sigma A^\top)$ in section 3. "
+         "If this was new, read [Matrices as maps](01_linear_maps.py), section 1."),
+        (1, "You halve σ and keep μ. What happens to the peak height of the bell?",
+         "It doubles", ["It halves", "It stays the same", "It grows four times"],
+         r"The peak is $1/(\sqrt{2\pi}\,\sigma)$. The area stays 1 (T1), so a bell half as wide stands twice as high. "
+         "Four times squares the factor: that holds for the variance, not for the peak."),
+        (1, "Belief A has σ = 0.2 m, belief B has σ = 2 m. Which share of each lies within μ ± 2σ?",
+         f"{two:.1f} % for both", ["More for belief A", "More for belief B", f"{one:.1f} % for both"],
+         r"Count the gap in units of $\sigma$: $u = (x - \mu)/\sigma$. "
+         r"Then the band is $\lvert u \rvert \le 2$ for every $\mu$ and $\sigma$ (first derivation). "
+         rf"Its share is $\operatorname{{erf}}(2/\sqrt{{2}})$ = {two:.1f} %. The {one:.1f} % belong to the band $k = 1$."),
+        (2, "ρ = 0.6, σx = 1.5 m, σy = 0.7 m. Reading A lies at the gap (2, 1) m from μ, "
+            "reading B at (2, -1) m. Which has the larger d_M?",
+         "Reading B", ["Reading A", "Both have the same d_M"],
+         r"With $\rho > 0$, an error to the right comes with an error upwards. Reading B breaks this pattern. "
+         rf"B has $d_M = {d_against:.2f}$, A has $d_M = {d_with:.2f}$. Both lie {math.hypot(2.0, 1.0):.2f} m from $\mu$. "
+         "The answer \"the same\" measures the gap in meters, not in spreads."),
+        (2, "Which holds more probability: the 2D ellipse d_M = 2 or the 1D band μ ± 2σ?",
+         "The 1D band", ["The 2D ellipse", "Both hold the same share"],
+         r"In 2D both whitened coordinates must be small at once: $w_1^2 + w_2^2 \le 4$ is stricter than $\lvert w_1 \rvert \le 2$. "
+         rf"The ellipse holds $1 - e^{{-2}}$ = {100.0 * ellipse_mass(4.0):.1f} %, the band {two:.1f} %."),
+        (3, "You drag only the shift b. What happens to the covariance A Σ Aᵀ?",
+         "It stays the same", ["It grows with the length of b", "It turns towards b"],
+         r"The shift cancels in the gap from the mean: $Ax + b - (A\mu + b) = A(x - \mu)$. "
+         "The covariance is a mean of such gaps (T2), so b never enters it. b moves only the mean."),
+        (3, "Σ has σx² = 2.25 m², and A = diag(2, 1). What is the variance along x after the map?",
+         "9 m²", ["4.5 m²", "3 m²", "2.25 m²"],
+         "The map doubles every gap along x, and the variance squares the gap (T2): 4 · 2.25 = 9. "
+         "The answer 4.5 doubles the variance like a length. 3 m is the new standard deviation."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_density_has_area_one_mean_mu_and_variance_sigma2():
     # The helper trapezoid is exact for a straight line: 3x + 1 has the area 8 on [0, 2].
     line = np.linspace(0.0, 2.0, 7)
@@ -361,6 +487,54 @@ def test_ellipse_area_scales_with_abs_det_a():
         assert abs(area(ellipse_points(mean, cov_y, r)) / before - det_a) < 1e-9 * det_a
 
 
+@app.function
+def test_quiz_answers():
+    # Footing 1: 1 m or 3 m with probability 1/2 each. Mean 2 m, variance 1 m^2; the signed gaps average to 0.
+    x, p = np.array([1.0, 3.0]), np.array([0.5, 0.5])
+    mean = float(p @ x)
+    assert mean == 2.0 and float(p @ (x - mean) ** 2) == 1.0 and float(p @ (x - mean)) == 0.0
+    # Footing 2: the rows (1, 1) and (0, 1) send (1, 1) to (2, 1); the transpose would give (1, 2).
+    shear = np.array([[1.0, 1.0], [0.0, 1.0]])
+    assert np.allclose(affine_gaussian([1.0, 1.0], np.eye(2), shear, [0.0, 0.0])[0], [2.0, 1.0])
+    assert np.allclose(shear.T @ np.array([1.0, 1.0]), [1.0, 2.0])
+    # Footing 3: det A = 2 maps a 3 x 1 rectangle (area 3) to area 6 (shoelace of the mapped corners).
+    A = np.array([[2.0, 0.5], [0.0, 1.0]])
+    corners = np.array([[0.0, 0.0], [3.0, 0.0], [3.0, 1.0], [0.0, 1.0]]) @ A.T
+    xs, ys = corners[:, 0], corners[:, 1]
+    assert abs(float(np.linalg.det(A)) - 2.0) < 1e-12
+    assert abs(0.5 * abs(float(np.dot(xs, np.roll(ys, -1)) - np.dot(ys, np.roll(xs, -1)))) - 6.0) < 1e-12
+    # Section 1: half the width, twice the peak; the band k = 2 holds 95.4 % for sigma = 0.2 and 2 alike.
+    assert abs(peak_height(0.5) / peak_height(1.0) - 2.0) < 1e-12
+    for sigma in (0.2, 2.0):
+        grid = np.linspace(-2.0 * sigma, 2.0 * sigma, 20_001)
+        assert abs(trapezoid(gaussian_pdf(grid, 0.0, sigma), grid) - band_probability(2.0)) < 1e-7
+    assert (f"{100 * band_probability(2.0):.1f}", f"{100 * band_probability(1.0):.1f}") == ("95.4", "68.3")
+    # Section 2: the gap (2, -1) against rho = 0.6 has the larger d_M; both gaps are 2.24 m long.
+    mu, cov = belief_mean(), covariance_2d(1.5, 0.7, 0.6)
+    d_against = math.sqrt(mahalanobis2(mu + np.array([2.0, -1.0]), mu, cov))
+    d_with = math.sqrt(mahalanobis2(mu + np.array([2.0, 1.0]), mu, cov))
+    assert (f"{d_against:.2f}", f"{d_with:.2f}", f"{math.hypot(2.0, 1.0):.2f}") == ("3.09", "1.55", "2.24")
+    # Section 2: the ellipse d_M = 2 holds 86.5 %, less than the 1D band k = 2.
+    assert f"{100 * ellipse_mass(4.0):.1f}" == "86.5" and ellipse_mass(4.0) < band_probability(2.0)
+    # Section 3: the shift b leaves A Sigma A^T alone; diag(2, 1) turns sigma_x^2 = 2.25 into 9.
+    A = np.array([[1.0, 1.0], [0.0, 1.0]])
+    assert np.allclose(affine_gaussian(mu, cov, A, [0.0, 0.0])[1], affine_gaussian(mu, cov, A, [3.0, -4.0])[1])
+    cov_y = affine_gaussian(mu, cov, np.diag([2.0, 1.0]), [0.0, 0.0])[1]
+    assert abs(cov[0, 0] - 2.25) < 1e-12 and abs(cov_y[0, 0] - 9.0) < 1e-12 and abs(math.sqrt(cov_y[0, 0]) - 3.0) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -399,15 +573,61 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. One dimension: a bell with a center and a width
 
-    A robot on a rail has one coordinate $x$. Its belief about $x$ is the normal density
+    A robot on a rail has one coordinate $x$, and it never knows $x$ exactly.
+    How can one formula hold both a best guess and the size of the doubt?
+    A density can: the area above an interval is the probability of that interval (T1).
+    The normal density needs two numbers, a center and a width:
 
     $$\mathcal{N}(x; \mu, \sigma^2) = \frac{1}{\sqrt{2\pi}\,\sigma}\, \exp\!\Big(-\frac{(x-\mu)^2}{2\sigma^2}\Big).$$
 
     The mean $\mu$ is the best guess. The standard deviation $\sigma$ is the typical size of the error.
-    The probability of an interval is the area under the curve above that interval.
+    Its square $\sigma^2$ is the variance, the mean squared gap from $\mu$ (T2).
     The band $\mu \pm k\sigma$ holds the probability $\operatorname{erf}(k/\sqrt{2})$.
     Sources: Thrun, Burgard and Fox, Probabilistic Robotics, section 2.2, for the density.
     For the band, see the normal table of the NIST/SEMATECH e-Handbook of Statistical Methods, section 1.3.6.7.1.
@@ -541,13 +761,29 @@ def _(band_p, band_width, mo, peak, total_area):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_bell = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_bell])
+    return (check_bell,)
+
+
+@app.cell(hide_code=True)
+def _(check_bell, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_bell.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Two dimensions: covariance and the Mahalanobis distance
 
-    A robot on a floor has two coordinates, $x$ and $y$. Their errors can go together.
+    A robot on a floor has two coordinates, $x$ and $y$. Two bells of section 1 would treat their errors as unrelated.
+    But the errors can go together.
     For example, a robot that drove too far often also ended up too far to the left.
+    The covariance of the two errors (T2) measures this link.
     The covariance matrix $\Sigma$ holds the two spreads and their correlation $\rho$, a number between $-1$ and $1$.
-    The Mahalanobis distance $d_M$ measures the gap from the mean $\mu$ to a reading $z$:
+    How far is a reading from the belief, then? Meters ignore the shape of the doubt.
+    The Mahalanobis distance $d_M$ measures the gap from the mean $\mu$ to a reading $z$ in units of the spread:
 
     $$\Sigma = \begin{bmatrix} \sigma_x^2 & \rho\sigma_x\sigma_y \\ \rho\sigma_x\sigma_y & \sigma_y^2 \end{bmatrix}, \qquad d_M^2 = (z-\mu)^\top \Sigma^{-1} (z-\mu).$$
 
@@ -753,10 +989,26 @@ def _(d2_z, mo, sigma2d):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_shape = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_shape])
+    return (check_shape,)
+
+
+@app.cell(hide_code=True)
+def _(check_shape, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_shape.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. A linear map turns a Gaussian into a Gaussian
 
+    The robot moves, so its belief must move with it.
     The prediction step of a Kalman filter moves the belief with a linear model. Each possible position $x$ goes to $Ax + b$.
+    Must we describe the moved cloud from scratch? No. The mean moves with the map, since the mean is linear (T3).
+    The covariance is a mean of products of gaps (T2), so it follows too.
     The matrix $A$ stretches, shears or turns the cloud. The vector $b$, for example a commanded step, shifts it.
     The result is again a Gaussian, with a new mean and a new covariance:
 
@@ -920,39 +1172,61 @@ def _(cov_y, gap_mc, map_a, mo, sigma2d):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_map = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_map])
+    return (check_map,)
+
+
+@app.cell(hide_code=True)
+def _(check_map, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_map.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _g = gate(0.95)
     mo.accordion(
         {
             "Derivation: the bell has area 1, and the band ignores μ and σ": mo.md(r"""
-            Substitute $u = (x - \mu)/\sigma$, so $dx = \sigma\,du$:
+            Why check the area? A density must have the whole area 1 (T1).
+            Why substitute? The gap from $\mu$, counted in units of $\sigma$, removes both numbers.
+            So substitute $u = (x - \mu)/\sigma$, with $dx = \sigma\,du$:
 
             $$\int_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi}\,\sigma} \exp\!\Big(-\frac{(x-\mu)^2}{2\sigma^2}\Big)\,dx = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{-u^2/2}\,du = 1.$$
 
             The last step is the Gauss integral $\int e^{-u^2/2}\,du = \sqrt{2\pi}$.
             The same substitution turns the band $|x - \mu| \le k\sigma$ into $|u| \le k$, so $\mu$ and $\sigma$ drop out.
             The band probability is $\operatorname{erf}(k/\sqrt{2})$.
+            Why two derivatives? The sign of the second derivative says where the curve bends down.
             Two derivatives give $p''(x) = p(x)\,\big((x-\mu)^2 - \sigma^2\big)/\sigma^4$: the curve bends down only between $\mu - \sigma$ and $\mu + \sigma$.
             `test_density_has_area_one_mean_mu_and_variance_sigma2`, `test_band_probability_matches_a_grid_integral_and_the_table` and `test_peak_and_bend_points` check this.
             """),
             "Derivation: Σ from σx, σy and ρ": mo.md(r"""
+            Why start from independent numbers? They share no link, so the recipe alone sets the link between $x$ and $y$.
             Build two linked errors from two independent standard normal numbers $u_1$ and $u_2$:
 
             $$x = \sigma_x u_1, \qquad y = \sigma_y\big(\rho\, u_1 + \sqrt{1-\rho^2}\, u_2\big).$$
 
+            Why the root $\sqrt{1-\rho^2}$? It keeps the spread of $y$ at $\sigma_y$ for every $\rho$.
+            Variances and covariances are means of products (T2), and the mean is linear (T3).
             Then $\operatorname{Var} x = \sigma_x^2$ and $\operatorname{Var} y = \sigma_y^2\,(\rho^2 + 1 - \rho^2) = \sigma_y^2$.
             The cross term gives $\operatorname{Cov}(x, y) = \rho\,\sigma_x\sigma_y$: the off-diagonal entry of $\Sigma$.
             In matrix form this recipe is $\Sigma = L L^\top$ with the Cholesky factor $L$. The helper `sample_gaussian` uses it.
             `test_covariance_matches_correlated_pairs` builds such pairs and compares their covariance with `covariance_2d`.
             """),
             "Derivation: the ellipse and the probability inside it": mo.md(rf"""
+            Why whiten? A circle is easier than a tilted ellipse. Undo the recipe of the previous derivation.
             Write $\Sigma = L L^\top$ and set $w = L^{{-1}}(z - \mu)$. Then
 
             $$d_M^2 = (z-\mu)^\top L^{{-\top}} L^{{-1}} (z-\mu) = w^\top w = w_1^2 + w_2^2.$$
 
             So the points with $d_M = c$ form the circle $|w| = c$, and $z = \mu + L w$ maps this circle onto an ellipse.
+            Why compare with a radius? A gap means more along a short axis of the ellipse than along a long one.
             Let $e$ be the unit vector along $z - \mu$. The point $\mu + r_e\, e$ lies on the $d_M = 1$ ellipse when $r_e^2\, e^\top \Sigma^{{-1}} e = 1$.
             So $d_M = |z - \mu| \sqrt{{e^\top \Sigma^{{-1}} e}} = |z - \mu| / r_e$: the gap over the radius $r_e$ of this ellipse.
 
+            Why ask for the mass inside? A gate needs the bound that holds a chosen probability.
             For $z$ drawn from $\mathcal{{N}}(\mu, \Sigma)$, the vector $w$ has the covariance $L^{{-1}} \Sigma L^{{-\top}} = I$: two independent standard normal numbers.
             Their joint density is $e^{{-r^2/2}}/(2\pi)$, with $r = |w|$. In polar coordinates the area element is $r\,dr\,d\varphi$.
             The angle integral gives $2\pi$ and cancels the $2\pi$ of the density. So the mass inside the radius $c$ is
@@ -967,13 +1241,17 @@ def _(mo):
             `test_ellipse_mass_matches_a_grid_integral` compares $1 - e^{{-c^2/2}}$ with a grid sum of the density.
             """),
             "Derivation: the linear map": mo.md(r"""
-            Expectation is linear: $E[Ax + b] = A\,E[x] + b = A\mu + b$.
+            Why start with the mean? The covariance is a mean of products of gaps from the mean (T2).
+            Expectation is linear (T3): $E[Ax + b] = A\,E[x] + b = A\mu + b$.
+            Why subtract the mean? The covariance only sees the gaps.
             The shift cancels in the deviation from the mean: $Ax + b - (A\mu + b) = A(x - \mu)$. So
 
             $$\operatorname{Cov}(Ax + b) = E\big[A(x-\mu)(x-\mu)^\top A^\top\big] = A\,E\big[(x-\mu)(x-\mu)^\top\big]\,A^\top = A \Sigma A^\top.$$
 
             The shift $b$ never enters $A \Sigma A^\top$: it moves only the mean.
+            Why is the result again a Gaussian, not only some cloud with this mean and covariance?
             For an invertible $A$ the change of variables gives $p_y(y) = p_x\big(A^{-1}(y - b)\big)/\lvert \det A \rvert$, again a Gaussian density.
+            Why look at areas? A map scales every area by $\lvert \det A \rvert$ ([Matrices as maps](01_linear_maps.py), section 1).
             The ellipse $d_M \le c$ has the area $\pi c^2 \sqrt{\det \Sigma}$.
             The rule $\det(A \Sigma A^\top) = (\det A)^2 \det \Sigma$ makes this area scale by $\lvert \det A \rvert$.
             A matrix with $\det A = 0$ and $A \ne 0$ maps the plane onto a line. Then the cloud collapses onto a line through $b$.

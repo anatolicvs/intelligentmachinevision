@@ -267,6 +267,134 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "One constant: torque and voltage",
+         r"The motor constant $k_t$ is the torque per ampere and also the back voltage per rad/s."),
+        ("T2", "Loop voltages add to zero",
+         "Kirchhoff's voltage law: the voltages around a closed loop add up to zero."),
+        ("T3", "Power is torque times speed",
+         r"Mechanical power is torque times angular speed: $P = T\,\omega$."),
+        ("T4", "Gearbox: ratio and efficiency",
+         r"A gearbox with ratio $N$ turns its input $N$ times faster than its output. "
+         r"Its efficiency $\eta$ is output power over input power."),
+        ("T5", "Kinetic energy of a spin",
+         r"A body with inertia $J$ that turns at the speed $\omega$ has the kinetic energy $\tfrac12 J\omega^2$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("L", "Torque falls linearly with speed", ["T1", "T2"]),
+        ("P", "Peak power at half speed", ["L", "T3"]),
+        ("W", "Gear window from the power", ["P", "T4"]),
+        ("R", "Rotor inertia grows with N squared", ["T4", "T5"]),
+        ("G", "Pick the gear ratio", ["W", "R"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A wheel turns twice as fast as before. What happens to its kinetic energy?",
+         "It grows four times", ["It grows two times", "It stays the same", "It grows eight times"],
+         r"The kinetic energy $\tfrac12 J\omega^2$ grows with the square of the speed: $2^2 = 4$. "
+         "The answer two times treats the energy as linear in the speed. "
+         "If this was new, read [Pendulum dynamics](../robotics/17_pendulum_dynamics.py), section 2."),
+        ("footing", "The curve y = x (1 - x) is zero at x = 0 and at x = 1. Where is its top?",
+         "At x = 0.5", ["At x = 1", "At x = 0.25"],
+         r"The slope $1 - 2x$ is zero at $x = 0.5$. The height of the top is $0.25$. "
+         "The answer 0.25 mixes up the place of the top with its height. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
+        ("footing", "For a > 0, when does a N² - b N + c = 0 have real roots?",
+         "When b² ≥ 4ac", ["When b ≥ 4ac", "When b² ≤ 4ac", "For all a, b and c"],
+         r"The roots are $(b \pm \sqrt{b^2 - 4ac})/(2a)$. They are real when the term under the root is not negative. "
+         r"The answer $b^2 \le 4ac$ flips the sign test. "
+         "If this was new, read [Pendulum dynamics](../robotics/17_pendulum_dynamics.py), section 3."),
+        (1, "Where on its torque-speed line does a DC motor give its largest power?",
+         "At half its no-load speed",
+         ["At its no-load speed", "At stall, with zero speed", "At its point of best efficiency"],
+         r"$P = T\,\omega$ (T3) is zero at both ends of the line, so the top lies between them. "
+         r"The torque falls linearly, so the top sits at $\omega_0/2$. "
+         "The best efficiency lies close to no load: a different point."),
+        (1, "A motor stalls at 0.05 N m and spins freely at 1,000 rad/s. What is its largest power?",
+         "12.5 W", ["50.0 W", "25.0 W"],
+         r"At half speed the torque is half the stall torque: $P_{\max} = T_{\text{stall}}\,\omega_0/4 = 12.5$ W. "
+         "The answer 50.0 W multiplies the two ends of the line. They never occur together."),
+        (2, "The need asks for more power than η P_max. Which gear ratio delivers it?",
+         "No ratio delivers it",
+         ["A huge ratio delivers it", "A tiny ratio delivers it", "The middle ratio delivers it"],
+         r"A gearbox trades speed for torque, but it adds no power (T3, T4). "
+         r"So the window exists only when $T_{\text{req}}\,\omega_{\text{req}} \le \eta\,P_{\max}$. "
+         "A huge ratio gives much torque only at a low output speed."),
+        (2, "You raise the needed output speed. Where does the ratio with the largest margin move?",
+         "To a lower ratio", ["To a higher ratio", "It stays where it is"],
+         r"The best ratio is $N = \omega_0/(2\,\omega_{\text{req}})$. "
+         "A faster need leaves less room to gear the motor down. "
+         "The answer higher carries the rule for torque over to speed."),
+        (3, "The gear ratio is 10. How large does the rotor inertia J_m look at the output?",
+         "100 times J_m", ["10 times J_m", "1/100 of J_m", "Exactly J_m"],
+         r"The rotor turns 10 times faster than the output (T4). Its kinetic energy counts $10^2 = 100$ times (T5). "
+         "The answer 10 times forgets that the speed enters squared."),
+        (3, "The load has J_L = 25 kg cm² and the rotor J_m = 10 g cm². Which ratio gives the fastest start?",
+         "N = 50", ["N = 2500", "N = 1.6"],
+         r"$N^* = \sqrt{J_L/J_m} = \sqrt{25 \cdot 10^{-4} / 10^{-6}} = 50$. There $N^2 J_m$ equals $J_L$. "
+         "The answer 2500 forgets the square root. The answer 1.6 mixes kg cm² with g cm²."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_line_matches_the_steady_state_of_a_full_motor_run():
     # Independent route: an RK4 run of the electrical and mechanical equations with inductance and inertia,
     # from rest to its steady state under a constant load torque. The slow time constant is
@@ -381,6 +509,50 @@ def test_time_to_speed_matches_an_euler_run_and_a_scan():
     assert best["time"] <= float(times.min()) + 1e-12
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: energy ratio 4 at twice the speed; the top of x (1 - x) at 0.5 (max_power of a unit line);
+    # real roots exactly when b^2 >= 4ac (numpy roots of two quadratics).
+    j, w = 3e-3, 40.0
+    assert abs(0.5 * j * (2.0 * w) ** 2 / (0.5 * j * w**2) - 4.0) < 1e-12
+    unit = max_power(1.0, 1.0, 1.0, 0.0)
+    assert abs(unit["omega"] - 0.5) < 1e-12 and abs(unit["power"] - 0.25) < 1e-12
+    assert np.all(np.isreal(np.roots([1.0, -3.0, 2.0])))   # 9 >= 8
+    assert not np.any(np.isreal(np.roots([1.0, -2.0, 2.0])))  # 4 < 8
+    # Section 1: the largest power at half the no-load speed, best efficiency closer to no load;
+    # stall 0.05 N m and no-load 1,000 rad/s give 12.5 W (not 50 W, not 25 W).
+    m = example_motor()
+    args = (m["v"], m["r"], m["kt"], m["i0"])
+    assert abs(max_power(*args)["omega"] / motor_line(*args)["no_load"] - 0.5) < 1e-12
+    assert max_efficiency(*args)["omega"] > max_power(*args)["omega"]
+    line = motor_line(10.0, 2.0, 0.01, 0.0)
+    assert abs(line["stall"] - 0.05) < 1e-12 and abs(line["no_load"] - 1000.0) < 1e-9
+    assert abs(max_power(10.0, 2.0, 0.01, 0.0)["power"] - 12.5) < 1e-9
+    # Section 2: a need 10 % above eta P_max has no window; a faster need moves the best ratio down.
+    eta, w_req = 0.7, rad_s(100.0)
+    assert gear_window(1.1 * eta * max_power(*args)["power"] / w_req, w_req, eta, *args) is None
+    assert gear_window(0.1, rad_s(200.0), eta, *args)["best"] < gear_window(0.1, rad_s(100.0), eta, *args)["best"]
+    # Section 3: ratio 10 makes the rotor count 100 times (kinetic energy on both sides of the gearbox);
+    # 25 kg cm^2 and 10 g cm^2 match at N = 50; mixing the units gives sqrt(2.5) = 1.6.
+    jm, w_out = 1e-6, 30.0
+    assert abs(0.5 * jm * (10.0 * w_out) ** 2 / (0.5 * jm * w_out**2) - 100.0) < 1e-9
+    assert abs(start_acceleration(10.0, 0.0, jm, 1.0, 1.0) - 10.0 / (100.0 * jm)) < 1e-6
+    assert abs(inertia_match(25e-4, 1e-6) - 50.0) < 1e-9
+    assert abs(inertia_match(25.0, 10.0) - 1.6) < 0.05 and abs(inertia_match(25e-4, 1e-6) ** 2 - 2500.0) < 1e-6
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -421,18 +593,64 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The torque-speed line
 
-    A DC motor turns current into torque, $T = k_t\,i$, and speed into a back voltage $k_t\,\omega$.
+    How much torque does a motor give at a given speed? The ball-bot needs both, so we need the link.
+    A DC motor turns current into torque, $T = k_t\,i$, and speed into a back voltage $k_t\,\omega$ (T1).
+    Kirchhoff's law (T2) closes the loop through the winding.
     At steady state the supply voltage drives the current through the winding resistance against this back voltage:
     $v = i R + k_t\,\omega$.
+    A faster motor has a larger back voltage, so less current flows and the torque falls.
     Part of the torque pays for friction inside the motor. Its size is $k_t\,i_0$, with the no-load current $i_0$.
     Together these give a straight line from the stall torque at $\omega = 0$ to the no-load speed at $T = 0$:
 
     $$T(\omega) = T_{\text{stall}}\,\Big(1 - \frac{\omega}{\omega_0}\Big),\quad T_{\text{stall}} = k_t\Big(\frac{v}{R} - i_0\Big),\quad \omega_0 = \frac{v - R\,i_0}{k_t}.$$
 
-    The mechanical power $P = T\,\omega$ is zero at both ends of the line.
+    The mechanical power $P = T\,\omega$ (T3) is zero at both ends of the line.
     Sources: ROB 311 Lecture 2, p. 12 (the two motor equations), p. 14 (stall torque, no-load speed) and p. 15 (power).
     The start values come from the catalog of the 12 V motor that the course uses (Lecture 11, p. 16).
     It lists 5.5 A at stall, 0.2 A without load, and 10,000 rpm before the gearbox.
@@ -576,17 +794,32 @@ def _(line_formula, line_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_line = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_line])
+    return (check_line,)
+
+
+@app.cell(hide_code=True)
+def _(check_line, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_line.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The gear window: which ratios deliver the need
 
-    A gearbox with ratio $N$ makes the output turn $N$ times slower than the motor.
-    It passes the share $\eta$ of the motor torque, times $N$.
-    So the output line is $T_{\text{out}}(\omega_{\text{out}}) = \eta\,N\,T(N\,\omega_{\text{out}})$.
     A load needs the torque $T_{\text{req}}$ at the speed $\omega_{\text{req}}$.
-    The ratios that deliver it solve a quadratic inequality in $N$.
+    Section 1 tells what the bare motor gives. Which gear ratio between the two delivers the need?
+    A gearbox with ratio $N$ makes the output turn $N$ times slower than the motor (T4).
+    It passes the share $\eta$ of the power (T4). Power is torque times speed (T3).
+    The output turns $N$ times slower, so it gets the share $\eta$ of the motor torque, times $N$.
+    The output line is $T_{\text{out}}(\omega_{\text{out}}) = \eta\,N\,T(N\,\omega_{\text{out}})$.
+    The ratios that deliver the need solve a quadratic inequality in $N$.
     They form a window $N_{\text{low}} \le N \le N_{\text{high}}$.
     A low ratio gives too little torque; a high ratio runs the motor past its no-load speed.
-    The window exists only when $T_{\text{req}}\,\omega_{\text{req}} \le \eta\,P_{\max}$.
+    A gearbox adds no power, so the window exists only when $T_{\text{req}}\,\omega_{\text{req}} \le \eta\,P_{\max}$.
     The widget uses the motor of section 1.
     Sources: ROB 311 Lecture 2, pp. 5 to 7 (ratio and efficiency; typical $\eta$ is 0.8 to 0.95).
     Lecture 3, pp. 17 to 21, specs the ball-bot motor from a planned motion. Lecture 11, p. 16 shows the chosen 70:1 ratio.
@@ -743,12 +976,27 @@ def _(gear_formula, gear_live, line_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_window = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_window])
+    return (check_window,)
+
+
+@app.cell(hide_code=True)
+def _(check_window, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_window.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _b = ballbot_load()
     mo.md(rf"""
     ## 3. Reflected inertia: the rotor becomes part of the load
 
-    A gearbox also changes how heavy the rotor feels.
-    The rotor turns $N$ times faster than the output, so its kinetic energy grows by $N^2$.
+    Section 2 asked for a steady speed. But each motor must also start fast to catch a falling body.
+    How fast does the output speed up from rest? The rotor must speed up too, through the gearbox.
+    A gearbox thus changes how heavy the rotor feels.
+    The rotor turns $N$ times faster than the output (T4), so its kinetic energy grows by $N^2$ (T5).
     Seen from the output, the rotor inertia $J_m$ looks like $N^2 J_m$.
     From rest, the output then accelerates at
     $\ddot\theta_{{\text{{out}}}} = \eta\,N\,T_{{\text{{stall}}}}\,/\,(J_L + N^2 J_m)$.
@@ -870,23 +1118,41 @@ def _(inertia_formula, inertia_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_inertia = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_inertia])
+    return (check_inertia,)
+
+
+@app.cell(hide_code=True)
+def _(check_inertia, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_inertia.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the torque-speed line and its two best points": mo.md(r"""
+            Why start from the voltage loop? Kirchhoff's law (T2) ties the current to the speed.
             At steady state the inductance carries no voltage, so $v = i R + k_t\,\omega$ and $i = (v - k_t\omega)/R$.
-            The shaft gives $T = k_t\,i - k_t\,i_0$. Insert $i$:
+            The shaft gives $T = k_t\,i - k_t\,i_0$ (T1). Insert $i$:
 
             $$T(\omega) = \frac{k_t}{R}\,(v - k_t\,\omega) - k_t\,i_0 = T_{\text{stall}}\Big(1 - \frac{\omega}{\omega_0}\Big).$$
 
-            The power $P = T_{\text{stall}}\,\omega\,(1 - \omega/\omega_0)$ is a parabola with its top at $\omega_0/2$.
+            Why look for the top of the power? It limits every load that a gearbox can serve (section 2).
+            The power $P = T_{\text{stall}}\,\omega\,(1 - \omega/\omega_0)$ (T3) is a parabola with its top at $\omega_0/2$.
             Its height is $T_{\text{stall}}\,\omega_0/4$.
-            For the efficiency, write everything with the current $i$ and $i_s = v/R$:
+            Why use the current for the efficiency? Both powers are simple in $i$: $v\,i$ in, $k_t (i - i_0)\,\omega$ out.
+            Write everything with the current $i$ and $i_s = v/R$:
             $\eta = (i - i_0)(i_s - i)/(i_s\,i)$. Set $d\eta/di = 0$: $i^2 = i_0\,i_s$.
             So $\eta_{\max} = (1 - \sqrt{i_0/i_s})^2$.
             The tests `test_line_matches_the_steady_state_of_a_full_motor_run` and
             `test_power_and_efficiency_peaks_match_a_grid_search` check these steps.
             """),
             "Derivation: the gear window": mo.md(r"""
+            Why a quadratic in $N$? The gearbox multiplies the torque by $\eta N$ (T4).
+            The motor speed $N\omega_{\text{req}}$ lowers the torque along the line of section 1.
             The output torque at the needed speed is $\eta\,N\,T_{\text{stall}}\,(1 - N\omega_{\text{req}}/\omega_0)$.
             It must reach $T_{\text{req}}$:
 
@@ -899,11 +1165,14 @@ def _(mo):
             The tests `test_gear_window_matches_a_brute_force_scan` and `test_a_window_exists_exactly_when_the_power_fits` check these steps.
             """),
             "Derivation: reflected inertia and the fastest ratio": mo.md(r"""
-            The rotor turns at $N\,\omega_{\text{out}}$. The kinetic energy of rotor and load is
+            Why count energy? Rotor and load turn at two speeds, but their kinetic energies (T5) add.
+            The rotor turns at $N\,\omega_{\text{out}}$ (T4). The kinetic energy of rotor and load is
             $\tfrac12 J_m (N\omega_{\text{out}})^2 + \tfrac12 J_L\,\omega_{\text{out}}^2 = \tfrac12 (J_L + N^2 J_m)\,\omega_{\text{out}}^2$.
             So the output sees the inertia $J_L + N^2 J_m$.
             From rest, $\ddot\theta_{\text{out}} = \eta N T_{\text{stall}}/(J_L + N^2 J_m)$.
-            Its derivative in $N$ is zero at $N^2 J_m = J_L$.
+            Why does a best ratio exist? A larger $N$ adds torque, but the rotor inertia grows faster.
+            The derivative in $N$ is zero at $N^2 J_m = J_L$.
+            Why the whole line? Close to the needed speed, the motor torque falls (section 1).
             On the whole line, $(J_L + N^2 J_m)\,\dot\omega = \eta N T_{\text{stall}}(1 - N\omega/\omega_0)$ is a first-order lag.
             It approaches $\omega_0/N$ with the time constant $\tau = (J_L + N^2 J_m)\,\omega_0/(\eta N^2 T_{\text{stall}})$.
             So the time to the speed $\omega_{\text{req}}$ is $t = \tau \ln\big(1/(1 - N\omega_{\text{req}}/\omega_0)\big)$.

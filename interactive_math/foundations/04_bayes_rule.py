@@ -154,23 +154,290 @@ def odds_line_numbers(prior, ratio, n):
 
 
 @app.function
-def recall_cards():
-    """Questions for spaced recall. interactive_math/recall/build_deck.py collects them."""
+def cue_cards():
+    """Recall cues: (map id, question, answer). Each cue reaches one node of idea_map() from its own situation.
+
+    recall_cards() gives the same questions and answers to interactive_math/recall/build_deck.py.
+    """
     return [
-        ("What does the normalizer eta in P(x | z) = eta P(z | x) P(x) stand for?",
+        ("B", "What does the normalizer eta in P(x | z) = eta P(z | x) P(x) stand for?",
          "The factor eta equals 1 / P(z), with P(z) = P(z | x) P(x) + P(z | not x) P(not x). It makes the posterior sum to 1."),
-        ("A detector fires for 90 % of the real events. Why can an alarm still mean that no event is likely?",
+        ("B", "A detector fires for 90 % of the real events. Why can an alarm still mean that no event is likely?",
          "When the base rate is small, the false alarms of the many negatives outnumber the hits of the few positives."),
-        ("Write Bayes rule in odds form.",
+        ("O", "Write Bayes rule in odds form.",
          "Posterior odds = likelihood ratio times prior odds. The likelihood ratio is P(z | x) / P(z | not x). The factor eta cancels."),
-        ("Why do occupancy grids store log odds?",
+        ("O", "The prior odds are 1/4. After one reading the odds are 1. What is the likelihood ratio of that reading?",
+         "4: the posterior odds are the likelihood ratio times the prior odds, so the ratio is 1 / (1/4)."),
+        ("L", "Why do occupancy grids store log odds?",
          "Independent readings multiply the odds. The logarithm turns the product into a sum: one addition per reading and cell. "
          "Log odds also avoid round-off for probabilities near 0 or 1."),
-        ("When does a reading leave the belief unchanged?",
+        ("L", "A map cell adds the same number to its log odds at each reading 'occupied'. Which number?",
+         "The log of the likelihood ratio, log P(z | occupied) - log P(z | free)."),
+        ("O", "When does a reading leave the belief unchanged?",
          "When P(z | x) = P(z | not x). The likelihood ratio is 1, so the posterior odds equal the prior odds. "
          "A prior of exactly 0 or 1 also stays, for every reading that can occur."),
-        ("Which assumption lets you multiply the likelihood ratios of several readings?",
+        ("N", "Which assumption lets you multiply the likelihood ratios of several readings?",
          "The readings are independent given the state (Markov assumption). One reading used twice breaks it and overcounts."),
+    ]
+
+
+@app.function
+def recall_cards():
+    """Questions for spaced recall. interactive_math/recall/build_deck.py collects them. They come from cue_cards()."""
+    return [(question, answer) for _, question, answer in cue_cards()]
+
+
+@app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Product rule: joint in two ways",
+         r"Product rule: the joint probability splits in two ways, $P(x, z) = P(z \mid x)\,P(x) = P(x \mid z)\,P(z)$."),
+        ("T2", "Total probability: sum over causes",
+         r"Total probability: the probability of a reading sums over both states, $P(z) = P(z \mid x)\,P(x) + P(z \mid \neg x)\,P(\neg x)$."),
+        ("T3", "Independent readings: likelihoods multiply",
+         r"Readings that are independent given the state have the likelihood $P(z_{1:n} \mid x) = \prod_k P(z_k \mid x)$."),
+        ("T4", "Log: products become sums",
+         r"For all positive $a$ and $b$, $\log(a\,b) = \log a + \log b$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("B", "Bayes rule: prior times likelihood", ["T1", "T2"]),
+        ("O", "Odds form: eta cancels", ["B"]),
+        ("N", "Each reading multiplies the odds", ["O", "T3"]),
+        ("L", "Log odds: add one step each", ["N", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on), "predict N" (a guess before section N teaches the step),
+    or the number N of the section that the question checks. The wrong answers map each wrong option to its note:
+    the wrong model that picks it. quiz_feedback() shows the note of a wrong pick. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Of 100 doors, 30 stand open. The detector reads open at 21 of the open doors. "
+                    "What is P(reads open | door open)?",
+         "0.7", {"0.21": "This divides by all 100 doors. It gives the joint share of doors that are open and read open.",
+                 "0.3": "This is the share of open doors. It ignores the reading."},
+         r"The condition keeps only the 30 open doors: $21 / 30 = 0.7$. "
+         r"The answer 0.21 is $21/100$, the joint share of doors that are open and read open. "
+         "If this was new, read Thrun, Burgard and Fox, *Probabilistic Robotics* (2005), section 2.2."),
+        ("footing", "A detector reads open at 70 % of the open doors and at 20 % of the closed doors. "
+                    "30 % of the doors stand open. What share of all doors reads open?",
+         "0.35", {"0.9": "This adds the two rates. But each rate applies to a different group of doors.",
+                  "0.45": "This averages the two rates, as if half of the doors stood open.",
+                  "0.21": "This counts only the open doors that read open. The false alarms of the closed doors are missing."},
+         r"Sum over both states (T2): $0.7 \cdot 0.3 + 0.2 \cdot 0.7 = 0.35$. "
+         r"The answer 0.9 adds the two rates and forgets how many doors each rate applies to. "
+         "If this was new, read Thrun, Burgard and Fox, *Probabilistic Robotics* (2005), section 2.2."),
+        ("footing", "What is log 2 + log 8?",
+         "log 16", {"log 10": "This adds the numbers inside the logarithm. A sum of logarithms multiplies them.",
+                    "log 6": "This takes the difference 8 - 2 inside the logarithm. A sum of logarithms multiplies."},
+         r"The logarithm turns a product into a sum (T4): $\log 2 + \log 8 = \log(2 \cdot 8) = \log 16$. "
+         r"The answer $\log 10$ adds the numbers inside the logarithm. "
+         "If this was new, read Strang, *Calculus* (1991), section 6.4."),
+        ("predict 1", "A detector reads open at 80 % of the open doors and at 20 % of the closed doors. "
+                      "15 % of the doors stand open. It reads open. How likely is the door open?",
+         "About 41 %", {"About 80 %": "This takes the hit rate for the answer. It forgets how rare open doors are.",
+                        "About 15 %": "This keeps the base rate. It ignores the reading.",
+                        "About 12 %": r"This is the joint share $0.8 \cdot 0.15$ of doors that are open and read open. "
+                                      r"It still needs the division by $P(z)$."},
+         r"Section 1 derives it: $0.8 \cdot 0.15 / (0.8 \cdot 0.15 + 0.2 \cdot 0.85) = 0.41$. "
+         "Most reports open come from the many closed doors. The answer 80 % takes the hit rate for the answer."),
+        (1, "The detector rates stay at 0.8 and 0.2. The base rate falls from 0.15 to 0.01. What happens to P(x | z)?",
+         "It falls to about 0.04",
+         {"It stays at about 0.8": "This takes the hit rate for the posterior. The base rate drops out of the picture.",
+          "It stays at about 0.41": "This keeps the old posterior. But the posterior moves with the base rate."},
+         r"At $P(x) = 0.01$ the false alarms outweigh the hits: $0.198$ against $0.008$. So $P(x \mid z) = 0.039$. "
+         r"The answer 0.8 takes the hit rate for the posterior and ignores the base rate."),
+        (1, "You halve both detector rates, from 0.8 and 0.2 to 0.4 and 0.1. What happens to P(x | z)?",
+         "It stays the same",
+         {"It falls to half": "This expects the posterior to scale with the rates. Only their ratio counts.",
+          "It falls a little": r"This expects a weaker detector to say less. The common factor cancels in $\eta$."},
+         r"Only the ratio $\lambda = P(z \mid x) / P(z \mid \neg x)$ counts. The common factor cancels in $\eta$ (first derivation). "
+         r"Both settings give $P(x \mid z) = 0.414$. The other answers expect that a weaker detector says less."),
+        ("predict 2", "One reading open moved the belief from 0.15 to 0.41. A second reading, independent given the state, "
+                      "also reads open. Where does the belief land?",
+         "About 0.74", {"About 0.68": "This adds the first jump of the probability again. Readings multiply the odds instead.",
+                        "About 0.41": "This treats the second reading as a copy of the first. An independent reading is new evidence."},
+         r"Section 2 shows why: each independent reading multiplies the odds by $\lambda = 4$. "
+         r"The odds go from $0.18$ to $0.71$ to $2.82$, so $P = 0.74$. The answer 0.68 adds the first jump again."),
+        (2, "The base rate is 0.15 and λ = 4. What are the odds after two independent readings open?",
+         "2.82", {"0.71": "This counts one reading only.",
+                  "1.41": r"This multiplies by $2\lambda$. Two readings multiply by $\lambda^2$.",
+                  "2.40": "This multiplies the probability 0.15 by 16. Readings multiply the odds, not the probability."},
+         r"Each reading multiplies the odds by $\lambda$ (T3): $4^2 \cdot 0.15 / 0.85 = 2.82$. "
+         r"The answer 0.71 counts one reading, 1.41 multiplies by $2\lambda$, "
+         r"and 2.40 multiplies the probability instead of the odds."),
+        (2, "The log odds start at -2.0, and each reading open adds 0.5. After how many readings does P(x | z) first pass 0.5?",
+         "5", {"4": "This stops at the tie. Log odds 0 mean exactly 0.5, and a tie is no pass.",
+               "3": r"This takes log odds for $\log P$ and stops at $\log 0.5$."},
+         r"$P = 0.5$ means log odds 0. After 4 readings the log odds are exactly 0: a tie, not a pass. "
+         r"The fifth reading passes 0.5. The answer 3 takes log odds for $\log P$ and stops at $\log 0.5$."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet).
+
+    A wrong pick shows the note of its option first: the wrong model that picks it (misconception_cards).
+    """
+    cards = [c for c in quiz_cards() if c[0] == where]
+    notes = {(question, option): note for question, option, note in misconception_cards()}
+    kind = "Prediction" if str(where).startswith("predict") else "Question"
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"{kind} {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"{kind} {k}: right", why))
+        else:
+            note = notes.get((card[1], value), "")
+            out.append((f"{kind} {k}: not this one", f"You picked: {value}. {note}\n\nThe answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def misconception_cards():
+    """(question, wrong option, note) for each wrong option of quiz_cards(): the wrong model that picks it."""
+    return [(c[1], option, note) for c in quiz_cards() if isinstance(c[3], dict) for option, note in c[3].items()]
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
+def confidence_levels():
+    """The choices of "How sure are you?" beside each check. The first one says: no answer, a gap."""
+    return ("I do not know", "A guess", "Fairly sure", "Sure")
+
+
+@app.function
+def answer_summary(groups):
+    """Sort the answers of one visit. groups: [(where, chosen options, chosen confidence levels)].
+
+    "I do not know" counts as a gap, whatever the pick. A wrong pick marked "Fairly sure" or "Sure" is a
+    confident error: the note of its option names the wrong model. A right pick marked "A guess" is a lucky hit:
+    the idea is not held yet. Each group with a miss, a gap or a lucky hit goes on the list to reread.
+    """
+    levels = confidence_levels()
+    out = {"right": 0, "wrong": 0, "open": 0, "gap": 0, "confident_errors": [], "lucky": [], "reread": []}
+    for where, chosen, sure in groups:
+        cards = [c for c in quiz_cards() if c[0] == where]
+        for k, (card, value, level) in enumerate(zip(cards, chosen, sure), start=1):
+            if level == levels[0]:
+                out["gap"] += 1
+                miss = True
+            elif value is None:
+                out["open"] += 1
+                miss = False
+            elif value == card[2]:
+                out["right"] += 1
+                miss = level == levels[1]
+                if miss:
+                    out["lucky"].append((where, k))
+            else:
+                out["wrong"] += 1
+                miss = True
+                if level in levels[2:]:
+                    out["confident_errors"].append((where, k))
+            if miss and where not in out["reread"]:
+                out["reread"].append(where)
+    return out
+
+
+@app.function
+def summary_markdown(summary):
+    """The live text of the gap check: counts, confident errors, lucky hits and the parts to reread."""
+    def place(where, k=None):
+        name = "the footing quiz" if where == "footing" else f"section {where}"
+        return name if k is None else f"{name}, question {k}"
+
+    s = summary
+    if s["right"] + s["wrong"] + s["gap"] == 0:
+        return "No check answered yet. Answer the checks above, and say how sure you are."
+    parts = ["| Right | Wrong | I do not know | Not answered |\n|---|---|---|---|\n"
+             f"| {s['right']} | {s['wrong']} | {s['gap']} | {s['open']} |"]
+    if s["confident_errors"]:
+        parts.append("Sure, but wrong: " + "; ".join(place(w, k) for w, k in s["confident_errors"])
+                     + ". Read the note of the option you picked: it names the wrong idea.")
+    if s["lucky"]:
+        parts.append("Right, but by a guess: " + "; ".join(place(w, k) for w, k in s["lucky"])
+                     + ". Read the reason in the answer line.")
+    if s["reread"]:
+        parts.append("Reread: " + ", ".join(place(w) for w in s["reread"]) + ".")
+    else:
+        parts.append("Each answered check is right, and you were sure of it.")
+    return "\n\n".join(parts)
+
+
+@app.function
+def practice_cards():
+    """Problems for a later day: (mode, map ids, statement, hints, solution).
+
+    The mode is recall, discrimination or composition. The statement never names the idea that it needs.
+    The 3 hints go from the least to the most revealing. test_practice_answers checks the numbers.
+    """
+    return [
+        ("recall", ["B"],
+         "A factory tests chips. 2 % of the chips are faulty. The test flags 95 % of the faulty chips "
+         "and 10 % of the good chips. What share of the flagged chips is faulty?",
+         ("Reread the share of faulty chips. Where do most flags come from?",
+          "Two kinds of chips raise flags. Count the flags of each kind in 1000 chips.",
+          "Section 1 applies: weigh each kind of chip by how common it is, then divide by all flags."),
+         "In 1000 chips, 20 are faulty, and the test flags 19 of them. It also flags 98 of the 980 good chips. "
+         "So 19 of 117 flags come from faulty chips: about 0.16. The flag rate 0.95 is far from the answer."),
+        ("discrimination", ["N"],
+         r"Two robots stand at a door with the base rate 0.15. Their detector has $\lambda = 4$. "
+         "Robot A gets the report open at two moments, with fresh sensor noise each time. "
+         "Robot B logs one report open twice. Which belief should each robot hold?",
+         ("Look at where each second report comes from.",
+          "Only evidence that is new, given the state, may count again. Which second report is new?",
+          "Section 2 applies to independent readings only. A copy of a reading is no second reading."),
+         r"Robot A: the odds go $0.18 \cdot 4 \cdot 4 = 2.82$, so $P = 0.74$. "
+         r"Robot B has one reading: the odds are $0.71$, so $P = 0.41$. Counting the copy would overstate its belief."),
+        ("composition", ["L"],
+         "A map cell starts at P = 0.3. Its sensor reports occupied, occupied, free, occupied. "
+         "A report occupied has the likelihood ratio 3, a report free has 1/3. "
+         "The reports are independent given the state. What is P now?",
+         ("Take the reports one at a time. What does each one do to the belief?",
+          "A long product of ratios is easier to handle as a sum.",
+          r"Work in log odds: start at $\log(0.3/0.7)$, add $\log 3$ for each occupied, subtract it for each free."),
+         r"The start is $\log(0.3/0.7) = -0.85$. Three reports occupied add $3 \cdot 1.10$, and one report free "
+         r"subtracts $1.10$. The sum is $-0.85 + 2.20 = 1.35$. So the odds are $e^{1.35} = 3.86$, and $P = 0.79$."),
     ]
 
 
@@ -310,6 +577,97 @@ def test_live_equations_hold_for_the_shown_numbers():
                 assert value(shown["step_term"]) == value(shown["step"])
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: 21 of 30 open doors read open (0.7), the joint share 0.21, the evidence 0.35 and its traps.
+    counts = natural_frequencies(0.3, 0.7, 0.2, total=100)
+    assert (counts["x"], counts["hits"]) == (30.0, 21.0)
+    assert abs(counts["hits"] / counts["x"] - 0.7) < 1e-12 and abs(counts["hits"] / 100 - 0.21) < 1e-12
+    assert abs(bayes_rule(0.3, 0.7, 0.2)["evidence"] - 0.35) < 1e-12
+    assert abs((0.7 + 0.2) / 2 - 0.45) < 1e-12 and abs(0.7 * 0.3 - 0.21) < 1e-12
+    assert abs(math.log(2.0) + math.log(8.0) - math.log(16.0)) < 1e-12
+    # Section 1: base rate 0.01 gives 0.039 (hits 0.008, false alarms 0.198); halving both rates keeps 0.414.
+    low = bayes_rule(0.01, 0.8, 0.2)
+    assert f"{low['posterior']:.3f}" == "0.039" and round(low["posterior"], 2) == 0.04
+    assert abs(0.01 * 0.8 - 0.008) < 1e-15 and abs(0.99 * 0.2 - 0.198) < 1e-15
+    assert f"{bayes_rule(0.15, 0.8, 0.2)['posterior']:.3f}" == "0.414"
+    assert abs(bayes_rule(0.15, 0.4, 0.1)["posterior"] - bayes_rule(0.15, 0.8, 0.2)["posterior"]) < 1e-12
+    # Section 2: odds after two readings with lambda = 4 from P(x) = 0.15, and the three traps.
+    assert f"{posterior_odds(0.15, 4.0, 2):.2f}" == "2.82" and f"{posterior_odds(0.15, 4.0, 1):.2f}" == "0.71"
+    assert f"{odds(0.15) * 2 * 4.0:.2f}" == "1.41" and f"{0.15 * 4.0**2:.2f}" == "2.40"
+    # Log odds -2.0 plus 0.5 per reading: a tie at 4 readings, the pass at 5; log 0.5 is passed at 3 readings.
+    prior = probability(math.exp(-2.0))
+    track = log_odds_track(prior, math.exp(0.5), 5)
+    assert abs(track[4]) < 1e-12 and readings_to_flip(prior, math.exp(0.5)) == 5
+    assert min(k for k in range(6) if track[k] > math.log(0.5)) == 3
+    # Prediction 1: the start values of section 1 give 41 % (traps: the hit rate, the base rate, the joint 0.12).
+    start = bayes_rule(0.15, 0.8, 0.2)
+    assert f"{100 * start['posterior']:.0f}" == "41" and abs(0.8 * 0.15 - 0.12) < 1e-12
+    # Prediction 2: a second independent reading gives 0.74; the first jump added again gives 0.68.
+    assert f"{start['posterior']:.2f}" == "0.41" and f"{probability(posterior_odds(0.15, 4.0, 2)):.2f}" == "0.74"
+    assert f"{0.15 + 2 * (start['posterior'] - 0.15):.2f}" == "0.68"
+    assert [f"{posterior_odds(0.15, 4.0, n):.2f}" for n in range(3)] == ["0.18", "0.71", "2.82"]
+    # The cue on the odds form: prior odds 1/4 and posterior odds 1 give the likelihood ratio 4.
+    assert abs(1.0 / 0.25 - 4.0) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+    # Each wrong option has a note. Each cue and each practice problem names ids of the map; every node has a cue.
+    assert all(isinstance(c[3], dict) and all(n.strip() for n in c[3].values()) for c in quiz_cards())
+    ids = {t[0] for t in given_truths()} | {n[0] for n in idea_map()}
+    assert {t for t, _, _ in cue_cards()} <= ids and {n[0] for n in idea_map()} <= {t for t, _, _ in cue_cards()}
+    assert all(set(p[1]) <= ids for p in practice_cards())
+
+
+@app.function
+def test_practice_answers():
+    # Chips: 20 faulty of 1000, 19 of them flagged; 98 of the 980 good chips flagged; 19 of 117 flags: 0.16.
+    chips = natural_frequencies(0.02, 0.95, 0.10, total=1000)
+    counts = (chips["x"], chips["hits"], chips["false_alarms"], chips["not_x"])
+    assert tuple(round(c) for c in counts) == (20, 19, 98, 980) and round(chips["hits"] + chips["false_alarms"]) == 117
+    assert f"{chips['share']:.2f}" == "0.16" and abs(chips["share"] - bayes_rule(0.02, 0.95, 0.10)["posterior"]) < 1e-12
+    # Two robots: two independent reports give 0.74; one report, logged twice, still gives 0.41.
+    assert f"{odds(0.15):.2f}" == "0.18" and f"{posterior_odds(0.15, 4.0, 2):.2f}" == "2.82"
+    assert f"{probability(posterior_odds(0.15, 4.0, 2)):.2f}" == "0.74"
+    assert f"{posterior_odds(0.15, 4.0, 1):.2f}" == "0.71" and f"{probability(posterior_odds(0.15, 4.0, 1)):.2f}" == "0.41"
+    # Map cell: log odds -0.85 + 2 * 1.10 = 1.35, odds 3.86, P = 0.79. Bayes rule four times gives the same.
+    start = math.log(odds(0.3))
+    end = start + 3 * math.log(3.0) - math.log(3.0)
+    assert (f"{start:.2f}", f"{math.log(3.0):.2f}", f"{2 * math.log(3.0):.2f}") == ("-0.85", "1.10", "2.20")
+    assert f"{end:.2f}" == "1.35" and f"{math.exp(end):.2f}" == "3.86" and f"{probability(math.exp(end)):.2f}" == "0.79"
+    belief = 0.3
+    for ratio in (3.0, 3.0, 1.0 / 3.0, 3.0):
+        belief = probability(ratio * odds(belief))
+    assert abs(belief - probability(math.exp(end))) < 1e-12
+
+
+@app.function
+def test_answer_summary():
+    # One visit: a sure right footing answer, a lucky guess, an open question, a confident error and a gap.
+    levels = confidence_levels()
+    footing = [c for c in quiz_cards() if c[0] == "footing"]
+    first = [c for c in quiz_cards() if c[0] == 1]
+    wrong = next(iter(first[0][3]))
+    visit = [("footing", [footing[0][2], footing[1][2], None], [levels[3], levels[1], None]),
+             (1, [wrong, first[1][2]], [levels[2], levels[0]])]
+    s = answer_summary(visit)
+    assert (s["right"], s["wrong"], s["open"], s["gap"]) == (2, 1, 1, 1)
+    assert s["confident_errors"] == [(1, 1)] and s["lucky"] == [("footing", 2)] and s["reread"] == ["footing", 1]
+    assert summary_markdown(answer_summary([])).startswith("No check answered yet")
+    assert "section 1, question 1" in summary_markdown(s) and "the footing quiz, question 2" in summary_markdown(s)
+    # The note of a wrong pick comes first in the feedback.
+    assert quiz_feedback(1, [wrong, None])[0][1].startswith(f"You picked: {wrong}. {first[0][3][wrong]}")
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -345,17 +703,88 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    ## 1. Bayes rule: weigh each cause by how often it occurs
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    sure_footing = mo.ui.array(
+        [mo.ui.radio(options=confidence_levels(), label="How sure are you?", inline=True) for _ in footing_quiz]
+    )
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
 
+            These questions check what this notebook builds on. Pick an answer and say how sure you are.
+            Then open its line below. A wrong answer names the notebook to read first.
+            """),
+            *[_x for _pair in zip(footing_quiz, sure_footing) for _x in _pair],
+        ]
+    )
+    return footing_quiz, sure_footing
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    predict_bayes = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("predict 1")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## 1. Bayes rule: weigh each cause by how often it occurs
+
+            Predict before you read on. A wrong guess is fine: this section answers it.
+            """),
+            *predict_bayes,
+        ]
+    )
+    return (predict_bayes,)
+
+
+@app.cell(hide_code=True)
+def _(mo, predict_bayes):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("predict 1", predict_bayes.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The robot knows the error rates of its detector: $P(z \mid x)$ and $P(z \mid \neg x)$.
+    But it needs the reverse, $P(x \mid z)$. How does it turn a conditional around?
     The report "open" has two possible causes. Either the door stands open and the detector works.
-    Or the door stands closed and the detector errs. Bayes rule weighs each cause by its prior:
+    Or the door stands closed and the detector errs.
+    The product rule (T1) links the two conditionals, and the sum over both causes (T2) gives $P(z)$.
+    Together they give Bayes rule. It weighs each cause by its prior:
 
     $$P(x \mid z) = \eta\, P(z \mid x)\, P(x), \qquad \eta^{-1} = P(z \mid x)\, P(x) + P(z \mid \neg x)\, P(\neg x).$$
 
     The normalizer $\eta$ makes the two weights sum to one. The prior $P(x)$ is the base rate.
     Source: Thrun, Burgard and Fox, *Probabilistic Robotics* (2005), section 2.2, and Freiburg deck `05-prob-intro` p14-15.
 
+    The formula below starts at the numbers of the prediction, and the plot answers it.
     Drag the colored numbers sideways. Click a number to type a value.
     """)
     return
@@ -508,20 +937,64 @@ def _(bayes, mo, sensor):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    ## 2. Odds: each reading multiplies the odds
+    check_bayes = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    sure_bayes = mo.ui.array(
+        [mo.ui.radio(options=confidence_levels(), label="How sure are you?", inline=True) for _ in check_bayes]
+    )
+    mo.vstack(
+        [
+            mo.md("Check section 1 before you go on. Answer, say how sure you are, then open the line below."),
+            *[_x for _pair in zip(check_bayes, sure_bayes) for _x in _pair],
+        ]
+    )
+    return check_bayes, sure_bayes
 
+
+@app.cell(hide_code=True)
+def _(check_bayes, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_bayes.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    predict_odds = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("predict 2")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## 2. Odds: each reading multiplies the odds
+
+            Predict before you read on. A wrong guess is fine: this section answers it.
+            """),
+            *predict_odds,
+        ]
+    )
+    return (predict_odds,)
+
+
+@app.cell(hide_code=True)
+def _(mo, predict_odds):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("predict 2", predict_odds.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    One report seldom settles the question, so the robot reads again and again.
+    Section 1 needs a new normalizer $\eta$ after every reading. Can the robot skip it?
     Odds compare the two causes directly: $O(x) = P(x) / P(\neg x)$. The way back is $P(x) = O / (1 + O)$.
     Divide Bayes rule for $x$ by Bayes rule for $\neg x$. The normalizer $\eta$ cancels, and the odds form remains:
 
     $$\text{posterior odds} = \text{likelihood ratio} \times \text{prior odds}, \qquad \lambda = \frac{P(z \mid x)}{P(z \mid \neg x)}.$$
 
-    Now the robot gets $n$ readings $z_{1:n}$, each one the report "open", independent given the state.
+    Now the robot gets $n$ readings $z_{1:n}$, each one the report "open", independent given the state (T3).
     Each one multiplies the odds by the same $\lambda$. After $n$ readings the odds are $O_n = \lambda^n O_0$, from the prior odds $O_0$.
-    The logarithm turns the product into a sum: $\log O_n = \log O_0 + n \log \lambda$. Occupancy grids use this sum in every cell.
+    The logarithm turns the product into a sum (T4): $\log O_n = \log O_0 + n \log \lambda$. Occupancy grids use this sum in every cell.
     A reading "closed" has its own ratio $(1 - P(z \mid x)) / (1 - P(z \mid \neg x))$, below 1 when $\lambda > 1$.
     Mixed readings add their own log ratios. One reading used twice is no second reading: sheet 03 shows this trap.
     Sources: Jaynes, *Probability Theory* (2003), chapter 4; Thrun et al. (2005), section 4.2; Freiburg deck `12-occupancy-mapping` p26-30.
+    Drag $n$ to 2 below: the right plot then answers the prediction.
     """)
     return
 
@@ -666,17 +1139,41 @@ def _(flip, mo, n_max, repeat, shown):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_odds = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    sure_odds = mo.ui.array(
+        [mo.ui.radio(options=confidence_levels(), label="How sure are you?", inline=True) for _ in check_odds]
+    )
+    mo.vstack(
+        [
+            mo.md("Check section 2 before you go on. Answer, say how sure you are, then open the line below."),
+            *[_x for _pair in zip(check_odds, sure_odds) for _x in _pair],
+        ]
+    )
+    return check_odds, sure_odds
+
+
+@app.cell(hide_code=True)
+def _(check_odds, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_odds.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: Bayes rule and the normalizer": mo.md(r"""
-            The product rule writes the joint probability in two ways:
+            Why start from the joint probability? It holds $x$ and $z$ at once, so it links $P(z \mid x)$ to $P(x \mid z)$.
+            The product rule (T1) writes the joint probability in two ways:
 
             $$P(x, z) = P(z \mid x)\, P(x) = P(x \mid z)\, P(z).$$
 
             Divide by $P(z)$: $P(x \mid z) = P(z \mid x)\, P(x) / P(z)$.
-            The law of total probability gives $P(z) = P(z \mid x)\, P(x) + P(z \mid \neg x)\, P(\neg x)$.
+            Why total probability? The robot does not know $P(z)$, but it knows the detector rates.
+            The law of total probability (T2) gives $P(z) = P(z \mid x)\, P(x) + P(z \mid \neg x)\, P(\neg x)$.
             The value $\eta = 1/P(z)$ is the same for $x$ and $\neg x$, so it only rescales the two weights.
             Scale both detector rates by the same factor $c$. Then $\eta^{-1}$ scales by $c$, too, and $c$ cancels: only their ratio counts.
+            Why a standard error? The simulation counts a finite number of doors, so its share scatters.
             In the simulation, each reading "open" comes from an open door with the probability $q = P(x \mid z)$.
             The share of $m$ such independent yes/no draws has the standard error $\sqrt{q(1-q)/m}$.
             This is $\sigma/\sqrt{m}$ of sheet 00, Ex 3, with the variance $\sigma^2 = q(1-q)$ of one draw.
@@ -687,15 +1184,18 @@ def _(mo):
             The test `test_mammography_textbook_value` reproduces 7.8 % from Gigerenzer and Hoffrage (1995).
             """),
             "Derivation: the odds form and log odds": mo.md(r"""
+            Why divide? Both lines carry the same unknown $\eta$, and a ratio drops it.
             Write Bayes rule for $x$ and for $\neg x$, then divide the two lines:
 
             $$\frac{P(x \mid z)}{P(\neg x \mid z)} = \frac{\eta\, P(z \mid x)\, P(x)}{\eta\, P(z \mid \neg x)\, P(\neg x)} = \lambda\, O(x).$$
 
             The factor $\eta$ appears above and below the fraction bar, so it cancels.
-            Assume that the readings are independent given the state (deck `05-prob-intro` p22).
+            Why assume independence? Without it, $P(z_{1:n} \mid x)$ needs a model of all readings at once.
+            Assume that the readings are independent given the state (T3, deck `05-prob-intro` p22).
             Then $P(z_{1:n} \mid x) = \prod_k P(z_k \mid x)$, and so $O(x \mid z_{1:n}) = O(x) \prod_k \lambda_k$.
             A product ignores the order of its factors, so the order of the readings does not matter.
-            The logarithm turns the product into the sum $\log O_n = \log O_0 + \sum_k \log \lambda_k$.
+            Why take the logarithm? A sum needs one addition per reading.
+            The logarithm turns the product into the sum (T4) $\log O_n = \log O_0 + \sum_k \log \lambda_k$.
             If each reading is the report "open", every $\lambda_k$ equals $\lambda$, and the sum is $n \log \lambda$.
             For $\lambda \neq 1$ the belief sits at 0.5 when $\log O_n = 0$, so at $n = -\log O_0 / \log \lambda$.
             The next whole number above it passes 0.5. A negative $n$ means zero readings: the prior already lies on that side.
@@ -736,11 +1236,30 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread sections 1 and 2 and the two derivations.
             Then do Ex 1a and 1b of [sheet 03](../../mobile_robotics/sheet03_bayes/README.md): the same count table, for taxis.
-            Read deck `05-prob-intro` pages 14 to 24 of the Freiburg course.
+            Read deck `05-prob-intro` pages 14 to 24 of the Freiburg course (private copy).
             Thrun et al. (2005), section 2.2, explains the same rule.
             Kahneman (2011), chapter 16, shows how often people ignore base rates.
             Gigerenzer and Hoffrage (1995) show that counts make Bayes rule easier.
+            The table below lists the checks of this visit that you missed, did not know or only guessed.
             """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(check_bayes, check_odds, footing_quiz, mo, sure_bayes, sure_footing, sure_odds):
+    _visit = answer_summary(
+        [
+            ("footing", footing_quiz.value, sure_footing.value),
+            (1, check_bayes.value, sure_bayes.value),
+            (2, check_odds.value, sure_odds.value),
+        ]
+    )
+    mo.vstack(
+        [
+            mo.md("Your answers in this visit. The table follows the checks above as you answer them."),
+            mo.md(summary_markdown(_visit)),
         ]
     )
     return
@@ -752,6 +1271,33 @@ def _(mo):
         [
             mo.md("## 4. Recall\n\nAnswer each question from memory, then open it. The recall deck repeats these questions on later days."),
             mo.accordion({q: mo.md(a) for q, a in recall_cards()}),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    _items = []
+    for _k, (_mode, _ids, _statement, _hints, _solution) in enumerate(practice_cards(), start=1):
+        _items += [
+            mo.md(f"### Problem {_k}\n\n{_statement}"),
+            mo.accordion(
+                {"Hint 1": mo.md(_hints[0]), "Hint 2": mo.md(_hints[1]), "Hint 3": mo.md(_hints[2]),
+                 "Solution": mo.md(_solution)}
+            ),
+        ]
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## 5. Practice on a later day
+
+            Come back in a day or more, when this notebook has left your mind.
+            Each problem needs an idea of this notebook, but it does not name the idea.
+            Recall after a pause makes a memory last longer than recall at once (Cepeda et al. 2006).
+            Solve each problem on paper first. If you are stuck, open one hint at a time, and the solution last.
+            """),
+            *_items,
         ]
     )
     return

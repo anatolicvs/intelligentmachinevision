@@ -324,6 +324,128 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Orthonormal matrices keep lengths",
+         r"Every square matrix $M$ with $M M^\top = I$ keeps the length of every vector: $\lVert Mx \rVert = \lVert x \rVert$."),
+        ("T2", "Rounding error: at most half step",
+         r"Rounding a number to the nearest point of a grid with spacing $\Delta$ moves it by at most $\Delta/2$."),
+        ("T3", "Chain rule of probability",
+         "The probability of a sequence is the product of the probabilities of each token, "
+         "given all tokens before it."),
+        ("T4", "Passes in a row add up",
+         "Passes that run one after the other take the sum of their times."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("E", "Rounding error bounds chunk error", ["T1", "T2"]),
+        ("W", "One wrong integer: same RMS everywhere", ["T1"]),
+        ("L", "Loss: sum of token log chances", ["T3"]),
+        ("T", "Answer time grows with each token", ["T4"]),
+        ("G", "Weigh FAST tokens against flow steps", ["E", "W", "L", "T"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A smooth reach goes through the DCT along time. Where does almost all of its energy sit?",
+         "In a few low frequencies", ["In a few high frequencies", "Evenly over all frequencies"],
+         "A smooth curve looks like a few slow cosines, so the low frequencies carry its energy. "
+         "'Evenly' holds for white noise, not for a smooth motion. "
+         "If this was new, read [Action tokenization](../learning/02_action_tokenization.py), section 2."),
+        ("footing", "FAST rounds γ times C_k to an integer, with γ = 10. How far can one coefficient C_k move at most?",
+         "0.05", ["0.10", "0.50", "1.00"],
+         r"The integers lie $1/\gamma = 0.1$ apart in units of $C_k$. Rounding moves by at most half of that: 0.05 (T2). "
+         "0.1 is a full step, the error of a floor rule. "
+         "If this was new, read [Action tokenization](../learning/02_action_tokenization.py), section 3."),
+        ("footing", "A causal mask lets position t read the positions 1 to t. Which positions can position 3 read?",
+         "1, 2 and 3", ["Only 3", "1, 2, 3 and 4", "All positions"],
+         "The mask hides every later position. Position 3 reads itself and the two before it. "
+         "'1, 2, 3 and 4' would let it read a token that does not exist yet. "
+         "If this was new, read [Attention](../learning/05_attention.py), section 1."),
+        (1, "Which of the five steps of FAST loses information?",
+         "The rounding", ["The DCT", "The byte-pair merges", "The flatten order"],
+         "The DCT keeps lengths and has an inverse (T1). The merges and the flatten order only regroup integers. "
+         "Only the rounding moves numbers (T2). 'The merges' confuses fewer tokens with less information."),
+        (1, "H = 50, γ = 10. You raise the jitter from 0 to 0.10. What happens to the number of FAST tokens?",
+         "It grows", ["It stays the same", "It shrinks"],
+         "Jitter puts energy into all frequencies, so more integers are not 0, and fewer runs of zeros merge. "
+         "'It stays the same' assumes that FAST counts steps, as bins do."),
+        (2, "Each of 22 postfix tokens gets the probability 0.9 for the right token. "
+            "What is the probability of the whole right answer?",
+         "About 10 %", ["About 90 %", "About 50 %"],
+         r"The chain rule multiplies the token probabilities (T3): $0.9^{22} = 0.098$. "
+         "'About 90 %' reads the chance of one token as the chance of the whole answer."),
+        (2, "One integer at frequency k is wrong by e steps. How does the RMS error of the chunk depend on k?",
+         "Not at all", ["It falls as k grows", "It grows as k grows"],
+         r"Each row of the orthonormal DCT has length 1 (T1), so the RMS error is $|e|/(\gamma\sqrt{H})$ for every k. "
+         "'It falls as k grows' mixes up one wrong step with a lost integer: low-frequency integers are larger."),
+        (3, "Prefix pass 20 ms, 34 tokens at 5 ms each, 10 flow steps at 2 ms each. How long does pi0-FAST need?",
+         "190 ms", ["170 ms", "40 ms"],
+         "One prefix pass plus one pass for each token (T4): 20 + 34 · 5 = 190 ms. 170 ms forgets the prefix pass. "
+         "40 ms is the time of pi0 with its 10 flow steps."),
+        (3, "The prefix pass grows from 20 ms to 60 ms. What happens to the difference between the two answer times?",
+         "It stays the same", ["It grows by 40 ms", "It shrinks by 40 ms"],
+         "Both sums hold the prefix pass once (T4), so it cancels in the difference. "
+         "'It grows by 40 ms' adds the prefix to one model only."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_dct_matrix_matches_the_fft_route():
     # Independent route (Makhoul 1980): mirror the signal, take the FFT, and turn term k by exp(-i pi k / (2 H)).
     rng = np.random.default_rng(0)
@@ -467,6 +589,50 @@ def test_answer_times_count_the_passes_of_the_two_loops():
     assert abs(answer_times(h["prefix"], 1, 1.0, 10, h["flow_step"])[1] / h["sampler"] - 1.0) < 0.05
 
 
+@app.function
+def test_quiz_answers():
+    tok = fit_tokenizer(50, 10.0)
+    # Footing 1: the first 5 of 50 DCT coefficients of seeded smooth chunks hold more than 99 % of the energy.
+    x = normalize(smooth_chunks(4, 50, 3), tok["bounds"])[:, :, 0]
+    energy = (x @ dct_matrix(50).T) ** 2
+    assert np.all(energy[:, :5].sum(axis=1) > 0.99 * energy.sum(axis=1))
+    # Footing 2: rounding gamma C_k with gamma = 10 moves each C_k by at most 0.05.
+    chunks = jittered(8, 0.05, tok)
+    q = quantize(chunks, 10.0)
+    assert np.max(np.abs(q / 10.0 - dct_matrix(50) @ chunks)) <= 0.05 + 1e-12
+    # Footing 3: with a causal mask, position 3 reads positions 1, 2 and 3.
+    assert attention_mask([1, 1, 1, 1])[2].tolist() == [True, True, True, False]
+    # Section 1: the DCT and the merges are lossless; only the rounding changes the chunk.
+    m = dct_matrix(50)
+    assert np.allclose(m.T @ (m @ chunks[0]), chunks[0], atol=1e-12)
+    q, tokens = encode_chunks(chunks, tok)
+    assert all(np.array_equal(expand(t, tok), c.ravel()) for t, c in zip(tokens, q))
+    assert rms(dequantize(q, 10.0) - chunks) > 0.0
+    # Section 1: jitter 0.10 gives more tokens than no jitter (mean of 8 seeded chunks: 19 against 64).
+    count = lambda jitter: float(np.mean([len(t) for t in encode_chunks(jittered(8, jitter, tok), tok)[1]]))
+    assert count(0.10) > count(0.0)
+    # Section 2: 22 tokens at 0.9 give 0.9^22 = 0.098.
+    assert abs(math.exp(-float(postfix_losses(22, 0.9, 0.9).sum())) - 0.098) < 0.001
+    # Section 2: one wrong integer has the same RMS error at every frequency.
+    assert all(abs(rms(integer_error(20, 10.0, k, 3)) - 3.0 / (10.0 * math.sqrt(20.0))) < 1e-12 for k in range(20))
+    # Section 3: 190 ms and 40 ms; a longer prefix keeps the difference.
+    fast, flow = answer_times(20.0, 34, 5.0, 10, 2.0)
+    fast2, flow2 = answer_times(60.0, 34, 5.0, 10, 2.0)
+    assert (fast, flow) == (190.0, 40.0) and fast2 - flow2 == fast - flow and fast - 20.0 == 170.0
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -538,6 +704,49 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
 def _(MODEL, UNCERTAINTY, WEIGHT, formula, mo):
     fast_widget = formula(
         r"\begin{aligned}"
@@ -550,18 +759,19 @@ def _(MODEL, UNCERTAINTY, WEIGHT, formula, mo):
     mo.md(r"""
     ## 1. From a chunk to tokens
 
+    A language model writes tokens, so the chunk must become tokens. How few tokens can carry it, and at what error?
     The simple way writes one token for each number: 256 bins, and the token is the index of the bin.
     A chunk of one second at 50 Hz with 3 numbers then needs 150 tokens. Most of them repeat their neighbors. FAST looks at the whole chunk first. It has five steps:
 
     1. Normalize each action dimension: the 1st percentile of the training data becomes $-1$, and the 99th becomes 1.
     2. Take the discrete cosine transform (DCT) along time, for each dimension. $C_k$ is the share of the cosine with $k$ half waves.
-    3. Multiply by the scale $\gamma$ and round to integers $q_k$. This is the only step that loses information.
+    3. Multiply by the scale $\gamma$ and round to integers $q_k$. This is the only step that loses information (T2).
     4. Write the integers in one list: frequency 0 of all dimensions first, then frequency 1, and so on.
     5. Merge pairs that occur often into one token. This is byte-pair encoding (BPE).
 
     $$C_k = w_k \sum_{n=0}^{H-1} a_n \cos\!\Big(\frac{\pi}{H}\big(n + \tfrac12\big)k\Big), \qquad w_0 = \sqrt{\tfrac1H}, \quad w_k = \sqrt{\tfrac2H}.$$
 
-    The weights $w_k$ keep lengths. The official code uses them, and the paper does not state them.
+    The weights $w_k$ keep lengths (T1). The official code uses them, and the paper does not state them.
     Sources: Pertsch et al. (2025), section V-B and Algorithm 1. The notebook
     [`learning/02_action_tokenization.py`](../learning/02_action_tokenization.py) explains the DCT itself.
 
@@ -641,6 +851,19 @@ def _(DIMS, fast_widget, mo, plot, strip_plot):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    check_tokens = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_tokens])
+    return (check_tokens,)
+
+
+@app.cell(hide_code=True)
+def _(check_tokens, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_tokens.value)})
+    return
+
+
+@app.cell(hide_code=True)
 def _(MODEL, WEIGHT, formula, mo):
     loss_widget = formula(
         r"\begin{aligned}"
@@ -654,6 +877,7 @@ def _(MODEL, WEIGHT, formula, mo):
     mo.md(rf"""
     ## 2. The policy as a language model
 
+    Section 1 turned a chunk into tokens. Which network writes them, and what does it learn from?
     $\pi_0$-FAST has no separate network for actions. One model reads the images, the sentence and the state, and then writes the action tokens.
     It needs no new vocabulary: openpi maps the FAST tokens to ids near the end of the vocabulary of PaliGemma.
 
@@ -666,7 +890,7 @@ def _(MODEL, WEIGHT, formula, mo):
 
     The cumulative sum of the start flags gives the block number $c_i$ of each token. Token $i$ can read token $j$ if $c_j \le c_i$.
     The prefix is one block. Each postfix token starts a new block, so it cannot read the tokens after it.
-    The chain rule turns the probability of the chunk into a product. The loss is its negative logarithm:
+    The chain rule (T3) turns the probability of the chunk into a product. The loss is its negative logarithm:
 
     $$-\log p(a) = -\sum_{{i=1}}^{{A}} \log p(y_i \mid y_{{<i}},\, \text{{prefix}}).$$
 
@@ -746,11 +970,12 @@ def _(MODEL, UNCERTAINTY, formula, mo):
     mo.md(rf"""
     ### What one wrong integer costs
 
+    A trained policy still makes mistakes. Which mistakes hurt the robot most?
     Suppose that the integer of frequency $k$ is wrong by $e$. The inverse DCT adds one cosine to the chunk of this dimension:
 
     $$\Delta a_n = \frac{{e}}{{\gamma}}\, w_k \cos\!\Big(\frac{{\pi}}{{H}}\big(n + \tfrac12\big)k\Big), \qquad \text{{RMS}}(\Delta a) = \frac{{|e|}}{{\gamma\sqrt{{H}}}}.$$
 
-    The RMS error does not depend on $k$: the same integer error costs the same at each frequency. Two other facts make the low frequencies more important.
+    The RMS error does not depend on $k$ (T1): the same integer error costs the same at each frequency. Two other facts make the low frequencies more important.
     First, they push many steps in one direction. This error adds up if each action is a small step, as in
     [the LIBERO data](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/training/config.py#L332-L333). Second, their integers are large. A policy that misses a low frequency makes a large error.
 
@@ -817,7 +1042,7 @@ def _(MODEL, UNCERTAINTY, demo, formula, mo):
     mo.md(rf"""
     ### What one wrong token costs
 
-    A policy writes tokens, not integers. One token stands for one integer or for many.
+    A policy writes tokens, not integers. So the worse mistake is a wrong token. One token stands for one integer or for many.
     Suppose that the right token $j$ stands for $\ell_j$ integers, and the wrong one stands for $\ell'$.
     Then every later integer moves by $\ell' - \ell_j$ places. An integer of $x$ can land on $y$, or on another frequency.
 
@@ -883,6 +1108,19 @@ def _(DIMS, demo, mo, plot, strip_plot, swap_widget):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    check_loss = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_loss])
+    return (check_loss,)
+
+
+@app.cell(hide_code=True)
+def _(check_loss, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_loss.value)})
+    return
+
+
+@app.cell(hide_code=True)
 def _(DATA, MODEL, formula, mo):
     _h200 = measured_times()["H200 NVL"]
     time_widget = formula(
@@ -898,8 +1136,10 @@ def _(DATA, MODEL, formula, mo):
     mo.md(rf"""
     ## 3. The time of one answer
 
+    A robot waits for each answer, so its time matters as much as its error. What sets that time?
     Both models first read the images and the text in one prefix pass. They keep its keys and values in a cache.
     Then $\pi_0$-FAST runs the whole language model once for each token. $\pi_0$ runs its smaller action expert once for each flow step.
+    Passes in a row add their times (T4):
 
     $$T_{{\text{{FAST}}}} = T_P + n\,t_{{\text{{token}}}}, \qquad T_{{\pi_0}} = T_P + N\,t_{{\text{{flow}}}}.$$
 
@@ -982,6 +1222,19 @@ def _(mo, plot, time_widget):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    check_time = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_time])
+    return (check_time,)
+
+
+@app.cell(hide_code=True)
+def _(check_time, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_time.value)})
+    return
+
+
+@app.cell(hide_code=True)
 def _(demo, mo):
     # Fixed tables. No drag changes them, so this cell runs once.
     _show = lambda _t: f"$({', '.join(map(str, demo['tok']['table'][_t]))})$"
@@ -1001,6 +1254,7 @@ def _(demo, mo):
     _h200 = measured_times()["H200 NVL"]
     mo.vstack([mo.md("## 4. Derivations"), mo.accordion({
         "Derivation: what the merges do, and why they lose nothing": mo.md(rf"""
+    Why merge at all? Most integers of a smooth chunk are 0, and their runs repeat in every chunk.
     Byte-pair encoding starts with one token for each integer. It counts all pairs of neighbors in the training chunks.
     The most frequent pair becomes a new token. Then it counts again, until the vocabulary is full. These are the first merges of the toy tokenizer of section 2:
 
@@ -1013,6 +1267,7 @@ def _(demo, mo):
     A merge replaces two tokens by one, so the count never grows. Tests: `test_merges_on_the_usual_example`, `test_merges_match_a_slow_list_version`, `test_round_trip_loses_only_the_rounding`.
     """),
         "Measurement: tokens against error and control rate": mo.md(rf"""
+    Why measure? The toy shows how tokens and error trade against the scale and the control rate.
     Each row uses its own toy tokenizer and 40 chunks that the tokenizer did not see. The motion always lasts one second.
 
     | $H$ | $\gamma$ | Bin tokens | FAST tokens, smooth | RMS error | FAST tokens, jitter 0.10 | RMS error |
@@ -1024,8 +1279,9 @@ def _(demo, mo):
     The coefficients of a fixed motion grow like $\sqrt H$, so some more of them survive the rounding. Jitter is new information at each step.
     """),
         "Derivation: one wrong integer": mo.md(r"""
+    Why look at one integer? A policy writes the integers one by one, so a mistake hits one of them first.
     The decoder computes $\hat a = M^\top q/\gamma$, with the orthonormal DCT matrix $M$. Add $e$ to $q_k$.
-    The chunk changes by $\Delta a = \tfrac{e}{\gamma} m_k$, where $m_k$ is row $k$ of $M$. Each row has the length 1, so
+    The chunk changes by $\Delta a = \tfrac{e}{\gamma} m_k$, where $m_k$ is row $k$ of $M$. Each row has the length 1 (T1), so
 
     $$\text{RMS}(\Delta a) = \sqrt{\frac1H \sum_n \Delta a_n^2} = \frac{|e|}{\gamma\sqrt H}.$$
 
@@ -1038,6 +1294,7 @@ def _(demo, mo):
     Test: `test_each_frequency_costs_the_same_rms_error` changes each integer, decodes, and compares all three formulas.
     """),
         "Derivation: the mask and the loss fit together": mo.md(r"""
+    Why must the mask and the loss fit? The loss multiplies the chances of each token given the tokens before it (T3).
     All prefix flags are 0, so all prefix tokens have the block number 0. They read each other and no postfix token.
     Postfix token $i$ has the block number $i$. The rule $c_j \le c_i$ allows the prefix and the postfix tokens $1, \dots, i$.
     Its output predicts token $i + 1$, so this probability is $p(y_{i+1} \mid y_{\le i}, \text{prefix})$.
@@ -1048,6 +1305,7 @@ def _(demo, mo):
     Tests: `test_mask_matches_the_rule_in_loops`, `test_masked_loss_is_the_chain_rule`.
     """),
         "Derivation: when both models are equally fast": mo.md(rf"""
+    Why compare the sums? Each model adds the times of its passes (T4), so equal sums mean equal speed.
     Set $T_P + n\,t_{{\text{{token}}}} = T_P + N\,t_{{\text{{flow}}}}$. The prefix pass cancels, and $n = N\,t_{{\text{{flow}}}}/t_{{\text{{token}}}}$.
     The real prefixes are similar, not equal. $\pi_0$-FAST reads the state as text, and $\pi_0$ has one state token after the prefix.
 

@@ -33,23 +33,11 @@ Both answers come from measured files. The test images are composites and render
 
 ### 1.2 Stage map
 
-```mermaid
-flowchart LR
-  subgraph P1["Part 1: splats"]
-    F["fetch_scenes.py<br/>Mip-NeRF 360: garden, room"] --> T["train_splat.py<br/>gsplat, 7k and 30k steps"]
-    V["Own video<br/>ViPE, prepare_vipe.py"] -.-> T
-  end
-  subgraph P2["Part 2: composite and experiments"]
-    T --> A["align.py<br/>gravity, scale, origin"]
-    A --> BG["background.py<br/>gsplat RGB, depth, alpha"]
-    FG["foreground.py<br/>raycaster RGB, depth"] --> C["composite()<br/>per-pixel depth test"]
-    BG --> C
-    C --> BC["bench_composite.py<br/>frames/s"]
-    C --> PD["perception_data.py<br/>banks, hybrid data"]
-    PD --> PE["perception_exp.py<br/>4 conditions x 10 seeds"]
-    BC --> RB["rl_budget.py<br/>pixel PPO wall time"]
-  end
-```
+<p align="center">
+  <img src="assets/flow_int-drone-splat-stages.png" alt="Part 1, splats: fetch_scenes.py gets the Mip-NeRF 360 scenes garden and room, and train_splat.py trains gsplat for 7k and 30k steps; an own video (ViPE, prepare_vipe.py) can replace the download. Part 2, composite and experiments: align.py finds gravity, scale and origin; background.py renders gsplat RGB, depth and alpha; foreground.py renders raycaster RGB and depth; composite() makes a per-pixel depth test. bench_composite.py measures frames per second, and rl_budget.py turns them into the wall time of pixel PPO. perception_data.py builds the banks and the hybrid data, and perception_exp.py runs 4 conditions x 10 seeds." width="920">
+</p>
+
+*Read from left to right. The dashed arrow is the optional own video; in part 2 the background and the foreground meet in the depth composite, which feeds the benchmark and the perception data.*
 
 ### 1.3 Source rule
 
@@ -147,17 +135,11 @@ A ViPE capture has metric poses. `scene_meta.json` with `"metric": true` then ke
 
 ### 3.4 The depth composite
 
-```mermaid
-flowchart TB
-  S["Physics step of N worlds<br/>MuJoCo Warp, CUDA graph"] --> CP["cam_xpos, cam_xmat<br/>on the GPU"]
-  CP --> VM["viewmats_torch<br/>course to COLMAP frame"]
-  VM --> GS["gsplat rasterization<br/>RGB, depth x s, alpha"]
-  S --> RC["Raycaster<br/>gates and X2, floor in group 3"]
-  RC --> D{"fg depth > 0 and<br/>(alpha < 0.5 or fg depth < bg depth)"}
-  GS --> D
-  D -->|yes| FGP["foreground pixel"]
-  D -->|no| BGP["background pixel"]
-```
+<p align="center">
+  <img src="assets/flow_int-drone-splat-composite.png" alt="A physics step of N worlds runs in MuJoCo Warp as a CUDA graph. cam_xpos and cam_xmat stay on the GPU; viewmats_torch turns them from the course frame into the COLMAP frame, and gsplat rasterizes RGB, depth times s, and alpha. The raycaster renders the gates and the X2, with the floor in geom group 3. The depth test asks: fg depth &gt; 0 and (alpha &lt; 0.5 or fg depth &lt; bg depth)? Yes gives the foreground pixel, no gives the background pixel." width="920">
+</p>
+
+*Read the top row from left to right. The depth test keeps the foreground pixel when fg depth > 0 and (alpha < 0.5 or fg depth < bg depth); otherwise the splat pixel stays.*
 
 | Design choice | Reason | Source |
 |---|---|---|

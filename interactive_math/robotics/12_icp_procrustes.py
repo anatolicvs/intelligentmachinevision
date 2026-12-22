@@ -439,6 +439,135 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Rotation: orthogonal, determinant +1",
+         r"An orthogonal $2 \times 2$ matrix keeps every length. With determinant $+1$ it is a rotation, "
+         r"with determinant $-1$ a mirror."),
+        ("T2", "The mean minimizes squared distances",
+         "Of all points c, the mean of a point set has the least sum of squared distances to the points."),
+        ("T3", "Every matrix has an SVD",
+         r"Every real matrix factors as $W = U\,\Sigma\,V^\top$: $U$ and $V$ orthogonal, "
+         r"$\Sigma$ diagonal with entries $\sigma_1 \ge \sigma_2 \ge 0$."),
+        ("T4", "A minimum beats every candidate",
+         "The least value of a function over a set is never above its value at any member of the set."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("C", "Centring removes the shift", ["T2"]),
+        ("W", "Best turn maximizes the trace", ["T1", "C"]),
+        ("S", "SVD of W gives the turn", ["W", "T3"]),
+        ("G", "Guard keeps a rotation", ["S", "T1"]),
+        ("I", "ICP error falls to local minimum", ["G", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A 2x2 matrix has the SVD W = U Σ Vᵀ. What kind of matrices are U and V?",
+         "Orthogonal: turns, perhaps with a mirror",
+         ["Diagonal: stretches along the axes", "Triangular: from Gaussian elimination"],
+         r"$U$ and $V$ are orthogonal, and $\Sigma$ holds the stretches. So the SVD reads: turn, stretch, turn. "
+         r"The diagonal stretch matrix is $\Sigma$, not $U$ or $V$. Triangular factors come from LU elimination. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 3."),
+        ("footing", "A rotation turns the point p = (3, 4). How long is the turned point?",
+         "5", ["7", "25", "It depends on the angle"],
+         r"A rotation keeps every length, and $\lVert p \rVert = \sqrt{9 + 16} = 5$. "
+         "The answer 7 adds the coordinates; 25 forgets the square root. "
+         "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
+        ("footing", "Which number c makes (1 - c)² + (2 - c)² + (6 - c)² smallest?",
+         "3, the mean", ["2, the median", "3.5, the midrange"],
+         r"Set the slope to zero: $-2\,(1 - c) - 2\,(2 - c) - 2\,(6 - c) = 0$ gives $3c = 9$, so $c = 3$. "
+         "The median 2 is the trap: it makes the sum of absolute distances smallest, not the sum of squares. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        (1, "You drag the true shift t_x. What happens to the entries of W?",
+         "They stay the same", ["They grow with the shift", "They flip sign for a negative shift"],
+         r"$W$ uses only centred points. A shift moves each $x_i$ and the centroid $\mu_x$ by the same amount, "
+         r"so each $x_i'$ stays. The mean (T2) removed the shift before $W$ appears."),
+        (1, "The best turn is 90 degrees. The centroid of P is (0, 2), the centroid of X is (1, 1). "
+            "What is the best shift t?",
+         "(3, 1)", ["(1, -1)", "(-1, 1)"],
+         r"$R(90^\circ)$ turns $\mu_p = (0, 2)$ to $(-2, 0)$. So $\hat t = \mu_x - \hat R\,\mu_p = (1, 1) - (-2, 0) = (3, 1)$. "
+         r"The answer $(1, -1)$ is $\mu_x - \mu_p$: it forgets that $\hat R$ turns $\mu_p$ too. "
+         r"The answer $(-1, 1)$ turns $\mu_p$ the wrong way."),
+        (2, "At the noise 0.1, the wall gets rougher: w goes from 0.02 to 0.5. What happens to the share of mirrors?",
+         "It falls", ["It rises", "It stays the same"],
+         r"A rougher wall spreads the points across the main line, so $\sigma_2$ grows. "
+         r"A mirror wins only when the noise beats that spread (section 2). "
+         r"At $\sigma_\varepsilon = 0.1$ the share falls from 25 % to 0 %."),
+        (2, "In one wall draw, det W is negative. Which motion fits the centred pairs with the smaller error?",
+         "The best mirror", ["The best rotation", "Both fit equally well"],
+         r"The two peaks of the trace are $\sigma_1 \pm \sigma_2$, and the mirror wins exactly when $\det W < 0$ "
+         r"(derivation 3). The guard still returns the best rotation: no robot can mirror its scan (T1). "
+         "Do not mix up the motion that the guard returns with the motion that fits best."),
+        (3, "ICP runs one more iteration. What can the RMSE to the walls do?",
+         "Fall or stay the same", ["Rise a little, then fall", "Rise or fall, by chance"],
+         "Each iteration takes two minima: the best motion for the pairs, then the closest wall point for each "
+         "scan point. Doing nothing is a candidate of each, so the error cannot rise (T4, derivation 4). "
+         "An overshoot as in gradient descent cannot happen: each step is an exact minimum."),
+        (3, "ICP starts 180 degrees off, with d = 1 m, and runs 80 iterations. Where does the scan end?",
+         "A wrong pose, about 120 degrees off",
+         ["The true pose, below 1 degree off", "The start pose, still 180 degrees off"],
+         "The scan moves, and its error falls, but it stops in a local minimum about 120 degrees off. "
+         "The error never rises (T4), but that does not promise the global minimum. Drag the start angle to 180 to see it."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_svd_rotation_beats_every_angle_of_a_fine_scan():
     # Brute force without an SVD: the centred error of 36,000 rotations (0.01 degree apart), then a
     # scan in steps of 0.0001 degree around the best one. Seeded data: the test is deterministic.
@@ -713,6 +842,50 @@ def test_teach_back_numbers():
     assert np.allclose(rot(90.0) @ P + np.array([[3.0], [0.0]]), X, atol=1e-12)
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: U and V of an SVD are orthogonal; a rotation keeps the length 5 of (3, 4); the mean 3 makes the
+    # sum of squares smallest and the median 2 the sum of absolute distances (a grid of step 1e-4, deterministic).
+    fit = svd_align(*scan_pair(40.0, 1.0, 1.0, 0.3))
+    assert np.allclose(fit["U"] @ fit["U"].T, np.eye(2)) and np.allclose(fit["Vt"] @ fit["Vt"].T, np.eye(2))
+    for theta in (-150.0, 30.0, 90.0, 171.0):
+        assert abs(float(np.linalg.norm(rot(theta) @ np.array([3.0, 4.0]))) - 5.0) < 1e-12
+    c, v = np.linspace(0.0, 7.0, 70_001), np.array([1.0, 2.0, 6.0])
+    assert abs(c[np.argmin(np.sum((v[:, None] - c) ** 2, axis=0))] - 3.0) < 1e-9
+    assert abs(c[np.argmin(np.sum(np.abs(v[:, None] - c), axis=0))] - 2.0) < 1e-9
+    # Section 1: a shift leaves W unchanged; the best shift for R(90 deg), mu_p = (0, 2), mu_x = (1, 1) is (3, 1),
+    # mu_x - mu_p is (1, -1), and the wrong turn R(-90 deg) gives (-1, 1).
+    W0 = svd_align(*scan_pair(90.0, 0.0, 0.0, 0.05))["W"]
+    assert np.allclose(svd_align(*scan_pair(90.0, 2.0, -1.5, 0.05))["W"], W0, atol=1e-12)
+    mu_p, mu_x = np.array([0.0, 2.0]), np.array([1.0, 1.0])
+    assert np.allclose(mu_x - rot(90.0) @ mu_p, [3.0, 1.0]) and np.allclose(mu_x - mu_p, [1.0, -1.0])
+    assert np.allclose(mu_x - rot(-90.0) @ mu_p, [-1.0, 1.0])
+    # Section 2: at sigma 0.1 the mirror share falls from 25 % (w = 0.02) to 0 % (w = 0.5). The mirror fits
+    # better exactly in the draws with det W < 0. Deterministic draws.
+    assert mirror_share(0.02, 0.1) == 0.25 and mirror_share(0.5, 0.1) == 0.0
+    X, P = wall_scans(0.02, 0.2)
+    for k in range(20):
+        e_rot, e_mir = least_errors(X[k], P[k])
+        assert (e_mir < e_rot) == (float(np.linalg.det(svd_align(X[k], P[k])["W"])) < 0.0)
+    # Section 3: the RMSE never rises; the start 180 degrees off with d = 1 m ends about 120 degrees off.
+    for alpha in (30.0, 120.0, 180.0):
+        assert np.all(np.diff(icp_walls(start_scan(alpha, 1.0), wall_model(), 30)["rmse"]) <= 1e-12)
+    alphas, angle_error, _ = basin(1.0)
+    assert basin_iterations() == 80 and abs(float(angle_error[alphas == 180.0][0]) - 120.0) < 1.0
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -752,13 +925,60 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Known pairs: centre, correlate, decompose
 
-    With known pairs $(p_i, x_i)$, the robot wants the rotation $R$ and the translation $t$ with the least error $\sum_i \lVert x_i - R\,p_i - t \rVert^2$.
-    After it subtracts the centroids, $t$ drops out, and only $R$ remains.
+    The robot knows which point of scan $P$ belongs to which point of scan $X$.
+    Which turn $R$ and shift $t$ give the least error $\sum_i \lVert x_i - R\,p_i - t \rVert^2$?
+    Three unknowns at once are hard, so fix $R$ first. Then the best $t$ is a mean (T2): $t = \mu_x - R\,\mu_p$.
+    With that $t$, only the centred points remain, and only $R$ stays unknown.
+    A rotation keeps lengths (T1), so the best $R$ makes the overlap $\operatorname{tr}(R\,W^\top)$ largest.
     The cross-covariance $W = \sum_i x_i'\,p_i'^\top$ collects how the centred points of $X$ follow those of $P$.
-    Its SVD $W = U\,\Sigma\,V^\top$ gives the best rotation $\hat R = U\,V^\top$ when $\det(U V^\top) = +1$ (section 2 handles the case $-1$).
+    Its SVD (T3) $W = U\,\Sigma\,V^\top$ gives the best rotation $\hat R = U\,V^\top$ when $\det(U V^\top) = +1$.
+    Section 2 handles the case $-1$.
     Last, $\hat t = \mu_x - \hat R\,\mu_p$ moves the turned centroid of $P$ onto the centroid of $X$.
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -925,12 +1145,27 @@ def _(fit_one, mo, motion, scans_one, theta_hat):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_pairs = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_pairs])
+    return (check_pairs,)
+
+
+@app.cell(hide_code=True)
+def _(check_pairs, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_pairs.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The guard: a rotation, never a mirror
 
-    $U\,V^\top$ is the best orthogonal matrix, and orthogonal matrices include mirrors with the determinant $-1$.
-    No robot can mirror its scan, so a mirror is a wrong answer.
-    The guard $\hat R = U \operatorname{diag}\big(1, \det(U V^\top)\big)\,V^\top$ flips the second singular direction when $U\,V^\top$ mirrors, and so gives the best rotation.
+    Section 1 searched over all orthogonal matrices, not only over rotations.
+    So $U\,V^\top$ can come out as a mirror, with the determinant $-1$ (T1).
+    No robot can mirror its scan, so a mirror is a wrong answer. When does it happen, and what is the best rotation then?
+    The guard $\hat R = U \operatorname{diag}\big(1, \det(U V^\top)\big)\,V^\top$ flips the second singular direction when $U\,V^\top$ mirrors.
+    So it gives the best rotation.
     For a true rigid motion, a mirror can win only if the noise beats the spread across the main line.
     A scan of one straight wall is the common case: its points lie almost on one line.
 
@@ -1110,12 +1345,27 @@ def _(mo, wall, wall_fit, wall_share):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_guard = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_guard])
+    return (check_guard,)
+
+
+@app.cell(hide_code=True)
+def _(check_guard, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_guard.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(rf"""
     ## 3. Unknown pairs: ICP guesses, aligns, repeats
 
-    Real scans come without pairs. ICP (iterative closest point) guesses them: each scan point takes the closest point of the reference.
+    Sections 1 and 2 need known pairs, but real scans come without them. What if the robot guesses the pairs?
+    ICP (iterative closest point) does that: each scan point takes the closest point of the reference.
     One SVD step from sections 1 and 2 then moves the scan, and ICP guesses again.
-    No iteration raises the error, but a far start can end in a wrong pose.
+    Each half of an iteration takes a minimum, so no iteration raises the error (T4).
+    But a far start can end in a wrong pose.
 
     Here the reference is a map of the two walls of the L. The scan holds the {l_shape().shape[1]} points of the L of sheet 10, with noise.
     Each scan point pairs with its closest wall point. Sheet 10 pairs points with points instead.
@@ -1349,9 +1599,24 @@ def _(basin_now, icp_ref, icp_run, icp_settle, mo, ref_err):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_icp = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_icp])
+    return (check_icp,)
+
+
+@app.cell(hide_code=True)
+def _(check_icp, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_icp.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation 1: the best translation for a fixed rotation": mo.md(r"""
+            Why fix $R$ first? For a fixed $R$, the error is a sum of squared distances from the points $x_i - R\,p_i$ to $t$.
+            The mean of these points is the best $t$ (T2). The gradient shows it.
             Fix $R$ and look at $E(t) = \sum_i \lVert x_i - R\,p_i - t \rVert^2$. Its gradient in $t$ is $-2\sum_i (x_i - R\,p_i - t)$.
             Set it to zero: $N\,t = \sum_i x_i - R \sum_i p_i$, so $t = \mu_x - R\,\mu_p$.
             Insert this $t$. Each residual becomes $x_i - R\,p_i - t = x_i' - R\,p_i'$, so only the centred points remain.
@@ -1359,11 +1624,14 @@ def _(mo):
             `test_translation_is_a_stationary_point_by_finite_differences` checks the slope in $\theta$, $t_x$ and $t_y$ with central differences.
             """),
             "Derivation 2: the rotation from the SVD, and the guard": mo.md(r"""
-            A rotation keeps lengths: $\lVert R\,p_i' \rVert = \lVert p_i' \rVert$. Expand the centred error:
+            Why expand the error? A rotation keeps lengths (T1): $\lVert R\,p_i' \rVert = \lVert p_i' \rVert$.
+            So two of the three terms of the square do not depend on $R$. Expand the centred error:
 
             $$\sum_i \lVert x_i' - R\,p_i' \rVert^2 = \sum_i \big(\lVert x_i' \rVert^2 + \lVert p_i' \rVert^2\big) - 2\operatorname{tr}\big(R\,W^\top\big).$$
 
-            So the best rotation makes $\operatorname{tr}(R\,W^\top)$ as large as possible. Insert $W = U\,\Sigma\,V^\top$ and $Z = U^\top R\,V$:
+            So the best rotation makes $\operatorname{tr}(R\,W^\top)$ as large as possible.
+            Why insert the SVD (T3)? It turns the trace into a weighted sum of two numbers that we can bound.
+            Insert $W = U\,\Sigma\,V^\top$ and $Z = U^\top R\,V$:
 
             $$\operatorname{tr}(R\,W^\top) = \operatorname{tr}(R\,V\,\Sigma\,U^\top) = \operatorname{tr}(Z\,\Sigma) = \sigma_1 z_{11} + \sigma_2 z_{22}.$$
 
@@ -1377,6 +1645,7 @@ def _(mo):
             `test_noise_free_pairs_return_the_true_motion` checks the noise-free case.
             """),
             "Derivation 3: in 2D, one angle and two curves": mo.md(r"""
+            Why look for a form without the SVD? In 2D a rotation has one angle, so the trace is a function of one number.
             Write $R = R(\varphi)$. Then $\operatorname{tr}\big(R(\varphi)\,W^\top\big) = (W_{11} + W_{22})\cos\varphi + (W_{21} - W_{12})\sin\varphi$.
             This peaks at $\varphi^* = \operatorname{atan2}(W_{21} - W_{12},\ W_{11} + W_{22})$, without an SVD.
             Lu and Milios (1997) give this closed form for the 2D point-to-point step of scan matching.
@@ -1389,6 +1658,7 @@ def _(mo):
             `test_mirror_share_counts_negative_determinants` counts the mirrors with $\det W$ alone.
             """),
             "Derivation 4: ICP never raises the error": mo.md(r"""
+            Why can the error not rise? Each half of an iteration takes a minimum, and a minimum is never above a candidate (T4).
             Let $e_k$ be the mean squared distance from the scan points to their closest wall points after $k$ iterations.
             The SVD step gives the least error for these fixed pairs. Doing nothing is one candidate, so the error cannot rise.
             Then each point picks its closest wall point again. A closer partner can only lower the distance.

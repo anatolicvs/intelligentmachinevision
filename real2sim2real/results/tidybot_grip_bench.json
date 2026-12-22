@@ -1,0 +1,192 @@
+{
+ "robot_dir": "robot.tidybot",
+ "pads": {
+  "friction": "menagerie (0.7 outer, 0.6 inner box)",
+  "condim": "menagerie (3)"
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "tilt_deg": 45.0,
+   "lifted": true,
+   "creep_mm_per_s": 0.02132470293725067,
+   "pad_normal_N": 107.05484972880498,
+   "finger_actuator_force": 5.0,
+   "finger_forcerange": [
+    -5.0,
+    5.0
+   ],
+   "gripper_ctrl": 120.0,
+   "mass_kg": 0.25,
+   "slip_load_N": 69.0,
+   "held_total_N": 70.4525,
+   "weight_N": 2.4525,
+   "safety_factor": 28.726809378185525
+  },
+  {
+   "seed": 1,
+   "tilt_deg": 45.0,
+   "lifted": true,
+   "creep_mm_per_s": 0.029500772494187224,
+   "pad_normal_N": 106.3657650837485,
+   "finger_actuator_force": 5.0,
+   "finger_forcerange": [
+    -5.0,
+    5.0
+   ],
+   "gripper_ctrl": 120.0,
+   "mass_kg": 0.25,
+   "slip_load_N": 71.0,
+   "held_total_N": 72.4525,
+   "weight_N": 2.4525,
+   "safety_factor": 29.54230377166157
+  },
+  {
+   "seed": 2,
+   "tilt_deg": 30.0,
+   "lifted": true,
+   "creep_mm_per_s": 0.18985220234439043,
+   "pad_normal_N": 82.89997665960732,
+   "finger_actuator_force": 5.0,
+   "finger_forcerange": [
+    -5.0,
+    5.0
+   ],
+   "gripper_ctrl": 120.0,
+   "mass_kg": 0.25,
+   "slip_load_N": 80.0,
+   "held_total_N": 81.4525,
+   "weight_N": 2.4525,
+   "safety_factor": 33.21202854230377
+  },
+  {
+   "seed": 3,
+   "tilt_deg": 30.0,
+   "lifted": true,
+   "creep_mm_per_s": 0.20784252261054145,
+   "pad_normal_N": 82.42616397342542,
+   "finger_actuator_force": 5.0,
+   "finger_forcerange": [
+    -5.0,
+    5.0
+   ],
+   "gripper_ctrl": 120.0,
+   "mass_kg": 0.25,
+   "slip_load_N": 80.0,
+   "held_total_N": 81.4525,
+   "weight_N": 2.4525,
+   "safety_factor": 33.21202854230377
+  },
+  {
+   "seed": 4,
+   "tilt_deg": 60.0,
+   "lifted": true,
+   "creep_mm_per_s": 0.02372931365057726,
+   "pad_normal_N": 105.05758987782446,
+   "finger_actuator_force": 5.0,
+   "finger_forcerange": [
+    -5.0,
+    5.0
+   ],
+   "gripper_ctrl": 120.0,
+   "mass_kg": 0.25,
+   "slip_load_N": 85.0,
+   "held_total_N": 86.4525,
+   "weight_N": 2.4525,
+   "safety_factor": 35.25076452599388
+  },
+  {
+   "seed": 5,
+   "tilt_deg": 60.0,
+   "lifted": true,
+   "creep_mm_per_s": 0.011469933200099623,
+   "pad_normal_N": 105.07851434760028,
+   "finger_actuator_force": 5.0,
+   "finger_forcerange": [
+    -5.0,
+    5.0
+   ],
+   "gripper_ctrl": 120.0,
+   "mass_kg": 0.25,
+   "slip_load_N": 85.0,
+   "held_total_N": 86.4525,
+   "weight_N": 2.4525,
+   "safety_factor": 35.25076452599388
+  },
+  {
+   "seed": 6,
+   "tilt_deg": 45.0,
+   "lifted": true,
+   "creep_mm_per_s": 0.023902846688960023,
+   "pad_normal_N": 107.45798503505193,
+   "finger_actuator_force": 5.0,
+   "finger_forcerange": [
+    -5.0,
+    5.0
+   ],
+   "gripper_ctrl": 120.0,
+   "mass_kg": 0.25,
+   "slip_load_N": 70.0,
+   "held_total_N": 71.4525,
+   "weight_N": 2.4525,
+   "safety_factor": 29.134556574923547
+  },
+  {
+   "seed": 7,
+   "tilt_deg": 45.0,
+   "lifted": true,
+   "creep_mm_per_s": 0.030761389623923246,
+   "pad_normal_N": 106.24435438309493,
+   "finger_actuator_force": 5.0,
+   "finger_forcerange": [
+    -5.0,
+    5.0
+   ],
+   "gripper_ctrl": 120.0,
+   "mass_kg": 0.25,
+   "slip_load_N": 64.0,
+   "held_total_N": 65.4525,
+   "weight_N": 2.4525,
+   "safety_factor": 26.68807339449541
+  },
+  {
+   "seed": 8,
+   "tilt_deg": 30.0,
+   "lifted": true,
+   "creep_mm_per_s": 0.18990329486384167,
+   "pad_normal_N": 83.53685031920145,
+   "finger_actuator_force": 5.0,
+   "finger_forcerange": [
+    -5.0,
+    5.0
+   ],
+   "gripper_ctrl": 120.0,
+   "mass_kg": 0.25,
+   "slip_load_N": 78.0,
+   "held_total_N": 79.4525,
+   "weight_N": 2.4525,
+   "safety_factor": 32.396534148827726
+  },
+  {
+   "seed": 9,
+   "tilt_deg": 60.0,
+   "lifted": true,
+   "creep_mm_per_s": 0.030688100959027197,
+   "pad_normal_N": 105.04978077348905,
+   "finger_actuator_force": 5.0,
+   "finger_forcerange": [
+    -5.0,
+    5.0
+   ],
+   "gripper_ctrl": 120.0,
+   "mass_kg": 0.25,
+   "slip_load_N": 85.0,
+   "held_total_N": 86.4525,
+   "weight_N": 2.4525,
+   "safety_factor": 35.25076452599388
+  }
+ ],
+ "held_total_N_min": 65.4525,
+ "safety_factor_min": 26.68807339449541,
+ "creep_mm_per_s_max": 0.20784252261054145
+}

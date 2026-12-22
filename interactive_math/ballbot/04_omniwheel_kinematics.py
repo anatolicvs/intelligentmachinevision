@@ -213,6 +213,127 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Rigid turn: ω cross p",
+         r"Every point $p$ of a body that turns about the origin at the angular velocity $\omega$ moves at $\omega \times p$."),
+        ("T2", "Omni wheel: drive direction only",
+         "An ideal omni wheel turns only with the surface speed along its drive direction. Its free rollers pass the rest."),
+        ("T3", "Power of a torque",
+         r"A torque $\tau$ on a body that turns at $\omega$ delivers the power $\tau \cdot \omega$."),
+        ("T4", "Uniform error: variance 1/12",
+         "An error spread evenly over an interval of width 1 has the variance 1/12."),
+        ("T5", "Independent variances add",
+         "The variance of a sum of two independent random variables is the sum of their variances."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("W", "Wheel speeds from ball motion", ["T1", "T2"]),
+        ("J", "Wheel torques: the transpose", ["W", "T3"]),
+        ("E", "Encoder speed noise over a window", ["W", "T4", "T5"]),
+        ("G", "Drive and sense with three wheels", ["J", "E"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A map takes x to y. Its Jacobian at x is J. Which change of y does a small change dx give?",
+         "J dx", ["dx", "J⁻¹ dx", "J² dx"],
+         r"The Jacobian is the tangent of the map: $y(x + dx) \approx y(x) + J\,dx$. "
+         r"The answer $J^{-1} dx$ runs the map backward. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 2."),
+        ("footing", "Both wheels of a differential drive turn at the same speed. What does the robot do?",
+         "It drives straight", ["It turns on the spot", "It turns about one wheel"],
+         r"The turn rate is $\omega = (v_r - v_l)/l = 0$, so the robot only drives. "
+         "The answer on the spot needs two opposite wheel speeds. "
+         "If this was new, read [Differential drive](../robotics/01_differential_drive.py), section 1."),
+        ("footing", "A ball of radius 0.1 m rolls without slip at 5 rad/s. How fast does its centre move?",
+         "0.5 m/s", ["5.0 m/s", "50 m/s"],
+         r"Rolling without slip moves the centre by $r\varphi$, so its speed is $r\dot\varphi = 0.1 \cdot 5 = 0.5$ m/s. "
+         "The answer 5.0 m/s forgets the radius. "
+         "If this was new, read [Planar dynamics](03_planar_dynamics.py), section 1."),
+        (1, "The ball moves along the drive direction of wheel 1, with no yaw. How do the other two wheels turn?",
+         "Half as fast, the other way", ["Not at all", "As fast, the same way", "As fast, the other way"],
+         r"Each wheel takes $\cos\alpha\,d_i \cdot v$ (T2). The other two drive directions lie 120° away: "
+         r"$\cos 120^\circ = -\tfrac12$. The answer not at all assumes that each wheel serves one direction only."),
+        (1, "The body yaws in place while the ball does not roll. How do the three wheels turn?",
+         "All at the same speed", ["Only one wheel turns", "None of them turns"],
+         r"With $v = 0$ each wheel gets $r_w\dot\psi_i = -r_k\sin\alpha\,\Omega_z$. The term holds no $\beta_i$. "
+         "The answer none ignores the yaw term of the formula."),
+        (2, "Which ball torque do the wheel torques τ give, if J maps ball spin to wheel speeds?",
+         "J transposed times τ", ["J times τ", "J inverse times τ"],
+         r"The motor power is $\tau^\top J\omega = (J^\top\tau)\cdot\omega$ (T3), so the ball feels $J^\top\tau$. "
+         "The answer J times τ uses the speed map in the wrong direction."),
+        (2, "The controller asks for a yaw torque only, no planar torque. How do the three wheel torques compare?",
+         "All three are equal", ["One wheel takes it all", "They add up to zero"],
+         r"Then $\tau_i = T_z/(3\sin\alpha)$ for every wheel. "
+         r"The answer add up to zero holds for the planar part: the sums of $\cos\beta_i$ and $\sin\beta_i$ vanish."),
+        (3, "The window grows from 1 to 4 samples. What happens to the speed noise from the counts?",
+         "It falls to a quarter", ["It falls to a half", "It stays the same"],
+         r"The count error stays $1/\sqrt6$ counts, but the time base grows 4 times: $\sigma \propto 1/n$. "
+         r"The answer a half uses the $1/\sqrt n$ rule for many independent errors."),
+        (3, "What does a wider window of n samples cost?",
+         "A delay of n/2 samples", ["More noise in the speed", "Nothing at all"],
+         "The difference gives the mean speed over the window. That mean belongs to its middle, n/2 samples ago. "
+         "The answer more noise has it backward: the window divides the noise by n."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def rotate(vec, axis_angle):
     """Rodrigues rotation of vec by the rotation vector axis_angle (rad)."""
     theta = float(np.linalg.norm(axis_angle))
@@ -313,6 +434,48 @@ def test_encoder_noise_matches_the_quantization_formula():
         assert abs(sim / speed_noise(m["cpr"], m["gear"], rate, window, g) - 1.0) < 0.08
 
 
+@app.function
+def test_quiz_answers():
+    g = course_geometry()
+    # Footing: the wheel-speed map is linear, so a change dw of the spin changes the wheel speeds by J dw;
+    # equal wheel speeds of a differential drive give the turn rate 0; rolling at 5 rad/s with r = 0.1 m gives 0.5 m/s.
+    jac = wheel_jacobian(g)
+    w, dw = np.array([0.3, -1.2, 0.5]), np.array([1e-3, 2e-3, -1e-3])
+    assert np.allclose(jac @ (w + dw) - jac @ w, jac @ dw, atol=1e-15)
+    assert (0.8 - 0.8) / 0.3 == 0.0
+    assert abs(0.1 * 5.0 - 0.5) < 1e-15
+    # Section 1: along the drive direction of wheel 1 the others turn at -1/2; a pure yaw turns all three alike.
+    speeds = wheel_speeds(0.0, 1.0, 0.0, g)
+    assert np.allclose(speeds[1:] / speeds[0], [-0.5, -0.5], atol=1e-12)
+    yaw = wheel_speeds(0.0, 0.0, 1.0, g)
+    assert np.allclose(yaw, yaw[0], atol=1e-12) and abs(yaw[0]) > 0.0
+    # Section 2: the ball torque is J^T tau (power balance); a pure yaw torque splits evenly, a planar one sums to zero.
+    tau = np.array([0.4, -0.1, 0.2])
+    assert abs(float(tau @ (jac @ w)) - float((jac.T @ tau) @ w)) < 1e-12
+    assert abs(float(tau @ (jac @ w)) - float((jac @ tau) @ w)) > 1e-3
+    even = wheel_torques(0.0, 0.0, 0.3, g["alpha"], g["beta"])
+    assert np.allclose(even, 0.3 / (3.0 * math.sin(g["alpha"])), atol=1e-12)
+    assert abs(float(np.sum(wheel_torques(0.5, 0.2, 0.0, g["alpha"], g["beta"])))) < 1e-12
+    # Section 3: a window of 4 samples gives a quarter of the noise, and the estimate sits 2 samples back.
+    m = course_drive()
+    one, four = (speed_noise(m["cpr"], m["gear"], 200.0, n, g) for n in (1, 4))
+    assert abs(four / one - 0.25) < 1e-12
+    run = encoder_run(m["cpr"], m["gear"], 200.0, 4, math.radians(20.0), g, seed=3, t_end=0.1)
+    assert abs(float(run["t"][0]) - (4 - 2) / 200.0) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -353,12 +516,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Wheel speeds from the motion of the ball
 
+    The controller plans the motion of the ball, but it can only set three wheel speeds. How do the two relate?
     Wheel $i$ touches the ball at the point $p_i$, at the angle $\alpha$ from the top and the azimuth $\beta_i$.
-    It drives along the horizontal direction $d_i = (-\sin\beta_i, \cos\beta_i)$; its rollers let the ball slide along the wheel axis.
-    So only the ball's surface speed along $d_i$ turns the wheel: $r_w\dot\psi_i = d_i\cdot(\omega\times p_i)$.
+    The ball surface there moves at $\omega\times p_i$ (T1).
+    The wheel drives along the horizontal direction $d_i = (-\sin\beta_i, \cos\beta_i)$; its rollers let the ball slide along the wheel axis.
+    So only the ball's surface speed along $d_i$ turns the wheel (T2): $r_w\dot\psi_i = d_i\cdot(\omega\times p_i)$.
     Here $\omega$ is the ball's angular velocity relative to the body.
     The ball rolls on the floor, so its velocity is $v = r_k\,(\omega_y, -\omega_x)$. Put both together:
 
@@ -494,12 +702,26 @@ def _(mo, speed_live):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_speeds = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_speeds])
+    return (check_speeds,)
+
+
+@app.cell(hide_code=True)
+def _(check_speeds, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_speeds.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Wheel torques from planar torques: the transpose
 
     The controller of notebook 03 asks for a virtual wheel torque in each vertical plane: $T_x$ and $T_y$.
     It may also ask for a yaw torque $T_z$. The three wheels must produce all three together.
-    Power gives the map: the motors put in $\sum_i \tau_i\dot\psi_i = \tau^\top J\,\omega$, and the ball takes $(J^\top\tau)\cdot\omega$.
+    Which three wheel torques give a requested torque on the ball? The speed map of section 1 answers it.
+    Power gives the map (T3): the motors put in $\sum_i \tau_i\dot\psi_i = \tau^\top J\,\omega$, and the ball takes $(J^\top\tau)\cdot\omega$.
     So the ball feels the torque $J^\top\tau$, the transpose of the speed map.
     With three wheels 120° apart, $\sum_i\cos^2\beta_i = 3/2$, and the inverse has a closed form:
 
@@ -629,13 +851,28 @@ def _(mo, torque_live):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_torques = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_torques])
+    return (check_torques,)
+
+
+@app.cell(hide_code=True)
+def _(check_torques, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_torques.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Encoders: how well the counts measure the speed
 
-    Each motor carries a quadrature encoder.
+    The balance loop also needs the speed of the ball, but it only gets whole encoder counts.
+    How exact is a speed from counts? Each motor carries a quadrature encoder.
     The course motor gives 64 counts per motor turn. Behind the 70:1 gearbox, that makes 4480 counts per wheel turn (Lecture 16, p. 13).
     The loop reads the counts at a fixed rate and takes the difference over $n$ samples.
     The counter drops the part of a count that has not passed yet. So each difference holds two rounding errors of up to one count.
+    Each one spreads evenly over one count (T4), and the two independent errors add their variances (T5).
     The speed error is
 
     $$\sigma_{\dot\psi} = \frac{1}{\sqrt6}\,\frac{1}{c_{\text{rad}}\;n\,\Delta t},\qquad c_{\text{rad}} = \frac{\text{counts per wheel turn}}{2\pi}.$$
@@ -748,9 +985,23 @@ def _(encoder_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_encoder = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_encoder])
+    return (check_encoder,)
+
+
+@app.cell(hide_code=True)
+def _(check_encoder, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_encoder.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the wheel speed of one contact": mo.md(r"""
+            Why a cross product? The ball is a rigid body, so its surface moves at $\omega\times p_i$ (T1).
             The contact point is $p_i = r_k(\sin\alpha\cos\beta_i,\ \sin\alpha\sin\beta_i,\ \cos\alpha)$ in the body frame.
             The ball surface there moves with $\omega\times p_i$. The wheel takes only the part along $d_i$:
 
@@ -761,17 +1012,21 @@ def _(mo):
             The tests `test_wheel_speeds_match_a_rigid_body_rotation` and `test_rolling_formula_and_its_inverse` check these steps.
             """),
             "Derivation: the torque map and the best contact angle": mo.md(r"""
+            Why power? A torque counts by the power it delivers (T3), and the wheels pass the motor power on to the ball.
             The wheel speeds are $\dot\psi = J\omega$. The motor power is $\tau^\top\dot\psi = (J^\top\tau)^\top\omega$, so the ball torque is $J^\top\tau$.
             With $J = \tfrac{r_k}{r_w}U$, the planar torque of notebook 03 is $T = U^\top\tau$, because the ball feels $\tfrac{r_k}{r_w}T$.
             For three wheels 120° apart, $\sum_i\cos\beta_i = \sum_i\sin\beta_i = \sum_i\cos\beta_i\sin\beta_i = 0$ and $\sum_i\cos^2\beta_i = 3/2$.
             So the closed form of section 2 solves $U^\top\tau = T$ exactly.
+            Why the determinant? At $\det U = 0$ the wheels lose a direction of the ball.
             The determinant is $|\det U| = \tfrac{3\sqrt3}{2}\cos^2\alpha\sin\alpha$. Its derivative vanishes at $\tan\alpha = 1/\sqrt2$, that is 35.3°.
             The tests `test_torque_map_conserves_power_and_solves_the_system` and `test_determinant_and_the_best_contact_angle` check these steps.
             """),
             "Derivation: top speed and encoder noise": mo.md(r"""
+            Why one bound per wheel? Each motor has its own no-load speed (notebook 01), and the slowest wheel sets the limit.
             Wheel $i$ must keep $|\cos\alpha\,v\,c_i - r_k\sin\alpha\,\Omega_z| \le r_w\dot\psi_{\max}$, with $c_i = d_i\cdot\hat h$ along the heading $\hat h$.
             Each wheel with $c_i \ne 0$ gives an upper bound on $v$; the smallest bound wins.
             For the encoder, the count is $\lfloor c_{\text{rad}}\psi + o\rfloor$. Its rounding error is close to uniform on $[0, 1)$ when the wheel turns.
+            Why $1/6$? Each error has the variance $1/12$ (T4), and independent variances add (T5).
             The difference of two such errors has the variance $2/12 = 1/6$ counts². Divide by $c_{\text{rad}}\,n\,\Delta t$ for the speed.
             The map back to the ball, $v = \tfrac{2r_w}{3\cos\alpha}\sum_i d_i\dot\psi_i$, multiplies the standard deviation by $\sqrt{2/3}\,r_w/\cos\alpha$.
             The tests `test_max_speed_matches_a_scan_of_the_wheel_limits` and `test_encoder_noise_matches_the_quantization_formula` check these steps.

@@ -28,14 +28,11 @@ This lesson builds a small diff-drive simulator and a controller as ROS 2 nodes.
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    S[simulator node: step k] -->|/clock, odom, /tf at k dt| C[controller node, use_sim_time]
-    C -->|cmd_vel stamped k dt| S
-    S -->|waits at each control step| S
-    S -->|applied commands, odom| B[MCAP bag]
-    B -->|replay: simulate again| R[same odom, bit for bit]
-```
+<p align="center">
+  <img src="assets/flow_pai-l12-sim-time.png" alt="The simulator node at step k sends /clock, odom and /tf stamped k dt to the controller node, which uses use_sim_time. The controller sends cmd_vel stamped k dt back, and the simulator waits for it at each control step. The applied commands and the odometry go into an MCAP bag. A replay simulates again and gives the same odometry, bit for bit." width="400">
+</p>
+
+*Solid arrows run between the two nodes and into the bag; the bottom row replays the bag and compares.*
 
 | Term | Meaning in this lesson |
 |---|---|

@@ -61,41 +61,19 @@ Run each command from the repository root.
 
 ### 2.1 Data flow
 
-```mermaid
-flowchart LR
-    W["Stage 1: world<br/>scene.py<br/>truth, camera pose, depth, object ids"] --> D["Stage 2: detector<br/>detector.py<br/>noisy detections"]
-    W --> M["Surface map<br/>fundamentals/tsdf_mapping<br/>TSDF, mesh"]
-    D --> T["Stage 3: object map<br/>tracker.py<br/>tracks with state"]
-    W --> L
-    D --> L["Stage 4: logger<br/>rerun_log.py"]
-    T --> L
-    M --> L
-    L --> F[".rrd file<br/>recording and blueprint"]
-    F --> V["Viewer<br/>native or web"]
-    F --> Q["Stage 5: query.py<br/>dataframes, JSON, figures"]
-    F --> C["compare.py<br/>two runs in one recording"]
-```
+<p align="center">
+  <img src="assets/flow_per-object-map-data-flow.png" alt="Stage 1, the world (scene.py), gives the truth, the camera pose, the depth and the object ids. Stage 2, the detector (detector.py), makes noisy detections. The surface map (fundamentals/tsdf_mapping) turns the depth into a TSDF and a mesh. Stage 3, the object map (tracker.py), keeps tracks with a state. Stage 4, the logger (rerun_log.py), takes the world, the detections, the tracks and the surface map and writes one .rrd file with the recording and the blueprint. The Viewer (native or web) shows the file, stage 5 (query.py) reads it into dataframes, JSON and figures, and compare.py puts two runs into one recording." width="920">
+</p>
+
+*Read from left to right. The arrows above the middle row carry the world and the detections straight to the logger; one .rrd file feeds the Viewer, the query and the comparison.*
 
 ### 2.2 The entity tree of a recording
 
-```mermaid
-flowchart TD
-    R["/ (map frame, z up)<br/>AnnotationContext, ViewCoordinates"] --> S["/seen"]
-    R --> B["/belief"]
-    R --> T["/truth<br/>own AnnotationContext: white"]
-    R --> MP["/map/mesh<br/>Mesh3D"]
-    R --> E["/eval/ghosts<br/>Points3D"]
-    R --> ME["/metrics/...<br/>Scalars"]
-    R --> LG["/log/tracks<br/>TextLog"]
-    S --> CAM["/seen/camera<br/>Transform3D and Pinhole"]
-    CAM --> DE["depth: DepthImage<br/>segmentation: SegmentationImage<br/>boxes: Boxes2D"]
-    S --> DET["/seen/detections<br/>Points3D and confidence"]
-    B --> OBJ["/belief/objects/007<br/>Transform3D, ObjectTrack, StateChange"]
-    OBJ --> PARTS["shape: Boxes3D, Ellipsoids3D or Cylinders3D<br/>uncertainty: Ellipsoids3D<br/>tag: Points3D with the label"]
-    B --> AS["/belief/associations<br/>LineStrips3D"]
-    T --> TO["/truth/objects/box_a<br/>Transform3D, ObjectTruth"]
-    TO --> TS["shape: wireframe"]
-```
+<p align="center">
+  <img src="assets/flow_per-object-map-entity-tree.png" alt="The root / is the map frame with z up; it holds an AnnotationContext and ViewCoordinates. Its children are /seen, /map/mesh (Mesh3D), /belief, /eval/ghosts (Points3D), /truth, /metrics/... (Scalars) and /log/tracks (TextLog). /seen has /seen/camera (Transform3D and Pinhole) with the depth (DepthImage), the segmentation (SegmentationImage) and the boxes (Boxes2D), and /seen/detections (Points3D and confidence). /belief has /belief/objects/007 (Transform3D, ObjectTrack, StateChange) with its shape (Boxes3D, Ellipsoids3D or Cylinders3D), its uncertainty (Ellipsoids3D) and its tag (Points3D with the label), and /belief/associations (LineStrips3D). /truth has its own AnnotationContext (white) and /truth/objects/box_a (Transform3D, ObjectTruth) with a wireframe shape." width="920">
+</p>
+
+*Read from left to right: each arrow goes from an entity to its child. The blue lines name the Rerun types that the entity holds.*
 
 | Tree | Who knows it | Changes | Code |
 |---|---|---|---|
@@ -331,28 +309,17 @@ The ghosts here have a short life. A real false positive can stay as long as its
 
 The map is a list of tracks. Each frame runs five steps ([`tracker.py:205`](tracker.py)).
 
-```mermaid
-flowchart TD
-    A["Detections of the frame"] --> I["Ignore: score below 0.25, cut by the image border, outside the workspace"]
-    I --> P["1. Predict: each track gets a little more uncertain"]
-    P --> G["2. Gate and associate: squared distance below 11.34, smallest total (Hungarian algorithm)"]
-    G --> U["3. Update the paired tracks: position, size, class belief"]
-    G --> M["4. Track with no detection: a miss counts only if the object is in view"]
-    G --> N["5. Detection with no track: a new tentative track"]
-    U --> S["State machine"]
-    M --> S
-    N --> S
-```
+<p align="center">
+  <img src="assets/flow_per-object-map-tracker-step.png" alt="The detections of the frame first pass a filter: a detection with a score below 0.25, cut by the image border, or outside the workspace is ignored. 1. Predict: each track gets a little more uncertain. 2. Gate and associate: pairs need a squared distance below 11.34; the Hungarian algorithm finds the smallest total. Then three branches: 3. update the paired tracks (position, size, class belief); 4. a track with no detection counts a miss only if the object is in view; 5. a detection with no track starts a new tentative track. All three go to the state machine." width="920">
+</p>
 
-```mermaid
-stateDiagram-v2
-    [*] --> tentative: detection with no track
-    tentative --> confirmed: 3 hits in the first 5 chances
-    tentative --> [*]: 3 misses, or no hit for 20 frames
-    confirmed --> lost: 3 misses in a row, in view
-    lost --> confirmed: one hit
-    lost --> [*]: 8 misses in a row, in view
-```
+*Read from left to right: the filter, the prediction and the association, then three branches that all feed the state machine.*
+
+<p align="center">
+  <img src="assets/flow_per-object-map-track-states.png" alt="A detection with no track starts a tentative track. 3 hits in the first 5 chances confirm it; 3 misses, or no hit for 20 frames, end it. A confirmed track becomes lost after 3 misses in a row while the object is in view. One hit makes a lost track confirmed again; 8 misses in a row, in view, end it." width="920">
+</p>
+
+*Read from left to right: the labels on the arrows are the rules that move a track from one state to the next.*
 
 | Step | Standard method | Source | Code |
 |---|---|---|---|
@@ -639,13 +606,11 @@ The Slurm job writes to `$IMV_DATA/rerun_env/recordings/`, into a folder with th
 The Viewer must be 0.44.0 or newer: a file from SDK 0.44.0 has no guarantee in an older Viewer.
 Source: [`rrd-format.md:296-297`](https://github.com/rerun-io/rerun/blob/f346ba2728b9f55afdfd5afdb2b976fecb98dcdd/docs/content/logging-and-ingestion/chunks-and-rrd/rrd-format.md).
 
-```mermaid
-flowchart LR
-    B["Browser on the laptop<br/>http://127.0.0.1:PORT"] --> T["Tunnel<br/>ssh -N -L PORT:localhost:PORT"]
-    T --> J["Jump host<br/>a login node"]
-    J --> N["Server node<br/>sshd, only with your job"]
-    N --> S["Server on 127.0.0.1:PORT<br/>way A or way B"]
-```
+<p align="center">
+  <img src="assets/flow_per-object-map-laptop-tunnel.png" alt="The browser on the laptop opens http://127.0.0.1:PORT. An ssh -N -L PORT:localhost:PORT tunnel carries it through the jump host, a login node, to the server node, which accepts sshd only while your job runs there. The server listens on 127.0.0.1:PORT, way A or way B." width="890">
+</p>
+
+*Read from left to right: the request goes from the laptop through one tunnel to the server.*
 
 | Term | Meaning |
 |---|---|

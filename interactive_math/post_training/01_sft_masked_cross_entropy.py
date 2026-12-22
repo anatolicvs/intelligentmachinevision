@@ -157,6 +157,130 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Chain rule of probability",
+         "The probability of a token sequence is the product of the probability of each token, "
+         "given all tokens before it."),
+        ("T2", "Softmax turns logits into probabilities",
+         "The softmax turns logits into probabilities: p_k is exp(z_k) divided by the sum of all exp(z_j)."),
+        ("T3", "Slot loss: weight times surprise",
+         "The loss of one slot is its weight times minus the log-probability of its target token."),
+        ("T4", "Log never above its tangent",
+         "For every positive number u, log u is at most u - 1. The two are equal only at u = 1."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("M", "Masked sum scores the response", ["T1", "T3"]),
+        ("G", "Push: prediction minus target", ["T2", "T3"]),
+        ("F", "Loss floor: entropy of the data", ["T3", "T4"]),
+        ("D", "Read a fine-tuning log", ["M", "G", "F"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Two tokens have the logits 2 and 1. What probability does the softmax give the first token?",
+         "0.73", ["0.67", "1.00"],
+         r"The softmax compares $e^2$ with $e^1$: $p = e^2 / (e^2 + e^1) = 0.73$. "
+         "The answer 0.67 divides the logits themselves, 2 / 3, but logits are no probabilities. "
+         "The answer 1.00 gives the larger logit everything. "
+         "If this was new, read [Policy gradient](../rl/06_policy_gradient.py), section 1."),
+        ("footing", "A model gives p(a) = 0.5 and p(b after a) = 0.4. What is the probability of the pair a, b?",
+         "0.2", ["0.9", "0.4"],
+         "The product rule multiplies the two factors: 0.5 times 0.4 = 0.2. "
+         "The sum 0.9 is larger than p(a) alone, and a pair can never be likelier than its first token. "
+         "The answer 0.4 keeps only the last factor. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 1 and its first derivation."),
+        ("footing", "Data follow q, and a model predicts p. When is the KL divergence from q to p equal to 0?",
+         "Only when p equals q", ["Only when p is uniform", "Only when p is sure of one token"],
+         r"Gibbs' inequality: $D_{KL}(q \,\|\, p) \ge 0$, with equality only at $p = q$. "
+         "A sure model is far from data that disagree, and a uniform model ignores the data. "
+         "If this was new, read [Entropy, cross-entropy and KL divergence](../foundations/08_entropy_kl.py), section 2."),
+        (1, "A run has 4 prompt tokens and 4 response tokens. How many of its slots train?",
+         "4", ["7", "3", "8"],
+         "The run has 4 + 4 - 1 = 7 slots. The slot that reads the last prompt token predicts the first response token. "
+         "So all 4 response tokens train (T1). The answer 7 counts the prompt slots too. "
+         "The answer 3 forgets the slot of the last prompt token."),
+        (1, "A colleague uses mask[:-1] as the weights. Which token loses its training?",
+         "The first response token", ["The stop token", "The last prompt token"],
+         "mask[:-1] gives slot i the mask of its input token. The slot that predicts the first response token "
+         "reads a prompt token, so its weight becomes 0. The other error, the double shift, loses the stop token."),
+        (2, "The target token has p_y = 0.25, and the weight is 1. What push does its logit get?",
+         "+0.75", ["+0.25", "+1.39", "+1.00"],
+         r"The push is $w\,(1 - p_y) = 1 - 0.25 = 0.75$: the missing share of probability. "
+         r"The answer 0.25 takes the probability itself. The answer 1.39 is the loss $-\log 0.25$, not its slope."),
+        (2, "What do the four pushes of one slot sum to?",
+         "0", ["1", "The weight w"],
+         "The probabilities sum to 1 (T2), and so does the target indicator. "
+         "So the gradient sums to w (1 - 1) = 0. What the target gains, the other tokens give up."),
+        (3, "Half the data answer Yes, and half answer No. What is the lowest expected loss on fresh data?",
+         "0.69 nats", ["0.00 nats", "1.00 nats"],
+         "The floor is the entropy of the data: H(q) = log 2 = 0.69 nats. "
+         "The answer 1.00 is the entropy of a fair coin in bits, not in nats. "
+         "Only memorised training examples get to 0, never fresh data."),
+        (3, "The prompts grow from 60 to 300 tokens, and the model stays the same. What does the mean over the whole row do?",
+         "It falls", ["It stays the same", "It rises"],
+         "The row mean is the trained mean times R / (P + R - 1). A longer prompt adds slots with loss 0. "
+         "The mean per trained token stays the same, and that is the one to log."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_slots_match_the_table_of_the_documentation():
     # The six-token example of the documentation page "Build samples and loss masks": t0 to t5, a prompt of three tokens.
     table = [(0, 1, 0.0), (1, 2, 0.0), (2, 3, 1.0), (3, 4, 1.0), (4, 5, 1.0)]
@@ -320,6 +444,42 @@ def test_perplexity_of_a_fair_choice_is_the_number_of_tokens():
         assert abs(math.prod([1.0 / n] * 4) ** (-1.0 / 4.0) / perplexity(entropy(fair)) - 1.0) < 1e-12
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Every check is exact arithmetic, so no check can fail by chance.
+    # Footing: softmax 0.73 against the logit ratio 0.67; the product rule 0.2; the KL divergence is 0 only at p = q.
+    assert round(float(softmax([2.0, 1.0])[0]), 2) == 0.73 and round(2.0 / 3.0, 2) == 0.67
+    joint = np.array([[0.2, 0.3], [0.1, 0.4]])  # p(first, second); token a = token b = index 0
+    p_a, p_b_after_a = joint[0].sum(), joint[0, 0] / joint[0].sum()
+    assert abs(p_a - 0.5) < 1e-12 and abs(p_b_after_a - 0.4) < 1e-12 and abs(p_a * p_b_after_a - joint[0, 0]) < 1e-12
+    q = [0.6, 0.3, 0.1]
+    assert kl(q, q) == 0.0 and kl(q, [1 / 3] * 3) > 0.1 and kl(q, [0.98, 0.01, 0.01]) > 0.1
+    # Section 1: 7 slots, 4 train; mask[:-1] loses the first response token (index 4), the double shift the stop token (7).
+    right = trained_targets([w for _, _, w in slots(4, 4)])
+    assert len(slots(4, 4)) == 7 and right == [4, 5, 6, 7]
+    assert sorted(set(right) - set(trained_targets(shifted_weights(4, 4, "late")))) == [4]
+    assert sorted(set(right) - set(trained_targets(shifted_weights(4, 4, "early")))) == [7]
+    # Section 2: four equal logits give p_y = 0.25, the push 0.75 and the loss log 4 = 1.39; the pushes sum to 0.
+    assert abs(softmax(np.zeros(4))[0] - 0.25) < 1e-12 and abs(-ce_grad(np.zeros(4), 0, 1.0)[0] - 0.75) < 1e-12
+    assert round(ce_loss(np.zeros(4), 0, 1.0), 2) == 1.39
+    assert abs(float(ce_grad([0.5, 1.0, -0.5, -1.5], 0, 0.7).sum())) < 1e-12
+    # Section 3: the floor of a fair Yes/No is log 2 = 0.69 nats, which is 1.00 bit; the row mean falls with the prompt.
+    assert round(entropy([0.5, 0.5]), 2) == 0.69 and abs(entropy([0.5, 0.5]) / math.log(2.0) - 1.0) < 1e-12
+    assert trained_share(300, 40) < trained_share(60, 40)
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -367,8 +527,56 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Alignment: each slot predicts the next token
+
+    The model must learn to produce the response, not to repeat the prompt. So which predictions should the loss count?
+    The model never scores a whole response at once. It predicts one next token at a time.
+    The chain rule (T1) joins these next-token factors into the probability of the response.
+    So each factor becomes one training slot.
 
     A run is the prompt followed by the response: $N = P + R$ tokens $x_0, \dots, x_{N-1}$.
     It gives $N - 1$ training slots. Slot $i$ reads $x_0, \dots, x_i$ and predicts $x_{i+1}$.
@@ -376,7 +584,7 @@ def _(mo):
 
     The loss mask $m$ holds one value per token: 0 for the prompt and 1 for the response.
     A weight belongs to the target of its slot, so $w_i = m_{i+1}$, and the weights are `mask[1:]`.
-    The loss is the weighted sum over the slots:
+    The loss is the weighted sum of the slot losses (T3):
 
     $$L = -\sum_{i=0}^{N-2} w_i \log p(x_{i+1} \mid x_0, \dots, x_i) = -\log p(\text{response} \mid \text{prompt}).$$
 
@@ -511,12 +719,27 @@ def _(mo, run_slots, run_widget, run_words):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_alignment = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_alignment])
+    return (check_alignment,)
+
+
+@app.cell(hide_code=True)
+def _(check_alignment, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_alignment.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The gradient: prediction minus target
 
+    Section 1 says which slots train. A loss value alone does not change the model, though.
+    Training needs a direction for each score: which ones should rise, and by how much?
     In one slot, the model gives one score to every token $k$ of the vocabulary: the logit $z_k$.
-    The softmax turns logits into probabilities $p_k = e^{z_k} / \sum_j e^{z_j}$.
-    With the target token $y$ and the weight $w$, the loss of the slot is $L = -w \log p_y$. Its gradient is
+    The softmax (T2) turns logits into probabilities $p_k = e^{z_k} / \sum_j e^{z_j}$.
+    With the target token $y$ and the weight $w$, the loss of the slot is $L = -w \log p_y$ (T3). Its gradient is
 
     $$\frac{\partial L}{\partial z_k} = w\,\big(p_k - \mathbf{1}[k = y]\big).$$
 
@@ -675,15 +898,29 @@ def _(grad_loss, grad_push, grad_widget, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_gradient = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_gradient])
+    return (check_gradient,)
+
+
+@app.cell(hide_code=True)
+def _(check_gradient, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_gradient.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. What the loss can reach
 
+    The pushes of section 2 make the loss fall. A loss curve then flattens. Is the model done, or can it go lower?
     Two people can answer the same prompt in different ways. Let $q$ be the distribution of the next token in the data, and $p$ the model's prediction.
-    The expected loss of one trained slot with $w = 1$ splits into two parts:
+    The expected loss of one trained slot with $w = 1$ (T3) splits into two parts:
 
     $$\mathbb{E}_q[L] = -\sum_k q_k \log p_k = H(q) + D_{KL}(q \,\|\, p), \qquad H(q) = -\sum_k q_k \log q_k.$$
 
-    $D_{KL} \ge 0$ measures the error of the model, and training can remove it.
+    $D_{KL} \ge 0$ (T4, third derivation) measures the error of the model, and training can remove it.
     The entropy $H(q)$ measures the disagreement in the data. No model gets below it on fresh data.
 
     A log shows the mean over a batch, and the denominator matters.
@@ -849,17 +1086,33 @@ def _(floor_numbers, floor_widget, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_floor = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_floor])
+    return (check_floor,)
+
+
+@app.cell(hide_code=True)
+def _(check_floor, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_floor.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the masked sum is the probability of the response": mo.md(r"""
-            The chain rule of probability splits the probability of a run into next-token factors:
+            Why the chain rule? The model gives only next-token probabilities, but the loss must score the whole response.
+            The chain rule of probability (T1) splits the probability of a run into next-token factors:
 
             $$p(x_0, \dots, x_{N-1}) = p(x_0, \dots, x_{P-1}) \prod_{t=P}^{N-1} p(x_t \mid x_0, \dots, x_{t-1}).$$
 
+            Why divide by the prompt? The model gets the prompt as input, so only the response factors should count.
             Divide by the probability of the prompt $x_0, \dots, x_{P-1}$. The remaining product is $p(\text{response} \mid \text{prompt})$.
             Take $-\log$. The sum runs over $t = P, \dots, N-1$, and token $t$ is the target of slot $i = t - 1$.
             So the trained slots are $i = P - 1, \dots, N - 2$: exactly $R$ slots, and $w_i = m_{i+1} = 1$ on them.
 
+            Why check the wrong masks the same way? Both have the right length, so only the trained slots tell them apart.
             With `mask[:-1]`, slot $i$ gets $m_i$. Then the slots $P, \dots, N - 2$ train: one slot fewer, without the first response token.
             With a second shift, slot $i$ gets $m_{i+2}$. Then the slots $P - 2, \dots, N - 3$ train.
             For $P \ge 2$ these are again $R$ slots, so even the count of the trained tokens looks right.
@@ -869,13 +1122,16 @@ def _(mo):
             `test_slots_match_the_table_of_the_documentation` and `test_trained_slots_count_the_response_tokens` check the slots.
             """),
             "Derivation: the gradient on the logits": mo.md(r"""
-            Write the loss without a fraction:
+            Why differentiate by the logits? Gradient descent moves the logits, so it needs the slope of the loss for each one.
+            Why remove the fraction? The log of a ratio is a difference, and each part has a simple derivative.
+            Write the loss (T3) with the softmax (T2) and without a fraction:
 
             $$L = -w \log \frac{e^{z_y}}{\sum_j e^{z_j}} = w \Big(\log \sum_j e^{z_j} - z_y\Big).$$
 
             The first term has the derivative $\frac{e^{z_k}}{\sum_j e^{z_j}} = p_k$ with respect to $z_k$. The second term gives $\mathbf{1}[k = y]$.
             So $\partial L / \partial z_k = w\,(p_k - \mathbf{1}[k = y])$.
 
+            Why sum the gradient? The sum shows what a shift of all logits does.
             Sum over $k$: $w\,(\sum_k p_k - 1) = 0$. A constant that shifts all logits does not change the loss.
             For the target, the size of the gradient is $w\,(1 - p_y)$. It goes to 0 as $p_y \to 1$, and it never exceeds $w$.
             The loss itself has no such bound: $-\log p_y$ grows without limit as $p_y \to 0$.
@@ -884,15 +1140,16 @@ def _(mo):
             The source for the softmax and its cross-entropy is Goodfellow, Bengio and Courville, *Deep Learning*, section 6.2.2.3.
             """),
             "Derivation: the floor of the loss": mo.md(r"""
+            Why add and subtract the same sum? It splits the loss into a part of the data and a part of the model.
             Add and subtract $\sum_k q_k \log q_k$ in the expected loss:
 
             $$-\sum_k q_k \log p_k = -\sum_k q_k \log q_k + \sum_k q_k \log \frac{q_k}{p_k} = H(q) + D_{KL}(q \,\|\, p).$$
 
-            The inequality $\log u \le u - 1$ gives $-D_{KL} = \sum_k q_k \log \frac{p_k}{q_k} \le \sum_k q_k \big(\frac{p_k}{q_k} - 1\big) \le 0$.
+            Why is the model part never negative? The inequality $\log u \le u - 1$ (T4) with $u = p_k / q_k$ gives $-D_{KL} = \sum_k q_k \log \frac{p_k}{q_k} \le \sum_k q_k \big(\frac{p_k}{q_k} - 1\big) \le 0$.
             Equality needs $p_k = q_k$ for every $k$. So the model with the lowest expected loss copies the shares of the data.
             The expected gradient says the same: $\sum_y q_y (p_k - \mathbf{1}[k = y]) = p_k - q_k$, and it is 0 only at $p = q$.
 
-            The shares $q$ belong to one context. A finite training set often holds each context only once.
+            Why can a training loss still go below $H(q)$? The shares $q$ belong to one context. A finite training set often holds each context only once.
             Then the shares in the training set are 0 and 1, and their entropy is 0.
             A large model can push the training loss towards this floor of 0.
             On fresh answers, the same model pays $H(q)$ plus its KL divergence again.
@@ -901,6 +1158,7 @@ def _(mo):
             `test_gradient_descent_on_fresh_data_stops_at_the_data_shares`, `test_memorised_examples_beat_the_floor_only_on_their_own_data`.
             """),
             "Derivation: two denominators and the perplexity": mo.md(r"""
+            Why compare two means? Logs and custom losses use both, and only one of them measures the model.
             Let $S = \sum_i w_i \ell_i$ be the masked sum of the slot losses $\ell_i$. The mean per trained token is $S / \sum_i w_i$.
             With weights 0 and 1 and $P \ge 1$, the sum of the weights is $R$, and the row has $P + R - 1$ slots.
             So the mean over the row is the trained mean times $\frac{R}{P + R - 1}$.
@@ -908,6 +1166,7 @@ def _(mo):
             The factor belongs to the data, not to the model. It also scales the gradient.
             A custom loss with the row mean gives less weight to a response behind a longer prompt.
 
+            Why a perplexity? A count of tokens is easier to picture than a loss in nats.
             Perplexity is the inverse geometric mean of the token probabilities (Jurafsky and Martin, Eq. 3.14 and 3.15).
             For a model that reads all earlier tokens, each $p_t$ is the probability of token $t$ after these tokens:
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1610 306" width="1610" height="306" role="img" aria-labelledby="mr-s01-frames-title mr-s01-frames-desc">
+<title id="mr-s01-frames-title">A laser point through three frames</title>
+<desc id="mr-s01-frames-desc">The range r and the beam angle a give the point r (cos a, sin a) in the laser frame. T_robot_laser = T(0.2, 0, pi) takes it into the robot frame, and T_world_robot = T(1.0, 0.5, pi/4) into the world frame. Each arrow is one matrix product.</desc>
+<defs><marker id="mr-s01-frames-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L516.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s01-frames-head)"/><rect x="275.0" y="116.0" width="156.0" height="22" fill="#ffffff"/><text x="353.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">r (cos a, sin a)</text>
+<path d="M640.0 146.0 L966.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s01-frames-head)"/><rect x="666.5" y="116.0" width="273.0" height="22" fill="#ffffff"/><text x="803.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">T_robot_laser = T(0.2, 0, pi)</text>
+<path d="M1090.0 146.0 L1426.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s01-frames-head)"/><rect x="1103.5" y="116.0" width="309.0" height="22" fill="#ffffff"/><text x="1258.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">T_world_robot = T(1.0, 0.5, pi/4)</text>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50 L12 20 M50 50 L50 8 M50 50 L88 20" stroke-width="3.5" stroke-dasharray="6 6"/><path d="M22 30 C34 16 66 16 78 30" stroke-width="4"/><rect x="36" y="58" width="28" height="30" rx="4" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#db6a2a"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Range, angle</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">r and a</text>
+<rect x="520.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(539.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 84 V14 M22 24 L30 12 L38 24"/><path d="M14 84 H90 M80 76 L92 84 L80 92"/><path d="M46 84 V76 M62 84 V76 M78 84 V78" stroke-width="3.5"/><path d="M30 84 L72 42 M60 40 L74 40 L74 54" stroke-width="4"/></g></g>
+<text x="580" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Laser frame</text>
+<text x="580" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">the point</text>
+<rect x="970.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(989.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 50 V36 L40 20 L58 10 M66 6 L58 10 L64 18"/><rect x="10" y="50" width="80" height="26" rx="6"/><circle cx="28" cy="82" r="8" fill="#f2b200"/><circle cx="72" cy="82" r="8" fill="#f2b200"/></g></g>
+<text x="1030" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Robot frame</text>
+<text x="1030" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">the point</text>
+<rect x="1430.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1446.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 L36 12 L64 22 L92 12 V78 L64 88 L36 78 L8 88 Z M36 12 V78 M64 22 V88"/></g></g>
+<text x="1480" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">World frame</text>
+<text x="1480" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">the point</text>
+</svg>

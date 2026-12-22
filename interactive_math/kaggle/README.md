@@ -2,7 +2,8 @@
 
 ## Overview
 
-Each of the 46 marimo notebooks of `interactive_math/` has a Kaggle copy. The copy runs on a Kaggle CPU machine without marimo and without internet.
+Each of the 143 marimo notebooks of `interactive_math/` has a Kaggle copy. The copy runs on a Kaggle CPU machine without marimo and without internet.
+All copies are public on the Kaggle profile [aytacozkan](https://www.kaggle.com/aytacozkan/code). The address of a copy is `https://www.kaggle.com/code/aytacozkan/SLUG`. [`notebooks/index.json`](notebooks/index.json) gives the slug of each notebook.
 A learner changes the numbers of a formula in code and runs the cells again. A slider shows each number of the formula on a grid of values.
 The slider works on the static Kaggle page too, so a reader can explore without a session.
 
@@ -10,11 +11,16 @@ The method is the Feynman technique:
 
 | Step | In the notebook |
 |---|---|
+| Footing | A quiz under "Before you start" checks what the notebook builds on. A wrong answer names the notebook to read first. |
+| Map | A table lists the facts that the notebook takes as given. A second table, the map, shows which idea rests on which. |
 | Predict | A **Do.** item asks a question before you change a number. |
 | Change | You set a `"value"` of a formula cell and run the cells below it. |
 | Observe | The plots and the live numbers answer. `play(WIDGET)` shows a slider over precomputed results. |
+| Quiz | After each section, one or two questions check the section. The answers are in folded lines below them. |
 | Teach back | A **Teach back.** item asks you to explain the result in two sentences. |
 | Gap check | The tests of the formulas and the recall questions show what you still miss. |
+
+The footing quiz, the map and the section quizzes follow the learning design of [`../AUTHORING.md`](../AUTHORING.md).
 
 The copies hold the same mathematics, tests and text as the marimo notebooks. A proof cell compares the values of the run with the values of the marimo notebook.
 
@@ -54,6 +60,8 @@ flowchart LR
 | `TangleLatex` | Holds the parameters. `.values` are the start values or the values of `.set(...)`. The formula shows with the values in bold; a table gives the meaning of each number. |
 | `ObservablePlot` | The same Observable Plot code as on the web page. The browser draws it with Observable Plot 0.6.19 and d3 7.9.2 from cdn.jsdelivr.net. |
 | `mo.state`, `mo.ui.checkbox` | A getter and setter; a checkbox with a `.value` that you set in code. They do not run other cells. |
+| `mo.ui.radio`, `mo.ui.array` | A quiz question shows its options as a list A, B, C. `.value` is `None` until you set it in code; the folded answer lines below show the answer. |
+| `mo.mermaid` | The dependency map of `map_mermaid()` shows as a Markdown table: each box with the boxes it rests on. It needs no JavaScript. |
 | `%%experiment WIDGET --cell N` | Runs the cell like marimo: the last expression is the output. It keeps the code for `play`. |
 | `play(WIDGET)` | Runs the kept cells again for 7 values of each number, the other numbers at their start values. The page draws the results with KaTeX 0.19.1 and marked 18.4.1. |
 
@@ -104,7 +112,7 @@ flowchart LR
 | [`build_kaggle.py`](build_kaggle.py) | The converter. `build(rel)` returns the notebook and its facts. |
 | [`imshim.py`](imshim.py) | The shim that each notebook writes and imports |
 | [`collect_runs.py`](collect_runs.py) | Writes `kaggle_runs.json` from the downloaded `proof.json` files |
-| [`notebooks/`](notebooks/index.json) | The 46 notebooks without outputs, and `index.json` with title, slug and counts |
+| [`notebooks/`](notebooks/index.json) | The 143 notebooks without outputs, and `index.json` with title, slug and counts |
 | [`tests/test_build_kaggle.py`](tests/test_build_kaggle.py) | Tests of the parser, the links, the layout, the shim and four notebook runs |
 
 ## Verification
@@ -123,6 +131,16 @@ On 2026-12-08, we checked the converter, the local runs and the Kaggle runs:
 | Local runs, 45 notebooks | nbclient, Python 3.12.16, numpy 2.5.5, scipy 1.18.1, 8 notebooks at a time | 45 of 45 notebooks run without an error. 658 of 658 tests pass. 592 of 592 values agree with the marimo notebooks. The wall time of a run is 2.7 to 12.9 s. A notebook with outputs has 0.61 to 8.68 MB. |
 | Local runs as a machine account | The same, with `USER=root LOGNAME=root` | 45 of 45 notebooks run without an error. 658 of 658 tests pass. 592 of 592 values agree. |
 | Notebook 46, `robotics/22_focal_from_motion` | `build_kaggle.py --all`, the converter tests, then one nbclient run (kaggle venv) | `index.json` has 46 entries. 19 of 19 converter tests pass. The notebook runs 32 cells with 0 errors. |
+
+| Learning design, 46 notebooks | `build_kaggle.py` for each notebook after the learning design (footing quiz, map, section quizzes) | `index.json` has 46 entries with 807 tests and 611 values. |
+| Converter, learning design | `pytest interactive_math/kaggle/tests` with `IM_KAGGLE_PYTHON` | 19 of 19 tests pass. The parser test checks the new helpers of the reference notebook. |
+| Local runs, learning design | nbclient, Python 3.12.16, numpy 2.5.5, scipy 1.18.1, 8 notebooks at a time | 46 of 46 notebooks run without an error. 807 of 807 tests pass. 611 of 611 values agree with the marimo notebooks. The wall time of a run is 2.2 to 17.4 s. A notebook with outputs has 0.64 to 8.71 MB. |
+| Static page, learning design | nbconvert HTML of the executed `robotics/06_kalman_1d` copy in headless Chrome | 5 of 5 JavaScript outputs (plots and sliders) draw an SVG, 0 failures, 0 page errors. 15 folded answer lines. The map shows as a Markdown table with 6 rows. |
+
+| Build, 143 notebooks | `build_kaggle.py --public --stage DIR AREA/NAME ...` for each notebook file of the 11 areas | 143 notebooks. `index.json` has 143 entries. |
+| Two converter fixes | `dataflow_order` puts a cell after the cell that defines its widget (marimo runs by data flow). The shim gets `mo.Html` for inline SVG figures. | 21 of 21 converter tests pass, 2 of them new. |
+| Local runs, 143 notebooks | nbclient, fresh venv with the Kaggle versions: Python 3.13.18, numpy 2.1.3, scipy 1.16.3. `USER=root LOGNAME=root`, one empty folder for each run | 143 of 143 notebooks run without an error. 1,731 of 1,731 tests pass. 1,618 of 1,618 values agree. A run takes 1.8 to 40.5 s. |
+| Value tolerance | `check_values` compares with a relative tolerance of 1e-4 | Two plot sums of ill-conditioned demos (normal equations) change in the fifth digit with the BLAS build. |
 
 <!-- verification: end -->
 

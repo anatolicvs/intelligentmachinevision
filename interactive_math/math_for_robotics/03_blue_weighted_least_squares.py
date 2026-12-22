@@ -117,6 +117,117 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Expectation is linear",
+         r"Expectation is linear: $E[K\varepsilon + b] = K\,E[\varepsilon] + b$ for every fixed matrix $K$ and vector $b$."),
+        ("T2", "Covariance through a linear map",
+         r"If $\varepsilon$ has the covariance $Q$, then $K\varepsilon$ has the covariance $K\,Q\,K^\top$, for every fixed matrix $K$."),
+        ("T3", "Pythagoras in every inner product",
+         r"In every inner product space, orthogonal $u$ and $v$ satisfy $\lVert u + v\rVert^2 = \lVert u\rVert^2 + \lVert v\rVert^2$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("U", "Unbiased means K C = I", ["T1"]),
+        ("V", "Error covariance is K Q Kᵀ", ["U", "T2"]),
+        ("B", "BLUE weighs by inverse variance", ["V"]),
+        ("D", "Any unbiased gain: BLUE plus D", ["U", "B"]),
+        ("P", "Variances add, so BLUE wins", ["D", "T3"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A reading has the variance 4. What is the variance of 3 times the reading?",
+         "36", ["12", "6"],
+         r"A linear map scales a variance by the square of the factor: $3^2 \cdot 4 = 36$. "
+         "The answer 12 scales the variance like a mean, and 6 is the new standard deviation. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        ("footing", "C has 6 rows and 2 columns. Which system does plain least squares solve for x?",
+         "CᵀC x = Cᵀy", ["C x = y", "C Cᵀ x = y"],
+         r"$C x = y$ has 6 equations for 2 unknowns, and the noise makes them disagree. "
+         r"The normal equations $C^\top C\,x = C^\top y$ pick the $x$ with the smallest squared error. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        ("footing", "u and v are orthogonal, with lengths 3 and 4. What is the length of u + v?",
+         "5", ["7", "25", "1"],
+         r"Pythagoras: $\lVert u + v\rVert^2 = 9 + 16 = 25$, so the length is 5. The answer 7 adds the lengths as if $u$ and $v$ were parallel. "
+         "If this was new, read [The projection theorem](01_projection_theorem.py), section 1."),
+        (1, "You make the glass noise equal to the concrete noise. How do BLUE and plain least squares compare?",
+         "They give the same estimate", ["BLUE is still better", "Plain least squares is better"],
+         r"With $\sigma_c = \sigma_g$, $Q^{-1}$ is a multiple of $I$, and the multiple cancels in $(C^\top Q^{-1} C)^{-1} C^\top Q^{-1}$. "
+         r"The answer 'BLUE is still better' forgets that BLUE is least squares with the weight $W = Q^{-1}$."),
+        (1, "Two readings of one position have the noise std 1 cm and 2 cm. "
+            "Which weight does BLUE give the second reading, relative to the first?",
+         "1/4", ["1/2", "2", "4"],
+         r"BLUE weighs each reading by $1/\sigma^2$: $1/4$ against $1/1$. The gain is $(0.8, 0.2)$. "
+         r"The answer 1/2 weighs by $1/\sigma$, a standard deviation in place of a variance."),
+        (2, "You add more glass walls. What happens to the best glass weight w?",
+         "It stays the same", ["It grows with the count", "It shrinks with the count"],
+         r"Each reading gets the weight $1/\sigma^2$ of its own noise. With $\sigma_c = 0.02$ m and $\sigma_g = 0.15$ m, "
+         r"$q^* = \log_{10}(\sigma_c^2/\sigma_g^2) = -1.75$ for every count. The count changes the result, not the weight."),
+        (2, "With 4 glass walls, plain least squares has tr Cov = 109.5 cm² and BLUE has 10.1 cm². "
+            "What is the detour tr(D Q Dᵀ)?",
+         "99.5 cm²", ["119.6 cm²", "53.2 cm²"],
+         r"The variances add (T3): $109.5 = 10.1 + 99.5$. "
+         r"The answer 119.6 adds the two traces. The answer 53.2 subtracts the standard deviations, $(\sqrt{109.5} - \sqrt{10.1})^2$."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_blue_is_unbiased():
     for n_glass in (1, 4, 9):
         C, glass = wall_normals(n_glass)
@@ -180,6 +291,42 @@ def test_blue_rows_solve_the_minimum_norm_problems():
         assert np.allclose(np.linalg.solve(kkt, rhs)[:m], blue_gain(C, Q)[i], atol=1e-12)
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the variance of 3 times a reading, the normal equations, Pythagoras.
+    assert estimator_cov(np.array([[3.0]]), np.array([[4.0]]))[0, 0] == 36.0
+    C, glass = wall_normals(4)
+    y = C @ np.array([0.3, -0.2]) + np.array([0.01, -0.02, 0.05, 0.0, -0.04, 0.03])
+    assert np.allclose(np.linalg.solve(C.T @ C, C.T @ y), np.linalg.lstsq(C, y, rcond=None)[0], atol=1e-12)
+    assert math.hypot(3.0, 4.0) == 5.0
+    # Section 1: equal noise makes BLUE plain least squares; two readings with std 1 and 2 get the gain (0.8, 0.2).
+    assert np.allclose(blue_gain(C, noise_cov(glass, 0.05, 0.05)), wls_gain(C, np.eye(len(C))), atol=1e-12)
+    K = blue_gain(np.array([[1.0], [1.0]]), np.diag([1.0, 4.0]))
+    assert np.allclose(K, [[0.8, 0.2]], atol=1e-12) and abs(K[0, 1] / K[0, 0] - 0.25) < 1e-12
+    # Section 2: the best log weight is -1.75 for 2 and 9 glass walls; the traces of the quiz (cm^2).
+    assert abs(math.log10(0.02 ** 2 / 0.15 ** 2) + 1.75) < 1e-3
+    qs = np.linspace(-3.0, 0.0, 30_001)
+    for n_glass in (2, 9):
+        Cn, gn = wall_normals(n_glass)
+        assert abs(qs[np.argmin(variance_curve(Cn, noise_cov(gn, 0.02, 0.15), gn, qs))] + 1.75) < 2e-3
+    Q = noise_cov(glass, 0.02, 0.15)
+    KB, KL = blue_gain(C, Q), wls_gain(C, np.eye(len(C)))
+    ls, best, detour = (1e4 * float(np.trace(M @ Q @ M.T)) for M in (KL, KB, KL - KB))
+    assert abs(ls - 109.5) < 0.05 and abs(best - 10.1) < 0.05 and abs(detour - 99.5) < 0.05
+    assert abs(ls + best - 119.6) < 0.05 and abs((math.sqrt(ls) - math.sqrt(best)) ** 2 - 53.2) < 0.05
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -223,12 +370,56 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. BLUE weighs each reading by its information
 
-    A linear estimate $\hat x = K y$ is unbiased for every position $x$ exactly when $K C = I$.
-    Then the error is $\hat x - x = K\varepsilon$, and its covariance is $K Q K^\top$.
-    BLUE picks the unbiased $K$ with the smallest total variance: $K = (C^\top Q^{-1} C)^{-1} C^\top Q^{-1}$.
+    Plain least squares trusts a glass reading as much as a concrete one. Can another gain $K$ do better?
+    First, which gains are fair? A linear estimate $\hat x = K y$ is unbiased for every position $x$ exactly when $K C = I$ (T1).
+    Then the error is $\hat x - x = K\varepsilon$, and its covariance is $K Q K^\top$ (T2).
+    Among the fair gains, take the one with the smallest total variance. BLUE is that gain: $K = (C^\top Q^{-1} C)^{-1} C^\top Q^{-1}$.
     Its error covariance is $(C^\top Q^{-1} C)^{-1}$. Plain least squares uses $K = (C^\top C)^{-1} C^\top$ instead.
     BLUE is weighted least squares with the weight $W = Q^{-1}$, the information matrix of the noise.
     Source: textbook Claim 5.21 and Theorem 5.22 (pages 92 and 93).
@@ -362,12 +553,27 @@ def _(cov1, mo, noise):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_blue = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_blue])
+    return (check_blue,)
+
+
+@app.cell(hide_code=True)
+def _(check_blue, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_blue.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Every unbiased estimator is BLUE plus a part that $C$ cannot see
 
-    Give each glass reading the weight $w$ and each concrete reading the weight 1. The estimate $K_w = (C^\top W C)^{-1} C^\top W$ is unbiased for every $w$.
+    Section 1 says that no unbiased gain beats BLUE. Why must that hold? Test it against a whole family of rivals.
+    Give each glass reading the weight $w$ and each concrete reading the weight 1.
+    The estimate $K_w = (C^\top W C)^{-1} C^\top W$ is unbiased for every $w$.
     So $D = K_w - K_{\text{BLUE}}$ satisfies $D\,C = 0$. Measure matrices with the inner product $\langle A, B\rangle_Q = \operatorname{tr}(A\,Q\,B^\top)$.
-    In it, $D$ is orthogonal to $K_{\text{BLUE}}$, and the variances add like the sides of a right triangle:
+    In it, $D$ is orthogonal to $K_{\text{BLUE}}$. Pythagoras (T3) makes the variances add like the sides of a right triangle:
     $\operatorname{tr}(K_w Q K_w^\top) = \operatorname{tr}(K_B Q K_B^\top) + \operatorname{tr}(D Q D^\top)$.
     ROB 501 derives BLUE this way, row by row, as a minimum-norm problem (textbook pages 92 and 93).
     """)
@@ -479,17 +685,32 @@ def _(mo, pyth2):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_detour = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_detour])
+    return (check_detour,)
+
+
+@app.cell(hide_code=True)
+def _(check_detour, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_detour.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: unbiased means K C = I": mo.md(r"""
+            Why ask for unbiasedness? We want an estimate that is right on average, wherever the robot stands.
             Insert the model: $\hat x - x = K(Cx + \varepsilon) - x = (KC - I)\,x + K\varepsilon$.
-            Its mean is $(KC - I)\,x$, because $E[\varepsilon] = 0$ and $x$ is fixed.
+            Its mean is $(KC - I)\,x$ by T1, because $E[\varepsilon] = 0$ and $x$ is fixed.
             This must vanish for every $x$; with $x = e_1, e_2$ it gives $KC = I$.
-            Then $\hat x - x = K\varepsilon$ and the covariance is $K Q K^\top$.
+            Then $\hat x - x = K\varepsilon$ and the covariance is $K Q K^\top$ (T2).
             The test `test_blue_is_unbiased` checks $KC = I$; `test_blue_covariance_matches_a_monte_carlo_run` checks the covariance.
             Source: textbook Claim 5.21 (page 92).
             """),
             "Proof idea: the variances add": mo.md(r"""
+            Why split $K$ into $K_B$ plus a rest? Pythagoras (T3) then needs only one cross term to vanish.
             Let $K_B$ be BLUE and $K$ any unbiased gain. Put $D = K - K_B$, so $D\,C = 0$.
             The cross term is $\operatorname{tr}(D\,Q\,K_B^\top) = \operatorname{tr}(D\,C\,(C^\top Q^{-1} C)^{-1})$, because $Q\,K_B^\top = C\,(C^\top Q^{-1} C)^{-1}$.
             With $D\,C = 0$ it is zero. So $\operatorname{tr}(K Q K^\top) = \operatorname{tr}(K_B Q K_B^\top) + \operatorname{tr}(D Q D^\top)$.
@@ -498,6 +719,7 @@ def _(mo):
             Tests: `test_variances_add_in_the_q_inner_product`, `test_gauss_markov_difference_is_positive_semidefinite`.
             """),
             "Derivation: one minimum-norm problem per row": mo.md(r"""
+            Why go row by row? Both the total variance and the constraint split into rows, so each row is a small problem.
             The total variance is $\operatorname{tr}(K Q K^\top) = \sum_i k_i Q k_i^\top$ over the rows $k_i$ of $K$.
             The constraint $KC = I$ splits by rows too: $C^\top k_i^\top = e_i$.
             So each row solves its own problem: the smallest $Q$-norm vector on an affine set.

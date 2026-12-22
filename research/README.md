@@ -27,26 +27,8 @@ This directory holds the primary peer-reviewed and preprint research papers of `
 
 ## End-to-End Research-to-Robot Dataflow
 
-```mermaid
-flowchart LR
-    subgraph PERC["Geometric & Equivariant Perception"]
-        MT["MetricTrail (2611.07555)<br/>Streaming Metric SLAM"]
-        NV["Nvblox (2211.00714)<br/>GPU TSDF / ESDF / Decay"]
-        C3["Click3R (2611.12875)<br/>1-Click Stereo Correction"]
-        BS["Bispectrum (2605.07270)<br/>SO(2)/SO(3) Invariants"]
-    end
-    subgraph AGENT["Agentic & VLA Control"]
-        SC["SpatialClaw (2606.13673)<br/>Stateful Python Action Loop"]
-        SG["Nemotron-Sigma / GR00T / ACT<br/>NFE-Distilled Action Chunks"]
-    end
-    subgraph EVAL["Benchmarks & Hardware"]
-        RD["RoboDojo + RoboLab<br/>Staged Score, ISJ, SPARC, Perturbations"]
-        RB["Seeed reBot-Arm B601-DM<br/>6+1 DoF Damiao QDD arm: model, safety supervisor"]
-    end
-    MT --> NV
-    C3 --> SC
-    NV --> SC
-    BS --> SG
-    SC --> SG
-    SG --> RD --> RB
-```
+<p align="center">
+  <img src="assets/flow_research-dataflow.png" alt="Geometric and equivariant perception: MetricTrail (2611.07555, streaming metric SLAM) feeds Nvblox (2211.00714, GPU TSDF, ESDF and decay). Nvblox and Click3R (2611.12875, one-click stereo correction) feed SpatialClaw (2606.13673, a stateful Python action loop). SpatialClaw and Bispectrum (2605.07270, SO(2) and SO(3) invariants) feed NFE-distilled action chunks of Nemotron-Sigma, GR00T and ACT. These go to RoboDojo and RoboLab (staged score, ISJ, SPARC, perturbations), then to the Seeed reBot-Arm B601-DM, a 6+1 DoF Damiao QDD arm with a model and a safety supervisor." width="920">
+</p>
+
+*Read from left to right: perception papers feed the agent and the action chunks, which go to the benchmarks and the arm.*

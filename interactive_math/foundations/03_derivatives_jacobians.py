@@ -300,6 +300,129 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Derivative: slope of the tangent",
+         r"The derivative $f'(x)$ is the limit of $\big(f(x + h) - f(x)\big)/h$ for $h \to 0$: the slope of the tangent at $x$."),
+        ("T2", "Taylor: curvature sets the remainder",
+         r"Taylor's theorem: every smooth $f$ has $f(x + h) = f(x) + f'(x)\,h + \tfrac12 f''(\xi)\,h^2$ "
+         r"at some $\xi$ between $x$ and $x + h$."),
+        ("T3", "Partial derivative: other inputs fixed",
+         r"A partial derivative $\partial f_i / \partial x_j$ is the derivative of output $i$ in input $j$, "
+         r"with every other input held fixed."),
+        ("T4", "Float64: eps, the gap after 1",
+         r"The machine epsilon $\varepsilon = 2^{-52}$ of float64 is the gap between 1 and the next float64 number (IEEE 754)."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("L", "Tangent error shrinks like h squared", ["T1", "T2"]),
+        ("J", "Jacobian: one tangent per input", ["T3", "L"]),
+        ("C", "Central difference cancels even terms", ["T1", "T2"]),
+        ("S", "Step size: cube root of eps", ["C", "T4"]),
+        ("K", "Check a Jacobian by differences", ["J", "S"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "What does the derivative f'(x0) of a curve tell you?",
+         "The slope of the tangent at x0",
+         ["The height of the curve at x0", "The area under the curve up to x0", "The mean slope from 0 to x0"],
+         r"The derivative is the limit of $\big(f(x_0 + h) - f(x_0)\big)/h$ for $h \to 0$ (T1). "
+         r"That limit is the slope of the tangent. The height is $f(x_0)$ itself. "
+         "If this was new, read Strang, *Calculus* (1991), sections 2.1 and 2.3."),
+        ("footing", "f(θ) = 2 sin θ. What is f'(θ)?",
+         "2 cos θ", ["-2 cos θ", "cos θ", "-2 sin θ"],
+         r"The derivative of $\sin$ is $\cos$, and a constant factor stays: $f'(\theta) = 2\cos\theta$. "
+         r"The answer $\cos\theta$ drops the factor 2. The answer $-2\sin\theta$ is the second derivative. "
+         "If this was new, read Strang, *Calculus* (1991), section 2.4."),
+        ("footing", "J has the rows (1, 2) and (3, 4), and h = (1, 0). What is J h?",
+         "(1, 3)", ["(1, 2)", "(3, 7)", "(4, 6)"],
+         r"With $h = (1, 0)$, the product $J\,h$ picks the first column of $J$: $(1, 3)$. "
+         r"The answer $(1, 2)$ reads the first row instead. "
+         "If this was new, read [Matrices as maps](01_linear_maps.py), section 1."),
+        (1, "At θ0 = 0.6, the step h halves from 0.2 to 0.1. How much smaller does the tangent error get?",
+         "About 4 times", ["About 2 times", "About 8 times", "It stays the same"],
+         r"The error is $\tfrac12 f''(\xi)\,h^2$ (T2). Half the step gives about a quarter of the error: here 4.18 times less. "
+         r"The answer 2 treats the error like the step itself, as $O(h)$."),
+        (1, "At θ0 = 0, the step h halves from 0.2 to 0.1. How much smaller does the tangent error get?",
+         "About 8 times", ["About 4 times", "About 2 times", "It stays the same"],
+         r"At $\theta_0 = 0$ the second derivative $-d\sin\theta_0$ is zero. So the $h^3$ term sets the error. "
+         r"Half the step gives an eighth: here 7.99 times less. The answer 4 applies the $h^2$ rule where its term vanishes."),
+        (2, "A robot drives d = 2 m. Its heading changes by 0.01 rad. To first order, how does the end point move?",
+         "2 cm sideways", ["1 cm sideways", "2 cm along the heading"],
+         r"Column 2 of $J$ is $d\,(-\sin\theta, \cos\theta)$: length $d$, at a right angle to the heading (T3). "
+         r"So the end point moves $2 \cdot 0.01 = 0.02$ m sideways. The answer 1 cm forgets the factor $d$."),
+        (2, "You halve both sizes of a small patch of steps. How much smaller does the largest gap get?",
+         "About 4 times", ["About 2 times", "About 8 times", "It stays the same"],
+         r"The gap is second order: about $s_\theta\sqrt{s_d^2 + (d\,s_\theta/2)^2}$ (second derivation). "
+         r"Halving both sizes gives a quarter. The answer 2 treats the gap like the step itself."),
+        (3, "A central-difference check moves its step from 0.01 to 0.001. How does the error change?",
+         "It drops about 100 times", ["It drops about 10 times", "It drops about 1000 times", "It grows about 10 times"],
+         r"The central error is $\tfrac16 f'''\,h^2$. Ten times less $h$ gives a hundred times less error. "
+         r"The answer 10 is the order of the forward difference."),
+        (3, "In float64 you shrink the central step from 1e-5 to 1e-12. What happens to the error?",
+         "It grows by a factor near 10^7", ["It falls by a factor near 10^14", "It stays near the same level"],
+         r"Rounding adds an error near $\varepsilon\,|p|/h$ (T4). That error grows as $h$ shrinks. "
+         r"The answer $10^{14}$ counts only the $h^2$ term and forgets the rounding."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_slope_matches_a_central_difference():
     # Independent: a central difference with step 1e-6 (truncation near 1e-12, rounding near 1e-10).
     k = 1e-6
@@ -516,6 +639,39 @@ def test_sign_bug_level_matches_a_central_difference_check():
     assert abs(np.max(np.abs(numeric - buggy)) - sign_bug_level(d, theta)) < 1e-8
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the slope of 2 sin at a few headings, against a central difference; the first column of J.
+    for theta in (-1.0, 0.3, 1.4):
+        numeric = (offset(theta + 1e-6, 2.0) - offset(theta - 1e-6, 2.0)) / 2e-6
+        assert abs(offset_slope(theta, 2.0) - 2.0 * math.cos(theta)) < 1e-15 and abs(numeric - 2.0 * math.cos(theta)) < 1e-8
+    assert np.allclose(np.array([[1.0, 2.0], [3.0, 4.0]]) @ np.array([1.0, 0.0]), [1.0, 3.0])
+    # Section 1: halving h from 0.2 to 0.1 at theta0 = 0.6 gives 4.18; at theta0 = 0 it gives 7.99 (d drops out).
+    assert f"{tangent_error(0.6, 0.2, 2.0) / tangent_error(0.6, 0.1, 2.0):.2f}" == "4.18"
+    assert f"{tangent_error(0.0, 0.2, 2.0) / tangent_error(0.0, 0.1, 2.0):.2f}" == "7.99"
+    # Section 2: a heading step of 0.01 rad at d = 2 m moves the end point 0.02 m, at a right angle to the heading.
+    for theta in (0.0, 0.3, 1.1):
+        move = drive_jacobian(2.0, theta) @ np.array([0.0, 0.01])
+        assert abs(np.hypot(*move) - 0.02) < 1e-15 and abs(move @ np.array([math.cos(theta), math.sin(theta)])) < 1e-15
+    assert abs(patch_gap(2.0, 0.3, 0.02, 0.02) / patch_gap(2.0, 0.3, 0.01, 0.01) - 4.0) < 0.01
+    # Section 3: the central error drops 100 times from h = 0.01 to 0.001, and grows about 10^7 times from 1e-5 to 1e-12.
+    _, central = difference_errors(2.0, 1.2, [1e-2, 1e-3, 1e-5, 1e-12])
+    assert abs(central[0] / central[1] - 100.0) < 0.5
+    assert round(math.log10(central[3] / central[2])) == 7
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -549,13 +705,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Zoom in: a curve becomes a line
 
+    The Kalman filter needs a linear model, but the offset of a robot bends with its heading.
+    How wrong is a straight line near one heading, and how fast does the mistake shrink?
     A robot drives a distance $d$ at heading $\theta$. Its sideways offset is $f(\theta) = d\sin\theta$.
     Near a heading $\theta_0$ the curve looks straight. The tangent predicts the offset after a small step $h$:
-    $f(\theta_0 + h) \approx f(\theta_0) + J\,h$, with the slope $J = f'(\theta_0) = d\cos\theta_0$.
-    The gap between curve and tangent shrinks with the square of the step: $\text{error} = O(h^2)$.
+    $f(\theta_0 + h) \approx f(\theta_0) + J\,h$, with the slope $J = f'(\theta_0) = d\cos\theta_0$ (T1).
+    Taylor's theorem (T2) sizes the gap between curve and tangent. It shrinks with the square of the step: $\text{error} = O(h^2)$.
     The EKF uses this first-order Taylor expansion (Thrun, Burgard and Fox, "Probabilistic Robotics", section 3.3.2).
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -711,9 +912,25 @@ def _(lin1, mo, tangent):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_tangent = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_tangent])
+    return (check_tangent,)
+
+
+@app.cell(hide_code=True)
+def _(check_tangent, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_tangent.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Many inputs, many outputs: the Jacobian matrix
 
+    The end point of a drive depends on two inputs, length and heading, and it has two coordinates.
+    One slope cannot describe that map. How do we build its tangent?
+    Hold every input but one fixed (T3). Each output is then a curve in one input, and section 1 gives its slope.
     Now take the end point of the drive: $p(d, \theta) = (p_1, p_2) = (d\cos\theta,\ d\sin\theta)$. Two inputs give two outputs.
     The Jacobian $J = \partial p / \partial (d, \theta)$ holds one partial derivative for each pair of output and input.
     Column $j$ says how the end point moves per unit of input $j$.
@@ -872,18 +1089,32 @@ def _(gap, gap_half, jac, mo, patch, second):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_jacobian = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_jacobian])
+    return (check_jacobian,)
+
+
+@app.cell(hide_code=True)
+def _(check_jacobian, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_jacobian.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Check a Jacobian with central differences
 
     A Jacobian derived by hand can hide a wrong sign or a missing factor.
+    How can a program catch such a bug without a second derivation? It takes the definition (T1) with a small finite step.
     So sheet 07 tests $G_t$ and $H_t$ against central differences. For the drive $p$, column $j$ of the check reads:
 
     $$J_{:,j} \approx \frac{p(x + h\,e_j) - p(x - h\,e_j)}{2h}.$$
 
     Here $e_j$ is the unit vector of input $j$, and $J_{:,j}$ is column $j$ of $J$.
-    The even terms of the two Taylor series cancel, so the error is $O(h^2)$.
+    Why a step to both sides? The even terms of the two Taylor series (T2) cancel, so the error is $O(h^2)$.
     The forward difference $\big(p(x + h\,e_j) - p(x)\big)/h$ keeps an $O(h)$ error.
-    A tiny step fails too. Each value of $p$ carries a rounding error near $\varepsilon\,|p|$.
+    A tiny step fails too. Each value of $p$ carries a rounding error near $\varepsilon\,|p|$ (T4).
     The quotient divides that error by $h$. Here $\varepsilon$ is the machine epsilon of float64.
     Nocedal and Wright, "Numerical Optimization", section 8.1, derive both effects.
     """)
@@ -1033,10 +1264,24 @@ def _(bug, bug_seen, check, mo, rules, steps):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_difference = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_difference])
+    return (check_difference,)
+
+
+@app.cell(hide_code=True)
+def _(check_difference, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_difference.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the tangent and its error": mo.md(r"""
-            Taylor's theorem with the Lagrange remainder gives, for some $\xi$ between $\theta_0$ and $\theta_0 + h$:
+            Why Taylor's theorem? The slope alone does not say how far the curve leaves the tangent.
+            Taylor's theorem (T2) with the Lagrange remainder gives, for some $\xi$ between $\theta_0$ and $\theta_0 + h$:
 
             $$f(\theta_0 + h) = f(\theta_0) + f'(\theta_0)\,h + \tfrac12 f''(\xi)\,h^2.$$
 
@@ -1045,6 +1290,7 @@ def _(mo):
             For $f = d\sin\theta$ the second derivative, the rate at which the slope turns, is $f'' = -d\sin\theta$.
             So $|f''| \le d$, and $|\text{error}| \le d\,h^2/2$ at every $\theta_0$.
             For small $h$ the point $\xi$ tends to $\theta_0$, and $|\text{error}|/h^2$ tends to $|f''(\theta_0)|/2$.
+            Why go further? The second derivative can be zero, and then the next term sets the error.
             Taylor's theorem to fourth order, with $f''' = -d\cos\theta$ and $|f''''| \le d$, splits the error further:
 
             $$\text{error} = -\tfrac12 d\sin\theta_0\,h^2 - \tfrac16 d\cos\theta_0\,h^3 + R_4, \qquad |R_4| \le d\,h^4/24.$$
@@ -1056,7 +1302,8 @@ def _(mo):
             and `test_teach_back_ratios_follow_the_taylor_terms` check these lines.
             """),
             "Derivation: the Jacobian of the drive and the gap of the patch": mo.md(r"""
-            Differentiate each output by each input, and hold the other input fixed:
+            Why one derivative for each pair? With the other input held fixed, each output is a curve in one input (T3).
+            So differentiate each output by each input, and hold the other input fixed:
 
             $$J = \begin{bmatrix} \partial p_1/\partial d & \partial p_1/\partial\theta \\ \partial p_2/\partial d & \partial p_2/\partial\theta \end{bmatrix}
               = \begin{bmatrix} \cos\theta & -d\sin\theta \\ \sin\theta & d\cos\theta \end{bmatrix}.$$
@@ -1065,6 +1312,8 @@ def _(mo):
             They are $-\delta_{trans}\sin(\mu_\theta + \delta_{rot1})$ and $\delta_{trans}\cos(\mu_\theta + \delta_{rot1})$.
             Set $d = \delta_{trans}$ and $\theta = \mu_\theta + \delta_{rot1}$ to get column 2 of $J$.
 
+            Why split the gap into two directions? The whole picture turns with the heading.
+            So the parts along the heading and sideways do not depend on $\theta$.
             For the gap, write the step as $h = (a, b)$, with $a = \Delta d$ and $b = \Delta\theta$.
             Let $u = (\cos\theta, \sin\theta)$ point along the heading. Let $n = (-\sin\theta, \cos\theta)$ point sideways.
             The angle addition formulas give $(\cos(\theta + b), \sin(\theta + b)) = \cos b\,u + \sin b\,n$.
@@ -1084,7 +1333,8 @@ def _(mo):
             the corner and the tie.
             """),
             "Derivation: central against forward differences": mo.md(r"""
-            Expand $f$ around $x$ in both directions:
+            Why expand in both directions? A one-sided step keeps the $h^2$ term of Taylor's theorem (T2).
+            A second step to the other side can cancel it. Expand $f$ around $x$ in both directions:
 
             $$f(x \pm h) = f(x) \pm f'(x)\,h + \tfrac12 f''(x)\,h^2 \pm \tfrac16 f'''(x)\,h^3 + \tfrac1{24} f''''(x)\,h^4 + O(h^5).$$
 
@@ -1094,7 +1344,7 @@ def _(mo):
 
             Divide by $2h$: $\big(f(x+h) - f(x-h)\big)/(2h) = f'(x) + \tfrac16 f'''(x)\,h^2 + O(h^4)$.
             The forward difference keeps the even term: $\big(f(x+h) - f(x)\big)/h = f'(x) + \tfrac12 f''(x)\,h + O(h^2)$.
-            Rounding adds an error near $\varepsilon\,|f|/h$ to both quotients.
+            Why not take a tiny step? Rounding adds an error near $\varepsilon\,|f|/h$ to both quotients (T4).
             Balance $|f'''|\,h^2/6$ against $\varepsilon\,|f|/h$: the best central step scales as $\varepsilon^{1/3}$.
             The same balance for the forward difference gives $\varepsilon^{1/2}$ (Nocedal and Wright, section 8.1).
             Nocedal and Wright write the unit roundoff $u = \varepsilon/2$ in place of $\varepsilon$.

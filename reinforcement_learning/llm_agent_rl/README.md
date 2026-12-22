@@ -35,17 +35,11 @@ The seed-0 PPO and GRPO models are on the Hub: [`anatolicvs/qwen2.5-0.5b-grid-ag
 
 ## Core Architecture
 
-```mermaid
-flowchart LR
-    S["Sample 32 starts x 8 episodes<br/>(256 episodes per update)"] --> R["Batched multi-turn rollout<br/>model.generate + grid_task.py"]
-    R --> M["Mask generated action tokens<br/>skip environment tokens"]
-    M --> P["PPO branch<br/>Critic V + GAE + whiten"]
-    M --> G["GRPO branch<br/>Group mean/std normalization"]
-    P --> U["Clipped surrogate + k3 KL<br/>minibatch 64, 1 epoch"]
-    G --> U
-    U --> E["Greedy eval on 200 fixed starts<br/>every 10 updates"]
-    E --> REP["report.py: summary.json,<br/>curves.csv, examples.json, figures"]
-```
+<p align="center">
+  <img src="assets/flow_rl-llm-agent-rl-update.png" alt="Sample 32 starts x 8 episodes, 256 episodes per update. Run a batched multi-turn rollout with model.generate and grid_task.py. Mask the generated action tokens and skip the environment tokens. The PPO branch uses the critic V, GAE and whitening; the GRPO branch normalizes with the group mean and std. Both feed the clipped surrogate with the k3 KL, minibatch 64, 1 epoch. Every 10 updates a greedy evaluation runs on 200 fixed starts. report.py writes summary.json, curves.csv, examples.json and the figures." width="920">
+</p>
+
+*Read from left to right: the mask feeds one of the two branches, and the evaluation every 10 updates goes to the report.*
 
 | Actor-critic role | Mapping in this lesson |
 |---|---|

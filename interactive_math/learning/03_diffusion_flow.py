@@ -349,6 +349,134 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Independent variances add",
+         r"For independent $X$ and $Y$ and numbers $a$, $b$: "
+         r"$\operatorname{Var}(aX + bY) = a^2 \operatorname{Var}(X) + b^2 \operatorname{Var}(Y)$."),
+        ("T2", "SNR: signal power over noise",
+         r"The signal-to-noise ratio of $x_t = a\,x_0 + b\,\varepsilon$ is the signal power over the noise power: "
+         r"$a^2/b^2$ for actions and noise of variance 1."),
+        ("T3", "Squared error picks the mean",
+         r"Among all fixed guesses $c$, the mean of $X$ gives the smallest mean squared error $\mathbb{E}\,(X - c)^2$."),
+        ("T4", "Euler follows the current velocity",
+         r"One Euler step of length $\Delta$ moves $x$ by $\Delta$ times the velocity at the current point."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("F", "Noise keeps the variance at one", ["T1"]),
+        ("S", "The SNR fixes the noisy density", ["T2", "F"]),
+        ("M", "Modes merge below one SNR", ["S"]),
+        ("V", "The network learns the average velocity", ["T3"]),
+        ("E", "One Euler step gives the mean", ["V", "T4"]),
+        ("G", "Enough steps keep both modes", ["M", "E"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "X and Y are independent, each with variance 1. What is the variance of 0.6 X + 0.8 Y?",
+         "1", ["1.4", "1.96", "0.48"],
+         r"$0.6^2 \cdot 1 + 0.8^2 \cdot 1 = 0.36 + 0.64 = 1$ (T1). "
+         "1.4 adds the factors, and 1.96 adds standard deviations. Neither holds for independent terms. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        ("footing", "You guess a random number X with one fixed value c. The score is the mean of the squared gap. "
+                    "Which c scores best?",
+         "The mean of X", ["The median of X", "The most likely value of X", "The middle of the range of X"],
+         r"$\mathbb{E}\,(X - c)^2 = (\mathbb{E}X - c)^2 + \operatorname{Var}(X)$ is smallest at $c = \mathbb{E}X$ (T3). "
+         "The median wins for the mean absolute gap, not for the squared gap. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        ("footing", "x changes with the velocity v. Now x = 2 and v = -2. Where does one Euler step of length 0.5 land?",
+         "1", ["3", "0", "1.5"],
+         r"$x + \Delta\,v = 2 + 0.5 \cdot (-2) = 1$ (T4). The answer 3 steps against the velocity. "
+         "0 takes a step of length 1. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1: "
+         "an Euler step follows the tangent line."),
+        (1, "ᾱ = 0.64, x0 = 1 and ε = 0.5. What is x_t?",
+         "1.1", ["0.82", "0.8", "1.3"],
+         r"$\sqrt{0.64} \cdot 1 + \sqrt{0.36} \cdot 0.5 = 0.8 + 0.3 = 1.1$. "
+         r"0.82 uses $\bar\alpha_t$ and $1 - \bar\alpha_t$ without the square roots. "
+         "1.3 forgets the factor in front of the noise."),
+        (1, "The demonstrations have variance 1. You lower ᾱ from 0.9 to 0.3. What happens to the variance of x_t?",
+         "It stays 1", ["It grows", "It shrinks"],
+         r"$\bar\alpha_t \cdot 1 + (1 - \bar\alpha_t) \cdot 1 = 1$ (T1). The weights move power from the action to the noise. "
+         "'It grows' assumes that more noise adds power on top of the action."),
+        (2, "A linear and a cosine schedule reach the same SNR at different steps t. "
+            "How do their noisy actions x_t compare there?",
+         "They have the same density", ["The later step has more noise", "The cosine one keeps more signal"],
+         r"The SNR fixes $\bar\alpha_t$ (T2), and $\bar\alpha_t$ alone fixes the density of $x_t$. "
+         "The step t is only a label. 'The later step has more noise' reads the clock as the noise level."),
+        (2, "Two modes sit at -0.96 and +0.96, each with spread 0.28. Below which SNR does x_t have one peak?",
+         "About 1.19", ["About 0.84", "About 1.09", "About 1.47"],
+         r"$1/(m^2 - s^2) = 1/(0.9216 - 0.0784) = 1.19$ (second derivation). "
+         r"0.84 is $m^2 - s^2$ without the inverse. 1.09 is $1/m^2$: it ignores the spread of each mode."),
+        (3, "K = 1: one Euler step from any noise draw x_1. Where does the sampled action land?",
+         "At the mean action", ["At the nearest mode", "At x_1 itself", "At a random demonstration"],
+         r"At $t = 1$ the noise tells nothing about $x_0$, so $\hat v(x, 1) = x - \mathbb{E}[x_0]$ (T3). "
+         r"One step lands on $\mathbb{E}[x_0]$ from every start (T4). "
+         "'The nearest mode' expects a choice that only many steps make."),
+        (3, "An open-loop test scores actions against one recorded action. Which action scores the smaller error?",
+         "The mean action", ["A perfect sample", "Both score the same"],
+         r"The mean action scores $\operatorname{Var}(x_0)$, a perfect sample $2\operatorname{Var}(x_0)$ (last derivation). "
+         "'A perfect sample' trusts the test, but the test rewards the average, even inside the obstacle."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_many_small_steps_equal_one_jump():
     # 300 DDPM steps x_t = sqrt(1 - beta_t) x_{t-1} + sqrt(beta_t) eps_t against forward_noise in one jump.
     # 100,000 seeded samples each. x0 = 0.96 is fixed, so both are Gaussian with Var(x_t | x0) = 1 - abar_300 = 0.60.
@@ -638,6 +766,60 @@ def test_side_input_leaves_one_mode_that_one_step_reaches():
     assert w1_side < 0.5 * w1_two
 
 
+@app.function
+def test_quiz_answers():
+    # Footing 1: Var(0.6 X + 0.8 Y) = 1 with forward_noise at abar = 0.36. 400,000 seeded draws; the sample variance
+    # has a relative standard error of sqrt(2 / 400,000) = 0.22 %. A 2 % tolerance fails a correct claim with p < 1e-12.
+    rng = np.random.default_rng(31)
+    mixed = forward_noise(rng.standard_normal(400_000), rng.standard_normal(400_000), 0.36)
+    assert abs(float(np.var(mixed)) - 1.0) < 0.02
+    assert abs(0.6 + 0.8 - 1.4) < 1e-12 and abs((0.6 + 0.8) ** 2 - 1.96) < 1e-12 and abs(0.6 * 0.8 - 0.48) < 1e-12
+    # Footing 2: the mean beats every other fixed guess, the median included (uneven mixture: mean 0.65, median 0.55).
+    uneven = uneven_modes()
+    mean, var = mixture_moments(uneven)
+    median = float(even_quantiles(lambda v: mixture_cdf(v, uneven), 1)[0])
+    assert abs(open_loop_mse([mean], uneven) - var) < 1e-12
+    assert all(open_loop_mse([c], uneven) >= var for c in np.linspace(-2.0, 3.0, 501))
+    assert open_loop_mse([median], uneven) > var + 1e-3
+    # Footing 3: one Euler step 2 + 0.5 * (-2) = 1; against the velocity 3; a full step 0.
+    assert 2.0 + 0.5 * -2.0 == 1.0 and 2.0 - 0.5 * -2.0 == 3.0 and 2.0 + 1.0 * -2.0 == 0.0
+    # Section 1: x_t = 1.1; without square roots 0.82; without the noise factor 1.3. The variance stays 1.
+    assert abs(forward_noise(1.0, 0.5, 0.64) - 1.1) < 1e-12
+    assert abs(0.64 * 1.0 + 0.36 * 0.5 - 0.82) < 1e-12 and abs(0.8 + 0.5 - 1.3) < 1e-12
+    toy = action_modes()
+    mix = two_modes(toy["m"], toy["s"])
+    for abar in (0.9, 0.3):
+        assert abs(mixture_moments(noisy_modes(mix, abar))[1] - 1.0) < 1e-12
+    # Section 2: the SNR fixes abar; the two schedules reach the merge SNR at different steps.
+    snr_star = merge_snr(toy["m"], toy["s"])
+    assert abs(float(snr(abar_of_snr(snr_star))) - snr_star) < 1e-12
+    assert merge_step(linear_schedule(0.02), snr_star) != merge_step(cosine_schedule(), snr_star)
+    # Section 2: merge SNR 1.19; m^2 - s^2 = 0.84; 1/m^2 = 1.09; 1/(m - s) = 1.47.
+    assert abs(snr_star - 1.19) < 0.005
+    m, s = toy["m"], toy["s"]
+    assert abs(m * m - s * s - 0.84) < 0.005 and abs(1.0 / (m * m) - 1.09) < 0.005 and abs(1.0 / (m - s) - 1.47) < 0.005
+    # Section 3: one Euler step lands on the mean action from every start.
+    assert np.max(np.abs(euler_paths(np.linspace(-3.0, 3.0, 13), 1, uneven)[-1] - mean)) < 1e-9
+    # Section 3: the mean action scores Var(x0), seeded samples score about 2 Var(x0). With 200,000 samples the
+    # standard error is below 0.0064; the 0.05 tolerance is 7.8 standard errors, so p < 1e-14.
+    mean2, var2 = mixture_moments(mix)
+    samples = sample_pairs(200_000, mix, seed=22)[0]
+    assert abs(open_loop_mse([mean2], mix) - var2) < 1e-12
+    assert abs(open_loop_mse(samples, mix) - 2.0 * var2) < 0.05
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -717,9 +899,54 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The forward process: blend the action with noise
 
+    A sampler needs a start that is easy to draw: pure noise. So training needs a road from each action to noise.
+    How can each point of that road keep the same size as the actions? Mix with weights whose squares add to 1 (T1).
     Training starts from a clean action $x_0$ of a demonstration.
     The forward process blends it with noise $\varepsilon \sim \mathcal{N}(0, 1)$:
 
@@ -727,7 +954,7 @@ def _(mo):
 
     Source: Ho et al. (2020), Eq. (4).
     The weight $\bar\alpha_t$ falls from 1 at $t = 0$ to almost 0 at the last step.
-    The squares of the two factors add to 1. So actions with variance 1 keep variance 1 at every step.
+    The squares of the two factors add to 1. So actions with variance 1 keep variance 1 at every step (T1).
     Robot actions come in metres, radians and gripper flags, so training first scales each action number.
     Cosmos 3 maps the 1st and 99th percentile of the data to $-1$ and $1$ and clips the rest.
     Then clean actions and noise have about the same size.
@@ -858,12 +1085,26 @@ def _(mix, mo, noise_box, xt_now):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_forward = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_forward])
+    return (check_forward,)
+
+
+@app.cell(hide_code=True)
+def _(check_forward, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_forward.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _c = ddpm_constants()
     mo.md(rf"""
     ## 2. The signal-to-noise ratio: one number for the noise level
 
-    In $x_t$ the action carries the power $\bar\alpha_t$, and the noise carries $1 - \bar\alpha_t$.
-    Their ratio is the signal-to-noise ratio:
+    Two schedules reach the same noise level at different steps $t$. So the step alone cannot describe the noise.
+    Which number does? In $x_t$ the action carries the power $\bar\alpha_t$, and the noise carries $1 - \bar\alpha_t$.
+    Their ratio is the signal-to-noise ratio (T2):
 
     $$\text{{SNR}}(t) = \frac{{\bar\alpha_t}}{{1-\bar\alpha_t}}.$$
 
@@ -1022,15 +1263,30 @@ def _(cos_abar, lin_abar, mo, schedule_box, sci, snr_star, toy):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_snr = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_snr])
+    return (check_snr,)
+
+
+@app.cell(hide_code=True)
+def _(check_snr, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_snr.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Flow matching: straight paths and a few Euler steps
 
+    DDPM removes the noise in many small steps. Can a sampler reach an action in a few large steps?
+    Euler steps follow the current velocity (T4), so they stay exact on straight paths with constant velocity.
     Flow matching joins an action $x_0$ and a noise draw $x_1 \sim \mathcal{N}(0, 1)$ with a straight line:
 
     $$x_t = (1-t)\, x_0 + t\, x_1, \qquad v = x_1 - x_0.$$
 
     Along each line the velocity $v$ is constant. The network sees only $x_t$ and $t$, not the pair.
-    Many lines cross each point. So under a squared error, the best answer is their average $\hat v(x, t) = \mathbb{E}[x_1 - x_0 \mid x_t = x]$.
+    Many lines cross each point. So under a squared error, the best answer is their average (T3): $\hat v(x, t) = \mathbb{E}[x_1 - x_0 \mid x_t = x]$.
     Sampling starts at noise, $t = 1$, and takes $K$ Euler steps back to $t = 0$.
     Here $\hat v$ is exact: the field of a perfectly trained network. Sources: Lipman et al. (2023) and Liu et al. (2023).
 
@@ -1206,6 +1462,19 @@ def _(action_quantiles, black_path, flow_box, mix, mo, sampled, starts, toy):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    check_flow = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_flow])
+    return (check_flow,)
+
+
+@app.cell(hide_code=True)
+def _(check_flow, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_flow.value)})
+    return
+
+
+@app.cell(hide_code=True)
 def _(action_quantiles, mix, mo, starts, toy):
     # Numbers of the last derivation. The cell computes them once; no drag changes them.
     _mean, _var = mixture_moments(mix)
@@ -1218,7 +1487,7 @@ def _(action_quantiles, mix, mo, starts, toy):
     _w1_side = wasserstein_1(euler_paths(starts, 1, _right)[-1], _side_quantiles)
     _w1_two = wasserstein_1(_ends[1], action_quantiles)
     _open_loop = mo.md(rf"""
-    An open-loop test compares an action $a$ with one recorded action $x_0$ for the same input.
+    Why can fewer steps look better in a test? An open-loop test compares an action $a$ with one recorded action $x_0$ for the same input.
     Given the input, $a$ and $x_0$ are independent, so the cross term is zero:
 
     $$\mathbb{{E}}\,(a - x_0)^2 = (\mathbb{{E}}\,a - \mathbb{{E}}\,x_0)^2 + \operatorname{{Var}}(a) + \operatorname{{Var}}(x_0).$$
@@ -1248,18 +1517,20 @@ def _(action_quantiles, mix, mo, starts, toy):
     mo.accordion(
         {
             "Derivation: many small noise steps make one jump": mo.md(r"""
+            Why one jump? Training wants $x_t$ for any $t$ without running $t$ noise steps.
             DDPM adds a little noise in each step: $x_t = \sqrt{1-\beta_t}\, x_{t-1} + \sqrt{\beta_t}\, \varepsilon_t$.
             Assume $x_{t-1} = \sqrt{\bar\alpha_{t-1}}\, x_0 + \sqrt{1-\bar\alpha_{t-1}}\, \varepsilon'$ and insert it:
 
             $$x_t = \sqrt{(1-\beta_t)\,\bar\alpha_{t-1}}\; x_0 + \sqrt{(1-\beta_t)(1-\bar\alpha_{t-1})}\; \varepsilon' + \sqrt{\beta_t}\; \varepsilon_t.$$
 
-            The two noise terms are independent Gaussians, so their variances add:
+            The two noise terms are independent Gaussians, so their variances add (T1):
             $(1-\beta_t)(1-\bar\alpha_{t-1}) + \beta_t = 1 - (1-\beta_t)\,\bar\alpha_{t-1} = 1 - \bar\alpha_t$.
             So $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1-\bar\alpha_t}\, \varepsilon$ with $\bar\alpha_t = \prod_{j \le t} (1-\beta_j)$.
             `test_many_small_steps_equal_one_jump` runs the chain of steps with seeded noise and compares.
             `test_noisy_densities_match_monte_carlo` checks the density of $x_t$ over all demonstrations.
             """),
             "Derivation: when the two modes merge": mo.md(r"""
+            Why look for the merge? At a high SNR $x_t$ shows two peaks, at a low SNR only one. Where is the switch?
             Each mode of $x_t$ has the center $\pm a$ with $a = \sqrt{\bar\alpha_t}\, m$.
             Its variance is $\sigma^2 = \bar\alpha_t s^2 + 1 - \bar\alpha_t$.
             The sum of two equal Gaussians at $\pm a$ has its stationary points where $x = a \tanh(a x / \sigma^2)$.
@@ -1281,8 +1552,9 @@ def _(action_quantiles, mix, mo, starts, toy):
             `test_equal_snr_gives_a_scaled_copy_and_the_ddpm_denoised_action` checks the scaled copy.
             """),
             "Derivation: the network learns the average velocity": mo.md(r"""
+            Why an average? Many straight lines cross each point, and the network sees only the point.
             The loss of flow matching is $\mathbb{E}\,\big(v_\theta(x_t, t) - (x_1 - x_0)\big)^2$.
-            At each point $(x, t)$, a squared error is smallest at the mean of the targets: $\hat v(x, t) = \mathbb{E}[x_1 - x_0 \mid x_t = x]$.
+            At each point $(x, t)$, a squared error is smallest at the mean of the targets (T3): $\hat v(x, t) = \mathbb{E}[x_1 - x_0 \mid x_t = x]$.
             From $x_t = (1-t)\, x_0 + t\, x_1$ follows $x_1 - x_0 = (x_t - x_0)/t$.
             So $\hat v(x, t) = (x - D(x, t))/t$ with the denoised action $D(x, t) = \mathbb{E}[x_0 \mid x_t = x]$.
             In one mode $\mathcal{N}(\mu, s^2)$, $x_t$ has the mean $(1-t)\mu$ and the variance $c^2 = (1-t)^2 s^2 + t^2$.
@@ -1302,6 +1574,7 @@ def _(action_quantiles, mix, mo, starts, toy):
             `test_equal_snr_gives_a_scaled_copy_and_the_ddpm_denoised_action` checks the DDPM form with a grid integral.
             """),
             "Derivation: one Euler step returns the mean action": mo.md(r"""
+            Why start at $t = 1$? Every sampler takes its first step there, and $K = 1$ takes no other step.
             At $t = 1$ the point $x_1$ is pure noise, independent of $x_0$.
             So $D(x, 1) = \mathbb{E}[x_0]$ and $\hat v(x, 1) = x - \mathbb{E}[x_0]$.
             One Euler step gives $x_1 - \hat v(x_1, 1) = \mathbb{E}[x_0]$ for every start: the answer of a squared-error regression.

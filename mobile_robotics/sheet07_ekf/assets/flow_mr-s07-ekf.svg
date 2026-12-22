@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 676" width="1520" height="676" role="img" aria-labelledby="mr-s07-ekf-title mr-s07-ekf-desc">
+<title id="mr-s07-ekf-title">One step of the EKF</title>
+<desc id="mr-s07-ekf-desc">The belief N(mu, Sigma) at t-1 and the odometry u_t (rot1, trans, rot2) give the prediction mu_bar = g(u, mu) and Sigma_bar = G Sigma G^T + Q. The ranges z_t to known landmarks give the correction K = Sigma_bar H^T (H Sigma_bar H^T + R)^-1 and mu = mu_bar + K (z - h(mu_bar)). The result is the belief N(mu, Sigma) at t, which starts the next step.</desc>
+<defs><marker id="mr-s07-ekf-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 178.0 L486.0 178.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s07-ekf-head)"/>
+<path d="M190.0 492.0 L330.0 492.0 Q340.0 492.0 340.0 482.0 L340.0 188.0 Q340.0 178.0 350.0 178.0 L486.0 178.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s07-ekf-head)"/>
+<path d="M610.0 178.0 L906.0 178.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s07-ekf-head)"/>
+<path d="M610.0 492.0 L750.0 492.0 Q760.0 492.0 760.0 482.0 L760.0 188.0 Q760.0 178.0 770.0 178.0 L906.0 178.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s07-ekf-head)"/>
+<path d="M1030.0 178.0 L1336.0 178.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s07-ekf-head)"/>
+<path d="M1390.0 128.0 L1390.0 46.0 Q1390.0 36.0 1380.0 36.0 L140.0 36.0 Q130.0 36.0 130.0 46.0 L130.0 114.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s07-ekf-head)"/><rect x="713.5" y="27.0" width="93.0" height="22" fill="#ffffff"/><text x="760.0" y="43.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">next step</text>
+<rect x="70.0" y="118.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 137.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="130" y="278.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Belief at t-1</text>
+<text x="130" y="304.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">N(mu, Sigma)</text>
+<rect x="70.0" y="432.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 451.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M12 88 C30 88 32 60 50 58 S70 30 90 28" stroke-width="3" opacity=".7"/><path d="M12 80 C28 80 28 52 46 50 S66 22 88 20" stroke-width="5" stroke-dasharray="9 7"/><circle cx="12" cy="80" r="7" fill="#fff"/><circle cx="46" cy="50" r="7" fill="#fff"/><circle cx="88" cy="20" r="7" fill="#fff"/></g></g>
+<text x="130" y="592.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Odometry u_t</text>
+<text x="130" y="618.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">rot1, trans, rot2</text>
+<rect x="490.0" y="118.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(509.2 137.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><text x="50" y="66" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="44" font-style="italic" font-weight="700" fill="#fff" stroke="none" text-anchor="middle">f(x)</text></g></g>
+<text x="550" y="278.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Prediction</text>
+<text x="550" y="304.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">mu_bar = g(u, mu)</text>
+<text x="550" y="328.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">Sigma_bar = G Sigma G^T + Q</text>
+<rect x="490.0" y="432.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(509.2 451.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50 L12 20 M50 50 L50 8 M50 50 L88 20" stroke-width="3.5" stroke-dasharray="6 6"/><path d="M22 30 C34 16 66 16 78 30" stroke-width="4"/><rect x="36" y="58" width="28" height="30" rx="4" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#db6a2a"/></g></g>
+<text x="550" y="592.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ranges z_t</text>
+<text x="550" y="618.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">to known landmarks</text>
+<rect x="910.0" y="118.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(929.2 137.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><text x="50" y="66" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="44" font-style="italic" font-weight="700" fill="#fff" stroke="none" text-anchor="middle">f(x)</text></g></g>
+<text x="970" y="278.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Correction</text>
+<text x="970" y="304.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">K = Sigma_bar H^T (H Sigma_bar H^T + R)^-1</text>
+<text x="970" y="328.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">mu = mu_bar + K (z - h(mu_bar))</text>
+<rect x="1340.0" y="128.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1356.0 144.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="1390" y="278.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Belief at t</text>
+<text x="1390" y="304.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">N(mu, Sigma)</text>
+</svg>

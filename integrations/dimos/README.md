@@ -86,28 +86,11 @@ Each analogy is ours and has the mark "(ours)".
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart LR
-    subgraph Agents
-        SA[ScriptedAgent<br/>agent.py]
-        DA[DimOS Agent<br/>replays fixtures/move_box.json]
-    end
-    subgraph Path A: our model, one process
-        EP[Endpoint<br/>mechanism.py]
-        TS[TableSkills<br/>skills.py]
-    end
-    subgraph Path B: the real DimOS, three processes
-        MCP[McpServer<br/>HTTP, port from Session]
-        SK[So101Skills module<br/>dimos_app.py]
-        JL[JointLogger module]
-    end
-    TR[TableRobot<br/>skills.py] --> W[TableWorld<br/>MuJoCo SO-101 and box]
-    SA -- JSON-RPC, function call --> EP --> TS --> TR
-    SA -- JSON-RPC, HTTP --> MCP
-    DA -- JSON-RPC, HTTP --> MCP
-    MCP -- RPC over Zenoh --> SK --> TR
-    SK -- stream joint_state --> JL
-```
+<p align="center">
+  <img src="assets/flow_int-dimos-architecture.png" alt="Two agents send JSON-RPC requests: the ScriptedAgent of agent.py and the DimOS Agent, which replays fixtures/move_box.json. Path A is our model in one process: the ScriptedAgent calls the Endpoint of mechanism.py as a function, and the Endpoint calls TableSkills of skills.py. Path B is the real DimOS in three processes: both agents reach the McpServer over HTTP, on the port from the Session; the McpServer calls the So101Skills module of dimos_app.py by RPC over Zenoh, and So101Skills streams joint_state to the JointLogger module. Both paths drive the TableRobot of skills.py, which acts in the TableWorld: the MuJoCo SO-101 and a box." width="920">
+</p>
+
+*Read from left to right. The top frame is path A in one process, the lower frame is path B in three processes; both end at the same TableRobot.*
 
 The scripted agent sends the same requests on both paths.
 Path A needs MuJoCo and NumPy. Path B needs DimOS.

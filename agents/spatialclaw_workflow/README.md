@@ -8,14 +8,11 @@ SpatialClaw (paper) keeps a stateful Python kernel with perception tools. A visi
 
 [`robotics_kernel.py`](robotics_kernel.py) copies the kernel pattern for 8 pick-and-place scenes. It plans for the MuJoCo model of the reBot-Arm B601-DM in [`hardware/rebot_b601_dm/`](../../hardware/rebot_b601_dm/README.md).
 
-```mermaid
-flowchart LR
-    SCN["Hand-made scene<br/>(1 of 8)"] --> AST["ASTSafetyGuard<br/>(deny list: imports, built-in calls, dunder attributes)"]
-    AST --> KRN["StatefulRoboticsKernel<br/>(one Python namespace across turns)"]
-    KRN <--> TOOLS["Tools:<br/>• inspect_candidates() with built-in errors<br/>• build_nvblox_esdf() on a NumPy TSDF/ESDF<br/>• refine_click3r_target(K=4), a stub<br/>• bispectrum_classify_part() on upstream SO2onDisk<br/>• plan_b601_grasp() on the MuJoCo model"]
-    KRN -->|"Turn 1 stdout:<br/>max_depth_unc=0.068m"| ADAPT["Turn 2, fixed cell:<br/>bispectrum label check<br/>+ Click3R stub + ESDF clearance"]
-    ADAPT -->|"Turn 3: ReturnAnswer(plan)"| EXEC["Plan on the MuJoCo model:<br/>IK + ESDF clearance + one supervisor step"]
-```
+<p align="center">
+  <img src="assets/flow_spatialclaw-kernel-turns.png" alt="A hand-made scene (1 of 8) passes the ASTSafetyGuard, whose deny list blocks imports, built-in calls and dunder attributes. The StatefulRoboticsKernel keeps one Python namespace across turns and calls five tools: inspect_candidates() with built-in errors, build_nvblox_esdf() on a NumPy TSDF/ESDF, refine_click3r_target(K=4) as a stub, bispectrum_classify_part() on the upstream SO2onDisk, and plan_b601_grasp() on the MuJoCo model. Turn 1 prints max_depth_unc=0.068m. Turn 2 is a fixed cell: the bispectrum label check, the Click3R stub and the ESDF clearance. Turn 3 returns ReturnAnswer(plan): a plan on the MuJoCo model with IK, the ESDF clearance and one supervisor step." width="920">
+</p>
+
+*Read the top row from left to right; the kernel calls the tools below it and reads their output.*
 
 ## Core Architecture
 

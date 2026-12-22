@@ -173,6 +173,132 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Thin product: rank at most r",
+         "A d_out x r matrix times an r x d_in matrix gives a d_out x d_in matrix. Its rank is at most r."),
+        ("T2", "Gradient: loss change per weight",
+         "The gradient G holds, for each weight, the change of the loss per small change of that weight."),
+        ("T3", "SGD steps against the gradient",
+         "Gradient descent (SGD) changes each trained number by minus the learning rate times its gradient."),
+        ("T4", "Adam divides by gradient size",
+         "Adam divides the bias-corrected running mean of each gradient entry by the root of the bias-corrected "
+         "running mean of its square, plus a small constant eps."),
+        ("T5", "Every matrix has an SVD",
+         "Every matrix is a sum of rank-one terms s_i u_i v_i^T, with orthonormal u_i and v_i and s_i >= 0."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "Adapter: few numbers, shared base", ["T1"]),
+        ("G", "Only B moves at first", ["T2"]),
+        ("P", "Speed: SGD s squared, Adam s", ["G", "T3", "T4"]),
+        ("C", "Capacity: top r singular values", ["T1", "T5"]),
+        ("R", "Choose rank and alpha", ["S", "P", "C"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A has 2 rows and 5 columns. B has 4 rows and 2 columns. What shape has the product B A?",
+         "4 x 5", ["2 x 2", "5 x 4"],
+         "B A takes the rows of B and the columns of A: 4 x 5. "
+         "The inner size 2 must match, and it disappears from the result. "
+         "The answer 2 x 2 keeps the inner size, and 5 x 4 swaps the order. "
+         "If this was new, read [Linear maps](../foundations/01_linear_maps.py), section 1."),
+        ("footing", "A weight has the gradient 2, and the learning rate is 0.1. How does one step of gradient descent change it?",
+         "-0.2", ["+0.2", "-2", "-0.1"],
+         "Gradient descent moves against the gradient by the learning rate times the gradient: -0.1 x 2 = -0.2. "
+         "The answer +0.2 moves uphill. The answer -2 forgets the learning rate. "
+         "If this was new, read [Supervised fine-tuning](01_sft_masked_cross_entropy.py), section 2."),
+        ("footing", "A matrix has the singular values 3, 2 and 1. What squared error does its best rank-1 approximation leave?",
+         "5", ["3", "1", "9"],
+         r"The best rank-1 approximation keeps $s_1 = 3$ and drops the rest: $2^2 + 1^2 = 5$. "
+         "The answer 3 adds the dropped singular values without squaring them. "
+         "The answer 9 drops the largest one instead of the smallest. "
+         "If this was new, read [SVD and low rank](../math_for_robotics/07_svd_low_rank.py), section 1."),
+        (1, "A square matrix has 4096 inputs and 4096 outputs. How many numbers does an adapter of rank 32 train?",
+         "262,144", ["131,072", "16,777,216", "1,024"],
+         r"The adapter trains $r\,(d_{in} + d_{out}) = 32 \cdot 8192 = 262{,}144$ numbers: 1.56 % of the matrix. "
+         "The answer 131,072 counts only A. The answer 16,777,216 is the full matrix, and 1,024 is r squared."),
+        (1, "Up to which rank does an adapter on a 256 x 256 matrix hold fewer numbers than the matrix?",
+         "Below 128", ["Below 256", "Below 16", "Below 64"],
+         r"The sizes are equal at $r = d_{in} d_{out} / (d_{in} + d_{out}) = 128$: half the width of a square matrix. "
+         "The answer 256 compares the rank with the width, but the adapter has two thin matrices, not one."),
+        (2, "You double alpha and keep the rank. By which factor does the first Adam step of W' grow?",
+         "2", ["4", "1", "1.41"],
+         "Adam divides the gradient by its own size (T4), as long as eps is far below that size. "
+         "So only the factor s of the product s B A remains. "
+         "The answer 4 is the rule of SGD, where s counts twice. The answer 1 forgets the s in the product."),
+        (2, "At the start B = 0. Which of the two matrices gets a gradient that is not zero?",
+         "Only B", ["Only A", "Both A and B", "Neither of them"],
+         r"The gradient of $A$ is $s\, B^\top G$, and it is zero while $B = 0$. The gradient of $B$ is $s\, G A^\top$. "
+         "A random A makes it nonzero. If A also started at zero, neither would ever move."),
+        (3, "The wanted change has 64 equal singular values. Which share of its squared norm can rank 16 keep?",
+         "25 %", ["6.25 %", "100 %", "50 %"],
+         "With equal singular values, each one carries 1/64 of the squared norm, so rank 16 keeps 16/64 = 25 % (T5). "
+         "The answer 6.25 % squares the ratio 16/64. The answer 100 % forgets that a product of rank 16 has rank 16 at most (T1)."),
+        (3, "You double alpha at a fixed rank. What happens to the share that the best adapter can copy?",
+         "It stays the same", ["It doubles", "It falls to half"],
+         "B can take any size, so the best adapter rescales B by r / alpha (last derivation). "
+         "Alpha changes the speed of training, not the limit of rank r."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_adapter_size_counts_the_entries():
     # Count the entries of real arrays. Then scan the ranks: the adapter is smaller exactly below the break-even rank.
     for r, d_in, d_out in [(1, 5, 3), (4, 16, 8), (32, 64, 64)]:
@@ -320,6 +446,48 @@ def test_kept_share_of_a_geometric_spectrum():
         assert rank_for_share(decaying_spectrum(decay), 0.9) == math.ceil(series - 1e-9)
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Every check is exact arithmetic or linear algebra, so no check can fail by chance.
+    # Footing: the shape 4 x 5; one SGD step -0.2 (a 1 x 1 layer with A = 1 and s = 1); the rank-1 error 2^2 + 1^2 = 5.
+    assert (np.ones((4, 2)) @ np.ones((2, 5))).shape == (4, 5)
+    assert abs(float(first_step_delta(np.array([[2.0]]), np.array([[1.0]]), 0.1, 1.0)[0, 0]) + 0.2) < 1e-12
+    U, s, Vt = np.linalg.svd(np.diag([3.0, 2.0, 1.0]))
+    assert abs(float(np.linalg.norm(np.diag([3.0, 2.0, 1.0]) - s[0] * np.outer(U[:, 0], Vt[0])) ** 2) - 5.0) < 1e-12
+    assert abs(14.0 * (1.0 - kept_share([3.0, 2.0, 1.0], 1)) - 5.0) < 1e-12
+    # Section 1: 262,144 trained numbers (1.56 % of 16,777,216; A alone has 131,072); the break-even rank 128 of 256 x 256.
+    assert lora_params(32, 4096, 4096) == 262_144 and 32 * 4096 == 131_072 and 4096 * 4096 == 16_777_216
+    assert round(100.0 * lora_params(32, 4096, 4096) / 4096**2, 2) == 1.56 and break_even_rank(256, 256) == 128.0
+    # Section 2: twice alpha gives the first Adam step times 2 and the first SGD step times 4. At B = 0 only B moves.
+    G, rows = toy_layer(size=16, seed=3)
+    for rule, factor in (("adam", 2.0), ("sgd", 4.0)):
+        one, two = [train_adapter(-G, rows[:4], 1e-3, alpha, 1, rule)[0] for alpha in (8.0, 16.0)]
+        assert abs(np.linalg.norm(two) / np.linalg.norm(one) - factor) < 1e-9
+    grad_a, grad_b = lora_gradients(G, rows[:4], np.zeros((16, 4)), 2.0)
+    assert not grad_a.any() and np.abs(grad_b).max() > 1e-3
+    # Section 3: 64 equal singular values, rank 16 keeps 25 % (not (16/64)^2 = 6.25 %). Alpha does not move the limit:
+    # the best adapter for alpha = 8 and alpha = 16 gives the same correction s B A.
+    assert abs(kept_share(decaying_spectrum(1.0), 16) - 0.25) < 1e-12 and (16 / 64) ** 2 == 0.0625
+    rng = np.random.default_rng(7)
+    D = rng.normal(size=(10, 10))
+    U, s, Vt = np.linalg.svd(D)
+    fits = [(alpha / 3) * ((3 / alpha) * U[:, :3] * s[:3]) @ Vt[:3] for alpha in (8.0, 16.0)]
+    assert np.allclose(fits[0], fits[1], atol=1e-12)
+    assert abs(1.0 - np.linalg.norm(D - fits[0]) ** 2 / np.linalg.norm(D) ** 2 - kept_share(s, 3)) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -369,15 +537,61 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Two thin matrices instead of one large one
 
+    A fine-tuned copy of every weight matrix for every task costs a lot of memory.
+    Can a few trained numbers change a large frozen matrix instead?
     A layer multiplies its input $x$ by a weight matrix $W$ with $d_{out}$ rows and $d_{in}$ columns.
-    LoRA keeps $W$ fixed and adds a product of two thin matrices:
+    A product of a tall thin matrix and a flat thin matrix has the full size of $W$ (T1).
+    So LoRA keeps $W$ fixed and adds such a product:
 
     $$W' = W + \frac{\alpha}{r}\, B A, \qquad A \in \mathbb{R}^{r \times d_{in}}, \quad B \in \mathbb{R}^{d_{out} \times r}.$$
 
-    $A$ reads $r$ numbers from the input, and $B$ writes them into the output. The rank $r$ is the width of this passage.
+    $A$ reads $r$ numbers from the input, and $B$ writes them into the output. The rank $r$ is the width of this passage (T1).
     $A$ starts at random values and $B$ at zero. So $W' = W$ at the start: training begins exactly at the pretrained model.
     The adapter holds $r\,(d_{in} + d_{out})$ numbers, and the full matrix holds $d_{in}\, d_{out}$.
 
@@ -525,19 +739,34 @@ def _(mo, size_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_size = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_size])
+    return (check_size,)
+
+
+@app.cell(hide_code=True)
+def _(check_size, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_size.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The scale $\alpha / r$ sets the speed
 
-    Write $s = \alpha / r$, and let $G = \partial L / \partial W'$ be the gradient of the loss on the full matrix. The chain rule gives
+    Section 1 fixes the size of the adapter. But how fast does the correction move, and what sets that speed?
+    Only $A$ and $B$ train, so the loss must pass its gradient through the product $s B A$.
+    Write $s = \alpha / r$, and let $G = \partial L / \partial W'$ be the gradient of the loss on the full matrix (T2). The chain rule gives
 
     $$\frac{\partial L}{\partial A} = s\, B^\top G, \qquad \frac{\partial L}{\partial B} = s\, G A^\top.$$
 
     At the start $B = 0$, so the gradient of $A$ is zero, and only $B$ moves.
-    Plain gradient descent (SGD) with the learning rate $\eta$ gives $\Delta B = -\eta s\, G A^\top$. The weights see this change times $s$ again:
+    Plain gradient descent (SGD, T3) with the learning rate $\eta$ gives $\Delta B = -\eta s\, G A^\top$. The weights see this change times $s$ again:
 
     $$\Delta W' = s\, \Delta B\, A = -\eta\, s^2\, G A^\top A.$$
 
-    Adam divides each entry of the gradient by its own size. Its first step has the size $\eta$ in every entry, whatever $s$ is.
+    Adam divides each entry of the gradient by its own size (T4). Its first step has the size $\eta$ in every entry, whatever $s$ is.
     So only one factor $s$ remains: $\Delta W' \approx -\eta\, s\, \operatorname{sign}(G A^\top)\, A$.
     The service trains LoRA with Adam.
     [The documentation](https://docs.together.ai/docs/post-training/lora-vs-full-weight) says that raising `lora_alpha` alone acts like a higher learning rate.
@@ -703,11 +932,26 @@ def _(mo, step_numbers, step_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_speed = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_speed])
+    return (check_speed,)
+
+
+@app.cell(hide_code=True)
+def _(check_speed, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_speed.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. What rank $r$ can hold
 
-    Full training would change the weights by some matrix $D$. An adapter of rank $r$ can only add matrices of rank $r$ or less.
-    How much of $D$ can it copy? The singular values $s_1 \ge s_2 \ge \dots$ of $D$ give the answer.
+    Sections 1 and 2 say how large the adapter is and how fast it moves. Neither says whether rank $r$ is enough.
+    Full training would change the weights by some matrix $D$. An adapter of rank $r$ can only add matrices of rank $r$ or less (T1).
+    How much of $D$ can it copy? Every matrix splits into rank-one terms (T5).
+    The singular values $s_1 \ge s_2 \ge \dots$ of $D$ give the answer.
     The best approximation of rank $r$ keeps the $r$ largest of them (Eckart and Young, 1936):
 
     $$\frac{\|D\|^2 - \min_{A,B} \|D - \tfrac{\alpha}{r} B A\|^2}{\|D\|^2} = \frac{\sum_{i \le r} s_i^2}{\sum_i s_i^2}.$$
@@ -849,12 +1093,27 @@ def _(kept_now, mo, rank_widget):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_capacity = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_capacity])
+    return (check_capacity,)
+
+
+@app.cell(hide_code=True)
+def _(check_capacity, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_capacity.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the size of an adapter": mo.md(r"""
+            Why count entries? Memory holds every stored number, and Adam keeps extra state for every trained one.
             $A$ has $r\, d_{in}$ entries, and $B$ has $d_{out}\, r$ entries. The sum is $r\,(d_{in} + d_{out})$.
             It equals $d_{in}\, d_{out}$ at $r = \frac{d_{in} d_{out}}{d_{in} + d_{out}}$. For a square matrix this is half the width.
 
+            Why look for wasted numbers? Two different pairs can give the same product, so the count overstates the freedom.
             The adapter holds $r^2$ more numbers than it needs. For any invertible $M$ of size $r \times r$, the pair $(BM,\ M^{-1}A)$ gives the same product $BA$.
             So the product has only $r\,(d_{in} + d_{out}) - r^2$ free directions. At $r = d_{in} = d_{out}$ this is $d_{in}\, d_{out}$, as for a full matrix.
 
@@ -865,6 +1124,7 @@ def _(mo):
             `test_stored_numbers_match_a_list_of_arrays`, `test_merged_weights_give_the_same_output`.
             """),
             "Derivation: the first step": mo.md(r"""
+            Why start from a small change? The gradient is the change of the loss per small change of a weight (T2).
             A small change of the weights changes the loss by $dL = \operatorname{tr}(G^\top dW')$, with $dW' = s\,(dB\, A + B\, dA)$.
             Insert and reorder the trace:
 
@@ -873,9 +1133,11 @@ def _(mo):
             The factors in front of $dB$ and $dA$ are the two gradients. At $B = 0$ the gradient of $A$ is zero, so $A$ does not move in step 1.
             If $A$ were zero too, both gradients would be zero, and the adapter would never learn.
 
-            SGD changes $B$ by $-\eta s\, G A^\top$. So $\Delta W' = s\, \Delta B\, A = -\eta s^2\, G A^\top A$.
+            Why follow one step of $B$? It is the only matrix that moves in step 1.
+            SGD (T3) changes $B$ by $-\eta s\, G A^\top$. So $\Delta W' = s\, \Delta B\, A = -\eta s^2\, G A^\top A$.
             One factor $s$ comes from the gradient, and one from the product $s B A$.
 
+            Why does Adam behave differently? It divides by the size of the gradient (T4).
             Adam keeps two running averages, $m$ of the gradient $g$ and $v$ of its square. After the bias correction of step 1, $\hat m = g$ and $\hat v = g^2$.
             The step is $-\eta\, g / (|g| + \epsilon)$: the size $\eta$ with the sign of $g$, as long as $|g|$ is far above $\epsilon = 10^{-8}$.
             The factor $s$ in $g$ cancels, and one factor $s$ remains. Source: Kingma and Ba (2014), [arXiv 1412.6980](https://arxiv.org/abs/1412.6980), Algorithm 1.
@@ -883,6 +1145,7 @@ def _(mo):
             Tests: `test_gradients_match_finite_differences`, `test_sgd_scales_with_s_squared_and_adam_with_s`.
             """),
             "Derivation: in which sense alpha is a learning rate": mo.md(r"""
+            Why look beyond the first step? From step 2 on, $A$ moves too, so the first-step rule alone can mislead.
             The first Adam step of $W'$ is proportional to $\eta\, s$. So twice $\alpha$ gives the same first step as twice $\eta$.
             Later steps differ, because $A$ also moves, and a larger $\eta$ moves $A$ faster.
 
@@ -897,6 +1160,7 @@ def _(mo):
             `test_alpha_acts_like_a_learning_rate_and_a_start_scale` runs both versions for 40 steps and compares the weights after each step.
             """),
             "Derivation: the first Adam step grows with the root of the rank": mo.md(r"""
+            Why does the rank change the step at all? Each row of $A$ adds its own random term to the step.
             Take one output row. Its gradient has the direction $u$ with $\|u\| = 1$, and row $k$ of $A$ is $a_k$ with entries $\mathcal{N}(0, 1/d_{in})$.
             The change of this row of $W'$ is $-\eta s \sum_k \sigma_k a_k$ with the signs $\sigma_k = \operatorname{sign}(u \cdot a_k)$.
 
@@ -912,10 +1176,12 @@ def _(mo):
             `test_first_adam_step_grows_with_the_root_of_the_rank` checks the formula against 400 seeded draws of $A$ for each rank.
             """),
             "Derivation: the limit of rank r": mo.md(r"""
+            Why the SVD? It splits $D$ into orthogonal rank-one terms (T5), so the squared error splits into a sum.
             Write $D = \sum_i s_i\, u_i v_i^\top$ with orthonormal $u_i$ and $v_i$. The terms are orthogonal, so $\|D\|^2 = \sum_i s_i^2$.
             The Eckart-Young theorem says that the sum of the first $r$ terms is the closest matrix of rank $r$.
             Its squared error is $\sum_{i > r} s_i^2$. [`07_svd_low_rank.py`](../math_for_robotics/07_svd_low_rank.py) gives the proof idea for a plane.
 
+            Why can an adapter reach this limit? Its product has rank $r$ at most (T1), and the best matrix has rank $r$.
             An adapter reaches it: the rows of $A$ are $v_1^\top, \dots, v_r^\top$, and the columns of $B$ are $\frac{r}{\alpha}\, s_i u_i$.
             The factor $\frac{r}{\alpha}$ cancels the scale, so the scale does not change the limit.
 

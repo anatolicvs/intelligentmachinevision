@@ -17,19 +17,11 @@ This lesson builds the solver: the edge error, the sparse system, the loop, robu
 | Time | About 4 hours |
 | After this lesson | You can solve a sparse pose graph, read a g2o data set and protect a map against false loop closures. |
 
-```mermaid
-flowchart LR
-    F[Front end: odometry, place recognition] -->|edges z, Omega| G[Pose graph]
-    G --> E[Task 1: error e and Jacobians A, B]
-    E --> S[Task 2: sparse H, b; fix one pose]
-    S --> D[Solve H dx = -b]
-    D --> U[x = x + dx, wrap angles]
-    U --> T{Task 3: cost still falls?}
-    T -->|yes| E
-    T -->|no| M[Map from the poses]
-    K[Task 4: kernel weights] -.-> S
-    P[Task 5: sparsity, ordering] -.-> D
-```
+<p align="center">
+  <img src="assets/flow_mr-l16-graph-slam.png" alt="The front end (odometry, place recognition) gives the edges z and Omega of the pose graph. Task 1 computes the error e and the Jacobians A and B. Task 2 builds the sparse H and b and fixes one pose. Solve H dx = -b, then x = x + dx and wrap the angles. Task 3: while the cost still falls, go back to task 1; then the map comes from the poses. Task 4, the kernel weights, acts on H and b; task 5, the sparsity and the ordering, acts on the solve." width="870">
+</p>
+
+*Read the middle row from left to right, then the lower row from right to left. While the cost falls, the arrow goes back to task 1; tasks 4 and 5 act from above.*
 
 The front end builds the graph, and the back end optimizes it (`16-graph-slam` p15). This lesson is the back end.
 

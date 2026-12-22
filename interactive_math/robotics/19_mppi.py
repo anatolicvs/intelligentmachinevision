@@ -292,8 +292,137 @@ def recall_cards():
          "To the LQR plan with the input price R = lambda / (2 sigma^2). Temperature and noise set this price."),
         ("Why can MPPI use a collision cost that counts points, and where can it fail?",
          "It needs only the cost of each try, no slope. A weighted mean of a left pass and a right pass "
-         "can go through the middle, mostly at a high temperature."),
+         "can go through the middle. This happens mostly at a high temperature."),
     ]
+
+
+@app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Exponential: sums become products",
+         r"For all numbers $a$ and $b$: $e^{a + b} = e^a\,e^b$, and $e^a > 0$."),
+        ("T2", "Importance weights correct the sampler",
+         r"For samples $x$ from a density $q > 0$ and a density $p$: "
+         r"$E_q\big[f(x)\,p(x)/q(x)\big] = E_p\big[f(x)\big]$."),
+        ("T3", "Gaussian: log quadratic, peak at mean",
+         "A density is a Gaussian exactly when its logarithm is a quadratic with one peak. That peak is its mean."),
+        ("T4", "Gradient step: step size times slope",
+         r"Every gradient step moves the plan against the slope, by the step size times the slope: "
+         r"$u \leftarrow u - \alpha\,\nabla S(u)$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("W", "Weight ratio: exp of cost gap", ["T1"]),
+        ("U", "Update: weighted mean of the noise", ["W", "T2"]),
+        ("L", "Many tries reach the LQR plan", ["U", "T3"]),
+        ("G", "Flat cost stops a gradient", ["T4"]),
+        ("O", "MPPI steers past a cost jump", ["U", "L", "G"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Samples x come from q, but you want the mean under p. Which weight does each sample get?",
+         "p(x) / q(x)", ["q(x) / p(x)", "p(x) · q(x)"],
+         r"The ratio cancels the sampler: $E_q[f\,p/q] = \int f\,(p/q)\,q\,dx = E_p[f]$ (T2). "
+         "A sample that q draws too rarely must count more, not less. The ratio q/p turns this around. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 3."),
+        ("footing", "The logarithm of a density is −(v − 2)² + 7. Where does the density peak?",
+         "At v = 2", ["At v = 7", "At v = 0", "At v = −2"],
+         r"The exponential rises with its argument, so the density peaks where $-(v - 2)^2$ is largest: at $v = 2$. "
+         "The constant 7 sets only the height, not the place. The density is a Gaussian with mean 2 (T3). "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1."),
+        ("footing", "An LQR cost charges R·u² for each input. You raise the price R. What does the best plan do?",
+         "Its total effort shrinks", ["Its total effort grows", "Its total effort stays the same"],
+         "Effort now costs more, and the price of the state error stays. So the best plan buys less effort. "
+         "The answer that it stays the same forgets that R prices only the inputs, not the whole cost. "
+         "If this was new, read [LQR](15_lqr.py), section 1."),
+        (1, "Two tries differ in cost by 2, and λ = 1. How many times larger is the weight of the cheaper try?",
+         "About 7.4", ["2", "About 0.14"],
+         r"The ratio of two weights is $e^{-(S_j - S_k)/\lambda} = e^{2} \approx 7.39$ (T1). "
+         "The answer 2 reads the weight ratio as the cost gap itself. The exponential turns the gap into a ratio. "
+         r"The answer 0.14 is $e^{-2}$: it gives the cheaper try the smaller weight."),
+        (1, "λ is huge, so each of K = 50 tries gets the weight 1/50. What is the effective sample size?",
+         "50", ["1", "0.02", "2500"],
+         r"$\sum_k w_k^2 = 50 \cdot (1/50)^2 = 0.02$, so $N_{\mathrm{eff}} = 1 / 0.02 = 50$: every try counts. "
+         r"The answer 0.02 stops at $\sum_k w_k^2$ and forgets to invert it. "
+         "The answer 1 is the other end, where one try carries all the weight."),
+        (2, "λ = 1 and σ = 1. With many tries, which input price R does the MPPI plan settle on?",
+         "0.5", ["1", "0.25", "2"],
+         r"$R = \lambda / (2\sigma^2) = 1/2$ (second derivation). "
+         r"The answer 1 drops the 2 of the Gaussian exponent $\lVert V \rVert^2 / (2\sigma^2)$. "
+         r"The answer 0.25 squares the 2 along with $\sigma$. The answer 2 turns the ratio upside down."),
+        (2, "You double σ and keep λ. What happens to the input price R?",
+         "It falls to a quarter", ["It falls to half", "It stays the same", "It doubles"],
+         r"$R = \lambda / (2\sigma^2)$, and $\sigma^2$ grows four times. The answer half forgets the square. "
+         r"The trap is to read $\sigma$ as a search width only. "
+         r"The base distribution $\mathcal{N}(0, \sigma^2 I)$ is part of $q^*$, so $\sigma$ also sets the target."),
+        (3, "The plan runs straight through the circle. What does one gradient step on the cost S do?",
+         "It leaves the plan where it is",
+         ["It pushes the plan out of the circle", "It shortens the plan before the circle"],
+         r"On the straight plan each $p_t = r_t$, so the tracking slope is 0. The count $n$ is flat off the edge. "
+         "A gradient step is the step size times the slope (T4), so the step is 0. "
+         "The penalty P does not push: a count has no slope."),
+        (3, "Each try has a mirror twin: the same path, flipped left to right. Where does one update move the plan?",
+         "It stays on the straight line",
+         ["It follows the best try to one side", "It splits into a left and a right plan"],
+         "A twin has the same cost, so the same weight (section 1). The sideways noise of each pair cancels in the mean. "
+         "The best try has a twin with its weight, so no side wins. A plan is one mean, so it cannot split."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
 
 
 @app.function
@@ -429,6 +558,65 @@ def test_section_3_defaults_leave_the_circle_and_a_hot_plan_does_not():
     assert s["samples_3"] * s["rounds_3"] * s["horizon_3"] <= 20_000
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: draws from q = N(0, 1) for the mean under p = N(1, 1). The ratio p/q is proportional to exp(x),
+    # the MPPI weight of the cost -x at lambda = 1. 400,000 seeded draws keep about 149,000 effective samples,
+    # so the weighted mean has a standard error of about 0.0026; over 10 seeds it stayed within 0.005 of 1.
+    # The tolerance 0.02 (7 standard errors) fails a correct claim with p < 1e-11. q/p gives -1, p * q gives 1/3.
+    x = np.random.default_rng(7).normal(0.0, 1.0, 400_000)
+    assert abs(float(information_weights(-x, 1.0) @ x) - 1.0) < 0.02
+    assert abs(float(information_weights(x, 1.0) @ x) + 1.0) < 0.02
+    assert abs(float(information_weights(x * x - x, 1.0) @ x) - 1.0 / 3.0) < 0.02
+    # Footing: the density with the logarithm -(v - 2)^2 + 7 peaks at its mean 2 (a grid, deterministic).
+    v = np.linspace(-10.0, 10.0, 200_001)
+    density = np.exp(-((v - 2.0) ** 2) + 7.0)
+    assert abs(v[np.argmax(density)] - 2.0) < 1e-9
+    assert abs(np.trapezoid(v * density, v) / np.trapezoid(density, v) - 2.0) < 1e-9
+    # Footing: a higher input price R gives the LQR plan a smaller total effort sum_t u_t^2.
+    effort = [float(np.sum(lqr_inputs(price) ** 2)) for price in np.geomspace(0.01, 100.0, 50)]
+    assert np.all(np.diff(effort) < 0.0)
+    # Section 1: the cost gap 2 at lambda = 1 gives the weight ratio e^2 = 7.39; equal weights 1/50 give N_eff = 50.
+    w = information_weights([0.0, 2.0], 1.0)
+    assert abs(w[0] / w[1] - math.exp(2.0)) < 1e-9 and abs(w[0] / w[1] - 7.4) < 0.05
+    assert abs(effective_samples(np.full(50, 1.0 / 50.0)) - 50.0) < 1e-9
+    # Section 2: lambda = 1 lands on R = 0.5 for sigma = 1 and on R = 0.125, a quarter, for sigma = 2.
+    # 100,000 seeded tries, 4 rounds. Over 10 seeds the largest error had the mean 0.006 (spread 0.002) for
+    # sigma = 1 and 0.012 (spread 0.004) for sigma = 2. The bound 0.04 lies at least 7 spreads above the mean:
+    # a false failure for a new seed has a probability far below 1e-6. Each wrong price lies 0.45 or more away.
+    for sigma, right, wrongs in [(1.0, 0.5, (1.0, 0.25, 2.0)), (2.0, 0.125, (0.25, 0.5, 1.0))]:
+        plan = mppi_rounds(100_000, 1.0, sigma, seed=11)[0][-1]
+        assert abs(1.0 / (2.0 * sigma**2) - right) < 1e-12
+        assert np.max(np.abs(plan - lqr_inputs(right))) < 0.04
+        assert all(np.max(np.abs(plan - lqr_inputs(p))) > 0.15 for p in wrongs)
+    # Section 3: at the straight plan every slope of the cost is 0, with points inside the circle.
+    plan = straight_plan()
+    assert scene_costs(scene_points(plan))[1] > 0
+    for t in range(plan.shape[0]):
+        for axis in range(2):
+            e = np.zeros_like(plan)
+            e[t, axis] = 1e-6
+            up, down = scene_costs(scene_points(plan + e))[0], scene_costs(scene_points(plan - e))[0]
+            assert abs((up - down) / 2e-6) < 1e-6
+    # Section 3: tries in mirror twins keep the plan on the straight line after one update. Seeded.
+    s = numbers()
+    half = np.random.default_rng(3).standard_normal((1, s["samples_3"] // 2, s["horizon_3"], 2))
+    run = avoid_rounds(1.0, 1.0, noise=np.concatenate([half, half * np.array([1.0, -1.0])], axis=1))
+    assert np.max(np.abs(run["plans"][-1][:, 1])) < 1e-12
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -475,10 +663,56 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(rf"""
     ## 1. The weights: from costs to votes
 
-    MPPI turns the $K$ costs into $K$ weights that sum to 1. A try with a low cost gets a large weight.
+    The robot has $K$ tries and a cost for each. How does it turn them into one new plan?
+    The best try alone ignores what the other tries found. A plain mean ignores the costs.
+    So MPPI gives each try a weight that falls with its cost, and the $K$ weights sum to 1.
+    The exponential turns a gap in cost into a ratio of weights (T1): $w_j / w_k = e^{{-(S_j - S_k) / \lambda}}$.
     The temperature $\lambda$ sets how strongly the best tries dominate:
 
     $$w_k = \frac{{1}}{{\eta}} \exp\Big(-\frac{{S_k - \rho}}{{\lambda}}\Big), \qquad \rho = \min_j S_j,
@@ -635,12 +869,28 @@ def _(costs1, mo, tries1, w1, weights_formula):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_weights = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_weights])
+    return (check_weights,)
+
+
+@app.cell(hide_code=True)
+def _(check_weights, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_weights.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s = numbers()
     mo.md(rf"""
     ## 2. One update, checked against an exact answer
 
+    Section 1 moved one number. A real plan holds one input for each of the next steps.
     Now the plan has $T = {_s["horizon_2"]}$ inputs. Each try adds noise to every input: $\epsilon^k_t \sim \mathcal{{N}}(0, \sigma^2)$.
-    The update moves the plan by the weighted mean of the noise:
+    How should the plan move? The tries come from $\mathcal{{N}}(u, \sigma^2)$, not from the best distribution.
+    The weights correct for that (T2). Their weighted mean then estimates the mean of the best distribution (first derivation).
+    So the update moves the plan by the weighted mean of the noise:
 
     $$u_t \leftarrow u_t + \sum_{{k=1}}^{{K}} w_k\, \epsilon^k_t.$$
 
@@ -653,7 +903,7 @@ def _(mo):
     The cost $S$ is quadratic in the states and has no input term. The start is $x_0 = ({_s["x0_2"][0]:g}, {_s["x0_2"][1]:g})$.
     With $\alpha = 0$ each try also pays $\gamma \sum_t u_t v^k_t / \sigma^2$, with $\gamma = \lambda$ (paper, section III-D).
     Call the sum $\tilde S_k$. With many tries, the plan then goes to the LQR plan with the input price $R = \lambda / (2\sigma^2)$.
-    The derivations below show why.
+    The derivations below show why (T2, T3).
     MPPI repeats its update {_s["rounds_2"]} times at the start state. The state does not move, so the plan does not shift.
     """)
     return
@@ -801,10 +1051,25 @@ def _(exact2, mo, plans2, price2, update_formula, w2):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_update = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_update])
+    return (check_update,)
+
+
+@app.cell(hide_code=True)
+def _(check_update, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_update.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s = numbers()
     mo.md(rf"""
     ## 3. Obstacles: a cost without a slope
 
+    Section 2 had a smooth cost. A collision cost jumps: a point is inside an obstacle or not.
+    Does a method that follows the slope still find a way out? And does MPPI?
     A point robot starts at the origin, and its input is its velocity. The plan has $T = {_s["horizon_3"]}$ steps of {_s["dt_3"]:g} s.
     The reference $r_t$ runs on the straight line to $({_s["goal_3"]:g}, 0)$ at a constant speed.
     A circle with the radius {_s["radius_3"]:g} sits on that line, at $({_s["center_3"][0]:g}, {_s["center_3"][1]:g})$.
@@ -816,8 +1081,10 @@ def _(mo):
     [line 183 of `mppi_pathtracking_obav.py`](https://github.com/MizuhoAOKI/python_simple_mppi/blob/ee3e3bf97f6098ddb3fe00cbe0eb3698bc2c1326/scripts/mppi_pathtracking_obav.py#L183).
     The count $n$ jumps at the edge of the circle and stays flat everywhere else.
     The plan starts on the straight line, and there the tracking term is flat too.
+    A gradient step is the step size times the slope (T4).
     So a gradient method sees a slope of 0 and stays on the line, through the circle.
     MPPI needs only the cost of each try. A try with fewer points inside costs less, so it pulls the plan out.
+    Each point fewer multiplies the weight of a try by $e^{{P / \lambda}}$ (T1).
     The robot waits at the start while MPPI repeats its update {_s["rounds_3"]} times, with {_s["samples_3"]} tries each.
     Here $\alpha = 1$, so $\gamma = 0$, as for the car of the lesson. Stage 6 of the lesson drives the car past moving obstacles.
     """)
@@ -977,41 +1244,58 @@ def _(avoid_formula, mo, run3):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_obstacle = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_obstacle])
+    return (check_obstacle,)
+
+
+@app.cell(hide_code=True)
+def _(check_obstacle, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_obstacle.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the weights come from the best distribution": mo.md(r"""
+            Why a distribution? MPPI draws random tries, so it needs to know where good tries come from.
             The paper derives the best distribution of the input sequences (section III, pages 3 to 5).
             It is the base distribution $p$ times $\exp(-S/\lambda)$:
 
             $$q^*(V) = \frac{1}{\eta}\, p(V)\, \exp\Big(-\frac{S(V)}{\lambda}\Big).$$
 
-            From here on, the derivation is our own. MPPI cannot draw from $q^*$.
+            From here on, the derivation is our own. Why weights? MPPI cannot draw from $q^*$.
             It draws the tries from $\mathcal{N}(u, \Sigma)$ and gives each try the ratio
-            $q^*(v) / \mathcal{N}(v; u, \Sigma)$ as its weight. This is importance sampling.
+            $q^*(v) / \mathcal{N}(v; u, \Sigma)$ as its weight. This is importance sampling (T2).
             With $\alpha = 0$ the base distribution is $p = \mathcal{N}(0, \Sigma)$. Then the ratio is
 
             $$\exp\Big(-\frac{S(v)}{\lambda} - \tfrac{1}{2} v^\top \Sigma^{-1} v + \tfrac{1}{2} (v - u)^\top \Sigma^{-1} (v - u)\Big)
             = \exp\Big(-\frac{1}{\lambda}\big(S(v) + \lambda\, u^\top \Sigma^{-1} v\big)\Big)\, e^{u^\top \Sigma^{-1} u / 2}.$$
 
+            Why split the exponential? A sum in the exponent becomes a product of factors (T1).
             The last factor is the same for each try, so the normalization removes it.
             The rest is the term $\gamma\, u^\top \Sigma^{-1} v$ of Algorithm 1 with $\gamma = \lambda$.
             The paper writes $\gamma = \lambda (1 - \alpha)$ (section III-D). The car of the lesson uses $\alpha = 1$, so $\gamma = 0$.
             The weighted mean of the tries estimates the mean of $q^*$. The weights sum to 1, so
             $\sum_k w_k v^k = u + \sum_k w_k \epsilon^k$. This is the update.
-            The shift by $\rho = \min_j S_j$ multiplies each exponential by the same factor, so the weights stay.
+            Why subtract $\rho = \min_j S_j$? The best try then gets $\exp(0) = 1$, so $\eta \ge 1$ also for huge costs.
+            The shift multiplies each exponential by the same factor (T1), so the weights stay.
             Tests: `test_weights_match_the_pairwise_form_and_survive_huge_costs`, `test_cost_scale_trades_with_the_temperature`,
             `test_temperature_ends_give_the_best_try_and_the_plain_mean`.
             """),
             "Derivation: temperature and noise set the input price": mo.md(r"""
+            Why a linear model and a quadratic cost? Then the answer has a closed form to test the code against.
             Take a linear model and a quadratic cost $S(V)$. With $p = \mathcal{N}(0, \sigma^2 I)$:
 
             $$\log q^*(V) = -\frac{S(V)}{\lambda} - \frac{\lVert V \rVert^2}{2\sigma^2} + \text{const}.$$
 
-            This is quadratic in $V$, so $q^*$ is a Gaussian. The mean of a Gaussian is its point of largest density:
+            This is quadratic in $V$, so $q^*$ is a Gaussian (T3). The mean of a Gaussian is its point of largest density:
 
             $$U^* = \arg\min_V \Big(S(V) + \frac{\lambda}{2\sigma^2} \lVert V \rVert^2\Big).$$
 
-            This is an LQR problem with the input price $R = \lambda / (2\sigma^2)$. Many tries bring the weighted mean to $U^*$.
+            This is an LQR problem with the input price $R = \lambda / (2\sigma^2)$. Many tries bring the weighted mean to $U^*$ (T2).
             The lesson takes this step in Stage 3 and marks it as its own.
             The function `lqr_inputs` solves the LQR problem with the Riccati recursion.
             Section 1 is the same problem in one dimension, with the plan $u = 0$.
@@ -1022,6 +1306,7 @@ def _(mo):
             The second test reproduces the error table of experiment E2 of the lesson with this code.
             """),
             "Derivation: the effective sample size for many tries": mo.md(r"""
+            Why look at $N_{\mathrm{eff}} / K$? $N_{\mathrm{eff}}$ grows with $K$, but this share settles for many tries.
             Let $\tilde w_k$ be the weights before the normalization. Then
             $N_{\mathrm{eff}} = (\sum_k \tilde w_k)^2 / \sum_k \tilde w_k^2$, and for many tries
             $N_{\mathrm{eff}} / K \to E[\tilde w]^2 / E[\tilde w^2]$.
@@ -1035,12 +1320,13 @@ def _(mo):
             Test: `test_section_1_limits_match_a_grid_and_monte_carlo` checks it against a grid integral and many draws.
             """),
             "Derivation: why a gradient method stays on the straight line": mo.md(r"""
+            Why look at the slope? A gradient step is the step size times the slope (T4).
             The count $n$ changes only when a point crosses the edge of the circle. Between two crossings it is constant.
             So its slope is 0 wherever the slope exists.
             On the straight plan each point $p_t$ equals $r_t$. The slope of the tracking term, $2 (p_t - r_t)$, is 0 too.
             A gradient step of any size thus leaves the plan where it is, with points inside the circle.
-            MPPI compares cost values. One point less inside multiplies the weight of a try by $\exp(P/\lambda)$.
-            Now let the tries come in mirror pairs, with the sideways noise $+\epsilon$ and $-\epsilon$.
+            Why can MPPI move? It compares cost values. One point less inside multiplies the weight of a try by $\exp(P/\lambda)$ (T1).
+            Why can a high temperature fail? Let the tries come in mirror pairs, with the sideways noise $+\epsilon$ and $-\epsilon$.
             The two tries of a pair have the same cost, so the same weight. Their sideways noise cancels in the mean.
             Then the plan stays on the line. The mean of a left pass and a right pass goes through the middle.
             A high temperature makes all weights nearly equal, so the update comes close to this mean.

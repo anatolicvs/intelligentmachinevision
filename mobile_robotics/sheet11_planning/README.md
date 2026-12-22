@@ -21,17 +21,11 @@ We rebuilt the tasks from the official solution, which repeats each task text, a
 | Time | About 3 hours. Ex 1 and Ex 2: 90 minutes. Convolution and C-space: 30 minutes. DWA: 1 hour. |
 | After this sheet | You can plan with Dijkstra and A* and judge a heuristic. You can trade path cost for speed and explain a DWA failure. |
 
-```mermaid
-flowchart LR
-    O[Open cells] --> S["Pick the cell with the smallest f = g + factor * h"]
-    S --> C[Close it]
-    C --> G{Goal?}
-    G -->|yes| P[Follow the predecessors back: path]
-    G -->|no| N["Ex 1a: its 8 neighbours"]
-    N --> E["Ex 1b: edge cost of each step"]
-    E --> U["Ex 1c: update g and the predecessor if cheaper"]
-    U --> O
-```
+<p align="center">
+  <img src="assets/flow_mr-s11-search.png" alt="From the open cells, pick the cell with the smallest f = g + factor * h and close it. If it is the goal, follow the predecessors back: that is the path. If not, take its 8 neighbours (Ex 1a), the edge cost of each step (Ex 1b), and update g and the predecessor if cheaper (Ex 1c); the neighbours go into the open cells." width="840">
+</p>
+
+*Read the top row from left to right, then the lower row from right to left; the arrow above the lower row returns the updated cells to the open cells.*
 
 The heuristic $h$ is Ex 2b. The factor is 0 for Dijkstra, 1 for A* and larger for Ex 2c.
 

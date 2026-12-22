@@ -28,16 +28,11 @@ The NVIDIA pages use several conventions, often in the same program. This lesson
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    N[numbers on a page] --> C1{scalar first or last?}
-    C1 -->|Ex 1| Q[quaternion w, x, y, z]
-    N --> C2{which angle turns first?}
-    C2 -->|Ex 2| R[rotation matrix]
-    Q --> R
-    R --> C3{own frame or world frame?}
-    C3 -->|Ex 3| T[pose: T D or D T]
-```
+<p align="center">
+  <img src="assets/flow_pai-l03-questions.png" alt="Numbers on a page need three answers. Is the scalar first or last? Ex 1 answers it and gives the quaternion w, x, y, z. Which angle turns first? Ex 2 answers it and gives the rotation matrix, which the quaternion also gives. Own frame or world frame? Ex 3 answers it and gives the pose, T D or D T." width="820">
+</p>
+
+*Read from left to right; the vertical arrow shows that the quaternion also gives the rotation matrix.*
 
 | Term | Meaning in this lesson |
 |---|---|

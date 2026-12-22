@@ -26,15 +26,11 @@ Then it scores detections with the average precision (AP).
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    C[randomizer: distributions] -->|Ex 1: check before you render| S[scenes]
-    S --> R[lesson 07 render: ID image]
-    R -->|Ex 2: labels from IDs| L[boxes, occlusion, truncation, KITTI]
-    L --> D[detector]
-    D -->|Ex 3: match, PR curve| AP[AP: an area]
-    AP -->|Ex 4: other forms, IoU sweep| MAP[mAP]
-```
+<p align="center">
+  <img src="assets/flow_pai-l08-labels-to-map.png" alt="A randomizer of distributions makes scenes; Ex 1 checks it before you render. The render of lesson 07 gives an ID image, and Ex 2 makes the labels from the IDs: boxes, occlusion and truncation in KITTI form. A detector runs on them. Ex 3 matches its boxes and draws the PR curve; AP is an area. Ex 4 computes the other forms and sweeps the IoU threshold to give mAP." width="920">
+</p>
+
+*Read from left to right; each label on an arrow names the exercise of that step.*
 
 | Term | Meaning in this lesson |
 |---|---|

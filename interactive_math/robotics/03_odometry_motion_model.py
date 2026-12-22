@@ -250,6 +250,130 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Every move: turn, drive, turn",
+         "Every move between two poses in the plane is a turn, then a straight drive, then a second turn."),
+        ("T2", "A point in polar form",
+         r"A point at the distance $d$ from the start, in the direction $a$, lies at $d\,(\cos a, \sin a)$ from it."),
+        ("T3", "Model: zero-mean Gaussian errors",
+         "The model adds to each of the three numbers its own independent Gaussian error with mean zero."),
+        ("T4", "Independent variances add",
+         "The variance of a sum of two independent random variables is the sum of their variances."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("D", "Three numbers from two poses", ["T1", "T2"]),
+        ("N", "Noise grows with the move", ["D", "T3"]),
+        ("B", "Turn noise bends the cloud", ["N", "T2"]),
+        ("S", "More steps, less end spread", ["N", "T4"]),
+        ("G", "Sample cloud, tuned for the rate", ["B", "S"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A robot at (1, 2) faces theta = pi/2 and drives 3 m straight ahead. Where does it end?",
+         "(1, 5)", ["(4, 2)", "(1, -1)"],
+         r"The drive moves the robot by $3\,(\cos\theta, \sin\theta) = (0, 3)$. "
+         "The answer (4, 2) drives along x and ignores the heading. "
+         "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
+        ("footing", "Which heading points from (0, 0) to the point (-1, 1)?",
+         "3 pi/4", ["-pi/4", "pi/4"],
+         r"The direction $(-1, 1)/\sqrt{2}$ equals $(\cos\theta, \sin\theta)$ for $\theta = 3\pi/4$. "
+         r"$\operatorname{atan2}(1, -1)$ gives it, since it reads the signs of both coordinates. "
+         r"The answer $-\pi/4$ comes from $\arctan(1/(-1))$, which loses the sign of $x$. "
+         "If this was new, read [Rotations and transforms](../foundations/02_rotations_transforms.py), section 1."),
+        ("footing", "A sampler draws eps ~ N(0, b^2). What is b?",
+         "The standard deviation, sigma", ["The variance, sigma squared", "The mean of the error"],
+         r"$\mathcal N(\mu, \sigma^2)$ writes the variance second, so $b$ is the standard deviation. "
+         "Deck page 14 writes a variance there, but the samplers of the deck take the standard deviation (section 2). "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1."),
+        (1, "The odometry reports a 1 m move straight backwards, same heading. What does the model make of it?",
+         "Half turn, 1 m drive, half turn", ["No turn, a drive of -1 m", "Half turn, 1 m drive, no turn"],
+         r"$\delta_{trans}$ is a distance and never negative: the model only drives forward. "
+         r"The first turn of $\pi$ points the robot at the end point. The second turn of $\pi$ restores the heading. "
+         "The answer without a second turn forgets that the heading did not change."),
+        (1, "You change only the heading after the move. Which of the three numbers change?",
+         "Only the second turn", ["All three numbers", "The first turn and the drive"],
+         r"$\delta_{rot1}$ and $\delta_{trans}$ use only the positions and the heading before the move. "
+         r"Only $\delta_{rot2} = \bar\theta' - \bar\theta - \delta_{rot1}$ reads $\bar\theta'$."),
+        (2, "alpha2 = 0 and no drive noise. You double the drive. By what factor does the spread across the path grow?",
+         "2", ["4", "1", "sqrt(2)"],
+         r"With $\alpha_2 = 0$ the turn noise $\sigma_{rot1}$ stays the same. "
+         r"The end points lie on a circle of radius $\delta_{trans}$ (T2): the same angle on a twice as long lever. "
+         r"The answer 4 holds near $\alpha_1 = 0$, where $\alpha_2$ also doubles $\sigma_{rot1}$."),
+        (2, "delta_rot1 = 0, alpha1 = 0.1 and alpha2 = 0.1. Does a straight 1 m drive get turn noise?",
+         "Yes: sigma_rot1 = 0.1 rad", ["No: sigma_rot1 = 0 rad", "Yes: sigma_rot1 = 0.2 rad"],
+         r"$\sigma_{rot1} = \alpha_1 \cdot 0 + \alpha_2 \cdot 1 = 0.1$ rad. The $\alpha_2$ term adds turn noise for each meter driven. "
+         r"The answer 0.2 rad adds $\alpha_1$ although the turn is 0."),
+        (3, "Turn noise is large and drive noise is small. Where does the mean of the cloud lie?",
+         "Inside the arc, short of the end", ["On the arc, at the end point", "Outside the arc, past the end"],
+         r"The factor $\exp(-\sigma_{rot1}^2/2) < 1$ shortens the reach of the mean. "
+         "The tips of the arc curve back towards the start, and the mean averages them. "
+         "The answer at the end point treats the noise as if it only moved samples sideways."),
+        (3, "Drive noise alpha3 only. Which gives the larger end spread: one 2 m drive or two 1 m drives?",
+         "The single 2 m drive", ["The two 1 m drives", "Both give the same spread"],
+         r"One step gives $\sigma = 2\alpha_3$, two steps give $\sqrt{2}\,\alpha_3$ (last derivation, T4). "
+         "The answer 'the same' would hold if the variance of a step grew with its length, not its standard deviation."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_decomposition_matches_known_moves():
     # Sheet 04 Ex 2c: from (2, 4, 0), the noise-free move (pi/2, 1, 0) ends at (2, 5, pi/2).
     r1, t, r2 = odometry_to_motion((2.0, 4.0, 0.0), (2.0, 5.0, math.pi / 2))
@@ -415,6 +539,43 @@ def test_more_steps_give_less_spread():
         assert abs(np.std(pose[0]) / straight_drive_std(distance, k, alpha3) - 1.0) < 0.02
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Only the last check draws random numbers; its false-failure chance is stated there.
+    x, y, _ = replay((1.0, 2.0, math.pi / 2), 0.0, 3.0, 0.0)
+    assert abs(x - 1.0) < 1e-12 and abs(y - 5.0) < 1e-12
+    assert abs(odometry_to_motion((0.0, 0.0, 0.0), (-1.0, 1.0, 0.0))[0] - 0.75 * math.pi) < 1e-12
+    r1, t, r2 = odometry_to_motion((0.0, 0.0, 0.0), (-1.0, 0.0, 0.0))  # straight backwards: half turns
+    assert abs(abs(r1) - math.pi) < 1e-12 and abs(t - 1.0) < 1e-12 and abs(abs(r2) - math.pi) < 1e-12
+    a = odometry_to_motion((0.0, 0.0, 0.3), (1.0, 1.5, 1.6))
+    b = odometry_to_motion((0.0, 0.0, 0.3), (1.0, 1.5, -0.8))  # only the heading after the move differs
+    assert a[0] == b[0] and a[1] == b[1] and abs(a[2] - b[2]) > 0.1
+    assert abs(spread_ratio(1.57, 2.0, 0.1, 0.0, 1.0) - 2.0) < 1e-12
+    assert abs(noise_std((0.0, 1.0, 0.0), (0.1, 0.1, 0.0, 0.0))[0] - 0.1) < 1e-12
+    s = sheet04_ex2c()
+    alpha = (0.4, 0.1, 0.01, 0.01)
+    end = replay(s["start"], *s["motion"])
+    reach = math.dist(cloud_mean(s["start"], s["motion"], alpha), s["start"][:2])
+    assert reach < s["motion"][1] and math.dist(cloud_mean(s["start"], s["motion"], alpha), end[:2]) > 0.1
+    assert straight_drive_std(2.0, 1, 0.1) > straight_drive_std(2.0, 2, 0.1)
+    # b is a standard deviation: 400,000 seeded draws of eps(0.3). The sample spread has a relative standard
+    # error of about sqrt(1 / 800,000) = 0.11 %; a 2 % tolerance fails a correct sampler with p < 1e-12.
+    draws = sample_noisy_motion((0.0, 1.0, 0.0), (0.0, 0.3, 0.0, 0.0), 400_000, seed=9)[0]
+    assert abs(float(np.std(draws)) / 0.3 - 1.0) < 0.02
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -453,19 +614,64 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. One move, three numbers: turn, drive, turn
 
+    A particle filter holds its own pose, but the robot reports odometry poses. What can the filter take from them?
     The wheel encoders report an odometry pose $(\bar x, \bar y, \bar\theta)$ before the move and $(\bar x', \bar y', \bar\theta')$ after it.
     The odometry frame drifts, so only the relative move carries information.
-    The model describes that move as a first turn, a straight drive and a second turn:
+    Every move in the plane is a turn, a drive and a turn (T1).
+    So the model describes that move as a first turn, a straight drive and a second turn:
 
     $$\delta_{rot1} = \operatorname{atan2}(\bar y' - \bar y,\ \bar x' - \bar x) - \bar\theta, \qquad
       \delta_{trans} = \sqrt{(\bar x' - \bar x)^2 + (\bar y' - \bar y)^2}, \qquad
       \delta_{rot2} = \bar\theta' - \bar\theta - \delta_{rot1}.$$
 
     The code wraps both turns to $[-\pi, \pi)$. A pure turn has $\delta_{trans} = 0$ and no drive direction, so the code sets $\delta_{rot1} = 0$.
-    The filter then replays the three numbers from its own pose $(x, y, \theta)$:
+    The filter then replays the three numbers from its own pose $(x, y, \theta)$, with the drive in polar form (T2):
 
     $$x' = x + \delta_{trans}\cos(\theta + \delta_{rot1}), \qquad y' = y + \delta_{trans}\sin(\theta + \delta_{rot1}), \qquad
       \theta' = \theta + \delta_{rot1} + \delta_{rot2}.$$
@@ -629,11 +835,25 @@ def _(mo, move, odometry):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_move = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_move])
+    return (check_move,)
+
+
+@app.cell(hide_code=True)
+def _(check_move, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_move.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Noise grows with the size of the move
 
-    Wheels slip, so the true move differs from the odometry reading.
-    The model adds a random error with mean zero to each of the three numbers.
+    Section 1 replays the move exactly. But wheels slip, so the true move differs from the odometry reading.
+    How large is the error? Should a 1 cm move get the same error as a 1 m move?
+    The model adds a random error with mean zero to each of the three numbers (T3).
     The standard deviation of each error grows linearly with the move:
 
     $$\begin{aligned}
@@ -649,7 +869,7 @@ def _(mo):
     This notebook, the official solution of sheet 04 and `solution.py` use the standard deviation. Thrun's table 5.6 uses a variance.
     The factor $\alpha_1$ adds turn noise for each radian turned. The factor $\alpha_2$ adds turn noise for each meter driven.
     The factor $\alpha_3$ adds drive noise for each meter driven, and $\alpha_4$ for each radian turned.
-    The widget holds the first line. With turn noise alone, all end points lie on a circle of radius $\delta_{trans}$.
+    The widget holds the first line. With turn noise alone, all end points lie on a circle of radius $\delta_{trans}$ (T2).
     """)
     return
 
@@ -788,6 +1008,19 @@ def _(across_turn, mo, sigma_turn, turn_noise):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_noise = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_noise])
+    return (check_noise,)
+
+
+@app.cell(hide_code=True)
+def _(check_noise, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_noise.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s = sheet04_ex2c()
     _alpha_text = ", ".join(f"{a:g}" for a in _s["alpha"])
     mo.vstack(
@@ -795,10 +1028,11 @@ def _(mo):
             mo.md(r"""
             ## 3. The sample cloud bends into a banana
 
+            Section 2 gives the noise of one draw. A filter holds many particles: what shape does their cloud take?
             A particle filter moves each particle with its own noisy draw of the three numbers.
             Each draw is one call of `sample_motion_model` on deck page 24.
             Thrun's table 5.6 has the same steps, but other noise. Its first turn gets the variance $\alpha_1\delta_{rot1}^2 + \alpha_2\delta_{trans}^2$.
-            Turn noise swings the end point along a circle around the start. That bends the cloud into a banana (deck page 17).
+            Turn noise swings the end point along a circle around the start (T2). That bends the cloud into a banana (deck page 17).
             Drive noise makes the arc thicker along the radius.
             The bend alone also spreads the cloud along the path. This is because the tips of the arc curve back towards the start.
             The mean of the cloud lies inside the circle, short of the noise-free end point:
@@ -968,9 +1202,23 @@ def _(cloud_mu, cloud_near, cloud_sigma, cloud_spread, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_cloud = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_cloud])
+    return (check_cloud,)
+
+
+@app.cell(hide_code=True)
+def _(check_cloud, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_cloud.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the replay undoes the decomposition": mo.md(r"""
+            Why check the replay? The three numbers are useful only if they rebuild the move (section 1).
             Write $\Delta x = \bar x' - \bar x$ and $\Delta y = \bar y' - \bar y$, so $\delta_{trans} = \sqrt{\Delta x^2 + \Delta y^2}$.
             First take $\delta_{trans} > 0$.
             After the first turn the robot faces $\phi = \bar\theta + \delta_{rot1} = \operatorname{atan2}(\Delta y, \Delta x)$, up to a multiple of $2\pi$.
@@ -983,7 +1231,8 @@ def _(mo):
             The test `test_replay_inverts_the_decomposition` checks this on 1,000 random pose pairs. It compares the headings after `wrap_angle`.
             """),
             "Derivation: the mean of the cloud": mo.md(r"""
-            After the first turn the heading is $a = \theta + \hat\delta_{rot1}$. It is Gaussian, with mean $m = \theta + \delta_{rot1}$ and variance $\sigma_{rot1}^2$.
+            Why start with the heading? The end point is the drive times $(\cos a, \sin a)$ (T2).
+            So its mean needs the means of $\cos a$ and $\sin a$. After the first turn the heading is $a = \theta + \hat\delta_{rot1}$. It is Gaussian, with mean $m = \theta + \delta_{rot1}$ and variance $\sigma_{rot1}^2$.
             A Gaussian has the characteristic function $\mathbb E[e^{ia}] = \exp(im - \sigma_{rot1}^2/2)$. Take its real part and its imaginary part:
 
             $$\mathbb E[\cos a] = \cos(m)\exp(-\sigma_{rot1}^2/2), \qquad \mathbb E[\sin a] = \sin(m)\exp(-\sigma_{rot1}^2/2).$$
@@ -994,6 +1243,7 @@ def _(mo):
             The tests `test_cloud_formulas_match_grid_integrals` and `test_cloud_matches_monte_carlo` check both steps.
             """),
             "Derivation: the spread along and across the path": mo.md(r"""
+            Why turn the frame? In the frame of the mean heading, the covariance of the two parts is 0.
             Turn the frame so that its first axis points along $m$. The end point is then $t\,(\cos b, \sin b)$.
             Here $t = \hat\delta_{trans}$ and $b = a - m \sim \mathcal N(0, \sigma_{rot1}^2)$ do not depend on each other.
             With $\mathbb E[t^2] = \delta_{trans}^2 + \sigma_{trans}^2$:
@@ -1009,9 +1259,10 @@ def _(mo):
             The tests `test_cloud_matches_monte_carlo` and `test_across_spread_is_lever_times_turn_noise` check these forms.
             """),
             "Derivation: the spread depends on the step size": mo.md(r"""
+            Why split the drive? The odometry reports at its own rate, so one drive can arrive as several steps.
             Drive a distance $d$ straight ahead, with drive noise only. One step has $\sigma = \alpha_3 d$.
             Now split the drive into $k$ steps of $d/k$. Each step draws its own error with $\sigma = \alpha_3 d / k$.
-            Independent errors add their variances:
+            Independent errors add their variances (T4):
 
             $$\sigma_k^2 = k\,(\alpha_3 d / k)^2 \quad\Rightarrow\quad \sigma_k = \alpha_3 d / \sqrt{k}.$$
 

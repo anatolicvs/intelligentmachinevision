@@ -29,16 +29,11 @@ This lesson reads the LeRobot v3.0 layout, writes a contract, and checks the cou
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    G[scripted SO-101 demo] --> V3[v3.0 layout: data files and episode index]
-    D[course datasets on Hugging Face] --> V3
-    V3 -->|Ex 1| E[one table per episode, v2.1]
-    V3 -->|Ex 2| C{contract}
-    C -->|keeps| M[merge and train]
-    C -->|breaks| X[fix first: rename, retag, rebuild the index]
-    V3 -->|Ex 3| F[schema diff and camera routes]
-```
+<p align="center">
+  <img src="assets/flow_pai-l13-dataset.png" alt="A scripted SO-101 demo and the course datasets on Hugging Face share the v3.0 layout: data files and an episode index. Ex 1 turns it into one table per episode, as in v2.1. Ex 2 checks the contract: if it keeps, merge and train; if it breaks, fix it first (rename, retag, rebuild the index). Ex 3 gives the schema diff and the camera routes." width="670">
+</p>
+
+*Read from left to right: two sources share one layout, which feeds the three exercises; a broken contract goes to the fix first.*
 
 | Term | Meaning in this lesson |
 |---|---|

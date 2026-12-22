@@ -47,16 +47,11 @@ The numbers are in [Verification](#verification), the limits in [Limits](#limits
 
 RT-1 runs once for each camera frame. The policy state keeps the last 6 steps.
 
-```mermaid
-flowchart LR
-  IMG["Camera image<br/>256 x 320 x 3, uint8"] --> ENC["EfficientNet-B3 with FiLM<br/>9 x 9 x 512 features"]
-  TXT["Instruction embedding<br/>512 numbers"] --> ENC
-  ENC --> TL["TokenLearner<br/>81 tokens to 8"]
-  TL --> WIN["Window of the last 6 steps<br/>6 x (8 + 11) = 114 positions"]
-  WIN --> TR["Transformer<br/>8 layers, width 512"]
-  TR --> TOK["11 tokens<br/>integers 0 to 255"]
-  TOK --> ACT["Action<br/>1 mode, 10 numbers"]
-```
+<p align="center">
+  <img src="assets/flow_int-rt1-network.png" alt="A camera image of 256 x 320 x 3 uint8 and an instruction embedding of 512 numbers go into EfficientNet-B3 with FiLM, which gives 9 x 9 x 512 features. TokenLearner reduces the 81 tokens to 8. The window of the last 6 steps holds 6 x (8 + 11) = 114 positions. The Transformer, 8 layers of width 512, gives 11 tokens, integers from 0 to 255, which become the action: 1 mode and 10 numbers." width="770">
+</p>
+
+*Read the top row from left to right, then down from the Transformer and to the left to the action.*
 
 `rt1multirobot` has a larger Transformer: 10 layers, width 1024 (`results/checkpoint_architecture.json`).
 
@@ -83,39 +78,11 @@ flowchart LR
 
 ### How the scripts work
 
-```mermaid
-flowchart TD
-  subgraph UP["third_party/robotics_transformer (read only)"]
-    CODE["Python code<br/>tokenizers, film_efficientnet, transformer"]
-    TESTS["10 *_test.py files"]
-    CKPT["trained_checkpoints/<br/>rt1main, rt1simreal, rt1multirobot"]
-  end
-  subgraph HOME["$RT1_HOME (outside git)"]
-    VENV["venv and uv_python: Python 3.10, TF 2.11.1"]
-    T2R["t2r/tensor2robot<br/>patched, t2r_pb2.py"]
-    HUB["tfhub_cache<br/>sentence encoder"]
-  end
-  INSTALL["install_env.sh"] --> VENV
-  INSTALL --> T2R
-  JOB["slurms/robotics_transformer.sh"] --> S2["run_upstream_tests.sh"]
-  JOB --> S3["pytest tests/"]
-  JOB --> S4["inspect_checkpoints.py<br/>checkpoint_architecture.py<br/>network_checks.py"]
-  JOB --> S5["checkpoint_infer.py"]
-  JOB --> S6["oxe_frames.py, use_embed.py"]
-  JOB --> S7["disk_usage.py"]
-  TESTS --> S2
-  CODE --> S3
-  CODE --> S4
-  CKPT --> S4
-  CKPT --> S5
-  S6 --> S5
-  HUB --> S6
-  S2 --> R["results/*.json"]
-  S3 --> R
-  S4 --> R
-  S5 --> R
-  S7 --> R
-```
+<p align="center">
+  <img src="assets/flow_int-rt1-scripts.png" alt="The submodule third_party/robotics_transformer is read only: Python code (tokenizers, film_efficientnet, transformer), 10 *_test.py files and trained_checkpoints/ (rt1main, rt1simreal, rt1multirobot). install_env.sh writes $RT1_HOME outside git: the venv and uv_python with Python 3.10 and TF 2.11.1, and the patched t2r/tensor2robot with t2r_pb2.py; $RT1_HOME also holds the tfhub_cache with the sentence encoder. The Slurm job slurms/robotics_transformer.sh runs these steps: run_upstream_tests.sh on the test files, pytest tests/ on the code, inspect_checkpoints.py, checkpoint_architecture.py and network_checks.py on the code and the checkpoints, checkpoint_infer.py on the checkpoints and the frames of oxe_frames.py and use_embed.py, which use the sentence encoder, and disk_usage.py. All of them write results/*.json." width="760">
+</p>
+
+*The middle frame is the Slurm job robotics_transformer.sh: read each step from its inputs on the left (the upstream frame is read only) to results/*.json; the frames step feeds the inference step.*
 
 One step of `checkpoint_infer.py`:
 

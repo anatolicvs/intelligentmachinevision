@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1510 446" width="1510" height="446" role="img" aria-labelledby="teach-pora-loop-title teach-pora-loop-desc">
+<title id="teach-pora-loop-title">The learning loop for one PoRA chapter</title>
+<desc id="teach-pora-loop-desc">Read the chapter, run the example notebook, fill the exercise blocks, let pora-status and pora-run check them, compare with the lesson code in fundamentals/, see the idea on the SO-101 in SIM2REAL.md, then start the next chapter.</desc>
+<defs><marker id="teach-pora-loop-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="190.0" y1="210.0" x2="316.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-loop-head)"/>
+<line x1="440.0" y1="210.0" x2="566.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-loop-head)"/>
+<line x1="690.0" y1="210.0" x2="816.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-loop-head)"/>
+<line x1="940.0" y1="210.0" x2="1066.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-loop-head)"/>
+<line x1="1190.0" y1="210.0" x2="1306" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-loop-head)"/>
+<path d="M1380 348.0 V396.0 Q1380 406.0 1370 406.0 H140 Q130 406.0 130 396.0 V348.0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#teach-pora-loop-head)"/>
+<rect x="679.8" y="390.0" width="150.4" height="32" fill="#ffffff"/>
+<text x="755.0" y="412.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="18" font-style="italic" fill="#1b1b1b" text-anchor="middle">next chapter</text>
+<rect x="70.0" y="150.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 30 C40 22 24 22 12 26 V78 C24 74 40 74 50 82 Z"/><path d="M50 30 C60 22 76 22 88 26 V78 C76 74 60 74 50 82 Z"/><g stroke-width="3.5"><path d="M20 40 C28 37 36 37 43 40"/><path d="M57 40 C64 37 72 37 80 40"/><path d="M20 52 C28 49 36 49 43 52"/><path d="M57 52 C64 49 72 49 80 52"/><path d="M20 64 C28 61 36 61 43 64"/><path d="M57 64 C64 61 72 61 80 64"/></g></g></g>
+<text x="130" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">1. Read</text>
+<text x="130" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">the chapter</text>
+<rect x="320.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(339.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 30 H92" stroke-width="4"/><path d="M22 46 L36 56 L22 66 M44 68 H66"/></g></g>
+<text x="380" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">2. Run</text>
+<text x="380" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">example notebook</text>
+<rect x="570.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(589.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="10" width="54" height="74" rx="5"/><path d="M25 28 H57 M25 42 H57 M25 56 H44" stroke-width="4"/><path d="M50 80 L80 50 L91 61 L61 91 Z" fill="#f2b200"/><path d="M50 80 L45 96 L61 91" fill="#f2b200"/><path d="M74 56 L85 67" stroke-width="4"/></g></g>
+<text x="630" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">3. Fill</text>
+<text x="630" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">exercise blocks</text>
+<rect x="820.0" y="150.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(839.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L86 20 V48 C86 70 70 86 50 94 C30 86 14 70 14 48 V20 Z" fill="#fff"/><path d="M34 50 L46 62 L68 38" stroke="#3f3f3f" stroke-width="8"/></g></g>
+<text x="880" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">4. Check</text>
+<text x="880" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">pora-status, pora-run</text>
+<rect x="1070.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1089.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 22 L10 50 L34 78 M66 22 L90 50 L66 78 M56 14 L44 86" stroke-width="6"/></g></g>
+<text x="1130" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">5. Compare</text>
+<text x="1130" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">lesson in fundamentals/</text>
+<g transform="translate(1310 136)" fill="none" stroke="#5ba829" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 128 H112"/><path d="M44 128 V112 H96 V128"/><path d="M70 112 V98"/><path d="M70 92 L44 46"/><path d="M44 46 L106 24"/><path d="M106 24 L112 22"/><path d="M123 7 L108 12 L116 34 L131 29"/><circle cx="70" cy="92" r="9" fill="#fff"/><circle cx="44" cy="46" r="9" fill="#fff"/><circle cx="106" cy="24" r="7" fill="#fff"/></g>
+<text x="1380" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">6. See it on SO-101</text>
+<text x="1380" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">SIM2REAL.md</text>
+</svg>

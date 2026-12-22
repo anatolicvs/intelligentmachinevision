@@ -40,37 +40,11 @@ The last part uses AnySplat as a background provider for the gate-corner network
 
 ### 1.2 Stage map
 
-```mermaid
-flowchart LR
-  subgraph CPU["CPU"]
-    SC["scenes<br/>112 MuJoCo scenes, 80 views each<br/>true K, poses, depth"]
-    EY["fetch_eyeful.py<br/>VR-NeRF subset, 786 images"]
-    PD["proof data<br/>runs in the background"]
-  end
-  subgraph GPU0["GPU 0, before the parallel stages"]
-    TE["tests<br/>pytest, also against gsplat"]
-    BA["bank<br/>AnySplat backgrounds<br/>3 train scenes, 1 held-out scene"]
-    BE["bench<br/>fit views per second<br/>against batch and processes"]
-  end
-  subgraph G4["GPU 0..3 in parallel"]
-    EX["experiment<br/>N = 2..64, 3 processes per GPU<br/>K, pose, depth, held-out views"]
-    VR["vrnerf<br/>Table 1 rows"]
-    FI["fit<br/>AnySplat against per-scene gsplat<br/>batch from bench"]
-    PR["proof<br/>gate-corner training<br/>2 backgrounds x 10 seeds, 5 processes per GPU"]
-  end
-  SC --> EX
-  SC --> FI
-  SC --> BE
-  BE --> FI
-  EY --> VR
-  EY --> BA
-  BA --> PD
-  PD --> PR
-  EX --> SU["summarize.py<br/>results/summary.json, figures"]
-  VR --> SU
-  FI --> SU
-  PR --> SU
-```
+<p align="center">
+  <img src="assets/flow_int-anysplat-stages.png" alt="On the CPU: scenes makes 112 MuJoCo scenes with 80 views each and the true K, poses and depth; fetch_eyeful.py gets a VR-NeRF subset of 786 images; the proof data runs in the background. On GPU 0, before the parallel stages: the pytest tests, also against gsplat; the bank of AnySplat backgrounds from 3 training scenes and 1 held-out scene; the bench of fit views per second against batch and processes. On GPUs 0 to 3 in parallel: the experiment (N = 2 to 64, 3 processes per GPU; K, pose, depth and held-out views), the VR-NeRF Table 1 rows, the fit of AnySplat against per-scene gsplat with the batch from the bench, and the proof: gate-corner training with 2 backgrounds and 10 seeds, 5 processes per GPU. summarize.py writes results/summary.json and the figures." width="840">
+</p>
+
+*Read from left to right. Tiles without the GPU badge run on the CPU; the first frame runs on GPU 0 before GPUs 0 to 3 run the second frame in parallel.*
 
 ### 1.3 Source rule
 
@@ -106,21 +80,11 @@ This folder holds no upstream file: 27 upstream files carry a CC BY-NC-SA 4.0 he
 
 The model, as upstream builds it (`src/model/encoder/anysplat.py` at `5f5e208`):
 
-```mermaid
-flowchart TD
-  I["N images, 448 x 448, values 0..1"] --> PE["DINOv2 ViT-L patch embed, p = 14<br/>1024 tokens per image, d = 1024"]
-  PE --> AA["24 alternating attention layers<br/>frame attention, then global attention<br/>+ 1 camera token + 4 register tokens per image"]
-  AA --> CH["camera head: 4 blocks, 4 iterations<br/>9 numbers: t (3), quaternion (4), fov_h, fov_w"]
-  AA --> DH["DPT depth head<br/>depth + confidence per pixel"]
-  CH --> KP["K: f = (H/2) / (tan(fov/2) + 0.001)<br/>cx = W/2, cy = H/2 (fixed)"]
-  DH --> BP["back-projection<br/>X = T_wc (d K^-1 [u, v, 1])"]
-  KP --> BP
-  AA --> GH["Gaussian head<br/>DPT features + 7 x 7 conv on the image<br/>83 values + 1 confidence per pixel"]
-  BP --> VX["voxelization, eps = 0.002<br/>softmax of the confidence in each voxel<br/>weighted mean of centres and values"]
-  GH --> VX
-  VX --> AD["adapter: opacity sigmoid, scale 0.001 softplus (max 0.3)<br/>unit quaternion, SH degree 4"]
-  AD --> RA["gsplat rasterization<br/>covariances given, white background"]
-```
+<p align="center">
+  <img src="assets/flow_int-anysplat-model.png" alt="N images of 448 x 448 pixels with values 0 to 1 go through the DINOv2 ViT-L patch embedding (p = 14, 1024 tokens per image, d = 1024), then 24 alternating attention layers (frame attention, then global attention, with 1 camera token and 4 register tokens per image). The camera head (4 blocks, 4 iterations) gives 9 numbers: t (3), a quaternion (4), fov_h and fov_w; K follows from f = (H/2) / (tan(fov/2) + 0.001) with cx = W/2 and cy = H/2 fixed. The DPT depth head gives depth and confidence per pixel; back-projection makes X = T_wc (d K^-1 [u, v, 1]). The Gaussian head (DPT features and a 7 x 7 convolution on the image) gives 83 values and 1 confidence per pixel. Voxelization with eps = 0.002 takes the softmax of the confidence in each voxel and the weighted mean of centres and values. The adapter applies the opacity sigmoid, the scale 0.001 softplus (max 0.3), a unit quaternion and SH degree 4. gsplat rasterizes with the covariances given, on a white background." width="920">
+</p>
+
+*Read the top row from left to right; the attention output splits into three heads. The vertical arrows give K to the back-projection and the points to the voxelization.*
 
 | Step | Upstream file and line at `5f5e208` |
 |---|---|
@@ -731,15 +695,11 @@ The perception lesson replaces the sky pixels with procedural images: gradients,
 AnySplat can give real backgrounds: a few photos of a room in, a 3D scene out, renders from new poses.
 The renders have parallax and correct perspective, so they are not the same image each time.
 
-```mermaid
-flowchart LR
-  P["32 photos of a room<br/>(Eyeful Tower, MIT)"] --> A["AnySplat forward pass<br/>1 s on an H200"]
-  A --> S["AnySplatScene<br/>Gaussians + predicted cameras"]
-  S --> B["build_bank: random poses near the cameras<br/>shift 0.15 x spread, turn up to 10 deg, roll up to 20 deg<br/>draw again when the mean alpha is under 0.9"]
-  B --> K["bank.npz: N images, 256 x 192"]
-  K --> D["keypoint_data.build_split<br/>sky pixels (segment id -1) := bank image"]
-  D --> T["train_keypoints.train<br/>gate-corner heatmaps"]
-```
+<p align="center">
+  <img src="assets/flow_int-anysplat-bank.png" alt="32 photos of a room (Eyeful Tower, MIT) go through one AnySplat forward pass, 1 s on an H200. The AnySplatScene holds the Gaussians and the predicted cameras. build_bank renders from random poses near the cameras (shift 0.15 x spread, turn up to 10 deg, roll up to 20 deg) and draws again when the mean alpha is under 0.9. bank.npz holds N images of 256 x 192. keypoint_data.build_split puts a bank image into the sky pixels (segment id -1), and train_keypoints.train learns the gate-corner heatmaps." width="920">
+</p>
+
+*Read from left to right: photos of a room become a 3D scene, the scene gives background images, and the backgrounds replace the sky of the training images.*
 
 ### 9.2 Protocol
 

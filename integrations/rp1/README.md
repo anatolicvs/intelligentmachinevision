@@ -67,33 +67,11 @@ What runs here:
 
 ## Core Architecture
 
-```mermaid
-flowchart TD
-  subgraph THEIRS["Files of RoboParty, read at run time"]
-    DESC["rp1_description<br/>4 MJCF, 4 URDF, STL meshes"]
-    CFG["roboparty_inference<br/>robots/NAME/configs/*.yaml"]
-    ONNX["roboparty_inference<br/>robots/NAME/models/*.onnx"]
-    TRAIN["roboparty_train + robolab<br/>task RP1-Flat"]
-  end
-  subgraph OURS["integrations/rp1 (ours)"]
-    COMMON["rp1_common.py<br/>variants, config reader, loaders"]
-    AUDIT["audit_models.py"]
-    RUNNER["policy_runner.py<br/>Rp1Simulation"]
-    EVAL["eval_policy.py"]
-    RR["rerun_log.py"]
-    WARP["mjwarp_check.py"]
-    REPORT["train_report.py"]
-  end
-  DESC --> COMMON
-  CFG --> COMMON
-  COMMON --> AUDIT --> A1["results/model_audit.json<br/>figures/rp1_*.png"]
-  COMMON --> RUNNER
-  ONNX --> RUNNER --> EVAL --> E1["results/policy_eval.json"]
-  EVAL --> TRACE["trace .npz"] --> RR --> RRD["rp1_24dof_walk.rrd"]
-  COMMON --> WARP --> W1["results/mjwarp_check.json"]
-  TRAIN --> JOB["slurms/rp1_train.sh<br/>train, export"] --> REPORT --> T1["results/train_proof.json"]
-  JOB --> NEW["exported/policy.onnx"] --> EVAL
-```
+<p align="center">
+  <img src="assets/flow_int-rp1-arch.png" alt="The lesson reads the files of RoboParty at run time: rp1_description (4 MJCF, 4 URDF, STL meshes), the configs robots/NAME/configs/*.yaml and the models robots/NAME/models/*.onnx of roboparty_inference, and roboparty_train with robolab and the task RP1-Flat. Our rp1_common.py reads the variants, the configs and the loaders. audit_models.py writes results/model_audit.json and figures/rp1_*.png. mjwarp_check.py runs the model in MuJoCo Warp on a GPU and writes results/mjwarp_check.json. policy_runner.py (Rp1Simulation) runs an ONNX policy; eval_policy.py writes results/policy_eval.json and a trace .npz, which rerun_log.py turns into rp1_24dof_walk.rrd. slurms/rp1_train.sh trains and exports on a GPU: train_report.py writes results/train_proof.json, and the new exported/policy.onnx goes to eval_policy.py." width="920">
+</p>
+
+*Read from left to right. The frame holds the RoboParty files that the lesson reads at run time; all scripts to the right of it are ours, and the new exported policy goes up into the evaluation.*
 
 The control loop of `Rp1Simulation` follows the deploy node of `roboparty_inference`.
 `I:` means `roboparty_inference/`. One loop pass is one control period.

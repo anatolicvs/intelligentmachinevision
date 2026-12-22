@@ -426,6 +426,133 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Model rows link neighbor knots",
+         r"Every model equation $x_{k+1} = A_k x_k + B_k u_k$ holds the unknowns of the knots $k$ and $k+1$ only."),
+        ("T2", "Positive definite means positive quadratic form",
+         r"A symmetric matrix $M$ is positive definite exactly when $v^\top M v > 0$ for every vector $v \ne 0$."),
+        ("T3", "CG error bound from kappa",
+         r"For a symmetric positive definite $M$, CG obeys $\lVert e_k \rVert_M \le 2\,q^k\,\lVert e_0 \rVert_M$ "
+         r"with $q = (\sqrt{\kappa} - 1)/(\sqrt{\kappa} + 1)$ (Nocedal and Wright, chapter 5)."),
+        ("T4", "Eigenvalues pass through matrix polynomials",
+         r"If $A v = \mu v$, then $(I + A)\,v = (1 + \mu)\,v$ and $(I - A^2)\,v = (1 - \mu^2)\,v$."),
+        ("T5", "Similar matrices share eigenvalues",
+         r"For every invertible $X$, the matrices $X^{-1} A X$ and $A$ have the same eigenvalues."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "Schur matrix: tridiagonal, positive definite", ["T1", "T2"]),
+        ("K", "CG count grows like root kappa", ["S", "T3"]),
+        ("J", "Stair folds each pair of mu", ["S", "T4", "T5"]),
+        ("H", "Stair form halves the CG count", ["K", "J"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A symmetric 2x2 matrix M has the eigenvalues 4 and −1. Which signs can vᵀMv take?",
+         "Both signs", ["Only positive", "Only negative"],
+         r"Along the eigenvector of $-1$, $v^\top M v = -v^\top v < 0$. Along the eigenvector of 4 it is positive. "
+         "So M is not positive definite (T2). The trap is to look only at the larger eigenvalue or at the trace 3. "
+         "If this was new, read [Schur complements](../math_for_robotics/05_schur_complement.py), section 1."),
+        ("footing", "A symmetric positive definite matrix has the eigenvalues 0.5, 2 and 8. What is its spread κ?",
+         "16", ["4", "7.5", "8"],
+         r"$\kappa = \lambda_{\max} / \lambda_{\min} = 8 / 0.5 = 16$. "
+         "The answer 7.5 takes the difference, not the ratio. The answer 4 divides by the wrong eigenvalue. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 3."),
+        ("footing", "A v = 0.5 v. What is (I − A²) v?",
+         "0.75 v", ["0.25 v", "0.5 v", "1.25 v"],
+         r"$A^2 v = A\,(0.5\,v) = 0.25\,v$, so $(I - A^2)\,v = v - 0.25\,v = 0.75\,v$ (T4). "
+         "The answer 0.25 v forgets the identity. The answer 1.25 v flips the sign of the square. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 2."),
+        (1, "The cart has n = 2 states and N = 10 steps. How many negative eigenvalues does the KKT matrix have?",
+         "22", ["0", "20", "11"],
+         r"One for each multiplier: $(N + 1)\,n = 11 \cdot 2 = 22$ (second derivation). "
+         "The answer 20 forgets knot 0: block row 0 of C fixes the start state with its own multipliers. "
+         "The answer 0 treats the KKT matrix like a cost matrix."),
+        (1, "N = 10. How many blocks that are not zero does an inner block row of M hold?",
+         "3", ["2", "1", "11"],
+         r"Model row $k+1$ shares $x_k$ with row $k$ and $x_{k+1}$ with row $k+2$ (T1). "
+         "Rows further apart share no unknown, so their block is zero. "
+         r"The answer 11 expects $G^{-1}$ to fill $M$. But $G^{-1}$ is block diagonal, so it links nothing new."),
+        (2, "You make the time step Δt smaller. What happens to the spread κ of M?",
+         "It grows", ["It shrinks", "It stays the same"],
+         r"A finer step couples neighbor knots more strongly, and $\mu_{\max}$ moves towards 1. "
+         r"On the cart with $N = 60$, $\kappa$ grows from 66 at 0.5 s to about 7000 at 0.02 s. "
+         "The trap is to read a smaller step as an easier problem."),
+        (2, "κ = 100. You ask for 3 more digits: d goes from 6 to 9. How many more iterations does the estimate give?",
+         "About 35", ["3", "About 15", "About 69"],
+         r"$k_\epsilon \approx \tfrac{1}{2}\sqrt{\kappa}\,\ln(2/\epsilon)$. Three digits add "
+         r"$\tfrac{1}{2} \cdot 10 \cdot \ln 10^3 \approx 34.5$. "
+         "The answer 15 uses the logarithm to base 10 in place of ln. The answer 69 forgets the factor 1/2."),
+        (3, "Block Jacobi gives PM the eigenvalues 1.9 and 0.1, from μ = ±0.9. What does the stair form give?",
+         "0.19, twice", ["0.81, twice", "1.9 and 0.1"],
+         r"The stair form gives $1 - \mu^2$ (T4). Both $+0.9$ and $-0.9$ give $1 - 0.81 = 0.19$: the pair folds into one value. "
+         r"The answer 0.81 is $\mu^2$ and forgets the $1 -$. The answer 1.9 and 0.1 treats the stair form as block Jacobi."),
+        (3, "Near μ_max = 1, the stair form cuts κ by about 4. What does that do to the CG count?",
+         "It halves", ["It falls to a quarter", "It stays the same"],
+         r"The count grows like $\sqrt{\kappa}$ (section 2), and a quarter of $\kappa$ halves $\sqrt{\kappa}$. "
+         "At the start values of section 3, PCG needs 52 iterations with block Jacobi and 26 with the stair form. "
+         "The answer a quarter mixes up the spread with the count."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_schur_blocks_equal_the_dense_definition():
     # The block formulas against C G^-1 C' and C G^-1 g - c from the dense matrices.
     # Seeded: the same 6 random problems at every run, so the test cannot fail by chance.
@@ -594,6 +721,52 @@ def test_exact_preconditioner_needs_one_iteration():
     assert run["iterations"] == 1 and np.max(np.abs(run["x"] - exact)) < 1e-9 * np.max(np.abs(exact))
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: eigenvalues 4 and -1 give v'Mv both signs; the spread of 0.5, 2, 8 is 16; A v = 0.5 v gives
+    # (I - A^2) v = 0.75 v. A fixed rotation hides the eigenvectors, so the test is deterministic.
+    c, s = math.cos(0.7), math.sin(0.7)
+    Rot = np.array([[c, -s], [s, c]])
+    M = Rot @ np.diag([4.0, -1.0]) @ Rot.T
+    assert np.allclose(spectrum(M), [-1.0, 4.0])
+    assert Rot[:, 0] @ M @ Rot[:, 0] > 0.0 > Rot[:, 1] @ M @ Rot[:, 1]
+    assert abs(condition(spectrum(np.diag([0.5, 2.0, 8.0]))) - 16.0) < 1e-12
+    A = Rot @ np.diag([0.5, 3.0]) @ Rot.T
+    assert np.allclose((np.eye(2) - A @ A) @ Rot[:, 0], 0.75 * Rot[:, 0])
+    # Section 1: N = 10 gives 22 negative KKT eigenvalues; each inner block row of M holds 3 blocks, the ends 2.
+    s1 = section_1(10, 1.0)
+    assert s1["negative"] == 22
+    blocks = (np.abs(s1["M"]).reshape(11, 2, 11, 2).sum(axis=(1, 3)) > 0).sum(axis=1)
+    assert list(blocks) == [2] + [3] * 9 + [2]
+    # Section 2: kappa grows as dt shrinks, from 66 at 0.5 s to about 7000 at 0.02 s, and mu_max moves towards 1.
+    kappas = [row["kappa"] for row in sweep_2()]  # dt_grid runs from 0.02 s up to 0.5 s
+    assert np.all(np.diff(kappas) < 0.0) and round(kappas[-1]) == 66 and abs(kappas[0] - 7000.0) < 100.0
+    mu_max = [np.abs(coupling(sy["diag"], sy["lower"])).max()
+              for sy in (schur_system(cart_problem(60, dt, numbers()["r"])) for dt in (0.02, 0.5))]
+    assert mu_max[0] > mu_max[1]
+    # Section 2: at kappa = 100, three more digits add 34.5 iterations; base 10 gives 15, no factor 1/2 gives 69.
+    extra = iteration_estimate(100.0, 1e-9) - iteration_estimate(100.0, 1e-6)
+    assert abs(extra - 34.54) < 0.01 and round(5.0 * math.log10(1e3)) == 15 and round(2.0 * extra) == 69
+    # Section 3: mu = +-0.9 give the stair eigenvalue 0.19 twice; a quarter of kappa halves the estimate;
+    # at the start values N = 25, dt = 0.2 the counts are 52 (block Jacobi) and 26 (stair).
+    assert abs((1.0 - 0.9**2) - 0.19) < 1e-12 and abs((1.0 - (-0.9) ** 2) - 0.19) < 1e-12
+    assert abs(iteration_estimate(25.0, 1e-6) / iteration_estimate(100.0, 1e-6) - 0.5) < 1e-12
+    s3 = section_3(25, numbers()["dt"])
+    assert s3["Jacobi"]["iterations"] == 52 and s3["stair"]["iterations"] == 26
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -651,20 +824,65 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. From the KKT system to the Schur system
 
     One MPC solve asks one question. Which step $\delta z$ of all states and inputs lowers the cost and keeps the model true?
     For a quadratic cost and a linear model, the answer is one linear system: the KKT system (paper, equation 4).
-    $G$ holds the cost blocks, and $C$ holds the model equations. This matrix has negative eigenvalues, so CG cannot solve it.
+    $G$ holds the cost blocks, and $C$ holds the model equations. This matrix has negative eigenvalues.
+    CG needs a positive definite matrix (T2, T3), so CG cannot solve it. Can a smaller system get rid of the negative eigenvalues?
 
     $G$ is block diagonal, so $G^{-1}$ is cheap. Solve the first block row for $\delta z$ and put it into the second row.
     Only the multipliers $\lambda$ stay (paper, equation 5):
 
     $$M\lambda = b, \qquad M = C\, G^{-1} C^\top, \qquad b = C\, G^{-1} g - c.$$
 
-    $M$ is symmetric, positive definite and block tridiagonal.
-    Block row $k+1$ touches only the knots $k$ and $k+1$ (paper, equations 6 and 7):
+    $M$ is symmetric, positive definite (T2, second derivation) and block tridiagonal.
+    Each model equation holds two neighbor knots (T1).
+    So block row $k+1$ touches only the knots $k$ and $k+1$ (paper, equations 6 and 7):
 
     $$\theta_k = A\, Q_k^{-1} A^\top + B\, R_k^{-1} B^\top + Q_{k+1}^{-1}, \qquad \phi_k = -A\, Q_k^{-1}.$$
 
@@ -819,16 +1037,30 @@ def _(kkt_widget, mo, s1):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_schur = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_schur])
+    return (check_schur,)
+
+
+@app.cell(hide_code=True)
+def _(check_schur, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_schur.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s = numbers()
     _dim = 2 * (_s["n_2"] + 1)
     mo.md(rf"""
     ## 2. Conjugate gradient and the spread $\kappa$
 
+    Section 1 left a positive definite system with block rows. How fast can a GPU solve it?
     Conjugate gradient (CG) never changes the matrix. Each iteration needs one product $M p$ and two sums over all entries
     (paper, algorithm 1). The product has the block form, so all knots compute their rows at the same time.
     So the number of iterations decides the solve time.
 
-    The spread $\kappa = \lambda_{{\max}} / \lambda_{{\min}}$ of the eigenvalues of $M$ gives a bound on the error.
+    The spread $\kappa = \lambda_{{\max}} / \lambda_{{\min}}$ of the eigenvalues of $M$ gives a bound on the error (T3).
     The source of the bound is Nocedal and Wright, *Numerical Optimization*, 2006, chapter 5.
     Set the bound equal to $\epsilon$ and solve for $k$: that gives the estimate in the second line.
     The derivation below shows the step. In exact arithmetic, CG also ends after at most one iteration for each unknown (lesson, stage 3).
@@ -978,15 +1210,30 @@ def _(cg_widget, mo, s2):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_cg = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_cg])
+    return (check_cg,)
+
+
+@app.cell(hide_code=True)
+def _(check_cg, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_cg.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Preconditioners: block Jacobi and the symmetric stair
 
+    Section 2 showed that the iteration count grows like $\sqrt{\kappa}$. A fine time step makes $\kappa$ large.
+    Can we shrink $\kappa$ and keep the solution?
     A preconditioner $P$ is a cheap matrix close to $M^{-1}$. PCG works on $P M$, so the spread $\kappa(PM)$ counts.
     On a GPU, the product with $P$ must have the same block form as the product with $M$.
     Split $M = D + O$: $D$ holds the diagonal blocks and $O$ the neighbor blocks (Bu and Plancher, section IV; paper, equation 8).
 
     Let $\mu$ be an eigenvalue of $D^{-1/2} O D^{-1/2}$. It measures how strongly neighbor knots couple, and $|\mu| < 1$.
-    Block Jacobi gives $P M$ the eigenvalues $1 + \mu$. The stair form gives $1 - \mu^2$.
+    Block Jacobi gives $P M$ the eigenvalues $1 + \mu$. The stair form gives $1 - \mu^2$ (T4, T5).
     The values $\mu$ come in pairs $+\mu$ and $-\mu$, so the stair form folds each pair into one value.
     The spread falls by the factor $(1 + \mu_{\max})^2 / (1 - \mu_{\min}^2)$.
     Here $\mu_{\max}$ and $\mu_{\min}$ are the largest and the smallest $|\mu|$.
@@ -1123,15 +1370,30 @@ def _(mo, pre_widget, s3):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_stair = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_stair])
+    return (check_stair,)
+
+
+@app.cell(hide_code=True)
+def _(check_stair, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_stair.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the Schur system and its blocks": mo.md(r"""
+            Why eliminate $\delta z$? $G$ is block diagonal, so $G^{-1}$ needs only one small inverse for each knot.
             The KKT system has two block rows: $-G\,\delta z + C^\top \lambda = g$ and $-C\,\delta z = c$.
             The first row gives the way back, $\delta z = -G^{-1}(g - C^\top \lambda)$.
             Put it into the second row: $C\, G^{-1} (g - C^\top \lambda) = c$. Thus
 
             $$C\, G^{-1} C^\top \lambda = C\, G^{-1} g - c.$$
 
+            Why only neighbor blocks? Each model equation holds two neighbor knots (T1).
             Block row $k+1$ of $C$ holds $-A_k$ at $x_k$, $-B_k$ at $u_k$ and $I$ at $x_{k+1}$. Block row 0 holds $I$ at $x_0$.
             $G^{-1}$ has the blocks $Q_k^{-1}$ and $R_k^{-1}$. Multiply two block rows of $C$ through $G^{-1}$:
             row $k+1$ with itself gives $\theta_k = A_k Q_k^{-1} A_k^\top + B_k R_k^{-1} B_k^\top + Q_{k+1}^{-1}$.
@@ -1142,16 +1404,19 @@ def _(mo):
             The test `test_schur_plan_equals_the_riccati_plan` compares the plan with the Riccati recursion of the LQR notebook.
             """),
             "Derivation: why M is positive definite and the KKT matrix is not": mo.md(r"""
+            Why look at $v^\top M v$? Positive definite means $v^\top M v > 0$ for every $v \ne 0$ (T2).
             For any vector $v \ne 0$: $v^\top M v = \| G^{-1/2} C^\top v \|^2 \ge 0$.
             The value is zero only if $C^\top v = 0$. The rows of $C$ are independent, because each block row
             holds an identity block at its own knot. So $M$ is positive definite.
 
+            Why factor the KKT matrix? A factored form shows its eigenvalue signs without computing them.
             The KKT matrix factors as $L\, \operatorname{diag}(G, -M)\, L^\top$ with $L = \begin{bmatrix} I & 0 \\ C G^{-1} & I \end{bmatrix}$.
             Multiply it out to check. Sylvester's law of inertia says: such a product keeps the number of negative eigenvalues.
             $-M$ has $(N+1)\,n$ of them, one for each multiplier. So the KKT matrix has exactly as many.
             The test `test_kkt_has_one_negative_eigenvalue_for_each_multiplier` counts them.
             """),
             "Derivation: the iteration estimate from the bound": mo.md(r"""
+            Why solve the bound for $k$? The iteration count, not the error, sets the solve time (T3, section 2).
             Write $q = (\sqrt{\kappa} - 1)/(\sqrt{\kappa} + 1)$ and $x = 1/\sqrt{\kappa}$. The bound $2 q^k$ reaches $\epsilon$ at
 
             $$k_\epsilon = \frac{\ln(2/\epsilon)}{\ln(1/q)}, \qquad \ln\frac{1}{q} = \ln\frac{1 + x}{1 - x} = 2 \operatorname{artanh} x.$$
@@ -1165,12 +1430,14 @@ def _(mo):
             The test `test_cg_error_stays_below_the_kappa_bound` checks the bound itself on the cart, for each preconditioner.
             """),
             "Derivation: the spectra of block Jacobi and of the stair form": mo.md(r"""
+            Why multiply $P$ by $M$? PCG works on $P M$, so the eigenvalues of $P M$ set the count.
             With $M = D + O$: $P_{\text{Jacobi}} M = I + D^{-1} O$.
             For the stair form, $P_{\text{stair}} M = (D^{-1} - D^{-1} O D^{-1})(D + O) = I - (D^{-1} O)^2$.
-            $D^{-1} O$ has the same eigenvalues $\mu$ as $D^{-1/2} O D^{-1/2}$. So the two spectra are $1 + \mu$ and $1 - \mu^2$.
+            $D^{-1} O = D^{-1/2} \big(D^{-1/2} O D^{-1/2}\big) D^{1/2}$ has the same eigenvalues $\mu$ as $D^{-1/2} O D^{-1/2}$ (T5).
+            So the two spectra are $1 + \mu$ and $1 - \mu^2$ (T4).
 
-            Flip the sign of every second block of a vector. This keeps $D$ and turns $O$ into $-O$.
-            So $\mu$ and $-\mu$ are both eigenvalues, and $1 - \mu^2$ comes twice.
+            Why do the values come in pairs? Flip the sign of every second block of a vector. This keeps $D$ and turns $O$ into $-O$.
+            The flip is its own inverse, so $\mu$ and $-\mu$ are both eigenvalues (T5), and $1 - \mu^2$ comes twice.
             $M$ is positive definite, so $1 + \mu > 0$ for all $\mu$, and thus $|\mu| < 1$.
             So the stair spectrum lies between 0 and 1 (Bu and Plancher, theorem 4.3).
             Let $\mu_{\max}$ and $\mu_{\min}$ be the largest and the smallest $|\mu|$.

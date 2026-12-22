@@ -25,16 +25,11 @@ Commit `4fd026999f64dc280c3e9de96d48d3a4527e211b` (2026-10-22), Apache-2.0. See 
 The model holds what never changes. The data holds the state and everything computed from it.
 Functions read the model and write the data. Nothing updates by itself.
 
-```mermaid
-flowchart LR
-    X["MJCF text<br/>(XML, cell 4)"] -->|"MjModel.from_xml_string<br/>(compiler)"| M["MjModel<br/>constants: ngeom, opt.timestep, geom_rgba"]
-    M -->|"MjData(model)"| D["MjData<br/>state: time, qpos, qvel, ctrl<br/>derived: geom_xpos, contact, sensordata"]
-    D -->|"mj_kinematics / mj_forward<br/>(time stays)"| D2["MjData<br/>derived values filled"]
-    D -->|"mj_step<br/>(time + timestep)"| D3["MjData<br/>next state"]
-    D2 -->|"Renderer.update_scene(data)"| S["mjvScene<br/>visual geoms"]
-    D3 -->|"Renderer.update_scene(data)"| S
-    S -->|"Renderer.render()"| P["pixels: RGB, depth or segmentation"]
-```
+<p align="center">
+  <img src="assets/flow_fun-mujoco-model-data.png" alt="The MJCF text (XML, cell 4) goes through the compiler, MjModel.from_xml_string, into MjModel: the constants such as ngeom, opt.timestep and geom_rgba. MjData(model) makes MjData: the state (time, qpos, qvel, ctrl) and the derived values (geom_xpos, contact, sensordata). mj_kinematics or mj_forward fills the derived values and keeps the time; mj_step gives the next state at time + timestep. Renderer.update_scene(data) turns either MjData into the mjvScene of visual geoms, and Renderer.render() gives the pixels: RGB, depth or segmentation." width="920">
+</p>
+
+*Read from left to right. mj_forward fills the derived values at the same time; mj_step, the arrow down, moves the time ahead. Renderer.update_scene takes either MjData to the scene.*
 
 Sources: cells 5, 6, 21, 25, 29, 35 and 30.
 
@@ -118,34 +113,22 @@ The column "Test" names a function in [`tests/test_mujoco_basics.py`](tests/test
 
 `mj_forward` computes everything for the current instant. `mj_step` also moves time ahead.
 
-```mermaid
-flowchart TD
-    A["state: qpos, qvel, ctrl"] --> K["positions of bodies and geoms<br/>(mj_kinematics, cell 26)"]
-    K --> C["contacts<br/>(data.contact, cell 71)"]
-    C --> F["forces: actuators, damping, gravity, contacts<br/>(cells 71, 77)"]
-    F --> Q["accelerations qacc<br/>(cell 71)"]
-    Q --> E["sensors and energy<br/>(cells 61, 77)"]
-    E -->|"mj_forward ends here (cell 29)"| H["all values for this instant"]
-    E -->|"mj_step continues (cell 35)"| I["integrator: Euler, RK4, implicitfast<br/>(cell 49)"]
-    I --> N["next state at time + timestep"]
-```
+<p align="center">
+  <img src="assets/flow_fun-mujoco-forward-step.png" alt="From the state (qpos, qvel, ctrl), MuJoCo computes the positions of the bodies and geoms (mj_kinematics, cell 26), the contacts (data.contact, cell 71), the forces of the actuators, damping, gravity and contacts (cells 71, 77), the accelerations qacc (cell 71), and the sensors and energy (cells 61, 77). mj_forward ends here with all values for this instant (cell 29). mj_step continues (cell 35) with the integrator, Euler, RK4 or implicitfast (cell 49), to the next state at time + timestep." width="920">
+</p>
+
+*Read the top row from left to right, then down: mj_forward stops at the tile on the left, mj_step goes on to the right through the integrator.*
 
 The order of the boxes is ours. It follows the MuJoCo documentation, chapter "Computation".
 The notebook states only the two ends: `mj_forward` up to the accelerations, `mj_step` one step further.
 
 ### 3.2 How the runner runs the notebook
 
-```mermaid
-flowchart LR
-    NB["tutorial.ipynb<br/>97 cells, 49 code cells"] --> T["transform each code cell<br/>(the upstream file only: drop ! and % lines)"]
-    T --> X["exec in one namespace<br/>(like one Jupyter kernel)"]
-    X --> MP["mediapy.show_* patched:<br/>write PNG and MP4"]
-    X --> PL["Matplotlib figures:<br/>savefig at the end of the cell"]
-    MP --> RD[("run directory<br/>media/")]
-    PL --> RD
-    X --> RJ[("report.json<br/>status, time, error per cell")]
-    RJ --> GM[("gallery.md")]
-```
+<p align="center">
+  <img src="assets/flow_fun-mujoco-runner.png" alt="tutorial.ipynb has 97 cells, 49 of them code cells. The runner transforms each code cell (the upstream file only: it drops the ! and % lines) and runs it with exec in one namespace, like one Jupyter kernel. A patched mediapy.show_* writes PNG and MP4 files, and Matplotlib figures are saved with savefig at the end of the cell; both go to the run directory media/. report.json holds the status, the time and the error of each cell, and gives gallery.md." width="870">
+</p>
+
+*Read from left to right: each code cell is transformed and run; its pictures go to the run directory, and its status goes to the report and the gallery.*
 
 Our copy of the notebook installs nothing. Two of its cells differ from the upstream notebook:
 

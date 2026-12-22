@@ -15,15 +15,11 @@ The random numbers matter most: every filter of this course (particle filter, MC
 | Time | About 30 minutes |
 | After this sheet | You can plot a function, draw seeded samples and judge a sample mean with its standard error. |
 
-```mermaid
-flowchart LR
-    A[Read the task in this README] --> B[Fill in exercise.py]
-    B --> C[check.py run --sheet 00]
-    C -->|OPEN or FAIL| B
-    C -->|DONE| D[run.py --target exercise]
-    D --> E[Compare with figures/ and solution.py]
-    E --> F[Answer the teach-back questions]
-```
+<p align="center">
+  <img src="assets/flow_mr-s00-workflow.png" alt="Read the task in this README, fill in exercise.py and run check.py run --sheet 00. OPEN or FAIL sends you back to exercise.py; DONE lets you run run.py --target exercise. Compare the result with figures/ and solution.py, then answer the teach-back questions." width="920">
+</p>
+
+*Read from left to right; the arrow under the row sends an OPEN or FAIL result back to exercise.py.*
 
 ## Prerequisites
 

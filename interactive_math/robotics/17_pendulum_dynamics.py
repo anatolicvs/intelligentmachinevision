@@ -350,6 +350,148 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Newton: torques set the acceleration",
+         "About a fixed pivot, inertia times angular acceleration equals the sum of the torques. "
+         "A torque is a force times its lever arm."),
+        ("T2", "Energy: kinetic plus potential",
+         r"The energy of a point mass is $\tfrac12 m v^2 + m g h$, with its speed $v$ and its height $h$ "
+         "above a fixed level."),
+        ("T3", "Slope of sin is cos",
+         r"The derivative of $\sin\theta$ is $\cos\theta$, and the derivative of $\cos\theta$ is $-\sin\theta$."),
+        ("T4", "Real part sets growth or decay",
+         r"As $t$ grows, $e^{\lambda t}$ shrinks to 0 when the real part of $\lambda$ is negative. "
+         "It grows without bound when that real part is positive."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("M", "Equation of motion, mass cancels", ["T1"]),
+        ("R", "Rest angles where sin is ul/g", ["M"]),
+        ("E", "Damping only removes energy", ["M", "T2", "T3"]),
+        ("L", "Linear model near a rest", ["R", "T3"]),
+        ("S", "Eigenvalue signs at the rests", ["L", "T4"]),
+        ("G", "Bottom returns, upright falls", ["S", "E"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Near θ = 180°, write θ = 180° + δ with a small δ in radians. Which line is closest to sin θ?",
+         "sin θ ≈ −δ", ["sin θ ≈ +δ", "sin θ ≈ 0"],
+         r"At $180^\circ$ the sine is $0$, and its slope is $\cos 180^\circ = -1$. So $\sin(180^\circ + \delta) \approx -\delta$. "
+         r"The answer $+\delta$ copies the line near $0^\circ$, where the slope is $+1$. "
+         "The answer 0 keeps the value and drops the slope. "
+         "If this was new, read [Derivatives, Jacobians and linearization](../foundations/03_derivatives_jacobians.py), "
+         "section 1."),
+        ("footing", "A 2x2 matrix has the trace −1 and the determinant −6. What are its eigenvalues?",
+         "2 and −3", ["−2 and 3", "−1 and −6"],
+         r"The eigenvalues add up to the trace and multiply to the determinant: $2 + (-3) = -1$ and $2 \cdot (-3) = -6$. "
+         r"The answer $-2$ and $3$ flips the sign of the sum. "
+         r"The answer $-1$ and $-6$ takes the trace and the determinant themselves. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 2."),
+        ("footing", "A system has the poles s = −0.5 ± 3i. What does its error do over time?",
+         "It swings and fades to 0", ["It swings with a constant size", "It grows without bound",
+                                      "It fades without a swing"],
+         r"Each pole adds a term $e^{st}$. The real part $-0.5$ is negative, so the size $e^{-0.5\,t}$ fades. "
+         "The imaginary part 3 makes the swing. "
+         "The answer with a constant size reads only the imaginary part. "
+         "If this was new, read [PID control](14_pid_control.py), section 2."),
+        (1, "A heavy and a light bob hang on equal rods, with the same b and u. Which one swings faster?",
+         "They swing alike", ["The heavy bob swings faster", "The light bob swings faster"],
+         r"Gravity tips the bob with $m g l \sin\theta$, and its inertia is $m l^2$ (T1). "
+         r"Both grow with $m$, so $m$ cancels from $\ddot\theta$. "
+         "A heavy bob gets a larger pull, but it also resists the turn more. "
+         "The answer with the heavy bob counts the pull and forgets the inertia."),
+        (1, "The motor input gives u l / g = 0.5. At which angles can the pendulum rest?",
+         "30° and 150°", ["30° only", "0° and 180°"],
+         r"At rest $\dot\theta = 0$ and $\ddot\theta = 0$, so $\sin\theta^* = u\,l/g = 0.5$. "
+         r"Two angles have this sine: $30^\circ$ and $150^\circ$. "
+         r"The answer $30^\circ$ only forgets the upper rest angle near the top. "
+         r"The angles $0^\circ$ and $180^\circ$ are the rest angles without a motor input."),
+        (2, "No damping, a 1 m rod. Which kicks at the bottom carry the bob over the top?",
+         "Above 6.26 rad/s", ["Above 4.43 rad/s", "Above 3.13 rad/s"],
+         r"The top lies $2l$ above the bottom, so the bob needs $E_{\text{top}} = 2 m g l$ (T2). "
+         r"From $\tfrac12 m l^2 \dot\theta^2 > 2 m g l$ follows $\dot\theta(0) > 2\sqrt{g/l} = 6.26$ rad/s. "
+         "The answer 4.43 rad/s lifts the bob only to the height of the pivot. "
+         r"The answer 3.13 rad/s is $\sqrt{g/l}$, the angular frequency of small swings."),
+        (2, "Damping b = 0.2 1/s acts, and the motor is off. What does the energy E(t) do along the run?",
+         "It falls and never rises", ["It falls and rises with each swing", "It falls at a steady rate",
+                                      "It stays constant"],
+         r"Section 2 gives $\dot E = -m l^2 b\,\dot\theta^2 \le 0$ for $u = 0$. So $E$ never rises. "
+         r"The loss rate goes with $\dot\theta^2$: largest near the bottom, zero at each turning point. "
+         "The answer with each swing mixes up the total energy with one of its two parts. "
+         "The kinetic and the potential part trade back and forth, but their sum only falls."),
+        (3, "Can a large damping rate b make the upright pendulum stable?",
+         "No, one eigenvalue stays positive", ["Yes, any b above 0 is enough", "Yes, once b passes 2√(g/l)"],
+         r"At the top the product of the two eigenvalues is $\det A = -g/l < 0$. "
+         r"So one eigenvalue is positive for every $b$, and its term grows (T4). "
+         r"At $l = 1$ m and $b = 15\ \text{s}^{-1}$, $\lambda_1 = 0.63\ \text{s}^{-1}$ is still positive. "
+         r"The value $2\sqrt{g/l}$ is the critical damping of the bottom, where its swing stops. It does not help the top."),
+        (3, "A 1 kg bob stands upright on a 0.5 m rod, with damping b > 0. Which joint stiffness k holds it there?",
+         "Above 4.91 N m/rad", ["Above 9.81 N m/rad", "Above 19.62 N m/rad"],
+         r"Gravity tips the bob with $m g l\,\delta$, and the spring pushes back with $k\,\delta$. "
+         r"The spring wins for $k > m g l = 1 \cdot 9.81 \cdot 0.5 = 4.905$ N m/rad. "
+         r"The answer 9.81 forgets the lever arm $l$. "
+         r"The answer 19.62 is $\kappa = g/l$ in $\text{s}^{-2}$: the stiffness over the inertia, not $k$ itself."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_rk4_period_matches_the_elliptic_integral():
     # Independent route: the time between upward zero crossings of an undamped RK4 run.
     # RK4 at dt = 2 ms gives periods within about 2e-9 of the closed form; 1e-6 still fails a 0.01 % error.
@@ -640,6 +782,70 @@ def test_wrap_deg_matches_atan2():
     assert -1e-9 < wrap_deg(-1e-12) < 0.0
 
 
+@app.function
+def test_quiz_answers():
+    s = notebook_settings()
+    g, dt = s["g"], s["dt"]
+    # Footing: sin has the value 0 and the slope -1 at 180 degrees (central difference). The top matrix with
+    # g/l = 6 and b = 1 has the trace -1, the determinant -6 and the eigenvalues 2 and -3. The bottom with
+    # g/l = 9.25 and b = 1 has the poles -0.5 +- 3i: its response swings and fades. Deterministic.
+    h = 1e-6
+    assert abs((math.sin(math.pi + h) - math.sin(math.pi - h)) / (2.0 * h) + 1.0) < 1e-8 and abs(math.sin(math.pi)) < 1e-15
+    A = jacobian(math.pi, g / 6.0, 1.0, g)
+    assert abs(float(np.trace(A)) + 1.0) < 1e-12 and abs(float(np.linalg.det(A)) + 6.0) < 1e-12
+    assert np.allclose(sorted(np.linalg.eigvals(A).real), [-3.0, 2.0])
+    assert np.allclose([z.real for z in eigenvalues(g / 6.0, 1.0, g, top=True)], [2.0, -3.0])
+    assert abs(eigenvalues(g / 9.25, 1.0, g, top=False)[0] - complex(-0.5, 3.0)) < 1e-12
+    t = np.linspace(0.0, 20.0, 2001)
+    d = linear_response(1.0, g / 9.25, 1.0, g, t)
+    assert np.count_nonzero(np.diff(np.sign(d))) > 10 and float(np.max(np.abs(d[t > 15.0]))) < 1e-3
+    # Section 1: the torque balance divided by the inertia gives the same acceleration for two masses, with
+    # c = b m l^2 and tau = u m l^2. u l / g = 0.5 gives the rest angles 30 and 150 degrees; u = 0 gives 0 and 180.
+    l, b, u = 0.8, 0.4, 2.0
+    for theta, omega in [(0.7, -1.2), (2.5, 3.0)]:
+        for m in (0.5, 3.0):
+            torque = -m * g * l * math.sin(theta) - b * m * l * l * omega + u * m * l * l
+            assert abs(torque / (m * l * l) - angular_acceleration(theta, omega, l, b, u, g)) < 1e-12
+    for l in (1.0, 2.0):
+        rest = equilibria(l, 0.5 * g / l, g)
+        assert np.allclose([math.degrees(a) for a in rest], [30.0, 150.0])
+        assert all(abs(angular_acceleration(a, 0.0, l, 0.3, 0.5 * g / l, g)) < 1e-12 for a in rest)
+    assert np.allclose(equilibria(1.0, 0.0, g), [0.0, math.pi])
+    # Section 2: at l = 1 m the kick 2 sqrt(g/l) is 6.26 rad/s. The kick sqrt(2 g/l) = 4.43 rad/s carries the
+    # energy m g l: just enough to reach the height of the pivot. sqrt(g/l) = 3.13 rad/s.
+    assert f"{kick_to_reach_the_top(1.0, g):.2f}" == "6.26"
+    assert f"{math.sqrt(2.0 * g):.2f}" == "4.43" and f"{math.sqrt(g):.2f}" == "3.13"
+    assert abs(float(energy(0.0, math.sqrt(2.0 * g), 1.0, 1.0, g)) - float(energy(0.5 * math.pi, 0.0, 1.0, 1.0, g))) < 1e-12
+    # With b = 0.2 and no motor, E of a run never rises, and its loss rate is far from steady.
+    run = simulate(0.0, 8.0, 1.0, 0.2, 0.0, g, dt, s["t_end"])
+    assert float(np.max(np.diff(energy(run["theta"], run["omega"], 1.0, 1.0, g)))) <= 1e-12
+    rate = energy_rate(run["omega"], 1.0, 1.0, 0.2, 0.0)
+    assert float(np.max(rate)) <= 0.0 and float(np.max(rate)) > 0.01 * float(np.min(rate))
+    # Section 3: at l = 1 m the top keeps a positive eigenvalue on a grid of b up to 15 (0.63 at b = 15).
+    # The critical damping of the bottom is 2 sqrt(g/l). A 1 kg bob on 0.5 m needs k > m g l = 4.905 N m/rad;
+    # m g = 9.81 and g/l = 19.62 are the traps. With b = 0.5 the top is stable 5 % above the bound, not 5 % below.
+    assert all(eigenvalues(1.0, float(bb), g, top=True)[0].real > 0.0 for bb in np.linspace(0.0, 15.0, 151))
+    assert f"{eigenvalues(1.0, 15.0, g, top=True)[0].real:.2f}" == "0.63"
+    assert abs(critical_damping(1.0, g) - 2.0 * math.sqrt(g)) < 1e-12
+    assert f"{holding_stiffness(1.0, 0.5, g):.3f}" == "4.905" and f"{holding_stiffness(1.0, 0.5, g):.2f}" == "4.91"
+    assert f"{1.0 * g:.2f}" == "9.81" and f"{g / 0.5:.2f}" == "19.62"
+    for ratio, stable in [(1.05, True), (0.95, False)]:
+        pair = top_eigenvalues_with_spring(0.5, 0.5, g, ratio * holding_stiffness(1.0, 0.5, g) / (1.0 * 0.5**2))
+        assert (max(z.real for z in pair) < 0.0) == stable
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -683,24 +889,70 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _s = notebook_settings()
     mo.md(rf"""
     ## 1. The equation of motion: gravity pulls with $\sin\theta$
 
+    A joint motor lifts a link against gravity. How does the link move under gravity, friction and the motor?
+    Newton's law for rotation (T1) answers this. So collect the inertia and the torques.
     A bob of mass $m$ hangs on a massless rod of length $l$. Its inertia about the pivot is $m l^2$.
     Gravity pulls the bob down, but only the part across the rod turns it.
     That part gives the torque $-m g l \sin\theta$.
     The joint adds a friction torque $-c\,\dot\theta$ and a motor torque $\tau$.
-    Inertia times angular acceleration equals the sum of the torques:
+    Inertia times angular acceleration equals the sum of the torques (T1):
 
     $$m l^2\,\ddot\theta = -m g l \sin\theta - c\,\dot\theta + \tau.$$
 
-    Divide by $m l^2$. Call $b = c/(m l^2)$ the damping rate and $u = \tau/(m l^2)$ the motor input:
+    Which numbers decide the motion? Divide by $m l^2$ to find out.
+    Call $b = c/(m l^2)$ the damping rate and $u = \tau/(m l^2)$ the motor input:
 
     $$\ddot\theta = -\frac{{g}}{{l}}\sin\theta - b\,\dot\theta + u.$$
 
     The mass cancels from the gravity term.
-    The pendulum can rest where $\dot\theta = 0$ and $\ddot\theta = 0$, so where $\sin\theta^* = u\,l/g$.
+    Where can the pendulum rest? Rest needs $\dot\theta = 0$ and $\ddot\theta = 0$, so $\sin\theta^* = u\,l/g$.
     These angles $\theta^*$ are the equilibria.
     Sources: Tedrake, *Underactuated Robotics*, chapter 2; Strogatz, *Nonlinear Dynamics and Chaos*, section 6.7.
 
@@ -877,15 +1129,31 @@ def _(mo, motion, motion_live):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_motion = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_motion])
+    return (check_motion,)
+
+
+@app.cell(hide_code=True)
+def _(check_motion, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_motion.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Energy: what damping takes away
 
-    The energy has two parts. The kinetic part $\tfrac12 m l^2 \dot\theta^2$ comes from the speed of the bob.
+    The equation of section 1 gives the motion one small step at a time.
+    Does a given kick carry the bob over the top? A whole run shows it, step by step.
+    Without damping, one number of the start state answers it: the energy (T2).
+    It has two parts. The kinetic part $\tfrac12 m l^2 \dot\theta^2$ comes from the speed $l\,\dot\theta$ of the bob.
     The potential part $m g l\,(1 - \cos\theta)$ comes from its height $l\,(1 - \cos\theta)$ above the lowest point:
 
     $$E = \tfrac12 m l^2 \dot\theta^2 + m g l\,(1 - \cos\theta).$$
 
-    The equation of motion gives $\dot E = m l^2\,\dot\theta\,(u - b\,\dot\theta)$.
+    How does $E$ change along a run? The slopes of $\sin$ and $\cos$ (T3) and the equation of motion give $\dot E = m l^2\,\dot\theta\,(u - b\,\dot\theta)$.
     Without the motor, damping only removes energy. Without damping too, $E$ stays constant.
     To stand upright at rest, the bob needs the top energy $E_{\text{top}} = 2 m g l$.
     Below $E_{\text{top}}$ the bob cannot pass the top, so it swings.
@@ -1053,27 +1321,45 @@ def _(energy_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_energy = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_energy])
+    return (check_energy,)
+
+
+@app.cell(hide_code=True)
+def _(check_energy, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_energy.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Linearization: eigenvalues decide stable or unstable
 
-    Near an equilibrium $\theta^*$, write $\theta = \theta^* + \delta$ with a small offset $\delta$.
-    Then $\sin\theta \approx \sin\theta^* + \cos\theta^*\,\delta$, and the offset obeys a linear equation:
+    Section 1 found the rest angles. Does the pendulum stay at one of them after a small nudge?
+    The term $\sin\theta$ makes the equation nonlinear. Near a rest angle, a line can replace it.
+    Write $\theta = \theta^* + \delta$ with a small offset $\delta$ from an equilibrium $\theta^*$.
+    The slope of $\sin$ at $\theta^*$ is $\cos\theta^*$ (T3).
+    So $\sin\theta \approx \sin\theta^* + \cos\theta^*\,\delta$, and the offset obeys a linear equation:
 
     $$\ddot\delta = -\frac{g}{l}\cos\theta^*\,\delta - b\,\dot\delta.$$
 
-    Try $\delta = e^{\lambda t}$. Then $\lambda^2 + b\,\lambda + \frac{g}{l}\cos\theta^* = 0$, and the quadratic formula gives
+    Why try $\delta = e^{\lambda t}$? Each derivative of it only multiplies it by $\lambda$.
+    So the equation becomes $\lambda^2 + b\,\lambda + \frac{g}{l}\cos\theta^* = 0$, and the quadratic formula gives
 
     $$\lambda_{1,2} = \tfrac12\Big(-b \pm \sqrt{b^2 - 4\,\tfrac{g}{l}\cos\theta^*}\,\Big).$$
 
     The $\pm$ gives the two eigenvalues.
     Without motor input, the equilibria are the bottom, $\theta^* = 0$, and the top, $\theta^* = 180^\circ$.
     Insert $\cos\theta^* = 1$ for the bottom and $\cos\theta^* = -1$ for the top, as in the two lines of the widget.
-    A negative real part makes the offset shrink. A positive real part makes it grow.
+    A negative real part makes the offset shrink. A positive real part makes it grow (T4).
     The energy tells the same story. The bottom is the lowest point of the potential energy.
     A nudge there lifts the bob, so gravity pulls it back. The top is the highest point of the potential energy.
     A nudge there lowers the bob, and gravity pulls it further away.
     Source: Strogatz, sections 5.2 and 6.3.
 
+    So the top falls. How can a standing robot stay up?
     A standing robot is an upright pendulum about its ankles. Its joint motors act like springs of stiffness $k$ in N m/rad.
     Near the top, gravity tips the bob with $m g l\,\delta$, and the spring pushes back with $k\,\delta$.
     Divide by $m l^2$: $\ddot\delta = (g/l - \kappa)\,\delta - b\,\dot\delta$ with $\kappa = k/(m l^2)$.
@@ -1246,9 +1532,23 @@ def _(eigen_formula, eigen_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_eigen = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_eigen])
+    return (check_eigen,)
+
+
+@app.cell(hide_code=True)
+def _(check_eigen, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_eigen.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the equation of motion": mo.md(r"""
+            Why collect torques? Newton's law for rotation (T1) turns their sum into the angular acceleration.
             The bob is a point mass $m$ at the distance $l$ from the pivot, so its inertia is $I = m l^2$.
             Gravity $m g$ points down. Its lever arm about the pivot is $l \sin\theta$, so its torque is $-m g l \sin\theta$.
             The minus sign turns the bob back toward $\theta = 0$.
@@ -1257,9 +1557,10 @@ def _(mo):
 
             $$m l^2\,\ddot\theta = -m g l \sin\theta - c\,\dot\theta + \tau.$$
 
+            Why divide by $m l^2$? The result shows which ratios decide the motion.
             Divide by $m l^2$, and set $b = c/(m l^2)$ and $u = \tau/(m l^2)$. The result is the equation of section 1.
             At an equilibrium $\dot\theta = 0$ and $\ddot\theta = 0$, so $\sin\theta^* = u\,l/g$.
-            For $u\,l/g > 1$ no equilibrium exists, and the equation gives
+            What happens when no rest angle exists? For $u\,l/g > 1$ no equilibrium exists, and the equation gives
 
             $$\ddot\theta + b\,\dot\theta = u - \frac{g}{l}\sin\theta \ \ge\ u - \frac{g}{l} > 0.$$
 
@@ -1273,11 +1574,14 @@ def _(mo):
             The test `test_the_pendulum_spins_without_an_equilibrium` checks the bound for the spin.
             """),
             "Derivation: the period of a wide swing": mo.md(r"""
+            Why start from the energy? It gives the speed at each angle without a run.
             Without damping and motor input, $E$ stays constant. A swing with the largest angle $\theta_m$ therefore has
 
             $$\dot\theta^2 = \frac{2g}{l}\,(\cos\theta - \cos\theta_m).$$
 
-            A quarter swing takes $T/4 = \int_0^{\theta_m} d\theta / \dot\theta$.
+            Why integrate $1/\dot\theta$? Time is angle over angular speed.
+            So a quarter swing takes $T/4 = \int_0^{\theta_m} d\theta / \dot\theta$.
+            Why substitute? The substitution turns the integral into a standard form.
             Substitute $\sin(\theta/2) = k \sin\varphi$ with $k = \sin(\theta_m/2)$:
 
             $$T = 4\sqrt{l/g}\;K(k), \qquad K(k) = \int_0^{\pi/2} \frac{d\varphi}{\sqrt{1 - k^2 \sin^2\varphi}}.$$
@@ -1289,7 +1593,8 @@ def _(mo):
             The test `test_elliptic_integral_matches_a_grid_integral_and_a_textbook_value` checks $K$ and $T$.
             """),
             "Derivation: the energy balance": mo.md(r"""
-            Differentiate $E$ along a run with the chain rule. Then insert the equation of motion:
+            Why differentiate $E$? The sign of $\dot E$ says whether the bob gains or loses energy.
+            Differentiate $E$ along a run with the chain rule and the slope of $\cos$ (T3). Then insert the equation of motion:
 
             $$\begin{aligned}
             \dot E &= m l^2\,\dot\theta\,\ddot\theta + m g l \sin\theta\,\dot\theta \\
@@ -1297,11 +1602,12 @@ def _(mo):
             \end{aligned}$$
 
             With $u = 0$, $\dot E = -m l^2 b\,\dot\theta^2 \le 0$. So the energy only falls, and it stays constant for $b = 0$.
-            At rest upright, $E_{\text{top}} = m g l\,(1 - \cos 180^\circ) = 2 m g l$.
+            Which energy does the top need? At rest upright, $E_{\text{top}} = m g l\,(1 - \cos 180^\circ) = 2 m g l$.
             Without damping, a kick at the bottom passes the top only when $\tfrac12 m l^2 \dot\theta(0)^2 > 2 m g l$.
             So it needs $\dot\theta(0) > 2\sqrt{g/l}$. At equality the bob creeps toward the top and never reaches it.
             With damping, no closed form gives the smallest kick.
             That kick starts a motion that creeps toward the top and never quite reaches it.
+            Why follow it backward? The eigenvalues fix its end near the top. Its start at the bottom is the unknown kick.
             The helper `damped_kick_to_reach_the_top` follows this motion backward, from the top down to the bottom.
             With $\varphi = 180^\circ - \theta$ and $z = \dot\theta$, the equation of motion becomes
 
@@ -1314,14 +1620,18 @@ def _(mo):
             `test_kick_reaches_the_top_only_above_the_threshold` and `test_damped_kick_matches_runs_in_time` check these steps.
             """),
             "Derivation: the eigenvalues": mo.md(r"""
+            Why keep only the linear term? Near $\theta^*$ the slope of $\sin$ (T3) gives the closest line.
+            A linear equation has solutions of the form $e^{\lambda t}$.
             Write the state as $x = (\delta, \dot\delta)$ with $\theta = \theta^* + \delta$.
             Expand $\sin\theta$ around $\theta^*$, and keep the linear term:
 
             $$\dot x = A\,x, \qquad A = \begin{bmatrix} 0 & 1 \\ -\frac{g}{l}\cos\theta^* & -b \end{bmatrix}.$$
 
+            Why the eigenvalues? Each one gives a solution $e^{\lambda t}$, and its real part decides growth or decay (T4).
             The eigenvalues solve $\det(\lambda I - A) = \lambda^2 + b\,\lambda + \frac{g}{l}\cos\theta^* = 0$.
             The bottom has $\cos\theta^* = 1$, and the top has $\cos\theta^* = -1$.
             The quadratic formula then gives the two lines of the widget.
+            Why look at the sum and the product? They give the signs without the square root.
             The two eigenvalues add up to the trace $-b$. Their product is $\det A = \frac{g}{l}\cos\theta^*$.
             At the top the product is negative, so one eigenvalue is positive for every $b$.
             At the bottom with $b^2 < 4g/l$, $\lambda = -b/2 \pm i\,\omega_d$ with $\omega_d = \sqrt{g/l - b^2/4}$.
@@ -1339,6 +1649,7 @@ def _(mo):
             The tests `test_eigenvalues_match_a_finite_difference_jacobian`, `test_linear_response_matches_the_matrix_exponential`,
             `test_critical_damping_matches_numpy_eigenvalues` and `test_doubling_times_match_a_run_near_the_top` check these steps.
 
+            Why add a spring? Damping alone never holds the top, so the motor must push back.
             Add a joint spring $u = -\kappa\,\delta$ at the top. The lower left entry of $A$ becomes $g/l - \kappa$.
             The product of the eigenvalues is then $\kappa - g/l$.
             For $\kappa < g/l$ the product is negative, so one eigenvalue is positive for every $b$.

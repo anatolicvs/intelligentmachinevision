@@ -29,18 +29,11 @@ VLSplat has four steps. Each step reads the output of the step before it.
 | Lesson code | Our own code from the paper and the formulas of the code. The lesson copies no upstream code |
 | Upstream runs here | Hypersim scene `ai_048_010` (open data) in place of ScanNet++; four Slurm jobs on nodes with four H200 NVL GPUs. The last job runs one task per GPU |
 
-```mermaid
-flowchart LR
-    I[RGB images<br/>+ camera poses] --> M["Step 0: masks<br/>upstream: SAM3 + SAM2<br/>here: Grounding DINO + SAM2"]
-    M --> L["Step 1: lifting<br/>3DGS + 16-dim feature<br/>+ codebook 256 x 16"]
-    I --> L
-    L --> G["Step 2: scene graph<br/>groups to nodes<br/>class, box, prompt"]
-    G --> R["Step 3: refinement<br/>every 500 iterations:<br/>CLIP gate, Eq. 6"]
-    R -->|30 rounds| R
-    R --> O[Features + scene_graph.json]
-    O --> E2[Render-level mIoU]
-    O --> E3[Point-level mIoU]
-```
+<p align="center">
+  <img src="assets/flow_int-vlsplat-pipeline.png" alt="RGB images with camera poses go to step 0, the masks: upstream SAM3 and SAM2, here Grounding DINO and SAM2. Step 1, the lifting, trains 3DGS with a 16-dim feature for each Gaussian and a codebook of 256 x 16 from the images and the masks. Step 2 turns groups into scene graph nodes with a class, a box and a prompt. Step 3, the refinement, runs every 500 iterations with the CLIP gate and Eq. 6, for 30 rounds. The output, the features and scene_graph.json, gives the render-level mIoU and the point-level mIoU." width="920">
+</p>
+
+*Read from left to right; the arrow over the row gives the images to step 1 too, and the output is scored twice below.*
 
 ### Quick reference
 
@@ -80,32 +73,11 @@ Each number of this lesson comes from a file in [`results/`](results/), from a t
 
 ### Data flow
 
-```mermaid
-flowchart TD
-    subgraph S0[Step 0]
-      A1[images/] --> A2["sam3_masks/ + sam3_json/<br/>labels of 14 prompts"]
-      A1 --> A3["sam2_masks/<br/>automatic masks"]
-      A2 --> A4["object_mask/ + object_mask_json/<br/>merge_sam2_sam3.py"]
-      A3 --> A4
-    end
-    subgraph S1[Step 1: 0 to 15000]
-      B1["3DGS + feature f per Gaussian"] --> B2["render F, compare with object_mask"]
-      B2 --> B3["ProtoNCE on f<br/>Hungarian labels, CE, clustering on C"]
-    end
-    subgraph S2[Step 2]
-      C1["group = argmax f . C_k"] --> C2["eligible: >= 100 Gaussians<br/>with cos >= 0.9"]
-      C2 --> C3["anisotropic graph, Eq. 1<br/>pieces, 90 % mass, box"]
-      C3 --> C4["view votes: class<br/>target if thing class"]
-    end
-    subgraph S3[Step 3: 15000 to 30000]
-      D1["every 500 it.: refit boxes"] --> D2["intra: G_in, G_add in box"]
-      D2 --> D3["inter: groups of no node<br/>in the expanded box"]
-      D3 --> D4["CLIP gate, Eq. 5<br/>feature update, Eq. 6"]
-    end
-    A4 --> B2
-    B3 --> C1
-    C4 --> D1
-```
+<p align="center">
+  <img src="assets/flow_int-vlsplat-steps.png" alt="Step 0: images/ give sam3_masks/ and sam3_json/ with the labels of 14 prompts, and sam2_masks/ with automatic masks; merge_sam2_sam3.py merges them into object_mask/ and object_mask_json/. Step 1, iterations 0 to 15000: 3DGS with a feature f for each Gaussian, render F and compare it with object_mask, then ProtoNCE on f with Hungarian labels, CE and clustering on C. Step 2: group = argmax f . C_k; a group is eligible with at least 100 Gaussians at cos &gt;= 0.9; the anisotropic graph of Eq. 1 gives pieces, 90 % mass and a box; view votes give the class and a target for a thing class. Step 3, iterations 15000 to 30000: every 500 iterations refit the boxes, then intra (G_in, G_add in the box), inter (groups of no node in the expanded box), and the CLIP gate of Eq. 5 with the feature update of Eq. 6." width="700">
+</p>
+
+*Read each frame in the direction of its arrows: step 0 and step 1 from left to right, step 2 from right to left, step 3 from left to right. The arrows between the frames carry the masks and the groups on.*
 
 ### Terms
 

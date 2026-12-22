@@ -20,15 +20,11 @@ The robot experiments that use this lesson are in [`perception/nvblox_lab.py`](.
 
 ## Core Architecture
 
-```mermaid
-flowchart LR
-  D["Depth images + camera poses<br/>(scenes.py: MuJoCo ray casting)"] --> T["Step 1: TSDF<br/>tsdf.integrate"]
-  T --> E["Step 2: ESDF<br/>esdf.esdf"]
-  T --> M["Step 3: mesh<br/>mesh.extract_mesh"]
-  E --> C2["2D cost map<br/>esdf.obstacle_slice + cost_map"]
-  E --> CL["Step 4: arm clearance<br/>collision.clearance"]
-  R["Robot mask<br/>(so101_map.build_map hide_arm=True)"] --> T
-```
+<p align="center">
+  <img src="assets/flow_fun-tsdf-pipeline.png" alt="Depth images and camera poses (scenes.py: MuJoCo ray casting) and the robot mask (so101_map.build_map with hide_arm=True) go into step 1, the TSDF (tsdf.integrate). Step 2 computes the ESDF (esdf.esdf), and step 3 extracts the mesh (mesh.extract_mesh). From the ESDF come the 2D cost map (esdf.obstacle_slice and cost_map) and step 4, the arm clearance (collision.clearance)." width="690">
+</p>
+
+*Read from left to right: the depth images and the robot mask make the TSDF; the ESDF gives the cost map and the clearance of the arm.*
 
 ### Words
 

@@ -56,6 +56,13 @@ Start with these three documents. This file is the map of all the rest.
 | [../reinforcement_learning/offline_to_online/README.md](../reinforcement_learning/offline_to_online/README.md) | Offline-to-online RL in MuJoCo as a lesson. A policy learns from a fixed OGBench data set, then it acts in the simulator. The lesson compares SAC+BC, FQL, FQL with offline data, FQL with WSRL, IFQL, DSRL and QSM on three tasks. An own agent, QCFQL, adds action chunks, a best-of-N choice and symmetric batches. Unit tests check the losses, the targets, the chunks and the run locks. A notebook holds the slides. A deployment script plays each policy on new episode seeds and measures the latency. On 8 fresh seeds, QCFQL ends at 99 ± 1 % on `cube-double` and at 60 ± 5 % on `antsoccer`. |
 | [../reinforcement_learning/post_training/README.md](../reinforcement_learning/post_training/README.md) | The Together post-training cookbook on local GPUs: one file, `local_session.py`, replaces the paid service; the cookbook loops run unchanged with vLLM and PEFT. SFT, DPO, GRPO with six policy losses, multi-turn tools and multi-teacher distillation on Qwen3.5-2B and 0.8B, 97 runs on 4 x H200 NVL. Fresh GRPO on GSM8K: 73.7 % to 81.6 % [80.3, 82.8]. A generator 10 steps stale costs GRPO 4.2 [2.5, 5.8] points; CISPO and importance sampling stay level. Sampling at 0.7 collapses all 4 runs. A game-of-24 expert hacked its reward, and the distilled student copied it. 72 tests, 8 marimo notebooks. |
 | [../integrations/policy_api/README.md](../integrations/policy_api/README.md) | A policy API for construction machines, presented from a notebook prototype to a measured system. A camera stream asks a served vision-language model for the work phase, four object boxes and the next target pixel. A 397B teacher labels the clips, and a 2B student with a LoRA serves them through Ray Serve and vLLM. 8, 16 and 24 real-time streams run on 1, 2 and 4 GPUs. Parts: [`cv/`](../integrations/policy_api/cv/README.md) (calibration, error budget, matching), [`edge/`](../integrations/policy_api/edge/README.md) (ONNX, TensorRT, roofline), [`ros2/`](../integrations/policy_api/ros2/README.md) (four nodes, QoS, stale stop). |
+| [../real2sim2real/README.md](../real2sim2real/README.md) | Real-to-sim-to-real testbed: a scan becomes a MuJoCo scene of rigid bodies (mesh, convex parts, mass, friction) with a no-shortcut audit. A scripted TidyBot and a walking G1 pick, place and hold by friction; pi0.5 LoRA policies learn from their episodes. Also an Isaac Sim USD export, a Mip-NeRF 360 remove-and-hold scenario and an ArtiFixer benchmark. 46 notebooks in `interactive_math/real2sim2real/` teach it. |
+| [../real2sim2real/openarm/README.md](../real2sim2real/openarm/README.md) | OpenArm 2.0 (Enactic, Apache-2.0) in a scene built from your own phone video: one command from an MP4 to a physics scene with the arm on a riser. URDF (xacro without ROS) and MJCF checked against each other, a reach map, scripted picks by friction alone under the no-shortcut guard, and a friction benchmark with Wilson intervals. |
+| [../real2sim2real/softbody_eval/README.md](../real2sim2real/softbody_eval/README.md) | Soft-body policy evaluation (Real2Sim-Eval, MIT): released ACT and DP policies on a rope and a T-block in a simulator of splats and springs. Our counts stand next to the simulated and real counts of the paper, with Wilson intervals, Pearson r and MMRV. |
+| [../integrations/mlsysbook/README.md](../integrations/mlsysbook/README.md) | The book "Machine Learning Systems" (Harvard CS249r) on the cluster: TinyTorch exported and tested on a CPU node, MLSys·im datasheets, and five laws of the book measured on a 4-GPU node (roofline, training memory, quantization, serving queues, ring AllReduce). Six notebooks in `interactive_math/mlsys/` teach the laws with the measured numbers. |
+| [../integrations/stereo_vo/README.md](../integrations/stereo_vo/README.md) | Stereo_VO (twin_vo, ROS 2 stereo VO with a GTSAM window), built with pixi and RoboStack. It runs offline and as headless ROS 2 nodes. Data: the 160 drone flights and 120 room loops of the cuVSLAM lesson. An own NumPy copy of the four stages has tests for each stage. Notebooks 23 to 27 of `interactive_math/robotics/` teach the mathematics. |
+| [../integrations/pelorus/README.md](../integrations/pelorus/README.md) | Pelorus, LiDAR-inertial odometry with a fixed map size. One script builds its WebAssembly page and serves it. A native run compares it with our own filter and plain_slam on 5 simulated bags with a known path. |
+| [../integrations/internnav/README.md](../integrations/internnav/README.md) | InternData-N1 (vision-language navigation) as a lesson. A reader for the VLN-CE and VLN-N1 files, small policies on frozen ResNet-18 or CLIP features, and an offline benchmark on held-out homes with 5 seeds. Without the camera the success proxy falls from 0.246 to 0.025. The dataset is non-commercial: weights and features stay private. |
 | [../vla/flow_rl_steering/README.md](../vla/flow_rl_steering/README.md) | RL post-training of a frozen flow policy: a bounded residual against noise steering (DSRL). A point robot drives around a box in MuJoCo; a taller box blocks the demonstrated paths. 288 runs of 2,000,000 control steps, 16 seeds for each cell. Narrow demonstrations, taller box: residual PPO 96.3 %, noise steering 0.0 %. Wide demonstrations, taller box: noise PPO 15.2 %, residual PPO 1.1 %. An oracle and a support probe name the limit: the image of the noise box. |
 | [../vla/flux3_action/README.md](../vla/flux3_action/README.md) | FLUX 3 Action (Black Forest Labs) as a lesson: a 7B world action model with the DROID contract. On 26 recorded DROID windows, the `root` package has an arm error of 0.0485 rad. The hold baseline has 0.1399 rad. One chunk takes 1.023 s with LeRobot 0.7 and 0.711 s with the native loader on an H200 NVL. A MuJoCo Franka task has the same cameras, state and action contract. A pilot run does each stage of a service loop: collect, fine-tune a LoRA, serve, evaluate. The weights have the FLUX Kommunity License (gated). |
 | [../vla/gr00t_n1/README.md](../vla/gr00t_n1/README.md) | GR00T N1 2B (NVIDIA) read from its code, measured open loop and post-trained. One call in its steps: the Eagle-2 backbone, then a flow-matching action head that writes 16 joint targets. Our Euler sampler gives the actions of the upstream head: largest difference 0.0. One call takes 30.1 ms with K = 4 on one H200. Post-training on 100 CanSort episodes with 4 seeds lowers the held-out MSE from 0.830 to 0.0036. A policy that holds the joint state has 0.087. |
@@ -77,16 +84,11 @@ Start with these three documents. This file is the map of all the rest.
 | login node | A cluster node with internet. Install and download there. |
 | compute node | A node that Slurm gives to a job. Assume no internet. |
 
-```mermaid
-flowchart LR
-    A[Read: PoRA chapter] --> B[Exercise: pora-exercises, gtbook, course directories]
-    B --> C[Look: live viewer, menagerie model]
-    C --> D[Train: Slurm job, mujoco_playground or reinforcement_learning]
-    D --> E[Inspect: TensorBoard, Rerun]
-    E --> F[Cross-check: play the checkpoint in CPU MuJoCo]
-    F --> G[Real arm: SO-101 deploy, LeRobot data]
-    G -->|failures become new data and new randomization| D
-```
+<p align="center">
+  <img src="../assets/guides/flow_nav-practice-loop.png" alt="Read a PoRA chapter, do the exercises, look at the model in the live viewer, train in a Slurm job on a GPU, inspect the run in TensorBoard and Rerun, cross-check the checkpoint in CPU MuJoCo, then deploy on the real SO-101 arm and record LeRobot data. Failures become new data and new randomization." width="920">
+</p>
+
+*Read from left to right. The dashed arrow brings the failures of the real arm back into training.*
 
 ## Core Architecture
 
@@ -142,6 +144,10 @@ The table sorts the repositories into 12 groups.
 | Perception | MetricTrail (`vipe`) | NVIDIA SIL streaming 3D reconstruction: local BA + soft metric depth prior + zero-init DINOv3 patch fusion. | Our re-implementation: [`perception/metrictrail_lab.py`](../perception/metrictrail_lab.py) applies the BA and depth-prior rules to synthetic data (5 seeds). The MetricTrail weights are not released; the ViPE pipeline runs, see the ViPE row. |
 | Perception | ViPE (`vipe`, NVIDIA, `d486415`, Apache-2.0; vendored CC BY-NC, AGPL-3.0 parts) | Video Pose Engine: intrinsics, camera poses and metric depth from an ordinary video. Keyframe BA in the DROID-SLAM style, with a metric depth prior, a free focal length and masks of moving objects. Dense depth comes from an affine fit of Video Depth Anything. | Runs from a uv environment outside the repository (`$IMV_DATA/vipe/`). 10 settings on `DynamicRobot.mp4` ran on one A100 (Slurm 26173653, 26173690) with permissive weights only. Lesson [`integrations/vipe/`](../integrations/vipe/README.md). Ground-truth test: 480 runs on 160 MuJoCo drone videos, Slurm 26188281 on 4 H200 NVL, `integrations/vipe/results/drone_vipe.json`. |
 | Perception | cuVSLAM (`cuVSLAM`, NVIDIA, `d02b523`, NVIDIA Community License) | CUDA visual odometry and SLAM: keypoints on a grid, LK tracking, sparse bundle adjustment on the GPU, IMU fusion, loop closure and a pose graph. Python wheel 17.0.1 for stereo, mono, multicamera, stereo-inertial and RGB-D. | Plain clone, not in git. The wheel runs in a Python 3.12 container outside the repository (`integrations/cuvslam/setup.sh`). Needs compute capability 8.0 or newer. Lesson [`integrations/cuvslam/`](../integrations/cuvslam/README.md). |
+| Perception | Stereo_VO (`Stereo_VO`, Tim-HW, `374efde`, MIT) | Stereo VO for ROS 2: KLT, stereo depth z = f b / d, PnP + RANSAC, GTSAM fixed-lag smoother; offline runner without ROS; course with 11 modules. | Submodule. Built outside the repository by `integrations/stereo_vo/build.sh` (pixi, RoboStack Jazzy, GTSAM 4.3, OpenCV 4). Integration [`integrations/stereo_vo/`](../integrations/stereo_vo/README.md). |
+| State estimation | pelorus (Osnabrück University, `a660b4f`, MIT OR Apache-2.0) | LiDAR-inertial odometry in Rust: equivariant filter, four-level map of distributions, eviction by relevance. CLI, Python wheel, ROS 2 node, browser page. | Yes, CPU and browser, without root. `integrations/pelorus/serve_web.sh` |
+| Navigation | InternNav (InternRobotics, `7a5c624`, MIT) | Toolbox for vision-language navigation: readers, Habitat and Isaac Sim evaluation, Seq2Seq, CMA, RDP, NavDP and InternVLA-N1. | Submodule, read only. The lesson runs without it. Closed-loop evaluation needs the Matterport3D scenes (terms signed by each user). |
+| Perception | ArtiFixer and 3DGRUT-ArtiFixer (`ArtiFixer` `753543c`, `3DGRUT-ArtiFixer` `6e91363`, nv-tlabs, Apache-2.0; weights NVIDIA OneWay Noncommercial) | Video diffusion that repairs renders of a sparse 3D Gaussian splat; 3DGRT and 3DGUT particle rendering. | Submodules, run in the upstream container by `real2sim2real/envs/artifixer.sh`. Benchmark in [`real2sim2real/`](../real2sim2real/README.md), section 2.9. |
 | Perception | Isaac ROS Nvblox (`nvblox` v0.0.10, `isaac_ros_nvblox` v5.0) | GPU TSDF/ESDF mapping in 8x8x8 voxel blocks, five `mapping_type`s (static, occupancy, Dynablox dynamic, people), Nav2 cost map slice. | The upstream ROS stack needs an Isaac ROS container. The `nvblox_torch` 0.0.10 wheel ran on an H200 node (Slurm 26008457). 21 upstream tests pass. Its TSDF matches our NumPy TSDF: Jaccard 1.0 of the observed voxels. Our NumPy rules: [`fundamentals/tsdf_mapping/`](../fundamentals/tsdf_mapping/README.md) (21 tests pass, 2026-11-30) and [`perception/nvblox_lab.py`](../perception/nvblox_lab.py) (weighting, mode decay/freespace, B601-DM ESDF planning). |
 | Perception | Click3R (`click3r`, `click3r-website`) | NeurIPS 2026 interactive single-pass stereo 3D pointmap correction from 1 to 8 clicks + `Hard3DBench`. | Our re-implementation: [`perception/click3r_and_bispectrum_lab.py`](../perception/click3r_and_bispectrum_lab.py) measures the adapter on a synthetic tabletop. Its `Hard3DBench` numbers are the paper's numbers from `reference.json`. |
 | Perception | Bispectrum (`bispectrum`, `bispectrum-website`) | NeurIPS 2026 selective $`G`$-bispectra (`SO2onDisk`, `CnonCn`) for lossless rotational invariance. | Yes. The upstream `SO2onDisk` module runs on synthetic roll tests in [`perception/click3r_and_bispectrum_lab.py`](../perception/click3r_and_bispectrum_lab.py) and in `BispectrumActVLA` of [`benchmarks/`](../benchmarks/). |
@@ -298,15 +304,11 @@ The run directory is `~/physicalai_runs/JOBNAME_JOBID/`; `imitation_learning/act
 
 ### 5. Train the SO-101 arm and watch it in a browser
 
-```mermaid
-flowchart LR
-    T[playground_rl.sh: SO101PickCube or SO101PickCubeVision] --> C[model_N.pt]
-    C --> P[playground_view.sh MODE=play: live web viewer, port 8080]
-    C --> R[playground_view.sh MODE=record: plain MuJoCo, MCAP]
-    R --> V[view_log --save: Rerun .rrd]
-    V --> W[rerun FILE.rrd --web-viewer]
-    L[Leader arm: teleop.py --sim] --> R2[MCAP episodes] --> V
-```
+<p align="center">
+  <img src="../assets/guides/flow_nav-so101-viewer.png" alt="playground_rl.sh trains SO101PickCube or SO101PickCubeVision on a GPU and writes model_N.pt. playground_view.sh plays the checkpoint in the live web viewer on port 8080, or records it in plain MuJoCo as MCAP. Leader-arm episodes from teleop.py --sim are MCAP files too. view_log --save turns MCAP into a Rerun .rrd file, and rerun --web-viewer shows it." width="770">
+</p>
+
+*Read from left to right. The top row plays a checkpoint live; the two lower rows turn recordings into a Rerun file for the browser.*
 
 Train the state policy and the wrist-camera policy:
 
@@ -453,6 +455,20 @@ The Rerun DROID semantic search example can index these episodes. See web_source
 | `slurms/flux3_action.sh` | LoRA adapters of FLUX 3 Action on simulated Franka demonstrations, one rank for each GPU. Other stages: recorded DROID windows, expert demonstrations and the released policy in MuJoCo. Then a batch probe, the evaluations, the gateway and the report. | `STAGES`, `RUN`, `SMOKE`, `WPG`, `EVAL_BATCH`, `DROID_BATCH`, `BATCH`, `SAMPLES` | `$IMV_DATA/flux3_action/runs/$RUN/`, `vla/flux3_action/results/`, `$TENSORBOARD_ROOT/flux3_action/` |
 | `slurms/gr00t_n1.sh` | GR00T-N1-2B post-training on 100 CanSort episodes: one seed for each GPU, 3,000 steps, batch from a memory probe. Other stages: tests, inspection, latency, open-loop evaluation of the base model, evaluation of the post-trained models, report. | `STAGES`, `GR00T_N1_ROOT`, `RUN`, `SAMPLES`, `EVAL_SHARDS`, `FT_SEEDS`, `FT_STEPS`, `FT_BATCH`, `FT_WORKERS`, `PROBE_BATCHES`, `PROBE_STEPS`, `PROBE_MAX_PCT`, `SMOKE` | `vla/gr00t_n1/results/{summary.json, node_usage.json}`, `vla/gr00t_n1/results/figures/`, `$TENSORBOARD_ROOT/gr00t_n1/` |
 | `slurms/diffusion_pusht_lerobot07.sh` | The PushT diffusion policy with LeRobot 0.7.0, 20,000 steps for each seed. `LAYOUT` gives the runs on each GPU at the same time. Stages: check, train, evaluation in shards over all GPUs, report. | `SMOKE`, `STAGES`, `L07`, `RUN`, `RESULTS`, `LAYOUT`, `VRAM_SHARE`, `RUN_MIB`, `NSEEDS`, `WORKERS`, `EVAL_PER_GPU`, `EVAL_MIB`, `EVAL_SHARD`, `KEEP_OPTIMIZER_STATE`, `PRUNE_CHECKPOINTS`, `TENSORBOARD_ROOT` | `$L07/runs/<job id>/`, `imitation_learning/diffusion_pusht_rerun/lerobot07/results/`, `$TENSORBOARD_ROOT/diffusion_pusht_rerun/` |
+| `slurms/real2sim2real.sh` | Nothing or splats: the GPU stages of the testbed (public scan, recon sweep, benchmarks), all GPUs of the node. | `STAGES`, `SEEDS` | `real2sim2real/results/*.json` |
+| `slurms/r2s_pi05_data.sh` | Nothing (CPU node): expert demonstrations, the LeRobot dataset and normalization statistics for `r2s_pi05.sh`. | `SCENE`, `REPO_ID`, `ROBOT`, `N_DEMOS` | LeRobot dataset under `$IMV_DATA/openpi/hf_home/lerobot/` |
+| `slurms/r2s_pi05.sh` | pi0.5 LoRA seeds for the TidyBot or the G1, one seed per GPU, then closed-loop evaluation and the pi0.5 DROID baseline. | `SCENE`, `REPO_ID`, `ROBOT`, `TAG`, `STAGES`, `SEEDS`, `STEPS`, `RESUME` | `real2sim2real/results/pi05_*.json`; checkpoints under `$IMV_DATA/openpi/r2s/` |
+| `slurms/r2s_g1_loco.sh` | The G1 walking policy (PPO of MuJoCo Playground), one seed per GPU, then the CPU evaluation. | `STAGES` | `real2sim2real/results/g1_loco.json` |
+| `slurms/r2s_mip360.sh` | Nothing or splats: the Mip-NeRF 360 remove-and-hold scenes, one scene per GPU, then robot and expert stages. | `STAGES`, `SCENE_NAME`, `ROBOT`, `TARGET` | `real2sim2real/results/mipnerf360_*.json` |
+| `slurms/r2s_isaac_usd.sh` | Nothing (RTX GPU check): Isaac Sim 6.2 loads the USD export, renders held-out cameras for both splat formats and settles the bodies. | `SCENE`, `RESULT`, `ACCEPT_EULA` | `real2sim2real/results/isaac_usd_<scene>.json` |
+| `slurms/r2s_openarm.sh` | Nothing: a video (yours via `VIDEO`, or a synthetic one made in the job) through the real-to-sim chain on one GPU, then OpenArm and its scripted picks. | `VIDEO`, `LABELS`, `TARGET`, `TABLE_HEIGHT`, `NO_FLOOR`, `FROM_STAGE` | `real2sim2real/results/openarm_<video>.json` |
+| `slurms/r2s_openarm_cpu.sh` | Nothing (CPU node): the OpenArm tests, the truth scene with OpenArm, and the pick benchmark on all cores. | `STAGES`, `SCENE`, `EPISODES`, `OUT` | `real2sim2real/results/openarm_truth.json`, `openarm_benchmark_<scene>.json` |
+| `slurms/r2s_softbody_eval.sh` | `real2sim2real/softbody_eval/install_env.sh` and `fetch.py`: 226 episodes of 10 released checkpoints on all GPUs of a node, 4 h 20 min on four H200. | `TASKS`, `ROPE_STEPS`, `PUSHT_STEPS`, `PER_GPU`, `EPISODES`, `TAG` | `real2sim2real/softbody_eval/results/softbody_eval.json` |
+| `slurms/artifixer_bench.sh` | Splats and fixed views: ArtiFixer, ArtiFixer3D and ArtiFixer3D+ for each model size and seed. All GPUs of the node; the 14B model needs 80 GB or more. | `STAGES`, `SCENES`, `TAGS`, `SEEDS` | `real2sim2real/results/artifixer_bench_<scene>.json` |
+| `slurms/stereo_vo.sh` | Nothing (CPU node): twin_vo with and without the window, twin_vo as ROS 2 nodes and the NumPy VO; a preempted job skips finished runs. | `STAGES` | `integrations/stereo_vo/results/` |
+| `slurms/internnav_bench.sh` | Frozen features, then 55 small policies (30 VLN-CE, 25 VLN-N1) and the merge, on all GPUs of a node; about 1 h on one A100. | none | `integrations/internnav/results/` |
+| `integrations/mlsysbook/slurm_cpu.sh` | Nothing (CPU node): TinyTorch export, test suite and milestones, MLSys·im tests. | see the script head | `integrations/mlsysbook/results/tinytorch_suite.json`, `tinytorch_checks.json` |
+| `integrations/mlsysbook/slurm_gpu.sh` | A char-level GPT and kernels on four GPUs: roofline, memory, quantization, serving, then NCCL AllReduce and DDP. | see the script head | `integrations/mlsysbook/results/*.json` |
 
 `course_rl.sh` and `playground_rl.sh` follow one pattern: submit from the repository root, activate without a re-solve, run a preflight, then start.
 The preflight runs one real GPU operation. `torch.cuda.is_available()` alone is `True` on a V100 too.
@@ -501,18 +517,11 @@ A reader with a perception background can do stages 4 and 5 fast. Then spend the
 RoboDojo separates the simulator from the policy. A policy server answers observations with action chunks over WebSocket.
 Its robots are dual ARX X5 arms with 14-D actions at 25 Hz. The SO-101 has one arm and 6-D actions.
 
-```mermaid
-flowchart LR
-    D1[RoboDojo LeRobot v3 data] --> T[Train ACT or SmolVLA: physical-ai-studio]
-    D2[SO-101 teleoperation episodes] --> T
-    R[Playground PPO checkpoint] --> A
-    T --> A[Policy adapter: XPolicyLab/policy/NAME/model.py]
-    A --> S[Policy server: update_obs, get_action, reset]
-    S --> C1[RoboDojo simulator client: needs Isaac Sim]
-    S --> C2[Our SO-101 client: MuJoCo, then the real arm]
-    C1 --> M[success_rate and staged score]
-    C2 --> M
-```
+<p align="center">
+  <img src="../assets/guides/flow_nav-robodojo-eval.png" alt="RoboDojo LeRobot v3 data and SO-101 teleoperation episodes train ACT or SmolVLA with physical-ai-studio. That policy or a playground PPO checkpoint goes behind a policy adapter and a policy server (update_obs, get_action, reset). The RoboDojo simulator client (needs Isaac Sim) and our SO-101 client (MuJoCo, then the real arm) both ask the server and report success_rate and a staged score." width="920">
+</p>
+
+*Read from left to right: two data sets train a policy, an adapter puts it or a PPO checkpoint behind one server, and two simulator clients score it.*
 
 | Our asset | Usable in RoboDojo | What is necessary |
 |---|---|---|
@@ -552,17 +561,11 @@ What RoboDojo gives the pipeline without its simulator:
 
 ### Sim-to-real method
 
-```mermaid
-flowchart TD
-    S1[System identification: measure servo gains, friction, delay] --> S2[Model: update the MJCF]
-    S2 --> S3[Train with domain randomization]
-    S3 --> S4[Cross-check: play in CPU MuJoCo, not in MuJoCo Warp]
-    S4 --> S5[Real arm at low speed, logged with Rerun]
-    S5 --> S6{Task succeeds?}
-    S6 -->|no| S7[Compare real and simulated logs joint by joint]
-    S7 --> S1
-    S6 -->|yes| S8[Record episodes, train ACT or SmolVLA, compare with the RL policy]
-```
+<p align="center">
+  <img src="../assets/guides/flow_nav-sim2real-method.png" alt="Identify the servo gains, friction and delay; update the MJCF model; train with domain randomization; cross-check in CPU MuJoCo, not in MuJoCo Warp; run the real arm at low speed with a Rerun log. If the task fails, compare the real and the simulated logs joint by joint and start again. If it succeeds, record episodes, train ACT or SmolVLA and compare with the RL policy." width="920">
+</p>
+
+*Read the top row from left to right. A failed task goes back through the log comparison to system identification; a success goes on to imitation learning.*
 
 | Gap | Tool in this folder |
 |---|---|

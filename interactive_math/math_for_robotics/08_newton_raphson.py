@@ -149,6 +149,117 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Tangent: same value, same slope",
+         r"The tangent of $f$ at $x_k$ is $f(x_k) + J(x_k)(x - x_k)$: it has the value and the slope of $f$ at $x_k$."),
+        ("T2", "Invertible J: one solution",
+         r"For every invertible matrix $J$, the system $J\,\Delta x = -f$ has exactly one solution, $\Delta x = -J^{-1} f$."),
+        ("T3", "Taylor: the gap is quadratic",
+         r"If $J$ is $L$-Lipschitz, then $\lVert f(y) - f(x) - J(x)(y - x)\rVert \le \tfrac{L}{2}\lVert y - x\rVert^2$ for all $x, y$."),
+        ("T4", "Gradient of a distance",
+         r"For every $x \neq b$, the gradient of $\lVert x - b\rVert$ is the unit vector $(x - b)/\lVert x - b\rVert$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "Newton step: solve the tangent", ["T1", "T2"]),
+        ("Q", "Near the root the error squares", ["S", "T3"]),
+        ("B", "Beacon line makes J singular", ["S", "T4"]),
+        ("O", "Flat slope: the tangent overshoots", ["S"]),
+        ("G", "Damping trades speed for safety", ["Q", "B", "O"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "f(x) = x². What does the tangent at x = 1 predict for f(1.1)?",
+         "1.2", ["1.21", "1.1", "0.2"],
+         r"The tangent is $f(1) + f'(1)\cdot 0.1 = 1 + 2 \cdot 0.1 = 1.2$. The answer 1.21 is $f(1.1)$ itself, not the tangent. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
+        ("footing", "f(x, y) = (x + y, x y). What is the Jacobian at (1, 2)?",
+         "[[1, 1], [2, 1]]", ["[[1, 1], [1, 2]]", "[[1, 2], [1, 1]]"],
+         r"Row $i$ holds the partial derivatives of $f_i$. For $xy$ they are $(y, x) = (2, 1)$. "
+         "The answer [[1, 1], [1, 2]] swaps the two partial derivatives of x y. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 2."),
+        ("footing", "Newton on x² - 2 = 0 starts at x0 = 1. What is x1?",
+         "1.5", ["0.5", "1.414", "2"],
+         r"$x_1 = x_0 - f(x_0)/f'(x_0) = 1 - (1 - 2)/2 = 1.5$. The answer 0.5 adds the step with the wrong sign. "
+         "If this was new, read [Root finding](../linear_algebra/07_root_finding.py), section 1."),
+        (1, "Plain Newton from (1.0, 0.5) has the error 7.5 × 10⁻³ m after three steps. What is the error after the fourth?",
+         "About 9 × 10⁻⁶ m", ["About 8 × 10⁻⁴ m", "About 4 × 10⁻³ m"],
+         r"Near the root $e_{k+1} \approx M e_k^2$ (T3), here with $M \approx 0.16$. So $0.16 \cdot (7.5 \times 10^{-3})^2 \approx 9 \times 10^{-6}$: "
+         r"the exponent doubles. The answer $8 \times 10^{-4}$ assumes one more digit per step, a linear rate."),
+        (1, "Damping ε = 0.8 near the root. By which factor does the error shrink per step?",
+         "0.2", ["0.8", "0.04"],
+         r"With damping, $x_{k+1} - x^\star \approx (1 - \varepsilon)(x_k - x^\star)$: the factor is $1 - 0.8 = 0.2$. "
+         "The answer 0.04 squares it, as if the rate were still quadratic."),
+        (2, "You move the start of plain Newton on the torque curve from 2 A to 3 A. What happens to the run?",
+         "It runs away", ["It converges in more steps", "It converges in fewer steps"],
+         r"From 3 A the first tangent lands at $-4.73$ A on the far flat side, and the next step at 324 A. "
+         "Plain Newton converges only for starts between -1.298 and 2.513 A. Farther out the tangent lies."),
+        (2, "The start of 3 A fails with ε = 1. What does ε = 0.3 do from the same start?",
+         "It converges, at a linear rate near the root",
+         ["It converges, at a quadratic rate near the root", "It runs away as well"],
+         r"Short steps keep the iterates on the steep part, so the run reaches $i^\star$. "
+         r"Near the root the error then shrinks by $1 - \varepsilon = 0.7$ per step, not quadratically."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_the_root_matches_both_ranges():
     _, truth = beacons()
     assert np.allclose(f_range(truth), 0.0, atol=1e-15)
@@ -221,6 +332,44 @@ def test_newton_on_a_square_root_doubles_the_digits():
     assert errs[3] < 1e-11 and errs[2] < 10 * errs[1] ** 2 / (2 * math.sqrt(2.0)) + 1e-16
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the tangent of x^2 at 1, a Jacobian by central differences, one Newton step on x^2 - 2.
+    assert abs((1.0 + 2.0 * 0.1) - 1.2) < 1e-12 and abs(1.1 ** 2 - 1.21) < 1e-12
+    g = lambda v: np.array([v[0] + v[1], v[0] * v[1]])
+    x, h = np.array([1.0, 2.0]), 1e-6
+    J = np.column_stack([(g(x + h * e) - g(x - h * e)) / (2 * h) for e in np.eye(2)])
+    assert np.allclose(J, [[1.0, 1.0], [2.0, 1.0]], atol=1e-8)
+    assert 1.0 - (1.0 - 2.0) / 2.0 == 1.5
+    # Section 1: plain Newton from (1.0, 0.5): error 7.5e-3 after 3 steps, about 9e-6 after 4; damping 0.8 gives 0.2.
+    _, truth = beacons()
+    err = np.linalg.norm(newton_2d([1.0, 0.5])[0] - truth, axis=1)
+    assert abs(err[3] - 7.5e-3) < 5e-5 and 8e-6 < err[4] < 1e-5 and abs(err[4] / err[3] ** 2 - 0.16) < 0.01
+    err = np.linalg.norm(newton_2d([1.0, 0.5], 0.8, iters=60)[0] - truth, axis=1)
+    k = int(np.argmax(err < 1e-7))
+    assert abs(err[k] / err[k - 1] - 0.2) < 1e-3
+    # Section 2: from 3 A plain Newton runs away (-4.73 A, then 324 A); the interval is [-1.298, 2.513] A;
+    # with eps = 0.3 the run converges with the rate 0.7.
+    _, i_star = current_target()
+    run = newton_1d(3.0, 1.0)
+    assert abs(run[1] + 4.73) < 5e-3 and abs(run[2] - 324.0) < 0.5 and abs(newton_1d(3.0, 1.0, 60)[-1]) >= 1e6
+    assert plain_newton_interval() == (-1.298, 2.513) and abs(newton_1d(2.0, 1.0, 60)[-1] - i_star) < 1e-9
+    slow = np.abs(newton_1d(3.0, 0.3, 200) - i_star)
+    k = int(np.argmax(slow < 1e-7))
+    assert slow[-1] < 1e-9 and abs(slow[k] / slow[k - 1] - 0.7) < 1e-3
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -264,11 +413,57 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Near the root, the correct digits double
 
-    One step linearizes $f$ at $x_k$: $f(x_k) + J(x_k)\,\Delta x = 0$. Solve for $\Delta x$, then set $x_{k+1} = x_k + \varepsilon\,\Delta x$.
-    With $\varepsilon = 1$ this is plain Newton-Raphson. If $J$ is invertible at the root and does not change too fast, then $e_{k+1} \le M e_k^2$ near the root.
+    The two ranges give a nonlinear system $f(x) = 0$. A linear system we can solve in one step (T2). Can we use that?
+    Near $x_k$, $f$ stays close to its tangent (T1). So one step linearizes $f$ at $x_k$: $f(x_k) + J(x_k)\,\Delta x = 0$.
+    Solve for $\Delta x$, then set $x_{k+1} = x_k + \varepsilon\,\Delta x$. With $\varepsilon = 1$ this is plain Newton-Raphson.
+    How good is the step? The gap between $f$ and its tangent is quadratic (T3).
+    So if $J$ is invertible at the root and does not change too fast, then $e_{k+1} \le M e_k^2$ near the root.
     That is quadratic convergence: an error of $10^{-3}$ becomes about $10^{-6}$, then $10^{-12}$.
     The damped form with $\varepsilon < 1$ takes shorter steps. Near the root its error shrinks only by the factor $1 - \varepsilon$ per step.
     """)
@@ -412,9 +607,23 @@ def _(mo, newton1):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_near = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_near])
+    return (check_near,)
+
+
+@app.cell(hide_code=True)
+def _(check_near, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_near.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Far from the root the tangent lies: overshoot and damping
 
+    Section 1 started close to the root. What happens far from it?
     The course lists three conditions for Newton-Raphson. $f$ is differentiable, the Jacobian is invertible, and the linearization is a good model.
     The third condition fails on a saturating curve. A motor gives the torque $\tau(i) = 2\tanh(i/1.5)$ N m, and we want $\tau = 1.2$ N m.
     Far out on the flat part, the slope is tiny. The tangent then reaches zero far away, on the other flat side, where the slope is even smaller.
@@ -557,9 +766,23 @@ def _(mo, motor2):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_far = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_far])
+    return (check_far,)
+
+
+@app.cell(hide_code=True)
+def _(check_far, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_far.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Proof idea: why the error squares": mo.md(r"""
+            Why compare with Taylor? The Newton step follows the tangent, and Taylor (T3) bounds how far $f$ leaves its tangent.
             Taylor at $x_k$ with the root $x^\star$: $0 = f(x^\star) = f(x_k) + J(x_k)(x^\star - x_k) + R_k$, with $\|R_k\| \le \tfrac{L}{2} e_k^2$ if $J$ is $L$-Lipschitz.
             The Newton step solves $f(x_k) + J(x_k)(x_{k+1} - x_k) = 0$. Subtract the two equations: $J(x_k)(x_{k+1} - x^\star) = R_k$.
             So $e_{k+1} \le \|J(x_k)^{-1}\|\,\tfrac{L}{2}\,e_k^2$. Near the root $\|J^{-1}\|$ stays bounded, and the error squares.
@@ -568,7 +791,8 @@ def _(mo):
             Source: Nocedal and Wright (2006), section 11.1.
             """),
             "Derivation: the Jacobian of range readings": mo.md(r"""
-            The gradient of $\|x - b\|$ is $(x - b)/\|x - b\|$: the unit vector from the beacon to $x$.
+            Why care about $J$? Every Newton step solves a system with it (T2), so a singular $J$ stops the method.
+            The gradient of $\|x - b\|$ is $(x - b)/\|x - b\|$ (T4): the unit vector from the beacon to $x$.
             So the rows of $J$ are two unit vectors. They are parallel exactly when $x$ lies on the line through both beacons; then $\det J = 0$.
             Close to that line, $J$ is nearly singular: range noise then moves the solution a lot. Navigation calls this a poor geometry.
             Tests: `test_jacobian_matches_central_differences`, `test_the_jacobian_is_singular_on_the_beacon_line`, `test_start_side_decides_the_solution`.

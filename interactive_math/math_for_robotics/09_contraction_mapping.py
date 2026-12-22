@@ -134,6 +134,119 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Contraction: distances shrink by c",
+         r"$T$ is a contraction when $\lVert T(x) - T(y)\rVert \le c\,\lVert x - y\rVert$ for one $c < 1$ and all $x, y$."),
+        ("T2", "Geometric series: 1/(1-c)",
+         r"The geometric series $1 + c + c^2 + \dots$ sums to $1/(1 - c)$ for every $c$ with $0 \le c < 1$."),
+        ("T3", "Triangle inequality",
+         r"For all $x, y, z$: $\lVert x - z\rVert \le \lVert x - y\rVert + \lVert y - z\rVert$."),
+        ("T4", "Complete: Cauchy sequences converge",
+         r"A space is complete when every Cauchy sequence in it has a limit in the space. "
+         r"The terms of a Cauchy sequence get arbitrarily close to each other."),
+        ("T5", "Spectral radius at most a norm",
+         r"For every square matrix $A$ and every induced norm: $\rho(A) \le \lVert A\rVert$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("C", "Iterates form a Cauchy sequence", ["T1", "T2", "T3"]),
+        ("F", "Complete space: a unique fixed point", ["C", "T4"]),
+        ("B", "A priori and a posteriori bounds", ["C", "T2"]),
+        ("G", "Stop rule and safe step size", ["F", "B", "T5"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "What is 1 + 0.5 + 0.25 + 0.125 + ... without end?",
+         "2", ["1.875", "Infinity"],
+         r"A geometric series with ratio $c = 0.5$ sums to $1/(1 - c) = 2$. The answer 1.875 stops after four terms. "
+         "If this was new, read [Recursive least squares](02_recursive_least_squares.py), section 2: "
+         "its weights form the same series."),
+        ("footing", "What is the smallest L with |f(x) - f(y)| <= L |x - y| for all x, y, for f(x) = 2 sin(x/4)?",
+         "0.5", ["2", "0.25"],
+         r"By the mean value theorem, $L$ is the largest slope: $\max \lvert f'\rvert = 2 \cdot \tfrac14 = 0.5$. "
+         "The answer 2 uses the height of the curve, not its slope. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 1."),
+        ("footing", "The matrix [[0, 1], [-4, 0]] has the eigenvalues 2i and -2i. What is its spectral radius?",
+         "2", ["0", "4"],
+         r"The spectral radius is the largest $\lvert\lambda\rvert$, here $\lvert \pm 2i\rvert = 2$. The answer 0 reads only the real parts. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 2."),
+        (1, "c = 0.5, and the first iteration moves x by 1. At most how far is x3 from the fixed point?",
+         "0.25", ["0.125", "2"],
+         r"A priori: $\frac{c^n}{1 - c}\lVert x_1 - x_0\rVert = \frac{0.125}{0.5} \cdot 1 = 0.25$. "
+         r"The answer 0.125 drops the factor $1/(1 - c)$ that collects all later steps (T2)."),
+        (1, "b = 20 s⁻¹ and g/l = 19.62 s⁻². Below which time step h does the guarantee c < 1 hold?",
+         "Below 0.0252 s", ["Below 0.0510 s", "Below 0.0500 s"],
+         r"$c = h\,\max(1, g/l + b) < 1$ gives $h < 1/39.62 = 0.0252$ s. "
+         "The answer 0.0510 s forgets the damping. Stiff damping shrinks the safe step."),
+        (2, "You double n. What happens to the 1-norm gap between f_n and f_2n, for large n?",
+         "It halves", ["It stays the same", "It doubles"],
+         r"The gap is about $\frac{2\ln 2}{n}(1 - \tfrac1k)$ (third derivation), so it halves when $n$ doubles. "
+         "The answer 'It stays the same' describes the max-norm gap."),
+        (2, "In which norm do the ramps tanh(n t) form a Cauchy sequence?",
+         "In the 1-norm only", ["In the max norm only", "In both norms"],
+         r"The 1-norm gaps shrink like $1/n$. The max-norm gap stays at 0.300 for $k = 2$ and every large $n$. "
+         "In the 1-norm the limit sign(t) is not continuous, so that space is not complete (T4)."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_the_fixed_point_is_the_implicit_euler_step():
     for h, b in [(0.01, 5.0), (0.05, 40.0)]:
         x = implicit_step_newton(h, b)
@@ -204,6 +317,35 @@ def test_tanh_ramps_are_cauchy_in_l1_but_not_in_the_max_norm():
     assert max(sups) - min(sups) < 1e-6 and min(sups) > 0.29
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: the geometric series, the Lipschitz constant of 2 sin(x/4), the spectral radius 2.
+    assert abs(sum(0.5 ** j for j in range(60)) - 2.0) < 1e-12 and abs(sum(0.5 ** j for j in range(4)) - 1.875) < 1e-12
+    x = np.linspace(-10.0, 10.0, 200_001)
+    f = 2.0 * np.sin(x / 4.0)
+    assert abs(float(np.max(np.abs(np.diff(f) / np.diff(x)))) - 0.5) < 1e-6
+    assert abs(float(np.max(np.abs(np.linalg.eigvals(np.array([[0.0, 1.0], [-4.0, 0.0]]))))) - 2.0) < 1e-12
+    # Section 1: the a priori bound 0.125 / 0.5 = 0.25; the safe step 1 / (19.62 + 20) = 0.0252 s.
+    assert abs(0.5 ** 3 / (1.0 - 0.5) - 0.25) < 1e-12
+    gl, _ = pendulum()
+    assert abs(1.0 / (gl + 20.0) - 0.0252) < 5e-5 and abs(1.0 / gl - 0.0510) < 5e-5
+    assert contraction_constant(0.0252, 20.0) < 1.0 < contraction_constant(0.0253, 20.0)
+    # Section 2: the 1-norm gap halves when n doubles; the max-norm gap stays 0.300 for k = 2.
+    assert abs(l1_gap(2048.0, 2.0) / l1_gap(1024.0, 2.0) - 0.5) < 1e-6
+    assert all(abs(sup_gap(n, 2.0) - 0.300) < 5e-4 for n in (16.0, 128.0, 1024.0))
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -244,14 +386,60 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. A contraction converges, and it tells you when to stop
 
-    $T$ is a contraction if $\|T(x) - T(y)\| \le c\,\|x - y\|$ for some $c < 1$. Then each step shrinks the gap between successive iterates by $c$.
-    The gaps form a geometric series, so the iterates are a Cauchy sequence. In a complete space it has a limit $x^\star$, and $T(x^\star) = x^\star$.
+    The implicit step needs the $x$ with $x = T(x)$. Does repeating $T$ find it, and when can we stop?
+    $T$ is a contraction if $\|T(x) - T(y)\| \le c\,\|x - y\|$ for some $c < 1$ (T1). Then each step shrinks the gap between successive iterates by $c$.
+    The gaps form a geometric series (T2), and the triangle inequality (T3) bounds every later distance by their sum.
+    So the iterates are a Cauchy sequence. In a complete space (T4) it has a limit $x^\star$, and $T(x^\star) = x^\star$.
     Two bounds follow. A priori: $\|x_n - x^\star\| \le \frac{c^n}{1 - c}\|x_1 - x_0\|$. A posteriori: $\|x_n - x^\star\| \le \frac{c}{1 - c}\|x_n - x_{n-1}\|$.
     For $T(x) = x_k + h f(x)$, $c = h\,\max(1, g/l + b)$ is a valid constant. So a stiff joint (large $b$) forces a small step $h$.
     The constant is only sufficient: the true local rate is the spectral radius $\rho$ of $h\,\partial f/\partial x$ at the fixed point.
+    A spectral radius never exceeds a norm (T5), so $\rho \le c$.
     """)
     return
 
@@ -384,9 +572,23 @@ def _(fp1, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_contraction = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_contraction])
+    return (check_contraction,)
+
+
+@app.cell(hide_code=True)
+def _(check_contraction, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_contraction.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Completeness: a Cauchy sequence needs somewhere to land
 
+    Section 1 needed a complete space (T4). Is that a real condition, or a formality?
     The proof shows that the iterates are a Cauchy sequence: their gaps shrink to zero. A limit then exists only if the space is complete.
     $\mathbb{R}^n$ with any norm is complete. Spaces of functions depend on the norm.
     Take smooth torque commands $f_n(t) = \tanh(n t)$ on $[-1, 1]$, which approach a bang-bang command $\operatorname{sign}(t)$ as $n$ grows.
@@ -503,12 +705,26 @@ def _(mo, ramp2):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_complete = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_complete])
+    return (check_complete,)
+
+
+@app.cell(hide_code=True)
+def _(check_complete, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_complete.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Proof idea: the contraction mapping theorem": mo.md(r"""
-            By induction, $\|x_{n+1} - x_n\| \le c^n\,\|x_1 - x_0\|$.
-            For $m > n$ the triangle inequality gives $\|x_m - x_n\| \le (c^n + \dots + c^{m-1})\|x_1 - x_0\| \le \frac{c^n}{1 - c}\|x_1 - x_0\|$.
-            The right side tends to 0, so the sequence is Cauchy. Completeness gives a limit $x^\star$ in the set.
+            Why bound the gaps? A Cauchy sequence needs all later distances small, and the gaps add up to those distances (T3).
+            By induction with T1, $\|x_{n+1} - x_n\| \le c^n\,\|x_1 - x_0\|$.
+            For $m > n$ the triangle inequality and the geometric series (T2) give $\|x_m - x_n\| \le (c^n + \dots + c^{m-1})\|x_1 - x_0\| \le \frac{c^n}{1 - c}\|x_1 - x_0\|$.
+            The right side tends to 0, so the sequence is Cauchy. Completeness (T4) gives a limit $x^\star$ in the set.
             $T$ is continuous (Lipschitz), so $T(x^\star) = \lim T(x_n) = \lim x_{n+1} = x^\star$.
             Two fixed points would satisfy $\|x^\star - y^\star\| = \|T(x^\star) - T(y^\star)\| \le c\,\|x^\star - y^\star\|$, so they agree.
             Let $m \to \infty$ in the second line: that is the a priori bound. Start the same sum at $x_{n-1}$: that is the a posteriori bound.
@@ -516,12 +732,14 @@ def _(mo):
             Source: textbook Theorem 6.41 and its proof (page 127).
             """),
             "Derivation: the constant of the implicit Euler map": mo.md(r"""
+            Why the Jacobian? The mean value theorem turns a bound on the slope of $f$ into a Lipschitz constant of $T$.
             $T(x) - T(y) = h\,(f(x) - f(y))$. The Jacobian of $f$ is $\begin{bmatrix} 0 & 1 \\ -(g/l)\cos\theta & -b \end{bmatrix}$.
             Its max-norm (largest absolute row sum) is at most $\max(1, g/l + b)$. The mean value theorem then gives $c = h\,\max(1, g/l + b)$.
-            Near the fixed point the error obeys $e_{n+1} \approx h\,J\,e_n$, so the true rate is the spectral radius $\rho(hJ) \le c$.
+            Near the fixed point the error obeys $e_{n+1} \approx h\,J\,e_n$, so the true rate is the spectral radius $\rho(hJ) \le c$ (T5).
             Tests: `test_the_lipschitz_constant_bounds_every_pair`, `test_the_guarantee_is_sufficient_not_necessary`, `test_iteration_diverges_when_the_local_rate_exceeds_one`.
             """),
             "Derivation: the gaps of the tanh ramps": mo.md(r"""
+            Why a closed form? For a large $n$ the ramp is narrow, and a coarse grid would miss it.
             For $t > 0$ and $k > 1$, $\tanh(knt) > \tanh(nt)$. So $\|f_{kn} - f_n\|_1 = 2\int_0^1 (\tanh(knt) - \tanh(nt))\,dt = \frac{2}{n}\big(\tfrac{\ln\cosh(kn)}{k} - \ln\cosh(n)\big)$.
             For large $n$, $\ln\cosh(x) \approx x - \ln 2$, so the gap is about $\frac{2\ln 2}{n}(1 - \tfrac1k)$: it halves when $n$ doubles.
             The max gap: substitute $s = nt$. The function $\tanh(ks) - \tanh(s)$ does not depend on $n$, so its maximum stays fixed once it lies inside $[0, n]$.

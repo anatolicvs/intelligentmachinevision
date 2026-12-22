@@ -23,13 +23,11 @@ A policy that works in the simulator can fail on the real arm. This difference i
 
 **Method.** We move the policy through three worlds. Each world is harder than the one before. A failure is cheap in the first two.
 
-```mermaid
-flowchart LR
-    W1[World 1: training simulator. MuJoCo Warp on the GPU, 4096 arms at once] --> W2[World 2: second simulator. Plain MuJoCo on the CPU, 1 arm]
-    W2 --> W3[World 3: real SO-101 arm]
-    W3 -->|logs show a gap| FIX[Measure the arm, correct the model, widen the randomization]
-    FIX --> W1
-```
+<p align="center">
+  <img src="../assets/guides/flow_s2r-three-worlds.png" alt="World 1 trains in MuJoCo Warp on the GPU with 4096 arms at once. World 2 replays the policy in plain MuJoCo on the CPU with one arm. World 3 is the real SO-101 arm. When the logs show a gap, measure the arm, correct the model, widen the randomization and train again in world 1." width="710">
+</p>
+
+*Read from left to right; the dashed arrow under the row takes the fix back into training.*
 
 | World | Name of the step | What a failure tells you | State here |
 |---|---|---|---|
@@ -158,26 +156,11 @@ Joint order, everywhere: `shoulder_pan`, `shoulder_lift`, `elbow_flex`, `wrist_f
 
 Each numbered stage has one section below with the same number plus 4.
 
-```mermaid
-flowchart TD
-    subgraph REAL1 [Real arm, once]
-        S1[1: Calibrate the servos] --> S2[2: Identify the motors]
-    end
-    subgraph SIM [Simulation, on the cluster]
-        S3[3: Build the task] --> S4[4: Randomize] --> S5[5: Train with PPO]
-        S5 --> S6[6: Sim-to-sim check]
-        S6 --> S7[7: Serve the policy]
-    end
-    subgraph REAL2 [Real arm, each policy]
-        S8[8: Deploy] --> S9[9: Log and compare]
-    end
-    S2 -->|identified numbers| S3
-    S7 --> S8
-    S9 -->|gap found| S2
-    S9 --> S10[10: Teleoperate and record]
-    S10 --> S11[11: Train an imitation policy]
-    S11 --> S7
-```
+<p align="center">
+  <img src="../assets/guides/flow_s2r-eleven-stages.png" alt="On the real arm, once: 1 calibrate the servos and 2 identify the motors. The identified numbers go to the simulation on the cluster: 3 build the task, 4 randomize, 5 train with PPO, 6 sim-to-sim check, 7 serve the policy. On the real arm, for each policy: 8 deploy and 9 log and compare. A gap goes back to stage 2. 10 teleoperate and record, then 11 train an imitation policy, which stage 7 serves too." width="920">
+</p>
+
+*Read the top row from left to right, then the lower row from right to left. The dashed arrow returns a gap to stage 2; stage 11 gives stage 7 a second policy to serve.*
 
 | # | Stage | Input | Output | Runs on | State |
 |---|---|---|---|---|---|
@@ -531,13 +514,11 @@ Use this command as the last step before `--mode=real`: it runs the exact code o
 Put the policy behind a small network server. The simulator and the real arm then talk to the same server.
 You change the world without a change to the policy code.
 
-```mermaid
-flowchart LR
-    C1[Client: SO-101 in CPU MuJoCo] -->|observation| S[Policy server: update_obs, get_action, reset]
-    C2[Client: real SO-101, next step] -->|observation| S
-    S -->|action| C1
-    S -->|action| C2
-```
+<p align="center">
+  <img src="../assets/guides/flow_s2r-policy-server.png" alt="A client with the SO-101 in CPU MuJoCo and a client with the real SO-101 (the next step) both send observations to one policy server (update_obs, get_action, reset) and get actions back." width="550">
+</p>
+
+*Solid arrows carry observations to the server; dashed arrows carry its actions back.*
 
 | Item | Value | Source |
 |---|---|---|

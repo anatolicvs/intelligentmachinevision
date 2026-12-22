@@ -142,6 +142,125 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Newton: force is mass times acceleration",
+         "The total force on a mass m equals m times its acceleration."),
+        ("T2", "An angle integrates its rate",
+         "An angle changes by the time integral of its turn rate."),
+        ("T3", "Independent variances add",
+         "The variance of a sum of two independent random variables is the sum of their variances."),
+        ("T4", "Variance scales with c squared",
+         r"Every random variable $X$ and number $c$ give $\operatorname{Var}(cX) = c^2 \operatorname{Var}(X)$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("A", "Accelerometer tilt tips under acceleration", ["T1"]),
+        ("R", "Gyro tilt drifts with time", ["T2", "T3", "T4"]),
+        ("C", "Calibration averages out the bias", ["A", "T3", "T4"]),
+        ("G", "Know and shrink each tilt error", ["A", "R", "C"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "You average n independent readings with the spread σ each. What is the spread of the mean?",
+         "σ / √n", ["σ / n", "σ", "σ · √n"],
+         r"The variance of the sum is $n\sigma^2$, and the mean divides it by $n^2$: $\sigma^2/n$. "
+         r"The answer $\sigma/n$ treats the spread like the mean value and divides it by $n$. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        ("footing", "An angle starts at 0° and turns at a constant 2°/s. Where is it after 5 s?",
+         "At 10°", ["At 2°", "At 0.4°"],
+         r"A constant rate adds rate times time: $2 \cdot 5 = 10^\circ$. "
+         "The answer 2° takes the rate for the angle. "
+         "If this was new, read [Differential drive](../robotics/01_differential_drive.py), section 3: the heading turns by ωt."),
+        ("footing", "On the ball-bot, what does a constant lean of the body hold?",
+         "A constant acceleration", ["A constant ball speed", "A ball at standstill"],
+         r"Sum the two rows of the model: $(m_{11} + m_{12})\,a/r_k = g\gamma\sin\theta$. A fixed lean fixes $a$. "
+         "The answer constant speed treats the lean like a throttle. "
+         "If this was new, read [Planar dynamics](03_planar_dynamics.py), section 3."),
+        (1, "The robot accelerates forward at 1 m/s². How does the accelerometer tilt error depend on the lean?",
+         "It does not depend on it", ["It grows with the lean", "It shrinks with the lean"],
+         r"The error is $-\arctan(a/g)$, and the lean drops out of it. "
+         "The answer grows assumes that a larger lean shows more of the acceleration."),
+        (1, "The robot accelerates forward at 1 m/s². What is the accelerometer tilt error?",
+         "About -5.8°", ["About +5.8°", "About -0.1°"],
+         r"$\arctan(1/9.81) = 0.10$ rad $= 5.8^\circ$. A forward push makes the body look less tilted: the sign is minus. "
+         "The answer -0.1° reads the radians as degrees."),
+        (2, "A gyro has a bias of 0.05°/s and no noise. What is its tilt error after 60 s?",
+         "3°", ["0.05°", "0.39°"],
+         r"The integral of a constant bias is $b\,t = 0.05 \cdot 60 = 3^\circ$ (T2). "
+         r"The answer 0.39° applies the $\sqrt t$ rule of the noise to the bias."),
+        (2, "A gyro has white noise and no bias. The run gets four times longer. What does the spread of the tilt error do?",
+         "It doubles", ["It grows four times", "It stays the same"],
+         r"The noise adds up as a random walk: $\sigma_w = N\sqrt t$ (T3). $\sqrt 4 = 2$. "
+         "The answer four times treats the noise like a bias."),
+        (3, "You average four times as many samples in each position. What does the spread of the bias estimate do?",
+         "It halves", ["It falls to a quarter", "It stays the same"],
+         r"$\sigma_{\hat b} = \sigma/\sqrt{2n}$ (T3, T4). Four times $n$ divides it by $\sqrt 4 = 2$. "
+         r"The answer a quarter uses $1/n$ in place of $1/\sqrt n$."),
+        (3, "An axis reads 1.05 g pointing up and -0.95 g pointing down. What is its bias?",
+         "0.05 g", ["1.00 g", "0.10 g"],
+         r"$\hat b = (m_+ + m_-)/2 = (1.05 - 0.95)/2 = 0.05$ g. "
+         r"The answer 1.00 g is the scale $(m_+ - m_-)/2$. The answer 0.10 g forgets to halve the sum."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_tilt_error_matches_a_rotation_matrix():
     # Independent route: build the world specific force (a, 0, g), rotate it into the body with a numpy rotation
     # matrix about the y axis, and take the tilt from its x and z parts.
@@ -201,6 +320,46 @@ def test_rounding_sets_a_floor_without_noise():
         assert abs(b - want) < 1e-12 and abs(b - true_bias) <= 0.5 / lsb + 1e-12
 
 
+@app.function
+def test_quiz_answers():
+    rng = np.random.default_rng(31)
+    # Footing: the mean of n readings spreads by sigma / sqrt(n) (calibration_spread(s, n) is s / sqrt(2 n));
+    # 2 deg/s for 5 s gives 10 deg (a noiseless gyro run); a constant lean holds a constant acceleration.
+    assert abs(calibration_spread(1.0, 0.5 * 16) - 1.0 / math.sqrt(16)) < 1e-12
+    t, err = gyro_runs(2.0, 0.0, 200.0, 5.0, 1, seed=0)
+    assert abs(float(err[0, -1]) - 10.0) < 1e-9
+    assert ballbot_acc_per_lean(math.radians(4.0)) > 0.0
+    # Section 1: the error at 1 m/s^2 is -5.8 deg for every lean, not -0.1 deg.
+    for deg in (-6.0, 0.0, 4.0, 9.0):
+        fx, fz = specific_force(math.radians(deg), 1.0)
+        assert abs(math.degrees(float(tilt_from_accel(fx, fz))) - deg - math.degrees(accel_tilt_error(1.0))) < 1e-9
+    assert abs(math.degrees(accel_tilt_error(1.0)) + 5.8) < 0.05 and abs(accel_tilt_error(1.0) + 0.1) < 0.005
+    # Section 2: a bias of 0.05 deg/s gives 3 deg after 60 s. Four times the time doubles the noise spread:
+    # 4,000 seeded runs at 5 s and at 20 s. Each sample standard deviation has a relative spread of about 1.1 %,
+    # their ratio about 1.6 %; the tolerance 8 % is 5 spreads, so a correct claim fails with p < 1e-6.
+    t, err = gyro_runs(0.05, 0.0, 200.0, 60.0, 1, seed=0)
+    assert abs(float(err[0, -1]) - 3.0) < 1e-9
+    short = gyro_runs(0.0, 0.005, 200.0, 5.0, 4000, seed=12)[1][:, -1].std()
+    long = gyro_runs(0.0, 0.005, 200.0, 20.0, 4000, seed=13)[1][:, -1].std()
+    assert abs(float(long / short) / 2.0 - 1.0) < 0.08
+    # Section 3: four times the samples halve the spread; readings 1.05 g up and -0.95 g down give the bias 0.05 g.
+    assert abs(calibration_spread(4.0, 1600) / calibration_spread(4.0, 400) - 0.5) < 1e-12
+    bias, scale = calibrate_axis(0.05, 1.0, 0.0, 1e12, 10, rng)
+    assert abs(bias - 0.05) < 1e-9 and abs(scale - 1.0) < 1e-9
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -237,10 +396,55 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The accelerometer measures specific force, not gravity
 
-    Inside the accelerometer, a small proof mass hangs on springs. The springs push the mass along with the case.
+    The controller needs the tilt, that is the angle between the body and the vertical. Gravity marks the vertical.
+    Can a sensor in the body find the direction of gravity?
+    Inside the accelerometer, a small proof mass hangs on springs. The springs push the mass along with the case (T1).
     So the sensor reads the force per mass that the case needs: $f = a - g_{\text{vec}}$, the specific force.
     At rest $f$ points straight up with 1 g, and its direction in the body frame gives the tilt: $\hat\theta = \operatorname{atan2}(-f_x, f_z)$.
     When the body accelerates forward at $a$, the reading tips back:
@@ -379,12 +583,27 @@ def _(accel_formula, accel_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_accel = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_accel])
+    return (check_accel,)
+
+
+@app.cell(hide_code=True)
+def _(check_accel, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_accel.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The gyroscope measures the rate, and its integral drifts
 
-    The gyro reports the turn rate $\omega$; the tilt follows by integration, step by step at the loop rate.
+    Section 1 showed that the robot's own motion fools the accelerometer. Is there a sensor that motion does not fool?
+    The gyro reports the turn rate $\omega$; the tilt follows by integration (T2), step by step at the loop rate.
     Motion does not fool it. But the integral also collects every error of the rate.
-    A constant bias $b$ grows into the tilt error $b\,t$. White noise of density $N$ grows into a random walk:
+    A constant bias $b$ grows into the tilt error $b\,t$.
+    White noise of density $N$ adds independent errors, and their variances add (T3). So it grows into a random walk:
 
     $$e(t) = b\,t + w(t),\qquad \sigma_w(t) = N\sqrt{t}.$$
 
@@ -489,16 +708,31 @@ def _(gyro_formula, gyro_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_gyro = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_gyro])
+    return (check_gyro,)
+
+
+@app.cell(hide_code=True)
+def _(check_gyro, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_gyro.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Calibration: point each axis up, then down
 
+    Both sensors carry a bias, and section 2 showed how it builds up. Can we measure it before a run?
     A biased accelerometer tips the tilt by $\arctan(b_a/g)$: 20 mg is already 1.1°.
     ROB 311 removes the biases before each run (Lecture 22, pp. 4 to 6). The gyro bias is the mean of the gyro while the robot stands still.
     For the accelerometer, each axis points up and then down; the two means give bias and scale:
 
     $$\hat b = \frac{m_+ + m_-}{2},\qquad \hat k = \frac{m_+ - m_-}{2},\qquad \sigma_{\hat b} = \frac{\sigma}{\sqrt{2n}}.$$
 
-    Each position averages $n$ samples. The converter also rounds each reading to one step.
+    Each position averages $n$ samples, so the noise variances add and shrink with the mean (T3, T4).
+    The converter also rounds each reading to one step.
     Noise larger than one step smooths the rounding out; without noise, the rounding sets a floor of half a step.
     The experiment runs 300 seeded calibrations of one axis.
     """)
@@ -603,9 +837,23 @@ def _(calib_formula, calib_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_calib = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_calib])
+    return (check_calib,)
+
+
+@app.cell(hide_code=True)
+def _(check_calib, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_calib.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the tilt error under acceleration": mo.md(r"""
+            Why start in the world frame? There the specific force is simple (T1): the case needs $(a, g)$ per unit mass.
             In the world frame with $z$ up, the accelerometer at rest reads $f = (0, g)$, and under a forward acceleration $f = (a, g)$.
             A body that leans forward by $\theta$ has the axes $x_b = (\cos\theta, -\sin\theta)$ and $z_b = (\sin\theta, \cos\theta)$.
             So $f_x = a\cos\theta - g\sin\theta$ and $f_z = a\sin\theta + g\cos\theta$.
@@ -614,13 +862,16 @@ def _(mo):
             The tests `test_tilt_error_matches_a_rotation_matrix` and `test_cart_pendulum_in_steady_acceleration_reads_upright` check this.
             """),
             "Derivation: drift of an integrated rate": mo.md(r"""
+            Why a sum? The tilt is the integral of the rate (T2), and the loop adds one sample per step.
             The sampled gyro gives $\omega_k + b + n_k$ with independent $n_k$ of variance $N^2 f_s$ (the density times the bandwidth $f_s$).
             The tilt error after $K$ steps of $\Delta t = 1/f_s$ is $bK\Delta t + \Delta t\sum_k n_k$.
+            Why does the noise grow only with $\sqrt t$? The $n_k$ are independent, so their variances add (T3, T4).
             Its variance is $K\Delta t^2 N^2 f_s = N^2\,K\Delta t = N^2 t$. So the noise part grows with $\sqrt t$, the bias part with $t$.
             The two parts are equal at $t = (N/b)^2$.
             The test `test_gyro_drift_has_mean_bt_and_spread_n_sqrt_t` checks this with 4,000 seeded runs.
             """),
             "Derivation: the two-position calibration": mo.md(r"""
+            Why two positions? Gravity flips its sign between them, and the bias does not.
             A reading is $m = k f + b + \text{noise}$. Pointing up, $f = +1$ g; pointing down, $f = -1$ g.
             So $m_+ = k + b$ and $m_- = -k + b$ for the means, which gives $b$ and $k$ as in section 3.
             Each mean of $n$ samples has the variance $\sigma^2/n$; half their sum has $\sigma^2/(2n)$.

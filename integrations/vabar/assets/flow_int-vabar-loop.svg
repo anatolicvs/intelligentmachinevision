@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 720" width="1560" height="720" role="img" aria-labelledby="int-vabar-loop-title int-vabar-loop-desc">
+<title id="int-vabar-loop-title">The VABAR loop from a task class to a success rate</title>
+<desc id="int-vabar-loop-desc">A task class (E, R, A, O, p, S) goes to the sampler, which uses a level and a seed to make 30 frozen instances. The robot program, code or a skill graph, runs each instance and writes an execution record: s, o, the estimate, a, contacts and the event. The success condition S turns the records into a success rate with an interval. The failure source of a record goes to an editor, a person or an agent, who changes the robot program.</desc>
+<defs><marker id="int-vabar-loop-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L326.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vabar-loop-head)"/>
+<path d="M450.0 146.0 L596.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vabar-loop-head)"/>
+<path d="M700.0 146.0 L846.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vabar-loop-head)"/>
+<path d="M970.0 146.0 L1116.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vabar-loop-head)"/>
+<path d="M1220.0 146.0 L1366.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vabar-loop-head)"/>
+<path d="M1110.0 536.0 L974.0 536.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vabar-loop-head)"/>
+<path d="M1430.0 310.0 L1430.0 482.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vabar-loop-head)"/>
+<path d="M1170.0 310.0 L1170.0 472.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vabar-loop-head)"/>
+<path d="M910.0 476.0 L910.0 312.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-vabar-loop-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 30 C40 22 24 22 12 26 V78 C24 74 40 74 50 82 Z"/><path d="M50 30 C60 22 76 22 88 26 V78 C76 74 60 74 50 82 Z"/><g stroke-width="3.5"><path d="M20 40 C28 37 36 37 43 40"/><path d="M57 40 C64 37 72 37 80 40"/><path d="M20 52 C28 49 36 49 43 52"/><path d="M57 52 C64 49 72 49 80 52"/><path d="M20 64 C28 61 36 61 43 64"/><path d="M57 64 C64 61 72 61 80 64"/></g></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Task class</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">(E, R, A, O, p, S)</text>
+<rect x="330.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(349.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="72" height="72" rx="12"/><circle cx="32" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="68" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="68" r="6" fill="#fff" stroke="none"/></g></g>
+<text x="390" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Sampler</text>
+<text x="390" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">level + seed</text>
+<rect x="600.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(616.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="58" width="36" height="30" rx="3"/><rect x="54" y="58" width="36" height="30" rx="3"/><rect x="32" y="18" width="36" height="30" rx="3"/></g></g>
+<text x="650" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">30 instances</text>
+<text x="650" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">frozen</text>
+<rect x="850.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(869.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 22 L10 50 L34 78 M66 22 L90 50 L66 78 M56 14 L44 86" stroke-width="6"/></g></g>
+<text x="910" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Robot program</text>
+<text x="910" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">code or skill graph</text>
+<rect x="1120.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1136.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="18" width="80" height="64" rx="5"/><rect x="16" y="22" width="8" height="6" rx="1" fill="#fff" stroke="none"/><rect x="16" y="72" width="8" height="6" rx="1" fill="#fff" stroke="none"/><rect x="32" y="22" width="8" height="6" rx="1" fill="#fff" stroke="none"/><rect x="32" y="72" width="8" height="6" rx="1" fill="#fff" stroke="none"/><rect x="48" y="22" width="8" height="6" rx="1" fill="#fff" stroke="none"/><rect x="48" y="72" width="8" height="6" rx="1" fill="#fff" stroke="none"/><rect x="64" y="22" width="8" height="6" rx="1" fill="#fff" stroke="none"/><rect x="64" y="72" width="8" height="6" rx="1" fill="#fff" stroke="none"/><rect x="78" y="22" width="8" height="6" rx="1" fill="#fff" stroke="none"/><rect x="78" y="72" width="8" height="6" rx="1" fill="#fff" stroke="none"/><path d="M42 38 L62 50 L42 62 Z" fill="#fff"/></g></g>
+<text x="1170" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Execution record</text>
+<text x="1170" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">s, o, estimate, a</text>
+<text x="1170" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">contacts, event</text>
+<rect x="1370.0" y="86.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(1389.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L86 20 V48 C86 70 70 86 50 94 C30 86 14 70 14 48 V20 Z" fill="#fff"/><path d="M34 50 L46 62 L68 38" stroke="#3f3f3f" stroke-width="8"/></g></g>
+<text x="1430" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Success condition</text>
+<text x="1430" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">S</text>
+<rect x="1380.0" y="486.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1396.0 502.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="1430" y="636.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Success rate</text>
+<text x="1430" y="662.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">with an interval</text>
+<rect x="1110.0" y="476.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1129.2 495.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="26"/><path d="M62 62 L88 88" stroke-width="9"/></g></g>
+<text x="1170" y="636.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Failure source</text>
+<rect x="850.0" y="476.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(869.2 495.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="28" r="16"/><path d="M16 90 C16 62 84 62 84 90"/></g></g>
+<text x="910" y="636.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Editor</text>
+<text x="910" y="662.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">person or agent</text>
+</svg>

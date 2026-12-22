@@ -28,19 +28,11 @@ This lesson builds that step for a batch of cart-poles. It reads the reward as a
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    A[raw action] --> P[process once]
-    P --> L{decimation times}
-    L -->|apply, physics step| L
-    L --> C[count the step]
-    C --> E[endings: terminated, time-out]
-    E --> R[rewards: sum of weight x term x dt]
-    R --> X[reset the ended environments]
-    X --> O[observations]
-    R --> G[Ex 2: ledger of the terms]
-    E --> T[Ex 3: time-out rule of the return]
-```
+<p align="center">
+  <img src="assets/flow_pai-l10-env-step.png" alt="A raw action is processed once. Then the decimation loop applies it and steps the physics, decimation times. The step is counted, the endings (terminated, time-out) are found, and the rewards are summed as weight x term x dt. The ended environments reset, and the observations come out. Ex 2 keeps a ledger of the reward terms; Ex 3 checks the time-out rule of the return." width="920">
+</p>
+
+*Read the top row from left to right, then the lower row from right to left; the decimation loop repeats its physics step decimation times.*
 
 | Term | Meaning in this lesson |
 |---|---|

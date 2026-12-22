@@ -348,6 +348,128 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Total probability over causes",
+         r"The density of a reading sums over its causes: $p(z) = \sum_c P(c)\,p(z \mid c)$."),
+        ("T2", "Bayes: prior times likelihood",
+         r"Bayes rule: $P(c \mid z) = P(c)\,p(z \mid c) / p(z)$."),
+        ("T3", "Independent chances multiply",
+         "The chance that independent events all happen is the product of their chances."),
+        ("T4", "Gaussian: falls with squared miss",
+         r"A Gaussian density with mean 0 and standard deviation $\sigma$ is proportional to $\exp(-d^2/(2\sigma^2))$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "Short readings: exponential", ["T3"]),
+        ("M", "Beam model: four weighted causes", ["T1", "S"]),
+        ("C", "Share of each cause", ["M", "T2"]),
+        ("F", "Field: sum of squared misses", ["T3", "T4"]),
+        ("G", "Score a scan, explain each reading", ["C", "F"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Cause A has the prior 0.1 and fits the reading 5 times as well as cause B (prior 0.9). "
+                    "What is the share of A after the reading?",
+         "About 36 %", ["About 10 %", "About 83 %", "About 50 %"],
+         r"Bayes rule weighs each cause by prior times fit: $0.1 \cdot 5 / (0.1 \cdot 5 + 0.9 \cdot 1) = 0.36$. "
+         "The answer 10 % keeps the prior and ignores the reading. The answer 83 % = 5/6 ignores the prior. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 1."),
+        ("footing", "On each of 10 pieces of a beam a person stands with the chance 0.1, independently. "
+                    "What is the chance that nobody stands on any piece?",
+         "About 0.35", ["0", "0.9", "About 0.65"],
+         r"Independent chances multiply: $0.9^{10} = 0.35$. "
+         r"The answer 0 adds the ten chances. A sum holds only if two pieces can never both hold a person. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 2."),
+        ("footing", "At one standard deviation from its mean, a Gaussian density is what share of its peak?",
+         "exp(-1/2), about 0.61", ["1/2, exactly half", "exp(-1), about 0.37"],
+         r"The density falls as $\exp(-d^2/(2\sigma^2))$. At $d = \sigma$ this is $e^{-1/2} = 0.61$. "
+         r"The answer $e^{-1}$ forgets the factor 2 under $\sigma^2$. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 1."),
+        (1, "z_rand = 0.05 and r_max = 8 m. What is the lowest value of p(z) for readings below r_max?",
+         "0.00625 per m", ["0 per m", "0.05 per m", "0.4 per m"],
+         r"The random part adds $z_{rand}/r_{max} = 0.05/8$ at every reading below $r_{max}$. "
+         r"The answer 0 forgets this floor. The answer 0.05 forgets that $p_{rand}$ spreads its area over $r_{max}$."),
+        (1, "A reading lies exactly on the mapped wall, z = z_exp. Which cause gets the largest share?",
+         "The hit", ["The short part", "The random part"],
+         r"At $z_{exp}$ the hit density peaks, and $z_{hit}$ is the largest weight. "
+         r"The answer 'short part' forgets that $p_{short}$ is 0 from $z_{exp}$ on: people stand before the wall."),
+        (2, "You double lambda. Where do the short readings go?",
+         "Closer to the robot", ["Farther from the robot", "Nowhere: they stay put"],
+         "More people per meter means the first person stands nearer. The mean short reading of the Observe paragraph falls. "
+         r"The answer 'farther' reads $\lambda$ as a distance, not as people per meter."),
+        (2, "lambda = 0.5 per m and z_exp = 5 m. What share of the beams do people cut?",
+         "About 92 %", ["About 8 %", "About 50 %", "100 %"],
+         r"The share is $1 - e^{-\lambda z_{exp}} = 1 - e^{-2.5} = 0.92$. "
+         r"The answer 8 % is $e^{-2.5}$, the chance that nobody stands in the way. The answer 50 % reads $\lambda$ as a share."),
+        (3, "You halve sigma. What happens to ln w of a particle?",
+         "It grows 4 times in size", ["It grows 2 times in size", "It stays the same", "It shrinks to half its size"],
+         r"$\ln w = -\sum_k d_k^2 / (2\sigma^2)$: half the $\sigma$ gives $\sigma^2/4$, so $\ln w$ is 4 times as large in size. "
+         r"The answer 2 times treats $\sigma$ as if it stood without its square."),
+        (3, "Only n beams have a miss that changes with x. How does the width of the peak along x change with n?",
+         "It shrinks like 1/sqrt(n)", ["It shrinks like 1/n", "It stays at sigma sqrt(2 ln 2)"],
+         r"The $n$ beams give $\ln w = -n\,(x - \bar c)^2 / (2\sigma^2)$: a Gaussian with the spread $\sigma/\sqrt{n}$. "
+         r"They average their noise, as $n$ measurements of one number do. The answer $1/n$ forgets the square root."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_each_part_integrates_to_one():
     # Midpoint rule with 800,000 cells of 1e-5 m. The jump of p_short at z_exp falls on a cell border.
     r_max, h = 8.0, 1e-5
@@ -589,6 +711,47 @@ def test_beams_that_switch_walls_change_the_width():
         assert (ratio > 1.15) if wide else (abs(ratio - 1.0) < 1e-3), (py, th, ratio)
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Only the cut share draws random numbers; its false-failure chance is stated there.
+    assert abs(0.1 * 5.0 / (0.1 * 5.0 + 0.9 * 1.0) - 0.357) < 1e-3 and abs(5.0 / 6.0 - 0.833) < 1e-3
+    assert abs(0.9 ** 10 - 0.349) < 1e-3
+    assert abs(math.exp(-0.5) - 0.607) < 1e-3 and abs(math.exp(-1.0) - 0.368) < 1e-3
+    b = beam_defaults()
+    w = mixture_weights(b["z_short"], b["z_max"], b["z_rand"])
+    args = (b["z_exp"], b["sigma_hit"], b["lam"], b["r_max"])
+    floor = w[3] / b["r_max"]
+    assert abs(floor - 0.00625) < 1e-12
+    density = np.exp(log_beam_density(np.linspace(0.0, b["r_max"], 8001)[:-1], w, *args))
+    assert density.min() >= floor and density.min() < floor * (1.0 + 1e-6)
+    assert int(np.argmax(causes(b["z_exp"], w, *args)[:, 0])) == 0  # the hit wins on the wall
+    assert short_mean(2.0 * b["lam"], b["z_exp"]) < short_mean(b["lam"], b["z_exp"])
+    share = -math.expm1(-b["lam"] * b["z_exp"])
+    assert abs(share - 0.918) < 1e-3
+    # 40,000 seeded beams: the cut share has a standard error of sqrt(0.918 * 0.082 / 40,000) = 0.0014.
+    # A tolerance of 0.01 is 7 standard errors: a correct model fails with p < 1e-11.
+    assert abs(people_in_the_way(b["lam"], b["z_exp"], 40_000, seed=21)[1] - share) < 0.01
+    s, walls = scan_setup(), room()
+    lw = lf_log_weight(np.array(s["start"]), s["z"], s["angles"], walls, 0.2)[0]
+    assert math.isclose(lf_log_weight(np.array(s["start"]), s["z"], s["angles"], walls, 0.1)[0], 4.0 * lw, rel_tol=1e-12)
+    # n beams give a Gaussian in x with the spread sigma / sqrt(n): four times the beams, half the width.
+    xs = np.linspace(-1.0, 1.0, 20_001)
+    widths = [half_width(xs, -n * xs ** 2 / (2.0 * 0.2 ** 2)) for n in (4, 16)]
+    assert abs(widths[0] / widths[1] - 2.0) < 1e-3
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -631,14 +794,59 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _b = beam_defaults()
     mo.md(rf"""
     ## 1. The beam model: four causes of one reading
 
-    A laser reading does not always show the mapped wall at $z_{{exp}}$.
+    A particle needs a score: how likely is this reading from this pose? One Gaussian around the wall seems enough.
+    But a laser reading does not always show the mapped wall at $z_{{exp}}$.
     It can come from a hit with noise $\sigma_{{hit}}$, a person in the way, or crosstalk at a random range.
     Glass sends no echo, so the scanner reports $r_{{max}}$.
-    The beam model mixes one density or point mass per cause, with weights that sum to 1:
+    The density of a reading sums over its causes (T1).
+    So the beam model mixes one density or point mass per cause, with weights that sum to 1:
     $p(z) = z_{{hit}}\,p_{{hit}} + z_{{short}}\,p_{{short}} + z_{{max}}\,p_{{max}} + z_{{rand}}\,p_{{rand}}$.
     Thrun, Burgard and Fox (2005) derive it in section 6.3.1, the Freiburg deck `07-sensor-models` on pages 9 to 11.
 
@@ -814,11 +1022,26 @@ def _(log_p, mixture, mo, weights):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_mixture = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_mixture])
+    return (check_mixture,)
+
+
+@app.cell(hide_code=True)
+def _(check_mixture, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_mixture.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The short part: people in front of the wall
 
+    Section 1 gives the short part an exponential shape. Why this shape, and not a flat one?
     People stand at random between the robot and the wall, $\lambda$ per meter on average.
-    The beam stops at the first person. Nobody stands in the first $z$ meters with the chance $e^{-\lambda z}$.
+    The beam stops at the first person. Independent chances multiply (T3).
+    So nobody stands in the first $z$ meters with the chance $e^{-\lambda z}$ (second derivation).
     So the stop points have the density $\lambda e^{-\lambda z}$: near people block the beam more often.
     The factor $\eta = 1 / (1 - e^{-\lambda z_{exp}})$ gives the part before the wall the area 1:
     $p_{short}(z) = \eta\,\lambda e^{-\lambda z}$ for $0 \le z < z_{exp}$.
@@ -937,13 +1160,29 @@ def _(cut_share, mixture, mo, short_part, stops):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_short = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_short])
+    return (check_short,)
+
+
+@app.cell(hide_code=True)
+def _(check_short, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_short.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. The likelihood field: look only at the end point
 
+    The beam model of section 1 needs $z_{exp}$, so it casts a ray for each beam of each particle.
     A ray for each beam of each particle costs time, and the score of the beam model jumps at edges.
-    The likelihood field skips the ray.
-    It reads $d$, the distance from the end point of a beam to the nearest wall: $p(z \mid \mathbf{x}, m) \propto \exp\big(-d^2 / (2\sigma^2)\big)$.
-    The beams count as independent, so the weight $w$ of a particle has $\ln w = -\sum_k d_k^2 / (2\sigma^2)$.
+    Is there a cheaper score? The likelihood field skips the ray.
+    It reads $d$, the distance from the end point of a beam to the nearest wall.
+    It treats $d$ as Gaussian noise (T4): $p(z \mid \mathbf{x}, m) \propto \exp\big(-d^2 / (2\sigma^2)\big)$.
+    The beams count as independent, so their factors multiply (T3).
+    The weight $w$ of a particle thus has $\ln w = -\sum_k d_k^2 / (2\sigma^2)$.
     Thrun, Burgard and Fox (2005) give the field in section 6.4 and Table 6.3.
     The deck `07-sensor-models` covers it on pages 24 to 30.
     Table 6.3 also adds the floor $z_{rand}/r_{max}$ of section 1 to each beam.
@@ -1143,9 +1382,23 @@ def _(best_x, lw_particle, lw_truth, miss_sq, mo, particle, peak_half_width, sca
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_field = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_field])
+    return (check_field,)
+
+
+@app.cell(hide_code=True)
+def _(check_field, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_field.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: each part has the area 1, so p(z) is a distribution": mo.md(r"""
+            Why must each part have the area 1? Only then do the weights alone set the total probability (T1).
             Each density gets its own $\eta$, so that its area on its range is 1.
 
             1. $p_{hit}$ is the Gaussian $\mathcal{N}(z; z_{exp}, \sigma_{hit}^2)$, cut to $[0, r_{max}]$.
@@ -1159,6 +1412,8 @@ def _(mo):
             The tests `test_each_part_integrates_to_one` and `test_the_mixture_with_its_point_mass_sums_to_one` check this on a fine grid.
             """),
             "Derivation: the exponential from people at random": mo.md(r"""
+            Why cut the beam into pieces? On a short piece a person stands or not, and independent chances multiply (T3).
+
             1. Cut the first $z$ meters of the beam into $n$ short pieces. A person stands on each piece with the chance $\lambda z / n$.
             2. Nobody stands on any piece with the chance $(1 - \lambda z / n)^n$. For large $n$ this tends to $e^{-\lambda z}$.
             3. The beam stops in $[z, z + dz)$ if nobody stands before $z$ and somebody stands there: $\lambda e^{-\lambda z}\,dz$.
@@ -1173,9 +1428,11 @@ def _(mo):
             Thrun's book keeps $z_{short}$ fixed. In this story the share of cut beams, $1 - e^{-\lambda z_{exp}}$, grows with $z_{exp}$.
             """),
             "Derivation: which cause made the reading": mo.md(r"""
+            Why ask which cause made a reading? The EM fit of the weights needs the share of each cause.
+
             1. Treat the cause $c$ of a reading as a hidden variable. Its prior is the weight: $P(c) = z_c$.
             2. Given the cause, the reading has the density $p_c(z)$.
-            3. Bayes rule gives the share of each cause: $P(c \mid z) = z_c\,p_c(z) / p(z)$.
+            3. Bayes rule (T2) gives the share of each cause: $P(c \mid z) = z_c\,p_c(z) / p(z)$.
 
             These shares are the E-step of the standard EM fit of the weights, $\sigma_{hit}$ and $\lambda$.
             The function `fit_beam_model` in `fundamentals/mcl/sensor_models.py` runs this fit.
@@ -1184,10 +1441,12 @@ def _(mo):
             The test `test_causes_match_counted_causes` draws readings from the four causes and counts the causes near one $z$.
             """),
             "Derivation: the likelihood field": mo.md(r"""
+            Why look at the end point only? A stored table of $d$ then replaces a ray for each beam.
+
             1. Beam $k$ has the reading $z_k$ and the angle $\alpha_k$ relative to the heading.
                At the pose $\mathbf{x} = (x, y, \theta)$ its end point is $(x + z_k \cos(\theta + \alpha_k),\ y + z_k \sin(\theta + \alpha_k))$.
-            2. Let $d_k$ be the distance from this end point to the nearest wall. The model treats $d_k$ as zero-mean Gaussian noise.
-            3. Independent beams multiply: $\prod_k e^{-d_k^2/(2\sigma^2)} = e^{-\sum_k d_k^2 / (2\sigma^2)}$.
+            2. Let $d_k$ be the distance from this end point to the nearest wall. The model treats $d_k$ as zero-mean Gaussian noise (T4).
+            3. Independent beams multiply (T3): $\prod_k e^{-d_k^2/(2\sigma^2)} = e^{-\sum_k d_k^2 / (2\sigma^2)}$.
             4. The factor $(2\pi\sigma^2)^{-K/2}$ is the same for every particle. Normalizing the weights removes it, hence $\propto$.
             5. Near a wall along $y$ at $x = c$, the miss is $d_k = |x + z_k \cos(\theta + \alpha_k) - c| = |x - c_k|$,
                with $c_k = c - z_k \cos(\theta + \alpha_k)$.

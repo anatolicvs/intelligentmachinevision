@@ -345,6 +345,140 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Expected count: add the chances",
+         "The expected number of steps off the path is the sum of the chances to be off the path, one for each step."),
+        ("T2", "Union bound",
+         "The chance that at least one of several events happens is at most the sum of their chances."),
+        ("T3", "BC learns on expert states",
+         "Behavior cloning trains only on the states of the expert's demonstrations, labeled with the expert's actions."),
+        ("T4", "DAgger labels learner states",
+         "DAgger labels each state that the learner visits with the expert's action and trains on all labels so far."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "A BC slip costs the rest", ["T3"]),
+        ("B", "BC cost below eps T squared", ["S", "T1", "T2"]),
+        ("D", "DAgger learns the way back", ["T4"]),
+        ("U", "DAgger cost below u eps T", ["D", "T1"]),
+        ("G", "Long episodes need the way back", ["B", "U"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A robot slips with chance 0.1 in each step, independently. What is the chance of no slip in 3 steps?",
+         "0.729", ["0.7", "0.9", "0.271"],
+         r"Independent chances multiply: $0.9 \cdot 0.9 \cdot 0.9 = 0.729$. The answer 0.7 subtracts $3 \cdot 0.1$. "
+         "That is the union bound (T2): an upper bound on the chance of a slip. "
+         "0.271 is the chance of at least one slip. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 2."),
+        ("footing", "A robot is off the path after step 1 with chance 0.2 and after step 2 with chance 0.3. "
+                    "How many steps off the path do you expect in these two steps?",
+         "0.5", ["0.44", "0.06", "0.25"],
+         "An expected count adds the chances, one for each step (T1): 0.2 + 0.3 = 0.5. This needs no independence. "
+         "0.44 is the chance of at least one step off the path for independent steps, not a count. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        ("footing", "The expert's cost to go is V(s). Q(s, a) is the cost to go after a first action a, "
+                    "with the expert acting afterwards. What is Q(s, a) - V(s) for the expert's own action a?",
+         "0", ["1", "V(s)", "Q(s, a)"],
+         "With the expert's own action, both sides describe the same run, so the gap is 0. "
+         "The answer 1 charges every action one step, also the right one. "
+         "V(s) and Q(s, a) give a cost to go, not the gap between two of them. "
+         "If this was new, read [MDP and Bellman](../rl/01_mdp_bellman.py), section 1."),
+        (1, "εT stays small and you double T. How does the BC cost change?",
+         "It grows about four times",
+         ["It grows about two times", "It stays about the same", "It grows about eight times"],
+         r"While $\varepsilon T$ is small, the cost is close to the triangle area $\varepsilon T^2/2$. "
+         r"Doubling $T$ multiplies $T^2$ by 4. "
+         "The answer 'two times' forgets that one slip costs all the remaining steps."),
+        (1, "ε = 0.05 and T = 300. The bound εT² is 4500 steps. What is the most that any learner can pay?",
+         "300 steps", ["4500 steps", "2250 steps", "15 steps"],
+         r"A step costs at most 1, so no episode costs more than $T = 300$. "
+         r"Here $\varepsilon T = 15 > 1$, and the bound $\varepsilon T^2$ says nothing new. "
+         "The answer 4500 reads the bound as a cost."),
+        (2, "u = 5, ε = 0.01 and T = 50. What extra cost does the DAgger bound u ε T allow?",
+         "2.5 steps", ["25 steps", "0.5 steps", "0.05 steps"],
+         r"$u\,\varepsilon\,T = 5 \cdot 0.01 \cdot 50 = 2.5$ steps. "
+         r"25 steps is the BC bound $\varepsilon T^2$ with the same numbers: it charges each slip the rest of the episode. "
+         "0.5 forgets that one slip costs up to u steps."),
+        (2, "A BC learner slips on 1 % of the expert's states. Theorem 2.2 needs an error rate ε. "
+            "On which states?",
+         "The states the learner visits", ["The states the expert visits", "All states, weighted evenly"],
+         "Theorem 2.2 adds the learner's errors along its own states (second derivation). "
+         "BC is good on the expert's states and poor on its own states. "
+         "So its 1 % on the expert's states promises nothing for the bound."),
+        (3, "In round 1 the BC learner drives. After a slip it never comes back. "
+            "How many sides of the lane can one of its episodes label?",
+         "At most one side", ["Both sides", "Exactly one side, always", "No side at all"],
+         "After a slip, BC goes on straight and stays on that side. "
+         "An episode without a slip labels no new position. "
+         "'Exactly one side, always' forgets these episodes."),
+        (3, "Round 0 (BC) on the lane slips on 5 % of the expert's states, with T = 50. "
+            "On about what share of its own states does it err?",
+         "About 65 %", ["About 5 %", "About 50 %", "About 95 %"],
+         "Off the middle, BC never gets back, and each step there is an error. "
+         "That gives about 65 % (the Observe text of section 3 prints it). "
+         "'About 5 %' measures the error on the expert's states: the trap of section 2."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_bc_closed_form_matches_the_first_slip_sum():
     # Brute force: a first slip at step t has probability eps (1 - eps)^(t - 1) and costs T - t + 1 steps.
     for eps, T in [(0.01, 100), (0.05, 30), (0.2, 7), (0.001, 300)]:
@@ -542,6 +676,56 @@ def test_spread_starts_label_the_way_back():
     assert spread_demos(eps, T, 1, 2, W)["known"] == [-2, -1, 0]
 
 
+@app.function
+def test_quiz_answers():
+    # Footing 1: no slip in 3 steps, the union bound 3 eps, at least one slip.
+    assert abs(1.0 - path_probabilities(0.1, math.inf, 3)[-1] - 0.729) < 1e-12
+    assert abs(1.0 - first_slip_bound(0.1, 3)[-1] - 0.7) < 1e-12
+    assert abs(path_probabilities(0.1, math.inf, 3)[-1] - 0.271) < 1e-12
+    # Footing 2: an expected count adds the chances, with or without independence. 400,000 seeded draws;
+    # the count has a standard deviation below 1, so the standard error is below 0.0016.
+    # A 0.01 tolerance (over 6 standard errors) fails a correct claim with p < 1e-8.
+    rng = np.random.default_rng(5)
+    u1, u2 = rng.random(400_000), rng.random(400_000)
+    for second in (u1 < 0.3, u2 < 0.3):
+        assert abs(float(np.mean((u1 < 0.2).astype(float) + second)) - 0.5) < 0.01
+    assert abs(1.0 - 0.8 * 0.7 - 0.44) < 1e-12 and abs(0.2 * 0.3 - 0.06) < 1e-12
+    # Footing 3: Q - V is 0 for the expert's own action, in every state and with any steps left.
+    T, W = 20, 10
+    V, Q = lane_expert_values(T, W)
+    expert = -np.sign(np.arange(2 * W + 1) - W).astype(int)
+    assert np.abs(Q[1:, np.arange(2 * W + 1), expert + 1] - V[1:]).max() == 0.0
+    # Section 1: doubling T with a small eps T multiplies the cost by about 4.
+    assert 3.8 < doubling_factor(0.001, math.inf, 50) < 4.0
+    # Section 1: eps = 0.05, T = 300: the bound 4500, half of it 2250, eps T = 15, and the cost stays below T.
+    assert bc_bound(0.05, 300) == 4500.0 and abs(bc_bound(0.05, 300) / 2 - 2250.0) < 1e-9
+    assert abs(0.05 * 300 - 15.0) < 1e-9 and expected_cost(0.05, math.inf, 300) <= 300.0
+    # Section 2: u eps T = 2.5, eps T^2 = 25, eps T = 0.5, u eps = 0.05.
+    assert abs(dagger_bound(0.01, 5.0, 50) - 2.5) < 1e-12 and abs(bc_bound(0.01, 50) - 25.0) < 1e-12
+    assert abs(0.01 * 50 - 0.5) < 1e-12 and abs(5.0 * 0.01 - 0.05) < 1e-12
+    # Section 3: a BC episode never labels both sides; some label one side, some none. No false failure:
+    # the first property holds for every seed, and with 2,000 episodes both kinds occur (P(no slip) = 0.95^49).
+    known = np.zeros(2 * 50 + 1, dtype=bool)
+    known[50] = True
+    states, _ = lane_rollouts(known, 0, 0.05, 50, 2000, np.random.default_rng(5))
+    left, right = (states < 0).any(axis=1), (states > 0).any(axis=1)
+    assert not (left & right).any() and (left ^ right).any() and (~(left | right)).any()
+    # Section 3: round 0 errs on about 65 % of its own states.
+    assert abs(dagger_rounds(0.05, 50, 0, 10, 0)[0]["own_error"] - 0.65) < 0.01
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -582,16 +766,61 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Behavior cloning: one slip costs the rest of the episode
 
+    A copied policy slips now and then. How much can a small slip rate cost over a long episode?
     Take the simplest task: follow the expert's path for $T$ steps.
     A step off the path costs one, a step on the path costs nothing. The expert never leaves the path.
-    Behavior cloning (BC) trains only on the expert's states. On the path, it slips with probability $\varepsilon$ per step.
+    Behavior cloning (BC) trains only on the expert's states (T3). On the path, it slips with probability $\varepsilon$ per step.
     Off the path, it has no data and never finds the way back. So a slip at step $t$ costs all remaining steps.
 
-    The chance to be off the path after step $t$ is $1-(1-\varepsilon)^t \le t\,\varepsilon$. It grows by about $\varepsilon$ per step.
-    The expected cost adds these chances over the episode. So it is at most $\varepsilon\,(1 + 2 + \dots + T) = \varepsilon T(T+1)/2$.
+    How large does the chance to be off the path get? After step $t$ it is $1-(1-\varepsilon)^t$.
+    The union bound (T2) caps it at $t\,\varepsilon$, so it grows by about $\varepsilon$ per step.
+    The expected cost adds these chances over the episode (T1). So it is at most $\varepsilon\,(1 + 2 + \dots + T) = \varepsilon T(T+1)/2$.
     That is about the area $\varepsilon T^2/2$ of a triangle with base $T$ and height $\varepsilon T$.
     The cost stays close to it while $\varepsilon T$ is small.
     Ross and Bagnell (2010, Theorem 2.1) prove $J(\hat\pi) \le J(\pi^*) + \varepsilon T^2$ for any task with step costs in $[0, 1]$.
@@ -723,14 +952,29 @@ def _(bc_formula, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_bc = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_bc])
+    return (check_bc,)
+
+
+@app.cell(hide_code=True)
+def _(check_bc, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_bc.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. DAgger: learn the way back, pay each slip once
 
+    Section 1 found the cause of the $T^2$: BC never sees the way back. So the learner needs labels off the path.
+    Which states need them? The states that the learner itself reaches. DAgger collects exactly these (T4).
     DAgger lets the learner drive. The expert labels each state that the learner reaches with the right action.
     The learner trains on all these labels. Now its data hold states off the path, so it learns the way back.
     In this section the learner gets back to the path with probability $1/u$ per step.
     A slip now costs a detour of $u$ steps on average, not the rest of the episode.
-    The expected number of slips is at most $\varepsilon T$. Each slip costs at most $u$ steps on average.
+    The expected number of slips is at most $\varepsilon T$ (T1). Each slip costs at most $u$ steps on average.
     So $J(\hat\pi) - J(\pi^*) \le u\,\varepsilon\,T$.
 
     Ross, Gordon and Bagnell (2011, Theorem 2.2) prove this bound for any learner. The bound holds in any task with step costs in $[0, 1]$.
@@ -880,11 +1124,25 @@ def _(dagger_formula, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_dagger = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_dagger])
+    return (check_dagger,)
+
+
+@app.cell(hide_code=True)
+def _(check_dagger, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_dagger.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _task = lane_task()
     mo.md(rf"""
     ## 3. The DAgger loop: ask the expert where the learner goes
 
-    Section 2 assumed expert labels in every state. DAgger collects them in rounds (slide S32).
+    Section 2 assumed expert labels in every state. Where do they come from? No one knows in advance which states the learner reaches.
+    So DAgger collects the labels in rounds, each round from the latest learner (slide S32, T4).
     Round 0 is BC on $R$ expert episodes. In round $m$, the learner $\hat\pi_{{m-1}}$ drives $R$ episodes.
     The expert labels every visited state. The learner then trains on all labels so far.
 
@@ -1052,13 +1310,28 @@ def _(loop_formula, loop_history, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_loop = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_loop])
+    return (check_loop,)
+
+
+@app.cell(hide_code=True)
+def _(check_loop, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_loop.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the behavior cloning bound": mo.md(r"""
+            Why compare the two runs step by step? Until the first slip they agree, so only the steps after it cost extra.
             Let the expert act without mistakes. Let $\varepsilon_t$ be the learner's slip rate at the expert's state of step $t$.
             Run the learner and the expert from the same start. Until the first slip, both visit the same states.
             Let $F$ be the step of the first slip. A first slip at step $i$ needs a slip at the expert's state, so $P(F = i) \le \varepsilon_i$.
-            At step $t$ the two step costs differ only if $F \le t$, and then by at most 1. Add over the steps:
+            At step $t$ the two step costs differ only if $F \le t$, and then by at most 1.
+            Why add chances? The expected gap is the sum of these chances (T1), and the union bound (T2) caps each one:
 
             $$J(\hat\pi) - J(\pi^*) \le \sum_{t=1}^{T} P(F \le t) \le \sum_{t=1}^{T} \sum_{i=1}^{t} \varepsilon_i \le T \sum_{i=1}^{T} \varepsilon_i = \varepsilon T^2.$$
 
@@ -1071,6 +1344,7 @@ def _(mo):
             """),
             "Derivation: the bound u ε T (Theorem 2.2)": mo.md(r"""
             Ross, Gordon and Bagnell (2011) prove their Theorem 2.2 with the steps below.
+            Why swap one step at a time? One swap changes a single action, and $u$ caps the price of one action.
             Let $V^*_k(s)$ be the expert's cost to go with $k$ steps left. Let $Q^*_k(s, a)$ be the same after a first action $a$.
             The theorem assumes $Q^*_{T-t+1}(s, a) - V^*_{T-t+1}(s) \le u$ for every action $a$, step $t$ and state $s$ that the learner reaches.
             Let run $t$ use the learner in steps 1 to $t$ and the expert afterwards. Run $T$ is the learner, and run 0 is the expert.
@@ -1086,6 +1360,7 @@ def _(mo):
             The test `test_performance_difference_lemma_on_the_lane` checks the identity and the bound on the lane of section 3.
             """),
             "Derivation: the closed form of the path model": mo.md(r"""
+            Why a recursion? The chance to be off the path at step $t$ depends only on the chance at step $t - 1$.
             Let $q = 1/u$ be the chance per step to get back to the path. The chance $p_t$ to be off the path after step $t$ obeys
 
             $$p_t = \varepsilon\,(1 - p_{t-1}) + (1 - q)\,p_{t-1} = \varepsilon + \rho\,p_{t-1}, \qquad \rho = 1 - q - \varepsilon, \qquad p_0 = 0.$$
@@ -1099,6 +1374,8 @@ def _(mo):
             The tests `test_path_closed_form_matches_matrix_powers`, `test_stationary_share_is_the_eigenvector` and `test_bounds_hold_on_a_grid` check these lines.
             """),
             "The DAgger algorithm, step by step (slide S32, Algorithm 3.1)": mo.md(r"""
+            Why rounds? Each new learner reaches new states, and only the expert can label them (T4).
+
             1. Train $\hat\pi_0$ on the expert's demonstrations. This step is BC.
             2. Let $\hat\pi_{m-1}$ drive $R$ episodes. Record the visited states.
             3. Ask the expert for the right action in each recorded state.

@@ -465,6 +465,131 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Polar form of an arrow",
+         r"An arrow of length $l$ at the angle $a$ from the $x$ axis is $(l\cos a,\ l\sin a)$."),
+        ("T2", "Joint angles add along the chain",
+         r"The elbow angle $q_2$ is measured from the upper arm, so the forearm points at $q_1 + q_2$."),
+        ("T3", "Jacobian column: derivative by joint",
+         r"Column $i$ of the Jacobian $J$ is the derivative of the hand position by the joint angle $q_i$."),
+        ("T4", "Minimum: the gradient is zero",
+         "A quadratic cost with a positive definite matrix has exactly one minimum: the point where its gradient is zero."),
+        ("T5", "Matrix maps circle to ellipse",
+         "Every 2 by 2 matrix maps the unit circle to an ellipse whose half-axes are its singular values. "
+         "A zero singular value flattens the ellipse to a segment."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("FK", "Forward kinematics: hand from angles", ["T1", "T2"]),
+        ("R", "Reach ring set by q2", ["FK"]),
+        ("J", "Jacobian maps joint speeds", ["FK", "T3"]),
+        ("W", "Ellipse and manipulability", ["J", "T5"]),
+        ("D", "DLS: bounded steps near singularities", ["R", "W", "T4"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "f(x, y) = (x y, x + y). What is the first column of its Jacobian at (2, 3)?",
+         "(3, 1)", ["(3, 2)", "(2, 1)", "(6, 5)"],
+         r"Column 1 holds the derivatives by $x$: $\partial(xy)/\partial x = y = 3$ and $\partial(x + y)/\partial x = 1$. "
+         "The option (3, 2) reads the first row instead of the first column. "
+         "If this was new, read [Derivatives and Jacobians](../foundations/03_derivatives_jacobians.py), section 2."),
+        ("footing", "A 2 by 2 matrix has the singular values 3 and 0.5. What area has the image of the unit circle?",
+         "1.5 pi", ["3.5 pi", "9 pi", "pi"],
+         r"The image is an ellipse with the half-axes 3 and 0.5. Its area is $\pi \cdot 3 \cdot 0.5 = 1.5\pi$. "
+         "The option pi forgets the stretch, and 3.5 pi adds the half-axes instead of multiplying them. "
+         "If this was new, read [Matrices as maps](../foundations/01_linear_maps.py), section 3."),
+        ("footing", "Which equation does the x with the smallest |A x - b|^2 solve?",
+         "A^T A x = A^T b", ["A x = b", "A A^T x = A^T b", "A^T A x = b"],
+         r"Set the gradient to zero: $2A^\top(Ax - b) = 0$, so $A^\top A\,x = A^\top b$. "
+         "The option A x = b asks for an exact fit. Noisy data with more rows than unknowns has none. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        (1, "You drag only the shoulder angle q1. What happens to the distance from the base to the hand?",
+         "It stays the same", ["It changes like cos q1", "It grows with q1"],
+         r"The law of cosines gives $|p|^2 = l_1^2 + l_2^2 + 2 l_1 l_2 \cos q_2$, without $q_1$ (first derivation). "
+         r"$q_1$ turns the whole arm about the base (T2). The answer 'like cos q1' mixes up $|p|$ with $p_x$."),
+        (1, "l1 = 1 m and l2 = 0.7 m. Which distances from the base can the hand reach?",
+         "From 0.3 m to 1.7 m", ["From 0 m to 1.7 m", "From 0.7 m to 1.7 m"],
+         r"The reach runs from $|l_1 - l_2| = 0.3$ m (folded) to $l_1 + l_2 = 1.7$ m (stretched). "
+         "The option from 0 m forgets the hole: the folded arm keeps the hand 0.3 m from the base. "
+         "The option from 0.7 m takes the forearm alone as the shortest reach."),
+        (2, "The elbow angle q2 goes to 0, and the arm stretches out. What happens to the manipulability w?",
+         "It falls to zero", ["It reaches its largest value", "It stays the same"],
+         r"$w = l_1 l_2 |\sin q_2|$ is zero at $q_2 = 0$. The two columns of $J$ line up. "
+         "Then no joint speed moves the hand along the arm. The answer 'largest' mixes up the longest reach with mobility."),
+        (2, "Along sigma_2 = 0.01 m/rad, the hand must move at 0.01 m/s. How fast must the joints turn?",
+         "1 rad/s", ["0.0001 rad/s", "0.01 rad/s"],
+         r"Joint speeds are $J^{-1}$ times hand speeds. Along $\sigma_2$ this is the factor $1/\sigma_2$: $0.01/0.01 = 1$ rad/s. "
+         r"The option 0.0001 rad/s multiplies by $\sigma_2$ where it should divide."),
+        (3, "lambda = 0.25 m/rad. What is the largest gain that DLS applies along any direction?",
+         "2 rad/m", ["4 rad/m", "16 rad/m", "No largest gain"],
+         r"Each gain $\sigma/(\sigma^2 + \lambda^2)$ is at most $1/(2\lambda) = 2$ rad/m, at $\sigma = \lambda$. "
+         r"The pseudoinverse gain $1/\sigma$ has no largest value, but DLS has one. The option 4 rad/m uses $1/\lambda$."),
+        (3, "Target (2.0, 1.2) lies out of reach. lambda = 0.10 m/rad, below the critical 0.149. What does the arm do?",
+         "It keeps swinging and never settles", ["It settles at the closest point", "Its joint steps grow without bound"],
+         r"Below $\lambda^*$ one step maps a small bend $\delta$ to $D\,\delta$ with an eigenvalue below $-1$ (last derivation). "
+         r"So the elbow flips sides at each step. The answer 'settles' holds only above $\lambda^*$, for example at 0.30. "
+         r"The steps stay below $|e|/(2\lambda)$, so they never grow without bound."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_hand_position_matches_chained_transforms():
     # Independent route: multiply homogeneous 3x3 transforms Rot(q1) Trans(l1) Rot(q2) Trans(l2).
     def rot(a):
@@ -814,6 +939,64 @@ def test_fixed_shows_no_negative_zero():
     assert join_degrees([-0.0]) == r"${0}^\circ$"
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). No random numbers: no false failure.
+    def rot(a):
+        return np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+
+    # Footing: the first Jacobian column of f(x, y) = (x y, x + y) at (2, 3), by central differences.
+    def f(x, y):
+        return np.array([x * y, x + y])
+
+    h = 1e-6
+    assert np.allclose((f(2.0 + h, 3.0) - f(2.0 - h, 3.0)) / (2.0 * h), (3.0, 1.0), atol=1e-8)
+    # Footing: singular values 3 and 0.5 map the unit circle to an ellipse of area 1.5 pi (shoelace, 20,000 edges).
+    a = rot(0.4) @ np.diag([3.0, 0.5]) @ rot(-1.1)
+    assert np.allclose(singular_values(a), (3.0, 0.5))
+    pts = velocity_ellipse(a, n=20_001)
+    area = 0.5 * abs(float(np.dot(pts[:-1, 0], pts[1:, 1]) - np.dot(pts[1:, 0], pts[:-1, 1])))
+    assert abs(area / (1.5 * math.pi) - 1.0) < 1e-6
+    # Footing: the normal equations give numpy's least-squares solution of a fixed system with 3 rows.
+    a3, b3 = np.array([[1.0, 0.0], [1.0, 1.0], [1.0, 2.0]]), np.array([1.0, 2.0, 2.0])
+    assert np.allclose(np.linalg.solve(a3.T @ a3, a3.T @ b3), np.linalg.lstsq(a3, b3, rcond=None)[0], atol=1e-12)
+    # Section 1: q1 leaves the reach unchanged; the ring runs from 0.3 m to 1.7 m.
+    reaches = [float(np.linalg.norm(hand_position((q1, 1.2), 1.0, 0.7))) for q1 in (-2.0, 0.0, 1.0, 3.0)]
+    assert np.ptp(reaches) < 1e-12
+    assert abs(reach_by_law_of_cosines(math.pi, 1.0, 0.7) - 0.3) < 1e-12
+    assert abs(reach_by_law_of_cosines(0.0, 1.0, 0.7) - 1.7) < 1e-12
+    assert abs(closest_distance((0.1, 0.0), 1.0, 0.7) - 0.2) < 1e-12 and closest_distance((0.5, 0.0), 1.0, 0.7) == 0.0
+    # Section 2: w = 0 at the stretched arm; 0.01 m/s along sigma_2 = 0.01 m/rad needs 1 rad/s.
+    # det(J J^T) carries round-off near 1e-16 and its square root near 1e-8, as in the closed-form test.
+    assert manipulability_two_link(0.0, 1.0, 0.7) == 0.0 and manipulability(jacobian((0.4, 0.0), 1.0, 0.7)) < 1e-7
+    jac = rot(0.3) @ np.diag([1.2, 0.01]) @ rot(0.8)
+    assert abs(float(np.linalg.norm(np.linalg.solve(jac, 0.01 * (rot(0.3) @ np.array([0.0, 1.0]))))) - 1.0) < 1e-12
+    # Section 3: lambda = 0.25 caps every gain at 1 / (2 lambda) = 2 rad/m.
+    assert abs(float(dls_gain(np.linspace(1e-4, 5.0, 200_001), 0.25).max()) - 2.0) < 1e-6
+    # Section 3: at (2.0, 1.2), lambda* = 0.149; lambda = 0.10 swings and lambda = 0.30 settles at the closest point.
+    d = arm_defaults()
+    start = (math.radians(d["q_start_deg"][0]), math.radians(d["q_start_deg"][1]))
+    limits = (d["settle_deg"], d["max_cycle"], d["cycle_tol"])
+    assert abs(critical_damping((2.0, 1.2), d["l1"], d["l2"], d["alpha"]) - 0.149) < 5e-4
+    swing = ik_dls((2.0, 1.2), start, d["l1"], d["l2"], 0.10, d["alpha"], 60)
+    assert run_tail(swing, 0.10, d["alpha"], *limits)["state"] == "cycle"
+    assert float(swing["ratio"].max()) <= 1.0 + 1e-12  # each step stays below |e| / (2 lambda)
+    calm = ik_dls((2.0, 1.2), start, d["l1"], d["l2"], 0.30, d["alpha"], 200)
+    assert abs(calm["error"][-1] - closest_distance((2.0, 1.2), d["l1"], d["l2"])) < 1e-6
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -858,11 +1041,56 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Forward kinematics: from joint angles to the hand
 
-    Think of each link as an arrow. The upper arm has length $l_1$ and points at the angle $q_1$.
-    The forearm starts at the elbow. It turns with the upper arm, so it points at the angle $q_1 + q_2$.
+    A task names a point for the hand, but the motors only set joint angles.
+    So first answer the forward question: where do given angles put the hand?
+    Think of each link as an arrow (T1). The upper arm has length $l_1$ and points at the angle $q_1$.
+    The forearm starts at the elbow. It turns with the upper arm, so it points at the angle $q_1 + q_2$ (T2).
     The hand sits at the tip of the second arrow:
 
     $$p = (l_1 c_1 + l_2 c_{12},\ l_1 s_1 + l_2 s_{12}).$$
@@ -1028,15 +1256,29 @@ def _(fk_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_fk = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_fk])
+    return (check_fk,)
+
+
+@app.cell(hide_code=True)
+def _(check_fk, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_fk.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The Jacobian: joint speeds become hand speeds
 
-    Turn only the shoulder at 1 rad/s. The hand then moves with the first column of $J = \partial p / \partial q$.
+    Section 1 says where the hand is. A controller also needs to know how fast it moves, and in which directions.
+    Turn only the shoulder at 1 rad/s. The hand then moves with the first column of $J = \partial p / \partial q$ (T3).
     Turn only the elbow, and the hand moves with the second column. Both together give $\dot p = J \dot q$:
 
     $$J = \begin{bmatrix} -l_1 s_1 - l_2 s_{12} & -l_2 s_{12} \\ l_1 c_1 + l_2 c_{12} & l_2 c_{12} \end{bmatrix}.$$
 
-    All joint speeds with $|\dot q| = 1$ rad/s map to an ellipse of hand speeds.
+    All joint speeds with $|\dot q| = 1$ rad/s map to an ellipse of hand speeds (T5).
     Its half-axes are the singular values $\sigma_1 \ge \sigma_2$ of $J$.
     The manipulability $w = \sqrt{\det(J J^\top)} = \sigma_1 \sigma_2$ measures this ellipse: its area is $\pi w$.
     For the two-link arm, $w = l_1 l_2 |\sin q_2|$.
@@ -1226,15 +1468,29 @@ def _(jac_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_jac = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_jac])
+    return (check_jac,)
+
+
+@app.cell(hide_code=True)
+def _(check_jac, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_jac.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _d, _repo = arm_defaults(), repository_dls_settings()
     mo.md(rf"""
     ## 3. Damped least squares: steer the hand to a target
 
+    Section 1 maps joint angles to the hand. The task needs the reverse map.
     Inverse kinematics asks for the joint angles that put the hand at a target $t$.
-    Newton's method linearizes $p$ and looks for a step $\Delta q$ with $J \Delta q \approx e$, where $e = t - p(q)$.
-    Near a singular pose $\sigma_2$ is tiny, and the exact solve divides by it.
+    Newton's method linearizes $p$ with $J$ (section 2) and looks for a step $\Delta q$ with $J \Delta q \approx e$, where $e = t - p(q)$.
+    Near a singular pose $\sigma_2$ is tiny (section 2), and the exact solve divides by it. How do you keep the step small?
     Damped least squares adds the penalty $\lambda^2 |\Delta q|^2$ to the squared error $|J \Delta q - e|^2$.
-    The minimizer is
+    The cost is a quadratic, so its minimizer is the point of zero gradient (T4):
 
     $$\Delta q = J^\top (J J^\top + \lambda^2 I)^{{-1}} e.$$
 
@@ -1519,18 +1775,34 @@ def _(dls_live, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_dls = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_dls])
+    return (check_dls,)
+
+
+@app.cell(hide_code=True)
+def _(check_dls, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_dls.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _d, _repo = arm_defaults(), repository_dls_settings()
     _edge = lm_swing_limit(_d["l1"], _d["l2"], _d["alpha"], _repo["lm_mu"])
     mo.accordion(
         {
             "Derivation: forward kinematics and the reach": mo.md(r"""
+            Why walk along arrows? Each link is an arrow of fixed length (T1), and the arrows chain from base to hand.
             Start at the base. Walk $l_1$ along the angle $q_1$ to the elbow: $(l_1 c_1,\ l_1 s_1)$.
             The forearm turns with the upper arm, so its angle is $q_1 + q_2$. Walk $l_2$ along it:
 
             $$p = (l_1 c_1 + l_2 c_{12},\ l_1 s_1 + l_2 s_{12}).$$
 
             The chain of homogeneous transforms $R(q_1)\,T(l_1)\,R(q_2)\,T(l_2)$ gives the same point.
-            The test `test_hand_position_matches_chained_transforms` checks this. Now square both coordinates and add:
+            The test `test_hand_position_matches_chained_transforms` checks this.
+            Why square the coordinates? The reach $|p|$ drops the direction, and the direction is what $q_1$ sets.
+            Now square both coordinates and add:
 
             $$|p|^2 = l_1^2 + l_2^2 + 2 l_1 l_2 (c_1 c_{12} + s_1 s_{12}) = l_1^2 + l_2^2 + 2 l_1 l_2 \cos q_2.$$
 
@@ -1542,6 +1814,7 @@ def _(mo):
             For a target in the hole, $r < |l_1 - l_2|$, it is $|l_1 - l_2| - r$.
             The test `test_closest_distance_matches_a_grid_search` compares this gap with a search over both joint angles.
 
+            Why look for a second shape? The hand point fixes the triangle base, elbow, hand, and that triangle has a mirror image.
             The second arm shape mirrors the elbow across the line from the base to the hand.
             In the frame of the upper arm the hand sits at $(l_1 + l_2 c_2,\ l_2 s_2)$.
             Its angle there is $\beta = \operatorname{atan2}(l_2 s_2,\ l_1 + l_2 c_2)$.
@@ -1552,22 +1825,26 @@ def _(mo):
             The test `test_mirror_pose_is_the_second_analytic_solution` checks both shapes against the closed-form solutions.
             """),
             "Derivation: the Jacobian and the manipulability": mo.md(r"""
+            Why differentiate? Column $i$ of $J$ is the derivative of $p$ by $q_i$ (T3).
             Differentiate $p$ by $q_1$ and by $q_2$:
 
             $$J = \begin{bmatrix} -l_1 s_1 - l_2 s_{12} & -l_2 s_{12} \\ l_1 c_1 + l_2 c_{12} & l_2 c_{12} \end{bmatrix}.$$
 
             The test `test_jacobian_matches_central_differences` compares $J$ with central differences.
+            Why the determinant? A square $J$ has an inverse exactly when $\det J \neq 0$, so it marks the singular poses.
             Expand the determinant:
 
             $$\det J = -(l_1 s_1 + l_2 s_{12})\, l_2 c_{12} + l_2 s_{12}\,(l_1 c_1 + l_2 c_{12}) = l_1 l_2 (s_{12} c_1 - s_1 c_{12}) = l_1 l_2 \sin q_2.$$
 
             For a square $J$, $\det(J J^\top) = (\det J)^2$. So $w = |\det J| = l_1 l_2 |\sin q_2|$.
+            Why the SVD? It splits $J$ into a turn, a stretch and a turn, and the stretch gives the ellipse (T5).
             Write $J = U \Sigma V^\top$. The orthogonal matrix $V^\top$, a rotation or a reflection, keeps the unit circle.
             Then $\Sigma$ stretches it to an ellipse, and the orthogonal matrix $U$ turns or flips that ellipse.
             If $q_2 < 0$, then $\det J < 0$, so one of $U$ and $V$ is a reflection.
             The half-axes are $\sigma_1$ and $\sigma_2$, so the area is $\pi \sigma_1 \sigma_2 = \pi w$.
             The tests `test_manipulability_matches_the_closed_form` and `test_ellipse_area_is_pi_times_w` check both claims.
 
+            Why compare the columns? Two parallel columns push the hand along one line only.
             Column 1 of $J$ is $(-p_y,\ p_x)$: the hand position turned by $90^\circ$.
             Column 2 is the forearm turned by $90^\circ$.
             So the columns meet at the angle $\theta$ between $p$ and the forearm, with $\cos\theta = (l_1 c_2 + l_2)/|p|$.
@@ -1577,6 +1854,7 @@ def _(mo):
             The test `test_column_angle_is_the_angle_at_the_hand` checks $\theta$ and the case $l_1 = l_2$.
             """),
             "Derivation: a straight line toward the stretched arm": mo.md(r"""
+            Why a straight line? An industrial arm gets requests such as a straight tool move (section 2).
             The hand moves straight away from the base at the speed $v$. So $r = |p|$ grows with $\dot r = v$.
             Differentiate $r^2 = l_1^2 + l_2^2 + 2 l_1 l_2 \cos q_2$ in time: $r\,v = -l_1 l_2 \sin q_2\,\dot q_2$. So
 
@@ -1597,6 +1875,7 @@ def _(mo):
             The test `test_straight_out_rates_match_differences_and_the_power_laws` checks both rates, both power laws and the factor $s^2$.
             """),
             "Derivation: the damped least-squares step": mo.md(r"""
+            Why set the gradient to zero? The cost is a quadratic with the positive definite matrix $J^\top J + \lambda^2 I$ (T4).
             DLS minimizes $f(\Delta q) = |J \Delta q - e|^2 + \lambda^2 |\Delta q|^2$.
             Set the gradient to zero: $2 J^\top (J \Delta q - e) + 2 \lambda^2 \Delta q = 0$.
             So $(J^\top J + \lambda^2 I)\,\Delta q = J^\top e$.
@@ -1605,6 +1884,7 @@ def _(mo):
             $$\Delta q = (J^\top J + \lambda^2 I)^{-1} J^\top e = J^\top (J J^\top + \lambda^2 I)^{-1} e.$$
 
             The test `test_dls_is_the_regularized_least_squares_minimizer` solves the stacked system $[J;\ \lambda I]\,\Delta q \approx [e;\ 0]$.
+            Why insert the SVD? It splits the step into separate directions, one for each singular value (T5).
             Insert $J = U \Sigma V^\top$:
 
             $$\Delta q = \sum_i \frac{\sigma_i}{\sigma_i^2 + \lambda^2}\, (u_i^\top e)\, v_i.$$
@@ -1620,6 +1900,7 @@ def _(mo):
             The tests `test_ik_reaches_an_analytic_solution` and `test_ik_outside_the_reach_stops_at_the_closest_point` run the full loop.
             """),
             "Derivation: when the straight arm starts to swing": mo.md(r"""
+            Why look at the straight arm? A target out of reach pulls the arm straight (first derivation).
             Take a target out of reach, at the distance $d$ beyond $L = l_1 + l_2$.
             The arm ends straight and points at the target. There $e$ lies along the arm, and $J^\top e = 0$.
             So the step is zero. Now bend the pose by a small $\delta$.
@@ -1646,6 +1927,7 @@ def _(mo):
             In this range, two runs from almost the same start drift apart.
             The test `test_swing_doubles_then_turns_irregular` checks the three cases at the target $(2.0, 1.2)$.
             """ + rf"""
+            Why let the damping follow the error? A fixed $\lambda$ damps the last small steps as much as the first big ones.
             Now let the damping follow the error: $\lambda^2 = \mu\,|e|^2$.
             At the straight pose $|e| = d$, and a small bend changes $|e|$ only by a term in $\delta^2$.
             So one step has the same matrix $D$, with $\lambda = \sqrt{{\mu}}\,d$.
@@ -1689,7 +1971,7 @@ def _(mo):
                 }
             ),
             mo.md(r"""
-            **Gap check.** If the answer did not come, reread section 3 and the third derivation.
+            **Gap check.** If the answer did not come, reread section 3 and the derivation of the damped least-squares step.
             Then read the parts on the pseudoinverse and on damped least squares in Buss (2004).
             *Modern Robotics*, chapter 6, covers numerical inverse kinematics.
             For a target that the robot cannot reach, read Task 4 of [`integrations/video_to_data/README.md`](../../integrations/video_to_data/README.md).

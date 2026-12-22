@@ -26,12 +26,11 @@ The corrected poses drift slowly. A pose graph removes the drift when the sensor
 Odometry is a step count with a correction: quick, smooth, and wrong by a little more after each metre.
 SLAM is odometry plus a memory of places. Localization is the correction against a finished map: no drift, but you need the map.
 
-```mermaid
-flowchart LR
-    A["explain<br/>this file"] --> B["do<br/>make a bag, start the nodes,<br/>change one parameter"]
-    B --> C["observe<br/>ATE, RPE, time for each scan,<br/>figures, Rerun"]
-    C -->|"teach back: exercises"| A
-```
+<p align="center">
+  <img src="assets/flow_int-plain-slam-loop.png" alt="Explain: read this file and its notes. Do: make a bag, start the nodes, change one parameter. Observe: ATE, RPE, the time for each scan, the figures and Rerun. The exercises teach back and start the loop again." width="550">
+</p>
+
+*Read from left to right; the dashed arrow takes the exercises back to the start.*
 
 What we found (measured, details in the section Verification):
 
@@ -109,24 +108,11 @@ Run each command from the repository root. Run `source tools/env.sh` first: it s
 
 ### Files and data flow
 
-```mermaid
-flowchart TD
-    S["scene.py<br/>MuJoCo scene, 55 static geoms"] --> C["cast_scans()<br/>mj_multiRay, one call for each column"]
-    R["rig.py<br/>true path, IMU model, LiDAR pattern"] --> C
-    C --> K[("clean scans<br/>cache, no noise")]
-    K --> M["make_bag.py<br/>adds noise for one seed"]
-    R --> M
-    M --> B[("MCAP bag<br/>/sim/lidar/points, /sim/imu, /sim/truth/pose")]
-    B --> P["replay.py<br/>locked player + recorder"]
-    P -->|"IMU, cloud"| L["lio_3d_node<br/>(unchanged upstream binary)"]
-    L -->|"pose, deskewed cloud"| G["slam_3d_node<br/>(optional)"]
-    L -->|"/pslam/imu_pose"| P
-    G -->|"TF map to odom, pose graph"| P
-    P --> J["run.json, run.npz"]
-    J --> E["experiments.py<br/>seeds, ablations, statistics"]
-    E --> F["figures/plain_slam_results.json<br/>figures/0*.png"]
-    J --> V["to_rerun.py<br/>one .rrd recording"]
-```
+<p align="center">
+  <img src="assets/flow_int-plain-slam-files.png" alt="rig.py gives the true path, the IMU model and the LiDAR pattern. cast_scans() casts the rays in the MuJoCo scene of scene.py (55 static geoms) with one mj_multiRay call for each column and caches clean scans without noise. make_bag.py adds the noise for one seed and writes an MCAP bag with /sim/lidar/points, /sim/imu and /sim/truth/pose. replay.py, a locked player and recorder, sends IMU and cloud to lio_3d_node, the unchanged upstream binary, which answers with /pslam/imu_pose and sends the pose and the deskewed cloud to the optional slam_3d_node, which answers with the TF map to odom and the pose graph. replay.py writes run.json and run.npz. experiments.py adds seeds, ablations and statistics and writes figures/plain_slam_results.json and the figures; to_rerun.py writes one .rrd recording." width="820">
+</p>
+
+*Read the top row from left to right, then the replay row: the solid arrows on the right go to the nodes, the dashed arrows bring their answers back, and the left side stores and studies each run.*
 
 | File | Content |
 |---|---|

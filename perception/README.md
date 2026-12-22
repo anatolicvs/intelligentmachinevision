@@ -2,13 +2,11 @@
 
 This package turns four frontier spatial vision research stacks into **runnable, hypothesis-driven robotics experiments**. They feed our **Seeed Studio `reBot-Arm B601-DM`** and **`TurtleBot3 Lime`** manipulation and navigation pipelines.
 
-```mermaid
-flowchart LR
-    MT["1. MetricTrail (metrictrail_lab.py)<br/>Streaming Local BA + Soft Metric Depth<br/>+ Zero-Init DINOv3 Fusion"] --> NV["2. Isaac ROS Nvblox (nvblox_lab.py)<br/>1/z^2 TSDF + Dynamic/People Decay<br/>+ 3D ESDF Arm Collision Optimization"]
-    C3R["3. Click3R (click3r_and_bispectrum_lab.py)<br/>1..8 Sparse Clicks -> Single-Pass<br/>Specular/Symmetric 3D Correction"] --> NV
-    BSP["4. Selective G-Bispectrum<br/>SO2onDisk Wrist-Roll Invariance &<br/>CnonCn 360° LiDAR Invariance"] --> POL["Collision-Free & Roll-Equivariant<br/>B601-DM Policy Execution"]
-    NV --> POL
-```
+<p align="center">
+  <img src="assets/flow_per-perception-four-stacks.png" alt="1. MetricTrail (metrictrail_lab.py) runs streaming local bundle adjustment with soft metric depth and a zero-init DINOv3 fusion. 3. Click3R takes 1 to 8 sparse clicks and corrects specular and symmetric 3D errors in a single pass. Both feed 2. Isaac ROS Nvblox (nvblox_lab.py): a 1/z^2 weighted TSDF with dynamic and people decay, and a 3D ESDF for arm collision optimization. Nvblox and 4. the selective G-Bispectrum (SO2onDisk wrist-roll invariance, CnonCn 360 degree LiDAR invariance) feed the collision-free and roll-equivariant B601-DM policy execution." width="630">
+</p>
+
+*Read from left to right: MetricTrail and Click3R feed the Nvblox map; the map and the G-Bispectrum feed the arm policy.*
 
 ## Scientific Modules & Verified Hypotheses
 

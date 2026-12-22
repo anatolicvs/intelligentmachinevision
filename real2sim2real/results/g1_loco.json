@@ -1,0 +1,884 @@
+{
+  "task": "G1 with hands: walking policy (legs and waist) under random arm motion and payload",
+  "report_job_id": "26304865",
+  "runs": [
+    {
+      "run": "seed0",
+      "dir": "$IMV_DATA/real2sim2real/g1_loco/runs/job_26304643/seed0",
+      "train_job_id": "26304643",
+      "seed": 0,
+      "num_timesteps": 600000000,
+      "num_envs": 8192,
+      "domain_randomization": true,
+      "devices": [
+        "cuda:0"
+      ],
+      "curve": {
+        "n_evals": 21,
+        "first": {
+          "step": 0,
+          "wall_s": 16.2,
+          "eval_reward": -4.38,
+          "eval_episode_length": 41.5
+        },
+        "last": {
+          "step": 602931200,
+          "wall_s": 3246.6,
+          "eval_reward": 32.74,
+          "eval_episode_length": 963.7
+        },
+        "best_eval_reward": 33.19,
+        "last_terms": {
+          "tracking_lin_vel": 802.641,
+          "tracking_ang_vel": 435.089,
+          "termination": -11.719
+        },
+        "eval_reward_by_step": [
+          [
+            0,
+            -4.38
+          ],
+          [
+            30146560,
+            2.22
+          ],
+          [
+            60293120,
+            14.92
+          ],
+          [
+            90439680,
+            22.93
+          ],
+          [
+            120586240,
+            26.08
+          ],
+          [
+            150732800,
+            29.03
+          ],
+          [
+            180879360,
+            29.27
+          ],
+          [
+            211025920,
+            30.62
+          ],
+          [
+            241172480,
+            29.01
+          ],
+          [
+            271319040,
+            30.34
+          ],
+          [
+            301465600,
+            31.32
+          ],
+          [
+            331612160,
+            31.54
+          ],
+          [
+            361758720,
+            31.46
+          ],
+          [
+            391905280,
+            31.62
+          ],
+          [
+            422051840,
+            31.63
+          ],
+          [
+            452198400,
+            32.45
+          ],
+          [
+            482344960,
+            33.19
+          ],
+          [
+            512491520,
+            32.19
+          ],
+          [
+            542638080,
+            30.33
+          ],
+          [
+            572784640,
+            31.77
+          ],
+          [
+            602931200,
+            32.74
+          ]
+        ]
+      },
+      "train_summary": {
+        "train_s": 3246.8,
+        "jit_s": 16.2
+      },
+      "policy_meta": {
+        "check_onnx_vs_jax_max_abs": 1.8030405044555664e-06,
+        "check_obs_layout_max_abs": 5.960464477539063e-08,
+        "versions": {
+          "jax": "0.12.0.1",
+          "mujoco": "4.0.1",
+          "onnx": "1.23.2",
+          "python": "3.12.16"
+        },
+        "slurm_job_id": "26304657",
+        "params": "params.pkl"
+      },
+      "eval": {
+        "onnx": "$IMV_DATA/real2sim2real/g1_loco/runs/job_26304643/seed0/policy.onnx",
+        "episodes": 100,
+        "seconds": 20.0,
+        "seed": 2026,
+        "settle_s": 1.0,
+        "cmd_hold_s": [
+          3.0,
+          8.0
+        ],
+        "conditions": {
+          "no_payload": {
+            "payload_kg": 0.0,
+            "episodes": 100,
+            "falls": 0,
+            "fall_rate": 0.0,
+            "fall_rate_ci95": [
+              0.0,
+              0.037
+            ],
+            "mean_fall_time_s": null,
+            "walk_steps": 58850,
+            "stand_steps": 21553,
+            "step_abs_err_vx": 0.0587,
+            "step_abs_err_vy": 0.0774,
+            "step_abs_err_yaw": 0.1049,
+            "step_err_xy_l2": 0.1066,
+            "walk_segments": 274,
+            "segment_err_xy_l2_mean": 0.0713,
+            "segment_err_xy_l2_p90": 0.1185,
+            "segment_err_yaw_mean": 0.0351,
+            "stand_drift_speed_mean": 0.0154,
+            "stand_drift_yaw_mean": 0.0128,
+            "fall_sides": {
+              "left": 0,
+              "right": 0
+            },
+            "wall_s": 4.9
+          },
+          "payload_0.3kg_one_hand": {
+            "payload_kg": 0.3,
+            "episodes": 100,
+            "falls": 0,
+            "fall_rate": 0.0,
+            "fall_rate_ci95": [
+              0.0,
+              0.037
+            ],
+            "mean_fall_time_s": null,
+            "walk_steps": 58850,
+            "stand_steps": 21553,
+            "step_abs_err_vx": 0.0577,
+            "step_abs_err_vy": 0.076,
+            "step_abs_err_yaw": 0.109,
+            "step_err_xy_l2": 0.1051,
+            "walk_segments": 274,
+            "segment_err_xy_l2_mean": 0.0694,
+            "segment_err_xy_l2_p90": 0.1161,
+            "segment_err_yaw_mean": 0.0366,
+            "stand_drift_speed_mean": 0.0167,
+            "stand_drift_yaw_mean": 0.0141,
+            "fall_sides": {
+              "left": 0,
+              "right": 0
+            },
+            "wall_s": 1.6
+          }
+        },
+        "slurm_job_id": "26304643"
+      }
+    },
+    {
+      "run": "seed1",
+      "dir": "$IMV_DATA/real2sim2real/g1_loco/runs/job_26304643/seed1",
+      "train_job_id": "26304643",
+      "seed": 1,
+      "num_timesteps": 600000000,
+      "num_envs": 8192,
+      "domain_randomization": true,
+      "devices": [
+        "cuda:0"
+      ],
+      "curve": {
+        "n_evals": 21,
+        "first": {
+          "step": 0,
+          "wall_s": 16.4,
+          "eval_reward": -4.11,
+          "eval_episode_length": 35.3
+        },
+        "last": {
+          "step": 602931200,
+          "wall_s": 3250.3,
+          "eval_reward": 32.24,
+          "eval_episode_length": 957.4
+        },
+        "best_eval_reward": 33.63,
+        "last_terms": {
+          "tracking_lin_vel": 796.754,
+          "tracking_ang_vel": 433.668,
+          "termination": -7.812
+        },
+        "eval_reward_by_step": [
+          [
+            0,
+            -4.11
+          ],
+          [
+            30146560,
+            1.42
+          ],
+          [
+            60293120,
+            11.97
+          ],
+          [
+            90439680,
+            22.25
+          ],
+          [
+            120586240,
+            25.91
+          ],
+          [
+            150732800,
+            27.65
+          ],
+          [
+            180879360,
+            29.89
+          ],
+          [
+            211025920,
+            30.31
+          ],
+          [
+            241172480,
+            29.23
+          ],
+          [
+            271319040,
+            29.51
+          ],
+          [
+            301465600,
+            32.51
+          ],
+          [
+            331612160,
+            31.82
+          ],
+          [
+            361758720,
+            31.94
+          ],
+          [
+            391905280,
+            31.95
+          ],
+          [
+            422051840,
+            31.87
+          ],
+          [
+            452198400,
+            32.51
+          ],
+          [
+            482344960,
+            31.95
+          ],
+          [
+            512491520,
+            33.63
+          ],
+          [
+            542638080,
+            31.97
+          ],
+          [
+            572784640,
+            32.2
+          ],
+          [
+            602931200,
+            32.24
+          ]
+        ]
+      },
+      "train_summary": {
+        "train_s": 3250.4,
+        "jit_s": 16.4
+      },
+      "policy_meta": {
+        "check_onnx_vs_jax_max_abs": 2.205371856689453e-06,
+        "check_obs_layout_max_abs": 5.960464477539063e-08,
+        "versions": {
+          "jax": "0.12.0.1",
+          "mujoco": "4.0.1",
+          "onnx": "1.23.2",
+          "python": "3.12.16"
+        },
+        "slurm_job_id": "26304657",
+        "params": "params.pkl"
+      },
+      "eval": {
+        "onnx": "$IMV_DATA/real2sim2real/g1_loco/runs/job_26304643/seed1/policy.onnx",
+        "episodes": 100,
+        "seconds": 20.0,
+        "seed": 2026,
+        "settle_s": 1.0,
+        "cmd_hold_s": [
+          3.0,
+          8.0
+        ],
+        "conditions": {
+          "no_payload": {
+            "payload_kg": 0.0,
+            "episodes": 100,
+            "falls": 0,
+            "fall_rate": 0.0,
+            "fall_rate_ci95": [
+              0.0,
+              0.037
+            ],
+            "mean_fall_time_s": null,
+            "walk_steps": 58850,
+            "stand_steps": 21553,
+            "step_abs_err_vx": 0.0519,
+            "step_abs_err_vy": 0.0781,
+            "step_abs_err_yaw": 0.1012,
+            "step_err_xy_l2": 0.103,
+            "walk_segments": 274,
+            "segment_err_xy_l2_mean": 0.0671,
+            "segment_err_xy_l2_p90": 0.1112,
+            "segment_err_yaw_mean": 0.0358,
+            "stand_drift_speed_mean": 0.0163,
+            "stand_drift_yaw_mean": 0.0179,
+            "fall_sides": {
+              "left": 0,
+              "right": 0
+            },
+            "wall_s": 2.6
+          },
+          "payload_0.3kg_one_hand": {
+            "payload_kg": 0.3,
+            "episodes": 100,
+            "falls": 0,
+            "fall_rate": 0.0,
+            "fall_rate_ci95": [
+              0.0,
+              0.037
+            ],
+            "mean_fall_time_s": null,
+            "walk_steps": 58850,
+            "stand_steps": 21553,
+            "step_abs_err_vx": 0.0523,
+            "step_abs_err_vy": 0.0789,
+            "step_abs_err_yaw": 0.1054,
+            "step_err_xy_l2": 0.1043,
+            "walk_segments": 274,
+            "segment_err_xy_l2_mean": 0.0677,
+            "segment_err_xy_l2_p90": 0.1139,
+            "segment_err_yaw_mean": 0.0392,
+            "stand_drift_speed_mean": 0.0184,
+            "stand_drift_yaw_mean": 0.0194,
+            "fall_sides": {
+              "left": 0,
+              "right": 0
+            },
+            "wall_s": 1.6
+          }
+        },
+        "slurm_job_id": "26304643"
+      }
+    },
+    {
+      "run": "seed2",
+      "dir": "$IMV_DATA/real2sim2real/g1_loco/runs/job_26304643/seed2",
+      "train_job_id": "26304643",
+      "seed": 2,
+      "num_timesteps": 600000000,
+      "num_envs": 16384,
+      "domain_randomization": true,
+      "devices": [
+        "cuda:0"
+      ],
+      "curve": {
+        "n_evals": 21,
+        "first": {
+          "step": 0,
+          "wall_s": 31.7,
+          "eval_reward": -4.5,
+          "eval_episode_length": 44.6
+        },
+        "last": {
+          "step": 602931200,
+          "wall_s": 2859.0,
+          "eval_reward": 34.48,
+          "eval_episode_length": 974.6
+        },
+        "best_eval_reward": 34.48,
+        "last_terms": {
+          "tracking_lin_vel": 831.279,
+          "tracking_ang_vel": 461.175,
+          "termination": -5.469
+        },
+        "eval_reward_by_step": [
+          [
+            0,
+            -4.5
+          ],
+          [
+            30146560,
+            -1.75
+          ],
+          [
+            60293120,
+            2.25
+          ],
+          [
+            90439680,
+            12.09
+          ],
+          [
+            120586240,
+            18.43
+          ],
+          [
+            150732800,
+            22.66
+          ],
+          [
+            180879360,
+            25.55
+          ],
+          [
+            211025920,
+            28.2
+          ],
+          [
+            241172480,
+            30.28
+          ],
+          [
+            271319040,
+            30.61
+          ],
+          [
+            301465600,
+            31.7
+          ],
+          [
+            331612160,
+            32.71
+          ],
+          [
+            361758720,
+            30.89
+          ],
+          [
+            391905280,
+            33.57
+          ],
+          [
+            422051840,
+            34.39
+          ],
+          [
+            452198400,
+            34.01
+          ],
+          [
+            482344960,
+            33.75
+          ],
+          [
+            512491520,
+            33.58
+          ],
+          [
+            542638080,
+            33.98
+          ],
+          [
+            572784640,
+            33.89
+          ],
+          [
+            602931200,
+            34.48
+          ]
+        ]
+      },
+      "train_summary": {
+        "train_s": 2859.2,
+        "jit_s": 31.7
+      },
+      "policy_meta": {
+        "check_onnx_vs_jax_max_abs": 1.996755599975586e-06,
+        "check_obs_layout_max_abs": 5.960464477539063e-08,
+        "versions": {
+          "jax": "0.12.0.1",
+          "mujoco": "4.0.1",
+          "onnx": "1.23.2",
+          "python": "3.12.16"
+        },
+        "slurm_job_id": "26304657",
+        "params": "params.pkl"
+      },
+      "eval": {
+        "onnx": "$IMV_DATA/real2sim2real/g1_loco/runs/job_26304643/seed2/policy.onnx",
+        "episodes": 100,
+        "seconds": 20.0,
+        "seed": 2026,
+        "settle_s": 1.0,
+        "cmd_hold_s": [
+          3.0,
+          8.0
+        ],
+        "conditions": {
+          "no_payload": {
+            "payload_kg": 0.0,
+            "episodes": 100,
+            "falls": 0,
+            "fall_rate": 0.0,
+            "fall_rate_ci95": [
+              0.0,
+              0.037
+            ],
+            "mean_fall_time_s": null,
+            "walk_steps": 58850,
+            "stand_steps": 21553,
+            "step_abs_err_vx": 0.0518,
+            "step_abs_err_vy": 0.0689,
+            "step_abs_err_yaw": 0.0896,
+            "step_err_xy_l2": 0.0951,
+            "walk_segments": 274,
+            "segment_err_xy_l2_mean": 0.0692,
+            "segment_err_xy_l2_p90": 0.1112,
+            "segment_err_yaw_mean": 0.0283,
+            "stand_drift_speed_mean": 0.012,
+            "stand_drift_yaw_mean": 0.0129,
+            "fall_sides": {
+              "left": 0,
+              "right": 0
+            },
+            "wall_s": 2.6
+          },
+          "payload_0.3kg_one_hand": {
+            "payload_kg": 0.3,
+            "episodes": 100,
+            "falls": 0,
+            "fall_rate": 0.0,
+            "fall_rate_ci95": [
+              0.0,
+              0.037
+            ],
+            "mean_fall_time_s": null,
+            "walk_steps": 58850,
+            "stand_steps": 21553,
+            "step_abs_err_vx": 0.0512,
+            "step_abs_err_vy": 0.068,
+            "step_abs_err_yaw": 0.0906,
+            "step_err_xy_l2": 0.0938,
+            "walk_segments": 274,
+            "segment_err_xy_l2_mean": 0.0681,
+            "segment_err_xy_l2_p90": 0.1093,
+            "segment_err_yaw_mean": 0.0318,
+            "stand_drift_speed_mean": 0.0136,
+            "stand_drift_yaw_mean": 0.0144,
+            "fall_sides": {
+              "left": 0,
+              "right": 0
+            },
+            "wall_s": 1.6
+          }
+        },
+        "slurm_job_id": "26304643"
+      }
+    },
+    {
+      "run": "seed3",
+      "dir": "$IMV_DATA/real2sim2real/g1_loco/runs/job_26304643/seed3",
+      "train_job_id": "26304643",
+      "seed": 3,
+      "num_timesteps": 600000000,
+      "num_envs": 16384,
+      "domain_randomization": true,
+      "devices": [
+        "cuda:0"
+      ],
+      "curve": {
+        "n_evals": 21,
+        "first": {
+          "step": 0,
+          "wall_s": 32.0,
+          "eval_reward": -4.88,
+          "eval_episode_length": 44.4
+        },
+        "last": {
+          "step": 602931200,
+          "wall_s": 2859.6,
+          "eval_reward": 34.57,
+          "eval_episode_length": 968.3
+        },
+        "best_eval_reward": 35.47,
+        "last_terms": {
+          "tracking_lin_vel": 828.211,
+          "tracking_ang_vel": 463.696,
+          "termination": -7.812
+        },
+        "eval_reward_by_step": [
+          [
+            0,
+            -4.88
+          ],
+          [
+            30146560,
+            -1.66
+          ],
+          [
+            60293120,
+            1.86
+          ],
+          [
+            90439680,
+            10.01
+          ],
+          [
+            120586240,
+            20.25
+          ],
+          [
+            150732800,
+            23.23
+          ],
+          [
+            180879360,
+            26.88
+          ],
+          [
+            211025920,
+            28.93
+          ],
+          [
+            241172480,
+            31.05
+          ],
+          [
+            271319040,
+            31.24
+          ],
+          [
+            301465600,
+            32.42
+          ],
+          [
+            331612160,
+            32.25
+          ],
+          [
+            361758720,
+            32.09
+          ],
+          [
+            391905280,
+            33.22
+          ],
+          [
+            422051840,
+            32.68
+          ],
+          [
+            452198400,
+            33.6
+          ],
+          [
+            482344960,
+            34.64
+          ],
+          [
+            512491520,
+            34.32
+          ],
+          [
+            542638080,
+            35.47
+          ],
+          [
+            572784640,
+            34.94
+          ],
+          [
+            602931200,
+            34.57
+          ]
+        ]
+      },
+      "train_summary": {
+        "train_s": 2859.7,
+        "jit_s": 32.0
+      },
+      "policy_meta": {
+        "check_onnx_vs_jax_max_abs": 1.8477439880371094e-06,
+        "check_obs_layout_max_abs": 5.960464477539063e-08,
+        "versions": {
+          "jax": "0.12.0.1",
+          "mujoco": "4.0.1",
+          "onnx": "1.23.2",
+          "python": "3.12.16"
+        },
+        "slurm_job_id": "26304657",
+        "params": "params.pkl"
+      },
+      "eval": {
+        "onnx": "$IMV_DATA/real2sim2real/g1_loco/runs/job_26304643/seed3/policy.onnx",
+        "episodes": 100,
+        "seconds": 20.0,
+        "seed": 2026,
+        "settle_s": 1.0,
+        "cmd_hold_s": [
+          3.0,
+          8.0
+        ],
+        "conditions": {
+          "no_payload": {
+            "payload_kg": 0.0,
+            "episodes": 100,
+            "falls": 0,
+            "fall_rate": 0.0,
+            "fall_rate_ci95": [
+              0.0,
+              0.037
+            ],
+            "mean_fall_time_s": null,
+            "walk_steps": 58850,
+            "stand_steps": 21553,
+            "step_abs_err_vx": 0.0457,
+            "step_abs_err_vy": 0.0668,
+            "step_abs_err_yaw": 0.0835,
+            "step_err_xy_l2": 0.0888,
+            "walk_segments": 274,
+            "segment_err_xy_l2_mean": 0.0557,
+            "segment_err_xy_l2_p90": 0.0993,
+            "segment_err_yaw_mean": 0.0272,
+            "stand_drift_speed_mean": 0.0137,
+            "stand_drift_yaw_mean": 0.0137,
+            "fall_sides": {
+              "left": 0,
+              "right": 0
+            },
+            "wall_s": 2.5
+          },
+          "payload_0.3kg_one_hand": {
+            "payload_kg": 0.3,
+            "episodes": 100,
+            "falls": 0,
+            "fall_rate": 0.0,
+            "fall_rate_ci95": [
+              0.0,
+              0.037
+            ],
+            "mean_fall_time_s": null,
+            "walk_steps": 58850,
+            "stand_steps": 21553,
+            "step_abs_err_vx": 0.0456,
+            "step_abs_err_vy": 0.0664,
+            "step_abs_err_yaw": 0.0855,
+            "step_err_xy_l2": 0.0884,
+            "walk_segments": 274,
+            "segment_err_xy_l2_mean": 0.056,
+            "segment_err_xy_l2_p90": 0.1038,
+            "segment_err_yaw_mean": 0.0276,
+            "stand_drift_speed_mean": 0.016,
+            "stand_drift_yaw_mean": 0.0158,
+            "fall_sides": {
+              "left": 0,
+              "right": 0
+            },
+            "wall_s": 1.6
+          }
+        },
+        "slurm_job_id": "26304643"
+      }
+    }
+  ],
+  "bench_env_steps_per_s": {
+    "job_id": "26304607",
+    "results": [
+      {
+        "impl": "jax",
+        "num_envs": 8192,
+        "compile_s": 36.3,
+        "env_steps_per_s": 46103,
+        "peak_bytes_in_use": 1727123456,
+        "device": "cuda:0"
+      },
+      {
+        "impl": "jax",
+        "num_envs": 16384,
+        "compile_s": 33.8,
+        "env_steps_per_s": 57969,
+        "peak_bytes_in_use": 3449609472,
+        "device": "cuda:0"
+      },
+      {
+        "impl": "warp",
+        "num_envs": 8192,
+        "compile_s": 51.6,
+        "env_steps_per_s": 192089,
+        "peak_bytes_in_use": 1784435456,
+        "device": "cuda:0"
+      },
+      {
+        "impl": "warp",
+        "num_envs": 16384,
+        "compile_s": 7.4,
+        "env_steps_per_s": 230592,
+        "peak_bytes_in_use": 3507552256,
+        "device": "cuda:0"
+      },
+      {
+        "impl": "jax",
+        "num_envs": 32768,
+        "compile_s": 34.3,
+        "env_steps_per_s": 69309,
+        "peak_bytes_in_use": 6907157760,
+        "device": "cuda:0"
+      },
+      {
+        "impl": "warp",
+        "num_envs": 32768,
+        "compile_s": 51.7,
+        "env_steps_per_s": 247853,
+        "peak_bytes_in_use": 6962397440,
+        "device": "cuda:0"
+      }
+    ]
+  },
+  "selected_policy": {
+    "run": "seed3",
+    "copied_to": "$IMV_DATA/real2sim2real/g1_loco/policy.onnx",
+    "rule": "fewest falls over both conditions, then lowest walking-segment error"
+  }
+}

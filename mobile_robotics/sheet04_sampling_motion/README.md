@@ -18,20 +18,11 @@ The last task is on paper: the circle that a robot drives with constant velociti
 | Time | About 2 hours |
 | After this sheet | You can make normal samples from uniform ones and time them. You can sample the odometry model and find the circle of a velocity command. |
 
-```mermaid
-flowchart LR
-    U["uniform numbers<br/>rng.random, rng.uniform"] --> A["Ex 1a: half the sum of 12"]
-    U --> B["Ex 1b: rejection"]
-    U --> C["Ex 1c: Box-Muller"]
-    A --> N["normal samples N(mu, var)"]
-    B --> N
-    C --> N
-    N --> T["Ex 1d: timeit"]
-    N --> M["Ex 2a: sample_motion_model"]
-    M --> S["Ex 2b, 2c: 5000 poses"]
-    V["velocities v, w"] --> K["Ex 3: circle center"]
-    P["two poses"] --> K
-```
+<p align="center">
+  <img src="assets/flow_mr-s04-sampling.png" alt="Uniform numbers (rng.random, rng.uniform) feed three ways to normal samples N(mu, var): Ex 1a, half the sum of 12; Ex 1b, rejection; Ex 1c, Box-Muller. Ex 1d times them with timeit. Ex 2a, sample_motion_model, uses the normal samples, and Ex 2b and 2c draw 5000 poses with it. Apart from that, Ex 3 finds the circle center from the velocities v, w and from two poses." width="820">
+</p>
+
+*Read from left to right: three ways from uniform to normal samples, then the motion model. The bottom row, Ex 3, stands on its own.*
 
 ## Prerequisites
 

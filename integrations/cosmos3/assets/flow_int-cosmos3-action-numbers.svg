@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 306" width="1760" height="306" role="img" aria-labelledby="int-cosmos3-action-numbers-title int-cosmos3-action-numbers-desc">
+<title id="int-cosmos3-action-numbers-title">From a recorded action to model numbers</title>
+<desc id="int-cosmos3-action-numbers-desc">A stored LIBERO action has 7 numbers: position 3, axis-angle 3, gripper 1. The rotation becomes a matrix; rot6d keeps its first 2 columns, so the action has 10 numbers. Each number is scaled with q01 and q99 to -1 ... 1 and clamped, then padded to 64 slots. Row 5 of the action table maps the 64 numbers to 4,096. Each step becomes one token: 16 tokens.</desc>
+<defs><marker id="int-cosmos3-action-numbers-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L316.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-cosmos3-action-numbers-head)"/>
+<path d="M440.0 146.0 L566.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-cosmos3-action-numbers-head)"/>
+<path d="M690.0 146.0 L816.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-cosmos3-action-numbers-head)"/>
+<path d="M940.0 146.0 L1066.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-cosmos3-action-numbers-head)"/>
+<path d="M1190.0 146.0 L1316.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-cosmos3-action-numbers-head)"/>
+<path d="M1440.0 146.0 L1576.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-cosmos3-action-numbers-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><ellipse cx="50" cy="22" rx="30" ry="10"/><path d="M20 22 V76 C20 90 80 90 80 76 V22"/><path d="M20 40 C20 54 80 54 80 40"/><path d="M20 58 C20 72 80 72 80 58"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Stored action</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">7 numbers</text>
+<rect x="320.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(339.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 84 V14 M22 24 L30 12 L38 24"/><path d="M14 84 H90 M80 76 L92 84 L80 92"/><path d="M46 84 V76 M62 84 V76 M78 84 V78" stroke-width="3.5"/><path d="M30 84 L72 42 M60 40 L74 40 L74 54" stroke-width="4"/></g></g>
+<text x="380" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Rotation</text>
+<text x="380" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">as a matrix</text>
+<rect x="570.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(589.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 H12 V90 H22 M78 10 H88 V90 H78"/><circle cx="32" cy="28" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="72" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="28" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="72" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="28" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="72" r="6" fill="#fff" stroke="none"/></g></g>
+<text x="630" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">rot6d</text>
+<text x="630" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">2 columns, 10 numbers</text>
+<rect x="820.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(839.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="34" width="88" height="32" rx="4"/><path d="M18 34 V54" stroke-width="3.5"/><path d="M30 34 V48" stroke-width="3.5"/><path d="M42 34 V54" stroke-width="3.5"/><path d="M54 34 V48" stroke-width="3.5"/><path d="M66 34 V54" stroke-width="3.5"/><path d="M78 34 V48" stroke-width="3.5"/></g></g>
+<text x="880" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Scale</text>
+<text x="880" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">q01, q99 to -1 ... 1, clamp</text>
+<rect x="1070.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1089.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="58" width="36" height="30" rx="3"/><rect x="54" y="58" width="36" height="30" rx="3"/><rect x="32" y="18" width="36" height="30" rx="3"/></g></g>
+<text x="1130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Pad</text>
+<text x="1130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">to 64 slots</text>
+<rect x="1320.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1339.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="4"/><path d="M8 34 H92 M8 52 H92 M8 70 H92 M38 14 V86 M64 14 V86" stroke-width="3.5"/></g></g>
+<text x="1380" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Action table</text>
+<text x="1380" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">row 5: 64 to 4,096</text>
+<rect x="1580.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1596.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="24" r="6" fill="#fff"/><path d="M32 24 H86"/><circle cx="18" cy="50" r="6" fill="#fff"/><path d="M32 50 H72"/><circle cx="18" cy="76" r="6" fill="#fff"/><path d="M32 76 H80"/></g></g>
+<text x="1630" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Tokens</text>
+<text x="1630" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">one for each step: 16</text>
+</svg>

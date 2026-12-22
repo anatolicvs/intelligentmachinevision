@@ -74,26 +74,11 @@ Each number in this document comes from one of four places:
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart LR
-  U["upstream MJCF and URDF<br/>third_party/asimov-1"] --> MO[model.py<br/>load, audit, add actuators]
-  MAN["manual pages<br/>numbers with links"] --> MO
-  MO --> AC[actuators.py<br/>inertia, damping, delay]
-  MO --> KI[kinematics.py<br/>leg chain, ankle map, torques]
-  MO --> BA[balance.py<br/>stand, capture point, LQR]
-  KI --> GA[gait.py<br/>LIP walk, inverse dynamics]
-  AC --> EX[experiments.py<br/>E1 to E8]
-  KI --> EX
-  BA --> EX
-  GA --> EX
-  EX --> R[(results/*.json)]
-  R --> F[figures.py]
-  MO --> D[demo.py<br/>MuJoCo images]
-  U --> T[mjlab_task.py<br/>velocity task]
-  T --> TR[train_asimov.py<br/>PPO on a GPU]
-  TR --> EV[eval_asimov.py]
-  EV --> R
-```
+<p align="center">
+  <img src="assets/flow_int-asimov-1-architecture.png" alt="model.py loads the upstream MJCF and URDF from third_party/asimov-1 and the numbers of the manual pages (with links); it audits the model and adds the actuators. actuators.py computes the inertia, damping and delay; kinematics.py the leg chain, the ankle map and the torques; balance.py the stand, the capture point and LQR; gait.py, from kinematics.py, the LIP walk and the inverse dynamics. experiments.py runs E1 to E8 from all four and writes results/*.json, which figures.py draws. demo.py renders MuJoCo images of the model. On the training side, mjlab_task.py defines a velocity task from the upstream model, train_asimov.py trains it with PPO on a GPU, and eval_asimov.py writes its results to the same folder." width="920">
+</p>
+
+*Read the middle row from left to right: model.py feeds the lesson modules, experiments.py writes the results. The top row trains the velocity task; demo.py renders images from model.py.*
 
 The lesson copies no upstream file. `model.py` reads the MJCF and the URDF from the submodule at run time.
 

@@ -147,40 +147,19 @@ We keep the positive matrix $`M`$, because CG needs a positive definite matrix.
 
 One solver step of MPCGPU on the GPU. The numbers in brackets are upstream files and lines.
 
-```mermaid
-flowchart TD
-    X["guess: states, inputs, multipliers<br/>on the GPU"] --> K
-    subgraph PRE["kernel group 1: one CUDA block for each knot"]
-        K["cost blocks, model blocks, defects<br/>(kkt.cuh:29)"] --> S["block rows of S and gamma,<br/>stair preconditioner<br/>(linsys_setup.cuh:583)"]
-    end
-    S --> P
-    subgraph LIN["kernel group 2: one launch over the full grid"]
-        P["GBD-PCG: products, sums,<br/>neighbor exchange<br/>(pcg.cuh:79)"]
-    end
-    P --> D
-    subgraph POST["kernel group 3"]
-        D["step from the multipliers<br/>(dz.cuh:5)"] --> M8["8 trials of the line search<br/>on 8 streams<br/>(merit.cuh:23)"]
-    end
-    M8 --> W["one wait of the CPU<br/>(sqp.cuh:287)"]
-    W --> A{"a trial lowers<br/>the merit?"}
-    A -- yes --> U["take the best step size,<br/>lower rho<br/>(sqp.cuh:318)"]
-    A -- no --> R["raise rho, keep the guess<br/>(sqp.cuh:312)"]
-    U --> X
-    R --> X
-```
+<p align="center">
+  <img src="assets/flow_fun-gpu-mpc-solver-step.png" alt="The guess (states, inputs and multipliers) is on the GPU. Kernel group 1 runs one CUDA block for each knot: it builds the cost blocks, model blocks and defects (kkt.cuh:29), then the block rows of S and gamma and the stair preconditioner (linsys_setup.cuh:583). Kernel group 2 is one launch over the full grid: GBD-PCG with products, sums and neighbor exchange (pcg.cuh:79). Kernel group 3 computes the step from the multipliers (dz.cuh:5) and runs 8 trials of the line search on 8 streams (merit.cuh:23). The CPU waits once (sqp.cuh:287). If a trial lowers the merit, take the best step size and lower rho (sqp.cuh:318); if not, raise rho and keep the guess (sqp.cuh:312). Both go back to the guess." width="920">
+</p>
+
+*Read the top row from left to right, then the lower rows from right to left. Kernel group 1 runs one CUDA block for each knot; group 2 is one launch over the full grid. Both answers go back to the guess.*
 
 The NumPy code of this lesson has the same parts, one function for each box.
 
-```mermaid
-flowchart LR
-    A["car_problem<br/>car.py:43"] --> B["schur_system<br/>schur.py:105"]
-    B --> C["symmetric_stair<br/>pcg.py:42"]
-    C --> D["pcg<br/>pcg.py:56"]
-    D --> E["recover_step<br/>schur.py:133"]
-    E --> F["line_search<br/>car.py:100"]
-    F --> G["apply_step<br/>car.py:86"]
-    G -. "next solver step:<br/>multipliers as start value" .-> A
-```
+<p align="center">
+  <img src="assets/flow_fun-gpu-mpc-numpy.png" alt="car_problem (car.py:43), schur_system (schur.py:105), symmetric_stair (pcg.py:42), pcg (pcg.py:56), recover_step (schur.py:133), line_search (car.py:100) and apply_step (car.py:86) run in this order. The next solver step starts again at car_problem, with the multipliers as start value." width="920">
+</p>
+
+*Read from left to right, one function for each box of the GPU figure; the dashed arrow starts the next solver step.*
 
 | Property | MPCGPU on the GPU | This lesson in NumPy |
 |---|---|---|

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 672" width="1380" height="672" role="img" aria-labelledby="mr-s11-search-title mr-s11-search-desc">
+<title id="mr-s11-search-title">One loop of Dijkstra and A*</title>
+<desc id="mr-s11-search-desc">From the open cells, pick the cell with the smallest f = g + factor * h and close it. If it is the goal, follow the predecessors back: that is the path. If not, take its 8 neighbours (Ex 1a), the edge cost of each step (Ex 1b), and update g and the predecessor if cheaper (Ex 1c); the neighbours go into the open cells.</desc>
+<defs><marker id="mr-s11-search-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L346.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s11-search-head)"/>
+<path d="M470.0 146.0 L626.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s11-search-head)"/>
+<path d="M750.0 146.0 L906.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s11-search-head)"/>
+<path d="M1030.0 146.0 L1196.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s11-search-head)"/><rect x="1093.5" y="116.0" width="39.0" height="22" fill="#ffffff"/><text x="1113.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">yes</text>
+<path d="M910.0 512.0 L754.0 512.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s11-search-head)"/>
+<path d="M630.0 512.0 L474.0 512.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s11-search-head)"/>
+<path d="M970.0 286.0 L970.0 448.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s11-search-head)"/><rect x="976.0" y="358.0" width="30.0" height="22" fill="#ffffff"/><text x="982.0" y="374.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="start">no</text>
+<path d="M410.0 452.0 L410.0 380.0 Q410.0 370.0 400.0 370.0 L140.0 370.0 Q130.0 370.0 130.0 360.0 L130.0 288.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s11-search-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="4"/><path d="M8 34 H92 M8 52 H92 M8 70 H92 M38 14 V86 M64 14 V86" stroke-width="3.5"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Open cells</text>
+<rect x="350.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(369.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="26"/><path d="M62 62 L88 88" stroke-width="9"/></g></g>
+<text x="410" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Pick a cell</text>
+<text x="410" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">smallest f = g + factor * h</text>
+<rect x="630.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(649.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 46 V32 C30 8 70 8 70 32 V46"/><rect x="18" y="46" width="64" height="44" rx="6" fill="#fff"/><circle cx="50" cy="64" r="6" fill="#f2b200" stroke="none"/><path d="M50 68 V78" stroke="#f2b200" stroke-width="5"/></g></g>
+<text x="690" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Close it</text>
+<rect x="910.0" y="86.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(929.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6 L94 50 L50 94 L6 50 Z"/><path d="M38 38 C38 24 62 24 62 38 C62 48 50 48 50 58" stroke-width="6"/><circle cx="50" cy="71" r="4.5" fill="#fff" stroke="none"/></g></g>
+<text x="970" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Goal?</text>
+<rect x="1200.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1216.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M12 88 C30 88 32 60 50 58 S70 30 90 28" stroke-width="3" opacity=".7"/><path d="M12 80 C28 80 28 52 46 50 S66 22 88 20" stroke-width="5" stroke-dasharray="9 7"/><circle cx="12" cy="80" r="7" fill="#fff"/><circle cx="46" cy="50" r="7" fill="#fff"/><circle cx="88" cy="20" r="7" fill="#fff"/></g></g>
+<text x="1250" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Path</text>
+<text x="1250" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">follow the predecessors</text>
+<rect x="910.0" y="452.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(929.2 471.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 24 L50 52 L78 20 M50 52 L18 80 M50 52 L82 78 M20 24 L18 80" stroke-width="4"/><circle cx="20" cy="24" r="9" fill="#fff" stroke="none"/><circle cx="78" cy="20" r="9" fill="#fff" stroke="none"/><circle cx="50" cy="52" r="9" fill="#fff" stroke="none"/><circle cx="18" cy="80" r="9" fill="#fff" stroke="none"/><circle cx="82" cy="78" r="9" fill="#fff" stroke="none"/></g></g>
+<text x="970" y="612.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 1a</text>
+<text x="970" y="638.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">its 8 neighbours</text>
+<rect x="630.0" y="452.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(649.2 471.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="34" width="88" height="32" rx="4"/><path d="M18 34 V54" stroke-width="3.5"/><path d="M30 34 V48" stroke-width="3.5"/><path d="M42 34 V54" stroke-width="3.5"/><path d="M54 34 V48" stroke-width="3.5"/><path d="M66 34 V54" stroke-width="3.5"/><path d="M78 34 V48" stroke-width="3.5"/></g></g>
+<text x="690" y="612.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 1b</text>
+<text x="690" y="638.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">edge cost of each step</text>
+<rect x="350.0" y="452.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(369.2 471.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 40 C72 18 40 10 22 30 M20 60 C28 82 60 90 78 70"/><path d="M80 18 V40 H58 M20 82 V60 H42"/></g></g>
+<text x="410" y="612.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 1c</text>
+<text x="410" y="638.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">if cheaper: g, predecessor</text>
+</svg>

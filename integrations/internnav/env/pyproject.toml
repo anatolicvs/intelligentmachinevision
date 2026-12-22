@@ -1,0 +1,19 @@
+[project]
+name = "imv-internnav-lesson"
+version = "0.1.0"
+description = "Environment of the InternData-N1 lesson: loader, small VLN policy, offline benchmark."
+requires-python = "==3.11.*"
+dependencies = [
+    "numpy==2.2.6",
+    "pandas==2.2.3",
+    "pyarrow==19.0.1",
+    "pillow==11.2.1",
+    "av==14.2.0",
+    "torch==2.6.0",
+    "torchvision==0.21.0",
+    "tensorboard==2.19.0",
+    "matplotlib==3.10.3",
+    "pytest==8.3.5",
+    "huggingface_hub==0.33.0",
+    "transformers==4.51.3",
+]

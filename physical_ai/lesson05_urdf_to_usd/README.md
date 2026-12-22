@@ -27,19 +27,11 @@ This lesson derives the frame values of the Isaac Sim course and writes a conver
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 The SAGE page lists conversion errors from CAD to URDF to USD as one source of the sim-to-real gap.
 
-```mermaid
-flowchart LR
-    U[URDF file] --> P[helpers.parse_urdf]
-    P --> J[Ex 2: usd_joint, mass_spec]
-    J --> W[helpers.convert: USD file]
-    W --> NU[Newton add_usd]
-    U --> NR[Newton add_urdf]
-    NU --> T1[table and poses]
-    NR --> T2[table and poses]
-    T1 --> A[Ex 3: audit]
-    T2 --> A
-    F[Ex 1: local_frames] --> J
-```
+<p align="center">
+  <img src="assets/flow_pai-l05-two-paths.png" alt="helpers.parse_urdf reads the URDF file. Ex 1 (local_frames) and the parsed file feed Ex 2 (usd_joint, mass_spec), and helpers.convert writes a USD file that Newton add_usd imports. The same URDF file also goes straight into Newton add_urdf. Each path gives a table and poses, and Ex 3 audits the two." width="920">
+</p>
+
+*Read from left to right: the middle row converts the URDF file to USD first, the lower row imports it straight; Ex 3 audits both results.*
 
 | Term | Meaning in this lesson |
 |---|---|

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 724" width="1010" height="724" role="img" aria-labelledby="fun-closed-loop-ilqr-title fun-closed-loop-ilqr-desc">
+<title id="fun-closed-loop-ilqr-title">One run of iLQR</title>
+<desc id="fun-closed-loop-ilqr-desc">1 start with zero inputs and roll the model forward. 2 linearize the dynamics along the plan. 3 expand the cost along the plan. 4 the backward pass solves an affine LQR and gives K_t and k_t. 5 the forward pass rolls out with the new law. 6 the rollout becomes the new plan. 7 if the inputs changed, go back to step 2; if not, the result is the plan and the feedback gains.</desc>
+<defs><marker id="fun-closed-loop-ilqr-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L316.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-closed-loop-ilqr-head)"/>
+<path d="M440.0 146.0 L566.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-closed-loop-ilqr-head)"/>
+<path d="M690.0 146.0 L816.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-closed-loop-ilqr-head)"/>
+<path d="M820.0 538.2 L694.0 538.2" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-closed-loop-ilqr-head)"/>
+<path d="M570.0 538.2 L444.0 538.2" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-closed-loop-ilqr-head)"/>
+<path d="M320.0 538.2 L184.0 538.2" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-closed-loop-ilqr-head)"/><rect x="237.0" y="508.2" width="30.0" height="22" fill="#ffffff"/><text x="252.0" y="524.2" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">no</text>
+<path d="M880.0 312.2 L880.0 474.2" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-closed-loop-ilqr-head)"/>
+<path d="M380.0 478.2 L380.0 314.2" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-closed-loop-ilqr-head)"/><rect x="386.0" y="387.2" width="39.0" height="22" fill="#ffffff"/><text x="392.0" y="403.2" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="start">yes</text>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 92 V8"/><path d="M20 12 H80 L66 30 L80 48 H20" fill="#fff"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">1. Start</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">zero inputs, roll forward</text>
+<rect x="320.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(339.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 84 V14 M22 24 L30 12 L38 24"/><path d="M14 84 H90 M80 76 L92 84 L80 92"/><path d="M46 84 V76 M62 84 V76 M78 84 V78" stroke-width="3.5"/><path d="M30 84 L72 42 M60 40 L74 40 L74 54" stroke-width="4"/></g></g>
+<text x="380" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">2. Linearize</text>
+<text x="380" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">dynamics along the plan</text>
+<rect x="570.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(589.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 18 H22 L54 50 L22 82 H80" stroke-width="7"/></g></g>
+<text x="630" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">3. Expand cost</text>
+<text x="630" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">along the plan</text>
+<rect x="820.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(839.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 H12 V90 H22 M78 10 H88 V90 H78"/><circle cx="32" cy="28" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="72" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="28" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="72" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="28" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="72" r="6" fill="#fff" stroke="none"/></g></g>
+<text x="880" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">4. Backward pass</text>
+<text x="880" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">affine LQR: K_t, k_t</text>
+<rect x="820.0" y="478.25" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(839.2 497.4) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M12 88 C30 88 32 60 50 58 S70 30 90 28" stroke-width="3" opacity=".7"/><path d="M12 80 C28 80 28 52 46 50 S66 22 88 20" stroke-width="5" stroke-dasharray="9 7"/><circle cx="12" cy="80" r="7" fill="#fff"/><circle cx="46" cy="50" r="7" fill="#fff"/><circle cx="88" cy="20" r="7" fill="#fff"/></g></g>
+<text x="880" y="638.2" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">5. Forward pass</text>
+<text x="880" y="664.2" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">roll out, the new law</text>
+<rect x="570.0" y="478.25" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(589.2 497.4) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 40 C72 18 40 10 22 30 M20 60 C28 82 60 90 78 70"/><path d="M80 18 V40 H58 M20 82 V60 H42"/></g></g>
+<text x="630" y="638.2" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">6. New plan</text>
+<text x="630" y="664.2" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">the rollout</text>
+<rect x="320.0" y="478.25" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(339.2 497.4) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6 L94 50 L50 94 L6 50 Z"/><path d="M38 38 C38 24 62 24 62 38 C62 48 50 48 50 58" stroke-width="6"/><circle cx="50" cy="71" r="4.5" fill="#fff" stroke="none"/></g></g>
+<text x="380" y="638.2" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">7. Inputs</text><text x="380" y="664.5" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">changed?</text>
+<rect x="80.0" y="488.25" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(96.0 504.2) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><ellipse cx="50" cy="22" rx="30" ry="10"/><path d="M20 22 V76 C20 90 80 90 80 76 V22"/><path d="M20 40 C20 54 80 54 80 40"/><path d="M20 58 C20 72 80 72 80 58"/></g></g>
+<text x="130" y="638.2" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Result</text>
+<text x="130" y="664.2" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">plan, feedback gains</text>
+</svg>

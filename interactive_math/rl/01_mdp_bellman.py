@@ -387,6 +387,133 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Value: best expected discounted sum",
+         "The value $V(s)$ of a cell is the best expected discounted sum of rewards from that cell on."),
+        ("T2", "Markov: only the present counts",
+         "In a Markov decision process, the chances of the next cell depend only on the current cell and the move."),
+        ("T3", "Expected value: outcomes times chances",
+         "The expected value of a random outcome is the sum of each outcome times its chance."),
+        ("T4", "Shift or stretch keeps the best",
+         "Adding one number to every option, or multiplying every option by one positive number, keeps the same option on top."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("B", "One cell looks one step ahead", ["T1", "T2", "T3"]),
+        ("S", "Switch point ignores reward and discount", ["B", "T4"]),
+        ("H", "Discount weights sum to the horizon", ["T1"]),
+        ("F", "Value iteration finds the fixed point", ["B", "H"]),
+        ("G", "Safe path trades length for risk", ["F", "S"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A move lands on a cell worth 10 with chance 0.8, else on a cell worth -100. "
+                    "What is the expected value of the next cell?",
+         "-12", ["-45", "8", "10"],
+         r"Weigh each outcome by its chance: $0.8 \cdot 10 + 0.2 \cdot (-100) = 8 - 20 = -12$. "
+         "The answer -45 averages the two values and ignores the chances. The answer 8 drops the rare outcome. "
+         "If this was new, read [Sampling and Monte Carlo](../foundations/06_sampling_monte_carlo.py), section 1."),
+        ("footing", "In P(s' | s, a) = 0.7, what does 0.7 give?",
+         "The chance to land in s' after move a in s",
+         ["The chance to be in s before a move into s'", "The chance to pick move a in cell s"],
+         "The bar reads 'given': the chance of s', given the cell s and the move a. "
+         "The second option swaps the two sides of the bar. The third one is a policy, the chance of a move. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 1."),
+        ("footing", "What is 1 + 0.5 + 0.25 + 0.125 + ..., with no end?",
+         "2", ["1.875", "No finite number"],
+         r"Each new term halves the gap to 2, so the sum is $1/(1 - 0.5) = 2$. "
+         "The answer 1.875 stops after four terms. An endless sum of shrinking terms stays finite here. "
+         "If this was new, read [Contraction mappings](../math_for_robotics/09_contraction_mapping.py), section 1."),
+        (1, "At one edge cell the neighbor values stay fixed. You raise γ from 0.3 to 0.9. Where does p* go?",
+         "It stays at the same p", ["It moves to a higher p", "It moves to a lower p"],
+         r"A larger $\gamma$ stretches both lines by the same positive factor. That keeps the same move on top (T4). "
+         r"So the crossing stays at $p^* = (V_{\text{north}} - V_{\text{cliff}})/(V_{\text{east}} - V_{\text{cliff}})$. "
+         r"A higher p would mean that a far-sighted robot fears the cliff more. But $\gamma$ scales the safe move too."),
+        (1, "V_east = 10, V_cliff = -90 and V_north = 5. Above which chance p does east win?",
+         "0.95", ["0.05", "0.5"],
+         r"Set the expected next values equal: $p \cdot 10 + (1-p) \cdot (-90) = 5$, so $p^* = 95/100 = 0.95$. "
+         r"The answer 0.05 is the chance of a fall at $p^*$, not $p^*$ itself. "
+         "The answer 0.5 compares 5 with 10 and forgets the cliff."),
+        (2, "γ = 0.9. What is a reward of 1 at every step, forever, worth?",
+         "10", ["9", "No finite number"],
+         r"The weights sum to $1/(1 - 0.9) = 10$, and the reward now counts with the weight 1. "
+         r"The answer 9 starts the sum one step late, at $\gamma$. The sum stays finite for every $\gamma < 1$."),
+        (2, "γ = 0.9, so the horizon is 10 steps. Which share of the total weight do the first 10 steps carry?",
+         "65 %", ["100 %", "35 %"],
+         r"The share is $1 - 0.9^{10} = 0.65$. The horizon is a soft limit: the steps after it keep the other 35 %. "
+         r"The answer 100 % reads the horizon as a hard end. The answer 35 % is the weight of the tail, $0.9^{10}$."),
+        (3, "At γ = 0.9 the slip rises from 0 to 0.1. What does the planned path do?",
+         "It keeps free rows between itself and the cliff",
+         ["It still walks right along the cliff edge", "It stays at the start and never leaves"],
+         "With slip, each step along the edge risks a fall worth -100. The max of the Bellman equation "
+         "trades a longer path for less risk. At slip 0.1 the path keeps 2 free rows and takes 17 moves, not 13. "
+         "The shortest path wins only while no move slips."),
+        (3, "No slip, γ = 0.9, and every free cell and the goal pay +0.5. What is each free cell worth?",
+         "5", ["0.5", "4.5"],
+         r"The goal pays once and ends the stream, so the robot never enters an exit. "
+         r"It collects 0.5 forever, worth $0.5/(1 - 0.9) = 5$ (section 2). "
+         "The answer 4.5 starts the sum one step late. The answer 0.5 ignores the future."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_edge_cell_is_the_general_backup():
     # The edge cell as a small MDP: 0 edge, 1 east cell, 2 cliff, 3 north cell; moves 0 east, 1 north.
     for reward, gamma, prob, v_east, v_cliff, v_north in [(-1.0, 0.9, 0.8, 10.0, -100.0, 5.0),
@@ -677,6 +804,45 @@ def test_solve_cliff_world_keeps_states_apart():
         assert np.allclose(solved["run"]["v"], run["v"], atol=1e-12)
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Footing: the expected next value -12 (and the traps -45 and 8), the series 2 and 1.875.
+    assert abs(edge_cell(0.0, 1.0, 0.8, 10.0, -100.0, 0.0)["e_east"] + 12.0) < 1e-12
+    assert abs(edge_cell(0.0, 1.0, 0.5, 10.0, -100.0, 0.0)["e_east"] + 45.0) < 1e-12
+    assert abs(edge_cell(0.0, 1.0, 0.8, 10.0, 0.0, 0.0)["e_east"] - 8.0) < 1e-12
+    assert abs(horizon(0.5) - 2.0) < 1e-12 and abs(share_of_first_steps(0.5, 4) * horizon(0.5) - 1.875) < 1e-12
+    # Section 1: the switch point 0.95 for every gamma; at the traps 0.05 and 0.5 north still wins.
+    assert abs(switch_point(10.0, -90.0, 5.0) - 0.95) < 1e-12
+    for gamma in (0.3, 0.9):
+        assert edge_cell(-1.0, gamma, 0.95, 10.0, -90.0, 5.0)["best"] == "either way"
+        assert edge_cell(-1.0, gamma, 0.05, 10.0, -90.0, 5.0)["best"] == "north"
+        assert edge_cell(-1.0, gamma, 0.5, 10.0, -90.0, 5.0)["best"] == "north"
+    # Section 2: the endless reward 10 (the trap 9), the share 65 % of the first 10 steps (the tail 35 %).
+    assert abs(horizon(0.9) - 10.0) < 1e-9 and abs(0.9 * horizon(0.9) - 9.0) < 1e-9
+    assert round(100 * share_of_first_steps(0.9, 10)) == 65 and round(100 * 0.9**10) == 35
+    # Section 3: slip 0 hugs the edge in 13 moves; slip 0.1 keeps 2 free rows and takes 17 moves; +0.5 forever is 5.
+    calm, slippery = solve_cliff_world(0.9, -1.0, -100.0, 0.0), solve_cliff_world(0.9, -1.0, -100.0, 0.1)
+    assert free_rows_to_cliff(calm["world"], calm["path"]) == 0 and len(calm["path"]) - 1 == fewest_moves(calm["world"]) == 13
+    assert slippery["end"] == "goal" and free_rows_to_cliff(slippery["world"], slippery["path"]) == 2
+    assert len(slippery["path"]) - 1 == 17
+    world = cliff_world(0.0, step=0.5)
+    run = value_iteration(world["p"], world["reward"], world["terminal"], 0.9)
+    assert np.allclose(run["v"][~world["terminal"]], 5.0, atol=1e-8)
+    assert abs(0.5 * 0.9 * horizon(0.9) - 4.5) < 1e-9
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -717,18 +883,64 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. One cell looks one step ahead
 
-    The value $V(s)$ is the expected discounted sum of rewards from cell $s$ on, with the best moves.
-    The robot gets $R(s)$ now. Then it picks the move whose next cell is best on average.
+    The robot must choose a move in every cell. A move is only as good as the rest of the walk after it.
+    How can one cell judge the whole rest of the walk? Give each cell one number: its value $V(s)$ (T1).
+    The robot gets $R(s)$ now, and the rest of the walk starts in the next cell $s'$.
+    By the Markov property (T2), that rest is the same problem again, worth $V(s')$.
+    A move can land in several cells, so weigh each $V(s')$ by its chance (T3). Then take the best move.
     The discount $\gamma$ shrinks everything that comes later:
 
     $$V(s) = R(s) + \gamma \max_a \sum_{s'} P(s' \mid s, a)\, V(s').$$
 
     The value of one move $a$ is $Q(s, a) = R(s) + \gamma \sum_{s'} P(s' \mid s, a)\, V(s')$, so $V(s) = \max_a Q(s, a)$.
 
-    Take one cell on the cliff edge. The move east reaches the east cell with the chance $p$. Otherwise the robot slips into the cliff.
+    Which move should a cell on the cliff edge take? The move east reaches the east cell with the chance $p$. Otherwise the robot slips into the cliff.
     The move north reaches a safe cell for sure. So the sum has two terms for east and one term for north.
     Here you set the values $V_{\text{east}}$, $V_{\text{cliff}}$ and $V_{\text{north}}$ of the three next cells yourself.
     Sources: Russell and Norvig, *AIMA* 3rd edition, section 17.2, equation 17.5.
@@ -876,9 +1088,24 @@ def _(cell_now, edge, mo, p_star):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_edge = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_edge])
+    return (check_edge,)
+
+
+@app.cell(hide_code=True)
+def _(check_edge, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_edge.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The discount sets a horizon
 
+    The value adds rewards without end (T1). Why does that sum stay finite, and how far ahead does the robot look?
+    Section 1 used $\gamma$ but left both questions open.
     A reward $t$ steps ahead counts with the weight $\gamma^t$. For $\gamma < 1$ the weights form a geometric series with a finite sum:
 
     $$\sum_{t=0}^{\infty} \gamma^t = \frac{1}{1-\gamma} \approx \text{horizon}.$$
@@ -1036,13 +1263,28 @@ def _(discount, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_horizon = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_horizon])
+    return (check_horizon,)
+
+
+@app.cell(hide_code=True)
+def _(check_horizon, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_horizon.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Every cell at once: the fixed point
 
-    The equation holds in every free cell at once, and each cell needs the values of its neighbors.
+    Section 1 took the values of the neighbors as given. But each neighbor needs the values of its own neighbors.
+    So the equation holds in every free cell at once. Where can a solution start, if every cell waits for another?
     In a goal or cliff cell the episode ends, so there $V(s) = R(s)$.
     Value iteration starts with $V = 0$. Then it applies the right side to every free cell, again and again.
     Each sweep carries the news of the goal and of the cliff one cell further.
+    Why does this settle? The discount weighs the next values by $\gamma$ (section 2).
     For $\gamma < 1$ each sweep shrinks the largest error by at least the factor $\gamma$ (*AIMA*, section 17.2.3).
     So the values approach one unique solution: the fixed point $V^*$.
 
@@ -1241,18 +1483,32 @@ def _(grid, mo, solved):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_grid = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_grid])
+    return (check_grid,)
+
+
+@app.cell(hide_code=True)
+def _(check_grid, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_grid.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the Bellman equation from the definition of the value": mo.md(r"""
+            Why start from the definition? Every step below must follow from what the value means (T1).
             The value is the best expected discounted sum of rewards from $s$ on, with $0 \le \gamma < 1$:
             $V(s) = \max_\pi \mathbb{E}\big[\sum_{t \ge 0} \gamma^t R(s_t) \mid s_0 = s\big]$.
-            Split off the first term. $R(s)$ comes for sure, and the rest of the sum starts one step later.
-            A best plan picks its later moves separately for each next cell $s'$.
-            So the maximum over plans moves inside the sum over $s'$:
+            Why split off the first term? $R(s)$ comes for sure, and the rest of the sum starts one step later.
+            Why can the maximum move inside? A best plan picks its later moves separately for each next cell $s'$.
+            The mean over $s'$ weighs each next cell by its chance (T3). So the maximum over plans moves inside the sum over $s'$:
 
             $$V(s) = R(s) + \gamma \max_a \sum_{s'} P(s' \mid s, a)\,\max_\pi \mathbb{E}\Big[\sum_{t \ge 0} \gamma^t R(s_{t+1}) \,\Big|\, s_1 = s'\Big].$$
 
-            The Markov property says that the future after $s_1$ depends only on $s_1$.
+            Why is the inner maximum a value again? The Markov property (T2) says that the future after $s_1$ depends only on $s_1$.
             So the inner maximum is the same problem, started in $s'$: it equals $V(s')$.
             That gives $V(s) = R(s) + \gamma \max_a \sum_{s'} P(s' \mid s, a)\, V(s')$ in every free cell.
             In a goal or cliff cell the episode ends, so there $V(s) = R(s)$.
@@ -1265,7 +1521,9 @@ def _(mo):
             Value iteration still converges there: each step costs 0.04, and some policy reaches an exit for sure.
             """),
             "Derivation: the switch point at the cliff edge": mo.md(r"""
+            Why look for a tie? Below the tie one move wins, above it the other one does.
             East and north tie when $R + \gamma\,\big(p V_{\text{east}} + (1-p) V_{\text{cliff}}\big) = R + \gamma V_{\text{north}}$.
+            Why can $R$ and $\gamma$ go? Both moves add the same $R$ and share the same factor $\gamma > 0$ (T4).
             Subtract $R$. For $\gamma > 0$, divide by $\gamma$: $p V_{\text{east}} + (1-p) V_{\text{cliff}} = V_{\text{north}}$.
             The widget keeps $V_{\text{east}} > V_{\text{cliff}}$. So solve for $p$:
             $p^* = (V_{\text{north}} - V_{\text{cliff}})/(V_{\text{east}} - V_{\text{cliff}})$.
@@ -1278,6 +1536,7 @@ def _(mo):
             """),
             "Derivation: the geometric series and the horizon": mo.md(rf"""
             Let $S = 1 + \gamma + \gamma^2 + \dots$. For $\gamma < 1$ this series converges, so $S$ is a finite number.
+            Why multiply by $\gamma$? It shifts the series by one step, and the shifted series lacks only the first term.
             Then $\gamma S = \gamma + \gamma^2 + \dots$. So $S - \gamma S = 1$, and $S = 1/(1-\gamma)$.
             At $\gamma = 1$ the series diverges, and this step fails.
             The first $n$ terms add up to $(1-\gamma^n)/(1-\gamma)$: the share $1 - \gamma^n$ of $S$.
@@ -1289,9 +1548,11 @@ def _(mo):
             and `test_steps_for_share_is_the_smallest_n`.
             """),
             "Derivation: a skill of k steps, an option": mo.md(r"""
-            Let a skill $o$ run $k$ control steps from $s$ and stop in $s'$. Write the return from $s$ and split it after step $k$:
+            Let a skill $o$ run $k$ control steps from $s$ and stop in $s'$.
+            Why split the return after step $k$? There the agent decides again, in $s'$.
+            Write the return from $s$ and split it after step $k$:
             $G = \sum_{t=0}^{k-1}\gamma^t r_t + \gamma^k \sum_{t \ge 0}\gamma^t r_{k+t}$.
-            The second sum is the return from $s'$, so its mean is $V(s')$ by the Markov property.
+            The second sum is the return from $s'$, so its mean is $V(s')$ by the Markov property (T2).
             This gives $Q(s, o) = \mathbb{E}\big[\sum_{t<k}\gamma^t r_t + \gamma^k V(s')\big]$.
             The same result comes from $k$ backups of one step each, along the path of the skill.
             When $k$ is random, $\gamma^K$ stays inside the mean. The function $k \mapsto \gamma^k$ is convex.
@@ -1302,12 +1563,14 @@ def _(mo):
             Tests: `test_option_value_equals_k_primitive_backups`, `test_mean_discount_of_a_random_length_beats_the_discount_of_the_mean`.
             """),
             "Derivation: the discount as a random stop": mo.md(r"""
+            Why read the discount as a stop? It turns the weight $\gamma^t$ into a chance that you can count in steps.
             Let the robot stop after each step with the chance $1-\gamma$. It still runs at step $t$ with the chance $\gamma^t$.
             So the expected sum of its rewards, with no discount, is $\sum_t \gamma^t r_t$: the discounted return.
             Its lifetime $L$ has a geometric distribution with the mean $\mathbb{E}[L] = 1/(1-\gamma)$: the horizon.
             The Monte Carlo test `test_random_stop_gives_the_discounted_return` checks both claims.
             """),
             "Derivation: the reward on the move, as in ex1_mdp.py": mo.md(r"""
+            Why compare two forms? The exercise puts the reward on the move, and this notebook puts it in the cell.
             The exercise reads `env.P[s][a]` as a list of `(prob, next_state, reward, done)`.
             There the reward $r(s')$ comes with the move into $s'$, and `done` ends the sum:
             $Q_{\text{ex}}(s,a) = \sum_{s'} P(s' \mid s,a)\,\big(r(s') + \gamma\, V_{\text{ex}}(s')\,[s' \text{ free}]\big)$.

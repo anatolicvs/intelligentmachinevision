@@ -379,6 +379,132 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Minimum: every slope is zero",
+         r"At every minimum of a differentiable cost on all of $\mathbb{R}^n$, the gradient is zero."),
+        ("T2", "Jacobian: the best local line",
+         r"The Jacobian $J$ of $e$ at $x$ is the matrix with $e(x + \Delta x) = e(x) + J\,\Delta x$ "
+         r"plus a rest that shrinks faster than $\lVert \Delta x \rVert$."),
+        ("T3", "Symmetric matrix: perpendicular eigenvectors",
+         "Every real symmetric matrix has real eigenvalues and perpendicular eigenvectors that span the whole space."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("N", "Normal equations: gradient zero", ["T1"]),
+        ("G", "Gauss-Newton: straighten, then solve", ["T2", "N"]),
+        ("D", "Descent shrinks each eigen direction", ["T3"]),
+        ("K", "Condition number sets the difficulty", ["D", "G"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A 2x2 matrix has the columns (2, 0) and (1, 3). Where does it send the point (1, 1)?",
+         "(3, 3)", ["(2, 3)", "(2, 4)"],
+         "A x adds the columns with the weights x1 and x2: (2, 0) + (1, 3) = (3, 3). "
+         "The answer (2, 4) adds the rows instead. "
+         "If this was new, read [Matrices as maps](01_linear_maps.py), section 1."),
+        ("footing", "H = diag(4, 0.5) acts on the arrow v = (0, 1). What is H v?",
+         "(0, 0.5)", ["(0, 4)", "(4, 0.5)", "(0, 1)"],
+         r"$v$ lies on the second axis, so $H$ scales it by the second diagonal entry: $H v = 0.5\,v$. "
+         "So $v$ is an eigenvector with the eigenvalue 0.5. The answer (4, 0.5) copies the diagonal. "
+         "If this was new, read [Matrices as maps](01_linear_maps.py), section 2."),
+        ("footing", "Which value does the tangent line of e(x) = x^2 at x = 3 give at x = 3.1?",
+         "9.6", ["9.61", "9.3", "9.1"],
+         r"The tangent line is $e(3) + e'(3)\,\Delta x = 9 + 6 \cdot 0.1 = 9.6$. "
+         r"The answer 9.61 is the curve itself. The line drops the rest $\Delta x^2 = 0.01$. "
+         "If this was new, read [Derivatives and Jacobians](03_derivatives_jacobians.py), section 1."),
+        (1, "You raise the last reading b6 by 1 m. How far does the best line move at t = 5?",
+         "0.52 m", ["1.00 m", "0.17 m", "0.00 m"],
+         r"The line follows $b_6$ by the leverage $h_{66} = 1/6 + (5 - 2.5)^2 / 17.5 = 0.52$. "
+         r"The answer 0.17 m is $1/n$: it treats every point as equal. A point far from $\bar t$ pulls harder."),
+        (1, "You drag b6 up and down. Which point of the best line stays fixed?",
+         "The point at t = 1.33", ["The point at t = 2.50", "The point at t = 0.00", "The point at t = 5.00"],
+         r"The line at $t$ follows $b_6$ by $1/n + (t - \bar t)(t_6 - \bar t) / \sum_i (t_i - \bar t)^2$. "
+         r"This factor is zero at $t = 4/3$. The answer 2.50 is the mean point $\bar t$. "
+         r"The line passes through it, but it moves by $1/n$ per meter."),
+        (2, "Start at (2, 1) with the default ranges, which agree. How does the gap F - F* shrink?",
+         "Its exponent about doubles at each step",
+         ["It shrinks by one fixed factor each step", "It drops by one fixed amount each step"],
+         r"When the ranges agree, $e = 0$ at the answer, so the dropped term $S$ is zero. "
+         r"The convergence is quadratic: the cost falls as about $10^{-2}$, $10^{-6}$, $10^{-14}$. "
+         r"A fixed factor $\rho$ holds only when $F^* > 0$."),
+        (2, "Start at (2, 9), above the beacon row, with r1 = 5 m. Where does Gauss-Newton end?",
+         "At a false minimum, where F stays above 0",
+         ["At the true robot, where F is 0", "Nowhere: its steps grow without end"],
+         r"Gauss-Newton sees only the straightened errors near its guess (T2). "
+         r"From above the row it settles at $(5.21, 8.66)$ with $F = 1.87$. "
+         "The answer 'at the true robot' assumes one minimum. This cost has a second, false one."),
+        (3, "The bowl has λmax = 4 and λmin = 0.5. Which fixed step sizes α converge?",
+         "Every α between 0 and 0.5",
+         ["Every α between 0 and 4", "Every α between 0 and 0.44", "Every α between 0 and 0.25"],
+         r"Each step multiplies the steep component by $1 - 4\alpha$. "
+         r"It shrinks only for $|1 - 4\alpha| < 1$, so $\alpha < 2/\lambda_{\max} = 0.5$. "
+         "The answer 4 uses the flat curvature, but the steep wall sets the limit. 0.44 is the best step."),
+        (3, "You halve λmin and keep the best fixed step. How does the step count for a 1000-fold cut change?",
+         "It about doubles", ["It about halves", "It stays the same", "It grows about four times"],
+         r"The count is about $\tfrac{\kappa}{2} \ln(1/\varepsilon)$, linear in $\kappa$. "
+         r"Halving $\lambda_{\min}$ doubles $\kappa$ from 8 to 16, and the count goes from 28 to 56 steps. "
+         r"Four times would need a count that grows with $\kappa^2$."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_normal_equations_match_numpy_lstsq():
     # All tests here are deterministic (fixed data, fixed seeds): none can fail by chance.
     t, y = wall_points()
@@ -638,6 +764,47 @@ def test_steps_needed_matches_a_run_on_the_flat_axis():
     assert steps == steps_needed(contraction_factor(0.4, 4.0, 0.5))
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). All deterministic. Footing: the columns rule, a diagonal matrix, a tangent line.
+    assert np.allclose(np.array([[2.0, 1.0], [0.0, 3.0]]) @ np.ones(2), [3.0, 3.0])
+    assert np.allclose(np.array([[2.0, 1.0], [0.0, 3.0]]).T @ np.ones(2), [2.0, 4.0])      # rows instead of columns
+    assert np.allclose(np.diag([4.0, 0.5]) @ np.array([0.0, 1.0]), [0.0, 0.5])
+    assert abs(3.0 ** 2 + 2.0 * 3.0 * 0.1 - 9.6) < 1e-12 and abs(3.1 ** 2 - 9.61) < 1e-12
+    # Section 1: leverage 0.52 at t = 5 (1/n = 0.17), the mean 2.50 and the fixed point at t = 4/3.
+    t, _ = wall_points()
+    A = design_matrix(t)
+    assert f"{leverage(A, 5):.2f}" == "0.52" and f"{1.0 / len(t):.2f}" == "0.17" and t.mean() == 2.5
+    assert abs(float(np.sum((t - t.mean()) ** 2)) - 17.5) < 1e-12 and f"{line_pivot(A, 5):.2f}" == "1.33"
+    # Section 2: from (2, 1) the cost falls as about 1e-2, 1e-6, 1e-14, and the rate at the robot is 0.
+    beacons, robot = beacon_layout()
+    r = measured_ranges(5.0)
+    costs = gauss_newton((2.0, 1.0), beacons, r, 8)[1]
+    assert [round(math.log10(c)) for c in costs[2:5]] == [-2, -6, -14] and gauss_newton_rate(robot, beacons, r) < 1e-12
+    # From (2, 9) the path settles at (5.21, 8.66) with F = 1.87, a false minimum.
+    path, costs = gauss_newton((2.0, 9.0), beacons, r, 30)
+    assert np.allclose(path[-1], [5.21, 8.66], atol=5e-3) and f"{costs[-1]:.2f}" == "1.87"
+    assert run_outcome(gauss_newton((2.0, 9.0), beacons, r, 1000, tol=1e-9)[0], 1000)[0] == "settled"
+    # Section 3: alpha < 2 / lmax = 0.5 converges, the best step is 0.44, kappa 8 -> 16 doubles the count 28 -> 56.
+    assert contraction_factor(0.499, 4.0, 0.5) < 1.0 < contraction_factor(0.501, 4.0, 0.5)
+    assert f"{best_step(4.0, 0.5)[0]:.2f}" == "0.44" and abs(2.0 / 0.5 - 4.0) < 1e-12
+    assert abs(condition_number(bowl_hessian(4.0, 0.5)) - 8.0) < 1e-9
+    assert abs(condition_number(bowl_hessian(4.0, 0.25)) - 16.0) < 1e-9
+    assert steps_needed(best_step(4.0, 0.5)[1]) == 28 and steps_needed(best_step(4.0, 0.25)[1]) == 56
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -677,15 +844,60 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The normal equations: the best line in one solve
 
     The robot drives along a straight path past a wall. At each meter $t_i$ of its path, its side laser reads the distance $y_i$ to the wall.
+    The readings are noisy, so no line passes through all six. Which line should the robot keep?
     A line $y = c + m\,t$ predicts the six readings as $A x$.
     Row $i$ of $A$ is $(1, t_i)$, the unknown is $x = (c, m)$, and $b$ holds the readings $y_i$.
     Least squares picks the $x$ with the smallest cost $F(x) = \lVert A x - b \rVert^2$.
     The residuals are vertical, because the laser measures $y$ at a known $t$.
-    At that point the gradient $\nabla F = 2A^\top (A x - b)$ is zero. This gives the normal equations $A^\top A\, x = A^\top b$.
+    How can the robot find this $x$ without a search? At the lowest point every slope is zero (T1).
+    So there the gradient $\nabla F = 2A^\top (A x - b)$ is zero. This gives the normal equations $A^\top A\, x = A^\top b$.
     Source: Nocedal and Wright, Numerical Optimization (2006), section 10.2; deck `16-graph-slam` pages 23 to 26 (private copy).
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -818,14 +1030,28 @@ def _(LINE_STEPS, best_x, line_fit, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_normal = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_normal])
+    return (check_normal,)
+
+
+@app.cell(hide_code=True)
+def _(check_normal, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_normal.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Gauss-Newton: straighten the errors, solve, repeat
 
     A robot measures its ranges $r_i$ to three beacons at $p_i$. Where is the robot?
-    The errors $e_i(x) = \lVert x - p_i \rVert - r_i$ are not linear in $x$, so one solve cannot finish the job.
-    Gauss-Newton straightens them at the current guess: $e(x + \Delta x) \approx e(x) + J\,\Delta x$.
+    The errors $e_i(x) = \lVert x - p_i \rVert - r_i$ are not linear in $x$, so the one solve of section 1 cannot finish the job.
+    But near the current guess, the Jacobian $J$ makes them straight (T2): $e(x + \Delta x) \approx e(x) + J\,\Delta x$.
     The straightened problem is linear least squares, so section 1 solves it: $\Delta x = -(J^\top J)^{-1} J^\top e$.
     Each straightened range circle is a tangent line. The step jumps to the point that fits the tangent lines best.
+    The straight lines hold only near the guess. So Gauss-Newton straightens again at the new point, and repeats.
     Source: Nocedal and Wright (2006), section 10.3; deck `16-graph-slam` page 27 (private copy).
     """)
     return
@@ -1021,12 +1247,27 @@ def _(mo, ranging):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_gauss = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_gauss])
+    return (check_gauss,)
+
+
+@app.cell(hide_code=True)
+def _(check_gauss, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_gauss.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Gradient descent and the condition number
 
+    Each Gauss-Newton step builds $J^\top J$ and solves a linear system. Can the slope alone do the job?
     Gradient descent uses only the slope: $x_{k+1} = x_k - \alpha \nabla f(x_k)$, with a step size $\alpha$.
-    Take the bowl $f(x) = \tfrac12 x^\top H x$, with its bottom at $x = 0$.
+    How fast does it reach the bottom? Test it on the simplest bowl $f(x) = \tfrac12 x^\top H x$, with its bottom at $x = 0$.
     It is $\tfrac12 \lVert e \rVert^2$ for the linear error $e = H^{1/2} x$, so $J = H^{1/2}$ and $J^\top J = H$.
+    $H$ is symmetric, so its eigenvectors are perpendicular (T3). They are the two axes of the bowl.
     The eigenvalues of $H$ are its curvatures: $\lambda_{\max}$ across the valley and $\lambda_{\min}$ along its floor.
     Their ratio $\kappa = \lambda_{\max} / \lambda_{\min}$ is the condition number.
     The level lines are ellipses, and their axis ratio is $\sqrt{\kappa}$.
@@ -1204,19 +1445,37 @@ def _(descent, gd_growth, gd_limit, gd_shrink, gd_status, gd_steps, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_descent = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_descent])
+    return (check_descent,)
+
+
+@app.cell(hide_code=True)
+def _(check_descent, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_descent.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the normal equations": mo.md(r"""
+            Why expand? A quadratic in $x$ shows its gradient at once.
             Expand the cost: $F(x) = (Ax - b)^\top (Ax - b) = x^\top A^\top A\, x - 2\, b^\top A\, x + b^\top b$.
 
-            Its gradient is $\nabla F = 2A^\top A\, x - 2A^\top b$. Setting it to zero gives $A^\top A\, x = A^\top b$.
+            Why set the gradient to zero? At the minimum every slope is zero (T1).
+            The gradient is $\nabla F = 2A^\top A\, x - 2A^\top b$. Setting it to zero gives $A^\top A\, x = A^\top b$.
 
+            Is this zero a minimum, and the only one? The Hessian answers.
             The Hessian $2A^\top A$ is positive definite when the columns of $A$ are independent. So the solution is the unique minimum.
             With the residual $r = b - Ax$ the equations read $A^\top r = 0$: $r$ is orthogonal to every column of $A$.
 
+            How sure is $x^*$? Noise on the readings moves it.
             Take independent noise of variance $\sigma^2$ on each reading. Then $x^*$ has the covariance $\sigma^2 (A^\top A)^{-1}$.
             Source of this covariance: Kay, Fundamentals of Statistical Signal Processing: Estimation Theory (1993), theorem 4.1.
 
+            Why does one far point pull harder? Follow one reading through the solve.
             A change $\delta$ of reading $i$ moves $x^* = (A^\top A)^{-1} A^\top b$ by $(A^\top A)^{-1} a_i\, \delta$. Here $a_i^\top$ is row $i$ of $A$.
             So the line value at $t$ moves by $(1, t)\,(A^\top A)^{-1} a_i\, \delta$. At $t = t_i$ this factor is the leverage $h_{ii}$.
             For a line fit the factor is $1/n + (t - \bar t)(t_i - \bar t) / \sum_j (t_j - \bar t)^2$.
@@ -1229,14 +1488,17 @@ def _(mo):
             Source: Nocedal and Wright, Numerical Optimization (2006), section 10.2.
             """),
             "Derivation: the Gauss-Newton step": mo.md(r"""
-            Straighten the error at $x$: $e(x + \Delta x) \approx e + J\,\Delta x$, with $J = \partial e / \partial x$.
+            Why straighten? A linear error gives a problem that section 1 solves in one step.
+            Straighten the error at $x$ with its Jacobian (T2): $e(x + \Delta x) \approx e + J\,\Delta x$, with $J = \partial e / \partial x$.
 
             The straightened cost $\lVert e + J\,\Delta x \rVert^2$ is a linear least-squares problem in $\Delta x$.
             Section 1 with $A = J$ and $b = -e$ gives $J^\top J\,\Delta x = -J^\top e$.
 
+            What does the step look like on the map? Read the rows of $J$.
             For a range, row $i$ of $J$ is the unit vector $u_i = (x - p_i) / \lVert x - p_i \rVert$.
             The straightened constraint $e_i + u_i^\top \Delta x = 0$ is the tangent line of circle $i$ at $p_i + r_i u_i$.
 
+            Why does it sometimes converge fast and sometimes slowly? Compare with the exact Hessian.
             The exact Hessian of $F$ is $2(J^\top J + S)$, with $S = \sum_i e_i \nabla^2 e_i$.
             For a range, $\nabla^2 e_i = (I - u_i u_i^\top) / \lVert x - p_i \rVert$. Gauss-Newton keeps only $2J^\top J$.
             Near a minimum $x^*$ a step maps the error $d = x - x^*$ to about $-(J^\top J)^{-1} S\, d$.
@@ -1255,15 +1517,19 @@ def _(mo):
             Source: Nocedal and Wright (2006), section 10.3.
             """),
             "Derivation: the rate of gradient descent": mo.md(r"""
+            Why start from the gradient? A step uses nothing else.
             The gradient of $f(x) = \tfrac12 x^\top H x$ is $Hx$. One step gives $x_{k+1} = (I - \alpha H)\, x_k$.
 
+            Why use the eigenvectors? Along each of them $H$ only scales, and they are perpendicular (T3).
             Write $x_k$ in the eigenvectors of $H$. Each step multiplies component $i$ by $1 - \alpha \lambda_i$.
             The error shrinks only if every $|1 - \alpha\lambda_i| < 1$, so $0 < \alpha < 2/\lambda_{\max}$.
 
+            Which $\alpha$ is best? The slowest component decides.
             The slowest component sets the rate $\rho(\alpha) = \max_i |1 - \alpha \lambda_i|$.
             The best $\alpha$ makes the two extreme factors equal: $1 - \alpha\lambda_{\min} = \alpha\lambda_{\max} - 1$.
             So $\alpha^* = 2/(\lambda_{\max} + \lambda_{\min})$ and $\rho^* = (\kappa - 1)/(\kappa + 1)$.
 
+            How many steps does that cost? Count the factors.
             The error falls below a share $\varepsilon$ after $k \ge \ln \varepsilon / \ln \rho$ steps.
             With the best step and a large $\kappa$, this is about $\tfrac{\kappa}{2} \ln(1/\varepsilon)$ steps.
 
@@ -1273,6 +1539,7 @@ def _(mo):
             Source: Boyd and Vandenberghe (2004), section 9.3; Nesterov, Introductory Lectures on Convex Optimization (2004), theorem 2.1.15.
             """),
             "Derivation: the normal equations square the condition number": mo.md(r"""
+            Why look at $A^\top A$? The normal equations solve with it, not with $A$.
             Take the singular value decomposition $A = U \Sigma V^\top$. Then $A^\top A = V \Sigma^2 V^\top$.
 
             So the eigenvalues of $A^\top A$ are the squared singular values of $A$, and $\kappa(A^\top A) = \kappa(A)^2$.
@@ -1313,7 +1580,7 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 3 and the derivation of the rate.
             Then read Boyd and Vandenberghe (2004), section 9.3.
-            For the steps of the Gauss-Newton procedure, read deck `16-graph-slam` page 27 of the Freiburg course.
+            For the steps of the Gauss-Newton procedure, read deck `16-graph-slam` page 27 of the Freiburg course (private copy).
             """),
         ]
     )

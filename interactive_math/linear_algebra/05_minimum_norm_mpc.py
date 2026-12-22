@@ -204,9 +204,131 @@ def recall_cards():
         ("How many steps does a linear system with n states need to reach any target?",
          "At least n: the matrix M = [Aⁿ⁻¹B … B] needs n independent columns."),
         ("How does the ROB 101 Segway project turn a minimum-norm solve into feedback?",
-         "At every step it plans the minimum-norm inputs that bring the state to zero in N steps, applies the first, and plans again. "
+         "At every step it plans the minimum-norm inputs that bring the state to zero in N steps. It applies the first and plans again. "
          "The first input is −K s with a fixed K."),
     ]
+
+
+@app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "A matrix keeps sums",
+         r"Every matrix keeps sums: $A (x + n) = A x + A n$."),
+        ("T2", "Pythagoras: squared lengths add",
+         r"For perpendicular vectors $u$ and $v$, $\lVert u + v \rVert^2 = \lVert u \rVert^2 + \lVert v \rVert^2$."),
+        ("T3", "Effort: the squared length",
+         r"This notebook measures the effort of an input vector $u$ by $\lVert u \rVert^2$: "
+         r"Joule heat for motor currents, $\sum u_k^2\, \Delta t$ for accelerations."),
+        ("T4", "Linear model: next state",
+         r"A discrete linear model computes the next state from the present one: $x_{k+1} = A x_k + B u_k$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("M", "Minimum norm: perpendicular to null space", ["T1", "T2", "T3"]),
+        ("Q", "QR of the transpose finds it", ["M"]),
+        ("R", "N steps: one wide system", ["T4"]),
+        ("E", "Minimum steering energy: 12 d²/T³", ["M", "R"]),
+        ("P", "Plan, apply the first, replan", ["R", "Q"]),
+        ("G", "Least-effort inputs, and feedback from them", ["E", "P"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A x = b and A n = 0. What is A (x + 3 n)?",
+         "b", ["b + 3n", "4b", "0"],
+         r"$A (x + 3n) = A x + 3 A n = b + 0$ (T1). "
+         r"The answer $b + 3n$ forgets that $A$ acts on $n$ too, and $A n = 0$. "
+         "If this was new, read [Rank and null space](03_rank_null_space.py), section 2."),
+        ("footing", "A = Q R is a QR factorization. What kind of matrix is R?",
+         "Upper triangular", ["Lower triangular", "Orthogonal", "Diagonal"],
+         r"Gram-Schmidt builds column $k$ of $A$ from $q_1, \dots, q_k$ only, so $R_{ij} = 0$ for $i > j$. "
+         "Orthogonal describes Q, not R. "
+         "If this was new, read [Gram-Schmidt and QR](04_gram_schmidt_qr.py), section 1."),
+        ("footing", "Two perpendicular vectors have the lengths 3 and 4. How long is their sum?",
+         "5", ["7", "1", "12"],
+         r"Pythagoras (T2): $\sqrt{3^2 + 4^2} = 5$. The answer 7 adds the lengths, which holds only for parallel vectors. "
+         "If this was new, read [Gram-Schmidt and QR](04_gram_schmidt_qr.py), section 1."),
+        (1, "k1 = 1, k2 = 0.5 and τ = 2. What is the minimum-norm split (u1, u2)?",
+         "(1.6, 0.8) A", ["(1.0, 2.0) A", "(1.33, 1.33) A", "(2.0, 0.0) A"],
+         r"$u^* = k\,\tau / \lVert k \rVert^2 = (1, 0.5) \cdot 2 / 1.25$. All four options give the torque 2. "
+         "(1.0, 2.0) splits the torque equally, and (1.33, 1.33) splits the current equally. "
+         "Both lie farther from the origin."),
+        (1, "You move a distance t = 1.5 along the solution line from u*. By how much does the heat grow?",
+         "2.25 A²", ["1.50 A²", "3.00 A²", "0.00 A²"],
+         r"The step is perpendicular to $u^*$, so Pythagoras (T2) adds $t^2 = 2.25$ A². "
+         "The answer 0.00 assumes that every solution costs the same heat. The answer 1.50 grows linearly in t."),
+        (2, "You double the number of steps N, and so the time. By what factor does the minimum energy fall?",
+         "About 8", ["About 2", "About 4", "About 16"],
+         r"The minimum energy is about $12 d^2 / T^3$, and $2^3 = 8$. "
+         "The answer 2 expects the energy to fall like the time."),
+        (2, "You add α n with M n = 0 to the input plan. Where does the cart end?",
+         "At the goal, at rest", ["Short of the goal", "Past the goal", "At the goal, still moving"],
+         r"$x_N = A^N x_0 + M (u^* + \alpha n) = A^N x_0 + M u^*$ (T1): the end state does not change. "
+         "Only the path between start and goal changes, and its energy."),
+        (3, "Lean 10 degrees. You shorten the horizon from 50 to 6 steps. What does the robot do?",
+         "It falls", ["It balances with smaller forces", "It balances faster"],
+         "A short plan asks for forces above 1000 N. The real pole then swings far past the small angles of the linear model. "
+         "The linear closed loop is stable for every horizon, so the answer that it balances faster is tempting."),
+        (3, "You double the initial state s. What happens to the first force of the plan?",
+         "It doubles", ["It stays the same", "It grows four times"],
+         r"The plan solves $M u = -A^N s$ with minimum norm, and that solve is linear in $s$. "
+         r"So $u_0 = -K s$ with a fixed $K$. The answer four times mixes up the force with its effort, which grows like the square."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
 
 
 @app.function
@@ -320,6 +442,42 @@ def test_qr_route_beats_the_normal_form_at_long_horizons():
     assert np.linalg.cond(M @ M.T) > 1e15
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). The two seeded matrices are fixed, so no check can fail by chance.
+    A = np.array([[1.0, 2.0, -1.0]])
+    n, x = np.array([1.0, 0.0, 1.0]), np.array([1.0, 1.0, 0.0])
+    assert abs((A @ n)[0]) < 1e-12 and np.allclose(A @ (x + 3 * n), A @ x)      # footing 1: A(x + 3n) = b
+    Q, R = np.linalg.qr(np.random.default_rng(4).normal(size=(5, 3)))
+    assert np.allclose(np.tril(R, -1), 0.0)                                        # footing 2: R upper triangular
+    assert abs(np.linalg.norm(np.array([3.0, 0.0]) + np.array([0.0, 4.0])) - 5.0) < 1e-12   # footing 3
+    us = two_motor_split(1.0, 0.5, 2.0, 0.0)[1]                                    # section 1: (1.6, 0.8)
+    assert np.allclose(us, [1.6, 0.8], atol=1e-12)
+    for other in ([1.0, 2.0], [4.0 / 3.0, 4.0 / 3.0], [2.0, 0.0]):                 # the wrong splits: same torque, more heat
+        assert abs(1.0 * other[0] + 0.5 * other[1] - 2.0) < 1e-12 and np.dot(other, other) > us @ us
+    u, us, _ = two_motor_split(1.0, 0.5, 2.0, 1.5)
+    assert abs(u @ u - us @ us - 2.25) < 1e-12                                      # t = 1.5 adds 2.25
+    e20, e40 = (float(steer_cart(2.0, N)[0] @ steer_cart(2.0, N)[0]) for N in (20, 40))
+    assert abs(e20 / e40 - 8.0) < 0.05                                              # section 2: about 8
+    ustar, M, _ = steer_cart(2.0, 20)
+    assert np.allclose(cart_states(ustar + 1.5 * null_shape(M))[-1], [2.0, 0.0], atol=1e-12)
+    assert balance(6, 10.0)[3] is not None and balance(50, 10.0)[3] is None         # section 3: N = 6 falls
+    s = np.array([0.0, 0.0, math.radians(10.0), 0.0])
+    assert abs(horizon_gain(50) @ (2.0 * s) - 2.0 * (horizon_gain(50) @ s)) < 1e-9    # the force doubles
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell(hide_code=True)
 def _():
     import marimo as mo
@@ -367,14 +525,59 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. One equation, two unknowns: two motors share one joint
 
     Two motors drive one joint through gears. Motor $i$ gives the torque $k_i u_i$ for the current $u_i$.
-    The joint needs $k_1 u_1 + k_2 u_2 = \tau$: one equation, two unknowns, a whole line of solutions.
-    Copper heat grows like $u_1^2 + u_2^2$, so the coolest split is the point of the line closest to the origin.
+    The joint needs $k_1 u_1 + k_2 u_2 = \tau$: one equation, two unknowns. Which split should the robot pick?
+    Add any $n$ with $k \cdot n = 0$ to a solution, and the torque stays the same (T1). So the solutions fill a whole line.
+    Copper heat grows like $u_1^2 + u_2^2$ (T3), so the coolest split is the point of the line closest to the origin.
     That point is $u^* = k\, \tau / \lVert k \rVert^2$: it points along $k$, perpendicular to the line.
-    Every other solution is $u^* + t\, n$ with $n \perp k$, so $\lVert u \rVert^2 = \lVert u^* \rVert^2 + t^2$.
+    Why is it the closest? Every other solution is $u^* + t\, n$ with $n \perp k$.
+    Pythagoras (T2) then gives $\lVert u \rVert^2 = \lVert u^* \rVert^2 + t^2$.
     Source: ROB 101 textbook, section 9.9.
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -482,13 +685,29 @@ def _(mo, split):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_split = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_split])
+    return (check_split,)
+
+
+@app.cell(hide_code=True)
+def _(check_split, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_split.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. Many inputs, two targets: steering a cart with the least effort
 
-    A cart on a rail obeys $x_{k+1} = A x_k + B u_k$, with the state $x$ = (position, velocity) and the acceleration $u$.
+    Section 1 had one equation and two unknowns. Steering a cart to a goal gives two equations and many unknowns.
+    A cart on a rail obeys $x_{k+1} = A x_k + B u_k$ (T4), with the state $x$ = (position, velocity) and the acceleration $u$.
+    Why unroll the model? Each input $u_k$ reaches the end state through the steps after it.
     After $N$ steps, $x_N = A^N x_0 + M u$ with $M = [A^{N-1} B, \dots, A B, B]$: two equations, $N$ unknowns.
-    The minimum-norm $u$ reaches the goal with the least $\sum u_k^2$. ROB 101 computes it from the QR of $M^\top$.
-    The null space of $M$ holds input changes that leave $x_N$ alone. A step $\alpha$ along one of them costs $\alpha^2$ extra.
+    So the geometry of section 1 applies again.
+    The minimum-norm $u$ reaches the goal with the least $\sum u_k^2$ (T3). ROB 101 computes it from the QR of $M^\top$.
+    The null space of $M$ holds input changes that leave $x_N$ alone. A step $\alpha$ along one of them costs $\alpha^2$ extra (T2).
     Source: ROB 101 textbook, sections 9.9 and 9.10; Hespanha (2018), minimum-energy control.
     """)
     return
@@ -615,11 +834,25 @@ def _(mo, steer):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_steer = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_steer])
+    return (check_steer,)
+
+
+@app.cell(hide_code=True)
+def _(check_steer, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_steer.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 3. Plan, apply one step, plan again: balancing an inverted pendulum
 
     A two-wheeled balancing robot behaves like an inverted pendulum on a cart. Ours: a 1.0 kg cart, and 0.3 kg on a 0.5 m pole.
     Its state is $s$ = (position, speed, lean angle, lean rate). A new force $u$ on the cart starts every 0.02 s.
+    Section 2 planned a whole input sequence in advance. A shove or a model error spoils such a plan. How can the robot react?
     At each step the controller plans the minimum-norm forces that bring the linear model to $s_N = 0$ in $N$ steps.
     It applies only the first force, measures the new state, and plans again. This is model predictive control (MPC).
     The plan is linear in $s$, so the first force is $u = -K s$ with one fixed gain $K$.
@@ -752,12 +985,27 @@ def _(mo, mpc):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_mpc = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_mpc])
+    return (check_mpc,)
+
+
+@app.cell(hide_code=True)
+def _(check_mpc, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_mpc.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the minimum-norm solution": mo.md(r"""
+            Why test against a null-space vector? Every solution is one solution plus such a vector (T1).
             Let $x^* = A^\top (A A^\top)^{-1} b$. Then $A x^* = b$. For any $n$ with $A n = 0$: $n \cdot x^* = (A n)^\top (A A^\top)^{-1} b = 0$.
             Every solution has the form $x^* + n$, so $\lVert x^* + n \rVert^2 = \lVert x^* \rVert^2 + \lVert n \rVert^2 \ge \lVert x^* \rVert^2$.
 
+            Why not compute $(A A^\top)^{-1}$ directly? The product $A A^\top$ squares the condition number.
             QR route: $A^\top = Q R$ gives $A A^\top = R^\top R$ and $x^* = Q R (R^\top R)^{-1} b = Q (R^\top)^{-1} b$.
             So solve $R^\top y = b$ by forward substitution, then $x^* = Q y$. No product $A A^\top$, so no squared condition number.
 
@@ -765,9 +1013,11 @@ def _(mo):
             Source: ROB 101 textbook, section 9.9.
             """),
             "Derivation: the energy of steering a cart": mo.md(r"""
+            Why discretize exactly? The input stays constant over each step, so the step map has a closed form (T4).
             Exact discretization of $\ddot p = u$ with $u$ held for $\Delta t$: $A = \begin{bmatrix} 1 & \Delta t \\ 0 & 1 \end{bmatrix}$, $B = (\Delta t^2/2, \Delta t)$.
             Unrolling gives $x_N = A^N x_0 + \sum_k A^{N-1-k} B u_k$. That sum is $M u$.
 
+            Why go to continuous time? There the minimum energy has a closed form to compare with.
             In continuous time the minimum of $\int_0^T u^2\, dt$ is $b^\top W^{-1} b$ with the Gramian $W = \int_0^T e^{A s} B B^\top e^{A^\top s} ds$.
             For the cart $W = \begin{bmatrix} T^3/3 & T^2/2 \\ T^2/2 & T \end{bmatrix}$, and $b = (d, 0)$ gives $d^2 \cdot 12 / T^3$.
             The discrete sum $\sum u_k^2 \Delta t$ approaches this value as $N$ grows.
@@ -777,8 +1027,10 @@ def _(mo):
             Source: ROB 101 textbook, sections 9.9 and 9.10; Hespanha (2018), minimum-energy control.
             """),
             "Derivation: the receding-horizon gain": mo.md(r"""
+            Why is the controller a fixed gain? The target $-A^N s$ is linear in $s$, and so is the minimum-norm solve (T1).
             The plan solves $M u = -A^N s$ with minimum norm, so $u = -M^{+} A^N s$, linear in $s$. The first entry is $u_0 = -K s$.
             For $N = 4$ the plan reaches $s_4 = 0$ exactly: $(A - BK)^4 = 0$, a deadbeat controller.
+            Why does the plan stabilize the robot? It ends at $s_N = 0$ in every replanning.
             Kwon and Pearson (1977) showed that the terminal constraint $s_N = 0$ makes the linear closed loop stable.
 
             The linear model holds the force constant over each 0.02 s step, $A = e^{A_c \Delta t}$. The simulated robot uses the nonlinear equations with Runge-Kutta 4.

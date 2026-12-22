@@ -25,20 +25,11 @@ The trained policy runs in that model too. It ends each of the 1,024 episodes as
 
 The NVIDIA pages have no open license. This lesson states their ideas in its own words and cites each page by its URL and section.
 
-```mermaid
-flowchart LR
-    A[Newton wheel: cartpole_single_pendulum.usda] --> W[our wrapper layer]
-    W --> T[Isaac Lab 3.0 train.py: task Isaac-Cartpole, RSL-RL PPO, Newton MuJoCo-Warp, H200]
-    T --> L[TensorBoard: reward curves]
-    T --> C[checkpoint: actor MLP]
-    C --> R[our rollout in Isaac Lab: 1024 worlds, every transition]
-    R -->|Ex 1 and Ex 2| M[closed-form model]
-    R -->|Ex 3| G[reward ledger]
-    C --> P[replay: the actor in the closed-form model]
-    M --> P
-    P --> V[verdict: same outcome in every episode?]
-    R --> V
-```
+<p align="center">
+  <img src="assets/flow_pai-s1-cartpole.png" alt="Our wrapper layer goes over the Newton asset cartpole_single_pendulum.usda. Isaac Lab 3.0 train.py trains the task Isaac-Cartpole with RSL-RL PPO and Newton MuJoCo-Warp on an H200 GPU; it writes TensorBoard reward curves and a checkpoint of the actor MLP. Our rollout in Isaac Lab runs 1024 worlds and keeps every transition. Ex 1 and Ex 2 build a closed-form model from it, and Ex 3 a reward ledger. The replay runs the actor in the closed-form model, and the verdict asks whether the outcome is the same in every episode." width="920">
+</p>
+
+*Read the top row from left to right; the vertical arrows lead down to the logs, the rollout and the ledger, and the model feeds the replay.*
 
 | Term | Meaning in this lesson |
 |---|---|

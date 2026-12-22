@@ -125,19 +125,11 @@ Two tests compare `norm_update`, `clip_by_global_norm` and the drift weight with
 
 ## 3. Core Architecture
 
-```mermaid
-flowchart LR
-    S["Simulator<br>ToySim / MuJoCo Warp"] -->|"1 step of each robot"| B["Replay buffer<br>200 steps"]
-    B -->|"windows of 8 steps"| W["World model<br>wm_step"]
-    B -->|"start states"| I["Imagination<br>48 steps"]
-    W --> I
-    P["Policy"] --> I
-    T["Task code<br>reward, fall rule"] --> I
-    I -->|"return G"| D["Gradient of G<br>through all steps"]
-    D --> P
-    P -->|"actions, half with noise"| S
-    T --> S
-```
+<p align="center">
+  <img src="assets/flow_int-xsoma-loop.png" alt="The simulator (ToySim or MuJoCo Warp) runs 1 step of each robot into the replay buffer of 200 steps. Windows of 8 steps train the world model wm_step; the buffer also gives start states to the imagination of 48 steps. The world model, the policy and the task code (reward, fall rule) run the imagination, which returns G; the gradient of G flows back through all steps into the policy. The policy sends actions, half with noise, to the simulator, and the task code also runs in the simulator." width="750">
+</p>
+
+*Read the middle row from left to right; the imagination returns G, the gradient goes to the policy, and the policy acts in the simulator. The task code on top feeds the simulator and the imagination.*
 
 The task code has two users: the simulator and the imagination.
 So no network learns the reward or the fall rule. The world model learns only the motion.

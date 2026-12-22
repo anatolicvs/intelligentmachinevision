@@ -450,6 +450,126 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Softmax: exponentiate, then normalize",
+         r"The softmax policy gives action $a$ the probability $e^{\theta_a}$ divided by the sum of $e^{\theta_{a'}}$ over all actions."),
+        ("T2", "Probabilities sum to one",
+         r"The probabilities of all actions of a policy sum to 1, for every $\theta$."),
+        ("T3", "Log rule: slope over value",
+         r"For a positive function $f$, the derivative of $\log f$ is $f'/f$."),
+        ("T4", "Expected value: outcomes times chances",
+         "The expected value of a random outcome is the sum of each outcome times its chance."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("S", "Score: tried action minus policy", ["T1", "T3"]),
+        ("G", "Gradient: mean of score times return", ["S", "T3", "T4"]),
+        ("B", "Baseline keeps the mean", ["G", "T2"]),
+        ("V", "Good baseline shrinks the spread", ["B"]),
+        ("R", "REINFORCE learns despite a common reward", ["V"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "At θ = 0 the mean return J has the gradient (-0.17, 0, +0.17). Which small step raises J?",
+         "Raise θ₃ and lower θ₁", ["Lower θ₃ and raise θ₁", "Raise all three preferences"],
+         "Gradient ascent steps along the gradient. Gradient descent steps against it, and it lowers J. "
+         "Raising all three preferences by the same amount changes no probability, so J stays. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 3."),
+        ("footing", "Grasp 1 pays 1 on average and has the chance 0.25. Grasp 2 pays 2 and has the chance 0.75. "
+                    "What is the mean return?",
+         "1.75", ["1.50", "2.00"],
+         r"Weigh each mean return by its chance: $0.25 \cdot 1 + 0.75 \cdot 2 = 1.75$. "
+         "The answer 1.50 ignores the chances. The answer 2.00 keeps only the likely grasp. "
+         "If this was new, read [MDPs and the Bellman equation](01_mdp_bellman.py), section 1."),
+        (1, "θ = (0.8, 0.2, -0.5). You add 1 to every preference. What happens to the probabilities?",
+         "They stay the same", ["The largest one grows", "Every one of them grows"],
+         r"Adding 1 multiplies every $e^{\theta_a}$ by $e$. The division by the sum cancels that factor (T1). "
+         "'Every one grows' forgets that the probabilities still sum to 1 (T2). Only differences of preferences count."),
+        (1, "The robot tries a grasp with π(a) = 0.99 and steps 0.5 along its score. What happens to π(a)?",
+         "It rises by a tiny amount", ["It rises by a large amount", "It rises as much as at π(a) = 1/3"],
+         r"The score $e_a - \pi_\theta$ has the length 0.012 here. The step raises $\pi_\theta(a)$ by about $7 \times 10^{-5}$. "
+         r"At $\pi_\theta(a) = 1/3$ the same step gives 0.119. The step size alone does not set the change: "
+         "the score of a nearly sure grasp is short."),
+        (2, "You drag the baseline b from 0 to the mean return J. What happens to the mean of the estimate?",
+         "It stays at the true gradient", ["It shrinks toward zero", "It moves away from the true gradient"],
+         r"The score has the mean zero, because the probabilities sum to 1 (T2). So $b$ times the score adds nothing on average. "
+         "The baseline changes only the spread. 'It shrinks' reads G - b as a smaller signal, but the mean of the signal stays."),
+        (2, "The exploration noise s of the push drops from 0.30 to 0.05. What happens to the two spreads?",
+         "Score-function spread grows, pathwise spread shrinks",
+         ["Score-function spread shrinks, pathwise spread grows", "Both spreads shrink by the same factor"],
+         r"At $\theta = 0.5$ the score-function spread grows from 2.31 to 10.10, even with its best baseline. "
+         r"The pathwise spread falls from 0.60 to 0.10. The score $\varepsilon / s$ grows as $s$ shrinks. "
+         "Less exploration means less noise only for the pathwise estimate."),
+        (3, "With the average baseline, the common reward c rises from 4 to 10. What happens to the blue curve?",
+         "It stays the same", ["It rises faster", "It falls behind"],
+         r"The average of earlier returns contains $c$, so $G - b$ does not. The blue curve does not change at all. "
+         "'It rises faster' assumes that a larger reward always teaches faster. Only differences of returns teach."),
+        (3, "With b = 0, the common reward c rises from 4 to 10. What happens to the gray robots?",
+         "More of them end on a wrong grasp", ["They learn faster than before", "They learn exactly as before"],
+         r"The gradient stays the same. But at $\theta = 0$, the variance with $b = 0$ grows from 92 to 398 times the variance with $b = J$. "
+         "At the end, 18 of 25 gray robots favor a wrong grasp, against 12 at c = 4. "
+         "'Exactly as before' looks only at the mean of the estimate."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_softmax_is_a_distribution_and_ignores_shifts():
     # Textbook facts (Sutton and Barto, equation 2.11): positive, sum 1, equal preferences give equal
     # probabilities, a common shift changes nothing, and the odds are exp(theta_i - theta_j).
@@ -731,6 +851,65 @@ def test_dashed_marks_keep_the_state_before_the_last_change():
     assert dashed == released and history == [released, typed]
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Footing: the gradient (-0.17, 0, +0.17) at theta = 0 and the three steps.
+    mu, sigma = task()
+    zero = np.zeros(3)
+    grad = policy_gradient(zero, mu)
+    assert np.allclose(np.round(grad, 2), [-0.17, 0.0, 0.17])
+    j0 = expected_return(zero, mu)
+    assert expected_return(np.array([-0.01, 0.0, 0.01]), mu) > j0 > expected_return(np.array([0.01, 0.0, -0.01]), mu)
+    assert abs(expected_return(np.full(3, 0.01), mu) - j0) < 1e-12
+    # Footing: the mean return 1.75 of the chances (0.25, 0.75); the traps 1.5 (equal chances) and 2.
+    two = np.array([0.0, math.log(3.0)])
+    assert np.allclose(softmax(two), [0.25, 0.75]) and abs(expected_return(two, [1.0, 2.0]) - 1.75) < 1e-12
+    assert abs(expected_return(np.zeros(2), [1.0, 2.0]) - 1.5) < 1e-12
+    # Section 1: a shift keeps pi; a step of 0.5 along the score of a grasp with pi = 0.99 and with pi = 1/3.
+    theta = np.array([0.8, 0.2, -0.5])
+    assert np.max(np.abs(softmax(theta + 1.0) - softmax(theta))) < 1e-12
+    sure = np.array([0.0, 0.0, math.log(198.0)])
+    assert abs(softmax(sure)[2] - 0.99) < 1e-12
+    assert abs(np.linalg.norm(score(sure, 2)) - 0.012) < 5e-4
+    step = score_step_size()
+    gain_sure = softmax(sure + step * score(sure, 2))[2] - 0.99
+    assert step == 0.5 and 6.5e-5 < gain_sure < 7.5e-5
+    assert abs(softmax(zero + step * score(zero, 2))[2] - 1.0 / 3.0 - 0.119) < 5e-4
+    # Section 2: b = 0 and b = J give the same exact mean estimate, the gradient.
+    pi = softmax(theta)
+    for b in (0.0, expected_return(theta, mu)):
+        mean = sum(pi[a] * score(theta, a) * (mu[a] - b) for a in range(3))
+        assert np.max(np.abs(mean - policy_gradient(theta, mu))) < 1e-12
+    # Section 2: the spreads of one push estimate at theta = 0.5 for s = 0.30 and s = 0.05.
+    p = push_task()
+    k, x_star, sig, th = p["k"], p["x_star"], p["sigma"], p["theta"]
+    sf = [math.sqrt(float(score_function_variance(th, s, k, x_star, sig, push_best_baseline(th, s, k, x_star))))
+          for s in (0.3, 0.05)]
+    pw = [math.sqrt(float(pathwise_variance(s, k))) for s in (0.3, 0.05)]
+    assert th == 0.5 and [round(x, 2) for x in sf] == [2.31, 10.10] and [round(x, 2) for x in pw] == [0.6, 0.1]
+    # Section 3: the seeded runs at c = 4 and c = 10. The blue mean curve agrees up to rounding; a rounding error flips
+    # a sampled grasp only if u lies within about 1e-13 of a boundary: probability below 1e-8.
+    alpha = learner_start()["alpha"]
+    low, high = learning_curves(mu, sigma, 4.0, alpha), learning_curves(mu, sigma, 10.0, alpha)
+    assert np.max(np.abs(low["with"]["mean"] - high["with"]["mean"])) < 1e-9
+    assert (low["without"]["wrong"], high["without"]["wrong"], learning_setup()["runs"]) == (12, 18, 25)
+    ratio = [estimator_variance(zero, mu, sigma, 0.0, c) / estimator_variance(zero, mu, sigma, expected_return(zero, mu, c), c)
+             for c in (4.0, 10.0)]
+    assert [round(x) for x in ratio] == [92, 398]
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -777,15 +956,61 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. Softmax: preferences become probabilities
 
-    The policy holds one preference $\theta_a$ for each grasp. The softmax turns the preferences into probabilities:
+    The robot will learn by small steps of gradient ascent on free numbers.
+    But probabilities must stay positive and sum to 1. How can free numbers give valid probabilities?
+    Give each grasp a preference $\theta_a$. The softmax turns the preferences into probabilities (T1):
 
     $$\pi_\theta(a) = \frac{e^{\theta_a}}{\sum_{a'} e^{\theta_{a'}}}.$$
 
-    For every real $\theta$, each probability is positive, and the three sum to 1. So gradient ascent can move $\theta$ freely.
+    For every real $\theta$, each probability is positive, and the three sum to 1 (T2). So gradient ascent can move $\theta$ freely.
     Only differences of preferences count: a shift of all $\theta_a$ by the same amount changes nothing.
+    Which direction in $\theta$ makes a tried grasp more likely? The log rule (T3) gives it.
     The gradient of $\log \pi_\theta(a)$ is the score, $\nabla_\theta \log \pi_\theta(a) = e_a - \pi_\theta$.
     The vector $e_a$ has a 1 at position $a$ and 0 elsewhere. A small step along the score makes grasp $a$ more likely.
 
@@ -938,17 +1163,34 @@ def _(mo, pi_now, score_now, theta_now, tried):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_softmax = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_softmax])
+    return (check_softmax,)
+
+
+@app.cell(hide_code=True)
+def _(check_softmax, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_softmax.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The policy gradient and the baseline
 
-    The robot wants a large mean return $J(\theta) = \mathbb{E}[G]$. The gradient of $J$ is again a mean over episodes:
+    Section 1 tells how to make one grasp more likely. But which grasps should become more likely?
+    The robot wants a large mean return $J(\theta) = \mathbb{E}[G]$, a sum over grasps (T4).
+    It cannot compute $J$: it sees only the returns of the grasps it tries.
+    The log rule (T3) turns the gradient of $J$ into a mean over episodes, so samples can estimate it:
 
     $$\nabla_\theta J = \mathbb{E}\big[\nabla_\theta \log \pi_\theta(a \mid s)\,(G - b)\big].$$
 
     The task has one state $s$, so $\pi_\theta(a \mid s) = \pi_\theta(a)$.
     One episode gives one sample $g = \nabla_\theta \log \pi_\theta(a)\,(G - b)$. REINFORCE averages $N$ samples to the estimate $\hat g$.
     Each sample pushes $\theta$ along the score of the tried grasp. The factor $G - b$ sets the size and the sign of the push.
-    The baseline $b$ does not change the mean of $g$, because $\mathbb{E}[\nabla_\theta \log \pi_\theta(a)] = 0$.
+    The probabilities sum to 1 (T2), so $\mathbb{E}[\nabla_\theta \log \pi_\theta(a)] = 0$.
+    So the baseline $b$ does not change the mean of $g$.
     It changes the spread: the root mean square distance of $\hat g$ from $\nabla_\theta J$.
 
     The policy $\pi_\theta$ comes from section 1.
@@ -1296,10 +1538,25 @@ def _(mo, push, push_now, push_runs):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_baseline = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_baseline])
+    return (check_baseline,)
+
+
+@app.cell(hide_code=True)
+def _(check_baseline, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_baseline.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _setup = learning_setup()
     mo.md(rf"""
     ## 3. REINFORCE learns, with and without the baseline
 
+    Section 2 judged one estimate at one $\theta$. Does a robot that follows such noisy estimates find the best grasp?
+    And how much does the baseline matter over many updates?
     REINFORCE repeats three steps: run one episode, compute $g$, and step $\theta \leftarrow \theta + \alpha\, g$.
     Here two groups of {_setup["runs"]} robots learn side by side. Each robot starts at $\theta = 0$ and learns from {_setup["steps"]} episodes.
     The blue robots use the average of all their earlier returns as $b$. The gray robots use $b = 0$.
@@ -1455,11 +1712,26 @@ def _(curves, learner, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_reinforce = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_reinforce])
+    return (check_reinforce,)
+
+
+@app.cell(hide_code=True)
+def _(check_reinforce, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_reinforce.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the score of the softmax": mo.md(r"""
+            Why take the log? The log of a quotient splits into two terms, and the first one is simply $\theta_a$ (T1).
             Take the log of the softmax: $\log \pi_\theta(a) = \theta_a - \log \sum_{a'} e^{\theta_{a'}}$.
             Differentiate by $\theta_k$. The first term gives $[k = a]$: 1 if $k = a$, and 0 else.
+            Why does the second term give a probability? The log rule (T3) divides the slope $e^{\theta_k}$ by the sum.
             The second term gives $e^{\theta_k} / \sum_{a'} e^{\theta_{a'}} = \pi_\theta(k)$. Together:
 
             $$\frac{\partial \log \pi_\theta(a)}{\partial \theta_k} = [k = a] - \pi_\theta(k), \qquad \nabla_\theta \log \pi_\theta(a) = e_a - \pi_\theta.$$
@@ -1467,8 +1739,11 @@ def _(mo):
             The parts sum to $1 - 1 = 0$. The test `test_score_matches_finite_differences` checks the score with central differences.
             """),
             "Derivation: the policy gradient, with the log-derivative trick": mo.md(r"""
+            Why write $J$ as a sum? $J$ is an expected value: each mean return times its chance (T4).
             Let $m_a = \mathbb{E}[G \mid a] = \mu_a + c$ be the mean return of grasp $a$. Then $J(\theta) = \sum_a \pi_\theta(a)\, m_a$.
-            Only $\pi_\theta$ depends on $\theta$. Use $\nabla_\theta \pi_\theta(a) = \pi_\theta(a)\, \nabla_\theta \log \pi_\theta(a)$:
+            Only $\pi_\theta$ depends on $\theta$.
+            Why bring in the log? The log rule (T3) puts the factor $\pi_\theta(a)$ back, so the sum is a mean again.
+            Use $\nabla_\theta \pi_\theta(a) = \pi_\theta(a)\, \nabla_\theta \log \pi_\theta(a)$:
 
             $$\nabla_\theta J = \sum_a \pi_\theta(a)\, \nabla_\theta \log \pi_\theta(a)\, m_a = \mathbb{E}\big[\nabla_\theta \log \pi_\theta(a)\, G\big].$$
 
@@ -1481,7 +1756,8 @@ def _(mo):
             Tests: `test_policy_gradient_matches_finite_differences` and `test_reinforce_is_unbiased_for_any_baseline`.
             """),
             "Derivation: the baseline adds no bias": mo.md(r"""
-            A constant $b$ adds the term $-b\,\mathbb{E}[\nabla_\theta \log \pi_\theta(a)]$ to the gradient. That mean is zero:
+            Why can a baseline be free? A constant $b$ adds the term $-b\,\mathbb{E}[\nabla_\theta \log \pi_\theta(a)]$ to the gradient.
+            The probabilities sum to 1 for every $\theta$ (T2), so that mean is zero:
 
             $$\mathbb{E}\big[\nabla_\theta \log \pi_\theta(a)\big] = \sum_a \nabla_\theta \pi_\theta(a) = \nabla_\theta \sum_a \pi_\theta(a) = \nabla_\theta 1 = 0.$$
 
@@ -1489,6 +1765,7 @@ def _(mo):
             Tests: `test_score_has_zero_mean` and `test_reinforce_is_unbiased_for_any_baseline`.
             """),
             "Derivation: the best constant baseline": mo.md(r"""
+            Why search for a best $b$? Every constant $b$ keeps the mean (previous derivation), so pick the one with the least variance.
             Write $s_a = \lVert e_a - \pi_\theta \rVert^2 = 1 - 2\pi_\theta(a) + \sum_k \pi_\theta(k)^2$ for the squared length of a score.
             The variance of one sample $g$ is its mean squared length minus the squared length of its mean:
 
@@ -1506,15 +1783,17 @@ def _(mo):
             Tests: `test_variance_formula_matches_monte_carlo` and `test_best_baseline_is_the_grid_minimum`.
             """),
             "Derivation: from one step to a whole episode": mo.md(r"""
+            Why go beyond one step? A real skill takes many steps, and each step has its own action.
             An episode $\tau = (s_0, a_0, r_0, s_1, a_1, r_1, \dots)$ has the probability
 
             $$p_\theta(\tau) = p(s_0) \prod_t \pi_\theta(a_t \mid s_t)\, p(s_{t+1} \mid s_t, a_t).$$
 
-            The log turns the product into a sum. Only the policy terms depend on $\theta$, so the dynamics drop out:
+            Why take the log? The log turns the product into a sum. Only the policy terms depend on $\theta$, so the dynamics drop out:
 
             $$\nabla_\theta \log p_\theta(\tau) = \sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t).$$
 
-            An action cannot change earlier rewards. So the return from step $t$ on, $G_t = \sum_{t' \ge t} r_{t'}$, can replace the whole return:
+            Why drop the early rewards? An action cannot change earlier rewards.
+            So the return from step $t$ on, $G_t = \sum_{t' \ge t} r_{t'}$, can replace the whole return:
 
             $$\nabla_\theta J = \mathbb{E}\Big[\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)\,\big(G_t - b(s_t)\big)\Big].$$
 
@@ -1523,6 +1802,7 @@ def _(mo):
             The test `test_episode_gradient_matches_finite_differences` checks this on a two-step task with every possible episode.
             """),
             "Derivation: PPO uses the same gradient": mo.md(r"""
+            Why look at PPO? The PPO exercise of this repository trains with a probability ratio, not with the score.
             PPO uses the ratio $r_t(\theta) = \pi_\theta(a_t \mid s_t) / \pi_{\theta_{old}}(a_t \mid s_t)$ and a clip range $\epsilon$.
             It maximizes the mean of the clipped objective (Schulman et al. 2017, equation 7):
 
@@ -1540,6 +1820,7 @@ def _(mo):
             The test `test_ppo_ratio_gradient_is_the_score_at_the_old_policy` checks the identity for $r_t$ and for $L^{CLIP}$.
             """),
             "Derivation: the pathwise and the score-function estimate of a push": mo.md(r"""
+            Why a second estimate? The score function never uses the slope of the return, and a model can give that slope.
             Write the push as $a = \theta + s\varepsilon$ with $\varepsilon \sim \mathcal{N}(0, 1)$.
             Then $J(\theta) = \mathbb{E}[R(\theta + s\varepsilon)]$, and the draw of $\varepsilon$ does not depend on $\theta$.
             So the derivative can move inside the mean: $\nabla_\theta J = \mathbb{E}[R'(\theta + s\varepsilon)]$.

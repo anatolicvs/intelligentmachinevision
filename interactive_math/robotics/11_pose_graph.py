@@ -375,6 +375,130 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Edges see only pose differences",
+         r"Every measurement between two poses depends on them only through their difference $x_j - x_i$."),
+        ("T2", "Gaussian log density: squared error",
+         r"The log of the Gaussian density $\mathcal{N}(e;\ 0,\ \sigma^2 I)$ is $-e^\top e/(2\sigma^2)$ plus a constant."),
+        ("T3", "Zero gradient at a minimum",
+         "At a minimum of a differentiable function on the whole space, the gradient is zero."),
+        ("T4", "Linear error: constant Jacobian",
+         r"An error that is linear in $x$ has a Jacobian that does not depend on $x$."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("E", "Edge error and weighted cost", ["T1", "T2"]),
+        ("S", "Loop gap shared by sigma squared", ["E", "T3"]),
+        ("N", "One linear solve reaches the minimum", ["E", "T3", "T4"]),
+        ("G", "Anchor fixes the free shift", ["N", "T1"]),
+        ("R", "Huber caps a false edge", ["S", "G"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "In a weighted least-squares cost, you halve the sigma of one measurement. What happens to its weight?",
+         "It grows 4 times", ["It doubles", "It halves", "It stays the same"],
+         r"The weight is the information $1/\sigma^2$, so half the sigma gives four times the weight. "
+         r"The answer 'it doubles' weighs by $1/\sigma$ instead of $1/\sigma^2$. "
+         "If this was new, read [Weighted least squares and BLUE](../math_for_robotics/03_blue_weighted_least_squares.py), section 1."),
+        ("footing", "Each error e has Gaussian noise with variance sigma^2. Which poses make all readings most likely?",
+         "Those with the least sum of e^2 / sigma^2",
+         ["Those with the least sum of abs(e)", "Those with the least largest abs(e)"],
+         r"The log of each density is $-e^2/(2\sigma^2)$ plus a constant (T2). "
+         r"Maximum likelihood maximizes the sum of these logs, so it minimizes $\sum e^2/\sigma^2$. "
+         "The options with abs(e) drop the square that the Gaussian puts in its exponent. "
+         "If this was new, read [Entropy and KL divergence](../foundations/08_entropy_kl.py), section 3."),
+        ("footing", "F(t) = a t^2 + 2 b t + c with a > 0. Where is its minimum?",
+         "t = -b/a", ["t = -b/(2a)", "t = b/a", "t = -2b/a"],
+         r"Set the slope to zero (T3): $2at + 2b = 0$, so $t = -b/a$. "
+         r"The school formula $-B/(2A)$ needs $B = 2b$ here. Reading $B = b$ gives the trap $-b/(2a)$. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        (1, "16 odometry edges and the loop closure all have sigma = 0.1 m. Which share of the gap does the loop closure keep?",
+         "1/17", ["1/16", "1/2", "All of it"],
+         r"Each edge keeps $\sigma_k^2/\sum\sigma^2$. With 17 equal sigmas, each edge keeps 1/17. "
+         "The answer 1/16 forgets that the loop closure is one of the springs. "
+         "The answer 'all of it' assumes that the newest edge takes the whole gap."),
+        (1, "You double the drift and keep both sigmas. What happens to the shares of the gap?",
+         "They stay the same", ["They double", "They fall to half"],
+         r"The shares $\sigma_k^2/\sum\sigma^2$ contain no gap $d$. "
+         r"The drift changes $d$ and $F^* = |d|^2/\sum\sigma^2$, not the shares. "
+         r"The answer 'they double' mixes up the share with the stretch $|e_k|$ of an edge."),
+        (2, "alpha = 0.5 on this exact quadratic. Which part of F - F* is left after one step?",
+         "0.25", ["0.5", "0.75", "0"],
+         r"Each step multiplies $F - F^*$ by $(1 - \alpha)^2 = 0.5^2 = 0.25$ (derivation of the step size). "
+         r"The answer 0.5 forgets that $F - F^*$ grows with the square of the distance to the bottom."),
+        (2, "No anchor and no prior. How many zero eigenvalues does H of this planar pose graph have?",
+         "2", ["0", "1", "3"],
+         r"A common shift along $x$ or along $y$ changes no difference $x_j - x_i$ (T1), so $H$ is flat in two directions. "
+         r"The answer 3 adds a common turn. But a turn changes the moves $x_j - x_i$ that the edges compare."),
+        (3, "delta = 2.45 and a false edge stretches to r = 10. How hard does it pull under Huber?",
+         "4.9", ["20", "2.45", "10"],
+         r"The pull is $2\min(r, \delta) = 2 \cdot 2.45 = 4.9$. Least squares pulls with $2r = 20$. "
+         r"The answer 2.45 forgets the factor 2 that $\rho = r^2$ gives inside $\delta$."),
+        (3, "delta grows past the whitened length r of every edge. What does the Huber map become?",
+         "The L2 map", ["The clean map", "The odometry chain"],
+         r"With every $r_k \le \delta$, $\rho(r) = r^2$ on each edge, so Huber is least squares. "
+         r"The answer 'the clean map' assumes that Huber deletes the false edge. It only caps its pull at $2\delta$."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_b_and_H_are_half_the_gradient_and_the_hessian():
     # F = sum e^T Omega e has the gradient 2 b and the Hessian 2 H. F is quadratic, so central
     # differences have no truncation error; only round-off remains.
@@ -618,6 +742,46 @@ def test_only_a_claim_near_the_truth_beats_the_clean_map():
         assert max(exact["rms_l2"], exact["rms_huber"]) < exact["rms_clean"]
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). Closed forms and exact solves: no random numbers, no false failure.
+    assert abs(anchor_information(math.log10(0.05)) / anchor_information(math.log10(0.1)) - 4.0) < 1e-9
+    # Gaussian log density minus its value at e = 0 is -e^2 / (2 sigma^2), so the most likely e minimize e^2 / sigma^2.
+    sigma, e = 0.3, np.linspace(-1.0, 1.0, 9)
+    logpdf = -0.5 * e ** 2 / sigma ** 2 - math.log(math.sqrt(2.0 * math.pi) * sigma)
+    assert np.allclose(logpdf - logpdf[4], -e ** 2 / (2.0 * sigma ** 2))
+    # F(t) = a t^2 + 2 b t + c: the minimum on a fine grid lies at -b / a.
+    a, b, t = 2.0, 3.0, np.linspace(-5.0, 5.0, 200_001)
+    assert abs(t[np.argmin(a * t * t + 2.0 * b * t + 1.0)] - (-b / a)) < 1e-4
+    assert abs(loop_shares(np.r_[np.full(16, 0.1), 0.1])[-1] - 1.0 / 17.0) < 1e-12
+    assert np.allclose(solve_loop(0.1, 0.1, 0.05)["shares"], solve_loop(0.1, 0.1, 0.10)["shares"], rtol=0.0, atol=0.0)
+    run = solve_loop(0.1, 0.1, 0.05)
+    costs, _ = gauss_newton(run["x0"], run["edges"], run["z"], run["omega"], alpha=0.5, steps=1)
+    assert abs((costs[1] - run["F_opt"]) / (costs[0] - run["F_opt"]) - 0.25) < 1e-9 and step_gap_ratio(0.5) == 0.25
+    H, _ = build_system(run["x0"], run["edges"], run["z"], run["omega"])
+    eig = np.linalg.eigvalsh(H)
+    assert int(np.sum(eig < 1e-9 * eig[-1])) == 2
+    assert abs(float(huber_pull(10.0, 2.45)) - 4.9) < 1e-12 and abs(2.0 * 10.0 - 20.0) < 1e-12
+    # delta = 12 lies above every whitened length of the L2 map at these claims: Huber gives the L2 map.
+    for claim in (0.0, 3.5, 6.0):
+        case = false_loop_case(12.0, claim)
+        assert np.all(whitened_lengths(case["x_l2"], case["edges"], case["z"], case["omega"]) <= 12.0)
+        assert np.max(np.abs(case["x_huber"] - case["x_l2"])) < 1e-9
+        assert np.max(np.abs(case["x_huber"] - case["x_clean"])) > 0.01
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -662,13 +826,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _sc = scenario()
     _n = 4 * _sc["steps_per_side"]
     mo.md(rf"""
     ## 1. One edge is a spring: error and cost
 
-    Each measurement ties two poses together. The edge error $e_{{ij}} = z_{{ij}} - (x_j - x_i)$ compares the measured move with the predicted move.
+    The measured path misses its own start. Which poses fit all measurements best?
+    Each measurement ties two poses together through their difference (T1). The edge error $e_{{ij}} = z_{{ij}} - (x_j - x_i)$ compares the measured move with the predicted move.
     The cost $F(x) = \sum e_{{ij}}^\top \Omega_{{ij}}\, e_{{ij}}$ adds up all squared errors.
+    Why squares? With Gaussian noise (T2), $F$ is the negative log likelihood, up to a factor and a constant.
     The information matrix $\Omega_{{ij}} = I/\sigma_{{ij}}^2$ weights each edge: a precise edge counts more.
 
     The robot drives {_n} moves around a square with sides of {_sc["side"]:.0f} m. A drift adds the same error to each measured move.
@@ -828,15 +1037,29 @@ def _(loop_run, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_springs = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_springs])
+    return (check_springs,)
+
+
+@app.cell(hide_code=True)
+def _(check_springs, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_springs.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. One linear solve: $H\,\Delta x = -b$
 
+    Section 1 shows the minimum of $F$. How does a solver find it? At the minimum the gradient is zero (T3).
     Linearize each error at the current poses: $e_{ij}(x + \Delta x) \approx e_{ij} + J_{ij}\,\Delta x$. The cost becomes a bowl in $\Delta x$.
     Its bottom solves $H\,\Delta x = -b$ with $H = \sum J^\top \Omega J$ and $b = \sum J^\top \Omega\, e$.
-    Here $J_i = I$ and $J_j = -I$ do not depend on $x$, so the bowl is exact. One full step lands on the minimum.
+    Here $J_i = I$ and $J_j = -I$ do not depend on $x$ (T4), so the bowl is exact. One full step lands on the minimum.
     Deck page 21 and the lecture 16 code write $e_{ij} = (x_j - x_i) - z_{ij}$. Then $J_i = -I$ and $J_j = I$, and $H$ and $b$ stay the same.
 
-    No edge knows where the whole map lies. A common shift of all poses changes no error, so $H$ alone is singular.
+    No edge knows where the whole map lies. A common shift of all poses changes no error (T1), so $H$ alone is singular.
     A prior $\Omega_0 = I/\sigma_0^2$ on $x_0$ anchors the map. It adds $\Omega_0$ to $H_{00}$, the block of $x_0$, and $\Omega_0\, x_0$ to $b_0$.
     Here $x_0$ starts at the origin, so the prior adds nothing to $b$. Section 1 fixed $x_0$ outright: that is the limit $\sigma_0 \to 0$.
     """)
@@ -996,12 +1219,26 @@ def _(eig, gn_costs, gn_one, loop_run, mo, steps):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_solve = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_solve])
+    return (check_solve,)
+
+
+@app.cell(hide_code=True)
+def _(check_solve, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_solve.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _sc = scenario()
     _a, _b = _sc["false_edge"]
     _c = chi2_quantile_2dof(_sc["kernel_quantile"])
     mo.md(rf"""
     ## 3. A false loop closure and the Huber kernel
 
+    Sections 1 and 2 trust every edge as far as its $\sigma$ says. What if one edge is wrong?
     Place recognition sometimes matches two places that only look alike. A false loop closure is a spring on the wrong hook.
     With squared errors its pull grows with its stretch, so one false edge bends the whole map.
     A robust kernel $\rho$ acts on the whitened error length $r_k = \sqrt{{e_k^\top \Omega_k\, e_k}}$ of edge $k$.
@@ -1173,9 +1410,23 @@ def _(case, mo, robust):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_huber = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_huber])
+    return (check_huber,)
+
+
+@app.cell(hide_code=True)
+def _(check_huber, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_huber.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the linear system": mo.md(r"""
+            Why insert the linear error? The minimum needs a zero gradient (T3), and a quadratic has a simple gradient.
             Insert the linear error $e + J\,\Delta x$ into the cost:
 
             $$F(x + \Delta x) = \sum (e + J\Delta x)^\top \Omega\, (e + J\Delta x) = F(x) + 2\, b^\top \Delta x + \Delta x^\top H\, \Delta x.$$
@@ -1186,6 +1437,7 @@ def _(mo):
             The test `test_one_full_step_lands_on_the_least_squares_solution` compares one step with `np.linalg.lstsq`.
             """),
             "Derivation: who absorbs the gap": mo.md(r"""
+            Why walk around the loop? On a closed walk the poses cancel, and only the errors remain.
             Walk once around the loop. The poses cancel, and the errors obey one rule at every $x$:
 
             $$e_{\text{loop}} - \sum_k e_{k,k+1} = z_{\text{loop}} - \sum_k z_{k,k+1} = d.$$
@@ -1203,6 +1455,7 @@ def _(mo):
             The test `test_loop_shares_match_a_direct_solve` compares this with the solver.
             """),
             "Derivation: the step size": mo.md(r"""
+            Why does the step size matter? $F$ is a bowl, so a step can land short of the bottom or past it.
             $F$ is an exact quadratic with its minimum at $x^* = x + \Delta x$. So $F(y) = F^* + (y - x^*)^\top H\, (y - x^*)$ for every $y$.
             Take $y = x + \alpha\,\Delta x$. Then $y - x^* = (\alpha - 1)\,\Delta x$, and
 
@@ -1212,6 +1465,7 @@ def _(mo):
             The test `test_step_size_shrinks_the_gap_by_one_minus_alpha_squared` checks this.
             """),
             "Derivation: the gauge and the anchor": mo.md(r"""
+            Why is $H$ singular? Each edge sees only a difference of two poses (T1).
             Shift every pose by the same vector $t$. Each $x_j - x_i$ stays, so no error changes: $F(x + \mathbf{1} \otimes t) = F(x)$.
             The cost is flat along these two shifts, so $H\,(\mathbf{1} \otimes t) = 0$. That gives two zero eigenvalues in the plane.
             The prior adds $\Omega_0$ to the block of $x_0$ and lifts them.
@@ -1220,6 +1474,7 @@ def _(mo):
             Tests: `test_a_common_shift_is_a_null_direction_of_H`, `test_the_prior_anchor_gives_the_same_map` and `test_nonzero_blocks_match_the_assembled_H`.
             """),
             "Derivation: Huber weights and IRLS": mo.md(r"""
+            Why weights? With frozen weights, the Huber problem is a least-squares problem, and section 2 solves those.
             Write $s_k = r_k^2 = e_k^\top \Omega_k\, e_k$ for the squared whitened error of edge $k$.
             The g2o form of Huber is $\rho(s) = s$ for $s \le \delta^2$, and $\rho(s) = 2\delta\sqrt{s} - \delta^2$ beyond.
             Its slope is $w = \rho'(s) = \min(1,\ \delta/\sqrt{s}) = \min(1,\ \delta/r)$. The chain rule gives
@@ -1238,6 +1493,7 @@ def _(mo):
             Inside the range all true edges stay within $\delta$, and the minimum is one point: `test_the_huber_minimum_is_unique_on_the_widget_range`.
             """),
             "Derivation: the start value of delta": mo.md(r"""
+            Why a quantile of $\chi^2$? A true edge should land beyond $\delta$ only rarely.
             If the model of an edge is right, $s = r^2 = e^\top \Omega\, e$ follows $\chi^2$ with 2 degrees of freedom. Its tail is $P(s > c) = \exp(-c/2)$.
             Solve $\exp(-c/2) = 1 - p$ for the $p$-quantile: $c = -2 \ln(1 - p)$.
             The test `test_chi2_quantile_by_monte_carlo` checks it with seeded random draws.

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 886" width="840" height="886" role="img" aria-labelledby="rl-experiments-product-title rl-experiments-product-desc">
+<title id="rl-experiments-product-title">Several values start every combination</title>
+<desc id="rl-experiments-product-desc">--clip_ratio 0.1 0.2 0.3, --seed 0 10 20 and --total_iterations 1000 combine as a product: 3 x 3 x 1 = 9 experiments, that is 3 variants (names) with 3 seeds each.</desc>
+<defs><marker id="rl-experiments-product-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L265.0 146.0 Q275.0 146.0 275.0 156.0 L275.0 426.0 Q275.0 436.0 285.0 436.0 L356.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-product-head)"/>
+<path d="M190.0 436.0 L356.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-product-head)"/>
+<path d="M190.0 726.0 L265.0 726.0 Q275.0 726.0 275.0 716.0 L275.0 446.0 Q275.0 436.0 285.0 436.0 L356.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-product-head)"/>
+<path d="M480.0 436.0 L656.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-product-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38"/><path d="M50 14 V22" transform="rotate(-120 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(-80 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(-40 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(0 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(40 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(80 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(120 50 50)" stroke-width="4"/><path d="M50 50 L72 28" stroke-width="6"/><circle cx="50" cy="50" r="7" fill="#fff"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">--clip_ratio</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">0.1 0.2 0.3</text>
+<rect x="70.0" y="376.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="72" height="72" rx="12"/><circle cx="32" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="68" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="68" r="6" fill="#fff" stroke="none"/></g></g>
+<text x="130" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">--seed</text>
+<text x="130" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">0 10 20</text>
+<rect x="70.0" y="666.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 685.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="40"/><path d="M50 14 V20" transform="rotate(0 50 50)" stroke-width="4"/><path d="M50 14 V20" transform="rotate(90 50 50)" stroke-width="4"/><path d="M50 14 V20" transform="rotate(180 50 50)" stroke-width="4"/><path d="M50 14 V20" transform="rotate(270 50 50)" stroke-width="4"/><path d="M50 50 V24 M50 50 L68 60" stroke-width="6"/></g></g>
+<text x="130" y="826.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">--total_iterations</text>
+<text x="130" y="852.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">1000</text>
+<rect x="360.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(379.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="4"/><path d="M8 34 H92 M8 52 H92 M8 70 H92 M38 14 V86 M64 14 V86" stroke-width="3.5"/></g></g>
+<text x="420" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Product</text>
+<text x="420" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">3 x 3 x 1</text>
+<rect x="660.0" y="386.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(676.0 402.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="58" width="36" height="30" rx="3"/><rect x="54" y="58" width="36" height="30" rx="3"/><rect x="32" y="18" width="36" height="30" rx="3"/></g></g>
+<text x="710" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">9 experiments</text>
+<text x="710" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">3 variants x 3 seeds</text>
+</svg>

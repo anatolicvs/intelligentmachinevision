@@ -299,6 +299,146 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Bowl: lowest where gradient is zero",
+         "A quadratic cost with a positive definite matrix has exactly one minimum: the point where its gradient is zero."),
+        ("T2", "Best cost: today plus best tomorrow",
+         r"Bellman: the best cost $V$ from a state $x$ obeys $V(x) = \min_u \big(c(x, u) + V(x')\big)$, "
+         r"where the input $u$ leads to $x'$."),
+        ("T3", "A minimum beats every candidate",
+         "The least value of a function over a set is never above its value at any member of the set."),
+        ("T4", "Growing bounded sequences converge",
+         "A sequence of numbers that never falls and never passes a fixed bound converges."),
+        ("T5", "Powers inside unit circle die out",
+         r"The powers $z^t$ of a complex number $z$ go to zero exactly when $z$ lies inside the unit circle."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("R", "Riccati step: one Bellman step", ["T1", "T2"]),
+        ("S", "Riccati stairs converge to P", ["R", "T3", "T4"]),
+        ("J", "Price P gives the lowest cost", ["S"]),
+        ("L", "Pole inside circle: error dies out", ["T5"]),
+        ("G", "No gain beats the LQR gain", ["J", "L", "T3"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "A push u costs u², and it leaves the error (1 + u)², which costs as much. "
+                    "Which u makes u² + (1 + u)² smallest?",
+         "-0.5", ["-1.0", "0.0"],
+         r"The slope $2u + 2(1 + u)$ is zero at $u = -0.5$, and the total cost there is 0.5. "
+         "The answer -1.0 wipes out the error, but the push alone then costs 1. "
+         "The answer 0.0 saves the push, but the error alone costs 1. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        ("footing", "An error follows e(t+1) = a·e(t). For which a does it die out from every start?",
+         "Every a between -1 and 1", ["Every a below 1", "Every a between 0 and 1"],
+         r"The error is $e_t = a^t e_0$. Its size shrinks at each step exactly when $-1 < a < 1$. "
+         r"A negative $a$ such as $-0.5$ flips the sign at each step, and the size still shrinks. "
+         r"The trap 'every a below 1' forgets $a = -2$: it flips the sign and doubles the size. "
+         "If this was new, read [Linear systems and triangular solves](../linear_algebra/01_linear_systems.py), "
+         "section 2."),
+        ("footing", "An iteration shrinks the gap to its fixed point by the factor 0.5 at each step. "
+                    "The gap is 8 now. How large is it after 3 steps?",
+         "1", ["2", "4", "6.5"],
+         r"Each step multiplies the gap by 0.5: $8 \cdot 0.5^3 = 1$. "
+         "The answer 6.5 subtracts 0.5 per step, but the shrink is a factor, not a fixed amount. "
+         "The answer 2 stops one step early. "
+         "If this was new, read [Contraction mappings](../math_for_robotics/09_contraction_mapping.py), section 1."),
+        (1, "You double q1, q2 and r together. What happens to the gain K?",
+         "It stays the same", ["It doubles as well", "It falls to half"],
+         "Doubling every price doubles the cost of every input sequence. "
+         "The cheapest sequence stays the cheapest (T3), so the inputs and the gain stay. Only J doubles. "
+         "The trap 'it doubles' reads the weights as gains. They are prices, and only their ratio sets K."),
+        (1, "At q1 = 1 and r = 1 you raise the price of speed q2 from 0 to 5. What does the cart do?",
+         "Less overshoot, later arrival",
+         ["More overshoot, earlier arrival", "Less overshoot, earlier arrival", "No change at all"],
+         r"With $q_2 = 0$ the cart arrives after 3.2 s and overshoots by 4.3 %. "
+         r"With $q_2 = 5$ it arrives after 9.1 s, without overshoot. A price of speed makes the cart creep. "
+         "The trap 'earlier arrival' mixes up arrival and settling. "
+         "A small q2 can shorten the settle time, but the arrival never comes sooner."),
+        (2, "Without a push, the state doubles at each step (a = 2). You raise the price r of the push "
+            "without bound. Where does the pole a − k end?",
+         "Near 0.5", ["Near 2.0", "Near 1.0", "Near 0.0"],
+         r"A pole outside the unit circle lets the error grow, and then the cost is infinite. "
+         r"So LQR keeps the pole inside, even for an expensive push. It moves the pole to the mirror image $1/a = 0.5$. "
+         "The trap 2.0 means no push at all, and then the state doubles forever. "
+         "A pole near 0.0 is the limit for a cheap push."),
+        (2, "With a = 1.2 and q = r = 1, the stairs start at p = 0. What do the prices p_j do as j grows?",
+         "They grow and settle at p*", ["They grow without end", "They overshoot p*, then fall back"],
+         r"Each extra step adds a cost that is never negative, so $p_j$ never falls. "
+         r"A stable gain bounds every $p_j$ (T3). A growing, bounded sequence converges (T4), here to $p^* = 1.952$. "
+         r"The trap 'without end' looks at $a > 1$ alone. The push keeps the closed loop stable."),
+        (3, "The time step is 0.1 s and k1 = 2. Below which speed gain k2 does the loop turn unstable?",
+         "0.1", ["0", "0.2", "20"],
+         r"The Jury test gives the stable region $k_1 \Delta t / 2 < k_2 < 2 / \Delta t$. "
+         r"Here $k_1 \Delta t / 2 = 2 \cdot 0.1 / 2 = 0.1$. At exactly 0.1 the error keeps its size. "
+         "The answer 0 ignores the sampling: the black wedge below the edge is unstable. "
+         r"The answer 0.2 forgets the factor $1/2$, and 20 is the upper edge $2 / \Delta t$."),
+        (3, "You find a stable gain K other than the LQR gain K*. How does its cost J(K) compare with J(K*)?",
+         "It is higher", ["It is lower", "It is the same"],
+         "LQR has the lowest cost of all input sequences (section 2). "
+         r"The inputs $u_t = -K x_t$ are one candidate, so they cannot cost less (T3). "
+         "The trap 'lower' expects a stiffer gain to win. In the bowl of section 3, no dot beats the cross."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_riccati_iteration_matches_the_eigenvector_solution():
     # Independent method: the stable eigenvectors [U1; U2] of the symplectic matrix give P = U2 U1^-1
     # (Pappas, Laub and Sandell, IEEE TAC 25(4), 1980). No Riccati step and no iteration.
@@ -561,6 +701,68 @@ def test_small_steps_give_the_continuous_gain_of_obc_example_3_4():
     assert gaps[1] < 0.01 and 5.0 < gaps[0] / gaps[1] < 20.0
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: one LQR step with A = B = R = P = 1 is the bowl u^2 + (1 + u)^2. Its best push is -0.5 and its
+    # least value 0.5. A grid of step 1e-4 agrees, and the pushes -1 and 0 both cost 1. All tests here are
+    # deterministic: none can fail by chance.
+    one, zero = np.array([[1.0]]), np.zeros((1, 1))
+    assert abs(lqr_gain(one, one, one, one)[0, 0] - 0.5) < 1e-12
+    assert abs(riccati_step(one, one, zero, one, one)[0, 0] - 0.5) < 1e-12
+    u = np.linspace(-2.0, 1.0, 30_001)
+    c = u**2 + (1.0 + u) ** 2
+    assert abs(u[np.argmin(c)] + 0.5) < 1e-9 and abs(np.min(c) - 0.5) < 1e-9
+    for push in (-1.0, 0.0):
+        assert abs(push**2 + (1.0 + push) ** 2 - 1.0) < 1e-15
+    # Footing: e(t+1) = a e(t) dies out exactly for -1 < a < 1 (400 steps without a push); a gap of 8 that
+    # shrinks by the factor 0.5 per step is 1 after 3 steps.
+    for a in (-0.9, -0.5, 0.5, 0.9):
+        assert abs(rollout(np.array([[a]]), one, zero, np.array([1.0]), 400)[0][-1, 0]) < 1e-15
+    for a in (-2.0, -1.1, 1.1):
+        assert abs(rollout(np.array([[a]]), one, zero, np.array([1.0]), 400)[0][-1, 0]) > 1e15
+    assert 8.0 * 0.5**3 == 1.0
+    # Section 1: doubling q1, q2 and r keeps K and doubles J. Raising q2 from 0 to 5 (q1 = r = 1) moves the
+    # arrival from 3.2 s to 9.1 s and the overshoot from 4.3 % to 0; q2 = 0.5 settles sooner but arrives later.
+    base, twice = cart_lqr(1.0, 0.0, 1.0), cart_lqr(2.0, 0.0, 2.0)
+    assert np.max(np.abs(twice["K"] - base["K"])) < 1e-9 and abs(twice["J"] - 2 * base["J"]) < 1e-9 * base["J"]
+    free, some, slow = (cart_lqr(1.0, q2, 1.0, n=1000) for q2 in (0.0, 0.5, 5.0))
+    assert abs(free["arrive"] - 3.2) < 1e-9 and abs(slow["arrive"] - 9.1) < 1e-9
+    assert abs(100 * free["overshoot"] - 4.3) < 0.05 and slow["overshoot"] == 0.0
+    assert some["settle"] < free["settle"] and some["arrive"] > free["arrive"]
+    # Section 2: with a = 2 an expensive push puts the pole near 1/a = 0.5, a cheap push near 0. With a = 1.2 and
+    # q = r = 1 the stairs never fall (up to rounding), never pass p* = 1.952 and settle there.
+    assert abs(scalar_lqr(2.0, 1.0, 1e8)["pole"] - 0.5) < 1e-6 and pole_limit(2.0) == 0.5
+    assert abs(scalar_lqr(2.0, 1.0, 1e-8)["pole"]) < 1e-6
+    ps, p_star = scalar_iterates(1.2, 1.0, 1.0, 200), scalar_lqr(1.2, 1.0, 1.0)["p"]
+    assert np.all(np.diff(ps) >= -1e-12 * p_star) and np.max(ps) <= p_star * (1 + 1e-12)
+    assert abs(ps[-1] - p_star) < 1e-12 and abs(p_star - 1.952) < 5e-4
+    # Section 3: with dt = 0.1 and k1 = 2 the loop is unstable below k2 = 0.1, on the edge at 0.1 and stable
+    # above; the upper edge is 2/dt = 20. Three gains other than K* all cost more than J(K*).
+    cart = cart_setup()
+    A, B = cart_model(cart["dt"])
+    q1, q2, r = cart["weights3"]
+    Q, R = np.diag([q1, q2]), np.array([[r]])
+    assert cart["dt"] == 0.1 and abs(jury_edge(2.0, 0.1) - 0.1) < 1e-15 and abs(2.0 / 0.1 - 20.0) < 1e-12
+    kinds = [loop_kind(gain_cost(A, B, Q, R, np.array([[2.0, k2]]), cart["x0"])[1]) for k2 in (0.05, 0.1, 0.15)]
+    assert kinds == ["unstable", "edge", "stable"]
+    assert jury_stable(2.0, 19.9, 0.1) and not jury_stable(2.0, 20.1, 0.1)
+    best = cart_lqr(q1, q2, r)
+    for K in (np.array([[2.0, 1.0]]), best["K"] + 0.05, best["K"] * np.array([[1.5, 0.8]])):
+        assert gain_cost(A, B, Q, R, K, cart["x0"])[0] > best["J"]
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -602,14 +804,60 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The cost: a price for error, a price for effort
 
-    LQR does not ask you for a gain. It asks what you care about.
+    Which gain should the cart use? A hard push brings it in fast, but the push costs energy.
+    A soft push saves energy, but the error lasts longer. No gain wins on both counts.
+    So LQR does not ask you for a gain. It asks what you care about.
     At each step the error $x_t^\top Q x_t$ costs, and the push $u_t^\top R\, u_t$ costs.
     Here $Q = \operatorname{diag}(q_1, q_2)$ and $R = r$, so the error costs $q_1 s_t^2 + q_2 v_t^2$ and the push costs $r\,u_t^2$.
     The cost $J$ adds both over all future steps, PoRA (3.21). LQR finds the inputs with the lowest $J$.
-    They turn out to be a fixed gain times the state: $u_t = -K x_t$.
+    No other inputs cost less (T3).
+    They turn out to be a fixed gain times the state: $u_t = -K x_t$. Section 2 shows where $K$ comes from.
 
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -742,22 +990,40 @@ def _(cost, design, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_cost = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_cost])
+    return (check_cost,)
+
+
+@app.cell(hide_code=True)
+def _(check_cost, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_cost.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The Riccati equation: the price of the future
 
+    Section 1 used a price matrix $P$ and a gain $K$. Where do they come from?
+    A sum over all future steps is hard to minimize at once. Bellman (T2) cuts it after the first step.
     Suppose the best cost from the state $x$ is a price $x^\top P x$.
     One step of dynamic programming adds today's cost to the price of tomorrow and picks the best push.
+    That sum is a bowl in the push, so the best push has a zero gradient (T1).
     The result is again a quadratic price, and its matrix is the right side of the Riccati equation:
 
     $$P = A^\top P A - A^\top P B\,(R + B^\top P B)^{-1} B^\top P A + Q.$$
 
     Start with $P = 0$ and repeat. Each step adds one step of horizon, PoRA (3.19).
-    The price grows with each step. But it stays below the cost of any gain that makes the error die out.
+    The price grows with each step. But it stays below the cost of any gain that makes the error die out (T3).
+    A growing, bounded sequence converges (T4).
     So the steps converge if such a gain exists, and the limit solves the equation, PoRA (3.22).
 
+    Does the limit give a loop that settles? One number shows it best.
     Here the state is one number: $x_{t+1} = a\,x_t + u_t$. Then $P$ is one number $p$, and the price of the state $x$ is $p\,x^2$.
     The push $u_t = -k\,x_t$ gives $x_{t+1} = (a - k)\,x_t$. The factor $a - k$ is the closed-loop pole.
-    If its size is below 1, the error dies out.
+    If its size is below 1, the error dies out (T5).
     """)
     return
 
@@ -893,19 +1159,35 @@ def _(mo, price, riccati):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_riccati = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_riccati])
+    return (check_riccati,)
+
+
+@app.cell(hide_code=True)
+def _(check_riccati, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_riccati.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _cart = cart_setup()
     _q1, _q2, _r = _cart["weights3"]
     mo.md(rf"""
     ## 3. The closed loop: try to beat $u = -Kx$
 
+    Section 1 claimed that no inputs cost less than those of LQR. Can a gain of your own do better?
+    To compare, every gain needs its own cost.
     The price gives the gain: $K = (R + B^\top P B)^{{-1}} B^\top P A$, PoRA (3.23).
     The law $u_t = -K x_t$ closes the loop: $x_{{t+1}} = (A - BK)\,x_t$.
     Any other gain $K$ has a cost too. Suppose every eigenvalue of $A - BK$ lies inside the unit circle.
-    Then the cost is $x_0^\top P_K x_0$, and the price $P_K$ solves the Lyapunov equation
+    Then the error dies out (T5). The cost is $x_0^\top P_K x_0$, and the price $P_K$ solves the Lyapunov equation
 
     $$P_K = Q + K^\top R K + (A - BK)^\top P_K (A - BK).$$
 
     Otherwise the error does not die out, and the cost is infinite.
+    The inputs of any gain are one candidate for the LQR minimum (T3).
     Try to beat LQR by hand. This section keeps the weights $q_1 = {_q1:g}$, $q_2 = {_q2:g}$, $r = {_r:g}$.
     """)
     return
@@ -1077,17 +1359,33 @@ def _(game, mo, trial):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_loop = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_loop])
+    return (check_loop,)
+
+
+@app.cell(hide_code=True)
+def _(check_loop, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_loop.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the Riccati equation is one step of dynamic programming": mo.md(r"""
+            Why only one step? Bellman (T2): the best cost is the best choice of today's input plus the best cost after it.
             Suppose the cost after this step is the price $x^\top P x$. The cost of the input $u$ from the state $x$ is
 
             $$c(u) = x^\top Q x + u^\top R u + (Ax + Bu)^\top P\,(Ax + Bu).$$
 
-            It is a bowl in $u$. Set its slope to zero: $2Ru + 2B^\top P (Ax + Bu) = 0$. Thus
+            Why set the slope to zero? It is a bowl in $u$, and a bowl is lowest where its gradient is zero (T1).
+            Set its slope to zero: $2Ru + 2B^\top P (Ax + Bu) = 0$. Thus
 
             $$u = -(R + B^\top P B)^{-1} B^\top P A\, x = -Kx.$$
 
+            Why put $u$ back? The result is the best cost from $x$, and it must again be a price of the same form.
             Put this $u$ back into $c(u)$. Expand the last term and collect the terms in $K$:
 
             $$c(-Kx) = x^\top \big(Q + A^\top P A - 2 A^\top P B K + K^\top (R + B^\top P B) K\big)\, x.$$
@@ -1103,6 +1401,7 @@ def _(mo):
             That method uses eigenvectors, Pappas, Laub and Sandell, IEEE TAC 25(4), 1980.
             """),
             "Derivation: the scalar price, its slope and the mirror pole": mo.md(r"""
+            Why go down to one number? Then the price, the gain and the pole all have a closed form.
             This derivation is ours. It starts from PoRA (3.22). With $A = a$ and $B = 1$ the equation reads
 
             $$p = a^2 p - \frac{(ap)^2}{r + p} + q = q + \frac{a^2 r\,p}{r + p}.$$
@@ -1118,11 +1417,13 @@ def _(mo):
             The price obeys $p\,(1 - (a - k)^2) = q + r\,k^2 > 0$. So the pole always lies inside the unit circle.
 
             Why do the stairs converge? Costs are never negative, so a longer horizon never costs less: $p_{j+1} \ge p_j$.
-            A stable gain $k$ costs $(q + r\,k^2)/(1 - (a - k)^2)$ from $x = 1$, and no $p_j$ exceeds that cost.
-            A growing, bounded sequence converges.
+            A stable gain $k$ costs $(q + r\,k^2)/(1 - (a - k)^2)$ from $x = 1$, and no $p_j$ exceeds that cost (T3).
+            A growing, bounded sequence converges (T4).
+            Why look at the slope? Near $p^*$ each stair multiplies the gap by the slope of the right side.
             The slope of the right side is $f'(p) = a^2 r^2 / (r + p)^2$, which equals $(a - k)^2$ at $p^*$.
             That slope sets the speed of the stairs.
 
+            Why can the pole not stay at $a > 1$ for an expensive push? The error would grow, and its cost would be infinite.
             For large $r$ and $a > 1$, the price grows like $p \approx r\,(a^2 - 1)$, so the pole tends to $1/a$.
             The point $1/a$ is the mirror image of $a$ in the unit circle.
             For $a = 1$ the equation is $p^2 - q\,p - q\,r = 0$.
@@ -1133,8 +1434,9 @@ def _(mo):
             and `test_with_a_equal_to_1_the_price_is_the_predicted_kalman_variance`.
             """),
             "Derivation: the cost of any gain, and the stability edge": mo.md(r"""
+            Why a sum of powers? Under a fixed gain, each step multiplies the state by the same matrix $A - BK$.
             With $u = -Kx$ the state follows $x_t = (A - BK)^t x_0$. Each step costs $x_t^\top (Q + K^\top R K)\, x_t$.
-            Suppose every eigenvalue of $A - BK$ lies inside the unit circle. Then $x_t$ dies out, and the sum is finite:
+            Suppose every eigenvalue of $A - BK$ lies inside the unit circle. Then $x_t$ dies out (T5), and the sum is finite:
 
             $$J(K) = x_0^\top P_K x_0, \qquad P_K = \sum_{t=0}^{\infty} \big((A - BK)^\top\big)^t (Q + K^\top R K)\,(A - BK)^t.$$
 
@@ -1143,8 +1445,9 @@ def _(mo):
             If an eigenvalue lies on or outside the circle, the error of the cart does not die out. The cost is infinite.
             The Lyapunov equation can then still have a solution, and $x_0^\top P_K x_0$ can even be negative. That number is not the cost.
             For the LQR gain, $P_K$ equals the Riccati solution $P$.
-            Every other gain costs more, because LQR is the best of all input sequences, not only of linear laws.
+            Every other gain costs more, because LQR is the best of all input sequences, not only of linear laws (T3).
 
+            Why look for the edge? Gains beyond it have an infinite cost, so the bowl ends there.
             For the sampled cart of the notation paragraph,
 
             $$A - BK = \begin{pmatrix} 1 - k_1 \Delta t^2/2 & \Delta t - k_2 \Delta t^2/2 \\ -k_1 \Delta t & 1 - k_2 \Delta t \end{pmatrix}.$$
@@ -1160,9 +1463,11 @@ def _(mo):
             The gains of the repository lesson and of OBC come out again in `test_repository_and_obc_gains`.
             """),
             "Derivation: the overshoot without a price of speed": mo.md(rf"""
+            Why is the overshoot the same for every $q_1$ and $r$? The continuous-time cart answers it in closed form.
             OBC Example 3.4 solves the continuous-time cart: $Q = \operatorname{{diag}}(q^2, 0)$ and $R = 1$ give $K = [q,\ \sqrt{{2q}}]$.
             The closed loop $\ddot s + \sqrt{{2q}}\,\dot s + q\,s = 0$ has the damping ratio $\zeta = 1/\sqrt 2$ for every $q$.
             From $s = 1$ at rest, its overshoot is $e^{{-\pi \zeta / \sqrt{{1 - \zeta^2}}}} = e^{{-\pi}} = {100 * math.exp(-math.pi):.1f}$ %.
+            Why divide by $r$? Scaling the cost keeps the best inputs (T3, section 1).
             Divide the cost by $r$: with $q_2 = 0$ the cart of section 1 is this example with $q = \sqrt{{q_1/r}}$.
             Over the slider box, the sampled cart stays within 0.1 percentage point of this overshoot. So the cart always leaves the band again.
             Test: `test_without_a_speed_price_the_overshoot_is_that_of_obc_example_3_4`.

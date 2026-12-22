@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 962" width="760" height="962" role="img" aria-labelledby="teach-pora-files-title teach-pora-files-desc">
+<title id="teach-pora-files-title">Upstream notebooks, work copy and the checks</title>
+<desc id="teach-pora-files-desc">pora-init copies the missing files from the read-only upstream submodule third_party/pora-exercises into pora_work/, your work copy in git, where you edit them. tools/pora_check.py compares each block of the upstream and the work copy. pora-run executes the work copy headless and keeps notebooks with outputs. Both write pora_work/STATUS.md and status.json. Both run in the pixi environment pora (Python 3.11).</desc>
+<defs><marker id="teach-pora-files-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L316.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-files-head)"/><rect x="202.0" y="116.0" width="102.0" height="22" fill="#ffffff"/><text x="253.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">block text</text>
+<path d="M190.0 480.0 L245.0 480.0 Q255.0 480.0 255.0 470.0 L255.0 156.0 Q255.0 146.0 265.0 146.0 L316.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-files-head)"/>
+<path d="M190.0 480.0 L316.0 480.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-files-head)"/>
+<path d="M440.0 146.0 L576.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-files-head)"/>
+<path d="M440.0 480.0 L495.0 480.0 Q505.0 480.0 505.0 470.0 L505.0 156.0 Q505.0 146.0 515.0 146.0 L576.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-files-head)"/>
+<path d="M320.0 802.0 L264.0 802.0 Q254.0 802.0 254.0 792.0 L254.0 156.0 Q254.0 146.0 264.0 146.0 L316.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-files-head)"/>
+<path d="M130.0 286.0 L130.0 416.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-files-head)"/><rect x="136.0" y="342.0" width="93.0" height="22" fill="#ffffff"/><text x="142.0" y="358.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="start">pora-init</text>
+<path d="M380.0 742.0 L380.0 622.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#teach-pora-files-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 30 C40 22 24 22 12 26 V78 C24 74 40 74 50 82 Z"/><path d="M50 30 C60 22 76 22 88 26 V78 C76 74 60 74 50 82 Z"/><g stroke-width="3.5"><path d="M20 40 C28 37 36 37 43 40"/><path d="M57 40 C64 37 72 37 80 40"/><path d="M20 52 C28 49 36 49 43 52"/><path d="M57 52 C64 49 72 49 80 52"/><path d="M20 64 C28 61 36 61 43 64"/><path d="M57 64 C64 61 72 61 80 64"/></g></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Upstream</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">pora-exercises, read only</text>
+<rect x="70.0" y="420.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(89.2 439.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="10" width="54" height="74" rx="5"/><path d="M25 28 H57 M25 42 H57 M25 56 H44" stroke-width="4"/><path d="M50 80 L80 50 L91 61 L61 91 Z" fill="#f2b200"/><path d="M50 80 L45 96 L61 91" fill="#f2b200"/><path d="M74 56 L85 67" stroke-width="4"/></g></g>
+<text x="130" y="580.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Work copy</text>
+<text x="130" y="606.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">pora_work/, you edit</text>
+<rect x="320.0" y="86.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(339.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6 L94 50 L50 94 L6 50 Z"/><path d="M38 38 C38 24 62 24 62 38 C62 48 50 48 50 58" stroke-width="6"/><circle cx="50" cy="71" r="4.5" fill="#fff" stroke="none"/></g></g>
+<text x="380" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Compare blocks</text>
+<text x="380" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">tools/pora_check.py</text>
+<rect x="320.0" y="420.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(339.2 439.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 30 H92" stroke-width="4"/><path d="M22 46 L36 56 L22 66 M44 68 H66"/></g></g>
+<text x="380" y="580.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Run headless</text>
+<text x="380" y="606.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">pora-run, with outputs</text>
+<rect x="580.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(596.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8 H60 L80 28 V92 H20 Z M60 8 V28 H80"/><path d="M32 44 H68 M32 58 H68 M32 72 H56" stroke-width="4"/></g></g>
+<text x="630" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Status</text>
+<text x="630" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">STATUS.md, status.json</text>
+<rect x="320.0" y="742.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(339.2 761.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L90 28 V72 L50 92 L10 72 V28 Z M10 28 L50 48 L90 28 M50 48 V92"/><path d="M30 18 L70 38 V54" stroke-width="4"/></g></g>
+<text x="380" y="902.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">pixi env pora</text>
+<text x="380" y="928.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Python 3.11</text>
+</svg>

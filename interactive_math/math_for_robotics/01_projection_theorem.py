@@ -165,6 +165,123 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Orthogonal: inner product zero",
+         r"Two vectors $u$ and $v$ are orthogonal when $\langle u, v\rangle = 0$."),
+        ("T2", "An inner product is linear",
+         r"An inner product is linear in each slot: $\langle a u + b v, y\rangle = a\langle u, y\rangle + b\langle v, y\rangle$."),
+        ("T3", "Length from the inner product",
+         r"The squared length of a vector is its inner product with itself: $\lVert u\rVert^2 = \langle u, u\rangle$."),
+        ("T4", "Floats round at 2.2e-16",
+         r"A 64-bit float has the machine epsilon $\varepsilon = 2^{-52} \approx 2.2 \times 10^{-16}$: the gap from 1 to the next float."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("P", "Pythagoras for orthogonal parts", ["T1", "T2", "T3"]),
+        ("B", "Orthogonal error is the shortest", ["P"]),
+        ("N", "Normal equations from orthogonality", ["B", "T2"]),
+        ("K", "Monomials make G ill conditioned", ["N", "T4"]),
+        ("L", "Legendre basis keeps the digits", ["K"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "What is the dot product of u = (1, 2) and v = (2, -1)?",
+         "0", ["4", "The vector (2, -2)"],
+         r"Multiply entry by entry, then add: $1 \cdot 2 + 2 \cdot (-1) = 0$. So $u$ and $v$ are orthogonal. "
+         "The vector (2, -2) stops before the sum, and 4 drops the sign. "
+         "If this was new, read [Gram-Schmidt and QR](../linear_algebra/04_gram_schmidt_qr.py), section 1."),
+        ("footing", "Least squares solves AᵀA x = Aᵀb. What does this say about the residual r = b - A x?",
+         "It is orthogonal to every column of A",
+         ["It is orthogonal to every row of A", "It is zero in every entry"],
+         r"$A^\top r = 0$ lists the dot product of $r$ with each column of $A$. "
+         "With more readings than unknowns, $r$ is not zero. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 1."),
+        ("footing", "A symmetric matrix has the eigenvalues 100 and 0.01. What is its condition number?",
+         "10,000", ["100", "99.99", "0.0001"],
+         r"$\kappa = \lambda_{\max} / \lambda_{\min} = 100 / 0.01 = 10{,}000$. The answer 100 reads off the largest eigenvalue alone. "
+         "If this was new, read [Least squares](../foundations/07_least_squares.py), section 3."),
+        (1, "The best fit has the squared error 9. A rival m differs from it by a polynomial g of M "
+            "with squared length 16. What is the squared error of m?",
+         "25", ["49", "16", "7"],
+         r"The polynomial $g$ lies in $M$, so it is orthogonal to the error $e$ (T1). "
+         r"Pythagoras gives $9 + 16 = 25$. The answer 49 adds the lengths $3 + 4$ first, as if $e$ and $g$ pointed the same way."),
+        (1, "You raise the weight a from 0 to 20 at degree 3. Where does the largest error of the best fit shrink?",
+         "On the right half of the interval",
+         ["On the left half of the interval", "Nowhere, the best fit stays the same"],
+         r"A large $a$ makes errors at large angles cost more. The largest error on the right half falls from 0.00269 to 0.00177. "
+         r"On the left half it grows from 0.00226 to 0.00505. "
+         r"A new inner product means a new meaning of closest, so $\hat f$ changes."),
+        (2, "Monomials and Legendre polynomials span the same M. In exact arithmetic, how do their best fits compare?",
+         "They are the same polynomial",
+         ["The Legendre fit is closer to sin", "The monomial fit is closer to sin"],
+         r"The projection depends only on $M$ and the inner product (section 1). "
+         r"The basis changes only $G$ and the arithmetic path. The Legendre route wins only in floating point."),
+        (2, "You shorten the interval from pi/2 to 0.5 and keep the monomials. What happens to the condition number of G at degree 8?",
+         "It grows", ["It shrinks", "It stays the same"],
+         r"With $w = 1$, $G_{ij} = T^{i+j+1}/(i+j+1)$ on $[0, T]$. For a small $T$ these entries span many more powers of ten. "
+         r"At degree 8, $\kappa(G)$ rises from $3.5 \times 10^{11}$ to $1.6 \times 10^{15}$. "
+         "The answer 'It stays the same' assumes that the interval does not enter G."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_quadrature_gram_matches_the_closed_form():
     # <theta^i, theta^j>_w with w = 1 + a theta / T is T^(i+j+1) / (i+j+1) + a T^(i+j+1) / (i+j+2). Exact, no chance.
     tmax, a = 1.3, 2.5
@@ -250,6 +367,51 @@ def test_orthogonal_basis_keeps_digits_that_monomials_lose():
     assert all(20.0 < rows[n + 1]["kappa"] / rows[n]["kappa"] < 45.0 for n in range(2, 14))  # growth per degree
 
 
+@app.function
+def test_quiz_answers():
+    # Footing: a dot product, the residual of least squares, a condition number.
+    assert float(np.dot([1.0, 2.0], [2.0, -1.0])) == 0.0
+    A = np.column_stack([np.ones(6), np.arange(6.0)])
+    b = np.array([1.0, 2.5, 2.9, 4.2, 4.8, 6.3])
+    r = b - A @ np.linalg.lstsq(A, b, rcond=None)[0]
+    assert np.allclose(A.T @ r, 0.0, atol=1e-12) and np.linalg.norm(r) > 0.1
+    assert abs(np.linalg.cond(np.diag([100.0, 0.01])) - 1e4) < 1e-6
+    # Section 1: Pythagoras with the real error e (scaled to squared length 9) and a rival g of M (scaled to 16).
+    tmax, a = math.pi / 2, 2.0
+    fit = best_polynomial(3, a)
+    nodes, qw = fit["nodes"], fit["qw"]
+    e = 3.0 * fit["e"] / math.sqrt(error_norm2(fit["e"], nodes, qw, a, tmax))
+    g = poly_eval([0.3, -1.0, 0.5, 0.2], nodes)
+    g = 4.0 * g / math.sqrt(error_norm2(g, nodes, qw, a, tmax))
+    assert abs(error_norm2(e - g, nodes, qw, a, tmax) - 25.0) < 1e-9
+    # Section 1: the weight a = 20 moves error from the right half to the left half (degree 3).
+    xs = np.linspace(0.0, tmax, 241)
+    half = {}
+    for w in (0.0, 20.0):
+        err = np.abs(np.sin(xs) - poly_eval(best_polynomial(3, w)["alpha"], xs))
+        half[w] = (float(np.max(err[xs <= tmax / 2])), float(np.max(err[xs > tmax / 2])))
+    assert abs(half[0.0][1] - 0.00269) < 5e-6 and abs(half[20.0][1] - 0.00177) < 5e-6
+    assert abs(half[0.0][0] - 0.00226) < 5e-6 and abs(half[20.0][0] - 0.00505) < 5e-6
+    # Section 2: both bases give the same fit at low degree; a short interval raises kappa(G) at degree 8.
+    rows = {r["n"]: r for r in fit_errors(6, tmax)}
+    assert all(abs(rows[n]["mono"] / rows[n]["legendre"] - 1.0) < 1e-6 for n in range(1, 7))
+    k_long, k_short = fit_errors(8, tmax)[-1]["kappa"], fit_errors(8, 0.5)[-1]["kappa"]
+    assert abs(k_long / 3.5e11 - 1.0) < 0.02 and abs(k_short / 1.6e15 - 1.0) < 0.03
+    # T4: machine epsilon of a 64-bit float.
+    assert np.finfo(float).eps == 2.0 ** -52
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -292,15 +454,62 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The best approximation leaves an error orthogonal to $M$
 
+    Which cubic is closest to $\sin$? The word "closest" needs a length for functions.
     The continuous functions on $[0, \pi/2]$ form a vector space, and $\langle \cdot, \cdot \rangle_w$ is an inner product on it.
-    So lengths and right angles make sense for functions.
-    The projection theorem: for each $f$ there is exactly one closest $\hat f \in M$.
+    So lengths (T3) and right angles (T1) make sense for functions.
+    On a table, the nearest point to a pencil tip is the foot of the perpendicular. Does the same hold for functions?
+    It does. The projection theorem: for each $f$ there is exactly one closest $\hat f \in M$.
     It is the one element of $M$ whose error $e = f - \hat f$ is orthogonal to all of $M$.
-    Write $\hat f = \sum_j \alpha_j \theta^j$ and ask $\langle e, \theta^i \rangle_w = 0$ for each $i$.
-    This gives the normal equations $G\,\alpha = \beta$ with $G_{ij} = \langle \theta^i, \theta^j\rangle_w$ and $\beta_i = \langle \sin, \theta^i \rangle_w$.
+    Pythagoras (T1 to T3) shows why: any other element adds an orthogonal part to the error.
+    How do we find $\hat f$? Write $\hat f = \sum_j \alpha_j \theta^j$ and ask $\langle e, \theta^i \rangle_w = 0$ for each $i$.
+    Linearity (T2) turns these conditions into the normal equations $G\,\alpha = \beta$.
+    Here $G_{ij} = \langle \theta^i, \theta^j\rangle_w$ and $\beta_i = \langle \sin, \theta^i \rangle_w$.
     Source: textbook Lemma 3.29 (page 51), Theorem 3.36 (page 53) and Summary 3.42 (page 54).
 
     Drag the colored numbers sideways. Click a number to type a value.
@@ -420,15 +629,31 @@ def _(approx, fit1, mo, pyth):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_projection = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_projection])
+    return (check_projection,)
+
+
+@app.cell(hide_code=True)
+def _(check_projection, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_projection.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 2. The choice of basis decides the rounding
 
-    The normal equations hold for every basis of $M$, but the Gram matrix $G$ depends on the basis.
+    Section 1 gives the normal equations for every basis of $M$. Which basis should the computer use?
+    In exact arithmetic every basis gives the same $\hat f$. In 64-bit floating point they do not.
+    A 64-bit float rounds at $\varepsilon \approx 2.2 \times 10^{-16}$ (T4), and the rounding depends on the basis.
+    The Gram matrix $G$ depends on the basis.
     For the monomials $1, \theta, \dots, \theta^n$ the matrix $G$ is close to a Hilbert matrix.
-    Its condition number $\kappa(G) = \lambda_{\max}/\lambda_{\min}$ grows fast with $n$.
+    Its condition number $\kappa(G) = \lambda_{\max}/\lambda_{\min}$ grows fast with $n$, and the solve loses digits.
+    Can a basis make $G$ easy? If the basis vectors are orthogonal (T1), every entry off the diagonal is zero.
     Gram-Schmidt turns the monomials into orthogonal polynomials: on an interval, the shifted Legendre polynomials.
     Then $G$ is diagonal, and each coefficient is one division: $\alpha_j = \beta_j / G_{jj}$.
-    In exact arithmetic both bases give the same $\hat f$. In 64-bit floating point they do not.
     Source: textbook Example 3.22 (page 49) runs Gram-Schmidt on $1, t, t^2$ in $C[0, 1]$.
     """)
     return
@@ -539,22 +764,39 @@ def _(basis, errs, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_basis = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_basis])
+    return (check_basis,)
+
+
+@app.cell(hide_code=True)
+def _(check_basis, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_basis.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Proof idea: the orthogonal error is the shortest one": mo.md(r"""
+            Why split the error? We want to compare a rival with $\hat f$, so we isolate the part where they differ.
             Take any rival $m \in M$ and split its error: $f - m = (f - \hat f) + (\hat f - m)$.
-            The second part lies in $M$, so it is orthogonal to $e = f - \hat f$.
+            The second part lies in $M$, so it is orthogonal to $e = f - \hat f$ (T1).
+            Why Pythagoras? Expand the square with T2 and T3: the cross term $2\langle e, \hat f - m\rangle$ is zero.
             Pythagoras gives $\lVert f - m\rVert^2 = \lVert e\rVert^2 + \lVert \hat f - m\rVert^2 \ge \lVert e\rVert^2$.
             Equality holds only for $m = \hat f$. So the orthogonal error is the unique shortest one.
-            The other direction: an error with a part along some unit vector $u \in M$ is not the shortest.
+            Why is orthogonality also necessary? An error with a part along some unit vector $u \in M$ is not the shortest.
             Move the candidate by that part, and the squared error falls by $\langle e, u\rangle^2$.
             Tests: `test_pythagoras_for_rivals` and `test_no_line_on_a_grid_beats_the_projection`.
             Source: textbook Lemma 3.29 with Claims 3.30 and 3.31 (pages 51 and 52).
             """),
             "Derivation: from orthogonality to the normal equations": mo.md(r"""
+            Why test only the basis vectors? $M$ has infinitely many elements, but each one is a sum of basis vectors.
+            By linearity (T2), an error orthogonal to each basis vector is orthogonal to every sum of them.
             Put $\hat f = \sum_j \alpha_j y_j$ for a basis $y_0, \dots, y_d$ of $M$.
-            Orthogonality to $M$ means orthogonality to each basis vector: $\langle f - \sum_j \alpha_j y_j,\ y_i\rangle = 0$.
-            Pull the sum out of the inner product: $\sum_j \alpha_j \langle y_j, y_i\rangle = \langle f, y_i\rangle$.
+            Orthogonality to $M$ then means orthogonality to each basis vector: $\langle f - \sum_j \alpha_j y_j,\ y_i\rangle = 0$.
+            Pull the sum out of the inner product (T2): $\sum_j \alpha_j \langle y_j, y_i\rangle = \langle f, y_i\rangle$.
             That is $G\,\alpha = \beta$ with $G_{ij} = \langle y_i, y_j\rangle$ and $\beta_i = \langle f, y_i \rangle$.
             $G$ is invertible exactly when the $y_j$ are linearly independent (textbook Proposition 3.41, page 54).
             For monomials and $w = 1 + a\,\theta/\theta_{\max}$, each entry has a closed form.
@@ -562,6 +804,7 @@ def _(mo):
             The test `test_projection_matches_a_dense_weighted_lstsq` solves the same problem as least squares on 200,001 samples.
             """),
             "Derivation: Gram-Schmidt on the monomials": mo.md(r"""
+            Why orthogonalize? An orthogonal basis makes $G$ diagonal (T1), so each coefficient needs one division and no solve.
             Gram-Schmidt keeps the span of the first $k$ vectors and makes them orthogonal, one vector at a time.
             Each new vector loses its parts along the vectors before it.
             On $[0, \theta_{\max}]$ with $w = 1$ the result is the shifted Legendre polynomials $P_j(2\theta/\theta_{\max} - 1)$.

@@ -128,16 +128,11 @@ LeRobot 0.7 loads the BF16 packages. The `fp8r` package needs the flux-action co
 
 ### 3.5 The loop
 
-```mermaid
-flowchart LR
-  C1["collect1<br/>scripted expert, CPU"] --> T1["train1<br/>LoRA, 4 GPUs"]
-  T1 --> E1["eval1<br/>test + mining seeds"]
-  E1 -->|failed mining seeds| C2["collect2<br/>round 1 + failure demos"]
-  E1 -->|same count, fresh seeds| CTRL["control<br/>random demos + LoRA + eval"]
-  C2 --> T2["train2<br/>LoRA, 4 GPUs"]
-  T2 --> E2["eval2<br/>test seeds"]
-  T2 --> SRV["serve<br/>WebSocket gateway<br/>sync, rt 0/50/150 ms"]
-```
+<p align="center">
+  <img src="assets/flow_vla-flux3-action-loop.png" alt="collect1 records scripted expert demonstrations on the CPU. train1 trains a LoRA on 4 GPUs. eval1 runs the test seeds and the mining seeds. The failed mining seeds go to collect2: round 1 plus failure demonstrations. The control arm takes the same count of fresh seeds: random demonstrations, a LoRA and an evaluation. train2 trains a LoRA on 4 GPUs; eval2 runs the test seeds, and serve puts the adapter behind a WebSocket gateway (sync, rt 0, 50 and 150 ms)." width="920">
+</p>
+
+*Read the top row from left to right. The arrow under eval1 starts the control arm with the same count of fresh seeds; train2 feeds both eval2 and the gateway.*
 
 The control arm adds the same number of demonstrations on fresh random seeds.
 The difference between the two round-2 adapters measures the value of failure-driven selection.

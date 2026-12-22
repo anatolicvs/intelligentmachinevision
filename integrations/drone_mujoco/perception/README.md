@@ -38,20 +38,11 @@ What the runs measured:
 
 ### 1.2 Stage map
 
-```mermaid
-flowchart LR
-  S["scene/course.py<br/>X2 + 3 gates"] --> P1["part 1: camera model<br/>K, MuJoCo to OpenCV"]
-  S --> P2["part 2: calibration<br/>checkerboard, distortion"]
-  S --> P3["part 3: frames<br/>SE(3), quaternions"]
-  S --> P4["part 4: features<br/>ORB, SIFT, E, H"]
-  S --> P5["part 5: gate pose<br/>colour detector + PnP"]
-  S --> D["part 6 data<br/>domain randomization<br/>background provider"]
-  D --> T["part 6 sweep (GPU)<br/>135 runs, 3 jobs"]
-  T --> O["part 7 export<br/>ONNX + JSON"]
-  O --> E["edge and ROS 2 stages<br/>(other folders)"]
-  P1 --> P5
-  P3 --> P4
-```
+<p align="center">
+  <img src="assets/flow_int-drone-perception-stages.png" alt="scene/course.py builds the X2 drone and 3 gates. Every part starts from this scene: part 1, the camera model (K, MuJoCo to OpenCV); part 2, calibration (checkerboard, distortion); part 3, frames (SE(3), quaternions); part 4, features (ORB, SIFT, E, H), which also uses part 3; part 5, the gate pose (colour detector and PnP), which also uses part 1; and the data of part 6 (domain randomization and a background provider). The part 6 sweep trains on the GPU: 135 runs in 3 jobs. Part 7 exports ONNX and JSON for the edge and ROS 2 stages in other folders." width="920">
+</p>
+
+*Read the scene first: it feeds all parts in the middle row. The arrow under the row joins part 1 to part 5; part 6 turns down and the bottom row runs from right to left.*
 
 ### 1.3 Source rule
 
@@ -103,13 +94,11 @@ A claim about the scene names the file and the line.
 
 The frames of one camera image:
 
-```mermaid
-flowchart LR
-  W["world W<br/>z up"] -- "T_WB<br/>freejoint qpos (wxyz)" --> B["body B<br/>X2"]
-  B -- "T_BC<br/>pos, xyaxes of camera 'front'" --> C["MuJoCo camera C<br/>-z forward, y up"]
-  C -- "diag(1, -1, -1)" --> O["OpenCV camera<br/>+z forward, y down"]
-  O -- "K" --> P["pixel (u, v)<br/>centres at integers"]
-```
+<p align="center">
+  <img src="assets/flow_int-drone-perception-frames.png" alt="The world frame W has z up. T_WB, from the freejoint qpos (wxyz), gives the body frame B of the X2. T_BC, from pos and xyaxes of the camera 'front', gives the MuJoCo camera frame C: -z forward, y up. diag(1, -1, -1) turns it into the OpenCV camera frame: +z forward, y down. K maps it to the pixel (u, v), with pixel centres at integers." width="920">
+</p>
+
+*Read from left to right: each arrow names the transform from one frame to the next.*
 
 ## 4. Prerequisites
 

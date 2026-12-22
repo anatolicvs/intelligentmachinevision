@@ -1,0 +1,134 @@
+{
+ "scan": "third_party/vggt/examples/kitchen",
+ "stages": {
+  "capture.images": {
+   "result": {
+    "frames": 25,
+    "width": 779,
+    "height": 520,
+    "trajectory": null,
+    "depth": false,
+    "intrinsics": "guess",
+    "source": "images"
+   },
+   "seconds": 1.2
+  },
+  "poses.colmap": {
+   "result": {
+    "registered": 24,
+    "frames": 25,
+    "points": 1905,
+    "mean_reprojection_error_px": 0.35934478819511245,
+    "camera_model": "PINHOLE",
+    "focal_px": 808.8805256953618,
+    "pycolmap": "3.12.6"
+   },
+   "seconds": 3.2
+  },
+  "metric.mono_depth": {
+   "result": {
+    "scale": 0.18582759873337015,
+    "ratio_mad_rel": 0.09631348528721945,
+    "floor_source": "table_height_prior",
+    "support_heights_m": [
+     0.75
+    ],
+    "up_correction_deg": 7.2864268189891455
+   },
+   "seconds": 50.4
+  },
+  "recon.gsplat": {
+   "result": {
+    "fit_seconds": 62.78098600404337,
+    "n_gaussians": 886298,
+    "psnr_mean": 19.00307557419315,
+    "ssim_mean": 0.6741416454315186,
+    "depth_absrel_mean": 0.08083747699856758,
+    "gpu": "NVIDIA H200 NVL"
+   },
+   "seconds": 68.0
+  },
+  "segment.florence_sam2": {
+   "result": {
+    "frames": 24,
+    "found_per_label": {
+     "wooden table": 24,
+     "yellow lego bulldozer": 24
+    }
+   },
+   "seconds": 106.8
+  },
+  "assets.hull": {
+   "result": {
+    "objects": 2,
+    "skipped": 0,
+    "depth": "metric_stage"
+   },
+   "seconds": 0.9
+  },
+  "physics.table": {
+   "result": {
+    "objects": 2
+   },
+   "seconds": 0.0
+  },
+  "curate.geometric": {
+   "result": {
+    "movable": 1,
+    "targets": 1
+   },
+   "seconds": 0.0
+  },
+  "export.mujoco_urdf": {
+   "result": {
+    "bodies": 1,
+    "all_stable": true,
+    "max_shift_m": 5.260133162762284e-06
+   },
+   "seconds": 0.1
+  }
+ },
+ "assets": [
+  {
+   "name": "wooden_table",
+   "points_raw": 1809335,
+   "points": 55479,
+   "extent_m": [
+    1.3960070296519336,
+    0.7855812994249923,
+    0.0914050495676807
+   ],
+   "volume_m3": 0.6735694266169941
+  },
+  {
+   "name": "lego_bulldozer",
+   "points_raw": 1102958,
+   "points": 155822,
+   "extent_m": [
+    0.3558298713548602,
+    0.3119611639497956,
+    0.1916654006268559
+   ],
+   "volume_m3": 0.007334963569651629
+  }
+ ],
+ "settle": {
+  "seconds": 5.0,
+  "timestep": 0.002,
+  "bodies": [
+   {
+    "body": "lego_bulldozer",
+    "shift_m": 5.260133162762284e-06,
+    "turn_deg": 0.0010963610539843002,
+    "start_penetration_m": 1.2016980299713742e-07,
+    "stable": true
+   }
+  ],
+  "all_stable": true,
+  "thresholds": {
+   "shift_m": 0.005,
+   "turn_deg": 3.0,
+   "start_penetration_m": 0.002
+  }
+ }
+}

@@ -1,0 +1,1968 @@
+{
+ "meta": {
+  "kind": "quantization",
+  "job": "26322046",
+  "node": "node-46e5",
+  "python": "3.12.16",
+  "date_utc": "2026-12-19T01:01:54Z",
+  "submodule_commit": "5d08bfc05fd8be79cfcd8481ade6a800cdb9242b",
+  "numpy": "2.5.5",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_memory_gib": 79.25,
+  "sm_count": 108
+ },
+ "settings": {
+  "d": 384,
+  "layers": 6,
+  "heads": 6,
+  "ctx": 256,
+  "batch": 128,
+  "steps": 2000,
+  "lr": 0.001,
+  "train_seconds": 61.395312547683716,
+  "params": 10795841,
+  "seed": 1,
+  "best_step": 800,
+  "eval_every": 100,
+  "curve_step_train_val": [
+   [
+    100,
+    2.4545974731445312,
+    2.4837881326675415
+   ],
+   [
+    200,
+    2.218616008758545,
+    2.2339364886283875
+   ],
+   [
+    300,
+    1.73627507686615,
+    1.885793775320053
+   ],
+   [
+    400,
+    1.5331974029541016,
+    1.7158625572919846
+   ],
+   [
+    500,
+    1.4328265190124512,
+    1.6352336555719376
+   ],
+   [
+    600,
+    1.3307504653930664,
+    1.57907135784626
+   ],
+   [
+    700,
+    1.23681640625,
+    1.5473638325929642
+   ],
+   [
+    800,
+    1.1978700160980225,
+    1.5337573885917664
+   ],
+   [
+    900,
+    1.1589488983154297,
+    1.5394818484783173
+   ],
+   [
+    1000,
+    1.1265404224395752,
+    1.5524016171693802
+   ],
+   [
+    1100,
+    1.0558972358703613,
+    1.5781892389059067
+   ],
+   [
+    1200,
+    0.9898332357406616,
+    1.6166069358587265
+   ],
+   [
+    1300,
+    0.9108312129974365,
+    1.6676285713911057
+   ],
+   [
+    1400,
+    0.8848204612731934,
+    1.7241121679544449
+   ],
+   [
+    1500,
+    0.8088135719299316,
+    1.7992450445890427
+   ],
+   [
+    1600,
+    0.7540730834007263,
+    1.866789922118187
+   ],
+   [
+    1700,
+    0.7207036018371582,
+    1.9093274474143982
+   ],
+   [
+    1800,
+    0.6819280982017517,
+    1.9493243843317032
+   ],
+   [
+    1900,
+    0.68315589427948,
+    1.9601466059684753
+   ],
+   [
+    2000,
+    0.6869372725486755,
+    1.9628334194421768
+   ]
+  ],
+  "linear_params": 10641792,
+  "text": "tiny Shakespeare (public domain), 90 % train, 10 % validation",
+  "quantized": "weights of all Linear layers, symmetric, scale = max|w| / (2^(b-1) - 1)",
+  "eval_batches": 40
+ },
+ "fp32_val_loss": 1.5550641804933547,
+ "rows": [
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "val_loss": 1.5548396080732345,
+   "delta_val_loss": -0.00022457242012019485,
+   "weight_mse": 1.5876191352359768e-07,
+   "uniform_noise_mse": 1.5880700625902e-07,
+   "n_scales": 25,
+   "weight_bytes": 10641842.0
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "val_loss": 1.5552442997694016,
+   "delta_val_loss": 0.00018011927604688616,
+   "weight_mse": 5.06205783800099e-08,
+   "uniform_noise_mse": 5.069913944855009e-08,
+   "n_scales": 20801,
+   "weight_bytes": 10683394.0
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "val_loss": 1.5820198506116867,
+   "delta_val_loss": 0.026955670118331998,
+   "weight_mse": 5.224127336745226e-05,
+   "uniform_noise_mse": 5.2273432733708823e-05,
+   "n_scales": 25,
+   "weight_bytes": 5320946.0
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "val_loss": 1.565868854522705,
+   "delta_val_loss": 0.01080467402935037,
+   "weight_mse": 1.6646038292529632e-05,
+   "uniform_noise_mse": 1.6688294289095195e-05,
+   "n_scales": 20801,
+   "weight_bytes": 5362498.0
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "val_loss": 1.5613926023244857,
+   "delta_val_loss": 0.006328421831131026,
+   "weight_mse": 1.0497590934259216e-05,
+   "uniform_noise_mse": 1.0656730565482746e-05,
+   "n_scales": 166278,
+   "weight_bytes": 5653452.0
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "val_loss": 1.6308202922344208,
+   "delta_val_loss": 0.07575611174106611,
+   "weight_mse": 9.103277674719046e-05,
+   "uniform_noise_mse": 9.08584911295183e-05,
+   "n_scales": 20801,
+   "weight_bytes": 4032274.0
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "val_loss": 3.1895242273807525,
+   "delta_val_loss": 1.6344600468873978,
+   "weight_mse": 0.0007075552749686295,
+   "uniform_noise_mse": 0.0008177264201656645,
+   "n_scales": 20801,
+   "weight_bytes": 2702050.0
+  }
+ ],
+ "layers": [
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.0.qkv",
+   "numel": 442368,
+   "mse": 3.152117926674691e-07,
+   "uniform_noise_mse": 3.155493201678154e-07,
+   "weight_var": 0.0014228711370378733
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.0.proj",
+   "numel": 147456,
+   "mse": 2.0743276252233045e-07,
+   "uniform_noise_mse": 2.0802531088793918e-07,
+   "weight_var": 0.0011742250062525272
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.0.fc1",
+   "numel": 589824,
+   "mse": 9.665078692933093e-08,
+   "uniform_noise_mse": 9.671205511232814e-08,
+   "weight_var": 0.0011056327493861318
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.0.fc2",
+   "numel": 589824,
+   "mse": 5.5859736391994375e-08,
+   "uniform_noise_mse": 5.582159270109407e-08,
+   "weight_var": 0.00038526448770426214
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.1.qkv",
+   "numel": 442368,
+   "mse": 2.656833828496019e-07,
+   "uniform_noise_mse": 2.6569156675101065e-07,
+   "weight_var": 0.0016018366441130638
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.1.proj",
+   "numel": 147456,
+   "mse": 1.3299923296017369e-07,
+   "uniform_noise_mse": 1.3316588629259684e-07,
+   "weight_var": 0.0013376851566135883
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.1.fc1",
+   "numel": 589824,
+   "mse": 1.4745495491297334e-07,
+   "uniform_noise_mse": 1.4752330802868842e-07,
+   "weight_var": 0.0011658323928713799
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.1.fc2",
+   "numel": 589824,
+   "mse": 6.567992727468663e-08,
+   "uniform_noise_mse": 6.569297359465122e-08,
+   "weight_var": 0.00037792534567415714
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.2.qkv",
+   "numel": 442368,
+   "mse": 1.7349235292840604e-07,
+   "uniform_noise_mse": 1.7356202105731043e-07,
+   "weight_var": 0.0014165337197482586
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.2.proj",
+   "numel": 147456,
+   "mse": 1.0374079550956594e-07,
+   "uniform_noise_mse": 1.0370265369104585e-07,
+   "weight_var": 0.0012592643033713102
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.2.fc1",
+   "numel": 589824,
+   "mse": 1.423781128551127e-07,
+   "uniform_noise_mse": 1.4225538651057168e-07,
+   "weight_var": 0.001225201296620071
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.2.fc2",
+   "numel": 589824,
+   "mse": 8.580263965995982e-08,
+   "uniform_noise_mse": 8.57352916092077e-08,
+   "weight_var": 0.00039018981624394655
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.3.qkv",
+   "numel": 442368,
+   "mse": 2.0131264477640798e-07,
+   "uniform_noise_mse": 2.0135073784811354e-07,
+   "weight_var": 0.0014623767929151654
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.3.proj",
+   "numel": 147456,
+   "mse": 1.4169781081818655e-07,
+   "uniform_noise_mse": 1.4174071469312337e-07,
+   "weight_var": 0.0012309729354456067
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.3.fc1",
+   "numel": 589824,
+   "mse": 1.9159487862907554e-07,
+   "uniform_noise_mse": 1.915855278623344e-07,
+   "weight_var": 0.0012991034891456366
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.3.fc2",
+   "numel": 589824,
+   "mse": 1.217415217524831e-07,
+   "uniform_noise_mse": 1.2180428398902877e-07,
+   "weight_var": 0.000417050818214193
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.4.qkv",
+   "numel": 442368,
+   "mse": 1.8738549556474027e-07,
+   "uniform_noise_mse": 1.8773991522739255e-07,
+   "weight_var": 0.0014076045481488109
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.4.proj",
+   "numel": 147456,
+   "mse": 1.0932200922297852e-07,
+   "uniform_noise_mse": 1.092175714880919e-07,
+   "weight_var": 0.0011371508007869124
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.4.fc1",
+   "numel": 589824,
+   "mse": 2.3144151839460392e-07,
+   "uniform_noise_mse": 2.3137056564276097e-07,
+   "weight_var": 0.0013226385926827788
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.4.fc2",
+   "numel": 589824,
+   "mse": 9.475578366391346e-08,
+   "uniform_noise_mse": 9.474945162862995e-08,
+   "weight_var": 0.00042664093780331314
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.5.qkv",
+   "numel": 442368,
+   "mse": 2.045568834319056e-07,
+   "uniform_noise_mse": 2.0441904235659803e-07,
+   "weight_var": 0.0014436413766816258
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.5.proj",
+   "numel": 147456,
+   "mse": 1.1338089223045245e-07,
+   "uniform_noise_mse": 1.1367230426516532e-07,
+   "weight_var": 0.0011071888729929924
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.5.fc1",
+   "numel": 589824,
+   "mse": 2.7315340389577614e-07,
+   "uniform_noise_mse": 2.732689190672784e-07,
+   "weight_var": 0.0013960106298327446
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.5.fc2",
+   "numel": 589824,
+   "mse": 1.371269604533154e-07,
+   "uniform_noise_mse": 1.3714936103950638e-07,
+   "weight_var": 0.0004977470962330699
+  },
+  {
+   "bits": 8,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "head",
+   "numel": 24960,
+   "mse": 1.8709351934376173e-07,
+   "uniform_noise_mse": 1.8815247508324527e-07,
+   "weight_var": 0.002212535822764039
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.qkv",
+   "numel": 442368,
+   "mse": 6.945694508431188e-08,
+   "uniform_noise_mse": 6.954683386907879e-08,
+   "weight_var": 0.0014228711370378733
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.proj",
+   "numel": 147456,
+   "mse": 5.490806387342673e-08,
+   "uniform_noise_mse": 5.5051581620319706e-08,
+   "weight_var": 0.0011742250062525272
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.fc1",
+   "numel": 589824,
+   "mse": 4.2050757542710926e-08,
+   "uniform_noise_mse": 4.212599509043235e-08,
+   "weight_var": 0.0011056327493861318
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.fc2",
+   "numel": 589824,
+   "mse": 2.4150315525162114e-08,
+   "uniform_noise_mse": 2.4218168053681272e-08,
+   "weight_var": 0.00038526448770426214
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.qkv",
+   "numel": 442368,
+   "mse": 7.799815904263596e-08,
+   "uniform_noise_mse": 7.813282214027797e-08,
+   "weight_var": 0.0016018366441130638
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.proj",
+   "numel": 147456,
+   "mse": 5.80819232709473e-08,
+   "uniform_noise_mse": 5.794979183071825e-08,
+   "weight_var": 0.0013376851566135883
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.fc1",
+   "numel": 589824,
+   "mse": 4.5257479541760404e-08,
+   "uniform_noise_mse": 4.538366283987175e-08,
+   "weight_var": 0.0011658323928713799
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.fc2",
+   "numel": 589824,
+   "mse": 2.674903853971955e-08,
+   "uniform_noise_mse": 2.6813109220778838e-08,
+   "weight_var": 0.00037792534567415714
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.qkv",
+   "numel": 442368,
+   "mse": 6.67070096938005e-08,
+   "uniform_noise_mse": 6.682532656238562e-08,
+   "weight_var": 0.0014165337197482586
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.proj",
+   "numel": 147456,
+   "mse": 5.1091419095428137e-08,
+   "uniform_noise_mse": 5.12257329326104e-08,
+   "weight_var": 0.0012592643033713102
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.fc1",
+   "numel": 589824,
+   "mse": 5.0145352759045636e-08,
+   "uniform_noise_mse": 5.026798274283644e-08,
+   "weight_var": 0.001225201296620071
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.fc2",
+   "numel": 589824,
+   "mse": 2.9947301527499803e-08,
+   "uniform_noise_mse": 3.0008958453122566e-08,
+   "weight_var": 0.00039018981624394655
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.qkv",
+   "numel": 442368,
+   "mse": 6.888065939847365e-08,
+   "uniform_noise_mse": 6.910524872582388e-08,
+   "weight_var": 0.0014623767929151654
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.proj",
+   "numel": 147456,
+   "mse": 5.2295938246516016e-08,
+   "uniform_noise_mse": 5.245424460990175e-08,
+   "weight_var": 0.0012309729354456067
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.fc1",
+   "numel": 589824,
+   "mse": 5.5460571246612744e-08,
+   "uniform_noise_mse": 5.5534690900082086e-08,
+   "weight_var": 0.0012991034891456366
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.fc2",
+   "numel": 589824,
+   "mse": 3.5365644635021454e-08,
+   "uniform_noise_mse": 3.538746735191638e-08,
+   "weight_var": 0.000417050818214193
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.qkv",
+   "numel": 442368,
+   "mse": 6.62399841644401e-08,
+   "uniform_noise_mse": 6.63802516995674e-08,
+   "weight_var": 0.0014076045481488109
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.proj",
+   "numel": 147456,
+   "mse": 4.708224565774799e-08,
+   "uniform_noise_mse": 4.726124762938821e-08,
+   "weight_var": 0.0011371508007869124
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.fc1",
+   "numel": 589824,
+   "mse": 5.596821850417655e-08,
+   "uniform_noise_mse": 5.605393578593348e-08,
+   "weight_var": 0.0013226385926827788
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.fc2",
+   "numel": 589824,
+   "mse": 4.01524111737217e-08,
+   "uniform_noise_mse": 4.006299119998324e-08,
+   "weight_var": 0.00042664093780331314
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.qkv",
+   "numel": 442368,
+   "mse": 6.787619355463903e-08,
+   "uniform_noise_mse": 6.792425562416277e-08,
+   "weight_var": 0.0014436413766816258
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.proj",
+   "numel": 147456,
+   "mse": 4.585088930753045e-08,
+   "uniform_noise_mse": 4.596646162848381e-08,
+   "weight_var": 0.0011071888729929924
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.fc1",
+   "numel": 589824,
+   "mse": 6.119003614912799e-08,
+   "uniform_noise_mse": 6.13281065121964e-08,
+   "weight_var": 0.0013960106298327446
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.fc2",
+   "numel": 589824,
+   "mse": 5.2620471535647084e-08,
+   "uniform_noise_mse": 5.257852314958186e-08,
+   "weight_var": 0.0004977470962330699
+  },
+  {
+   "bits": 8,
+   "granularity": "channel",
+   "group": null,
+   "layer": "head",
+   "numel": 24960,
+   "mse": 9.589663818587724e-08,
+   "uniform_noise_mse": 9.577718879922345e-08,
+   "weight_var": 0.002212535822764039
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.0.qkv",
+   "numel": 442368,
+   "mse": 0.00010311332152923569,
+   "uniform_noise_mse": 0.00010386724459156517,
+   "weight_var": 0.0014228711370378733
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.0.proj",
+   "numel": 147456,
+   "mse": 6.857440894236788e-05,
+   "uniform_noise_mse": 6.847429059819532e-05,
+   "weight_var": 0.0011742250062525272
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.0.fc1",
+   "numel": 589824,
+   "mse": 3.184342131135054e-05,
+   "uniform_noise_mse": 3.18340558552396e-05,
+   "weight_var": 0.0011056327493861318
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.0.fc2",
+   "numel": 589824,
+   "mse": 1.836420597101096e-05,
+   "uniform_noise_mse": 1.8374417728080534e-05,
+   "weight_var": 0.00038526448770426214
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.1.qkv",
+   "numel": 442368,
+   "mse": 8.750135020818561e-05,
+   "uniform_noise_mse": 8.745590367606223e-05,
+   "weight_var": 0.0016018366441130638
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.1.proj",
+   "numel": 147456,
+   "mse": 4.3757157982327044e-05,
+   "uniform_noise_mse": 4.3833317959454994e-05,
+   "weight_var": 0.0013376851566135883
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.1.fc1",
+   "numel": 589824,
+   "mse": 4.862917194259353e-05,
+   "uniform_noise_mse": 4.855925377948399e-05,
+   "weight_var": 0.0011658323928713799
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.1.fc2",
+   "numel": 589824,
+   "mse": 2.1669224224751815e-05,
+   "uniform_noise_mse": 2.1623713696084276e-05,
+   "weight_var": 0.00037792534567415714
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.2.qkv",
+   "numel": 442368,
+   "mse": 5.734529622714035e-05,
+   "uniform_noise_mse": 5.713024158435427e-05,
+   "weight_var": 0.0014165337197482586
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.2.proj",
+   "numel": 147456,
+   "mse": 3.408396878512576e-05,
+   "uniform_noise_mse": 3.4135104109854666e-05,
+   "weight_var": 0.0012592643033713102
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.2.fc1",
+   "numel": 589824,
+   "mse": 4.668827023124322e-05,
+   "uniform_noise_mse": 4.6825247531204294e-05,
+   "weight_var": 0.001225201296620071
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.2.fc2",
+   "numel": 589824,
+   "mse": 2.8138449124526232e-05,
+   "uniform_noise_mse": 2.822090853805941e-05,
+   "weight_var": 0.00039018981624394655
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.3.qkv",
+   "numel": 442368,
+   "mse": 6.647224654443562e-05,
+   "uniform_noise_mse": 6.62772663418821e-05,
+   "weight_var": 0.0014623767929151654
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.3.proj",
+   "numel": 147456,
+   "mse": 4.672520299209282e-05,
+   "uniform_noise_mse": 4.665583647521198e-05,
+   "weight_var": 0.0012309729354456067
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.3.fc1",
+   "numel": 589824,
+   "mse": 6.308854062808678e-05,
+   "uniform_noise_mse": 6.306291793656308e-05,
+   "weight_var": 0.0012991034891456366
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.3.fc2",
+   "numel": 589824,
+   "mse": 3.994168946519494e-05,
+   "uniform_noise_mse": 4.009349584610295e-05,
+   "weight_var": 0.000417050818214193
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.4.qkv",
+   "numel": 442368,
+   "mse": 6.181779463076964e-05,
+   "uniform_noise_mse": 6.179708352454315e-05,
+   "weight_var": 0.0014076045481488109
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.4.proj",
+   "numel": 147456,
+   "mse": 3.582118370104581e-05,
+   "uniform_noise_mse": 3.5950412459825185e-05,
+   "weight_var": 0.0011371508007869124
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.4.fc1",
+   "numel": 589824,
+   "mse": 7.635507063241675e-05,
+   "uniform_noise_mse": 7.615869088269574e-05,
+   "weight_var": 0.0013226385926827788
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.4.fc2",
+   "numel": 589824,
+   "mse": 3.095571446465328e-05,
+   "uniform_noise_mse": 3.118803888404434e-05,
+   "weight_var": 0.00042664093780331314
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.5.qkv",
+   "numel": 442368,
+   "mse": 6.758795643690974e-05,
+   "uniform_noise_mse": 6.728723947284835e-05,
+   "weight_var": 0.0014436413766816258
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.5.proj",
+   "numel": 147456,
+   "mse": 3.729053059942089e-05,
+   "uniform_noise_mse": 3.741674684679289e-05,
+   "weight_var": 0.0011071888729929924
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.5.fc1",
+   "numel": 589824,
+   "mse": 8.982458530226722e-05,
+   "uniform_noise_mse": 8.995008970685986e-05,
+   "weight_var": 0.0013960106298327446
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "blocks.5.fc2",
+   "numel": 589824,
+   "mse": 4.498787166085094e-05,
+   "uniform_noise_mse": 4.5144531514412215e-05,
+   "weight_var": 0.0004977470962330699
+  },
+  {
+   "bits": 4,
+   "granularity": "tensor",
+   "group": null,
+   "layer": "head",
+   "numel": 24960,
+   "mse": 6.205083627719432e-05,
+   "uniform_noise_mse": 6.193288307382986e-05,
+   "weight_var": 0.002212535822764039
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.qkv",
+   "numel": 442368,
+   "mse": 2.2821393940830603e-05,
+   "uniform_noise_mse": 2.2892262928048407e-05,
+   "weight_var": 0.0014228711370378733
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.proj",
+   "numel": 147456,
+   "mse": 1.8090897356159985e-05,
+   "uniform_noise_mse": 1.812095836641095e-05,
+   "weight_var": 0.0011742250062525272
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.fc1",
+   "numel": 589824,
+   "mse": 1.384250572300516e-05,
+   "uniform_noise_mse": 1.3866330098236394e-05,
+   "weight_var": 0.0011056327493861318
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.fc2",
+   "numel": 589824,
+   "mse": 7.96257609181339e-06,
+   "uniform_noise_mse": 7.97173127628215e-06,
+   "weight_var": 0.00038526448770426214
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.qkv",
+   "numel": 442368,
+   "mse": 2.5629224182921462e-05,
+   "uniform_noise_mse": 2.5718454863276395e-05,
+   "weight_var": 0.0016018366441130638
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.proj",
+   "numel": 147456,
+   "mse": 1.8994385754922405e-05,
+   "uniform_noise_mse": 1.907494270280928e-05,
+   "weight_var": 0.0013376851566135883
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.fc1",
+   "numel": 589824,
+   "mse": 1.4879936315992381e-05,
+   "uniform_noise_mse": 1.4938634651924315e-05,
+   "weight_var": 0.0011658323928713799
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.fc2",
+   "numel": 589824,
+   "mse": 8.824838005239144e-06,
+   "uniform_noise_mse": 8.825890584121263e-06,
+   "weight_var": 0.00037792534567415714
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.qkv",
+   "numel": 442368,
+   "mse": 2.19886551349191e-05,
+   "uniform_noise_mse": 2.1996442696422808e-05,
+   "weight_var": 0.0014165337197482586
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.proj",
+   "numel": 147456,
+   "mse": 1.6847430742927827e-05,
+   "uniform_noise_mse": 1.6861629519797412e-05,
+   "weight_var": 0.0012592643033713102
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.fc1",
+   "numel": 589824,
+   "mse": 1.6547806808375753e-05,
+   "uniform_noise_mse": 1.6546373339983857e-05,
+   "weight_var": 0.001225201296620071
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.fc2",
+   "numel": 589824,
+   "mse": 9.878793207462877e-06,
+   "uniform_noise_mse": 9.877846752865587e-06,
+   "weight_var": 0.00039018981624394655
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.qkv",
+   "numel": 442368,
+   "mse": 2.267243507958483e-05,
+   "uniform_noise_mse": 2.2746909320383946e-05,
+   "weight_var": 0.0014623767929151654
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.proj",
+   "numel": 147456,
+   "mse": 1.7254749764106236e-05,
+   "uniform_noise_mse": 1.7266010434961337e-05,
+   "weight_var": 0.0012309729354456067
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.fc1",
+   "numel": 589824,
+   "mse": 1.819908356992528e-05,
+   "uniform_noise_mse": 1.8279980194437226e-05,
+   "weight_var": 0.0012991034891456366
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.fc2",
+   "numel": 589824,
+   "mse": 1.1638137038971763e-05,
+   "uniform_noise_mse": 1.1648254304470596e-05,
+   "weight_var": 0.000417050818214193
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.qkv",
+   "numel": 442368,
+   "mse": 2.175044755858835e-05,
+   "uniform_noise_mse": 2.184994040127189e-05,
+   "weight_var": 0.0014076045481488109
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.proj",
+   "numel": 147456,
+   "mse": 1.552371759316884e-05,
+   "uniform_noise_mse": 1.5556666592130664e-05,
+   "weight_var": 0.0011371508007869124
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.fc1",
+   "numel": 589824,
+   "mse": 1.838552088884171e-05,
+   "uniform_noise_mse": 1.8450896536557573e-05,
+   "weight_var": 0.0013226385926827788
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.fc2",
+   "numel": 589824,
+   "mse": 1.3160897651687264e-05,
+   "uniform_noise_mse": 1.3187265001316932e-05,
+   "weight_var": 0.00042664093780331314
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.qkv",
+   "numel": 442368,
+   "mse": 2.228616904176306e-05,
+   "uniform_noise_mse": 2.2358169774737165e-05,
+   "weight_var": 0.0014436413766816258
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.proj",
+   "numel": 147456,
+   "mse": 1.504608826508047e-05,
+   "uniform_noise_mse": 1.513047060420031e-05,
+   "weight_var": 0.0011071888729929924
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.fc1",
+   "numel": 589824,
+   "mse": 2.0104502254980616e-05,
+   "uniform_noise_mse": 2.0186959794596234e-05,
+   "weight_var": 0.0013960106298327446
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.fc2",
+   "numel": 589824,
+   "mse": 1.728604365780484e-05,
+   "uniform_noise_mse": 1.7306918364889913e-05,
+   "weight_var": 0.0004977470962330699
+  },
+  {
+   "bits": 4,
+   "granularity": "channel",
+   "group": null,
+   "layer": "head",
+   "numel": 24960,
+   "mse": 3.123773058177903e-05,
+   "uniform_noise_mse": 3.152633220699337e-05,
+   "weight_var": 0.002212535822764039
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.0.qkv",
+   "numel": 442368,
+   "mse": 1.5226272807922214e-05,
+   "uniform_noise_mse": 1.546290666698681e-05,
+   "weight_var": 0.0014228711370378733
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.0.proj",
+   "numel": 147456,
+   "mse": 1.0824920536833815e-05,
+   "uniform_noise_mse": 1.1024185765999615e-05,
+   "weight_var": 0.0011742250062525272
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.0.fc1",
+   "numel": 589824,
+   "mse": 9.930019587045535e-06,
+   "uniform_noise_mse": 1.0080891933818678e-05,
+   "weight_var": 0.0011056327493861318
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.0.fc2",
+   "numel": 589824,
+   "mse": 4.133246875426266e-06,
+   "uniform_noise_mse": 4.193645224045027e-06,
+   "weight_var": 0.00038526448770426214
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.1.qkv",
+   "numel": 442368,
+   "mse": 1.7294602002948523e-05,
+   "uniform_noise_mse": 1.7527503067813162e-05,
+   "weight_var": 0.0016018366441130638
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.1.proj",
+   "numel": 147456,
+   "mse": 1.2735832569887862e-05,
+   "uniform_noise_mse": 1.2936877082449892e-05,
+   "weight_var": 0.0013376851566135883
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.1.fc1",
+   "numel": 589824,
+   "mse": 1.0668667528079823e-05,
+   "uniform_noise_mse": 1.08152154331156e-05,
+   "weight_var": 0.0011658323928713799
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.1.fc2",
+   "numel": 589824,
+   "mse": 4.255920430296101e-06,
+   "uniform_noise_mse": 4.326859774128068e-06,
+   "weight_var": 0.00037792534567415714
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.2.qkv",
+   "numel": 442368,
+   "mse": 1.4824493518972304e-05,
+   "uniform_noise_mse": 1.5070380613742094e-05,
+   "weight_var": 0.0014165337197482586
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.2.proj",
+   "numel": 147456,
+   "mse": 1.1663848454190884e-05,
+   "uniform_noise_mse": 1.1818164487744424e-05,
+   "weight_var": 0.0012592643033713102
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.2.fc1",
+   "numel": 589824,
+   "mse": 1.1551680472621229e-05,
+   "uniform_noise_mse": 1.1700813326230678e-05,
+   "weight_var": 0.001225201296620071
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.2.fc2",
+   "numel": 589824,
+   "mse": 4.5401543502521235e-06,
+   "uniform_noise_mse": 4.612650452115983e-06,
+   "weight_var": 0.00039018981624394655
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.3.qkv",
+   "numel": 442368,
+   "mse": 1.535531919216737e-05,
+   "uniform_noise_mse": 1.5603996701486355e-05,
+   "weight_var": 0.0014623767929151654
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.3.proj",
+   "numel": 147456,
+   "mse": 1.1484507012937684e-05,
+   "uniform_noise_mse": 1.1623156406274544e-05,
+   "weight_var": 0.0012309729354456067
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.3.fc1",
+   "numel": 589824,
+   "mse": 1.2599049114214722e-05,
+   "uniform_noise_mse": 1.2808209015027267e-05,
+   "weight_var": 0.0012991034891456366
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.3.fc2",
+   "numel": 589824,
+   "mse": 5.19003424415132e-06,
+   "uniform_noise_mse": 5.266876575080549e-06,
+   "weight_var": 0.000417050818214193
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.4.qkv",
+   "numel": 442368,
+   "mse": 1.4551013919117395e-05,
+   "uniform_noise_mse": 1.4769945446981257e-05,
+   "weight_var": 0.0014076045481488109
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.4.proj",
+   "numel": 147456,
+   "mse": 1.0350420780014247e-05,
+   "uniform_noise_mse": 1.0522976956069681e-05,
+   "weight_var": 0.0011371508007869124
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.4.fc1",
+   "numel": 589824,
+   "mse": 1.2802427590941079e-05,
+   "uniform_noise_mse": 1.3012972002528347e-05,
+   "weight_var": 0.0013226385926827788
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.4.fc2",
+   "numel": 589824,
+   "mse": 5.664353921019938e-06,
+   "uniform_noise_mse": 5.7484894819458e-06,
+   "weight_var": 0.00042664093780331314
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.5.qkv",
+   "numel": 442368,
+   "mse": 1.5049728972371668e-05,
+   "uniform_noise_mse": 1.527366885728753e-05,
+   "weight_var": 0.0014436413766816258
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.5.proj",
+   "numel": 147456,
+   "mse": 1.0125690096174367e-05,
+   "uniform_noise_mse": 1.0293659346163347e-05,
+   "weight_var": 0.0011071888729929924
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.5.fc1",
+   "numel": 589824,
+   "mse": 1.377211810904555e-05,
+   "uniform_noise_mse": 1.3986726105429514e-05,
+   "weight_var": 0.0013960106298327446
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "blocks.5.fc2",
+   "numel": 589824,
+   "mse": 7.386388006125344e-06,
+   "uniform_noise_mse": 7.489371836021076e-06,
+   "weight_var": 0.0004977470962330699
+  },
+  {
+   "bits": 4,
+   "granularity": "group",
+   "group": 64,
+   "layer": "head",
+   "numel": 24960,
+   "mse": 2.0899829905829392e-05,
+   "uniform_noise_mse": 2.111034466055754e-05,
+   "weight_var": 0.002212535822764039
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.qkv",
+   "numel": 442368,
+   "mse": 0.0001245173771167174,
+   "uniform_noise_mse": 0.00012463565371937464,
+   "weight_var": 0.0014228711370378733
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.proj",
+   "numel": 147456,
+   "mse": 9.775730723049492e-05,
+   "uniform_noise_mse": 9.865855110601516e-05,
+   "weight_var": 0.0011742250062525272
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.fc1",
+   "numel": 589824,
+   "mse": 7.522068335674703e-05,
+   "uniform_noise_mse": 7.549446386817593e-05,
+   "weight_var": 0.0011056327493861318
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.fc2",
+   "numel": 589824,
+   "mse": 4.33736749982927e-05,
+   "uniform_noise_mse": 4.340164805975837e-05,
+   "weight_var": 0.00038526448770426214
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.qkv",
+   "numel": 442368,
+   "mse": 0.0001397158921463415,
+   "uniform_noise_mse": 0.00014002269870006038,
+   "weight_var": 0.0016018366441130638
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.proj",
+   "numel": 147456,
+   "mse": 0.00010324401227990165,
+   "uniform_noise_mse": 0.00010385246582640608,
+   "weight_var": 0.0013376851566135883
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.fc1",
+   "numel": 589824,
+   "mse": 8.120783604681492e-05,
+   "uniform_noise_mse": 8.133256643825459e-05,
+   "weight_var": 0.0011658323928713799
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.fc2",
+   "numel": 589824,
+   "mse": 4.8153786337934434e-05,
+   "uniform_noise_mse": 4.805207095799355e-05,
+   "weight_var": 0.00037792534567415714
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.qkv",
+   "numel": 442368,
+   "mse": 0.00011952606291742995,
+   "uniform_noise_mse": 0.00011975841023607973,
+   "weight_var": 0.0014165337197482586
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.proj",
+   "numel": 147456,
+   "mse": 9.150317055173218e-05,
+   "uniform_noise_mse": 9.180220516334145e-05,
+   "weight_var": 0.0012592643033713102
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.fc1",
+   "numel": 589824,
+   "mse": 8.998162957141176e-05,
+   "uniform_noise_mse": 9.008581040657877e-05,
+   "weight_var": 0.001225201296620071
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.fc2",
+   "numel": 589824,
+   "mse": 5.417167631094344e-05,
+   "uniform_noise_mse": 5.377938787671265e-05,
+   "weight_var": 0.00039018981624394655
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.qkv",
+   "numel": 442368,
+   "mse": 0.0001235451636603102,
+   "uniform_noise_mse": 0.00012384428407764594,
+   "weight_var": 0.0014623767929151654
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.proj",
+   "numel": 147456,
+   "mse": 9.369527106173337e-05,
+   "uniform_noise_mse": 9.400383459034506e-05,
+   "weight_var": 0.0012309729354456067
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.fc1",
+   "numel": 589824,
+   "mse": 9.930825763149187e-05,
+   "uniform_noise_mse": 9.952433661415824e-05,
+   "weight_var": 0.0012991034891456366
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.fc2",
+   "numel": 589824,
+   "mse": 6.41066872049123e-05,
+   "uniform_noise_mse": 6.341827343545103e-05,
+   "weight_var": 0.000417050818214193
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.qkv",
+   "numel": 442368,
+   "mse": 0.0001187924572150223,
+   "uniform_noise_mse": 0.00011896078662914694,
+   "weight_var": 0.0014076045481488109
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.proj",
+   "numel": 147456,
+   "mse": 8.460693061351776e-05,
+   "uniform_noise_mse": 8.469740700160029e-05,
+   "weight_var": 0.0011371508007869124
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.fc1",
+   "numel": 589824,
+   "mse": 0.00010038367327069864,
+   "uniform_noise_mse": 0.00010045488114348012,
+   "weight_var": 0.0013226385926827788
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.fc2",
+   "numel": 589824,
+   "mse": 7.337197166634724e-05,
+   "uniform_noise_mse": 7.179733167383663e-05,
+   "weight_var": 0.00042664093780331314
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.qkv",
+   "numel": 442368,
+   "mse": 0.0001214597505168058,
+   "uniform_noise_mse": 0.00012172781321801346,
+   "weight_var": 0.0014436413766816258
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.proj",
+   "numel": 147456,
+   "mse": 8.198393334168941e-05,
+   "uniform_noise_mse": 8.237700662286838e-05,
+   "weight_var": 0.0011071888729929924
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.fc1",
+   "numel": 589824,
+   "mse": 0.0001097140702768229,
+   "uniform_noise_mse": 0.00010990678110391285,
+   "weight_var": 0.0013960106298327446
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.fc2",
+   "numel": 589824,
+   "mse": 9.731240425026044e-05,
+   "uniform_noise_mse": 9.42265555421784e-05,
+   "weight_var": 0.0004977470962330699
+  },
+  {
+   "bits": 3,
+   "granularity": "channel",
+   "group": null,
+   "layer": "head",
+   "numel": 24960,
+   "mse": 0.00017181329894810915,
+   "uniform_noise_mse": 0.00017164336423807503,
+   "weight_var": 0.002212535822764039
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.qkv",
+   "numel": 442368,
+   "mse": 0.000972909212578088,
+   "uniform_noise_mse": 0.0011217208834743719,
+   "weight_var": 0.0014228711370378733
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.proj",
+   "numel": 147456,
+   "mse": 0.000824033166281879,
+   "uniform_noise_mse": 0.0008879269599541365,
+   "weight_var": 0.0011742250062525272
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.fc1",
+   "numel": 589824,
+   "mse": 0.000699944153893739,
+   "uniform_noise_mse": 0.0006794501748135833,
+   "weight_var": 0.0011056327493861318
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.0.fc2",
+   "numel": 589824,
+   "mse": 0.00030635291477665305,
+   "uniform_noise_mse": 0.00039061483253782537,
+   "weight_var": 0.00038526448770426214
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.qkv",
+   "numel": 442368,
+   "mse": 0.0010959252249449492,
+   "uniform_noise_mse": 0.0012602042883005434,
+   "weight_var": 0.0016018366441130638
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.proj",
+   "numel": 147456,
+   "mse": 0.0008971644565463066,
+   "uniform_noise_mse": 0.0009346721924376548,
+   "weight_var": 0.0013376851566135883
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.fc1",
+   "numel": 589824,
+   "mse": 0.0007421705522574484,
+   "uniform_noise_mse": 0.0007319930979442913,
+   "weight_var": 0.0011658323928713799
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.1.fc2",
+   "numel": 589824,
+   "mse": 0.00031115917954593897,
+   "uniform_noise_mse": 0.0004324686386219419,
+   "weight_var": 0.00037792534567415714
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.qkv",
+   "numel": 442368,
+   "mse": 0.0009657155605964363,
+   "uniform_noise_mse": 0.0010778256921247175,
+   "weight_var": 0.0014165337197482586
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.proj",
+   "numel": 147456,
+   "mse": 0.0008250415557995439,
+   "uniform_noise_mse": 0.000826219846470073,
+   "weight_var": 0.0012592643033713102
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.fc1",
+   "numel": 589824,
+   "mse": 0.0008022815454751253,
+   "uniform_noise_mse": 0.000810772293659209,
+   "weight_var": 0.001225201296620071
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.2.fc2",
+   "numel": 589824,
+   "mse": 0.0003252374299336225,
+   "uniform_noise_mse": 0.0004840144908904137,
+   "weight_var": 0.00039018981624394655
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.qkv",
+   "numel": 442368,
+   "mse": 0.0009982334449887276,
+   "uniform_noise_mse": 0.0011145985566988134,
+   "weight_var": 0.0014623767929151654
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.proj",
+   "numel": 147456,
+   "mse": 0.000823729729745537,
+   "uniform_noise_mse": 0.0008460345113131054,
+   "weight_var": 0.0012309729354456067
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.fc1",
+   "numel": 589824,
+   "mse": 0.000861395092215389,
+   "uniform_noise_mse": 0.0008957190295274241,
+   "weight_var": 0.0012991034891456366
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.3.fc2",
+   "numel": 589824,
+   "mse": 0.00035293400287628174,
+   "uniform_noise_mse": 0.0005707644609190593,
+   "weight_var": 0.000417050818214193
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.qkv",
+   "numel": 442368,
+   "mse": 0.0009692765306681395,
+   "uniform_noise_mse": 0.0010706470796623224,
+   "weight_var": 0.0014076045481488109
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.proj",
+   "numel": 147456,
+   "mse": 0.000768091413192451,
+   "uniform_noise_mse": 0.0007622766630144025,
+   "weight_var": 0.0011371508007869124
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.fc1",
+   "numel": 589824,
+   "mse": 0.0008701934712007642,
+   "uniform_noise_mse": 0.000904093930291321,
+   "weight_var": 0.0013226385926827788
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.4.fc2",
+   "numel": 589824,
+   "mse": 0.00036521011497825384,
+   "uniform_noise_mse": 0.0006461759850645295,
+   "weight_var": 0.00042664093780331314
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.qkv",
+   "numel": 442368,
+   "mse": 0.0009892657399177551,
+   "uniform_noise_mse": 0.001095550318962121,
+   "weight_var": 0.0014436413766816258
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.proj",
+   "numel": 147456,
+   "mse": 0.0007473959121853113,
+   "uniform_noise_mse": 0.0007413930596058153,
+   "weight_var": 0.0011071888729929924
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.fc1",
+   "numel": 589824,
+   "mse": 0.000929644622374326,
+   "uniform_noise_mse": 0.0009891610299352157,
+   "weight_var": 0.0013960106298327446
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "blocks.5.fc2",
+   "numel": 589824,
+   "mse": 0.00042139049037359655,
+   "uniform_noise_mse": 0.0008480389998796056,
+   "weight_var": 0.0004977470962330699
+  },
+  {
+   "bits": 2,
+   "granularity": "channel",
+   "group": null,
+   "layer": "head",
+   "numel": 24960,
+   "mse": 0.0014926411677151918,
+   "uniform_noise_mse": 0.0015447902781426752,
+   "weight_var": 0.002212535822764039
+  }
+ ]
+}

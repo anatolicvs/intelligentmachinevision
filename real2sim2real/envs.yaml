@@ -1,0 +1,22 @@
+# Python environments of the testbed. "current" runs in the calling process (the core environment).
+# Each other environment is a uv virtual environment, built by its install script.
+core:
+  python: current
+  install: real2sim2real/envs/core.sh
+  note: CPython 3.12, MuJoCo 4.0.1, no torch
+gsplat:
+  python: ${IMV_DATA}/real2sim2real/envs/gsplat/bin/python
+  install: real2sim2real/envs/gsplat.sh
+  note: CPython 3.10, torch 2.4.1+cu124, gsplat 1.5.3; needs a GPU
+seg:
+  python: ${IMV_DATA}/real2sim2real/envs/seg/bin/python
+  install: real2sim2real/envs/seg.sh
+  note: CPython 3.12, torch 2.6.0+cu124, transformers 5.25.1 (Florence-2, SAM 2.1); needs a GPU
+g1loco:
+  python: ${IMV_DATA}/real2sim2real/envs/g1loco/bin/python
+  install: real2sim2real/envs/g1loco.sh
+  note: CPython 3.12, JAX 0.12.0.1 (CUDA 12), Brax 0.14.2, MuJoCo MJX and Warp 4.0.1 (Warp 1.20 needs sm_75+); G1 walking policy training
+artifixer:
+  python: ${IMV_DATA}/real2sim2real/envs/artifixer/bin/python
+  install: real2sim2real/envs/artifixer.sh
+  note: published ArtiFixer container (CUDA 12, torch 2.11, diffusers 0.39, 3DGRUT) run with Singularity; the wrapper binds the repository and IMV_DATA; needs a GPU (A100 or newer)

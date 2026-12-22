@@ -334,6 +334,129 @@ def recall_cards():
 
 
 @app.function
+def given_truths():
+    """Facts this notebook takes as given: (id, map label, statement). Each one holds without exceptions."""
+    return [
+        ("T1", "Total probability: sum the ways",
+         r"The law of total probability: $p(x) = \sum_{x'} p(x \mid x')\, p(x')$, a sum over all $x'$."),
+        ("T2", "Bayes: multiply the evidence",
+         "Bayes rule: the updated belief is the prior times the likelihood, scaled to sum 1."),
+        ("T3", "Markov: only the last cell counts",
+         "In this model the next cell depends only on the last cell and the move, a reading only on the current cell."),
+        ("T4", "Independent variances add",
+         "The variance of a sum of independent random variables is the sum of their variances."),
+    ]
+
+
+@app.function
+def idea_map():
+    """The dependency map: (id, label, parents). Parents come first; the node that nothing needs is the goal."""
+    return [
+        ("P", "Predict: shift and blur", ["T1", "T3"]),
+        ("V", "Each move adds variance", ["P", "T4"]),
+        ("U", "Update: reweight, then rescale", ["T2", "T3"]),
+        ("L", "Loop: the robot finds its cell", ["V", "U"]),
+    ]
+
+
+@app.function
+def quiz_cards():
+    """Quiz questions: (where, question, right answer, wrong answers, explanation).
+
+    `where` is "footing" (what this notebook builds on) or the number of the section that the question checks.
+    Each wrong answer is the claim of one specific misconception. test_quiz_answers checks the numbers.
+    """
+    return [
+        ("footing", "Two cells hold belief 0.5 each. A reading is 0.9 likely in cell A and 0.1 likely in cell B. "
+         "What is the new belief in A?",
+         "0.9", ["0.45", "0.5", "0.1"],
+         r"Bayes rule multiplies prior and likelihood: $0.45$ for A and $0.05$ for B. "
+         r"Rescaled to the sum 1, cell A gets $0.45/0.5 = 0.9$. The answer 0.45 forgets to rescale. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 1."),
+        ("footing", "Cell 3 holds 0.6 and cell 4 holds 0.4. A move goes one cell with 0.5 and stays with 0.5. "
+         "What is the belief in cell 4 after the move?",
+         "0.5", ["0.2", "0.3", "0.4"],
+         r"Two ways lead to cell 4: from cell 3 by one cell ($0.6 \cdot 0.5 = 0.3$), and from cell 4 by staying ($0.4 \cdot 0.5 = 0.2$). "
+         "The law of total probability adds the ways. The answer 0.2 counts only the robot that stays. "
+         "If this was new, read [Bayes rule](../foundations/04_bayes_rule.py), section 1: its normalizer is such a sum."),
+        ("footing", "Two independent moves have a variance of 0.5 cells² each. What is the variance of their sum?",
+         "1 cell²", ["0.5 cells²", "2 cells²", "0.25 cells²"],
+         r"Variances of independent terms add: $0.5 + 0.5 = 1$. "
+         "The answer 2 adds the standard deviations and then squares the sum. "
+         "If this was new, read [Gaussians](../foundations/05_gaussians.py), section 3."),
+        (1, "You set p_0 = p_2 = 0. Where is the belief after 4 moves from cell 3?",
+         "All of it in cell 7", ["Spread around cell 7", "Spread over cells 3 to 7"],
+         r"Without slip every move has the length 1, so $\operatorname{Var}[S] = 0$ and the belief stays one spike. "
+         "It moves 4 cells, from 3 to 7. The answers with a spread assume that every move blurs. Only slip blurs."),
+        (1, "The start cell sits near the end wall. How does the variance after k moves compare with k Var[S]?",
+         "It stays at or below k Var[S]", ["It rises above k Var[S]", "It stays exactly k Var[S]"],
+         r"The wall clips each cell to $\min(x, N-1)$. A clip never moves two values apart, so it cannot raise the variance "
+         "(second derivation). The answer 'exactly' ignores the moves that end at the wall."),
+        (2, "The hit rate h equals the false-alarm rate f. What does a reading do to the belief?",
+         "It leaves the belief as it is", ["It moves belief to the door cells", "It moves belief to the plain cells"],
+         r"Every cell then explains the reading equally well. Bayes rule (T2) multiplies all cells by one factor, "
+         r"and $\eta$ undoes it. The answer 'to the door cells' takes $z = 1$ as proof of a door, whatever the rates."),
+        (2, "h = 0.8 and f = 0.1. The robot reads z = 0. By which factor does the update multiply the odds door : plain?",
+         "2/9", ["8", "1/8", "9/2"],
+         r"For $z = 0$ the likelihoods are $1 - h = 0.2$ for a door and $1 - f = 0.9$ for a plain cell. "
+         r"Their ratio is $0.2/0.9 = 2/9$. The answer 8 uses the likelihoods of $z = 1$."),
+        (3, "From the flat start, the first reading is z = 1. Which cells hold the most belief after it?",
+         "All door cells, tied", ["The true cell alone", "All plain cells, tied"],
+         "A move on the ring keeps the flat belief flat. The reading then gives one weight to all door cells "
+         "and a smaller one to all plain cells. One reading cannot tell two doors apart. "
+         "The answer 'the true cell alone' expects one reading to locate the robot."),
+        (3, "On the ring, the filter predicts without a reading. How does the effective number of cells change?",
+         "It rises or stays the same", ["It falls or stays the same", "It stays exactly the same"],
+         r"On the ring, Jensen's inequality gives $\sum_x \overline{bel}(x)^2 \le \sum_x bel(x)^2$ for every belief. "
+         "A move can only blur. Only a reading can lower the effective number of cells. "
+         "The answer 'it falls' mixes up the move with the update."),
+    ]
+
+
+@app.function
+def quiz_options(card):
+    """The options of a quiz card in a fixed mixed order: the right answer is not always first."""
+    _, question, right, wrongs, _ = card
+    options = [right, *wrongs]
+    order = np.random.default_rng(sum(map(ord, question))).permutation(len(options))
+    return [options[i] for i in order]
+
+
+@app.function
+def quiz_group(where):
+    """(numbered question, options) for the quiz cards of `where`, in order."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    return [(f"{k}. {c[1]}", quiz_options(c)) for k, c in enumerate(cards, start=1)]
+
+
+@app.function
+def quiz_feedback(where, values):
+    """(title, text) for each quiz question of `where`, given the chosen options (None: no answer yet)."""
+    cards = [c for c in quiz_cards() if c[0] == where]
+    out = []
+    for k, (card, value) in enumerate(zip(cards, values), start=1):
+        right, why = card[2], card[4]
+        if value is None:
+            out.append((f"Question {k}: answer first, then open", f"The answer: {right}. {why}"))
+        elif value == right:
+            out.append((f"Question {k}: right", why))
+        else:
+            out.append((f"Question {k}: not this one", f"The answer: {right}. {why}"))
+    return out
+
+
+@app.function
+def map_mermaid():
+    """The dependency map as Mermaid code: the given truths on top, the goal at the bottom."""
+    lines = ["graph TD"]
+    lines += [f'    {tid}(["{tid}: {label}"])' for tid, label, _ in given_truths()]
+    for nid, label, parents in idea_map():
+        lines.append(f'    {nid}["{label}"]')
+        lines += [f"    {p} --> {nid}" for p in parents]
+    return "\n".join(lines)
+
+
+@app.function
 def test_prediction_keeps_the_total_probability():
     rng = np.random.default_rng(0)
     for ring in (False, True):
@@ -521,6 +644,47 @@ def test_first_reading_ties_the_cells_of_one_kind():
         assert most_likely_text(bel).startswith(f"The {int(kind.sum())} {'door' if z == 1 else 'plain'} cells tie")
 
 
+@app.function
+def test_quiz_answers():
+    # The numbers of quiz_cards(). The random beliefs below are seeded, and the inequality holds for every belief:
+    # no false failure.
+    post, _ = update([0.5, 0.5], [0.9, 0.1])
+    assert abs(post[0] - 0.9) < 1e-12
+    bel = np.zeros(20)
+    bel[3], bel[4] = 0.6, 0.4
+    assert abs(predict(bel, 0.5, 0.0)[4] - 0.5) < 1e-12
+    # Two moves with Var[S] = 0.5 each (p_0 = p_2 = 0.25): variance 1, by the formula and by the histogram.
+    assert abs(step_moments(0.25, 0.25)[1] - 0.5) < 1e-12 and abs(free_moments(3, 2, 0.25, 0.25)[1] - 1.0) < 1e-12
+    assert abs(belief_moments(predict_k_times(3, 2, 0.25, 0.25)[-1])[1] - 1.0) < 1e-12
+    assert predict_k_times(3, 4, 0.0, 0.0)[-1][7] == 1.0  # no slip: one spike in cell 7
+    assert belief_moments(predict_k_times(15, 6, 0.15, 0.35)[-1])[1] < free_moments(15, 6, 0.15, 0.35)[1]
+    n, door = corridor()
+    prior = two_hypotheses_prior(n)
+    assert np.allclose(update(prior, likelihood(1, door, 0.3, 0.3))[0], prior, rtol=0.0, atol=1e-15)
+    lik = likelihood(0, door, 0.8, 0.1)
+    assert abs(lik[door][0] / lik[~door][0] - 2.0 / 9.0) < 1e-12
+    m = loop_model()
+    flat = predict(np.full(n, 1.0 / n), m["p_stay"], m["p_two"], ring=True)
+    first, _ = update(flat, likelihood(1, door, m["hit"], m["f_start"]))
+    assert tied_cells(first) == [int(c) for c in np.flatnonzero(door)]
+    rng = np.random.default_rng(4)
+    for _ in range(100):
+        b = rng.dirichlet(np.full(n, 0.3))
+        assert effective_cells(predict(b, m["p_stay"], m["p_two"], ring=True)) >= effective_cells(b) * (1.0 - 1e-12)
+
+
+@app.function
+def test_learning_design():
+    seen = {t[0] for t in given_truths()}
+    for nid, _, parents in idea_map():
+        assert parents and all(p in seen for p in parents)
+        seen.add(nid)
+    for card in quiz_cards():
+        options = quiz_options(card)
+        assert card[2] in options and len(options) == 1 + len(card[3])
+    assert sum(len(quiz_group(w)) for w in {c[0] for c in quiz_cards()}) == len(quiz_cards())
+
+
 @app.cell
 def _():
     import marimo as mo
@@ -568,12 +732,58 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    footing_quiz = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group("footing")])
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## Before you start
+
+            These questions check what this notebook builds on. Pick an answer, then open its line below.
+            A wrong answer names the notebook to read first.
+            """),
+            *footing_quiz,
+        ]
+    )
+    return (footing_quiz,)
+
+
+@app.cell(hide_code=True)
+def _(footing_quiz, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback("footing", footing_quiz.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## What this notebook takes as given
+
+            These facts hold without exceptions. Every idea below rests on them.
+            """),
+            mo.md("| Id | Fact |\n|---|:---|\n" + "\n".join(f"| {t} | {s} |" for t, _, s in given_truths())),
+            mo.mermaid(map_mermaid()),
+            mo.md(r"""
+            Read the map from the top. An arrow means: the upper box is needed for the lower box.
+            The bottom box is the goal of this notebook.
+            """),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ## 1. The prediction step: a move shifts and blurs the belief
 
-    The robot gets the move $u$: one cell forward. The wheels slip.
+    The robot moves, but its wheels slip. Where can it be after the move?
+    It gets the move $u$: one cell forward.
     The robot stays with probability $p_0$, moves one cell with $p_1 = 1 - p_0 - p_2$, or two cells with $p_2$.
-    The predicted belief of cell $x$ collects the belief of every cell $x'$ that can reach $x$:
+    The law of total probability (T1) sums over the cell $x'$ before the move.
+    The model is Markov (T3), so each term needs only $x'$ and $u$.
+    So the predicted belief of cell $x$ collects the belief of every cell $x'$ that can reach $x$:
 
     $$\overline{bel}(x) = \sum_{x'} p(x \mid u, x')\, bel(x')$$
 
@@ -714,13 +924,28 @@ def _(mo, motion_stats):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_predict = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(1)])
+    mo.vstack([mo.md("Check section 1 before you go on. Answer, then open the line below."), *check_predict])
+    return (check_predict,)
+
+
+@app.cell(hide_code=True)
+def _(check_predict, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(1, check_predict.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _n, _door = corridor()
     _doors = number_list(np.flatnonzero(_door))
     mo.md(rf"""
     ## 2. The update step: a reading reweights the belief
 
+    Each move blurs the belief (section 1). Only a reading can sharpen it again. How should a reading change it?
     The robot reads its door sensor. The likelihood $p(z \mid x)$ says how well cell $x$ explains the reading $z$.
-    The update multiplies the predicted belief of each cell by its likelihood. Then $\eta$ rescales the sum to one:
+    In this model the reading depends only on the current cell (T3).
+    Bayes rule (T2) multiplies the predicted belief of each cell by its likelihood. Then $\eta$ rescales the sum to one:
 
     $$bel(x) = \eta\, p(z \mid x)\, \overline{{bel}}(x), \qquad \eta = \frac{{1}}{{\sum_x p(z \mid x)\, \overline{{bel}}(x)}}$$
 
@@ -866,11 +1091,25 @@ def _(mo, sensor_stats):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_update = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(2)])
+    mo.vstack([mo.md("Check section 2 before you go on. Answer, then open the line below."), *check_update])
+    return (check_update,)
+
+
+@app.cell(hide_code=True)
+def _(check_update, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(2, check_update.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _n, _ = corridor()
     _m = loop_model()
     mo.md(rf"""
     ## 3. Predict, then update, in a loop: the robot finds its cell
 
+    A move blurs the belief (section 1), and a reading sharpens it (section 2). Which one wins over many steps?
     Now the robot starts without any idea: $bel_0(x) = 1/N$ in all $N = {_n}$ cells.
     At each step it moves one cell forward and reads the door sensor. The filter predicts, then updates:
 
@@ -1039,15 +1278,29 @@ def _(loop_stats, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    check_loop = mo.ui.array([mo.ui.radio(options=o, label=q) for q, o in quiz_group(3)])
+    mo.vstack([mo.md("Check section 3 before you go on. Answer, then open the line below."), *check_loop])
+    return (check_loop,)
+
+
+@app.cell(hide_code=True)
+def _(check_loop, mo):
+    mo.accordion({_t: mo.md(_b) for _t, _b in quiz_feedback(3, check_loop.value)})
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.accordion(
         {
             "Derivation: the prediction step": mo.md(r"""
+            Why a sum? The robot does not know its cell before the move, so every cell must count.
             Write $d$ for all readings and moves before step $t$, plus the move $u_t$.
-            The robot stood in some cell $x'$ before the move. The law of total probability sums over all of them:
+            The robot stood in some cell $x'$ before the move. The law of total probability (T1) sums over all of them:
 
             $$p(x_t \mid d) = \sum_{x'} p(x_t \mid x_{t-1} = x', d)\; p(x_{t-1} = x' \mid d).$$
 
-            The Markov assumption: given $x'$ and $u_t$, the older data add nothing about $x_t$.
+            The Markov assumption (T3): given $x'$ and $u_t$, the older data add nothing about $x_t$.
             So the first factor is $p(x_t \mid u_t, x')$.
             A second assumption: the choice of $u_t$ tells nothing more about $x_{t-1}$ than the older data do.
             Deck `05-prob-intro` calls it an independence assumption, on page 30. So the second factor is $bel(x')$.
@@ -1057,13 +1310,14 @@ def _(mo):
             Sources: Thrun, Burgard and Fox (2005), Section 2.4.3; deck `05-prob-intro`, pages 30, 33 and 34.
             """),
             "Derivation: the variance grows with every move": mo.md(r"""
+            Why look at the mean and the variance? Two numbers then say where the belief sits and how wide it is.
             Away from the end wall, the cell after $k$ moves is $x_k = x_0 + S_1 + \dots + S_k$.
             The move lengths $S_i$ are independent. Each one is $0$, $1$ or $2$ cells with probabilities $p_0$, $p_1$, $p_2$.
             One move has
 
             $$E[S] = p_1 + 2p_2, \qquad \operatorname{Var}[S] = p_1 + 4p_2 - (p_1 + 2p_2)^2.$$
 
-            Means add. Variances of independent move lengths add too:
+            Means add. Variances of independent move lengths add too (T4):
 
             $$E[x_k] = x_0 + k\,E[S], \qquad \operatorname{Var}[x_k] = k \operatorname{Var}[S].$$
 
@@ -1080,11 +1334,12 @@ def _(mo):
             The test `test_end_wall_never_raises_the_mean_or_the_variance` checks both bounds for every start cell and number of moves.
             """),
             "Derivation: the update step": mo.md(r"""
+            Why Bayes rule? A reading is evidence about the cell, and Bayes rule (T2) turns evidence into belief.
             Bayes rule, with the background $d$ of all data before the reading:
 
             $$p(x \mid z, d) = \frac{p(z \mid x, d)\; p(x \mid d)}{p(z \mid d)}.$$
 
-            The Markov assumption: the reading depends only on the current cell, so $p(z \mid x, d) = p(z \mid x)$.
+            The Markov assumption (T3): the reading depends only on the current cell, so $p(z \mid x, d) = p(z \mid x)$.
             The prior $p(x \mid d)$ is the predicted belief $\overline{bel}(x)$.
             The denominator does not depend on $x$. The law of total probability gives
             $p(z \mid d) = \sum_x p(z \mid x)\, \overline{bel}(x) = 1/\eta$.
@@ -1092,6 +1347,7 @@ def _(mo):
             Sources: Thrun, Burgard and Fox (2005), Table 2.1, line 4; deck `05-prob-intro`, pages 14 and 15.
             """),
             "Derivation: the loop sums over all paths": mo.md(r"""
+            Why unroll the loop? The unrolled sum shows what the filter computes: every path, weighted by its moves and readings.
             Unroll the recursion back to $bel_0$. With $x_T = x$:
 
             $$bel_T(x) \propto \sum_{x_0, \dots, x_{T-1}} bel_0(x_0) \prod_{t=1}^{T} p(x_t \mid u, x_{t-1})\, p(z_t \mid x_t).$$

@@ -20,17 +20,11 @@ It evaluates them on 256 held-out tracks with the protocol of [`../rl/evaluate.p
 
 ## 2. Core Architecture
 
-```mermaid
-flowchart LR
-  S["scripted.py<br/>gate pilot + noise + random actions"] --> H5["HDF5 data set<br/>schema of rl/dataset.py"]
-  RL["rl/dataset.py<br/>PPO, PID, random"] -.-> H5
-  H5 --> L["data.py<br/>l(x) labels, z range"]
-  L --> T["run.py train<br/>EpiFlow / BC / IQL, one process per run, round robin over GPUs"]
-  T --> X["export.py<br/>ONNX + JSON"]
-  T --> E["heldout.py<br/>rl/evaluate.py run_shard, 16 CPU processes"]
-  E --> SUM["run.py summary<br/>Wilson intervals"]
-  SUM --> HF["stage_hf.py<br/>Hugging Face folder, EpiFlow only"]
-```
+<p align="center">
+  <img src="assets/flow_int-drone-safe-offline-architecture.png" alt="scripted.py flies a gate pilot with noise and random actions and writes an HDF5 data set with the schema of rl/dataset.py; rl/dataset.py of the drone RL lesson (PPO, PID, random) gives the second data set. data.py adds the l(x) labels and the z range. run.py train trains EpiFlow, BC or IQL, one process for each run, round robin over the GPUs. export.py writes ONNX and JSON. heldout.py runs the run_shard of rl/evaluate.py in 16 CPU processes, run.py summary computes Wilson intervals, and stage_hf.py fills the Hugging Face folder, for EpiFlow only." width="920">
+</p>
+
+*Read the top row from left to right. The dashed arrow brings the shared data of the drone RL lesson; export.py branches off after training.*
 
 | File | Content |
 |---|---|

@@ -6,19 +6,11 @@ This package connects our RL (`PPO`, `SAC`) and VLA (`ACT`, `FlowMatchingVLA` / 
 
 In robotics research, RL models (`rsl_rl` / `Stable-Baselines3`), imitation transformers (`LeRobot` `ACT`), and foundation VLAs (`GR00T`, `Nemotron-VLA`) normally live in incompatible Python environments with incompatible observation/action shapes. **RoboDojo's `XPolicyLab`** decouples **Policy Inference** from **Environment / Hardware Execution** over a low-latency **WebSocket + `msgpack_numpy` wire contract**:
 
-```mermaid
-flowchart LR
-    subgraph SERV["Policy Server Process (GPU / Cluster / Edge)"]
-        PPO["RL Checkpoints<br/>(PPO / SAC)"]
-        VLA["VLA Checkpoints<br/>(ACT / GR00T / SigmaDistilled / Bispectrum)"]
-        ADP["UnifiedRoboDojoModel<br/>reset() · update_obs() · get_action()"]
-        PPO --> ADP
-        VLA --> ADP
-    end
-    ADP <-->|"WebSocket + msgpack_numpy<br/>(~0.8-2.5 ms localhost)"| SIM1["1. Plain CPU MuJoCo Client<br/>(so101_client.py)"]
-    ADP <-->|"Same Wire Contract"| SIM2["2. Isaac Sim / RoboDojo-18 /<br/>RoboLab-120 Evaluators"]
-    ADP <-->|"Same Wire Contract"| REAL["3. Physical Robot Bridge<br/>SO-101 or reBot-Arm B601-DM<br/>(ReBotB601PolicyBridge)"]
-```
+<p align="center">
+  <img src="assets/flow_int-robodojo-bridge.png" alt="The policy server process runs on a GPU, a cluster or an edge computer. RL checkpoints (PPO, SAC) and VLA checkpoints (ACT, GR00T, SigmaDistilled, Bispectrum) go into UnifiedRoboDojoModel with reset(), update_obs() and get_action(). Three clients talk to it in both directions over WebSocket and msgpack_numpy, about 0.8 to 2.5 ms on localhost, with the same wire contract: 1. the plain CPU MuJoCo client so101_client.py, 2. the Isaac Sim, RoboDojo-18 and RoboLab-120 evaluators, 3. the physical robot bridge for the SO-101 or the reBot-Arm B601-DM (ReBotB601PolicyBridge)." width="620">
+</p>
+
+*Read from left to right. Each arrow to a client is the same two-way WebSocket link with msgpack_numpy: observations come in, actions go out.*
 
 ## Modules in This Directory
 

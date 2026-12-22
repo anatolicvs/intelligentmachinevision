@@ -10,16 +10,11 @@ The tools are OpenUSD (`usd-core`), Newton, Warp, MuJoCo, ROS 2 Jazzy and NumPy.
 Each lesson has a scaffold that you fill in, our solution, tests against independent oracles, figures and a `results.json`.
 Some steps of the NVIDIA pages need an NVIDIA runtime (Isaac Sim, Kit, Isaac ROS containers, GR00T). Each lesson names the open counterpart of such a step.
 
-```mermaid
-flowchart LR
-    P[NVIDIA page: idea, section] --> L[Lesson README: idea, analogy]
-    L --> E[exercise.py: you fill in]
-    E --> C[check.py run]
-    C -->|OPEN or FAIL| E
-    C -->|DONE| R[run.py: figures, results.json]
-    R --> T[Teach back, gap check]
-    T --> N[Next lesson]
-```
+<p align="center">
+  <img src="assets/flow_pai-lesson-loop.png" alt="Start from an idea and a section of an NVIDIA page. The lesson README explains the idea with an analogy. You fill in exercise.py and run check.py. OPEN or FAIL sends you back to the exercise; DONE lets run.py write the figures and results.json. Then teach the idea back, check for gaps and go to the next lesson." width="920">
+</p>
+
+*Read from left to right; the dashed arrow under the row sends an OPEN or FAIL result back to the exercise.*
 
 ### Course map
 

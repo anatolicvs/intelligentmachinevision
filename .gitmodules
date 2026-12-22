@@ -248,3 +248,63 @@
 [submodule "third_party/ReMemSplat"]
 	path = third_party/ReMemSplat
 	url = https://github.com/cvlab-kaist/ReMemSplat.git
+[submodule "third_party/Recova"]
+	path = third_party/Recova
+	url = https://github.com/NVlabs/Recova.git
+[submodule "third_party/OpenReal2Sim"]
+	path = third_party/OpenReal2Sim
+	url = https://github.com/PointsCoder/OpenReal2Sim.git
+[submodule "third_party/InSpatio-R2S2R"]
+	path = third_party/InSpatio-R2S2R
+	url = https://github.com/inspatio/InSpatio-R2S2R.git
+[submodule "third_party/spaitial-capture-prototype"]
+	path = third_party/spaitial-capture-prototype
+	url = https://github.com/spaitial-ai/spaitial-capture-prototype.git
+[submodule "third_party/spz"]
+	path = third_party/spz
+	url = https://github.com/nianticlabs/spz.git
+[submodule "third_party/LichtFeld-Studio"]
+	path = third_party/LichtFeld-Studio
+	url = https://github.com/MrNeRF/LichtFeld-Studio.git
+[submodule "third_party/nerfstudio"]
+	path = third_party/nerfstudio
+	url = https://github.com/nerfstudio-project/nerfstudio.git
+[submodule "third_party/gsplat"]
+	path = third_party/gsplat
+	url = https://github.com/nerfstudio-project/gsplat.git
+[submodule "third_party/vggt"]
+	path = third_party/vggt
+	url = https://github.com/facebookresearch/vggt.git
+[submodule "third_party/ArtiFixer"]
+	path = third_party/ArtiFixer
+	url = https://github.com/nv-tlabs/ArtiFixer.git
+[submodule "third_party/3DGRUT-ArtiFixer"]
+	path = third_party/3DGRUT-ArtiFixer
+	url = https://github.com/nv-tlabs/3DGRUT-ArtiFixer.git
+[submodule "third_party/Stereo_VO"]
+	path = third_party/Stereo_VO
+	url = https://github.com/tim-hw/Stereo_VO.git
+[submodule "third_party/cs249r_book"]
+	path = third_party/cs249r_book
+	url = https://github.com/harvard-edge/cs249r_book.git
+[submodule "third_party/learnharness"]
+	path = third_party/learnharness
+	url = https://github.com/amosblomqvist/learnharness.git
+[submodule "third_party/openarm"]
+	path = third_party/openarm
+	url = https://github.com/enactic/openarm.git
+[submodule "third_party/openarm_description"]
+	path = third_party/openarm_description
+	url = https://github.com/enactic/openarm_description.git
+[submodule "third_party/openarm_mujoco"]
+	path = third_party/openarm_mujoco
+	url = https://github.com/enactic/openarm_mujoco.git
+[submodule "third_party/InternNav"]
+	path = third_party/InternNav
+	url = https://github.com/InternRobotics/InternNav
+[submodule "third_party/real2sim-eval"]
+	path = third_party/real2sim-eval
+	url = https://github.com/kywind/real2sim-eval.git
+[submodule "third_party/pelorus"]
+	path = third_party/pelorus
+	url = https://github.com/uos/pelorus.git

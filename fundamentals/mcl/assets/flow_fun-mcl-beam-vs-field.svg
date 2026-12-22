@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 990" width="1200" height="990" role="img" aria-labelledby="fun-mcl-beam-vs-field-title fun-mcl-beam-vs-field-desc">
+<title id="fun-mcl-beam-vs-field-title">Beam model against likelihood field</title>
+<desc id="fun-mcl-beam-vs-field-desc">Beam model (L07 p9-11): the particle pose and the beam angle go into ray casting in the map, about 40 cells per beam; that gives the expected range z_exp, and the mixture hit + short + max + rand is evaluated at z. Likelihood field (L07 p24-25): the particle pose, the beam angle and z give the end point of the beam; one table lookup gives the distance d to the nearest obstacle; the result is z_hit N(d; 0, sigma) + z_rand / z_max. The distance field is computed once per map with scipy distance_transform_edt and feeds the table lookup.</desc>
+<defs><marker id="fun-mcl-beam-vs-field-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="36.0" y="22.0" width="1128.0" height="296.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="600.0" y="66.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">Beam model, L07 p9-11</text>
+<rect x="36.0" y="336.0" width="1128.0" height="296.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="600.0" y="380.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">Likelihood field, L07 p24-25</text>
+<path d="M225.0 146.0 L391.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-beam-vs-field-head)"/>
+<path d="M515.0 146.0 L681.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-beam-vs-field-head)"/>
+<path d="M805.0 146.0 L971.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-beam-vs-field-head)"/>
+<path d="M225.0 460.0 L391.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-beam-vs-field-head)"/>
+<path d="M515.0 460.0 L681.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-beam-vs-field-head)"/>
+<path d="M805.0 460.0 L971.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-beam-vs-field-head)"/>
+<path d="M745.0 756.0 L745.0 626.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-mcl-beam-vs-field-head)"/>
+<rect x="105.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(124.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 92 C30 64 20 50 20 36 C20 18 34 8 50 8 C66 8 80 18 80 36 C80 50 70 64 50 92 Z" fill="#fff"/><circle cx="50" cy="36" r="11" fill="#db6a2a" stroke="none"/></g></g>
+<text x="165" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Pose, beam angle</text>
+<text x="165" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">of a particle</text>
+<rect x="395.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(414.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50 L12 20 M50 50 L50 8 M50 50 L88 20" stroke-width="3.5" stroke-dasharray="6 6"/><path d="M22 30 C34 16 66 16 78 30" stroke-width="4"/><rect x="36" y="58" width="28" height="30" rx="4" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#f2b200"/></g></g>
+<text x="455" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ray casting</text>
+<text x="455" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">about 40 cells per beam</text>
+<rect x="685.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(704.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="34" width="88" height="32" rx="4"/><path d="M18 34 V54" stroke-width="3.5"/><path d="M30 34 V48" stroke-width="3.5"/><path d="M42 34 V54" stroke-width="3.5"/><path d="M54 34 V48" stroke-width="3.5"/><path d="M66 34 V54" stroke-width="3.5"/><path d="M78 34 V48" stroke-width="3.5"/></g></g>
+<text x="745" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Expected range</text>
+<text x="745" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">z_exp</text>
+<rect x="975.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(994.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 18 H22 L54 50 L22 82 H80" stroke-width="7"/></g></g>
+<text x="1035" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Mixture at z</text>
+<text x="1035" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">hit + short + max + rand</text>
+<rect x="105.0" y="400.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(124.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 92 C30 64 20 50 20 36 C20 18 34 8 50 8 C66 8 80 18 80 36 C80 50 70 64 50 92 Z" fill="#fff"/><circle cx="50" cy="36" r="11" fill="#db6a2a" stroke="none"/></g></g>
+<text x="165" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Pose, angle, z</text>
+<text x="165" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">of a particle</text>
+<rect x="395.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(414.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="9" fill="#fff"/><path d="M50 50 L88 12 M76 12 H88 V24" stroke-width="5"/></g></g>
+<text x="455" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">End point</text>
+<text x="455" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">of the beam</text>
+<rect x="685.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(704.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="4"/><path d="M8 34 H92 M8 52 H92 M8 70 H92 M38 14 V86 M64 14 V86" stroke-width="3.5"/></g></g>
+<text x="745" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Table lookup</text>
+<text x="745" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">d to the nearest obstacle</text>
+<rect x="975.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(994.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 18 H22 L54 50 L22 82 H80" stroke-width="7"/></g></g>
+<text x="1035" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Mixture at d</text>
+<text x="1035" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">z_hit N(d; 0, sigma)</text>
+<text x="1035" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">+ z_rand / z_max</text>
+<rect x="695.0" y="756.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(711.0 772.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 L36 12 L64 22 L92 12 V78 L64 88 L36 78 L8 88 Z M36 12 V78 M64 22 V88"/></g></g>
+<text x="745" y="906.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Distance field</text>
+<text x="745" y="932.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">once per map</text>
+<text x="745" y="956.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">scipy distance_transform_edt</text>
+</svg>
