@@ -2,8 +2,11 @@
 
     BLENDER_PY render_book.py FOLDER SAMPLES
 
-FOLDER holds cover.png (2400 x 3610), the screenshot of cover.html. That page needs arm.png (render_scene.py) and the
-fonts Barlow and Barlow Condensed (SIL Open Font License 1.1). The script writes FOLDER/book.png.
+FOLDER holds cover.png (2400 x 3610), the screenshot of cover.html. That page needs arm.png, the README picture
+assets/readme/so100_apple.jpg in the format of the cover, with the arm in the center and a little more light:
+    BLENDER_PY tools/hero_render_blender.py --out FOLDER/arm.png --width 2020 --height 1290 --samples 200 \
+        --look-at -0.005 -0.27 0.118 --lens 66 --exposure 0.15
+It also needs the fonts Barlow and Barlow Condensed (SIL Open Font License 1.1). The script writes FOLDER/book.png.
 """
 import bpy, math, sys
 from mathutils import Vector

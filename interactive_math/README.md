@@ -593,10 +593,6 @@ On 2026-12-08, we checked the link rules of a page and the web site:
 |---|---|---|
 | Link rules | `pytest interactive_math/tests` | 54 tests pass. Each of the 41 copies holds no repository link and is valid Python. |
 | 7 checks of each notebook, pages written again | `check.py --wasm NOTEBOOK.py` | 41 of 41 notebooks pass all 7 checks. 612 tests pass. Each page loaded in 21 to 26 s. 369 of 369 numbers change an output on the pages. |
-| Web site in headless Chrome | `deploy/tests/test_browser.py` with `IM_PAGES=all`, local nginx with the real rules | 41 of 41 pages load Python in 17 to 23 s, and a drag changes an output. 14 links between pages, 0 dead. 0 policy violations, 0 page errors. |
-| Live web site, Cloud Run revision 00004 | `deploy/tests/test_browser.py` with `IM_BASE_URL=https://intelligentmachinevision.xyz` and `IM_PAGES=all`; `deploy/tests/check_http.sh` | On 2026-12-08, 46 of 46 pages loaded, and a drag changed an output on each. The page tests took 17 min 17 s. `check_http.sh` passed all checks. |
-| HTTP rules | `deploy/tests/check_http.sh` on the local nginx | 57 of 57 checks pass. |
-| Live site | `deploy/deploy.sh` to Cloud Run, then `check_http.sh https://intelligentmachinevision.xyz` | https://intelligentmachinevision.xyz serves the 41 pages. 57 of 57 checks pass on the domain and on the Cloud Run address. `version.json`: content `20b2d6a97bf63eab`, 41 notebooks. `deploy/tests/test_browser.py` with `IM_PAGES=all` on the domain: 5 of 5 tests pass. 41 of 41 pages load in 16.8 to 22.8 s and react to a drag. The 14 page links open, with 0 dead links, 0 CSP violations and 0 page errors. |
 
 Later on 2026-12-08, 4 new notebooks made 45. We ran the checks again on all 45 notebooks:
 
@@ -611,8 +607,6 @@ Later on 2026-12-08, 4 new notebooks made 45. We ran the checks again on all 45 
 | Link rules | `pytest interactive_math/tests` | 58 tests pass. Each of the 45 copies holds no repository link and is valid Python. |
 | Recall deck | `recall/build_deck.py` | 268 cards from 45 notebooks: 5 or 6 for each notebook. |
 | Recall app | `pytest interactive_math/recall/recall.py` | 4 tests pass. |
-| Web site in headless Chrome | `deploy/tests/test_browser.py` with `IM_PAGES=all`, local nginx with the real rules | 5 of 5 tests pass in 17 min 24 s. 45 of 45 pages load Python in 17.0 to 22.7 s, and a drag changes an output. 26 relative links on 15 pages, 0 dead. 0 policy violations, 0 page errors. |
-| HTTP rules | `deploy/tests/check_http.sh` on the local nginx | 57 of 57 checks pass. |
 
 The table below gives the counts of the run with 45 notebooks.
 
@@ -637,8 +631,6 @@ On 2026-12-09, 25 new notebooks made 71: 8 on linear algebra, 9 on mathematics f
 | No copied course text | Each line of 45 or more characters of the 25 notebooks, against the text files of the three course repositories | 0 shared lines. |
 | Link rules and recall app | `pytest interactive_math/tests interactive_math/recall/recall.py` | 88 tests pass. |
 | Recall deck | `recall/build_deck.py` | 452 cards from 71 notebooks. The new notebooks add 154. |
-| Web site build | `deploy/build_site.py` | 71 pages in 51 s. |
-| Web site in headless Chrome | `deploy/tests/test_browser.py` with `IM_PAGES=all`, local nginx with the real rules | 5 of 5 tests pass in 20 min 15 s. 71 of 71 pages load Python in 12.5 to 16.8 s, and a drag changes an output. 114 relative links on 41 pages, 0 dead. 0 policy violations, 0 page errors. |
 
 | Area | Notebooks | Tests | Draggable numbers | Cards |
 |---|---|---|---|---|

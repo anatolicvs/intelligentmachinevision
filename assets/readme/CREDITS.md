@@ -92,7 +92,7 @@ Test: `third_party/mujoco_playground/.venv/bin/python -m pytest -q tools/tests/t
 
 ## The book cover
 
-[`interactive_math/assets/cover.jpg`](../../interactive_math/assets/cover.jpg) shows the same grasp in another room, with other lights and another camera.
-The poses of the arm and the apple come from the same simulation.
+[`interactive_math/assets/cover.jpg`](../../interactive_math/assets/cover.jpg) shows this picture on a book.
+The same scene fills the format of the cover: the arm stands in the center, and the light is a little brighter.
 The scripts are in [`interactive_math/assets/cover/`](../../interactive_math/assets/cover/).
 The letters are Barlow and Barlow Condensed by The Barlow Project Authors, with the SIL Open Font License 1.1.
