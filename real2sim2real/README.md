@@ -131,6 +131,8 @@ A learned controller turns the walking command into leg and waist targets (`robo
 | Training | PPO of MuJoCo Playground, 600 million steps, arms and fingers follow random targets, random hand load 0 to 0.5 kg |
 | Command range | Forward -0.5 to 0.8 m/s, sideways 0.3 m/s, turn 0.8 rad/s, 20 % standing |
 | Result | 4 seeds, 0 falls each; selected seed: walking error 0.056 m/s, turn error 0.027 rad/s (`results/g1_loco.json`) |
+| Pushes | 12 directions, 1.0 to 3.5 m/s, 2,880 pushes for each seed while walking. The selected seed 3 survives 71 %, seed 2 survives 77 % (`robots/g1_loco/push_test.py`, `results/g1_loco_push.json`; [how to choose a seed](../interactive_math/learning/06_choosing_a_policy.py)) |
+| Pushes with a force | 0.05 s on the torso, 12 directions, 5 moments of the gait cycle, arms still. Strongest push before a fall while walking: 568, 581, 628 and 571 N for seeds 0 to 3. While standing: 652, 633, 642 and 642 N (`results/g1_loco_push_force.json`) |
 
 The evaluation runs the same model in CPU MuJoCo without pushes or noise. It makes no claim about a real robot.
 
@@ -271,11 +273,12 @@ The visitor picks a robot, a layout and a finger friction. MuJoCo WebAssembly th
 | `space/web_data.py` | Packs a scene: physics model, display meshes, motor commands of 30 layouts, success rule |
 | `space/web/sim.js` | Runs the physics and applies the success rule in the browser |
 | `space/build.py` | Builds the page, checks it for internal data and pushes it |
+| `space/playground.sh` | The same steps by hand, with one command each |
 | `space/benchmark.py` | Measures the success rate of the TidyBot scene for each friction |
 
 The script plans each layout with the object poses. So the page replays its motor commands and does not plan again.
 In the exact OpenArm scene, WebAssembly gives the outcome of native MuJoCo in every tested layout (`tests/test_space.py`).
-In the scene from the video, the rebuilt tin has an uneven shape. There, a rounding difference can change a single run.
+In the scene from the video it also agrees in all 30 layouts of the page. The arm lifts the tin in 20 of them. In the other 10 the tin is out of reach.
 
 | Finger friction of the TidyBot | Successes, layouts from seed 1000 | Wilson 95 % |
 |---|---|---|
@@ -286,10 +289,30 @@ In the scene from the video, the rebuilt tin has an uneven shape. There, a round
 
 Source: `results/space_tidybot.json`. This table has the scanned objects, so it is harder than the table of `results/tidybot_expert_synthetic.json`.
 
+#### Update the page by hand
+
+`space/playground.sh` has one short command for each step. It needs pixi and no GPU. Without a command it prints this list.
+
 ```bash
-python -m real2sim2real.space.build --out /tmp/page     # needs mujoco, numpy, pillow, huggingface_hub
-python -m http.server --directory /tmp/page 8000        # then open http://localhost:8000
+real2sim2real/space/playground.sh setup      # once: a small Python environment
+real2sim2real/space/playground.sh build      # download the scenes and pack the page, about 2 minutes
+real2sim2real/space/playground.sh test       # expected: 7 passed (the browser test needs node)
+real2sim2real/space/playground.sh look       # open http://localhost:8000 and run each scene once
+export HF_TOKEN=...                          # a Hugging Face token with write access
+real2sim2real/space/playground.sh publish    # shows the target and asks before the upload
+real2sim2real/space/playground.sh status     # what is online now
 ```
+
+To publish to your own Space, put its name before the command: `SPACE=name/my-space`.
+To undo an update, open the Space, then Files, then History, and restore the earlier commit.
+
+If you have a new scene from the video, do these steps before `build`:
+
+1. Run `tools/submit.sh slurms/r2s_openarm.sh`. It makes the scene on one GPU in about 5 minutes.
+2. Run `playground.sh scene RUN_FOLDER`. It tests 50 picks and copies the scene to the release folder. The old scene stays beside it.
+3. Write the new numbers into the text of the dataset entry (`$IMV_DATA/hf_backup/items.toml`).
+4. Run `playground.sh dataset`. It checks the licenses and private data, asks, and uploads.
+5. Run `playground.sh pin REVISION` with the dataset revision that `status` prints.
 
 ### 2.12 Preview before the motion
 

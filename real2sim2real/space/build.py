@@ -2,6 +2,9 @@
 
     python -m real2sim2real.space.build --out DIR             # build and check only
     python -m real2sim2real.space.build --out DIR --push ID   # then upload to the Space ID
+    python -m real2sim2real.space.build --out DIR --no-build --push ID   # upload the page that is already in DIR
+
+playground.sh has one short command for each step.
 
 The page needs no server: MuJoCo WebAssembly and three.js come from npm at pinned versions with checked hashes.
 Every number in facts.json is read from real2sim2real/results/.
@@ -167,13 +170,14 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--push", metavar="SPACE_ID")
+    ap.add_argument("--no-build", action="store_true", help="use the page that is already in --out")
     a = ap.parse_args()
-    out = build(a.out)
+    out = a.out if a.no_build else build(a.out)
     found = leaks(out)
     if found:
         print("leak rules refuse the folder:", found[:5])
         return 1
-    print(f"built {out}: {sum(p.stat().st_size for p in out.rglob('*') if p.is_file()) / 1e6:.1f} MB, no leak found")
+    print(f"{out}: {sum(p.stat().st_size for p in out.rglob('*') if p.is_file()) / 1e6:.1f} MB, no leak found")
     if a.push:
         from huggingface_hub import HfApi
         api = HfApi()

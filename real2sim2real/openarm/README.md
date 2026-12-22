@@ -195,18 +195,18 @@ Choose words that fit only one thing in the room. If a yellow picture hangs on t
 
 | Repository | Content | Size |
 |---|---|---|
-| [`openarm-r2s-scenes`](https://huggingface.co/datasets/anatolicvs/openarm-r2s-scenes/tree/7dba860e70e39e607667847adb5f0d73b6828458) | Both scenes: exact shapes, and rebuilt from the video | 0.04 GB |
+| [`openarm-r2s-scenes`](https://huggingface.co/datasets/anatolicvs/openarm-r2s-scenes/tree/a96a337bcddee44bde88b5a423ad82d9f6904fc6) | Both scenes: exact shapes, and rebuilt from the video | 0.04 GB |
 
 Each link points to one fixed commit. Download it, then check the SHA-256 of each file:
 
 ```bash
-hf download anatolicvs/openarm-r2s-scenes --repo-type dataset --revision 7dba860e70e39e607667847adb5f0d73b6828458 \
+hf download anatolicvs/openarm-r2s-scenes --repo-type dataset --revision a96a337bcddee44bde88b5a423ad82d9f6904fc6 \
   --local-dir openarm_r2s_scenes
 pixi run --frozen -e publish python tools/hf_backup.py verify openarm_r2s_scenes
 ```
 
 The check prints the number of files and `0 problems`.
-The published video scene comes from an earlier version of the test room. Its pick rates differ from section 6.1.
+The published video scene is the one of section 6.
 The [browser playground](https://huggingface.co/spaces/anatolicvs/real2sim2real-playground) runs both scenes without an installation.
 
 ## 5. API/Interface

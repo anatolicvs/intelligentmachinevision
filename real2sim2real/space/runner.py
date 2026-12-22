@@ -26,7 +26,7 @@ class Scene:
 
 
 _TABLETOP = ("anatolicvs/r2s-tabletop-scene", "5e4ab247f08053b035508f831563053f81f79216")
-_OPENARM = ("anatolicvs/openarm-r2s-scenes", "7dba860e70e39e607667847adb5f0d73b6828458")
+_OPENARM = ("anatolicvs/openarm-r2s-scenes", "a96a337bcddee44bde88b5a423ad82d9f6904fc6")
 SCENES = {
     "TidyBot: put the red tin on the green disk": Scene("tidybot", *_TABLETOP, "robot/robot.tidybot", "tidybot", 0.7),
     "OpenArm: lift the red tin": Scene("openarm", *_OPENARM, "truth/robot.openarm", "openarm", 1.0),

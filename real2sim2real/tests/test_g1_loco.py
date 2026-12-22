@@ -132,3 +132,25 @@ def test_player_never_writes_qpos_after_reset():
         for _ in range(L.N_SUBSTEPS):
             mujoco.mj_step(p.model, shadow)
         assert np.array_equal(shadow.qpos, p.data.qpos) and np.array_equal(shadow.qvel, p.data.qvel)
+
+
+def test_push_gap_interval():
+    """Equal policies give a gap of exactly 0. A policy that wins every fourth trial more gives a gap near 0.25."""
+    from real2sim2real.robots.g1_loco import push_test as P
+    a = np.random.default_rng(0).random((P.DIRECTIONS, len(P.SPEEDS), 40)) < 0.5
+    assert P.gap_ci95(a, a) == [0.0, 0.0]
+    b = a.copy()
+    b[..., ::4] = True
+    c = a.copy()
+    c[..., ::4] = False
+    lo, hi = P.gap_ci95(b, c)
+    assert lo < 0.25 < hi and hi - lo < 0.08
+
+
+def test_strongest_survived_push():
+    """The last push before the first fall counts, also when a stronger push is survived again."""
+    from real2sim2real.robots.g1_loco import push_test as P
+    ok = np.ones((len(P.FORCES), 3), bool)
+    ok[4, 1] = False                       # one fall at the fifth force
+    ok[0:, 2] = False                      # falls at every force
+    assert P.strongest_survived(ok).tolist() == [P.FORCES[-1], P.FORCES[3], 0]
