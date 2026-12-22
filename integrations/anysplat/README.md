@@ -923,6 +923,22 @@ The table is a design for such a node.
 | Proof test sets: the gate poses differ between the procedural set and the bank sets | the provider draws from the same random generator as the gate sampler. `ProceduralBackground` draws more numbers | stated in section 9.2. The two bank sets share all poses |
 | Forward times of job 26188120 are 2.5 to 3 times longer than in job 26187647 | 3 processes share each GPU | section 7.8 gives both. The single-process times come from job 26187647 |
 
+### Published files
+
+| Repository | Content | Size |
+|---|---|---|
+| [`mujoco-flythroughs-depth-poses`](https://huggingface.co/datasets/anatolicvs/mujoco-flythroughs-depth-poses/tree/b41a382ba7eb388b4c8ae88c1df78454bc5aca6c) | Fly-throughs with exact depth and camera poses | 3.8 GB |
+
+Each link points to one fixed commit. Download it, then check the SHA-256 of each file:
+
+```bash
+hf download anatolicvs/mujoco-flythroughs-depth-poses --repo-type dataset --revision b41a382ba7eb388b4c8ae88c1df78454bc5aca6c \
+  --local-dir mujoco_flythroughs_depth_poses
+pixi run --frozen -e publish python tools/hf_backup.py verify mujoco_flythroughs_depth_poses
+```
+
+The check prints the number of files and `0 problems`.
+
 ## 13. API/Interface
 
 ### 13.1 Background provider

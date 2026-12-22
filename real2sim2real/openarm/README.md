@@ -190,6 +190,23 @@ MUJOCO_GL=egl PYTHONPATH=$PWD "$IMV_DATA/real2sim2real/envs/core/bin/python" -m 
 
 Name the table first in `--labels`. The target word must occur in one label.
 
+### Published files
+
+| Repository | Content | Size |
+|---|---|---|
+| [`openarm-r2s-scenes`](https://huggingface.co/datasets/anatolicvs/openarm-r2s-scenes/tree/7dba860e70e39e607667847adb5f0d73b6828458) | Both scenes: exact shapes, and rebuilt from the video | 0.04 GB |
+
+Each link points to one fixed commit. Download it, then check the SHA-256 of each file:
+
+```bash
+hf download anatolicvs/openarm-r2s-scenes --repo-type dataset --revision 7dba860e70e39e607667847adb5f0d73b6828458 \
+  --local-dir openarm_r2s_scenes
+pixi run --frozen -e publish python tools/hf_backup.py verify openarm_r2s_scenes
+```
+
+The check prints the number of files and `0 problems`.
+The [browser playground](https://huggingface.co/spaces/anatolicvs/real2sim2real-playground) runs both scenes without an installation.
+
 ## 5. API/Interface
 
 ### 5.1 Commands

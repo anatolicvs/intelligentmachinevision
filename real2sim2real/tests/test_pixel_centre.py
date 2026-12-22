@@ -177,3 +177,12 @@ def test_gsplat_render_path(oracle):
                                           "T_cw": F.invert_rigid(oracle["T_wc"]).tolist(), "W": W, "H": H})
     assert out["mass"] > 5
     assert np.abs(np.array(out["uv"]) - oracle["centroid"]).max() < TOL_PX
+
+
+def test_colmap_thread_count_has_a_limit(monkeypatch):
+    from real2sim2real.plugins import poses_colmap
+    monkeypatch.setattr(poses_colmap.os, "sched_getaffinity", lambda _: set(range(256)))
+    assert poses_colmap.thread_count({}) == poses_colmap.MAX_THREADS == 16
+    monkeypatch.setattr(poses_colmap.os, "sched_getaffinity", lambda _: {0, 1})
+    assert poses_colmap.thread_count({}) == 2
+    assert poses_colmap.thread_count({"num_threads": 5}) == 5

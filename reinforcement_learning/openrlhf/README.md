@@ -389,6 +389,22 @@ The table names what this lesson checks against each paper.
 | OpenRLHF is 1.22x to 1.68x faster than verl and 3.6x faster than DeepSpeed-Chat for PPO | arXiv 2405.11143, Table 1, Section 4.1 | This lesson measures the time split of one OpenRLHF step (section 10) |
 | Two roles: the vLLM rollout engine and the DeepSpeed engine; Ray schedules both, colocated or not | Section 3.1, Fig. 1 | Both modes ran: hybrid engine and async |
 
+### Published files
+
+| Repository | Content | Size |
+|---|---|---|
+| [`qwen2.5-0.5b-openrlhf-policies`](https://huggingface.co/anatolicvs/qwen2.5-0.5b-openrlhf-policies/tree/5a0645b7189e03b3ff08f371c62551f39a9ed605) | Final weights of DPO, PPO and three REINFORCE++ runs | 5.0 GB |
+
+Each link points to one fixed commit. Download it, then check the SHA-256 of each file:
+
+```bash
+hf download anatolicvs/qwen2.5-0.5b-openrlhf-policies --revision 5a0645b7189e03b3ff08f371c62551f39a9ed605 \
+  --include "dpo/*" --include backup.json --local-dir qwen2_5_0_5b_openrlhf_policies
+pixi run --frozen -e publish python tools/hf_backup.py verify qwen2_5_0_5b_openrlhf_policies --partial
+```
+
+The check prints the number of files and `0 problems`. The `--include` option gets one part only. Without it, drop `--partial`.
+
 ## 12. Industry practice
 
 This section states practice from public documentation, next to what this lesson does on one Slurm node.

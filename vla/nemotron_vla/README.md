@@ -435,6 +435,22 @@ The check compares the SHA-256 of the physics arrays and of the images (`repeat.
 Images can differ by one grey level in a few pixels between runs: EGL rasterization on the GPU.
 In a test of two SO-101 collections, 2 of 75,264,000 values differed, each by 1. The physics was equal.
 
+### Published files
+
+| Repository | Content | Size |
+|---|---|---|
+| [`so101-metaworld-vla-demos`](https://huggingface.co/datasets/anatolicvs/so101-metaworld-vla-demos/tree/99eba0550161f4cacde884fa8121f464c2552074) | Demonstrations of the SO-101 arm and of Meta-World | 1.2 GB |
+
+Each link points to one fixed commit. Download it, then check the SHA-256 of each file:
+
+```bash
+hf download anatolicvs/so101-metaworld-vla-demos --repo-type dataset --revision 99eba0550161f4cacde884fa8121f464c2552074 \
+  --local-dir so101_metaworld_vla_demos
+pixi run --frozen -e publish python tools/hf_backup.py verify so101_metaworld_vla_demos
+```
+
+The check prints the number of files and `0 problems`.
+
 ## 12. API/Interface
 
 Commands (lesson environment `$NVLA/venv/bin/python`, Playground environment `$NVLA/playground_src/.venv/bin/python`):

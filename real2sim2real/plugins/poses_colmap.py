@@ -12,10 +12,15 @@ frame with its capture pose and capture K (world "y_up", metric), and the report
 
 Pixel centres: COLMAP puts the centre of the top-left pixel at (0.5, 0.5), cameras.json at (0, 0) (the OpenCV
 rule of core/frames.py). So K leaves COLMAP with c - 0.5, and a known capture K goes in with c + 0.5.
+
+Threads: without a limit, pycolmap starts one matcher thread for each core of the machine. Each thread calls OpenBLAS,
+whose thread table has a fixed size: with many cores it overflows, and the process crashes or hangs. So the plugin sets
+num_threads in all three steps (default: the cores that the process may use, at most MAX_THREADS).
 """
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -26,6 +31,14 @@ from ..core import frames as F
 from ..core import geometry as G
 from ..core.bundle import SceneBundle
 from .poses import write_cameras
+
+
+MAX_THREADS = 16
+
+
+def thread_count(params: dict) -> int:
+    """num_threads of the parameters, or the cores that this process may use, at most MAX_THREADS."""
+    return int(params.get("num_threads") or min(len(os.sched_getaffinity(0)), MAX_THREADS))
 
 
 def opencv_cameras(views, names: dict[str, int]) -> tuple[list[int], list[np.ndarray], list[np.ndarray]]:
@@ -70,13 +83,15 @@ def run(scene: Path, out: Path, params: dict) -> dict:
     if params.get("use_capture_intrinsics", False):  # known K, for example from ARKit
         k0 = F.convert_intrinsics(k0, "opencv", "colmap")
         reader.camera_params = f"{k0[0, 0]},{k0[1, 1]},{k0[0, 2]},{k0[1, 2]}"
-    sift = pycolmap.SiftExtractionOptions()
+    sift, matching, mapping = (pycolmap.SiftExtractionOptions(), pycolmap.SiftMatchingOptions(),
+                               pycolmap.IncrementalPipelineOptions())
+    sift.num_threads = matching.num_threads = mapping.num_threads = threads = thread_count(params)
     sift.max_num_features = params.get("max_features", 8192)
     pycolmap.extract_features(db, cap.root / "images", camera_mode=pycolmap.CameraMode.SINGLE,
                               camera_model=params.get("camera_model", "PINHOLE"), reader_options=reader,
                               sift_options=sift)
-    pycolmap.match_exhaustive(db)
-    maps = pycolmap.incremental_mapping(db, cap.root / "images", work / "sparse")
+    pycolmap.match_exhaustive(db, sift_options=matching)
+    maps = pycolmap.incremental_mapping(db, cap.root / "images", work / "sparse", options=mapping)
     if not maps:
         raise RuntimeError("COLMAP registered no model")
     rec = max(maps.values(), key=lambda r: r.num_reg_images())
@@ -100,6 +115,6 @@ def run(scene: Path, out: Path, params: dict) -> dict:
     stats = {"registered": len(index), "frames": cap.n, "points": len(pts), **extra,
              "mean_reprojection_error_px": float(np.mean([p.error for p in pts])) if pts else None,
              "camera_model": rec.cameras[rec.images[next(iter(rec.images))].camera_id].model.name,
-             "focal_px": float(Ks[0][0, 0]), "pycolmap": pycolmap.__version__}
+             "focal_px": float(Ks[0][0, 0]), "pycolmap": pycolmap.__version__, "num_threads": threads}
     (out / "colmap_report.json").write_text(json.dumps(stats, indent=1) + "\n")
     return stats

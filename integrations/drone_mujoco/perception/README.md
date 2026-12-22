@@ -741,6 +741,26 @@ The ONNX files give the corner errors of their training runs within 0.004 px, an
 The training runs evaluate in bfloat16 on the GPU; the ONNX files run in float32 on the CPU.
 `export_onnx.py` writes the ONNX files to `$IMV_DATA`. [`results/`](results/) holds their JSON contracts.
 
+### Published files
+
+| Repository | Content | Size |
+|---|---|---|
+| [`drone-gate-keypoint-nets`](https://huggingface.co/anatolicvs/drone-gate-keypoint-nets/tree/624c58ce0e7de735052ae4c2dc2642892ca21a41) | Keypoint networks trained from random weights | 1.5 GB |
+| [`drone-gate-keypoints-mujoco`](https://huggingface.co/datasets/anatolicvs/drone-gate-keypoints-mujoco/tree/4f3ef28d63ec018abd1642a133024c934029b93b) | Training, validation and test images with exact corners and poses | 26.9 GB |
+
+Each link points to one fixed commit. Download it, then check the SHA-256 of each file:
+
+```bash
+hf download anatolicvs/drone-gate-keypoint-nets --revision 624c58ce0e7de735052ae4c2dc2642892ca21a41 \
+  --local-dir drone_gate_keypoint_nets
+pixi run --frozen -e publish python tools/hf_backup.py verify drone_gate_keypoint_nets
+hf download anatolicvs/drone-gate-keypoints-mujoco --repo-type dataset --revision 4f3ef28d63ec018abd1642a133024c934029b93b \
+  --include "test_iid_2000*" --include backup.json --local-dir drone_gate_keypoints_mujoco
+pixi run --frozen -e publish python tools/hf_backup.py verify drone_gate_keypoints_mujoco --partial
+```
+
+The check prints the number of files and `0 problems`. The `--include` option gets one part only. Without it, drop `--partial`.
+
 ## 13. Interview questions, answered by the runs
 
 Each answer names the section with the measurement.

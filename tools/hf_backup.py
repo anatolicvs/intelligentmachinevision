@@ -244,6 +244,17 @@ def finished_steps(run: pathlib.Path, require: str | None) -> list[pathlib.Path]
     return sorted(steps, key=lambda p: int(p.name))
 
 
+def walk_files(base: pathlib.Path) -> list[pathlib.Path]:
+    """Every file below base. A linked folder counts when its target lies outside base; inside, it is only a shortcut."""
+    top, files = base.resolve(), []
+    for folder, dirs, names in os.walk(base, followlinks=True):
+        here = pathlib.Path(folder)
+        dirs[:] = [d for d in dirs if not (here / d).is_symlink() or not (
+            (target := (here / d).resolve()).is_relative_to(top) or top.is_relative_to(target))]
+        files += [here / n for n in names]
+    return sorted(files)
+
+
 def select_files(item: dict) -> list[tuple[pathlib.Path, str]]:
     """(source file, path in the repository) for each file of the item."""
     root = resolve(item["path"])
@@ -262,7 +273,7 @@ def select_files(item: dict) -> list[tuple[pathlib.Path, str]]:
         bases = [(root, "")]
     out = []
     for base, prefix in bases:
-        for path in sorted(base.rglob("*")):
+        for path in walk_files(base):
             if not path.is_file() or any(ORBAX_TMP.search(part) for part in path.parts):
                 continue
             rel = str(path.relative_to(root))

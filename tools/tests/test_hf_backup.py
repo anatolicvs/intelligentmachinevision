@@ -99,6 +99,15 @@ class Selection(unittest.TestCase):
                 "extra_files": [{"src": "extra.json", "dst": "results/extra.json"}]}
         self.assertEqual(sorted(rel for _, rel in hb.select_files(item)), ["a.pt", "results/extra.json"])
 
+    def test_linked_folder_outside_is_saved_and_a_shortcut_is_not(self):
+        write(self.root / "bags" / "seed1" / "a.bin", "1")
+        write(self.root / "elsewhere" / "a.bin", "0")
+        (self.root / "bags" / "seed0").symlink_to(self.root / "elsewhere")
+        (self.root / "bags" / "last").symlink_to("seed1")
+        (self.root / "bags" / "loop").symlink_to(self.root)
+        files = hb.select_files({"path": "bags"})
+        self.assertEqual([rel for _, rel in files], ["seed0/a.bin", "seed1/a.bin"])
+
     def test_missing_folder_gives_nothing(self):
         self.assertEqual(hb.select_files({"path": "nope"}), [])
 

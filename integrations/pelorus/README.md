@@ -124,6 +124,22 @@ filter: ATE 0.0329 +- 0.0003 m, 149.0 ms
 
 The times change with the load of your computer. The errors do not.
 
+### Published files
+
+| Repository | Content | Size |
+|---|---|---|
+| [`simulated-lidar-imu-loops`](https://huggingface.co/datasets/anatolicvs/simulated-lidar-imu-loops/tree/48f4e784bfd1a07ae7db8bf512013d7e5ccdc785) | The 5 bags of the benchmark, with the true path | 2.3 GB |
+
+Each link points to one fixed commit. Download it, then check the SHA-256 of each file:
+
+```bash
+hf download anatolicvs/simulated-lidar-imu-loops --repo-type dataset --revision 48f4e784bfd1a07ae7db8bf512013d7e5ccdc785 \
+  --local-dir simulated_lidar_imu_loops
+pixi run --frozen -e publish python tools/hf_backup.py verify simulated_lidar_imu_loops
+```
+
+The check prints the number of files and `0 problems`.
+
 ## API/Interface
 
 | File | Purpose |
