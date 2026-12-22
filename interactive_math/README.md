@@ -85,6 +85,7 @@ The same color has the same role in every notebook and in every plot.
 | [`curriculum.json`](curriculum.json) | The notebook list: path, title, formulas, lesson links, status. Other documents link to these paths. |
 | [`check.py`](check.py) | The 8 checks of a notebook. |
 | [`site_links.py`](site_links.py), [`tests/`](tests/) | The links of a page, and their tests. See [Links on a page](#links-on-a-page). |
+| [`cpp/`](cpp/) | 17 C++ labs that make pictures: ray tracing, rasterization, light, noise, smoke and sky. They run on the web page and in Colab. |
 | [`evidence/`](evidence/) | Measured results on five GPU models, serving latency, throughput and recovery. [`EVIDENCE.md`](evidence/EVIDENCE.md) shows them with the reason for each number. |
 | [`AUTHORING.md`](AUTHORING.md) | The rules for a new notebook. Read it before you write or change a notebook. |
 | [`install_env.sh`](install_env.sh), [`requirements.lock.txt`](requirements.lock.txt) | The Python environment for the checks and for the server. |
