@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real2Sim2Real Robot Playground</title>
+<meta name="description" content="A video of a table becomes a physics scene. Run the robot in it, live in your browser.">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header>
+  <h1>From a video of a table to a robot that grasps</h1>
+  <p>Our pipeline turns photos or a video of a table into a physics scene: every object gets a shape, a mass and a
+  friction. Robots then learn and are tested in that scene. The physics below runs live in your browser with MuJoCo.
+  Make the fingers slippery and see what happens.</p>
+  <nav><a href="https://github.com/anatolicvs/intelligentmachinevision/tree/main/real2sim2real">Code on GitHub</a>
+  <a href="#how">How it works</a><a href="#results">Results</a><a href="#data">Data and models</a></nav>
+</header>
+<main>
+<section class="play" aria-label="Robot playground">
+  <div class="stage">
+    <div id="view"><div id="loading" role="status">Loading the physics engine</div><p id="clock" aria-hidden="true"></p></div>
+    <p id="verdict" role="status" aria-live="polite">The first run starts by itself.</p>
+  </div>
+  <form id="controls">
+    <fieldset><legend>Robot and task</legend><div id="scenes"></div></fieldset>
+    <label for="friction">Finger friction <output id="frictionValue"></output></label>
+    <input id="friction" type="range" min="0.01" max="1" step="0.01">
+    <div class="presets"><button type="button" id="own">Robot's own</button><button type="button" id="slippery">Slippery: 0.02</button></div>
+    <label for="layout">Layout <output id="layoutValue"></output></label>
+    <input id="layout" type="range" min="0" step="1" value="0">
+    <p class="hint">Each layout puts the objects in other places.</p>
+    <button type="submit" id="run" disabled>Run</button>
+    <button type="button" id="test" disabled>Test 10 layouts</button>
+    <p class="hint">Drag the picture to look around. Scroll to zoom.</p>
+  </form>
+  <figure><figcaption>How hard the fingers press the tin (N)</figcaption><canvas id="chart" height="150" role="img" aria-label="Grip force over time"></canvas></figure>
+  <div id="tests" hidden><h2 id="testHead"></h2><ol id="testRows"></ol></div>
+  <p class="hint wide">The robot follows a script that planned each layout beforehand. The page sends its motor commands and
+  MuJoCo computes everything else. The model has no glue between hand and object: a check of the model refuses any such
+  shortcut, so only friction can lift the tin.</p>
+</section>
+<section class="facts" id="facts" aria-label="Main results"></section>
+<section id="how"><h2>How it works</h2>
+  <p>The middle row turns photos into a physics scene. The bottom row, from right to left, puts a robot into it, records
+  demonstrations, and trains and tests a policy.</p>
+  <img src="chain.png" alt="Pipeline: capture, camera poses, real units, object masks, meshes, mass and friction; then scene files, robot, demonstrations, training and evaluation." loading="lazy">
+  <div class="two"><figure><video src="input.mp4" muted autoplay loop playsinline controls></video><figcaption>Input: a test video of a table (rendered)</figcaption></figure><div id="videoScene"></div></div>
+</section>
+<section id="results"><h2>Results</h2>
+  <h3>Scripted robots</h3><p>The script knows where the objects are. It shows that the scene and the physics allow the task.</p><div id="experts"></div>
+  <h3>Finger friction as a control</h3><p>OpenArm in the scene rebuilt from the video. If the tin still rose with slippery fingers, the simulator would be cheating.</p><div id="frictionTable"></div>
+  <h3>Learned policies</h3><p>The pi0.5 model sees only camera pictures, joint angles and the instruction. The public pi0.5 DROID model solved none of these tasks without our training. The table pools four training seeds. The seeds differ a lot, so the range is too narrow for a new training run.</p><div id="policies"></div>
+</section>
+<section id="data"><h2>Code, data and models</h2><div id="links"></div></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

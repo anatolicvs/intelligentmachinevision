@@ -214,6 +214,7 @@ HF_HUB_OFFLINE=1 "$ANYFLOW_HOME/venv/bin/python" integrations/anyflow/reproduce.
 `--batch-size B` runs `B` clips in one pipeline call.
 Each clip keeps its own CPU generator, so initial noise does not depend on `B`.
 Clips live under `$ANYFLOW_HOME/site_clips/` and stay outside git.
+The clips of the full run, with timing and CLIP scores, are public: [`anyflow-wan-student-teacher-clips`](https://huggingface.co/datasets/anatolicvs/anyflow-wan-student-teacher-clips/tree/71f719267f52749a40eff6ea93f34a433409bb49).
 Perception code can use them as synthetic camera inputs to test detectors and trackers.
 Model outputs remain test inputs, not evidence about real construction sites.
 

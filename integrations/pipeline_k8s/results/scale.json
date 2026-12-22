@@ -1,0 +1,551 @@
+{
+ "date": "2026-12-22",
+ "kubernetes": "v1.37.4",
+ "machine": {
+  "cpu_model": "AMD EPYC 75F3 32-Core Processor",
+  "hardware_threads": 128,
+  "physical_cores": 64,
+  "kernel": "5.14.0-741.37.2.el9_9.x86_64",
+  "slurm_job": "26341483"
+ },
+ "nodes": 4,
+ "cpus_per_node": 16,
+ "start_s": {
+  "control_plane": 2.802166223526001,
+  "nodes": 17.850427865982056
+ },
+ "summary": [
+  {
+   "parallelism": 1,
+   "runs": 1,
+   "wall_s_mean": 506.3779752254486,
+   "wall_s_min": 506.3779752254486,
+   "wall_s_max": 506.3779752254486,
+   "speed_up": 1.0
+  },
+  {
+   "parallelism": 4,
+   "runs": 3,
+   "wall_s_mean": 128.75236423810324,
+   "wall_s_min": 127.04203414916992,
+   "wall_s_max": 129.89731359481812,
+   "speed_up": 3.9329605962729968
+  },
+  {
+   "parallelism": 16,
+   "runs": 3,
+   "wall_s_mean": 37.77628548940023,
+   "wall_s_min": 35.99546504020691,
+   "wall_s_max": 38.780040979385376,
+   "speed_up": 13.40465238085769
+  },
+  {
+   "parallelism": 64,
+   "runs": 3,
+   "wall_s_mean": 12.977973620096842,
+   "wall_s_min": 12.868001937866211,
+   "wall_s_max": 13.174218893051147,
+   "speed_up": 39.01826202214688
+  }
+ ],
+ "runs": [
+  {
+   "parallelism": 1,
+   "end": "Complete",
+   "wall_s": 506.3779752254486,
+   "succeeded": 50,
+   "pods_created": 50,
+   "nodes_used": [
+    "worker-1",
+    "worker-2"
+   ],
+   "failed_pods": [],
+   "merge_end": "Complete",
+   "merge_wall_s": 2.985269069671631,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 345.5872507095337,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 4,
+   "end": "Complete",
+   "wall_s": 127.04203414916992,
+   "succeeded": 50,
+   "pods_created": 50,
+   "nodes_used": [
+    "worker-1",
+    "worker-2",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "merge_end": "Complete",
+   "merge_wall_s": 3.0374364852905273,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 348.43528509140015,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 4,
+   "end": "Complete",
+   "wall_s": 129.31774497032166,
+   "succeeded": 50,
+   "pods_created": 50,
+   "nodes_used": [
+    "worker-1",
+    "worker-2",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "merge_end": "Complete",
+   "merge_wall_s": 2.9830446243286133,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 348.2788543701172,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 4,
+   "end": "Complete",
+   "wall_s": 129.89731359481812,
+   "succeeded": 50,
+   "pods_created": 50,
+   "nodes_used": [
+    "worker-1",
+    "worker-2",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "merge_end": "Complete",
+   "merge_wall_s": 3.022455930709839,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 348.2349901199341,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 16,
+   "end": "Complete",
+   "wall_s": 38.780040979385376,
+   "succeeded": 50,
+   "pods_created": 50,
+   "nodes_used": [
+    "worker-1",
+    "worker-2",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "merge_end": "Complete",
+   "merge_wall_s": 3.0613982677459717,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 353.41999912261963,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 16,
+   "end": "Complete",
+   "wall_s": 38.5533504486084,
+   "succeeded": 50,
+   "pods_created": 50,
+   "nodes_used": [
+    "worker-1",
+    "worker-2",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "merge_end": "Complete",
+   "merge_wall_s": 3.0358049869537354,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 354.6236717700958,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 16,
+   "end": "Complete",
+   "wall_s": 35.99546504020691,
+   "succeeded": 50,
+   "pods_created": 50,
+   "nodes_used": [
+    "worker-1",
+    "worker-2",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "merge_end": "Complete",
+   "merge_wall_s": 3.022902011871338,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 353.6039650440216,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 64,
+   "end": "Complete",
+   "wall_s": 12.891700029373169,
+   "succeeded": 50,
+   "pods_created": 50,
+   "nodes_used": [
+    "worker-1",
+    "worker-2",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "merge_end": "Complete",
+   "merge_wall_s": 3.0425095558166504,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 388.5639498233795,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 64,
+   "end": "Complete",
+   "wall_s": 12.868001937866211,
+   "succeeded": 50,
+   "pods_created": 50,
+   "nodes_used": [
+    "worker-1",
+    "worker-2",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "merge_end": "Complete",
+   "merge_wall_s": 3.0411462783813477,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 390.31505942344666,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 64,
+   "end": "Complete",
+   "wall_s": 13.174218893051147,
+   "succeeded": 50,
+   "pods_created": 50,
+   "nodes_used": [
+    "worker-1",
+    "worker-2",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "merge_end": "Complete",
+   "merge_wall_s": 3.038379430770874,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 390.40121388435364,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  }
+ ]
+}

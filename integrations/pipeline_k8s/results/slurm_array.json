@@ -1,0 +1,38 @@
+{
+ "slurm_array_job": 26341376,
+ "shards": 10,
+ "table": [
+  {
+   "finger_friction": null,
+   "episodes": 50,
+   "successes": 46
+  },
+  {
+   "finger_friction": 0.2,
+   "episodes": 50,
+   "successes": 46
+  },
+  {
+   "finger_friction": 0.05,
+   "episodes": 50,
+   "successes": 46
+  },
+  {
+   "finger_friction": 0.02,
+   "episodes": 50,
+   "successes": 0
+  },
+  {
+   "finger_friction": 0.01,
+   "episodes": 50,
+   "successes": 0
+  }
+ ],
+ "work_seconds": 415.6874907016754,
+ "against_reference": {
+  "episodes": 250,
+  "identical_rows": 35,
+  "same_outcome": 250,
+  "lift_difference_max_m": 1.53417248142107e-05
+ }
+}

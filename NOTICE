@@ -312,9 +312,10 @@ The Apache License does NOT cover the third-party material below. That material 
    The plugins recon.3dgrut and refine.artifixer, artifixer_scene.py, experiments/artifixer_bench*.py,
    envs/artifixer.sh and slurms/artifixer_bench.sh follow their interfaces; no code is copied. The ArtiFixer
    weights (nvidia/ArtiFixer, revision 4d82a14) have the NVIDIA OneWay Noncommercial License:
-   envs/artifixer.sh downloads them at run time; they and their outputs are never redistributed. The container
-   ghcr.io/nv-tlabs/artifixer is pulled at run time. plugins/colmap_bin.py reads and writes the COLMAP binary
-   format from its public description (https://colmap.github.io/format.html); no code is copied.
+   envs/artifixer.sh downloads them at run time and this repository does not hold them. Their outputs on the
+   Eyeful Tower kitchen are on the Hugging Face Hub under the same license, for research or evaluation only.
+   The container ghcr.io/nv-tlabs/artifixer is pulled at run time. plugins/colmap_bin.py reads and writes the
+   COLMAP binary format from its public description (https://colmap.github.io/format.html); no code is copied.
    export.isaac_usd loads the USDZ exporter of 3DGRUT-ArtiFixer (threedgrut/export/) at run time.
    tools/view_splat.py and tools/train_3dgrut_live.py follow the render loop of threedgrut_playground (own
    code). tools/isaac_usd_check.py runs inside the Isaac Sim 6.2 image and calls
@@ -346,8 +347,9 @@ The Apache License does NOT cover the third-party material below. That material 
    integrations/internnav/ copies no InternNav code. It downloads part of the dataset
    InternRobotics/InternData-N1 (commit 7b05993; Hub tag CC BY-SA 4.0, license form CC BY-NC-SA 4.0, treated
    as CC BY-NC-SA 4.0) at run time. No dataset file, feature file or trained weight is in this repository; the
-   results files hold numbers only. CLIP ViT-B/32 (openai/CLIP, MIT) and the ResNet-18 weights of torchvision
-   (BSD-3-Clause) are downloaded at run time.
+   results files hold numbers only. The trained weights are on the Hugging Face Hub under CC BY-NC-SA 4.0,
+   with attribution to Shanghai AI Laboratory. CLIP ViT-B/32 (openai/CLIP, MIT) and the ResNet-18 weights of
+   torchvision (BSD-3-Clause) are downloaded at run time.
 39. third_party/real2sim-eval is a submodule: a pointer only (kywind/real2sim-eval commit 8bd7091, MIT). Its
    nested submodule policy/ is shuosha/policy_training (commit 32abb1a, MIT). Its
    third-party/diff-gaussian-rasterization-w-depth has the Gaussian-Splatting License of Inria and MPII
@@ -361,6 +363,23 @@ The Apache License does NOT cover the third-party material below. That material 
    Osnabrück University). integrations/pelorus/ holds no upstream file. serve.py follows the idea of the
    upstream web/serve.py. integrations/pelorus/assets/browser_sim_loop.png shows the upstream web page with
    our own simulated recording.
+41. real2sim2real/benchmarks/omniworld/ holds no upstream file, no game frame and no copied code. At run time
+   it reads the metadata and benchmark/geometric_prediction of the OmniWorld dataset
+   (InternRobotics/OmniWorld, revision 4e34897a2fcf8e1cc44b1ae8d2bbd0188c8f2841, CC BY-NC-SA 4.0; the game
+   frames remain the property of the game publishers), the VGGT code (submodule third_party/vggt, VGGT License
+   v1) and the VGGT-1B weights (facebook/VGGT-1B, revision 860abec7937da0a4c03c41d3c269c366e82abdf9, CC BY-NC
+   4.0). Data, weights and anything trained on them stay outside git. The results file holds numbers only.
+42. integrations/pipeline_k8s/ holds no upstream file. The script install.sh downloads the kubelet v1.37.4,
+   containerd v2.4.3 and the CNI plugins v1.10.0 (all Apache-2.0) and crun 1.32 (GPL-2.0-or-later) with pinned
+   SHA-256 checks. build_image.sh builds an image from python:3.12-slim-bookworm with MuJoCo (Apache-2.0) and
+   NumPy (BSD-3-Clause), and an own copy of the Kubernetes pause image (Apache-2.0). Binaries and images stay
+   outside git. The scene is downloaded from the dataset anatolicvs/openarm-r2s-scenes. The folder results/
+   holds numbers that we measured.
+43. real2sim2real/core/mmp_preview.py, robots/openarm_preview.py, plugins/robot_openarm_preview.py and
+   openarm/preview_benchmark.py are our own code. The idea of a preview before execution comes from arXiv
+   2612.29337 (Coumans, Heiden, Birchfield; paper CC BY-NC-ND 4.0, no text or figure copied). envs/mmp.sh
+   installs the PyPI wheels metamorphysics 0.1.27 (Zlib), pytinydiffsim 0.9.19 and pytinydiffsim-cubins 0.9.19
+   (Apache-2.0). The repository holds no file of them.
 
 Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
 - integrations/asimov_1/: actuators.template_gains and actuators.torque_speed_limits write again the gain rule of

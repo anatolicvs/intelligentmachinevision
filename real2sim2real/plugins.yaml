@@ -232,3 +232,11 @@
   license: Apache-2.0 (own code)
   description: Scripted pick of the target with one OpenArm arm under GuardedSim (open, approach, descend, close, lift, hold); seed 0 at the scanned layout, then the target moved by up to jitter_m.
   defaults: {n_episodes: 10, jitter_m: 0.03}
+- name: demos.openarm_preview
+  stage: demos
+  env: mmp
+  entry: real2sim2real.plugins.robot_openarm_preview:demos
+  upstream: https://github.com/bulletphysics/metamorphysics
+  license: Apache-2.0 (own code); Metamorphysics 0.1.27 from PyPI is Zlib
+  description: The pick of demos.openarm_pick with a preview before the motion (arXiv 2612.29337, section III-C). Simulates every reachable approach in noisy parallel copies in Metamorphysics, then executes the best one in MuJoCo under GuardedSim. CPU; workers 0 uses all cores.
+  defaults: {n_episodes: 10, jitter_m: 0.03, draws: 8, workers: 0, device: cpu}

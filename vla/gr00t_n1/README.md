@@ -463,7 +463,14 @@ The headless OpenCV build of the main list replaces `opencv_python`; both give t
 | NVIDIA/Isaac-GR00T | Apache-2.0 | No. `install_env.sh` clones it |
 | `nvidia/GR00T-N1-2B` | NVIDIA OneWay Noncommercial License, section 3.3: "non-commercially" means "for research or evaluation purposes only" | No. `fetch.py` downloads it |
 | CanSort data | CC BY 4.0 (data set card) | No. `fetch.py` downloads it |
-| Post-trained models of this lesson | They derive from the weights above: research or evaluation only | No |
+| Post-trained models of this lesson | They derive from the weights above: research or evaluation only | No. On the Hub: [`gr00t-n1-2b-cansort-finetunes`](https://huggingface.co/anatolicvs/gr00t-n1-2b-cansort-finetunes) |
+
+Fetch the four post-trained models at the pinned commit, then check the SHA-256 of each file (35 GB):
+
+```bash
+hf download anatolicvs/gr00t-n1-2b-cansort-finetunes --revision b9c5d8017604d76d507289f61bd94b7ea61707de --local-dir gr00t_n1_cansort
+pixi run --frozen -e publish python tools/hf_backup.py verify gr00t_n1_cansort
+```
 
 ## 14. Sources
 

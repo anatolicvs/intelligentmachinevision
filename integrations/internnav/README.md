@@ -264,7 +264,7 @@ The merge of the result files ran after the job, with `bench merge`.
 
 | Material | Terms | What follows for this repository |
 |---|---|---|
-| InternData-N1 | The Hub tag says CC BY-SA 4.0; the license form and the README say CC BY-NC-SA 4.0. We follow the stricter one | No commercial use. The trained weights and the feature files stay private. The public repository holds code and numbers only |
+| InternData-N1 | The Hub tag says CC BY-SA 4.0; the license form and the README say CC BY-NC-SA 4.0. We follow the stricter one | No commercial use. This repository holds code and numbers only. The trained weights are on the Hub under CC BY-NC-SA 4.0: [`interndata-n1-small-navigation-policies`](https://huggingface.co/anatolicvs/interndata-n1-small-navigation-policies/tree/e5733467c8576480e773584be317cbbc57929d71). The feature files are not published |
 | InternNav | MIT | Submodule `third_party/InternNav`; this folder copies no InternNav code |
 | CLIP ViT-B/32 | MIT (github.com/openai/CLIP) | Downloaded at run time |
 | ResNet-18 weights | torchvision (BSD-3-Clause) | Downloaded at run time |

@@ -68,6 +68,15 @@ ATTRIBUTION = {"cc-by-4.0", "cc-by-3.0", "cc-by-sa-4.0", "cc-by-sa-3.0"}
 SHARE_ALIKE = {"cc-by-sa-4.0", "cc-by-sa-3.0"}
 NOTICE = {"gemma": "Gemma Terms of Use"}   # redistribution allowed with the notice files of the terms
 
+# Licenses that allow public redistribution only under their own terms: name, license of the card, limit on the use.
+# An item with such an input must carry the license text (an extra file with terms = "ID") and the license of the card.
+TERMS = {
+    "nvidia-oneway-noncommercial": ("NVIDIA OneWay Noncommercial License", "other", "research or evaluation only"),
+    "nvidia-source-code-radio": ("NVIDIA Source Code License for RADIO", "other", "research or evaluation only"),
+    "nvidia-open-model": ("NVIDIA Open Model License", "other", ""),
+    "cc-by-nc-sa-4.0": ("CC BY-NC-SA 4.0", "cc-by-nc-sa-4.0", "non-commercial use only"),
+}
+
 
 @dataclasses.dataclass
 class Gate:
@@ -93,6 +102,17 @@ def license_gate(item: dict) -> Gate:
                 reasons.append(f"{name}: {OPEN[lic]} asks the derivative to carry the same license")
         elif lic in NOTICE:
             notices.append(lic)
+        elif lic in TERMS:
+            full, card_lic, _ = TERMS[lic]
+            notices.append(lic)
+            if item.get("license") != card_lic:
+                reasons.append(f"{name}: {full} asks for the card license '{card_lic}'")
+            if card_lic == "other" and not item.get("license_name"):
+                reasons.append(f"{name}: {full} needs a license_name on the card")
+            if not any(e.get("terms") == lic for e in item.get("extra_files", [])):
+                reasons.append(f"{name}: {full} asks for a copy of its text in the repository")
+            if lic == "cc-by-nc-sa-4.0":
+                attribution.append(name)
         elif not lic or lic in {"unknown", "none", "no-license"}:
             reasons.append(f"{name}: no license stated")
         else:
@@ -122,6 +142,9 @@ GENERIC_PATTERNS = [
 ]
 
 
+VOCAB_LINE = re.compile(r'^(\s*"(?:[^"\\]|\\.)*"): \d+,?$')
+
+
 @dataclasses.dataclass
 class LeakRules:
     patterns: list[re.Pattern]
@@ -147,7 +170,10 @@ class LeakRules:
 
     def findings(self, name: str, text: str) -> list[str]:
         out = []
+        vocab = pathlib.PurePosixPath(name).name == "tokenizer.json"
         for number, line in enumerate(text.splitlines(), 1):
+            if vocab:  # a vocabulary line '"token": 123,': the id is a counter, so only the token text is checked
+                line = VOCAB_LINE.sub(r"\1", line)
             for rx in self.patterns:
                 if rx.search(line):
                     out.append(f"{name}:{number}: [{rx.pattern[:40]}]")
@@ -312,6 +338,9 @@ def card(item: dict, gate: Gate, files: list[tuple[str, int]]) -> str:
     lic = card_license(item, gate)
     tags = item.get("tags", [])
     front = ["---", f"license: {lic}"]
+    if lic == "other":
+        front += [f"license_name: {item['license_name']}"] if item.get("license_name") else []
+        front += [f"license_link: {item['license_link']}"] if item.get("license_link") else []
     if item["kind"] == "model":
         front += [f"library_name: {item['library']}"] if item.get("library") else []
         front += [f"pipeline_tag: {item['pipeline_tag']}"] if item.get("pipeline_tag") else []
@@ -357,7 +386,7 @@ def card(item: dict, gate: Gate, files: list[tuple[str, int]]) -> str:
     lines += ["## Licenses of the inputs", "", "| Input | License | Source |", "|---|---|---|"]
     for inp in item.get("inputs", []):
         lic_id = str(inp.get("license", "")).lower()
-        lic_name = OPEN.get(lic_id) or NOTICE.get(lic_id) or inp.get("license", "")
+        lic_name = OPEN.get(lic_id) or NOTICE.get(lic_id) or TERMS.get(lic_id, ("",))[0] or inp.get("license", "")
         src = f"<{inp['url']}>" if inp.get("url") else inp.get("source", "")
         lines.append(f"| {inp.get('name', '')} | {lic_name} | {src} |")
     lines.append("")
@@ -373,6 +402,11 @@ def card(item: dict, gate: Gate, files: list[tuple[str, int]]) -> str:
                   "Section 3.2 of the terms, which include the "
                   "[Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy). Pass these "
                   "restrictions on to anyone you give the weights to.", ""]
+    terms = [n for n in gate.notices if n in TERMS]
+    if terms:
+        lines += ["## Terms of use", "", "This repository is a derivative of the inputs below and follows their "
+                  "terms. The texts are in `licenses/`. Pass the terms on to anyone you give the files to.", ""]
+        lines += [f"- {TERMS[n][0]}" + (f": {TERMS[n][2]}." if TERMS[n][2] else ".") for n in terms] + [""]
     if item.get("limits"):
         lines += ["## Limits", "", item["limits"].strip(), ""]
     return "\n".join(lines).rstrip() + "\n"
@@ -466,6 +500,8 @@ def stage(plan: Plan, stage_root: pathlib.Path, rules: LeakRules) -> pathlib.Pat
     if "gemma" in plan.gate.notices:
         shutil.copy2(GEMMA_LICENSE_FILE, out / "LICENSE_GEMMA.txt")
         (out / "NOTICE").write_text(GEMMA_NOTICE + "\n\n" + item.get("notice_text", "").strip() + "\n", encoding="utf-8")
+    elif any(n in TERMS for n in plan.gate.notices) and item.get("notice_text"):
+        (out / "NOTICE").write_text(item["notice_text"].strip() + "\n", encoding="utf-8")
     manifest = {"item": item["id"], "repo": item["repo"], "kind": item["kind"], "state": item.get("state", "finished"),
                 "source": public_path(resolve(item["path"])), "made": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                 "files": {rel: uploaded_print(out, rel, fp, rel in plan.scrubbed) for rel, fp in sorted(plan.prints.items())}}

@@ -7,6 +7,9 @@ Each object of the scan becomes a rigid body. It gets a mesh, convex collision p
 A robot then learns pick and place in the scene from an exterior camera and a wrist camera.
 The fingers hold an object by contact friction only: no weld, no attach joint, no suction.
 
+You can try it without an installation: the [browser playground](https://huggingface.co/spaces/anatolicvs/real2sim2real-playground) runs three scenes of this folder live.
+Section 2.11 tells how it works.
+
 The file names of the scene follow the public Proxima-1 export of SpAItial.
 The capture follows their capture bundle layout.
 So you can compare a scene of this testbed with a commercial scene, file by file.
@@ -29,6 +32,7 @@ All code and all default models are open: Apache-2.0, MIT or BSD.
 | Can pi0.5 learn remove and hold on the scanned counter? ([theory](../interactive_math/real2sim2real/64_closed_loop_rollout.py)) | G1 LoRA: 144 of 400, Wilson 95 % 0.314 to 0.408, near its expert. TidyBot LoRA: 14 of 400, 0.021 to 0.058 (section 2.8) |
 | Does a video fixer repair a sparse capture? ([theory](../interactive_math/real2sim2real/36_artifixer3d_distillation.py)) | ArtiFixer3D raises test PSNR over the 3DGUT base. Eyeful kitchen, 160 photos: +1.29 to +1.48 dB. Mip-NeRF 360 counter, 9 photos: +1.59 to +1.87 dB. The per-view fixer alone can lower PSNR (section 2.9) |
 | Does a soft-body simulator rank policies like the real robot? ([theory](../interactive_math/real2sim2real/72_sim_real_rank_agreement.py)) | Rope, 6 ACT checkpoints: Pearson r 0.909 against the real counts of the paper, bootstrap 95 % 0.533 to 0.975. T-block, 4 DP checkpoints: 0.982, 0.612 to 0.997 ([`softbody_eval/`](softbody_eval/README.md), job 26327037) |
+| Does a preview in a second physics engine choose better grasps? | OpenArm pick, 100 held-out seeds, scene from video: 99.0 %. The default plan gets 72 %. The paired gain is 27 points, 95 % 18 to 36. With a wrong pose, mass and friction: 98.3 % against 76 % (`results/openarm_preview_benchmark.json`, section 2.12) |
 
 <p align="center">
   <img src="assets/chain.png" alt="The real2sim2real chain as tiles. Middle row, real to sim: capture, poses, metric, segment, assets, physics. Bottom row, from right to left: curate and export (scene files), then robot, demos, train and eval (sim to policy). Top row: a branch from metric to recon, refine and an Isaac USD export (appearance)." width="920">
@@ -90,6 +94,7 @@ Read from left to right: the dispatcher picks the Python environment of the plug
 | curate | `curate.geometric`, `curate.r2s2r`, `curate.truth` | core |
 | export | `export.mujoco_urdf`; `export.isaac_usd`: splat as NuRec and ParticleField USD, rigid bodies, cameras (section 5.4) | core |
 | robot, demos | `robot.tidybot`, `demos.tidybot_expert`, `robot.g1`, `demos.g1_expert`, `robot.openarm`, `demos.openarm_pick` ([OpenArm from a phone video](openarm/README.md)) | core |
+| demos | `demos.openarm_preview` (section 2.12) | mmp |
 
 The `truth` plugins read the exact answer of a synthetic scene. They give the upper bound of each comparison.
 
@@ -136,6 +141,9 @@ The evaluation runs the same model in CPU MuJoCo without pushes or noise. It mak
 </p>
 
 Read each row from left to right. It shows the reference, what the benchmark compares with it, the measure and the file with the number.
+
+The folder [`benchmarks/omniworld/`](benchmarks/omniworld/README.md) tests the video path against exact truth on 49 game sequences.
+COLMAP finds a good camera path in 33 of 49 scenes. The metric stage finishes 38 of 49: it needs a flat floor or table in view.
 
 ### 2.7 Remove and hold on a scanned counter (Mip-NeRF 360)
 
@@ -217,7 +225,7 @@ Sources: `results/artifixer_bench_eyeful_kitchen.json`, `results/artifixer_bench
 1. The distilled splat (ArtiFixer3D) gains PSNR on both scenes. On the counter its LPIPS change is within noise: both intervals include 0.
 2. The per-view fixer of the 14B model lowers PSNR on the kitchen, but it lowers LPIPS too. It paints plausible detail that is not pixel-exact.
 3. The 1.3B model beats the 14B model on the kitchen and stays within its interval on the counter. Its fix stage took 38 to 230 s. The 14B fix stage took 100 to 313 s (`seconds` of the results files).
-4. The ArtiFixer weights carry the NVIDIA OneWay Noncommercial License. Their outputs stay local; only the numbers are in git.
+4. The ArtiFixer weights carry the NVIDIA OneWay Noncommercial License. The license allows sharing under the same terms, for research or evaluation only. The kitchen outputs are in [`artifixer-eyeful-kitchen-outputs`](https://huggingface.co/datasets/anatolicvs/artifixer-eyeful-kitchen-outputs/tree/c52f0daead80dea14a3c81070e328f7955c68a0f).
 
 ### 2.10 Weights and data on the Hub
 
@@ -233,6 +241,8 @@ Each link below points to one fixed Hub commit. Each repository holds a `backup.
 | [`g1-dex3-walking-policy`](https://huggingface.co/anatolicvs/g1-dex3-walking-policy/tree/e3d30c484575912fe974dca29aaad36ace7087ed) | G1 walking controller as ONNX (section 2.5) | `e3d30c4` |
 | [`eyeful-kitchen-sparse160-3dgut`](https://huggingface.co/anatolicvs/eyeful-kitchen-sparse160-3dgut/tree/c428c9df63f7fda23892001bb02ac76694ec8a21) | 3DGUT base splat of the Eyeful kitchen (section 2.9) | `c428c9d` |
 | [`eyeful-kitchen-sparse160-colmap`](https://huggingface.co/datasets/anatolicvs/eyeful-kitchen-sparse160-colmap/tree/417670a0a8ae7ab2c504a93df202af7086bf9722) | Its 478 photos and the COLMAP model | `417670a` |
+| [`artifixer-eyeful-kitchen-outputs`](https://huggingface.co/datasets/anatolicvs/artifixer-eyeful-kitchen-outputs/tree/c52f0daead80dea14a3c81070e328f7955c68a0f) | Repaired views and splats of the kitchen (section 2.9), research or evaluation only | `c52f0da` |
+| [`r2s-tabletop-scene`](https://huggingface.co/datasets/anatolicvs/r2s-tabletop-scene/tree/5e4ab247f08053b035508f831563053f81f79216) | The full tabletop scene with both robots | `5e4ab24` |
 
 Fetch one seed at the pinned commit, then check each file against `backup.json`:
 
@@ -244,7 +254,69 @@ pixi run --frozen -e publish python tools/hf_backup.py verify pi05_r2s_g1_lora -
 
 The last line prints the number of checked files and `0 problems`. Without `--include`, drop `--partial`.
 The pi0.5 weights derive from Gemma, so the Gemma Terms of Use apply. Each repository holds the terms and the notice.
-The Mip-NeRF 360 scenes and the ArtiFixer outputs stay off the Hub (sections 2.7 and 2.9).
+The Mip-NeRF 360 scenes, and everything made from them, stay off the Hub (section 2.7).
+
+### 2.11 Browser playground
+
+The [playground](https://huggingface.co/spaces/anatolicvs/real2sim2real-playground) is a static page. It has no server.
+The visitor picks a robot, a layout and a finger friction. MuJoCo WebAssembly then computes the episode in the browser.
+
+| File | Task |
+|---|---|
+| `space/runner.py` | Names the three scenes and runs one scripted episode |
+| `space/web_data.py` | Packs a scene: physics model, display meshes, motor commands of 30 layouts, success rule |
+| `space/web/sim.js` | Runs the physics and applies the success rule in the browser |
+| `space/build.py` | Builds the page, checks it for internal data and pushes it |
+| `space/benchmark.py` | Measures the success rate of the TidyBot scene for each friction |
+
+The script plans each layout with the object poses. So the page replays its motor commands and does not plan again.
+In the exact OpenArm scene, WebAssembly gives the outcome of native MuJoCo in every tested layout (`tests/test_space.py`).
+In the scene from the video, the rebuilt tin has an uneven shape. There, a rounding difference can change a single run.
+
+| Finger friction of the TidyBot | Successes, layouts from seed 1000 | Wilson 95 % |
+|---|---|---|
+| 0.7 (its own) | 189 of 200 | 0.904 to 0.969 |
+| 0.2 | 46 of 50 | 0.812 to 0.968 |
+| 0.05 | 47 of 50 | 0.838 to 0.979 |
+| 0.02 | 0 of 50 | 0.000 to 0.071 |
+
+Source: `results/space_tidybot.json`. This table has the scanned objects, so it is harder than the table of `results/tidybot_expert_synthetic.json`.
+
+```bash
+python -m real2sim2real.space.build --out /tmp/page     # needs mujoco, numpy, pillow, huggingface_hub
+python -m http.server --directory /tmp/page 8000        # then open http://localhost:8000
+```
+
+### 2.12 Preview before the motion
+
+The plugin `demos.openarm_preview` simulates a grasp many times before the arm moves.
+The idea comes from the Metamorphysics paper ([arXiv 2612.29337](https://arxiv.org/abs/2612.29337), section III-C).
+
+1. The plugin lists every approach that the arm reaches: turn, tilt and grasp height.
+2. It copies the hand, the table and the objects into Metamorphysics, eight times for each approach.
+3. Each copy gets its own error in pose, friction and mass.
+4. The approach with the best success rate wins. A tie goes to the approach that moves the neighbours least.
+5. MuJoCo executes this approach once, under GuardedSim.
+
+| Planner, 100 held-out seeds each | Scene from video | Same, perturbed | True scene | Same, perturbed |
+|---|---|---|---|---|
+| Default plan (`demos.openarm_pick`) | 72 % | 76 % | 80 % | 80 % |
+| First approach of the longer list | 77 % | 83 % | 100 % | 100 % |
+| Preview in Metamorphysics | 99.0 % | 98.3 % | 100 % | 100 % |
+
+"Perturbed" gives the planner a wrong pose, with a standard deviation of 5 mm and 0.05 rad. It also changes mass and friction by up to 30 %.
+In the true scene the longer list alone gives the gain. In the scene from video the preview adds 22 and 15 points to it.
+One pick needs about 104 core seconds of preview, so it fits a choice before the motion.
+Both engines are simulators and share the scanned shapes. The test shows a better choice in simulation, not on a real arm.
+
+```bash
+bash real2sim2real/envs/mmp.sh
+source tools/env.sh
+export R2S_ROOT=${R2S_ROOT:-$IMV_DATA/real2sim2real}
+OUT=$R2S_ROOT/openarm_preview
+$R2S_ROOT/envs/mmp/bin/python -m real2sim2real.openarm.preview_benchmark run --root $R2S_ROOT/openarm_release --out $OUT --seeds 100 200
+$R2S_ROOT/envs/mmp/bin/python -m real2sim2real.openarm.preview_benchmark report --out $OUT
+```
 
 ## 3. Prerequisites
 

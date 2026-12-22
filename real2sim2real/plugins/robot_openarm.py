@@ -201,12 +201,16 @@ def touching(m, d, body: int) -> list[str]:
 
 
 def run_episode(robot_dir: Path, seed: int = 0, jitter_m: float = 0.0, finger_friction: float | None = None,
-                snapshots: list | None = None, camera: str = "openarm/camera_head_left") -> dict:
+                snapshots: list | None = None, camera: str = "openarm/camera_head_left", planner=None,
+                prepare=None, layout=None) -> dict:
     """One scripted pick. seed > 0 with jitter_m > 0 moves the target start by up to jitter_m (a new layout).
 
     finger_friction replaces the sliding friction of every hand geom (forearm to finger tips; upstream 1.0) before the
     episode: the control experiment. With a slippery hand the lift must fail, or the object moved by something else.
     snapshots: a list that receives (phase, RGB image of `camera`) at the end of each phase, for figures.
+    planner(m, d, task, ik, fp) -> (tilt_deg, [q_pre, q_grasp, q_lift]) or None replaces solve_pick, for example the
+    parallel preview of demos.openarm_preview. prepare(m, rng) may change masses and frictions before the start,
+    layout(m, d) the start poses.
     camera "target" is a free camera 0.8 m from the target start, from the side of the working arm.
     """
     import mujoco
@@ -218,8 +222,12 @@ def run_episode(robot_dir: Path, seed: int = 0, jitter_m: float = 0.0, finger_fr
         m.geom_friction[hand_geoms(m, side), 0] = finger_friction
     rng = np.random.default_rng(seed)
     jid = m.body(target).jntadr[0]
+    if prepare is not None:
+        prepare(m, np.random.default_rng([seed, 1]))
     if jitter_m > 0:  # a new start layout before the episode, not during it
         d.qpos[m.jnt_qposadr[jid]:m.jnt_qposadr[jid] + 2] += rng.uniform(-jitter_m, jitter_m, 2)
+    if layout is not None:
+        layout(m, d)
     for s in O.SIDES:
         ik = O.ArmIK(m, s)
         d.qpos[ik.qadr] = task["ready_qpos"][s]
@@ -252,7 +260,10 @@ def run_episode(robot_dir: Path, seed: int = 0, jitter_m: float = 0.0, finger_fr
     fp = T.footprint(m, d, m.body(target).id)
     z0 = float(d.body(target).xipos[2])  # centre of mass: a scanned hull has its body origin off centre
     ik = iks[side]
-    plan = O.solve_pick(ik, fp.center, grasp_z(fp), fp.center - O.shoulder_xy(m, d, side))
+    if planner is None:
+        plan = O.solve_pick(ik, fp.center, grasp_z(fp), fp.center - O.shoulder_xy(m, d, side))
+    else:
+        plan = planner(m, d, task, ik, fp)
     row = {"seed": seed, "target_xy": fp.center.tolist(), "arm": side, "finger_friction": finger_friction}
     if plan is None:
         return {**row, "success": False, "failure_mode": "unreachable", "lift_m": 0.0}

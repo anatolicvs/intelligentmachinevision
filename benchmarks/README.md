@@ -124,4 +124,7 @@ A check of 2026-11-30 compared the RoboLab jerk metric on a smooth and on a jerk
 |---|---|---|---|
 | Soft-body policy evaluation | [`real2sim2real/softbody_eval/`](../real2sim2real/softbody_eval/README.md) | 226 episodes, 10 checkpoints | Pearson r with the real robot: rope 0.909, T-block 0.982 |
 | Navigation (VLN), offline | [`integrations/internnav/`](../integrations/internnav/README.md) | InternData-N1: 5 held-out VLN-CE homes, 3 held-out Replica homes, 5 seeds | Next move: macro F1 0.446, success proxy 0.246. Waypoints: mean error 0.099 m, 0.077 m without text |
+| Geometry of the video path | [`real2sim2real/benchmarks/omniworld/`](../real2sim2real/benchmarks/omniworld/README.md) | OmniWorld-Game: 49 sequences with exact depth and cameras | COLMAP path good in 33 of 49 scenes, median error 0.28 % of the path. Mono Abs Rel: VGGT-1B 0.175, DA3 metric 0.172 |
+| Grasp choice by preview | [`real2sim2real/openarm/preview_benchmark.py`](../real2sim2real/openarm/preview_benchmark.py) | OpenArm pick, 100 held-out seeds for each planner | Scene from video: 72 % with the default plan, 99.0 % with the preview |
+| Batch pipeline on Kubernetes | [`integrations/pipeline_k8s/`](../integrations/pipeline_k8s/README.md) | 250 simulated picks in 50 shards, one node of 64 cores | 506.4 s with one pod, 13.0 s with 64 pods |
 | LiDAR-inertial odometry | [`integrations/pelorus/`](../integrations/pelorus/README.md) | Simulated 132 m loop with a known path, 5 seeds | ATE: our filter 3.3 cm, Pelorus 4.7 cm, plain_slam 5.2 cm |

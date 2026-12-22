@@ -4,6 +4,10 @@ core:
   python: current
   install: real2sim2real/envs/core.sh
   note: CPython 3.12, MuJoCo 4.0.1, no torch
+mmp:
+  python: ${IMV_DATA}/real2sim2real/envs/mmp/bin/python
+  install: real2sim2real/envs/mmp.sh
+  note: CPython 3.12, MuJoCo 4.0.1, Metamorphysics 0.1.27 (CPU engine); its CUDA rigid-body kernels need a GPU with SM 120
 gsplat:
   python: ${IMV_DATA}/real2sim2real/envs/gsplat/bin/python
   install: real2sim2real/envs/gsplat.sh

@@ -1,0 +1,40 @@
+# The OpenArm friction benchmark as an Indexed Job: 250 episodes in 50 shards.
+# Kubernetes gives each pod its shard number in JOB_COMPLETION_INDEX.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bench
+spec:
+  completionMode: Indexed
+  completions: 50
+  parallelism: 16
+  backoffLimitPerIndex: 3      # each shard has its own count of retries: one bad shard does not end the Job
+  maxFailedIndexes: 5
+  template:
+    metadata:
+      labels: {app: bench}
+    spec:
+      restartPolicy: Never     # a failed try stays visible as a pod of its own
+      automountServiceAccountToken: false
+      dnsPolicy: Default       # the program needs no cluster DNS
+      tolerations:             # leave a lost node after 5 s, not after the default of 300 s
+        - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 5}
+        - {key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 5}
+      containers:
+        - name: worker
+          image: localhost/r2s-bench:1
+          imagePullPolicy: Never          # demo.sh loads the archive; with a registry: IfNotPresent
+          args: ["run", "--shards=50", "--episodes=50", "--out=/results/$(RUN)"]
+          env:
+            - name: RUN
+              valueFrom: {fieldRef: {fieldPath: "metadata.labels['batch.kubernetes.io/job-name']"}}
+          resources:
+            requests: {cpu: "1", memory: 500Mi}
+          volumeMounts:
+            - {name: scene, mountPath: /scene, readOnly: true}
+            - {name: results, mountPath: /results}
+      volumes:                 # one shared folder on every node; in a data centre an NFS or CephFS volume claim
+        - name: scene
+          hostPath: {path: /var/lib/r2s/scene, type: Directory}
+        - name: results
+          hostPath: {path: /var/lib/r2s/results, type: Directory}

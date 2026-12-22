@@ -1,0 +1,18 @@
+# The one image definition of this lesson: CPU MuJoCo and the benchmark code of real2sim2real.
+#
+# build_image.sh turns it into two files with the same content:
+#   r2s-bench.tar   for containerd (Kubernetes)
+#   r2s-bench.sif       for Apptainer or Singularity (Slurm)
+# The scene is not in the image: it comes in as a read-only mount, in both worlds.
+FROM docker.io/library/python:3.12-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+RUN pip install --root-user-action=ignore mujoco==4.0.1 numpy==2.3.5
+COPY real2sim2real/__init__.py /app/real2sim2real/__init__.py
+COPY real2sim2real/core/__init__.py real2sim2real/core/audit.py real2sim2real/core/bundle.py /app/real2sim2real/core/
+COPY real2sim2real/robots/__init__.py real2sim2real/robots/hold.py real2sim2real/robots/tidybot.py real2sim2real/robots/openarm.py /app/real2sim2real/robots/
+COPY real2sim2real/plugins/__init__.py real2sim2real/plugins/robot_openarm.py /app/real2sim2real/plugins/
+COPY integrations/pipeline_k8s/worker.py /app/worker.py
+WORKDIR /app
+ENV PYTHONPATH=/app
+ENTRYPOINT ["python", "/app/worker.py"]

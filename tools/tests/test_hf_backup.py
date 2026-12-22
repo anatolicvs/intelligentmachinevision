@@ -45,6 +45,25 @@ class LicenseGate(unittest.TestCase):
         item = {"kind": "model", "gate": "blocked", "reason": "r", "inputs": [{"name": "x", "license": "mit"}]}
         self.assertEqual(hb.license_gate(item).state, "blocked")
 
+    def test_terms_need_license_text_and_card_license(self):
+        lic = "nvidia-oneway-noncommercial"
+        item = {"kind": "model", "repo": "a/b", "inputs": [{"name": "w", "license": lic}]}
+        self.assertEqual(len(hb.license_gate(item).reasons), 3)
+        full = {**item, "license": "other", "license_name": "x", "extra_files": [{"src": "s", "dst": "licenses/x", "terms": lic}]}
+        gate = hb.license_gate(full)
+        self.assertEqual((gate.state, gate.notices), ("public_with_notice", [lic]))
+        text = hb.card(full, gate, [("m", 1)])
+        self.assertIn("license_name: x", text)
+        self.assertIn("research or evaluation only", text)
+        self.assertEqual(hb.license_gate({**full, "license": "apache-2.0"}).state, "blocked")
+        self.assertEqual(hb.license_gate({**full, "license_name": ""}).state, "blocked")
+
+    def test_non_commercial_share_alike(self):
+        item = {"kind": "model", "license": "cc-by-nc-sa-4.0", "inputs": [{"name": "w", "license": "cc-by-nc-sa-4.0"}],
+                "extra_files": [{"src": "s", "dst": "licenses/x", "terms": "cc-by-nc-sa-4.0"}]}
+        self.assertEqual(hb.license_gate(item).attribution, ["w"])
+        self.assertEqual(hb.license_gate({**item, "license": "cc-by-4.0"}).state, "blocked")
+
     def test_share_alike_needs_same_license(self):
         item = {"kind": "dataset", "inputs": [{"name": "x", "license": "cc-by-sa-4.0"}]}
         self.assertEqual(hb.license_gate(item).state, "blocked")
@@ -173,6 +192,18 @@ class VerifyDownload(unittest.TestCase):
             write(out / "a.bin", b"abd")   # same size, other bytes
             self.assertEqual(hb.verify_folder(out, partial=True), (1, ["differs: a.bin"]))
             self.assertEqual(hb.main(["verify", str(out), "--partial"]), 1)
+
+
+class TokenizerVocabulary(unittest.TestCase):
+    """The id of a vocabulary line is a counter; every other place of a tokenizer file is still checked."""
+
+    def test_only_the_id_is_ignored(self):
+        rules = hb.LeakRules([re.compile(r"\b12345\b"), re.compile("secretuser")], [])
+        self.assertEqual(rules.findings("m/tokenizer.json", '      "contradictory": 12345,'), [])
+        self.assertEqual(len(rules.findings("m/tokenizer.json", '      "secretuser": 5,')), 1)
+        self.assertEqual(len(rules.findings("m/tokenizer.json", '      "a 12345 b": 5,')), 1)
+        self.assertEqual(len(rules.findings("m/tokenizer.json", '  "path": "/run/12345/x",')), 1)
+        self.assertEqual(len(rules.findings("m/config.json", '      "uid": 12345,')), 1)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1610 644" width="1610" height="644" role="img" aria-labelledby="pipeline-k8s-two-paths-title pipeline-k8s-two-paths-desc">
+<title id="pipeline-k8s-two-paths-title">One image definition, two schedulers</title>
+<desc id="pipeline-k8s-two-paths-desc">Top row: Containerfile, one build without root, the image archive, containerd, an Indexed Job with a kubelet on each node, shard files, merge and comparison with the result file in git. Bottom row: the same archive becomes a SIF, and a Slurm array runs it and writes the same shard files.</desc>
+<defs><marker id="pipeline-k8s-two-paths-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L346.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pipeline-k8s-two-paths-head)"/>
+<path d="M450.0 146.0 L876.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pipeline-k8s-two-paths-head)"/>
+<path d="M1000.0 146.0 L1156.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pipeline-k8s-two-paths-head)"/>
+<path d="M1260.0 146.0 L1416.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pipeline-k8s-two-paths-head)"/>
+<path d="M450.0 146.0 L525.0 146.0 Q535.0 146.0 535.0 156.0 L535.0 450.0 Q535.0 460.0 545.0 460.0 L616.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pipeline-k8s-two-paths-head)"/>
+<path d="M720.0 460.0 L876.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pipeline-k8s-two-paths-head)"/>
+<path d="M1000.0 460.0 L1065.0 460.0 Q1075.0 460.0 1075.0 450.0 L1075.0 156.0 Q1075.0 146.0 1085.0 146.0 L1156.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pipeline-k8s-two-paths-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8 H60 L80 28 V92 H20 Z M60 8 V28 H80"/><path d="M32 44 H68 M32 58 H68 M32 72 H56" stroke-width="4"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Containerfile</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">MuJoCo and worker.py</text>
+<rect x="350.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(366.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L90 28 V72 L50 92 L10 72 V28 Z M10 28 L50 48 L90 28 M50 48 V92"/><path d="M30 18 L70 38 V54" stroke-width="4"/></g></g>
+<text x="400" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Archive</text>
+<text x="400" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">one layer, files of root</text>
+<text x="400" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">r2s-bench.tar</text>
+<rect x="880.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="76" height="22" rx="4"/><rect x="12" y="39" width="76" height="22" rx="4"/><rect x="12" y="66" width="76" height="22" rx="4"/><circle cx="26" cy="23" r="4" fill="#fff" stroke="none"/><path d="M44 23 H74" stroke-width="4"/><circle cx="26" cy="50" r="4" fill="#fff" stroke="none"/><path d="M44 50 H74" stroke-width="4"/><circle cx="26" cy="77" r="4" fill="#fff" stroke="none"/><path d="M44 77 H74" stroke-width="4"/></g></g>
+<text x="940" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Indexed Job</text>
+<text x="940" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">real kubelets, containerd</text>
+<text x="940" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">manifests/benchmark.yaml</text>
+<rect x="1160.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1176.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 H38 L46 34 H92 V84 H8 Z M8 42 H92"/></g></g>
+<text x="1210" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Shard files</text>
+<text x="1210" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">50 seeds, 5 frictions</text>
+<rect x="1420.0" y="86.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(1439.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L86 20 V48 C86 70 70 86 50 94 C30 86 14 70 14 48 V20 Z" fill="#fff"/><path d="M34 50 L46 62 L68 38" stroke="#3f3f3f" stroke-width="8"/></g></g>
+<text x="1480" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Merge</text>
+<text x="1480" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">each episode against git</text>
+<rect x="620.0" y="410.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(636.0 426.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L90 28 V72 L50 92 L10 72 V28 Z M10 28 L50 48 L90 28 M50 48 V92"/><path d="M30 18 L70 38 V54" stroke-width="4"/></g></g>
+<text x="670" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">SIF</text>
+<text x="670" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">same archive, one file</text>
+<text x="670" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">r2s-bench.sif</text>
+<rect x="880.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="58" width="36" height="30" rx="3"/><rect x="54" y="58" width="36" height="30" rx="3"/><rect x="32" y="18" width="36" height="30" rx="3"/></g></g>
+<text x="940" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Slurm array</text>
+<text x="940" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Apptainer or Singularity</text>
+<text x="940" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">slurms/pipeline_array.sh</text>
+</svg>
