@@ -2,8 +2,8 @@
 
 ## Overview
 
-Each of the 143 marimo notebooks of `interactive_math/` has a Kaggle copy. The copy runs on a Kaggle CPU machine without marimo and without internet.
-All copies are public on the Kaggle profile [aytacozkan](https://www.kaggle.com/aytacozkan/code). The address of a copy is `https://www.kaggle.com/code/aytacozkan/SLUG`. [`notebooks/index.json`](notebooks/index.json) gives the slug of each notebook.
+151 of the 154 marimo notebooks of `interactive_math/` have a Kaggle copy. A copy runs on a Kaggle CPU machine without marimo and without internet.
+The public copies are on the Kaggle profile [aytacozkan](https://www.kaggle.com/aytacozkan/code). The address of a copy is `https://www.kaggle.com/code/aytacozkan/SLUG`. [`notebooks/index.json`](notebooks/index.json) gives the slug of each notebook.
 A learner changes the numbers of a formula in code and runs the cells again. A slider shows each number of the formula on a grid of values.
 The slider works on the static Kaggle page too, so a reader can explore without a session.
 
@@ -112,7 +112,7 @@ flowchart LR
 | [`build_kaggle.py`](build_kaggle.py) | The converter. `build(rel)` returns the notebook and its facts. |
 | [`imshim.py`](imshim.py) | The shim that each notebook writes and imports |
 | [`collect_runs.py`](collect_runs.py) | Writes `kaggle_runs.json` from the downloaded `proof.json` files |
-| [`notebooks/`](notebooks/index.json) | The 143 notebooks without outputs, and `index.json` with title, slug and counts |
+| [`notebooks/`](notebooks/index.json) | The 151 notebooks without outputs, and `index.json` with title, slug and counts |
 | [`tests/test_build_kaggle.py`](tests/test_build_kaggle.py) | Tests of the parser, the links, the layout, the shim and four notebook runs |
 
 ## Verification

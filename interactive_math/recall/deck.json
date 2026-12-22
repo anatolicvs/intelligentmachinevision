@@ -417,6 +417,374 @@
    "tags": "interactive_math::foundations::08_entropy_kl"
   },
   {
+   "id": "1948e1aecf0a",
+   "front": "An object of size D stands at distance Z. How large is its picture on the sensor?",
+   "back": "D f / Z, with the focal length f. Twice the distance gives half the picture.",
+   "notebook": "interactive_math/perception/01_pinhole_camera.py",
+   "title": "The pinhole camera: which lens sees the scratch?",
+   "tags": "interactive_math::perception::01_pinhole_camera"
+  },
+  {
+   "id": "3afdb3ff6804",
+   "front": "Which two numbers fix the angle of view of a pinhole camera?",
+   "back": "The sensor size s and the focal length f: the angle is 2 atan(s / 2f).",
+   "notebook": "interactive_math/perception/01_pinhole_camera.py",
+   "title": "The pinhole camera: which lens sees the scratch?",
+   "tags": "interactive_math::perception::01_pinhole_camera"
+  },
+  {
+   "id": "30b21bac488b",
+   "front": "How many pixels cover an object of size D at distance Z?",
+   "back": "n = f D / (Z p), with the pixel pitch p. The focal length in pixels is f / p, so n = f_px D / Z.",
+   "notebook": "interactive_math/perception/01_pinhole_camera.py",
+   "title": "The pinhole camera: which lens sees the scratch?",
+   "tags": "interactive_math::perception::01_pinhole_camera"
+  },
+  {
+   "id": "dfaf2ffbe74c",
+   "front": "Why can no lens give a wider scene and more pixels on a defect at once?",
+   "back": "W = N D / n. The pixel count N of the row is fixed, so a larger W means a smaller n.",
+   "notebook": "interactive_math/perception/01_pinhole_camera.py",
+   "title": "The pinhole camera: which lens sees the scratch?",
+   "tags": "interactive_math::perception::01_pinhole_camera"
+  },
+  {
+   "id": "b093ac3aa2c5",
+   "front": "A renderer gives a vertical angle of view and an image height H. What is the focal length in pixels?",
+   "back": "f_px = H / (2 tan(angle / 2)).",
+   "notebook": "interactive_math/perception/01_pinhole_camera.py",
+   "title": "The pinhole camera: which lens sees the scratch?",
+   "tags": "interactive_math::perception::01_pinhole_camera"
+  },
+  {
+   "id": "97e0a87dd179",
+   "front": "Which direction does the ray of pixel (u, v) have?",
+   "back": "((u - c_x)/f, (v - c_y)/f, 1) in the camera frame. Every point that the pixel can show lies on it.",
+   "notebook": "interactive_math/perception/02_rays_and_depth.py",
+   "title": "Rays and depth: from a pixel to a point in space",
+   "tags": "interactive_math::perception::02_rays_and_depth"
+  },
+  {
+   "id": "7ce3e178019f",
+   "front": "You know the z-depth Z of a pixel. Where is the 3D point?",
+   "back": "Z times ((u - c_x)/f, (v - c_y)/f, 1).",
+   "notebook": "interactive_math/perception/02_rays_and_depth.py",
+   "title": "Rays and depth: from a pixel to a point in space",
+   "tags": "interactive_math::perception::02_rays_and_depth"
+  },
+  {
+   "id": "6b1a9a956d74",
+   "front": "How do the distance along the ray t and the z-depth Z of a pixel relate?",
+   "back": "t = Z sqrt(1 + (r/f)^2), where r is the pixel distance from the image centre.",
+   "notebook": "interactive_math/perception/02_rays_and_depth.py",
+   "title": "Rays and depth: from a pixel to a point in space",
+   "tags": "interactive_math::perception::02_rays_and_depth"
+  },
+  {
+   "id": "b61210372dea",
+   "front": "A flat wall faces the camera. What shape appears if you read ray distances as z-depths?",
+   "back": "A bowl: the centre is right, and the edges bend away from the camera.",
+   "notebook": "interactive_math/perception/02_rays_and_depth.py",
+   "title": "Rays and depth: from a pixel to a point in space",
+   "tags": "interactive_math::perception::02_rays_and_depth"
+  },
+  {
+   "id": "9d5259b6060a",
+   "front": "Where in the image does a mix-up of the two depths do no harm?",
+   "back": "At the image centre. The error grows roughly with the square of the distance from the centre.",
+   "notebook": "interactive_math/perception/02_rays_and_depth.py",
+   "title": "Rays and depth: from a pixel to a point in space",
+   "tags": "interactive_math::perception::02_rays_and_depth"
+  },
+  {
+   "id": "056d1aa3bd50",
+   "front": "How does a renderer test whether a pixel lies inside a triangle?",
+   "back": "It takes one signed area for each side. The pixel is inside if all three have the same sign.",
+   "notebook": "interactive_math/perception/03_visibility_z_buffer.py",
+   "title": "Visibility: which surface does a pixel see?",
+   "tags": "interactive_math::perception::03_visibility_z_buffer"
+  },
+  {
+   "id": "6ab4eec82cd3",
+   "front": "What are barycentric weights?",
+   "back": "The three signed areas over the area of the triangle. They sum to 1, and each is 1 at its own corner.",
+   "notebook": "interactive_math/perception/03_visibility_z_buffer.py",
+   "title": "Visibility: which surface does a pixel see?",
+   "tags": "interactive_math::perception::03_visibility_z_buffer"
+  },
+  {
+   "id": "c4091ff119c8",
+   "front": "Which quantity do you blend across the image to get the depth inside a triangle?",
+   "back": "1/z. It is linear in the image coordinates for a plane; z is not.",
+   "notebook": "interactive_math/perception/03_visibility_z_buffer.py",
+   "title": "Visibility: which surface does a pixel see?",
+   "tags": "interactive_math::perception::03_visibility_z_buffer"
+  },
+  {
+   "id": "e73dd3758d12",
+   "front": "What does a depth buffer do at each pixel?",
+   "back": "It keeps the smallest depth so far and the color or object id of that surface.",
+   "notebook": "interactive_math/perception/03_visibility_z_buffer.py",
+   "title": "Visibility: which surface does a pixel see?",
+   "tags": "interactive_math::perception::03_visibility_z_buffer"
+  },
+  {
+   "id": "b08f3845d8a1",
+   "front": "How does the step of a classic b-bit depth buffer grow with depth?",
+   "back": "With the square of z: about z^2 / (near 2^b) when far is large.",
+   "notebook": "interactive_math/perception/03_visibility_z_buffer.py",
+   "title": "Visibility: which surface does a pixel see?",
+   "tags": "interactive_math::perception::03_visibility_z_buffer"
+  },
+  {
+   "id": "05ee7210d952",
+   "front": "Two surfaces flicker through each other in a simulated camera. What do you change first?",
+   "back": "Move the near plane away from the camera. The step falls in proportion to 1/near.",
+   "notebook": "interactive_math/perception/03_visibility_z_buffer.py",
+   "title": "Visibility: which surface does a pixel see?",
+   "tags": "interactive_math::perception::03_visibility_z_buffer"
+  },
+  {
+   "id": "9363f5c569a4",
+   "front": "Which three unknowns does the ray-triangle test solve for?",
+   "back": "The distance t along the ray and the weights u and v of two corners. Three coordinates give three equations.",
+   "notebook": "interactive_math/perception/04_ray_triangle_bvh.py",
+   "title": "Rays, triangles and trees: how a simulated LiDAR sees",
+   "tags": "interactive_math::perception::04_ray_triangle_bvh"
+  },
+  {
+   "id": "3ebfe19f8a97",
+   "front": "When does the solution (t, u, v) count as a hit?",
+   "back": "When t > 0, u >= 0, v >= 0 and u + v <= 1.",
+   "notebook": "interactive_math/perception/04_ray_triangle_bvh.py",
+   "title": "Rays, triangles and trees: how a simulated LiDAR sees",
+   "tags": "interactive_math::perception::04_ray_triangle_bvh"
+  },
+  {
+   "id": "40f10a987ce0",
+   "front": "How does the slab test decide whether a ray enters a box?",
+   "back": "Each axis gives an interval of t. The ray enters if the three intervals share a common part.",
+   "notebook": "interactive_math/perception/04_ray_triangle_bvh.py",
+   "title": "Rays, triangles and trees: how a simulated LiDAR sees",
+   "tags": "interactive_math::perception::04_ray_triangle_bvh"
+  },
+  {
+   "id": "0f1142422dc9",
+   "front": "Why may a renderer skip all triangles in a box that the ray misses?",
+   "back": "Every triangle lies inside its box, so a ray that misses the box misses them all.",
+   "notebook": "interactive_math/perception/04_ray_triangle_bvh.py",
+   "title": "Rays, triangles and trees: how a simulated LiDAR sees",
+   "tags": "interactive_math::perception::04_ray_triangle_bvh"
+  },
+  {
+   "id": "b3ca3430bd3c",
+   "front": "Why does a tree of boxes need about log n tests for one beam?",
+   "back": "Each level halves the triangles. If the beam enters only a few boxes per level, the work grows with the number of levels.",
+   "notebook": "interactive_math/perception/04_ray_triangle_bvh.py",
+   "title": "Rays, triangles and trees: how a simulated LiDAR sees",
+   "tags": "interactive_math::perception::04_ray_triangle_bvh"
+  },
+  {
+   "id": "e87d3490962f",
+   "front": "When does the tree lose its advantage?",
+   "back": "When many boxes overlap or the beam grazes along many of them. Then it enters most branches.",
+   "notebook": "interactive_math/perception/04_ray_triangle_bvh.py",
+   "title": "Rays, triangles and trees: how a simulated LiDAR sees",
+   "tags": "interactive_math::perception::04_ray_triangle_bvh"
+  },
+  {
+   "id": "4f3380e4d9c7",
+   "front": "A small lamp moves from 1 m to 2 m. How much light per area remains, and why?",
+   "back": "One quarter. The same power crosses a sphere with four times the area.",
+   "notebook": "interactive_math/perception/05_light_and_shading.py",
+   "title": "Light and shading: what a pixel value says about a surface",
+   "tags": "interactive_math::perception::05_light_and_shading"
+  },
+  {
+   "id": "5b12e8deee2c",
+   "front": "Where does the cosine in Lambert's law come from?",
+   "back": "From area. A tilted patch catches a narrower beam: its width shrinks by cos(theta).",
+   "notebook": "interactive_math/perception/05_light_and_shading.py",
+   "title": "Light and shading: what a pixel value says about a surface",
+   "tags": "interactive_math::perception::05_light_and_shading"
+  },
+  {
+   "id": "e33d4a9c227b",
+   "front": "Why does a matte patch look equally bright from every side?",
+   "back": "Its radiance is albedo * E / pi in each viewing direction. Only the light direction matters.",
+   "notebook": "interactive_math/perception/05_light_and_shading.py",
+   "title": "Light and shading: what a pixel value says about a surface",
+   "tags": "interactive_math::perception::05_light_and_shading"
+  },
+  {
+   "id": "932db7c5f3a1",
+   "front": "Photometric stereo: what goes in, what comes out?",
+   "back": "Three photos from one fixed camera, one light on at a time. Out come the normal and the albedo of each pixel.",
+   "notebook": "interactive_math/perception/05_light_and_shading.py",
+   "title": "Light and shading: what a pixel value says about a surface",
+   "tags": "interactive_math::perception::05_light_and_shading"
+  },
+  {
+   "id": "5e7595637581",
+   "front": "Why does one photo not separate a dent from a stain?",
+   "back": "It gives one number, the product of albedo and s . n. A dark stain and a tilted wall give the same product.",
+   "notebook": "interactive_math/perception/05_light_and_shading.py",
+   "title": "Light and shading: what a pixel value says about a surface",
+   "tags": "interactive_math::perception::05_light_and_shading"
+  },
+  {
+   "id": "7ff98e301f43",
+   "front": "What breaks the linear solve of photometric stereo?",
+   "back": "A light that does not reach the patch. Its value is 0, which is not s . n any more.",
+   "notebook": "interactive_math/perception/05_light_and_shading.py",
+   "title": "Light and shading: what a pixel value says about a surface",
+   "tags": "interactive_math::perception::05_light_and_shading"
+  },
+  {
+   "id": "b34b1c692655",
+   "front": "Code 128 is about half of 255. How much of the full light does it mean in sRGB?",
+   "back": "About 22 %. The codes follow a curve that spends more of them on dark tones.",
+   "notebook": "interactive_math/perception/06_color_and_gamma.py",
+   "title": "Color and gamma: why file values are not light",
+   "tags": "interactive_math::perception::06_color_and_gamma"
+  },
+  {
+   "id": "2fa4fa4881d2",
+   "front": "Why must a program decode sRGB before it averages pixels?",
+   "back": "Light adds up, codes do not. The mean of codes gives a pixel that is too dark.",
+   "notebook": "interactive_math/perception/06_color_and_gamma.py",
+   "title": "Color and gamma: why file values are not light",
+   "tags": "interactive_math::perception::06_color_and_gamma"
+  },
+  {
+   "id": "79a68dd77eeb",
+   "front": "What does one stop of exposure do?",
+   "back": "It doubles the light that the sensor collects. Two stops give a factor of four.",
+   "notebook": "interactive_math/perception/06_color_and_gamma.py",
+   "title": "Color and gamma: why file values are not light",
+   "tags": "interactive_math::perception::06_color_and_gamma"
+  },
+  {
+   "id": "ae106a89d5ee",
+   "front": "Why can no later step repair a clipped highlight?",
+   "back": "Every light above the full level gets the same code 255. The difference is gone from the file.",
+   "notebook": "interactive_math/perception/06_color_and_gamma.py",
+   "title": "Color and gamma: why file values are not light",
+   "tags": "interactive_math::perception::06_color_and_gamma"
+  },
+  {
+   "id": "3b4104938149",
+   "front": "What does white balance multiply, and what is the goal?",
+   "back": "One gain for each color channel, on linear light. A gray object then gets three equal codes.",
+   "notebook": "interactive_math/perception/06_color_and_gamma.py",
+   "title": "Color and gamma: why file values are not light",
+   "tags": "interactive_math::perception::06_color_and_gamma"
+  },
+  {
+   "id": "56d7c2d742a9",
+   "front": "Name three sources of a color gap between a simulator and a camera.",
+   "back": "The transfer curve, the exposure and the white balance.",
+   "notebook": "interactive_math/perception/06_color_and_gamma.py",
+   "title": "Color and gamma: why file values are not light",
+   "tags": "interactive_math::perception::06_color_and_gamma"
+  },
+  {
+   "id": "0be204b2b9d3",
+   "front": "What are the four weights of bilinear interpolation at the fractions a and b?",
+   "back": "(1-a)(1-b), a(1-b), (1-a)b and ab. They are the areas of the opposite rectangles, and they sum to 1.",
+   "notebook": "interactive_math/perception/07_sampling_interpolation.py",
+   "title": "Sampling and interpolation: shrink a camera frame without inventing stripes",
+   "tags": "interactive_math::perception::07_sampling_interpolation"
+  },
+  {
+   "id": "f3907572485b",
+   "front": "What is aliasing?",
+   "back": "Samples that lie too far apart show a fine pattern as a coarse pattern that is not in the scene.",
+   "notebook": "interactive_math/perception/07_sampling_interpolation.py",
+   "title": "Sampling and interpolation: shrink a camera frame without inventing stripes",
+   "tags": "interactive_math::perception::07_sampling_interpolation"
+  },
+  {
+   "id": "d5a12aa7b951",
+   "front": "An image gets s times smaller. Which stripe periods survive?",
+   "back": "Periods above 2 s input pixels: two samples for each period.",
+   "notebook": "interactive_math/perception/07_sampling_interpolation.py",
+   "title": "Sampling and interpolation: shrink a camera frame without inventing stripes",
+   "tags": "interactive_math::perception::07_sampling_interpolation"
+  },
+  {
+   "id": "f7d46362e65d",
+   "front": "Why does plain bilinear interpolation alias when it shrinks an image a lot?",
+   "back": "It reads only the nearest pixels around each output center. All other pixels between two centers have no effect.",
+   "notebook": "interactive_math/perception/07_sampling_interpolation.py",
+   "title": "Sampling and interpolation: shrink a camera frame without inventing stripes",
+   "tags": "interactive_math::perception::07_sampling_interpolation"
+  },
+  {
+   "id": "8802ff4b3a45",
+   "front": "What does an antialias resize change?",
+   "back": "It widens the weight triangle with the scale, so every input pixel counts. Fine stripes turn gray.",
+   "notebook": "interactive_math/perception/07_sampling_interpolation.py",
+   "title": "Sampling and interpolation: shrink a camera frame without inventing stripes",
+   "tags": "interactive_math::perception::07_sampling_interpolation"
+  },
+  {
+   "id": "651b97c5f8e0",
+   "front": "Can a filter after the resize remove aliasing?",
+   "back": "No. The false pattern has the same samples as a real coarse pattern. Filter before the samples get lost.",
+   "notebook": "interactive_math/perception/07_sampling_interpolation.py",
+   "title": "Sampling and interpolation: shrink a camera frame without inventing stripes",
+   "tags": "interactive_math::perception::07_sampling_interpolation"
+  },
+  {
+   "id": "e3f2e9f2c0d8",
+   "front": "What does the Beer-Lambert law say about light in fog of density sigma?",
+   "back": "Every meter takes the same share, so the light that is left after d meters is exp(-sigma d).",
+   "notebook": "interactive_math/perception/08_volume_rendering.py",
+   "title": "Volume rendering: from fog to the depth of a scene",
+   "tags": "interactive_math::perception::08_volume_rendering"
+  },
+  {
+   "id": "1b4cba4a7a69",
+   "front": "Name the three numbers of one ray marching step.",
+   "back": "Opacity alpha = 1 - exp(-sigma * step), the light T that still arrives, and the weight w = T * alpha.",
+   "notebook": "interactive_math/perception/08_volume_rendering.py",
+   "title": "Volume rendering: from fog to the depth of a scene",
+   "tags": "interactive_math::perception::08_volume_rendering"
+  },
+  {
+   "id": "1734b5d06f0e",
+   "front": "What do the weights of a ray sum to?",
+   "back": "To 1 - T, the opacity of the pixel. The rest of the light comes from the background.",
+   "notebook": "interactive_math/perception/08_volume_rendering.py",
+   "title": "Volume rendering: from fog to the depth of a scene",
+   "tags": "interactive_math::perception::08_volume_rendering"
+  },
+  {
+   "id": "3d7395f683d1",
+   "front": "Why use alpha = 1 - exp(-sigma * step) and not sigma * step?",
+   "back": "The first is exact for a constant density at any step length. The second can exceed 1.",
+   "notebook": "interactive_math/perception/08_volume_rendering.py",
+   "title": "Volume rendering: from fog to the depth of a scene",
+   "tags": "interactive_math::perception::08_volume_rendering"
+  },
+  {
+   "id": "f19a19d799eb",
+   "front": "What happens if the step is longer than an object is thick?",
+   "back": "The samples can jump over it. The object is missing or flickers, and no weight shows the error.",
+   "notebook": "interactive_math/perception/08_volume_rendering.py",
+   "title": "Volume rendering: from fog to the depth of a scene",
+   "tags": "interactive_math::perception::08_volume_rendering"
+  },
+  {
+   "id": "9d4a9f2fe09b",
+   "front": "Why can an expected depth lie in empty air?",
+   "back": "It is a mean. At an object edge it mixes front and back depth, and no surface lies between them.",
+   "notebook": "interactive_math/perception/08_volume_rendering.py",
+   "title": "Volume rendering: from fog to the depth of a scene",
+   "tags": "interactive_math::perception::08_volume_rendering"
+  },
+  {
    "id": "e52bc031bf72",
    "front": "A differential drive has the wheel speeds v_l, v_r and the wheel distance l. Write v and omega.",
    "back": "v = (v_l + v_r)/2 and omega = (v_r - v_l)/l. The sum of the speeds moves the robot, their difference turns it.",

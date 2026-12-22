@@ -22,9 +22,18 @@ requirements.lock.txt
 deploy/tests
 tests
 kaggle
+# Of evidence/, the site needs only evidence.json.
+evidence/results
+evidence/tests
+evidence/*.py
+assets
 deploy/deploy.sh
 deploy/cloudbuild.yaml
 deploy/requirements-build.in
 Dockerfile
 .dockerignore
 .gcloudignore
+# Helper programs beside the notebooks: they are no pages.
+real2sim2real/figures.py
+real2sim2real/g1_model_facts.py
+real2sim2real/robot_policy_flows.py

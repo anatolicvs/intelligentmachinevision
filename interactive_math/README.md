@@ -1,10 +1,17 @@
-# Interactive math
+# Intelligent Machine Vision for Robots
+
+<p align="center">
+  <img src="assets/cover.jpg" alt="The book as a black hardcover with a yellow robot arm that holds a red apple" width="520">
+</p>
+
+An interactive book by Aytac Oezkan. Read it at [intelligentmachinevision.xyz](https://intelligentmachinevision.xyz).
 
 ## Overview
 
-These 146 [marimo](https://marimo.io) notebooks teach the mathematics under robot learning.
-The topics are linear algebra, estimation, mapping, control and reinforcement learning.
-More topics are learning from demonstrations, language models, vision-language-action models and one balancing robot.
+The book has 154 chapters. Each chapter is one [marimo](https://marimo.io) notebook on the mathematics of a robot that sees, decides and moves.
+It starts with perception: how a camera makes an image, and what an image tells about the world.
+It continues with linear algebra, estimation, mapping, control and reinforcement learning.
+The last parts cover learning from demonstrations, language models, vision-language-action models and one balancing robot.
 In each notebook, the formula is the control.
 You drag a colored number inside the formula.
 A plot and the numbers in the text change at once.
@@ -62,6 +69,7 @@ The same color has the same role in every notebook and in every plot.
 | Path | Content |
 |---|---|
 | [`foundations/`](foundations/) | 8 notebooks: matrices, rotations, derivatives, Bayes rule, Gaussians, sampling, least squares, entropy. |
+| [`perception/`](perception/) | 8 notebooks: pinhole camera, rays and depth, visibility, ray tracing, light, color, sampling, volume rendering. |
 | [`robotics/`](robotics/) | 27 notebooks: motion and sensor models, filters, mapping, SLAM, scan matching, LiDAR-inertial odometry, planning, control, MPPI, stereo visual odometry. |
 | [`rl/`](rl/) | 14 notebooks: MDPs, value iteration, bandits, TD learning, Q-learning, policy gradients, PPO, soft RL, offline RL, motion tracking rewards. |
 | [`learning/`](learning/) | 5 notebooks: imitation learning, action tokens, diffusion and flow matching, success rates, attention. |
@@ -71,19 +79,20 @@ The same color has the same role in every notebook and in every plot.
 | [`post_training/`](post_training/) | 9 notebooks: SFT, LoRA, DPO, GRPO, policy losses, distillation, multi-turn episodes, sampling temperature, GDPO. |
 | [`vla/`](vla/) | 3 notebooks: pi0, pi0-FAST and pi0.5 of openpi. |
 | [`mlsys/`](mlsys/) | 6 notebooks: roofline, training memory, quantization, all-reduce, serving queues, edge budget. |
-| [`real2sim2real/`](real2sim2real/) | 46 notebooks: the stages and tools of the real-to-sim-to-real testbed, the robots and the policy. |
+| [`real2sim2real/`](real2sim2real/) | 49 notebooks: the stages and tools of the real-to-sim-to-real testbed, the robots and the policy. |
 | `pages/` | One single-file HTML page for each notebook. `check.py --wasm` writes them; they are not in git. |
 | [`recall/`](recall/) | The deck builder `build_deck.py`, the deck and the recall app `recall.py`. |
 | [`curriculum.json`](curriculum.json) | The notebook list: path, title, formulas, lesson links, status. Other documents link to these paths. |
 | [`check.py`](check.py) | The 8 checks of a notebook. |
 | [`site_links.py`](site_links.py), [`tests/`](tests/) | The links of a page, and their tests. See [Links on a page](#links-on-a-page). |
+| [`evidence/`](evidence/) | Measured results on five GPU models, serving latency, throughput and recovery. [`EVIDENCE.md`](evidence/EVIDENCE.md) shows them with the reason for each number. |
 | [`AUTHORING.md`](AUTHORING.md) | The rules for a new notebook. Read it before you write or change a notebook. |
 | [`install_env.sh`](install_env.sh), [`requirements.lock.txt`](requirements.lock.txt) | The Python environment for the checks and for the server. |
 
 ### Notebook map
 
 The status `done` in `curriculum.json` tells that all 8 checks pass.
-On 2026-12-09, all 71 notebooks have the status `done`.
+On 2026-12-22, all 154 notebooks have the status `done`.
 
 #### Foundations (`foundations/`)
 
@@ -97,6 +106,21 @@ On 2026-12-09, all 71 notebooks have the status `done`.
 | 06 | [Sampling and Monte Carlo](foundations/06_sampling_monte_carlo.py) | [`mobile_robotics/sheet00_setup/`](../mobile_robotics/sheet00_setup/), [`mobile_robotics/sheet04_sampling_motion/`](../mobile_robotics/sheet04_sampling_motion/), [`fundamentals/mcl/`](../fundamentals/mcl/) |
 | 07 | [Least squares, Gauss-Newton and gradient descent](foundations/07_least_squares.py) | [`mobile_robotics/lecture16_graph_slam/`](../mobile_robotics/lecture16_graph_slam/), [`mobile_robotics/sheet10_icp/`](../mobile_robotics/sheet10_icp/) |
 | 08 | [Entropy, cross-entropy and KL divergence](foundations/08_entropy_kl.py) | `reinforcement_learning/README.md` |
+
+#### Perception (`perception/`)
+
+Scratchapixel lists many of these topics too. Its lessons are a good second explanation; the text, the code and the numbers here are ours.
+
+| No. | Notebook | Lesson in this repository |
+|---|---|---|
+| 01 | [The pinhole camera: which lens sees the scratch?](perception/01_pinhole_camera.py) | [`integrations/drone_mujoco/perception/camera.py`](../integrations/drone_mujoco/perception/camera.py), [`fundamentals/gpu_physics/so101.py`](../fundamentals/gpu_physics/so101.py) |
+| 02 | [Rays and depth: from a pixel to a point in space](perception/02_rays_and_depth.py) | [`fundamentals/gpu_physics/so101.py`](../fundamentals/gpu_physics/so101.py), [`physical_ai/lesson07_sensors/exercise.py`](../physical_ai/lesson07_sensors/exercise.py) |
+| 03 | [Visibility: which surface does a pixel see?](perception/03_visibility_z_buffer.py) | [`integrations/drone_mujoco/splat/foreground.py`](../integrations/drone_mujoco/splat/foreground.py), [`fundamentals/gpu_physics/so101.py`](../fundamentals/gpu_physics/so101.py) |
+| 04 | [Rays, triangles and trees: how a simulated LiDAR sees](perception/04_ray_triangle_bvh.py) | [`integrations/plain_slam/scene.py`](../integrations/plain_slam/scene.py), [`integrations/pelorus/README.md`](../integrations/pelorus/README.md) |
+| 05 | [Light and shading: what a pixel value says about a surface](perception/05_light_and_shading.py) | [`integrations/drone_mujoco/perception/keypoint_data.py`](../integrations/drone_mujoco/perception/keypoint_data.py), [`integrations/drone_mujoco/perception/README.md`](../integrations/drone_mujoco/perception/README.md) |
+| 06 | [Color and gamma: why file values are not light](perception/06_color_and_gamma.py) | [`integrations/vlsplat/hypersim.py`](../integrations/vlsplat/hypersim.py), [`integrations/drone_mujoco/perception/keypoint_data.py`](../integrations/drone_mujoco/perception/keypoint_data.py) |
+| 07 | [Sampling and interpolation: shrink a camera frame without inventing stripes](perception/07_sampling_interpolation.py) | [`integrations/openpi/README.md`](../integrations/openpi/README.md), [`real2sim2real/robots/tidybot.py`](../real2sim2real/robots/tidybot.py) |
+| 08 | [Volume rendering: from fog to the depth of a scene](perception/08_volume_rendering.py) | [`real2sim2real/plugins/splat_depth.py`](../real2sim2real/plugins/splat_depth.py), [`real2sim2real/plugins/recon_gsplat.py`](../real2sim2real/plugins/recon_gsplat.py) |
 
 #### Robotics (`robotics/`)
 
@@ -321,8 +345,7 @@ Each way opens the same notebook: the Kalman filter in one dimension.
 ### Way 1: open a page in a browser
 
 This way needs no Python.
-The build of the web site makes 46 pages.
-On 2026-12-08, the web site https://intelligentmachinevision.xyz served all 46. Open a page there, or open a local file:
+The web site https://intelligentmachinevision.xyz serves a page for each notebook. Open a page there, or open a local file:
 
 1. Open the page:
 
@@ -438,7 +461,7 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 
 | Item | Value |
 |---|---|
-| Cards | `recall/deck.json`: 948 cards from 146 notebooks. |
+| Cards | `recall/deck.json`: 994 cards from 154 notebooks. |
 | Schedule | 5 boxes. A known card moves up one box. It comes back after 2, 4, 8, then 16 days. A missed card goes back to box 1 and comes back the next day. |
 | Progress | `~/.interactive_math/recall_state.json`, outside the repository. |
 
@@ -456,13 +479,13 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 "$IM/venv/bin/python" interactive_math/recall/build_deck.py
 ```
 
-The script prints `948 cards from 146 notebooks` and writes `recall/deck.json` and `recall/deck.tsv`.
+The script prints `994 cards from 154 notebooks` and writes `recall/deck.json` and `recall/deck.tsv`.
 The id of a card comes from its notebook path and its question.
 Thus the recall app keeps the progress of a card when its question stays the same.
 
 ### Anki deck
 
-`recall/deck.tsv` holds the same 948 cards for [Anki](https://apps.ankiweb.net).
+`recall/deck.tsv` holds the same 994 cards for [Anki](https://apps.ankiweb.net).
 
 1. In Anki, select File, then Import.
 2. Select `interactive_math/recall/deck.tsv`.
@@ -536,7 +559,17 @@ IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
 
 ## Verification
 
-The results below come from `check.py --drag --wasm`, with one run for each notebook, on 2026-11-30.
+On 2026-12-22, 8 notebooks on perception made 154 notebooks.
+
+| Check | Command or evidence | Result (2026-12-22) |
+|---|---|---|
+| 10 checks of each new notebook | `check.py --drag --wasm` on `perception/` | 8 of 8 notebooks pass all 10 checks. |
+| Tests in the new notebooks | check `tests` | 75 tests pass. |
+| Draggable numbers | check `drag` | 80 of 80 numbers change an output outside their formula. 0 console errors. |
+| Evidence | `pytest interactive_math/evidence/tests` | Each value agrees with its result file. |
+| Recall deck | `recall/build_deck.py` | 994 cards from 154 notebooks. |
+
+The results below are from earlier runs. They come from `check.py --drag --wasm`, with one run for each notebook, on 2026-11-30.
 The other rows name their command.
 
 | Check | Command or evidence | Result (2026-11-30) |

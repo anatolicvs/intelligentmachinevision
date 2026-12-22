@@ -601,6 +601,118 @@
    "pwr"
   ]
  },
+ "perception/01_pinhole_camera": {
+  "experiment_cells": 6,
+  "helpers": 14,
+  "kaggle_title": "The pinhole camera: which lens sees the scratch?",
+  "slug": "the-pinhole-camera-which-lens-sees-the-scratch",
+  "tests": 9,
+  "title": "The pinhole camera: which lens sees the scratch?",
+  "values": 15,
+  "widgets": [
+   "defect",
+   "view",
+   "wrist"
+  ]
+ },
+ "perception/02_rays_and_depth": {
+  "experiment_cells": 6,
+  "helpers": 15,
+  "kaggle_title": "Rays and depth: from a pixel to a point in space",
+  "slug": "rays-and-depth-from-a-pixel-to-a-point-in-space",
+  "tests": 8,
+  "title": "Rays and depth: from a pixel to a point in space",
+  "values": 14,
+  "widgets": [
+   "grasp",
+   "pixel",
+   "wall"
+  ]
+ },
+ "perception/03_visibility_z_buffer": {
+  "experiment_cells": 6,
+  "helpers": 15,
+  "kaggle_title": "Visibility: which surface does a pixel see?",
+  "slug": "visibility-which-surface-does-a-pixel-see",
+  "tests": 9,
+  "title": "Visibility: which surface does a pixel see?",
+  "values": 12,
+  "widgets": [
+   "buffer",
+   "pixel",
+   "road"
+  ]
+ },
+ "perception/04_ray_triangle_bvh": {
+  "experiment_cells": 6,
+  "helpers": 18,
+  "kaggle_title": "Rays, triangles and trees: how a simulated LiDAR",
+  "slug": "rays-triangles-and-trees-how-a-simulated-lidar",
+  "tests": 10,
+  "title": "Rays, triangles and trees: how a simulated LiDAR sees",
+  "values": 17,
+  "widgets": [
+   "aim",
+   "load",
+   "slab"
+  ]
+ },
+ "perception/05_light_and_shading": {
+  "experiment_cells": 6,
+  "helpers": 18,
+  "kaggle_title": "Light and shading: what a pixel value says about",
+  "slug": "light-and-shading-what-a-pixel-value-says-about",
+  "tests": 10,
+  "title": "Light and shading: what a pixel value says about a surface",
+  "values": 16,
+  "widgets": [
+   "lamp",
+   "lid",
+   "ring"
+  ]
+ },
+ "perception/06_color_and_gamma": {
+  "experiment_cells": 6,
+  "helpers": 18,
+  "kaggle_title": "Color and gamma: why file values are not light",
+  "slug": "color-and-gamma-why-file-values-are-not-light",
+  "tests": 9,
+  "title": "Color and gamma: why file values are not light",
+  "values": 6,
+  "widgets": [
+   "balance",
+   "pair",
+   "shot"
+  ]
+ },
+ "perception/07_sampling_interpolation": {
+  "experiment_cells": 6,
+  "helpers": 14,
+  "kaggle_title": "Sampling and interpolation: shrink a camera frame",
+  "slug": "sampling-and-interpolation-shrink-a-camera-frame",
+  "tests": 9,
+  "title": "Sampling and interpolation: shrink a camera frame without inventing stripes",
+  "values": 13,
+  "widgets": [
+   "cell4",
+   "soft",
+   "stripes"
+  ]
+ },
+ "perception/08_volume_rendering": {
+  "experiment_cells": 6,
+  "helpers": 16,
+  "kaggle_title": "Volume rendering: from fog to the depth of a scene",
+  "slug": "volume-rendering-from-fog-to-the-depth-of-a-scene",
+  "tests": 11,
+  "title": "Volume rendering: from fog to the depth of a scene",
+  "values": 10,
+  "widgets": [
+   "edge",
+   "fog",
+   "ray"
+  ]
+ },
  "post_training/01_sft_masked_cross_entropy": {
   "experiment_cells": 6,
   "helpers": 21,

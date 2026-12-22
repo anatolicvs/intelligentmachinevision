@@ -18,7 +18,8 @@ Credits, method and measured grasp: <a href="assets/readme/CREDITS.md"><code>ass
 This repository is a non-profit, open-source testbed for current robot-learning technologies.
 Here I test, analyze and share what I learn from state-of-the-art research and industry tools.
 Each topic becomes runnable code: a tested lesson, a measured experiment or an interactive notebook.
-The interactive notebooks run in your browser at [intelligentmachinevision.xyz](https://intelligentmachinevision.xyz/).
+The interactive book *Intelligent Machine Vision for Robots* runs in your browser at [intelligentmachinevision.xyz](https://intelligentmachinevision.xyz/).
+[`interactive_math/evidence/EVIDENCE.md`](interactive_math/evidence/EVIDENCE.md) shows measured results on five GPU models, with serving latency, throughput and recovery.
 
 The work covers deep reinforcement learning, imitation learning, vision-language-action models and computer vision for manipulation.
 The target robot is the SO-101 arm with a wrist camera and an overhead camera.
@@ -72,7 +73,7 @@ Start at step 1, or at the first step that is new to you. Each step builds on th
 
 | Step | What you do | Start here |
 |---|---|---|
-| 1. Math | Drag the numbers of the core formulas and watch a plot answer: Gaussians, Bayes' rule, Kalman filter, LQR, PPO. | [`interactive_math/`](interactive_math/) |
+| 1. Math | Read the interactive book *Intelligent Machine Vision for Robots*: drag the numbers of a formula and watch a plot answer. It covers cameras, light, Bayes' rule, Kalman filter, LQR and PPO. | [`interactive_math/`](interactive_math/) |
 | 2. Mobile robotics | Write the algorithms of a full course yourself: motion models, filters, mapping, SLAM, scan matching. | [`mobile_robotics/`](mobile_robotics/README.md), then `pixi run --frozen -e pora mr-status` |
 | 3. Fundamentals | Read a lesson, run its tests, change one parameter and compare the figures. | [`fundamentals/`](fundamentals/), then `pixi run --frozen -e pora fund-test` |
 | 6. Imitation learning | Train behavior cloning and DAgger, then action chunking and vision-language-action policies. | `imitation_learning/`, then [`vla/`](vla/README.md) |

@@ -1,0 +1,1216 @@
+{
+ "generated_from": [
+  "integrations/drone_mujoco/splat/results/composite_fps_h200.json",
+  "integrations/drone_mujoco/splat/results/composite_fps_l40s.json",
+  "integrations/drone_mujoco/splat/results/composite_fps_room_h200.json",
+  "integrations/drone_mujoco/splat/results/composite_fps_room_l40s.json",
+  "integrations/drone_mujoco/splat/results/rl_learner_h200.json",
+  "integrations/drone_mujoco/splat/results/rl_learner_l40s.json",
+  "integrations/mlsysbook/results/roofline.json",
+  "integrations/mujofil/results/render_cost_h200.json",
+  "integrations/mujofil/results/render_cost_h200_gpu1.json",
+  "integrations/mujofil/results/render_cost_h200_gpu2.json",
+  "integrations/mujofil/results/render_cost_h200_gpu3.json",
+  "integrations/mujofil/results/render_cost_l40s.json",
+  "integrations/mujofil/results/render_cost_l40s_gpu1.json",
+  "integrations/mujofil/results/render_cost_l40s_gpu2.json",
+  "integrations/mujofil/results/render_cost_l40s_gpu3.json",
+  "integrations/mujofil/results/render_cost_v100.json",
+  "integrations/pipeline_k8s/results/faults.json",
+  "integrations/pipeline_k8s/results/node_loss.json",
+  "integrations/pipeline_k8s/results/scale.json",
+  "integrations/policy_api/edge/results/latency.json",
+  "integrations/policy_api/results/gpu_runs/nvidia_h100_nvl.json",
+  "integrations/policy_api/results/gpu_runs/nvidia_h200_nvl.json",
+  "integrations/serving_reliability/results/policy_gpu.json",
+  "integrations/serving_reliability/results/vla_gpu.json",
+  "interactive_math/evidence/results/nvidia_a100_pcie_40gb.json",
+  "interactive_math/evidence/results/nvidia_h200_nvl.json",
+  "interactive_math/evidence/results/nvidia_l40s.json",
+  "interactive_math/evidence/results/tesla_v100_pcie_32gb.json",
+  "vla/gr00t_n1/results/latency.json"
+ ],
+ "groups": [
+  {
+   "id": "raster-render",
+   "kind": "gpu_scale",
+   "title": "For classic camera rendering, the L40S is 21 times as fast as the H200",
+   "question": "Is the most expensive GPU always the fastest one?",
+   "intuition": "A classic renderer draws triangles with the graphics units of the chip. Data-center chips of the H100 and H200 family keep only two processor clusters that can do this work. The L40S is a graphics chip, and all its clusters draw. In this scene, two large shadow maps take most of the time on the H200.",
+   "conditions": "Simulated drone course in MuJoCo 3.9.0, one camera, 128 x 128 pixels, render time only. The value is the median over the GPUs of one node (n). The host processors differ.",
+   "unit": "frames/s",
+   "better": "higher",
+   "rows": [
+    {
+     "label": "Camera image with shadows",
+     "gpu": "NVIDIA L40S",
+     "value": 4269.13475349736,
+     "text": "4,269",
+     "n": 4,
+     "from": [
+      [
+       "integrations/mujofil/results/render_cost_l40s.json",
+       "rows[0].fps"
+      ],
+      [
+       "integrations/mujofil/results/render_cost_l40s_gpu1.json",
+       "rows[0].fps"
+      ],
+      [
+       "integrations/mujofil/results/render_cost_l40s_gpu2.json",
+       "rows[0].fps"
+      ],
+      [
+       "integrations/mujofil/results/render_cost_l40s_gpu3.json",
+       "rows[0].fps"
+      ]
+     ],
+     "combine": "median"
+    },
+    {
+     "label": "Camera image with shadows",
+     "gpu": "Tesla V100-PCIE-32GB",
+     "value": 1618.8809803888207,
+     "text": "1,619",
+     "n": 1,
+     "from": [
+      [
+       "integrations/mujofil/results/render_cost_v100.json",
+       "rows[0].fps"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Camera image with shadows",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 200.8482752502251,
+     "text": "201",
+     "n": 4,
+     "from": [
+      [
+       "integrations/mujofil/results/render_cost_h200.json",
+       "rows[0].fps"
+      ],
+      [
+       "integrations/mujofil/results/render_cost_h200_gpu1.json",
+       "rows[0].fps"
+      ],
+      [
+       "integrations/mujofil/results/render_cost_h200_gpu2.json",
+       "rows[0].fps"
+      ],
+      [
+       "integrations/mujofil/results/render_cost_h200_gpu3.json",
+       "rows[0].fps"
+      ]
+     ],
+     "combine": "median"
+    }
+   ],
+   "lesson": "integrations/mujofil",
+   "chapters": [
+    "interactive_math/perception/03_visibility_z_buffer.py",
+    "interactive_math/perception/01_pinhole_camera.py",
+    "interactive_math/mlsys/01_iron_law_roofline.py"
+   ],
+   "sources": [
+    "integrations/mujofil/results/render_cost_h200.json",
+    "integrations/mujofil/results/render_cost_h200_gpu1.json",
+    "integrations/mujofil/results/render_cost_h200_gpu2.json",
+    "integrations/mujofil/results/render_cost_h200_gpu3.json",
+    "integrations/mujofil/results/render_cost_l40s.json",
+    "integrations/mujofil/results/render_cost_l40s_gpu1.json",
+    "integrations/mujofil/results/render_cost_l40s_gpu2.json",
+    "integrations/mujofil/results/render_cost_l40s_gpu3.json",
+    "integrations/mujofil/results/render_cost_v100.json"
+   ]
+  },
+  {
+   "id": "splat-render",
+   "kind": "gpu_scale",
+   "title": "For Gaussian splats the order turns: the H200 is 1.9 to 2.0 times as fast as the L40S",
+   "question": "Which GPU renders a photo-real splat background faster?",
+   "intuition": "A splat renderer is a compute program. It uses all processors of the chip and reads millions of Gaussians from memory for each image. So it does not need the graphics units. A fast memory can help too; we did not measure its share. More Gaussians cost more time on both GPUs.",
+   "conditions": "Simulated drone view with a splat background behind a ray-cast foreground, 256 x 256 pixels, 256 worlds. One run of 10 steps for each value, the same software versions.",
+   "unit": "frames/s",
+   "better": "higher",
+   "rows": [
+    {
+     "label": "Room, 2.4 million Gaussians",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 506.80020605685695,
+     "text": "507",
+     "from": [
+      [
+       "integrations/drone_mujoco/splat/results/composite_fps_room_h200.json",
+       "rows[21].fps"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Garden, 7.9 million Gaussians",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 171.47264300204608,
+     "text": "171",
+     "from": [
+      [
+       "integrations/drone_mujoco/splat/results/composite_fps_h200.json",
+       "rows[33].fps"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Room, 2.4 million Gaussians",
+     "gpu": "NVIDIA L40S",
+     "value": 263.0740686778379,
+     "text": "263",
+     "from": [
+      [
+       "integrations/drone_mujoco/splat/results/composite_fps_room_l40s.json",
+       "rows[21].fps"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Garden, 7.9 million Gaussians",
+     "gpu": "NVIDIA L40S",
+     "value": 84.33085789796961,
+     "text": "84.3",
+     "from": [
+      [
+       "integrations/drone_mujoco/splat/results/composite_fps_l40s.json",
+       "rows[33].fps"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "integrations/drone_mujoco/splat",
+   "chapters": [
+    "interactive_math/perception/08_volume_rendering.py",
+    "interactive_math/real2sim2real/30_gaussian_splatting.py",
+    "interactive_math/real2sim2real/31_3dgrt_ray_tracing.py"
+   ],
+   "sources": [
+    "integrations/drone_mujoco/splat/results/composite_fps_h200.json",
+    "integrations/drone_mujoco/splat/results/composite_fps_l40s.json",
+    "integrations/drone_mujoco/splat/results/composite_fps_room_h200.json",
+    "integrations/drone_mujoco/splat/results/composite_fps_room_l40s.json"
+   ]
+  },
+  {
+   "id": "perception-ray-triangle",
+   "kind": "gpu_scale",
+   "title": "The fastest of 4 GPU types runs 3.4 times as many ray-triangle tests as the slowest",
+   "question": "How many times in one second can a GPU ask whether a ray hits a triangle?",
+   "intuition": "PyTorch runs this kernel as a chain of small operations, and each one reads and writes large arrays. So the memory speed sets much of the time. In a plain copy test, the fastest of these memories is 5.7 times as fast as the slowest. The kernel ranks the GPUs in the same order as the copy test.",
+   "conditions": "Our benchmark bench_perception.py with PyTorch 2.4.1+cu124 on each GPU: the same code, the same seed, 60 repeats, float32. The value is the median over the GPUs of one node (n). The inputs are synthetic, and the results agree with a NumPy reference.",
+   "unit": "ray-triangle tests/s",
+   "better": "higher",
+   "rows": [
+    {
+     "label": "Ray-triangle test",
+     "gpu": "NVIDIA L40S",
+     "value": 1945679331.0099645,
+     "text": "1.95 billion",
+     "n": 4,
+     "from": [
+      [
+       "interactive_math/evidence/results/nvidia_l40s.json",
+       "kernels.ray_triangle.per_second_median_gpu"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Ray-triangle test",
+     "gpu": "Tesla V100-PCIE-32GB",
+     "value": 2025426458.9589267,
+     "text": "2.03 billion",
+     "n": 1,
+     "from": [
+      [
+       "interactive_math/evidence/results/tesla_v100_pcie_32gb.json",
+       "kernels.ray_triangle.per_second_median_gpu"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Ray-triangle test",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "value": 3339285555.706972,
+     "text": "3.34 billion",
+     "n": 4,
+     "from": [
+      [
+       "interactive_math/evidence/results/nvidia_a100_pcie_40gb.json",
+       "kernels.ray_triangle.per_second_median_gpu"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Ray-triangle test",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 6580394285.583785,
+     "text": "6.58 billion",
+     "n": 1,
+     "from": [
+      [
+       "interactive_math/evidence/results/nvidia_h200_nvl.json",
+       "kernels.ray_triangle.per_second_median_gpu"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "interactive_math/evidence",
+   "chapters": [
+    "interactive_math/perception/04_ray_triangle_bvh.py",
+    "interactive_math/perception/02_rays_and_depth.py",
+    "interactive_math/perception/01_pinhole_camera.py"
+   ],
+   "sources": [
+    "interactive_math/evidence/results/nvidia_a100_pcie_40gb.json",
+    "interactive_math/evidence/results/nvidia_h200_nvl.json",
+    "interactive_math/evidence/results/nvidia_l40s.json",
+    "interactive_math/evidence/results/tesla_v100_pcie_32gb.json"
+   ]
+  },
+  {
+   "id": "perception-volume-render",
+   "kind": "gpu_scale",
+   "title": "The fastest of 4 GPU types runs 3.3 times as many volume-rendering samples as the slowest",
+   "question": "How fast can a GPU add up color and depth along camera rays?",
+   "intuition": "PyTorch runs this kernel as a chain of small operations, and each one reads and writes large arrays. So the memory speed sets much of the time. In a plain copy test, the fastest of these memories is 5.7 times as fast as the slowest. The order of the GPUs is close to the order of the copy test, but not the same. We did not measure the cause.",
+   "conditions": "Our benchmark bench_perception.py with PyTorch 2.4.1+cu124 on each GPU: the same code, the same seed, 60 repeats, float32. The value is the median over the GPUs of one node (n). The inputs are synthetic, and the results agree with a NumPy reference.",
+   "unit": "samples/s",
+   "better": "higher",
+   "rows": [
+    {
+     "label": "Volume rendering along a ray",
+     "gpu": "NVIDIA L40S",
+     "value": 4365067081.065954,
+     "text": "4.37 billion",
+     "n": 4,
+     "from": [
+      [
+       "interactive_math/evidence/results/nvidia_l40s.json",
+       "kernels.volume_render.per_second_median_gpu"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Volume rendering along a ray",
+     "gpu": "Tesla V100-PCIE-32GB",
+     "value": 3467302075.2982016,
+     "text": "3.47 billion",
+     "n": 1,
+     "from": [
+      [
+       "interactive_math/evidence/results/tesla_v100_pcie_32gb.json",
+       "kernels.volume_render.per_second_median_gpu"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Volume rendering along a ray",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "value": 5762957907.372129,
+     "text": "5.76 billion",
+     "n": 4,
+     "from": [
+      [
+       "interactive_math/evidence/results/nvidia_a100_pcie_40gb.json",
+       "kernels.volume_render.per_second_median_gpu"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Volume rendering along a ray",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 11352411888.811626,
+     "text": "11.35 billion",
+     "n": 1,
+     "from": [
+      [
+       "interactive_math/evidence/results/nvidia_h200_nvl.json",
+       "kernels.volume_render.per_second_median_gpu"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "interactive_math/evidence",
+   "chapters": [
+    "interactive_math/perception/08_volume_rendering.py",
+    "interactive_math/perception/07_sampling_interpolation.py",
+    "interactive_math/real2sim2real/31_3dgrt_ray_tracing.py"
+   ],
+   "sources": [
+    "interactive_math/evidence/results/nvidia_a100_pcie_40gb.json",
+    "interactive_math/evidence/results/nvidia_h200_nvl.json",
+    "interactive_math/evidence/results/nvidia_l40s.json",
+    "interactive_math/evidence/results/tesla_v100_pcie_32gb.json"
+   ]
+  },
+  {
+   "id": "rl-learner",
+   "kind": "throughput",
+   "title": "A PPO update from camera images runs 1.6 to 2.6 times as fast on the H200 as on the L40S",
+   "question": "How many camera images can reinforcement learning digest in one second?",
+   "intuition": "The learner reads each image, runs the network forward and backward, and changes the weights. The small network does little arithmetic for each byte that it reads. So the memory speed counts more, and the gap is larger. The deep network does more arithmetic for each byte, and the gap shrinks. This reading fits the numbers; we did not measure the memory traffic itself.",
+   "conditions": "PPO update on random images of 128 x 128 pixels with minibatches of 16,384 samples. One GPU, one run, the same software versions. The images are synthetic, so this is the speed of the learner alone.",
+   "unit": "samples/s",
+   "better": "higher",
+   "rows": [
+    {
+     "label": "Small image network",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 447162.59848036163,
+     "text": "447,163",
+     "from": [
+      [
+       "integrations/drone_mujoco/splat/results/rl_learner_h200.json",
+       "rows[5].update_samples_per_s"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Small image network",
+     "gpu": "NVIDIA L40S",
+     "value": 174805.51297595102,
+     "text": "174,806",
+     "from": [
+      [
+       "integrations/drone_mujoco/splat/results/rl_learner_l40s.json",
+       "rows[5].update_samples_per_s"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Deep residual network",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 32973.393537061274,
+     "text": "32,973",
+     "from": [
+      [
+       "integrations/drone_mujoco/splat/results/rl_learner_h200.json",
+       "rows[11].update_samples_per_s"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Deep residual network",
+     "gpu": "NVIDIA L40S",
+     "value": 21102.883541161107,
+     "text": "21,103",
+     "from": [
+      [
+       "integrations/drone_mujoco/splat/results/rl_learner_l40s.json",
+       "rows[11].update_samples_per_s"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "integrations/drone_mujoco/splat",
+   "chapters": [
+    "interactive_math/rl/08_ppo_clip.py",
+    "interactive_math/mlsys/01_iron_law_roofline.py"
+   ],
+   "sources": [
+    "integrations/drone_mujoco/splat/results/rl_learner_h200.json",
+    "integrations/drone_mujoco/splat/results/rl_learner_l40s.json"
+   ]
+  },
+  {
+   "id": "grounding-latency",
+   "kind": "gpu_scale",
+   "title": "Finding one object takes 1.6 times as long on the H100 node as on the H200 node",
+   "question": "Does a newer GPU make a model that finds objects by name faster?",
+   "intuition": "The image encoder is one large block of work. Both GPUs finish it in almost the same time (14.0 and 13.7 ms). The model then writes the box as words, one word after the other. Each word is a small job that the host processor must start, and the two nodes have different processors. We did not measure the share of the processor and the share of the GPU memory separately.",
+   "conditions": "Florence-2-large with greedy decoding, batch size 1, one run on each node, the same PyTorch and Transformers versions. Host processors: Intel(R) Xeon(R) Gold 6442Y with the H100, AMD EPYC 9555 64-Core Processor with the H200.",
+   "unit": "ms",
+   "better": "lower",
+   "rows": [
+    {
+     "label": "Image encoder",
+     "gpu": "NVIDIA H100 NVL",
+     "value": 14.0,
+     "text": "14.0",
+     "from": [
+      [
+       "integrations/policy_api/results/gpu_runs/nvidia_h100_nvl.json",
+       "latency_ms/image encoder"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Image encoder",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 13.7,
+     "text": "13.7",
+     "from": [
+      [
+       "integrations/policy_api/results/gpu_runs/nvidia_h200_nvl.json",
+       "latency_ms/image encoder"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "One object",
+     "gpu": "NVIDIA H100 NVL",
+     "value": 82.8,
+     "text": "82.8",
+     "from": [
+      [
+       "integrations/policy_api/results/gpu_runs/nvidia_h100_nvl.json",
+       "latency_ms/1 object, greedy"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "One object",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 52.7,
+     "text": "52.7",
+     "from": [
+      [
+       "integrations/policy_api/results/gpu_runs/nvidia_h200_nvl.json",
+       "latency_ms/1 object, greedy"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Four objects",
+     "gpu": "NVIDIA H100 NVL",
+     "value": 132.5,
+     "text": "132",
+     "from": [
+      [
+       "integrations/policy_api/results/gpu_runs/nvidia_h100_nvl.json",
+       "latency_ms/4 objects, greedy"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Four objects",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 87.9,
+     "text": "87.9",
+     "from": [
+      [
+       "integrations/policy_api/results/gpu_runs/nvidia_h200_nvl.json",
+       "latency_ms/4 objects, greedy"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "integrations/policy_api",
+   "chapters": [
+    "interactive_math/learning/05_attention.py",
+    "interactive_math/real2sim2real/23_florence2_grounding.py",
+    "interactive_math/mlsys/06_edge_budget.py"
+   ],
+   "sources": [
+    "integrations/policy_api/results/gpu_runs/nvidia_h100_nvl.json",
+    "integrations/policy_api/results/gpu_runs/nvidia_h200_nvl.json"
+   ]
+  },
+  {
+   "id": "lora-training",
+   "kind": "gpu_scale",
+   "title": "The same LoRA fine-tuning runs 1.6 times as fast on the H200 node",
+   "question": "How long does a small fine-tuning take?",
+   "intuition": "LoRA trains two thin matrices beside each large frozen matrix, so one GPU and a few minutes are enough. Both GPUs run the image encoder at the same speed, so the chip alone does not explain the gap. The nodes also differ in the host processor and in the GPU memory; we did not measure the shares separately.",
+   "conditions": "Florence-2-large, 827 training examples, 5 epochs, batch size 16, one GPU, one run on each node, the same software versions.",
+   "unit": "examples/s",
+   "better": "higher",
+   "rows": [
+    {
+     "label": "LoRA fine-tuning",
+     "gpu": "NVIDIA H100 NVL",
+     "value": 30.9,
+     "text": "30.9",
+     "from": [
+      [
+       "integrations/policy_api/results/gpu_runs/nvidia_h100_nvl.json",
+       "training/examples_per_s"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "LoRA fine-tuning",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 50.5,
+     "text": "50.5",
+     "from": [
+      [
+       "integrations/policy_api/results/gpu_runs/nvidia_h200_nvl.json",
+       "training/examples_per_s"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "integrations/policy_api",
+   "chapters": [
+    "interactive_math/post_training/02_lora.py",
+    "interactive_math/mlsys/02_training_memory.py"
+   ],
+   "sources": [
+    "integrations/policy_api/results/gpu_runs/nvidia_h100_nvl.json",
+    "integrations/policy_api/results/gpu_runs/nvidia_h200_nvl.json"
+   ]
+  },
+  {
+   "id": "vla-replicas",
+   "kind": "gpu_scale",
+   "title": "Four copies of a robot foundation model answer 4.0 times as many requests as one",
+   "question": "How much speed does each additional GPU add?",
+   "intuition": "Each copy of the model has its own GPU and shares nothing with the others. The GPU does almost all the work of a request. So each new GPU adds one more full share of answers.",
+   "conditions": "pi0.5 with the public LIBERO weights. A request has two camera images, and an answer has 10 actions. Two clients for each copy, one run. The requests are synthetic.",
+   "unit": "requests/s",
+   "better": "higher",
+   "rows": [
+    {
+     "label": "1 GPU",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 22.7037,
+     "text": "22.7",
+     "from": [
+      [
+       "integrations/serving_reliability/results/vla_gpu.json",
+       "scale[0].throughput_rps"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "2 GPUs",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 45.6296,
+     "text": "45.6",
+     "from": [
+      [
+       "integrations/serving_reliability/results/vla_gpu.json",
+       "scale[1].throughput_rps"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "4 GPUs",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 91.2593,
+     "text": "91.3",
+     "from": [
+      [
+       "integrations/serving_reliability/results/vla_gpu.json",
+       "scale[2].throughput_rps"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "integrations/serving_reliability",
+   "chapters": [
+    "interactive_math/vla/01_pi0_flow_policy.py",
+    "interactive_math/vla/03_pi05_knowledge_insulation.py",
+    "interactive_math/mlsys/05_serving_queues.py"
+   ],
+   "sources": [
+    "integrations/serving_reliability/results/vla_gpu.json"
+   ]
+  },
+  {
+   "id": "groot-latency",
+   "kind": "serving_latency",
+   "title": "GR00T N1 plans its next actions in 30 ms with four denoising steps",
+   "question": "Can a robot foundation model answer fast enough for a control loop?",
+   "intuition": "The model looks at the image and reads the task one time. After that it cleans a noisy action plan in small steps. So the time is a fixed part plus about 3.9 ms for each step. Fewer steps give a faster answer.",
+   "conditions": "GR00T N1 policy call with preprocessing, batch size 1, median over n calls on one GPU. Input: a recorded robot observation. No robot moved.",
+   "unit": "ms",
+   "better": "lower",
+   "rows": [
+    {
+     "label": "1 denoising step",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 18.191757844761014,
+     "text": "18.2",
+     "n": 200,
+     "from": [
+      [
+       "vla/gr00t_n1/results/latency.json",
+       "batch_1.policy_1.median_ms"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "2 denoising steps",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 22.204789565876126,
+     "text": "22.2",
+     "n": 200,
+     "from": [
+      [
+       "vla/gr00t_n1/results/latency.json",
+       "batch_1.policy_2.median_ms"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "4 denoising steps",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 30.116837471723557,
+     "text": "30.1",
+     "n": 200,
+     "from": [
+      [
+       "vla/gr00t_n1/results/latency.json",
+       "batch_1.policy_4.median_ms"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "8 denoising steps",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 45.73329794220626,
+     "text": "45.7",
+     "n": 200,
+     "from": [
+      [
+       "vla/gr00t_n1/results/latency.json",
+       "batch_1.policy_8.median_ms"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "16 denoising steps",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 77.18747248873115,
+     "text": "77.2",
+     "n": 200,
+     "from": [
+      [
+       "vla/gr00t_n1/results/latency.json",
+       "batch_1.policy_16.median_ms"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "vla/gr00t_n1",
+   "chapters": [
+    "interactive_math/learning/03_diffusion_flow.py",
+    "interactive_math/real2sim2real/62_flow_matching_chunk.py"
+   ],
+   "sources": [
+    "vla/gr00t_n1/results/latency.json"
+   ]
+  },
+  {
+   "id": "tensorrt-encoder",
+   "kind": "serving_latency",
+   "title": "FP16 and TensorRT make the image encoder 7.6 times as fast as plain PyTorch",
+   "question": "How much speed comes from the number format and the compiler?",
+   "intuition": "Half precision gives most of the gain: 4.6 times in PyTorch, because the GPU has special units for short numbers. TensorRT joins layers and adds 1.7 times. The FP32 engine of TensorRT is also fast: it uses the TF32 units, and the PyTorch FP32 run does not.",
+   "conditions": "Image encoder of Florence-2-large, one image of 768 x 768 pixels, median over n calls, one GPU. With the FP16 engine, the final boxes on the test frames are almost identical to the reference. INT8 is not in this list: it changed the boxes too much.",
+   "unit": "ms",
+   "better": "lower",
+   "rows": [
+    {
+     "label": "PyTorch, FP32",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 58.43646430969238,
+     "text": "58.4",
+     "n": 300,
+     "from": [
+      [
+       "integrations/policy_api/edge/results/latency.json",
+       "variants.torch_fp32.batch1_profile0.p50_ms"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "PyTorch, FP16",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 12.69491195678711,
+     "text": "12.7",
+     "n": 300,
+     "from": [
+      [
+       "integrations/policy_api/edge/results/latency.json",
+       "variants.torch_fp16.batch1_profile0.p50_ms"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "TensorRT, FP32",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 12.167984008789062,
+     "text": "12.2",
+     "n": 300,
+     "from": [
+      [
+       "integrations/policy_api/edge/results/latency.json",
+       "variants.trt_fp32.batch1_profile0.p50_ms"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "TensorRT, FP16",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 7.66044807434082,
+     "text": "7.7",
+     "n": 300,
+     "from": [
+      [
+       "integrations/policy_api/edge/results/latency.json",
+       "variants.trt_fp16.batch1_profile0.p50_ms"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "integrations/policy_api/edge",
+   "chapters": [
+    "interactive_math/mlsys/03_quantization.py",
+    "interactive_math/mlsys/06_edge_budget.py"
+   ],
+   "sources": [
+    "integrations/policy_api/edge/results/latency.json"
+   ]
+  },
+  {
+   "id": "policy-batching",
+   "kind": "throughput",
+   "title": "With 128 clients, batching answers 8.5 times as many requests on the same GPU",
+   "question": "What does a server gain when it answers waiting robots together?",
+   "intuition": "One forward pass for many observations costs little more than one pass for a single observation. The server takes all requests that wait and answers them in one pass. With one client nobody waits, so batching changes nothing. It also does not cost anything there.",
+   "conditions": "A small grasp policy (245,094 parameters) behind an HTTP server, one replica, closed-loop clients on the same node, one run. The robot is simulated.",
+   "unit": "requests/s",
+   "better": "higher",
+   "rows": [
+    {
+     "label": "1 client, one by one",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 4934.0,
+     "text": "4,934",
+     "from": [
+      [
+       "integrations/serving_reliability/results/policy_gpu.json",
+       "sweep[0].throughput_rps"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "1 client, batched",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 4954.8,
+     "text": "4,955",
+     "from": [
+      [
+       "integrations/serving_reliability/results/policy_gpu.json",
+       "sweep[8].throughput_rps"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "8 clients, one by one",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 5222.6,
+     "text": "5,223",
+     "from": [
+      [
+       "integrations/serving_reliability/results/policy_gpu.json",
+       "sweep[3].throughput_rps"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "8 clients, batched",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 15616.4,
+     "text": "15,616",
+     "from": [
+      [
+       "integrations/serving_reliability/results/policy_gpu.json",
+       "sweep[11].throughput_rps"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "128 clients, one by one",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 5150.0,
+     "text": "5,150",
+     "from": [
+      [
+       "integrations/serving_reliability/results/policy_gpu.json",
+       "sweep[7].throughput_rps"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "128 clients, batched",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 43888.4,
+     "text": "43,888",
+     "from": [
+      [
+       "integrations/serving_reliability/results/policy_gpu.json",
+       "sweep[15].throughput_rps"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "integrations/serving_reliability",
+   "chapters": [
+    "interactive_math/mlsys/05_serving_queues.py"
+   ],
+   "sources": [
+    "integrations/serving_reliability/results/policy_gpu.json"
+   ]
+  },
+  {
+   "id": "server-failover",
+   "kind": "recovery",
+   "title": "With a second copy, the pause after a killed server is 6.9 times shorter, and no request fails",
+   "question": "How long does a robot wait when its policy server dies?",
+   "intuition": "With one copy, every client waits until a new server has started. With a second copy, the client sends the request again to the copy that still runs. The large model shows why this matters. Its restart takes 12 s, but the clients wait less than one second.",
+   "conditions": "We stop one server process with SIGKILL under steady load, one time for each case. The value is the longest time in which one client got no answer. Failed requests: 8, 0 and 0, in the order of the rows. The clients are simulated.",
+   "unit": "ms",
+   "better": "lower",
+   "rows": [
+    {
+     "label": "Small policy, one copy",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 1876.62,
+     "text": "1,877",
+     "from": [
+      [
+       "integrations/serving_reliability/results/policy_gpu.json",
+       "fault.injections[0].no_answer_gap_ms_max"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "Small policy, second copy ready",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 271.346,
+     "text": "271",
+     "from": [
+      [
+       "integrations/serving_reliability/results/policy_gpu.json",
+       "failover.injections[0].no_answer_gap_ms_max"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "pi0.5, second copy ready",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 682.4852,
+     "text": "682",
+     "from": [
+      [
+       "integrations/serving_reliability/results/vla_gpu.json",
+       "failover.injections[0].no_answer_gap_ms_max"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "integrations/serving_reliability",
+   "chapters": [
+    "interactive_math/mlsys/05_serving_queues.py",
+    "interactive_math/real2sim2real/64_closed_loop_rollout.py"
+   ],
+   "sources": [
+    "integrations/serving_reliability/results/policy_gpu.json",
+    "integrations/serving_reliability/results/vla_gpu.json"
+   ]
+  },
+  {
+   "id": "kubernetes-scale",
+   "kind": "deployment",
+   "title": "Kubernetes with 64 pods finishes the robot benchmark 39 times as fast as with one",
+   "question": "How much time does a cluster save on a large robot evaluation?",
+   "intuition": "The benchmark consists of independent episodes, so the pods never wait for each other. The gain stays below the number of pods for two reasons. Each pod needs time to start, and 50 shards cannot fill 64 pods.",
+   "conditions": "50 shards with 250 simulated grasp episodes on the CPU. A real Kubernetes v1.37.4 control plane with 4 worker nodes on one machine. Mean over n runs. All runs give the same episode outcomes as the reference.",
+   "unit": "s",
+   "better": "lower",
+   "rows": [
+    {
+     "label": "1 pod at a time",
+     "gpu": null,
+     "value": 506.3779752254486,
+     "text": "506",
+     "n": 1,
+     "from": [
+      [
+       "integrations/pipeline_k8s/results/scale.json",
+       "summary[0].wall_s_mean"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "4 pods at a time",
+     "gpu": null,
+     "value": 128.75236423810324,
+     "text": "129",
+     "n": 3,
+     "from": [
+      [
+       "integrations/pipeline_k8s/results/scale.json",
+       "summary[1].wall_s_mean"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "16 pods at a time",
+     "gpu": null,
+     "value": 37.77628548940023,
+     "text": "37.8",
+     "n": 3,
+     "from": [
+      [
+       "integrations/pipeline_k8s/results/scale.json",
+       "summary[2].wall_s_mean"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "64 pods at a time",
+     "gpu": null,
+     "value": 12.977973620096842,
+     "text": "13.0",
+     "n": 3,
+     "from": [
+      [
+       "integrations/pipeline_k8s/results/scale.json",
+       "summary[3].wall_s_mean"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "integrations/pipeline_k8s",
+   "chapters": [
+    "interactive_math/real2sim2real/13_evaluation.py",
+    "interactive_math/learning/04_success_rate_intervals.py"
+   ],
+   "sources": [
+    "integrations/pipeline_k8s/results/scale.json"
+   ]
+  },
+  {
+   "id": "kubernetes-recovery",
+   "kind": "recovery",
+   "title": "After a killed program, a deleted pod or a lost node, Kubernetes starts the lost work again",
+   "question": "What happens to the work when a part of the cluster dies?",
+   "intuition": "Kubernetes soon sees that a program or a pod is gone, and then waits before the next try. A lost node only stops talking. The control plane must wait before it believes that the node is dead, so this repair takes longest.",
+   "conditions": "The simulated grasp benchmark with 16 pods at a time. One fault in each run, mean over n runs. The value is the time from the fault to the first new pod. Each run ends with all 50 shards. After a node loss, an operator must mark the node as off before Kubernetes calls the job complete.",
+   "unit": "s",
+   "better": "lower",
+   "rows": [
+    {
+     "label": "Program killed",
+     "gpu": null,
+     "value": 9.972315549850464,
+     "text": "10.0",
+     "n": 3,
+     "from": [
+      [
+       "integrations/pipeline_k8s/results/faults.json",
+       "runs.end_container[0].first_new_pod_after_s"
+      ],
+      [
+       "integrations/pipeline_k8s/results/faults.json",
+       "runs.end_container[1].first_new_pod_after_s"
+      ],
+      [
+       "integrations/pipeline_k8s/results/faults.json",
+       "runs.end_container[2].first_new_pod_after_s"
+      ]
+     ],
+     "combine": "mean"
+    },
+    {
+     "label": "Pod deleted",
+     "gpu": null,
+     "value": 11.974924564361572,
+     "text": "12.0",
+     "n": 3,
+     "from": [
+      [
+       "integrations/pipeline_k8s/results/faults.json",
+       "runs.delete_pod[0].first_new_pod_after_s"
+      ],
+      [
+       "integrations/pipeline_k8s/results/faults.json",
+       "runs.delete_pod[1].first_new_pod_after_s"
+      ],
+      [
+       "integrations/pipeline_k8s/results/faults.json",
+       "runs.delete_pod[2].first_new_pod_after_s"
+      ]
+     ],
+     "combine": "mean"
+    },
+    {
+     "label": "Whole node lost",
+     "gpu": null,
+     "value": 58.61056145032247,
+     "text": "58.6",
+     "n": 3,
+     "from": [
+      [
+       "integrations/pipeline_k8s/results/node_loss.json",
+       "runs[0].first_new_pod_after_s"
+      ],
+      [
+       "integrations/pipeline_k8s/results/node_loss.json",
+       "runs[1].first_new_pod_after_s"
+      ],
+      [
+       "integrations/pipeline_k8s/results/node_loss.json",
+       "runs[2].first_new_pod_after_s"
+      ]
+     ],
+     "combine": "mean"
+    }
+   ],
+   "lesson": "integrations/pipeline_k8s",
+   "chapters": [
+    "interactive_math/real2sim2real/13_evaluation.py",
+    "interactive_math/mlsys/05_serving_queues.py"
+   ],
+   "sources": [
+    "integrations/pipeline_k8s/results/faults.json",
+    "integrations/pipeline_k8s/results/node_loss.json"
+   ]
+  },
+  {
+   "id": "roofline",
+   "kind": "throughput",
+   "title": "The same GPU reaches 164 times the speed when each byte gets more work",
+   "question": "Why does a GPU rarely reach the speed on its data sheet?",
+   "intuition": "A GPU must first fetch the numbers and then calculate with them. With little work for each byte, the processors wait for the memory. With much work for each byte, the arithmetic is the limit, and the curve is flat.",
+   "conditions": "Matrix products in FP16 with a growing batch, one GPU, median of repeated runs. The peak is the measured one, not the value of the data sheet.",
+   "unit": "TFLOP/s",
+   "better": "higher",
+   "rows": [
+    {
+     "label": "1 operation for each byte",
+     "gpu": "NVIDIA H100 NVL",
+     "value": 3.0268758262301847,
+     "text": "3.0",
+     "from": [
+      [
+       "integrations/mlsysbook/results/roofline.json",
+       "rows[4].tflops"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "8 operations for each byte",
+     "gpu": "NVIDIA H100 NVL",
+     "value": 23.89625021221744,
+     "text": "23.9",
+     "from": [
+      [
+       "integrations/mlsysbook/results/roofline.json",
+       "rows[7].tflops"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "63 operations for each byte",
+     "gpu": "NVIDIA H100 NVL",
+     "value": 174.31239213097987,
+     "text": "174",
+     "from": [
+      [
+       "integrations/mlsysbook/results/roofline.json",
+       "rows[10].tflops"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "455 operations for each byte",
+     "gpu": "NVIDIA H100 NVL",
+     "value": 399.0641065913773,
+     "text": "399",
+     "from": [
+      [
+       "integrations/mlsysbook/results/roofline.json",
+       "rows[13].tflops"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "1,365 operations for each byte",
+     "gpu": "NVIDIA H100 NVL",
+     "value": 496.51843007963004,
+     "text": "497",
+     "from": [
+      [
+       "integrations/mlsysbook/results/roofline.json",
+       "rows[15].tflops"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "integrations/mlsysbook",
+   "chapters": [
+    "interactive_math/mlsys/01_iron_law_roofline.py"
+   ],
+   "sources": [
+    "integrations/mlsysbook/results/roofline.json"
+   ]
+  }
+ ]
+}
