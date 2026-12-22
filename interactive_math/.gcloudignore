@@ -1,8 +1,4 @@
-# What `gcloud run deploy --source interactive_math` does not upload (gitignore syntax; ours).
-# The Docker build needs Dockerfile, .dockerignore, curriculum.json, site_links.py, the notebook folders,
-# deploy/build_site.py, deploy/site_pages.py, deploy/static/, evidence/evidence.json, deploy/nginx.conf and deploy/requirements-build.txt.
-# .dockerignore filters the upload again, so a file that this list forgets does not reach the image.
-# Do not list Dockerfile or .dockerignore here: Cloud Build needs both.
+# Files that the web site does not need.
 .gcloudignore
 .git
 .gitignore
@@ -32,7 +28,6 @@ assets/
 deploy/deploy.sh
 deploy/cloudbuild.yaml
 deploy/requirements-build.in
-# Helper programs beside the notebooks: they are no pages.
-real2sim2real/figures.py
-real2sim2real/g1_model_facts.py
-real2sim2real/robot_policy_flows.py
+book
+book.py
+content/chapter_template.py

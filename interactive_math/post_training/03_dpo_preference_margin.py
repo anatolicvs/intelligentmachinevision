@@ -516,7 +516,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     # The chosen response is a target (data). The rejected response takes the color of an error (uncertainty).
     # beta is a temperature and eps a probability: both are weights. The policy and its weights theta are the state.
     STATE = {"light": "#246bce", "dark": "#75a7ff"}

@@ -328,7 +328,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     STATE = {"light": "#246bce", "dark": "#75a7ff"}
     UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}
@@ -341,7 +341,7 @@ def _():
 def _(mo):
     _d = refine_defaults()
     mo.md(rf"""
-    # Chunks, KV cache, sinks and drift
+    # Chunks, KV cache, sinks and drift of the autoregressive video fixer
 
     A robot camera path has hundreds of frames. ArtiFixer's bidirectional teacher trains on clips of {_d["train_frames"]} frames.
     Its causal student writes one chunk after the other and reads its own earlier output.

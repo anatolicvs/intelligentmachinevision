@@ -515,7 +515,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     # The teacher is the target (data). The student is the policy (state). A later KL is an error (uncertainty).
     # The clip is a threshold and n a length: both are model numbers. The weight of a mode is a probability.
     STATE = {"light": "#246bce", "dark": "#75a7ff"}

@@ -638,7 +638,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json. Scale and probability are weights. Horizon and counts are model
+    # Role palette of AUTHORING.md. Scale and probability are weights. Horizon and counts are model
     # numbers. Jitter and a wrong integer or token are errors (uncertainty). Measured times are data.
     UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}

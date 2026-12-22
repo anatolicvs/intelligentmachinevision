@@ -364,7 +364,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json. Positions are state, counts and angles of the model are
+    # Role palette of AUTHORING.md. Positions are state, counts and angles of the model are
     # model, offsets and aspect ratios of the scan are data.
     STATE = {"light": "#246bce", "dark": "#75a7ff"}
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}

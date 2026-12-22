@@ -1,8 +1,4 @@
-# Docker build context of interactive_math/ (ours).
-# The build stage needs curriculum.json, site_links.py, the notebook folders (<area>/<name>.py) and deploy/build_site.py;
-# the runtime stage needs deploy/nginx.conf. Only the exported pages (/site) reach the final image.
-# This is a list of exclusions, not of inclusions: a new area folder needs no change here.
-# (An inclusion list with `*` and `!*/*.py` does not work in every builder: buildah skips the folders.)
+# Files that the web site does not need.
 .git
 **/.env
 **/.env.*
@@ -22,7 +18,6 @@ requirements.lock.txt
 deploy/tests
 tests
 kaggle
-# Of evidence/, the site needs only evidence.json.
 evidence/results
 evidence/tests
 evidence/*.py
@@ -33,7 +28,6 @@ deploy/requirements-build.in
 Dockerfile
 .dockerignore
 .gcloudignore
-# Helper programs beside the notebooks: they are no pages.
-real2sim2real/figures.py
-real2sim2real/g1_model_facts.py
-real2sim2real/robot_policy_flows.py
+book
+book.py
+content/chapter_template.py

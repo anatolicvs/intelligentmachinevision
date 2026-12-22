@@ -526,7 +526,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     # The expert weight is a policy parameter (state). Action targets and robot readings are data.
     # alpha is a weight. Times, step counts and angles are model numbers.
     STATE = {"light": "#246bce", "dark": "#75a7ff"}

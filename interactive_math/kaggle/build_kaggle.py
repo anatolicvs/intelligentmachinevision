@@ -1,7 +1,7 @@
 """Build a Kaggle notebook (.ipynb) from each interactive_math marimo notebook (ours, Apache-2.0).
 
     $IM/venv/bin/python interactive_math/kaggle/build_kaggle.py robotics/06_kalman_1d [...]   # some notebooks
-    $IM/venv/bin/python interactive_math/kaggle/build_kaggle.py --all                         # all of curriculum.json
+    $IM/venv/bin/python interactive_math/kaggle/build_kaggle.py --all                         # every chapter
     $IM/venv/bin/python interactive_math/kaggle/build_kaggle.py --stage DIR robotics/06_kalman_1d   # + kernel-metadata.json
 
 A marimo notebook of interactive_math has a fixed layout (AUTHORING.md): a setup block, `@app.function`
@@ -36,6 +36,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 APP = HERE.parent                                   # interactive_math/
 REPO = APP.parent
 sys.path.insert(0, str(APP))
+import chapters  # noqa: E402
 import site_links  # noqa: E402
 
 SITE = "https://intelligentmachinevision.xyz"
@@ -306,8 +307,8 @@ def build(rel: str) -> tuple[dict, dict]:
     """The notebook and its facts for `rel` = AREA/NAME (for example robotics/06_kalman_1d)."""
     area, stem = rel.split("/")
     path = APP / area / f"{stem}.py"
-    curriculum = json.loads((APP / "curriculum.json").read_text())["notebooks"]
-    pages = [n["path"] for n in curriculum]
+    book = chapters.all_chapters()
+    pages = [c.path for c in book]
     source, _ = site_links.for_page(path.read_text(), f"interactive_math/{rel}.py", pages)
     page = f"{area}/{stem}.html"
     source = absolute_page_links(source, page)
@@ -432,8 +433,8 @@ def main(argv=None) -> int:
     parser.add_argument("--stage", type=pathlib.Path, help="also write DIR/SLUG/{SLUG.ipynb,kernel-metadata.json}")
     parser.add_argument("--public", action="store_true", help="is_private false in kernel-metadata.json")
     args = parser.parse_args(argv)
-    curriculum = json.loads((APP / "curriculum.json").read_text())["notebooks"]
-    rels = [n["path"][len("interactive_math/"):-3] for n in curriculum] if args.all else args.notebooks
+    book = chapters.all_chapters()
+    rels = [f"{c.area}/{c.stem}" for c in book] if args.all else args.notebooks
     OUT.mkdir(exist_ok=True)
     index = {}
     for rel in rels:

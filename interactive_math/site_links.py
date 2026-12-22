@@ -38,7 +38,7 @@ _FILE_ENDING = re.compile(r"\.[A-Za-z][A-Za-z0-9]{0,4}$")
 def for_page(source: str, notebook: str, pages: Iterable[str]) -> tuple[str, dict[str, int]]:
     """The source of `notebook` with links that work on its exported page.
 
-    `notebook` and `pages` are paths from the repository root, as in curriculum.json:
+    `notebook` and `pages` are paths from the repository root, as in chapters.py:
     `interactive_math/robotics/06_kalman_1d.py`. `pages` holds the notebooks that get a page.
     Returns the new source and the counts: `pages` links to other pages, `plain` links that became text.
     """

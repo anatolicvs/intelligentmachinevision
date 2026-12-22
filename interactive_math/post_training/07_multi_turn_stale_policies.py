@@ -601,7 +601,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json. Context and trained groups are data, dropped groups are errors.
+    # Role palette of AUTHORING.md. Context and trained groups are data, dropped groups are errors.
     STATE = {"light": "#246bce", "dark": "#75a7ff"}
     UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}

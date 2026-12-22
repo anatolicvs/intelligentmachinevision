@@ -1,0 +1,13 @@
+#!/bin/bash
+# The one command of the book. Run ./book to see what it can do.
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+[ -f ../tools/env.sh ] && source ../tools/env.sh
+export IMV_DATA="${IMV_DATA:-$HOME/imv_data}"
+VENV="${IM:-$IMV_DATA/interactive_math}/venv"
+if [ "${1:-}" = setup ] || [ ! -x "$VENV/bin/python" ]; then
+  bash install_env.sh
+  [ "${1:-}" = setup ] && exit 0
+fi
+export PATH="$VENV/bin:$PATH:$HOME/google-cloud-sdk/bin"
+exec python book.py "$@"

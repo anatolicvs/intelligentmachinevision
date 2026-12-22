@@ -1,0 +1,356 @@
+# The public models and datasets on the evidence page.
+# To add one: copy a block, change it, and look at it with  ./book preview
+# `code` is a folder of this repository. Leave it out if there is none.
+
+[[model]]
+topic = "Robot foundation models"
+title = "pi0.5 drives a mobile robot"
+text = "The robot TidyBot puts a tea tin in a goal area. LoRA fine-tuning with four training seeds."
+repo = "anatolicvs/pi05-r2s-tidybot-tabletop-lora"
+license = "Gemma terms"
+code = "real2sim2real/policy"
+
+[[model]]
+topic = "Robot foundation models"
+title = "pi0.5 drives a humanoid"
+text = "The Unitree G1 walks to a table, grasps a tea tin and places it. Four training seeds."
+repo = "anatolicvs/pi05-r2s-g1-tabletop-lora"
+license = "Gemma terms"
+code = "real2sim2real/policy"
+
+[[model]]
+topic = "Robot foundation models"
+title = "pi0, pi0-FAST and pi0.5 on LIBERO"
+text = "Our own fine-tuning runs of three model types on one robot benchmark."
+repo = "anatolicvs/openpi-libero-finetunes"
+license = "Gemma terms"
+code = "integrations/openpi"
+
+[[model]]
+topic = "Robot foundation models"
+title = "pi0 with a stiffness output"
+text = "Four policies that choose the motion and the stiffness of the arm."
+repo = "anatolicvs/compvla-pi0-finetune"
+license = "Gemma terms"
+code = "integrations/compvla"
+
+[[model]]
+topic = "Robot foundation models"
+title = "GR00T N1 sorts cans"
+text = "The 2B model after training on 100 episodes, with four seeds."
+repo = "anatolicvs/gr00t-n1-2b-cansort-finetunes"
+license = "NVIDIA license"
+code = "vla/gr00t_n1"
+
+[[model]]
+topic = "Robot foundation models"
+title = "SageVLA-A2 on the SO-101 arm"
+text = "The arm lifts a cube to the side that the instruction names."
+repo = "anatolicvs/sagevla-a2-so101-mujoco"
+license = "CC BY-NC-SA 4.0"
+
+[[model]]
+topic = "Robot foundation models"
+title = "A small vision-language-action model"
+text = "Four action heads on frozen image and text encoders."
+repo = "anatolicvs/nemotron-vla-so101-metaworld"
+license = "RADIO non-commercial"
+code = "vla/nemotron_vla"
+
+[[model]]
+topic = "Robot foundation models"
+title = "Action heads after reward training"
+text = "GRPO and GDPO improve the small model in simulation."
+repo = "anatolicvs/so101-nemotron-vla-grpo"
+license = "NVIDIA source code license"
+
+[[model]]
+topic = "Control from rewards"
+title = "A humanoid that walks and carries"
+text = "It keeps its balance while the arms move and the hands carry a load. One ONNX file."
+repo = "anatolicvs/g1-dex3-walking-policy"
+license = "Apache-2.0"
+code = "real2sim2real/robots/g1_loco"
+
+[[model]]
+topic = "Control from rewards"
+title = "Digit V3 follows a speed command"
+text = "A PPO walking policy for flat ground, 20 actions at 50 Hz."
+repo = "anatolicvs/digit-v3-velocity-flat-ppo"
+license = "Apache-2.0"
+
+[[model]]
+topic = "Control from rewards"
+title = "An arm picks a cube"
+text = "Two PPO policies: one reads the state, one reads a camera image."
+repo = "anatolicvs/so101-pickcube-ppo"
+license = "Apache-2.0"
+
+[[model]]
+topic = "Control from rewards"
+title = "A drone flies through gates"
+text = "A PPO policy sends thrust and body rates to a Skydio X2 at 50 Hz."
+repo = "anatolicvs/x2-gate-ppo"
+license = "Apache-2.0"
+code = "integrations/drone_mujoco/rl"
+
+[[model]]
+topic = "Control from rewards"
+title = "The gate course from recorded flights"
+text = "Five EpiFlow policies that learned from a fixed data set."
+repo = "anatolicvs/x2-gates-epiflow"
+license = "Apache-2.0"
+code = "reinforcement_learning/epiflow"
+
+[[model]]
+topic = "Control from rewards"
+title = "Three offline methods compared"
+text = "36 policies with FQL, IQL and SAC+BC on two tasks."
+repo = "anatolicvs/ogbench-offline-actor-critic"
+license = "Apache-2.0"
+code = "reinforcement_learning/offline_actor_critic"
+
+[[model]]
+topic = "Control from rewards"
+title = "From recorded data to own practice"
+text = "112 policies: eight methods on two tasks."
+repo = "anatolicvs/ogbench-offline-to-online"
+license = "Apache-2.0"
+code = "reinforcement_learning/offline_to_online"
+
+[[model]]
+topic = "Control from rewards"
+title = "Rewards steer a frozen policy"
+text = "Residual learning against noise steering, with all runs."
+repo = "anatolicvs/flow-rl-steering-point-robot"
+license = "Apache-2.0"
+code = "vla/flow_rl_steering"
+
+[[model]]
+topic = "Learning from demonstrations"
+title = "Diffusion policy with LeRobot 0.7"
+text = "The checkpoint of one seed from a study with 26 seeds."
+repo = "anatolicvs/diffusion-pusht-lerobot07-20k"
+license = "Apache-2.0"
+code = "imitation_learning/diffusion_pusht_rerun"
+
+[[model]]
+topic = "Learning from demonstrations"
+title = "Diffusion policy with Rerun logs"
+text = "It pushes a T-shaped block to its target from camera images."
+repo = "anatolicvs/diffusion-pusht-rerun-20k"
+license = "Apache-2.0"
+code = "imitation_learning/diffusion_pusht_rerun"
+
+[[model]]
+topic = "Learning from demonstrations"
+title = "Generated demonstrations against real ones"
+text = "Cube-lift policies for different data sources and amounts."
+repo = "anatolicvs/so101-robosplat-mujoco"
+license = "Apache-2.0"
+
+[[model]]
+topic = "Language models"
+title = "Math with several rewards"
+text = "Qwen2.5-1.5B after GRPO and after GDPO, from the same start."
+repo = "anatolicvs/qwen2.5-1.5b-gsm8k-grpo-gdpo"
+license = "Apache-2.0"
+code = "reinforcement_learning/gdpo"
+
+[[model]]
+topic = "Language models"
+title = "Math with verl"
+text = "Qwen2.5-1.5B after GRPO on grade-school math questions."
+repo = "anatolicvs/qwen2.5-gsm8k-grpo-verl"
+license = "Apache-2.0"
+
+[[model]]
+topic = "Language models"
+title = "A language model walks a robot"
+text = "PPO and GRPO versions that cross a grid, one word for each turn."
+repo = "anatolicvs/qwen2.5-0.5b-grid-agent-rl"
+license = "Apache-2.0"
+code = "reinforcement_learning/llm_agent_rl"
+
+[[model]]
+topic = "Language models"
+title = "A reward model"
+text = "It scores answers after training on 30,000 preference pairs."
+repo = "anatolicvs/qwen2.5-0.5b-rm-openrlhf"
+license = "Apache-2.0"
+code = "reinforcement_learning/openrlhf"
+
+[[model]]
+topic = "Language models"
+title = "A chat model after RLHF"
+text = "REINFORCE++ trains it with the reward model above."
+repo = "anatolicvs/qwen2.5-0.5b-rlhf-openrlhf"
+license = "Apache-2.0"
+code = "reinforcement_learning/openrlhf"
+
+[[model]]
+topic = "Language models"
+title = "DPO, PPO and REINFORCE++ compared"
+text = "The final weights of every run in the comparison."
+repo = "anatolicvs/qwen2.5-0.5b-openrlhf-policies"
+license = "Apache-2.0"
+code = "reinforcement_learning/openrlhf"
+
+[[model]]
+topic = "Language models"
+title = "A small GPT for quantization"
+text = "Four seeds with 10.8 million parameters, for tests of low-precision weights."
+repo = "anatolicvs/mlsysbook-char-gpt-tinyshakespeare"
+license = "Apache-2.0"
+code = "integrations/mlsysbook"
+
+[[model]]
+topic = "Vision and navigation"
+title = "Corners of a race gate"
+text = "ResNet-18 networks from a study of the training set size."
+repo = "anatolicvs/drone-gate-keypoint-nets"
+license = "Apache-2.0"
+code = "integrations/drone_mujoco/perception"
+
+[[model]]
+topic = "Vision and navigation"
+title = "A kitchen as 3D Gaussians"
+text = "One splat scene from 160 photos."
+repo = "anatolicvs/eyeful-kitchen-sparse160-3dgut"
+license = "Apache-2.0"
+code = "real2sim2real/experiments"
+
+[[model]]
+topic = "Vision and navigation"
+title = "Follow a navigation instruction"
+text = "Small policies that choose the next move or the next waypoints."
+repo = "anatolicvs/interndata-n1-small-navigation-policies"
+license = "CC BY-NC-SA 4.0"
+code = "integrations/internnav"
+
+[[dataset]]
+topic = "Robot demonstrations"
+title = "TidyBot moves a tea tin"
+text = "390 successful episodes in the LeRobot format."
+repo = "anatolicvs/r2s-tidybot-tabletop-demos"
+license = "CC BY 4.0"
+code = "real2sim2real"
+
+[[dataset]]
+topic = "Robot demonstrations"
+title = "Unitree G1 moves a tea tin"
+text = "300 successful episodes with walking, arms and hands."
+repo = "anatolicvs/r2s-g1-tabletop-demos"
+license = "CC BY 4.0"
+code = "real2sim2real"
+
+[[dataset]]
+topic = "Robot demonstrations"
+title = "SO-101 lifts a cube"
+text = "Expert episodes and episodes generated from one source episode."
+repo = "anatolicvs/so101-robosplat-demos"
+license = "Apache-2.0"
+
+[[dataset]]
+topic = "Robot demonstrations"
+title = "Demonstrations for a small VLA"
+text = "SO-101 and Meta-World episodes with images, states and instructions."
+repo = "anatolicvs/so101-metaworld-vla-demos"
+license = "Apache-2.0"
+code = "vla/nemotron_vla"
+
+[[dataset]]
+topic = "Robot demonstrations"
+title = "Held-out episodes of CompVLA"
+text = "42 episodes for the open-loop test, by Kim et al., in the LeRobot format."
+repo = "anatolicvs/compvla-heldout-lerobot"
+license = "CC BY 4.0"
+code = "integrations/compvla"
+
+[[dataset]]
+topic = "Cameras and motion"
+title = "160 stereo drone flights"
+text = "Left and right images with the true camera pose of every frame."
+repo = "anatolicvs/drone-stereo-flights-160"
+license = "Apache-2.0"
+code = "integrations/cuvslam"
+
+[[dataset]]
+topic = "Cameras and motion"
+title = "120 loops through a room"
+text = "Stereo images, a simulated IMU and the true path."
+repo = "anatolicvs/mujoco-room-stereo-imu-loops-120"
+license = "Apache-2.0"
+code = "integrations/cuvslam"
+
+[[dataset]]
+topic = "Cameras and motion"
+title = "Estimated camera paths"
+text = "The output of three stereo trackers on the two data sets above."
+repo = "anatolicvs/stereo-vo-drone-room-trajectories"
+license = "Apache-2.0"
+code = "integrations/stereo_vo"
+
+[[dataset]]
+topic = "Cameras and motion"
+title = "LiDAR and IMU loops"
+text = "Five recordings of a 132 m loop with the true path."
+repo = "anatolicvs/simulated-lidar-imu-loops"
+license = "Apache-2.0"
+code = "integrations/pelorus"
+
+[[dataset]]
+topic = "Cameras and motion"
+title = "Race gates with exact corners"
+text = "Up to 64,000 training images, and test sets with a changed course, color or light."
+repo = "anatolicvs/drone-gate-keypoints-mujoco"
+license = "Apache-2.0"
+code = "integrations/drone_mujoco/perception"
+
+[[dataset]]
+topic = "Scenes and video"
+title = "The tabletop scene"
+text = "Objects with mass and friction, robots and expert episodes, ready for policy tests."
+repo = "anatolicvs/r2s-tabletop-scene"
+license = "CC BY 4.0"
+code = "real2sim2real"
+
+[[dataset]]
+topic = "Scenes and video"
+title = "OpenArm in a scene from a video"
+text = "Two MuJoCo scenes: the exact one and the one rebuilt from video."
+repo = "anatolicvs/openarm-r2s-scenes"
+license = "Apache-2.0"
+code = "real2sim2real/openarm"
+
+[[dataset]]
+topic = "Scenes and video"
+title = "Kitchen photos with camera poses"
+text = "160 training photos, 318 test photos and a COLMAP model."
+repo = "anatolicvs/eyeful-kitchen-sparse160-colmap"
+license = "Apache-2.0"
+code = "real2sim2real/plugins"
+
+[[dataset]]
+topic = "Scenes and video"
+title = "The kitchen after repair"
+text = "Views and splats after three versions of ArtiFixer."
+repo = "anatolicvs/artifixer-eyeful-kitchen-outputs"
+license = "NVIDIA non-commercial"
+code = "real2sim2real"
+
+[[dataset]]
+topic = "Scenes and video"
+title = "Fly-throughs with exact depth"
+text = "Videos of generated rooms with metric depth and camera poses."
+repo = "anatolicvs/mujoco-flythroughs-depth-poses"
+license = "Apache-2.0"
+code = "integrations/anysplat"
+
+[[dataset]]
+topic = "Scenes and video"
+title = "Four steps against fifty"
+text = "Video clips of a fast student model and its teacher."
+repo = "anatolicvs/anyflow-wan-student-teacher-clips"
+license = "Apache-2.0"
+code = "integrations/anyflow"

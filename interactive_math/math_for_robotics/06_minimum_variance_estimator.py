@@ -350,7 +350,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}
     return DATA, ObservablePlot, TangleLatex, UNCERTAINTY, mo

@@ -33,7 +33,6 @@ Finding codes (E = error, W = warning):
   F12 E  the STE linter finds more long sentences than in the old file (needs --before)
   F13 W  a display formula without annotation
   F14 W  the prose is more than 10 % shorter than in the old file (needs --before)
-  F15 W  a link to a notebook that interactive_math/curriculum.json plans, but that does not exist yet
   F16 W  a legend job has more than 8 words (a math piece counts as one word)
   F17 W  the legend entries do not follow the order of the colored parts in the formula
   Mxx, Pxx, Lxx, Txx, Xxx: findings of tools/notes_check.py (math syntax, parse, links, tables, code spans)
@@ -56,7 +55,7 @@ TOOLS = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
 import notes_check  # noqa: E402  (same directory)
 
-# Role palette. Same hues as the TangleLatex colors of interactive_math/curriculum.json ("palette"),
+# Role palette. Same hues as the TangleLatex colors of interactive_math/AUTHORING.md,
 # with the lightness moved so that one color reads on GitHub light (#ffffff) and dark (#0d1117):
 # contrast about 4.3 on both.
 PALETTE = {
@@ -69,7 +68,6 @@ PALETTE = {
 MAX_LEGEND = 6
 MAX_JOB_WORDS = 8
 REPO = TOOLS.parent
-CURRICULUM = REPO / "interactive_math" / "curriculum.json"
 STE_LINT = pathlib.Path.home() / ".agents/skills/writing-ste100/scripts/ste_lint.py"
 META_WORDS = (r"plain words|plain language|plain-language|in one sentence|everyday words|"
               r"in simple terms|simply put|in a nutshell|put simply")
@@ -440,14 +438,6 @@ def ste_long(text: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
-def planned_notebooks() -> set[pathlib.Path]:
-    try:
-        data = json.loads(CURRICULUM.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return set()
-    return {(REPO / n["path"]).resolve() for n in data.get("notebooks", []) if n.get("path")}
-
-
 def notes_findings(path: pathlib.Path, text: str, parse: bool) -> list[tuple[int, str, str, str]]:
     """Findings of notes_check for `text`. Links resolve from the directory of `path`."""
     doc = notes_check.scan(str(path), text)
@@ -579,16 +569,9 @@ def check_file(path: pathlib.Path, before: pathlib.Path | None, parse: bool = Tr
         old_find = collections.Counter()
     new_find = notes_findings(path, text, parse=parse)
     counts = collections.Counter(f[1] for f in new_find if f[2] == "E")
-    planned = planned_notebooks()
     for no, code, level, msg in new_find:
         if level != "E":
             continue
-        if code == "L01":
-            m = re.search(r"link target `([^`]+)` does not exist", msg)
-            if m and (path.resolve().parent / m.group(1)).resolve() in planned:
-                out.append((no, "F15", "W", f"link to the planned notebook `{m.group(1)}`: it does not exist yet"))
-                counts["L01"] -= 1
-                continue
         if code in MATH_CODES:
             out.append((no, code, "E", msg))
         elif code in KEEP_CODES and counts[code] > old_find.get(code, 0):

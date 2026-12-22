@@ -50,7 +50,7 @@ One path from the book to a robot that moves. Each step has a text to read, code
 | Lesson | `perception/object_map/` | An object-level map as tested code: Kalman filter, gate, Global Nearest Neighbor, track states. Rerun shows it, and a query script reads the recording back. |
 | Second book runner | `slurms/gtbook_notebooks.sh` | Runs the gtbook notebooks in a uv environment outside the repository. |
 | ROS 2 lab | `integrations/ros2/` | The software layer of the book's chapter "software". |
-| Interactive math | [`interactive_math/`](../interactive_math/README.md) | 45 marimo notebooks for the formulas of the path. You drag a number in a formula, and a plot answers. Each notebook links its lesson. Recall app and Anki deck: 268 cards. |
+| Interactive math | [`interactive_math/`](../interactive_math/README.md) | 154 marimo notebooks for the formulas of the path. You drag a number in a formula, and a plot answers. Each notebook links its lesson. Recall app and Anki deck: 268 cards. |
 
 The status of a notebook:
 

@@ -357,7 +357,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json. Stiffness and rest length are model, the length and the
+    # Role palette of AUTHORING.md. Stiffness and rest length are model, the length and the
     # track are data, the time step is a weight, noise is uncertainty.
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}
     WEIGHT = {"light": "#a23b78", "dark": "#f08bc2"}

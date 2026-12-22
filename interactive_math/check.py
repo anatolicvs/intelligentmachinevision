@@ -58,6 +58,7 @@ import urllib.request
 HERE = pathlib.Path(__file__).resolve().parent              # interactive_math/
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
+import chapters  # noqa: E402
 import site_links  # noqa: E402  (interactive_math/site_links.py)
 
 IMV_DATA = pathlib.Path(os.environ.get("IMV_DATA", "~/imv_data")).expanduser()  # large data, outside git
@@ -509,9 +510,9 @@ def page_source(nb: pathlib.Path) -> tuple[str, list[str]]:
     """The source that the page of a notebook runs, and the links in it that a page cannot serve.
 
     A page is one HTML file without the repository around it. site_links.py gives the copy of the notebook
-    for it: a link to another notebook of curriculum.json points to its page, a link to another file is text.
+    for it: a link to another chapter points to its page, a link to another file is text.
     """
-    listed = [entry["path"] for entry in json.loads((HERE / "curriculum.json").read_text(encoding="utf-8"))["notebooks"]]
+    listed = [c.path for c in chapters.all_chapters()]
     text, _ = site_links.for_page(nb.read_text(encoding="utf-8"), nb.resolve().relative_to(REPO).as_posix(), listed)
     return text, site_links.repository_links(text)
 

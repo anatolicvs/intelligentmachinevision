@@ -514,7 +514,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     # Counts of inputs are data; sizes of the network (patch, widths, depth, horizon) are model numbers.
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}
     MODEL = {"light": "#6f5cbd", "dark": "#b9a8ff"}

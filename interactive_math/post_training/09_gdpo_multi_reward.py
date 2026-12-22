@@ -503,7 +503,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     # Rewards and their scale are data, weights and the learning rate are weights, the threshold of Eq. 8 is model.
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}
     WEIGHT = {"light": "#a23b78", "dark": "#f08bc2"}
@@ -514,7 +514,7 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # GDPO: one normalization for each reward
+    # GDPO: one normalization for each reward, and the reward scale as a hidden weight
 
     A robot arm gets three rewards for one try. Did it reach the target? Did it keep the speed limit? Did it save effort?
     A language model gets a reward for the right answer, one for the format and one for a short answer.

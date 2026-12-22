@@ -1,0 +1,176 @@
+# All words of the web site. Change a text here, save, and look at it with:  ./book preview
+
+title = "Intelligent Machine Vision for Robots"
+author = "Aytac Oezkan"
+lead = "The ideas behind my robot projects, as an open book. Change a number in a formula, and the robot in the plot answers. Each project links its code, its models and its measured results."
+cover_note = "Cover picture: a rendered simulation, not a photo. Arm model: SO-ARM100 by The Robot Studio (Apache-2.0)."
+summary = [
+  "AI researcher and scientific software engineer with a PhD in Electrical Engineering (Computer Vision) from TU Berlin.",
+  "Works on generative deep learning, agentic training automation, and large-scale HPC.",
+  "Deploys distributed ML systems using Kubernetes, MLflow, and TensorRT.",
+  "Marie Skłodowska-Curie Fellow with peer-reviewed publications and open-source releases.",
+  "Google-certified Professional ML Engineer and NVIDIA-certified Associate in Generative AI.",
+]
+donate_text = "The book is free to read. A donation supports the next chapters."
+donate_link = "https://www.paypal.com/donate/?hosted_button_id=K3RMRGC9W4ZMC"
+repository = "https://github.com/anatolicvs/intelligentmachinevision/tree/main/"
+
+# A link of the site must start with one of these. Add a line here before you link a new place.
+allowed_links = [
+  "https://www.paypal.com/donate/?hosted_button_id=K3RMRGC9W4ZMC",
+  "https://github.com/anatolicvs/",
+  "https://huggingface.co/anatolicvs",
+  "https://huggingface.co/datasets/anatolicvs/",
+  "https://huggingface.co/spaces/anatolicvs/",
+  "https://www.kaggle.com/aytacozkan",
+  "https://www.kaggle.com/code/aytacozkan/",
+  "https://www.linkedin.com/in/aytacozkan/",
+  "https://www.credly.com/users/aytac-ozkan.7",
+]
+
+[profiles]
+GitHub = "https://github.com/anatolicvs/"
+"Hugging Face" = "https://huggingface.co/anatolicvs"
+Kaggle = "https://www.kaggle.com/aytacozkan"
+LinkedIn = "https://www.linkedin.com/in/aytacozkan/"
+Certificates = "https://www.credly.com/users/aytac-ozkan.7"
+
+
+# The areas of the book, in the order of the site. `folder` holds the chapters.
+[[area]]
+folder = "foundations"
+name = "Foundations"
+text = "The mathematics under everything else: matrices, probabilities and gradients."
+
+[[area]]
+folder = "perception"
+name = "Perception"
+text = "How a camera turns a scene into numbers, from the pinhole to the image of a volume."
+
+[[area]]
+folder = "robotics"
+name = "Robotics"
+text = "How a robot knows its position, plans a path and follows it."
+
+[[area]]
+folder = "rl"
+name = "Reinforcement learning"
+text = "How a policy improves from rewards, from the Bellman equation to PPO, SAC and offline methods."
+
+[[area]]
+folder = "learning"
+name = "Robot learning"
+text = "How a robot learns from examples that a person shows."
+
+[[area]]
+folder = "linear_algebra"
+name = "Linear algebra"
+text = "Vectors, spaces and factorizations, always with a picture beside the formula."
+
+[[area]]
+folder = "math_for_robotics"
+name = "Math for robotics"
+text = "Projections, estimation and optimization: the tools behind filters and controllers."
+
+[[area]]
+folder = "ballbot"
+name = "Ballbot"
+text = "One robot from the motor to the square path. It balances on a ball."
+
+[[area]]
+folder = "post_training"
+name = "LLM post-training"
+text = "How rewards improve a language model after its first training."
+
+[[area]]
+folder = "vla"
+name = "Vision-language-action models"
+text = "Models that read an instruction, look at an image and send motor commands."
+
+[[area]]
+folder = "mlsys"
+name = "Machine learning systems"
+text = "Why one model runs fast on one GPU and slowly on another, and how to serve it on time."
+
+[[area]]
+folder = "real2sim2real"
+name = "Real to sim to real"
+text = "From photos of a real room to a simulation, and from the simulation back to a robot."
+
+
+# The projects on the start page. `areas` names folders from above. A link that starts with "code:" opens the repository.
+[[project]]
+title = "From photos to a robot in simulation"
+text = "Photos of a room become a scene with physics. A robot then learns to pick objects in it."
+areas = ["real2sim2real", "perception"]
+links = { Playground = "https://huggingface.co/spaces/anatolicvs/real2sim2real-playground", Policy = "https://huggingface.co/anatolicvs/pi05-r2s-tidybot-tabletop-lora", Data = "https://huggingface.co/datasets/anatolicvs/r2s-tidybot-tabletop-demos", Code = "code:real2sim2real" }
+
+[[project]]
+title = "Fly with two cameras"
+text = "A drone finds its own motion from stereo images, and small networks find the corners of a race gate."
+areas = ["perception", "robotics"]
+links = { Models = "https://huggingface.co/anatolicvs/drone-gate-keypoint-nets", Data = "https://huggingface.co/datasets/anatolicvs/drone-stereo-flights-160", Code = "code:integrations/stereo_vo" }
+
+[[project]]
+title = "A humanoid that walks and carries"
+text = "A walking policy for the G1 robot learns in simulation, with moving arms, a heavy hand and pushes."
+areas = ["rl", "robotics"]
+links = { Policy = "https://huggingface.co/anatolicvs/g1-dex3-walking-policy", Data = "https://huggingface.co/datasets/anatolicvs/r2s-g1-tabletop-demos", Code = "code:real2sim2real" }
+
+[[project]]
+title = "Fine-tune a language model with rewards"
+text = "GRPO and GDPO train a small language model on math questions, with several rewards at once."
+areas = ["post_training"]
+links = { Model = "https://huggingface.co/anatolicvs/qwen2.5-1.5b-gsm8k-grpo-gdpo", Code = "code:reinforcement_learning" }
+
+[[project]]
+title = "Serve a policy that must not stop"
+text = "Replicas, batching and failover keep a robot policy on time when one server dies."
+areas = ["mlsys"]
+links = { Results = "evidence.html", Code = "code:integrations/serving_reliability" }
+
+[[project]]
+title = "Run the pipeline on Kubernetes"
+text = "The scene pipeline scales over many pods and recovers from a lost node."
+areas = ["mlsys", "real2sim2real"]
+links = { Results = "evidence.html", Code = "code:integrations/pipeline_k8s" }
+
+
+# The five figures on the start page. The value comes from evidence/evidence.json: `group` and `row` name it.
+# With `compare_with`, the figure is that row divided by `row`.
+[[figure]]
+name = "Latency"
+group = "groot-latency"
+row = "4 denoising steps"
+unit = "ms"
+text = "for the next actions of a robot foundation model"
+
+[[figure]]
+name = "Speedup"
+group = "tensorrt-encoder"
+row = "TensorRT, FP16"
+compare_with = "PyTorch, FP32"
+unit = "times"
+text = "as fast: the image encoder with TensorRT and FP16"
+
+[[figure]]
+name = "Throughput"
+group = "policy-batching"
+row = "128 clients, batched"
+unit = "/s"
+text = "policy requests on one GPU, with 128 clients"
+
+[[figure]]
+name = "Recovery"
+group = "server-failover"
+row = "Small policy, second copy ready"
+unit = "ms"
+text = "pause after a killed server, with a second copy"
+
+[[figure]]
+name = "Scale"
+group = "kubernetes-scale"
+row = "64 pods at a time"
+compare_with = "1 pod at a time"
+unit = "times"
+text = "as fast: the robot benchmark on 64 pods"

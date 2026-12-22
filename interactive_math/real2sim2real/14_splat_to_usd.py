@@ -363,7 +363,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     STATE = {"light": "#246bce", "dark": "#75a7ff"}
     UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}
@@ -375,7 +375,7 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # From a splat to a USD stage: one Gaussian as data
+    # From a splat to a USD stage: one Gaussian as data, and the frame change
 
     The testbed builds its scene in a metric world with +Z up. Isaac Sim reads the same scene as a USD stage.
     Each Gaussian of the splat must arrive with its place, its shape and its view-dependent colour intact.

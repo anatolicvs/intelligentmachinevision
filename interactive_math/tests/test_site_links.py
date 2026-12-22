@@ -7,7 +7,6 @@ Run from the repository root:
 The tests need only the standard library and pytest.
 """
 
-import json
 import pathlib
 import sys
 
@@ -17,9 +16,10 @@ APP = pathlib.Path(__file__).resolve().parents[1]
 ROOT = APP.parent
 sys.path.insert(0, str(APP))
 
+import chapters  # noqa: E402
 import site_links  # noqa: E402
 
-PAGES = [entry["path"] for entry in json.loads((APP / "curriculum.json").read_text())["notebooks"]]
+PAGES = [c.path for c in chapters.all_chapters()]
 KALMAN = "interactive_math/robotics/06_kalman_1d.py"
 
 

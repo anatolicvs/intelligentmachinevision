@@ -311,7 +311,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     STATE = {"light": "#246bce", "dark": "#75a7ff"}
     UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}
@@ -322,7 +322,7 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # ArtiFixer3D: distilling generated views back into one splat
+    # ArtiFixer3D distillation: generated views back into one splat
 
     ArtiFixer writes one image for each target camera. Each image is a separate guess. A robot simulator needs one
     3D scene that renders any camera quickly and the same way twice. ArtiFixer3D trains a new splat on the real

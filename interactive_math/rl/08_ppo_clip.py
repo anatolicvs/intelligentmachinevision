@@ -973,7 +973,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     # A probability and a ratio are weights, as in rl/01 and rl/03. The plain surrogate L^CPI takes the
     # uncertainty color: section 3 shows how its error against the true return grows with the step.
     STATE = {"light": "#246bce", "dark": "#75a7ff"}

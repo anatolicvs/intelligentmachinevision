@@ -556,7 +556,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     # Rewards are data, a probability is a weight, counts and lengths are model. Orange marks the advantage after the
     # division by the standard deviation, and the bad zone of the skip ratio.
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}

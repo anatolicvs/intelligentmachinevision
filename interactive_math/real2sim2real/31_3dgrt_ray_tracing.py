@@ -475,7 +475,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     STATE = {"light": "#246bce", "dark": "#75a7ff"}
     UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     WEIGHT = {"light": "#a23b78", "dark": "#f08bc2"}
@@ -486,7 +486,7 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Ray tracing Gaussian particles (3DGRT)
+    # Ray tracing Gaussian particles (3DGRT): hits, hit order, transmittance
 
     A rasterizer projects each particle onto the image with one linear map. A ray tracer sends one ray for each pixel instead.
     Rays fit any camera model, and they also serve reflections and shadows.

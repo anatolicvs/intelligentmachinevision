@@ -401,7 +401,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json: one color for each role, in every notebook.
+    # One color for each role, the same in every chapter (AUTHORING.md).
     STATE = {"light": "#246bce", "dark": "#75a7ff"}
     UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}
@@ -413,7 +413,7 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Flow matching from an opacity-mixed source
+    # Flow matching from an opacity-mixed source: keep the seen, fill the empty
 
     A splat renders a room well where the capture saw it, and renders nothing elsewhere.
     A generator should keep the good pixels and invent plausible content only in the empty parts.

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Figures of the guides: third_party/NAVIGATION.md, TEACHING.md, SIM2REAL.md and interactive_math/README.md.
+"""Figures of the guides: third_party/NAVIGATION.md, TEACHING.md and SIM2REAL.md.
 
 Regenerate: python -m tools.readme_figures all --area guides
 """
@@ -11,7 +11,6 @@ from tools.readme_figures.render import Loop
 NAV = "third_party/NAVIGATION.md"
 TEACH = "third_party/TEACHING.md"
 S2R = "third_party/SIM2REAL.md"
-IM = "interactive_math/README.md"
 
 ENTRIES = [
     Entry(
@@ -236,53 +235,5 @@ ENTRIES = [
         caption="Solid arrows carry observations to the server; dashed arrows carry its actions back.",
         note="Mermaid block 2",
         loops=(Loop("server", "c1", "action"), Loop("server", "c2", "action")),
-    ),
-    Entry(
-        IM,
-        row(
-            "im-learning-loop", "The learning loop of one notebook",
-            "Start with the idea and its formula, drag a number in the formula, watch the plot and the live numbers "
-            "change, work through Analogy, Do and Observe, open the derivation and its test, then Teach back and "
-            "Gap check. A gap sends you back to the idea; the recall cards (recall app or Anki) come last.",
-            S("idea", "Idea", "input", "formula", "and its formula"),
-            S("drag", "Drag", "step", "hand", "a number"),
-            S("plot", "Plot", "step", "chart", "live numbers change"),
-            S("tasks", "Tasks", "step", "exercise", "Analogy, Do, Observe"),
-            S("proof", "Derivation", "step", "sigma", "and its test"),
-            S("teach", "Teach back", "guard", "chat", "then Gap check"),
-            S("recall", "Recall", "data", "tags", "recall app or Anki"),
-            feedback=("teach", "idea", "a gap"),
-        ),
-        caption="Read from left to right; a gap found in the teach-back step sends you back to the idea.",
-        note="Mermaid block 0",
-    ),
-    Entry(
-        IM,
-        grid(
-            "im-architecture", "How the notebook collection is built",
-            "curriculum.json holds the paths, titles, lesson links and status of the notebooks in 7 areas. "
-            "check.py runs the checks of a notebook (PASS or FAIL); check.py --wasm builds one HTML page for each "
-            "notebook; recall/build_deck.py writes recall/deck.json and deck.tsv for the recall app and Anki; "
-            "deploy/build_site.py builds the static web site. site_links.py gives the links of a page.",
-            (
-                S("cur", "curriculum.json", "input", "doc", "paths, titles, status", col=0, row=1),
-                S("nb", "Notebooks", "step", "book", "7 areas", col=1, row=1),
-                S("checks", "Checks", "guard", "shield", "check.py: PASS, FAIL", col=2, row=0),
-                S("pages", "Pages", "data", "browser", "check.py --wasm", col=2, row=1),
-                S("deck", "Deck", "data", "tags", "build_deck.py", col=2, row=2),
-                S("app", "Recall app", "step", "refresh", "recall/recall.py", col=3, row=2),
-                S("anki", "Anki", "step", "flag", "import", col=4, row=2),
-                S("links", "site_links.py", "input", "code", "links of a page", col=3, row=0),
-                S("site", "Web site", "data", "browser", "static", col=4, row=1),
-            ),
-            (
-                E("cur", "nb"), E("nb", "checks"), E("nb", "pages"), E("nb", "deck"),
-                E("deck", "app"), E("links", "pages"), E("links", "site"),
-            ),
-        ),
-        caption="Read from left to right: the notebooks give the checks, the pages and the recall deck; "
-                "curriculum.json and site_links.py also feed the web site.",
-        note="Mermaid block 1",
-        loops=(Loop("deck", "anki", dashed=False), Loop("cur", "site", "deploy/build_site.py", dashed=False)),
     ),
 ]

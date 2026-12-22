@@ -325,7 +325,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # Role palette of interactive_math/curriculum.json. Counts are data, episode counts are model, the bias of a
+    # Role palette of AUTHORING.md. Counts are data, episode counts are model, the bias of a
     # simulator is uncertainty.
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}
     MODEL = {"light": "#6f5cbd", "dark": "#b9a8ff"}
