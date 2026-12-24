@@ -74,6 +74,7 @@ TERMS = {
     "nvidia-oneway-noncommercial": ("NVIDIA OneWay Noncommercial License", "other", "research or evaluation only"),
     "nvidia-source-code-radio": ("NVIDIA Source Code License for RADIO", "other", "research or evaluation only"),
     "nvidia-open-model": ("NVIDIA Open Model License", "other", ""),
+    "cc-by-nc-4.0": ("CC BY-NC 4.0", "cc-by-nc-4.0", "non-commercial use only"),
     "cc-by-nc-sa-4.0": ("CC BY-NC-SA 4.0", "cc-by-nc-sa-4.0", "non-commercial use only"),
 }
 
@@ -111,7 +112,7 @@ def license_gate(item: dict) -> Gate:
                 reasons.append(f"{name}: {full} needs a license_name on the card")
             if not any(e.get("terms") == lic for e in item.get("extra_files", [])):
                 reasons.append(f"{name}: {full} asks for a copy of its text in the repository")
-            if lic == "cc-by-nc-sa-4.0":
+            if lic in ("cc-by-nc-4.0", "cc-by-nc-sa-4.0"):
                 attribution.append(name)
         elif not lic or lic in {"unknown", "none", "no-license"}:
             reasons.append(f"{name}: no license stated")

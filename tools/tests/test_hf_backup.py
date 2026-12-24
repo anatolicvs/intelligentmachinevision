@@ -58,11 +58,13 @@ class LicenseGate(unittest.TestCase):
         self.assertEqual(hb.license_gate({**full, "license": "apache-2.0"}).state, "blocked")
         self.assertEqual(hb.license_gate({**full, "license_name": ""}).state, "blocked")
 
-    def test_non_commercial_share_alike(self):
-        item = {"kind": "model", "license": "cc-by-nc-sa-4.0", "inputs": [{"name": "w", "license": "cc-by-nc-sa-4.0"}],
-                "extra_files": [{"src": "s", "dst": "licenses/x", "terms": "cc-by-nc-sa-4.0"}]}
-        self.assertEqual(hb.license_gate(item).attribution, ["w"])
-        self.assertEqual(hb.license_gate({**item, "license": "cc-by-4.0"}).state, "blocked")
+    def test_non_commercial_terms_keep_their_license(self):
+        for lic in ("cc-by-nc-4.0", "cc-by-nc-sa-4.0"):
+            item = {"kind": "model", "license": lic, "inputs": [{"name": "w", "license": lic}],
+                    "extra_files": [{"src": "s", "dst": "licenses/x", "terms": lic}]}
+            self.assertEqual(hb.license_gate(item).attribution, ["w"])
+            self.assertEqual(hb.license_gate({**item, "license": "cc-by-4.0"}).state, "blocked")
+            self.assertEqual(hb.license_gate({**item, "extra_files": []}).state, "blocked")
 
     def test_share_alike_needs_same_license(self):
         item = {"kind": "dataset", "inputs": [{"name": "x", "license": "cc-by-sa-4.0"}]}

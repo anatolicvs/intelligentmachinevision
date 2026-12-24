@@ -325,6 +325,14 @@ code = "real2sim2real/openarm"
 
 [[dataset]]
 topic = "Scenes and video"
+title = "From a few photos to a robot pick"
+text = "36 scenes from 5, 9 or 17 photos, with every step from camera poses to picks."
+repo = "anatolicvs/r2s-photos-to-pick-scenes"
+license = "CC BY-NC 4.0"
+code = "real2sim2real"
+
+[[dataset]]
+topic = "Scenes and video"
 title = "Kitchen photos with camera poses"
 text = "160 training photos, 318 test photos and a COLMAP model."
 repo = "anatolicvs/eyeful-kitchen-sparse160-colmap"

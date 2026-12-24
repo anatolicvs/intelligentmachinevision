@@ -3,6 +3,8 @@
     python -m real2sim2real.experiments.photos_to_pick run --root DIR --shard 0/6      # one process, needs a GPU
     python -m real2sim2real.experiments.photos_to_pick report --root DIR               # results/photos_to_pick.json
 
+The scenes of the rendered table and all case files: https://huggingface.co/datasets/anatolicvs/r2s-photos-to-pick-scenes
+
 The stages and their parameters are the ones of openarm/run.py. Three kinds of photo sets:
 
   side     the rendered table (fixtures/tabletop.py), photos from one third of the walk

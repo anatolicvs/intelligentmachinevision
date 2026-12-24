@@ -6489,6 +6489,62 @@
    "tags": "interactive_math::real2sim2real::24_sam2_masks"
   },
   {
+   "id": "184654a3477a",
+   "front": "What are the two kinds of attention in VGGT, and what does each one do?",
+   "back": "The frame block mixes the patches of one photo. The global block mixes the patches of all photos. The two take turns, 24 times.",
+   "notebook": "interactive_math/real2sim2real/25_vggt_few_photos.py",
+   "title": "VGGT: cameras and depth from a few photos",
+   "tags": "interactive_math::real2sim2real::25_vggt_few_photos"
+  },
+  {
+   "id": "551f68e3ed40",
+   "front": "Why does a patch look around in its own photo before it looks across to another photo?",
+   "back": "Many patches look alike. The neighbours make a patch unique, and only a unique patch has one right partner.",
+   "notebook": "interactive_math/real2sim2real/25_vggt_few_photos.py",
+   "title": "VGGT: cameras and depth from a few photos",
+   "tags": "interactive_math::real2sim2real::25_vggt_few_photos"
+  },
+  {
+   "id": "ce12c8141e1e",
+   "front": "Where in VGGT do the matches between photos appear?",
+   "back": "In the middle: the global blocks 11 to 17 of 24. The best head finds the right patch in 40 % of the cases.",
+   "notebook": "interactive_math/real2sim2real/25_vggt_few_photos.py",
+   "title": "VGGT: cameras and depth from a few photos",
+   "tags": "interactive_math::real2sim2real::25_vggt_few_photos"
+  },
+  {
+   "id": "4fb411b7cf49",
+   "front": "How do a camera and a depth map give a 3D point?",
+   "back": "P = C + d R K^-1 (u, v, 1). Start at the camera centre and walk along the ray of the pixel, as far as the depth says.",
+   "notebook": "interactive_math/real2sim2real/25_vggt_few_photos.py",
+   "title": "VGGT: cameras and depth from a few photos",
+   "tags": "interactive_math::real2sim2real::25_vggt_few_photos"
+  },
+  {
+   "id": "dfb827bef592",
+   "front": "Why can VGGT not tell you metres?",
+   "back": "A scene and a copy of double size give the same photos. The network answers in its own unit. One measured length fixes it.",
+   "notebook": "interactive_math/real2sim2real/25_vggt_few_photos.py",
+   "title": "VGGT: cameras and depth from a few photos",
+   "tags": "interactive_math::real2sim2real::25_vggt_few_photos"
+  },
+  {
+   "id": "5c0c821ddebd",
+   "front": "What does the second look compare?",
+   "back": "Two passes with a different reference photo. For each pair of photos, it compares how the two cameras stand to each other.",
+   "notebook": "interactive_math/real2sim2real/25_vggt_few_photos.py",
+   "title": "VGGT: cameras and depth from a few photos",
+   "tags": "interactive_math::real2sim2real::25_vggt_few_photos"
+  },
+  {
+   "id": "6147858b3ee2",
+   "front": "A check catches 58 % of the wrong results and stops 3 % of the right ones. 13 % are wrong. What share of the passed ones is wrong?",
+   "back": "About 6 %: 11 of 174 photo sets. A passed check halves the doubt here. It does not remove it.",
+   "notebook": "interactive_math/real2sim2real/25_vggt_few_photos.py",
+   "title": "VGGT: cameras and depth from a few photos",
+   "tags": "interactive_math::real2sim2real::25_vggt_few_photos"
+  },
+  {
    "id": "51297e86a2f2",
    "front": "What is the EWA covariance of a 3D Gaussian in camera coordinates?",
    "back": "$\\Sigma_{2D}$ = J Σ Jᵀ with J = [[f/z, 0, −f x/z²], [0, f/z, −f y/z²]]: the Jacobian of the pinhole at the centre (Kerbl et al. 2023, Sec. 4, Eq. 5).",
@@ -7951,6 +8007,54 @@
    "notebook": "interactive_math/real2sim2real/72_sim_real_rank_agreement.py",
    "title": "Does the simulator rank policies like the robot? Intervals, Pearson r and MMRV",
    "tags": "interactive_math::real2sim2real::72_sim_real_rank_agreement"
+  },
+  {
+   "id": "1a3a7335aa68",
+   "front": "Why test the whole chain from photos to a pick, and not only the camera poses?",
+   "back": "Right cameras are not enough. With 5 photos of the counter, all cameras were right, and no scene stood still.",
+   "notebook": "interactive_math/real2sim2real/73_photos_to_pick.py",
+   "title": "From a few photos to a robot pick: what 54 runs prove",
+   "tags": "interactive_math::real2sim2real::73_photos_to_pick"
+  },
+  {
+   "id": "203c461b193d",
+   "front": "Three photo sets favor method A, none favors B. How likely is that by luck?",
+   "back": "One in eight: a fair coin gives three heads in a row with the chance 1/2 x 1/2 x 1/2.",
+   "notebook": "interactive_math/real2sim2real/73_photos_to_pick.py",
+   "title": "From a few photos to a robot pick: what 54 runs prove",
+   "tags": "interactive_math::real2sim2real::73_photos_to_pick"
+  },
+  {
+   "id": "cbb4816d749b",
+   "front": "What does the sign test do with photo sets where both methods succeed or both fail?",
+   "back": "It leaves them out. They say nothing about which method is better.",
+   "notebook": "interactive_math/real2sim2real/73_photos_to_pick.py",
+   "title": "From a few photos to a robot pick: what 54 runs prove",
+   "tags": "interactive_math::real2sim2real::73_photos_to_pick"
+  },
+  {
+   "id": "14818f21e507",
+   "front": "Why can nine photo sets count as three?",
+   "back": "The sets with 5, 9 and 17 photos of one draw show the same part of the scene. They tend to succeed and fail together.",
+   "notebook": "interactive_math/real2sim2real/73_photos_to_pick.py",
+   "title": "From a few photos to a robot pick: what 54 runs prove",
+   "tags": "interactive_math::real2sim2real::73_photos_to_pick"
+  },
+  {
+   "id": "7a7b4df7bd18",
+   "front": "A robot picks 9 of 10 objects in the simulated scene. Is the scene right?",
+   "back": "Not proven. Plan and object read the same file, so a wrong place moves both. One such scene had a camera path 0.43 m off.",
+   "notebook": "interactive_math/real2sim2real/73_photos_to_pick.py",
+   "title": "From a few photos to a robot pick: what 54 runs prove",
+   "tags": "interactive_math::real2sim2real::73_photos_to_pick"
+  },
+  {
+   "id": "95a3b2ce7032",
+   "front": "Which test can show that a scene is wrong?",
+   "back": "One that brings in something from outside: a measured length, a photo that was held out, or the real object.",
+   "notebook": "interactive_math/real2sim2real/73_photos_to_pick.py",
+   "title": "From a few photos to a robot pick: what 54 runs prove",
+   "tags": "interactive_math::real2sim2real::73_photos_to_pick"
   }
  ]
 }

@@ -20,7 +20,7 @@ All code and all default models are open: Apache-2.0, MIT or BSD.
 | Does the metric stage find the world? ([theory](../interactive_math/real2sim2real/04_metric_world.py)) | Synthetic scan: table top at 0.7394 m against 0.74 m, floor tilt 0.01 degrees (`tests/test_pipeline_synthetic.py`) |
 | Does dense LiDAR depth help the splat? ([theory](../interactive_math/real2sim2real/05_recon_depth_loss.py)) | Depth error 0.0304 to 0.0168 (AbsRel), image quality 35.45 to 35.15 dB (`results/recon_synthetic.json`, job 26304476) |
 | Does a public photo scan work without phone sensors? ([theory](../interactive_math/real2sim2real/21_colmap_sfm.py)) | 24 of 25 photos placed, 0.36 px error; the scene settles with 5 µm drift (`results/public_scan_kitchen.json`, job 26304605) |
-| How many photos does a scene need? | Real kitchen counter, `poses.vggt`: 17 photos give a stable scene in 3 of 3 sets. 9 photos do so in 1 of 3. COLMAP gives none (`results/photos_to_pick.json`, section 2.3) |
+| How many photos does a scene need? ([theory](../interactive_math/real2sim2real/73_photos_to_pick.py)) | Real kitchen counter, `poses.vggt`: 17 photos give a stable scene in 3 of 3 sets. 9 photos do so in 1 of 3. COLMAP gives none (`results/photos_to_pick.json`, section 2.3) |
 | Can the G1 walk while its arms move? ([theory](../interactive_math/real2sim2real/11_g1_walking.py)) | 0 falls in 100 episodes of 20 s, also with 0.3 kg in one hand. Walking error 0.056 m/s (`results/g1_loco.json`, job 26304643) |
 | Can the G1 walk, grasp, carry and place? ([theory](../interactive_math/real2sim2real/13_evaluation.py)) | The expert wins 50 of 50 recorded and 200 of 200 held-out seeds, 0 falls (`results/g1_expert_tabletop_r2s.json`) |
 | Is the G1 grasp friction alone? ([theory](../interactive_math/real2sim2real/09_friction_grasp.py)) | Hand friction 0.01 or 0.02: the tin never lifts (0 of 20 each). At 0.05 it lifts 20 of 20 (`results/g1_expert_tabletop_r2s.json`) |
@@ -271,6 +271,36 @@ The objects stand well relative to each other, but the height over the floor is 
 Only 1 of the 18 one-sided scenes meets all three limits of the script.
 Measure one length for every scene that needs true metres.
 
+#### Start from the finished scenes
+
+The dataset [`r2s-photos-to-pick-scenes`](https://huggingface.co/datasets/anatolicvs/r2s-photos-to-pick-scenes) holds the 36 scenes of the rendered table.
+Each one has the photos, the output of every stage and the truth.
+So you can start at any stage. This example fetches one scene, checks its files and repeats the picks without a GPU.
+It needs the environment `core`.
+
+```bash
+source tools/env.sh
+export MUJOCO_GL=egl PYTHONPATH=$PWD S=photos_to_pick/work/side_17_0_poses.colmap
+hf download anatolicvs/r2s-photos-to-pick-scenes --repo-type dataset --include "cases/*" \
+  --include "work/side_17_0_poses.colmap/*" --include backup.json --local-dir photos_to_pick
+python tools/hf_backup.py verify photos_to_pick --partial
+$IMV_DATA/real2sim2real/envs/core/bin/python -m real2sim2real.openarm.run --photos $S/photos --scene $S/scene \
+  --from-stage demos.openarm_pick --target tin --out photos_to_pick/picks.json \
+  --labels "wooden table" "red tin" "blue mug" "green box" "yellow block"
+```
+
+The check prints `0 problems`. The last line gives 10 of 10 picks, the same as `cases/side_17_0_poses.colmap.json`.
+The folder `cases/` holds the numbers of all 54 cases. This command builds the table above from them:
+
+```bash
+$IMV_DATA/real2sim2real/envs/core/bin/python -m real2sim2real.experiments.photos_to_pick report \
+  --root photos_to_pick --out photos_to_pick/table.json
+```
+
+The dataset has no scene of the real counter, because Mip-NeRF 360 states no license.
+Build those scenes from the original download with `photos_to_pick run --root my_run --kinds counter --keep`.
+The VGGT weights allow no commercial use, so the dataset has the license CC BY-NC 4.0.
+
 #### Run it on your own photos
 
 Take the photos from different sides, all in one size. Give the support first, then the objects.
@@ -470,6 +500,7 @@ Each link below points to one fixed Hub commit. Each repository holds a `backup.
 | [`eyeful-kitchen-sparse160-colmap`](https://huggingface.co/datasets/anatolicvs/eyeful-kitchen-sparse160-colmap/tree/417670a0a8ae7ab2c504a93df202af7086bf9722) | Its 478 photos and the COLMAP model | `417670a` |
 | [`artifixer-eyeful-kitchen-outputs`](https://huggingface.co/datasets/anatolicvs/artifixer-eyeful-kitchen-outputs/tree/c52f0daead80dea14a3c81070e328f7955c68a0f) | Repaired views and splats of the kitchen (section 2.9), research or evaluation only | `c52f0da` |
 | [`r2s-tabletop-scene`](https://huggingface.co/datasets/anatolicvs/r2s-tabletop-scene/tree/5e4ab247f08053b035508f831563053f81f79216) | The full tabletop scene with both robots | `5e4ab24` |
+| [`r2s-photos-to-pick-scenes`](https://huggingface.co/datasets/anatolicvs/r2s-photos-to-pick-scenes) | 36 scenes from 5, 9 or 17 photos with every stage (section 2.3), non-commercial use only | |
 
 Fetch one seed at the pinned commit, then check each file against `backup.json`:
 

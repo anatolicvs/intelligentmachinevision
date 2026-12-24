@@ -14,6 +14,7 @@ The testbed runs it as the plugin `poses.vggt`.
 Read from left to right. The dark tile is a check: every photo set must pass it before the later stages see it.
 
 Start with the notebook [`vggt.ipynb`](vggt.ipynb). It goes from the first token to the finished comparison.
+Two chapters of the interactive book explain the ideas in your browser: [VGGT](../../interactive_math/real2sim2real/25_vggt_few_photos.py) and [Photos to pick](../../interactive_math/real2sim2real/73_photos_to_pick.py).
 
 ### Results in brief
 
