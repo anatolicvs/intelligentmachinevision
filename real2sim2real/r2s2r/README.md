@@ -382,7 +382,7 @@ Step 6. Train on random looks. Run step 1 first, because the recording needs a P
 R=r2s/tidybot_tabletop_relook
 S=$IMV_DATA/real2sim2real/scenes/tabletop_r2s
 tools/submit.sh --export=ALL,SCENE=$S,DEMOS=demos.tidybot_relook,N_DEMOS=400,REPO_ID=$R slurms/r2s_pi05_data.sh
-tools/submit.sh --export=ALL,STAGES=train,TAG=relook,REPO_ID=$R slurms/r2s_pi05.sh
+tools/submit.sh --export=ALL,STAGES=train,TAG=relook,REPO_ID=$R,LOADER_WORKERS=8 slurms/r2s_pi05.sh
 ```
 
 Then run step 5 again with `TAG=relook` and `REPO_ID=r2s/tidybot_tabletop_relook`.

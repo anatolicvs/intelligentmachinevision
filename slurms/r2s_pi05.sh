@@ -38,6 +38,7 @@ STEPS=${STEPS:-10000}
 EVAL_SEEDS=${EVAL_SEEDS:-"1000 1100"}
 TAG=${TAG:-main}
 SERVE_MEM_FRACTION=${SERVE_MEM_FRACTION:-0.8}  # JAX share of a GPU for one policy server; the rest: cuBLAS, EGL rendering
+LOADER_WORKERS=${LOADER_WORKERS:-2}  # processes per seed that read pictures; noisy pictures take longer to unpack
 RESUME=${RESUME:-0}  # 1: train continues from the last finished checkpoint of each seed (after a stopped run)
 export OPENPI_ROOT=${OPENPI_ROOT:-$IMV_DATA/openpi}
 OPY=$OPENPI_ROOT/venv/bin/python
@@ -76,7 +77,8 @@ print(dispatch.run(SceneBundle('$SCENE'), '$DEMOS', {'n_episodes': $N_DEMOS, 'se
           done
         fi
         CUDA_VISIBLE_DEVICES=$((i % NGPU)) "$OPY" -m real2sim2real.policy.openpi_r2s train --config "$CONFIG" \
-          --exp-name "${TAG}_seed$s" --seed "$s" --steps "$STEPS" "${resume[@]}" > "$R/train_seed$s.log" 2>&1 &
+          --exp-name "${TAG}_seed$s" --seed "$s" --steps "$STEPS" \
+          --loader-workers "$LOADER_WORKERS" "${resume[@]}" > "$R/train_seed$s.log" 2>&1 &
         PIDS+=($!); i=$((i + 1))
       done
       wait "${PIDS[@]}"  # not a bare wait: the GPU monitor never ends

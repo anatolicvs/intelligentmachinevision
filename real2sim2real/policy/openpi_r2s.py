@@ -168,6 +168,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int)
     ap.add_argument("--batch", type=int)
+    ap.add_argument("--loader-workers", type=int, help="processes that read pictures (openpi default: 2); the order of the data stays the same")
     ap.add_argument("--checkpoint")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--resume", action="store_true", help="continue from the last finished checkpoint of --exp-name")
@@ -184,6 +185,8 @@ def main(argv=None) -> int:
             changes["num_train_steps"] = a.steps
         if a.batch:
             changes["batch_size"] = a.batch
+        if a.loader_workers:
+            changes["num_workers"] = a.loader_workers
         train = _upstream("train")
         _tensorboard(train, a)
         train.main(dataclasses.replace(cfg, **changes))
