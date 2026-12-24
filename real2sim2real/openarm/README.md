@@ -217,6 +217,7 @@ The [browser playground](https://huggingface.co/spaces/anatolicvs/real2sim2real-
 |---|---|---|
 | `python -m real2sim2real.openarm.run --video FILE.mp4 --labels ... --target WORD` | The whole chain on a video | `real2sim2real/results/openarm_<video name>.json` |
 | `python -m real2sim2real.openarm.run --video FILE.mp4 --poses poses.lingbot` | The same chain. A network finds the first camera path. Use it if COLMAP places few frames or the path jumps (GPU) | the same summary |
+| `python -m real2sim2real.openarm.run --photos FOLDER --poses poses.vggt --labels ... --target WORD` | The same chain on a few photos ([how many you need](../README.md)). The weights of VGGT are for research and teaching only | `real2sim2real/results/openarm_<folder name>.json` |
 | `python -m real2sim2real.openarm.run --truth-scene` | The synthetic scene with exact assets, then OpenArm | `real2sim2real/results/openarm_truth.json` |
 | `python -m real2sim2real.openarm.run ... --from-stage robot.openarm` | Only the stages from this plugin on | the same summary |
 | `python -m real2sim2real.openarm.benchmark --scene DIR` | 50 picks at five finger frictions | `real2sim2real/results/openarm_benchmark_<scene>.json` |

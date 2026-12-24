@@ -63,6 +63,8 @@ To add an area, copy an `[[area]]` block in `content/site.toml`. Then run `./boo
 2. Add its title, text and tasks to [`cpp/labs.json`](cpp/labs.json).
 3. Run `./book update`.
 
+The web site links the labs only while `show_cpp_labs` in [`content/site.toml`](content/site.toml) is `true`.
+
 ### Add a measured result
 
 1. Put the result file into the repository.

@@ -7,10 +7,13 @@
    where each point projects. The spread of these ratios is the quality number of the stage. Each
    depth map is then multiplied by s / s_k, with s_k the median ratio of frame k alone, so that all
    maps agree with one world.
-3. Up: start from the mean camera up axis (people hold the phone upright), then refine with the
-   largest horizontal plane of the metric depth points (the table top in a tabletop scan).
+3. Up: people hold the phone level, so the sideways axis of every camera is horizontal and up is the
+   direction square to all of them (camera_up). Then refine with the largest horizontal plane of the metric depth points (the table top in a tabletop scan).
 4. Floor: the lowest large horizontal plane at least 0.4 m under that support. A tabletop scan often
    misses the floor: then the support goes to `table_height_m` (default 0.75 m) and the report says so.
+
+A plain video holds no size, and the network can be wrong by a large factor on a close-up. `ruler` fixes
+that with one straight edge that you measured in the room: {frame, a, b, length_m} (see ruler_correction).
 
 With metric poses (the poses stage wrote metric: true, for example an ARKit trajectory), the pose
 scale stays (keep_pose_scale): step 2 then only brings each depth map to that scale, and with a
@@ -54,6 +57,23 @@ def upright_turns(T_cw: np.ndarray, up_world: np.ndarray) -> list[int]:
         else:
             ks.append(0 if b < 0 else 2)
     return ks
+
+
+def camera_up(T_wc: np.ndarray, min_spread: float = 0.02, max_roll: float = 0.02) -> tuple[np.ndarray, str]:
+    """Up direction of a hand-held capture, in the pose world, and the rule that gave it ("level" or "mean").
+
+    level: the direction with the least variance of the camera x axes. It also holds for photos from one side.
+    mean: the mean camera up axis. It is right only if the cameras surround the scene: from one side, the downward
+    tilt of the cameras does not cancel. It stays for captures where the x axes do not tell: they are nearly
+    parallel (second eigenvalue under min_spread), or not in one plane (smallest eigenvalue over max_roll). It also
+    stays if the two rules differ by more than 45 degrees: then somebody rolled the camera on purpose, or the path is wrong."""
+    x, mean = T_wc[:, :3, 0], -T_wc[:, :3, 1].mean(0)
+    mean = mean / np.linalg.norm(mean)
+    val, vec = np.linalg.eigh(x.T @ x / len(x))
+    if val[1] < min_spread or val[0] > max_roll:
+        return mean, "mean"
+    up = vec[:, 0] if vec[:, 0] @ mean > 0 else -vec[:, 0]
+    return (up, "level") if up @ mean > np.cos(np.radians(45.0)) else (mean, "mean")
 
 
 def metric_depths(images: list[np.ndarray], Ks: np.ndarray, process_res: int, revision: str,
@@ -102,6 +122,26 @@ def sfm_scale(points: np.ndarray, T_cw: np.ndarray, Ks: np.ndarray, depths: list
             "per_frame_spread_rel": float(np.nanstd(pf) / med)}
 
 
+def ruler_correction(ruler: dict, idx, Ks: np.ndarray, depths: list[np.ndarray]) -> dict:
+    """Real length over estimated length of one straight edge.
+
+    ruler: frame (1-indexed, as in Image_NNNNNN.jpg), a and b (pixels of the two ends), length_m (measured by hand).
+    The depth of each end is the median of a small window, so that one bad pixel does not set the size of the room.
+    """
+    if not ruler["length_m"] > 0:
+        raise ValueError("ruler.length_m must be a positive length in metres")
+    k = list(idx).index(int(ruler["frame"]) - 1)
+    ends = []
+    for u, v in (ruler["a"], ruler["b"]):
+        w = depths[k][max(0, int(v) - 2):int(v) + 3, max(0, int(u) - 2):int(u) + 3]
+        w = w[np.isfinite(w) & (w > 0)]
+        if not w.size:
+            raise ValueError(f"no depth at the ruler end ({u}, {v})")
+        ends.append(np.median(w) * np.linalg.inv(Ks[k]) @ np.array([u, v, 1.0]))
+    estimate = float(np.linalg.norm(ends[0] - ends[1]))
+    return {**ruler, "estimated_m": estimate, "correction": float(ruler["length_m"]) / estimate}
+
+
 def mono_depth(scene: Path, out: Path, params: dict) -> dict:
     sb = SceneBundle(scene)
     cap = C.read(sb.capture_dir)
@@ -118,14 +158,17 @@ def mono_depth(scene: Path, out: Path, params: dict) -> dict:
     sc = sfm_scale(P, T_cw, Ks, depths)
     keep_scale = params.get("keep_pose_scale", bool(cams.get("metric", False)))
     s = 1.0 if keep_scale else sc["scale"]
+    ruler = params.get("ruler")
+    if ruler:  # a length that somebody measured in the real room beats the guess of the network
+        ruler = ruler_correction(ruler, idx, Ks, [d * (s / f if f else 1.0) for d, f in zip(depths, sc["per_frame"])])
+        s *= ruler["correction"]
     # Each frame of the network has its own scale error: bring every depth map to the global scale.
     depths = [d * (s / f if f else 1.0) for d, f in zip(depths, sc["per_frame"])]
     T_wc = F.invert_rigid(T_cw)
     T_wc[:, :3, 3] *= s  # metric pose world
-    # Up: +Y of a gravity-aligned world, else the mean camera up axis (OpenCV camera: up is -y);
+    # Up: +Y of a gravity-aligned world, else from the level camera axes;
     # then the largest near-horizontal plane.
-    up0 = np.array([0.0, 1.0, 0.0]) if gravity_known else -T_wc[:, :3, 1].mean(0)
-    up0 /= np.linalg.norm(up0)
+    up0, up_source = (np.array([0.0, 1.0, 0.0]), "poses") if gravity_known else camera_up(T_wc)
     R0 = G.gravity_alignment(up0)
     T_up = np.einsum("ij,njk->nik", F.homogeneous(R0), T_wc)
     pts_m, nrm_m = [], []
@@ -171,12 +214,13 @@ def mono_depth(scene: Path, out: Path, params: dict) -> dict:
     np.savez_compressed(out / "points.npz", xyz=world_from_source.apply(P), rgb=pts["rgb"][good])
     supports = [{"height_m": p["height"] - floor_h, "inliers": p["inliers"], "share": p["share"]} for p in planes
                 if floor_source == "table_height_prior" or p["height"] > floor_h + 0.05]
-    report = {"schema": "imv.metric_transform.v1", "scale_source": "da3_metric_depth", "da3": {"repo": DA3_REPO,
+    report = {"schema": "imv.metric_transform.v1", "scale_source": "ruler" if ruler else "da3_metric_depth", "ruler": ruler or None, "da3": {"repo": DA3_REPO,
               "revision": params.get("revision", DA3_REVISION)}, "sfm_scale": sc,
-              "world_from_source": world_from_source.to_json(), "up_correction_deg": G.rotation_angle_deg(R1),
+              "world_from_source": world_from_source.to_json(), "up_correction_deg": G.rotation_angle_deg(R1), "up_source": up_source,
               "floor_source": floor_source, "supports": supports, "frames": int(len(idx)),
               "pose_scale_kept": bool(keep_scale), "gravity_from_poses": bool(gravity_known),
               "upright_turns": None if turns is None else {str(k): int(np.sum(np.array(turns) == k)) for k in range(4)}}
     (out / "metric_transform.json").write_text(json.dumps(report, indent=1) + "\n")
     return {"scale": s, "ratio_mad_rel": sc["ratio_mad_rel"], "floor_source": floor_source,
-            "support_heights_m": [x["height_m"] for x in supports], "up_correction_deg": report["up_correction_deg"]}
+            "support_heights_m": [x["height_m"] for x in supports], "up_correction_deg": report["up_correction_deg"],
+            **({"ruler_correction": ruler["correction"]} if ruler else {})}

@@ -113,6 +113,15 @@
   license: Apache-2.0 (own code; LingBot-Map 1.0 code and weights Apache-2.0, pycolmap BSD-3)
   description: Feed-forward poses for every video frame (LingBot-Map 1.0), then a checked refinement with SIFT and bundle adjustment.
   defaults: {refine: true, shared_intrinsics: true, scale_frames: 8, pairs_per_frame: 20, max_features: 8192}
+- name: poses.vggt
+  stage: poses
+  env: vggt
+  gpu: true
+  entry: real2sim2real.plugins.poses_vggt:run
+  license: "Own code Apache-2.0; VGGT code: VGGT License v1; weights facebook/VGGT-1B: CC BY-NC 4.0, research and teaching only"
+  upstream: vggt
+  description: Cameras and depth of a small photo set in any order in one pass (VGGT), a second pass that exposes a guessed path, then a checked refinement with SIFT and bundle adjustment.
+  defaults: {second_look: true, min_agreement: 0.5, on_doubt: stop, refine: true, shared_intrinsics: true, pairs_per_frame: 20, max_features: 8192, max_frames: 300}
 - name: poses.colmap_model
   stage: poses
   env: gsplat
@@ -261,3 +270,31 @@
   license: Apache-2.0 (own code); Metamorphysics 0.1.27 from PyPI is Zlib
   description: The pick of demos.openarm_pick with a preview before the motion (arXiv 2612.29337, section III-C). Simulates every reachable approach in noisy parallel copies in Metamorphysics, then executes the best one in MuJoCo under GuardedSim. CPU; workers 0 uses all cores.
   defaults: {n_episodes: 10, jitter_m: 0.03, draws: 8, workers: 0, device: cpu}
+- name: assets.rest
+  stage: assets
+  env: core
+  entry: real2sim2real.plugins.assets_rest:rest
+  license: Apache-2.0 (own code; ideas of PointsCoder/OpenReal2Sim, MIT)
+  description: Repairs the object poses of another assets plugin. Optional render-and-compare for the way round, then the support face flat on the surface below.
+  defaults: {base: assets.hull, twins: false, n_views: 5, support_min_width_m: 0.3, clearance_m: 0.0005, max_turn_deg: 45.0, max_gap_fraction: 0.2, free_drop_m: 0.05, support_face: hull}
+- name: demos.openarm_recover
+  stage: demos
+  env: core
+  entry: real2sim2real.plugins.demos_recover:run
+  license: Apache-2.0 (own code; the split into task and recovery data follows NVlabs/Recova, Apache-2.0)
+  description: Picks of an object that moved shift_m after the scan, then recoveries from the failed state with both arms. Writes task and recovery episodes apart, and a list of cases for a person.
+  defaults: {n_episodes: 10, shift_m: 0.08, sigma_m: 0.0, tries: 2}
+- name: train.dexrl_lift
+  stage: train
+  env: dexrl
+  entry: real2sim2real.plugins.policy_dexrl:train
+  license: Apache-2.0 (own code); DexRL 1.0.0 is under the NVIDIA License (research or evaluation only)
+  description: Lift policy of the OpenArm, learned with PPO in thousands of MuJoCo Warp copies of the exported scene; one seed per GPU, a curriculum over friction, place and mass. recipe adds words for rl/openarm_lift_ppo.yaml.
+  defaults: {n_seeds: 1, num_envs: 8192, updates: 1000, recipe: []}
+- name: eval.dexrl_lift
+  stage: eval
+  env: dexrl
+  entry: real2sim2real.plugins.policy_dexrl:evaluate
+  license: Apache-2.0 (own code); DexRL 1.0.0 is under the NVIDIA License (research or evaluation only)
+  description: The policies of train.dexrl_lift against demos.openarm_pick in MuJoCo C under GuardedSim, same target places, five hand frictions, Wilson 95 % intervals.
+  defaults: {episodes: 100, jitter_m: 0.03, workers: 0}

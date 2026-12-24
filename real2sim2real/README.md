@@ -20,6 +20,7 @@ All code and all default models are open: Apache-2.0, MIT or BSD.
 | Does the metric stage find the world? ([theory](../interactive_math/real2sim2real/04_metric_world.py)) | Synthetic scan: table top at 0.7394 m against 0.74 m, floor tilt 0.01 degrees (`tests/test_pipeline_synthetic.py`) |
 | Does dense LiDAR depth help the splat? ([theory](../interactive_math/real2sim2real/05_recon_depth_loss.py)) | Depth error 0.0304 to 0.0168 (AbsRel), image quality 35.45 to 35.15 dB (`results/recon_synthetic.json`, job 26304476) |
 | Does a public photo scan work without phone sensors? ([theory](../interactive_math/real2sim2real/21_colmap_sfm.py)) | 24 of 25 photos placed, 0.36 px error; the scene settles with 5 µm drift (`results/public_scan_kitchen.json`, job 26304605) |
+| How many photos does a scene need? | Real kitchen counter, `poses.vggt`: 17 photos give a stable scene in 3 of 3 sets. 9 photos do so in 1 of 3. COLMAP gives none (`results/photos_to_pick.json`, section 2.3) |
 | Can the G1 walk while its arms move? ([theory](../interactive_math/real2sim2real/11_g1_walking.py)) | 0 falls in 100 episodes of 20 s, also with 0.3 kg in one hand. Walking error 0.056 m/s (`results/g1_loco.json`, job 26304643) |
 | Can the G1 walk, grasp, carry and place? ([theory](../interactive_math/real2sim2real/13_evaluation.py)) | The expert wins 50 of 50 recorded and 200 of 200 held-out seeds, 0 falls (`results/g1_expert_tabletop_r2s.json`) |
 | Is the G1 grasp friction alone? ([theory](../interactive_math/real2sim2real/09_friction_grasp.py)) | Hand friction 0.01 or 0.02: the tin never lifts (0 of 20 each). At 0.05 it lifts 20 of 20 (`results/g1_expert_tabletop_r2s.json`) |
@@ -33,12 +34,14 @@ All code and all default models are open: Apache-2.0, MIT or BSD.
 | Does a video fixer repair a sparse capture? ([theory](../interactive_math/real2sim2real/36_artifixer3d_distillation.py)) | ArtiFixer3D raises test PSNR over the 3DGUT base. Eyeful kitchen, 160 photos: +1.29 to +1.48 dB. Mip-NeRF 360 counter, 9 photos: +1.59 to +1.87 dB. The per-view fixer alone can lower PSNR (section 2.9) |
 | Does a soft-body simulator rank policies like the real robot? ([theory](../interactive_math/real2sim2real/72_sim_real_rank_agreement.py)) | Rope, 6 ACT checkpoints: Pearson r 0.909 against the real counts of the paper, bootstrap 95 % 0.533 to 0.975. T-block, 4 DP checkpoints: 0.982, 0.612 to 0.997 ([`softbody_eval/`](softbody_eval/README.md), job 26327037) |
 | Does a preview in a second physics engine choose better grasps? | OpenArm pick, 100 held-out seeds, scene from video: 99.0 %. The default plan gets 72 %. The paired gain is 27 points, 95 % 18 to 36. With a wrong pose, mass and friction: 98.3 % against 76 % (`results/openarm_preview_benchmark.json`, section 2.12) |
+| What does the robot do after a failed pick? | OpenArm, tin moved by 0 to 10 cm. The same motion again saves 17 of 133 failed picks. A recovery skill saves 91 of 133. A look before the first try gives 350 of 360 ([`recovery/`](recovery/README.md)) |
+| Does practice help with a slippery hand? | OpenArm, friction 0.1 instead of 1.0, 200 new places. The script lifts the tin at 32, a planner that knows the friction at 80. Four policies trained in 8,192 copies of the scene lift it at 200 each ([`rl/`](rl/README.md)) |
 
 <p align="center">
   <img src="assets/chain.png" alt="The real2sim2real chain as tiles. Middle row, real to sim: capture, poses, metric, segment, assets, physics. Bottom row, from right to left: curate and export (scene files), then robot, demos, train and eval (sim to policy). Top row: a branch from metric to recon, refine and an Isaac USD export (appearance)." width="920">
 </p>
 
-Start at the camera tile and follow the arrows. The middle row builds the scene; the bottom row runs from right to left. The top row branches off for the appearance; refine is optional.
+Section 2.3 explains each tile. Start at the camera tile and follow the arrows. The middle row builds the scene; the bottom row runs from right to left. The top row branches off for the appearance; refine is optional.
 
 ## 2. Core Architecture
 
@@ -74,8 +77,217 @@ Each tile is one folder of the scene. The gray line names our file; the blue lin
 | `export/<plugin>/sim_report.json` | Start penetration, drift and turn after 5 s | `sim_report.json` |
 | `export/export.isaac_usd/simulation_isaac_usd/scene.usda` | USD stage in metres, +Z up: splat, rigid bodies, held-out cameras | `simulation_isaac_usd.zip` |
 
-### 2.3 Plugins
+### 2.3 The pipeline, stage by stage
 
+A photo shows color, but a simulator needs shapes, metres, masses and friction.
+Each stage adds one missing piece and stores it in its own folder. The next stage reads that folder.
+
+The table follows one real run: a test video of a table with four objects (`results/openarm_video_synthetic.json`).
+The video is rendered, so the true size of everything is known. The run took about 3 minutes on one H200.
+
+| Stage | Question | Reads | Adds | In the example run |
+|---|---|---|---|---|
+| capture | Which pictures do we have? | video, photos or a phone scan | `images/`, a first guess of the lens | 60 frames, 640 x 480 |
+| poses | Where was the camera? | pictures | `cameras.json`, `points.npz` | 60 of 60 placed, error 0.51 px |
+| metric | How large is a metre, and where is down? | cameras, points, pictures | cameras in metres with +Z up, `depth/` | 1 COLMAP unit = 0.293 m |
+| recon | What does the room look like from any side? | cameras, depth, pictures | `splat.ply` | 370,222 Gaussians, 36.1 dB on held-out frames |
+| segment | Which pixels belong to which object? | pictures and your words | `masks.npz` | 5 of 5 labels in all 60 frames |
+| assets | Which solid shape has each object? | masks, depth, cameras | one mesh and convex part per object | table 0.742 m high, truth 0.740 m |
+| physics | How heavy and how slippery is it? | meshes, labels | mass and friction | 5 objects |
+| curate | What may move, and what is the goal? | meshes, your target word | roles | 4 movable, 1 target |
+| export | Does the scene stand still? | all of the above | `scene.xml`, URDF, settle test | objects move 5.7 µm in 5 s |
+| robot | Can the arm reach the target? | `scene.xml` | robot in the scene, `task.json` | target in reach |
+| demos | Can it pick by friction alone? | `task.json` | episodes with success or failure | 9 of 10 picks, 1 out of reach |
+
+#### Capture
+
+`capture.images` samples a video evenly or reads a folder of photos. All photos need the same size.
+It does not know the lens. So it writes a guess: focal length 1.2 times the long side of the picture.
+`capture.bundle` and `capture.polycam` read a phone scan. Such a scan has the lens, the camera path in metres and LiDAR depth.
+
+Good input decides most of the result. Every part of the table must appear in at least three photos from different sides.
+
+#### Poses
+
+Two photos show the same corner at different pixels. The shift depends on where the camera stood.
+So many shared corners fix the camera path and the 3D position of each corner.
+
+| Plugin | How it finds the path |
+|---|---|
+| `poses.arkit` | It copies the path that the phone measured. The path is in metres and knows down |
+| `poses.colmap` | It matches SIFT corners between all photos. It starts with two photos and adds one after the other. Bundle adjustment then moves cameras and points until the corners land on their pixels |
+| `poses.lingbot` | A network predicts the path of a video in time order. Matches and bundle adjustment then refine it |
+| `poses.vggt` | A network looks at all photos together and predicts cameras and depth in one pass. A second pass checks the result, then the same refinement runs |
+
+Photos alone cannot tell a doll house from a house. So the path of the last three has a free unit and no "down".
+
+Check `mean_reprojection_error_px` and the number of placed photos. A low error alone proves nothing: a wrong path can fit its own points.
+
+<p align="center">
+  <img src="assets/flow_r2s-poses-choice.png" alt="Four pairs of tiles. A phone scan with path and depth goes to poses.arkit. Many photos or a video with much overlap go to poses.colmap. A video that COLMAP cannot solve goes to poses.lingbot. Three to twenty photos from different sides go to poses.vggt." width="620">
+</p>
+
+Find your capture on an orange tile and follow its arrow. All four plugins write the same `cameras.json`.
+
+#### Metric
+
+`metric.mono_depth` finds the missing unit with Depth Anything 3, a network that guesses depth in metres.
+
+1. Each point of the poses stage has a depth $z$ in free units. The network gives a depth $d$ in metres at the same pixel.
+2. The scale is the median over all points: $s = \mathrm{median}(d / z)$. Outliers do not move a median.
+3. Each depth map gets its own small correction, so all maps agree with one world.
+4. People hold a camera level. So its sideways axis is horizontal in every photo, and up is the direction square to all these axes.
+5. RANSAC finds the large flat surfaces. The largest one, usually the table, corrects the up direction.
+6. A lower plane becomes the floor at $z = 0$. If no photo shows the floor, your table height sets it.
+
+Check `ratio_mad_rel`. It says how much the single ratios $d/z$ scatter: 5 % in the example run.
+The network can still be wrong by one common factor. One length that you measured by hand removes that error (`ruler`, section 2.6).
+
+With a phone scan, `metric.gravity_floor` does the same without a network. The path is in metres already, and LiDAR shows the floor.
+
+#### Recon
+
+`recon.gsplat` describes the room with 3D Gaussians. Each one has a mean (its position), a covariance (its scale and rotation), a color and an opacity.
+
+1. The depth maps give the start: 300,000 points with the color of their pixel.
+2. Each step renders one photo and compares it with the real one. The loss is 0.8 L1 + 0.2 (1 - SSIM).
+3. A small depth loss keeps the Gaussians on the surfaces.
+4. After 7,000 steps, the frames that never took part in training give the PSNR.
+
+The cameras stay fixed. So a wrong camera path shows up here as a blurry splat.
+
+`recon.splat_depth` then renders one depth map for each photo from the splat.
+The depth network looks at each photo alone, so two of its maps can disagree about one surface. The splat is one model for all photos.
+In the example run the disagreement with the COLMAP points falls from 2.6 % to 1.4 %.
+
+#### Segment
+
+`segment.florence_sam2` needs your words, for example "red tin".
+
+1. Florence-2 draws a box around the words in each photo.
+2. SAM 2.1 suggests three masks inside the box. The mask that fills the box best wins.
+3. Large masks go down first, small ones on top. So the tin wins over the table behind it.
+
+One label stands for one object. Two equal mugs need two different descriptions.
+
+#### Assets
+
+`assets.hull_visible` turns masks and depth into closed bodies.
+
+1. Each mask pixel with a depth becomes a 3D point.
+2. Every photo votes on every point. A photo that looks through the point votes "not there". A photo that sees another object in front does not vote.
+3. The points that at least half of the votes keep form the object.
+4. No photo shows the underside. The object rests on the table, so its outline is copied down to the table top.
+5. The convex hull closes the shape. Convex shapes make contact fast and stable, but a mug loses its hole.
+
+The table becomes a block from the floor to its top.
+
+#### Physics
+
+A photo shows no mass. `physics.table` looks up a word of the label: "tin" means 450 kg/m³ and friction 0.6.
+The mass is this density times the volume of the hull. Unknown words get 500 kg/m³ and friction 0.7.
+These numbers are estimates. Replace them with a kitchen scale if the mass matters for your task.
+
+#### Curate
+
+`curate.geometric` gives each object a role. A wide flat body is a support and stays fixed.
+A body under 50 litres is movable, and a larger one is fixed. The label with your target word becomes the target.
+
+#### Export
+
+`export.mujoco_urdf` writes the MuJoCo scene and one URDF for each object.
+Then it lets the physics run for 5 s without a robot.
+A body fails if it moves 5 mm or turns 3 degrees. It also fails if it starts more than 2 mm inside another body.
+
+The export reports a failed test as `all_stable: false`, and the chain goes on. Read this value before you trust a pick.
+`qualify.r2s2r` adds stricter drop and grip tests, with PASS or REWORK as the answer.
+
+#### Robot and demos
+
+`robot.openarm` places the arm at the side of the table next to the target. The shoulders end 0.25 m above the table top.
+Inverse kinematics tests which points of the table the hands reach.
+`demos.openarm_pick` moves above the target, goes down, closes the fingers, lifts and holds for 1 s.
+A pick counts only if nothing but the two fingers touches the object. Section 2.4 explains the guard that checks each physics step.
+TidyBot and G1 have their own plugins with the same file layout.
+
+#### Train and eval
+
+Successful demonstrations become training data for pi0.5 (section 2.8).
+The evaluation uses start positions that never appeared in the training. It reports successes with a Wilson 95 % interval.
+
+#### How an error travels
+
+No stage repairs the stage before it. So look at the earliest wrong number first.
+
+| What you see | Probable cause | Where to look |
+|---|---|---|
+| The poses stage stops, or places few photos | too little overlap | take more photos, or try another poses plugin |
+| Blurry splat, double edges | wrong camera path | `cameras.json`, PSNR in `recon/recon.gsplat/metrics.json` |
+| Table 1.5 m high, giant mug | wrong scale | `metric_transform.json`; use `ruler` |
+| Tilted table, objects much too tall | wrong up direction | `up_source` and `up_correction_deg` in `metric_transform.json`; hold the camera level |
+| An object is missing | wrong mask, or the photos disagree about its depth | `segment/.../instances.json`, `assets_report.json` |
+| Objects slide or jump in the settle test | hulls overlap | `sim_report.json`, then `mesh_extent_m` in `assets_report.json` |
+| Object out of reach | wrong position, or a far target | `reach_map.json` in `robot/robot.openarm/` |
+
+#### How many photos does a scene need?
+
+`experiments/photos_to_pick.py` sends small photo sets through all stages, with three sets for each row.
+The rendered table has exact truth, and the kitchen counter has real photos (Mip-NeRF 360).
+"Cameras" counts the sets in which every photo got a camera. For the rendered table, the path must also be within 5 cm of the truth.
+"Settles" counts the scenes that pass the 5 s test. "Picks" gives the successes of 10 tries in each set.
+
+| Photo set | Photos | COLMAP: cameras | settles | picks | VGGT: cameras | settles | picks |
+|---|---|---|---|---|---|---|---|
+| Real counter, all around | 5 | 0 of 3 | 0 of 3 | none | 3 of 3 | 0 of 3 | none |
+| Real counter, all around | 9 | 0 of 3 | 0 of 3 | none | 3 of 3 | 1 of 3 | 10, 0, 0 |
+| Real counter, all around | 17 | 0 of 3 | 0 of 3 | none | 3 of 3 | 3 of 3 | 6, 6, 10 |
+| Rendered table, one side | 5 | 3 of 3 | 3 of 3 | 10, 2, 2 | 2 of 3 | 3 of 3 | 0, 2, 3 |
+| Rendered table, one side | 9 | 3 of 3 | 3 of 3 | 10, 2, 6 | 2 of 3 | 3 of 3 | 0, 3, 9 |
+| Rendered table, one side | 17 | 3 of 3 | 3 of 3 | 10, 5, 7 | 2 of 3 | 3 of 3 | 9, 5, 6 |
+| Rendered table, walk of 220° | 5 | 0 of 3 | 0 of 3 | none | 0 of 3 | 0 of 3 | none |
+| Rendered table, walk of 220° | 9 | 0 of 3 | 3 of 3 | 10, 0, 4 | 0 of 3 | 0 of 3 | none |
+| Rendered table, walk of 220° | 17 | 3 of 3 | 3 of 3 | 10, 8, 8 | 0 of 3 | 0 of 3 | none |
+
+Source: `results/photos_to_pick.json`. The rows with a rendered table use one measured length (`ruler`).
+
+1. On the real counter VGGT places every photo, and COLMAP at most 5 of 17. All three VGGT scenes with 17 photos settle and allow picks.
+2. Right cameras are not enough. With 5 photos too little of the counter is visible, so its shape stays incomplete.
+3. On the rendered table COLMAP is the better choice. One of the three VGGT paths is 0.3 to 0.45 m wrong at every size. The second look did not stop it.
+   Its `agreement` was 0.58 to 0.63. Look at the splat before you trust a scene with a value under 0.7.
+4. A pick proves only that the robot can act in the scene, not that the scene is right. With 17 photos the wrong VGGT path still gave 9 of 10 picks.
+
+The rendered table also shows the accuracy. In the 15 one-sided sets with a right path, the median errors are:
+
+| Quantity | Median error | Largest error |
+|---|---|---|
+| Up direction | 3.9° | 5.6° |
+| Distance between two objects | 1.1 cm | 2.5 cm |
+| Size of the tin | 1.3 cm | 8.6 cm |
+| Table height over the floor | 7.5 cm | 15 cm |
+| Size of the camera path, with one measured length | 2.2 % | 10.5 % |
+| Size of the camera path, from the network alone | 8.6 % | 21.6 % |
+
+The objects stand well relative to each other, but the height over the floor is weak.
+Only 1 of the 18 one-sided scenes meets all three limits of the script.
+Measure one length for every scene that needs true metres.
+
+#### Run it on your own photos
+
+Take the photos from different sides, all in one size. Give the support first, then the objects.
+Build the environments `core`, `gsplat`, `seg` and `vggt` with the scripts in `envs/` before the first run.
+
+```bash
+source tools/env.sh
+export PHOTOS=$HOME/my_photos MUJOCO_GL=egl PYTHONPATH=$PWD
+$IMV_DATA/real2sim2real/envs/core/bin/python -m real2sim2real.openarm.run --photos $PHOTOS --poses poses.vggt \
+  --labels "wooden table" "red mug" "green box" --target mug --out $IMV_DATA/my_photos.json
+```
+
+The command runs all stages of the table and prints one line for each. The last line gives the number of picks.
+Leave out `--poses` to use COLMAP. Use `--video my_room.mp4` for a video. Add `--no-floor --table-height 0.75` only if no photo shows the floor. Otherwise the floor becomes the table.
+The scene stays in `$IMV_DATA/real2sim2real/scenes/my_photos`. After a change, `--from-stage metric.mono_depth` repeats only the later stages.
+
+#### All plugins
 <p align="center">
   <img src="assets/run_architecture.png" alt="How a plugin runs: plugins.yaml and envs.yaml feed the registry, the registry feeds the dispatcher, the dispatcher starts the plugin in the core environment or as a worker in the gsplat, seg or artifixer environment (the last one in a container), and the plugin writes into the scene folder." width="920">
 </p>
@@ -85,11 +297,12 @@ Read from left to right: the dispatcher picks the Python environment of the plug
 | Stage | Plugins | Environment |
 |---|---|---|
 | capture | `capture.synthetic`, `capture.bundle`, `capture.polycam`, `capture.images` | core |
-| poses | `poses.arkit` (core), `poses.colmap` (pycolmap), `poses.lingbot`: network poses, then a checked refinement; `poses.colmap_model`: the shipped COLMAP model of a public scan | core, gsplat, lingbot |
+| poses | `poses.arkit` (core), `poses.colmap` (pycolmap), `poses.lingbot`: network poses, then a checked refinement. `poses.vggt`: few photos in any order ([when to use it](../integrations/vggt/README.md)). `poses.colmap_model`: the shipped COLMAP model of a public scan | core, gsplat, lingbot, vggt |
 | metric | `metric.gravity_floor` (ARKit + LiDAR), `metric.mono_depth` (Depth Anything 3 metric) | core, gsplat |
 | recon | `recon.gsplat`: fixed poses, LiDAR start, dense depth loss, every 8th frame held out; `recon.splat_depth`: the splat depth in every view | gsplat |
 | segment | `segment.florence_sam2`: text label to box to mask; `segment.truth` | seg, core |
 | assets | `assets.hull`: carved points, support prism, convex hull; `assets.hull_visible`: occlusion-aware carving for cluttered scenes; `assets.r2s2r`: scanned products; `assets.truth` | core |
+| assets | `assets.rest`: repairs the object poses of another assets plugin ([OpenReal2Sim tricks](openreal2sim/README.md)) | core |
 | physics | `physics.table`, `physics.r2s2r`, `physics.truth` | core |
 | curate | `curate.geometric`, `curate.r2s2r`, `curate.truth` | core |
 | export | `export.mujoco_urdf`; `export.isaac_usd`: splat as NuRec and ParticleField USD, rigid bodies, cameras (section 5.4) | core |
@@ -97,6 +310,8 @@ Read from left to right: the dispatcher picks the Python environment of the plug
 | robot, demos | `robot.tidybot`, `demos.tidybot_expert`, `robot.g1`, `demos.g1_expert`, `robot.openarm`, `demos.openarm_pick` ([OpenArm from a phone video](openarm/README.md)) | core |
 | demos | `demos.tidybot_relook`: physics once, then the same motion under many looks ([same lesson](r2s2r/README.md)) | core |
 | demos | `demos.openarm_preview` (section 2.12) | mmp |
+| demos | `demos.openarm_recover`: recoveries from failed picks, task and recovery data apart ([recovery](recovery/README.md)) | core |
+| train, eval | `train.dexrl_lift`: a lift policy by trial and error, many copies of the scene on each GPU. `eval.dexrl_lift`: the policy next to the script ([reinforcement learning](rl/README.md)) | dexrl |
 
 The `truth` plugins read the exact answer of a synthetic scene. They give the upper bound of each comparison.
 
@@ -148,6 +363,10 @@ Read each row from left to right. It shows the reference, what the benchmark com
 
 The folder [`benchmarks/omniworld/`](benchmarks/omniworld/README.md) tests the video path against exact truth on 49 game sequences.
 COLMAP finds a good camera path in 33 of 49 scenes. The metric stage finishes 38 of 49: it needs a flat floor or table in view.
+
+A video does not hold the size of a room. The depth network can guess it wrong on close-up scenes.
+Give `metric.mono_depth` one measured length to fix the size: `ruler: {frame: 44, a: [112, 365], b: [118, 478], length_m: 0.070}`.
+`frame` counts from 1. `a` and `b` are the two ends in pixels.
 The plugin `poses.lingbot` finds a good path in 44 of the same 49 scenes.
 
 The folder [`benchmarks/nabla/`](benchmarks/nabla/README.md) compares MuJoCo C, MuJoCo Warp and NablaEngine on exported scenes.

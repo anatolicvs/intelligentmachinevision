@@ -1,0 +1,88 @@
+# PPO of DexRL for the OpenArm lift (real2sim2real/rl). `dexrl:` names a file in the configs/ folder of the submodule.
+# The policy reads 61 numbers. The critic also reads contacts, friction, mass and how far the neighbours moved.
+algorithm: ppo
+rollout_horizon: 24
+save_interval: 50
+save_keep_last: 1
+clip_actions: 1.0
+obs_dim: ???
+action_dim: ???
+critic_obs_dim: ???
+policy:
+  obs_specs:
+    obs: {shape: ['${obs_dim}'], dtype: float32}
+  graph:
+    encoder:
+      _include: dexrl:blocks/encoders/mlp.yaml
+      input_dim: ${obs_dim}
+      hidden_dims: [512, 256, 128]
+      inputs: [obs]
+      outputs: {embedding: emb}
+    action_head:
+      _include: dexrl:blocks/action_heads/gaussian.yaml
+      input_dim: 128
+      action_dim: ${action_dim}
+      log_std_init: -0.5
+      inputs: {emb: emb, action: action}
+      outputs: {loc: loc, scale: scale, log_prob: log_prob, entropy: entropy}
+      predict_inputs: {emb: emb}
+      predict_outputs: {loc: loc, scale: scale, action: action, log_prob: log_prob, entropy: entropy}
+    value_head:
+      _include: dexrl:blocks/value_heads/linear.yaml
+      input_dim: 128
+      inputs: {emb: emb}
+      outputs: {value: value}
+critic:
+  obs_specs:
+    critic_obs: {shape: ['${critic_obs_dim}'], dtype: float32}
+  num_epochs: 4
+  minibatch_size: 16384
+  optimizer: {type: torch.optim.Adam, lr: 0.0005}
+  clip_value: true
+  normalize_input: true
+  shuffle_data: true
+  graph:
+    encoder:
+      _include: dexrl:blocks/encoders/mlp.yaml
+      input_dim: ${critic_obs_dim}
+      hidden_dims: [512, 256, 128]
+      inputs: [critic_obs]
+      outputs: {embedding: priv_emb}
+    value_head:
+      _include: dexrl:blocks/value_heads/linear.yaml
+      input_dim: 128
+      inputs: {emb: priv_emb}
+      outputs: {value: value}
+buffer:
+  window_mode: default
+  capacity_slots: ${num_envs}
+  batch_slots: ${num_envs}
+  learner_read: zero_copy
+algo_cfg:
+  num_updates: 1000
+  normalization:
+    obs: {enabled: true, clip: 5.0}
+    reward: {enabled: true, mode: scalar, scale: 0.1}
+    value: {enabled: true, mode: running, clip: 5.0, update_from: values_and_returns}
+    advantage: {enabled: true, scope: rollout}
+  amp: false
+  gamma: 0.98
+  lam: 0.95
+  optimizer: {type: torch.optim.Adam, lr: 0.0003}
+  clip_eps: 0.2
+  value_coef: 1.0
+  entropy_coef: 0.002
+  minibatch_size: 16384
+  num_epochs: 4
+  lr_scheduler:
+    type: dex_rl.utils.lr_scheduler.AdaptiveLRScheduler
+    kl_threshold: 0.012
+    schedule_type: legacy
+    lr_min: 1.0e-5
+    lr_max: 1.0e-3
+  max_grad_norm: 1.0
+  clip_value: true
+  bounds_loss_coef: 0.001
+  bound_loss_type: bound
+  seq_length: 1
+  shuffle_data: true

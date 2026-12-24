@@ -1,0 +1,246 @@
+{
+ "survey": {
+  "FDP": {
+   "tasks": 72,
+   "receptacles": 16.0,
+   "objects": 2.361111111111111,
+   "objects at the source": 1.0,
+   "same-category rival at the source": 0,
+   "vague instruction": 0,
+   "door on source or destination": 0
+  },
+  "FODP": {
+   "tasks": 56,
+   "receptacles": 16.0,
+   "objects": 3.982142857142857,
+   "objects at the source": 3.0,
+   "same-category rival at the source": 50,
+   "vague instruction": 0,
+   "door on source or destination": 0
+  },
+  "FDO": {
+   "tasks": 48,
+   "receptacles": 18.0,
+   "objects": 2.5625,
+   "objects at the source": 1.0,
+   "same-category rival at the source": 0,
+   "vague instruction": 0,
+   "door on source or destination": 48
+  },
+  "SUL": {
+   "tasks": 65,
+   "receptacles": 16.0,
+   "objects": 3.0,
+   "objects at the source": 3.0,
+   "same-category rival at the source": 0,
+   "vague instruction": 65,
+   "door on source or destination": 0
+  }
+ },
+ "audit": {
+  "FDP": {
+   "tasks": 72,
+   "solved by the scripted agent": 72,
+   "ask has an answer": 0,
+   "stored goal accepts the correct final state": 1
+  },
+  "FODP": {
+   "tasks": 56,
+   "solved by the scripted agent": 56,
+   "ask has an answer": 0,
+   "stored goal accepts the correct final state": 50,
+   "same-category rival": 50,
+   "category reward: wrong object pays the same": 50,
+   "instance reward: wrong object pays the same": 0
+  },
+  "FDO": {
+   "tasks": 48,
+   "solved by the scripted agent": 48,
+   "ask has an answer": 0,
+   "stored goal accepts the correct final state": 48,
+   "needs a closed door": 48,
+   "open door: reward says complete, score says failed": 48
+  },
+  "SUL": {
+   "tasks": 65,
+   "solved by the scripted agent": 65,
+   "ask has an answer": 0,
+   "stored goal accepts the correct final state": 65
+  },
+  "scenes": [
+   "MVUCSQAKTKJ5EAABAAAAABY8"
+  ]
+ },
+ "scripted": {
+  "ask + check": {
+   "FDP": {
+    "n": 360,
+    "success": 358,
+    "asks": 0.0,
+    "steps": 9.380555555555556,
+    "wrong object": 0,
+    "finished": 360
+   },
+   "FODP": {
+    "n": 280,
+    "success": 258,
+    "asks": 0.0,
+    "steps": 9.442857142857143,
+    "wrong object": 21,
+    "finished": 280
+   },
+   "FDO": {
+    "n": 240,
+    "success": 235,
+    "asks": 0.0,
+    "steps": 13.7125,
+    "wrong object": 5,
+    "finished": 240
+   },
+   "SUL": {
+    "n": 325,
+    "success": 289,
+    "asks": 1.0,
+    "steps": 9.667692307692308,
+    "wrong object": 35,
+    "finished": 325
+   }
+  },
+  "ask, fixed plan": {
+   "FDP": {
+    "n": 360,
+    "success": 358,
+    "asks": 0.0,
+    "steps": 9.380555555555556,
+    "wrong object": 0,
+    "finished": 360
+   },
+   "FODP": {
+    "n": 280,
+    "success": 218,
+    "asks": 0.0,
+    "steps": 9.20357142857143,
+    "wrong object": 62,
+    "finished": 280
+   },
+   "FDO": {
+    "n": 240,
+    "success": 235,
+    "asks": 0.0,
+    "steps": 13.7125,
+    "wrong object": 5,
+    "finished": 240
+   },
+   "SUL": {
+    "n": 325,
+    "success": 221,
+    "asks": 1.0,
+    "steps": 9.323076923076924,
+    "wrong object": 104,
+    "finished": 325
+   }
+  },
+  "never ask, check": {
+   "FDP": {
+    "n": 360,
+    "success": 358,
+    "asks": 0.0,
+    "steps": 9.380555555555556,
+    "wrong object": 0,
+    "finished": 360
+   },
+   "FODP": {
+    "n": 280,
+    "success": 258,
+    "asks": 0.0,
+    "steps": 9.442857142857143,
+    "wrong object": 21,
+    "finished": 280
+   },
+   "FDO": {
+    "n": 240,
+    "success": 235,
+    "asks": 0.0,
+    "steps": 13.7125,
+    "wrong object": 5,
+    "finished": 240
+   },
+   "SUL": {
+    "n": 325,
+    "success": 114,
+    "asks": 0.0,
+    "steps": 8.323076923076924,
+    "wrong object": 210,
+    "finished": 325
+   }
+  },
+  "never ask, fixed plan": {
+   "FDP": {
+    "n": 360,
+    "success": 358,
+    "asks": 0.0,
+    "steps": 9.380555555555556,
+    "wrong object": 0,
+    "finished": 360
+   },
+   "FODP": {
+    "n": 280,
+    "success": 218,
+    "asks": 0.0,
+    "steps": 9.20357142857143,
+    "wrong object": 62,
+    "finished": 280
+   },
+   "FDO": {
+    "n": 240,
+    "success": 235,
+    "asks": 0.0,
+    "steps": 13.7125,
+    "wrong object": 5,
+    "finished": 240
+   },
+   "SUL": {
+    "n": 325,
+    "success": 114,
+    "asks": 0.0,
+    "steps": 8.323076923076924,
+    "wrong object": 210,
+    "finished": 325
+   }
+  },
+  "ask + check, release user": {
+   "FDP": {
+    "n": 360,
+    "success": 358,
+    "asks": 0.0,
+    "steps": 9.380555555555556,
+    "wrong object": 0,
+    "finished": 360
+   },
+   "FODP": {
+    "n": 280,
+    "success": 258,
+    "asks": 0.0,
+    "steps": 9.442857142857143,
+    "wrong object": 21,
+    "finished": 280
+   },
+   "FDO": {
+    "n": 240,
+    "success": 235,
+    "asks": 0.0,
+    "steps": 13.7125,
+    "wrong object": 5,
+    "finished": 240
+   },
+   "SUL": {
+    "n": 325,
+    "success": 114,
+    "asks": 1.0,
+    "steps": 9.323076923076924,
+    "wrong object": 210,
+    "finished": 325
+   }
+  }
+ }
+}

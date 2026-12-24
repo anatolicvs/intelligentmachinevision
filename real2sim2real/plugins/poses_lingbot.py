@@ -176,12 +176,13 @@ def covisible_pairs(share: np.ndarray, min_share: float = 0.15, per_frame: int =
 
 def consistent_points(depth: np.ndarray, conf: np.ndarray, K: np.ndarray, T_wc: np.ndarray, images: np.ndarray,
                       stride: int = 8, offsets=(-8, -4, -2, -1, 1, 2, 4, 8), rel_tol: float = 0.05,
-                      conf_quantile: float = 0.2) -> dict:
+                      conf_quantile: float = 0.2, partners=None) -> dict:
     """World points of the depth maps, each checked in neighbouring views.
 
     A sample goes into view j. The depth of view j at that pixel, lifted and moved back into view i, gives a second
     position of the sample in view i. View j agrees when its depth is within rel_tol. track = 1 + agreeing views,
-    error = median distance of these second positions to the sample, in pixels."""
+    error = median distance of these second positions to the sample, in pixels.
+    The views are the frames at `offsets` in time. For photos without a time order, partners[i] lists them instead."""
     n = len(depth)
     T_cw = F.invert_rigid(T_wc)
     uv = _grid(depth.shape[1:], stride)
@@ -192,9 +193,9 @@ def consistent_points(depth: np.ndarray, conf: np.ndarray, K: np.ndarray, T_wc: 
         ok &= conf[i][iv, iu] >= np.quantile(conf[i], conf_quantile)
         p = uv[ok]
         P = _lift(p, d[ok], K[i], T_wc[i])
-        dist = np.full((len(p), len(offsets)), np.nan)
-        for k, o in enumerate(offsets):
-            j = i + o
+        views = [i + o for o in offsets] if partners is None else [int(j) for j in partners[i]]
+        dist = np.full((len(p), max(1, len(views))), np.nan)
+        for k, j in enumerate(views):
             if not 0 <= j < n:
                 continue
             q, z = F.project(K[j], T_cw[j], P)
@@ -250,6 +251,7 @@ def refine(cap: C.Capture, K: np.ndarray, T_wc: np.ndarray, pairs: list[tuple[in
     t2 = time.time()
     with pycolmap.Database(db) as d:
         db_images, db_cams = d.read_all_images(), d.read_all_cameras()
+        inliers = d.read_two_view_geometry_num_inliers()[1]
     model = work / "known"
     model.mkdir()
     index = {name: i for i, name in enumerate(names)}
@@ -264,7 +266,9 @@ def refine(cap: C.Capture, K: np.ndarray, T_wc: np.ndarray, pairs: list[tuple[in
     options = pycolmap.IncrementalPipelineOptions()
     options.num_threads = threads
     errors = []
-    for k in range(int(params.get("rounds", 3))):  # better poses let more matches through, so triangulate again
+    # pycolmap raises an error when no pair has enough inliers: then there is nothing to triangulate.
+    usable = max(inliers, default=0) >= options.min_num_matches
+    for k in range(int(params.get("rounds", 3)) if usable else 0):  # better poses let more matches through, so triangulate again
         out = work / f"round{k}"
         out.mkdir()
         rec = pycolmap.triangulate_points(rec, db, cap.root / "images", out, clear_points=True, options=options)
@@ -305,10 +309,14 @@ def match_pairs(db: Path, pairs: list[tuple[str, str]], pairs_file: Path, matchi
         for name, i in ids.items():
             x = torch.from_numpy(np.array(d.read_descriptors(i), np.float32)).to(device)
             desc[name] = x / x.norm(dim=1, keepdim=True).clamp_min(1e-9)
+        written = 0
         for a, b in pairs:
             m = mutual_matches(desc[a], desc[b], matching.max_ratio, matching.max_distance)
             if len(m) >= 15:  # the default min_num_inliers of COLMAP
                 d.write_matches(ids[a], ids[b], m)
+                written += 1
+    if not written:  # pycolmap ends the whole process when it gets nothing to check
+        return
     pairs_file.write_text("".join(f"{a} {b}\n" for a, b in pairs))
     pycolmap.verify_matches(db, pairs_file)
 

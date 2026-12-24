@@ -200,18 +200,11 @@ def touching(m, d, body: int) -> list[str]:
     return sorted(out)
 
 
-def run_episode(robot_dir: Path, seed: int = 0, jitter_m: float = 0.0, finger_friction: float | None = None,
-                snapshots: list | None = None, camera: str = "openarm/camera_head_left", planner=None,
-                prepare=None, layout=None) -> dict:
-    """One scripted pick. seed > 0 with jitter_m > 0 moves the target start by up to jitter_m (a new layout).
+def start_episode(robot_dir: Path, seed: int = 0, jitter_m: float = 0.0, finger_friction: float | None = None,
+                  prepare=None, layout=None):
+    """The start of an episode: both arms in the ready pose with open fingers, the target moved by the seed.
 
-    finger_friction replaces the sliding friction of every hand geom (forearm to finger tips; upstream 1.0) before the
-    episode: the control experiment. With a slippery hand the lift must fail, or the object moved by something else.
-    snapshots: a list that receives (phase, RGB image of `camera`) at the end of each phase, for figures.
-    planner(m, d, task, ik, fp) -> (tilt_deg, [q_pre, q_grasp, q_lift]) or None replaces solve_pick, for example the
-    parallel preview of demos.openarm_preview. prepare(m, rng) may change masses and frictions before the start,
-    layout(m, d) the start poses.
-    camera "target" is a free camera 0.8 m from the target start, from the side of the working arm.
+    Returns (task, m, d, iks, ctrl). The scripted pick and a learned policy (real2sim2real/rl) both start here.
     """
     import mujoco
     task = json.loads((Path(robot_dir) / "task.json").read_text())
@@ -234,12 +227,41 @@ def run_episode(robot_dir: Path, seed: int = 0, jitter_m: float = 0.0, finger_fr
         for j in ("joint1", "joint2"):
             d.qpos[m.joint(O.name(O.FINGER_JOINT[s].replace("joint1", j))).qposadr] = O.FINGER_OPEN[s]
     mujoco.mj_forward(m, d)
-    top = T.TableTop.from_json(task["table_top"])
     iks = {s: O.ArmIK(m, s, d.qpos.copy()) for s in O.SIDES}
     ctrl = np.zeros(m.nu)
     for s in O.SIDES:
         ctrl[iks[s].act] = iks[s].ctrl(np.array(task["ready_qpos"][s]))
         ctrl[m.actuator(O.name(O.FINGER_ACTUATOR[s])).id] = O.FINGER_OPEN[s]
+    return task, m, d, iks, ctrl
+
+
+def judge(m, d, side: str, target: str, z0: float) -> dict:
+    """The success rule at the end of an episode. z0: height of the target's centre of mass at the start."""
+    lift = float(d.body(target).xipos[2] - z0)
+    dist = float(np.linalg.norm(d.body(target).xipos - d.site(O.name(f"{side}_grip_site")).xpos))
+    held_by = touching(m, d, m.body(target).id)
+    fingers_only = bool(held_by) and all(b.startswith(O.name(f"openarm_{side}_ee_")) for b in held_by)
+    ok = lift >= LIFT_OK_M and dist <= HOLD_RADIUS_M and fingers_only
+    mode = "success" if ok else ("not_lifted" if lift < LIFT_OK_M else "slipped")
+    return {"success": bool(ok), "failure_mode": mode, "lift_m": lift, "object_to_grip_m": dist, "touching_at_end": held_by}
+
+
+def run_episode(robot_dir: Path, seed: int = 0, jitter_m: float = 0.0, finger_friction: float | None = None,
+                snapshots: list | None = None, camera: str = "openarm/camera_head_left", planner=None,
+                prepare=None, layout=None) -> dict:
+    """One scripted pick. seed > 0 with jitter_m > 0 moves the target start by up to jitter_m (a new layout).
+
+    finger_friction replaces the sliding friction of every hand geom (forearm to finger tips; upstream 1.0) before the
+    episode: the control experiment. With a slippery hand the lift must fail, or the object moved by something else.
+    snapshots: a list that receives (phase, RGB image of `camera`) at the end of each phase, for figures.
+    planner(m, d, task, ik, fp) -> (tilt_deg, [q_pre, q_grasp, q_lift]) or None replaces solve_pick, for example the
+    parallel preview of demos.openarm_preview. prepare(m, rng) may change masses and frictions before the start,
+    layout(m, d) the start poses.
+    camera "target" is a free camera 0.8 m from the target start, from the side of the working arm.
+    """
+    import mujoco
+    task, m, d, iks, ctrl = start_episode(robot_dir, seed, jitter_m, finger_friction, prepare, layout)
+    side, target = task["arm"], task["target"]
     sim = A.GuardedSim(m, d, task["movable"])
     renderer = mujoco.Renderer(m, 360, 480) if snapshots is not None else None
 
@@ -290,16 +312,8 @@ def run_episode(robot_dir: Path, seed: int = 0, jitter_m: float = 0.0, finger_fr
     snap("lift and hold")
     if renderer is not None:
         renderer.close()
-    lift = float(d.body(target).xipos[2] - z0)
-    grip = d.site(O.name(f"{side}_grip_site")).xpos
-    dist = float(np.linalg.norm(d.body(target).xipos - grip))
-    held_by = touching(m, d, m.body(target).id)
-    fingers_only = bool(held_by) and all(b.startswith(O.name(f"openarm_{side}_ee_")) for b in held_by)
-    ok = lift >= LIFT_OK_M and dist <= HOLD_RADIUS_M and fingers_only
-    mode = "success" if ok else ("not_lifted" if lift < LIFT_OK_M else "slipped")
-    return {**row, "success": bool(ok), "failure_mode": mode, "lift_m": lift, "object_to_grip_m": dist,
+    return {**row, **judge(m, d, side, target, z0),
             "hand_rise_m": float(d.site(O.name(f"{side}_grip_site")).xpos[2] - z_hand),
-            "touching_at_end": held_by,
             "finger_normal_N": normal_force(m, d, m.body(target).id,
                                             {m.body(O.name(f"openarm_{side}_ee_{f}_finger")).id for f in ("inner", "outer")}),
             "weight_N": float(m.body_subtreemass[m.body(target).id] * -m.opt.gravity[2]),

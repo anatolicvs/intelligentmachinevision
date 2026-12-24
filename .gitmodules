@@ -311,3 +311,12 @@
 [submodule "third_party/NablaEngine"]
 	path = third_party/NablaEngine
 	url = https://github.com/sailab-ai/NablaEngine.git
+[submodule "third_party/Dex"]
+	path = third_party/Dex
+	url = https://github.com/NVlabs/Dex.git
+[submodule "third_party/DexRL"]
+	path = third_party/DexRL
+	url = https://github.com/NVlabs/DexRL.git
+[submodule "third_party/REAL"]
+	path = third_party/REAL
+	url = https://github.com/Sage-PhysicalAI/REAL.git

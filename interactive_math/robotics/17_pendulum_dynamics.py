@@ -874,9 +874,7 @@ def _(mo):
     | The loop that sends the PID torques to MuJoCo | [`robot_control_mdps/scripts/pid_control.py`](../../robot_control_mdps/scripts/pid_control.py) |
     | The arm model with torque motors and a {_s["dt"]} s step | [`robot_control_mdps/so101_gym/assets/so100_torque_ctrl.xml`](../../robot_control_mdps/so101_gym/assets/so100_torque_ctrl.xml) |
     | The damped pendulum of section 1 with SciPy `odeint`. PoRA writes $\gamma$ for $b$. | [`pora_solutions/ch01/exercises/simulation.ipynb`](../../pora_solutions/ch01/exercises/simulation.ipynb) |
-    | Notes on that notebook, block by block | [`pora_solutions/_notes/ch01-simulation.md`](../../pora_solutions/_notes/ch01-simulation.md) |
     | The JAX Jacobian of the upright pendulum, as in section 3 | [`pora_solutions/ch03/jax_linearization.ipynb`](../../pora_solutions/ch03/jax_linearization.ipynb) |
-    | PD control that makes the upright pendulum stable | [`pora_solutions/_notes/ch03-pid.md`](../../pora_solutions/_notes/ch03-pid.md) |
     | A humanoid on its ankles: the ankle springs against the gravity term $m g h$ (`passive_balance`) | [`integrations/rp1/audit_models.py`](../../integrations/rp1/audit_models.py) |
 
     Notation: $\theta$ is the angle of the rod from the downward vertical.

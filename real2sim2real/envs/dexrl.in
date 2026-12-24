@@ -1,0 +1,17 @@
+# Policy optimization with DexRL on exported scenes (real2sim2real/rl): PPO in PyTorch, physics in MuJoCo Warp.
+# The cu124 wheels of torch and the CUDA 12 build of Warp have kernels for sm_70 to sm_90 (V100 to H200).
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+mujoco==4.0.1
+mujoco-warp==4.0.1
+warp-lang @ https://github.com/NVIDIA/warp/releases/download/v1.19.0/warp_lang-1.19.0+cu12-py3-none-manylinux_2_28_x86_64.whl
+numpy>=2.2
+scipy
+pyyaml>=6.0
+omegaconf
+gymnasium
+tensorboard
+wandb>=0.29,<0.30   # DexRL imports it; every run here keeps it off
+pillow
+matplotlib
+pytest>=8.3

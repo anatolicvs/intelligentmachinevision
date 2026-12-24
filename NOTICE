@@ -284,11 +284,13 @@ The Apache License does NOT cover the third-party material below. That material 
    listed in SELECTION in that file. The capture layout follows the public SpAItial capture bundle
    documentation and spaitial-ai/spaitial-capture-prototype (MIT-0); the file names of the simulation export
    follow the public Proxima-1 export documentation. No SpAItial code or data is included. The no-shortcut
-   audit follows the build rules of NVlabs/Recova (Apache-2.0). Ideas from PointsCoder/OpenReal2Sim (MIT: mask
-   choice by box fit, support slab, CoACD scene build) and inspatio/InSpatio-R2S2R (Apache-2.0: settle and
-   grip gates) are our own code. The Polycam reader follows the file format that nerfstudio (Apache-2.0) reads
-   in polycam_utils.py. The public scan third_party/vggt/examples/kitchen (the Mip-NeRF 360 "kitchen" scene,
-   shipped with VGGT) is read at run time; no picture of it is in git. The SpAItial benchmark
+   audit follows the build rules of NVlabs/Recova (Apache-2.0). real2sim2real/recovery/ takes its idea of
+   recovery as a separate skill; the code is our own. Ideas from PointsCoder/OpenReal2Sim (MIT: mask choice by
+   box fit, support slab, CoACD scene build, and the pose, rest and motion rules in
+   real2sim2real/core/placement.py and real2sim2real/openreal2sim/) and inspatio/InSpatio-R2S2R (Apache-2.0:
+   settle and grip gates) are our own code. The Polycam reader follows the file format that nerfstudio
+   (Apache-2.0) reads in polycam_utils.py. The public scan third_party/vggt/examples/kitchen (the Mip-NeRF 360
+   "kitchen" scene, shipped with VGGT) is read at run time; no picture of it is in git. The SpAItial benchmark
    (real2sim2real/experiments/spaitial_bench*.py) downloads the kitchen scene of the Eyeful Tower dataset
    (facebookresearch/EyefulTower, VR-NeRF; README licence MIT since 2026-03-11) at run time: undistorted
    COLMAP images, poses, splits.json and the reference mesh. No picture or mesh of it is in git; the results
@@ -387,6 +389,22 @@ The Apache License does NOT cover the third-party material below. That material 
    (Robbyant/lingbot-map commit 238d9d7, Apache-2.0) with the weights robbyant/lingbot-map, revision
    832df2c9083d335a0b0eb02859a35ae577ad37ed (Apache-2.0). The idea came from FeedForward for LichtFeld Studio
    (Draftmode25, commit 1f7f06e, GPL-3.0). We read that plugin and copied no code from it.
+46. third_party/Dex and third_party/DexRL are submodules: pointers only (NVlabs/Dex commit 03df2eb,
+   NVlabs/DexRL commit ea404ae, both v1.0.0, NVIDIA License: research or evaluation only, on NVIDIA
+   processors). real2sim2real/rl/ is our own code and holds no upstream file. train.py and evaluate.py call
+   DexRL at run time, and openarm_lift_ppo.yaml names three model blocks of its configs/ folder. Whoever runs
+   them needs to follow the license of DexRL. Policies trained with it are for research or evaluation.
+47. third_party/REAL is a submodule: a pointer only (Sage-PhysicalAI/REAL commit 9c36204, MIT, Copyright 2026
+   REAL Contributors). integrations/real_agents/ is our own code and holds no upstream file. It reads the task
+   files and runs parts of the upstream code at run time. The outputs of real_agents.ipynb quote a few task
+   descriptions. paper_data.py holds numbers of the paper (arXiv 2607.13653).
+48. integrations/vggt/ and real2sim2real/plugins/poses_vggt.py are our own code. mini_vggt.py is written from
+   the paper (arXiv 2503.11651) and from the names of the released tensors, and tests compare it with the
+   official code. No upstream file is copied. At run time the code calls the submodule third_party/vggt (VGGT
+   License v1) and the weights facebook/VGGT-1B, revision 860abec7937da0a4c03c41d3c269c366e82abdf9 (CC BY-NC
+   4.0, research only). eth3d.py downloads the training scenes of ETH3D (Schoeps et al., CVPR 2017, CC
+   BY-NC-SA 4.0); lab.py also reads Mip-NeRF 360. Weights, photos and laser data stay outside git. results/
+   holds numbers that we measured and values quoted from the paper. assets/room/ holds our own renders.
 
 Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
 - integrations/asimov_1/: actuators.template_gains and actuators.torque_speed_limits write again the gain rule of

@@ -710,6 +710,7 @@ The RP1 column comes from the `robolab` training code and the `roboparty_inferen
 | `ros2srrc`, `ros_k8s` | No SO-101. `ros_k8s` needs Kubernetes. `ros2srrc` (branch `jazzy`) builds and runs here in its own pixi workspace: `ROOT/integrations/ros2srrc/`, Slurm 26016948. It shows one sim-to-real form: the same `/Move` request, a different hardware plugin. It has no learned policy. The ROS 2 lab in `ROOT/integrations/ros2/` stays the SO-101 path. |
 | `integrations/pipeline_k8s` | Runs the friction benchmark of `real2sim2real/openarm` as 50 shards, on Kubernetes or as a Slurm array. No robot, no policy. |
 | `real2sim2real`, `demos.openarm_preview` | No SO-101. A second engine (Metamorphysics) tries each approach before MuJoCo executes it. OpenArm pick, scene from video: 72 % to 99.0 %, simulation only. |
+| `real2sim2real`, `train.dexrl_lift` | No SO-101. DexRL PPO trains an OpenArm lift in MuJoCo Warp, MuJoCo C tests it. The friction ranges show domain randomization. The object pose comes from the simulator, simulation only. |
 | `lerobot-rerun-train-viz` | An old LeRobot fork, dataset format v1.5. A logging pattern only. |
 | `survey-physics-embedded-robot-learning`, `awesome-robotics-projects` | Reading lists. |
 

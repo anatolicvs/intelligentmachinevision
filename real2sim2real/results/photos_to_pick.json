@@ -1,0 +1,8542 @@
+{
+ "limits_m": {
+  "table_height": 0.03,
+  "tin_size": 0.02,
+  "object_distances": 0.02
+ },
+ "sets_per_row": 3,
+ "table": [
+  {
+   "kind": "side",
+   "photos": 5,
+   "poses": "poses.colmap",
+   "sets": 3,
+   "all_cameras": 3,
+   "scene_settles": 3,
+   "picks_of_10": [
+    10,
+    2,
+    2
+   ],
+   "stopped_at": [
+    null,
+    null,
+    null
+   ],
+   "path_right": 3,
+   "right_scene": 0
+  },
+  {
+   "kind": "side",
+   "photos": 5,
+   "poses": "poses.vggt",
+   "sets": 3,
+   "all_cameras": 3,
+   "scene_settles": 3,
+   "picks_of_10": [
+    0,
+    2,
+    3
+   ],
+   "stopped_at": [
+    null,
+    null,
+    null
+   ],
+   "path_right": 2,
+   "right_scene": 0
+  },
+  {
+   "kind": "side",
+   "photos": 9,
+   "poses": "poses.colmap",
+   "sets": 3,
+   "all_cameras": 3,
+   "scene_settles": 3,
+   "picks_of_10": [
+    10,
+    2,
+    6
+   ],
+   "stopped_at": [
+    null,
+    null,
+    null
+   ],
+   "path_right": 3,
+   "right_scene": 1
+  },
+  {
+   "kind": "side",
+   "photos": 9,
+   "poses": "poses.vggt",
+   "sets": 3,
+   "all_cameras": 3,
+   "scene_settles": 3,
+   "picks_of_10": [
+    0,
+    3,
+    9
+   ],
+   "stopped_at": [
+    null,
+    null,
+    null
+   ],
+   "path_right": 2,
+   "right_scene": 0
+  },
+  {
+   "kind": "side",
+   "photos": 17,
+   "poses": "poses.colmap",
+   "sets": 3,
+   "all_cameras": 3,
+   "scene_settles": 3,
+   "picks_of_10": [
+    10,
+    5,
+    7
+   ],
+   "stopped_at": [
+    null,
+    null,
+    null
+   ],
+   "path_right": 3,
+   "right_scene": 0
+  },
+  {
+   "kind": "side",
+   "photos": 17,
+   "poses": "poses.vggt",
+   "sets": 3,
+   "all_cameras": 3,
+   "scene_settles": 3,
+   "picks_of_10": [
+    9,
+    5,
+    6
+   ],
+   "stopped_at": [
+    null,
+    null,
+    null
+   ],
+   "path_right": 2,
+   "right_scene": 0
+  },
+  {
+   "kind": "walk",
+   "photos": 5,
+   "poses": "poses.colmap",
+   "sets": 3,
+   "all_cameras": 0,
+   "scene_settles": 0,
+   "picks_of_10": [
+    0,
+    0,
+    0
+   ],
+   "stopped_at": [
+    "poses.colmap",
+    "poses.colmap",
+    "poses.colmap"
+   ],
+   "path_right": 0,
+   "right_scene": 0
+  },
+  {
+   "kind": "walk",
+   "photos": 5,
+   "poses": "poses.vggt",
+   "sets": 3,
+   "all_cameras": 0,
+   "scene_settles": 0,
+   "picks_of_10": [
+    0,
+    0,
+    0
+   ],
+   "stopped_at": [
+    "poses.vggt",
+    "poses.vggt",
+    "poses.vggt"
+   ],
+   "path_right": 0,
+   "right_scene": 0
+  },
+  {
+   "kind": "walk",
+   "photos": 9,
+   "poses": "poses.colmap",
+   "sets": 3,
+   "all_cameras": 0,
+   "scene_settles": 3,
+   "picks_of_10": [
+    10,
+    0,
+    4
+   ],
+   "stopped_at": [
+    null,
+    "robot.openarm",
+    null
+   ],
+   "path_right": 0,
+   "right_scene": 0
+  },
+  {
+   "kind": "walk",
+   "photos": 9,
+   "poses": "poses.vggt",
+   "sets": 3,
+   "all_cameras": 0,
+   "scene_settles": 0,
+   "picks_of_10": [
+    0,
+    0,
+    0
+   ],
+   "stopped_at": [
+    "poses.vggt",
+    "poses.vggt",
+    "poses.vggt"
+   ],
+   "path_right": 0,
+   "right_scene": 0
+  },
+  {
+   "kind": "walk",
+   "photos": 17,
+   "poses": "poses.colmap",
+   "sets": 3,
+   "all_cameras": 3,
+   "scene_settles": 3,
+   "picks_of_10": [
+    10,
+    8,
+    8
+   ],
+   "stopped_at": [
+    null,
+    null,
+    null
+   ],
+   "path_right": 3,
+   "right_scene": 0
+  },
+  {
+   "kind": "walk",
+   "photos": 17,
+   "poses": "poses.vggt",
+   "sets": 3,
+   "all_cameras": 0,
+   "scene_settles": 0,
+   "picks_of_10": [
+    0,
+    0,
+    0
+   ],
+   "stopped_at": [
+    "poses.vggt",
+    "poses.vggt",
+    "poses.vggt"
+   ],
+   "path_right": 0,
+   "right_scene": 0
+  },
+  {
+   "kind": "counter",
+   "photos": 5,
+   "poses": "poses.colmap",
+   "sets": 3,
+   "all_cameras": 0,
+   "scene_settles": 0,
+   "picks_of_10": [
+    0,
+    0,
+    0
+   ],
+   "stopped_at": [
+    "poses.colmap",
+    "poses.colmap",
+    "poses.colmap"
+   ]
+  },
+  {
+   "kind": "counter",
+   "photos": 5,
+   "poses": "poses.vggt",
+   "sets": 3,
+   "all_cameras": 3,
+   "scene_settles": 0,
+   "picks_of_10": [
+    0,
+    0,
+    0
+   ],
+   "stopped_at": [
+    "robot.openarm",
+    "robot.openarm",
+    "robot.openarm"
+   ]
+  },
+  {
+   "kind": "counter",
+   "photos": 9,
+   "poses": "poses.colmap",
+   "sets": 3,
+   "all_cameras": 0,
+   "scene_settles": 0,
+   "picks_of_10": [
+    0,
+    0,
+    0
+   ],
+   "stopped_at": [
+    "poses.colmap",
+    "poses.colmap",
+    "poses.colmap"
+   ]
+  },
+  {
+   "kind": "counter",
+   "photos": 9,
+   "poses": "poses.vggt",
+   "sets": 3,
+   "all_cameras": 3,
+   "scene_settles": 1,
+   "picks_of_10": [
+    10,
+    0,
+    0
+   ],
+   "stopped_at": [
+    null,
+    "robot.openarm",
+    "robot.openarm"
+   ]
+  },
+  {
+   "kind": "counter",
+   "photos": 17,
+   "poses": "poses.colmap",
+   "sets": 3,
+   "all_cameras": 0,
+   "scene_settles": 0,
+   "picks_of_10": [
+    0,
+    0,
+    0
+   ],
+   "stopped_at": [
+    "metric.mono_depth",
+    null,
+    "robot.openarm"
+   ]
+  },
+  {
+   "kind": "counter",
+   "photos": 17,
+   "poses": "poses.vggt",
+   "sets": 3,
+   "all_cameras": 3,
+   "scene_settles": 3,
+   "picks_of_10": [
+    6,
+    6,
+    10
+   ],
+   "stopped_at": [
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "kind": "counter",
+   "photos": 17,
+   "draw": 0,
+   "poses": "poses.colmap",
+   "reached": "poses.colmap",
+   "seconds": {
+    "capture.images": 0.6,
+    "poses.colmap": 5.5
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 2,
+     "frames": 17,
+     "points": 35,
+     "mean_reprojection_error_px": 0.176278884852464,
+     "camera_model": "PINHOLE",
+     "focal_px": 706.7063746347294,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    }
+   },
+   "stopped_at": "metric.mono_depth",
+   "why": "IndexError: index -1 is out of bounds for axis 0 with size 0"
+  },
+  {
+   "kind": "counter",
+   "photos": 17,
+   "draw": 0,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.3,
+    "poses.vggt": 13.3,
+    "metric.mono_depth": 13.3,
+    "recon.gsplat": 111.7,
+    "recon.splat_depth": 7.6,
+    "segment.florence_sam2": 29.0,
+    "assets.hull_visible": 3.2,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 14.4,
+    "demos.openarm_pick": 17.7
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 17,
+     "registered": 17,
+     "network": {
+      "seconds": 1.2433805465698242,
+      "peak_gpu_gib": 8.283580780029297,
+      "gpu": "NVIDIA A100-PCIE-40GB"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 4.340808391571045,
+     "photos_without_partner": [],
+     "refined": false,
+     "refinement": {
+      "reason": "only 10 of 17 frames have enough observations",
+      "pairs": 135,
+      "points": 235,
+      "error_px_rounds": [
+       0.3203098838676044,
+       0.30957888888386603,
+       0.3172041133458207
+      ],
+      "well_observed": 10,
+      "seconds": {
+       "features": 1.9704458713531494,
+       "matching": 1.0734949111938477,
+       "adjustment": 0.88584303855896
+      },
+      "num_threads": 16
+     },
+     "points": 36004,
+     "median_error_px": 2.9972876160716186,
+     "focal_px": 803.9220068906155,
+     "seconds": 12.426963090896606
+    },
+    "metric.mono_depth": {
+     "scale": 1.1210065039073596,
+     "ratio_mad_rel": 0.08937813584361003,
+     "floor_source": "table_height_prior",
+     "support_heights_m": [
+      0.7988923148538718,
+      0.8999999999999999
+     ],
+     "up_correction_deg": 1.2574262850086284
+    },
+    "recon.gsplat": {
+     "fit_seconds": 106.49911114299903,
+     "n_gaussians": 625837,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100-PCIE-40GB"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      779,
+      519
+     ],
+     "gaussians": 625837,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.030254989049304844,
+      "metric_depth": 0.054188118100623794
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "kitchen counter": 17,
+      "white candle": 17,
+      "tin can": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 3,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "kitchen_counter",
+       0.9076
+      ]
+     ],
+     "metric_planes_m": [
+      0.7989,
+      0.9
+     ]
+    },
+    "physics.table": {
+     "objects": 3
+    },
+    "curate.geometric": {
+     "movable": 2,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 2,
+     "all_stable": true,
+     "max_shift_m": 4.773703820220468e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "white_candle",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.3142857142857143,
+      "right": 0.05714285714285714,
+      "either": 0.3142857142857143
+     },
+     "reach_points": 35,
+     "reach_seconds": 11.2,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.773703992106605e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319892753387407,
+     "pedestal_z_m": 0.4605566530227668,
+     "table_z_m": 0.9075566530227668,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 6,
+     "success_rate": 0.6,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "unreachable": 4,
+      "success": 6
+     },
+     "lift_m_mean": 0.059449321300802514,
+     "seconds": 17.6,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "objects": {
+    "kitchen_counter": {
+     "size_m": [
+      1.00726824,
+      1.15993828,
+      0.90755666
+     ],
+     "position": [
+      -0.07607940931340051,
+      0.052245732899571795,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "tin_can": {
+     "size_m": [
+      0.08823278,
+      0.09163762,
+      0.11703334
+     ],
+     "position": [
+      0.19255992441013398,
+      -0.06566290806607691,
+      0.9075566646983941
+     ],
+     "kind": "object"
+    },
+    "white_candle": {
+     "size_m": [
+      0.11091514,
+      0.0713712,
+      0.10084032
+     ],
+     "position": [
+      -0.03664329575825759,
+      -0.31512434834729275,
+      0.9075566646983941
+     ],
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "kind": "counter",
+   "photos": 17,
+   "draw": 1,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.6,
+    "poses.colmap": 5.3,
+    "metric.mono_depth": 20.9,
+    "recon.gsplat": 217.0,
+    "recon.splat_depth": 5.2,
+    "segment.florence_sam2": 37.7,
+    "assets.hull_visible": 1.3,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.7,
+    "robot.openarm": 11.6,
+    "demos.openarm_pick": 15.5
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 5,
+     "frames": 17,
+     "points": 101,
+     "mean_reprojection_error_px": 0.24751177429385432,
+     "camera_model": "PINHOLE",
+     "focal_px": 809.8917398146106,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.1370117869209414,
+     "ratio_mad_rel": 0.053138689933879386,
+     "floor_source": "table_height_prior",
+     "support_heights_m": [
+      0.9000000000000001,
+      1.0254661983176871
+     ],
+     "up_correction_deg": 2.5763091019440236
+    },
+    "recon.gsplat": {
+     "fit_seconds": 211.82831864996115,
+     "n_gaussians": 423248,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100-PCIE-40GB"
+    },
+    "recon.splat_depth": {
+     "frames": 5,
+     "size": [
+      779,
+      519
+     ],
+     "gaussians": 423248,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.0017894793407751174,
+      "metric_depth": 0.007058526986596902
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 5,
+     "found_per_label": {
+      "kitchen counter": 5,
+      "white candle": 5,
+      "tin can": 5
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 3,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "kitchen_counter",
+       0.8973
+      ]
+     ],
+     "metric_planes_m": [
+      0.9,
+      1.0255
+     ]
+    },
+    "physics.table": {
+     "objects": 3
+    },
+    "curate.geometric": {
+     "movable": 2,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 2,
+     "all_stable": false,
+     "max_shift_m": 1.2586154516613108
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "white_candle",
+     "arm": "right",
+     "target_reachable": true,
+     "grasp_tilt_deg": 0.0,
+     "reach_coverage": {
+      "left": 0.06666666666666667,
+      "right": 0.4666666666666667,
+      "either": 0.4666666666666667
+     },
+     "reach_points": 15,
+     "reach_seconds": 7.7,
+     "settle_s": 2.0,
+     "object_drift_max_m": 1.1637892686018994,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319864347487552,
+     "pedestal_z_m": 0.4503439931869514,
+     "table_z_m": 0.8973439931869513,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 0,
+     "success_rate": 0.0,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "not_lifted": 5,
+      "unreachable": 5
+     },
+     "lift_m_mean": -0.37478988683105297,
+     "seconds": 15.4,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "objects": {
+    "kitchen_counter": {
+     "size_m": [
+      0.9260798,
+      0.82439208,
+      0.89734401
+     ],
+     "position": [
+      -0.31933636022009065,
+      -0.2149084000590355,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "white_candle": {
+     "size_m": [
+      0.09005404,
+      0.12681954,
+      0.16940823
+     ],
+     "position": [
+      0.011599263967611337,
+      -0.22400852765007173,
+      0.8973440112358589
+     ],
+     "kind": "object"
+    },
+    "tin_can": {
+     "size_m": [
+      0.10193912,
+      0.11534234,
+      0.12147524
+     ],
+     "position": [
+      -0.03200004515490146,
+      -0.3102325075784045,
+      0.8973440112358589
+     ],
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "kind": "counter",
+   "photos": 17,
+   "draw": 1,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.4,
+    "poses.vggt": 10.6,
+    "metric.mono_depth": 10.1,
+    "recon.gsplat": 226.7,
+    "recon.splat_depth": 5.4,
+    "segment.florence_sam2": 30.1,
+    "assets.hull_visible": 2.0,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 9.6,
+    "demos.openarm_pick": 9.3
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 17,
+     "registered": 17,
+     "network": {
+      "seconds": 0.9443790912628174,
+      "peak_gpu_gib": 8.283580780029297,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 4.692041397094727,
+     "photos_without_partner": [],
+     "refined": false,
+     "refinement": {
+      "reason": "only 11 of 17 frames have enough observations",
+      "pairs": 135,
+      "points": 179,
+      "error_px_rounds": [
+       0.2547114388347291,
+       0.2545374578939614,
+       0.25453746622104545
+      ],
+      "well_observed": 11,
+      "seconds": {
+       "features": 1.1028752326965332,
+       "matching": 0.6880674362182617,
+       "adjustment": 0.48677897453308105
+      },
+      "num_threads": 16
+     },
+     "points": 34904,
+     "median_error_px": 2.990182846199543,
+     "focal_px": 797.576883106772,
+     "seconds": 9.8555908203125
+    },
+    "metric.mono_depth": {
+     "scale": 1.121454109079155,
+     "ratio_mad_rel": 0.08733572894260855,
+     "floor_source": "table_height_prior",
+     "support_heights_m": [
+      0.9,
+      0.9552173973644179
+     ],
+     "up_correction_deg": 2.338727525529059
+    },
+    "recon.gsplat": {
+     "fit_seconds": 222.88550064398441,
+     "n_gaussians": 619225,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      779,
+      519
+     ],
+     "gaussians": 619225,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.027460338199426428,
+      "metric_depth": 0.044737281814692845
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "kitchen counter": 17,
+      "white candle": 17,
+      "tin can": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 3,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "kitchen_counter",
+       0.9028
+      ]
+     ],
+     "metric_planes_m": [
+      0.9,
+      0.9552
+     ]
+    },
+    "physics.table": {
+     "objects": 3
+    },
+    "curate.geometric": {
+     "movable": 2,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 2,
+     "all_stable": true,
+     "max_shift_m": 5.660751686383251e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "white_candle",
+     "arm": "left",
+     "target_reachable": false,
+     "grasp_tilt_deg": null,
+     "reach_coverage": {
+      "left": 0.25,
+      "right": 0.08333333333333333,
+      "either": 0.2777777777777778
+     },
+     "reach_points": 36,
+     "reach_seconds": 6.8,
+     "settle_s": 2.0,
+     "object_drift_max_m": 5.660538069989737e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319898818646813,
+     "pedestal_z_m": 0.4558385877609271,
+     "table_z_m": 0.9028385877609271,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 6,
+     "success_rate": 0.6,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 6,
+      "unreachable": 4
+     },
+     "lift_m_mean": 0.05920579660733296,
+     "seconds": 9.3,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "objects": {
+    "kitchen_counter": {
+     "size_m": [
+      1.14688154,
+      1.13631136,
+      0.90283856
+     ],
+     "position": [
+      0.012865537082691447,
+      0.02585138356238159,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "tin_can": {
+     "size_m": [
+      0.08602232,
+      0.0808957,
+      0.12462358
+     ],
+     "position": [
+      0.18077261934701105,
+      -0.059796389790324554,
+      0.9028385578253227
+     ],
+     "kind": "object"
+    },
+    "white_candle": {
+     "size_m": [
+      0.07136204,
+      0.07855788,
+      0.11071008
+     ],
+     "position": [
+      -0.029592639869774284,
+      -0.30263911775636226,
+      0.9028385578253227
+     ],
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "kind": "counter",
+   "photos": 17,
+   "draw": 2,
+   "poses": "poses.colmap",
+   "reached": "export.mujoco_urdf",
+   "seconds": {
+    "capture.images": 0.4,
+    "poses.colmap": 3.1,
+    "metric.mono_depth": 17.1,
+    "recon.gsplat": 309.4,
+    "recon.splat_depth": 4.1,
+    "segment.florence_sam2": 30.4,
+    "assets.hull_visible": 0.4,
+    "physics.table": 0.1,
+    "curate.geometric": 0.1,
+    "export.mujoco_urdf": 0.6
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 4,
+     "frames": 17,
+     "points": 121,
+     "mean_reprojection_error_px": 0.23087690198416713,
+     "camera_model": "PINHOLE",
+     "focal_px": 796.8687675966169,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.10666730900288672,
+     "ratio_mad_rel": 0.014411162885383062,
+     "floor_source": "table_height_prior",
+     "support_heights_m": [
+      0.9,
+      0.9736820465629009
+     ],
+     "up_correction_deg": 4.065526779577431
+    },
+    "recon.gsplat": {
+     "fit_seconds": 305.3818130469881,
+     "n_gaussians": 391141,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 4,
+     "size": [
+      779,
+      519
+     ],
+     "gaussians": 391141,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.0041937313729302535,
+      "metric_depth": 0.009068761786014474
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 4,
+     "found_per_label": {
+      "kitchen counter": 4,
+      "white candle": 4,
+      "tin can": 4
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 2,
+     "skipped": 1,
+     "depth": "recon/recon.splat_depth",
+     "supports": [],
+     "metric_planes_m": [
+      0.9,
+      0.9737
+     ]
+    },
+    "physics.table": {
+     "objects": 2
+    },
+    "curate.geometric": {
+     "movable": 2,
+     "targets": 0
+    },
+    "export.mujoco_urdf": {
+     "bodies": 2,
+     "all_stable": false,
+     "max_shift_m": 0.9000022271370299
+    }
+   },
+   "stopped_at": "robot.openarm",
+   "why": "robot.openarm failed on /work/counter_17_2_poses.colmap/scene: no support under the target",
+   "objects": {
+    "kitchen_counter": {
+     "size_m": [
+      0.30411144,
+      0.22140828,
+      0.02056067
+     ],
+     "position": [
+      -0.16165361836642106,
+      -0.47133860455646037,
+      0.9
+     ],
+     "kind": "object"
+    },
+    "tin_can": {
+     "size_m": [
+      0.08799436,
+      0.11002268,
+      0.09932408
+     ],
+     "position": [
+      0.2494017063689528,
+      -0.28541943337629966,
+      0.9
+     ],
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "kind": "counter",
+   "photos": 17,
+   "draw": 2,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.2,
+    "poses.vggt": 10.4,
+    "metric.mono_depth": 9.4,
+    "recon.gsplat": 224.6,
+    "recon.splat_depth": 5.3,
+    "segment.florence_sam2": 29.5,
+    "assets.hull_visible": 2.1,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.3,
+    "robot.openarm": 12.8,
+    "demos.openarm_pick": 11.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 17,
+     "registered": 17,
+     "network": {
+      "seconds": 1.0204830169677734,
+      "peak_gpu_gib": 8.283580780029297,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 6.408215522766113,
+     "photos_without_partner": [],
+     "refined": false,
+     "refinement": {
+      "reason": "only 9 of 17 frames have enough observations",
+      "pairs": 132,
+      "points": 222,
+      "error_px_rounds": [
+       0.2492734779278314,
+       0.24949598386429717,
+       0.24216199112533576
+      ],
+      "well_observed": 9,
+      "seconds": {
+       "features": 1.1142361164093018,
+       "matching": 0.7147588729858398,
+       "adjustment": 0.900101900100708
+      },
+      "num_threads": 16
+     },
+     "points": 36169,
+     "median_error_px": 2.7048384260739318,
+     "focal_px": 795.1949107783548,
+     "seconds": 9.76823902130127
+    },
+    "metric.mono_depth": {
+     "scale": 1.1826365696390992,
+     "ratio_mad_rel": 0.09463994154294199,
+     "floor_source": "table_height_prior",
+     "support_heights_m": [
+      0.9,
+      1.0082222649482984
+     ],
+     "up_correction_deg": 2.3597688185292993
+    },
+    "recon.gsplat": {
+     "fit_seconds": 220.96294067503186,
+     "n_gaussians": 569586,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      779,
+      519
+     ],
+     "gaussians": 569586,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.024810794891762494,
+      "metric_depth": 0.051003628110433484
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "kitchen counter": 17,
+      "white candle": 17,
+      "tin can": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 3,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "kitchen_counter",
+       0.9007
+      ]
+     ],
+     "metric_planes_m": [
+      0.9,
+      1.0082
+     ]
+    },
+    "physics.table": {
+     "objects": 3
+    },
+    "curate.geometric": {
+     "movable": 2,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 2,
+     "all_stable": true,
+     "max_shift_m": 4.8542572718260595e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "white_candle",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.19047619047619047,
+      "right": 0.07142857142857142,
+      "either": 0.21428571428571427
+     },
+     "reach_points": 42,
+     "reach_seconds": 5.9,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.821152543365482e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012312157462335271,
+     "pedestal_z_m": 0.45374360370636124,
+     "table_z_m": 0.9007436037063612,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 10,
+     "success_rate": 1.0,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 10
+     },
+     "lift_m_mean": 0.09911315351420218,
+     "seconds": 11.0,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "objects": {
+    "kitchen_counter": {
+     "size_m": [
+      1.4067453,
+      1.42538984,
+      0.90074358
+     ],
+     "position": [
+      -0.08991553920710516,
+      0.0022426793189161964,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "tin_can": {
+     "size_m": [
+      0.0889157,
+      0.0931819,
+      0.12206553
+     ],
+     "position": [
+      0.12965624014243976,
+      -0.11618049085072024,
+      0.9007435798642078
+     ],
+     "kind": "object"
+    },
+    "white_candle": {
+     "size_m": [
+      0.07973278,
+      0.06650752,
+      0.10875257
+     ],
+     "position": [
+      -0.13274130624348662,
+      -0.286985838290107,
+      0.9007435798642078
+     ],
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "kind": "counter",
+   "photos": 5,
+   "draw": 0,
+   "poses": "poses.colmap",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.3
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.colmap",
+   "why": "RuntimeError: COLMAP registered no model"
+  },
+  {
+   "kind": "counter",
+   "photos": 5,
+   "draw": 0,
+   "poses": "poses.vggt",
+   "reached": "export.mujoco_urdf",
+   "seconds": {
+    "capture.images": 0.3,
+    "poses.vggt": 19.7,
+    "metric.mono_depth": 12.1,
+    "recon.gsplat": 217.5,
+    "recon.splat_depth": 5.5,
+    "segment.florence_sam2": 37.6,
+    "assets.hull_visible": 1.1,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.4
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 5,
+     "registered": 5,
+     "network": {
+      "seconds": 0.9607048034667969,
+      "peak_gpu_gib": 7.2744669914245605,
+      "gpu": "NVIDIA A100-PCIE-40GB"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 4.143592357635498,
+     "photos_without_partner": [],
+     "refined": false,
+     "refinement": {
+      "reason": "only 0 of 5 frames have enough observations",
+      "pairs": 10,
+      "points": 0,
+      "error_px_rounds": [],
+      "well_observed": 0,
+      "seconds": {
+       "features": 1.210524320602417,
+       "matching": 0.4695925712585449,
+       "adjustment": 0.05190014839172363
+      },
+      "num_threads": 16
+     },
+     "points": 9804,
+     "median_error_px": 5.780764631303157,
+     "focal_px": 799.7342185336596,
+     "seconds": 18.617064952850342
+    },
+    "metric.mono_depth": {
+     "scale": 1.0043168546091554,
+     "ratio_mad_rel": 0.0611742805739989,
+     "floor_source": "table_height_prior",
+     "support_heights_m": [
+      0.9,
+      0.9556589395879544,
+      1.0188055219904308
+     ],
+     "up_correction_deg": 2.41456458058426
+    },
+    "recon.gsplat": {
+     "fit_seconds": 212.2153048950131,
+     "n_gaussians": 425281,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100-PCIE-40GB"
+    },
+    "recon.splat_depth": {
+     "frames": 5,
+     "size": [
+      779,
+      519
+     ],
+     "gaussians": 425281,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.025759822605982273,
+      "metric_depth": 0.03948556534932088
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 5,
+     "found_per_label": {
+      "kitchen counter": 5,
+      "white candle": 5,
+      "tin can": 5
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 3,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "kitchen_counter",
+       0.8988
+      ]
+     ],
+     "metric_planes_m": [
+      0.9,
+      0.9557,
+      1.0188
+     ]
+    },
+    "physics.table": {
+     "objects": 3
+    },
+    "curate.geometric": {
+     "movable": 2,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 2,
+     "all_stable": false,
+     "max_shift_m": 0.9556615143001771
+    }
+   },
+   "stopped_at": "robot.openarm",
+   "why": "robot.openarm failed on /work/counter_5_0_poses.vggt/scene: no support under the target",
+   "objects": {
+    "kitchen_counter": {
+     "size_m": [
+      0.45341048,
+      0.92848146,
+      0.89879176
+     ],
+     "position": [
+      -0.2589246084742142,
+      0.10391054141649686,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "tin_can": {
+     "size_m": [
+      0.07565386,
+      0.06578588,
+      0.12296482
+     ],
+     "position": [
+      -0.12136837094669262,
+      0.1840361766301065,
+      0.8987917577134572
+     ],
+     "kind": "object"
+    },
+    "white_candle": {
+     "size_m": [
+      0.08949048,
+      0.07851646,
+      0.07413649
+     ],
+     "position": [
+      0.04222347897597861,
+      -0.28485575137190156,
+      0.9556589395879544
+     ],
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "kind": "counter",
+   "photos": 5,
+   "draw": 1,
+   "poses": "poses.colmap",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.2
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.colmap",
+   "why": "RuntimeError: COLMAP registered no model"
+  },
+  {
+   "kind": "counter",
+   "photos": 5,
+   "draw": 1,
+   "poses": "poses.vggt",
+   "reached": "export.mujoco_urdf",
+   "seconds": {
+    "capture.images": 0.3,
+    "poses.vggt": 23.7,
+    "metric.mono_depth": 8.8,
+    "recon.gsplat": 325.2,
+    "recon.splat_depth": 3.8,
+    "segment.florence_sam2": 16.6,
+    "assets.hull_visible": 0.7,
+    "physics.table": 0.0,
+    "curate.geometric": 0.1,
+    "export.mujoco_urdf": 0.3
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 5,
+     "registered": 5,
+     "network": {
+      "seconds": 1.0278594493865967,
+      "peak_gpu_gib": 7.2744669914245605,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 4.201693534851074,
+     "photos_without_partner": [],
+     "refined": false,
+     "refinement": {
+      "reason": "only 0 of 5 frames have enough observations",
+      "pairs": 8,
+      "points": 0,
+      "error_px_rounds": [],
+      "well_observed": 0,
+      "seconds": {
+       "features": 0.6488354206085205,
+       "matching": 0.5382483005523682,
+       "adjustment": 0.008448600769042969
+      },
+      "num_threads": 16
+     },
+     "points": 7010,
+     "median_error_px": 6.620516599013339,
+     "focal_px": 801.9195501941149,
+     "seconds": 22.666958332061768
+    },
+    "metric.mono_depth": {
+     "scale": 1.4368136330340942,
+     "ratio_mad_rel": 0.04163998895880832,
+     "floor_source": "plane",
+     "support_heights_m": [
+      0.9333590797804416,
+      1.0026331829721697
+     ],
+     "up_correction_deg": 3.270455228171399
+    },
+    "recon.gsplat": {
+     "fit_seconds": 321.42269284202484,
+     "n_gaussians": 482865,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 5,
+     "size": [
+      779,
+      519
+     ],
+     "gaussians": 482865,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.025738481914338814,
+      "metric_depth": 0.03952196477968249
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 5,
+     "found_per_label": {
+      "kitchen counter": 5,
+      "white candle": 5,
+      "tin can": 5
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 3,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "kitchen_counter",
+       1.0065
+      ]
+     ],
+     "metric_planes_m": [
+      0.9334,
+      1.0026
+     ]
+    },
+    "physics.table": {
+     "objects": 3
+    },
+    "curate.geometric": {
+     "movable": 2,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 2,
+     "all_stable": false,
+     "max_shift_m": 1.0026322613067358
+    }
+   },
+   "stopped_at": "robot.openarm",
+   "why": "robot.openarm failed on /work/counter_5_1_poses.vggt/scene: no support under the target",
+   "objects": {
+    "kitchen_counter": {
+     "size_m": [
+      0.73251582,
+      0.7907801,
+      1.00654571
+     ],
+     "position": [
+      -0.31054443175508073,
+      0.21413988809745899,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "tin_can": {
+     "size_m": [
+      0.08745922,
+      0.08604146,
+      0.13257113
+     ],
+     "position": [
+      0.05011237734157731,
+      -0.21332595273614546,
+      1.0026331829721697
+     ],
+     "kind": "object"
+    },
+    "white_candle": {
+     "size_m": [
+      0.02355896,
+      0.0231769,
+      0.10497051
+     ],
+     "position": [
+      -0.23333153038840126,
+      -0.37558930157031195,
+      1.0026331829721697
+     ],
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "kind": "counter",
+   "photos": 5,
+   "draw": 2,
+   "poses": "poses.colmap",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.2
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.colmap",
+   "why": "RuntimeError: COLMAP registered no model"
+  },
+  {
+   "kind": "counter",
+   "photos": 5,
+   "draw": 2,
+   "poses": "poses.vggt",
+   "reached": "export.mujoco_urdf",
+   "seconds": {
+    "capture.images": 0.4,
+    "poses.vggt": 23.8,
+    "metric.mono_depth": 8.9,
+    "recon.gsplat": 322.4,
+    "recon.splat_depth": 3.9,
+    "segment.florence_sam2": 17.0,
+    "assets.hull_visible": 0.4,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.5
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 5,
+     "registered": 5,
+     "network": {
+      "seconds": 1.014380693435669,
+      "peak_gpu_gib": 7.2744669914245605,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 3.735727310180664,
+     "photos_without_partner": [],
+     "refined": false,
+     "refinement": {
+      "reason": "only 0 of 5 frames have enough observations",
+      "pairs": 10,
+      "points": 0,
+      "error_px_rounds": [],
+      "well_observed": 0,
+      "seconds": {
+       "features": 0.6709270477294922,
+       "matching": 0.4452781677246094,
+       "adjustment": 0.08287239074707031
+      },
+      "num_threads": 16
+     },
+     "points": 8159,
+     "median_error_px": 5.976882351904572,
+     "focal_px": 776.0195742836697,
+     "seconds": 22.67662000656128
+    },
+    "metric.mono_depth": {
+     "scale": 1.30308410485746,
+     "ratio_mad_rel": 0.06449293407679076,
+     "floor_source": "table_height_prior",
+     "support_heights_m": [
+      0.8999999999999999,
+      1.065405635252839
+     ],
+     "up_correction_deg": 8.290333212172667
+    },
+    "recon.gsplat": {
+     "fit_seconds": 318.76476274896413,
+     "n_gaussians": 467131,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 5,
+     "size": [
+      779,
+      519
+     ],
+     "gaussians": 467131,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.06853357630783995,
+      "metric_depth": 0.09269934732197752
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 5,
+     "found_per_label": {
+      "kitchen counter": 5,
+      "white candle": 5,
+      "tin can": 5
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 3,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [],
+     "metric_planes_m": [
+      0.9,
+      1.0654
+     ]
+    },
+    "physics.table": {
+     "objects": 3
+    },
+    "curate.geometric": {
+     "movable": 3,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 3,
+     "all_stable": false,
+     "max_shift_m": 0.9000022777724378
+    }
+   },
+   "stopped_at": "robot.openarm",
+   "why": "robot.openarm failed on /work/counter_5_2_poses.vggt/scene: no support under the target",
+   "objects": {
+    "kitchen_counter": {
+     "size_m": [
+      0.17983792,
+      0.14458424,
+      0.02738199
+     ],
+     "position": [
+      0.3912207619911518,
+      -0.3013840329977321,
+      0.8999999999999999
+     ],
+     "kind": "object"
+    },
+    "tin_can": {
+     "size_m": [
+      0.0642359,
+      0.07201572,
+      0.08214456
+     ],
+     "position": [
+      0.031560139774681556,
+      0.2277049629861067,
+      0.8999999999999999
+     ],
+     "kind": "object"
+    },
+    "white_candle": {
+     "size_m": [
+      0.07111572,
+      0.06871148,
+      0.0897149
+     ],
+     "position": [
+      -0.25519001455664897,
+      -0.1600189705224095,
+      0.8999999999999999
+     ],
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "kind": "counter",
+   "photos": 9,
+   "draw": 0,
+   "poses": "poses.colmap",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.3
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.colmap",
+   "why": "RuntimeError: COLMAP registered no model"
+  },
+  {
+   "kind": "counter",
+   "photos": 9,
+   "draw": 0,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.2,
+    "poses.vggt": 10.6,
+    "metric.mono_depth": 12.2,
+    "recon.gsplat": 103.3,
+    "recon.splat_depth": 6.1,
+    "segment.florence_sam2": 20.1,
+    "assets.hull_visible": 1.8,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 8.5,
+    "demos.openarm_pick": 17.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 9,
+     "registered": 9,
+     "network": {
+      "seconds": 1.1907222270965576,
+      "peak_gpu_gib": 8.010295867919922,
+      "gpu": "NVIDIA A100-PCIE-40GB"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 3.2912373542785645,
+     "photos_without_partner": [],
+     "refined": false,
+     "refinement": {
+      "reason": "only 0 of 9 frames have enough observations",
+      "pairs": 36,
+      "points": 28,
+      "error_px_rounds": [],
+      "well_observed": 0,
+      "seconds": {
+       "features": 1.2027759552001953,
+       "matching": 0.5884091854095459,
+       "adjustment": 0.12245321273803711
+      },
+      "num_threads": 16
+     },
+     "points": 18259,
+     "median_error_px": 5.323925681409884,
+     "focal_px": 799.0467279170077,
+     "seconds": 9.686580181121826
+    },
+    "metric.mono_depth": {
+     "scale": 1.119974184760303,
+     "ratio_mad_rel": 0.0894102369869336,
+     "floor_source": "table_height_prior",
+     "support_heights_m": [
+      0.8432138716716585,
+      0.9000000000000001,
+      0.9598818700345422
+     ],
+     "up_correction_deg": 0.823728381788918
+    },
+    "recon.gsplat": {
+     "fit_seconds": 98.49300952797057,
+     "n_gaussians": 525112,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100-PCIE-40GB"
+    },
+    "recon.splat_depth": {
+     "frames": 9,
+     "size": [
+      779,
+      519
+     ],
+     "gaussians": 525112,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.03897267386933437,
+      "metric_depth": 0.05584831572236315
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 9,
+     "found_per_label": {
+      "kitchen counter": 9,
+      "white candle": 9,
+      "tin can": 9
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 3,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "kitchen_counter",
+       0.9062
+      ]
+     ],
+     "metric_planes_m": [
+      0.8432,
+      0.9,
+      0.9599
+     ]
+    },
+    "physics.table": {
+     "objects": 3
+    },
+    "curate.geometric": {
+     "movable": 2,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 2,
+     "all_stable": true,
+     "max_shift_m": 4.859716020333513e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "white_candle",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 0.0,
+     "reach_coverage": {
+      "left": 0.4444444444444444,
+      "right": 0.0,
+      "either": 0.4444444444444444
+     },
+     "reach_points": 18,
+     "reach_seconds": 5.9,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.859713895312228e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012312156618876635,
+     "pedestal_z_m": 0.4592066078186038,
+     "table_z_m": 0.9062066078186037,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 10,
+     "success_rate": 1.0,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 10
+     },
+     "lift_m_mean": 0.07826711572664714,
+     "seconds": 17.1,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "objects": {
+    "kitchen_counter": {
+     "size_m": [
+      0.58169186,
+      0.90412002,
+      0.90620662
+     ],
+     "position": [
+      -0.22907342808918726,
+      0.06618431468978775,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "tin_can": {
+     "size_m": [
+      0.10670528,
+      0.0965975,
+      0.12308796
+     ],
+     "position": [
+      -0.14022446169348618,
+      0.15065725673832098,
+      0.9062066151069547
+     ],
+     "kind": "object"
+    },
+    "white_candle": {
+     "size_m": [
+      0.10561478,
+      0.07314964,
+      0.12148792
+     ],
+     "position": [
+      0.00418329260675096,
+      -0.2981368877193684,
+      0.9062066151069547
+     ],
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "kind": "counter",
+   "photos": 9,
+   "draw": 1,
+   "poses": "poses.colmap",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.4
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.colmap",
+   "why": "RuntimeError: COLMAP registered no model"
+  },
+  {
+   "kind": "counter",
+   "photos": 9,
+   "draw": 1,
+   "poses": "poses.vggt",
+   "reached": "export.mujoco_urdf",
+   "seconds": {
+    "capture.images": 0.3,
+    "poses.vggt": 8.5,
+    "metric.mono_depth": 9.0,
+    "recon.gsplat": 218.1,
+    "recon.splat_depth": 4.3,
+    "segment.florence_sam2": 21.2,
+    "assets.hull_visible": 1.5,
+    "physics.table": 0.1,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 9,
+     "registered": 9,
+     "network": {
+      "seconds": 0.6595311164855957,
+      "peak_gpu_gib": 8.010295867919922,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 5.344457626342773,
+     "photos_without_partner": [],
+     "refined": false,
+     "refinement": {
+      "reason": "only 0 of 9 frames have enough observations",
+      "pairs": 34,
+      "points": 26,
+      "error_px_rounds": [],
+      "well_observed": 0,
+      "seconds": {
+       "features": 0.6101233959197998,
+       "matching": 0.35059285163879395,
+       "adjustment": 0.14673113822937012
+      },
+      "num_threads": 16
+     },
+     "points": 17483,
+     "median_error_px": 5.007245249450251,
+     "focal_px": 795.1003745404007,
+     "seconds": 7.679054260253906
+    },
+    "metric.mono_depth": {
+     "scale": 1.232232728948175,
+     "ratio_mad_rel": 0.08578368990604535,
+     "floor_source": "table_height_prior",
+     "support_heights_m": [
+      0.8245106518357835,
+      0.8999999999999999
+     ],
+     "up_correction_deg": 1.4392505851811976
+    },
+    "recon.gsplat": {
+     "fit_seconds": 214.60674226202536,
+     "n_gaussians": 485900,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 9,
+     "size": [
+      779,
+      519
+     ],
+     "gaussians": 485900,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.02622672097114575,
+      "metric_depth": 0.04324398075110976
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 9,
+     "found_per_label": {
+      "kitchen counter": 9,
+      "white candle": 9,
+      "tin can": 9
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 3,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "kitchen_counter",
+       0.9024
+      ]
+     ],
+     "metric_planes_m": [
+      0.8245,
+      0.9
+     ]
+    },
+    "physics.table": {
+     "objects": 3
+    },
+    "curate.geometric": {
+     "movable": 2,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 2,
+     "all_stable": false,
+     "max_shift_m": 0.9000022067930213
+    }
+   },
+   "stopped_at": "robot.openarm",
+   "why": "robot.openarm failed on /work/counter_9_1_poses.vggt/scene: no support under the target",
+   "objects": {
+    "kitchen_counter": {
+     "size_m": [
+      0.7022754,
+      1.01093502,
+      0.90236634
+     ],
+     "position": [
+      -0.30942589700519063,
+      0.1509937713562186,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "tin_can": {
+     "size_m": [
+      0.09933186,
+      0.2014887,
+      0.23786149
+     ],
+     "position": [
+      -0.28288970328255386,
+      -0.12652452702053646,
+      0.902366336745853
+     ],
+     "kind": "object"
+    },
+    "white_candle": {
+     "size_m": [
+      0.0787953,
+      0.06597088,
+      0.09847954
+     ],
+     "position": [
+      -0.14282611182108473,
+      -0.31999078539650744,
+      0.8999999999999999
+     ],
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "kind": "counter",
+   "photos": 9,
+   "draw": 2,
+   "poses": "poses.colmap",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.5
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.colmap",
+   "why": "RuntimeError: COLMAP registered no model"
+  },
+  {
+   "kind": "counter",
+   "photos": 9,
+   "draw": 2,
+   "poses": "poses.vggt",
+   "reached": "export.mujoco_urdf",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.vggt": 7.9,
+    "metric.mono_depth": 8.7,
+    "recon.gsplat": 217.6,
+    "recon.splat_depth": 4.3,
+    "segment.florence_sam2": 20.0,
+    "assets.hull_visible": 0.6,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 779,
+     "height": 519,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 9,
+     "registered": 9,
+     "network": {
+      "seconds": 0.6841933727264404,
+      "peak_gpu_gib": 8.010295867919922,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 4.495168685913086,
+     "photos_without_partner": [],
+     "refined": false,
+     "refinement": {
+      "reason": "only 1 of 9 frames have enough observations",
+      "pairs": 36,
+      "points": 40,
+      "error_px_rounds": [],
+      "well_observed": 1,
+      "seconds": {
+       "features": 0.6634600162506104,
+       "matching": 0.436129093170166,
+       "adjustment": 0.08739233016967773
+      },
+      "num_threads": 16
+     },
+     "points": 18303,
+     "median_error_px": 5.422882237797332,
+     "focal_px": 794.3995965058131,
+     "seconds": 7.286927938461304
+    },
+    "metric.mono_depth": {
+     "scale": 1.1459990750132367,
+     "ratio_mad_rel": 0.06038723417427793,
+     "floor_source": "plane",
+     "support_heights_m": [
+      0.7974566511312329,
+      0.858917220277911
+     ],
+     "up_correction_deg": 4.824660545225163
+    },
+    "recon.gsplat": {
+     "fit_seconds": 214.1378634829889,
+     "n_gaussians": 575444,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 9,
+     "size": [
+      779,
+      519
+     ],
+     "gaussians": 575444,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.03382843377313631,
+      "metric_depth": 0.05802513437866547
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 9,
+     "found_per_label": {
+      "kitchen counter": 9,
+      "white candle": 9,
+      "tin can": 9
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 3,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [],
+     "metric_planes_m": [
+      0.7975,
+      0.8589
+     ]
+    },
+    "physics.table": {
+     "objects": 3
+    },
+    "curate.geometric": {
+     "movable": 3,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 3,
+     "all_stable": false,
+     "max_shift_m": 0.8589192547327116
+    }
+   },
+   "stopped_at": "robot.openarm",
+   "why": "robot.openarm failed on /work/counter_9_2_poses.vggt/scene: no support under the target",
+   "objects": {
+    "kitchen_counter": {
+     "size_m": [
+      0.26734536,
+      0.2260853,
+      0.08566166
+     ],
+     "position": [
+      0.22336066183020886,
+      -0.3607600009843486,
+      0.7974566511312329
+     ],
+     "kind": "object"
+    },
+    "tin_can": {
+     "size_m": [
+      0.10959562,
+      0.0851366,
+      0.12810439
+     ],
+     "position": [
+      0.12034430289423803,
+      -0.08653746701789689,
+      0.858917220277911
+     ],
+     "kind": "object"
+    },
+    "white_candle": {
+     "size_m": [
+      0.10473478,
+      0.07310244,
+      0.11661279
+     ],
+     "position": [
+      -0.16514068543977722,
+      -0.2193215390799213,
+      0.858917220277911
+     ],
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 17,
+   "draw": 0,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.2,
+    "poses.colmap": 3.2,
+    "metric.mono_depth": 11.1,
+    "recon.gsplat": 286.9,
+    "recon.splat_depth": 4.7,
+    "segment.florence_sam2": 43.6,
+    "assets.hull_visible": 2.1,
+    "physics.table": 0.0,
+    "curate.geometric": 0.1,
+    "export.mujoco_urdf": 0.3,
+    "robot.openarm": 8.5,
+    "demos.openarm_pick": 13.5
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 17,
+     "frames": 17,
+     "points": 2007,
+     "mean_reprojection_error_px": 0.38500186457677055,
+     "camera_model": "PINHOLE",
+     "focal_px": 466.7817718259776,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.12229113506699402,
+     "ratio_mad_rel": 0.0469652282578555,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.06162381082696289,
+      0.6795693430526404
+     ],
+     "up_correction_deg": 4.533336664123267,
+     "ruler_correction": 0.8648746957862485
+    },
+    "recon.gsplat": {
+     "fit_seconds": 283.2002669830108,
+     "n_gaussians": 342736,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 342736,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.011153720653960529,
+      "metric_depth": 0.022937333787958324
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "wooden table": 17,
+      "red tin": 17,
+      "blue mug": 17,
+      "green box": 17,
+      "yellow block": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6696
+      ]
+     ],
+     "metric_planes_m": [
+      0.0616,
+      0.6796
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 6.633198904754491e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.2916666666666667,
+      "right": 0.16666666666666666,
+      "either": 0.375
+     },
+     "reach_points": 24,
+     "reach_seconds": 6.6,
+     "settle_s": 2.0,
+     "object_drift_max_m": 6.63304085499197e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.0001231216501180743,
+     "pedestal_z_m": 0.22257950592041076,
+     "table_z_m": 0.6695795059204107,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 10,
+     "success_rate": 1.0,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 10
+     },
+     "lift_m_mean": 0.09047656890448054,
+     "seconds": 13.4,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 17,
+    "camera_rmse_mm": 1.3354575497093264,
+    "size_error": -0.0775242855360544,
+    "tilt_deg": 3.454652557093308
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.6680568,
+      0.89584106,
+      0.66957948
+     ],
+     "position": [
+      0.0026329257959804564,
+      0.016329882608376922,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.07349236,
+      0.07028246,
+      0.09866912
+     ],
+     "position": [
+      -0.08652719495128916,
+      -0.14387015260166225,
+      0.6695794787704832
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.08193252,
+      0.0923236,
+      0.07051153
+     ],
+     "position": [
+      0.19067232128543693,
+      -0.06850522273467391,
+      0.6695794787704832
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.07225494,
+      0.0616055,
+      0.1314294
+     ],
+     "position": [
+      0.05073992398490618,
+      0.08093625698248075,
+      0.6695794787704832
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.05585294,
+      0.03827574,
+      0.07271974
+     ],
+     "position": [
+      -0.13294932905178566,
+      0.19441766548732037,
+      0.6695794787704832
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.07042051999999999,
+    "tin_size": 0.011429400000000006,
+    "object_distances": 0.023136442402267626,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 17,
+   "draw": 0,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.vggt": 16.5,
+    "metric.mono_depth": 10.6,
+    "recon.gsplat": 281.9,
+    "recon.splat_depth": 4.7,
+    "segment.florence_sam2": 44.4,
+    "assets.hull_visible": 1.9,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 8.3,
+    "demos.openarm_pick": 13.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 17,
+     "registered": 17,
+     "network": {
+      "seconds": 1.8343911170959473,
+      "peak_gpu_gib": 8.540586471557617,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 0.6323529411764706,
+     "in_doubt": false,
+     "confidence": 4.412999153137207,
+     "photos_without_partner": [],
+     "refined": true,
+     "refinement": {
+      "reason": "accepted",
+      "pairs": 136,
+      "points": 1832,
+      "error_px_rounds": [
+       0.2121179333525008,
+       0.22436623030173716,
+       0.22673528773680104
+      ],
+      "well_observed": 17,
+      "seconds": {
+       "features": 0.4871184825897217,
+       "matching": 0.7880904674530029,
+       "adjustment": 4.88893985748291
+      },
+      "num_threads": 16
+     },
+     "points": 1832,
+     "median_error_px": 0.22673528773680104,
+     "focal_px": 467.52353940434773,
+     "seconds": 15.862709999084473
+    },
+    "metric.mono_depth": {
+     "scale": 2.238969590236488,
+     "ratio_mad_rel": 0.05706728107423113,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.0792016046204278,
+      0.697012646143985
+     ],
+     "up_correction_deg": 1.3683298434943962,
+     "ruler_correction": 0.8652333331153063
+    },
+    "recon.gsplat": {
+     "fit_seconds": 278.37464316998376,
+     "n_gaussians": 390369,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 390369,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.016646408695763046,
+      "metric_depth": 0.025597105571434214
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "wooden table": 17,
+      "red tin": 17,
+      "blue mug": 17,
+      "green box": 17,
+      "yellow block": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6796
+      ]
+     ],
+     "metric_planes_m": [
+      0.0792,
+      0.697
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 5.060969820631673e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.32142857142857145,
+      "right": 0.17857142857142858,
+      "either": 0.39285714285714285
+     },
+     "reach_points": 28,
+     "reach_seconds": 6.5,
+     "settle_s": 2.0,
+     "object_drift_max_m": 5.061099279424752e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319823494144622,
+     "pedestal_z_m": 0.2326184778213508,
+     "table_z_m": 0.6796184778213508,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 9,
+     "success_rate": 0.9,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 9,
+      "unreachable": 1
+     },
+     "lift_m_mean": 0.0675459691369564,
+     "seconds": 13.0,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 17,
+    "camera_rmse_mm": 433.397213372096,
+    "size_error": 1.7922000447892863,
+    "tilt_deg": 42.7852345757035
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.90687584,
+      1.12727556,
+      0.67961847
+     ],
+     "position": [
+      -0.06802444672060387,
+      0.15142382010109826,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.07407108,
+      0.07494216,
+      0.10249348
+     ],
+     "position": [
+      -0.10745743527820965,
+      -0.03344259634198932,
+      0.6796184740472275
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.09012918,
+      0.11991442,
+      0.07725492
+     ],
+     "position": [
+      0.1333612499117275,
+      0.11477800611171501,
+      0.6796184740472275
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.0754203,
+      0.10496032,
+      0.13380387
+     ],
+     "position": [
+      -0.03883433056943719,
+      0.2219859536538379,
+      0.6796184740472275
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.06772718,
+      0.10374914,
+      0.07875895
+     ],
+     "position": [
+      -0.25411696931070127,
+      0.2899785566397287,
+      0.6796184740472275
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.06038153000000002,
+    "tin_size": 0.03496031999999999,
+    "object_distances": 0.018718818168013282,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 17,
+   "draw": 1,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.4,
+    "poses.colmap": 3.6,
+    "metric.mono_depth": 9.7,
+    "recon.gsplat": 237.5,
+    "recon.splat_depth": 4.8,
+    "segment.florence_sam2": 70.6,
+    "assets.hull_visible": 2.2,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 8.5,
+    "demos.openarm_pick": 10.3
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 17,
+     "frames": 17,
+     "points": 2551,
+     "mean_reprojection_error_px": 0.3737297834627878,
+     "camera_model": "PINHOLE",
+     "focal_px": 467.0440476239793,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.12987112239152326,
+     "ratio_mad_rel": 0.047248067991497826,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.05142447758451585,
+      0.6353257258082013
+     ],
+     "up_correction_deg": 4.68715798008398,
+     "ruler_correction": 0.9127767117147874
+    },
+    "recon.gsplat": {
+     "fit_seconds": 233.87334309797734,
+     "n_gaussians": 350160,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 350160,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.01898427215530875,
+      "metric_depth": 0.03604816451928139
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "wooden table": 17,
+      "red tin": 17,
+      "blue mug": 17,
+      "green box": 17,
+      "yellow block": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6348
+      ]
+     ],
+     "metric_planes_m": [
+      0.0514,
+      0.6353
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.471308162083403e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.26666666666666666,
+      "right": 0.1,
+      "either": 0.3
+     },
+     "reach_points": 30,
+     "reach_seconds": 6.1,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.471291296997195e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012312116257229277,
+     "pedestal_z_m": 0.18780609655380376,
+     "table_z_m": 0.6348060965538037,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 5,
+     "success_rate": 0.5,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "unreachable": 5,
+      "success": 5
+     },
+     "lift_m_mean": 0.04576660267830026,
+     "seconds": 10.3,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 17,
+    "camera_rmse_mm": 1.152061642049652,
+    "size_error": -0.027211816494804086,
+    "tilt_deg": 4.6979151358415985
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.10210056,
+      1.0039368,
+      0.63480612
+     ],
+     "position": [
+      0.0038266825265710347,
+      0.01584088111068241,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "green_box": {
+     "size_m": [
+      0.11736256,
+      0.09277536,
+      0.05797838
+     ],
+     "position": [
+      -0.10207126519565721,
+      -0.13789494279231074,
+      0.6348061160638969
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.06935948,
+      0.05319588,
+      0.12349569
+     ],
+     "position": [
+      0.08462715324833037,
+      -0.06189437816033416,
+      0.6348061160638969
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.0815967,
+      0.05747048,
+      0.11626906
+     ],
+     "position": [
+      -0.08948722100326326,
+      0.16346774731399843,
+      0.6348061160638969
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.06967476,
+      0.06255544,
+      0.07206125
+     ],
+     "position": [
+      0.2589411144392024,
+      0.07258219525843723,
+      0.6348061160638969
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.10519387999999996,
+    "tin_size": 0.016804120000000006,
+    "object_distances": 0.01373821430387683,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 17,
+   "draw": 1,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.vggt": 21.0,
+    "metric.mono_depth": 11.3,
+    "recon.gsplat": 301.5,
+    "recon.splat_depth": 4.5,
+    "segment.florence_sam2": 48.1,
+    "assets.hull_visible": 2.3,
+    "physics.table": 0.1,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 8.8,
+    "demos.openarm_pick": 11.3
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 17,
+     "registered": 17,
+     "network": {
+      "seconds": 2.026106595993042,
+      "peak_gpu_gib": 8.540586471557617,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 17.37209701538086,
+     "photos_without_partner": [],
+     "refined": true,
+     "refinement": {
+      "reason": "accepted",
+      "pairs": 136,
+      "points": 2551,
+      "error_px_rounds": [
+       0.22412115261607238,
+       0.22497759972033643,
+       0.22498633441873658
+      ],
+      "well_observed": 17,
+      "seconds": {
+       "features": 0.48499369621276855,
+       "matching": 0.867668867111206,
+       "adjustment": 8.569196224212646
+      },
+      "num_threads": 16
+     },
+     "points": 2551,
+     "median_error_px": 0.22498633441873658,
+     "focal_px": 467.1855195617861,
+     "seconds": 20.3481867313385
+    },
+    "metric.mono_depth": {
+     "scale": 3.008457667422396,
+     "ratio_mad_rel": 0.04769760516216938,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.5919342705423243
+     ],
+     "up_correction_deg": 4.471712885281712,
+     "ruler_correction": 0.9150814648825543
+    },
+    "recon.gsplat": {
+     "fit_seconds": 297.8764992969809,
+     "n_gaussians": 341711,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 341711,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.018752555032009795,
+      "metric_depth": 0.037246973743934604
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "wooden table": 17,
+      "red tin": 17,
+      "blue mug": 17,
+      "green box": 17,
+      "yellow block": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.5902
+      ]
+     ],
+     "metric_planes_m": [
+      0.5919
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 5.771462866209003e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.26666666666666666,
+      "right": 0.1,
+      "either": 0.3
+     },
+     "reach_points": 30,
+     "reach_seconds": 6.7,
+     "settle_s": 2.0,
+     "object_drift_max_m": 5.771312516934525e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012312140249037817,
+     "pedestal_z_m": 0.14319380807876725,
+     "table_z_m": 0.5901938080787672,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 5,
+     "success_rate": 0.5,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 5,
+      "unreachable": 5
+     },
+     "lift_m_mean": 0.04523715237724063,
+     "seconds": 11.3,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 17,
+    "camera_rmse_mm": 0.6104670243200951,
+    "size_error": -0.02246020787305958,
+    "tilt_deg": 4.494211042517892
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.16671086,
+      1.13155618,
+      0.59019379
+     ],
+     "position": [
+      -0.010301462829336527,
+      0.013628943381749803,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "green_box": {
+     "size_m": [
+      0.11282934,
+      0.12915562,
+      0.05706089
+     ],
+     "position": [
+      0.05598530810295437,
+      -0.1536965606925158,
+      0.5901937850076349
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.06212896,
+      0.05633126,
+      0.12256854
+     ],
+     "position": [
+      0.09148529879937017,
+      0.03498776805036716,
+      0.5901937850076349
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.07605886,
+      0.09503906,
+      0.11481986
+     ],
+     "position": [
+      -0.195965348304122,
+      0.03154354869650536,
+      0.5901937850076349
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.06366356,
+      0.09091854,
+      0.07115769
+     ],
+     "position": [
+      0.07349554203801156,
+      0.2622189649104516,
+      0.5901937850076349
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.14980620999999994,
+    "tin_size": 0.013668740000000006,
+    "object_distances": 0.012904435863457903,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 17,
+   "draw": 2,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 3.9,
+    "metric.mono_depth": 9.6,
+    "recon.gsplat": 232.1,
+    "recon.splat_depth": 4.8,
+    "segment.florence_sam2": 74.8,
+    "assets.hull_visible": 2.2,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 8.7,
+    "demos.openarm_pick": 12.3
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 17,
+     "frames": 17,
+     "points": 2228,
+     "mean_reprojection_error_px": 0.3776953572414664,
+     "camera_model": "PINHOLE",
+     "focal_px": 467.73326754635514,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.13181985880984737,
+     "ratio_mad_rel": 0.04646550397965257,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.06841704688454309,
+      0.6934377844399705
+     ],
+     "up_correction_deg": 2.444406683373337,
+     "ruler_correction": 0.9071218667340482
+    },
+    "recon.gsplat": {
+     "fit_seconds": 228.57550285896286,
+     "n_gaussians": 339689,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 339689,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.00938811880117602,
+      "metric_depth": 0.02101563541012347
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "wooden table": 17,
+      "red tin": 17,
+      "blue mug": 17,
+      "green box": 17,
+      "yellow block": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6703
+      ]
+     ],
+     "metric_planes_m": [
+      0.0684,
+      0.6934
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.536723212521817e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.26666666666666666,
+      "right": 0.06666666666666667,
+      "either": 0.26666666666666666
+     },
+     "reach_points": 30,
+     "reach_seconds": 6.8,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.536713201364322e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012312096466615685,
+     "pedestal_z_m": 0.2233073382377634,
+     "table_z_m": 0.6703073382377633,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 7,
+     "success_rate": 0.7,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 7,
+      "unreachable": 3
+     },
+     "lift_m_mean": 0.05952024821555897,
+     "seconds": 12.3,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 17,
+    "camera_rmse_mm": 0.752602581269887,
+    "size_error": -0.014460182147345235,
+    "tilt_deg": 1.1072906393071102
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.9646938,
+      1.07887262,
+      0.67030731
+     ],
+     "position": [
+      0.018398881501357878,
+      0.03439481259668564,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "red_tin": {
+     "size_m": [
+      0.07063354,
+      0.05935024,
+      0.12399706
+     ],
+     "position": [
+      -0.014723800231818907,
+      -0.0806630818781307,
+      0.6703073077520137
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.09780702,
+      0.11007446,
+      0.06696997
+     ],
+     "position": [
+      -0.1969389735708011,
+      0.020450624308664844,
+      0.6703073077520137
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.08158376,
+      0.09640852,
+      0.11323492
+     ],
+     "position": [
+      0.049918111113147576,
+      0.1930302926157692,
+      0.6703073077520137
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.06746916,
+      0.05729072,
+      0.05755523
+     ],
+     "position": [
+      0.21344568419031187,
+      -0.13049485924094584,
+      0.6703073077520137
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.06969269,
+    "tin_size": 0.010649760000000008,
+    "object_distances": 0.0075061699013086736,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 17,
+   "draw": 2,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.2,
+    "poses.vggt": 21.1,
+    "metric.mono_depth": 10.2,
+    "recon.gsplat": 302.0,
+    "recon.splat_depth": 4.6,
+    "segment.florence_sam2": 47.2,
+    "assets.hull_visible": 2.2,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 8.7,
+    "demos.openarm_pick": 11.4
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 17,
+     "registered": 17,
+     "network": {
+      "seconds": 1.7048635482788086,
+      "peak_gpu_gib": 8.540586471557617,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 14.057275772094727,
+     "photos_without_partner": [],
+     "refined": true,
+     "refinement": {
+      "reason": "accepted",
+      "pairs": 136,
+      "points": 2231,
+      "error_px_rounds": [
+       0.2074886551855621,
+       0.21321998176343318,
+       0.2132199817539564
+      ],
+      "well_observed": 17,
+      "seconds": {
+       "features": 0.4781758785247803,
+       "matching": 0.9688377380371094,
+       "adjustment": 7.851853370666504
+      },
+      "num_threads": 16
+     },
+     "points": 2231,
+     "median_error_px": 0.2132199817539564,
+     "focal_px": 467.40448852152014,
+     "seconds": 20.437769174575806
+    },
+    "metric.mono_depth": {
+     "scale": 2.800602919007702,
+     "ratio_mad_rel": 0.04666894890687783,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.6539156954782591
+     ],
+     "up_correction_deg": 2.683686008018846,
+     "ruler_correction": 0.9056398518457223
+    },
+    "recon.gsplat": {
+     "fit_seconds": 298.3993581600371,
+     "n_gaussians": 333469,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 333469,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.00941043479884407,
+      "metric_depth": 0.021211232935029863
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "wooden table": 17,
+      "red tin": 17,
+      "blue mug": 17,
+      "green box": 17,
+      "yellow block": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6606
+      ]
+     ],
+     "metric_planes_m": [
+      0.6539
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 5.041134406070354e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.3,
+      "right": 0.1,
+      "either": 0.3333333333333333
+     },
+     "reach_points": 30,
+     "reach_seconds": 6.4,
+     "settle_s": 2.0,
+     "object_drift_max_m": 5.041108476392533e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319833476159836,
+     "pedestal_z_m": 0.2136403589248671,
+     "table_z_m": 0.660640358924867,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 6,
+     "success_rate": 0.6,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "unreachable": 4,
+      "success": 6
+     },
+     "lift_m_mean": 0.053414311538476686,
+     "seconds": 11.3,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 17,
+    "camera_rmse_mm": 0.3790214913465148,
+    "size_error": -0.0160768276665868,
+    "tilt_deg": 1.775428607842614
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.1767205,
+      1.14405414,
+      0.66064034
+     ],
+     "position": [
+      -0.020606571336112767,
+      0.0472009627500628,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "red_tin": {
+     "size_m": [
+      0.07233142,
+      0.05717642,
+      0.12484824
+     ],
+     "position": [
+      0.025147726145160476,
+      -0.07259176501736,
+      0.6606403376106966
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.1213569,
+      0.11725042,
+      0.06803541
+     ],
+     "position": [
+      -0.18060365070954,
+      -0.08898252336427209,
+      0.6606403376106966
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.0934816,
+      0.10882668,
+      0.11472548
+     ],
+     "position": [
+      -0.073995065678019,
+      0.18830682972073493,
+      0.6606403376106966
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.07129376,
+      0.06322398,
+      0.05895984
+     ],
+     "position": [
+      0.24151000543080173,
+      0.009803135951486075,
+      0.6606403376106966
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.07935965999999994,
+    "tin_size": 0.012823580000000008,
+    "object_distances": 0.009738010993773152,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 5,
+   "draw": 0,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 3.0,
+    "metric.mono_depth": 44.5,
+    "recon.gsplat": 278.1,
+    "recon.splat_depth": 3.5,
+    "segment.florence_sam2": 41.0,
+    "assets.hull_visible": 1.2,
+    "physics.table": 0.1,
+    "curate.geometric": 0.1,
+    "export.mujoco_urdf": 0.3,
+    "robot.openarm": 9.7,
+    "demos.openarm_pick": 13.3
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 5,
+     "frames": 5,
+     "points": 180,
+     "mean_reprojection_error_px": 0.2643890741069382,
+     "camera_model": "PINHOLE",
+     "focal_px": 463.5965345703305,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.13472245111840508,
+     "ratio_mad_rel": 0.02040089913063459,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.057700327766924575,
+      0.628127236500917
+     ],
+     "up_correction_deg": 3.817090599596203,
+     "ruler_correction": 0.8512027984842971
+    },
+    "recon.gsplat": {
+     "fit_seconds": 273.6073953330051,
+     "n_gaussians": 359194,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 5,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 359194,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.006533695131163425,
+      "metric_depth": 0.003921791290796901
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 5,
+     "found_per_label": {
+      "wooden table": 5,
+      "red tin": 5,
+      "blue mug": 5,
+      "green box": 5,
+      "yellow block": 5
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6415
+      ]
+     ],
+     "metric_planes_m": [
+      0.0577,
+      0.6281
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.263319507309793e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.2916666666666667,
+      "right": 0.08333333333333333,
+      "either": 0.3333333333333333
+     },
+     "reach_points": 24,
+     "reach_seconds": 7.0,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.266348622805867e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319828443407843,
+     "pedestal_z_m": 0.19451042699813936,
+     "table_z_m": 0.6415104269981393,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 10,
+     "success_rate": 1.0,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 10
+     },
+     "lift_m_mean": 0.0960105927741279,
+     "seconds": 13.2,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 5,
+    "camera_rmse_mm": 4.1374864271415355,
+    "size_error": -0.09586105742575146,
+    "tilt_deg": 5.047970566604925
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.87154294,
+      1.03722268,
+      0.64151041
+     ],
+     "position": [
+      0.009385634486970273,
+      -0.005961897086960155,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.07713786,
+      0.08913298,
+      0.09036048
+     ],
+     "position": [
+      -0.11621808471693587,
+      -0.12828390145853624,
+      0.641510409833701
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.09123386,
+      0.13242932,
+      0.06214027
+     ],
+     "position": [
+      0.17750867833461353,
+      -0.11081750987670441,
+      0.641510409833701
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.06446536,
+      0.08278722,
+      0.11025762
+     ],
+     "position": [
+      0.0803088792542552,
+      0.06548531188782691,
+      0.641510409833701
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.05756288,
+      0.09532002,
+      0.05250372
+     ],
+     "position": [
+      -0.06497855875326879,
+      0.23087654729609164,
+      0.641510409833701
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.09848959000000002,
+    "tin_size": 0.012787219999999988,
+    "object_distances": 0.015843603211130444,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 5,
+   "draw": 0,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.vggt": 34.3,
+    "metric.mono_depth": 13.1,
+    "recon.gsplat": 280.1,
+    "recon.splat_depth": 3.6,
+    "segment.florence_sam2": 38.9,
+    "assets.hull_visible": 1.3,
+    "physics.table": 0.1,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.3,
+    "robot.openarm": 10.9,
+    "demos.openarm_pick": 13.5
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 5,
+     "registered": 5,
+     "network": {
+      "seconds": 1.8131961822509766,
+      "peak_gpu_gib": 7.416019916534424,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 0.6,
+     "in_doubt": false,
+     "confidence": 3.4390883445739746,
+     "photos_without_partner": [],
+     "refined": false,
+     "refinement": {
+      "reason": "only 4 of 5 frames have enough observations",
+      "pairs": 10,
+      "points": 186,
+      "error_px_rounds": [
+       0.10987186610214174,
+       0.121058169725623,
+       0.12105816855325191
+      ],
+      "well_observed": 4,
+      "seconds": {
+       "features": 0.2556345462799072,
+       "matching": 0.7132980823516846,
+       "adjustment": 0.2782309055328369
+      },
+      "num_threads": 16
+     },
+     "points": 9189,
+     "median_error_px": 0.349940715559621,
+     "focal_px": 449.72093648191895,
+     "seconds": 32.28313136100769
+    },
+    "metric.mono_depth": {
+     "scale": 2.694774766355255,
+     "ratio_mad_rel": 0.042555309624909186,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.6380593110570465
+     ],
+     "up_correction_deg": 4.591489966724062,
+     "ruler_correction": 0.8720159563741766
+    },
+    "recon.gsplat": {
+     "fit_seconds": 275.4897561389953,
+     "n_gaussians": 398867,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 5,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 398867,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.020734788242450355,
+      "metric_depth": 0.035473361352683724
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 5,
+     "found_per_label": {
+      "wooden table": 5,
+      "red tin": 5,
+      "blue mug": 5,
+      "green box": 5,
+      "yellow block": 5
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6399
+      ]
+     ],
+     "metric_planes_m": [
+      0.6381
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 5.588902383333049e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.36666666666666664,
+      "right": 0.16666666666666666,
+      "either": 0.4666666666666667
+     },
+     "reach_points": 30,
+     "reach_seconds": 8.4,
+     "settle_s": 2.0,
+     "object_drift_max_m": 5.588868763237456e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.0001231209133663036,
+     "pedestal_z_m": 0.1929413943290721,
+     "table_z_m": 0.639941394329072,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 0,
+     "success_rate": 0.0,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "not_lifted": 10
+     },
+     "lift_m_mean": -0.007870026993106039,
+     "seconds": 13.4,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 5,
+    "camera_rmse_mm": 290.9855004163335,
+    "size_error": -0.05183393472243869,
+    "tilt_deg": 143.292340680585
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.01856996,
+      1.16102868,
+      0.6399414
+     ],
+     "position": [
+      -0.4640533097116093,
+      0.5794420785439612,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.09093908,
+      0.14037232,
+      0.11621702
+     ],
+     "position": [
+      -0.4671694175898509,
+      0.3963135039168211,
+      0.6399413999141246
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.10930304,
+      0.15677972,
+      0.08167751
+     ],
+     "position": [
+      -0.2533984467523368,
+      0.5798562769041833,
+      0.6399413999141246
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.10596134,
+      0.14118866,
+      0.12076925
+     ],
+     "position": [
+      -0.4585735650692579,
+      0.689310830279537,
+      0.6399413999141246
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.07888138,
+      0.15884582,
+      0.04346416
+     ],
+     "position": [
+      -0.6877116905326206,
+      0.7577011204294637,
+      0.6399413999141246
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.1000586,
+    "tin_size": 0.07118865999999999,
+    "object_distances": 0.023271414112210644,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 5,
+   "draw": 1,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 3.0,
+    "metric.mono_depth": 44.4,
+    "recon.gsplat": 271.3,
+    "recon.splat_depth": 3.9,
+    "segment.florence_sam2": 47.5,
+    "assets.hull_visible": 1.3,
+    "physics.table": 0.1,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 8.6,
+    "demos.openarm_pick": 9.0
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 5,
+     "frames": 5,
+     "points": 281,
+     "mean_reprojection_error_px": 0.24565625000283903,
+     "camera_model": "PINHOLE",
+     "focal_px": 466.8937887102078,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.14864719887395605,
+     "ratio_mad_rel": 0.038364375344116845,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.17127967985588133,
+      0.6599608093394868
+     ],
+     "up_correction_deg": 3.4992462280969168,
+     "ruler_correction": 0.897917827300353
+    },
+    "recon.gsplat": {
+     "fit_seconds": 266.78534772398416,
+     "n_gaussians": 344060,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 5,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 344060,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.0062328104177610715,
+      "metric_depth": 0.023856930543636433
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 5,
+     "found_per_label": {
+      "wooden table": 5,
+      "red tin": 5,
+      "blue mug": 5,
+      "green box": 5,
+      "yellow block": 5
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.7107
+      ]
+     ],
+     "metric_planes_m": [
+      0.1713,
+      0.66
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 5.026985417096106e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "right",
+     "target_reachable": false,
+     "grasp_tilt_deg": null,
+     "reach_coverage": {
+      "left": 0.16666666666666666,
+      "right": 0.26666666666666666,
+      "either": 0.4
+     },
+     "reach_points": 30,
+     "reach_seconds": 5.9,
+     "settle_s": 2.0,
+     "object_drift_max_m": 5.026969358674049e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.0001231211728176529,
+     "pedestal_z_m": 0.2637170820236222,
+     "table_z_m": 0.7107170820236222,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 2,
+     "success_rate": 0.2,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "unreachable": 8,
+      "success": 2
+     },
+     "lift_m_mean": 0.0189052515754607,
+     "seconds": 8.9,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 5,
+    "camera_rmse_mm": 1.155096560844419,
+    "size_error": -0.018993942945351283,
+    "tilt_deg": 5.6459323994093165
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.1823222,
+      1.15802514,
+      0.71071709
+     ],
+     "position": [
+      -0.029013138927406645,
+      -0.03767498360747812,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "green_box": {
+     "size_m": [
+      0.12270134,
+      0.1249473,
+      0.05150498
+     ],
+     "position": [
+      -0.16653435320418858,
+      -0.14796292892434404,
+      0.710717093068939
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.07531842,
+      0.10331224,
+      0.11354396
+     ],
+     "position": [
+      0.034342371181544706,
+      -0.12113342975363939,
+      0.710717093068939
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.08904726,
+      0.0772323,
+      0.10611398
+     ],
+     "position": [
+      -0.07020236267526461,
+      0.15111888224332082,
+      0.710717093068939
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.09559822,
+      0.10022488,
+      0.06150868
+     ],
+     "position": [
+      0.2422021152723021,
+      -0.030961414419912736,
+      0.710717093068939
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.02928290999999994,
+    "tin_size": 0.03331223999999999,
+    "object_distances": 0.007815573098391565,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 5,
+   "draw": 1,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.vggt": 37.7,
+    "metric.mono_depth": 8.3,
+    "recon.gsplat": 272.0,
+    "recon.splat_depth": 3.8,
+    "segment.florence_sam2": 49.1,
+    "assets.hull_visible": 1.4,
+    "physics.table": 0.1,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 8.9,
+    "demos.openarm_pick": 8.9
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 5,
+     "registered": 5,
+     "network": {
+      "seconds": 1.1460967063903809,
+      "peak_gpu_gib": 7.416019916534424,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 14.625731468200684,
+     "photos_without_partner": [],
+     "refined": true,
+     "refinement": {
+      "reason": "accepted",
+      "pairs": 10,
+      "points": 287,
+      "error_px_rounds": [
+       0.1520546739356069,
+       0.15387653082121067,
+       0.15387653092029582
+      ],
+      "well_observed": 5,
+      "seconds": {
+       "features": 0.2897782325744629,
+       "matching": 0.2917213439941406,
+       "adjustment": 0.40519285202026367
+      },
+      "num_threads": 16
+     },
+     "points": 287,
+     "median_error_px": 0.15387653092029582,
+     "focal_px": 466.3217112848725,
+     "seconds": 36.22429323196411
+    },
+    "metric.mono_depth": {
+     "scale": 2.8813742387348817,
+     "ratio_mad_rel": 0.04088539967557491,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.1467008891766306,
+      0.6442151207191986
+     ],
+     "up_correction_deg": 3.4620182633503473,
+     "ruler_correction": 0.9005937395369271
+    },
+    "recon.gsplat": {
+     "fit_seconds": 268.51294195099035,
+     "n_gaussians": 344553,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 5,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 344553,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.0053495851626175735,
+      "metric_depth": 0.023413389605440454
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 5,
+     "found_per_label": {
+      "wooden table": 5,
+      "red tin": 5,
+      "blue mug": 5,
+      "green box": 5,
+      "yellow block": 5
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6867
+      ]
+     ],
+     "metric_planes_m": [
+      0.1467,
+      0.6442
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 6.609172136142273e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "right",
+     "target_reachable": false,
+     "grasp_tilt_deg": null,
+     "reach_coverage": {
+      "left": 0.1,
+      "right": 0.26666666666666666,
+      "either": 0.3
+     },
+     "reach_points": 30,
+     "reach_seconds": 6.5,
+     "settle_s": 2.0,
+     "object_drift_max_m": 6.609422069505546e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319867253585137,
+     "pedestal_z_m": 0.2397469549179091,
+     "table_z_m": 0.686746954917909,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 2,
+     "success_rate": 0.2,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "unreachable": 8,
+      "success": 2
+     },
+     "lift_m_mean": 0.019834683001369903,
+     "seconds": 8.8,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 5,
+    "camera_rmse_mm": 1.1179396127921857,
+    "size_error": -0.01831607088253351,
+    "tilt_deg": 5.388038513599002
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.18584448,
+      1.15686964,
+      0.68674694
+     ],
+     "position": [
+      0.01706214907938497,
+      -0.03885115431517083,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "green_box": {
+     "size_m": [
+      0.1294934,
+      0.12998838,
+      0.05277875
+     ],
+     "position": [
+      0.08332962590953147,
+      -0.201797227842538,
+      0.6867469412684304
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.08634056,
+      0.07041888,
+      0.11571634
+     ],
+     "position": [
+      0.12761035254578415,
+      -0.010238192115331612,
+      0.6867469412684304
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.08128032,
+      0.0850899,
+      0.10577845
+     ],
+     "position": [
+      -0.17174590799494593,
+      -0.020484565419591094,
+      0.6867469412684304
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.09753188,
+      0.11989214,
+      0.06083645
+     ],
+     "position": [
+      0.10847598608889597,
+      0.21537728256895494,
+      0.6867469412684304
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.05325305999999996,
+    "tin_size": 0.01634055999999999,
+    "object_distances": 0.010799343162200492,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 5,
+   "draw": 2,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 2.4,
+    "metric.mono_depth": 40.3,
+    "recon.gsplat": 279.4,
+    "recon.splat_depth": 3.6,
+    "segment.florence_sam2": 44.5,
+    "assets.hull_visible": 1.2,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 10.0,
+    "demos.openarm_pick": 8.5
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 5,
+     "frames": 5,
+     "points": 275,
+     "mean_reprojection_error_px": 0.27602898749535654,
+     "camera_model": "PINHOLE",
+     "focal_px": 470.589684585233,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.16456278627364085,
+     "ratio_mad_rel": 0.022426271287350596,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.06015389263500448,
+      0.11294800118007853,
+      0.6726182881903553
+     ],
+     "up_correction_deg": 3.1327113786763907,
+     "ruler_correction": 0.908259764601949
+    },
+    "recon.gsplat": {
+     "fit_seconds": 274.2865008719964,
+     "n_gaussians": 349227,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 5,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 349227,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.005465698096233406,
+      "metric_depth": 0.008899748096694188
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 5,
+     "found_per_label": {
+      "wooden table": 5,
+      "red tin": 5,
+      "blue mug": 5,
+      "green box": 5,
+      "yellow block": 5
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6841
+      ]
+     ],
+     "metric_planes_m": [
+      0.0602,
+      0.1129,
+      0.6726
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 5.2348292889708046e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.22857142857142856,
+      "right": 0.14285714285714285,
+      "either": 0.3142857142857143
+     },
+     "reach_points": 35,
+     "reach_seconds": 7.3,
+     "settle_s": 2.0,
+     "object_drift_max_m": 5.234280863235241e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319822588202634,
+     "pedestal_z_m": 0.23705848741531454,
+     "table_z_m": 0.6840584874153145,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 2,
+     "success_rate": 0.2,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 2,
+      "unreachable": 8
+     },
+     "lift_m_mean": 0.012804347297337837,
+     "seconds": 8.4,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 5,
+    "camera_rmse_mm": 6.5278659646924755,
+    "size_error": 0.10487819804049492,
+    "tilt_deg": 1.4246180454584119
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.92253274,
+      1.15387212,
+      0.68405849
+     ],
+     "position": [
+      -0.03158118960064049,
+      -0.06160918891150846,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "red_tin": {
+     "size_m": [
+      0.11229406,
+      0.15590134,
+      0.10513313
+     ],
+     "position": [
+      -0.10571876558931881,
+      -0.10217072583250908,
+      0.6840584889378534
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.11924028,
+      0.22738328,
+      0.05699231
+     ],
+     "position": [
+      -0.2236943967518334,
+      0.07381205082419973,
+      0.6840584889378534
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.11415138,
+      0.15094078,
+      0.09740871
+     ],
+     "position": [
+      0.10507039294385945,
+      0.10330387528030083,
+      0.6840584889378534
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.10111826,
+      0.09174506,
+      0.03308171
+     ],
+     "position": [
+      0.06147255812351715,
+      -0.3022207182076995,
+      0.6840584889378534
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.05594151000000003,
+    "tin_size": 0.08590133999999999,
+    "object_distances": 0.01813483906799802,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 5,
+   "draw": 2,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.vggt": 37.4,
+    "metric.mono_depth": 8.2,
+    "recon.gsplat": 275.9,
+    "recon.splat_depth": 3.7,
+    "segment.florence_sam2": 44.9,
+    "assets.hull_visible": 1.4,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 9.9,
+    "demos.openarm_pick": 9.6
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 5,
+     "registered": 5,
+     "network": {
+      "seconds": 1.1047987937927246,
+      "peak_gpu_gib": 7.416019916534424,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 10.986560821533203,
+     "photos_without_partner": [],
+     "refined": true,
+     "refinement": {
+      "reason": "accepted",
+      "pairs": 10,
+      "points": 270,
+      "error_px_rounds": [
+       0.158973204982307,
+       0.16625673564868926,
+       0.16559415598500982
+      ],
+      "well_observed": 5,
+      "seconds": {
+       "features": 0.2687036991119385,
+       "matching": 0.21890926361083984,
+       "adjustment": 0.37403273582458496
+      },
+      "num_threads": 16
+     },
+     "points": 270,
+     "median_error_px": 0.16559415598500982,
+     "focal_px": 467.2857087682959,
+     "seconds": 36.1026656627655
+    },
+    "metric.mono_depth": {
+     "scale": 2.933834395024169,
+     "ratio_mad_rel": 0.023255648394384994,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.6322825462948661
+     ],
+     "up_correction_deg": 3.329934202533505,
+     "ruler_correction": 0.9105412598111599
+    },
+    "recon.gsplat": {
+     "fit_seconds": 272.60181015799753,
+     "n_gaussians": 342137,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 5,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 342137,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.004821986886981042,
+      "metric_depth": 0.0061304958010869465
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 5,
+     "found_per_label": {
+      "wooden table": 5,
+      "red tin": 5,
+      "blue mug": 5,
+      "green box": 5,
+      "yellow block": 5
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6267
+      ]
+     ],
+     "metric_planes_m": [
+      0.6323
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.995099138505188e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": false,
+     "grasp_tilt_deg": null,
+     "reach_coverage": {
+      "left": 0.2,
+      "right": 0.08571428571428572,
+      "either": 0.2571428571428571
+     },
+     "reach_points": 35,
+     "reach_seconds": 7.3,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.9950951717444736e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319878038979937,
+     "pedestal_z_m": 0.17972382593155056,
+     "table_z_m": 0.6267238259315505,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 3,
+     "success_rate": 0.3,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "unreachable": 7,
+      "success": 3
+     },
+     "lift_m_mean": 0.027488444223204865,
+     "seconds": 9.5,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 5,
+    "camera_rmse_mm": 1.494785493999152,
+    "size_error": 0.012453710524970907,
+    "tilt_deg": 2.8700544070597345
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.26498454,
+      1.24389428,
+      0.62672381
+     ],
+     "position": [
+      -0.016323799377543358,
+      -0.010813158365518327,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "red_tin": {
+     "size_m": [
+      0.07815846,
+      0.07081086,
+      0.1248582
+     ],
+     "position": [
+      0.05639990307835416,
+      -0.13429062142341744,
+      0.6267238129089929
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.1377884,
+      0.11573556,
+      0.07732748
+     ],
+     "position": [
+      -0.16428953767674292,
+      -0.14924255687609111,
+      0.6267238129089929
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.08786592,
+      0.10768242,
+      0.11996251
+     ],
+     "position": [
+      -0.04520304534694802,
+      0.14205491900035933,
+      0.6267238129089929
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.08678124,
+      0.0806566,
+      0.0466041
+     ],
+     "position": [
+      0.27368396442540377,
+      -0.06334539072853007,
+      0.6267238129089929
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.11327619,
+    "tin_size": 0.008158459999999992,
+    "object_distances": 0.0047278400436679595,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 9,
+   "draw": 0,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.2,
+    "poses.colmap": 1.3,
+    "metric.mono_depth": 8.7,
+    "recon.gsplat": 293.4,
+    "recon.splat_depth": 4.3,
+    "segment.florence_sam2": 34.8,
+    "assets.hull_visible": 1.6,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 9.1,
+    "demos.openarm_pick": 14.0
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 9,
+     "frames": 9,
+     "points": 787,
+     "mean_reprojection_error_px": 0.30085544229599304,
+     "camera_model": "PINHOLE",
+     "focal_px": 468.61955274514264,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.1406208399119973,
+     "ratio_mad_rel": 0.04260940235449556,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.06269080825568007,
+      0.15184778000679988,
+      0.6999957007726126
+     ],
+     "up_correction_deg": 4.320712352068203,
+     "ruler_correction": 0.8551978538053976
+    },
+    "recon.gsplat": {
+     "fit_seconds": 289.82679360196926,
+     "n_gaussians": 369636,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 9,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 369636,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.007816772590307655,
+      "metric_depth": 0.021222428690549546
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 9,
+     "found_per_label": {
+      "wooden table": 9,
+      "red tin": 9,
+      "blue mug": 9,
+      "green box": 9,
+      "yellow block": 9
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6558
+      ]
+     ],
+     "metric_planes_m": [
+      0.0627,
+      0.1518,
+      0.7
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 5.4050284146462225e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.2916666666666667,
+      "right": 0.16666666666666666,
+      "either": 0.375
+     },
+     "reach_points": 24,
+     "reach_seconds": 7.0,
+     "settle_s": 2.0,
+     "object_drift_max_m": 5.404965341438817e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.0001231212692500705,
+     "pedestal_z_m": 0.20879396486282453,
+     "table_z_m": 0.6557939648628245,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 10,
+     "success_rate": 1.0,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 10
+     },
+     "lift_m_mean": 0.09277417727633942,
+     "seconds": 14.0,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 9,
+    "camera_rmse_mm": 1.8726901011951431,
+    "size_error": -0.062312901716671476,
+    "tilt_deg": 3.9487790849428235
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.97263376,
+      1.1064522,
+      0.65579399
+     ],
+     "position": [
+      0.004838191966642702,
+      -0.007468046572110643,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.07879062,
+      0.07407776,
+      0.09531579
+     ],
+     "position": [
+      -0.14140919395295617,
+      -0.11969613390939116,
+      0.6557939856093584
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.1078417,
+      0.1332032,
+      0.06979672
+     ],
+     "position": [
+      0.14598831354494526,
+      -0.14308434108868062,
+      0.6557939856093584
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.06708492,
+      0.07009972,
+      0.12606219
+     ],
+     "position": [
+      0.07563077045550745,
+      0.0392837348052556,
+      0.6557939856093584
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.06306892,
+      0.05383314,
+      0.06685981
+     ],
+     "position": [
+      -0.05233482647618326,
+      0.21250266535887985,
+      0.6557939856093584
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.08420600999999994,
+    "tin_size": 0.006062189999999995,
+    "object_distances": 0.02487462242017895,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 9,
+   "draw": 0,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.2,
+    "poses.vggt": 9.3,
+    "metric.mono_depth": 9.5,
+    "recon.gsplat": 288.1,
+    "recon.splat_depth": 4.2,
+    "segment.florence_sam2": 33.7,
+    "assets.hull_visible": 1.4,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 9.1,
+    "demos.openarm_pick": 13.4
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 9,
+     "registered": 9,
+     "network": {
+      "seconds": 0.7195611000061035,
+      "peak_gpu_gib": 8.238280773162842,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 0.5833333333333334,
+     "in_doubt": false,
+     "confidence": 3.777620315551758,
+     "photos_without_partner": [],
+     "refined": false,
+     "refinement": {
+      "reason": "only 7 of 9 frames have enough observations",
+      "pairs": 36,
+      "points": 634,
+      "error_px_rounds": [
+       0.15877150375798096,
+       0.157241529117928,
+       0.17407080126064445
+      ],
+      "well_observed": 7,
+      "seconds": {
+       "features": 0.37513160705566406,
+       "matching": 0.39223623275756836,
+       "adjustment": 1.5114765167236328
+      },
+      "num_threads": 16
+     },
+     "points": 19240,
+     "median_error_px": 0.22093738747890812,
+     "focal_px": 452.0799142997531,
+     "seconds": 8.63553762435913
+    },
+    "metric.mono_depth": {
+     "scale": 2.630036190505054,
+     "ratio_mad_rel": 0.045919659401312894,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.09407151623084564,
+      0.17553699908016807,
+      0.771650548450518
+     ],
+     "up_correction_deg": 5.288042187004394,
+     "ruler_correction": 0.8770351837249734
+    },
+    "recon.gsplat": {
+     "fit_seconds": 284.51115052599926,
+     "n_gaussians": 429146,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 9,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 429146,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.020235278223785128,
+      "metric_depth": 0.018505082115887358
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 9,
+     "found_per_label": {
+      "wooden table": 9,
+      "red tin": 9,
+      "blue mug": 9,
+      "green box": 9,
+      "yellow block": 9
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.7886
+      ]
+     ],
+     "metric_planes_m": [
+      0.0941,
+      0.1755,
+      0.7717
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.6329030085192355e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.32142857142857145,
+      "right": 0.17857142857142858,
+      "either": 0.39285714285714285
+     },
+     "reach_points": 28,
+     "reach_seconds": 6.7,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.6328837947339596e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012312120855417774,
+     "pedestal_z_m": 0.3416280417442329,
+     "table_z_m": 0.7886280417442328,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 0,
+     "success_rate": 0.0,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "not_lifted": 10
+     },
+     "lift_m_mean": -0.023101713757661946,
+     "seconds": 13.4,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 9,
+    "camera_rmse_mm": 450.35567818005217,
+    "size_error": 0.9623006020618965,
+    "tilt_deg": 130.21058701767015
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.9949374,
+      1.16949196,
+      0.78862802
+     ],
+     "position": [
+      -0.20722731453390383,
+      0.3616200180602879,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.07984672,
+      0.13800804,
+      0.11663365
+     ],
+     "position": [
+      -0.23160068455838062,
+      0.16526595902851493,
+      0.7886280180558305
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.08777284,
+      0.17169726,
+      0.09888234
+     ],
+     "position": [
+      -0.00026457395561430355,
+      0.34047167467987893,
+      0.7886280180558305
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.07450434,
+      0.18601504,
+      0.13514848
+     ],
+     "position": [
+      -0.1916461331200549,
+      0.44408602593464447,
+      0.7886280180558305
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.09504198,
+      0.16772152,
+      0.083405
+     ],
+     "position": [
+      -0.4119932316206512,
+      0.48781362504532855,
+      0.7886280180558305
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.048628019999999994,
+    "tin_size": 0.11601503999999999,
+    "object_distances": 0.00975725588763951,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 9,
+   "draw": 1,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 1.9,
+    "metric.mono_depth": 8.9,
+    "recon.gsplat": 287.1,
+    "recon.splat_depth": 4.2,
+    "segment.florence_sam2": 30.5,
+    "assets.hull_visible": 1.7,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 9.3,
+    "demos.openarm_pick": 9.2
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 9,
+     "frames": 9,
+     "points": 1019,
+     "mean_reprojection_error_px": 0.3032915684267701,
+     "camera_model": "PINHOLE",
+     "focal_px": 467.3801101841126,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.14948041635103612,
+     "ratio_mad_rel": 0.03918602089041495,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.06641398531023035,
+      0.18506872788174777,
+      0.7209493496530754
+     ],
+     "up_correction_deg": 5.270479260206479,
+     "ruler_correction": 0.9087137523631218
+    },
+    "recon.gsplat": {
+     "fit_seconds": 283.47933987301076,
+     "n_gaussians": 360858,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 9,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 360858,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.01203904688748239,
+      "metric_depth": 0.025059791161964395
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 9,
+     "found_per_label": {
+      "wooden table": 9,
+      "red tin": 9,
+      "blue mug": 9,
+      "green box": 9,
+      "yellow block": 9
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.7414
+      ]
+     ],
+     "metric_planes_m": [
+      0.0664,
+      0.1851,
+      0.7209
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.900686226911156e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": false,
+     "grasp_tilt_deg": null,
+     "reach_coverage": {
+      "left": 0.23333333333333334,
+      "right": 0.06666666666666667,
+      "either": 0.26666666666666666
+     },
+     "reach_points": 30,
+     "reach_seconds": 6.9,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.900849342295338e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012312103922096362,
+     "pedestal_z_m": 0.2944002418518076,
+     "table_z_m": 0.7414002418518075,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 2,
+     "success_rate": 0.2,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "unreachable": 8,
+      "success": 2
+     },
+     "lift_m_mean": 0.019089400428267657,
+     "seconds": 9.1,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 9,
+    "camera_rmse_mm": 1.0768701084916412,
+    "size_error": -0.022229758737267957,
+    "tilt_deg": 5.481997077101937
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.09933214,
+      1.01846404,
+      0.74140023
+     ],
+     "position": [
+      -0.00539637924355707,
+      0.0006056200313420135,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.0753669,
+      0.06130048,
+      0.06630077
+     ],
+     "position": [
+      0.2583170346262021,
+      0.06993430336809009,
+      0.7414002311995254
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.1179858,
+      0.10479104,
+      0.05178329
+     ],
+     "position": [
+      -0.11607322928326193,
+      -0.13166325224024633,
+      0.7414002311995254
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.06670042,
+      0.05856732,
+      0.11669147
+     ],
+     "position": [
+      0.07531004252322623,
+      -0.06169886411767572,
+      0.7414002311995254
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.08428308,
+      0.06443062,
+      0.10638202
+     ],
+     "position": [
+      -0.08401585844686348,
+      0.17325965583508285,
+      0.7414002311995254
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.0014002300000000023,
+    "tin_size": 0.011432680000000008,
+    "object_distances": 0.011009494307152104,
+    "right": true
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 9,
+   "draw": 1,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.vggt": 10.6,
+    "metric.mono_depth": 9.4,
+    "recon.gsplat": 294.8,
+    "recon.splat_depth": 4.0,
+    "segment.florence_sam2": 26.2,
+    "assets.hull_visible": 1.7,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 9.2,
+    "demos.openarm_pick": 10.6
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 9,
+     "registered": 9,
+     "network": {
+      "seconds": 0.8701968193054199,
+      "peak_gpu_gib": 8.238280773162842,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 16.270559310913086,
+     "photos_without_partner": [],
+     "refined": true,
+     "refinement": {
+      "reason": "accepted",
+      "pairs": 36,
+      "points": 1034,
+      "error_px_rounds": [
+       0.17884803296245844,
+       0.1800981195179585,
+       0.18009811953222288
+      ],
+      "well_observed": 9,
+      "seconds": {
+       "features": 0.2725105285644531,
+       "matching": 0.307513952255249,
+       "adjustment": 2.3489716053009033
+      },
+      "num_threads": 16
+     },
+     "points": 1034,
+     "median_error_px": 0.18009811953222288,
+     "focal_px": 466.62429806766966,
+     "seconds": 9.935354232788086
+    },
+    "metric.mono_depth": {
+     "scale": 2.958765095785631,
+     "ratio_mad_rel": 0.03853707740130502,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.11972438834027699,
+      0.6677737035467122
+     ],
+     "up_correction_deg": 5.178343468780147,
+     "ruler_correction": 0.9095039560062066
+    },
+    "recon.gsplat": {
+     "fit_seconds": 291.2583556139725,
+     "n_gaussians": 356606,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 9,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 356606,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.010927074085603092,
+      "metric_depth": 0.023447989400201118
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 9,
+     "found_per_label": {
+      "wooden table": 9,
+      "red tin": 9,
+      "blue mug": 9,
+      "green box": 9,
+      "yellow block": 9
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.68
+      ]
+     ],
+     "metric_planes_m": [
+      0.1197,
+      0.6678
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.6355728637913275e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.26666666666666666,
+      "right": 0.1,
+      "either": 0.3
+     },
+     "reach_points": 30,
+     "reach_seconds": 7.0,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.650161435048537e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319839745367211,
+     "pedestal_z_m": 0.23295029687881608,
+     "table_z_m": 0.679950296878816,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 3,
+     "success_rate": 0.3,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "unreachable": 6,
+      "not_lifted": 1,
+      "success": 3
+     },
+     "lift_m_mean": 0.026680222941243902,
+     "seconds": 10.5,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 9,
+    "camera_rmse_mm": 0.5593973287720863,
+    "size_error": -0.026786919453643532,
+    "tilt_deg": 5.2567815037049215
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.14635164,
+      1.1166179,
+      0.6799503
+     ],
+     "position": [
+      -0.005514243817320241,
+      -0.004331384858173193,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.06585834,
+      0.10671304,
+      0.06259678
+     ],
+     "position": [
+      0.06215699801081748,
+      0.26313510737845847,
+      0.6799502952895348
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.11605762,
+      0.12564866,
+      0.05154694
+     ],
+     "position": [
+      0.053745010912723254,
+      -0.1606606042465239,
+      0.6799502952895348
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.06630836,
+      0.06141402,
+      0.11588498
+     ],
+     "position": [
+      0.08518187329203386,
+      0.030927486720218722,
+      0.6799502952895348
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.0845801,
+      0.08834836,
+      0.10821174
+     ],
+     "position": [
+      -0.2055660972820284,
+      0.0197401932421562,
+      0.6799502952895348
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.060049699999999984,
+    "tin_size": 0.008585980000000007,
+    "object_distances": 0.008118757582597677,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 9,
+   "draw": 2,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 1.7,
+    "metric.mono_depth": 8.9,
+    "recon.gsplat": 262.5,
+    "recon.splat_depth": 4.2,
+    "segment.florence_sam2": 39.3,
+    "assets.hull_visible": 1.9,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 7.3,
+    "demos.openarm_pick": 11.3
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 9,
+     "frames": 9,
+     "points": 902,
+     "mean_reprojection_error_px": 0.2933433979342758,
+     "camera_model": "PINHOLE",
+     "focal_px": 468.57103881084885,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.1492710125160838,
+     "ratio_mad_rel": 0.031027556688218844,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.09552688182230917,
+      0.6536186650965029
+     ],
+     "up_correction_deg": 3.9204494926253726,
+     "ruler_correction": 0.9071928486189721
+    },
+    "recon.gsplat": {
+     "fit_seconds": 258.81199914298486,
+     "n_gaussians": 352271,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 9,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 352271,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.0059315703335050905,
+      "metric_depth": 0.013002274071470473
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 9,
+     "found_per_label": {
+      "wooden table": 9,
+      "red tin": 9,
+      "blue mug": 9,
+      "green box": 9,
+      "yellow block": 9
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6562
+      ]
+     ],
+     "metric_planes_m": [
+      0.0955,
+      0.6536
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 5.681707996262985e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.3,
+      "right": 0.1,
+      "either": 0.3
+     },
+     "reach_points": 30,
+     "reach_seconds": 5.6,
+     "settle_s": 2.0,
+     "object_drift_max_m": 5.681935090039569e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319829189122444,
+     "pedestal_z_m": 0.2091554074287424,
+     "table_z_m": 0.6561554074287423,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 6,
+     "success_rate": 0.6,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 6,
+      "unreachable": 4
+     },
+     "lift_m_mean": 0.04981668662185921,
+     "seconds": 11.2,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 9,
+    "camera_rmse_mm": 1.1726236285406446,
+    "size_error": 0.0033277640269782083,
+    "tilt_deg": 2.2273886433301673
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.83665296,
+      1.04713886,
+      0.65615538
+     ],
+     "position": [
+      0.024277683576242437,
+      0.007239521899252366,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "red_tin": {
+     "size_m": [
+      0.07388946,
+      0.06590822,
+      0.12460352
+     ],
+     "position": [
+      -0.030447132544392352,
+      -0.12079583195923149,
+      0.6561553750331892
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.0873877,
+      0.10875196,
+      0.06587046
+     ],
+     "position": [
+      -0.18966237792168877,
+      0.015766257411955698,
+      0.6561553750331892
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.07891476,
+      0.11279132,
+      0.11737431
+     ],
+     "position": [
+      0.09267295545839366,
+      0.13557216451037557,
+      0.6561553750331892
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.06756196,
+      0.07045028,
+      0.05808348
+     ],
+     "position": [
+      0.1788978723815748,
+      -0.2256908399172018,
+      0.6561553750331892
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.08384462000000004,
+    "tin_size": 0.00460352,
+    "object_distances": 0.003890804750261887,
+    "right": false
+   }
+  },
+  {
+   "kind": "side",
+   "photos": 9,
+   "draw": 2,
+   "poses": "poses.vggt",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.vggt": 12.0,
+    "metric.mono_depth": 9.1,
+    "recon.gsplat": 281.9,
+    "recon.splat_depth": 4.1,
+    "segment.florence_sam2": 26.5,
+    "assets.hull_visible": 1.8,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.3,
+    "robot.openarm": 9.5,
+    "demos.openarm_pick": 12.9
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.vggt": {
+     "frames": 9,
+     "registered": 9,
+     "network": {
+      "seconds": 0.932668924331665,
+      "peak_gpu_gib": 8.238280773162842,
+      "gpu": "NVIDIA A100 80GB PCIe"
+     },
+     "weights": "facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9",
+     "agreement": 1.0,
+     "in_doubt": false,
+     "confidence": 12.621088027954102,
+     "photos_without_partner": [],
+     "refined": true,
+     "refinement": {
+      "reason": "accepted",
+      "pairs": 36,
+      "points": 886,
+      "error_px_rounds": [
+       0.16813290973445338,
+       0.17042449282525515,
+       0.1704245185865254
+      ],
+      "well_observed": 9,
+      "seconds": {
+       "features": 0.2885165214538574,
+       "matching": 0.17853403091430664,
+       "adjustment": 2.242737054824829
+      },
+      "num_threads": 16
+     },
+     "points": 886,
+     "median_error_px": 0.1704245185865254,
+     "focal_px": 467.4281024900063,
+     "seconds": 11.29192304611206
+    },
+    "metric.mono_depth": {
+     "scale": 2.8980788496038103,
+     "ratio_mad_rel": 0.03205703665423736,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.6606860601675095
+     ],
+     "up_correction_deg": 4.1842060166096005,
+     "ruler_correction": 0.9060627964370628
+    },
+    "recon.gsplat": {
+     "fit_seconds": 278.41835139499744,
+     "n_gaussians": 349275,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 9,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 349275,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.005583650231212649,
+      "metric_depth": 0.012820864026900206
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 9,
+     "found_per_label": {
+      "wooden table": 9,
+      "red tin": 9,
+      "blue mug": 9,
+      "green box": 9,
+      "yellow block": 9
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6653
+      ]
+     ],
+     "metric_planes_m": [
+      0.6607
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.418454141962147e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.2857142857142857,
+      "right": 0.2,
+      "either": 0.42857142857142855
+     },
+     "reach_points": 35,
+     "reach_seconds": 7.2,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.418436199251609e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.0001231209144032519,
+     "pedestal_z_m": 0.21827140140533596,
+     "table_z_m": 0.6652714014053359,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 9,
+     "success_rate": 0.9,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "unreachable": 1,
+      "success": 9
+     },
+     "lift_m_mean": 0.08539920401870732,
+     "seconds": 12.8,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 9,
+    "camera_rmse_mm": 0.6850806885448203,
+    "size_error": -0.012348342555007163,
+    "tilt_deg": 2.643246836204315
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.22566576,
+      1.17812688,
+      0.6652714
+     ],
+     "position": [
+      -0.00046045165243446817,
+      0.0351906038514872,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "red_tin": {
+     "size_m": [
+      0.08127148,
+      0.05369608,
+      0.12400933
+     ],
+     "position": [
+      0.055504058316356464,
+      -0.1065127238167295,
+      0.6652713970679237
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.13701612,
+      0.11886404,
+      0.06748398
+     ],
+     "position": [
+      -0.15667681128302113,
+      -0.12064679506803655,
+      0.6652713970679237
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.09010248,
+      0.10227104,
+      0.11937447
+     ],
+     "position": [
+      -0.04880217501635428,
+      0.16249977390977233,
+      0.6652713970679237
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.07325926,
+      0.06887292,
+      0.0590286
+     ],
+     "position": [
+      0.2758714322364272,
+      -0.022331806463849246,
+      0.6652713970679237
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.07472860000000003,
+    "tin_size": 0.016303920000000006,
+    "object_distances": 0.0035339821142480188,
+    "right": false
+   }
+  },
+  {
+   "kind": "walk",
+   "photos": 17,
+   "draw": 0,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 3.1,
+    "metric.mono_depth": 10.2,
+    "recon.gsplat": 205.2,
+    "recon.splat_depth": 4.5,
+    "segment.florence_sam2": 91.2,
+    "assets.hull_visible": 2.2,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.4,
+    "robot.openarm": 10.7,
+    "demos.openarm_pick": 13.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 17,
+     "frames": 17,
+     "points": 1711,
+     "mean_reprojection_error_px": 0.32017365231859846,
+     "camera_model": "PINHOLE",
+     "focal_px": 465.8914916293374,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.2700578192300977,
+     "ratio_mad_rel": 0.04115043394458266,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.10894940983633128,
+      0.652975336844899
+     ],
+     "up_correction_deg": 1.7185544016860035,
+     "ruler_correction": 0.8496706295445121
+    },
+    "recon.gsplat": {
+     "fit_seconds": 201.13688571297098,
+     "n_gaussians": 414844,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 414844,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.009391194792107007,
+      "metric_depth": 0.020689282645899164
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "wooden table": 17,
+      "red tin": 17,
+      "blue mug": 17,
+      "green box": 17,
+      "yellow block": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6175
+      ]
+     ],
+     "metric_planes_m": [
+      0.1089,
+      0.653
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.886112934815854e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.3333333333333333,
+      "right": 0.16666666666666666,
+      "either": 0.4166666666666667
+     },
+     "reach_points": 24,
+     "reach_seconds": 6.0,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.88687756684814e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012312125363211912,
+     "pedestal_z_m": 0.17052498149871897,
+     "table_z_m": 0.6175249814987189,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 10,
+     "success_rate": 1.0,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 10
+     },
+     "lift_m_mean": 0.09001682401468944,
+     "seconds": 13.0,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 17,
+    "camera_rmse_mm": 4.8666339208161045,
+    "size_error": -0.08129117179547551,
+    "tilt_deg": 2.1286472966998304
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.72298978,
+      0.8902043,
+      0.61752497
+     ],
+     "position": [
+      0.008697410770258818,
+      -0.025528927909186816,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "green_box": {
+     "size_m": [
+      0.09833518,
+      0.13981662,
+      0.05936689
+     ],
+     "position": [
+      -0.1671503482800281,
+      0.041650668622241205,
+      0.6175249662244404
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.0692544,
+      0.08966452,
+      0.11916996
+     ],
+     "position": [
+      -0.04325536848783096,
+      -0.10296629543743085,
+      0.6175249662244404
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.08440236,
+      0.10017258,
+      0.09586771
+     ],
+     "position": [
+      0.11093937104926771,
+      0.11157151310359481,
+      0.6175249662244404
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.07129098,
+      0.0823701,
+      0.06290608
+     ],
+     "position": [
+      0.13332019584240584,
+      -0.2362370072222142,
+      0.6175249662244404
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.12247503000000004,
+    "tin_size": 0.01966451999999999,
+    "object_distances": 0.0246911468120847,
+    "right": false
+   }
+  },
+  {
+   "kind": "walk",
+   "photos": 17,
+   "draw": 0,
+   "poses": "poses.vggt",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.vggt",
+   "why": "RuntimeError: two passes with different reference photos agree on only 2% of the photo pairs, so the camera path is a guess. Take more photos and use poses.colmap, or set on_doubt: keep"
+  },
+  {
+   "kind": "walk",
+   "photos": 17,
+   "draw": 1,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 3.3,
+    "metric.mono_depth": 10.4,
+    "recon.gsplat": 201.4,
+    "recon.splat_depth": 4.6,
+    "segment.florence_sam2": 94.8,
+    "assets.hull_visible": 2.1,
+    "physics.table": 0.1,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.4,
+    "robot.openarm": 10.8,
+    "demos.openarm_pick": 11.5
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 17,
+     "frames": 17,
+     "points": 1766,
+     "mean_reprojection_error_px": 0.29893818896842533,
+     "camera_model": "PINHOLE",
+     "focal_px": 466.5604269198759,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.27121233196933797,
+     "ratio_mad_rel": 0.04160696817246181,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.14000246624624024,
+      0.6412800923485905
+     ],
+     "up_correction_deg": 2.7727863706954885,
+     "ruler_correction": 0.8499754736797958
+    },
+    "recon.gsplat": {
+     "fit_seconds": 197.27961383399088,
+     "n_gaussians": 417371,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 417371,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.008698987360417158,
+      "metric_depth": 0.019597063150116157
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "wooden table": 17,
+      "red tin": 17,
+      "blue mug": 17,
+      "green box": 17,
+      "yellow block": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6233
+      ]
+     ],
+     "metric_planes_m": [
+      0.14,
+      0.6413
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.517555971952426e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.3333333333333333,
+      "right": 0.16666666666666666,
+      "either": 0.4166666666666667
+     },
+     "reach_points": 24,
+     "reach_seconds": 5.9,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.517695428320073e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012319858309739473,
+     "pedestal_z_m": 0.17628106164932345,
+     "table_z_m": 0.6232810616493234,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 8,
+     "success_rate": 0.8,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 8,
+      "unreachable": 2
+     },
+     "lift_m_mean": 0.07563870903409937,
+     "seconds": 11.4,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 17,
+    "camera_rmse_mm": 6.920073756204221,
+    "size_error": -0.07676817104595601,
+    "tilt_deg": 2.4556018283707806
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.7165762,
+      0.87592032,
+      0.62328105
+     ],
+     "position": [
+      0.020657788273352906,
+      -0.010797482542729775,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "green_box": {
+     "size_m": [
+      0.0926632,
+      0.11858078,
+      0.05396432
+     ],
+     "position": [
+      -0.16270577903584044,
+      0.028119911131652187,
+      0.62328104611672
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.0722879,
+      0.09859206,
+      0.11299444
+     ],
+     "position": [
+      -0.026174260632939095,
+      -0.08892809602852525,
+      0.62328104611672
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.08288558,
+      0.09714584,
+      0.08972244
+     ],
+     "position": [
+      0.10397057317754044,
+      0.13844714313704093,
+      0.62328104611672
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.07440682,
+      0.0801358,
+      0.05870242
+     ],
+     "position": [
+      0.1665418211697116,
+      -0.19596239677147964,
+      0.62328104611672
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.11671894999999999,
+    "tin_size": 0.02859205999999999,
+    "object_distances": 0.0298672992457491,
+    "right": false
+   }
+  },
+  {
+   "kind": "walk",
+   "photos": 17,
+   "draw": 1,
+   "poses": "poses.vggt",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.3
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.vggt",
+   "why": "RuntimeError: two passes with different reference photos agree on only 4% of the photo pairs, so the camera path is a guess. Take more photos and use poses.colmap, or set on_doubt: keep"
+  },
+  {
+   "kind": "walk",
+   "photos": 17,
+   "draw": 2,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 3.1,
+    "metric.mono_depth": 9.1,
+    "recon.gsplat": 87.2,
+    "recon.splat_depth": 4.3,
+    "segment.florence_sam2": 86.5,
+    "assets.hull_visible": 2.4,
+    "physics.table": 0.1,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.3,
+    "robot.openarm": 8.8,
+    "demos.openarm_pick": 11.5
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 17,
+     "frames": 17,
+     "points": 1715,
+     "mean_reprojection_error_px": 0.3434564026837361,
+     "camera_model": "PINHOLE",
+     "focal_px": 470.55258778634357,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.29549405918277033,
+     "ratio_mad_rel": 0.04698391273875425,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.08032076551162914,
+      0.6088388991922138
+     ],
+     "up_correction_deg": 2.3647227511074704,
+     "ruler_correction": 0.8623042122489908
+    },
+    "recon.gsplat": {
+     "fit_seconds": 83.59353295702022,
+     "n_gaussians": 412345,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "recon.splat_depth": {
+     "frames": 17,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 412345,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.009076420409740407,
+      "metric_depth": 0.02683083037472679
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 17,
+     "found_per_label": {
+      "wooden table": 17,
+      "red tin": 17,
+      "blue mug": 17,
+      "green box": 17,
+      "yellow block": 17
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.6104
+      ]
+     ],
+     "metric_planes_m": [
+      0.0803,
+      0.6088
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.580812999960842e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "left",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.26666666666666666,
+      "right": 0.1,
+      "either": 0.3
+     },
+     "reach_points": 30,
+     "reach_seconds": 5.8,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.580311997127187e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.0001231982688187916,
+     "pedestal_z_m": 0.1633964447975168,
+     "table_z_m": 0.6103964447975168,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 8,
+     "success_rate": 0.8,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 8,
+      "unreachable": 2
+     },
+     "lift_m_mean": 0.07934452462431105,
+     "seconds": 11.3,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 17,
+    "camera_rmse_mm": 8.055898534112192,
+    "size_error": -0.028482047431135138,
+    "tilt_deg": 1.9712608557210145
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.0308803,
+      1.10074708,
+      0.61039645
+     ],
+     "position": [
+      0.014651240598637538,
+      0.018739061519513878,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "green_box": {
+     "size_m": [
+      0.1153564,
+      0.14339608,
+      0.05410534
+     ],
+     "position": [
+      -0.13434609328292174,
+      0.15612938314211705,
+      0.6103964475789138
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.07939732,
+      0.08841132,
+      0.10904717
+     ],
+     "position": [
+      -0.07857900326506029,
+      -0.036755165394724065,
+      0.6103964475789138
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.0978873,
+      0.10484676,
+      0.10307856
+     ],
+     "position": [
+      0.15935048506997523,
+      0.09596029454617161,
+      0.6103964475789138
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.0740947,
+      0.07591152,
+      0.04591989
+     ],
+     "position": [
+      0.028134452229819487,
+      -0.2327256636964602,
+      0.6103964475789138
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.12960355,
+    "tin_size": 0.018411319999999995,
+    "object_distances": 0.01617340380867507,
+    "right": false
+   }
+  },
+  {
+   "kind": "walk",
+   "photos": 17,
+   "draw": 2,
+   "poses": "poses.vggt",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.2
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 17,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.vggt",
+   "why": "RuntimeError: two passes with different reference photos agree on only 23% of the photo pairs, so the camera path is a guess. Take more photos and use poses.colmap, or set on_doubt: keep"
+  },
+  {
+   "kind": "walk",
+   "photos": 5,
+   "draw": 0,
+   "poses": "poses.colmap",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.colmap",
+   "why": "RuntimeError: COLMAP registered no model"
+  },
+  {
+   "kind": "walk",
+   "photos": 5,
+   "draw": 0,
+   "poses": "poses.vggt",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.vggt",
+   "why": "RuntimeError: two passes with different reference photos agree on only 0% of the photo pairs, so the camera path is a guess. Take more photos and use poses.colmap, or set on_doubt: keep"
+  },
+  {
+   "kind": "walk",
+   "photos": 5,
+   "draw": 1,
+   "poses": "poses.colmap",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.colmap",
+   "why": "RuntimeError: COLMAP registered no model"
+  },
+  {
+   "kind": "walk",
+   "photos": 5,
+   "draw": 1,
+   "poses": "poses.vggt",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.vggt",
+   "why": "RuntimeError: two passes with different reference photos agree on only 20% of the photo pairs, so the camera path is a guess. Take more photos and use poses.colmap, or set on_doubt: keep"
+  },
+  {
+   "kind": "walk",
+   "photos": 5,
+   "draw": 2,
+   "poses": "poses.colmap",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.colmap",
+   "why": "RuntimeError: COLMAP registered no model"
+  },
+  {
+   "kind": "walk",
+   "photos": 5,
+   "draw": 2,
+   "poses": "poses.vggt",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 5,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.vggt",
+   "why": "RuntimeError: two passes with different reference photos agree on only 0% of the photo pairs, so the camera path is a guess. Take more photos and use poses.colmap, or set on_doubt: keep"
+  },
+  {
+   "kind": "walk",
+   "photos": 9,
+   "draw": 0,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 6.1,
+    "metric.mono_depth": 50.3,
+    "recon.gsplat": 217.0,
+    "recon.splat_depth": 4.7,
+    "segment.florence_sam2": 24.4,
+    "assets.hull_visible": 1.0,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 22.1,
+    "demos.openarm_pick": 32.2
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 4,
+     "frames": 9,
+     "points": 179,
+     "mean_reprojection_error_px": 0.25503896339562515,
+     "camera_model": "PINHOLE",
+     "focal_px": 471.2580656046457,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.20781165497179344,
+     "ratio_mad_rel": 0.054462389248215844,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.1870227545940999,
+      0.7976655808801983
+     ],
+     "up_correction_deg": 4.90949138032013,
+     "ruler_correction": 0.9375307195340995
+    },
+    "recon.gsplat": {
+     "fit_seconds": 211.4803494719672,
+     "n_gaussians": 358435,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "Tesla V100-SXM2-32GB"
+    },
+    "recon.splat_depth": {
+     "frames": 4,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 358435,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.007854769445841788,
+      "metric_depth": 0.008041392285131663
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 4,
+     "found_per_label": {
+      "wooden table": 4,
+      "red tin": 4,
+      "blue mug": 4,
+      "green box": 4,
+      "yellow block": 4
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.7921
+      ]
+     ],
+     "metric_planes_m": [
+      0.187,
+      0.7977
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 6.878661406254896e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "right",
+     "target_reachable": true,
+     "grasp_tilt_deg": 45.0,
+     "reach_coverage": {
+      "left": 0.14285714285714285,
+      "right": 0.22857142857142856,
+      "either": 0.3142857142857143
+     },
+     "reach_points": 35,
+     "reach_seconds": 16.7,
+     "settle_s": 2.0,
+     "object_drift_max_m": 6.800624531438972e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.0001231983958760452,
+     "pedestal_z_m": 0.34512528467178394,
+     "table_z_m": 0.792125284671784,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 10,
+     "success_rate": 1.0,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 10
+     },
+     "lift_m_mean": 0.09878166295476878,
+     "seconds": 32.1,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 4,
+    "camera_rmse_mm": 22.66024634179183,
+    "size_error": 0.26229690801009187,
+    "tilt_deg": 3.576001123893567
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.92803634,
+      1.14952808,
+      0.79212529
+     ],
+     "position": [
+      -0.10717514201636885,
+      -0.20888203335940614,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "red_tin": {
+     "size_m": [
+      0.16479216,
+      0.19100406,
+      0.07769779
+     ],
+     "position": [
+      -0.02652990285408746,
+      -0.22484324039518655,
+      0.7921252937231322
+     ],
+     "kind": "object"
+    },
+    "green_box": {
+     "size_m": [
+      0.18673228,
+      0.20052312,
+      0.05334462
+     ],
+     "position": [
+      -0.236787328858319,
+      -0.17005748746716937,
+      0.7921252937231322
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.13109974,
+      0.18525642,
+      0.063167
+     ],
+     "position": [
+      0.030164761085262115,
+      0.09972713512042863,
+      0.7921252937231322
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.04410388,
+      0.06193162,
+      0.02056307
+     ],
+     "position": [
+      0.1478166839428554,
+      -0.3437645369942502,
+      0.7921252937231322
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.05212528999999999,
+    "tin_size": 0.12100406,
+    "object_distances": 0.039013907922801266,
+    "right": false
+   }
+  },
+  {
+   "kind": "walk",
+   "photos": 9,
+   "draw": 0,
+   "poses": "poses.vggt",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.vggt",
+   "why": "RuntimeError: two passes with different reference photos agree on only 11% of the photo pairs, so the camera path is a guess. Take more photos and use poses.colmap, or set on_doubt: keep"
+  },
+  {
+   "kind": "walk",
+   "photos": 9,
+   "draw": 1,
+   "poses": "poses.colmap",
+   "reached": "export.mujoco_urdf",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 5.8,
+    "metric.mono_depth": 50.2,
+    "recon.gsplat": 107.5,
+    "recon.splat_depth": 5.0,
+    "segment.florence_sam2": 68.5,
+    "assets.hull_visible": 0.6,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 4,
+     "frames": 9,
+     "points": 152,
+     "mean_reprojection_error_px": 0.4361109371687846,
+     "camera_model": "PINHOLE",
+     "focal_px": 400.86296287050425,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.07288521748904567,
+     "ratio_mad_rel": 0.11288225193109448,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.10040775522086398,
+      0.1550482995189182
+     ],
+     "up_correction_deg": 2.912397211043394,
+     "ruler_correction": 0.9935706111891366
+    },
+    "recon.gsplat": {
+     "fit_seconds": 101.45666695100954,
+     "n_gaussians": 424792,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "Tesla V100-SXM2-32GB"
+    },
+    "recon.splat_depth": {
+     "frames": 4,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 424792,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.06970559449620611,
+      "metric_depth": 0.09738357995531445
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 4,
+     "found_per_label": {
+      "wooden table": 4,
+      "red tin": 4,
+      "blue mug": 4,
+      "green box": 4,
+      "yellow block": 4
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 1,
+     "skipped": 4,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.8147
+      ]
+     ],
+     "metric_planes_m": [
+      0.1004,
+      0.155
+     ]
+    },
+    "physics.table": {
+     "objects": 1
+    },
+    "curate.geometric": {
+     "movable": 0,
+     "targets": 0
+    },
+    "export.mujoco_urdf": {
+     "bodies": 0,
+     "all_stable": true,
+     "max_shift_m": 0.0
+    }
+   },
+   "camera_check": {
+    "placed": 4,
+    "camera_rmse_mm": 143.89677197653992,
+    "size_error": -0.5657026376084966,
+    "tilt_deg": 38.816089795290075
+   },
+   "stopped_at": "robot.openarm",
+   "why": "robot.openarm failed on /work/walk_9_1_poses.colmap/scene: the curated scene has no movable object",
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      0.90280922,
+      0.91885102,
+      0.81471101
+     ],
+     "position": [
+      0.054913013984180414,
+      0.5393858047733783,
+      0.0
+     ],
+     "kind": "support"
+    }
+   },
+   "errors_m": {
+    "objects_found": 0,
+    "table_height": 0.07471101000000002,
+    "right": false
+   }
+  },
+  {
+   "kind": "walk",
+   "photos": 9,
+   "draw": 1,
+   "poses": "poses.vggt",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.vggt",
+   "why": "RuntimeError: two passes with different reference photos agree on only 0% of the photo pairs, so the camera path is a guess. Take more photos and use poses.colmap, or set on_doubt: keep"
+  },
+  {
+   "kind": "walk",
+   "photos": 9,
+   "draw": 2,
+   "poses": "poses.colmap",
+   "reached": "demos.openarm_pick",
+   "seconds": {
+    "capture.images": 0.1,
+    "poses.colmap": 7.0,
+    "metric.mono_depth": 49.4,
+    "recon.gsplat": 217.0,
+    "recon.splat_depth": 4.7,
+    "segment.florence_sam2": 24.4,
+    "assets.hull_visible": 1.2,
+    "physics.table": 0.0,
+    "curate.geometric": 0.0,
+    "export.mujoco_urdf": 0.2,
+    "robot.openarm": 23.9,
+    "demos.openarm_pick": 23.4
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    },
+    "poses.colmap": {
+     "registered": 4,
+     "frames": 9,
+     "points": 173,
+     "mean_reprojection_error_px": 0.27422080668492305,
+     "camera_model": "PINHOLE",
+     "focal_px": 484.9329086476458,
+     "pycolmap": "3.12.6",
+     "num_threads": 8
+    },
+    "metric.mono_depth": {
+     "scale": 0.21158263159467222,
+     "ratio_mad_rel": 0.04044290189027215,
+     "floor_source": "lowest_plane",
+     "support_heights_m": [
+      0.08438752517453274,
+      0.73930597433924
+     ],
+     "up_correction_deg": 2.2493797620335765,
+     "ruler_correction": 0.9444549055605449
+    },
+    "recon.gsplat": {
+     "fit_seconds": 211.498450478015,
+     "n_gaussians": 362809,
+     "psnr_mean": null,
+     "ssim_mean": null,
+     "depth_absrel_mean": null,
+     "gpu": "Tesla V100-SXM2-32GB"
+    },
+    "recon.splat_depth": {
+     "frames": 4,
+     "size": [
+      640,
+      480
+     ],
+     "gaussians": 362809,
+     "min_alpha": 0.5,
+     "recon": "recon.gsplat",
+     "sfm_log_error_median": {
+      "splat_depth": 0.0058998141722671265,
+      "metric_depth": 0.009724921910782435
+     }
+    },
+    "segment.florence_sam2": {
+     "frames": 4,
+     "found_per_label": {
+      "wooden table": 4,
+      "red tin": 4,
+      "blue mug": 4,
+      "green box": 4,
+      "yellow block": 4
+     }
+    },
+    "assets.hull_visible": {
+     "objects": 5,
+     "skipped": 0,
+     "depth": "recon/recon.splat_depth",
+     "supports": [
+      [
+       "wooden_table",
+       0.7289
+      ]
+     ],
+     "metric_planes_m": [
+      0.0844,
+      0.7393
+     ]
+    },
+    "physics.table": {
+     "objects": 5
+    },
+    "curate.geometric": {
+     "movable": 4,
+     "targets": 1
+    },
+    "export.mujoco_urdf": {
+     "bodies": 4,
+     "all_stable": true,
+     "max_shift_m": 4.890588203824893e-06
+    },
+    "robot.openarm": {
+     "audit_ok": true,
+     "target": "red_tin",
+     "arm": "right",
+     "target_reachable": false,
+     "grasp_tilt_deg": null,
+     "reach_coverage": {
+      "left": 0.14285714285714285,
+      "right": 0.22857142857142856,
+      "either": 0.3142857142857143
+     },
+     "reach_points": 35,
+     "reach_seconds": 18.0,
+     "settle_s": 2.0,
+     "object_drift_max_m": 4.89265292257158e-06,
+     "robot_scene_contacts_at_rest": [],
+     "ready_tracking_error_max_rad": 0.00012312091540001013,
+     "pedestal_z_m": 0.28186240482330427,
+     "table_z_m": 0.7288624048233042,
+     "views": [
+      "exterior.png",
+      "camera_head_left.png",
+      "camera_wrist_left.png",
+      "camera_wrist_right.png"
+     ]
+    },
+    "demos.openarm_pick": {
+     "episodes": 10,
+     "successes": 4,
+     "success_rate": 0.4,
+     "jitter_m": 0.03,
+     "finger_friction": "upstream (1.0)",
+     "failure_modes": {
+      "success": 4,
+      "unreachable": 6
+     },
+     "lift_m_mean": 0.03864127737313468,
+     "seconds": 23.3,
+     "guard": "GuardedSim (core/audit.py)"
+    }
+   },
+   "camera_check": {
+    "placed": 4,
+    "camera_rmse_mm": 38.472048770431506,
+    "size_error": 0.2805318208249383,
+    "tilt_deg": 8.138859125511207
+   },
+   "objects": {
+    "wooden_table": {
+     "size_m": [
+      1.22366232,
+      1.33278396,
+      0.72886241
+     ],
+     "position": [
+      -0.054816655111733836,
+      -0.19666552840606555,
+      0.0
+     ],
+     "kind": "support"
+    },
+    "green_box": {
+     "size_m": [
+      0.07836478,
+      0.1773894,
+      0.08794749
+     ],
+     "position": [
+      -0.27548401590069554,
+      -0.2258236814813679,
+      0.7288624112635461
+     ],
+     "kind": "object"
+    },
+    "red_tin": {
+     "size_m": [
+      0.20123768,
+      0.224266,
+      0.08312302
+     ],
+     "position": [
+      0.022364542516107755,
+      -0.19270136431398371,
+      0.7288624112635461
+     ],
+     "kind": "object"
+    },
+    "blue_mug": {
+     "size_m": [
+      0.16124804,
+      0.24817898,
+      0.08952464
+     ],
+     "position": [
+      0.017725159739925334,
+      0.11084933026526056,
+      0.7288624112635461
+     ],
+     "kind": "object"
+    },
+    "yellow_block": {
+     "size_m": [
+      0.05276752,
+      0.06451446,
+      0.025725
+     ],
+     "position": [
+      0.19800556430063948,
+      -0.2758667068425012,
+      0.7288624112635461
+     ],
+     "kind": "object"
+    }
+   },
+   "errors_m": {
+    "objects_found": 4,
+    "table_height": 0.01113759000000003,
+    "tin_size": 0.154266,
+    "object_distances": 0.05935259627805836,
+    "right": false
+   }
+  },
+  {
+   "kind": "walk",
+   "photos": 9,
+   "draw": 2,
+   "poses": "poses.vggt",
+   "reached": "capture.images",
+   "seconds": {
+    "capture.images": 0.1
+   },
+   "stages": {
+    "capture.images": {
+     "frames": 9,
+     "width": 640,
+     "height": 480,
+     "trajectory": null,
+     "depth": false,
+     "intrinsics": "guess",
+     "source": "photos"
+    }
+   },
+   "stopped_at": "poses.vggt",
+   "why": "RuntimeError: two passes with different reference photos agree on only 8% of the photo pairs, so the camera path is a guess. Take more photos and use poses.colmap, or set on_doubt: keep"
+  }
+ ]
+}

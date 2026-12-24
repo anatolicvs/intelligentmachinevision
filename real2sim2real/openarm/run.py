@@ -1,11 +1,13 @@
 """From a phone video to OpenArm in the filmed scene: one command for the whole chain.
 
     python -m real2sim2real.openarm.run --video my_room.mp4 --labels "wooden table" "red mug" --target mug
+    python -m real2sim2real.openarm.run --photos my_photos/ --poses poses.vggt --labels "wooden table" "red mug" --target mug
 
 Stages (each one is a plugin of real2sim2real/plugins.yaml; the dispatcher starts the right Python environment):
-  capture.images       video frames, evenly sampled, into capture/images
+  capture.images       video frames, evenly sampled, or a folder of photos, into capture/images
   poses.colmap         camera poses from the frames (structure from motion)
-                       (--poses poses.lingbot: a network finds the first path, for videos where COLMAP fails)
+                       (--poses poses.lingbot: a network finds the first path, for videos where COLMAP fails;
+                       --poses poses.vggt: a network for 3 to 20 photos in any order, weights for research only)
   metric.mono_depth    metres and "up": Depth Anything 3 metric depth against the COLMAP points (GPU);
                        the floor is the lowest large plane (--no-floor: the table height sets it)
   recon.gsplat         Gaussian splat of the room (GPU)
@@ -42,6 +44,9 @@ TRUTH_CHAIN = ("capture.synthetic", "poses.arkit", "metric.gravity_floor", "segm
 ROBOT_CHAIN = ("robot.openarm", "demos.openarm_pick")
 
 
+FEW_PHOTOS = 24  # up to this number every photo trains the splat; above it every 8th photo is a test photo
+
+
 def chain(video: Path | None, labels: list[str], target: str, max_frames: int, recon_steps: int,
           episodes: int, table_height: float = 0.75, floor: bool = True, poses: str = "poses.colmap") -> list[tuple[str, dict]]:
     if video is None:
@@ -55,6 +60,8 @@ def chain(video: Path | None, labels: list[str], target: str, max_frames: int, r
                   "recon.gsplat": {"steps": recon_steps, "depth_weight": 0.05},
                   "segment.florence_sam2": {"labels": labels},
                   "curate.geometric": {"target": target}}
+        if video.is_dir() and sum(f.suffix.lower() in (".jpg", ".jpeg", ".png") for f in video.iterdir()) <= FEW_PHOTOS:
+            params["recon.gsplat"]["test_every"] = 0
         steps = [(p, params.get(p, {})) for p in (poses if q == "poses.colmap" else q for q in VIDEO_CHAIN)]
     return steps + [("robot.openarm", {}), ("demos.openarm_pick", {"n_episodes": episodes})]
 
@@ -63,6 +70,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Phone video to OpenArm in the filmed scene")
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--video", type=Path, help="MP4 of a slow walk around the table")
+    src.add_argument("--photos", type=Path, dest="video", help="folder of JPG or PNG photos of one size")
     src.add_argument("--truth-scene", action="store_true", help="synthetic tabletop with exact assets, CPU only")
     ap.add_argument("--labels", nargs="+", default=None, help="what to cut out: the table first, then the objects")
     ap.add_argument("--target", default=None, help="a word of the label of the object to pick")
@@ -70,7 +78,7 @@ def main(argv=None) -> int:
     ap.add_argument("--table-height", type=float, default=0.75,
                     help="your table height in metres; sets the scale when the video shows no floor")
     ap.add_argument("--no-floor", action="store_true", help="the video does not show the floor")
-    ap.add_argument("--poses", default="poses.colmap", choices=["poses.lingbot", "poses.colmap"], help="where the camera poses come from")
+    ap.add_argument("--poses", default="poses.colmap", choices=["poses.colmap", "poses.lingbot", "poses.vggt"], help="where the camera poses come from")
     ap.add_argument("--max-frames", type=int, default=150)
     ap.add_argument("--recon-steps", type=int, default=7000)
     ap.add_argument("--episodes", type=int, default=10)
@@ -106,7 +114,7 @@ def main(argv=None) -> int:
     report = json.loads((b.stage_dir("robot") / "openarm_report.json").read_text())
     demos = json.loads((b.stage_dir("demos") / "demo_stats.json").read_text())
     task = json.loads((b.stage_dir("robot") / "task.json").read_text())
-    summary = {"scene": name, "source": "video" if a.video else "truth", "stages": res,
+    summary = {"scene": name, "source": "truth" if a.video is None else "photos" if a.video.is_dir() else "video", "stages": res,
                "table_height_m": task["table_top"]["z"], "truth": truth, "robot": report,
                "demos": {k: v for k, v in demos.items() if k != "rows"}}
     if truth.get("table_height_m"):

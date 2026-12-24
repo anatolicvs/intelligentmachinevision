@@ -295,7 +295,6 @@ def _(mo):
     | Where this idea lives in the repository | File |
     |---|---|
     | EKF lesson, Freiburg sheet 07 | [`mobile_robotics/sheet07_ekf/`](../../mobile_robotics/sheet07_ekf/README.md) |
-    | PoRA chapter 12 notes | [`pora_solutions/_notes/ch12-kalman-filter.md`](../../pora_solutions/_notes/ch12-kalman-filter.md) |
     | Kalman filter in the control lesson | [`fundamentals/closed_loop/kalman.py`](../../fundamentals/closed_loop/kalman.py) |
 
     Notation: $q$ is the motion noise variance and $r$ is the measurement noise variance.

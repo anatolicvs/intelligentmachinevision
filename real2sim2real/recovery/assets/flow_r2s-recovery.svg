@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1410 958" width="1410" height="958" role="img" aria-labelledby="r2s-recovery-title r2s-recovery-desc">
+<title id="r2s-recovery-title">One pick with recovery</title>
+<desc id="r2s-recovery-desc">The arm tries a pick. The check names the result. A success becomes task data. After a failure the arm goes back, looks again and searches a new grasp, and the check runs again. A verified recovery becomes recovery data. If no grasp is in reach, the case goes to a person.</desc>
+<defs><marker id="r2s-recovery-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 460.0 L296.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#r2s-recovery-head)"/>
+<path d="M420.0 460.0 L465.0 460.0 Q475.0 460.0 475.0 450.0 L475.0 156.0 Q475.0 146.0 485.0 146.0 L536.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#r2s-recovery-head)"/>
+<path d="M420.0 460.0 L526.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#r2s-recovery-head)"/>
+<path d="M650.0 460.0 L756.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#r2s-recovery-head)"/>
+<path d="M880.0 460.0 L986.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#r2s-recovery-head)"/>
+<path d="M1110.0 460.0 L1226.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#r2s-recovery-head)"/>
+<path d="M880.0 460.0 L936.0 460.0 Q946.0 460.0 946.0 470.0 L946.0 764.0 Q946.0 774.0 936.0 774.0 L884.0 774.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#r2s-recovery-head)"/>
+<rect x="70.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(89.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 V30 M28 30 H72"/><path d="M30 30 V58 L40 76 M70 30 V58 L60 76"/><rect x="38" y="62" width="24" height="24" rx="3" fill="#fff"/></g></g>
+<text x="130" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Try</text>
+<text x="130" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">plan from the scan</text>
+<rect x="300.0" y="400.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(319.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L86 20 V48 C86 70 70 86 50 94 C30 86 14 70 14 48 V20 Z" fill="#fff"/><path d="M34 50 L46 62 L68 38" stroke="#3f3f3f" stroke-width="8"/></g></g>
+<text x="360" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Check</text>
+<text x="360" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">names the failure</text>
+<text x="360" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">held by the fingers only?</text>
+<rect x="540.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(556.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8 H50 L64 22 V90 H14 Z M50 8 V22 H64"/><path d="M38 56 H90 M78 44 L90 56 L78 68" stroke-width="6"/></g></g>
+<text x="590" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Task data</text>
+<text x="590" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">the try worked</text>
+<rect x="530.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(549.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 32 H32 L40 20 H60 L68 32 H90 V82 H10 Z"/><circle cx="50" cy="56" r="17" fill="#f2b200"/><circle cx="50" cy="56" r="7"/><path d="M76 42 H82" stroke-width="4"/></g></g>
+<text x="590" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Look</text>
+<text x="590" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">where is it now?</text>
+<rect x="760.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(779.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 90 H62 M24 90 V80 H52 V90"/><path d="M38 80 V66 L26 38 L66 20"/><circle cx="38" cy="66" r="6" fill="#fff"/><circle cx="26" cy="38" r="6" fill="#fff"/><path d="M66 20 L76 16 M84 6 L74 10 L80 26 L90 22"/></g></g>
+<text x="820" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">New grasp</text>
+<text x="820" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">direction, tilt, arm</text>
+<rect x="990.0" y="400.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(1009.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L86 20 V48 C86 70 70 86 50 94 C30 86 14 70 14 48 V20 Z" fill="#fff"/><path d="M34 50 L46 62 L68 38" stroke="#3f3f3f" stroke-width="8"/></g></g>
+<text x="1050" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Check again</text>
+<text x="1050" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">same rule</text>
+<rect x="1230.0" y="410.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1246.0 426.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8 H50 L64 22 V90 H14 Z M50 8 V22 H64"/><path d="M38 56 H90 M78 44 L90 56 L78 68" stroke-width="6"/></g></g>
+<text x="1280" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Recovery data</text>
+<text x="1280" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">with its instruction</text>
+<rect x="760.0" y="714.0" width="120" height="120" fill="#5ba829"/>
+<g transform="translate(779.2 733.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="28" r="16"/><path d="M16 90 C16 62 84 62 84 90"/></g></g>
+<text x="820" y="874.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ask a person</text>
+<text x="820" y="900.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">nothing in reach</text>
+</svg>

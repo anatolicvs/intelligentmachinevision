@@ -26,6 +26,7 @@ RUA = _doc("rua")
 SERVING = _doc("serving_reliability")
 LIME = _doc("turtlebot3_lime")
 VABAR = _doc("vabar")
+REAL_AGENTS = _doc("real_agents")
 V2D = _doc("video_to_data")
 VIPE = _doc("vipe")
 VLSPLAT = _doc("vlsplat")
@@ -1121,5 +1122,34 @@ ENTRIES += [
         ),
         caption="Read from left to right; the dashed frame is the GPU job, the other steps run once on any machine.",
         note="new figure",
+    ),
+]
+
+ENTRIES += [
+    Entry(
+        REAL_AGENTS,
+        grid(
+            "int-real-loop", "The REAL loop: ask, act, compare the world with the goal",
+            "The user gives a vague task to the agent. The agent calls one of twelve tools. The world, Isaac Sim, a "
+            "real robot or the text twin of this lesson, runs the call and returns an observation to the agent. The "
+            "world also updates the world graph. The reward compares the world graph with the goal, and group "
+            "reinforcement learning uses the reward to update the agent.",
+            (
+                S("user", "User", "input", "person", "vague task, answers", col=0, row=0),
+                S("agent", "Agent", "step", "network", "memory, next tool call", col=1, row=0),
+                S("tools", "12 tools", "step", "code", "navigate, find, ask, pick", col=2, row=0),
+                S("world", "World", "step", "stack", "simulator or robot", col=3, row=0),
+                S("graph", "World graph", "data", "table", "furniture: contents", col=4, row=0),
+                S("reward", "Reward", "guard", "shield", "difference to the goal", col=4, row=1),
+                S("rl", "Group RL", "step", "chart", "8 episodes compared", col=1, row=1),
+            ),
+            (E("user", "agent"), E("agent", "tools"), E("tools", "world"), E("world", "graph"), E("reward", "rl")),
+            pitch=250,
+        ),
+        caption="Read from left to right. The dashed arrows are the two loops: observations return in each step, "
+                "updates return after each batch of episodes.",
+        note="new figure",
+        loops=(Loop("graph", "reward", dashed=False), Loop("rl", "agent", via="above"),
+               Loop("world", "agent", "observation", via="above")),
     ),
 ]

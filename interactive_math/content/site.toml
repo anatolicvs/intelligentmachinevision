@@ -3,7 +3,9 @@
 title = "Intelligent Machine Vision for Robots"
 author = "Aytac Oezkan"
 lead = "The ideas behind my robot projects, as an open book. Change a number in a formula, and the robot in the plot answers. Each project links its code, its models and its measured results."
-cover_note = "Cover picture: a rendered simulation, not a photo. Arm model: SO-ARM100 by The Robot Studio (Apache-2.0)."
+picture_note = "A rendered simulation, not a photo. Arm model: SO-ARM100 by The Robot Studio (Apache-2.0)."
+# true: the pages link the C++ labs. false: no page links them, and their addresses (/cpp/) still work.
+show_cpp_labs = false
 summary = [
   "AI researcher and scientific software engineer with a PhD in Electrical Engineering (Computer Vision) from TU Berlin.",
   "Works on generative deep learning, agentic training automation, and large-scale HPC.",

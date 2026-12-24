@@ -16,6 +16,10 @@ lingbot:
   python: ${IMV_DATA}/real2sim2real/envs/lingbot/bin/python
   install: real2sim2real/envs/lingbot.sh
   note: CPython 3.12, torch 2.6.0+cu124, LingBot-Map 1.0 (Apache-2.0), pycolmap 3.12; needs a GPU
+vggt:
+  python: ${IMV_DATA}/real2sim2real/envs/vggt/bin/python
+  install: real2sim2real/envs/vggt.sh
+  note: CPython 3.12, torch 2.6.0+cu124, VGGT from third_party/vggt (weights CC BY-NC 4.0), pycolmap 3.12; needs a GPU
 nabla:
   python: ${IMV_DATA}/real2sim2real/envs/nabla/bin/python
   install: real2sim2real/envs/nabla.sh
@@ -32,3 +36,11 @@ artifixer:
   python: ${IMV_DATA}/real2sim2real/envs/artifixer/bin/python
   install: real2sim2real/envs/artifixer.sh
   note: published ArtiFixer container (CUDA 12, torch 2.11, diffusers 0.39, 3DGRUT) run with Singularity; the wrapper binds the repository and IMV_DATA; needs a GPU (A100 or newer)
+recova:
+  python: ${IMV_DATA}/real2sim2real/envs/recova/bin/python
+  install: real2sim2real/envs/recova.sh
+  note: CPython 3.12, MuJoCo 3.13.0, NumPy 2.2.6 for the suites of third_party/Recova (recovery/upstream.py); no GPU
+dexrl:
+  python: ${IMV_DATA}/real2sim2real/envs/dexrl/bin/python
+  install: real2sim2real/envs/dexrl.sh
+  note: CPython 3.12, torch 2.6.0+cu124, MuJoCo Warp 4.0.1, DexRL 1.0.0 from its submodule (NVIDIA License, research or evaluation only); policy training in rl/; needs a GPU

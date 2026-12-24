@@ -3,7 +3,7 @@
 .lab h2 { font-size: 1.6rem; }
 .lab-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem; margin: 1.5rem 0; align-items: start; }
 .lab textarea { display: block; width: 100%; height: 38rem; padding: 0.9rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: 400 0.82rem/1.5 var(--mono); white-space: pre; font-variant-ligatures: none; overflow: auto; resize: vertical; tab-size: 4; }
-.lab textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.lab textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .lab-side { position: sticky; top: 4.5rem; }
 .lab-picture { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #000; }
 .lab-picture canvas, .lab-picture img { display: block; width: 100%; height: auto; }
@@ -12,11 +12,11 @@
 .lab-bar .button { cursor: pointer; background: transparent; padding: 0.55rem 0.9rem; }
 .lab-bar .button.primary { background: var(--gold); }
 .lab-status { font: 400 0.8rem/1.4 var(--mono); color: var(--muted); }
-.lab-status[data-state="good"] { color: var(--gold); }
+.lab-status[data-state="good"] { color: var(--accent); }
 .lab-status[data-state="bad"] { color: var(--red); }
 .lab output { display: block; margin: 0 0 1rem; padding: 0.8rem; min-height: 4.5rem; border: 1px solid var(--border); border-radius: 6px; font: 400 0.78rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
 .sliders label { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.75rem; padding: 0.55rem 0; border-top: 1px solid var(--border); font-size: 0.9rem; }
-.sliders b { font: 400 0.85rem var(--mono); color: var(--gold); }
+.sliders b { font: 400 0.85rem var(--mono); color: var(--accent); }
 .sliders input { accent-color: var(--gold); }
 .sliders input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 0.35rem 0; }
 .sliders input[type="checkbox"] { grid-column: 2; grid-row: 2; width: 1.15rem; height: 1.15rem; }
