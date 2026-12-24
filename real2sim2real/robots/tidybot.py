@@ -983,7 +983,7 @@ def run_episode(env: TidyBotEnv, seed: int, record: bool = False) -> dict:
     return r
 
 
-def save_episode(path: Path, r: dict, task: Task, physics_dt: float) -> None:
+def save_episode(path: Path, r: dict, task: Task, physics_dt: float, **extra: np.ndarray) -> None:
     a = r["arrays"]
     np.savez_compressed(
         path, exterior_rgb=a["exterior_rgb"].astype(np.uint8), wrist_rgb=a["wrist_rgb"].astype(np.uint8),
@@ -993,4 +993,4 @@ def save_episode(path: Path, r: dict, task: Task, physics_dt: float) -> None:
         timestamp=(np.arange(len(a["actions"])) / CONTROL_HZ).astype(np.float32),
         instruction=np.array(task.instruction), success=np.array(r["success"]),
         control_hz=np.array(CONTROL_HZ), physics_dt=np.array(physics_dt),
-        actuators=np.array([PREFIX + n for n in ACTUATORS]))
+        actuators=np.array([PREFIX + n for n in ACTUATORS]), **extra)

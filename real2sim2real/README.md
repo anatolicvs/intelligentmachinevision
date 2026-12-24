@@ -93,7 +93,9 @@ Read from left to right: the dispatcher picks the Python environment of the plug
 | physics | `physics.table`, `physics.r2s2r`, `physics.truth` | core |
 | curate | `curate.geometric`, `curate.r2s2r`, `curate.truth` | core |
 | export | `export.mujoco_urdf`; `export.isaac_usd`: splat as NuRec and ParticleField USD, rigid bodies, cameras (section 5.4) | core |
+| qualify | `qualify.r2s2r`: drop, grip and settle tests before a robot may use the scene ([lessons of InSpatio-R2S2R](r2s2r/README.md)) | core |
 | robot, demos | `robot.tidybot`, `demos.tidybot_expert`, `robot.g1`, `demos.g1_expert`, `robot.openarm`, `demos.openarm_pick` ([OpenArm from a phone video](openarm/README.md)) | core |
+| demos | `demos.tidybot_relook`: physics once, then the same motion under many looks ([same lesson](r2s2r/README.md)) | core |
 | demos | `demos.openarm_preview` (section 2.12) | mmp |
 
 The `truth` plugins read the exact answer of a synthetic scene. They give the upper bound of each comparison.

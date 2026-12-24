@@ -1,0 +1,59 @@
+{
+ "policies": {
+  "main": {
+   "training_pictures": "clean pictures",
+   "clean": {
+    "successes_per_training_run": [
+     5,
+     15,
+     34,
+     10
+    ],
+    "successes": 64,
+    "episodes": 400,
+    "wilson95": [
+     0.12733221459300603,
+     0.19913638101477682
+    ]
+   },
+   "train": {
+    "successes_per_training_run": [
+     3,
+     6,
+     10,
+     5
+    ],
+    "successes": 24,
+    "episodes": 400,
+    "wilson95": [
+     0.0406476805246611,
+     0.0877234432030579
+    ],
+    "against_clean": {
+     "lost": 57,
+     "gained": 17,
+     "mcnemar_p": 3.3971668169915196e-06
+    }
+   },
+   "ood": {
+    "successes_per_training_run": [
+     1,
+     12,
+     13,
+     7
+    ],
+    "successes": 33,
+    "episodes": 400,
+    "wilson95": [
+     0.059345516507342,
+     0.11359753839339136
+    ],
+    "against_clean": {
+     "lost": 54,
+     "gained": 23,
+     "mcnemar_p": 0.0005387801699960487
+    }
+   }
+  }
+ }
+}

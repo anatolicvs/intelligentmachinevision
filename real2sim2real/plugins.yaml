@@ -184,6 +184,19 @@
   entry: real2sim2real.plugins.objects_r2s2r:curate_library
   license: Apache-2.0 (own code)
   description: Base curation plugin, then the roles of the task hints in instances.json.
+- name: qualify.r2s2r
+  stage: qualify
+  env: core
+  entry: real2sim2real.plugins.qualify:qualify
+  license: Apache-2.0 (own code; protocol and thresholds of inspatio/InSpatio-R2S2R, Apache-2.0)
+  description: Drop test (30 mm, three tilts), two-jaw grip test (8 N and 14 N) and 4 s settle test of every movable object; PASS or REWORK, bound to the SHA-256 of scene.xml.
+- name: demos.tidybot_relook
+  stage: demos
+  env: core
+  entry: real2sim2real.r2s2r.relook:demos
+  license: Apache-2.0 (own code)
+  description: The TidyBot expert with physics first and rendering later. Each successful episode is drawn under n_looks looks (30 % clean, colors, light, camera signal); states and actions stay the same. Refuses a scene without a PASS of qualify.r2s2r.
+  defaults: {n_episodes: 50, n_looks: 4, seed: 0, look_seed: 0, split: train, require_qualified: true}
 - name: robot.g1
   stage: robot
   env: core

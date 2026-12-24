@@ -1,0 +1,49 @@
+{
+ "upstream_commit": "4a076bb",
+ "date": "2026-12-23",
+ "machine": "64 CPU cores, MuJoCo 4.1.0",
+ "desktop_example": {
+  "dev": "4/4",
+  "sealed": "4/4",
+  "gate": "passed"
+ },
+ "piper_code_policy_dev": {
+  "products_converted": 21,
+  "products_in_training_set": 22,
+  "not_converted": {
+   "obj_000021": "textured opacity is unsupported"
+  },
+  "episodes": 42,
+  "successes": 38,
+  "safe_episodes": 41,
+  "left": "20/21",
+  "right": "18/21",
+  "gate": "failed: 90.5 % against 95 %, safety 97.6 % against 100 %"
+ },
+ "dataset_validator_on_our_datasets": {
+  "r2s-g1-tabletop-demos": {
+   "episodes": 300,
+   "frames": 95339,
+   "robot_type": "tidybot",
+   "exit": 0
+  },
+  "g1_mip360_counter_hold": {
+   "episodes": 148,
+   "frames": 28173,
+   "robot_type": "tidybot",
+   "exit": 0
+  },
+  "r2s-tidybot-tabletop-demos": {
+   "episodes": 390,
+   "frames": 67541,
+   "robot_type": "tidybot",
+   "exit": 0
+  },
+  "tidybot_mip360_counter_hold": {
+   "episodes": 283,
+   "frames": 43018,
+   "robot_type": "tidybot",
+   "exit": 0
+  }
+ }
+}

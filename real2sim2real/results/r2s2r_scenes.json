@@ -1,0 +1,87 @@
+[
+ {
+  "scene": "counter",
+  "status": "PASS",
+  "reasons": [],
+  "movable": 3,
+  "drop_passed": 3,
+  "targets": [
+   {
+    "id": "white_candle",
+    "grips_passed": 12,
+    "grips": 12
+   }
+  ],
+  "max_sideways_mm": 7.0881560320281705e-06,
+  "max_height_change_mm": 0.004519447648232422,
+  "scene_sha256": "5251288a5de76068af6868e9bc11861e012a7d9f65f267566e30cc27e135c618"
+ },
+ {
+  "scene": "kitchen_r2s",
+  "status": "PASS",
+  "reasons": [],
+  "movable": 6,
+  "drop_passed": 6,
+  "targets": [
+   {
+    "id": "obj_001048",
+    "grips_passed": 12,
+    "grips": 12
+   }
+  ],
+  "max_sideways_mm": 0.0035271900725441004,
+  "max_height_change_mm": 0.5809075730661695,
+  "scene_sha256": "466b396cf19534e8f0749d872143473e5684b68acc112ac203c8d0fb759ee0a2"
+ },
+ {
+  "scene": "openarm_truth",
+  "status": "PASS",
+  "reasons": [],
+  "movable": 4,
+  "drop_passed": 4,
+  "targets": [
+   {
+    "id": "tea_tin",
+    "grips_passed": 12,
+    "grips": 12
+   }
+  ],
+  "max_sideways_mm": 0.0004945778208910971,
+  "max_height_change_mm": 0.004373229348431096,
+  "scene_sha256": "2e8a63adb60a210b796c602b0caa104d62a5e1e1086f4981347d8707bdf26dcf"
+ },
+ {
+  "scene": "tabletop_r2s",
+  "status": "PASS",
+  "reasons": [],
+  "movable": 8,
+  "drop_passed": 8,
+  "targets": [
+   {
+    "id": "tea_tin",
+    "grips_passed": 12,
+    "grips": 12
+   }
+  ],
+  "max_sideways_mm": 0.0004945778208910971,
+  "max_height_change_mm": 0.5847864010429804,
+  "scene_sha256": "aa433244e7664eb6926424db3f1c6c8011b23d27bd76f24326930448bbbb168f"
+ },
+ {
+  "scene": "video_synthetic",
+  "status": "PASS",
+  "reasons": [],
+  "movable": 4,
+  "drop_passed": 4,
+  "targets": [
+   {
+    "id": "red_tin",
+    "grips_passed": 12,
+    "grips": 12
+   }
+  ],
+  "max_sideways_mm": 1.6783305097366962e-05,
+  "max_height_change_mm": 0.0057067756442652495,
+  "scene_sha256": "2fa7a073f7c5e559f7c17cdfcce0523f6b2d84418ff7ffab755c94ae6d17d74e"
+ }
+]

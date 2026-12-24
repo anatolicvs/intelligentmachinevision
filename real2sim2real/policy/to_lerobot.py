@@ -42,7 +42,8 @@ def main(argv=None) -> int:
     }, image_writer_threads=a.writer_threads, image_writer_processes=a.writer_processes)
     kept = skipped = frames = 0
     for f in files:
-        ep = np.load(f)
+        with np.load(f) as z:  # an npz file decompresses an array again at each access: read each one once
+            ep = {k: z[k] for k in z.files}
         if not bool(ep["success"]):
             skipped += 1
             continue

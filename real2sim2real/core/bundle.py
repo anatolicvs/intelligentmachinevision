@@ -33,6 +33,7 @@ STAGES = (
     "physics",   # material, mass, friction per object
     "curate",    # roles Movable, Support, Fixed, Excluded; task roles target and distractor
     "export",    # MuJoCo scene.xml, URDF + scene_layout.json, USD; settle report
+    "qualify",   # physical gates of the exported scene: drop, grip, settle; PASS or REWORK (optional)
     "robot",     # robot placed in the scene, cameras (exterior, wrist), task definition
     "demos",     # scripted demonstrations under finger-contact friction only
     "train",     # policy fine-tune (pi0.5 LoRA and others)

@@ -29,6 +29,7 @@ N_DEMOS=${N_DEMOS:-300}
 DEMO_SEED=${DEMO_SEED:-0}
 export REPO_ID=${REPO_ID:-r2s/tidybot_tabletop}
 ROBOT=${ROBOT:-tidybot}  # tidybot or g1
+DEMOS=${DEMOS:-demos.${ROBOT}_expert}  # demos.tidybot_relook: physics once, four looks (real2sim2real/r2s2r/README.md)
 CONFIG=${CONFIG:-pi05_r2s_${ROBOT}_lora}
 MAX_TICKS=${MAX_TICKS:-$([[ $ROBOT == g1 ]] && echo 500 || echo 300)}
 SEEDS=${SEEDS:-"0 1 2 3"}
@@ -51,8 +52,8 @@ for stage in $STAGES; do
   echo "[r2s_pi05] stage $stage $(date -Is)"
   case $stage in
     demos) "$CPY" -c "from real2sim2real.core import dispatch; from real2sim2real.core.bundle import SceneBundle
-print(dispatch.run(SceneBundle('$SCENE'), 'demos.${ROBOT}_expert', {'n_episodes': $N_DEMOS, 'seed': $DEMO_SEED, 'workers': 60}))" || exit 1 ;;
-    convert) "$OPY" -m real2sim2real.policy.to_lerobot --episodes "$SCENE/demos/demos.${ROBOT}_expert" --repo-id "$REPO_ID" \
+print(dispatch.run(SceneBundle('$SCENE'), '$DEMOS', {'n_episodes': $N_DEMOS, 'seed': $DEMO_SEED, 'workers': 60}))" || exit 1 ;;
+    convert) "$OPY" -m real2sim2real.policy.to_lerobot --episodes "$SCENE/demos/$DEMOS" --repo-id "$REPO_ID" --robot-type "$ROBOT" \
         --writer-processes 24 --writer-threads 2 || exit 1 ;;
     stats) JAX_PLATFORMS=cpu "$OPY" -m real2sim2real.policy.openpi_r2s stats --config "$CONFIG" || exit 1 ;;
     *) echo "unknown stage $stage" >&2; exit 2 ;;

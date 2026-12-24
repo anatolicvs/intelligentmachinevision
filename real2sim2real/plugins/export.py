@@ -143,7 +143,9 @@ def settle(xml_path: Path, seconds: float = SETTLE_SECONDS) -> dict:
         shift = float(np.linalg.norm(d.xpos[b] - p0[j]))
         turn = float(np.degrees(2 * np.arccos(min(1.0, abs(float(d.xquat[b] @ q0[j]))))))
         start_pen = -pen.get(name, 0.0)
+        moved = np.abs(d.xpos[b] - p0[j])
         rows.append({"body": name, "shift_m": shift, "turn_deg": turn, "start_penetration_m": start_pen,
+                     "sideways_m": float(np.hypot(moved[0], moved[1])), "height_change_m": float(moved[2]),
                      "stable": bool(shift < MAX_SHIFT_M and turn < MAX_TURN_DEG and start_pen < MAX_START_PENETRATION_M)})
     return {"seconds": seconds, "timestep": float(m.opt.timestep), "bodies": rows,
             "all_stable": all(r["stable"] for r in rows),

@@ -1,0 +1,11 @@
+{
+ "scene": "tabletop_r2s",
+ "workers": 12,
+ "episodes": 24,
+ "successes": 22,
+ "datasets_episodes": 88,
+ "clean_looks": 22,
+ "seconds": 82.5,
+ "physics_s_mean": 4.200164119402568,
+ "render_s_per_look_mean": 7.1452957879413255
+}
