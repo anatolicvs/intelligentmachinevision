@@ -26,7 +26,8 @@ This lesson brings those habits into our testbed. It also checks where they can 
 | Does friction randomization of the object help? | Not here. It changes nothing, to the last bit, in 100 of 100 episodes. Section 2.3 shows why |
 | Can one motion serve many images? | Yes. States and actions stay identical, and the clean images match to one gray level (`r2s2r_replay_check.json`) |
 | Does a robot policy survive a new look? | Poorly. Trained on clean pictures, four pi0.5 policies drop from 64 to 33 successes of 400 (`r2s2r_policy_looks.json`) |
-| Do random looks help a network? | Yes, under conditions it never saw. It finds the tin within 20 mm in 72 % of the images, against 26 % without them. On clean images both look equally good (`r2s2r_looks_probe.json`) |
+| Do random looks in the training help that policy? | Not shown. Four new policies reach 28 of 400 on held-out looks, against 33. Section 2.6 also shows a flaw in our training data that both groups share |
+| Do random looks help a small network to see? | Yes, under conditions it never saw. It finds the tin within 20 mm in 72 % of the images, against 26 % without them. On clean images both look equally good (`r2s2r_looks_probe.json`) |
 
 The files are in [`real2sim2real/results/`](../results/). Every number of ours is from simulation. No real robot moved for this lesson.
 
@@ -56,7 +57,7 @@ Upstream paths refer to the version that [REFERENCES.md](../../third_party/REFER
 | Collect, physics | An expert grasps by finger contact, without a camera | `demos.tidybot_expert` | Add `demos.tidybot_relook`: physics first |
 | Collect, render | Draws each success with random light and materials in Isaac Sim | MuJoCo renderer | Same idea, simpler looks. No Isaac Sim needed |
 | Train | Fine-tunes all of pi0.5 on 40 GPUs | LoRA with openpi | Keep ours. Theirs needs far more hardware |
-| Serve and deploy | Server, station without PyTorch, safety layer | Not part of this testbed | Learn the checklist of section 2.8 |
+| Serve and deploy | Server, station without PyTorch, safety layer | Not part of this testbed | Learn the checklist of section 2.9 |
 | Product library | 1,218 products, CC BY 4.0 | `assets.r2s2r` holds 32 of them | In use. Now tested after conversion |
 
 The modules are our own code. Protocol and pass marks follow upstream, and each file names its source.
@@ -229,7 +230,60 @@ These policies saw neither group, so "training looks" is only the name of the gr
 - The same data gives 5 successes with one training seed and 34 with another. That gap is larger than the effect of the looks. Train several seeds before you credit a change of the data.
 - Some starts fail on clean pictures and work with a new look. A weak policy is near the edge in many starts, and any change can tip it.
 
-### 2.7 A dataset can be valid and wrong
+Do random looks in the training repair this? We trained four more policies on the same 390 motions, each drawn with four looks.
+Steps, batch size and test stayed the same. We fixed the main question before their training had finished: the successes on held-out looks.
+
+| Looks in the test | Trained on clean pictures | Trained on random looks | Difference | p, by training run |
+|---|---|---|---|---|
+| Clean | 5, 15, 34, 10: 64 of 400 | 0, 20, 8, 3: 31 of 400 | -8 points | 0.37 |
+| Training looks | 3, 6, 10, 5: 24 of 400 | 1, 24, 5, 6: 36 of 400 | +3 points | 0.86 |
+| Held-out looks | 1, 12, 13, 7: 33 of 400 | 0, 21, 2, 5: 28 of 400 | -1 point | 0.89 |
+
+This experiment does not show a benefit.
+
+- The new policies score about the same with each look: 31 on clean pictures, 28 on held-out looks (p = 0.77). But they start lower, at 31 against 64. A policy that rarely succeeds has little to lose.
+- The test compares training runs, because runs with the same data differ so much. Four against four can only show a large effect. The smallest p value that it can give is 0.03.
+- So "no benefit shown" does not mean "no benefit". The small network of section 2.5 gained a lot, but it only had to see.
+- Two side conditions differ. The training on clean pictures stopped once about half way and continued. Its pictures are also 2 ms older than the state (section 2.4).
+
+### 2.7 Look at the numbers that the network sees
+
+All eight policies are weak, so we looked for a common cause. The training log gave the first hint.
+It gives the mean loss of every 100 steps. In the second half of the training the lowest value is 0.002 and the highest 0.56.
+Of these 386 means, 216 lie above 0.01.
+
+The base of the TidyBot stands still in this task. Its pose still appears in the data, as three of the eleven values.
+The training code of pi0.5 divides each value by its range in the data. That range goes from the 1 % to the 99 % quantile. For a value that never changes, this range is only noise.
+The table shows the actions. The network learns them as changes from the current state, except for the gripper.
+
+| Value | Range in the data | Largest scaled value |
+|---|---|---|
+| Base, position x and y | 0.018 and 0.012 mm | 9.5 and 17.7 |
+| Base, heading | 0.015 mrad | 162 |
+| Arm joints | 0.4 to 1.2 rad | 1.5 to 2.4 |
+
+In 5 of the 390 motions the base moves a little: up to 0.11 mm and 1.3 mrad. The task does not depend on that.
+After scaling, these are the largest numbers in the dataset, and the loss squares them.
+
+`norm_check.py` computes how much loss these moments can add, and we compare that with the logs:
+
+| Training data | Frames with a scaled value above 5 | Loss they can add, at most | Mean logged loss, per run |
+|---|---|---|---|
+| Table, clean pictures | 39 of 67,541 | 0.110 | 0.064 to 0.071 |
+| Table, random looks | 152 of 270,164 | 0.110 | 0.060 to 0.077 |
+| Kitchen | 26 of 68,834 | 0.002 | 0.002 |
+
+So fewer than one frame in 1,000 can explain most of the logged loss. The kitchen data has only small outliers, up to 17, and its loss never passes 0.004.
+Both groups of section 2.6 carry the same flaw, so their comparison stays fair.
+Whether the flaw also costs successes is open. A new training must show it, and we have not run one.
+
+Three habits follow:
+
+- Print the range of each value before the training. A range of micrometres in a robot dataset is a warning.
+- Give the range a lower limit, for example 1 cm for a position. Or leave out a value that never changes.
+- Do not read a loss curve as noise. Here the jumps pointed to five motions.
+
+### 2.8 A dataset can be valid and wrong
 
 Upstream ships a checker for LeRobot datasets, the common format for robot demonstrations. We ran it on four of our own.
 
@@ -243,7 +297,7 @@ Upstream ships a checker for LeRobot datasets, the common format for robot demon
 All four pass, and two carry the wrong robot name. The converter had a default value, and nobody set it for the G1.
 A checker sees shapes and types. It cannot know what you meant. The job scripts now pass the robot name, and the published G1 table dataset names the right robot.
 
-### 2.8 From the simulator to a robot
+### 2.9 From the simulator to a robot
 
 This part is reading, not our measurement. The report names four details that decided about its transfer:
 
@@ -266,7 +320,7 @@ The order of a first run on hardware:
 Upstream also clamps each command, limits its slope, and stops at a joint error above 10 degrees.
 Its report states one gap: the runtime has no check for collisions between the arms and no workspace limit. Add both before you copy the design.
 
-### 2.9 Read the published numbers like a reviewer
+### 2.10 Read the published numbers like a reviewer
 
 `claims.py` recomputes intervals and tests from the published counts. A small p-value means that chance alone rarely gives such a gap.
 
@@ -385,7 +439,15 @@ tools/submit.sh --export=ALL,SCENE=$S,DEMOS=demos.tidybot_relook,N_DEMOS=400,REP
 tools/submit.sh --export=ALL,STAGES=train,TAG=relook,REPO_ID=$R,LOADER_WORKERS=8 slurms/r2s_pi05.sh
 ```
 
-Then run step 5 again with `TAG=relook` and `REPO_ID=r2s/tidybot_tabletop_relook`.
+The training took 4 hours 42 minutes, with two policies on each of two nodes. Then run step 5 again with `TAG=relook` and `REPO_ID=r2s/tidybot_tabletop_relook`.
+
+Step 7. Check the scaled values of a dataset. This takes seconds and needs no GPU:
+
+```bash
+$IMV_DATA/openpi/venv/bin/python -m real2sim2real.r2s2r.norm_check --out norm_check.json table=r2s/tidybot_tabletop_r2s
+```
+
+Do this for every new dataset, after the stage `stats` and before the training. To compare with training logs, append each log file to the dataset name with a colon.
 
 ## 5. API/Interface
 
@@ -399,6 +461,7 @@ Then run step 5 again with `TAG=relook` and `REPO_ID=r2s/tidybot_tabletop_relook
 | `relook.py: sample_look(rng, split)` | The random looks. Change ranges here |
 | `look_eval.py: LookEnv` | The robot environment whose cameras see a random look. Same start, same look for every policy |
 | `look_compare.py: mcnemar(...)`, `permutation(...)` | Compare two looks for one policy, and two groups of training runs |
+| `norm_check.py: check(...)` | Range of each value, scaled outliers and the loss that they can add |
 | `claims.py: fisher(...)`, `trials_for_gate(rate)` | Compare two counts. Plan the size of a test |
 
 An episode file has the fields of `demos.tidybot_expert`, plus `qpos` and `look`. The converter `policy/to_lerobot.py` reads it without a change.
@@ -409,7 +472,7 @@ To qualify scenes of your own, run step 1 for each one. `python -m real2sim2real
 
 | Check | Command | Expected |
 |---|---|---|
-| Tests of this lesson | `$IMV_DATA/real2sim2real/envs/core/bin/python -m pytest -q real2sim2real/tests/test_r2s2r.py` | 16 passed |
+| Tests of this lesson | `$IMV_DATA/real2sim2real/envs/core/bin/python -m pytest -q real2sim2real/tests/test_r2s2r.py` | 18 passed |
 | The gate can fail | Same file | 8 kg object, 100 mm wide object, floating object, no jaw force and no friction all fail |
 | Published rates | Same file | Each rate of the report equals a whole number of trials |
 

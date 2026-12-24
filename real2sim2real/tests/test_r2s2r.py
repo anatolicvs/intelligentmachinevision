@@ -179,3 +179,25 @@ def test_paired_and_grouped_tests_by_hand():
     # Four runs against four runs, fully apart: 2 of the 70 ways to deal them give a gap this large.
     assert abs(permutation([9, 8, 7, 6], [1, 2, 3, 4]) - 2 / 70) < 1e-12
     assert permutation([1, 2, 3, 4], [1, 2, 3, 4]) == 1.0
+
+
+def test_a_value_that_stands_still_becomes_an_outlier():
+    from real2sim2real.r2s2r.norm_check import HORIZON, WIDTH, check
+    state, actions = np.zeros((50, 2)), np.zeros((50, 2))
+    actions[:, 1] = np.linspace(-1, 1, 50)  # a joint that moves
+    actions[20, 0] = 1e-3                   # a base that stands still, pushed by 1 mm once
+    q01, q99 = np.array([-1e-5, -1.0]), np.array([1e-5, 1.0])
+    r = check([(actions, state)], q01, q99, delta_dims=0)
+    assert r["outlier_dims"] == [0] and r["outlier_episodes"] == 1
+    assert r["outlier_frames"] == HORIZON  # frame 20 is part of ten action chunks
+    z = 2 * (1e-3 + 1e-5) / (2e-5 + 1e-6) - 1
+    assert abs(r["extra_loss"] - HORIZON * z ** 2 / (HORIZON * WIDTH) / 50) < 1e-9
+    # A lower limit of 1 cm for the range removes the outlier.
+    assert check([(actions, state)], np.array([-5e-3, -1.0]), np.array([5e-3, 1.0]), 0)["outlier_frames"] == 0
+
+
+def test_the_last_chunk_repeats_the_last_action():
+    from real2sim2real.r2s2r.norm_check import chunks
+    a, s = np.arange(12.0)[:, None], np.ones((12, 1))
+    c = chunks(a, s, delta_dims=1)
+    assert c.shape == (12, 10, 1) and c[0, :, 0].tolist() == list(range(-1, 9)) and set(c[-1, :, 0]) == {10.0}
