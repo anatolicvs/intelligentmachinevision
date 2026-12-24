@@ -15,7 +15,7 @@ view vote only where its own depth map agrees about the point:
 with tol = max(tol_m, tol_rel * z). Free-space carving with depth maps follows Curless and Levoy (SIGGRAPH 1996,
 the space-carving term of volumetric fusion); the visibility rule is the one of photo-consistent space carving
 (Kutulakos and Seitz, IJCV 2000). Afterwards only the largest connected group of occupied voxels stays, so a
-detector box that hit a second, similar object in a few views does not add a second blob.
+detector box that hit a second, similar object in a few views does not add a second cluster.
 
 Plugin assets.hull_visible: the steps of assets.hull (plugins/segment_assets.py) with this filter, depth maps
 from depth_from (default "recon/recon.splat_depth", else "capture" or "metric"), and the support height from

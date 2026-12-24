@@ -53,7 +53,7 @@ Every stage exists because the next one needs its output. The table says what br
 | inverse kinematics (IK) | Hand position in, joint angles out. A small solver searches for them |
 | pose | Where something is and which way it points |
 | COLMAP | A program that finds the spot of the camera for each photo, from the photos alone |
-| splat | A cloud of small soft blobs that, together, look like the room from any side |
+| splat | A set of 3D Gaussians: small soft ellipsoids with a color and an opacity. Rendered together, they look like the room from any side |
 | hull | The tightest closed shape around an object without dents. Simulators collide such shapes fast |
 | settle test | Run the physics for 5 s with no robot. Nothing may move |
 | riser | A box under the robot stand. It lifts the shoulders over the table |

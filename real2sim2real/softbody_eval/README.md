@@ -38,7 +38,7 @@ So use this simulator to choose between checkpoints. Do not read its rate as the
 | policy | A trained network. Camera pictures go in, the next hand motion comes out |
 | checkpoint | A copy of the network, saved after a number of training steps |
 | ACT, DP | Two kinds of policy: Action Chunking with Transformers, and Diffusion Policy |
-| splat | A cloud of small soft blobs that, together, look like the scene from any side |
+| splat | A set of 3D Gaussians: small soft ellipsoids with a color and an opacity. Rendered together, they look like the scene from any side |
 | twin | A copy of a real object inside the simulator |
 | PhysTwin | A twin made of small masses and springs. It bends like a rope |
 | episode | One try, from the start state to the end of the time limit |
