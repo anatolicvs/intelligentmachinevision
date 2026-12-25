@@ -785,6 +785,102 @@
    "tags": "interactive_math::perception::08_volume_rendering"
   },
   {
+   "id": "df210eed8fbc",
+   "front": "What does a data step do in deblurring?",
+   "back": "It blurs the guess, compares it with the photo and corrects the guess: $x \\leftarrow x - \\eta A^\\top(Ax - y)$.",
+   "notebook": "interactive_math/perception/10_undo_the_blur.py",
+   "title": "Deblurring: read a label that the motion smeared",
+   "tags": "interactive_math::perception::10_undo_the_blur"
+  },
+  {
+   "id": "52fa274e3552",
+   "front": "Why do too many data steps make a noisy photo worse?",
+   "back": "The last details to come back are those that the smear made weak. There the noise is stronger than the signal.",
+   "notebook": "interactive_math/perception/10_undo_the_blur.py",
+   "title": "Deblurring: read a label that the motion smeared",
+   "tags": "interactive_math::perception::10_undo_the_blur"
+  },
+  {
+   "id": "d79d87502c14",
+   "front": "What does the prior step add?",
+   "back": "Knowledge about the answer that the photo does not hold, for example that print is black or white.",
+   "notebook": "interactive_math/perception/10_undo_the_blur.py",
+   "title": "Deblurring: read a label that the motion smeared",
+   "tags": "interactive_math::perception::10_undo_the_blur"
+  },
+  {
+   "id": "81788522380a",
+   "front": "What is an unrolled network?",
+   "back": "A fixed number of rounds, each with a data step and a prior step. Training sets the weights of all rounds together.",
+   "notebook": "interactive_math/perception/10_undo_the_blur.py",
+   "title": "Deblurring: read a label that the motion smeared",
+   "tags": "interactive_math::perception::10_undo_the_blur"
+  },
+  {
+   "id": "abc98dc1ac10",
+   "front": "Your answer looks sharp. How do you test it without the true label?",
+   "back": "Blur the answer again and compare it with the photo. The misfit must be as small as the camera noise.",
+   "notebook": "interactive_math/perception/10_undo_the_blur.py",
+   "title": "Deblurring: read a label that the motion smeared",
+   "tags": "interactive_math::perception::10_undo_the_blur"
+  },
+  {
+   "id": "41e212c3723a",
+   "front": "Why does a small misfit not prove that the answer is right?",
+   "back": "A long run of stripes whose period equals the smear turns into even gray. Black first or white first gives the same gray.",
+   "notebook": "interactive_math/perception/10_undo_the_blur.py",
+   "title": "Deblurring: read a label that the motion smeared",
+   "tags": "interactive_math::perception::10_undo_the_blur"
+  },
+  {
+   "id": "ba4421ec1c7c",
+   "front": "How do you solve only one patch when the sensor mixes all pixels?",
+   "back": "Subtract from the measurement what the known surroundings add to it: $\\tilde y = y - A S_\\perp^\\top x_{context}$. Then solve for the patch.",
+   "notebook": "interactive_math/perception/11_patch_and_fast_operator.py",
+   "title": "Large inverse problems: one patch at a time on one GPU",
+   "tags": "interactive_math::perception::11_patch_and_fast_operator"
+  },
+  {
+   "id": "a9b940a85a04",
+   "front": "Where does the context come from when no true image exists?",
+   "back": "From a first rough solution of the whole image. That pass needs no training, so it needs little memory.",
+   "notebook": "interactive_math/perception/11_patch_and_fast_operator.py",
+   "title": "Large inverse problems: one patch at a time on one GPU",
+   "tags": "interactive_math::perception::11_patch_and_fast_operator"
+  },
+  {
+   "id": "1165fab07c47",
+   "front": "Why does an unrolled network need so much memory in training, and so little afterwards?",
+   "back": "The backward pass needs the stored values of every round. A forward pass can forget them.",
+   "notebook": "interactive_math/perception/11_patch_and_fast_operator.py",
+   "title": "Large inverse problems: one patch at a time on one GPU",
+   "tags": "interactive_math::perception::11_patch_and_fast_operator"
+  },
+  {
+   "id": "7933c075b6fc",
+   "front": "Which matrix repeats in every data step?",
+   "back": "The normal operator $A^\\top A$. The other part, $A^\\top y$, is computed once.",
+   "notebook": "interactive_math/perception/11_patch_and_fast_operator.py",
+   "title": "Large inverse problems: one patch at a time on one GPU",
+   "tags": "interactive_math::perception::11_patch_and_fast_operator"
+  },
+  {
+   "id": "3bf8a83f31a9",
+   "front": "How do you fit a fast stand-in for $A^\\top A$ without any images?",
+   "back": "Send random vectors through $A^\\top A$ and fit a weight for each pixel and one filter to the answers.",
+   "notebook": "interactive_math/perception/11_patch_and_fast_operator.py",
+   "title": "Large inverse problems: one patch at a time on one GPU",
+   "tags": "interactive_math::perception::11_patch_and_fast_operator"
+  },
+  {
+   "id": "792a3df55275",
+   "front": "When does a fast stand-in not pay?",
+   "back": "When the data step is already cheap. In the MRI test of the paper it saved no time and cost quality.",
+   "notebook": "interactive_math/perception/11_patch_and_fast_operator.py",
+   "title": "Large inverse problems: one patch at a time on one GPU",
+   "tags": "interactive_math::perception::11_patch_and_fast_operator"
+  },
+  {
    "id": "b354fd3ada37",
    "front": "A differential drive has the wheel speeds $v_{l}$, $v_{r}$ and the wheel distance l. Write v and omega.",
    "back": "v = ($v_{l}$ + $v_{r}$)/2 and omega = ($v_{r}$ - $v_{l}$)/l. The sum of the speeds moves the robot, their difference turns it.",
