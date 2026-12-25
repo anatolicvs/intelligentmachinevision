@@ -9,7 +9,7 @@ A generated or fitted mesh often has the right shape and a slightly wrong pose. 
 
 The ideas and the default numbers come from PointsCoder/OpenReal2Sim (MIT, commit d96616c,
 openreal2sim/steps/reconstruction/steps/pose_candidate_search.py). The code here is our own: NumPy and trimesh,
-no GPU, no OpenGL. tests/test_openreal2sim.py compares it with the upstream functions.
+no GPU, no OpenGL. Its results agree with the upstream functions.
 
 Units are metres and degrees. Every transform is a 4 x 4 rigid motion that acts on the vertices it was given.
 """

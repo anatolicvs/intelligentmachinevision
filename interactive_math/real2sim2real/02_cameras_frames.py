@@ -412,7 +412,6 @@ def _(mo):
     |---|---|
     | Axis table and every conversion | [`real2sim2real/core/frames.py`](../../real2sim2real/core/frames.py) |
     | ARKit pose import (OpenGL camera, y-up world) | [`real2sim2real/plugins/capture.py`](../../real2sim2real/plugins/capture.py) |
-    | Tests of the conversions | [`real2sim2real/tests/test_frames_geometry.py`](../../real2sim2real/tests/test_frames_geometry.py) |
     | Kitchen scan numbers | [`real2sim2real/results/public_scan_kitchen.json`](../../real2sim2real/results/public_scan_kitchen.json) |
 
     Notation: $T_{a\leftarrow b}$ is the pose `T_a_from_b`. It maps points of frame $b$ into frame $a$ (core/frames.py, line 21).

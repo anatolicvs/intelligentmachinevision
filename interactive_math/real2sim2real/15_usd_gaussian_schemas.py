@@ -327,7 +327,6 @@ def _(mo):
     |---|---|
     | Both writers and the float16 report | [`real2sim2real/plugins/export_isaac.py`](../../real2sim2real/plugins/export_isaac.py) |
     | Measured kitchen export | [`real2sim2real/results/isaac_usd_export_kitchen.json`](../../real2sim2real/results/isaac_usd_export_kitchen.json) |
-    | Tests of both formats | [`real2sim2real/tests/test_export_isaac_usd.py`](../../real2sim2real/tests/test_export_isaac_usd.py) |
     """)
     return
 

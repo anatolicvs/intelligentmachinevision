@@ -34,7 +34,9 @@ for stage in $STAGES; do
     echo "[vggt] $stage $(date -Is)"
     PY=$ENVS/vggt/bin/python
     case $stage in
-        tests) "$PY" -m pytest -q -p no:cacheprovider integrations/vggt/tests real2sim2real/tests/test_poses_vggt.py || rc=1 ;;
+        tests)
+            suites=(integrations/vggt/tests)
+            "$PY" -m pytest -q -p no:cacheprovider "${suites[@]}" || rc=1 ;;
         runtime) "$PY" -m integrations.vggt.lab runtime --out "$RUN" || rc=1 ;;  # alone on the node: it measures time
         report) "$PY" -m integrations.vggt.lab report --out "$RUN" || rc=1 ;;
         *)

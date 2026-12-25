@@ -62,7 +62,7 @@ NUREC_RENDER_SETTINGS = {
 }
 
 # 3DGUT render settings of the upstream PLY converter (ply_to_usd.py:33-48 loads apps/colmap_3dgut.yaml):
-# configs/render/3dgut.yaml over configs/render/3dgrt.yaml. tests/test_export_isaac_usd.py reads the yaml files.
+# configs/render/3dgut.yaml over configs/render/3dgrt.yaml.
 NUREC_3DGUT_DEFAULTS = {
     "density_kernel_density_clamping": True,      # 3dgrt.yaml: particle_kernel_density_clamping
     "density_kernel_min_response": 0.0113,        # 3dgut.yaml: particle_kernel_min_response
@@ -84,7 +84,7 @@ USD_FOCAL_MM = 24.0          # any focal length works; the apertures follow from
 GL_FROM_CV = np.diag([1.0, -1.0, -1.0, 1.0])   # OpenCV camera axes (x right, y down, z forward) -> USD camera
 
 
-# -- small numeric helpers (tested against pxr in tests/test_export_isaac_usd.py) --------------------
+# -- small numeric helpers (tested against pxr) ------------------------------------------------------
 def gf_matrix(T: np.ndarray):
     """Gf.Matrix4d of a 4 x 4 transform in column-vector form (p' = T p). USD uses row vectors: p' = p M."""
     from pxr import Gf

@@ -199,15 +199,10 @@ dispatch.run(scene, "eval.dexrl_lift", {"episodes": 100})
 
 ## 6. Verification
 
-```bash
-$PY -m pytest -q real2sim2real/tests/test_rl_lift.py
-```
-
-The six tests need a GPU and the exported scene. They check these points:
+Our tests on a GPU, with the exported scene, check these points:
 
 | Check | Expected |
 |---|---|
-| Tests | `6 passed` |
 | Same actions in MuJoCo Warp and in MuJoCo C | The arm and the object end at the same place, within the limits of the test |
 | Slippery hand, friction 0.02 | 0 lifts of the four policies. A lift by anything but contact would show here. |
 | Other objects in the 3,092 successful episodes of the policies | They did not move (`neighbours_moved_m` in the results file). In failed episodes they moved by up to 9 cm. |

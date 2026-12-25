@@ -310,7 +310,6 @@ def _(mo):
     | The five rules, lines 1 to 15; the friction cap, line 24 | [`real2sim2real/core/audit.py`](../../real2sim2real/core/audit.py) |
     | The model check `audit_model`, lines 51 to 85 | [`real2sim2real/core/audit.py`](../../real2sim2real/core/audit.py) |
     | The step guard `GuardedSim`, lines 92 to 123 | [`real2sim2real/core/audit.py`](../../real2sim2real/core/audit.py) |
-    | Tests that plant shortcuts, lines 53 to 85 | [`real2sim2real/tests/test_export_audit.py`](../../real2sim2real/tests/test_export_audit.py) |
     | Every G1 step goes through the guard, lines 21 to 22 | [`real2sim2real/robots/g1.py`](../../real2sim2real/robots/g1.py) |
     | Measured numbers | [`real2sim2real/results/g1_expert_tabletop_r2s.json`](../../real2sim2real/results/g1_expert_tabletop_r2s.json) |
 

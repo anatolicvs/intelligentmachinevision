@@ -3,7 +3,6 @@
 #
 #   real2sim2real/space/playground.sh setup          once: a small Python environment (needs pixi, no GPU)
 #   real2sim2real/space/playground.sh build          download the scenes, pack the page, check it for private data
-#   real2sim2real/space/playground.sh test           the packed scenes must behave like the lesson code
 #   real2sim2real/space/playground.sh look           open the page on this computer: http://localhost:8000
 #   real2sim2real/space/playground.sh publish        upload the page that you looked at (asks first)
 #   real2sim2real/space/playground.sh status         what is online now
@@ -47,9 +46,7 @@ case ${1:-help} in
     echo "Ready. Next: $0 build" ;;
   build)
     py -m real2sim2real.space.build --out "$PAGE"
-    echo "Next: $0 test, then $0 look" ;;
-  test)
-    py -m pytest -q real2sim2real/tests/test_space.py ;;
+    echo "Next: $0 look" ;;
   look)
     need_page
     echo "Open http://localhost:${PORT:-8000} and run each scene once. Ctrl+C stops the page."

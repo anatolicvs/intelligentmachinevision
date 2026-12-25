@@ -18,7 +18,7 @@ You can swap any stage for another plugin of the same stage. The scene folder is
 
 | Question | Answer from the runs of this folder |
 |---|---|
-| Do the two robot descriptions agree? | Yes. Over 200 random joint sets per arm, the URDF and MJCF wrist poses differ by under 1e-9 (`tests/test_openarm.py`, `test_forward_kinematics_of_mjcf_matches_the_urdf`). All 14 arm joint limits are equal |
+| Do the two robot descriptions agree? | Yes. Over 200 random joint sets per arm, the URDF and MJCF wrist poses differ by under 1e-9. All 14 arm joint limits are equal |
 | Does the arm stand at the table without touching it? | Yes. After 2 s with both arms in the ready pose, no robot part touches the scene. The objects move 4.4 µm at most (`results/openarm_truth.json`) |
 | How much of the table can it reach? | 37.7 % of a 0.90 m x 0.70 m table top, from one long side. Left arm 32.9 %, right arm 14.7 % (`results/openarm_truth.json`) |
 | Can it pick by friction alone? | 46 of 50 picks, Wilson 95 % 0.812 to 0.968; the 4 failures were out of reach. With a hand friction of 0.02 it picks 0 of 50 (`results/openarm_benchmark_openarm_truth.json`) |
@@ -137,21 +137,14 @@ Record in 1080p or 4K, at 30 frames per second. The capture stage keeps 150 fram
 
 Run each block from the repository root.
 
-1. Run the tests on a CPU. Expected: `11 passed` in about 30 s (job 26326979).
-
-```bash
-IMV_DATA=${IMV_DATA:-$HOME/imv_data}
-MUJOCO_GL=egl "$IMV_DATA/real2sim2real/envs/core/bin/python" -m pytest real2sim2real/tests/test_openarm.py -q
-```
-
-2. Build the truth scene and put OpenArm into it, on a CPU. Expected last line: `{"target_reachable": true, "reach_either": 0.376984126984127, "picks": "10 of 10"}` after 2 to 5 min.
+1. Build the truth scene and put OpenArm into it, on a CPU. Expected last line: `{"target_reachable": true, "reach_either": 0.376984126984127, "picks": "10 of 10"}` after 2 to 5 min.
 
 ```bash
 IMV_DATA=${IMV_DATA:-$HOME/imv_data}
 MUJOCO_GL=egl PYTHONPATH=$PWD "$IMV_DATA/real2sim2real/envs/core/bin/python" -m real2sim2real.openarm.run --truth-scene
 ```
 
-3. Run the pick benchmark on all cores. Expected: one line per friction, for example `friction upstream 1.0: 46 of 50`. It takes 7 s on 64 cores.
+2. Run the pick benchmark on all cores. Expected: one line per friction, for example `friction upstream 1.0: 46 of 50`. It takes 7 s on 64 cores.
 
 ```bash
 IMV_DATA=${IMV_DATA:-$HOME/imv_data}
@@ -159,7 +152,7 @@ MUJOCO_GL=egl PYTHONPATH=$PWD "$IMV_DATA/real2sim2real/envs/core/bin/python" -m 
   --scene "$IMV_DATA/real2sim2real/scenes/openarm_truth" --episodes 50
 ```
 
-4. Make the synthetic test video. Expected: a 60-frame MP4 and a `.truth.json` beside it.
+3. Make the synthetic test video. Expected: a 60-frame MP4 and a `.truth.json` beside it.
 
 ```bash
 IMV_DATA=${IMV_DATA:-$HOME/imv_data}
@@ -167,13 +160,13 @@ MUJOCO_GL=egl PYTHONPATH=$PWD "$IMV_DATA/real2sim2real/envs/core/bin/python" -m 
   --out "$IMV_DATA/real2sim2real/videos/tabletop_synthetic.mp4"
 ```
 
-5. Run the whole chain on a video, on a GPU node. Without `VIDEO`, the job makes the synthetic video itself.
+4. Run the whole chain on a video, on a GPU node. Without `VIDEO`, the job makes the synthetic video itself.
 
 ```bash
 tools/submit.sh slurms/r2s_openarm.sh
 ```
 
-6. Run it on your own video. Replace the file name, the labels and the table height with yours.
+5. Run it on your own video. Replace the file name, the labels and the table height with yours.
 
 ```bash
 tools/submit.sh --export=ALL,VIDEO=$HOME/my_room.mp4,LABELS="wooden table|red mug|blue box",TARGET=mug,TABLE_HEIGHT=0.74 \
@@ -313,7 +306,6 @@ Two settings of the chain matter for a room video, and the first runs showed bot
 
 | Check | Command | Expected |
 |---|---|---|
-| Tests | Quickstart step 1 | `11 passed` |
 | Leak check of the folder | `.pixi/envs/publish/bin/python tools/public_export.py check real2sim2real/openarm` | 0 findings |
 | Writing check | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py real2sim2real/openarm/README.md` | exit status 0 |
 

@@ -83,7 +83,7 @@ Here $\mu$ is the friction, $N$ the force of one jaw, $m$ the mass, and $g$ is 9
 With $\mu = 0.65$ and $N = 8$ newtons the limit is 10.4 newtons, or 1.06 kg.
 In the simulator the edge comes earlier. A box of 0.8 kg already misses the mark with 49.3 mm of lift.
 MuJoCo contacts are soft, so a loaded contact creeps a little before it slides. The jaws also accelerate the box upward.
-A 300 g tin passes with room to spare. An 8 kg "tin" with a wrong density fails, and `tests/test_r2s2r.py` checks both.
+A 300 g tin passes with room to spare. An 8 kg "tin" with a wrong density fails.
 
 `qualify.r2s2r` writes PASS or REWORK, together with the SHA-256 of `scene.xml`.
 `demos.tidybot_relook` refuses a scene without a PASS. It also refuses a scene that changed after the test.
@@ -470,11 +470,10 @@ To qualify scenes of your own, run step 1 for each one. `python -m real2sim2real
 
 ## 6. Verification
 
-| Check | Command | Expected |
-|---|---|---|
-| Tests of this lesson | `$IMV_DATA/real2sim2real/envs/core/bin/python -m pytest -q real2sim2real/tests/test_r2s2r.py` | 18 passed |
-| The gate can fail | Same file | 8 kg object, 100 mm wide object, floating object, no jaw force and no friction all fail |
-| Published rates | Same file | Each rate of the report equals a whole number of trials |
+| Check | Expected |
+|---|---|
+| The gate can fail | 8 kg object, 100 mm wide object, floating object, no jaw force and no friction all fail |
+| Published rates | Each rate of the report equals a whole number of trials |
 
 ## 7. Exercises
 

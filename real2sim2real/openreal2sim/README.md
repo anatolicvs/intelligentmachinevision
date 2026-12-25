@@ -131,7 +131,7 @@ We changed two rules and kept the originals as options:
 | Turning point | Mean of the vertices | Centre of the bounding box | Measured only together: all upstream rules get 84 of 120 |
 
 The order matters because a small start error can cost more than a wrong twin.
-The hue rule matters for a face of one plain colour. Without it, red and blue get the same cost (`test_per_channel_colour_is_blind_to_the_hue_of_a_plain_face`).
+The hue rule matters for a face of one plain colour. Without it, red and blue get the same cost.
 
 More results of the same 120 starts:
 
@@ -175,7 +175,7 @@ The upstream gap rule leaves an object alone if it floats by more than a fifth o
 The plugin knows the neighbours. If nothing lies under the object, it drops up to 5 cm. If something does, the upstream rule holds.
 
 The face also needs care. Upstream takes a face of the bounding box. A wedge does not stand on a face of its box.
-We take a face of the hull that can carry the centre of mass (`test_the_box_rule_fails_on_a_wedge_and_the_hull_rule_does_not`).
+We take a face of the hull that can carry the centre of mass.
 On the four objects of the table above, both choices give the same counts.
 
 ### 2.6 Motion from the video (tricks 9 to 13)
@@ -231,7 +231,7 @@ That works on a straight path. It fails when an axis goes out and comes back, be
 | 1 mm | 101 mm | 3080 mm | 101 mm |
 
 `motion.retarget` shifts each pose by a mix of the start and end correction. The mix follows the share of the path that is done.
-On a straight path both rules agree to 1e-6 m (`test_upstream_retarget_equals_ours_on_a_straight_path_and_blows_up_on_a_return`).
+On a straight path both rules agree to 1e-6 m.
 
 Three short rules complete the set:
 
@@ -261,21 +261,14 @@ Run all commands from the repository root.
    bash real2sim2real/envs/core.sh
    ```
 
-2. Run the tests of this lesson.
-
-   ```bash
-   source tools/env.sh
-   MUJOCO_GL=egl $IMV_DATA/real2sim2real/envs/core/bin/python -m pytest -q real2sim2real/tests/test_openreal2sim.py
-   ```
-
-3. Repeat the measurements. They take about two minutes on 48 cores.
+2. Repeat the measurements. They take about two minutes on 48 cores.
 
    ```bash
    source tools/env.sh
    MUJOCO_GL=egl $IMV_DATA/real2sim2real/envs/core/bin/python -m real2sim2real.openreal2sim.experiments
    ```
 
-4. Draw the figures.
+3. Draw the figures.
 
    ```bash
    source tools/env.sh
@@ -330,18 +323,17 @@ The plugin writes `rest_report.json` with the gap, the turn and the action for e
 
 ## 6. Verification
 
-| Check | Command or test | Expected |
+| Check | How | Expected |
 |---|---|---|
-| Tests of this lesson | Quickstart step 2 | `28 passed` |
-| Cost and resting equal the upstream functions | `test_scores_and_resting_agree_with_upstream` | Difference below 1e-9 and 1e-6 m |
-| Disturbed scene becomes stable | `test_plugin_makes_a_disturbed_scene_stable` | Unstable before, stable after |
-| A stack stays, a free object drops | `test_plugin_drops_a_free_object_and_keeps_a_stack` | `left` and `rested` |
+| Cost and resting equal the upstream functions | Both on the same input | Difference below 1e-9 and 1e-6 m |
+| Disturbed scene becomes stable | Settle test before and after `assets.rest` | Unstable before, stable after |
+| A stack stays, a free object drops | `assets.rest` on a stack and on a floating object | `left` and `rested` |
 | A good scene stays good | Section 5.1 on a scene that already passes the settle test, then read `sim_report.json` | `all_stable` is true. Shifts stay near 0.5 mm |
 
-Three tests run upstream functions of the submodule version. If you use that version of OpenReal2Sim, know these points:
+We ran three upstream functions of the submodule version. If you use that version of OpenReal2Sim, know these points:
 
-| Upstream code | What the test shows | Test |
-|---|---|---|
-| `demo_motion_process.py:316` | Object ids from JSON are text, and the code skips all ids that are not integers. A cup that ends on a plate gets the task `simple_pick_place` | `test_upstream_task_type_never_finds_the_target` |
-| `demo_motion_process.py:244` | The total turn is in radians, and the limit is 180. A turn of 270 degrees does not trigger the rule | `test_upstream_turn_limit_compares_radians_with_180` |
-| `scenario_construction.py:560` | A plane normal that points exactly down is taken as aligned, so the scene stays upside down | `test_upstream_gravity_alignment_misses_the_opposite_direction` |
+| Upstream code | What the run shows |
+|---|---|
+| `demo_motion_process.py:316` | Object ids from JSON are text, and the code skips all ids that are not integers. A cup that ends on a plate gets the task `simple_pick_place` |
+| `demo_motion_process.py:244` | The total turn is in radians, and the limit is 180. A turn of 270 degrees does not trigger the rule |
+| `scenario_construction.py:560` | A plane normal that points exactly down is taken as aligned, so the scene stays upside down |

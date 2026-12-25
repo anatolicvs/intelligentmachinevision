@@ -1326,7 +1326,7 @@ R2S_FIGURES = {
                 Stage("truth", ("Truth plugins",), "input", "bullseye", "exact synthetic answer", col=0, row=0),
                 Stage("ours", ("Our plugins",), "step", "plug", "hull, table, masks", col=1, row=0),
                 Stage("m_shape", ("Shape and mass",), "step", "chart", "volume, position", col=2, row=0),
-                Stage("f_tests", ("tests/",), "data", "doc", "test_assets_hull.py", col=3, row=0),
+                Stage("f_tests", ("Limits",), "data", "doc", "volume 15 %, height 1 cm", col=3, row=0),
                 Stage("dw0", ("Depth weight 0",), "input", "splat", "photo loss only", gpu=True, col=0, row=1),
                 Stage("dw1", ("Depth weight 0.1",), "step", "splat", "plus LiDAR depth", gpu=True, col=1, row=1),
                 Stage("m_recon", ("PSNR, AbsRel",), "step", "chart", "4 seeds, held-out frames", col=2, row=1),

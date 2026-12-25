@@ -427,7 +427,6 @@ def _(mo):
     | Monotone chain and the smallest rectangle of a table top | [`real2sim2real/robots/tidybot.py`](../../real2sim2real/robots/tidybot.py) |
     | 2D footprint hull of a support (scipy Qhull) | [`real2sim2real/plugins/segment_assets.py`](../../real2sim2real/plugins/segment_assets.py) |
     | CoACD settings and the call | [`real2sim2real/plugins/objects_r2s2r.py`](../../real2sim2real/plugins/objects_r2s2r.py) |
-    | Tests: each part convex, 1 to 16 parts | [`real2sim2real/tests/test_objects_r2s2r.py`](../../real2sim2real/tests/test_objects_r2s2r.py) |
 
     CoACD sources: the paper by Wei et al., SIGGRAPH 2022 ([arXiv 2205.02961](https://arxiv.org/abs/2205.02961)),
     and the code at [tag 1.0.14](https://github.com/SarahWeiii/CoACD/tree/1401ce2a7ae1ed89c65ab958b48d489350c233c7).
@@ -892,7 +891,7 @@ def _(coacd, cup, mo, plan):
     It uses {_s["mcts_iterations"]} iterations, {_s["mcts_nodes"]} nodes and depth {_s["mcts_max_depth"]}.
     A manifold step first rebuilds the surface at resolution {_s["preprocess_resolution"]}; it inflates the mesh a little.
     `undo_inflation` moves the outer faces back, by at most {1000 * _s["inflation_cap_m"]:.0f} mm (lines 539 to 559).
-    The test `test_coacd_parts_are_convex` checks 1 to {_s["max_parts"]} parts per object, each convex (`tests/test_objects_r2s2r.py`, lines 123 to 131).
+    A test checks 1 to {_s["max_parts"]} parts per object, each convex.
     """)
     return
 

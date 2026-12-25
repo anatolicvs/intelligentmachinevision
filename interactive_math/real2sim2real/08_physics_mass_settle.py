@@ -294,7 +294,7 @@ def test_axis_inertia_by_radial_grid():
 
 @app.function
 def test_48_sided_prism_is_within_the_export_test_tolerance():
-    # tests/test_export_audit.py lines 39 to 41 accept 1.5 % for a 48-sided mesh of the tin.
+    # The test of the export accepts 1.5 % for a 48-sided mesh of the tin.
     # Exact polar moment of a polygon from its triangles (0, p1, p2): area/6 (|p1|^2 + |p2|^2 + p1.p2).
     m, r, n = 0.25, 0.035, 48
     ang = 2.0 * math.pi * np.arange(n + 1) / n
@@ -394,7 +394,6 @@ def _(mo):
     | Inertia of the collision parts, lines 38 to 47 | [`real2sim2real/plugins/export.py`](../../real2sim2real/plugins/export.py) |
     | Settle thresholds and settle run, lines 23 to 26 and 124 to 150 | [`real2sim2real/plugins/export.py`](../../real2sim2real/plugins/export.py) |
     | The tea tin of the synthetic scene, line 23 | [`real2sim2real/fixtures/tabletop.py`](../../real2sim2real/fixtures/tabletop.py) |
-    | Test of mass and inertia, lines 31 to 41 | [`real2sim2real/tests/test_export_audit.py`](../../real2sim2real/tests/test_export_audit.py) |
     | Kitchen scan with its settle report | [`real2sim2real/results/public_scan_kitchen.json`](../../real2sim2real/results/public_scan_kitchen.json) |
 
     The previous stage is [assets and convex hulls](07_assets_convex.py). The settle measurement itself is in

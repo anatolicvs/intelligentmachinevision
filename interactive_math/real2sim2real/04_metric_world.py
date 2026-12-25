@@ -480,7 +480,6 @@ def _(mo):
     | Similarity, Umeyama, plane fit, RANSAC | [`real2sim2real/core/geometry.py`](../../real2sim2real/core/geometry.py) |
     | Metric stage with an ARKit trajectory | [`real2sim2real/plugins/metric.py`](../../real2sim2real/plugins/metric.py) |
     | Metric stage from a depth network (kitchen) | [`real2sim2real/plugins/metric_mono.py`](../../real2sim2real/plugins/metric_mono.py) |
-    | Tests | [`real2sim2real/tests/test_frames_geometry.py`](../../real2sim2real/tests/test_frames_geometry.py) |
     | Kitchen scan numbers | [`real2sim2real/results/public_scan_kitchen.json`](../../real2sim2real/results/public_scan_kitchen.json) |
 
     How the depth network finds metres is the topic of [Depth Anything 3 metric depth](22_depth_anything_metric.py).

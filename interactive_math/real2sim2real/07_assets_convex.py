@@ -43,8 +43,8 @@ def settings():
         "z_max": 4.0,  # plugins/segment_assets.py line 106 (robust filter)
         "mad_scale": 1.4826,  # plugins/segment_assets.py line 108
         "max_movable_m3": 0.05,  # plugins/segment_assets.py line 252, plugins.yaml curate.geometric defaults
-        "volume_band": (0.85, 1.15),  # tests/test_assets_hull.py line 49
-        "height_tol_m": 0.01,  # tests/test_assets_hull.py line 51
+        "volume_band": (0.85, 1.15),  # the limit of our test of this stage
+        "height_tol_m": 0.01,  # the limit of our test of this stage
         "coacd_threshold": 0.05,  # plugins/objects_r2s2r.py line 90
         "coacd_max_parts": 16,  # plugins/objects_r2s2r.py line 91
         "tin_radius_m": 0.035,  # fixtures/tabletop.py line 23 (tea_tin, cylinder radius)
@@ -169,7 +169,7 @@ def recall_cards():
         ("How many convex parts cover a U-shaped channel exactly?", "Three: two walls and the base."),
         ("Why does assets.hull copy the footprint down to the support?",
          "The camera never sees the bottom. Without the copy the hull starts at the lowest seen point and floats."),
-        ("What does tests/test_assets_hull.py demand of each reconstructed object?",
+        ("What does the test of the assets stage demand of each reconstructed object?",
          "Volume within 15 % of the true volume and height within 1 cm."),
         ("How does assets.hull build a support such as a table?",
          "A prism: the 2D hull of the top points, extruded from the floor up to the fitted plane height."),
@@ -405,7 +405,6 @@ def _(mo):
     | Where this idea lives in the repository | File |
     |---|---|
     | `assets.hull`: points, filters, support prism, hull | [`real2sim2real/plugins/segment_assets.py`](../../real2sim2real/plugins/segment_assets.py) |
-    | Volume and height thresholds of the assets | [`real2sim2real/tests/test_assets_hull.py`](../../real2sim2real/tests/test_assets_hull.py) |
     | Convex parts of library objects (CoACD) | [`real2sim2real/plugins/objects_r2s2r.py`](../../real2sim2real/plugins/objects_r2s2r.py) |
     | One MuJoCo geom per collision part | [`real2sim2real/plugins/export.py`](../../real2sim2real/plugins/export.py) |
     | Kitchen results | [`real2sim2real/results/public_scan_kitchen.json`](../../real2sim2real/results/public_scan_kitchen.json) |
@@ -614,7 +613,7 @@ def _(mo):
     So the lowest seen point sits a height $z_{{\min}}$ above the table. The hull of the seen points starts there and floats (T2).
     The plugin knows that the object rests on the support. So it copies every point down onto the support plane (lines 162 to 164).
     The hull of points and copies reaches the table. Take the tea tin of the synthetic scene and let its top radius differ.
-    The test of the stage demands two things (`tests/test_assets_hull.py`, lines 49 and 51).
+    The test of the stage demands two things.
     The volume must lie within 15 % and the height within 1 cm of the truth.
     """)
     return

@@ -745,7 +745,7 @@ Which shape does MuJoCo use when it collides a mesh geom?	The convex hull of the
 What does the convex hull do to a U-shaped object?	It fills the notch. The extra share is (notch width x notch depth) / true area.	interactive_math::real2sim2real::07_assets_convex
 How many convex parts cover a U-shaped channel exactly?	Three: two walls and the base.	interactive_math::real2sim2real::07_assets_convex
 Why does assets.hull copy the footprint down to the support?	The camera never sees the bottom. Without the copy the hull starts at the lowest seen point and floats.	interactive_math::real2sim2real::07_assets_convex
-What does tests/test_assets_hull.py demand of each reconstructed object?	Volume within 15 % of the true volume and height within 1 cm.	interactive_math::real2sim2real::07_assets_convex
+What does the test of the assets stage demand of each reconstructed object?	Volume within 15 % of the true volume and height within 1 cm.	interactive_math::real2sim2real::07_assets_convex
 How does assets.hull build a support such as a table?	A prism: the 2D hull of the top points, extruded from the floor up to the fitted plane height.	interactive_math::real2sim2real::07_assets_convex
 What is the footprint area of the kitchen table prism?	Volume / height = 0.6736 / 0.75 = 0.898 m^2.	interactive_math::real2sim2real::07_assets_convex
 How does the physics stage of real2sim2real get a mass without a scale?	A word of the label picks a material and its density; mass = density x convex hull volume (segment_assets.py).	interactive_math::real2sim2real::08_physics_mass_settle

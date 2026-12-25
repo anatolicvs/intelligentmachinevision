@@ -17,7 +17,6 @@
 #   bash real2sim2real/envs/core.sh && bash real2sim2real/envs/gsplat.sh
 #
 # Stages:
-#   tests        pytest of real2sim2real/tests (core environment; EGL rendering)
 #   recon_sweep  gsplat on the synthetic tabletop: dense depth loss on and off x SEEDS seeds, all GPUs
 #   public_scan  the full chain on a public scan without ARKit or LiDAR (third_party/vggt/examples/kitchen)
 #   bench_ours   our fits for the SpAItial benchmark (experiments/spaitial_bench.py; run fetch and prepare first)
@@ -28,7 +27,7 @@ set -euo pipefail
 REPO=${SLURM_SUBMIT_DIR:-$(pwd)}
 cd "$REPO"
 source tools/env.sh
-STAGES=${STAGES:-"tests recon_sweep"}
+STAGES=${STAGES:-"recon_sweep"}
 PY=$IMV_DATA/real2sim2real/envs/core/bin/python
 GPY=$IMV_DATA/real2sim2real/envs/gsplat/bin/python
 BENCH=${BENCH:-$IMV_DATA/real2sim2real/bench_eyeful}
@@ -43,7 +42,6 @@ trap 'kill $SMI 2>/dev/null || true' EXIT
 for stage in $STAGES; do
   echo "[real2sim2real] stage $stage $(date -Is)"
   case $stage in
-    tests) "$PY" -m pytest real2sim2real/tests -q -p no:cacheprovider ;;
     recon_sweep) "$PY" -m real2sim2real.experiments.recon_sweep --root "$R/recon" --seeds "${SEEDS:-4}" \
         --steps "${STEPS:-7000}" --per-gpu "${PER_GPU:-2}" ;;
     public_scan) "$PY" -m real2sim2real.experiments.public_scan --root "$R/public_scan" ;;

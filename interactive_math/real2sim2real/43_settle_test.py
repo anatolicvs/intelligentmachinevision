@@ -496,7 +496,6 @@ def _(mo):
     | The settle check and its three thresholds | [`real2sim2real/plugins/export.py`](../../real2sim2real/plugins/export.py), lines 23 to 26 and 124 to 150 |
     | Time step of the exported scene | [`real2sim2real/plugins/export.py`](../../real2sim2real/plugins/export.py), line 104 |
     | Bottom of a scanned object placed on its support | [`real2sim2real/plugins/segment_assets.py`](../../real2sim2real/plugins/segment_assets.py), lines 158 to 167 |
-    | Test: the truth scene settles | [`real2sim2real/tests/test_export_audit.py`](../../real2sim2real/tests/test_export_audit.py), lines 24 to 28 |
     | Settle report of the public kitchen scan | [`real2sim2real/results/public_scan_kitchen.json`](../../real2sim2real/results/public_scan_kitchen.json), key `settle` |
 
     Section 3 of [Physics: mass from density, inertia, and the settle test](08_physics_mass_settle.py) says when a body slides or tips.

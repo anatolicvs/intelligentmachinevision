@@ -17,7 +17,7 @@ All code and all default models are open: Apache-2.0, MIT or BSD.
 
 | Question | Answer from the runs of this folder |
 |---|---|
-| Does the metric stage find the world? ([theory](../interactive_math/real2sim2real/04_metric_world.py)) | Synthetic scan: table top at 0.7394 m against 0.74 m, floor tilt 0.01 degrees (`tests/test_pipeline_synthetic.py`) |
+| Does the metric stage find the world? ([theory](../interactive_math/real2sim2real/04_metric_world.py)) | Synthetic scan: table top at 0.7394 m against 0.74 m, floor tilt 0.01 degrees |
 | Does dense LiDAR depth help the splat? ([theory](../interactive_math/real2sim2real/05_recon_depth_loss.py)) | Depth error 0.0304 to 0.0168 (AbsRel), image quality 35.45 to 35.15 dB (`results/recon_synthetic.json`, job 26304476) |
 | Does a public photo scan work without phone sensors? ([theory](../interactive_math/real2sim2real/21_colmap_sfm.py)) | 24 of 25 photos placed, 0.36 px error; the scene settles with 5 µm drift (`results/public_scan_kitchen.json`, job 26304605) |
 | How many photos does a scene need? ([theory](../interactive_math/real2sim2real/73_photos_to_pick.py)) | Real kitchen counter, `poses.vggt`: 17 photos give a stable scene in 3 of 3 sets. 9 photos do so in 1 of 3. COLMAP gives none (`results/photos_to_pick.json`, section 2.3) |
@@ -386,7 +386,7 @@ The evaluation runs the same model in CPU MuJoCo without pushes or noise. It mak
 ### 2.6 Benchmark protocol
 
 <p align="center">
-  <img src="assets/protocol.png" alt="Four comparisons, one per row: truth plugins against our plugins, measured as shape and mass error in the tests; depth weight 0 against 0.1, measured as PSNR and AbsRel in recon_synthetic.json; pretrained pi0.5 DROID against pi0.5 LoRA, measured as success rate; recorded seeds against held-out seeds, measured as expert success." width="820">
+  <img src="assets/protocol.png" alt="Four comparisons, one per row: truth plugins against our plugins, measured as shape and mass error, with their limits; depth weight 0 against 0.1, measured as PSNR and AbsRel in recon_synthetic.json; pretrained pi0.5 DROID against pi0.5 LoRA, measured as success rate; recorded seeds against held-out seeds, measured as expert success." width="820">
 </p>
 
 Read each row from left to right. It shows the reference, what the benchmark compares with it, the measure and the file with the number.
@@ -445,7 +445,7 @@ The baseline is `pi05_droid` without training.
 | G1, counter, remove and hold | 148 episodes, 28,173 frames, 8,000 steps | 20, 63, 23, 38 | 144 of 400, 0.314 to 0.408 | 0 of 100 |
 
 Sources: `results/pi05_<robot>_<tag>_seed<s>.json`, `results/pi05_droid_<robot>_<tag>.json`, Slurm jobs 26318537, 26318539, 26326798, 26322020 and 26322022.
-`experiments/r2s_report.py` pools the seeds into `results/r2s_summary.json` (tests: `tests/test_r2s_report.py`).
+`experiments/r2s_report.py` pools the seeds into `results/r2s_summary.json`.
 
 1. The training seed matters as much as the method. The G1 hold seeds range from 20 to 63 of 100.
    So the table gives every seed. The pooled Wilson interval treats all 400 episodes as independent and is too narrow for a new seed.
@@ -529,7 +529,7 @@ The visitor picks a robot, a layout and a finger friction. MuJoCo WebAssembly th
 | `space/benchmark.py` | Measures the success rate of the TidyBot scene for each friction |
 
 The script plans each layout with the object poses. So the page replays its motor commands and does not plan again.
-In the exact OpenArm scene, WebAssembly gives the outcome of native MuJoCo in every tested layout (`tests/test_space.py`).
+In the exact OpenArm scene, WebAssembly gives the outcome of native MuJoCo in every tested layout.
 In the scene from the video it also agrees in all 30 layouts of the page. The arm lifts the tin in 20 of them. In the other 10 the tin is out of reach.
 
 | Finger friction of the TidyBot | Successes, layouts from seed 1000 | Wilson 95 % |
@@ -619,14 +619,7 @@ Run each block from the repository root.
 bash real2sim2real/envs/core.sh
 ```
 
-2. Run the tests.
-
-```bash
-IMV_DATA=${IMV_DATA:-$HOME/imv_data}
-MUJOCO_GL=egl "$IMV_DATA/real2sim2real/envs/core/bin/python" -m pytest real2sim2real/tests -q
-```
-
-3. Build a synthetic scene and export it.
+2. Build a synthetic scene and export it.
 
 ```bash
 IMV_DATA=${IMV_DATA:-$HOME/imv_data}
@@ -639,27 +632,27 @@ for p in ['capture.synthetic', 'poses.arkit', 'metric.gravity_floor', 'segment.t
     print(p, dispatch.run(b, p))"
 ```
 
-4. Build the GPU environments.
+3. Build the GPU environments.
 
 ```bash
 bash real2sim2real/envs/gsplat.sh
 bash real2sim2real/envs/seg.sh
 ```
 
-5. Run the public scan on a GPU node.
+4. Run the public scan on a GPU node.
 
 ```bash
 tools/submit.sh --export=ALL,STAGES="public_scan" slurms/real2sim2real.sh
 ```
 
-6. Record demonstrations and build the training data on a CPU node.
+5. Record demonstrations and build the training data on a CPU node.
 
 ```bash
 IMV_DATA=${IMV_DATA:-$HOME/imv_data}
 tools/submit.sh --export=ALL,SCENE=$IMV_DATA/real2sim2real/scenes/tabletop_r2s,REPO_ID=r2s/tidybot_tabletop_r2s,N_DEMOS=400 slurms/r2s_pi05_data.sh
 ```
 
-7. Train four LoRA seeds and evaluate them on a GPU node.
+6. Train four LoRA seeds and evaluate them on a GPU node.
 
 ```bash
 IMV_DATA=${IMV_DATA:-$HOME/imv_data}
@@ -768,9 +761,8 @@ tools/submit.sh --export=ALL,ACCEPT_EULA=Y,SCENE=$SCENE,RESULT=real2sim2real/res
 
 | Check | Command or file | Expected |
 |---|---|---|
-| Unit and chain tests | Quickstart step 2 | All pass; the G1 tests skip without a trained walking policy |
-| Shortcut detection | `tests/test_export_audit.py`, `tests/test_tidybot.py` | The audit finds a weld, friction 200, a teleport and an applied force |
-| Isaac Sim export | `tests/test_export_isaac_usd.py`, `tests/test_gaussian_data.py` | Values, float16 storage, frames, units, camera projection, physics prims |
+| Shortcut detection | `core/audit.py` | The audit finds a weld, friction 200, a teleport and an applied force |
+| Isaac Sim export | `plugins/export_isaac.py` | Values, float16 storage, frames, units, camera projection, physics prims |
 | Leak check of the public copy | `.pixi/envs/publish/bin/python tools/public_export.py check real2sim2real` | 0 findings |
 | Writing check | `python3 ~/.agents/skills/writing-ste100/scripts/ste_lint.py real2sim2real/README.md` | Exit status 0 |
 

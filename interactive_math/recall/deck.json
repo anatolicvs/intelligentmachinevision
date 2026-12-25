@@ -5954,7 +5954,7 @@
   },
   {
    "id": "8952d6a29100",
-   "front": "What does tests/test_assets_hull.py demand of each reconstructed object?",
+   "front": "What does the test of the assets stage demand of each reconstructed object?",
    "back": "Volume within 15 % of the true volume and height within 1 cm.",
    "notebook": "interactive_math/real2sim2real/07_assets_convex.py",
    "title": "Assets: carving, the support prism and convex parts",

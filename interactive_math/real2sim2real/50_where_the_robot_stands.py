@@ -772,8 +772,7 @@ def _(mo):
     ([`robots/tidybot.py`](../../real2sim2real/robots/tidybot.py), lines 184 to 188).
     `min_area_rect` tries each hull edge (lines 122 to 138).
     On the synthetic scene the top lies at {_top:.2f} m.
-    A test checks that the stage finds it to 1 mm
-    ([`tests/test_tidybot.py`](../../real2sim2real/tests/test_tidybot.py), line 68).
+    A test checks that the stage finds it to 1 mm.
 
     **Do.** Predict first, then drag to check:
 

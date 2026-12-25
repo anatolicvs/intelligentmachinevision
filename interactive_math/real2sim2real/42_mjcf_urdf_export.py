@@ -115,7 +115,7 @@ def tabletop_free_bodies():
 
 @app.function
 def export_test_rtol():
-    """Relative tolerance of the tin inertia check in tests/test_export_audit.py, line 41."""
+    """Relative tolerance of the tin inertia check of the export."""
     return 0.015
 
 
@@ -563,7 +563,6 @@ def _(mo):
     | Mass, centre of mass and tensor from the convex parts | [`real2sim2real/plugins/export.py`](../../real2sim2real/plugins/export.py), lines 38 to 47 |
     | URDF writer and `scene_layout.json` | [`real2sim2real/plugins/export.py`](../../real2sim2real/plugins/export.py), lines 153 to 168 and 194 to 197 |
     | Body origin at the bottom centre of a scanned object | [`real2sim2real/plugins/segment_assets.py`](../../real2sim2real/plugins/segment_assets.py), lines 165 to 174 |
-    | Inertia check of the exported tea tin | [`real2sim2real/tests/test_export_audit.py`](../../real2sim2real/tests/test_export_audit.py), lines 31 to 41 |
     | Tea tin and box of the synthetic scene | [`real2sim2real/fixtures/tabletop.py`](../../real2sim2real/fixtures/tabletop.py), lines 20 to 26 |
 
     The export then lets the scene settle under gravity: [the settle test](43_settle_test.py) explains that check.

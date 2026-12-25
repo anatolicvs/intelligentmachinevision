@@ -467,7 +467,6 @@ def _(mo):
             | TidyBot: close, lift, retract, back away, hold | [`real2sim2real/robots/tidybot.py`](../../real2sim2real/robots/tidybot.py) |
             | G1: grasp, lift, step back, hold | [`real2sim2real/robots/g1.py`](../../real2sim2real/robots/g1.py) |
             | Grip bench: squeeze, creep, load | [`real2sim2real/results/tidybot_grip_bench.json`](../../real2sim2real/results/tidybot_grip_bench.json) |
-            | Tests of the hold check | [`real2sim2real/tests/test_hold.py`](../../real2sim2real/tests/test_hold.py) |
 
             | Notebooks that go deeper | Topic |
             |---|---|

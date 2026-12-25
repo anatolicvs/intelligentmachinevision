@@ -86,7 +86,7 @@ The episodes hold joint states and motor targets at 10 Hz. They hold no camera i
 | Item | Value |
 |---|---|
 | Submodules | `git submodule update --init third_party/openarm_mujoco third_party/Recova` |
-| Our experiment | `bash real2sim2real/envs/core.sh`, then the scene of [`openarm/`](../openarm/README.md), Quickstart step 2 |
+| Our experiment | `bash real2sim2real/envs/core.sh`, then the scene of [`openarm/`](../openarm/README.md), Quickstart step 1 |
 | The suites of NVIDIA | `bash real2sim2real/envs/recova.sh`. MuJoCo 3.13.0 and NumPy 2.2.6 in their own environment |
 | Hardware | CPU only |
 
@@ -94,14 +94,7 @@ The episodes hold joint states and motor targets at 10 Hz. They hold no camera i
 
 Run each block from the repository root.
 
-1. Run the tests. Expected: `8 passed` in about 45 s.
-
-```bash
-IMV_DATA=${IMV_DATA:-$HOME/imv_data}
-MUJOCO_GL=egl "$IMV_DATA/real2sim2real/envs/core/bin/python" -m pytest real2sim2real/tests/test_recovery.py -q
-```
-
-2. Run the experiment. Expected: 91 of 133 for `skill@0`. It takes 52 s with 64 processes.
+1. Run the experiment. Expected: 91 of 133 for `skill@0`. It takes 52 s with 64 processes.
 
 ```bash
 IMV_DATA=${IMV_DATA:-$HOME/imv_data}
@@ -109,7 +102,7 @@ IMV_DATA=${IMV_DATA:-$HOME/imv_data}
   --scene "$IMV_DATA/real2sim2real/scenes/openarm_truth"
 ```
 
-3. Record recovery episodes. For your own scene, change the path. The scene needs the stage `robot.openarm`. Expected: 2 task episodes, 6 recoveries and 2 cases for a person.
+2. Record recovery episodes. For your own scene, change the path. The scene needs the stage `robot.openarm`. Expected: 2 task episodes, 6 recoveries and 2 cases for a person.
 
 ```bash
 IMV_DATA=${IMV_DATA:-$HOME/imv_data}
@@ -120,7 +113,7 @@ print(dispatch.run(SceneBundle("$IMV_DATA/real2sim2real/scenes/openarm_truth"), 
 PY
 ```
 
-4. Run the seven suites of NVIDIA. Expected: `"identical": 120` and 266 of 272 fresh episodes. It takes about 21 min on 64 cores.
+3. Run the seven suites of NVIDIA. Expected: `"identical": 120` and 266 of 272 fresh episodes. It takes about 21 min on 64 cores.
 
 ```bash
 IMV_DATA=${IMV_DATA:-$HOME/imv_data}

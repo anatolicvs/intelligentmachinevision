@@ -185,7 +185,7 @@ Files of this lesson:
 
 ```bash
 source tools/env.sh
-$IMV_DATA/real2sim2real/envs/vggt/bin/python -m pytest -q integrations/vggt/tests real2sim2real/tests/test_poses_vggt.py
+$IMV_DATA/real2sim2real/envs/vggt/bin/python -m pytest -q integrations/vggt/tests
 ```
 
 The tests compare each output with the official code. They also check the scores on cases with a known answer.

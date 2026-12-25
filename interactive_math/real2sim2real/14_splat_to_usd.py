@@ -385,7 +385,6 @@ def _(mo):
     |---|---|
     | Reader of gsplat PLY files and 3DGRUT checkpoints | [`real2sim2real/core/gaussian_data.py`](../../real2sim2real/core/gaussian_data.py) |
     | Export plugin `export.isaac_usd` | [`real2sim2real/plugins/export_isaac.py`](../../real2sim2real/plugins/export_isaac.py) |
-    | Tests of values, frames and cameras | [`real2sim2real/tests/test_export_isaac_usd.py`](../../real2sim2real/tests/test_export_isaac_usd.py) |
     | Web viewer of a splat | [`real2sim2real/tools/view_splat.py`](../../real2sim2real/tools/view_splat.py) |
 
     Notation: $q$ is a quaternion $(w, x, y, z)$, $s$ the three standard deviations, $\alpha$ the opacity.
